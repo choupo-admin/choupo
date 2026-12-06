@@ -13,271 +13,314 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  The flash lesson, as DATA: the ten-minute lead, the four steps, the limits
-  and the quiz of FlashOperatingLineTool.  Prose is the part of a tool that
-  rots with nothing failing; held as data it can be asserted to still run
-  end to end, and its equations are read by the LaTeX and symbol gates.
+  The chapter "Equilibrium flash", as DATA: the opening paragraph, the six
+  sections, the limits and the problems of FlashOperatingLineTool (a handbook
+  chapter, docs/design/c535-handbook-chapter.md).  Held as data so a test can
+  read it and the LaTeX and symbol gates can parse its equations.
 
-  Every number was read from the witness before it was written:
-    equilibrium table   tutorials/props/molecular/flash01_operating_line
-                        (propertyScan1D, 51 rows, Raoult, 1 bar)
-    the engine's flash  tutorials/steady/flash/flash01_benzene_toluene
-                        (370 K, 1 bar, z = 0.40, V/F = 0.304)
+  The relations are stated as the engine evaluates them:
+    K-values            src/thermo/ThermoPackage.cpp (K, Kvec, liquidReferenceFugacity)
+    Rachford-Rice       src/unitOperations/flash/IsothermalFlash.cpp (RR, dRR_dV,
+                        the phase test, the bracketed Newton, the bisection)
+    bubble temperature  src/unitOperations/saturation/BubblePoint.H, reached by
+                        the T_bubble property of src/propertyOps/PropertyEvaluator.cpp
+  The numbers of the chapter are drawn by the page from the engine's run of
+    props/molecular/flash01_operating_line   (propertyScan1D, 51 rows)
+  and one recorded flash, steady/flash/flash01_benzene_toluene.
 \*---------------------------------------------------------------------------*/
 
 import type { LessonLimit, LessonStep } from "./lessonStep.js";
 import type { QuizQuestion } from "./lessonQuiz.js";
 
-/** The ten-minute lead: the question, the one idea, one number this page
- *  produces (z = 0.40 at 1 bar, V/F = 0.304: the construction lands at
- *  x = 0.334, y = 0.551, T = 370.0 K, between a bubble point of 367.8 K and a
- *  dew point of 374.2 K; measured on this witness's own 51-row table). */
-export const FLASH_LEAD: { question: string; idea: string; number: string } = {
-  question: "A liquid that is 40 mol % benzene and 60 mol % toluene is heated "
-    + "until part of it boils in a drum.  What do the vapour and the liquid "
-    + "leaving it contain, and how much of each is there?",
-  idea: "Two facts hold at once and each is a curve on one diagram.  "
-    + "Equilibrium says what vapour a given liquid makes (the equilibrium "
-    + "curve).  The material balance says the feed is shared out between "
-    + "the two products (a straight line, the operating line).  Where the "
-    + "two cross is the flash.",
-  number: "At 1 bar, with the feed at z = 0.40 and a vapour fraction "
-    + "V/F = 0.304 (the value the engine's own flash returns at 370 K), the "
-    + "crossing is at x = 0.334 in the liquid and y = 0.551 in the vapour, "
-    + "at 370.0 K, inside the band between this feed's bubble point (367.8 K) "
-    + "and its dew point (374.2 K).",
-};
+/** The opening paragraph: the chapter's summary. */
+export const FLASH_OPENING = "An equilibrium flash brings a feed of composition \\(z\\) to a temperature and "
+  + "pressure at which it divides into a liquid of composition \\(x\\) and a vapour of composition \\(y\\) in "
+  + "equilibrium, and withdraws the two phases separately.  It is one equilibrium stage.  Two relations fix "
+  + "it: phase equilibrium, \\(y_i = K_i x_i\\) for each component \\(i\\), and the material balance, "
+  + "\\(z_i = (1-\\psi)\\,x_i + \\psi\\,y_i\\), with \\(\\psi = V/F\\) the fraction of the feed leaving as "
+  + "vapour (mol/mol).  For a binary mixture at fixed pressure the first relation is a curve on the x-y "
+  + "diagram and the second a straight line of slope \\(-L/V\\) through the point \\((z, z)\\); their "
+  + "intersection is the flash.  The diagram below is drawn on an equilibrium curve computed by the engine "
+  + "for benzene and toluene; mole fractions are those of benzene, the more volatile component.";
 
-/** The lesson, as data, so a test can assert the argument still runs end to
- *  end.  Prose is the part of a tool that rots with nothing failing. */
 export const FLASH_STEPS: readonly LessonStep[] = [
   {
     n: 1,
-    title: "One stage, and everything else is this repeated",
-    body: "Heat a liquid mixture until part of it boils, let the two phases "
-      + "come to equilibrium (they stop exchanging material and heat, so "
-      + "each has a fixed composition), and take them away separately.  That "
-      + "is a flash: the simplest separation there is, and one drum on a "
-      + "P&ID.  Everything harder — a column, an absorber, an extraction "
-      + "cascade — is this same step performed again and again, so it is "
-      + "worth being able to draw it before drawing anything else.  Two words "
-      + "first.  A mole fraction is the moles of one component divided by "
-      + "the moles of everything in that stream; this page follows the "
-      + "more volatile component of a pair, the one that boils at the lower "
-      + "temperature when pure (benzene, about 353 K at 1 bar, against about "
-      + "383 K for toluene).  And the vapour fraction ψ is the moles of "
-      + "vapour made per mole of feed: 0 means nothing has boiled, 1 means "
-      + "everything has.",
-  },
-  {
-    n: 2,
-    title: "The equilibrium curve, on an x–y diagram",
-    body: "An x–y diagram has the liquid mole fraction x of the more "
-      + "volatile component along the horizontal axis and the vapour mole "
-      + "fraction y it makes in equilibrium along the vertical.  For each x "
-      + "the engine computes the y that stands in equilibrium with it, and "
-      + "the line through those points is the equilibrium curve y*(x).  It "
-      + "depends on the pressure and the mixture, and knows nothing about how "
-      + "much feed you have.  The dashed diagonal y = x is the reference: a "
-      + "curve above it means the vapour is richer in the volatile component "
-      + "than the liquid it came from, which is what lets a flash separate "
-      + "anything.  The relative volatility α measures how far above: it is "
-      + "the ratio of the two components' K-values, where a K-value is "
-      + "y divided by x for that component.  If α were 1 the curve would lie "
-      + "on the diagonal and no boiling could separate the pair.  For this "
-      + "ideal pair at 1 bar the engine's table gives α from about 2.4 to "
-      + "2.6 across the whole range, so the curve bows well above the "
-      + "diagonal.  Two temperatures belong to a feed of composition z: the "
-      + "bubble point, where a liquid of that composition first makes a "
-      + "bubble of vapour, and the dew point, where a vapour of that "
-      + "composition first makes a drop of liquid.  Between them the feed is "
-      + "part liquid and part vapour, and only there is there a flash to "
-      + "draw.",
+    title: "x-y diagram of a binary flash",
+    body: "The x-y diagram of a binary mixture at one pressure plots the vapour mole fraction \\(y\\) of the "
+      + "more volatile component against its liquid mole fraction \\(x\\); a mole fraction is the amount of "
+      + "one component divided by the total amount of the phase (mol/mol).  The equilibrium curve "
+      + "\\(y^*(x)\\) joins the pairs \\((x, y)\\) that coexist at the bubble temperature of the liquid; it "
+      + "depends on the pressure and on the mixture, and is independent of the feed.  The diagonal "
+      + "\\(y = x\\) is the locus of equal compositions.  A curve above the diagonal means a vapour richer "
+      + "in the more volatile component than its liquid, and the relative volatility \\(\\alpha\\) measures "
+      + "the distance; at \\(\\alpha = 1\\) the curve lies on the diagonal and a flash leaves the "
+      + "composition unchanged.  The engine computes the curve as a scan of the bubble temperature and the "
+      + "equilibrium vapour over 51 liquid compositions (operation propertyScan1D, properties T_bubble and "
+      + "y_eq); the page draws the operating line on it.  A binary flash at fixed pressure has one degree "
+      + "of freedom left once the feed is given: the temperature or the vapour fraction.  The page takes "
+      + "the vapour fraction and reads the temperature; the engine's isothermal flash takes the "
+      + "temperature and solves for the vapour fraction.  The pressure control re-runs the engine, since "
+      + "it moves the curve; the feed and vapour-fraction controls redraw the line on the curve in hand.",
     formula: String.raw`\alpha = \frac{y/x}{(1-y)/(1-x)}`,
     where: [
-      { sym: "\\alpha", means: "relative volatility of the more volatile component over the other" },
-      { sym: "x", means: "mole fraction of the more volatile component in the liquid" },
-      { sym: "y", means: "mole fraction of the more volatile component in the vapour" },
+      { sym: "\\alpha", means: "relative volatility of the more volatile component to the other" },
+      { sym: "x", means: "mole fraction of the more volatile component in the liquid", unit: "mol/mol" },
+      { sym: "y", means: "mole fraction of the more volatile component in the vapour", unit: "mol/mol" },
     ],
   },
   {
-    n: 3,
-    title: "The balance is a straight line, and it pivots on the feed",
-    body: "Equilibrium alone does not fix the answer: the feed must also be "
-      + "shared out.  Whatever leaves as liquid plus whatever leaves as vapour "
-      + "is what came in, in total and for each component.  On this page — a "
-      + "binary at a fixed pressure and a fixed vapour fraction (the two "
-      + "sliders you set), with an equilibrium curve that rises "
-      + "monotonically — the balance and the curve together give exactly "
-      + "one answer.  That is a property of this configuration, not a "
-      + "theorem about every flash: a non-ideal or multiphase mixture can "
-      + "have several states that satisfy both, which is why an engine also "
-      + "tests the stability of the phases it finds.  Divide the component "
-      + "balance by F and the result is a straight line on the x–y diagram, "
-      + "called the operating line.  Two things about it do all the "
-      + "teaching.  It passes through (z, z), a point on the diagonal, no "
-      + "matter what ψ is: the line pivots about the feed.  And its slope is "
-      + "−L/V, the ratio of liquid to vapour.",
+    n: 2,
+    title: "Flash balance and operating line",
+    body: "At steady state the feed equals the sum of the two products, in total and for each component.  "
+      + "Divided by the feed flow, the component balance is linear in \\(x\\) and \\(y\\): on the x-y "
+      + "diagram it is a straight line, the operating line of the flash.  It passes through \\((z, z)\\) "
+      + "for every vapour fraction, so it turns about the feed point on the diagonal, and its slope is "
+      + "\\(-L/V = -(1-\\psi)/\\psi\\).  At \\(\\psi = 0\\) the line is vertical through \\(x = z\\); at "
+      + "\\(\\psi = 1\\) it is horizontal through \\(y = z\\).  The balance holds for any two product "
+      + "streams; only its intersection with the equilibrium curve is a flash.",
     derivation: [
-      { step: "Total balance: feed equals liquid plus vapour, then divide by F.", eq: String.raw`F = L + V \;\Rightarrow\; 1 = (1-\psi) + \psi` },
+      { step: "Total balance, divided by F.", eq: String.raw`F = L + V \;\Rightarrow\; 1 = (1-\psi) + \psi` },
       { step: "Balance on the more volatile component, divided by F.", eq: String.raw`F\,z = L\,x + V\,y \;\Rightarrow\; z = (1-\psi)\,x + \psi\,y` },
-      { step: "Solve for y: the line.", eq: String.raw`y = -\frac{1-\psi}{\psi}\,x + \frac{z}{\psi}` },
+      { step: "Solved for y.", eq: String.raw`y = -\frac{1-\psi}{\psi}\,x + \frac{z}{\psi}` },
     ],
     formula: String.raw`y = -\frac{1-\psi}{\psi}\,x + \frac{z}{\psi} \qquad \text{through } (z,\,z),\ \text{slope } -L/V`,
     where: [
       { sym: "F", means: "molar flow of feed", unit: "mol/s" },
-      { sym: "L", means: "molar flow of liquid leaving", unit: "mol/s" },
-      { sym: "V", means: "molar flow of vapour leaving", unit: "mol/s" },
-      { sym: "z", means: "mole fraction of the more volatile component in the feed" },
-      { sym: "x", means: "mole fraction of the more volatile component in the liquid" },
-      { sym: "y", means: "mole fraction of the more volatile component in the vapour" },
-      { sym: "\\psi", means: "vapour fraction V/F" },
+      { sym: "L", means: "molar flow of liquid product", unit: "mol/s" },
+      { sym: "V", means: "molar flow of vapour product", unit: "mol/s" },
+      { sym: "z", means: "mole fraction of the more volatile component in the feed", unit: "mol/mol" },
+      { sym: "x", means: "mole fraction of the more volatile component in the liquid", unit: "mol/mol" },
+      { sym: "y", means: "mole fraction of the more volatile component in the vapour", unit: "mol/mol" },
+      { sym: "\\psi", means: "vapour fraction V/F", unit: "mol/mol" },
     ],
-    note: "ψ → 0 turns it vertical (nothing has boiled: the liquid is the "
-      + "feed — the bubble point).  ψ → 1 turns it horizontal (everything has "
-      + "boiled: the vapour is the feed — the dew point).  Between those two "
-      + "the line sweeps out every split the drum can produce.",
+    note: "The page evaluates the line in case/binaryFlash.ts (operatingLine); the vertical line at ψ = 0 "
+      + "is a separate branch there, since its slope is unbounded.",
+  },
+  {
+    n: 3,
+    title: "Vapour fraction",
+    body: "The vapour fraction \\(\\psi = V/F\\) lies between 0, the feed at its bubble point, and 1, the "
+      + "feed at its dew point.  Solving the component balance for \\(\\psi\\) gives the lever rule: the "
+      + "feed point divides the segment between the liquid and vapour compositions in the ratio of the two "
+      + "products.  On the diagram the two arms are \\(z - x\\) and \\(y - z\\), read on either axis.  The "
+      + "relation is the material balance alone and holds for any model of the equilibrium.  The engine "
+      + "publishes the vapour fraction of a flash as the key V_over_F.",
+    formula: String.raw`\psi = \frac{V}{F} = \frac{z - x}{y - x} \qquad \frac{L}{V} = \frac{y - z}{z - x}`,
+    where: [
+      { sym: "\\psi", means: "vapour fraction", unit: "mol/mol" },
+      { sym: "V", means: "molar flow of vapour product", unit: "mol/s" },
+      { sym: "F", means: "molar flow of feed", unit: "mol/s" },
+      { sym: "L", means: "molar flow of liquid product", unit: "mol/s" },
+      { sym: "z", means: "feed mole fraction", unit: "mol/mol" },
+      { sym: "x", means: "liquid mole fraction at the intersection", unit: "mol/mol" },
+      { sym: "y", means: "vapour mole fraction at the intersection", unit: "mol/mol" },
+    ],
   },
   {
     n: 4,
-    title: "Where they cross is the answer",
-    body: "The intersection of the operating line with the equilibrium curve "
-      + "is, on this monotone curve, the only state that satisfies both, so "
-      + "it is the flash: read x "
-      + "off the horizontal axis for the liquid, y off the vertical for the "
-      + "vapour.  And the feed pivot splits the segment between them in the "
-      + "ratio of the two products — the lever rule, which is the material "
-      + "balance read as a length.",
-    formula: String.raw`\frac{V}{F} = \frac{z - x}{y - x}`,
+    title: "K-values",
+    body: "The K-value of a component is the ratio of its vapour and liquid mole fractions at equilibrium, "
+      + "\\(K_i = y_i/x_i\\).  It follows from the equality of the component's fugacity in the two phases.  "
+      + "In the engine's gamma-phi formulation (ThermoPackage::K in src/thermo/ThermoPackage.cpp) the "
+      + "liquid fugacity is the activity coefficient \\(\\gamma_i\\) times a pure-liquid reference "
+      + "fugacity \\(f_i^{0}\\), and the vapour fugacity is \\(\\phi_i\\,y_i\\,P\\).  The reference "
+      + "fugacity is the vapour pressure \\(P_i^{sat}(T)\\); with a real-gas equation of state for the "
+      + "vapour the engine multiplies it by a reference factor (liquidReferenceFugacity).  In the phi-phi "
+      + "formulation both phases come from one equation of state and "
+      + "\\(K_i = \\phi_i^{L}(x)/\\phi_i^{V}(y)\\).  The textbook form for an ideal solution and an ideal "
+      + "gas is Raoult's law, \\(K_i = P_i^{sat}(T)/P\\); it is the engine's relation with "
+      + "\\(\\gamma_i = 1\\) and \\(\\phi_i = 1\\), and it is the one this chapter's case declares "
+      + "(activity model ideal, fugacity model idealGas).  A Raoult K-value depends on temperature and "
+      + "pressure only; in general \\(K_i\\) depends on both compositions, and a flash must iterate on it.  "
+      + "For a binary the relative volatility is the ratio of the two K-values.",
+    formula: String.raw`K_i = \frac{y_i}{x_i} = \frac{\gamma_i\,f_i^{0}}{\phi_i\,P} \qquad \text{Raoult: } K_i = \frac{P_i^{sat}(T)}{P} \qquad \alpha = \frac{K_1}{K_2}`,
     where: [
-      { sym: "V", means: "molar flow of vapour leaving", unit: "mol/s" },
-      { sym: "F", means: "molar flow of feed", unit: "mol/s" },
-      { sym: "z", means: "mole fraction of the more volatile component in the feed" },
-      { sym: "x", means: "mole fraction of the more volatile component in the liquid" },
-      { sym: "y", means: "mole fraction of the more volatile component in the vapour" },
+      { sym: "K_i", means: "K-value of component i" },
+      { sym: "y_i", means: "mole fraction of component i in the vapour", unit: "mol/mol" },
+      { sym: "x_i", means: "mole fraction of component i in the liquid", unit: "mol/mol" },
+      { sym: "\\gamma_i", means: "activity coefficient of component i in the liquid, at T and x" },
+      { sym: "f_i^{0}", means: "reference fugacity of pure liquid i at T and P", unit: "Pa" },
+      { sym: "\\phi_i", means: "fugacity coefficient of component i in the vapour, at T, P and y" },
+      { sym: "P", means: "pressure", unit: "Pa" },
+      { sym: "P_i^{sat}", means: "vapour pressure of pure component i", unit: "Pa" },
+      { sym: "T", means: "temperature", unit: "K" },
+      { sym: "\\alpha", means: "relative volatility of component 1 to component 2" },
+      { sym: "K_1", means: "K-value of the more volatile component" },
+      { sym: "K_2", means: "K-value of the other component" },
     ],
-    note: "That intersection is the Rachford-Rice equation, the one the "
-      + "engine solves numerically for the vapour fraction, solved with a "
-      + "ruler.  The engine gets the same point — which is what the check "
-      + "below compares.",
+  },
+  {
+    n: 5,
+    title: "Rachford-Rice equation",
+    body: "Substituting \\(y_i = K_i x_i\\) in the component balance gives "
+      + "\\(x_i = z_i/(1 + \\psi\\,(K_i - 1))\\).  The condition \\(\\sum_i (y_i - x_i) = 0\\) is then one "
+      + "equation in \\(\\psi\\), due to Rachford and Rice (1952).  At fixed K-values \\(g\\) decreases "
+      + "monotonically in \\(\\psi\\), so a root in \\([0, 1]\\) is unique.  The engine's isothermal flash "
+      + "(src/unitOperations/flash/IsothermalFlash.cpp) evaluates it in this order.  It computes the "
+      + "K-values at the current compositions.  It tests the phase: \\(g(0) = \\sum_i z_i (K_i - 1) \\le 0\\) "
+      + "is a liquid at or below its bubble point (regime subcooled liquid, \\(\\psi = 0\\)); otherwise "
+      + "\\(g(1) = \\sum_i z_i (K_i - 1)/K_i \\ge 0\\) is a vapour at or above its dew point (regime "
+      + "superheated vapor, \\(\\psi = 1\\)).  Between the two it solves \\(g(\\psi) = 0\\) by Newton's "
+      + "method bracketed in \\([0, 1]\\), starting at 0.5, to \\(|g| < 10^{-8}\\) in at most 50 "
+      + "iterations.  Where the Newton step \\(|g/g'|\\) at the accepted root exceeds \\(10^{-10}\\), the "
+      + "function is nearly flat and the residual alone leaves \\(\\psi\\) loose; the engine then locates "
+      + "the root by bisection of \\(g\\) on \\([0, 1]\\).  It forms \\(x_i\\) and \\(y_i = K_i x_i\\), "
+      + "re-evaluates the K-values at those compositions, and repeats; the outer iteration is accelerated "
+      + "by Wegstein's method except for an ideal package.  With a composition-dependent model a "
+      + "single-phase verdict of the first pass is confirmed against a trial phase iterated to its own "
+      + "composition.  The textbook statement is the single equation at given K-values; the phase test, "
+      + "the convergence on \\(\\psi\\) and the outer iteration are the engine's.  For a binary the "
+      + "equation is linear in \\(\\psi\\) and has the closed form given second, which is the lever rule "
+      + "written in K-values.",
+    formula: String.raw`g(\psi) = \sum_i \frac{z_i\,(K_i - 1)}{1 + \psi\,(K_i - 1)} = 0 \qquad \text{binary: } \psi = -\frac{z_1\,(K_1 - 1) + z_2\,(K_2 - 1)}{(K_1 - 1)\,(K_2 - 1)}`,
+    where: [
+      { sym: "g", means: "Rachford-Rice function, the sum of y_i − x_i" },
+      { sym: "\\psi", means: "vapour fraction V/F", unit: "mol/mol" },
+      { sym: "i", means: "component index" },
+      { sym: "z_i", means: "mole fraction of component i in the feed", unit: "mol/mol" },
+      { sym: "K_i", means: "K-value of component i" },
+      { sym: "z_1", means: "feed mole fraction of the more volatile component", unit: "mol/mol" },
+      { sym: "z_2", means: "feed mole fraction of the other component", unit: "mol/mol" },
+      { sym: "K_1", means: "K-value of the more volatile component" },
+      { sym: "K_2", means: "K-value of the other component" },
+    ],
+    note: "On the x-y diagram the root is the intersection of the operating line with the equilibrium "
+      + "curve.  The engine sums over the components present: a component with z = 0 is left out of g.",
+  },
+  {
+    n: 6,
+    title: "Bubble point and dew point",
+    body: "The bubble point of a liquid of composition \\(x\\) at pressure \\(P\\) is the temperature at "
+      + "which the first vapour forms: the vapour mole fractions \\(K_i x_i\\) sum to one.  The dew point "
+      + "of a vapour of composition \\(y\\) is the temperature at which the first liquid forms: the liquid "
+      + "mole fractions \\(y_i/K_i\\) sum to one.  A feed of composition \\(z\\) is two-phase between its "
+      + "bubble and dew temperatures, and the two conditions are the limits \\(g(0) = 0\\) and "
+      + "\\(g(1) = 0\\) of the Rachford-Rice function.  The engine solves the bubble temperature as one "
+      + "equation in \\(T\\) (BubblePoint::compute, src/unitOperations/saturation/BubblePoint.H): Newton's "
+      + "method in one variable with a bisection fall-back, the activity coefficients evaluated at the "
+      + "given liquid; the equilibrium vapour \\(y_i = K_i x_i\\) is returned with it.  The equilibrium "
+      + "curve of this chapter is that calculation at 51 liquid compositions.  The page obtains the dew "
+      + "temperature of the feed from the same rows, as the bubble temperature of the liquid whose "
+      + "equilibrium vapour has the feed composition; it solves no separate dew equation.  On the diagram "
+      + "the bubble point is the operating line at \\(\\psi = 0\\) and the dew point the line at "
+      + "\\(\\psi = 1\\).",
+    formula: String.raw`\text{bubble: } \sum_i K_i(T, P)\,x_i = 1 \qquad \text{dew: } \sum_i \frac{y_i}{K_i(T, P)} = 1`,
+    where: [
+      { sym: "i", means: "component index" },
+      { sym: "K_i", means: "K-value of component i" },
+      { sym: "T", means: "temperature", unit: "K" },
+      { sym: "P", means: "pressure", unit: "Pa" },
+      { sym: "x_i", means: "mole fraction of component i in the liquid", unit: "mol/mol" },
+      { sym: "y_i", means: "mole fraction of component i in the vapour", unit: "mol/mol" },
+    ],
   },
 ];
 
-/** The limits, all of them, in one home. */
+/** The limits, in one home. */
 export const FLASH_LIMITS: readonly LessonLimit[] = [
   {
     id: "binary",
-    title: "Binary only. The operating line is a line only for two components.",
-    body: "With three or more there is no x–y plane to draw it in, the "
-      + "intersection stops being a picture, and Rachford-Rice has to be "
-      + "solved as an equation rather than read off a page. Everything about "
-      + "the idea survives — equilibrium and the balance, both at once — but "
-      + "the construction does not. Do not leave this page thinking a "
-      + "multicomponent flash is a drawing.",
+    title: "Binary mixtures",
+    body: "The operating line is a line on a plane for two components only.  With three or more "
+      + "components the equilibrium and the balance are the same relations, the x-y plane is gone, and "
+      + "the Rachford-Rice equation is solved numerically, as the engine does for any number of "
+      + "components.",
   },
   {
     id: "ideal",
-    title: "This pair is ideal and monotone, chosen so the curve does not fight the lesson.",
-    body: "Benzene/toluene has no azeotrope: y*(x) stays above the diagonal "
-      + "the whole way, so the only thing moving is the operating line. A "
-      + "real non-ideal pair can cross the diagonal, and there the "
-      + "construction still works but the reading changes completely — the "
-      + "corpus carries one at props/compare/acetone01_ipa_water_azeotrope, "
-      + "whose azeotrope is a published anchor.  (Its sibling "
-      + "acetone04_acetone_water_vle is the opposite lesson: acetone/water "
-      + "has no azeotrope, and the case exists so a model that invents one "
-      + "is caught.)  "
-      + "An azeotropic curve is a better second case and a worse first one.",
+    title: "Ideal, zeotropic pair",
+    body: "Benzene and toluene form no azeotrope: y*(x) stays above the diagonal over the whole range, and "
+      + "the case declares an ideal solution and an ideal gas.  With a non-ideal pair the curve may cross "
+      + "the diagonal; the construction holds on either side of the crossing and the K-values depend on "
+      + "composition.  The corpus carries such a pair at props/compare/acetone01_ipa_water_azeotrope, "
+      + "whose azeotrope is a published anchor, and acetone and water, a zeotropic pair, at "
+      + "props/compare/acetone04_acetone_water_vle.",
   },
   {
     id: "interp",
-    title: "The construction interpolates LINEARLY between the engine's rows.",
-    body: "51 points, straight segments between them, no spline — a spline "
-      + "would overshoot near a sharp curvature and invent equilibrium the "
-      + "engine never computed. So the sampling is the resolution of every "
-      + "number read off this diagram, and the deviation against the engine's "
-      + "own flash below is the honest measure of it.",
+    title: "Linear interpolation between the engine's rows",
+    body: "The page interpolates linearly between the 51 rows of the engine's scan; a spline could "
+      + "overshoot where the curvature is sharp.  The spacing of the rows is the resolution of every "
+      + "composition and temperature read on the diagram, and the difference from the engine's own flash "
+      + "in the example of the Rachford-Rice section measures it.",
   },
   {
     id: "isothermal",
-    title: "Nothing here is an energy balance.",
-    body: "The flash temperature is read off the boiling locus at the "
-      + "converged liquid composition; it is not obtained from a duty. A real "
-      + "adiabatic flash solves the energy balance simultaneously and lands "
-      + "at a different temperature — Choupo has that operation "
-      + "(adiabaticFlash), and it is a different question from this one.",
+    title: "Energy balance",
+    body: "The flash temperature is read on the bubble-temperature locus at the liquid composition; the "
+      + "heat duty is outside this chapter.  An adiabatic flash solves the energy balance together with "
+      + "the two relations above and reaches a temperature fixed by the feed enthalpy; the engine has "
+      + "that operation (adiabaticFlash).",
   },
 ];
 
-/** The questions at the foot of the page (DEV.md 4c C158): drafts for
- *  Vitor's review, each testing a step and naming it. */
+/** The problems at the foot of the chapter; ids as before C535. */
 export const FLASH_QUIZ: readonly QuizQuestion[] = [
   {
     id: "one-stage", steps: [1],
-    q: "Why is the flash worth drawing before a column or an absorber?",
+    q: "Which statement defines an equilibrium flash?",
     options: [
-      "Everything harder is the same step performed again and again",
-      "It is the only separation with equilibrium",
-      "It needs no thermodynamics",
-      "It is always isothermal",
+      "A feed divided into a liquid and a vapour in equilibrium, withdrawn separately: one equilibrium stage",
+      "A feed divided into two streams of the feed composition",
+      "A vaporisation carried to completion at constant pressure",
+      "A cascade of stages with reflux",
     ],
     correct: 0,
-    feedback: "A flash is one drum on a P&ID: heat part of a liquid to "
-      + "boiling, equilibrate and separate the phases (step 1).",
+    feedback: "The two products of a flash are in equilibrium with each other, which makes the drum one "
+      + "equilibrium stage; a divider leaves the composition unchanged.",
   },
   {
-    id: "two-curves", steps: [2],
-    q: "Which two statements together fix the flash answer?",
+    id: "two-curves", steps: [1, 2],
+    q: "Which two relations together fix a binary flash at a given pressure and vapour fraction?",
     options: [
-      "The equilibrium curve y*(x) and the material balance, neither alone being enough",
+      "The equilibrium curve y*(x) and the material balance",
       "The energy balance and the momentum balance",
-      "The feed temperature and the pressure only",
-      "The vapour fraction alone",
+      "The feed temperature and the pressure",
+      "The vapour fraction and the feed composition",
     ],
     correct: 0,
-    feedback: "Equilibrium knows nothing about how much feed there is, and the "
-      + "balance knows nothing about the thermodynamics; together they give "
-      + "one answer on a monotone curve (step 2).",
+    feedback: "The equilibrium curve is independent of the feed, and the balance is independent of the "
+      + "thermodynamics; on a monotonic curve their intersection is a single point.",
   },
   {
-    id: "alpha-one", steps: [2],
-    q: "Suppose a mixture's relative volatility were 1 at every composition. What would the equilibrium curve and a flash do?",
+    id: "alpha-one", steps: [1, 4],
+    q: "A mixture has a relative volatility of 1 at every composition. Where is its equilibrium curve, and what does a flash produce?",
     options: [
-      "The curve would lie on the diagonal y = x, and boiling would not separate the pair at all",
-      "The curve would be vertical and the vapour would be pure",
-      "The curve would lie on the x axis and the liquid would be pure",
-      "Nothing changes; the relative volatility does not affect the curve",
+      "On the diagonal y = x; the vapour and the liquid have the feed composition",
+      "On the vertical axis; the vapour is pure",
+      "On the horizontal axis; the liquid is pure",
+      "Where it was; the relative volatility has no effect on the curve",
     ],
     correct: 0,
-    feedback: "With alpha = 1 the K-values of the two components are equal, so "
-      + "y = x everywhere: the vapour has the liquid's composition (step 2).",
+    feedback: "With a relative volatility of 1 the two K-values are equal, so y = x at every composition "
+      + "and the two products of a flash have the composition of the feed.",
   },
   {
-    id: "pivot", steps: [3],
-    q: "What happens to the balance line as the vapour fraction changes?",
+    id: "pivot", steps: [2],
+    q: "How does the operating line of a flash move as the vapour fraction changes at fixed feed composition?",
     options: [
-      "It pivots about the feed point (z, z) on the diagonal, with slope -L/V",
+      "It turns about the point (z, z) on the diagonal, with slope -L/V",
       "It moves parallel to itself",
       "It stays fixed",
-      "It becomes the equilibrium curve",
+      "It follows the equilibrium curve",
     ],
     correct: 0,
-    feedback: "As the vapour fraction goes to 0 the line turns vertical (the "
-      + "bubble point), and to 1 it turns horizontal (the dew point) "
-      + "(step 3).",
+    feedback: "The line passes through (z, z) for every vapour fraction; it is vertical at a vapour "
+      + "fraction of 0, the bubble point, and horizontal at 1, the dew point.",
   },
   {
-    id: "crossing", steps: [4],
-    q: "What is read at the crossing of the operating line and the equilibrium curve?",
+    id: "crossing", steps: [3, 5],
+    q: "What is read at the intersection of the operating line with the equilibrium curve?",
     options: [
-      "The liquid composition x on the horizontal axis and the vapour composition y on the vertical, the same answer as Rachford-Rice",
-      "The temperature of the drum",
+      "The liquid composition x on the horizontal axis and the vapour composition y on the vertical: the root of the Rachford-Rice equation",
+      "The heat duty of the drum",
       "The feed composition",
       "The pressure of the drum",
     ],
     correct: 0,
-    feedback: "That intersection is Rachford-Rice solved with a ruler, and the "
-      + "feed pivot splits the segment in the ratio of the products, the "
-      + "lever rule (step 4).",
+    feedback: "The intersection satisfies the balance and the equilibrium together, which is the root of "
+      + "the Rachford-Rice equation; the feed point divides the segment between x and y in the ratio of "
+      + "the products, the lever rule.",
   },
 ];
