@@ -1,6 +1,7 @@
 # C535 the door: what a student sees before opening a chapter
 
-> **STATUS: DESIGNED 2026-12-06 on branch `door-design`; nothing built.**  Step 3
+> **STATUS: DESIGNED 2026-12-06, REVIEWED the same day by an independent reviewer (verdict: build with changes); the
+> architect's decisions on the review are section 9 and override the sections they name.  Nothing built.**  Step 3
 > of the rollout of `c535-handbook-chapter.md` (its section 6).  Item C535
 > (BACKLOG.tsv:499).  Input: the owner's words on the published site, the second
 > external review, six simulated students
@@ -497,3 +498,54 @@ hand-over to Gates for the whole item, after the owner has seen the images.
    `families[].figure` field needs a line in its comparison was not read beyond
    `:270-334`.  If it does, that is a second request to Gates (slice F3 reads
    it first).
+
+## 9. The review, and the architect's decisions on it (2026-12-06)
+
+An independent reviewer answered D1 to D4 alone before reading this record
+(`review-phase1`), then checked every claim against the code (`review-phase2`;
+both kept in the session's scratch folder).  Its verdict: build, with changes.
+It agreed with D1 (the page is the unit) and with one home for the colours.
+It found, among others: in light mode the catalogue's own rule
+`.edutool-box { --sec: var(--teal-ink) }` comes after the theme's
+`[data-sec=...]` rule with the same specificity, so every shelf would stay
+teal; the D3 staleness test cannot work, because a case's golden file holds key
+results, not the plotted curve, and any unrelated re-record would turn it red;
+the Phase equilibrium figure is the page's algebra, not the engine's; the shelf
+count `.edutool-n` stays in `--muted` on a tinted band and fails 4.5:1 on all
+eleven dark bands; the site slices rest on another session's files without its
+answer.  The architect decides, by Gall's rule (build the smallest thing that
+gives the owner what he asked for, then grow it):
+
+1. **Built first: D1 in the app (slice A) and the catalogue's colours, grid and
+   weight (slice C).**  These are what the owner asked for: the colours of the
+   disciplines, every page findable, no empty cell.
+2. **D2 changes route.**  The one home stays `gui/src/ui/methods/sectionAccents.ts`.
+   The EduTools artefact generator (`bin/curate/method_tools.mjs`) publishes
+   the eleven accent pairs in `generated/methodTools.json`, which the site's
+   catalogue already reads; the catalogue's script sets `--sec-light` and
+   `--sec-dark` on each shelf from them, and its CSS picks one with the
+   media query the site already uses.  No hex enters `site/*.html`
+   (`check_site_hex`), and `gui/src/theme/tokens.json` and
+   `bin/curate/gen_theme.py`, another session's files, are not touched.
+   Moving the hues into the token system stays possible later, by that
+   session.  Where a shelf colour is used, the CSS writes
+   `var(--sec, var(--teal-ink))`, so no later rule can defeat it.
+3. **Contrast.**  Text on a tinted band is `--ink`, the shelf count included;
+   only marks (the left edge, the heading square) take the accent.
+4. **D3 waits.**  The figures come after the owner has seen slices A and C.
+   When they come: Drying, Pressure and flow, Heat (saying that the page slides
+   the cold curve) and Adsorption only; no Phase equilibrium figure; no
+   Distillation figure until its chapter is converted; a figure is held to
+   the values its case's golden file pins (the operating point, the utility
+   targets, the breakthrough times), not to a hash of that file; and
+   `method_tools.mjs` refuses an SVG outside the closed grammar.
+5. **Deferred:** ranking sections by the best hit (re-run the five look-ups
+   after slice A first); the chooser and the menu (`MenuBar.tsx`, outside the
+   territory; its methodsChrome test asserts the rule D1 abolishes and is
+   rewritten with it, later); the landing page's families grid
+   (`site/index.html`, not in this item); new blurbs (written chapter by
+   chapter as the rollout converts them).
+6. **Territory.**  Slice C touches only the catalogue's own parts of
+   `site/edutools.html` and of `bin/buildSite` (its static printer of the same
+   cards, lines about 341-386), announced on the board before it is built.
+
