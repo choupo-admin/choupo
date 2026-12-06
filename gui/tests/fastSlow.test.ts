@@ -48,9 +48,9 @@ import {
 } from "../src/case/fastSlow.js";
 import { texParses } from "../src/ui/methods/lessonTex.js";
 import {
-  FAST_SLOW_LIMITS, FAST_SLOW_PUZZLE, FAST_SLOW_STEPS, SIMPLE_LAWS, WINDOW_SENTENCE,
+  FAST_SLOW_LIMITS, FAST_SLOW_OPENING, FAST_SLOW_QUIZ, FAST_SLOW_STEPS, SIMPLE_LAWS, WINDOW_SENTENCE,
 } from "../src/ui/methods/fastSlowLesson.js";
-import { FAST_SLOW_TASK, FastSlowTool } from "../src/ui/methods/FastSlowTool.js";
+import { FastSlowTool, epsMaxFor, equilibriumGapEstimate } from "../src/ui/methods/FastSlowTool.js";
 import { METHOD_PATHS, METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import { witnessOutput } from "./witnessRead.js";
 
@@ -213,22 +213,99 @@ describe("fast-and-slow: the lesson", () => {
     }
   });
   it("uses no dash made of hyphens in its own prose", () => {
-    const prose = [FAST_SLOW_PUZZLE, FAST_SLOW_TASK, WINDOW_SENTENCE,
+    const prose = [FAST_SLOW_OPENING, WINDOW_SENTENCE,
       ...FAST_SLOW_STEPS.flatMap((s) => [s.body, s.note ?? "", ...(s.derivation ?? []).map((d) => d.step)]),
       ...FAST_SLOW_LIMITS.map((l) => l.body),
       ...SIMPLE_LAWS.flatMap((l) => [l.law, l.slaved, l.price])];
-    for (const p of prose) expect(p, p).not.toMatch(/ -- | - /);
+    for (const p of prose) expect(p.replace(/\\\(.*?\\\)/g, ""), p).not.toMatch(/ -- | - /);
   });
 });
 
-describe("fast-and-slow: the page", () => {
-  it("opens on the puzzle and the task, with no run started", () => {
-    const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(FastSlowTool)));
-    expect(html).toContain("Why");
-    expect(html).toContain("When the fast obeys the slow");
-    expect(html).toContain("which variables can I stop");
-    expect(html).toContain("So this is why correlations are simple");
-    expect(html).not.toContain("the engine is running");
+describe("fast-and-slow: the problems, answered by the closed forms", () => {
+  const Q = (id: string) => FAST_SLOW_QUIZ.find((q) => q.id === id)!;
+  const right = (id: string) => Q(id).options[Q(id).correct]!;
+  it("two tanks: 2400 and 60 mol at 2 mol/s", () => {
+    const tauS = 2400 / 2, tauF = 60 / 2, eps = tauF / tauS;
+    expect(eps).toBeCloseTo(0.025, 12);
+    expect(linearGapMax(eps)).toBeCloseTo(Number(right("small-tank")), 4);
+    const tStar = tauS * (eps * Math.log(1 / eps)) / (1 - eps);
+    expect(Math.round(tStar)).toBe(Number(right("time-of-gap").replace(" s", "")));
+  });
+  it("the largest gap sits at the stationary point of the closed-form difference", () => {
+    const eps = 0.05, d = (s: number) => eps * (Math.exp(-s) - Math.exp(-s / eps)) / (1 - eps);
+    const sStar = (eps * Math.log(1 / eps)) / (1 - eps);
+    expect(d(sStar)).toBeCloseTo(linearGapMax(eps), 12);
+    expect(d(sStar)).toBeGreaterThan(d(0.9 * sStar));
+    expect(d(sStar)).toBeGreaterThan(d(1.1 * sStar));
+  });
+  it("fast equilibrium: K = 3, eps = 0.002/0.3", () => {
+    const K = 3, kf = 0.3, k = 0.002;
+    expect(Math.pow(K / (1 + K), 2) * (k / kf)).toBeCloseTo(Number(right("equilibrium-gap")), 5);
+    expect(Math.abs(equilibriumGapEstimate(0.01) - 0.0064)).toBeLessThan(1e-12);
+  });
+  it("window: k1 = 2e-4 1/s at a 1 % tolerance", () => {
+    const eMax = epsMaxFor(0.01)!;
+    expect(linearGapMax(eMax)).toBeCloseTo(0.01, 10);
+    expect(eMax).toBeGreaterThan(0.01);
+    expect(2e-4 / eMax).toBeCloseTo(Number(right("window").replace(" 1/s", "")), 4);
+    expect(epsMaxFor(0.5)).toBeNull();
+  });
+  it("explicit steps: 0.5 1/s over 5000 s", () => {
+    expect(explicitStepsAtLeast(0.5, 5000)).toBe(Number(right("explicit-steps")));
+  });
+  it("RK4 stability polynomial is 1 in modulus at 2.785 on the real axis", () => {
+    const z = -2.785, R = 1 + z + z * z / 2 + z ** 3 / 6 + z ** 4 / 24;
+    expect(Math.abs(Math.abs(R) - 1)).toBeLessThan(2e-3);
+  });
+  it("equal time constants: 1/e", () => {
+    expect(Number(right("unit-ratio"))).toBeCloseTo(Math.exp(-1), 3);
+  });
+  it("the correct option does not always stand in the same place", () => {
+    expect(new Set(FAST_SLOW_QUIZ.map((q) => q.correct)).size).toBeGreaterThanOrEqual(3);
+  });
+});
+
+describe("fast-and-slow: the chapter", () => {
+  const SRC = readFileSync(new URL("../src/ui/methods/FastSlowTool.tsx", import.meta.url), "utf-8");
+  const LESSON = readFileSync(new URL("../src/ui/methods/fastSlowLesson.ts", import.meta.url), "utf-8");
+  const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(FastSlowTool)));
+  it("is a handbook chapter: the opening, the figure, the sections, the problems, the limits", () => {
+    expect(SRC).toContain('form: "handbook"');
+    expect(html).toContain("data-handbook-opening");
+    expect(html).toContain("Separation of time scales");
     for (const s of FAST_SLOW_STEPS) expect(html).toContain(s.title.slice(0, 18));
+    expect(html).toContain("Problems");
+    expect(html).toContain("Limits and sources");
+    for (const n of [1, 2, 3, 4, 5]) expect(html, `Example ${n}`).toContain(`Example ${n}.`);
+    for (const id of CASE_ORDER) expect(html).toContain(`data-case-figure="${id}"`);
+  });
+  it("draws the figure before the first section text", () => {
+    expect(html.indexOf("data-case-figure=\"tanks\"")).toBeLessThan(html.indexOf("Two tanks in series: size of the error"));
+  });
+  it("keeps no prediction gate, lead or anchor tag", () => {
+    expect(html).not.toContain("data-waits-for-prediction");
+    expect(SRC).not.toMatch(/gate\(|lead:|<LessonPredict|predictions:|lessonStepper/);
+  });
+  it("addresses the reader nowhere in its strings", () => {
+    for (const [name, text] of [["tool", SRC], ["lesson", LESSON]] as const) {
+      const lines = text.slice(text.indexOf("*/") + 2).split("\n")
+        .filter((l) => !/^\s*(\/\/|\*|\/\*)/.test(l) && !l.includes("{/*"));
+      const hit = lines.filter((l) => /\b(you|your|yours|yourself)\b/i.test(l));
+      expect(hit, `${name} addresses the reader`).toEqual([]);
+    }
+  });
+  it("draws no colour from a literal", () => {
+    expect(SRC).not.toMatch(/#[0-9a-fA-F]{6}\b/);
+  });
+  it("keeps the link to the pellet chapter, and the opening", () => {
+    expect(LESSON).toContain('tool: "thiele"');
+    expect(FAST_SLOW_OPENING).toContain("\\varepsilon");
+  });
+  it("has four to seven problems, each ending in a question mark with a worked answer", () => {
+    expect(FAST_SLOW_QUIZ.length).toBeGreaterThanOrEqual(4);
+    for (const q of FAST_SLOW_QUIZ) {
+      expect(q.q.trim().endsWith("?")).toBe(true);
+      expect(q.feedback).toMatch(/\d/);
+    }
   });
 });
