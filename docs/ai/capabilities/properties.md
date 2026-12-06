@@ -1,4 +1,4 @@
-# Capabilities: Properties, where a property comes from and measured property data
+# Capabilities: Property sources, measured data and case views (residue curves, petroleum cuts, estimates)
 
 A section of the capability index (`docs/ai/capabilities.md`, served at
 https://www.choupo.org/llm/capabilities.md), which explains the four answers

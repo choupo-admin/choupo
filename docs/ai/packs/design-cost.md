@@ -1,5 +1,7 @@
 # Pack: equipment sizing, costing and economics (CAPEX, OPEX, NPV)
 
+> If your tool cut this file short (about 13 KB), say so and ask the student to paste it (Copy button, https://www.choupo.org/llm/); do not continue on the part you did not read.
+
 budget: 3600 words (~5800 tokens)
 
 Read this pack when the design must say how BIG the equipment is, what it

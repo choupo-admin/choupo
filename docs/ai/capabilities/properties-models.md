@@ -1,4 +1,4 @@
-# Capabilities: Properties, thermodynamic models, phase diagrams and fits
+# Capabilities: Phase diagrams (ternary maps, envelopes), mixture models and fits (the `props` bench)
 
 A section of the capability index (`docs/ai/capabilities.md`, served at
 https://www.choupo.org/llm/capabilities.md), which explains the four answers

@@ -97,7 +97,7 @@ Section file: https://www.choupo.org/llm/capabilities/plant-design.md
 - Profitability: NPV, IRR, payback, sensitivity (cash flow, tornado)
 - Effluent (wastewater, cleaning effluent, waste)
 
-## Properties, thermodynamic models, phase diagrams and fits
+## Phase diagrams (ternary maps, envelopes), mixture models and fits (the `props` bench)
 
 Section file: https://www.choupo.org/llm/capabilities/properties-models.md
 
@@ -116,7 +116,7 @@ Section file: https://www.choupo.org/llm/capabilities/properties-models.md
 - Judging where a fitted activity model may be trusted (the ...)
 - Open programs that compute a property from the molecule (quantum ...)
 
-## Properties, where a property comes from and measured property data
+## Property sources, measured data and case views (residue curves, petroleum cuts, estimates)
 
 Section file: https://www.choupo.org/llm/capabilities/properties.md
 

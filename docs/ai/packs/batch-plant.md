@@ -1,5 +1,7 @@
 # Pack: a batch plant (tablets): batch plan, machines, clean utilities, quotes, crew
 
+> If your tool cut this file short (about 13 KB), say so and ask the student to paste it (Copy button, https://www.choupo.org/llm/); do not continue on the part you did not read.
+
 budget: 3700 words (~5920 tokens)
 
 Read this pack when the plant runs in LOTS (tablets, capsules, fine

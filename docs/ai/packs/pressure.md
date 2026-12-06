@@ -1,5 +1,7 @@
 # Pack: pressure changers (pump, compressor, turbine, valve, pipe)
 
+> If your tool cut this file short (about 13 KB), say so and ask the student to paste it (Copy button, https://www.choupo.org/llm/); do not continue on the part you did not read.
+
 budget: 1950 words (~3120 tokens)
 
 Read this pack when the design raises, lowers or loses pressure.  Binary:

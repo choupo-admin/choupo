@@ -370,7 +370,13 @@ pressures unless stated.
   evaporators, crystallisers, dryers, cyclones, pipes, storage tanks,
   adsorption, ion exchange — membranes: pack *membranes*; evaporators, crystallisers,
   dryers, cyclones: packs *heat* and *solids*; pipes and tanks: pack *pressure* and
-  *transient*; adsorption and ion exchange: no pack yet (read the tutorial cases, §9).
+  *transient*; adsorption: `fixedBedAdsorber` and `batchAdsorber` are batch vessels (pack
+  *transient*), `psa` and `tsaTwinBed` (cycle-averaged pairs) and `ionExchanger` are steady
+  units whose keys are in `registry-reference.md` (witnesses `steady/separation/psa01_h2_psa`,
+  `tsa01_co2_twin_bed`, `steady/membranes/membrane08_softened_scaling`).
+  Also steady units with no pack, keys in `registry-reference.md`: `coolingTower` (Merkel,
+  `steady/heat/coolingTower01_merkel`), `electricLoad` (shaft sink or generator on a turbine:
+  `steady/power/`), `agitatedVessel` (stirred-vessel power, `steady/hydraulics/agitation*`).
   Solid-dose placeholders (blender, press, packaging line) are `mixer` /
   `splitter` units: pack `batch-plant`.
 

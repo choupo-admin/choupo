@@ -1,5 +1,7 @@
 # Pack: a tablet plant from a drug and a dose
 
+> If your tool cut this file short (about 13 KB), say so and ask the student to paste it (Copy button, https://www.choupo.org/llm/); do not continue on the part you did not read.
+
 budget: 2100 words (~3360 tokens)
 
 Read this pack when the student wants a pharmaceutical solid-dose plant (tablets) for THEIR drug.
