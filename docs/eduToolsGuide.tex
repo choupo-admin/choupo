@@ -2765,11 +2765,22 @@ against the tree and holds the numbers the prose prints to the recorded run;
 the one reference, W\"achter and Biegler (2006), was verified on Crossref.
 \declaredanchor{sec:ip-barrier}
 
-\subsection*{From a database to binary parameters \quad(\code{tool=database-to-parameters})}
-Choupo's curation pipeline as a lesson: a ThermoML file is read in the
-browser (the same reader the curation tool is held to), the usable blocks
-are chosen, the NRTL pair is fitted by the engine's own rule, and the fit is
-graded with the cap a single laboratory or temperature cannot lift.
+\subsection*{Binary parameters from measured data \quad(\code{tool=database-to-parameters})}
+The regression of an NRTL binary pair on measured bubble points, written as a handbook chapter with a live engine.  The opening
+paragraph is the chapter's summary: the interaction term $\tau_{ij} = a_{ij} + b_{ij}/T$, the bubble-point relation
+$\sum_i K_i x_i = 1$ with $K_i = \gamma_i P_i^{\mathrm{sat}}/P$, and the grade taken on the largest residual.  The parity figure
+and its controls come next, drawn by the engine at once: the chapter's example file (synthetic values for ethanol and water) is
+regressed in the browser by \code{choupoProps} \code{fitParameters}, and a ThermoML file loaded from disk replaces it, read by the
+reader the curation tool is held to.  Then one section per quantity or method: the NRTL equation, the bubble-point relation,
+component identification, admissible data blocks, combination of laboratories, the objective function, the grade of a regression,
+the liquid-phase stability check, the content of a curated record, and the measurement types with the parameters they constrain.
+Where the engine's relation is not the textbook's, both are given and named: $b_{ij}$ in kelvin beside the energy difference
+$(g_{ij}-g_{jj})/RT$; the modified Raoult $K$-value that the ideal-gas declaration leaves beside the general form with the
+saturation fugacity coefficient and the Poynting factor; least squares followed by a minimax stage on the residual scaled by the
+stated expanded uncertainty, beside a weighted least-squares fit.  Five worked examples stand where their quantity is defined,
+computed on the block in hand: the interaction terms at the temperature of the block, the largest residual, the admission of the
+blocks of the file, the two stages, and the grade with its cap.  Five problems, optional, each with a hint and a second try, come
+last, before the limits and the references.  Nothing waits for an answer, and every number carries its origin mark.
 \declaredanchor{ch:criticals}
 
 \subsection*{From a sentence to a decision \quad(\code{tool=sentence-to-decision})}
@@ -3090,50 +3101,84 @@ of alternative sequences is run; thermally coupled and divided-wall arrangements
 Section~\ref{ch:column-network}.
 \declaredanchor{ch:column-network}
 
-\subsection{What a fitted model knows, and where it stops}\label{sec:edu-fitted-model-limits}
+\subsection*{The Mixtures family \quad(\code{family=mixtures})}
+Mixtures is read as one family of five chapters, in a handbook's order: \emph{Models} (\code{four-ways-mixture}), \emph{Local
+composition} (\code{local-composition}), \emph{UNIFAC} (\code{unifac-theory}), \emph{Regression} (\code{database-to-parameters}) and
+\emph{Validity} (\code{fitted-model-limits}); the order is a suggestion, not a lock.  Since 2026-12-06 they are handbook chapters
+(\file{docs/design/c535-handbook-chapter.md}): the opening paragraph is the summary, the figure and its controls follow at once, one
+section per quantity or model titled by it, worked examples where the quantity is defined, optional problems last, and nothing waits for
+an answer.  Each chapter states the engine's relation with its file and gives the textbook form beside it where they differ.
 
-\noindent\textit{\small Tool:} \code{tool=fitted-model-limits}; family Mixtures,
-chapter Limits (\code{family=mixtures} opens the family at its first chapter).
-\textit{\small Cases it reads:} recorded runs of scratch copies of
-\file{tutorials/props/compare/compare\_vle\_etoh\_water},
-\file{tutorials/props/scan/binary04\_tangent\_plane\_water\_nbutanol} and
-\file{tutorials/props/scan/ternary03\_lle\_water\_ethanol\_benzene}.
+\subsection*{Liquid-mixture models and the information each requires \quad(\code{tool=four-ways-mixture})}\label{sec:edu-four-ways-mixture}
+The models of a liquid mixture ordered by the information each requires about the pair, written as a handbook chapter with a live
+engine.  The opening paragraph is the chapter's summary: the ideal solution needs the pure-component vapour pressures, Wilson and NRTL
+constants regressed on the pair, UNIFAC the groups of the molecules, COSMO-SAC their $\sigma$-profiles, PC-SAFT molecular constants with
+an association scheme.  The figure comes next, drawn by the engine at once: the bubble temperature and the vapour composition of ethanol
+and water at 101.325\,kPa by four activity models (ideal solution, Wilson, NRTL, UNIFAC), \code{choupoProps} on
+\code{props/compare/compare\_vle\_etoh\_water}, against twelve measured points.  Then one section per quantity or model: the bubble
+temperature at fixed pressure ($\sum_i x_i\gamma_i P_i^{\mathrm{sat}} = P$ with an ideal-gas vapour, beside the general form with the
+fugacity coefficients and the Poynting factor), the thermodynamic consistency of the measured data (the area test as the
+\code{vleConsistency} operation evaluates it: trapezoids over the measured interior points, the most dilute measured point for the
+infinite-dilution value), the ideal solution, Wilson, NRTL, UNIFAC, COSMO-SAC, PC-SAFT, the azeotrope, the average absolute deviation and
+the selection of a model.  Five worked examples stand where their quantity is defined: three live (the area test, the azeotrope on each
+curve, the deviations) and two from stored runs of \code{fitNRTL02\_thermoml\_isobars} and \code{flash20\_ethanol\_water\_pcsaft}.
+COSMO-SAC and PC-SAFT are sections, not curves: the public tree carries synthetic $\sigma$-profiles, and PC-SAFT is an equation of state
+compared in a flash of its own.  The chapter states the origin of each pair record: the Wilson record of the case declares no source;
+the NRTL record was regressed on bubble temperatures and excess enthalpies from sixteen laboratories, not on the twelve points drawn.
+Optional problems come last, before the limits and the references.  Nothing waits for an answer, and every number carries its origin mark.
 
-\subsubsection*{The question}
+\subsection*{Local-composition models \quad(\code{tool=local-composition})}\label{sec:edu-local-composition}
+The Wilson, NRTL and UNIQUAC equations as a property handbook treats them, written as a handbook chapter with a live engine.  The opening
+paragraph is the chapter's summary: an activity-coefficient model is an expression for the molar excess Gibbs energy $g^E$, and the three
+build it on one relation, a local composition that differs from the bulk by a Boltzmann factor of an interaction energy.  The figure and
+its controls come next, drawn at once: $\gamma_1$ and $\gamma_2$ of acetone + methanol against liquid composition by the three models,
+three \code{propertyScan1D} operations of \code{choupoProps} on a scratch copy of \code{props/compare/compare\_activity\_etoh\_water}
+with the catalogue's own pair records; the temperature control re-runs the engine.  Then one section per quantity or model: the activity
+coefficient and $g^E$, the local composition, the Wilson equation ($\Lambda_{ij} = (V_j/V_i)\exp(-A_{ij}/RT)$, the volumes held at
+25~$^\circ$C), NRTL ($\tau_{ij} = a_{ij} + b_{ij}/T$), UNIQUAC ($\tau_{ij} = \exp[-(a_{ij} + b_{ij}T + c_{ij}T^2)/T]$, $z = 10$),
+liquid--liquid separation (the Wilson Gibbs energy of mixing is convex for every pair of parameters), the neutral value the engine
+substitutes for a pair without parameters and where a case authorises it, and the choice of model.  Each relation is stated as the engine
+evaluates it (\code{Wilson.cpp}, \code{NRTL.cpp}, \code{UNIQUAC.cpp}), with the textbook form beside it where they differ.  Seven worked
+examples stand where their quantity is defined; three of them set the page's evaluation of an equation, from the records, beside the
+engine's row.  Optional problems and the limits close the chapter.
 
-\emph{I have an activity model whose parameters were fitted to measurements.  For
-which questions may I trust its answer?}
+\subsection*{UNIFAC \quad(\code{tool=unifac-theory})}\label{sec:edu-unifac-theory}
+The activity coefficients of a liquid mixture estimated from the structural groups of its molecules, written as a handbook chapter
+with a live engine.  The opening paragraph is the summary: the liquid as a solution of groups, a volume and an area parameter per
+group, one interaction parameter per ordered pair of main groups, and $\ln\gamma_i = \ln\gamma_i^{C} + \ln\gamma_i^{R}$.  The figure
+follows at once: $\gamma_1$ and $\gamma_2$ against liquid composition at the temperature set, computed by \code{choupoProps}
+(\code{propertyScan1D}, \code{model UNIFAC}) in a scratch copy of \code{props/compare/compare\_vle\_etoh\_water}, for four pairs.
+One section per quantity, each relation as \file{src/thermo/activityCoefficient/UNIFAC.cpp} evaluates it: group volume and area
+parameters, the combinatorial part (the ratios $\phi_i/x_i$ and $\theta_i/\phi_i$ formed directly, finite at $x_i = 0$), the group
+interaction parameter with $\Psi_{mn} = \exp(-a_{mn}/T)$, the group activity coefficient, the residual part, the activity coefficient
+at infinite dilution, and unlisted parameters.  Seven worked examples stand where their quantity is defined.  The engine publishes
+$\gamma$ and no intermediate, so $r$, $q$, the group fractions, $\Psi$, $\ln\Gamma$ and the two parts of $\ln\gamma$ are the page's
+arithmetic on the catalogue's own records, marked as such, and Example 5 sets the result beside the engine's.  Example 7 runs ethyl
+acetate with perfluorooctane, whose main-group pair the published table does not list, and prints the engine's advisory.  Four
+problems, optional, come last, before the limits and the references.  Nothing waits for an answer, and every number carries its
+origin mark.
 
-Five steps and four cards.  \textbf{Card~1, the data first:} the engine's
-\code{vleConsistency} operation on the measured ethanol and water set a shipped
-case carries: the area test, its allowance, the verdict and the slope residual of
-the point test; no model enters.  \textbf{Card~2, the ladder:} the three catalogue
-pairs of the worked example, what each was fitted to, the window its record
-declares, and how far the example's temperature lies outside it.
-\textbf{Card~3, a change of kind:} the trace activity coefficients of ethanol in
-water and in benzene from the engine, their ratio, the engine's own
-liquid--liquid scan of the ternary on those pairs, and two measured partitions.
-\textbf{Card~4, the worked example:} a ternary fit with pairs alone and with
-ternary terms, against a fitted and a held-out set of tie lines, with a selector
-that walks the values of the non-randomness factor that were tried.
-
-\subsubsection*{Where the numbers come from}
-
-Cards~1 to~3 are recorded engine runs
-(\file{bin/curate/c551\_fitted\_model\_limits\_table.py}); the percentages and
-ratios are the page's arithmetic.  Card~4 is \emph{not} an engine run: it is a fit
-made outside the engine by the architect, transcribed with its sources into
-\file{gui/src/case/fittedModelLimitsRecorded.json}, and the card says so.  The
-selector runs nothing.
-
-\subsubsection*{What this tool does not carry}
-
-One mixture at one temperature stands for the general ladder.  The point test is
-the constant-temperature form applied to constant-pressure data.  The measured tie
-lines are not reproduced, only the deviations the architect's note gives.  The
-1942 reference is identified by its authors and subject.  The first four chapters
-of the Mixtures family are pages that existed before the family and are not yet on
-its skeleton.
+\subsection*{Validity of fitted activity-coefficient models \quad(\code{tool=fitted-model-limits})}\label{sec:edu-fitted-model-limits}
+The uses that the data behind a regressed activity model support, written as a handbook chapter with a live engine; a chapter of the
+Mixtures family.  The opening paragraph is the summary: inside the fitted set a model interpolates with about the residual of its
+regression, outside it the regression gives no bound, and a use is judged by the Gibbs-Duhem test of the data, the window the pair record
+declares, the infinite-dilution limit, the Gibbs-Helmholtz relation $\partial\ln\gamma_i/\partial T = -\bar h_i^{E}/(RT^{2})$, pair
+additivity, and the liquid-liquid partition $D = \gamma^{\mathrm{aq}}/\gamma^{\mathrm{org}}$.  The figure comes next, drawn at once: the
+partition of ethanol between water and benzene at 298.15\,K as measured (two laboratories), as the engine computes it from three catalogue
+pairs, and as it computes it from the shipped set with ternary terms.  Then one section per quantity or method, titled by it: fitted
+parameters and their data, thermodynamic consistency of measured data, extrapolation in composition, extrapolation in temperature, from
+binary pairs to a ternary, liquid-liquid partition from vapour-liquid parameters, ternary terms and the spread of the measurements.  Each
+gives the relation as the engine evaluates it (\file{src/thermo/activityCoefficient/NRTL.cpp},
+\file{src/propertyOps/VleConsistency.cpp}) and its validity.  Where the engine's relation is not the textbook's, both are given: the area
+test is a trapezoidal sum over the measured span, not the integral from 0 to 1; the activity coefficients of the test come from modified
+Raoult's law; the point test is the isothermal form on isobaric data; the extended NRTL adds to $\tau_{ij}$ a part linear in the mole
+fraction of the third component.  Seven worked examples stand where their quantity is defined.  Two run shipped cases when the page opens
+(\code{props/compare/compare\_vle\_etoh\_water}, its \code{vleConsistency} operation; \code{props/scan/nrtl\_ternary\_ethanol\_water\_benzene},
+five tie-line flashes, three fitted and two held out), with the stored result of the same case shown until the run finishes.  Three are
+stored runs of scratch copies of shipped cases with the model replaced (\file{bin/curate/c551\_fitted\_model\_limits\_table.py}, engine
+commit recorded).  One is the architect's note on the regression (the values of the non-randomness factor tried, the third liquid, the
+plait point), marked as a reference.  Five problems, optional, come last, before the limits and the references.  Nothing waits for an
+answer, and every number carries its origin mark.
 \declaredanchor{ch:fitted-model-limits}
 
 \subsection{Heating and cooling utilities}\label{sec:edu-utilities-heat-quality}
@@ -3269,32 +3314,35 @@ thickness against a frame.  References: Ruth (1935), Geankoplis, Hersel and Lepe
 McCabe, Smith and Harriott (7th ed.).  Theory: Section~\ref{sec:cakeFilter-batchPress}.
 \declaredanchor{sec:cakeFilter-batchPress}
 
-\subsection*{How many phases? Gibbs energy and the tangent plane \quad(\code{tool=how-many-phases})}\label{sec:edu-how-many-phases}
-A solver has found two liquids with equal activities in both components: is that the answer?  Equal fugacities are
-only \emph{necessary} at fixed $T$ and $P$.  The trivial pair ($x'=x''$, $K_i=1$) meets them at every composition, a
-split that is only a local minimum can meet them, and so can a split into the wrong number of phases; equilibrium is
-the \emph{global} minimum of $G$, and Michelsen's tangent-plane test decides whether a phase is absent from an answer.
-Five steps and five cards on water and 1-butanol at 298.15~K and 1~bar (the cited UNIQUAC set of
-\code{binary01\_lle\_water\_nbutanol}), every curve a table of the engine's own run, in the browser, of
-\code{binary04\_tangent\_plane\_water\_nbutanol}: \code{propertyScanBinary} with its optional \code{stability} block.
-\emph{Card 1} draws $g_\mathrm{mix}/RT = x_1\ln a_1 + x_2\ln a_2$ from the \code{gmix} table, the curve with two
-humps.  \emph{Card 2} adds the common tangent through the two liquids of the flash ($x_1 = 0.5100$ and $0.9808$) and a
-slider for the feed $z$ (stepping on the engine's 100 nodes): inside the gap the feed splits, the lever rule gives the
-fractions (0.384 and 0.616 at $z = 0.80$, equal to the flash's own) and the mixture's $G$ falls to the tangent;
-outside it stays one liquid.  \emph{Card 3} draws $a_1(x_1)$ and $a_2(x_1)$ and the four solutions of equal activities:
-the trivial pair, the engine's pair (equal activities in the two liquids to the flash's tolerance), the pair read off
-the sampled curves, and the same pair for a feed outside the gap, whose fractions are negative or above one (the wrong
-number of phases); it says why a Newton method on these equations can land on the trivial one and cites the lines of
-\code{IsothermalFlash.cpp} that minimise $G$ instead.  \emph{Card 4} plots Michelsen's distance
-$\mathrm{tm}(y) = \sum_i y_i[\ln a_i(y) - \ln a_i(z)]$ for the slider's feed with its stationary points marked: below
-zero anywhere means unstable.  For the engine's declared feed ($z = 0.80$) the page's $\mathrm{tm}$ equals the engine's
-\code{tpd} table to $10^{-9}$, goes down to $-0.0359$ on the grid, and the engine's own \code{michelsenTPD} returns
-$-0.0366$ (its modified form, $1 - \sum Y$ at a stationary point) at $y_1 = 0.982$.  \emph{Card 5} quotes the log of the
-flash: its Michelsen line and the two phases it found, equal to card 2's.  Limits stated on the page: one binary on one
-liquid surface (this binary has the trivial and the true solution and no local split), a grid reading near the binodal
-ends, one declared feed for the engine's test, and the two forms of $\mathrm{tm}$ quoted separately.  References:
-Michelsen (1982, Parts I and II; the paper was not read for this page and is cited as the origin of the criterion) and
-Winkelman, Kraai and Heeres (2009) for the UNIQUAC set.  Theory: Section~\ref{sec:tangent-plane}.
+\subsection*{The Phase equilibrium family \quad(\code{family=phase-equilibrium})}
+Phase equilibrium is read as one family of two chapters: \emph{Cubic roots} (\code{two-roots}), one pure fluid on a cubic equation of
+state, and \emph{Stability} (\code{how-many-phases}), a liquid mixture and the tangent plane.  Since 2026-12-06 both are handbook
+chapters in the form of the other families.
+
+\subsection*{Phase stability and the tangent plane \quad(\code{tool=how-many-phases})}\label{sec:edu-how-many-phases}
+The stability of a liquid mixture at fixed $T$ and $P$, written as a handbook chapter with a live engine, on water and
+1-butanol at 298.15~K and 1~bar (the cited UNIQUAC set of \code{binary01\_lle\_water\_nbutanol}).  Every curve is a table
+of the engine's run, in the browser, of \code{binary04\_tangent\_plane\_water\_nbutanol}: \code{propertyScanBinary} with
+its \code{stability} block.  The figure stands first: $g_\mathrm{mix}/RT$ against $x_1$, the common tangent through the
+two liquids of the flash ($x_1 = 0.5100$ and $0.9808$), the feed $z$ of the control (stepping on the engine's 99 interior
+nodes) and the tangent at the feed.  One section per quantity follows, each with a worked example on the same run:
+the Gibbs energy of mixing, $g = x_1\ln a_1 + x_2\ln a_2$; the common tangent and the lever rule (fractions 0.384 and
+0.616 at $z = 0.80$, equal to the flash's own, and a fall of $0.0289\,RT$ per mole of feed, which the flash's log prints
+as $G/RT$ of the feed and of the pair); the equal-activity conditions and their trivial solution $K_i = 1$; local
+stability and the spinodal compositions, read by second differences of the engine's $g$ (between 0.67 and 0.68, and
+between 0.94 and 0.95), with the metastable feeds between binodal and spinodal; the tangent-plane distance
+$\mathrm{tm}(y) = \sum_i y_i[\ln a_i(y) - \ln a_i(z)]$, equal to the engine's \code{tpd} table for the declared feed;
+the engine's stability test as \code{StabilityTest.cpp} evaluates it; and the liquid-liquid flash of
+\code{IsothermalFlash.cpp}.  Where the engine's relation is not the textbook's, both are given: the test works on mole
+numbers $Y_i$ with the modified distance
+$\mathrm{tm}_\mathrm{eng} = 1 + S[\mathrm{tm}(y) + \ln S - 1] \ge 1 - \exp[-\mathrm{tm}(y)]$, $S = \sum_i Y_i$, keeps the
+lowest value over every iterate, decides at $-10^{-3}$ and reports a marginal band down to $-10^{-8}$ ($-0.0366$ at
+$y_1 = 0.982$ for the declared feed); the flash tests the feed, minimises $G$ by a multi-start simplex search, refines
+the pair by Newton's method on the equal-activity equations and verifies it before publishing.  Six problems, optional.
+Limits stated on the page: one binary on one liquid surface, a grid reading near the binodal and spinodal compositions,
+one declared feed for the engine's test, and the two forms of the distance quoted separately.  References: Michelsen
+(1982, Parts I and II; the paper was not read for this page and is cited as the origin of the criterion) and Winkelman,
+Kraai and Heeres (2009) for the UNIQUAC set.  Theory: Section~\ref{sec:tangent-plane}.
 \declaredanchor{sec:tangent-plane}
 
 \subsection*{Roots of a cubic equation of state \quad(\code{tool=two-roots})}\label{sec:edu-two-roots}

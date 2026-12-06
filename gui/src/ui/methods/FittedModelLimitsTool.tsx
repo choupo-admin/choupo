@@ -105,7 +105,7 @@ function RunStatus({ err }: { err: string | null }): JSX.Element | null {
   );
 }
 
-const BH = "#1c7ed6", VF = "#e8590c", PAIRS = "#868e96", SET = "#2f9e44";
+const BH = "var(--mantine-color-blue-7)", VF = "var(--mantine-color-orange-8)", PAIRS = "var(--mantine-color-gray-6)", SET = "var(--mantine-color-green-8)";
 
 export function FittedModelLimitsTool(): JSX.Element {
   const [alpha, setAlpha] = useState<string>(String(MEASUREMENT.chosenAlphaEB));

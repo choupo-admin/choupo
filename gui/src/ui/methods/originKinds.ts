@@ -106,7 +106,7 @@ export const ORIGIN_WORDS: Readonly<Record<OriginKind, string>> = {
  *  chapter wears the same top (C535 rollout, 2026-12-06, delegated by the
  *  owner after he saw Drying: Heat).  Every other family renders the kind
  *  names exactly as before. */
-export const STUDENT_WORDS_FAMILIES: readonly string[] = ["drying", "heat", "pressure-and-flow", "absorption-extraction", "adsorption", "distillation"];
+export const STUDENT_WORDS_FAMILIES: readonly string[] = ["drying", "heat", "pressure-and-flow", "absorption-extraction", "adsorption", "distillation", "mixtures", "phase-equilibrium"];
 
 export type OriginWordsMode = "kinds" | "words";
 

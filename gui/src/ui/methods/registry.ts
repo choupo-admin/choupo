@@ -243,8 +243,8 @@ export const METHOD_PATHS: MethodPath[] = [
     intro: "From the meaning of the degree sign to how a Gibbs reactor finds its answer.",
     steps: [
       { tool: "standard-state", why: "What the degree sign fixes, and what it leaves open." },
-      { tool: "four-ways-mixture", why: "Four ways to price one mixture, ordered by what each model knew beforehand." },
-      { tool: "local-composition", why: "Wilson, NRTL and UNIQUAC derived as one idea carried three distances." },
+      { tool: "four-ways-mixture", why: "Mixture models by the information each requires, compared on measured data." },
+      { tool: "local-composition", why: "Wilson, NRTL and UNIQUAC: activity coefficients from a local-composition excess Gibbs energy." },
       { tool: "equilibrium-landscapes", why: "What an equilibrium can reach, read from the thermicity and the mole change." },
       { tool: "element-potential", why: "How the engine solves it: one potential per element instead of one unknown per species." },
     ],
@@ -260,13 +260,13 @@ export const METHOD_PATHS: MethodPath[] = [
       { tool: "property-origins", why: "Measured, fitted or estimated: how an estimate is made and what it costs." },
       { tool: "property-data-sources", why: "Where a measured value is found, how it is cited, and whether it may be published." },
       { tool: "property-trust", why: "Test a record against itself before you believe it." },
-      { tool: "local-composition", why: "The models whose parameters the data will fix: Wilson, NRTL, UNIQUAC." },
+      { tool: "local-composition", why: "The models whose binary parameters the data fix: Wilson, NRTL, UNIQUAC." },
       { tool: "least-squares", why: "How a parameter is fitted to measurements, and what the fit can and cannot tell." },
-      { tool: "database-to-parameters", why: "A ThermoML file becomes an NRTL pair: the curation pipeline's rule, run by the engine on your own file." },
+      { tool: "database-to-parameters", why: "A ThermoML block becomes an NRTL pair: the curation pipeline's rule, run by the engine in the browser." },
       { tool: "sentence-to-decision", why: "One worked example, from a request in plain language to a decision you can defend: the data, the fit, the held-out test and the verdict in context." },
       { tool: "sle-pair", why: "Fit a pair to how much solid dissolves, and see which end of the composition range solubility fixes." },
       { tool: "salt-mixing", why: "Fit Pitzer mixing parameters to a measured two-salt solubility curve, and hold other temperatures out." },
-      { tool: "four-ways-mixture", why: "What a fitted pair buys against the predictive models, graded on measured data." },
+      { tool: "four-ways-mixture", why: "Mixture models by the information each requires, compared on measured data." },
     ],
   },
   {
@@ -372,22 +372,22 @@ export const METHOD_FAMILIES: readonly MethodPath[] = [
     //  (lessonDocument.tsx).  Limits is.
     id: "mixtures",
     title: "Mixtures",
-    intro: "From the kinds of model that price a liquid mixture, to the local-composition idea, a pair predicted from groups, a pair fitted to measurements, and where a fitted model stops being trustworthy.",
+    intro: "Five chapters in a handbook's order: liquid-mixture models by the information each requires, the local-composition equations, UNIFAC, the regression of a pair on measured data, and the validity of a fitted model.",
     steps: [
-      { tool: "four-ways-mixture", label: "Models", why: "Four ways to price one mixture, by what each knew beforehand." },
-      { tool: "local-composition", label: "Derive", why: "Wilson, NRTL and UNIQUAC as one idea carried three distances." },
-      { tool: "unifac-theory", label: "Predict", why: "A pair nobody measured, from its groups." },
-      { tool: "database-to-parameters", label: "Fit", why: "Measured data become an NRTL pair, graded." },
-      { tool: "fitted-model-limits", label: "Limits", why: "Where a fitted model may be trusted, and where it stops." },
+      { tool: "four-ways-mixture", label: "Models", why: "Six liquid-mixture models by the information each requires; four evaluated against measured data." },
+      { tool: "local-composition", label: "Local composition", why: "Three excess Gibbs energy models built on one local-composition relation." },
+      { tool: "unifac-theory", label: "UNIFAC", why: "Activity coefficients from the groups of the molecules, with no data of the pair." },
+      { tool: "database-to-parameters", label: "Regression", why: "An NRTL pair regressed on measured bubble points, with its grade." },
+      { tool: "fitted-model-limits", label: "Validity", why: "Consistency of the data, fit windows, extrapolation, and the partition between two liquids." },
     ],
   },
   {
     id: "phase-equilibrium",
     title: "Phase equilibrium",
-    intro: "From one pure fluid, whose equation of state gives a liquid root and a vapour root, to a mixture, where equal fugacities are not yet proof of the phases present.",
+    intro: "Two chapters: the roots of a cubic equation of state for one pure fluid, and the stability of a liquid mixture by the tangent plane.",
     steps: [
       { tool: "two-roots", label: "Cubic roots", why: "One pure fluid on a cubic: isotherm, spinodals, saturation pressure, metastable states, the root the engine returns." },
-      { tool: "how-many-phases", label: "Stability", why: "A mixture: the Gibbs energy, the tangent plane, and a phase that is absent from an answer." },
+      { tool: "how-many-phases", label: "Stability", why: "Gibbs energy of mixing, the tangent-plane distance and the liquid-liquid split of a binary mixture." },
     ],
   },
   {
@@ -751,21 +751,12 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  lesson, and its rule run by the engine on a ThermoML file the student
     //  loads (gui/src/case/thermomlReader.ts, held to bin/choupo-thermoml).
     //  After least-squares on the shelf and on the path.
-    id: "database-to-parameters", level: "advanced", blurb: "Turn a ThermoML file into an NRTL pair, and grade it.",
-    label: "From a database to binary parameters",
+    id: "database-to-parameters", level: "advanced", blurb: "Regress an NRTL pair on measured bubble points, and grade it.",
+    label: "Binary parameters from measured data",
     discipline: "Property data & parameters",
     kind: "notes", status: "live",
     origins: ["engine", "page", "reference"],
-    teaches: "How a binary pair is made from measurements, as Choupo's "
-      + "curation pipeline makes it: name the pair by InChIKey, choose the "
-      + "usable blocks (bubble temperature at a stated pressure, or bubble "
-      + "pressure at a stated temperature, an uncertainty on every point), "
-      + "fit every laboratory together, discard outliers by name, least "
-      + "squares then the largest error, the graded acceptance and the cap "
-      + "on a clean that one temperature or one laboratory cannot earn, the "
-      + "one-liquid check, and what a record does not prove; a map of which "
-      + "measurement constrains which parameter; and a live fit of your own "
-      + "ThermoML file by the engine.",
+    teaches: "The regression of an NRTL binary pair on measured bubble points, as the engine and the curation pipeline carry it out: the NRTL equation with b in kelvin; the bubble-point relation with the modified Raoult K-value of an ideal-gas vapour; the join of archive compounds to catalogue components by InChIKey; the admissible blocks; every laboratory regressed together; least squares, then the largest scaled residual; the grade on the largest residual and the cap of a single temperature or laboratory; the liquid-phase stability check; what a curated record establishes; which measurement constrains which parameter. The example file, or a ThermoML file loaded from disk, is regressed by the engine in the browser.",
     theory: "ch:fittable",
   },
   {
@@ -798,24 +789,17 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  own validation block; PC-SAFT and COSMO-SAC carry their honest
     //  cards (the twin-flash cost; the synthetic-surrogate licence
     //  posture) instead of rows an AAD table could not defend.
-    id: "four-ways-mixture", level: "advanced", blurb: "Compare four ways of pricing one mixture, by what each knew.",
+    id: "four-ways-mixture", level: "advanced", blurb: "Liquid-mixture models, ordered by the information each requires about a pair.",
     //  THE MODELS ARE IN THE LABEL, not only in `teaches`.  "Four ways to
     //  price a mixture" is a good title and a bad index entry: a reader
     //  looking for PC-SAFT scanned the Thermodynamics shelf, saw no model
     //  named anywhere in it, and concluded the models were not taught.
     //  They were, on this page and the next one up.
-    label: "Four ways to price a mixture (NRTL · UNIFAC · COSMO-SAC · PC-SAFT)",
+    label: "Mixture models by the information they require (NRTL · UNIFAC · COSMO-SAC · PC-SAFT)",
     discipline: "Thermodynamics",
     kind: "notes", status: "live",
     origins: ["engine", "reference"],
-    teaches: "That every mixture model answers one question -- what did it "
-      + "KNOW about this pair before it priced it: nothing (ideal), the "
-      + "pair's own measured data (Wilson/NRTL), the groups (UNIFAC), the "
-      + "quantum charge surface (COSMO-SAC), or molecular theory with "
-      + "association (PC-SAFT).  The engine grades four of them against "
-      + "12 measured ethanol/water points live; a fit wins where its "
-      + "evidence was taken and loses where it was not, and the "
-      + "predictive rungs buy reach at a price the page shows in kelvin.",
+    teaches: "Liquid-mixture models ordered by the information each requires about the pair: pure-component vapour pressures (ideal solution), constants regressed on the pair (Wilson, NRTL), groups (UNIFAC), sigma-profiles (COSMO-SAC), molecular constants with an association scheme (PC-SAFT).  Four are evaluated live on ethanol and water at 101.325 kPa against measured points, after an area test of the data; a fitted pair holds over the data it was regressed on.",
     theory: "ch:pcsaft",
   },
   {
@@ -857,24 +841,12 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  Wilson, NRTL and UNIQUAC share a trunk (local composition, Boltzmann
     //  weighting); three pages would repeat it three times and bury what
     //  actually separates them, which is what each is willing to pay for.
-    id: "local-composition", level: "advanced", blurb: "See Wilson, NRTL and UNIQUAC as one idea at three distances.",
-    label: "Local composition, derived (Wilson · NRTL · UNIQUAC)",
+    id: "local-composition", level: "advanced", blurb: "Wilson, NRTL and UNIQUAC: the equations as the engine evaluates them.",
+    label: "Local-composition models (Wilson · NRTL · UNIQUAC)",
     discipline: "Thermodynamics",
     kind: "notes", status: "live",
-    origins: ["page"],
-    teaches: "That Wilson, NRTL and UNIQUAC are one idea carried three "
-      + "distances -- a molecule's neighbourhood is not the bulk "
-      + "composition -- and that each exists because of something the "
-      + "previous one could not do: Wilson STRUCTURALLY cannot produce a "
-      + "liquid-liquid split, NRTL buys that with a third parameter, "
-      + "UNIQUAC separates size from energy and opens the door UNIFAC "
-      + "walks through.  Every equation cited to the engine line that runs "
-      + "it, every assumption named where it is made -- including the one "
-      + "an implementation has to make, that a pair with no parameters "
-      + "does not fail but runs on a SUBSTITUTED neutral value (tau = 0 in "
-      + "NRTL, Lambda = 1 set directly in Wilson, which zero energy alone "
-      + "would not give), whose binary is then ideal -- announced and "
-      + "refused unless the case authorised it.",
+    origins: ["engine", "page", "assumption"],
+    teaches: "The activity coefficient and the excess Gibbs energy; the local-composition relation; the Wilson, NRTL and UNIQUAC equations as the engine evaluates them, each beside its textbook form, worked on acetone + methanol with the catalogue's records; why the Wilson equation gives one liquid phase only; what the engine substitutes for a pair without parameters, and where a case authorises it; the choice among the three.",
     theory: "ch:activity",
   },
   {
@@ -883,20 +855,12 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  re-deriving the lattice a third time would teach that they are
     //  unrelated.  Points at sec:unifac, which already exists -- checked
     //  before writing the field, after the COSMO-SAC draft invented one.
-    id: "unifac-theory", level: "advanced", blurb: "Predict a binary pair nobody measured, from its groups.",
-    label: "UNIFAC, derived (a pair nobody has measured)",
+    id: "unifac-theory", level: "advanced", blurb: "Activity coefficients of a liquid mixture from its structural groups.",
+    label: "UNIFAC (activity coefficients from groups)",
     discipline: "Thermodynamics",
     kind: "notes", status: "live",
-    origins: [],
-    teaches: "That UNIFAC is not a new theory but UNIQUAC's residual term "
-      + "moved one level down, from molecules to their groups: r and q "
-      + "assembled from group counts, a liquid treated as a solution OF "
-      + "GROUPS, one interaction number per ordered main-group pair, and "
-      + "the pure-minus-mixture subtraction that makes a group activity "
-      + "into an activity coefficient.  And that its ideal fallback is a "
-      + "DIFFERENT failure from NRTL's despite identical arithmetic -- "
-      + "NRTL's gap is nobody fitted your pair and closes with data, "
-      + "UNIFAC's is a hole in the published table and does not.",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "The UNIFAC activity coefficient as the engine evaluates it: molecular r and q summed from group parameters, the Staverman-Guggenheim combinatorial part, one interaction parameter per ordered main-group pair entering as Psi = exp(-a/T), the group activity coefficient, and the residual part as the change of each group from the pure liquid to the mixture.  Seven worked examples on a live engine scan, with a hand calculation set beside the engine's gamma, and the engine's treatment of a main-group pair the published table does not list.",
     theory: "sec:unifac",
   },
   {
@@ -1038,27 +1002,17 @@ export const METHOD_TOOLS: MethodTool[] = [
     theory: "ch:flash",
   },
   //  C551 (2026-11-30): the LIMITS of a fitted activity model, chapter Limits of
-  //  the Mixtures family.  Engine cards are recorded choupoProps runs
-  //  (bin/curate/c551_fitted_model_limits_table.py); the last card is a ternary
-  //  fit made OUTSIDE the engine by the architect, recorded with its sources,
-  //  and the page says so.  gui/src/case/fittedModelLimits.ts holds the arithmetic.
+  //  the Mixtures family.  Since 2026-12-06 a handbook chapter:
+  //  Examples 2 and 6 run shipped cases live; Examples 3 to 5 are recorded runs
+  //  (bin/curate/c551_fitted_model_limits_table.py, engine commit in the record);
+  //  Example 7 is the architect's note on the regression, marked as a reference.  gui/src/case/fittedModelLimits.ts holds the arithmetic.
   {
-    id: "fitted-model-limits", level: "core", blurb: "Where a fitted mixture model may be trusted, and where it stops.",
-    label: "What a fitted model knows, and where it stops",
+    id: "fitted-model-limits", level: "core", blurb: "Tests and limits for the use of a fitted activity-coefficient model.",
+    label: "Validity of fitted activity-coefficient models",
     discipline: "Thermodynamics", kind: "construction", status: "live",
     origins: ["engine", "page", "reference"],
     theory: "ch:fitted-model-limits",
-    teaches: "That a fitted activity model is a summary of its data: the "
-      + "Gibbs-Duhem equation as a test of measured vapour-liquid data before "
-      + "any fit (the engine's consistency operation on a shipped measured set); "
-      + "the ladder of extrapolation from safest to riskiest, inside the data, "
-      + "in composition, in temperature (the excess enthalpy is the slope), from "
-      + "binaries to a ternary; why parameters fitted to vapour-liquid data do "
-      + "not predict a liquid-liquid partition, which is a ratio of two "
-      + "infinite-dilution activity coefficients; and one worked mixture, "
-      + "ethanol, water and benzene, with pairs alone, with ternary terms, "
-      + "against a fitted and a held-out set of tie lines, the plait point, and "
-      + "the spread of the data as the floor.",
+    teaches: "The validity of an activity model with regressed parameters: NRTL as the engine evaluates it and the window a pair record declares; the Gibbs-Duhem test of measured vapour-liquid data as the vleConsistency operation applies it (area test over the measured span, modified Raoult's law, isothermal point form); the infinite-dilution limit and why bubble points determine it weakly; the Gibbs-Helmholtz relation and the temperature slope a pair carries; pair additivity and the ternary term of the extended NRTL; the liquid-liquid partition as a ratio of two infinite-dilution activity coefficients; and ethanol, water and benzene at 298.15 K on the catalogue pairs and on the shipped set with ternary terms, against a fitted and a held-out set of tie lines and the spread between the two laboratories.",
   },
   {
     //  THE OWNER ASKED FOR THIS ONE BY NAME, and for a reason that is the
@@ -3057,16 +3011,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  tutorials/props/scan/binary04_tangent_plane_water_nbutanol (the optional
   //  `stability` block of propertyScanBinary).
   {
-    id: "how-many-phases", level: "advanced", blurb: "Find out why equal fugacities do not prove a split.",
-    label: "How many phases? Gibbs energy and the tangent plane",
+    id: "how-many-phases", level: "advanced", blurb: "Gibbs energy, common tangent and tangent-plane distance of a binary liquid.",
+    label: "Phase stability and the tangent plane",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page"],
-    teaches: "Why equilibrium is the global minimum of the Gibbs energy and equal fugacities are only "
-      + "necessary: the molar Gibbs energy of mixing of water and n-butanol with its two humps, the common "
-      + "tangent through the two coexisting liquids and the lever rule on a feed you move, the activities "
-      + "whose equality has a trivial solution and a true one, and Michelsen's tangent-plane distance along "
-      + "a trial composition, negative somewhere when a phase is absent.  Every curve is the engine's own "
-      + "run of a propertyScanBinary case; the page adds the lever rule and the tangent algebra.",
+    teaches: "Phase stability of a liquid mixture at fixed temperature and pressure: the molar Gibbs energy of mixing of water and 1-butanol on UNIQUAC, the common tangent and the lever rule, the equal-activity conditions and their trivial solution, local stability and the spinodal compositions, the tangent-plane distance, the engine's stability test as its code evaluates it (the modified distance on mole numbers, its starts, threshold and marginal band) and the engine's liquid-liquid flash (stability test, Gibbs minimisation, equal-activity Newton, verification).  Every curve is the engine's run of a propertyScanBinary case; the tangents, the lever rule, the second differences and the distance for the feed of the control are the page's arithmetic.",
     theory: "sec:tangent-plane",
   },
   //  C547 (2026-11-30): the pure-fluid chapter of the Phase equilibrium family.

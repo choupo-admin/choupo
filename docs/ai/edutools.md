@@ -22,12 +22,12 @@ An EduTool explains one method on worked examples and sets the method's answer b
 - **What is entropy?** (`what-is-entropy`, introductory): Balance entropy on two blocks: transfer in, generation never negative.
 - **Exergy** (`what-is-exergy`, core): Exergy of heat and of a stream, its destruction, second-law efficiency.
 - **How do we know a thermometer is right?** (`thermometer-trust`, core): Judge when a thermometer reading deserves your trust.
-- **Four ways to price a mixture (NRTL · UNIFAC · COSMO-SAC · PC-SAFT)** (`four-ways-mixture`, advanced): Compare four ways of pricing one mixture, by what each knew.
+- **Mixture models by the information they require (NRTL · UNIFAC · COSMO-SAC · PC-SAFT)** (`four-ways-mixture`, advanced): Liquid-mixture models, ordered by the information each requires about a pair.
 - **COSMO-SAC, derived (σ-profiles → activity coefficient)** (`cosmo-sac-theory`, advanced): Follow COSMO-SAC from sigma-profile to activity coefficient.
-- **Local composition, derived (Wilson · NRTL · UNIQUAC)** (`local-composition`, advanced): See Wilson, NRTL and UNIQUAC as one idea at three distances.
-- **UNIFAC, derived (a pair nobody has measured)** (`unifac-theory`, advanced): Predict a binary pair nobody measured, from its groups.
+- **Local-composition models (Wilson · NRTL · UNIQUAC)** (`local-composition`, advanced): Wilson, NRTL and UNIQUAC: the equations as the engine evaluates them.
+- **UNIFAC (activity coefficients from groups)** (`unifac-theory`, advanced): Activity coefficients of a liquid mixture from its structural groups.
 - **PC-SAFT, derived (chains, dispersion, association)** (`pcsaft-theory`, advanced): Build a PC-SAFT surface from chain, dispersion and association.
-- **What a fitted model knows, and where it stops** (`fitted-model-limits`, core): Where a fitted mixture model may be trusted, and where it stops.
+- **Validity of fitted activity-coefficient models** (`fitted-model-limits`, core): Tests and limits for the use of a fitted activity-coefficient model.
 - **Speciation vs pH (Bjerrum)** (`bjerrum`, core): Plot speciation against pH from real equilibrium calculations.
 - **Enthalpy, standard state and equilibrium (what ° means)** (`standard-state`, core): See what the degree sign means for enthalpy and equilibrium.
 - **Choosing a solvent, or a solvent mixture** (`solvent-mixture`, core): Choose a solvent or blend by Hansen distance.
@@ -38,7 +38,7 @@ An EduTool explains one method on worked examples and sets the method's answer b
 - **Where to find property data** (`property-data-sources`, introductory): Find a property datum and decide whether it may be published.
 - **From molecules to properties: the open tools** (`open-molecular-tools`, advanced): Find the open program that answers a question about a molecule.
 - **When a property database lies to you** (`property-trust`, core): Test a property record for consistency before you believe it.
-- **From a database to binary parameters** (`database-to-parameters`, advanced): Turn a ThermoML file into an NRTL pair, and grade it.
+- **Binary parameters from measured data** (`database-to-parameters`, advanced): Regress an NRTL pair on measured bubble points, and grade it.
 - **From a sentence to a decision: fit, test, verdict** (`sentence-to-decision`, advanced): Walk one request from a sentence to a defensible decision.
 - **Pair parameters from the solubility of a solid** (`sle-pair`, advanced): Fit an NRTL pair to how much solid a solvent dissolves.
 - **Salt mixtures: Pitzer mixing parameters from ternary solubility** (`salt-mixing`, advanced): Fit Pitzer mixing parameters to a measured NaCl-KCl solubility curve.
@@ -73,7 +73,7 @@ An EduTool explains one method on worked examples and sets the method's answer b
 - **Batch membrane filtration (UF/NF)** (`batch-membrane`, core): Compare concentration and diafiltration modes for a UF/NF batch.
 - **Liquid-liquid extraction (Hunter-Nash)** (`hunter-nash`, core): Ternary diagram, tie lines and the difference point of an extraction cascade.
 - **When do I open the press?** (`filter-press-cycle`, core): Find the cake size that gives a press its best rate.
-- **How many phases? Gibbs energy and the tangent plane** (`how-many-phases`, advanced): Find out why equal fugacities do not prove a split.
+- **Phase stability and the tangent plane** (`how-many-phases`, advanced): Gibbs energy, common tangent and tangent-plane distance of a binary liquid.
 - **Roots of a cubic equation of state** (`two-roots`, core): Roots of a cubic equation of state: spinodals, saturation, the engine's root.
 
 ### Heat transfer & energy
@@ -162,8 +162,8 @@ An EduTool explains one method on worked examples and sets the method's answer b
 - **Drying** (`drying`): Humid gas and its chart, the moisture a solid holds in equilibrium with it, the drying curve of a batch, the selection of a dryer, and the diagnosis of one that underperforms.  Steps: Chart (`psychro`); Equilibrium (`which-towel-dries-first`); Curve (`drying`); Selection (`dryer-selection`); Diagnosis (`why-did-it-not-dry`).
 - **Adsorption** (`adsorption`): Adsorption equilibrium, batch contact in a stirred tank, the fixed bed and its breakthrough curve, scale-up by the length of unused bed, elution chromatography and the selection of an adsorbent.  Steps: Isotherm (`adsorption-isotherms`); Batch (`batch-adsorption`); Bed (`breakthrough`); Scale-up (`lub-scaleup`); Chromatography (`chromatography`); Selection (`adsorbent-selection`).
 - **Distillation** (`distillation`): Eight chapters in a handbook's order: one equilibrium stage, the binary column by McCabe-Thiele and by Ponchon-Savarit, the shortcut, the design of a column, the feed stage, the stage models, and networks of columns.  Steps: Flash (`flash-operating-line`); McCabe-Thiele (`mccabe`); Ponchon-Savarit (`ponchon-savarit`); Shortcut (`fug`); Design (`column-design`); Feed (`feed-stage`); Models (`equilibrium-or-rate-based`); Network (`column-network`).
-- **Mixtures** (`mixtures`): From the kinds of model that price a liquid mixture, to the local-composition idea, a pair predicted from groups, a pair fitted to measurements, and where a fitted model stops being trustworthy.  Steps: Models (`four-ways-mixture`); Derive (`local-composition`); Predict (`unifac-theory`); Fit (`database-to-parameters`); Limits (`fitted-model-limits`).
-- **Phase equilibrium** (`phase-equilibrium`): From one pure fluid, whose equation of state gives a liquid root and a vapour root, to a mixture, where equal fugacities are not yet proof of the phases present.  Steps: Cubic roots (`two-roots`); Stability (`how-many-phases`).
+- **Mixtures** (`mixtures`): Five chapters in a handbook's order: liquid-mixture models by the information each requires, the local-composition equations, UNIFAC, the regression of a pair on measured data, and the validity of a fitted model.  Steps: Models (`four-ways-mixture`); Local composition (`local-composition`); UNIFAC (`unifac-theory`); Regression (`database-to-parameters`); Validity (`fitted-model-limits`).
+- **Phase equilibrium** (`phase-equilibrium`): Two chapters: the roots of a cubic equation of state for one pure fluid, and the stability of a liquid mixture by the tangent plane.  Steps: Cubic roots (`two-roots`); Stability (`how-many-phases`).
 - **Heat** (`heat`): The rating of a heat exchanger, the cooling tower, the exergy of heat and of streams, the utilities that supply heat and cold, and the pinch that targets the utilities of a network.  Steps: Exchanger (`entu`); Tower (`merkel`); Exergy (`what-is-exergy`); Utilities (`utilities-heat-quality`); Pinch (`pinch-composite`).
 - **Pressure and flow** (`pressure-and-flow`): The pump in its system, compressible flow in a gas line, the control valve in its line, the letdown of a large pressure, the compression of a gas and the selection of a compressor.  Steps: Pump (`pump-system`); Gas line (`gas-line`); Valve (`control-valve`); Letdown (`letdown`); Compression (`compression`); Selection (`compressor-choice`).
 - **Absorption and extraction** (`absorption-extraction`): Stagewise absorption and stripping, the height of a packed column, mass-transfer coefficients, and liquid-liquid extraction on the triangular diagram.  Steps: Stages (`kremser`); Height (`transfer-unit`); Coefficients (`one-flux-many-units`); Extraction (`hunter-nash`).

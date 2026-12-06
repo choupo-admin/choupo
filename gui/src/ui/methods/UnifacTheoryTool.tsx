@@ -71,7 +71,7 @@ import {
 import { UNIFAC_LIMITS, UNIFAC_OPENING, UNIFAC_QUIZ, UNIFAC_STEPS } from "./unifacTheoryLesson.js";
 
 const INK = "var(--mantine-color-dimmed)";
-const C1 = "#2a78d6", C2 = "#d4572a";
+const C1 = "var(--mantine-color-blue-6)", C2 = "var(--mantine-color-orange-7)";
 const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 6 } as const;
 
 /** The published tables, as the catalogue holds them. */
