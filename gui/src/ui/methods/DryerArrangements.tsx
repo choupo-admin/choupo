@@ -187,10 +187,10 @@ export function ArrangementRuns(): JSX.Element {
   return (
     <Stack gap="md" data-arrangement-runs="">
       <Box px="sm" py={8} style={BOX} data-arrangement-figure="">
-        <Title order={5}>Along the dryer, the three arrangements</Title>
+        <Title order={5}>Profiles along the dryer</Title>
         <OriginMark of={["engine"]}
           run={{ mode: "live", case: ARRANGEMENT_CASE_NAMES, busy }}
-          note="the engine's profile of each unit, run in your browser on the three tutorial cases; hypothetical teaching values" />
+          note="the engine's profile of each unit, run in the browser on the three tutorial cases; hypothetical teaching values" />
         <Box mt={6}><Legend /></Box>
         {series.length === ARRANGEMENT_IDS.length ? (
           <SimpleGrid cols={{ base: 1, sm: 3 }} spacing="md" mt={6}>
@@ -210,7 +210,7 @@ export function ArrangementRuns(): JSX.Element {
       </Box>
 
       <Box px="sm" py={8} style={BOX} data-arrangement-outlets="">
-        <Title order={5}>The outlets, side by side</Title>
+        <Title order={5}>Outlets of the three arrangements</Title>
         <OriginMark of={["engine"]} run={{ mode: "live", case: ARRANGEMENT_CASE_NAMES, busy }}
           note="the outlet KPIs of the same three runs" />
         <Table withTableBorder withColumnBorders fz="xs" mt={4}>
@@ -253,7 +253,7 @@ export function ArrangementUses(): JSX.Element {
       <Table withTableBorder withColumnBorders fz="xs" mt={4}>
         <Table.Thead>
           <Table.Tr>
-            <Table.Th>Arrangement</Table.Th><Table.Th>Use it for</Table.Th>
+            <Table.Th>Arrangement</Table.Th><Table.Th>Used for</Table.Th>
             <Table.Th>Why, as the book gives it</Table.Th><Table.Th>Read in</Table.Th>
           </Table.Tr>
         </Table.Thead>

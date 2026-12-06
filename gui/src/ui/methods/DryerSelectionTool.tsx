@@ -28,21 +28,22 @@ License
 
 
 /*---------------------------------------------------------------------------*\
-  DryerSelectionTool -- "Which dryer for which product" (DEV.md 4c C460).
+  DryerSelectionTool -- the chapter "Selection of dryers" (C460; the handbook
+  form of C535, docs/design/c535-handbook-chapter.md).
 
-  THE TASK, in one sentence: I have a wet product; which of the common dryer
-  types should I look at first, and why?  So the page opens on the nine types
-  as pictures (each drawn for this page, dryerDrawings.tsx), asks the four
-  questions of the tree in the order the owner named (feed form, heat
-  sensitivity, scale, batch or continuous), and answers with one or two types
-  and the sentence and the page of the book behind each.  Below it, the
-  comparison table the three books support, with "not cited" where they are
-  silent, and a small energy bench (page arithmetic on the cited table).  The
-  types the engine models open their tutorial case in a new tab.  After the
-  comparison come the habitual tables, as the books print them (dryerTables.ts):
-  Mujumdar's feed-form table with its eleven columns, his ha table and his
-  vendor checklist beside van 't Land's two lists, Towler's Table 10.7, and the
-  drum dryer in Perry's and Mujumdar's numbers side by side.
+  THE TASK, in one sentence: an engineer with a wet product finds the
+  selection tree and its controls on the first screen, reads off the one or
+  two dryer types the handbooks' rules give for the feed, and opens the
+  section named by the variable wanted (classification, form of the feed,
+  heat sensitivity, scale and mode, contact between gas and solid, energy,
+  the handbooks' tables, tests before purchase).
+
+  THE FORM: `form: "handbook"`.  The opening paragraph is the summary; the
+  tree is drawn at once (no prediction, nothing waits for an answer); a
+  section is titled by its subject; three worked examples stand where their
+  subject is defined (1 the tree on a sugar solution, 2 the engine's three
+  runs, 3 the heat duty of a drying duty); the questions come last, optional,
+  under "Problems".
 
   EVERY FACT OF THE SELECTION IS A BOOK'S AT A PAGE (dryerSelection.ts), and
   the page says which is which.  ONE SECTION RUNS THE ENGINE (C465): the
@@ -58,7 +59,7 @@ import {
 
 import { caseTabSearch, openAppTab } from "../openInTab.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
-import { CHOOSE_PREDICTIONS, observedChoice } from "./dryerSelectionPredict.js";
+import { EXAMPLE_INPUTS, exampleFeedStep, exampleResult } from "./dryerSelectionExample.js";
 import { DryerTestsCard } from "./DryerTestsCard.js";
 import { DrawingLegend, DryerDrawing } from "./dryerDrawings.js";
 import { ARRANGEMENT_CASE_NAMES, ArrangementCards, ArrangementRuns, ArrangementUses } from "./DryerArrangements.js";
@@ -69,7 +70,9 @@ import {
   type DryerId, type FeedForm, type Heat, type Inputs, type Mode, type Scale, type Size,
   type SourceId,
 } from "./dryerSelection.js";
-import { DRYER_SELECTION_LIMITS, DRYER_SELECTION_QUIZ, DRYER_SELECTION_STEPS } from "./dryerSelectionLesson.js";
+import {
+  DRYER_SELECTION_LIMITS, DRYER_SELECTION_OPENING, DRYER_SELECTION_QUIZ, DRYER_SELECTION_STEPS,
+} from "./dryerSelectionLesson.js";
 import {
   DRUM_BOOKS, MUJ_MINIMUM_INFO, MUJ_T11_COLUMNS, MUJ_T11_ROWS, MUJ_T11_SRC, MUJ_T15_ROWS, MUJ_T15_SRC,
   MUJ_T16_ROWS, MUJ_T16_SRC, TOW_FEED_KEY, TOW_T107_ROWS, TOW_T107_SRC, VTL_T31_LEFT, VTL_T31_RIGHT,
@@ -80,6 +83,7 @@ import { OriginMark } from "./origin.js";
 
 const fx = (v: number, d: number): string => (Number.isFinite(v) ? v.toFixed(d) : "—");
 const NOT_CITED = "not cited";
+const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 4 } as const;
 
 function Cell({ v }: { v: string | null }): JSX.Element {
   return v === null
@@ -188,9 +192,13 @@ function Tree(): JSX.Element {
   return (
     <Box data-dryer-tree="" px="sm" py={8}
       style={{ border: "1px solid var(--mantine-color-default-border)", borderRadius: 4 }}>
-      <Title order={5}>Ask the tree</Title>
+      <Text size="sm" data-tree-caption="">
+        The rules of four handbooks, applied to the answers set here.  Product temperatures
+        in degC, throughputs in kg/h of product, particle sizes in mm.
+      </Text>
       <OriginMark of={["assumption", "reference"]}
-        note="your answers are the input; every rule is a book's, at the page shown" />
+        assumed="the answers set in the controls: the duty to be screened"
+        note="the answers set are the input; every rule is a book's, at the page shown; no engine run" />
       <Group gap="md" align="flex-end" mt={6}>
         <Select<FeedForm> label="1. Feed form" value={inp.feed} labels={FEED_LABEL}
           onChange={(feed) => set({ feed })} />
@@ -226,6 +234,7 @@ function Tree(): JSX.Element {
       </Group>
 
       <Box mt="sm" data-dryer-result={res.rule.id}>
+        <Text size="sm" fw={600}>The books&apos; tree gives</Text>
         <Text size="xs" c="dimmed">Rule that fired: {res.rule.label}</Text>
         {res.picks.length === 0 ? (
           <Text size="sm" fw={600} mt={4}>
@@ -272,13 +281,105 @@ function Tree(): JSX.Element {
   );
 }
 
+/** A worked example: headed "Example n", standing where its subject is defined. */
+function Example({ n, title, children }: { n: number; title: string; children: React.ReactNode }): JSX.Element {
+  return (
+    <Box data-example={n} px="sm" py={8} style={CARD}>
+      <Title order={5}>Example {n}. {title}</Title>
+      {children}
+    </Box>
+  );
+}
+
+/** Example 1: the tree worked on a sugar solution (the books' rules; no engine run). */
+function TreeExample(): JSX.Element {
+  const inp = EXAMPLE_INPUTS;
+  const res = exampleResult();
+  const feed = exampleFeedStep();
+  const kept = feed.filter((f) => f.fit.fit !== "no");
+  const answers: readonly [string, string][] = [
+    ["1. Feed form", FEED_LABEL[inp.feed]], ["2. Heat sensitivity", HEAT_LABEL[inp.heat]],
+    ["3. Scale", SCALE_LABEL[inp.scale]], ["4. Mode", MODE_LABEL[inp.mode]],
+  ];
+  return (
+    <Example n={1} title="A sugar solution dried to a powder">
+      <OriginMark of={["assumption", "reference"]}
+        assumed="the duty of the example: a sugar solution, continuous, above 1 t/h, a product limit between 30 and 75 degC"
+        note="the books' rules applied to the four stated answers, each read at the page shown; no engine run" />
+      <Text size="sm" mt={4}>
+        A sugar solution is to be dried to a powder continuously, at more than 1 t/h of product;
+        the sugar tolerates a product temperature between 30 and 75 degC.  The four answers of
+        the tree:
+      </Text>
+      <Table withTableBorder withColumnBorders fz="xs" mt={4} w="fit-content" data-example-answers="">
+        <Table.Tbody>
+          {answers.map(([k, v]) => (
+            <Table.Tr key={k}><Table.Td>{k}</Table.Td><Table.Td>{v}</Table.Td></Table.Tr>
+          ))}
+        </Table.Tbody>
+      </Table>
+      <Text size="sm" mt={8}>
+        Feed form.  The feed-form entries of the nine types for a solution or slurry leave{" "}
+        {kept.length} of them ({kept.map((f) => DRYERS[f.id].label.toLowerCase()).join(", ")});
+        an entry marked &quot;if&quot; carries the book&apos;s condition.
+      </Text>
+      <Box style={{ overflowX: "auto" }} mt={4}>
+        <Table withTableBorder withColumnBorders fz="xs" data-example-feed="">
+          <Table.Thead>
+            <Table.Tr>
+              <Table.Th>Type</Table.Th><Table.Th>Takes a solution?</Table.Th>
+              <Table.Th>The book&apos;s entry</Table.Th><Table.Th>Mode of the type</Table.Th>
+              <Table.Th>Read in</Table.Th>
+            </Table.Tr>
+          </Table.Thead>
+          <Table.Tbody>
+            {feed.map(({ id, fit }) => (
+              <Table.Tr key={id} data-example-feed-row={id}>
+                <Table.Td>{DRYERS[id].label}</Table.Td>
+                <Table.Td>
+                  <Badge size="xs" variant="light" color={FIT_COLOR[fit.fit]}>
+                    {fit.fit === "conditional" ? "if" : fit.fit}
+                  </Badge>
+                </Table.Td>
+                <Table.Td>{fit.why}.</Table.Td>
+                <Table.Td>{DRYERS[id].mode.value}</Table.Td>
+                <Table.Td><Text size="xs" c="dimmed">{citeOf([...fit.src, ...DRYERS[id].mode.src])}</Text></Table.Td>
+              </Table.Tr>
+            ))}
+          </Table.Tbody>
+        </Table>
+      </Box>
+      <Text size="sm" mt={8}>
+        Heat sensitivity, scale and mode.  The duty is continuous, which the column of modes
+        sets against each type left by the feed form.  With the other three answers the rule
+        that fires is &quot;{res.rule.label}&quot;.  The books&apos; tree gives{" "}
+        <strong data-example-picks={res.picks.join(",")}>
+          {res.picks.map((id, k) => `${DRYERS[id].label.toLowerCase()} (${k === 0 ? "first" : k === 1 ? "second" : "also"})`).join(", ")}
+        </strong>, for these reasons:
+      </Text>
+      <Stack gap={4} mt={4}>
+        {[...res.reasons, ...res.warnings].map((r, i) => (
+          <Box key={i} data-example-reason="">
+            <Text size="sm">{r.text}</Text>
+            <Text size="xs" c="dimmed">{citeOf(r.src)}</Text>
+          </Box>
+        ))}
+      </Stack>
+      <Text size="sm" mt={8}>
+        The same answers are the default of the tree above; changing one of them there shows the
+        rule that replaces this one.
+      </Text>
+    </Example>
+  );
+}
+
 /** What stands before and after the dryer (C508): feed handling, exhaust cleaning, cooling and
  *  collecting the product.  Qualitative, each paragraph with the pages it was read at. */
 function AroundCard(): JSX.Element {
   return (
     <Box data-dryer-around="" px="sm" py={8}
       style={{ border: "1px solid var(--mantine-color-default-border)", borderRadius: 4 }}>
-      <Title order={5}>What stands before and after the dryer</Title>
+      <Title order={5}>Equipment before and after the dryer</Title>
       <OriginMark of={["reference"]}
         note="what a first screen does not size, and the books say must be sized: read at the pages shown" />
       <SimpleGrid cols={{ base: 1, md: 3 }} spacing="md" mt={6}>
@@ -423,12 +524,12 @@ function ListColumns({ left, right }: { left: readonly string[]; right: readonly
   );
 }
 
-/** "Before you choose": Mujumdar Table 1.6 and his minimum information, van 't Land Tables 3.1 and 3.2. */
+/** The data required before selection: Mujumdar Table 1.6 and his minimum information, van 't Land Tables 3.1 and 3.2. */
 function Checklist(): JSX.Element {
   return (
     <Box data-table="checklist" px="sm" py={8}
       style={{ border: "1px solid var(--mantine-color-default-border)", borderRadius: 4 }}>
-      <Title order={5}>Before you choose: what to know about the product</Title>
+      <Title order={5}>Data on the product required before selection</Title>
       <OriginMark of={["reference"]}
         note="Mujumdar Table 1.6 (p. 28) and the minimum information (pp. 27-28); van 't Land Tables 3.1 and 3.2 (p. 22)" />
       <Text size="sm" fw={600} mt={6}>Mujumdar, Table 1.6: typical checklist for the selection of industrial dryers</Text>
@@ -546,7 +647,7 @@ function DrumTwoBooks(): JSX.Element {
       </Table>
       <Text size="xs" c="dimmed" mt={4}>
         Perry's range lies above Mujumdar's Table 1.4 and meets his Chapter 9 figure for difficult
-        materials only at its top: test the product, as both books advise.
+        materials only at its top; both books advise a test of the product.
       </Text>
       <SourceLine src={[...b.perry.src, ...b.mujumdar14.src, ...b.mujumdar9.src]} />
     </Box>
@@ -574,11 +675,16 @@ function EnergyBench(): JSX.Element {
   const mw = waterEvaporated(msN, x0N, xfN);
   const bills = energyBills(mw);
   return (
-    <Box data-dryer-energy="" px="sm" py={8}
-      style={{ border: "1px solid var(--mantine-color-default-border)", borderRadius: 4 }}>
-      <Title order={5}>The energy bill of a duty</Title>
+    <Box data-dryer-energy="" data-example={3} px="sm" py={8} style={CARD}>
+      <Title order={5}>Example 3. Heat duty of a drying duty</Title>
       <OriginMark of={["page", "reference", "assumption"]}
-        note="your three numbers are the input; the ranges are Mujumdar Table 1.4; the arithmetic is the page's" />
+        assumed="the three numbers set here: the dry-solid rate and the moisture before and after"
+        note="the three numbers set are the input; the ranges are Mujumdar Table 1.4; the arithmetic is the page's" />
+      <Text size="sm" mt={4}>
+        The water to evaporate is the dry-solid rate times the fall of the dry-basis moisture;
+        the heat duty of each type is that water times the two ends of its energy range, and the
+        last column is the latent heat divided by the same two ends.
+      </Text>
       <Group gap="md" mt={6}>
         <NumberInput label="Dry solid, kg/h" value={ms} onChange={setMs} min={0} w={130} size="xs" />
         <NumberInput label="Feed moisture, kg/kg dry" value={x0} onChange={setX0} min={0} step={0.1}
@@ -615,77 +721,51 @@ function EnergyBench(): JSX.Element {
   );
 }
 
-/** The blocks of the chapter, as data.  The prediction gates the tree only (the
- *  answer is a book's rule, not an engine run); the engine runs of the
- *  arrangements come later, in the explanation. */
-export function chooseBlocks(): LessonBlock[] {
+/** The sections of the chapter, as data, in reading order.  Three benches carry
+ *  a `data-chapter-anchor` with a key of the page before the handbook form, so
+ *  that the rows CHAPTER_ALIASES holds for this tool keep opening their subject.  The tree is the
+ *  chapter's working tool and is drawn first, at once: its answer is a book's
+ *  rule, not an engine run.  The engine's runs are Example 2. */
+export function selectionBlocks(): LessonBlock[] {
   const b = (node: JSX.Element): Piece => ({ kind: "bench", node });
   const st = (n: number): Piece => ({ kind: "step", n });
   return [
-    { id: "feed", anchor: "question", title: "What the feed allows", pieces: [
-      b(<Box>
-        <Text size="sm" fw={600} data-dryer-first-screen-top="">{FIRST_SCREEN.text}</Text>
-        <Text size="xs" c="dimmed">{citeOf(FIRST_SCREEN.src)}</Text>
-      </Box>),
-      st(1), b(<FeedFitTable />), st(2), st(3),
-    ] },
-    { id: "tree", anchor: "act", title: "Predict, then ask the tree", pieces: [
-      { kind: "predict", id: CHOOSE_PREDICTIONS[0].id, children: <Tree /> },
-    ] },
-    { id: "tree-check", anchor: "check", title: "Check the first screen", pieces: [
-      { kind: "check", ids: ["feed-form", "scale-mode", "very-sensitive", "sublimation"] }] },
-    { id: "nine", anchor: "explain", title: "Nine types, side by side", pieces: [
+    { id: "tree", title: "Selection tree", pieces: [b(<Tree />), st(13), b(<TreeExample />)] },
+    { id: "classification", title: "Classification of dryers", pieces: [
       st(4), b(<TypeCards />),
-      { kind: "heading", title: "The nine side by side" }, b(<ComparisonTable />),
+      { kind: "heading", title: "Comparison of the nine types" }, b(<ComparisonTable />),
+      st(9),
     ] },
-    { id: "gas", anchor: "explain", title: "Gas against solid: three arrangements", pieces: [
-      { kind: "heading", title: "Which way the gas meets the solid" },
-      st(5), b(<ArrangementCards />), b(<Box><DrawingLegend /></Box>), st(6),
-    ] },
-    { id: "gas-check", anchor: "check", title: "Check the arrangements", pieces: [
-      { kind: "check", ids: ["which-end"] }] },
-    { id: "runs", anchor: "explain", title: "The same dryer, run three ways", pieces: [
+    { id: "feed", title: "Form of the feed", pieces: [
+      st(1), b(<Box data-chapter-anchor="what-the-feed-allows"><FeedFitTable /></Box>)] },
+    { id: "heat", title: "Heat-sensitive materials", pieces: [st(2)] },
+    { id: "scale", title: "Scale and mode of operation", pieces: [st(3)] },
+    { id: "gas", title: "Contact between gas and solid", pieces: [
+      st(5), b(<Box data-chapter-anchor="which-way-the-gas-meets-the-solid"><ArrangementCards /></Box>),
+      b(<Box><DrawingLegend /></Box>), st(6),
+      st(7),
       b(<OriginMark of={["engine"]} run={{ mode: "live", case: ARRANGEMENT_CASE_NAMES }}
-        note="the profiles and outlets below are the engine's own, run in your browser on three tutorial cases" />),
-      st(7), b(<ArrangementRuns />), st(8), b(<ArrangementUses />), st(9),
+        note="the profiles and outlets of Example 2 are the engine's own, run in the browser on three tutorial cases" />),
+      b(<ArrangementRuns />), st(8), b(<ArrangementUses />),
     ] },
-    { id: "runs-check", anchor: "check", title: "Check the runs", pieces: [
-      { kind: "check", ids: ["pick-arrangement"] }] },
-    { id: "sale", anchor: "explain", title: "Before you buy: what the sale leaves out", pieces: [
-      { kind: "heading", title: "What the sale does not show" },
-      st(10), b(<EnergyBench />), st(11), b(<HabitualTables />), st(12),
-      b(<Checklist />), b(<DryerTestsCard />), b(<AroundCard />),
+    { id: "energy", title: "Energy consumption", pieces: [st(10), b(<EnergyBench />)] },
+    { id: "tables", title: "Selection tables of the handbooks", pieces: [st(11), b(<HabitualTables />)] },
+    { id: "tests", title: "Tests before purchase", pieces: [
+      st(12), b(<Box data-chapter-anchor="what-the-sale-does-not-show"><Checklist /></Box>),
+      b(<DryerTestsCard />), b(<AroundCard />),
     ] },
-    { id: "sale-check", anchor: "check", title: "Check the energy", pieces: [
-      { kind: "check", ids: ["energy"] }] },
   ];
 }
 
 export function DryerSelectionTool(): JSX.Element {
   const doc: LessonDoc = {
-    title: "Which dryer for which product",
-    lead: {
-      orient: "A feed arrives and a dryer must be chosen for it.  You predict "
-        + "a type, then walk the books' tree of feed form, heat limit, scale and mode, and read "
-        + "how the gas meets the solid in the types the engine runs.",
-      conclusionAt: "tree",
-    },
-    question: "A plant has a wet product to dry: a solution from a reactor, a damp cake off a "
-      + "filter, a paste.  A dryer that cannot take the feed as it arrives blocks; one that is "
-      + "too hot spoils the product; a large continuous dryer bought for a few kilograms an hour "
-      + "costs more to run than the product is worth.  So which dryers can take this feed, at "
-      + "this temperature limit, scale and mode?  The answer is a shortlist to take to a test, "
-      + "not a design; the pages of the books are in Limits and sources, and the wet-bulb "
-      + "temperature and the falling-rate period are defined in one line where this page first "
-      + "uses them.",
+    form: "handbook",
+    title: "Selection of dryers",
+    question: DRYER_SELECTION_OPENING,
     steps: DRYER_SELECTION_STEPS,
     quiz: DRYER_SELECTION_QUIZ,
     limits: DRYER_SELECTION_LIMITS,
-    blocks: chooseBlocks(),
-    predictions: CHOOSE_PREDICTIONS.map((p) => ({
-      id: p.id, q: p.q, options: p.options, why: p.why, observed: observedChoice(),
-      answeredBy: "The books' tree gives",
-    })),
+    blocks: selectionBlocks(),
   };
   return <LessonDocument tool="dryer-selection" doc={doc} />;
 }
