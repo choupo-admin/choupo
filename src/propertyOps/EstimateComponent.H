@@ -107,6 +107,9 @@ public:
     std::map<std::string, scalar> diagnostics() const override { return diag_; }
 
 private:
+    int runImpl(const DictPtr& dict, const ThermoPackage& thermo,
+                const std::string& comp, int verbosity);
+
     // The SCALAR-input pseudo-component path (RiaziDaubert): reads `anchors`,
     // produces a lumped petroleum cut .dat (no molecule, no formation chem).
     int runScalar(const DictPtr& dict, const std::string& comp,

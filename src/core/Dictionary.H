@@ -208,6 +208,14 @@ public:
     //  kelvin is one degree Celsius of DIFFERENCE) and REFUSES an affine unit
     //  word (C, degC, F, ...) by name, naming the remedy.
     scalar lookupTemperatureDifference(const std::string& key) const;
+
+    //  A COUNT (C614 slice 1).  A number of repeats of a thing (a group's
+    //  occurrences in a molecule): no declared dimension, equal to its own
+    //  floor, and >= 1.  `count 2.9`, `count -1`, `count 0` and `count 2 K`
+    //  are REFUSED naming the key and the value, never truncated to an int.
+    //  `lookupCountOrDefault` answers `def` when the key is absent.
+    int lookupCount(const std::string& key) const;
+    int lookupCountOrDefault(const std::string& key, int def) const;
     scalar lookupTemperatureDifferenceOrDefault(const std::string& key,
                                                 scalar def) const;
 

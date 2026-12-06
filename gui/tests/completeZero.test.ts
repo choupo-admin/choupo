@@ -33,7 +33,7 @@ License
  *  the announcement lines, the cheap hint.  Source arms: the refusal text the
  *  detector matches is STILL the engine's, the C++ entry and the link flags
  *  export `run_case_init0`, the worker has the branch, and every UI door
- *  (menu, run refusal, clipboard bridge) is wired -- a test that only
+ *  (menu, run refusal, answer dialog) is wired -- a test that only
  *  exercised the pure functions would pass with the wiring missing.
  */
 import { describe, it, expect } from "vitest";
@@ -153,6 +153,6 @@ describe("the wiring (source arms)", () => {
     expect(read("gui/src/ui/MenuBar.tsx")).toContain('"choupo:complete-zero"');
     expect(read("gui/src/ui/TopBar.tsx")).toContain("parseIncomplete0(result.log)");
     expect(read("gui/src/ui/TopBar.tsx")).toContain("<CompleteZeroDialog />");
-    expect(read("gui/src/ui/ClipboardBridge.tsx")).toContain("probablyMissingZero(next)");
+    expect(read("gui/src/ui/OpenFromAnswerDialog.tsx")).toContain("probablyMissingZero(next)");
   });
 });

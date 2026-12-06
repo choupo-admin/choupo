@@ -70,6 +70,7 @@ import { UnitsMenu } from "./UnitsMenu.js";
 import { ColoursMenu } from "./ColoursMenu.js";
 import { ThemeModeToggle } from "./ThemeModeToggle.js";
 import { ClipboardBridge } from "./ClipboardBridge.js";
+import { EV_OPEN_ANSWER, EV_OPEN_CLIPBOARD } from "./OpenFromAnswerDialog.js";
 import { CompleteZeroDialog, EV_AUTO_COMPLETE_ZERO, EV_OFFER_COMPLETE_ZERO } from "./CompleteZeroDialog.js";
 import { parseIncomplete0 } from "../case/completeZero.js";
 import { CaseSwitcher } from "./CaseSwitcher.js";
@@ -170,6 +171,12 @@ export function TopBar({ onMinWidth, menu, siteLinkHere = true }: {
   const toggleAgent = useStore((s) => s.toggleAgent);
   const goHome = useStore((s) => s.goHome);
   const [clipOpen, setClipOpen] = useState(false);
+  // The dialog's "copy the open case for my assistant" link opens the copy half.
+  useEffect(() => {
+    const on = () => setClipOpen(true);
+    window.addEventListener(EV_OPEN_CLIPBOARD, on);
+    return () => window.removeEventListener(EV_OPEN_CLIPBOARD, on);
+  }, []);
   const showIntro = useStore((s) => s.showIntro);
   const dismissIntro = useStore((s) => s.dismissIntro);
   const setAdapterKind = useStore((s) => s.setAdapterKind);
@@ -623,11 +630,11 @@ export function TopBar({ onMinWidth, menu, siteLinkHere = true }: {
         <UnitsMenu />
         <ColoursMenu />
         <ThemeModeToggle />
-        <Tooltip label="Ask your own claude.ai — copy the case+guide, paste the reply back (any OS, no install)" withArrow>
+        <Tooltip label="Open Case from AI answer — paste your assistant's reply (any OS, no install)" withArrow>
           <ActionIcon
             variant="subtle" size="sm" color="gray"
-            onClick={() => setClipOpen(true)}
-            aria-label="Clipboard bridge to claude.ai"
+            onClick={() => window.dispatchEvent(new CustomEvent(EV_OPEN_ANSWER))}
+            aria-label="Open Case from AI answer"
           >
             <IconClipboardCopy size={15} />
           </ActionIcon>

@@ -212,3 +212,9 @@ Long programmes with no slice planned during the consolidation; each keeps its r
 - **C513** Enchimentos aleatórios correntes e uma correlação para eles
 - **C522** Método de pontos interiores da casa (Choupo-IP)
 - **C523** EduTool: o perfil ótimo de temperatura
+
+### Moved from the backlog, 06-12 (Vítor: "sim")
+
+- **C550** Métodos modernos de equilíbrio multifásico (trabalho futuro para um aluno)
+- **C561** Sensibilidades exatas para o otimizador (gradiente pela função implícita)
+- **C606** Método inside-out para colunas (Boston & Sullivan 1974; Russell 1983)

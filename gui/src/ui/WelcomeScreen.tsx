@@ -71,6 +71,7 @@ import {
   IconArrowRight,
   IconBook2,
   IconChartLine,
+  IconClipboardCopy,
   IconFilePlus,
   IconRobot,
   IconFileZip,
@@ -185,6 +186,11 @@ export function WelcomeScreen() {
             title="Open a case packed as one .zip file (a folder compressed by Windows or macOS works)"
             onClick={() => fire("choupo:welcome:open-zip")}>
             Open a case (.zip)
+          </Button>
+          <Button leftSection={<IconClipboardCopy size={16} />} variant="default"
+            title="Paste the reply your AI assistant gave you and open it as a case"
+            onClick={() => fire("choupo:welcome:open-answer")}>
+            Open from AI answer
           </Button>
           <Button leftSection={<IconBook2 size={16} />} color="accent" variant="light"
             onClick={() => fire("choupo:welcome:open-tutorial")}>
