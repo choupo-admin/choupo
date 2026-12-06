@@ -55,7 +55,7 @@ import {
   type BubbleInput, type Gas, type Particle,
 } from "../src/case/fluidisedBeds.js";
 import { FluidisedBedsTool, parseClasses } from "../src/ui/methods/FluidisedBedsTool.js";
-import { FLUID_LIMITS, FLUID_STEPS } from "../src/ui/methods/fluidisedBedsLesson.js";
+import { FLUID_LIMITS, FLUID_OPENING, FLUID_QUIZ, FLUID_STEPS } from "../src/ui/methods/fluidisedBedsLesson.js";
 import { BREAKTHROUGH_STEPS } from "../src/ui/methods/breakthroughLesson.js";
 import { LEVENSPIEL_STEPS } from "../src/ui/methods/levenspielLesson.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
@@ -305,16 +305,34 @@ describe("the lesson", () => {
     walk(SRC);
     expect(hits).toEqual(["unitOperations/separation/PSA.cpp"]);
     expect(read("unitOperations/separation/PSA.cpp")).toContain("no Ergun dP, velocity, fluidisation");
-    expect(FLUID_LIMITS.find((l) => l.id === "no-engine")!.body).toContain("no fluidised-bed model");
+    expect(FLUID_LIMITS.find((l) => l.id === "no-engine")!.body).toContain("lacks a fluidised-bed model");
   });
 });
 
-describe("the page", () => {
-  it("renders every step, the engine statement and the exercise", () => {
+describe("the chapter", () => {
+  it("is a handbook chapter: every section, its examples, the engine statement, no exercise or prediction", () => {
     const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(FluidisedBedsTool)));
-    expect(html).toContain("Choupo&#x27;s engine has no fluidised-bed model");
-    for (const s of FLUID_STEPS) expect(html).toContain(s.title.slice(0, 20));
-    expect(html).toContain("three statements to refute");
+    expect(html).toContain("Engine coverage");
+    expect(html).toContain("lack a fluidised bed");
+    for (const s of FLUID_STEPS) expect(html).toContain(s.title.slice(0, 20).replace(/'/g, "&#x27;"));
+    for (const n of [1, 2, 3, 4, 5, 6]) expect(html).toContain(`data-example="${n}"`);
+    expect(html).toContain("Problems");
     expect(html).toContain("group B");
+    expect(html).not.toContain("three statements to refute");
+    expect(html).not.toContain("data-waits-for-prediction");
+  });
+  it("the opening paragraph carries the summary and the form is handbook", () => {
+    expect(FLUID_OPENING).toMatch(/minimum fluidisation velocity|u_\\mathrm\{mf\}/);
+    const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(FluidisedBedsTool)));
+    expect(html).toContain("data-handbook-opening");
+    expect(html).toContain("data-opening-number");
+  });
+  it("no user-visible string addresses the reader", () => {
+    const text = [FLUID_OPENING, ...FLUID_STEPS.flatMap((x) => [x.body, x.note ?? "", ...(x.derivation ?? []).map((d) => d.step)]),
+      ...FLUID_LIMITS.map((l) => l.title + " " + l.body),
+      ...FLUID_QUIZ.flatMap((q) => [q.q, q.feedback, ...q.options])].join(" ");
+    expect(text).not.toMatch(/\b(you|your|yours|yourself)\b/i);
+    const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(FluidisedBedsTool)));
+    expect(html.replace(/<[^>]+>/g, " ")).not.toMatch(/\b(you|your|yours|yourself)\b/i);
   });
 });
