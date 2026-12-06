@@ -83,36 +83,603 @@ export function chapterOf(el: Element): Chapter | null {
   return { title, key: chapterSlug(title), level: el.tagName === "H4" ? 4 : 5 };
 }
 
-/** CHAPTER KEYS THAT WERE RENAMED, old -> new, so a `&step=` link written before the
- *  rename still opens the right place.  One list for every tool (a key is the slug of a
- *  title, and the two titles never coincide across tools by accident).  A row is added
- *  when a heading is renamed or a part is split, and is never removed while a link to
- *  the old key may exist; tests/chapterAliases.test.ts renders each tool and holds
- *  every `new` to a heading the page draws. */
-export const CHAPTER_ALIASES: Readonly<Record<string, { tool: string; key: string }>> = {
-  // dryer-selection, 2026-11-25: the "steps 9 to 12" group became part C of four.
-  "co-current-counter-current-cross-flow-steps-9-to-12":
-    { tool: "dryer-selection", key: "which-way-the-gas-meets-the-solid" },
-  // dryer-selection, 2026-11-28 (C535 S3): the four parts became the fixed sections; the two
-  // part titles that are no longer headings open the section that holds their content.
-  "choose-which-dryers-stay-in-the-race": { tool: "dryer-selection", key: "what-the-feed-allows" },
-  "what-to-ask-of-the-product": { tool: "dryer-selection", key: "what-the-sale-does-not-show" },
+/** CHAPTER KEYS THAT WERE RENAMED, per tool: tool -> old key -> new key, so a `&step=`
+ *  link written before the rename still opens the right place.  Per tool because old keys
+ *  collide across tools ("predict-first", "decide", "check-the-limits" were headings of many
+ *  pages; C535 rollout, 2026-12-06).  A row is added when a heading is renamed or a part is
+ *  split, and is never removed while a link to the old key may exist; chapterOrder.test.ts
+ *  renders each prop-free tool and holds every new key to a heading or an anchored element of
+ *  its page (psychroLesson.test.ts does it for psychro, which is mounted with props). */
+export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  "dryer-selection": {
+    // 2026-11-25: the "steps 9 to 12" group became part C of four; 2026-11-28 (C535 S3, S7): parts, then blocks;
+    // 2026-12-06 (C535 rollout): a handbook chapter, its sections named by their subject.
+    "along-the-dryer-the-three-arrangements": "profiles-along-the-dryer",
+    "ask-the-tree": "selection-tree",
+    "before-you-buy-what-the-sale-leaves-out": "tests-before-purchase",
+    "before-you-choose-what-to-know-about-the-product": "data-on-the-product-required-before-selection",
+    "check-the-arrangements": "problems",
+    "check-the-energy": "problems",
+    "check-the-first-screen": "problems",
+    "check-the-runs": "problems",
+    "choose-which-dryers-stay-in-the-race": "selection-tree",
+    "co-current-counter-current-cross-flow-steps-9-to-12": "contact-between-gas-and-solid",
+    "co-current-counter-current-cross-flow-which-gas-meets-which-solid": "contact-between-gas-and-solid",
+    "gas-against-solid-three-arrangements": "contact-between-gas-and-solid",
+    "heat-sensitivity-how-long-how-hot-and-in-which-direction": "heat-sensitive-materials",
+    "nine-types-do-most-of-the-drying-and-they-differ-in-how-heat-reaches-the-product": "classification-of-dryers",
+    "nine-types-side-by-side": "classification-of-dryers",
+    "predict-then-ask-the-tree": "selection-tree",
+    "reading-the-answer-and-what-to-do-when-the-books-disagree": "tests-before-purchase",
+    "scale-and-mode-batch-below-about-50-kg-h-continuous-above-about-a-tonne-an-hour": "scale-and-mode-of-operation",
+    "the-balances-along-the-length-and-what-the-driving-force-does-in-each": "balances-along-the-dryer-as-the-engine-solves-them",
+    "the-energy-bill-of-a-duty": "example-3-heat-duty-of-a-drying-duty",
+    "the-form-of-the-feed-is-asked-first": "form-of-the-feed",
+    "the-habitual-tables-as-the-books-print-them": "selection-tables-of-the-handbooks",
+    "the-nine-side-by-side": "comparison-of-the-nine-types",
+    "the-outlets-side-by-side": "outlets-of-the-three-arrangements",
+    "the-same-dryer-run-three-ways": "example-2-one-dryer-run-in-the-three-arrangements",
+    "the-same-dryer-run-three-ways-by-the-engine": "example-2-one-dryer-run-in-the-three-arrangements",
+    "what-stands-before-and-after-the-dryer": "equipment-before-and-after-the-dryer",
+    "what-the-energy-column-costs": "energy-consumption",
+    "what-the-feed-allows": "form-of-the-feed",
+    "what-the-sale-does-not-show": "tests-before-purchase",
+    "what-to-ask-of-the-product": "tests-before-purchase",
+    "what-you-cannot-calculate-the-bill-of-tests": "numbers-a-dryer-calculation-takes-from-a-test",
+    "when-each-is-used-and-why": "choice-of-arrangement",
+    "which-of-these-the-engine-models": "engine-models-of-the-nine-types",
+    "which-way-the-gas-meets-the-solid": "contact-between-gas-and-solid",
+  },
+  drying: {
+    // 2026-12-06 (C535 rollout): the steps, blocks and cards became sections named by
+    // their quantity and numbered examples.
+    "check": "problems",
+    "check-again": "problems",
+    "constant-rate-the-surface-is-free-liquid-and-it-stays-cool": "constant-rate-period",
+    "decide": "problems",
+    "falling-rate-now-the-solid-controls-and-the-surface-warms": "falling-rate-period",
+    "how-does-a-wet-tray-dry": "the-drying-curve",
+    "load-the-tray-less": "example-8-drying-time-at-three-loadings",
+    "loading-what-the-time-of-the-curve-is-proportional-to": "example-8-drying-time-at-three-loadings",
+    "now-read-the-curve-the-engine-integrated": "the-drying-curve",
+    "one-curve-two-completely-different-operations": "the-drying-curve",
+    "one-tray-one-target-two-changes": "problems",
+    "predict-first": "the-drying-curve",
+    "read-the-curve-the-engine-integrated": "the-drying-curve",
+    "sizing-on-the-constant-rate-alone": "drying-time",
+    "sizing-the-time-is-not-the-water-over-the-constant-rate": "drying-time",
+    "the-critical-moisture-and-in-this-model-you-declare-it": "critical-moisture-content",
+    "the-day-of-a-tray-dryer": "example-9-daily-output-of-a-tray-dryer",
+    "the-last-percent": "example-7-time-to-a-specified-moisture-content",
+    "the-last-percent-the-time-to-a-specification-read-off-the-curve": "example-7-time-to-a-specified-moisture-content",
+    "the-spray-chamber-a-droplet-s-clock-against-the-chamber-s": "residence-time-in-a-spray-chamber",
+    "the-spray-dryer-chamber-height-and-spray-against-the-clock": "example-10-chamber-height-and-droplet-size-against-the-residence-time",
+    "to-dry-faster-load-less-what-the-time-is-proportional-to": "drying-time",
+    "two-periods-and-what-sets-each": "the-drying-curve",
+    "what-the-time-is-proportional-to-and-the-last-percent": "drying-time",
+    "where-is-the-product-hot": "example-5-temperature-of-the-solid-through-the-two-periods",
+  },
+  psychro: {
+    // 2026-12-06 (C535, the handbook pilot): the five steps and the blocks of the
+    // prediction-first page became sections named by their quantity.
+    "every-point-is-a-state-of-moist-gas": "humidity-ratio",
+    "four-moves-and-the-common-humid-gas-processes-are-built-from-them": "processes-on-the-chart",
+    "how-much-water-is-in-the-air": "humidity-ratio",
+    "one-chart-one-pressure": "effect-of-total-pressure",
+    "read-both-off-the-chart": "the-psychrometric-chart",
+    "read-the-lewis-number-of-the-pair-on-the-chart": "example-3-wet-bulb-adiabatic-saturation-and-the-lewis-number-of-the-pair",
+    "the-saturation-curve-is-the-ceiling-relative-humidity-is-the-family-under-it": "saturation-and-relative-humidity",
+    "wet-bulb-is-a-balance-not-another-thermometer-reading": "wet-bulb-temperature",
+    "what-the-chart-is-made-of": "saturation-and-relative-humidity",
+  },
+  "which-towel-dries-first": {
+    // 2026-12-06 (C535 rollout): the two-towels page became the chapter on equilibrium
+    "example-2-two-rooms-and-one-target-moisture-content": "example-2-two-gas-states-and-one-target-moisture-content",
+    // moisture content, the two trays its worked example.
+    "a-floor-that-time-cannot-pass": "equilibrium-moisture-content-and-the-sorption-isotherm",
+    "decide": "example-2-two-gas-states-and-one-target-moisture-content",
+    "dry-them": "moisture-content-against-time-in-two-gas-states",
+    "make-the-room-wetter": "equilibrium-moisture-content-and-the-sorption-isotherm",
+    "predict-first": "moisture-content-against-time-in-two-gas-states",
+    "the-air-takes-the-water-it-has-room-for": "gas-humidity-and-the-constant-drying-rate",
+    "two-towels": "moisture-content-against-time-in-two-gas-states",
+    "two-towels-one-question": "moisture-content-against-time-in-two-gas-states",
+    "what-the-air-carried-away": "gas-humidity-and-the-constant-drying-rate",
+    "what-the-chart-chapter-adds": "the-limit-set-by-the-gas-state",
+  },
+  "why-did-it-not-dry": {
+    // 2026-12-06 (C535 rollout): the three ceilings, the runs and the decision became
+    "remedies-and-what-each-one-moves": "remedies-by-limit",
+    "example-4-one-tray-in-five-airs-of-rising-humidity": "example-4-one-tray-at-five-air-humidities",
+    // sections named by the limit and numbered examples.
+    "check-the-bases": "problems",
+    "check-the-floor": "problems",
+    "check-the-limits": "problems",
+    "decide": "example-5-four-remedies-applied-to-one-co-current-dryer",
+    "move-the-air": "example-2-product-moisture-of-the-sugar-dryer-against-its-air-flow",
+    "one-dryer-four-remedies-one-specification": "example-5-four-remedies-applied-to-one-co-current-dryer",
+    "predict-first": "example-3-effect-of-twice-the-residence-time-on-the-four-dryers",
+    "ten-percent-of-what": "moisture-specifications-and-their-basis",
+    "the-air-must-carry-the-water-and-pay-for-it": "air-limited-operation",
+    "the-clock-a-droplet-has-only-so-long": "time-limited-operation",
+    "the-humid-day-a-floor-that-time-cannot-pass": "equilibrium-limited-operation",
+    "the-question-ten-percent-of-what": "moisture-specifications-and-their-basis",
+    "three-limits": "air-limited-operation",
+    "try-it-ten-percent-of-what": "example-1-feed-and-product-of-the-four-dryers-on-both-bases",
+    "try-it-the-humid-day": "example-4-one-tray-at-five-air-humidities",
+    "try-it-three-ceilings-four-runs": "four-dryers-and-their-limits",
+    "try-the-two-bases": "example-1-feed-and-product-of-the-four-dryers-on-both-bases",
+    "which-limit-stopped-each-dryer": "four-dryers-and-their-limits",
+  },
+  entu: {
+    // 2026-12-06 (C535 rollout, Heat): the effectiveness-NTU page became the chapter on heat exchanger rating.
+    "c-r-the-parameter-nobody-remembers-and-the-two-limits-it-brackets": "effectiveness-relations-by-flow-arrangement",
+    "check": "problems",
+    "check-yourself": "problems",
+    "decide": "problems",
+    "predict-first": "effectiveness-chart",
+    "the-most-you-could-possibly-get-and-why-c-min-sets-it": "maximum-duty-and-effectiveness",
+    "the-question": "effectiveness-chart",
+    "the-question-lmtd-cannot-answer": "log-mean-temperature-difference",
+    "try-it": "effectiveness-chart",
+    "try-it-with-the-engine": "effectiveness-chart",
+    "two-dimensionless-numbers-what-it-achieves-and-how-big-it-is": "number-of-transfer-units",
+    "watch-the-exchanger-the-engine-solved": "effectiveness-chart",
+    "what-the-shape-costs-you": "area-and-effectiveness",
+    "what-you-see": "heat-capacity-rates",
+    "why-it-goes-wrong": "area-and-effectiveness",
+  },
+  merkel: {
+    // 2026-12-06 (C535 rollout, Heat): the cooling-tower page became a handbook chapter, its sections named by the quantity.
+    "design-wet-bulb-and-the-hot-day": "design-wet-bulb-temperature-and-off-design-operation",
+    "check-yourself": "problems",
+    "range-is-the-process-s-number-the-tower-answers-with-the-cold-end": "range-and-approach",
+    "the-floor-is-the-wet-bulb-and-the-approach-is-what-you-pay-for": "wet-bulb-temperature-of-the-inlet-air",
+    "the-heat-leaves-as-vapour-so-the-driving-force-is-not-a-δt": "enthalpy-driving-force",
+    "the-hot-day-the-tower-was-sized-for-a-wet-bulb-that-is-sometimes-exceeded": "design-wet-bulb-temperature-and-off-design-operation",
+    "the-merkel-number-how-much-packing-this-duty-demands": "merkel-s-integral-and-the-tower-characteristic-kav-l",
+    "the-question": "the-merkel-diagram",
+    "try-it-with-the-engine": "the-merkel-diagram",
+    "watch-the-tower-the-engine-solved": "the-merkel-diagram",
+    "what-merkel-assumes-and-where-it-costs-you": "assumptions-of-merkel-s-method-as-implemented",
+    "what-you-see": "the-merkel-diagram",
+    "why-it-goes-wrong": "assumptions-of-merkel-s-method-as-implemented",
+  },
+  "utilities-heat-quality": {
+    // 2026-12-06 (C535 rollout, Heat): the utilities page became the chapter on heating and cooling utilities.
+    "a-heat-pump-that-raises-heat": "heat-pumps",
+    "area-against-utility-as-the-minimum-approach-shrinks": "example-8-area-against-cold-utility-as-the-minimum-temperature-difference-falls",
+    "below-ambient-cold-is-paid-for-in-work": "refrigeration-work-per-unit-of-cold",
+    "check-yourself": "problems",
+    "electricity-per-kw-of-cold": "example-5-work-per-kw-of-cold-carnot-and-real-coefficient-of-performance",
+    "heat-has-a-quality": "carnot-factor-of-heat",
+    "how-far-to-recover-heat-before-the-cooling-water": "heat-recovery-before-the-cold-utility",
+    "steam-systems-higher-and-hotter-and-ultra-pure-water": "steam-generation-critical-pressure-and-feedwater",
+    "subcritical-and-supercritical-steam": "example-9-subcritical-or-supercritical-boiler-and-the-carnot-bound-of-its-steam",
+    "the-fraction-of-each-kj-that-could-become-work": "example-2-work-obtainable-from-100-kj-of-heat-at-three-temperatures",
+    "the-ladder-ranked-by-distance-from-ambient": "example-4-work-equivalent-of-heat-at-chosen-header-pressures-and-at-two-higher-l",
+    "the-question": "utility-levels-and-the-choice-by-temperature",
+    "the-utility-ladder": "utility-levels-and-the-choice-by-temperature",
+    "try-it-with-the-engine": "utility-levels-and-the-choice-by-temperature",
+    "what-you-see": "heat-recovery-before-the-cold-utility",
+    "which-fluid-can-serve-which-cold": "refrigerants-and-their-temperature-ranges",
+    "why-it-goes-wrong": "steam-generation-critical-pressure-and-feedwater",
+  },
+  "what-is-exergy": {
+    // 2026-12-06 (C535 rollout, Heat): the exergy page became a handbook chapter, its parts sections named by the quantity.
+    "a-stream-brought-to-the-environment": "physical-exergy-of-a-stream",
+    "back-to-the-number": "chemical-kinetic-and-potential-exergy",
+    "check-yourself": "problems",
+    "energy-conserved-work-potential-different": "exergy-of-heat",
+    "four-short-questions": "problems",
+    "one-stream-priced-live": "physical-exergy-of-a-stream",
+    "reversible-and-real-what-is-destroyed": "exergy-destruction",
+    "the-environment-is-part-of-the-problem": "dead-state",
+    "the-question": "physical-exergy-of-a-stream",
+    "try-it-with-the-engine": "physical-exergy-of-a-stream",
+    "what-exergy-measures": "physical-exergy-of-a-stream",
+    "what-you-see": "chemical-kinetic-and-potential-exergy",
+  },
+  "pinch-composite": {
+    // 2026-12-06 (C535 rollout, Heat): the three moments became sections named by the quantity and numbered examples.
+    "a-understand-the-physical-problem": "hot-and-cold-composite-curves",
+    "all-the-hot-streams-as-one-curve-all-the-cold-streams-as-one": "temperature-enthalpy-diagram",
+    "b-experiment-the-knobs": "hot-and-cold-composite-curves",
+    "c-verify-every-number-its-file-and-its-assumptions": "engine-files-and-source",
+    "check-your-understanding": "problems",
+    "design-exercise-a-network-that-approaches-the-targets": "example-8-utility-duties-of-a-proposed-network-against-the-targets",
+    "is-it-economic": "total-annual-cost-and-the-choice-of-the-approach",
+    "overlap-is-recovery-the-two-overhangs-are-the-targets": "minimum-utility-targets",
+    "prediction-1-halve-the-approach": "example-3-targets-at-an-approach-of-20-k-and-of-10-k",
+    "prediction-2-make-the-pinch-disappear": "example-6-class-of-the-problem-at-the-controls-of-the-figure",
+    "the-answer-arrives-before-the-design-does": "stream-data",
+    "the-pinch-and-why-δt-min-is-a-choice-and-not-a-constant": "minimum-approach-temperature",
+    "the-rule-in-numbers-one-exchanger-across-the-pinch": "example-7-one-exchanger-across-the-pinch",
+    "the-three-rules-which-are-one-rule-wearing-three-faces": "the-three-pinch-rules",
+    "watch-the-curves-the-engine-published": "hot-and-cold-composite-curves",
+    "where-every-number-comes-from": "engine-files-and-source",
+  },
+  "compression": {
+    // 2026-12-06 (C535 rollout, Pressure and flow): the page became a handbook chapter, its sections named by the quantity.
+    "check-your-understanding": "problems",
+    "isentropic-and-polytropic-efficiency-two-ways-to-grade-one-stage": "relation-between-the-isentropic-and-polytropic-efficiencies",
+    "move-the-sections-and-the-intercooler-temperature": "power-saved-by-staging",
+    "section-1-the-engine-s-numbers-against-this-page-s-formulas": "polytropic-head-and-polytropic-efficiency",
+    "staging-with-intercooling-why-the-ratios-come-out-equal": "staging-with-intercooling-and-the-optimum-ratio-per-section",
+    "the-discharge-temperature-and-why-it-limits-one-stage": "discharge-temperature-and-the-ratio-limit-of-a-section",
+    "the-question": "compression-path",
+    "the-real-gas-the-compressibility-and-the-exponent-from-the-package": "real-gas-effects",
+    "the-reference-plant-s-make-up-compressor-section-by-section": "real-gas-effects",
+    "try-it-with-the-engine": "compression-path",
+    "what-compressing-costs-the-head-and-why-it-grows-with-the-inlet-temperature": "polytropic-head-and-polytropic-efficiency",
+    "what-staging-saves-and-what-it-costs": "power-saved-by-staging",
+    "what-you-see": "real-gas-effects",
+  },
+  "compressor-choice": {
+    // 2026-12-06 (C535 rollout, Pressure and flow): the page became a handbook chapter, its sections named by the quantity.
+    "the-duty-is-a-volume-and-a-ratio-not-a-mass-and-a-power": "duty-inlet-volume-flow-pressure-ratio-and-head",
+    "the-highest-pressure-this-machine-can-ever-make": "maximum-discharge-pressure-against-a-closed-outlet",
+    "the-question": "duty-inlet-volume-flow-pressure-ratio-and-head",
+    "try-it-with-the-engine": "selection-chart-actual-inlet-flow-and-pressure-ratio",
+    "what-you-see": "maximum-discharge-pressure-against-a-closed-outlet",
+    "where-each-family-can-exist": "selection-chart-actual-inlet-flow-and-pressure-ratio",
+    "why-it-goes-wrong": "surge-margin-and-the-anti-surge-recycle",
+  },
+  "control-valve": {
+    // 2026-12-06 (C535 rollout, Pressure and flow): the page became a handbook chapter, its sections named by the quantity.
+    "a-valve-is-a-resistance-in-series-and-it-gets-what-the-line-leaves": "pressure-balance-of-a-pumped-line",
+    "check-your-understanding": "problems",
+    "installed-the-line-takes-the-promise-away": "installed-flow-characteristic",
+    "rangeability-and-the-start-up-trap": "rangeability-and-installed-turndown",
+    "the-inherent-characteristic-is-a-promise-made-with-the-valve-alone": "inherent-flow-characteristics",
+    "what-the-controller-feels-the-loop-gain": "valve-gain-and-loop-gain",
+    "where-the-valve-is-most-at-risk-choking-and-cavitation-at-small-flow": "choked-flow-and-cavitation",
+    "which-way-does-it-fail-and-who-is-hurt": "fail-position-on-loss-of-actuator-air",
+  },
+  "gas-line": {
+    // 2026-12-06 (C535 rollout, Pressure and flow): the page became a handbook chapter, its sections named by the quantity.
+    "a-gas-speeds-up-as-it-loses-pressure": "isothermal-flow",
+    "check-your-understanding": "problems",
+    "check-yourself": "problems",
+    "choking-the-longest-line-a-flow-can-use": "mach-number-and-choked-flow",
+    "how-wrong-the-shortcut-is-against-the-length": "mean-density-formula",
+    "move-the-flow-and-the-length": "isothermal-flow",
+    "the-isothermal-mach-number-and-what-choking-means": "mach-number-and-choked-flow",
+    "the-pressure-along-the-line": "isothermal-flow",
+    "try-it-with-the-engine": "isothermal-flow",
+    "what-the-model-leaves-out-and-where-the-engine-says-so": "validity-of-the-engine-s-gas-line",
+    "what-you-see": "mean-density-formula",
+    "why-it-goes-wrong": "mach-number-and-choked-flow",
+    "why-the-mean-density-shortcut-fails": "mean-density-formula",
+  },
+  "letdown": {
+    // 2026-12-06 (C535 rollout, Pressure and flow): the page became a handbook chapter, its sections named by the quantity.
+    "a-letdown-is-a-throttle-and-a-throttle-keeps-the-enthalpy": "isenthalpic-expansion",
+    "a-liquid-valve-chokes-too": "choked-flow-of-a-liquid",
+    "cavitation-vapour-that-forms-and-then-collapses": "cavitation",
+    "check-your-understanding": "problems",
+    "choked-flow-the-mass-flow-stops-rising-when-the-throat-is-sonic": "choked-flow-of-a-gas-in-a-nozzle",
+    "flashing-vapour-that-stays": "flashing-in-the-valve",
+    "in-a-liquid-valve-the-lowest-pressure-is-not-at-the-outlet": "pressure-recovery-and-the-vena-contracta",
+    "in-a-valve-the-choke-is-set-by-the-factor-x-t": "choked-flow-of-a-gas-in-a-control-valve",
+    "noise-a-very-small-fraction-of-a-large-power": "noise",
+    "part-1-one-letdown-with-the-engine-running": "isenthalpic-expansion",
+    "part-2-gas-choked-flow": "choked-flow-of-a-gas-in-a-nozzle",
+    "part-3-liquid-the-vena-contracta": "pressure-recovery-and-the-vena-contracta",
+    "part-4-how-industry-takes-the-drop": "staged-pressure-reduction",
+    "part-5-noise": "noise",
+    "past-the-choke-more-pressure-drop-buys-no-mass-flow": "joule-thomson-temperature-change-of-a-gas",
+    "recover-the-energy-instead-of-dissipating-it": "energy-recovery-hydraulic-turbine-and-expander",
+    "take-the-drop-in-stages": "staged-pressure-reduction",
+    "the-letdown-run-by-the-engine": "letdown-case-and-pressure-profile",
+    "the-purge-letdown-how-far-past-the-choke": "choked-flow-of-a-gas-in-a-control-valve",
+    "the-question": "letdown-case-and-pressure-profile",
+    "the-second-throttle-where-the-vena-contracta-sits": "pressure-recovery-and-the-vena-contracta",
+    "the-stages-slider": "staged-pressure-reduction",
+    "the-three-valves-in-decibels-against-each-other": "noise",
+    "the-volume-why-the-outlet-is-the-problem": "volumetric-flow-and-line-velocity-at-the-outlet",
+    "tortuous-paths-and-drilled-cages": "multi-stage-trims-drilled-cages-and-tortuous-paths",
+    "try-it-with-the-engine": "letdown-case-and-pressure-profile",
+    "what-a-turbine-would-take-back": "energy-recovery-hydraulic-turbine-and-expander",
+    "what-the-liquid-does-first-the-gas-it-held-then-the-ammonia-itself": "flashing-of-a-liquid-and-the-vapour-fraction-at-the-outlet",
+    "what-you-see": "staged-pressure-reduction",
+    "when-the-valve-passes-gas-it-was-not-sized-for": "gas-blow-by-through-a-liquid-letdown-valve",
+    "where-the-valve-stands-and-a-second-restriction": "installation-of-a-flashing-valve-and-restrictions-in-series",
+    "why-it-goes-wrong": "noise",
+  },
+  "pump-system": {
+    // 2026-12-06 (C535 rollout, Pressure and flow): the page became a handbook chapter, its sections named by the quantity.
+    "moving-the-operating-point-throttle-the-system-or-change-the-machine": "flow-control-throttling-and-speed",
+    "now-read-the-two-curves-the-engine-drew": "pump-and-system-characteristics",
+    "npsh-the-separate-question-that-can-stop-the-whole-thing": "net-positive-suction-head",
+    "the-pump-curve-what-this-model-delivers": "pump-characteristic-head-efficiency-and-power",
+    "the-system-curve-what-the-pipework-demands": "system-curve",
+  },
+  "hunter-nash": {
+    // 2026-12-06 (C535 rollout, Absorption and extraction): the page became a handbook chapter, its sections named by the quantity.
+    "check-your-understanding": "problems",
+    "mixing-is-a-straight-line-and-it-is-the-lever-rule-again": "lever-rule-and-the-mixing-point",
+    "the-operating-line-becomes-a-point-and-it-is-usually-off-the-page": "difference-point",
+    "the-question": "triangular-diagram",
+    "then-it-is-the-same-alternation-you-already-know": "stepping-off-stages-hunter-nash",
+    "three-components-so-the-diagram-grows-a-dimension": "triangular-diagram",
+    "try-it-with-the-engine": "triangular-diagram",
+    "watch-the-cascade-the-engine-solved": "triangular-diagram",
+    "what-you-see": "lever-rule-and-the-mixing-point",
+  },
+  kremser: {
+    // 2026-12-06 (C535 rollout, Absorption and extraction): the page became a handbook chapter, its sections named by the quantity.
+    "and-then-the-staircase-collapses-into-a-formula": "kremser-equation-fraction-absorbed",
+    "check-your-understanding": "problems",
+    "compare-the-formula-with-a-solved-column": "counter-current-absorber",
+    "one-number-decides-almost-everything-the-absorption-factor": "absorption-factor-and-stripping-factor",
+    "same-construction-different-axes": "operating-line",
+    "the-question": "counter-current-absorber",
+    "try-it-with-the-engine": "counter-current-absorber",
+    "what-you-see": "absorption-factor-and-stripping-factor",
+    "where-the-formula-and-the-column-disagree": "validity-of-the-straight-line-solution",
+  },
+  "one-flux-many-units": {
+    // 2026-12-06 (C535 rollout, Absorption and extraction): the page became a handbook chapter, its sections named by the quantity.
+    "a-film-only-one-component-crosses-the-drift-factor": "diffusion-through-a-stagnant-component",
+    "a-reaction-in-the-liquid-film-the-hatta-number-and-the-enhancement-factor": "reaction-in-the-liquid-film",
+    "henry-s-law-seven-constants-for-one-straight-line": "henry-s-law-constants",
+    "one-flux-five-coefficients": "film-coefficients-and-their-driving-forces",
+    "the-question": "two-film-model-of-the-interfacial-flux",
+    "two-films-in-series-the-overall-coefficient": "overall-coefficients",
+    "what-choupo-does-with-these-forms-and-where-to-go-next": "flux-laws-of-the-engine-s-unit-operations",
+    "what-you-see": "overall-coefficients",
+    "when-the-overall-coefficient-fails-a-curved-equilibrium-line": "overall-coefficient-on-a-curved-equilibrium-line",
+    "why-it-goes-wrong": "overall-coefficient-on-a-curved-equilibrium-line",
+  },
+  "transfer-unit": {
+    // 2026-12-06 (C535 rollout, Absorption and extraction): the page became a handbook chapter, its sections named by the quantity.
+    "check": "problems",
+    "check-yourself": "problems",
+    "colburn-s-equation-n-og-from-the-absorption-factor-alone": "number-of-transfer-units-for-straight-lines",
+    "decide": "problems",
+    "predict-first": "differential-balance-and-the-transfer-unit",
+    "the-height-is-a-difficulty-times-a-quality": "differential-balance-and-the-transfer-unit",
+    "the-question": "differential-balance-and-the-transfer-unit",
+    "the-stage-you-can-count-from-it-hetp": "hetp-and-its-relation-to-the-height-of-a-transfer-unit",
+    "try-it": "differential-balance-and-the-transfer-unit",
+    "try-it-with-the-engine": "packed-column-of-the-engine",
+    "what-you-see": "number-of-transfer-units-for-straight-lines",
+    "where-choupo-computes-them": "packed-column-of-the-engine",
+    "why-it-goes-wrong": "minimum-liquid-rate",
+    "why-the-transfer-unit-was-invented": "dependence-of-the-height-of-a-transfer-unit-on-the-flows",
+  },
+  "adsorbent-selection": {
+    // 2026-12-06 (C535 rollout, Adsorption): the page became a handbook chapter, its sections named by the quantity.
+    "check-your-understanding": "problems",
+    "from-the-record-to-the-case": "catalogue-records-and-cases",
+    "heat-of-adsorption-how-hot-the-bed-gets": "heat-of-adsorption-and-temperature-rise",
+    "how-hot-does-the-bed-get": "example-6-largest-temperature-rise-of-a-bed",
+    "the-eight-adsorbents-side-by-side": "classes-of-adsorbent",
+    "the-question": "isotherms-of-the-catalogue-adsorbents",
+    "three-properties-decide-most-choices-size-polarity-strength": "classes-of-adsorbent",
+    "try-it-with-the-engine": "classes-of-adsorbent",
+    "what-a-pareto-would-need-and-what-the-folder-has": "selection-by-separation",
+    "what-you-see": "selection-by-separation",
+    "which-adsorbent-for-which-separation": "selection-by-separation",
+  },
+  "adsorption-isotherms": {
+    // 2026-12-06 (C535 rollout, Adsorption): the page became a handbook chapter, its sections named by the quantity.
+    "an-isotherm-is-the-loading-against-the-fluid-concentration": "isotherm-and-its-shape",
+    "an-isotherm-is-the-loading-against-the-fluid-concentration-at-one-temperature": "isotherm-and-its-shape",
+    "fitting-straight-lines-in-transformed-variables-or-least-squares-on-q": "fitting-by-linearised-plots",
+    "the-question": "concentration-and-loading",
+    "the-words-adsorbate-adsorbent-concentration-loading": "concentration-and-loading",
+    "three-models-three-assumptions": "langmuir-isotherm",
+    "try-it-with-the-engine": "fitting-by-linearised-plots",
+    "using-it-how-much-adsorbent-a-single-flask-or-tank-needs": "single-stage-batch-dose",
+    "what-you-see": "residuals-and-standard-errors",
+    "which-model-residuals-errors-and-the-standard-error-of-each-parameter": "residuals-and-standard-errors",
+    "why-it-goes-wrong": "discrimination-between-models",
+  },
+  "batch-adsorption": {
+    // 2026-12-06 (C535 rollout, Adsorption): the page became a handbook chapter, its sections named by the quantity.
+    "check-yourself": "problems",
+    "how-long-it-takes-the-liquid-film": "uptake-rate-with-external-film-resistance",
+    "limits-and-where-to-go-next": "limits-and-sources",
+    "stages-split-the-adsorbent-or-send-it-the-other-way": "cross-current-stages",
+    "the-balance-and-the-operating-line": "material-balance-and-operating-line",
+    "the-dose-for-a-target-and-why-the-last-few-percent-are-expensive": "adsorbent-dose-for-a-specified-removal",
+    "the-question": "material-balance-and-operating-line",
+    "try-it-with-the-engine": "adsorbent-dose-for-a-specified-removal",
+    "what-the-film-model-leaves-out-diffusion-inside-the-particle": "intraparticle-resistance-and-the-biot-number",
+    "what-you-see": "uptake-rate-with-external-film-resistance",
+    "why-it-goes-wrong": "intraparticle-resistance-and-the-biot-number",
+  },
+  breakthrough: {
+    // 2026-12-06 (C535 rollout, Adsorption): the page became a handbook chapter, its sections named by the quantity.
+    "breakthrough-is-the-zone-reaching-the-exit-the-s-curve-is-the-zone-going-past-it": "mass-transfer-zone",
+    "check-yourself": "problems",
+    "declared-against-what-the-literature-says": "transport-coefficients",
+    "now-read-the-bed-the-engine-integrated": "breakthrough-curve",
+    "the-consequence-a-designer-acts-on-the-bed-is-only-partly-used": "breakthrough-time-and-bed-utilisation",
+    "the-mass-transfer-zone-a-band-of-half-loaded-solid-travelling": "mass-transfer-zone",
+    "the-question": "breakthrough-curve",
+    "the-s-shaped-breakthrough-curve": "breakthrough-curve",
+    "try-it-with-the-engine": "breakthrough-curve",
+    "what-makes-the-zone-sharp-or-broad-and-why-beds-work-in-pairs": "favourable-and-unfavourable-isotherms",
+    "what-you-see": "breakthrough-curve",
+    "why-it-goes-wrong": "breakthrough-time-and-bed-utilisation",
+  },
+  chromatography: {
+    // 2026-12-06 (C535 rollout, Adsorption): the page became a handbook chapter, its sections named by the quantity.
+    "a-pulse-instead-of-a-step-each-solute-travels-at-its-own-speed": "retention-time-and-retention-factor",
+    "check-your-understanding": "problems",
+    "loading-more-what-makes-it-preparative": "overloading-the-nonlinear-isotherm",
+    "the-question": "elution-column",
+    "the-trade-how-much-you-purify-and-at-what-purity": "recovery-at-a-purity-target",
+    "try-it-with-the-engine": "elution-column",
+    "two-solutes-selectivity-resolution-and-where-to-cut": "resolution",
+    "what-you-see": "plate-number-and-plate-height",
+    "where-the-width-comes-from-the-van-deemter-curve": "plate-height-and-velocity-the-van-deemter-equation",
+    "why-a-peak-looks-like-a-gaussian-and-how-wide-it-is": "plate-number-and-plate-height",
+    "why-it-goes-wrong": "overloading-the-nonlinear-isotherm",
+  },
+  "lub-scaleup": {
+    // 2026-12-06 (C535 rollout, Adsorption): the page became a handbook chapter, its sections named by the quantity.
+    "beds-work-in-pairs-and-the-service-time-bounds-the-regeneration": "cycle-time-and-paired-beds",
+    "check-yourself": "problems",
+    "now-read-the-two-times-off-the-curve": "breakthrough-curve-and-breakthrough-time",
+    "scale-up-at-the-same-velocity-length-from-the-service-time-diameter-from-the-flo": "scale-up-at-constant-superficial-velocity",
+    "the-capacity-the-curve-implies-checked-against-the-isotherm": "equilibrium-loading-from-the-curve",
+    "the-question": "breakthrough-curve-and-breakthrough-time",
+    "the-unused-bed": "length-of-unused-bed",
+    "try-it-with-the-engine": "breakthrough-curve-and-breakthrough-time",
+    "two-times-read-off-the-curve-breakthrough-and-the-stoichiometric-front": "stoichiometric-time",
+    "what-a-laboratory-run-gives-you-and-what-the-plant-asks-for": "breakthrough-curve-and-breakthrough-time",
+    "what-you-see": "equilibrium-loading-from-the-curve",
+  },
+  "fug": {
+    // 2026-12-06 (C535 rollout, Distillation): the page became a handbook chapter, its sections named by the quantity.
+    "check-yourself": "problems",
+    "fenske-the-fewest-stages-the-separation-can-ever-take": "minimum-number-of-stages-the-fenske-equation",
+    "gilliland-a-correlation-fitted-to-data-not-a-derivation": "number-of-stages-at-an-operating-reflux-ratio-the-gilliland-correlation",
+    "the-question": "key-components-and-specification-of-the-separation",
+    "the-rigorous-column-on-the-same-separation": "comparison-with-a-stage-by-stage-column",
+    "the-same-question-as-mccabe-thiele-answered-without-drawing": "key-components-and-specification-of-the-separation",
+    "try-it-with-the-engine": "key-components-and-specification-of-the-separation",
+    "underwood-the-reflux-below-which-no-column-is-tall-enough": "minimum-reflux-ratio-the-underwood-equations",
+    "watch-the-two-limits-on-a-solved-column": "key-components-and-specification-of-the-separation",
+    "what-you-see": "minimum-number-of-stages-the-fenske-equation",
+    "why-it-goes-wrong": "comparison-with-a-stage-by-stage-column",
+  },
+  "column-design": {
+    // 2026-12-06 (C535 rollout, Distillation): the page became a handbook chapter, its sections named by the quantity.
+    "check-your-understanding": "problems",
+    "feasibility-first-what-can-a-simple-column-make-from-this-feed": "feasible-products-and-the-material-balance",
+    "fix-the-specification-and-let-the-engine-find-the-reflux-for-every-stage-count": "reflux-ratio-and-number-of-stages",
+    "the-cost-optimum-stages-cost-capital-reflux-costs-energy": "annual-cost-and-the-optimum-reflux",
+    "the-question": "feasible-products-and-the-material-balance",
+    "the-shortcut-as-a-control-it-agrees-near-ideal-and-parts-near-the-azeotrope": "minimum-reflux-and-minimum-stages-by-the-shortcut",
+    "try-it-the-cost-optimum-on-the-design-curve": "annual-cost-along-the-design-curve",
+    "try-it-the-design-curve-reflux-against-stages": "reflux-ratio-against-number-of-stages-at-fixed-purities",
+    "try-it-what-can-a-simple-column-make-from-this-feed": "boiling-and-condensing-temperatures-at-1-atm",
+    "try-it-where-the-shortcut-agrees-and-where-it-parts": "stages-against-reflux-rigorous-column-and-shortcut",
+    "try-it-with-the-engine": "feasible-products-and-the-material-balance",
+    "what-you-see": "reflux-ratio-and-number-of-stages",
+    "why-it-goes-wrong": "minimum-reflux-and-minimum-stages-by-the-shortcut",
+  },
+  "feed-stage": {
+    // 2026-12-06 (C535 rollout, Distillation): the page became a handbook chapter, its sections named by the quantity.
+    "at-fixed-stages-and-fixed-purities-the-feed-stage-sets-the-reflux": "misplaced-feed-at-fixed-product-purities",
+    "check-yourself": "problems",
+    "kirkbride-s-estimate-and-where-it-holds": "kirkbride-s-estimate",
+    "the-optimum-moves-with-the-specification-the-mixture-and-the-stage-count": "variation-of-the-optimum-feed-stage",
+    "the-question": "optimum-feed-stage-on-the-mccabe-thiele-diagram",
+    "try-it-kirkbride-s-estimate-against-the-rigorous-optimum": "example-6-kirkbride-s-stage-against-the-rigorous-optimum",
+    "try-it-the-liquid-the-feed-meets-stage-by-stage": "example-5-liquid-composition-on-the-feed-stage",
+    "try-it-the-optimum-moves": "example-7-position-of-the-optimum-in-four-sweeps",
+    "try-it-the-reboiler-duty-against-the-feed-stage": "example-4-reboiler-duty-against-feed-stage-at-fixed-purities",
+    "try-it-with-the-engine": "misplaced-feed-at-fixed-product-purities",
+    "what-you-see": "composition-matching",
+    "why-it-goes-wrong": "variation-of-the-optimum-feed-stage",
+    "why-the-feed-should-meet-a-liquid-of-its-own-composition": "composition-matching",
+  },
+  "column-network": {
+    // 2026-12-06 (C535 rollout, Distillation): the page became a handbook chapter, its sections named by the quantity.
+    "close-the-recycle-iterate-or-optimise": "recycle-convergence",
+    "feed-stages-by-sweep": "feed-stage",
+    "reference-which-split-first": "sequencing-heuristics",
+    "sequence-which-split-first": "sequencing-heuristics",
+    "start-from-the-products-the-network-balance": "network-material-balance",
+    "the-question": "network-material-balance",
+    "the-same-two-plants-as-a-student-would-have-fixed-them": "shipped-designs-and-the-procedure",
+    "the-variables-only-the-network-has": "solvent-circulation-and-reflux-of-an-extractive-column",
+    "try-it-as-shipped-and-as-the-procedure-would-have-fixed-it": "shipped-designs-and-the-procedure",
+    "try-it-each-column-crosses-the-other-s-azeotrope": "azeotropes-and-distillation-boundaries",
+    "try-it-feed-stages-by-sweep": "feed-stage",
+    "try-it-the-shortcut-on-the-recovery-column-where-it-holds": "shortcut-sizing",
+    "try-it-the-two-network-balances-from-the-recorded-base-runs": "network-material-balance",
+    "try-it-the-two-tears-as-the-engine-closed-them": "recycle-convergence",
+    "try-it-the-variables-only-the-network-has": "solvent-circulation-and-reflux-of-an-extractive-column",
+    "try-it-with-the-engine": "product-purity-and-recycle-against-the-network-variables",
+    "what-each-column-can-do-boundaries": "azeotropes-and-distillation-boundaries",
+    "what-you-see": "solvent-circulation-and-reflux-of-an-extractive-column",
+    "why-it-goes-wrong": "recycle-convergence",
+  },
+  "equilibrium-or-rate-based": {
+    // 2026-12-06 (C535 rollout, Distillation): the page became a handbook chapter, its sections named by the quantity.
+    "check-yourself": "problems",
+    "demonstration-1-the-efficiency-you-assume-decides-a-trace-specification": "example-1-distillate-impurity-for-0-1-of-efficiency",
+    "demonstration-2-one-tray-three-correlations-and-a-measurement": "example-3-three-correlations-on-one-sieve-tray",
+    "how-many-trays-a-target-needs": "example-2-real-trays-for-a-ppm-specification",
+    "one-number-per-tray-the-murphree-efficiency": "murphree-vapour-efficiency",
+    "the-decision": "choice-of-model",
+    "the-question": "murphree-vapour-efficiency",
+    "try-it-with-the-engine": "example-1-distillate-impurity-for-0-1-of-efficiency",
+    "what-you-see": "example-3-three-correlations-on-one-sieve-tray",
+    "where-hetp-fails-it-is-not-a-property-of-the-packing-alone": "stripping-factor-along-a-bed-and-the-local-hetp",
+    "why-it-goes-wrong": "published-comparisons-of-the-two-models",
+  },
+  "mccabe": {
+    // 2026-12-06 (C535 rollout, Distillation): the page became a handbook chapter, its sections named by the quantity.
+    "and-what-stops-it-working": "azeotropes",
+    "check-yourself": "problems",
+    "decide": "problems",
+    "now-walk-it": "equilibrium-curve",
+    "predict-first": "equilibrium-curve",
+    "the-q-line-what-the-feed-s-condition-does-to-the-column": "q-line-and-feed-condition",
+    "the-question": "equilibrium-curve",
+    "try-it-with-the-engine": "equilibrium-curve",
+    "two-limits-bracket-every-real-column": "total-reflux-and-the-minimum-number-of-stages",
+    "two-operating-lines-because-the-column-has-two-halves": "rectifying-and-stripping-operating-lines",
+    "what-you-see": "rectifying-and-stripping-operating-lines",
+    "why-it-goes-wrong": "azeotropes",
+    "you-have-already-drawn-one-of-these": "stepping-off-stages",
+  },
+  "flash-operating-line": {
+    // 2026-12-06 (C535 rollout, Distillation): the page became a handbook chapter, its sections named by the quantity.
+    "binary-only-the-operating-line-is-a-line-only-for-two-components": "binary-mixtures",
+    "nothing-here-is-an-energy-balance": "energy-balance",
+    "one-stage-and-everything-else-is-this-repeated": "x-y-diagram-of-a-binary-flash",
+    "the-balance-is-a-straight-line-and-it-pivots-on-the-feed": "flash-balance-and-operating-line",
+    "the-construction-interpolates-linearly-between-the-engine-s-rows": "linear-interpolation-between-the-engine-s-rows",
+    "the-equilibrium-curve-on-an-x-y-diagram": "x-y-diagram-of-a-binary-flash",
+    "turn-the-vapour-fraction-and-watch-it-pivot": "x-y-diagram-of-a-binary-flash",
+    "where-they-cross-is-the-answer": "rachford-rice-equation",
+    "why-this-comes-first": "x-y-diagram-of-a-binary-flash",
+  },
+  "ponchon-savarit": {
+    // 2026-12-06 (C535 rollout, Distillation): the page became a handbook chapter, its sections named by the quantity.
+    "put-enthalpy-on-the-vertical-axis-instead-of-vapour-composition": "enthalpy-concentration-diagram",
+    "the-construction-on-the-engine-s-own-curves": "enthalpy-concentration-diagram",
+    "the-engine-half-exists-the-drawing-is-one-ray": "fixed-feed-and-bottoms",
+    "the-gaps-are-the-engine-s-and-are-not-anchored-to-a-measurement": "heats-of-vaporisation-of-the-pure-components",
+    "the-lever-readback-is-an-identity-not-a-check": "lever-rule-at-the-top-stage",
+    "the-lever-rule-flows-read-off-the-diagram-with-a-ruler": "internal-flows-by-the-lever-rule",
+    "the-liquid-curve-carries-no-heat-of-mixing": "heat-of-mixing",
+    "total-condenser-only": "total-condenser",
+    "two-balances-at-once-and-why-that-forces-a-straight-line": "difference-point-of-the-rectifying-section",
+    "what-ponchon-savarit-adds-and-it-is-the-point-of-the-whole-page": "constant-molar-overflow",
+  },
 };
+
+/** The renamed keys of one tool (old -> new); empty for a tool that renamed none. */
+export function aliasesOf(tool: string): Readonly<Record<string, string>> {
+  return CHAPTER_ALIASES[tool] ?? {};
+}
 
 /** The element a chapter key names inside `root`, or null when the page does
  *  not (yet) draw it.  Resolution order: a heading whose key matches; an
  *  element anchored with that key; then the section keywords.  An old key of
- *  CHAPTER_ALIASES is followed only when the key itself is not on the page
- *  and, when the caller names its tool, only for the tool the alias belongs
- *  to: the table is keyed by slug alone, and before 2026-12-05 it rewrote the
- *  key first, on every page, so a page whose own heading had one of those
- *  slugs would have been sent to a section of dryer-selection. */
+ *  CHAPTER_ALIASES is followed only when the key itself is not on the page,
+ *  and only for the tool the caller names; without a tool, only when exactly
+ *  one tool holds that old key (a key several tools renamed is ambiguous). */
 export function resolveChapter(root: ParentNode, key: string, tool?: string): Element | null {
   const direct = resolveKey(root, key);
   if (direct) return direct;
-  const alias = CHAPTER_ALIASES[key];
-  if (!alias || (tool !== undefined && alias.tool !== tool)) return null;
-  return resolveKey(root, alias.key);
+  let target: string | undefined;
+  if (tool !== undefined) target = aliasesOf(tool)[key];
+  else {
+    const hits = Object.values(CHAPTER_ALIASES).map((m) => m[key]).filter((k): k is string => k !== undefined);
+    target = hits.length === 1 ? hits[0] : undefined;
+  }
+  return target === undefined ? null : resolveKey(root, target);
 }
 
 function resolveKey(root: ParentNode, key: string): Element | null {

@@ -13,505 +13,522 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  The psychrometric-chart lesson, as DATA, for the same reason the McCabe and
-  Kremser ones are: prose is the part of a tool that rots with nothing
-  failing, and an argument held as data can be asserted to still run end to
-  end.
+  Psychrometrics, the chapter, as DATA (C535, docs/design/c535-handbook-chapter.md):
+  prose is the part of a page that rots with nothing failing, and a chapter
+  held as data can be asserted section by section.
 
-  The tool that renders it is defined inline in MethodsWorkspace.tsx (it takes
-  the catalogue and the case-local component files as props, and shares
-  HandOffFooter with its neighbours there).
+  THE FORM IS A HANDBOOK CHAPTER.  Each step is one SECTION, titled by the
+  quantity it defines: the definition, the relation with its units, how the
+  engine evaluates it, its validity.  The page (PsychroTool.tsx) draws the
+  chart first, then the sections in this order, worked examples where their
+  quantity is defined, the problems last.
 
-  THE ORDER IS THE POINT, and it is different from the staircase tools.  A
-  McCabe diagram is a CONSTRUCTION: you draw lines and the answer falls out.
-  A psychrometric chart is a MAP: nothing is constructed, every point is a
-  state of moist gas, and the lesson is learning to read a process as a
-  DIRECTION on it.  So the page defines the coordinates first (what a point
-  IS), then the two curve families that bound and grade them, then the one
-  temperature that is a balance rather than a reading -- and only after the
-  chart itself does it draw the four moves the common humid-gas processes
-  are built from (C112 point 20: not EVERY process -- a steam injection or a
-  desiccant wheel draws a different line), plus the pressure the whole page
-  was drawn at.
-
-  WHAT THE ENGINE ACTUALLY EMITS, checked against
-  src/propertyOps/PsychrometricChart.cpp before this prose was written:
-  four curve families and no others -- `saturation`, `rh:<phi>`,
-  `adiabatic:<Tas>` (the adiabatic-saturation locus) and `wetbulb:<Tas>`
-  (the TRUE wet bulb, slope scaled by Le^(2/3), emitted only when the
-  package can give a gas diffusivity and a thermal conductivity).  There
-  are NO enthalpy lines and NO process paths, and the lesson says so
-  rather than describing a chart the reader does not have.
+  THE RELATIONS ARE THE ENGINE'S, read in src/propertyOps/PsychrometricChart.cpp
+  (PsychrometricChart::run) before this prose was written, and PSYCHRO_CITES
+  holds the fragments each section relies on (gui/tests/psychroLesson.test.ts
+  resolves every one).  Where the engine's relation is not the textbook's the
+  section says which is which:
+    * the state point's adiabatic-saturation balance takes the humid heat at
+      the SATURATED end, Y_sat(T_as), not at the entering gas's Y;
+    * the wet bulb is that same balance with the humid-heat term multiplied
+      by Le^(2/3), Le evaluated once in the dry carrier;
+    * the enthalpy multiplies the heat capacities AT the dry-bulb temperature
+      by the temperature in degrees Celsius, not their mean from the datum;
+    * the dew point is a bisection on the package's one saturation-pressure
+      function (no frost-point branch in the operation), down to -60 degC.
+  The engine draws four curve families and no others (`saturation`,
+  `rh:<phi>`, `adiabatic:<Tas>`, `wetbulb:<Tas>`): no enthalpy lines and no
+  process paths, and the chapter says so.
 \*---------------------------------------------------------------------------*/
 
 import type { LessonStep, SymbolGloss } from "./lessonStep.js";
 import type { QuizQuestion } from "./lessonQuiz.js";
 export type { LessonStep, SymbolGloss };
 
+/** One citation of the engine: the symbol's definition must hold the fragment. */
+export interface PsychroCite { readonly file: string; readonly symbol: string; readonly contains: string }
+
+const OP = "src/propertyOps/PsychrometricChart.cpp";
+const RUN = "PsychrometricChart::run";
+
+/** The engine statements the sections rely on (a symbol and a fragment, never a line number). */
+export const PSYCHRO_CITES: Readonly<Record<string, PsychroCite>> = {
+  humidityRatio: { file: OP, symbol: RUN, contains: "const double Yst = ratio * pv / (P - pv);" },
+  fromY: { file: OP, symbol: RUN, contains: "pv = P * Yg / (ratio + Yg);" },
+  curveCut: { file: OP, symbol: RUN, contains: "const double PV_CAP = 0.65 * P;" },
+  dewPoint: { file: OP, symbol: RUN, contains: "double lo = -60.0, hi = Tst;" },
+  balance: { file: OP, symbol: RUN, contains: "const double F = Ym - kScale * cs * (Tst - m) / lm - Yst;" },
+  humidHeatAtSaturation: { file: OP, symbol: RUN, contains: "const double cs = cpMass(*carrier, Tm) + Ym * cpMass(*cond, Tm);" },
+  lineHumidHeat: { file: OP, symbol: RUN, contains: "cs = cpc + (Y > 0 ? Y : 0.0) * cpv;" },
+  wetBulb: { file: OP, symbol: RUN, contains: "Twb = solveWb(std::pow(Le_st, 2.0 / 3.0));" },
+  lewis: { file: OP, symbol: RUN, contains: "const double alpha = kg / (rho * cpMass(*carrier, Tst_K));" },
+  enthalpy: { file: OP, symbol: RUN, contains: "+ Yst * (lamAt(273.15) + cpMass(*cond, Tst_K) * Tst)) / 1000.0;" },
+  latentHeat: { file: "src/thermo/Component.cpp", symbol: "Component::Hvap_latent",
+    contains: "closures::watsonLatent(Hvap_Tb_, Tb_, T, Tc_)" },
+};
+
+/** The chapter's first paragraph: its summary (the one number follows it on the page, live). */
+export const PSYCHRO_OPENING = "Psychrometry is the determination of the properties of a mixture of a "
+  + "gas and a condensable vapour.  At a fixed total pressure \\(P\\) the state of such a mixture is "
+  + "fixed by two independent properties.  The psychrometric chart plots the humidity ratio \\(Y\\), "
+  + "the mass of vapour per unit mass of dry gas, against the dry-bulb temperature \\(T\\) at one "
+  + "total pressure; every other property is read at the point \\((T, Y)\\).  The governing relation is "
+  + "Dalton's law for a mixture of ideal gases, \\(Y = (M_v/M_c)\\,p_v/(P - p_v)\\), with \\(p_v\\) the "
+  + "partial pressure of the vapour and \\(M_v\\), \\(M_c\\) the molar masses of vapour and carrier "
+  + "gas.  The chart below is computed by the engine; the default is air and water at 101 325 Pa.";
+
 export const PSYCHRO_STEPS: readonly LessonStep[] = [
   {
     n: 1,
-    title: "Every point is a state of moist gas",
-    body: "This is a map, not a graph.  Across the bottom is the dry-bulb "
-      + "temperature — an ordinary thermometer held in the stream (\"dry\" "
-      + "only to tell it from the wet-bulb one of step 3).  Up the "
-      + "side is the humidity ratio Y, the mass of vapour carried per unit "
-      + "mass of dry carrier gas: for air and water, the kilograms of water "
-      + "vapour riding with each kilogram of dry air.  Fix those two and the state of the moist "
-      + "gas is fixed; everything else the chart shows you is a property "
-      + "read off at that point, not a third coordinate you get to set: the "
-      + "relative humidity (how full the gas is, step 2), the dew point (the "
-      + "temperature at which cooling would first make it drop liquid, "
-      + "step 2), the wet-bulb temperature (what a wet wick reads, step 3) "
-      + "and the adiabatic-saturation temperature (where the gas would land "
-      + "if it evaporated liquid into itself until full, step 3).  The "
-      + "curves are computed for the pair you name, so the carrier's molar "
-      + "mass is part of the answer and not a decoration.  Two numbers fix a "
-      + "state, but not yet how much vapour the gas can carry at all; that "
-      + "ceiling is step 2.",
-    formula: String.raw`Y = \frac{M_v}{M_c} \cdot \frac{p_v}{P - p_v} \qquad [\text{kg vapour / kg dry gas}]`,
-    where: [
-      { sym: "Y", means: "The humidity ratio: kg of condensable vapour carried "
-        + "by one kg of dry carrier gas.  The dry-carrier denominator is not "
-        + "a convention, it is the reason the chart works — a heater, a dryer "
-        + "or a cooling coil leaves the dry carrier untouched, so per kg of "
-        + "it every balance on this page is a subtraction between two points. "
-        + " (Kremser's Y is a solute mole ratio and the shortcut column's is "
-        + "a reduced stage coordinate: three quantities, one letter, all "
-        + "reachable from the same menu.)", unit: "kg vapour / kg dry gas" },
-      { sym: "M_v", means: "The molar mass of the condensable, from its own "
-        + "component record.", unit: "g/mol" },
-      { sym: "M_c", means: "The molar mass of the carrier.  This ratio is why "
-        + "the chart is computed rather than copied out of a book: swap "
-        + "nitrogen for air and every humidity ratio on the page moves.",
-        unit: "g/mol" },
-      { sym: "p_v", means: "The partial pressure of the vapour in the moist "
-        + "gas — what fixes Y at a given total pressure.", unit: "Pa" },
-      { sym: "P", means: "The total pressure the whole chart is drawn at.  It "
-        + "appears in the definition of Y and on neither axis, which is "
-        + "exactly why a psychrometric chart is not portable between "
-        + "pressures — step 5 is about that.", unit: "Pa" },
-    ],
-    note: "The dry basis is the whole trick.  The dry carrier is the one "
-      + "thing that passes through a heater, a dryer or a cooling coil "
-      + "unchanged — nothing condenses it and nothing evaporates it — so per "
-      + "kilogram of it every balance on this chart is a subtraction between "
-      + "two points.",
+    title: "The psychrometric chart",
+    body: "The chart is drawn for one carrier gas, one condensable vapour and one total pressure "
+      + "\\(P\\), all three set in the controls.  Abscissa: the dry-bulb temperature \\(T\\), the "
+      + "temperature of the gas itself, in °C.  Ordinate: the humidity ratio \\(Y\\), in kg of vapour "
+      + "per kg of dry carrier gas.  The engine draws four families of lines.  (1) The saturation "
+      + "curve \\(Y_\\mathrm{sat}(T)\\), heavy solid line: the upper bound of the single-phase region.  "
+      + "(2) Lines of constant relative humidity \\(\\varphi\\), thin solid lines, at the values set in "
+      + "the controls.  (3) Adiabatic-saturation lines, dashed: one from each anchor temperature on "
+      + "the saturation curve.  (4) Wet-bulb lines, dotted: from the same anchors, with the slope "
+      + "multiplied by \\(\\mathrm{Le}^{2/3}\\); they are drawn only where the gas diffusivity and the "
+      + "thermal conductivity of the pair can be estimated.  The marker is the state point set in "
+      + "the controls by its dry-bulb temperature and relative humidity; the table beside the "
+      + "chart lists what the engine reports for it.  Every curve ends where the partial pressure "
+      + "of the vapour would reach 0.65 P.",
+    note: "Every relation of this chapter is stated as the engine evaluates it, in "
+      + "src/propertyOps/PsychrometricChart.cpp (PsychrometricChart::run); where the textbook "
+      + "relation differs, both are given and named.",
   },
   {
     n: 2,
-    title: "The saturation curve is the ceiling; relative humidity is the family under it",
-    body: "At each temperature the gas can hold only so much vapour: the "
-      + "vapour's partial pressure cannot exceed the condensable's saturation "
-      + "pressure P_sat(T), which climbs steeply with temperature.  Converted "
-      + "to Y, that bound is the saturation curve, and it is the top edge of "
-      + "the habitable chart — a point above it is not a state of unsaturated "
-      + "gas at all, it is gas plus a mist.  Relative humidity is how far up "
-      + "you are: φ = p_v/P_sat(T), a ratio of pressures and not of "
-      + "humidities, so each φ curve is the saturation curve scaled at every "
-      + "temperature.  That says how full a gas is, but not what a wet "
-      + "surface in it will do; for that we need a temperature that comes "
-      + "from a balance, in step 3.",
+    title: "Humidity ratio",
+    body: "The humidity ratio \\(Y\\) is the mass of vapour carried by unit mass of dry carrier gas.  "
+      + "The basis is the dry gas because the carrier is conserved through a heater, a cooler, a "
+      + "dryer or a humidifier: per kilogram of it, the vapour balance between two states is the "
+      + "difference of two values of \\(Y\\).  In a mixture of ideal gases the mole ratio of vapour to "
+      + "carrier equals the ratio of their partial pressures (Dalton's law), which gives the first "
+      + "relation below; the second is its inverse, used by the engine when a state is given by "
+      + "\\(Y\\).  The molar masses are those of the two component records, so the chart of water in "
+      + "nitrogen is not the chart of water in air.  Validity: both species ideal gases.  No "
+      + "enhancement factor, fugacity coefficient or Poynting correction is applied; the error is "
+      + "small at ambient pressure and grows with \\(P\\).",
     formula: String.raw`\begin{aligned}
-\varphi &= \frac{p_v}{P_\mathrm{sat}(T)}\\[4pt]
-Y(\varphi, T) &= \frac{M_v}{M_c} \cdot \frac{\varphi\, P_\mathrm{sat}(T)}{P - \varphi\, P_\mathrm{sat}(T)}\\[4pt]
-\text{saturation:}\quad \varphi &= 1
+Y &= \frac{M_v}{M_c} \cdot \frac{p_v}{P - p_v} \qquad [\text{kg vapour / kg dry gas}]\\[4pt]
+p_v &= \frac{Y\, P}{M_v / M_c + Y}
 \end{aligned}`,
     where: [
-      { sym: "\\varphi",
-        means: "The relative humidity: the vapour's actual partial "
-        + "pressure over the saturation pressure at the same temperature.  A "
-        + "ratio of pressures, not of humidity ratios — the two are close but "
-        + "not equal, and saturation is φ = 1.  Charts and dialogs usually "
-        + "enter it as a percentage.", unit: "dimensionless" },
-      { sym: "P_\\mathrm{sat}",
-        means: "The saturation vapour pressure of the pure "
-        + "condensable at T, from that component's own vapour-pressure model. "
-        + " It is the ceiling the whole chart hangs from, a property of the "
-        + "condensable alone, and it does not move when the total pressure "
-        + "does.", unit: "Pa" },
-      { sym: "T", means: "The dry-bulb temperature — what an ordinary "
-        + "thermometer in the stream reads, and the chart's abscissa.",
-        unit: "°C on the axis (K internally)" },
+      { sym: "Y", means: "Humidity ratio: mass of condensable vapour per unit mass of dry carrier "
+        + "gas.  (The absorption chapters use the same letter for a solute mole ratio.)",
+        unit: "kg vapour / kg dry gas" },
+      { sym: "M_v", means: "Molar mass of the condensable, from its component record.", unit: "g/mol" },
+      { sym: "M_c", means: "Molar mass of the carrier gas, from its component record.", unit: "g/mol" },
+      { sym: "p_v", means: "Partial pressure of the vapour in the mixture.", unit: "Pa" },
+      { sym: "P", means: "Total pressure.  It enters the definition of Y and is on neither axis of "
+        + "the chart.", unit: "Pa" },
     ],
-    note: "Because P_sat(T) sits in the denominator, relative humidity moves "
-      + "when nothing is added or removed: heat the gas at constant Y and φ "
-      + "falls, purely because the ceiling rose.  That is why Y is the "
-      + "variable you can do a mass balance in and φ is not.  It is also why "
-      + "the dew point — where cooling at constant Y and constant P first "
-      + "meets the saturation curve — is a horizontal walk to the left, and "
-      + "is a property of Y at the given P (the curves stop before the boiling "
-      + "point; see the limits).",
   },
   {
     n: 3,
-    title: "Wet bulb is a balance, not another thermometer reading",
-    body: "Wrap a bulb in a wet wick and hold it in the stream.  Liquid "
-      + "evaporates and takes latent heat out of the bulb; the gas, now the "
-      + "warmer of the two, feeds sensible heat back in.  The reading settles "
-      + "where the two rates cancel, and that steady value is the wet-bulb "
-      + "temperature.  It is not the temperature of the gas — it is the "
-      + "temperature a free liquid surface reaches while sitting in that gas "
-      + "— and it is not, in general, the floor of adiabatic humidification: "
-      + "that floor is the adiabatic-saturation temperature of the next "
-      + "step, and the two coincide only when the Lewis number is close to "
-      + "one (it is heat diffusivity over vapour diffusivity, defined below), "
-      + "as it nearly is for air and water.  Counted "
-      + "per kilogram of the same "
-      + "dry carrier, moist-gas enthalpy is sensible plus latent, and along "
-      + "an adiabatic-saturation line the sensible heat given up is very "
-      + "nearly the latent heat taken in — so the constant-enthalpy lines and "
-      + "the adiabatic-saturation lines almost coincide, and an adiabatic "
-      + "humidification reads as a nearly straight line at all (neither family is exactly straight, since the humid heat depends on Y).  With the coordinates, the ceiling and these two "
-      + "balance temperatures in hand, step 4 draws what is done to the gas.",
+    title: "Saturation and relative humidity",
+    body: "The partial pressure of the vapour cannot exceed the saturation pressure "
+      + "\\(P_\\mathrm{sat}(T)\\) of the condensable at the gas temperature.  The humidity ratio at "
+      + "\\(p_v = P_\\mathrm{sat}(T)\\) is the saturation humidity \\(Y_\\mathrm{sat}(T)\\), the "
+      + "saturation curve of the chart; a point above it is a saturated gas carrying liquid.  The "
+      + "relative humidity \\(\\varphi\\) is the ratio of the partial pressure of the vapour to the "
+      + "saturation pressure at the same temperature.  It is a ratio of pressures, not of humidity "
+      + "ratios: \\(Y/Y_\\mathrm{sat} = \\varphi\\,(P - P_\\mathrm{sat})/(P - \\varphi P_\\mathrm{sat})\\), "
+      + "which is smaller than \\(\\varphi\\).  The engine takes \\(P_\\mathrm{sat}(T)\\) from the "
+      + "vapour-pressure model of the condensable's component record, the function a flash of that "
+      + "component uses, and draws each line of constant \\(\\varphi\\) as \\(Y(\\varphi, T)\\).  "
+      + "Validity: the liquid is the pure condensable; a solution, or moisture bound in a solid, "
+      + "is in equilibrium with a lower vapour pressure (see Limits).",
     formula: String.raw`\begin{aligned}
-\text{adiabatic saturation:}\quad & c_s (T - T_\mathrm{as}) = \left( Y_\mathrm{sat}(T_\mathrm{as}) - Y \right) \lambda(T_\mathrm{as})\\
-\text{humid heat:}\quad & c_s = c_\mathrm{p,carrier} + Y\, c_\mathrm{p,vapour}\\
-\text{moist-gas enthalpy:}\quad & h = c_s (T - T_0) + Y\, \lambda(T_0) \qquad [\text{per kg dry gas}]\\
-\text{true wet bulb:}\quad & \text{same anchor, slope} \times \mathrm{Le}^{2/3}, \quad \mathrm{Le} = \alpha / D_\mathrm{AB}
+\varphi &= \frac{p_v}{P_\mathrm{sat}(T)}\\[4pt]
+Y(\varphi, T) &= \frac{M_v}{M_c} \cdot \frac{\varphi\, P_\mathrm{sat}(T)}{P - \varphi\, P_\mathrm{sat}(T)}\\[4pt]
+Y_\mathrm{sat}(T) &= Y(1, T)
 \end{aligned}`,
     where: [
-      { sym: "T_\\mathrm{as}",
-        means: "The adiabatic-saturation temperature: what the "
-        + "gas would reach if it saturated itself by evaporating the "
-        + "condensable into it with no heat crossing the boundary.  It comes "
-        + "from an energy balance on the gas, and it labels a whole family — "
-        + "every state on that line has this adiabatic-saturation "
-        + "temperature.", unit: "°C" },
-      { sym: "T_\\mathrm{wb}",
-        means: "The true wet-bulb temperature: what a wet wick "
-        + "in the stream settles at, where latent heat leaving the surface "
-        + "and sensible heat arriving from the gas cancel.  It comes from the "
-        + "ratio of heat transfer to mass transfer, so it carries the Lewis "
-        + "number.  It is a different quantity from T_as and equals it only "
-        + "when Le = 1.  Air and water have Le of about 0.85 to 0.9, near "
-        + "enough that the two temperatures differ by well under a kelvin, "
-        + "which is why a printed air-water chart can use one family for both.", unit: "°C" },
-      { sym: "Y_\\mathrm{sat}",
-        means: "The humidity ratio on the saturation curve: the "
-        + "most vapour the gas can carry at that temperature and pressure.  "
-        + "It is the top edge of the habitable chart and the anchor point of "
-        + "every adiabatic and wet-bulb line.",
-        unit: "kg vapour / kg dry gas" },
-      { sym: "c_s", means: "The humid heat: the heat needed to raise one kg "
-        + "of dry carrier gas and the vapour riding with it by one kelvin.  "
-        + "It is named on the same dry basis as Y, which is what makes it the "
-        + "slope-setter of the adiabatic line.",
-        unit: "J/(kg dry gas·K)" },
-      { sym: "c_\\mathrm{p,carrier}",
-        means: "The specific heat of the dry carrier gas, "
-        + "per kg of it.", unit: "J/(kg·K)" },
-      { sym: "c_\\mathrm{p,vapour}",
-        means: "The specific heat of the vapour, per kg of "
-        + "vapour — which is why it is multiplied by Y in the humid heat.",
-        unit: "J/(kg·K)" },
-      { sym: "\\lambda",
-        means: "The latent heat of vaporisation per kg, at the "
-        + "anchor temperature.  It is the price of evaporation, and being in "
-        + "the denominator it is what makes the adiabatic line shallow.",
-        unit: "J/kg" },
-      { sym: "h", means: "The moist-gas enthalpy, per kg of dry gas — the "
-        + "same basis again.  Its two terms are the sensible heat of the "
-        + "mixture and the latent heat the vapour brought with it.",
-        unit: "J/kg dry gas" },
-      { sym: "T_0", means: "The enthalpy datum temperature.  Its value is a "
-        + "convention: only enthalpy differences between two states on the "
-        + "chart mean anything.", unit: "°C" },
-      { sym: "\\mathrm{Le}",
-        means: "The Lewis number: thermal diffusivity over mass "
-        + "diffusivity — how fast heat spreads compared with how fast the "
-        + "vapour does.  It is the single number that separates the two "
-        + "temperatures above, and Le of about 0.85 to 0.9 for air-water is why they are so "
-        + "often treated as one.", unit: "dimensionless" },
-      { sym: "\\alpha", means: "Thermal diffusivity of the gas.",
-        unit: "m²/s" },
-      { sym: "D_\\mathrm{AB}",
-        means: "Diffusivity of the vapour in the carrier gas.",
-        unit: "m²/s" },
+      { sym: "\\varphi", means: "Relative humidity, a fraction; the controls and the engine's "
+        + "report give it in per cent.", unit: "dimensionless" },
+      { sym: "P_\\mathrm{sat}", means: "Saturation (vapour) pressure of the pure condensable at T.  "
+        + "A property of the condensable alone: it does not depend on the total pressure.",
+        unit: "Pa" },
+      { sym: "T", means: "Dry-bulb temperature: the temperature of the gas.",
+        unit: "°C on the chart, K in the relations" },
+      { sym: "Y_\\mathrm{sat}", means: "Saturation humidity: the humidity ratio of gas saturated at T "
+        + "and P.", unit: "kg vapour / kg dry gas" },
     ],
-    note: "The two temperatures are not the same quantity.  The "
-      + "adiabatic-saturation temperature comes from an energy balance on gas "
-      + "saturated to the end; the wet-bulb temperature comes from the ratio "
-      + "of heat transfer to mass transfer at a wet surface, and that ratio "
-      + "brings in the Lewis number Le = α/D_AB.  They coincide when Le ≈ 1, "
-      + "and air-water, at 0.85 to 0.9, is close enough — a "
-      + "near-coincidence of two transport properties, not a law.  This chart draws "
-      + "them as separate families, dashed for adiabatic saturation and dotted "
-      + "for the true wet bulb, so a pair with Le ≠ 1 shows the gap instead "
-      + "of hiding it.",
+    note: "Because \\(P_\\mathrm{sat}\\) rises steeply with temperature, heating at constant \\(Y\\) "
+      + "lowers \\(\\varphi\\) although no vapour is removed.  A mass balance is written in \\(Y\\), "
+      + "never in \\(\\varphi\\).  As \\(P_\\mathrm{sat}\\) approaches \\(P\\) the saturation humidity "
+      + "grows without bound, which is why the engine ends every curve at \\(p_v = 0.65\\,P\\).",
   },
   {
     n: 4,
-    title: "Four moves, and the common humid-gas processes are built from them",
-    body: "Heating is horizontal to the right: nothing is added, Y is "
-      + "unchanged, and relative humidity falls because the ceiling rose.  "
-      + "Cooling is horizontal to the left until the saturation curve — that "
-      + "meeting point is the dew point — and further cooling can only run "
-      + "down the curve, the gas staying saturated at the surface "
-      + "temperature while the difference in Y drops out as liquid.  That is "
-      + "dehumidification, and for an ideal coil (all the gas touches the "
-      + "cold surface) the chart gives the condensate directly: the "
-      + "vertical drop, in kg per kg of dry gas.  Adiabatic humidification "
-      + "runs up an adiabatic-saturation line towards saturation (for air "
-      + "and water, practically a wet-bulb line) — liquid evaporates, Y "
-      + "rises, and the gas pays the latent heat out of its own temperature.  "
-      + "Mixing two streams puts the mixed state on the straight segment "
-      + "joining them, dividing it in the inverse ratio of the two dry-gas "
-      + "flows.  These four cover heating, cooling coils, evaporative "
-      + "coolers, dryers and mixing boxes; they are not every process -- "
-      + "steam injected into the gas or a desiccant that adsorbs its vapour "
-      + "draws a line of its own, set by its own balance.",
-    formula: String.raw`\begin{aligned}
-\text{heating / cooling:}\quad & Y \text{ constant, move along } T\\
-\text{dehumidification:}\quad & \text{condensate} = Y_\mathrm{in} - Y_\mathrm{sat}(T_\mathrm{surface})\\
-\text{adiabatic humidification:}\quad & \text{up an adiabatic-saturation line, bounded below by } T_\mathrm{as}\\
-\text{mixing:}\quad & Y_m = \frac{G_1 Y_1 + G_2 Y_2}{G_1 + G_2}, \quad G = \text{dry-gas mass flow}
-\end{aligned}`,
+    title: "Dew point",
+    body: "The dew point \\(T_\\mathrm{dp}\\) is the temperature at which the gas becomes saturated "
+      + "when it is cooled at constant total pressure and constant \\(Y\\), that is at constant "
+      + "\\(p_v\\).  On the chart it is the abscissa of the point where the horizontal line through "
+      + "the state meets the saturation curve.  It depends on \\(p_v\\) alone: at a given \\(P\\), on "
+      + "\\(Y\\) alone and not on the dry-bulb temperature.  The engine solves the relation below "
+      + "for \\(T_\\mathrm{dp}\\) by bisection between −60 °C and the dry-bulb temperature (80 "
+      + "halvings).  Validity: the chart operation applies one saturation-pressure function, that "
+      + "of the liquid, over the whole interval, without a frost-point branch, so below the "
+      + "freezing point of the condensable the value reported is a dew point over the subcooled "
+      + "liquid and not a frost point.  A dew point below −60 °C is reported as −60 °C.",
+    formula: String.raw`P_\mathrm{sat}(T_\mathrm{dp}) = p_v = \frac{Y\, P}{M_v / M_c + Y}`,
     where: [
-      { sym: "Y_\\mathrm{in}",
-        means: "The humidity ratio of the gas entering the "
-        + "operation.", unit: "kg vapour / kg dry gas" },
-      { sym: "T_\\mathrm{surface}",
-        means: "The temperature of the coil surface the gas "
-        + "touches — not the gas temperature.  The formula is the ideal-coil "
-        + "limit; a real coil lets part of the stream bypass, as the note "
-        + "below says.  Condensation is set by how "
-        + "cold the metal is, which is why a coil can dehumidify air that is "
-        + "nowhere near saturated in the bulk.", unit: "°C" },
-      { sym: "Y_m", means: "The humidity ratio of the mixed stream: the "
-        + "dry-gas-weighted average of the two feeds, which is why the mixed "
-        + "state lands on the straight segment joining them.  It is exact "
-        + "precisely because the weighting basis — dry gas — is conserved "
-        + "through the mixing.", unit: "kg vapour / kg dry gas" },
-      { sym: "G", means: "The dry-gas mass flow of a stream: the weight each "
-        + "feed carries in the lever rule.", unit: "kg dry gas/s" },
+      { sym: "T_\\mathrm{dp}", means: "Dew point: the saturation temperature of the vapour at its "
+        + "partial pressure in the gas.", unit: "°C" },
     ],
-    note: "The mixing rule is the lever rule again — the same geometry as the "
-      + "flash's tie line and the extraction triangle, and for the same "
-      + "reason: Y and h are both averages weighted by the dry-gas flow.  Two "
-      + "moves compose into a "
-      + "dryer: heat the gas (right), then pass it over the wet solid, where "
-      + "it picks up moisture along an adiabatic-saturation line (up and "
-      + "left).  Two more compose into a cooling coil: not all of the stream "
-      + "reaches the cold surface, so the outlet sits on the mixing line "
-      + "between saturated gas at the surface and feed that went through "
-      + "untouched.",
   },
   {
     n: 5,
-    title: "One chart, one pressure",
-    body: "Steps 1 to 4 answer the question: a state is a point fixed by "
-      + "two coordinates, the curves grade how full it is, and a process is "
-      + "one of four directions.  One caution remains, the commonest error "
-      + "in using the chart.  The total pressure is in the definition of Y and is nowhere on the "
-      + "axes.  Every curve on this page was drawn at the pressure in the "
-      + "setup, and at any other pressure the whole family moves: hold T and "
-      + "φ and the vapour's partial pressure does not change — it depends "
-      + "only on those two — while the dry gas is thinner, so Y rises as P "
-      + "falls.  This is the classic altitude trap.  A chart printed for sea "
-      + "level and read in a city a kilometre up understates the humidity "
-      + "ratio of every state on it, and a dryer or a coil sized from it is "
-      + "sized for a gas that is not there.",
+    title: "Adiabatic saturation temperature",
+    body: "The adiabatic-saturation temperature \\(T_\\mathrm{as}\\) is the temperature a gas reaches "
+      + "when it is brought to saturation by evaporating the condensable into it with no heat "
+      + "exchanged with the surroundings, the liquid being supplied at \\(T_\\mathrm{as}\\).  It is a "
+      + "thermodynamic property of the state.  The energy balance, per kilogram of dry gas, "
+      + "between the state \\((T, Y)\\) and the saturated outlet equates the sensible heat given "
+      + "up by the humid gas to the latent heat of the vapour added: the first relation below.  As "
+      + "the engine evaluates it for the state point, \\(T_\\mathrm{as}\\) is the root of that "
+      + "relation found by bisection between the dew point and the dry-bulb temperature, with the "
+      + "latent heat \\(\\lambda\\) and both heat capacities evaluated at \\(T_\\mathrm{as}\\), and with "
+      + "the humid heat \\(c_s\\) taken at the saturated end, \\(Y_\\mathrm{sat}(T_\\mathrm{as})\\).  The "
+      + "textbook balance takes the humid heat of the entering gas, at \\(Y\\).  The engine's "
+      + "\\(c_s\\) is the larger of the two by \\((Y_\\mathrm{sat}(T_\\mathrm{as}) - Y)\\,c_\\mathrm{p,vapour}\\), "
+      + "so its \\(T_\\mathrm{as}\\) is the higher; the difference vanishes as the state approaches "
+      + "saturation.  The dashed lines of the chart are the same balance drawn from each anchor "
+      + "\\(T_\\mathrm{as}\\) toward higher \\(T\\), there with \\(c_s\\) re-evaluated once at the line's "
+      + "own \\(Y\\); a state whose reported \\(T_\\mathrm{as}\\) equals an anchor temperature therefore "
+      + "lies close to that dashed line, not exactly on it.",
+    formula: String.raw`\begin{aligned}
+\text{balance:}\quad & c_s (T - T_\mathrm{as}) = \left( Y_\mathrm{sat}(T_\mathrm{as}) - Y \right) \lambda(T_\mathrm{as})\\[4pt]
+\text{engine, state point:}\quad & c_s = c_\mathrm{p,carrier}(T_\mathrm{as}) + Y_\mathrm{sat}(T_\mathrm{as})\, c_\mathrm{p,vapour}(T_\mathrm{as})\\[4pt]
+\text{textbook:}\quad & c_s = c_\mathrm{p,carrier} + Y\, c_\mathrm{p,vapour}
+\end{aligned}`,
+    where: [
+      { sym: "T_\\mathrm{as}", means: "Adiabatic-saturation temperature of the state; also the "
+        + "anchor temperature that labels each dashed line.", unit: "°C" },
+      { sym: "c_s", means: "Humid heat: the heat capacity of one kg of dry carrier gas and the "
+        + "vapour it carries.", unit: "J/(kg dry gas·K)" },
+      { sym: "c_\\mathrm{p,carrier}", means: "Ideal-gas heat capacity of the dry carrier, from its "
+        + "component record, at the temperature named (a point value, not a mean).",
+        unit: "J/(kg·K)" },
+      { sym: "c_\\mathrm{p,vapour}", means: "Ideal-gas heat capacity of the vapour, from the "
+        + "condensable's component record, at the temperature named.", unit: "J/(kg·K)" },
+      { sym: "\\lambda", means: "Latent heat of vaporisation of the condensable at the temperature "
+        + "named, from Watson's relation anchored at the heat of vaporisation at the normal "
+        + "boiling point of the component record.", unit: "J/kg" },
+    ],
+  },
+  {
+    n: 6,
+    title: "Wet-bulb temperature",
+    body: "The wet-bulb temperature \\(T_\\mathrm{wb}\\) is the steady temperature of a small wetted "
+      + "surface, the wick of a wet-bulb thermometer, in a stream of the gas.  It is fixed by a "
+      + "balance of rates, not by an equilibrium: the heat transferred from the gas to the surface "
+      + "equals the latent heat of the vapour that diffuses away from it.  The ratio of the two "
+      + "transfer coefficients, \\(h_c/k_Y\\), is the psychrometric ratio; by the Chilton-Colburn "
+      + "analogy between heat and mass transfer it is \\(c_s\\,\\mathrm{Le}^{2/3}\\), with "
+      + "\\(\\mathrm{Le}\\) the Lewis number.  \\(T_\\mathrm{wb}\\) therefore equals \\(T_\\mathrm{as}\\) only "
+      + "for \\(\\mathrm{Le} = 1\\): it is the higher for \\(\\mathrm{Le} > 1\\) and the lower for "
+      + "\\(\\mathrm{Le} < 1\\).  As the engine evaluates it, \\(T_\\mathrm{wb}\\) of the state point is "
+      + "the root of the adiabatic-saturation relation with the humid-heat term multiplied by "
+      + "\\(\\mathrm{Le}^{2/3}\\), the humid heat again taken at the saturated end.  \\(\\mathrm{Le}\\) is "
+      + "evaluated once, at the dry-bulb temperature and in the dry carrier: \\(\\alpha\\) from the "
+      + "thermal conductivity, the ideal-gas density at \\(P\\) and the heat capacity of the carrier, "
+      + "\\(D_\\mathrm{AB}\\) for the vapour in the carrier at \\(P\\).  The dotted lines use "
+      + "\\(\\mathrm{Le}\\) at each line's anchor temperature.  On this page the diffusivity is "
+      + "Fuller's estimate and the thermal conductivity Eucken's.  Where either cannot be "
+      + "formed for the pair the engine reports \\(T_\\mathrm{wb} = T_\\mathrm{as}\\), draws no dotted "
+      + "line and gives the reason in an advisory.  Validity: radiation to the wick and the "
+      + "dependence of the analogy on the flow around it are left out.",
+    formula: String.raw`\begin{aligned}
+\text{rate balance (textbook):}\quad & h_c (T - T_\mathrm{wb}) = k_Y \left( Y_\mathrm{sat}(T_\mathrm{wb}) - Y \right) \lambda(T_\mathrm{wb})\\[4pt]
+\text{Chilton-Colburn:}\quad & \frac{h_c}{k_Y} = c_s\, \mathrm{Le}^{2/3}, \qquad \mathrm{Le} = \frac{\alpha}{D_\mathrm{AB}}, \qquad \alpha = \frac{k}{\rho\, c_\mathrm{p,carrier}}\\[4pt]
+\text{engine, state point:}\quad & \mathrm{Le}^{2/3}\, c_s (T - T_\mathrm{wb}) = \left( Y_\mathrm{sat}(T_\mathrm{wb}) - Y \right) \lambda(T_\mathrm{wb})
+\end{aligned}`,
+    where: [
+      { sym: "h_c", means: "Heat-transfer coefficient from the gas to the wetted surface.",
+        unit: "W/(m²·K)" },
+      { sym: "T_\\mathrm{wb}", means: "Wet-bulb temperature.", unit: "°C" },
+      { sym: "k_Y", means: "Mass-transfer coefficient on a humidity-ratio driving force.",
+        unit: "kg dry gas/(m²·s)" },
+      { sym: "\\mathrm{Le}", means: "Lewis number: thermal diffusivity of the gas over the "
+        + "diffusivity of the vapour in it.", unit: "dimensionless" },
+      { sym: "\\alpha", means: "Thermal diffusivity of the dry carrier gas.", unit: "m²/s" },
+      { sym: "D_\\mathrm{AB}", means: "Diffusivity of the vapour in the carrier gas.", unit: "m²/s" },
+      { sym: "k", means: "Thermal conductivity of the dry carrier gas.", unit: "W/(m·K)" },
+      { sym: "\\rho", means: "Density of the dry carrier as an ideal gas at P and the temperature "
+        + "of the evaluation.", unit: "kg/m³" },
+    ],
+    note: "For air and water \\(\\mathrm{Le}\\) is below one and near enough to it that printed "
+      + "air-water charts carry a single family for both temperatures.  That is a property of "
+      + "that pair, not a general result: this chart draws the two families separately for every "
+      + "pair.",
+  },
+  {
+    n: 7,
+    title: "Enthalpy of humid gas",
+    body: "The enthalpy \\(h\\) of the humid gas is counted per kilogram of dry carrier gas: the "
+      + "sensible enthalpy of the carrier and, for the \\(Y\\) kilograms of vapour it carries, the "
+      + "latent heat of vaporisation at the datum and the sensible enthalpy of the vapour.  The "
+      + "engine's datum is the carrier gas and the liquid condensable, both at 0 °C.  It "
+      + "evaluates the two ideal-gas heat capacities at the dry-bulb temperature of the state and "
+      + "multiplies each by the temperature in °C; the textbook relation uses their mean values "
+      + "between the datum and \\(T\\).  The two agree to the extent that the heat capacities vary "
+      + "little over that interval.  Only differences of \\(h\\) between two states carry meaning.  "
+      + "The engine reports \\(h\\) for the state point; the chart itself carries neither an "
+      + "enthalpy scale nor lines of constant \\(h\\).  Along an adiabatic-saturation line \\(h\\) is nearly constant, "
+      + "not exactly: it rises by the sensible enthalpy of the liquid evaporated, counted from "
+      + "the datum.",
+    formula: String.raw`h = c_\mathrm{p,carrier}(T)\, t + Y \left[ \lambda_0 + c_\mathrm{p,vapour}(T)\, t \right] \qquad [\text{J / kg dry gas; reported in kJ / kg dry gas}]`,
+    where: [
+      { sym: "h", means: "Enthalpy of the humid gas per unit mass of dry carrier gas.",
+        unit: "J/kg dry gas" },
+      { sym: "t", means: "Dry-bulb temperature in °C, t = T − 273.15 K; the latent heat with "
+        + "subscript 0 is the latent heat at t = 0.", unit: "°C" },
+    ],
+  },
+  {
+    n: 8,
+    title: "Processes on the chart",
+    body: "A process that changes the state of a humid gas is a path on the chart.  The engine's "
+      + "chart operation evaluates states; the relations of this section are balances written "
+      + "between such states.  Four elementary paths cover heaters, cooling coils, evaporative "
+      + "coolers, adiabatic dryers and mixing boxes; steam injection and sorption on a desiccant "
+      + "follow other paths, each set by its own balances.  Sensible heating and cooling: no "
+      + "vapour is added or removed, \\(Y\\) is constant and the path is horizontal, to the right on "
+      + "heating and to the left on cooling; \\(\\varphi\\) falls on heating.  Cooling below the dew "
+      + "point: the horizontal path meets the saturation curve at the dew point, further cooling "
+      + "follows the saturation curve, and the condensate per kilogram of dry gas is the decrease "
+      + "of \\(Y\\).  A coil whose whole surface is at \\(T_\\mathrm{surface}\\) and which all the gas "
+      + "contacts delivers gas saturated at that temperature; part of the stream bypasses a real "
+      + "coil, whose outlet lies on the mixing line between that point and the inlet state.  "
+      + "Adiabatic humidification: liquid evaporates into the gas with no external heat and the "
+      + "state moves up an adiabatic-saturation line toward its anchor, which it cannot pass; the "
+      + "gas of an adiabatic dryer follows the same path.  Mixing of two streams: dry gas, vapour "
+      + "and enthalpy are conserved, so \\(Y_m\\) and \\(h_m\\) are averages weighted by the dry-gas "
+      + "flows.  On the chart the mixed state lies on the straight segment joining the two states "
+      + "to the approximation that the two humid heats are equal; the exact temperature follows "
+      + "from \\(h_m\\).  The saturation curve is convex, so the mixture of two nearly saturated "
+      + "streams at different temperatures can lie above it: a mist forms.",
+    formula: String.raw`\begin{aligned}
+\text{heating, cooling:}\quad & Y \text{ constant}\\
+\text{cooling below the dew point:}\quad & \text{condensate} = Y_\mathrm{in} - Y_\mathrm{sat}(T_\mathrm{surface})\\
+\text{adiabatic humidification:}\quad & \text{along an adiabatic-saturation line, to } T_\mathrm{as} \text{ at most}\\
+\text{mixing:}\quad & Y_m = \frac{G_1 Y_1 + G_2 Y_2}{G_1 + G_2}, \qquad h_m = \frac{G_1 h_1 + G_2 h_2}{G_1 + G_2}
+\end{aligned}`,
+    where: [
+      { sym: "Y_\\mathrm{in}", means: "Humidity ratio of the gas entering the coil.",
+        unit: "kg vapour / kg dry gas" },
+      { sym: "T_\\mathrm{surface}", means: "Temperature of the coil surface, which is not the "
+        + "temperature of the bulk gas: a coil condenses vapour from gas that is far from "
+        + "saturation in the bulk.", unit: "°C" },
+      { sym: "Y_m", means: "Humidity ratio of the mixed stream; exact, because dry gas and vapour "
+        + "are both conserved.", unit: "kg vapour / kg dry gas" },
+      { sym: "h_m", means: "Enthalpy of the mixed stream per unit mass of dry gas.",
+        unit: "J/kg dry gas" },
+      { sym: "G", means: "Mass flow of dry carrier gas in a stream.", unit: "kg dry gas/s" },
+    ],
+    note: "The mixing relation is the lever rule: the mixed state divides the segment in the "
+      + "inverse ratio of the two dry-gas flows.  A convective dryer is two of these paths in "
+      + "series: sensible heating of the intake, then adiabatic humidification over the wet solid.",
+  },
+  {
+    n: 9,
+    title: "Effect of total pressure",
+    body: "The total pressure enters the definition of \\(Y\\) and appears on neither axis: a chart "
+      + "is valid at the pressure it was drawn for and at no other.  \\(P_\\mathrm{sat}(T)\\) is a "
+      + "property of the condensable and does not depend on \\(P\\).  At fixed \\(T\\) and "
+      + "\\(\\varphi\\) the partial pressure of the vapour is therefore unchanged, while that of the "
+      + "carrier, \\(P - p_v\\), falls with \\(P\\): \\(Y\\) rises as \\(P\\) falls.  A chart drawn for "
+      + "101 325 Pa and read at a site of lower barometric pressure understates the humidity "
+      + "ratio of every state at given \\(T\\) and \\(\\varphi\\); the error is larger in a vacuum "
+      + "dryer and of the opposite sign in a pressurised system.  The dew point at given \\(Y\\) "
+      + "moves as well, since \\(p_v\\) at given \\(Y\\) is proportional to \\(P\\).  The total pressure "
+      + "is a control of this chart: the engine recomputes every curve and the state point at the "
+      + "value set.  The ideal-gas relation for \\(Y\\) loses accuracy as \\(P\\) rises (see Limits).",
     formula: String.raw`Y = \frac{M_v}{M_c} \cdot \frac{p_v}{P - p_v} \quad \longrightarrow \quad Y \text{ rises as } P \text{ falls, at fixed } T \text{ and } \varphi`,
-    note: "The remedy is not a correction factor: P is a knob here, so redraw "
-      + "the chart at the pressure you actually have.  The same applies, far "
-      + "more strongly, to a pressurised or a vacuum dryer.  What does not "
-      + "move with total pressure is P_sat(T) itself, a property of the "
-      + "condensable alone.",
+  },
+  {
+    n: 10,
+    title: "Other gas-vapour systems",
+    body: "Nothing in the relations above is particular to air and water.  The carrier may be any "
+      + "component whose record declares it non-condensable, and the vapour any component with a "
+      + "vapour-pressure model.  Three things change with the system.  The ratio \\(M_v/M_c\\) "
+      + "scales every humidity ratio: with nitrogen as the carrier in place of air, \\(Y\\) is "
+      + "higher by the ratio of the two molar masses, about 3.4 %.  The latent heat and the heat "
+      + "capacities set the slope of the adiabatic-saturation lines.  The Lewis number sets the "
+      + "distance between the wet-bulb and the adiabatic-saturation lines, and its side: a "
+      + "printed air-water chart, with its single family, is not to be used for a pair whose "
+      + "\\(\\mathrm{Le}\\) is far from one.  For the dashed and dotted families the engine needs the "
+      + "ideal-gas heat capacity of both species and, for the condensable, the heat of "
+      + "vaporisation at the normal boiling point and the critical temperature; for the dotted "
+      + "family, the two transport estimates as well.  A family that cannot be computed is "
+      + "omitted and an advisory names the reason.",
   },
 ];
 
 export const PSYCHRO_LIMITS: readonly { id: string; title: string; body: string }[] = [
   {
     id: "one-pressure",
-    title: "Every curve is drawn at one total pressure.",
-    body: "The pressure you set enters every humidity ratio on the page and "
-      + "appears on neither axis, so a chart is not portable between "
-      + "pressures. Nothing here warns you when you read a state off a chart "
-      + "drawn at another P — the tool can only redraw at the pressure you "
-      + "give it.",
+    title: "Total pressure",
+    body: "The pressure set in the controls enters every humidity ratio on the page and appears "
+      + "on neither axis, so a chart is not portable between pressures.  A state read from a "
+      + "chart drawn at another pressure is wrong with nothing on the chart to show it; the "
+      + "engine redraws at the pressure given.",
   },
   {
     id: "curve-cut",
-    title: "The curves stop before the vapour dominates.",
-    body: "As P_sat approaches P the gas becomes pure vapour and Y runs to "
-      + "infinity, so the engine cuts every curve where the vapour would "
-      + "exceed 65 % of the total pressure: an asymptote carries no "
-      + "information and would flatten the rest of the chart onto the axis.",
+    title: "Upper end of the curves",
+    body: "As P_sat approaches P the gas becomes pure vapour and Y grows without bound, so the "
+      + "engine ends every curve, and declines a state point, where the partial pressure of the "
+      + "vapour would reach 0.65 P.",
   },
   {
     id: "mixing-chord",
-    title: "The mixing chord is exact in Y and nearly right in T.",
-    body: "What mixes linearly is enthalpy, and the humid heat carries a "
-      + "Y·c_p,vapour term, so the true mixed state sits a little off the "
-      + "straight segment when the two streams differ in both temperature "
-      + "and humidity.",
+    title: "Mixing chord",
+    body: "Enthalpy, not temperature, mixes linearly, and the humid heat carries a Y·c_p,vapour "
+      + "term, so the mixed state lies slightly off the straight segment when the two streams "
+      + "differ in both temperature and humidity.",
   },
   {
     id: "dry-basis-elsewhere",
-    title: "Other chapters use the dry basis under other letters.",
-    body: "Absorption makes the same move for the same reason when it works "
-      + "in mole ratios per mole of solute-free carrier; Kremser's Y is such "
-      + "a mole ratio and the shortcut column's is a reduced stage "
-      + "coordinate: three quantities, one letter.",
+    title: "Dry basis in other chapters",
+    body: "Absorption works in mole ratios per mole of solute-free carrier for the same reason; "
+      + "Kremser's Y is such a mole ratio and the shortcut column's is a reduced stage "
+      + "coordinate: three quantities under one letter.",
   },
   {
     id: "ideal-gas",
-    title: "Y comes from Dalton's law and the ideal gas.",
-    body: "The humidity ratio (M_v/M_c)·p_v/(P − p_v) assumes carrier and "
-      + "vapour both behave ideally and mix without interacting. At ambient "
-      + "conditions the error is small; at elevated pressure it is not, and "
-      + "no fugacity coefficient and no Poynting correction is applied "
-      + "anywhere on this chart.",
+    title: "Ideal-gas mixture",
+    body: "The relation (M_v/M_c)·p_v/(P − p_v) takes carrier and vapour as ideal gases that mix "
+      + "without interaction.  At ambient conditions the error is small; at elevated pressure it "
+      + "is not, and no fugacity coefficient and no Poynting correction is applied anywhere on "
+      + "this chart.",
   },
   {
     id: "pure-condensable",
-    title: "The ceiling is the pure condensable's vapour pressure.",
-    body: "The saturation curve is P_sat(T) of the condensable on its own. A "
-      + "liquid that is not pure — a brine, a sugar solution, moisture bound "
-      + "in a porous solid — has a lower vapour pressure and comes to "
-      + "equilibrium with gas below saturation. No water activity and no "
-      + "sorption isotherm appears on this chart, so the ceiling it draws is "
-      + "the highest a real drying medium could reach and usually not the one "
-      + "it does.",
+    title: "Saturation curve of the pure condensable",
+    body: "The saturation curve is P_sat(T) of the condensable on its own.  A liquid that is not "
+      + "pure (a brine, a sugar solution, moisture bound in a porous solid) has a lower vapour "
+      + "pressure and comes to equilibrium with gas below saturation.  No water activity and no "
+      + "sorption isotherm enters this chart, so the saturation curve is the upper bound of what "
+      + "a drying medium can reach, usually not the value it does reach.",
   },
   {
     id: "wetbulb-needs-transport",
-    title: "The true wet-bulb family is drawn only if the transport data exist.",
-    body: "It needs a gas diffusivity (Fuller) and a thermal conductivity "
-      + "(Eucken) to form the Lewis number; a component whose record carries "
-      + "no diffusion volume simply yields no wet-bulb lines. Their absence "
-      + "means the data was missing, never that Le = 1 and the two families "
-      + "coincide — and the run says which of those it is, "
-      + "naming the reason no line was drawn. Le is also evaluated once per line, at its saturation "
-      + "anchor and in a carrier-dominated gas, rather than along it.  The "
-      + "wet-bulb slope is scaled by Le^(2/3), so for air-water the gap "
-      + "between the two families is a few per cent of the slope.",
+    title: "Wet-bulb lines and transport estimates",
+    body: "It needs a gas diffusivity (Fuller) and a thermal conductivity (Eucken) to form the "
+      + "Lewis number; a component whose record carries no diffusion volume yields no wet-bulb "
+      + "lines.  Their absence means the data were missing, never that Le = 1 and the two "
+      + "families coincide, and the run names the reason no line was drawn.  Le is evaluated "
+      + "once per line, at its saturation anchor and in the dry carrier, not along the line.",
   },
   {
     id: "no-enthalpy-lines",
-    title: "There is no enthalpy scale on this chart.",
-    body: "The engine emits four families — saturation, relative humidity, "
-      + "adiabatic saturation, wet bulb — and nothing else. The enthalpy "
-      + "expression above explains why the adiabatic lines are straight; it "
-      + "is not a set of lines you can read kJ/kg off, and an energy balance "
-      + "on a dryer or a coil has to be written out rather than traced.",
+    title: "Enthalpy scale",
+    body: "The engine draws four families (saturation, relative humidity, adiabatic saturation, "
+      + "wet bulb) and reports the enthalpy of the state point only.  An energy balance on a "
+      + "dryer or a coil is written out between states; it cannot be traced on this chart.",
   },
   {
     id: "no-process-paths",
-    title: "It is a state map; it does not run your process.",
-    body: "The four moves are constructions you draw on it. Nothing here "
-      + "integrates a dryer, sizes a coil, or checks that the condensate you "
-      + "read off actually leaves. Choupo's own unit operations do the "
-      + "material and energy balances — this page is what you read to know "
-      + "what those balances mean.",
+    title: "States and processes",
+    body: "The paths of the section on processes are constructions between states.  The chart "
+      + "operation integrates no dryer and sizes no coil; Choupo's unit operations do the "
+      + "material and energy balances of a process.",
   },
   {
     id: "carrier-is-not-air",
-    title: "Air is the default carrier; nitrogen reads 3.4 % high as a stand-in.",
-    body: "Y is proportional to M_v/M_c, so the carrier's molar mass scales "
-      + "the whole chart: nitrogen at 28.013 against air at 28.96 puts every "
-      + "humidity ratio about 3.4 % above a printed air chart.  The page "
-      + "opens on air, the lumped pseudo-component the catalogue's air "
-      + "record declares (together with the ideal-gas Cp the adiabatic and "
-      + "wet-bulb families need).  The carrier list offers every component "
-      + "whose record declares “noncondensable true;”, so nitrogen "
-      + "stays one pick away, and a chart drawn for it moves up by that "
-      + "factor against the printed one.",
+    title: "Carrier gas",
+    body: "Y is proportional to M_v/M_c, so the carrier's molar mass scales the whole chart: "
+      + "nitrogen at 28.013 against air at 28.96 puts every humidity ratio about 3.4 % above "
+      + "that of an air chart.  The page opens on air, the lumped pseudo-component of the "
+      + "catalogue's air record, which also declares the ideal-gas heat capacity the adiabatic "
+      + "and wet-bulb families need.  The carrier list offers every component whose record "
+      + "declares “noncondensable true;”.",
   },
 ];
 
-// ---- the quiz (C158) ---------------------------------------------------------
+// ---- the problems (the quiz of C158, optional, at the end of the chapter) ------
 
 export const PSYCHRO_QUIZ: readonly QuizQuestion[] = [
   {
-    id: "two-coordinates", steps: [1],
-    q: "The chart is drawn on dry-bulb temperature and humidity ratio.  "
+    id: "two-coordinates", steps: [1, 3],
+    q: "The chart is drawn on dry-bulb temperature and humidity ratio at one total pressure.  "
       + "How is the relative humidity of a state obtained?",
     options: [
-      "It is a third coordinate you set independently",
-      "It is read off at the point, since the two coordinates already fix "
-        + "the state of the moist gas",
+      "It is a third coordinate, set independently",
+      "It is read at the point: at the chart's pressure the two coordinates fix the state",
       "It equals the humidity ratio divided by 100",
     ],
     correct: 1,
-    feedback: "Fixing the dry-bulb temperature and the humidity ratio fixes "
-      + "the state; relative humidity, dew point, wet bulb and enthalpy "
-      + "are properties read off the point, not coordinates (step 1).",
-    hint: "Read Y on the axis, not the relative-humidity curve, and ask how many numbers the two axes already fix (step 1).",
+    feedback: "At a fixed total pressure two properties fix the state.  Relative humidity, dew "
+      + "point, wet-bulb temperature and enthalpy are properties of the point (T, Y), not "
+      + "further coordinates.",
+    hint: "Count the properties that fix a state of a gas-vapour mixture at a given total pressure.",
     hintStep: 1,
   },
   {
-    id: "heating-phi", steps: [2, 4],
-    q: "Moist gas is heated with no vapour added or removed.  What happens "
-      + "to its humidity ratio and its relative humidity?",
+    id: "heating-phi", steps: [3, 8],
+    q: "Humid gas is heated with no vapour added or removed.  What happens to its humidity "
+      + "ratio and to its relative humidity?",
     options: [
       "Both fall",
       "Both stay the same",
       "The humidity ratio is unchanged and the relative humidity falls, "
-        + "because the saturation ceiling rose",
+        + "because the saturation pressure rose",
       "The humidity ratio rises and the relative humidity is unchanged",
     ],
     correct: 2,
-    feedback: "Heating is a horizontal move to the right at constant Y "
-      + "(step 4).  Relative humidity is a ratio to the saturation pressure "
-      + "at the same temperature, which climbs steeply, so it falls "
-      + "without anything leaving the gas (step 2).",
-    hint: "Read Y on the axis before and after the move (step 4), and the denominator of the relative-humidity formula (step 2).",
-    hintStep: 2,
+    feedback: "Sensible heating is a horizontal path at constant Y.  Relative humidity is the "
+      + "ratio of the vapour's partial pressure, unchanged, to the saturation pressure at the "
+      + "gas temperature, which rises steeply.",
+    hint: "See the denominator in the definition of relative humidity, and which of the two "
+      + "variables a vapour balance is written in.",
+    hintStep: 3,
   },
   {
-    id: "wet-bulb", steps: [3],
+    id: "wet-bulb", steps: [6],
     q: "What does a wet-bulb thermometer read?",
     options: [
       "The temperature of the gas",
-      "The temperature a free liquid surface reaches in that gas, where "
-        + "evaporative cooling and the heat arriving from the gas cancel",
+      "The temperature a wetted surface reaches in that gas, where "
+        + "evaporative cooling and the heat arriving from the gas balance",
       "The dew point of the gas",
       "The temperature at which the gas has 100 % humidity ratio",
     ],
     correct: 1,
-    feedback: "The wick settles where latent heat leaving balances sensible "
-      + "heat arriving (step 3).  It is not the gas temperature, and it "
-      + "equals the adiabatic-saturation temperature only when the Lewis "
-      + "number is close to one, as it is for air and water.",
-    hint: "Ask what balances at the wick: what leaves it, and what arrives (step 3).",
-    hintStep: 3,
+    feedback: "The wick settles where the latent heat leaving equals the sensible heat "
+      + "arriving.  That temperature is not the gas temperature, and it equals the "
+      + "adiabatic-saturation temperature only for a Lewis number of one.",
+    hint: "The reading is set by a balance of two rates at the wick: name the two.",
+    hintStep: 6,
   },
   {
-    id: "pressure-trap", steps: [5],
-    q: "A chart printed for sea level is read in a city a kilometre above "
-      + "it.  What error does the lesson warn about?",
+    id: "pressure-trap", steps: [9],
+    q: "A chart drawn for 101 325 Pa is used at a site where the barometric pressure is lower.  "
+      + "At a given dry-bulb temperature and relative humidity, how does the humidity ratio read "
+      + "from it compare with the true one?",
     options: [
-      "None: the saturation curve is the same at every pressure",
-      "The humidity ratio of every state is overstated",
-      "The humidity ratio of every state is understated, because the dry "
-        + "gas is thinner at the lower pressure",
+      "They are equal: the saturation pressure does not depend on the total pressure",
+      "The chart overstates the humidity ratio",
+      "The chart understates the humidity ratio, because the partial pressure "
+        + "of the dry gas is lower at the site",
     ],
     correct: 2,
-    feedback: "Total pressure is in the definition of Y but on neither "
-      + "axis.  At fixed T and relative humidity the vapour partial "
-      + "pressure is unchanged while the dry gas is thinner, so Y is "
-      + "higher at the lower pressure and the sea-level chart understates "
-      + "it (step 5).",
-    hint: "Find where the total pressure P sits in the formula for Y (step 5, and the formula of step 1).",
-    hintStep: 5,
+    feedback: "At fixed T and relative humidity the partial pressure of the vapour is the same "
+      + "at both pressures, while that of the carrier, P − p_v, is lower at the site: Y is "
+      + "higher there than the chart shows.",
+    hint: "Find where the total pressure enters the relation for Y.",
+    hintStep: 9,
   },
 ];
 
-/** The prediction of the chapter, answered by two states the engine reads. */
-export const PSYCHRO_PREDICTIONS = [
-  {
-    id: "chart-more-water",
-    q: "Which air carries more water in each kilogram of dry air: air at 30 °C and 50 % relative humidity, or misty air at 10 °C and 95 %?",
-    options: ["The warm air (30 °C, 50 %)", "The misty air (10 °C, 95 %)", "The same"],
-    why: "Ordered from the engine's humidity ratio Y at each of the two states: "
-      + "the kilograms of water per kilogram of dry air, which the percentage does not say.",
-  },
-] as const;
-
-/** The two states the prediction compares (their numbers are the question's own). */
-export const PREDICTION_STATES = [
+/** The two states of Example 1 (dry bulb in °C, relative humidity in per cent). */
+export const EXAMPLE_STATES = [
   { TC: 30, RHpct: 50 },
   { TC: 10, RHpct: 95 },
 ] as const;

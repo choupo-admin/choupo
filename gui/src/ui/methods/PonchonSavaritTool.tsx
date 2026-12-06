@@ -27,120 +27,123 @@ License
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  PONCHON-SAVARIT, DERIVED -- the construction McCabe-Thiele is an
-  APPROXIMATION OF.  Ordered by the owner (credo §10, 2026-08-31: "e o
-  Savarit também tem de ficar").
+  PonchonSavaritTool -- the chapter "Ponchon-Savarit method" (a handbook
+  chapter, docs/design/c535-handbook-chapter.md).
 
-  WHY IT BELONGS BESIDE McCABE RATHER THAN INSTEAD OF IT.  McCabe-Thiele
-  buys its straight operating lines with constant molar overflow.  That
-  assumption is stated on the McCabe page and, until this one, could only be
-  BELIEVED: nothing in the tree let a reader see it.  This construction
-  carries the enthalpy, so the assumption stops being a caveat and becomes
-  a diagram.  What it COSTS in reflux or stages is not measured here: that
-  needs both models solved for the same specifications, and this page draws
-  one ray and no staircase (C150 R12).
-
-  WHAT IS BUILT AND WHAT IS NOT, said here rather than discovered by a
-  student: the ENGINE half exists (the enthalpyConcentration op publishes
-  both saturation curves and the equilibrium ties; witness
-  tutorials/props/scan/hxy01_ethanol_water_1atm).  The INTERACTIVE drawing
-  -- difference point, lever arms, a staircase the reader drags -- is NOT
-  built.  This page derives the construction and points at the data; it
-  does not pretend to draw it.  A page that showed a static picture of a
-  construction the reader cannot drive would be worse than one that says so.
-
-  ZERO PHYSICS IN TYPESCRIPT: nothing is computed here.
+  The engine computes the two saturation curves and the tie lines (operation
+  enthalpyConcentration; witness props/scan/hxy01_ethanol_water_1atm, run in
+  the browser).  The construction on them -- both difference points, the
+  stages, the minimum reflux, and the McCabe-Thiele stages under constant
+  molar overflow on the same tie-line compositions -- is geometry in
+  case/ponchonSavarit.ts.  No thermophysical property is evaluated in
+  TypeScript.
 \*---------------------------------------------------------------------------*/
 
 import { useMemo, useState } from "react";
-import { Alert, Box, Code, Group, Loader, Slider, Switch, Text, Title }
+import { Alert, Box, Group, Loader, Slider, Stack, Switch, Table, Text, Title }
   from "@mantine/core";
 
 import { useMethodRun } from "../../case/methodRun.js";
-import { readHxy, deltaD, hAt, leverLV, vapourEnthalpyAt }
-  from "../../case/ponchonSavarit.js";
-import { PonchonPlot } from "../plotting/PonchonPlot.js";
-import { Tex } from "./lessonStep.js";
-import { LessonDocument, type LessonDoc } from "./lessonDocument.js";
 import {
-  PONCHON_LEAD, PONCHON_LIMITS, PONCHON_QUIZ, PONCHON_STEPS,
+  azeotropeX, differencePoints, hAt, mccabeMinimumReflux, mccabeStages, minimumReflux, readHxy, stepStages,
+  type PonchonSpec, type StairStatus,
+} from "../../case/ponchonSavarit.js";
+import { PonchonPlot } from "../plotting/PonchonPlot.js";
+import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
+import {
+  PONCHON_LIMITS, PONCHON_OPENING, PONCHON_QUIZ, PONCHON_STEPS,
 } from "./ponchonLesson.js";
-import { OriginMark } from "./origin.js";
+import { OriginMark, type EngineRun } from "./origin.js";
 
 /** The op's output file, case-root-relative as csvFiles keys are. */
 export const PONCHON_CSV = "enthalpyConcentration.csv";
 
 const INK = "var(--mantine-color-dimmed)";
-const GRID = "var(--mantine-color-default-border)";
+const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 6 } as const;
 
 export const PONCHON_WITNESS = "props/scan/hxy01_ethanol_water_1atm";
 
+/** The feed and the bottoms of the chapter's column: a saturated-liquid feed
+ *  and a bottoms composition, fixed; the distillate and the reflux are the
+ *  reader's. */
+export const PONCHON_FEED_Z = 0.30;
+export const PONCHON_BOTTOMS_X = 0.02;
 
-/** THE LIVE CONSTRUCTION.  Runs the witness in this browser, reads the
- *  engine's own two curves and ties, and lets the reader move the two things
- *  the construction depends on.
- *
- *  THE LEVER-RULE READBACK IS THE POINT OF THE PANEL, not decoration: the
- *  page claims that L/V can be read off the diagram with a ruler, and the
- *  panel prints that ruler measurement beside the R the reader dialled.  A
- *  construction that cannot be checked against the number it came from is a
- *  picture, not a method. */
-function ConstructionPane(): JSX.Element {
-  const run = useMethodRun(PONCHON_WITNESS, [], "ponchon-savarit",
-    "choupoProps");
+const kJ = (v: number | null | undefined, d = 1): string =>
+  (v !== null && v !== undefined && Number.isFinite(v) ? (v / 1000).toFixed(d) : "…");
+const fx = (v: number | null | undefined, d: number): string =>
+  (v !== null && v !== undefined && Number.isFinite(v) ? v.toFixed(d) : "…");
+
+const STATUS_TEXT: Readonly<Record<StairStatus, string>> = {
+  complete: "the construction reaches the bottoms composition",
+  pinch: "a line from the difference point meets a tie line: the reflux ratio is at or below the minimum",
+  limit: "the construction is stopped at 60 stages, close to a pinch",
+  gap: "the construction reaches a node the engine withheld",
+};
+
+/** A worked example: headed "Example n", standing where its quantity is defined. */
+function Example({ n, title, children }: { n: number; title: string; children: React.ReactNode }): JSX.Element {
+  return (
+    <Box p="xs" data-example={n} style={CARD}>
+      <Title order={5}>Example {n}. {title}</Title>
+      <Stack gap={6} mt={4}>{children}</Stack>
+    </Box>
+  );
+}
+
+const pending = (what: string): JSX.Element => (
+  <Text size="sm" c="dimmed">{what} once the engine's curves are in hand and the distillate lies below the azeotrope.</Text>
+);
+
+export function PonchonSavaritTool(): JSX.Element {
+  const run = useMethodRun(PONCHON_WITNESS, [], "ponchon-savarit", "choupoProps");
+  const live: EngineRun = { mode: "live", case: PONCHON_WITNESS, busy: run.busy };
   const [xD, setXD] = useState(0.80);
   const [R, setR] = useState(2.0);
-  const [ties, setTies] = useState(true);
+  const [ties, setTies] = useState(false);
 
   const rows = useMemo(
     () => readHxy(run.result?.csvFiles?.[PONCHON_CSV] ?? ""),
     [run.result]);
+  const have = rows.length >= 2;
+  const xAz = useMemo(() => (have ? azeotropeX(rows) : null), [rows, have]);
+  const feasible = have && (xAz === null || xD < xAz);
 
-  const readback = useMemo(() => {
-    if (rows.length < 2) return null;
-    const d = deltaD(rows, xD, R);
-    const h = hAt(rows, xD);
-    const H = vapourEnthalpyAt(rows, xD);
-    if (!d || h === null || H === null) return null;
-    return { delta: d.y, lv: leverLV(d, H, h) };
-  }, [rows, xD, R]);
+  const c = useMemo(() => {
+    if (!feasible) return null;
+    const s: PonchonSpec = { xD, R, zF: PONCHON_FEED_Z, xB: PONCHON_BOTTOMS_X };
+    const pts = differencePoints(rows, s);
+    if (!pts) return null;
+    return {
+      pts, stair: stepStages(rows, s, pts), rmin: minimumReflux(rows, s),
+      mt: mccabeStages(rows, s), mtRmin: mccabeMinimumReflux(rows, s),
+    };
+  }, [rows, feasible, xD, R]);
 
-  if (run.busy) {
-    return (
-      <Group gap={8} p="md"><Loader size="sm" />
-        <Text size="sm" c="dimmed">running the witness in this browser…</Text>
-      </Group>
-    );
-  }
-  if (run.err) {
-    return (
-      <Alert color="red" variant="light" title="the engine refused">
-        <Text size="xs">{run.err}</Text>
-      </Alert>
-    );
-  }
-  if (rows.length < 2) {
-    return (
-      <Alert color="yellow" variant="light" title="no usable rows">
-        <Text size="sm">
-          The run produced no equilibria this construction can be drawn on.
-          A refused node keeps its grid coordinate and leaves the solved
-          fields empty, and those rows are dropped here rather than
-          interpolated across — a curve bridged over a state the engine
-          declined to compute would be a drawing, not a result.
-        </Text>
-      </Alert>
-    );
-  }
+  const alerts = run.err ? (
+    <Alert color="red" variant="light" title="The engine stopped the run">
+      <Text size="xs" ff="monospace" style={{ whiteSpace: "pre-wrap" }}>{run.err}</Text>
+    </Alert>
+  ) : null;
 
-  return (
-    <Box>
-      <Title order={5}>The construction, on the engine's own curves</Title>
-      <OriginMark of={["engine", "page", "assumption"]} note="the H-x-y curves are the engine's run in this browser (choupoProps); the one difference point Δ_D and the condenser cut are this page's geometry on them, at the x_D and R you set; there is no second difference point and no stage staircase" />
-      <Group gap={20} mt={8} align="flex-end" wrap="wrap">
+  // ---- the diagram and its controls: first on the page -----------------------
+  const diagramBench = (
+    <Stack gap="xs" data-card="ponchon-diagram">
+      <Text size="xs" c={INK}>
+        Ethanol and water at 101 325 Pa; abscissa: mole fraction of ethanol, x in the liquid and y in the
+        vapour (mol/mol); ordinate: molar enthalpy (kJ/mol) from the elements at 298.15 K.  Total condenser,
+        saturated-liquid feed z_F = {PONCHON_FEED_Z.toFixed(2)}, bottoms x_B = {PONCHON_BOTTOMS_X.toFixed(2)},
+        partial reboiler.
+      </Text>
+      <OriginMark of={["engine", "page", "assumption"]} run={live}
+        set={["distillate composition x_D", "reflux ratio R"]}
+        assumed="the feed and bottoms compositions and the saturated-liquid feed"
+        arithmetic="Δ_D = h_D + (R+1)(H₁ − h_D); Δ_B on the line through Δ_D and the feed point; stages by tie lines and lines through Δ_D or Δ_B"
+        note="the curves and the tie lines are the engine's run; the difference points and the stages are the page's geometry on them" />
+      <Group gap={20} align="flex-end" wrap="wrap">
         <Box style={{ minWidth: 210 }}>
-          <Text size="xs" c={INK}>distillate composition <Tex mode="inline" src={"x_D"} /> = {xD.toFixed(2)}</Text>
-          <Slider min={0.5} max={0.95} step={0.01} value={xD} onChange={setXD}
+          <Text size="xs" c={INK}>distillate composition x_D = {xD.toFixed(2)}</Text>
+          <Slider min={0.5} max={0.88} step={0.01} value={xD} onChange={setXD}
             label={null} />
         </Box>
         <Box style={{ minWidth: 210 }}>
@@ -148,89 +151,253 @@ function ConstructionPane(): JSX.Element {
           <Slider min={0.3} max={6} step={0.1} value={R} onChange={setR}
             label={null} />
         </Box>
-        <Switch size="xs" checked={ties} label="equilibrium ties"
+        <Switch size="xs" checked={ties} label="all tie lines of the engine"
           onChange={(e) => setTies(e.currentTarget.checked)} />
       </Group>
-
-      <Box mt={10} style={{ height: 420 }}>
-        <PonchonPlot rows={rows} xD={xD} R={R} showTies={ties} />
-      </Box>
-
-      {readback && (
-        <Box mt={8} px="sm" py={8}
-          style={{ border: `1px solid ${GRID}`, borderRadius: 4 }}>
-          <Text size="sm">
-            <Tex mode="inline" src={"\\Delta_D"} /> sits at{" "}
-            <Tex mode="inline"
-              src={`${(readback.delta / 1000).toFixed(1)}\\ \\text{kJ/mol}`} />
-            {" "}— off the top of the curves, as it should be: it is a net
-            flow over a flow, not a state.  Read the lever rule back:{" "}
-            <Tex mode="inline"
-              src={`L/V = ${readback.lv === null ? "-" : readback.lv.toFixed(4)}`} />
-            , against{" "}
-            <Tex mode="inline"
-              src={`R/(R+1) = ${(R / (R + 1)).toFixed(4)}`} />
-            {" "}from the reflux you dialled.
-          </Text>
-          <Text size="sm" mt={6}>
-            <strong>They agree identically, and that is worth less than it
-            looks.</strong>  <Tex mode="inline" src={"\\Delta_D"} /> was placed
-            from <Tex mode="inline" src={"R"} />, so
-          </Text>
-          <Tex mode="display" src={"\\Delta_D - H_1 = R\\,(H_1 - h_D) \\qquad \\Delta_D - h_D = (R + 1)\\,(H_1 - h_D)"} />
-          <Text size="sm">
-            by construction: the ratio comes out <Tex mode="inline" src={"R/(R+1)"} />{" "}
-            whatever <Tex mode="inline" src={"H_1"} /> is, even a
-            wrong one.  This readback confirms the difference point was put
-            where the reflux says, and nothing else — it cannot tell you the
-            enthalpies underneath it are right.  It is an identity, not a
-            check, and the arithmetic above shows why.
-          </Text>
-          <Text size="sm" mt={6}>
-            The check that would bite is the one this page does not yet reach:
-            step to the next tray and read the lever there.{" "}
-            <Tex mode="inline" src={"L_1/V_2"} /> is no
-            longer <Tex mode="inline" src={"R/(R+1)"} /> — it depends on the
-            shape of the two curves — so
-            comparing it against the material balance{" "}
-            <Tex mode="inline" src={"V_2 = L_1 + D"} /> tests the
-            enthalpies rather than restating the reflux.  That needs the
-            staircase named below as missing.
-          </Text>
+      {run.busy ? (
+        <Group gap={8} p="md"><Loader size="sm" />
+          <Text size="sm" c="dimmed">computing the enthalpy-concentration curves…</Text>
+        </Group>
+      ) : have ? (
+        <Box style={{ height: 420 }}>
+          <PonchonPlot rows={rows} xD={xD} R={R} showTies={ties}
+            construction={c ? { feed: { x: PONCHON_FEED_Z, y: c.pts.hF }, points: c.pts, stages: c.stair.stages } : null} />
         </Box>
+      ) : !run.err ? (
+        <Alert color="yellow" variant="light" title="Curves withheld">
+          <Text size="sm">
+            The run returned fewer than two solved equilibria.  A node the engine withheld keeps its grid
+            coordinate and empty fields; such rows are left out, and the curves are broken there.
+          </Text>
+        </Alert>
+      ) : null}
+      {have && !feasible && (
+        <Alert color="yellow" variant="light" title="Distillate at or above the azeotrope">
+          <Text size="sm">
+            The engine's curve has its azeotrope at x = {fx(xAz, 3)}; the construction is drawn for a
+            distillate below it.
+          </Text>
+        </Alert>
       )}
-
-      <Text size="xs" c={INK} mt={6}>
-        Curves and ties are the engine's, from{" "}
-        <Code style={{ fontSize: 11 }}>tutorials/{PONCHON_WITNESS}</Code>; the
-        difference point and its ray are geometry on those points
-        (<Code style={{ fontSize: 11 }}>case/ponchonSavarit.ts</Code>).
-        Nothing here evaluates a thermophysical property.
-      </Text>
-    </Box>
+      {c && (
+        <Text size="sm" data-ponchon-readout="">
+          Δ_D = {kJ(c.pts.deltaD.y)} kJ/mol, Δ_B = {kJ(c.pts.deltaB.y)} kJ/mol; {c.stair.stages.length} stages
+          {c.stair.feedStage !== null ? `, feed on stage ${c.stair.feedStage}` : ""}: {STATUS_TEXT[c.stair.status]}.
+          {c.rmin && c.rmin.Rmin > 0 ? `  R_min = ${c.rmin.Rmin.toFixed(2)}.` : ""}
+        </Text>
+      )}
+    </Stack>
   );
-}
 
-export function PonchonSavaritTool(): JSX.Element {
+  // ---- Example 1: the heat of vaporisation along the locus -------------------
+  const lam = have ? rows.map((r) => r.H - r.h) : [];
+  const lamMin = lam.length ? Math.min(...lam) : null, lamMax = lam.length ? Math.max(...lam) : null;
+  const first = rows[0], last = rows[rows.length - 1];
+  const exampleLambda = (
+    <Example n={1} title="Enthalpy difference across the tie lines">
+      <OriginMark of="engine" run={live} />
+      <OriginMark of="page" arithmetic="λ = H − h on each row; the spread as (λ_max − λ_min)/λ_min" />
+      {have && first && last && lamMin !== null && lamMax !== null ? (
+        <Text size="sm" data-example-lambda="">
+          On the engine's rows λ = H − h is {kJ(first.H - first.h)} kJ/mol at x = {fx(first.x1, 2)}, pure water
+          at {fx(first.T, 1)} K, and {kJ(last.H - last.h)} kJ/mol at x = {fx(last.x1, 2)}, pure ethanol
+          at {fx(last.T, 1)} K: the heats of vaporisation of the two components as the engine prices them.  Over
+          all tie lines λ lies between {kJ(lamMin)} and {kJ(lamMax)} kJ/mol, a spread
+          of {fx((lamMax - lamMin) / lamMin * 100, 1)} %; between the pure ends the vapour end is richer in ethanol
+          than the liquid end, and λ includes that change of composition.
+          {xAz !== null ? `  The tie lines collapse at the azeotrope, x = ${xAz.toFixed(3)}.` : ""}
+        </Text>
+      ) : pending("The values are read")}
+    </Example>
+  );
+
+  // ---- Example 2: the rectifying difference point ----------------------------
+  const exampleDeltaD = (
+    <Example n={2} title="Rectifying difference point and condenser duty">
+      <OriginMark of={["engine", "assumption"]} run={live} set={["x_D", "R"]} />
+      <OriginMark of="page" arithmetic="Q_C/D = (R + 1)(H₁ − h_D); Δ_D = h_D + Q_C/D"
+        note="h_D and H₁ by linear interpolation of the engine's rows at x_D" />
+      {c ? (
+        <Text size="sm" data-example-delta-d="">
+          At x_D = {xD.toFixed(2)}: h_D = {kJ(c.pts.hD)} kJ/mol on the liquid curve and H₁ = {kJ(c.pts.H1)} kJ/mol
+          on the vapour curve, so H₁ − h_D = {kJ(c.pts.H1 - c.pts.hD)} kJ/mol.  With R = {R.toFixed(2)} the
+          condenser removes Q_C/D = {(R + 1).toFixed(2)} × {kJ(c.pts.H1 - c.pts.hD)} = {kJ(c.pts.qCperD)} kJ per mole
+          of distillate, and Δ_D = {kJ(c.pts.hD)} + {kJ(c.pts.qCperD)} = {kJ(c.pts.deltaD.y)} kJ/mol.
+        </Text>
+      ) : pending("The point is placed")}
+    </Example>
+  );
+
+  // ---- Example 3: the stripping difference point -----------------------------
+  const qCF = c ? c.pts.DoverF * c.pts.qCperD : null, qRF = c ? c.pts.BoverF * c.pts.qRperB : null;
+  const exampleDeltaB = (
+    <Example n={3} title="Stripping difference point and reboiler duty">
+      <OriginMark of={["engine", "assumption"]} run={live} set={["x_D", "R"]} assumed="z_F, x_B and the saturated-liquid feed" />
+      <OriginMark of="page" arithmetic="D/F = (z_F − x_B)/(x_D − x_B); Δ_B = Δ_D + (h_F − Δ_D)(x_B − x_D)/(z_F − x_D); Q_R/B = h_B − Δ_B" />
+      {c && qCF !== null && qRF !== null ? (
+        <Text size="sm" data-example-delta-b="">
+          D/F = ({PONCHON_FEED_Z.toFixed(2)} − {PONCHON_BOTTOMS_X.toFixed(2)}) / ({xD.toFixed(2)} − {PONCHON_BOTTOMS_X.toFixed(2)})
+          = {fx(c.pts.DoverF, 3)} and B/F = {fx(c.pts.BoverF, 3)}.  The feed point is (z_F, h_F) with
+          h_F = {kJ(c.pts.hF)} kJ/mol.  The line from Δ_D through it reaches x_B at Δ_B = {kJ(c.pts.deltaB.y)} kJ/mol;
+          with h_B = {kJ(c.pts.hB)} kJ/mol the reboiler adds Q_R/B = {kJ(c.pts.qRperB)} kJ per mole of bottoms.  Per
+          mole of feed: Q_C = {kJ(qCF)} kJ and Q_R = {kJ(qRF)} kJ.  The overall energy balance,
+          h_F + Q_R/F = (D/F) h_D + (B/F) h_B + Q_C/F, reads {kJ(c.pts.hF + qRF, 2)} = {kJ(c.pts.DoverF * c.pts.hD
+            + c.pts.BoverF * c.pts.hB + qCF, 2)} kJ per mole of feed; the equality is the collinearity of the three points.
+        </Text>
+      ) : pending("The point is placed")}
+    </Example>
+  );
+
+  // ---- Example 4: the flow ratio below the top stage -------------------------
+  const s1 = c?.stair.stages[0], s2 = c?.stair.stages[1];
+  const exampleLever = (
+    <Example n={4} title="Liquid-to-vapour ratio below the top stage">
+      <OriginMark of={["engine", "assumption"]} run={live} set={["x_D", "R"]} />
+      <OriginMark of="page" arithmetic="L₁/V₂ = (x_D − y₂)/(x_D − x₁); constant molar overflow gives R/(R + 1)" />
+      {s1 && s2 && s1.LoverV !== null && s1.section === "rectifying" ? (
+        <Text size="sm" data-example-lever="">
+          The liquid from stage 1 is x₁ = {fx(s1.x, 4)}, in equilibrium with y₁ = x_D.  The line from Δ_D
+          through (x₁, h₁) meets the vapour curve at y₂ = {fx(s2.y, 4)}.  Then
+          L₁/V₂ = ({xD.toFixed(2)} − {fx(s2.y, 4)}) / ({xD.toFixed(2)} − {fx(s1.x, 4)}) = {fx(s1.LoverV, 4)}, against
+          L₀/V₁ = R/(R + 1) = {fx(R / (R + 1), 4)} at the top:
+          a change of {fx((s1.LoverV / (R / (R + 1)) - 1) * 100, 2)} % over one stage.
+        </Text>
+      ) : pending("The ratio is evaluated where the first two stages lie in the rectifying section,")}
+    </Example>
+  );
+
+  // ---- Example 5: the stages --------------------------------------------------
+  const exampleStages = (
+    <Example n={5} title="Stages for the set distillate and reflux">
+      <OriginMark of={["engine", "assumption"]} run={live} set={["x_D", "R"]} assumed="z_F, x_B and the saturated-liquid feed" />
+      <OriginMark of="page" arithmetic="x_n from y_n on a tie line; y_(n+1) where the line from Δ_D (above the feed) or Δ_B (below) through (x_n, h_n) meets the vapour curve; L/V by the lever rule" />
+      {c && c.stair.stages.length > 0 ? (
+        <>
+          <Table.ScrollContainer minWidth={520}>
+            <Table withTableBorder withColumnBorders fz="xs" data-example-stages="">
+              <Table.Thead><Table.Tr>
+                <Table.Th>stage</Table.Th><Table.Th>T, K</Table.Th><Table.Th>x_n</Table.Th><Table.Th>y_n</Table.Th>
+                <Table.Th>line below from</Table.Th><Table.Th>L/V below the stage</Table.Th>
+              </Table.Tr></Table.Thead>
+              <Table.Tbody>
+                {c.stair.stages.map((st) => (
+                  <Table.Tr key={st.n}>
+                    <Table.Td>{st.n}{st.n === c.stair.feedStage ? " (feed)" : ""}</Table.Td>
+                    <Table.Td>{fx(st.T, 2)}</Table.Td>
+                    <Table.Td>{fx(st.x, 4)}</Table.Td><Table.Td>{fx(st.y, 4)}</Table.Td>
+                    <Table.Td>{st.LoverV === null ? "" : st.section === "stripping" ? "Δ_B" : "Δ_D"}</Table.Td>
+                    <Table.Td>{st.LoverV === null ? "" : fx(st.LoverV, 4)}</Table.Td>
+                  </Table.Tr>
+                ))}
+              </Table.Tbody>
+            </Table>
+          </Table.ScrollContainer>
+          <Text size="sm">
+            {c.stair.stages.length} equilibrium stages, the last being the reboiler
+            {c.stair.feedStage !== null ? `; the feed enters on stage ${c.stair.feedStage}` : ""}: {STATUS_TEXT[c.stair.status]}.
+          </Text>
+        </>
+      ) : pending("The stages are stepped off")}
+    </Example>
+  );
+
+  // ---- Example 6: minimum reflux ---------------------------------------------
+  const exampleRmin = (
+    <Example n={6} title="Minimum reflux ratio">
+      <OriginMark of={["engine", "assumption"]} run={live} set={["x_D"]} assumed="z_F, x_B and the saturated-liquid feed" />
+      <OriginMark of="page" arithmetic="each tie line between x_B and x_D extended to x_D; R_min = (Δ_D,min − H₁)/(H₁ − h_D)" />
+      {c && c.rmin && c.rmin.Rmin <= 0 ? (
+        <Text size="sm" data-example-rmin="">
+          For x_D = {xD.toFixed(2)} the vapour in equilibrium with the feed is richer than the distillate: every
+          extended tie line reaches x_D below H₁, R_min is at or below zero, and the separation needs no reflux.
+        </Text>
+      ) : c && c.rmin ? (
+        <Text size="sm" data-example-rmin="">
+          For x_D = {xD.toFixed(2)} the highest extension is that of the tie line with its liquid end at
+          x = {fx(c.rmin.xPinch, 3)}{c.rmin.atFeed ? ", the tie line of the feed" : ", away from the feed at z_F = "
+            + PONCHON_FEED_Z.toFixed(2) + ": a tangent pinch"}.  It gives R_min = {fx(c.rmin.Rmin, 3)}; the reflux
+          ratio set is {fx(R / c.rmin.Rmin, 2)} times the minimum.
+        </Text>
+      ) : pending("The minimum is evaluated")}
+    </Example>
+  );
+
+  // ---- Example 7: the same column under constant molar overflow --------------
+  const lv = (sec: "rectifying" | "stripping"): number[] =>
+    (c?.stair.stages ?? []).filter((st) => st.section === sec && st.LoverV !== null).map((st) => st.LoverV!);
+  const range = (v: number[]): string => (v.length ? `${Math.min(...v).toFixed(4)} to ${Math.max(...v).toFixed(4)}` : "…");
+  const exampleCmo = (
+    <Example n={7} title="The same column under constant molar overflow">
+      <OriginMark of={["engine", "assumption"]} run={live} set={["x_D", "R"]} assumed="z_F, x_B and the saturated-liquid feed" />
+      <OriginMark of="page" arithmetic="McCabe-Thiele: y = R/(R+1)·x + x_D/(R+1) above the feed, the line through (x_B, x_B) below; the same tie-line compositions" />
+      {c ? (
+        <Table.ScrollContainer minWidth={520}>
+          <Table withTableBorder withColumnBorders fz="xs" data-example-cmo="">
+            <Table.Thead><Table.Tr>
+              <Table.Th>quantity</Table.Th><Table.Th>Ponchon-Savarit</Table.Th><Table.Th>constant molar overflow</Table.Th>
+            </Table.Tr></Table.Thead>
+            <Table.Tbody>
+              <Table.Tr><Table.Td>equilibrium stages at R = {R.toFixed(2)}</Table.Td>
+                <Table.Td>{c.stair.status === "complete" ? c.stair.stages.length : "pinch"}</Table.Td>
+                <Table.Td>{c.mt.status === "complete" ? c.mt.n : "pinch"}</Table.Td></Table.Tr>
+              <Table.Tr><Table.Td>feed stage</Table.Td>
+                <Table.Td>{c.stair.feedStage ?? "…"}</Table.Td><Table.Td>{c.mt.feedStage ?? "…"}</Table.Td></Table.Tr>
+              <Table.Tr><Table.Td>L/V, rectifying section</Table.Td>
+                <Table.Td>{range(lv("rectifying"))}</Table.Td><Table.Td>{fx(c.mt.LoverVrect, 4)}</Table.Td></Table.Tr>
+              <Table.Tr><Table.Td>L/V, stripping section</Table.Td>
+                <Table.Td>{range(lv("stripping"))}</Table.Td><Table.Td>{fx(c.mt.LoverVstrip, 4)}</Table.Td></Table.Tr>
+              <Table.Tr><Table.Td>minimum reflux ratio</Table.Td>
+                <Table.Td>{c.rmin && c.rmin.Rmin <= 0 ? "none required" : fx(c.rmin?.Rmin, 3)}</Table.Td>
+                <Table.Td>{c.mtRmin && c.mtRmin.Rmin <= 0 ? "none required" : fx(c.mtRmin?.Rmin, 3)}</Table.Td></Table.Tr>
+            </Table.Tbody>
+          </Table>
+        </Table.ScrollContainer>
+      ) : pending("The two constructions are compared")}
+      <Text size="sm">
+        Both columns use the engine's tie-line compositions, the same pressure, feed, products and reflux
+        ratio; they differ in the energy balance alone.  The liquid curve of this case carries ideal mixing
+        (see the limits), so the comparison is that of this model.
+      </Text>
+      <Text size="xs" c={INK}>
+        Case <code>{PONCHON_WITNESS}</code>, run in the browser.  The construction is computed
+        in <code>case/ponchonSavarit.ts</code>.
+      </Text>
+    </Example>
+  );
+
+  // ---- the chapter: one section per quantity or method, titled by it ---------
+  const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
+  const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
+    ({ id, title: PONCHON_STEPS.find((s) => s.n === n)!.title, pieces: [{ kind: "step", n }, ...after] });
+  const blocks: LessonBlock[] = [
+    //  The diagram stands before its own text: its top is on the first screen.
+    { id: "diagram", title: PONCHON_STEPS[0]!.title, pieces: [bench(diagramBench), { kind: "step", n: 1 }] },
+    section("enthalpy", 2, bench(exampleLambda)),
+    section("tie-lines", 3),
+    section("delta-d", 4, bench(exampleDeltaD)),
+    section("delta-b", 5, bench(exampleDeltaB)),
+    section("lever", 6, bench(exampleLever)),
+    section("stages", 7, bench(exampleStages)),
+    section("minimum-reflux", 8, bench(exampleRmin)),
+    section("constant-molar-overflow", 9, bench(exampleCmo)),
+  ];
+
+  const hDnow = have ? hAt(rows, xD) : null;
   const doc: LessonDoc = {
-    title: "Ponchon-Savarit, derived",
-    lead: PONCHON_LEAD,
-    question: "The construction McCabe-Thiele is an approximation of: put "
-      + "enthalpy on the vertical axis and the energy balance becomes a point "
-      + "on the diagram, so constant molar overflow can be looked at instead "
-      + "of assumed.",
+    form: "handbook",
+    title: "Ponchon-Savarit method",
+    question: PONCHON_OPENING,
+    openingNumber: (
+      <Group gap={8} wrap="wrap" align="center" data-opening-number="">
+        <Text size="sm">
+          Ethanol and water at 101 325 Pa, x_D = {xD.toFixed(2)}, R = {R.toFixed(2)}: h_D = {kJ(hDnow)} kJ/mol,
+          Δ_D = {kJ(c?.pts.deltaD.y)} kJ/mol.
+        </Text>
+        <OriginMark of={["engine", "page"]} run={live} />
+      </Group>
+    ),
     steps: PONCHON_STEPS, quiz: PONCHON_QUIZ, limits: PONCHON_LIMITS,
-    sections: {
-      question: [{ kind: "step", n: 1 }],
-      try: [],
-      // The card draws the curves (step 1), the difference point (step 2)
-      // and reads the lever back (step 3): it stands after step 3.
-      see: [
-        { kind: "step", n: 2 }, { kind: "step", n: 3 },
-        { kind: "bench", node: <ConstructionPane /> },
-      ],
-      why: [{ kind: "step", n: 4 }],
-    },
+    blocks,
   };
-  return <LessonDocument tool="ponchon-savarit" doc={doc} />;
+  return <LessonDocument tool="ponchon-savarit" doc={doc} alerts={alerts} />;
 }

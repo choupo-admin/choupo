@@ -13,9 +13,10 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  curveDecision -- the "Decide" check of the Curve chapter of Drying (C535 S6,
-  docs/design/c535-drying-pilot.md section 5.3), built from a RECORDED engine
-  run and from nothing typed.
+  curveDecision -- the last problem of the chapter "Batch drying: the drying
+  curve" (id `decide`; C535 S6, docs/design/c535-drying-pilot.md section 5.3;
+  a problem like the others since the handbook form), built from a RECORDED
+  engine run and from nothing typed.
 
   The recording is `curveDecisionRecorded.json`, written by
   bin/curate/c535_curve_decision.py: the sucrose tray of the chapter
@@ -102,13 +103,13 @@ export function buildCurveDecision(rec: CurveDecisionRecord): QuizQuestion | nul
   const note = `stored run of ${rec.case} (engine ${rec.engineCommit})`;
   const mins = (s: number): string => g3(s / 60);
   return {
-    id: "decide", steps: [3, 5, 6],
-    q: `The tray must reach X = ${g3(rec.target)} kg/kg within ${mins(rec.deadline_s)} minutes.  Two changes are on the table, each alone: halve the loading from ${g3(rec.loading.base_kg_m2)} to ${g3(rec.loading.halved_kg_m2)} kg/m2, or heat the air by ${g3(rec.heat_K)} K.  Which brings the tray to the target sooner?`,
+    id: "decide", steps: [3, 6, 7],
+    q: `The tray must reach X = ${g3(rec.target)} kg/kg within ${mins(rec.deadline_s)} minutes.  Two changes are considered, each alone: halve the loading from ${g3(rec.loading.base_kg_m2)} to ${g3(rec.loading.halved_kg_m2)} kg/m2, or heat the air by ${g3(rec.heat_K)} K.  Which brings the tray to the target sooner?`,
     options: ["Halve the loading", `Heat the air by ${g3(rec.heat_K)} K`, "Neither meets the deadline"],
     correct: win,
     feedback: `${win === 0 ? "Halving the loading" : "Heating the air"} reaches X = ${g3(rec.target)} at ${g3(tW)} s, against ${g3(tL)} s for the other change and ${times.base === null ? "never" : g3(times.base) + " s"} as it stands: read from the stored runs' X(t) columns.`,
-    hint: "Compare the break time and the floor of the three runs in the table, and where each curve crosses the target on its X(t) column (step 5).",
-    hintStep: 5,
+    hint: "Compare t_critical and X_equilibrium of the three runs in the table, and form the drying time of each with the relations of the section Drying time.",
+    hintStep: 7,
     data: [
       { label: "target X", value: `${g3(rec.target)} kg/kg`, origin: "assumption", note: "the specification is declared" },
       { label: "deadline", value: `${mins(rec.deadline_s)} minutes`, origin: "assumption" },
@@ -128,17 +129,4 @@ export function buildCurveDecision(rec: CurveDecisionRecord): QuizQuestion | nul
       hint: "Read the R_constant row and the X_equilibrium row of the table, as it stands against the winner.",
     },
   };
-}
-
-/** Two engine rates within this fraction of R_c are the same (a tie, not a change). */
-const PACE_TIE = 0.05;
-
-/** The prediction's observed option, from the engine's R column and its kpi R_constant:
- *  0 = one steady pace to the end, 1 = steady at first and then slower,
- *  2 = slower from the very start.  An ordering of engine numbers, no physics. */
-export function observedPace(R: readonly number[], Rc: number): number | null {
-  if (R.length === 0 || !(Rc > 0)) return null;
-  const near = (r: number): boolean => Math.abs(r - Rc) <= PACE_TIE * Rc;
-  if (near(R[R.length - 1]!)) return 0;
-  return near(R[0]!) ? 1 : 2;
 }

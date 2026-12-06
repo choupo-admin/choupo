@@ -46,7 +46,12 @@ License
       record of data/standards/assets/ has a row, every pair record is
       listed, every case the page offers exists and the cases the page says
       use an adsorbent are the cases that do;
-    * the engine lines the lesson cites say what it claims;
+    * the Langmuir relations of the page are the engine's: the two source
+      files say them in the words the chapter states, and the page's b(T)
+      and zero-pressure slope equal the rows of the golden of
+      props/adsorption/isotherm01_eval_13x_co2;
+    * the page is a handbook chapter (C535): form handbook, the figure right
+      after the opening paragraph, six examples in order, no coaching;
     * the rendered page shows every row, every sentence, every record and no
       NaN, and says in words that it is not a market share.
 
@@ -62,12 +67,14 @@ import { describe, expect, it } from "vitest";
 
 import {
   ADSORBENT_IDS, ADSORBENTS, CASES_USING, GENERIC_HEAT, KCAL_TO_KJ, MATRIX,
-  SEPARATIONS, SOURCES, kcalToKj, maxTemperatureRise, namedCount,
-  parseAdsorbentRecord, parsePairRecord, type Cite,
+  PA_PER_BAR, R_GAS, SEPARATIONS, SOURCES, affinity, competitiveLoading,
+  equilibriumSelectivity, henrySlopePerBar, kcalToKj, langmuirOf, loading,
+  maxTemperatureRise, namedCount, parseAdsorbentRecord, parsePairRecord,
+  type Cite, type LangmuirPair,
 } from "../src/ui/methods/adsorbentSelectionData.js";
 import { catalogueAdsorbents } from "../src/ui/methods/adsorbentCatalogue.js";
 import {
-  ADS_SEL_LIMITS, ADS_SEL_QUIZ, ADS_SEL_STEPS,
+  ADS_SEL_LIMITS, ADS_SEL_OPENING, ADS_SEL_QUIZ, ADS_SEL_STEPS,
 } from "../src/ui/methods/adsorbentSelectionLesson.js";
 import { AdsorbentSelectionTool } from "../src/ui/methods/AdsorbentSelectionTool.js";
 import { texParses } from "../src/ui/methods/lessonTex.js";
@@ -75,7 +82,6 @@ import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 
 const ROOT = new URL("../../", import.meta.url);
 const tree = (rel: string): string => readFileSync(new URL(rel, ROOT), "utf-8");
-const words = (s: string): number => s.trim().split(/\s+/).filter(Boolean).length;
 
 /** Every Cite in the data, wherever it sits. */
 function allCites(): Cite[] {
@@ -343,39 +349,99 @@ describe("adsorbent-selection: the lesson", () => {
       for (const d of s.derivation ?? []) if (d.eq) expect(texParses(d.eq), d.eq).toBe(true);
     }
   });
-  it("keeps the C277 text budget: 60 words before the equation, 40 after", () => {
-    for (const s of ADS_SEL_STEPS) {
-      expect(words(s.body), `step ${s.n} body`).toBeLessThanOrEqual(60);
-      if (s.note) expect(words(s.note), `step ${s.n} note`).toBeLessThanOrEqual(40);
+  it("is written as a handbook: no second person, no lead, no promise of minutes", () => {
+    const prose = [ADS_SEL_OPENING]
+      .concat(ADS_SEL_STEPS.flatMap((s) => [s.title, s.body, s.note ?? "", ...(s.derivation ?? []).map((d) => d.step)]))
+      .concat(ADS_SEL_LIMITS.flatMap((l) => [l.title, l.body]))
+      .concat(ADS_SEL_QUIZ.flatMap((q) => [q.q, q.feedback, q.hint ?? "", ...q.options]));
+    for (const t of prose) {
+      expect(t, t).not.toMatch(/\b(you|your|yours)\b/i);
+      expect(t, t).not.toMatch(/in ten minutes|by the end of|misconception/i);
     }
+    //  A limit is titled by a noun phrase, not by a sentence.
+    for (const l of ADS_SEL_LIMITS) expect(l.title, l.id).not.toMatch(/[.,:]| not | is | are /);
   });
-  it("cites the engine at lines that say what the lesson claims", () => {
+  it("names the engine by file, never by line", () => {
     const all = ADS_SEL_LIMITS.map((l) => l.body).concat(ADS_SEL_STEPS.flatMap((s) => [s.body, s.note ?? ""])).join("\n");
-    const cited = new Set([...all.matchAll(/([A-Za-z]+\.(?:cpp|H)):(\d+)/g)].map((m) => m[0]));
-    const CLAIMS: Record<string, string> = {
-      "Adsorbent.cpp:42": "rho_bulk_ = a->lookupScalarOrDefault(\"rho_bulk\", 0.0);",
-      "IsothermModel.cpp:140": "dH_ads_ = p->lookupScalar(\"dH_ads\");",
-    };
-    for (const c of cited) expect(CLAIMS[c], `uncovered citation ${c}`).toBeDefined();
-    const files: Record<string, string> = {
-      "Adsorbent.cpp": "src/thermo/adsorbent/Adsorbent.cpp",
-      "IsothermModel.cpp": "src/thermo/adsorbent/IsothermModel.cpp",
-    };
-    for (const [c, want] of Object.entries(CLAIMS)) {
-      expect(cited.has(c), `claim ${c} is no longer cited`).toBe(true);
-      const [file, line] = c.split(":");
-      expect(tree(files[file!]!).split("\n")[Number(line) - 1], c).toContain(want);
-    }
+    expect(all).not.toMatch(/\.(?:cpp|H):\d+/);
+    expect(all).toContain("Adsorbent.cpp");
+    expect(all).toContain("IsothermModel.cpp");
+  });
+  it("states the relations the engine's source states", () => {
+    const iso = tree("src/thermo/adsorbent/IsothermModel.cpp");
+    const ads = tree("src/thermo/adsorbent/Adsorbent.cpp");
+    //  the identity of the material, and the heat on the pair
+    expect(ads).toContain("rho_bulk_ = a->lookupScalarOrDefault(\"rho_bulk\", 0.0);");
+    expect(iso).toContain("dH_ads_ = p->lookupScalar(\"dH_ads\");");
+    //  b(T) anchored at tRef, q_max a constant, q = q_max b p / (1 + b p)
+    expect(iso).toContain("return b_298_ * std::exp(-dH_ads_ / constant::R * (1.0 / T - 1.0 / tRef_));");
+    expect(iso).toContain("return q_max_ * b * pb / (1.0 + b * pb);");
+    //  the mixture: one shared denominator, zero loading without a pair record
+    expect(ads).toContain("denom += mj.affinity(T) * mj.pInBasis(kv.second);");
+    expect(ads).toContain("return m.q_sat() * m.affinity(T) * m.pInBasis(p_i) / denom;");
+    expect(ads).toContain("if (cit == iso_.end()) return 0.0;");
+    expect(ads).toContain("if (!m.saturates()) return m.q(T,");
+    expect(tree("src/core/Constants.H")).toContain(`R       = ${R_GAS};`);
+    const three = ADS_SEL_STEPS.find((s) => s.n === 3)!;
+    expect(three.formula).toContain(String.raw`b_{298}\,\exp`);
+    expect(three.formula).toContain(String.raw`\frac{1}{T} - \frac{1}{T_{\mathrm{ref}}}`);
   });
   it("says in words that the count is not a market share", () => {
-    const five = ADS_SEL_STEPS.find((s) => s.n === 5)!;
-    expect(five.body).toContain("None of the four books gives them");
+    const seven = ADS_SEL_STEPS.find((s) => s.n === 7)!;
+    expect(seven.body).toContain("None of the four books gives them");
     expect(ADS_SEL_LIMITS.find((l) => l.id === "reading-not-ranking")!.body).toContain("Nothing here is a market share");
   });
   it("has a quiz whose steps exist (the shape is held in lessonQuiz.test.ts)", () => {
     expect(ADS_SEL_QUIZ.length).toBeGreaterThanOrEqual(5);
     for (const q of ADS_SEL_QUIZ) for (const n of q.steps)
       expect(ADS_SEL_STEPS.some((s) => s.n === n), `${q.id} step ${n}`).toBe(true);
+  });
+});
+
+describe("adsorbent-selection: the Langmuir arithmetic is the engine's", () => {
+  const cat = catalogueAdsorbents();
+  const pairsOf = (name: string): LangmuirPair[] =>
+    cat.find((c) => c.identity.name === name)!.pairs.map((p) => langmuirOf(p.pair)).filter((l): l is LangmuirPair => l !== null);
+  /** A `diag` row of the golden of the isothermEval case. */
+  const golden = (key: string): number => {
+    const m = new RegExp(`^diag\\s+eval_13x_co2\\s+${key}\\s+(\\S+)`, "m")
+      .exec(tree("tutorials/props/adsorption/isotherm01_eval_13x_co2/expected"));
+    expect(m, key).not.toBeNull();
+    return Number(m![1]);
+  };
+  it("reads every pair record of the catalogue as a Langmuir record in bar", () => {
+    for (const c of cat) {
+      expect(pairsOf(c.identity.name).length, c.identity.name).toBe(c.pairs.length);
+      for (const l of pairsOf(c.identity.name)) {
+        expect(l.perBar, `${c.identity.name} ${l.adsorbate}`).toBe(true);
+        expect(l.tRef).toBeGreaterThan(0);
+        expect(affinity(l, l.tRef)).toBeCloseTo(l.b298, 12);
+      }
+    }
+  });
+  it("gives the engine's b(T) and zero-pressure slope of CO2 on 13X (golden rows)", () => {
+    const co2 = pairsOf("zeolite13X").find((l) => l.adsorbate === "CO2")!;
+    expect(golden("tRef")).toBe(co2.tRef);
+    expect(golden("qsat")).toBe(co2.qMax);
+    for (const k of [0, 1, 2]) {
+      const T = golden(`T${k}`);
+      expect(affinity(co2, T) / golden(`b_T${k}`), `b at ${T} K`).toBeCloseTo(1, 8);
+      //  the golden's Henry constant is per Pa
+      expect(henrySlopePerBar(co2, T) / PA_PER_BAR / golden(`henry_T${k}`), `slope at ${T} K`).toBeCloseTo(1, 8);
+    }
+  });
+  it("reduces the mixture form to the pure isotherm, and its selectivity to the ratio of q_max b", () => {
+    const all = pairsOf("zeolite5A");
+    const T = 313.15;
+    for (const l of all)
+      expect(competitiveLoading(all, l.adsorbate, T, { [l.adsorbate]: 2e5 })).toBeCloseTo(loading(l, T, 2e5), 12);
+    const [i, j] = [all[0]!, all[1]!];
+    for (const P of [1e4, 1e5, 2e6]) {
+      const part = Object.fromEntries(all.map((l) => [l.adsorbate, P / all.length]));
+      const qi = competitiveLoading(all, i.adsorbate, T, part), qj = competitiveLoading(all, j.adsorbate, T, part);
+      expect(qi / qj, `P = ${P} Pa`).toBeCloseTo(equilibriumSelectivity(i, j, T), 10);
+    }
+    expect(competitiveLoading(all, "Xe", T, { Xe: 1e5 })).toBe(0);
   });
 });
 
@@ -430,6 +496,33 @@ describe("adsorbent-selection: the rendered page", () => {
     }
     expect(html).toContain('data-no-case="activatedCarbon"');
     expect(html).toContain("open the case psa01_h2_psa");
+  });
+  it("is a handbook chapter: the figure after the opening, the examples in order, nothing waits", () => {
+    const src = tree("gui/src/ui/methods/AdsorbentSelectionTool.tsx");
+    expect(src).toContain('form: "handbook"');
+    expect(src).not.toMatch(/\blead:|gate\(|data-waits-for-prediction/);
+    const at = (needle: string): number => html.indexOf(needle);
+    expect(at("data-handbook-opening")).toBeGreaterThanOrEqual(0);
+    expect(at("data-handbook-opening")).toBeLessThan(at("data-opening-number"));
+    expect(at("data-opening-number")).toBeLessThan(at("data-isotherm-bench"));
+    expect(at("data-isotherm-bench")).toBeLessThan(at('data-adsorbent="activatedCarbon"'));
+    expect(html).not.toContain("data-lesson-anchor-tag");
+    expect([...html.matchAll(/data-example="(\d+)"/g)].map((m) => Number(m[1]))).toEqual([1, 2, 3, 4, 5, 6]);
+    expect(html).toContain(">Problems<");
+    //  The visible text coaches nobody.
+    const text = html.replace(/<[^>]*>/g, " ");
+    expect(text).not.toMatch(/\b(you|your)\b/i);
+  });
+  it("draws the examples of the default adsorbent from its pair records", () => {
+    const x13 = catalogueAdsorbents().find((c) => c.identity.name === "zeolite13X")!;
+    for (const p of x13.pairs) {
+      expect(html, p.pair.adsorbate).toContain(`data-ex1="${p.pair.adsorbate}"`);
+      expect(html, p.pair.adsorbate).toContain(`data-swing="TSA:${p.pair.adsorbate}"`);
+      expect(html, p.pair.adsorbate).toContain(`data-swing="PSA:${p.pair.adsorbate}"`);
+    }
+    //  The written-out affinity of Example 1 is that of the gas of largest q_max b.
+    expect(html).toContain('data-affinity="CO2"');
+    for (const b of ["rate", "sieving", "size"]) expect(html).toContain(`data-basis="${b}"`);
   });
   it("draws the temperature rise at the source's worked example", () => {
     expect(html).toContain("25.0 K");

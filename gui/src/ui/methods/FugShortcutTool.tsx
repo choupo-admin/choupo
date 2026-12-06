@@ -27,84 +27,65 @@ License
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  FugShortcutTool (EduTools): where the first number a student types into a
-  rigorous column simulator comes from.
+  FugShortcutTool (EduTools): the chapter "Shortcut design of a distillation
+  column" (C535, docs/design/c535-handbook-chapter.md), a handbook chapter
+  with a live engine.
 
-  THE CONSTRUCTION, in the order the classical method builds it:
+  THE FIGURE, on the first screen: N against R for the chapter case.
+    * Fenske's N_min, the horizontal asymptote (total reflux);
+    * Underwood's R_min, the vertical asymptote (minimum reflux);
+    * the Gilliland curve between them, one engine run per point;
+    * the stage-by-stage column's answer to the same specification.
 
-    * TOTAL REFLUX gives N_min.  Fenske, and it is a limit, not a design: send
-      everything back and the column separates as well as it ever can with that
-      many stages.  Drawn as the HORIZONTAL asymptote of the N(R) curve.
-    * MINIMUM REFLUX gives R_min.  Underwood, and it is the other limit: take
-      the reflux down to R_min and the stage count runs away.  Drawn as the
-      VERTICAL asymptote.
-    * GILLILAND interpolates BETWEEN the two limits and returns N(R).  Drawn as
-      the curve, one point per engine run.
-
-  And BESIDE IT, the answer the rigorous column gives to the same question --
-  which is the whole reason the tool exists.  A shortcut number on its own
-  teaches a formula; the pair teaches what the formula is FOR.
-
-  ZERO PHYSICS IN TYPESCRIPT.  Every point on both curves is a separate
-  in-browser engine run: the Gilliland curve is `choupoSolve` on
+  THE FIGURE CARRIES NO PHYSICS OF THIS FILE.  Every point on both curves is a
+  separate in-browser engine run: the Gilliland curve is `choupoSolve` on
   `shortcut01_benzene_toluene` with `refluxFactor` written into its dict, and
-  the rigorous ladder is `choupoSolve` on `column02_simultaneous` with
-  `nStages` written into its dict.  Fenske, Underwood's theta and the Molokanov
-  form of Gilliland are evaluated in
-  `src/unitOperations/distillation/ShortcutColumn.cpp` and nowhere else; this
-  file draws numbers and never makes one.  The comparability protocol -- what
-  had to be tied together so the two columns answer ONE question -- is written
-  out in `case/fugShortcut.ts`, and its short form is on screen beside the
-  plot.
+  the stage-by-stage ladder is `choupoSolve` on `column02_simultaneous` with
+  `nStages` written into its dict.  Fenske, Underwood's theta, the Molokanov
+  form of Gilliland and Kirkbride are evaluated in
+  `src/unitOperations/distillation/ShortcutColumn.cpp`.  The comparability
+  protocol (what is tied so that the two columns answer one question) is
+  written out in `case/fugShortcut.ts`.
 
-  THE ENGINE ALREADY CALLS THIS AN APPROXIMATION, and the tool says so in the
-  engine's own words rather than its own: every shortcut run emits a
-  `declaredApproximation` divergence (ShortcutColumn.cpp, contract in
-  docs/design/problem-divergence-contract.md), and the alert above the
-  construction renders that record verbatim.  A shortcut column is not refused
-  and is not a mistake -- it is what the case asked for -- but a stream table
-  cannot show that the column was a shortcut, so the record travels with the
-  answer.  Here, so does the drawing.
+  THE WORKED EXAMPLES repeat one relation each on the engine's published
+  numbers (the functions under "The page's arithmetic") and print the
+  substitution beside the engine's own result; each carries the origin marks
+  of both.  Nothing they compute reaches the figure or another run.
 
-  THE PAGE IS THE LESSON, not a panel of knobs with a caption.  The argument
-  lives as DATA in `fugLesson.ts` (FUG_STEPS, FUG_LIMITS) so a test can assert
-  it still runs end to end -- prose is the part of a tool that rots with
-  nothing failing.  The page is a LessonDoc drawn by lessonDocument.tsx (C535):
-  step 1 asks the question, the first bench (the two limits and Gilliland's
-  curve, one engine run per point) follows it, steps 2-4 explain what that
-  plot shows, and step 5 is followed by the second bench, the rigorous ladder,
-  because that card illustrates what step 5 says the shortcut cannot tell you.
-  The lesson is on screen whether or not the engine has answered.
+  THE ENGINE'S RECORD OF THE APPROXIMATION is drawn as published: every
+  shortcut run emits a `declaredApproximation` divergence (ShortcutColumn.cpp,
+  contract in docs/design/problem-divergence-contract.md), and the section on
+  the relative volatility renders that record.
 
-  THE LIMITS ARE ON SCREEN, not omitted for clarity: constant relative
-  volatility (frozen at the feed bubble point, so no azeotrope is
-  representable), constant molar overflow, a STAGE COUNT rather than a design,
-  an empirical Kirkbride feed split, and a Gilliland correlation that is a FIT
-  to stepwise plate-to-plate calculations (Gilliland 1940), not a derivation.
+  THE CHAPTER IS DATA in `fugLesson.ts` (FUG_OPENING, FUG_STEPS, FUG_LIMITS,
+  FUG_QUIZ), drawn by lessonDocument.tsx in its handbook form: the opening
+  paragraph, the figure and its controls, one section per quantity or method
+  with its worked examples, the problems, the limits and sources.  The text is
+  on screen whether or not the engine has answered.
 
   Theory: \label{ch:fug} in docs/theoryGuide.tex.
 \*---------------------------------------------------------------------------*/
 
-import { Suspense, lazy, useMemo, useState, type ComponentProps } from "react";
+import { Suspense, lazy, useMemo, useState, type ComponentProps, type ReactNode } from "react";
 import {
   Alert, Badge, Box, Group, Loader, LoadingOverlay, Stack,
-  Switch, Text, Title, Tooltip,
+  Switch, Table, Text, Title, Tooltip,
 } from "@mantine/core";
 
 import {
   KnobField, KnobNumber, KnobSlider, PanelNote,
   type PanelKnob,
 } from "./knobPanel.js";
-import { FUG_LIMITS, FUG_QUIZ, FUG_STEPS } from "./fugLesson.js";
-import { LessonDocument, type LessonDoc } from "./lessonDocument.js";
+import { FUG_LIMITS, FUG_OPENING, FUG_QUIZ, FUG_STEPS } from "./fugLesson.js";
+import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { useEngineSeries } from "../../case/engineSeries.js";
 import {
   FUG_KNOB_DEFAULTS, FUG_RIGOROUS_WITNESS, FUG_SHORTCUT_WITNESS,
-  kirkbrideFraction, ladderCrossing, ladderRungs, readShortcutAnswer,
+  kirkbrideFraction, ladderCrossing, ladderRungs, readShortcutAnswer, readShortcutExtras,
   rigorousSeries, shortcutDivergences, shortcutSeries, stageWindow,
-  type Crossing, type FugKnobValues, type LadderRung, type ShortcutAnswer,
+  type Crossing, type FugKnobValues, type LadderRung, type ShortcutAnswer, type ShortcutExtras,
 } from "../../case/fugShortcut.js";
-import { OriginMark } from "./origin.js";
+import { OriginMark, type EngineRun } from "./origin.js";
 
 // ---- Knob descriptors -------------------------------------------------------
 
@@ -112,20 +93,19 @@ const RECOVERY_KNOB: PanelKnob = {
   id: "recoveryLK",
   label: "Light-key recovery to the distillate",
   min: 0.9, max: 0.999, step: 0.005,
-  why: "The separation both columns are asked for. The heavy-key recovery is "
-    + "tied to it (r_HK = 1 - r_LK): on this 50/50 feed that pins the "
-    + "distillate rate at 50 kmol/h, which is what the rigorous column "
-    + "declares, so the two are solving one problem and the shortcut's "
-    + "recovery target is the rigorous column's distillate purity.",
+  why: "The separation specified for both columns. The heavy-key recovery is "
+    + "tied to it (r_HK = 1 - r_LK): on the equimolar feed the distillate is "
+    + "then half the feed, the flow the stage-by-stage column declares, and "
+    + "the light-key mole fraction of the distillate equals the recovery.",
 };
 
 const REFLUX_KNOB: PanelKnob = {
   id: "refluxFactor",
   label: "Operating reflux, R / R_min",
   min: 1.02, max: 8, step: 0.02,
-  why: "Where between the two limits the column runs. Take it towards 1 and "
-    + "the stage count runs away at Underwood's minimum reflux; take it up "
-    + "and the curve flattens onto Fenske's minimum stages at total reflux.",
+  why: "The operating reflux ratio as a multiple of the Underwood minimum. "
+    + "Towards 1 the stage count grows without bound; at large values it "
+    + "tends to the Fenske minimum.",
 };
 
 // ---- Lazy plot panes --------------------------------------------------------
@@ -191,7 +171,7 @@ const StagesVsRefluxPlot = lazy(async () => {
     if (operating) {
       traces.push({
         type: "scatter" as const, mode: "markers" as const,
-        name: `shortcut answer · N = ${operating.N.toFixed(2)} at R = ${operating.R.toFixed(3)}`,
+        name: `shortcut column · N = ${operating.N.toFixed(2)} at R = ${operating.R.toFixed(3)}`,
         x: [operating.R], y: [operating.N],
         marker: { color: PLOT_COLORS.accent, size: 15, symbol: "star" as const },
         hovertemplate: "R = %{x:.4f}<br>N = %{y:.3f}<extra>FUG at the operating reflux</extra>",
@@ -208,7 +188,7 @@ const StagesVsRefluxPlot = lazy(async () => {
       });
       traces.push({
         type: "scatter" as const, mode: "markers" as const,
-        name: `rigorous MESH · ${rigorousN} stages for the same products`,
+        name: `stage-by-stage column · ${rigorousN} stages for the same products`,
         x: [operating.R], y: [rigorousN],
         marker: {
           color: PLOT_COLORS.series[4], size: 15,
@@ -225,7 +205,7 @@ const StagesVsRefluxPlot = lazy(async () => {
         layout={{
           ...darkLayout,
           title: {
-            text: "Stages against reflux — the two limits and the interpolation between them",
+            text: "Equilibrium stages against reflux ratio",
             font: { ...darkLayout.font, size: 14 },
           },
           xaxis: {
@@ -235,7 +215,7 @@ const StagesVsRefluxPlot = lazy(async () => {
           },
           yaxis: {
             ...darkLayout.yaxis,
-            title: { text: "N  (theoretical stages)" },
+            title: { text: "N  (equilibrium stages)" },
             range: [0, yMax],
           },
           legend: {
@@ -269,7 +249,7 @@ const RigorousLadderPlot = lazy(async () => {
     const traces: object[] = [
       {
         type: "scatter" as const, mode: "lines+markers" as const,
-        name: "rigorous MESH · x_D (benzene) — one engine run per stage count",
+        name: "stage-by-stage column · x_D (benzene), one engine run per stage count",
         x: xs, y: rungs.map((r) => r.xD_LK),
         line: { color: PLOT_COLORS.series[4], width: 2.5 },
         marker: { color: PLOT_COLORS.series[4], size: 7 },
@@ -277,7 +257,7 @@ const RigorousLadderPlot = lazy(async () => {
       },
       {
         type: "scatter" as const, mode: "lines+markers" as const,
-        name: "rigorous MESH · x_B (toluene)",
+        name: "stage-by-stage column · x_B (toluene)",
         x: xs, y: rungs.map((r) => r.xB_HK),
         line: { color: PLOT_COLORS.accent2, width: 1.5, dash: "dot" as const },
         marker: { color: PLOT_COLORS.accent2, size: 5 },
@@ -285,7 +265,7 @@ const RigorousLadderPlot = lazy(async () => {
       },
       {
         type: "scatter" as const, mode: "lines" as const,
-        name: `the separation asked for · ${target.toFixed(4)}`,
+        name: `specified x_D (benzene) · ${target.toFixed(4)}`,
         x: [xLo - 1, xHi + 1], y: [target, target],
         line: { color: PLOT_COLORS.warm, width: 1.5, dash: "dash" as const },
         hovertemplate: "target = %{y:.5f}<extra></extra>",
@@ -299,7 +279,7 @@ const RigorousLadderPlot = lazy(async () => {
     }];
     const annotations: object[] = [{
       x: shortcutStages, yref: "paper" as const, y: 1.02,
-      text: `shortcut says ${shortcutStages}`, showarrow: false,
+      text: `shortcut: ${shortcutStages}`, showarrow: false,
       font: { ...darkLayout.font, color: PLOT_COLORS.accent, size: 11 },
     }];
     if (crossing.nStages != null) {
@@ -310,7 +290,7 @@ const RigorousLadderPlot = lazy(async () => {
       });
       annotations.push({
         x: crossing.nStages, yref: "paper" as const, y: 1.08,
-        text: `rigorous reaches it at ${crossing.nStages}`, showarrow: false,
+        text: `stage by stage: ${crossing.nStages}`, showarrow: false,
         font: { ...darkLayout.font, color: PLOT_COLORS.series[4], size: 11 },
       });
     }
@@ -322,12 +302,12 @@ const RigorousLadderPlot = lazy(async () => {
           ...darkLayout,
           margin: { ...darkLayout.margin, t: 60 },
           title: {
-            text: "The rigorous ladder — what the MESH column actually delivers, stage count by stage count",
+            text: "Product mole fractions of the stage-by-stage column against its number of stages",
             font: { ...darkLayout.font, size: 14 },
           },
           xaxis: {
             ...darkLayout.xaxis,
-            title: { text: "nStages  (rigorous column)" }, dtick: 2,
+            title: { text: "number of equilibrium stages (stage-by-stage column)" }, dtick: 2,
           },
           yaxis: {
             ...darkLayout.yaxis,
@@ -348,6 +328,61 @@ const RigorousLadderPlot = lazy(async () => {
   return { default: LadderPlot };
 });
 
+// ---- The page's arithmetic ---------------------------------------------------
+//  Each function below repeats ONE relation of ShortcutColumn.cpp on the
+//  engine's own published numbers, so that a worked example can set the
+//  substitution beside the engine's result.  None of them feeds a plot, a
+//  control or another run: the figure and the chips are the engine's alone.
+
+/** The feed of the chapter case, as its `0/feed` declares it: equimolar, and
+ *  below its bubble point at the declared temperature (so the engine resolves
+ *  a vapour fraction of 0 and takes q = 1). */
+const FEED = { F_kmol_h: 100, zLK: 0.5, zHK: 0.5, q: 1 } as const;
+
+/** Separation factor from the two recoveries (both to the distillate). */
+const separationFactor = (rLK: number, rHK: number): number =>
+  (rLK / (1 - rLK)) * ((1 - rHK) / rHK);
+/** Fenske: ln S / ln alpha. */
+const fenske = (S: number, alpha: number): number => Math.log(S) / Math.log(alpha);
+/** Fenske distribution: d/b of a component of relative volatility alpha. */
+const distributionRatio = (rHK: number, alpha: number, Nmin: number): number =>
+  (rHK / (1 - rHK)) * Math.pow(alpha, Nmin);
+/** First Underwood equation on the binary feed of the chapter case: the sum, to compare with 1 - q. */
+const underwoodFeedSum = (alpha: number, theta: number): number =>
+  (alpha * FEED.zLK) / (alpha - theta) + FEED.zHK / (1 - theta);
+/** Second Underwood equation on a binary distillate: R_min. */
+const underwoodRmin = (alpha: number, theta: number, xD: number): number =>
+  (alpha * xD) / (alpha - theta) + (1 - xD) / (1 - theta) - 1;
+/** Gilliland's reduced reflux variable. */
+const gillilandX = (R: number, Rmin: number): number => (R - Rmin) / (R + 1);
+/** Molokanov's closed form of the Gilliland correlation. */
+const molokanovY = (X: number): number =>
+  1 - Math.exp(((1 + 54.4 * X) / (11 + 117.2 * X)) * ((X - 1) / Math.sqrt(X)));
+/** N from the definition of Y. */
+const stagesFromY = (Y: number, Nmin: number): number => (Nmin + Y) / (1 - Y);
+/** Kirkbride: N_R / N_S. */
+const kirkbrideRatio = (xB_LK: number, xD_HK: number, BoverD: number): number =>
+  Math.pow((FEED.zHK / FEED.zLK) * (xB_LK / xD_HK) * (xB_LK / xD_HK) * BoverD, 0.206);
+
+const fx = (v: number | null | undefined, d: number): string =>
+  v == null || !Number.isFinite(v) ? "n/a" : v.toFixed(d);
+const fe = (v: number | null | undefined): string =>
+  v == null || !Number.isFinite(v) ? "n/a" : v.toExponential(1);
+
+const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 6 } as const;
+
+/** A worked example: headed "Example n", standing in the text where its quantity is defined. */
+function Example({ n, title, children }: { n: number; title: string; children: ReactNode }): JSX.Element {
+  return (
+    <Box p="xs" data-example={n} style={CARD}>
+      <Title order={5}>Example {n}. {title}</Title>
+      <Stack gap={6} mt={4}>{children}</Stack>
+    </Box>
+  );
+}
+
+const TWO = "light-key recovery and R / R_min";
+
 // ---- The tool ---------------------------------------------------------------
 
 export function FugShortcutTool(): JSX.Element {
@@ -364,7 +399,7 @@ export function FugShortcutTool(): JSX.Element {
     FUG_SHORTCUT_WITNESS, shortcutPoints, shortcutKey, "choupoSolve");
 
   // Every answered point, and the one AT the operating reflux (which the
-  // series always contains — shortcutSeries inserts it).
+  // series always contains: shortcutSeries inserts it).
   const answers = useMemo(
     () => shortcut.results.map(readShortcutAnswer)
       .filter((a): a is ShortcutAnswer => a != null),
@@ -372,8 +407,8 @@ export function FugShortcutTool(): JSX.Element {
   const curve = useMemo<FugCurvePoint[]>(
     () => answers.map((a) => ({ R: a.R, N: a.N })).sort((p, q) => p.R - q.R),
     [answers]);
-  // THE BASIS: the four quantities that do NOT depend on the reflux — N_min,
-  // R_min, theta and alpha — which every point of the series publishes
+  // THE BASIS: the four quantities that do NOT depend on the reflux (N_min,
+  // R_min, theta and alpha), which every point of the series publishes
   // identically.  They can be shown from the first answer that lands.
   const basis = answers[0] ?? null;
 
@@ -381,7 +416,7 @@ export function FugShortcutTool(): JSX.Element {
   // present or it is not.  An earlier version took the nearest answered point
   // while the series was still running, and checkGui's screenshot caught the
   // consequence: a chip reading "Gilliland · N = 26.96 at R = 1.424" under a
-  // knob set to 1.30 — a real engine number under the wrong caption, which is
+  // knob set to 1.30, a real engine number under the wrong caption, which is
   // worse than an empty chip.  The match is exact because shortcutSeries always
   // poses this exact factor; the tolerance is float slack, not a search.
   const operating = useMemo<ShortcutAnswer | null>(() => {
@@ -391,6 +426,15 @@ export function FugShortcutTool(): JSX.Element {
       (a) => Math.abs(a.R - wanted) <= 1e-6 * Math.max(1, Math.abs(wanted)))
       ?? null;
   }, [answers, knobs.refluxFactor]);
+  // What the same operating run publishes beyond the construction's own eight KPIs.
+  const extras = useMemo<ShortcutExtras | null>(() => {
+    if (!operating) return null;
+    for (const r of shortcut.results) {
+      const a = readShortcutAnswer(r);
+      if (a && a.R === operating.R) return readShortcutExtras(r);
+    }
+    return null;
+  }, [shortcut.results, operating]);
 
   const divergences = useMemo(
     () => shortcutDivergences(shortcut.results.find((r) => r != null) ?? null),
@@ -406,12 +450,10 @@ export function FugShortcutTool(): JSX.Element {
       : []),
     [operating, knobs.ladderBelow, knobs.ladderAbove]);
   // THE LADDER WAITS FOR THE SHORTCUT TO FINISH, deliberately.  Its whole spec
-  // -- which stage counts, at which reflux, with the feed where -- comes from
-  // the operating shortcut answer, and while the shortcut series is still
-  // running `operating` is whichever answered point is currently nearest.  A
-  // ladder started on a provisional answer would be aborted and restarted on
-  // every incoming shortcut point, so it would never finish a rung; serialising
-  // the two also keeps one engine stream in flight rather than two.
+  // (which stage counts, at which reflux, with the feed where) comes from
+  // the operating shortcut answer.  A ladder started while the shortcut series
+  // is still running would be aborted and restarted on every incoming point;
+  // serialising the two also keeps one engine stream in flight rather than two.
   const ladderReady = compare && operating != null && !shortcut.busy;
   const ladderKey = JSON.stringify({
     on: ladderReady, w: stageCounts,
@@ -447,10 +489,35 @@ export function FugShortcutTool(): JSX.Element {
     </Group>
   );
 
-  // ---- The knobs of the first bench ------------------------------------------
+  // ---- The origin marks of the two engine series ------------------------------
+  const shortcutRun: EngineRun = {
+    mode: "live", case: FUG_SHORTCUT_WITNESS, responds: [TWO],
+    busy: shortcut.busy, runKey: shortcutKey,
+  };
+  const ladderRun: EngineRun = {
+    mode: "live", case: FUG_RIGOROUS_WITNESS,
+    responds: [TWO, "stage counts below and above"],
+    busy: ladder.busy, runKey: ladderKey,
+  };
+  const liveMark = (
+    <OriginMark of={["engine", "assumption"]} run={shortcutRun} set={[TWO]}
+      note="the engine's shortcut column on the chapter case, solved in this browser at the recovery and reflux set in the controls" />
+  );
+  const pending = (
+    <Text size="sm" c="dimmed">
+      The numbers of this example appear when the engine has solved the shortcut
+      column at the reflux ratio of the controls.
+    </Text>
+  );
+
+  // The controls' own values, as the engine was given them.
+  const rLK = Number(knobs.recoveryLK.toFixed(6));
+  const rHK = Number((1 - knobs.recoveryLK).toFixed(6));
+
+  // ---- The knobs of the figure ------------------------------------------------
   const setup = (
     <>
-      <OriginMark of="assumption" note="the separation and the reflux you set" />
+      <OriginMark of="assumption" note="the separation and the reflux ratio set here" />
       <KnobSlider knob={RECOVERY_KNOB} value={knobs.recoveryLK} showWhy
         onChange={(v) => setKnobs({ ...knobs, recoveryLK: v })} />
       <KnobSlider knob={REFLUX_KNOB} value={knobs.refluxFactor} showWhy
@@ -458,35 +525,31 @@ export function FugShortcutTool(): JSX.Element {
     </>
   );
 
-  // ---- Where every number on this page came from ----------------------------
+  // ---- Where every number of the figure came from ---------------------------
   const provenance = (
     <>
       <PanelNote>
-        Both curves are engine runs, in this browser. The shortcut points are{" "}
-        <code>choupoSolve</code> on{" "}
-        <code>tutorials/{FUG_SHORTCUT_WITNESS}</code> with{" "}
-        <code>refluxFactor</code> written into its dict; the ladder is{" "}
-        <code>choupoSolve</code> on{" "}
-        <code>tutorials/{FUG_RIGOROUS_WITNESS}</code> with{" "}
-        <code>nStages</code> written into its dict. Nothing on either axis is
-        computed here.
+        Source: chapter case. Each point of the curve is <code>choupoSolve</code> on{" "}
+        <code>{FUG_SHORTCUT_WITNESS}</code> with <code>recoveryLK</code>,{" "}
+        <code>recoveryHK</code> and <code>refluxFactor</code> written into its
+        flowsheet dictionary; each point of the stage-by-stage comparison
+        is <code>choupoSolve</code> on <code>{FUG_RIGOROUS_WITNESS}</code> with{" "}
+        <code>nStages</code>, <code>feedStage</code> and <code>refluxRatio</code>{" "}
+        written into its dictionary. Both run in this browser.
       </PanelNote>
       <PanelNote>
-        <strong>How the two are made comparable.</strong> Same feed (100 kmol/h,
-        50/50 benzene/toluene, 1 atm, saturated liquid) and the same declared
-        thermophysical system (ideal γ, ideal-gas vapour) in both witnesses.
-        The heavy-key recovery is tied to the light-key one, which pins the
-        distillate at 50 kmol/h — the rate the rigorous column declares — and
-        makes the shortcut&apos;s recovery target the same number as the
-        rigorous column&apos;s distillate purity. The rigorous column then runs
-        at the reflux the shortcut returned, with its feed placed by the
-        shortcut&apos;s own Kirkbride fraction. The feed composition is not a
-        knob because 50/50 is what makes that tie hold.
+        <strong>Conditions.</strong> Feed {FEED.F_kmol_h} kmol/h, equimolar
+        benzene and toluene, 101325 Pa, liquid at 365 K (below its bubble point,
+        so q = 1); ideal liquid solution and ideal-gas vapour in both cases. The
+        heavy-key recovery is tied to the light-key recovery
+        (r_HK = 1 − r_LK), which fixes the distillate at half the feed, the
+        flow the stage-by-stage column declares. The feed composition is fixed
+        because the tie holds for the equimolar feed only.
       </PanelNote>
     </>
   );
 
-  // ---- The live numbers of the first bench, as chips ------------------------
+  // ---- The live numbers of the figure, as chips ------------------------------
   const chips = (
     <Group gap={8} align="center" wrap="wrap">
       {/* THE TWO LIMITS: reflux-independent, so they are shown from the
@@ -503,7 +566,7 @@ export function FugShortcutTool(): JSX.Element {
           </Badge>
           <Badge variant="light" color="gray" size="lg"
             styles={{ root: { textTransform: "none" } }}>
-            α_LK,HK = {basis.alpha.toFixed(3)} · frozen at the feed bubble point
+            α_LK = {basis.alpha.toFixed(3)} · evaluated at the feed bubble point
           </Badge>
         </>
       )}
@@ -523,59 +586,61 @@ export function FugShortcutTool(): JSX.Element {
     </Group>
   );
 
-  // ---- What the engine itself says about the shortcut runs ------------------
-  const alerts = (
+  // ---- The engine's error messages, verbatim ---------------------------------
+  const failures = shortcut.failures.length > 0 && (
+    <Alert color="red" variant="light"
+      title="choupoSolve (WASM): shortcut points that ended with an error">
+      {shortcut.failures.map((f) => (
+        <Text key={f.label} size="xs" ff="monospace"
+          style={{ whiteSpace: "pre-wrap" }}>
+          {f.label}: {f.message}
+        </Text>
+      ))}
+    </Alert>
+  );
+
+  // ---- The engine's own record of the approximation, verbatim ----------------
+  const approximation = (
     <>
-      {/* THE ENGINE'S OWN VERDICT, verbatim.  Not a caption this file wrote. */}
       {divergences.map((d, i) => (
         <Alert key={i} color="yellow" variant="light"
           title="The engine records this run as a declared approximation">
+          <OriginMark of="engine" run={shortcutRun}
+            note="the record the shortcut run publishes with its result, quoted as published" />
           <Text size="xs">
-            <strong>{d.locus}</strong> — requested: {d.requested}; solved:{" "}
+            <strong>{d.locus}</strong>: requested: {d.requested}; solved:{" "}
             {d.solved}. Reason: {d.reason}.
           </Text>
           <Text size="xs" mt={4} c="dimmed">
-            A declared approximation is what the case asked for, so the engine
-            runs it and records it; it is never refused. What it cannot do is
-            show up in a stream table, which is why the record travels with the
-            answer — and why this page draws the rigorous column beside it.
+            A declared approximation is the model the case asked for; the engine
+            solves it and attaches this record to the result, since a stream
+            table alone does not show that the column was a shortcut.
           </Text>
         </Alert>
       ))}
-      {shortcut.failures.length > 0 && (
-        <Alert color="red" variant="light"
-          title="choupoSolve (WASM) — shortcut points that refused">
-          {shortcut.failures.map((f) => (
-            <Text key={f.label} size="xs" ff="monospace"
-              style={{ whiteSpace: "pre-wrap" }}>
-              {f.label}: {f.message}
-            </Text>
-          ))}
-        </Alert>
-      )}
     </>
   );
 
-  // ---- Bench 1: the two limits and the curve between them -------------------
+  // ---- The figure: N against R, the two limits and the controls --------------
   const benchCurve = (
-    <Stack gap="sm">
-      <Box>
-        <Title order={5}>Watch the two limits on a solved column</Title>
-        <Text size="sm" mt={4}>
-          Everything here is an engine answer, not an illustration; the steps
-          that follow derive each limit. The plot draws N against R: the
-          horizontal dashed line is Fenske&apos;s N_min, the vertical dashed
-          line is Underwood&apos;s R_min, and the curve between them is
-          Gilliland — one solve of the shortcut column per point. The slider
-          for R/R_min sets where on the curve the column runs.
-        </Text>
-      </Box>
-      <OriginMark of="engine" note="every chip and every point: the shortcut column solved in this browser (choupoSolve), one run per point" />
+    <Stack gap="sm" data-figure="stages-against-reflux">
+      <Text size="sm">
+        <strong>Figure.</strong> Number of equilibrium stages N against the
+        reflux ratio R = L/D (both dimensionless) at 101325 Pa, for the
+        light-key recovery of the controls. Horizontal dashed line: the Fenske
+        minimum N_min. Vertical dashed line: the Underwood minimum R_min. Curve:
+        the Gilliland correlation, one solution of the engine&apos;s shortcut
+        column per point. Star: the reflux ratio of the controls. Diamond: the
+        stage-by-stage column for the same products.
+      </Text>
+      <OriginMark of={["engine", "assumption"]} run={shortcutRun} set={[TWO]}
+        note="every chip and every point: the shortcut column solved in this browser (choupoSolve), one run per point" />
       {chips}
+      {failures}
       <Box style={{ display: "grid", gap: 14,
         gridTemplateColumns: "minmax(200px, 240px) 1fr" }}>
         <Stack gap={8}>{setup}</Stack>
-        <Box pos="relative" style={{ minWidth: 0, height: 460 }}>
+        <Box pos="relative" style={{ minWidth: 0, height: 400 }}>
           <LoadingOverlay visible={shortcut.busy && !basis} zIndex={5}
             overlayProps={{ blur: 1 }}
             loaderProps={{ children: fallback }} />
@@ -587,15 +652,15 @@ export function FugShortcutTool(): JSX.Element {
           ) : !busy && shortcut.failures.length === 0 ? (
             <Box p="xl">
               <Text c="dimmed" size="sm" maw={560}>
-                No shortcut answer yet. The construction reads a{" "}
-                <code>shortcutColumn</code> run, and needs all of{" "}
+                No shortcut answer yet. The figure reads a{" "}
+                <code>shortcutColumn</code> run and needs{" "}
                 <code>N_min</code>, <code>R_min</code>, <code>theta</code>,{" "}
                 <code>N_theoretical</code>, <code>R</code>,{" "}
                 <code>alpha_LK_HK</code>, <code>x_D_LK</code> and{" "}
-                <code>D</code> in one unit&apos;s KPIs.  (<code>feed_stage</code>{" "}
-                is not required: the engine withholds it when Kirkbride
-                cannot be formed, and the construction falls back to a
-                mid-column feed rather than disappearing.)
+                <code>D</code> among one unit&apos;s KPIs.  (<code>feed_stage</code>{" "}
+                is optional: the engine withholds it when the Kirkbride
+                equation cannot be formed, and the comparison then places the
+                feed at mid-column.)
               </Text>
             </Box>
           ) : null}
@@ -605,41 +670,247 @@ export function FugShortcutTool(): JSX.Element {
     </Stack>
   );
 
-  // ---- Bench 2: the rigorous column against the shortcut --------------------
+  // ---- Example 1: the products that follow from the two recoveries -----------
+  const exampleProducts = (
+    <Example n={1} title="Product flows and compositions from the two recoveries">
+      {liveMark}
+      <OriginMark of="page" arithmetic="kmol/h = 3600 × the engine's kmol/s; D/F = D ÷ the feed flow of the chapter case; heavy-key fraction of a binary product = 1 − light-key fraction" />
+      {operating ? (
+        <Text size="sm" data-example-products="">
+          With r_LK = {fx(rLK, 4)} and r_HK = {fx(rHK, 4)} on the feed
+          of {FEED.F_kmol_h} kmol/h, the engine&apos;s shortcut column gives a
+          distillate of {fx(3600 * operating.D, 3)} kmol/h
+          (D/F = {fx(3600 * operating.D / FEED.F_kmol_h, 4)}) with a light-key mole
+          fraction x_D,LK = {fx(operating.xD_LK, 5)}
+          {extras?.B != null && extras.xB_HK != null
+            ? <>, and bottoms of {fx(3600 * extras.B, 3)} kmol/h with a heavy-key mole
+              fraction x_B,HK = {fx(extras.xB_HK, 5)}</>
+            : null}.
+          Under the tie of the two recoveries on an equimolar binary feed,
+          x_D,LK equals r_LK.
+        </Text>
+      ) : pending}
+    </Example>
+  );
+
+  // ---- Example 2: the relative volatility the engine evaluated ---------------
+  const exampleAlpha = (
+    <Example n={2} title="Relative volatility at the feed bubble point">
+      {liveMark}
+      {basis ? (
+        <Text size="sm" data-example-alpha="">
+          For the chapter case the engine finds
+          {extras?.Talpha != null
+            ? <> the feed bubble point at {fx(extras.Talpha, 2)} K and</>
+            : null}{" "}
+          α_LK = K_benzene/K_toluene = {fx(basis.alpha, 4)} there; α of toluene,
+          the heavy key, is 1 by definition. The value depends on the feed
+          composition and the pressure only, so the two controls leave it unchanged.
+        </Text>
+      ) : pending}
+    </Example>
+  );
+
+  // ---- Example 3: Fenske, by substitution -------------------------------------
+  const S = separationFactor(rLK, rHK);
+  const exampleFenske = (
+    <Example n={3} title="Minimum number of stages by the Fenske equation">
+      {liveMark}
+      <OriginMark of="page" arithmetic="S = [r_LK/(1 − r_LK)] × [(1 − r_HK)/r_HK] with the recoveries of the controls; N_min = ln S ÷ ln α with the engine's α" />
+      {basis ? (
+        <Text size="sm" data-example-fenske="">
+          S = ({fx(rLK, 4)}/{fx(1 - rLK, 4)}) × ({fx(1 - rHK, 4)}/{fx(rHK, 4)})
+          = {fx(S, 1)}. With the engine&apos;s α_LK = {fx(basis.alpha, 4)},
+          ln S/ln α_LK = {fx(fenske(S, basis.alpha), 3)} stages; the engine
+          publishes N_min = {fx(basis.Nmin, 3)}.
+        </Text>
+      ) : pending}
+    </Example>
+  );
+
+  // ---- Example 4: the Fenske distribution, applied to the light key ----------
+  const exampleDistribution = (
+    <Example n={4} title="The Fenske distribution applied to the light key">
+      {liveMark}
+      <OriginMark of="page" arithmetic="d/b = [r_HK/(1 − r_HK)] × α^N_min with the engine's α and N_min; fraction to the distillate = (d/b)/(1 + d/b)" />
+      {basis ? (() => {
+        const ratio = distributionRatio(rHK, basis.alpha, basis.Nmin);
+        return (
+          <Text size="sm" data-example-distribution="">
+            The chapter case is a binary, so its only components are the two
+            keys. For the light key, d/b = ({fx(rHK, 4)}/{fx(1 - rHK, 4)})
+            × {fx(basis.alpha, 4)}^{fx(basis.Nmin, 3)} = {fx(ratio, 2)}, a fraction
+            of {fx(ratio / (1 + ratio), 4)} in the distillate: the recovery
+            specified, r_LK = {fx(rLK, 4)}. For the heavy key (α = 1) the same
+            relation returns r_HK. A third component of relative volatility
+            α_i would be assigned by the same expression with its own α_i.
+          </Text>
+        );
+      })() : pending}
+    </Example>
+  );
+
+  // ---- Example 5: Underwood, both equations on the binary --------------------
+  const exampleUnderwood = (
+    <Example n={5} title="The root θ and the minimum reflux ratio">
+      {liveMark}
+      <OriginMark of="page" arithmetic="first equation: α z_LK/(α − θ) + z_HK/(1 − θ) with z = 0.5, 0.5; second: R_min = α x_D,LK/(α − θ) + (1 − x_D,LK)/(1 − θ) − 1; α, θ and x_D,LK the engine's" />
+      {operating ? (
+        <Text size="sm" data-example-underwood="">
+          The engine publishes θ = {fx(operating.theta, 5)}, between 1
+          and α_LK = {fx(operating.alpha, 4)}. Substituted in the first
+          equation with the equimolar feed, the sum
+          is {fe(underwoodFeedSum(operating.alpha, operating.theta))}, to compare
+          with 1 − q = {fx(1 - FEED.q, 0)} for the liquid feed. The second
+          equation with the engine&apos;s distillate composition gives
+          R_min = {fx(underwoodRmin(operating.alpha, operating.theta, operating.xD_LK), 4)};
+          the engine publishes R_min = {fx(operating.Rmin, 4)}.
+        </Text>
+      ) : pending}
+    </Example>
+  );
+
+  // ---- Example 6: Gilliland at the reflux ratio of the controls --------------
+  const exampleGilliland = (
+    <Example n={6} title="Number of stages at the reflux ratio of the controls">
+      {liveMark}
+      <OriginMark of="page" arithmetic="X = (R − R_min)/(R + 1); Y = 1 − exp{[(1 + 54.4 X)/(11 + 117.2 X)] × (X − 1)/√X}; N = (N_min + Y)/(1 − Y); R, R_min and N_min the engine's" />
+      {operating ? (() => {
+        const X = gillilandX(operating.R, operating.Rmin);
+        const Y = molokanovY(X);
+        return (
+          <Text size="sm" data-example-gilliland="">
+            At R = {fx(knobs.refluxFactor, 2)} × R_min = {fx(operating.R, 4)}:
+            X = {fx(X, 4)}, Y = {fx(Y, 4)} and
+            N = ({fx(operating.Nmin, 3)} + {fx(Y, 4)})/(1 − {fx(Y, 4)})
+            = {fx(stagesFromY(Y, operating.Nmin), 2)} stages; the engine publishes
+            N = {fx(operating.N, 2)}, which is {fx(operating.N / operating.Nmin, 2)} times
+            N_min.
+          </Text>
+        );
+      })() : pending}
+    </Example>
+  );
+
+  // ---- Example 7: the stage count along the reflux axis ----------------------
+  const exampleSeries = (
+    <Example n={7} title="Number of stages along the reflux axis">
+      <OriginMark of="engine" run={shortcutRun}
+        note="one row per solution of the shortcut column: the points of the figure" />
+      <OriginMark of="page" arithmetic="R/R_min and N/N_min: ratios of the engine's published values" />
+      {answers.length > 0 ? (
+        <Table withTableBorder withColumnBorders fz="xs" data-example-series="">
+          <Table.Thead>
+            <Table.Tr>
+              <Table.Th>R / R_min</Table.Th><Table.Th>R</Table.Th>
+              <Table.Th>N</Table.Th><Table.Th>N / N_min</Table.Th>
+            </Table.Tr>
+          </Table.Thead>
+          <Table.Tbody>
+            {[...answers].sort((a, b) => a.R - b.R).map((a) => (
+              <Table.Tr key={a.R}>
+                <Table.Td>{fx(a.R / a.Rmin, 2)}</Table.Td>
+                <Table.Td>{fx(a.R, 3)}</Table.Td>
+                <Table.Td>{fx(a.N, 2)}</Table.Td>
+                <Table.Td>{fx(a.N / a.Nmin, 2)}</Table.Td>
+              </Table.Tr>
+            ))}
+          </Table.Tbody>
+        </Table>
+      ) : pending}
+    </Example>
+  );
+
+  // ---- Example 8: Kirkbride ----------------------------------------------------
+  const exampleKirkbride = (
+    <Example n={8} title="Feed stage by the Kirkbride equation">
+      {liveMark}
+      <OriginMark of="page" arithmetic="N_R/N_S = [(z_HK/z_LK)(x_B,LK/x_D,HK)² (B/D)]^0.206 with z = 0.5, 0.5, x_B,LK = 1 − x_B,HK, x_D,HK = 1 − x_D,LK; N_S = N/(1 + N_R/N_S); feed stage = N − N_S; fraction = feed stage ÷ N" />
+      {operating && operating.feedStage != null ? (() => {
+        const ratio = extras?.B != null && extras.xB_HK != null
+          ? kirkbrideRatio(1 - extras.xB_HK, 1 - operating.xD_LK, extras.B / operating.D)
+          : null;
+        return (
+          <Text size="sm" data-example-kirkbride="">
+            {ratio != null
+              ? <>With the engine&apos;s product compositions and flows,
+                N_R/N_S = {fx(ratio, 4)}, N_S = {fx(operating.N / (1 + ratio), 2)} and
+                N_R = {fx(operating.N - operating.N / (1 + ratio), 2)}. </>
+              : null}
+            The engine publishes the feed stage {fx(operating.feedStage, 2)}, counted
+            from the top, of N = {fx(operating.N, 2)}: a
+            fraction {fx(kirkbrideFraction(operating), 3)} of the column. With
+            the tied recoveries on the equimolar feed the bracket of the
+            equation is 1 and the feed is at mid-column for every setting of
+            the controls; an asymmetric feed or separation moves it.
+          </Text>
+        );
+      })() : operating ? (
+        <Text size="sm">The engine published no feed stage for this run.</Text>
+      ) : pending}
+    </Example>
+  );
+
+  // ---- Example 9: the duties ---------------------------------------------------
+  const exampleDuties = (
+    <Example n={9} title="Condenser and reboiler duties at the reflux ratio of the controls">
+      {liveMark}
+      {extras?.Qcondenser != null && extras.Qreboiler != null && operating ? (
+        <Text size="sm" data-example-duties="">
+          At R = {fx(operating.R, 4)} the engine publishes a condenser duty
+          of {fx(extras.Qcondenser, 1)} kW and a reboiler duty
+          of {fx(extras.Qreboiler, 1)} kW. The condenser duty is proportional
+          to R + 1 at a given distillate; the reboiler duty follows it through
+          the enthalpy balance.
+        </Text>
+      ) : pending}
+    </Example>
+  );
+
+  // ---- The stage-by-stage column against the shortcut -------------------------
   const benchLadder = (
     <Stack gap="sm">
-      <Box>
-        <Title order={5}>The rigorous column on the same separation</Title>
-        <Text size="sm" mt={4}>
-          The ladder runs the rigorous MESH column on the same feed, reflux and
-          products, one solve per stage count, and asks the only question that
-          settles the comparison: how many stages does it actually take to
-          reach the products the shortcut designed for?
-        </Text>
-      </Box>
-      <OriginMark of="engine" note="every rung: the simultaneous MESH column solved in this browser (choupoSolve), one run per stage count" />
-      {/* THE JUXTAPOSITION.  This is the chip the tool exists for. */}
-      <Group gap={8} align="center" wrap="wrap">
+      <Example n={10} title="Stage count of the stage-by-stage column for the same products">
+        <OriginMark of={["engine", "assumption"]} run={ladderRun}
+          set={[TWO, "stage counts below and above"]}
+          note="every point: the simultaneous stage-by-stage column solved in this browser (choupoSolve), one run per stage count" />
         {operating && compare && crossing.nStages != null ? (
-          <Tooltip withArrow multiline w={340}
-            label="Both columns: same feed, same thermo, same reflux, same distillate rate, same product specification. The shortcut answers with a stage count in closed form; the rigorous MESH column is solved once per stage count until it reaches the same products.">
-            <Badge variant="filled" color="teal" size="lg"
-              styles={{ root: { textTransform: "none", cursor: "help" } }}>
-              shortcut prediction: {operating.N.toFixed(1)} stages
-              {" → "}{shortcutStages} whole stages
-              {"  ·  "}rigorous MESH: {crossing.nStages} stages
+          <Text size="sm" data-example-ladder="">
+            The shortcut column gives N = {fx(operating.N, 2)}, tried
+            as {shortcutStages} whole stages. The stage-by-stage column, at the
+            same reflux ratio R = {fx(operating.R, 4)}, first reaches
+            x_D,LK = {fx(target, 4)} with {crossing.nStages} stages
+            {basis ? <>; N_min is {fx(basis.Nmin, 2)}</> : null}.
+          </Text>
+        ) : compare ? (
+          <Text size="sm" c="dimmed">
+            The stage-by-stage answer appears when its runs have finished.
+          </Text>
+        ) : (
+          <Text size="sm" c="dimmed">The comparison is switched off.</Text>
+        )}
+        <Group gap={8} align="center" wrap="wrap">
+          {operating && compare && crossing.nStages != null ? (
+            <Tooltip withArrow multiline w={340}
+              label="Both columns: same feed, same thermodynamic models, same reflux ratio, same distillate flow, same product specification. The shortcut gives a stage count in closed form; the stage-by-stage column is solved once per stage count until it reaches the same products.">
+              <Badge variant="filled" color="teal" size="lg"
+                styles={{ root: { textTransform: "none", cursor: "help" } }}>
+                shortcut: {operating.N.toFixed(1)} stages
+                {" → "}{shortcutStages} whole stages
+                {"  ·  "}stage by stage: {crossing.nStages} stages
+              </Badge>
+            </Tooltip>
+          ) : compare && ladder.busy ? (
+            <Badge variant="light" color="gray" size="lg"
+              styles={{ root: { textTransform: "none" } }}>
+              stage-by-stage column · solving {ladder.done}/{ladderPoints.length}
             </Badge>
-          </Tooltip>
-        ) : compare && ladder.busy ? (
-          <Badge variant="light" color="gray" size="lg"
-            styles={{ root: { textTransform: "none" } }}>
-            rigorous ladder · solving {ladder.done}/{ladderPoints.length}
-          </Badge>
-        ) : null}
-      </Group>
+          ) : null}
+        </Group>
+      </Example>
       {ladder.failures.length > 0 && (
         <Alert color="red" variant="light"
-          title="choupoSolve (WASM) — rigorous ladder rungs that refused">
+          title="choupoSolve (WASM): stage counts that ended with an error">
           {ladder.failures.map((f) => (
             <Text key={f.label} size="xs" ff="monospace"
               style={{ whiteSpace: "pre-wrap" }}>
@@ -654,19 +925,17 @@ export function FugShortcutTool(): JSX.Element {
           <Text size="xs">
             No stage count between {rungs[0]!.nStages} and{" "}
             {rungs[rungs.length - 1]!.nStages} reached x_D ={" "}
-            {target.toFixed(4)}. The crossing is above the window —
-            raise &quot;stage counts above&quot;. Nothing is extrapolated here:
-            a window that misses the answer says so.
+            {target.toFixed(4)}. The answer is above the range tried: raise
+            &quot;stage counts above&quot;. The page extrapolates nothing.
           </Text>
         </Alert>
       )}
       {compare && !ladder.busy && crossing.belowWindow && (
         <Alert color="orange" variant="light"
-          title="The ladder's lowest rung already met the separation">
+          title="The lowest stage count tried already met the separation">
           <Text size="xs">
             {crossing.nStages} stages is the smallest count that was tried, so
-            the true crossing may be lower. Raise &quot;stage counts
-            below&quot; to find it.
+            the answer may be lower. Raise &quot;stage counts below&quot;.
           </Text>
         </Alert>
       )}
@@ -674,23 +943,23 @@ export function FugShortcutTool(): JSX.Element {
         gridTemplateColumns: "minmax(200px, 240px) 1fr" }}>
         <Stack gap={8}>
           <KnobField
-            label="compare against the rigorous MESH column"
-            hint="Off, the page draws the shortcut alone and runs a dozen fewer solves.">
+            label="compare with the stage-by-stage column"
+            hint="Off, the page solves the shortcut column alone.">
             <Switch size="sm" checked={compare} onChange={(e) => setCompare(e.currentTarget.checked)}
               label={compare ? "on" : "off"} />
           </KnobField>
           {compare && (
             <>
-              <KnobNumber label="ladder: stage counts below the shortcut's answer"
+              <KnobNumber label="stage counts below the shortcut's result"
                 value={knobs.ladderBelow} min={0} max={20} step={1} decimals={0}
                 onChange={(v) => setKnobs({ ...knobs, ladderBelow: v })} />
-              <KnobNumber label="ladder: stage counts above it"
+              <KnobNumber label="stage counts above it"
                 value={knobs.ladderAbove} min={0} max={20} step={1} decimals={0}
                 onChange={(v) => setKnobs({ ...knobs, ladderAbove: v })} />
             </>
           )}
         </Stack>
-        <Box pos="relative" style={{ minWidth: 0, height: 460 }}>
+        <Box pos="relative" style={{ minWidth: 0, height: 400 }}>
           {basis && rungs.length > 0 ? (
             <Suspense fallback={fallback}>
               <RigorousLadderPlot rungs={rungs} target={target}
@@ -699,82 +968,90 @@ export function FugShortcutTool(): JSX.Element {
           ) : basis && !compare ? (
             <Box p="xl">
               <Text c="dimmed" size="sm" maw={560}>
-                The rigorous comparison is switched off, so there is no ladder
-                to draw. Turn it back on in the knobs and the MESH column is
-                solved once per stage count around the shortcut&apos;s answer.
+                The comparison is switched off. Switched on, the stage-by-stage
+                column is solved once per stage count around the shortcut&apos;s
+                result.
               </Text>
             </Box>
           ) : basis ? (
             <Box p="xl">
               <Text c="dimmed" size="sm" maw={560}>
-                The rigorous ladder has no rungs yet
+                The stage-by-stage runs are in progress
                 {ladderPoints.length > 0
                   ? ` (${ladder.done} of ${ladderPoints.length} stage counts solved)`
-                  : ""}. Each rung is a full MESH solve of{" "}
-                <code>tutorials/{FUG_RIGOROUS_WITNESS}</code> in this browser,
-                and they run one after another so the reflux they all share is
-                the one the shortcut returned.
+                  : ""}. Each is a full solution of{" "}
+                <code>{FUG_RIGOROUS_WITNESS}</code> in this browser, and they
+                start once the shortcut series has finished, at the reflux
+                ratio it returned.
               </Text>
             </Box>
           ) : null}
         </Box>
       </Box>
 
-      {/* THE LIMITS AGAINST THIS RUN'S OWN NUMBERS, not a footnote nobody
-          opens: the same four assumptions, priced where they can be. */}
       <Text size="xs" c="dimmed">
-        <strong>What FUG assumed to get the numbers above.</strong> The
-        relative volatility is <strong>constant</strong> — one value, frozen
-        at the feed bubble point{basis
-          ? ` (α = ${basis.alpha.toFixed(3)} here)`
-          : ""} — so no azeotrope is representable at all, and the α that
-        actually varies down a real column is not in any of these numbers.
-        Underwood&apos;s derivation also assumes <strong>constant molar
-        overflow</strong>: equal molar latent heats, so the internal vapour
-        and liquid flows do not change from stage to stage. What comes out is
-        a <strong>stage count, not a design</strong> — no tray spacing, no
-        diameter, no hydraulics, no real trays at a Murphree efficiency.
-        And the Gilliland step is a <strong>correlation fitted to data</strong>,
-        not a derivation: it interpolates between two limits that are derived
-        (Fenske at total reflux, Underwood at minimum reflux) and carries the
-        scatter of the plate-to-plate calculations it was fitted to
-        (Gilliland 1940).
+        <strong>Assumptions behind the shortcut numbers above.</strong> The
+        relative volatility is <strong>constant</strong>, evaluated at the
+        feed bubble point{basis
+          ? ` (α_LK = ${basis.alpha.toFixed(3)} here)`
+          : ""}. The Underwood equations assume <strong>constant molar
+        overflow</strong>. The result is a <strong>stage count, not a
+        design</strong>, in equilibrium stages. The Gilliland step is an{" "}
+        <strong>empirical correlation</strong> between two derived limits.
         {compare && crossing.nStages != null && operating
-          ? ` Here the shortcut says ${operating.N.toFixed(2)} stages and the`
-            + ` rigorous MESH column reaches the same products at`
-            + ` ${crossing.nStages}; the gap is what the assumptions above`
-            + ` cost on this separation, and it is not a constant — take`
-            + ` the reflux up and Gilliland's contribution shrinks towards`
-            + ` Fenske's N_min.  Whether the two counts then meet is not`
-            + ` shown here: this ladder stops at 8 × R_min, the frozen`
-            + ` alpha's error has not been separated from Gilliland's`
-            + ` scatter on this separation, and the ladder reports an`
-            + ` integer where the shortcut's own N tends to ${basis ? basis.Nmin.toFixed(2) : "N_min"}.`
+          ? ` Here the shortcut gives ${operating.N.toFixed(2)} stages and the`
+            + ` stage-by-stage column reaches the same products with`
+            + ` ${crossing.nStages}. The difference varies with the reflux`
+            + ` ratio: towards total reflux the Gilliland term vanishes and the`
+            + ` shortcut N tends to ${basis ? basis.Nmin.toFixed(2) : "N_min"},`
+            + ` while the stage-by-stage answer stays a whole number.`
           : ""}
       </Text>
     </Stack>
   );
 
+  // ---- the chapter: one section per quantity or method, titled by it ---------
+  const bench = (node: ReactNode): Piece => ({ kind: "bench", node });
+  const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
+    ({ id, title: FUG_STEPS.find((s) => s.n === n)!.title, pieces: [{ kind: "step", n }, ...after] });
+  const blocks: LessonBlock[] = [
+    //  The figure stands before its own text: its top is on the first screen.
+    { id: "specification", title: FUG_STEPS[0]!.title,
+      pieces: [bench(benchCurve), { kind: "step", n: 1 }, bench(exampleProducts)] },
+    section("relative-volatility", 2, bench(exampleAlpha), bench(approximation)),
+    section("fenske", 3, bench(exampleFenske)),
+    section("distribution", 4, bench(exampleDistribution)),
+    section("underwood", 5, bench(exampleUnderwood)),
+    section("gilliland", 6, bench(exampleGilliland), bench(exampleSeries)),
+    section("kirkbride", 7, bench(exampleKirkbride)),
+    section("duties", 8, bench(exampleDuties)),
+    section("stage-by-stage", 9, bench(benchLadder)),
+  ];
+
   const doc: LessonDoc = {
-    title: "The shortcut: two limits with derivations, and a fit between them",
-    lead: "The question: how many stages must a column have to make a given split, "
-      + "before any rigorous column exists?  The one idea: two limits follow from "
-      + "assumptions (Fenske at total reflux, Underwood at minimum reflux) and the stretch "
-      + "between them is only a fitted curve (Gilliland).  The first number: for 99 percent of "
-      + "the benzene overhead and 1 percent of the toluene, the separation factor is "
-      + "99 × 99 = 9801; with this page's relative volatility of 2.49 that is "
-      + "ln 9801 / ln 2.49 = 10.07 stages at best, and at 1.3 times the minimum reflux "
-      + "the column needs 21.6.",
-    question: "Where the first number you type into a rigorous column comes from — and "
-      + "which parts of it are consequences of an assumption, and which part is "
-      + "a curve somebody drew through data.",
+    form: "handbook",
+    title: "Shortcut design of a distillation column",
+    question: FUG_OPENING,
+    openingNumber: (
+      <Group gap={8} wrap="wrap" align="center" data-opening-number="">
+        <Text size="sm">
+          {operating
+            ? <>For a light-key recovery of {fx(rLK, 3)} the engine gives
+              α_LK = {fx(operating.alpha, 3)}, N_min = {fx(operating.Nmin, 2)} and
+              R_min = {fx(operating.Rmin, 3)}; at
+              R = {fx(knobs.refluxFactor, 2)} R_min = {fx(operating.R, 3)} the
+              Gilliland correlation gives N = {fx(operating.N, 1)} equilibrium
+              stages{operating.feedStage != null
+                ? <>, with the feed {fx(operating.feedStage, 1)} stages from the top</>
+                : null}.</>
+            : <>The relative volatility, the two limits and the stage count of the
+              column of the controls appear here when the engine has solved it.</>}
+        </Text>
+        {liveMark}
+      </Group>
+    ),
     steps: FUG_STEPS, quiz: FUG_QUIZ, limits: FUG_LIMITS,
-    sections: {
-      question: [{ kind: "step", n: 1 }],
-      try: [{ kind: "bench", node: benchCurve }],
-      see: [{ kind: "step", n: 2 }, { kind: "step", n: 3 }, { kind: "step", n: 4 }],
-      why: [{ kind: "step", n: 5 }, { kind: "bench", node: benchLadder }],
-    },
+    blocks,
   };
-  return <LessonDocument tool="fug" doc={doc} alerts={alerts} />;
+  return <LessonDocument tool="fug" doc={doc} />;
 }

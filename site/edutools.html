@@ -235,15 +235,29 @@
 
   /* EduTools — the classical-method constructions, rendered from
      /methodTools.json (generated from the app's own registry). */
-  .edutool-grid { background: var(--line); border: 1px solid var(--line); }
-  .edutool-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
-    background: var(--line); }
-  .edutool-box + .edutool-box { margin-top: 1px; }
+  /* Each shelf wears its discipline's colour (C535).  The script sets
+     --sec-light / --sec-dark on the shelf from the artefact's `sections`
+     (their one home: gui/src/ui/methods/sectionAccents.ts); --sec picks one
+     with the site's own colour-scheme query.  The accent marks (left edges,
+     the heading square) and tints the heading band; text on the band stays
+     --ink.  Every use reads var(--sec, var(--teal-ink)). */
+  .edutool-box { --sec: var(--sec-light, var(--teal-ink)); border: 1px solid var(--line);
+    border-left: 6px solid var(--sec, var(--teal-ink)); background: var(--white); }
+  @media (prefers-color-scheme: dark) {
+    .edutool-box { --sec: var(--sec-dark, var(--sec-light, var(--teal-ink))); }
+  }
+  .edutool-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px; padding: 14px 16px 16px; }
+  .edutool-box + .edutool-box { margin-top: 14px; }
   .edutool-shelf { display: block; cursor: pointer; margin: 0; padding: 12px 20px 10px;
-    background: var(--white); font-size: 13px; font-weight: 800;
-    letter-spacing: .06em; text-transform: uppercase; color: var(--teal-ink); }
-  .edutool-shelf:hover, .edutool-shelf:focus-visible { background: var(--tint); }
-  .edutool-n { margin-left: 8px; color: var(--muted); font-weight: 600; letter-spacing: 0; }
+    background: color-mix(in srgb, var(--sec, var(--teal-ink)) 14%, var(--white));
+    font-size: 13px; font-weight: 800;
+    letter-spacing: .06em; text-transform: uppercase; color: var(--ink); }
+  .edutool-shelf::before { content: ""; display: inline-block; width: 10px; height: 10px;
+    margin-right: 10px; background: var(--sec, var(--teal-ink)); vertical-align: baseline; }
+  .edutool-shelf:hover, .edutool-shelf:focus-visible {
+    background: color-mix(in srgb, var(--sec, var(--teal-ink)) 24%, var(--white)); }
+  .edutool-n { margin-left: 8px; color: var(--ink); font-weight: 400; letter-spacing: 0; }
   .edutool-filter { margin: 0 0 14px; }
   .edutool-filter input { width: 100%; max-width: 440px; box-sizing: border-box;
     padding: 10px 14px; font: inherit; font-size: 15px; color: var(--ink);
@@ -251,25 +265,26 @@
   .edutool-filter input:focus-visible { outline: 2px solid var(--teal); outline-offset: 1px; }
   .edutool-filter-note { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
   .edutool[hidden], .edutool-box[hidden], .edutool-filter[hidden] { display: none; }
-  .edutool { display: block; padding: 22px 20px; background: var(--white); text-decoration: none; }
+  .edutool { display: block; padding: 18px 18px 18px 16px; background: var(--white); text-decoration: none;
+    border: 1px solid var(--line); border-left: 3px solid var(--sec, var(--teal-ink)); }
   .edutool:hover, .edutool:focus-visible { background: var(--tint); }
-  .edutool h3 { margin: 0 0 8px; font-size: 17px; }
+  .edutool h3 { margin: 0 0 8px; font-size: 17px; font-weight: 700; }
   .edutool p { margin: 0; color: var(--muted); font-size: 14px; }
-  .edutool p.edutool-blurb { color: var(--ink); font-size: 16px; font-weight: 600; line-height: 1.35; }
+  .edutool p.edutool-blurb { color: var(--ink); font-size: 16px; font-weight: 400; line-height: 1.35; }
   .edutool-level { display: inline-block; margin: 0 0 8px; padding: 1px 7px; border: 1px solid var(--line);
-    border-radius: 3px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .04em;
+    border-radius: 3px; color: var(--muted); font-size: 11px; font-weight: 500; letter-spacing: .04em;
     text-transform: uppercase; }
   .edutool-level[data-level="intro"] { color: var(--teal-ink); border-color: var(--teal); }
   .edutool-level[data-level="advanced"] { color: var(--white); background: var(--ink); border-color: var(--ink); }
   .edutool-levels { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
   .edutool-levels[hidden] { display: none; }
   .edutool-levels button { padding: 5px 12px; border: 1px solid var(--line); border-radius: 3px;
-    background: var(--white); color: var(--ink); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+    background: var(--white); color: var(--ink); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; }
   .edutool-levels button:hover, .edutool-levels button:focus-visible { background: var(--tint); }
   .edutool-levels button[aria-pressed="true"] { background: var(--teal-ink); border-color: var(--teal-ink); color: var(--white); }
-  .edutool-go { display: inline-block; margin-top: 14px; color: var(--teal-ink); font-size: 13px; font-weight: 800; }
+  .edutool-go { display: inline-block; margin-top: 14px; color: var(--teal-ink); font-size: 13px; font-weight: 500; }
   .edutool-origin { margin: 10px 0 0; color: var(--muted); font-size: 12px; }
-  .edutool-origin b { color: var(--ink); font-weight: 700; }
+  .edutool-origin b { color: var(--ink); font-weight: 400; }
   .edutool-legend { margin: 10px 0 0; color: var(--muted); font-size: 13px; }
   .edutool-note { margin: 22px 0 0; color: var(--muted); font-size: 14px; }
   .edutool-msg { margin: 0; padding: 30px 20px; color: var(--muted); background: var(--white); }
@@ -290,7 +305,7 @@
     .hero h1 { font-size: 60px; }
     .principle-grid, .evidence-grid, .install-grid, .about, .run-grid { grid-template-columns: 1fr; gap: 34px; }
     .included-grid { grid-template-columns: repeat(2, 1fr); }
-    .edutool-cards { grid-template-columns: repeat(2, 1fr); }
+    .edutool-cards { padding: 12px; }
     .workflow { grid-template-columns: 100px 1fr; }
     .workflow p { grid-column: 2; }
     .resource-grid { grid-template-columns: 1fr; }
@@ -313,7 +328,7 @@
     .door-grid { grid-template-columns: 1fr; }
     .included-grid { grid-template-columns: 1fr 1fr; }
     .capability-grid { grid-template-columns: 1fr; }
-    .edutool-cards { grid-template-columns: 1fr; }
+    .edutool-cards { grid-template-columns: 1fr; gap: 10px; padding: 10px; }
     .capability { min-height: 0; }
     .capability .number { margin-bottom: 24px; }
     .workflow { grid-template-columns: 1fr; gap: 8px; }
@@ -553,6 +568,12 @@
         //  without one, fall back to the flat grid: a missing shelf must not
         //  hide a tool.
         var discs = (doc && doc.disciplines) || [];
+        var accents = {};
+        ((doc && doc.sections) || []).forEach(function (s) { accents[s.name] = s; });
+        var shelfStyle = function (d) {
+          var a = accents[d];
+          return a ? ' style="--sec-light:' + esc(a.light) + ';--sec-dark:' + esc(a.dark) + '"' : "";
+        };
         var shelved = discs.map(function (d) {
           return { d: d, items: byLevel(tools.filter(function (t) {
             return t.discipline === d; })) };
@@ -561,7 +582,7 @@
           return discs.indexOf(t.discipline) < 0; });
         if (shelved.length && !offShelf.length) {
           host.innerHTML = shelved.map(function (g) {
-            return '<details class="edutool-box" open><summary class="edutool-shelf">'
+            return '<details class="edutool-box"' + shelfStyle(g.d) + ' open><summary class="edutool-shelf">'
               + esc(g.d) + '<span class="edutool-n">' + g.items.length + '</span></summary>'
               + '<div class="edutool-cards">' + g.items.map(card).join("")
               + '</div></details>';

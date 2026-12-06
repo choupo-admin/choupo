@@ -62,31 +62,40 @@ License
   NOT the plotly kit — plotly cannot load in the node test environment, and
   the closed forms + matcher here must stay importable by the tests.
 
-  THE PAGE is a scrolling lesson, not an instrument panel: the definitions
-  (Q_max, ε, NTU, C_r) come BEFORE the chart, the knobs sit in the left
-  column of a two-column grid beside it, and the design consequence and the
-  limits come after.  The prose is DATA (epsilonNtuLesson.ts) so the
-  arithmetic it claims can be recomputed against `epsilonNtu` in the tests —
-  a page must not teach against its own code.  The lesson renderer is
-  hoisted above the branch that draws the chart, so the empty state and the
-  solved state carry the same explanation.
+  THE PAGE is a handbook chapter with a live engine (C535,
+  docs/design/c535-handbook-chapter.md): the opening paragraph, then the chart
+  with its controls, drawn by the engine at once, then one section per
+  quantity or method (heat capacity rates, maximum duty and effectiveness,
+  NTU, the effectiveness relations, the outlet temperatures, the log-mean
+  difference, its correction factor, area against effectiveness, the
+  temperature profile), each with a worked example computed from the run on
+  screen; problems and limits last.  The prose is DATA (epsilonNtuLesson.ts)
+  so the arithmetic it claims can be recomputed against `epsilonNtu` in the
+  tests.  Nothing waits for an answer.
+
+  The examples' arithmetic is closed form on the engine's KPIs (a product, a
+  ratio, a logarithm of four temperatures) and on the authorized closed forms
+  above; `ntuCounter` is the inverse of the counter-current form and
+  `oneTwoFactor` the LMTD correction factor that follows from it.  Each
+  example carries the origin of its numbers: the engine's run, and the page's
+  arithmetic written out.
 \*---------------------------------------------------------------------------*/
 
 import { useMemo, useState } from "react";
-import { LessonDocument, type LessonDoc } from "./lessonDocument.js";
+import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { useNarrowViewport } from "./methodsChrome.js";
 import {
-  Alert, Badge, Box, Group, Loader, SegmentedControl, Select, Stack, Text,
+  Alert, Badge, Box, Group, Loader, SegmentedControl, Select, Stack, Table, Text,
   Title, Tooltip,
 } from "@mantine/core";
 
 import type { RunResult, UnitProfile } from "../../adapters/SolverAdapter.js";
-import { ENTU_LIMITS, ENTU_QUIZ, ENTU_STEPS } from "./epsilonNtuLesson.js";
+import { ENTU_LIMITS, ENTU_OPENING, ENTU_QUIZ, ENTU_STEPS } from "./epsilonNtuLesson.js";
 import { KnobSlider, PanelNote } from "./knobPanel.js";
 import type { ScalarOverride } from "../../case/methodRun.js";
 import { useMethodRun } from "../../case/methodRun.js";
 import { useStore } from "../../state/store.js";
-import { OriginMark } from "./origin.js";
+import { OriginMark, type EngineRun } from "./origin.js";
 
 // ---- The closed forms (the authorized method geometry) ----------------------
 
@@ -126,6 +135,41 @@ export function epsilonNtu(config: ExchangerConfigId, NTU: number, Cr: number): 
   const root = Math.sqrt(1.0 + Cr * Cr);
   const E = Math.exp(-NTU * root);
   return 2.0 / ((1.0 + Cr) + (root * (1.0 + E)) / (1.0 - E));
+}
+
+/** The inverse of the counter-current form: the NTU a counter-current
+ *  exchanger needs for the effectiveness `eps` at the ratio `Cr`
+ *  (NTU = ln[(1 − ε·C_r)/(1 − ε)]/(1 − C_r); ε/(1 − ε) at C_r = 1).
+ *  Infinite at ε ≥ 1, which no finite area reaches. */
+export function ntuCounter(eps: number, Cr: number): number {
+  if (!(eps < 1)) return Infinity;
+  if (Math.abs(1.0 - Cr) < CR_UNITY_TOL) return eps / (1.0 - eps);
+  return Math.log((1.0 - eps * Cr) / (1.0 - eps)) / (1.0 - Cr);
+}
+
+/** The LMTD correction factor of a 1-shell / 2N-tube-pass exchanger at
+ *  (NTU, C_r), for constant heat capacity rates: the counter-current NTU that
+ *  gives the 1-2 effectiveness, divided by the NTU of the 1-2 exchanger.
+ *  tests/physicsEpsilonNtu.test.ts holds it to the closed form F(R, S) the
+ *  engine's sizing pass evaluates (shellTubeDesign::oneTwoCorrection). */
+export function oneTwoFactor(NTU: number, Cr: number): number {
+  return ntuCounter(epsilonNtu("shell2pass", NTU, Cr), Cr) / NTU;
+}
+
+/** The effectiveness an arrangement tends to as the area increases without bound. */
+export function limitingEffectiveness(config: ExchangerConfigId, Cr: number): number {
+  if (config === "counter") return 1.0;
+  if (config === "co") return 1.0 / (1.0 + Cr);
+  return 2.0 / (1.0 + Cr + Math.sqrt(1.0 + Cr * Cr));
+}
+
+/** The log-mean of two end differences, as the engine forms it
+ *  (HeatExchanger.cpp): the common value when they are equal within 1e-9 K,
+ *  0 when either is not positive. */
+export function logMean(dT1: number, dT2: number): number {
+  if (Math.abs(dT1 - dT2) < 1.0e-9) return dT1;
+  if (dT1 > 0.0 && dT2 > 0.0) return (dT1 - dT2) / Math.log(dT1 / dT2);
+  return 0.0;
 }
 
 // ---- Activation + the configuration matcher ---------------------------------
@@ -295,6 +339,26 @@ function findAreaProfile(profiles: UnitProfile[] | undefined, unit: string | und
     && !!p.columns["T_hot"] && !!p.columns["T_cold"]);
 }
 
+// ---- Worked examples ---------------------------------------------------------
+
+const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 6 } as const;
+
+/** A worked example: headed "Example n", standing in the text where its quantity is defined. */
+function Example({ n, title, children }: { n: number; title: string; children: React.ReactNode }): JSX.Element {
+  return (
+    <Box p="xs" data-example={n} style={CARD}>
+      <Title order={5}>Example {n}. {title}</Title>
+      <Stack gap={6} mt={4}>{children}</Stack>
+    </Box>
+  );
+}
+
+/** Fixed decimals, or a dash while the run is not there. */
+const fx = (v: number | null | undefined, d: number): string =>
+  v !== undefined && v !== null && Number.isFinite(v) ? v.toFixed(d) : "—";
+
+const MONO = { size: "xs", ff: "monospace" } as const;
+
 // ---- The workspace tool -----------------------------------------------------
 
 type Source = "classroom" | "run";
@@ -357,53 +421,24 @@ export function EpsilonNtuTool(): JSX.Element {
         <SegmentedControl size="xs" value={source} fullWidth
           onChange={(v) => setSource(v === "run" ? "run" : "classroom")}
           data={[
-            { label: "Classroom", value: "classroom" },
+            { label: "Chapter case", value: "classroom" },
             { label: "Current run", value: "run" },
           ]} />
       )}
       {source === "classroom" && (
         <>
-          <OriginMark of="assumption" note="the exchanger values you set" />
+          <OriginMark of="assumption" set={["area, U, and the flow and inlet temperature of each stream"]} />
           {KNOB_SPECS.map((spec) => (
             <KnobSlider key={spec.id} knob={spec} value={knobs[spec.id]}
               onChange={(v) => setKnobs((k) => ({ ...k, [spec.id]: v }))} />
           ))}
           <PanelNote>
-            Runs tutorials/steady/heat/heatExchanger01_water_water with your
-            parameters, in your browser.
+            Case tutorials/steady/heat/heatExchanger01_water_water: liquid water on both
+            sides, counter-current, solved by the engine in this browser with these values.
           </PanelNote>
         </>
       )}
     </>
-  );
-
-  const lead = (
-    <>
-      The question: you know the two inlets and the hardware, so what do the outlets come to,
-      when the log-mean route needs the outlets before it will start? The one idea: the
-      effectiveness of an exchanger is a function of two numbers only, NTU = UA/C_min and the
-      capacity ratio C_r, so the outlets follow without iteration. The first number:{" "}
-      {kpis && match
-        ? <>the engine&apos;s solved exchanger has NTU = {kpis["NTU"]!.toFixed(3)} and
-          C_r = {kpis["C_r"]!.toFixed(3)}, and it reaches effectiveness
-          {" "}{kpis["effectiveness"]!.toFixed(3)} of the most it could possibly transfer.</>
-        : <>it is read from the engine&apos;s own run of the water-water exchanger, which appears
-          here when the run finishes.</>}
-    </>
-  );
-
-  const watchCard = (
-    <Box>
-      <Title order={5}>Watch the exchanger the engine solved</Title>
-      <Text size="sm" mt={4}>
-        The curves below are the textbook closed forms — three flow
-        arrangements, each drawn for C_r = 0, 0.25, 0.5, 0.75 and 1.  The
-        dot is the engine&apos;s own (NTU, ε) for a solved unit, and the
-        chip beside it says which of the three forms reproduces it.  Turn
-        a knob: area and U move the point along the NTU axis, the two
-        flows move it between the C_r curves.
-      </Text>
-    </Box>
   );
 
   /* The engine's error, VERBATIM — never paraphrased. */
@@ -428,24 +463,23 @@ export function EpsilonNtuTool(): JSX.Element {
             justifyContent: "center", padding: 24, minHeight: 200 }}>
             {source === "run" ? (
               <Text size="sm" c="dimmed" ta="center" maw={460}>
-                No exchanger point in this run.  The ε-NTU chart activates
-                when a solved unit&apos;s KPI row carries all of{" "}
-                <b>NTU</b>, <b>effectiveness</b> and <b>C_r</b> — run a
-                case with a heat-exchanger unit first.  The families alone
-                would be a textbook page, not your case.
+                No exchanger point in this run.  The chart needs a solved
+                unit whose KPI row carries all of{" "}
+                <b>NTU</b>, <b>effectiveness</b> and <b>C_r</b>: a case
+                with a heat-exchanger unit, run in the workbench.
               </Text>
             ) : busy ? (
               <Group gap="xs" wrap="nowrap">
                 <Loader size="sm" />
                 <Text size="sm" c="dimmed">
-                  Solving the classroom exchanger in your browser…
+                  Solving {ENTU_WITNESS} (choupoSolve, in the browser)…
                 </Text>
               </Group>
             ) : (
               <Text size="sm" c="dimmed" ta="center" maw={460}>
                 {err
-                  ? "The classroom run did not produce an exchanger point — the engine's message above says why."
-                  : "Waiting for the classroom run…"}
+                  ? "The run of the chapter case did not produce an exchanger point; the engine's message above gives the reason."
+                  : "Waiting for the run of the chapter case…"}
               </Text>
             )}
           </Box>
@@ -458,21 +492,328 @@ export function EpsilonNtuTool(): JSX.Element {
     </Box>
   );
 
+  // ---- The run behind every example -------------------------------------------
+  const run: EngineRun = {
+    mode: "live", case: source === "classroom" ? ENTU_WITNESS : "the run open in the workbench",
+    busy: source === "classroom" && busy, responds: ["the controls of the chart"],
+    runKey: source === "classroom" ? overridesKey : `run:${unit ?? ""}`,
+  };
+  const k = kpis ?? {};
+  const NTU = k["NTU"], eps = k["effectiveness"], Cr = k["C_r"];
+  const Ch = k["C_hot"], Cc = k["C_cold"], UA = k["UA"], Q = k["Q"], LMTD = k["LMTD"];
+  const Thi = k["T_hot_in"], Tho = k["T_hot_out"], Tci = k["T_cold_in"], Tco = k["T_cold_out"];
+  const have = (...v: (number | undefined)[]): boolean => v.every((x) => x !== undefined && Number.isFinite(x));
+  const Cmin = have(Ch, Cc) ? Math.min(Ch!, Cc!) : undefined;
+  const Cmax = have(Ch, Cc) ? Math.max(Ch!, Cc!) : undefined;
+  const Qmax = have(Cmin, Thi, Tci) ? Cmin! * (Thi! - Tci!) : undefined;
+  //  The arrangement the engine's point confirms; counter-current when the forms coincide.
+  const confirmed: ExchangerConfigId = match?.confirmed.includes("counter") ? "counter"
+    : match?.confirmed[0] ?? "counter";
+  const confirmedLabel = EXCHANGER_CONFIGS.find((c) => c.id === confirmed)!.label;
+  const pending = (
+    <Text size="sm" c="dimmed" data-example-pending="">
+      The numbers of this example are read from the engine&apos;s run and appear when it has finished.
+    </Text>
+  );
+  const marks = (arithmetic: string) => (
+    <>
+      <OriginMark of={["engine", "assumption"]} run={run} set={["the controls of the chart"]} />
+      <OriginMark of="page" arithmetic={arithmetic} />
+    </>
+  );
+
+  // ---- Example 1: the two heat capacity rates ----------------------------------
+  const nHot = knobs.hotFlow_kmolh / 3.6, nCold = knobs.coldFlow_kmolh / 3.6;   // mol/s
+  const exampleRates = (
+    <Example n={1} title="Heat capacity rates of the two streams">
+      {marks("c_p = C/ṅ with ṅ = (flow in kmol/h)/3.6 mol/s;  C_min/C_max is a division")}
+      {!have(Ch, Cc, Cr) ? pending : (
+        <>
+          <Text size="sm">
+            The engine reports C_hot = {fx(Ch, 1)} W/K and C_cold = {fx(Cc, 1)} W/K.
+            {source === "classroom" && (
+              <> The hot stream is {fx(knobs.hotFlow_kmolh, 0)} kmol/h = {fx(nHot, 3)} mol/s and the cold
+                stream {fx(knobs.coldFlow_kmolh, 0)} kmol/h = {fx(nCold, 3)} mol/s, so the molar heat capacities
+                the engine used are {fx(Ch! / nHot, 2)} and {fx(Cc! / nCold, 2)} J/(mol·K), each at the mean
+                temperature of its stream.</>
+            )}
+          </Text>
+          <Text {...MONO} data-example-arithmetic="">
+            C_min = {fx(Cmin, 1)} W/K ({Ch! <= Cc! ? "hot" : "cold"} stream);  C_max = {fx(Cmax, 1)} W/K;
+            {" "}C_min/C_max = {fx(Cmin! / Cmax!, 4)};  engine C_r = {fx(Cr, 4)}.
+          </Text>
+          <Text size="sm">
+            The {Ch! <= Cc! ? "hot" : "cold"} stream has the smaller rate: it undergoes the larger temperature
+            change and limits the duty.
+          </Text>
+        </>
+      )}
+    </Example>
+  );
+
+  // ---- Example 2: maximum duty and effectiveness -------------------------------
+  const exampleQmax = (
+    <Example n={2} title="Maximum duty and effectiveness">
+      {marks("Q_max = C_min·(T_h,in − T_c,in);  ε = Q/Q_max")}
+      {!have(Qmax, Q, eps) ? pending : (
+        <>
+          <Text {...MONO} data-example-arithmetic="">
+            Q_max = {fx(Cmin, 1)} W/K × ({fx(Thi, 2)} − {fx(Tci, 2)}) K = {fx(Qmax! / 1000, 2)} kW;
+            {" "}Q (engine) = {fx(Q! / 1000, 2)} kW;  Q/Q_max = {fx(Q! / Qmax!, 4)};  engine ε = {fx(eps, 4)}.
+          </Text>
+          <Text size="sm">
+            The exchanger transfers {fx(100 * eps!, 1)} % of the duty that would bring the
+            {" "}{Ch! <= Cc! ? "hot stream to the cold inlet temperature" : "cold stream to the hot inlet temperature"}.
+            The remaining {fx((Qmax! - Q!) / 1000, 2)} kW is the duty that further area could still recover
+            in counter-current flow.
+          </Text>
+        </>
+      )}
+    </Example>
+  );
+
+  // ---- Example 3: NTU -----------------------------------------------------------
+  const exampleNtu = (
+    <Example n={3} title="Number of transfer units">
+      {marks("NTU = UA/C_min")}
+      {!have(UA, Cmin, NTU) ? pending : (
+        <Text {...MONO} data-example-arithmetic="">
+          UA (engine{source === "classroom" ? `: ${fx(knobs.U_W_m2K, 0)} W/(m²·K) × ${fx(knobs.area_m2, 1)} m²` : ""})
+          {" "}= {fx(UA, 1)} W/K;  NTU = {fx(UA, 1)} / {fx(Cmin, 1)} = {fx(UA! / Cmin!, 4)};  engine NTU = {fx(NTU, 4)}.
+        </Text>
+      )}
+    </Example>
+  );
+
+  // ---- Example 4: the three arrangements at the run's NTU and C_r ---------------
+  const exampleArrangements = (
+    <Example n={4} title="Three arrangements at the same NTU and capacity-rate ratio">
+      {marks("ε of each arrangement by its closed form at the engine's NTU and C_r;  Q = ε·Q_max;  the limit is the closed form at infinite NTU")}
+      {!have(NTU, Cr, eps, Qmax) ? pending : (
+        <>
+          <Text size="sm">
+            At the engine&apos;s NTU = {fx(NTU, 4)} and C_r = {fx(Cr, 4)}, with Q_max = {fx(Qmax! / 1000, 2)} kW:
+          </Text>
+          <Table.ScrollContainer minWidth={480}>
+            <Table withTableBorder withColumnBorders fz="xs" data-arrangements="">
+              <Table.Thead><Table.Tr>
+                <Table.Th>arrangement</Table.Th><Table.Th>ε, closed form</Table.Th>
+                <Table.Th>Q = ε·Q_max, kW</Table.Th><Table.Th>ε at infinite area</Table.Th>
+                <Table.Th>ε, engine</Table.Th>
+              </Table.Tr></Table.Thead>
+              <Table.Tbody>
+                {EXCHANGER_CONFIGS.map((c) => {
+                  const e = epsilonNtu(c.id, NTU!, Cr!);
+                  return (
+                    <Table.Tr key={c.id}>
+                      <Table.Td>{c.label}</Table.Td>
+                      <Table.Td>{fx(e, 4)}</Table.Td>
+                      <Table.Td>{fx(e * Qmax! / 1000, 2)}</Table.Td>
+                      <Table.Td>{fx(limitingEffectiveness(c.id, Cr!), 4)}</Table.Td>
+                      <Table.Td>{match?.confirmed.includes(c.id) ? fx(eps, 4) : ""}</Table.Td>
+                    </Table.Tr>
+                  );
+                })}
+              </Table.Tbody>
+            </Table>
+          </Table.ScrollContainer>
+          <Text size="sm">
+            The engine&apos;s effectiveness stands in the row of the arrangement whose closed form reproduces it.
+            With the same area, coefficient and streams, co-current flow would transfer
+            {" "}{fx((epsilonNtu("counter", NTU!, Cr!) - epsilonNtu("co", NTU!, Cr!)) * Qmax! / 1000, 2)} kW less than
+            counter-current flow, and a 1-2 exchanger
+            {" "}{fx((epsilonNtu("counter", NTU!, Cr!) - epsilonNtu("shell2pass", NTU!, Cr!)) * Qmax! / 1000, 2)} kW less.
+          </Text>
+        </>
+      )}
+    </Example>
+  );
+
+  // ---- Example 5: the outlets, constant C against the enthalpy inversion --------
+  const exampleOutlets = (
+    <Example n={5} title="Outlet temperatures: constant heat capacity rate and enthalpy inversion">
+      {marks("T_h,out = T_h,in − Q/C_hot;  T_c,out = T_c,in + Q/C_cold;  each difference is a subtraction")}
+      {!have(Q, Ch, Cc, Thi, Tho, Tci, Tco) ? pending : (() => {
+        const hotC = Thi! - Q! / Ch!, coldC = Tci! + Q! / Cc!;
+        return (
+          <>
+            <Table.ScrollContainer minWidth={480}>
+              <Table withTableBorder withColumnBorders fz="xs" data-outlets="">
+                <Table.Thead><Table.Tr>
+                  <Table.Th>stream</Table.Th><Table.Th>inlet, K</Table.Th>
+                  <Table.Th>outlet at constant C, K</Table.Th><Table.Th>outlet, engine, K</Table.Th>
+                  <Table.Th>difference, K</Table.Th>
+                </Table.Tr></Table.Thead>
+                <Table.Tbody>
+                  <Table.Tr>
+                    <Table.Td>hot</Table.Td><Table.Td>{fx(Thi, 2)}</Table.Td><Table.Td>{fx(hotC, 3)}</Table.Td>
+                    <Table.Td>{fx(Tho, 3)}</Table.Td><Table.Td>{fx(Tho! - hotC, 3)}</Table.Td>
+                  </Table.Tr>
+                  <Table.Tr>
+                    <Table.Td>cold</Table.Td><Table.Td>{fx(Tci, 2)}</Table.Td><Table.Td>{fx(coldC, 3)}</Table.Td>
+                    <Table.Td>{fx(Tco, 3)}</Table.Td><Table.Td>{fx(Tco! - coldC, 3)}</Table.Td>
+                  </Table.Tr>
+                </Table.Tbody>
+              </Table>
+            </Table.ScrollContainer>
+            <Text size="sm">
+              The engine&apos;s outlets are the temperatures at which the enthalpy of the thermodynamic package
+              equals the inlet enthalpy less or plus Q per mole.  The differences from the constant-C values
+              measure how far that enthalpy departs from the integral of the mean heat capacities used to
+              form the duty.
+            </Text>
+          </>
+        );
+      })()}
+    </Example>
+  );
+
+  // ---- Example 6: the log-mean difference and U·A·ΔT_lm --------------------------
+  const co = confirmed === "co";
+  const dT1 = have(Thi, Tco, Tci) ? (co ? Thi! - Tci! : Thi! - Tco!) : undefined;
+  const dT2 = have(Tho, Tci, Tco) ? (co ? Tho! - Tco! : Tho! - Tci!) : undefined;
+  const lmPage = have(dT1, dT2) ? logMean(dT1!, dT2!) : undefined;
+  const exampleLmtd = (
+    <Example n={6} title="Log-mean temperature difference and the product UA·ΔT_lm">
+      {marks("ΔT_1 and ΔT_2 from the engine's four terminal temperatures;  ΔT_lm = (ΔT_1 − ΔT_2)/ln(ΔT_1/ΔT_2);  UA·ΔT_lm is a product")}
+      {!have(lmPage, LMTD, UA, Q) ? pending : (
+        <>
+          <Text {...MONO} data-example-arithmetic="">
+            {co ? "co-current" : "counter-current"} end differences:
+            {" "}ΔT_1 = {co ? `${fx(Thi, 2)} − ${fx(Tci, 2)}` : `${fx(Thi, 2)} − ${fx(Tco, 3)}`} = {fx(dT1, 3)} K;
+            {" "}ΔT_2 = {co ? `${fx(Tho, 3)} − ${fx(Tco, 3)}` : `${fx(Tho, 3)} − ${fx(Tci, 2)}`} = {fx(dT2, 3)} K;
+            {" "}ΔT_lm = {fx(lmPage, 3)} K;  engine LMTD = {fx(LMTD, 3)} K.
+          </Text>
+          <Text {...MONO}>
+            UA·ΔT_lm = {fx(UA, 1)} W/K × {fx(LMTD, 3)} K = {fx(UA! * LMTD! / 1000, 2)} kW;  Q (engine) = {fx(Q! / 1000, 2)} kW;
+            {" "}Q/(UA·ΔT_lm) = {fx(UA! * LMTD! > 0 ? Q! / (UA! * LMTD!) : null, 4)}.
+          </Text>
+          <Text size="sm">
+            {confirmed === "shell2pass"
+              ? "For this exchanger the ratio is the correction factor F implied by the 1-2 effectiveness relation."
+              : "For one pass the ratio would be 1 at constant heat capacity rates; its departure from 1 is that of "
+                + "the engine's outlets from the constant-C outlets of Example 5."}
+          </Text>
+        </>
+      )}
+    </Example>
+  );
+
+  // ---- Example 7: the same conductance as a 1-2 exchanger -----------------------
+  const exampleFactor = (
+    <Example n={7} title="Correction factor of a 1-2 exchanger of the same conductance">
+      {marks("ε_12 by the 1-2 closed form at the engine's NTU and C_r;  NTU_cc = ln[(1 − ε·C_r)/(1 − ε)]/(1 − C_r);  F = NTU_cc/NTU;  R and S from ε_12 and the engine's heat capacity rates")}
+      {!have(NTU, Cr, Qmax, Ch, Cc, Cmin) ? pending : (() => {
+        const e12 = epsilonNtu("shell2pass", NTU!, Cr!);
+        const ncc = ntuCounter(e12, Cr!);
+        return (
+          <>
+            <Text {...MONO} data-example-arithmetic="">
+              NTU = {fx(NTU, 4)}, C_r = {fx(Cr, 4)}:  ε_12 = {fx(e12, 4)};  Q = {fx(e12 * Qmax! / 1000, 2)} kW;
+              {" "}NTU_cc(ε_12, C_r) = {fx(ncc, 4)};  F = {fx(ncc, 4)} / {fx(NTU, 4)} = {fx(oneTwoFactor(NTU!, Cr!), 4)};
+              {" "}R = C_cold/C_hot = {fx(Cc! / Ch!, 4)};  S = ε_12·C_min/C_cold = {fx(e12 * Cmin! / Cc!, 4)}.
+            </Text>
+            <Text size="sm">
+              Piped as one shell pass and two tube passes, the same UA would transfer
+              {" "}{fx(e12 * Qmax! / 1000, 2)} kW.  A counter-current exchanger reaches the same terminal temperatures
+              with {fx(100 * oneTwoFactor(NTU!, Cr!), 1)} % of the area.  At C_r above 0 the factor falls as NTU
+              rises, because the 1-2 effectiveness has a ceiling below 1 and the counter-current one has not.
+            </Text>
+          </>
+        );
+      })()}
+    </Example>
+  );
+
+  // ---- Example 8: doubling the area ---------------------------------------------
+  const exampleArea = (
+    <Example n={8} title="Doubling the area">
+      {marks("ε by the closed form of the confirmed arrangement at NTU and at 2·NTU, at the engine's C_r;  ΔQ = Δε·Q_max")}
+      {!have(NTU, Cr, Qmax) ? pending : (() => {
+        const e1 = epsilonNtu(confirmed, NTU!, Cr!), e2 = epsilonNtu(confirmed, 2 * NTU!, Cr!);
+        const e4 = epsilonNtu(confirmed, 4 * NTU!, Cr!);
+        return (
+          <>
+            <Text {...MONO} data-example-arithmetic="">
+              {confirmedLabel}, C_r = {fx(Cr, 4)}:  ε(NTU = {fx(NTU, 3)}) = {fx(e1, 4)};
+              {" "}ε({fx(2 * NTU!, 3)}) = {fx(e2, 4)};  ε({fx(4 * NTU!, 3)}) = {fx(e4, 4)}.
+            </Text>
+            <Text size="sm">
+              Doubling the area adds {fx((e2 - e1) * Qmax! / 1000, 2)} kW to the duty; doubling it again adds
+              {" "}{fx((e4 - e2) * Qmax! / 1000, 2)} kW.  The limit of this arrangement at this C_r is
+              ε = {fx(limitingEffectiveness(confirmed, Cr!), 4)}, a duty of
+              {" "}{fx(limitingEffectiveness(confirmed, Cr!) * Qmax! / 1000, 2)} kW.
+            </Text>
+          </>
+        );
+      })()}
+    </Example>
+  );
+
+  // ---- Example 9: the profile's minimum approach and conductance ----------------
+  const dTminSeg = k["dT_min_segments"], UAseg = k["UA_segments"], segwise = k["profile_segmentwise"];
+  const exampleProfile = (
+    <Example n={9} title="Minimum temperature difference and conductance along the profile">
+      {marks("the end differences are those of Example 6;  UA_segments/UA is a division")}
+      {!have(UA, dT1, dT2) ? pending : segwise !== 1 || !have(dTminSeg, UAseg) ? (
+        <Text size="sm" data-profile-illustrative="">
+          This run carries no segment-by-segment profile (profile_segmentwise is not 1): the engine
+          published the constant-C curve between the four end temperatures, which carries neither a
+          minimum difference nor a conductance of its own.
+        </Text>
+      ) : (
+        <>
+          <Text {...MONO} data-example-arithmetic="">
+            end differences {fx(dT1, 3)} K and {fx(dT2, 3)} K;  engine dT_min_segments = {fx(dTminSeg, 3)} K;
+            {" "}engine UA_segments = {fx(UAseg, 1)} W/K;  declared UA = {fx(UA, 1)} W/K;
+            {" "}UA_segments/UA = {fx(UAseg! / UA!, 4)}.
+          </Text>
+          <Text size="sm">
+            UA_segments is the conductance the 20 equal-duty segments require, each on its own log-mean
+            difference.  Its ratio to the declared UA measures the same departure from constant heat capacity
+            rates as Example 6.
+          </Text>
+        </>
+      )}
+    </Example>
+  );
+
+  // ---- the chapter: one section per quantity or method, titled by it ------------
+  const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
+  const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
+    ({ id, title: ENTU_STEPS.find((s) => s.n === n)!.title, pieces: [{ kind: "step", n }, ...after] });
+  const blocks: LessonBlock[] = [
+    //  The chart stands before its own text: its top is on the first screen.
+    { id: "chart", title: ENTU_STEPS[0]!.title, pieces: [bench(benchCard), { kind: "step", n: 1 }] },
+    section("capacity-rates", 2, bench(exampleRates)),
+    section("effectiveness", 3, bench(exampleQmax)),
+    section("ntu", 4, bench(exampleNtu)),
+    section("relations", 5, bench(exampleArrangements)),
+    section("outlets", 6, bench(exampleOutlets)),
+    section("lmtd", 7, bench(exampleLmtd)),
+    section("correction-factor", 8, bench(exampleFactor)),
+    section("area", 9, bench(exampleArea)),
+    section("profile", 10, bench(exampleProfile)),
+  ];
+
   const doc: LessonDoc = {
-    title: "Effectiveness-NTU, and the question LMTD cannot answer",
-    lead,
-    question: "You know the two inlets and the hardware.  The outlets are what you "
-      + "are trying to find — which is exactly what the log-mean route needs "
-      + "before it will start.",
+    form: "handbook",
+    title: "Heat exchanger rating: effectiveness and NTU",
+    question: ENTU_OPENING,
+    openingNumber: (
+      <Group gap={8} wrap="wrap" align="center" data-opening-number="">
+        <Text size="sm">
+          {have(NTU, Cr, eps, Q)
+            ? <>The exchanger of the chart: NTU = {fx(NTU, 3)}, C_r = {fx(Cr, 3)}, ε = {fx(eps, 3)}, a duty
+              of {fx(Q! / 1000, 1)} kW.</>
+            : <>The numbers of the exchanger of the chart are read from the engine&apos;s run and appear when
+              it has finished.</>}
+        </Text>
+        <OriginMark of="engine" run={run} />
+      </Group>
+    ),
     steps: ENTU_STEPS, quiz: ENTU_QUIZ, limits: ENTU_LIMITS,
-    sections: {
-      question: [{ kind: "step", n: 1 }],
-      try: [{ kind: "bench", node: watchCard }, { kind: "bench", node: benchCard }],
-      // The figure comes second (DEV.md 4c C277): steps 2-4 explain what
-      // the student has just watched.
-      see: [{ kind: "step", n: 2 }, { kind: "step", n: 3 }, { kind: "step", n: 4 }],
-      why: [{ kind: "step", n: 5 }],
-    },
+    blocks,
   };
   return <LessonDocument tool="entu" doc={doc} alerts={alerts} />;
 }
@@ -532,7 +873,7 @@ function SolvedView({ units, unit, onPick, kpis, match, profile, busy }: {
       {/* No-match FINDING: all three deviations shown; the point never moves. */}
       {confirmedLabels.length === 0 && (
         <Alert color="orange" variant="light" py={6}
-          title="Finding: the tool's geometry disagrees with the engine">
+          title="No closed form of the page reproduces the engine's ε">
           <Stack gap={2}>
             {match.checks.map((c) => (
               <Text key={c.id} size="xs">
@@ -540,8 +881,8 @@ function SolvedView({ units, unit, onPick, kpis, match, profile, busy }: {
               </Text>
             ))}
             <Text size="xs" c="dimmed">
-              The engine&apos;s point never moves — a disagreement means this
-              tool picked the wrong configuration for the unit, not that the
+              The engine&apos;s point is fixed: a disagreement means that the
+              page selected the wrong configuration for the unit, not that the
               engine&apos;s ε is in doubt.
             </Text>
           </Stack>
@@ -563,7 +904,7 @@ function SolvedView({ units, unit, onPick, kpis, match, profile, busy }: {
           <svg width={12} height={12} aria-hidden>
             <circle cx={6} cy={6} r={4} fill={POINT} />
           </svg>
-          <Text size="xs" c="dimmed">the engine&apos;s answer ({unit})</Text>
+          <Text size="xs" c="dimmed">the engine&apos;s result ({unit})</Text>
         </Group>
       </Group>
 
@@ -633,18 +974,17 @@ function SolvedView({ units, unit, onPick, kpis, match, profile, busy }: {
       </Box>
 
       <Text size="xs" c="dimmed">
-        Families are the textbook closed forms; the engine&apos;s answer is the
-        point.  The C_r = 0 line is the phase-change limit — a condensing or
-        boiling stream at constant T — where all three configurations collapse
-        to ε = 1 − e<sup>−NTU</sup>.  This unit itself models sensible heat
-        only, so that line is where the chart goes and not where the engine
-        can follow it.
+        Curves: the closed forms, evaluated on this page.  Point: the engine&apos;s
+        result.  The C_r = 0 line is the limit of a stream at constant temperature
+        (condensation or boiling of a pure fluid), where the three arrangements
+        coincide at ε = 1 − e<sup>−NTU</sup>.  This unit models sensible heat
+        only: no run of it lies on that line.
       </Text>
 
       {/* ---- The area profile the ε summarises ---- */}
       <Box style={{ borderTop: HAIRLINE, paddingTop: 8 }}>
         <Text size="xs" fw={600} c="dimmed">
-          T along the area — the approach the ε summarises
+          Temperature along the area (K against the fraction of UA traversed from the hot inlet)
         </Text>
         <Text size="xs" c="dimmed">
           LMTD {fmt(kpis["LMTD"])} K · Q {fmt(kpis["Q_kW"])} kW
@@ -655,9 +995,8 @@ function SolvedView({ units, unit, onPick, kpis, match, profile, busy }: {
           </Box>
         ) : (
           <Text size="xs" c="dimmed" mt={8}>
-            This run carries no area profile for {unit} — the engine writes
-            a 21-point T_hot/T_cold sweep on every solved exchanger; re-run
-            the case to see the two curves approach.
+            This run carries no area profile for {unit}.  The engine writes
+            21 nodes of T_hot and T_cold for every exchanger it solves.
           </Text>
         )}
       </Box>

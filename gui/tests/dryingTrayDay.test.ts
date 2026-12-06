@@ -57,7 +57,7 @@ describe("trayDay: the cycle arithmetic", () => {
   });
   it("the three handling times are declared with their defaults and each says it is the reader's assumption", () => {
     for (const k of [DAY_KNOBS.load, DAY_KNOBS.unload, DAY_KNOBS.clean]) {
-      expect(k.why).toMatch(/your assumption/);
+      expect(k.why).toMatch(/^an assumption of the reader/);
       expect(k.def).toBeGreaterThanOrEqual(k.min);
       expect(k.def).toBeLessThanOrEqual(k.max);
     }
@@ -65,13 +65,16 @@ describe("trayDay: the cycle arithmetic", () => {
 });
 
 describe("the card is on the page and its witness is the engine's tray", () => {
-  it("the drying page mounts TrayDayCard, after the last-percent card, and the hot-product card follows step 4", () => {
+  it("the chapter mounts TrayDayCard as the example of the sizing section, after the drying-time examples; the solid-temperature example stands in the falling-rate section", () => {
     const t = read("gui/src/ui/methods/DryingCurveTool.tsx");
-    const i = t.indexOf("<LastPercentCard"), j = t.indexOf("<TrayDayCard"), k = t.indexOf("<HotProductCard");
+    const blk = t.slice(t.indexOf("const blocks: LessonBlock[]"));
+    const i = blk.indexOf("<LastPercentCard"), j = blk.indexOf("<TrayDayCard"), k = blk.indexOf("<HotProductCard");
     expect(i).toBeGreaterThan(0);
     expect(j).toBeGreaterThan(i);
     expect(k).toBeGreaterThan(0);
-    expect(k).toBeLessThan(i);   // the hot-product card follows step 4, in "see"
+    expect(k).toBeLessThan(i);
+    expect(blk).toMatch(/section\("falling-rate", 5,[^\n]*<HotProductCard/);
+    expect(blk).toMatch(/section\("sizing", 8, bench\(<TrayDayCard/);
   });
   it("runs dryer01_sucrose_tray, a bundled case that charges 2.0 kg of dry sucrose over 0.5 m2 (the batch mass is read from its kpis)", () => {
     const src = read("gui/src/ui/methods/DryingCards.tsx");

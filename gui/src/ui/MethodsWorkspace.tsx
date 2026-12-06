@@ -131,7 +131,7 @@ import { originWordsMode } from "./methods/originKinds.js";
 import { EngineCaveats } from "./methods/EngineCaveats.js";
 import { EduToolsFind, openEduToolsFind } from "./methods/EduToolsFind.js";
 import { PathBar } from "./methods/PathBar.js";
-import { EduToolsHome, collapseFamilies } from "./methods/EduToolsHome.js";
+import { EduToolsHome } from "./methods/EduToolsHome.js";
 
 import {
   caseComponentFiles, mergeCatalogue,
@@ -793,10 +793,9 @@ function ToolChooser({ tool }: { tool: MethodToolId | null }) {
   const data = useMemo(
     () => METHOD_DISCIPLINES.map((d) => ({
       group: d,
-      items: collapseFamilies(METHOD_TOOLS.filter((m) => m.discipline === d)).map((m) => ({
+      items: METHOD_TOOLS.filter((m) => m.discipline === d).map((m) => ({
         value: m.id,
-        label: familyOf(m.id)?.title
-          ?? (m.status === "live" ? m.label : `${m.label} (planned)`),
+        label: m.status === "live" ? m.label : `${m.label} (planned)`,
         disabled: m.status !== "live",
       })),
     })).filter((g) => g.items.length > 0),
@@ -815,7 +814,7 @@ function ToolChooser({ tool }: { tool: MethodToolId | null }) {
         aria-label="choose an EduTools construction"
         data={data}
         placeholder="Pick a tool, or start from the home"
-        value={tool ? (familyOf(tool)?.steps[0]!.tool ?? tool) : tool}
+        value={tool}
         onChange={(v) => { if (v) setActiveMethodTool(v as MethodToolId); }}
         allowDeselect={false}
         searchable
@@ -856,7 +855,7 @@ function ToolChooser({ tool }: { tool: MethodToolId | null }) {
 /** The one-line "what this construction teaches" caption + the tool's Theory
  *  Guide link — rendered directly under the toolbar so the pedagogy is stated
  *  before the plot. */
-function TeachesLine({ tool, pageRef }: {
+export function TeachesLine({ tool, pageRef }: {
   tool: MethodTool; pageRef: React.RefObject<HTMLDivElement>;
 }) {
   /* Narrow viewports wrap to two clamped lines instead of an ellipsis that
@@ -887,12 +886,15 @@ function TeachesLine({ tool, pageRef }: {
   return (
     <Group gap={6} wrap="nowrap" align={narrow ? "flex-start" : "center"} px={12} py={4}
       style={{ flexShrink: 0 }}>
-      <Text size="xs" c="dimmed"
-        {...(narrow
-          ? { lineClamp: 2 as const }
-          : { style: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } })}>
-        {caption}
-      </Text>
+      {/* Phone: the caption is not drawn -- its content is the chapter's own
+          first paragraph (handbook chapters) or the family's `why`; the first
+          screen belongs to the page. */}
+      {!narrow && (
+        <Text size="xs" c="dimmed"
+          style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+          {caption}
+        </Text>
+      )}
       {/*  THE CURATOR, NAMED WHERE THE STUDENT IS.  Vitor, 2026-09-24: the
           person who curates an EduTool should be mentioned on it, not only
           on the guide's front matter -- a student opens the TOOL.  The name

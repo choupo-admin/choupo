@@ -13,8 +13,8 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  controlValveMath -- the arithmetic behind "Why does a correctly sized valve
-  still control badly?" (C509), kept React-free so tests/controlValve.test.ts
+  controlValveMath -- the arithmetic of the control-valve chapter (C509; a
+  handbook chapter since C535), kept React-free so tests/controlValve.test.ts
   can hold every number the page prints.
 
   WHAT IS THE ENGINE'S AND WHAT IS THIS FILE'S.  The engine's `pump` and
@@ -49,7 +49,17 @@
   x = 0 (f = 1/R); a real valve seats and leaks, which the page does not
   model.
 
-  THE CHOKING AND CAVITATION arithmetic of card 6 is NOT here: it is
+  THE FLOW COEFFICIENT.  The page's coefficient is SI and absorbs the density:
+  Q = C sqrt(dP), C in m3/(s Pa^0.5).  The trade coefficient Cv follows the
+  liquid sizing equation of the Control Valve Handbook, 6th ed. (Emerson
+  2023, p. 113, read 2026-12-06 as the page image): Cv = q / (N1 F_P
+  sqrt(dP_sizing / (rho1/rho_o))), with N1 = 0.865 for q in m3/h and P in
+  bar (its Equation Constants table, p. 111) and F_P = 1 with no attached
+  fittings (p. 112).  The engine's own `valve` unit takes the downstream
+  pressure only; a valve in an engine line is a fitting's resistance
+  coefficient K, so the page also turns its coefficient into that K.
+
+  THE CHOKING AND CAVITATION arithmetic of the choked-flow section is NOT here: it is
   letdown.ts's (chokedLiquidDrop, cavitationIndex, liquidRegime), reused by
   the tool, never written a second time.
 \*---------------------------------------------------------------------------*/
@@ -261,6 +271,11 @@ export interface LineReading {
   lineLoss: number;
   /** The pressure at the pump inlet, Pa. */
   P_in: number;
+  /** The pump's rise as a head, m ("<pump>.head_m"); absent when the sweep
+   *  does not publish it. */
+  head?: number;
+  /** The mean velocity in the pipe, m/s ("<pipe>.velocity"); absent likewise. */
+  velocity?: number;
 }
 
 /** The sweep point nearest the flow F [kmol/s], or null when a column is
@@ -275,9 +290,12 @@ export function readLine(sweep: PumpSystemSweep | null, F: number): LineReading 
   const pumpDP = sweep.pumpDP[i], systemDP = sweep.systemDP[i];
   if (elev === undefined || Pout === undefined || pumpDP === undefined
     || systemDP === undefined) return null;
+  const head = sweep.columns[`${sweep.pumpUnit}.head_m`]?.[i];
+  const velocity = sweep.columns[`${sweep.systemUnit}.velocity`]?.[i];
   return {
     F: sweep.F[i]!, pumpDP, systemDP, elevation: elev,
     lineLoss: systemDP - elev, P_in: Pout - pumpDP,
+    ...(head !== undefined ? { head } : {}), ...(velocity !== undefined ? { velocity } : {}),
   };
 }
 
@@ -307,4 +325,51 @@ export function sizeValve(rated: LineReading | null): ValveSizing | null {
  *  engine's number is a little off 1). */
 export function quadraticityRatio(hi: LineReading, lo: LineReading): number {
   return (hi.lineLoss / lo.lineLoss) / Math.pow(hi.F / lo.F, 2);
+}
+
+// ---- The flow coefficient ----------------------------------------------------
+
+/** The standard gravity the engine's pump divides by to publish its head
+ *  (src/unitOperations/rotating/Pump.cpp), m/s2. */
+export const G_STANDARD = 9.80665;
+/** N1 of the liquid sizing equation for q in m3/h and pressures in bar
+ *  (Control Valve Handbook, 6th ed., Equation Constants table, p. 111). */
+export const N1_M3H_BAR = 0.865;
+
+/** The liquid density the engine's pump used, kg/m3, recovered from the two
+ *  forms in which it publishes its rise: head = dP / (rho g). */
+export function lineDensity(r: LineReading): number | undefined {
+  return r.head !== undefined && r.head > 0 ? r.pumpDP / (G_STANDARD * r.head) : undefined;
+}
+
+/** The volumetric flow in a pipe of bore D [m] at the engine's mean
+ *  velocity, m3/s. */
+export function volumetricFlow(r: LineReading, D: number): number | undefined {
+  return r.velocity !== undefined ? r.velocity * Math.PI * D * D / 4 : undefined;
+}
+
+/** The page's SI flow coefficient, m3/(s Pa^0.5): Q = C sqrt(dP). */
+export function siFlowCoefficient(Q: number, dP: number): number {
+  return Q / Math.sqrt(dP);
+}
+
+/** The trade flow coefficient Cv of the liquid sizing equation, for Q in
+ *  m3/s, dP in Pa and the specific gravity G = rho1/rho_o, with no attached
+ *  fittings (F_P = 1) and an unchoked drop. */
+export function tradeFlowCoefficient(Q: number, dP: number, G: number): number {
+  return (Q * 3600) / (N1_M3H_BAR * Math.sqrt((dP / 1e5) / G));
+}
+
+/** The resistance coefficient a pressure drop is worth in velocity heads of
+ *  the pipe: dP = K rho v^2 / 2, the form the engine's pipe gives a fitting. */
+export function equivalentK(dP: number, rho: number, v: number): number {
+  return dP / (0.5 * rho * v * v);
+}
+
+/** What the engine's pump and line leave for a valve at a sweep point: the
+ *  pump's rise there less the whole line's drop.  At a throttled flow this IS
+ *  the valve's drop under the engine's pump; the constant-pressure model of
+ *  splitAt gives another number, and the page prints both. */
+export function engineValveDrop(r: LineReading): number {
+  return r.pumpDP - r.systemDP;
 }

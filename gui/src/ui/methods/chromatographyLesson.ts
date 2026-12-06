@@ -13,335 +13,400 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  The chromatography lesson, as DATA.
+  The chapter on elution chromatography, as DATA (C535: a handbook chapter
+  with a live engine; docs/design/c535-handbook-chapter.md).
 
-  The breakthrough page feeds a bed a STEP and watches the front; this page
-  feeds the same kind of bed a short PULSE and watches each solute come out
-  as a peak.  When it comes out, how wide it is, whether two peaks are
-  apart, and what happens when you push more through: preparative
-  chromatography, with the dispersions and the Gaussians.
+  One section per quantity: the column and its equations, the retention time
+  and the retention factor, the moments of the peak, the plate number and the
+  plate height, the van Deemter equation, the resolution, the purity and the
+  recovery of a fraction, the nonlinear isotherm, the recovery at a purity
+  target.  Each relation is written as it is evaluated.
 
   The linear pulse is run by the ENGINE (choupoBatch, fixedBedAdsorber, a
-  case the page writes; FixedBedAdsorber.H holds the equations).  The closed
-  forms, the plate model, the van Deemter curve, the resolution and the cut
-  arithmetic are the PAGE's, and so is the integration of the overloaded
-  (Langmuir) column: gui/src/case/chromatography.ts.  The design record is
+  case the page writes; FixedBedAdsorber.H holds the equations).  The engine
+  publishes the outlet histories, the stoichiometric time, the Peclet number,
+  the numerical dispersion of its scheme and the mass closure; it computes no
+  moment, plate number or resolution.  Those closed forms, the plate model,
+  the van Deemter curve and the cut arithmetic are the PAGE's, and so is the
+  integration of the column on the Langmuir isotherm:
+  gui/src/case/chromatography.ts.  The design record is
   docs/design/chromatography-peaks-and-resolution.md.
 \*---------------------------------------------------------------------------*/
 
 import type { LessonLimit, LessonStep } from "./lessonStep.js";
 import type { QuizQuestion } from "./lessonQuiz.js";
 
+/** The chapter's opening paragraph: its summary. */
+export const CHROM_OPENING = "In elution chromatography a short injection of a mixture is "
+  + "carried through a packed column by a mobile phase, and each solute leaves as a peak at "
+  + "its own time.  A solute of retention factor \\(k'\\) (amount held by the stationary "
+  + "phase over amount in the mobile phase, at equilibrium) leaves at the retention time "
+  + "\\(t_R = t_0(1+k')\\), where \\(t_0\\) is the transit time of the mobile phase.  The "
+  + "peak has a standard deviation in time \\(\\sigma_t\\), reported as the plate number "
+  + "\\(N = (t_R/\\sigma_t)^2\\) or the plate height \\(H = L/N\\), which varies with the "
+  + "interstitial velocity as \\(H = A + B/v + Cv\\) (van Deemter).  Two peaks are separated "
+  + "to the resolution \\(R_s = (t_{R,2}-t_{R,1})/(2(\\sigma_1+\\sigma_2))\\).  These "
+  + "relations hold on a linear isotherm; at high load the isotherm curves, and the shape "
+  + "and the position of a peak depend on the amount injected.  The figure is the engine's "
+  + "run of a two-solute pulse through its fixed-bed adsorber, for the column set in the "
+  + "controls.";
+
 export const CHROM_STEPS: readonly LessonStep[] = [
   {
     n: 1,
-    title: "A pulse instead of a step: each solute travels at its own speed",
-    body: "Take a packed bed (the breakthrough page feeds one a step: the "
-      + "solute switched on for good, and the front is watched) and, instead, "
-      + "inject a short slug of solute and then go back to pure carrier (the "
-      + "fluid that carries the solute, here helium).  The slug moves down "
-      + "the bed as a band.  A "
-      + "molecule spends part of its time in the moving fluid and part of it "
-      + "held on the solid, and it only advances while it is in the fluid; "
-      + "so a band travels at the fluid's speed times the fraction of its "
-      + "time spent in the fluid.  Two solutes held differently by the solid "
-      + "travel at two different speeds and come out at two different times.  "
-      + "That is the whole idea of chromatography.  The ratio of what the "
-      + "solid holds to what the fluid holds, in the same slice of bed, is "
-      + "the retention factor k'; for a dilute solute -- where the isotherm "
-      + "(the equilibrium between the two) is a straight line -- k' is "
-      + "constant and the time each solute comes out is a mass balance.  "
-      + "A rectangular injection of length t_inj leaves its centre t_inj/2 "
-      + "later, so the times quoted on this page are those of the peak's "
-      + "centre (its first moment, the mean time).  The centre says when a "
-      + "peak leaves, not how wide it is, and the width decides whether two "
-      + "peaks overlap.",
-    derivation: [
-      { step: "On a straight isotherm the solid holds K_c moles per kilogram "
-          + "for every mole per cubic metre in the fluid beside it.  Per cubic "
-          + "metre of bed, the fluid holds the voids' share and the solid "
-          + "holds the rest:",
-        eq: String.raw`\varepsilon\, c \;\;[\text{in the fluid}] \;+\; \rho_b K_c\, c \;\;[\text{on the solid}] \;=\; \varepsilon\, c\,(1 + k')` },
-      { step: "A molecule is in the fluid for a fraction 1/(1 + k') of the "
-          + "time, so the band moves at that fraction of the interstitial "
-          + "velocity, and it takes this long to cross a bed of length L:",
-        eq: String.raw`t_R \;=\; \frac{L}{v/(1+k')} \;=\; t_0\,(1 + k'), \qquad t_0 = \frac{L}{v} = \frac{\varepsilon L}{u}` },
-    ],
-    formula: String.raw`k' = \frac{\rho_b K_c}{\varepsilon} = \frac{1-\varepsilon}{\varepsilon}\, K, \qquad t_R = t_0\,(1+k')`,
+    title: "Elution column",
+    body: "A column of length \\(L\\) is packed with an adsorbent and crossed by a mobile "
+      + "phase (the carrier) at a superficial velocity \\(u\\).  A feed holding the solutes "
+      + "is admitted for a time \\(t_\\mathrm{inj}\\) and followed by pure carrier.  The "
+      + "engine holds no separate chromatography unit: the column is its fixed-bed adsorber "
+      + "(`fixedBedAdsorber`, src/unitOperations/batch/FixedBedAdsorber.H), an isothermal "
+      + "gas-phase bed with axial dispersion and a linear-driving-force uptake, run by "
+      + "choupoBatch on a case written by this page.  The injection is the feed composition "
+      + "of the bed, set to zero for both solutes at \\(t_\\mathrm{inj}\\) by two recipe "
+      + "entries.  Each solute has a linear (Henry) isotherm on a sorbent defined in the "
+      + "case, \\(q^* = H\\,p\\), with \\(p\\) the partial pressure in bar.  Per solute the "
+      + "engine integrates a balance over the bed, written on the superficial basis, and an "
+      + "uptake equation; the bed is discretised in finite volumes (200 cells here) and the "
+      + "inlet face carries the flux \\(u\\,c_\\mathrm{in}\\) exactly, the outlet face no "
+      + "dispersive flux (closed, Danckwerts, boundaries).",
+    formula: String.raw`\varepsilon\,\frac{\partial c}{\partial t} + \rho_b\,\frac{\partial q}{\partial t} = -u\,\frac{\partial c}{\partial z} + D_\mathrm{ax}\,\frac{\partial^2 c}{\partial z^2}, \qquad \frac{\partial q}{\partial t} = k\,(q^* - q), \qquad q^* = H\,p = K_c\,c, \quad K_c = \frac{H\,R\,T}{10^5}`,
     where: [
-      { sym: "\\varepsilon", means: "the void fraction between the particles: "
-        + "the share of the bed's volume the mobile fluid flows through.  The "
-        + "particles' own pores are counted with the solid (the stationary "
-        + "phase) here, which is the engine's convention (see the sources "
-        + "below for the other one)" },
-      { sym: "c", means: "concentration of the solute in the moving fluid",
-        unit: "mol/m³" },
-      { sym: "\\rho_b", means: "bulk density of the packing: kilograms of "
-        + "adsorbent per cubic metre of BED", unit: "kg/m³" },
-      { sym: "K_c", means: "slope of the isotherm at low concentration, "
-        + "dq*/dc: cubic metres of fluid whose solute one kilogram of "
-        + "adsorbent holds at equilibrium.  For the gas bed it is the Henry "
-        + "constant H written per bar, times RT/10⁵", unit: "m³/kg" },
-      { sym: "k'", means: "the retention (capacity) factor: moles held on "
-        + "the solid over moles in the fluid, in the same slice of bed" },
-      { sym: "t_R", means: "retention time: when the centre (the first "
-        + "moment) of a peak leaves the bed", unit: "s" },
-      { sym: "L", means: "length of the bed", unit: "m" },
-      { sym: "v", means: "interstitial velocity of the fluid, u/ε",
-        unit: "m/s" },
-      { sym: "t_0", means: "the dead time: how long a molecule the solid "
-        + "does not hold takes to cross the bed", unit: "s" },
-      { sym: "u", means: "superficial velocity: volumetric flow over the "
-        + "empty cross-section", unit: "m/s" },
-      { sym: "K", means: "the same isotherm slope on a volume basis: moles "
-        + "per cubic metre of PARTICLE over moles per cubic metre of fluid, "
-        + "K = ρ_p K_c with ρ_p = ρ_b/(1−ε) the particle density" },
+      { sym: "\\varepsilon", means: "void fraction between the particles (interparticle "
+        + "porosity).  The pores of the particles are counted with the solid" },
+      { sym: "c", means: "concentration of the solute in the mobile phase", unit: "mol/m³" },
+      { sym: "t", means: "time from the start of the injection", unit: "s" },
+      { sym: "\\rho_b", means: "bulk density of the packing, per volume of bed; read from "
+        + "the sorbent record", unit: "kg/m³" },
+      { sym: "q", means: "loading of the adsorbent", unit: "mol/kg" },
+      { sym: "u", means: "superficial velocity: volumetric flow over the empty "
+        + "cross-section, held constant along the bed", unit: "m/s" },
+      { sym: "z", means: "distance from the inlet", unit: "m" },
+      { sym: "D_\\mathrm{ax}", means: "axial dispersion coefficient on the superficial "
+        + "basis, declared in the case", unit: "m²/s" },
+      { sym: "k", means: "linear-driving-force constant of the uptake (the engine's kLDF), "
+        + "declared per solute", unit: "1/s" },
+      { sym: "q^*", means: "loading at equilibrium with the local mobile phase", unit: "mol/kg" },
+      { sym: "H", means: "Henry constant of the isotherm, per bar of partial pressure",
+        unit: "mol/(kg·bar)" },
+      { sym: "p", means: "partial pressure of the solute, c R T/10⁵", unit: "bar" },
+      { sym: "K_c", means: "slope of the isotherm on the concentration basis, dq*/dc",
+        unit: "m³/kg" },
+      { sym: "R", means: "gas constant, 8.314462618", unit: "J/(mol·K)" },
+      { sym: "T", means: "temperature of the bed", unit: "K" },
     ],
-    leadsTo: {
-      tool: "breakthrough", toolLabel: "Adsorption breakthrough",
-      stepTitle: "A bed has no steady state — it has a life",
-      body: "The same bed fed a step: the front arrives at the stoichiometric "
-        + "time, the integral of a pulse is a step, and the same retention "
-        + "factor sets both.",
-    },
+    note: "Textbooks write the same balance per volume of mobile phase, with the "
+      + "interstitial velocity \\(v = u/\\varepsilon\\), the interstitial dispersion "
+      + "coefficient \\(D_L = D_\\mathrm{ax}/\\varepsilon\\) and the particle density "
+      + "\\(\\rho_p\\): \\(\\partial c/\\partial t + ((1-\\varepsilon)/\\varepsilon)\\,"
+      + "\\rho_p\\,\\partial q/\\partial t = -v\\,\\partial c/\\partial z + D_L\\,"
+      + "\\partial^2 c/\\partial z^2\\).  The two forms are identical with "
+      + "\\(\\rho_b = (1-\\varepsilon)\\rho_p\\).  The engine takes \\(\\rho_b\\) as data and "
+      + "derives \\(\\rho_p\\); a dispersion coefficient taken from a correlation written "
+      + "for \\(D_L\\) is multiplied by \\(\\varepsilon\\) before it is declared.  The "
+      + "velocity is constant in the flow model used here (`constantVelocity`, the unit's "
+      + "default), which is exact for a solute at infinite dilution; the engine books the "
+      + "moles this assumption creates or removes as a named carrier make-up stream.",
   },
   {
     n: 2,
-    title: "Why a peak looks like a Gaussian, and how wide it is",
-    body: "Step 1 placed the centre of a peak; to see its width we need a "
-      + "picture of what happens inside the column.  Martin and Synge's picture: cut the column into N equal slices, "
-      + "and treat each slice as a well-mixed plate in which the fluid and "
-      + "the solid are at equilibrium.  N is the plate number, and the "
-      + "column length per plate, H = L/N, is the plate height (HETP).  A "
-      + "pulse that enters the first plate "
-      + "leaves the last one as the sum of N independent waiting times, each "
-      + "with the same mean.  A sum of many independent waits is, by the "
-      + "central limit theorem, close to a Gaussian -- which is why a peak "
-      + "from a good column looks like one.  The width follows from the "
-      + "variances adding: N plates give a variance N times that of one, "
-      + "and a relative spread that falls as one over the square root of N.  "
-      + "By peak width this page always means the standard deviation σ_t of "
-      + "the peak in time (the square root of its variance), so N = (t_R/σ_t)² "
-      + "(the textbook forms from the base or half-height width give the "
-      + "same number for a Gaussian: see the limits).  "
-      + "The plate number is not a physical object; it is a way of reporting "
-      + "how wide a peak is for its retention time.  What makes N large or "
-      + "small for a real column is the subject of the next step.",
-    derivation: [
-      { step: "One plate holding a fraction 1/N of the column's capacity "
-          + "empties exponentially with mean t_R/N; N of them in series give "
-          + "the gamma (Erlang) density, of mean t_R and variance t_R²/N:",
-        eq: String.raw`\frac{c(t)}{m} = \left(\frac{N}{t_R}\right)^{N} \frac{t^{N-1}}{\Gamma(N)} \exp\!\left(-\frac{N t}{t_R}\right)` },
-      { step: "For large N that density tends to the normal one with the "
-          + "same mean and variance:",
-        eq: String.raw`\frac{c(t)}{m} \approx \frac{1}{\sigma_t\sqrt{2\pi}} \exp\!\left(-\frac{(t-t_R)^2}{2\sigma_t^2}\right)` },
-    ],
-    formula: String.raw`\sigma_t = \frac{t_R}{\sqrt{N}}, \qquad H = \frac{L}{N} = L\,\frac{\sigma_t^2}{t_R^2}, \qquad c_\mathrm{max} = \frac{m}{\sigma_t\sqrt{2\pi}}`,
+    title: "Retention time and retention factor",
+    body: "At equilibrium on a linear isotherm a volume of bed holds "
+      + "\\(\\varepsilon c\\) of a solute in the mobile phase and \\(\\rho_b K_c c\\) on the "
+      + "solid.  The ratio of the two amounts is the retention factor \\(k'\\) (also "
+      + "capacity factor).  A molecule advances only while it is in the mobile phase, a "
+      + "fraction \\(1/(1+k')\\) of the time, so the band of a solute moves at "
+      + "\\(v/(1+k')\\) and crosses the column in the retention time \\(t_R\\).  The "
+      + "relation is a mass balance: it holds for any uptake rate and any dispersion, and "
+      + "locates the centre (the first moment) of the peak, not its maximum.  Before a run "
+      + "the engine prints for each solute a retention factor on the bed-volume basis, "
+      + "\\(R_f = \\varepsilon + \\rho_b\\,q^*(c_\\mathrm{in})/c_\\mathrm{in}\\), and the "
+      + "stoichiometric time \\(t_\\mathrm{st} = (L/u)\\,R_f\\), published as the KPI "
+      + "`t_stoichiometric_<solute>`.  On a linear isotherm \\(R_f = \\varepsilon(1+k')\\) "
+      + "and \\(t_\\mathrm{st} = t_R\\); on a curved isotherm \\(R_f\\) is evaluated on the "
+      + "chord of the isotherm at the feed concentration, and \\(t_\\mathrm{st}\\) is the "
+      + "time of the front of a step, not the retention time of a small pulse.",
+    formula: String.raw`k' = \frac{\rho_b K_c}{\varepsilon}, \qquad t_0 = \frac{L}{v} = \frac{\varepsilon L}{u}, \qquad t_R = t_0\,(1+k') = \frac{L}{u}\,(\varepsilon + \rho_b K_c)`,
     where: [
-      { sym: "N", means: "the number of theoretical plates of the column for "
-        + "this solute: (t_R/σ_t)²" },
-      { sym: "m", means: "the area under the outlet peak, ∫c dt: the amount "
-        + "injected over the volumetric flow, the same for every N",
-        unit: "mol·s/m³" },
-      { sym: "t", means: "time since the injection", unit: "s" },
-      { sym: "\\Gamma", means: "the gamma function; Γ(N) = (N−1)! for a "
-        + "whole N" },
-      { sym: "\\sigma_t", means: "standard deviation of the peak in time: "
-        + "the square root of its second central moment", unit: "s" },
-      { sym: "\\pi", means: "the number π" },
-      { sym: "H", means: "the height equivalent to a theoretical plate "
-        + "(HETP): column length per plate", unit: "m" },
-      { sym: "c_\\mathrm{max}", means: "height of the peak", unit: "mol/m³" },
+      { sym: "k'", means: "retention factor: moles on the solid over moles in the mobile "
+        + "phase, in the same volume of bed, at equilibrium" },
+      { sym: "t_0", means: "transit time of a solute the solid does not hold and that does "
+        + "not enter the particles (dead time)", unit: "s" },
+      { sym: "L", means: "length of the bed", unit: "m" },
+      { sym: "v", means: "interstitial velocity, u/ε", unit: "m/s" },
+      { sym: "t_R", means: "retention time: first moment of the peak of an infinitely "
+        + "short injection", unit: "s" },
     ],
-    note: "The area of a peak does not depend on N -- what goes in comes out "
-      + "-- so a narrower peak is a taller one: its height grows as √N/t_R. "
-      + "A few plates give a visibly skewed peak, early and tailing; the "
-      + "page draws the exact plate-model peak beside the Gaussian of the "
-      + "same mean and variance, and says how far apart they are.",
+    note: "Convention of the dead time.  Here \\(t_0\\) is referred to the interparticle "
+      + "void, so \\(k'\\) counts the fluid in the pores of the particles with the "
+      + "stationary phase (the convention of Ruthven, Eq. 8.36).  Liquid chromatography "
+      + "measures \\(t_0\\) with a small unretained molecule that enters the pores, on the "
+      + "total porosity \\(\\varepsilon_t = \\varepsilon + (1-\\varepsilon)\\varepsilon_p\\) "
+      + "(Schmidt-Traub, Eqs. 2.5 and 2.14): the retention time of a solute is the same, "
+      + "the dead time longer and the retention factor smaller.  A value of \\(k'\\) is "
+      + "comparable between sources only on the same convention.  On the volume basis the "
+      + "same slope is \\(K = \\rho_p K_c\\) and \\(k' = ((1-\\varepsilon)/\\varepsilon)K\\).",
   },
   {
     n: 3,
-    title: "Where the width comes from: the van Deemter curve",
-    body: "A column's plate number is not fixed: it changes with how fast "
-      + "the fluid is pushed, because three things spread a band, and they add.  Flow round the "
-      + "particles takes different molecules on different paths (eddy "
-      + "dispersion): a length of the order of a particle diameter, the same "
-      + "at any velocity.  Molecules diffuse along the column while they wait "
-      + "(axial molecular diffusion): the slower the flow, the longer they "
-      + "wait, so this term falls with velocity.  And the solid never quite "
-      + "catches up with the fluid beside it (mass-transfer resistance): the "
-      + "faster the flow, the further the fluid runs ahead, so this term "
-      + "grows with velocity.  A fall and a rise make a minimum: there is a "
-      + "velocity at which a column gives the most plates per metre.  (The "
-      + "page's numerical scheme adds a little of its own: see the "
-      + "limits.)  Next, two peaks.",
+    title: "Moments of the peak",
+    body: "The outlet history \\(c(t)\\) of a solute is characterised by its moments.  The "
+      + "zeroth moment is the area of the peak, the amount injected over the volumetric "
+      + "flow.  The first moment \\(\\mu_1\\) is the mean time of elution.  The second "
+      + "central moment \\(\\sigma_t^2\\) is the variance; \\(\\sigma_t\\) is the measure of "
+      + "peak width used throughout this chapter.  For the bed equations on a linear "
+      + "isotherm the moments follow from the Laplace transform of the equations without "
+      + "solving for the peak, and the contributions to the variance add: axial dispersion, "
+      + "the finite uptake rate, and the length of the injection.  The engine publishes no "
+      + "moments; the page integrates the engine's sampled outlet history by the "
+      + "trapezoidal rule and compares the result with the closed forms below, which are "
+      + "written for the boundary conditions of the engine's bed.",
     derivation: [
-      { step: "The engine's bed lumps the first two into one axial dispersion "
-          + "coefficient (on its superficial basis, D_ax = ε D_L) and the "
-          + "third into the linear-driving-force constant k.  Write the "
-          + "interstitial dispersion as a molecular part and a flow part:",
-        eq: String.raw`D_L = \gamma\, D_m + \lambda\, d_p\, v` },
-      { step: "The second moment of a pulse through a long column with that "
-          + "dispersion and that uptake (design record, section 2; a Laplace "
-          + "transform of the bed equations) gives a plate height that is a "
-          + "sum of the two mechanisms:",
-        eq: String.raw`H = L\,\frac{\sigma_t^2}{t_R^2} = \frac{2 D_L}{v} + \frac{2 k'}{k\,(1+k')^2}\, v` },
-      { step: "Substitute D_L and collect the three terms:",
-        eq: String.raw`H = 2\lambda d_p + \frac{2\gamma D_m}{v} + \frac{2k'}{k(1+k')^2}\, v, \qquad A = 2\lambda d_p,\;\; B = 2\gamma D_m,\;\; C = \frac{2k'}{k(1+k')^2}` },
+      { step: "Definitions, applied to the sampled outlet history:",
+        eq: String.raw`m_0 = \int_0^\infty c\,\mathrm{d}t, \qquad \mu_1 = \frac{1}{m_0}\int_0^\infty t\,c\,\mathrm{d}t, \qquad \sigma_t^2 = \frac{1}{m_0}\int_0^\infty (t-\mu_1)^2\,c\,\mathrm{d}t` },
+      { step: "First moment of a rectangular injection of length t_inj.  The centre of "
+          + "the injection enters the bed at t_inj/2:",
+        eq: String.raw`\mu_1 = t_R + \frac{t_\mathrm{inj}}{2}` },
     ],
-    formula: String.raw`H = A + \frac{B}{v} + C\,v, \qquad v_\mathrm{opt} = \sqrt{\frac{B}{C}}, \qquad H_\mathrm{min} = A + 2\sqrt{BC}`,
+    formula: String.raw`\sigma_t^2 = \left[\frac{2}{\mathrm{Pe}} - \frac{2\,(1-e^{-\mathrm{Pe}})}{\mathrm{Pe}^2}\right] t_R^2 \;+\; \frac{2\,k'\,t_0}{k} \;+\; \frac{t_\mathrm{inj}^2}{12}, \qquad \mathrm{Pe} = \frac{v\,L}{D_L} = \frac{u\,L}{D_\mathrm{ax}}`,
     where: [
-      { sym: "D_\\mathrm{ax}", means: "the axial dispersion coefficient the "
-        + "engine's bed declares, on the superficial basis (its equations "
-        + "carry D_ax ∂²c/∂z²)", unit: "m²/s" },
-      { sym: "D_L", means: "the axial dispersion coefficient on the "
-        + "interstitial basis, D_ax/ε", unit: "m²/s" },
-      { sym: "\\gamma", means: "obstruction (labyrinth) factor of the "
-        + "packing for axial diffusion; the page takes 0.7, inside the "
-        + "published range 0.5 to 1" },
-      { sym: "D_m", means: "molecular diffusivity of the solute in the "
-        + "mobile phase", unit: "m²/s" },
-      { sym: "\\lambda", means: "eddy-dispersion factor, the page's own "
-        + "choice of 0.5 (a particle Péclet number v d_p/D_L of 2 at high "
-        + "velocity).  It is on the low side of what is published for "
-        + "well-packed columns (the sources below)" },
-      { sym: "d_p", means: "particle diameter", unit: "m" },
-      { sym: "k", means: "the linear-driving-force constant of the uptake, "
-        + "dq/dt = k (q* − q), the engine's kLDF", unit: "1/s" },
-      { sym: "A", means: "the eddy-dispersion term, independent of "
-        + "velocity", unit: "m" },
-      { sym: "B", means: "the axial-diffusion coefficient: B/v falls with "
-        + "velocity", unit: "m²/s" },
-      { sym: "C", means: "the mass-transfer coefficient: C v grows with "
-        + "velocity", unit: "s" },
-      { sym: "v_\\mathrm{opt}", means: "the interstitial velocity of the "
-        + "smallest plate height", unit: "m/s" },
-      { sym: "H_\\mathrm{min}", means: "that smallest plate height", unit: "m" },
+      { sym: "m_0", means: "zeroth moment: area of the peak", unit: "mol·s/m³" },
+      { sym: "\\mu_1", means: "first moment: mean time of elution", unit: "s" },
+      { sym: "\\sigma_t", means: "standard deviation of the peak in time; its square is "
+        + "the second central moment", unit: "s" },
+      { sym: "t_\\mathrm{inj}", means: "length of the injection", unit: "s" },
+      { sym: "\\mathrm{Pe}", means: "Péclet number of the bed.  The engine publishes "
+        + "u L/D_ax as the KPI `Pe`" },
+      { sym: "e", means: "base of the natural logarithm" },
+      { sym: "D_L", means: "axial dispersion coefficient on the interstitial basis, "
+        + "D_ax/ε", unit: "m²/s" },
     ],
+    note: "Three points differ from the usual textbook statement.  (1) Boundary "
+      + "conditions: Ruthven (Eqs. 8.37 and 8.40) and Nicoud (Table 2.4) print the "
+      + "dispersion term for an open column, \\((2/\\mathrm{Pe})\\,t_R^2\\); the bracket "
+      + "above is the result for closed ends, which are the engine's, and tends to "
+      + "\\(2/\\mathrm{Pe}\\) at large \\(\\mathrm{Pe}\\).  (2) Numerical dispersion: the "
+      + "case of this page declares the first-order upwind convection scheme, whose "
+      + "truncation error acts as an additional dispersion \\(D_\\mathrm{num} = v\\,"
+      + "\\Delta z/2\\) on the interstitial basis, with \\(\\Delta z\\) the cell length.  "
+      + "The engine announces it and publishes it as the KPI `D_numerical`.  The comparison "
+      + "with the engine's peaks is made with \\(D_L + D_\\mathrm{num}\\) in the Péclet "
+      + "number.  The unit's default scheme (van Leer, second order) carries no such "
+      + "first-order term.  (3) The uptake term \\(2k't_0/k\\) is that of the "
+      + "linear-driving-force model; film and intraparticle diffusion enter only through "
+      + "\\(k\\).",
   },
   {
     n: 4,
-    title: "Two solutes: selectivity, resolution, and where to cut",
-    body: "A narrow peak is of little use if its neighbour is close.  "
-      + "Two peaks are separated when their centres are further apart "
-      + "than their widths.  The distance between centres is set by how "
-      + "differently the solid holds the two, the selectivity α (the later "
-      + "retention factor over the earlier one); the widths by the plate "
-      + "number.  The resolution R_s is the distance between the centres "
-      + "over the mean base width (4σ each): it puts the two into one "
-      + "number, and the fundamental resolution equation (R_s written in "
-      + "N, α and k') shows which knob moves it: "
-      + "the plate count only as its square root (four times the column for "
-      + "twice the resolution), the selectivity through (α−1)/α, which is "
-      + "why a better stationary phase beats a longer column, and the "
-      + "retention through k'/(1+k'), which stops paying once k' is a few.  "
-      + "R_s = 1.5 is the usual mark of baseline resolution: for two equal "
-      + "Gaussians it puts the centres six standard deviations apart, and a "
-      + "cut midway leaves about 0.13 % of each peak on the wrong side.  "
-      + "At R_s = 1 the 4σ bases only just touch, the centres are four "
-      + "standard deviations apart and about 2.3 % of each peak is on the "
-      + "wrong side of a midway cut.  To collect two products you "
-      + "cut the outlet in time: what leaves before the cut is the first "
-      + "product, what leaves after is the second, and the page integrates "
-      + "both peaks over each fraction for its purity and recovery.  Purity "
-      + "of a fraction is the moles of its product over all the moles in it; "
-      + "recovery is the moles of its product in it over all that was "
-      + "injected.  Steps 1 to 4 answer the first three questions for a "
-      + "small injection; steps 5 and 6 add the load.",
-    formula: String.raw`\alpha = \frac{k'_2}{k'_1}, \qquad R_s = \frac{t_{R,2}-t_{R,1}}{2(\sigma_1+\sigma_2)} \;\approx\; \frac{\sqrt{N}}{4}\,\frac{\alpha-1}{\alpha}\,\frac{k'_2}{1+k'_2}`,
+    title: "Plate number and plate height",
+    body: "The plate number \\(N\\) reports the width of a peak relative to its retention "
+      + "time, and the plate height \\(H\\) (height equivalent to a theoretical plate, "
+      + "HETP) is the column length per plate.  Both are defined on the moments, with the "
+      + "contribution of the injection removed.  The name comes from the plate model of "
+      + "Martin and Synge: the column is divided into \\(N\\) equal well-mixed cells in "
+      + "each of which the two phases are at equilibrium.  The response of that cascade to "
+      + "a pulse is the gamma (Erlang) density of mean \\(t_R\\) and variance "
+      + "\\(t_R^2/N\\), which is skewed, with a tail, at small \\(N\\) and tends to the "
+      + "normal (Gaussian) density of the same mean and variance as \\(N\\) grows.  The "
+      + "plate is not a physical object: \\(N\\) differs from solute to solute on the same "
+      + "column and changes with the velocity.  The area of a peak is independent of "
+      + "\\(N\\), so the height of a Gaussian peak is \\(m_0/(\\sigma_t\\sqrt{2\\pi})\\) and "
+      + "grows as \\(\\sqrt{N}/t_R\\).",
+    derivation: [
+      { step: "Response of N equal well-mixed plates in series to a unit pulse (plate "
+          + "model):",
+        eq: String.raw`\frac{c(t)}{m_0} = \left(\frac{N}{t_R}\right)^{N} \frac{t^{N-1}}{\Gamma(N)} \exp\!\left(-\frac{N t}{t_R}\right)` },
+      { step: "Limit of large N: the normal density of the same mean and variance:",
+        eq: String.raw`\frac{c(t)}{m_0} \approx \frac{1}{\sigma_t\sqrt{2\pi}} \exp\!\left(-\frac{(t-t_R)^2}{2\sigma_t^2}\right), \qquad \sigma_t = \frac{t_R}{\sqrt{N}}` },
+    ],
+    formula: String.raw`N = \frac{t_R^2}{\sigma_t^2 - t_\mathrm{inj}^2/12}, \qquad H = \frac{L}{N}, \qquad t_R = \mu_1 - \frac{t_\mathrm{inj}}{2}`,
     where: [
-      { sym: "\\alpha", means: "the selectivity: the ratio of the two "
-        + "retention factors, later peak over earlier, so α > 1" },
+      { sym: "N", means: "plate number of the column for one solute" },
+      { sym: "H", means: "plate height (HETP)", unit: "m" },
+      { sym: "\\Gamma", means: "gamma function; Γ(N) = (N−1)! for an integer N" },
+      { sym: "\\pi", means: "the number π" },
+    ],
+    note: "For a Gaussian peak the same number is obtained from the width at the base, "
+      + "\\(N = 16\\,(t_R/w_b)^2\\) with \\(w_b = 4\\sigma_t\\), or from the width at half "
+      + "height, \\(N = 5.54\\,(t_R/w_h)^2\\) with \\(w_h = 2.355\\,\\sigma_t\\).  These are "
+      + "the forms applied to a recorded chromatogram; on a skewed peak they differ from "
+      + "the moment definition, which is the one used here.  With the first-order upwind "
+      + "scheme each cell of the engine's grid acts as one more well-mixed plate, so the "
+      + "plate height of the engine's peaks exceeds the physical one by about one cell "
+      + "length \\(\\Delta z\\).",
+  },
+  {
+    n: 5,
+    title: "Plate height and velocity: the van Deemter equation",
+    body: "Three mechanisms broaden a band and their contributions to the plate height "
+      + "add.  Eddy dispersion (different flow paths round the particles) gives a term "
+      + "independent of the velocity.  Axial molecular diffusion acts for the residence "
+      + "time and gives a term inversely proportional to the velocity.  The resistance to "
+      + "mass transfer between the phases gives a term proportional to the velocity.  The "
+      + "sum has a minimum at an optimum velocity.  The engine's bed carries two "
+      + "parameters, a constant \\(D_\\mathrm{ax}\\) and the constant \\(k\\); it evaluates "
+      + "no van Deemter equation.  For a long column (\\(\\mathrm{Pe} \\gg 1\\)) the "
+      + "moments of the preceding section give \\(H = 2D_L/v + 2k'v/(k(1+k')^2)\\).  The "
+      + "page obtains the three terms by computing the declared dispersion coefficient "
+      + "from a molecular part and a flow part, \\(D_L = \\gamma D_m + \\lambda d_p v\\), "
+      + "at the velocity of the run, and declares \\(D_\\mathrm{ax} = \\varepsilon D_L\\).",
+    derivation: [
+      { step: "Plate height of a long column from the moments, with the dispersion "
+          + "coefficient split into its two parts:",
+        eq: String.raw`H = \frac{2 D_L}{v} + \frac{2 k'}{k\,(1+k')^2}\, v, \qquad D_L = \gamma\, D_m + \lambda\, d_p\, v` },
+      { step: "The three coefficients in terms of the parameters of the bed:",
+        eq: String.raw`A = 2\lambda d_p, \qquad B = 2\gamma D_m, \qquad C = \frac{2k'}{k\,(1+k')^2}` },
+    ],
+    formula: String.raw`H = A + \frac{B}{v} + C\,v, \qquad v_\mathrm{opt} = \sqrt{\frac{B}{C}}, \qquad H_\mathrm{min} = A + 2\sqrt{BC}`,
+    where: [
+      { sym: "\\gamma", means: "obstruction factor of the packing for axial diffusion; "
+        + "0.7 on this page, inside the published range 0.5 to 1" },
+      { sym: "D_m", means: "molecular diffusivity of the solute in the mobile phase",
+        unit: "m²/s" },
+      { sym: "\\lambda", means: "eddy-dispersion factor; 0.5 on this page (a particle "
+        + "Péclet number v d_p/D_L of 2 at high velocity), on the low side of the "
+        + "published values for packed columns" },
+      { sym: "d_p", means: "particle diameter", unit: "m" },
+      { sym: "A", means: "eddy-dispersion term", unit: "m" },
+      { sym: "B", means: "axial-diffusion coefficient", unit: "m²/s" },
+      { sym: "C", means: "mass-transfer coefficient", unit: "s" },
+      { sym: "v_\\mathrm{opt}", means: "interstitial velocity of the minimum plate height",
+        unit: "m/s" },
+      { sym: "H_\\mathrm{min}", means: "minimum plate height", unit: "m" },
+    ],
+    note: "In the equation of van Deemter, Zuiderweg and Klinkenberg the coefficient "
+      + "\\(C\\) is built from the film and the intraparticle diffusion resistances; here "
+      + "it is the linear-driving-force form, in which those resistances are lumped into "
+      + "\\(k\\).  The coefficient depends on the solute through \\(k'\\) and is largest at "
+      + "\\(k' = 1\\).  At a finite Péclet number the closed-end bracket of the variance "
+      + "makes the plate height of the column slightly smaller than the long-column sum.",
+  },
+  {
+    n: 6,
+    title: "Resolution",
+    body: "The resolution \\(R_s\\) of two adjacent peaks is the distance between their "
+      + "centres over the mean of their base widths, each taken as \\(4\\sigma_t\\).  At "
+      + "\\(R_s = 1\\) the centres of two equal Gaussian peaks are four standard deviations "
+      + "apart and about 2.3 % of each lies beyond the midpoint; at \\(R_s = 1.5\\), the usual "
+      + "criterion of baseline resolution, they are six standard deviations apart and "
+      + "about 0.13 % of each lies beyond the midpoint.  The selectivity \\(\\alpha\\) is the "
+      + "ratio of the two retention factors.  Written in \\(N\\), \\(\\alpha\\) and "
+      + "\\(k'\\) (the fundamental resolution equation), the resolution is proportional to "
+      + "\\(\\sqrt{N}\\), hence to \\(\\sqrt{L}\\) at a given velocity; to "
+      + "\\((\\alpha-1)/\\alpha\\); and to \\(k'_2/(1+k'_2)\\), which approaches 1 once "
+      + "\\(k'_2\\) exceeds a few units.  The page evaluates the definition on the moments "
+      + "of the closed forms and on the moments of the engine's peaks; the engine "
+      + "publishes no resolution.",
+    formula: String.raw`\alpha = \frac{k'_2}{k'_1}, \qquad R_s = \frac{t_{R,2}-t_{R,1}}{2\,(\sigma_1+\sigma_2)} \;\approx\; \frac{\sqrt{N_2}}{4}\,\frac{\alpha-1}{\alpha}\,\frac{k'_2}{1+k'_2}`,
+    where: [
+      { sym: "\\alpha", means: "selectivity: retention factor of the later peak over that "
+        + "of the earlier one, so α > 1" },
       { sym: "k'_1", means: "retention factor of the earlier peak" },
       { sym: "k'_2", means: "retention factor of the later peak" },
-      { sym: "R_s", means: "the resolution of the pair: base widths taken "
-        + "as 4σ, so R_s = 1 means the two bases just touch" },
+      { sym: "R_s", means: "resolution of the pair" },
       { sym: "t_{R,1}", means: "retention time of the earlier peak", unit: "s" },
       { sym: "t_{R,2}", means: "retention time of the later peak", unit: "s" },
       { sym: "\\sigma_1", means: "standard deviation of the earlier peak", unit: "s" },
       { sym: "\\sigma_2", means: "standard deviation of the later peak", unit: "s" },
+      { sym: "N_2", means: "plate number of the later peak" },
     ],
+    note: "The fundamental form (Schmidt-Traub, Eq. 2.26) assigns the width and the "
+      + "plate number of the later peak to both peaks, and is therefore an approximation "
+      + "of the definition; Wankat's Eq. 17-83 takes one plate number for both and is "
+      + "exact in that case.  The resolution computed from the engine's peaks is lower "
+      + "than that of the closed forms by the numerical dispersion of its first-order "
+      + "grid, which is a large share of the variance on a long bed.",
   },
   {
-    n: 5,
-    title: "Loading more: what makes it preparative",
-    body: "So far the injection has been small.  An analytical column injects so little that the isotherm is a "
-      + "straight line and every peak is a Gaussian whose shape does not "
-      + "depend on how much was injected.  A preparative column is there to "
-      + "make product, so it is loaded until the isotherm bends; that is "
-      + "overload, here meaning concentration overload: the isotherm is no "
-      + "longer a straight line, and the peak SHAPE and position now depend "
-      + "on the load.  (Volume overload is the other kind: a long injection "
-      + "widens a peak even on a straight isotherm, by t_inj²/12 in "
-      + "variance; the page keeps the two apart.)  The Langmuir isotherm "
-      + "is the simplest bent one: the solid's loading rises with "
-      + "concentration but saturates at q_s.  Because it saturates, the "
-      + "solid holds relatively less at high "
-      + "concentration, so a concentrated part of the band is held less and "
-      + "travels faster than a dilute part.  The top of the peak overtakes "
-      + "its front, which sharpens into a near-shock, and leaves the dilute "
-      + "rear behind as a long tail; the whole peak comes out earlier as the "
-      + "load grows, and leans forward like a right triangle.  Two solutes "
-      + "loaded together also compete for the same sites.  When the later "
-      + "solute dominates the feed it pushes a little of the earlier one "
-      + "ahead of it (the displacement effect); with the equal amounts "
-      + "injected here each lowers the other's loading, so both come out "
-      + "earlier and the bands overlap more; only when the earlier solute "
-      + "dominates does it drag the later one forward in a long plateau "
-      + "(the tag-along effect).  No closed "
-      + "form gives these shapes, so the page integrates the bed.  The load "
-      + "is measured by b_2 c_inj, the affinity of the later solute times "
-      + "the injected concentration: about 0.01 is analytical, near 1 the "
-      + "isotherm is far from straight.  The same equations describe a "
-      + "liquid column, where a constant velocity is a good assumption; for "
-      + "the gas bed of steps 1 to 4 at this load it is not (see the limits).",
-    formula: String.raw`q^*_i = \frac{q_s\, b_i\, c_i}{1 + \sum_j b_j c_j}, \qquad b_i = \frac{K_{c,i}}{q_s}, \qquad \frac{\mathrm{d}q^*_i}{\mathrm{d}c_i} < K_{c,i} \text{ when } c > 0`,
+    n: 7,
+    title: "Purity and recovery of a fraction",
+    body: "Two products are collected by dividing the outlet in time.  With one cut at "
+      + "\\(t_c\\), the first fraction is what leaves before the cut and the second what "
+      + "leaves after.  The purity of a fraction is the amount of its product over the "
+      + "total amount of solutes in it; the recovery is the amount of its product in the "
+      + "fraction over the amount injected.  For Gaussian peaks the amounts are error "
+      + "functions of the cut time; for a sampled outlet history the page integrates by "
+      + "the trapezoidal rule.",
+    formula: String.raw`F_i(t_c) = \frac{1}{2}\left[1 + \operatorname{erf}\!\left(\frac{t_c - \mu_{1,i}}{\sigma_i\sqrt{2}}\right)\right], \qquad P_1 = \frac{n_1 F_1}{n_1 F_1 + n_2 F_2}, \qquad P_2 = \frac{n_2 (1-F_2)}{n_1 (1-F_1) + n_2 (1-F_2)}`,
     where: [
-      { sym: "q^*_i", means: "loading of solute i at equilibrium with the "
-        + "fluid beside it", unit: "mol/kg" },
-      { sym: "q_s", means: "the saturation capacity of the adsorbent, the "
-        + "same for both solutes here (the competitive Langmuir model's own "
-        + "requirement for consistency)", unit: "mol/kg" },
-      { sym: "b_i", means: "Langmuir affinity of solute i", unit: "m³/mol" },
-      { sym: "c_i", means: "concentration of solute i in the fluid",
-        unit: "mol/m³" },
-      { sym: "b_j", means: "affinity of each solute j competing for the "
-        + "sites", unit: "m³/mol" },
-      { sym: "c_j", means: "concentration of each solute j", unit: "mol/m³" },
-      { sym: "K_{c,i}", means: "the low-concentration slope of solute i's "
-        + "isotherm, the same K_c as step 1", unit: "m³/kg" },
+      { sym: "F_i", means: "fraction of solute i eluted before the cut" },
+      { sym: "F_1", means: "that fraction for solute 1: its recovery in the first fraction" },
+      { sym: "F_2", means: "that fraction for solute 2; its recovery in the second fraction "
+        + "is 1 − F_2" },
+      { sym: "t_c", means: "cut time", unit: "s" },
+      { sym: "\\mu_{1,i}", means: "first moment of the peak of solute i", unit: "s" },
+      { sym: "\\sigma_i", means: "standard deviation of the peak of solute i", unit: "s" },
+      { sym: "P_1", means: "purity of the first fraction in solute 1" },
+      { sym: "P_2", means: "purity of the second fraction in solute 2" },
+      { sym: "n_1", means: "amount of solute 1 injected", unit: "mol" },
+      { sym: "n_2", means: "amount of solute 2 injected", unit: "mol" },
     ],
+    note: "The page injects equal amounts of the two solutes.  The cut is placed "
+      + "initially where the two centres are the same number of standard deviations away, "
+      + "\\(t_c = (\\mu_{1,1}\\sigma_2 + \\mu_{1,2}\\sigma_1)/(\\sigma_1+\\sigma_2)\\).",
   },
   {
-    n: 6,
-    title: "The trade: how much you purify, and at what purity",
-    body: "Overload is the way to make more product per injection, but it "
-      + "has a price.  Loading more puts more product on the column per injection, but "
-      + "the bands widen and run into each other, so a purity target "
-      + "forces the cuts inwards and more of each product goes to the middle "
-      + "fraction that is neither.  The page sweeps the load at the "
-      + "injection length you chose and, for each, finds the latest cut "
-      + "that keeps the first product at the target purity and the earliest "
-      + "that keeps the second there; it reports how much of each is "
-      + "recovered per injection.  The amount recovered first rises with "
-      + "the load and then stops rising -- or falls -- once the overlap eats "
-      + "it; where that happens depends on the column, the selectivity and "
-      + "the target, and the table shows it for yours.  (Measured on the "
-      + "page's own sweep at its default knobs and the 99 % target: the "
-      + "first product recovered per injection is about 0.05 mol at a load "
-      + "of 0.1, 0.17 at 0.4, 0.23 at 0.8, and lower again by 1.6.)",
-    note: "The page does not pick a best load.  The productivity optimum "
-      + "usually lies beyond the load at which the bands just touch.  Which "
-      + "one is best depends on "
-      + "what an injection, the solvent or carrier, the middle fraction and "
-      + "the column cost, none of which is on this page.",
+    n: 8,
+    title: "Overloading: the nonlinear isotherm",
+    body: "The preceding relations assume a linear isotherm, on which the shape of a peak "
+      + "is independent of the amount injected (analytical conditions).  A preparative "
+      + "column is loaded until the isotherm curves (concentration overload).  On a "
+      + "Langmuir isotherm the slope \\(\\mathrm{d}q^*/\\mathrm{d}c\\) falls with "
+      + "concentration, so the concentrated part of a band is retained less and travels "
+      + "faster than the dilute part: the front steepens into a shock layer, the rear "
+      + "spreads into a tail, and the first moment decreases as the load increases.  "
+      + "Solutes injected together compete for the same sites, and each lowers the loading "
+      + "of the other.  Volume overload is distinct: a long injection widens a peak on a "
+      + "linear isotherm as well, by \\(t_\\mathrm{inj}^2/12\\) in variance.  No closed "
+      + "form gives the overloaded peaks.  The page integrates the two bed equations of "
+      + "the first section in concentration units with the competitive Langmuir isotherm, "
+      + "on 100 finite-volume cells with a second-order (van Leer) face value, at constant "
+      + "velocity.  This integration is the page's own, not a run of the engine.  The load "
+      + "is measured by \\(b_2\\,c_\\mathrm{inj}\\): about 0.01 is analytical; near 1 the "
+      + "isotherm is far from linear.",
+    formula: String.raw`q^*_i = \frac{q_s\, b_i\, c_i}{1 + \sum_j b_j c_j}, \qquad b_i = \frac{K_{c,i}}{q_s}, \qquad \left.\frac{\mathrm{d}q^*_i}{\mathrm{d}c_i}\right|_{c \to 0} = K_{c,i}`,
+    where: [
+      { sym: "q^*_i", means: "loading of solute i at equilibrium", unit: "mol/kg" },
+      { sym: "q_s", means: "saturation capacity of the adsorbent, the same for both "
+        + "solutes (the condition of thermodynamic consistency of the competitive Langmuir "
+        + "model)", unit: "mol/kg" },
+      { sym: "b_i", means: "Langmuir affinity of solute i", unit: "m³/mol" },
+      { sym: "c_i", means: "concentration of solute i in the mobile phase", unit: "mol/m³" },
+      { sym: "b_j", means: "affinity of each solute j competing for the sites", unit: "m³/mol" },
+      { sym: "c_j", means: "concentration of each solute j", unit: "mol/m³" },
+      { sym: "K_{c,i}", means: "slope of the isotherm of solute i at zero concentration, "
+        + "the K_c of the linear sections", unit: "m³/kg" },
+    ],
+    note: "The engine's fixed bed evaluates the competitive Langmuir isotherm of a "
+      + "catalogued adsorbent on partial pressures, for a gas.  The integration on this "
+      + "page is written on concentrations, the form of a liquid column, for which the "
+      + "constant velocity is a good assumption; in a gas at this load the velocity would "
+      + "fall as the solid takes up solute (the sorption effect).  With equal amounts of "
+      + "the two solutes the integration shows the mutual lowering of the loadings; the "
+      + "displacement of the earlier solute needs a feed dominated by the later one, and "
+      + "the tag-along plateau a feed dominated by the earlier one.",
+  },
+  {
+    n: 9,
+    title: "Recovery at a purity target",
+    body: "At a purity target the overlapping part of the two bands belongs to neither "
+      + "product.  The first product is collected from the start to the latest cut that "
+      + "keeps the first fraction at the target, the second from the earliest cut that "
+      + "keeps the second fraction at the target to the end, and the middle fraction is "
+      + "recycled or discarded.  As the load increases the amount injected rises in "
+      + "proportion while the bands widen and overlap, so the recovery at the target "
+      + "falls; the amount of product recovered per injection, the product of the two, "
+      + "passes through a maximum or levels off.  The page integrates the column at seven "
+      + "loads for the injection length and the column of the controls and reports both.",
+    note: "The table gives no optimum load.  The economic optimum depends on the cycle "
+      + "time, the cost of the mobile phase, the treatment of the middle fraction and the "
+      + "cost of the column, none of which is part of this chapter.",
   },
 ];
 
 export const CHROM_LIMITS: readonly LessonLimit[] = [
   {
     id: "no-liquid-route",
-    title: "Liquid chromatography has no engine route.",
+    title: "Liquid chromatography",
     body: "The engine's fixed bed is a gas-phase unit: its isotherms are "
       + "written on partial pressures and its feed is a gas.  The linear "
       + "pulse the engine runs here is therefore a gas pulse on a synthetic "
@@ -352,27 +417,27 @@ export const CHROM_LIMITS: readonly LessonLimit[] = [
   },
   {
     id: "constant-velocity",
-    title: "The velocity is held constant.",
+    title: "Constant velocity",
     body: "Both the engine's bed (in the mode used here) and the page's "
       + "integration hold the fluid velocity constant.  For a dilute gas "
       + "pulse that is a good closure, and the engine books the small "
       + "difference as a named carrier make-up stream.  For a concentrated "
       + "gas pulse it is not: the gas would slow down as the solid takes "
-      + "solute up (the sorption effect).  Read step 5 as a liquid column, "
-      + "where it holds.",
+      + "solute up (the sorption effect).  The overloaded column is to be read "
+      + "as a liquid column, where the assumption holds.",
   },
   {
     id: "isothermal",
-    title: "Isothermal.",
+    title: "Isothermal column",
     body: "No heat of adsorption warms the band; at high load in a gas this "
       + "would change the isotherm under the peak.",
   },
   {
     id: "competition",
-    title: "Competition is the competitive Langmuir model, with one capacity.",
+    title: "Competitive Langmuir isotherm with one capacity",
     body: "The overloaded peaks compete through the competitive Langmuir "
       + "isotherm with the same saturation capacity for both solutes; a "
-      + "switch turns the competition off so you can see what it does.  Real "
+      + "switch turns the competition off, which isolates its effect.  Real "
       + "mixtures may follow neither: what the page shows is the model's, "
       + "not a measurement's.  It injects equal amounts of the two solutes, "
       + "so it shows the mutual lowering of the loadings and the earlier "
@@ -381,17 +446,17 @@ export const CHROM_LIMITS: readonly LessonLimit[] = [
   },
   {
     id: "lumped-rates",
-    title: "One rate constant, one dispersion coefficient.",
+    title: "One rate constant and one dispersion coefficient",
     body: "The uptake is a linear driving force with one k per solute, and "
       + "the dispersion one coefficient computed from d_p and D_m with fixed "
       + "factors (γ = 0.7, λ = 0.5).  Film and intraparticle diffusion are "
       + "not resolved separately.  γ lies in the published range; λ = 0.5 is "
-      + "an optimistic packing (step 3), so the page's peaks are somewhat "
+      + "an optimistic packing, so the page's peaks are somewhat "
       + "narrower than a real column's would be.  Neither is fitted.",
   },
   {
     id: "not-covered",
-    title: "Not covered.",
+    title: "Subjects outside the chapter",
     body: "Gradient elution, extra-column broadening (injector, connections, "
       + "detector), column overload of the detector, temperature "
       + "programming, and the simulated moving bed.  The injection is a "
@@ -399,7 +464,7 @@ export const CHROM_LIMITS: readonly LessonLimit[] = [
   },
   {
     id: "plate-forms",
-    title: "Other forms of the plate number.",
+    title: "Other forms of the plate number",
     body: "For a Gaussian, N = (t_R/σ_t)² is the same number as the "
       + "textbook N = 16 (t_R/w_b)² from the base width w_b = 4σ_t, or "
       + "N = 5.54 (t_R/w_h)² from the width at half height, "
@@ -407,12 +472,11 @@ export const CHROM_LIMITS: readonly LessonLimit[] = [
   },
   {
     id: "engine-convention",
-    title: "What the engine prints, and the dead-time convention.",
+    title: "Quantities printed by the engine and the dead-time convention",
     body: "The engine prints, before it runs, the retention factor "
       + "R_f = ε + ρ_b q*/c_in and the stoichiometric time t_st = (L/u) R_f "
       + "of a step; for a straight isotherm R_f = ε(1 + k') and t_st is "
-      + "t_R.  Mind the convention when you read a textbook or a column "
-      + "test: here t_0 is the time of a molecule that cannot enter the "
+      + "t_R.  Here t_0 is the time of a molecule that cannot enter the "
       + "pores, so k' is measured against the interparticle void.  Liquid "
       + "chromatography usually takes t_0 from a small unretained molecule "
       + "that does enter the pores: the retention time is the same, the "
@@ -421,32 +485,32 @@ export const CHROM_LIMITS: readonly LessonLimit[] = [
   },
   {
     id: "numerical-dispersion",
-    title: "The numerical schemes behind the peaks.",
+    title: "Numerical schemes behind the peaks",
     body: "The case this page hands the engine declares a first-order "
       + "upwind scheme (`convectionScheme upwind;` -- the engine's default "
       + "is a second-order van Leer scheme, which adds no such term), and "
       + "that scheme spreads a band by itself: each cell behaves like one "
       + "more well-mixed plate, adding a plate height of one cell, Δz.  The "
       + "page lists that share separately beside the physical ones, so the "
-      + "engine's peaks can be compared with theory honestly; its own "
+      + "engine's peaks are compared with the theory on the same basis; its own "
       + "integrator uses a second-order scheme whose share is much smaller.  "
       + "The particle-level terms of the original van Deemter paper (film "
       + "and intraparticle diffusion) are lumped into k, as the engine lumps "
       + "them.  The page's integration of the overloaded column uses the "
       + "same two bed equations as the engine, with the Langmuir q* in "
       + "place of the straight line, on a second-order finite-volume grid; "
-      + "the panel shows its mass balance and lets you check it on a grid "
-      + "twice as fine.  The fundamental resolution form takes the later "
+      + "the example shows its mass balance and repeats the run on a grid "
+      + "twice as fine on request.  The fundamental resolution form takes the later "
       + "peak's plate count and width for both peaks; the page shows it "
       + "beside the exact expression, so the size of that approximation "
       + "is on the page.",
   },
   {
     id: "sources",
-    title: "Sources and conventions behind the numbers.",
+    title: "Sources and conventions behind the numbers",
     body: "Plate model, N slices: Martin and Synge (1941), whose tail areas "
       + "at 1, 2 and 3 standard deviations (15.9 %, 2.27 %, 0.13 %) are the "
-      + "overlaps quoted in step 4.  Plate height: van Deemter, Zuiderweg "
+      + "overlaps quoted under Resolution.  Plate height: van Deemter, Zuiderweg "
       + "and Klinkenberg (1956), whose labyrinth factor lies between 0.5 "
       + "and 1 (p. 281) and whose fitted eddy factors run from 0 to 8 "
       + "(p. 282); Nicoud puts the plate height of a well-packed column "
@@ -467,79 +531,75 @@ export const CHROM_LIMITS: readonly LessonLimit[] = [
   },
 ];
 
-/** The questions at the foot of the page (DEV.md 4c C158): drafts for
- *  Vitor's review, each testing a step and naming it. */
+/** The problems at the end of the chapter.  Optional; the ids are kept from
+ *  the page's earlier form. */
 export const CHROM_QUIZ: readonly QuizQuestion[] = [
   {
-    id: "band-speed", steps: [1],
-    q: "Why does a solute held by the solid come out later than the fluid?",
+    id: "band-speed", steps: [2],
+    q: "Why does a solute retained by the stationary phase elute later than the mobile phase?",
     options: [
-      "It advances only while it is in the moving fluid, so the band moves slower by the ratio of the time spent there",
-      "The solid slows the fluid itself",
-      "It is destroyed and re-formed",
-      "It diffuses backwards",
+      "It advances only while it is in the mobile phase, a fraction 1/(1 + k') of the time",
+      "The stationary phase lowers the velocity of the mobile phase",
+      "It is consumed and formed again along the column",
+      "Axial diffusion carries it towards the inlet",
     ],
     correct: 0,
-    feedback: "A molecule spends part of its time on the solid and only "
-      + "advances in the fluid; two solutes held differently travel at two "
-      + "speeds (step 1).",
+    feedback: "The band moves at v/(1 + k'), so t_R = t_0 (1 + k'): a mass balance, "
+      + "independent of the uptake rate and of the dispersion.",
   },
   {
-    id: "gaussian", steps: [2],
-    q: "Why does a peak from a good column look like a Gaussian?",
+    id: "gaussian", steps: [4],
+    q: "Why is the peak of a column of large plate number close to a Gaussian?",
     options: [
-      "The detector smooths it",
-      "N plates in series add N independent waiting times, and a sum of many is close to Gaussian",
+      "The detector smooths the signal",
+      "The response of N well-mixed plates in series tends to the normal density as N grows",
       "The injection is Gaussian",
-      "Diffusion is always Gaussian",
+      "Molecular diffusion always gives a Gaussian profile",
     ],
     correct: 1,
-    feedback: "Martin and Synge's plate picture: variances add, so the width "
-      + "grows as the root of the plate count, and the area does not depend "
-      + "on N (step 2).",
+    feedback: "The plate model gives the gamma density of mean t_R and variance t_R²/N, "
+      + "skewed at small N; the area is independent of N.",
   },
   {
-    id: "van-deemter", steps: [3],
-    q: "Which contribution to band spreading falls as the velocity rises?",
+    id: "van-deemter", steps: [5],
+    q: "Which contribution to the plate height decreases as the velocity increases?",
     options: [
       "Eddy dispersion",
-      "Axial molecular diffusion, since molecules wait less time",
-      "Mass-transfer resistance",
-      "All three fall",
+      "Axial molecular diffusion, which acts for the residence time",
+      "Resistance to mass transfer",
+      "All three",
     ],
     correct: 1,
-    feedback: "Eddy dispersion is velocity independent, the molecular term "
-      + "falls with velocity and the mass-transfer term grows with it, which "
-      + "is why the van Deemter curve has a minimum (step 3).",
+    feedback: "The eddy term A is independent of the velocity, B/v decreases and C v "
+      + "increases; their sum has a minimum at v = (B/C)^(1/2).",
   },
   {
-    id: "selectivity-vs-length", steps: [4],
-    q: "To improve a resolution, which is the more powerful lever according to the fundamental resolution equation?",
+    id: "selectivity-vs-length", steps: [6],
+    q: "The resolution of a pair is 0.9 on a column of length L. According to the fundamental resolution equation, which change at the same velocity brings it closest to 1.8?",
     options: [
-      "A longer column, since resolution is proportional to the plate count",
-      "A better selectivity, since the plate count enters only as its square root",
-      "A thinner injection only",
-      "Neither changes the resolution",
+      "A column of length 2 L",
+      "A column of length 4 L, or a stationary phase that doubles (α − 1)/α",
+      "An injection half as long",
+      "A retention factor of the later peak raised from 10 to 20",
     ],
     correct: 1,
-    feedback: "Four times the column buys only twice the resolution, while "
-      + "selectivity enters through (alpha - 1)/alpha: at fixed N and k' "
-      + "going from alpha = 1.1 to 1.2 lifts that factor from 0.09 to 0.17, "
-      + "nearly doubling the resolution, so a better stationary phase beats "
-      + "a longer column (step 4).",
+    feedback: "The plate number enters as its square root, so four times the length "
+      + "doubles the resolution, while (α − 1)/α enters directly: from α = 1.1 to 1.2 the "
+      + "factor rises from 0.091 to 0.167.  At k' = 10 the factor k'/(1 + k') is already "
+      + "0.91.",
   },
   {
-    id: "overload", steps: [5, 6],
-    q: "What happens to the peaks when a preparative column is loaded until the Langmuir isotherm bends?",
+    id: "overload", steps: [8, 9],
+    q: "What happens to the peaks of a column loaded until the Langmuir isotherm curves?",
     options: [
-      "They stay Gaussian",
-      "The top of the peak overtakes its front, which sharpens, and the bands widen and run into each other",
-      "The retention time does not change",
-      "The area of the peak falls",
+      "They remain Gaussian",
+      "The front steepens, the rear tails, the first moment decreases and the bands overlap more",
+      "The retention time is unchanged",
+      "The area of each peak decreases",
     ],
     correct: 1,
-    feedback: "The concentrated part is held relatively less and travels "
-      + "faster (step 5); loading more then forces purity cuts inwards and "
-      + "more product goes to the mixed fraction (step 6).",
+    feedback: "The slope of the isotherm falls with concentration, so the concentrated "
+      + "part of a band travels faster than the dilute part.  At a purity target the "
+      + "overlap lowers the recovery of both products.",
   },
 ];

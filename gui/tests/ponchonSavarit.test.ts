@@ -41,9 +41,15 @@ License
 \*---------------------------------------------------------------------------*/
 
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
 import {
   readHxy, hAt, vapourEnthalpyAt, deltaD, leverLV, segments,
+  azeotropeX, differencePoints, mccabeMinimumReflux, mccabeStages, minimumReflux, stepStages, xEqAt, yEqAt,
+  type PonchonSpec,
 } from "../src/case/ponchonSavarit.js";
+import {
+  PONCHON_LIMITS, PONCHON_OPENING, PONCHON_QUIZ, PONCHON_STEPS,
+} from "../src/ui/methods/ponchonLesson.js";
 
 //  x1, y1, T, h_liquid, H_vapour.  H rises steeply with y so that H(y = x_D)
 //  and H(y = y_eq(x_D)) are far apart.
@@ -188,5 +194,136 @@ describe("the lesson's worked number, ethanol/water x_D = 0.80, R = 2", () => {
     expect((H1 - hD) / 1000).toBeCloseTo(41.02, 2);
     expect(3 * (H1 - hD) / 1000).toBeCloseTo(123.06, 2);
     expect(deltaD(rows, 0.8, 2)!.y / 1000).toBeCloseTo(-150.95, 2);
+  });
+});
+
+//  THE WHOLE CONSTRUCTION, HELD BY IDENTITIES (C535, the handbook chapter).
+//  The fixture is the one system on which the answer is known without a run:
+//  a constant relative volatility with STRAIGHT, PARALLEL enthalpy curves,
+//  h = a + b x and H = a + b y + lambda.  That is the sufficient condition for
+//  constant molar overflow, so the Ponchon-Savarit construction must return
+//  McCabe-Thiele's flows, stages and minimum reflux exactly.  A fixture that
+//  resembled ethanol/water would hold nothing: there the two differ.
+describe("the construction on straight, parallel enthalpy curves is McCabe-Thiele", () => {
+  const ALPHA = 2.5, A = -1000, B = 3000, LAMBDA = 40000;
+  const lines = ["x1,y1,T_K,h_liquid_J_per_mol,H_vapour_J_per_mol,role,status"];
+  for (let k = 0; k <= 50; ++k) {
+    const x = k / 50, y = ALPHA * x / (1 + (ALPHA - 1) * x);
+    lines.push(`${x},${y},${380 - 30 * x},${A + B * x},${A + B * y + LAMBDA},bubble,ok`);
+  }
+  const rows = readHxy(lines.join("\n"));
+  const spec: PonchonSpec = { xD: 0.9, R: 2.5, zF: 0.4, xB: 0.05 };
+  const pts = differencePoints(rows, spec)!;
+
+  it("reads the equilibrium both ways on the engine's rows", () => {
+    expect(yEqAt(rows, 0.4)).toBeCloseTo(ALPHA * 0.4 / (1 + (ALPHA - 1) * 0.4), 12);
+    expect(xEqAt(rows, yEqAt(rows, 0.4)!)).toBeCloseTo(0.4, 12);
+    expect(azeotropeX(rows)).toBeNull();
+  });
+
+  it("places Delta_B on the line through Delta_D and the feed: F h_F = D Delta_D + B Delta_B", () => {
+    expect(pts.DoverF).toBeCloseTo((0.4 - 0.05) / (0.9 - 0.05), 12);
+    expect(pts.DoverF * pts.deltaD.y + pts.BoverF * pts.deltaB.y).toBeCloseTo(pts.hF, 6);
+    //  the overall energy balance, per mole of feed
+    expect(pts.hF + pts.BoverF * pts.qRperB)
+      .toBeCloseTo(pts.DoverF * pts.hD + pts.BoverF * pts.hB + pts.DoverF * pts.qCperD, 6);
+    expect(pts.deltaB.y).toBeLessThan(pts.hB);
+    expect(differencePoints(rows, { ...spec, zF: 0.95 })).toBeNull();
+  });
+
+  it("returns constant flows in each section, those of constant molar overflow", () => {
+    const st = stepStages(rows, spec, pts);
+    const mt = mccabeStages(rows, spec);
+    expect(st.status).toBe("complete");
+    for (const s of st.stages) {
+      if (s.LoverV === null) continue;
+      expect(s.LoverV, `stage ${s.n}`).toBeCloseTo(
+        s.section === "rectifying" ? mt.LoverVrect : mt.LoverVstrip, 8);
+    }
+    expect(mt.LoverVrect).toBeCloseTo(2.5 / 3.5, 12);
+    expect(st.stages.length).toBe(mt.n);
+    expect(st.feedStage).toBe(mt.feedStage);
+    expect(st.stages[st.stages.length - 1]!.x).toBeLessThanOrEqual(spec.xB);
+  });
+
+  it("has the minimum reflux of the feed's tie line, equal to McCabe-Thiele's", () => {
+    const yF = ALPHA * 0.4 / (1 + (ALPHA - 1) * 0.4);
+    const rmin = minimumReflux(rows, spec)!;
+    expect(rmin.atFeed).toBe(true);
+    expect(rmin.Rmin).toBeCloseTo((0.9 - yF) / (yF - 0.4), 8);
+    expect(mccabeMinimumReflux(rows, spec)!.Rmin).toBeCloseTo(rmin.Rmin, 8);
+  });
+
+  it("stops at a pinch below the minimum reflux, in both constructions", () => {
+    const low: PonchonSpec = { ...spec, R: 0.8 * minimumReflux(rows, spec)!.Rmin };
+    const st = stepStages(rows, low, differencePoints(rows, low)!);
+    expect(st.status === "pinch" || st.status === "limit").toBe(true);
+    const mt = mccabeStages(rows, low);
+    expect(mt.status === "pinch" || mt.status === "limit").toBe(true);
+  });
+
+  it("varies the flows where the vapour curve is NOT parallel to the liquid curve", () => {
+    //  lambda falling with y: the latent heat of the light component is the smaller
+    const bent = ["x1,y1,T_K,h_liquid_J_per_mol,H_vapour_J_per_mol,role,status"];
+    for (let k = 0; k <= 50; ++k) {
+      const x = k / 50, y = ALPHA * x / (1 + (ALPHA - 1) * x);
+      bent.push(`${x},${y},${380 - 30 * x},${A + B * x},${A + B * y + LAMBDA * (1 - 0.3 * y)},bubble,ok`);
+    }
+    const r2 = readHxy(bent.join("\n"));
+    const st = stepStages(r2, spec, differencePoints(r2, spec)!);
+    const lv = st.stages.filter((s) => s.section === "rectifying" && s.LoverV !== null).map((s) => s.LoverV!);
+    expect(lv.length).toBeGreaterThan(1);
+    expect(Math.max(...lv) - Math.min(...lv)).toBeGreaterThan(1e-3);
+  });
+});
+
+describe("the chapter Ponchon-Savarit method (handbook form)", () => {
+  const SRC = readFileSync(
+    new URL("../src/ui/methods/PonchonSavaritTool.tsx", import.meta.url), "utf-8").replace(/\s+/g, " ");
+
+  it("is a handbook chapter with the diagram first, no lead and no gate", () => {
+    expect(SRC).toContain('form: "handbook"');
+    expect(SRC).not.toMatch(/\blead:/);
+    expect(SRC).toMatch(/pieces: \[bench\(diagramBench\), \{ kind: "step", n: 1 \}\]/);
+  });
+
+  it("titles each section by its quantity or method", () => {
+    expect(PONCHON_STEPS.map((s) => s.title)).toEqual([
+      "Enthalpy-concentration diagram", "Saturated-liquid and saturated-vapour enthalpy", "Tie lines",
+      "Difference point of the rectifying section", "Difference point of the stripping section",
+      "Internal flows by the lever rule", "Stage construction", "Minimum reflux and total reflux",
+      "Constant molar overflow",
+    ]);
+  });
+
+  it("states the enthalpies as the engine evaluates them, and the sign of Q_C once", () => {
+    const text = (n: number): string => PONCHON_STEPS.find((s) => s.n === n)!.body;
+    for (const w of ["H_liquid_formation", "H_stream_formation", "elements at 298.15 K", "excess_enthalpy_included 0"])
+      expect(text(2)).toContain(w);
+    expect(text(3)).toContain("BubblePoint::compute");
+    //  heat removed in the condenser is positive: Delta_D = h_D + Q_C/D (the Theory Guide's convention)
+    const d = PONCHON_STEPS.find((s) => s.n === 4)!;
+    expect(d.derivation!.map((x) => x.eq).join(" ")).toContain(String.raw`\Delta_D \equiv h_D + \frac{Q_C}{D}`);
+    expect(d.formula).toContain(String.raw`\Delta_D = h_D + (R+1)\,(H_1 - h_D)`);
+  });
+
+  it("is written in a handbook's voice", () => {
+    const prose = [PONCHON_OPENING, ...PONCHON_STEPS.flatMap((s) => [s.body, s.note ?? ""]),
+      ...PONCHON_LIMITS.flatMap((l) => [l.title, l.body]),
+      ...PONCHON_QUIZ.flatMap((q) => [q.q, q.feedback])].join(" ");
+    expect(prose).not.toMatch(/\b(you|your|we|let us)\b/i);
+    expect(prose).not.toMatch(/\(step \d\)/);
+  });
+
+  it("stands seven worked examples in the sections, numbered in order", () => {
+    const ns = [...SRC.matchAll(/<Example n=\{(\d)\}/g)].map((m) => Number(m[1]));
+    expect(ns).toEqual([1, 2, 3, 4, 5, 6, 7]);
+  });
+
+  it("keeps the ids of the problems and of the limits it had", () => {
+    expect(PONCHON_QUIZ.map((q) => q.id)).toEqual(
+      ["tie-line", "difference-point", "condenser-duty", "reflux-position", "overflow"]);
+    for (const id of ["engine-half", "readback-identity", "no-heat-of-mixing", "latent-heats", "partial-condenser"])
+      expect(PONCHON_LIMITS.some((l) => l.id === id), id).toBe(true);
   });
 });

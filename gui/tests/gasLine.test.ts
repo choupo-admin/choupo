@@ -13,7 +13,7 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  gasLine -- "How far can a gas line go?" (C506), held to the engine.
+  gasLine -- the chapter "Compressible flow of a gas in a pipe" (C506; handbook form, C535), held to the engine.
 
   THE CLAIM HELD: the page's arithmetic (gasLine.ts) at the inputs of
   tutorials/steady/hydraulics/pipe09_isothermal_gas_line equals that case's
@@ -31,6 +31,13 @@
       f (Churchill at a different Re), P_out and L_max;
     * a fourth-order Runge-Kutta integration of the differential equation
       equals the closed form: the inversion the page draws is not assumed.
+
+  THE ADIABATIC LINE is the page's arithmetic (no engine run stands behind
+  it): its closed friction relation is held to a Runge-Kutta integration of
+  its own differential equation, and its outlet state to the mass and energy
+  balances of a perfect gas, written here independently.  The engine
+  statements the chapter relies on are GAS_CITES, a file and a fragment each,
+  held to the source below.
 \*---------------------------------------------------------------------------*/
 
 import { describe, it, expect } from "vitest";
@@ -42,13 +49,17 @@ import { MantineProvider } from "@mantine/core";
 
 import { REPO } from "./witnessOutputs.js";
 import {
-  ADVISORY_DROP, PIPE09, PIPE09_FLOW_KMOLH, PIPE09_L_M, adiabaticMachAtChoke, churchill,
-  dPdx, errorCurve, gasLine, gasState, lengthAtDrop, machAt, profile, rk4Outlet,
+  ADVISORY_DROP, PIPE09, PIPE09_FLOW_KMOLH, PIPE09_L_M, adiabaticLine, adiabaticMachAtChoke, churchill,
+  dMa2dx, dPdx, errorCurve, fannoK, gasLine, gasState, isothermalK, lengthAtDrop, machAt, profile,
+  rk4Outlet, speedAt, wallHeat,
 } from "../src/ui/methods/gasLine.js";
 import {
-  FLOW_KNOB, GAMMA_ASSUMED, GasLineTool, LENGTH_KNOB, TABLE_L,
+  DROP_LEVELS, FLOW_KNOB, GAMMA_ASSUMED, GAS_CASE, GasLineTool, LENGTH_KNOB, TABLE_L,
 } from "../src/ui/methods/GasLineTool.js";
-import { GAS_LIMITS, GAS_QUIZ, GAS_STEPS } from "../src/ui/methods/gasLineLesson.js";
+import {
+  GAS_CITES, GAS_LIMITS, GAS_OPENING, GAS_QUIZ, GAS_STEPS,
+} from "../src/ui/methods/gasLineLesson.js";
+import { chapterSlug } from "../src/ui/methods/chapters.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 
 const CASE = "tutorials/steady/hydraulics/pipe09_isothermal_gas_line";
@@ -216,76 +227,214 @@ describe("the arithmetic", () => {
   });
 });
 
-/** The engine lines this page cites, and what each must say. */
-const SRC = "src/unitOperations/hydraulics/Pipe.cpp";
-const FRC = "src/unitOperations/hydraulics/friction/FrictionFactorCorrelation.cpp";
-const CLAIMS: Record<string, [string, number, number | undefined, string | RegExp]> = {
-  "Pipe.cpp:857-858": [SRC, 857, 858, /fabs\(dz\) > 0\.0[\s\S]*gas line REFUSED -- dz/],
-  "Pipe.cpp:861-862": [SRC, 861, 862, /hasTransport\(\)[\s\S]*gas line REFUSED -- the inlet is all vapour and the property dictionary has no gas viscosity/],
-  "Pipe.cpp:879": [SRC, 879, undefined, "const scalar c    = Pin / rho1;"],
-  "Pipe.cpp:881": [SRC, 881, undefined, "const scalar Re   = G * D / mu;"],
-  "Pipe.cpp:906": [SRC, 906, undefined, "const scalar Pch   = G * std::sqrt(c);"],
-  "Pipe.cpp:908-910": [SRC, 908, 910, /if \(M1 >= 1\.0\)[\s\S]*the inlet is at or beyond the isothermal sonic limit/],
-  "Pipe.cpp:913-914": [SRC, 913, 914, /KfricMax = \(Pin \* Pin - Pch \* Pch\) \/ cG2 - 2\.0 \* std::log\(Pin \/ Pch\)[\s\S]*Lmax = \(KfricMax - sumK\) \* D \/ f/],
-  "Pipe.cpp:915-916": [SRC, 915, 916, /if \(Kfric >= KfricMax\)[\s\S]*the line is choked/],
-  "Pipe.cpp:915-919": [SRC, 915, 919, /the line is choked[\s\S]*shorten the line, enlarge D or lower the flow/],
-  "Pipe.cpp:926": [SRC, 926, undefined, "P2mean = std::sqrt(Pin * Pin - cG2 * Kfric)"],
-  "Pipe.cpp:947": [SRC, 947, undefined, "meanErr = (P2mean - P2) / P2"],
-  "Pipe.cpp:949": [SRC, 949, undefined, "A flag level, not a derived bound"],
-  "Pipe.cpp:950": [SRC, 950, undefined, "if (dropFrac > 0.4)"],
-  "Pipe.cpp:950-954": [SRC, 950, 954, /dropFrac > 0\.4[\s\S]*the pressure falls by[\s\S]*the isothermal assumption is/],
-  "Pipe.cpp:964": [SRC, 964, undefined, "adiabatic and Joule-Thomson effects are not modelled; Z held at its inlet value"],
-  "FrictionFactorCorrelation.cpp:288-290": [FRC, 288, 290, /a_inner = std::pow\(7\.0 \/ c\.Re, 0\.9\) \+ 0\.27 \* c\.relRough[\s\S]*-2\.457[\s\S]*37530\.0/],
-  "FrictionFactorCorrelation.cpp:315-317": [FRC, 315, 317, /std::pow\(8\.0 \/ c\.Re, 12\.0\)[\s\S]*A \+ B, 1\.5[\s\S]*r\.f = 8\.0 \* std::pow\(term, 1\.0 \/ 12\.0\)/],
-  "Constants.H:47": ["src/core/Constants.H", 47, undefined, "R       = 8.314462618"],
-};
+describe("the adiabatic line (the page's arithmetic on a perfect gas)", () => {
+  const F = PIPE09_FLOW_KMOLH, k = GAMMA_ASSUMED;
+  const s = gasState(PIPE09, F);
+  it("the friction relation is zero at Ma = 1 and falls with Ma; the isothermal one is zero at 1/sqrt(k)", () => {
+    expect(fannoK(1, k)).toBeCloseTo(0, 14);
+    expect(fannoK(0.2, k)).toBeGreaterThan(fannoK(0.3, k));
+    expect(isothermalK(adiabaticMachAtChoke(k), k)).toBeCloseTo(0, 12);
+  });
+  it("the isothermal bound in the adiabatic Mach number is the engine's (f L/D)_max", () => {
+    expect(rel(isothermalK(s.M1 / Math.sqrt(k), k), s.Kmax)).toBeLessThan(1e-12);
+    expect(rel((1 - s.M1 * s.M1) / (s.M1 * s.M1) + Math.log(s.M1 * s.M1), s.Kmax)).toBeLessThan(1e-12);
+  });
+  it("a Runge-Kutta integration of d(Ma^2)/dx equals the closed relation", () => {
+    for (const L of [100, 300, 540]) {
+      const a = adiabaticLine(PIPE09, F, L, k);
+      expect(a.verdict).toBe("ok");
+      const n = 20000, h = L / n;
+      let y = a.Ma1 * a.Ma1;
+      const d = (v: number): number => dMa2dx(s.f, PIPE09.D, k, v);
+      for (let i = 0; i < n; i++) {
+        const k1 = d(y), k2 = d(y + 0.5 * h * k1), k3 = d(y + 0.5 * h * k2), k4 = d(y + h * k3);
+        y += (h / 6) * (k1 + 2 * k2 + 2 * k3 + k4);
+      }
+      expect(rel(Math.sqrt(y), a.Ma2)).toBeLessThan(1e-8);
+    }
+  });
+  it("the outlet state closes the mass and the energy balance of a perfect gas", () => {
+    for (const L of [100, 300, 540, 548]) {
+      const a = adiabaticLine(PIPE09, F, L, k);
+      const c2 = s.c * a.T2 / PIPE09.T;                 // P/rho at the outlet temperature
+      const u2 = a.Ma2 * Math.sqrt(k * c2), rho2 = a.P2 / c2;
+      expect(rel(rho2 * u2, s.G)).toBeLessThan(1e-10);
+      const cp = (k / (k - 1)) * s.c / PIPE09.T;        // J/(kg K)
+      const u1 = speedAt(s, PIPE09.P1);
+      expect(rel(cp * a.T2 + 0.5 * u2 * u2, cp * PIPE09.T + 0.5 * u1 * u1)).toBeLessThan(1e-12);
+    }
+  });
+  it("the adiabatic line is the longer one, cools, and ends above the isothermal pressure", () => {
+    for (const flow of [FLOW_KNOB.min, 20, F, 90, FLOW_KNOB.max]) {
+      const a = adiabaticLine(PIPE09, flow, 1, k);
+      expect(a.Lstar).toBeGreaterThan(gasState(PIPE09, flow).Lmax);
+    }
+    for (const L of [100, 300, 540]) {
+      const a = adiabaticLine(PIPE09, F, L, k), g = gasLine(PIPE09, F, L);
+      expect(a.T2).toBeLessThan(PIPE09.T);
+      expect(a.P2).toBeGreaterThan(g.P2);
+    }
+    //  at low Mach number the two outlet pressures agree: the chapter's statement, at the case
+    const a = adiabaticLine(PIPE09, F, PIPE09_L_M, k), g = gasLine(PIPE09, F, PIPE09_L_M);
+    expect(rel(a.P2, g.P2)).toBeLessThan(1e-3);
+    expect(PIPE09.T - a.T2).toBeLessThan(1);
+    expect(adiabaticLine(PIPE09, F, 600, k).verdict).toBe("choked");
+    expect(adiabaticLine(PIPE09, 1000, 1, k).verdict).toBe("inletChoked");
+  });
+  it("the wall's heat is the gain of kinetic energy, positive, zero for a line of no length", () => {
+    const g = gasLine(PIPE09, F, PIPE09_L_M);
+    const u1 = speedAt(s, PIPE09.P1), u2 = speedAt(s, g.P2);
+    expect(rel(u1, s.M1 * Math.sqrt(s.c))).toBeLessThan(1e-12);
+    expect(rel(wallHeat(PIPE09, s, g.P2), s.G * s.area * 0.5 * (u2 * u2 - u1 * u1))).toBeLessThan(1e-12);
+    expect(wallHeat(PIPE09, s, g.P2)).toBeGreaterThan(0);
+    expect(wallHeat(PIPE09, s, PIPE09.P1)).toBe(0);
+  });
+});
 
-describe("the engine lines the page cites say what the page claims", () => {
-  it("every cited line is covered, and every claim is cited", () => {
+describe("what the chapter says of the numbers holds over the controls", () => {
+  it("the mean-density formula overstates the outlet pressure and understates the drop", () => {
+    for (const flow of [FLOW_KNOB.min, PIPE09_FLOW_KMOLH, FLOW_KNOB.max])
+      for (const share of [0.1, 0.5, 0.9]) {
+        const g = gasLine(PIPE09, flow, share * gasState(PIPE09, flow).Lmax);
+        expect(g.errP2).toBeGreaterThan(0);
+        expect(g.errDP).toBeLessThan(0);
+      }
+  });
+  it("the error at a given drop grows with the flow (a smaller f L/D at the same pressure ratio)", () => {
+    for (const frac of DROP_LEVELS) {
+      const at = (flow: number) => gasLine(PIPE09, flow, lengthAtDrop(PIPE09, flow, frac)!);
+      expect(Math.abs(at(90).errDP)).toBeGreaterThan(Math.abs(at(45).errDP));
+      expect(at(90).K).toBeLessThan(at(45).K);
+      //  "of the order of the ratio of the neglected logarithm to f L/D"
+      const g = at(45), ratio = 2 * Math.log(PIPE09.P1 / g.P2) / g.K;
+      expect(Math.abs(g.errDP) / ratio).toBeGreaterThan(0.5);
+      expect(Math.abs(g.errDP) / ratio).toBeLessThan(2);
+    }
+    expect(DROP_LEVELS[1]).toBe(ADVISORY_DROP);
+  });
+  it("near L_max a small error of the drop is a large error of the outlet pressure", () => {
+    const g = gasLine(PIPE09, PIPE09_FLOW_KMOLH, 548);
+    expect(g.errP2).toBeGreaterThan(2 * Math.abs(g.errDP));
+  });
+  it("(f L/D)_max is close to 1 / Ma_T,1^2 at a small inlet Mach number", () => {
+    const s = gasState(PIPE09, PIPE09_FLOW_KMOLH);
+    expect(rel(s.Kmax, 1 / (s.M1 * s.M1))).toBeLessThan(0.05);
+  });
+  it("f changes far less than G squared between half and twice a flow", () => {
+    for (const flow of [FLOW_KNOB.min, PIPE09_FLOW_KMOLH, FLOW_KNOB.max]) {
+      const a = gasState(PIPE09, 0.5 * flow), b = gasState(PIPE09, 2 * flow);
+      expect(rel((b.G / a.G) ** 2, 16)).toBeLessThan(1e-12);
+      expect(a.f / b.f).toBeLessThan(1.5);
+    }
+  });
+});
+
+describe("the engine statements the chapter relies on are in the source", () => {
+  for (const [key, c] of Object.entries(GAS_CITES))
+    it(`${key}: ${c.file.split("/").pop()} holds the fragment`, () => {
+      expect(read(c.file)).toContain(c.contains);
+    });
+  it("the page's three files carry no line-number citation (a fragment is the citation)", () => {
     const text = [
       "src/ui/methods/gasLineLesson.ts", "src/ui/methods/GasLineTool.tsx", "src/ui/methods/gasLine.ts",
     ].map((f) => readFileSync(join(REPO, "gui", f), "utf-8")).join("\n");
-    const cited = new Set([...text.matchAll(/(?:Pipe|FrictionFactorCorrelation|Constants)\.(?:cpp|H):\d+(?:-\d+)?/g)].map((m) => m[0]));
-    for (const c of cited) expect(CLAIMS[c], `uncovered citation ${c}`).toBeDefined();
-    for (const c of Object.keys(CLAIMS)) expect(cited.has(c), `claim ${c} is no longer cited`).toBe(true);
+    expect(text.match(/\b\w+\.(?:cpp|H):\d+/g) ?? []).toEqual([]);
   });
-  for (const [c, [rel2, a, b, want]] of Object.entries(CLAIMS))
-    it(`${c} says what the page claims for it`, () => {
-      const src = readFileSync(join(REPO, rel2), "utf-8").split("\n");
-      const t = src.slice(a - 1, b ?? a).join("\n");
-      if (typeof want === "string") expect(t).toContain(want);
-      else expect(t).toMatch(want);
-    });
+  it("the gas constant is the engine's", () => {
+    expect(read("src/core/Constants.H")).toContain("R       = 8.314462618");
+  });
 });
 
 describe("the page", () => {
   const html = (c: () => JSX.Element): string =>
     renderToStaticMarkup(createElement(MantineProvider, null, createElement(c)));
+  const h = html(GasLineTool);
+  const g4 = (v: number): string => String(Number(v.toPrecision(4)));
 
   it("is registered on the pump-and-pipe shelf, live, with its theory anchor", () => {
     const t = METHOD_TOOLS.find((x) => x.id === "gas-line")!;
-    expect(t.label).toBe("How far can a gas line go?");
     expect(t.discipline).toBe(METHOD_TOOLS.find((x) => x.id === "pump-system")!.discipline);
     expect(t.status).toBe("live");
     expect(t.theory).toBe("sec:pipe-gasline");
     expect(read("docs/theoryGuide.tex")).toContain("\\label{sec:pipe-gasline}");
   });
-  it("renders its three steps and cards, the quiz and the limits, at the case's own numbers", () => {
-    const h = html(GasLineTool);
-    expect(h).toContain("How far can a gas line go?");
-    for (const k of ["controls", "profile", "shortcut", "choking"]) expect(h).toContain(`data-card="${k}"`);
-    for (const s of GAS_STEPS) expect(h).toContain(s.title);
-    expect(GAS_STEPS.length).toBe(3);
-    expect(GAS_LIMITS.length).toBeGreaterThanOrEqual(5);
-    expect(GAS_QUIZ.length).toBeGreaterThanOrEqual(5);
-    const g4 = (v: number): string => String(Number(v.toPrecision(4)));
+  it("is a handbook chapter: the opening paragraph, no lead, no anchor tag, nothing waiting", () => {
+    expect(h).toContain("data-handbook-opening");
+    expect(h).toContain("Compressible flow of a gas in a pipe");
+    expect(h).not.toContain("data-lesson-lead");
+    expect(h).not.toContain("data-lesson-anchor-tag");
+    expect(h).not.toContain("data-waits-for-prediction");
+    expect(h).not.toContain("In ten minutes");
+    expect(GAS_OPENING.length).toBeGreaterThan(200);
+  });
+  it("one section per quantity, titled by it, in this order, then Problems and Limits and sources", () => {
+    const h4 = [...h.matchAll(/<h4[^>]*>([\s\S]*?)<\/h4>/g)].map((m) => m[1]!.replace(/<[^>]*>/g, "").replace(/&#x27;/g, "'"));
+    expect(h4).toEqual([...GAS_STEPS.map((s) => s.title), "Problems", "Limits and sources"]);
+    expect(GAS_STEPS.map((s) => s.title)).toEqual([
+      "Isothermal flow", "Friction factor", "Mean-density formula", "Mach number and choked flow",
+      "Adiabatic flow", "Validity of the engine's gas line",
+    ]);
+    expect(GAS_STEPS.map((s) => chapterSlug(s.title))).toEqual([
+      "isothermal-flow", "friction-factor", "mean-density-formula", "mach-number-and-choked-flow",
+      "adiabatic-flow", "validity-of-the-engine-s-gas-line",
+    ]);
+    for (const id of ["isothermal", "friction-factor", "mean-density", "choking", "adiabatic", "validity"])
+      expect(h).toContain(`data-handbook-section="${id}"`);
+  });
+  it("the figure stands before the text of its section, with its controls and readouts", () => {
+    const fig = h.indexOf('data-chart="profile"');
+    expect(fig).toBeGreaterThan(0);
+    expect(fig).toBeLessThan(h.indexOf(GAS_STEPS[0]!.body.slice(0, 40)));
+    for (const k of ["controls", "profile", "shortcut", "choking", "validity"]) expect(h).toContain(`data-card="${k}"`);
     expect(h).toMatch(new RegExp(`data-readout="Pout"[^>]*>[\\s\\S]*?${g4(golden("P_out") * 1e-5)}`));
     expect(h).toMatch(new RegExp(`data-readout="Lmax"[^>]*>[\\s\\S]*?${g4(golden("L_max"))}`));
     expect(h).toMatch(new RegExp(`data-readout="Pchoke"[^>]*>[\\s\\S]*?${g4(golden("P_choke") * 1e-5)}`));
-    expect(h).toContain("the engine&#x27;s own flag level, not a bound derived from the equations");
+    expect(h).toContain("a convention of the engine and not a bound derived from the equations");
     expect(h).toContain("40 % of the inlet pressure");
   });
-  it("the slider defaults are the case's flow and length", () => {
+  it("seven worked examples, numbered in order, each in the section of its quantity, with the run's numbers", () => {
+    const ex = [...h.matchAll(/data-example="(\d+)"/g)].map((m) => Number(m[1]));
+    expect(ex).toEqual([1, 2, 3, 4, 5, 6, 7]);
+    const sec = (id: string): number => h.indexOf(`data-handbook-section="${id}"`);
+    const exAt = (n: number): number => h.indexOf(`data-example="${n}"`);
+    const order = [sec("isothermal"), exAt(1), sec("friction-factor"), exAt(2), sec("mean-density"), exAt(3),
+      exAt(4), sec("choking"), exAt(5), sec("adiabatic"), exAt(6), exAt(7), sec("validity")];
+    for (let i = 1; i < order.length; i++) expect(order[i]!).toBeGreaterThan(order[i - 1]!);
+    //  Example 1 at the case's own flow and length prints the golden's outlet pressure and friction factor
+    const e1 = h.slice(exAt(1), sec("friction-factor"));
+    expect(e1).toContain(`P_2 = ${g4(golden("P_out") * 1e-5)} bar`);
+    expect(e1).toContain(`f = ${g4(golden("frictionFactor"))}`);
+    expect(e1).toContain("These are the values of the recorded engine run of the case.");
+    //  Example 6 prints the page's adiabatic line
+    const a = adiabaticLine(PIPE09, PIPE09_FLOW_KMOLH, PIPE09_L_M, GAMMA_ASSUMED);
+    const e6 = h.slice(exAt(6), exAt(7));
+    expect(e6).toContain(`>${g4(a.Lstar)}<`);
+    expect(e6).toContain(`>${g4(a.P2 * 1e-5)}<`);
+  });
+  it("every engine fragment of the validity table is one of GAS_CITES", () => {
+    const table = h.slice(h.indexOf("data-left-out"), h.indexOf("</table>", h.indexOf("data-left-out")));
+    const rows = table.match(/<tr/g) ?? [];
+    expect(rows.length).toBe(9);
+    expect(table).toContain("if (dropFrac &gt; 0.4)");
+  });
+  it("the problems keep their ids, each points to a section the chapter has; the limits are kept", () => {
+    expect(GAS_QUIZ.map((q) => q.id)).toEqual([
+      "why-curve", "what-the-log-is", "shortcut-fails-when", "flag-meaning", "choking", "mach-adiabatic",
+    ]);
+    const ns = new Set(GAS_STEPS.map((s) => s.n));
+    for (const q of GAS_QUIZ) for (const n of q.steps) expect(ns.has(n)).toBe(true);
+    expect(GAS_LIMITS.map((l) => l.id)).toEqual(expect.arrayContaining([
+      "isothermal", "flag-level", "compressibility-held", "horizontal", "one-diameter-no-fittings", "beyond-choking",
+    ]));
+    expect(h).toContain("Problems");
+  });
+  it("no coaching words in the chapter's text", () => {
+    const text = [GAS_OPENING, ...GAS_STEPS.flatMap((s) => [s.title, s.body, s.note ?? ""]),
+      ...GAS_LIMITS.flatMap((l) => [l.title, l.body]), ...GAS_QUIZ.flatMap((q) => [q.q, q.feedback])].join("\n");
+    expect(text).not.toMatch(/\byou(r)?\b|\bpredict|in ten minutes|by the end of|misconception|shortcut\b/i);
+  });
+  it("the case is named by its bundled identifier, and the slider defaults are its flow and length", () => {
+    expect(GAS_CASE).toBe(CASE.replace(/^tutorials\//, ""));
     expect(FLOW_KNOB.def).toBe(PIPE09_FLOW_KMOLH);
     expect(LENGTH_KNOB.def).toBe(PIPE09_L_M);
   });

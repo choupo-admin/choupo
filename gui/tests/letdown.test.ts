@@ -49,6 +49,7 @@ import { fileURLToPath } from "node:url";
 
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { MantineProvider } from "@mantine/core";
 import { describe, expect, it } from "vitest";
 
 import { methodCase } from "../src/case/methodRun.js";
@@ -68,11 +69,13 @@ import {
   ValveProfileDrawing,
 } from "../src/ui/methods/letdownDrawings.js";
 import {
-  LETDOWN_LIMITS, LETDOWN_SOURCES, LETDOWN_STEPS,
+  LETDOWN_CITES, LETDOWN_LIMITS, LETDOWN_OPENING, LETDOWN_QUIZ, LETDOWN_SOURCES, LETDOWN_STEPS,
 } from "../src/ui/methods/letdownLesson.js";
 import { OVERPRESSURE_STEPS } from "../src/ui/methods/overpressureLesson.js";
 import { texParses } from "../src/ui/methods/lessonTex.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
+import { chapterSlug } from "../src/ui/methods/chapters.js";
+import { LetdownTool } from "../src/ui/methods/LetdownTool.js";
 import { witnessOutput } from "./witnessRead.js";
 import { readCaseRecord } from "./caseRecordRead.js";
 
@@ -111,6 +114,144 @@ function compositionOf(propsDict: string, op: string): { [c: string]: number } {
 const scalar = (text: string, key: string): number =>
   Number(new RegExp(`^${key}\\s+([-+0-9.eE]+)`, "m").exec(text)![1]);
 
+/** The chapter keys of the page before it became a handbook chapter (C535),
+ *  each with the TITLE of the section that now treats its subject.  The
+ *  architect copies this table into CHAPTER_ALIASES (chapters.ts) as
+ *  old key -> chapterSlug(title); the test below holds every title to a
+ *  heading the rendered page has. */
+const OLD_CHAPTER_KEYS: Readonly<Record<string, string>> = {
+  "the-question": "Letdown case and pressure profile",
+  "try-it-with-the-engine": "Letdown case and pressure profile",
+  "what-you-see": "Staged pressure reduction",
+  "why-it-goes-wrong": "Noise",
+  "check-your-understanding": "Problems",
+  "part-1-one-letdown-with-the-engine-running": "Isenthalpic expansion",
+  "part-2-gas-choked-flow": "Choked flow of a gas in a nozzle",
+  "part-3-liquid-the-vena-contracta": "Pressure recovery and the vena contracta",
+  "part-4-how-industry-takes-the-drop": "Staged pressure reduction",
+  "part-5-noise": "Noise",
+  "the-letdown-run-by-the-engine": "Letdown case and pressure profile",
+  "the-purge-letdown-how-far-past-the-choke": "Choked flow of a gas in a control valve",
+  "the-second-throttle-where-the-vena-contracta-sits": "Pressure recovery and the vena contracta",
+  "the-stages-slider": "Staged pressure reduction",
+  "what-a-turbine-would-take-back": "Energy recovery: hydraulic turbine and expander",
+  "the-three-valves-in-decibels-against-each-other": "Noise",
+  "a-letdown-is-a-throttle-and-a-throttle-keeps-the-enthalpy": "Isenthalpic expansion",
+  "what-the-liquid-does-first-the-gas-it-held-then-the-ammonia-itself":
+    "Flashing of a liquid and the vapour fraction at the outlet",
+  "the-volume-why-the-outlet-is-the-problem": "Volumetric flow and line velocity at the outlet",
+  "choked-flow-the-mass-flow-stops-rising-when-the-throat-is-sonic": "Choked flow of a gas in a nozzle",
+  "in-a-valve-the-choke-is-set-by-the-factor-x-t": "Choked flow of a gas in a control valve",
+  "past-the-choke-more-pressure-drop-buys-no-mass-flow": "Joule-Thomson temperature change of a gas",
+  "in-a-liquid-valve-the-lowest-pressure-is-not-at-the-outlet": "Pressure recovery and the vena contracta",
+  "cavitation-vapour-that-forms-and-then-collapses": "Cavitation",
+  "flashing-vapour-that-stays": "Flashing in the valve",
+  "a-liquid-valve-chokes-too": "Choked flow of a liquid",
+  "take-the-drop-in-stages": "Staged pressure reduction",
+  "tortuous-paths-and-drilled-cages": "Multi-stage trims: drilled cages and tortuous paths",
+  "where-the-valve-stands-and-a-second-restriction": "Installation of a flashing valve and restrictions in series",
+  "recover-the-energy-instead-of-dissipating-it": "Energy recovery: hydraulic turbine and expander",
+  "noise-a-very-small-fraction-of-a-large-power": "Noise",
+  "when-the-valve-passes-gas-it-was-not-sized-for": "Gas blow-by through a liquid letdown valve",
+};
+/** The titles the page had as steps, in step order 1..16 (the keys above are their slugs). */
+const OLD_STEP_TITLES: readonly string[] = [
+  "A letdown is a throttle, and a throttle keeps the enthalpy",
+  "What the liquid does: first the gas it held, then the ammonia itself",
+  "The volume: why the outlet is the problem",
+  "Choked flow: the mass flow stops rising when the throat is sonic",
+  "In a valve, the choke is set by the factor x_T",
+  "Past the choke, more pressure drop buys no mass flow",
+  "In a liquid valve the lowest pressure is not at the outlet",
+  "Cavitation: vapour that forms, and then collapses",
+  "Flashing: vapour that stays",
+  "A liquid valve chokes too",
+  "Take the drop in stages",
+  "Tortuous paths and drilled cages",
+  "Where the valve stands, and a second restriction",
+  "Recover the energy instead of dissipating it",
+  "Noise: a very small fraction of a large power",
+  "When the valve passes gas it was not sized for",
+];
+
+describe("letdown: a handbook chapter (C535)", () => {
+  const src = readFileSync(new URL("../src/ui/methods/LetdownTool.tsx", import.meta.url), "utf-8");
+  const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(LetdownTool)));
+  const headings = [...html.matchAll(/<h([45])[^>]*>(.*?)<\/h\1>/g)]
+    .map((m) => m[2]!.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&#x27;/g, "'"));
+  it("takes the handbook form: no lead, no prediction gate, no anchor tag", () => {
+    expect(src).toMatch(/form: "handbook"/);
+    expect(src).not.toMatch(/\blead[,:]|gate\(|data-waits-for-prediction|kind: "predict"|anchor:/);
+    expect(html).toContain("data-handbook-opening");
+    expect(html).not.toContain("data-lesson-anchor-tag");
+  });
+  it("opens on its summary, then the figure and its controls, before any other section", () => {
+    expect(LETDOWN_OPENING).toMatch(/enthalpy unchanged/);
+    expect(html.indexOf("data-handbook-opening")).toBeLessThan(html.indexOf("data-letdown-figure"));
+    expect(html.indexOf("data-letdown-figure")).toBeLessThan(html.indexOf('data-handbook-section="isenthalpic"'));
+    expect(html).toContain("data-opening-number");
+  });
+  it("one section per quantity or method, titled by it, in this order", () => {
+    const h4 = [...html.matchAll(/<h4[^>]*>(.*?)<\/h4>/g)].map((m) => m[1]!.replace(/<[^>]+>/g, ""));
+    expect(h4).toEqual([
+      "Letdown case and pressure profile",
+      "Isenthalpic expansion",
+      "Flashing of a liquid and the vapour fraction at the outlet",
+      "Volumetric flow and line velocity at the outlet",
+      "Choked flow of a gas in a nozzle",
+      "Choked flow of a gas in a control valve",
+      "Joule-Thomson temperature change of a gas",
+      "Pressure recovery and the vena contracta",
+      "Cavitation",
+      "Flashing in the valve",
+      "Choked flow of a liquid",
+      "Staged pressure reduction",
+      "Multi-stage trims: drilled cages and tortuous paths",
+      "Installation of a flashing valve and restrictions in series",
+      "Energy recovery: hydraulic turbine and expander",
+      "Noise",
+      "Gas blow-by through a liquid letdown valve",
+      "Sources, and how each was reached",
+      "Problems",
+      "Limits and sources",
+    ]);
+  });
+  it("thirteen worked examples, numbered in reading order, each where its quantity is defined", () => {
+    const ex = [...html.matchAll(/<h5[^>]*>Example (\d+)\. /g)].map((m) => Number(m[1]));
+    expect(ex).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]);
+    expect(html.indexOf('data-example="6"')).toBeGreaterThan(html.indexOf('data-handbook-section="joule-thomson"'));
+    expect(html.indexOf('data-example="6"')).toBeLessThan(html.indexOf('data-handbook-section="vena-contracta"'));
+  });
+  it("every old chapter key leads to a heading the page has", () => {
+    const keys = new Set(headings.map(chapterSlug));
+    for (const [old, title] of Object.entries(OLD_CHAPTER_KEYS)) {
+      expect(keys.has(chapterSlug(title)), `${old} -> ${title}`).toBe(true);
+      expect(old).not.toMatch(/does-not|refuses|cannot|no-longer/);
+    }
+    for (const t of OLD_STEP_TITLES) expect(OLD_CHAPTER_KEYS[chapterSlug(t)], t).toBeDefined();
+  });
+  it("is written as a handbook: no second person, no coaching, no numbered cross-references", () => {
+    const text = [LETDOWN_OPENING,
+      ...LETDOWN_STEPS.map((s) => `${s.title} ${s.body} ${s.note ?? ""} ${(s.where ?? []).map((w) => w.means).join(" ")}`),
+      ...LETDOWN_LIMITS.map((l) => `${l.title} ${l.body}`),
+      ...LETDOWN_QUIZ.map((q) => `${q.q} ${q.options.join(" ")} ${q.feedback}`)].join(" ");
+    expect(text).not.toMatch(/\b(you|your|yours)\b/i);
+    expect(text).not.toMatch(/\bstep \d|\bPart \d|by the end of|in ten minutes|misconception|your prediction|predict first/i);
+    expect(src).not.toMatch(/>[^<{]*\b(you|your)\b/i);
+  });
+  it("keeps the ids other files name: the sixteen subjects by step number, the quiz, the limits", () => {
+    expect(LETDOWN_STEPS.map((s) => s.n)).toEqual([17, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]);
+    expect(LETDOWN_QUIZ.map((q) => q.id)).toEqual(["isenthalpic", "volume", "choked-gas",
+      "vena-contracta", "flashing-vs-cavitation", "staging"]);
+    expect(LETDOWN_LIMITS.map((l) => l.id)).toEqual(["not-a-design", "standards-unread",
+      "no-valve-sizing", "density", "homogeneous", "dissolved-gas", "staging"]);
+  });
+  it("names its cases by their bundled identifiers, never with a tutorials/ prefix", () => {
+    expect(src).not.toMatch(/tutorials\//);
+    expect(LETDOWN_STEPS.map((s) => s.body).join(" ")).not.toMatch(/tutorials\//);
+  });
+});
+
 describe("letdown: the shelf, the kind and the links", () => {
   const t = METHOD_TOOLS.find((m) => m.id === "letdown");
   it("is a live construction on the Hydraulics & control shelf", () => {
@@ -129,7 +270,11 @@ describe("letdown: the shelf, the kind and the links", () => {
     const back = OVERPRESSURE_STEPS.filter((s) => s.leadsTo?.tool === "letdown");
     expect(back.map((s) => s.n)).toEqual([8]);
     expect(t?.label.toLowerCase()).toContain(back[0]!.leadsTo!.toolLabel.toLowerCase());
-    expect(LETDOWN_STEPS.map((s) => s.title)).toContain(back[0]!.leadsTo!.stepTitle);
+    //  The link names a section this chapter has: by its title, or, until the
+    //  linking page is re-pointed, by an old chapter key of OLD_CHAPTER_KEYS.
+    const want = back[0]!.leadsTo!.stepTitle;
+    const titles = LETDOWN_STEPS.map((s) => s.title);
+    expect(titles.includes(want) || titles.includes(OLD_CHAPTER_KEYS[chapterSlug(want)] ?? "")).toBe(true);
   });
   it("the page links to the overpressure and pump-system tools", () => {
     const src = tree("gui/src/ui/methods/LetdownTool.tsx");
@@ -436,10 +581,10 @@ describe("letdown: the C70 review, held", () => {
   });
   it("a valve conserves h; no pressure energy is degraded into internal energy", () => {
     expect(lesson).not.toMatch(/degraded/);
-    expect(LETDOWN_STEPS[0]!.body).toMatch(/availability/);
+    expect(LETDOWN_STEPS.find((s) => s.n === 1)!.body).toMatch(/availability/);
   });
   it("choking limits the MASS FLOW, and the valve does not choke 'later' as a rule", () => {
-    expect(LETDOWN_STEPS.find((s) => s.n === 4)!.title).toMatch(/mass flow/);
+    expect(LETDOWN_STEPS.find((s) => s.n === 4)!.body).toMatch(/the mass flow is limited, not the velocity/);
     expect(lesson + page).not.toMatch(/chokes later|choke comes later/);
   });
   it("cites the ISA documents as ISA lists them, and the EU values as daily L_EX,8h", () => {
@@ -468,27 +613,18 @@ describe("letdown: the lesson text", () => {
       for (const w of s.where ?? []) expect(texParses(w.sym), `step ${s.n} ${w.sym}`).toBe(true);
     }
   });
-  it("every engine citation lands on the line it names", () => {
-    //  What each cited line must say.  A citation not in this map fails: a
-    //  new one is added here, with the words it is cited for.
-    const expectAt: { [cite: string]: string } = {
-      "src/unitOperations/valve/Valve.H:32": "isenthalpic",
-      "src/unitOperations/valve/Valve.cpp:161": "flashState::specifiedFlash(thermo, z, spec",
-      "src/unitOperations/valve/Valve.cpp:234": "HOMOGENEOUS, NO SLIP",
-      "src/thermo/ThermoPackage.cpp:2661": "ThermoPackage::density",
-      "src/unitOperations/flash/StreamEquilibrium.H:1464": "inline scalar priceState(",
-      "src/propertyOps/PropertyPoint.cpp:89": "Cp_ig / (Cp_ig - constant::R)",
-      "src/propertyOps/PropertyEvaluator.cpp:168": "thermo.Psat(i, T)",
-    };
+  it("every engine statement is held by a fragment of the file it names (no line numbers)", () => {
     const text = LETDOWN_STEPS.map((s) => `${s.body} ${s.note ?? ""}`).join(" ");
-    const cites = [...text.matchAll(/(src\/[A-Za-z0-9_/]+\.(?:H|cpp)):(\d+)/g)];
-    expect(cites.length).toBeGreaterThanOrEqual(7);
-    for (const m of cites) {
-      const key = `${m[1]}:${m[2]}`;
-      expect(expectAt[key], `uncatalogued citation ${key}`).toBeDefined();
-      const line = tree(m[1]!).split("\n")[Number(m[2]) - 1] ?? "";
-      expect(line, key).toContain(expectAt[key]!);
-    }
+    //  the prose names files, never lines
+    expect(text).not.toMatch(/\.(?:H|cpp):\d+/);
+    const named = new Set([...text.matchAll(/src\/[A-Za-z0-9_/]+\.(?:H|cpp)/g)].map((m) => m[0]));
+    expect(named.size).toBeGreaterThanOrEqual(5);
+    const cited = new Set(Object.values(LETDOWN_CITES).map((c) => c.file));
+    //  every file the prose names carries at least one held fragment, and the reverse
+    for (const f of named) expect(cited.has(f), `no fragment holds ${f}`).toBe(true);
+    for (const f of cited) expect(named.has(f), `${f} is cited and never named`).toBe(true);
+    for (const [id, c] of Object.entries(LETDOWN_CITES))
+      expect(tree(c.file).includes(c.contains), `${id}: ${c.file} no longer holds its fragment`).toBe(true);
   });
   it("names each source it leans on, and says which were not read", () => {
     const ids = LETDOWN_SOURCES.map((s) => s.id);

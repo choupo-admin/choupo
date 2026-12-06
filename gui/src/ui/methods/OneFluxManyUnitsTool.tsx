@@ -27,26 +27,29 @@ License
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  OneFluxManyUnitsTool — the EduTool `one-flux-many-units` (DEV.md 4c C401).
+  OneFluxManyUnitsTool — the EduTool `one-flux-many-units` (DEV.md 4c C401),
+  a handbook chapter (C535, docs/design/c535-handbook-chapter.md).
 
-  The student's task, in one sentence: "I have a film coefficient from a
+  The reader's task, in one sentence: "I have a film coefficient from a
   correlation, a Henry's-law constant from a table and a flux to compute:
   which form is each one in, how do I get the form my equation needs, and
   what changes when the gas reacts in the liquid?"
 
-  Seven steps, each followed by the panel that answers it: a converter of
-  film coefficients, the table of who calls what, a Henry's-law converter,
-  the overall coefficient, its failure on Seader's curved SO2 line, the
-  Hatta number and the enhancement factor on a log plot, and six exercises
-  with their worked solutions hidden until asked.  ALL OF IT IS THIS PAGE'S
-  ARITHMETIC (gui/src/case/oneFluxManyUnits.ts), every panel marked so; the
-  engine is cited where it uses one of the forms, never run.  The plot, the
-  panel and the table wrapper are the isotherm page's, imported.
+  The chapter opens on the two-film construction on the x-y diagram (Seader's
+  SO2 example, with its control), then one section per quantity: the film
+  coefficients and their converter, the stagnant component, Henry's-law
+  constants and their converter, the overall coefficient, the curved
+  equilibrium line, a reaction in the liquid film, and the flux laws of the
+  engine's own unit operations.  Six worked examples stand where their
+  quantity is defined.  ALL OF IT IS THIS PAGE'S ARITHMETIC
+  (gui/src/case/oneFluxManyUnits.ts), every panel marked so; the engine is
+  cited by source file where it forms one of the relations, never run.  The
+  plot, the panel and the table wrapper are the isotherm page's, imported.
 \*---------------------------------------------------------------------------*/
 
 import { useMemo, useState } from "react";
 import {
-  Alert, Anchor, Box, Button, Group, NumberInput, Select, Slider, Stack, Table, Text,
+  Alert, Anchor, Box, Button, Group, NumberInput, Select, Slider, Stack, Table, Text, Title,
 } from "@mantine/core";
 
 import { guideUrl, openGuide } from "../../help/guideLinks.js";
@@ -59,8 +62,11 @@ import {
   type FilmState, type FormId, type HenryForm, type ReactiveInput,
 } from "../../case/oneFluxManyUnits.js";
 import { Panel, Wide, XYPlot } from "./AdsorptionIsothermsTool.js";
-import { LessonDocument, type LessonDoc } from "./lessonDocument.js";
-import { NOTATION_ROWS, OFMU_ENGINE_SCOPE, OFMU_LIMITS, OFMU_QUIZ, OFMU_STEPS, OFMU_TASK } from "./oneFluxManyUnitsLesson.js";
+import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
+import { OriginMark } from "./origin.js";
+import {
+  FLUX_HOMES, NOTATION_ROWS, OFMU_LIMITS, OFMU_OPENING, OFMU_QUIZ, OFMU_STEPS,
+} from "./oneFluxManyUnitsLesson.js";
 
 /** The Theory Guide section that writes the engine's own film equations. */
 export const THEORY_ANCHOR = "sec:rateBasedSegment";
@@ -86,7 +92,7 @@ function ShareBar({ label, share, color }: { label: string; share: number; color
   );
 }
 
-// ---- 1. the film-coefficient converter ---------------------------------------------
+// ---- the film-coefficient converter ---------------------------------------------
 
 function FilmConverter(): JSX.Element {
   const [form, setForm] = useState<FormId>("kp");
@@ -116,9 +122,9 @@ function FilmConverter(): JSX.Element {
 
   return (
     <Panel title="convert a film coefficient" origin={["page", "assumption"]}
-      originNote="the conversions of step 1 and the drift factor of step 2, by this page, on the coefficient and the state you type (the defaults are Seader's Example 3.18 gas coefficient; a = 100 m²/m³ is this page's illustrative value)">
+      originNote="the conversions between the forms and the drift factor of the stagnant component, by this page, on the coefficient and the state entered (the defaults are the gas coefficient of Seader's Example 3.18; a = 100 m²/m³ is this chapter's illustrative value)">
       <Group gap="sm" align="flex-end" wrap="wrap">
-        <Select label="the form you have" allowDeselect={false} value={form} w={260}
+        <Select label="given form" allowDeselect={false} value={form} w={260}
           onChange={(v) => {
             if (!v) return;
             const f = v as FormId;
@@ -175,8 +181,8 @@ function FilmConverter(): JSX.Element {
           <Text size="xs" c="dimmed">
             The drift factor: ({phase === "gas" ? "y" : "x"}_B)_LM = log mean of {sig(1 - num(ybS))} and{" "}
             {sig(1 - num(yiS))} = {sig(drift)}.  Taylor and Kooijman&apos;s logarithm (their Eq. 3.82) over the
-            ordinary driving force gives {sig(ratio)}; 1/(y_B)_LM = {sig(1 / drift)}: the same number, as step 2
-            derives.
+            ordinary driving force gives {sig(ratio)}; 1/(y_B)_LM = {sig(1 / drift)}: the same number, as the
+            section on the stagnant component derives.
           </Text>
         </>
       )}
@@ -188,14 +194,14 @@ function FilmConverter(): JSX.Element {
 
 function NotationTable(): JSX.Element {
   return (
-    <Panel title="who calls what" origin="reference"
-      originNote="each cell read in the source at the equation it names; the Choupo column at the cited line">
+    <Panel title="notation by source" origin="reference"
+      originNote="each cell read in the source at the equation it names; the engine's column in the file it names">
       <Wide>
         <Table fz="xs" striped withTableBorder style={{ minWidth: 900 }}>
           <Table.Thead><Table.Tr>
-            <Table.Th>quantity</Table.Th><Table.Th>this page</Table.Th><Table.Th>Treybal (1980)</Table.Th>
+            <Table.Th>quantity</Table.Th><Table.Th>this chapter</Table.Th><Table.Th>Treybal (1980)</Table.Th>
             <Table.Th>Seader et al. (2016)</Table.Th><Table.Th>Missen et al. (1999)</Table.Th>
-            <Table.Th>Taylor and Kooijman (2014)</Table.Th><Table.Th>Choupo&apos;s code</Table.Th>
+            <Table.Th>Taylor and Kooijman (2014)</Table.Th><Table.Th>the engine&apos;s code</Table.Th>
           </Table.Tr></Table.Thead>
           <Table.Tbody>
             {NOTATION_ROWS.map((r) => (
@@ -208,16 +214,11 @@ function NotationTable(): JSX.Element {
           </Table.Tbody>
         </Table>
       </Wide>
-      <Text size="xs" c="dimmed">
-        Before you use a coefficient from a book or a correlation, find its driving force in the equation that
-        defines it, not in its letter: the same letter means different things in two books, and in two chapters of
-        one book.
-      </Text>
     </Panel>
   );
 }
 
-// ---- 3. the Henry converter ----------------------------------------------------------------
+// ---- the Henry converter ----------------------------------------------------------------
 
 function HenryConverter(): JSX.Element {
   const [preset, setPreset] = useState<string>("O2");
@@ -245,12 +246,12 @@ function HenryConverter(): JSX.Element {
 
   return (
     <Panel title="convert a Henry's-law constant" origin={["page", "reference", "assumption"]}
-      originNote="Sander's definitions and dilute conversions (Eqs. 1-16) evaluated by this page; the presets are Sander's Table 6 values; T, P, ρ_w and M_w are yours (the defaults are Sander's)">
+      originNote="Sander's definitions and dilute conversions (Eqs. 1-16) evaluated by this page; the presets are Sander's Table 6 values; T, P, ρ_w and M_w are set by the reader (the defaults are Sander's)">
       <Group gap="sm" align="flex-end" wrap="wrap">
         <Select label="gas" allowDeselect={false} value={preset} onChange={(v) => { if (v) choose(v); }} w={250}
           data={[...SANDER_EXAMPLES.map((x) => ({ value: x.id, label: `${x.name} (Sander 2015, p. ${x.page})` })),
-            { value: "own", label: "your own constant" }]} />
-        <Select label="the variant you have" allowDeselect={false} value={form} w={250}
+            { value: "own", label: "another constant" }]} />
+        <Select label="given variant" allowDeselect={false} value={form} w={250}
           onChange={(v) => { if (v) { const f = v as HenryForm; setForm(f); setUnit(HENRY_UNITS[f][0]!.id); setPreset("own"); } }}
           data={HENRY_FORMS.map((f) => ({ value: f, label: `${HENRY_INFO[f].plain} = ${HENRY_INFO[f].defn} (${HENRY_INFO[f].kind})` }))} />
       </Group>
@@ -298,7 +299,7 @@ function HenryConverter(): JSX.Element {
           </Text>
           {preset === "O2" && (
             <Text size="sm">
-              Choupo&apos;s oxygen record (data/standards/parameters/Henry/O2-water.dat) stores H_ref ={" "}
+              The engine&apos;s oxygen record (data/standards/parameters/Henry/O2-water.dat) stores H_ref ={" "}
               {sig(CHOUPO_O2_HREF_PA, 3)} Pa as p/x, which Sander writes K_H^px; Sander&apos;s first oxygen row
               converts to {sig(all.KHpx, 3)} Pa ({sig(100 * (CHOUPO_O2_HREF_PA / all.KHpx - 1), 2)} % apart).  His oxygen
               rows run from 1.2×10⁻⁵ to 1.3×10⁻⁵ mol/(m³ Pa), which is {sig(fromHcp(1.3e-5, T_STD).KHpx, 3)} to{" "}
@@ -311,7 +312,7 @@ function HenryConverter(): JSX.Element {
   );
 }
 
-// ---- 4. the overall coefficient -------------------------------------------------------------
+// ---- the overall coefficient -------------------------------------------------------------
 
 function OverallPanel(): JSX.Element {
   const [kyS, setKy] = useState<number | string>(8.1);
@@ -331,7 +332,7 @@ function OverallPanel(): JSX.Element {
   const oc = okC ? overallConcentration(kp, kL, H) : null;
   return (
     <Panel title="the overall coefficient and the controlling film" origin={["page", "assumption"]}
-      originNote="Treybal Eqs. 5.7-5.11 and Seader Eqs. 3-187, 3-191 by this page; the defaults are Seader's Example 3.18 (a) and exercise 4's values">
+      originNote="Treybal Eqs. 5.7-5.11 and Seader Eqs. 3-187, 3-191 by this page; the defaults are Seader's Example 3.18 (a) and the values of Example 4">
       <Text size="sm" fw={600}>Mole fractions (one chord slope m, from (x_b, y*) to (x*, y_b))</Text>
       <Group gap="sm" align="flex-end" wrap="wrap">
         <NumberInput label="k_y, kmol/(h m²)" value={kyS} onChange={setKy} min={0} decimalScale={6} w={140} />
@@ -351,13 +352,13 @@ function OverallPanel(): JSX.Element {
             N = K_x (x* − x_b) = {sig(o.Kx)} × ({sig(xs)} − {sig(xb)}) = <b>{sig(o.Kx * (xs - xb))}</b>
             {xs - xb < 0 ? " (negative: the liquid gives A to the gas; this is stripping)" : ""}.  The same flux
             as K_y (y_b − y*) with the fictitious y* = y_b − m (x* − x_b) = {sig(yb - m * (xs - xb))}: m is the
-            CHORD from (x_b, y*) to (x*, y_b), not the line y = m x through the origin.
+            chord from (x_b, y*) to (x*, y_b), not the line y = m x through the origin.
           </Text>
           <ShareBar label="gas film" share={o.gasShare} color={BLUE} />
           <ShareBar label="liquid film" share={o.liquidShare} color={ORANGE} />
           <Text size="sm">
             {o.controlling === "both" ? "Neither film holds 90 % of the resistance: both matter."
-              : `The ${o.controlling} film controls (90 % or more of the resistance, this page's line).`}
+              : `The ${o.controlling} film controls (90 % or more of the resistance, this chapter's threshold).`}
           </Text>
         </>
       )}
@@ -379,29 +380,58 @@ function OverallPanel(): JSX.Element {
   );
 }
 
-// ---- 5. the curved line ------------------------------------------------------------------
+// ---- the two-film figure, and the slopes on the curved line -----------------------------
 
-function CurvedPanel(): JSX.Element {
-  const [logScale, setLogScale] = useState<number>(0);   // log10 of the k_y multiplier
+const K_Y_MARKS = [{ value: -2, label: "× 0.01" }, { value: -1, label: "× 0.1" }, { value: 0, label: "Seader" }, { value: 1, label: "× 10" }];
+
+/** The chapter's figure: the two-film construction on the x-y diagram, with its control. */
+function TwoFilmFigure({ logScale, setLogScale }: { logScale: number; setLogScale: (v: number) => void }): JSX.Element {
   const scale = Math.pow(10, logScale);
   const d = useMemo(() => curvedDemo(scale), [scale]);
-  const err = (n: number): string => `${n >= d.N ? "+" : ""}${sig(100 * (n / d.N - 1), 2)} %`;
   const xs = Array.from({ length: 80 }, (_, k) => (0.0032 * k) / 79);
   return (
-    <Panel title="a curved equilibrium line: SO₂ into water at 50 °C and 2 atm" origin={["page", "reference"]}
-      originNote="Seader's equilibrium fit, coefficients and bulk compositions (Example 3.18, pp. 79-80); the interface and every estimate solved by this page">
+    <Panel title="the two films on the x-y diagram: SO₂ into water at 50 °C and 2 atm" origin={["page", "reference"]}
+      originNote="Seader's equilibrium fit, coefficients and bulk compositions (Example 3.18, pp. 79-80); the interface, the flux and the chords solved by this page at the gas coefficient set by the control">
       <Text size="sm">
-        Bulk gas y_b = {SO2.yb}, bulk liquid x_b = {SO2.xb}; k_x = {sig(SO2.kx, 3)} and k_y = {sig(SO2.ky, 4)} kmol/(h m²)
-        in Seader&apos;s case.  Multiply k_y to weaken or strengthen the gas film:
+        Total pressure 2 atm, temperature 50 °C; mole fractions on both axes.  Bulk gas y_b = {SO2.yb}, bulk liquid
+        x_b = {SO2.xb}; k_x = {sig(SO2.kx, 3)} and k_y = {sig(SO2.ky, 4)} kmol/(h m²) in Seader&apos;s case.  Multiplier
+        of the gas film coefficient k_y:
       </Text>
       <Box px={6}>
         <Slider min={-2} max={1} step={0.05} value={logScale} onChange={setLogScale} label={(v) => `× ${sig(Math.pow(10, v), 3)}`}
-          marks={[{ value: -2, label: "× 0.01" }, { value: -1, label: "× 0.1" }, { value: 0, label: "Seader" }, { value: 1, label: "× 10" }]} />
+          marks={K_Y_MARKS} />
       </Box>
-      <Text size="sm" mt={14}>
+      <XYPlot ariaLabel="the SO2 equilibrium curve, a straight Henry line, the bulk point, the interface and the two fictitious equilibria"
+        xLabel="x, mole fraction SO₂ in the liquid" yLabel="y, mole fraction SO₂ in the gas"
+        series={[
+          { name: "equilibrium, Seader's fit", color: TEXT, line: xs.map((x): XY => [x, so2y(x)]) },
+          { name: "straight Henry line, slope 29.74", color: INK, dash: "6 4", line: xs.map((x): XY => [x, SO2.a * x]) },
+          { name: "film line from the bulk point to the interface, slope −k_x/k_y", color: BLUE, line: [[SO2.xb, SO2.yb], [d.xi, d.yi]] },
+          { name: "bulk point (x_b, y_b)", color: ORANGE, points: [[SO2.xb, SO2.yb]] },
+          { name: "interface (x_i, y_i)", color: GREEN, points: [[d.xi, d.yi]] },
+          { name: "x* on the curve, and on the straight line", color: VIOLET, points: [[so2x(SO2.yb), SO2.yb], [d.xStarDilute, SO2.yb]] },
+          { name: "y* (in equilibrium with x_b)", color: AMBER, points: [[SO2.xb, d.yStar]] },
+        ]} />
+      <Text size="sm">
         k_y = {sig(d.ky, 4)} kmol/(h m²).  The interface, solved on the curve: x_i = {sig(d.xi)}, y_i = {sig(d.yi)};
-        the exact flux N = k_x (x_i − x_b) = <b>{sig(d.N)} kmol/(h m²)</b>.  The two chords: m′ = {sig(d.mChordCM)},
-        m″ = {sig(d.mChordMD)}; with m″, Treybal&apos;s Eq. 5.9 returns the exact flux ({sig(d.NfromChord)}).
+        the flux N = k_x (x_i − x_b) = <b>{sig(d.N)} kmol/(h m²)</b>.  The two chords: m′ = {sig(d.mChordCM)},
+        m″ = {sig(d.mChordMD)}; with m″, Treybal&apos;s Eq. 5.9 returns the same flux ({sig(d.NfromChord)}).
+      </Text>
+    </Panel>
+  );
+}
+
+/** Three overall coefficients on three slopes, against the exact flux, at the figure's k_y. */
+function SlopeTable({ logScale }: { logScale: number }): JSX.Element {
+  const scale = Math.pow(10, logScale);
+  const d = useMemo(() => curvedDemo(scale), [scale]);
+  const err = (n: number): string => `${n >= d.N ? "+" : ""}${sig(100 * (n / d.N - 1), 2)} %`;
+  return (
+    <Panel title="overall coefficients on a curved equilibrium line" origin={["page", "reference"]}
+      originNote="Seader's equilibrium fit, coefficients and bulk compositions (Example 3.18, pp. 79-80); the interface and every estimate solved by this page">
+      <Text size="sm">
+        At the gas coefficient set in the figure of the two-film model, k_y = {sig(d.ky, 4)} kmol/(h m²)
+        (× {sig(scale, 3)} of Seader&apos;s): exact flux N = <b>{sig(d.N)} kmol/(h m²)</b>.
       </Text>
       <Wide>
         <Table fz="xs" striped withTableBorder style={{ minWidth: 460 }}>
@@ -422,22 +452,11 @@ function CurvedPanel(): JSX.Element {
         (p. 80); the page computes from his unrounded curve, so its average slope is {sig(d.mAverage, 3)} where the book,
         from y* rounded to 0.0365, prints 49.7.
       </Text>
-      <XYPlot ariaLabel="the SO2 equilibrium curve, a straight Henry line, the bulk point, the interface and the two fictitious equilibria"
-        xLabel="x, mole fraction SO₂ in the liquid" yLabel="y, mole fraction SO₂ in the gas"
-        series={[
-          { name: "equilibrium, Seader's fit", color: TEXT, line: xs.map((x): XY => [x, so2y(x)]) },
-          { name: "straight Henry line, slope 29.74", color: INK, dash: "6 4", line: xs.map((x): XY => [x, SO2.a * x]) },
-          { name: "film line from the bulk point to the interface", color: BLUE, line: [[SO2.xb, SO2.yb], [d.xi, d.yi]] },
-          { name: "bulk point (x_b, y_b)", color: ORANGE, points: [[SO2.xb, SO2.yb]] },
-          { name: "interface (x_i, y_i)", color: GREEN, points: [[d.xi, d.yi]] },
-          { name: "x* on the curve, and on the straight line", color: VIOLET, points: [[so2x(SO2.yb), SO2.yb], [d.xStarDilute, SO2.yb]] },
-          { name: "y* (in equilibrium with x_b)", color: AMBER, points: [[SO2.xb, d.yStar]] },
-        ]} />
     </Panel>
   );
 }
 
-// ---- 6. Hatta and the enhancement factor ----------------------------------------------------
+// ---- Hatta and the enhancement factor ----------------------------------------------------
 
 const E_PARAMS = [2, 5, 10, 20, 50, 100, 200, 1000] as const;
 
@@ -464,7 +483,7 @@ function ReactionPanel(): JSX.Element {
   const vkhColors = [ORANGE, AMBER, GREEN, VIOLET, BLUE, ORANGE, AMBER, GREEN];
   return (
     <Panel title="the Hatta number and the enhancement factor" origin={["page", "assumption"]}
-      originNote="Missen Eqs. 9.2-49 to 9.2-54 by this page (van Krevelen-Hoftijzer by bisection) on the data you type; the presets are Missen's Example 9-6">
+      originNote="Missen Eqs. 9.2-49 to 9.2-54 by this page (van Krevelen-Hoftijzer by bisection) on the data entered; the presets are Missen's Example 9-6">
       <Group gap="xs">
         <Button size="xs" variant="light" onClick={() => preset(0.1)}>Missen 9-6 (a): c_B = 0.1 mol/L</Button>
         <Button size="xs" variant="light" onClick={() => preset(6)}>Missen 9-6 (b): c_B = 6 mol/L</Button>
@@ -497,18 +516,17 @@ function ReactionPanel(): JSX.Element {
               <Text size="sm">
                 E = Ha/tanh Ha = {sig(res.Epfo, 3)} exceeds E_i = {sig(res.Ei, 3)}: no reaction can raise the flux above
                 the instantaneous limit, so the pseudo-first-order value and its flux are not valid here.  B is too
-                dilute to stay uniform across the film; the van Krevelen-Hoftijzer value, bounded by E_i, is the one
-                to read.
+                dilute to stay uniform across the film; the van Krevelen-Hoftijzer value, bounded by E_i, applies.
               </Text>
             </Alert>
           )}
           <Text size="xs" c="dimmed">
-            Read the ratio: near 100 %, B is plentiful at the interface and the pseudo-first-order formula is enough;
-            well below it, E bends towards E_i, the limit set by how fast B diffuses to meet A.
+            With the ratio near 100 %, B is in excess at the interface and the pseudo-first-order formula is adequate;
+            well below it, E approaches E_i, the limit set by the diffusion of B towards A.
           </Text>
         </>
       )}
-      <XYPlot ariaLabel="enhancement factor against Hatta number, pseudo-first-order and van Krevelen-Hoftijzer curves, with your point"
+      <XYPlot ariaLabel="enhancement factor against Hatta number, pseudo-first-order and van Krevelen-Hoftijzer curves, with the point of the case entered"
         xLabel="Ha" yLabel="E" xlog ylog
         series={[
           { name: "E = Ha/tanh Ha (pseudo-first-order, E_i → ∞)", color: TEXT, line: curves.Ha.map((h, k): XY => [h, curves.pfo[k]!]) },
@@ -516,100 +534,116 @@ function ReactionPanel(): JSX.Element {
             name: `van Krevelen-Hoftijzer, E_i = ${c.Ei}`, color: vkhColors[j]!, dash: "5 3",
             line: curves.Ha.map((h, k): XY => [h, c.E[k]!]),
           })),
-          ...(res ? [{ name: "your case (van Krevelen-Hoftijzer)", color: BLUE, points: [[res.Ha, res.Evkh]] as XY[] }] : []),
+          ...(res ? [{ name: "the case entered (van Krevelen-Hoftijzer)", color: BLUE, points: [[res.Ha, res.Evkh]] as XY[] }] : []),
         ]} />
       <Text size="xs" c="dimmed">
         Each dashed curve rises with Ha along the pseudo-first-order line and then levels off at its E_i, as in
-        Missen&apos;s Figure 9.8 and Seader&apos;s Figure 6.45.  Ha below 0.1 sits at E = 1: the reaction happens in the bulk.
+        Missen&apos;s Figure 9.8 and Seader&apos;s Figure 6.45.  Below Ha = 0.1, E = 1: the reaction takes place in the bulk.
       </Text>
     </Panel>
   );
 }
 
-// ---- the exercises ----------------------------------------------------------------------
+// ---- the worked examples ------------------------------------------------------------------
 
-function Exercises(): JSX.Element {
-  const list = useMemo(() => exercises(), []);
-  const [shown, setShown] = useState<readonly boolean[]>(list.map(() => false));
+const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 6 } as const;
+
+/** A worked example, headed "Example n", standing where its quantity is defined: the statement, its data and
+ *  source, and the solution, every number of which the page computes from the data above it. */
+function WorkedExample({ n }: { n: number }): JSX.Element {
+  const e = useMemo(() => exercises()[n - 1]!, [n]);
   return (
-    <Panel title="exercises" origin={["page", "reference", "assumption"]}
-      originNote="each statement's data from the source it names or marked illustrative; every number of every solution computed by this page from those data">
-      <Text size="sm">
-        Six short exercises of the kind set in a course.  Work each one on paper first; then open the solution.  Every
-        number in a solution is computed by the page from the data above it, so a wrong step shows.
-      </Text>
-      <Stack gap={14}>
-        {list.map((e, k) => (
-          <Box key={e.id} data-exercise={e.id}>
-            <Text size="sm" fw={700}>{k + 1}. {e.title}</Text>
-            <Text size="sm">{e.statement}</Text>
-            <Box component="ul" my={4} pl={20}>
-              {e.data.map((d) => <Box component="li" key={d}><Text size="sm">{d}</Text></Box>)}
-            </Box>
-            <Text size="xs" c="dimmed">Source: {e.source}</Text>
-            {shown[k] ? (
-              <Box mt={4} pl={8} style={{ borderLeft: `3px solid ${GREEN}` }}>
-                {e.solution.map((s) => <Text key={s} size="sm">{s}</Text>)}
-                <Text size="sm" fw={700} mt={4}>Answer: {e.answer}</Text>
-              </Box>
-            ) : (
-              <Button size="xs" variant="light" mt={4}
-                onClick={() => setShown((v) => v.map((x, i) => (i === k ? true : x)))}>Show the solution</Button>
-            )}
-          </Box>
-        ))}
+    <Box p="xs" data-example={n} data-exercise={e.id} style={CARD}>
+      <Title order={5}>Example {n}. {e.title}</Title>
+      <Box mt={4} mb={4}>
+        <OriginMark of={["page", "reference", "assumption"]}
+          note="the data from the source named, or marked illustrative; every number of the solution computed by this page from those data" />
+      </Box>
+      <Stack gap={6}>
+        <Text size="sm">{e.statement}</Text>
+        <Box component="ul" my={0} pl={20}>
+          {e.data.map((d) => <Box component="li" key={d}><Text size="sm">{d}</Text></Box>)}
+        </Box>
+        <Text size="xs" c="dimmed">Source: {e.source}</Text>
+        <Box pl={8} style={{ borderLeft: `3px solid ${GREEN}` }}>
+          {e.solution.map((x) => <Text key={x} size="sm">{x}</Text>)}
+          <Text size="sm" fw={700} mt={4}>Result: {e.answer}</Text>
+        </Box>
       </Stack>
-    </Panel>
+    </Box>
   );
 }
 
-// ---- the page ------------------------------------------------------------------------------
+// ---- where the engine's units form a flux ---------------------------------------------------
 
-export function OneFluxManyUnitsTool(): JSX.Element {
-  // The lead's number is the page's own arithmetic on its own preset, Missen Example 9-6 (a).
-  const lead6 = reactive(MISSEN_9_6);
-  const lead = (
-    <>
-      The question: a film coefficient, a Henry constant and a flux each come in a different
-      form, so which form is which, how do I convert, and what changes when the solute reacts
-      in the liquid? The one idea: the flux is ONE number, and every coefficient is that flux
-      divided by a different driving force. The first number: for CO<sub>2</sub> into 0.1 mol/L
-      NaOH (Missen Example 9-6 (a), the page&apos;s own preset) the Hatta number is{" "}
-      {sig(lead6.Ha, 3)} and the van Krevelen-Hoftijzer enhancement factor {sig(lead6.Evkh, 3)}:
-      the reaction multiplies the flux that many times.
-    </>
-  );
-  const alerts = (
-    <Alert color="gray" variant="light" title="Where Choupo's engine uses these forms">
-      <Text size="sm">{OFMU_ENGINE_SCOPE}</Text>
-      <Text size="sm" mt={6}>
-        The Theory Guide writes the rate-based segment&apos;s own film equations in full:{" "}
+function EngineHomes(): JSX.Element {
+  return (
+    <Panel title="flux laws of the engine's unit operations" origin="reference"
+      originNote="each row read in the engine's source file it names; none of these relations is evaluated by this page">
+      <Wide>
+        <Table fz="xs" striped withTableBorder style={{ minWidth: 860 }}>
+          <Table.Thead><Table.Tr>
+            <Table.Th>unit operation</Table.Th><Table.Th>driving force</Table.Th><Table.Th>coefficient and its unit</Table.Th>
+            <Table.Th>relation as coded</Table.Th><Table.Th>source file</Table.Th>
+          </Table.Tr></Table.Thead>
+          <Table.Tbody>
+            {FLUX_HOMES.map((r) => (
+              <Table.Tr key={r.unit}>
+                <Table.Td><b>{r.unit}</b></Table.Td><Table.Td>{r.drivingForce}</Table.Td><Table.Td>{r.coefficient}</Table.Td>
+                <Table.Td>{r.relation}</Table.Td><Table.Td>{r.file}</Table.Td>
+              </Table.Tr>
+            ))}
+          </Table.Tbody>
+        </Table>
+      </Wide>
+      <Text size="sm">
+        The Theory Guide writes the film equations of the rate-based segment in full:{" "}
         <Anchor component="button" type="button"
           onClick={() => openGuide(guideUrl("theoryGuide", THEORY_ANCHOR))}>
           the rate-based packed segment
         </Anchor>.
       </Text>
-    </Alert>
+    </Panel>
   );
-  const b = (node: JSX.Element) => ({ kind: "bench" as const, node });
+}
+
+// ---- the chapter: one section per quantity, titled by it ------------------------------------
+
+export function OneFluxManyUnitsTool(): JSX.Element {
+  //  The figure's control is the chapter's: the slope table of the curved line reads the same k_y.
+  const [logScale, setLogScale] = useState<number>(0);   // log10 of the k_y multiplier
+  const d0 = useMemo(() => curvedDemo(Math.pow(10, logScale)), [logScale]);
+  const bench = (node: JSX.Element): Piece => ({ kind: "bench", node });
+  const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
+    ({ id, title: OFMU_STEPS.find((s) => s.n === n)!.title, pieces: [{ kind: "step", n }, ...after] });
+  const blocks: LessonBlock[] = [
+    //  The figure stands before its own text: its top is on the first screen.
+    { id: "two-film", title: OFMU_STEPS[0]!.title,
+      pieces: [bench(<TwoFilmFigure logScale={logScale} setLogScale={setLogScale} />), { kind: "step", n: 1 }] },
+    section("film-coefficients", 2, bench(<FilmConverter />), bench(<NotationTable />), bench(<WorkedExample n={1} />)),
+    section("stagnant-component", 3),
+    section("henry", 4, bench(<HenryConverter />), bench(<WorkedExample n={2} />)),
+    section("overall", 5, bench(<OverallPanel />), bench(<WorkedExample n={3} />), bench(<WorkedExample n={4} />)),
+    section("curved-line", 6, bench(<SlopeTable logScale={logScale} />)),
+    section("film-reaction", 7, bench(<ReactionPanel />), bench(<WorkedExample n={5} />), bench(<WorkedExample n={6} />)),
+    section("engine-units", 8, bench(<EngineHomes />)),
+  ];
   const doc: LessonDoc = {
-    title: "One flux, many units: film coefficients, Henry's law and reaction in the film",
-    lead,
-    question: OFMU_TASK,
+    form: "handbook",
+    title: "Interfacial mass transfer: film coefficients, Henry's law and reaction in the film",
+    question: OFMU_OPENING,
+    openingNumber: (
+      <Group gap={8} wrap="wrap" align="center" data-opening-number="">
+        <Text size="sm">
+          The case of the figure, at k_y = {sig(d0.ky, 4)} kmol/(h m²): interface x_i = {sig(d0.xi, 4)},
+          y_i = {sig(d0.yi, 4)}; flux N = {sig(d0.N, 4)} kmol/(h m²).
+        </Text>
+        <OriginMark of={["page", "reference"]}
+          note="the equilibrium fit, coefficients and bulk compositions of Seader's Example 3.18; the interface and the flux solved by this page" />
+      </Group>
+    ),
     steps: OFMU_STEPS, quiz: OFMU_QUIZ, limits: OFMU_LIMITS,
-    sections: {
-      question: [
-        { kind: "step", n: 1 }, b(<FilmConverter />), b(<NotationTable />),
-        { kind: "step", n: 2 }, { kind: "step", n: 3 }, b(<HenryConverter />),
-      ],
-      try: [],
-      see: [{ kind: "step", n: 4 }, b(<OverallPanel />)],
-      why: [
-        { kind: "step", n: 5 }, b(<CurvedPanel />),
-        { kind: "step", n: 6 }, b(<ReactionPanel />),
-        { kind: "step", n: 7 }, b(<Exercises />),
-      ],
-    },
+    blocks,
   };
-  return <LessonDocument tool="one-flux-many-units" doc={doc} alerts={alerts} />;
+  return <LessonDocument tool="one-flux-many-units" doc={doc} />;
 }

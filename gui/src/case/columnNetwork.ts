@@ -256,3 +256,56 @@ export function tearFlowConstant(h: readonly TearIteration[]): boolean {
   const f0 = h[0]!.F_kmolh;
   return h.every((x) => Math.abs(x.F_kmolh - f0) <= 1e-6 * Math.abs(f0));
 }
+
+// ---- sequences of simple columns (the page's arithmetic) ----------------------------------------
+
+/** Number of sequences of N - 1 simple columns making N products by sharp
+ *  splits, by the recursion S_1 = 1, S_N = sum_{j=1}^{N-1} S_j S_{N-j}
+ *  (the first column cuts the ordered list after its j-th product). */
+export function sequenceCount(n: number): number {
+  if (!Number.isInteger(n) || n < 1) return Number.NaN;
+  const s: number[] = [0, 1];
+  for (let m = 2; m <= n; ++m) {
+    let t = 0;
+    for (let j = 1; j < m; ++j) t += s[j]! * s[m - j]!;
+    s.push(t);
+  }
+  return s[n]!;
+}
+
+/** The closed form of the same count, [2(N-1)]! / (N! (N-1)!). */
+export function sequenceCountClosed(n: number): number {
+  const fact = (k: number): number => (k <= 1 ? 1 : k * fact(k - 1));
+  return fact(2 * (n - 1)) / (fact(n) * fact(n - 1));
+}
+
+/** Every sequence for the ordered products given, each as its list of splits
+ *  ("A/BC": A overhead, BC as bottoms), the first column first. */
+export function sequencesOf(products: readonly string[]): string[][] {
+  if (products.length <= 1) return [[]];
+  const out: string[][] = [];
+  for (let j = 1; j < products.length; ++j) {
+    const top = products.slice(0, j), bot = products.slice(j);
+    for (const a of sequencesOf(top)) for (const b of sequencesOf(bot))
+      out.push([`${top.join("")}/${bot.join("")}`, ...a, ...b]);
+  }
+  return out;
+}
+
+/** Direct: every split takes one product overhead.  Indirect: every split
+ *  leaves one product as bottoms.  Otherwise mixed. */
+export function sequenceName(splits: readonly string[]): "direct" | "indirect" | "mixed" {
+  const sides = splits.map((s) => s.split("/"));
+  if (sides.every((s) => s[0]!.length === 1)) return "direct";
+  if (sides.every((s) => s[1]!.length === 1)) return "indirect";
+  return "mixed";
+}
+
+// ---- the two measures of a column ------------------------------------------------------------------
+
+/** Top vapour of a column with a total condenser under constant molar
+ *  overflow, V = (R + 1) D, kmol/h. */
+export const topVapour = (R: number, D_kmolh: number): number => (R + 1) * D_kmolh;
+
+/** A duty per unit of vapour, kJ/mol: Q [kW] x 3600 s/h / (V [kmol/h] x 1000 mol/kmol). */
+export const dutyPerVapour = (Q_kW: number, V_kmolh: number): number => (Q_kW * 3.6) / V_kmolh;

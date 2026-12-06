@@ -13,318 +13,328 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  The effectiveness-NTU lesson.  Every arithmetic claim the page makes is
-  RECOMPUTED here from the tool's own `epsilonNtu` -- the closed forms it
-  draws and the engine transcribes -- rather than quoted.  A page that named
-  a ceiling its own curves do not have, or a number its own plot does not
-  show, would be teaching against its own code, and this file is what makes
-  that fail rather than ship.
+  The effectiveness-NTU chapter (C535, the handbook form).  Every arithmetic
+  claim the page makes is RECOMPUTED here from the page's own `epsilonNtu` --
+  the closed forms it draws and the engine transcribes -- rather than quoted;
+  every statement about the engine is held to a fragment of the engine's
+  source (ENTU_CITES); and the page is rendered, so the order of its sections
+  is the order asserted.
 \*---------------------------------------------------------------------------*/
 
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { MantineProvider } from "@mantine/core";
 
 import { describe, expect, it } from "vitest";
 
-import { ENTU_LIMITS, ENTU_STEPS } from "../src/ui/methods/epsilonNtuLesson.js";
-import { epsilonNtu } from "../src/ui/methods/EpsilonNtuTool.js";
+import {
+  ENTU_CITES, ENTU_LIMITS, ENTU_OPENING, ENTU_QUIZ, ENTU_STEPS,
+} from "../src/ui/methods/epsilonNtuLesson.js";
+import {
+  EpsilonNtuTool, epsilonNtu, limitingEffectiveness, logMean, ntuCounter,
+} from "../src/ui/methods/EpsilonNtuTool.js";
+import { chapterSlug } from "../src/ui/methods/chapters.js";
+import { headingsOf } from "./chapterOrderKit.js";
 
 const SRC = readFileSync(
   new URL("../src/ui/methods/EpsilonNtuTool.tsx", import.meta.url), "utf-8");
 const prose = (s: string): string => s.replace(/\s+/g, " ");
 const step = (n: number) => ENTU_STEPS.find((s) => s.n === n)!;
 
-describe("the lesson runs end to end", () => {
-  it("has five steps, numbered without a gap", () => {
-    expect(ENTU_STEPS).toHaveLength(5);
-    expect(ENTU_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5]);
+const TITLES = [
+  "Effectiveness chart", "Heat capacity rates", "Maximum duty and effectiveness",
+  "Number of transfer units", "Effectiveness relations by flow arrangement",
+  "Outlet temperatures", "Log-mean temperature difference", "LMTD correction factor",
+  "Area and effectiveness", "Temperature profile along the area",
+];
+
+describe("the chapter is one section per quantity or method", () => {
+  it("has ten steps, numbered without a gap, titled by their subject", () => {
+    expect(ENTU_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    expect(ENTU_STEPS.map((s) => s.title)).toEqual(TITLES);
   });
 
-  it("opens on the question LMTD cannot answer", () => {
-    //  The whole reason the method exists: the log-mean route needs all four
-    //  terminal temperatures, and a design problem has only the two inlets.
-    //  A page that opened with the definition of epsilon would have skipped
-    //  the only motivation a student needs.
-    const s1 = step(1);
-    expect(prose(s1.body)).toContain("all four terminal temperatures");
-    expect(prose(s1.body)).toContain("the two inlets and a piece of hardware");
-    expect(s1.formula).toContain(String.raw`Q = U A\, \Delta T_\mathrm{lm}`);
-    expect(s1.formula).toContain(String.raw`Q = \varepsilon\, C_\mathrm{min} (T_{h,\mathrm{in}} - T_{c,\mathrm{in}})`);
-    //  And it says which route the engine actually takes, which is checkable
-    //  in HeatExchanger.cpp: eps-NTU first, LMTD afterwards as a cross-check.
-    expect(prose(s1.note!)).toContain("only then computes the LMTD");
+  it("opens on a summary: the definition, the relation, the two groups, the LMTD link", () => {
+    expect(ENTU_OPENING).toContain("rates a two-stream heat exchanger");
+    expect(ENTU_OPENING).toContain("\\(Q = \\varepsilon\\,C_\\mathrm{min}(T_{h,\\mathrm{in}} - T_{c,\\mathrm{in}})\\)");
+    expect(ENTU_OPENING).toContain("\\(\\mathrm{NTU} = UA/C_\\mathrm{min}\\)");
+    expect(ENTU_OPENING).toContain("\\(C_r = C_\\mathrm{min}/C_\\mathrm{max}\\)");
+    expect(ENTU_OPENING).toContain("log-mean temperature difference (LMTD) method");
   });
 
-  it("derives Q_max and says why it is C_min and not C_max", () => {
-    const s2 = step(2);
-    expect(s2.formula).toContain(String.raw`C_\mathrm{min} &= \min(C_\mathrm{hot},\, C_\mathrm{cold})`);
-    expect(s2.formula).toContain(String.raw`Q_\mathrm{max} &= C_\mathrm{min} (T_{h,\mathrm{in}} - T_{c,\mathrm{in}})`);
-    //  The REASON, not just the rule: giving the full swing to the larger-C
-    //  stream drives the smaller-C one past its partner's inlet.
-    expect(prose(s2.body)).toContain("past the other stream's inlet temperature");
-    expect(prose(s2.body)).toContain("straight past its partner's inlet");
+  it("is written as a handbook: no coaching, no prediction, no second person", () => {
+    //  The owner's ruling on tone (docs/design/c535-handbook-chapter.md, section 2, point 7).
+    const coaching = /\byou\b|\byour\b|misconception|by the end of|in ten minutes|\bpredict|students? skip|nobody remembers/i;
+    const texts = [
+      ENTU_OPENING,
+      ...ENTU_STEPS.flatMap((s) => [s.title, s.body, s.note ?? "", ...(s.where ?? []).map((w) => w.means)]),
+      ...ENTU_LIMITS.flatMap((l) => [l.title, l.body]),
+      ...ENTU_QUIZ.flatMap((q) => [q.q, q.feedback, q.hint ?? "", ...q.options]),
+    ];
+    for (const t of texts) expect(t, t.slice(0, 60)).not.toMatch(coaching);
+    //  A feedback points back by the section's title (drawn by the skeleton), never by a step number.
+    for (const q of ENTU_QUIZ) expect(q.feedback, q.id).not.toMatch(/\(step \d/);
   });
 
-  it("defines the two dimensionless numbers, and refuses to call ε an efficiency", () => {
-    const s3 = step(3);
-    expect(s3.formula).toContain(String.raw`\varepsilon &= \frac{Q}{Q_\mathrm{max}}`);
-    expect(s3.formula).toContain(String.raw`\mathrm{NTU} &= \frac{U A}{C_\mathrm{min}}`);
-    expect(prose(s3.note!)).toContain("not a thermodynamic efficiency");
-    //  2026-09-28 (external review, verified): the cap on Q is the SECOND
-    //  law's, and eps = 1 destroys no availability for a balanced
-    //  counter-current exchanger.  This pin used to hold the wrong wording.
-    expect(prose(s3.note!)).not.toContain("first-law maximum");
-    expect(prose(s3.note!)).toContain("largest duty the second law allows");
-    expect(prose(s3.note!)).toContain("Only a balanced counter-current");
+  it("states each definition as a relation", () => {
+    expect(step(2).formula).toContain(String.raw`C &= \dot n\, c_p`);
+    expect(step(2).formula).toContain(String.raw`C_r &= \frac{C_\mathrm{min}}{C_\mathrm{max}}`);
+    expect(step(3).formula).toContain(String.raw`Q_\mathrm{max} &= C_\mathrm{min} (T_{h,\mathrm{in}} - T_{c,\mathrm{in}})`);
+    expect(step(3).formula).toContain(String.raw`\varepsilon &= \frac{Q}{Q_\mathrm{max}}`);
+    expect(step(4).formula).toContain(String.raw`\mathrm{NTU} = \frac{U A}{C_\mathrm{min}}`);
+    expect(step(5).formula).toContain(String.raw`\varepsilon = \dfrac{\mathrm{NTU}}{1 + \mathrm{NTU}}`);
+    expect(step(5).formula).toContain(String.raw`\varepsilon = 1 - \exp(-\mathrm{NTU})`);
+    expect(step(6).formula).toContain(String.raw`h(T_{h,\mathrm{out}}) = h(T_{h,\mathrm{in}}) - \dfrac{Q}{\dot n_h}`);
+    expect(step(7).formula).toContain(String.raw`\Delta T_\mathrm{lm} &= \frac{\Delta T_1 - \Delta T_2}{\ln(\Delta T_1 / \Delta T_2)}`);
+    expect(step(8).formula).toContain(String.raw`Q &= U A\, F\, \Delta T_\mathrm{lm}`);
+    expect(step(8).formula).toContain(String.raw`F &= \frac{\mathrm{NTU}_\mathrm{cc}(\varepsilon, C_r)}{\mathrm{NTU}}`);
   });
 
-  it("gives C_r its own step and both bracketing limits", () => {
-    const s4 = step(4);
-    expect(s4.formula).toContain(String.raw`C_r = \dfrac{C_\mathrm{min}}{C_\mathrm{max}}`);
-    expect(s4.formula).toContain(String.raw`\varepsilon = 1 - \exp(-\mathrm{NTU})`);
-    expect(s4.formula).toContain(String.raw`\varepsilon = \dfrac{\mathrm{NTU}}{1 + \mathrm{NTU}}`);
-    //  C_r = 0 is where the arrangement stops mattering; C_r = 1 is where it
-    //  matters most.  Both halves, or the chart stays unreadable.
-    expect(prose(s4.note!)).toContain("all three arrangements collapse onto one curve");
-    expect(prose(s4.note!)).toContain("the hardest case");
+  it("says why C_min sets the maximum, and that ε is no thermodynamic efficiency", () => {
+    expect(prose(step(3).body)).toContain("past its partner's inlet temperature");
+    expect(prose(step(3).note!)).toContain("not a thermodynamic efficiency");
+    //  2026-09-28 (external review, verified): the cap on Q is the SECOND law's.
+    expect(prose(step(3).note!)).not.toContain("first-law maximum");
+    expect(prose(step(3).note!)).toContain("largest duty the second law allows");
+    expect(prose(step(3).note!)).toContain("Only a balanced counter-current");
+  });
+});
+
+describe("each statement about the engine is in the engine's source", () => {
+  const cache = new Map<string, string>();
+  const read = (f: string): string => {
+    if (!cache.has(f)) cache.set(f, readFileSync(new URL(`../../${f}`, import.meta.url), "utf-8"));
+    return cache.get(f)!;
+  };
+  for (const [name, c] of Object.entries(ENTU_CITES))
+    it(`${name}: ${c.file} holds the fragment`, () => {
+      expect(read(c.file)).toContain(c.contains);
+    });
+
+  it("the prose cites files, never line numbers", () => {
+    const lesson = readFileSync(new URL("../src/ui/methods/epsilonNtuLesson.ts", import.meta.url), "utf-8");
+    expect(lesson).not.toMatch(/\.(cpp|H):\d/);
+    expect(prose(step(1).note!)).toContain("src/unitOperations/heatTransfer/HeatExchanger.cpp");
+    expect(prose(step(1).note!)).toContain("src/unitOperations/heatTransfer/htc/ShellTubeDesign.cpp");
+  });
+
+  it("names where the engine is not the textbook", () => {
+    //  The heat capacity of the inlet phase, at the mean temperature, two passes.
+    expect(prose(step(2).body)).toContain("inlet vapour fraction is below 0.5");
+    expect(prose(step(2).body)).toContain("arithmetic mean of the stream's inlet and outlet temperatures");
+    expect(prose(step(2).note!)).toContain("Textbook form");
+    //  passes >= 2 selects the 1-2 relation; an unknown flow word stops the run.
+    expect(prose(step(5).body)).toContain("a declared `passes` of 2 or more");
+    expect(prose(step(5).note!)).toContain("Differences from the textbook");
+    //  The outlets are inverted from the enthalpy, not T_in -+ Q/C.
+    expect(prose(step(6).body)).toContain("The outlet states it publishes satisfy the second line");
+    //  The log-mean is computed last, on those outlets; 0 when an end difference is not positive.
+    expect(prose(step(7).body)).toContain("computes the log-mean difference last, on those outlets");
+    expect(prose(step(7).body)).toContain("the reported LMTD is 0");
+    //  The unit prints an implied F; the sizing pass evaluates F(R, S).
+    expect(prose(step(8).body)).toContain("The exchanger unit does not evaluate \\(F(R, S)\\)");
+    expect(prose(step(8).body)).toContain("shellTubeDesign::oneTwoCorrection");
   });
 });
 
 describe("the arithmetic the page prints is the arithmetic the code evaluates", () => {
-  it("C_r = 0 really does collapse all three arrangements onto 1 − exp(−NTU)", () => {
-    //  Step 4's first limit, recomputed from the tool's own closed forms.
+  it("C_r = 0 reduces the three arrangements to 1 − exp(−NTU)", () => {
     for (const NTU of [0.5, 1, 3, 6]) {
       const limit = 1 - Math.exp(-NTU);
       for (const cfg of ["counter", "co", "shell2pass"] as const)
-        expect(epsilonNtu(cfg, NTU, 0), `${cfg} at NTU ${NTU}`)
-          .toBeCloseTo(limit, 12);
+        expect(epsilonNtu(cfg, NTU, 0), `${cfg} at NTU ${NTU}`).toBeCloseTo(limit, 12);
     }
   });
 
-  it("C_r = 1 counter-current really is NTU/(1+NTU)", () => {
+  it("C_r = 1 counter-current is NTU/(1+NTU)", () => {
     for (const NTU of [1, 3, 6, 50])
       expect(epsilonNtu("counter", NTU, 1)).toBeCloseTo(NTU / (1 + NTU), 12);
   });
 
-  it("Q_max IS the infinite-area counterflow duty — and only counterflow reaches it", () => {
-    //  Step 2's note.  Counter-current climbs to eps = 1 at every C_r; the
-    //  other two do not, which is the whole content of the sentence.
-    for (const Cr of [0, 0.25, 0.5, 0.75, 1])
-      expect(epsilonNtu("counter", 1e6, Cr), `counter at C_r ${Cr}`)
-        .toBeCloseTo(1, 5);
-    expect(epsilonNtu("co", 1e6, 0.5)).toBeLessThan(0.9);
-    expect(epsilonNtu("shell2pass", 1e6, 0.5)).toBeLessThan(0.9);
+  it("the limits at infinite area are the ones the section states", () => {
+    for (const Cr of [0, 0.25, 0.5, 0.75, 1]) {
+      expect(epsilonNtu("counter", 1e6, Cr), `counter at C_r ${Cr}`).toBeCloseTo(1, 5);
+      for (const cfg of ["counter", "co", "shell2pass"] as const)
+        expect(epsilonNtu(cfg, 1e7, Cr), `${cfg} at C_r ${Cr}`).toBeCloseTo(limitingEffectiveness(cfg, Cr), 5);
+    }
+    expect(prose(step(5).body)).toContain("\\(1/(1 + C_r)\\)");
+    expect(prose(step(5).body)).toContain("\\(2/(1 + C_r + \\sqrt{1 + C_r^2})\\)");
   });
 
-  it("the co-current ceiling is 1/(1+C_r), so C_r = 1 really does stop at 0.5", () => {
-    //  Step 4's note names 0.5 and step 5 names 0.667.  Both are recomputed
-    //  from epsilonNtu at an NTU large enough that more area buys nothing.
-    expect(epsilonNtu("co", 1e9, 1)).toBeCloseTo(0.5, 9);
-    expect(prose(step(4).note!)).toContain("1/(1 + C_r) = 0.5");
+  it("at equal NTU and C_r > 0 the order is counter-current, 1-2, co-current", () => {
+    for (const Cr of [0.25, 0.5, 0.75, 1])
+      for (const NTU of [0.5, 1, 2.4, 6]) {
+        const cc = epsilonNtu("counter", NTU, Cr), s = epsilonNtu("shell2pass", NTU, Cr), co = epsilonNtu("co", NTU, Cr);
+        expect(cc, `C_r ${Cr}, NTU ${NTU}`).toBeGreaterThan(s);
+        expect(s, `C_r ${Cr}, NTU ${NTU}`).toBeGreaterThan(co);
+      }
+    expect(prose(step(5).body)).toContain("the order is counter-current, then 1-2, then co-current");
+  });
+
+  it("the co-current ceiling at C_r = 0.5 is 0.667, below 0.7", () => {
     expect(epsilonNtu("co", 1e9, 0.5).toFixed(3)).toBe("0.667");
-    expect(prose(step(5).body)).toContain("its ceiling is 1/(1 + C_r) = 0.667");
-    //  And the claim that eps = 0.7 at C_r = 0.5 is UNREACHABLE co-current —
-    //  the point of naming a ceiling at all.
     expect(epsilonNtu("co", 1e9, 0.5)).toBeLessThan(0.7);
+    expect(prose(step(9).body)).toContain("its ceiling is 1/(1 + C_r) = 0.667");
   });
 
-  it("the flattening numbers in step 5 are the tool's own curve", () => {
-    //  "At C_r = 0.5 the first three NTU buy 0.87; the next three buy 0.10
-    //  more."  Quoted nowhere: recomputed, at the same rounding the prose
-    //  prints, so a changed closed form moves the sentence or fails here.
-    const e3 = epsilonNtu("counter", 3, 0.5);
-    const e6 = epsilonNtu("counter", 6, 0.5);
+  it("the numbers of 'Area and effectiveness' are the page's own curve", () => {
+    const e3 = epsilonNtu("counter", 3, 0.5), e6 = epsilonNtu("counter", 6, 0.5);
     expect(e3.toFixed(2)).toBe("0.87");
     expect((e6 - e3).toFixed(2)).toBe("0.10");
-    const s5 = prose(step(5).body);
-    expect(s5).toContain("first three NTU buy an effectiveness of 0.87");
-    expect(s5).toContain("buy 0.10 more");
-    //  The SHAPE claim behind the numbers: each extra NTU buys less than the
-    //  one before it, over the whole plotted range.
+    expect(prose(step(9).body)).toContain("the first three transfer units give an effectiveness of 0.87 and the next three add 0.10");
+    const q = ENTU_QUIZ.find((x) => x.id === "diminishing-area")!;
+    expect(q.options[q.correct]).toContain("0.87 for the first three and 0.10 more");
+    //  The shape behind the numbers: each further transfer unit adds less than the one before.
     let prevGain = Infinity;
     for (let n = 1; n <= 6; ++n) {
       const gain = epsilonNtu("counter", n, 0.5) - epsilonNtu("counter", n - 1, 0.5);
-      expect(gain, `NTU ${n - 1}->${n} must buy less than the step before`)
-        .toBeLessThan(prevGain);
+      expect(gain, `NTU ${n - 1}->${n}`).toBeLessThan(prevGain);
       prevGain = gain;
     }
   });
-});
 
-describe("the design consequence, and the honest half", () => {
-  it("says the trade-off is decided by prices, not by this plot", () => {
-    //  A page that stopped at "beyond the bend you buy little" would invite
-    //  a threshold read as a rule.  The cost side is not on the chart and
-    //  the page must say so.
-    const s5 = step(5);
-    expect(prose(s5.body)).toContain("paying area for duty that is no longer there");
-    expect(prose(s5.note!)).toContain("depends on prices");
-    expect(prose(s5.note!)).toContain("pumping power");
+  it("ntuCounter inverts the counter-current relation, and the co-current inverse is the one printed", () => {
+    for (const Cr of [0, 0.3, 0.8333, 1])
+      for (const NTU of [0.2, 1, 2.384, 5])
+        expect(ntuCounter(epsilonNtu("counter", NTU, Cr), Cr)).toBeCloseTo(NTU, 9);
+    expect(ntuCounter(1, 0.5)).toBe(Infinity);
+    //  NTU = −ln[1 − ε(1 + C_r)]/(1 + C_r), the formula of step 9.
+    for (const Cr of [0, 0.5, 1])
+      for (const NTU of [0.3, 1, 4]) {
+        const e = epsilonNtu("co", NTU, Cr);
+        expect(-Math.log(1 - e * (1 + Cr)) / (1 + Cr)).toBeCloseTo(NTU, 9);
+      }
+    expect(step(9).formula).toContain(String.raw`\mathrm{NTU} = -\frac{\ln[1 - \varepsilon\,(1 + C_r)]}{1 + C_r}`);
   });
 
-  it("keeps every limit, each naming something the code really omits", () => {
-    const ids = ENTU_LIMITS.map((l) => l.id);
-    for (const id of ["sensible-only", "constant-U", "no-fouling",
-      "no-pressure-drop", "arrangements"])
-      expect(ids, `limit ${id} went missing`).toContain(id);
-    expect(ENTU_LIMITS).toHaveLength(5);
+  it("logMean is the engine's: the common value when equal, 0 when an end difference is not positive", () => {
+    expect(logMean(20, 20)).toBe(20);
+    expect(logMean(30, 10)).toBeCloseTo(20 / Math.log(3), 12);
+    expect(logMean(10, 0)).toBe(0);
+    expect(logMean(10, -2)).toBe(0);
+  });
+});
+
+describe("limits and problems", () => {
+  it("keeps every limit, each under its id", () => {
+    expect(ENTU_LIMITS.map((l) => l.id)).toEqual(
+      ["sensible-only", "constant-U", "no-fouling", "no-pressure-drop", "arrangements"]);
   });
 
   it("does not let the C_r = 0 curve be mistaken for a phase change the unit models", () => {
-    //  HeatExchanger.cpp forms its DUTY from sensible capacity rates, c_p
-    //  read from the declared phase; the outlet state is inverted from the
-    //  enthalpy afterwards (vf a result since 2026-09-08, a pure stream's
-    //  plateau quality pinned since C36).  So the chart's C_r = 0 line is
-    //  reachable on the plot and NOT by boiling a stream in this unit's
-    //  eps-NTU.
-    const l = ENTU_LIMITS.find((x) => x.id === "sensible-only")!;
-    expect(prose(l.body)).toContain("is not something this unit solves");
-    expect(prose(l.body)).toContain("starving one side's flow");
-    //  And the caption under the chart says the same thing where the curve
-    //  is actually drawn.
-    expect(prose(SRC)).toContain("models sensible heat only");
-  });
-
-  it("qualifies the DUTY of a phase change and the scope of U·A·LMTD (C150 R14)", () => {
-    //  A warning on the outlet does not validate a sensible duty: the page
-    //  says the engine announces the DUTY, and that the plain U·A·LMTD check
-    //  holds only for one pass with both sides single-phase.
     const l = prose(ENTU_LIMITS.find((x) => x.id === "sensible-only")!.body);
+    expect(l).toContain("is not something this unit solves");
     expect(l).toContain("is not the duty of a condenser or an evaporator");
     expect(l).toContain("the duty (not only the outlet) rests on a sensible model");
     expect(l).toContain("the same ratio but not the same physics");
-    const n = prose(step(1).note!);
-    expect(n).toContain("Q = U·A·F·ΔT_lm");
-    expect(n).not.toMatch(/if they disagree, one of them is wrong\.$/);
-    const src = readFileSync(new URL(
-      "../../src/unitOperations/heatTransfer/HeatExchanger.cpp", import.meta.url),
-      "utf-8");
-    expect(src).toContain("a side changed phase: ");
-    expect(src).toContain("implied F = Q /");
+    //  The caption under the chart says the same where the curve is drawn.
+    expect(prose(SRC)).toContain("models sensible heat only");
+    expect(prose(step(5).note!)).toContain("not a state the unit computes for a condensing or boiling stream");
   });
 
-  it("names the fouling, pressure-drop and arrangement gaps concretely", () => {
-    const byId = Object.fromEntries(ENTU_LIMITS.map((l) => [l.id, l]));
-    expect(prose(byId["no-fouling"]!.body)).toContain("no fouling term");
-    //  The dP is COMPUTED in geometry mode and never applied -- reported is
-    //  not the same as charged, and the difference is the honest part.
-    expect(prose(byId["no-pressure-drop"]!.body))
-      .toContain("reported and not applied");
-    //  The unit reads `flow` as a word from a CLOSED set and REFUSES
-    //  anything else by name (HeatExchanger.cpp:124-138).  The page claimed
-    //  the opposite -- that an unknown word falls back to counter-current
-    //  silently -- describing behaviour deliberately removed from the
-    //  engine, and this test pinned the stale wording verbatim, which is
-    //  how a false claim becomes a maintained invariant.  Corrected
-    //  2026-08-31; the old sentence is asserted ABSENT so it cannot return.
-    expect(prose(byId["arrangements"]!.body)).toContain("refused by name");
-    expect(prose(byId["arrangements"]!.body))
-      .not.toContain("silently counter-current rather than refused");
-    expect(prose(byId["arrangements"]!.body)).toContain("Crossflow");
-    //  One U for the whole area, while each c_p IS taken at a mean T -- the
-    //  asymmetry is real and is stated rather than smoothed over.
-    expect(prose(byId["constant-U"]!.body)).toContain("used unchanged along the entire area");
+  it("names the fouling, pressure-drop, U and arrangement limits concretely", () => {
+    const byId = Object.fromEntries(ENTU_LIMITS.map((l) => [l.id, prose(l.body)]));
+    expect(byId["no-fouling"]).toContain("no fouling term");
+    expect(byId["no-pressure-drop"]).toContain("reported and not applied");
+    //  The unit reads `flow` from a CLOSED set and refuses anything else by name; the page once
+    //  claimed a silent fall-back to counter-current (corrected 2026-08-31, asserted absent).
+    expect(byId["arrangements"]).toContain("refused by name");
+    expect(byId["arrangements"]).not.toContain("silently counter-current rather than refused");
+    //  The sentence check_lesson_absence_claims probes, on one source line.
+    expect(byId["arrangements"]).toContain("is not implemented, and neither is any multi-shell");
+    expect(byId["constant-U"]).toContain("used unchanged along the entire area");
+  });
+
+  it("keeps the ids of the five original questions, and every question names a real step", () => {
+    const ids = ENTU_QUIZ.map((q) => q.id);
+    for (const id of ["why-entu", "cmin", "not-efficiency", "cr-zero", "diminishing-area"])
+      expect(ids, id).toContain(id);
+    for (const q of ENTU_QUIZ)
+      for (const n of q.steps) expect(ENTU_STEPS.some((s) => s.n === n), `${q.id}: step ${n}`).toBe(true);
   });
 });
 
-describe("the tool renders it as a scrolling lesson", () => {
-  //  Comments are not code: the header describes the page, so the panel test
-  //  reads the stripped source (the hunterNash precedent).
+describe("the page is a handbook chapter with a live engine", () => {
   const code = SRC.replace(/\/\*[\s\S]*?\*\//g, " ").replace(/\/\/[^\n]*/g, " ");
+  const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(EpsilonNtuTool)));
+  const h = headingsOf(html);
+  const h4 = h.filter((x) => x.level === 4).map((x) => x.title);
 
-  //  C535: the page renders through the ONE renderer (lessonDocument.tsx), which owns
-  //  the scrolling root, the 940 px column and the fixed section order.
-  const DOCSRC = readFileSync(
-    resolve(__dirname, "../src/ui/methods/lessonDocument.tsx"), "utf8");
-
-  it("scrolls, is centred, and is no longer a panel", () => {
-    expect(DOCSRC).toContain('overflowY: "auto"');
-    expect(DOCSRC).toContain("maxWidth: 940");
-    expect(code).not.toContain("MethodSetupRail");
+  it("takes the handbook form: no lead box, no anchor tags, nothing waiting for an answer", () => {
+    expect(code).toContain('form: "handbook"');
+    expect(code).toContain("question: ENTU_OPENING");
     expect(code).toContain('<LessonDocument tool="entu"');
+    expect(code).not.toMatch(/\blead\b/);
+    expect(code).not.toContain("gate(");
+    expect(html).toContain("data-handbook-opening");
+    expect(html).toContain("data-opening-number");
+    expect(html).not.toContain("data-lesson-lead");
+    expect(html).not.toContain("In ten minutes");
+    expect(html).not.toContain("data-lesson-anchor-tag");
+    expect(html).not.toContain("data-waits-for-prediction");
   });
 
-  it("has ONE page, so the empty state carries the lesson too", () => {
-    //  No second scrolling root and no early return: the no-data branch is a
-    //  cell INSIDE the bench card, which sits between the steps in the doc.
-    expect((SRC.match(/overflowY: "auto"/g) ?? []).length).toBe(0);
-    expect(SRC).toContain("No exchanger point in this run");
-    expect(SRC).toContain("try: [{ kind: \"bench\", node: watchCard }, { kind: \"bench\", node: benchCard }]");
+  it("has one section per quantity, in order, then Problems, then Limits and sources", () => {
+    expect(h4).toEqual([...TITLES, "Problems", "Limits and sources"]);
   });
 
-  it("has ONE lesson document, with every step, the quiz and the limits in it", () => {
-    expect((SRC.match(/const doc: LessonDoc = /g) ?? []).length).toBe(1);
-    expect(SRC).toContain("steps: ENTU_STEPS, quiz: ENTU_QUIZ, limits: ENTU_LIMITS");
-    expect(SRC).toContain("lead,");
+  it("puts the chart and its controls first, before its own text", () => {
+    const first = html.indexOf('data-handbook-section="chart"');
+    const second = html.indexOf('data-handbook-section="capacity-rates"');
+    expect(first).toBeGreaterThan(0);
+    //  With no engine in this render the bench is in its waiting state; the controls are drawn.
+    const chart = html.slice(first, second);
+    expect(chart).toContain("area A");
+    expect(chart.indexOf("area A")).toBeLessThan(chart.indexOf("Abscissa: the number of transfer units"));
+    expect(code).toContain("{ id: \"chart\", title: ENTU_STEPS[0]!.title, pieces: [bench(benchCard), { kind: \"step\", n: 1 }] }");
   });
 
-  it("renders the definitions before the chart and the consequence after", () => {
-    //  DEV.md 4c C277: the figure comes second -- step 1 opens the page and
-    //  steps 2-4 explain what the student has just watched.  The skeleton's
-    //  order is question, try, see, why.
-    const at = (t: string) => SRC.indexOf(t);
-    const q = at("question: [{ kind: \"step\", n: 1 }]");
-    const tr = at("try: [");
-    const see = at("see: [{ kind: \"step\", n: 2 }, { kind: \"step\", n: 3 }, { kind: \"step\", n: 4 }]");
-    const why = at("why: [{ kind: \"step\", n: 5 }]");
-    expect(q).toBeGreaterThan(0);
-    expect(q).toBeLessThan(tr);
-    expect(tr).toBeLessThan(see);
-    expect(see).toBeLessThan(why);
-    expect(at("<SolvedView")).toBeGreaterThan(0);
+  it("stands nine worked examples in the sections, each headed 'Example n.' and carrying its origin", () => {
+    const ex = h.filter((x) => x.level === 5 && /^Example \d+\. /.test(x.title)).map((x) => x.title);
+    expect(ex.map((t) => Number(/^Example (\d+)/.exec(t)![1]))).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    for (let n = 1; n <= 9; ++n) expect(html, `example ${n}`).toContain(`data-example="${n}"`);
+    //  Each example: the engine's run and the page's arithmetic, both marked.
+    expect((code.match(/\{marks\("/g) ?? []).length).toBe(9);
+    expect(code).toContain('<OriginMark of={["engine", "assumption"]} run={run} set={["the controls of the chart"]} />');
+    expect(code).toContain('<OriginMark of="page" arithmetic={arithmetic} />');
+    //  No number of a run is typed: an example without its run says so.
+    expect(html).toContain("data-example-pending");
   });
 
-  it("puts the knobs in a two-column grid beside the chart, one column on a phone", () => {
-    //  The desk keeps the rail beside the chart; a phone stacks them, the
-    //  posture read from the ONE home (methodsChrome.useNarrowViewport).
-    //  `minmax(0, 1fr)` and never a bare `1fr`: a bare one lets a child's
-    //  min-content widen the column past a 390 px screen (bin/checkGui's
-    //  past-the-right-edge arm, 2026-10-10).
+  it("gives every chapter key the report names (chapterSlug of the heading)", () => {
+    const keys = new Set(h.map((x) => chapterSlug(x.title)));
+    for (const k of [
+      "effectiveness-chart", "heat-capacity-rates", "maximum-duty-and-effectiveness",
+      "number-of-transfer-units", "effectiveness-relations-by-flow-arrangement",
+      "outlet-temperatures", "log-mean-temperature-difference", "lmtd-correction-factor",
+      "area-and-effectiveness", "temperature-profile-along-the-area", "problems", "limits-and-sources",
+    ]) expect(keys, k).toContain(k);
+  });
+
+  it("keeps the knobs in a two-column grid beside the chart, one column on a phone", () => {
+    //  `minmax(0, 1fr)` and never a bare `1fr` (bin/checkGui's past-the-right-edge arm, 2026-10-10).
     expect(SRC).toContain("const narrow = useNarrowViewport();");
     expect(SRC).toContain('? "minmax(0, 1fr)" : "minmax(200px, 240px) minmax(0, 1fr)"');
     expect(SRC).toContain("gridTemplateColumns: rail");
-    expect(SRC).not.toContain('gridTemplateColumns: "minmax(200px, 240px) 1fr"');
     expect(SRC).toContain("<Stack gap={8}>{controls}</Stack>");
   });
 
-  it("sets the equations as mathematics, in a bordered box", () => {
-    //  THE BORDER CHANGED, and the change is the point.  This tool drew its
-    //  formula boxes with a FULL 1px border while fifteen of its siblings drew
-    //  a 3px left rule -- one of SEVEN variants the seventeen private copies
-    //  of the step renderer had drifted into.  They now share one renderer
-    //  (methods/lessonStep.tsx) and this tool's boxes look like the rest.
-    //  Asserting the old border here would be pinning the drift.
-    const shared = readFileSync(
-      resolve(__dirname, "../src/ui/methods/lessonStep.tsx"), "utf8");
-    //  THE EQUATIONS ARE SET AS MATHEMATICS, not as monospace text
-    //  (2026-09-22).  The shared renderer hands every formula to KaTeX
-    //  through methods/lessonTex.ts; the bordered block around it is the
-    //  same 3px left rule it always was.  `ff="monospace"` survives in
-    //  that file for the derivation numbering and for the SOURCE shown
-    //  when a formula does not parse -- neither of which is the equation,
-    //  so asserting it here would pin the wrong thing.
-    expect(shared).toContain('<Tex src={step.formula} mode="display" />');
-    expect(shared).toMatch(/borderLeft: `3px solid \$\{BORDER\}`/);
+  it("has ONE page: no second scrolling root, the empty state inside the bench", () => {
+    const DOCSRC = readFileSync(resolve(__dirname, "../src/ui/methods/lessonDocument.tsx"), "utf8");
+    expect(DOCSRC).toContain('overflowY: "auto"');
+    expect((SRC.match(/overflowY: "auto"/g) ?? []).length).toBe(0);
+    expect(SRC).toContain("No exchanger point in this run");
+    expect((SRC.match(/const doc: LessonDoc = /g) ?? []).length).toBe(1);
+    expect(SRC).toContain("steps: ENTU_STEPS, quiz: ENTU_QUIZ, limits: ENTU_LIMITS");
+    expect(SRC).not.toContain("ENTU_STEPS.find((s) => s.n === 1)");
   });
 
   it("still prints the engine's refusal verbatim, and keeps the no-match finding", () => {
-    //  A refusal is a teaching surface and must never be paraphrased away by
-    //  a layout change; nor may the cross-check finding be dropped.
     expect(SRC).toContain("{err}");
     expect(SRC).toContain('title="The engine refused this run"');
     expect(SRC).toContain("no configuration matches — a finding");
-    expect(SRC).toContain("The engine&apos;s point never moves");
-  });
-
-  it("renders the limits from the data, not from a second copy in the tool", () => {
-    expect(SRC).toContain("limits: ENTU_LIMITS");
-    //  The bordered formula box and the step walk now live in ONE
-    //  place (methods/lessonStep.tsx), so pinning them in THIS
-    //  tool's source pinned a copy that no longer exists.  The
-    //  stronger claim, and the one that survives the next change to
-    //  how a step is drawn, is that the tool uses the shared
-    //  renderer rather than a seventeenth private one.
-    expect(SRC).toContain("steps: ENTU_STEPS");
-    expect(SRC).not.toContain("ENTU_STEPS.find");
+    expect(SRC).toContain("The engine&apos;s point is fixed");
   });
 });

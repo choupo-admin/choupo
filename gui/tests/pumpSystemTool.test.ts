@@ -41,13 +41,17 @@ import { describe, expect, it } from "vitest";
 import { applyScalarOverride } from "../src/case/methodRun.js";
 import { tutorialByName } from "../src/cases/tutorials.js";
 import {
+  DEFAULT_PUMP_CURVE_KNOBS,
   DEFAULT_PUMP_KNOBS,
   FLAT_REL_TOL,
+  PUMP_CURVE_UNIT,
+  PUMP_CURVE_WITNESS,
   PUMP_PROVENANCE_LINE,
   PUMP_WITNESS,
   classifyPumpCharacteristic,
   findOperatingPoint,
   findPumpSystemSweep,
+  pumpCurveOverrides,
   pumpSystemOverrides,
 } from "../src/ui/methods/PumpSystemTool.js";
 
@@ -263,11 +267,14 @@ describe("the standalone classroom feed -- knobs against the bundled witness", (
   });
 
   it("the provenance line matches the witness: name and 13-point claim", () => {
+    //  The case is named by its bundled identifier (no tutorials/ prefix),
+    //  and the sentence addresses nobody (C535, the handbook form).
     expect(PUMP_PROVENANCE_LINE).toBe(
-      "Runs tutorials/steady/hydraulics/pumpSystem01_operating_point "
-      + "(13-point sweep) with your parameters, in your browser.");
-    expect(PUMP_PROVENANCE_LINE).toContain("tutorials/" + PUMP_WITNESS);
-    // The "(13-point sweep)" claim is the witness's own nPoints, not prose.
+      "Case steady/hydraulics/pumpSystem01_operating_point (13-point sweep of the "
+      + "feed flow), solved by the engine in this browser with these values.");
+    expect(PUMP_PROVENANCE_LINE).toContain(PUMP_WITNESS);
+    expect(PUMP_PROVENANCE_LINE).not.toContain("tutorials/");
+    // The "(13-point sweep ...)" claim is the witness's own nPoints, not prose.
     expect(entry!.files.rawFiles!["system/outerDict"]).toMatch(/nPoints\s+13\s*;/);
   });
 
@@ -282,6 +289,67 @@ describe("the standalone classroom feed -- knobs against the bundled witness", (
     expect(fs).toMatch(/dz\s+2\.0\s+m;/);
     expect(DEFAULT_PUMP_KNOBS).toEqual(
       { W_shaft: 2.0, eta: 0.65, D: 0.1, L: 50.0, dz: 2.0 });
+  });
+});
+
+// ---- The second run: the pump on a declared curve (Examples 4 and 6) -------
+
+describe("the curve run -- controls against the bundled case", () => {
+  const entry = tutorialByName(PUMP_CURVE_WITNESS);
+
+  it("finds the case in the bundled corpus, with its record", () => {
+    expect(PUMP_CURVE_WITNESS).toBe("steady/rotating/pump04_manufacturer_curve");
+    expect(entry).toBeDefined();
+    const raws = entry!.files.rawFiles!;
+    expect(raws["system/flowsheetDict"]).toMatch(/name\s+pump04;/);
+    expect(PUMP_CURVE_UNIT).toBe("pump04");
+    expect(raws["system/flowsheetDict"]).toMatch(/curve\s+illustrativeCurve;/);
+  });
+
+  it("every control resolves UNIQUELY, in the unit the file declares", () => {
+    const raws = entry!.files.rawFiles!;
+    const overrides = pumpCurveOverrides(DEFAULT_PUMP_CURVE_KNOBS);
+    expect(overrides.map((o) => o.key).sort()).toEqual(["lineLoss", "staticHead", "water"]);
+    for (const o of overrides) {
+      const raw = raws[o.file];
+      expect(raw, `case carries ${o.file}`).toBeDefined();
+      expect(o.occurrence).toBeUndefined();
+      expect(o.unit, `${o.key} declares its unit`).toBeDefined();
+      const rewritten = applyScalarOverride(raw!, { ...o, value: 123.456 });
+      expect(rewritten).not.toBe(raw);
+      expect(rewritten).toContain("123.456 " + o.unit);
+    }
+  });
+
+  it("a negative static head (a suction lift) is written as declared", () => {
+    const raw = entry!.files.rawFiles!["system/flowsheetDict"]!;
+    const out = applyScalarOverride(raw,
+      { file: "system/flowsheetDict", key: "staticHead", value: -3.5, unit: "m" });
+    expect(out).toMatch(/staticHead\s+-3\.5 m;/);
+  });
+
+  it("the default controls are the case's own authored values", () => {
+    const raws = entry!.files.rawFiles!;
+    expect(raws["0/feed"]).toMatch(/water\s+2490 kmol\/h;/);
+    expect(raws["system/flowsheetDict"]).toMatch(/staticHead\s+-2 m;/);
+    expect(raws["system/flowsheetDict"]).toMatch(/lineLoss\s+0\.5 m;/);
+    expect(DEFAULT_PUMP_CURVE_KNOBS).toEqual(
+      { flow_kmolh: 2490, staticHead_m: -2, lineLoss_m: 0.5 });
+  });
+
+  it("the flow control stays inside the rows of the record", () => {
+    //  The record's rows run from 10 to 70 m3/h; the engine refuses a flow
+    //  outside them.  With water's molar volume (18.07 cm3/mol at 25 degC)
+    //  the control's ends, in m3/h, lie inside.
+    const src = readFileSync(join(dirname(fileURLToPath(import.meta.url)),
+      "../src/ui/methods/PumpSystemTool.tsx"), "utf8");
+    const m = /CURVE_FLOW_KNOB = \{[^}]*min: (\d+), max: (\d+)/.exec(src)!;
+    const toM3h = (kmolh: number): number => kmolh * 1000 * 1.807e-5;
+    expect(toM3h(Number(m[1]))).toBeGreaterThan(10);
+    expect(toM3h(Number(m[2]))).toBeLessThan(70);
+    const rec = entry!.files.rawFiles!["constant/experiments/illustrativeCurve.dat"]!;
+    expect(rec).toMatch(/^\s*10\s+72\.0/m);
+    expect(rec).toMatch(/^\s*70\s+50\.0/m);
   });
 });
 
@@ -306,7 +374,7 @@ describe("the module source carries the honesty annotations", () => {
   });
 
   it("states the fixed-range limitation in the knob panel, not a comment", () => {
-    expect(src).toContain("cannot rewrite");
+    expect(src).toContain("these\n            controls do not rewrite");
     expect(src).toContain("range ( 0.4 1.6 );");
   });
 

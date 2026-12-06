@@ -622,7 +622,7 @@ const flowNotes = (i: Inputs, picks: readonly DryerId[]): Reason[] => {
     out.push({
       text: "A well-mixed continuous fluidised bed has one temperature, equal to the product and "
         + "exhaust gas temperatures, so co-current against counter-current does not arise: the "
-        + "product temperature is the exhaust temperature you choose.",
+        + "product temperature is the exhaust temperature chosen.",
       src: ["muj-fluid"] });
   }
   if (picks.includes("flash")) {
@@ -965,7 +965,7 @@ export const RULES: readonly Rule[] = [
       { text: i.size === "medium"
           ? "THE BOOK DISAGREES WITH ITSELF on size: the tree puts no size limit on the flash "
             + "dryer, but van 't Land's own Chapter 7 gives 1 to 2 mm as the largest particle "
-            + "that can be entrained, so check that your 0.1 to 5 mm material is at the small "
+            + "that can be entrained, so check that the 0.1 to 5 mm material is at the small "
             + "end of that range."
           : "The largest particle van 't Land gives for a flash dryer is 1 to 2 mm, larger ones "
             + "are not entrained; fine powder is no problem for the dryer, but the gas velocity "
@@ -1066,8 +1066,8 @@ export function scaleWarnings(i: Inputs): Reason[] {
  *  dryers full-scale tests only (p. 24). */
 export const FIRST_SCREEN: { text: string; src: readonly SourceId[] } = {
   text: "This is a first screen, not a selection: it narrows the field the way the books do, by "
-    + "feed form, heat sensitivity, scale and mode.  Drying tests on your own sample, in the "
-    + "dryers still standing, and the vendors' quotations decide (Perry's steps 3 and 4 of the "
+    + "feed form, heat sensitivity, scale and mode.  Drying tests on the real feed, in the "
+    + "remaining candidate dryers, and the vendors' quotations decide (Perry's steps 3 and 4 of the "
     + "selection procedure).",
   src: ["perry-tests", "muj-feed"],
 };

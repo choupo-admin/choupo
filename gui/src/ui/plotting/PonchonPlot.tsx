@@ -35,13 +35,22 @@ License
 import { Plot, PLOT_CONFIG, PLOT_COLORS, darkLayout } from "./plotly.js";
 import { deltaD, leverLV, hAt, vapourEnthalpyAt }
   from "../../case/ponchonSavarit.js";
-import type { HxyRow } from "../../case/ponchonSavarit.js";
+import type { HxyRow, PonchonPoints, PonchonStage, Pt } from "../../case/ponchonSavarit.js";
 
-export function PonchonPlot({ rows, xD, R, showTies }: {
+/** The rest of the construction, when the page has it: the feed point, both
+ *  difference points and the stages stepped off between them. */
+export interface PonchonConstruction {
+  feed: Pt;
+  points: PonchonPoints;
+  stages: readonly PonchonStage[];
+}
+
+export function PonchonPlot({ rows, xD, R, showTies, construction }: {
   rows: readonly HxyRow[];
   xD: number;
   R: number;
   showTies: boolean;
+  construction?: PonchonConstruction | null;
 }): JSX.Element {
   const kJ = (v: number) => v / 1000;
   //  One value per row, with a null between segments the engine refused to
@@ -108,6 +117,39 @@ export function PonchonPlot({ rows, xD, R, showTies }: {
         line: { color: PLOT_COLORS.series[5], width: 1.5, dash: "dot" },
       });
     }
+  }
+
+  //  THE REST OF THE CONSTRUCTION: the overall line Delta_D -- feed --
+  //  Delta_B, the stages' tie lines, and the ray below each stage from the
+  //  difference point of its section.
+  if (construction) {
+    const { feed, points, stages } = construction;
+    data.push({
+      x: [points.deltaD.x, feed.x, points.deltaB.x],
+      y: [kJ(points.deltaD.y), kJ(feed.y), kJ(points.deltaB.y)],
+      type: "scatter", mode: "lines+markers+text", name: "Δ_D — feed — Δ_B",
+      text: ["", "F", "Δ_B"], textposition: "bottom center",
+      line: { color: PLOT_COLORS.series[5], width: 1, dash: "dash" },
+      marker: { color: PLOT_COLORS.series[5], size: 9, symbol: "diamond" },
+    });
+    const sx: (number | null)[] = [], sy: (number | null)[] = [];
+    const rx: (number | null)[] = [], ry: (number | null)[] = [];
+    stages.forEach((st, i) => {
+      sx.push(st.x, st.y, null); sy.push(kJ(st.h), kJ(st.H), null);
+      const next = stages[i + 1];
+      if (next) {
+        const p = st.section === "stripping" ? points.deltaB : points.deltaD;
+        rx.push(p.x, st.x, next.y, null); ry.push(kJ(p.y), kJ(st.h), kJ(next.H), null);
+      }
+    });
+    data.push({
+      x: sx, y: sy, type: "scatter", mode: "lines+markers", name: "stages (tie lines)",
+      line: { color: PLOT_COLORS.series[2], width: 2 }, marker: { size: 5 },
+    });
+    data.push({
+      x: rx, y: ry, type: "scatter", mode: "lines", name: "rays from the difference points",
+      line: { color: PLOT_COLORS.series[5], width: 0.8, dash: "dot" }, hoverinfo: "skip",
+    });
   }
 
   return (

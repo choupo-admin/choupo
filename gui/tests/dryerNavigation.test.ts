@@ -13,12 +13,15 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  The dryer-selection page as a LessonDocument (C535 S3; was four parts) (Vítor, 2026-11-25: "the navigation
-  between the parts is confusing").  Pins (1) the order of the parts and the
-  steps in the chapter menu, (2) that every `&step=` key the page had before
-  the reorder (read off its render that day) still opens a heading of the
-  page, directly or through CHAPTER_ALIASES, and (3) that the intro's four
-  links name the four parts.
+  The dryer-selection page as a handbook chapter (C535; was four parts, then
+  blocks) (Vítor, 2026-11-25: "the navigation between the parts is confusing").
+  Pins (1) the order of the sections in the chapter menu, with no repeated key
+  and no step number, and (2) that every `&step=` key the page had before
+  (read off its render of 2026-11-25, and the block titles of 2026-11-28) has a
+  place on the page: REQUESTED names it.  REQUESTED is the alias table the
+  chapter asks of CHAPTER_ALIASES (chapters.ts is shared and changed at
+  integration); until then the rows chapters.ts already holds for this tool
+  open an element the page anchors with their key.
 \*---------------------------------------------------------------------------*/
 
 import { createElement } from "react";
@@ -29,10 +32,9 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("plotly.js-basic-dist-min", () => ({ default: {} }));
 vi.mock("react-plotly.js/factory", () => ({ default: () => () => null }));
 
-import { CHAPTER_ALIASES, chapterSlug } from "../src/ui/methods/chapters.js";
+import { aliasesOf, chapterSlug } from "../src/ui/methods/chapters.js";
 import { DryerSelectionTool } from "../src/ui/methods/DryerSelectionTool.js";
 import { headingsOf, breaks } from "./chapterOrderKit.js";
-import { commitPrediction, resetPredictions } from "../src/ui/methods/lessonPredict.js";
 
 /** Every chapter key of the page as published on 2026-11-25 before the reorder. */
 const OLD_KEYS = [
@@ -67,70 +69,119 @@ const OLD_KEYS = [
   "what-the-sale-does-not-show",
 ];
 
-resetPredictions();
-commitPrediction("choose-type", 2);   // the tree is drawn after the prediction (C535 S7)
+/** The block titles of the page of 2026-11-28 (C535 S7), also published keys. */
+const BLOCK_KEYS = [
+  "what-the-feed-allows", "predict-then-ask-the-tree", "check-the-first-screen", "nine-types-side-by-side",
+  "gas-against-solid-three-arrangements", "check-the-arrangements", "the-same-dryer-run-three-ways",
+  "check-the-runs", "before-you-buy-what-the-sale-leaves-out", "check-the-energy",
+];
+
+/** Old key -> the heading of the chapter that now holds its subject: the rows asked of CHAPTER_ALIASES. */
+const REQUESTED: Readonly<Record<string, string>> = {
+  "what-you-cannot-calculate-the-bill-of-tests": "numbers-a-dryer-calculation-takes-from-a-test",
+  "what-stands-before-and-after-the-dryer": "equipment-before-and-after-the-dryer",
+  "co-current-counter-current-cross-flow-steps-9-to-12": "contact-between-gas-and-solid",
+  "which-of-these-the-engine-models": "engine-models-of-the-nine-types",
+  "what-the-energy-column-costs": "energy-consumption",
+  "the-habitual-tables-as-the-books-print-them": "selection-tables-of-the-handbooks",
+  "along-the-dryer-the-three-arrangements": "profiles-along-the-dryer",
+  "the-outlets-side-by-side": "outlets-of-the-three-arrangements",
+  "reading-the-answer-and-what-to-do-when-the-books-disagree": "tests-before-purchase",
+  "when-each-is-used-and-why": "choice-of-arrangement",
+  "the-form-of-the-feed-is-asked-first": "form-of-the-feed",
+  "heat-sensitivity-how-long-how-hot-and-in-which-direction": "heat-sensitive-materials",
+  "scale-and-mode-batch-below-about-50-kg-h-continuous-above-about-a-tonne-an-hour": "scale-and-mode-of-operation",
+  "nine-types-do-most-of-the-drying-and-they-differ-in-how-heat-reaches-the-product": "classification-of-dryers",
+  "ask-the-tree": "selection-tree",
+  "co-current-counter-current-cross-flow-which-gas-meets-which-solid": "contact-between-gas-and-solid",
+  "the-energy-bill-of-a-duty": "example-3-heat-duty-of-a-drying-duty",
+  "the-nine-side-by-side": "comparison-of-the-nine-types",
+  "the-balances-along-the-length-and-what-the-driving-force-does-in-each": "balances-along-the-dryer-as-the-engine-solves-them",
+  "before-you-choose-what-to-know-about-the-product": "data-on-the-product-required-before-selection",
+  "the-same-dryer-run-three-ways-by-the-engine": "example-2-one-dryer-run-in-the-three-arrangements",
+  "choose-which-dryers-stay-in-the-race": "selection-tree",
+  "what-to-ask-of-the-product": "tests-before-purchase",
+  "which-way-the-gas-meets-the-solid": "contact-between-gas-and-solid",
+  "what-the-sale-does-not-show": "tests-before-purchase",
+  "what-the-feed-allows": "form-of-the-feed",
+  "predict-then-ask-the-tree": "selection-tree",
+  "check-the-first-screen": "problems",
+  "nine-types-side-by-side": "classification-of-dryers",
+  "gas-against-solid-three-arrangements": "contact-between-gas-and-solid",
+  "check-the-arrangements": "problems",
+  "the-same-dryer-run-three-ways": "example-2-one-dryer-run-in-the-three-arrangements",
+  "check-the-runs": "problems",
+  "before-you-buy-what-the-sale-leaves-out": "tests-before-purchase",
+  "check-the-energy": "problems",
+};
+
 const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(DryerSelectionTool)));
 const heads = headingsOf(html);
 const keys = new Set(heads.map((h) => chapterSlug(h.title)));
 
-//  C535 S7: the page is blocks, not six fixed sections.  A block's h4 is its own title (the
-//  anchor tag sits beside it since the integration); the foot is "Limits and sources".  Each step sits in the block that holds it.
-const BLOCKS = [
-  "What the feed allows", "Predict, then ask the tree", "Check the first screen",
-  "Nine types, side by side", "Gas against solid: three arrangements",
-  "Check the arrangements", "The same dryer, run three ways",
-  "Check the runs", "Before you buy: what the sale leaves out",
-  "Check the energy", "Limits and sources",
+const SECTIONS = [
+  "Selection tree", "Classification of dryers", "Form of the feed", "Heat-sensitive materials",
+  "Scale and mode of operation", "Contact between gas and solid", "Energy consumption",
+  "Selection tables of the handbooks", "Tests before purchase", "Problems", "Limits and sources",
 ];
 
-describe("dryer-selection: eleven blocks, steps numbered in reading order", () => {
-  it("the menu reads: the blocks' h4 in order, the steps ascending, no repeated title", () => {
-    expect(heads.filter((h) => h.level === 4).map((h) => h.title)).toEqual(BLOCKS);
-    // Each check block draws the quiz under the same h5 "Check your understanding" (the shared
-    // LessonDocument's QuizOf, S1): a repeated key the architect is told about; the rest is held.
-    expect(breaks(heads.filter((h) => h.title !== "Check your understanding"))).toEqual([]);
-    const nums = heads.map((h) => /^(\d+) · /.exec(h.title)?.[1]).filter(Boolean).map(Number);
-    expect(nums).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+/** The sub-headings (h5) of each section, in page order: the chapter's table of contents. */
+const CONTENTS: Readonly<Record<string, readonly string[]>> = {
+  "Selection tree": ["Example 1. A sugar solution dried to a powder"],
+  "Classification of dryers": ["Comparison of the nine types", "Engine models of the nine types"],
+  "Form of the feed": [],
+  "Heat-sensitive materials": [],
+  "Scale and mode of operation": [],
+  "Contact between gas and solid": [
+    "Balances along the dryer, as the engine solves them", "Example 2. One dryer run in the three arrangements",
+    "Profiles along the dryer", "Outlets of the three arrangements", "Choice of arrangement",
+    "Where each arrangement is used, as the books say"],
+  "Energy consumption": ["Example 3. Heat duty of a drying duty"],
+  "Selection tables of the handbooks": ["The drum dryer in two books"],
+  "Tests before purchase": ["Data on the product required before selection",
+    "Numbers a dryer calculation takes from a test", "Equipment before and after the dryer"],
+};
+
+describe("dryer-selection: nine sections named by their subject, then the problems and the limits", () => {
+  it("the menu reads: the sections' h4 in order, no repeated key, no step number", () => {
+    expect(heads.filter((h) => h.level === 4).map((h) => h.title)).toEqual(SECTIONS);
+    // R4 ("at most two parts before the first numbered step") is a rule of the numbered form: a
+    // handbook chapter has no numbered step, so every section counts as "before" it.  The kit is
+    // shared (chapterOrderKit.ts); the rule is the architect's to scope.  R1 to R3 are held here.
+    expect(breaks(heads).filter((r) => r !== "R4")).toEqual([]);
+    expect(heads.some((h) => /^\d+ · /.test(h.title))).toBe(false);
   });
-  it("each step sits in the section it belongs to", () => {
-    const part = (n: number): string => {
-      let cur = "";
-      for (const h of heads) {
-        if (h.level === 4) cur = h.title;
-        if (h.title.startsWith(`${n} · `)) return cur;
-      }
-      return "";
-    };
-    for (const n of [1, 2, 3]) expect(part(n)).toBe(BLOCKS[0]);
-    expect(part(4)).toBe(BLOCKS[3]);
-    for (const n of [5, 6]) expect(part(n)).toBe(BLOCKS[4]);
-    for (const n of [7, 8, 9]) expect(part(n)).toBe(BLOCKS[6]);
-    for (const n of [10, 11, 12]) expect(part(n)).toBe(BLOCKS[8]);
-  });
-  it("the two kept part titles are headings of the page, in the sections that hold them", () => {
-    expect(keys.has("which-way-the-gas-meets-the-solid")).toBe(true);
-    expect(keys.has("what-the-sale-does-not-show")).toBe(true);
+  it("each section holds its sub-headings, in order", () => {
+    const got: Record<string, string[]> = {};
+    let cur = "";
+    for (const h of heads) {
+      if (h.level === 4) { cur = h.title; got[cur] = []; } else if (cur) got[cur]!.push(h.title);
+    }
+    for (const [sec, subs] of Object.entries(CONTENTS)) expect(got[sec], sec).toEqual(subs);
   });
 });
 
-describe("dryer-selection: every link to a chapter of the old page still opens one", () => {
-  it("each old key is a heading of the page, or an alias that is", () => {
-    for (const k of OLD_KEYS) {
-      const alias = CHAPTER_ALIASES[k];
-      const target = alias ? alias.key : k;
-      if (alias) expect(alias.tool, k).toBe("dryer-selection");
-      // a heading, the two foot keys, or an element anchored with the key (chapters.ts
-      // resolveChapter: the first check block carries "check-your-understanding")
-      expect(keys.has(target) || target === "references" || target === "what-this-does-not-show"
-        || html.includes(`data-chapter-anchor="${target}"`),
+describe("dryer-selection: every link to a chapter of the old pages has a place on the chapter", () => {
+  const anchored = (k: string): boolean => html.includes(`data-chapter-anchor="${k}"`);
+  it("each old key is a heading of the page, a foot key, or is asked an alias to a heading", () => {
+    for (const k of [...OLD_KEYS, ...BLOCK_KEYS]) {
+      const target = REQUESTED[k] ?? k;
+      expect(keys.has(target) || target === "references" || target === "what-this-does-not-show" || anchored(target),
         `${k} -> ${target}`).toBe(true);
     }
+    for (const [old, target] of Object.entries(REQUESTED)) {
+      expect(keys.has(target), `${old} -> ${target}`).toBe(true);
+      expect([...OLD_KEYS, ...BLOCK_KEYS]).toContain(old);
+    }
   });
-  it("every alias row names a heading that exists", () => {
-    for (const [old, a] of Object.entries(CHAPTER_ALIASES))
-      if (a.tool === "dryer-selection") {
-        expect(keys.has(a.key), old).toBe(true);
-        expect(OLD_KEYS).toContain(old);
-      }
+  it("every alias row chapters.ts holds for the tool opens something on the page: the requested heading, or an anchored element", () => {
+    for (const [old, key] of Object.entries(aliasesOf("dryer-selection"))) {
+      expect(keys.has(key) || anchored(key), `${old} -> ${key}`).toBe(true);
+      expect([...OLD_KEYS, ...BLOCK_KEYS]).toContain(old);
+    }
+  });
+  it("every row asked of the table is held for this tool, to the heading asked", () => {
+    const mine = aliasesOf("dryer-selection");
+    for (const [old, target] of Object.entries(REQUESTED)) expect(mine[old], old).toBe(target);
   });
 });

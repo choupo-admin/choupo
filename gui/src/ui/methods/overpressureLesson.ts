@@ -485,7 +485,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
     leadsTo: {
       tool: "letdown",
       toolLabel: "Large pressure letdown",
-      stepTitle: "Choked flow: the mass flow stops rising when the throat is sonic",
+      stepTitle: "Choked flow of a gas in a nozzle",
       body: "The same choked flow is what a letdown valve meets when it "
         + "takes a large pressure drop: the letdown page draws the "
         + "flow flattening against the pressure-drop ratio, then follows a "
@@ -529,7 +529,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "symbols shows: the liquid does not vaporise anywhere in the valve.  "
       + "The lowest pressure in a liquid valve is not at its outlet but at "
       + "the vena contracta, the narrowest section of the jet, below the "
-      + "outlet pressure (the letdown page's step 7), so a liquid can reach "
+      + "outlet pressure (the letdown chapter, Pressure recovery and the vena contracta), so a liquid can reach "
       + "its vapour pressure there while the outlet is above it.  Four "
       + "cases follow, the same four the letdown page draws for a control "
       + "valve.  Single-phase liquid: the vena contracta stays above the "
@@ -540,7 +540,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "first bubbles form and the flow still follows the equation; as it "
       + "develops the flow rises less than the equation says (the values of "
       + "the cavitation index at which a given valve begins to cavitate and "
-      + "to choke are the maker's, as the letdown page's step 8 says).  "
+      + "to choke are the maker's, as the letdown chapter's section Cavitation says).  "
       + "Flashing: the outlet is at or below the vapour "
       + "pressure; the vapour stays, and the valve passes a two-phase "
       + "mixture.  Choked liquid flow, which either of the last two can "

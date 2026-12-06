@@ -111,7 +111,7 @@ export const MAP: readonly MapRow[] = [
   { id: "lle", measurement: "Liquid-liquid tie lines",
     constrains: "The two liquids' compositions fix both tau strongly; bubble points alone cannot see a second liquid.",
     where: "fitParameters, kind T_bubble+LLE; the record nButanol-water.dat",
-    tool: "hunter-nash", toolName: "Extraction (Hunter-Nash)", live: true },
+    tool: "hunter-nash", toolName: "Liquid-liquid extraction (Hunter-Nash)", live: true },
   { id: "sle", measurement: "Solubility of a solid",
     constrains: "The solute's activity in the saturated liquid, one point per temperature.",
     where: "taught on the page \"sle-pair\"", toolName: "sle-pair", live: false },
