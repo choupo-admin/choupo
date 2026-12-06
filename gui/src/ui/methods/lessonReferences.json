@@ -1612,12 +1612,13 @@
       "pageSources": "Sources, and how each was reached",
       "references": [
         {
-          "text": "Fisher Controls International (Emerson) (2017). Control Valve Handbook, 5th ed.",
-          "note": "Cavitation, flashing, choked flow and valve noise; free from Emerson.",
+          "text": "Fisher Controls International (Emerson) (2023). Control Valve Handbook, 6th ed. Emerson Flow Controls, Marshalltown, Iowa (D101881X012).",
+          "url": "https://www.emerson.com/documents/automation/control-valve-handbook-en-3661206.pdf",
+          "note": "Cavitation, flashing and choked flow (section 5.14, pp. 128-129), noise prediction and control (sections 5.15-5.17, pp. 130-135), and the liquid sizing procedure that names the liquid critical pressure ratio factor F_F and the choked pressure drop (p. 113; its equations are printed as images and were not compared character by character with letdown.ts, which states IEC 60534-2-1's relations). This entry cited the 5th edition (2017) by catalogue; the free PDF at this address is now the 6th, read.",
           "verified": {
-            "method": "catalogue",
-            "evidence": "Emerson site and trade-press release note: title, 5th ed., 2017, free PDF (document 3661206) (C259 safety-and-layout audit)",
-            "date": "2026-11-09"
+            "method": "pdf",
+            "evidence": "downloaded from emerson.com (document 3661206; title page: Sixth Edition, D101881X012 / Aug 2023, (c) 2005, 2019, 2023 Fisher Controls International) and the pages named in the note read in its text (cloud EduTools session)",
+            "date": "2026-12-06"
           }
         }
       ]
