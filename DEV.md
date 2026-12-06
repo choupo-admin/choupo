@@ -25381,6 +25381,10 @@ defect — look for what else went with it.
 
 > **C627. A RESIDUE-CURVE MAP OF A HETEROGENEOUS SYSTEM (2026-12-06).**  Vítor asked for a runnable case that draws the residue curves of water / ethanol / benzene.  Measured: the `ternary` view draws them with one liquid everywhere and types the singular points inconsistently, and a request without columns exits 2 on its closure view.  Status: BACKLOG.tsv.
 
+> **C628. HOW THE MANUALS TEACH THE WHOLE OF CHOUPO TO AN ASSISTANT (2026-12-06).**  The residue-curve map and the solubility diagram were not reachable from packs/props.md in Vítor's Gemini test.  A route test, task by task, through start-here, the capability index and the packs.  Status: BACKLOG.tsv.
+
+> **C629. A FEED'S pH SET BY DOSING AN ACID OR A BASE (2026-12-06).**  Partial input: the feed's equilibrium is solved before the run and the dose is a result.  Today only the props bench imposes a pH (its titrant published in equivalents); a flowsheet sees apparent components (C624).  Status: BACKLOG.tsv.
+
 ## 4d. DIAGNOSED AND REVERTED, ready to be redone from this record
 
 > **2026-09-24.**  The change below was written, compiled, RUN, and then
