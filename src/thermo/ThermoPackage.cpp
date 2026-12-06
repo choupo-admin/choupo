@@ -38,6 +38,7 @@ License
 #include "electrolyte/ElectrolyteModel.H"
 #include "electrolyte/ReactiveVLE.H"
 #include "electrolyte/SaltFromCatalogue.H"   // ionAqReference: the one home of the ion sum (C631 S3a)
+#include "core/ReadLog.H"                    // the witness column asks only records already parsed (C631 S3b-1)
 #include "electrolyte/SpeciationSolver.H"
 #include "equationOfState/EquationOfState.H"
 #include "phase/Phase.H"
@@ -366,6 +367,124 @@ std::string ThermoPackage::ionDerivedLegReport() const
             out += "\n";
         }
     }
+    return out;
+}
+
+void ThermoPackage::refuseBridgeWithoutNeutralSpecies() const
+{
+    if (!reactive_) return;
+    for (std::size_t i = 0; i < n(); ++i)
+    {
+        const EnthalpyRung rr = enthalpyRung(i);
+        if (!rr.wantsNeutralSpecies || !rr.neutralSpecies.empty()) continue;
+        std::string searched;
+        for (const auto& h : reactive_->reactionHeats(298.15))
+            searched += (searched.empty() ? "" : ", ") + h.equation;
+        throw std::runtime_error(
+            "reactive package: component '" + components_[i].name()
+            + "' is priced on the " + rr.rung + " and carries the bridge ("
+            + rr.bridge + ") to aqueous species, but NO neutral species of the"
+              " aqueous network is formed with that stoichiometry, so the"
+              " component has no reference form to count the progress of its"
+              " reactions from.  Formations searched (masters reduced, water"
+              " ignored): " + (searched.empty() ? "none" : searched)
+            + ".  Remedy: add the neutral species' formation to the case's"
+              " chemistry (as HAc is for aceticAcid and NH3aq for NH3), or"
+              " correct the component's aqueousMapping.");
+    }
+}
+
+std::string ThermoPackage::reactionHeatsReport() const
+{
+    if (!reactive_) return {};
+    const auto heats = reactive_->reactionHeats(298.15);
+    if (heats.empty()) return {};
+    std::string out = "[reaction heats] dH_r = R T^2 d ln K / dT of the K(T)"
+                      " this run solves with, at 298.15 K\n";
+    std::size_t wSp = 0, wEq = 0;
+    for (const auto& h : heats)
+    {
+        wSp = std::max(wSp, h.species.size());
+        wEq = std::max(wEq, h.equation.size());
+    }
+    char buf[200];
+    for (const auto& h : heats)
+    {
+        std::snprintf(buf, sizeof buf, "[reaction heats]     %-*s  %-*s  %-10s  ",
+                      static_cast<int>(wSp), h.species.c_str(),
+                      static_cast<int>(wEq), h.equation.c_str(), h.form.c_str());
+        out += buf;
+        if (h.form == "flat") out += "flat K: no heat";
+        else
+        {
+            std::snprintf(buf, sizeof buf, "%10.3f kJ/mol", h.dH_Jmol * 1.0e-3);
+            out += buf;
+        }
+        //  The witness (two routes, the difference printed; refuses nothing):
+        //  the same heat from the species table, where the species formed and
+        //  every master carry hfAq (H+ is 0 by convention) and the solvent its
+        //  liquid datum.  Only species records the run has ALREADY parsed
+        //  are asked (core/ReadLog.H): a record is never read for the sake
+        //  of this column, so it cannot add a consumed record to a case's
+        //  pins nor ask a sealed case for a file it does not carry.
+        if (h.form != "flat")
+        {
+            bool ok = true;
+            scalar sum = 0.0;
+            auto hf = [&](const std::string& sp, scalar& v)
+            {
+                if (sp == "H") { v = 0.0; return true; }
+                const auto f = records::resolveRecord("species/" + sp + ".dat");
+                if (f.empty() || readlog::state().paths.count(f.string()) == 0)
+                    return false;
+                auto row = electrolyte::findAqueousSpecies(sp);
+                if (!row || !row->found("hfAq")) return false;
+                v = row->lookupScalar("hfAq");
+                return true;
+            };
+            scalar v = 0.0;
+            if (hf(h.species, v)) sum += v; else ok = false;
+            for (const auto& [m, nu] : h.masters)
+            {
+                if (!ok) break;
+                if (hf(m, v)) sum -= nu * v; else ok = false;
+            }
+            if (ok && h.nuWater != 0.0)
+            {
+                try
+                {
+                    sum -= h.nuWater * speciesPhaseEnthalpy(
+                        reactive_->config().solventIdx, 298.15, 101325.0,
+                        "liquid", ReferenceContext::StandardPhase);
+                }
+                catch (const std::exception&) { ok = false; }
+            }
+            if (ok)
+            {
+                std::snprintf(buf, sizeof buf,
+                              "   species table: %.3f (difference %+.3f)",
+                              sum * 1.0e-3, (h.dH_Jmol - sum) * 1.0e-3);
+                out += buf;
+            }
+        }
+        out += "\n";
+    }
+    std::string forms;
+    for (std::size_t i = 0; i < n(); ++i)
+    {
+        const EnthalpyRung rr = enthalpyRung(i);
+        std::string f;
+        if (rr.wantsNeutralSpecies && !rr.neutralSpecies.empty())
+            f = components_[i].name() + " as " + rr.neutralSpecies;
+        else if (onIonDerivedLeg(i))
+            f = components_[i].name() + " as " + ionLegs_[i].bridgeText
+              + " (ion-derived leg)";
+        if (!f.empty()) forms += (forms.empty() ? "" : ", ") + f;
+    }
+    if (!forms.empty())
+        out += "[reaction heats] reference forms: " + forms + "\n";
+    out += "[reaction heats] printed only: these heats are NOT yet in the"
+           " stream enthalpy of this package\n";
     return out;
 }
 
@@ -2211,6 +2330,9 @@ ThermoPackage::EnthalpyRung ThermoPackage::enthalpyRung(std::size_t i) const
     {
         if (bridge.empty()) return "no bridge: not in any reaction";
         const std::string m = reactive_->neutralSpeciesForBridge(bridge);
+        r.wantsNeutralSpecies = true;
+        r.neutralSpecies = m;
+        r.bridge = bridgeTxt;
         return m.empty() ? "NO neutral species matches the bridge ("
                            + bridgeTxt + ")"
                          : "neutral species " + m + " (= " + bridgeTxt + ")";

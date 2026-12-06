@@ -654,8 +654,29 @@ public:
     {
         std::string rung;           // the leg speciesPhaseEnthalpy takes
         std::string referenceForm;  // what the leg prices the component AS
+        //  C631 S3b-1: set on the molecular, gas-only and fallback rungs of a
+        //  component that carries a bridge.  `neutralSpecies` is the network's
+        //  neutral species whose formation equals the bridge ("" = none:
+        //  refusal 3 of the design); `bridge` is the bridge as text.
+        bool        wantsNeutralSpecies = false;
+        std::string neutralSpecies;
+        std::string bridge;
     };
     EnthalpyRung enthalpyRung(std::size_t i) const;
+
+    //- C631 S3b-1.  The `[reaction heats]` table of a reactive package: per
+    //  aqueous formation the solver holds, dH_r = R T^2 d ln K / dT at
+    //  298.15 K of the K(T) the run solves with, and the reference form of
+    //  each bridged component.  PRINTED ONLY: no enthalpy reads it yet.  Empty
+    //  off the reactive package.
+    std::string reactionHeatsReport() const;
+
+    //- C631 S3b-1, refusal 3 of the design: a component on a molecular,
+    //  gas-only or fallback rung that carries a bridge, with NO neutral
+    //  species of the network whose formation equals that bridge, has no
+    //  reference form to count reaction progress from.  Throws at the build,
+    //  naming the bridge and the species searched.
+    void refuseBridgeWithoutNeutralSpecies() const;
 
     // ---- Aqueous-solution tier (data/standards/solution/) ----------------
     // Standard enthalpy of solution [J/mol] of a DISSOLVED molecular solute

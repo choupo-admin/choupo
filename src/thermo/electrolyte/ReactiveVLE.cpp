@@ -325,6 +325,41 @@ bool ReactiveVLE::derivedSpeciesFormation(
     return false;
 }
 
+std::vector<ReactiveVLE::ReactionHeat> ReactiveVLE::reactionHeats(scalar T_K) const
+{
+    std::vector<ReactionHeat> out;
+    for (const auto& r : spec_->reactions())
+    {
+        ReactionHeat h;
+        h.species = r.species;
+        h.masters.assign(r.masters.begin(), r.masters.end());
+        h.nuWater = r.nuWater;
+        h.form = r.kt.hasAnalytic ? "analytic" : (r.hasDH ? "van't Hoff" : "flat");
+        h.dH_Jmol = SpeciationSolver::dH_T(r.hasDH, r.dH, r.kt, T_K);
+        //  Positive terms first, as the records read: "H2O - H = OH".
+        std::vector<std::pair<std::string, scalar>> terms;
+        if (r.nuWater != 0.0) terms.emplace_back("H2O", r.nuWater);
+        for (const auto& [m, nu] : r.masters) terms.emplace_back(m, nu);
+        std::stable_sort(terms.begin(), terms.end(),
+                         [](const auto& a, const auto& b)
+                         { return a.second > 0.0 && b.second < 0.0; });
+        for (const auto& [m, nu] : terms)
+        {
+            const scalar a = std::abs(nu);
+            std::string coef;
+            if (std::abs(a - 1.0) > 1.0e-12)
+            {
+                std::ostringstream o; o << a; coef = o.str() + " ";
+            }
+            if (h.equation.empty()) h.equation = (nu < 0.0 ? "- " : "") + coef + m;
+            else h.equation += (nu < 0.0 ? " - " : " + ") + coef + m;
+        }
+        h.equation += " = " + r.species;
+        out.push_back(std::move(h));
+    }
+    return out;
+}
+
 std::string ReactiveVLE::neutralSpeciesForBridge(
     const std::vector<std::pair<std::string, scalar>>& bridge) const
 {

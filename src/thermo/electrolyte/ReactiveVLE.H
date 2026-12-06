@@ -451,6 +451,23 @@ public:
         std::vector<std::pair<std::string, scalar>>& masters,
         scalar& nuWater, scalar& dH_Jmol) const;
 
+    //  C631 S3b-1.  One row per aqueous formation the solver holds: the heat
+    //  dH_r(T) = R T^2 d ln K / dT of the K(T) the run solves with
+    //  (SpeciationSolver::dH_T, the derivative of logK_T on the same data),
+    //  the equation as the record writes it (masters and water on the left,
+    //  the species formed on the right) and the FORM of its K(T):
+    //  "analytic", "van't Hoff" or "flat".  Reads only.
+    struct ReactionHeat
+    {
+        std::string species;
+        std::string equation;
+        std::string form;
+        scalar      dH_Jmol = 0.0;
+        std::vector<std::pair<std::string, scalar>> masters;
+        scalar      nuWater = 0.0;
+    };
+    std::vector<ReactionHeat> reactionHeats(scalar T_K) const;
+
     // Speciate a material AS A LIQUID -- no phase split, no flash.  This is
     // what a stream REPORT needs: the decomposition must describe the material
     // the stream file carries, so that it collapses back onto it exactly.

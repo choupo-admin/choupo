@@ -2171,6 +2171,9 @@ ThermoPackage ThermoPackageBuilder::buildV2(const DictPtr& v2, const Database& d
     //  enthalpy RUNG and the REFERENCE FORM it implies (design 4.2).  Reads
     //  only; no number depends on it.  Printed once per distinct table (the
     //  package is rebuilt per pass and per unit thermo{}).
+    //  C631 S3b-1: refusal 3 fires at the build whatever the announce level;
+    //  the `[reaction heats]` table follows the rung table.
+    if (out.hasReactiveEquilibrium()) out.refuseBridgeWithoutNeutralSpecies();
     if (out.hasReactiveEquilibrium() && thermoAnnounce())
     {
         std::string tbl;
@@ -2181,6 +2184,7 @@ ThermoPackage ThermoPackageBuilder::buildV2(const DictPtr& v2, const Database& d
                  + " | reference form: " + rr.referenceForm + "\n";
         }
         tbl += out.ionDerivedLegReport();   // C631 S3a
+        tbl += out.reactionHeatsReport();   // C631 S3b-1
         static std::set<std::string> printed;
         if (printed.insert(tbl).second) std::cout << tbl;
     }
