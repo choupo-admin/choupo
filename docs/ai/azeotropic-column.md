@@ -22,6 +22,9 @@ Declare `ternary` in `system/postDict` (grammar: `docs/ai/dict-syntax.md`,
 ```
 ternary ( { name map; components ( ethanol water benzene ); units ( column ); residueCurves on; } );
 ```
+The map needs NO column: with `pressure 1.01325 bar;` declared in place of `units`, any three-component
+`choupoSolve` case with one solved pass (a feed stream and a flash) draws it
+(`tutorials/steady/flash/rcm01_water_ethanol_benzene`); `units ( column )` adds the column's profile.
 It draws, with the case's OWN package, the residue curves, the singular
 points (pure components and azeotropes, each with T and type: stable node,
 unstable node, saddle), the column's stage profile and its lever line. The

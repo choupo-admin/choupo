@@ -50,7 +50,7 @@ K).  *Reading* results back uses a different, dotted RESULT path:
 
 ```
 <unitName>.<kpiName>        // e.g. flash01.V_over_F  (any KPI the unit reports)
-<streamName>.<field>        // field ∈ F, F_mass, T, P, vf  (F_mass in every driver)
+<streamName>.<field>        // field ∈ F, F_mass, T, P, vf, pH  (F_mass in every driver)
 ```
 
 KPI names are whatever the unit op publishes (run the case once at
@@ -90,7 +90,7 @@ report
 Runs the simulator `nPoints` times; the CSV gets one row per point
 (`point, <target>, <response>...`).  A point that fails to converge is
 reported and written as `nan` — the sweep continues (a completed sweep exits 0: failed
-points are data; exit 1 only when no point converged).  Sweep responses accept stream fields `F, F_mass, T, P, vf` and, read from the stream's
+points are data; exit 1 only when no point converged).  Sweep responses accept stream fields `F, F_mass, T, P, vf`, `pH` (the stream's SOLVED pH, read from its `speciation {}` block: an all-liquid stream of a reactive-aqueous package; otherwise refused by name, row `nan`; witness `tutorials/steady/flash/flash25_ph_by_nh3_dose_sweep`) and, read from the stream's
 publication, a composition per component: `x_<c>` (mole fraction), `w_<c>` (mass fraction),
 `m_<c>` (kg/s), `wpct_<c>` (wt %, the unit is in the publication, never in the CSV header).  Every CSV row is written as it is
 computed (a killed run keeps the rows done) and ends with `status`

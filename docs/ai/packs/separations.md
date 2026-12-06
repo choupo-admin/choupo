@@ -1,5 +1,7 @@
 # Pack: separations (columns, absorbers, strippers, extraction, drums)
 
+> Cut short (about 13 KB)? Ask the student to paste it (Copy button, https://www.choupo.org/llm/); never continue on the unread part.
+
 budget: 2800 words (~4480 tokens)
 
 Read after the brief (`docs/ai/brief.md`). Units here: `shortcutColumn` (FUG) · `distillationColumn` · `absorber` · `stripper` · `extractor` · `isothermalFlash` as drum or decanter.

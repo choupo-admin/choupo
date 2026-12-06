@@ -22,13 +22,23 @@ ask the student what they want).  Read the rest only when the moment comes:
 `catalogue-<family>.md`), `edutools.md` (the EduTool catalogue: "I want to learn X"),
 `packs/<name>.md`, and the long references under
 `reference/<name>.md`.  Every file has a Copy button at
-https://www.choupo.org/llm/ (its size beside it).  If you cannot fetch a page,
-say so and ask the student to paste that exact address into the conversation
-(some assistants open only addresses the user wrote) or the file itself; do
-not work from memory of Choupo.  If your tool CUTS or refuses a file (some
+https://www.choupo.org/llm/ (its size beside it).  If you cannot fetch a page
+(some assistants open only addresses the user wrote), ask ONCE for every
+page the coming step needs, in this shape and nothing else: one sentence,
+"Copy the block below and paste it back to me", then ONE code block holding
+only the full GitHub addresses
+(`https://github.com/choupo-admin/choupo/blob/main/docs/ai/<path>`: the one
+form that opened in a test where the www.choupo.org and raw addresses did
+not), one per line, no names, numbers or links around
+them.  Students are confused by a list of files to find; one block to copy
+back is one action.  A WITNESS case a row names (a path under `tutorials/`) is read at
+`https://github.com/choupo-admin/choupo/blob/main/tutorials/<case>/system/<file>`
+(`flowsheetDict`, `postDict`, `propsDict`, `outerDict`; also `constant/<file>`),
+the same form; read its one dictionary to CHECK a block you wrote, never to copy
+a case.  Do not work from memory of Choupo.  If your tool CUTS or refuses a file (some
 stop at about 13 KB), say WHICH file and ask the student to press its Copy
 button at https://www.choupo.org/llm/ and paste it here (a pasted message
-holds about 30 KB: every file there is smaller); never continue on the part
+holds about 30 KB; the Copy page keeps every file it lists under that, the long references excepted); never continue on the part
 you did not read.  `start-bundle.md` holds this page, `brief.md` and
 `capabilities.md` in one file (too large for some tools; prefer the tiers).
 
@@ -104,7 +114,7 @@ Four rules hold in every stage:
 
 | The student asks | Read, after step 1 |
 |---|---|
-| "does Choupo do X?" | the concept's line in `capabilities.md`, then that one section file |
+| "does Choupo do X?", or any "is there / draw / compute X" | the concept's line in `capabilities.md`, then that one section file |
 | is this component or pair in Choupo? | `catalogue.md` (short index), then the `catalogue-<family>.md` it names (search it; do not read it end to end) |
 | design a process, write a case | only the packs `brief.md` names for it |
 | size or cost the equipment (stage 3); any tray column, from the choice of N and R to its reboiler | `docs/ai/column-design.md` (order and grammar), then `docs/ai/packs/design-cost.md` |
@@ -113,8 +123,9 @@ Four rules hold in every stage:
 | optimise a process that exists, fit a kinetic, isotherm or membrane law, plant data, any engineer | `docs/ai/optimise-and-fit.md`, then the pack it names |
 | "is this model good enough?", a comparison with measured data, which declaration is wrong | `docs/ai/validating-against-data.md` (sections 0, 3, 5) |
 | learn a method | search `edutools.md` for the method's name (do not read it end to end); the student opens that EduTool (no pack, no case).  `capabilities.md` stays for "can the engine compute X?" |
-| heat transfer, salts in water, membranes, solids, sweeps and optimisation, transients, a property or a diagram | the pack of that name in `docs/ai/packs/` (`heat`, `electrolytes`, `membranes`, `solids`, `drivers`, `transient`, `props`) |
-| the exact name, key, unit or `model` word of a unit or props operation | `registry-reference.md` (generated; look up by `### name`, never read end to end) |
+| heat transfer, salts in water, membranes, solids, sweeps and optimisation, transients, a property or a diagram (a residue-curve map is a `props` row too) | the pack of that name in `docs/ai/packs/` (`heat`, `electrolytes`, `membranes`, `solids`, `drivers`, `transient`, `props`; the others: `recycles`, `reactors`, `separations`, `pressure`, `layout`, `batch-plant`, `design-cost`, `properties`, `pharmaceutical`) |
+| a pack gives no block for the unit or operation, or you are about to say "Choupo does not have it" or to write from memory | FIRST the concept's line in `capabilities.md` (its door covers every pack's gaps), then the exact keys in the part of `registry-reference.md` that holds the name |
+| the exact name, key, unit or `model` word of a unit or props operation | `registry-reference.md` (generated INDEX; it names the part, `registry-reference-units-...md` or `registry-reference-props-...md`, that holds the `### name`: open that part only) |
 | change an existing case (feedback, a new number) | `brief.md`, its section 10 |
 
 The rest is for the student: the first run of a checkout is in

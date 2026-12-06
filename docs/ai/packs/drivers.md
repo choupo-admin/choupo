@@ -1,6 +1,6 @@
 # Pack: drivers (sweeps, design specs, optimisation, Pareto fronts: `system/outerDict`)
 
-budget: 1400 words (~2240 tokens)
+budget: 1430 words (~2288 tokens)
 
 Read after the brief (`docs/ai/brief.md`). A driver wraps `choupoSolve`: drop a `system/outerDict` into a steady case and the binary loops the simulator with modified inputs, one driver per case, selected by `type`. Full reference: `docs/ai/outer-drivers.md`; "I need P_out = X" is section 3. The CSV is plotted by one click in the app: tell the student to run and click the chip. A transient case (`choupoBatch`, `choupoCtrl`) is varied by editing its dicts, not by a driver of this kind. Fitting measured data is NOT a driver (`fitParameters` under `choupoProps`, pack `properties`). Optimising a process that EXISTS, with plant data: first `optimise-and-fit.md` section 1 (what to ask, calibrate before optimising, how to report).
 
@@ -25,7 +25,7 @@ streams.feed.P                     // a feed stream's field (F, T, P), applied o
 variables.nMods                    // a case $variable
 reactions.myRxn.kinetics.A         // an Arrhenius prefactor
 ```
-Values written to a path are RAW canonical SI (K, Pa, kmol/s): a `sweep` `range` carries NO unit suffix (a `designSpec` `manipulate`, `value` and `tol` do take them). RESULTS are read back by a different, dotted path: `<unitName>.<kpi>` (any KPI the unit publishes; run the case once at verbosity 3 and read them off) or `<streamName>.<field>` (`F`, `F_mass` (kg/s), `T`, `P`, `vf`, and a composition `x_<c>` | `w_<c>` | `m_<c>` | `wpct_<c>`; served to every driver, ResponseExtractor.cpp:107-125).
+Values written to a path are RAW canonical SI (K, Pa, kmol/s): a `sweep` `range` carries NO unit suffix (a `designSpec` `manipulate`, `value` and `tol` do take them). RESULTS are read back by a different, dotted path: `<unitName>.<kpi>` (any KPI the unit publishes; run the case once at verbosity 3 and read them off) or `<streamName>.<field>` (`F`, `F_mass` (kg/s), `T`, `P`, `vf`, `pH` (the stream's solved pH, from its `speciation {}` block; refused by name where the stream has none; witness `flash25_ph_by_nh3_dose_sweep`), and a composition `x_<c>` | `w_<c>` | `m_<c>` | `wpct_<c>`; served to every driver, ResponseExtractor.cpp:107-125).
 
 ## 3. designSpec: N knobs, N targets (the Newton-ND)
 

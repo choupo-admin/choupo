@@ -1,8 +1,8 @@
 # Pack: props bench (choupoProps: evaluate, scan and verify properties, no flowsheet)
 
-budget: 1250 words (~2000 tokens)
+budget: 1600 words (~2560 tokens)
 
-Read after the brief (`docs/ai/brief.md`). Use it when the student asks for a property, a curve, a diagram or a check, not a process: "what is Z of CO2 at 100 bar", "draw the T-x-y of ethanol-water", "steam properties", "is this correlation right". Binary: `choupoProps`. Pack `properties` is the sister pack for a component or pair the catalogue LACKS (lookup, estimate, fit). Fuller keys: `docs/ai/unit-ops.md` section "choupoProps", `docs/ai/patterns.md`, `docs/ai/thermophysical-properties.md`; the 57 operations are listed by name in `src/propertyOps/PropertyOperation.cpp`.
+Read after the brief (`docs/ai/brief.md`). Use it when the student asks for a property, a curve, a diagram or a check, not a process: "what is Z of CO2 at 100 bar", "draw the T-x-y of ethanol-water", "steam properties", "is this correlation right". Binary: `choupoProps`. Pack `properties` is the sister pack for a component or pair the catalogue LACKS (lookup, estimate, fit). Fuller keys: `docs/ai/unit-ops.md` section "choupoProps", `docs/ai/patterns.md`, `docs/ai/thermophysical-properties.md`; every operation, with its keys and the words a key takes, is in `registry-reference.md` (the props-operations files it indexes).
 
 ## 1. The shape of a props case
 
@@ -43,11 +43,43 @@ Its `constant/thermoPhysPropDict`: `components ( CO2 ); equilibrium { formulatio
 
 ## 3. Which operation
 
+A ternary SOLUBILITY map (binodal and tie lines at one T and P) is `propertyScanTernary`; the whole block,
+from `tutorials/props/scan/ternary03_lle_water_ethanol_benzene` (components and package in its
+`constant/thermoPhysPropDict`; exactly three components):
+```
+{ name lle; type propertyScanTernary;
+  mode lle;                          // lle (default) | vlle | bubbleT
+  state { T 298.15 K; P 1 bar; }
+  grid { n 16; }  tieStride 4;
+  output { file ternary.csv; } }
+```
+`mode lle` (the default) is a liquid-liquid flash: any package with an activity-coefficient model for the
+liquid and, in `equilibrium`, two `liquidPhases`; no vapour is involved.  `mode vlle` adds the vapour (a
+VLLE-capable package with an explicit `phases` block with two liquids, witness `scan/ternary01_audit_vlle`).
+`mode bubbleT` draws the boiling-temperature surface at `state.P` and needs no second liquid (witness
+`scan/ternary02_bubbleT_benzene_toluene_water`).
+
+A RESIDUE-CURVE map is NOT a props operation: it is the `ternary` view in the `system/postDict` of a
+`choupoSolve` case, and needs no column.  Any three-component case with one solved pass will do (a feed
+stream and a flash suffice, `tutorials/steady/flash/rcm01_water_ethanol_benzene`); the map is drawn with that
+case's own package:
+
+```
+ternary ( { name wEB; components ( water ethanol benzene ); pressure 1.01325 bar; residueCurves on; } );
+```
+
+With two `liquidPhases` in the case's `equilibrium` block the map is heterogeneous (two liquids under one
+vapour, the boiling envelope and tie lines published).  Grammar and how to read the map:
+`docs/ai/azeotropic-column.md` section 1 (served at https://www.choupo.org/llm/azeotropic-column.md),
+`docs/ai/dict-syntax.md` (ternary), Theory Guide `sec:ternary-heterogeneous`.
+
 | The student wants | `type` | Witness (under `tutorials/props/`) |
 |---|---|---|
 | one state, any property | `propertyPoint` | `molecular/entropy01_air_ledger` |
 | every term of H or S, re-added and checked | `explainProperty` | `molecular/entropy01_air_ledger` |
 | a curve, a grid, a ternary diagram | `propertyScan1D`, `propertyScan2D`, `propertyScanTernary`, `propertyScanBinary` | `scan/pxy01_ethanol_water_70C`, `scan/scan2d01_co2_compressibility`, `scan/ternary01_audit_vlle` |
+| a ternary SOLUBILITY diagram (binodal and tie lines at one T) | `propertyScanTernary` with `mode lle` (block above) | `scan/ternary03_lle_water_ethanol_benzene` (298.15 K) |
+| a RESIDUE-CURVE map | not a property operation: the `ternary` view of a `choupoSolve` case (above) | `tutorials/steady/flash/rcm01_water_ethanol_benzene` |
 | P-T envelope of a feed, cricondentherm | `phaseEnvelope` | `molecular/envelope05_natural_gas_phiphi` |
 | a pure-fluid phase diagram, H-x-y | `purePhaseDiagram`, `enthalpyConcentration` | `scan/phase01_water_full`, `scan/hxy01_ethanol_water_1atm` |
 | phase split along T or P | `phaseSplitScan` | `thermo/phaseSplit01_freeze_water_ethanol` |
@@ -85,7 +117,7 @@ From `tutorials/props/steam/steam01_if97_verification`: a `source` citation is p
 
 ## 5. Choosing the package
 
-The same rule as a flowsheet (brief section 5): `gammaPhi` with `NRTL` for a polar liquid, `phiPhi` with SRK or Peng-Robinson for a gas or high P, `gammaGamma` for two liquids, `electrolyteGammaPhi` for salts. Declared pairs go where consumed (`binaryParameters { ethanol-water { } }` resolves from the catalogue). A pair that is not in the catalogue: pack `properties`. A scan over a composition of a binary in a package without a second liquid will not split: a VLLE needs an explicit `phases` block with two liquids (`tutorials/props/scan/ternary01_audit_vlle`).
+The same rule as a flowsheet (brief section 5): `gammaPhi` with `NRTL` for a polar liquid, `phiPhi` with SRK or Peng-Robinson for a gas or high P, `gammaGamma` for two liquids, `electrolyteGammaPhi` for salts. Declared pairs go where consumed (`binaryParameters { ethanol-water { } }` resolves from the catalogue). A pair that is not in the catalogue: pack `properties`. A scan over a composition of a binary in a package without a second liquid will not split: a VLLE (or an LLE) needs an explicit `phases` block with two liquids (`tutorials/props/scan/ternary01_audit_vlle`).
 
 ## 6. Pitfalls
 
@@ -93,7 +125,7 @@ The same rule as a flowsheet (brief section 5): `gammaPhi` with `NRTL` for a pol
 - `n` is the number of nodes, not intervals; `n 21` over 0 to 1 is steps of 0.05.
 - A scan CSV has no golden of its own: pin a number with a `propertyPoint` as the case does for the P-x-y peak.
 - A property the record lacks (a viscosity of a component with no transport entry) is refused by name, naming the block to add; never fill it from memory.
-- `propertyScanTernary` needs exactly three components and a VLLE-capable package.
+- `propertyScanTernary` needs exactly three components; `mode lle` (default) a package with two `liquidPhases`, `mode vlle` a VLLE-capable one, `mode bubbleT` neither.
 - Output files are CSV in long form; the GUI turns one into a one-click plot chip.
 - Guides: `docs/propsGuide.tex` and `docs/propsGuide-operations.tex` (one section per operation), `docs/tutorialsGuide-props.tex`; Theory Guide sections of the package chosen.
 

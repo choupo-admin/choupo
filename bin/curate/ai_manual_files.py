@@ -22,7 +22,7 @@ START_MAX = 12000
 FILE_MAX = 30000
 START_HERE = "start-here.md"
 #  Long documents a router row sends the assistant to READ WHOLE (not lookups): held to the rule too.
-GUIDES = ("optimise-and-fit.md", "column-design.md", "validating-against-data.md", "first-run.md")
+GUIDES = ("optimise-and-fit.md", "column-design.md", "azeotropic-column.md", "validating-against-data.md", "first-run.md")
 OPTIONAL = ("edutools.md",)   # held to the rule and listed when the file exists
 
 
@@ -47,6 +47,10 @@ def student_files():
     out += [("Task packs (read the one the brief names)", "packs/" + n, "pack") for n in _md("packs")]
     out += [("Task guides", n, "guide") for n in GUIDES + OPTIONAL
             if os.path.isfile(os.path.join(AI, n))]
+    #  C628: the generated lookup (exact names, keys, the words a key takes), an index and parts
+    out += [("Lookup: the exact name, key or word (generated; open the part that holds it)", n,
+             "index of the parts" if n == "registry-reference.md" else "part")
+            for n in _md("") if n.startswith("registry-reference")]
     return out
 
 

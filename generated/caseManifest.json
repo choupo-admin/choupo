@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2025,
+  "cases": 2027,
   "witnesses": 16,
   "validationOp": 6,
   "anchored": 40
@@ -29138,6 +29138,21 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/flash/flash25_ph_by_nh3_dose_sweep": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "mixer"
+   ],
+   "thermo": {
+    "formulation": "electrolyteGammaPhi",
+    "activityModels": [
+     "davies"
+    ],
+    "aqueousChemistry": true
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/flash/flash_if97_nonvolatile_trace": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -29239,6 +29254,20 @@
     "formulation": "gammaPhi",
     "activityModels": [
      "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/flash/rcm01_water_ethanol_benzene": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "isothermalFlash"
+   ],
+   "thermo": {
+    "formulation": "gammaGamma",
+    "activityModels": [
+     "NRTL"
     ]
    },
    "roles": [],
@@ -35058,6 +35087,7 @@
     "tutorials/steady/flash/flash22_drum_sizing_benzene_toluene",
     "tutorials/steady/flash/flash23_gas_only_oh_quench",
     "tutorials/steady/flash/flash24_methanol_water_calibration",
+    "tutorials/steady/flash/flash25_ph_by_nh3_dose_sweep",
     "tutorials/steady/flash/flash_if97_nonvolatile_trace",
     "tutorials/steady/flash/flash_polymer_devolatilisation",
     "tutorials/steady/flash/flash_pseudoComponent_petCut",
@@ -35065,6 +35095,7 @@
     "tutorials/steady/flash/marcilla01_lls_tie_triangle",
     "tutorials/steady/flash/marcilla02_lls_ternary_invariant",
     "tutorials/steady/flash/mixer01_water_steam_plateau",
+    "tutorials/steady/flash/rcm01_water_ethanol_benzene",
     "tutorials/steady/flash/valve02_wet_letdown_water",
     "tutorials/steady/flash/vlle01_waterButanol",
     "tutorials/steady/flash/vlle03_audit_artificial",
@@ -35929,6 +35960,7 @@
     "tutorials/steady/flash/leaf01_flash",
     "tutorials/steady/flash/marcilla01_lls_tie_triangle",
     "tutorials/steady/flash/marcilla02_lls_ternary_invariant",
+    "tutorials/steady/flash/rcm01_water_ethanol_benzene",
     "tutorials/steady/flash/vlle01_waterButanol",
     "tutorials/steady/flash/vlle03_audit_artificial",
     "tutorials/steady/flash/vlle04_two_liquids_decanter",
@@ -35991,6 +36023,7 @@
     "tutorials/steady/distillation/column31_heteroazeo_muller_marquardt",
     "tutorials/steady/economics/economics03_startup_years",
     "tutorials/steady/electrodialysis/ed07_feed_and_bleed",
+    "tutorials/steady/flash/flash25_ph_by_nh3_dose_sweep",
     "tutorials/steady/flash/mixer01_water_steam_plateau",
     "tutorials/steady/flowsheets/ammonia01_synthesis_loop",
     "tutorials/steady/flowsheets/cavett01_recycle_train",
@@ -37223,6 +37256,7 @@
     "tutorials/steady/flash/flash20_ethanol_water_pcsaft",
     "tutorials/steady/flash/flash21_freeze_concentration",
     "tutorials/steady/flash/flash24_methanol_water_calibration",
+    "tutorials/steady/flash/rcm01_water_ethanol_benzene",
     "tutorials/steady/flash/vlle03_audit_artificial",
     "tutorials/steady/flash/vlle04_two_liquids_decanter",
     "tutorials/steady/flash/vlle05_produced_feed",
@@ -37363,6 +37397,7 @@
     "tutorials/steady/flash/flash17_two_liquids_reactive",
     "tutorials/steady/flash/flash18_water_analysis_basis",
     "tutorials/steady/flash/flash19_organic_and_precipitate",
+    "tutorials/steady/flash/flash25_ph_by_nh3_dose_sweep",
     "tutorials/steady/flash/marcilla01_lls_tie_triangle",
     "tutorials/steady/flash/marcilla02_lls_ternary_invariant",
     "tutorials/steady/membranes/membrane07_scaling_si",
