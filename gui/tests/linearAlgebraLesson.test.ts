@@ -128,6 +128,8 @@ describe("every number the prose prints is recomputed by another route", () => {
     expect(symPivots(A).some((d) => !(d > 1e-9))).toBe(true);
     const q = LA_QUIZ.find((x) => x.id === "bowl")!;
     expect(q.options[q.correct]).toContain("saddle");
+    expect(symPivots(A_ALL_POSITIVE)).toEqual([1, -3]);
+    expect(eigSym(A_ALL_POSITIVE).values.map((v) => Math.round(v * 1e9) / 1e9)).toEqual([-1, 3]);
   });
   it("step 7's coupling threshold: the 3x3 determinant is 24 - 6 c^2, so the smallest curvature is zero at c = 2", () => {
     const det3 = (c: number): number => {
@@ -181,7 +183,7 @@ describe("every number the prose prints is recomputed by another route", () => {
     for (const d of dirs) expect(rise(A_NEGATIVE_ENTRIES, d)).toBeCloseTo(d[0]! ** 2 + d[1]! ** 2 + (d[0]! - d[1]!) ** 2, 12);
     expect(rise(A_NEGATIVE_ENTRIES, [1, -1])).toBe(6);
     expect(bowlTests(2, -1, 2).pdByEigen).toBe(true);
-    expect(prose).toContain("NUMBER, not about the entries");
+    expect(prose).toContain("a statement about the number x'Ax over all directions");
   });
   it("the quiz's reuse question: n^2 against n^3/3 holds at every size", () => {
     for (const n of [10, 100, 1000]) expect(n ** 2).toBeLessThan(n ** 3 / 3);
@@ -260,8 +262,73 @@ describe("the page", () => {
     expect(html).toContain("data-lesson-quiz");
     for (const l of LA_LIMITS) expect(html).toContain(l.title.replace(/'/g, "&#x27;"));
   });
-  it("it names its inspiration by title and takes no number from it", () => {
+  it("it names its source of method by title and takes no number from it", () => {
     expect(prose).toContain("Agonizing Pain");
-    expect(prose).toContain("no number on this page is taken from it");
+    expect(prose).toContain("no number of this chapter is taken from it");
+  });
+});
+
+describe("the handbook chapter (C535): form, tone, problems with answers", () => {
+  const sourceOf = (f: string): string => readFileSync(new URL(`../src/ui/methods/${f}`, import.meta.url), "utf-8");
+  const files = ["linearAlgebraLesson.ts", "LinearAlgebraTool.tsx", "LinearAlgebraFigures.tsx", "LinearAlgebraDiagrams.tsx"];
+  const rendered = (): string =>
+    renderToStaticMarkup(createElement(MantineProvider, null, createElement(LinearAlgebraTool)));
+
+  it("the chapter sets the handbook form and carries no lead, prediction or anchor tag", () => {
+    expect(sourceOf("LinearAlgebraTool.tsx")).toMatch(/form: "handbook"/);
+    expect(sourceOf("LinearAlgebraTool.tsx")).not.toMatch(/\blead:|gate\(|data-waits-for-prediction/);
+  });
+  it("no user-visible string addresses the reader (the owner's ruling, 2026-12-06)", () => {
+    const html = rendered().replace(/<[^>]+>/g, " ");
+    expect(html).not.toMatch(/\byou(r|rs|rself)?\b/i);
+    for (const f of files) {
+      const text = sourceOf(f).replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+      const literals = [...text.matchAll(/"((?:[^"\\\n]|\\.)*)"/g)].map((m) => m[1]!).join("\n");
+      expect(literals, f).not.toMatch(/\byou(r|rs|rself)?\b/i);
+    }
+  });
+  it("the sections are the eight quantities, the examples are eight, and the problems come last", () => {
+    expect(LA_STEPS.map((s) => s.title)).toEqual([
+      "Newton step and the Jacobian system", "LU factorisation and its reuse", "Pivoting and rounding error",
+      "Condition number", "Block-tridiagonal structure", "Quadratic form and definiteness",
+      "Eigenvalues and pivots in n variables", "Steepest descent and conjugate gradient",
+    ]);
+    const html = rendered();
+    for (let n = 1; n <= 8; n++) expect(html).toContain(`Example ${n}.`);
+  });
+  it("each problem's answer is recomputed here by a route the chapter does not use", () => {
+    const pick = (id: string): string => { const q = LA_QUIZ.find((x) => x.id === id)!; return q.options[q.correct]!; };
+    // 1. Cramer's rule on J = [[2,1],[1,3]], -F = (-3,-4)
+    const det = 2 * 3 - 1 * 1;
+    expect([(-3 * 3 - 1 * -4) / det, (2 * -4 - 1 * -3) / det]).toEqual([-1, -1]);
+    expect(pick("why-solve")).toBe("(−1, −1)");
+    // 2. reuse ratio at n = 200 with 10 right-hand sides
+    const n = 200, fac = (n ** 3 - n) / 3;
+    expect((10 * fac) / (fac + 10 * n ** 2)).toBeCloseTo(8.7, 1);
+    expect(pick("lu-receipt")).toBe("About 8.7");
+    // 3. multipliers
+    expect([1 / 1e-10, 1e-10 / 1]).toEqual([1e10, 1e-10]);
+    expect(pick("tiny-pivot")).toBe("1e10 without, 1e-10 with");
+    // 4. bound
+    expect(2e4 * 1e-12).toBeCloseTo(2e-8, 20);
+    expect(pick("ill-conditioned")).toBe("2e-8");
+    // 5. block against dense at N = 100, nv = 5
+    const N = 100, nv = 5, nn = N * nv;
+    const dense = (nn ** 3 - nn) / 3 + nn ** 2;
+    const block = N * ((nv ** 3 - nv) / 3 + nv ** 2) + (N - 1) * (3 * nv ** 3 + 2 * nv ** 2);
+    expect(Math.round(dense / block)).toBe(863);
+    expect(pick("structure")).toBe("About 860");
+    // 7. steepest-descent contraction at kappa = 100, and the steps to a 1e-6 reduction
+    expect((100 - 1) / (100 + 1)).toBeCloseTo(0.980, 3);
+    expect(Math.round(Math.log(1e-6) / Math.log(99 / 101))).toBeGreaterThan(670);
+    expect(Math.round(Math.log(1e-6) / Math.log(99 / 101))).toBeLessThan(700);
+    expect(pick("cg")).toBe("0.980");
+    // the correct options do not all sit in one position
+    expect(new Set(LA_QUIZ.map((q) => q.correct)).size).toBeGreaterThanOrEqual(3);
+  });
+  it("the engine's pivot is chosen by raw magnitude; equilibration enters only the singularity test", () => {
+    const lu = tree("src/solver/LU.cpp");
+    expect(lu).toMatch(/std::abs\(A\[i\]\[k\]\) > best/);
+    expect(lu).toMatch(/best > 1\.0e-14 \* rowScale\[piv\[pivot\]\] \* colScale\[k\]/);
   });
 });
