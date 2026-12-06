@@ -34,6 +34,7 @@ License
 #include "BalanceMath.H"
 #include "ClosureByConstruction.H"
 #include "ModelBoundaryLedger.H"
+#include "SecondLawLedger.H"
 #include "thermo/EnthalpyDatum.H"
 #include "Topology.H"
 
@@ -187,6 +188,7 @@ void EnergyBalanceReport::run(const DictPtr& dict, const ReportContext& ctx)
         scalar      supplied = 0.0;
         int         nItems = 0;
         bool        declares = false;
+        bool        internalExch = false;   // read by the second-law ledger
         std::vector<const ProcessStream*> ins, outs;
     };
     std::vector<UnitRow> rows;
@@ -420,6 +422,7 @@ void EnergyBalanceReport::run(const DictPtr& dict, const ReportContext& ctx)
         r.supplied = supplied;
         r.closure = closure; r.declares = declares;
         r.hasClosure = hasClosure;
+        r.internalExch = internalExchanger;
         r.nItems = nItems;  r.sumExternal = sumExternal;
         r.ins  = lookup(u.ins);
         r.outs = lookup(u.outs);
@@ -799,6 +802,36 @@ void EnergyBalanceReport::run(const DictPtr& dict, const ReportContext& ctx)
                       << le->upstreamWorld << "  ->  " << le->downstreamWorld
                       << "); remaining " << le->remaining_kW << " kW, "
                       << le->criterion << "\n";
+    }
+
+    //  THE SECOND LAW (C532 slice 1): entropy and exergy balances of every
+    //  unit, sector and the plant, and the verdict under reports/laws/.  An
+    //  ALARM: it prints and counts, and nothing here can fail the run -- a
+    //  ledger that cannot be written says so and the run goes on.
+    try
+    {
+        std::vector<reporting::SecondLawUnit> sl;
+        for (std::size_t i = 0; i < rows.size() && i < units.size(); ++i)
+        {
+            reporting::SecondLawUnit x;
+            x.name = units[i].name;  x.type = units[i].type;
+            x.sector = units[i].sector;
+            x.kind = rows[i].kind;
+            x.internalExchanger = rows[i].internalExch;
+            x.inNames = units[i].ins;   x.outNames = units[i].outs;
+            x.ins = lookup(units[i].ins);  x.outs = lookup(units[i].outs);
+            auto ai2 = auditOf.find(x.name);
+            if (ai2 != auditOf.end() && ai2->second < ledger.size())
+                x.boundaryStatus = ledger[ai2->second].status;
+            sl.push_back(std::move(x));
+        }
+        reporting::writeSecondLaw(ctx, dir, sl,
+                                  dict->lookupScalarOrDefault("T0", 298.15));
+    }
+    catch (const std::exception& ex)
+    {
+        reporting::writeLawsNotJudged(ctx.outDir("laws", "laws"),
+            "LEDGER_FAILED", ex.what(), ctx.verbosity);
     }
 
     //  The ledger itself, with everything a reader needs to check the claim:

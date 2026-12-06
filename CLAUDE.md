@@ -67,7 +67,12 @@ when it and this file disagree, the philosophy wins.
    suite runs ALONE on the laptop.  (2) A fix lands on its core; what it
    uncovers is queued as its own slice.  (3) A general with no commit for an
    hour is looked at.  (4) A new gate names the real defect it would have
-   caught; gates that test gates run in the nightly tier.
+   caught; gates that test gates run in the nightly tier.  (5) **A gate
+   reads, it does not solve** (Vítor, 2026-12-05, Gall): a new gate names the
+   cheapest experiment that shows its defect and READS output the walk
+   already produced; only when none exists does it declare the smallest case
+   that produces it.  The validation machinery is not rebuilt while an engine
+   change lands inside 75 minutes and the full sweep walks inside 60.
 4f. **Efficiency is small contexts, not fewer generals** (Vítor,
    2026-11-28).  As many generals in parallel as the budget carries, each on
    a disjoint territory, each SHORT: one task, about 60 tool calls, hand

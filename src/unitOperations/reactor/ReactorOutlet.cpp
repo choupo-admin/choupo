@@ -345,9 +345,13 @@ EnthalpyInversion temperatureOfEnthalpy(scalar               h,
     //  own temperature domain (IF97 water: [273.15, 1073.15] K) so a trial is
     //  never priced where the package refuses.  The private damped Newton
     //  (-50 K steps, a 10 K floor) walked IF97 water below that domain.
-    //  `vfGuess` and `vf_in` are no longer needed: the home resolves every
-    //  trial at its own equilibrium.
-    (void)vfGuess; (void)vf_in;
+    //  `Tguess` and `vfGuess` (the previous evaluation's answer) are the
+    //  home's SEED (C608, 2026-12-05): while the state stays in that one
+    //  phase the home searches on that phase's rung and confirms the answer
+    //  with one flash; otherwise it falls back to its general search and says
+    //  so (`seedFallback`).  `vf_in` is not needed: the home resolves the
+    //  state at its own equilibrium.
+    (void)vf_in;
     FlashOptions iopts;
     iopts.tolerance   = 1.0e-9;
     iopts.maxIter     = 60;
@@ -358,6 +362,7 @@ EnthalpyInversion temperatureOfEnthalpy(scalar               h,
     spec.P      = P;
     spec.target = h;
     spec.seed   = Tguess;
+    spec.vfSeed = vfGuess;     // a single phase (0 or 1) opens the seeded route
     spec.Tmin   = 10.0;        // the window this inversion always searched
     spec.Tmax   = 6000.0;      //  (the home cuts it to the package's domain)
     spec.flash  = iopts;
@@ -373,6 +378,8 @@ EnthalpyInversion temperatureOfEnthalpy(scalar               h,
         flashState::specifiedFlash(thermo, z, spec, 0, false);
     inv.T  = st.T;
     inv.vf = st.phases.V_over_F;
+    inv.seedFallback       = st.seedFallback;
+    inv.seedFallbackReason = st.seedFallbackReason;
     if (st.onSaturationPlateau)
     {
         //  A pure fluid at its saturation temperature: (T, P) do not fix the

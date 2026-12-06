@@ -50,6 +50,8 @@ are the source of truth.
 ├── reports/                 GENERATED on each run (gitignored)
 │   ├── streams/streamTable.csv
 │   ├── balances/{massBalance,energyBalance}*.csv
+│   ├── balances/{entropyBalance,exergyBalance}_byUnit.csv (+ .meta)  second law per unit, sector, plant (steady runs)
+│   ├── laws/{summary,units}.csv              verdicts: HOLDS / VIOLATES / NOT_JUDGED + reason (second law is an ALARM, exit unchanged)
 │   ├── utilities/summary.csv
 │   ├── unitOperations/<unit>/profile.csv     (if a profile was emitted)
 │   ├── design/sizing.csv                     (if a `design{}` report)

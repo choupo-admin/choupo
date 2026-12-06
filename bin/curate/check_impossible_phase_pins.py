@@ -143,17 +143,14 @@ def steady_cases():
 #  and every case runs live, and a case ABSENT from the cache runs live too --
 #  never silently skipped, because a case that quietly stopped being measured
 #  would be a gate reporting coverage it does not have.
-_CACHE = os.environ.get("CHOUPO_SUITE_OUTPUTS")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import suite_cache  # noqa: E402  (the ONE home of the cache lookup and its STAMP)
 
 
 def case_output(case: Path):
-    if _CACHE:
-        rel = case.resolve().relative_to(ROOT).as_posix().replace("/", "__")
-        f = Path(_CACHE) / (rel + ".out")
-        try:
-            return f.read_text(errors="replace")
-        except OSError:
-            pass
+    t = suite_cache.cached_text(case.resolve().relative_to(ROOT).as_posix())
+    if t is not None:
+        return t
     p = subprocess.run([str(SOLVE), str(case)], capture_output=True,
                        text=True, timeout=900)
     return p.stdout + p.stderr

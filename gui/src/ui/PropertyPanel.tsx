@@ -134,6 +134,7 @@ import {
   type DisplayPrefs,
 } from "../state/displayUnits.js";
 import { useStore } from "../state/store.js";
+import { useEditStatus } from "../state/useStaleResult.js";
 import { recordFit } from "../case/caseModes.js";
 import { bridgeUp, readCaseAt, saveValueToCase } from "../cases/workspace.js";
 import { diffText, saveTarget, saveValueText } from "../case/saveValue.js";
@@ -1248,11 +1249,19 @@ export function KpisSection({ kpis }: { kpis: { [k: string]: number } }) {
  *  marker is visual, and the Run control's count is a label nobody hears
  *  change.  C168 slice 2, ruling (1). */
 function PendingWhatIf() {
-  const n = useStore((s) => Object.keys(s.scratchEdits).length);
+  const { applied, pending } = useEditStatus();
+  const n = applied + pending;
+  const plural = (k: number) => `${k} what-if edit${k === 1 ? "" : "s"}`;
+  //  Applied to the last run is NOT saved to the case: say both (C616 item 3).
+  const text = pending > 0
+    ? `${plural(pending)} pending in this open copy -- not on disk`
+      + (applied > 0 ? `; ${applied} applied to the last run · not saved` : "")
+    : n > 0 ? `${plural(applied)} applied to the last run · not saved` : "";
   return (
-    <Text size="xs" role="status" aria-live="polite" data-what-if-pending={n}
-      c={n > 0 ? "light-dark(var(--mantine-color-yellow-9), var(--mantine-color-yellow-4))" : "dimmed"}>
-      {n > 0 ? `${n} what-if edit${n === 1 ? "" : "s"} pending in this open copy -- not on disk` : ""}
+    <Text size="xs" role="status" aria-live="polite" data-what-if-pending={pending}
+      data-what-if-applied={applied}
+      c={pending > 0 ? "light-dark(var(--mantine-color-yellow-9), var(--mantine-color-yellow-4))" : "dimmed"}>
+      {text}
     </Text>
   );
 }

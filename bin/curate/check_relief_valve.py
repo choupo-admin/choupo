@@ -94,7 +94,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 import case_records  # noqa: E402  (the probe copy has one home)
-_CACHE = os.environ.get("CHOUPO_SUITE_OUTPUTS")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import suite_cache  # noqa: E402  (the ONE home of the cache lookup and its STAMP)
 #  The engine finds its catalogue (the construction materials included)
 #  through CHOUPO_HOME; a fixture copied to a temporary directory is not
 #  under the tree, so the variable is set rather than inherited by luck.
@@ -263,12 +264,9 @@ def arm_a():
 # ---------------------------------------------------------------------------
 def stdout_of(case: Path):
     rel_ = case.relative_to(ROOT).as_posix()
-    if _CACHE:
-        f = Path(_CACHE) / (rel_.replace("/", "__") + ".out")
-        try:
-            return f.read_text(errors="replace")
-        except OSError:
-            pass
+    t = suite_cache.cached_text(rel_)
+    if t is not None:
+        return t
     proc = subprocess.run([str(ROOT / "choupoSolve"), str(case)],
                           capture_output=True, text=True, env=ENV)
     return proc.stdout if proc.returncode == 0 else None

@@ -113,15 +113,14 @@ def run(case):
 #  witness and negative arms above it ALWAYS run live -- they mutate a copy
 #  and need a fresh run by construction.  Standalone invocations see no env
 #  var; a case absent from the cache is run live, never silently skipped.
-_CACHE = os.environ.get("CHOUPO_SUITE_OUTPUTS")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import suite_cache  # noqa: E402  (the ONE home of the cache lookup and its STAMP)
 
 
 def corpus_output(case):
-    if _CACHE:
-        rel = os.path.relpath(case, ROOT).replace(os.sep, "__")
-        f = os.path.join(_CACHE, rel + ".out")
-        if os.path.isfile(f):
-            return open(f, errors="replace").read()
+    t = suite_cache.cached_text(os.path.relpath(case, ROOT).replace(os.sep, "/"))
+    if t is not None:
+        return t
     o = run(case)
     return o.stdout + o.stderr
 

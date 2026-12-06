@@ -27,8 +27,9 @@ WHAT IT CHECKS, over every `expected*` file of tutorials/ and data/:
       floor; and where the term of its band can be read (the unit's Q_kW or the
       ledger's energy terms in the SAME golden, or `residual_denom_kW` from the
       suite's cached output, CHOUPO_SUITE_OUTPUTS) the band equals the
-      prescribed fraction of it (to 1 %).  Boundary rows with no cached output
-      are held to their form only, and the count is printed.
+      prescribed fraction of it (to 1 %).  Standalone (no cache) the case runs
+      LIVE for its term; a boundary row whose output cannot be had is held to
+      its form only, and the count is printed.
   (c) THE TRANSFORMATION, as behaviour: passed through the table, a count row
       becomes 2.0, a condition number 2.0, an optimiser objective 1e-2 and a
       fitted parameter 5e-2; a direct result, an `exact` row and an anchor are
@@ -51,26 +52,62 @@ measurement it rests on); that direct rows are tight; anchor and `exact` rows.
     reads: bin/curate/recording_platform.txt tutorials/ data/curation/
 """
 import os
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import golden_bands as gb  # noqa: E402
+import suite_cache  # noqa: E402  (the ONE home of the cache lookup and its STAMP)
 
 ROOT = gb.ROOT
 NAME = "check_golden_bands"
 
 
 def cache_block(golden):
-    d = os.environ.get("CHOUPO_SUITE_OUTPUTS")
-    if not d or golden.name != "expected":
+    #  The claim below counts the rows held on form alone, which depends on
+    #  whether a cached output carried the term: under bin/integrate's
+    #  hand-over the gate reads none, so its claim is the same as ever.
+    if golden.name != "expected" or os.environ.get("CHOUPO_SUITE_HANDOVER"):
         return None
-    key = str(golden.parent.relative_to(ROOT)).replace("/", "__") + ".out"
-    f = Path(d) / key
-    return f.read_text(errors="replace") if f.is_file() else None
+    txt = suite_cache.cached_text(golden.parent.relative_to(ROOT).as_posix())
+    if txt is None and suite_cache.DIR is None:
+        #  STANDALONE (no cache at all): a boundary row's band depends on the
+        #  case's printed residual_denom_kW, so the case runs LIVE -- the gate's
+        #  verdict is then the one the sweep gives on the same tree (C607: the
+        #  sweep failed 6 rows the standalone gate held OK on form alone).
+        return live_block(golden)
+    return txt
+
+
+def live_block(golden):
+    """stdout of the golden's case run live, only when the golden has a
+    boundary residual row and the application is built; else None."""
+    if "\nboundary " not in "\n" + golden.read_text():
+        return None
+    case = golden.parent
+    app = "choupoSolve"
+    cd = case / "system" / "controlDict"
+    if cd.exists():
+        m = re.search(r"^\s*application\s+(\w+)\s*;", cd.read_text(errors="replace"), re.M)
+        if m:
+            app = m.group(1)
+    if not (ROOT / app).exists():
+        return None
+    env = dict(os.environ, CHOUPO_HOME=str(ROOT), CHOUPO_PINS="refuse")
+    with tempfile.TemporaryDirectory(prefix="gb_live_") as tmp:
+        dst = Path(tmp) / case.name
+        shutil.copytree(case, dst, ignore=shutil.ignore_patterns("reports", "converged", "iterations", "postProcessing"))
+        try:
+            p = subprocess.run([str(ROOT / app), "."], cwd=dst, env=env, capture_output=True,
+                               text=True, timeout=900)
+        except subprocess.TimeoutExpired:
+            return None
+    return p.stdout + p.stderr
 
 
 def check_text(text, label, block=None):
@@ -357,10 +394,13 @@ def main():
     problems += cmp_problems
     n_rows = n_form_only = 0
     per_class = {}
-    for g in gb.goldens():
+    gs = list(gb.goldens())
+    with ThreadPoolExecutor(max_workers=max(1, min(8, os.cpu_count() or 2))) as ex:
+        blocks = dict(zip(gs, ex.map(cache_block, gs)))
+    for g in gs:
         text = g.read_text()
         label = str(g.relative_to(ROOT))
-        bad, form_only = check_text(text, label, cache_block(g))
+        bad, form_only = check_text(text, label, blocks[g])
         problems += bad
         n_form_only += form_only
         for _, toks in gb.parse_rows(text):

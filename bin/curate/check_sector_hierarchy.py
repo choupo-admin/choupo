@@ -283,18 +283,16 @@ ROOT = Path(__file__).resolve().parents[2]
 SECTORED = "tutorials/plant/ChemicalPlantTutorial"
 FLAT    = "tutorials/steady/flowsheets/process02_with_design"
 
-_CACHE = os.environ.get("CHOUPO_SUITE_OUTPUTS")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import suite_cache  # noqa: E402  (the ONE home of the cache lookup and its STAMP)
 
 
 def stdout_of(rel: str):
     """The case's run output: the suite's own pass when riding bin/runTests,
     a live run otherwise."""
-    if _CACHE:
-        f = Path(_CACHE) / (rel.replace("/", "__") + ".out")
-        try:
-            return f.read_text(errors="replace")
-        except OSError:
-            pass
+    t = suite_cache.cached_text(rel)
+    if t is not None:
+        return t
     proc = subprocess.run([str(ROOT / "choupoSolve"), str(ROOT / rel)],
                           capture_output=True, text=True)
     if proc.returncode != 0:
