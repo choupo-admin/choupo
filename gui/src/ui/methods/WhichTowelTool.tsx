@@ -230,13 +230,13 @@ function ExampleTwoRooms({ rec }: { rec: RecordedDecision | null }): JSX.Element
           </Text>
           <OriginMark of={["engine", "assumption"]}
             run={{ mode: "recorded", case: rec.case, commit: rec.engineCommit }}
-            assumed="the gas of each room, the larger k_Y of the room with a fan, and the target moisture content" />
+            assumed="the state of each gas, the larger k_Y declared for gas B, and the target moisture content" />
           <OriginMark of="page" arithmetic="time to the target: the recorded X(t) column interpolated between the two samples that bracket the target"
             note="the time to the target is read off the recorded X(t) column by the page" />
           <Box style={SCROLL}>
             <Table withTableBorder withColumnBorders fz="xs" data-two-rooms-table="">
               <Table.Thead><Table.Tr>
-                <Table.Th>room</Table.Th><Table.Th>Y, kg/kg dry gas</Table.Th><Table.Th>k_Y, kg/(m² s)</Table.Th>
+                <Table.Th>gas</Table.Th><Table.Th>Y, kg/kg dry gas</Table.Th><Table.Th>k_Y, kg/(m² s)</Table.Th>
                 <Table.Th>R_c, kg/(m² s)</Table.Th><Table.Th>X_eq, kg/kg</Table.Th>
                 <Table.Th>time to the target, s</Table.Th>
               </Table.Tr></Table.Thead>
@@ -255,9 +255,9 @@ function ExampleTwoRooms({ rec }: { rec: RecordedDecision | null }): JSX.Element
         </>
       ) : (
         <Text size="sm" c="dimmed" data-example-unrecorded="">
-          This example is drawn from a recorded engine run of the case dryer04_two_rooms (two rooms, one of them
-          more humid and with a fan, and one target moisture content).  The case is not yet in the tree and the
-          run is unrecorded, so the example is not drawn in this build.
+          This example is drawn from a recorded engine run of the case dryer04_two_rooms (two gas states, the more
+          humid with the larger k_Y, and one target moisture content).  The recording of that run is absent from
+          this build, and the example is not drawn.
         </Text>
       )}
     </Example>

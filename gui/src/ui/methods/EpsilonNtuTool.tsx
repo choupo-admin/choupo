@@ -421,7 +421,7 @@ export function EpsilonNtuTool(): JSX.Element {
         <SegmentedControl size="xs" value={source} fullWidth
           onChange={(v) => setSource(v === "run" ? "run" : "classroom")}
           data={[
-            { label: "Classroom", value: "classroom" },
+            { label: "Chapter case", value: "classroom" },
             { label: "Current run", value: "run" },
           ]} />
       )}
@@ -472,14 +472,14 @@ export function EpsilonNtuTool(): JSX.Element {
               <Group gap="xs" wrap="nowrap">
                 <Loader size="sm" />
                 <Text size="sm" c="dimmed">
-                  Solving the classroom exchanger in your browser…
+                  Solving {ENTU_WITNESS} (choupoSolve, in the browser)…
                 </Text>
               </Group>
             ) : (
               <Text size="sm" c="dimmed" ta="center" maw={460}>
                 {err
-                  ? "The classroom run did not produce an exchanger point — the engine's message above says why."
-                  : "Waiting for the classroom run…"}
+                  ? "The run of the chapter case did not produce an exchanger point; the engine's message above gives the reason."
+                  : "Waiting for the run of the chapter case…"}
               </Text>
             )}
           </Box>
@@ -873,7 +873,7 @@ function SolvedView({ units, unit, onPick, kpis, match, profile, busy }: {
       {/* No-match FINDING: all three deviations shown; the point never moves. */}
       {confirmedLabels.length === 0 && (
         <Alert color="orange" variant="light" py={6}
-          title="Finding: the tool's geometry disagrees with the engine">
+          title="No closed form of the page reproduces the engine's ε">
           <Stack gap={2}>
             {match.checks.map((c) => (
               <Text key={c.id} size="xs">
@@ -881,8 +881,8 @@ function SolvedView({ units, unit, onPick, kpis, match, profile, busy }: {
               </Text>
             ))}
             <Text size="xs" c="dimmed">
-              The engine&apos;s point never moves — a disagreement means this
-              tool picked the wrong configuration for the unit, not that the
+              The engine&apos;s point is fixed: a disagreement means that the
+              page selected the wrong configuration for the unit, not that the
               engine&apos;s ε is in doubt.
             </Text>
           </Stack>

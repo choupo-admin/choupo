@@ -85,8 +85,8 @@ export const UTILITIES_OPENING = "A utility is a stream generated on the site or
   + "\\(T_\\mathrm{cond}\\) costs at least \\((T_\\mathrm{cond} - T_\\mathrm{evap})/T_\\mathrm{evap}\\) of "
   + "work per unit of heat removed.  The chapter gives the levels of the engine's utility catalogue and "
   + "the rule by which the engine assigns one to a duty, the saturation temperature of steam, the work "
-  + "of refrigeration and of a heat pump, the working range of seven refrigerants, and the trade of "
-  + "exchanger area against utility in heat recovery.  No price is shown: worth is stated as work per "
+  + "of refrigeration and of a heat pump, the working range of seven refrigerants, and the trade-off "
+  + "between exchanger area and utility in heat recovery.  No price is shown: worth is stated as work per "
   + "unit of heat.";
 
 export const UTILITIES_STEPS: readonly LessonStep[] = [
@@ -311,15 +311,15 @@ export const UTILITIES_STEPS: readonly LessonStep[] = [
       + "streams, a counter-current exchanger recovers at most "
       + "\\(\\mathrm{CP}_\\mathrm{min}\\,(T_\\mathrm{h,in} - T_\\mathrm{c,in} - \\Delta T_\\mathrm{min})\\), "
       + "and the area grows without bound as \\(\\Delta T_\\mathrm{min}\\) tends to zero, because the "
-      + "log-mean difference falls with it.  A small \\(\\Delta T_\\mathrm{min}\\) buys area to save "
-      + "utility, a large one the reverse; pinch analysis sets this trade for a whole process.  The "
+      + "log-mean difference falls with it.  A small \\(\\Delta T_\\mathrm{min}\\) requires more area and saves "
+      + "utility, a large one the reverse; pinch analysis sets this trade-off for a whole process.  The "
       + "page's exchanger never cools the hot stream below its target, and what remains above the "
       + "target goes to the cold utility.  Heat that leaves the recovery exchanger below about the "
       + "cooling-water temperature plus \\(\\Delta T_\\mathrm{min}\\) can be given only to cooling water "
       + "or air.  For such low-grade heat the alternatives are the heat pump, computed above, and the "
       + "absorption chiller and the organic Rankine cycle, which this chapter names and does not "
       + "compute.  \\(U\\) and every stream value are inputs: the example is the arithmetic of the "
-      + "trade, not a design.",
+      + "trade-off, not a design.",
     formula: String.raw`Q = U A\,\Delta T_\mathrm{lm}, \quad \Delta T_\mathrm{lm} = \frac{\Delta T_1 - \Delta T_2}{\ln(\Delta T_1/\Delta T_2)}, \quad Q_\mathrm{rec} = \mathrm{CP}_\mathrm{min}\,(T_\mathrm{h,in} - T_\mathrm{c,in} - \Delta T_\mathrm{min})`,
     where: [
       { sym: "U", means: "The overall heat-transfer coefficient.  An input; real values depend on the fluids and the exchanger.", unit: "kW/(m^2 K)" },
@@ -424,7 +424,7 @@ export const UTILITIES_QUIZ: readonly QuizQuestion[] = [
 export const UTILITIES_LIMITS: readonly { id: string; title: string; body: string }[] = [
   {
     id: "selection-is-page-arithmetic",
-    title: "The choice of a level on this page restates the engine's rule; it is not a run of the engine.",
+    title: "Selection rule evaluated by the page",
     body: "The page applies the two tests of UtilityCatalogue (supply temperature against the duty "
       + "with dTmin; smallest margin) to its transcription of nine records of data/standards/utilities/.  "
       + "The engine applies them to the utilities available to a case and to the temperature each unit "
@@ -433,7 +433,7 @@ export const UTILITIES_LIMITS: readonly { id: string; title: string; body: strin
   },
   {
     id: "inputs-not-facts",
-    title: "The levels of the examples other than the catalogue's are inputs.",
+    title: "Utility levels entered as inputs",
     body: "The temperatures of the thermal oil and of the fired heater in Example 4, the header "
       + "pressures, the fraction of the Carnot COP, the exchanger differences and the heat-transfer "
       + "coefficient are inputs whose defaults are placeholders.  The page states no price: the "
@@ -442,7 +442,7 @@ export const UTILITIES_LIMITS: readonly { id: string; title: string; body: strin
   },
   {
     id: "record-headers",
-    title: "Two record headers name duties above the record's own supply temperature.",
+    title: "Record headers and supply temperatures",
     body: "The header of dowthermA.dat names duties up to about 370 °C and that of hitecSalt.dat up to "
       + "about 530 °C, while their supply temperatures are 350 °C and 500 °C.  The engine reads the "
       + "supply temperature, not the header: at the default dTmin the oil serves duties up to 340 °C "
@@ -450,21 +450,21 @@ export const UTILITIES_LIMITS: readonly { id: string; title: string; body: strin
   },
   {
     id: "ideal-bounds",
-    title: "Carnot factors and Carnot COPs are bounds.",
+    title: "Carnot bounds",
     body: "Real engines, refrigerators and heat pumps fall below the reversible limit, and the "
       + "efficiency of a real steam cycle is not the Carnot factor of its steam temperature.  The "
       + "chapter shows how the bound moves with temperature, not what a plant achieves.",
   },
   {
     id: "recovery-toy",
-    title: "The recovery example is one exchanger, not a network.",
+    title: "Single-exchanger recovery example",
     body: "It exchanges one hot stream with one cold stream and sends the rest to cooling water.  It "
       + "does not find the pinch of a process, does not cost area, and does not compute absorption "
       + "chillers or organic Rankine cycles, which it only names.",
   },
   {
     id: "chemistry-is-text",
-    title: "The feedwater chemistry is stated without computation and without a source.",
+    title: "Feedwater chemistry",
     body: "The statements on deposits, silica carry-over, corrosion by oxygen and carbon dioxide, "
       + "demineralisation, deaeration and blowdown are general engineering knowledge written as text; "
       + "nothing is computed and no limit value is given, since the permitted levels depend on the "

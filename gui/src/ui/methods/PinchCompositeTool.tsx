@@ -442,7 +442,7 @@ function UtilityArrow({ x0, x1, y, label, below }: {
 
 export const GCC_CAPTION =
   "Each temperature interval has a net surplus or a net deficit of heat, so the cascade moves left or right as T* falls. "
-  + "Where it moves back towards Q = 0 the process is feeding itself, and that is why the curve zig-zags.";
+  + "Where it moves back towards Q = 0, a surplus at higher temperature covers a deficit at lower temperature (a pocket).";
 
 export const GCC_POCKET_TEXT =
   "pocket: heat the process exchanges with itself; no utility is placed here";
@@ -863,7 +863,7 @@ export function PinchCompositeTool(
         <SegmentedControl size="xs" value={source} fullWidth
           onChange={(v) => setSource(v as Source)}
           data={[
-            { label: "Classroom", value: "classroom" },
+            { label: "Chapter case", value: "classroom" },
             { label: "Current run", value: "current" },
           ]} />
       )}
@@ -895,7 +895,7 @@ export function PinchCompositeTool(
             reset to the witness
           </Button>
           <PanelNote>
-            Classroom mode — standalone: choupoSolve (WASM) runs in the browser
+            Chapter case: choupoSolve (WASM) runs in the browser
             on the four-stream witness case, with the knob values written into
             its own dicts; every number beside the curves is the engine&apos;s
             output.  Each stream is a heater or cooler of fixed duty, so a
@@ -1045,7 +1045,7 @@ export function PinchCompositeTool(
 
   const watchText = (
     <Box>
-      <Title order={5}>Watch the curves the engine published</Title>
+      <Title order={5}>Reading the composite and grand composite curves</Title>
       <Text size="sm" mt={4}>
         The two composites are the engine&apos;s own: the horizontal overlap
         of the two curves is what the process can recover from itself
@@ -1111,8 +1111,8 @@ export function PinchCompositeTool(
             : (
               <Text size="sm" c="dimmed" ta="center" maw={520}>
                 {method.err
-                  ? "The classroom run did not produce a result — the engine's own words are in the red alert beside the knobs."
-                  : "Waiting for the classroom engine run."}
+                  ? "The run of the chapter case did not produce a result; the engine's message is in the alert beside the controls."
+                  : "Waiting for the run of the chapter case."}
               </Text>
             )}
         </Box>
@@ -1233,7 +1233,7 @@ export function PinchCompositeTool(
               ]} />
             <Button size="compact-xs" variant="subtle" color="gray"
               data-how-to-read="" onClick={() => setHowOpen((o) => !o)}>
-              {howOpen ? "Hide: how to read this" : "How to read this"}
+              {howOpen ? "Hide the key to the figure" : "Key to the figure"}
             </Button>
           </Group>
           <Collapse in={howOpen}>
@@ -1269,7 +1269,7 @@ export function PinchCompositeTool(
   const sources = (
     <Box data-sources="">
       <Text size="sm">
-        In Classroom mode choupoSolve, compiled to WebAssembly, runs in this
+        With the source Chapter case, choupoSolve, compiled to WebAssembly, runs in this
         browser on the case <code>tutorials/{PINCH_WITNESS}</code>,
         with the values of the controls written into its own dicts (methodRun&apos;s
         scalar override); in Current-run mode the page reads the files of

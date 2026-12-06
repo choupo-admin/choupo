@@ -354,7 +354,7 @@ describe("the limits carry the absences, each one checked against the engine", (
 
   it("says KaV/L is DECLARED, not predicted, and the engine agrees", () => {
     const l = limit("no-packing-model");
-    expect(l.title).toContain("declared, not predicted");
+    expect(l.title).toContain("Declared tower characteristic KaV/L");
     expect(prose(l.body)).toContain("no packing-characteristic correlation");
     //  The narrow, checkable half of that claim: the unit reads a Merkel
     //  number and a target temperature out of operation{}, and nothing about

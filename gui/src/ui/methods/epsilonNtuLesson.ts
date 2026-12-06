@@ -424,7 +424,7 @@ F &= \frac{\mathrm{NTU}_\mathrm{cc}(\varepsilon, C_r)}{\mathrm{NTU}}, \qquad \ma
 export const ENTU_LIMITS: readonly { id: string; title: string; body: string }[] = [
   {
     id: "sensible-only",
-    title: "The duty is a sensible duty; a phase change is not in it.",
+    title: "Sensible duty",
     body: "The exchanger's duty comes from sensible capacity rates: each "
       + "stream's c_p is read from the phase its vapour fraction declares "
       + "(liquid below 0.5, ideal gas above), and flow, composition and "
@@ -448,7 +448,7 @@ export const ENTU_LIMITS: readonly { id: string; title: string; body: string }[]
   },
   {
     id: "constant-U",
-    title: "U is one number for the whole area.",
+    title: "Constant overall coefficient U",
     body: "U is a single declared number, used unchanged along the entire "
       + "area; the 21-node temperature profile under the chart is computed "
       + "with it. A real U varies along the exchanger with "
@@ -460,7 +460,7 @@ export const ENTU_LIMITS: readonly { id: string; title: string; body: string }[]
   },
   {
     id: "no-fouling",
-    title: "The U-and-area mode carries no fouling resistance.",
+    title: "Fouling resistance",
     body: "The overall resistance carries a film on each side and, in "
       + "geometry mode, the tube wall. In the epsNTU mode this page runs "
       + "there is no fouling term and no cleanliness factor, so every number "
@@ -471,7 +471,7 @@ export const ENTU_LIMITS: readonly { id: string; title: string; body: string }[]
   },
   {
     id: "no-pressure-drop",
-    title: "Pressure drop is not applied to the streams.",
+    title: "Pressure drop",
     body: "Outlet streams leave at their inlet pressure. In geometry mode the "
       + "unit computes Kern tube- and shell-side pressure drops and publishes "
       + "them as KPIs, but they are reported and not applied: nothing "
@@ -481,7 +481,7 @@ export const ENTU_LIMITS: readonly { id: string; title: string; body: string }[]
   },
   {
     id: "arrangements",
-    title: "Three arrangements; any other word is refused.",
+    title: "Flow arrangements",
     body: "Counter-current, co-current, and 1 shell pass / 2N tube passes "
       + "(reached by declaring passes ≥ 2). Crossflow, either fluid mixed or "
       + "unmixed, is not implemented, and neither is any multi-shell "

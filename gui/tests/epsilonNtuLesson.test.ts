@@ -335,6 +335,6 @@ describe("the page is a handbook chapter with a live engine", () => {
     expect(SRC).toContain("{err}");
     expect(SRC).toContain('title="The engine refused this run"');
     expect(SRC).toContain("no configuration matches — a finding");
-    expect(SRC).toContain("The engine&apos;s point never moves");
+    expect(SRC).toContain("The engine&apos;s point is fixed");
   });
 });

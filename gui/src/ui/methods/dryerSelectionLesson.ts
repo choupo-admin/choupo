@@ -89,14 +89,14 @@ export const DRYER_SELECTION_STEPS: readonly LessonStep[] = [
     title: "Form of the feed",
     body: "A dryer must take the feed in the form in which it arrives, so the form of the wet "
       + "material is the first selection variable.  Mujumdar's Table 1.1 ticks, for each dryer, the feed forms "
-      + "it handles, and it separates three kinds of wet material that are easy to confuse.  "
-      + "A LIQUID is a solution, a slurry (solid suspended in liquid) or a paste (a thick wet "
-      + "mass that flows, or can be made to).  A CAKE is the damp solid that comes off a "
-      + "centrifuge or a filter: lumpy, not a liquid, not free-flowing.  A FREE-FLOWING SOLID "
+      + "it handles, and it separates three kinds of wet material.  "
+      + "A liquid is a solution, a slurry (solid suspended in liquid) or a paste (a thick wet "
+      + "mass that flows, or can be made to).  A cake is the damp solid that comes off a "
+      + "centrifuge or a filter: lumpy, not a liquid, not free-flowing.  A free-flowing solid "
       + "is a powder, a granule, a fragile crystal, a pellet or a fibre; the table's last "
       + "column is formed solids.  The spray dryer and the drum dryer take the liquids "
       + "(solution, slurry, paste) and nothing else; neither is ticked for a cake.  The rotary, "
-      + "fluidised-bed and flash dryers and the tray dryers are ticked for BOTH kinds of cake "
+      + "fluidised-bed and flash dryers and the tray dryers are ticked for both kinds of cake "
       + "(centrifuge and filter) and for powders and granules, but not for a paste; the "
       + "fluidised bed is also ticked for a solution and a slurry.  The belt dryer takes "
       + "granules, pellets, fragile crystals, fibres and formed solids, and no cake.  A paste "
@@ -108,7 +108,7 @@ export const DRYER_SELECTION_STEPS: readonly LessonStep[] = [
       + "each (for example, a spray dryer takes a paste only if it can be pumped to the "
       + "atomiser); the conditions are in Limits and sources.",
     note: "A tick in Table 1.1 means the type is used for that form, not that it is the "
-      + "best; Perry's conditions are where the real decisions are.",
+      + "best; Perry's Table 12-11 attaches the conditions of use.",
   },
   {
     n: 2,
@@ -121,10 +121,9 @@ export const DRYER_SELECTION_STEPS: readonly LessonStep[] = [
       + "rotary dryer and a belt dryer, 1 to 6 h in a batch tray dryer, and Towler gives 3 to 12 h "
       + "for the cycle of a double-cone vacuum dryer (his Table 10.7 prints it '3.12 h'); van 't Land gives 10 to 20 h for a 1 cm layer of "
       + "a simple material in a freeze dryer (p.236).  While the surface is wet the solid sits "
-      + "at the wet-bulb temperature of the gas (the temperature a wet surface settles at in "
-      + "a gas stream, where the heat arriving just pays for the water leaving, below the "
-      + "gas's own dry-bulb temperature), and only in the falling-rate period (the later "
-      + "stretch of the drying curve, when the surface is no longer wet and the rate falls) "
+      + "at the wet-bulb temperature of the gas, below the gas's dry-bulb temperature (defined in "
+      + "the chapter on psychrometrics), and only in the falling-rate period "
+      + "(defined in the chapter on the drying curve) "
       + "does it approach the gas's dry-bulb temperature (Mujumdar p.21-22), a fact the book asks "
       + "to be weighed in the drying of heat-sensitive solids.  The direction matters: in co-current flow (gas and solid moving the same way) the gas "
       + "cools as it dries the wet solid, so the solid leaves far below the inlet gas "
@@ -138,14 +137,13 @@ export const DRYER_SELECTION_STEPS: readonly LessonStep[] = [
       + "vacuum drying (Figure 3.1, p.23).  His continuous tree (Figure 3.2, p.25) is drawn "
       + "for a particulate solid, and the 75 degC question reaches the spray dryer only "
       + "together with a second one: if the maximum product temperature is 75 degC or more "
-      + "AND a particle-size increase is required, the answer is re-slurrying additives and a "
+      + "and a particle-size increase is required, the answer is re-slurrying additives and a "
       + "spray dryer; otherwise the tree goes on to the drying time and the particle size.  "
       + "A liquid feed is outside that tree, and reaches the spray dryer by the feed-form "
       + "tables of the section Form of the feed.",
     note: "Freeze drying costs two to three times what spray drying does, for coffee, and "
-      + "keeps the flavour better (Mujumdar p.22): the price of protecting a sensitive product "
-      + "is stated by the same book that recommends it.  What makes freeze drying dear is the "
-      + "vacuum, the cold condenser and the long cycle, not a lower heat of sublimation; the "
+      + "keeps the flavour better (Mujumdar p.22).  The higher cost of freeze drying comes from the "
+      + "vacuum, the cold condenser and the long cycle, not from a lower heat of sublimation; the "
       + "book's sentence to the contrary is checked against its own Chapter 11 in Limits and "
       + "sources.",
   },
@@ -204,17 +202,18 @@ export const DRYER_SELECTION_STEPS: readonly LessonStep[] = [
       + "convective dryer has two streams, the wet solid and the hot gas, and "
       + "the design choice is the direction in which they meet.  The gas "
       + "is hot and dry where it enters and cool and humid where it leaves, because it has "
-      + "given its heat to evaporate water and has taken the water up.  So WHERE the gas "
-      + "enters decides what each part of the solid sees.  With the gas flowing WITH the solid "
+      + "given its heat to evaporate water and has taken the water up.  The inlet position of the "
+      + "gas therefore fixes the gas state met by each part of the solid; the exhaust is the "
+      + "coolest and most humid gas.  With the gas flowing with the solid "
       + "(co-current, or parallel flow) the wettest solid meets the hottest, driest gas and "
-      + "the driest solid meets gas that is already used up.  With the gas flowing AGAINST the "
-      + "solid (counter-current) the driest solid meets the freshest, hottest gas and the "
-      + "wettest solid meets the used-up gas.  With the gas ACROSS the solid (cross-flow) "
-      + "every length of the solid is given gas fresh from the inlet, passes it through "
-      + "once, and the exhaust is the mix of what left each length (the three books that "
+      + "the driest solid meets the exhaust gas.  With the gas flowing against the "
+      + "solid (counter-current) the driest solid meets the inlet gas, the hottest, and the "
+      + "wettest solid meets the exhaust gas.  With the gas across the solid (cross-flow) "
+      + "every length of the solid receives gas at the inlet state, the gas passes through it "
+      + "once, and the exhaust is the mixture of the gas leaving each length (the three books that "
       + "describe them are named in Limits and sources).  The three drawings below use the "
       + "page's colour code and add one thing: the gas is red where it is hot and grey where "
-      + "it is used up, and the solid goes from the feed's blue to the product's amber, so "
+      + "it is cool and humid, and the solid goes from the feed's blue to the product's amber, so "
       + "the end of the solid that meets the red gas can be read off the picture.",
     note: "The drawings carry no dimension; the arrows show which way each stream goes.",
   },
@@ -224,13 +223,13 @@ export const DRYER_SELECTION_STEPS: readonly LessonStep[] = [
     body: "Three balances run along the length of the dryer (the driving force, the critical "
       + "moisture X_c and the characteristic drying curve are defined in the chapter on the "
       + "drying curve).  "
-      + "The water balance says that what the solid "
-      + "loses the gas gains.  The heat balance says that the gas cools as it gives up the "
+      + "The water balance equates the water lost by the solid "
+      + "to the water gained by the gas.  In the heat balance the gas cools as it gives up the "
       + "heat of evaporation (the engine prices both streams on the package's own enthalpy "
-      + "surface, so the unit's first law closes and is printed).  The rate says how fast a "
-      + "place on the solid dries: in proportion to how far the gas there is from saturation, "
-      + "the driving force, and to a function of how dry the solid is, the drying curve of "
-      + "the page on drying curves.  Put together, the engine has one differential equation "
+      + "surface, so the unit's first law closes and is printed).  The rate equation gives the "
+      + "local drying flux as proportional to the distance of the local gas from saturation, "
+      + "the driving force, and to a function of the solid's moisture, the characteristic drying "
+      + "curve.  Together they give the engine one differential equation "
       + "for the solid's moisture (kilograms of water per kilogram of dry solid, the dry basis) "
       + "along the fraction of the contact area: the gas humidity follows from the water "
       + "balance, and the saturation humidity at the surface from the local gas temperature, "
@@ -238,9 +237,9 @@ export const DRYER_SELECTION_STEPS: readonly LessonStep[] = [
       + "(ConvectiveDryer.H:51).  In co-current flow "
       + "the gas humidity starts at the fed value and rises along the solid, and in "
       + "counter-current flow it starts, at the solid inlet, at the value of the exhaust "
-      + "and falls to the fed value at the solid outlet (ConvectiveDryer.H:55).  So the gas "
-      + "grows more humid, and has less room left to take up water, along a co-current dryer, "
-      + "and grows drier, and has more room, toward the dry end of a counter-current one, "
+      + "and falls to the fed value at the solid outlet (ConvectiveDryer.H:55).  The gas therefore "
+      + "approaches saturation along a co-current dryer "
+      + "and is furthest from it at the dry end of a counter-current one, "
       + "where the solid is driest and its equilibrium moisture lowest.  In "
       + "cross-flow the rate of every element depends on the solid's moisture alone, because "
       + "its gas is fresh (ConvectiveDryer.H:85), and the engine takes the gas through the "
@@ -281,7 +280,7 @@ Y = Y_\mathrm{ex} - \frac{S\,(X_\mathrm{in}-X)}{G} \quad \text{(counter-current)
       { sym: "\\Phi", means: "How far the solid is above its equilibrium moisture, scaled so that "
         + "it is 1 at the critical moisture and 0 at equilibrium." },
       { sym: "X_\\mathrm{eq}", means: "The moisture the solid would hold in equilibrium with the "
-        + "local gas: the floor below which that gas cannot dry it.", unit: "kg/kg" },
+        + "local gas: the lower bound of X in that gas.", unit: "kg/kg" },
       { sym: "X_c", means: "The critical moisture, where the surface stops being wet.",
         unit: "kg/kg" },
       { sym: "\\dot W", means: "The water one cross-flow element removes from the solid, "
@@ -308,8 +307,8 @@ Y = Y_\mathrm{ex} - \frac{S\,(X_\mathrm{in}-X)}{G} \quad \text{(counter-current)
       + "fraction of the contact area the solid has passed, the solid's moisture, the humidity of "
       + "the gas and its temperature, read from the engine's profile of each unit, and the table "
       + "gives the outlet of each, read from the same run; no number of either is typed.  "
-      + "Co-current ends where the used-up gas meets the driest solid, so its outlet moisture is "
-      + "the highest; counter-current meets the driest solid with the freshest gas and ends "
+      + "Co-current ends where the exhaust gas meets the driest solid, so its outlet moisture is "
+      + "the highest; counter-current meets the driest solid with the inlet gas and ends "
       + "lowest; cross-flow lies between.  The order of counter-current below co-current is the "
       + "books'; the place of cross-flow is what the cross-flow equations give for these "
       + "conditions, not a statement of the books.  In cross-flow the gas curves are not one "
@@ -335,9 +334,9 @@ Y = Y_\mathrm{ex} - \frac{S\,(X_\mathrm{in}-X)}{G} \quad \text{(counter-current)
       + "For a bed of particles that the gas can cross, as on a through-circulation belt or "
       + "in a plug-flow fluid bed, the arrangement is cross-flow: van 't Land lists fluid-bed "
       + "and band dryers as cross-flow (p. 42) and Mujumdar develops the plug-flow fluid bed "
-      + "as its one-dimensional case (section 3.6.2.3.1, p. 65).  The two trades are the "
-      + "same trade seen from two ends: the arrangement that dries furthest meets the "
-      + "driest solid with the hottest gas.",
+      + "as its one-dimensional case (section 3.6.2.3.1, p. 65).  The arrangement "
+      + "that dries furthest is the one in which the driest solid meets the "
+      + "hottest gas.",
     note: "van 't Land also says the mode of flow does not strongly influence operational "
       + "efficiency, since the bulk of the drying takes place at the adiabatic saturation "
       + "temperature (p. 42); the choice is about the product and the final moisture, not "
@@ -440,7 +439,7 @@ Y = Y_\mathrm{ex} - \frac{S\,(X_\mathrm{in}-X)}{G} \quad \text{(counter-current)
     body: "The selection tree returns one or two types and the reason for each, with its source.  "
       + "The result is a shortlist, which is how Perry uses his own Table 12-11: a preliminary "
       + "selection, then a rough comparison by cost and performance, then drying tests on the "
-      + "dryers still standing, then a final choice from the tests and the quotations "
+      + "remaining candidates, then a final choice from the tests and the quotations "
       + "(p.12-37).  Mujumdar adds that the tests should use the real feed, because a minor "
       + "change in composition can change the drying and handling and block the dryer, and that "
       + "the choice is a compromise between cost, quality, safety and convenience "
@@ -471,7 +470,7 @@ Y = Y_\mathrm{ex} - \frac{S\,(X_\mathrm{in}-X)}{G} \quad \text{(counter-current)
       + "exception, change no type: a fine, flammable granular solid dried in batches goes to "
       + "the agitated vacuum dryer.  The answer is a preliminary selection in the sense of "
       + "Perry's procedure (p.12-37): a rough comparison of size and cost, drying tests on the "
-      + "dryers still standing and the vendors' quotations follow it.",
+      + "remaining candidates and the vendors' quotations follow it.",
     note: "A rule whose answer is none of the nine types names the dryer the books give, as "
       + "'outside the nine'.",
   },
@@ -480,7 +479,7 @@ Y = Y_\mathrm{ex} - \frac{S\,(X_\mathrm{in}-X)}{G} \quad \text{(counter-current)
 export const DRYER_SELECTION_LIMITS: readonly LessonLimit[] = [
   {
     id: "seven",
-    title: "Nine types, not all dryers",
+    title: "Scope: nine dryer types",
     body: "The page does not cover paddle and other continuous agitated contact dryers, plate "
       + "and turbo-tray dryers, steam dryers, infrared or microwave dryers, or the dryers of "
       + "sheets and webs.  A rule whose answer is one of those names it as 'outside the nine' "
@@ -492,7 +491,7 @@ export const DRYER_SELECTION_LIMITS: readonly LessonLimit[] = [
   },
   {
     id: "rules",
-    title: "The rules are the books' rules, in the page's order",
+    title: "Origin and order of the rules",
     body: "The tree asks feed form, heat sensitivity, scale and mode in the page's own order; "
       + "the content of every rule is a book's, at a page, but the books order their "
       + "own questions differently, and an engineer who starts from the product's moisture "
@@ -502,7 +501,7 @@ export const DRYER_SELECTION_LIMITS: readonly LessonLimit[] = [
   },
   {
     id: "table",
-    title: "The comparison table is approximate",
+    title: "Approximation of the comparison table",
     body: "Mujumdar's Table 1.4 is excerpted from Toei's compilation of operating industrial dryers "
       + "(Mujumdar's reference 24) and says its figures are approximate and 'based on "
       + "current practice'; better results can often be "
@@ -517,7 +516,7 @@ export const DRYER_SELECTION_LIMITS: readonly LessonLimit[] = [
   },
   {
     id: "transcribed",
-    title: "The habitual tables are transcriptions",
+    title: "Transcription of the selection tables",
     body: "Every cell of the handbooks' selection tables was read from the page and is pinned by the "
       + "test, but a transcription is not a proof that the book is right: Mujumdar's Table "
       + "1.5 gives ha in kcal/(h degC m3) for a very rough sizing and warns that the volume "
@@ -528,7 +527,7 @@ export const DRYER_SELECTION_LIMITS: readonly LessonLimit[] = [
   },
   {
     id: "engine-limits",
-    title: "The engine's models are not the equipment",
+    title: "Engine models and the equipment",
     body: "The five cases that open are the engine's models of a spray dryer, a convective "
       + "dryer, a solid dryer, a tray and an evaporative dryer, each with the limits its page states; none models a "
       + "rotary shell, a fluidised bed's hydrodynamics or a belt, and there is no drum or "
@@ -551,7 +550,7 @@ export const DRYER_SELECTION_LIMITS: readonly LessonLimit[] = [
   },
   {
     id: "sublimation",
-    title: "The heat of sublimation, checked against the book's own Chapter 11",
+    title: "Heat of sublimation",
     body: "Mujumdar's sentence on freeze drying (p.22) says the heat of sublimation is severalfold "
       + "lower than that of evaporation, which is wrong by the book's own Chapter 11: it gives "
       + "2840 kJ per kg of ice (p.259), against 2257 kJ per kg of water at 100 degC.  The two "
@@ -561,7 +560,7 @@ export const DRYER_SELECTION_LIMITS: readonly LessonLimit[] = [
   },
   {
     id: "convective-solution",
-    title: "How the convective dryer's balances are solved",
+    title: "Solution of the convective dryer's balances",
     body: "Counter-current flow does not know the exhaust, so the engine guesses the outlet "
       + "moisture and bisects on it until the gas arriving at the far end is the gas fed "
       + "(ConvectiveDryer.cpp:575); co-current flow starts from known inlets.  The Theory Guide, "
@@ -573,14 +572,14 @@ export const DRYER_SELECTION_LIMITS: readonly LessonLimit[] = [
   },
   {
     id: "energy-share",
-    title: "The latent heat in the energy shares",
+    title: "Latent heat in the energy shares",
     body: "The 2257 kJ/kg is the heat of vaporisation at 100 degC; a solid surface at the "
       + "wet-bulb temperature of 30 to 60 degC has a heat of vaporisation of about 2.36 to 2.43 "
       + "MJ/kg, so the shares of the section Energy consumption are a few percent low (about 4 to 8 % in relative terms).",
   },
   {
     id: "tables-compared",
-    title: "Where the habitual tables disagree",
+    title: "Disagreements between the selection tables",
     body: "Tray: Perry's performance data (p.12-39) give an overall 0.0025 to 0.025 kg of water per "
       + "second per m2 of tray area, which is 9 to 90 kg/(h m2): sixty to ninety times Towler's "
       + "figure.  The lower ends agree if Towler's unit is read per minute (0.0025 kg/s is 0.15 "
@@ -599,7 +598,7 @@ export const DRYER_SELECTION_LIMITS: readonly LessonLimit[] = [
   },
   {
     id: "drawings",
-    title: "How the drawings were checked",
+    title: "Verification of the drawings",
     body: "Each drawing was checked against the chapter of Mujumdar's Handbook that describes the "
       + "equipment: the rotary shell is inclined so that the feed enters the upper end and the "
       + "product leaves the lower end, with a burner at the feed end and a cyclone on the "
@@ -607,7 +606,7 @@ export const DRYER_SELECTION_LIMITS: readonly LessonLimit[] = [
   },
   {
     id: "where-read",
-    title: "Where each rule is read, and where the books differ",
+    title: "Sources of the rules and differences between the books",
     body: "Feed forms: Mujumdar's Table 1.1 (p.21) and Perry's Table 12-11 (pp.12-33 and "
       + "12-34); Table 1.1 separates liquids (solution, slurry, paste), cakes (centrifuge, "
       + "filter) and free-flowing solids, and its paste column holds only the spray and the "
@@ -624,7 +623,7 @@ export const DRYER_SELECTION_LIMITS: readonly LessonLimit[] = [
   },
   {
     id: "tests",
-    title: "The tree does not replace a drying test",
+    title: "Drying tests",
     body: "Mujumdar and Perry both say that a dryer should be chosen after tests with the "
       + "real feed and, in some types, at full scale.  This page narrows the field before "
       + "the tests; it does not stand in for them.",

@@ -184,13 +184,13 @@ describe("the chapter as data: one section per quantity", () => {
     expect(b).toContain("by a lower humidity ratio or a higher temperature");
   });
 
-  it("says plainly that the witness is an interim: two runs of dryer01 with the gas moved", () => {
+  it("names the witness: two runs of dryer01 with the gas moved, and the recorded case of Example 2", () => {
     const b = prose(step(6).body);
     expect(b).toContain("two runs of one tutorial case, batch/drying/dryer01_sucrose_tray");
     expect(b).toContain("a hypothetical case");
     expect(b).toContain("`operation.air.Y`");
-    expect(b).toContain("dryer04_two_rooms, has been requested");
-    expect(b).toContain("Example 2 is stated as unrecorded");
+    expect(b).toContain("Example 2 is a recorded run of a second case, dryer04_two_rooms");
+    expect(b).toContain("where the recording is absent the example is not drawn");
     //  the case it names as absent is absent; when it lands this sentence and Example 2 change together
     expect(tutorialByName("batch/drying/dryer04_two_rooms")).toBeFalsy();
     //  the carrier the chapter calls nitrogen is the case's
@@ -203,10 +203,10 @@ describe("the chapter as data: one section per quantity", () => {
       expect(() => resolveCite(REPO, c), name).not.toThrow();
   });
 
-  it("keeps every limit, by id, each titled as a plain statement", () => {
+  it("keeps every limit, by id, each titled by a noun phrase", () => {
     expect(TOWEL_LIMITS.map((l) => l.id)).toEqual(["trays-not-towels", "declared-air", "declared-isotherm",
       "declared-film", "stored-decision"]);
-    for (const l of TOWEL_LIMITS) expect(l.title, l.id).toMatch(/\.$/);
+    for (const l of TOWEL_LIMITS) expect(l.title, l.id).not.toMatch(/[.;]|\b(is|are)\b/);
     //  the sorption block of the record carries no comment that could be a source
     const dat = readFileSync(join(REPO, "tutorials", TOWEL_WITNESS, "constant/components/sucrose.dat"), "utf-8");
     const block = /sorption\s*\{([^}]*)\}/.exec(dat)![1]!;
@@ -375,7 +375,7 @@ describe("Example 2, from a recording", () => {
     expect(loadRecordedDecision()).toBeNull();
     const h = draw();
     expect(h).toContain("data-example-unrecorded");
-    expect(h).toContain("the run is unrecorded");
+    expect(h).toContain("The recording of that run is absent");
     expect(h).not.toContain("stored result of case");
     expect(h).not.toContain("data-two-rooms-table");
     expect(h).not.toContain('data-quiz-question="decide"');

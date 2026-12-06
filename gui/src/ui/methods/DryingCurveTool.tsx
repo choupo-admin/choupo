@@ -386,11 +386,10 @@ export function criticalTimeState(k: DryingKpis): CriticalTimeState {
   if (Xc !== null && k.X_final !== null && k.X_final > Xc) {
     return {
       present: false, t: null, absence: "endedInConstantRate",
-      note: `the run ended inside the constant-rate period -- it stopped at `
-        + `X_final = ${fmt(k.X_final)} kg/kg, still above X_c = ${fmt(Xc)} `
-        + "kg/kg, so the crossing never happened and the engine omits the "
-        + "t_critical KPI entirely rather than faking a sentinel.  Raise "
-        + "endTime and the break time appears.",
+      note: `the run ended inside the constant-rate period: it stopped at `
+        + `X_final = ${fmt(k.X_final)} kg/kg, above X_c = ${fmt(Xc)} `
+        + "kg/kg, and the engine publishes no t_critical KPI.  A longer "
+        + "run length (endTime) reaches X_c.",
     };
   }
   return {
@@ -575,8 +574,8 @@ export const DRYING_KNOBS: readonly DryingKnob[] = [
     def: 3000, min: 500, max: 20000, step: 100, unit: "",
     why: "the length of the run.  Below the time of the break (about 1030 s at the authored "
       + "settings) the run ends inside the constant-rate period, the engine "
-      + String.raw`omits the t_critical KPI entirely, and this tool says which `
-      + "absence that is instead of drawing a zero" },
+      + String.raw`omits the t_critical KPI, and the page states the reason `
+      + "for the absent value" },
 ];
 
 // Candidate knobs deliberately ABSENT, each recorded BY KIND so a reason
@@ -1049,7 +1048,7 @@ export function DryingCurveTool({ recorded }: { recorded?: CurveDecisionRecord |
         <SegmentedControl size="xs" value={src} fullWidth
           onChange={(v) => setSource(v === "current" ? "current" : "classroom")}
           data={[
-            { label: "Classroom", value: "classroom" },
+            { label: "Chapter case", value: "classroom" },
             { label: "Current run", value: "current" },
           ]} />
       )}
@@ -1191,7 +1190,7 @@ export function DryingCurveTool({ recorded }: { recorded?: CurveDecisionRecord |
         ) : (
           <Text size="sm" c="dimmed" ta="center" maw={500}>
             {src === "classroom"
-              ? "The classroom run finished but published no drying "
+              ? "The run of the chapter case finished but published no drying "
                 + "surface"
               : "This run publishes no drying surface"}
             {" "}— the two diagrams activate when a choupoBatch unit
@@ -1300,7 +1299,7 @@ export function DryingCurveTool({ recorded }: { recorded?: CurveDecisionRecord |
   const onlyClassroom = (n: number, title: string): JSX.Element => (
     <Example n={n} title={title}>
       <Text size="sm" c="dimmed" data-example-needs-classroom="">
-        This example is worked on the tray of this chapter: select Classroom in the controls of the figure.
+        This example is worked on the tray of this chapter: it is drawn with the source Chapter case selected in the controls of the figure.
       </Text>
     </Example>
   );
