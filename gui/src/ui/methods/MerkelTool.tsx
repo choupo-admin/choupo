@@ -404,7 +404,7 @@ export function MerkelTool(): JSX.Element {
     <SegmentedControl size="xs" value={mode} fullWidth
       onChange={(v) => setSource(v as "classroom" | "current")}
       data={[
-        { label: "Classroom", value: "classroom" },
+        { label: "Chapter case", value: "classroom" },
         { label: "Current run", value: "current" },
       ]} />
   ) : null;
@@ -458,9 +458,9 @@ export function MerkelTool(): JSX.Element {
       <Text size="sm" c="dimmed" maw={620}>
         No cooling-tower profile in this run.  The Merkel diagram is drawn
         when a solved unit publishes a profile carrying both{" "}
-        <b>{OPERATING_COLUMN}</b> and <b>{SATURATION_COLUMN}</b> columns:
-        run a case with a <b>coolingTower</b> unit, e.g.{" "}
-        <code>{WITNESS_CASE}</code>, or switch back to <b>Classroom</b>, where
+        <b>{OPERATING_COLUMN}</b> and <b>{SATURATION_COLUMN}</b> columns,
+        as a case with a <b>coolingTower</b> unit does (e.g.{" "}
+        <code>{WITNESS_CASE}</code>).  With the source <b>Chapter case</b>
         the page runs that case itself, in the browser.
       </Text>
     </Stack>

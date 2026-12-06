@@ -299,7 +299,7 @@ a_w &= \frac{p_v}{P_\mathrm{sat}(T)} \qquad p_v = \frac{P\, Y}{Y + M_v/M_c}
   },
   {
     n: 6,
-    title: "Remedies, and what each one moves",
+    title: "Remedies by limit",
     body: "A remedy acts on one of the limits.  More gas at the same inlet state raises the capacity and "
       + "the heat available, lowers the humidity of the exhaust, and leaves the \\(X_\\mathrm{eq}\\) of "
       + "the inlet gas where it was.  Hotter gas raises the heat available and lowers the inlet water "
@@ -341,7 +341,7 @@ a_w &= \frac{p_v}{P_\mathrm{sat}(T)} \qquad p_v = \frac{P\, Y}{Y + M_v/M_c}
 export const WHY_LIMITS: readonly { id: string; title: string; body: string }[] = [
   {
     id: "classification-not-diagnosis",
-    title: "The limit is an ordering of one run's numbers against stated tolerances.",
+    title: "Classification by stated tolerances",
     body: "A real dryer can be near two limits at once, and a number just inside a tolerance would be "
       + "assigned differently with the tolerance moved; the numbers used are printed under the table "
       + "so that the margin can be judged.  The relations are applied in a fixed order, so a product "
@@ -351,7 +351,7 @@ export const WHY_LIMITS: readonly { id: string; title: string; body: string }[] 
   },
   {
     id: "heat-and-room-one-line",
-    title: "The heat bound and the capacity bound coincide for pure adiabatic evaporation.",
+    title: "Coincidence of the heat bound and the capacity bound",
     body: "For evaporation alone in an adiabatic dryer the gas reaches its wet-bulb temperature as it "
       + "reaches saturation; the equality is approximate, the psychrometric ratio being near 1 for air "
       + "and water (Treybal 1980).  The two bounds separate in the engine because the enthalpy balance "
@@ -363,7 +363,7 @@ export const WHY_LIMITS: readonly { id: string; title: string; body: string }[] 
   },
   {
     id: "no-kinetics-in-two-units",
-    title: "The solid dryer and the evaporative dryer are steady balances without a residence time.",
+    title: "Steady balances without a residence time",
     body: "Both are a mass and an energy balance (the first with an isotherm, the second with free "
       + "water) that assume contact sufficient to reach the bound that applies.  They publish neither a "
       + "rate nor a residence time, so relation (3) cannot hold for them, and a product they leave wet "
@@ -372,7 +372,7 @@ export const WHY_LIMITS: readonly { id: string; title: string; body: string }[] 
   },
   {
     id: "evaporative-no-isotherm",
-    title: "The evaporative dryer is without an isotherm and stops below saturation.",
+    title: "Evaporative dryer without an isotherm",
     body: "It models free surface water, so it reports no equilibrium moisture and can never be assigned "
       + "equilibrium-limited.  Its exhaust is stopped at the declared maxExhaustHumidity (default "
       + "0.95), below the saturation tolerance of relation (2): a run stopped there with its outlet "
@@ -381,7 +381,7 @@ export const WHY_LIMITS: readonly { id: string; title: string; body: string }[] 
   },
   {
     id: "declared-isotherm",
-    title: "The equilibrium moisture is a declared sorption record, read at a gas that differs by unit.",
+    title: "Declared sorption record and the gas at which it is read",
     body: "X_eq is the GAB isotherm with the parameters of the record the case declares for the solid.  "
       + "The solid dryer evaluates it at the water activity of the inlet gas, the spray dryer at that "
       + "of the exhaust, the tray at that of its declared air; in each the water activity is limited to "
@@ -390,14 +390,14 @@ export const WHY_LIMITS: readonly { id: string; title: string; body: string }[] 
   },
   {
     id: "fixed-air",
-    title: "The air of the tray in Example 4 is a declared constant.",
+    title: "Constant air of Example 4",
     body: "The tray sits in air of fixed temperature and humidity that is not humidified by the water it "
       + "takes up; in a real tray dryer the air is more humid at its outlet end, and the equilibrium "
       + "moisture there is higher.",
   },
   {
     id: "spray-no-exhaust-activity",
-    title: "The spray dryer's row is tested on the temperature approach alone.",
+    title: "Spray-dryer test on the temperature approach",
     body: "The spray dryer publishes the exhaust temperature and the wet-bulb temperature of the gas but "
       + "not the water activity of its exhaust, so the page cannot test its exhaust for saturation.  "
       + "Its time-limited assignment therefore rests on an outlet well above the wet bulb, not on a "

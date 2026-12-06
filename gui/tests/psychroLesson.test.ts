@@ -212,12 +212,12 @@ describe("the chapter as data: one section per quantity", () => {
       expect(() => resolveCite(REPO, c), name).not.toThrow();
   });
 
-  it("keeps every limit, by id, each titled as a plain statement", () => {
+  it("keeps every limit, by id, each titled by a noun phrase", () => {
     const ids = PSYCHRO_LIMITS.map((l) => l.id);
     expect(ids).toEqual(["one-pressure", "curve-cut", "mixing-chord", "dry-basis-elsewhere", "ideal-gas",
       "pure-condensable", "wetbulb-needs-transport", "no-enthalpy-lines", "no-process-paths",
       "carrier-is-not-air"]);
-    for (const l of PSYCHRO_LIMITS) expect(l.title, l.id).toMatch(/\.$/);
+    for (const l of PSYCHRO_LIMITS) expect(l.title, l.id).not.toMatch(/[.;]|\b(is|are)\b/);
   });
 
   it("reports the absences as absences, not as agreement", () => {
@@ -344,7 +344,7 @@ describe("the page: a handbook chapter with the chart first and nothing locked",
   it("stands each worked example where its quantity is defined, headed Example", () => {
     const ex = heads.filter((h) => h.level === 5 && h.title.startsWith("Example")).map((h) => h.title);
     expect(ex).toEqual([
-      "Example 1. Humidity ratio of two airs",
+      "Example 1. Humidity ratio of two air states",
       "Example 2. Dew point of the state point",
       "Example 3. Wet bulb, adiabatic saturation and the Lewis number of the pair",
       "Example 4. Two intakes heated to one dryer temperature",

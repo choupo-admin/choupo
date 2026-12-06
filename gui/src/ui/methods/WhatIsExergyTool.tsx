@@ -586,7 +586,7 @@ export const WHAT_IS_EXERGY_QUIZ: readonly QuizQuestion[] = [
 export const WHAT_IS_EXERGY_LIMITS: readonly LessonLimit[] = [
   {
     id: "physical-only",
-    title: "The values are physical exergy",
+    title: "Physical exergy only",
     body: "Chemical, kinetic and potential exergy are outside every number "
       + "of this chapter.  A stream at (T0, P0) with a composition different "
       + "from the environment's has zero physical exergy and a chemical "
@@ -594,7 +594,7 @@ export const WHAT_IS_EXERGY_LIMITS: readonly LessonLimit[] = [
   },
   {
     id: "one-phase",
-    title: "The property operation evaluates one phase",
+    title: "Single-phase evaluation",
     body: "The exergy operation evaluates the enthalpy and the entropy at "
       + "(T, P, z) and at (T0, P0, z) and performs no phase-equilibrium "
       + "calculation of its own.  The controls of the table stay where the "
@@ -602,7 +602,7 @@ export const WHAT_IS_EXERGY_LIMITS: readonly LessonLimit[] = [
   },
   {
     id: "model",
-    title: "The value depends on the thermodynamic model",
+    title: "Dependence on the thermodynamic model",
     body: "The table is the answer of the case's SRK package with the "
       + "catalogue's ideal-gas heat capacities.  Nothing in it is compared "
       + "with a measurement; the agreement of the re-addition with the "
@@ -610,7 +610,7 @@ export const WHAT_IS_EXERGY_LIMITS: readonly LessonLimit[] = [
   },
   {
     id: "recorded",
-    title: "The compressor's numbers are a recorded run",
+    title: "Recorded compressor run",
     body: "Examples 5 and 6 quote compressor01_air: its dS_gen from the "
       + "case's golden record and its exergy-balance row from a run of the "
       + "engine at the commit named beside it.  They do not follow the "
@@ -619,7 +619,7 @@ export const WHAT_IS_EXERGY_LIMITS: readonly LessonLimit[] = [
   },
   {
     id: "lower-bound",
-    title: "The exergy destroyed in a unit with heat transfer is a lower bound",
+    title: "Lower bound on the exergy destroyed with heat transfer",
     body: "The exergy balance of a steady run takes each heat at the stream "
       + "temperature of the unit that favours it (received at the hottest "
       + "stream, rejected at the coldest), because a case declares a duty "
@@ -822,7 +822,8 @@ export function WhatIsExergyTool(): JSX.Element {
         different exergy at another site or season.
       </Para>
       <Para>
-        <strong>As the engine takes it.</strong> The two surfaces differ.
+        <strong>As the engine takes it.</strong> The property operation and
+        the exergy balance of a steady run differ.
         The exergy property operation refuses to run without a{" "}
         <Mono>deadState {"{"} T0; P0; {"}"}</Mono> block: the environment is
         a fact of the case, and no default is supplied.  The exergy balance
@@ -946,7 +947,8 @@ export function WhatIsExergyTool(): JSX.Element {
         declared environment.
       </Para>
       <Para>
-        <strong>As the engine evaluates it.</strong> Two surfaces.  A
+        <strong>As the engine evaluates it.</strong> Two quantities are
+        published.  A
         compressor or a turbine publishes the KPI <Mono>dS_gen</Mono>{" "}
         <M t="= s_{\mathrm{out}} - s_{\mathrm{in}}" />, in J/(mol·K)
         (<Mono>src/unitOperations/rotating/Compressor.cpp</Mono>,{" "}

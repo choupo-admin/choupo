@@ -373,7 +373,7 @@ Y_\mathrm{sat}(T) &= Y(1, T)
 export const PSYCHRO_LIMITS: readonly { id: string; title: string; body: string }[] = [
   {
     id: "one-pressure",
-    title: "Every curve is drawn at one total pressure.",
+    title: "Total pressure",
     body: "The pressure set in the controls enters every humidity ratio on the page and appears "
       + "on neither axis, so a chart is not portable between pressures.  A state read from a "
       + "chart drawn at another pressure is wrong with nothing on the chart to show it; the "
@@ -381,28 +381,28 @@ export const PSYCHRO_LIMITS: readonly { id: string; title: string; body: string 
   },
   {
     id: "curve-cut",
-    title: "The curves end where the vapour reaches 65 % of the total pressure.",
+    title: "Upper end of the curves",
     body: "As P_sat approaches P the gas becomes pure vapour and Y grows without bound, so the "
       + "engine ends every curve, and declines a state point, where the partial pressure of the "
       + "vapour would reach 0.65 P.",
   },
   {
     id: "mixing-chord",
-    title: "The mixing chord is exact in Y and approximate in T.",
+    title: "Mixing chord",
     body: "Enthalpy, not temperature, mixes linearly, and the humid heat carries a Y·c_p,vapour "
       + "term, so the mixed state lies slightly off the straight segment when the two streams "
       + "differ in both temperature and humidity.",
   },
   {
     id: "dry-basis-elsewhere",
-    title: "Other chapters use the dry basis under other symbols.",
+    title: "Dry basis in other chapters",
     body: "Absorption works in mole ratios per mole of solute-free carrier for the same reason; "
       + "Kremser's Y is such a mole ratio and the shortcut column's is a reduced stage "
       + "coordinate: three quantities under one letter.",
   },
   {
     id: "ideal-gas",
-    title: "Y assumes Dalton's law and ideal gases.",
+    title: "Ideal-gas mixture",
     body: "The relation (M_v/M_c)·p_v/(P − p_v) takes carrier and vapour as ideal gases that mix "
       + "without interaction.  At ambient conditions the error is small; at elevated pressure it "
       + "is not, and no fugacity coefficient and no Poynting correction is applied anywhere on "
@@ -410,7 +410,7 @@ export const PSYCHRO_LIMITS: readonly { id: string; title: string; body: string 
   },
   {
     id: "pure-condensable",
-    title: "The saturation curve is that of the pure condensable.",
+    title: "Saturation curve of the pure condensable",
     body: "The saturation curve is P_sat(T) of the condensable on its own.  A liquid that is not "
       + "pure (a brine, a sugar solution, moisture bound in a porous solid) has a lower vapour "
       + "pressure and comes to equilibrium with gas below saturation.  No water activity and no "
@@ -419,7 +419,7 @@ export const PSYCHRO_LIMITS: readonly { id: string; title: string; body: string 
   },
   {
     id: "wetbulb-needs-transport",
-    title: "The wet-bulb family is drawn only where the transport estimates can be formed.",
+    title: "Wet-bulb lines and transport estimates",
     body: "It needs a gas diffusivity (Fuller) and a thermal conductivity (Eucken) to form the "
       + "Lewis number; a component whose record carries no diffusion volume yields no wet-bulb "
       + "lines.  Their absence means the data were missing, never that Le = 1 and the two "
@@ -428,21 +428,21 @@ export const PSYCHRO_LIMITS: readonly { id: string; title: string; body: string 
   },
   {
     id: "no-enthalpy-lines",
-    title: "The chart has no enthalpy scale.",
+    title: "Enthalpy scale",
     body: "The engine draws four families (saturation, relative humidity, adiabatic saturation, "
       + "wet bulb) and reports the enthalpy of the state point only.  An energy balance on a "
       + "dryer or a coil is written out between states; it cannot be traced on this chart.",
   },
   {
     id: "no-process-paths",
-    title: "The chart gives states, not processes.",
+    title: "States and processes",
     body: "The paths of the section on processes are constructions between states.  The chart "
       + "operation integrates no dryer and sizes no coil; Choupo's unit operations do the "
       + "material and energy balances of a process.",
   },
   {
     id: "carrier-is-not-air",
-    title: "The default carrier is air; with nitrogen every humidity ratio is 3.4 % higher.",
+    title: "Carrier gas",
     body: "Y is proportional to M_v/M_c, so the carrier's molar mass scales the whole chart: "
       + "nitrogen at 28.013 against air at 28.96 puts every humidity ratio about 3.4 % above "
       + "that of an air chart.  The page opens on air, the lumped pseudo-component of the "

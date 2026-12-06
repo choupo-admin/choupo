@@ -193,8 +193,8 @@ describe("every definition and every limit is on the page", () => {
   });
   it("and so is every limit, under Limits and sources", () => {
     const l = sectionText("Limits and sources");
-    expect(l).toContain("The targets are bounds on energy; they are not a network.");
-    expect(l).toContain("Two total duties; no selection of utility levels.");
+    expect(l).toContain("Energy targets");
+    expect(l).toContain("Utility levels");
     expect(l).toContain("References");
   });
   it("the four problems are optional and come after the sections", () => {

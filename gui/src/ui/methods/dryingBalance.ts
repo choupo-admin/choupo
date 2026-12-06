@@ -54,13 +54,13 @@ export interface VerdictCase {
 }
 export const VERDICT_CASES: readonly VerdictCase[] = [
   { id: "solid-rich", witness: W_SOLID_RICH, unit: "solidDryer", kinetics: false,
-    label: "Sugar, plenty of hot air (solidDryer01)",
+    label: "Sugar, hot air in excess (solidDryer01)",
     note: "a balance with a sorption isotherm: no drying kinetics, no residence time" },
   { id: "solid-starved", witness: W_SOLID_STARVED, unit: "solidDryer", kinetics: false,
     label: "Same sugar, one eighth of the air (solidDryer02)",
     note: "the same unit, feed and gas, the gas flow cut to one eighth" },
   { id: "evap-starved", witness: W_EVAP_STARVED, unit: "dryer", kinetics: false,
-    label: "A crystal with no isotherm, too little gas (evapDryer02)",
+    label: "Crystal without isotherm, insufficient gas flow (evapDryer02)",
     note: "a balance on free surface water: no isotherm, no drying kinetics" },
   { id: "spray-coarse", witness: W_SPRAY_COARSE, unit: "dryer", kinetics: true,
     label: "A coarse spray in a short chamber (sprayDryer06)",

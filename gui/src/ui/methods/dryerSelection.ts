@@ -1067,7 +1067,7 @@ export function scaleWarnings(i: Inputs): Reason[] {
 export const FIRST_SCREEN: { text: string; src: readonly SourceId[] } = {
   text: "This is a first screen, not a selection: it narrows the field the way the books do, by "
     + "feed form, heat sensitivity, scale and mode.  Drying tests on the real feed, in the "
-    + "dryers still standing, and the vendors' quotations decide (Perry's steps 3 and 4 of the "
+    + "remaining candidate dryers, and the vendors' quotations decide (Perry's steps 3 and 4 of the "
     + "selection procedure).",
   src: ["perry-tests", "muj-feed"],
 };

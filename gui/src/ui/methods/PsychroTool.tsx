@@ -349,7 +349,7 @@ export function PsychroTool({ catalogue, componentFiles, recorded }: {
   });
   const richer = richerState(yA, yB);
   const exampleTwoAirs = (
-    <Example n={1} title="Humidity ratio of two airs">
+    <Example n={1} title="Humidity ratio of two air states">
       <Text size="sm">
         Air at {EXAMPLE_STATES[0].TC} °C and {EXAMPLE_STATES[0].RHpct} % relative humidity is compared with air
         at {EXAMPLE_STATES[1].TC} °C and {EXAMPLE_STATES[1].RHpct} %, both at {pa(EXAMPLE_P)} Pa.  The engine

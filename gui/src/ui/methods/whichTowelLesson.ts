@@ -245,7 +245,7 @@ t_c &= \frac{m_s (X_0 - X_c)}{R_c\, A}
   {
     n: 5,
     title: "The limit set by the gas state",
-    body: "A drying run in a given gas is described by two numbers that answer two questions.  The "
+    body: "A drying run in a given gas is characterised by two quantities.  The "
       + "constant-rate flux \\(R_c\\), with the exposed area and the mass of dry solid, fixes the time "
       + "\\(t_c\\) to the critical moisture and, through \\(\\tau\\), the pace of the falling-rate period.  "
       + "The equilibrium moisture content \\(X_\\mathrm{eq}\\) fixes the moisture content the run "
@@ -265,16 +265,15 @@ t_c &= \frac{m_s (X_0 - X_c)}{R_c\, A}
       + "hypothetical case: dry sucrose wetted with water on a tray, exposed to nitrogen of "
       + "declared temperature and humidity ratio.  For each run the page changes two entries of the "
       + "case and nothing else: the humidity ratio of the gas (`operation.air.Y`) and the end time of the "
-      + "run.  The case is an interim witness.  A case with two trays in two rooms in one run, "
-      + "dryer04_two_rooms, has been requested for this chapter; until it is in the tree and recorded, "
-      + "the figure and Example 1 are these two runs, and Example 2 is stated as unrecorded.",
+      + "run.  The figure and Example 1 are these two runs.  Example 2 is a recorded run of a second "
+      + "case, dryer04_two_rooms; where the recording is absent the example is not drawn.",
   },
 ];
 
 export const TOWEL_LIMITS: readonly { id: string; title: string; body: string }[] = [
   {
     id: "trays-not-towels",
-    title: "The solid is sucrose on a tray, in a hypothetical case.",
+    title: "Solid and case",
     body: "The numbers of the figure and of Example 1 are those of the witness case and of its sucrose "
       + "record.  The order they show (which tray reaches the critical moisture first, which equilibrium "
       + "moisture content is the higher) follows from the relations of the chapter for any hygroscopic "
@@ -282,7 +281,7 @@ export const TOWEL_LIMITS: readonly { id: string; title: string; body: string }[
   },
   {
     id: "declared-air",
-    title: "The gas state is a declared constant.",
+    title: "Declared gas state",
     body: "Each tray stands in a gas of fixed temperature and humidity ratio, which the water it takes "
       + "up does not change; in a dryer the gas grows more humid along its path.  The carrier of the "
       + "case is nitrogen, so its humidity ratios are per kg of dry nitrogen.  The Lewis number is taken "
@@ -290,7 +289,7 @@ export const TOWEL_LIMITS: readonly { id: string; title: string; body: string }[
   },
   {
     id: "declared-isotherm",
-    title: "The isotherm is a declared record with constant parameters.",
+    title: "Declared sorption isotherm",
     body: "X_eq comes from the three GAB parameters of the sorption block of the case's sucrose "
       + "record, evaluated at the water activity of the gas.  The record states no measurement behind "
       + "them: it is a teaching isotherm, not a measurement of a sample.  The parameters do not change "
@@ -299,16 +298,16 @@ export const TOWEL_LIMITS: readonly { id: string; title: string; body: string }[
   },
   {
     id: "declared-film",
-    title: "The coefficient k_Y, the critical moisture and the falling-rate curve are declared.",
+    title: "Declared k_Y, critical moisture and falling-rate curve",
     body: "The three belong to the sample and to the equipment (the gas velocity, the geometry of the "
       + "tray); the case states them and the unit computes none of them.  The falling-rate curve below "
       + "the critical moisture is the linear one, a modelling choice and not a measured material.",
   },
   {
     id: "stored-decision",
-    title: "Example 2 is drawn from a recorded run.",
-    body: "The two rooms of Example 2 are declared, with a larger k_Y assumed for the room that has a "
-      + "fan.  The example is a recorded engine run of the case dryer04_two_rooms; it does not respond "
+    title: "Recorded run of Example 2",
+    body: "The two gases of Example 2 are declared, with a larger k_Y assumed for gas B.  "
+      + "The example is a recorded engine run of the case dryer04_two_rooms; it does not respond "
       + "to the control of the figure, and it is drawn only in a build that carries the recording.",
   },
 ];

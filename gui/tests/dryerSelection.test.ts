@@ -334,7 +334,7 @@ describe("(c) the lesson prints the data's numbers", () => {
   });
   it("step 2 states BOTH conditions of van 't Land's 75 degC branch, and that his tree is for a particulate solid", () => {
     const t = stepText(2);
-    expect(t).toMatch(/75 degC or more\s+AND a particle-size increase is required/);
+    expect(t).toMatch(/75 degC or more\s+and a particle-size increase is required/);
     expect(t).toContain("re-slurrying additives");
     expect(t).toMatch(/particulate solid/);
     expect(t).toMatch(/liquid feed is outside that tree/);

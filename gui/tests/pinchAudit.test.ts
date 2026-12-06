@@ -191,7 +191,7 @@ describe("rehearsal 2026-11-13 -- the Pinch tab opens on the targets and the cur
     const h = page(P01);
     const iTiles = h.indexOf("data-pinch-targets");
     const iCurves = h.indexOf("hot composite (sources)");
-    const iProse = h.indexOf("Watch the curves the engine published");
+    const iProse = h.indexOf("Reading the composite and grand composite curves");
     expect(iTiles).toBeGreaterThan(-1);
     expect(iCurves).toBeGreaterThan(iTiles);
     //  the prose is in the DOM only inside a CLOSED disclosure (aria-hidden)
@@ -203,10 +203,10 @@ describe("rehearsal 2026-11-13 -- the Pinch tab opens on the targets and the cur
     expect(t).toContain("Pinch temperature, T* 353 K");
     expect(t).toContain("Minimum approach, ΔTmin 20 K");
   });
-  it("the explanation is behind a 'How to read this' disclosure, closed", () => {
+  it("the explanation is behind a 'Key to the figure' disclosure, closed", () => {
     const h = page(P01);
     expect(h).toContain("data-how-to-read");
-    expect(text(h)).toContain("How to read this");
+    expect(text(h)).toContain("Key to the figure");
   });
   it("no internal class name reaches the screen; the engine's words do", () => {
     for (const run of [P01, PEQ]) {

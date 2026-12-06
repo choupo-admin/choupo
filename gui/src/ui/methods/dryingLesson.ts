@@ -241,7 +241,7 @@ Y_\mathrm{sat}(T) &= \frac{M_w}{M_c} \cdot \frac{P_\mathrm{sat}(T)}{P - P_\mathr
       + "longer bring moisture to its surface as fast as the gas removes it, so that the flux starts "
       + "to fall.  It is not a property of the material alone: it rises with the drying flux and "
       + "with the thickness of the layer, because a surface dried faster, or fed from further away, "
-      + "starves at a higher mean moisture content.  It is therefore measured, in a drying test at "
+      + "reaches its critical state at a higher mean moisture content.  It is therefore measured, in a drying test at "
       + "the thickness and gas conditions of the dryer.  In this engine \\(X_c\\) is a declared input "
       + "of the case (operation.criticalMoisture), echoed as the KPI X_critical: nothing in the engine "
       + "predicts it, and it stays where it was declared when the gas or the loading is changed.  The "
@@ -413,7 +413,7 @@ L &= \frac{m_s}{A} \qquad t_c = \frac{L}{R_c}\,(X_0 - X_c) \qquad \tau = \frac{L
 export const DRYING_LIMITS: readonly { id: string; title: string; body: string }[] = [
   {
     id: "declared-critical-moisture",
-    title: "The critical moisture content is a declared input.",
+    title: "Declared critical moisture content",
     body: "operation.criticalMoisture is an input echoed back as the X_critical KPI.  The engine "
       + "predicts neither where the constant-rate period ends nor the rise of X_c that a real "
       + "material shows when it is dried harder.  Reading X_c off the plot recovers what was "
@@ -424,7 +424,7 @@ export const DRYING_LIMITS: readonly { id: string; title: string; body: string }
   },
   {
     id: "falling-rate-law",
-    title: "The falling-rate curve is declared; it is not derived from a transport mechanism.",
+    title: "Declared falling-rate curve",
     body: "Undeclared, the engine runs R = R_c (X − X_eq)/(X_c − X_eq) and announces it as a "
       + "modelling choice, not physics; a case may instead declare a characteristic drying curve "
       + "(van Meel 1958: a power law, as the case of this chapter does, or a measured table that can "
@@ -443,7 +443,7 @@ export const DRYING_LIMITS: readonly { id: string; title: string; body: string }
   },
   {
     id: "solid-temperature",
-    title: "The temperature of the solid is not integrated in the tray of this chapter.",
+    title: "Temperature of the solid",
     body: "In dryer01 the surface is held at the wet bulb by hypothesis while X > X_c, and the "
       + "warming toward the gas temperature in the falling-rate period is a gap the engine names on "
       + "every run, so the run gives no product temperature after the break.  The case "
@@ -453,7 +453,7 @@ export const DRYING_LIMITS: readonly { id: string; title: string; body: string }
   },
   {
     id: "constant-air",
-    title: "The gas is a declared, constant environment.",
+    title: "Constant gas state",
     body: "T, Y and the carrier are fixed for the whole run: the gas does not humidify as it picks "
       + "up moisture, and the model contains no gas flow rate, no outlet-gas state and no recycle.  "
       + "The gas of a real tray dryer is drier at the inlet end than at the outlet end, which is one "
@@ -461,7 +461,7 @@ export const DRYING_LIMITS: readonly { id: string; title: string; body: string }
   },
   {
     id: "no-spatial-resolution",
-    title: "The charge has one moisture content.",
+    title: "Uniform moisture content of the charge",
     body: "The tray is a single well-mixed inventory: no bed depth, no position along the tray, no "
       + "non-uniform loading, and no distinction between the top and the bottom of the layer.  The "
       + "exposed area is a declared constant, so shrinkage of the drying surface as the solid "
@@ -469,7 +469,7 @@ export const DRYING_LIMITS: readonly { id: string; title: string; body: string }
   },
   {
     id: "declared-transfer-coefficient",
-    title: "The gas-film coefficient k_Y is declared data, not a correlation.",
+    title: "Declared gas-film coefficient k_Y",
     body: "The gas-film coefficient is sample and equipment data (gas velocity, tray geometry), and "
       + "the engine rejects a case that omits it.  It is not computed from a Reynolds or Sherwood "
       + "number, so the gas-temperature control changes the wet bulb and the driving force but never "
@@ -477,7 +477,7 @@ export const DRYING_LIMITS: readonly { id: string; title: string; body: string }
   },
   {
     id: "wet-bulb-solver",
-    title: "The wet-bulb temperature is the adiabatic-saturation temperature at Lewis = 1.",
+    title: "Wet-bulb temperature at Lewis factor one",
     body: "The engine solves the balance Y_sat(T_wb) − Y = (c_c + Y c_v)(T − T_wb)/λ for T_wb by "
       + "bisection at Lewis = 1 and publishes it as the T_wb KPI; the flux is then formed on the "
       + "mass-transfer side alone.  The heat and mass statements are the same one only because "
@@ -490,7 +490,7 @@ export const DRYING_LIMITS: readonly { id: string; title: string; body: string }
   },
   {
     id: "time-to-target-and-floor",
-    title: "Times to a target are read off the emitted curve.",
+    title: "Times to a target moisture content",
     body: "The examples do not take a time from the closed formula: for the curve set in the "
       + "controls, including exponents other than one, the page reads the time off the engine's "
       + "emitted curve, interpolating between the two samples that bracket the target, and states "
@@ -503,7 +503,7 @@ export const DRYING_LIMITS: readonly { id: string; title: string; body: string }
   },
   {
     id: "spray-numbers",
-    title: "Spray chamber: the size exponent and the reading rule.",
+    title: "Spray chamber: size exponent and reading rule",
     body: "The transfer coefficients of a small particle go as one over its diameter while its mass "
       + "goes as the diameter cubed, so the time grows as the diameter squared for a drop in still "
       + "gas, and with a lower power once the particle's own motion raises the Nusselt and Sherwood "
@@ -514,7 +514,7 @@ export const DRYING_LIMITS: readonly { id: string; title: string; body: string }
   },
   {
     id: "energy-from-outside",
-    title: "The latent load is published as a KPI and is not entered in the energy ledger.",
+    title: "Latent load and the energy ledger",
     body: "The drying heat comes from the declared gas environment, which lies outside the campaign "
       + "boundary, so the engine publishes latentDuty_kW and latentEnergy_kJ as KPIs and reports the "
       + "campaign energy balance as UNAVAILABLE rather than closing it with a term it cannot price.  "
@@ -569,7 +569,7 @@ export const DRYING_QUIZ: readonly QuizQuestion[] = [
       "It is computed from the wet-bulb temperature",
     ],
     correct: 1,
-    feedback: "A surface dried faster starves at a higher mean moisture content, so X_c is "
+    feedback: "A surface dried faster reaches its critical state at a higher mean moisture content, so X_c is "
       + "measured at the conditions of the dryer.  In this engine X_c is declared by the case, "
       + "not computed (section Critical moisture content).",
     hint: "The section Critical moisture content states what X_c depends on and where this engine takes it from.",

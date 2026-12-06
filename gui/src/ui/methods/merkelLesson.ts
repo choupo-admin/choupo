@@ -407,8 +407,8 @@ E &= G\,(Y_\mathrm{out} - Y_\mathrm{in})\\
       + "percentages differ between editions) list annual values at stated exceedance percentages, "
       + "0.4 % among them.  0.4 % of the 8760 hours of a year is about 35 hours: a tower designed "
       + "at that value is, by the arithmetic of the choice, outside its design for a few tens of "
-      + "hours a year.  A higher percentile buys a larger tower for hours that rarely occur.  On "
-      + "the hours above the design wet bulb the tower is the same and the air is not.  Example 7 "
+      + "hours a year.  A lower exceedance percentage requires a larger tower, for hours that rarely "
+      + "occur.  At a wet bulb above the design value the tower operates off its design point.  Example 7 "
       + "holds the tower of this chapter fixed (rating, with the Merkel number, the water flow and "
       + "the hot-water temperature of the case) and raises the dry-bulb temperature of the entering "
       + "air at constant relative humidity, so that the engine's wet bulb rises.  Three results "
@@ -432,7 +432,7 @@ E &= G\,(Y_\mathrm{out} - Y_\mathrm{in})\\
 export const MERKEL_LIMITS: readonly { id: string; title: string; body: string }[] = [
   {
     id: "lewis-one",
-    title: "The Lewis factor is taken as one.",
+    title: "Lewis factor",
     body: "Heat and mass transfer are lumped into a single coefficient acting on a single enthalpy "
       + "potential, which is exact only at a Lewis factor of one. The unit's own header puts it near "
       + "0.87–1 for air–water, which is why the method serves this pair and should not be assumed to "
@@ -440,7 +440,7 @@ export const MERKEL_LIMITS: readonly { id: string; title: string; body: string }
   },
   {
     id: "constant-water-flow",
-    title: "The water lost to evaporation is left out of the integral.",
+    title: "Constant water flow in the integral",
     body: "L is held constant along the packing, the classical Merkel form. The loss is restored "
       + "elsewhere: the engine gets it from the air's humidity gain, publishes it (evaporation_kg_s, "
       + "evaporation_pct_of_L) and subtracts it from the cold-water outlet, so the boundary mass "
@@ -451,7 +451,7 @@ export const MERKEL_LIMITS: readonly { id: string; title: string; body: string }
   },
   {
     id: "saturated-exit-air",
-    title: "The exit air is assumed saturated.",
+    title: "Saturated exit air",
     body: "The method carries an enthalpy profile, not a humidity profile, so the leaving air needs "
       + "one closing assumption and this is the classical one: the engine finds T_air_out from "
       + "h*(T) = h_air,out. Its source states it to be good near design loading. The evaporation, "
@@ -461,7 +461,7 @@ export const MERKEL_LIMITS: readonly { id: string; title: string; body: string }
   },
   {
     id: "no-packing-model",
-    title: "KaV/L is declared, not predicted; the model holds no packing.",
+    title: "Declared tower characteristic KaV/L",
     body: "K, a and V never appear apart, so a Merkel number cannot be turned into a packing "
       + "height, a plan area or a fill selection here. Choupo ships no packing-characteristic "
       + "correlation of the supplier's Me = c (L/G)^(−n) kind, so a rating run is as good as the "
@@ -471,7 +471,7 @@ export const MERKEL_LIMITS: readonly { id: string; title: string; body: string }
   },
   {
     id: "water-losses",
-    title: "The make-up reported is evaporation only.",
+    title: "Make-up by evaporation only",
     body: "The engine sets makeup_kg_s equal to the evaporation and says so in its console line. A "
       + "real circuit also loses water as drift (droplets carried out with the air) and is bled "
       + "continuously as blowdown, because evaporation leaves the dissolved salts behind and "
@@ -481,7 +481,7 @@ export const MERKEL_LIMITS: readonly { id: string; title: string; body: string }
   },
   {
     id: "one-dimensional-counterflow",
-    title: "One-dimensional, counter-current, steady.",
+    title: "One-dimensional steady counterflow",
     body: "Both streams are treated as plug flow at a single state across any section of a "
       + "counter-current contact: no crossflow tower, no maldistribution of air or water, no "
       + "bypassing, no end effects at the spray and the basin, and no transients. Plume formation, "

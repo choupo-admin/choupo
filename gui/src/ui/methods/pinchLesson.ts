@@ -511,7 +511,7 @@ Q_\mathrm{max} &= \max\Bigl(0,\ \min\bigl(Q_\mathrm{hot},\ Q_\mathrm{cold},\ \mi
 export const PINCH_LIMITS: readonly { id: string; title: string; body: string }[] = [
   {
     id: "targets-not-a-network",
-    title: "The targets are bounds on energy; they are not a network.",
+    title: "Energy targets",
     body: "Q_H,min and Q_C,min are the least utility this stream population "
       + "admits at this ΔT_min. They are not a claim that the flowsheet "
       + "analysed reaches them, and reaching them is a separate design "
@@ -522,7 +522,7 @@ export const PINCH_LIMITS: readonly { id: string; title: string; body: string }[
   },
   {
     id: "no-ranking",
-    title: "The candidate table is exhaustive and unranked.",
+    title: "Unranked candidate table",
     body: "Every hot × cold pair in each region is listed with the duty the "
       + "physics admits at this ΔT_min and the bound that limits it. A "
       + "feasible row is a thermodynamically admissible candidate and "
@@ -536,7 +536,7 @@ export const PINCH_LIMITS: readonly { id: string; title: string; body: string }[
   },
   {
     id: "constant-cp",
-    title: "One straight segment per duty-carrying unit.",
+    title: "Linear segment per duty-carrying unit",
     body: "The pass takes CP = |Q| / |T_out − T_in| for each unit and holds "
       + "it constant across that segment, so a strongly temperature-"
       + "dependent cp is linearised over the unit; splitting the unit in the "
@@ -552,7 +552,7 @@ export const PINCH_LIMITS: readonly { id: string; title: string; body: string }[
   },
   {
     id: "stream-population",
-    title: "The streams are read off the units, not declared.",
+    title: "Stream population read from the units",
     body: "The population is each unit's generic Q KPI paired with its first "
       + "non-utility inlet/outlet stream, which only heaters, coolers, "
       + "phase changers, flash drums and two-stream exchangers publish. Every "
@@ -570,8 +570,8 @@ export const PINCH_LIMITS: readonly { id: string; title: string; body: string }[
   },
   {
     id: "no-area-or-cost",
-    title: "No area target, no exchanger count, no capital cost.",
-    body: "The capital term of the ΔT_min trade is stated in this chapter "
+    title: "Area, exchanger count and capital cost",
+    body: "The capital term of the ΔT_min trade-off is stated in this chapter "
       + "and computed nowhere in it: vertical-area targeting, the "
       + "minimum-units count and a cost target are a later phase of the "
       + "pinch programme that has not been authorised or built. The chapter "
@@ -581,7 +581,7 @@ export const PINCH_LIMITS: readonly { id: string; title: string; body: string }[
   },
   {
     id: "utility-levels",
-    title: "Two total duties; no selection of utility levels.",
+    title: "Utility levels",
     body: "Q_H,min and Q_C,min are total duties at the two extremes. Which "
       + "services supply them (a lower-pressure steam placed against the "
       + "grand composite, cooling water before a refrigerant) is a further "

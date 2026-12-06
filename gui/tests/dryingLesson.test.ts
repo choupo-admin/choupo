@@ -331,7 +331,7 @@ describe("every limit survives, titled as a plain statement", () => {
   });
   it("no title is a slogan or speaks to the reader, and no body does", () => {
     for (const l of DRYING_LIMITS) {
-      expect(l.title, l.id).toMatch(/\.$/);
+      expect(l.title, l.id).not.toMatch(/[.;]|\b(is|are)\b/);
       expect(l.title, l.id).not.toMatch(/\b(you|your)\b|, and deliberately|, so the corner/i);
       expect(l.body, l.id).not.toMatch(/\b(you|your)\b/i);
     }

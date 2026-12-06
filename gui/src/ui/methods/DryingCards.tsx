@@ -308,7 +308,7 @@ export function LastPercentCard({ n, run, loading, exponent, engine }: {
       )}
       <Box mt={4} data-sweep="last-percent">
         <DryChart series={series} guides={guides} xLabel="moisture X, kg/kg dry solid"
-          yLabel="time to reach it, s" aria="Time to reach a moisture against the moisture, with the floor as a vertical asymptote"
+          yLabel="time to reach it, s" aria="Time to reach a moisture against the moisture, with X_eq as a vertical asymptote"
           yZero />
       </Box>
       <Box style={SCROLL}>
@@ -547,12 +547,12 @@ export function HotProductCard({ n }: { n: number }): JSX.Element {
   ] : [];
   const problems = sweep.errs.filter((e): e is string => !!e);
   const read = stale
-    ? "The engine in this browser did not return the solid-temperature column; rebuild it (make wasm-gui)."
+    ? "The solid-temperature column is absent from the engine build in this browser."
     : !have ? "Waiting for the run."
       : `The solid stays within ${WARM_ABOVE_WET_BULB} K of the wet bulb (${g4(Twb)} K) until t = `
         + `${warm === null ? "—" : g4(warm)} s`
         + `${tc !== null ? `; the engine's constant-rate period ends at ${g4(tc)} s` : ""}.  At the end of the run it is at `
-        + `${g4(Tend)} K${X && X.length ? `, with X = ${g4(X[X.length - 1])} against the floor ${g4(Xeq)}` : ""}.`;
+        + `${g4(Tend)} K${X && X.length ? `, with X = ${g4(X[X.length - 1])} against X_eq = ${g4(Xeq)}` : ""}.`;
   return (
     <Box px="sm" py={8} style={BOX} data-card="hot-product" data-example={n}>
       <ExampleTitle n={n} title={CARD_TITLES.hotProduct} />

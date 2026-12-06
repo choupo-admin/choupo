@@ -191,7 +191,7 @@ export function ApproachExample({ live, busy, err, at20, at10, u, run }: {
       <Marks run={run} arithmetic="change = value at 10 K − value at 20 K;  Q_H,min − Q_C,min at each approach"
         note="two engine runs on the streams as set in the controls, with ΔT_min written as 20 K and as 10 K; the differences are the page's" />
       {!live && <Text size="sm" c="dimmed" data-example-needs-classroom="">
-        This example is worked on the four-stream problem of the chapter: select Classroom in the controls of the figure.</Text>}
+        This example is worked on the four-stream problem of the chapter: it is drawn with the source Chapter case selected in the controls of the figure.</Text>}
       {live && busy && <Text size="sm" c="dimmed">The engine is running both cases.</Text>}
       {live && err && <Text size="xs" c="red" ff="monospace">{err}</Text>}
       {live && !busy && !done && !err && <Text size="sm" c="dimmed">{WAITING}</Text>}
@@ -485,7 +485,7 @@ export function WitnessNetwork({ streamRows, kpis, pinchClass, u, run }: {
         {!frame || !w ? (
           <Text size="sm" c="dimmed">
             {!frame
-              ? "The example requires a single interior pinch, and the engine reports none at these controls; reset the controls to the case as shipped."
+              ? "The example requires a single interior pinch, and the engine reports none at these controls; the example is drawn at the controls of the case as shipped."
               : "No hot stream with heat above the pinch can be matched with a cold stream that requires heat below it, at this ΔT_min, with all three terms nonzero."}
           </Text>
         ) : (() => {

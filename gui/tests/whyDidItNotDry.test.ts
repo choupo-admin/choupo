@@ -405,7 +405,7 @@ const recFixture = (over?: Partial<Record<string, number>>): RecordedDiagnose =>
 /** The chapter's table of contents: the sections, in order, named by their subject. */
 const SECTIONS = [
   "Four dryers and their limits", "Moisture specifications and their basis", "Air-limited operation",
-  "Time-limited operation", "Equilibrium-limited operation", "Remedies, and what each one moves",
+  "Time-limited operation", "Equilibrium-limited operation", "Remedies by limit",
 ] as const;
 
 describe("Diagnosis: the chapter as data", () => {
