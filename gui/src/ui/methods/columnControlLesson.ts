@@ -13,21 +13,24 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  The column-control lesson, as DATA, for the same reason the McCabe, Kremser
+  The column-control chapter, as DATA, for the same reason the McCabe, Kremser
   and Hunter-Nash ones are: prose is the part of a tool that rots with nothing
   failing, and an argument held as data can be asserted to still run end to
   end.
 
-  THE ONE THING THAT MAKES THIS LESSON DIFFERENT FROM ITS SIBLINGS.  The other
-  EduTools CONSTRUCT an answer — a staircase, a triangle, a recovery.  This one
-  is of the SELECTION kind: the reader leaves with a defensible way of choosing
-  between structures that are all defensible, not with the structure.  So every
-  sentence here is written to hand the judgement back rather than to make it,
-  and the page states plainly what it cannot settle.
+  FORM.  A handbook chapter (C535): the opening paragraph, the figure with its
+  controls, then one section per quantity or method, worked examples drawn by
+  ColumnControlTool.tsx from the engine's run, problems, limits.
+
+  THE ONE THING THAT MAKES THIS CHAPTER DIFFERENT FROM ITS SIBLINGS.  The
+  others construct an answer (a staircase, a triangle, a recovery).  This one
+  is of the SELECTION kind: the structures it lists are all in use, and the
+  chapter states what each one frees and what the choice depends on, without
+  ranking them.
 
   WHAT THIS FILE MAY AND MAY NOT SAY.  It may state the DEGREES-OF-FREEDOM
   arithmetic and the NAMING CONVENTION that follows from it, because those are
-  a count and a definition — the same count the Theory Guide's
+  a count and a definition -- the same count the Theory Guide's
   `sec:column-control` derives.  It may NOT state a rule of thumb, a
   threshold, a ranking or a preference: those live as cited records under
   data/standards/heuristics/ and reach the screen through
@@ -39,64 +42,66 @@ import type { LessonStep, SymbolGloss } from "./lessonStep.js";
 import type { QuizQuestion } from "./lessonQuiz.js";
 export type { LessonStep, SymbolGloss };
 
+/** The opening paragraph: the chapter's summary.  Its symbols are set as math. */
+export const COLUMN_CONTROL_OPENING =
+  "A two-product distillation column with a total condenser has five manipulable flows "
+  + "(condenser duty, distillate \\(D\\), reflux \\(L\\), boilup \\(V\\), bottoms \\(B\\)); "
+  + "pressure and the two liquid levels take three of them, and the two that remain serve "
+  + "composition control.  The control structure is named after that pair (LV, DV, LB, DB, "
+  + "(L/D)(V/B)).  A composition loop commonly measures a tray temperature, and the sensing "
+  + "tray is selected by the slope of the temperature profile or by the response of each "
+  + "tray temperature to the manipulated variable.  The chapter draws each structure over a "
+  + "solved column, computes both tray criteria from the engine's stage temperatures, and "
+  + "quotes the published heuristics with the conditions under which each was asserted.";
+
 export const COLUMN_CONTROL_STEPS: readonly LessonStep[] = [
   {
     n: 1,
-    title: "Count the valves before you draw a single loop",
-    body: "Control structure looks like an open-ended design problem until "
-      + "you count.  Around a two-product column with a total condenser there "
-      + "are five manipulable flows, and in that configuration no more (a "
-      + "feed preheater, a side draw or a vapour distillate would each add "
-      + "one): the condenser duty (the "
-      + "coolant valve), the distillate D, the reflux L, the boilup V (the "
-      + "reboiler heat valve) and the bottoms B.  Against them stand things "
-      + "that must be held whether you are interested in them or not.  "
-      + "Pressure has to be controlled, or every temperature on the column "
-      + "means something different from one minute to the next.  The "
-      + "reflux-drum level and the sump level have to be controlled, or the "
-      + "column empties or floods — an inventory with no loop on it is not a "
-      + "variable you postponed, it is a shutdown you scheduled.  Three "
-      + "valves are spent before composition is mentioned, and two are left.",
+    title: "Degrees of freedom of a two-product column",
+    body: "Around a two-product column with a total condenser there are five "
+      + "manipulable flows, and in that configuration no more (a feed preheater, a side draw "
+      + "or a vapour distillate each adds one): the condenser duty (the coolant valve), the "
+      + "distillate D, the reflux L, the boilup V (the reboiler heat valve) and the bottoms B.  "
+      + "Three quantities are held in every structure.  Pressure is controlled, because every "
+      + "temperature on the column is read against it.  The reflux-drum level and the sump "
+      + "level are controlled, because an inventory without a loop on it empties or floods the "
+      + "vessel.  Three valves are spent before composition is considered, and two remain.",
     formula: String.raw`\begin{array}{lrl}
 \text{valves around the column} & 5 & \text{condenser duty} \cdot D \cdot L \cdot V \cdot B\\
-\text{inventories, not optional} & -3 & \text{pressure} \cdot \text{drum level} \cdot \text{sump level}\\
+\text{inventories, held in every structure} & -3 & \text{pressure} \cdot \text{drum level} \cdot \text{sump level}\\
 \hline
-\text{left for composition} & 2 & \longrightarrow \text{ a } 2 \times 2 \text{ problem, and only } 2 \times 2
+\text{left for composition} & 2 & \longrightarrow \text{ a } 2 \times 2 \text{ problem}
 \end{array}`,
     where: [
       { sym: "D", means: "The distillate: the top product drawn off the "
         + "reflux drum.  One of the five manipulable flows around a "
         + "two-product column.", unit: "kmol/s" },
       { sym: "L", means: "The reflux: liquid returned from the drum to the "
-        + "top of the column.  Careful — in the cooling-tower page L is a "
-        + "water mass flow and in Kremser a solvent molar flow; here it is "
-        + "the reflux of a column.", unit: "kmol/s" },
-      { sym: "V", means: "The boilup: vapour generated by the reboiler — in "
-        + "practice the reboiler steam valve.", unit: "kmol/s" },
+        + "top of the column (here a column reflux, not the water flow of the "
+        + "cooling-tower chapter or the solvent flow of the absorber chapter).",
+        unit: "kmol/s" },
+      { sym: "V", means: "The boilup: vapour generated by the reboiler, "
+        + "manipulated through the reboiler heat valve.", unit: "kmol/s" },
       { sym: "B", means: "The bottoms product leaving the sump.",
         unit: "kmol/s" },
     ],
-    note: "Each level is held by a stream leaving its vessel, which is why "
-      + "the two level loops eat product or internal-flow valves rather than "
-      + "something cheaper.  That is also the whole reason this subject is "
-      + "finite: two handles and two compositions is a small enough problem "
-      + "to enumerate completely, and the enumeration is the next step.",
+    note: "Each level is held by a stream leaving its vessel, so the two level loops "
+      + "use product or internal-flow valves.  Two handles and two compositions form a "
+      + "problem small enough to enumerate completely; the enumeration is the next section.",
   },
   {
     n: 2,
-    title: "The two valves left over give the structure its name",
-    body: "Choose which valve holds the drum level and which holds the sump "
-      + "level, and the remaining pair is what composition control can use.  "
-      + "The convention is to name the structure after that pair.  LV — "
-      + "levels on the two products, so reflux and boilup remain — is the "
-      + "conventional arrangement and the one most columns are built with.  "
-      + "DV puts the drum level on the reflux instead, which frees D for the "
-      + "top composition.  LB does the mirror image at the bottom: the sump "
-      + "level rides on the boilup, which frees B.  DB frees both products "
-      + "and holds both levels with the internal flows.  (L/D)(V/B) keeps "
-      + "LV's levels but drives each composition loop through a ratio "
-      + "station, so a change in throughput moves both members of a pair "
-      + "together instead of leaving one behind.",
+    title: "Control structures and their names",
+    body: "A structure is fixed by the valve that holds the drum level and the valve that "
+      + "holds the sump level; the remaining pair is available to composition control, "
+      + "and the structure is named after that pair.  LV holds the levels with the two "
+      + "products, leaving reflux and boilup for composition, and is the conventional "
+      + "arrangement.  DV holds the drum level with the reflux, which frees D for the top "
+      + "composition.  LB holds the sump level with the boilup, which frees B.  DB holds "
+      + "both levels with the internal flows and frees both products.  (L/D)(V/B) keeps the "
+      + "levels of LV and drives each composition loop through a ratio station, so a change "
+      + "of throughput moves both members of a pair together.  Single-ended LV closes one "
+      + "composition loop only.",
     formula: String.raw`\begin{array}{llll}
 \text{name} & \text{free for composition} & \text{drum level on} & \text{sump level on}\\
 \hline
@@ -108,35 +113,27 @@ export const COLUMN_CONTROL_STEPS: readonly LessonStep[] = [
 \end{array}`,
     where: [
       { sym: "L/D", means: "The reflux ratio used as a handle in its own "
-        + "right, rather than the reflux flow itself.  A ratio structure "
-        + "moves both flows together and is what makes the last row of this "
-        + "table a different arrangement and not a renaming of the first.",
-        unit: "dimensionless" },
+        + "right, in place of the reflux flow.  A ratio structure moves both flows "
+        + "together, which makes the last row of the table a different arrangement "
+        + "from the first.", unit: "dimensionless" },
       { sym: "V/B", means: "The boilup ratio, the sump-end counterpart of "
         + "L/D.", unit: "dimensionless" },
     ],
-    note: "These are the same five arrangements the cross-section above "
-      + "draws, and switching the selector moves the signal lines rather than "
-      + "changing any equation — which is why a still drawing is the right "
-      + "surface for this question.  Beside them the tool also offers "
-      + "Single-ended LV, where only one composition loop is closed; step 5 "
-      + "is about why that option is on the list at all.",
+    note: "The cross-section of the chart draws these arrangements; changing the "
+      + "structure moves the signal lines and changes no equation.  Each structure and "
+      + "each wiring is read from the catalogue records, not from this text.",
   },
   {
     n: 3,
-    title: "The loops interact, and that is the whole difficulty",
-    body: "Two handles, two compositions — but the two handles are not two "
-      + "independent knobs on two independent halves of the equipment.  Raise "
-      + "the reflux and the top gets purer and the bottom changes; raise the "
-      + "boilup and the same thing happens from the other end.  Each loop "
-      + "therefore acts as a disturbance on the other, and a pairing that "
-      + "looks perfectly sensible on a steady-state balance can be hard or "
-      + "impossible to tune once both loops are actually closed.  What "
-      + "changing the structure buys you is a change in what kind of handle "
-      + "each loop sits on: in LV both composition loops drive internal "
-      + "flows, while in DV the top loop drives a material-balance stream "
-      + "directly.  Whether that helps on your column is a quantitative "
-      + "question, and it is the one this page hands back to you.",
+    title: "Interaction of the composition loops",
+    body: "The two handles are not independent inputs to independent halves of the "
+      + "equipment.  An increase of reflux purifies the top and changes the bottom; an "
+      + "increase of boilup acts from the other end.  Each loop is therefore a disturbance "
+      + "on the other, and a pairing that is acceptable on a steady-state balance can be "
+      + "hard to tune once both loops are closed.  The structures differ in the kind of "
+      + "handle each loop uses: in LV both composition loops drive internal flows, in DV "
+      + "the top loop drives a material-balance stream directly.  Whether that helps a given "
+      + "column is a quantitative question, normally settled by a relative-gain analysis.",
     formula: String.raw`\begin{array}{llll}
 \text{LV} & T_\mathrm{top} \leftarrow L & T_\mathrm{bot} \leftarrow V & \text{both handles are internal flows}\\
 \text{DV} & T_\mathrm{top} \leftarrow D & T_\mathrm{bot} \leftarrow V & \text{the top loop is on a product}\\
@@ -145,138 +142,112 @@ export const COLUMN_CONTROL_STEPS: readonly LessonStep[] = [
 \end{array}`,
     where: [
       { sym: "T_\\mathrm{top}",
-        means: "The controlled temperature standing in for the "
-        + "top composition — a tray temperature in the rectifying section.  "
-        + "It is a proxy, exact only for a binary at fixed pressure: with "
-        + "more than two components many compositions share a bubble point, "
-        + "and a pressure move shifts the temperature with no composition "
-        + "change at all.  And read the subscript against the output: the "
-        + "engine publishes a KPI also called `T_top`, and it is specifically "
-        + "stage 1 — which, under the default total condenser, is the top "
-        + "tray (the condenser above it is not a stage; with `condenser { "
-        + "type partial; }` stage 1 is the condenser).  The temperature on "
-        + "this page is whichever "
-        + "rectifying tray carries the sensor, and step 4 exists precisely "
-        + "because that is usually not the top one: the top tray is where the "
-        + "profile is flattest and a sensor there is nearly deaf.",
+        means: "The controlled temperature standing in for the top composition: a tray "
+        + "temperature in the rectifying section.  It is a proxy, exact only for a binary "
+        + "at fixed pressure.  The engine publishes a KPI `T_top` that is specifically "
+        + "stage 1 (the top tray under the default total condenser; the condenser itself "
+        + "when the case declares `condenser { type partial; }`); the temperature of this "
+        + "section is that of whichever rectifying tray carries the sensor, usually not "
+        + "the top one, where the profile is flattest.",
         unit: "K" },
       { sym: "T_\\mathrm{bot}",
-        means: "The controlled temperature standing in for the "
-        + "bottom composition — a tray temperature in the stripping section, "
-        + "under exactly the same proxy caveat as T_top.  The engine's "
-        + "matching KPI is spelt `T_bottom` (there is no `T_bot` key), and "
-        + "it carries the same warning: it is stage N, the partial reboiler "
-        + "— an equilibrium stage, not a tray.",
+        means: "The controlled temperature standing in for the bottom composition: a tray "
+        + "temperature in the stripping section, under the same proxy conditions.  The "
+        + "engine's KPI is spelt `T_bottom` and is stage N, the partial reboiler, which is "
+        + "an equilibrium stage and not a tray.",
         unit: "K" },
       { sym: "\\leftarrow",
-        means: "Reads 'is controlled by': the quantity on the left "
-        + "is measured, and the flow on the right is the valve the controller "
-        + "moves to hold it.", unit: "none" },
+        means: "'Is controlled by': the quantity on the left is measured, and the flow on "
+        + "the right is the valve the controller moves to hold it.", unit: "none" },
     ],
-    note: "Interaction is normally judged with a relative-gain analysis, and "
-      + "Choupo computes no gain matrix, at any frequency.  So this tool does "
-      + "not score the structures and does not recommend one.  What it shows "
-      + "instead, on the Cited heuristics view, is what published authorities "
-      + "said — including where two of them disagree — with the conditions "
-      + "each was asserted under printed beside the claim.  Read the "
-      + "conditions: the disagreements in this subject are almost always "
-      + "about which question was being answered.",
+    note: "Choupo computes no gain matrix, at any frequency, so the chapter does not score "
+      + "the structures.  The Cited heuristics view of the chart prints what published "
+      + "authorities assert, including where two of them disagree, with the conditions of "
+      + "each assertion beside the claim; the disagreements concern the question each "
+      + "authority was answering.",
   },
   {
     n: 4,
-    title: "Whichever pairing you pick, the loop measures a tray — which one?",
-    body: "A composition analyser is slow and expensive, so a column's "
-      + "\"composition\" loop almost always measures a sensitive tray "
-      + "temperature instead.  That substitution creates a second choice "
-      + "inside the first, and the tool computes it on your own column by two "
-      + "classical criteria.  The slope criterion takes the tray where the "
-      + "converged profile is steepest — one solve, and a student can apply "
-      + "it with a ruler.  The sensitivity criterion perturbs the manipulated "
-      + "variable, solves again, and takes the tray that responded most — two "
-      + "solves, and the number belongs to this column at these settings with "
-      + "this handle.  On the classroom witness they select different trays, "
-      + "and the disagreement is the lesson rather than a defect.",
+    title: "Choice of the temperature-sensing tray",
+    body: "A composition analyser is slow and expensive, so a composition loop commonly "
+      + "measures a tray temperature, and the tray must be chosen.  The slope criterion "
+      + "selects the tray where the converged profile is steepest: one solve.  The "
+      + "sensitivity criterion perturbs the manipulated variable, solves again and "
+      + "selects the tray whose temperature responded most: two solves, with a result "
+      + "that belongs to the column, its settings and the handle.  The two criteria can "
+      + "select different trays.  The engine numbers its equilibrium stages from the top "
+      + "and the condenser type decides what stage 1 is: the default total condenser is "
+      + "not a stage, so stage 1 is the top tray; with a partial condenser stage 1 is the "
+      + "condenser.  The last stage is the reboiler in both cases.  The candidates are "
+      + "therefore stages 1 to N-1 under a total condenser and 2 to N-1 under a partial "
+      + "one.  The engine's column is specified by the reflux ratio R = L/D and the "
+      + "distillate rate D, so the two handles it exposes are moves in that pair.  Raising "
+      + "R with D held raises L and the vapour to the condenser together and leaves D and "
+      + "B unchanged.  Raising D with L = R D held raises the vapour to the condenser "
+      + "with D and lowers B.  Neither is the textbook open-loop move of L or D stepped at "
+      + "constant V, which changes a second stream at the same time.",
     formula: String.raw`\begin{array}{lll}
 \text{slope} & n^* = \operatorname*{arg\,max}_n \left| T(n+1) - T(n) \right| & \text{one solve}\\[4pt]
 \text{sensitivity} & n^* = \operatorname*{arg\,max}_n \left| \dfrac{\Delta T(n)}{\Delta u} \right| & \text{two solves}\\[10pt]
-\text{and } u \text{ must be named:} & \text{change the handle and the answer moves.}
+\text{and } u \text{ must be named:} & \text{a different handle gives a different response.}
 \end{array}`,
     where: [
-      { sym: "n", means: "The stage index — which tray, counted down the "
-        + "column.  The candidates are the trays only: under the default "
-        + "total condenser that is stages 1 to N−1 (stage 1 is the top tray), "
-        + "under a partial condenser stages 2 to N−1 (stage 1 is the "
-        + "condenser); the last stage is the reboiler, not a place to put a "
-        + "tray sensor.", unit: "dimensionless (a stage number)" },
-      { sym: "n^*", means: "The stage the criterion selects — the answer, the "
-        + "tray you would put the thermocouple on.", unit: "stage number" },
+      { sym: "n", means: "The stage index, counted down the column.  The candidates are "
+        + "the trays only: stages 1 to N-1 under the default total condenser, stages 2 "
+        + "to N-1 under a partial condenser; the last stage is the reboiler.",
+        unit: "dimensionless (a stage number)" },
+      { sym: "n^*", means: "The stage the criterion selects: the tray that carries the "
+        + "thermocouple.", unit: "stage number" },
       { sym: "\\mathrm{argmax}_n",
-        means: "'The n that maximises' what follows.  Which "
-        + "criterion sits inside is the whole point of this step: the two "
-        + "lines above return different trays on the very witness below.",
+        means: "The value of n that maximises the expression that follows.  Which "
+        + "criterion stands inside it decides the selected tray.",
         unit: "none" },
-      { sym: "T", means: "A stage temperature, T(n) — the converged "
-        + "bubble-point temperature on stage n of the published profile.  It "
-        + "is what both criteria read, and what substitutes for composition.",
+      { sym: "T", means: "A stage temperature, T(n): the converged temperature on stage n "
+        + "of the published profile.  Both criteria read it as the substitute for "
+        + "composition.",
         unit: "K" },
-      { sym: "\\Delta T", means: "The temperature response of a stage: the "
-        + "difference between the perturbed run and the base run at that "
-        + "stage.  It is signed on purpose — for a handle that moves the "
-        + "internal flows (L and V together) the response changes sign "
-        + "somewhere between the two ends, and a sensor at the crossing is "
-        + "nearly deaf to the handle however steep the profile looks there.",
+      { sym: "\\Delta T", means: "The temperature response of a stage: the difference "
+        + "between the perturbed run and the base run at that stage.  It is signed: for a "
+        + "handle that moves L and V together the response changes sign between the two "
+        + "ends of the column, and a sensor at the crossing responds little to the handle "
+        + "whatever the slope of the profile there.",
         unit: "K" },
-      { sym: "u", means: "The manipulated variable — the handle whose step "
-        + "the sensitivity criterion measures the response to.  It has no "
-        + "default: the equation has no answer until you name it, and the "
-        + "selected tray moves when you change it.", unit: "the handle's own" },
+      { sym: "u", means: "The manipulated variable whose step the sensitivity criterion "
+        + "measures the response to.  The criterion is defined only for a named u, and the "
+        + "selected tray depends on it.", unit: "the handle's own" },
       { sym: "\\Delta u",
-        means: "The size of the step applied to u in the finite "
-        + "difference.  It does not cancel: ΔT(n)/Δu IS a finite-difference "
-        + "estimate of the steady-state gain of tray n to the handle.  The "
-        + "same Δu serves every tray, so the argmax ranks the trays by that "
-        + "gain.", unit: "u's own" },
+        means: "The size of the step applied to u in the finite difference.  The ratio "
+        + "ΔT(n)/Δu is an estimate of the steady-state gain of tray n to the "
+        + "handle; the same step serves every tray, so the argmax ranks the trays by "
+        + "that gain.", unit: "u's own" },
     ],
-    note: "The sign is where the trap lives.  For a handle that moves L and "
-      + "V together — sharpening the separation, the reflux handle here — the "
-      + "temperature response changes sign somewhere between the two ends of "
-      + "the column, and a sensor sitting at that crossing is nearly deaf to "
-      + "the handle however steep the profile looks there — which the slope "
-      + "criterion cannot warn you about, because it never asks the handle a "
-      + "question.  A handle that shifts the whole profile (the distillate "
-      + "handle here) need not change sign at all, and on the witness it "
-      + "does not: check where the sign changes, if it does.  Note "
-      + "also what the substitution assumes: temperature stands for "
-      + "composition exactly only for a zeotropic binary at a fixed "
-      + "pressure — an azeotropic one gives two compositions the same "
-      + "bubble point.",
+    note: "For a handle that moves L and V together (the reflux handle of the chart) the "
+      + "temperature response changes sign somewhere along the column.  A sensor at that "
+      + "crossing has almost no gain to the handle, a fact the slope criterion cannot show, "
+      + "because it never perturbs the handle.  A handle that shifts the whole profile "
+      + "(the distillate handle of the chart) need not change sign, and the run reports "
+      + "where the sign changes, if it does.  Temperature stands for composition exactly "
+      + "only for a zeotropic binary at fixed pressure; an azeotropic binary gives two "
+      + "compositions one bubble point.",
   },
   {
     n: 5,
-    title: "What the choice actually depends on — and the option students are rarely offered",
-    body: "There is no correct structure to arrive at, and a page that "
-      + "produced one would be teaching you to misapply it the first time the "
-      + "conditions differed.  What there is, is a short list of things the "
-      + "choice depends on: which end carries the tight specification, "
-      + "whether both ends really need one, how large the reflux is compared "
-      + "with the distillate leaving the same drum, whether a fast inner "
-      + "temperature loop will be closed underneath the composition layer, "
-      + "and whether throughput is going to move.  And one option belongs on "
-      + "that list far more often than a course usually admits: Single-ended "
-      + "LV — hold one composition and let the other float on a fixed flow.  "
-      + "It removes the interaction of step 3 completely, because there is "
-      + "only one quality loop left to interact.  It costs energy, since the "
-      + "floating end is over-purified most of the time — and Choupo's "
-      + "Design Guide record treats it as the default to start from (the "
-      + "Cited heuristics view prints that record with its limits).",
-    note: "Dual-composition control is what the textbooks analyse and it is "
-      + "what makes this a 2×2 problem in the first place, so it is easy to "
-      + "leave a course believing it is the only serious option.  Knowing "
-      + "that a defensible structure can simply decline half the problem is "
-      + "worth as much as knowing the names of the other five.  What the "
-      + "single-ended option does not tell you is which end to hold, or what "
-      + "the floating end costs — the record that carries this claim says so "
-      + "itself, in its own \"does not cover\" line.",
+    title: "Dependences of the choice and single-ended control",
+    body: "The published structures are in use side by side, and the literature gives no "
+      + "single structure that applies to every column.  The choice depends on which end "
+      + "carries the tight specification, on whether both ends need one, on the size of the "
+      + "reflux relative to the distillate leaving the same drum, on whether a fast inner "
+      + "temperature loop is closed beneath the composition layer, and on whether the "
+      + "throughput will move.  One option belongs on that list more often than courses "
+      + "state: single-ended LV, which holds one composition and leaves the other to float "
+      + "on a fixed flow.  It removes the interaction of the previous section, because one "
+      + "quality loop remains.  It costs energy, since the floating end is over-purified "
+      + "most of the time, and Choupo's Design Guide record treats it as the arrangement "
+      + "to start from; the Cited heuristics view prints that record with its limits.",
+    note: "Dual-composition control is the case the textbooks analyse and the one that "
+      + "makes the problem two by two.  Single-ended control declines half of it.  The "
+      + "record that carries the single-ended claim states in its own `does not cover` line "
+      + "that it does not say which end to hold or what the floating end costs.",
   },
 ];
 
@@ -285,70 +256,67 @@ export const COLUMN_CONTROL_LIMITS: readonly {
 }[] = [
   {
     id: "no-dynamics",
-    title: "Nothing here is a transient.",
-    body: "A level that moves is an accumulation term and needs a dynamic "
-      + "column; Choupo has none — its dynamic tier is stirred vessels (the "
-      + "reactor, a tank with a level loop, a quasi-steady wrapper) and a few "
-      + "reference plants, and no column anywhere in the corpus is under "
-      + "control. So this page shows no response curve, no settling time and "
-      + "no tuning. A fabricated animation would be worse than the still "
-      + "drawing, because a moving picture is more persuasive and would teach "
-      + "a specific wrong thing with confidence.",
+    title: "Steady state",
+    body: "A level that moves is an accumulation term and needs a dynamic column; Choupo's "
+      + "dynamic tier is stirred vessels (the reactor, a tank with a level loop, a "
+      + "quasi-steady wrapper) and a few reference plants, and no column of the corpus is "
+      + "under control.  The chapter therefore draws no response curve, no settling time "
+      + "and no tuning; a computed animation would persuade more than a still drawing and "
+      + "would state a transient the engine did not solve.",
   },
   {
     id: "no-relative-gain",
-    title: "No relative gain is computed, at any frequency.",
-    body: "The published arguments about these structures are largely "
-      + "arguments about relative gains, and the engine publishes no gain "
-      + "matrix. The heuristic cards quote those numbers as their authors' "
-      + "numbers; none of them is something this simulator checked. Reading a "
-      + "gain on this page as a Choupo result would be reading a citation as "
-      + "a computation.",
+    title: "Relative gain",
+    body: "The published arguments about these structures are largely arguments about "
+      + "relative gains, and the engine publishes no gain matrix.  The heuristic cards "
+      + "quote those numbers as their authors' numbers, none of them checked by this "
+      + "simulator; a gain read from the chapter is a citation and not a computation.",
   },
   {
     id: "no-recommendation",
-    title: "The tool ranks nothing and recommends nothing.",
-    body: "There is no score, no weighting and no verdict — deliberately. A "
-      + "ranking would need a weighting nobody published, and presented to a "
-      + "reader who cannot yet judge it, that is the worst artefact this tool "
-      + "could produce. What it does instead is show what each authority "
-      + "said, under which conditions, and where two of them disagree.",
+    title: "Ranking of structures",
+    body: "The chapter assigns no score, weighting or verdict, because a ranking needs a "
+      + "weighting nobody has published.  It shows what each authority asserted, under which "
+      + "conditions, and where two of them disagree.",
   },
   {
     id: "temperature-for-composition",
-    title: "Temperature stands for composition only under conditions.",
-    body: "For a zeotropic binary at fixed pressure, bubble-point "
-      + "temperature and liquid composition are in one-to-one correspondence "
-      + "and the substitution is exact. An azeotropic binary has a "
-      + "temperature extremum, and compositions on either side of it share "
-      + "a bubble point. With more than two components many "
-      + "compositions share a bubble point; and if the column pressure moves, "
-      + "the temperature moves with no composition change at all. Both are "
-      + "limits of the substitution, not of the thermocouple.",
+    title: "Temperature as a proxy for composition",
+    body: "For a zeotropic binary at fixed pressure, bubble-point temperature and liquid "
+      + "composition are in one-to-one correspondence and the substitution is exact. An "
+      + "azeotropic binary has a temperature extremum, and compositions on either side of "
+      + "it share a bubble point. With more than two components many compositions share a "
+      + "bubble point; and if the column pressure moves, the temperature moves with no "
+      + "composition change at all. These are limits of the substitution and not of the "
+      + "thermocouple.",
   },
   {
     id: "two-product-column",
-    title: "The count is for a two-product column with a total condenser.",
-    body: "Five valves and three unavoidable inventories is the arithmetic of "
-      + "that column. A partial condenser with a vapour product, a side "
-      + "draw, a decanter on the overhead, a thermally coupled or divided-wall "
-      + "arrangement — each changes the count, and therefore changes the list "
-      + "of structures. Nothing here generalises to them by analogy.",
+    title: "Two-product column with a total condenser",
+    body: "Five valves and three inventories is the count of that column. A partial "
+      + "condenser with a vapour product, a side draw, a decanter on the overhead, a "
+      + "thermally coupled or divided-wall arrangement each changes the count and the list "
+      + "of structures; the count of this chapter does not extend to them.",
   },
   {
     id: "structures-from-the-catalogue",
-    title: "The candidates are the ones the catalogue declares.",
-    body: "Every structure the selector offers, and every claim on the Cited "
-      + "heuristics view, is read from a record under "
-      + "data/standards/heuristics/ — this page states the degrees-of-freedom "
-      + "count and the naming convention, and no rule of thumb of its own. A "
-      + "record the reader refuses is named on screen rather than dropped, so "
-      + "an absent structure is visibly absent.",
+    title: "Structures of the catalogue",
+    body: "Every structure of the selector, and every claim of the Cited heuristics view, "
+      + "is read from a record under data/standards/heuristics/; the chapter states the "
+      + "degrees-of-freedom count and the naming convention, and no rule of thumb of its "
+      + "own.  A record the catalogue reader rejects is named on screen, so an absent structure is "
+      + "visibly absent.",
+  },
+  {
+    id: "handles-of-the-engine",
+    title: "Handles of the engine's column",
+    body: "The engine specifies the column by the reflux ratio and the distillate rate, so "
+      + "the sensitivity criterion perturbs R at constant D, or D at constant L = R D.  "
+      + "The textbook move of L or D stepped at constant V is not run.",
   },
 ];
 
-/** The questions at the foot of the page (DEV.md 4c C158): drafts for
- *  Vitor's review, each testing a step and naming it. */
+/** The problems at the foot of the chapter (ids kept from the earlier form). */
 export const COLUMN_CONTROL_QUIZ: readonly QuizQuestion[] = [
   {
     id: "count-valves", steps: [1],
@@ -360,9 +328,9 @@ export const COLUMN_CONTROL_QUIZ: readonly QuizQuestion[] = [
       "Because the controllers choose their own valves",
     ],
     correct: 0,
-    feedback: "Five handles stand against the things that must be held whether "
-      + "you care or not: the pressure and the two levels, each held by a "
-      + "stream leaving its vessel (step 1).",
+    feedback: "Five handles stand against the three quantities held in every "
+      + "structure: pressure and the two levels, each held by a stream leaving "
+      + "its vessel (section 1).",
   },
   {
     id: "naming", steps: [2],
@@ -376,25 +344,25 @@ export const COLUMN_CONTROL_QUIZ: readonly QuizQuestion[] = [
     correct: 1,
     feedback: "The structure is named after the pair that remains once the "
       + "levels are assigned; in LV the levels ride on the products, leaving "
-      + "reflux and boilup (step 2).",
+      + "reflux and boilup (section 2).",
   },
   {
     id: "interaction", steps: [3],
-    q: "Why is a pairing that looks sensible on a steady-state balance not necessarily easy to tune?",
+    q: "Why is a pairing that is acceptable on a steady-state balance not necessarily easy to tune?",
     options: [
-      "Each loop acts as a disturbance on the other, since the two handles are not independent knobs on independent halves of the column",
+      "Each loop acts as a disturbance on the other, since the two handles are not independent inputs to independent halves of the column",
       "Steady-state balances are wrong",
       "The analysers are too slow",
       "The valves lack a gain",
     ],
     correct: 0,
     feedback: "Raising the reflux sharpens the top and changes the bottom, and "
-      + "the reverse; the loops interact.  The tool does not score structures "
-      + "because it computes no gain matrix (step 3).",
+      + "the reverse; the loops interact.  The chapter does not score structures "
+      + "because Choupo computes no gain matrix (section 3).",
   },
   {
     id: "sensitive-tray", steps: [4],
-    q: "A column's composition loop usually measures a tray temperature.  What does the tool offer to choose the tray?",
+    q: "A column's composition loop usually measures a tray temperature.  Which criteria select the tray?",
     options: [
       "Always the top tray",
       "The slope criterion (steepest tray of the profile) and the sensitivity criterion (the tray that responds most to the handle)",
@@ -402,24 +370,24 @@ export const COLUMN_CONTROL_QUIZ: readonly QuizQuestion[] = [
       "The tray with the highest pressure",
     ],
     correct: 1,
-    feedback: "A composition analyser is slow and expensive, so the substitution "
-      + "creates a second choice, which the tool computes on your column "
-      + "by two classical criteria; the sign of the response can change "
-      + "along the column (step 4).",
+    feedback: "The substitution of temperature for composition creates a "
+      + "second choice, computed on the chart's column by two classical "
+      + "criteria; the sign of the response can change along the column "
+      + "(section 4).",
   },
   {
     id: "no-correct-structure", steps: [5],
-    q: "What is the right attitude to choosing a control structure?",
+    q: "On what does the choice of a control structure depend?",
     options: [
-      "Apply the structure the tool recommends",
-      "Weigh the list of things the choice depends on, and remember that a single-end structure is a defensible option textbooks rarely offer",
-      "Always use dual-composition control",
-      "Never use temperature loops",
+      "On the structure that a tool recommends",
+      "On which end carries the tight specification, the reflux against the distillate, an inner temperature loop and the throughput; single-ended control is one of the options",
+      "Dual-composition control is always the choice",
+      "Temperature loops are never used",
     ],
     correct: 1,
-    feedback: "No single correct structure can be reached; the choice depends "
+    feedback: "No single structure applies to every column; the choice depends "
       + "on which end carries the tight specification, the reflux against the "
-      + "distillate and so on, and dual-composition control is not the only "
-      + "serious option (step 5).",
+      + "distillate and the other conditions listed, and dual-composition "
+      + "control is not the only serious option (section 5).",
   },
 ];
