@@ -26,150 +26,170 @@ License
     Required legal notices:  see NOTICE
 \*---------------------------------------------------------------------------*/
 
-/*  The Bjerrum lesson, asserted.  The point of holding prose as data is that
- *  a test can reach it; the point of THIS test is that the page's central
- *  claim -- the pH axis is a result -- is checkable against the case that
- *  produces it, so the page cannot go on saying it after the case stops
- *  doing it.  */
-import { describe, expect, it } from "vitest";
+// bjerrumLesson -- the chapter "Carbonate speciation against pH: the Bjerrum diagram"
+// (tool bjerrum; C535).  What is pinned:
+//   * the form: handbook, the figure first, one section per quantity titled by it,
+//     examples where their quantity is defined, problems last, no second person;
+//   * the page's reading of the engine (sorted by the pH that came out, absent is
+//     not zero) and the arithmetic of bjerrumBench.ts, recomputed from the case's
+//     own golden;
+//   * the controls reach the case; the case still does what the chapter says.
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
 
-import { BJERRUM_LIMITS, BJERRUM_STEPS } from "../src/ui/methods/bjerrumLesson.js";
 import {
-  BJERRUM_SPECIES, BJERRUM_WITNESS, bjerrumOverrides, crossover, readBjerrum,
+  BJERRUM_SPECIES, BJERRUM_SWEEP_T, BJERRUM_WITNESS, bjerrumOverrides, crossover, readBjerrum,
   type BjerrumPoint,
 } from "../src/ui/methods/BjerrumTool.js";
+import {
+  apparentPK, baseRatio, closure, crossing, daviesGamma, fractions, logGammaRatioAt, nearestRatio,
+  pkSpread, readBeakers, titrantOf,
+} from "../src/ui/methods/bjerrumBench.js";
+import {
+  BJERRUM_LIMITS, BJERRUM_OPENING, BJERRUM_QUIZ, BJERRUM_RECORDED, BJERRUM_STEPS,
+} from "../src/ui/methods/bjerrumLesson.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 
-const ROOT = resolve(__dirname, "..", "..");
-const CASE = resolve(ROOT, "tutorials", BJERRUM_WITNESS);
-const src = (rel: string): string =>
-  readFileSync(resolve(ROOT, "gui/src/ui/methods", rel), "utf8");
-/** Collapse wrapping so an assertion is about the WORDS, not the line breaks. */
+const ROOT = join(__dirname, "..", "..");
+const CASE = join(ROOT, "tutorials", BJERRUM_WITNESS);
+const M = join(__dirname, "..", "src", "ui", "methods");
+const TOOL = readFileSync(join(M, "BjerrumTool.tsx"), "utf8");
+const LESSON = readFileSync(join(M, "bjerrumLesson.ts"), "utf8");
+const BENCH = readFileSync(join(M, "bjerrumBench.ts"), "utf8");
 const prose = (s: string): string => s.replace(/\s+/g, " ");
 
-describe("the steps", () => {
-  it("are six, numbered in order", () => {
+/** The golden of the case, one diagnostics record per operation, as the engine's own keys. */
+function golden(): { name: string; diagnostics: Record<string, number> }[] {
+  const by: Record<string, Record<string, number>> = {};
+  for (const ln of readFileSync(join(CASE, "expected"), "utf8").split("\n")) {
+    const p = ln.trim().split(/\s+/);
+    if (p.length >= 4 && p[0] === "diag") {
+      const v = Number(p[3]);
+      if (Number.isFinite(v)) (by[p[1]!] ??= {})[p[2]!] = v;
+    }
+  }
+  return Object.entries(by).map(([name, diagnostics]) => ({ name, diagnostics }));
+}
+
+describe("the chapter's form", () => {
+  it("is a handbook chapter: one section per quantity, titled by it", () => {
     expect(BJERRUM_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6]);
+    expect(BJERRUM_STEPS.map((s) => s.title)).toEqual([
+      "Dissociation equilibria of dissolved carbon dioxide",
+      "Electroneutrality and the pH",
+      "Titration coordinate and the composition of each solution",
+      "Distribution fractions and the crossings",
+      "Ion pairing and the closure of the three forms",
+      "Temperature and ionic strength",
+    ]);
+    for (const s of BJERRUM_STEPS) expect(s.body.length, `section ${s.n}`).toBeGreaterThan(300);
+    expect(TOOL).toContain('form: "handbook"');
+    expect(TOOL).toContain("openingNumber");
+    expect(TOOL).not.toMatch(/gate\(|data-waits-for-prediction|lead:|<LessonPredict|predictions:|LessonQuiz|lessonStepper/);
   });
 
-  it("state the two mass-action steps as equilibria, not as arithmetic", () => {
-    const f = BJERRUM_STEPS[0]?.formula ?? "";
-    expect(f).toContain("CO2(aq)");
-    expect(f).toContain("HCO3^-");
-    expect(f).toContain("CO3^2-");
-    expect(f).toContain("H^+");
-    expect(f).toContain("K_1");
-    expect(f).toContain("K_2");
+  it("opens on a summary and draws the figure before the first section's text", () => {
+    expect(BJERRUM_OPENING).toContain("distribution (Bjerrum)");
+    expect(BJERRUM_OPENING).toContain("a result of its own charge balance");
+    const fig = TOOL.indexOf("pieces: [bench(figureBench), { kind: \"step\", n: 1 }");
+    expect(fig).toBeGreaterThan(0);
   });
 
-  //  THIS TEST USED TO PIN A FALSEHOOD.  It asserted the page said "no pH
-  //  input", and the page said it, and it was WRONG: `Speciate.cpp` accepts
-  //  BOTH `pH <number>;` and `pH solve;`.  A green test over a false claim is
-  //  worse than no test, so what is pinned now is the true and sharper
-  //  statement -- the given-pH mode EXISTS, and what it costs is the charge
-  //  row.  The negative keeps the old overstatement from coming back.
-  it("says the pH is a choice here, names the cost, and does not overstate", () => {
-    const s = BJERRUM_STEPS[1];
-    const body = prose(s?.body ?? "");
-    expect(prose(s?.title ?? "")).toMatch(/not a knob here/i);
-    expect(body).toMatch(/pH 7\.8;|legal declaration/i);   // the mode exists
-    expect(body).toMatch(/electroneutrality/i);            // and what it costs
-    expect(body).toMatch(/pH solve;/);                     // what this case picked
-    expect(body).not.toMatch(/no pH input|has no pH knob/i);
-    expect(s?.formula ?? "").toContain(String.raw`\sum_i z_i m_i = 0`);
+  it("puts each example in the section that defines its quantity", () => {
+    const at = (s: string): number => TOOL.indexOf(s);
+    expect(at("{ kind: \"step\", n: 1 }, bench(example1)")).toBeGreaterThan(0);
+    expect(at("{ kind: \"step\", n: 2 }, bench(example2)")).toBeGreaterThan(0);
+    expect(at("{ kind: \"step\", n: 3 }, bench(example3)")).toBeGreaterThan(0);
+    expect(at("{ kind: \"step\", n: 4 }, bench(example4)")).toBeGreaterThan(0);
+    expect(at("{ kind: \"step\", n: 5 }, bench(example5)")).toBeGreaterThan(0);
+    expect(at("{ kind: \"step\", n: 6 }, bench(example6), bench(example7)")).toBeGreaterThan(0);
+    for (let n = 1; n <= 7; n++) expect(TOOL).toContain(`<Example n={${n}}`);
   });
 
-  it("names what is in each beaker at the three landmark ratios", () => {
-    const f = BJERRUM_STEPS[2]?.formula ?? "";
-    expect(f).toContain("NaHCO3");
-    expect(f).toContain("Na2CO3");
-    expect(f).toContain(String.raw`\text{dissolved } \ce{CO2}`);
-  });
-
-  it("declares the stoichiometric basis and why the analysis check is wrong here", () => {
-    const n = prose(BJERRUM_STEPS[2]?.note ?? "");
-    expect(n).toContain("totalsBasis stoichiometric");
-    expect(n).toMatch(/imbalance is the titrant/i);
-  });
-
-  it("attributes the closure shortfall to the ion pair, not to round-off", () => {
-    const s = BJERRUM_STEPS[4];
-    expect(prose(s?.body ?? "")).toMatch(/NaHCO3\(aq\)/);
-    expect(prose(s?.body ?? "")).toMatch(/not round-off/i);
-  });
-
-  it("keeps absent and zero apart", () => {
-    const n = prose(BJERRUM_STEPS[4]?.note ?? "");
-    expect(n).toMatch(/absent and zero are different claims/i);
-  });
-
-  it("separates the two ways the diagram moves", () => {
-    const s = BJERRUM_STEPS[5];
-    expect(prose(s?.body ?? "")).toMatch(/pK's themselves move/);
-    expect(prose(s?.body ?? "")).toMatch(/do not move at all/);
-  });
-
-  it("says plainly that the background knob is not built", () => {
-    const n = prose(BJERRUM_STEPS[5]?.note ?? "");
-    expect(n).toMatch(/not built/);
-    //  C259: the note used to quote a first crossover of 6.177 beside a
-    //  carbonate gamma of 0.289.  Under Davies, at one ionic strength the
-    //  univalent gamma is the fourth root of the divalent one, so 0.289
-    //  forces gamma(HCO3-) = 0.733 and, by step 4's identity, a FREE-species
-    //  crossover at 6.352 + log10(0.733) = 6.22; 6.177 cannot follow from the
-    //  model the page declares.  Both numbers are now RECOMPUTED here.
-    const A = 0.51, I = 0.5, f = Math.sqrt(I) / (1 + Math.sqrt(I)) - 0.3 * I;
-    const g1 = 10 ** (-A * f), g2 = 10 ** (-4 * A * f);
-    expect(n).toContain(`0.903 to ${g2.toFixed(3)}`);
-    expect(n).toContain(`0.975 to ${g1.toFixed(3)}`);
-    expect(n).toContain(`about ${(6.352 + Math.log10(g1)).toFixed(2)}`);
-    expect(n).not.toMatch(/6\.177/);
+  it("addresses no reader in any user-visible string of its files", () => {
+    for (const [name, src] of [["tool", TOOL], ["lesson", LESSON], ["bench", BENCH]] as const) {
+      const strings = src.replace(/\/\*[\s\S]*?\*\//g, "").split("\n").filter((l) => !/^\s*\/\//.test(l)).join("\n");
+      expect(strings, name).not.toMatch(/\byou(r|rs|rself)?\b/i);
+      expect(strings, name).not.toMatch(/\b(Try|Notice|Watch|Imagine|Raise|Choose|Predict)\b/);
+    }
   });
 });
 
-describe("the limits", () => {
-  it("carry every id, each with a title and a body", () => {
+describe("the text", () => {
+  it("states the two mass-action steps and the exact identity", () => {
+    const f1 = BJERRUM_STEPS[0]?.formula ?? "";
+    expect(f1).toContain("K_1");
+    expect(f1).toContain("K_2");
+    expect(f1).toContain("a_i &= \\gamma_i\\,m_i");
+    const f3 = BJERRUM_STEPS[2]?.formula ?? "";
+    expect(f3).toContain("\\tfrac{1}{2}\\log_{10}\\frac{a_{\\mathrm{CO_3}}}{a_{\\mathrm{CO_2}}}");
+  });
+
+  it("gives the given-pH mode and what it costs, and names what this case picked", () => {
+    const b = prose(BJERRUM_STEPS[1]?.body ?? "");
+    expect(b).toMatch(/pH 7\.8;/);
+    expect(b).toMatch(/pH solve;/);
+    expect(b).toMatch(/electroneutrality/i);
+    expect(b).not.toMatch(/no pH input|has no pH knob/i);
+    expect(BJERRUM_STEPS[1]?.formula ?? "").toContain("\\sum_i z_i\\,m_i = 0");
+    expect(prose(BJERRUM_STEPS[1]?.note ?? "")).toContain("totalsBasis stoichiometric");
+  });
+
+  it("says where the engine differs from the textbook: analytic K(T), activities, ion pair", () => {
+    const t = prose(BJERRUM_STEPS[5]?.body ?? "");
+    expect(t).toContain("PHREEQC analytic expression");
+    expect(t).toContain("constant-enthalpy van't Hoff");
+    expect(prose(BJERRUM_STEPS[3]?.note ?? "")).toContain("takes every activity coefficient as 1");
+    expect(prose(BJERRUM_STEPS[4]?.body ?? "")).toContain("0.9997");
+  });
+
+  it("quotes the recorded numbers the prose gate recomputes", () => {
+    for (const q of ["6.341", "10.262", "0.90", "0.81", "0.9997"]) expect(LESSON, q).toContain(q);
+  });
+
+  it("keeps every limit id, titled by a noun phrase, and the pinned claim of the missing control", () => {
     expect(BJERRUM_LIMITS.map((l) => l.id).sort()).toEqual([
-      "complete-only-to-the-reaction-list", "davies-band", "no-gas-phase",
+      "background-electrolyte", "complete-only-to-the-reaction-list", "davies-band", "no-gas-phase",
       "no-precipitation", "not-validated", "one-family",
     ]);
     for (const l of BJERRUM_LIMITS) {
-      expect(l.title.length).toBeGreaterThan(10);
+      expect(l.title.length).toBeGreaterThan(8);
+      expect(l.title).not.toMatch(/[.,;]|\bis\b|\bare\b/);
       expect(l.body.length).toBeGreaterThan(40);
+    }
+    expect(prose(BJERRUM_LIMITS.find((l) => l.id === "not-validated")!.body)).toMatch(/not agreement with an experiment/);
+    expect(LESSON).toContain("knob is not built");
+    expect(TOOL).not.toMatch(/[Bb]ackground/);
+  });
+
+  it("keeps the four problems with their ids and no second person", () => {
+    expect(BJERRUM_QUIZ.map((q) => q.id)).toEqual(["which-form", "ph-not-a-knob", "crossovers", "temperature-vs-ionic"]);
+    for (const q of BJERRUM_QUIZ) {
+      expect(q.q).not.toMatch(/\byou(r)?\b/i);
+      expect(q.feedback).not.toMatch(/\byou(r)?\b/i);
+      expect(q.options[q.correct]).toBeTruthy();
     }
   });
 
-  it("refuses the word validation for what is only self-consistency", () => {
-    const l = BJERRUM_LIMITS.find((x) => x.id === "not-validated");
-    expect(prose(l?.body ?? "")).toMatch(/internal consistency check/);
-    expect(prose(l?.body ?? "")).toMatch(/not agreement with an experiment/);
-  });
-
-  it("says 'no record' is a statement about the reaction list, not nature", () => {
-    const l = BJERRUM_LIMITS.find(
-      (x) => x.id === "complete-only-to-the-reaction-list");
-    expect(prose(l?.body ?? "")).toMatch(/not about nature/);
-    expect(prose(l?.body ?? "")).toMatch(/invisible is not the same as absent/);
+  it("registers the origins the chapter draws", () => {
+    const t = METHOD_TOOLS.find((x) => x.id === "bjerrum");
+    expect(t?.status).toBe("live");
+    for (const k of ["engine", "page", "reference", "assumption"]) expect(TOOL).toContain(`of="${k}"`);
   });
 });
 
-describe("the page reads the engine and computes no physics", () => {
-  it("holds no equilibrium constant and no pK anywhere in its source", () => {
-    const tool = src("BjerrumTool.tsx");
-    //  6.352 and 10.329 are the CONSTANTS.  The page may quote the measured
-    //  crossovers in the LESSON prose (they are results), but the component
-    //  that draws must not carry a constant it could compute a curve from.
-    expect(tool).not.toContain("6.352");
-    expect(tool).not.toContain("10.329");
-    expect(tool).not.toMatch(/Math\.pow\(10/);
-    expect(tool).not.toMatch(/\bpKa?\b\s*=/);
+describe("the page reads the engine and holds no constant", () => {
+  it("holds no equilibrium constant or pK in its arithmetic, and reads the quoted crossings from the lesson", () => {
+    expect(BENCH.replace(/\/\*[\s\S]*?\*\//g, "")).not.toMatch(/\b(6\.352|10\.329)\b/);
+    expect(TOOL).not.toMatch(/Math\.pow\(10|\bpK[12]?\s*=\s*[0-9]/);
+    expect(TOOL).toContain("BJERRUM_RECORDED.crossing1");
+    expect(BJERRUM_RECORDED.crossing1).toBe("6.341");
+    expect(BJERRUM_RECORDED.crossing2).toBe("10.262");
   });
 
   it("reads the three species out of diagnostics, by key", () => {
-    expect(BJERRUM_SPECIES.map((s) => s.key))
-      .toEqual(["m_CO2aq", "m_HCO3", "m_CO3"]);
+    expect(BJERRUM_SPECIES.map((s) => s.key)).toEqual(["m_CO2aq", "m_HCO3", "m_CO3"]);
   });
 
   it("sorts the points by the pH that came out", () => {
@@ -181,18 +201,12 @@ describe("the page reads the engine and computes no physics", () => {
     expect(pts.map((p) => p.pH)).toEqual([4, 7, 9]);
   });
 
-  it("reads closure as 1 when no ion pair is reported, and below 1 when one is", () => {
-    const none = readBjerrum([{ diagnostics: {
-      pH: 7, m_CO2aq: 1, m_HCO3: 1, m_CO3: 1 } }]);
+  it("reads closure as 1 without an ion pair, below 1 with one; skips an incomplete operation", () => {
+    const none = readBjerrum([{ diagnostics: { pH: 7, m_CO2aq: 1, m_HCO3: 1, m_CO3: 1 } }]);
     expect(none[0]?.closure).toBeCloseTo(1, 12);
-    const pair = readBjerrum([{ diagnostics: {
-      pH: 7, m_CO2aq: 1, m_HCO3: 1, m_CO3: 1, m_NaHCO3aq: 1 } }]);
+    const pair = readBjerrum([{ diagnostics: { pH: 7, m_CO2aq: 1, m_HCO3: 1, m_CO3: 1, m_NaHCO3aq: 1 } }]);
     expect(pair[0]?.closure).toBeCloseTo(0.75, 12);
-  });
-
-  it("skips an operation missing any drawn species rather than inventing one", () => {
-    expect(readBjerrum([{ diagnostics: { pH: 7, m_CO2aq: 1, m_HCO3: 1 } }]))
-      .toHaveLength(0);
+    expect(readBjerrum([{ diagnostics: { pH: 7, m_CO2aq: 1, m_HCO3: 1 } }])).toHaveLength(0);
   });
 
   it("finds a crossover by interpolation and returns null when there is none", () => {
@@ -205,88 +219,106 @@ describe("the page reads the engine and computes no physics", () => {
   });
 });
 
-describe("the knobs reach the case", () => {
-  it("write the two keys the case declares in its variables block", () => {
-    const dict = readFileSync(resolve(CASE, "system/propsDict"), "utf8");
+describe("the arithmetic of the chapter, against the case's own golden", () => {
+  const bs = readBeakers(golden());
+
+  it("reads the 44 solutions of the golden, sorted by pH", () => {
+    expect(bs).toHaveLength(44);
+    for (let i = 1; i < bs.length; i++) expect(bs[i]!.pH).toBeGreaterThanOrEqual(bs[i - 1]!.pH);
+  });
+
+  it("returns the exponents of the records in every solution within a decade (Example 1)", () => {
+    const s1 = pkSpread(bs, 0)!, s2 = pkSpread(bs, 1)!;
+    expect(s1.mean).toBeCloseTo(6.352, 2);
+    expect(s2.mean).toBeCloseTo(10.329, 2);
+    expect(s1.hi - s1.lo).toBeLessThan(2e-3);
+    expect(s2.hi - s2.lo).toBeLessThan(2e-3);
+    expect(Math.min(...bs.map((b) => b.aw))).toBeCloseTo(0.99973, 5);
+  });
+
+  it("closes the charge balance at round-off, imposed in every solution (Example 2)", () => {
+    expect(Math.max(...bs.map((b) => Math.abs(b.chargeResidual)))).toBeLessThan(1e-12);
+    expect(bs.every((b) => b.chargeImposed === 1)).toBe(true);
+  });
+
+  it("holds the identity of step 3 in the three landmark solutions (Example 3)", () => {
+    const m1 = pkSpread(bs, 0)!.mean, m2 = pkSpread(bs, 1)!.mean;
+    for (const r of [0, 1, 2]) {
+      const b = nearestRatio(bs, 1, r)!;
+      expect(baseRatio(b.name, 1)).toBeCloseTo(r, 9);
+      const shift = 0.5 * Math.log10((b.g[2] * b.m[2]) / (b.g[0] * b.m[0]));
+      expect(0.5 * (m1 + m2) + shift).toBeCloseTo(b.pH, 2);
+    }
+    expect(nearestRatio(bs, 1, 1)!.name).toBe("base_1p0");
+  });
+
+  it("finds the two crossings the lesson quotes, and the shift equals the log of the coefficient ratio (Example 4)", () => {
+    const c1 = crossing(bs, 0, 1)!, c2 = crossing(bs, 1, 2)!;
+    expect(c1.pH.toFixed(3)).toBe("6.341");
+    expect(c2.pH.toFixed(3)).toBe("10.262");
+    const pk1 = pkSpread(bs, 0)!.mean, pk2 = pkSpread(bs, 1)!.mean;
+    expect(c1.pH - pk1).toBeCloseTo(logGammaRatioAt(bs, c1, 0, 1), 2);
+    expect(c2.pH - pk2).toBeCloseTo(logGammaRatioAt(bs, c2, 1, 2), 2);
+    expect(crossing(bs.slice(0, 5), 1, 2)).toBeNull();
+  });
+
+  it("gives a closure of 0.9997 at the smallest and counts the solutions without the pair (Example 5)", () => {
+    const worst = Math.min(...bs.map(closure));
+    expect(worst.toFixed(4)).toBe("0.9997");
+    expect(bs.filter((b) => b.pair === null)).toHaveLength(11);
+    const f = fractions(bs[20]!);
+    expect(f[0] + f[1] + f[2]).toBeCloseTo(1, 12);
+    expect(apparentPK(bs[20]!, 0)).toBeGreaterThan(6);
+  });
+
+  it("names the titrant of an operation as the case does, and nothing else", () => {
+    expect(titrantOf("base_1p02")).toEqual({ kind: "Na", mmol: 1.02 });
+    expect(titrantOf("acid_0p6")).toEqual({ kind: "Cl", mmol: 0.6 });
+    expect(titrantOf("blank")).toBeNull();
+    expect(baseRatio("acid_2p0", 1)).toBe(-2);
+    expect(baseRatio("base_1p0", 0)).toBeNull();
+  });
+
+  it("evaluates Davies' relation as the lesson states it (Example 7)", () => {
+    //  recomputed here from the stated relation with A = 0.51, I = 0.5
+    const f = Math.sqrt(0.5) / (1 + Math.sqrt(0.5)) - 0.3 * 0.5;
+    expect(daviesGamma(1, 0.5)).toBeCloseTo(10 ** (-0.51 * f), 12);
+    expect(daviesGamma(2, 0.5)).toBeCloseTo(10 ** (-4 * 0.51 * f), 12);
+    expect(daviesGamma(2, 0.5)).toBeCloseTo(daviesGamma(1, 0.5) ** 4, 12);
+    expect(daviesGamma(0, 0.5)).toBe(1);
+  });
+});
+
+describe("the controls reach the case", () => {
+  const dict = readFileSync(join(CASE, "system/propsDict"), "utf8");
+  it("write the two keys the case declares in its variables block, once each", () => {
     for (const o of bjerrumOverrides({ T: 300, C_T: 2 })) {
-      //  The override is line-anchored on `key value unit;`, and both keys
-      //  must be UNIQUE in the file -- applyScalarOverride refuses ambiguity,
-      //  which is exactly why the case was restructured onto variables.
-      const re = new RegExp(`^\\s*${o.key}\\s+[-0-9.eE+]+\\s*` +
-        `${o.unit ? o.unit.replace("/", "\\/") : ""}\\s*;`, "gm");
-      const hits = dict.match(re) ?? [];
-      expect(hits, `${o.key} must appear exactly once`).toHaveLength(1);
+      const re = new RegExp(`^\\s*${o.key}\\s+[-0-9.eE+]+\\s*${o.unit ? o.unit.replace("/", "\\/") : ""}\\s*;`, "gm");
+      expect(dict.match(re) ?? [], `${o.key} appears exactly once`).toHaveLength(1);
     }
   });
-
-  it("declares the unit each slot really carries", () => {
-    const dict = readFileSync(resolve(CASE, "system/propsDict"), "utf8");
+  it("declares the unit each slot carries and converts mmol/kg to the slot's mol/kg", () => {
     expect(dict).toMatch(/^\s*T\s+[0-9.]+\s+K;/m);
     expect(dict).toMatch(/^\s*C_T\s+[0-9.]+\s+mol\/kg;/m);
+    expect(bjerrumOverrides({ T: 298.15, C_T: 1 }).find((x) => x.key === "C_T")?.value).toBeCloseTo(0.001, 12);
   });
-
-  it("converts the carbonate knob from mmol/kg to the slot's mol/kg", () => {
-    const o = bjerrumOverrides({ T: 298.15, C_T: 1 })
-      .find((x) => x.key === "C_T");
-    expect(o?.value).toBeCloseTo(0.001, 12);
+  it("sweeps four temperatures that include the case's own", () => {
+    expect(BJERRUM_SWEEP_T).toHaveLength(4);
+    expect(BJERRUM_SWEEP_T).toContain(298.15);
   });
 });
 
-describe("the case still does what the page says it does", () => {
-  //  STRIP THE COMMENTS FIRST.  The case header explains the grammar it uses,
-  //  so `totalsBasis stoichiometric;` and `pH solve;` both appear in PROSE as
-  //  well as in declarations -- counting the raw text reads 45 where the truth
-  //  is 44.  This is the same defect check_edutool_form carried on the day it
-  //  was written, where the substring "thiele" matched a comment recording
-  //  McCabe-Thiele LEAVING the Explorer: a check that reads a file must read
-  //  what the PARSER reads.
-  const raw = readFileSync(resolve(CASE, "system/propsDict"), "utf8");
-  const dict = raw.replace(/\/\*[\s\S]*?\*\//g, "")
-    .split("\n").map((l) => l.replace(/\/\/.*$/, "")).join("\n");
-
+describe("the case still does what the chapter says it does", () => {
+  const raw = readFileSync(join(CASE, "system/propsDict"), "utf8");
+  const dict = raw.replace(/\/\*[\s\S]*?\*\//g, "").split("\n").map((l) => l.replace(/\/\/.*$/, "")).join("\n");
   it("solves the pH at every point rather than declaring one", () => {
     const ops = dict.match(/type speciate;/g) ?? [];
-    const solved = dict.match(/pH solve;/g) ?? [];
-    expect(ops.length).toBeGreaterThan(20);
-    expect(solved).toHaveLength(ops.length);
+    expect(ops).toHaveLength(44);
+    expect(dict.match(/pH solve;/g) ?? []).toHaveLength(ops.length);
     expect(dict).not.toMatch(/pH\s+[0-9]/);
   });
-
-  it("declares the stoichiometric basis on every operation", () => {
-    const ops = dict.match(/type speciate;/g) ?? [];
-    const basis = dict.match(/totalsBasis stoichiometric;/g) ?? [];
-    expect(basis).toHaveLength(ops.length);
-  });
-
-  it("holds the total carbonate through one variable, read by every point", () => {
-    const refs = dict.match(/HCO3 \$C_T;/g) ?? [];
-    const ops = dict.match(/type speciate;/g) ?? [];
-    expect(refs).toHaveLength(ops.length);
-  });
-});
-
-describe("the registry", () => {
-  it("carries the tool, live, with a theory anchor", () => {
-    const t = METHOD_TOOLS.find((x) => x.id === "bjerrum");
-    expect(t?.status).toBe("live");
-    expect(t?.kind).toBe("construction");
-    expect(t?.theory).toBe("ch:electrolytes");
-    expect(prose(t?.teaches ?? "")).toMatch(/RESULT, not a knob/);
-  });
-
-  it("is a scrolling lesson, not an instrument panel", () => {
-    const tool = src("BjerrumTool.tsx");
-    expect(tool).toContain("overflowY: \"auto\"");
-    expect(tool).not.toContain("MethodSetupRail");
-  });
-
-  it("puts step 1 before the drawing and the derivations after it", () => {
-    const tool = src("BjerrumTool.tsx");
-    const plot = tool.indexOf("<BjerrumPlot");
-    //  DEV.md 4c C277: the figure comes second -- steps 2-3 follow it.
-    expect(plot).toBeGreaterThan(tool.indexOf("{step(1)}"));
-    expect(plot).toBeLessThan(tool.indexOf("{step(2)}"));
-    expect(plot).toBeLessThan(tool.indexOf("{step(3)}"));
-    expect(plot).toBeLessThan(tool.indexOf("{step(4)}"));
+  it("declares the stoichiometric basis and one total carbonate on every operation", () => {
+    expect(dict.match(/totalsBasis stoichiometric;/g) ?? []).toHaveLength(44);
+    expect(dict.match(/HCO3 \$C_T;/g) ?? []).toHaveLength(44);
   });
 });
