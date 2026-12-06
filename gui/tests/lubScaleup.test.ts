@@ -448,8 +448,15 @@ describe("the used fraction by area, and the second bed of Example 5", () => {
   });
 
   it("starts no second bed when the mesh is unknown or odd", () => {
-    expect(halfBedOverrides(defaultKnobValues(), null)).toBeNull();
-    expect(halfBedOverrides(defaultKnobValues(), 101)).toBeNull();
+    const noLength = { ...defaultKnobValues() }; delete noLength.L;
+    expect(halfBedOverrides(noLength, null)).toBeNull();
+    expect(halfBedOverrides(noLength, 101)).toBeNull();
+    // a bed length whose mesh at the case's cell length is odd (0.505 m: 101 cells)
+    expect(halfBedOverrides({ ...defaultKnobValues(), L: 0.505 }, 100)).toBeNull();
+    // the half bed keeps the cell length: L 1 m (200 cells) gives 0.5 m on 100
+    const half = halfBedOverrides({ ...defaultKnobValues(), L: 1.0 }, 100)!;
+    expect(half.find((o) => o.key === "L")?.value).toBe(0.5);
+    expect(half.filter((o) => o.key === "nCells").map((o) => o.value)).toEqual([100]);
   });
 });
 

@@ -254,13 +254,18 @@ export function readRun(
 export function halfBedOverrides(
   knobs: BreakthroughKnobValues, nCells: number | null,
 ): ScalarOverride[] | null {
-  if (nCells === null || nCells % 2 !== 0) return null;
-  const base = knobOverrides(knobs);
+  if (nCells === null) return null;
+  const all = knobOverrides(knobs);
+  //  knobOverrides already sets the mesh from the bed length (one cell length for
+  //  every bed); the half bed keeps that cell length, so it takes half the cells.
+  const cells = all.find((o) => o.key === "nCells")?.value ?? nCells;
+  if (cells % 2 !== 0) return null;
+  const base = all.filter((o) => o.key !== "nCells");
   const length = base.find((o) => o.key === "L");
   if (length === undefined) return null;
   return [
     ...base.map((o) => (o === length ? { ...o, value: o.value / 2 } : o)),
-    { file: length.file, key: "nCells", value: nCells / 2 },
+    { file: length.file, key: "nCells", value: cells / 2 },
   ];
 }
 

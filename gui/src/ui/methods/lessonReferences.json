@@ -1089,7 +1089,7 @@
         {
           "text": "Glueckauf, E. (1955). Theory of chromatography. Part 10. Formulae for diffusion into spheres and their application to chromatography. Trans. Faraday Soc. 51, 1540–1551.",
           "doi": "10.1039/tf9555101540",
-          "note": "The linear-driving-force approximation of step 1.",
+          "note": "The linear-driving-force approximation of the section Bed balance and linear driving force.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1039/tf9555101540: authors, title, container, volume, pages and year matched (C259 separations/heat/control audit)",
@@ -2581,7 +2581,7 @@
         {
           "text": "Langmuir, I. (1918). The adsorption of gases on plane surfaces of glass, mica and platinum. Journal of the American Chemical Society 40(9), 1361–1403.",
           "doi": "10.1021/ja02242a004",
-          "note": "The site balance behind the Langmuir isotherm of step 2.",
+          "note": "The site balance behind the Langmuir isotherm of the section Langmuir isotherm.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1021/ja02242a004: authors, title, container, volume, pages and year matched (adsorption-isotherms EduTool)",
@@ -2591,7 +2591,7 @@
         {
           "text": "Freundlich, H. (1907). Über die Adsorption in Lösungen. Zeitschrift für Physikalische Chemie 57U(1), 385–470.",
           "doi": "10.1515/zpch-1907-5723",
-          "note": "The power-law isotherm of step 2, proposed for adsorption from solution.",
+          "note": "The power-law isotherm of the section Freundlich isotherm, proposed for adsorption from solution.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1515/zpch-1907-5723: authors, title, container, volume, pages and year matched (adsorption-isotherms EduTool)",
@@ -2611,7 +2611,7 @@
         {
           "text": "Bolster, C. H.; Hornberger, G. M. (2007). On the Use of Linearized Langmuir Equations. Soil Science Society of America Journal 71(6), 1796–1806.",
           "doi": "10.2136/sssaj2006.0304",
-          "note": "How each linearised Langmuir form weights the points, against the direct fit (step 3).",
+          "note": "How each linearised Langmuir form weights the points, against the direct fit (the section Fitting by linearised plots).",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.2136/sssaj2006.0304: authors, title, container, volume, pages and year matched (adsorption-isotherms EduTool)",
@@ -2631,7 +2631,7 @@
         {
           "text": "Marquardt, D. W. (1963). An algorithm for least-squares estimation of nonlinear parameters. Journal of the Society for Industrial and Applied Mathematics 11(2), 431–441.",
           "doi": "10.1137/0111030",
-          "note": "The damped step of step 3, with Marquardt's diagonal scaling.",
+          "note": "The damped step of the section Fitting by direct least squares, with Marquardt's diagonal scaling.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1137/0111030: authors, title, container, volume, pages and year matched (C259 numerics audit)",

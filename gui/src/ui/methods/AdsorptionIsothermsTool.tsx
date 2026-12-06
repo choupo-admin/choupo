@@ -304,8 +304,8 @@ function ShapesFigure(): JSX.Element {
 // ---- a worked example ---------------------------------------------------------------
 
 /** A worked example of the chapter: its heading, the origin of its numbers, its text. */
-function Example({ n, title, origin = "page", note, arithmetic, children }: {
-  n: number; title: string; origin?: OriginKind | readonly OriginKind[];
+function Example({ n, title, origin, note, arithmetic, children }: {
+  n: number; title: string; origin: OriginKind | readonly OriginKind[];
   note?: string; arithmetic?: ReactNode; children: ReactNode;
 }): JSX.Element {
   return (
@@ -532,7 +532,7 @@ export function AdsorptionIsothermsTool(): JSX.Element {
     `RMS residual ${fmt(f.rms, 3)} ${qU}; largest relative error ${(100 * f.maxRel).toFixed(1)} %`;
 
   const exampleLinear = have ? (
-    <Example n={2} title="Linear constant of the data set"
+    <Example origin="page" n={2} title="Linear constant of the data set"
       note={`closed-form least squares on q, ${weightWord}, by this page`}
       arithmetic="K = Σ w² c q / Σ w² c²;  se(K) = √(s² / Σ w² c²),  s² = S/(N − 1)">
       <Text size="sm">
@@ -544,7 +544,7 @@ export function AdsorptionIsothermsTool(): JSX.Element {
 
   const lang = fits[1], freu = fits[2];
   const exampleLangmuir = have && lang ? (
-    <Example n={3} title="Langmuir parameters of the data set"
+    <Example origin="page" n={3} title="Langmuir parameters of the data set"
       note={`least squares on q, ${weightWord}, by this page's Levenberg-Marquardt`}
       arithmetic="q = q_max c/(K_L + c);  b = 1/K_L;  initial slope q_max/K_L;  θ = c/(K_L + c)">
       <Text size="sm">
@@ -559,7 +559,7 @@ export function AdsorptionIsothermsTool(): JSX.Element {
   ) : null;
 
   const exampleFreundlich = have && freu ? (
-    <Example n={4} title="Freundlich parameters of the data set"
+    <Example origin="page" n={4} title="Freundlich parameters of the data set"
       note={`least squares on q, ${weightWord}, by this page's Levenberg-Marquardt`}
       arithmetic="q = K_F cⁿ;  dq/dc = n K_F cⁿ⁻¹">
       <Text size="sm">
@@ -575,7 +575,7 @@ export function AdsorptionIsothermsTool(): JSX.Element {
   // ---- Example 5: the two straight lines ---------------------------------------------
 
   const exampleLines = have ? (
-    <Example n={5} title="Parameters from the two straight lines"
+    <Example origin="page" n={5} title="Parameters from the two straight lines"
       note="ordinary least squares on the transformed variables, by this page; the direct fits are those of the figure"
       arithmetic="Langmuir: 1/q = a + m (1/c), q_max = 1/a, K_L = m/a.  Freundlich: log₁₀ q = a + m log₁₀ c, K_F = 10^a, n = m">
       <Group gap="md" align="flex-start" wrap="wrap">
@@ -651,7 +651,7 @@ export function AdsorptionIsothermsTool(): JSX.Element {
   // ---- Example 6: the two weightings ---------------------------------------------------
 
   const exampleWeights = have ? (
-    <Example n={6} title="Direct fit under absolute and relative residuals"
+    <Example origin="page" n={6} title="Direct fit under absolute and relative residuals"
       note="least squares on q with w = 1 and with w = 1/q, by this page"
       arithmetic="S = Σ w² (q*(c) − q)²;  standard errors from s² (JᵀWJ)⁻¹">
       <Wide>
@@ -729,11 +729,7 @@ export function AdsorptionIsothermsTool(): JSX.Element {
     </Panel>
   ) : null;
 
-  const exampleErrors = have ? (
-    <Example n={7} title="Standard errors relative to the parameters" origin={spec ? ["page", "assumption"] : "page"}
-      note={spec ? "the fitted values and standard errors are this page's; the generating parameters are declared by the data set"
-        : "the fitted values and standard errors are this page's"}
-      arithmetic="se(β_k) = √(s² [(JᵀWJ)⁻¹]_kk),  s² = S/(N − p);  relative standard error = se/|β_k|">
+  const errorsBody = (<>
       <Text size="sm">
         {fits.map((f) => `${MODEL_LABEL[f.model]}: ` + PARAM_NAMES[f.model].map((nm, k) =>
           `${nm} ${f.se ? `${(100 * f.se[k]! / Math.abs(f.params[k]!)).toFixed(1)} %` : "not computed"}`).join(", ")).join("; ")}{" "}
@@ -754,13 +750,21 @@ export function AdsorptionIsothermsTool(): JSX.Element {
           </Text>
         );
       })()}
-    </Example>
+    </>);
+  const exampleErrors = have ? (
+    (spec ? <Example n={7} title="Standard errors relative to the parameters" origin={["page", "assumption"]}
+      note={spec ? "the fitted values and standard errors are this page's; the generating parameters are declared by the data set"
+        : "the fitted values and standard errors are this page's"}
+      arithmetic="se(β_k) = √(s² [(JᵀWJ)⁻¹]_kk),  s² = S/(N − p);  relative standard error = se/|β_k|">{errorsBody}</Example> : <Example n={7} title="Standard errors relative to the parameters" origin="page"
+      note={spec ? "the fitted values and standard errors are this page's; the generating parameters are declared by the data set"
+        : "the fitted values and standard errors are this page's"}
+      arithmetic="se(β_k) = √(s² [(JᵀWJ)⁻¹]_kk),  s² = S/(N − p);  relative standard error = se/|β_k|">{errorsBody}</Example>)
   ) : null;
 
   // ---- Example 8: the range ------------------------------------------------------------
 
   const exampleRangeTest = have ? (
-    <Example n={8} title="Range indicators of the data set"
+    <Example origin="page" n={8} title="Range indicators of the data set"
       note="from the measured range and the direct Langmuir and Freundlich fits, by this page"
       arithmetic="D = log₁₀(c_max/c_min);  θ = c/(K_L + c);  z_n = |n − 1|/se(n)">
       <Wide>

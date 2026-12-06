@@ -340,14 +340,14 @@ export const METHOD_FAMILIES: readonly MethodPath[] = [
   {
     id: "adsorption",
     title: "Adsorption",
-    intro: "From the isotherm that defines the basics, to a stirred tank, a packed bed, a chromatographic column, and choosing the adsorbent.",
+    intro: "Adsorption equilibrium, batch contact in a stirred tank, the fixed bed and its breakthrough curve, scale-up by the length of unused bed, elution chromatography and the selection of an adsorbent.",
     steps: [
-      { tool: "adsorption-isotherms", label: "Isotherm", why: "How much solute the solid holds at each concentration." },
-      { tool: "batch-adsorption", label: "Batch", why: "Dose, stage and time a stirred tank." },
-      { tool: "breakthrough", label: "Bed", why: "When the solute first leaves a packed bed." },
-      { tool: "lub-scaleup", label: "Scale-up", why: "Size a plant bed from a laboratory breakthrough curve." },
-      { tool: "chromatography", label: "Chromatography", why: "Separating two solutes on one column." },
-      { tool: "adsorbent-selection", label: "Choose", why: "Which adsorbent suits the separation." },
+      { tool: "adsorption-isotherms", label: "Isotherm", why: "Equilibrium loading against concentration, and its regression on laboratory points." },
+      { tool: "batch-adsorption", label: "Batch", why: "Dose, stages and uptake time of a stirred tank." },
+      { tool: "breakthrough", label: "Bed", why: "Breakthrough curve, front and mass-transfer zone of a fixed bed." },
+      { tool: "lub-scaleup", label: "Scale-up", why: "Plant bed length and diameter from a laboratory breakthrough curve." },
+      { tool: "chromatography", label: "Chromatography", why: "Retention, plate height and resolution of an elution column." },
+      { tool: "adsorbent-selection", label: "Selection", why: "Classes of adsorbent, selectivity, working capacity and regeneration." },
     ],
   },
   {
@@ -1938,18 +1938,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  Freundlich -- measured and proposed in
   //  docs/design/adsorption-isotherms-from-laboratory-data.md.
   {
-    id: "adsorption-isotherms", level: "core", blurb: "Fit linear, Langmuir and Freundlich isotherms to your own equilibrium points.",
+    id: "adsorption-isotherms", level: "core", blurb: "Linear, Langmuir and Freundlich isotherms regressed on laboratory equilibrium points.",
     label: "Adsorption isotherms from laboratory data",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["page", "assumption"],
-    teaches: "Which isotherm describes a set of measured (c, q) points and how far to trust it: "
-      + "the linear, Langmuir and Freundlich models and what each assumes; the classical "
-      + "straight-line fits (1/q against 1/c, log q against log c) beside a direct "
-      + "least-squares fit on q, and why they give different parameters; residuals, RMS and "
-      + "maximum relative error, the standard errors from s²(JᵀWJ)⁻¹, and whether the "
-      + "measured range can tell the models apart; then the single-stage batch balance as an "
-      + "operating line on the fitted isotherm -- on synthetic examples with stated "
-      + "generating parameters, or on points you paste.",
+    teaches: "Adsorption equilibrium of one solute: concentration and loading with their units and the flask balance; the linear, Langmuir and Freundlich isotherms, each beside the engine's gas-phase form where one exists; regression by the classical straight lines (1/q against 1/c, log q against log c) and by direct least squares on q with absolute or relative residuals; RMS residual, largest relative error and the standard errors from s²(JᵀWJ)⁻¹; whether the measured range separates the models; the single-stage batch dose on the fitted isotherm. Nine worked examples computed from a generated data set with stated parameters and noise, or from pasted points.",
     theory: "sec:adsorption-isotherm-fitting",
   },
   //  THE ISOTHERM, USED (2026-11-12): a stirred tank of solution dosed with an
@@ -1962,19 +1955,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  fixed bed contact a gas -- measured and proposed in
   //  docs/design/batch-adsorption-in-a-stirred-tank.md.
   {
-    id: "batch-adsorption", level: "core", blurb: "Dose, stage and time a tank of solution on a known isotherm.",
+    id: "batch-adsorption", level: "core", blurb: "Adsorbent dose, cross-current and countercurrent stages, and uptake time.",
     label: "Batch adsorption in a stirred tank",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["page", "assumption"],
-    teaches: "How much adsorbent a tank of solution needs and how long it takes: the solute "
-      + "balance as an operating line of slope -V/M meeting the isotherm (linear, Langmuir "
-      + "or Freundlich), solved by bisection beside the closed forms; the dose for a target "
-      + "removal and why it climbs steeply toward 100 %; the same adsorbent in crossflow and "
-      + "countercurrent stages, and the best split of a fixed total between two stages; the "
-      + "external-film uptake c(t) derived in closed form for a linear isotherm and "
-      + "integrated numerically otherwise, with times that scale as the particle diameter "
-      + "squared; and the Biot number that says when diffusion inside the particle makes "
-      + "the film-only answer too optimistic.",
+    teaches: "Batch (contact) adsorption of a solute from a liquid in a stirred tank: the solute balance as an operating line of slope -V/M meeting the isotherm (linear, Langmuir or Freundlich), solved by bisection beside the closed forms; the adsorbent dose for a specified removal and its equilibrium limit for a pre-loaded adsorbent; cross-current stages and the best split of two; countercurrent stages; the uptake rate with external film resistance, in closed form for a linear isotherm and by Runge-Kutta otherwise; the Biot number that compares intraparticle with film resistance; and the engine's gas-phase batch adsorber with its solid-phase linear driving force, set beside the page's film model.",
     theory: "sec:batch-adsorption-stirred-tank",
   },
   //  WHICH ADSORBENT FOR WHICH SEPARATION (2026-11-21, DEV.md 4c C459,
@@ -1990,18 +1975,18 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  2nd ed. (gui/src/ui/methods/adsorbentSelectionData.ts); the only
   //  arithmetic is Wankat's Eq. (17-25), marked page.  No engine run.
   {
-    id: "adsorbent-selection", level: "core", blurb: "Match eight industrial adsorbents to five separations, each claim with its page.",
-    label: "Which adsorbent for which separation",
+    id: "adsorbent-selection", level: "core", blurb: "Classes, selectivity, working capacity and regeneration of eight industrial adsorbents.",
+    label: "Selection of an adsorbent",
     discipline: "Separations & phase equilibria", kind: "selection", status: "live",
     origins: ["page", "reference", "assumption"],
-    teaches: "Why a separation goes to one adsorbent and not another: eight industrial adsorbents (activated carbon, zeolites 3A, 4A, 5A and 13X, silica gel, activated alumina, carbon molecular sieve) by pore size, polarity, heat of adsorption and regeneration, then a matrix of five separations (gas drying, hydrogen PSA, nitrogen and oxygen from air, VOC recovery, water treatment) with each sentence beside the book page it was read at, a count in place of a market Pareto because no source in the folder gives tonnes, and the catalogue records each opened with the case that uses it.",
+    teaches: "The selection of an adsorbent: the classes (activated carbon, zeolites 3A, 4A, 5A and 13X, silica gel, activated alumina, carbon molecular sieve) by pore size, polarity, heat of adsorption and reactivation temperature, each value beside the book page it was read at; the Langmuir isotherm and its mixture form as the engine evaluates them on the catalogue pair records; selectivity by equilibrium, rate or sieving; the working capacity of a temperature and of a pressure swing; the temperature rise of a bed; a matrix of five separations with a count in place of a market Pareto; and the catalogue records with the cases that use them.",
     theory: "sec:adsorbent-selection",
   },
   {
-    id: "breakthrough", level: "core", blurb: "Watch a bed's mass-transfer zone eat capacity before saturation.", label: "Adsorption breakthrough",
+    id: "breakthrough", level: "core", blurb: "Breakthrough curve, stoichiometric front and mass-transfer zone of a fixed bed.", label: "Fixed-bed adsorption: the breakthrough curve",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
-    origins: ["engine", "assumption"],
-    teaches: "The S-shaped breakthrough curve: the mass-transfer zone consumes bed capacity long before the bed saturates — the ideal square wave drawn at the engine's stoichiometric time.",
+    origins: ["engine", "page", "assumption"],
+    teaches: "The fixed-bed adsorber as a handbook chapter with a live engine: the breakthrough curve and its three times, the bed balance with axial dispersion and a linear driving force, the Langmuir isotherm and its separation factor, the stoichiometric front (retention factor, front velocity, stoichiometric time), favourable and unfavourable isotherms, the mass-transfer zone, bed utilisation and the length of unused bed, the effect of temperature and pressure, and the constant-velocity closure, each as the engine's fixedBedAdsorber evaluates it.",
     theory: "ch:adsorption",
   },
   //  THE DESIGN METHOD BESIDE THE CURVE (2026-09-15, Vítor: an EduTool on
@@ -2015,10 +2000,10 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  Arrives live AND mounted in one change, as every tool after hunter-nash
   //  must.
   {
-    id: "lub-scaleup", level: "core", blurb: "Size a plant bed from a laboratory breakthrough curve.", label: "Sizing a bed from a breakthrough curve (LUB)",
+    id: "lub-scaleup", level: "core", blurb: "Plant bed length and diameter from a laboratory breakthrough curve.", label: "Scale-up of a fixed-bed adsorber (length of unused bed)",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "How a laboratory breakthrough curve sizes a plant bed: t_b and t_st read off the data, the capacity they imply checked against the isotherm, LUB = L(1 − t_b/t_st) carried to full scale at the same velocity — L_full = L_es + LUB, the diameter from the design flow, and why a longer bed wastes a smaller fraction.",
+    teaches: "The breakthrough time and the stoichiometric time of a laboratory breakthrough curve, the equilibrium loading they imply checked against the isotherm, the length of unused bed LUB = L(1 − t_b/t_st), the constant-pattern assumption that makes it independent of bed length (two bed lengths run by the engine), the scale-up at constant superficial velocity L_full = L_es + LUB with the diameter from the design flow, and where the method fails.",
     theory: "ch:adsorption",
   },
   //  THE PULSE BESIDE THE STEP (preparative chromatography, scope approved
@@ -2032,21 +2017,12 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  route; the page says so.  Record:
   //  docs/design/chromatography-peaks-and-resolution.md.
   {
-    id: "chromatography", level: "core", blurb: "Separate two solutes on a column: retention, peak width, resolution, overload.",
-    label: "Chromatography: peaks, plates and resolution",
+    id: "chromatography", level: "core", blurb: "Retention, plate height, resolution and overload of an elution column.",
+    label: "Elution chromatography",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
     theory: "sec:chromatography",
-    teaches: "Elution chromatography from a bed fed a pulse: the retention "
-      + "time t_R = t0(1 + k') from the isotherm's slope; the plate model "
-      + "and why a peak is a Gaussian, sigma = t_R/sqrt(N); the van Deemter "
-      + "curve H = A + B/v + Cv built from the bed's dispersion and uptake "
-      + "rate; selectivity, resolution and the fundamental resolution "
-      + "equation, with purity and recovery of a cut; and what changes when "
-      + "the column is overloaded on a Langmuir isotherm -- the sharp front, "
-      + "the tail, the competition and the purity-versus-throughput trade -- "
-      + "on a linear pulse the engine runs and checks against the moments, "
-      + "and an overloaded column the page integrates.",
+    teaches: "Elution chromatography on a packed column: the bed equations as the engine's fixed-bed adsorber integrates them; the retention factor k' and the retention time t_R = t0(1 + k') beside the engine's stoichiometric time; the moments of the peak, with the closed-end dispersion term and the numerical dispersion of the declared scheme; the plate number N and the plate height H; the van Deemter equation H = A + B/v + Cv from the bed's dispersion and uptake rate; resolution and the fundamental resolution equation; purity and recovery of a fraction; and the overloaded column on a competitive Langmuir isotherm, integrated by the page, with the recovery at a purity target against load.",
   },
   //  THE BED THAT LIFTS (2026-11-12, scope approved by the project owner):
   //  the same particles as the breakthrough and chromatography beds, with the

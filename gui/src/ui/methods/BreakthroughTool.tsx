@@ -332,6 +332,9 @@ export function defaultKnobValues(): BreakthroughKnobValues {
 
 /** Knob values → methodRun ScalarOverrides.  Non-finite values are dropped
  *  (that knob keeps the witness's authored number) — never written as NaN. */
+/** The chapter case's cell length, m: L 0.5 m over nCells 100 (flowsheetDict). */
+export const CASE_CELL_LENGTH = 0.005;
+
 export function knobOverrides(values: BreakthroughKnobValues): ScalarOverride[] {
   const out: ScalarOverride[] = [];
   for (const k of BREAKTHROUGH_KNOBS) {
@@ -339,6 +342,13 @@ export function knobOverrides(values: BreakthroughKnobValues): ScalarOverride[] 
     if (v !== undefined && Number.isFinite(v))
       out.push({ file: k.file, key: k.key, value: v });
   }
+  //  The mesh follows the bed: a longer bed at the declared 100 cells has longer
+  //  cells, and the first-order front widens for a numerical reason (measured
+  //  2026-12-06 on batch13: LUB 0.017504 m at a 5 mm cell for L = 0.25 to 2 m,
+  //  0.0303 m at L = 2 m on 100 cells).  The cell length is held at the case's.
+  const L = values.L;
+  if (L !== undefined && Number.isFinite(L) && L > 0)
+    out.push({ file: FLOWSHEET, key: "nCells", value: Math.max(10, Math.round(L / CASE_CELL_LENGTH)) });
   return out;
 }
 

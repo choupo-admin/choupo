@@ -1224,157 +1224,68 @@ nothing about \emph{what kind}.
 \end{tryit}
 
 % ---------------------------------------------------------------------
-\subsection{Adsorption isotherms from laboratory data}\label{sec:edu-adsorption-isotherms}
+\subsection*{The Adsorption family \quad(\code{family=adsorption})}
+Adsorption is read as one family of six chapters, in a handbook's order: \emph{Isotherm} (\code{adsorption-isotherms}),
+\emph{Batch} (\code{batch-adsorption}), \emph{Bed} (\code{breakthrough}), \emph{Scale-up} (\code{lub-scaleup}),
+\emph{Chromatography} (\code{chromatography}) and \emph{Selection} (\code{adsorbent-selection}); the order is a suggestion, not a lock.
+Since 2026-12-07 they are handbook chapters (\file{docs/design/c535-handbook-chapter.md}): the opening paragraph is the summary, the
+figure and its controls follow at once, one section per quantity or method titled by it, worked examples where the quantity is
+defined, optional problems last, and nothing waits for an answer.
 
+\subsection{Adsorption isotherms from laboratory data \quad(\code{tool=adsorption-isotherms})}\label{sec:edu-adsorption-isotherms}
 \declaredanchor{sec:adsorption-isotherm-fitting}
-
-\noindent\textit{\small Tool:} \code{tool=adsorption-isotherms}.
-\textit{\small Case it starts from:} none --- the page fits points it
-generates or points you paste, and runs no engine.
-
-\subsubsection*{The question}
-
-\emph{I have laboratory equilibrium points $(c, q)$ for a solute on an
-adsorbent; which isotherm describes them, with what parameters, and how far
-can I trust it?}
-
-The page opens on what an isotherm is --- the loading on the solid against
-the concentration left in the liquid, at one temperature, each point read
-from a flask balance $q = V(c_0-c)/M$ --- and on the three shapes
-(favourable, linear, unfavourable) and what each does to a front in a bed,
-which is where the \code{breakthrough} page continues.  It then derives the
-three models: linear $q = Kc$; Langmuir $q = q_{\max}c/(K_L+c)$ from a site
-balance, with its equivalent affinity form $b = 1/K_L$ and its Henry limit
-$q_{\max}/K_L$; and Freundlich $q = K_F c^{n}$ (the exponent written as the course text writes it; Seader writes it $1/n$), which has neither a Henry
-limit nor a plateau.
-
-\subsubsection*{What the page computes, and what it does not}
-
-Everything is the page's own arithmetic, marked \emph{page} on every panel.
-The engine carries Henry and Langmuir isotherms for a gas, in partial
-pressure, and fits them to measured $(T, p, q)$ data; it has no
-liquid-phase isotherm and no Freundlich model, and handing it a
-concentration as a pressure would be a units lie.  The page fits each model
-two ways: the classical straight lines ($1/q$ against $1/c$; $\log q$
-against $\log c$) and a direct least-squares fit on $q$ by a hand-written
-Levenberg--Marquardt, with absolute or relative residuals.  It prints each
-parameter with its standard error from $s^2(J^{\mathsf T}WJ)^{-1}$, the
-root-mean-square residual, the largest relative error, a residual plot,
-and a diagnostic of whether the measured range can tell the models apart:
-the decades of $c$ spanned, the fraction of the fitted Langmuir plateau
-reached at the highest and the lowest point, and how many standard errors
-the Freundlich exponent lies from 1.  Every plot shades the concentrations
-outside the measured range.  Finally the fitted isotherm is used once: the
-single-stage batch balance $Vc_0 + Mq_0 = Vc + Mq$ drawn as an operating
-line, giving the dose for a target removal, with a warning when the target
-lies outside the data.  The design record
-\file{docs/design/adsorption-isotherms-from-laboratory-data.md} holds the
-measurements and a proposal for the engine side.
-
-\subsubsection*{The examples are synthetic}
-
-Three example sets are \emph{generated} by the page, not measured, and are
-labelled so: each states its model, its parameters, its concentrations and
-its noise (multiplicative, $\exp(\sigma e)$ with a seeded standard normal
-$e$), so the fit can be checked against the truth.  An organic solute on
-activated carbon, Freundlich-shaped over four decades of $c$; a metal ion on
-a chelating resin, strongly favourable Langmuir with a clear plateau; and a
-trace solute generated from a Langmuir isotherm but measured only far below
-$K_L$, where nothing in the data can tell the three models apart.  Your own
-points are pasted as two columns, in a unit chosen from a short list.
-
-\begin{tryit}
-On the activated-carbon set, compare the Langmuir straight-line fit with the
-direct one: the double-reciprocal line gives a capacity about four times
-smaller (13.5 against 58.5 mg/g), because the lowest concentrations dominate
-it, and neither Langmuir fit describes a set that has no plateau --- the
-Freundlich RMS is about a fifth of the direct Langmuir's.  On the trace-solute set the
-double-reciprocal line has $R^2 = 0.999$ and still returns $q_{\max} = 124$
-mg/g where the direct fit gives $64 \pm 29$: a high $R^2$ on the transformed
-variables says the points lie near a line, not that the capacity is known.
-Read that standard error and the diagnostic sentence, then switch the
-residuals from absolute to relative and watch the Freundlich exponent move
-towards or away from 1.
-\end{tryit}
-
-\begin{pitfall}
-\textbf{Reading the smallest RMS as the right model.}  A two-parameter
-model always fits at least as well as a one-parameter one.  The residual
-plot --- a run of one sign then the other --- and the diagnostic of the
-measured range say more than the RMS alone.
-\end{pitfall}
-
-\subsubsection*{What this tool does not carry}
-
-One temperature: no heat of adsorption, no van't Hoff extrapolation.  One
-solute: no competition.  Equilibrium only: no uptake rate.  One batch
-stage: no multistage dosing and no column.  The standard errors rest on the
-chosen error model and on local linearity.
+Adsorption equilibrium of one solute and the regression of its isotherm on laboratory points, written as a handbook chapter.  No case is
+run: every number is the page's own arithmetic, marked \emph{page}, because the engine's isotherms are written for a gas in partial pressure.
+The opening paragraph is the summary: the isotherm $q = q^{*}(c)$ at one temperature, the three relations $q = Kc$,
+$q = q_\mathrm{max}c/(K_L + c)$ and $q = K_F c^{n}$, the two routes of regression, and one computed number (a generated resin set fitted
+and dosed in one stage).  The figure follows at once: the points and the three direct least-squares fits, with the data set, the residuals
+(absolute or relative) and the axes as controls, and the region outside the measured concentrations shaded.  The data are three generated
+sets, each stating its model, parameters, concentrations and seeded multiplicative noise, or points pasted as two columns in a unit chosen
+from a short list.  Then one section per quantity or method, titled by it: concentration and loading, with their units and the flask
+balance $q = q_0 + V(c_0 - c)/M$; isotherm and its shape; linear isotherm; Langmuir isotherm; Freundlich isotherm; fitting by linearised
+plots ($1/q$ against $1/c$, $\log q$ against $\log c$); fitting by direct least squares (the closed form for $K$, Levenberg--Marquardt on
+the logarithm of the positive parameters for the other two); residuals and standard errors ($s^2 (J^\mathrm{T} W J)^{-1}$); discrimination
+between models (decades of $c$ spanned, fraction of the fitted plateau reached, distance of $n$ from 1 in standard errors); single-stage
+batch dose.  Where the engine has the relation, both forms are given and named: its \code{henry} and \code{langmuir} isotherms are
+$q = H(T)\,p$ and $q = q_\mathrm{max} b(T) p/(1 + b(T) p)$ in mol/kg and the record's pressure basis, with $H$ and $b$ following the
+van 't Hoff relation from a declared reference temperature; its isotherm regression (\code{fitParameters}, residual kind \code{isotherm})
+reads $(T, p, q)$ and fits $q_\mathrm{max}$, the reference affinity and the heat of adsorption.  The engine has no Freundlich model and no
+liquid-phase isotherm.  Nine worked examples, computed from the data set of the controls, stand where their quantity is defined: range
+and units; the linear constant; the Langmuir and the Freundlich parameters; the parameters from the two straight lines beside the direct
+fits; the direct fit under the two weightings; the standard errors relative to the parameters, with the distance from the generating
+values for a generated set; the range indicators; the adsorbent dose for a specified removal, with a warning when the final concentration
+lies outside the data.  Five optional problems come last, before the limits and the references.  Nothing waits for an answer.  The design
+record \file{docs/design/adsorption-isotherms-from-laboratory-data.md} holds the measurements and a proposal for the engine side.
 
 % ---------------------------------------------------------------------
-\subsection{Which adsorbent for which separation}\label{sec:edu-adsorbent-selection}
-
+\subsection*{Selection of an adsorbent \quad(\code{tool=adsorbent-selection})}\label{sec:edu-adsorbent-selection}
+The selection of an adsorbent for a separation, written as a handbook chapter.  Its opening paragraph is the chapter's summary: an
+adsorbent is selected on the basis of its selectivity (equilibrium, rate of diffusion into the pores, or exclusion by the pore opening),
+on its working capacity between the adsorption and the regeneration condition, and on the regeneration itself, by temperature swing or
+pressure swing; one number follows, the equilibrium selectivity of the most over the least adsorbed gas on the selected adsorbent.  The
+figure and its controls come next, drawn at once: the pure-gas isotherms of every gas that has a pair record on one catalogue adsorbent
+(\code{activatedCarbon}, \code{zeolite5A}, \code{zeolite13X}), loading in mol/kg against partial pressure in bar on a logarithmic axis, at
+the adsorption temperature and at the regeneration temperature, with the two partial pressures of a pressure swing marked.  Then one
+section per subject, titled by it: classes of adsorbent, pore size and surface polarity, adsorption equilibrium, selectivity, working
+capacity and regeneration, heat of adsorption and temperature rise, selection by separation, catalogue records and cases.  The eight
+adsorbents (activated carbon, zeolites 3A, 4A, 5A and 13X, silica gel, activated alumina, carbon molecular sieve) are tabulated with
+their pore size, polarity, printed heats of adsorption and reactivation temperature, each value beside the page of Perry (2019),
+Ruthven (1984), Ruthven, Farooq and Knaebel (1994) or Wankat (2007) it was read at; where two books differ both are shown.  The
+equilibrium relations are those the engine evaluates (\file{src/thermo/adsorbent/IsothermModel.cpp}, \file{Adsorbent.cpp}): the
+single-site Langmuir isotherm $q = q_{\max} b p/(1+bp)$ with a saturation loading independent of temperature and the affinity
+$b(T) = b_{298}\exp[-(\Delta H_\mathrm{ads}/R)(1/T - 1/T_\mathrm{ref})]$, named beside the form $b = b_0\exp(-\Delta H_\mathrm{ads}/RT)$
+it is equal to; and for a mixture the extended Langmuir form, each species with its own saturation loading over one shared denominator,
+a species without a pair record given zero loading.  In that form the equilibrium selectivity is $q_{\max,i} b_i/(q_{\max,j} b_j)$ at
+every pressure and composition.  Six worked examples stand where their quantity is defined: the affinity and pure-gas loading of each
+gas, the loading from an equimolar mixture, the selectivity over the least adsorbed gas at the two temperatures, the working capacity of
+a temperature swing and of a pressure swing per kilogram and per cubic metre of bed, and the largest temperature rise of a bed
+(Wankat's Eq.~17-25).  The chapter runs no engine case: the examples are the page's arithmetic on the parameters of the pair records,
+held by its test to the rows of the golden of \code{props/adsorption/isotherm01\_eval\_13x\_co2}; the pair records are marked
+\code{teachingOnly}.  The matrix of five separations (gas drying, hydrogen purification, nitrogen and oxygen from air, solvent recovery,
+water treatment) gives each cell as a sentence of a cited page, and a count of separations stands in the place of a market Pareto,
+which no cited source supports.  Seven problems, optional, come last, before the limits and the references.  Nothing waits for an
+answer, and every number carries its origin mark.
 \declaredanchor{sec:adsorbent-selection}
-
-\noindent\textit{\small Tool:} \code{tool=adsorbent-selection}.
-\textit{\small Case it starts from:} none --- the page reads books and the
-catalogue and runs no engine; it opens the cases that use the adsorbents it
-names.
-
-\subsubsection*{The question}
-
-\emph{I have a separation to make --- drying a gas, purifying hydrogen,
-splitting air, recovering a solvent, treating water; which of the common
-industrial adsorbents does a cited page name for it, and why?}
-
-\subsubsection*{What the page shows}
-
-Eight adsorbents (activated carbon, zeolites 3A, 4A, 5A and 13X, silica gel,
-activated alumina, carbon molecular sieve) with their pore size, polarity,
-printed heats of adsorption and regeneration, every value beside the printed
-page of Perry's 9th edition, Ruthven (1984), Ruthven, Farooq and Knaebel (1994)
-or Wankat's 2nd edition, with the PDF page in the tooltip so the reader can open
-it.  Where the folder prints no value (a heat of adsorption on silica gel, for
-one) the cell says \emph{not in the cited sources}; where two books differ both
-are shown.  Then a matrix of the five separations against the eight adsorbents:
-each cell is \emph{dominant}, \emph{layer} or \emph{named} and opens to one
-sentence of why with its page; a blank cell means the cited pages do not name
-the adsorbent, not that it is never used.
-
-\subsubsection*{What the page computes, and what it does not}
-
-Three pieces of arithmetic, each marked \emph{page}: Wankat's
-Eq.~(17-25), $(\Delta T)_{\max} = y\,|\Delta H_{\mathrm{ads}}|/C_{p,f}$, as a
-sum with two sliders (\theorydest{sec:adsorbent-selection}); the conversion of
-the printed heats from kcal/mol to kJ/mol; and the count that stands in place of
-a Pareto.  \textbf{There is no Pareto of industrial use}, because nothing in the
-literature folder gives tonnes or sales by adsorbent; the bars count the
-separations (of five) for which a cited page names each adsorbent, and the page
-says in so many words that this is breadth in these readings and not market
-share.  A market review filed in the folder would turn the count into a real
-chart.
-
-\subsubsection*{The catalogue}
-
-Three of the eight are records of the standards catalogue: activated carbon,
-zeolite 5A and zeolite 13X.  The page lists every \code{kind adsorbent} record it
-finds, opens each as text, lists its pair records with the model, the saturation
-loading and the heat of adsorption, and sets the record's packed bulk density and
-heat beside the books' (the 5A record's 700~kg/m$^3$ lies outside Perry's
-600--660 and inside Wankat's 670--720).  Zeolite 5A opens
-\code{psa01\_h2\_psa}; zeolite 13X opens \code{isotherm01\_eval\_13x\_co2} and
-\code{batch13\_breakthrough\_co2}.  No tutorial case uses activated carbon, and
-the page says so.
-
-\begin{tryit}
-Open the drying row and read why silica gel and alumina are dominant and 3A is
-only named; then open hydrogen purification and see that no cell is dominant,
-because the bed is layered.  In the heat step, set 1.0~wt\% and 2500~kJ/kg and
-read 25~K, then 0.05~wt\% and read 1.25~K.  In the catalogue, compare the 13X
-CO$_2$ record (45~kJ/mol) with the printed 10.0~kcal/mol (41.8~kJ/mol).
-\end{tryit}
-
-The pair records are marked \code{teachingOnly}; none is design data.
 
 % ---------------------------------------------------------------------
 \subsection{Linear algebra without the pain}\label{sec:edu-linear-algebra-without-pain}
@@ -1428,296 +1339,78 @@ watch the smallest parabola flip and a pivot go negative.
 \end{tryit}
 
 % ---------------------------------------------------------------------
-\subsection{Batch adsorption in a stirred tank}\label{sec:edu-batch-adsorption}
-
+\subsection*{Batch adsorption in a stirred tank \quad(\code{tool=batch-adsorption})}\label{sec:edu-batch-adsorption}
+Batch (contact) adsorption of a solute from a liquid, written as a handbook chapter.  The opening paragraph is the chapter's summary: a
+volume $V$ of solution at $c_0$ is stirred with a mass $M$ of adsorbent to equilibrium; the solute balance $q = q_0 + (V/M)(c_0 - c)$ is an
+operating line of slope $-V/M$ whose intersection with the isotherm $q^{*}(c)$ is the final state, and the same balance gives the dose for a
+specified removal, $M = V(c_0 - c)/(q^{*}(c) - q_0)$.  The controls (a linear, a Langmuir or a Freundlich isotherm, and the tank) and the
+figure, the isotherm with the operating line of one stage, come next and are drawn at once.  Then one section per quantity or method, titled
+by it: material balance and operating line; adsorbent dose for a specified removal, with the equilibrium limit $c^{*}(q_0)$ of a pre-loaded
+adsorbent; cross-current stages; countercurrent stages; uptake rate with external film resistance; intraparticle resistance and the Biot
+number; and the solid-phase linear driving force of the engine's batch adsorber.  Each relation is stated as the page evaluates it
+(\file{gui/src/case/batchAdsorption.ts}), with its validity, and where that is not the textbook's closed form both are given: the
+intersection is found by bisection for all three isotherms and printed beside the linear and Langmuir closed forms; the best division of
+the adsorbent between two cross-current stages is a golden-section search; the countercurrent cascade is a bisection on the outlet
+concentration, printed beside $1/(1 + a + a^2)$ for a linear isotherm; the film uptake is the closed form for a linear isotherm and a
+fourth-order Runge--Kutta integration otherwise, with $\mathrm{Sh} = 2$ stated as the stagnant-liquid lower bound.  Seven worked examples
+stand where their quantity is defined, all computed by the page and marked so: the single stage, the dose at 90, 99 and 99.9\,\% for the
+three example isotherms, the cross-current stages and their best split, countercurrent against cross-current at equal mass, the time to a
+target concentration, the Biot number with Glueckauf's resistance in series, and the rate constant $k = \alpha\,k_L a$ that makes the film
+model a solid-phase linear driving force for a linear isotherm.  The last section states the relations of the engine's \code{batchAdsorber}
+(a gas headspace over the adsorbent, \code{henry} and \code{langmuir} isotherms, $\mathrm{d}q_i/\mathrm{d}t = k_i(q_i^{*} - q_i)$ with $k_i$
+declared in the case) beside the page's; the engine has no liquid-phase adsorption and no Freundlich isotherm, so the chapter runs no engine
+case.  Four optional problems come last, before the limits and the references.  Nothing waits for an answer.  Theory:
+Section~\ref{sec:batch-adsorption-stirred-tank}.
 \declaredanchor{sec:batch-adsorption-stirred-tank}
 
-\noindent\textit{\small Tool:} \code{tool=batch-adsorption}.
-\textit{\small Case it starts from:} none --- the page works on an isotherm
-you choose and runs no engine.
-
-\subsubsection*{The question}
-
-\emph{I have a tank of solution and an adsorbent with a known isotherm; how
-much adsorbent do I need, is it better split into stages, and how long does
-it take?}
-
-The isotherm is one of three example systems with the page's own
-illustrative numbers (a Langmuir dye on powdered carbon, a Freundlich
-aromatic on granular carbon, a linear trace solute), or any linear, Langmuir
-or Freundlich isotherm you type --- for instance the one fitted on the
-\code{adsorption-isotherms} page.  One basis throughout: $c$ in mg/L, $q$ in
-mg/g, $V$ in L, $M$ in g.
-
-\subsubsection*{What the page computes, and what it does not}
-
-Everything is the page's own arithmetic, marked \emph{page}.  The engine's
-batch adsorber and fixed bed contact a gas, in partial pressure, with Henry or
-Langmuir isotherms; it has no liquid-phase adsorption and no Freundlich model.
-The isotherm functions are the \code{adsorption-isotherms} page's, imported,
-not copied.  Step by step: the equilibrium of one stage as the crossing of the
-operating line (slope $-V/M$) with the isotherm, found by bisection on a
-bracket that always holds and printed beside the closed form where one exists
-(linear, Langmuir); the dose for a target removal, drawn against the removal on
-a logarithmic axis, with a pre-loaded adsorbent's equilibrium floor refused by
-name; one to four stages in crossflow and in countercurrent, each with its
-mass balance recomputed, and the best split of a fixed total between two
-crossflow stages; the uptake in time with the whole resistance in a liquid
-film, $k_L$ from $\mathit{Sh} = 2$ (the still-liquid bound, which a stirred tank
-exceeds by one to two orders of magnitude, so the times printed by default are an
-upper bound; the student may replace it), $a$ from the particle density, in closed form for a linear isotherm
-and integrated numerically (fourth-order Runge--Kutta) otherwise, with the time
-to a target at five particle sizes; and the Biot number with Glueckauf's
-series resistance, with a warning when diffusion inside the particle makes the
-film-only times too short.  The design record
-\file{docs/design/batch-adsorption-in-a-stirred-tank.md} holds the
-measurements and a proposal for the engine side.
-
-\begin{tryit}
-On the dye example with 50~g in 100~L, read the best two-stage split: about
-69\,\% of the carbon in the first stage, leaving 0.92~mg/L against 1.15~mg/L for
-half and half.  Switch to the linear example and watch the optimum return to
-exactly one half.  Then, in the kinetic step, halve the particle diameter and
-check that every time falls by four --- the still-liquid result, which holds
-because $\mathit{Sh}$ is fixed --- and then declare $\mathit{Sh}=100$ to see the
-times a stirred tank gives.
-\end{tryit}
-
-\begin{pitfall}
-\textbf{Reading $\mathit{Sh}=2$ as a stirred tank.}  It is a sphere in still
-liquid, and a stirred tank's Sherwood number is tens to a few hundred for
-particles of this size (Treybal's Eq.~11.29 gives about 190 for 0.5~mm at
-1~kW/m$^3$; Seader's Example~15.10 has $k_L = 5\times10^{-5}$~m/s), so the
-default times are one to two orders of magnitude too long.  And the Biot number
-does not fall as the particle shrinks \emph{while $\mathit{Sh}$ is fixed}: at
-$\mathit{Sh} = 2$ it is $D_{AB}/D_e$, larger than one for every porous particle;
-in a tank $\mathit{Sh}$ grows with the diameter and so does $\mathit{Bi}$.
-\end{pitfall}
-
-\subsubsection*{What this tool does not carry}
-
-One temperature and no heat of adsorption; one solute; a perfectly mixed
-tank; no diffusion solved inside the particle (only flagged); no
-continuous column, which is the \code{breakthrough} page.
-
 % ---------------------------------------------------------------------
-\subsection{Adsorption: sizing a bed from a breakthrough curve (LUB)}\label{sec:edu-lub-scaleup}
-
+\subsection{Adsorption: scale-up of a fixed bed by the length of unused bed}\label{sec:edu-lub-scaleup}
+The scale-up of a fixed-bed adsorber from a laboratory breakthrough curve, written as a handbook chapter with a live engine
+(\code{tool=lub-scaleup}; witness \file{batch/adsorber/batch13\_breakthrough\_co2}, the column the \code{breakthrough} tool integrates).
+Its opening paragraph is the chapter's summary: the breakthrough time $t_b$ at a criterion $f_b$, the stoichiometric time
+$t_\mathrm{st}$ as the area above the curve, $\mathrm{LUB} = L_\mathrm{lab}(1 - t_b/t_\mathrm{st})$, the constant pattern that makes
+LUB independent of the bed length, and $L_\mathrm{full} = L_\mathrm{lab}\,t_\mathrm{req}/t_\mathrm{st} + \mathrm{LUB}$ at the same
+superficial velocity, with the numbers of the run.  The breakthrough curve and its controls come next, drawn by \code{choupoBatch} at
+once, with the two areas and the two times marked.  Then one section per quantity or method, titled by it: breakthrough curve and
+breakthrough time, stoichiometric time, equilibrium loading from the curve, length of unused bed, constant pattern, scale-up at
+constant superficial velocity, cycle time and paired beds, failure of the method.  Each gives the definition, the relation with its
+units as the page or the \code{fixedBedAdsorber} unit evaluates it, and its validity.  Where the engine is not the textbook, both are
+given and named: the engine's stoichiometric time is the clean-bed $(L/u)R_f$ with $R_f = \varepsilon + \rho_b q^*(c_\mathrm{in})/c_\mathrm{in}$,
+with the void term and without a term for an initial loading; its crossing times are recorded at 5, 50 and 95\,\% on the integration
+steps, while the page interpolates the written samples at any criterion; the superficial velocity is held constant in a 15\,\% feed and
+the carrier is supplied as a named stream; the used fraction is the ratio of the two times, with the area form beside it; the mesh is
+declared, so the bed-length control lengthens the cells and widens the computed front.  Six worked examples stand where their quantity
+is defined, all read from the engine's run: the breakthrough time, the stoichiometric time by three evaluations, the loading from the
+curve and from the isotherm, the length of unused bed, the same length in a second bed of half the length run at the same cell size
+(the constant pattern, tested), and the plant bed for a service time and a design flow.  A measured curve shipped by the open case
+(\file{constant/experimental/breakthrough.csv}) is drawn as markers and put through the same arithmetic.  Six problems, optional, come
+last, before the limits and the references.  Nothing waits for an answer, and every number carries its origin mark.
 \declaredanchor{ch:adsorption}
 
-\noindent\textit{\small Tool:} \code{tool=lub-scaleup}.  \textit{\small
-Witness:} \file{tutorials/batch/adsorber/batch13\_breakthrough\_co2}, the
-same laboratory column the \code{breakthrough} tool integrates.
-
-\subsubsection*{The question}
-
-\emph{I have a breakthrough curve from a short laboratory column: outlet
-over feed concentration against time, at a known length, velocity, feed
-and packing.  The plant needs a bed that holds a given feed flow for a
-given service time before the outlet goes off specification.  How long,
-what diameter, and how much adsorbent?}
-
-\subsubsection*{What to vary, what to watch}
-
-The construction is the length-of-unused-bed method, performed on the
-screen in the order a student performs it on paper, with the engine's own
-numbers printed beside each step.  Two times are read off the curve: the
-breakthrough time $t_b$ at the declared criterion, and the stoichiometric
-time $t_{st}$ as the trapezoid area above the curve.  The unused length
-$\mathrm{LUB} = L_{\mathrm{lab}}(1 - t_b/t_{st})$ is carried to full scale
-unchanged, the equilibrium section is the laboratory column scaled by
-$t_{\mathrm{req}}/t_{st}$, and the diameter follows from the design flow
-at the \emph{same} superficial velocity.  Two families of knobs sit beside
-the plot, and the page says which is which: the laboratory column's
-velocity, length, temperature, pressure and horizon re-run the engine in
-the browser; the criterion, the service time and the design flow are
-post-processing and re-draw only, because none of them changes the curve
-the column produced.
-
-\begin{tryit}
-Start from the witness.  Read the first table: the trapezoid $t_{st}$ and
-the engine's own analytic $t_{st}$ (its pre-run claim
-$(L/u)\,R_f$) agree to about four digits (the tool integrates the trajectory samples, 100~s apart), and the tool says the gap is
-the mesh plus the dropped tail.  Now shorten the horizon knob to
-$3200$~s: the outlet has not reached the feed value, the page flags the
-data as \emph{incomplete}, and every length in the last table turns into
-a lower bound.  Put the horizon back.  Move the criterion from $0.05$ to
-$0.02$ and watch $t_b$ slide left while $t_{st}$ does not move: the
-unused length grows, because a stricter specification switches earlier.
-Finally raise $t_{\mathrm{req}}$ from $10\,000$~s to $40\,000$~s and
-watch $\eta_{\mathrm{bed}}$ climb toward one --- the same few centimetres
-of unused bed, added once to a bed four times longer.
-\end{tryit}
-
-\begin{itemize}[leftmargin=*,nosep]
-  \item \textbf{Breakthrough criterion} --- a specification, not a property
-        of the bed.  It moves $t_b$ and therefore LUB; it never moves
-        $t_{st}$.
-  \item \textbf{Required service time $t_{\mathrm{req}}$} --- the knob that
-        sets the equilibrium length, linearly.  Watch the utilisation
-        $\eta_{\mathrm{bed}} = L_{es}/L_{\mathrm{full}}$ rise with it.
-  \item \textbf{Design feed flow $Q$} --- sets the diameter alone,
-        $D = \sqrt{4Q/(\pi u)}$, and through it the adsorbent mass.
-  \item \textbf{Bed length $L$} (engine knob) --- both times move, the band
-        between them does not: LUB is a property of the conditions, and the
-        plot makes that visible.
-  \item \textbf{Velocity $u$} (engine knob) --- the one knob that changes
-        LUB itself, which is exactly why the scale-up holds $u$ fixed.
-\end{itemize}
-
-\subsubsection*{The misconception the construction exposes}
-
-\begin{pitfall}
-\textbf{That the plant bed is the laboratory column scaled by length.}  A
-student who has measured a column that wastes five per cent of itself
-expects a plant bed to waste five per cent too, and sizes it as
-$L_{\mathrm{lab}}\,t_{\mathrm{req}}/t_{st}$ with a five per cent margin.
-The unused length is not a fraction; it is a \emph{length}, set by the
-width of the mass-transfer zone, and under constant pattern it is the same
-length in every bed run at these conditions.  It is added once.  A
-half-metre column that throws away $2.5$~cm looks poor; a three-metre bed
-with the same $2.5$~cm unused wastes under one per cent.  Laboratory
-columns look terrible and plant beds do not, and the page's last table is
-that sentence as numbers.
-\end{pitfall}
-
-A second confusion, the one that costs a plant:
-
-\begin{itemize}[leftmargin=*,nosep,topsep=4pt]
-  \item \textbf{That a curve stopped early is a curve.}  The stoichiometric
-        time is an \emph{area}, and an area cut before the outlet reached
-        the feed value is too small --- so the equilibrium capacity implied
-        by the curve falls short of the isotherm's, and every length sized
-        from it is short.  The capacity check in the third step exists for
-        this: the curve's own balance against the engine's retention
-        factor, and a disagreement points at the data, never at the
-        isotherm.
-\end{itemize}
-
-\subsubsection*{What the picture does not say}
-
-\begin{itemize}[leftmargin=*,nosep]
-  \item \textbf{Constant pattern is assumed.}  A favourable isotherm and a
-        column longer than the zone buy it; a linear or unfavourable
-        isotherm, or a column the zone never fits in, gives a curve the
-        method sizes from wrongly with no warning on the page.
-  \item \textbf{Same velocity, temperature and particle size.}  LUB is
-        transferred, never scaled.  A plant bed at other conditions needs a
-        curve measured at those conditions.
-  \item \textbf{Isothermal, single adsorbate, one loading step.}  The
-        witness is declared isothermal, feeds one adsorbing species, and
-        starts clean; regeneration and the cycle are other cases' subject
-        (\file{batch21\_tsa\_hot\_purge}, \file{batch23\_tsa\_cycles}), named
-        on the page and not taught by it.
-  \item \textbf{The engine's curve is a model.}  By default the plot is the
-        engine's integration of the witness on its default second-order
-        van Leer scheme, whose mesh adds about 5\,\% to the front's width
-        at 100 cells (first-order upwind, which a case may declare, adds
-        about 43\,\% and makes the unused length 2.5~cm instead of
-        1.75~cm).  A
-        measurement enters through the open case: a
-        \file{constant/experimental/breakthrough.csv} with a
-        \code{t\_s,c\_over\_c0} header is drawn as markers beside the
-        engine's curve and put through the same arithmetic, labelled
-        measured.  No tutorial ships one today, and the tool says so rather
-        than inventing a curve.
-\end{itemize}
-
-\subsubsection*{Where the derivation lives}
-
-\derivation{Theory Guide, \emph{Adsorption: isotherms, LDF uptake, and the
-fixed bed} (\theorydest{ch:adsorption}):
-the two equations the bed integrates, the retention factor
-$R_f = \varepsilon + \rho_b q^{*}(c_{in})/c_{in}$ and the stoichiometric
-time $t_{st} = (L/u)\,R_f$ the unit announces before it runs, and the
-mass-transfer zone whose width the unused length measures.  The trapezoid,
-the crossing and the scale-up on this page are the hand method itself,
-labelled as such, and judged against those engine numbers.}
-
-\subsection{Chromatography: peaks, plates and resolution}\label{sec:edu-chromatography}
-
+\subsection*{Elution chromatography \quad(\code{tool=chromatography})}\label{sec:edu-chromatography}
+Elution chromatography on a packed column, written as a handbook chapter with a live engine.  The page writes a \code{choupoBatch}
+case of its own (one \code{fixedBedAdsorber}, a synthetic sorbent with a linear isotherm for each of two solutes, a recipe that switches
+the feed back to carrier after the injection) and runs it in the browser.  Its opening paragraph is the chapter's summary: the retention
+time $t_R = t_0(1+k')$, the plate number $N = (t_R/\sigma_t)^2$ and the plate height $H = L/N = A + B/v + Cv$, the resolution
+$R_s = (t_{R,2}-t_{R,1})/(2(\sigma_1+\sigma_2))$, and the numbers of the column of the controls.  The figure comes next, drawn at once:
+the engine's two outlet histories beside the Gaussians of the closed-form moments, with the controls (bed length, superficial velocity,
+Henry constant, selectivity, uptake rate, particle diameter, molecular diffusivity, injection length) and the fixed temperature, pressure,
+void fraction and bulk density stated.  Then one section per quantity, titled by it: elution column, retention time and retention factor,
+moments of the peak, plate number and plate height, the van Deemter equation, resolution, purity and recovery of a fraction, overloading
+on the nonlinear isotherm, recovery at a purity target.  Each section gives the definition, the relation with its units as it is
+evaluated, and its validity.  Where the engine's relation is not the textbook's, both are given and named: the bed balance on the
+superficial basis with $\rho_b$ and $D_\mathrm{ax}$ against the interstitial form with $D_L$ and $(1-\varepsilon)\rho_p$; the engine's
+$R_f = \varepsilon + \rho_b q^{*}(c_{in})/c_{in}$ and $t_{st} = (L/u)R_f$ against $k'$ and $t_R$, with the dead time referred to the
+interparticle void; the dispersion term of the variance for closed ends, $[2/\mathrm{Pe} - 2(1-e^{-\mathrm{Pe}})/\mathrm{Pe}^2]\,t_R^2$,
+against the open-column $(2/\mathrm{Pe})\,t_R^2$; the numerical dispersion $v\,\Delta z/2$ of the first-order scheme the case declares
+(\code{convectionScheme upwind;}), which the engine announces and the page lists as a column of its own; and the mass-transfer coefficient
+$C = 2k'/(k(1+k')^2)$ of the linear-driving-force model.  The engine publishes the outlet histories, the stoichiometric times, the
+P\'eclet number and the mass closure; the moments, the plate numbers, the van Deemter curve, the resolution and the cuts are the page's
+arithmetic, and the overloaded column (a competitive Langmuir isotherm, in concentration units) is the page's own second-order
+integration of the same bed equations, with its mass closure and a check on a grid twice as fine.  Nine worked examples stand where
+their quantity is defined, all with live numbers.  Five problems, optional, come last, before the limits and the references.  Nothing
+waits for an answer, and every number carries its origin mark.
 \declaredanchor{sec:chromatography}
-
-\noindent\textit{\small Tool:} \code{tool=chromatography}.  \textit{\small
-Case it starts from:} none in the corpus --- the page writes a
-\code{choupoBatch} case of its own (one fixed-bed adsorber unit, a synthetic
-linear sorbent, a recipe that switches the feed back to carrier) and runs it
-in the browser.
-
-\subsubsection*{The question}
-
-\emph{I want to separate two solutes on a column: when does each come out,
-how wide are the peaks, are they resolved, and what changes when I load
-more?}
-
-The bed of the breakthrough page is fed a short injection of two solutes
-instead of a step.  The page derives the retention time
-$t_R = t_0(1+k')$ with $k' = \rho_b K_c/\varepsilon$, draws the plate model
-(the Erlang peak of $N$ stirred plates) beside the Gaussian of the same
-mean and variance, builds the van Deemter curve $H = A + B/v + Cv$ from the
-bed's own parameters (particle diameter, molecular diffusivity, the
-linear-driving-force constant), computes the resolution
-$R_s = (t_{R,2}-t_{R,1})/(2(\sigma_1+\sigma_2))$ beside the fundamental
-resolution equation, cuts the outlet in time for purity and recovery, and
-then loads the column until the isotherm bends.
-
-\subsubsection*{What the engine says, and what the page computes}
-
-The engine runs the linear pulse: its outlet histories and its own
-stoichiometric times, Peclet number and mass closure are read off the run,
-and a run that does not belong to the current knobs is not drawn.  The page
-puts the moments derived in the Theory Guide (elution chromatography, in the adsorption chapter) beside it, with the
-dispersion the first-order grid adds (one plate per cell) as a
-column of its own --- the page's case declares \code{convectionScheme
-upwind;} for exactly that reason, since the engine's default van Leer
-scheme adds no such term --- and its own second-order integration of the same bed
-equations as a third reading.  The overloaded column --- a competitive
-Langmuir isotherm, in concentration units --- is the page's integration
-only, on 100 cells, with its mass ledger printed and a button that repeats
-it on 200 cells and prints the change.  The design record
-\file{docs/design/chromatography-peaks-and-resolution.md} holds the moment
-derivation, the native measurement that decided to use the engine for the
-linear part, the tests, and a table of every published form the page uses
-with its checking status.
-
-\subsubsection*{What to vary, what to watch}
-
-\begin{tryit}
-At the defaults the two peaks overlap ($R_s$ just under 0.9).  Raise the bed
-length to 1.5\,m: $R_s$ passes 1.5, but only as $\sqrt{L}$, and the engine's
-dotted peaks stay wider than the page's Gaussians --- that is its grid, one
-plate per cell, and the extra row in the table accounts for it.  On the
-van Deemter plot move the velocity towards $v_{\mathrm{opt}}$ and watch the
-plate count rise.  Set the plate count of the plate-model panel to 3 and to
-100 and compare the gap to the Gaussian.  In step 5 raise the load from 0.02
-to 1.6: the peaks lean forward and come out earlier; the two solutes are
-injected in equal amounts, so each lowers the other's loading and both move
-forward (the first is displaced by the second, and the second is pulled
-along by the first); switch competition off to see how much of that is
-competition.  The tag-along plateau needs a feed dominated by the first
-solute, which this page does not inject.  The table of step 6 shows the amount recovered at 99\,\%
-purity rising with the load and then falling.
-\end{tryit}
-
-\begin{pitfall}
-\textbf{That a longer column is the way to resolve two peaks.}  Resolution
-grows only as the square root of the plate count, so twice the resolution
-costs four times the column; the selectivity term $(\alpha-1)/\alpha$ is
-usually the cheaper lever, and at high load no column length restores the
-purity the overload took.
-\end{pitfall}
-
-\subsubsection*{What this tool does not carry}
-
-Liquid chromatography has no engine route: the engine's fixed bed is a gas
-unit, and the overloaded column is the page's integration of equations in
-the form a liquid column takes.  The velocity is held constant (a poor
-assumption for a concentrated gas pulse), the band is isothermal, the
-competition is the competitive Langmuir model with one saturation capacity,
-the dispersion factors are $\gamma=0.7$ and $\lambda=0.5$ (the latter on the
-low side of the published values, so the page's peaks are somewhat narrower
-than a real column's), and gradient elution, extra-column broadening and the simulated moving bed
-are not covered.
 
 \subsection{Fluidised beds: minimum fluidisation, regimes and bubbles}\label{sec:edu-fluidised-beds}
 
@@ -4521,21 +4214,30 @@ waits for an answer, and every number carries its origin mark.  The design sizes
 Witnesses: \code{tutorials/steady/rotating/compressor03\_staged\_design} and \code{tutorials/plant/ammonia02\_full\_plant}.
 \declaredanchor{sec:compressor-design}
 
-\subsection*{Adsorption breakthrough \quad(\code{tool=breakthrough})}
-The S-shaped breakthrough curve against the ideal square wave drawn at the
-engine's stoichiometric time: the mass-transfer zone consumes bed capacity
-long before the bed is saturated.  The witness runs the engine's default
-second-order van Leer scheme (t$_b$(5\,\%) = 2934~s, a 231.5~s wide front,
-1.75~cm unused, within 0.18\,\% and 5\,\% of the mesh-converged front);
-declaring \code{convectionScheme upwind;} shows the first-order grid widen
-the front to 313.5~s.
+\subsection*{Fixed-bed adsorption: the breakthrough curve \quad(\code{tool=breakthrough})}
+The fixed-bed adsorber, written as a handbook chapter with a live engine.  The page is the \emph{Bed} chapter of the Adsorption family.
+Its opening paragraph is the chapter's summary: the breakthrough curve $c_\mathrm{out}/c_\mathrm{in}$ against time, the stoichiometric
+time $t_\mathrm{st} = (L/u)(\varepsilon + \rho_b q^*/c_\mathrm{in})$, the breakthrough time $t_b$ and the length of unused bed
+$\mathrm{LUB} = L(1 - t_b/t_\mathrm{st})$, and one engine number.  The curve and its controls come next, drawn at once by
+\code{choupoBatch} in the browser on the chapter case \code{batch13\_breakthrough\_co2} (carbon dioxide at a mole fraction of 0.15 in
+helium on zeolite 13X), with the engine's 0.05, 0.50 and 0.95 crossings, the ideal front at its stoichiometric time and the table of its
+KPIs; five controls (superficial velocity, bed length, temperature, pressure, end time) re-run it.  Then one section per quantity, titled
+by it: breakthrough curve, bed balance and linear driving force, adsorption isotherm, stoichiometric front, favourable and unfavourable
+isotherms, mass-transfer zone, breakthrough time and bed utilisation, temperature and pressure, constant-velocity closure, transport
+coefficients.  Each section gives the definition, the relation with its units as the \code{fixedBedAdsorber} unit evaluates it, and its
+validity.  Where the engine's relation is not the textbook's, both are given and named: the balance is written on the superficial
+velocity with the bulk density and a bed-basis $D_\mathrm{ax}$, beside the interstitial form with $D_L = D_\mathrm{ax}/\varepsilon$; the
+breakthrough levels are three fixed crossings and not a case input; the retention factor keeps the gas held in the voids; the integral
+of $1 - c_\mathrm{out}/c_\mathrm{in}$ is a trapezoid up to the end time; the isotherm is the competitive Langmuir on partial pressure in
+the unit of its record; the integration uses no wave relation and no closed form of the zone; the constant-velocity closure creates
+carrier at the rate of the net uptake, and the engine publishes the amount.  Eight worked examples stand where their quantity is
+defined, all on the live run: the three times of the curve, the P\'eclet number and the dispersion coefficients, the equilibrium loading
+at the feed and the separation factor, the stoichiometric time and the front velocity, the area above the curve, the width and length of
+the mass-transfer zone beside the constant-pattern closed form for a linear driving force and a Langmuir isotherm, the length of unused
+bed and the utilisation, and the carrier balance of the closure.  The page's arithmetic is written out under its own origin mark and uses
+the constants the chapter case declares.  Six problems, optional, come last, before the limits and the references.  Nothing waits for an
+answer, and every number carries its origin mark.
 \declaredanchor{ch:adsorption}
-
-% =====================================================================
-\section{Using a tool in a lesson}\label{sec:edu-lesson}
-
-Three patterns that work, drawn from how the tools are built rather than
-from how they could be used.
 
 \subsection*{Turn one knob, and predict first}
 

@@ -63,12 +63,12 @@ An EduTool explains one method on worked examples and sets the method's answer b
 - **Where to feed (feed stage)** (`feed-stage`, core): Where the feed goes, and what the wrong stage costs in steam.
 - **A network of columns** (`column-network`, advanced): Several columns and a recycle, designed from the products inwards.
 - **Dryer diagnosis** (`why-did-it-not-dry`, core): Find whether air, residence time or equilibrium limits a dryer.
-- **Adsorption isotherms from laboratory data** (`adsorption-isotherms`, core): Fit linear, Langmuir and Freundlich isotherms to your own equilibrium points.
-- **Batch adsorption in a stirred tank** (`batch-adsorption`, core): Dose, stage and time a tank of solution on a known isotherm.
-- **Which adsorbent for which separation** (`adsorbent-selection`, core): Match eight industrial adsorbents to five separations, each claim with its page.
-- **Adsorption breakthrough** (`breakthrough`, core): Watch a bed's mass-transfer zone eat capacity before saturation.
-- **Sizing a bed from a breakthrough curve (LUB)** (`lub-scaleup`, core): Size a plant bed from a laboratory breakthrough curve.
-- **Chromatography: peaks, plates and resolution** (`chromatography`, core): Separate two solutes on a column: retention, peak width, resolution, overload.
+- **Adsorption isotherms from laboratory data** (`adsorption-isotherms`, core): Linear, Langmuir and Freundlich isotherms regressed on laboratory equilibrium points.
+- **Batch adsorption in a stirred tank** (`batch-adsorption`, core): Adsorbent dose, cross-current and countercurrent stages, and uptake time.
+- **Selection of an adsorbent** (`adsorbent-selection`, core): Classes, selectivity, working capacity and regeneration of eight industrial adsorbents.
+- **Fixed-bed adsorption: the breakthrough curve** (`breakthrough`, core): Breakthrough curve, stoichiometric front and mass-transfer zone of a fixed bed.
+- **Scale-up of a fixed-bed adsorber (length of unused bed)** (`lub-scaleup`, core): Plant bed length and diameter from a laboratory breakthrough curve.
+- **Elution chromatography** (`chromatography`, core): Retention, plate height, resolution and overload of an elution column.
 - **Fluidised beds: minimum fluidisation, regimes and bubbles** (`fluidised-beds`, core): Find when a bed lifts, how it bubbles and what gas bypasses.
 - **Batch membrane filtration (UF/NF)** (`batch-membrane`, core): Compare concentration and diafiltration modes for a UF/NF batch.
 - **Liquid-liquid extraction (Hunter-Nash)** (`hunter-nash`, core): Ternary diagram, tie lines and the difference point of an extraction cascade.
@@ -160,7 +160,7 @@ An EduTool explains one method on worked examples and sets the method's answer b
 ## Guided sequences (one subject, several tools in order)
 
 - **Drying** (`drying`): Humid gas and its chart, the moisture a solid holds in equilibrium with it, the drying curve of a batch, the selection of a dryer, and the diagnosis of one that underperforms.  Steps: Chart (`psychro`); Equilibrium (`which-towel-dries-first`); Curve (`drying`); Selection (`dryer-selection`); Diagnosis (`why-did-it-not-dry`).
-- **Adsorption** (`adsorption`): From the isotherm that defines the basics, to a stirred tank, a packed bed, a chromatographic column, and choosing the adsorbent.  Steps: Isotherm (`adsorption-isotherms`); Batch (`batch-adsorption`); Bed (`breakthrough`); Scale-up (`lub-scaleup`); Chromatography (`chromatography`); Choose (`adsorbent-selection`).
+- **Adsorption** (`adsorption`): Adsorption equilibrium, batch contact in a stirred tank, the fixed bed and its breakthrough curve, scale-up by the length of unused bed, elution chromatography and the selection of an adsorbent.  Steps: Isotherm (`adsorption-isotherms`); Batch (`batch-adsorption`); Bed (`breakthrough`); Scale-up (`lub-scaleup`); Chromatography (`chromatography`); Selection (`adsorbent-selection`).
 - **Distillation** (`distillation`): From the single flash stage that defines the basics, to the McCabe-Thiele staircase, the enthalpy diagram, the shortcut estimate, choosing a design, and judging whether equilibrium stages are enough.  Steps: Flash (`flash-operating-line`); McCabe (`mccabe`); Ponchon (`ponchon-savarit`); Shortcut (`fug`); Choose (`column-design`); Feed (`feed-stage`); Diagnose (`equilibrium-or-rate-based`); Network (`column-network`).
 - **Mixtures** (`mixtures`): From the kinds of model that price a liquid mixture, to the local-composition idea, a pair predicted from groups, a pair fitted to measurements, and where a fitted model stops being trustworthy.  Steps: Models (`four-ways-mixture`); Derive (`local-composition`); Predict (`unifac-theory`); Fit (`database-to-parameters`); Limits (`fitted-model-limits`).
 - **Phase equilibrium** (`phase-equilibrium`): From one pure fluid, whose equation of state gives a liquid root and a vapour root, to a mixture, where equal fugacities are not yet proof of the phases present.  Steps: Roots (`two-roots`); Stability (`how-many-phases`).

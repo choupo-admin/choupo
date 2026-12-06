@@ -127,7 +127,7 @@ export const BATCH_STEPS: readonly LessonStep[] = [
       + "entered.  The Freundlich constant K_F carries the units (mg/g)(mg/L)^(−n).",
     leadsTo: {
       tool: "adsorption-isotherms", toolLabel: "Adsorption isotherms from laboratory data",
-      stepTitle: "An isotherm is the loading against the fluid concentration",
+      stepTitle: "Isotherm and its shape",
       body: "The origin of the isotherm: fitted to laboratory points, with its parameters "
         + "and the range over which it holds.",
     },
@@ -449,8 +449,8 @@ export const BATCH_STEPS: readonly LessonStep[] = [
       { sym: "q^{*}", means: "the isotherm at the bulk concentration, K c", unit: "mg/g" },
     ],
     leadsTo: {
-      tool: "breakthrough", toolLabel: "Adsorption breakthrough",
-      stepTitle: "The S-shaped breakthrough curve",
+      tool: "breakthrough", toolLabel: "Fixed-bed adsorption: the breakthrough curve",
+      stepTitle: "Breakthrough curve",
       body: "The fixed bed, the continuous alternative to the stirred tank: the adsorbent is "
         + "held in a column and a concentration front moves through it.",
     },

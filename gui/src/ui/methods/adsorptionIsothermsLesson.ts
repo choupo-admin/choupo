@@ -121,8 +121,8 @@ export const ISO_STEPS: readonly LessonStep[] = [
       + "of a front travel faster than the low ones and the front sharpens as it moves; on an "
       + "unfavourable isotherm it spreads.",
     leadsTo: {
-      tool: "breakthrough", toolLabel: "Adsorption breakthrough",
-      stepTitle: "The S-shaped breakthrough curve",
+      tool: "breakthrough", toolLabel: "Fixed-bed adsorption: the breakthrough curve",
+      stepTitle: "Breakthrough curve",
       body: "The front of a favourable isotherm in a packed bed, and the state of the bed "
         + "when the solute first appears at its outlet.",
     },
@@ -417,7 +417,7 @@ export const ISO_STEPS: readonly LessonStep[] = [
       + "adsorbent, which this page does not compute.",
     leadsTo: {
       tool: "batch-adsorption", toolLabel: "Batch adsorption in a stirred tank",
-      stepTitle: "Stages: split the adsorbent, or send it the other way",
+      stepTitle: "Cross-current stages",
       body: "The same balance on several stages, crossflow and countercurrent, the dose "
         + "against the removal, and the contact time.",
     },

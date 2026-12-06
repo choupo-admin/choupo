@@ -303,8 +303,8 @@ export const FLUID_STEPS: readonly LessonStep[] = [
       + "has no fluidised bed at all: no minimum fluidisation, no expansion, no bubbles.  "
       + "The other way to hold particles in a gas is not to move them at all: a fixed bed.",
     leadsTo: {
-      tool: "breakthrough", toolLabel: "Adsorption breakthrough",
-      stepTitle: "A bed has no steady state",
+      tool: "breakthrough", toolLabel: "Fixed-bed adsorption: the breakthrough curve",
+      stepTitle: "Breakthrough curve",
       body: "A packed bed of adsorbent, held still below u_mf: the same particles used as a "
         + "fixed contactor, and why it never reaches a steady state.",
     },
