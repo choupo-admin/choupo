@@ -97,7 +97,7 @@ describe("the Freundlich exponent is written n, as the course text writes it", (
   });
 });
 
-describe("the worked number of the page's ten-minute lead", () => {
+describe("the worked number of the chapter's opening paragraph", () => {
   it("resin set, 1 L of 20 mmol/L to 90 % removal: q* 1.663 mmol/g, 10.8 g", () => {
     const resin = SYNTHETIC.find((s) => s.id === "resin")!;
     const f = directFit("langmuir", syntheticPoints(resin));
