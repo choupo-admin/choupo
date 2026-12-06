@@ -10972,9 +10972,9 @@ the dissolved/crystalline rungs keep their precedence.  A component on the
 leg is wholly liquid at any vapour fraction.  A neutral salt bridged to
 masters only keeps the refusal it has on this package today.  The leg is the
 infinite-dilution standard state: the enthalpy of the activity coefficients
-is not included (valid at low molality), and the heat the aqueous reactions
-release when the base meets an acid is not yet in the stream enthalpy (the
-doser's and the mixer's $T_\text{out}$ exclude it, announced).  A bridge
+is not included (valid at low molality); the heat the aqueous reactions
+release when the base meets an acid is in the stream enthalpy
+(\S\ref{sec:reactive-reaction-heat}).  A bridge
 species with no \dict{hfAq} refuses the build with the file and key to
 curate; a missing \dict{cpAq} leaves the leg flat in $T$ for that species
 and is announced.
@@ -11124,6 +11124,31 @@ ideal term (an equilibrium shifts towards its endothermic side on heating) and
 checked, not proven, with activity coefficients.  Consumers of a liquid heat
 capacity (exchanger and column sizing) keep the frozen-composition $C_p$,
 while $H_L$ now carries the reactions' apparent heat capacity.
+
+\paragraph{Strong titrants and the report column.}  NaOH, KOH and HCl are priced
+on the ion-derived leg (\S\ref{sec:reactive-ion-leg}), so their reference form is
+their ions and a caustic or a strong-acid stream carries $H_\text{rx}=0$; the
+neutralisation heat appears when the streams meet, as the fall of
+$d_\text{OH}$ per mole of water formed.  The energy report by unit
+(\file{energyBalance\_byUnit.csv}) ends, on a reactive package only, with the
+column \code{aqueousReactions\_kW}: the change of $H_\text{rx}$ across the unit
+(outlets minus inlets), also a KPI of the report, not an energy item (the
+heat is already inside the stream enthalpies, so the column is a reading, not
+an addition to the balance).  An isothermal mixer of 1~kmol/h HCl and 1~kmol/h
+NaOH in water therefore reads $Q=-15.6552$~kW and a column of $-15.6552$~kW:
+the whole duty is the reaction term.  The \code{reagentDoser} reports the
+neutralised stream's \code{T\_out} with the term included.
+
+\paragraph{Known limits.}  (a)~The solvent bound of 0.5 is a step of
+$H_L$ in composition, announced once; on a column, a distillate that crosses
+it (stripper02 near $x_\text{water}=0.501$) takes the term and its neighbours
+below the bound take none, which is an open finding, not a modelled
+discontinuity.  (b)~The package is recognised as reactive only when a
+\emph{molecular} reactive component is present in the component list
+(\code{aqueousSpeciation} naming a neutral species), so a case of strong
+electrolytes alone is not classified as reactive.  \texttt{neutralisation01\_hcl\_naoh\_heat}
+lists acetic acid at zero flow for that reason alone; this is a limit of the
+classification, not of the physics.
 
 \paragraph{Refusal.}  A component priced on a molecular, gas-only or fallback
 liquid leg that carries a bridge to aqueous species must find, in the network,

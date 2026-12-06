@@ -40,7 +40,7 @@ export const EM_CITATIONS: readonly { file: string; line: number; contains: stri
   { file: "src/thermo/electrolyte/PitzerForm.H", line: 105, contains: "bDH       = 1.2" },
   { file: "src/thermo/electrolyte/AqueousActivity.cpp", line: 164, contains: "0.51 * SolventProperties::debyeHuckelFactor(T)" },
   { file: "src/thermo/electrolyte/AqueousActivity.cpp", line: 175, contains: "-A * z * z * (s / (1.0 + s) - 0.3 * I)" },
-  { file: "src/thermo/electrolyte/SpeciationSolver.cpp", line: 1599, contains: "phi = 1" },
+  { file: "src/thermo/electrolyte/SpeciationSolver.cpp", line: 1613, contains: "phi = 1" },
   { file: "src/thermo/electrolyte/PitzerForm.H", line: 124, contains: "(2.0 / bDH) * std::log(1.0 + bDH * sI)" },
   { file: "src/thermo/electrolyte/PitzerForm.H", line: 283, contains: "inline double bGammaSingleSalt(double alpha, double beta, double I)" },
   { file: "src/thermo/electrolyte/PitzerSingleSalt.H", line: 214, contains: "Cg = 1.5 * CphiT(T)" },
@@ -206,7 +206,7 @@ export const EM_STEPS: readonly LessonStep[] = [
       + "it measures the water rather than the ions, and the two are tied by "
       + "the Gibbs-Duhem equation.  Davies has no expression for the water: "
       + "the speciation solver takes its water activity at phi = 1 on the "
-      + "species it carries (SpeciationSolver.cpp, line 1599), so its "
+      + "species it carries (SpeciationSolver.cpp, line 1613), so its "
       + "osmotic coefficient is 1 for a salt with no ion pair, whatever the "
       + "concentration.",
   },
