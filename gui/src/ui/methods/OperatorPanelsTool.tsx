@@ -13,9 +13,12 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  OperatorPanelsTool -- the operator-panels EduTool (registry id
-  "operator-panels"): "my process publishes dozens of variables; what do I
-  put in front of the operator, in what form, and which alarms?"
+  OperatorPanelsTool -- the operator-panels chapter (registry id
+  "operator-panels"), a handbook chapter with a live engine (C535,
+  docs/design/c535-handbook-chapter.md): a process publishes dozens of
+  variables; which are put in front of the operator, in what form, and with
+  which alarms.  LessonDocument draws the chapter; the prose is
+  operatorPanelsLesson.ts's.
 
   WHO COMPUTES WHAT (the origin marks say the same):
 
@@ -30,7 +33,7 @@
       says it is in alarm.  This is not the panel workspace of the design
       record (slices S2-S4, not built), and it draws only the lesson's own
       six elements.
-    * the alarm onsets per window of step 5 are the PAGE's count over the
+    * the alarm onsets per window of section 6 are the PAGE's count over the
       engine's intervals, against an ADJUSTABLE ASSUMPTION of the page.
 
   Record: docs/design/operator-panels-good-practice.md.
@@ -39,7 +42,7 @@
 import { useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import {
-  Alert, Badge, Box, Button, Group, Loader, SegmentedControl, Slider, Stack, Table, Text, Title,
+  Alert, Badge, Box, Group, Loader, SegmentedControl, Slider, Stack, Switch, Table, Text, Title,
 } from "@mantine/core";
 
 import { useCaseFilesRun, type MethodRunState } from "../../case/methodRun.js";
@@ -51,10 +54,9 @@ import {
 } from "../../case/operatorPanels.js";
 import type { PanelElementReport, PanelReport } from "../../adapters/panelPayload.js";
 import { KnobNumber, PanelNote } from "./knobPanel.js";
-import { OriginMark, type OriginKind } from "./origin.js";
-import { LessonLimits, LessonReferences, lessonStepper } from "./lessonStep.js";
-import { PANEL_LIMITS, PANEL_QUIZ, PANEL_STEPS } from "./operatorPanelsLesson.js";
-import { LessonQuiz } from "./lessonQuiz.js";
+import { OriginMark, type EngineRun, type OriginKind } from "./origin.js";
+import { PANEL_LIMITS, PANEL_OPENING, PANEL_QUIZ, PANEL_STEPS } from "./operatorPanelsLesson.js";
+import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 //  The drawing primitives are SHARED with the Panel workspace (ui/panelWidgets.tsx):
 //  one bar with its limits, one trend, one lamp, one alarm colour.
 import { ALARM, GRID, Lamp, MiniTrend, ScaleBar, sig } from "../panelWidgets.js";
@@ -81,7 +83,7 @@ function RunState({ run, matches, what }: { run: MethodRunState; matches: boolea
   if (run.err) return <Alert color="red" title="The engine did not answer">{run.err}</Alert>;
   if (run.busy) return <Group gap={6}><Loader size="xs" /><Text size="xs" c="dimmed">choupoBatch is running {what}…</Text></Group>;
   if (run.result && !matches)
-    return <Text size="xs" c="dimmed">The last answer belongs to another setting and is not drawn; waiting for the run of this one.</Text>;
+    return <Text size="xs" c="dimmed">The last answer belongs to another setting and is not drawn; the run of this setting is awaited.</Text>;
   return null;
 }
 
@@ -219,7 +221,7 @@ function FactsList({ report }: { report: PanelReport }): JSX.Element {
       ))}
       {report.messages.map((m) => (
         <Text key={m.id} size="xs" c="dimmed">
-          message <b>{m.name}</b>: {m.fired ? `would be sent at t = ${sig(m.t)} s` : "never sent in this run"} — “{m.text}”
+          message <Text span ff="monospace" size="xs">{m.name}</Text>: {m.fired ? `would be sent at t = ${sig(m.t)} s` : "never sent in this run"} — “{m.text}”
         </Text>
       ))}
     </Stack>
@@ -228,7 +230,31 @@ function FactsList({ report }: { report: PanelReport }): JSX.Element {
 
 // ---- the page ------------------------------------------------------------------------
 
-const step = lessonStepper(PANEL_STEPS);
+const CARD = { border: `1px solid ${GRID}`, borderRadius: 6 } as const;
+
+/** A worked example: headed "Example n", standing in the text where its quantity is defined. */
+function Example({ n, title, children }: { n: number; title: string; children: ReactNode }): JSX.Element {
+  return (
+    <Box p="xs" data-example={n} style={CARD}>
+      <Title order={5}>Example {n}. {title}</Title>
+      <Stack gap={6} mt={4}>{children}</Stack>
+    </Box>
+  );
+}
+
+const mark = (arithmetic: string, run: EngineRun, assumed?: string): JSX.Element => (
+  <Group gap={6} wrap="wrap">
+    <OriginMark of="engine" run={run} />
+    <OriginMark of="page" arithmetic={arithmetic} />
+    {assumed !== undefined && <OriginMark of="assumption" assumed={assumed} />}
+  </Group>
+);
+
+const pending = (
+  <Text size="xs" c="dimmed" data-example-pending="">
+    The numbers of this example are read from the engine&apos;s run and appear when it has finished.
+  </Text>
+);
 
 /** What the operator asks, what answers it, which element shows it (step 2). */
 const MAPPING: readonly { task: string; info: string; element: string }[] = [
@@ -264,17 +290,16 @@ const LEFT_OFF: { [suffix: string]: string } = {
   "deminIdeal": "shown, as the reference line on the demineralisation trend",
 };
 
+
 export function OperatorPanelsTool(): JSX.Element {
   const [variant, setVariant] = useState<PanelVariantId>("base");
   const [cursor, setCursor] = useState(32);
-  const [revealed, setRevealed] = useState(false);
   const [level, setLevel] = useState<"overview" | "unit" | "detail">("overview");
   const [limit, setLimit] = useState(1);
   const [limitTouched, setLimitTouched] = useState(false);
   const [rate, setRate] = useState(2);
-  const [bench, setBench] = useState<string | null>(null);
-  const [benchVariant, setBenchVariant] = useState<PanelVariantId>("base");
-  const [showKey, setShowKey] = useState(false);
+  const [stageId, setStageId] = useState("g1");
+  const [auditOn, setAuditOn] = useState(false);
 
   // ---- the main run: the worked panel on the chosen disturbance
   const base = useMemo(() => basePanel(), []);
@@ -283,21 +308,22 @@ export function OperatorPanelsTool(): JSX.Element {
   const ci = main.traj ? Math.min(cursor, main.traj.t.length - 1) : 0;
   const tNow = main.traj?.t[ci] ?? 0;
 
-  // ---- step 5: the moved limit (run only once the student moves it)
+  // ---- section 5: the moved limit (run only once the limit control moves)
   const limitPanel = useMemo(() => basePanel(limit), [limit]);
   const lim = useRigRun(limitTouched ? limitPanel : null, variant, `limit${limit}`);
 
-  // ---- steps 5-7: the bench (on demand)
+  // ---- section 6: the naive panel on the selected disturbance
+  const naive = useMemo(() => naivePanel(), []);
+  const nv = useRigRun(naive, variant, "naive");
+
+  // ---- section 7: the growth stages, on the rectifier-set-too-high disturbance
   const stages = useMemo(() => growthStages(), []);
-  const benchPanel: PanelSpec | null = useMemo(() => {
-    if (bench === "naive") return naivePanel();
-    if (bench === "minimal") return basePanel();
-    if (bench === "defect") return defectPanel();
-    const g = stages.find((s) => s.id === bench);
-    return g ? g.panel : null;
-  }, [bench, stages]);
-  const bn = useRigRun(benchPanel, benchVariant, `bench${bench}`);
-  const benchOf = (keys: readonly string[]): boolean => bench !== null && keys.includes(bench);
+  const stage = stages.find((g) => g.id === stageId) ?? stages[0]!;
+  const sg = useRigRun(stage.panel, "highCurrent", `stage${stage.id}`);
+
+  // ---- section 8: the exercise panel (engine run on request)
+  const defect = useMemo(() => defectPanel(), []);
+  const au = useRigRun(auditOn ? defect : null, "base", "audit");
 
   const ol = main.report?.elements.find((e) => e.name === "overLimiting");
   const olLim = lim.report?.elements.find((e) => e.name === "overLimiting");
@@ -307,289 +333,419 @@ export function OperatorPanelsTool(): JSX.Element {
   const nCols = main.traj ? Object.keys(main.traj.vars).length : 0;
   const nInst = main.traj?.t.length ?? 0;
   const shown = new Set((main.report?.elements ?? []).flatMap((e) => [e.column, e.referenceColumn ?? ""]));
+  shown.delete("");
 
-  const variantPicker = (value: PanelVariantId, set: (x: PanelVariantId) => void, label: string): JSX.Element => (
+  const mainEngine: EngineRun = {
+    mode: "live", case: PANEL_WITNESS, busy: main.run.busy,
+    responds: ["disturbance", "time cursor"], runKey: `${variant}|${ci}`,
+  };
+  const limEngine: EngineRun = {
+    mode: "live", case: PANEL_WITNESS, busy: lim.run.busy,
+    responds: ["limit of the lamp", "disturbance"], runKey: `${variant}|${limit}`,
+  };
+  const naiveEngine: EngineRun = {
+    mode: "live", case: PANEL_WITNESS, busy: nv.run.busy,
+    responds: ["disturbance"], runKey: variant,
+  };
+  const stageEngine: EngineRun = {
+    mode: "live", case: PANEL_WITNESS, busy: sg.run.busy,
+    responds: ["growth stage"], runKey: stage.id,
+  };
+  const auditEngine: EngineRun = {
+    mode: "live", case: PANEL_WITNESS, busy: au.run.busy, responds: ["exercise panel"], runKey: String(auditOn),
+  };
+
+  const variantPicker = (
     <Box>
-      <Text size="xs" c="dimmed" mb={2}>{label}</Text>
-      <SegmentedControl size="xs" fullWidth orientation="vertical" value={value}
-        onChange={(x) => set(x as PanelVariantId)}
+      <Text size="xs" c="dimmed" mb={2}>Disturbance (a second run of the case with one declared value changed)</Text>
+      <SegmentedControl size="xs" fullWidth orientation="vertical" value={variant}
+        onChange={(x) => setVariant(x as PanelVariantId)}
         data={PANEL_VARIANTS.map((p) => ({ value: p.id, label: p.label }))}
         style={{ maxWidth: 360 }} />
     </Box>
   );
 
-  const runButton = (key: string, label: string, vId: PanelVariantId): JSX.Element => (
-    <Button size="xs" variant={bench === key && benchVariant === vId ? "filled" : "light"}
-      onClick={() => { setBench(key); setBenchVariant(vId); }}>{label}</Button>
+  const waiting = (r: Answer, what: string): JSX.Element | null =>
+    <RunState run={r.run} matches={r.report !== null} what={what} />;
+
+  // ---- the figure: the same run, two ways ------------------------------------------
+  const figure = (
+    <Panel title="The same run, two ways" origin={["engine", "page"]}
+      originNote="the run and the alarm intervals: choupoBatch on edbatch01_constant_current; the drawing: this chapter">
+      {variantPicker}
+      <Text size="sm">{v.story}</Text>
+      {waiting(main, "the rig")}
+      {main.traj && main.report && (
+        <>
+          <TimeCursor traj={main.traj} i={ci} setI={setCursor} />
+          <Box style={{ display: "grid", gap: 12, gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))" }}>
+            <Box style={{ minWidth: 0 }}>
+              <Text size="sm" fw={600}>Everything the engine publishes: {nCols} series × {nInst} instants = {nCols * nInst} numbers</Text>
+              <Box mt={6}><Wall traj={main.traj} i={ci} /></Box>
+            </Box>
+            <Box style={{ minWidth: 0 }}>
+              <Text size="sm" fw={600}>The panel: {main.report.elements.length} elements</Text>
+              <Box mt={6}><WorkedPanel report={main.report} traj={main.traj} i={ci} /></Box>
+            </Box>
+          </Box>
+          <Text size="sm" data-run-reading="">Reading of this run: {v.answer}</Text>
+          <OriginMark of="page" arithmetic="the reading is written from the engine's runs of the four disturbances (docs/design/operator-panels-good-practice.md, section 3)" />
+        </>
+      )}
+    </Panel>
   );
 
-  const benchResult = (keys: readonly string[]): JSX.Element | null => {
-    if (!benchOf(keys)) return null;
-    return (
-      <Panel title={`Engine facts: ${benchPanel?.title ?? ""}, ${variantById(benchVariant).label.toLowerCase()}`}
-        origin="engine" originNote="choupoBatch, the panel block of the result">
-        <RunState run={bn.run} matches={bn.report !== null} what="the panel under test" />
-        {bn.report && <FactsList report={bn.report} />}
-      </Panel>
-    );
-  };
+  const example1 = (
+    <Example n={1} title="Table size and panel size on the selected run">
+      {main.traj && main.report ? (
+        <>
+          <Text size="sm">
+            The run publishes {nCols} series at {nInst} written instants, {nCols * nInst} numbers.  At one instant
+            {" "}{nCols} values are published, and the panel draws {main.report.elements.length} elements that read
+            {" "}{shown.size} of the series: a reduction of the values at an instant by the factor{" "}
+            {sig(nCols / main.report.elements.length, 3)}.
+          </Text>
+          {mark("N series, M instants and E elements are counted; the factor is N/E", mainEngine)}
+        </>
+      ) : pending}
+    </Example>
+  );
 
-  const onsets = bn.report ? alarmOnsets(bn.report) : [];
-  const worst10 = maxOnsetsInWindow(onsets, 600);
+  const left = main.traj ? Object.keys(main.traj.vars).filter((c) => !shown.has(c)) : [];
+  const example2 = (
+    <Example n={2} title="Published series that no element reads">
+      {main.traj ? (
+        <>
+          <Text size="sm">{left.length} of the {nCols} published series are left off the panel, each for the reason recorded in the list.</Text>
+          <Stack gap={2}>
+            {left.map((c) => {
+              const key = c.startsWith(`${RIG}.`) ? c.slice(RIG.length + 1) : c;
+              return (
+                <Text key={c} size="xs" style={{ overflowWrap: "anywhere" }}>
+                  <Text span ff="monospace" size="xs">{c}</Text> — {LEFT_OFF[key] ?? <Text span c="dimmed" size="xs">no reason recorded</Text>}
+                </Text>
+              );
+            })}
+          </Stack>
+          {mark("the series are counted against the columns the elements read; the reasons are this chapter's", mainEngine)}
+        </>
+      ) : pending}
+    </Example>
+  );
+  const mapping = (
+    <Panel title="Task, minimum information, element" origin="page" originNote="this chapter's design reasoning for this rig">
+      <Wide>
+        <Table withTableBorder withColumnBorders fz="xs" style={{ minWidth: 520 }}>
+          <Table.Thead><Table.Tr><Table.Th>the operator asks</Table.Th><Table.Th>the least that answers it</Table.Th><Table.Th>element</Table.Th></Table.Tr></Table.Thead>
+          <Table.Tbody>
+            {MAPPING.map((m) => (
+              <Table.Tr key={m.task}><Table.Td>{m.task}</Table.Td><Table.Td>{m.info}</Table.Td><Table.Td>{m.element}</Table.Td></Table.Tr>
+            ))}
+          </Table.Tbody>
+        </Table>
+      </Wide>
+    </Panel>
+  );
 
-  return (
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-    <Stack gap="lg" style={{ maxWidth: 1100, margin: "0 auto" }}>
-      <Box>
-        <Title order={3}>Operator panels and alarms</Title>
-        <Text size="sm" c="dimmed" mt={4}>
-          My process publishes dozens of variables: what do I put in front of the operator, in what form,
-          and which alarms?  Worked on a batch electrodialysis rig the engine runs.
-        </Text>
-      </Box>
-
-      {/* ---- step 1 ---- */}
-      {step(1)}
-      <Panel title="The same run, two ways" origin={["engine", "page"]}
-        originNote="the run and the alarm intervals: choupoBatch on edbatch01_constant_current; the drawing: this page">
-        {variantPicker(variant, (x) => { setVariant(x); setRevealed(false); }, "Disturbance (a second run of the case with one declared value changed)")}
-        <Text size="sm">{v.story}</Text>
-        <RunState run={main.run} matches={main.report !== null} what="the rig" />
-        {main.traj && main.report && (
+  // ---- section 3: one value, four forms ------------------------------------------------
+  const forms = (
+    <Panel title="One value, four forms: i over i_lim at the cursor" origin={["engine", "page"]}
+      originNote="the value and whether it is in alarm: the engine; the four drawings: this chapter">
+      {main.traj && ol ? (() => {
+        const y = series(main.traj, ol.column) ?? [];
+        const a = inAlarmAt(ol, tNow);
+        return (
           <>
             <TimeCursor traj={main.traj} i={ci} setI={setCursor} />
-            <Box style={{ display: "grid", gap: 12, gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))" }}>
-              <Box style={{ minWidth: 0 }}>
-                <Text size="sm" fw={600}>Everything the engine publishes: {nCols} series × {nInst} instants = {nCols * nInst} numbers</Text>
-                <Box mt={6}><Wall traj={main.traj} i={ci} /></Box>
+            <Box style={{ display: "grid", gap: 10, gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))" }}>
+              <Box p={8} style={{ border: `1px solid ${GRID}`, borderRadius: 4 }}>
+                <Text size="xs" c="dimmed">1 · a bare number</Text>
+                <Text size="xl" ff="monospace" fw={600}>{sig(y[ci], 3)}</Text>
+                <PanelNote>the limit must be known to judge the value</PanelNote>
               </Box>
-              <Box style={{ minWidth: 0 }}>
-                <Text size="sm" fw={600}>The panel: {main.report.elements.length} elements</Text>
-                <Box mt={6}><WorkedPanel report={main.report} traj={main.traj} i={ci} /></Box>
+              <Box p={8} style={{ border: `1px solid ${GRID}`, borderRadius: 4 }}>
+                <Text size="xs" c="dimmed">2 · on its scale, limit marked</Text>
+                <Text size="sm" ff="monospace">{sig(y[ci], 3)} <Text span size="xs" c="dimmed" style={{ fontFamily: "var(--mantine-font-family)" }}>of 0 to {sig(ol.rangeMax)}, limit {sig(ol.limitHigh)}</Text></Text>
+                <ScaleBar value={y[ci] ?? 0} range={rng(ol)} limit={ol.limitHigh} alarmOn={a} aria="i over i_lim on its scale" />
+                <PanelNote>the distance to the limit</PanelNote>
+              </Box>
+              <Box p={8} style={{ border: `1px solid ${GRID}`, borderRadius: 4 }}>
+                <Text size="xs" c="dimmed">3 · a trend</Text>
+                <MiniTrend t={main.traj.t} y={y} range={rng(ol)} limit={ol.limitHigh} cursor={tNow} alarmOn={a} height={70} aria="i over i_lim trend" />
+                <PanelNote>the direction</PanelNote>
+              </Box>
+              <Box p={8} style={{ border: `1px solid ${GRID}`, borderRadius: 4 }}>
+                <Text size="xs" c="dimmed">4 · a lamp</Text>
+                <Box my={6}><Lamp alarmOn={a} normal={ol.text.wordNormal ?? "NORMAL"} high={ol.text.wordHigh ?? "HIGH"} /></Box>
+                <PanelNote>whether the value is normal, in a word and a shape</PanelNote>
               </Box>
             </Box>
-            <Text size="sm">What is happening?  Write it down from the wall first, then from the panel, and then open the answer.</Text>
-            <Group><Button size="xs" variant="light" onClick={() => setRevealed((r) => !r)}>{revealed ? "Hide the answer" : "Show the answer"}</Button></Group>
-            {revealed && <Alert color="gray" title={v.label}>{v.answer}</Alert>}
-          </>
-        )}
-      </Panel>
-
-      {/* ---- step 2 ---- */}
-      {step(2)}
-      <Panel title="Task, minimum information, element" origin="page" originNote="this page's design reasoning for this rig">
-        <Wide>
-          <Table withTableBorder withColumnBorders fz="xs" style={{ minWidth: 520 }}>
-            <Table.Thead><Table.Tr><Table.Th>the operator asks</Table.Th><Table.Th>the least that answers it</Table.Th><Table.Th>element</Table.Th></Table.Tr></Table.Thead>
-            <Table.Tbody>
-              {MAPPING.map((m) => (
-                <Table.Tr key={m.task}><Table.Td>{m.task}</Table.Td><Table.Td>{m.info}</Table.Td><Table.Td>{m.element}</Table.Td></Table.Tr>
-              ))}
-            </Table.Tbody>
-          </Table>
-        </Wide>
-        {main.traj && (
-          <>
-            <Text size="sm" fw={600}>Left off: {Object.keys(main.traj.vars).filter((c) => !shown.has(c)).length} of the {nCols} published series</Text>
-            <Stack gap={2}>
-              {Object.keys(main.traj.vars).filter((c) => !shown.has(c)).map((c) => {
-                const key = c.startsWith(`${RIG}.`) ? c.slice(RIG.length + 1) : c;
-                return (
-                  <Text key={c} size="xs" style={{ overflowWrap: "anywhere" }}>
-                    <Text span ff="monospace">{c}</Text> — {LEFT_OFF[key] ?? <Text span c="dimmed">no reason written on this page</Text>}
-                  </Text>
-                );
-              })}
-            </Stack>
-          </>
-        )}
-      </Panel>
-
-      {/* ---- step 3 ---- */}
-      {step(3)}
-      <Panel title="One value, four ways: i over i_lim at the cursor" origin={["engine", "page"]}
-        originNote="the value and whether it is in alarm: the engine; the four drawings: this page">
-        {main.traj && ol ? (() => {
-          const y = series(main.traj, ol.column) ?? [];
-          const a = inAlarmAt(ol, tNow);
-          return (
-            <>
-              <TimeCursor traj={main.traj} i={ci} setI={setCursor} />
-              <Box style={{ display: "grid", gap: 10, gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))" }}>
-                <Box p={8} style={{ border: `1px solid ${GRID}`, borderRadius: 4 }}>
-                  <Text size="xs" c="dimmed">1 · a bare number</Text>
-                  <Text size="xl" ff="monospace" fw={600}>{sig(y[ci], 3)}</Text>
-                  <PanelNote>normal or not? the reader must know the limit</PanelNote>
-                </Box>
-                <Box p={8} style={{ border: `1px solid ${GRID}`, borderRadius: 4 }}>
-                  <Text size="xs" c="dimmed">2 · on its scale, limit marked</Text>
-                  <Text size="sm" ff="monospace">{sig(y[ci], 3)} <Text span size="xs" c="dimmed" style={{ fontFamily: "var(--mantine-font-family)" }}>of 0 to {sig(ol.rangeMax)}, limit {sig(ol.limitHigh)}</Text></Text>
-                  <ScaleBar value={y[ci] ?? 0} range={rng(ol)} limit={ol.limitHigh} alarmOn={a} aria="i over i_lim on its scale" />
-                  <PanelNote>how close it is</PanelNote>
-                </Box>
-                <Box p={8} style={{ border: `1px solid ${GRID}`, borderRadius: 4 }}>
-                  <Text size="xs" c="dimmed">3 · a trend</Text>
-                  <MiniTrend t={main.traj.t} y={y} range={rng(ol)} limit={ol.limitHigh} cursor={tNow} alarmOn={a} height={70} aria="i over i_lim trend" />
-                  <PanelNote>where it is heading</PanelNote>
-                </Box>
-                <Box p={8} style={{ border: `1px solid ${GRID}`, borderRadius: 4 }}>
-                  <Text size="xs" c="dimmed">4 · a lamp</Text>
-                  <Box my={6}><Lamp alarmOn={a} normal={ol.text.wordNormal ?? "NORMAL"} high={ol.text.wordHigh ?? "HIGH"} /></Box>
-                  <PanelNote>only whether it is normal, in a word and a shape</PanelNote>
-                </Box>
-              </Box>
-              <Text size="xs" c="dimmed">
-                Grey while normal; the one colour appears only where the engine's alarm interval for this element
-                ({(ol.intervals ?? []).map(([a0, b0]) => `${sig(a0)}–${sig(b0)} s`).join(", ") || "none in this run"}) covers the cursor,
-                and the word and the triangle say the same without the colour.  The engine publishes the closest approach of this
-                run as {sig(ol.closestApproachFraction, 3)} of the scale.
-              </Text>
-            </>
-          );
-        })() : <RunState run={main.run} matches={main.report !== null} what="the rig" />}
-      </Panel>
-
-      {/* ---- step 4 ---- */}
-      {step(4)}
-      <Panel title="Three levels of one plant" origin={["engine", "page"]} originNote="alarm state: the engine's intervals; the levels: this page's drawing">
-        <SegmentedControl size="xs" value={level} onChange={(x) => setLevel(x as typeof level)}
-          data={[{ value: "overview", label: "Overview" }, { value: "unit", label: "Unit" }, { value: "detail", label: "Detail" }]} />
-        {main.traj && main.report && (() => {
-          const active = main.report.elements.filter((e) => inAlarmAt(e, tNow)).length;
-          if (level === "overview")
-            return (
-              <Wide>
-                <Table withTableBorder fz="sm" style={{ minWidth: 300 }}>
-                  <Table.Thead><Table.Tr><Table.Th>unit</Table.Th><Table.Th>state at t = {sig(tNow)} s</Table.Th><Table.Th>active alarms</Table.Th></Table.Tr></Table.Thead>
-                  <Table.Tbody><Table.Tr>
-                    <Table.Td>{RIG} (batch electrodialysis)</Table.Td>
-                    <Table.Td><Text span fw={active ? 700 : 400} c={active ? "red.8" : "dimmed"}>{active ? "▲ ABNORMAL" : "○ NORMAL"}</Text></Table.Td>
-                    <Table.Td>{active}</Table.Td>
-                  </Table.Tr></Table.Tbody>
-                </Table>
-              </Wide>
-            );
-          if (level === "unit") return <WorkedPanel report={main.report} traj={main.traj} i={ci} />;
-          return <Wall traj={main.traj} i={ci} />;
-        })()}
-        <PanelNote>The plant has one unit here, so the overview has one line; a plant of twenty units would have twenty, each a word.</PanelNote>
-      </Panel>
-
-      {/* ---- step 5 ---- */}
-      {step(5)}
-      <Panel title="Move the limit of the over-limiting alarm" origin="engine"
-        originNote="each value is a re-run of the case with the changed panelDict; the facts are the panel block's">
-        <Box maw={420}>
-          <Text size="xs" c="dimmed">high limit on i over i_lim (the case declares 1; the scale is 0 to 2.5)</Text>
-          <Slider min={0.25} max={3} step={0.25} value={limit} label={(x) => x.toFixed(2)}
-            onChange={(x) => { setLimit(x); setLimitTouched(true); }} aria-label="over-limiting limit" />
-        </Box>
-        <PanelNote>On the run chosen in step 1: {v.label.toLowerCase()}.</PanelNote>
-        {!limitTouched && ol && (
-          <Text size="sm">At the declared limit 1 the engine reports: violated at {sig(ol.violated)} of {sig(ol.n)} written instants
-            {ol.intervals?.[0] ? `, first at t = ${sig(ol.intervals[0][0])} s` : ""}.  Move the limit to re-run.</Text>
-        )}
-        {limitTouched && <RunState run={lim.run} matches={lim.report !== null} what="the rig with the moved limit" />}
-        {limitTouched && lim.report && olLim && (
-          <>
-            <Text size="sm">
-              Limit {sig(olLim.limitHigh)}: violated at {sig(olLim.violated)} of {sig(olLim.n)} written instants
-              {olLim.intervals?.[0] ? `, first at t = ${sig(olLim.intervals[0][0])} s` : ""}; closest approach {sig(olLim.closestApproachFraction, 3)} of the scale.
+            <Text size="xs" c="dimmed">
+              Grey while normal; the one colour appears where the engine&apos;s alarm interval for this element
+              ({(ol.intervals ?? []).map(([a0, b0]) => `${sig(a0)}–${sig(b0)} s`).join(", ") || "none in this run"}) covers the cursor,
+              and the word and the triangle carry the same meaning without the colour.
             </Text>
-            <Group gap={6}>
-              {factsFor(lim.report, "overLimiting").map((k) => <Badge key={k} size="sm" variant="light" color="gray" tt="none">{k}</Badge>)}
-            </Group>
-            <PanelNote>
-              A limit the run always breaks (alwaysViolated) is an alarm that sounds from the first second and teaches the operator to
-              ignore it; one it never approaches (neverApproached) was not exercised by this run; a limit off its own scale
-              (limitOutsideRange) cannot be seen.  Which of these is the limit's fault and which the run's is the judgement the engine leaves to you.
-            </PanelNote>
           </>
-        )}
-      </Panel>
-      <Panel title="An alarm on everything that moves" origin={["engine", "page", "assumption"]}
-        originNote="the alarms active and their intervals: the engine; the onsets per ten minutes: this page's count; the handling rate: an assumption of this page">
-        <Group gap={6} wrap="wrap">
-          {runButton("naive", "Run the naive panel (8 alarms)", benchVariant)}
-          {runButton("minimal", "Run the worked panel (3 alarms)", benchVariant)}
-        </Group>
-        {variantPicker(benchVariant, setBenchVariant, "on the disturbance")}
-        <Box maw={260}>
-          <KnobNumber label="alarms one person can act on in 10 minutes (assumption of this page)"
-            value={rate} min={1} max={20} step={1} onChange={setRate} />
-        </Box>
-        {benchResult(["naive", "minimal"])}
-        {benchOf(["naive", "minimal"]) && bn.report && (
+        );
+      })() : waiting(main, "the rig")}
+    </Panel>
+  );
+
+  const example3 = (
+    <Example n={3} title="Closest approach of the limiting-current ratio on the selected run">
+      {ol && ol.limitHigh !== undefined && ol.max !== undefined && ol.rangeMin !== undefined && ol.rangeMax !== undefined ? (
+        <>
           <Text size="sm">
-            The page counts {onsets.length} alarm onset(s) in the engine's intervals, at most {worst10} inside any ten minutes, against the
-            {" "}{rate} this page assumes a person can act on.  {worst10 > rate
-              ? "More alarms start together than the assumed person can handle: the one that matters is now one of many."
-              : "Within the assumed handling rate."}
+            High limit {sig(ol.limitHigh)}, largest written value {sig(ol.max, 4)}, scale {sig(ol.rangeMin)} to {sig(ol.rangeMax)}:
+            {" "}d = ({sig(ol.limitHigh)} − {sig(ol.max, 4)}) / ({sig(ol.rangeMax)} − {sig(ol.rangeMin)})
+            {" "}= {sig((ol.limitHigh - ol.max) / (ol.rangeMax - ol.rangeMin), 4)}.  The engine reports
+            {" "}closestApproachFraction {sig(ol.closestApproachFraction, 4)}
+            {(ol.closestApproachFraction ?? 0) < 0 ? ", negative: the limit is crossed." : ", positive: the limit is not reached."}
           </Text>
-        )}
-      </Panel>
+          {mark("d is formed from the engine's largest value, limit and scale", mainEngine)}
+        </>
+      ) : pending}
+    </Example>
+  );
 
-      {/* ---- step 6 ---- */}
-      {step(6)}
-      <Panel title="Three stages of one panel" origin={["engine", "page"]}
-        originNote="the facts and the counts: the engine; why each stage was added: this page">
-        <Group gap={6} wrap="wrap">
-          {stages.map((g) => <Box key={g.id}>{runButton(g.id, g.label, "highCurrent")}</Box>)}
-        </Group>
-        {stages.filter((g) => g.id === bench).map((g) => <Text key={g.id} size="sm">{g.why}</Text>)}
-        {benchResult(stages.map((s) => s.id))}
-        <Wide>
-          <Table withTableBorder fz="xs" style={{ minWidth: 300 }}>
-            <Table.Thead><Table.Tr><Table.Th>stage</Table.Th><Table.Th>elements</Table.Th><Table.Th>alarms</Table.Th></Table.Tr></Table.Thead>
-            <Table.Tbody>
-              {stages.map((g) => (
-                <Table.Tr key={g.id}><Table.Td>{g.label}</Table.Td>
-                  <Table.Td>{g.panel.elements.length}</Table.Td>
-                  <Table.Td>{g.panel.elements.filter((e) => e.alarm).length}</Table.Td></Table.Tr>
-              ))}
-            </Table.Tbody>
-          </Table>
-        </Wide>
-        <PanelNote>The counts in the table are what the page wrote into each panel; the run reports the same count back in its summary.</PanelNote>
-      </Panel>
+  // ---- section 4: levels --------------------------------------------------------------
+  const levels = (
+    <Panel title="Three levels of one plant" origin={["engine", "page"]} originNote="alarm state: the engine's intervals; the levels: this chapter's drawing">
+      <SegmentedControl size="xs" value={level} onChange={(x) => setLevel(x as typeof level)}
+        data={[{ value: "overview", label: "Overview" }, { value: "unit", label: "Unit" }, { value: "detail", label: "Detail" }]} />
+      {main.traj && main.report && (() => {
+        const active = main.report.elements.filter((e) => inAlarmAt(e, tNow)).length;
+        if (level === "overview")
+          return (
+            <Wide>
+              <Table withTableBorder fz="sm" style={{ minWidth: 300 }}>
+                <Table.Thead><Table.Tr><Table.Th>unit</Table.Th><Table.Th>state at t = {sig(tNow)} s</Table.Th><Table.Th>active alarms</Table.Th></Table.Tr></Table.Thead>
+                <Table.Tbody><Table.Tr>
+                  <Table.Td>{RIG} (batch electrodialysis)</Table.Td>
+                  <Table.Td><Text span fw={active ? 700 : 400} c={active ? "red.8" : "dimmed"}>{active ? "▲ ABNORMAL" : "○ NORMAL"}</Text></Table.Td>
+                  <Table.Td>{active}</Table.Td>
+                </Table.Tr></Table.Tbody>
+              </Table>
+            </Wide>
+          );
+        if (level === "unit") return <WorkedPanel report={main.report} traj={main.traj} i={ci} />;
+        return <Wall traj={main.traj} i={ci} />;
+      })()}
+      <PanelNote>The plant has one unit here, so the overview has one line; a plant of twenty units has twenty, each a word.</PanelNote>
+    </Panel>
+  );
+  const alarmed = (main.report?.elements ?? []).filter((e) => e.intervals !== undefined);
+  const activeNames = alarmed.filter((e) => inAlarmAt(e, tNow)).map((e) => e.name);
+  const example4 = (
+    <Example n={4} title="Alarms active at the time cursor">
+      {main.report ? (
+        <>
+          <Text size="sm">
+            At t = {sig(tNow)} s, {activeNames.length} of the {alarmed.length} alarmed elements are in alarm
+            {activeNames.length ? `: ${activeNames.join(", ")}` : ""}.  The overview shows the count and a word; the unit level shows the elements.
+          </Text>
+          {mark("an element is in alarm when the cursor lies inside one of the engine's alarm intervals", mainEngine)}
+        </>
+      ) : pending}
+    </Example>
+  );
 
-      {/* ---- step 7 ---- */}
-      {step(7)}
-      <Panel title="The exercise panel" origin={["engine", "page"]}
-        originNote="which defects the engine reports: the panel block; the key: this page">
-        <Group gap={6}>{runButton("defect", "Run the exercise panel", "base")}</Group>
-        {benchResult(["defect"])}
-        <Group><Button size="xs" variant="light" onClick={() => setShowKey((k) => !k)}>{showKey ? "Hide the key" : "Show the key"}</Button></Group>
-        {showKey && (
+  // ---- section 5: the moved limit ------------------------------------------------------
+  const limitCard = (
+    <Panel title="Limit of the limiting-current alarm" origin="engine"
+      originNote="each value is a re-run of the case with the changed panelDict; the facts are the panel block's">
+      <Box maw={420}>
+        <Text size="xs" c="dimmed">High limit on i over i_lim (declared 1; the scale is 0 to 2.5)</Text>
+        <Slider min={0.25} max={3} step={0.25} value={limit} label={(x) => x.toFixed(2)}
+          onChange={(x) => { setLimit(x); setLimitTouched(true); }} aria-label="over-limiting limit" />
+      </Box>
+      <PanelNote>The disturbance is the one selected in the figure of section 1: {v.label.toLowerCase()}.</PanelNote>
+      {limitTouched && waiting(lim, "the rig with the moved limit")}
+    </Panel>
+  );
+  const factRow = (label: string, e: PanelElementReport | undefined, r: PanelReport | null): JSX.Element | null =>
+    e ? (
+      <Table.Tr key={label}>
+        <Table.Td>{label}</Table.Td>
+        <Table.Td>{sig(e.limitHigh)}</Table.Td>
+        <Table.Td>{sig(e.violated)} of {sig(e.n)}</Table.Td>
+        <Table.Td>{e.intervals?.[0] ? `${sig(e.intervals[0][0])} s` : "none"}</Table.Td>
+        <Table.Td>{sig(e.closestApproachFraction, 3)}</Table.Td>
+        <Table.Td>{factsFor(r, "overLimiting").join(", ")}</Table.Td>
+      </Table.Tr>
+    ) : null;
+  const example5 = (
+    <Example n={5} title="Violated instants and alarm onset against the limit of the lamp">
+      {ol ? (
+        <>
           <Wide>
-            <Table withTableBorder withColumnBorders fz="xs" style={{ minWidth: 560 }}>
-              <Table.Thead><Table.Tr><Table.Th>defect</Table.Th><Table.Th>element</Table.Th><Table.Th>seen by</Table.Th><Table.Th>why</Table.Th></Table.Tr></Table.Thead>
+            <Table withTableBorder withColumnBorders fz="xs" style={{ minWidth: 520 }}>
+              <Table.Thead><Table.Tr>
+                <Table.Th>run</Table.Th><Table.Th>high limit</Table.Th><Table.Th>violated instants</Table.Th>
+                <Table.Th>first alarm</Table.Th><Table.Th>closest approach</Table.Th><Table.Th>facts</Table.Th>
+              </Table.Tr></Table.Thead>
               <Table.Tbody>
-                {DEFECTS.map((d) => {
-                  const reported = d.fact && bench === "defect" && bn.report
-                    ? bn.report.facts.some((f) => f.kind === d.fact) : null;
-                  return (
-                    <Table.Tr key={d.id}>
-                      <Table.Td>{d.title}</Table.Td>
-                      <Table.Td><Text span ff="monospace" size="xs">{d.where}</Text></Table.Td>
-                      <Table.Td>{d.fact
-                        ? <>the engine: <Text span ff="monospace" size="xs">{d.fact}</Text>{reported === null ? " (run the panel to see it)" : reported ? " — reported in this run" : " — NOT reported in this run"}</>
-                        : "a person only"}</Table.Td>
-                      <Table.Td>{d.explanation}</Table.Td>
-                    </Table.Tr>
-                  );
-                })}
+                {factRow("declared limit", ol, main.report)}
+                {limitTouched && lim.report && olLim ? factRow("moved limit", olLim, lim.report) : null}
               </Table.Tbody>
             </Table>
           </Wide>
-        )}
-      </Panel>
-
-      <LessonQuiz title="Check your understanding" questions={PANEL_QUIZ} lesson={PANEL_STEPS} />
-
-      <LessonLimits limits={PANEL_LIMITS} />
-      <LessonReferences tool="operator-panels" />
-    </Stack>
-    </Box>
+          <Text size="xs" c="dimmed">
+            alwaysViolated: the alarm sounds from the first written instant and is acknowledged without being read;
+            neverApproached: the run did not exercise the limit; limitOutsideRange: the limit lies off its own scale
+            and cannot be seen.  Whether the limit or the run is at fault is a judgement the engine leaves open.
+          </Text>
+          {mark("the table lists the engine's panel facts of each run", limitTouched ? limEngine : mainEngine)}
+        </>
+      ) : pending}
+    </Example>
   );
+
+  // ---- section 6: alarm rate ---------------------------------------------------------------
+  const nOnsets = nv.report ? alarmOnsets(nv.report) : [];
+  const wOnsets = main.report ? alarmOnsets(main.report) : [];
+  const nWorst = maxOnsetsInWindow(nOnsets, 600);
+  const wWorst = maxOnsetsInWindow(wOnsets, 600);
+  const rateCard = (
+    <Panel title="Alarm onsets against an assumed handling rate" origin={["engine", "page", "assumption"]}
+      originNote="the alarm intervals: the engine; the onsets per ten minutes: this chapter's count; the handling rate: an assumption of this chapter">
+      <Box maw={300}>
+        <KnobNumber label="Alarms one person acts on per 10 minutes (assumed)"
+          value={rate} min={1} max={20} step={1} onChange={setRate} />
+      </Box>
+      <PanelNote>The disturbance is the one selected in the figure of section 1: {v.label.toLowerCase()}.</PanelNote>
+      {waiting(nv, "the naive panel")}
+    </Panel>
+  );
+  const example6 = (
+    <Example n={6} title="Alarm onsets in the worst 600 s window, naive panel and worked panel">
+      {nv.report && main.report ? (
+        <>
+          <Wide>
+            <Table withTableBorder withColumnBorders fz="xs" style={{ minWidth: 420 }}>
+              <Table.Thead><Table.Tr>
+                <Table.Th>panel</Table.Th><Table.Th>alarms declared</Table.Th><Table.Th>onsets</Table.Th>
+                <Table.Th>N_w, w = 600 s</Table.Th><Table.Th>against the assumed rate {rate}</Table.Th>
+              </Table.Tr></Table.Thead>
+              <Table.Tbody>
+                {([
+                  ["naive panel", naive.elements.filter((e) => e.alarm).length, nOnsets.length, nWorst],
+                  ["worked panel", base.elements.filter((e) => e.alarm).length, wOnsets.length, wWorst],
+                ] as const).map(([name, nA, nO, w]) => (
+                  <Table.Tr key={name}><Table.Td>{name}</Table.Td><Table.Td>{nA}</Table.Td><Table.Td>{nO}</Table.Td>
+                    <Table.Td>{w}</Table.Td><Table.Td>{w > rate ? "exceeded: the alarm that matters is one of several that start together" : "within the rate"}</Table.Td></Table.Tr>
+                ))}
+              </Table.Tbody>
+            </Table>
+          </Wide>
+          {mark("the onsets are the starts of the engine's alarm intervals; N_w is counted by the chapter", naiveEngine,
+            "the handling rate of one person is an adjustable assumption of this chapter")}
+        </>
+      ) : pending}
+    </Example>
+  );
+
+  // ---- section 7: growth -------------------------------------------------------------------
+  const growthCard = (
+    <Panel title="Three stages of one panel, on the rectifier-set-too-high run" origin={["engine", "page"]}
+      originNote="the facts and the counts: the engine; why each stage was added: this chapter">
+      <SegmentedControl size="xs" fullWidth orientation="vertical" value={stage.id} onChange={setStageId}
+        data={stages.map((g) => ({ value: g.id, label: g.label }))} style={{ maxWidth: 360 }}
+        aria-label="growth stage" />
+      <Text size="sm">{stage.why}</Text>
+      {waiting(sg, "the panel of this stage")}
+      {sg.report && <FactsList report={sg.report} />}
+    </Panel>
+  );
+  const example7 = (
+    <Example n={7} title="Elements and alarms of each stage">
+      <Wide>
+        <Table withTableBorder fz="xs" style={{ minWidth: 300 }}>
+          <Table.Thead><Table.Tr><Table.Th>stage</Table.Th><Table.Th>elements</Table.Th><Table.Th>alarms</Table.Th></Table.Tr></Table.Thead>
+          <Table.Tbody>
+            {stages.map((g) => (
+              <Table.Tr key={g.id}><Table.Td>{g.label}</Table.Td>
+                <Table.Td>{g.panel.elements.length}</Table.Td>
+                <Table.Td>{g.panel.elements.filter((e) => e.alarm).length}</Table.Td></Table.Tr>
+            ))}
+          </Table.Tbody>
+        </Table>
+      </Wide>
+      <Text size="sm">
+        The selected stage ({stage.label}) is reported by the engine with
+        {" "}{sg.report?.summary?.elements ?? "—"} element(s) and {sg.report?.summary?.alarms ?? "—"} alarm(s), the counts the chapter wrote into its panelDict.
+      </Text>
+      {mark("the table counts the elements and alarms the chapter wrote into each panel; the run reports the same counts", stageEngine)}
+    </Example>
+  );
+
+  // ---- section 8: the audit -----------------------------------------------------------------
+  const auditCard = (
+    <Panel title="The exercise panel and its planted defects" origin={["engine", "page"]}
+      originNote="which defects the engine reports: the panel block; the defect list: this chapter">
+      <Switch size="xs" checked={auditOn} onChange={(e) => setAuditOn(e.currentTarget.checked)}
+        label="Engine run of the exercise panel" />
+      {auditOn && waiting(au, "the exercise panel")}
+      {auditOn && au.report && <FactsList report={au.report} />}
+      <Wide>
+        <Table withTableBorder withColumnBorders fz="xs" style={{ minWidth: 560 }}>
+          <Table.Thead><Table.Tr><Table.Th>defect</Table.Th><Table.Th>element</Table.Th><Table.Th>seen by</Table.Th><Table.Th>why</Table.Th></Table.Tr></Table.Thead>
+          <Table.Tbody>
+            {DEFECTS.map((d) => {
+              const reported = d.fact && auditOn && au.report
+                ? au.report.facts.some((f) => f.kind === d.fact) : null;
+              return (
+                <Table.Tr key={d.id}>
+                  <Table.Td>{d.title}</Table.Td>
+                  <Table.Td><Text span ff="monospace" size="xs">{d.where}</Text></Table.Td>
+                  <Table.Td>{d.fact
+                    ? <>the engine: <Text span ff="monospace" size="xs">{d.fact}</Text>{reported === null ? " (reported when the engine run is on)" : reported ? " — reported in this run" : " — absent from this run"}</>
+                    : "a person only"}</Table.Td>
+                  <Table.Td>{d.explanation}</Table.Td>
+                </Table.Tr>
+              );
+            })}
+          </Table.Tbody>
+        </Table>
+      </Wide>
+      <OriginMark of="engine" run={auditEngine} />
+    </Panel>
+  );
+
+  // ---- the chapter: one section per quantity or method -------------------------------------
+  const bench = (node: ReactNode): Piece => ({ kind: "bench", node });
+  const titleOf = (n: number): string => PANEL_STEPS.find((s) => s.n === n)!.title;
+  const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
+    ({ id, title: titleOf(n), pieces: [{ kind: "step", n }, ...after] });
+  const blocks: LessonBlock[] = [
+    //  The figure stands before its own text: its top is on the first screen.
+    { id: "published-quantities", title: titleOf(1), pieces: [bench(figure), { kind: "step", n: 1 }, bench(example1)] },
+    section("operator-tasks", 2, bench(mapping), bench(example2)),
+    section("display-of-a-value", 3, bench(forms), bench(example3)),
+    section("display-levels", 4, bench(levels), bench(example4)),
+    section("alarm-limits", 5, bench(limitCard), bench(example5)),
+    section("alarm-rate", 6, bench(rateCard), bench(example6)),
+    section("panel-growth", 7, bench(growthCard), bench(example7)),
+    section("panel-audit", 8, bench(auditCard)),
+  ];
+
+  const doc: LessonDoc = {
+    form: "handbook",
+    title: "Operator panels and alarms",
+    question: PANEL_OPENING,
+    openingNumber: (
+      <Group gap={8} wrap="wrap" align="center" data-opening-number="">
+        <Text size="sm">
+          {main.traj && main.report
+            ? <>The selected run of the rig publishes {nCols} series at {nInst} written instants; the panel draws
+              {" "}{main.report.elements.length} elements, with {main.report.summary?.alarms ?? 0} alarms declared.</>
+            : <>The size of the published table and of the panel appears when the engine has run the rig.</>}
+        </Text>
+        <OriginMark of="engine" run={mainEngine} />
+      </Group>
+    ),
+    steps: PANEL_STEPS, quiz: PANEL_QUIZ, limits: PANEL_LIMITS,
+    blocks,
+  };
+  return <LessonDocument tool="operator-panels" doc={doc} />;
 }
