@@ -16,6 +16,63 @@
     "Process safety",
     "Flowsheeting & numerics"
   ],
+  "sections": [
+    {
+      "name": "How Choupo works",
+      "light": "#7a6a58",
+      "dark": "#c9b8a3"
+    },
+    {
+      "name": "Modelling & scale-up",
+      "light": "#8a3fc0",
+      "dark": "#cd9cf0"
+    },
+    {
+      "name": "Thermodynamics",
+      "light": "#4a43d0",
+      "dark": "#a6a3ff"
+    },
+    {
+      "name": "Property data & parameters",
+      "light": "#0b7a75",
+      "dark": "#4fd1c5"
+    },
+    {
+      "name": "Separations & phase equilibria",
+      "light": "#0b78a8",
+      "dark": "#5ec2ee"
+    },
+    {
+      "name": "Heat transfer & energy",
+      "light": "#c2570c",
+      "dark": "#ff9d5c"
+    },
+    {
+      "name": "Reaction engineering",
+      "light": "#b02aa8",
+      "dark": "#f08be8"
+    },
+    {
+      "name": "Hydraulics & control",
+      "light": "#4f6b85",
+      "dark": "#a4bdd6"
+    },
+    {
+      "name": "Process design & economics",
+      "light": "#8a6410",
+      "dark": "#e0b84f"
+    },
+    {
+      "name": "Process safety",
+      "light": "#8a3a22",
+      "dark": "#e07a60"
+    },
+    {
+      "name": "Flowsheeting & numerics",
+      "light": "#6b7a0c",
+      "dark": "#c3d16a"
+    }
+  ],
   "levels": [
     {
       "id": "intro",
