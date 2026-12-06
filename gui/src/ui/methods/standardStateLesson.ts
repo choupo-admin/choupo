@@ -26,63 +26,52 @@ License
     Required legal notices:  see NOTICE
 \*---------------------------------------------------------------------------*/
 
+
 /*---------------------------------------------------------------------------*\
-  standard-state -- enthalpy, the standard state and equilibrium: what the
-  degree sign really means (DEV.md 4c, C32, commissioned 2026-10-03).
+  The text of the chapter "Enthalpy, the standard state and equilibrium"
+  (tool standard-state; C535, docs/design/c535-handbook-chapter.md; the topic
+  was commissioned 2026-10-03, DEV.md 4c C32): the opening paragraph, one step
+  per quantity or relation, the problems and the limits.
 
-  WHERE IT COMES FROM.  A long conversation Vítor had about thermodynamics,
-  starting from the `reaction-enthalpy` page, in which formally correct
-  answers kept introducing symbols before the physical need for them, and
-  each answer made a new confusion.  The questions it has to answer, in his
-  words rendered: does the degree sign mean 1 bar?  Does it also mean 25 °C?
-  How can a standard property serve a process at 150 bar -- is that not
-  assuming an ideal gas?  Why fix the pressure and leave the temperature a
-  variable?  If h depends little on P, how little -- show the numbers.  Is
-  the zero of enthalpy the same thing as the standard state?  Why is
-  equilibrium a minimum of G?  Where does the 1/T² come from?
-
-  THE ORDER IS THE PEDAGOGY, and it is the brief's: FIRST the physical
-  behaviour (how much the enthalpy of real hydrogen moves with temperature
-  against pressure, measured by the engine), THEN the reference curve and its
-  correction, ONLY THEN the degree sign.  Three separate choices are kept
-  apart throughout: the real (T, P) of the system; the standard state used
-  as the thermodynamic reference; the convention that fixes the ZERO of the
-  enthalpy values.  The usual symbols, every one glossed where it appears.
-
-  THE NUMBERS are the ENGINE's, from the witness
+  The relations are written as the engine evaluates them, read in
+  src/thermo/Component.cpp (h_pure_ig, gasLegH_), src/thermo/ThermoPackage.cpp
+  (H_real) and src/propertyOps/PropertyPoint.cpp (the operation of the
+  witness, which publishes H_ig, H_R and H_real).  The numbers of the chapter
+  are not typed here: the figure and the worked examples in
+  StandardStateTool.tsx carry them, from the live run of the witness
   tutorials/props/thermo/standardState01_hydrogen_enthalpy_TP (42
-  `propertyPoint` ops on SRK, golden-pinned), drawn on the page from a live
-  run and never typed into it; the prose below quotes that golden, rounded,
-  and the test holds the prose to the golden.  Beside them the page draws a
-  REFERENCE equation of state fitted to measurements (Leachman et al. 2009,
-  through CoolProp 8.0.0, re-computed by bin/curate/reference_h2_enthalpy.py
-  into the witness's constant/experimental/), with the gap stated: SRK is
-  not hydrogen's own equation, and the residual is where that shows.
+  `propertyPoint` operations on SRK) and from its shipped reference table
+  (Leachman et al. 2009, evaluated with CoolProp 8.0.0 by
+  bin/curate/reference_h2_enthalpy.py).
 \*---------------------------------------------------------------------------*/
 
 import type { LessonStep, LessonLimit } from "./lessonStep.js";
 import type { QuizQuestion } from "./lessonQuiz.js";
 export type { LessonStep, LessonLimit };
 
+/** The opening paragraph: the chapter's summary. */
+export const STANDARD_STATE_OPENING = "The molar enthalpy \\(h\\) of a real gas depends on temperature and, less strongly, "
+  + "on pressure.  The degree sign names a standard state, which fixes a pressure and a reference phase and leaves "
+  + "the temperature free, so a standard property is a function of temperature.  The enthalpy of a stream is the "
+  + "standard (ideal-gas) enthalpy at the stream's temperature plus a residual that the equation of state computes "
+  + "at the stream's temperature and pressure.  The zero of enthalpy is a separate convention, and only differences "
+  + "between states are measurable.  Equilibrium at fixed \\(T\\) and \\(P\\) is the minimum of the Gibbs energy, "
+  + "and the standard Gibbs energy of reaction fixes the equilibrium constant \\(K(T)\\).  The figure is the "
+  + "engine's enthalpy of hydrogen (SRK) from 300 K to 1000 K and from 1 bar to 1000 bar, against a reference "
+  + "equation of state, both measured from the state 300 K and 1 bar.";
+
 export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
   {
     n: 1,
-    title: "How much does the enthalpy really change?",
-    body: "Before any symbol, a measurement.  The chart draws the molar "
-      + "enthalpy of real hydrogen priced by the engine's equation of state "
-      + "(SRK), from 300 to 1000 K and from 1 to 1000 bar, every curve "
-      + "shifted so that the value at 300 K and 1 bar is zero — the same "
-      + "zero for all of them.  Put the temperature on the axis and the "
-      + "curves for the five pressures lie almost on top of one another; "
-      + "put the pressure on the axis and each isotherm climbs a little.  "
-      + "Read two points: at 1 bar, heating from 300 to 1000 K raises the "
-      + "enthalpy by 20.64 kJ/mol; at 300 K, compressing from 1 to 1000 bar "
-      + "at constant temperature raises it by 1.29 kJ/mol (the reference "
-      + "equation of state says 1.38); at 1000 K the same compression adds "
-      + "1.69 (reference 1.73).  So in this range the enthalpy of hydrogen "
-      + "moves far more with temperature than with pressure — but the "
-      + "pressure contribution is not zero, and it is there without any "
-      + "change of temperature.",
+    title: "Enthalpy of a real gas against temperature and pressure",
+    body: "The molar enthalpy of a pure gas is a function of two variables.  Every curve of the figure is "
+      + "measured from one common state, 300 K and 1 bar, so that two curves differ by the amount a change of "
+      + "state changes the enthalpy and by nothing else.  Along an isobar the enthalpy rises with temperature at "
+      + "the rate of the heat capacity.  Along an isotherm it changes with pressure by a smaller amount, which "
+      + "is not zero for a real gas.  The comparison is between two states at the same temperature; it is "
+      + "not a compression, in which the gas also changes temperature.  A percentage of the enthalpy itself is "
+      + "never quoted, because the value of \\(h\\) depends on where its zero was put (the zero of enthalpy "
+      + "below); differences between named states are compared.",
     formula: String.raw`\Delta h = h(T, P) - h(300\,\text{K},\, 1\,\text{bar})`,
     where: [
       { sym: "\\Delta h", means: "the quantity drawn: the enthalpy difference "
@@ -92,97 +81,71 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
       { sym: "T", means: "temperature of the state", unit: "K" },
       { sym: "P", means: "pressure of the state", unit: "bar" },
     ],
-    note: "Two things this comparison is not.  It is not a compression: a "
-      + "compressor heats the gas, and that temperature rise is another "
-      + "problem — the chart compares two states at the same temperature.  And "
-      + "no percentage of the enthalpy itself is quoted anywhere on this page, "
-      + "because the enthalpy's value depends on where its zero was put (step "
-      + "6); only differences between named states are compared.",
   },
   {
     n: 2,
-    title: "A reference curve and a correction",
-    body: "The identity below is trivial and is the whole idea.  If the "
-      + "enthalpy is known along ONE pressure — a reference pressure — the "
-      + "enthalpy at any other pressure is that curve plus the difference "
-      + "between the two pressures at the same temperature.  To approximate "
-      + "is to drop that difference when it is small enough for the "
-      + "calculation at hand (for hydrogen between 1 and 150 bar it is a "
-      + "fraction of a kilojoule per mole against tens for the heating).  To "
-      + "correct is to compute it.  For an ideal gas the difference is "
-      + "exactly zero and the enthalpy depends on temperature alone; for a "
-      + "real gas it depends on both; for liquids and solids the pressure "
-      + "effect is small in many applications, but it is not removed by "
-      + "definition — it is a derivative with a value.",
+    title: "Reference pressure and pressure correction",
+    body: "If the enthalpy is known along one pressure, a reference pressure, the enthalpy at any other pressure "
+      + "is that curve plus the difference between the two pressures at the same temperature.  The identity is "
+      + "trivial.  To approximate is to drop the bracket when it is small against the terms the calculation "
+      + "needs; to correct is to evaluate it.  For an ideal gas the bracket is exactly zero and the enthalpy "
+      + "depends on temperature alone; for a real gas it depends on both variables.  For liquids and solids "
+      + "the pressure effect is small in many applications and is a derivative with a value, not a quantity "
+      + "removed by definition.",
     formula: String.raw`h(T, P) = h(T, P_{\mathrm{ref}}) + \left[\, h(T, P) - h(T, P_{\mathrm{ref}}) \,\right]`,
     where: [
       { sym: "P_{\\mathrm{ref}}", means: "the reference pressure along which the "
-        + "enthalpy is known (1 bar on this page)", unit: "bar" },
+        + "enthalpy is known (1 bar in the figure)", unit: "bar" },
       { sym: "v", means: "(derivation) molar volume", unit: "m³/mol" },
-      { sym: "R", means: "(derivation) gas constant", unit: "kJ/(mol·K)" },
+      { sym: "R", means: "(derivation) gas constant", unit: "J/(mol·K)" },
+      { sym: "\\alpha_P", means: "(derivation) thermal expansion coefficient "
+        + "of the gas at constant pressure", unit: "1/K" },
     ],
     derivation: [
-      { step: "The pressure derivative at constant temperature is a property of "
-          + "the equation of state alone — no change of temperature is involved:",
+      { step: "The pressure derivative of the enthalpy at constant temperature is a property of "
+          + "the equation of state alone:",
         eq: String.raw`\left(\frac{\partial h}{\partial P}\right)_T = v - T \left(\frac{\partial v}{\partial T}\right)_P` },
-      { step: "For an ideal gas the molar volume is RT/P, so the second term is "
-          + "T·(R/P) = v and the two cancel exactly: h depends on T alone.",
+      { step: "For an ideal gas the molar volume is RT/P, the second term equals v, and the two cancel:",
         eq: String.raw`v = \frac{R T}{P} \;\Rightarrow\; v - T\,\frac{R}{P} = 0` },
-      { step: "For a real gas the cancellation is not exact in general.  Write "
-          + "the thermal expansion coefficient α_P = (1/v)(∂v/∂T) at constant "
-          + "P, and the derivative is v(1 − T·α_P): positive where T·α_P < 1, "
-          + "negative where T·α_P > 1, and zero at the states in between — the "
-          + "Joule–Thomson inversion curve.  So zero is not unique to the "
-          + "ideal gas: the ideal gas is the case where it is zero "
-          + "identically, at every state.  Hydrogen above about 200 K has "
-          + "T·α_P < 1, a positive derivative, which is why every isotherm on "
-          + "the chart climbs with pressure.  Integrating this derivative from the reference pressure to "
-          + "P gives the bracket of the identity above." },
+      { step: "For a real gas the cancellation is not exact.  With the thermal expansion coefficient "
+          + "\\(\\alpha_P = (1/v)(\\partial v/\\partial T)_P\\) the derivative is \\(v(1 - T\\alpha_P)\\): positive "
+          + "where \\(T\\alpha_P < 1\\), negative where \\(T\\alpha_P > 1\\), and zero on the Joule–Thomson "
+          + "inversion curve.  Hydrogen above about 200 K has \\(T\\alpha_P < 1\\) and a positive derivative, "
+          + "so each isotherm of the figure rises with pressure.  Integration from the reference pressure "
+          + "to P gives the bracket of the identity." },
     ],
   },
   {
     n: 3,
-    title: "So why does the degree sign appear?",
-    body: "Now, and only now, the symbol.  The degree sign names a rule of "
-      + "reference called the standard state.  The temperature is not part of "
-      + "that rule and must be stated separately — so a standard enthalpy at "
-      + "298.15 K, at 700 K and at 1000 K are three standard properties of the "
-      + "same substance at three temperatures.  The standard pressure in "
-      + "current use is 1 bar; some sources and some programs still use 1 atm, "
-      + "and which one a table uses must be identified.  For a gas the "
-      + "standard state is the pure substance as an ideal gas at the standard "
-      + "pressure — a hypothetical state, which asks nothing of how the real "
-      + "gas at 1 bar behaves.  For a pure liquid or solid it is the pure "
-      + "substance in the stated phase at the standard pressure.  (Solutions "
-      + "have their own standard states; they are not on this page.)",
+    title: "Standard state",
+    body: "The degree sign names a rule of reference, the standard state.  The temperature is not part of the "
+      + "rule and is stated separately: the standard enthalpies at 298.15 K, at 700 K and at 1000 K are three "
+      + "values of one function of temperature.  The standard pressure in current use is 1 bar; some sources "
+      + "still use 1 atm, and the table's convention is identified wherever data from two sources meet.  For a "
+      + "gas the standard state is the pure substance as an ideal gas at the standard pressure, a hypothetical "
+      + "state that rests on no assumption about the real gas at that pressure.  For a pure liquid or solid it "
+      + "is the pure substance in the stated phase at the standard pressure.  Standard states of solutes in "
+      + "solution are outside this chapter.  The real gas at 1 bar and the ideal gas at 1 bar are different "
+      + "states: the first is a state the gas can be in, the second is the rule the tables are built on.",
     formula: String.raw`h^\circ(298.15\,\text{K}), \quad h^\circ(700\,\text{K}), \quad h^\circ(1000\,\text{K})`,
     where: [
       { sym: "h^\\circ", means: "molar enthalpy in the standard state: the pure "
         + "substance at the standard pressure, as an ideal gas if a gas, in its "
-        + "stated phase otherwise — evaluated at the temperature written in the "
+        + "stated phase otherwise, evaluated at the temperature written in the "
         + "argument", unit: "kJ/mol" },
     ],
-    note: "The engine shows the two definitions apart.  The real gas at 1 bar "
-      + "and the ideal gas at 1 bar differ, for hydrogen, by 0.5 J/mol at 300 K "
-      + "and 1.5 J/mol at 733 K — a hair's breadth on this chart, and still not "
-      + "the same definition: one is a state the gas can be in, the other is "
-      + "the rule the tables are built on.",
   },
   {
     n: 4,
-    title: "Why not fix the temperature too?",
-    body: "We could choose 298.15 K as a reference point, and tables do: the "
-      + "formation enthalpies are printed at 298.15 K because a table must be "
-      + "printed at some temperature.  But the standard properties are needed "
-      + "at every temperature a process runs at, so what the symbol names is a "
-      + "function of temperature, not a value.  There is no contradiction "
-      + "between tabulating a value at 298.15 K, having a function defined at "
-      + "every temperature, and using that function in a process at another "
-      + "pressure with the correction of step 2.  The degree sign identifies "
-      + "the standard; the argument says at what temperature it is evaluated.  "
-      + "So when a table says \"standard formation enthalpy at 298.15 K\", "
-      + "where does the temperature come from?  From the column header or "
-      + "the explicit 298.15 K — the degree sign alone does not fix it.",
+    title: "Standard properties as functions of temperature",
+    body: "Formation enthalpies are printed at 298.15 K because a table is printed at one temperature.  A "
+      + "standard property is needed at every temperature a process runs at, so the symbol names a function "
+      + "of temperature, and the tabulated value is one point of it.  Tabulation at 298.15 K, definition at "
+      + "every temperature and use at another pressure through the correction of the second section are "
+      + "consistent with one another.  The degree sign identifies the standard; the argument states the "
+      + "temperature.  A common standard pressure is what allows data from different sources to be combined; "
+      + "another convention would serve if every value and every expression were transformed consistently, "
+      + "which a table mixing 1 atm and 1 bar fails to do.",
     formula: String.raw`\Delta_f H^\circ(298.15\,\text{K}) \;\text{is one value of the function}\; \Delta_f H^\circ(T)`,
     where: [
       { sym: "\\Delta_f H^\\circ", means: "standard enthalpy of formation: the "
@@ -190,58 +153,38 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
         + "in its reference phase, all in their standard states at the temperature "
         + "stated", unit: "kJ/mol" },
     ],
-    note: "A common standard pressure is what lets data from different sources "
-      + "be compared and combined.  Another convention would serve, provided "
-      + "every value and every expression were transformed consistently — "
-      + "which is exactly what a table that silently mixes 1 atm and 1 bar "
-      + "fails to do.",
   },
   {
     n: 5,
-    title: "And if the process is at 150 bar?",
-    body: "Three separate things, kept separate.  The real state: the "
-      + "temperature, pressure and composition of the stream.  The standard "
-      + "property at the same temperature.  The model's correction that takes "
-      + "the standard property to the real one.  For the enthalpy of a gas "
-      + "that is the sum below: the ideal-gas enthalpy, which depends on "
-      + "temperature alone, plus the residual (departure) enthalpy, which the "
-      + "equation of state computes at the real temperature and pressure.  "
-      + "Using an ideal reference does not make the real fluid ideal: the "
-      + "non-ideality enters through the correction.  The witness evaluates "
-      + "hydrogen at the green-ammonia converter's state, 733.15 K and 150 "
-      + "bar: the ideal-gas enthalpy has risen 12.73 kJ/mol since 298.15 K and "
-      + "the residual adds 0.23 kJ/mol (reference 0.26) — 1.8 % of that rise.  "
-      + "Switch the residual off on the panel and that is the error of "
-      + "pretending the gas is ideal at 150 bar.",
+    title: "Real state: ideal-gas part plus residual",
+    body: "Three quantities are kept apart: the real state (temperature, pressure and composition of the "
+      + "stream), the standard property at the same temperature, and the correction that takes the standard "
+      + "property to the real one.  For the enthalpy of a gas the sum below holds: the ideal-gas enthalpy, "
+      + "a function of temperature alone, plus the residual (departure) enthalpy that the equation of state "
+      + "evaluates at the real temperature and pressure.  Referring to the ideal-gas standard state does not "
+      + "make the real fluid ideal; the non-ideality enters through the residual.  Both terms carry the same "
+      + "enthalpy datum, or the sum is meaningless.  For a mixture the residual depends on composition as well "
+      + "as on T and P, and a pure-component correction is not carried over to a mixture by assumption.",
     formula: String.raw`h(T, P) = h^{\mathrm{ig}}(T) + h^{\mathrm{R}}(T, P)`,
     where: [
-      { sym: "h^{\\mathrm{ig}}", means: "ideal-gas molar enthalpy at T — the "
+      { sym: "h^{\\mathrm{ig}}", means: "ideal-gas molar enthalpy at T, the "
         + "standard-state enthalpy of a gas, a function of temperature alone", unit: "kJ/mol" },
       { sym: "h^{\\mathrm{R}}", means: "residual (departure) enthalpy: the real "
-        + "fluid's enthalpy minus the ideal gas's at the same T and P, computed by "
+        + "fluid's enthalpy minus the ideal gas's at the same T and P, evaluated by "
         + "the equation of state", unit: "kJ/mol" },
     ],
-    note: "Both terms must carry the same reference for the enthalpy, or the "
-      + "sum is meaningless (step 6).  For a mixture the residual depends on "
-      + "composition as well as on T and P; a pure-component correction is not "
-      + "carried over to a mixture by assumption.",
   },
   {
     n: 6,
-    title: "The zero of enthalpy is another choice",
-    body: "Only differences of enthalpy are measurable, so the value assigned "
-      + "to any one state is a convention.  Move the zero with the slider on "
-      + "the panel: every curve moves by the same constant and every "
-      + "difference between the same two states is unchanged — the 20.64 and "
-      + "the 1.29 of step 1 do not move.  Four things that share a letter and "
-      + "must not be confused: the molar enthalpy of a state, which depends on "
-      + "the zero; a difference between two states, which does not; the "
-      + "standard enthalpy of a formation reaction, which is a difference "
-      + "between a compound and its elements; and the standard enthalpy of the "
-      + "reaction as written, which is a difference between products and "
-      + "reactants.  In a reacting system the zeros of the species must be "
-      + "consistent with one another, and the derivation shows what "
-      + "\"consistent\" means.",
+    title: "Zero of enthalpy",
+    body: "Only differences of enthalpy are measurable, so the value assigned to any one state is a convention.  "
+      + "Moving the zero by a constant moves every curve of the figure by that constant and leaves every "
+      + "difference between two states unchanged.  Four quantities share a letter and are kept apart: the molar "
+      + "enthalpy of a state, which depends on the zero; a difference between two states, which does not; the "
+      + "standard enthalpy of a formation reaction, a difference between a compound and its elements; and the "
+      + "standard enthalpy of the reaction as written, a difference between products and reactants.  In a "
+      + "reacting system the zeros of the species must be consistent with one another, which the derivation "
+      + "makes precise.",
     formula: String.raw`\Delta_r H^\circ = \sum_i \nu_i\, \Delta_f H_i^\circ`,
     where: [
       { sym: "\\Delta_r H^\\circ", means: "standard enthalpy of the reaction as "
@@ -258,49 +201,37 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
         + "molecule of species i", unit: "—" },
     ],
     derivation: [
-      { step: "Suppose each species' enthalpy zero were moved by its own constant.  "
-          + "The reaction enthalpy would move by the stoichiometric sum of those "
-          + "constants:",
+      { step: "If each species' enthalpy zero is moved by its own constant, the reaction enthalpy moves by "
+          + "the stoichiometric sum of those constants:",
         eq: String.raw`\Delta_r H^\circ \;\to\; \Delta_r H^\circ + \sum_i \nu_i\, c_i` },
-      { step: "That sum vanishes only when the constants are built from a datum "
-          + "the reaction conserves.  The elements are such a datum: write each "
-          + "species' constant as the sum of its atoms' constants, and the atom "
-          + "balance of the reaction makes the stoichiometric sum zero for every "
+      { step: "The sum vanishes when the constants are built from a datum the reaction conserves.  The "
+          + "elements are such a datum: with each species' constant written as the sum of its atoms' "
+          + "constants, the atom balance of the reaction makes the stoichiometric sum zero for every "
           + "reaction at once.",
         eq: String.raw`c_i = \sum_e n_{e,i}\, c_e \;\Rightarrow\; \sum_i \nu_i\, c_i = \sum_e c_e \sum_i \nu_i\, n_{e,i} = 0` },
-      { step: "This is why the formation convention exists: setting every element "
-          + "in its reference phase to zero at 298.15 K is a choice of zeros that "
-          + "no reaction can see.  Moving one species alone is not.  It is a "
-          + "convenient choice, not the only possible one: any shift built "
-          + "from quantities every reaction conserves leaves every reaction "
-          + "enthalpy unchanged, and a scheme outside that class can still "
-          + "work provided its reaction terms are carried consistently." },
+      { step: "The formation convention is such a choice: every element in its reference phase is set "
+          + "to zero at 298.15 K, a choice of zeros that no reaction can detect.  Moving one species alone "
+          + "is detected.  Any shift built from quantities every reaction conserves leaves every reaction "
+          + "enthalpy unchanged, and a scheme outside that class can be used when its reaction terms are "
+          + "carried consistently." },
     ],
   },
   {
     n: 7,
-    title: "What Choupo does — and what any simulator's convention must declare",
-    body: "Choupo prices every stream on the elements datum.  For a gas, or a "
-      + "fluid priced through the equation of state, the formula below is the "
-      + "whole of it (a solid record such as glucose, a liquid or an "
-      + "electrolyte takes another route, ThermoPackage.cpp:1802-1845, and is "
-      + "not covered here): the species' standard formation enthalpy at "
-      + "298.15 K, plus the ideal-gas enthalpy rise from 298.15 K to the "
-      + "stream's temperature, plus the equation of state's residual at the "
-      + "stream's temperature and pressure.  In the source, the first two terms "
-      + "are one function (`Component::h_pure_ig`, src/thermo/Component.cpp:1775, "
-      + "\"ONE implementation of the standard-state enthalpy, not two\"), the "
-      + "residual is added in `ThermoPackage::H_real` "
-      + "(src/thermo/ThermoPackage.cpp:1645), and the `propertyPoint` operation "
-      + "this page runs publishes the two halves and their sum "
-      + "(src/propertyOps/PropertyPoint.cpp:101).  The elements' reference "
-      + "phases are what the tables say they are — graphite for carbon, the "
-      + "liquid for bromine — not all ideal gases.  A tabulated formation "
-      + "enthalpy is therefore never, by itself, the enthalpy of a real "
-      + "stream: it is the first of three terms.  Other programs carry the "
-      + "same three terms under their own conventions, some at 1 atm; the "
-      + "convention must be identified wherever data cross from one to "
-      + "another, never swapped silently.",
+    title: "Enthalpy datum of the engine",
+    body: "The engine prices every stream on the elements datum.  For a gas, or a fluid priced through the "
+      + "equation of state, the formula below is the whole evaluation: the species' standard formation "
+      + "enthalpy at 298.15 K, plus the ideal-gas enthalpy rise from 298.15 K to the stream's temperature, plus "
+      + "the equation of state's residual at the stream's temperature and pressure.  The first two terms are "
+      + "one function, Component::h_pure_ig in src/thermo/Component.cpp, which delegates to the gas leg that "
+      + "h_formation also returns; the residual is added in ThermoPackage::H_real in src/thermo/ThermoPackage.cpp; "
+      + "and the propertyPoint operation of src/propertyOps/PropertyPoint.cpp, which the figure runs, publishes "
+      + "the two halves and their sum as H_ig, H_R and H_real.  A solid record, a liquid or an electrolyte takes "
+      + "another route in ThermoPackage.cpp and is outside this chapter.  The reference phases of the elements "
+      + "are those of the tables (graphite for carbon, liquid for bromine), not all ideal gases.  A tabulated "
+      + "formation enthalpy is therefore the first of three terms and never by itself the enthalpy of a real "
+      + "stream.  Other programs carry the same three terms under their own conventions, some at 1 atm; the "
+      + "convention is identified wherever data cross from one program to another.",
     formula: String.raw`h_i(T, P) = \Delta_f H_i^\circ(298.15\,\text{K}) + \left[\, h_i^{\mathrm{ig}}(T) - h_i^{\mathrm{ig}}(298.15\,\text{K}) \,\right] + h_i^{\mathrm{R}}(T, P)`,
     where: [
       { sym: "h_i", means: "molar enthalpy of species i in the stream, on the "
@@ -310,42 +241,31 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
       { sym: "h_i^{\\mathrm{R}}", means: "residual enthalpy of species i at the "
         + "stream's T and P", unit: "kJ/mol" },
     ],
-    note: "Why nothing is subtracted at the reference: each gas record's "
-      + "formation enthalpy is the ideal gas's — the hypothetical ideal gas at "
-      + "298.15 K — and `h_pure_ig` refuses a record whose reference state is "
-      + "not the gas.  The residual is measured from that same ideal gas at "
-      + "the same temperature, so it vanishes at the reference by "
-      + "construction, and no residual is subtracted at the reference.  A "
-      + "datum tabulated for the real gas at 1 bar would need its own "
-      + "residual, h^R(298.15 K, 1 bar), taken off; for methane on SRK that "
-      + "is about −17 J/mol, small but not zero, and a program that mixes "
-      + "the two conventions is wrong by it.  The ideal-gas term does not "
-      + "depend on pressure at all, so whether a table's standard pressure is "
-      + "1 bar or 1 atm moves an entropy or a Gibbs energy, never an "
-      + "enthalpy.  "
-      + "Because every species is on the one datum, a reactor's energy "
-      + "balance on these enthalpies needs no reaction enthalpy at all — the "
-      + "heat of reaction is already inside the formation terms.  The "
-      + "`reaction-enthalpy` page makes that point with the ammonia converter.",
+    note: "No residual is subtracted at the reference.  Each gas record's formation enthalpy is the ideal gas's, "
+      + "the hypothetical ideal gas at 298.15 K, and h_pure_ig stops on a record whose reference state is not "
+      + "the gas.  The residual is measured from that same ideal gas at the same temperature, so it vanishes at "
+      + "the reference by construction.  A datum tabulated for the real gas at 1 bar would need its own "
+      + "residual, h^R(298.15 K, 1 bar), taken off; for methane on SRK that term is small and not zero, and a "
+      + "program that mixes the two conventions is wrong by it.  The ideal-gas term is independent of pressure, "
+      + "so whether a table's standard pressure is 1 bar or 1 atm moves an entropy or a Gibbs energy and "
+      + "leaves an enthalpy unchanged.  With every species on the one datum, a reactor's energy balance on "
+      + "these enthalpies requires no reaction enthalpy: the heat of reaction is contained in the formation "
+      + "terms, as the chapter on reaction enthalpy shows for the ammonia converter.",
   },
   {
     n: 8,
-    title: "Can I use the reaction enthalpy at 25 °C?",
-    body: "Yes, consistently.  A reactor balance can be organised two ways and "
-      + "both are right when they include the same states and corrections: "
-      + "take the standard reaction enthalpy at 298.15 K and account for the "
-      + "sensible terms that bring reactants and products from 298.15 K to "
-      + "their real temperatures; or evaluate the reaction enthalpy at the "
-      + "reactor temperature by Kirchhoff's law and arrange the sensible terms "
-      + "accordingly.  Using the 298.15 K value is not automatically an error; "
-      + "using it as if it were the value at the reactor temperature is.  For "
-      + "ammonia the engine prices −45.9 kJ per mole of NH₃ at 298.15 K and "
-      + "−53.4 at 773 K (the `reaction-enthalpy` page), and a design that "
-      + "takes the first for the second is 14 % short on the heat released in "
-      + "an isothermal balance, feed and products both at the reactor "
-      + "temperature — but do not carry that percentage to the steam raised or to an "
-      + "adiabatic temperature rise without closing those balances, which "
-      + "carry other terms.",
+    title: "Standard reaction enthalpy at 298.15 K and at the process temperature",
+    body: "A reactor balance can be organised in two ways, and both are correct when they include the same "
+      + "states and corrections.  The first takes the standard reaction enthalpy at 298.15 K and adds the "
+      + "sensible terms that bring reactants and products between 298.15 K and their real temperatures.  The "
+      + "second evaluates the reaction enthalpy at the reactor temperature by Kirchhoff's relation and arranges "
+      + "the sensible terms accordingly.  The 298.15 K value is correct with its sensible terms and "
+      + "under- or over-states the heat of reaction when used alone as the value at the reactor temperature.  "
+      + "The size of that error is specific to the balance (feed and product temperatures, steam raising) and "
+      + "is worked on the reaction enthalpy chapter for ammonia synthesis.  The basis is the reaction as "
+      + "written: multiplying a chemical equation by a number multiplies its standard reaction enthalpy and "
+      + "its standard Gibbs energy by the same number, and a value per mole of reaction differs from a value "
+      + "per mole of product.",
     formula: String.raw`\frac{\mathrm{d}\,\Delta_r H^\circ}{\mathrm{d}T} = \Delta_r c_p^\circ, \qquad \Delta_r H^\circ(T) = \Delta_r H^\circ(T_0) + \int_{T_0}^{T} \Delta_r c_p^\circ\, \mathrm{d}T'`,
     where: [
       { sym: "\\Delta_r c_p^\\circ", means: "standard reaction heat capacity: the "
@@ -354,28 +274,19 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
         + "(298.15 K for a table)", unit: "K" },
       { sym: "T'", means: "the integration variable, a temperature", unit: "K" },
     ],
-    note: "The basis matters: \"per mole of reaction as written\" is not \"per "
-      + "mole of product\".  N₂ + 3 H₂ → 2 NH₃ releases twice what the same "
-      + "equation written per mole of NH₃ does, and multiplying a chemical "
-      + "equation by a number multiplies its standard reaction enthalpy and "
-      + "Gibbs energy by the same number.",
   },
   {
     n: 9,
-    title: "Why equilibrium is a minimum of G (not G = 0)",
-    body: "Four energies, one law.  The internal energy U is what the first law "
-      + "conserves.  The enthalpy adds the pressure-volume term so that heat at "
-      + "constant pressure is a difference of H.  The Helmholtz energy "
-      + "subtracts T·S; the Gibbs energy does the same to H.  None of them is "
-      + "minimised because \"nature minimises energy\".  The second law says "
-      + "the entropy of a system and its surroundings together never decreases "
-      + "in a spontaneous process.  For a closed system held at a temperature "
-      + "and a pressure imposed by reservoirs, with no work other than "
-      + "expansion, that total entropy change is minus the system's Gibbs "
-      + "energy change divided by the temperature — the derivation is four "
-      + "lines.  So at fixed T and P a spontaneous change lowers G, and the "
-      + "stable equilibrium is the minimum of G compatible with the "
-      + "constraints.  That minimum is some number; nothing says it is zero.",
+    title: "Gibbs energy and equilibrium",
+    body: "Four energies are in use.  The internal energy U is conserved by the first law.  The enthalpy adds "
+      + "the pressure-volume term, so that heat at constant pressure is a difference of H.  The Helmholtz "
+      + "energy subtracts T·S from U; the Gibbs energy subtracts T·S from H.  None is minimised because of a "
+      + "principle that nature minimises energy.  The second law states that the entropy of a system and its "
+      + "surroundings together does not decrease in a spontaneous process.  For a closed system at a "
+      + "temperature and a pressure imposed by reservoirs, with expansion work only, the total entropy change "
+      + "is minus the system's Gibbs energy change divided by the temperature.  At fixed T and P a spontaneous "
+      + "change therefore lowers G, and the stable equilibrium is the minimum of G compatible with the "
+      + "constraints.  The value of G at the minimum depends on the datum and is not zero in general.",
     formula: String.raw`H = U + P V, \qquad A = U - T S, \qquad G = H - T S`,
     where: [
       { sym: "U", means: "internal energy", unit: "kJ/mol" },
@@ -390,7 +301,7 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
       { sym: "\\Delta S", means: "(derivation) entropy change of the system", unit: "kJ/(mol·K)" },
       { sym: "\\Delta S_{\\mathrm{surr}}", means: "(derivation) entropy change of the "
         + "surroundings, a reservoir at T", unit: "kJ/(mol·K)" },
-      { sym: "\\Delta H", means: "(derivation) enthalpy change of the system — the heat it "
+      { sym: "\\Delta H", means: "(derivation) enthalpy change of the system, the heat it "
         + "takes in at constant P with expansion work only", unit: "kJ/mol" },
       { sym: "\\Delta G", means: "(derivation) Gibbs energy change of the system", unit: "kJ/mol" },
     ],
@@ -401,36 +312,30 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
           + "minus the heat the system receives, and at constant pressure with "
           + "expansion work only that heat is the system's enthalpy change:",
         eq: String.raw`\Delta S_{\mathrm{surr}} = -\frac{\Delta H}{T}` },
-      { step: "Substitute and multiply by −T (negative, which is why the inequality flips):",
+      { step: "Substitution and multiplication by −T (negative, so that the inequality reverses) give:",
         eq: String.raw`\Delta S_{\mathrm{total}} = \Delta S - \frac{\Delta H}{T} = -\frac{\Delta G}{T} \;\Rightarrow\; \Delta G \le 0` },
-      { step: "Equality is equilibrium: no further change at fixed T and P can "
-          + "lower G.  G itself is whatever the datum makes it.  What is zero, "
-          + "for a reaction whose species are all present and that can run "
-          + "either way, is its first-order change: ΔrG = 0.  At a boundary — "
-          + "a species or a phase absent — a displacement can go one way only "
-          + "(forming the absent one), and the minimum asks only that G not "
-          + "fall along it: ΔrG ≥ 0 for forming it, with either the amount "
-          + "zero or ΔrG = 0.  That is a stability test, not an equality, and "
-          + "the solid-carbon example on the Declared pathways page is one: "
-          + "graphite forms only where the gas would have a carbon activity "
-          + "above one." },
+      { step: "Equality is equilibrium: no further change at fixed T and P lowers G.  What vanishes, "
+          + "for a reaction whose species are all present and that can run either way, is the first-order "
+          + "change \\(\\Delta_r G = 0\\).  At a boundary, with a species or a phase absent, a displacement can "
+          + "go one way only, and the minimum requires only that G not fall along it: "
+          + "\\(\\Delta_r G \\ge 0\\) for forming the absent one, with either the amount zero or "
+          + "\\(\\Delta_r G = 0\\).  That condition is a stability test and an inequality; solid carbon on the "
+          + "Declared pathways page is an instance, with graphite forming only where the gas has a carbon "
+          + "activity above one." },
     ],
   },
   {
     n: 10,
-    title: "Where the 1/T² comes from: three relations, kept apart",
-    body: "Three derivatives with respect to temperature, three different "
-      + "subjects.  Kirchhoff (step 8) says how the standard reaction enthalpy "
-      + "changes with temperature.  Gibbs–Helmholtz says how the standard "
-      + "reaction Gibbs energy divided by T changes — and that derivative is "
-      + "the reaction enthalpy over T squared.  Van 't Hoff says how the "
-      + "thermodynamic equilibrium constant changes, and it is Gibbs–Helmholtz "
-      + "read through the definition of K: the 1/T² is the same one.  K here "
-      + "is dimensionless, defined through activities; for a real gas the "
-      + "activity is the fugacity over the standard pressure, so a K computed "
-      + "from standard properties does not oblige anyone to treat the real "
-      + "mixture as ideal — the fugacity coefficients carry the non-ideality, "
-      + "exactly as the residual enthalpy did in step 5.",
+    title: "Temperature dependence of the equilibrium constant",
+    body: "Three derivatives with respect to temperature belong to three different quantities.  Kirchhoff's "
+      + "relation gives the change of the standard reaction enthalpy.  The Gibbs–Helmholtz relation gives the "
+      + "change of the standard reaction Gibbs energy divided by T, which is minus the reaction enthalpy over "
+      + "\\(T^2\\).  The van 't Hoff relation gives the change of the thermodynamic equilibrium constant and is "
+      + "the Gibbs–Helmholtz relation read through the definition of K; the \\(1/T^2\\) is the same.  K is "
+      + "dimensionless and defined through activities.  For a real gas the activity is the fugacity over the "
+      + "standard pressure, so a K computed from standard properties does not require the real mixture to be "
+      + "ideal: the fugacity coefficients carry the non-ideality, as the residual enthalpy does in the "
+      + "enthalpy of a stream.",
     formula: String.raw`\frac{\mathrm{d}\,\Delta_r H^\circ}{\mathrm{d}T} = \Delta_r c_p^\circ, \qquad \frac{\mathrm{d}}{\mathrm{d}T}\!\left(\frac{\Delta_r G^\circ}{T}\right) = -\frac{\Delta_r H^\circ}{T^2}, \qquad \frac{\mathrm{d} \ln K}{\mathrm{d}T} = \frac{\Delta_r H^\circ}{R\,T^2}`,
     where: [
       { sym: "\\Delta_r G^\\circ", means: "standard Gibbs energy of the reaction as "
@@ -450,11 +355,9 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
       { sym: "y_i", means: "(derivation) mole fraction of species i in the gas", unit: "—" },
     ],
     derivation: [
-      { step: "The equilibrium constant is defined from the standard Gibbs energy "
-          + "of reaction:",
+      { step: "The equilibrium constant is defined from the standard Gibbs energy of reaction:",
         eq: String.raw`\Delta_r G^\circ = -R T \ln K \;\Rightarrow\; \ln K = -\frac{1}{R}\,\frac{\Delta_r G^\circ}{T}` },
-      { step: "Differentiate with respect to T and use Gibbs–Helmholtz for the "
-          + "right-hand side — van 't Hoff is one substitution away:",
+      { step: "Differentiation with respect to T and the Gibbs–Helmholtz relation give the van 't Hoff relation:",
         eq: String.raw`\frac{\mathrm{d} \ln K}{\mathrm{d}T} = -\frac{1}{R}\,\frac{\mathrm{d}}{\mathrm{d}T}\!\left(\frac{\Delta_r G^\circ}{T}\right) = \frac{\Delta_r H^\circ}{R\,T^2}` },
       { step: "Away from equilibrium the reaction Gibbs energy is the standard one "
           + "plus RT times the logarithm of the reaction quotient; at equilibrium "
@@ -462,74 +365,66 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
         eq: String.raw`\Delta_r G = \Delta_r G^\circ + R T \ln Q, \qquad Q = \prod_i a_i^{\nu_i}` },
       { step: "For a gas the activity is the fugacity over the standard pressure, "
           + "and the fugacity is the partial pressure times the fugacity "
-          + "coefficient the equation of state computes:",
+          + "coefficient that the equation of state evaluates:",
         eq: String.raw`a_i = \frac{f_i}{p^\circ} = \frac{\varphi_i\, y_i\, P}{p^\circ}` },
     ],
   },
 ];
+
+// ---- the problems -----------------------------------------------------------
 
 export const STANDARD_STATE_QUIZ: readonly QuizQuestion[] = [
   {
     id: "h0-at-700", steps: [3, 4],
     q: "Can a standard enthalpy be evaluated at 700 K?",
     options: ["Yes", "No"], correct: 0,
-    feedback: "The degree sign fixes the standard state — the standard pressure "
-      + "and the reference phase — and says nothing about temperature.  A "
-      + "standard property is a function of temperature; the table's 298.15 K "
-      + "is one value of it (steps 3 and 4).",
+    feedback: "The degree sign fixes the standard state, the standard pressure and the reference phase, "
+      + "and states nothing about temperature.  A standard property is a function of temperature; the "
+      + "table's 298.15 K is one value of it (standard state; standard properties as functions of temperature).",
   },
   {
     id: "standard-at-150bar", steps: [5],
-    q: "Does using a standard property in a calculation at 150 bar oblige you "
-      + "to assume an ideal gas?",
+    q: "Does the use of a standard property in a calculation at 150 bar require the gas to be treated as ideal?",
     options: ["Yes", "No"], correct: 1,
-    feedback: "The standard property is the reference; the equation of state "
-      + "adds the residual at the real temperature and pressure.  Dropping the "
-      + "residual is the approximation — and for hydrogen at the converter it "
-      + "is 0.23 kJ/mol against a 12.7 kJ/mol sensible rise (step 5).",
+    feedback: "The standard property is the reference; the equation of state adds the residual at the real "
+      + "temperature and pressure.  Dropping the residual is the approximation, and the example of the "
+      + "converter's state gives its size (real state: ideal-gas part plus residual).",
   },
   {
     id: "pressure-affects-h", steps: [1, 2],
-    q: "At constant temperature, does pressure leave the enthalpy of a real gas "
-      + "unchanged?",
+    q: "At constant temperature, does pressure leave the enthalpy of a real gas unchanged?",
     options: ["Yes", "No — it can change it"], correct: 1,
-    feedback: "The isothermal derivative of h with respect to P is v − T(∂v/∂T) "
-      + "at constant P: identically zero for an ideal gas, and zero for a "
-      + "real fluid only at particular states (the Joule–Thomson inversion "
-      + "curve).  For hydrogen from 1 to "
-      + "1000 bar at 300 K the engine prices +1.29 kJ/mol, the reference "
-      + "equation +1.38 (steps 1 and 2).",
+    feedback: "The isothermal derivative of h with respect to P is v − T(∂v/∂T) at constant P: identically "
+      + "zero for an ideal gas, and zero for a real fluid only at particular states (the Joule–Thomson "
+      + "inversion curve).  The examples of the first two sections give the engine's and the reference "
+      + "equation's values for hydrogen.",
   },
   {
     id: "zero-shift", steps: [6],
-    q: "Does moving the zero of the enthalpy change the energy needed to take "
-      + "a gas from one state to another?",
+    q: "Does moving the zero of the enthalpy change the energy needed to take a gas from one state to another?",
     options: ["Yes", "No"], correct: 1,
-    feedback: "Every value moves by the same constant, so every difference "
-      + "between two states is unchanged — the panel's slider shows it (step "
-      + "6).  What a shift can corrupt is a reaction enthalpy, if the species' "
-      + "zeros are moved inconsistently.",
+    feedback: "Every value moves by the same constant, so every difference between two states is unchanged "
+      + "(zero of enthalpy).  A shift can corrupt a reaction enthalpy when the species' zeros are moved "
+      + "inconsistently.",
   },
   {
     id: "g-zero", steps: [9, 10],
     q: "At equilibrium, is G equal to zero?",
     options: ["Yes", "No"], correct: 1,
-    feedback: "At fixed T and P the stable equilibrium is the minimum of G "
-      + "compatible with the constraints.  Its value is whatever the datum "
-      + "makes it; what vanishes, for a reaction whose species are all "
-      + "present and free to move either way, is the change of G — ΔrG = 0, "
-      + "not G = 0.  For a species or phase that is absent, the condition is "
-      + "an inequality instead (steps 9 and 10).",
+    feedback: "At fixed T and P the stable equilibrium is the minimum of G compatible with the constraints.  "
+      + "Its value is whatever the datum makes it; what vanishes, for a reaction whose species are all "
+      + "present and free to move either way, is the change of G, \u0394rG = 0.  For an absent species or "
+      + "phase the condition is an inequality (Gibbs energy and equilibrium).",
   },
   {
     id: "298-in-700-balance", steps: [8],
-    q: "Is using the standard reaction enthalpy at 298.15 K in a balance on a "
-      + "reactor at 700 K necessarily wrong?",
+    q: "Is the use of the standard reaction enthalpy at 298.15 K in a balance on a reactor at 700 K "
+      + "necessarily wrong?",
     options: ["Yes", "No"], correct: 1,
-    feedback: "Not if the sensible terms that take reactants and products from "
-      + "298.15 K to their real temperatures are included: that route and the "
-      + "Kirchhoff route give the same answer.  What is wrong is taking the "
-      + "298.15 K value as the value at 700 K (step 8).",
+    feedback: "The 298.15 K value is correct when the sensible terms that take reactants and products between "
+      + "298.15 K and their real temperatures are included: that route and the Kirchhoff route give the same "
+      + "answer.  The error is to take the 298.15 K value as the value at 700 K (standard reaction enthalpy "
+      + "at 298.15 K and at the process temperature).",
   },
 ];
 
@@ -537,36 +432,33 @@ export const STANDARD_STATE_LIMITS: readonly LessonLimit[] = [
   {
     id: "one-substance-one-phase",
     title: "One pure gas, one phase",
-    body: "Every number on this page is hydrogen's, in the gas phase.  A "
-      + "mixture's residual depends on composition and a liquid's pressure "
-      + "dependence has a different size; neither is drawn here, and the "
-      + "standard states of solutions are not discussed.",
+    body: "Every number of the chapter is hydrogen's, in the gas phase.  A mixture's residual depends on "
+      + "composition and a liquid's pressure dependence has a different size; the chapter draws neither, and "
+      + "the standard states of solutes in solution are outside it.",
   },
   {
     id: "srk-is-a-model",
-    title: "SRK is a model of hydrogen, not hydrogen",
-    body: "The ideal-gas part the engine prices agrees with the reference "
-      + "equation of state to a few joules per mole across the whole range; the "
-      + "residual does not — SRK is 6 % below the reference at 300 K and 1000 "
-      + "bar, a third below at 300 K and 100 bar, and 11 % below at the "
-      + "converter's state.  The page draws both and states the gap rather than "
-      + "tuning anything.  Measured before SRK was chosen: Peng-Robinson is "
-      + "worse here and gets the sign of the 100 bar residual wrong at 300 K.",
+    title: "SRK against the reference equation",
+    body: "The ideal-gas part of the engine agrees with the reference equation of state to a few joules per "
+      + "mole across the range; the residual differs, because SRK is a general cubic equation and the "
+      + "reference is fitted to hydrogen's own measurements.  The figure draws both and states the gap, as "
+      + "the largest disagreement of the residuals on the grid, without tuning either.  Peng–Robinson, "
+      + "measured before SRK was chosen, is further from the reference here and gives the wrong sign of the "
+      + "residual at 100 bar and 300 K.",
   },
   {
     id: "reference-is-an-implementation",
-    title: "The reference is CoolProp's implementation of Leachman 2009",
-    body: "The reference values were re-computed here with CoolProp 8.0.0 "
-      + "(bin/curate/reference_h2_enthalpy.py), not read back from the paper's "
-      + "own tables, and they sit on CoolProp's default reference state for "
-      + "hydrogen — which is why the page shifts both sets to a common zero "
-      + "before drawing them and compares only differences.",
+    title: "Reference values",
+    body: "The reference values were re-computed with CoolProp 8.0.0 (bin/curate/reference_h2_enthalpy.py) "
+      + "from the equation of Leachman et al. (2009), not read from the paper's own tables, and they carry "
+      + "CoolProp's default reference state for hydrogen.  Both sets are therefore shifted to a common zero "
+      + "before they are drawn, and only differences are compared.",
   },
   {
     id: "no-study",
-    title: "No measured study of this confusion",
-    body: "The page answers the questions one engineer asked in one long "
-      + "conversation.  Whether they are the questions most students ask is "
-      + "not measured by anything here.",
+    title: "Scope of the chapter",
+    body: "The chapter treats the relations between the standard state, the enthalpy datum and the equilibrium "
+      + "constant that arise when a table is used in a process calculation.  It reports no measurement of "
+      + "which of them readers find difficult.",
   },
 ];
