@@ -1308,7 +1308,7 @@ LESSON_ABSENCE_UNCLASSIFIED = {
     "gui/src/ui/methods/pumpSystemLesson.ts": 5,
     "gui/src/ui/methods/rayleighLesson.ts": 3,
     "gui/src/ui/methods/reactorLadderLesson.ts": 3,
-    "gui/src/ui/methods/registry.ts": 15,
+    "gui/src/ui/methods/registry.ts": 14,
     "gui/src/ui/methods/relaxationLesson.ts": 7,
     "gui/src/ui/methods/runLog.ts": 16,
     "gui/src/ui/methods/runLogLesson.ts": 5,

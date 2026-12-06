@@ -166,7 +166,7 @@ describe("the settled-architecture claims", () => {
   });
 
   it("hands off to the trust page rather than duplicating it", () => {
-    expect(SRC).toContain("When a property database lies to you");
+    expect(SRC).toContain("Consistency of property data");
     expect(prose(SRC)).toContain("sources disagree");
   });
 });

@@ -21,7 +21,7 @@ An EduTool explains one method on worked examples and sets the method's answer b
 - **What is a temperature?** (`what-is-temperature`, introductory): See what temperature really decides: the direction of heat.
 - **What is entropy?** (`what-is-entropy`, introductory): Balance entropy on two blocks: transfer in, generation never negative.
 - **Exergy** (`what-is-exergy`, core): Exergy of heat and of a stream, its destruction, second-law efficiency.
-- **How do we know a thermometer is right?** (`thermometer-trust`, core): Judge when a thermometer reading deserves your trust.
+- **How do we know a thermometer is right?** (`thermometer-trust`, core): When a thermometer reading can be trusted.
 - **Mixture models by the information they require (NRTL · UNIFAC · COSMO-SAC · PC-SAFT)** (`four-ways-mixture`, advanced): Liquid-mixture models, ordered by the information each requires about a pair.
 - **COSMO-SAC, derived (σ-profiles → activity coefficient)** (`cosmo-sac-theory`, advanced): Follow COSMO-SAC from sigma-profile to activity coefficient.
 - **Local-composition models (Wilson · NRTL · UNIQUAC)** (`local-composition`, advanced): Wilson, NRTL and UNIQUAC: the equations as the engine evaluates them.
@@ -37,7 +37,7 @@ An EduTool explains one method on worked examples and sets the method's answer b
 - **Where do properties come from? (estimation, Joback)** (`property-origins`, core): Trace each property value to measured, fitted or estimated.
 - **Where to find property data** (`property-data-sources`, introductory): Find a property datum and decide whether it may be published.
 - **From molecules to properties: the open tools** (`open-molecular-tools`, advanced): Find the open program that answers a question about a molecule.
-- **When a property database lies to you** (`property-trust`, core): Test a property record for consistency before you believe it.
+- **Consistency of property data** (`property-trust`, core): Consistency tests of a property record before it is used.
 - **Binary parameters from measured data** (`database-to-parameters`, advanced): Regress an NRTL pair on measured bubble points, and grade it.
 - **From a sentence to a decision: fit, test, verdict** (`sentence-to-decision`, advanced): Walk one request from a sentence to a defensible decision.
 - **Pair parameters from the solubility of a solid** (`sle-pair`, advanced): Fit an NRTL pair to how much solid a solvent dissolves.
@@ -98,7 +98,7 @@ An EduTool explains one method on worked examples and sets the method's answer b
 - **Reaction enthalpy and temperature (Kirchhoff)** (`reaction-enthalpy`, core): Move a reaction enthalpy across temperature with Kirchhoff.
 - **Limiting reactant and feed ratio in a recycle loop** (`limiting-reactant`, introductory): Find the limiting reactant in a recycle loop's two ratios.
 - **Equilibrium landscapes (what an approach can reach)** (`equilibrium-landscapes`, core): Read what equilibrium can reach from thermicity and mole change.
-- **Declared pathways (equilibrium over the reactions you allow)** (`declared-pathways`, advanced): Compare equilibrium over every pathway against the reactions you allow.
+- **Declared pathways (equilibrium over the declared reactions)** (`declared-pathways`, advanced): Equilibrium over every pathway against the declared reactions.
 - **Synthesis gas: one gas, many products** (`syngas`, core): See what H2/CO ratio and carbon content make syngas good for.
 - **Ignition / extinction (Van Heerden)** (`vanheerden`, core): Find the three steady states of one reactor and its ignition.
 - **Catalyst pellet (Thiele modulus)** (`thiele`, core): Watch concentration collapse inside a pellet as the Thiele modulus grows.
@@ -107,7 +107,7 @@ An EduTool explains one method on worked examples and sets the method's answer b
 
 - **Centrifugal pump in its system** (`pump-system`, core): System curve, pump curve, operating point, NPSH and flow control.
 - **Gas compression: work, head, efficiency and staging** (`compression`, core): Gas compression: head, efficiencies, discharge temperature, real gas, staging.
-- **How a plant tells you something is wrong** (`fault-diagnosis`, core): Find what is wrong with a plant from its measurements.
+- **Fault detection and diagnosis** (`fault-diagnosis`, core): Find what is wrong with a plant from its measurements.
 - **Where to put a control loop** (`loop-placement`, core): Count valves, hold the inventory, pair loops by relative gain.
 - **Compressor selection** (`compressor-choice`, core): Type from inlet volume flow and pressure ratio; sections, limits, datasheet.
 - **Control valves: installed characteristic and gain** (`control-valve`, core): Flow coefficient, authority, installed characteristic, gain and choking of a valve.
@@ -135,11 +135,11 @@ An EduTool explains one method on worked examples and sets the method's answer b
 - **What a plant costs to run, and when it pays** (`plant-running-cost`, core): Turn balances and investment into a cost of production and verdict.
 - **Where to build it, what to make, and what it sells for** (`site-process-price`, core): Rank sites and processes before the cost pages begin.
 - **How a batch plant is organised: lots, campaigns and the Gantt chart** (`campaign-plan`, core): Move a live Gantt chart: lots, campaigns, limiting stage and hours.
-- **From the calculated to the bought** (`calculated-to-bought`, core): Round an exchanger, pipe and driver up to what you can buy.
+- **From the calculated to the bought** (`calculated-to-bought`, core): Exchanger, pipe and driver rounded up to a purchasable size.
 
 ### Process safety
 
-- **Process safety: remove the hazard before you add a layer** (`process-safety`, introductory): Remove the hazard before you pile protective layers on it.
+- **Process safety: inherent safety and layers of protection** (`process-safety`, introductory): Removal of the hazard before protective layers are added.
 - **Designing for overpressure: scenarios, devices and relief sizing** (`overpressure`, core): Pick the credible overpressure scenario that sizes a relief device.
 - **Pool-fire radiation and the distance it sets** (`pool-fire`, core): Compute how far a pool fire's radiation reaches.
 - **How tall must the stack be? Gaussian plume dispersion** (`stack-dispersion`, core): Find the stack height that keeps ground concentration under a limit.

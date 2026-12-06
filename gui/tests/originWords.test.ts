@@ -83,8 +83,8 @@ describe("origin words: words mode speaks the student's words", () => {
   it("engine, live", () => {
     const t = text(html("words", { of: "engine", run: { ...LIVE, busy: true } }));
     expect(t).toContain("computed now by Choupo");
-    expect(t).toContain("case dryer04_two_rooms, in your browser");
-    expect(t).toContain("changes when you move: the humid room's humidity");
+    expect(t).toContain("case dryer04_two_rooms, run in the browser");
+    expect(t).toContain("changes with: the humid room's humidity");
     expect(t).toContain("updating");
   });
   it("engine, stored: told apart from live", () => {
@@ -108,12 +108,12 @@ describe("origin words: words mode speaks the student's words", () => {
     expect(text(html("words", { of: "assumption", assumed: "an efficiency of 75 %" })))
       .toContain("assumed: an efficiency of 75 %");
     expect(text(html("words", { of: "assumption", set: ["the humid room's humidity"] })))
-      .toContain("you set: the humid room's humidity");
+      .toContain("set by the controls: the humid room's humidity");
   });
-  it("engine + assumption says it is computed from what you set", () => {
+  it("engine + assumption says it is computed from the controls", () => {
     const t = text(html("words", { of: ["engine", "assumption"], run: LIVE,
       set: ["the humid room's humidity"], assumed: "k_Y 0.05 kg/(m2 s)" }));
-    expect(t).toContain("computed now by Choupo, from what you set");
+    expect(t).toContain("computed now by Choupo from the controls");
     expect(t).toContain("(the humid room's humidity)");
     expect(t).toContain("assumed: k_Y 0.05");
   });

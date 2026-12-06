@@ -259,11 +259,11 @@ export const METHOD_PATHS: MethodPath[] = [
     steps: [
       { tool: "property-origins", why: "Measured, fitted or estimated: how an estimate is made and what it costs." },
       { tool: "property-data-sources", why: "Where a measured value is found, how it is cited, and whether it may be published." },
-      { tool: "property-trust", why: "Test a record against itself before you believe it." },
+      { tool: "property-trust", why: "Consistency of a property record, tested before it is used." },
       { tool: "local-composition", why: "The models whose binary parameters the data fix: Wilson, NRTL, UNIQUAC." },
       { tool: "least-squares", why: "How a parameter is fitted to measurements, and what the fit can and cannot tell." },
       { tool: "database-to-parameters", why: "A ThermoML block becomes an NRTL pair: the curation pipeline's rule, run by the engine in the browser." },
-      { tool: "sentence-to-decision", why: "One worked example, from a request in plain language to a decision you can defend: the data, the fit, the held-out test and the verdict in context." },
+      { tool: "sentence-to-decision", why: "One worked example, from a request in plain language to a decision that can be defended: the data, the fit, the held-out test and the verdict in context." },
       { tool: "sle-pair", why: "Fit a pair to how much solid dissolves, and see which end of the composition range solubility fixes." },
       { tool: "salt-mixing", why: "Fit Pitzer mixing parameters to a measured two-salt solubility curve, and hold other temperatures out." },
       { tool: "four-ways-mixture", why: "Mixture models by the information each requires, compared on measured data." },
@@ -281,7 +281,7 @@ export const METHOD_PATHS: MethodPath[] = [
       { tool: "limiting-reactant", why: "Feed ratios and the limiting reactant once a recycle closes the loop." },
       { tool: "levenspiel", why: "Sizing: the PFR integral against the CSTR rectangle for the same conversion." },
       { tool: "approach-to-equilibrium", why: "How close a reactor can get to equilibrium, and what a Gibbs reactor assumes." },
-      { tool: "declared-pathways", why: "Equilibrium over the reactions you allow, against every pathway the species permit." },
+      { tool: "declared-pathways", why: "Equilibrium over the declared reactions, against every pathway the species permit." },
       { tool: "vanheerden", why: "The hazard: heat generated against heat removed gives three steady states and an ignition." },
     ],
   },
@@ -302,7 +302,7 @@ export const METHOD_PATHS: MethodPath[] = [
     intro: "From why a recycle is iterated to how the cut is chosen: relaxation, Wegstein, and the tear.",
     steps: [
       { tool: "relaxation", why: "Why a recycle must be iterated, and how a step factor tames an oscillating loop but never a runaway one." },
-      { tool: "wegstein", why: "The same factor, chosen for you per variable from the last two passes, on a tear that holds a flow and a temperature." },
+      { tool: "wegstein", why: "The same factor, chosen per variable from the last two passes, on a tear that holds a flow and a temperature." },
       { tool: "tear-streams", why: "Which stream to cut in the first place: the engine detects every cycle and leaves the cut to the author." },
     ],
   },
@@ -615,7 +615,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  metrology and the epistemology after the engineering -- split out so
     //  nobody has to cross the philosophy of science to learn to interrogate
     //  a Pt100.
-    id: "thermometer-trust", level: "core", blurb: "Judge when a thermometer reading deserves your trust.", label: "How do we know a thermometer is right?",
+    id: "thermometer-trust", level: "core", blurb: "When a thermometer reading can be trusted.", label: "How do we know a thermometer is right?",
     discipline: "Thermodynamics",
     kind: "notes", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
@@ -734,7 +734,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  page, teaching the right words in the wrong place: the ladder's
     //  subject is not what a temperature is, it is when a database can be
     //  believed.
-    id: "property-trust", level: "core", blurb: "Test a property record for consistency before you believe it.", label: "When a property database lies to you",
+    id: "property-trust", level: "core", blurb: "Consistency tests of a property record before it is used.", label: "Consistency of property data",
     discipline: "Property data & parameters",
     kind: "notes", status: "live",
     origins: ["engine", "page", "reference"],
@@ -771,14 +771,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     discipline: "Property data & parameters",
     kind: "notes", status: "live",
     origins: ["engine", "page", "reference"],
-    teaches: "How a request in plain language becomes a fit, a test and a "
-      + "decision, on methanol and water: what the sentence leaves out, the "
-      + "two measured series and where each point came from, the fit with "
-      + "its partition and its band declared before it, the held-out test "
-      + "with fit and held-out points drawn apart and the residual of every "
-      + "point against its condition, how independent the test is, the "
-      + "verdict read for this test set, this range and this property, and "
-      + "the sentence you would sign.",
+    teaches: "How a request in plain language becomes a fit, a test and a decision, on methanol and water: what the sentence leaves out, the two measured series and where each point came from, the fit with its partition and its band declared before it, the held-out test with fit and held-out points drawn apart and the residual of every point against its condition, how independent the test is, the verdict read for this test set, this range and this property, and the conclusion that can be signed.",
     theory: "ch:fittable",
   },
   {
@@ -973,16 +966,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     discipline: "Heat transfer & energy",
     kind: "notes", status: "live",
     origins: ["reference"],
-    teaches: "Where to start when the problem stops being 'solve this flash' "
-      + "and becomes 'what equipment do I even choose?' -- twenty-six "
-      + "chapters of process-design heuristics, from flowsheet structure and "
-      + "reactor type through separation trains, membranes, solids, "
-      + "exchangers and pinch to hydraulics, relief and cost, each one click "
-      + "from the chapter that states it.  And the posture that makes a "
-      + "heuristic useful rather than dangerous: a rule is a starting bet, "
-      + "not a verdict, this simulator is glass-box so you can falsify it in "
-      + "an afternoon, and anything that could touch safety follows the "
-      + "named standard instead.",
+    teaches: "Process-design heuristics for the choice of equipment: twenty-six chapters of process-design heuristics, from flowsheet structure and reactor type through separation trains, membranes, solids, exchangers and pinch to hydraulics, relief and cost, each one click from the chapter that states it.  And the posture that makes a heuristic useful rather than dangerous: a rule is a starting bet, not a verdict, this simulator is glass-box so that a rule can be tested against it in an afternoon, and anything that could touch safety follows the named standard instead.",
     //  The Theory Guide derives no heuristic, so Help lands on its MAP
     //  (which chapter derives what) -- an index for an index.  It used to
     //  carry "ch:gibbs-reactor", copied from the entry above (C277).
@@ -1298,19 +1282,10 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  textbooks read at the page; the diagnosis literature is named only.
   {
     id: "fault-diagnosis", level: "core", blurb: "Find what is wrong with a plant from its measurements.",
-    label: "How a plant tells you something is wrong",
+    label: "Fault detection and diagnosis",
     discipline: "Hydraulics & control", kind: "construction", status: "live",
     origins: ["page", "reference", "assumption"],
-    teaches: "Fault detection and diagnosis from a true story: a dehumidifier that "
-      + "cooled a house every 4.5 hours.  Pick the observation that separates the "
-      + "explanations, diagnose with conserved quantities (absolute humidity, mass) "
-      + "rather than state-dependent ones, let redundancy expose a biased sensor, "
-      + "and beware a controller that measures its own effect.  Then limits and "
-      + "alarms, residuals (a tank balance, a fouling exchanger against a shifted "
-      + "thermometer, a pump off its curve), data reconciliation with the global "
-      + "chi-square and measurement tests on a splitter, time signatures, and "
-      + "control charts.  Every plant is a toy computed in the page; it ends with "
-      + "seeded challenges with a hidden fault for you to name.",
+    teaches: "Fault detection and diagnosis from a true story: a dehumidifier that cooled a house every 4.5 hours.  Pick the observation that separates the explanations, diagnose with conserved quantities (absolute humidity, mass) rather than state-dependent ones, let redundancy expose a biased sensor, and beware a controller that measures its own effect.  Then limits and alarms, residuals (a tank balance, a fouling exchanger against a shifted thermometer, a pump off its curve), data reconciliation with the global chi-square and measurement tests on a splitter, time signatures, and control charts.  Every plant is a toy computed in the page; it ends with seeded challenges with a hidden fault to be named.",
     //  The Theory Guide has no fault-diagnosis or reconciliation chapter yet;
     //  the nearest real destination is the dynamic tank's mass balance, which
     //  the page's tank example is.
@@ -1330,14 +1305,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     label: "Where to put a control loop",
     discipline: "Hydraulics & control", kind: "construction", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "How many things a plant lets you hold (independent valves against "
-      + "variables), why the inventory is held first and what the engine does "
-      + "when it is not, and how to choose which valve holds which variable: "
-      + "the steady-state gain matrix is measured from three engine runs of a "
-      + "jacketed reactor with a level, the relative gain array is computed "
-      + "from it, and the recommended pairing and the swapped one are both run "
-      + "so you see a loop that cannot work. Then the order of the valves: "
-      + "inventory, throughput, quality.",
+    teaches: "The number of variables a plant can hold (independent valves against variables), why the inventory is held first and what the engine does when it is not, and how to choose which valve holds which variable: the steady-state gain matrix is measured from three engine runs of a jacketed reactor with a level, the relative gain array is computed from it, and the recommended pairing and the swapped one are both run, so that a loop that cannot work is shown. Then the order of the valves: inventory, throughput, quality.",
     theory: "ch:dyn-cstr",
   },
   //  COMMISSIONED (C263, built C510): "which compressor, and how far can I turn
@@ -1421,18 +1389,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     label: "When the fast obeys the slow: separation of time scales",
     discipline: "Modelling & scale-up", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "Which variables of a stiff model can stop being integrated: those "
-      + "whose time scale is short against the slow one, replaced by the relation "
-      + "that makes their own rate zero, with an error that falls with the ratio of "
-      + "the two time scales.  Three case studies, each a guess, the engine running "
-      + "the full and the reduced model, and a slider that makes the fast part slower "
-      + "until the reduction fails: a small tank behind a big one (the small tank as "
-      + "a quasi-steady unit), a fast equilibrium feeding a slow step (one pool at "
-      + "k K/(1+K)) and a reactive intermediate (a rate law in the stable species), "
-      + "the last the same equation as the first.  The cost of the full model "
-      + "counted from the integrator, the reduced law counted against the full one, "
-      + "and its validity window at your tolerance -- which is why engineering "
-      + "correlations are simple.",
+    teaches: "Which variables of a stiff model can stop being integrated: those whose time scale is short against the slow one, replaced by the relation that makes their own rate zero, with an error that falls with the ratio of the two time scales.  Three case studies, each a guess, the engine running the full and the reduced model, and a slider that makes the fast part slower until the reduction fails: a small tank behind a big one (the small tank as a quasi-steady unit), a fast equilibrium feeding a slow step (one pool at k K/(1+K)) and a reactive intermediate (a rate law in the stable species), the last the same equation as the first.  The cost of the full model counted from the integrator, the reduced law counted against the full one, and its validity window at a stated tolerance -- which is why engineering correlations are simple.",
     theory: "ch:stiff-ode",
   },
   //  COMMISSIONED 2026-11-21 (DEV.md 4c C462), the owner's question: "como e que os
@@ -1537,17 +1494,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "reference"],
     theory: "ch:residue-curves",
-    teaches: "The residue curve as the path of a simple still's pot, "
-      + "dx/dxi = x - y*, with the boiling temperature rising along it; the "
-      + "singular points (pure components and azeotropes) as unstable "
-      + "nodes, stable nodes and saddles, read from the temperatures around "
-      + "them and from the eigenvalues of the Jacobian; the distillation "
-      + "boundaries out of the saddles and the regions they separate; the "
-      + "lever rule and the direct and indirect limiting splits of a feed you "
-      + "place; and how a heavy entrainer, a decanter, a pressure change or a "
-      + "recycle gets round a boundary -- on NRTL maps the engine computes "
-      + "for five ternaries, with each pair's fit grade shown, a pressure "
-      + "control, and published azeotropes beside the engine's.",
+    teaches: "The residue curve as the path of a simple still's pot, dx/dxi = x - y*, with the boiling temperature rising along it; the singular points (pure components and azeotropes) as unstable nodes, stable nodes and saddles, read from the temperatures around them and from the eigenvalues of the Jacobian; the distillation boundaries out of the saddles and the regions they separate; the lever rule and the direct and indirect limiting splits of a placed feed; and how a heavy entrainer, a decanter, a pressure change or a recycle gets round a boundary -- on NRTL maps the engine computes for five ternaries, with each pair's fit grade shown, a pressure control, and published azeotropes beside the engine's.",
   },
   //  C501 (2026-11-25): column design for a REAL mixture, the ideal one as its
   //  control.  Four cards: feasibility (the lever rule and the azeotrope), the
@@ -1729,22 +1676,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     label: "Equilibrium landscapes (what an approach can reach)",
     discipline: "Reaction engineering", kind: "notes", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "That an ideal-gas equilibrium landscape is fixed by two signs "
-      + "you can read off the reaction — the thermicity (van 't Hoff) and "
-      + "the mole change (pressure) — and the engine draws the five cases "
-      + "of that table from the same Gibbs kernel; that a temperature "
-      + "approach is a HORIZONTAL move along the curve whose effect is the "
-      + "local slope, so one magnitude is a large shortfall on ammonia and "
-      + "nothing on a combustion plateau; that the sign is assigned per "
-      + "cell from the feed's OVERALL thermicity, so a minor endothermic "
-      + "product inside an exothermic feed (thermal NO) is moved BEYOND its "
-      + "equilibrium — the GLOBAL caveat as a curve; and that the three "
-      + "overall routes to fixed nitrogen — a sugar as the electron donor, "
-      + "water as the donor, hydrogen as the donor — price on ONE formation "
-      + "surface with every species on a declared standard state "
-      + "(`reactionGibbs`), the biological routes carrying no H₂ at all; the "
-      + "equilibrium limit and the extent bookkeeping transfer to an enzyme, "
-      + "the temperature approach does not.",
+    teaches: "That an ideal-gas equilibrium landscape is fixed by two signs read off the reaction — the thermicity (van 't Hoff) and the mole change (pressure) — and the engine draws the five cases of that table from the same Gibbs kernel; that a temperature approach is a HORIZONTAL move along the curve whose effect is the local slope, so one magnitude is a large shortfall on ammonia and nothing on a combustion plateau; that the sign is assigned per cell from the feed's OVERALL thermicity, so a minor endothermic product inside an exothermic feed (thermal NO) is moved BEYOND its equilibrium — the GLOBAL caveat as a curve; and that the three overall routes to fixed nitrogen — a sugar as the electron donor, water as the donor, hydrogen as the donor — price on ONE formation surface with every species on a declared standard state (`reactionGibbs`), the biological routes carrying no H₂ at all; the equilibrium limit and the extent bookkeeping transfer to an enzyme, the temperature approach does not.",
     theory: "sec:gibbs-maps",
   },
   //  COMMISSIONED 2026-09-27 (C11), in the architect's words: "assume
@@ -1758,8 +1690,8 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  nothing, because nothing in the tree documents a catalyst's
   //  selectivity.
   {
-    id: "declared-pathways", level: "advanced", blurb: "Compare equilibrium over every pathway against the reactions you allow.",
-    label: "Declared pathways (equilibrium over the reactions you allow)",
+    id: "declared-pathways", level: "advanced", blurb: "Equilibrium over every pathway against the declared reactions.",
+    label: "Declared pathways (equilibrium over the declared reactions)",
     discipline: "Reaction engineering", kind: "notes", status: "live",
     origins: ["engine", "assumption"],
     teaches: "That \"equilibrium\" answers two different questions: a "
@@ -2150,13 +2082,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     discipline: "Flowsheeting & numerics", kind: "construction",
     status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "A recycle has no first unit, so one stream must be assumed -- "
-      + "and WHICH one is decided by the order you declared the units in, "
-      + "not by how many loops you can see.  Move a unit and watch the "
-      + "streams flip from forward to backward, watch the tear count fall "
-      + "when a reorder lets one cut open two cycles, and then read Choupo's "
-      + "own refusal when the declaration is withdrawn: it finds the cycle, "
-      + "names every unit on it, and still will not choose the cut for you.",
+    teaches: "A recycle has no first unit, so one stream must be assumed -- and WHICH one is decided by the order in which the units are declared, not by the number of visible loops.  Move a unit and watch the streams flip from forward to backward, watch the tear count fall when a reorder lets one cut open two cycles, and then read Choupo's own refusal when the declaration is withdrawn: it finds the cycle, names every unit on it, and does not choose the cut.",
     theory: "ch:newton-tears",
   },
   {
@@ -2165,16 +2091,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     discipline: "Flowsheeting & numerics", kind: "construction",
     status: "live",
     origins: ["page", "assumption"],
-    teaches: "Why a simulator is full of matrices: every Newton step solves "
-      + "J dx = -F.  Seven steps in lay language, each a picture first and "
-      + "a small figure you drag: two rulers crossing (the step), "
-      + "elimination and LU as its RECEIPT (keep it, reuse it for a new "
-      + "right-hand side), a tiny pivot losing every digit, the wobbly "
-      + "table of an ill-conditioned system, why a column's block-"
-      + "tridiagonal Jacobian is cheap, the bowl of a positive-definite "
-      + "matrix (and the saddle when it fails), and steepest descent's "
-      + "zigzag against conjugate gradient.  Every claim about the engine "
-      + "carries the file and line it was read at.",
+    teaches: "Why a simulator is full of matrices: every Newton step solves J dx = -F.  Seven steps in lay language, each a picture first and a small figure with a control: two rulers crossing (the step), elimination and LU as its RECEIPT (keep it, reuse it for a new right-hand side), a tiny pivot losing every digit, the wobbly table of an ill-conditioned system, why a column's block-tridiagonal Jacobian is cheap, the bowl of a positive-definite matrix (and the saddle when it fails), and steepest descent's zigzag against conjugate gradient.  Every claim about the engine carries the file and line it was read at.",
     theory: "ch:linear-algebra-without-pain",
   },
   {
@@ -2183,15 +2100,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     discipline: "Flowsheeting & numerics", kind: "construction",
     status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "A recycle is a fixed-point problem, and direct substitution "
-      + "converges only when the loop gain is below 1 in magnitude.  Take "
-      + "only a fraction w of each step and the slope becomes 1 - w + w a: "
-      + "a small w tames an oscillating loop, and NO w rescues a runaway one. "
-      + "Drag the gain and the factor on four live figures -- the cobweb, "
-      + "the error per pass for direct, relaxed, Wegstein and Newton, the "
-      + "(a, w) map -- then watch the real process03_recycle solved under "
-      + "recycleRelaxation.  Wegstein is the same formula with the factor "
-      + "chosen for you; Newton uses the whole slope and a line search.",
+    teaches: "A recycle is a fixed-point problem, and direct substitution converges only when the loop gain is below 1 in magnitude.  Take only a fraction w of each step and the slope becomes 1 - w + w a: a small w tames an oscillating loop, and NO w rescues a runaway one. Drag the gain and the factor on four live figures -- the cobweb, the error per pass for direct, relaxed, Wegstein and Newton, the (a, w) map -- then watch the real process03_recycle solved under recycleRelaxation.  Wegstein is the same formula with the factor chosen by the method; Newton uses the whole slope and a line search.",
     theory: "ch:relaxation",
   },
   {
@@ -2199,14 +2108,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     discipline: "Flowsheeting & numerics", kind: "construction",
     status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "How one accelerator serves a tear vector holding a molar flow, "
-      + "a set of mole fractions and a temperature at once: it never compares "
-      + "them.  Each variable gets its OWN secant slope and its own "
-      + "coefficient, both dimensionless, both unchanged if you re-express "
-      + "the variable -- and the page lets you check that on screen.  The "
-      + "price is drawn beside it: n scalar secants are blind to the coupling "
-      + "Newton's Jacobian sees, and the convergence TEST, unlike the step, "
-      + "is not scale-free.",
+    teaches: "How one accelerator serves a tear vector holding a molar flow, a set of mole fractions and a temperature at once: it never compares them.  Each variable gets its OWN secant slope and its own coefficient, both dimensionless, both unchanged when the variable is re-expressed -- and the page checks that on screen.  The price is drawn beside it: n scalar secants are blind to the coupling Newton's Jacobian sees, and the convergence TEST, unlike the step, is not scale-free.",
     theory: "ch:wegstein",
   },
   {
@@ -2355,16 +2257,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     discipline: "How Choupo works", kind: "notes",
     status: "live",
     origins: ["engine", "page"],
-    teaches: "Where a run's log goes and how loud it is (verbosity 0 to 4, "
-      + "measured), then the log itself, read on real runs in the browser: "
-      + "the header and what was assembled, a unit's Newton iterations, a "
-      + "convergence verdict in five numbers, a recycle whose units stay "
-      + "quiet until the tear converges, the balances, and the two blocks at "
-      + "the end.  Every line is coloured by the marker the engine printed "
-      + "it with, and a click names the line of the engine that printed it. "
-      + "And the three messages a student must tell apart -- an advisory, a "
-      + "divergence, a refusal -- with the exit codes 0, 1 and 2 and what "
-      + "each asks you to do.",
+    teaches: "Where a run's log goes and how loud it is (verbosity 0 to 4, measured), then the log itself, read on real runs in the browser: the header and what was assembled, a unit's Newton iterations, a convergence verdict in five numbers, a recycle whose units stay quiet until the tear converges, the balances, and the two blocks at the end.  Every line is coloured by the marker the engine printed it with, and a click names the line of the engine that printed it. And the three messages a student must tell apart -- an advisory, a divergence, a refusal -- with the exit codes 0, 1 and 2 and what each requires.",
     //  The same Theory Guide chapter as the first page: the architecture a
     //  run walks through, which is what its log narrates.
     theory: "ch:sm-architecture",
@@ -2381,17 +2274,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     discipline: "Process design & economics", kind: "notes",
     status: "live",
     origins: ["page", "reference", "assumption"],
-    teaches: "How an owner buys a process design in stages separated by "
-      + "gates (Front-End Loading, FEL), with FEED / basic engineering as "
-      + "the engineering work inside FEL-3, and why sources number the "
-      + "stages differently; what each stage decides, at what simulation "
-      + "fidelity, with which deliverables and which AACE 18R-97 estimate "
-      + "class; the range of ranges drawn as overlapping bands around your "
-      + "own point estimate; why separated bands are sufficient, not "
-      + "necessary, to choose between two options (correlated errors, the "
-      + "difference estimated directly, expected cost and risk); and where "
-      + "Choupo stands at "
-      + "each stage, from the ammonia ladder to the ammonia base case.",
+    teaches: "How an owner buys a process design in stages separated by gates (Front-End Loading, FEL), with FEED / basic engineering as the engineering work inside FEL-3, and why sources number the stages differently; what each stage decides, at what simulation fidelity, with which deliverables and which AACE 18R-97 estimate class; the range of ranges drawn as overlapping bands around a point estimate; why separated bands are sufficient, not necessary, to choose between two options (correlated errors, the difference estimated directly, expected cost and risk); and where Choupo stands at each stage, from the ammonia ladder to the ammonia base case.",
     //  The Theory Guide's discounted-cash-flow section: the appraisal the
     //  estimate class qualifies, and its own warning that a DCF inherits
     //  every uncertainty upstream of it.
@@ -2404,8 +2287,8 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  bubble points (bubble01), the two C57 feasibility loops and Z at each
   //  converter feed (relief01).  Corrected twice on reviews Vitor relayed.
   {
-    id: "process-safety", level: "intro", blurb: "Remove the hazard before you pile protective layers on it.",
-    label: "Process safety: remove the hazard before you add a layer",
+    id: "process-safety", level: "intro", blurb: "Removal of the hazard before protective layers are added.",
+    label: "Process safety: inherent safety and layers of protection",
     discipline: "Process safety", kind: "notes",
     status: "live",
     origins: ["engine", "page", "reference", "assumption"],
@@ -2504,18 +2387,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     status: "live",
     origins: ["engine", "page", "reference", "assumption"],
     theory: "ch:stack-dispersion",
-    teaches: "How tall a stack must be so the gas it emits reaches the "
-      + "ground diluted enough: the Gaussian plume with the ground's "
-      + "reflection derived as an image source, Pasquill's six weather "
-      + "classes from Turner's day-and-night key, Briggs' spread curves for "
-      + "open country and town, Briggs' buoyant plume rise, the ground "
-      + "maximum and where it falls, and the least stack height for a limit "
-      + "you declare, beside the good-engineering-practice height against "
-      + "building downwash. Four live figures: the class picker, the plume "
-      + "in side view with its image, the ground concentration of all six "
-      + "classes, and a plan view with a fence. The flue gas of a Gibbs "
-      + "reactor is read from a run. Which coefficients were read and which "
-      + "were not is stated on the page.",
+    teaches: "How tall a stack must be so the gas it emits reaches the ground diluted enough: the Gaussian plume with the ground's reflection derived as an image source, Pasquill's six weather classes from Turner's day-and-night key, Briggs' spread curves for open country and town, Briggs' buoyant plume rise, the ground maximum and where it falls, and the least stack height for a declared limit, beside the good-engineering-practice height against building downwash. Four live figures: the class picker, the plume in side view with its image, the ground concentration of all six classes, and a plan view with a fence. The flue gas of a Gibbs reactor is read from a run. Which coefficients were read and which were not is stated on the page.",
   },
   //  COMMISSIONED 2026-10-21 (DEV.md 4c C136): "Regista isto para fazer no
   //  Sabado porque e muito importante" -- secondary containment, the bund a
@@ -2688,20 +2560,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     discipline: "Process design & economics", kind: "notes",
     status: "live",
     origins: ["page", "reference", "assumption"],
-    teaches: "The importance of economic appraisal, contractual robustness and "
-      + "downside analysis, read from risks and outcomes recorded in public "
-      + "documents on a world-scale PTA plant: why the price of PTA, the "
-      + "paraxylene it is made from and the conversion cost are analysed "
-      + "together, with the spread as the central measure of the margin; a "
-      + "capital cost stated seven times with different perimeters; an "
-      + "offtake contract whose 450 kt/yr is a maximum, not a guaranteed "
-      + "purchase, against a 700 kt/yr plant; a simplified pre-tax, "
-      + "unfinanced appraisal you move, with its break-even spread and a "
-      + "tornado, labelled an illustrative teaching scenario; the risks the "
-      + "lender's risk department recorded, each read as risk identified, "
-      + "condition recommended, what the documents record about the decision, "
-      + "and later outcome; and ten loss and price figures, each defined, "
-      + "that overlap and must not be added.",
+    teaches: "The importance of economic appraisal, contractual robustness and downside analysis, read from risks and outcomes recorded in public documents on a world-scale PTA plant: why the price of PTA, the paraxylene it is made from and the conversion cost are analysed together, with the spread as the central measure of the margin; a capital cost stated seven times with different perimeters; an offtake contract whose 450 kt/yr is a maximum, not a guaranteed purchase, against a 700 kt/yr plant; a simplified pre-tax, unfinanced appraisal with controls, with its break-even spread and a tornado, labelled an illustrative teaching scenario; the risks the lender's risk department recorded, each read as risk identified, condition recommended, what the documents record about the decision, and later outcome; and ten loss and price figures, each defined, that overlap and must not be added.",
     theory: "ch:economics",
   },
   //  COMMISSIONED 2026-10-24 (DEV.md 4c C140), with two addenda and two
@@ -2804,16 +2663,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     discipline: "Process design & economics", kind: "notes",
     status: "live",
     origins: ["page", "assumption"],
-    teaches: "Eight mistakes that recur in a plant-design economics "
-      + "chapter -- a sold quantity that is not the plant's production, a "
-      + "break-even on another revenue than the NPV's, tax charged on sales "
-      + "instead of taxable income, a royalty outside its patent window, "
-      + "three working capitals that differ by an order of magnitude, a "
-      + "discount rate mistaken for the cause of an IRR, a utility bill in "
-      + "the wrong units, an undeclared cost per square metre -- each as the "
-      + "wrong and the right calculation side by side on the same editable "
-      + "inputs, with what Choupo does about it read from the engine, and "
-      + "where it does nothing, the statement that you must check it.",
+    teaches: "Eight mistakes that recur in a plant-design economics chapter -- a sold quantity that is not the plant's production, a break-even on another revenue than the NPV's, tax charged on sales instead of taxable income, a royalty outside its patent window, three working capitals that differ by an order of magnitude, a discount rate mistaken for the cause of an IRR, a utility bill in the wrong units, an undeclared cost per square metre -- each as the wrong and the right calculation side by side on the same editable inputs, with what Choupo does about it read from the engine, and where it does nothing, the statement that it must be checked by hand.",
     theory: "ch:economics",
   },
   {
@@ -2908,16 +2758,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     status: "live",
     theory: "sec:campaign-ledger",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "How a plant makes several products in lots: the stages of a "
-      + "train, the lot as the unit QC releases, the cycle of each stage and "
-      + "the limiting one, parallel units in and out of phase, campaigns and "
-      + "changeovers against the year's available hours, a continuous spray "
-      + "dryer inside a lot regime, and the order of two or three products "
-      + "with cleans that depend on the direction. A toy plant redraws its "
-      + "Gantt chart as you move the sliders, and the plans the engine "
-      + "published for an apalutamide and a donepezil plant are drawn with "
-      + "the same bars. One train and no stores; the order is listed, never "
-      + "optimised.",
+    teaches: "How a plant makes several products in lots: the stages of a train, the lot as the unit QC releases, the cycle of each stage and the limiting one, parallel units in and out of phase, campaigns and changeovers against the year's available hours, a continuous spray dryer inside a lot regime, and the order of two or three products with cleans that depend on the direction. A toy plant redraws its Gantt chart with the sliders, and the plans the engine published for an apalutamide and a donepezil plant are drawn with the same bars. One train and no stores; the order is listed, never optimised.",
   },
   //  WHICH SOLVENT, OR WHICH SOLVENT MIXTURE (2026-10-21, DEV.md 4c C128,
   //  Vitor: the student PREDICTS the best composition before the curve is
@@ -2958,17 +2799,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  sizer.  The minimum pipe bore, the rating at the student's margin and the
   //  cover test are the page's arithmetic and say so.
   {
-    id: "calculated-to-bought", level: "core", blurb: "Round an exchanger, pipe and driver up to what you can buy.",
+    id: "calculated-to-bought", level: "core", blurb: "Exchanger, pipe and driver rounded up to a purchasable size.",
     label: "From the calculated to the bought",
     discipline: "Process design & economics", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "That a calculation yields a minimum specification and a purchase yields a size: "
-      + "a condenser designed by the engine with a margin you set and a stock of tube lengths "
-      + "and shells the case declares, the calculated, required and bought areas side by side "
-      + "with the cost priced on the bought one; the margin as a decision about an uncertainty "
-      + "you must name, with the cheapest swept margin that covers it; the pipe's next nominal "
-      + "size and the flow area it adds over the smallest bore the velocity window allows; and "
-      + "the compressor driver's margin with a frame ladder you declare.",
+    teaches: "That a calculation yields a minimum specification and a purchase yields a size: a condenser designed by the engine with a set margin and a stock of tube lengths and shells the case declares, the calculated, required and bought areas side by side with the cost priced on the bought one; the margin as a decision about a named uncertainty, with the cheapest swept margin that covers it; the pipe's next nominal size and the flow area it adds over the smallest bore the velocity window allows; and the compressor driver's margin with a declared frame ladder.",
     theory: "sec:hx-bought",
   },
   //  COMMISSIONED 2026-11-25 (DEV.md 4c C511): a plate-and-frame press has a

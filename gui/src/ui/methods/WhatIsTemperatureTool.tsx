@@ -697,7 +697,7 @@ export function WhatIsTemperatureTool(): JSX.Element {
             engine, why platinum’s melting point cannot carry a tenth of a
             degree, and the historical/epistemological story (Regnault,
             Wedgwood, Hasok Chang’s <em>Inventing Temperature</em>).
-            <br />• <em>When a property database lies to you</em> — the
+            <br />• <em>Consistency of property data</em> — the
             boiling-point ladder, checked live by the engine: a water record
             that disagrees with itself by 0.70 K and a glycerol correlation
             that misses by a factor of 19, and the discipline of testing a

@@ -236,7 +236,7 @@ export function DeclaredPathwaysTool(): JSX.Element {
       <Stack gap="md" style={{ maxWidth: 940, margin: "0 auto" }}>
         <Box>
           <Title order={4}>
-            Declared pathways: equilibrium along the reactions you allow
+            Declared pathways: equilibrium over the declared reactions
           </Title>
           <Text size="sm" c="dimmed" mt={4}>
             Assume equilibrium — but declare which reaction pathways are the

@@ -120,14 +120,14 @@ export function OriginMark({ of, note, run, arithmetic, assumed, set }: {
     const fromSet = kinds.includes("assumption") && (set?.length ?? 0) > 0;
     switch (k) {
       case "engine":
-        if (run?.mode === "live") return fromSet ? "computed now by Choupo, from what you set" : "computed now by Choupo";
+        if (run?.mode === "live") return fromSet ? "computed now by Choupo from the controls" : "computed now by Choupo";
         if (run?.mode === "recorded") return "stored result of case";
         return ORIGIN_WORDS.engine;
       case "page": return arithmetic ? `${ORIGIN_WORDS.page} ${open ? "\u25BE" : "\u25B8"}` : ORIGIN_WORDS.page;
       case "reference": return ORIGIN_WORDS.reference;
       case "assumption":
         if (assumed) return "assumed:";
-        if (set && set.length > 0) return "you set:";
+        if (set && set.length > 0) return "set by the controls:";
         return ORIGIN_WORDS.assumption;
     }
   };
@@ -135,8 +135,8 @@ export function OriginMark({ of, note, run, arithmetic, assumed, set }: {
   const detail: string[] = [];
   if (words && kinds.includes("engine") && run) {
     if (run.mode === "live") {
-      detail.push(`case ${run.case}, in your browser`);
-      if (run.responds && run.responds.length > 0) detail.push(`changes when you move: ${run.responds.join(", ")}`);
+      detail.push(`case ${run.case}, run in the browser`);
+      if (run.responds && run.responds.length > 0) detail.push(`changes with: ${run.responds.join(", ")}`);
       if (run.busy) detail.push("updating\u2026");
     } else {
       detail.push(`${run.case} (engine ${run.commit})`);

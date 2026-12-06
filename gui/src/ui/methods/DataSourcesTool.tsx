@@ -339,7 +339,7 @@ export function DataSourcesTool(): JSX.Element {
           </Anchor>{" "}(how an estimate is made).  Next:{" "}
           <Anchor component="button" type="button"
             onClick={() => setActiveMethodTool("property-trust")}>
-            When a property database lies to you
+            Consistency of property data
           </Anchor>{" "}(testing a record before you believe it), and later{" "}
           <i>{NEXT_PAGE_NAME}</i>{" "}(not yet written).
         </Text>

@@ -713,7 +713,7 @@ export function OverpressureTool(): JSX.Element {
           Back to{" "}
           <Anchor component="button" type="button"
             onClick={() => setActiveMethodTool("process-safety")}>
-            Process safety: remove the hazard before you add a layer
+            Process safety: inherent safety and layers of protection
           </Anchor>{" "}for the cooling-failure scenario, the accumulation and
           the criticality classes this vent is the barrier for.
         </Text>

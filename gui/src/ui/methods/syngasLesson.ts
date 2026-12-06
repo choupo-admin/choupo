@@ -343,7 +343,7 @@ export const SYNGAS_STEPS: readonly LessonStep[] = [
       + "pressure is read from the feed, EquilibriumReactor.cpp:63.",
     leadsTo: {
       tool: "declared-pathways",
-      toolLabel: "Declared pathways (equilibrium over the reactions you allow)",
+      toolLabel: "Declared pathways (equilibrium over the declared reactions)",
       stepTitle: "why the shift reactor may not make methane",
       body: "Told every species, a Gibbs reactor at the low-temperature-shift "
         + "temperature would turn this gas into methane; the shift is the "

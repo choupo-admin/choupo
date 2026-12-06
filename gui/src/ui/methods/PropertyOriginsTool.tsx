@@ -416,7 +416,7 @@ export function PropertyOriginsTool(): JSX.Element {
             ))}
           </Box>
           <Text size="xs" c={INK} mt={6}>
-            The neighbouring page “When a property database lies to you”
+            The neighbouring page “Consistency of property data”
             picks up from here: what to do when two sources disagree.  This
             one is about the step before — knowing which kind of number you
             are holding at all.
