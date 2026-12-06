@@ -13,14 +13,11 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  The pump-and-system lesson.  Its arithmetic claims are RECOMPUTED from the
-  witness case's OWN sweep CSV rather than quoted, because a page that says
-  "friction grows roughly as the square of the flow" beside a run where it
-  does not is a page teaching against its own engine.
-
-  The honesty claims are checked the same way, against the SOURCE: the lesson
-  says the engine computes no NPSH of either kind, and that sentence is
-  worthless unless something fails the day one appears.
+  The chapter "Centrifugal pump in its system" (C535, the handbook form).
+  Its arithmetic claims are RECOMPUTED from the witness case's own sweep CSV
+  and from the committed goldens of the two cases it runs; its statements
+  about the engine are checked against the SOURCE they were read in, so the
+  day the engine changes, the sentence fails here.
 \*---------------------------------------------------------------------------*/
 
 import { readFileSync, readdirSync, statSync } from "node:fs";
@@ -29,10 +26,13 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
+import { applyScalarOverride } from "../src/case/methodRun.js";
 import {
   DEFAULT_PUMP_KNOBS, findOperatingPoint, findPumpSystemSweep,
 } from "../src/ui/methods/PumpSystemTool.js";
-import { PUMP_LIMITS, PUMP_STEPS } from "../src/ui/methods/pumpSystemLesson.js";
+import {
+  PUMP_LIMITS, PUMP_OPENING, PUMP_QUIZ, PUMP_STEPS,
+} from "../src/ui/methods/pumpSystemLesson.js";
 import { witnessOutput } from "./witnessRead.js";
 import { readCaseRecord } from "./caseRecordRead.js";
 
@@ -81,133 +81,99 @@ function logLogSlope(x: number[], y: number[]): number {
 
 // ---- The lesson runs end to end --------------------------------------------
 
-describe("the lesson runs end to end", () => {
-  it("has five steps, numbered without a gap", () => {
-    expect(PUMP_STEPS).toHaveLength(5);
-    expect(PUMP_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5]);
+/** A golden row `kind unit key value tol` of a case's committed `expected`. */
+function golden(caseDir: string, kind: string, unit: string, key: string): string {
+  const text = readFileSync(join(REPO, caseDir, "expected"), "utf-8");
+  const re = new RegExp(`^${kind}\\s+${unit}\\s+${key}\\s+(\\S+)`, "m");
+  const m = re.exec(text);
+  if (!m) throw new Error(`no golden row ${kind} ${unit} ${key} in ${caseDir}`);
+  return m[1]!;
+}
+
+// ---- The chapter's contents --------------------------------------------------
+
+describe("the chapter is a handbook chapter", () => {
+  it("has one section per quantity or method, titled by it", () => {
+    expect(PUMP_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7]);
+    expect(PUMP_STEPS.map((s) => s.title)).toEqual([
+      "Pump and system characteristics",
+      "System curve",
+      "Friction factor and fittings",
+      "Pump characteristic: head, efficiency and power",
+      "Operating point",
+      "Net positive suction head",
+      "Flow control: throttling and speed",
+    ]);
     for (const s of PUMP_STEPS) {
-      expect(s.title.length).toBeGreaterThan(0);
       expect(s.body.length).toBeGreaterThan(120);
+      expect(s.formula, `section ${s.n} states its relation`).toBeDefined();
+      expect(s.where!.length).toBeGreaterThan(0);
     }
   });
 
-  it("opens on the misconception the whole page exists to correct", () => {
-    const s1 = PUMP_STEPS[0]!;
-    expect(prose(s1.title)).toContain("The pump does not set the flow");
-    expect(prose(s1.body)).toContain("two different flows");
-    //  The crossing is DEFINED in step 1, before either curve is drawn.
-    expect(s1.formula).toContain(String.raw`\Delta p_\mathrm{pump}(Q^*) = \Delta p_\mathrm{system}(Q^*)`);
-    expect(prose(s1.body)).toContain("operating point");
+  it("the opening paragraph is the summary: the relation, the head, the run", () => {
+    expect(PUMP_OPENING).toContain("operating point");
+    expect(PUMP_OPENING).toContain("\\rho g\\,\\Delta z");
+    expect(PUMP_OPENING).toContain("H = \\Delta p/(\\rho g)");
+    expect(PUMP_OPENING).toContain("net positive suction head");
+    expect(PUMP_OPENING).toContain("engine run");
   });
 
-  it("splits the system curve into a static part and a friction part", () => {
+  it("addresses nobody and coaches nobody", () => {
+    const strings: string[] = [PUMP_OPENING];
+    for (const s of PUMP_STEPS) {
+      strings.push(s.title, s.body, s.note ?? "");
+      for (const w of s.where ?? []) strings.push(w.means);
+    }
+    for (const l of PUMP_LIMITS) strings.push(l.title, l.body);
+    for (const q of PUMP_QUIZ) strings.push(q.q, q.feedback, ...q.options);
+    for (const t of strings) {
+      expect(t).not.toMatch(/\b(you|your|you'll)\b/i);
+      expect(t).not.toMatch(/misconception|by the end|in ten minutes|you predict/i);
+      expect(t).not.toMatch(/\(step \d\)/);
+    }
+    for (const t of [/\byour\b/, /\byou\b/, /data-waits-for-prediction/, /\bgate\(/, /\blead[,:]/])
+      expect(SRC.slice(SRC.indexOf("export function PumpSystemTool"))).not.toMatch(t);
+  });
+
+  it("states the system curve as the pipe unit sums it", () => {
     const s2 = PUMP_STEPS.find((s) => s.n === 2)!;
-    expect(s2.formula).toContain(String.raw`\rho\, g\, \Delta z`);
-    expect(s2.formula).toContain(String.raw`\left( \frac{f L}{D} + \sum K \right) \frac{\rho\, v^2}{2}`);
-    //  The two halves must be told apart by BEHAVIOUR, not only by name.
-    expect(prose(s2.body)).toContain("does not care how fast you push");
-    //  Compared in lower case: the lesson no longer sets words in capitals for
-    //  emphasis (DEV.md 4c C277); the claim is the same.
-    expect(prose(s2.body).toLowerCase()).toContain("grows roughly as the square of the flow");
+    expect(s2.formula).toContain(String.raw`f\,\frac{L}{D}\,\frac{\rho v^2}{2} + \sum K\,\frac{\rho v^2}{2} + \rho\, g\, \Delta z`);
+    //  The three differences from the textbook balance are named.
+    expect(prose(s2.note!)).toContain("(p_2 - p_1)");
+    expect(prose(s2.note!)).toContain("velocity head between the two ends");
+    expect(prose(s2.note!)).toContain("the pipe unit holds the temperature");
   });
 
-  it("gives the pump curve of the model this page actually runs", () => {
-    const s3 = PUMP_STEPS.find((s) => s.n === 3)!;
-    expect(s3.formula).toContain(String.raw`\Delta p_\mathrm{pump} = \frac{\eta\, W_\mathrm{shaft}}{Q}`);
-    //  A real machine's curve is measured; this one is derived.  Saying so is
-    //  the difference between a teaching page and a wrong claim.
-    //  Compared in lower case: the lesson no longer sets words in capitals for
-    //  emphasis (DEV.md 4c C277); the claim is the same.
-    expect(prose(s3.body).toLowerCase()).toContain("measured on a test");
-    expect(prose(s3.note!)).toContain("never a manufacturer's tested H(Q) curve");
-    expect(prose(s3.note!)).toContain("no best-efficiency point");
+  it("states the pump relation on both of the engine's paths", () => {
+    const s4 = PUMP_STEPS.find((s) => s.n === 4)!;
+    expect(s4.formula).toContain(String.raw`\Delta p_\mathrm{pump} &= \frac{\eta\, W}{Q}`);
+    expect(s4.formula).toContain(String.raw`\rho\, g\, H(Q)`);
+    expect(prose(s4.body)).toContain("measured on a test stand");
+    expect(prose(s4.note!)).toContain("no shut-off head");
+    expect(prose(s4.note!)).toContain("no best-efficiency point");
+    expect(prose(s4.note!)).toContain("no correction for speed, impeller trim or viscosity");
+  });
+
+  it("states the affinity laws as the textbook's, evaluated nowhere", () => {
+    const s7 = PUMP_STEPS.find((s) => s.n === 7)!;
+    expect(s7.formula).toContain(String.raw`\frac{Q_2}{Q_1} &= \frac{N_2}{N_1}`);
+    expect(s7.formula).toContain(String.raw`\left(\frac{N_2}{N_1}\right)^{3}`);
+    expect(prose(s7.note!)).toContain("stated here and evaluated nowhere on this page");
+    expect(prose(s7.note!)).toContain("only when the system curve passes through the origin");
+  });
+
+  it("keeps the four problems by id, each pointing at a section that exists", () => {
+    expect(PUMP_QUIZ.map((q) => q.id)).toEqual(["who-sets-flow", "system-curve", "throttle", "npsh"]);
+    const ns = new Set(PUMP_STEPS.map((s) => s.n));
+    for (const q of PUMP_QUIZ) {
+      for (const n of q.steps) expect(ns.has(n)).toBe(true);
+      expect(q.correct).toBeLessThan(q.options.length);
+    }
   });
 });
 
-// ---- The design consequences -----------------------------------------------
-
-describe("the consequences an engineer acts on", () => {
-  it("throttling: steepens the system curve, moves the point left, wastes head", () => {
-    const s4 = PUMP_STEPS.find((s) => s.n === 4)!;
-    expect(prose(s4.body)).toContain("raises ΣK");
-    //  Compared in lower case: the lesson no longer sets words in capitals for
-    //  emphasis (DEV.md 4c C277); the claim is the same.
-    expect(prose(s4.body).toLowerCase()).toContain("slides left to a lower flow");
-    //  The cost, not just the movement: the throttled head is destroyed.
-    expect(prose(s4.body)).toContain("dissipated as heat");
-    expect(s4.formula).toContain(String.raw`\sum K \uparrow`);
-  });
-
-  it("speed: the affinity laws, with the cube that is the whole argument", () => {
-    const s4 = PUMP_STEPS.find((s) => s.n === 4)!;
-    expect(s4.formula).toContain(String.raw`Q \propto N`);
-    expect(s4.formula).toContain(String.raw`H \propto N^2`);
-    expect(s4.formula).toContain(String.raw`P \propto N^3`);
-    //  Compared in lower case: the lesson no longer sets words in capitals for
-    //  emphasis (DEV.md 4c C277); the claim is the same.
-    expect(prose(s4.body).toLowerCase()).toContain("follows its cube");
-  });
-
-  it("does NOT claim the page computes either move", () => {
-    //  The engine's pump has no speed and no valve knob.  A page that let a
-    //  reader think the plot showed an affinity-law result would be claiming
-    //  a capability that does not exist.
-    const s4 = PUMP_STEPS.find((s) => s.n === 4)!;
-    //  Compared in lower case: the lesson no longer sets words in capitals for
-    //  emphasis (DEV.md 4c C277); the claim is the same.
-    expect(prose(s4.note!).toLowerCase()).toContain("neither move is computed on this page");
-    expect(prose(s4.note!)).toContain("no valve knob");
-    //  Compared in lower case: the lesson no longer sets words in capitals for
-    //  emphasis (DEV.md 4c C277); the claim is the same.
-    expect(prose(s4.note!).toLowerCase()).toContain("this pump model has no speed");
-    //  And the sharper half: the cube is a relation between homologous points
-    //  on the pump's curves, not a promise about the operating point of an
-    //  installation that carries a static head.
-    //  Compared in lower case: the lesson no longer sets words in capitals for
-    //  emphasis (DEV.md 4c C277); the claim is the same.
-    expect(prose(s4.note!).toLowerCase()).toContain("homologous points");
-    expect(prose(s4.note!)).toContain("all friction, no static head");
-  });
-
-  it("NPSH: the separate question, and the falling/rising pair that decides it", () => {
-    const s5 = PUMP_STEPS.find((s) => s.n === 5)!;
-    //  Compared in lower case: the lesson no longer sets words in capitals for
-    //  emphasis (DEV.md 4c C277); the claim is the same.
-    expect(prose(s5.body).toLowerCase()).toContain("suction side");
-    expect(prose(s5.body).toLowerCase()).toContain("falls as flow rises");
-    expect(prose(s5.body).toLowerCase()).toContain("rises with flow");
-    expect(s5.formula).toContain(String.raw`\mathrm{NPSH}_a`);
-    expect(s5.formula).toContain(String.raw`\mathrm{NPSH}_r`);
-    //  C112 point 5: NPSH required is usually NPSH3, a point where the head
-    //  has ALREADY fallen 3 %, so NPSHa > NPSHr is a minimum and a selection
-    //  keeps a margin.  The old line "cavitation when NPSHa <= NPSHr" said
-    //  the opposite (that no cavitation happens above NPSHr) and must not
-    //  come back.
-    expect(s5.formula).not.toContain(String.raw`\text{cavitation when}`);
-    expect(s5.formula).toContain(String.raw`\mathrm{NPSH}_r &= \mathrm{NPSH}_3`);
-    expect(s5.formula).toContain(String.raw`\mathrm{NPSH}_i &> \mathrm{NPSH}_3`);
-    expect(s5.formula).toContain(String.raw`\text{minimum:}\quad \mathrm{NPSH}_a &> \mathrm{NPSH}_r`);
-    expect(s5.formula).toContain(String.raw`\mathrm{NPSH}_a \ge \mathrm{NPSH}_r + \Delta\mathrm{NPSH}_\mathrm{m}`);
-    const b = prose(s5.body);
-    //  Compared in lower case: the lesson no longer sets words in capitals for
-    //  emphasis (DEV.md 4c C277); the claim is the same.
-    expect(b.toLowerCase()).toContain("has already fallen by 3 per cent");
-    expect(b).toContain("incipient cavitation");
-    //  Compared in lower case: the lesson no longer sets words in capitals for
-    //  emphasis (DEV.md 4c C277); the claim is the same.
-    expect(b.toLowerCase()).toContain("minimum, indicative condition, never the design criterion");
-    expect(b).toContain("ANSI/HI 9.6.1");
-    //  Every NPSH symbol the formula uses is glossed, and the margin's gloss
-    //  gives no value (the guideline's table is not copied).
-    const syms = s5.where!.map((w) => w.sym);
-    for (const sym of ["\\mathrm{NPSH}_3", "\\mathrm{NPSH}_i",
-      "\\Delta\\mathrm{NPSH}_\\mathrm{m}"]) expect(syms).toContain(sym);
-    const margin = s5.where!.find((w) => w.sym.startsWith("\\Delta"))!.means;
-    expect(margin).not.toMatch(/\d/);
-  });
-});
-
-// ---- The claims are true of the engine that ships --------------------------
+// ---- The claims, recomputed from the run the figure draws --------------------
 
 describe("the claims are true of the run the page draws", () => {
   it("the pump curve really does fall, and the system curve really does rise", () => {
@@ -218,21 +184,17 @@ describe("the claims are true of the run the page draws", () => {
     }
   });
 
-  it("step 1 says the single crossing is THIS example's, not a law of pumps", () => {
-    //  C112 point 8.  The page may claim one crossing only for its own pair
-    //  of curves, and must say why it cannot show two.
-    const s1 = PUMP_STEPS[0]!;
-    //  Compared in lower case: the lesson no longer sets words in capitals for
-    //  emphasis (DEV.md 4c C277); the claim is the same.
-    expect(prose(s1.body).toLowerCase()).toContain("in this example one curve only rises");
-    expect(prose(s1.body)).toContain("not of pumps");
-    expect(prose(s1.body)).toContain("cross twice or more");
-    expect(prose(s1.body)).toContain("is unstable");
-    expect(prose(s1.note!)).toContain("not a measured centrifugal H(Q)");
+  it("the Operating point section claims one crossing for monotonic curves only", () => {
+    const s5 = PUMP_STEPS.find((s) => s.n === 5)!;
+    expect(prose(s5.body)).toContain("intersect once at most");
+    expect(prose(s5.body)).toContain("can give two intersections");
+    expect(prose(s5.body)).toContain("stable when the system curve is the steeper");
+    expect(prose(s5.note!)).toContain("The engine does not solve this equation");
+    expect(prose(s5.note!)).toContain("never extrapolated");
   });
 
   it("a strictly falling pump curve and a strictly rising system cross at most once", () => {
-    //  The argument step 1 gives for THIS example, checked as arithmetic:
+    //  The argument the Operating point section gives, checked as arithmetic:
     //  the difference of a falling and a rising function falls, so it
     //  changes sign at most once.  The model's curve is eta W/Q, which falls
     //  for EVERY positive eta and W -- it cannot droop.
@@ -251,7 +213,7 @@ describe("the claims are true of the run the page draws", () => {
   });
 
   it("a DROOPING pump curve can cross a flat system curve twice, and the first crossing is unstable", () => {
-    //  The counter-example step 1 names: H(Q) = H0 + a Q - b Q^2 rises from
+    //  The counter-example the Operating point section names: H(Q) = H0 + a Q - b Q^2 rises from
     //  shut-off, peaks, then falls; a nearly flat system curve above H0
     //  meets it twice.  The tool's own finder returns ONE of the two, which
     //  is why the page may not call a single crossing general.
@@ -276,7 +238,7 @@ describe("the claims are true of the run the page draws", () => {
   });
 
   it("they cross EXACTLY once inside the swept window", () => {
-    //  Step 1 says "exactly one place".  One sign change, and the tool's own
+    //  The figure shows one intersection.  One sign change, and the tool's own
     //  bracket sits inside the window rather than at an end.
     const sweep = sweepOf();
     let changes = 0;
@@ -311,7 +273,7 @@ describe("the claims are true of the run the page draws", () => {
   });
 
   it("friction grows ROUGHLY as the square — and the 'roughly' is real", () => {
-    //  Step 2 says the friction term grows a little less steeply than Q^2,
+    //  The Friction factor section says the exponent is somewhat below 2,
     //  because f falls as Re rises.  Measured over the whole window: the
     //  exponent is below 2 and not far below it.
     const n = logLogSlope(sweepOf().F, col("P1.dP_friction"));
@@ -349,11 +311,20 @@ describe("the claims are true of the run the page draws", () => {
 
 // ---- The honest half, checked against the engine source --------------------
 
-describe("the honest half", () => {
+// ---- The statements about the engine, checked against its source -------------
+
+describe("the engine is as the chapter states it", () => {
+  const pumpCpp = readFileSync(join(REPO, "src/unitOperations/rotating/Pump.cpp"), "utf-8");
+  const selH = readFileSync(join(REPO, "src/unitOperations/rotating/PumpSelection.H"), "utf-8");
+  const pipeCpp = readFileSync(join(REPO, "src/unitOperations/hydraulics/Pipe.cpp"), "utf-8");
+  const fricCpp = readFileSync(
+    join(REPO, "src/unitOperations/hydraulics/friction/FrictionFactorCorrelation.cpp"), "utf-8");
+  const CURVE_CASE = "tutorials/steady/rotating/pump04_manufacturer_curve";
+
   it("keeps every limit, each with a body that says something", () => {
     const ids = PUMP_LIMITS.map((l) => l.id);
     for (const id of [
-      "not-a-manufacturer-curve", "no-npsh", "constant-efficiency",
+      "not-a-manufacturer-curve", "illustrative-curve", "no-npsh", "constant-efficiency",
       "no-affinity-laws", "static-head-is-elevation-only", "no-valve-knob",
       "fixed-sweep-window", "steady-incompressible-liquid",
     ]) expect(ids, `limit ${id} went missing`).toContain(id);
@@ -361,109 +332,162 @@ describe("the honest half", () => {
     for (const l of PUMP_LIMITS) expect(l.body.length).toBeGreaterThan(80);
   });
 
-  it("the NPSH claim is TRUE of the engine, not merely written down", () => {
-    //  Step 5 and the no-npsh limit both say the engine computes and
-    //  publishes no NPSH.  Scan the whole C++ tree: the day a unit does, this
-    //  fails and the page has to be rewritten rather than quietly lying.
+  it("NPSH lives in the pump unit and nowhere else: no pipe computes a suction line", () => {
+    //  The NPSH section says the suction-line loss is a declared number and
+    //  that the typed-efficiency pump reports no NPSH.  The day another unit
+    //  forms an NPSH, this fails and the section is rewritten.
     const hits: string[] = [];
     const walk = (dir: string): void => {
       for (const e of readdirSync(dir)) {
         const p = join(dir, e);
         if (statSync(p).isDirectory()) { walk(p); continue; }
         if (!/\.(H|cpp)$/.test(e)) continue;
-        //  C441 (2026-11-19): the pump unit's OPT-IN selection (Gulich Eq. T2.2.8,
-        //  Table 6.2) is the one allowed NPSH home; this lesson's pump is the
-        //  typed-eta one and still computes none.
         if (/rotating\/Pump(Selection)?\.(H|cpp)$/.test(p)) continue;
         if (/NPSH|cavitat/i.test(readFileSync(p, "utf-8"))) hits.push(p);
       }
     };
     walk(join(REPO, "src"));
-    expect(hits, "an NPSH surface appeared — step 5 must be rewritten")
-      .toEqual([]);
+    expect(hits, "an NPSH surface appeared outside the pump: rewrite the NPSH section").toEqual([]);
+    //  ... and inside the pump it is formed only with a selection or a curve.
+    expect(pumpCpp).toContain("if (hasSel || hasCurve)");
   });
 
-  it("the affinity claim is TRUE of the engine: the pump has no speed", () => {
-    const pump = readFileSync(
-      join(REPO, "src/unitOperations/rotating/Pump.cpp"), "utf-8");
-    //  The model's specification is exactly one of these three, and none of
-    //  them is a speed or an impeller diameter.
-    expect(pump).toContain("EXACTLY ONE of 'W_shaft', 'P_out', or 'dP'");
-    //  C441: a speed appears only in the opt-in `selection` block, which
-    //  estimates and never scales a curve: no affinity law is evaluated.
-    expect(pump).not.toMatch(/affinity/i);
+  it("the NPSH available is the relation of the section, with its declared suction terms", () => {
+    expect(selH).toContain("NPSHA = (p_e,abs - p_v)/(rho g) + z_e + c_e^2/(2 g) - H_v,s");
+    expect(pumpCpp).toContain("pumpSelection::npshAvailable(P_in, p_v, rho, z_e, c_e, Hv_s)");
+    expect(pumpCpp).toContain('lookupScalarOrDefault("staticHead", 0.0)');
+    expect(pumpCpp).toContain('lookupScalarOrDefault("inletVelocity", 0.0)');
+    expect(pumpCpp).toContain('lookupScalarOrDefault("lineLoss", 0.0)');
+    //  Raoult's bubble pressure.
+    expect(pumpCpp).toContain("p_v += x[i] * thermo.Psat(i, T_in)");
+    //  The minimum of the section.
+    expect(selH).toContain("NPSHA >= max(1.25 NPSH3, NPSH3 + 0.6 m)");
+    const s6 = PUMP_STEPS.find((s) => s.n === 6)!;
+    expect(s6.formula).toContain(String.raw`\max\left(1.25\,\mathrm{NPSH}_3,\ \mathrm{NPSH}_3 + 0.6\ \text{m}\right)`);
   });
 
-  it("the static-head claim is TRUE of the pipe: elevation, and nothing else", () => {
-    const pipe = readFileSync(
-      join(REPO, "src/unitOperations/hydraulics/Pipe.cpp"), "utf-8");
-    //  One static term, ρ·g·dz.  A terminal-pressure-difference term would
-    //  appear beside it, and the limit would have to go.
-    expect(pipe).toContain("const scalar dP_elevation = rho * g_standard * dz;");
-    expect(pipe).toContain("dP_friction + dP_fittings + dP_elevation");
+  it("Example 6's arithmetic reproduces the golden of the curve case", () => {
+    //  The page forms rho from the engine's own rise and head, then the
+    //  section's relation with the case's declared z_e = -2 m, H_v,s = 0.5 m.
+    const g = (key: string): number => Number(golden(CURVE_CASE, "kpi", "pump04", key));
+    const rho = g("dP") / (9.80665 * g("head_m"));
+    const npsha = (g("P_in") - g("p_vapour")) / (rho * 9.80665) + (-2) - 0.5;
+    expect(npsha).toBeCloseTo(g("npsha_m"), 4);
+    expect(Math.max(1.25 * g("npsh3_m"), g("npsh3_m") + 0.6)).toBeCloseTo(g("npsh_min_m"), 6);
+    expect(g("npsha_m") / g("npsh3_m")).toBeCloseTo(g("npsh_margin"), 6);
+    //  Example 4: P_h = dP Q and W = P_h / eta, with Q = F v.
+    const Q = g("F") * 1000 * g("v_molar_liq");
+    expect(g("dP") * Q).toBeCloseTo(g("W_hydraulic"), 3);
+    expect(g("dP") * Q / g("eta")).toBeCloseTo(g("W_shaft"), 3);
   });
 
-  it("the throttling claim is TRUE of the panel: no knob reaches the valve K", () => {
-    //  The case declares a globe valve; the knob map declares five scalars and
-    //  none of them is its K.  Both halves are checked, so neither can drift.
-    const flowsheet = readFileSync(
-      join(WITNESS, "system/flowsheetDict"), "utf-8");
+  it("a declared curve is read as it is: linear between rows, no speed correction", () => {
+    expect(selH).toContain("Piecewise-linear value of each column at Q");
+    expect(pumpCpp).toContain("no viscosity or speed correction: head in metres is used as read");
+    expect(pumpCpp).toContain("dP  = rho * pumpSelection::g * pt.H;");
+    expect(pumpCpp).toContain("W_shaft = Q_vol * dP / eta;");
+  });
+
+  it("the engine evaluates no affinity law: the pump has no speed variable", () => {
+    expect(pumpCpp).toContain("EXACTLY ONE of 'W_shaft', 'P_out', or 'dP'");
+    expect(pumpCpp).toContain("dP = (Q_vol > 0.0) ? (eta * W_shaft / Q_vol) : 0.0;");
+    expect(pumpCpp).not.toMatch(/affinity/i);
+    expect(selH).not.toMatch(/affinity/i);
+  });
+
+  it("the system curve is the pipe's three terms, the temperature held", () => {
+    expect(pipeCpp).toContain("const scalar dP_friction = f * (L / D) * velHead;");
+    expect(pipeCpp).toContain("const scalar dP_fittings = sumK * velHead;");
+    expect(pipeCpp).toContain("const scalar dP_elevation = rho * g_standard * dz;");
+    expect(pipeCpp).toContain("dP_friction + dP_fittings + dP_elevation");
+    expect(pipeCpp).toMatch(/out\.T\s+= T;\s+\/\/ incompressible, T held/);
+    expect(pipeCpp).toContain("sumK += K * count;");
+  });
+
+  it("Churchill's expression and the regime limits are those of the Friction factor section", () => {
+    const s3 = PUMP_STEPS.find((s) => s.n === 3)!;
+    for (const c of ["2.457", "37530", "0.27", "0.9"]) {
+      expect(s3.formula).toContain(c);
+      expect(fricCpp).toContain(c);
+    }
+    expect(fricCpp).toContain("r.f = 8.0 * std::pow(term, 1.0 / 12.0);");
+    expect(pipeCpp).toMatch(/Re_laminar = 2300\.0;/);
+    expect(pipeCpp).toMatch(/Re_turb\s+= 4000\.0;/);
+    expect(prose(s3.note!)).toContain("laminar below Re = 2300 and turbulent from 4000");
+    //  The case of the figure declares Churchill.
+    expect(readFileSync(join(WITNESS, "system/flowsheetDict"), "utf-8")).toMatch(/model\s+Churchill;/);
+  });
+
+  it("both units take the density from the same method (the run's own source rows)", () => {
+    //  Section 1 says so; the committed golden of the case records it.
+    const c = "tutorials/steady/hydraulics/pumpSystem01_operating_point";
+    expect(golden(c, "source", "P1", "liquidDensity")).toBe("referenceEquation.IAPWS95");
+    expect(golden(c, "source", "pump01", "liquidDensity")).toBe("referenceEquation.IAPWS95");
+    expect(prose(PUMP_STEPS[0]!.where!.find((w) => w.sym === "\\rho")!.means)).toContain("IAPWS-95");
+  });
+
+  it("no control reaches a fitting coefficient", () => {
+    //  The case declares a globe valve; its K sits inside a list entry, where
+    //  the scalar override finds no declared key.
+    const flowsheet = readFileSync(join(WITNESS, "system/flowsheetDict"), "utf-8");
     expect(flowsheet).toMatch(/K\s+10\.0;/);
+    expect(() => applyScalarOverride(flowsheet,
+      { file: "system/flowsheetDict", key: "K", value: 20 })).toThrow(/not found/);
     expect(Object.keys(DEFAULT_PUMP_KNOBS).sort())
       .toEqual(["D", "L", "W_shaft", "dz", "eta"]);
   });
 });
 
-// ---- The tool renders it as a scrolling lesson ------------------------------
+// ---- The page -----------------------------------------------------------------
 
-describe("the tool renders it as a scrolling lesson", () => {
-  it("scrolls and is no longer a panel", () => {
-    //  Since C535 the scroll container and its width belong to LessonDocument.
+describe("the page draws the chapter", () => {
+  it("is a handbook chapter on the one skeleton", () => {
     expect(SRC).toContain("<LessonDocument");
     expect(SRC).toContain('tool="pump-system"');
-    expect(SRC).not.toContain("MethodSetupRail");
-  });
-
-  it("poses the question, then draws the curves, then names what they are made of", () => {
-    //  REVISED (DEV.md 4c C277): this test used to hold steps 1-3 above the
-    //  plot.  The two curves are the one thing a student stays for, so step 1
-    //  (the question) stays first, the plot comes second, and steps 2-3 (what
-    //  each curve is made of) now explain what has just been drawn.
-    //  The RENDER site, never an import at the top of the file: the point is
-    //  where the chart APPEARS on the page.
-    //  C535: the order is the sections of the doc: step 1 in "question", the
-    //  curves block in "try", steps 2-3 in "see", steps 4-5 in "why".
-    const secs = SRC.slice(SRC.indexOf("sections: {"));
-    const at = (t: string): number => secs.indexOf(t);
-    expect(at("question: [{ kind: \"step\", n: 1 }]")).toBeGreaterThan(0);
-    expect(at("try: [{ kind: \"bench\", node: curvesBlock }]"))
-      .toBeGreaterThan(at("question:"));
-    expect(at("see: [{ kind: \"step\", n: 2 }, { kind: \"step\", n: 3 }]"))
-      .toBeGreaterThan(at("try:"));
-    expect(at("why: [{ kind: \"step\", n: 4 }, { kind: \"step\", n: 5 }]"))
-      .toBeGreaterThan(at("see:"));
-    //  the chart is drawn inside the curves block, built before the doc
-    expect(SRC.indexOf("<PumpSystemChart")).toBeLessThan(SRC.indexOf("const doc: LessonDoc"));
-    expect(SRC).toContain("limits: PUMP_LIMITS");
-  });
-
-  it("has ONE lesson renderer, reachable from every branch", () => {
-    //  The empty states are panes INSIDE the one page, not returns of their
-    //  own, so the lesson cannot vanish exactly when there is nothing to
-    //  explain.  One renderer, one page-level return.
+    expect(SRC).toContain('form: "handbook"');
+    expect(SRC).toContain("question: PUMP_OPENING");
+    expect(SRC).toContain("openingNumber:");
+    expect(SRC).not.toContain("sections: {");
     expect(SRC.match(/<LessonDocument /g)).toHaveLength(1);
-    expect(SRC.match(/^\s*return \(\s*$/gm)!.length).toBeGreaterThan(0);
-    expect(SRC).toContain("No pump-vs-system sweep in this run.");
   });
 
-  it("keeps every honesty surface the panel carried", () => {
-    //  A layout change must not quietly drop a caveat.
+  it("the figure stands first, then one section per step with its examples", () => {
+    const b = SRC.slice(SRC.indexOf("const blocks: LessonBlock[]"), SRC.indexOf("const doc: LessonDoc"));
+    expect(b).toContain('{ id: "characteristics", title: PUMP_STEPS[0]!.title, pieces: [bench(benchCard), { kind: "step", n: 1 }] }');
+    const order = ["characteristics", "system-curve", "friction-factor", "pump-characteristic",
+      "operating-point", "npsh", "flow-control"];
+    let at = -1;
+    for (const id of order) {
+      const i = b.indexOf(`"${id}"`);
+      expect(i, `section ${id}`).toBeGreaterThan(at);
+      at = i;
+    }
+    expect(b).toContain('section("pump-characteristic", 4, bench(examplePump), bench(exampleCurve))');
+    expect(b).toContain('section("npsh", 6, bench(exampleNpsh))');
+  });
+
+  it("carries seven worked examples, numbered in the order they are met", () => {
+    const ns = [...SRC.matchAll(/<Example n=\{(\d+)\}/g)].map((m) => Number(m[1]));
+    expect(ns).toEqual([1, 2, 3, 4, 5, 6, 7]);
+    //  Every example carries its origin marks: the engine's run and the page's arithmetic.
+    expect(SRC.match(/\{marks\(/g)!.length).toBe(5);
+    expect(SRC.match(/\{curveMarks\(/g)!.length).toBe(2);
+  });
+
+  it("names both cases by their bundled identifier", () => {
+    expect(SRC).toContain('PUMP_WITNESS = "steady/hydraulics/pumpSystem01_operating_point"');
+    expect(SRC).toContain('PUMP_CURVE_WITNESS = "steady/rotating/pump04_manufacturer_curve"');
+    expect(SRC.slice(SRC.indexOf("export function PumpSystemTool"))).not.toContain("tutorials/");
+  });
+
+  it("keeps every statement of what the figure is and is not", () => {
     expect(SRC).toContain("{err}");                       // the engine, verbatim
+    expect(SRC).toContain("{curveErr}");
     expect(SRC).toContain("no crossing inside the swept window");
     expect(SRC).toContain("derived in view");
     expect(SRC).toContain("not a manufacturer");
-    expect(SRC).toContain("cannot rewrite");
     expect(SRC).toContain("range ( 0.4 1.6 );");
-    expect(SRC).toContain("engine numbers, verbatim");
+    expect(SRC).toContain("No pump-and-system sweep in this run.");
+    expect(SRC).toContain("limits: PUMP_LIMITS");
   });
 });
