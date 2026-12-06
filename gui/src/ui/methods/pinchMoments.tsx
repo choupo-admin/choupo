@@ -13,130 +13,78 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  The pieces of the Pinch EduTool that DEV.md 4c C305 added: the three
-  moments (Understand / Experiment / Verify), the predictions asked before a
-  run and checked against the engine after it, the "is it economic?" step and
-  the witness network with one exchanger across the pinch.
+  The worked examples of the chapter "Pinch analysis" (tool `pinch-composite`;
+  C535, docs/design/c535-handbook-chapter.md).  Each stands in the section
+  where its quantity is defined, is headed "Example n", and takes every number
+  from the engine's run of the chapter's four-stream problem (the KPI row
+  `pinch` and the files under reports/pinch/), passed in by
+  PinchCompositeTool.tsx.
 
-  Everything a student types here is local UI state: nothing is stored,
-  nothing is scored.  A comparison prints the student's guess and the
-  engine's number side by side and says nothing about which is "right" --
-  the reader judges (C305, point 3).
+  What the page computes itself is arithmetic on those numbers, written out in
+  the example and marked as the page's: a quotient |Q|/|dT|, a slope of the
+  composite, a difference of two targets, and the account of a network with
+  one exchanger across the pinch (case/pinchViolations.ts, pure and tested).
+  Nothing a reader types is stored or scored.
 
-  The only arithmetic is the witness network's account, and it lives in a
-  pure, tested module (case/pinchViolations.ts); every other number is the
-  engine's, passed in.
+  (The page used to be drawn in three "moments" with a prediction asked before
+  each run, DEV.md 4c C305; the comparisons those predictions were built
+  around are the examples on the approach, on the class of the problem and on
+  a network entered by the reader.)
 \*---------------------------------------------------------------------------*/
 
 import { useState, type ReactNode } from "react";
-import {
-  Badge, Box, Button, Group, NumberInput, SegmentedControl, Table, Text,
-  Textarea, Title,
-} from "@mantine/core";
+import { Box, Group, NumberInput, Stack, Table, Text, Title } from "@mantine/core";
 
 import type { PinchUnits } from "../../case/pinchUnits.js";
 import {
   accountNetwork, crossingWitness, processStreams, type NetworkAccount,
   type PinchFrame,
 } from "../../case/pinchViolations.js";
-import type { StreamRow } from "../../case/pinch.js";
+import type { ProblemRow, StreamRow } from "../../case/pinch.js";
 import { SortTh, useSortable } from "../SortableTable.js";
-import { LessonStepView } from "./lessonStep.js";
-import {
-  PINCH_ECONOMIC_STEP, PINCH_PREDICTIONS, type PinchPrediction,
-} from "./pinchLesson.js";
+import { OriginMark, type EngineRun } from "./origin.js";
 
 const BORDER = "var(--mantine-color-default-border)";
+const CARD = { border: `1px solid ${BORDER}`, borderRadius: 6 } as const;
 
-// ---- The three moments -------------------------------------------------------
+/** The numbers of the worked examples, in the order the chapter meets them. */
+export const EXAMPLES = {
+  streamCp: 1, compositeSlope: 2, approach: 3, cascade: 4, targets: 5,
+  problemClass: 6, crossPinch: 7, readerNetwork: 8, grandComposite: 9,
+} as const;
 
-export type MomentId = "understand" | "experiment" | "verify";
-
-export const PINCH_MOMENTS: readonly { id: MomentId; title: string; lead: string }[] = [
-  { id: "understand", title: "Understand · the physical problem",
-    lead: "How much heating and cooling the plant needs before any exchanger "
-      + "is drawn: the composite curves, the heat the process can recover "
-      + "from itself, and the pinch that splits it in two." },
-  { id: "experiment", title: "Experiment · the knobs",
-    lead: "ΔT_min and the stream data are yours to change.  Before each run, "
-      + "write what you expect; the engine's answer is then printed beside "
-      + "your guess." },
-  { id: "verify", title: "Verify · every number, its file and its assumptions",
-    lead: "The engine's stream table and worked cascade, the files and the "
-      + "source the numbers come from, what the method assumes, and where "
-      + "to read further." },
-];
-
-/** The moments are lettered, the lesson's steps numbered: two sections both
- *  headed "1 ·" read as a mistake (C266 item 19). */
-const MOMENT_LETTERS = ["A", "B", "C"] as const;
-
-/** The three buttons at the head of the page: each scrolls to its moment. */
-export function MomentsNav(): JSX.Element {
-  const go = (id: MomentId) => {
-    const el = typeof document === "undefined" ? null
-      : document.querySelector(`[data-moment="${id}"]`);
-    el?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
+/** A worked example: headed "Example n", standing in the text where its quantity is defined. */
+export function Example({ n, title, children }: { n: number; title: string; children: ReactNode }): JSX.Element {
   return (
-    <Group gap={6} data-moments-nav="">
-      {PINCH_MOMENTS.map((m, i) => (
-        <Button key={m.id} size="compact-sm" variant="light" onClick={() => go(m.id)}>
-          {MOMENT_LETTERS[i]} · {m.title.split(" · ")[0]}
-        </Button>
-      ))}
-    </Group>
-  );
-}
-
-/** One moment: an <h4> (a chapter of the page, chapters.ts) and its lead. */
-export function Moment({ id, children }: { id: MomentId; children: ReactNode }): JSX.Element {
-  const m = PINCH_MOMENTS.find((x) => x.id === id)!;
-  const n = MOMENT_LETTERS[PINCH_MOMENTS.indexOf(m)];
-  return (
-    <Box data-moment={id} pt="sm"
-      style={{ borderTop: `2px solid ${BORDER}`, scrollMarginTop: 8 }}>
-      <Title order={4}>{n} · {m.title}</Title>
-      <Text size="sm" c="dimmed" mt={2} mb="sm">{m.lead}</Text>
-      <Box style={{ display: "flex", flexDirection: "column", gap: 16 }}>{children}</Box>
+    <Box px="sm" py={8} data-example={n} style={CARD}>
+      <Title order={5}>Example {n}. {title}</Title>
+      <Stack gap={6} mt={4}>{children}</Stack>
     </Box>
   );
 }
 
-// ---- A prediction card -------------------------------------------------------
-
-function PredictionCard({ p, children }: { p: PinchPrediction; children: ReactNode }): JSX.Element {
+/** The origin of an example's numbers: the engine's run at the controls, and the page's arithmetic on it. */
+function Marks({ run, arithmetic, note }: { run: EngineRun; arithmetic?: string; note?: string }): JSX.Element {
   return (
-    <Box px="sm" py="xs" data-prediction={p.id}
-      style={{ border: `1px solid ${BORDER}`, borderRadius: 6,
-        borderLeft: `3px solid var(--mantine-color-${p.designExercise ? "grape" : "accent"}-5)` }}>
-      <Group gap={8} mb={4}>
-        <Title order={5}>{p.title}</Title>
-        {p.designExercise && (
-          <Badge color="grape" variant="light" styles={{ root: { textTransform: "none" } }}>
-            DESIGN EXERCISE — the tool does not build networks
-          </Badge>
-        )}
-      </Group>
-      <Text size="sm">{p.prompt}</Text>
-      <Text size="xs" c="dimmed" mt={4}>{p.check}</Text>
-      <Box mt={8}>{children}</Box>
-    </Box>
+    <>
+      <OriginMark of={["engine", "assumption"]} run={run} set={["the controls of the figure"]} />
+      {arithmetic && <OriginMark of="page" arithmetic={arithmetic} note={note} />}
+    </>
   );
 }
 
-/** Guess and engine, side by side: a table of rows, never a verdict. */
-function SideBySide({ rows }: { rows: { what: string; yours: string; engine: string }[] }): JSX.Element {
+const WAITING = "The numbers appear when the engine has answered.";
+
+/** A two-or-three column table of an example's rows. */
+function Rows({ head, rows }: { head: readonly string[]; rows: readonly (readonly string[])[] }): JSX.Element {
   return (
-    <Table withTableBorder fz="xs" mt={6} data-side-by-side="">
+    <Table withTableBorder fz="xs" data-example-rows="">
       <Table.Thead>
-        <Table.Tr><Table.Th /><Table.Th>your prediction</Table.Th><Table.Th>the engine</Table.Th></Table.Tr>
+        <Table.Tr>{head.map((h, i) => <Table.Th key={i}>{h}</Table.Th>)}</Table.Tr>
       </Table.Thead>
       <Table.Tbody>
         {rows.map((r) => (
-          <Table.Tr key={r.what}>
-            <Table.Td>{r.what}</Table.Td><Table.Td>{r.yours}</Table.Td><Table.Td>{r.engine}</Table.Td>
-          </Table.Tr>
+          <Table.Tr key={r[0]}>{r.map((c, i) => <Table.Td key={i}>{c}</Table.Td>)}</Table.Tr>
         ))}
       </Table.Tbody>
     </Table>
@@ -156,149 +104,288 @@ export function directionOf(before: number, after: number): Direction {
   return after > before + tol ? "rise" : after < before - tol ? "fall" : "stay";
 }
 
-/** PREDICTION 1 -- dTmin 20 -> 10 K.  The engine runs are the caller's (a
- *  sweep of two override sets); this card holds the guess and draws both. */
-export function DtminPrediction({ enabled, onRun, busy, err, at20, at10, u }: {
-  enabled: boolean;
-  onRun: () => void;
-  busy: boolean;
-  err: string | null;
-  at20?: { [k: string]: number };
-  at10?: { [k: string]: number };
-  u: PinchUnits;
+const DIRECTION_WORD: Readonly<Record<Direction, string>> = { rise: "rises", fall: "falls", stay: "is unchanged" };
+
+// ---- Example: CP of one stream from the engine's population -----------------
+
+/** The first process segment that is not a latent slice (|dT| of at least 1 K). */
+export function sensibleSegment(rows: readonly StreamRow[]): StreamRow | null {
+  return rows.find((r) => r.role !== "utility" && Math.abs(r.Tout - r.Tin) >= 1) ?? null;
+}
+
+export function StreamCpExample({ rows, u, run }: {
+  rows: readonly StreamRow[]; u: PinchUnits; run: EngineRun;
 }): JSX.Element {
-  const p = PINCH_PREDICTIONS.find((x) => x.id === "dTmin")!;
-  const [dir, setDir] = useState<Direction | "">("");
-  const [by, setBy] = useState<string | number>("");
-  const guessed = dir !== "";
+  const r = sensibleSegment(rows);
+  return (
+    <Example n={EXAMPLES.streamCp} title="Heat-capacity flow rate of one stream from its duty">
+      <Marks run={run} arithmetic="CP = |Q| / |T_out − T_in|"
+        note="the quotient is formed by the page on the engine's Q, T_in and T_out, beside the engine's own CP" />
+      {!r ? <Text size="sm" c="dimmed">{WAITING}</Text> : (
+        <Text size="sm" data-example-cp="">
+          The engine extracted the segment {r.unit} ({r.side}) between {u.T(r.Tin, 2)} and{" "}
+          {u.T(r.Tout, 2)} {u.tLabel} with |Q| = {u.Q(Math.abs(r.Q_kW), 1)} {u.qLabel}.  Its heat-capacity
+          flow rate is |Q| / |T_out − T_in| = {u.CP(Math.abs(r.Q_kW) / Math.abs(r.Tout - r.Tin), 3)}{" "}
+          {u.cpLabel}; the engine publishes {u.CP(r.CP, 3)} {u.cpLabel} in the table above.  The segment is{" "}
+          {r.Tout < r.Tin ? "cooled, so it is a hot stream" : "heated, so it is a cold stream"}.
+        </Text>
+      )}
+    </Example>
+  );
+}
+
+// ---- Example: slope of the hot composite in its top interval -----------------
+
+/** The top interval of a composite (ascending T): its slope dH/dT and the sum
+ *  of the CP of the population's segments whose range holds its midpoint. */
+export function topIntervalOf(
+  curve: readonly { T_K: number; H_kW: number }[], rows: readonly StreamRow[], side: "hot" | "cold",
+): { Tlo: number; Thi: number; dH: number; slope: number; sumCP: number; units: string[] } | null {
+  if (curve.length < 2) return null;
+  const a = curve[curve.length - 2]!, b = curve[curve.length - 1]!;
+  if (!(b.T_K > a.T_K)) return null;
+  const mid = 0.5 * (a.T_K + b.T_K);
+  const present = rows.filter((r) => r.role !== "utility" && r.side === side
+    && Math.min(r.Tin, r.Tout) <= mid && mid <= Math.max(r.Tin, r.Tout));
+  return { Tlo: a.T_K, Thi: b.T_K, dH: b.H_kW - a.H_kW, slope: (b.H_kW - a.H_kW) / (b.T_K - a.T_K),
+    sumCP: present.reduce((s, r) => s + r.CP, 0), units: present.map((r) => r.unit) };
+}
+
+export function CompositeSlopeExample({ hot, rows, u, run }: {
+  hot: readonly { T_K: number; H_kW: number }[] | undefined; rows: readonly StreamRow[];
+  u: PinchUnits; run: EngineRun;
+}): JSX.Element {
+  const t = hot ? topIntervalOf(hot, rows, "hot") : null;
+  return (
+    <Example n={EXAMPLES.compositeSlope} title="Top interval of the hot composite curve">
+      <Marks run={run} arithmetic="ΔH/ΔT between the two highest vertices;  ΣCP of the hot segments present"
+        note="the slope and the sum are the page's arithmetic on the engine's composite points and stream table" />
+      {!t || !hot ? <Text size="sm" c="dimmed">{WAITING}</Text> : (
+        <Text size="sm" data-example-composite="">
+          The engine&apos;s hot composite curve has {hot.length} vertices.  Between its two highest,{" "}
+          {u.T(t.Tlo, 2)} and {u.T(t.Thi, 2)} {u.tLabel}, H rises by {u.Q(t.dH, 1)} {u.qLabel}, so
+          ΔH/ΔT = {u.CP(t.slope, 3)} {u.cpLabel}.  The hot segments present in that interval
+          are {t.units.length > 0 ? t.units.join(", ") : "none"}, and the sum of their CP in the stream
+          table is {u.CP(t.sumCP, 3)} {u.cpLabel}.
+        </Text>
+      )}
+    </Example>
+  );
+}
+
+// ---- Example: the targets at two approaches ----------------------------------
+
+type Kpis = { [k: string]: number };
+
+export function ApproachExample({ live, busy, err, at20, at10, u, run }: {
+  live: boolean; busy: boolean; err: string | null; at20?: Kpis; at10?: Kpis; u: PinchUnits; run: EngineRun;
+}): JSX.Element {
   const QH20 = at20?.["Q_H_min_kW"], QH10 = at10?.["Q_H_min_kW"];
   const QC20 = at20?.["Q_C_min_kW"], QC10 = at10?.["Q_C_min_kW"];
   const done = QH20 !== undefined && QH10 !== undefined && QC20 !== undefined && QC10 !== undefined;
-  const g = done ? u.group([QH20!, QH10!, QC20!, QC10!, Math.abs(QH10! - QH20!)]) : null;
-  const byN = numOrNull(by);
+  const g = done ? u.group([QH20!, QH10!, QC20!, QC10!, Math.abs(QH10! - QH20!), Math.abs(QC10! - QC20!)]) : null;
+  const pinchOf = (k?: Kpis) => (k?.["T_pinch_K"] !== undefined && k?.["pinch_exists"]
+    ? `${u.T(k["T_pinch_K"]!)} ${u.tLabel}` : "no interior pinch");
   return (
-    <PredictionCard p={p}>
-      <Group gap={8} align="flex-end" wrap="wrap">
-        <SegmentedControl size="xs" value={dir} onChange={(v) => setDir(v as Direction)}
-          data={[{ label: "rise", value: "rise" }, { label: "fall", value: "fall" },
-            { label: "stay", value: "stay" }]} />
-        <NumberInput size="xs" w={170} label={`by about (${u.qLabel})`} value={by}
-          onChange={setBy} min={0} />
-        <Button size="xs" disabled={!enabled || !guessed || busy} onClick={onRun}>
-          run the engine at 20 K and at 10 K
-        </Button>
-      </Group>
-      {!enabled && (
-        <Text size="xs" c="dimmed" mt={4}>Available in Classroom mode (the witness streams).</Text>
+    <Example n={EXAMPLES.approach} title="Targets at an approach of 20 K and of 10 K">
+      <Marks run={run} arithmetic="change = value at 10 K − value at 20 K;  Q_H,min − Q_C,min at each approach"
+        note="two engine runs on the streams as set in the controls, with ΔT_min written as 20 K and as 10 K; the differences are the page's" />
+      {!live && <Text size="sm" c="dimmed" data-example-needs-classroom="">
+        This example is worked on the four-stream problem of the chapter: select Classroom in the controls of the figure.</Text>}
+      {live && busy && <Text size="sm" c="dimmed">The engine is running both cases.</Text>}
+      {live && err && <Text size="xs" c="red" ff="monospace">{err}</Text>}
+      {live && !busy && !done && !err && <Text size="sm" c="dimmed">{WAITING}</Text>}
+      {live && done && g && (
+        <>
+          <Rows head={["", "ΔT_min = 20 K", "ΔT_min = 10 K", "change"]} rows={[
+            [`Q_H,min (${u.qLabel})`, g(QH20!), g(QH10!),
+              `${DIRECTION_WORD[directionOf(QH20!, QH10!)]} by ${g(Math.abs(QH10! - QH20!))}`],
+            [`Q_C,min (${u.qLabel})`, g(QC20!), g(QC10!),
+              `${DIRECTION_WORD[directionOf(QC20!, QC10!)]} by ${g(Math.abs(QC10! - QC20!))}`],
+            [`Q_H,min − Q_C,min (${u.qLabel})`, g(QH20! - QC20!), g(QH10! - QC10!), "fixed by the streams"],
+            ["pinch, T*", pinchOf(at20), pinchOf(at10), ""],
+          ]} />
+          <Text size="sm">
+            Both targets change by the same amount and their difference is the same at the two approaches,
+            as the enthalpy balance requires.  The area that the smaller approach costs is not evaluated.
+          </Text>
+        </>
       )}
-      {enabled && !guessed && (
-        <Text size="xs" c="dimmed" mt={4}>Choose rise, fall or stay first: the run waits for your guess.</Text>
-      )}
-      {busy && <Text size="xs" c="dimmed" mt={4}>The engine is running both cases…</Text>}
-      {err && <Text size="xs" c="red" ff="monospace" mt={4}>{err}</Text>}
-      {done && g && (
-        <SideBySide rows={[
-          { what: "Q_H,min, 20 K → 10 K",
-            yours: `${dir}${byN !== null ? ` by about ${u.n(byN)} ${u.qLabel}` : ""}`,
-            engine: `${g(QH20!)} → ${g(QH10!)} ${u.qLabel}: ${directionOf(QH20!, QH10!)}`
-              + ` by ${g(Math.abs(QH10! - QH20!))} ${u.qLabel}` },
-          { what: "Q_C,min, 20 K → 10 K", yours: "—",
-            engine: `${g(QC20!)} → ${g(QC10!)} ${u.qLabel}: ${directionOf(QC20!, QC10!)}`
-              + ` by ${g(Math.abs(QC10! - QC20!))} ${u.qLabel}` },
-          { what: "pinch, T*", yours: "—",
-            engine: `${at20?.["T_pinch_K"] !== undefined && at20?.["pinch_exists"] ? u.T(at20["T_pinch_K"]!) : "none"}`
-              + ` → ${at10?.["T_pinch_K"] !== undefined && at10?.["pinch_exists"] ? u.T(at10["T_pinch_K"]!) : "none"} ${u.tLabel}` },
-        ]} />
-      )}
-    </PredictionCard>
+    </Example>
   );
 }
 
-/** PREDICTION 2 -- make the interior pinch disappear.  The engine's class at
- *  the current knob values is passed in; the student's explanation is not
- *  read by anything. */
-export function NoPinchPrediction({ engineClass, classText, changed, live }: {
-  engineClass: string | null;
-  classText: string | null;
-  changed: string[];
-  live: boolean;
-}): JSX.Element {
-  const p = PINCH_PREDICTIONS.find((x) => x.id === "noPinch")!;
-  const [why, setWhy] = useState("");
+// ---- Example: one row of the problem table, and the targets from the cascade --
+
+/** The row at which the uncorrected cascade is lowest (the first, on a tie). */
+export function lowestCascadeRow(rows: readonly ProblemRow[]): ProblemRow | null {
+  let best: ProblemRow | null = null;
+  for (const r of rows) if (best === null || r.casOut < best.casOut) best = r;
+  return best;
+}
+
+export function CascadeExample({ rows, u, run }: { rows: readonly ProblemRow[]; u: PinchUnits; run: EngineRun }): JSX.Element {
+  const r = lowestCascadeRow(rows);
+  const last = rows[rows.length - 1];
   return (
-    <PredictionCard p={p}>
-      <Textarea size="xs" autosize minRows={2} value={why}
-        placeholder="which stream, which way, and why the pinch should leave the interior"
-        onChange={(e) => setWhy(e.currentTarget.value)} />
-      {live && engineClass && (
-        <SideBySide rows={[
-          { what: "knobs moved from the witness",
-            yours: why.trim() === "" ? "(no explanation written yet)" : why.trim(),
-            engine: changed.length > 0 ? changed.join("; ") : "none — the witness as shipped" },
-          { what: "the engine's class",
-            yours: "—",
-            engine: `${engineClass}${classText ? ` · ${classText}` : ""}` },
-        ]} />
-      )}
-    </PredictionCard>
+    <Example n={EXAMPLES.cascade} title="One interval of the problem table, and the targets read from the cascade">
+      <Marks run={run} arithmetic="ΔH_k = (ΣCP_hot − ΣCP_cold)(T*_k − T*_k+1);  Q_H,min = −min(0, min R_k);  Q_C,min = R'_N"
+        note="the product is formed by the page on the engine's row; the cascade columns are the engine's" />
+      {!r || !last ? <Text size="sm" c="dimmed">{WAITING}</Text> : (() => {
+        const dT = r.Thi - r.Tlo;
+        const g = u.group([r.dH, r.casOut, last.corOut, Math.max(0, -r.casOut)]);
+        return (
+          <Text size="sm" data-example-cascade="">
+            Interval {r.interval} of the engine&apos;s table lies between T* = {u.T(r.Thi, 2)} and{" "}
+            {u.T(r.Tlo, 2)} {u.tLabel}, with ΣCP_hot = {u.CP(r.cpHot, 3)} and ΣCP_cold = {u.CP(r.cpCold, 3)}{" "}
+            {u.cpLabel}: ({u.CP(r.cpHot, 3)} − {u.CP(r.cpCold, 3)}) × {u.dT(dT)} ={" "}
+            {u.Q((r.cpHot - r.cpCold) * dT, 1)} {u.qLabel}; the engine&apos;s ΔH for the row is {g(r.dH)}{" "}
+            {u.qLabel}.  {r.casOut < 0
+              ? `The uncorrected cascade is lowest after this interval, at ${g(r.casOut)} ${u.qLabel}, so Q_H,min = ${g(-r.casOut)} ${u.qLabel}.`
+              : `The uncorrected cascade is lowest after this interval, at ${g(r.casOut)} ${u.qLabel}, and is nowhere negative, so Q_H,min = ${g(0)} ${u.qLabel}.`}
+            {"  "}With that heat supplied at the top, the
+            corrected cascade leaves the last interval with Q_C,min = {g(last.corOut)} {u.qLabel}.
+          </Text>
+        );
+      })()}
+    </Example>
   );
 }
 
-/** THE DESIGN EXERCISE -- a network approaching the targets.  The tool reads
- *  the two utility duties the student's network uses and prints them beside
- *  the engine's targets, with the first-law check every network obeys. */
-export function NetworkExercise({ QHmin, QCmin, u }: {
-  QHmin?: number; QCmin?: number; u: PinchUnits;
+// ---- Example: the targets, the recovery and the duties in use -----------------
+
+export function TargetsExample({ kpis, u, run }: { kpis: Kpis | undefined; u: PinchUnits; run: EngineRun }): JSX.Element {
+  const k = kpis;
+  const ok = k && ["Q_H_min_kW", "Q_C_min_kW", "Q_recovery_max_kW", "Q_hot_total_kW", "Q_cold_total_kW"]
+    .every((x) => typeof k[x] === "number");
+  return (
+    <Example n={EXAMPLES.targets} title="Enthalpy balance of the targets, and the utility duties in use">
+      <Marks run={run} arithmetic="Q_rec,max = ΣΔH_hot − Q_C,min = ΣΔH_cold − Q_H,min;  excess = duty in use − target"
+        note="each term is a KPI of the engine's pinch row; the subtractions are the page's" />
+      {!ok || !k ? <Text size="sm" c="dimmed">{WAITING}</Text> : (() => {
+        const QH = k["Q_H_min_kW"]!, QC = k["Q_C_min_kW"]!, rec = k["Q_recovery_max_kW"]!;
+        const ht = k["Q_hot_total_kW"]!, ct = k["Q_cold_total_kW"]!;
+        const hc = k["Q_heat_current_kW"], cc = k["Q_cool_current_kW"];
+        const g = u.group([QH, QC, rec, ht, ct, ...(hc !== undefined && cc !== undefined ? [hc - QH, cc - QC] : [])]);
+        return (
+          <Text size="sm" data-example-targets="">
+            The hot streams give up {g(ht)} {u.qLabel} and the cold streams take {g(ct)} {u.qLabel}.  With
+            Q_C,min = {g(QC)} and Q_H,min = {g(QH)} {u.qLabel}, the recovery is {g(ht)} − {g(QC)} ={" "}
+            {g(ht - QC)} and {g(ct)} − {g(QH)} = {g(ct - QH)} {u.qLabel}; the engine publishes
+            Q_rec,max = {g(rec)} {u.qLabel}.  Q_H,min − Q_C,min = {g(QH - QC)} = {g(ct)} − {g(ht)} {u.qLabel}.
+            {hc !== undefined && cc !== undefined && (
+              <> The flowsheet as declared uses {g(hc)} {u.qLabel} of heating and {g(cc)} {u.qLabel} of
+              cooling by utility: {g(hc - QH)} and {g(cc - QC)} {u.qLabel} above the targets, the same
+              excess on both sides.</>
+            )}
+          </Text>
+        );
+      })()}
+    </Example>
+  );
+}
+
+// ---- Example: the class of the problem at the controls ------------------------
+
+export function ClassExample({ live, engineClass, classText, changed, kpis, u, run }: {
+  live: boolean; engineClass: string | null; classText: string | null; changed: readonly string[];
+  kpis: Kpis | undefined; u: PinchUnits; run: EngineRun;
 }): JSX.Element {
-  const p = PINCH_PREDICTIONS.find((x) => x.id === "network")!;
+  return (
+    <Example n={EXAMPLES.problemClass} title="Class of the problem at the controls of the figure">
+      <Marks run={run} />
+      {!live || !engineClass ? <Text size="sm" c="dimmed">{WAITING}</Text> : (
+        <>
+          <Rows head={["", "value"]} rows={[
+            ["controls changed from the case as shipped", changed.length > 0 ? changed.join("; ") : "none"],
+            ["class published by the engine", `${engineClass}${classText ? `: ${classText}` : ""}`],
+            ["interior zeros of the corrected cascade", kpis?.["n_pinches"] !== undefined ? String(kpis["n_pinches"]) : "—"],
+            ["pinch, T* (hot / cold)", kpis?.["pinch_exists"] && kpis["T_pinch_K"] !== undefined
+              ? `${u.T(kpis["T_pinch_K"]!)} (${u.T(kpis["T_pinch_hot_K"]!)} / ${u.T(kpis["T_pinch_cold_K"]!)}) ${u.tLabel}`
+              : "none"],
+          ]} />
+          <Text size="sm">
+            A supply temperature or a flow moved in the controls changes the intervals and the surpluses of
+            the problem table; the class is read again from the corrected cascade at each run.  When a
+            target reaches zero the zero of the cascade lies at an end of the range and the engine reports a
+            threshold problem.
+          </Text>
+        </>
+      )}
+    </Example>
+  );
+}
+
+// ---- Example: a network entered by the reader, against the targets ------------
+
+/** The two utility duties of a network the reader designed are printed beside
+ *  the engine's targets, with the enthalpy balance every network obeys.  The
+ *  page builds no network. */
+export function ReaderNetwork({ QHmin, QCmin, u, run }: {
+  QHmin?: number; QCmin?: number; u: PinchUnits; run: EngineRun;
+}): JSX.Element {
   const [qh, setQh] = useState<string | number>("");
   const [qc, setQc] = useState<string | number>("");
   const QH = numOrNull(qh), QC = numOrNull(qc);
   const ready = QH !== null && QC !== null && QHmin !== undefined && QCmin !== undefined;
   const g = ready ? u.group([QH!, QC!, QHmin!, QCmin!, QH! - QC!, QHmin! - QCmin!]) : null;
+  const closes = ready && Math.abs((QH! - QC!) - (QHmin! - QCmin!)) <= 0.005 * Math.max(1, Math.abs(QHmin! - QCmin!));
   return (
-    <PredictionCard p={p}>
+    <Example n={EXAMPLES.readerNetwork} title="Utility duties of a proposed network against the targets">
+      <Group gap={8} wrap="wrap" align="center">
+        <Marks run={run} arithmetic="excess = Q − Q_min;  Q_H − Q_C compared with Q_H,min − Q_C,min" />
+        <OriginMark of="assumption" set={["the two duties entered below"]} />
+      </Group>
+      <Text size="sm">
+        For any network serving the four streams, whatever its matches, Q_H − Q_C = Q_H,min − Q_C,min, and
+        the excess of each duty over its target is the sum of the three terms of the section.  Enter the hot
+        and cold utility of a network designed on paper (the view Candidates of the figure lists every
+        admissible pair): the page prints them beside the engine&apos;s targets and checks the balance.
+        Whether each exchanger of that network respects ΔT_min is not checked here; the engine builds no
+        network.
+      </Text>
       <Group gap={8} wrap="wrap">
-        <NumberInput size="xs" w={210} label={`your network's Q_H (${u.qLabel})`}
+        <NumberInput size="xs" w={210} label={`Q_H of the network (${u.qLabel})`}
           value={qh} onChange={setQh} min={0} />
-        <NumberInput size="xs" w={210} label={`your network's Q_C (${u.qLabel})`}
+        <NumberInput size="xs" w={210} label={`Q_C of the network (${u.qLabel})`}
           value={qc} onChange={setQc} min={0} />
       </Group>
       {ready && g && (
-        <SideBySide rows={[
-          { what: "hot utility", yours: `${g(QH!)} ${u.qLabel}`,
-            engine: `target Q_H,min ${g(QHmin!)} ${u.qLabel} (your excess ${g(QH! - QHmin!)})` },
-          { what: "cold utility", yours: `${g(QC!)} ${u.qLabel}`,
-            engine: `target Q_C,min ${g(QCmin!)} ${u.qLabel} (your excess ${g(QC! - QCmin!)})` },
-          { what: "first law: Q_H − Q_C", yours: `${g(QH! - QC!)} ${u.qLabel}`,
-            engine: `Q_H,min − Q_C,min = ${g(QHmin! - QCmin!)} ${u.qLabel}`
-              + (Math.abs((QH! - QC!) - (QHmin! - QCmin!)) > 0.005 * Math.max(1, Math.abs(QHmin! - QCmin!))
-                ? " — the two differ, so one of your duties does not close the balance"
-                : " — the same: your two duties close the balance") },
+        <Rows head={["", "entered", "the engine"]} rows={[
+          ["hot utility", `${g(QH!)} ${u.qLabel}`, `target Q_H,min ${g(QHmin!)} ${u.qLabel} (excess ${g(QH! - QHmin!)})`],
+          ["cold utility", `${g(QC!)} ${u.qLabel}`, `target Q_C,min ${g(QCmin!)} ${u.qLabel} (excess ${g(QC! - QCmin!)})`],
+          ["Q_H − Q_C", `${g(QH! - QC!)} ${u.qLabel}`,
+            `Q_H,min − Q_C,min = ${g(QHmin! - QCmin!)} ${u.qLabel}`
+            + (closes ? ": equal, the two duties close the balance"
+              : ": different, so one of the two duties does not close the balance")],
         ]} />
       )}
-    </PredictionCard>
+    </Example>
   );
 }
 
-/** IS IT ECONOMIC? -- the step, the question, and the list folded behind
- *  the student's own answer. */
-export function EconomicStep({ foldSymbols }: { foldSymbols: boolean }): JSX.Element {
-  const [answer, setAnswer] = useState("");
-  const { note, ...step } = PINCH_ECONOMIC_STEP;
+// ---- Example: the ends and the pockets of the grand composite -----------------
+
+export function GccExample({ gcc, pockets, u, run }: {
+  gcc: readonly { T_K: number; H_kW: number }[]; pockets: number; u: PinchUnits; run: EngineRun;
+}): JSX.Element {
+  const top = gcc[0], bottom = gcc[gcc.length - 1];
   return (
-    <Box data-economic-step="">
-      <LessonStepView step={step} foldSymbols={foldSymbols} />
-      <Textarea size="xs" autosize minRows={2} mt={6} value={answer}
-        label="The data I would need to find the ΔT_min of least total cost"
-        onChange={(e) => setAnswer(e.currentTarget.value)} />
-      <Box component="details" mt={6}>
-        <Box component="summary" style={{ cursor: "pointer" }}>
-          <Text span size="xs" fw={600}>Compare with a list</Text>
-        </Box>
-        <Text size="sm" c="dimmed" mt={4}>{note}</Text>
-      </Box>
-    </Box>
+    <Example n={EXAMPLES.grandComposite} title="Ends and pockets of the grand composite curve">
+      <Marks run={run} arithmetic="pockets: the parts of the curve that fold back on themselves, counted by the page"
+        note="the points are the corrected column of the engine's problem table; the count of pockets is page geometry" />
+      {!top || !bottom || gcc.length < 2 ? <Text size="sm" c="dimmed">{WAITING}</Text> : (
+        <Text size="sm" data-example-gcc="">
+          At the top of the range, T* = {u.T(top.T_K, 2)} {u.tLabel}, the curve is at{" "}
+          {u.Qt(top.H_kW)} {u.qLabel}, the hot-utility target; at the bottom, T* = {u.T(bottom.T_K, 2)}{" "}
+          {u.tLabel}, at {u.Qt(bottom.H_kW)} {u.qLabel}, the cold-utility target.  The curve has{" "}
+          {pockets === 0 ? "no pocket" : pockets === 1 ? "one pocket" : `${pockets} pockets`}
+          {pockets > 0 ? ": within a pocket the process covers its own deficit, and a utility placed at an "
+            + "intermediate level is bounded by the curve outside it." : ", so the bound on a utility at "
+            + "an intermediate level is the value of the curve at that level."}
+        </Text>
+      )}
+    </Example>
   );
 }
 
@@ -380,63 +467,64 @@ export function frameFromKpis(
   return { ThotPinch: Th!, TcoldPinch: Tc!, QHmin: QH!, QCmin: QC!, dTmin: d! };
 }
 
-export function WitnessNetwork({ streamRows, kpis, pinchClass, u }: {
+export function WitnessNetwork({ streamRows, kpis, pinchClass, u, run }: {
   streamRows: readonly StreamRow[];
   kpis: { [k: string]: number } | undefined;
   pinchClass: string | null;
   u: PinchUnits;
+  run: EngineRun;
 }): JSX.Element {
   const frame = frameFromKpis(kpis, pinchClass);
   const streams = processStreams(streamRows);
   const w = frame ? crossingWitness(streams, frame) : null;
   return (
     <Box data-witness-network="">
-      <Title order={5}>The rule in numbers: one exchanger across the pinch</Title>
-      {!frame || !w ? (
-        <Text size="sm" c="dimmed" mt={4}>
-          {!frame
-            ? "This witness needs a single interior pinch, and the engine reports none at these knob values; reset to the witness to see it."
-            : "No hot stream with heat above the pinch can be matched with a cold stream that needs heat below it, at this ΔT_min, with all three terms nonzero."}
-        </Text>
-      ) : (() => {
-        const none = accountNetwork(streams, frame, []);
-        const one = accountNetwork(streams, frame, [w]);
-        const e = one.exchangers[0]!;
-        const gq = u.group([w.Q, frame.QHmin + one.cross]);
-        return (
-          <>
-            <Text size="sm" mt={4}>
-              The network this case declares has heaters and coolers only, so
-              its excess over the target is all heating below and cooling
-              above, and the cross-pinch term is zero.  Below, the same four
-              streams with ONE process exchanger the first rule forbids: {w.hot}{" "}
-              gives {gq(w.Q)} {u.qLabel} to {w.cold}, both from their supply
-              ends, counter-current.  Its approaches are{" "}
-              {u.dT(e.dThotEnd)} and {u.dT(e.dTcoldEnd)} {u.tLabel}, both above
-              ΔT_min = {u.dT(frame.dTmin)} {u.tLabel}: it breaks the rule, not
-              the approach.  Every other duty goes to a heater or a cooler.
-            </Text>
-            <NetworkTable a={one} u={u} />
-            <Box mt={4} px="sm" py={6} style={{ borderLeft: `3px solid ${BORDER}` }}
-              data-identity-lines="">
-              <Text size="sm">{identityLine("utilities only (what the case declares)", none, frame.QHmin, u)}</Text>
-              <Text size="sm" fw={600}>{identityLine(`with ${w.hot} → ${w.cold}`, one, frame.QHmin, u)}</Text>
-            </Box>
-            <Text size="sm" c="dimmed">
-              The three terms are computed separately, item by item, and their
-              sum is the excess: nothing here assumes the identity.  Read the
-              first term: once this exchanger is built, the other two terms can
-              only add, so no feasible completion of the network can bring Q_H
-              below Q_H,min + {gq(one.cross)} = {gq(frame.QHmin + one.cross)}{" "}
-              {u.qLabel}.  The heat sent across the pinch is paid for twice —
-              once as hot utility above it and once as cold utility below.
-              (This account is arithmetic on the engine&apos;s straight
-              segments and its pinch temperatures, in case/pinchViolations.ts;
-              the engine itself builds no network.)
-            </Text>
-          </>
-        );
-      })()}
+      <Example n={EXAMPLES.crossPinch} title="One exchanger across the pinch">
+        <Marks run={run} arithmetic="excess = cross-pinch transfer + heating below + cooling above, item by item"
+          note="the account is the page's arithmetic on the engine's straight segments and pinch temperatures (gui/src/case/pinchViolations.ts); the engine builds no network" />
+        {!frame || !w ? (
+          <Text size="sm" c="dimmed">
+            {!frame
+              ? "The example requires a single interior pinch, and the engine reports none at these controls; reset the controls to the case as shipped."
+              : "No hot stream with heat above the pinch can be matched with a cold stream that requires heat below it, at this ΔT_min, with all three terms nonzero."}
+          </Text>
+        ) : (() => {
+          const none = accountNetwork(streams, frame, []);
+          const one = accountNetwork(streams, frame, [w]);
+          const e = one.exchangers[0]!;
+          const gq = u.group([w.Q, frame.QHmin + one.cross]);
+          return (
+            <>
+              <Text size="sm">
+                The network this case declares has heaters and coolers only, so
+                its excess over the target is all heating below and cooling
+                above, and the cross-pinch term is zero.  Below, the same four
+                streams with one process exchanger that the first rule excludes: {w.hot}{" "}
+                gives {gq(w.Q)} {u.qLabel} to {w.cold}, both from their supply
+                ends, counter-current.  Its approaches are{" "}
+                {u.dT(e.dThotEnd)} and {u.dT(e.dTcoldEnd)} {u.tLabel}, both above
+                ΔT_min = {u.dT(frame.dTmin)} {u.tLabel}: it breaks the rule, not
+                the approach.  Every other duty goes to a heater or a cooler.
+              </Text>
+              <NetworkTable a={one} u={u} />
+              <Box px="sm" py={6} style={{ borderLeft: `3px solid ${BORDER}` }}
+                data-identity-lines="">
+                <Text size="sm">{identityLine("utilities only (what the case declares)", none, frame.QHmin, u)}</Text>
+                <Text size="sm" fw={600}>{identityLine(`with ${w.hot} → ${w.cold}`, one, frame.QHmin, u)}</Text>
+              </Box>
+              <Text size="sm">
+                The three terms are computed separately, item by item, and their
+                sum is the excess: the identity is not assumed.  Once this
+                exchanger is built the other two terms can only add, so no
+                feasible completion of the network brings Q_H
+                below Q_H,min + {gq(one.cross)} = {gq(frame.QHmin + one.cross)}{" "}
+                {u.qLabel}.  The heat sent across the pinch is supplied once as
+                hot utility above it and rejected once as cold utility below.
+              </Text>
+            </>
+          );
+        })()}
+      </Example>
     </Box>
   );
 }
