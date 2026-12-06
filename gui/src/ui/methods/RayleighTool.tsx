@@ -78,8 +78,7 @@ License
 \*---------------------------------------------------------------------------*/
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { LessonQuiz } from "./lessonQuiz.js";
-import { lessonStepper, LessonReferences } from "./lessonStep.js";
+import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import {
   Alert, Badge, Box, Group, Loader, SegmentedControl, Slider, Stack,
   Text, Title, Tooltip,
@@ -97,14 +96,16 @@ import { useMethodRun, type ScalarOverride } from "../../case/methodRun.js";
 import { useStore } from "../../state/store.js";
 import { BatchStaircasePlot, type StaircaseInstant }
   from "./BatchStaircasePlot.js";
-import { RAYLEIGH_LIMITS, RAYLEIGH_QUIZ, RAYLEIGH_STEPS } from "./rayleighLesson.js";
+import {
+  RAYLEIGH_LIMITS, RAYLEIGH_OPENING, RAYLEIGH_QUIZ, RAYLEIGH_STEPS,
+} from "./rayleighLesson.js";
 import { KnobNumber, PanelNote } from "./knobPanel.js";
 import { TrajectoryPlot } from "../plotting/TrajectoryPlot.js";
-import { OriginMark } from "./origin.js";
+import { OriginMark, type EngineRun } from "./origin.js";
 
 // ---- Activation -------------------------------------------------------------
 // A predicate over the trajectory: the classical Rayleigh construction needs a
-// BINARY pot being STRIPPED.  choupoBatch writes one `<unit>.n_<comp>` column
+// binary pot being stripped.  choupoBatch writes one `<unit>.n_<comp>` column
 // per (unit, component) plus `<unit>.T` (applications/choupoBatch/main.cpp),
 // so a servable unit is one with exactly TWO mole columns whose total holdup
 // falls over the run — a reactor at constant holdup, a receiver that GAINS
@@ -158,7 +159,7 @@ export function detectRayleighStill(
   for (const unit of [...byUnit.keys()].sort()) {
     const entry = byUnit.get(unit)!;
     if (entry.comps.length !== 2) {
-      note(`${unit}: the classical construction needs a BINARY pot `
+      note(`${unit}: the construction needs a binary pot `
         + `(${entry.comps.length} n_<comp> columns found)`);
       continue;
     }
@@ -176,7 +177,7 @@ export function detectRayleighStill(
     const W0 = s0[0]! + s1[0]!;
     const Wend = s0[s0.length - 1]! + s1[s1.length - 1]!;
     if (!(W0 > 0) || (W0 - Wend) / W0 <= MIN_RELATIVE_STRIP) {
-      note(`${unit}: pot holdup does not fall over the run — nothing is `
+      note(`${unit}: pot holdup does not fall over the run, so nothing is `
         + "being distilled");
       continue;
     }
@@ -432,7 +433,7 @@ export const RAYLEIGH_KNOBS: readonly RayleighKnob[] = [
     key: "F_vap", def: 1.5e-6, min: 1.0e-7, max: 1.0e-5, step: 1.0e-7,
     unit: "" },
   // controlDict declares `endTime 600;` BARE (raw SI seconds).
-  { id: "endTime", label: "horizon endTime (s)", file: "system/controlDict",
+  { id: "endTime", label: "end time t_end (s)", file: "system/controlDict",
     key: "endTime", def: 600, min: 60, max: 3600, step: 30, unit: "" },
 ];
 
@@ -457,17 +458,14 @@ export function knobOverrides(values: RayleighKnobValues): ScalarOverride[] {
   return out;
 }
 
-// The provenance line, always visible in classroom mode.
+// The provenance line, always visible for the chapter case.
 const PROVENANCE =
-  `Runs tutorials/${RAYLEIGH_WITNESS} (1 mol equimolar benzene/toluene, `
-  + "ideal Raoult declared, 1.013 bar) with your parameters, in your browser "
-  + "(choupoBatch WASM); y*(x) is a separate in-browser choupoProps sweep "
-  + "declaring the witness's own package (ideal γ, ideal-gas vapour) at "
-  + "your P.";
+  `Case ${RAYLEIGH_WITNESS}: a binary charge of benzene and toluene, ideal `
+  + "Raoult behaviour as declared, run by choupoBatch in the browser with the "
+  + "controls above.  y*(x) is a separate choupoProps sweep of the same "
+  + "package (ideal activity coefficient, ideal-gas vapour) at the pressure "
+  + "control.";
 
-/** Points on the y*(x) sweep — also the trapezoid grid of the in-view area,
- *  which is exactly the "resolution of the graphical method" the deviation
- *  chip talks about. */
 const CURVE_POINTS = 121;
 
 // ---- The equilibrium-curve run ----------------------------------------------
@@ -582,8 +580,8 @@ function ConstructionSvg({ con, pot, busyOverlay }: {
   if (drawn.length < 2) {
     return (
       <Text size="sm" c="dimmed" p={12}>
-        The engine&apos;s y*(x) points leave no finite integrand inside the
-        run&apos;s window — nothing honest to draw.
+        The engine&apos;s y*(x) points give no finite integrand inside the
+        window of the run, so no area is drawn.
       </Text>
     );
   }
@@ -680,15 +678,111 @@ function ConstructionSvg({ con, pot, busyOverlay }: {
   );
 }
 
-// ---- The tool ---------------------------------------------------------------
+
+// ---- The page's own arithmetic on the engine's numbers ----------------------
+// Two more computations, both stated where they appear and marked "page":
+// the constant-alpha closed form of the Rayleigh equation, and the integral
+// of dx/(x_D - x) over the sampled trajectory of the rectifier.
+
+/** ln(W0/W) of the Rayleigh equation for a constant relative volatility, the
+ *  textbook closed form (also quoted in the header of the batch cases). */
+export function rayleighConstantAlpha(
+  alpha: number, x0: number, xW: number,
+): number | null {
+  if (!(alpha > 0) || alpha === 1 || !(x0 > 0 && x0 < 1) || !(xW > 0 && xW < 1))
+    return null;
+  return (Math.log(x0 / xW) + alpha * Math.log((1 - xW) / (1 - x0))) / (alpha - 1);
+}
+
+export interface AlphaWindow {
+  /** Geometric mean of alpha over the engine's curve points inside the window. */
+  mean: number;
+  min: number;
+  max: number;
+  count: number;
+}
+
+/** alpha = (y/x)/((1-y)/(1-x)) at every engine curve point with a <= x <= b. */
+export function alphaInWindow(
+  curve: EqCurve, a: number, b: number,
+): AlphaWindow | null {
+  const al: number[] = [];
+  for (const p of curve.pts) {
+    if (!(p.x >= a && p.x <= b && p.x > 0 && p.x < 1 && p.y > 0 && p.y < 1)) continue;
+    const v = (p.y / p.x) / ((1 - p.y) / (1 - p.x));
+    if (Number.isFinite(v) && v > 0) al.push(v);
+  }
+  if (al.length === 0) return null;
+  const mean = Math.exp(al.reduce((s, v) => s + Math.log(v), 0) / al.length);
+  return { mean, min: Math.min(...al), max: Math.max(...al), count: al.length };
+}
+
+export interface RectifierIntegral {
+  /** ln(W0/W) from the first and last engine holdups of the run. */
+  lnW: number;
+  /** Trapezoid integral of dx/(x_D - x) over the engine's sampled instants. */
+  integral: number;
+  /** Instants entering the integral. */
+  count: number;
+  x0: number;
+  xW: number;
+  W0: number;
+  Wend: number;
+}
+
+/** The generalised Rayleigh integral over the rectifier run: the pot
+ *  composition and the distillate composition are engine columns at each
+ *  written instant, and the trapezoid sum is taken in x between samples. */
+export function rectifierIntegral(
+  traj: { t?: number[]; vars?: Record<string, number[]> } | undefined,
+): RectifierIntegral | null {
+  const v = traj?.vars;
+  if (!v) return null;
+  const nb = v["still.n_" + WITNESS_LIGHT];
+  const nt = v["still.n_" + WITNESS_HEAVY];
+  const xD = v["still.xD_" + WITNESS_LIGHT];
+  if (!nb || !nt || !xD || nb.length < 2 || nb.length !== nt.length
+    || nb.length !== xD.length) return null;
+  const x: number[] = [];
+  const f: number[] = [];
+  const W: number[] = [];
+  for (let i = 0; i < nb.length; ++i) {
+    const w = nb[i]! + nt[i]!;
+    const xi = nb[i]! / w;
+    const d = xD[i]! - xi;
+    if (!(w > 0) || !Number.isFinite(d) || !(d > MIN_DRIVING_FORCE)) return null;
+    x.push(xi); f.push(1 / d); W.push(w);
+  }
+  let integral = 0;
+  for (let i = 0; i + 1 < x.length; ++i)
+    integral += 0.5 * (f[i]! + f[i + 1]!) * (x[i]! - x[i + 1]!);
+  return {
+    lnW: Math.log(W[0]! / W[W.length - 1]!), integral, count: x.length,
+    x0: x[0]!, xW: x[x.length - 1]!, W0: W[0]!, Wend: W[W.length - 1]!,
+  };
+}
+
+// ---- The chapter ------------------------------------------------------------
+
+const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 6 } as const;
+
+/** A worked example: headed "Example n", standing where its quantity is defined. */
+function Example({ n, title, children }: {
+  n: number; title: string; children: React.ReactNode;
+}): JSX.Element {
+  return (
+    <Box p="xs" data-example={n} style={CARD}>
+      <Title order={5}>Example {n}. {title}</Title>
+      <Stack gap={6} mt={4}>{children}</Stack>
+    </Box>
+  );
+}
 
 export function RayleighTool(): JSX.Element {
   const appResult = useStore((s) => s.runResult);
 
-  // ---- Source: the classroom witness run vs the app's current run.  The
-  // toggle appears only when the current run carries a SERVABLE still
-  // trajectory (a binary pot being stripped) — a run with nothing to serve
-  // never offers a mode whose only content would be an apology.
+  // The toggle appears only when the current run carries a servable still
+  // trajectory (a binary pot being stripped).
   const appDetection = useMemo(
     () => detectRayleighStill(
       appResult?.trajectory ? Object.keys(appResult.trajectory.vars) : [],
@@ -698,7 +792,7 @@ export function RayleighTool(): JSX.Element {
   const src: "classroom" | "current" =
     appDetection.active && source === "current" ? "current" : "classroom";
 
-  // ---- Classroom knobs → witness overrides → in-browser choupoBatch --------
+  // ---- Controls -> witness overrides -> in-browser choupoBatch --------------
   const [knobs, setKnobs] = useState<RayleighKnobValues>(defaultKnobValues);
   const { result: classroom, err, busy } = useMethodRun(
     src === "classroom" ? RAYLEIGH_WITNESS : null,
@@ -716,8 +810,7 @@ export function RayleighTool(): JSX.Element {
       ? potHistory(trajectory.vars, detection) : null),
     [trajectory, detection]);
 
-  // ---- The y*(x) sweep (classroom only): the witness's own declared package
-  // (ideal γ, ideal-gas vapour) at the knob P.  bar → Pa is unit scaling.
+  // ---- The y*(x) sweep: the witness's own declared package at the knob P.
   const knobP = knobs["P"];
   const P_Pa = (typeof knobP === "number" && Number.isFinite(knobP)
     ? knobP : 1.013) * 1.0e5;
@@ -735,9 +828,8 @@ export function RayleighTool(): JSX.Element {
     () => (curveCsv ? eqCurveFromTxyCsv(curveCsv, WITNESS_LIGHT) : null),
     [curveCsv]);
 
-  // The staircase belongs to the rectifier witness, which always runs at its
-  // own declared pressure (no overrides), so its equilibrium curve is taken
-  // at THAT pressure, never at the page's P knob.
+  // The rectifier case runs at its own declared pressure, so its curve is
+  // taken at that pressure, never at the pressure control.
   const rectSpec = useMemo<ExploreSpec | null>(
     () => (src === "classroom"
       ? binaryVleSpec({
@@ -752,16 +844,12 @@ export function RayleighTool(): JSX.Element {
     () => (rectCurveCsv ? eqCurveFromTxyCsv(rectCurveCsv, WITNESS_LIGHT) : null),
     [rectCurveCsv]);
 
-  /*  THE STAGES, ASKED FOR BY NAME.  A batch still with trays is a McCabe
-   *  construction that MOVES: the pot depletes, the distillate gets leaner,
-   *  and the whole staircase slides down the curve.  That is what a column
-   *  diagram cannot show, and it is why this runs a SECOND witness --
-   *  still04, which declares a rectifier with trays -- rather than trying to
-   *  draw stages on a still that has none.  */
   const rect = useMethodRun(
     src === "classroom" ? RECTIFIER_WITNESS : null, [], "rect", "choupoBatch");
   const instants = useMemo(
     () => rectifierInstants(rect.result?.trajectory), [rect.result]);
+  const rectInt = useMemo(
+    () => rectifierIntegral(rect.result?.trajectory), [rect.result]);
   const [tIdx, setTIdx] = useState(0);
   const at: StaircaseInstant | null =
     instants.length > 0
@@ -773,13 +861,17 @@ export function RayleighTool(): JSX.Element {
       ? buildConstruction(curve, pot) : null),
     [curve, pot, src]);
 
-  // The chip arithmetic: |area − ln| / ln on two numbers already on screen.
   const relDev = con?.area != null && pot && pot.lnW0overW > 0
     ? Math.abs(con.area - pot.lnW0overW) / pot.lnW0overW
     : null;
 
-  // The pot trajectory view: W = Σ n_i and x_light, display arithmetic on the
-  // engine's own mole columns (stated in the module header).
+  const alphaWin = useMemo(
+    () => (curve && con && src === "classroom"
+      ? alphaInWindow(curve, con.a, con.b) : null),
+    [curve, con, src]);
+  const closedForm = alphaWin && pot
+    ? rayleighConstantAlpha(alphaWin.mean, pot.x0, pot.xEnd) : null;
+
   const trajView = useMemo(() => {
     if (!trajectory || !pot || detection.unit === null) return null;
     const wName = `${detection.unit}.W`;
@@ -793,15 +885,22 @@ export function RayleighTool(): JSX.Element {
     };
   }, [trajectory, pot, detection]);
 
-  // ---- The setup panel's content: source, knobs, provenance ----------------
+  const live: EngineRun = {
+    mode: "live", case: RAYLEIGH_WITNESS, busy: busy || curveBusy,
+    runKey: JSON.stringify(knobs),
+  };
+  const liveRect: EngineRun = {
+    mode: "live", case: RECTIFIER_WITNESS, busy: rect.busy, runKey: "rect",
+  };
+
   const controls = (
     <>
-      <OriginMark of="assumption" note="the still's charge and the window you set" />
+      <OriginMark of="assumption" note="the charge, the pressure, the offtake and the end time of the still" />
       {(appDetection.active || source === "current") && (
         <SegmentedControl size="xs" value={src} fullWidth
           onChange={(v) => setSource(v === "current" ? "current" : "classroom")}
           data={[
-            { label: "Classroom", value: "classroom" },
+            { label: "Chapter case", value: "classroom" },
             { label: "Current run", value: "current" },
           ]} />
       )}
@@ -810,9 +909,7 @@ export function RayleighTool(): JSX.Element {
           {busy && (
             <Group gap={6} wrap="nowrap" align="center">
               <Loader size="xs" />
-              <Text size="xs" c="dimmed">
-                re-integrating the still — seconds, not instantly
-              </Text>
+              <Text size="xs" c="dimmed">integrating the still</Text>
             </Group>
           )}
           {curveBusy && !busy && (
@@ -833,20 +930,19 @@ export function RayleighTool(): JSX.Element {
     </>
   );
 
-  // The engine's messages, verbatim — never rephrased, never swallowed.
   const alerts = (
     <>
       {src === "classroom" && err !== null && (
-        <Alert color="red" variant="light" m={12}
-          title="The still run refused or failed — the engine's message, verbatim">
+        <Alert color="red" variant="light"
+          title="The still run ended in an error; the engine's message follows unchanged">
           <Text size="xs" ff="monospace" style={{ whiteSpace: "pre-wrap" }}>
             {err}
           </Text>
         </Alert>
       )}
       {src === "classroom" && curveErr !== null && (
-        <Alert color="orange" variant="light" m={12}
-          title="The y*(x) sweep failed — the engine's message, verbatim">
+        <Alert color="orange" variant="light"
+          title="The y*(x) sweep ended in an error; the engine's message follows unchanged">
           <Text size="xs" ff="monospace" style={{ whiteSpace: "pre-wrap" }}>
             {curveErr}
           </Text>
@@ -855,280 +951,269 @@ export function RayleighTool(): JSX.Element {
     </>
   );
 
-  /*  ONE renderer for the lesson, above BOTH returns.  The empty state and
-   *  the full page must show the same steps, and a second copy of this
-   *  function would be two homes for one page. */
-  const lessonStep = lessonStepper(RAYLEIGH_STEPS);
-
-  // ---- No drawable pot yet: per-source honest states ------------------------
-  if (pot === null || trajView === null) {
-    /*  THE LESSON SURVIVES A RUN THAT PRODUCED NOTHING.
-     *
-     *  This branch used to return the knobs and an apology and nothing else,
-     *  so the explanation vanished exactly when there was no diagram to
-     *  explain -- which is the opposite of what an EduTool is for.  A reader
-     *  whose browser cannot run the engine should still be able to learn the
-     *  method; only the interactive is missing, and the page says which.  */
-    return (
-      <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-        <Stack gap="md" style={{ maxWidth: 940, margin: "0 auto" }}>
-        <Box>
-          <Title order={3}>Batch distillation, and a staircase that moves</Title>
-          <Text size="sm" c="dimmed" mt={4}>
-            The fourth time you meet this construction — and the first time it
-            will not hold still, because what you are separating is being
-            consumed while you separate it.
-          </Text>
-        </Box>
-        {alerts}
-        {lessonStep(1)}
-        {lessonStep(2)}
-        {lessonStep(3)}
-        {lessonStep(4)}
-        <Stack gap={8} style={{ maxWidth: 280 }}>{controls}</Stack>
-        <Box style={{ display: "flex", alignItems: "center",
-          justifyContent: "center", padding: 12 }}>
-          {src === "classroom" && err === null && (busy || classroom === null) ? (
-            <Group gap="sm" wrap="nowrap" align="center">
-              <Loader size="sm" />
-              <Text size="sm" c="dimmed">
-                the engine is integrating the still — seconds, not instantly
+  // ---- The figure: construction and pot history, drawn at once -------------
+  const waiting = src === "classroom" && err === null && (busy || classroom === null);
+  const diagramBench = (
+    <Box data-card="rayleigh-diagram" style={{ display: "grid", gap: 14,
+      gridTemplateColumns: "minmax(200px, 240px) 1fr" }}>
+      <Stack gap={8}>{controls}</Stack>
+      <Box style={{ minWidth: 0 }}>
+        {pot === null || trajView === null ? (
+          <Box style={{ display: "flex", alignItems: "center",
+            justifyContent: "center", padding: 12 }}>
+            {waiting ? (
+              <Group gap="sm" wrap="nowrap" align="center">
+                <Loader size="sm" />
+                <Text size="sm" c="dimmed">the engine is integrating the still</Text>
+              </Group>
+            ) : (
+              <Text size="sm" c="dimmed" ta="center" maw={480}>
+                {src === "classroom"
+                  ? "The run of the chapter case finished, and its trajectory does not "
+                    + "serve the Rayleigh construction"
+                  : "The trajectory of this run does not serve the Rayleigh construction"}
+                {detection.reason ? `: ${detection.reason}.` : "."}
+                {" "}The construction needs a binary pot, two n_&lt;comp&gt; columns
+                on one unit, whose holdup falls over the run.
               </Text>
-            </Group>
-          ) : (
-            <Text size="sm" c="dimmed" ta="center" maw={480}>
-              {src === "classroom"
-                ? "The classroom run finished but its trajectory does not "
-                  + "serve the Rayleigh construction"
-                : "This run's trajectory does not serve the Rayleigh "
-                  + "construction"}
-              {detection.reason ? ` — ${detection.reason}.` : "."}
-              {" "}It needs a binary pot (two n_&lt;comp&gt; columns on one
-              unit) whose holdup falls over the run.
-            </Text>
-          )}
-        </Box>
-        <Box>
-          <Title order={5}>What this does not model</Title>
-          <Box mt={4} style={{ display: "grid", columnGap: 16, rowGap: 6,
-            gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))" }}>
-            {RAYLEIGH_LIMITS.map((l) => (
-              <Text key={l.id} size="xs" c="dimmed">
-                <b>{l.title}</b> {l.body}
-              </Text>
-            ))}
+            )}
           </Box>
-        </Box>
-        </Stack>
-      </Box>
-    );
-  }
-
-
-  return (
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-      <Stack gap="md" style={{ maxWidth: 940, margin: "0 auto" }}>
-
-      <Box>
-        <Title order={3}>Batch distillation, and a staircase that moves</Title>
-        <Text size="sm" c="dimmed" mt={4}>
-          The fourth time you meet this construction — and the first time it
-          will not hold still, because what you are separating is being
-          consumed while you separate it.
-        </Text>
-      </Box>
-
-      {alerts}
-
-      {lessonStep(1)}
-      {lessonStep(2)}
-
-      <Box>
-        <Title order={5}>The Rayleigh integral, on the engine’s own curve</Title>
-        <Text size="sm" mt={4}>
-          The shaded area and the engine’s own holdups are two routes to one
-          number.  Turn the knobs and watch them stay together — or come
-          apart, which is the more instructive outcome.
-        </Text>
-      </Box>
-
-      <Box style={{ display: "grid", gap: 14,
-        gridTemplateColumns: "minmax(200px, 240px) 1fr" }}>
-        <Stack gap={8}>{controls}</Stack>
-        <Box style={{ minWidth: 0 }}>
-      <OriginMark of={["engine", "page"]} note="the pot trajectory and the equilibrium curve are the engine's runs in this browser (choupoBatch, choupoProps); the area under 1/(y*-x) is this page's trapezoid on them" />
-
-      {/* Chips: the two sides of the identity + the window's far end. */}
-      <Group gap="sm" wrap="wrap" align="center" px={12} py={6}
-        style={{ flexShrink: 0 }}>
-        <Tooltip withArrow multiline w={420}
-          label={"ln(W0/W) is a logarithm of the ratio of the engine's own "
-            + "first and last pot holdups (W = Σ n_i over the trajectory's "
-            + "mole columns) — the rigorous side, integrated by the engine's "
-            + "RK4 with a bubble-point y* at every stage."}>
-          <Badge variant="light" color="cyan" tt="none"
-            styles={{ root: { cursor: "help" } }}>
-            engine ln(W0/W) = {fmt(pot.lnW0overW)}
-          </Badge>
-        </Tooltip>
-        <Tooltip withArrow multiline w={420}
-          label={"The graphical side: trapezoids over the engine's own "
-            + `y*(x) points (${CURVE_POINTS}-point sweep), integrated in `
-            + "view between the run's own x_W(t_end) and x_0 — the one geometric "
-            + "computation this page does itself.  null means "
-            + "the window is not covered by finite integrand points."}>
-          <Badge variant="light" color="orange" tt="none"
-            styles={{ root: { cursor: "help" } }}>
-            area in view = {src === "current" ? "classroom-only" : fmt(con?.area)}
-          </Badge>
-        </Tooltip>
-        {relDev !== null && (
-          <Tooltip withArrow multiline w={440}
-            label={"Both sides model the same chemistry — the witness "
-              + "declares ideal Raoult (γ = 1) and its vapour leaves at "
-              + "y*(x) of the pot, and the sweep declares the same package "
-              + "at the same P — so this gap measures the graphical "
-              + "method's finite resolution (the curve's trapezoid grid and "
-              + "the engine's RK4 time step), not different physics."}>
-            <Badge variant="light"
-              color={relDev < 0.02 ? "teal" : "yellow"} tt="none"
-              styles={{ root: { cursor: "help" } }}>
-              graphical vs rigorous: Δ = {relDev.toExponential(2)}
-            </Badge>
-          </Tooltip>
-        )}
-        <Text size="xs" c="dimmed">
-          final x_{pot.light} = {fmt(pot.xEnd, 4)} · W {fmt(pot.W0, 4)} →{" "}
-          {fmt(pot.Wend, 4)} kmol
-        </Text>
-      </Group>
-
-      {/* Left: the construction; right: the pot trajectory. */}
-      <Group gap={0} wrap="nowrap" align="stretch"
-        style={{ flex: 1, minHeight: 0 }}>
-        <Box style={{ flex: "1 1 58%", minWidth: 0, minHeight: 0,
-          display: "flex", flexDirection: "column", padding: "0 4px 4px 12px" }}>
-          {src === "classroom" && con ? (
-            <ConstructionSvg con={con} pot={pot}
-              busyOverlay={busy || curveBusy} />
-          ) : src === "classroom" ? (
-            <Box style={{ flex: 1, display: "flex", alignItems: "center",
-              justifyContent: "center" }}>
-              {curveErr === null ? (
-                <Group gap="sm" wrap="nowrap" align="center">
-                  <Loader size="sm" />
-                  <Text size="sm" c="dimmed">sweeping y*(x) in your browser…</Text>
-                </Group>
-              ) : (
-                <Text size="sm" c="dimmed" ta="center" maw={420}>
-                  No y*(x) curve — the construction cannot be drawn (the
-                  sweep&apos;s message is above, verbatim).
-                </Text>
+        ) : (
+          <>
+            <OriginMark of={["engine", "page"]} run={live}
+              arithmetic="W = Σ n_i and x = n_light/W from the trajectory's mole columns; the area under 1/(y*−x) by trapezoids on the engine's curve points"
+              note="the pot trajectory and the equilibrium curve are the engine's runs in this browser (choupoBatch, choupoProps); the trapezoid area under 1/(y*−x) is the chapter's arithmetic on them" />
+            <Group gap="sm" wrap="wrap" align="center" py={6}>
+              <Tooltip withArrow multiline w={420}
+                label={"ln(W0/W) is the logarithm of the ratio of the first and last pot "
+                  + "holdups of the engine's trajectory (W = Σ n_i over its mole "
+                  + "columns): the side integrated by the engine's fourth-order "
+                  + "Runge-Kutta scheme with a bubble-point y* at every stage."}>
+                <Badge variant="light" color="cyan" tt="none"
+                  styles={{ root: { cursor: "help" } }}>
+                  engine ln(W0/W) = {fmt(pot.lnW0overW)}
+                </Badge>
+              </Tooltip>
+              <Tooltip withArrow multiline w={420}
+                label={"The graphical side: trapezoids over the engine's "
+                  + `y*(x) points (${CURVE_POINTS}-point sweep) between the final pot `
+                  + "composition x_W and the charge x_0.  An empty value marks a window "
+                  + "that the finite integrand points do not cover."}>
+                <Badge variant="light" color="orange" tt="none"
+                  styles={{ root: { cursor: "help" } }}>
+                  area in view = {src === "current" ? "chapter case only" : fmt(con?.area)}
+                </Badge>
+              </Tooltip>
+              {relDev !== null && (
+                <Tooltip withArrow multiline w={440}
+                  label={"Both sides model the same chemistry: the case declares ideal "
+                    + "Raoult behaviour with the vapour leaving at y*(x) of the pot, and the "
+                    + "sweep declares the same package at the same pressure.  The relative "
+                    + "difference measures the trapezoid grid and the Runge-Kutta step."}>
+                  <Badge variant="light"
+                    color={relDev < 0.02 ? "teal" : "yellow"} tt="none"
+                    styles={{ root: { cursor: "help" } }}>
+                    graphical against engine: relative difference {relDev.toExponential(2)}
+                  </Badge>
+                </Tooltip>
               )}
-            </Box>
-          ) : (
-            <Box style={{ flex: 1, display: "flex", alignItems: "center",
-              justifyContent: "center" }}>
-              <Text size="sm" c="dimmed" ta="center" maw={440}>
-                The graphical construction is drawn in Classroom mode, where
-                the y*(x) sweep runs the witness&apos;s own declared package
-                (ideal Raoult).  This run&apos;s thermodynamic package is not
-                re-assembled here, and integrating under a curve from a
-                different model would compare the still against the wrong
-                physics.  The trajectory and ln(W0/W) are this run&apos;s own
-                numbers.
+              <Text size="xs" c="dimmed">
+                final x_{pot.light} = {fmt(pot.xEnd, 4)} · W {fmt(pot.W0, 4)} →{" "}
+                {fmt(pot.Wend, 4)} kmol
               </Text>
-            </Box>
-          )}
-        </Box>
-        <Box style={{ flex: "1 1 42%", minWidth: 0, minHeight: 0,
-          overflow: "hidden" }}>
-          <TrajectoryPlot
-            data={trajView.data}
-            filterVars={[trajView.wName, trajView.xName]}
-            mvVars={[trajView.xName]}
-            leftTitle="pot holdup W [kmol]"
-            rightTitle={`x_${pot.light} [-]`}
-            title={`Pot trajectory — ${detection.unit ?? ""}`}
-          />
-        </Box>
-      </Group>
-
-      {/* The pedagogy line, stated rather than implied. */}
-      <Text size="xs" c="dimmed" px={12} pb={6} style={{ flexShrink: 0 }}>
-        The shaded area ∫ dx/(y*(x) − x) over [x_W, x_0] is ln(W0/W) in the
-        classical graphical Rayleigh method — integrated in view from the
-        engine&apos;s equilibrium curve (trapezoids over its published
-        points).  W and x are display arithmetic on the trajectory&apos;s own
-        mole columns; every y* and every holdup is the engine&apos;s.
-      </Text>
-        </Box>
-      </Box>
-
-      {lessonStep(3)}
-
-      {/*  THE STAGES, MOVING.  A second witness (still04) with a real
-          rectifier, scrubbed in time -- what a column diagram cannot show. */}
-      {src === "classroom" && rectCurve && (
-        <Box>
-          <Title order={5}>Drag the clock and watch the stages slide</Title>
-          <OriginMark of={["engine", "page"]} note="x_D, R and the pot at each instant are the rectifier campaign run in this browser; the staircase is this page's geometry on them" />
-          {rect.busy && (
-            <Group gap={6} wrap="nowrap" mt={6}>
-              <Loader size="xs" />
-              <Text size="xs" c="dimmed">solving the rectifier campaign…</Text>
             </Group>
-          )}
-          {rect.err && (
-            <Alert color="red" variant="light" mt={6}
-              title="choupoBatch (WASM)">
-              <Text size="xs" ff="monospace" style={{ whiteSpace: "pre-wrap" }}>
-                {rect.err}
-              </Text>
-            </Alert>
-          )}
-          {at && (
-            <>
-              <Text size="sm" mt={4}>
-                The same still with a {RECTIFIER_TRAYS}-tray column above the
-                pot, run at constant reflux and at its own {RECTIFIER_P_BAR} bar
-                (the pressure knob above does not move this diagram).  Every value on the diagram —
-                x_D, R and the pot — is this instant of the engine’s own
-                campaign; the staircase is geometry on them.
-              </Text>
-              <Box mt={8}>
-                <Text size="xs" c="dimmed" mb={2}>time through the batch</Text>
-                <Slider min={0} max={instants.length - 1} step={1}
-                  value={Math.min(tIdx, instants.length - 1)}
-                  onChange={setTIdx} label={null} />
+            <Group gap={0} wrap="nowrap" align="stretch" style={{ minHeight: 300 }}>
+              <Box style={{ flex: "1 1 58%", minWidth: 0, minHeight: 0,
+                display: "flex", flexDirection: "column" }}>
+                {src === "classroom" && con ? (
+                  <ConstructionSvg con={con} pot={pot}
+                    busyOverlay={busy || curveBusy} />
+                ) : src === "classroom" ? (
+                  <Box style={{ flex: 1, display: "flex", alignItems: "center",
+                    justifyContent: "center" }}>
+                    {curveErr === null ? (
+                      <Group gap="sm" wrap="nowrap" align="center">
+                        <Loader size="sm" />
+                        <Text size="sm" c="dimmed">sweeping y*(x)</Text>
+                      </Group>
+                    ) : (
+                      <Text size="sm" c="dimmed" ta="center" maw={420}>
+                        The construction is drawn from the y*(x) curve; the sweep ended in
+                        an error, reported above.
+                      </Text>
+                    )}
+                  </Box>
+                ) : (
+                  <Box style={{ flex: 1, display: "flex", alignItems: "center",
+                    justifyContent: "center" }}>
+                    <Text size="sm" c="dimmed" ta="center" maw={440}>
+                      The graphical construction is drawn for the chapter case, whose
+                      y*(x) sweep uses the package the case declares (ideal Raoult).  The
+                      thermodynamic package of the current run is not re-assembled here, and
+                      an area under a curve from a different model would be compared with
+                      another still.  The trajectory and ln(W0/W) shown are those of the
+                      current run.
+                    </Text>
+                  </Box>
+                )}
               </Box>
-              <Box mt={10} style={{ maxWidth: 640 }}>
-                <BatchStaircasePlot curve={rectCurve} at={at}
-                  trays={RECTIFIER_TRAYS} light={WITNESS_LIGHT} />
+              <Box style={{ flex: "1 1 42%", minWidth: 0, minHeight: 0,
+                overflow: "hidden" }}>
+                <TrajectoryPlot
+                  data={trajView.data}
+                  filterVars={[trajView.wName, trajView.xName]}
+                  mvVars={[trajView.xName]}
+                  leftTitle="pot holdup W [kmol]"
+                  rightTitle={`x_${pot.light} [-]`}
+                  title={`Pot trajectory — ${detection.unit ?? ""}`}
+                />
               </Box>
-            </>
-          )}
-        </Box>
-      )}
-
-      {lessonStep(4)}
-
-      <LessonQuiz title="Check your understanding" questions={RAYLEIGH_QUIZ} lesson={RAYLEIGH_STEPS} />
-
-      <Box>
-        <Title order={5}>What this does not model</Title>
-        <Box mt={4} style={{ display: "grid", columnGap: 16, rowGap: 6,
-          gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))" }}>
-          {RAYLEIGH_LIMITS.map((l) => (
-            <Text key={l.id} size="xs" c="dimmed">
-              <b>{l.title}</b> {l.body}
-            </Text>
-          ))}
-        </Box>
+            </Group>
+          </>
+        )}
       </Box>
-
-        <LessonReferences tool="rayleigh" />
-      </Stack>
     </Box>
   );
+
+  const waitText = (what: string): JSX.Element => (
+    <Text size="sm" c="dimmed">{what}</Text>
+  );
+
+  const exampleArea = (
+    <Example n={1} title="Graphical and rigorous ln(W0/W) of the still">
+      <OriginMark of={["engine", "assumption"]} run={live}
+        set={["charge", "temperature", "pressure", "offtake", "end time"]} />
+      <OriginMark of="page" arithmetic="A = trapezoid sum of 1/(y*−x) over the engine's curve points between x_W and x_0" />
+      {pot && con && src === "classroom" ? (
+        <Text size="sm" data-example-area="">
+          The engine's trajectory runs from W₀ = {fmt(pot.W0, 4)} kmol to W = {fmt(pot.Wend, 4)} kmol, so
+          ln(W₀/W) = {fmt(pot.lnW0overW)}.  The pot composition of {pot.light} falls from
+          x₀ = {fmt(pot.x0, 4)} to x_W = {fmt(pot.xEnd, 4)}, which fixes the window.  The trapezoid
+          sum of 1/(y* − x) over the engine's {con.pts.length} usable curve points in that window
+          is A = {fmt(con.area)}
+          {relDev !== null
+            ? `, a relative difference of ${relDev.toExponential(2)} from the engine's holdup ratio.`
+            : "."}  The two values describe one still, so the difference is the numerical
+          resolution of the trapezoid grid and of the Runge-Kutta step.
+        </Text>
+      ) : waitText("The example is evaluated once the still and the equilibrium curve are in hand, for the chapter case.")}
+    </Example>
+  );
+
+  const exampleAlpha = (
+    <Example n={2} title="Closed form for a constant relative volatility">
+      <OriginMark of={["engine", "assumption"]} run={live}
+        set={["charge", "temperature", "pressure", "offtake", "end time"]} />
+      <OriginMark of="page" arithmetic="α = (y/x)/((1−y)/(1−x)) at each engine curve point in the window; geometric mean; the closed form of Step 4" />
+      {pot && alphaWin && closedForm !== null && src === "classroom" ? (
+        <Text size="sm" data-example-alpha="">
+          Over the {alphaWin.count} engine curve points between x_W = {fmt(pot.xEnd, 4)} and
+          x₀ = {fmt(pot.x0, 4)} the relative volatility runs from {fmt(alphaWin.min, 4)} to {fmt(alphaWin.max, 4)};
+          its geometric mean is {fmt(alphaWin.mean, 4)}.  With that value in the closed form,
+          ln(W₀/W) = {fmt(closedForm)}, against {fmt(pot.lnW0overW)} from the engine's holdups, a relative
+          difference of {fmt(Math.abs(closedForm - pot.lnW0overW) / pot.lnW0overW, 3)}.  The difference
+          measures the variation of α across the window: the engine's K-values follow the bubble
+          temperature of the pot at each instant.
+        </Text>
+      ) : waitText("The example is evaluated once the still and the equilibrium curve are in hand, for the chapter case.")}
+    </Example>
+  );
+
+  const exampleRect = (
+    <Example n={3} title="Rayleigh integral of the batch rectifier">
+      <OriginMark of={["engine"]} run={liveRect} />
+      <OriginMark of="page" arithmetic="∫ dx/(x_D − x) by trapezoids in x over the engine's written instants" />
+      {rectInt ? (
+        <Text size="sm" data-example-rect="">
+          The rectifier case runs from W₀ = {fmt(rectInt.W0, 4)} kmol to W = {fmt(rectInt.Wend, 4)} kmol, so
+          the engine's ln(W₀/W) = {fmt(rectInt.lnW)}.  Its pot composition falls from {fmt(rectInt.x0, 4)}
+          to {fmt(rectInt.xW, 4)}, and the distillate composition at each of the {rectInt.count} written
+          instants is the engine's.  The trapezoid sum of dx/(x_D − x) over those instants
+          is {fmt(rectInt.integral)}, a relative difference of {fmt(Math.abs(rectInt.integral - rectInt.lnW) / rectInt.lnW, 3)}.
+          The pot loses the product D·x_D only, so the two values describe one run; the
+          difference is the coarseness of the written instants.
+        </Text>
+      ) : waitText("The example is evaluated once the rectifier case has run.")}
+    </Example>
+  );
+
+  const staircaseBench = src === "classroom" && rectCurve ? (
+    <Box data-card="rayleigh-staircase">
+      <OriginMark of={["engine", "page"]} run={liveRect}
+        note="x_D, R and the pot at each instant are the rectifier campaign run in this browser; the staircase is the chapter's geometry on them" />
+      {rect.busy && (
+        <Group gap={6} wrap="nowrap" mt={6}>
+          <Loader size="xs" />
+          <Text size="xs" c="dimmed">solving the rectifier campaign</Text>
+        </Group>
+      )}
+      {rect.err && (
+        <Alert color="red" variant="light" mt={6}
+          title="The rectifier run ended in an error; the engine's message follows unchanged">
+          <Text size="xs" ff="monospace" style={{ whiteSpace: "pre-wrap" }}>
+            {rect.err}
+          </Text>
+        </Alert>
+      )}
+      {at && (
+        <>
+          <Text size="sm" mt={4}>
+            The still of the figure above with a column of {RECTIFIER_TRAYS} trays over the pot, run
+            at constant reflux and at its declared {RECTIFIER_P_BAR} bar; the pressure control of the
+            simple still does not move this diagram.  The diagram is drawn at the instant selected by
+            the time control; x_D, R and the pot are the engine's values at that instant, and the
+            staircase is geometry on them.
+          </Text>
+          <Box mt={8}>
+            <Text size="xs" c="dimmed" mb={2}>time through the batch: t = {at.t.toFixed(0)} s</Text>
+            <Slider min={0} max={instants.length - 1} step={1}
+              value={Math.min(tIdx, instants.length - 1)}
+              onChange={setTIdx} label={null} />
+          </Box>
+          <Box mt={10} style={{ maxWidth: 640 }}>
+            <BatchStaircasePlot curve={rectCurve} at={at}
+              trays={RECTIFIER_TRAYS} light={WITNESS_LIGHT} />
+          </Box>
+        </>
+      )}
+    </Box>
+  ) : null;
+
+  const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
+  const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
+    ({ id, title: RAYLEIGH_STEPS.find((s) => s.n === n)!.title, pieces: [{ kind: "step", n }, ...after] });
+  const blocks: LessonBlock[] = [
+    { id: "simple-still", title: RAYLEIGH_STEPS[0]!.title,
+      pieces: [bench(diagramBench), { kind: "step", n: 1 }] },
+    section("rayleigh-equation", 2),
+    section("graphical-evaluation", 3, bench(exampleArea)),
+    section("constant-alpha", 4, bench(exampleAlpha)),
+    section("rectification", 5,
+      ...(staircaseBench ? [bench(staircaseBench)] : []), bench(exampleRect)),
+    section("reflux-policies", 6),
+  ];
+
+  const doc: LessonDoc = {
+    form: "handbook",
+    title: "Batch distillation: the Rayleigh equation",
+    question: RAYLEIGH_OPENING,
+    openingNumber: (
+      <Group gap={8} wrap="wrap" align="center" data-opening-number="">
+        <Text size="sm">
+          {pot
+            ? `Benzene and toluene at ${fmt(knobs["P"] ?? null, 4)} bar: ln(W0/W) = ${fmt(pot.lnW0overW, 4)} from the engine's holdups, `
+              + `${con?.area != null ? `${fmt(con.area, 4)} from the area under 1/(y* − x)` : "the area is evaluated once the curve arrives"}.`
+            : "The engine is integrating the still."}
+        </Text>
+        <OriginMark of={["engine", "page"]} run={live} />
+      </Group>
+    ),
+    steps: RAYLEIGH_STEPS, quiz: RAYLEIGH_QUIZ, limits: RAYLEIGH_LIMITS,
+    blocks,
+  };
+  return <LessonDocument tool="rayleigh" doc={doc} alerts={alerts} />;
 }
+
+export default RayleighTool;
+
+export { RAYLEIGH_LIMITS, RAYLEIGH_OPENING, RAYLEIGH_QUIZ, RAYLEIGH_STEPS };
