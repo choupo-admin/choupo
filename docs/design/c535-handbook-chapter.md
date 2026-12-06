@@ -83,3 +83,33 @@ opt-in handbook form, so no other page moves.
 The chapter in the browser, on a laptop and on a phone: the chart on the first
 screen; the index reading as a table of contents; a section read on its own;
 the tone.  Then: yes, no, or what to change, before any other page.
+
+## 6. Rollout (the owner, 2026-12-06, after seeing the pilot: "refaz tudo como achares melhor")
+
+The owner delegated the rollout to the architect.  The order is set by what a
+student meets first and by which files are shared, so that parallel work never
+edits the same file.
+
+1. **The rest of Drying**, one builder per chapter, each owning only its own
+   page files: the drying curve (`drying`), dryer selection
+   (`dryer-selection`), the diagnosis of a dryer (`why-did-it-not-dry`), and
+   the two-airs chapter (`which-towel-dries-first`), which becomes the chapter
+   on equilibrium moisture content with the two trays as its worked example.
+   Shared files (the registry, `chapters.ts`, the skeleton, `DryChart.tsx`,
+   `dryingBalance.ts`, the guides, the generated files) are changed once, by
+   the architect, at integration.
+2. **The phone**: the fixed top of a page (family strip, caption, origins)
+   gives the first screen to the content on a narrow viewport.
+3. **The door**, designed before it is built (an architecture item: one home
+   for the discipline colours, read by the app and by the site): every page its
+   own card in its own section, the family named on the card, a colour per
+   discipline on the site's catalogue as in the app, no empty cell, a figure of
+   the lesson on each family's card where an engine run gives one honestly.
+4. **The other families on the skeleton** (Heat, Pressure and flow, Absorption
+   and extraction, Adsorption, Distillation, Mixtures, Phase equilibrium), a
+   family per batch.
+5. **The older pages**, by discipline, after the families.
+
+Each step ends with the chapters seen running in a browser with the engine,
+the checks their changes reach (the owner's delegation covers running them),
+and one hand-over to the Gates session per batch.
