@@ -193,16 +193,16 @@ describe("each page SAYS the engine fact it rests on", () => {
     //  describing a clamp no flowsheet gets.
     expect(RECYCLE_QMIN_DEFAULT).toBe(-1);
     expect(RECYCLE_QMAX_DEFAULT).toBe(0);
-    expect(weg).toMatch(/q_min = -1/);
+    expect(weg).toMatch(/q_\\mathrm\{min\} = -1/);
     expect(weg).toMatch(/\[-5, 0\]/);
     expect(weg).toMatch(/RECYCLE loop constructs|recycle loop constructs/);
   });
 
   it("Wegstein: the answer to the question is in the prose, not implied", () => {
     //  "It never compares them" -- the component-wise claim, and its reason.
-    expect(weg).toMatch(/never compares them/i);
+    expect(weg).toMatch(/does not form a step direction/i);
     expect(weg).toMatch(/dimensionless/);
-    expect(weg).toMatch(/component-wise|SEPARATELY on every entry/i);
+    expect(weg).toMatch(/separately to every entry/i);
   });
 
   it("Wegstein: the STOPPING TEST is named as a different question", () => {
@@ -214,7 +214,7 @@ describe("each page SAYS the engine fact it rests on", () => {
 
   it("Wegstein: the page admits the engine publishes no q", () => {
     expect(weg).toMatch(/lastQ/);
-    expect(weg).toMatch(/nothing (in the recycle loop )?prints it/i);
+    expect(weg).toMatch(/prints it nowhere/i);
     expect(weg).toMatch(/toy/i);
   });
 
@@ -236,7 +236,7 @@ describe("each page SAYS the engine fact it rests on", () => {
     //  reason is distrust of the secant on a non-linear sweep.
     expect(weg).not.toMatch(/away from the answer|wrong direction/i);
     //  Case-insensitive: the lesson no longer shouts (DEV.md 4c C277).
-    expect(weg).toMatch(/repels direct substitution/i);
+    expect(weg).toMatch(/repelling loop/i);
     expect(weg).toMatch(/non-linear/);
   });
 
