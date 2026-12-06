@@ -1,6 +1,6 @@
 # Pack: electrolytes (salts in water: activity, speciation, precipitation, evaporation and crystallisation of brines)
 
-budget: 1100 words (~1760 tokens)
+budget: 1160 words (~1860 tokens)
 
 Read after the brief (`docs/ai/brief.md`). Two ways to meet an electrolyte: a property question (`choupoProps`, section 3) and a salt carried through a flowsheet (`choupoSolve`, section 2). Fuller grammar: `docs/ai/thermo.md` section `electrolyteGammaPhi`, `docs/ai/dict-syntax.md` (the `speciate` operation, around the HMW note). Never invent a Pitzer, eNRTL or Ksp number: pairs and constants come from the catalogue (`data/standards/parameters/Pitzer`, `data/standards/chemistry`, `data/standards/species`) or the student's cited data; "the catalogue has no pair for it" is an answer.
 

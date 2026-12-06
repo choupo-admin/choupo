@@ -23,7 +23,7 @@
   sec:dose-to-ph, sec:reagent-doser), confirmed by one solved-pH speciation
   of the dosed stream (`pH_residual`).
 
-  What to see.  About 291 kg/h of titrant (0.0855 kmol/h of NH3, 0.016 kg
+  What to see.  About 291 kg/h of titrant (about 0.085 kmol/h of NH3, 0.016 kg
   per kg of inlet, inside the bound of 0.05); one mole of NH3 supplies 0.998
   equivalents at pH 6 (ammonia is almost all NH4+ there); 4.5 of the 90 mol/h
   of acid stay undissociated, which is why the dose is below 0.09 kmol/h.
