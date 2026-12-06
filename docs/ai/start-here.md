@@ -31,7 +31,11 @@ only the full GitHub addresses
 form that opened in a test where the www.choupo.org and raw addresses did
 not), one per line, no names, numbers or links around
 them.  Students are confused by a list of files to find; one block to copy
-back is one action.  Do not work from memory of Choupo.  If your tool CUTS or refuses a file (some
+back is one action.  A WITNESS case a row names (a path under `tutorials/`) is read at
+`https://github.com/choupo-admin/choupo/blob/main/tutorials/<case>/system/<file>`
+(`flowsheetDict`, `postDict`, `propsDict`, `outerDict`; also `constant/<file>`),
+the same form; read its one dictionary to CHECK a block you wrote, never to copy
+a case.  Do not work from memory of Choupo.  If your tool CUTS or refuses a file (some
 stop at about 13 KB), say WHICH file and ask the student to press its Copy
 button at https://www.choupo.org/llm/ and paste it here (a pasted message
 holds about 30 KB; the Copy page keeps every file it lists under that, the long references excepted); never continue on the part
