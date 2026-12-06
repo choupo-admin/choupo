@@ -13,7 +13,7 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  feedStage -- the recorded engine runs behind the "Where to feed" EduTool, and
+  feedStage -- the recorded engine runs behind the "Feed-stage location" EduTool, and
   the page's arithmetic over them.
 
   ZERO PHYSICS IN TYPESCRIPT.  Every number that is a result of the column --

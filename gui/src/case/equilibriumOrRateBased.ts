@@ -231,7 +231,7 @@ export const COMPARE_FS = 1.5;
 /** HETP / H_OG for a straight equilibrium line and a straight operating
  *  line, lambda = m V / L: Seader, Henley & Roper (2016) Eq. 7-87.  One at
  *  lambda = 1, where the limit is taken exactly as the engine does
- *  (PackingDelft.cpp:131). */
+ *  (PackingDelft.cpp). */
 export function hetpOverHog(lambda: number): number {
   if (!(lambda > 0) || !Number.isFinite(lambda)) return NaN;
   return Math.abs(lambda - 1.0) < 1.0e-9 ? 1.0 : Math.log(lambda) / (lambda - 1.0);

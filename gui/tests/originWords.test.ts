@@ -53,10 +53,10 @@ const REC: EngineRun = { mode: "recorded", case: "dryer04_two_rooms", commit: "a
 
 describe("origin words: the pilot list", () => {
   it("Drying, Heat and Pressure and flow (the handbook families) are on, everything else is off", () => {
-    expect(STUDENT_WORDS_FAMILIES).toEqual(["drying", "heat", "pressure-and-flow", "absorption-extraction", "adsorption"]);
+    expect(STUDENT_WORDS_FAMILIES).toEqual(["drying", "heat", "pressure-and-flow", "absorption-extraction", "adsorption", "distillation"]);
     expect(originWordsMode("drying")).toBe("words");
     for (const f of METHOD_FAMILIES) {
-      expect(originWordsMode(f.id)).toBe(["drying", "heat", "pressure-and-flow", "absorption-extraction", "adsorption"].includes(f.id) ? "words" : "kinds");
+      expect(originWordsMode(f.id)).toBe(["drying", "heat", "pressure-and-flow", "absorption-extraction", "adsorption", "distillation"].includes(f.id) ? "words" : "kinds");
     }
     expect(originWordsMode(null)).toBe("kinds");
   });

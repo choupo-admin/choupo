@@ -47,21 +47,21 @@ An EduTool explains one method on worked examples and sets the method's answer b
 
 ### Separations & phase equilibria
 
-- **Ponchon-Savarit, derived (the enthalpy diagram)** (`ponchon-savarit`, core): Solve distillation on the enthalpy diagram with a difference point.
+- **Ponchon-Savarit method** (`ponchon-savarit`, core): Enthalpy-concentration diagram, difference points, stages and minimum reflux.
 - **The same sulfur, one unit earlier (sour water)** (`sour-water`, core): Watch dissolved H2S split into species as the pH moves.
-- **Flash (operating line)** (`flash-operating-line`, core): Find a single flash stage where the operating line meets equilibrium.
-- **Distillation (McCabe-Thiele)** (`mccabe`, core): Count the stages a reflux ratio buys.
-- **Distillation shortcut (FUG)** (`fug`, core): Estimate minimum stages, minimum reflux and stages before a rigorous column.
-- **Equilibrium stages or rate-based?** (`equilibrium-or-rate-based`, advanced): Decide when equilibrium stages with one efficiency are enough for a column.
+- **Equilibrium flash** (`flash-operating-line`, core): Flash balance, operating line, K-values, Rachford-Rice, bubble and dew points.
+- **Distillation (McCabe-Thiele)** (`mccabe`, core): Equilibrium stages of a binary column by the McCabe-Thiele construction.
+- **Shortcut column design (FUG)** (`fug`, core): Fenske, Underwood, Gilliland and Kirkbride against the engine's shortcut column.
+- **Equilibrium-stage and rate-based column models** (`equilibrium-or-rate-based`, advanced): Tray efficiency, HETP and the rate-based model of a column.
 - **Stagewise absorption and stripping** (`kremser`, core): Absorption factor and Kremser equation against the engine's stagewise absorber.
 - **Height of a packed column: transfer units** (`transfer-unit`, core): Packed height as transfer units: N_OG, H_OG, film heights and HETP.
 - **Mass-transfer coefficients** (`one-flux-many-units`, core): Film coefficients, Henry constants, overall coefficients and reaction in the film.
 - **Selection of dryers** (`dryer-selection`, core): Dryer types by feed form, heat sensitivity, scale, mode and heat supply.
 - **Batch still (Rayleigh)** (`rayleigh`, core): Integrate a batch still's composition history graphically.
 - **Residue curve maps (azeotropic and extractive distillation)** (`residue-curves`, advanced): Map where a boiling ternary goes and which products a column reaches.
-- **Column design (real mixture)** (`column-design`, core): Reflux against stages, cost optimum and the shortcut's error, real mixture.
-- **Where to feed (feed stage)** (`feed-stage`, core): Where the feed goes, and what the wrong stage costs in steam.
-- **A network of columns** (`column-network`, advanced): Several columns and a recycle, designed from the products inwards.
+- **Column design** (`column-design`, core): Reflux against stages, diameter, height, installed cost and the optimum reflux.
+- **Feed-stage location** (`feed-stage`, core): Optimum feed stage, and the penalty of a misplaced feed.
+- **A network of columns** (`column-network`, advanced): Column sequences and plants with a recycle, on two recorded plants.
 - **Dryer diagnosis** (`why-did-it-not-dry`, core): Find whether air, residence time or equilibrium limits a dryer.
 - **Adsorption isotherms from laboratory data** (`adsorption-isotherms`, core): Linear, Langmuir and Freundlich isotherms regressed on laboratory equilibrium points.
 - **Batch adsorption in a stirred tank** (`batch-adsorption`, core): Adsorbent dose, cross-current and countercurrent stages, and uptake time.
@@ -161,7 +161,7 @@ An EduTool explains one method on worked examples and sets the method's answer b
 
 - **Drying** (`drying`): Humid gas and its chart, the moisture a solid holds in equilibrium with it, the drying curve of a batch, the selection of a dryer, and the diagnosis of one that underperforms.  Steps: Chart (`psychro`); Equilibrium (`which-towel-dries-first`); Curve (`drying`); Selection (`dryer-selection`); Diagnosis (`why-did-it-not-dry`).
 - **Adsorption** (`adsorption`): Adsorption equilibrium, batch contact in a stirred tank, the fixed bed and its breakthrough curve, scale-up by the length of unused bed, elution chromatography and the selection of an adsorbent.  Steps: Isotherm (`adsorption-isotherms`); Batch (`batch-adsorption`); Bed (`breakthrough`); Scale-up (`lub-scaleup`); Chromatography (`chromatography`); Selection (`adsorbent-selection`).
-- **Distillation** (`distillation`): From the single flash stage that defines the basics, to the McCabe-Thiele staircase, the enthalpy diagram, the shortcut estimate, choosing a design, and judging whether equilibrium stages are enough.  Steps: Flash (`flash-operating-line`); McCabe (`mccabe`); Ponchon (`ponchon-savarit`); Shortcut (`fug`); Choose (`column-design`); Feed (`feed-stage`); Diagnose (`equilibrium-or-rate-based`); Network (`column-network`).
+- **Distillation** (`distillation`): Eight chapters in a handbook's order: one equilibrium stage, the binary column by McCabe-Thiele and by Ponchon-Savarit, the shortcut, the design of a column, the feed stage, the stage models, and networks of columns.  Steps: Flash (`flash-operating-line`); McCabe-Thiele (`mccabe`); Ponchon-Savarit (`ponchon-savarit`); Shortcut (`fug`); Design (`column-design`); Feed (`feed-stage`); Models (`equilibrium-or-rate-based`); Network (`column-network`).
 - **Mixtures** (`mixtures`): From the kinds of model that price a liquid mixture, to the local-composition idea, a pair predicted from groups, a pair fitted to measurements, and where a fitted model stops being trustworthy.  Steps: Models (`four-ways-mixture`); Derive (`local-composition`); Predict (`unifac-theory`); Fit (`database-to-parameters`); Limits (`fitted-model-limits`).
 - **Phase equilibrium** (`phase-equilibrium`): From one pure fluid, whose equation of state gives a liquid root and a vapour root, to a mixture, where equal fugacities are not yet proof of the phases present.  Steps: Roots (`two-roots`); Stability (`how-many-phases`).
 - **Heat** (`heat`): The rating of a heat exchanger, the cooling tower, the exergy of heat and of streams, the utilities that supply heat and cold, and the pinch that targets the utilities of a network.  Steps: Exchanger (`entu`); Tower (`merkel`); Exergy (`what-is-exergy`); Utilities (`utilities-heat-quality`); Pinch (`pinch-composite`).

@@ -450,7 +450,7 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "why-the-transfer-unit-was-invented": "dependence-of-the-height-of-a-transfer-unit-on-the-flows",
   },
   "adsorbent-selection": {
-    // 2026-12-07 (C535 rollout, Adsorption): the page became a handbook chapter, its sections named by the quantity.
+    // 2026-12-06 (C535 rollout, Adsorption): the page became a handbook chapter, its sections named by the quantity.
     "check-your-understanding": "problems",
     "from-the-record-to-the-case": "catalogue-records-and-cases",
     "heat-of-adsorption-how-hot-the-bed-gets": "heat-of-adsorption-and-temperature-rise",
@@ -464,7 +464,7 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "which-adsorbent-for-which-separation": "selection-by-separation",
   },
   "adsorption-isotherms": {
-    // 2026-12-07 (C535 rollout, Adsorption): the page became a handbook chapter, its sections named by the quantity.
+    // 2026-12-06 (C535 rollout, Adsorption): the page became a handbook chapter, its sections named by the quantity.
     "an-isotherm-is-the-loading-against-the-fluid-concentration": "isotherm-and-its-shape",
     "an-isotherm-is-the-loading-against-the-fluid-concentration-at-one-temperature": "isotherm-and-its-shape",
     "fitting-straight-lines-in-transformed-variables-or-least-squares-on-q": "fitting-by-linearised-plots",
@@ -478,7 +478,7 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "why-it-goes-wrong": "discrimination-between-models",
   },
   "batch-adsorption": {
-    // 2026-12-07 (C535 rollout, Adsorption): the page became a handbook chapter, its sections named by the quantity.
+    // 2026-12-06 (C535 rollout, Adsorption): the page became a handbook chapter, its sections named by the quantity.
     "check-yourself": "problems",
     "how-long-it-takes-the-liquid-film": "uptake-rate-with-external-film-resistance",
     "limits-and-where-to-go-next": "limits-and-sources",
@@ -492,7 +492,7 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "why-it-goes-wrong": "intraparticle-resistance-and-the-biot-number",
   },
   breakthrough: {
-    // 2026-12-07 (C535 rollout, Adsorption): the page became a handbook chapter, its sections named by the quantity.
+    // 2026-12-06 (C535 rollout, Adsorption): the page became a handbook chapter, its sections named by the quantity.
     "breakthrough-is-the-zone-reaching-the-exit-the-s-curve-is-the-zone-going-past-it": "mass-transfer-zone",
     "check-yourself": "problems",
     "declared-against-what-the-literature-says": "transport-coefficients",
@@ -507,7 +507,7 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "why-it-goes-wrong": "breakthrough-time-and-bed-utilisation",
   },
   chromatography: {
-    // 2026-12-07 (C535 rollout, Adsorption): the page became a handbook chapter, its sections named by the quantity.
+    // 2026-12-06 (C535 rollout, Adsorption): the page became a handbook chapter, its sections named by the quantity.
     "a-pulse-instead-of-a-step-each-solute-travels-at-its-own-speed": "retention-time-and-retention-factor",
     "check-your-understanding": "problems",
     "loading-more-what-makes-it-preparative": "overloading-the-nonlinear-isotherm",
@@ -521,7 +521,7 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "why-it-goes-wrong": "overloading-the-nonlinear-isotherm",
   },
   "lub-scaleup": {
-    // 2026-12-07 (C535 rollout, Adsorption): the page became a handbook chapter, its sections named by the quantity.
+    // 2026-12-06 (C535 rollout, Adsorption): the page became a handbook chapter, its sections named by the quantity.
     "beds-work-in-pairs-and-the-service-time-bounds-the-regeneration": "cycle-time-and-paired-beds",
     "check-yourself": "problems",
     "now-read-the-two-times-off-the-curve": "breakthrough-curve-and-breakthrough-time",
@@ -533,6 +533,129 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "two-times-read-off-the-curve-breakthrough-and-the-stoichiometric-front": "stoichiometric-time",
     "what-a-laboratory-run-gives-you-and-what-the-plant-asks-for": "breakthrough-curve-and-breakthrough-time",
     "what-you-see": "equilibrium-loading-from-the-curve",
+  },
+  "fug": {
+    // 2026-12-06 (C535 rollout, Distillation): the page became a handbook chapter, its sections named by the quantity.
+    "check-yourself": "problems",
+    "fenske-the-fewest-stages-the-separation-can-ever-take": "minimum-number-of-stages-the-fenske-equation",
+    "gilliland-a-correlation-fitted-to-data-not-a-derivation": "number-of-stages-at-an-operating-reflux-ratio-the-gilliland-correlation",
+    "the-question": "key-components-and-specification-of-the-separation",
+    "the-rigorous-column-on-the-same-separation": "comparison-with-a-stage-by-stage-column",
+    "the-same-question-as-mccabe-thiele-answered-without-drawing": "key-components-and-specification-of-the-separation",
+    "try-it-with-the-engine": "key-components-and-specification-of-the-separation",
+    "underwood-the-reflux-below-which-no-column-is-tall-enough": "minimum-reflux-ratio-the-underwood-equations",
+    "watch-the-two-limits-on-a-solved-column": "key-components-and-specification-of-the-separation",
+    "what-you-see": "minimum-number-of-stages-the-fenske-equation",
+    "why-it-goes-wrong": "comparison-with-a-stage-by-stage-column",
+  },
+  "column-design": {
+    // 2026-12-06 (C535 rollout, Distillation): the page became a handbook chapter, its sections named by the quantity.
+    "check-your-understanding": "problems",
+    "feasibility-first-what-can-a-simple-column-make-from-this-feed": "feasible-products-and-the-material-balance",
+    "fix-the-specification-and-let-the-engine-find-the-reflux-for-every-stage-count": "reflux-ratio-and-number-of-stages",
+    "the-cost-optimum-stages-cost-capital-reflux-costs-energy": "annual-cost-and-the-optimum-reflux",
+    "the-question": "feasible-products-and-the-material-balance",
+    "the-shortcut-as-a-control-it-agrees-near-ideal-and-parts-near-the-azeotrope": "minimum-reflux-and-minimum-stages-by-the-shortcut",
+    "try-it-the-cost-optimum-on-the-design-curve": "annual-cost-along-the-design-curve",
+    "try-it-the-design-curve-reflux-against-stages": "reflux-ratio-against-number-of-stages-at-fixed-purities",
+    "try-it-what-can-a-simple-column-make-from-this-feed": "boiling-and-condensing-temperatures-at-1-atm",
+    "try-it-where-the-shortcut-agrees-and-where-it-parts": "stages-against-reflux-rigorous-column-and-shortcut",
+    "try-it-with-the-engine": "feasible-products-and-the-material-balance",
+    "what-you-see": "reflux-ratio-and-number-of-stages",
+    "why-it-goes-wrong": "minimum-reflux-and-minimum-stages-by-the-shortcut",
+  },
+  "feed-stage": {
+    // 2026-12-06 (C535 rollout, Distillation): the page became a handbook chapter, its sections named by the quantity.
+    "at-fixed-stages-and-fixed-purities-the-feed-stage-sets-the-reflux": "misplaced-feed-at-fixed-product-purities",
+    "check-yourself": "problems",
+    "kirkbride-s-estimate-and-where-it-holds": "kirkbride-s-estimate",
+    "the-optimum-moves-with-the-specification-the-mixture-and-the-stage-count": "variation-of-the-optimum-feed-stage",
+    "the-question": "optimum-feed-stage-on-the-mccabe-thiele-diagram",
+    "try-it-kirkbride-s-estimate-against-the-rigorous-optimum": "example-6-kirkbride-s-stage-against-the-rigorous-optimum",
+    "try-it-the-liquid-the-feed-meets-stage-by-stage": "example-5-liquid-composition-on-the-feed-stage",
+    "try-it-the-optimum-moves": "example-7-position-of-the-optimum-in-four-sweeps",
+    "try-it-the-reboiler-duty-against-the-feed-stage": "example-4-reboiler-duty-against-feed-stage-at-fixed-purities",
+    "try-it-with-the-engine": "misplaced-feed-at-fixed-product-purities",
+    "what-you-see": "composition-matching",
+    "why-it-goes-wrong": "variation-of-the-optimum-feed-stage",
+    "why-the-feed-should-meet-a-liquid-of-its-own-composition": "composition-matching",
+  },
+  "column-network": {
+    // 2026-12-06 (C535 rollout, Distillation): the page became a handbook chapter, its sections named by the quantity.
+    "close-the-recycle-iterate-or-optimise": "recycle-convergence",
+    "feed-stages-by-sweep": "feed-stage",
+    "reference-which-split-first": "sequencing-heuristics",
+    "sequence-which-split-first": "sequencing-heuristics",
+    "start-from-the-products-the-network-balance": "network-material-balance",
+    "the-question": "network-material-balance",
+    "the-same-two-plants-as-a-student-would-have-fixed-them": "shipped-designs-and-the-procedure",
+    "the-variables-only-the-network-has": "solvent-circulation-and-reflux-of-an-extractive-column",
+    "try-it-as-shipped-and-as-the-procedure-would-have-fixed-it": "shipped-designs-and-the-procedure",
+    "try-it-each-column-crosses-the-other-s-azeotrope": "azeotropes-and-distillation-boundaries",
+    "try-it-feed-stages-by-sweep": "feed-stage",
+    "try-it-the-shortcut-on-the-recovery-column-where-it-holds": "shortcut-sizing",
+    "try-it-the-two-network-balances-from-the-recorded-base-runs": "network-material-balance",
+    "try-it-the-two-tears-as-the-engine-closed-them": "recycle-convergence",
+    "try-it-the-variables-only-the-network-has": "solvent-circulation-and-reflux-of-an-extractive-column",
+    "try-it-with-the-engine": "product-purity-and-recycle-against-the-network-variables",
+    "what-each-column-can-do-boundaries": "azeotropes-and-distillation-boundaries",
+    "what-you-see": "solvent-circulation-and-reflux-of-an-extractive-column",
+    "why-it-goes-wrong": "recycle-convergence",
+  },
+  "equilibrium-or-rate-based": {
+    // 2026-12-06 (C535 rollout, Distillation): the page became a handbook chapter, its sections named by the quantity.
+    "check-yourself": "problems",
+    "demonstration-1-the-efficiency-you-assume-decides-a-trace-specification": "example-1-distillate-impurity-for-0-1-of-efficiency",
+    "demonstration-2-one-tray-three-correlations-and-a-measurement": "example-3-three-correlations-on-one-sieve-tray",
+    "how-many-trays-a-target-needs": "example-2-real-trays-for-a-ppm-specification",
+    "one-number-per-tray-the-murphree-efficiency": "murphree-vapour-efficiency",
+    "the-decision": "choice-of-model",
+    "the-question": "murphree-vapour-efficiency",
+    "try-it-with-the-engine": "example-1-distillate-impurity-for-0-1-of-efficiency",
+    "what-you-see": "example-3-three-correlations-on-one-sieve-tray",
+    "where-hetp-fails-it-is-not-a-property-of-the-packing-alone": "stripping-factor-along-a-bed-and-the-local-hetp",
+    "why-it-goes-wrong": "published-comparisons-of-the-two-models",
+  },
+  "mccabe": {
+    // 2026-12-06 (C535 rollout, Distillation): the page became a handbook chapter, its sections named by the quantity.
+    "and-what-stops-it-working": "azeotropes",
+    "check-yourself": "problems",
+    "decide": "problems",
+    "now-walk-it": "equilibrium-curve",
+    "predict-first": "equilibrium-curve",
+    "the-q-line-what-the-feed-s-condition-does-to-the-column": "q-line-and-feed-condition",
+    "the-question": "equilibrium-curve",
+    "try-it-with-the-engine": "equilibrium-curve",
+    "two-limits-bracket-every-real-column": "total-reflux-and-the-minimum-number-of-stages",
+    "two-operating-lines-because-the-column-has-two-halves": "rectifying-and-stripping-operating-lines",
+    "what-you-see": "rectifying-and-stripping-operating-lines",
+    "why-it-goes-wrong": "azeotropes",
+    "you-have-already-drawn-one-of-these": "stepping-off-stages",
+  },
+  "flash-operating-line": {
+    // 2026-12-06 (C535 rollout, Distillation): the page became a handbook chapter, its sections named by the quantity.
+    "binary-only-the-operating-line-is-a-line-only-for-two-components": "binary-mixtures",
+    "nothing-here-is-an-energy-balance": "energy-balance",
+    "one-stage-and-everything-else-is-this-repeated": "x-y-diagram-of-a-binary-flash",
+    "the-balance-is-a-straight-line-and-it-pivots-on-the-feed": "flash-balance-and-operating-line",
+    "the-construction-interpolates-linearly-between-the-engine-s-rows": "linear-interpolation-between-the-engine-s-rows",
+    "the-equilibrium-curve-on-an-x-y-diagram": "x-y-diagram-of-a-binary-flash",
+    "turn-the-vapour-fraction-and-watch-it-pivot": "x-y-diagram-of-a-binary-flash",
+    "where-they-cross-is-the-answer": "rachford-rice-equation",
+    "why-this-comes-first": "x-y-diagram-of-a-binary-flash",
+  },
+  "ponchon-savarit": {
+    // 2026-12-06 (C535 rollout, Distillation): the page became a handbook chapter, its sections named by the quantity.
+    "put-enthalpy-on-the-vertical-axis-instead-of-vapour-composition": "enthalpy-concentration-diagram",
+    "the-construction-on-the-engine-s-own-curves": "enthalpy-concentration-diagram",
+    "the-engine-half-exists-the-drawing-is-one-ray": "fixed-feed-and-bottoms",
+    "the-gaps-are-the-engine-s-and-are-not-anchored-to-a-measurement": "heats-of-vaporisation-of-the-pure-components",
+    "the-lever-readback-is-an-identity-not-a-check": "lever-rule-at-the-top-stage",
+    "the-lever-rule-flows-read-off-the-diagram-with-a-ruler": "internal-flows-by-the-lever-rule",
+    "the-liquid-curve-carries-no-heat-of-mixing": "heat-of-mixing",
+    "total-condenser-only": "total-condenser",
+    "two-balances-at-once-and-why-that-forces-a-straight-line": "difference-point-of-the-rectifying-section",
+    "what-ponchon-savarit-adds-and-it-is-the-point-of-the-whole-page": "constant-molar-overflow",
   },
 };
 

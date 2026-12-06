@@ -232,8 +232,8 @@ export const METHOD_PATHS: MethodPath[] = [
       { tool: "flash-operating-line", why: "One equilibrium stage: the material balance line meets the equilibrium curve, the building block of a column." },
       { tool: "mccabe", why: "Stacks those stages: reflux ratio and feed quality decide how many are needed." },
       { tool: "ponchon-savarit", why: "Drops the constant-molar-overflow assumption by putting enthalpy on the diagram." },
-      { tool: "fug", why: "Shortcut estimate of minimum stages, minimum reflux and the feed stage before a rigorous column." },
-      { tool: "equilibrium-or-rate-based", why: "Asks whether equilibrium stages with one efficiency are enough for the column, and how wrong they can be." },
+      { tool: "fug", why: "Shortcut estimate of minimum stages, minimum reflux, stage count and feed stage before a stage-by-stage column." },
+      { tool: "equilibrium-or-rate-based", why: "Equilibrium stages with an efficiency or a rate-based model: what each computes and when each is adequate." },
       { tool: "plant-cost", why: "Turns the sized equipment into what the plant costs to build." },
     ],
   },
@@ -353,16 +353,16 @@ export const METHOD_FAMILIES: readonly MethodPath[] = [
   {
     id: "distillation",
     title: "Distillation",
-    intro: "From the single flash stage that defines the basics, to the McCabe-Thiele staircase, the enthalpy diagram, the shortcut estimate, choosing a design, and judging whether equilibrium stages are enough.",
+    intro: "Eight chapters in a handbook's order: one equilibrium stage, the binary column by McCabe-Thiele and by Ponchon-Savarit, the shortcut, the design of a column, the feed stage, the stage models, and networks of columns.",
     steps: [
-      { tool: "flash-operating-line", label: "Flash", why: "One equilibrium stage: the balance line meets the equilibrium curve." },
-      { tool: "mccabe", label: "McCabe", why: "That stage repeated down a column as a staircase." },
-      { tool: "ponchon-savarit", label: "Ponchon", why: "Drops constant molar overflow by putting enthalpy on the diagram." },
-      { tool: "fug", label: "Shortcut", why: "Minimum stages and reflux before a rigorous column." },
-      { tool: "column-design", label: "Choose", why: "Reflux against stages and cost for a real mixture." },
-      { tool: "feed-stage", label: "Feed", why: "Which stage the feed goes on, and what the wrong stage costs in steam." },
-      { tool: "equilibrium-or-rate-based", label: "Diagnose", why: "Whether equilibrium stages with one efficiency are enough." },
-      { tool: "column-network", label: "Network", why: "Several columns and a recycle: from the products inwards." },
+      { tool: "flash-operating-line", label: "Flash", why: "One equilibrium stage: balance line, K-values, Rachford-Rice, bubble and dew points." },
+      { tool: "mccabe", label: "McCabe-Thiele", why: "Stages of a binary column from the equilibrium curve and two operating lines." },
+      { tool: "ponchon-savarit", label: "Ponchon-Savarit", why: "The column with its energy balance: difference points, stages, minimum reflux, against constant molar overflow." },
+      { tool: "fug", label: "Shortcut", why: "Minimum stages, minimum reflux, stage count and feed stage before a stage-by-stage column." },
+      { tool: "column-design", label: "Design", why: "Reflux, stages, diameter, height and cost of one column." },
+      { tool: "feed-stage", label: "Feed", why: "Optimum feed stage, and the penalty of a misplaced feed." },
+      { tool: "equilibrium-or-rate-based", label: "Models", why: "Tray efficiency, HETP and the rate-based model: when each describes a column." },
+      { tool: "column-network", label: "Network", why: "Column sequences, and plants of columns with a recycle." },
     ],
   },
   {
@@ -929,23 +929,12 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  molar overflow to get straight operating lines, and until this page
     //  that assumption could only be BELIEVED -- nothing let a reader see
     //  what it costs.  Ordered by the owner, 2026-08-31.
-    id: "ponchon-savarit", level: "core", blurb: "Solve distillation on the enthalpy diagram with a difference point.",
-    label: "Ponchon-Savarit, derived (the enthalpy diagram)",
+    id: "ponchon-savarit", level: "core", blurb: "Enthalpy-concentration diagram, difference points, stages and minimum reflux.",
+    label: "Ponchon-Savarit method",
     discipline: "Separations & phase equilibria",
-    kind: "notes", status: "live",
+    kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "That putting ENTHALPY on the vertical axis turns the energy "
-      + "balance into a point on the diagram: the difference point, whose "
-      + "enthalpy is a net flow over a flow and belongs to no stream, and "
-      + "from which every operating line is a ray.  The lever rule then "
-      + "reads the internal reflux off the page with a ruler, total reflux "
-      + "is the difference point at infinity, and minimum reflux is a ray "
-      + "coinciding with a tie line.  Above all: two parallel straight "
-      + "enthalpy curves are a sufficient condition for constant molar "
-      + "overflow, so a departure from them shows where the internal flows "
-      + "can vary -- how much that moves the reflux or the stage count "
-      + "needs both models solved for the same specifications, which this "
-      + "page (one ray, no staircase) does not do.",
+    teaches: "The enthalpy-concentration diagram of a binary and the Ponchon-Savarit construction on it: saturated-liquid and saturated-vapour enthalpy as the engine prices them, tie lines, the difference points of the rectifying and stripping sections, internal flows by the lever rule, stages stepped off between them, minimum and total reflux, and the same column under constant molar overflow on the same equilibrium data.",
     theory: "ch:ponchon",
   },
   {
@@ -1041,15 +1030,11 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  student met the STAIRCASE before ever meeting one STEP -- which is how
     //  people end up able to draw the construction without being able to say
     //  what either line means.
-    id: "flash-operating-line", level: "core", blurb: "Find a single flash stage where the operating line meets equilibrium.", label: "Flash (operating line)",
+    id: "flash-operating-line", level: "core", blurb: "Flash balance, operating line, K-values, Rachford-Rice, bubble and dew points.", label: "Equilibrium flash",
     discipline: "Separations & phase equilibria",
     kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "The single equilibrium stage, and the two curves that decide "
-      + "it: the material balance is a straight line that PIVOTS about the "
-      + "feed on the diagonal with slope -L/V, and where it cuts the "
-      + "equilibrium curve is the flash. Every other construction in this "
-      + "list is this step repeated, moved to other axes, or integrated.",
+    teaches: "The equilibrium flash as one stage: the component balance as an operating line of slope -L/V through (z, z) on the x-y diagram, the vapour fraction by the lever rule, K-values as the engine's thermodynamics gives them, the Rachford-Rice equation with the engine's phase test and solver, and the bubble and dew points as its two limits.",
     theory: "ch:flash",
   },
   //  C551 (2026-11-30): the LIMITS of a fitted activity model, chapter Limits of
@@ -1175,10 +1160,10 @@ export const METHOD_TOOLS: MethodTool[] = [
     theory: "ch:electrolytes",
   },
   {
-    id: "mccabe", level: "core", blurb: "Count the stages a reflux ratio buys.", label: "Distillation (McCabe-Thiele)",
+    id: "mccabe", level: "core", blurb: "Equilibrium stages of a binary column by the McCabe-Thiele construction.", label: "Distillation (McCabe-Thiele)",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "Operating lines, the q-line and the staircase: how reflux R and feed quality q set the number of ideal stages.",
+    teaches: "Equilibrium curve from the engine, operating lines under constant molar overflow, the q-line, stepping, the optimum feed stage, minimum stages and minimum reflux, and the engine's column beside them.",
     theory: "ch:distillation",
   },
   //  THE CAPABILITY WAS ALREADY IN THE SIMULATOR (2026-08-19).  `shortcutColumn`
@@ -1204,15 +1189,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  are spelled out one line below, in `teaches`, where there is room for
   //  them.  Do not lengthen it back without re-running bin/checkGui.
   {
-    id: "fug", level: "core", blurb: "Estimate minimum stages, minimum reflux and stages before a rigorous column.", label: "Distillation shortcut (FUG)",
+    id: "fug", level: "core", blurb: "Fenske, Underwood, Gilliland and Kirkbride against the engine's shortcut column.", label: "Shortcut column design (FUG)",
     discipline: "Separations & phase equilibria",
     kind: "construction", status: "live",
-    origins: ["engine", "assumption"],
-    teaches: "Where the first number you type into a rigorous column comes "
-      + "from: total reflux fixes N_min, minimum reflux fixes R_min, and "
-      + "Gilliland — a fit, not a derivation — interpolates N(R) between those "
-      + "two asymptotes, with the rigorous MESH column's own stage count for "
-      + "the same separation drawn beside it.",
+    origins: ["engine", "page", "assumption"],
+    teaches: "The shortcut design of a multicomponent column: light and heavy keys and their recoveries, the relative volatility, the Fenske minimum stages and the distribution of the non-key components, the Underwood root and minimum reflux ratio, the Gilliland correlation for the stages at an operating reflux ratio, the Kirkbride feed stage and the duties; each relation as the engine's shortcut column evaluates it (one relative volatility at the feed bubble point, one Underwood root between the keys, Molokanov's closed form), with worked examples from the live runs and the stage-by-stage column on the same separation.",
     theory: "ch:fug",
   },
   //  COMMISSIONED 2026-11-13 by Vitor ("Podes fazer um EduTool com estas
@@ -1224,19 +1205,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  comparisons, and a decision table in which every row names its origin.
   //  Record: docs/design/equilibrium-or-rate-based.md.
   {
-    id: "equilibrium-or-rate-based", level: "advanced", blurb: "Decide when equilibrium stages with one efficiency are enough for a column.",
-    label: "Equilibrium stages or rate-based?",
+    id: "equilibrium-or-rate-based", level: "advanced", blurb: "Tray efficiency, HETP and the rate-based model of a column.",
+    label: "Equilibrium-stage and rate-based column models",
     discipline: "Separations & phase equilibria", kind: "selection", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "When an equilibrium-stage column with one Murphree efficiency is "
-      + "enough and when it is not: the engine runs one column at seven "
-      + "efficiencies on a per-cent and on a ppm specification (the same 0.1 of "
-      + "efficiency moves the first by a fifth and the second fourfold) and "
-      + "counts the trays a target needs; it computes one sieve tray's "
-      + "efficiency by three correlations beside the measurement; and published "
-      + "comparisons say where one efficiency failed (components that transfer "
-      + "at different rates, azeotropic boundaries, reactive absorption), "
-      + "gathered in a decision table that names the origin of every row.",
+    teaches: "The Murphree and overall efficiencies of a tray column, the point efficiency from the two film resistances, the HETP of packing and its relation to H_OG through the stripping factor, and the rate-based model of a packed segment, each as the engine evaluates it; where one efficiency or one HETP fails (a trace specification, lambda crossing 1 along a bed, components that transfer at different rates) and which model to choose.",
     theory: "ch:ratebased",
   },
   //  C535 DRYING PILOT, slice S5 (2026-12-05): the family's first chapter.  The
@@ -1629,20 +1602,14 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  beside the rigorous result.  gui/src/case/columnDesign.ts holds the
   //  arithmetic, the recording is bin/curate/c501_column_design_table.py.
   {
-    id: "column-design", level: "core", blurb: "Reflux against stages, cost optimum and the shortcut's error, real mixture.",
-    label: "Column design (real mixture)",
+    id: "column-design", level: "core", blurb: "Reflux against stages, diameter, height, installed cost and the optimum reflux.",
+    label: "Column design",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
     theory: "ch:column-design",
-    teaches: "The general case of column design with the ideal mixture as its "
-      + "control: what a simple column can make from a feed (the lever rule, "
-      + "and the azeotrope no column crosses); the rigorous curve of reflux "
-      + "against stage count at a fixed specification, with its two "
-      + "asymptotes; the cost optimum of stages against energy and how the "
-      + "price of heat moves it; and the shortcut set beside the rigorous "
-      + "result, agreeing on the ideal mixture and parting near the azeotrope.",
+    teaches: "The design of a distillation column in the order it is fixed: the products a feed can give (lever rule, azeotrope); the rigorous curve of reflux against stages at fixed purities and its two limits; the shortcut limits beside it, with an ideal pair as control; column pressure from the coolant; trays or packing; diameter from flooding; tray efficiency and tray count; height; the Turton cost of the five items; and the annual cost whose minimum gives the optimum reflux, with the arithmetic that sets it.",
   },
-  //  "Where to feed" (C560, slice A): the feed stage of a column with N stages
+  //  "Feed-stage location" (C560, slice A; a handbook chapter since 2026-12-06): the feed stage of a column with N stages
   //  and a fixed specification.  Four cards: the U of reboiler duty against
   //  feed stage (a RECORDED engine sweep, a designSpec per stage), why a
   //  misplaced feed costs steam (the engine's stage profile), Kirkbride's
@@ -1650,18 +1617,12 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  gui/src/case/feedStage.ts holds the arithmetic, the recording is
   //  bin/curate/c560_feed_stage_table.py.
   {
-    id: "feed-stage", level: "core", blurb: "Where the feed goes, and what the wrong stage costs in steam.",
-    label: "Where to feed (feed stage)",
+    id: "feed-stage", level: "core", blurb: "Optimum feed stage, and the penalty of a misplaced feed.",
+    label: "Feed-stage location",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
-    origins: ["engine", "page", "reference"],
+    origins: ["engine", "page", "reference", "assumption"],
     theory: "ch:feed-stage",
-    teaches: "The feed stage of a column with a fixed number of stages and a fixed "
-      + "specification: the U of reboiler duty against the feed stage, with its flat "
-      + "floor and steep walls; why a misplaced feed costs steam (the feed is mixed "
-      + "into a liquid of another composition and leaves a pinched block of stages); "
-      + "Kirkbride's estimate set against the rigorous optimum, right on a nearly "
-      + "ideal mixture and far off on a non-ideal one; and how the optimum moves "
-      + "with the specification, the mixture and the stage count.",
+    teaches: "The location of the feed stage of a distillation column: the optimum on the McCabe-Thiele diagram, where the staircase changes operating line at the intersection; the feed quality q and the q-line as the engine derives them from the feed stream; the penalty of a misplaced feed, as separation lost at fixed reflux (a live rigorous column, one run per feed stage) and as reflux and reboiler duty at fixed purities (recorded designSpec sweeps); composition matching on the stage profile; Kirkbride's estimate against the rigorous optimum; and how the optimum moves with the specification, the mixture and the stage count.",
   },
   //  C560 (2026-11-30): a PLANT of columns with a recycle, from the products
   //  inwards.  Two shipped cases (the extractive plant and the pressure-swing
@@ -1669,18 +1630,12 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  the tear seed and the page says so.  gui/src/case/columnNetwork.ts holds
   //  the arithmetic, the recording is bin/curate/c560_column_network_table.py.
   {
-    id: "column-network", level: "advanced", blurb: "Several columns and a recycle, designed from the products inwards.",
+    id: "column-network", level: "advanced", blurb: "Column sequences and plants with a recycle, on two recorded plants.",
     label: "A network of columns",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "reference"],
     theory: "ch:column-network",
-    teaches: "Designing a plant of columns from the products inwards: the network "
-      + "balance that fixes every column's job and every recycle; what each column "
-      + "can make across azeotropes; the shortcut where it holds and the rigorous "
-      + "curve where it does not; feed stages by sweep; the variables only the "
-      + "network has (the solvent circulation of an extractive plant, the "
-      + "pressure of a pressure-swing pair); and how the recycle is closed, on two "
-      + "shipped plants.",
+    teaches: "The number of sequences of simple columns for N products, direct and indirect; the sequencing heuristics; the vapour load of a sequence against the reboiler duty the engine publishes; the network balance that fixes every column's job and every recycle; azeotropes and boundaries; the shortcut as the engine evaluates it and where it holds; feed stages by sweep; the solvent circulation and the pressure as network variables; closing the recycle; two shipped plants against the procedure.",
   },
   {
     id: "levenspiel", level: "core", blurb: "Compare PFR and CSTR volumes for the same conversion.", label: "Reactor sizing (Levenspiel)",

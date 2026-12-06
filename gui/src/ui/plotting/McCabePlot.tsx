@@ -229,16 +229,16 @@ export function McCabePlot(
 
       {/* GLASS-BOX honesty caption — the single assumption, made visible. */}
       <Text size="xs" c="dimmed">
-        Operating lines are STRAIGHT because Constant Molar Overflow (equimolar latent heats) is assumed;
-        the equilibrium curve y*(x) is the REAL model curve at this P — not a constant-α toy. For
-        energy-rigorous staging (CMO relaxed) the MESH <code>distillationColumn</code> is the truth; the
-        Fenske/Underwood closed forms in <code>shortcutColumn</code> are the matching shortcut anchors for
-        N_min / R_min.
+        The operating lines are straight because constant molar overflow (equal molar latent heats) is
+        assumed; the equilibrium curve y*(x) is the activity or equation-of-state model's curve at this
+        pressure, not a constant relative volatility. The engine's <code>distillationColumn</code> with
+        <code>model fullMESH</code> solves an energy balance on every stage; the Fenske and Underwood
+        relations of <code>shortcutColumn</code> give N_min and R_min in closed form.
         {eff < 0.999 && (
-          <> {" "}With Murphree efficiency E_MV = {eff.toFixed(2)} the tray steps go to the dashed
-          pseudo-curve, so N counts ACTUAL trays (the partial reboiler, an equilibrium stage, still
-          steps to the true curve); the overall column efficiency is the
-          famous O'Connell correlation E_o ≈ 0.49·(α·μ_L)^−0.245 (~0.5 typical).</>
+          <> {" "}With a Murphree efficiency E_MV = {eff.toFixed(2)} the tray steps go to the dashed
+          pseudo-curve, so N counts real trays (the partial reboiler, an equilibrium stage, steps to the
+          true curve); O'Connell's correlation for the overall efficiency is
+          E_o ≈ 0.49·(α·μ_L)^−0.245, with μ_L in cP.</>
         )}
       </Text>
     </Stack>
@@ -401,7 +401,7 @@ function SensitivityPlot(
   if (Number.isFinite(effectiveR)) {
     const here = buildMccabe(curve!, { ...spec, R: effectiveR });
     if (Number.isFinite(here.nStages)) {
-      data.push({ type: "scatter", mode: "markers", name: "you are here",
+      data.push({ type: "scatter", mode: "markers", name: "operating point",
         x: [effectiveR], y: [here.nStages],
         marker: { color: PLOT_COLORS.warm, size: 12, symbol: "circle", line: { color: "#fff", width: 1 } },
         hovertemplate: `R = ${effectiveR.toFixed(3)}<br>N = ${here.nStages}<extra></extra>` });

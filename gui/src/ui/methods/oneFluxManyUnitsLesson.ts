@@ -498,8 +498,8 @@ export const OFMU_STEPS: readonly LessonStep[] = [
       { sym: "D_c", means: "micropore diffusivity; the engine takes the group D_c/r_c² in 1/s", unit: "m²/s" },
     ],
     leadsTo: {
-      tool: "equilibrium-or-rate-based", toolLabel: "Equilibrium stages or rate-based?",
-      stepTitle: "One number per tray: the Murphree efficiency",
+      tool: "equilibrium-or-rate-based", toolLabel: "Equilibrium-stage and rate-based column models",
+      stepTitle: "Murphree vapour efficiency",
       body: "The two films summed over a column: the conditions under which one efficiency per tray is sufficient, "
         + "and those under which the film coefficients enter the column model itself.",
     },

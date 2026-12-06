@@ -339,8 +339,8 @@ N = \frac{Y + N_\mathrm{min}}{1 - Y}\\[6pt]
       + "The reflux sweep shows the maximum.",
     leadsTo: {
       tool: "fug",
-      toolLabel: "Distillation shortcut (FUG)",
-      stepTitle: "Fenske: the fewest stages the separation can ever take",
+      toolLabel: "Shortcut column design (FUG)",
+      stepTitle: "Minimum number of stages: the Fenske equation",
       body: "The shortcut chapter derives Fenske, Underwood and Gilliland and runs them "
         + "on a binary; this chapter applies the same engine column to a plant's recovery "
         + "column.",
@@ -365,8 +365,8 @@ N = \frac{Y + N_\mathrm{min}}{1 - Y}\\[6pt]
       + "minimum-duty curve and the pinched profiles that explain it.",
     leadsTo: {
       tool: "feed-stage",
-      toolLabel: "Where to feed",
-      stepTitle: "At fixed stages and fixed purities, the feed stage sets the reflux",
+      toolLabel: "Feed-stage location",
+      stepTitle: "Misplaced feed at fixed product purities",
       body: "That chapter sweeps the feed stage of one column at fixed purities and shows "
         + "the minimum-duty stage and why it sits where it does.",
     },

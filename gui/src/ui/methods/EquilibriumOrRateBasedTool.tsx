@@ -528,7 +528,7 @@ export function EquilibriumOrRateBasedTool(): JSX.Element {
               { name: "H_OG (engine)", color: "#8a5cd6", line: pts(prof.hog) },
               { name: "local HETP = H_OG ln(λ)/(λ − 1) (page)", color: "#d4572a", line: pts(prof.hetpLocal) },
               ...(prof.hetpBed !== null ? [{
-                name: "HETP of the bed, height over Fenske stages (engine)", color: "#444444",
+                name: "HETP of the bed, height over Fenske stages (engine)", color: "var(--mantine-color-gray-7)",
                 line: [[prof.z[0]!, prof.hetpBed], [prof.z[n - 1]!, prof.hetpBed]] as XY[],
               }] : []),
             ]} />

@@ -292,242 +292,116 @@ has to cover, two constructions each, and to prefer the tools whose
 \end{itemize}
 
 % ---------------------------------------------------------------------
-\subsection{Distillation: the McCabe--Thiele staircase}\label{sec:edu-mccabe}
+\subsection*{The Distillation family \quad(\code{family=distillation})}
+Distillation is read as one family of eight chapters, in a handbook's order: \emph{Flash} (\code{flash-operating-line}),
+\emph{McCabe-Thiele} (\code{mccabe}), \emph{Ponchon-Savarit} (\code{ponchon-savarit}), \emph{Shortcut} (\code{fug}), \emph{Design}
+(\code{column-design}), \emph{Feed} (\code{feed-stage}), \emph{Models} (\code{equilibrium-or-rate-based}) and \emph{Network}
+(\code{column-network}); the order is a suggestion, not a lock.  Since 2026-12-06 they are handbook chapters
+(\file{docs/design/c535-handbook-chapter.md}): the opening paragraph is the summary, the figure and its controls follow at once, one
+section per quantity or method titled by it, worked examples where the quantity is defined, optional problems last, and nothing waits
+for an answer.  Each chapter states where the engine's relation is not the textbook's and gives both.
 
+\subsection*{Equilibrium flash \quad(\code{tool=flash-operating-line})}\label{sec:edu-flash-operating-line}
+The equilibrium flash as a distillation handbook treats it, written as a handbook chapter with a live engine.  The opening paragraph is the
+chapter's summary: a flash is one equilibrium stage, fixed by phase equilibrium $y_i = K_i x_i$ and the material balance
+$z_i = (1-\psi)\,x_i + \psi\,y_i$ with $\psi = V/F$; for a binary at fixed pressure the first is a curve on the $x$--$y$ diagram and the
+second a straight line of slope $-L/V$ through $(z,z)$.  The diagram and its controls come next, drawn at once on an equilibrium curve the
+engine computes for benzene and toluene (a \code{propertyScan1D} of \code{T\_bubble} and \code{y\_eq} over 51 liquid compositions, case
+\code{props/molecular/flash01\_operating\_line}); the pressure control re-runs the engine, the feed and vapour-fraction controls redraw
+the line.  Then one section per quantity, titled by it: the $x$--$y$ diagram, the flash balance and operating line, the vapour fraction
+(lever rule), K-values, the Rachford--Rice equation, bubble and dew points.  Each relation is stated as the engine evaluates it, with its
+file: $K_i = \gamma_i f_i^{0}/(\phi_i P)$ in the gamma-phi formulation, $\phi_i^L/\phi_i^V$ in phi-phi, Raoult's law as the limit this case
+declares; the Rachford--Rice function $g(\psi) = \sum_i z_i (K_i-1)/(1+\psi (K_i-1))$ with the engine's phase test at $g(0)$ and $g(1)$,
+its bracketed Newton iteration, the bisection that fixes $\psi$ where $g$ is flat, and the outer iteration on $K$; the bubble temperature
+from $\sum_i K_i x_i = 1$ by a one-variable Newton iteration.  Where the page is not the engine it says so: the page fixes $V/F$ and reads
+the temperature, the engine's isothermal flash fixes the temperature; the page's dew point is the inversion of the engine's bubble rows.
+Five worked examples stand where their quantity is defined: the operating line and its intersection, the lever rule, the K-values and
+relative volatility at the flash, the Rachford--Rice closed form for a binary beside the engine's recorded flash of
+\code{flash01\_benzene\_toluene}, and the bubble and dew points of the feed.  Five optional problems come last, before the limits and the
+references.  Nothing waits for an answer, and every number carries its origin mark.
+\declaredanchor{ch:flash}
+
+\subsection*{Binary distillation: the McCabe-Thiele method \quad(\code{tool=mccabe})}\label{sec:edu-mccabe}
+The number of equilibrium stages of a binary column by the McCabe-Thiele construction, written as a handbook chapter with a live
+engine, over any pair the catalogue can serve with vapour-liquid equilibrium data.  Its opening paragraph is the chapter's summary:
+the plane of $x$ and $y$, the equilibrium curve, the two operating lines under constant molar overflow, the q-line, the stepping,
+and the two limits $N_\mathrm{min}$ and $R_\mathrm{min}$, with one line of engine numbers.  The diagram and its controls come next,
+drawn at once: the equilibrium curve $y^*(x)$ is a \code{choupoProps} run (a bubble point per composition) for the pair, the activity
+model, the vapour equation of state and the pressure set, and the operating lines, the staircase and the stage counts are the page's
+geometry on it.  Then one section per quantity or method, titled by it: equilibrium curve, constant molar overflow, rectifying and
+stripping operating lines, q-line and feed condition, stepping off stages, optimum feed stage, total reflux and the minimum number of
+stages, minimum reflux and the pinch, reflux ratio as a multiple of the minimum, Murphree tray efficiency, azeotropes, and the rigorous
+column of the engine.  Each section gives the definition, the relation and its validity as the page or the engine evaluates it.  Where
+that is not the textbook's relation both are given and named: the curve is read by linear interpolation between the engine's points;
+$N_\mathrm{min}$ is stepped on the curve where the textbook writes the Fenske equation for a constant relative volatility; $R_\mathrm{min}$
+is the larger of the q-line pinch and a tangent located to the spacing of the curve's points; the feed quality of the engine's column is
+$q = (H_{V,\mathrm{sat}} - H_F)/(H_{V,\mathrm{sat}} - H_{L,\mathrm{sat}})$ between the dew point and the bubble point of the feed, and a
+two-phase feed keeps its liquid fraction; the column's Wang-Henke and \code{simultaneous} models assume constant molar overflow and its
+\code{fullMESH} model solves an energy balance on every stage; the column is a rating calculation with a declared feed stage, the
+construction a design calculation with the optimum one.  Nine worked examples stand where their quantity is defined.  Eight are the
+page's geometry on the engine's curve at a stated reference specification: the relative volatility along the curve, the operating
+lines, the feed condition, the stage compositions, the minimum number of stages stepped and by Fenske, the minimum reflux from the
+pinch, the stages against the multiple of the minimum reflux, and the trays at three Murphree efficiencies.  The ninth reads two live
+runs of one column, \code{column02\_simultaneous} and \code{column06\_fullMESH}, and measures the departure of their passing streams
+from the rectifying line.  Five problems, optional, come last, before the limits and the references.  Nothing waits for an answer,
+and every number carries its origin mark.
 \declaredanchor{ch:distillation}
 
-\subsubsection*{The question}
-
-\emph{A binary feed of composition $x_F$ is to be split into a distillate
-$x_D$ and a bottoms $x_W$.  At reflux ratio $R$ and feed quality $q$, how
-many equilibrium stages does it take, and on which stage does the feed
-enter?}
-
-\subsubsection*{What to vary, what to watch}
-
-\begin{tryit}
-Set a sharp split ($x_D = 0.95$, $x_W = 0.05$, $x_F = 0.5$), then drag
-$R$ \emph{down} toward the red $R_{\min}$ tick on the slider.  Watch three
-things at once: the staircase steps multiply, the \emph{approach to pinch}
-bar fills and reddens, and at $R \le R_{\min}$ the construction stops
-with a banner naming the pinch abscissa.  Then drag $R$ up and watch how
-little the stage count changes once you are clear of the cliff.
-\end{tryit}
-
-\begin{itemize}[leftmargin=*,nosep]
-  \item \textbf{$R$} --- the primary knob.  The slider can be bound to
-        $R$ directly or to $R/R_{\min}$; the second binding is the design
-        lens (``$1.3\times$ minimum'') and makes the cliff a fixed
-        landmark at $1.0$ instead of a number that moves.
-  \item \textbf{$q$} --- rotates the $q$-line about $(x_F, x_F)$.  Watch
-        the feed-stage index move, and watch $R_{\min}$ itself change:
-        the same column, the same specifications, a different minimum
-        reflux, because the feed arrived hotter or colder.
-  \item \textbf{$E_{MV}$} --- the Murphree tray efficiency.  Below $1$ the
-        staircase steps to a dashed \emph{pseudo}-curve and the count
-        becomes a count of real trays.
-  \item \textbf{The partial-condenser switch} --- adds exactly one
-        equilibrium stage, and the readout says so.
-  \item \textbf{The components, $\gamma$ model and $P$} --- these are the
-        only settings that re-run the engine, because they are the only
-        ones that change the equilibrium curve.  Everything else redraws
-        instantly.
-\end{itemize}
-
-\subsubsection*{The misconception the construction exposes}
-
-\begin{pitfall}
-\textbf{That the equilibrium curve responds to the reflux ratio.}  It is
-the commonest confusion in the whole subject, and it is usually invisible
-because on paper the student redraws the entire figure each time.  Here the
-curve is a frozen engine result and the staircase is pure geometry over it,
-so turning $R$ at sixty frames a second while $y^{*}(x)$ does not so much
-as flicker makes the point physically: \emph{reflux is an operating
-decision; the equilibrium curve is a statement about the mixture}.  Change
-the pressure or the activity model and the engine re-runs and the curve
-moves --- which is the same lesson from the other side.
-\end{pitfall}
-
-Two further confusions the same picture settles:
-
-\begin{itemize}[leftmargin=*,nosep,topsep=4pt]
-  \item \textbf{That $R_{\min}$ is a property of the column.}  It is the
-        intersection of the $q$-line with the equilibrium curve --- feed
-        composition, feed quality, product specifications and
-        thermodynamics, and no equipment at all.  Turn $q$ and $R_{\min}$
-        moves although nothing has been built or unbuilt.
-  \item \textbf{That more reflux is better because it needs fewer
-        stages.}  The chart shows only one half of that trade.  Stage
-        count falls steeply just above $R_{\min}$ and then flattens; the
-        vapour traffic $V = (R+1)D$, and with it the reboiler duty, the
-        condenser duty and the column diameter, goes on rising linearly
-        and is \emph{nowhere on this diagram}.  A student who optimises on
-        the staircase alone will choose a column that cannot be paid for.
-\end{itemize}
-
-\subsubsection*{What the picture does not say}
-
-\begin{itemize}[leftmargin=*,nosep]
-  \item \textbf{The operating lines are straight because Constant Molar
-        Overflow is assumed.}  The tool states this permanently under the
-        chart rather than in a footnote.  CMO is an energy assumption
-        (equimolar latent heats), and it is the one thing on the diagram
-        that is not the real model.  The equilibrium curve, by contrast,
-        is the real curve at that pressure --- not a constant-$\alpha$ toy.
-  \item \textbf{No energy, no hydraulics, no diameter.}  There is no
-        reboiler duty, no condenser duty, no pressure drop, no flooding
-        check.  A column that is impossible to build converges perfectly
-        well here.
-  \item \textbf{Stages are not trays} unless $E_{MV} < 1$, and $E_{MV}$
-        is a \emph{declared} number --- from a correlation, a chart, or
-        plant data.  The engine will not invent it.
-  \item \textbf{The azeotrope you see belongs to the declared model.}  If
-        no curated binary-interaction pair covers the system, the tool
-        announces that it is drawing \emph{ideal} mixing and that the
-        diagram therefore cannot show an azeotrope at all.  Read that
-        banner: an absent azeotrope may be a fact about the mixture or a
-        fact about the data coverage, and only the banner tells you which.
-  \item \textbf{Binary only.}  A third component has no axis here.
-\end{itemize}
-
-\subsubsection*{Where the derivation lives}
-
-\derivation{Theory Guide, \emph{Distillation column, Wang-Henke
-bubble-point} (\theorydest{ch:distillation}) --- the stage model, CMO, and
-the rigorous column this construction is the hand method for.  The closed
-forms for the two limits the staircase locates geometrically,
-$N_{\min}$ and $R_{\min}$, are derived in \emph{Shortcut distillation:
-Fenske--Underwood--Gilliland} (\theorydest{ch:fug}).  The Murphree
-efficiency and its effective-$K$ treatment are in \emph{Tray hydraulics}
-(\theorydest{ch:hydraulics}).  The staircase construction itself ---
-horizontal to the operating line, vertical to the equilibrium curve --- is
-drawn and explained in the absorber chapter
-(\theorydest{ch:absorber}), where the same geometry serves a
-counter-current cascade.}
+\subsection*{Ponchon--Savarit method \quad(\code{tool=ponchon-savarit})}\label{sec:edu-ponchon-savarit}
+The enthalpy-concentration diagram of a binary mixture and the Ponchon--Savarit construction on it, written as a handbook chapter with a
+live engine.  The opening paragraph is the chapter's summary: the diagram plots the molar enthalpy of the saturated liquid $h(x)$ and of
+the saturated vapour $H(y)$ against composition, with a tie line for each equilibrium; each section of a column has a difference point,
+and for a total condenser $\Delta_D = h_D + (R+1)(H_1 - h_D)$ at $x_D$.  The diagram and its controls (distillate composition and reflux
+ratio) come next, drawn at once on curves the engine computes for ethanol and water at 101\,325 Pa (operation
+\code{enthalpyConcentration}, case \code{props/scan/hxy01\_ethanol\_water\_1atm}), with both difference points and the stages on it; the
+feed (saturated liquid, $z_F = 0.30$) and the bottoms ($x_B = 0.02$) are fixed and stated.  Then one section per quantity or method:
+the diagram, saturated-liquid and saturated-vapour enthalpy, tie lines, the difference point of the rectifying section, the difference
+point of the stripping section, internal flows by the lever rule, stage construction, minimum and total reflux, constant molar overflow.
+The enthalpies are stated as the engine evaluates them: the elements at 298.15 K as datum, the liquid from
+\code{H\_liquid\_formation} (ideal-gas enthalpy less the heat of vaporisation, with no excess enthalpy in this case), the vapour as an
+ideal gas, the dew rows by inversion of the bubble calculation.  Where the textbook differs both are given: its datum and heat of
+solution; its minimum reflux by the feed's tie line, against the page's search over every tie line, which finds a tangent pinch on this
+pair.  Seven worked examples stand where their quantity is defined: the enthalpy difference across the tie lines, $\Delta_D$ and the
+condenser duty, $\Delta_B$ and the reboiler duty with the overall energy balance, the liquid-to-vapour ratio below the top stage, the
+table of stages, the minimum reflux ratio, and the same column solved under constant molar overflow on the same tie-line compositions
+(stages, feed stage, $L/V$ in each section, minimum reflux).  The construction is the page's geometry on the engine's rows
+(\file{gui/src/case/ponchonSavarit.ts}); on straight, parallel enthalpy curves it returns the McCabe--Thiele result exactly, which a
+test holds.  Five optional problems come last, before the limits and the references.  Nothing waits for an answer, and every number
+carries its origin mark.
+\declaredanchor{ch:ponchon}
 
 % ---------------------------------------------------------------------
-\subsection{Equilibrium stages or a rate-based model?}\label{sec:edu-equilibrium-or-rate-based}
-
+\subsection{Equilibrium-stage and rate-based models of a column \quad(\code{tool=equilibrium-or-rate-based})}\label{sec:edu-equilibrium-or-rate-based}
 \declaredanchor{ch:ratebased}
+The two ways of modelling a distillation column, written as a handbook chapter with a live engine: equilibrium stages corrected by an
+efficiency, and the rate-based (nonequilibrium) model that computes the transfer of each component across the vapour-liquid interface.
+Its opening paragraph is the chapter's summary: the Murphree vapour efficiency $E_{\mathrm{MV}} = (y_j - y_{j+1})/(y^{*}_j - y_{j+1})$,
+the overall efficiency $E_{\mathrm{O}} = N_{\mathrm{eq}}/N_{\mathrm{real}}$, the height equivalent to a theoretical plate
+$\mathrm{HETP} = H_{OG}\,\ln\lambda/(\lambda-1)$ with $H_{OG} = H_G + \lambda H_L$ and the stripping factor $\lambda = mV/L$, where one
+efficiency or one HETP fails, and one engine comparison.  The figure comes next, drawn by the engine at once: the toluene in the
+distillate of \file{column11\_murphree} against its declared efficiency, as shipped (a per-cent specification) and with four declared
+numbers rewritten (30 stages, a ppm specification), with a control for the design efficiency.  Then one section per quantity or method,
+titled by it: Murphree vapour efficiency, overall column efficiency, point efficiency of a tray from the two film resistances, HETP of a
+packed bed, rate-based model of a packed segment, stripping factor along a bed and the local HETP, published comparisons of the two
+models, choice of model.  Each section gives the definition, the relation as the engine's columns evaluate it with the file it is read
+in, and its validity.  Where the engine's relation is not the textbook's, both are given and named: the efficiency is one declared
+number for every component and tray, folded into an effective $K$ by the Wang--Henke method and carried as a recursion from the reboiler
+by the simultaneous methods; the overall efficiency of the total-reflux tray column is the Fenske count between the two end trays over
+the trays less one; the computed tray efficiency uses one local slope per tray and is refused for more than two components; the HETP a
+bed reports is its height over the Fenske stages; the rate-based segment solves the interface compositions and temperature, so that the
+sum of film resistances and equimolar counter-diffusion are results it reports.  Six worked examples stand where their quantity is
+defined, all on engine runs started when the page opens: the distillate impurity for 0.1 of efficiency on the two columns; the real
+trays for a ppm specification (33 heights at the efficiency of the control); three tray-efficiency correlations on one sieve tray
+(\file{trayEfficiency01\_yanagi14}, \file{trayEfficiency05\_chanFair\_yanagi14}, \file{trayEfficiency06\_syedaChuang\_yanagi14}) beside
+the measured points of Yanagi and Sakata; the factor between HETP and $H_{OG}$ against $\lambda$; the interface and the film
+resistances of the rate-based bed \file{ratebased01\_schulz\_0p10bar}, run once without its F-factor sweep; and the stripping factor and
+the local HETP along that bed, where $\lambda$ crosses 1.  The published comparisons and the selection table name the origin of every
+row.  Five problems, optional, each with a hint and a second try, come last, before the limits and the references.  Nothing waits for an
+answer, and every number carries its origin mark.
 
-\noindent\textit{\small Tool:} \code{tool=equilibrium-or-rate-based}.
-\textit{\small Cases it runs:} \file{column11\_murphree} as shipped and with
-four declared numbers rewritten, and the three tray-efficiency witnesses
-\file{trayEfficiency01\_yanagi14}, \file{trayEfficiency05\_chanFair\_yanagi14}
-and \file{trayEfficiency06\_syedaChuang\_yanagi14}, and, for the closing
-section on the HETP, the rate-based packed bed \file{ratebased01\_schulz\_0p10bar}
-run once without its F-factor sweep (all in
-\file{tutorials/steady/distillation/}).
-
-\subsubsection*{The question}
-
-\emph{I have to design or rate a column: is an equilibrium-stage model with one
-efficiency enough, or do I need a rate-based model, and how wrong can the
-simple one be?}
-
-The page states first what the engine has: a declared Murphree efficiency on
-the Wang--Henke column, a computed tray efficiency for a binary at total
-reflux, and one rate-based column, for a binary packed bed at total reflux
-only (\code{model rateBased;}).  Every recommendation on the page is either
-demonstrated by an engine run on the page or read in a paper the page lists,
-and the closing decision table names the origin of every row.
-
-\subsubsection*{What to vary, what to watch}
-
-\begin{tryit}
-Demonstration~1 runs one benzene--toluene column at seven efficiencies, from
-0.4 to 1.0, twice: as the tutorial ships it (a few per cent of toluene in the
-distillate) and taller at higher reflux (parts per million).  Going from an
-efficiency of 0.7 to 0.6 multiplies the first impurity by about 1.2 and the
-second by about 4.  Then count the trays a 10~ppm target needs at three
-efficiencies: 27 real trays at 1.0, 37 at 0.7, 63 at 0.4.  Demonstration~2
-runs three published correlations on one measured sieve tray: at an F-factor
-of 1.5 they span about 28 points, while the measured efficiency stays between
-63 and 74\,\% over the normal range of load.
-\end{tryit}
-
-\begin{pitfall}
-\textbf{That a column built from equilibrium stages and one efficiency is safe
-because the separation is easy.}  On a trace specification the efficiency acts
-once per tray and the error compounds; the uncertain number is the efficiency
-itself, which correlations for the same tray do not agree on.
-\end{pitfall}
-
-\subsubsection*{Where HETP fails}
-
-The last section of the page is about the one number a packed bed is usually
-sized with.  \emph{The HETP is not a property of the packing alone.}  For a
-binary with a straight equilibrium line and a straight operating line,
-$\mathrm{HETP} = H_{OG}\,\ln\lambda/(\lambda-1)$ with $\lambda = mV/L$
-(Seader, Henley and Roper, 4th ed., Eqs.~7-80, 7-86 and 7-87; the engine's own
-relation is \file{PackingDelft.cpp:131}).  A slider on $\lambda$ draws the
-factor between HETP and $H_{OG}$: it is one at $\lambda=1$ and moves away on
-either side, so the same packing has a different HETP where the flows or the
-equilibrium slope differ.  The book's Example~7.7 ($\lambda=0.76$, $H_{OG}=1.52$~ft,
-HETP $=1.74$~ft) is recomputed on the page.  The second panel runs the
-rate-based bed once and reads the segment profile the engine publishes
-($m$, $V$, $L$, $H_{OG}$ in each of 100 segments): $\lambda$ goes from about
-0.85 at the bottom to about 1.11 at the top, so it crosses one inside the bed;
-$H_{OG}$ rises along the bed while the local HETP computed from the relation
-falls, by about a tenth of its mean, so one HETP for the whole bed is an average
-over a bed that works differently at its ends.  The local HETP is the page's
-construction on the engine's numbers; the engine prints none.  Third, for a
-mixture of more than two components the relation read one component at a time
-gives each component its own $\lambda_i = m_iV/L$ and its own HETP, so no single
-HETP exists; the engine's rate-based column is binary, so this is stated and not
-run.  The page asks for a guess before it shows the bed.  It has no quiz.
-
-\subsubsection*{What the page takes from references}
-
-Four open conference papers, each read for the page, and four papers read by
-the project's coordinating session and not opened for the page: two commercial H$_2$S strippers where one
-assumed efficiency put the bottoms impurity two orders of magnitude below the
-plant and the computed component efficiencies varied from about 20 to 60\,\%
-along the column (Taylor, Wilkinson and Kooijman, 2010); a quaternary
-azeotropic mixture whose measured trajectories crossed a distillation boundary
-that an equilibrium-stage model cannot cross (Springer, van der Molen and
-Krishna, 2002); a packed column at total reflux, near the boundary of the
-2-propanol and water azeotrope, whose reboiler filled with water where the
-equilibrium-stage model predicted 2-propanol, so that model got the product
-wrong, not a percentage (Pelkonen, G\'orak, Ohligschl\"ager and Kaesemann,
-2001); reactive absorption in sour gas treatment,
-where an equilibrium model got the H$_2$S over CO$_2$ selectivity wrong
-(Thiele et al., 2006); and an industrial dehexaniser study on how efficiencies
-vary by component and tray (Jakobsson et al., 2002).  From the three further papers
-read by the coordinating session the page takes: that with three or more
-components the component efficiencies are almost always unequal and can exceed
-one or fall below zero (Krishnamurthy and Taylor, 1985; Taylor and Krishna,
-2000); that for a reactive column equilibrium stages serve preliminary design
-while final design, control and the dynamics call for the nonequilibrium model
-(Taylor and Krishna, 2000); and, in the costs, what a rate-based model needs
-(hardware data, mass-transfer and hydrodynamic parameters, diffusion
-coefficients, viscosity, surface tension), that the tray flow model alone moves
-the transfer rate by up to about 20\,\%, and the one paper's own count of the
-size of the problem (70 against 160 equations for ten stages and three
-components, 550 against no fewer than 1\,300 for fifty stages and five), which
-its authors call a considerable difference but a minor drawback (Krishnamurthy
-and Taylor, 1985; Taylor and Kooijman, 2014).  The trace specification is the
-page's own finding from demonstration~1: none of the papers names it as a
-reason to choose a rate-based model.
-
-\subsubsection*{What this tool does not carry}
-
-No rate-based model of a tray, a feed or three or more components; no
-component efficiencies that differ, and no run of the per-component HETP; demonstration~1
-is a near-ideal binary on constant molar overflow, with the trace column's
-numbers and the targets chosen by the page.  The measured tray efficiencies are
-the tree's transcription, not re-read for the page.  A review often cited for
-these recommendations (Real-world modeling of distillation, 2003) could not be
-opened, so the list of situations is incomplete.  The measured tables and the
-dropped candidates are in \file{docs/design/equilibrium-or-rate-based.md}.
-
-\subsubsection*{Where the derivation lives}
-
-\derivation{Theory Guide, \emph{Columns from their internals: total reflux,
-computed tray efficiency, packed beds} (\theorydest{ch:ratebased}) for the
-computed efficiency, and \emph{Distillation column, Wang-Henke bubble-point}
-(\theorydest{ch:distillation}) for the column and its declared Murphree
-efficiency.}
+\derivation{Theory Guide, \emph{Columns from their internals: total reflux, computed tray efficiency, packed beds}
+(\theorydest{ch:ratebased}) for the computed efficiency and the rate-based segment, and \emph{Distillation column, Wang-Henke
+bubble-point} (\theorydest{ch:distillation}) for the column and its declared Murphree efficiency.}
 
 % ---------------------------------------------------------------------
 \subsection*{The Absorption and extraction family \quad(\code{family=absorption-extraction})}
@@ -1228,7 +1102,7 @@ nothing about \emph{what kind}.
 Adsorption is read as one family of six chapters, in a handbook's order: \emph{Isotherm} (\code{adsorption-isotherms}),
 \emph{Batch} (\code{batch-adsorption}), \emph{Bed} (\code{breakthrough}), \emph{Scale-up} (\code{lub-scaleup}),
 \emph{Chromatography} (\code{chromatography}) and \emph{Selection} (\code{adsorbent-selection}); the order is a suggestion, not a lock.
-Since 2026-12-07 they are handbook chapters (\file{docs/design/c535-handbook-chapter.md}): the opening paragraph is the summary, the
+Since 2026-12-06 they are handbook chapters (\file{docs/design/c535-handbook-chapter.md}): the opening paragraph is the summary, the
 figure and its controls follow at once, one section per quantity or method titled by it, worked examples where the quantity is
 defined, optional problems last, and nothing waits for an answer.
 
@@ -3108,245 +2982,112 @@ pressures are the catalogue's correlations, extrapolated at the higher
 pressures, as the engine announces.  Measured azeotropes are compared for four
 binaries only, read from measured points the corpus carries.
 
-\subsection{Designing a column for a real mixture}\label{sec:edu-column-design}
+\subsection*{Shortcut design of a distillation column \quad(\code{tool=fug})}\label{sec:edu-fug}
+The shortcut design of a multicomponent column between two key components, written as a handbook chapter with a live engine; the
+\emph{Shortcut} chapter of the Distillation family.  Its opening paragraph is the chapter's summary: the separation is specified by the
+recoveries of the light and heavy keys in the distillate, and with constant relative volatilities the Fenske equation gives the minimum
+number of stages $N_\mathrm{min}$, the Underwood equations the minimum reflux ratio $R_\mathrm{min}$, the Gilliland correlation the
+number of stages $N$ at an operating reflux ratio $R$, and the Kirkbride equation the feed stage.  The figure and its two controls
+(light-key recovery, $R/R_\mathrm{min}$) come next, drawn by the engine at once: $N$ against $R$ at 101325\,Pa for an equimolar benzene
+and toluene feed, one solution of the \code{shortcutColumn} unit per point, with the two limits as asymptotes and the stage-by-stage
+column's answer beside the shortcut's.  Then one section per quantity or method, titled by it: key components and specification of the
+separation, relative volatility, minimum number of stages (Fenske), distribution of the non-key components, minimum reflux ratio
+(Underwood), number of stages at an operating reflux ratio (Gilliland), feed stage (Kirkbride), product temperatures and duties,
+comparison with a stage-by-stage column.  Each section gives the relation with its units as \code{ShortcutColumn.cpp} evaluates it, and
+its validity.  Where the engine's relation is not the handbook's, both are given and named: every $\alpha_i = K_i/K_\mathrm{HK}$ is
+evaluated once, at the bubble point of the feed, where a handbook takes a geometric mean of the top and bottom values; the Fenske
+separation factor is written in the two recoveries, $S = [r_\mathrm{LK}/(1-r_\mathrm{LK})]\,[(1-r_\mathrm{HK})/r_\mathrm{HK}]$; the
+Fenske distribution $d_i/b_i = [r_\mathrm{HK}/(1-r_\mathrm{HK})]\,\alpha_i^{N_\mathrm{min}}$, a total-reflux result, also supplies the
+distillate composition of the Underwood sum; the Underwood root is the single root between the keys, found by bisection, and a
+non-key component whose volatility lies between the keys stops the run with an error that names it, where a handbook solves one root
+per pair of adjacent distributing volatilities; the feed condition is $q = 1 - v_\mathrm{f}$, between 0 and 1; the Gilliland
+correlation is evaluated in the closed form of Molokanov, with a reflux ratio the case must declare; the Kirkbride feed stage is kept as
+a real number, counted from the top, and is withheld when the equation cannot be formed; the products leave at their own bubble points,
+the condenser duty is that of the overhead vapour $(R+1)D$ and the reboiler duty the remainder of the enthalpy balance.  Ten worked
+examples stand where their quantity is defined, each from the live runs: the products that follow from the recoveries, the relative
+volatility and its temperature, $N_\mathrm{min}$ by substitution beside the engine's, the distribution applied to the light key, the
+root $\theta$ and $R_\mathrm{min}$ by substitution, $X$, $Y$ and $N$ at the reflux ratio of the controls, the stage count along the
+reflux axis, the feed stage, the duties, and the number of stages at which the engine's simultaneous column, at the same reflux ratio
+and feed position, first reaches the same distillate.  Five problems, optional, come last, before the limits (constant relative
+volatility, constant molar overflow, the empirical basis of Gilliland and Kirkbride, equilibrium stages, no sizing, no profiles) and
+the references.  Nothing waits for an answer, and every number carries its origin mark.
+\declaredanchor{ch:fug}
 
-\noindent\textit{\small Tool:} \code{tool=column-design}.  \textit{\small
-Case it starts from:} \file{tutorials/steady/distillation/column21\_design\_curve\_ethanol\_water}
-(one point of the design curve; the page reads a recorded table of the whole
-curve and of the ideal control).
-
-\subsubsection*{The question}
-
-\emph{I hold a feed and two product purities.  Can a column do it, how tall,
-with how much reflux, at what cost --- and how far can I trust the shortcut
-that gave me the first guess when the mixture is strongly non-ideal?}
-
-The page answers in four cards, in the order a design meets them, on two binary
-mixtures at 1\,atm: ethanol/water (NRTL, with its azeotrope) and the ideal
-benzene/toluene as the \emph{control}.  \textbf{Card~1, feasibility:} the
-engine's boiling and condensing temperatures of the mixture, the feed and the
-distillate asked for, and the lever rule $D/F=(z-x_B)/(x_D-x_B)$; past the
-azeotrope the card says that no column can make the product.  The link at the
-foot of the step opens the residue curve page for the ternary case.
-\textbf{Card~2, the design curve:} with both key purities fixed, for each
-integer stage count $N$ the reflux ratio $R$ at which the rigorous column meets
-the specification; the curve $R(N)$ has two asymptotes, the minimum reflux (many
-stages) and the minimum stages (large reflux), and every point is on
-specification.  \textbf{Card~3, the cost optimum:} capital (the engine's Turton
-total-module cost of shell, trays, condenser, reboiler and reflux drum) rises
-with $N$, the heat bill falls with $R$, and their sum has a minimum; two
-sliders, the price of heat and the capital charge, move it.  \textbf{Card~4, the
-shortcut as a control:} Fenske--Underwood--Gilliland on the same mixture and the
-same products, beside the rigorous result, with the ratios rigorous over
-shortcut for both mixtures and a table for ethanol/water as the distillate is
-asked closer to the azeotrope.
-
-\subsubsection*{What the engine says, and what the page computes}
-
-The rigorous curve is a \emph{recorded run}.  Each point is a \code{designSpec}
-(two unknowns, the reflux ratio and the distillate rate; two targets, the
-column's own \code{x\_D\_LK} and \code{x\_B\_HK}) around a
-\code{model simultaneous} column, about twenty MESH solves, so the page does not
-repeat it in the browser: \file{bin/curate/c501\_column\_design\_table.py} runs
-\code{choupoSolve} once per stage count and writes the table the page reads
-(\file{gui/src/case/columnDesignRecorded.json}); the case above reproduces any
-row by changing \code{nStages} and \code{feedStage}.  The recording also holds
-the engine's tray-hydraulic diameter, its Turton costs, the reboiler and
-condenser duties and utility prices, the shortcut column's Fenske, Underwood and
-Gilliland answers on the same products, and the engine's own boiling and
-condensing temperatures.
-
-The page computes the lever rule, the annualised cost $C_A=f_c C_\mathrm{inst}
-+ h\,p_E Q_\mathrm{reb} + C_\mathrm{cool}$, the position of its minimum over the
-recorded stage counts, and the ratios; it says so beside each figure.
-Where the azeotrope is drawn it is read as the crossing of the engine's bubble
-and dew curves on a scan of thirty compositions, interpolated linearly.
-
-\subsubsection*{What to vary, what to watch}
-
-\begin{tryit}
-On ethanol/water drag the distillate purity past the azeotrope: the card turns
-from reachable to unreachable, and no number of stages repairs it.  Switch to the
-ideal control and every purity is reachable.  In card~2 read the two asymptotes
-and notice that the stage count at which the curve leaves the axis is far from
-the shortcut's Fenske value on the real mixture and close to it on the control.
-In card~3 raise the price of heat and watch the star move to more stages and a
-smaller reflux; then raise the capital charge and watch it move back.  In card~4
-compare the two ratios of the control and of ethanol/water, and read the last
-table downwards: the nearer the distillate is asked to the azeotrope, the larger
-the shortcut's error.
-\end{tryit}
-
-\begin{pitfall}
-\textbf{Reading the cost optimum as a price.}  The shape and position of the
-minimum are the lesson; its depth depends on a capital charge, a heat price and
-operating hours that the page states and cannot know.  And the rigorous minimum
-reflux on the page is the recorded curve's own floor, an upper bound of the true
-$R_\mathrm{min}$, not a pinch calculation.
-\end{pitfall}
-
-\subsubsection*{What this tool does not carry}
-
-Two binary mixtures stand for the general case: no ternary, no entrainer, no
-side draws.  The recorded column is the simultaneous one with constant molar
-overflow and an ideal-gas vapour.  The feed enters at a fixed fraction of the
-column, a little above the best feed stage at every $N$.  The exchanger areas
-come from declared $U$ and LMTD.  The pinch-point minimum reflux of a non-ideal
-column (the pinch in the rectifying section and, past an azeotrope, the boundary
-value method) is the next step for the engine.
+\subsection*{Design of a distillation column \quad(\code{tool=column-design})}\label{sec:edu-column-design}
+The design of a distillation column in the order it is fixed, written as a handbook chapter over a recorded run of the engine.  Its
+opening paragraph is the chapter's summary: the balance and the equilibrium decide the products, one curve $R(N)$ ties reflux to stages
+at fixed purities, the coolant sets the pressure, flooding the diameter, the trays and their spacing the height, and the annual cost
+picks the point that is built; one engine number follows (the distillate fraction of a 30\,\% ethanol feed and the factor by which the
+shortcut's minimum reflux falls short of the rigorous column).  The $T$-$x$-$y$ figure of the mixture at 1\,atm and its control come
+next, with the azeotrope read on the engine's scan.  Then one section per quantity or method, titled by it: feasible products and the
+material balance, reflux ratio and number of stages, minimum reflux and minimum stages by the shortcut, column pressure and the condenser
+coolant, trays or packing, column diameter from flooding, tray efficiency and the number of trays, column height, equipment sizing and
+installed cost, annual cost and the optimum reflux.  Each gives the relation as the engine evaluates it, with the source file, and its
+validity.  Where the engine's relation is not the textbook's, both are named: the shortcut holds one relative volatility, that of the
+feed's bubble point; the pressure is a declared input and the coolant enters only through the declared $U$ and mean temperature
+difference of each exchanger; the flooding velocity is Souders and Brown's with Fair's parameter from the Lygeros--Magoulas fit, on the
+net area, the widest tray setting a straight tower; a Murphree efficiency enters the stage equations themselves, where the textbook
+divides equilibrium stages by an overall efficiency; the height is $(N_t-1)\,s$ plus two announced end spaces; the cost is Turton's
+total module of five items.  Nine worked examples stand where their quantity is defined, all from the recorded run of
+\code{column21\_design\_curve\_ethanol\_water} (the script \code{c501\_column\_design\_table.py}) on ethanol/water, with the ideal
+benzene/toluene pair as control.  The last, a table of the capital charge added and the utilities saved per stage between recorded
+stage counts, shows what puts the cost optimum within a few percent of the lowest recorded reflux: the heat bill is several times the
+capital charge, the installed cost has its own minimum at a higher reflux, and a stage is cheap in a model of equilibrium trays in
+carbon steel at atmospheric pressure charged by a capital-recovery factor alone.  Six problems, optional, come last, before the limits
+and the references.  Nothing waits for an answer, and every number carries its origin mark.
 \declaredanchor{ch:column-design}
 
-\subsection{Where to feed}\label{sec:edu-feed-stage}
-
-\noindent\textit{\small Tool:} \code{tool=feed-stage}.  \textit{\small
-Case it starts from:} \file{tutorials/steady/distillation/column21\_design\_curve\_ethanol\_water}
-(one point of a design curve; the page reads recorded sweeps of the feed stage).
-
-\subsubsection*{The question}
-
-\emph{My column has a fixed number of stages and must meet two purities.  On
-which stage do I put the feed, and what does the wrong stage cost me in steam?}
-
-The page answers in four cards.  \textbf{Card~1, the U:} with the stage count
-and both key purities fixed, for each feed stage the reflux at which the
-rigorous column meets the specification, and the reboiler duty that follows;
-a stage slider moves a marker along the curve and the chips print the reflux,
-the duty and the percentage above the least duty of the sweep.
-\textbf{Card~2, why:} the engine's liquid composition of every stage, the feed's
-own composition as a line, and for each feed stage the gap between the feed and
-the liquid it meets and the length of the pinched block of stages next to it.
-\textbf{Card~3, Kirkbride:} the engine's shortcut column run at the reflux of the
-rigorous optimum of each sweep, its feed stage carried onto the column, and the
-duty of feeding there against the least.  \textbf{Card~4, the optimum moves:} the
-four sweeps normalised and laid on one plot, the cost of one, two and five stages
-off the optimum, and the placement the column design page uses.  The link at
-step~2 opens the McCabe--Thiele page and the one at step~3 the shortcut page.
-
-\subsubsection*{What the engine says, and what the page computes}
-
-The four sweeps are a \emph{recorded run}.  Each point is a \code{designSpec}
-(two unknowns, the reflux ratio and the distillate rate; two targets, the
-column's own \code{x\_D\_LK} and \code{x\_B\_HK}) around a
-\code{model simultaneous} column, about twenty MESH solves, so the page does not
-repeat it in the browser: \file{bin/curate/c560\_feed\_stage\_table.py} runs
-\code{choupoSolve} once per feed stage and writes the table the page reads
-(\file{gui/src/case/feedStageRecorded.json}); the case above reproduces any row
-by changing \code{nStages} and \code{feedStage}.  The recording also holds the
-engine's liquid profile of every stage of the first sweep and the shortcut
-column's answers at the optimum's reflux.  The page computes the percentage
-above the least duty, the position of the minimum over the recorded stages, the
-pinched block (the run of stages next to the feed over which the liquid
-composition changes by less than a stated tolerance) and Kirkbride's fraction
-carried onto the column's stages; it says so beside each figure.
-
-\subsubsection*{What to vary, what to watch}
-
-\begin{tryit}
-On the first sweep drag the stage slider from the optimum five stages up the
-column: the marker climbs the wall of the U, and in card~2 the liquid profile
-develops a plateau below the feed, a block of stages doing almost nothing; drag
-it five stages down and the plateau appears above the feed.  Read the percentage
-for one stage off and for five.  In card~3 compare the Kirkbride stage with the
-rigorous optimum on the three benzene/toluene sweeps and then on ethanol/water.
-In card~4 look at where the four minima fall.
-\end{tryit}
-
-\begin{pitfall}
-\textbf{Reading the optimum as general.}  The best stage is a fact of one
-column, one specification and one mixture; the fraction $N_F/N$ differs from
-sweep to sweep, and Kirkbride's fraction is a first guess that a non-ideal
-mixture defeats.  And the criterion is the reboiler duty at a fixed stage count,
-not the annual cost.
-\end{pitfall}
-
-\subsubsection*{What this tool does not carry}
-
-Four recorded columns stand for the general case: a saturated-liquid feed, one
-feed and no side draw, constant molar overflow and an ideal-gas vapour, ideal
-stages.  A subcooled or partly vaporised feed, a second feed and a Murphree
-efficiency are not swept.  Kirkbride's equation is an empirical fit and the page
-sets it against the rigorous optimum without defending it.  Liquid profiles are
-recorded for one sweep only.
+\subsection*{Feed-stage location \quad(\code{tool=feed-stage})}\label{sec:edu-feed-stage}
+The location of the feed stage of a distillation column, written as a handbook chapter with a live engine.  The page is the \emph{Feed}
+chapter of the Distillation family.  Its opening paragraph is the chapter's summary: the feed stage $N_F$ is a design variable with an
+optimum, the stage whose step crosses the intersection of the two operating lines, a point fixed by the reflux ratio and by the feed
+quality $q$; a feed placed elsewhere costs purity at fixed reflux and reboiler duty at fixed purities.  The figure and its controls come
+next, drawn by the engine at once: the rigorous column of \code{column02\_simultaneous} (benzene and toluene, 1\,atm, constant molar
+overflow) solved by \code{choupoSolve} in the browser once per feed stage, for the stage count, the reflux ratio and the feed temperature
+of the controls.  On the left its stages stand on the McCabe-Thiele diagram, the engine's liquid and vapour compositions with the two
+operating lines and the q-line the page computes from the engine's flows and products; on the right the product purity against the feed
+stage.  Then one section per quantity or method, titled by it: optimum feed stage on the McCabe-Thiele diagram, feed condition and the
+q-line, misplaced feed at fixed reflux, misplaced feed at fixed product purities, composition matching, Kirkbride's estimate, variation
+of the optimum feed stage.  Each gives the relation as the engine evaluates it and its validity.  Where the engine's relation is not the
+textbook's, both are given and named: the liquid part of the feed joins the liquid of stage $N_F$, so the optimum is the first stage whose
+liquid is at or below the intersection, one stage from conventions that feed between trays; $q$ is taken from the feed stream, the
+enthalpic definition for a single-phase feed and the molar liquid fraction of its flash for a two-phase feed; the column is a rating
+model, so the penalty the textbook states as extra stages appears as lost purity; Kirkbride's published feed stage is the number of
+stages above the feed on Gilliland's real stage count.  Seven worked examples stand where their quantity is defined.  Three are live:
+the operating lines and their intersection, with the distance of the engine's passing streams from them; the feed quality from the
+column's traffic, $q = (V' + B - RD)/F$, beside the engine's enthalpic value; the purity lost at each feed stage.  Four are stored engine
+runs of copies of \code{column21\_design\_curve\_ethanol\_water} (the script \code{c560\_feed\_stage\_table.py}): the reboiler duty
+against the feed stage with a designSpec holding both purities, the liquid composition on the feed stage and the pinched block next to
+it, Kirkbride's stage from the engine's shortcut column against the rigorous optimum, and the position of the optimum in four sweeps
+(three of benzene and toluene, one of ethanol and water).  Five problems, optional, come last, before the limits and the references.
+Nothing waits for an answer, and every number carries its origin mark.
 \declaredanchor{ch:feed-stage}
 
-\subsection{A network of columns}\label{sec:edu-column-network}
-
-\noindent\textit{\small Tool:} \code{tool=column-network}.  \textit{\small
-Cases it reads:} \file{tutorials/steady/distillation/column23\_extractive\_ethanol\_water\_glycol}
-(an extractive column, a recovery column and a solvent recycle) and
-\file{tutorials/steady/distillation/column24\_pressure\_swing\_acetone\_methanol}
-(two columns at two pressures and one recycle); the page reads recorded runs of
-scratch copies of both.
-
-\subsubsection*{The question}
-
-\emph{I hold the product specifications of a plant with several columns and a
-recycle.  How do I fix each column's separation, reflux, number of stages and
-feed stage, and close the recycles?}
-
-The page follows one procedure, from the products inwards, in eight steps and
-eight cards.  \textbf{Card~1, the network balance:} the base runs' streams, the
-lever rule that fixes the pressure-swing recycle, and the identity that leaves
-the extractive plant's solvent inventory free.  \textbf{Card~2, boundaries:}
-the two distillate compositions against the pressure of the high-pressure
-column.  \textbf{Card~3, the shortcut where it holds:} the engine's shortcut
-column on the recovery column's own converged feed, and the multiple of its
-minimum reflux at which the shipped column runs.  \textbf{Card~4, feed stages:}
-three sweeps, the mixture's and the solvent's feed stage of the extractive
-column and the feed stage of the recovery column.  \textbf{Card~5, the variables
-only the network has:} three sliders over recorded runs (solvent circulation,
-extractive reflux, pressure of the high-pressure column).  \textbf{Card~6,
-sequencing:} rules and a reference, with no engine number.  \textbf{Card~7,
-closing the recycle:} the engine's tear histories.  \textbf{Card~8, as
-shipped and as the procedure would have fixed it.}  Links lead to the residue
-curve, shortcut, feed-stage and column-design pages.
-
-\subsubsection*{What the engine says, and what the page computes}
-
-Every column result is a \emph{recorded run}:
-\file{bin/curate/c560\_column\_network\_table.py} moves one dict scalar at a time
-in scratch copies of the two cases, runs \code{choupoSolve}, and writes
-\file{gui/src/case/columnNetworkRecorded.json}; a point that did not converge is
-recorded as failed with the engine's message and listed under its panel.  The
-sliders pick the nearest recorded run: they are visualisers of a record, not a
-live solve.  The page computes the lever rule
-$D_\mathrm{HP}=B_\mathrm{HP}(x_\mathrm{B}-x_\mathrm{LP})/(x_\mathrm{LP}-x_\mathrm{HP})$,
-the sum of the two reboilers, and the percentages, and says so beside each
-figure.  In the extractive plant the circulating solvent is the tear's
-\emph{seed}; the table beside card~5 prints the seed and the converged rate,
-which differ by one constant each time (the make-up and the seed's own water).
-
-\subsubsection*{What to vary, what to watch}
-
-\begin{tryit}
-In card~5(a) drag the solvent circulation: purity rises steeply and then
-flattens while both reboiler duties and the cooler keep rising, and the table
-under it shows that the converged rate exceeds the seed by one constant every time.
-In card~5(b) move the reflux: purity has a maximum, so more reflux gives a worse
-product.  In card~5(c) move the pressure of the high-pressure column and watch
-the recycle the network balance asks for fall as the azeotrope moves; compare
-the products with the shipped recycle kept.  In card~4 read the recovery
-column's feed-stage table: the wrong stage costs the whole plant its purity.
-\end{tryit}
-
-\begin{pitfall}
-\textbf{Reading a converged recycle as a good design.}  A recycle that converges
-in a few iterations has shown that the loop's map is contracting from the seed;
-in the extractive plant the fixed point is the seed itself.  And the procedure's
-column is better than the shipped one, not optimal: one variable moved at a time,
-no annual cost.
-\end{pitfall}
-
-\subsubsection*{What this tool does not carry}
-
-Two plants stand for the general case.  The thermodynamics is a regression used
-outside its data (the glycol pairs are auto-promoted, the acetone and methanol
-record is fitted near atmospheric pressure and used at ten times that with an
-ideal vapour).  The extractive plant runs constant molar overflow.  The
-sequencing card is rules and a reference; the tree holds no study of alternative
-sequences.  The pressure-swing pair is not heat-integrated.  The literature
-optimises stages and feed trays by mixed-integer programming; Choupo enumerates
-an integer variable.
+\subsection*{A network of columns \quad(\code{tool=column-network})}\label{sec:edu-column-network}
+Sequences of distillation columns and plants of columns with a recycle, written as a handbook chapter over recorded engine runs.  Its
+opening paragraph is the chapter's summary: $N$ products ordered by volatility take $N-1$ simple columns, the splits can be ordered in
+$S_N$ ways (two for three products, the direct and the indirect sequence), sequences are ranked by heuristics and compared by the vapour
+each column generates, $V=(R+1)\,D$, or by the reboiler duties, and an azeotrope replaces the choice of order by a second column and a
+recycle that is an unknown of the network material balance.  The figure comes next, drawn at once: the ethanol purity of the extractive
+plant against its solvent circulation and the recycle of the pressure-swing pair against the pressure of its high-pressure column, each
+with a slider that picks the nearest recorded run of
+\file{steady/distillation/column23\_extractive\_ethanol\_water\_glycol} and
+\file{steady/distillation/column24\_pressure\_swing\_acetone\_methanol} (scratch copies, one dictionary scalar changed per run; the script
+\code{c560\_column\_network\_table.py}).  Then one section per quantity or method, titled by it: number of sequences, sequencing
+heuristics, vapour load and reboiler duty, network material balance, azeotropes and distillation boundaries, shortcut sizing, feed stage,
+solvent circulation and reflux of an extractive column, pressure of a pressure-swing pair, recycle convergence, shipped designs and the
+procedure.  Where the engine's relation is not the textbook's, both are given and named: a sequence is compared in the textbook by
+Underwood's minimum vapour, while the engine publishes each column's reboiler duty as the column's overall first law with the reboiler's
+own envelope on the stage traffic beside it; the shortcut column evaluates every relative volatility once, at the feed's bubble point,
+uses Molokanov's closed form of Gilliland's correlation and publishes a negative minimum reflux as zero; the solvent circulation of the
+extractive plant is the tear's seed, which the iteration leaves where it was typed.  Eleven worked examples stand where their quantity is
+defined: the count and the list of sequences for up to eight products (the page's arithmetic), the vapour load and both reboiler duties of
+the extractive plant, the two network balances with the lever rule, the distillate compositions against pressure, the shortcut on the
+recovery column, the feed-stage sweeps, the solvent and reflux sweeps, the pressure sweep, the two tear histories, and the shipped
+designs against the changed ones.  Seven problems, optional, come last, before the limits and the references.  The record of the
+extractive plant was made with the simultaneous model at constant molar overflow; the heuristics are rules and a reference, and no study
+of alternative sequences is run; thermally coupled and divided-wall arrangements are outside the chapter.  Theory:
+Section~\ref{ch:column-network}.
 \declaredanchor{ch:column-network}
 
 \subsection{What a fitted model knows, and where it stops}\label{sec:edu-fitted-model-limits}

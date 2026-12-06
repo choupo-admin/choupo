@@ -13,8 +13,8 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  columnDesign -- the recorded engine runs behind the "Designing a column for a
-  real mixture" EduTool, and the page's arithmetic over them.
+  columnDesign -- the recorded engine runs behind the "Design of a distillation column"
+  EduTool, and the page's arithmetic over them.
 
   ZERO PHYSICS IN TYPESCRIPT.  Every number that is a result of the column --
   the reflux that meets a fixed specification at each stage count, the

@@ -117,7 +117,7 @@ x_{N_F} &\le x_I < x_{N_F - 1}
     leadsTo: {
       tool: "mccabe",
       toolLabel: "McCabe-Thiele",
-      stepTitle: "The q-line: what the feed's condition does to the column",
+      stepTitle: "q-line and feed condition",
       body: "The McCabe-Thiele chapter draws the same construction from an equilibrium curve "
         + "and a chosen reflux, with the staircase changing line at the intersection.",
     },
@@ -305,10 +305,10 @@ g(R, D;\, N, N_F) &= \begin{pmatrix} x_D(R, D;\, N, N_F) - x_D^{*} \\ x_{B,HK}(R
       + "volatility that varies little along the column.",
     leadsTo: {
       tool: "fug",
-      toolLabel: "Shortcut distillation (FUG)",
-      stepTitle: "What the shortcut buys, and what it cannot tell you",
+      toolLabel: "Shortcut column design (FUG)",
+      stepTitle: "Feed stage: the Kirkbride equation",
       body: "The shortcut chapter runs the Fenske, Underwood, Gilliland and Kirkbride chain "
-        + "on a chosen separation and states the range of the feed-stage estimate.",
+        + "on an equimolar benzene and toluene feed and states the range of the feed-stage estimate.",
     },
   },
   {
