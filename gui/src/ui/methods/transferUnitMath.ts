@@ -39,7 +39,7 @@
       HETP = H_OG ln(lambda) / (lambda - 1)
 
   which is the relation the engine writes (src/unitOperations/distillation/
-  PackingRBF.cpp:138-139).  It is derived here, not quoted.
+  PackingRBF.cpp, PackingDelft.cpp).  It is derived here, not quoted.
 \*---------------------------------------------------------------------------*/
 
 /** y_in / y_out of a recovery R (0 <= R < 1). */
@@ -70,6 +70,27 @@ export function kremserStages(R: number, A: number): number | null {
   const bracket = (1 - 1 / A) * r + 1 / A;
   if (!(bracket > 0)) return null;
   return Math.log(bracket) / Math.log(A);
+}
+
+/** N_OG as the change of gas composition over the log-mean driving force,
+ *  same two straight lines, solute-free liquid in.  In units of y_in the end
+ *  driving forces are 1 - R/A at the gas inlet (m x_out = R/A, the overall
+ *  balance) and 1 - R at the gas outlet; `null` when A <= R (no positive
+ *  driving force at the gas inlet).  Equal ends (A = 1): the mean is either. */
+export function logMeanNOG(R: number, A: number): number | null {
+  const d1 = 1 - R / A, d2 = 1 - R;
+  if (!(d1 > 0) || !(d2 > 0)) return null;
+  const lm = Math.abs(d1 - d2) < 1.0e-12 ? d1 : (d1 - d2) / Math.log(d1 / d2);
+  return R / lm;
+}
+
+/** Fenske's stage count at total reflux between the liquid at the top of a
+ *  bed (x_T) and the liquid leaving it (x_B), light-key mole fractions, at a
+ *  mean relative volatility: what the engine's KPI `theoreticalStages_bed`
+ *  is (RateBasedSegment.cpp, DistillationColumn.cpp). */
+export function fenskeStages(xT: number, xB: number, alpha: number): number | null {
+  if (!(xT > 0 && xT < 1 && xB > 0 && xB < 1 && alpha > 0) || alpha === 1) return null;
+  return Math.log((xT / (1 - xT)) / (xB / (1 - xB))) / Math.log(alpha);
 }
 
 /** N_OG as the integral of dy/(y* - y) along the straight lines, by the
