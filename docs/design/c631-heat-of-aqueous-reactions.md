@@ -1,6 +1,9 @@
 # C631 -- the heat of the aqueous reactions in the stream enthalpy, and strong titrants on the reactive package
 
-> **KIND: DESIGN (architecture item).  Status: PROPOSED; nothing built.**
+> **KIND: DESIGN (architecture item).  Status: PROPOSED, REVISED after the
+> independent review (`~/.cache/choupo/c631/design-review.md`, verdict ADOPT
+> WITH CHANGES); nothing built.**  Section 11 says what the review changed and
+> what was not taken.
 > Slice S3 of C629 (`c629-feed-ph-by-dose.md` section 8).  Engine read on
 > `main` at `925cc44f6d`; every engine fact carries the `file:line` it was
 > read at, every "measured" a scratch run named in section 9.  No `src/` line
@@ -28,15 +31,26 @@ Two defects, one area:
    K(T) and H agree by construction.
 2. **It enters the LIQUID enthalpy of the package, as a state function**:
    `H_liquid_formation(T, x)` gains one term, the reaction enthalpy of the
-   solved speciation measured from each component's reference form.  Every
-   unit inherits it through the doors it already uses; no unit adds a heat.
-3. **Today's component legs are kept as the level.**  The term is zero for a
-   liquid in which every component is still its reference form, so vapour-
-   liquid heats and every non-reacting stream stay where they are.
+   solved speciation measured from each component's reference form.  No unit
+   adds a heat.  A unit inherits it only if it prices on the formation
+   surface, and three gates decide that today from a fact NaOH lacks
+   (section 1, B1): S3a moves them to the package's predicate.
+3. **Today's component legs are kept as the level.**  The term is evaluated
+   only when a BRIDGED component is present; otherwise it is exactly 0 and no
+   speciation runs.  The reference form is a property of the RUNG that prices
+   the component, not of its class (section 4.2).
+3b. **Entropy gets the term's exact partner, `H_rx / T`**, in the same slice;
+   what remains wrong in the reactive liquid's entropy is C612's and is
+   announced (section 4.5).
+3c. **No cache.**  Measured on the sour-water columns: 22 and 54 liquid-
+   enthalpy calls per run against 85 056 and 15 262 speciations
+   (section 1).
 4. **A strong electrolyte on the reactive package is priced on the
    ion-derived leg** `sum nu (hfAq + cpAq (T - 298.15 K))` over its declared
-   bridge, the law the molality shape already uses; a nonvolatile is never
-   priced on a solid-datum liquid proxy.
+   bridge, the law the molality shape already uses; a bridge species the
+   solver itself DERIVES (OH-) takes its enthalpy from its masters, water and
+   K(T), so it has one enthalpy in H, not two.  A nonvolatile is never priced
+   on a solid-datum liquid proxy.
 5. **Data**: `NaOH.dat`'s `dissociatesTo { Na 1; OH 1; }` is right and stays;
    `KOH.dat` gains `dissociatesTo { K 1; OH 1; }`; `HCl.dat` gains
    `aqueousMapping ( { species H; nu 1; } { species Cl; nu 1; } )`.  No new
@@ -165,6 +179,75 @@ The analytic form gives 59 260 J/mol at 283.15 K and 49 863 at 333.15 K: the
 heat of neutralisation falls by about 190 J/(mol K), which a constant `dH`
 cannot say.
 
+### Measured after the review (scratch runs, section 9)
+
+**B1, the surface gates.**  `Mixer::solve` prices on the formation surface
+only if EVERY component of the package has `hasGibbsData()`
+(`src/unitOperations/mixer/Mixer.cpp:83-85`), else on the sensible surface
+`thermo.Hliquid(T, z, Tref)` (`:150-151`), and prints which
+(`:871-872`).  `ThermoPackage::hasEnthalpyDatum` has two routes, a
+`standardThermochemistry` block or the single-salt model's ion reference
+(`src/thermo/ThermoPackage.cpp:1783-1806`); NaOH on the reactive package has
+neither.  The same `hasGibbsData()` question is asked in nine unit files:
+`Mixer.cpp`, `IsothermalFlash.cpp`, `MultiStreamHX.cpp`, `ReactionHeat.cpp`,
+`GibbsReactor.cpp`, `CSTR.cpp`, `PFR.cpp`, `BatchCrystalliser.cpp`,
+`BatchReactor.cpp` (grep).  N2 did not meet this: its four components all
+carry the block.
+
+**P1, where the time of a reactive column goes** (callgrind on the primary
+binary, scratch copies; counts are exact, instructions are Ir):
+
+| case | wall, s | program Ir | `SpeciationSolver::solve` calls | their Ir | `H_liquid_formation` calls | `H_stream_formation` calls |
+|---|---|---|---|---|---|---|
+| `column13_sour_water_stage_identity` | 0.30 | 4.317e9 | 15 262 | 4.008e9 (92.9 %) | 54 | 89 |
+| `stripper01_sour_water` | 0.94 | 25.871e9 | 85 056 | 24.987e9 (96.6 %) | 22 | 25 |
+| `stripper02_sour_water_h2s` | 2.93 | 47.109e9 | 153 547 | 45.363e9 (96.3 %) | 22 | 25 |
+
+One speciation costs 263 000 to 295 000 Ir (about 11 microseconds on
+stripper01's wall time).  The columns run `model simultaneous` with constant
+molar overflow: "no stage energy balance" (`stripper01` log), the reboiler
+duty is the remainder of the stream balance.  So the liquid enthalpy is
+asked for products and reports only; one more speciation per call adds 22
+to 85 056 (0.03 %).  The speciation's own loop stops at a worst residual of
+1e-12 (`SpeciationSolver.cpp:1864`).
+
+**P2, the reactive-shape cases** (every tutorial with `formulation
+electrolyteGammaPhi`, a `volatiles` list and a flowsheet; each run in a
+scratch copy): 21 run, one is a shipped refusal (`flash15`).  Class as the
+resolver printed it; record facts by a text scan of the case's own records
+(a scan, not the engine's rung choice: the code-built table is S3a's Step 0).
+
+| case | bridged components, as classified | solids / organic | second law today |
+|---|---|---|---|
+| column13 | CO2, NH3 molecular reactive | -- | HOLDS |
+| stripper01 | CO2, NH3 molecular reactive | -- | VIOLATES |
+| stripper02 | CO2, NH3, H2S molecular reactive (H2S: "no liquidHeatCapacity", fallback announced) | -- | VIOLATES |
+| analysis01, analysis02 | CO2 molecular reactive; CaCO3, CaCl2 APPARENT ELECTROLYTE | -- | NOT_JUDGED |
+| flash09 | NH3 | -- | HOLDS |
+| flash10, flash11 | aceticAcid | -- | HOLDS; sweep not judged |
+| flash12, flash25, doser01 | aceticAcid, NH3 | -- | HOLDS; sweep not judged; HOLDS |
+| flash13 | aceticAcid, NH3 | -- | VIOLATES |
+| flash14, flash18 | CO2; CaCO3 MOLECULAR REACTIVE `[carbonate]` | -- | NOT_JUDGED |
+| flash16 | CO2; CaCO3 molecular reactive, priced "dHsoln(CaCO3): -24.5098 kJ/mol from the ADMITTED solid phase" | calcite | NOT_JUDGED |
+| flash17 | aceticAcid | organic | HOLDS |
+| flash19 | CO2; CaCO3 as flash16 | calcite, organic | NOT_JUDGED |
+| flash21 | CO2; NaCl APPARENT ELECTROLYTE (record carries `dissolutionEnthalpy`) | -- | NOT_JUDGED |
+| marcilla01 | NaCl MOLECULAR REACTIVE `[NaClSalt]` (record carries `dissolutionEnthalpy`) | organic | NOT_JUDGED |
+| marcilla02 | NaCl as marcilla01 | halite, organic | NOT_JUDGED |
+| basis01 | CO2, NH3 | -- | NOT_JUDGED (1 holds, 2 not judged) |
+
+The same salt is "apparent electrolyte" in one case and "molecular reactive"
+in another (NaCl, CaCO3).  A reference form read from the CLASS, as the first
+version of 4.2 did, would have refused or mispriced shipped cases.
+
+**P3, HCl with a scratch bridge.**  As a liquid titrant to pH 3 into the
+acetic feed it runs: 125.44232 kg/h, -16.913337 eq/h, residual 1.31e-10,
+`T_out 298.15 K`; the leg it was priced on was not announced.  Listed in
+`volatiles`, exit 2: `ReactiveVLE: volatile apparent component 'HCl' has NO
+gas-liquid equilibrium record (chemistry/, recordType gasLiquidEquilibrium,
+gasSpecies 'HCl') -- curate the record ... before declaring it volatile.`
+The remedy is in the message; refusal 7 needs no new text.
+
 ## 2. Settled contracts this design stands on (not relitigated)
 
 * **Heat of reaction -- ONE enthalpy base** (`settled-contracts.md:204`):
@@ -231,11 +314,15 @@ H_liq(T, x) = sum_i x_i h_i^leg(T)  +  H_rx(T, x)          [J per mol of apparen
   case in which nothing ionises appreciably;
 * the same shape as the package-level vapour dimer (`ThermoPackage.cpp:882`).
 
-Its cost, stated: one liquid speciation per enthalpy evaluation.  The PH
-search evaluates H at trial temperatures, and the reactive flash has already
-speciated the liquid it returns.  The slice measures the added work and may
-keep the last solved state (T, x) in the engine; that is an implementation
-freedom, not a contract, and no work counter is pinned.
+Its cost, measured (P1): one liquid speciation, about 280 000 Ir, per
+enthalpy evaluation in which a bridged component is present.  On the
+profiled columns that is 22 to 54 evaluations (P1) beside 15 262 to 153 547
+speciations the flash already makes.  DECIDED: no cache, no stored last
+state.  The condition under which that decision is reopened is written, not
+built: a consumer that asks the liquid enthalpy inside a stage loop (a
+full-MESH energy balance on this package) must read the term from the state
+its own flash solved, through the engine, never by a second solve.  No work
+counter is pinned.
 
 **For defect (b), three candidates.**  (b1) Give NaOH a `liquidHeatCapacity`
 and a `standardThermochemistry`, as the refusal suggests: REJECTED, it is the
@@ -271,22 +358,29 @@ It is a static function beside `logK_T`, with the same arguments, so the two
 cannot be given different data.  Outside an analytic's fitted range the
 existing `extrapolated` announcement covers both.
 
-### 4.2 The reference form of an apparent component
+### 4.2 The reference form: a property of the RUNG
 
-The leg `h_i^leg` prices component i as some definite dissolved thing.  The
-term must count reaction progress FROM that thing:
+The leg `h_i^leg` prices component i as some definite dissolved thing, and
+the term counts reaction progress FROM that thing.  WHICH thing is decided
+by the rung `speciesPhaseEnthalpy` takes for the component, so the function
+that chooses the rung returns the reference form with it (one home; P2 shows
+why the class cannot decide).
 
-* **molecular reactive** (`aqueousSpeciation <set>;`): the leg is the
-  component's molecular liquid leg, so the reference form is the NEUTRAL
-  species whose formation stoichiometry in masters equals the component's
-  bridge (acetic acid `{Acetate 1; H 1}` -> `HAc`; NH3 `{NH4 1; H -1}` ->
-  `NH3aq`).  Found by comparing two declared lists; refused when no species
-  matches (section 6).
-* **apparent electrolyte** (a bridge, no speciation fact): the leg is the
-  ion sum over the bridge, so the reference form is the bridge species
-  themselves (NaOH -> Na + OH).
-* **solvent** and **nonionising** components: themselves; they enter no
-  reaction.
+| rung (in the order the code takes them) | level | reference form |
+|---|---|---|
+| dissolved/crystalline, from a `solution/` pair or the record's `dissolutionEnthalpy` (`ThermoPackage.cpp:1951-1966`) | `Hf_crystal + dHsoln` | the dissociated ions: the component's bridge species (NaCl -> Na + Cl) |
+| dissolved/crystalline, from the ADMITTED solid phase's own reaction (`:1723-1776`) | `Hf_solid + dH` of that reaction | the PRODUCTS of the record's `dissolutionReaction`, H+ included with its sign (calcite + H+ = Ca2+ + HCO3-: `{Ca 1; HCO3 1; H -1}`), not the bridge |
+| ion-derived (new, 4.3) | the ion sum | the bridge species |
+| molecular liquid leg (a liquid Cp, `:1965-1970`) | the component's liquid | the NEUTRAL species whose formation stoichiometry equals the bridge (acetic acid -> `HAc`, NH3 -> `NH3aq`) |
+| ideal-gas leg of a gas-only species, or the announced Watson-slope fallback (`:1990-1999`; H2S in stripper02) | the gas, or gas minus a latent heat | the same neutral species, FOR THE PROGRESS ONLY: the leg is not the dissolved species, its heat of solution is missing and is announced (section 5) |
+| solvent, nonionising | itself | itself; enters no reaction |
+
+The match "formation stoichiometry equals the bridge" is made on the solver's
+own master set: both lists are reduced through the chaining the solver
+already does for a non-master (`SpeciationSolver.cpp:1389-1401`), and
+`nuWater` is ignored (CO2aq is `H + HCO3 = CO2aq + H2O`; water is the
+solvent, not a balance).  No match is refusal 3, and refusal 3 may not land
+until it has been run against the 21 cases of P2.
 
 Let `d_j(T)` be the enthalpy of forming species j from the masters, H+ and
 water: `d_j = dH_j(T)` for a derived species, 0 for a master and for H+.
@@ -297,72 +391,143 @@ H_rx = [ sum_j m_j d_j(T)  -  sum_i m_i^app * D_i(T) ] * kg_water / n_liquid
 D_i  = sum over the reference form of i of  nu * d_species(T)
 ```
 
-The solved state and the reference state carry the same master totals (both
-obey the bridge), so the bracket is `sum_r xi_r dH_r`: pure reaction
-progress.  Worked on N2: `D(aceticAcid) = 410`, `D(NH3) = 52 090`; acidFeed's
-term is `0.00837524 * (-410)` kJ/h (the acid that ionised), base's is
-`0.002587924 * (56 359 - 52 090)` (NH3aq + H2O = NH4+ + OH-), adjusted's is
-`-(1.991027 * 410) - (1.991027 * 52 090)`; the difference is the 104 536.5
-kJ/h of section 1.  For NaOH, `D = d_OH`: a caustic stream has term 0, and
-when its OH- meets an acid the term falls by `d_OH` per mole: HAc + OH- =
-Acetate- + H2O, -410 - 56 359 = -56 769 J/mol at 298.15 K.
+The solved state and the reference state carry the same master totals, so
+the bracket is `sum_r xi_r dH_r`: pure reaction progress.  Worked on N2:
+`D(aceticAcid) = 410`, `D(NH3) = 52 090`; acidFeed's term is
+`0.00837524 * (-410)` kJ/h, base's is `0.002587924 * (56 359 - 52 090)`,
+adjusted's is `-(1.991027 * 410) - (1.991027 * 52 090)`; the difference is the
+104 536.5 kJ/h of section 1.  For NaOH, `D = d_OH`: a caustic stream has
+term 0, and when its OH- meets an acid the term falls by `d_OH` per mole:
+HAc + OH- = Acetate- + H2O, -410 - 56 359 = -56 769 J/mol at 298.15 K.
+
+**Which liquid is speciated** (`ReactiveVLE::reactionEnthalpy(T, nApp)`):
+
+* the liquid AS GIVEN, by the plain `spec_->solve`, NEVER the mineral route
+  of `ReactiveVLE.cpp:245-249`: the units have already taken the solids out,
+  a precipitation would break the equal-master-totals argument above, and
+  the heat of precipitation has its home (`ThermoPackage.cpp:1723-1776`);
+* **with a declared organic liquid the term is 0 and ANNOUNCED** ("reaction
+  heat not priced with a declared organic liquid").  The two liquids leave as
+  one apparent liquid (`settled-contracts.md:352-366`), so speciating what
+  the enthalpy receives would put all of the acid in all of the water.
+  Pricing it needs the engine's own internal split and is queued.  Cases:
+  flash17, flash19, marcilla01, marcilla02;
+* **only when a bridged component is present** (`x_i > 0` for some i with a
+  bridge).  Otherwise exactly 0 and no speciation: a water, ethanol-water or
+  organic liquid on this package cannot move, by construction.  What that
+  drops is water's own ionisation in an unbridged liquid: 1e-7 mol/kg times
+  56 359 J/mol, about 1e-4 J per mole of water on -285 830;
+* **only above a solvent bound.**  The engine's guard is 1e-12 kg of water on
+  whatever amounts it is given (`ReactiveVLE.cpp:70`, `:227`), and the
+  enthalpy passes mole fractions: a liquid with `x_water = 1e-9` would be
+  speciated at an absurd molality.  One named constant beside `kgwFloor`:
+  below `x_solvent = 0.5` the liquid is not this package's aqueous phase, the
+  term is 0, and the run says so once with the locus.  The value 0.5 is this
+  design's PROPOSAL (water is the majority of what it is the declared solvent
+  of), to be set against the bound the engine's existing validity
+  announcement uses, which was not read.  Its cost is stated: H steps at the
+  bound.  None of the 21 cases is known to cross it; S3b-2 checks;
+* **a speciation that does not converge inside H is a named throw**
+  (`reactionEnthalpy: the speciation did not converge at T = ..., x = ...`),
+  never a zero.  A trial temperature of a PH search fails as the flash's own
+  speciation failures do today.
 
 ### 4.3 The ion-derived leg
 
-For an apparent electrolyte of the reactive package,
+For a component on the ion-derived rung,
 
 ```
-h_i^leg(T) = sum_k nu_ik [ hfAq_k + cpAq_k (T - 298.15 K) ]      over its bridge
+h_i^leg(T) = sum_k nu_ik h_k(T)                                  over its bridge
+h_k(T)     = hfAq_k + cpAq_k (T - 298.15 K)                      k a master, or H+
+h_k(T)     = sum nu h_master(T) + nuWater h_w(T) + d_k(T)        k a species the solver DERIVES
 ```
 
 read through `ionAqReference`'s parse (`SaltFromCatalogue.H:676-690`),
-generalised from a cation-anion pair to a bridge list in that one home.  It
-takes precedence over a component `liquidHeatCapacity` (KOH's proxy is never
-read here), and an existing dissolved/crystalline rung
-(`ThermoPackage.cpp:1951`) keeps its precedence, since by `:219` it is the
-same quantity.  NaOH: -240 120 - 229 990 = -470 110 J/mol; KOH: -482 370;
-HCl: -167 160.
+generalised from a cation-anion pair to a bridge list in that one home.  The
+third line is the review's S1: OH- is both a bridge target (NaOH) and a
+derived species (`OH = H2O - H`).  Priced from `hfAq(OH)` and `cpAq(OH)` in
+the leg and from `h_w + d_OH(T)` in the term, it would carry two enthalpies
+whose DIFFERENCE moves with T (d_OH falls 9 397 J/mol between 283.15 and
+333.15 K, section 1, while `cpAq(OH)` is -148.5 J/(mol K)); the review puts
+the resulting error at 34 J/(mol K) per mole neutralised.  With the third
+line a neutralised NaOH + HCl stream is Na+ + Cl- + water exactly, and
+`hfAq(OH)`, `cpAq(OH)` are the witness of section 5, not a source.
 
-The level of a leg and the level K(T) implies may differ by a constant per
-mole of apparent component (for OH-, `hfAq(OH) - h_w(l)` against 56 359).
-A constant per mole of a conserved apparent component cancels in every
-balance; the heat RELEASED is the K(T) term alone.
+The rung takes precedence over a component `liquidHeatCapacity` (KOH's proxy
+is never read here); the dissolved/crystalline rungs keep their precedence.
+An apparent electrolyte is wholly liquid in the two-phase blend, as a
+nonvolatile is today (`ThermoPackage.cpp:2176-2191`): HCl carries an
+ideal-gas Cp and a gas datum and would otherwise sit in the vapour half
+about 75 kJ/mol away (-92 310 against -167 160).
+
+`hasEnthalpyDatum` gains the same fact as route 3, gated identically
+(`ThermoPackage.cpp:1783-1806`; its own comment at `:1798-1801` states the
+rule: the predicate never claims a datum the kernel would throw on, nor
+denies one it places).
 
 ### 4.4 Validity, and what is not in it
 
 * **Dilute.**  The enthalpy of the activity coefficients (`-R T^2 d ln
-  gamma / dT`, the L_phi of the enthalpy spec section 2) is omitted and
-  ANNOUNCED on the term's first use, in the wording the molality shape
-  already prints.  N2's 1 mol/kg outlet is past Davies' own trust range and
-  the run says so; the tutorial stays below it.
+  gamma / dT`) is omitted and ANNOUNCED.  N2's 1 mol/kg outlet is past
+  Davies' own trust range and the run says so; the tutorials stay below it.
+* **Heat of solution of the volatile solutes is NOT in the liquid leg.**
+  NH3, CO2, H2S and acetic acid keep their liquid, ideal-gas or fallback
+  datum.  On a sour-water stripper that heat is the larger aqueous heat; this
+  item adds the ionisation heats.  A stripper duty that moves is not thereby
+  right, and the run says which components (section 5).
 * **Water of reaction.**  The molality basis is the apparent water
-  (`ReactiveVLE.cpp:224-225`); water formed by a neutralisation is not added
-  to it.  Relative size: 0.018 kg/mol times the molality neutralised.
-* **A liquid with no solvent water** has `H_rx = 0`: there is no aqueous
-  phase to react in.  The term must not inherit the throw at
-  `ReactiveVLE.cpp:226-230`.
-* **The second liquid** of a reactive LLE: the term belongs to the aqueous
-  liquid.  How that surface prices each liquid is the first reading of the
-  slice (`settled-contracts.md:352`), before any edit.
+  (`ReactiveVLE.cpp:224-225`).  Relative size: 0.018 kg/mol times the
+  molality neutralised.
 * **A two-phase stream priced with no split** uses the blend at the overall
   composition (`ThermoPackage.cpp:2196-2199`), "exact only for a pure fluid"
-  (`StreamEquilibrium.H:1456-1458`).  The term there speciates z as a liquid.
-  Units price resolved phases; the blend's standing does not change.
-* **Monotone in T.**  `dH_liq/dT = Cp(frozen) + sum_r dH_r d(xi_r)/dT`, and
-  an equilibrium shifts towards its endothermic side, so the second part is
-  not negative for an ideal solution.  The PH search keeps a monotone
-  function; the slice checks it on the cases it re-runs.
-* **Entropy is NOT given a partner here.**  The reactive package's entropy
-  defect is C612's.  This design adds to it the reaction entropy
-  `sum_r xi_r dS_r`; section 10.
-* **Gas-liquid heats are not rebuilt.**  The molecular liquid legs stay.
-  One reading for scale: the engine's acetic-acid leg carries 51.807 kJ/mol
-  of monomer vaporisation at 298.15 K (run log, N2) where the dissolution
-  record's `dH` is -51 500.  Reconciling the two families is not this item.
+  (`StreamEquilibrium.H:1456-1458`).  Its standing does not change.
+* **Monotone in T: proven for the ideal term only.**  `dH_liq/dT =
+  Cp(frozen) + sum_r dH_r d(xi_r)/dT`, and an equilibrium shifts towards its
+  endothermic side.  With activity coefficients it is checked, not proven:
+  S3b-2 prints `dH/dT` on every case it re-runs.
+* **Consumers of a liquid Cp** (exchanger and column sizing) keep the frozen
+  Cp while H now carries the reaction's apparent Cp.  Said in the Theory
+  Guide section.
+* **Gas-liquid heats are not rebuilt.**  One reading for scale: the engine's
+  acetic-acid leg carries 51.807 kJ/mol of monomer vaporisation at 298.15 K
+  (run log, N2) where the dissolution record's `dH` is -51 500.
 
-Source of the law: the Gibbs-Helmholtz relation, standard chemical
-thermodynamics; the reference-form bookkeeping is this design's.  Data: the
-records named in section 1, each with its own source line.
+### 4.5 Entropy: the term's partner lands with it
+
+In an equilibrium mixture every reaction has `sum nu mu = 0`, so the Gibbs
+energy of the liquid is `G = sum_i n_i mu_ref(i)`: the apparent amounts times
+the chemical potential of each reference form AS IT IS in the mixture.  With
+`H = sum_i n_i h_ref(i) + H_rx`,
+
+```
+S = (H - G) / T = sum_i n_i s_ref(i)  +  H_rx / T
+```
+
+exactly, for an ideal solution.  The second term is this item's and lands in
+`S_liquid_formation` (`ThermoPackage.cpp:2209`) in the slice that lands the
+term in H, from the same solve.  The first term is the partial molar entropy
+of the reference form at its ACTUAL activity; today it is written with the
+apparent mole fraction (`:2256`), which is C612's defect (the activity the
+flash equilibrates with) and is not touched here.  The run announces the
+split: "entropy of the reactive liquid: reaction term H_rx/T included; the
+mixing term uses apparent mole fractions (C612)".
+
+Three courses were open.  Announcing the omission alone was REJECTED: after
+the term lands, a heated liquid whose equilibria shift endothermically
+absorbs `xi dH_r` in H and nothing in S, and the ledger's `dS - Q/T` would be
+knowingly short by `xi dH_r / T` on exactly the cases C612 already watches
+(stripper01, stripper02 and flash13 VIOLATE today, P2).  Landing a `dS_r = dH_r/T + R ln
+K_r` per reaction was REJECTED: `R ln K_r` is cancelled by the activities of
+the species only if the mixing term uses them, which is C612; half of it
+would be a third wrong formula.  `H_rx / T` is the part that is exact on its
+own.  And the ledger is READ: S3b-2 records the second-law verdict and number
+of every case in P2 before and after, and a verdict that turns from HOLDS to
+VIOLATES is handed to C612 with its number, never re-recorded as passing.
+
+Source of the law: the Gibbs-Helmholtz relation and the equilibrium condition,
+standard chemical thermodynamics; the reference-form bookkeeping is this
+design's.  Data: the records named in section 1, each with its own source
+line.
 
 ## 5. What a run prints
 
@@ -375,13 +540,17 @@ At the build of a reactive package, once (thermo announcement):
     OH       H2O - H = OH             analytic        56.359 kJ/mol   species table: <sum nu h> (<difference>)
 [reaction heats] reference forms: aceticAcid as HAc, NH3 as NH3aq, NaOH as Na + OH (ion-derived leg, -470.110 kJ/mol)
 [reaction heats] the activity coefficients' own enthalpy is NOT included (valid at low molality)
+[reaction heats] heat of solution of the volatile solutes is NOT in the liquid leg: NH3 (liquid datum), CO2 (<its rung>)
+[reaction heats] <species>: no cpAq -- ion leg flat in T (<nu * (T - 298.15)> K of sensible heat per J/(mol K) not carried)
 ```
 
 The "species table" column appears only where every species of the reaction
 carries `hfAq` (and the solvent its liquid datum): with today's records, the
 water row alone.  Its two numbers are the run's; none is written here.  It
 is rule 4 of the record doctrine (two routes, the difference printed), and
-it refuses nothing.  A flat entry prints
+it refuses nothing.  For a derived bridge species (OH-) the witness is
+`hfAq`/`cpAq` against `h_w + d(T)`, printed at 298.15 K and at the run's
+hottest liquid.  A flat entry prints
 `flat K: no heat`.
 
 In the energy report by unit, one more column: `aqueousReactions_kW`, the
@@ -395,71 +564,128 @@ The doser's line becomes `T_out <value> K  (heat of the aqueous reactions
 
 | # | situation | outcome |
 |---|---|---|
-| 1 | an apparent electrolyte whose bridge names a species with no `hfAq` | REFUSED at the build: the species file and the key to curate; never a zero |
-| 2 | the same, `cpAq` missing on a bridge species | announced once: "ion leg flat in T for <species>" (the molality shape's existing default, `SaltFromCatalogue.H:687`) |
-| 3 | a molecular reactive component with no neutral species matching its bridge | REFUSED at the build: the bridge, the species searched, "curate the neutral species' formation record" |
+| 1 | a component on the ion-derived rung whose bridge names a master with no `hfAq` | REFUSED at the build: the species file and the key to curate; never a zero |
+| 2 | the same, `cpAq` missing | announced once, with the size it hides at the run's hottest liquid (the molality shape's existing default, `SaltFromCatalogue.H:687`) |
+| 3 | a component on a molecular, gas or fallback rung with no neutral species matching its bridge (4.2) | REFUSED at the build: the bridge, the species searched; lands only after it has been run against the 21 cases of P2 |
 | 4 | a reaction held at a flat K | not refused: `dH_r = 0`, listed as `flat K: no heat` |
 | 5 | an analytic K(T) used outside its fitted range | the existing `extrapolated` announcement, now naming K and the heat |
-| 6 | a liquid with no solvent water | term 0, no message |
-| 7 | HCl listed in `volatiles` on this package | REFUSED by what exists (no `HCl-dissolution` record); the slice records the text and adds the remedy if it lacks one.  Hydrochloric acid is here an involatile, fully bridged acid: a dilute titrant |
-| 8 | a nonvolatile with no bridge and no leg (N3's second refusal) | the refusal text is corrected to name the remedy that works: "declare its bridge to aqueous species" |
+| 6 | no bridged component present | term exactly 0, no speciation, no message |
+| 7 | a liquid below the solvent bound | term 0, announced once with the locus |
+| 8 | a declared organic liquid | term 0, announced: "reaction heat not priced with a declared organic liquid" |
+| 9 | the term's speciation does not converge | a named throw, never a zero |
+| 10 | HCl listed in `volatiles` | REFUSED today with its remedy (P3, text quoted); unchanged |
+| 11 | a nonvolatile with no bridge and no leg (N3's second refusal) | the refusal text is corrected to name the remedy that works: "declare its bridge to aqueous species" |
+| 12 | the entropy of a reactive liquid | announced: reaction term included, mixing term on apparent mole fractions (C612) |
 
 ## 7. Slices
 
-Each in its own worktree, serial (both edit `ThermoPackage.cpp`).  Rule 4d's
-four criteria are acceptance criteria of each: (1) Theory Guide section with
-a `\label`; (2) the Theory/F1 link in `gui/src/case/modelDocs.ts` opens it;
-(3) Tutorials Guide, `docs/tutorials-catalogue.md`,
-`docs/ai/packs/electrolytes.md`, the capability index; (4) PDFs rebuilt.
+Five short slices, serial (they share `ThermoPackage.cpp`), each in its own
+worktree.  Rule 4d's four criteria are acceptance criteria of each slice that
+adds a capability: (1) Theory Guide section with a `\label`; (2) the
+Theory/F1 link in `gui/src/case/modelDocs.ts` opens it; (3) Tutorials Guide,
+`docs/tutorials-catalogue.md`, `docs/ai/packs/electrolytes.md`, the
+capability index; (4) PDFs rebuilt.
+
+**Reach, argued once.**  Every edit below sits behind `reactive_ != nullptr`
+(`ThermoPackage.H:730`), and the term also behind "a bridged component is
+present".  No other package can execute the new lines, and an unbridged
+liquid on this package cannot either.  `H_liquid_formation` is a path every
+case walks, but the lines added to it are not.  So the reach is the 21
+reactive-shape cases of P2 by name (`--scope`), with the conservation gates
+every mode runs, plus `--gui` if a lesson cites a line that moves; not a full
+sweep.  If a slice finds it must edit a line outside those guards, that
+finding reopens the reach.
+
+**S3a-0 -- the table (reads and prints; no number moves).**
+Owns: a build-time print in `ThermoPackageBuilder.cpp` (reactive path):
+per component, the rung `speciesPhaseEnthalpy` takes and the reference form
+4.2 derives; nothing else.
+Evidence: the table for the 21 cases of P2, set against P2's scan; the list
+of every runnable case (tutorials, props, curation) that loads `HCl.dat` or
+`KOH.dat` FROM STANDARDS and of what each `hasAqueousMapping()` reader would
+then print on it (`StreamStateIO.cpp:122, 1296, 2942`, `Flowsheet.cpp:4925,
+4950`, `Pump.cpp:147, 429, 568`, `SpiralWoundModule.cpp:794`); the two
+tutorials that list them (`tutorials/plant/tartaricAcid`,
+`tutorials/steady/reactors/chlorophenol01_chlorination`) diffed against
+their own sealed copies.
+Reach: the build; `--scope` of the 21 (a printed line can move a golden).
+Stop rule: if a bridge on the standards record changes what a non-electrolyte
+case prints, the data lines do NOT land and the question returns to the
+architect.
 
 **S3a -- strong electrolytes on the reactive package (defect b).**
-Owns: the apparent-electrolyte rung in `ThermoPackage::speciesPhaseEnthalpy`
-(`src/thermo/ThermoPackage.cpp`), the bridge-list form of the ion sum in
-`src/thermo/electrolyte/SaltFromCatalogue.H`, refusals 1, 2, 8,
-`data/standards/components/KOH.dat` and `HCl.dat` (one line each, with a
-`reviewStatus interim;`), the schema entry if the gates ask for one.
-Step 0, before any edit: count the reactive cases that carry an apparent
-electrolyte and name the rung each is priced on today; a case that moves is
-re-recorded with that table as its reason (a constant per mole of a conserved
-component: no closure can move).
-Evidence: N3 and N5 re-run to an answer, with 85.367239 eq/h returned by
-both; an HCl dose into a dilute ammonia stream; the plant enthalpy ledger of
-each closed; refusal 1 fired by a scratch species with `hfAq` removed.
-Reach: the build, the cases of Step 0, `--fast`.  The two tutorials that
-list KOH or HCl (`tutorials/plant/tartaricAcid`, one `gammaPhi` case) carry
-their own sealed copies: confirmed by `diff` before the data lines land.
+Needs S3a-0.
+Owns: the ion-derived rung in `ThermoPackage::speciesPhaseEnthalpy` with 4.3's
+three lines; route 3 of `ThermoPackage::hasEnthalpyDatum`; the blend's
+vapour-half exclusion for an apparent electrolyte (`ThermoPackage.cpp`); the
+bridge-list ion sum in `src/thermo/electrolyte/SaltFromCatalogue.H`; the
+surface gates of the three units an aqueous stream meets,
+`Mixer.cpp:83-85`, `IsothermalFlash.cpp`, `MultiStreamHX.cpp`, which ask the
+package's predicate instead of `comp(i).hasGibbsData()`; refusals 1, 2, 11;
+`data/standards/components/KOH.dat` and `HCl.dat` (one line each,
+`reviewStatus interim;`), subject to S3a-0's stop rule.
+LEFT, by name: `ReactionHeat.cpp`, `GibbsReactor.cpp`, `CSTR.cpp`, `PFR.cpp`,
+`BatchCrystalliser.cpp`, `BatchReactor.cpp` keep their gate; no case puts a
+reactor or a batch unit on the reactive package with a strong electrolyte,
+and the six are one queued line, not this slice.
+Evidence: N3, N5 and P3 re-run to an answer on an announced leg, 85.367239
+eq/h returned by the two bases; a MIXER (not only the doser) with NaOH, with
+`Datum: formation (H_stream)` read from its log and the energy report
+available; the plant enthalpy ledger of each closed; refusal 1 fired by a
+scratch species with `hfAq` removed; S3a-0's table unchanged for the 21.
+Reach: the build; `--scope` of the 21; `--fast`.
 Docs: (1) `\label{sec:reactive-ion-leg}` beside `sec:reagent-doser`
-(`docs/theoryGuide.tex:10836`); (2) `electrolyteGammaPhi`'s entry;
-(3) the electrolytes pack says which bases and acids can be dosed.
+(`docs/theoryGuide.tex:10836`); (2) `electrolyteGammaPhi`'s entry; (3) the
+electrolytes pack says which bases and acids can be dosed.
 
-**S3b -- the reaction term (defect a).**  Needs S3a.
-Owns: the static `dH_T` beside `logK_T` (`SpeciationSolver.{H,cpp}`),
-`ReactiveVLE::reactionEnthalpy(T, nApp)` and the reference forms
-(`ReactiveVLE.{H,cpp}`, `ThermoPackageBuilder.cpp` for the build-time table
-and refusal 3), the one added term in `ThermoPackage::H_liquid_formation`,
-the report column, `ReagentDoser.cpp:374-377` and its header, `doser01`'s
-expected file, tutorials `doser02_acetic_koh` and
-`mixer<nn>_neutralisation_heat` (dilute HCl + NaOH), WASM rebuild.
-Evidence, smallest first: (i) `dH_T` against a central difference of
-`logK_T` for every record form (identity); (ii) the dilute HCl + NaOH mixer
-releases the law's `dH_w` per mole of water formed, read from the report
-column, and its `anchor` row against Parker's 55 835 J/mol (section 8);
-(iii) N2 re-run: `aqueousReactions_kW` near -29.04 and a temperature rise
-near 12.4 K, the exact values being the run's; (iv) a stream of reference
-forms only (ethanol-water on this package) is byte-identical; (v) energy
-closure of every re-run case.
-Reach: every reactive case goes through `H_liquid_formation`.  FULL sweep,
-alone, written reason: "the liquid enthalpy of the reactive package gains a
-term; every duty and adiabatic temperature on that package can move".
-Docs: (1) `\label{sec:reactive-reaction-heat}` with 4.1-4.4 as implemented;
-(2) the doser's link text loses "what T_out excludes"
-(`gui/src/case/modelDocs.ts:197`); (3) both tutorials in the guide and the
-catalogue; BRAIN's Electrolytes row.
+**S3b-1 -- the heats, printed (no H moves).**
+Owns: the static `dH_T` beside `logK_T` (`SpeciationSolver.{H,cpp}`); the
+`[reaction heats]` table of section 5 and refusal 3
+(`ThermoPackageBuilder.cpp`, `ReactiveVLE.{H,cpp}` for the reference forms);
+the reading of the source behind `NH3aq-formation.dat`'s `dH` (52 090 stored,
+"12.48 kcal" cited = 52 216): after S3b-2 that number IS the ammonium heat of
+every case, so it is settled here.
+Evidence: `dH_T` against a central difference of `logK_T` for each record
+form (identity); the table printed for the 21 cases; refusal 3 fires on none
+of them and on a scratch record made to mismatch.
+Reach: the build; `--scope` of the 21 (new log lines).
 
-**Not a slice of this item:** the entropy partner (C612), K_w(T)'s 0.94 %
-(a record decision, section 10), the gas-liquid heats, L_phi on the reactive
-package, and removing `IsothermalFlash.cpp:396` in favour of the package
-(queue it when S3b lands).
+**S3b-2 -- the term, in H and in S.**  Needs S3a and S3b-1.
+Owns: `ReactiveVLE::reactionEnthalpy(T, nApp)` with 4.2's five rules; the one
+added term in `ThermoPackage::H_liquid_formation` and its partner in
+`S_liquid_formation`; refusals 6 to 9 and 12; `ReagentDoser.cpp:374-377` and
+its header; the expected files of the cases that move.
+Evidence, smallest first: (i) N2 re-run: the term near -29.04 kW and a rise
+near 12.4 K, the exact values being the run's; (ii) the dilute HCl + NaOH
+mixer releases the law's `dH_w` per mole of water formed and the outlet's H
+equals that of the same Na+, Cl- and water (4.3's identity); (iii) a liquid
+with no bridged component: `reactionEnthalpy` is not called (a counter in the
+test, not pinned); (iv) `dH/dT > 0` printed for every re-run case;
+(v) the second-law verdict and number of every case of P2, before and after,
+in one table; (vi) a concentrated dose in which the doser's law-temperature
+loop (`ReagentDoser.cpp:250-290`) makes more than one pass, with the
+confirmed residual at `T_out`; (vii) energy closure of every re-run case;
+(viii) the speciation count of stripper01 before and after (85 056 today).
+Reach: the build; `--scope` of the 21; the conservation gates.
+
+**S3b-3 -- what the student sees.**  Needs S3b-2.
+Owns: the `aqueousReactions_kW` column of the energy report by unit;
+tutorials `doser02_acetic_koh` and `mixer<nn>_neutralisation_heat` (dilute
+HCl + NaOH) with the `anchor` row of section 8; the four 4d items; WASM
+rebuild; BRAIN's Electrolytes row.
+Evidence: the anchor row at +0.94 %; the column equal to the term's change
+across each unit; both tutorials in the guide and the catalogue.
+Reach: the build, the two new cases, `--gui` (`gui/src/case/modelDocs.ts:197`
+loses "what T_out excludes"; lesson citations into `ThermoPackage.cpp` are
+re-pointed first).
+Docs: (1) `\label{sec:reactive-reaction-heat}` with 4.1-4.5 as implemented,
+including the frozen-Cp note of 4.4.
+
+**Not a slice of this item:** the reference-form activity in the entropy's
+mixing term (C612), K_w(T)'s 0.94 % (section 10), the gas-liquid heats, L_phi
+on the reactive package, the term with a declared organic liquid, the six
+left unit gates, and removing `IsothermalFlash.cpp:396` in favour of the
+package.
 
 ## 8. The anchor
 
@@ -473,7 +699,9 @@ strong acid-strong base neutralisation is this one reaction, and it is the
 shared path of every case with an OH- in it.  Cross-reading in the folder:
 CODATA key values (`TeamLRN_5_1_CODATA_KEY_VALUES_FOR_THERMO.pdf`, file p. 3)
 give 55.815 kJ/mol by difference (+/- 0.057, the two stated uncertainties
-in quadrature).
+in quadrature).  The engine's own species table, which is what the printed
+witness will show, gives -229 990 - (-285 830) = 55 840 J/mol (the liquid
+water value as the review read it).
 
 The law will read 56 359 J/mol, **+0.94 %**, about ten times that uncertainty.
 The row is pinned as a miss of that size with its cause named (the K_w(T)
@@ -488,7 +716,11 @@ Primary checkout's `choupoSolve` at `925cc44f6d`, under
 **N2** `mix/log.2.0`, `mix/log.T303`, `mix/converged/`; **N3**
 `doserNaOH/log.run`, `probeNaOH/log.run`; **N4** `doserKOH/log.run`; **N5**
 `probeKOH/log.run`; **N6** `doserHCl/log.run`.  The probes edit scratch
-copies of records only.  Parker's abstract: `pk/abs-05.png`.
+copies of records only.  Parker's abstract: `pk/abs-05.png`.  After the
+review: **P1** `step0/<case>/cg.out` (callgrind) and `cgcalls.py`; **P2**
+`step0/cases.txt`, `step0/<case>/log.run` and `reports/laws/summary.csv`;
+**P3** `probeHClliq/log.run`, `probeHClvol/log.run`.  The review's own runs:
+`.../scratchpad/c631rev/`.
 
 ## 10. Open questions
 
@@ -496,13 +728,79 @@ copies of records only.  Parker's abstract: `pk/abs-05.png`.
    (and the stored `dH 56400` 1.01 %).  Refit, replace or accept: a record
    decision that moves pH away from 25 C.  Until then the anchor row states
    the miss.
-2. **`NH3aq-formation.dat`** stores `dH 52090` and cites "delta_h 12.48
-   kcal", which is 52 216 J/mol at 4.184 J/cal.  126 J/mol; read the source.
-3. **Entropy.**  After S3b a neutralisation carries its heat in H and nothing
-   in S.  Whether the second-law ledger then misjudges a neutralising mixer
-   was not measured; C612's owner should run N2 after S3b.
-4. **The second liquid** on the reactive path: not read for this design.
-5. **Cost** of one speciation per enthalpy call inside a PH search: not
-   measured.
-6. No count was made of reactive cases with an apparent electrolyte, nor of
-   the rung each uses today (S3a's Step 0).
+2. **The solvent bound** of 4.2 (0.5 proposed) against the bound of the
+   engine's existing validity announcement, which was not read.
+3. **The rung of CO2** on the sour-water cases: the review reads it as the
+   ideal-gas leg, P2's text scan found a `liquidHeatCapacity` line in the
+   case copies, and only H2S announced a fallback.  Not settled here; S3a-0's
+   table settles it.
+4. **The leg HCl and CaCO3 are priced on today** where no leg was announced
+   (P3; flash14, flash18, analysis01/02): S3a-0.
+5. Whether any FD consumer differentiates the liquid enthalpy on this
+   package was not searched; on the two profiled columns none calls it in a
+   loop (P1).
+
+## 11. What the review changed, and what was not taken
+
+Adopted, each verified at the line or by a run first:
+
+* **B1** (blocking): the mixer's surface gate and `hasEnthalpyDatum` read at
+  the lines of section 1; route 3, the three unit gates and a mixer with NaOH
+  as evidence are in S3a; the six other gates are left by name with the
+  reason.  Decision 2 no longer says every unit inherits the term.
+* **M1**: the term speciates the liquid as given by the plain solve, never
+  the mineral route; with a declared organic liquid it is 0 and announced
+  (the small slice), four cases named.
+* **M2**: a solvent bound as one named constant, and a named throw on a
+  non-converged speciation.
+* **M3**: the "byte-identical" claim is withdrawn; the presence gate replaces
+  it, and what it drops is stated with its size.
+* **M4**: measured (P1).  The measurement decided against the cache.
+* **M5**: decided, with the derivation (4.5): the exact partner `H_rx / T`
+  lands with the term, the ledger of every re-run case is read, the rest is
+  announced as C612's.  "Monotone" is stated as proven for the ideal term
+  only.
+* **M6**: the reference form is by rung (4.2's table), with the `solution/`
+  pair, the solid-phase route, the gas and fallback legs, `nuWater` ignored
+  and the reduction to the solver's masters; P2 is the first Step-0 table and
+  S3a-0 the code-built one; refusal 3 waits for it.
+* **S1**: a derived bridge species takes `sum nu h_master + nuWater h_w +
+  d(T)` (4.3).  The 34 J/(mol K) is the review's figure; this design's own
+  reading is the 9 397 J/mol fall of d_OH over 50 K.
+* **S2**: the other readers of `hasAqueousMapping()` and the second tutorial
+  are in S3a-0, with a stop rule.
+* **S3**: five slices; reach by `--scope` with the argument written in
+  section 7.
+* **S4, S5, S6, N2, N3, N4, N5, N6**: the heat-of-solution line, the
+  concentrated dose with more than one pass, refusal 10's text (run, P3), the
+  vapour-half exclusion, the frozen-Cp note, the engine's 55 840 beside
+  CODATA, the ammonium `dH` settled in S3b-1, the size named in the `cpAq`
+  announcement.
+
+Not taken, with reasons:
+
+* **R1 -- "13 reactive-shape cases".**  Measured: 21 run and one is a
+  shipped refusal (P2).  The `--scope` list is the 21.
+* **R2 -- M4 (3), the last-state cache.**  Not built: 22 and 54 enthalpy
+  calls against 85 056 and 15 262 speciations.  A cache holds state inside a
+  `const` package for a saving of 0.03 %.  The condition that reopens it is
+  written in section 3.
+* **R3 -- M4 (2), "state the number" for the term's convergence against its
+  consumers' FD step.**  Half taken: the solver's own stop (1e-12,
+  `SpeciationSolver.cpp:1864`) is stated; no FD consumer of the liquid
+  enthalpy was found on the profiled columns, and none was searched for
+  elsewhere, so no FD step is quoted (open question 5).
+* **R4 -- M2's source for the bound** (the rule behind flash13's "delimited
+  to the listed components").  That text is the authorisation of an
+  approximation per component, not a composition bound; it was not read
+  further.  The bound is this design's proposal and is an open question.
+* **R5 -- M5's alternative "the ledger announces the omission".**  Rejected
+  in favour of landing the exact partner (4.5); and the per-reaction
+  `dS_r = dH_r/T + R ln K_r` is rejected as stated there.
+* **R6 -- M6 (iii), "CO2 is priced as ideal gas".**  Not written as a fact:
+  the scan of the case copies disagrees and no run announced it (open
+  question 3).  The rule covers both outcomes.
+* **R7 -- S2's fallback, "the fact goes on the reactive package's own
+  declaration".**  That is new case grammar for a substance fact
+  (`NaCl.dat` carries its bridge on the record).  If S3a-0 finds a reader the
+  bridge harms, the slice stops and the architect decides.
