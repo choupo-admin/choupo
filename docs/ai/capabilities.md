@@ -38,6 +38,7 @@ Section file: https://www.choupo.org/llm/capabilities/heat-pressure.md
 - A non-Newtonian liquid in a pipe (laminar pressure drop of ...)
 - Agitation power of a stirred vessel (impeller power, power number ...)
 - Heat exchange (heater, cooler, exchanger, condenser, pinch)
+- Cooling tower (evaporative water cooling, Merkel number, approach to the ...)
 - Pumps, compressors, pipes (pressure drop, hydraulics)
 - Choosing a centrifugal pump (specific speed, expected efficiency, NPSH required ...)
 - Which compressor, and how far can I turn it down ...
