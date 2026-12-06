@@ -13,30 +13,29 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  whichTowelDecision -- the "Decide" check of the Start chapter (C535 S5,
-  docs/design/c535-drying-pilot.md sections 2.3 and 5.3), built from a
-  RECORDED engine run and from nothing typed.
+  whichTowelDecision -- Example 2 of the chapter "Equilibrium moisture
+  content" (tool id `which-towel-dries-first`; C535 handbook form), built from
+  a RECORDED engine run and from nothing typed.
 
   The recording is `twoRoomsDecisionRecorded.json`, written by
   bin/curate/c535_two_rooms_decision.py (the laptop, slice S4) from the case
   dryer04_two_rooms.  Until that file exists `loadRecordedDecision()` is null
-  and the chapter draws the decision disabled with one sentence.  The code
-  path is held by a fixture of the same SHAPE (tests/whichTowel.test.ts).
+  and the chapter says in one sentence that the example is unrecorded.  The
+  code path is held by a fixture of the same SHAPE (tests/whichTowel.test.ts).
 
   THE SHAPE (the contract with the recording script):
     { case, engineCommit, target,            // target X, kg/kg, the declared spec
       rooms: [ { id, label, Y, k_Y, t[], X[], kpis{ R_constant, X_equilibrium } }, ...2 ] }
-  Room A is the drier room, room B the humid one with the assumed fan.
+  Room A is the drier room, room B the humid one with the larger k_Y.
 
-  Every option is built from those numbers: the first question (which room
-  reaches the target first) by ordering the two times read off the recorded
-  X(t) columns with `timeToReach`; the justification (which two engine
-  numbers decided it) by ordering the two R_constant kpis and the two
+  Every statement of the example is built from those numbers: which room
+  reaches the target first, by ordering the two times read off the recorded
+  X(t) columns with `timeToReach`; which of the two engine numbers is on the
+  winner's side, by ordering the two R_constant kpis and the two
   X_equilibrium kpis.  Nothing is physics; it is an ordering of engine numbers.
 \*---------------------------------------------------------------------------*/
 
 import { timeToReach } from "./dryingBalance.js";
-import type { QuizQuestion } from "./lessonQuiz.js";
 
 export interface RecordedRoom {
   id: string;
@@ -89,47 +88,52 @@ export function decidingFacts(rec: RecordedDecision, winner: 0 | 1): { rate: boo
   return { rate: w.kpis.R_constant > l.kpis.R_constant, floor: w.kpis.X_equilibrium < l.kpis.X_equilibrium };
 }
 
-/** The decision as a quiz item with `justify` and `data`, from the recording.
- *  Null when neither room reaches the target (nothing to decide). */
-export function buildDecision(rec: RecordedDecision): QuizQuestion | null {
+export interface RoomRow {
+  label: string;
+  Y: number;
+  k_Y: number;
+  R_constant: number;
+  X_equilibrium: number;
+  /** time to the target, s, read off the recorded X(t); null when the run ends above it */
+  time: number | null;
+}
+
+export interface RoomsExample {
+  target: number;
+  rows: readonly [RoomRow, RoomRow];
+  /** the room that reaches the target first */
+  winner: 0 | 1;
+  /** on the winner's side: the higher constant rate, the lower equilibrium moisture */
+  facts: { rate: boolean; floor: boolean };
+  /** the result, in sentences built from the recorded numbers */
+  sentences: readonly string[];
+}
+
+/** Example 2 as rows and sentences, from the recording.  Null when neither
+ *  room reaches the target within the recorded run (nothing to compare). */
+export function buildRoomsExample(rec: RecordedDecision): RoomsExample | null {
   const win = fasterRoom(rec);
   if (win === 2) return null;
-  const [A, B] = rec.rooms;
-  const W = rec.rooms[win], L = rec.rooms[win === 0 ? 1 : 0];
   const times = decisionTimes(rec);
+  const tOf = [times.A, times.B] as const;
+  const row = (r: RecordedRoom, i: 0 | 1): RoomRow => ({
+    label: r.label, Y: r.Y, k_Y: r.k_Y, R_constant: r.kpis.R_constant,
+    X_equilibrium: r.kpis.X_equilibrium, time: tOf[i],
+  });
+  const rows = [row(rec.rooms[0], 0), row(rec.rooms[1], 1)] as const;
+  const lose = win === 0 ? 1 : 0;
+  const W = rows[win], L = rows[lose];
   const facts = decidingFacts(rec, win);
-  const rateWord = (hi: boolean): string => (hi ? "the higher constant rate" : "the lower constant rate");
-  const floorWord = (lo: boolean): string => (lo ? "the lower floor" : "the higher floor");
-  // The four combinations, in a fixed order; the right one is the one the numbers show.
-  const combos: readonly { rate: boolean; floor: boolean }[] = [
-    { rate: true, floor: true }, { rate: true, floor: false },
-    { rate: false, floor: true }, { rate: false, floor: false },
+  const sentences = [
+    `${W.label} reaches X = ${g3(rec.target)} kg/kg first, at ${g3(W.time!)} s; ${L.label} `
+      + (L.time === null ? "does not reach it within the recorded run." : `reaches it at ${g3(L.time)} s.`),
+    `${W.label} has the ${facts.rate ? "higher" : "lower"} constant rate (${g3(W.R_constant)} against `
+      + `${g3(L.R_constant)} kg/(m2 s)) and the ${facts.floor ? "lower" : "higher"} equilibrium moisture content `
+      + `(${g3(W.X_equilibrium)} against ${g3(L.X_equilibrium)} kg/kg).`,
+    L.X_equilibrium >= rec.target
+      ? `The target lies at or below the equilibrium moisture content of ${L.label}: no drying time brings the tray there in that gas.`
+      : "The target lies above both equilibrium moisture contents, so both gases can reach it; the order is set by "
+        + "the two rates and by the distance of the target from each equilibrium value.",
   ];
-  const options = combos.map((c) => `${W.label} has ${rateWord(c.rate)} and ${floorWord(c.floor)}`);
-  const correct = combos.findIndex((c) => c.rate === facts.rate && c.floor === facts.floor);
-  const dataRow = (r: RecordedRoom): string => `${r.label}: air Y ${g3(r.Y)}, k_Y ${g3(r.k_Y)}`;
-  return {
-    id: "decide", steps: [2, 3],
-    q: `${A.label} and ${B.label} hold the same wet tray.  ${B.label} has the more humid air but a fan, so its gas-film coefficient is larger.  Which room brings the tray to X = ${g3(rec.target)} kg/kg first?`,
-    options: [`${A.label}`, `${B.label}`, "Neither reaches it"],
-    correct: win,
-    feedback: `${W.label} reaches X = ${g3(rec.target)} first (${g3(times[win === 0 ? "A" : "B"]!)} s against ${times[win === 0 ? "B" : "A"] === null ? "never within the run" : `${g3(times[win === 0 ? "B" : "A"]!)} s`}): read from the stored run's X(t) columns.`,
-    hint: "Read the two curves in the first plot again: which room's air leaves the larger gap to the wet surface, and where does each curve level off?",
-    hintStep: 2,
-    data: [
-      { label: dataRow(A), value: `${A.label}, ${B.label}`, origin: "assumption",
-        note: `the rooms are declared, and the fan is assumed to raise k_Y` },
-      { label: "target X", value: `${g3(rec.target)} kg/kg`, origin: "assumption" },
-      { label: `R_constant, ${A.label} / ${B.label}`, value: `${g3(A.kpis.R_constant)} / ${g3(B.kpis.R_constant)} kg/(m2 s)`, origin: "engine",
-        note: `stored run of ${rec.case} (engine ${rec.engineCommit})` },
-      { label: `X_equilibrium, ${A.label} / ${B.label}`, value: `${g3(A.kpis.X_equilibrium)} / ${g3(B.kpis.X_equilibrium)} kg/kg`, origin: "engine",
-        note: `stored run of ${rec.case} (engine ${rec.engineCommit})` },
-    ],
-    justify: {
-      q: `Which two engine numbers explain why ${W.label} wins?  Compare ${W.label} with ${L.label} in the table above.`,
-      options, correct,
-      feedback: `${W.label} has R_constant ${g3(W.kpis.R_constant)} against ${g3(L.kpis.R_constant)} kg/(m2 s) (${rateWord(facts.rate)}) and a floor X_equilibrium of ${g3(W.kpis.X_equilibrium)} against ${g3(L.kpis.X_equilibrium)} kg/kg (${floorWord(facts.floor)}): the two numbers together set the order.`,
-      hint: "Look at the two engine rows of the table: the rate while the surface is wet, and the floor.",
-    },
-  };
+  return { target: rec.target, rows, winner: win, facts, sentences };
 }

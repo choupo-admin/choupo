@@ -1,2 +1,1 @@
 # tool	rule	why it fails today (a rename, not a reordering; the row goes when the page is fixed)
-why-did-it-not-dry	R4	a handbook chapter (C535): its sections are h4 and its steps carry no number, so R4 counts every section as a part before a first numbered step that never comes; the row goes when chapterOrderKit exempts the handbook form

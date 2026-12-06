@@ -113,8 +113,8 @@ describe("LessonDocument lead (the ten-minute box)", () => {
       .filter((f) => /<LessonDocument\b/.test(readFileSync(join(dir, f), "utf8")));
     expect(files.length).toBeGreaterThanOrEqual(9);
     for (const f of files) expect(declaresLead(f) || isHandbook(f), `${f} has no lead`).toBe(true);
-    // the pilot was one chapter; the rollout (c535-handbook-chapter.md section 6) adds the rest of Drying by name
-    expect(files.filter(isHandbook)).toEqual(["PsychroTool.tsx", "WhyDidItNotDryTool.tsx"]);
+    // the pilot, then the rollout of docs/design/c535-handbook-chapter.md section 6, a chapter at a time
+    expect(files.filter(isHandbook)).toEqual(["PsychroTool.tsx", "WhichTowelTool.tsx", "WhyDidItNotDryTool.tsx"]);
     expect(declaresLead("PsychroTool.tsx")).toBe(false);
   });
 

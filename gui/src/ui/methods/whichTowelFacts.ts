@@ -13,20 +13,22 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  whichTowelFacts -- what the Start chapter of Drying ("Which towel dries
-  first?", C535 S5) reads from its two engine runs, as pure functions so a
-  test holds them without a browser.
+  whichTowelFacts -- what the chapter "Equilibrium moisture content" (tool id
+  `which-towel-dries-first`, Drying family; handbook form, C535) reads from its
+  two engine runs and from the bundled case, as pure functions so a test holds
+  them without a browser.
 
-  ZERO PHYSICS IN TYPESCRIPT.  Every X, R_c, X_eq and t_c below is a kpi or a
-  column of a run of the bundled witness; this file orders them, interpolates
-  between two emitted samples and multiplies by the case's declared dry-solid
-  mass.  It says which of those it did.
+  ZERO PHYSICS IN TYPESCRIPT.  Every X, R_c, X_eq, T_wb and t_c below is a kpi
+  or a column of a run of the bundled witness; the gas temperature, the GAB
+  parameters, the area and k_Y are READ from the case's own files.  This file
+  orders engine numbers, interpolates between two emitted samples, subtracts
+  X_eq from X (the free moisture) and divides R_c by the declared k_Y.  It
+  says which of those it did.
 
   THE WITNESS IS AN INTERIM.  The case dryer04_two_rooms (two trays in two
-  rooms at 25 C, one run) is requested from the laptop; until it exists the
-  page runs `batch/drying/dryer01_sucrose_tray` twice, with the air's
-  humidity moved, and says "two trays in two warm air streams"
-  (docs/design/c535-drying-pilot.md section 2.2).
+  rooms, one run) is requested from the laptop; until it exists the page runs
+  `batch/drying/dryer01_sucrose_tray` twice, with the humidity ratio of the
+  gas moved, and says so in its last section.
 \*---------------------------------------------------------------------------*/
 
 import type { DictOverride } from "../../case/methodRun.js";
@@ -39,29 +41,41 @@ export const TOWEL_WITNESS = "batch/drying/dryer01_sucrose_tray";
 export const TOWEL_UNIT = "dryer";
 /** Run horizon, s: long enough for both tails to show their floors. */
 export const TOWEL_END_TIME = 6000;
-/** The dry tray's air, kg water / kg dry carrier: a declared input. */
+/** The humidity ratio of gas A, kg water / kg dry carrier: set by the page, fixed. */
 export const DRY_AIR_Y = 0.006;
-/** The knob: the humid tray's air.  Every value below saturation at the
- *  tray's air temperature and with X_eq below X_c (runs read 2026-12-05:
+/** The control: the humidity ratio of gas B.  Every value below saturation at
+ *  the gas temperature and with X_eq below X_c (runs read 2026-12-05:
  *  0.008 to 0.030 all solve). */
 export const HUMID_AIR_KNOB = {
-  id: "humidY", label: "the humid tray's air humidity Y", unit: "kg/kg dry carrier",
+  id: "humidY", label: "humidity ratio Y of gas B", unit: "kg/kg dry carrier",
   min: 0.008, max: 0.03, step: 0.002, def: 0.018,
-  why: "water in each kilogram of dry air; the tray in the other stream keeps its air",
+  why: "kg of water vapour per kg of dry carrier gas; gas A keeps its humidity ratio",
 } as const;
-/** The dry mass of one tray, kg: dryer01's header ("a tray holding 2.0 kg of
- *  dry sucrose"), held to the engine's campaign kpis by tests/whichTowel.test.ts. */
-export const TRAY_SOLID_KG = 2.0;
 /** The gas-film coefficient the case declares, kg/(m2 s) per unit of Y,
  *  READ from the bundled flowsheetDict (`k_Y`), never typed here (NaN if the
  *  case stops declaring it, which the test and the page's dash would show). */
 export const DECLARED_K_Y: number =
   declaredNumber(TOWEL_WITNESS, "system/flowsheetDict", "k_Y", "operation") ?? NaN;
+/** What the page quotes of the case, each READ from the bundled files (null
+ *  when the case stops declaring it; the page then draws a dash). */
+export const TOWEL_DECLARED = {
+  /** gas temperature, K: `operation.air.T` */
+  gasT: declaredNumber(TOWEL_WITNESS, "system/flowsheetDict", "T", "air"),
+  /** exposed area, m2: `operation.area` */
+  area: declaredNumber(TOWEL_WITNESS, "system/flowsheetDict", "area", "operation"),
+  /** exponent n of the characteristic drying curve f = Phi^n */
+  exponent: declaredNumber(TOWEL_WITNESS, "system/flowsheetDict", "exponent", "dryingCurve"),
+  /** the GAB parameters of the case's sucrose record, block `sorption` */
+  Xm: declaredNumber(TOWEL_WITNESS, "constant/components/sucrose.dat", "Xm", "sorption"),
+  C: declaredNumber(TOWEL_WITNESS, "constant/components/sucrose.dat", "C", "sorption"),
+  K: declaredNumber(TOWEL_WITNESS, "constant/components/sucrose.dat", "K", "sorption"),
+} as const;
 /** Two engine numbers within this fraction of each other are the same
  *  (a tie, not an order): a number is judged against its own precision. */
 export const TIE = 0.05;
 
-export const TOWEL_AIRS: readonly string[] = ["dry air", "humid air"];
+/** The two trays, named by their gas (the carrier of the case is nitrogen). */
+export const TOWEL_AIRS: readonly string[] = ["gas A", "gas B"];
 
 /** The two runs' override sets: the Y of the case's air and the horizon. */
 export function towelOverrides(yHumid: number): DictOverride[][] {
@@ -80,6 +94,8 @@ export interface TrayFacts {
   X_initial: number | null;
   X_critical: number | null;
   t_critical: number | null;
+  /** wet-bulb temperature of the declared gas, K */
+  T_wb: number | null;
   /** engine trajectory columns */
   t: readonly number[];
   X: readonly number[];
@@ -95,7 +111,7 @@ export function trayFacts(r: RunResult | null | undefined, Y: number): TrayFacts
     Y,
     R_constant: fin(b?.["R_constant"]), X_equilibrium: fin(b?.["X_equilibrium"]),
     X_initial: fin(b?.["X_initial"]), X_critical: fin(b?.["X_critical"]),
-    t_critical: fin(b?.["t_critical"]),
+    t_critical: fin(b?.["t_critical"]), T_wb: fin(b?.["T_wb"]),
     t: tr?.t ?? [], X: tr?.vars?.[`${TOWEL_UNIT}.X_kg_kg`] ?? [],
   };
 }
@@ -108,18 +124,16 @@ export function smaller(a: number | null, b: number | null): 0 | 1 | 2 | null {
   return a < b ? 0 : 1;
 }
 
-/** The first prediction's observed option (0 dry air first, 1 humid air first,
- *  2 together): the order of the two engine t_critical kpis, the instant each
- *  tray's surface stops being wet. */
-export function observedFirst(dry: TrayFacts, humid: TrayFacts): number | null {
-  return smaller(dry.t_critical, humid.t_critical);
+/** Which tray reaches the critical moisture first (0 gas A, 1 gas B, 2 a
+ *  tie): the order of the two engine t_critical kpis. */
+export function firstToCritical(a: TrayFacts, b: TrayFacts): 0 | 1 | 2 | null {
+  return smaller(a.t_critical, b.t_critical);
 }
 
-/** The second prediction's observed option (0 yes, as dry; 1 no, it stops
- *  higher): the order of the two engine X_equilibrium kpis. */
-export function observedFloor(dry: TrayFacts, humid: TrayFacts): number | null {
-  const o = smaller(dry.X_equilibrium, humid.X_equilibrium);
-  return o === null ? null : o === 0 ? 1 : 0;
+/** Which tray has the lower equilibrium moisture content (0 gas A, 1 gas B,
+ *  2 a tie): the order of the two engine X_equilibrium kpis. */
+export function lowerEquilibrium(a: TrayFacts, b: TrayFacts): 0 | 1 | 2 | null {
+  return smaller(a.X_equilibrium, b.X_equilibrium);
 }
 
 /** A column read at time `at`, interpolated between the two samples that
@@ -135,16 +149,21 @@ export function valueAt(t: readonly number[], v: readonly number[], at: number):
   return v[v.length - 1]!;
 }
 
-/** Water that left the tray by time `at`: m_s (X_0 - X(t)), kg.  PAGE
- *  arithmetic on two engine numbers and the case's declared dry mass. */
-export function waterLeft(f: TrayFacts, at: number): number | null {
-  const X = valueAt(f.t, f.X, at);
-  return X === null || f.X_initial === null ? null : TRAY_SOLID_KG * (f.X_initial - X);
+/** Moisture content at time `at`, kg/kg dry solid: the engine column,
+ *  interpolated between the two samples that bracket `at`. */
+export function moistureAt(f: TrayFacts, at: number): number | null {
+  return valueAt(f.t, f.X, at);
 }
 
-/** How much more water each kilogram of dry air could take at the wet
- *  surface than the air that arrives: R_c / k_Y.  PAGE arithmetic: an engine
- *  kpi over the case's declared coefficient. */
+/** Free moisture at time `at`: X(t) - X_eq, kg/kg dry solid.  PAGE
+ *  arithmetic: the subtraction of two engine numbers. */
+export function freeMoisture(f: TrayFacts, at: number): number | null {
+  const X = moistureAt(f, at);
+  return X === null || f.X_equilibrium === null ? null : X - f.X_equilibrium;
+}
+
+/** The humidity difference across the gas film, Y_sat(T_wb) - Y = R_c / k_Y.
+ *  PAGE arithmetic: an engine kpi over the case's declared coefficient. */
 export function humidityGap(f: TrayFacts): number | null {
   return f.R_constant === null ? null : f.R_constant / DECLARED_K_Y;
 }

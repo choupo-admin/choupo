@@ -336,8 +336,8 @@ interface QuizEntry {
 
 /** THE COVERAGE REQUIREMENT: the tools that must end with a quiz. */
 const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
-  //  C535 S5: no `tool` here (check (d)): the chapter draws nothing of its quiz before the
-  //  student commits the two predictions (tests/whichTowel.test.ts renders it after).
+  //  C535 handbook form: no `tool` here; tests/whichTowel.test.ts renders the chapter and
+  //  finds every problem under "Problems" (check (d) there).
   "which-towel-dries-first": {
     quiz: TOWEL_QUIZ, quizName: "TOWEL_QUIZ",
     lesson: TOWEL_STEPS, lessonName: "TOWEL_STEPS",
