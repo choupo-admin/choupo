@@ -26,50 +26,60 @@ License
     Required legal notices:  see NOTICE
 \*---------------------------------------------------------------------------*/
 /*---------------------------------------------------------------------------*\
-  reaction-enthalpy -- the reaction enthalpy is a function of temperature
-  (DEV.md 4c, C31, commissioned 2026-10-02: "isso é realmente importante").
+  The text of the chapter "Reaction enthalpy and temperature" (tool
+  reaction-enthalpy; C535, docs/design/c535-handbook-chapter.md; the topic was
+  commissioned 2026-10-02, DEV.md 4c C31): the opening paragraph, one step per
+  quantity or relation, the problems and the limits.
 
-  THE CONFUSION IT ADDRESSES is the one Vitor named: the tabulated reaction
-  enthalpy is a 25 C number and a reactor does not run at 25 C.  The online
-  search of 2026-10-02 found no study measuring this confusion on its own,
-  and the page does not claim one.  What it rests on: the IUPAC statement
-  (read through Wikipedia's "Standard state", which cites Pure Appl. Chem.
-  54 (1982) 1239) that temperature is not part of the standard state; and
-  the ENGINE's own numbers for N2 + 3 H2 -> 2 NH3, produced by the witness
-  tutorials/props/gibbs/reactionEnthalpy01_haber_kirchhoff (golden-pinned)
-  and drawn on the page from a live run, never typed into it.  The numbers
-  quoted in the prose below are that golden's, rounded.
+  The relations are written as the engine evaluates them, read in
+  src/propertyOps/ReactionGibbs.cpp (the operation of the witness),
+  src/thermo/Component.cpp (h_formation, gasLegH_) and
+  src/unitOperations/reactor/ReactionHeat.cpp (reactionHeat, the reactors'
+  door to the same sum).  The numbers of the chapter are not typed here: the
+  figure and the worked examples in ReactionEnthalpyTool.tsx carry them, from
+  the witness run (tutorials/props/gibbs/reactionEnthalpy01_haber_kirchhoff)
+  and from the catalogue records it reads; their arithmetic is in
+  reactionEnthalpyBench.ts.
 \*---------------------------------------------------------------------------*/
 
 import type { LessonStep, LessonLimit } from "./lessonStep.js";
 import type { QuizQuestion } from "./lessonQuiz.js";
 export type { LessonStep, LessonLimit };
 
+/** The opening paragraph: the chapter's summary. */
+export const ENTHALPY_OPENING = "The standard reaction enthalpy \\(\\Delta_r H^\\circ\\) is the enthalpy change "
+  + "when the reactants, each pure in its standard state, become the products in theirs.  The degree sign fixes "
+  + "the standard state (1 bar, each species in its reference phase) and leaves the temperature free: "
+  + "\\(\\Delta_r H^\\circ\\) is a function of temperature, and a table prints its value at 298.15 K only.  "
+  + "Kirchhoff's relation moves the value to another temperature by the integral of the reaction heat capacity "
+  + "\\(\\Delta_r c_p^\\circ\\).  The engine evaluates the sum of the species' enthalpies directly, each as its "
+  + "formation enthalpy at 298.15 K plus the integral of its own heat-capacity polynomial.  The figure is the "
+  + "engine's value for N\\(_2\\) + 3 H\\(_2\\) \\(\\to\\) 2 NH\\(_3\\), every species an ideal gas at 1 bar, "
+  + "at seven temperatures from 298.15 K to 800 K, per mole of ammonia.";
+
 export const ENTHALPY_STEPS: readonly LessonStep[] = [
   {
     n: 1,
-    title: "What the degree sign fixes — and what it does not",
-    body: "A table gives the standard reaction enthalpy of ammonia synthesis as "
-      + "about −46 kJ per mole of ammonia, and it is tempting to read the "
-      + "degree sign as \"at 25 °C\".  It does not mean that.  The degree sign "
-      + "fixes the standard state: the standard pressure, 1 bar, and each "
-      + "species in its reference phase (here, the ideal gas).  It says "
-      + "nothing about temperature.  In the words IUPAC's 1982 notation "
-      + "recommendations are summarised by, \"strictly speaking, temperature "
-      + "is not part of the definition of a standard state\" (Wikipedia, "
-      + "\"Standard state\", citing Pure Appl. Chem. 54 (1982) 1239, read "
-      + "2026-10-02).  Tables are printed at 298.15 K because a table must be "
-      + "printed at some temperature.  So there is a standard reaction "
-      + "enthalpy at every temperature, and the one in the table is only the "
-      + "one at 298.15 K.",
+    title: "Standard reaction enthalpy",
+    body: "A table gives the standard reaction enthalpy of ammonia synthesis as a single number per mole of "
+      + "ammonia, and the degree sign invites the reading \"at 25 °C\".  The degree sign fixes the standard "
+      + "state: the standard pressure, 1 bar, and each species in its reference phase (here the ideal gas).  "
+      + "It fixes nothing about temperature.  In the words IUPAC's 1982 notation recommendations are "
+      + "summarised by, \"strictly speaking, temperature is not part of the definition of a standard state\" "
+      + "(Wikipedia, \"Standard state\", citing Pure Appl. Chem. 54 (1982) 1239, read 2026-10-02).  Tables are "
+      + "printed at 298.15 K because a table is printed at one temperature.  A standard reaction enthalpy "
+      + "exists at every temperature, and the tabulated one is the value at 298.15 K.  The coefficient "
+      + "\\(\\nu_i\\) refers to the reaction as written: N\\(_2\\) + 3 H\\(_2\\) \\(\\to\\) 2 NH\\(_3\\) has "
+      + "\\(\\nu = -1, -3, +2\\), and the enthalpy is then per mole of reaction; dividing by the 2 moles of "
+      + "ammonia made gives the figure's unit, kJ per mole of NH\\(_3\\).",
     formula: String.raw`\Delta_r H^\circ(T) = \sum_i \nu_i\, h_i^\circ(T)`,
     where: [
       { sym: "\\Delta_r H^\\circ", means: "the standard reaction enthalpy: the "
         + "enthalpy change when the reactants, each pure in its standard "
-        + "state, become the products in theirs — at the temperature T",
+        + "state, become the products in theirs, at the temperature T",
         unit: "J per mole of reaction" },
-      { sym: "T", means: "the temperature it is evaluated at — any "
-        + "temperature, not only 298.15 K", unit: "K" },
+      { sym: "T", means: "the temperature it is evaluated at, any "
+        + "temperature and not only 298.15 K", unit: "K" },
       { sym: "\\nu_i", means: "the stoichiometric coefficient of species i, "
         + "negative for a reactant and positive for a product", unit: "—" },
       { sym: "h_i^\\circ", means: "the molar enthalpy of species i in its "
@@ -81,16 +91,17 @@ export const ENTHALPY_STEPS: readonly LessonStep[] = [
   },
   {
     n: 2,
-    title: "Kirchhoff's law: the reaction enthalpy moves with the heat capacities",
-    body: "Each species' standard enthalpy changes with temperature by its own "
-      + "heat capacity.  Sum them with the stoichiometric coefficients and "
-      + "the reaction enthalpy changes by the difference between the heat "
-      + "capacity of the products and that of the reactants.  If the products "
-      + "can store more heat than the reactants, heating the system makes the "
-      + "reaction more endothermic; if they store less, more exothermic.  "
-      + "That is all Kirchhoff's law is: the reaction enthalpy at T is the "
-      + "tabulated one plus the heat-capacity difference integrated from "
-      + "298.15 K to T.",
+    title: "Kirchhoff's relation",
+    body: "Each species' standard enthalpy changes with temperature by its own heat capacity.  Summed with the "
+      + "stoichiometric coefficients, the reaction enthalpy changes by the heat capacity of the products minus "
+      + "that of the reactants.  Products that store more heat than the reactants make the reaction more "
+      + "endothermic as the temperature rises; products that store less make it more exothermic.  Integrated "
+      + "from the table temperature, the relation gives \\(\\Delta_r H^\\circ(T)\\) from the tabulated "
+      + "\\(\\Delta_r H^\\circ(T_0)\\) and the reaction heat capacity.  Holding \\(\\Delta_r c_p^\\circ\\) "
+      + "constant gives a straight line in T; the heat capacities themselves depend on temperature, so the line "
+      + "is an approximation whose error grows with the distance from \\(T_0\\).  The relation holds along one "
+      + "phase of every species.  A species that changes phase between \\(T_0\\) and T adds its latent heat "
+      + "at the transition, which the integral does not contain.",
     formula: String.raw`\frac{\mathrm{d}\,\Delta_r H^\circ}{\mathrm{d}T} = \Delta_r c_p^\circ
 \qquad
 \Delta_r H^\circ(T) = \Delta_r H^\circ(T_0) + \int_{T_0}^{T} \Delta_r c_p^\circ\,\mathrm{d}T`,
@@ -109,26 +120,23 @@ export const ENTHALPY_STEPS: readonly LessonStep[] = [
       { step: "Each species' standard enthalpy is its formation enthalpy at "
           + "the table temperature plus its sensible heat.",
         eq: String.raw`h_i^\circ(T) = \Delta_f H_i^\circ(T_0) + \int_{T_0}^{T} c_{p,i}^\circ\,\mathrm{d}T` },
-      { step: "Multiply by the stoichiometric coefficients and sum.",
+      { step: "Multiplication by the stoichiometric coefficients and summation give the reaction enthalpy.",
         eq: String.raw`\Delta_r H^\circ(T) = \sum_i \nu_i\,\Delta_f H_i^\circ(T_0)
   + \int_{T_0}^{T} \sum_i \nu_i\, c_{p,i}^\circ\,\mathrm{d}T` },
       { step: "The first sum is the tabulated reaction enthalpy, and the sum "
           + "under the integral is the reaction heat capacity." },
     ],
-    note: "The law holds along one phase.  If a species changes phase between "
-      + "298.15 K and T — water condensing, a salt melting — its enthalpy "
-      + "jumps by the latent heat on the way, and the integral alone misses it.",
     //  DEV.md 4c C43 (Vítor, 2026-10-07): a pointer to where the chain
     //  continues, never a copy of Standard State's own derivation.
     leadsTo: {
       tool: "standard-state",
       toolLabel: "Standard State",
       stepTitle: "Where the 1/T² comes from",
-      body: "Kirchhoff tells us how the reaction enthalpy changes with "
-        + "temperature.  Gibbs–Helmholtz then connects the reaction enthalpy "
-        + "to how the reaction Gibbs energy over T changes with temperature, "
-        + "and ΔG° = −RT ln K turns that into van 't Hoff: how the equilibrium "
-        + "constant changes.  One structure, three links:",
+      body: "Kirchhoff's relation gives the change of the reaction enthalpy with "
+        + "temperature.  The Gibbs–Helmholtz relation connects the reaction enthalpy "
+        + "to the change of the reaction Gibbs energy over T with temperature, "
+        + "and \\(\\Delta G^\\circ = -RT\\ln K\\) turns that into van 't Hoff's relation for the equilibrium "
+        + "constant.  The chain has three links:",
       chain: String.raw`\Delta_r c_p^\circ
 \xrightarrow{\ \text{Kirchhoff}\ }
 \Delta_r H^\circ(T)
@@ -140,57 +148,69 @@ K(T)`,
   },
   {
     n: 3,
-    title: "Ammonia, priced by the engine: −46 at 25 °C, −53 at the converter",
-    body: "The witness of this page asks Choupo for the standard reaction "
-      + "enthalpy of N₂ + 3 H₂ → 2 NH₃ at seven temperatures, every species an "
-      + "ideal gas at 1 bar, on the same formation surface every Choupo "
-      + "reactor uses.  Per mole of ammonia it gives −45.94 kJ at 298.15 K, "
-      + "−52.68 kJ at 700 K and −53.44 kJ at 773.15 K (the figure above draws "
-      + "all seven, from a live run).  The magnitude grows with temperature, "
-      + "so by step 2 the reaction heat capacity is negative: four moles of "
-      + "gas become two, and the two can store less heat than the four.  The "
-      + "PEQ 2026-27 base data give −46.1 kJ per mole of ammonia (section "
-      + "2.4) — the 25 °C value.  At a converter's 450–500 °C the reaction "
-      + "releases about 16 % more heat per mole of ammonia than that.",
-    note: "The numbers are the witness's golden, rounded: "
-      + "tutorials/props/gibbs/reactionEnthalpy01_haber_kirchhoff, operation "
-      + "`haberT`.  Its 298.15 K row reproduces "
-      + "landscape06_nitrogen_fixation_routes' own Haber-Bosch row to the "
-      + "last digit, because the two cases price on one formation surface.",
+    title: "Evaluation in the engine",
+    body: "The engine does not integrate a constant \\(\\Delta_r c_p^\\circ\\).  For each species it holds the "
+      + "formation enthalpy at 298.15 K and an ideal-gas heat-capacity polynomial of its catalogue record, and "
+      + "forms \\(h_i^\\circ(T)\\) by integrating that polynomial term by term from 298.15 K "
+      + "(Component.cpp, h_formation, gas leg).  The operation reactionGibbs sums "
+      + "\\(\\nu_i h_i^\\circ\\) over the reaction (ReactionGibbs.cpp); at exactly 298.15 K it takes the "
+      + "record's formation enthalpy itself and integrates nothing.  The reactors take the same sum through "
+      + "reactionHeat (ReactionHeat.cpp), at the temperature the caller passes, with each species on the "
+      + "standard-state phase leg at 1 bar.  The textbook form with a constant \\(\\Delta_r c_p^\\circ\\) is "
+      + "the first-order truncation of this sum: the engine's \\(\\Delta_r c_p^\\circ(T)\\) is a cubic "
+      + "polynomial in T, and its integral is the exact Kirchhoff integral of the records.  Pressure does not "
+      + "enter: the value is the standard one, whatever pressure a stream carries.  The witness reports the "
+      + "enthalpy per mole of reaction at each declared temperature; the chapter divides by the two moles of "
+      + "ammonia.  A record states the temperature span of its polynomial, and the chapter's temperatures lie "
+      + "inside the span of all three records.",
+    formula: String.raw`c_{p,i}^\circ(T) = a_i + b_i T + c_i T^2 + d_i T^3 \qquad
+\Delta_r H^\circ(T) = \sum_i \nu_i\,\Delta_f H_i^\circ(T_0) + \sum_i \nu_i \int_{T_0}^{T} c_{p,i}^\circ\,\mathrm{d}T`,
+    where: [
+      { sym: "a_i", means: "the constant coefficient of the heat-capacity polynomial of species i, from its "
+        + "catalogue record (the idealGasHeatCapacity block)", unit: "J/(mol·K)" },
+      { sym: "b_i", means: "the coefficient of T in that polynomial", unit: "J/(mol·K²)" },
+      { sym: "c_i", means: "the coefficient of T² in that polynomial", unit: "J/(mol·K³)" },
+      { sym: "d_i", means: "the coefficient of T³ in that polynomial", unit: "J/(mol·K⁴)" },
+    ],
+    note: "The witness is tutorials/props/gibbs/reactionEnthalpy01_haber_kirchhoff, operation haberT; its "
+      + "diagnostics are named haberBosch_T<temperature, integer kelvin>K_dH_kJ_mol, so that 773.15 K is read "
+      + "as the key of 773 K.  Its 298.15 K row reproduces the Haber-Bosch row of the case "
+      + "landscape06_nitrogen_fixation_routes, because the two cases price on one formation surface.",
   },
   {
     n: 4,
-    title: "What the 25 °C value gets wrong in a design — and when it does not",
-    body: "One example, closed two ways.  Take the ammonia converter at "
-      + "773.15 K with the feed and the product both at 773.15 K (an "
-      + "isothermal balance), per mole of ammonia made.  Path 1, on the "
-      + "298.15 K datum: cool the reactants (one half of N₂, one and a half "
-      + "of H₂) from 773.15 K to 298.15 K, which gives back 27.98 kJ; react "
-      + "at 298.15 K, −45.94 kJ; heat the ammonia to 773.15 K, which takes "
-      + "20.48 kJ.  The sum is −27.98 − 45.94 + 20.48 = −53.44 kJ.  Path 2: "
-      + "react at the reactor temperature, ΔᵣH°(773.15 K) = −53.44 kJ.  The "
-      + "two paths give the same duty, because Kirchhoff's law is exactly "
-      + "the statement that the sensible terms of path 1 add up to "
-      + "ΔᵣH°(773.15 K) − ΔᵣH°(298.15 K) = −7.50 kJ.  So using the 298.15 K "
-      + "value is not an error when its sensible terms travel with it.  It "
-      + "is an error when the 298.15 K value is used alone as the heat "
-      + "released at 773.15 K: in this isothermal balance, and only in a "
-      + "balance whose feed and products are both at the reactor "
-      + "temperature, that omits the −7.50 kJ and under-states the heat "
-      + "removal by 14 % (45.94 against 53.44).  That 14 % belongs to this "
-      + "balance; it is not a rule for the steam or the temperature rise.  "
-      + "For a bed with no heat exchange the balance is H_in(T_in) = "
-      + "H_out(T_out), which fixes the outlet temperature.  Written as a "
-      + "rise it takes the reaction enthalpy at the inlet temperature "
-      + "(react first at T_in, then heat the outlet mixture to T_out) and "
-      + "the mean heat capacity of the outlet mixture.  Putting the 298.15 K "
-      + "value there instead is wrong by the relative difference between "
-      + "ΔᵣH° at 298.15 K and at T_in, which depends on T_in (4 % at "
-      + "T_in = 400 K: 45.94 against 48.07 kJ per mole of ammonia) and is "
-      + "zero at 298.15 K.  The rise decides whether a bed stays below the "
-      + "catalyst's 520 °C limit.  Neither error is visible in the "
-      + "arithmetic: the number came from a respectable table, at the "
-      + "wrong temperature.",
+    title: "Heat released in an isothermal reactor balance",
+    body: "A reactor with feed and product both at the reactor temperature T has a heat duty that can be "
+      + "written along two paths.  Path 1 uses the 298.15 K datum: the reactants are cooled from T to 298.15 K "
+      + "(the heat they give back is the sensible heat of the reactants), the reaction proceeds at 298.15 K "
+      + "with \\(\\Delta_r H^\\circ(T_0)\\), and the product is heated to T.  Path 2 reacts at the reactor "
+      + "temperature with \\(\\Delta_r H^\\circ(T)\\).  Both give the same duty, because Kirchhoff's relation "
+      + "is the statement that the sensible terms of path 1 add up to "
+      + "\\(\\Delta_r H^\\circ(T) - \\Delta_r H^\\circ(T_0)\\).  The 298.15 K value is therefore correct "
+      + "when its sensible terms accompany it, and under-states the heat removal when it is used alone as the "
+      + "heat released at T in a balance whose feed and product are both at T.  That error belongs to this "
+      + "balance; a balance with a different feed temperature or with steam raising has its own.",
+    formula: String.raw`Q = \Delta_r H^\circ(T_0) - q_\mathrm{R} + q_\mathrm{P} = \Delta_r H^\circ(T)`,
+    where: [
+      { sym: "Q", means: "the heat of the isothermal balance per mole of ammonia made, negative when released",
+        unit: "J per mole of NH₃" },
+      { sym: "q_\\mathrm{R}", means: "the sensible heat taking the reactants from 298.15 K to T, per mole of "
+        + "ammonia made", unit: "J per mole of NH₃" },
+      { sym: "q_\\mathrm{P}", means: "the sensible heat taking the product from 298.15 K to T, per mole of "
+        + "ammonia made", unit: "J per mole of NH₃" },
+    ],
+  },
+  {
+    n: 5,
+    title: "Adiabatic temperature rise",
+    body: "For a bed without heat exchange the balance is \\(H_\\mathrm{in}(T_\\mathrm{in}) = "
+      + "H_\\mathrm{out}(T_\\mathrm{out})\\), which fixes the outlet temperature.  Written as a rise it takes "
+      + "the reaction enthalpy at the inlet temperature (react first at \\(T_\\mathrm{in}\\), then heat the "
+      + "outlet mixture to \\(T_\\mathrm{out}\\)) and the mean heat capacity of the outlet mixture.  The "
+      + "298.15 K value in its place is wrong by the relative difference between \\(\\Delta_r H^\\circ\\) at "
+      + "298.15 K and at \\(T_\\mathrm{in}\\); this is zero at 298.15 K and grows with the inlet temperature.  "
+      + "The formula is an estimate of order of magnitude: the heat capacity of the gas also changes along "
+      + "the bed, and the composition changes as it reacts.",
     formula: String.raw`\Delta T_\mathrm{ad} \approx
 \frac{\left(-\Delta_r H^\circ(T_\mathrm{in})\right)\,\dot{\xi}}{\dot{F}\,\bar{c}_p}`,
     where: [
@@ -205,33 +225,20 @@ K(T)`,
       { sym: "\\bar{c}_p", means: "the mean molar heat capacity of the "
         + "outlet mixture between T_in and T_out", unit: "J/(mol·K)" },
     ],
-    note: "The estimate is an estimate.  The heat capacity of the gas also "
-      + "changes along the bed, and the composition changes as it reacts; "
-      + "the formula is the order of magnitude a student checks a simulator "
-      + "against, not a design equation.  The 27.98, 20.48 and −7.50 kJ are "
-      + "the integrals of the heat-capacity polynomials of the catalogue "
-      + "records the witness pins (data/standards/components N₂, H₂, NH₃), per mole of ammonia, between "
-      + "298.15 K and 773.15 K.",
   },
   {
-    n: 5,
-    title: "The energy balance that never needs a reaction enthalpy",
-    body: "There is a way to write the energy balance of a reactor in which the "
-      + "reaction enthalpy never appears: price every stream on the elements "
-      + "datum, with each species' enthalpy including its formation enthalpy, "
-      + "and balance the outlet against the inlet, each at its own "
-      + "temperature.  The reaction heat at whatever temperature the reactor "
-      + "runs at is then already inside the difference — the Hess cycle is "
-      + "done by the bookkeeping, and no temperature has to be chosen for "
-      + "it.  This is how the steady reactors close their energy balance, and "
-      + "when one announces a reaction enthalpy it evaluates it at the "
-      + "reactor's own temperature, never at 25 °C (`reactionHeat`, "
-      + "ReactionHeat.cpp:42, called with the local temperature — for a plug "
-      + "flow reactor at PFR.cpp:606).  Not every vessel does: `batchReactor` "
-      + "(BatchReactor.cpp:499, :1609) and `dynamicCSTR` off its canonical "
-      + "route (DynamicCSTR.cpp:319, :860) integrate a frozen reaction "
-      + "enthalpy, resolved once at the charge temperature — a surrogate "
-      + "the engine itself announces.",
+    n: 6,
+    title: "Energy balance on the elements datum",
+    body: "The energy balance of a reactor can be written without a reaction enthalpy: every stream is priced "
+      + "on the elements datum, each species' enthalpy including its formation enthalpy, and the outlet is "
+      + "balanced against the inlet, each at its own temperature.  The heat of reaction at the reactor's "
+      + "temperature is then contained in the difference, the Hess cycle is carried out by the bookkeeping, "
+      + "and no temperature has to be chosen for it.  This is how the steady reactors close their energy "
+      + "balance.  Where a reactor announces a reaction enthalpy it evaluates the sum of the engine evaluation above at "
+      + "its own temperature through reactionHeat (called in PFR.cpp, BatchReactor.cpp and DynamicCSTR.cpp), "
+      + "and never at 298.15 K; the adiabatic liquid mode of BatchReactor.cpp re-evaluates the heat at the "
+      + "running temperature (liquidHeatAt_).  When a species carries no formation datum, reactionHeat uses a "
+      + "declared dictionary value and announces it; with neither, it announces a heat of zero.",
     formula: String.raw`\dot{Q} = \sum_i \dot{n}_i^\mathrm{out}\, h_i(T_\mathrm{out})
 - \sum_i \dot{n}_i^\mathrm{in}\, h_i(T_\mathrm{in})`,
     where: [
@@ -245,24 +252,17 @@ K(T)`,
         + "datum, at the stream's own temperature and pressure", unit:
         "J/mol" },
       { sym: "T_\\mathrm{out}", means: "the outlet temperature", unit: "K" },
-      { sym: "T_\\mathrm{in}", means: "the inlet temperature", unit: "K" },
     ],
   },
   {
-    n: 6,
-    title: "When the 25 °C value is good enough",
-    body: "The tabulated value is a fair approximation when the correction of "
-      + "step 2 is small against it: a reactor close to room temperature, or "
-      + "a reaction whose products and reactants have nearly the same heat "
-      + "capacity.  A one-line check before trusting it: multiply a rough "
-      + "reaction heat capacity by the distance from 298.15 K and compare "
-      + "with the tabulated value.  For ammonia the engine's own numbers "
-      + "give about −21 J per kelvin per mole of ammonia between 298 and "
-      + "400 K, and 475 K of distance (298 to 773 K) makes that about −10 kJ against −46: "
-      + "far too large to ignore.  The same check also shows the limit of a "
-      + "constant reaction heat capacity — carried to 773 K it predicts −55.9 "
-      + "kJ against the engine's −53.4, because the heat capacities "
-      + "themselves change with temperature.  The figure lets you see both.",
+    n: 7,
+    title: "Range of the tabulated value",
+    body: "The tabulated value serves when the correction of Kirchhoff's relation is small against it: a reactor "
+      + "close to 298.15 K, or a reaction whose products and reactants have nearly the same heat capacity.  "
+      + "A one-line check multiplies a rough reaction heat capacity, for example its value at 298.15 K, by "
+      + "the distance from 298.15 K and compares the product with the tabulated value.  A reaction heat "
+      + "capacity held constant over a wide range is itself an approximation, and its error is visible in "
+      + "the engine's values.",
     formula: String.raw`\left|\Delta_r c_p^\circ\right|\,\left|T - T_0\right| \ll \left|\Delta_r H^\circ(T_0)\right|`,
     where: [],
   },
@@ -271,40 +271,41 @@ K(T)`,
 export const ENTHALPY_LIMITS: readonly LessonLimit[] = [
   {
     id: "standard-pressure",
-    title: "Standard means 1 bar, and a converter runs at 150.",
-    body: "Everything on this page is the standard reaction enthalpy: each gas "
-      + "ideal, at 1 bar.  At a loop pressure of 150 bar the real gases depart "
-      + "from that, and the enthalpy of the real mixture carries a residual "
-      + "term the standard one does not.  A Choupo case at that pressure "
-      + "prices its streams with its declared equation of state; this page "
-      + "shows only the standard part.",
+    title: "Standard pressure",
+    body: "The chapter treats the standard reaction enthalpy: each gas ideal, at 1 bar.  At a loop pressure of "
+      + "150 bar the real gases depart from that, and the enthalpy of the real mixture carries a residual "
+      + "term that the standard one lacks.  A Choupo case at that pressure prices its streams with its "
+      + "declared equation of state; the chapter shows the standard part.",
   },
   {
     id: "one-phase-path",
-    title: "Kirchhoff's integral assumes no phase change on the way.",
-    body: "Between 298.15 K and T every species here stays a gas.  A reaction "
-      + "with a species that condenses or melts in that range needs the "
-      + "latent heat added on its path, and the simple integral misses it.",
+    title: "Single phase along the integration path",
+    body: "Between 298.15 K and T every species of the example stays a gas.  A reaction with a species that "
+      + "condenses or melts in that range adds the latent heat on its path, and the simple integral "
+      + "contains only the sensible heat of one phase.",
   },
   {
-    id: "no-study",
-    title: "No study was found that measures this confusion on its own.",
-    body: "The online search of 2026-10-02 found the standard-state convention "
-      + "stated and the general difficulty of enthalpy with students "
-      + "documented, but no study measuring specifically how many students "
-      + "take the tabulated value as valid at any temperature.  The page "
-      + "teaches the point because it matters in design, not because a "
-      + "prevalence was measured.",
+    id: "cp-polynomials",
+    title: "Heat-capacity polynomials",
+    body: "The engine's reaction heat capacity is the sum of three catalogue polynomials, each stated for a "
+      + "temperature span.  The chapter's temperatures lie inside the three spans; outside a span the "
+      + "polynomial is an extrapolation.",
+  },
+  {
+    id: "base-data",
+    title: "Base-data value",
+    body: "The value of −46.1 kJ per mole of NH₃ compared with the engine's is that of the PEQ 2026-27 "
+      + "project's base data (its section 2.4), a tabulated 298.15 K value.  The chapter reads it from that "
+      + "document as given.",
   },
 ];
 
-// ---- the quiz (C158) ---------------------------------------------------------
+// ---- the problems -----------------------------------------------------------
 
 export const ENTHALPY_QUIZ: readonly QuizQuestion[] = [
   {
     id: "degree-sign", steps: [1],
-    q: "A table lists a standard reaction enthalpy.  What does the degree "
-      + "sign fix?",
+    q: "A table lists a standard reaction enthalpy.  What does the degree sign fix?",
     options: [
       "The temperature, 25 degrees C",
       "The standard state, the pressure and the reference phase of each "
@@ -315,14 +316,14 @@ export const ENTHALPY_QUIZ: readonly QuizQuestion[] = [
     correct: 1,
     feedback: "Temperature is not part of the definition of a standard "
       + "state, so there is a standard reaction enthalpy at every "
-      + "temperature.  Tables print it at 298.15 K because a table must be "
-      + "printed at some temperature (step 1).",
+      + "temperature.  Tables print it at 298.15 K because a table is "
+      + "printed at one temperature (Standard reaction enthalpy).",
   },
   {
     id: "kirchhoff", steps: [2],
     q: "The products of a reaction can store more heat than the reactants "
-      + "(a positive reaction heat capacity).  What does Kirchhoff's law "
-      + "say about heating the system?",
+      + "(a positive reaction heat capacity).  What does Kirchhoff's relation "
+      + "give for heating the system?",
     options: [
       "The reaction enthalpy is unchanged",
       "The reaction becomes more endothermic as the temperature rises",
@@ -332,13 +333,12 @@ export const ENTHALPY_QUIZ: readonly QuizQuestion[] = [
     feedback: "The reaction enthalpy changes with temperature by the "
       + "difference of the heat capacities of products and reactants.  "
       + "Products that store more heat make heating more endothermic, and "
-      + "products that store less make it more exothermic (step 2).",
+      + "products that store less make it more exothermic (Kirchhoff's relation).",
   },
   {
     id: "ammonia-converter", steps: [3, 4],
-    q: "Ammonia synthesis is -45.94 kJ per mole of NH3 at 298.15 K and "
-      + "-53.44 kJ at 773.15 K.  Why is the 773 K value larger in "
-      + "magnitude?",
+    q: "The magnitude of the standard reaction enthalpy of ammonia synthesis is larger at 773.15 K than at "
+      + "298.15 K.  What is the reason?",
     options: [
       "Four moles of gas become two, so the reaction heat capacity is "
         + "negative and the heat released grows with temperature",
@@ -349,16 +349,16 @@ export const ENTHALPY_QUIZ: readonly QuizQuestion[] = [
     correct: 0,
     feedback: "Two moles of gas store less heat than the four they "
       + "replace, so the reaction heat capacity is negative and the "
-      + "magnitude grows with temperature (step 3).  Using the 298.15 K "
-      + "value alone for the heat released at 773 K misses the difference "
-      + "(step 4).",
+      + "magnitude grows with temperature (Kirchhoff's relation and its evaluation in the engine).  The 298.15 K "
+      + "value used alone for the heat released at a higher temperature "
+      + "omits that difference (isothermal reactor balance).",
     origins: ["engine"],
   },
   {
-    id: "no-reaction-enthalpy", steps: [5, 6],
+    id: "no-reaction-enthalpy", steps: [6, 7],
     q: "A steady reactor closes its energy balance with every stream "
       + "priced on the elements datum, each at its own temperature.  Which "
-      + "temperature must you choose for the reaction enthalpy?",
+      + "temperature is chosen for the reaction enthalpy?",
     options: [
       "298.15 K, as in the table",
       "The inlet temperature",
@@ -368,7 +368,7 @@ export const ENTHALPY_QUIZ: readonly QuizQuestion[] = [
     correct: 2,
     feedback: "With formation enthalpies included in every species "
       + "enthalpy the Hess cycle is done by the bookkeeping, so no "
-      + "temperature has to be chosen (step 5).  The 298.15 K value is "
-      + "good enough only when the correction of step 2 is small (step 6).",
+      + "temperature has to be chosen (energy balance on the elements datum).  The 298.15 K value is "
+      + "adequate only when the correction of Kirchhoff's relation is small (range of the tabulated value).",
   },
 ];
