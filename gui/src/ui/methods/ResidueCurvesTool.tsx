@@ -380,51 +380,7 @@ export function ResidueCurvesTool(): JSX.Element {
           </Box>
         </Group>
         <Text size="sm" c="dimmed">{preset.why}</Text>
-        <Text size="xs" c="dimmed">
-          The case written for the engine holds one <Text span ff="monospace" size="xs">propertyPoint</Text>{" "}
-          operation per composition of the grid ({nGrid} compositions at {n} intervals per edge), each
-          asking for <Text span ff="monospace" size="xs">T_bubble</Text>{" "}
-          and <Text span ff="monospace" size="xs">y_eq_&lt;component&gt;</Text> at {pStr} bar, with
-          NRTL for the liquid and an ideal-gas vapour, and runs with choupoProps in the browser.
-          {field ? ` The engine returned ${nGrid - field.missing} of them`
-            + (field.missing ? `; ${field.missing} returned no finite answer and are left out.` : ".") : ""}
-        </Text>
         <Status busy={runA.busy} err={runA.err} what="The grid is running in choupoProps." />
-        {pairs.length > 0 && (
-          <Wide>
-            <Table fz="xs" striped withTableBorder style={{ minWidth: 560 }}>
-              <Table.Thead><Table.Tr>
-                <Table.Th>pair</Table.Th><Table.Th>where the engine found it</Table.Th>
-                <Table.Th>fit grade</Table.Th><Table.Th>what the engine said</Table.Th>
-              </Table.Tr></Table.Thead>
-              <Table.Tbody>
-                {pairs.map((r) => (
-                  <Table.Tr key={r.pair}>
-                    <Table.Td>{r.pair}</Table.Td>
-                    <Table.Td>{r.status}{r.source ? ` (${r.source})` : ""}</Table.Td>
-                    <Table.Td>
-                      <Badge size="xs" variant="light"
-                        color={r.grade === "clean" ? "green" : r.grade === "warning" ? "yellow"
-                          : r.grade === "severe" ? "red" : "gray"}>{r.grade}</Badge>
-                    </Table.Td>
-                    <Table.Td>{r.notes.length ? r.notes.map((m, k) => <Text key={k} size="xs">{m}</Text>)
-                      : <Text size="xs" c="dimmed">nothing</Text>}</Table.Td>
-                  </Table.Tr>
-                ))}
-              </Table.Tbody>
-            </Table>
-          </Wide>
-        )}
-        {pairCautions(pairs).length > 0 && (
-          <Alert color="yellow" variant="light" title="Pair parameters outside a clean fit">
-            <Stack gap={4}>
-              {pairCautions(pairs).map((m) => <Text key={m} size="sm">{m}</Text>)}
-              <Text size="sm">
-                The map shows what this model predicts for the mixture.
-              </Text>
-            </Stack>
-          </Alert>
-        )}
       </Panel>
 
       {field && geometry && (
@@ -519,6 +475,53 @@ export function ResidueCurvesTool(): JSX.Element {
           </Text>
         </Panel>
       )}
+      <Panel title="the engine's run and the pair parameters" origin="engine"
+        originNote="choupoProps, propertyPoint at every grid composition, run in the browser">
+        <Text size="xs" c="dimmed">
+          The case written for the engine holds one <Text span ff="monospace" size="xs">propertyPoint</Text>{" "}
+          operation per composition of the grid ({nGrid} compositions at {n} intervals per edge), each
+          asking for <Text span ff="monospace" size="xs">T_bubble</Text>{" "}
+          and <Text span ff="monospace" size="xs">y_eq_&lt;component&gt;</Text> at {pStr} bar, with
+          NRTL for the liquid and an ideal-gas vapour, and runs with choupoProps in the browser.
+          {field ? ` The engine returned ${nGrid - field.missing} of them`
+            + (field.missing ? `; ${field.missing} returned no finite answer and are left out.` : ".") : ""}
+        </Text>
+        {pairs.length > 0 && (
+          <Wide>
+            <Table fz="xs" striped withTableBorder style={{ minWidth: 560 }}>
+              <Table.Thead><Table.Tr>
+                <Table.Th>pair</Table.Th><Table.Th>where the engine found it</Table.Th>
+                <Table.Th>fit grade</Table.Th><Table.Th>what the engine said</Table.Th>
+              </Table.Tr></Table.Thead>
+              <Table.Tbody>
+                {pairs.map((r) => (
+                  <Table.Tr key={r.pair}>
+                    <Table.Td>{r.pair}</Table.Td>
+                    <Table.Td>{r.status}{r.source ? ` (${r.source})` : ""}</Table.Td>
+                    <Table.Td>
+                      <Badge size="xs" variant="light"
+                        color={r.grade === "clean" ? "green" : r.grade === "warning" ? "yellow"
+                          : r.grade === "severe" ? "red" : "gray"}>{r.grade}</Badge>
+                    </Table.Td>
+                    <Table.Td>{r.notes.length ? r.notes.map((m, k) => <Text key={k} size="xs">{m}</Text>)
+                      : <Text size="xs" c="dimmed">nothing</Text>}</Table.Td>
+                  </Table.Tr>
+                ))}
+              </Table.Tbody>
+            </Table>
+          </Wide>
+        )}
+        {pairCautions(pairs).length > 0 && (
+          <Alert color="yellow" variant="light" title="Pair parameters outside a clean fit">
+            <Stack gap={4}>
+              {pairCautions(pairs).map((m) => <Text key={m} size="sm">{m}</Text>)}
+              <Text size="sm">
+                The map shows what this model predicts for the mixture.
+              </Text>
+            </Stack>
+          </Alert>
+        )}
+      </Panel>
     </Stack>
   );
 
