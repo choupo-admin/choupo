@@ -29,11 +29,11 @@ License
 /*---------------------------------------------------------------------------*\
   ApproachToEquilibriumTool -- the Gibbs reactor and the temperature approach.
 
-  THE PAGE IS A SCROLLING LESSON.  Steps 1-4 of `approachToEquilibriumLesson`
-  sit ABOVE the interactive and earn it; the three caveats the engine prints
-  itself and the two things Choupo does NOT have sit below; the limits close.
-  There is no docked rail -- the two knobs live in a column beside the
-  readout, which is the VanHeerden layout.
+  THE PAGE IS A HANDBOOK CHAPTER WITH A LIVE ENGINE (C535).  The figure and its
+  controls stand first; the eight sections of `approachToEquilibriumLesson`
+  follow, each with its worked example drawn from the same two runs; the
+  problems and the limits close.  The two knobs live in a column beside the
+  readout.
 
   WHAT THE INTERACTIVE IS, and it is the one design decision on this page.
   A slider that writes `temperatureApproach` into a dict is IMPOSSIBLE here,
@@ -47,9 +47,9 @@ License
 
   THE SIGN IS THE ENGINE'S (ruled 2026-09-26).  A case declares
   `temperatureApproach` as a MAGNITUDE; a negative value is refused by name
-  (GibbsReactor.cpp:350-361), and the engine assigns the direction from the
+  (GibbsReactor::solve), and the engine assigns the direction from the
   isothermal enthalpy change between the feed and its true equilibrium at the
-  physical T (`GibbsReactor::approachDirection`, :68-107).  This panel reads
+  physical T (`GibbsReactor::approachDirection`).  This panel reads
   the SAME quantity the same way -- on these witnesses the feed and the
   reactor share a temperature, so the published `Q_kW` IS that isothermal
   change -- and moves the second run in the direction the engine would take.
@@ -64,7 +64,7 @@ License
   composition depends on the evaluation temperature ONLY through `g_over_RT`
   and, under a real equation of state, through ln(phi_i) -- the residual in
   gibbsGasSolve is built from `g_eff`, `ln_P` and the atom matrix alone
-  (GibbsMethod.cpp:68-98).  Both witnesses run at 1 bar with
+  (gibbsGasSolve in GibbsMethod.cpp).  Both witnesses run at 1 bar with
   `fugacityModel idealGas`, so phi = 1, `g_eff == g_over_RT`, and shifting the
   whole solve temperature and shifting only the chemistry are the same
   arithmetic.  VERIFIED against the native binary before this file was
@@ -82,7 +82,7 @@ License
   prose and is NOT a witness here.  The divergence IS the third caveat.
 
   THE FEED TEMPERATURE MOVES WITH THE REACTOR, and that is what makes `Q_kW`
-  readable.  GibbsReactor.cpp:806 publishes `Q_kW = H_out - H_in` with H_in at
+  readable.  GibbsReactor::solve publishes `Q_kW = H_out - H_in` with H_in at
   the FEED temperature, so with a feed left behind it carries sensible heat and
   its sign stops being the thermicity (measured: the shift reactor at 1200 K
   with an 800 K feed reports +2.04 kW and is exothermic).  With both at the
@@ -100,21 +100,22 @@ License
 import { useMemo, useState } from "react";
 
 import {
-  Alert, Anchor, Badge, Box, Group, Loader, SegmentedControl, Stack, Text, Title,
+  Alert, Badge, Box, Group, Loader, SegmentedControl, Stack, Table, Text, Title,
 } from "@mantine/core";
 
 import { useMethodRun, type DictOverride } from "../../case/methodRun.js";
 import { KnobSlider, PanelNote, type PanelKnob } from "./knobPanel.js";
-import { LessonLimits, lessonStepper, LessonReferences } from "./lessonStep.js";
-import { APPROACH_LIMITS, APPROACH_QUIZ, APPROACH_STEPS } from "./approachToEquilibriumLesson.js";
-import { LessonQuiz } from "./lessonQuiz.js";
-import { setActiveMethodTool } from "./registry.js";
-import { OriginMark } from "./origin.js";
+import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
+import {
+  APPROACH_LIMITS, APPROACH_OPENING, APPROACH_QUIZ, APPROACH_STEPS,
+} from "./approachToEquilibriumLesson.js";
+import { OriginMark, type EngineRun } from "./origin.js";
 
 const INK = "var(--mantine-color-dimmed)";
 const GRID = "var(--mantine-color-default-border)";
+const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 6 } as const;
 
-/** One classroom witness: a bundled Gibbs case, the unit whose KPI row is
+/** One witness: a bundled Gibbs case, the unit whose KPI row is
  *  read, and the ONE published mole fraction that measures how far the
  *  transformation went.
  *
@@ -122,7 +123,7 @@ const GRID = "var(--mantine-color-default-border)";
  *  computation: CO2 is a shift PRODUCT so more of it is more conversion, and
  *  CH4 is the reformer's unconverted FEED so less of it is.  Both readings are
  *  the witness case's own framing, in its own header.  Nothing here derives a
- *  conversion; the panel compares one published number with itself at two
+ *  conversion; the chapter compares one published number with itself at two
  *  temperatures. */
 export interface ApproachWitness {
   id: string;
@@ -206,7 +207,7 @@ export function verdictOf(
 }
 
 /** The thermicity WORD the engine's own duty carries, or null when the run
- *  published none.  Sign convention is GibbsReactor.cpp:806 — `Q_kW` is heat
+ *  published none.  Sign convention is GibbsReactor::solve — `Q_kW` is heat
  *  ADDED to the process to hold T, so a negative duty is heat removed. */
 export function thermicityOf(Q_kW: number | null):
   "exothermic" | "endothermic" | "thermally neutral" | null {
@@ -229,30 +230,42 @@ export function engineSignOf(
 }
 
 /** The magnitude knob.  Its floor is 0 because the engine's is: a negative
- *  `temperatureApproach` is refused by name (GibbsReactor.cpp:350-361), so a
- *  slider that offered one would teach a declaration the engine rejects. */
+ *  `temperatureApproach` is refused by name (GibbsReactor::solve), so a
+ *  slider that offered one would show a declaration the engine rejects. */
 export const DT_KNOB: PanelKnob = {
-  id: "dT", label: "approach |ΔT| — a magnitude; the engine picks the direction",
+  id: "dT", label: "approach magnitude |ΔT|; the engine assigns the direction",
   min: 0, max: 100, step: 5, unit: "K",
-  why: "You declare only how far from equilibrium the outlet sits.  The "
-    + "engine reads the thermicity of your feed's transformation at the "
-    + "physical T and moves the chemistry the way that under-predicts it: "
-    + "T + |ΔT| for exothermic, T − |ΔT| for endothermic.  The readout says "
-    + "which it chose; the switch below lets you see the other direction, "
-    + "which the engine never takes.",
+  why: "The case declares only the distance of the outlet from equilibrium.  The engine reads the "
+    + "thermicity of the transformation of the feed at the physical T and evaluates the chemistry at "
+    + "T + |ΔT| for an exothermic transformation and at T − |ΔT| for an endothermic one.  The readout "
+    + "names the direction taken; the switch shows the opposite direction, which the engine does not take.",
 };
 
 export type DirectionShown = "engine" | "other";
 
-function fmt(v: number | null, digits: number): string {
-  return v === null ? "—" : v.toFixed(digits);
+function fmt(v: number | null | undefined, digits: number): string {
+  return v === null || v === undefined || !Number.isFinite(v) ? "—" : v.toFixed(digits);
 }
+
+/** A worked example: headed "Example n", standing where its quantity is defined. */
+function Example({ n, title, children }: { n: number; title: string; children: React.ReactNode }): JSX.Element {
+  return (
+    <Box p="xs" data-example={n} style={CARD}>
+      <Title order={5}>Example {n}. {title}</Title>
+      <Stack gap={6} mt={4}>{children}</Stack>
+    </Box>
+  );
+}
+
+const WAIT = (
+  <Text size="sm" c="dimmed">The example is evaluated once both runs of the engine are in hand.</Text>
+);
 
 export function ApproachToEquilibriumTool(): JSX.Element {
   const [witnessId, setWitnessId] = useState(WGS.id);
   const w = APPROACH_WITNESSES.find((x) => x.id === witnessId) ?? WGS;
   const [T, setT] = useState(WGS.T0);
-  const [dTmag, setDTmag] = useState(0);
+  const [dTmag, setDTmag] = useState(50);
   const [shown, setShown] = useState<DirectionShown>("engine");
 
   //  A witness swap carries its own base temperature: 800 K is inside the
@@ -299,7 +312,7 @@ export function ApproachToEquilibriumTool(): JSX.Element {
   const busy = baseRun.busy || shiftRun.busy;
   const err = baseRun.err ?? shiftRun.err;
 
-  const step = lessonStepper(APPROACH_STEPS);
+  const live: EngineRun = { mode: "live", case: w.witness, busy, runKey: `${w.id}:${Tbase}:${Tshift}` };
 
   // ---- the drawing: exactly the two points that were computed --------------
   //  No curve, no interpolation, no third point.  The axis spans the two
@@ -347,14 +360,13 @@ export function ApproachToEquilibriumTool(): JSX.Element {
 
   const controls = (
     <>
-      <OriginMark of="assumption" note="T and |ΔT| you choose" />
+      <OriginMark of="assumption" set={["reactor temperature T", "approach magnitude |ΔT|", "direction shown"]} />
       <KnobSlider
         knob={{
-          id: "T", label: "reactor temperature T — the physical one",
+          id: "T", label: "reactor temperature T, the physical one",
           min: w.Tmin, max: w.Tmax, step: 10, unit: "K",
-          why: "The temperature the outlet stream actually leaves at, and the "
-            + "one the enthalpy is priced at.  A declared approach never "
-            + "moves it.",
+          why: "The temperature at which the outlet stream leaves and at which the enthalpy is priced.  "
+            + "A declared approach does not move it.",
         }}
         value={Tbase} onChange={setT} showWhy />
       <KnobSlider knob={DT_KNOB} value={dTmag} onChange={setDTmag} showWhy />
@@ -363,19 +375,14 @@ export function ApproachToEquilibriumTool(): JSX.Element {
         onChange={(v) => setShown(v as DirectionShown)}
         data={[
           { value: "engine", label: "the engine's" },
-          { value: "other", label: "the other way" },
+          { value: "other", label: "the opposite" },
         ]} />
       <PanelNote>
-        Runs <code>tutorials/{w.witness}</code> twice, in your browser, on the
-        WASM build of <code>choupoSolve</code> — once at T and once at
-        T ± |ΔT|, the sign read off the first run&apos;s isothermal duty
-        exactly as the engine reads it off its own probe.
-        Nothing here writes <code>temperatureApproach</code> into a dict;
-        on this witness the shifted run&apos;s composition is the same
-        computation, and its temperature and duty are not; the Q_kW shown
-        is the unshifted run&apos;s, read for its sign only, because the duty
-        of a declared approach prices the shifted composition at the
-        physical T.  {w.conditions}.
+        Two runs of <code>tutorials/{w.witness}</code> by <code>choupoSolve</code> in the browser: one at T and
+        one at T ± |ΔT|, the sign read from the isothermal duty of the first run as the engine reads it from
+        its own probe.  No temperatureApproach is written into a dictionary; the composition of the second
+        run is that of a declared approach on this witness, and its temperature and duty are not.  The
+        Q_kW shown is that of the first run and serves for its sign.  Case: {w.conditions}.
       </PanelNote>
     </>
   );
@@ -383,41 +390,32 @@ export function ApproachToEquilibriumTool(): JSX.Element {
   const readout = (
     <Box>
       <Group gap="xs" wrap="wrap" mb={8}>
-        <Badge variant="light" color="blue">
-          at T = {Tbase.toFixed(0)} K · {w.metricKpi} ={" "}
-          {fmt(metricBase, 6)}
+        <Badge variant="light" color="blue" tt="none">
+          at T = {Tbase.toFixed(0)} K · {w.metricKpi} = {fmt(metricBase, 6)}
         </Badge>
-        <Badge variant="light" color="orange">
-          at T {dT < 0 ? "−" : "+"} |ΔT| = {Tshift.toFixed(0)} K ·{" "}
-          {w.metricKpi} = {fmt(metricShift, 6)}
+        <Badge variant="light" color="orange" tt="none">
+          at T {dT < 0 ? "−" : "+"} |ΔT| = {Tshift.toFixed(0)} K · {w.metricKpi} = {fmt(metricShift, 6)}
         </Badge>
-        <Badge variant="light" color="gray">
+        <Badge variant="light" color="gray" tt="none">
           Q_kW at T = {fmt(Q_kW, 3)} kW
         </Badge>
       </Group>
       <Text size="sm">
         {thermicity === null
-          ? "This run published no duty, so nothing here names the thermicity."
+          ? "The run published no duty, so the thermicity is not named."
           : (
             <>
-              The engine&apos;s own isothermal duty is{" "}
-              <b>{fmt(Q_kW, 3)} kW</b>
+              The isothermal duty of the engine is <b>{fmt(Q_kW, 3)} kW</b>
               {thermicity === "thermally neutral"
-                ? <>, so no heat crosses the boundary to hold T: this
-                    transformation is <b>{thermicity}</b>, the thermicity
-                    cannot decide a direction, and the engine takes
-                    T + |ΔT| and says so.</>
+                ? <>: no heat crosses the boundary to hold T, the transformation is {thermicity}, the
+                    thermicity decides no direction, and the engine takes T + |ΔT| and says so.</>
                 : (
                   <>
-                    , so heat must be{" "}
-                    <b>{Q_kW !== null && Q_kW < 0 ? "removed" : "added"}</b>
-                    {" "}to hold T: this transformation is <b>{thermicity}</b>
+                    : heat is {Q_kW !== null && Q_kW < 0 ? "removed" : "added"} to hold T, the
+                    transformation is {thermicity}
                     {engineSign
-                      ? <> — so the engine assigns{" "}
-                          <b>T {engineSign === "positive" ? "+" : "−"} |ΔT|</b>
-                          {shown === "other"
-                            ? <>; you are looking at the other direction.</>
-                            : "."}</>
+                      ? <>, and the engine assigns T {engineSign === "positive" ? "+" : "−"} |ΔT|
+                          {shown === "other" ? "; the figure shows the opposite direction." : "."}</>
                       : "."}
                   </>
                 )}
@@ -426,133 +424,224 @@ export function ApproachToEquilibriumTool(): JSX.Element {
       </Text>
       <Text size="sm" mt={6}>
         {verdict === null
-          ? "Waiting for both runs."
+          ? "The two runs are in progress."
           : verdict === "equilibrium"
-            ? "ΔT = 0: the two runs are the same question, and the answer is "
-              + "true equilibrium."
+            ? "ΔT = 0: the two runs are the same computation, and the outlet is true equilibrium."
             : verdict === "short"
-              ? "This ΔT puts the reported outlet short of the equilibrium at "
-                + "the physical T — which is what a real bed does, and what "
-                + "the parameter is for."
-              : "This direction reports an outlet beyond the equilibrium the "
-                + "same model just computed at the physical T.  Both witnesses "
-                + "here are fed on the reactant side, so for a single "
-                + "dominant reaction that is thermodynamically impossible."}
+              ? "This ΔT places the reported outlet short of the equilibrium at the physical T, as a bed in "
+                + "service does and as the parameter is intended to do."
+              : "This direction reports an outlet beyond the equilibrium that the same model computes at the "
+                + "physical T.  The feed of both witnesses lies on the reactant side, and for a single "
+                + "dominant reaction such an outlet is thermodynamically impossible."}
       </Text>
       {verdict === "beyond" && (
         <Alert color="yellow" variant="light" mt={8}
-          title="This is the direction the engine never takes">
-          Since 2026-09-26 the author declares only a magnitude and the engine
-          assigns the sign from the thermicity you see above; a negative
-          <code>temperatureApproach</code> is refused by name
-          (<code>GibbsReactor.cpp:350–356</code>). A Gibbs reactor is told no
-          reactions, so it takes its thermicity from the one extent it has —
-          the transformation from its own feed to the true equilibrium at T,
-          solved once more before the detuned solve
-          (<code>approachDirection</code>). This panel can still show the
-          other direction because it runs the case at a different
-          temperature rather than declaring an approach.
+          title="Direction that the engine does not assign">
+          A case declares only a magnitude and the engine assigns the sign from the thermicity shown above; a
+          negative temperatureApproach stops the run with the key named.  A Gibbs reactor is given no
+          reactions, so it reads the thermicity of the one extent it has, the transformation from its own
+          feed to the equilibrium at T, solved once more before the shifted solve
+          (<code>GibbsReactor::approachDirection</code>).  The figure shows the opposite direction because it
+          runs the case at another temperature and declares no approach.
         </Alert>
       )}
     </Box>
   );
 
-  return (
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-      <Stack gap="md" style={{ maxWidth: 940, margin: "0 auto" }}>
-        <Box>
-          <Title order={4}>
-            The Gibbs reactor, and the approach to equilibrium
-          </Title>
-          <Text size="sm" c="dimmed" mt={4}>
-            A reactor that is told no reactions, and the one calibrated number
-            that stops it from handing the flowsheet a conversion no real
-            converter achieves. Read the first step, move |ΔT| and watch
-            which way the engine points it — and, on request, the other way,
-            which takes the model somewhere no reactor can be.  The steps
-            after the figure explain what you have just watched.
-          </Text>
-        </Box>
-
-        {step(1)}
-
-        <Box>
-          <Title order={5}>Now move it</Title>
-          <Text size="sm" mt={4}>
-            Two runs of the same case: the equilibrium at the physical
-            temperature, and the equilibrium at the temperature the chemistry
-            is asked. The two witnesses are different chemistries — they are
-            here because their reaction enthalpies have opposite signs, and
-            the one slider, the one verdict rule and the one comparison are
-            identical for both, so the only thing that changes between them
-            is which way the engine points ΔT.
-          </Text>
-          <SegmentedControl mt={8} fullWidth value={witnessId}
-            onChange={onWitness}
-            data={APPROACH_WITNESSES.map((x) => ({
-              value: x.id, label: x.label,
-            }))} />
-          <Text size="xs" c="dimmed" mt={6}>
-            {w.reaction} · {w.metricLabel}
-          </Text>
-
-          {err && (
-            <Alert color="red" variant="light" mt={8}
-              title="The engine did not finish">
-              <Text size="sm">{err}</Text>
-            </Alert>
+  const figureBench = (
+    <Stack gap="xs" data-card="approach-figure">
+      <Text size="xs" c={INK}>
+        {w.label}: {w.reaction}.  {w.metricLabel} at the physical temperature T and at the temperature of the
+        chemistry T ± |ΔT|, one engine run each.  The drawing carries the two computed points and no line
+        between them: two runs give two points.
+      </Text>
+      <SegmentedControl fullWidth value={witnessId} onChange={onWitness}
+        data={APPROACH_WITNESSES.map((x) => ({ value: x.id, label: x.label }))} />
+      {err && (
+        <Alert color="red" variant="light" title="The engine stopped the run">
+          <Text size="sm">{err}</Text>
+        </Alert>
+      )}
+      <Box style={{ display: "grid", gap: 14, gridTemplateColumns: "minmax(200px, 250px) 1fr" }}>
+        <Stack gap={8}>{controls}</Stack>
+        <Box style={{ minWidth: 0 }}>
+          <OriginMark of="engine" run={live}
+            note="two runs of the named case by choupoSolve, at T and at the shifted temperature, with the feed temperature set equal to the reactor temperature" />
+          {busy && (
+            <Group gap="sm" wrap="nowrap" align="center" mb={6}>
+              <Loader size="xs" />
+              <Text size="xs" c="dimmed">two Gibbs minimisations in progress</Text>
+            </Group>
           )}
-
-          <Box mt={10} style={{
-            display: "grid", gap: 14,
-            gridTemplateColumns: "minmax(200px, 250px) 1fr",
-          }}>
-            <Stack gap={8}>{controls}</Stack>
-            <Box style={{ minWidth: 0 }}>
-              <OriginMark of="engine" note="two runs of the witness in this browser (choupoSolve)" />
-              {busy && (
-                <Group gap="sm" wrap="nowrap" align="center" mb={6}>
-                  <Loader size="xs" />
-                  <Text size="xs" c="dimmed">
-                    two Gibbs minimisations — seconds, not instantly
-                  </Text>
-                </Group>
-              )}
-              {chart}
-              {readout}
-            </Box>
-          </Box>
-
-          <Text size="xs" c="dimmed" mt={10}>
-            The drawing carries exactly the two points that were computed and
-            no line through them: two runs is two points, and a curve drawn
-            between them would be a claim nothing here evaluated.
-          </Text>
+          {chart}
+          {readout}
         </Box>
-
-        {/* The figure comes second (DEV.md 4c C277); steps 2-6 explain it. */}
-        {step(2)}
-        {step(3)}
-        {step(4)}
-        {step(5)}
-        {step(6)}
-
-        <LessonQuiz title="Check your understanding" questions={APPROACH_QUIZ}
-          lesson={APPROACH_STEPS} />
-
-        <LessonLimits limits={APPROACH_LIMITS} />
-
-        <Text size="sm">
-          What the reformer on this page is for -- the gas it makes, the ratio each
-          product asks of it, the shift that adjusts that ratio -- is the page{" "}
-          <Anchor component="button" type="button"
-            onClick={() => setActiveMethodTool("syngas")}>
-            Synthesis gas: one gas, many products
-          </Anchor>.
-        </Text>
-
-        <LessonReferences tool="approach-to-equilibrium" />
-      </Stack>
-    </Box>
+      </Box>
+    </Stack>
   );
+
+  // ---- the worked examples: every number is read from the two runs ---------
+  const rowBase = rowOf(baseRun);
+  const rowShift = rowOf(shiftRun);
+  const yKeys = rowBase
+    ? Object.keys(rowBase).filter((k) => k.startsWith("y_") && typeof rowBase[k] === "number")
+    : [];
+  const lamKeys = rowBase
+    ? Object.keys(rowBase).filter((k) => k.startsWith("lambda_") && typeof rowBase[k] === "number")
+    : [];
+  const N_in = pick(baseRun, "N_in_mol_s");
+  const N_out = pick(baseRun, "N_out_mol_s");
+  const ySum = rowBase ? yKeys.reduce((a, k) => a + (rowBase[k] as number), 0) : null;
+  const ready = rowBase !== null && rowShift !== null && yKeys.length > 0;
+
+  const exampleMin = (
+    <Example n={1} title="Outlet of the Gibbs reactor at the physical temperature">
+      <OriginMark of="engine" run={live} set={["reactor temperature T"]} />
+      <OriginMark of="page" arithmetic="Σ y_i over the published mole fractions" />
+      {rowBase && yKeys.length > 0 ? (
+        <>
+          <Text size="sm" data-example-min="">
+            {w.label} at T = {Tbase.toFixed(0)} K and 1 bar: the feed carries {fmt(N_in, 4)} mol/s and the
+            outlet {fmt(N_out, 4)} mol/s.  The mole fractions of the outlet gas are
+            {" "}{yKeys.map((k) => `${k} = ${fmt(rowBase[k] as number, 6)}`).join(", ")}; they sum to
+            {" "}{fmt(ySum, 9)}.  The element potentials of the solution, λ_j = π_j RT, are
+            {" "}{lamKeys.length > 0
+              ? lamKeys.map((k) => `${k.replace("lambda_", "λ_")} = ${fmt(rowBase[k] as number, 1)} J/mol`).join(", ")
+              : "not published by the method used"}.
+          </Text>
+          <Text size="sm">
+            The ratio of the outlet flow to the feed flow differs from 1 by the change in the number of moles
+            of the transformation, which the element balance allows and no declared stoichiometry fixes.
+          </Text>
+        </>
+      ) : WAIT}
+    </Example>
+  );
+
+  const exampleShift = (
+    <Example n={2} title="Composition at T and at the shifted temperature">
+      <OriginMark of="engine" run={live} set={["reactor temperature T", "approach magnitude |ΔT|", "direction shown"]} />
+      <OriginMark of="page" arithmetic="difference of the same published mole fraction in the two runs" />
+      {ready ? (
+        <>
+          <Table.ScrollContainer minWidth={420}>
+            <Table withTableBorder withColumnBorders fz="xs" data-example-shift="">
+              <Table.Thead><Table.Tr>
+                <Table.Th>species</Table.Th>
+                <Table.Th>y at T = {Tbase.toFixed(0)} K</Table.Th>
+                <Table.Th>y at {Tshift.toFixed(0)} K</Table.Th>
+                <Table.Th>difference</Table.Th>
+              </Table.Tr></Table.Thead>
+              <Table.Tbody>
+                {yKeys.map((k) => {
+                  const a = rowBase[k] as number;
+                  const b = typeof rowShift![k] === "number" ? rowShift![k] as number : null;
+                  return (
+                    <Table.Tr key={k}>
+                      <Table.Td>{k.replace("y_", "")}</Table.Td>
+                      <Table.Td>{fmt(a, 6)}</Table.Td>
+                      <Table.Td>{fmt(b, 6)}</Table.Td>
+                      <Table.Td>{b === null ? "—" : fmt(b - a, 6)}</Table.Td>
+                    </Table.Tr>
+                  );
+                })}
+              </Table.Tbody>
+            </Table>
+          </Table.ScrollContainer>
+          <Text size="sm">
+            The outlet of a declared approach of {dTmag.toFixed(0)} K has the composition of the second column
+            of the shifted run; its enthalpy is that of this composition at {Tbase.toFixed(0)} K.  At ΔT = 0
+            the two columns are the same run.
+          </Text>
+        </>
+      ) : WAIT}
+    </Example>
+  );
+
+  const exampleDirection = (
+    <Example n={3} title="Thermicity read from the duty, and the direction assigned">
+      <OriginMark of="engine" run={live} set={["reactor temperature T"]} />
+      <OriginMark of="page" arithmetic="sign of the published Q_kW of the run with the feed at the reactor temperature; plus for a negative duty, minus for a positive one" />
+      {Q_kW !== null && thermicity !== null ? (
+        <Text size="sm" data-example-direction="">
+          At T = {Tbase.toFixed(0)} K the isothermal duty of {w.label.toLowerCase()} is Q = {fmt(Q_kW, 3)} kW
+          {thermicity === "thermally neutral"
+            ? ", which decides no direction; the engine takes T + |ΔT| and announces the default."
+            : <>, {Q_kW < 0 ? "negative" : "positive"}: heat is {Q_kW < 0 ? "removed" : "added"} to hold the
+                temperature, the transformation is {thermicity}, and the engine evaluates the chemistry at
+                {" "}T {engineSign === "positive" ? "+" : "−"} |ΔT|.</>}
+          {metricBase !== null && metricShift !== null && dT !== 0
+            ? <>  With {Math.abs(dT).toFixed(0)} K in the direction shown, {w.metricKpi} moves from
+                {" "}{fmt(metricBase, 6)} to {fmt(metricShift, 6)}, an outlet {verdict === "short"
+                  ? "short of" : verdict === "beyond" ? "beyond" : "at"} the equilibrium of the physical
+                temperature.</>
+            : null}
+        </Text>
+      ) : WAIT}
+    </Example>
+  );
+
+  const slope = metricBase !== null && metricShift !== null && dT !== 0
+    ? (metricShift - metricBase) / dT : null;
+  const exampleSlope = (
+    <Example n={4} title="Shortfall in composition for a given temperature approach">
+      <OriginMark of="engine" run={live} set={["reactor temperature T", "approach magnitude |ΔT|", "direction shown"]} />
+      <OriginMark of="page" arithmetic="δ = y(T + dT) − y(T); slope = δ/dT; ratio = y(T + dT)/y(T), with y the metric mole fraction of the witness" />
+      {metricBase !== null && metricShift !== null ? (
+        dT === 0 ? (
+          <Text size="sm" data-example-slope="">At ΔT = 0 the two runs coincide and the shortfall is zero.</Text>
+        ) : (
+          <Text size="sm" data-example-slope="">
+            {w.metricKpi} = {fmt(metricBase, 6)} at {Tbase.toFixed(0)} K and {fmt(metricShift, 6)} at
+            {" "}{Tshift.toFixed(0)} K.  The change is δ = {fmt(metricShift - metricBase, 6)}, a mean slope of
+            {" "}{fmt(slope, 6)} per K over the interval, and the ratio of the two mole fractions is
+            {" "}{fmt(metricBase !== 0 ? metricShift / metricBase : null, 4)}.  The slope is the factor with
+            which a temperature approach converts to a shortfall in composition, |δ| ≈ |dX_eq/dT| ΔT; it
+            belongs to the reaction, the pressure and the composition of the case, and the ratio of mole
+            fractions is a monotone stand-in for the fractional approach of step 6, not the fractional
+            approach of the conversion.
+          </Text>
+        )
+      ) : WAIT}
+    </Example>
+  );
+
+  // ---- the chapter: one section per quantity or method, titled by it ----------
+  const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
+  const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
+    ({ id, title: APPROACH_STEPS.find((s) => s.n === n)!.title, pieces: [{ kind: "step", n }, ...after] });
+  const blocks: LessonBlock[] = [
+    //  The figure stands before its own text: its top is on the first screen.
+    { id: "gibbs-minimisation", title: APPROACH_STEPS[0]!.title,
+      pieces: [bench(figureBench), { kind: "step", n: 1 }, bench(exampleMin)] },
+    section("reactor-models", 2),
+    section("temperature-approach", 3, bench(exampleShift)),
+    section("direction", 4, bench(exampleDirection)),
+    section("restrictions", 5),
+    section("fractional-approach", 6, bench(exampleSlope)),
+    section("beds-in-series", 7),
+    section("published-values", 8),
+  ];
+
+  const doc: LessonDoc = {
+    form: "handbook",
+    title: "Gibbs reactor and approach to equilibrium",
+    question: APPROACH_OPENING,
+    openingNumber: (
+      <Group gap={8} wrap="wrap" align="center" data-opening-number="">
+        <Text size="sm">
+          {w.label} at T = {Tbase.toFixed(0)} K: {w.metricKpi} = {fmt(metricBase, 4)}; at
+          {" "}T {dT < 0 ? "−" : "+"} |ΔT| = {Tshift.toFixed(0)} K: {fmt(metricShift, 4)}.
+        </Text>
+        <OriginMark of="engine" run={live} />
+      </Group>
+    ),
+    steps: APPROACH_STEPS, quiz: APPROACH_QUIZ, limits: APPROACH_LIMITS,
+    blocks,
+  };
+  return <LessonDocument tool="approach-to-equilibrium" doc={doc} />;
 }
+
+export default ApproachToEquilibriumTool;
+
+export { APPROACH_LIMITS, APPROACH_OPENING, APPROACH_QUIZ, APPROACH_STEPS };

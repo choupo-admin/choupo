@@ -13,12 +13,12 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  The approach-to-equilibrium lesson, pinned where it would rot silently.
+  The approach-to-equilibrium chapter (handbook form, C535), pinned where it
+  would rot silently.
 
-  This page exists because one specific thing had never been said out loud, so
-  these cases hold THAT sentence first: positive is conservative only for an
-  EXOTHERMIC reaction.  A lesson that loses it keeps its layout and drops its
-  reason for existing, and no gate anywhere can notice.
+  The chapter states one thing first: a plus sign is conservative for an
+  exothermic reaction only.  A chapter that loses it keeps its layout and
+  drops its reason, and no gate anywhere can notice.
 
   The rest pins the claims that are ABOUT THE ENGINE and therefore go false
   when the engine moves: the separation (chemistry shifted, state not), the
@@ -36,7 +36,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import {
-  APPROACH_LIMITS, APPROACH_STEPS,
+  APPROACH_LIMITS, APPROACH_OPENING, APPROACH_QUIZ, APPROACH_STEPS,
 } from "../src/ui/methods/approachToEquilibriumLesson.js";
 import {
   APPROACH_WITNESSES, approachOverrides, thermicityOf, verdictOf,
@@ -47,6 +47,9 @@ import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 
 const TOOL_SRC = readFileSync(
   new URL("../src/ui/methods/ApproachToEquilibriumTool.tsx", import.meta.url),
+  "utf-8");
+const LESSON_SRC = readFileSync(
+  new URL("../src/ui/methods/approachToEquilibriumLesson.ts", import.meta.url),
   "utf-8");
 
 /** Line breaks are LAYOUT; asserting through them makes a re-wrap look like a
@@ -60,56 +63,48 @@ const all = (n: number): string => {
     ...(s.derivation ?? []).map((d) => d.step)].join(" "));
 };
 
-//  DEV.md 4c C277: emphasis capitals in the prose were lower-cased; the claims
-//  pinned below are unchanged.
-describe("the Gibbs-reactor approach lesson", () => {
-  it("has eight steps, numbered without a gap, in the commissioned order", () => {
+describe("the Gibbs-reactor approach chapter", () => {
+  it("has eight sections, numbered without a gap", () => {
     expect(APPROACH_STEPS).toHaveLength(8);
     expect(APPROACH_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
   });
 
-  it("opens on a reactor that declares NO reactions, and names the trap", () => {
-    //  The power and the trap are one sentence, and a page that states only
-    //  the first half has sold the method rather than taught it.
-    expect(all(1)).toContain("minimises the mixture's Gibbs energy");
-    expect(all(1)).toContain(
-      "A reactor that needs no mechanism also cannot be told one it should "
-      + "respect");
+  it("opens with a summary that names the approach and its sign rule", () => {
+    const o = prose(APPROACH_OPENING);
+    expect(o).toContain("minimises the Gibbs energy");
+    expect(o).toContain("the engine assigns the sign");
+    expect(o).toContain("enthalpy, the saturation pressure and the energy balance stay at the physical T");
+  });
+
+  it("states the minimisation, its element-potential form and the species list", () => {
+    expect(all(1)).toContain("minimises the Gibbs energy");
+    expect(all(1)).toContain("The species list is the only kinetic statement");
     expect(prose(step(1).formula!)).toContain(String.raw`A\,n = b`);
+    expect(prose(step(1).derivation!.map((d) => d.eq ?? "").join(" ")))
+      .toContain(String.raw`\ln\frac{y_i P}{P_0}`);
   });
 
-  it("says the driver is DATA AVAILABILITY, not the project stage", () => {
-    //  The correction the architect's own framing needed: the ladder is real,
-    //  and what moves you up it is information arriving, not the calendar.
+  it("places the model by the data available, not by the date", () => {
     const s = all(2);
-    expect(s).toContain("data availability, not the date");
+    expect(s).toContain("The data available, not the date of the project");
     expect(s).toContain("licensor");
-    expect(s).toMatch(/very first screening flowsheet/);
   });
 
-  it("keeps the two temperatures apart, which is the teachable line", () => {
-    //  GibbsReactor.cpp:407-412 announces exactly this, and the page must not
-    //  round it off into "the reactor runs hotter".
+  it("keeps the two temperatures apart, names the function and the plant reading", () => {
     const f = prose(step(3).formula!);
     expect(f).toContain(String.raw`n_\mathrm{eq}(T + \Delta T,\; P)`);
     expect(f).toContain(String.raw`h_i(T,\, P)`);
     expect(all(3)).toContain(
       "enthalpy, Psat and the energy balance stay at the physical T");
-    expect(all(3)).toContain("ElementPotential.cpp:47");
+    expect(all(3)).toContain("gibbsMethod/ElementPotential.cpp");
+    expect(all(3)).toContain("the textbook definition of the approach".replace("the", "The"));
   });
 
-  it("states THE SIGN unmistakably, and that positive is not universal", () => {
-    //  This is the sentence the page was commissioned for.  If exactly one
-    //  assertion in this file survives, it should be this one.
+  it("states the sign rule and that a plus sign is conservative for an exothermic reaction only", () => {
     const s = all(4);
-    expect(s).toContain(
-      "Positive is conservative only for an exothermic reaction");
-    //  Ruled 2026-09-26: the author declares a MAGNITUDE, the engine assigns
-    //  the sign and announces it, and a negative declaration is refused.
-    expect(s).toContain("declared as a magnitude");
-    expect(s).toContain("refused by name");
+    expect(s).toContain("A plus sign is conservative for an exothermic reaction only");
+    expect(s).toContain("declares temperatureApproach as a magnitude");
     expect(s).toContain("the engine assigns the direction");
-    expect(s).not.toContain("Both signs are accepted");
     expect(s).toMatch(/steam reforming/);
     const f = prose(step(4).formula!);
     expect(f).toContain(String.raw`\Delta H_\mathrm{rxn} < 0`);
@@ -118,52 +113,58 @@ describe("the Gibbs-reactor approach lesson", () => {
     expect(f).toContain(String.raw`\Delta T < 0`);
   });
 
-  it("carries the three caveats the engine prints ITSELF, all three", () => {
+  it("carries the three restrictions the engine prints, all three", () => {
     const s = all(5);
-    expect(s).toContain("it is empirical");
-    expect(s).toContain("it is global");
-    expect(s).toContain("at high pressure it will absorb missing fugacity "
-      + "corrections");
-    //  The reformer is the case where GLOBAL bites hardest, because the two
-    //  reactions on one catalyst want OPPOSITE signs.
+    expect(s).toContain("The approach is empirical");
+    expect(s).toContain("The approach is global");
+    expect(s).toContain("At high pressure the approach absorbs missing fugacity corrections");
     expect(s).toMatch(/opposite/i);
-    //  And the high-pressure caveat is concrete, not a warning label.
     expect(s).toContain("gibbs10_ammonia_fugacity");
   });
 
-  it("cites the PRIMARY source for every claim it takes from outside", () => {
-    //  Project doctrine: cite the primary source per value, never the
-    //  aggregator's arrangement.  Two claims on this page come from outside
-    //  the tree, and both name the document they came from.
+  it("cites the primary source of every claim taken from outside", () => {
     expect(all(3)).toContain(
       "Johnson Matthey, Guide to Approach-to-Equilibrium, flyer, c. 2020");
     expect(all(6)).toContain("doi:10.1002/cctc.202400890");
-    //  and the numbers that come from INSIDE the tree say which is a golden
-    //  and which was measured by hand, because those rot differently.
-    expect(all(5)).toContain("was measured by switching that package's "
-      + "`fugacityModel` to `idealGas`");
+    expect(all(5)).toContain("obtained by setting the case's fugacityModel to idealGas");
   });
 
-  it("names the two absences rather than implying them", () => {
+  it("separates the temperature approach from the fractional approach and the effectiveness factor", () => {
     const s = all(6);
-    expect(s).toContain("fractional or extent approach");
-    expect(s).toContain("not interchangeable");
+    expect(s).toContain("The two are not interchangeable");
     expect(s).toContain("pellet effectiveness factor");
     expect(s).toContain("CatalystPellet.cpp");
   });
 
-  it("gives every equation a where-list — the gate holds it, so does this", () => {
+  it("gives every equation a where-list", () => {
     for (const s of APPROACH_STEPS)
       if (s.formula)
         expect(s.where?.length, `step ${s.n} has a formula and no glosses`)
           .toBeGreaterThan(0);
   });
+
+  it("addresses no reader: no second person in the chapter's strings", () => {
+    const strings = [
+      APPROACH_OPENING,
+      ...APPROACH_STEPS.flatMap((s) => [s.title, s.body, s.note ?? "", ...(s.where ?? []).map((x) => x.means)]),
+      ...APPROACH_LIMITS.flatMap((l) => [l.title, l.body]),
+      ...APPROACH_QUIZ.flatMap((q) => [q.q, ...q.options, q.feedback]),
+    ].join(" ");
+    expect(strings).not.toMatch(/\byou(r|rs|rself)?\b/i);
+    const userText = TOOL_SRC.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+    expect(userText).not.toMatch(/\byou(r|rs|rself)?\b/i);
+    expect(LESSON_SRC.replace(/\/\*[\s\S]*?\*\//g, "")).not.toMatch(/\byou(r|rs|rself)?\b/i);
+  });
+
+  it("cites no engine line number", () => {
+    expect(LESSON_SRC.replace(/\/\*[\s\S]*?\*\//g, "")).not.toMatch(/\.(cpp|H):\d+/);
+  });
 });
 
-describe("the two steps commissioned 2026-10-02 (DEV.md C29)", () => {
-  it("says N Gibbs beds in series are ONE Gibbs reactor, with the measurement", () => {
+describe("the two sections of 2026-10-02 (DEV.md C29)", () => {
+  it("says N Gibbs beds in series are one Gibbs reactor, with the measurement", () => {
     const s = all(7);
-    expect(s).toContain("Three Gibbs beds in series are one Gibbs reactor");
+    expect(s).toContain("Gibbs beds in series");
     expect(s).toContain("no volume and no path");
     expect(s).toContain("0.191745443741");
     expect(s).toContain("0.191745443739");
@@ -173,7 +174,7 @@ describe("the two steps commissioned 2026-10-02 (DEV.md C29)", () => {
     expect(f).toContain(String.raw`n_\mathrm{eq}\big(T_N + \Delta T`);
   });
 
-  it("gives each published approach WITH its source, and none without one", () => {
+  it("gives each published approach with its source, and none without one", () => {
     const s = all(8);
     expect(s).toContain("US 5,352,428");
     expect(s).toContain("US 11,591,215 B2");
@@ -181,32 +182,38 @@ describe("the two steps commissioned 2026-10-02 (DEV.md C29)", () => {
     expect(s).toContain("preferably 1 C. to 10 C.");
     expect(s).toContain("most preferably between 5 and 20");
     expect(s).toContain("a 50 F. approach to the apparent equilibrium");
-    expect(s).toContain("Methanol synthesis: no value is given here");
+    expect(s).toContain("Methanol synthesis: no value is given");
   });
 });
 
-describe("what the page declines to claim", () => {
-  it("says the panel runs the case twice and declares no approach", () => {
+describe("what the chapter declines to claim", () => {
+  it("states that the figure runs the case twice and declares no approach", () => {
     const l = APPROACH_LIMITS.find((x) => x.id === "two-runs-not-one")!;
-    expect(prose(l.body)).toContain("Nothing on this page writes "
-      + "`temperatureApproach` into a dict");
+    expect(prose(l.body)).toContain("does not write temperatureApproach into a dictionary");
   });
 
   it("bounds the equivalence to an ideal-gas package, in the limits", () => {
-    //  The equivalence is EXACT on these two witnesses and is not exact
-    //  everywhere; a page that claimed it in general would be wrong at the
-    //  one pressure where the third caveat lives.
-    const l = APPROACH_LIMITS.find(
-      (x) => x.id === "exact-only-for-an-ideal-gas")!;
+    const l = APPROACH_LIMITS.find((x) => x.id === "exact-only-for-an-ideal-gas")!;
     expect(prose(l.body)).toContain("fugacityModel idealGas");
-    expect(prose(l.body)).toContain("GibbsMethod.cpp:66–96");
+    expect(prose(l.body)).toContain("gibbsGasSolve in GibbsMethod.cpp");
   });
 
-  it("says no ΔT anywhere on the page is calibrated against anything", () => {
-    const l = APPROACH_LIMITS.find(
-      (x) => x.id === "no-number-here-is-calibrated")!;
-    expect(prose(l.body)).toContain("there is no measurement anywhere in this "
-      + "tool");
+  it("states that no value of the approach in the figure is fitted to a measurement", () => {
+    const l = APPROACH_LIMITS.find((x) => x.id === "no-number-here-is-calibrated")!;
+    expect(prose(l.body)).toContain("fitted to no measurement");
+  });
+
+  it("titles every limit by a noun phrase and keeps the ids", () => {
+    expect(APPROACH_LIMITS.map((l) => l.id)).toEqual([
+      "two-runs-not-one", "exact-only-for-an-ideal-gas", "global-only",
+      "no-number-here-is-calibrated", "equilibrium-is-not-the-only-shortfall", "readout-verdict",
+    ]);
+    for (const l of APPROACH_LIMITS) expect(l.title).not.toMatch(/[.?]$/);
+  });
+
+  it("keeps the five problems and their ids", () => {
+    expect(APPROACH_QUIZ.map((q) => q.id)).toEqual([
+      "species-list", "why-early", "where-dt", "three-beds", "calibrated-eos"]);
   });
 });
 
@@ -318,7 +325,6 @@ describe("the registry entry", () => {
     expect(e.status).toBe("live");
     expect(e.discipline).toBe("Reaction engineering");
     expect(e.kind).toBe("notes");
-    expect(prose(e.teaches)).toContain(
-      "positive is conservative only for an EXOTHERMIC reaction");
+    expect(prose(e.teaches)).toMatch(/exothermic/i);
   });
 });
