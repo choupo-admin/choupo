@@ -11,23 +11,23 @@
   titration of acetic acid with ammonia, read off a sweep.
 
   What it IS.  A mixer joins a dilute acetic-acid feed (2 kmol/h in 106 kmol/h
-  water, pH 2.37 on its own) with pure NH3 at 298.15 K.  The NH3 dose (the
+  water, pH about 2.4 on its own) with pure NH3 at 298.15 K.  The NH3 dose (the
   base stream's F) is swept; the response is `adjusted.pH`,
   the pH the reactive package SOLVED for the mixed liquid (the speciation
   block every all-liquid stream of a reactive package carries after the
   solve).  Nothing is speciated twice: the sweep reads the value the run
   already computed.
 
-  What to see.  A sigmoid: pH 4.15 at 0.5 kmol/h, the buffer plateau near
-  pKa(HAc) = 4.76 while acid and acetate coexist, a jump of about 2.75 pH
-  units between 1.8 and 2.2 kmol/h (the equivalence point is 2.0), then the
-  ammonia/ammonium buffer (pKa 9.25) above it.  The unit has no pH target:
+  What to see.  A sigmoid (values in sweep_pH_vs_dose.csv): pH about 4.1 at 0.5 kmol/h, the buffer plateau near
+  pKa(HAc) = 4.76 while acid and acetate coexist, a jump from about 5.6 to
+  8.4 between 1.8 and 2.2 kmol/h (the equivalence point is 2.0), then the
+  ammonia/ammonium buffer (pKa near 9.2) above it.  The unit has no pH target:
   the dose is the INPUT here and the pH the answer.
 
   Refusal.  `<stream>.pH` on a case whose package has no reactive aqueous
   network (or on a stream with a vapour phase) is refused by name, with the
   remedy (a warning; the sweep row is nan).  The sweep starts at 0.5 kmol/h; at
-  dose 0 the adjusted stream is the acid feed alone (pH 2.369).
+  dose 0 the adjusted stream is the acid feed alone (pH about 2.4).
 
   Package and chemistry: those of flash12_nh3_acetic_ethanol_reactive
   (Davies ions; see its constant/thermoPhysPropDict).  Source of the
