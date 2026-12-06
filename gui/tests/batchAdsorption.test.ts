@@ -40,7 +40,9 @@ License
       prints, measured here;
     * the film-resistance closed form agrees with an RK4 integration of the
       same ODE, and the time to a target scales as d^2;
-    * the page renders with no engine.
+    * the page renders with no engine, as a handbook chapter (C535): the
+      opening and its number, one section per quantity, seven examples in
+      their sections, the problems last.
 \*---------------------------------------------------------------------------*/
 
 import { createElement } from "react";
@@ -55,7 +57,7 @@ import {
 } from "../src/case/batchAdsorption.js";
 import { isothermQ } from "../src/case/adsorptionIsotherms.js";
 import { BatchAdsorptionTool } from "../src/ui/methods/BatchAdsorptionTool.js";
-import { BATCH_STEPS } from "../src/ui/methods/batchAdsorptionLesson.js";
+import { BATCH_LIMITS, BATCH_OPENING, BATCH_QUIZ, BATCH_STEPS } from "../src/ui/methods/batchAdsorptionLesson.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 
 const rel = (a: number, b: number) => Math.abs(a - b) / Math.abs(b);
@@ -135,7 +137,7 @@ describe("the dose for a target", () => {
     expect(d.refused).toBeUndefined();
     const r = doseFor(LANG, 100, 50, 0.95, 100);
     expect(Number.isNaN(r.M_g)).toBe(true);
-    expect(r.refused).toMatch(/equilibrium floor/);
+    expect(r.refused).toMatch(/equilibrium limit/);
     expect(r.refused).toMatch(/4\.000 mg\/L/);
   });
 
@@ -338,6 +340,87 @@ describe("the page", () => {
     expect(html).toContain("countercurrent");
     expect(html).toContain("Biot");
     expect(html).not.toMatch(/NaN/);
+  });
+});
+
+describe("the page is a handbook chapter (C535)", () => {
+  const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(BatchAdsorptionTool)));
+
+  it("opens on its summary and one number of the page, with no lead box, anchor tag or prediction", () => {
+    expect(html).toContain("data-handbook-opening");
+    expect(html).toContain("data-opening-number");
+    expect(html).not.toContain("data-lesson-lead");
+    expect(html).not.toContain("data-lesson-anchor-tag");
+    expect(html).not.toContain("data-waits-for-prediction");
+    expect(html).not.toContain("In ten minutes");
+    //  The opening number is the default tank's equilibrium (17.46 mg/L, held above).
+    const opening = html.slice(html.indexOf("data-opening-number"), html.indexOf("data-handbook-section"));
+    expect(opening).toContain("17.46 mg/L");
+  });
+
+  it("has one section per quantity or method, titled by it, in the order of the steps", () => {
+    const at = BATCH_STEPS.map((st) => html.indexOf(`>${st.title.replace(/'/g, "&#x27;")}</h4>`));
+    for (const i of at) expect(i).toBeGreaterThan(0);
+    expect([...at].sort((a, b) => a - b)).toEqual(at);
+    expect(BATCH_STEPS.map((st) => st.title)).toEqual([
+      "Material balance and operating line",
+      "Adsorbent dose for a specified removal",
+      "Cross-current stages",
+      "Countercurrent stages",
+      "Uptake rate with external film resistance",
+      "Intraparticle resistance and the Biot number",
+      "Solid-phase linear driving force: the engine's batch adsorber",
+    ]);
+  });
+
+  it("draws the controls and the figure before the first section's text", () => {
+    const controls = html.indexOf("controls: the isotherm and the tank");
+    const figure = html.indexOf("isotherm with the operating line of one stage");
+    const text = html.indexOf("The loading ");
+    expect(controls).toBeGreaterThan(0);
+    expect(figure).toBeGreaterThan(controls);
+    expect(text).toBeGreaterThan(figure);
+  });
+
+  it("carries seven worked examples, each where its quantity is defined, and the problems last", () => {
+    const ex = [1, 2, 3, 4, 5, 6, 7].map((n) => html.indexOf(`data-example="${n}"`));
+    for (const i of ex) expect(i).toBeGreaterThan(0);
+    expect([...ex].sort((a, b) => a - b)).toEqual(ex);
+    //  Example k stands in section k (the first section also holds the figure).
+    const sec = BATCH_STEPS.map((st) => html.indexOf(`>${st.title.replace(/'/g, "&#x27;")}</h4>`));
+    ex.forEach((i, k) => {
+      expect(i).toBeGreaterThan(sec[k]!);
+      if (k + 1 < sec.length) expect(i).toBeLessThan(sec[k + 1]!);
+    });
+    const problems = html.indexOf(">Problems</h4>");
+    expect(problems).toBeGreaterThan(ex[6]!);
+    expect(html.indexOf("Limits and sources</h4>")).toBeGreaterThan(problems);
+  });
+
+  it("keeps the ids of the four problems and points each at a section that exists", () => {
+    expect(BATCH_QUIZ.map((q) => q.id)).toEqual(["operating-line", "last-percent", "staging", "time-vs-equilibrium"]);
+    for (const q of BATCH_QUIZ) for (const n of q.steps) expect(BATCH_STEPS.some((st) => st.n === n)).toBe(true);
+  });
+
+  it("is written without coaching: no second person and no step numbers in its prose", () => {
+    const prose = [BATCH_OPENING,
+      ...BATCH_STEPS.flatMap((st) => [st.title, st.body, st.note ?? "", st.leadsTo?.body ?? ""]),
+      ...BATCH_LIMITS.flatMap((l) => [l.title, l.body]),
+      ...BATCH_QUIZ.flatMap((q) => [q.q, q.feedback, ...q.options])].join("\n");
+    expect(prose).not.toMatch(/\b(you|your)\b/i);
+    expect(prose).not.toMatch(/\bstep \d/);
+  });
+
+  it("the equivalent solid-phase rate constant: k = alpha k_L a makes the two rate laws one (linear)", () => {
+    //  -V dc/dt = M dq/dt and dc/dt = -k_L a (c - q/K)  =>  dq/dt = (V k_L a/(M K)) (K c - q).
+    const f: FilmInput = { iso: LIN, V_L: 100, M_g: 20, c0: 50, d_m: 0.5e-3, rhoP: 800, DAB: 1e-9, Sh: 2 };
+    const { kLa } = filmCoefficients(f);
+    const k = (100 / (20 * 5)) * kLa;
+    for (const c of [45, 30, 26]) {
+      const q = (100 * (50 - c)) / 20;
+      const dqdt = -(100 / 20) * filmRate(f, kLa, c);
+      expect(rel(dqdt, k * (qStar(LIN, c) - q))).toBeLessThan(1e-12);
+    }
   });
 });
 

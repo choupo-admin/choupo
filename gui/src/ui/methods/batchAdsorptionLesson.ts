@@ -27,48 +27,78 @@ License
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  batchAdsorptionLesson — the lesson text of the `batch-adsorption` EduTool:
-  a tank of solution and an adsorbent with a known isotherm -- how much
-  adsorbent, whether to split it into stages, and how long it takes.
+  batchAdsorptionLesson — the text of the `batch-adsorption` EduTool, written
+  as a handbook chapter (C535, docs/design/c535-handbook-chapter.md): batch
+  (contact) adsorption of a solute from a liquid in a stirred tank, in one
+  stage, in cross-current stages and in countercurrent stages, and the rate
+  of approach to equilibrium.
 
   Every number the page shows is its own arithmetic
   (gui/src/case/batchAdsorption.ts, on the isotherm functions of
-  gui/src/case/adsorptionIsotherms.ts): the engine's batch adsorber contacts
-  a gas, not a liquid.  The design record says what was measured and what is
-  proposed: docs/design/batch-adsorption-in-a-stirred-tank.md.
+  gui/src/case/adsorptionIsotherms.ts): the engine's batch adsorber
+  (src/unitOperations/batch/BatchAdsorber.H) contacts a gas, not a liquid, and
+  the last section states its relations beside the page's.  The design record
+  says what was measured and what is proposed:
+  docs/design/batch-adsorption-in-a-stirred-tank.md.
 \*---------------------------------------------------------------------------*/
 
 import type { LessonLimit, LessonStep } from "./lessonStep.js";
 import type { QuizQuestion } from "./lessonQuiz.js";
 
+/** The chapter's first paragraph: its summary. */
+export const BATCH_OPENING = "In batch (contact) adsorption a volume \\(V\\) of solution at "
+  + "concentration \\(c_0\\) is stirred with a mass \\(M\\) of adsorbent until the liquid "
+  + "concentration \\(c\\) and the loading \\(q\\) (mass of solute per mass of adsorbent) no "
+  + "longer change; the solid is then filtered off.  The solute balance, "
+  + "\\(q = q_0 + (V/M)(c_0 - c)\\), is a straight operating line of slope \\(-V/M\\) in the "
+  + "plane of \\(c\\) and \\(q\\), and the final state is its intersection with the isotherm "
+  + "\\(q^{*}(c)\\).  The same balance gives the adsorbent dose for a specified removal, "
+  + "\\(M = V(c_0 - c)/(q^{*}(c) - q_0)\\), which rises steeply as the removal approaches "
+  + "100 % because the whole charge ends in equilibrium with the final, dilute liquid.  "
+  + "Dividing the adsorbent among cross-current stages, or passing it countercurrent to the "
+  + "liquid, lowers the dose for the same removal.  The time needed to approach equilibrium is "
+  + "set by the liquid film around the particles and by diffusion inside them.  Every number "
+  + "in this chapter is computed by the page from the relations written in it, for a linear, "
+  + "a Langmuir or a Freundlich isotherm, in the units mg/L, mg/g, L and g.  Choupo's engine "
+  + "has a batch adsorber for a gas, not for a liquid; its relations are stated in the last "
+  + "section.  The figure below is the single-stage solution for the isotherm and the tank "
+  + "set in the controls.";
+
 export const BATCH_STEPS: readonly LessonStep[] = [
   {
     n: 1,
-    title: "The balance and the operating line",
-    body: "The tank holds V litres of solution at concentration c_0.  A mass M of adsorbent is "
-      + "added and the tank is stirred until nothing changes.  Two words first.  The LOADING q is "
-      + "the mass of solute held on the adsorbent, in mg per g of adsorbent.  An ISOTHERM q*(c) is "
-      + "the loading that adsorbent holds when it is in equilibrium with liquid at concentration c "
-      + "(the Isotherm chapter fits it to data; this page uses a linear, a Langmuir and a "
-      + "Freundlich one).  Solute is neither made nor destroyed: what the liquid loses, the solid "
-      + "gains.  Plotted as loading q against concentration c, that balance is a straight line -- "
-      + "the OPERATING LINE -- which starts at the state the adsorbent was added in, (c_0, q_0), "
-      + "where q_0 is the loading it already carries (zero when fresh), and falls with slope −V/M.  "
-      + "The end state must also lie on the isotherm, so the answer is where the line and the "
-      + "isotherm cross.  For a linear and for a Langmuir isotherm that crossing can be written "
-      + "down (derivation below); for a Freundlich isotherm it cannot, so the page finds it "
-      + "numerically for all three (method in Limits and sources).  This gives the end of the tank "
-      + "for a GIVEN dose.  A designer has the opposite problem, and step 2 turns the balance round.",
+    title: "Material balance and operating line",
+    body: "The loading \\(q\\) is the mass of solute held per unit mass of adsorbent (mg/g).  "
+      + "The isotherm \\(q^{*}(c)\\) is the loading in equilibrium with a liquid of "
+      + "concentration \\(c\\) at one temperature; this chapter takes it as known, in one of "
+      + "three forms: linear, \\(q^{*} = K c\\); Langmuir, \\(q^{*} = q_\\mathrm{max} c/(K_L + c)\\); "
+      + "Freundlich, \\(q^{*} = K_F c^{n}\\).  A tank holds a volume \\(V\\) of solution at "
+      + "\\(c_0\\); a mass \\(M\\) of adsorbent carrying the loading \\(q_0\\) (zero when "
+      + "fresh) is added and the tank is stirred to equilibrium.  The solute lost by the liquid "
+      + "is gained by the solid.  In the plane of \\(c\\) and \\(q\\) this balance is a straight "
+      + "line, the operating line, through the initial state \\((c_0, q_0)\\) with slope "
+      + "\\(-V/M\\).  The final state lies on the operating line and on the isotherm, at their "
+      + "intersection.  The intersection has a closed form for the linear isotherm and for the "
+      + "Langmuir isotherm (a quadratic with one positive root); the Freundlich isotherm has "
+      + "none.  The page finds it in the same way for all three, by bisection on the residual "
+      + "\\(f(c)\\) of the balance (gui/src/case/batchAdsorption.ts): \\(f\\) falls monotonically "
+      + "with \\(c\\) on a rising isotherm, is positive at \\(c = 0\\) and negative at "
+      + "\\(c = c_0 + M q_0/V\\), so the root is bracketed; the bracket is halved until its width "
+      + "is below \\(10^{-15}\\) of its upper end, and the loading is then taken from the balance, "
+      + "not from the isotherm, so that the balance of the stage closes to round-off.  The closed "
+      + "forms are evaluated beside the root and the difference is printed.  Validity: constant "
+      + "liquid volume (a dilute solution), one solute, one temperature, a perfectly mixed tank "
+      + "left long enough to reach equilibrium.",
     derivation: [
       { step: "The solute balance on the tank, between the start and equilibrium:",
         eq: String.raw`V c_0 + M q_0 = V c + M q` },
       { step: "Solved for q, it is a straight line in the (c, q) plane of slope −V/M "
           + "through (c_0, q_0):",
         eq: String.raw`q = q_0 - \frac{V}{M}\,(c - c_0)` },
-      { step: "At equilibrium q = q*(c).  For a LINEAR isotherm q* = K c, and with fresh "
+      { step: "At equilibrium q = q*(c).  For a linear isotherm q* = K c, and with fresh "
           + "adsorbent (q_0 = 0):",
         eq: String.raw`c = \frac{c_0\, V}{V + M K}` },
-      { step: "For a LANGMUIR isotherm q* = q_max c/(K_L + c); multiplying out gives a "
+      { step: "For a Langmuir isotherm q* = q_max c/(K_L + c); multiplying out gives a "
           + "quadratic in c, of which one root is positive:",
         eq: String.raw`V c^2 + \left(V K_L + M q_\mathrm{max} - V c_0 - M q_0\right) c - \left(V c_0 + M q_0\right) K_L = 0` },
     ],
@@ -87,45 +117,48 @@ export const BATCH_STEPS: readonly LessonStep[] = [
       { sym: "K", means: "linear isotherm constant", unit: "L/g" },
       { sym: "q_\\mathrm{max}", means: "Langmuir capacity", unit: "mg/g" },
       { sym: "K_L", means: "Langmuir half-saturation concentration", unit: "mg/L" },
-      { sym: "f", means: "the gap between what the liquid lost and what the solid gained; "
-        + "zero at the answer", unit: "mg" },
-      { sym: "f(c)", means: "that gap as a function of the trial concentration c", unit: "mg" },
+      { sym: "f", means: "residual of the balance: solute lost by the liquid less solute gained "
+        + "by the solid; zero at the solution", unit: "mg" },
+      { sym: "f(c)", means: "that residual at the trial concentration c", unit: "mg" },
       { sym: "R", means: "percentage of the solute removed from the liquid", unit: "%" },
     ],
     note: "The units need no conversion: c in mg/L times V in L is milligrams, and q in mg/g "
-      + "times M in g is milligrams.  Convert an isotherm in other units before typing it in.",
+      + "times M in g is milligrams.  An isotherm in other units is converted before it is "
+      + "entered.  The Freundlich constant K_F carries the units (mg/g)(mg/L)^(−n).",
     leadsTo: {
       tool: "adsorption-isotherms", toolLabel: "Adsorption isotherms from laboratory data",
       stepTitle: "An isotherm is the loading against the fluid concentration",
-      body: "Where the isotherm comes from: fitted to laboratory points, with what "
-        + "parameters, and how far it can be trusted.",
+      body: "The origin of the isotherm: fitted to laboratory points, with its parameters "
+        + "and the range over which it holds.",
     },
   },
   {
     n: 2,
-    title: "The dose for a target, and why the last few percent are expensive",
-    body: "The DOSE is the mass M of adsorbent added.  Step 1 found where the tank ends for a given "
-      + "dose; turned round, the balance gives the dose for a chosen end.  Choose the removal R "
-      + "to reach (the percentage of the solute taken out of the liquid), which fixes the final "
-      + "concentration c.  Read the isotherm there, and the balance gives M.  As R approaches "
-      + "100 %, two things happen at once: the solute still to be removed grows only a "
-      + "little, but the loading the adsorbent can reach -- q* at the FINAL concentration, "
-      + "which is low -- falls towards zero.  Each kilogram of adsorbent does less, so the "
-      + "dose climbs steeply.  For a linear isotherm and fresh adsorbent M is exactly "
-      + "proportional to R/(100 − R); a favourable isotherm climbs more gently.  For the Freundlich "
-      + "isotherm q* = K_F c^n with K_F = 30 (mg/g, c in mg/L), n = 0.3, V = 100 L, c_0 = 50 mg/L, "
-      + "going from 90 to 99 to 99.9 % removal takes 92, 203 and 409 g: about twice the adsorbent "
-      + "per extra nine, against about ten times for a linear isotherm (why the shapes differ is "
-      + "in Limits and sources).  A pre-loaded adsorbent adds a floor: it is already in "
-      + "equilibrium with c*(q_0), the isotherm read backwards at its loading, and no dose takes "
-      + "the liquid below that.",
+    title: "Adsorbent dose for a specified removal",
+    body: "The dose is the mass \\(M\\) of adsorbent added.  The balance solved for \\(M\\) gives "
+      + "the dose for a specified end: the removal \\(R\\) fixes the final concentration "
+      + "\\(c\\), the isotherm is read there, and the balance gives \\(M\\).  As \\(R\\) "
+      + "approaches 100 % the solute to be removed approaches \\(V c_0\\), a finite amount, "
+      + "while the loading the adsorbent reaches, \\(q^{*}\\) at the final concentration, "
+      + "falls towards zero; the dose therefore rises without bound.  For a linear isotherm "
+      + "and fresh adsorbent \\(M\\) is proportional to \\(R/(100 - R)\\): each further tenfold "
+      + "reduction of the residual concentration takes about ten times the adsorbent.  A "
+      + "Freundlich isotherm with \\(n < 1\\) remains curved at low concentration and its dose "
+      + "rises more slowly, by a factor near \\(10^{n}\\) per decade; a Langmuir isotherm is "
+      + "linear at \\(c \\ll K_L\\) and approaches the linear behaviour there.  An adsorbent "
+      + "added with a loading \\(q_0 > 0\\) is already in equilibrium with the concentration "
+      + "\\(c^{*}(q_0)\\), the isotherm inverted at its loading.  No dose brings the liquid "
+      + "below that concentration, the equilibrium limit.  "
+      + "A target at or below it, or a removal of 100 % (an infinite dose), lies outside the dose relation; the page then prints the reason in place of a dose.  "
+      + "The dose is evaluated by the function `batchDose` of "
+      + "gui/src/case/adsorptionIsotherms.ts, the one the isotherm chapter uses.",
     derivation: [
       { step: "The balance with c fixed by the target:",
         eq: String.raw`M = \frac{V\,(c_0 - c)}{q^{*}(c) - q_0}, \qquad c = c_0\left(1 - \frac{R}{100}\right)` },
       { step: "For a linear isotherm and fresh adsorbent:",
         eq: String.raw`M = \frac{V}{K}\,\frac{c_0 - c}{c} = \frac{V}{K}\,\frac{R}{100 - R}` },
     ],
-    formula: String.raw`c_\mathrm{floor} = c^{*}(q_0)`,
+    formula: String.raw`c_\mathrm{lim} = c^{*}(q_0)`,
     where: [
       { sym: "M", means: "adsorbent mass needed", unit: "g" },
       { sym: "V", means: "volume of solution", unit: "L" },
@@ -135,41 +168,41 @@ export const BATCH_STEPS: readonly LessonStep[] = [
       { sym: "q_0", means: "loading of the adsorbent as added", unit: "mg/g" },
       { sym: "R", means: "target removal", unit: "%" },
       { sym: "K", means: "linear isotherm constant", unit: "L/g" },
-      { sym: "c_\\mathrm{floor}", means: "the lowest concentration any dose can reach",
-        unit: "mg/L" },
+      { sym: "c_\\mathrm{lim}", means: "equilibrium limit: the lowest concentration any dose "
+        + "of that adsorbent approaches", unit: "mg/L" },
       { sym: "c^{*}", means: "the inverse isotherm: the concentration in equilibrium with a "
         + "loading", unit: "mg/L" },
       { sym: "c^{*}(q_0)", means: "the inverse isotherm at the loading q_0", unit: "mg/L" },
     ],
-    note: "A target at or below the floor is refused by name, never clipped to it.",
   },
   {
     n: 3,
-    title: "Stages: split the adsorbent, or send it the other way",
-    body: "Step 2 priced one contact.  The same mass of adsorbent can also be used in more than one, "
-      + "and the arrangement changes the dose a target needs.  In CROSSFLOW "
-      + "the liquid passes through N tanks in turn and each gets fresh adsorbent, a share "
-      + "of the total.  In COUNTERCURRENT the solid moves the other way: fresh adsorbent "
-      + "meets the cleanest liquid in the last stage, and adsorbent that is already loaded "
-      + "meets the fresh feed in the first, where the concentration is highest.  Why staging helps: in one stage the WHOLE charge ends "
-      + "in equilibrium with the final, low concentration, so it is loaded only to q* at "
-      + "that low c.  In stages, part of the adsorbent finishes at a higher concentration "
-      + "and therefore carries more.  Countercurrent takes this furthest (its limit is in Limits and sources).  "
-      + "Staging changes how much adsorbent is needed; it says nothing about how long the "
-      + "stirring takes, which is step 4.",
+    title: "Cross-current stages",
+    body: "In cross-current (crossflow) operation the liquid passes through \\(N\\) tanks in "
+      + "turn and each tank receives fresh adsorbent, a share \\(M_k\\) of the total \\(M\\); "
+      + "the solid of every stage leaves the system.  Each stage is the single-stage problem "
+      + "with the concentration leaving the stage before it as its feed, and the page solves "
+      + "the stages in sequence by the same bisection.  Staging lowers the dose because, in "
+      + "one stage, the whole charge ends in equilibrium with the final concentration and is "
+      + "loaded only to \\(q^{*}\\) at that concentration, whereas in stages the adsorbent of "
+      + "the earlier stages ends at a higher concentration and carries more.  The division of "
+      + "the total between the stages matters.  For a linear isotherm and two stages, with "
+      + "\\(a = M K/V\\) and a share \\(\\phi\\) in the first stage, "
+      + "\\(c_2/c_0 = 1/[(1 + a\\phi)(1 + a(1 - \\phi))]\\), least at \\(\\phi = 1/2\\): equal "
+      + "shares.  For a favourable (concave) Langmuir or Freundlich isotherm the optimum puts "
+      + "more than half in the first stage.  The page finds the best share of two stages by a "
+      + "golden-section search on \\(\\phi\\) in the interval 0 to 1, to \\(10^{-10}\\).  For "
+      + "the Freundlich isotherm Treybal gives the condition of least total adsorbent in two "
+      + "stages in closed form (his Eq. 11.13); the page's search satisfies it (held by "
+      + "gui/tests/batchAdsorption.test.ts).  The stages here use fresh adsorbent.",
     derivation: [
-      { step: "Crossflow: stage k receives the liquid from stage k − 1 and its own fresh "
-          + "mass M_k; each stage is the single-stage problem of step 1:",
+      { step: "Stage k receives the liquid from stage k − 1 and its own fresh mass M_k; each "
+          + "stage is the single-stage problem:",
         eq: String.raw`V\,(c_{k-1} - c_k) = M_k\, q^{*}(c_k), \qquad \sum_k M_k = M` },
-      { step: "Countercurrent: one solid stream of mass M through all N stages, entering "
-          + "fresh at stage N.  A balance on stage k, with q_{N+1} = 0:",
-        eq: String.raw`V\,(c_{k-1} - c_k) = M\,\left(q_k - q_{k+1}\right), \qquad q_k = q^{*}(c_k)` },
-      { step: "Given c_N, these give c_{N−1}, ..., c_0 one after another.  The page "
-          + "bisects on c_N until the c_0 they return is the declared one.  For a linear "
-          + "isotherm and two stages, with a = M K/V:",
-        eq: String.raw`\frac{c_2}{c_0}\Big|_\mathrm{cross} = \frac{1}{(1 + a/2)^2}, \qquad \frac{c_2}{c_0}\Big|_\mathrm{counter} = \frac{1}{1 + a + a^2}` },
+      { step: "For a linear isotherm and two equal stages, with a = M K/V:",
+        eq: String.raw`\frac{c_2}{c_0} = \frac{1}{(1 + a/2)^2}` },
     ],
-    formula: String.raw`\begin{aligned} \text{crossflow:}\quad V c_0 &= V c_N + \sum_{k=1}^{N} M_k\, q_k \\ \text{countercurrent:}\quad V c_0 &= V c_N + M\, q_1 \end{aligned}`,
+    formula: String.raw`V c_0 = V c_N + \sum_{k=1}^{N} M_k\, q_k`,
     where: [
       { sym: "V", means: "volume of solution", unit: "L" },
       { sym: "c_0", means: "concentration of the feed", unit: "mg/L" },
@@ -177,54 +210,99 @@ export const BATCH_STEPS: readonly LessonStep[] = [
       { sym: "c_{k-1}", means: "concentration entering stage k", unit: "mg/L" },
       { sym: "c_N", means: "concentration leaving the last stage", unit: "mg/L" },
       { sym: "c_2", means: "concentration leaving the second of two stages", unit: "mg/L" },
-      { sym: "k", means: "which stage, counted in the direction the liquid moves" },
+      { sym: "k", means: "index of the stage, counted in the direction the liquid moves" },
       { sym: "N", means: "number of stages" },
       { sym: "M", means: "total adsorbent mass", unit: "g" },
-      { sym: "M_k", means: "adsorbent mass in stage k (crossflow only: each stage holds its own share, and every share leaves the system "
-        + "loaded).  In countercurrent the same M passes through every stage and only the "
-        + "solid leaving stage 1 leaves the system, so the overall balance has M q_1, not a sum",
-        unit: "g" },
-      { sym: "q_1", means: "loading on the adsorbent leaving stage 1 (countercurrent)", unit: "mg/g" },
+      { sym: "M_k", means: "adsorbent mass charged to stage k", unit: "g" },
       { sym: "q^{*}(c_k)", means: "the isotherm at the concentration leaving stage k", unit: "mg/g" },
       { sym: "q_k", means: "loading on the adsorbent leaving stage k", unit: "mg/g" },
-      { sym: "q_{k+1}", means: "loading on the adsorbent entering stage k from stage k + 1",
-        unit: "mg/g" },
       { sym: "a", means: "the adsorption factor M K/V of the whole charge" },
       { sym: "K", means: "linear isotherm constant", unit: "L/g" },
     ],
-    note: "How the total is split between two crossflow stages also matters, and the page "
-      + "computes the best split.  For a linear isotherm it is exactly half and half "
-      + "(Limits and sources).  For a "
-      + "favourable Langmuir or Freundlich isotherm it is NOT: the optimum puts more than "
-      + "half in the first stage, and the page prints by how much and what it buys.",
+    note: "The balance error printed with each arrangement is "
+      + "|V c_0 − (V c_N + solute on the solid)|/(V c_0), over the whole arrangement and over "
+      + "each stage, recomputed from the stage states.",
   },
   {
     n: 4,
-    title: "How long it takes: the liquid film",
-    body: "Equilibrium says where the tank ends; it says nothing about when.  The simplest "
-      + "rate model puts the whole resistance in a stagnant film of liquid around each "
-      + "particle.  Across it the solute moves at a rate proportional to the film "
-      + "coefficient k_L (a speed, in m/s), the external area of the particles, and the "
-      + "difference between the bulk concentration c and the concentration c* in "
-      + "equilibrium with the particle's loading.  The particle itself is taken as uniformly "
-      + "loaded -- no gradient inside it -- which is what 'film only' means.  The film "
-      + "coefficient comes from the SHERWOOD number Sh = k_L d/D_AB, the dimensionless film "
-      + "coefficient (d the particle diameter, D_AB the solute's diffusivity in the liquid).  "
-      + "The default Sh = 2 is a sphere in still liquid, so the times printed with it are an "
-      + "upper bound, not a prediction.  For a linear isotherm the equation integrates in "
-      + "closed form; for the others the page integrates it numerically and says so "
-      + "(method in Limits and sources).  That completes the answer to the opening question: "
-      + "dose (step 2), staging (step 3) and a first time (here).  Step 5 asks how far to trust it.",
+    title: "Countercurrent stages",
+    body: "In countercurrent operation one solid stream of mass \\(M\\) passes through all "
+      + "\\(N\\) stages against the liquid: fresh adsorbent meets the liquid of lowest "
+      + "concentration in stage \\(N\\), and the adsorbent leaving stage 1 has last been in "
+      + "contact with the feed.  Only the solid leaving stage 1 leaves the system, so the "
+      + "overall balance has the single term \\(M q_1\\).  With \\(q_{N+1} = 0\\) and "
+      + "\\(q_k = q^{*}(c_k)\\), the stage balances give \\(c_{N-1}, \\ldots, c_0\\) one after "
+      + "another from a trial \\(c_N\\); the page bisects on \\(c_N\\) in the interval 0 to "
+      + "\\(c_0\\) until the inlet concentration returned is the declared \\(c_0\\), and "
+      + "prints the reason in place of a result if the march fails to bracket it.  For the same total mass "
+      + "countercurrent removes more than cross-current, and both more than one stage.  The "
+      + "most the solid can carry is \\(q^{*}(c_0)\\), equilibrium with the feed, reached only "
+      + "with an unlimited number of stages at the least dose; with a larger dose the balance, "
+      + "not the isotherm, sets \\(q_1\\).  In a laboratory or a small plant countercurrent "
+      + "contact of batches is a sequence of tanks in which the solid is carried back one tank "
+      + "after each contact.  The stages here use fresh adsorbent.",
+    derivation: [
+      { step: "A balance on stage k, with one solid stream of mass M entering fresh at stage N "
+          + "(q_{N+1} = 0):",
+        eq: String.raw`V\,(c_{k-1} - c_k) = M\,\left(q_k - q_{k+1}\right), \qquad q_k = q^{*}(c_k)` },
+      { step: "For a linear isotherm and two stages, with a = M K/V, against the two equal "
+          + "cross-current stages:",
+        eq: String.raw`\frac{c_2}{c_0}\Big|_\mathrm{counter} = \frac{1}{1 + a + a^2}, \qquad \frac{c_2}{c_0}\Big|_\mathrm{cross} = \frac{1}{(1 + a/2)^2}` },
+    ],
+    formula: String.raw`V c_0 = V c_N + M\, q_1`,
+    where: [
+      { sym: "V", means: "volume of solution", unit: "L" },
+      { sym: "c_0", means: "concentration of the feed", unit: "mg/L" },
+      { sym: "c_k", means: "concentration leaving stage k", unit: "mg/L" },
+      { sym: "c_{k-1}", means: "concentration entering stage k", unit: "mg/L" },
+      { sym: "c_N", means: "concentration leaving the last stage", unit: "mg/L" },
+      { sym: "c_2", means: "concentration leaving the second of two stages", unit: "mg/L" },
+      { sym: "M", means: "mass of the one solid stream, the same in every stage", unit: "g" },
+      { sym: "q_1", means: "loading on the adsorbent leaving stage 1, the only solid that "
+        + "leaves the system", unit: "mg/g" },
+      { sym: "q_k", means: "loading on the adsorbent leaving stage k", unit: "mg/g" },
+      { sym: "q_{k+1}", means: "loading on the adsorbent entering stage k from stage k + 1",
+        unit: "mg/g" },
+      { sym: "q^{*}(c_k)", means: "the isotherm at the concentration leaving stage k", unit: "mg/g" },
+      { sym: "a", means: "the adsorption factor M K/V" },
+    ],
+  },
+  {
+    n: 5,
+    title: "Uptake rate with external film resistance",
+    body: "Equilibrium fixes the final state of the tank and not the time to reach it.  The "
+      + "simplest rate model places the whole resistance in the liquid film around each "
+      + "particle: the solute crosses it at a rate proportional to the film coefficient "
+      + "\\(k_L\\), to the external area of the particles and to the difference between the "
+      + "bulk concentration \\(c\\) and the concentration \\(c^{*}\\) in equilibrium with the "
+      + "loading of the particle.  The particle is taken as uniformly loaded, with no gradient "
+      + "inside it.  The loading follows from the balance at every instant, so the model is one "
+      + "ordinary differential equation in \\(c\\).  The film coefficient is entered through "
+      + "the Sherwood number \\(\\mathrm{Sh} = k_L d/D_{AB}\\), and the area follows from the "
+      + "mass, the particle density and the diameter of spheres.  As the page evaluates it "
+      + "(gui/src/case/batchAdsorption.ts): for a linear isotherm the equation is integrated "
+      + "in closed form, which is Treybal's Eq. 11.40; for the Langmuir and the Freundlich "
+      + "isotherm it is integrated by fourth-order Runge-Kutta with step doubling (a step is "
+      + "accepted when one step and two half steps agree to \\(10^{-9} c_0\\) for the curve and "
+      + "\\(10^{-10} c_0\\) for the time to a target), and the time to "
+      + "a target is found by bisecting the step in which the target is crossed.  A target at "
+      + "or below the equilibrium concentration lies outside the range of the model: the uptake "
+      + "approaches equilibrium asymptotically, at no finite time, and the page prints that reason in "
+      + "place of a time.  The default \\(\\mathrm{Sh} = 2\\) is a "
+      + "sphere in a stagnant liquid, the lower bound of the film coefficient: the times "
+      + "computed with it are upper bounds for a stirred tank, in which Sh is of the order of "
+      + "tens to a hundred for particles of a fraction of a millimetre (Limits and sources).  "
+      + "The rate model uses fresh adsorbent.",
     derivation: [
       { step: "The rate across the film, for the whole tank:",
         eq: String.raw`-V\,\frac{\mathrm{d}c}{\mathrm{d}t} = V\, k_L\, a\, (c - c^{*}), \qquad c^{*} = \frac{q}{K}` },
-      { step: "The balance of step 1 with fresh adsorbent gives q at every instant, so "
-          + "c* is a function of c alone:",
+      { step: "The balance with fresh adsorbent gives q at every instant, so c* is a function "
+          + "of c alone (written here for the linear isotherm):",
         eq: String.raw`q = \frac{V\,(c_0 - c)}{M} \;\Rightarrow\; c^{*} = \alpha\,(c_0 - c), \quad \alpha = \frac{V}{M K}` },
       { step: "Substituting, with β = 1 + α, the equation is linear in c:",
         eq: String.raw`\frac{\mathrm{d}c}{\mathrm{d}t} = -k_L a\,\left(\beta c - \alpha c_0\right)` },
       { step: "Separate and integrate from c(0) = c_0; as t grows, c tends to α c_0/β, "
-          + "which is the equilibrium c_0 V/(V + M K) of step 1:",
+          + "which is the single-stage equilibrium c_0 V/(V + M K):",
         eq: String.raw`c(t) = \frac{c_0}{\beta}\left[ e^{-k_L a \beta t} + \alpha \right]` },
       { step: "The film coefficient from a Sherwood number, and the external area per "
           + "volume of liquid of M grams of spheres of diameter d and particle density ρ_p:",
@@ -238,7 +316,7 @@ export const BATCH_STEPS: readonly LessonStep[] = [
       { sym: "\\mathrm{d}c/\\mathrm{d}t", means: "rate of change of the bulk concentration",
         unit: "mg/(L s)" },
       { sym: "\\mathrm{d}c", means: "change of the bulk concentration", unit: "mg/L" },
-      { sym: "\\mathrm{d}t", means: "the time step it happens in", unit: "s" },
+      { sym: "\\mathrm{d}t", means: "the time interval in which it occurs", unit: "s" },
       { sym: "t", means: "time since the adsorbent was added", unit: "s" },
       { sym: "k_L", means: "film mass-transfer coefficient", unit: "m/s" },
       { sym: "a", means: "external area of the particles per volume of liquid", unit: "1/m" },
@@ -249,8 +327,8 @@ export const BATCH_STEPS: readonly LessonStep[] = [
       { sym: "K", means: "linear isotherm constant", unit: "L/g" },
       { sym: "c_0", means: "initial concentration", unit: "mg/L" },
       { sym: "M", means: "adsorbent mass", unit: "g, or kg in k_L a" },
-      { sym: "\\alpha", means: "V/(M K): how much solute the liquid can hold against how "
-        + "much the solid can, at one concentration" },
+      { sym: "\\alpha", means: "V/(M K): the solute capacity of the liquid over that of the "
+        + "solid, at one concentration" },
       { sym: "\\beta", means: "1 + α" },
       { sym: "e", means: "the base of natural logarithms" },
       { sym: "\\ln", means: "natural logarithm" },
@@ -258,32 +336,39 @@ export const BATCH_STEPS: readonly LessonStep[] = [
         + "stagnant liquid, which is a lower bound for a stirred tank" },
       { sym: "D_{AB}", means: "molecular diffusivity of the solute in the liquid", unit: "m²/s" },
       { sym: "d", means: "particle diameter", unit: "m" },
-      { sym: "\\rho_p", means: "PARTICLE density: the mass of a particle over its own volume, "
-        + "pores included -- not the density of the solid skeleton and not the bulk "
-        + "density of a packed heap", unit: "kg/m³" },
+      { sym: "\\rho_p", means: "particle density: the mass of a particle over its own volume, "
+        + "pores included; not the density of the solid skeleton and not the bulk "
+        + "density of a packed bed", unit: "kg/m³" },
       { sym: "d^2", means: "the square of the diameter", unit: "m²" },
     ],
-    note: "With Sh fixed, k_L a is proportional to 1/d², so every time on this page "
-      + "scales as d²: twice the diameter, four times as long, for all three isotherms.  It is "
-      + "the still-liquid result; the stirred-tank case is in Limits and sources.",
+    note: "With Sh fixed, k_L a is proportional to 1/d², so every time computed here scales "
+      + "as d² for all three isotherms: the diameter enters only through k_L a.  This is the "
+      + "stagnant-liquid result.  In a stirred tank Sh itself rises with d and the time rises "
+      + "nearer d^1.2 (Limits and sources).",
   },
   {
-    n: 5,
-    title: "What the film model leaves out: diffusion inside the particle",
-    body: "The time of step 4 assumes film-only.  An adsorbent particle is "
-      + "porous, and the solute must diffuse through its pores to reach most of its surface.  "
-      + "That is a second resistance, in series with the film, and step 4 sets it to zero.  The "
-      + "mass-transfer Biot number Bi = k_L R_p/D_e (R_p the particle radius, D_e the effective "
-      + "pore diffusivity: the diffusivity of the solute inside the pores, averaged over the "
-      + "particle) compares the particle's resistance with the film's.  Glueckauf's "
-      + "linear-driving-force approximation makes the ratio of the two resistances Bi/5 (Limits "
-      + "and sources).  When that ratio is small the film model is fine; when it is not, the "
-      + "film-only times on this page are too short.  D_e is an input the page cannot "
-      + "know: it is marked as an assumption.  With the film coefficient from the Sherwood "
-      + "number, the diameter cancels and Bi = (Sh/2) D_AB/D_e: it does not depend on the "
-      + "particle size, and at Sh = 2 it is D_AB/D_e, larger than 1 for any porous particle "
-      + "because diffusion in pores is slower than in free liquid.  So at Sh = 2 the "
-      + "internal resistance is never negligible.",
+    n: 6,
+    title: "Intraparticle resistance and the Biot number",
+    body: "An adsorbent particle is porous, and the solute diffuses through its pores to reach "
+      + "most of its surface.  This is a second resistance, in series with the film, which the "
+      + "film model sets to zero.  The mass-transfer Biot number "
+      + "\\(\\mathrm{Bi} = k_L R_p/D_e\\) compares the two, with \\(R_p\\) the particle radius "
+      + "and \\(D_e\\) the effective diffusivity of the solute in the pores, on the whole "
+      + "cross-section of the particle.  Glueckauf's linear-driving-force approximation "
+      + "replaces the diffusion in a sphere by a second film of coefficient \\(5 D_e/R_p\\), so "
+      + "the ratio of the internal resistance to the film's is \\(\\mathrm{Bi}/5\\).  The page "
+      + "evaluates Bi and Bi/5 and marks the film model as unreliable when Bi/5 exceeds 0.1, "
+      + "the internal resistance then adding more than 10 % to the film's; the film-only times "
+      + "are then too short.  The page does not integrate the diffusion equation inside the "
+      + "particle.  \\(D_e\\) is an input and is marked as an assumption.  With the film "
+      + "coefficient from the Sherwood number the diameter cancels, "
+      + "\\(\\mathrm{Bi} = (\\mathrm{Sh}/2) D_{AB}/D_e\\): at fixed Sh the Biot number is "
+      + "independent of the particle size, and at \\(\\mathrm{Sh} = 2\\) it equals "
+      + "\\(D_{AB}/D_e\\), which exceeds 1 for a porous particle because diffusion in the pores "
+      + "is slower than in the free liquid.  At \\(\\mathrm{Sh} = 2\\) the internal resistance "
+      + "is therefore never negligible.  The two approximations of the film model act in "
+      + "opposite senses: \\(\\mathrm{Sh} = 2\\) understates the film coefficient of a stirred "
+      + "tank, and the omission of the pores overstates the rate inside the particle.",
     derivation: [
       { step: "The two resistances in series, per unit of external area (Glueckauf):",
         eq: String.raw`\frac{1}{k_\mathrm{ov}} = \frac{1}{k_L} + \frac{R_p}{5\, D_e}` },
@@ -298,29 +383,76 @@ export const BATCH_STEPS: readonly LessonStep[] = [
       { sym: "k_L", means: "film mass-transfer coefficient", unit: "m/s" },
       { sym: "R_p", means: "particle radius, d/2", unit: "m" },
       { sym: "D_e", means: "effective diffusivity in the pores, on the whole particle "
-        + "cross-section (an assumption the student declares)", unit: "m²/s" },
+        + "cross-section (a declared assumption)", unit: "m²/s" },
       { sym: "k_\\mathrm{ov}", means: "overall coefficient of film and particle in series",
         unit: "m/s" },
       { sym: "\\mathrm{Sh}", means: "Sherwood number" },
       { sym: "D_{AB}", means: "molecular diffusivity of the solute in the liquid", unit: "m²/s" },
     ],
-    note: "Two errors in the "
-      + "film-only model point opposite ways -- Sh = 2 under-rates the film, and leaving out "
-      + "the pores over-rates the particle -- and the Biot number says which dominates.  "
-      + "The page does not solve the diffusion equation inside the particle.",
+    note: "In a stirred tank Sh rises with the particle diameter, and Bi with it: larger "
+      + "particles are further under internal control.",
   },
   {
-    n: 6,
-    title: "Limits, and where to go next",
-    body: "Everything here rests on an isotherm measured at one temperature, for one solute, in a "
-      + "perfectly mixed tank; the kinetics rest on a stagnant film that a real impeller will "
-      + "beat, and a uniformly loaded particle.  The continuous alternative to a stirred tank is a packed bed, where the "
-      + "adsorbent stays put and a concentration front moves through it.",
+    n: 7,
+    title: "Solid-phase linear driving force: the engine's batch adsorber",
+    body: "Choupo's engine has a batch adsorber, the unit `batchAdsorber` "
+      + "(src/unitOperations/batch/BatchAdsorber.H), and it differs from the tank of this "
+      + "chapter in phase, in isotherm and in rate law.  It is a closed, isothermal vessel in "
+      + "which an ideal-gas headspace of fixed volume stands over a mass of adsorbent.  The "
+      + "partial pressure of each species follows from the ideal-gas law; the equilibrium "
+      + "loading \\(q_i^{*}(T, p)\\) is read from the adsorbent's isotherm records, of the "
+      + "types `henry` and `langmuir` (src/thermo/adsorbent/IsothermModel.cpp), competitive "
+      + "between species; and the rate is a linear driving force written in the solid, "
+      + "\\(\\mathrm{d}q_i/\\mathrm{d}t = k_i (q_i^{*} - q_i)\\).  The state integrated is the "
+      + "loading; the gas inventory is reconstructed at every evaluation from the constant "
+      + "total of each species, so the species balance closes by construction.  The rate "
+      + "constant \\(k_i\\) is not computed from a diffusivity or a film coefficient: it is "
+      + "declared in the case (`operation.kLDF`) with its basis, scope and source, and a "
+      + "species with an isotherm must carry a declared rate constant for the run to start.  The "
+      + "engine's adsorption is gas-phase only, with Henry and Langmuir isotherms, which is why this "
+      + "chapter's numbers are the page's.  The page's film model writes the driving force in the "
+      + "fluid, \\(c - c^{*}(q)\\), integrates the concentration and takes the loading from "
+      + "the balance.  For a linear isotherm the two rate laws are the same equation: the "
+      + "film model is a linear driving force in the solid with \\(k = \\alpha\\, k_L a\\).  For a "
+      + "curved isotherm they differ, because \\(c - c^{*}(q)\\) and \\(q^{*}(c) - q\\) are no "
+      + "longer proportional.",
+    derivation: [
+      { step: "The engine's vessel: partial pressure, rate and closure for species i:",
+        eq: String.raw`p_i = \frac{n_i R_g T}{V_g}, \qquad \frac{\mathrm{d}q_i}{\mathrm{d}t} = k_i\,\left(q_i^{*} - q_i\right), \qquad n_i + m\, q_i = n_{\mathrm{tot},i}` },
+      { step: "The page's film model, with the balance −V dc = M dq and a linear isotherm "
+          + "c* = q/K:",
+        eq: String.raw`M\,\frac{\mathrm{d}q}{\mathrm{d}t} = V\, k_L a\left(c - \frac{q}{K}\right) = \frac{V\, k_L a}{K}\,\left(K c - q\right)` },
+    ],
+    formula: String.raw`\frac{\mathrm{d}q}{\mathrm{d}t} = k\,\left(q^{*} - q\right), \qquad k = \alpha\, k_L a = \frac{V}{M K}\, k_L a`,
+    where: [
+      { sym: "p_i", means: "partial pressure of species i in the headspace", unit: "Pa" },
+      { sym: "n_i", means: "amount of species i in the gas", unit: "mol" },
+      { sym: "R_g", means: "gas constant", unit: "J/(mol K)" },
+      { sym: "T", means: "temperature of the vessel, held by the jacket", unit: "K" },
+      { sym: "V_g", means: "volume of the gas headspace", unit: "m³" },
+      { sym: "q_i", means: "loading of species i on the adsorbent", unit: "mol/kg" },
+      { sym: "q_i^{*}", means: "equilibrium loading of species i at T and the partial "
+        + "pressures", unit: "mol/kg" },
+      { sym: "\\mathrm{d}q_i/\\mathrm{d}t", means: "rate of change of that loading",
+        unit: "mol/(kg s)" },
+      { sym: "\\mathrm{d}q_i", means: "change of the loading of species i", unit: "mol/kg" },
+      { sym: "k_i", means: "linear-driving-force rate constant of species i, declared in the "
+        + "case", unit: "1/s" },
+      { sym: "m", means: "mass of adsorbent in the vessel", unit: "kg" },
+      { sym: "n_{\\mathrm{tot},i}", means: "total amount of species i, gas and adsorbed, "
+        + "constant in the closed vessel", unit: "mol" },
+      { sym: "\\mathrm{d}q/\\mathrm{d}t", means: "rate of change of the loading in the liquid "
+        + "tank of this chapter", unit: "mg/(g s)" },
+      { sym: "\\mathrm{d}q", means: "change of the loading", unit: "mg/g" },
+      { sym: "k", means: "solid-phase rate constant equivalent to the film model, linear "
+        + "isotherm only", unit: "1/s" },
+      { sym: "q^{*}", means: "the isotherm at the bulk concentration, K c", unit: "mg/g" },
+    ],
     leadsTo: {
       tool: "breakthrough", toolLabel: "Adsorption breakthrough",
       stepTitle: "The S-shaped breakthrough curve",
-      body: "The fixed bed: the same isotherm, used continuously, and why the bed is not "
-        + "saturated when the solute first appears at its outlet.",
+      body: "The fixed bed, the continuous alternative to the stirred tank: the adsorbent is "
+        + "held in a column and a concentration front moves through it.",
     },
   },
 ];
@@ -328,42 +460,42 @@ export const BATCH_STEPS: readonly LessonStep[] = [
 export const BATCH_LIMITS: readonly LessonLimit[] = [
   {
     id: "numerics",
-    title: "How the page solves the equations.",
-    body: "The crossing of the operating line and the isotherm (step 1) is found by bisection, "
-      + "the same way for all three isotherms: the gap between the balance and the isotherm is "
-      + "positive at c = 0 and negative at the largest concentration the balance allows, so the "
-      + "crossing is bracketed and halving the bracket always closes on it.  The uptake "
-      + "equation of step 4 for the Langmuir and Freundlich isotherms is integrated by "
-      + "fourth-order Runge-Kutta with step doubling.  The tests check that every time scales "
-      + "as d² at fixed Sh, for all three isotherms, to 1e-6.",
+    title: "Numerical methods of the page.",
+    body: "The intersection of the operating line and the isotherm is found by bisection, "
+      + "the same way for all three isotherms: the residual of the balance is positive at "
+      + "c = 0 and negative at the largest concentration the balance allows, so the root is "
+      + "bracketed and halving the bracket converges on it.  The film uptake equation for the "
+      + "Langmuir and Freundlich isotherms is integrated by fourth-order Runge-Kutta with step "
+      + "doubling.  The tests check that every time scales as d² at fixed Sh, for all three "
+      + "isotherms, to 1e-6.",
   },
   {
     id: "best-split",
-    title: "The best split of two crossflow stages, and what countercurrent means in a laboratory.",
+    title: "Division of the adsorbent between two cross-current stages.",
     body: "For a linear isotherm, with f the share of the adsorbent in stage 1, "
       + "c_2/c_0 = 1/[(1 + a f)(1 + a(1 − f))], which is smallest at f = 1/2.  Countercurrent "
       + "in a laboratory or a small plant is a sequence of batches with the solid carried back "
-      + "one tank each time.  A target at or below the floor of step 2 is refused by name "
-      + "rather than clipped to it: clipping would print a dose for a removal the student did "
-      + "not ask for.",
+      + "one tank each time.  A target at or below the equilibrium limit of a pre-loaded "
+      + "adsorbent is refused with the reason stated rather than replaced by the limit: a "
+      + "dose would otherwise be printed for a removal other than the one specified.",
   },
   {
     id: "dose-shapes",
-    title: "Why the dose curves differ in shape.",
+    title: "Shape of the dose curve.",
     body: "Langmuir has a linear limit at low c, so its last decades climb nearly as steeply as "
       + "the linear case; Freundlich with n < 1 stays curved at low c and climbs more gently.",
   },
   {
     id: "countercurrent-limit",
-    title: "The most a countercurrent solid can carry.",
+    title: "Maximum loading of a countercurrent solid.",
     body: "With N stages the solid that leaves stage 1 is in equilibrium with the liquid leaving "
-      + "stage 1 (q*(c_1)), and the most it can ever carry is q*(c_0), equilibrium with the FEED.  "
+      + "stage 1 (q*(c_1)), and the most it can ever carry is q*(c_0), equilibrium with the feed.  "
       + "It reaches that only with an unlimited number of stages and the least possible dose; "
       + "with more adsorbent than that, the balance, not the isotherm, sets q_1.",
   },
   {
     id: "glueckauf",
-    title: "The internal film of Glueckauf.",
+    title: "Glueckauf's internal film.",
     body: "The linear-driving-force approximation for a sphere treats the inside of the particle "
       + "as a second film of coefficient 5 D_e/R_p, in series with the external one, "
       + "1/k_ov = 1/k_L + R_p/(5 D_e).  In a stirred tank Sh is larger than 2 and grows with the "
@@ -383,48 +515,47 @@ export const BATCH_LIMITS: readonly LessonLimit[] = [
   },
   {
     id: "mixed",
-    title: "A perfectly mixed tank.",
+    title: "Perfect mixing.",
     body: "The bulk liquid has one concentration everywhere; every particle sees it.",
   },
   {
     id: "sherwood",
-    title: "Sh = 2 is a bound, not a stirred tank.",
-    body: "Sh = 2 is a sphere in a liquid that does not move, and it is the DEFAULT only "
+    title: "Sherwood number of a stirred tank.",
+    body: "Sh = 2 is a sphere in a liquid that does not move, and it is the default only "
       + "because it is the one value that needs no impeller.  In a stirred tank the film "
       + "coefficient is far larger -- Sh of tens to about a hundred for particles of a "
       + "fraction of a millimetre -- and depends on the power per volume and the particle "
-      + "size; with that dependence the time grows nearer d^1.2 than d² (the still-liquid "
-      + "result of step 4).  Sources: Treybal, Eq. 11.29 (particles under 2 mm: Sh − 2 grows as d^0.83, "
+      + "size; with that dependence the time grows nearer d^1.2 than d² (the stagnant-liquid "
+      + "result of the film model).  Sources: Treybal, Eq. 11.29 (particles under 2 mm: Sh − 2 grows as d^0.83, "
       + "so k_L falls as d^−0.17) gives Sh of about 50 for 0.5 mm particles at 1 kW/m³ in "
       + "water (Re_p about 40, Sc 1000, Treybal's vessel-ratio factor about 0.85; his own "
       + "worked agitated-vessel example, 1.4 mm particles at Sc 1586, gives 59.8); Seader's Example 15.10 measured k_L = 5×10⁻⁵ m/s, "
       + "Sh about 75; Harriott 1962 measured it.  The times at Sh = 2 are "
-      + "therefore more than ten times too long for a well-stirred tank; the "
-      + "page lets the Sherwood number be declared instead of taken as 2, and a student who "
-      + "means a stirred tank should declare it.",
+      + "therefore more than ten times too long for a well-stirred tank; the Sherwood number "
+      + "is an input of the page, and a stirred tank is described by declaring its value.",
   },
   {
     id: "no-pores",
-    title: "No diffusion inside the particle.",
+    title: "Diffusion inside the particle.",
     body: "The page flags, by the Biot number, when the film-only model is unreliable; it "
       + "does not solve the diffusion inside the particle.",
   },
   {
     id: "no-engine",
-    title: "This page's arithmetic, not the engine's.",
-    body: "Choupo's engine has a batch adsorber and a fixed bed, but both contact a GAS with "
+    title: "The page's arithmetic, not the engine's.",
+    body: "Choupo's engine has a batch adsorber and a fixed bed, but both contact a gas with "
       + "the adsorbent, in partial pressure, with Henry or Langmuir isotherms; it has no "
       + "liquid-phase adsorption and no Freundlich model.  Every number here is computed "
       + "by this page, in the browser, from the formulas written on it.",
   },
 ];
 
-/** The questions at the foot of the page (DEV.md 4c C158): drafts for
- *  Vitor's review, each testing a step and naming it. */
+/** The problems at the foot of the chapter: optional, each naming the section
+ *  it draws on.  The ids are kept from the earlier page. */
 export const BATCH_QUIZ: readonly QuizQuestion[] = [
   {
     id: "operating-line", steps: [1],
-    q: "On the loading-against-concentration plot of a stirred tank, where does the final state lie?",
+    q: "On the plot of loading against concentration for a stirred tank, where does the final state lie?",
     options: [
       "Anywhere on the isotherm, whatever the dose",
       "Where the straight operating line of slope -V/M from the starting state crosses the isotherm",
@@ -432,41 +563,41 @@ export const BATCH_QUIZ: readonly QuizQuestion[] = [
       "On the operating line only, because the isotherm applies to flows, not tanks",
     ],
     correct: 1,
-    feedback: "What the liquid loses the solid gains, which is a straight line "
-      + "falling with slope -V/M from the starting state; the end state must "
-      + "also lie on the isotherm, so it is where the two cross (step 1).",
+    feedback: "The solute lost by the liquid is gained by the solid, which is a straight line "
+      + "of slope -V/M from the starting state; the final state must also lie on the "
+      + "isotherm, so it is the intersection of the two.",
   },
   {
     id: "last-percent", steps: [2],
-    q: "Why does the adsorbent dose climb steeply as the target removal approaches 100 %?",
+    q: "Why does the adsorbent dose rise steeply as the specified removal approaches 100 %?",
     options: [
       "The solute still to be removed grows enormously",
-      "The loading reachable at the low final concentration falls towards zero, so each kilogram does less",
+      "The loading reachable at the low final concentration falls towards zero, so each kilogram removes less",
       "The isotherm becomes unfavourable at high removal",
       "Film resistance grows with removal",
     ],
     correct: 1,
-    feedback: "The solute left to remove grows only a little, but q* at the "
-      + "final, low concentration falls towards zero, so every kilogram of "
-      + "adsorbent does less and the dose climbs (step 2).",
+    feedback: "The solute to be removed approaches a finite amount, but q* at the final, low "
+      + "concentration falls towards zero, so each kilogram of adsorbent removes less and "
+      + "the dose rises.",
   },
   {
-    id: "staging", steps: [3],
-    q: "In countercurrent contacting, where does fresh adsorbent meet the liquid?",
+    id: "staging", steps: [4],
+    q: "In countercurrent contacting, which liquid does the fresh adsorbent meet?",
     options: [
       "The feed, where the concentration is highest",
-      "The cleanest liquid, in the last stage",
+      "The liquid of lowest concentration, in the last stage",
       "Every stage in equal share",
       "It never meets fresh liquid",
     ],
     correct: 1,
-    feedback: "Fresh adsorbent meets the cleanest liquid in the last stage, "
-      + "while loaded adsorbent meets the fresh feed in the first stage, where "
-      + "the driving concentration is highest (step 3).",
+    feedback: "Fresh adsorbent meets the liquid of lowest concentration in the last stage, "
+      + "and the loaded adsorbent meets the feed in the first stage, where the concentration "
+      + "is highest.",
   },
   {
-    id: "time-vs-equilibrium", steps: [4, 5],
-    q: "An isotherm tells you where the tank ends.  What does the film-only model of the page add, and what does it leave out?",
+    id: "time-vs-equilibrium", steps: [5, 6],
+    q: "The isotherm fixes the final state of the tank.  What does the film-only rate model add, and what does it omit?",
     options: [
       "It gives the time, but sets diffusion inside the particle to zero",
       "It gives the time and all internal diffusion, but not the final state",
@@ -474,9 +605,8 @@ export const BATCH_QUIZ: readonly QuizQuestion[] = [
       "It shows that the time does not depend on particle diameter",
     ],
     correct: 0,
-    feedback: "Equilibrium says where the tank ends, not when.  The film-only "
-      + "model puts the whole resistance in the liquid film around a uniformly "
-      + "loaded particle (step 4); the pore diffusion in series with it is "
-      + "what step 5 compares through the Biot number. "
+    feedback: "Equilibrium fixes the final state, not the time to reach it.  The film-only "
+      + "model places the whole resistance in the liquid film around a uniformly loaded "
+      + "particle; the pore diffusion in series with it is what the Biot number compares.",
   },
 ];
