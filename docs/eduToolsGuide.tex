@@ -530,277 +530,149 @@ computed efficiency, and \emph{Distillation column, Wang-Henke bubble-point}
 efficiency.}
 
 % ---------------------------------------------------------------------
-\subsection{Absorption: the Kremser shortcut, judged}\label{sec:edu-kremser}
-The first chapter (\emph{Stages}) of the \emph{Absorption and extraction} family (\code{family=absorption-extraction}:
-\emph{Stages}, \emph{Height}, \emph{Units}, \emph{Extraction}), every chapter on the family skeleton with a ten-minute lead.
+\subsection*{The Absorption and extraction family \quad(\code{family=absorption-extraction})}
+Absorption and extraction is read as one family of four chapters, in a handbook's order: \emph{Stages} (\code{kremser}),
+\emph{Height} (\code{transfer-unit}), \emph{Coefficients} (\code{one-flux-many-units}) and \emph{Extraction} (\code{hunter-nash}); the
+order is a suggestion, not a lock.  Since 2026-12-06 they are handbook chapters (\file{docs/design/c535-handbook-chapter.md}): the
+opening paragraph is the summary, the figure and its controls follow at once, one section per quantity or method titled by it, worked
+examples where the quantity is defined, optional problems last, and nothing waits for an answer.
 
-
+\subsection{Stagewise absorption and stripping \quad(\code{tool=kremser})}\label{sec:edu-kremser}
+Counter-current gas absorption and stripping on ideal stages, written as a handbook chapter with a live engine.  The page is the
+\emph{Stages} chapter of the \emph{Absorption and extraction} family (\code{family=absorption-extraction}).  Its opening paragraph is the
+chapter's summary: the equilibrium line $y = Kx$ with $K = H(T)/P$ (Henry's law), the operating line of slope $L/V$, the absorption factor
+$A = L/(KV)$ and the stripping factor $S = KV/L$, the Kremser equation, and one engine comparison: the fraction absorbed by the Kremser
+equation at the engine's $A$ and $N$ beside the fraction of the engine's stage-by-stage solution.  The figure and its controls come next,
+drawn by the engine at once for the case \code{steady/absorption/absorber01\_NH3\_water} (ammonia absorbed from nitrogen by water, six
+values set by the reader: the number of ideal stages, the three feed flows and the two feed temperatures): the $x$--$y$ diagram with the
+equilibrium line at the gas feed temperature and the stage and passing-stream points of the engine's profile, or the Kremser curves of
+fraction absorbed against $N$ with the engine's result on them, or the stage profile.  Then one section per quantity or method, titled by
+it: counter-current absorber, equilibrium line (Henry's law), operating line, minimum liquid-to-gas ratio, absorption factor and stripping
+factor, Kremser equation for the fraction absorbed, Kremser equation for the number of ideal stages, stripping, stagewise solution with
+an energy balance, validity of the straight-line solution.  Each section gives the definition, the relation with its units as the
+\code{absorber} unit evaluates it, and its validity.  Where the engine's relation is not the textbook's, both are given and named: the
+stage balances are written with the total flows of the two entering streams, held constant, where the textbook uses solute-free flows
+and mole ratios; $K$ on a stage is Henry's constant at the stage temperature over the column pressure, at the compositions of the feeds,
+while the published $K$ and $A$ are taken at the gas feed temperature; the published recovery is $1 - y_1/y_{N+1}$, where the Kremser
+fraction is referred to $K x_0$; the solute and energy balances are two tridiagonal systems solved in turn with constant heat-capacity
+flows of the solvent and the feed gas, an adiabatic column and a non-volatile solvent; the Kremser equation itself, the minimum
+liquid-to-gas ratio $K\varphi$ and the stage-count form are the page's arithmetic, marked as such.  Nine worked examples stand where
+their quantity is defined, all from the live engine run: the fraction absorbed and the four streams, the equilibrium ratio at the feed
+temperature beside the stage compositions, the solute balance over the column, the minimum liquid-to-gas ratio, the absorption and
+stripping factors of every species of the gas feed, the Kremser fraction against the stage-by-stage one, the number of stages by the
+Kremser equation, the temperature profile, and the single absorption factor that reproduces the engine's result.  Four problems,
+optional, come last, before the limits and the references.  Nothing waits for an answer, and every number carries its origin mark.
 \declaredanchor{ch:absorber}
 
-\subsubsection*{The question}
-
-\emph{A gas carrying a soluble solute is washed counter-currently with a
-lean solvent.  How much of the solute do $N$ stages recover --- and does
-the one-line shortcut agree with what the column actually does?}
-
-\subsubsection*{What to vary, what to watch}
-
-The construction has two halves and the lesson is in the gap between them.
-The curve is the Kremser closed form, recovery against $N$ at the
-absorption factor $A = L/(KV)$ the engine published.  The point is the
-engine's own stagewise recovery for the column that was solved.  The chip
-between them is the labelled deviation.
-
-\begin{tryit}
-Start from the witness (an ammonia/water absorber, six stages, both feeds
-at $298.15$~K).  Now raise the ammonia in the gas feed, step by step, and
-watch \emph{two} chips together: \code{dT\_rise} climbing as more heat of
-absorption is released, and the deviation between the shortcut and the
-column growing with it.  Then put the ammonia back and raise the solvent
-flow instead: $A$ rises, recovery rises, and the deviation shrinks.
-\end{tryit}
-
-\begin{itemize}[leftmargin=*,nosep]
-  \item \textbf{Stages $N$} --- the knob students reach for first.  Watch
-        how quickly the curve flattens: past a handful of stages, more
-        stages buy very little.
-  \item \textbf{Solvent flow $L$} --- the knob that actually moves the
-        answer, because it moves $A$.
-  \item \textbf{Solute feed flow} --- the knob that breaks the shortcut,
-        by making the column non-isothermal.
-  \item \textbf{Feed temperatures} --- both of them, gas and solvent, with
-        the \code{nonIsothermal} flag and \code{dT\_rise} as the readout.
-\end{itemize}
-
-\subsubsection*{The misconception the construction exposes}
-
-\begin{pitfall}
-\textbf{That the deviation is an error.}  A student who has only met the
-closed form reads any gap between shortcut and simulator as a defect ---
-a bad $K$, a loose tolerance, a bug.  It is neither.  Kremser assumes
-\emph{one constant} $A$, which means a straight operating line and a
-straight equilibrium line, which means an isothermal column.  Absorption
-is exothermic.  The solvent heats as it descends, $K$ rises with
-temperature, and $A = L/(KV)$ therefore \emph{falls} exactly where the
-column is doing its work.  The engine re-evaluates $K$ stage by stage; the
-shortcut cannot.  The gap is the assumption failing, and it is real.
-\end{pitfall}
-
-The direction matters as much as the size, and it is the part worth
-labouring: for a soluble, exothermic solute the isothermal Kremser is
-\emph{optimistic}.  It promises recovery the column will not deliver.  A
-shortcut that erred the other way would merely be conservative; this one
-sends you to site with a column that underperforms.
-
-A second confusion, milder but persistent:
-
-\begin{itemize}[leftmargin=*,nosep,topsep=4pt]
-  \item \textbf{That $A > 1$ settles the matter.}  $A$ is a ratio of two
-        slopes, not a pass mark.  At $A$ barely above one, recovery
-        approaches its ceiling so slowly that no realistic stage count
-        gets there; at $A$ comfortably above one, a few stages do almost
-        everything.  The curve makes the difference between those two
-        situations obvious in a way that the inequality $A > 1$ never can.
-\end{itemize}
-
-\subsubsection*{What the picture does not say}
-
-\begin{itemize}[leftmargin=*,nosep]
-  \item \textbf{The $A$ on the chip is a single number for a column whose
-        $K$ varies.}  It is evaluated at the feed temperature.  That is
-        precisely why the two sides of the deviation chip are not the same
-        calculation --- and precisely what makes the chip informative.
-  \item \textbf{Absorbers only.}  A stripper publishes a stripping factor
-        $S = KV/L$ and a temperature \emph{drop}, not these keys, so it
-        does not activate this tool.  That is a correct refusal, not a
-        missing feature: the mirrored construction is a different lesson.
-  \item \textbf{Stages are theoretical.}  No packing height, no HETP, no
-        tray efficiency, no flooding.
-  \item \textbf{No solvent circuit.}  The lean solvent arrives lean.  A
-        real plant regenerates it, and the regenerator's residual solute
-        sets a floor on the recovery that no stage count can beat.  That
-        loop is not on this diagram.
-\end{itemize}
-
-\subsubsection*{Where the derivation lives}
-
-\derivation{Theory Guide, \emph{Absorber and stripper: the counter-current
-cascade} (\theorydest{ch:absorber}).  The absorption factor
-$A_i = L/(K_i V)$ and the tridiagonal stage system are in \emph{The
-counter-current cascade and the absorption factor}; the reason the engine
-does not use the closed form, and the temperature bulge that makes the
-isothermal shortcut optimistic, are in \emph{Why the energy balance
-matters}.}
-
 % ---------------------------------------------------------------------
-\subsection{Why the transfer unit was invented: $Z = H_{OG}N_{OG}$}\label{sec:edu-transfer-unit}
-
+\subsection{Height of a packed column: transfer units \quad(\code{tool=transfer-unit})}\label{sec:edu-transfer-unit}
+The height of a packed column in countercurrent gas-liquid contact, written as a handbook chapter with a live engine.  Its opening
+paragraph is the chapter's summary: $Z = H_{OG}N_{OG}$, with $H_{OG} = G/(K_y a)$ the height of an overall gas-phase transfer unit and
+$N_{OG} = \int \mathrm{d}y/(y-y^*)$ the number of them, and one number at the values of the controls.  The figure comes next, drawn at
+once: Colburn's $N_{OG}$ against the absorption factor $A = L/(mG)$ at the set recovery $R$, with the line $A = R$ where it diverges, and
+three controls (recovery, absorption factor, $H_{OG}$).  Then one section per quantity, titled by it: the differential balance and the
+transfer unit; the film coefficients and the overall coefficient, $1/K_y = 1/k_y + m/k_x$ and $H_{OG} = H_G + \lambda H_L$; the number of
+transfer units for straight lines, by the log-mean driving force and by Colburn's equation; the minimum liquid rate, $A_{\min} = R$; the
+dependence of the height of a transfer unit on the flows; HETP and its relation to $H_{OG}$; the packed column of the engine.  Each
+section gives the definition, the relation with its units and its validity, as the engine evaluates it.  Where the engine's relation is
+not the textbook's, both are given and named: the film heights are $H_G = u_{Gs}/(k_G a_e)$ and $H_L = u_{Ls}/(k_L a_e)$, on superficial
+velocities, velocity coefficients and the effective area of the packing correlation; the slope $m$ in $\lambda = mV/L$ is the local
+derivative of $y^*(x)$ at each segment's bulk liquid; the KPI \code{HETP} is the bed height over the Fenske stages between the liquids
+at the two ends of the bed, while the packing models return the point value $H_{OG}\ln\lambda/(\lambda-1)$; the rate-based bed solves the
+two films with the interface compositions as unknowns and publishes $H_G$, $H_L$ and $H_{OG}$ after convergence, and the transfer-unit
+equation $\mathrm{d}y/\mathrm{d}z = (y^*-y)/H_{OG}$ is integrated by the total-reflux packed bed.  Seven worked examples stand where
+their quantity is defined.  Four are the page's arithmetic on the values of the controls, for a dilute absorber with straight lines (the
+packed height; $N_{OG}$ by Colburn's equation, by the log-mean driving force and by a numerical integral of the definition; the minimum
+absorption factor; the HETP beside $Z/N_t$ with the Kremser count).  Three read a live run of
+\code{steady/distillation/ratebased01\_schulz\_0p10bar}, started when the page opens: the film heights at mid-bed with
+$H_G + \lambda H_L$ beside the published $H_{OG}$, the Fenske count from the run's end compositions beside the engine's stage count and
+HETP, and the bed's $N_{OG} = \sum \Delta z/H_{OG}$ with the profile of $H_{OG}$, $H_G$ and $\lambda H_L$ along the bed.  Four problems,
+optional, come last, before the limits and the references.  Nothing waits for an answer, and every number carries its origin mark.
 \declaredanchor{sec:packed-bed}
 
-\noindent\textit{\small Tool:} \code{tool=transfer-unit}.  \textit{\small
-Case it starts from:} \code{steady/distillation/ratebased01\_schulz\_0p10bar},
-run in the browser by a button on the page, whose published $H_{OG}$, $m$, $V$,
-$L$ profile and KPIs are read; steps 1 to 4 are the page's own arithmetic and
-run no engine.
-
-\subsubsection*{The question}
-
-\emph{My packed tower is too tall or too short.  How much of its height is the
-fault of the separation and how much of the packing, and how does that connect
-to the stages I counted on the McCabe--Thiele diagram?}
-
-\subsubsection*{Where the derivation lives}
-
-\derivation{Theory Guide, \emph{Packed beds at total reflux}
-(\theorydest{sec:packed-bed}): the transfer-unit equation
-$\mathrm{d}y/\mathrm{d}z = (y^*-y)/H_{OG}$, $H_{OG} = H_G + \lambda H_L$ and
-$\mathrm{HETP} = H_{OG}\ln\lambda/(\lambda-1)$.  The page derives the last of
-these from Colburn's equation and the Kremser count, for two straight lines.}
-
-The page has two halves and says which one you are in.  In the \textbf{page}
-half the height of a dilute absorber with straight lines is written as
-$Z = H_{OG}N_{OG}$: the number of transfer units
-\[
-N_{OG} = \frac{\ln\!\left[(1-1/A)\,y_{\mathrm{in}}/y_{\mathrm{out}} + 1/A\right]}{1-1/A},
-\qquad A = \frac{L}{mG},
-\]
-(Colburn's equation, Treybal Eq.~8.50) depends on the recovery and on $A$ only,
-and the height of a unit $H_{OG} = G/(K_y a)$ on the packing and the flows.
-Three sliders (the recovery, $A$, and $H_{OG}$) move the two halves
-independently, and $N_{OG}$ is drawn against $A$ at the chosen recovery.  In the
-\textbf{engine} half a button runs the shipped rate-based bed, and the page
-takes two sums on what it published: $N_{OG} = \sum \Delta z/H_{OG,k}$ over the
-segments, and the HETP that $H_{OG}$ and $\lambda = mV/L$ give segment by
-segment, beside the KPIs \code{HETP} and \code{theoreticalStages\_bed}.
-
-\subsubsection*{What the engine says}
-
-The segment profile carries the \code{HOG} column
-(\code{RateBasedSegment.cpp}:886) with $\lambda = m v/l$
-(\code{RateBasedSegment.cpp}:456), and the packing models write the HETP
-relation (\code{PackingRBF.cpp}:138--139, \code{PackingDelft.cpp}:131--132).
-The page's test holds the closed form to a numerical integral of
-$\mathrm{d}y/(y-y^*)$, and the HETP relation to the Kremser count.  The
-statement that $G/(F_G a)$ is much more constant than $G$ or $F_G a$ is
-Treybal's, after his Eq.~8.25; the paper that introduced the split is
-Chilton and Colburn, Ind.\ Eng.\ Chem.\ \textbf{27} (1935) 255--260, which is
-cited and not quoted.
-
-\subsubsection*{What to vary, what to watch}
-
-\begin{tryit}
-Set the recovery to 0.99 and lower $A$ from 3 to 1: $N_{OG}$ rises to 99 and
-is finite at $A = 1$.  Go on below 1: the number goes to infinity at $A = R$,
-the liquid rate at which the leaving liquid would be in equilibrium with the
-entering gas.  Then move $H_{OG}$ and watch only the height move.
-\end{tryit}
-
-\begin{pitfall}
-\textbf{That the pole is at $A = 1$.}  It is at $A = R$.  And that HETP equals
-$H_{OG}$: they are equal only at $\lambda = 1$; above it the HETP is the
-smaller.
-\end{pitfall}
-
-\subsubsection*{What this tool does not carry}
-
-Straight lines, dilute solute, constant flows; a distillation at total reflux
-is the only engine case, so there is no packed absorber to compare with, and no
-curve of $H_{OG}$ against flow.  Plug flow: no axial mixing or maldistribution.
+\derivation{Theory Guide, \emph{Packed beds at total reflux} (\theorydest{sec:packed-bed}): the transfer-unit equation,
+$H_{OG} = u_{Gs}/(k_G a_e) + \lambda\,u_{Ls}/(k_L a_e)$ and $\mathrm{HETP} = H_{OG}\ln\lambda/(\lambda-1)$.  The chapter derives the last
+from Colburn's equation and the Kremser count, for two straight lines.}
 
 % ---------------------------------------------------------------------
-\subsection{One flux, many units: film coefficients, Henry's law and reaction in the film}\label{sec:edu-one-flux-many-units}
+\subsection{Interfacial mass transfer: film coefficients, Henry's law and reaction in the film}\label{sec:edu-one-flux-many-units}
 
 \declaredanchor{sec:rateBasedSegment}
 
 \noindent\textit{\small Tool:} \code{tool=one-flux-many-units}.  \textit{\small
-Case it starts from:} none --- every number on the page is the page's own
-arithmetic, from the formula printed beside it; the engine is cited where it
-uses one of the forms, never run.
+Case it starts from:} none --- every number of the chapter is the page's own
+arithmetic on the relation printed beside it; the engine is cited by source
+file where it forms one of the relations, never run.
 
-\subsubsection*{The question}
+The flux of a solute across a gas--liquid interface is a coefficient times a
+driving force, and the coefficient takes the units of the driving force:
+$k_y$, $k_x$ per mole fraction, $k_c$, $k_L$ per molar concentration (a
+velocity), $k_p$ per partial pressure, with $k_y = k_c P/(RT) = k_p P$ and
+$k_x = k_L c$.  The chapter opens on the two-film construction on the $x$--$y$
+diagram for SO$_2$ absorbed into water (Seader's Example~3.18): the bulk
+point, the interface on the measured equilibrium curve, the fictitious $x^*$
+and $y^*$, with a control on the gas film coefficient.
 
-\emph{I have a film coefficient from a correlation, a Henry's-law constant from
-a table and a flux to compute: which form is each one in, how do I get the form
-my equation needs, and what changes when the gas reacts in the liquid?}
+\subsubsection*{Sections}
 
-One interfacial flux is written with five film coefficients --- $k_y$, $k_c$,
-$k_p$ in the gas, $k_x$, $k_L$ in the liquid, per unit area or, times $a$, per
-unit volume --- that differ only in the driving force the flux is divided by;
-a converter takes any one in any unit, with the temperature, the pressure and
-the liquid's molar concentration, and prints every other with the step that
-gives it.  A table sets the books' names side by side: the same letter means
-different things in two books (Treybal's prime marks the equimolar
-coefficient, Seader's the one for a stagnant component), and in two chapters of
-one book (Seader's Henry constant is a solubility in chapter~3 and a volatility
-in chapter~6).  The drift factor of a film that only the solute crosses is
-derived from Taylor and Kooijman's film-model logarithm.  Henry's law is shown
-in Sander's seven variants, solubilities and volatilities, with a converter and
-the slope $m$ of $y = mx$; oxygen's tabulated value is set beside Choupo's own
-oxygen record.  Overall coefficients are built as resistances in series, with
-the share of each film; then Seader's SO$_2$ example, on a measured curved
-equilibrium line, shows three slope choices against the exact interface, and a
-straight Henry line through the origin missing the flux by more than 80\,\%.
-The last step is a reaction in the liquid film: the Hatta number, Missen's
-regimes, $E = \mathrm{Ha}/\tanh\mathrm{Ha}$, the instantaneous limit and van
-Krevelen and Hoftijzer's approximation, drawn as $E$ against Ha on log axes.
-Six short exercises close the page, each with its data, its source, a worked
-solution and the answer, hidden until asked.
+\emph{Film coefficients and their driving forces}: the five forms, a converter
+between them in any unit, and the notation of Treybal, Seader, Missen, and
+Taylor and Kooijman side by side.  \emph{Diffusion through a stagnant
+component}: the drift factor $1/(y_B)_{LM}$ from the film-model logarithm.
+\emph{Henry's law constants}: Sander's solubilities and volatilities, a
+converter, the slope $m$ of $y = mx$, and oxygen's tabulated value beside the
+engine's record.  \emph{Overall coefficients}: $1/K_y = 1/k_y + m/k_x$ and the
+share of each film.  \emph{Overall coefficient on a curved equilibrium line}:
+three slope choices against the exact interface; a straight Henry line misses
+the flux by more than 80\,\%.  \emph{Reaction in the liquid film}: the Hatta
+number, $E = \mathrm{Ha}/\tanh\mathrm{Ha}$, the instantaneous limit and van
+Krevelen and Hoftijzer's approximation, drawn as $E$ against Ha.  Six worked
+examples stand where their quantity is defined; four optional problems close
+the chapter.
 
-\subsubsection*{What the engine says, and what the page computes}
+\subsubsection*{The engine and the textbook}
 
-The engine computes none of the page's numbers.  The page cites where it uses
-the forms: the rate-based packed segment takes $k_G$ and $k_L$ from the packing
-correlation in m/s, multiplies each by its phase's molar density (the $k_y =
-c_G k_c$ conversion of the first step) and by the effective area and the
-segment's volume, carries the bulk flow explicitly with low-flux coefficients,
-and solves the interface rather than using an overall coefficient.  A Henry
-record stores $p/x$ in Pa (Sander's $K_\mathrm{H}^{px}$, although the record's
-convention names it \code{H\_xp}), carried in temperature by van~'t~Hoff's form,
-and a Henry solute's K-value is that pressure over the total pressure.  Every
-formula on the page was read in a filed source at the equation it names:
-Treybal (1980) Eqs.~3.3--3.6, Table~3.1 and Eqs.~5.1--5.19; Seader et
-al.\ (2016) Eqs.~3-179 to 3-216, Table~3.12, Example~3.18 and Eqs.~6-128 to
-6-132; Sander (2015) Eqs.~1--16 and Tables~1--4 and~6; Taylor and Kooijman
-(2014) Eqs.~3.44, 3.68 and 3.77--3.82; Missen et al.\ (1999) Sect.~9.2 and
-Example~9-6.  The page's tests hold the conversions in both directions, Sander's
-conversion factors, Seader's and Missen's printed results and every exercise
-answer to the digits it prints.
+\emph{Flux laws of the engine's unit operations} lists where the engine forms a
+rate as a coefficient times a driving force.  The rate-based packed segment
+takes $k_G$, $k_L$ in m/s and $a_e$ from the packing correlation and forms the
+dimensionless $\beta_V = c_G k_G a_e A_T \Delta z / V_\mathrm{ref}$; it solves
+both films with the interface as an unknown, so it forms no overall
+coefficient, and it writes the convective term with the arithmetic mean of the
+film's two compositions where the film model gives a log mean.  The tray point
+efficiency sums transfer units, $1/N_{OG} = 1/N_G + (mG/L)/N_L$; the cooling
+tower integrates Merkel's enthalpy driving force; the solution-diffusion
+membrane writes $J_w = A_w(\Delta P - \Delta\pi)$ and $J_s = B_s(c_m - c_p)$
+with the feed-side film inside the wall concentration; the fixed-bed adsorber
+uses a linear driving force on the loading.
 
-\subsubsection*{What to vary, what to watch}
+From ammonia to oxygen, the slope $m$ of the Henry converter moves by about 4.7 orders of magnitude (from 0.93 to $4.2\times10^4$ at 1\,atm).
 
-\begin{tryit}
-In the first converter, enter Seader's gas coefficient (0.040\,kmol/(h\,m$^2$\,kPa)
-at 50\,\textdegree C and 2\,atm) and read $k_y = 8.1$\,kmol/(h\,m$^2$); then
-raise the bulk mole fraction of A towards 0.5 and watch the stagnant-film
-coefficient pull away from the low-flux one.  In the Henry converter pick
-ammonia, then oxygen: the slope $m$ moves by about 4.7 orders of magnitude (from 0.93 to $4.2\times10^4$ at 1\,atm), and with
-it, in the overall coefficient, the film that controls.  In the curved-line
-panel slide the gas coefficient down: the interface walks along the curve, and
-the slope choices that agreed to a percent drift apart.  In the reaction panel
-press Missen's two cases and watch the point move from the region where $E$
-bends towards $E_i$ to the diagonal where $\mathrm{Ha}/\tanh\mathrm{Ha}$ is enough.
-\end{tryit}
-
-\begin{pitfall}
-\textbf{That a Henry's-law constant is ``large'' or ``small''.}  Without its
-type (solubility or volatility) and its composition variables, the number says
-nothing; Sander's compilation opens on this warning.
-\end{pitfall}
-
-\subsubsection*{What this tool does not carry}
-
-One solute through one film (no multicomponent matrices); low-flux coefficients
-corrected only for the stagnant film (no general finite-flux factor); Henry's
-law in the dilute, physical form (no dissociation in water); the film model of a
-reacting liquid, irreversible and isothermal (no penetration or surface-renewal
-$E$, which the filed sources do not print for a reacting film, no reversible
-reaction, no heat of reaction at the interface).
-
-\subsubsection*{Where the derivation lives}
-
-\derivation{Theory Guide, \emph{The rate-based packed segment}
-(\theorydest{sec:rateBasedSegment}): the engine's own film equations, the
-bootstrap and the interface energy balance.}
+\subsection*{Liquid-liquid extraction on the triangular diagram \quad(\code{tool=hunter-nash})}
+Liquid-liquid extraction of a solute from a carrier by a partly miscible solvent, on the ternary diagram, written as a handbook chapter
+with a live engine.  The opening paragraph is the chapter's summary: a ternary mixture at fixed temperature and pressure is a point of a
+triangle, a mixture inside the two-liquid region separates along a tie line, every balance is a straight line read by the lever rule, and
+in a countercurrent cascade the net flow $\Delta = F - E_1 = R_N - S$ is the same at every section; then one engine number, the solute
+recovery of the cascade set in the controls.  The diagram and its controls come next, drawn by the engine at once: the two-liquid map of
+\code{propertyScanTernary} in \code{mode lle} (case \code{props/scan/ternary03\_lle\_water\_ethanol\_benzene}) and the stages of the
+\code{extractor} (case \code{steady/absorption/extract01\_ethanol\_water\_benzene}), water, ethanol and benzene at one temperature, in mole
+fractions, with the number of stages, the solvent rate, the feed and the tie-line stride as controls.  Then one section per quantity or
+method, titled by it: triangular diagram, lever rule and the mixing point, binodal curve and tie lines, plait point, single equilibrium
+stage, countercurrent cascade, difference point, stepping off stages (Hunter--Nash), minimum solvent-to-feed ratio, assumptions of the
+engine's extractor.  Each section gives the definition, the relation with its units as the engine evaluates it, and its validity.  Where
+the engine is not the textbook, both are given and named: the engine works in moles where handbook charts are in mass fractions; the
+two-liquid equilibrium is a minimisation of the Gibbs energy of mixing finished by a Newton iteration on equal activities, with UNIFAC
+activity coefficients, where the textbook interpolates measured tie lines; the binodal curve is shown by the computed tie-line ends and no
+curve is joined through them; the extractor rates a cascade (stages given, raffinate computed, successive substitution with a relaxation
+factor of 0.5 to an overall closure of $10^{-8}$) where the textbook counts stages for a specified raffinate; the reported recovery divides
+by the component fed in both inlets; the reported distribution is the ratio of the two products, which are not an equilibrium pair; the
+engine evaluates no difference point, plait point or minimum solvent rate, and the page constructs them from the engine's streams and
+says so.  Seven worked examples stand where their quantity is defined, all on the live runs: the mixing point, the distribution ratio
+along the published tie lines, the shortest published tie line, one equilibrium stage with the same feed and solvent (the cascade case
+with one stage), the stage compositions of the cascade, its difference point with the distance of each engine stage from its operating
+line, and the minimum solvent-to-feed ratio for the raffinate of the run, given as an interval between the two published tie lines
+nearest the feed point.  Six problems, optional, come last, before the limits and the references.  Nothing waits for an answer, and
+every number carries its origin mark.
+\declaredanchor{sec:hunter-nash}
 
 % ---------------------------------------------------------------------
 \subsection{Heat exchanger rating: effectiveness and NTU}\label{sec:edu-entu}

@@ -428,12 +428,12 @@ export const METHOD_FAMILIES: readonly MethodPath[] = [
     //  2026-12-05 (C535, the cloud's EduTools): four moved pages.
     id: "absorption-extraction",
     title: "Absorption and extraction",
-    intro: "How many stages, or how tall a column, moving a solute from one phase to another needs.",
+    intro: "Stagewise absorption and stripping, the height of a packed column, mass-transfer coefficients, and liquid-liquid extraction on the triangular diagram.",
     steps: [
-      { tool: "kremser", label: "Stages", why: "Stages and the absorption factor first: straight lines give a closed form." },
-      { tool: "transfer-unit", label: "Height", why: "The stage count becomes a packed height, Z = H_OG N_OG." },
-      { tool: "one-flux-many-units", label: "Units", why: "The coefficients and Henry forms behind H_OG, and a reaction in the film." },
-      { tool: "hunter-nash", label: "Extraction", why: "The same staircase leaves the x-y plane: a difference point replaces the operating line." },
+      { tool: "kremser", label: "Stages", why: "Operating and equilibrium lines, the absorption factor and the Kremser equation for ideal stages." },
+      { tool: "transfer-unit", label: "Height", why: "Height of a packed column: Z = H_OG N_OG, film heights, HETP." },
+      { tool: "one-flux-many-units", label: "Coefficients", why: "Film and overall coefficients, Henry's-law forms and the enhancement factor behind H_OG." },
+      { tool: "hunter-nash", label: "Extraction", why: "Three components on a triangular diagram: tie lines, the difference point and the minimum solvent ratio." },
     ],
   },
 ];
@@ -1263,10 +1263,10 @@ export const METHOD_TOOLS: MethodTool[] = [
     theory: "ch:drying",
   },
   {
-    id: "kremser", level: "core", blurb: "See how stage count sets solute recovery in an absorber.", label: "Absorption (Kremser)",
+    id: "kremser", level: "core", blurb: "Absorption factor and Kremser equation against the engine's stagewise absorber.", label: "Stagewise absorption and stripping",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "The absorption factor A = L/(mV): how solute recovery scales with stage count when both lines are straight in the same basis — judged against the engine's stagewise absorber, which is itself a model (Henry's law, constant total flows), not a general rigorous absorber.",
+    teaches: "The operating line and the equilibrium line (Henry's law), the minimum liquid-to-gas ratio, the absorption factor A = L/(KV) and the stripping factor S = KV/L, the Kremser equation for the fraction absorbed and for the number of ideal stages, and its validity; each relation as the engine's absorber evaluates it (total entering flows, K at the stage temperature, a lumped energy balance), with worked examples from the live stage-by-stage solution.",
     theory: "ch:absorber",
   },
   //  COMMISSIONED 2026-11-22 (DEV.md 4c C222): why Chilton and Colburn split a
@@ -1276,17 +1276,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  to the engine's source line); the last step runs the shipped rate-based
   //  bed ratebased01 and reads its published H_OG, m, V, L and KPIs.
   {
-    id: "transfer-unit", level: "core", blurb: "See a packed height split into separation difficulty and packing quality.",
-    label: "Why the transfer unit was invented",
+    id: "transfer-unit", level: "core", blurb: "Packed height as transfer units: N_OG, H_OG, film heights and HETP.",
+    label: "Height of a packed column: transfer units",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "reference"],
-    teaches: "Z = H_OG N_OG: the number of transfer units N_OG is fixed by the "
-      + "equilibrium and operating lines alone (Colburn's equation for a dilute "
-      + "absorber, with its true pole at A = R, not at A = 1), the height of a "
-      + "unit H_OG = G/(K_y a) by the packing and the flows, and HETP = H_OG "
-      + "ln(lambda)/(lambda - 1) ties the two ways of counting together. The "
-      + "last step runs the engine's rate-based packed bed and reads the H_OG "
-      + "it publishes.",
+    teaches: "Z = H_OG N_OG from the differential balance on a slice of packing; the two film resistances added into H_OG = H_G + lambda H_L; N_OG for straight lines by the log-mean driving force and by Colburn's equation, with its divergence at A = R (the minimum liquid rate), not at A = 1; HETP = H_OG ln(lambda)/(lambda - 1) for straight lines, beside the engine's KPI, bed height over the Fenske stages. Each relation as the engine's packed column evaluates it; three examples read a live run of the rate-based bed.",
     theory: "sec:packed-bed",
   },
   //  COMMISSIONED 2026-11-14 by Vitor (DEV.md 4c C401: "eu tenho imensas
@@ -1299,16 +1293,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  read in a filed source at the equation it names; the engine is cited where
   //  its rate-based segment and Henry records use one of the forms.
   {
-    id: "one-flux-many-units", level: "core", blurb: "Convert film coefficients and Henry constants; see a film reaction speed absorption.",
-    label: "One flux, many units: mass-transfer coefficients, Henry's law and reaction in the film",
+    id: "one-flux-many-units", level: "core", blurb: "Film coefficients, Henry constants, overall coefficients and reaction in the film.",
+    label: "Mass-transfer coefficients",
     discipline: "Separations & phase equilibria", kind: "notes", status: "live",
     origins: ["page", "reference", "assumption"],
-    teaches: "One interfacial flux written five ways (k_y, k_c, k_p in the gas; k_x, k_L in the liquid; per area "
-      + "and per volume) and the drift factor of a film only one component crosses; Henry's law as a solubility or "
-      + "a volatility in seven variants and the slope m of y = m x; overall coefficients as resistances in series, "
-      + "the controlling film, and their failure on a curved equilibrium line; the Hatta number, the regimes and the "
-      + "enhancement factor of a reaction in the liquid film; and six worked exercises -- each formula read in a "
-      + "filed textbook or compilation at its equation number, all of it the page's own arithmetic.",
+    teaches: "The interfacial flux as a coefficient times a driving force: the forms of the film coefficients and their conversion, Henry's-law constants, the overall coefficient from two films, the enhancement factor of a reaction in the film, and where the engine's unit operations form their own flux.",
     theory: "sec:rateBasedSegment",
   },
   {
@@ -2126,19 +2115,15 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  the id — and the fallback itself REFUSES BY NAME, so the trap that made
   //  the caution necessary is closed for every tool after this one.
   {
-    id: "hunter-nash", level: "core", blurb: "Step off extraction stages from one difference point.", label: "Extraction (Hunter-Nash)",
+    id: "hunter-nash", level: "core", blurb: "Ternary diagram, tie lines and the difference point of an extraction cascade.", label: "Liquid-liquid extraction (Hunter-Nash)",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "One point rules the whole column: the difference point Δ = F − E₁ = R_j − E_{j+1} lies on every operating line, so the triangle alternates tie-lines with lines through Δ — and the rigorous cascade's own stages are laid on it as the test.",
+    teaches: "Liquid-liquid extraction on the triangular diagram: the lever rule and the mixing point, the binodal curve and tie lines from the engine's two-liquid flash, the plait point, one equilibrium stage, the countercurrent cascade with its difference point Δ = F − E₁ = R_N − S, the Hunter-Nash stepping, and the minimum solvent-to-feed ratio; each relation as the engine evaluates it.",
     theory: "sec:hunter-nash",
-    fedBy: "ui/methods/TieTriangleTool.tsx over "
-      + "case/hunterNash.ts.  Its engine feeds already exist and are verified — "
-      + "propertyScanTernary `mode lle` (x1,x2,x3,region,kind,tieline_id) from "
-      + "tutorials/props/scan/ternary03_lle_water_ethanol_benzene, and the "
-      + "extractor's stage profile (xE_<comp>/xR_<comp>) plus its terminal-flow "
-      + "KPIs from tutorials/steady/absorption/extract01_ethanol_water_benzene. "
-      + "What is missing is the host dispatch in MethodsWorkspace.tsx (see the "
-      + "comment above this entry), not an engine output.",
+    fedBy: "ui/methods/TieTriangleTool.tsx over case/hunterNash.ts: propertyScanTernary `mode lle` "
+      + "(x1,x2,x3,region,kind,tieline_id) of props/scan/ternary03_lle_water_ethanol_benzene, and the "
+      + "extractor's stage profile (xE_<comp>/xR_<comp>) and terminal-flow KPIs of "
+      + "steady/absorption/extract01_ethanol_water_benzene, both run in the browser.",
   },
   //  THE ENGINE SHIPPED FIRST AND NOTHING DREW IT (2026-08-19).  The
   //  `thielePellet` property operation solved the pellet BVP and published the

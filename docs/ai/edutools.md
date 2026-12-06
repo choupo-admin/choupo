@@ -53,9 +53,9 @@ An EduTool explains one method on worked examples and sets the method's answer b
 - **Distillation (McCabe-Thiele)** (`mccabe`, core): Count the stages a reflux ratio buys.
 - **Distillation shortcut (FUG)** (`fug`, core): Estimate minimum stages, minimum reflux and stages before a rigorous column.
 - **Equilibrium stages or rate-based?** (`equilibrium-or-rate-based`, advanced): Decide when equilibrium stages with one efficiency are enough for a column.
-- **Absorption (Kremser)** (`kremser`, core): See how stage count sets solute recovery in an absorber.
-- **Why the transfer unit was invented** (`transfer-unit`, core): See a packed height split into separation difficulty and packing quality.
-- **One flux, many units: mass-transfer coefficients, Henry's law and reaction in the film** (`one-flux-many-units`, core): Convert film coefficients and Henry constants; see a film reaction speed absorption.
+- **Stagewise absorption and stripping** (`kremser`, core): Absorption factor and Kremser equation against the engine's stagewise absorber.
+- **Height of a packed column: transfer units** (`transfer-unit`, core): Packed height as transfer units: N_OG, H_OG, film heights and HETP.
+- **Mass-transfer coefficients** (`one-flux-many-units`, core): Film coefficients, Henry constants, overall coefficients and reaction in the film.
 - **Selection of dryers** (`dryer-selection`, core): Dryer types by feed form, heat sensitivity, scale, mode and heat supply.
 - **Batch still (Rayleigh)** (`rayleigh`, core): Integrate a batch still's composition history graphically.
 - **Residue curve maps (azeotropic and extractive distillation)** (`residue-curves`, advanced): Map where a boiling ternary goes and which products a column reaches.
@@ -71,7 +71,7 @@ An EduTool explains one method on worked examples and sets the method's answer b
 - **Chromatography: peaks, plates and resolution** (`chromatography`, core): Separate two solutes on a column: retention, peak width, resolution, overload.
 - **Fluidised beds: minimum fluidisation, regimes and bubbles** (`fluidised-beds`, core): Find when a bed lifts, how it bubbles and what gas bypasses.
 - **Batch membrane filtration (UF/NF)** (`batch-membrane`, core): Compare concentration and diafiltration modes for a UF/NF batch.
-- **Extraction (Hunter-Nash)** (`hunter-nash`, core): Step off extraction stages from one difference point.
+- **Liquid-liquid extraction (Hunter-Nash)** (`hunter-nash`, core): Ternary diagram, tie lines and the difference point of an extraction cascade.
 - **When do I open the press?** (`filter-press-cycle`, core): Find the cake size that gives a press its best rate.
 - **How many phases? Gibbs energy and the tangent plane** (`how-many-phases`, advanced): Find out why equal fugacities do not prove a split.
 - **Why does a fluid have two roots? The loop, the spinodals, equal areas** (`two-roots`, core): See why a cubic gives two roots, and which the engine takes.
@@ -166,4 +166,4 @@ An EduTool explains one method on worked examples and sets the method's answer b
 - **Phase equilibrium** (`phase-equilibrium`): From one pure fluid, whose equation of state gives a liquid root and a vapour root, to a mixture, where equal fugacities are not yet proof of the phases present.  Steps: Roots (`two-roots`); Stability (`how-many-phases`).
 - **Heat** (`heat`): The rating of a heat exchanger, the cooling tower, the exergy of heat and of streams, the utilities that supply heat and cold, and the pinch that targets the utilities of a network.  Steps: Exchanger (`entu`); Tower (`merkel`); Exergy (`what-is-exergy`); Utilities (`utilities-heat-quality`); Pinch (`pinch-composite`).
 - **Pressure and flow** (`pressure-and-flow`): The pump in its system, compressible flow in a gas line, the control valve in its line, the letdown of a large pressure, the compression of a gas and the selection of a compressor.  Steps: Pump (`pump-system`); Gas line (`gas-line`); Valve (`control-valve`); Letdown (`letdown`); Compression (`compression`); Selection (`compressor-choice`).
-- **Absorption and extraction** (`absorption-extraction`): How many stages, or how tall a column, moving a solute from one phase to another needs.  Steps: Stages (`kremser`); Height (`transfer-unit`); Units (`one-flux-many-units`); Extraction (`hunter-nash`).
+- **Absorption and extraction** (`absorption-extraction`): Stagewise absorption and stripping, the height of a packed column, mass-transfer coefficients, and liquid-liquid extraction on the triangular diagram.  Steps: Stages (`kremser`); Height (`transfer-unit`); Coefficients (`one-flux-many-units`); Extraction (`hunter-nash`).

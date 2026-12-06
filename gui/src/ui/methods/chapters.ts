@@ -395,6 +395,60 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "the-pump-curve-what-this-model-delivers": "pump-characteristic-head-efficiency-and-power",
     "the-system-curve-what-the-pipework-demands": "system-curve",
   },
+  "hunter-nash": {
+    // 2026-12-06 (C535 rollout, Absorption and extraction): the page became a handbook chapter, its sections named by the quantity.
+    "check-your-understanding": "problems",
+    "mixing-is-a-straight-line-and-it-is-the-lever-rule-again": "lever-rule-and-the-mixing-point",
+    "the-operating-line-becomes-a-point-and-it-is-usually-off-the-page": "difference-point",
+    "the-question": "triangular-diagram",
+    "then-it-is-the-same-alternation-you-already-know": "stepping-off-stages-hunter-nash",
+    "three-components-so-the-diagram-grows-a-dimension": "triangular-diagram",
+    "try-it-with-the-engine": "triangular-diagram",
+    "watch-the-cascade-the-engine-solved": "triangular-diagram",
+    "what-you-see": "lever-rule-and-the-mixing-point",
+  },
+  kremser: {
+    // 2026-12-06 (C535 rollout, Absorption and extraction): the page became a handbook chapter, its sections named by the quantity.
+    "and-then-the-staircase-collapses-into-a-formula": "kremser-equation-fraction-absorbed",
+    "check-your-understanding": "problems",
+    "compare-the-formula-with-a-solved-column": "counter-current-absorber",
+    "one-number-decides-almost-everything-the-absorption-factor": "absorption-factor-and-stripping-factor",
+    "same-construction-different-axes": "operating-line",
+    "the-question": "counter-current-absorber",
+    "try-it-with-the-engine": "counter-current-absorber",
+    "what-you-see": "absorption-factor-and-stripping-factor",
+    "where-the-formula-and-the-column-disagree": "validity-of-the-straight-line-solution",
+  },
+  "one-flux-many-units": {
+    // 2026-12-06 (C535 rollout, Absorption and extraction): the page became a handbook chapter, its sections named by the quantity.
+    "a-film-only-one-component-crosses-the-drift-factor": "diffusion-through-a-stagnant-component",
+    "a-reaction-in-the-liquid-film-the-hatta-number-and-the-enhancement-factor": "reaction-in-the-liquid-film",
+    "henry-s-law-seven-constants-for-one-straight-line": "henry-s-law-constants",
+    "one-flux-five-coefficients": "film-coefficients-and-their-driving-forces",
+    "the-question": "two-film-model-of-the-interfacial-flux",
+    "two-films-in-series-the-overall-coefficient": "overall-coefficients",
+    "what-choupo-does-with-these-forms-and-where-to-go-next": "flux-laws-of-the-engine-s-unit-operations",
+    "what-you-see": "overall-coefficients",
+    "when-the-overall-coefficient-fails-a-curved-equilibrium-line": "overall-coefficient-on-a-curved-equilibrium-line",
+    "why-it-goes-wrong": "overall-coefficient-on-a-curved-equilibrium-line",
+  },
+  "transfer-unit": {
+    // 2026-12-06 (C535 rollout, Absorption and extraction): the page became a handbook chapter, its sections named by the quantity.
+    "check": "problems",
+    "check-yourself": "problems",
+    "colburn-s-equation-n-og-from-the-absorption-factor-alone": "number-of-transfer-units-for-straight-lines",
+    "decide": "problems",
+    "predict-first": "differential-balance-and-the-transfer-unit",
+    "the-height-is-a-difficulty-times-a-quality": "differential-balance-and-the-transfer-unit",
+    "the-question": "differential-balance-and-the-transfer-unit",
+    "the-stage-you-can-count-from-it-hetp": "hetp-and-its-relation-to-the-height-of-a-transfer-unit",
+    "try-it": "differential-balance-and-the-transfer-unit",
+    "try-it-with-the-engine": "packed-column-of-the-engine",
+    "what-you-see": "number-of-transfer-units-for-straight-lines",
+    "where-choupo-computes-them": "packed-column-of-the-engine",
+    "why-it-goes-wrong": "minimum-liquid-rate",
+    "why-the-transfer-unit-was-invented": "dependence-of-the-height-of-a-transfer-unit-on-the-flows",
+  },
 };
 
 /** The renamed keys of one tool (old -> new); empty for a tool that renamed none. */

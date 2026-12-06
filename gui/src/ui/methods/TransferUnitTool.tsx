@@ -74,7 +74,7 @@ const INK = "var(--mantine-color-dimmed)";
 const GRID = "var(--mantine-color-default-border)";
 const CURVE = "#26c6da";
 const MARK = "#ffb74d";
-const THIRD = "#ab47bc";
+const THIRD = "var(--mantine-color-grape-6)";
 const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 6 } as const;
 const MONO = { size: "xs", ff: "monospace" } as const;
 
