@@ -143,7 +143,7 @@ export function decodeText(bytes: Uint8Array): string | null {
 /** Where a set of entries came from: a .zip, or a folder the student
  *  picked.  It changes the WORDS of a refusal (a folder is not compressed,
  *  and is called a folder), never the rule. */
-export type CaseSource = "zip" | "folder";
+export type CaseSource = "zip" | "folder" | "answer";
 
 /** Locate the one case in a set of unzipped entries (or a picked folder's
  *  files, paths relative to that folder).  Pure; throws a CaseArchiveRefusal
@@ -176,7 +176,9 @@ export function caseFromEntries(
     throw new CaseArchiveRefusal(
       `“${archiveName}” holds ${roots.length} cases, not one: ${named.join(", ")}.  `
       + `Choupo opens one case at a time -- `
-      + (isZip ? `compress each case folder on its own.` : `pick one case folder.`));
+      + (isZip ? `compress each case folder on its own.`
+        : source === "answer" ? `ask the assistant for one case per answer.`
+        : `pick one case folder.`));
   }
   const root = roots[0]!;
   const prefix = root === "" ? "" : root + "/";

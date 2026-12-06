@@ -53,7 +53,8 @@ License
   over the .zip or grants the folder.
 \*---------------------------------------------------------------------------*/
 
-import { caseFromEntries, caseFromZipBytes, isGeneratedOutput } from "./caseArchive.js";
+import { caseFromEntries, caseFromZipBytes, isGeneratedOutput, CaseArchiveRefusal } from "./caseArchive.js";
+import { parseAiAnswer, answerHasControlDict, answerCaseName } from "../agent/clipboardContext.js";
 import { filesToCaseFiles } from "./tutorials.js";
 import type { CaseFiles } from "../case/types.js";
 
@@ -101,6 +102,43 @@ export function openedCaseFromZip(bytes: Uint8Array, fileName: string): OpenedCa
   const c = caseFromZipBytes(bytes, fileName);
   return { name: c.name, files: filesToCaseFiles(c.name, c.files), raw: c.files,
     notices: c.notices.length > 0 ? c.notices : undefined };
+}
+
+/** An assistant's pasted answer (brief.md section 2) -> the OpenedCase every
+ *  open route feeds the same funnel.  Pure.  Throws a CaseArchiveRefusal, the
+ *  message addressed to the student (and pastable to the assistant), when the
+ *  answer is not a complete case: the parser's refusals, or "changes only".
+ *  `name` overrides the name proposed from the answer's DESIGN.md title. */
+export function openedCaseFromAnswer(text: string, name?: string): OpenedCase {
+  const a = parseAiAnswer(text);
+  if (a.refusal) throw new CaseArchiveRefusal(a.refusal);
+  if (!answerHasControlDict(a))
+    throw new CaseArchiveRefusal(
+      "These are changes to a case (no `system/controlDict`), and no case of yours is open.  "
+      + "Open the case first (its .zip, or the assistant's first full answer), then paste this.");
+  const entries: { [path: string]: Uint8Array } = {};
+  const enc = new TextEncoder();
+  for (const f of a.files) entries[f.path] = enc.encode(f.content);
+  const typed = (name ?? "").trim();
+  const c = caseFromEntries(entries, typed || answerCaseName(a), "answer");
+  const display = typed || c.name;
+  const notices = [...c.notices];
+  if (a.fenceFiles > 0)
+    notices.push(`Removed code-fence lines from ${a.fenceFiles} file(s).`);
+  let files: CaseFiles;
+  try { files = filesToCaseFiles(display, c.files); }
+  catch (e) {
+    // filesToCaseFiles words its refusals for a bundled tutorial; say them for the answer.
+    const msg = (e as Error).message;
+    const missing = /missing required file '([^']+)'/.exec(msg);
+    throw new CaseArchiveRefusal(missing
+      ? `The answer has no \`${missing[1]}\`.  Ask the assistant to send \`${missing[1]}\`, `
+        + `ending with \`=== END FILE ===\`.`
+      : /neither system\/flowsheetDict nor system\/propsDict/.test(msg)
+        ? "The answer has neither `system/flowsheetDict` nor `system/propsDict`.  Ask the assistant to send one."
+        : msg);
+  }
+  return { name: display, files, raw: c.files, notices: notices.length > 0 ? notices : undefined };
 }
 
 /**

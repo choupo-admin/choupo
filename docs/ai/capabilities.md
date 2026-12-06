@@ -203,3 +203,7 @@ The full list of unit operations, with their keys, is
 https://www.choupo.org/llm/models.md; it describes the stable release it names
 in its first lines, not the development line, so a model added since may be
 missing from it (check `docs/ai/thermo.md`).
+
+Opening the assistant's answer in the browser app: File, Open Case from AI
+answer (paste the whole reply; a complete case opens like a .zip, a changes-only
+answer is applied to the open case); the format is `docs/ai/brief.md` section 2.
