@@ -8090,6 +8090,39 @@ Compare with flash01\_benzene\_toluene, where the same separation is asked as `i
 \end{tutgolden}
 
 \clearpage
+\tutentry{doser01\_acetic\_ammonia\_pH}{tutorials/steady/flowsheets/doser01\_acetic\_ammonia\_pH}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (dose01) at (0.0,-0.0) {\textbf{dose01}\\[-1pt]{\tiny reagentDoser}};
+  \draw[->] ($(dose01.west)+(-1.05,0.00)$) -- ($(dose01.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {acidFeed};
+  \draw[->] ($(dose01.east)+(0,-0.17)$) -- ($(dose01.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {adjusted};
+  \draw[->] ($(dose01.east)+(0,0.17)$) -- ($(dose01.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {ammoniaDose};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{A pH trim: the dose of dilute aqueous ammonia that brings a dilute acetic-acid stream to pH 6}
+\begin{tutnarrative}
+of doser01\_acetic\_ammonia\_pH: one reagentDoser. The titrant stream `ammoniaDose` is COMPUTED by the unit and enters the plant (`supplies`); its composition and temperature are the unit's specification.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{stream}{acidFeed}{F}{0.277802777778}
+\goldrow{stream}{acidFeed}{T}{298.15}
+\goldrow{stream}{adjusted}{F}{0.282294195751}
+\goldrow{stream}{adjusted}{T}{298.15}
+\goldrow{stream}{ammoniaDose}{F}{0.00449141797346}
+\goldrow{stream}{ammoniaDose}{T}{298.15}
+\goldrow{kpi}{dose01}{dose\_eq\_h}{85.3672387951}
+\goldrow{kpi}{dose01}{dose\_kg\_h}{291.202206872}
+\goldrow{kpi}{dose01}{dose\_per\_kg\_inlet}{0.0161595819874}
+\goldrow{kpi}{dose01}{eq\_per\_mol}{0.99848424385}
+\goldrow{kpi}{dose01}{pH\_in}{3.5418154571}
+\goldrow{kpi}{dose01}{pH\_out}{6}
+\goldrow{kpi}{dose01}{pH\_residual}{2.17426077143e-12}
+\goldrow{boundary}{global}{H\_feeds\_kW}{-80848.8445714}
+\goldmore{3}
+\end{tutgolden}
+
+\clearpage
 \tutentry{esterification2sector}{tutorials/steady/flowsheets/esterification2sector}
 \tutwhat{Esterification plant -- two sectors (REACTION + SEPARATION) sharing components; per-sector constant/ data (S1 kinetics, S2 NRTL pair); ethanol-water pair inherited from the standard library}
 \tutreadme{A two-sector plant that exists to prove one thing: data lives with the sector that owns it, and a whole-plant run finds it there.}
