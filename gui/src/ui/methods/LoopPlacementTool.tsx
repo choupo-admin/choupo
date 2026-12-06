@@ -59,7 +59,7 @@ const fmt = (v: number, d = 3): string =>
 const OPENING =
   "A control loop requires a valve to move, a variable to measure and a pairing between them. "
   + "The number of variables that can be held independently equals the number of independent "
-  + "valves; the inventory is held first, because a level has no steady state of its own; and "
+  + "valves; the inventory is held first, because a level drifts without bound until a loop holds it; and "
   + "for a square system the pairing is chosen from the relative gain array \\(\\Lambda\\) of the "
   + "steady-state gain matrix \\(K\\). The chapter measures \\(K\\) on a jacketed reactor with a "
   + "level, run by the engine, and runs the recommended and the swapped pairing.";
@@ -342,7 +342,7 @@ export function LoopPlacementTool(): JSX.Element {
       <RunBox name="fixedThroughput" title="Engine run: fixed feed rate" run={fixed}
         engine={wiringRun("fixedThroughput", fixed)}
         active={!!want.fixedThroughput && !!stateOf(fixed)} disabled={!K || anyBusy} onRun={ask("fixedThroughput")}
-        note="The feed rate remains at its initial value. Level on the outflow, composition on the jacket; the temperature has no loop and settles at the value the vessel gives." />
+        note="The feed rate remains at its initial value. Level on the outflow, composition on the jacket; the temperature is left open-loop and settles at the value the vessel gives." />
     </Example>
   );
 

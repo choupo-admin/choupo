@@ -179,6 +179,7 @@ export const PANEL_STEPS: readonly LessonStep[] = [
       { sym: "t_j", means: "the j-th alarm onset in time order, the start of one alarm interval of one element" },
       { sym: "t_m", means: "the m-th alarm onset in the same list, counted when it falls inside the window that starts at t_j" },
       { sym: "w", means: "the window length, 600 s" },
+      { sym: "m", means: "the index of an alarm onset counted in the window" },
     ],
     note: "Targets from the UK HSE sheet CHIS6, which quotes the EEMUA guide: a long-term average of at "
       + "most one alarm in ten minutes in normal operation, at most ten displayed in the first ten "

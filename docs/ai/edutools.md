@@ -107,15 +107,15 @@ An EduTool explains one method on worked examples and sets the method's answer b
 
 - **Centrifugal pump in its system** (`pump-system`, core): System curve, pump curve, operating point, NPSH and flow control.
 - **Gas compression: work, head, efficiency and staging** (`compression`, core): Gas compression: head, efficiencies, discharge temperature, real gas, staging.
-- **Fault detection and diagnosis** (`fault-diagnosis`, core): Find what is wrong with a plant from its measurements.
-- **Where to put a control loop** (`loop-placement`, core): Count valves, hold the inventory, pair loops by relative gain.
+- **Fault detection and diagnosis** (`fault-diagnosis`, core): Limits, residuals, redundancy, reconciliation and control charts for plant faults.
+- **Where to put a control loop** (`loop-placement`, core): Valve count, inventory first, loop pairing by relative gain.
 - **Compressor selection** (`compressor-choice`, core): Type from inlet volume flow and pressure ratio; sections, limits, datasheet.
 - **Control valves: installed characteristic and gain** (`control-valve`, core): Flow coefficient, authority, installed characteristic, gain and choking of a valve.
 - **Large pressure letdown: throttling, flashing, choked flow and cavitation** (`letdown`, advanced): Pressure letdown across a valve: flashing, choked flow, cavitation, energy recovery.
-- **Column control (structure & instruments)** (`column-control`, core): See which measurements a column's composition loops can use.
-- **Frequency response (Bode diagram)** (`bode`, core): Check a loop's stability and margins before switching it on.
-- **Operator panels and alarms** (`operator-panels`, core): Choose what an operator sees, in what form, and which alarms.
-- **Data reconciliation, and how Bayes helps** (`data-reconciliation`, advanced): Make noisy plant meters close a mass balance, with Bayes.
+- **Distillation column control** (`column-control`, core): Control structures of a two-product column and its temperature-sensing tray.
+- **Frequency response (Bode diagram)** (`bode`, core): Frequency response of loops: Bode diagram, crossover frequencies, stability margins.
+- **Operator panels and alarms** (`operator-panels`, core): Panel elements, display forms and alarm limits on an engine-run batch rig.
+- **Data reconciliation, and how Bayes helps** (`data-reconciliation`, advanced): Reconciled plant flows, gross-error tests and priors, from the engine.
 - **Compressible flow of a gas in a pipe** (`gas-line`, core): Pressure drop, choking and the longest line of a gas pipe.
 
 ### Process design & economics

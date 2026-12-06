@@ -1200,11 +1200,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  seeded CHALLENGES with a hidden fault at the end.  The sources are two
   //  textbooks read at the page; the diagnosis literature is named only.
   {
-    id: "fault-diagnosis", level: "core", blurb: "Find what is wrong with a plant from its measurements.",
+    id: "fault-diagnosis", level: "core", blurb: "Limits, residuals, redundancy, reconciliation and control charts for plant faults.",
     label: "Fault detection and diagnosis",
     discipline: "Hydraulics & control", kind: "construction", status: "live",
     origins: ["page", "reference", "assumption"],
-    teaches: "Fault detection and diagnosis from a true story: a dehumidifier that cooled a house every 4.5 hours.  Pick the observation that separates the explanations, diagnose with conserved quantities (absolute humidity, mass) rather than state-dependent ones, let redundancy expose a biased sensor, and beware a controller that measures its own effect.  Then limits and alarms, residuals (a tank balance, a fouling exchanger against a shifted thermometer, a pump off its curve), data reconciliation with the global chi-square and measurement tests on a splitter, time signatures, and control charts.  Every plant is a toy computed in the page; it ends with seeded challenges with a hidden fault to be named.",
+    teaches: "Fault detection and diagnosis as a handbook chapter: limits and alarms, balance residuals, absolute humidity as a conserved comparison, redundant sensors and voting, data reconciliation with the global chi-square and measurement tests, exchanger conductance (fouling against a shifted thermometer), a pump against its catalogue curve, time signatures, control charts and average run length, a dehumidifier case history, and seeded exercises with a hidden fault. Every plant is a toy computed in the chapter; no engine is run.",
     //  The Theory Guide has no fault-diagnosis or reconciliation chapter yet;
     //  the nearest real destination is the dynamic tank's mass balance, which
     //  the page's tank example is.
@@ -1220,11 +1220,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  reactor chapter whose controller contract the runs use, and a limit
   //  says so.
   {
-    id: "loop-placement", level: "core", blurb: "Count valves, hold the inventory, pair loops by relative gain.",
+    id: "loop-placement", level: "core", blurb: "Valve count, inventory first, loop pairing by relative gain.",
     label: "Where to put a control loop",
     discipline: "Hydraulics & control", kind: "construction", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "The number of variables a plant can hold (independent valves against variables), why the inventory is held first and what the engine does when it is not, and how to choose which valve holds which variable: the steady-state gain matrix is measured from three engine runs of a jacketed reactor with a level, the relative gain array is computed from it, and the recommended pairing and the swapped one are both run, so that a loop that cannot work is shown. Then the order of the valves: inventory, throughput, quality.",
+    teaches: "The number of variables a plant can hold (independent valves against variables), the level as an integrating variable and the engine stopping a run whose vessel lacks a level loop, the steady-state gain matrix measured from three engine runs of a jacketed reactor, the relative gain array computed from it, the recommended and the swapped pairing run on the engine, and the order of allocation: inventory, throughput, quality.",
     theory: "ch:dyn-cstr",
   },
   //  COMMISSIONED (C263, built C510): "which compressor, and how far can I turn
@@ -1780,11 +1780,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  heuristics in TypeScript, the standing "zero physics in TS" rule applied
   //  to guidance.
   {
-    id: "column-control", level: "core", blurb: "See which measurements a column's composition loops can use.", label: "Column control (structure & instruments)",
+    id: "column-control", level: "core", blurb: "Control structures of a two-product column and its temperature-sensing tray.", label: "Distillation column control",
     discipline: "Hydraulics & control",
     kind: "selection", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "Five valves around a two-product column with a total condenser, three inventories, two left for composition: the cross-section shows which measurement drives which valve, the cited authorities disagree in the open, and the sensor tray is computed from the column's own profile — the slope criterion and the sensitivity criterion, which pick different trays.",
+    teaches: "Five valves around a two-product column with a total condenser, three inventories and two valves left for composition: the cross-section draws which measurement drives which valve, the cited authorities are shown where they disagree, and the sensing tray is computed from the column's own stage temperatures by the slope and the sensitivity criteria.",
     theory: "sec:column-control",
   },
   //  THE FREQUENCY-DOMAIN PAGE (2026-09-12, Vitor: "nas EduTools ficaria bem
@@ -1805,18 +1805,10 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  leaving a reader to find it by following the link.  Writing the guide
   //  section is the remedy and it is not a gui/ change.
   {
-    id: "bode", level: "core", blurb: "Check a loop's stability and margins before switching it on.", label: "Frequency response (Bode diagram)",
+    id: "bode", level: "core", blurb: "Frequency response of loops: Bode diagram, crossover frequencies, stability margins.", label: "Frequency response (Bode diagram)",
     discipline: "Hydraulics & control", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "Whether a loop will be stable BEFORE it is switched on, and how "
-      + "much room is left, under the conditions the page states (a linear, "
-      + "time-invariant, stable open loop whose phase crosses −180° once): the engine sweeps a real tank one frequency per "
-      + "run and publishes the measured amplitude ratio and phase lag, the "
-      + "first-order closed form is laid over those points as the test, and "
-      + "then gain, lag, integrator, dead time and the PID terms are stacked "
-      + "into an open loop whose two crossover frequencies give the gain and "
-      + "phase margins.  The page states which half Choupo computes and which "
-      + "half it does not.",
+    teaches: "Frequency response of a stable linear system and the stability margins read from an open loop: the engine sweeps a real stirred tank one frequency per run and publishes the measured amplitude ratio and phase, the first-order closed form is compared with those points, and gain, lag, integrator, dead time and PID terms are then stacked into an open loop whose gain and phase crossover frequencies give the gain and phase margins; the chapter states which half Choupo computes.",
     theory: "ch:pid",
   },
   //  OPERATOR PANELS AND ALARMS (DEV.md 4c C371, slice S5: the lesson on
@@ -1829,21 +1821,12 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  it labels.  Not the panel workspace (slices S2-S4, not built).  Record:
   //  docs/design/operator-panels-good-practice.md.
   {
-    id: "operator-panels", level: "core", blurb: "Choose what an operator sees, in what form, and which alarms.",
+    id: "operator-panels", level: "core", blurb: "Panel elements, display forms and alarm limits on an engine-run batch rig.",
     label: "Operator panels and alarms",
     discipline: "Hydraulics & control", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
     theory: "sec:operatorPanels",
-    teaches: "How to design what an operator sees from a process that "
-      + "publishes dozens of variables: start from the operator's questions "
-      + "(is it normal, where is it heading, what do I do) and give each the "
-      + "least information that answers it; show a value against its range "
-      + "and limits, as a trend when the direction matters, with colour kept "
-      + "for the abnormal and always doubled by a word or a shape; arrange "
-      + "overview, unit and detail; give every alarm an action, one cause one "
-      + "alarm, and watch the flood; and let a panel grow from the simplest "
-      + "one that works -- on a batch electrodialysis rig the engine runs, "
-      + "with the facts the engine reports about each panel.",
+    teaches: "Operator panels as a design from the operator's tasks: the least information per task; a value against its range and limit with the closest approach as a fraction of the scale; overview, unit and detail displays; the alarm state with its delay on the write grid, one cause one alarm, and the onset rate against an assumed handling rate; and the growth and audit of a panel, on a batch electrodialysis rig the engine runs with the facts it reports about each panel.",
   },
   {
     //  DATA RECONCILIATION, AND HOW BAYES HELPS (2026-10-20, DEV.md 4c C121,
@@ -1853,22 +1836,11 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  witness reconcile01_recycle_loop runs in the browser and every number
     //  is the engine's `dataReconciliation` op, which hands its weighted least
     //  squares to the one home the active-set page already teaches.
-    id: "data-reconciliation", level: "advanced", blurb: "Make noisy plant meters close a mass balance, with Bayes.",
+    id: "data-reconciliation", level: "advanced", blurb: "Reconciled plant flows, gross-error tests and priors, from the engine.",
     label: "Data reconciliation, and how Bayes helps",
     discipline: "Hydraulics & control", kind: "construction", status: "live",
     origins: ["engine", "assumption"],
-    teaches: "Why noisy plant meters do not close a mass balance, and what to "
-      + "believe instead -- read through Bayes from the first page: a prior "
-      + "(what was known, at least the exact balances), a likelihood (what "
-      + "the meters say) and a posterior (what is believed now), whose most "
-      + "probable point is the weighted least squares answer and whose width "
-      + "is narrower than its own meter's.  Then plant a gross error on any "
-      + "meter and watch the frequentist chi-square and measurement tests "
-      + "reject the snapshot and point at the meter, and the error smear "
-      + "over its neighbours until the meter is taken out of service; add "
-      + "yesterday's estimate as a prior; and set three answers side by "
-      + "side -- classical, Bayes with a flat prior, Bayes with yesterday's "
-      + "prior -- to see that Bayes represents and updates what is known.",
+    teaches: "Weighted least-squares reconciliation of plant flows under exact mass balances, read as the Bayesian posterior mode with its width; the global and measurement tests for a gross error, removal of a meter, and an informative prior such as yesterday's estimate, compared with the classical answer.",
     //  No chapter of the Theory Guide treats reconciliation yet; Help opens
     //  the active-set QP section, the solver every answer on the page comes
     //  from (the reconciler hands its weighted least squares to it).

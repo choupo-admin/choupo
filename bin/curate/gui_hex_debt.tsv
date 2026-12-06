@@ -57,7 +57,6 @@ gui/src/ui/methods/AdsorptionIsothermsTool.tsx	5
 gui/src/ui/methods/BatchAdsorptionTool.tsx	3
 gui/src/ui/methods/BatchStaircasePlot.tsx	2
 gui/src/ui/methods/BjerrumTool.tsx	3
-gui/src/ui/methods/BodeTool.tsx	4
 gui/src/ui/methods/CalculatedToBoughtTool.tsx	1
 gui/src/ui/methods/ChromatographyTool.tsx	2
 gui/src/ui/methods/ColumnControlTool.tsx	10

@@ -107,7 +107,7 @@ export const LOOP_PLACEMENT_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Level as an integrating variable",
-    body: "A liquid level has no steady state of its own when the outflow is "
+    body: "A liquid level drifts without bound when the outflow is "
       + "a manipulated flow: the vessel fills until it overflows. Seborg's "
       + "Guideline 1 requires such non-self-regulating variables to be "
       + "controlled. With the level loop removed, the engine stops the run.",
@@ -118,7 +118,7 @@ export const LOOP_PLACEMENT_STEPS: readonly LessonStep[] = [
         eq: String.raw`A_c\,\frac{\mathrm{d}h}{\mathrm{d}t} = v\,\bigl(F_\mathrm{in} - F_\mathrm{out}\bigr)` },
       { step: "Nothing in this equation returns h to a set value: only a "
           + "controller acting on F_out can. A vessel that fills past its "
-          + "declared height is refused, not clamped, because the liquid "
+          + "declared height stops the run with an error rather than being clamped, because the liquid "
           + "that would spill is in no stream (VariableVolumeHoldup.cpp)." },
     ],
     formula: String.raw`A_c\,\frac{\mathrm{d}h}{\mathrm{d}t} = v\,\bigl(F_\mathrm{in} - F_\mathrm{out}\bigr)`,

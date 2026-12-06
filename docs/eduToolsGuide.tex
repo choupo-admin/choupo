@@ -1371,75 +1371,16 @@ The assembly of a methane mechanism from the reaction library, written as a hand
 \declaredanchor{ch:gas-kinetics}
 
 \subsection{Operator panels and alarms}\label{sec:edu-operator-panels}
-
+\noindent\textit{\small Tool:} \code{tool=operator-panels}.
+A handbook chapter on the design of an operator panel from the tasks of the operator, worked on the batch electrodialysis rig
+\code{edbatch01\_constant\_current}, which the engine runs in the browser.  Eight sections: the published table against the panel, the
+information each task needs, a value against its limit with the closest approach $d$ as a fraction of the scale, overview, unit and
+detail displays, the alarm state with its delay on the write grid, the alarm rate against an assumed handling rate, the growth of a
+panel, and the audit of a panel with planted defects.  Seven worked examples read the engine's panel block, with the origin of every
+number marked.  Where the engine is not the textbook, both are named: the alarm state and its delay run on the 41-instant write grid,
+not in continuous time; the alarm rate is counted over onsets with no chatter filter.  The engine reports facts about a declared panel
+and grades none of it.  Sources: NUREG-0700 Rev.~3 and the HSE sheet CHIS6.
 \declaredanchor{sec:operatorPanels}
-
-\noindent\textit{\small Tool:} \code{tool=operator-panels}.  \textit{\small
-Case it starts from:} \file{batch/electrodialysis/edbatch01\_constant\_current},
-cloned with at most one declared value changed for a disturbance and with the
-page's own \file{system/panelDict} in place of the shipped one.
-
-\subsubsection*{The question}
-
-\emph{My process publishes dozens of variables: what do I put in front of the
-operator, in what form, and which alarms?}
-
-The batch electrodialysis rig publishes 25 series at 41 written instants.
-The page shows the same run twice --- every number the engine publishes, and
-the six elements of the panel the case declares --- and asks the student
-what is happening, first from the numbers and then from the panel, under
-one of four runs: as designed, the rectifier set past the stack's rating, a
-lower current efficiency, and a richer diluate.  It then maps the operator's
-tasks to the least information that answers each, draws one value four ways
-(a bare number, on its scale, as a trend, as a lamp), arranges overview, unit
-and detail, moves an alarm limit, runs a naive panel that puts an alarm on
-everything that moves, grows a panel in three stages, and ends with an
-exercise: a panel with five planted defects.
-
-\subsubsection*{What the engine says, and what the page computes}
-
-Every run, and every fact about a panel, is the engine's: \code{choupoBatch}
-reads the panel after the time loop and reports which limit is crossed and
-when, which element never moves, which limit is never approached, which
-column is not published, which alarms watch the same column, and how many
-alarms are active at once.  The page writes the panels and draws the worked
-one as a lesson-local illustration; an element is coloured only where the
-engine's alarm interval covers the time cursor.  The one count the page makes
-itself --- alarm onsets inside any ten minutes, against a handling rate the
-student sets --- is labelled as the page's, on an assumption the page
-labels.  The design record \file{docs/design/operator-panels-good-practice.md}
-holds the native runs, the tests and the table of every practice rule with
-its checking status.
-
-\subsubsection*{What to vary, what to watch}
-
-\begin{tryit}
-Pick the lower current efficiency and move the cursor to the end: nothing
-alarms, and the demineralisation trend's ideal line falls with the run,
-because the unit computes it with the same efficiency --- the reference moved
-with the fault.  Pick the rectifier set too high: the current-density bar is
-in alarm from the first second and the lamp lights at 1150\,s instead of 1600\,s.  In
-step~5 move the limit to $0.25$ and to $3$ and read the facts
-\code{alwaysViolated} and \code{limitOutsideRange}; then run the naive panel on
-the designed run and count the alarms that start together near the end.
-\end{tryit}
-
-\begin{pitfall}
-\textbf{That more information makes a better panel.}  Every element costs the
-operator's attention, and every alarm interrupts him.  A panel that shows
-everything shows nothing, and a panel where everything alarms has no alarm.
-\end{pitfall}
-
-\subsubsection*{What this tool does not carry}
-
-Nothing on the page is a grade.  Only the first slice of the panel exists in
-the engine: there is no workspace that draws a case's panel, no draft, no
-tuning and no lock yet.  The unit takes no change in the middle of a run, so a
-disturbance is a second run.  The facts are resolved to the 50\,s write grid.
-The practice of alarm management and operator displays is written from
-reasoning and not checked against the published standards, which were not
-read; the alarm-handling rate is an assumption of the page.
-
 \subsection{Batch membrane filtration \quad(\code{tool=batch-membrane})}\label{sec:edu-batch-membrane}
 \declaredanchor{ch:membrane}
 Concentration and constant-volume diafiltration of a UF or NF batch, written as a handbook chapter with a live engine; witnesses \file{tutorials/batch/membrane/diafilter01\_nf\_desalting} and its twin \file{tutorials/batch/membrane/diafilter02\_fouling\_decline}, which differ by a \dict{fouling} block and by nothing else. The opening paragraph is the chapter's summary: the two modes differ by the diafiltrate rate $Q_d$ ($0$ or $Q_p$), each has its own clock, $\mathrm{VCF}=V_0/V$ and $N$, the closed forms at constant rejection are $\exp(-(1-R)N)$ and $\mathrm{VCF}^{-(1-R)}$, and the product loss depends on $\ln\mathrm{VCF}+N$ alone. The figure and its controls (mode, membrane twin, feed pressure, area, film coefficient, horizon) follow at once, the engine run drawn in the browser. Nine sections, one per quantity: state variables, the two modes, the two clocks, retention at constant rejection, observed rejection and polarisation, fouling by Hermia's laws, diafiltration time and the flux-concentration product, the optimum-concentration construction, and the governing group. Where the engine is not the textbook, both are given: the observed rejection $R_\mathrm{obs}$ varies along the run, so the closed forms part from the run, and $\mathrm{washoutIdeal}$ is built from the run's own $R_0$; the diavolume count is the permeated volume over $V_0$; the solvent closure is on the solution density; only the cake and intermediate laws are implemented; the flux-concentration maximum is one buffer's answer, not bracketed.  The gel law is the engine's \code{transport gelPolarisation}, which this chapter's case does not declare; the chapter applies the criterion $C\,J_f$ on the run's own flux. Seven worked examples stand under their sections, drawn from the run, the last recomputing the worked example of Millipore TB032. Five problems, optional, come last, before the limits and the references. Nothing waits for an answer, and every number carries its origin mark.
@@ -3076,196 +3017,54 @@ and the rate coefficient, critical moisture and curve are hypothetical teaching
 values, not a measured dryer.
 \declaredanchor{ch:drying}
 
-\subsection*{How a plant tells you something is wrong \quad(\code{tool=fault-diagnosis})}\label{sec:edu-fault-diagnosis}
-\textit{\small Tool:} \code{tool=fault-diagnosis}.  No engine is run and no
-case is opened: every number is computed in the page, from assumptions the
-page declares, and every plant is a toy.
-
-\subsubsection*{The question}
-
-\emph{A plant behaves oddly.  Which measurement would tell the possible
-explanations apart, what should I compare it with, and what does a given
-disagreement prove and not prove?}
-
-The page opens with a story that happened in the author's house.  A home
-dehumidifier showed a dip of 0.5 to 0.7~$^\circ$C in the room temperature
-every 4.5~h, with humidity spikes; the first guess was auto-defrost; the cause
-was that a full water tank stopped the unit for about 20~min while a slow pump
-emptied it, so its own heating stopped and the house, which stores heat, took
-longer to recover.  Its on/off band of 50 to 55\,\% relative humidity was so
-narrow that its sensor, sitting in the unit's own warm air, mostly read the
-unit's heating and not the moisture; and the sensor read about 15 points high,
-found only by comparing in \emph{absolute} humidity with a second, independent
-sensor (18.4~$^\circ$C and 68\,\% against 22.3~$^\circ$C and 52\,\%, which are
-10.70 and 10.27~g/m$^3$ on the page: the same air).  Setting the unit to 35--40\,\%
-dried the house.  Four lessons are drawn from it: pick the observation that
-\emph{separates} the hypotheses (the length of a stop and the response to a
-change of load, not the period both explanations share); diagnose with
-\emph{conserved} quantities (the mass of water) and not with state-dependent
-ones (relative humidity); redundancy exposes a biased sensor; and a controller
-can measure the wrong thing.
-
-\subsubsection*{What the page shows}
-
-Thirteen steps, each with \textbf{one original diagram} drawn from rectangles,
-lines and text (no image from anywhere) and, for the methods, a live figure.
-After the story: limits and alarms (warning and alarm limits, the trade
-between a false alarm and a late one); the \emph{residual}, measured minus the
-model's prediction, on a tank whose balance accuses a pair of flowmeters but
-not which one; a heat exchanger whose fouling is a slow drift of the estimated
-$UA$ while the hot and cold duties still agree, against a shifted thermometer,
-a step that breaks that agreement; a pump whose worn operating point drops
-below its catalogue curve while a closed valve only moves along it (the figure
-finds the valve that gives a healthy pump the worn pump's flow, so the flow
-alone cannot tell them apart); two sensors, and a vote of three; \emph{data
-reconciliation} by weighted least squares, derived in five moves on a
-three-stream splitter, with the global chi-square test and the measurement
-test.  On the splitter's single balance every meter gets the same score and the
-test cannot choose; a mixer added downstream puts the middle stream in two
-balances and the culprit stands out, while two meters that always appear
-together stay indistinguishable, which the page says.  Then the four \emph{time
-signatures} (step, drift, oscillation, period) with a small classifier whose
-three numbers are printed, and control charts: three-sigma limits, the
-average run length $1/p$ (about 370 points between false alarms), and a note
-that multivariate statistics (Hotelling's $T^2$, PCA and PLS) exist for plants
-with many variables.
-
-\subsubsection*{The challenges}
-
-The last section is a set of \textbf{generated challenges}: a small plant (a
-tank, an exchanger, a flow loop, a draining tank with a pump, a thermostat)
-with a hidden, randomised fault or none --- a flowmeter bias, a drift, fouling,
-a shifted thermometer, a stuck valve, a slow pump, a controller band too
-narrow --- of which the student sees only the logged measurements.  A tick box
-computes the residuals and signatures the methods above use.  The student
-names the fault and the observation that proves it; the page checks both and
-shows the diagnoser's reading.  The same seed always gives the same case, and
-about one in eight is healthy.  The eight numbered buttons give each fault once,
-easy to hard; any seed can be typed.
-
-\subsubsection*{What the page is held to}
-
-The saturation pressure of water is the Wagner equation with the coefficients
-of \code{data/standards/components/water.dat}, and a test reads that record;
-the chi-square and normal probabilities are checked against exact cases
-(two degrees of freedom is an exponential law) and against the three
-probabilities Seborg prints (0.6827, 0.9545 and 0.9973); the run lengths are
-Montgomery's $1/p$; the reconciliation is checked against a hand calculation
-and its least-squares optimality; and the challenge generator is pinned by seed
-and shown \emph{solvable from the data it prints}: a rule-based diagnoser, which
-reads only what the student reads, names the hidden fault on 3000 seeds.
-Sources, read at their pages: Seborg, Edgar, Mellichamp and Doyle,
-\emph{Process Dynamics and Control}, 4th ed.\ (2017), p.~163 and Chapter~21
-(pp.~397--398, 407--408); Montgomery, \emph{Introduction to Statistical Quality
-Control}, 6th ed.\ (2009), p.~191 and pp.~400--401.  The diagnosis literature
-(Venkatasubramanian et al., \emph{Computers and Chemical Engineering}, 2003;
-Chiang, Russell and Braatz; Isermann; the Tennessee Eastman problem) is named
-as further reading only: it was not read for the page and no number is taken
-from it.
-
-\subsubsection*{What to vary, what to watch}
-
-\begin{tryit}
-In the room figure make the stop 0~min and then 40~min and watch the dip.  In
-the separation figure double the moisture load: the defrost timer's period does
-not move and the tank's halves.  In the humidistat figure raise the sensor's
-self-heating from 0 to 2.5~K and count the switchings (8, 14, 32 and 73 in
-8~h at 0, 0.8, 1.5 and 2.5~K).  In the reconciliation figure put the error on
-F3 with the mixer and then on F1: F1 and F2 tie, F3 does not.
-\end{tryit}
-
-\begin{pitfall}
-\textbf{That a test that fires has found the fault.}  A balance accuses the
-meters in it; one balance cannot choose among them; two sensors cannot say
-which one is wrong.  Naming the fault takes one more independent piece of
-information, and some faults cannot be told apart from the measurements at
-hand.
-\end{pitfall}
-
-\subsubsection*{What this tool does not carry}
-
-Every plant is a toy with assumed numbers and generated noise: no real plant
-data, no engine run, and the thresholds (six standard errors, thirty
-switchings an hour) are teaching values, not plant settings.  Multivariate
-monitoring, model-based observers and learning-based diagnosis are named, not
-built.
-
+\subsection*{Fault detection and diagnosis \quad(\code{tool=fault-diagnosis})}\label{sec:edu-fault-diagnosis}
+A handbook chapter on detecting and naming a plant fault by comparison: a measurement against a limit, against a model (the residual),
+against a redundant sensor, against its own history.  One section per method, each with a diagram, a live figure and a worked example:
+limits and alarms, balance residuals, absolute humidity as a conserved basis of comparison, redundant sensors and voting, data
+reconciliation (global chi-square and measurement tests), the conductance of a heat exchanger, a pump against its catalogue curve, time
+signatures, and control charts with the average run length.  A dehumidifier case history and seeded exercises with a hidden fault close
+the chapter.  Every plant is a toy computed in the chapter from declared numbers; no engine is run.
 \subsection*{Where to put a control loop \quad(\code{tool=loop-placement})}\label{sec:edu-loop-placement}
-\textit{\small Tool:} \code{tool=loop-placement}.  The engine runs: three
-gain runs and four wirings of the shipped two-loop reactor
-\code{tutorials/ctrl/ctrl22\_reactor\_level\_and\_temperature} (\code{choupoCtrl},
-in the browser).  The page counts valves and does the $2\times2$ arithmetic.
-
-\subsubsection*{The question}
-
-\emph{A vessel has several things to hold.  How many can I hold, which first,
-and which valve should hold which variable?}
-
-\subsubsection*{What the page shows}
-
-Six steps.  (1)~\textbf{Count the valves}: the control degrees of freedom
-$N_{FC}=N_F-N_D$ are the independent manipulated inputs, so two valves in
-series on one pipe count once (Seborg et al., Sec.~13.1); a counter lets the
-student fit valves and list wishes.  (2)~\textbf{Hold the inventory first}: the
-level integrates the flow imbalance, and the page runs the wiring \emph{without}
-the level loop, which the engine refuses with an overflow rather than clamping
-the level.  (3)~\textbf{Measure the gains}: three engine runs (a base, the
-jacket up by 2~K, the feed up by 2\,\%), the level loop closed, give the
-steady-state gain matrix $K_{ij}=\Delta y_i/\Delta u_j$ of the temperature and
-the product's mole fraction against the jacket and the feed rate; nothing is
-typed.  (4)~\textbf{The relative gain array}: Bristol's
-$\lambda=1/(1-K_{12}K_{21}/K_{11}K_{22})$, rows and columns summing to one,
-computed from those gains; here about 1.9 for temperature on the jacket and
-composition on the feed, and about $-0.9$ for the swap.  (5)~\textbf{The wrong
-pairing, run}: the same recipe on both wirings; the recommended one reaches both
-set points, the swapped one drives the feed to its lower limit and misses the
-temperature by tens of kelvin, and the same happens at half and twice the loop
-gain.  (6)~\textbf{Inventory, then throughput, then quality}: with the feed
-fixed the third valve holds one quality and the other floats, and the run
-reports where.
-
-\subsubsection*{What the page is held to}
-
-A test re-runs every number natively: the array against Seborg's Example~18.3
-closed form ($\lambda=x$), the two routes to the array equal, the signs of the
-gains, the swapped wiring's failure at three loop gains, the overflow
-refusal, and each \texttt{file:line} the prose cites (\code{DynamicCSTR.cpp},
-\code{VariableVolumeHoldup.cpp}, \code{PIDController.cpp}).  Sources, read at
-their pages: Seborg, Edgar, Mellichamp and Doyle, \emph{Process Dynamics and
-Control}, 4th ed.\ (2017), Sec.~13.1 (pp.~230--231), Sec.~13.2.1 Guideline~1
-(p.~232) and Sec.~18.2 (pp.~332--335); Bristol's 1966 paper is cited by that
-book and is not in the library.  The ordering ``inventory, then throughput,
-then quality'' is a design reading: the first move has the Design Guide and
-Guideline~1, the middle move has no source and the page labels it so.
-
-\subsubsection*{What to vary, what to watch}
-
-\begin{tryit}
-Fit a second valve in series on the feed line and see the count stay at three;
-then add ``a set product flow'' to the wishes and see one too many.  Run the
-swapped pairing and read the feed rate on its lower limit, then run the
-recommended one and read what the composition loop did to the feed rate (it
-rose by about 16\,\%).
-\end{tryit}
-
-\begin{pitfall}
-\textbf{That a positive relative gain means no trouble.}  Above one the other
-loop weakens this one (the closed-loop gain is the open-loop gain divided by
-$\lambda$); the recommendation is ``positive and close to one'', and 1.9 is
-the first, not the second.
-\end{pitfall}
-
-\subsubsection*{What this tool does not carry}
-
-The array is steady-state arithmetic and says nothing of speed; the gains are at
-one operating point (the relative gain moves from 1.9 to about 2.0 or 1.8 with
-five times the step); the reactor is a toy and the PI recipe (half a unit of loop
-gain, integral time 300~s) is the page's assumption, the same for every
-pairing; controlling a composition with the feed rate is unusual and is here to
-make the system square; the array is $2\times2$ and the level, closed in every
-run, is not in it.  The Theory Guide has no section on pairing; the link opens
-the dynamic reactor chapter whose controller contract the runs use.
+A handbook chapter on the placement of control loops on a jacketed reactor with a liquid level.  It states the control degrees of
+freedom (independent valves against variables to hold), the level as an integrating variable that the engine stops a run without, and
+the steady-state gain matrix measured as finite differences of three \code{choupoCtrl} runs.  It forms Bristol's relative gain array
+from that matrix and runs both the recommended and the swapped pairing on the engine with one tuning recipe, then closes with the order
+of allocation: inventory, throughput, quality.  The engine's PID is the positional parallel form with derivative on the measurement and
+conditional-integration anti-windup, and the chapter names it beside the textbook form.  The valve count and the $2\times2$
+arithmetic are the chapter's; every gain and closed-loop outcome is an engine run of the shipped case \code{ctrl22}, re-wired.
 \declaredanchor{ch:dyn-cstr}
+
+\subsection*{Frequency response: the Bode diagram, gain and phase margins \quad(\code{tool=bode})}\label{sec:edu-bode}
+A handbook chapter on the frequency response of a stable linear system and the stability margins of a control loop.  The engine
+measures one point of the Bode diagram per run: a stirred tank is driven by a sinusoidal tracer feed and the \code{frequencyResponse}
+block fits the outlet amplitude and phase; seven runs are drawn against the first-order closed form, with the largest gap and the phase
+bias of the zero-order hold printed.  The chapter then constructs, as classical arithmetic the engine does not compute, the elements
+(gain, lag, integrator, dead time), the PID block, the open loop, the gain and phase crossover frequencies and the two margins, and
+states the conditions of the criterion.  Eight sections, seven worked examples, five problems and the limits.
+\declaredanchor{ch:pid}
+
+\subsection*{Distillation column control \quad(\code{tool=column-control})}\label{sec:edu-column-control}
+The control structure of a two-product distillation column and the choice of its temperature-sensing tray, written as a handbook
+chapter with a live engine.  Five manipulable flows, three of them taken by pressure and the two levels, two left for composition, and a
+structure named after that pair.  The figure draws the cross-section of the column with every valve, instrument and signal line of the
+selected structure, the engine's stage-temperature profile beside the two tray criteria, and the cited heuristics with the conditions of
+each, over \code{steady/distillation/column02\_simultaneous} solved twice by \code{choupoSolve}.  Sections: degrees of freedom,
+structures and their names, interaction of the composition loops, choice of the sensing tray (slope and sensitivity criteria), the
+dependences of the choice and single-ended control.  The engine specifies the column by the reflux ratio and the distillate rate, so
+the handles are moves in that pair and not the textbook moves at constant boilup.  Six worked examples, five problems, the limits and
+the references.
+\declaredanchor{sec:column-control}
+
+\subsection*{Data reconciliation, and how Bayes helps \quad(\code{tool=data-reconciliation})}\label{sec:edu-data-reconciliation}
+Plant meters carry random errors, so their readings do not close the mass balances the true flows obey.  This handbook chapter
+reconciles the flows of a synthetic recycle loop (seven meters, four balances) by weighted least squares under the exact balances and
+reads the result as the Bayesian posterior mode, with a posterior covariance.  It derives the balance residuals, the closed form with
+Lagrange multipliers, the global chi-square test and the measurement test, the elimination of an unmeasured flow, and the combination
+of a reading with a Gaussian prior (yesterday's estimate), and sets the classical, flat-prior and informative-prior answers side by
+side.  The controls plant a gross error of chosen size on any meter; every reconciled number, test and covariance is computed by the
+engine in the browser (\code{choupoProps}, case \code{reconcile01\_recycle\_loop}).  Limits: linear total mass balances, one steady
+snapshot, independent Gaussian errors, one gross error at a time.
+\declaredanchor{ch:active-set-qp}
 
 \subsection*{The Heat family \quad(\code{family=heat})}
 Heat is read as one family of five chapters, in a handbook's order: \emph{Exchanger} (\code{entu}), \emph{Tower}
