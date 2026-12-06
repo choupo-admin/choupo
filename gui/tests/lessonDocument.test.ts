@@ -28,7 +28,6 @@ import { MantineProvider } from "@mantine/core";
 import { METHOD_FAMILIES } from "../src/ui/methods/registry.js";
 import { LessonDocument, type LessonDoc } from "../src/ui/methods/lessonDocument.js";
 import { WhyDidItNotDryTool } from "../src/ui/methods/WhyDidItNotDryTool.js";
-import { commitPrediction } from "../src/ui/methods/lessonPredict.js";
 import { WHY_LIMITS, WHY_QUIZ, WHY_STEPS } from "../src/ui/methods/whyDidItNotDryLesson.js";
 
 const wrap = (c: () => JSX.Element): string =>
@@ -37,28 +36,25 @@ const h4s = (html: string): string[] =>
   [...html.matchAll(/<h4[^>]*>(.*?)<\/h4>/g)].map((m) => m[1]!);
 
 describe("LessonDocument on the diagnose chapter", () => {
-  commitPrediction("why-time", 1);   // C535 S7: the chapter is blocks, drawn after the prediction
+  //  The chapter took the handbook form (C535 rollout): nothing waits for a prediction, the
+  //  sections are titled by their subject, the problems stand at the foot.
   const html = wrap(WhyDidItNotDryTool);
 
-  it("draws the h4 titles in the blocks' order, the foot last", () => {
+  it("draws the h4 titles in the sections' order, the foot last", () => {
     const strip = (s: string): string => s.replace(/<[^>]+>/g, "");
     expect(h4s(html).map(strip)).toEqual([
-      // The anchor tag sits beside the h4 since C535 S5's integration, so the
-      // h4 is the block's title alone (the chapter key is read from it).
-      "The question: ten percent of what?", "Predict first", "Try the two bases",
-      "Check the bases", "Three limits", "Which limit stopped each dryer",
-      "Check the limits", "The humid day: a floor that time cannot pass",
-      "Check the floor", "Decide", "Limits and sources",
+      ...WHY_STEPS.map((s) => s.title), "Problems", "Limits and sources",
     ]);
+    expect(WHY_STEPS.length).toBe(6);
   });
 
-  it("numbers the steps in ascending order", () => {
-    const ns = [...html.matchAll(/<h5[^>]*>(\d+) · /g)].map((m) => Number(m[1]));
-    expect(ns).toEqual([1, 2, 3, 4]);   // step 1 sits in the question block and step 4 in the diagnose block
+  it("draws its steps without a number", () => {
+    expect([...html.matchAll(/<h5[^>]*>(\d+) · /g)]).toEqual([]);
   });
 
   it("places the quiz, the limits and the references", () => {
-    expect(html).toContain("data-lesson-anchor=\"check\"");   // the quiz sits in its check blocks (no repeated h5 since the integration)
+    expect(html).toContain("data-lesson-section=\"check\"");   // the problems, at the foot
+    expect(html).not.toContain("data-lesson-anchor");
     expect(html).toContain("data-lesson-limits");
     expect(html).toContain("data-lesson-references");
     expect(WHY_QUIZ.length).toBeGreaterThan(0);
@@ -117,8 +113,8 @@ describe("LessonDocument lead (the ten-minute box)", () => {
       .filter((f) => /<LessonDocument\b/.test(readFileSync(join(dir, f), "utf8")));
     expect(files.length).toBeGreaterThanOrEqual(9);
     for (const f of files) expect(declaresLead(f) || isHandbook(f), `${f} has no lead`).toBe(true);
-    // the pilot is one chapter: the form of the others is settled on it, not before
-    expect(files.filter(isHandbook)).toEqual(["PsychroTool.tsx"]);
+    // the pilot was one chapter; the rollout (c535-handbook-chapter.md section 6) adds the rest of Drying by name
+    expect(files.filter(isHandbook)).toEqual(["PsychroTool.tsx", "WhyDidItNotDryTool.tsx"]);
     expect(declaresLead("PsychroTool.tsx")).toBe(false);
   });
 

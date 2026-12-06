@@ -25,7 +25,7 @@
   the cited engine lines are held to the words the page says they hold.
 \*---------------------------------------------------------------------------*/
 
-import { beforeEach, describe, it, expect } from "vitest";
+import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createElement, type FC } from "react";
@@ -42,7 +42,8 @@ import {
   wetFromDry, type DryerFacts,
 } from "../src/ui/methods/dryingBalance.js";
 import {
-  AIR_KNOB, AIR_SWEEP, HUMID_DAYS, HUMID_END_TIME, SPEC_KNOB, WhyDidItNotDryTool,
+  AIR_KNOB, AIR_SWEEP, HUMID_DAYS, HUMID_END_TIME, LIMIT_NAME, SPEC_KNOB, SPRAY_HEIGHT, WhyDidItNotDryTool,
+  tallChamberOverrides, whyBlocks,
 } from "../src/ui/methods/WhyDidItNotDryTool.js";
 import {
   CHAMBER_HEIGHTS, COLLAPSE_LOADINGS, PHI_STEPS, WHEEL_SPEEDS, levelAtPhi, sprayOverrides,
@@ -51,14 +52,17 @@ import { TRAY_DRY_SOLID_KG, DryingCurveTool, DRYING_KNOBS, knobOverrides, defaul
   from "../src/ui/methods/DryingCurveTool.js";
 import { DryerSelectionTool } from "../src/ui/methods/DryerSelectionTool.js";
 import { decidedRows, measuredRows } from "../src/ui/methods/DryerTestsCard.js";
-import { WHY_QUIZ, WHY_STEPS } from "../src/ui/methods/whyDidItNotDryLesson.js";
-import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
-import { commitPrediction, resetPredictions } from "../src/ui/methods/lessonPredict.js";
-import { leadProblems } from "../src/ui/methods/lessonDocument.js";
 import {
-  WHY_PREDICTIONS, buildDiagnoseDecision, decidingNumbers, loadDiagnoseRecording, observedTime,
-  remediesOf, rightRemedy, type RecordedDiagnose,
+  WHY_CITES, WHY_LIMITS, WHY_OPENING, WHY_QUIZ, WHY_STEPS,
+} from "../src/ui/methods/whyDidItNotDryLesson.js";
+import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
+import { commitPrediction } from "../src/ui/methods/lessonPredict.js";
+import {
+  buildDiagnoseDecision, decidingNumbers, loadDiagnoseRecording, observedTime,
+  remediesOf, remedyRows, rightRemedy, type RecordedDiagnose,
 } from "../src/ui/methods/whyDidItNotDryDecision.js";
+import { breaks, headingsOf } from "./chapterOrderKit.js";
+import { resolveCite } from "./support/engineCite.js";
 
 const read = (rel: string): string => readFileSync(join(REPO, rel), "utf-8");
 
@@ -265,7 +269,8 @@ describe("the pages", () => {
 
   it("page A is registered on the Separations shelf and routes to its own tool", () => {
     const t = METHOD_TOOLS.find((x) => x.id === "why-did-it-not-dry")!;
-    expect(t.label).toBe("Why did it not dry?");
+    //  The registry's label and blurb are the architect's (one edit for the whole family); the id,
+    //  the shelf and the route are this page's.
     expect(t.discipline).toBe("Separations & phase equilibria");
     expect(t.status).toBe("live");
     expect(read("gui/src/ui/MethodsWorkspace.tsx")).toContain('tool === "why-did-it-not-dry"');
@@ -278,17 +283,17 @@ describe("the pages", () => {
       expect(t.theory).toBe("ch:drying");
     }
   });
-  it("page A shows its three cards, its tolerances, its no-kinetics notice and no particle temperature", () => {
-    // the cards are drawn after the prediction (C535 S7); before it there are none and no engine mark
-    resetPredictions();
-    const before = html(WhyDidItNotDryTool);
-    expect(before).toContain("Commit my prediction");
-    for (const a of ['data-card="basis"', 'data-card="ceilings"', 'data-card="humid-day"']) expect(before).not.toContain(a);
-    commitPrediction("why-time", 1);
+  it("page A draws its table, its five examples and its tolerances at once, and no particle temperature", () => {
+    // nothing waits for an answer (C535 handbook form): the first render holds every card and its engine marks
     const h = html(WhyDidItNotDryTool);
-    for (const a of ['data-card="basis"', 'data-card="ceilings"', 'data-card="humid-day"',
-      "data-tolerances", "data-no-kinetics", "Why did it not dry?", "Ten percent of what?"])
+    expect(h).not.toContain("Commit my prediction");
+    expect(h).not.toContain("data-waits-for-prediction");
+    for (const a of ['data-card="four-dryers"', 'data-card="basis"', 'data-card="air-sweep"', 'data-card="double-time"',
+      'data-card="humid-day"', 'data-card="stored-decision"', "data-tolerances", "data-verdict-table",
+      "Diagnosis of an underperforming dryer"])
       expect(h, a).toContain(a);
+    expect(h).toContain('data-origin=');
+    // the two balances say so in their own rows (the cases' notes, dryingBalance.VERDICT_CASES)
     expect(h).toContain("no kinetics");
     expect(h).not.toMatch(/T_particle|particle temperature [=:]/);
   });
@@ -331,10 +336,10 @@ describe("the pages", () => {
 });
 
 describe("the lesson and its claims", () => {
-  it("four steps, each glossed, and every quiz question tests a real step", () => {
-    expect(WHY_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4]);
+  it("six sections, each glossed, and every problem points to a real section", () => {
+    expect(WHY_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6]);
     for (const q of WHY_QUIZ) for (const n of q.steps) expect(WHY_STEPS.some((s) => s.n === n)).toBe(true);
-    for (const s of WHY_STEPS) expect((s.where ?? []).length, `step ${s.n}`).toBeGreaterThan(0);
+    for (const s of WHY_STEPS) expect((s.where ?? []).length, `section ${s.n}`).toBeGreaterThan(0);
   });
   it("the units have the kinetics the page says they do not have", () => {
     for (const f of ["SolidDryer.cpp", "EvaporativeDryer.cpp"])
@@ -373,10 +378,12 @@ describe("two texts that stated what the goldens deny are corrected", () => {
 });
 
 
-// ---- C535 S7: the Diagnose chapter on blocks ---------------------------------
+// ---- C535: the chapter in the handbook form ----------------------------------
 
 const pageHtml = (c: () => JSX.Element): string =>
   renderToStaticMarkup(createElement(MantineProvider, null, createElement(c)));
+const prose = (t: string): string => t.replace(/\s+/g, " ");
+const step = (n: number) => WHY_STEPS.find((x) => x.n === n)!;
 
 const recFixture = (over?: Partial<Record<string, number>>): RecordedDiagnose => {
   const k = (X: number, Yo: number, To: number) => ({ X_final: X, X_equilibrium_inlet_air: 0.001, Y_air_in: 0.01, Y_air_out: Yo, T_air_out: To });
@@ -391,58 +398,193 @@ const recFixture = (over?: Partial<Record<string, number>>): RecordedDiagnose =>
   };
 };
 
-describe("Diagnose: the prediction and the blocks", () => {
-  beforeEach(() => resetPredictions());
-  it("the prediction orders the four chips: none, some or all time-limited", () => {
+/** The chapter's table of contents: the sections, in order, named by their subject. */
+const SECTIONS = [
+  "Four dryers and their limits", "Moisture specifications and their basis", "Air-limited operation",
+  "Time-limited operation", "Equilibrium-limited operation", "Remedies, and what each one moves",
+] as const;
+
+describe("Diagnosis: the chapter as data", () => {
+  //  The defects these would have caught: a section stating a relation the engine does not run;
+  //  the old page's claim that the solid dryer reads its isotherm at the EXHAUST (it reads the
+  //  inlet air); coaching prose coming back.
+  it("has six sections, titled by their subject", () => {
+    expect(WHY_STEPS.map((s) => s.title)).toEqual([...SECTIONS]);
+    for (const s of WHY_STEPS) expect(s.body.length, `section ${s.n}`).toBeGreaterThan(200);
+  });
+  it("opens on a summary: the three limits, the numbers that tell them apart, and the table", () => {
+    const o = prose(WHY_OPENING);
+    for (const t of ["limited by one of three things", "(air-limited)", "(time-limited)", "(equilibrium-limited)",
+      "before anything is changed", "water activity of the exhaust", "wet-bulb temperature", "residence time",
+      "four dryers computed by the engine"]) expect(o, t).toContain(t);
+  });
+  it("is written as a handbook: no coaching, no promise of minutes, no second person", () => {
+    const all = [WHY_OPENING,
+      ...WHY_STEPS.flatMap((s) => [s.title, s.body, s.note ?? "", ...(s.where ?? []).map((w) => w.means)]),
+      ...WHY_LIMITS.flatMap((l) => [l.title, l.body]),
+      ...WHY_QUIZ.flatMap((q) => [q.q, q.feedback, q.hint ?? "", ...q.options])].join("\n");
+    for (const re of [/\byou\b/i, /\byour\b/i, /in ten minutes/i, /by the end of/i, /misconception/i,
+      /\bpredict/i, /\bthe lesson\b/i, /\bstep \d/i, /\btrap\b/i, /\bceiling\b/i, /\bclock\b/i])
+      expect(all, String(re)).not.toMatch(re);
+    const q = buildDiagnoseDecision(recFixture())!;
+    for (const t of [q.q, q.hint ?? "", q.feedback, q.justify!.q, q.justify!.hint ?? "", q.justify!.feedback])
+      expect(t).not.toMatch(/\byou\b|\bstep \d|\bfloor\b/i);
+  });
+  it("every engine statement the sections rely on is still in the engine function it names", () => {
+    for (const [name, c] of Object.entries(WHY_CITES))
+      expect(() => resolveCite(REPO, c), name).not.toThrow();
+  });
+  it("states each rule of the limit as the page evaluates it, in the order it is applied", () => {
+    const s = step(1);
+    const b = prose(s.body);
+    expect(b).toContain("is not an output of the engine");
+    expect(b).toContain("the first that holds is taken");
+    expect(b.indexOf("(1) equilibrium-limited")).toBeLessThan(b.indexOf("(2) air-limited"));
+    expect(b.indexOf("(2) air-limited")).toBeLessThan(b.indexOf("(3) time-limited"));
+    expect(prose(s.formula!)).toContain(String.raw`X_\mathrm{out} \le (1 + \epsilon_\mathrm{iso})\, X_\mathrm{eq}`);
+    expect(prose(s.formula!)).toContain(String.raw`a_{w,\mathrm{out}} \ge 1 - \epsilon_\mathrm{sat}`);
+    expect(prose(s.note!)).toContain("dryerVerdict");
+    // the order stated is the order dryerVerdict applies (a row that satisfies all three is rule 1's)
+    const all: DryerFacts = { Xinitial: 1, Xfinal: 0.01, Xeq: 0.01, exhaustAw: 1, Tout: 300, Twb: 300, residence: 1 };
+    expect(dryerVerdict(all, true).verdict).toBe("isotherm-bound");
+    expect(dryerVerdict({ ...all, Xfinal: 0.02 }, true).verdict).toBe("air-limited");
+    expect(dryerVerdict({ ...all, Xfinal: 0.02 }, true).detail).toBe("exhaust saturated");   // saturation is tested first
+    expect(dryerVerdict({ ...all, Xfinal: 0.02, exhaustAw: 0.5, Tout: 340 }, true).verdict).toBe("time-limited");
+    expect(LIMIT_NAME["isotherm-bound"]).toBe("equilibrium-limited");
+  });
+  it("says where the engine is not the textbook: the gas the isotherm is read at, the two bounds of the gas, the 0.95 stop", () => {
+    const eq = prose(step(5).body);
+    expect(eq).toContain("The solid dryer takes the inlet gas");
+    expect(eq).toContain("The spray dryer takes its exhaust");
+    expect(eq).toContain("for such a dryer the value of the solid dryer is optimistic");
+    const air = prose(step(3).body);
+    expect(air).toContain("In the textbook adiabatic dryer");
+    expect(air).toContain("so the two bounds are one");
+    expect(air).toContain("maxExhaustHumidity, default 0.95");
+    // the engine's own statements of the three
+    expect(read("src/unitOperations/heatTransfer/SolidDryer.cpp")).toContain("The isotherm is read at the INLET air's a_w");
+    expect(read("src/unitOperations/heatTransfer/EvaporativeDryer.cpp")).toMatch(/lookupScalar\("maxExhaustHumidity"\) : 0\.95;/);
+    expect(read("src/unitOperations/heatTransfer/SolidDryer.H")).toContain("enough residence assumed");
+  });
+  it("the spray dryer publishes no exhaust water activity, as the chapter says", () => {
+    expect(prose(step(4).note!)).toContain("not the water activity of its exhaust");
+    expect(read("src/unitOperations/heatTransfer/SprayDryer.cpp")).not.toMatch(/kpis_\["exhaust_humidity"\]/);
+    expect(golden(`${D}/sprayDryer06_rea`)["dryer"]!["exhaust_humidity"]).toBeUndefined();
+  });
+});
+
+describe("Diagnosis: the page", () => {
+  const h = pageHtml(WhyDidItNotDryTool);
+  const strip = (t: string): string => t.replace(/<[^>]+>/g, "");
+  it("draws the sections as its table of contents, then Problems, then the limits", () => {
+    const h4 = [...h.matchAll(/<h4[^>]*>(.*?)<\/h4>/g)].map((m) => strip(m[1]!));
+    expect(h4).toEqual([...SECTIONS, "Problems", "Limits and sources"]);
+  });
+  it("puts the table of the four dryers before any section text, right after the opening", () => {
+    const open = h.indexOf("data-handbook-opening"), table = h.indexOf("data-verdict-table");
+    expect(open).toBeGreaterThan(0);
+    expect(table).toBeGreaterThan(open);
+    expect(table).toBeLessThan(h.indexOf("Each row of the table is one steady-state run"));
+    expect(h.indexOf(AIR_KNOB.label)).toBeGreaterThan(table);   // its control stands with it
+    expect(h.indexOf(AIR_KNOB.label)).toBeLessThan(h.indexOf("Each row of the table is one steady-state run"));
+    expect(h).toContain("data-opening-number");
+  });
+  it("carries no coaching chrome: no lead box, no anchor tags, no numbered steps, no prediction", () => {
+    for (const a of ["data-lesson-lead", "In ten minutes", "data-lesson-anchor", "Check yourself",
+      "Commit my prediction", "data-waits-for-prediction", "Try it:"]) expect(h, a).not.toContain(a);
+    const src = read("gui/src/ui/methods/WhyDidItNotDryTool.tsx");
+    expect(src).toMatch(/^\s+form: "handbook"/m);
+    expect(src).not.toMatch(/usePredictionCommit|gate\(|^\s+lead[:,]/m);
+    expect([...h.matchAll(/<h5[^>]*>(\d+) · /g)]).toEqual([]);
+  });
+  it("heads five worked examples, in order, each inside the section that defines its quantity", () => {
+    const ex = [...h.matchAll(/<h5[^>]*>(Example (\d)\. [^<]*)<\/h5>/g)].map((m) => Number(m[2]));
+    expect(ex).toEqual([1, 2, 3, 4, 5]);
+    const at = (t: string): number => h.indexOf(t);
+    const sec = (id: string): number => at(`data-handbook-section="${id}"`);
+    expect(at('data-example="1"')).toBeGreaterThan(sec("basis"));
+    expect(at('data-example="2"')).toBeGreaterThan(sec("air-limited"));
+    expect(at('data-example="3"')).toBeGreaterThan(sec("time-limited"));
+    expect(at('data-example="4"')).toBeGreaterThan(sec("equilibrium-limited"));
+    expect(at('data-example="5"')).toBeGreaterThan(sec("remedies"));
+    expect(at('data-example="4"')).toBeLessThan(sec("remedies"));
+  });
+  it("the blocks are the six sections, each a step and its bench, none gated", () => {
+    const b = whyBlocks({ table: null, basis: null, airSweep: null, doubleTime: null, humid: null, remedies: null });
+    expect(b.map((x) => x.title)).toEqual([...SECTIONS]);
+    expect(b.every((x) => x.anchor === undefined)).toBe(true);
+    expect(b[0]!.pieces.map((p) => p.kind)).toEqual(["bench", "step"]);   // the table stands before its text
+    for (const x of b.slice(1)) expect(x.pieces.map((p) => p.kind)).toEqual(["step", "bench"]);
+  });
+  it("places every problem at the foot, the remedy problem among them, its id kept", () => {
+    const foot = h.indexOf(">Problems</h4>");
+    for (const id of [...WHY_QUIZ.map((q) => q.id), "decide-remedy"]) {
+      expect(h.indexOf(`data-quiz-question="${id}"`), id).toBeGreaterThan(foot);
+      expect(h.indexOf(`data-quiz-question="${id}"`), id).toBeLessThan(h.indexOf(">Limits and sources</h4>"));
+    }
+    expect(WHY_QUIZ.map((q) => q.id)).toEqual(["which-percent", "starved-dryer", "wet-bulb-floor", "clock", "humid-day"]);
+    expect(h).toContain('data-chapter-anchor="check-your-understanding"');
+  });
+  it("prints the tolerances from the declared constants, never typed", () => {
+    const t = strip(/data-tolerances[^>]*>([\s\S]*?)<\/p>/.exec(h)?.[1] ?? "");
+    for (const v of [1 - VERDICT_TOLERANCE.sat, VERDICT_TOLERANCE.floorK, 100 * VERDICT_TOLERANCE.iso, VERDICT_TOLERANCE.dry])
+      expect(t, String(v)).toContain(String(v));
+    for (const s of WHY_STEPS) expect(s.body).not.toMatch(/0\.5 K|1 %|1e-6/);
+  });
+  it("breaks no chapter rule but R4, which counts the sections of a handbook chapter as parts", () => {
+    expect(breaks(headingsOf(h)).filter((r) => r !== "R4")).toEqual([]);
+  });
+  it("Example 3 doubles the chamber height the case itself declares, and the override resolves", () => {
+    expect(SPRAY_HEIGHT).toBe(declaredNumber(W_SPRAY_COARSE, "system/flowsheetDict", "chamberHeight"));
+    expect(SPRAY_HEIGHT).toBeGreaterThan(0);
+    const raw = tutorialByName(W_SPRAY_COARSE)!.files.rawFiles!["system/flowsheetDict"]!;
+    let text = raw;
+    for (const o of tallChamberOverrides()) text = applyDictOverride(text, o);
+    expect(text).toMatch(new RegExp(`chamberHeight\\s+${2 * SPRAY_HEIGHT!}\\s*m;`));
+    expect(text).not.toBe(raw);
+  });
+  it("Example 3 reads the four limits: how many dryers are time-limited", () => {
     expect(observedTime(["air-limited", "air-limited", "isotherm-bound", "time-limited"])).toBe(1);
     expect(observedTime(["air-limited", "air-limited", "isotherm-bound", "not-classified"])).toBe(2);
     expect(observedTime(["time-limited", "time-limited"])).toBe(0);
     expect(observedTime(["air-limited", null])).toBeNull();
     expect(observedTime([])).toBeNull();
+    // the four witnesses' goldens give exactly one time-limited dryer, the spray dryer
+    const v = VERDICT_CASES.map((c) =>
+      dryerVerdict(factsFrom(`${D}/${c.witness.split("/").pop()}`, c.unit), c.kinetics).verdict);
+    expect(v).toEqual(["isotherm-bound", "air-limited", "air-limited", "time-limited"]);
+    expect(observedTime(v)).toBe(1);
   });
-  it("no engine mark and no card before the commit; every card after it", () => {
-    const before = pageHtml(WhyDidItNotDryTool);
-    expect(before).toContain("Commit my prediction");
-    expect(before).not.toContain("data-origin=");
-    commitPrediction(WHY_PREDICTIONS[0].id, 1);
-    const after = pageHtml(WhyDidItNotDryTool);
-    for (const a of ['data-card="basis"', 'data-card="ceilings"', 'data-card="humid-day"']) expect(after).toContain(a);
-  });
-  it("draws the five anchors, question first and limits last, with the diagnose block kept", () => {
-    commitPrediction(WHY_PREDICTIONS[0].id, 1);
-    const a = [...pageHtml(WhyDidItNotDryTool).matchAll(/data-lesson-anchor="(\w+)"/g)].map((m) => m[1]!);
-    expect(a[0]).toBe("question");
-    expect(a[a.length - 1]).toBe("limits");
-    for (const x of ["question", "act", "explain", "check", "limits", "diagnose"]) expect(a).toContain(x);
-  });
-  it("the lead orients, holds no digit and none of the quiz's right answers, and names where the answer is", () => {
-    commitPrediction(WHY_PREDICTIONS[0].id, 1);
-    const h = pageHtml(WhyDidItNotDryTool);
-    const lead = /data-lesson-lead[^>]*>([\s\S]*?)<\/div><\/div>/.exec(h)?.[1] ?? "";
-    const text = lead.replace(/<[^>]+>/g, " ");
-    expect(text.length).toBeGreaterThan(50);
-    expect(leadProblems({ title: "", question: "", steps: [], quiz: WHY_QUIZ, limits: [] }, text.split("Short of time")[0]!)).toEqual([]);
-    expect(h).toContain('href="#lesson-block-ceilings"');
-    expect(h).not.toContain("88.9");
-  });
-  it("every quiz question has a hint that points to a step of the lesson, and none gives the right option away", () => {
+  it("every problem has a hint that points to a section, and none gives the right option away", () => {
     for (const q of WHY_QUIZ) {
       expect(q.hint, q.id).toBeTruthy();
       expect(WHY_STEPS.some((s) => s.n === q.hintStep), q.id).toBe(true);
       expect(q.hint!.toLowerCase(), q.id).not.toContain(q.options[q.correct]!.toLowerCase());
     }
   });
-  it("a_w is a reminder here: the Start chapter defines it, step 2 no longer does", () => {
-    expect(WHY_STEPS[1]!.body).toContain("Start chapter");
-    expect(WHY_STEPS[1]!.body).not.toContain("The ratio of the water vapour pressure");
-  });
 });
 
-describe("Diagnose: the decision, from a recording", () => {
-  it("is disabled, with one sentence, while the recording does not exist", () => {
-    resetPredictions(); commitPrediction(WHY_PREDICTIONS[0].id, 1);
-    const h = renderToStaticMarkup(createElement(MantineProvider, null, createElement(WhyDidItNotDryTool as FC<{ recorded?: RecordedDiagnose | null }>, { recorded: null })));
-    expect(h).toContain("data-decision-disabled");
+describe("Diagnosis: Example 5 and its problem, from a recording", () => {
+  const withRec = (rec: RecordedDiagnose | null): string =>
+    renderToStaticMarkup(createElement(MantineProvider, null, createElement(WhyDidItNotDryTool as FC<{ recorded?: RecordedDiagnose | null }>, { recorded: rec })));
+  it("says in one sentence that the recording is absent, and asks nothing, while it does not exist", () => {
+    const h = withRec(null);
+    expect(h).toContain("data-example-unrecorded");
+    expect(h).not.toContain('data-quiz-question="decide-remedy"');
+  });
+  it("the table of the example is the recording: a ratio to the unchanged dryer and one ordering", () => {
+    const rec = recFixture();
+    const rows = remedyRows(rec)!;
+    expect(rows.map((r) => r.id)).toEqual(["asIs", "air", "area", "counter"]);
+    expect(rows[0]!.ratio).toBe(1);
+    expect(rows[2]!.ratio).toBeCloseTo(0.021 / 0.024, 12);
+    expect(rows.filter((r) => r.meets).map((r) => r.id)).toEqual(["counter"]);
+    expect(remedyRows({ ...rec, options: rec.options.slice(1) })).toBeNull();
+    const h = withRec(rec);
+    expect(h).toContain("data-remedies-table");
+    expect(h).toContain("abc1234");                      // the recorded run names its engine commit
+    expect(h).toContain("1 of the 3 remedies brings the product below the specification");
+    expect(h).toContain("more humid and cooler");
   });
   it("every option comes from the recording; the right one is the only remedy below the specification", () => {
     const rec = recFixture();
