@@ -157,6 +157,9 @@ DOMAINS = [
      ("expr", "0.622 * psat_water(k('airT').min) / (101325.0 - psat_water(k('airT').min))"),
      "air humidity ratio cannot exceed saturation at the knob box's coldest air temperature "
      "(Y_sat(300 K) = 0.0225 kg/kg; the knob goes to 0.04, supersaturated air the engine refuses; clamped to 0.02 on 11-22)", False),
+    (M + "whichTowelFacts.ts", "humidY", 0.0, 0.1525,
+     "the humid tray's air humidity ratio cannot exceed saturation at the tray's air temperature "
+     "(Y_sat(333.15 K, 101325 Pa) = 0.622*19946/(101325-19946) = 0.1525 kg/kg; the knob runs 0.008 to 0.03; C535)", False),
     (M + "WhyDidItNotDryTool.tsx", "airFlow", 0.0, None,
      "a gas flow through a dryer is positive; the box runs from 20 to 1000 kmol/h, the page's own choice around the "
      "case's authored 800 (C508)", False),
