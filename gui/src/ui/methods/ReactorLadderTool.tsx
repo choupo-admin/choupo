@@ -27,8 +27,13 @@ License
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  ReactorLadderTool -- stoichiometry, then the limit, then the rate
-  (commission C23, 2026-09-28).
+  ReactorLadderTool -- the chapter "Reactor models by the data available"
+  (commission C23, 2026-09-28; handbook form, C535).
+
+  THE PAGE IS A HANDBOOK CHAPTER WITH A LIVE ENGINE.  The figure and its
+  controls stand first; the seven sections of `reactorLadderLesson` follow, the
+  worked examples inside the sections where their quantity is defined; the
+  problems and the limits close.
 
   THE DATA PATH.  ONE bundled witness,
   tutorials/steady/reactors/ladder01_wgs_three_rungs, run in the browser on
@@ -48,35 +53,37 @@ License
   ZERO PHYSICS IN TYPESCRIPT.  Every number is the engine's: the conversions
   are KPIs (`conversion`, `conversion_wgs`, `X_limiting`), the mole fractions
   come from the stream table and the curve is the PFR's own published
-  profile.  The Gibbs reactor publishes no conversion, so its column shows
-  its mole fractions and says so rather than computing one.  The measured
-  values this page was written against are in reactorLadderLesson.ts.
+  profile.  The arithmetic of the chapter is marked as the chapter's: one
+  subtraction (declared against equilibrium conversion), the hand check
+  sqrt(K)/(1+sqrt(K)), the conversion of the Gibbs outlet from its published
+  mole fractions and flows, the van 't Hoff check of the approach, and two
+  reads of the PFR's published profile.  The measured values this chapter was
+  written against are in reactorLadderLesson.ts.
 \*---------------------------------------------------------------------------*/
 
 import { useMemo, useState } from "react";
 
 import {
-  Alert, Anchor, Badge, Box, Group, Loader, Stack, Table, Text, Title,
+  Anchor, Badge, Alert, Box, Group, Loader, Stack, Table, Text, Title,
 } from "@mantine/core";
 
 import { useMethodRun, type DictOverride } from "../../case/methodRun.js";
 import type { RunResult, UnitProfile } from "../../adapters/SolverAdapter.js";
 import { KnobSlider, PanelNote, type PanelKnob } from "./knobPanel.js";
-import { Tex, LessonReferences } from "./lessonStep.js";
+import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import {
-  LADDER_LIMITS, LADDER_QUIZ, LADDER_SECTIONS, type LadderSection,
+  LADDER_LIMITS, LADDER_OPENING, LADDER_QUIZ, LADDER_STEPS,
 } from "./reactorLadderLesson.js";
-import { LessonQuiz } from "./lessonQuiz.js";
 import { setActiveMethodTool } from "./registry.js";
-import { OriginMark } from "./origin.js";
+import { OriginMark, type EngineRun } from "./origin.js";
 
-const INK = "var(--mantine-color-dimmed)";
 const GRID = "var(--mantine-color-default-border)";
+const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 6 } as const;
 
 /** The bundled witness (no leading `tutorials/`). */
 export const LADDER_WITNESS = "steady/reactors/ladder01_wgs_three_rungs";
 
-/** The five reactors, in the order the lesson climbs them.  `kpi` names the
+/** The five reactors, in the order of the data they require.  `kpi` names the
  *  conversion the unit PUBLISHES; the Gibbs reactor publishes none. */
 export interface LadderColumn {
   unit: string;
@@ -89,15 +96,15 @@ export interface LadderColumn {
 
 export const LADDER_COLUMNS: readonly LadderColumn[] = [
   { unit: "stoich", stream: "outStoich", rung: 1, label: "conversion reactor",
-    told: "stoichiometry + a declared X", kpi: "conversion" },
+    told: "stoichiometry and a declared X", kpi: "conversion" },
   { unit: "limit", stream: "outLimit", rung: 2, label: "equilibrium reactor",
     told: "the reaction; K(T) from formation data", kpi: "conversion_wgs" },
   { unit: "approach", stream: "outApproach", rung: 2,
-    label: "equilibrium + approach",
-    told: "the same, K taken ΔT away from T", kpi: "conversion_wgs" },
+    label: "equilibrium reactor with approach",
+    told: "the same, with K taken at a temperature ΔT away from T", kpi: "conversion_wgs" },
   { unit: "gibbs", stream: "outGibbs", rung: 2, label: "Gibbs reactor",
     told: "elements and four species, no reaction", kpi: null },
-  { unit: "kinetic", stream: "outKinetic", rung: 3, label: "plug flow (PFR)",
+  { unit: "kinetic", stream: "outKinetic", rung: 3, label: "plug-flow reactor",
     told: "the reaction and an illustrative rate law", kpi: "X_limiting" },
 ];
 
@@ -121,26 +128,23 @@ export function ladderOverrides(T_K: number, dT_K: number, X: number):
 }
 
 export const T_KNOB: PanelKnob = {
-  id: "T", label: "temperature T — every reactor and the feed",
+  id: "T", label: "temperature T of every reactor and of the feed",
   min: 550, max: 700, step: 25, unit: "K",
-  why: "Hot: the rate is fast and the limit is low.  Cool: the limit is high "
-    + "and the rate is slow.  On this witness's gas basis the bed still reaches "
-    + "the limit across the whole range; the badge says which binds.",
+  why: "The shift is exothermic: a higher temperature raises the rate and lowers the equilibrium conversion.  "
+    + "On the gas basis of this witness the bed reaches the equilibrium conversion over the whole range.",
 };
 
 export const DT_KNOB: PanelKnob = {
-  id: "dT", label: "approach |ΔT| on the approach reactor — a magnitude",
+  id: "dT", label: "approach |ΔT| of the approach reactor, a magnitude",
   min: 0, max: 50, step: 5, unit: "K",
-  why: "How far short of the limit the design is placed, declared as a "
-    + "temperature.  The engine picks the side: the shift is exothermic, so "
-    + "its K is taken above T.",
+  why: "The declared distance of the design from equilibrium, expressed as a temperature.  The engine takes the "
+    + "side: the shift is exothermic, so K is taken above T.",
 };
 
 export const X_KNOB: PanelKnob = {
-  id: "X", label: "declared conversion X on rung 1",
+  id: "X", label: "declared conversion X of the conversion reactor",
   min: 0.5, max: 0.95, step: 0.05, unit: "",
-  why: "Any number between 0 and 1 is accepted.  Compare it with the "
-    + "equilibrium column: rung 1 cannot tell you when it is impossible.",
+  why: "Any value from 0 to 1 is accepted by the conversion reactor, whether or not equilibrium allows it.",
 };
 
 function num(r: RunResult | null, unit: string, key: string | null):
@@ -160,11 +164,12 @@ function fmt(v: number | null | undefined, d = 4): string {
   return v === null || v === undefined || !Number.isFinite(v) ? "—" : v.toFixed(d);
 }
 
-/** RUNG 1 AGAINST RUNG 2, compared by the PAGE (C112 point 12).
+/** THE DECLARED CONVERSION AGAINST THE EQUILIBRIUM CONVERSION, compared by
+ *  the chapter (C112 point 12).
  *
  *  The conversion reactor checks only 0 <= X <= 1 and that no outlet goes
- *  negative (ConversionReactor.cpp:216-219, 231-234), so a declared X above the
- *  equilibrium conversion runs to exit 0.  This page holds both numbers the
+ *  negative (ConversionReactor.cpp, solve), so a declared X above the
+ *  equilibrium conversion runs to exit 0.  The chapter holds both numbers the
  *  engine PUBLISHES for the same feed at the same T and P -- the `stoich`
  *  unit's echoed `conversion` and the `limit` unit's `conversion_wgs` (the
  *  equilibrium reactor with NO approach) -- and compares them.  No new
@@ -176,7 +181,7 @@ export const LIMIT_TOL = 1e-9;
 export interface RungCheck {
   declared: number;
   limit: number;
-  /** declared - limit: positive when rung 1 asks for more than is possible. */
+  /** declared - limit: positive when the declared conversion exceeds the equilibrium one. */
   excess: number;
   exceeds: boolean;
 }
@@ -199,53 +204,41 @@ export function kineticProfile(profiles: readonly UnitProfile[] | undefined):
   return { V, X };
 }
 
+/** The fraction of the bed volume V/V_R at which the PFR's published
+ *  conversion first reaches `target`, by the straight segment between the two
+ *  published points that enclose it; null when the profile never reaches it.
+ *  Arithmetic of the chapter on the engine's own points: nothing is
+ *  evaluated beyond them. */
+export function bedFractionAt(prof: { V: number[]; X: number[] } | null,
+  target: number | null): number | null {
+  if (!prof || target === null || !Number.isFinite(target)) return null;
+  const Vend = prof.V[prof.V.length - 1] ?? 0;
+  if (!(Vend > 0)) return null;
+  for (let i = 0; i < prof.X.length; i++) {
+    const xi = prof.X[i] ?? 0;
+    if (xi >= target) {
+      if (i === 0) return 0;
+      const x0 = prof.X[i - 1] ?? 0, v0 = prof.V[i - 1] ?? 0, v1 = prof.V[i] ?? 0;
+      const f = xi === x0 ? 1 : (target - x0) / (xi - x0);
+      return (v0 + f * (v1 - v0)) / Vend;
+    }
+  }
+  return null;
+}
+
+/** The conversion of CO of the Gibbs outlet from the two published flows and
+ *  mole fractions: 1 - y_CO N_out / (z_CO,0 N_in).  The Gibbs reactor
+ *  publishes no conversion; this is the chapter's arithmetic. */
+export function gibbsConversion(yCO: number | null, zCO0: number | null,
+  Nin: number | null, Nout: number | null): number | null {
+  if (yCO === null || zCO0 === null || Nin === null || Nout === null) return null;
+  if (!(zCO0 > 0) || !(Nin > 0)) return null;
+  return 1 - (yCO * Nout) / (zCO0 * Nin);
+}
+
 // ---- visual pieces ----------------------------------------------------------
 
-/** Prose with its mathematics between `$` marks. */
-function Md({ s }: { s: string }): JSX.Element {
-  return (
-    <>
-      {s.split("$").map((part, i) => (i % 2 === 1
-        ? <Tex key={i} src={part} mode="inline" />
-        : <span key={i}>{part}</span>))}
-    </>
-  );
-}
-
-function Section({ s }: { s: LadderSection }): JSX.Element {
-  return (
-    <Box>
-      <Title order={5}>{s.title}</Title>
-      <Text size="sm" mt={4}><Md s={s.body} /></Text>
-      {s.eq && (
-        <Box my={8} px="sm" py={6} style={{ borderLeft: `3px solid ${GRID}` }}>
-          <Tex src={s.eq} mode="display" />
-          {s.where && (
-            <Box mt={8}>
-              {s.where.map((g) => (
-                <Text key={g.sym} size="xs" c="dimmed" style={{ lineHeight: 1.6 }}>
-                  <Tex src={g.sym} mode="inline" />{"  "}{g.means}
-                  {g.unit ? <Text span c="dimmed"> [{g.unit}]</Text> : null}
-                </Text>
-              ))}
-            </Box>
-          )}
-        </Box>
-      )}
-      {s.needs && (
-        <Text size="sm" mt={4}><b>What this rung needs:</b> {s.needs}</Text>
-      )}
-      {s.check && (
-        <Box mt={6} px="sm" py={6} style={{ borderLeft: `3px solid ${GRID}` }}>
-          <Text size="sm" fw={600}>{s.check.q}</Text>
-          <Text size="sm" c={INK} mt={2}><em>Answer:</em> {s.check.a}</Text>
-        </Box>
-      )}
-    </Box>
-  );
-}
-
-/** The PFR profile against the three horizontal lines of the other rungs.
+/** The PFR profile against the three horizontal lines of the other models.
  *  It plots the engine's points and joins them; nothing is interpolated
  *  beyond the straight segments between published points. */
 function LadderPlot({ prof, limit, approach, declared }: {
@@ -269,7 +262,7 @@ function LadderPlot({ prof, limit, approach, declared }: {
     );
   return (
     <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img"
-      aria-label="PFR conversion profile against the equilibrium limit">
+      aria-label="PFR conversion profile against the equilibrium conversion">
       <line x1={L} x2={W - R} y1={H - B} y2={H - B} stroke={GRID} />
       <line x1={L} x2={L} y1={T} y2={H - B} stroke={GRID} />
       {[0, 0.25, 0.5, 0.75, 1].map((t) => (
@@ -280,13 +273,13 @@ function LadderPlot({ prof, limit, approach, declared }: {
         </g>
       ))}
       <text x={(L + W - R) / 2} y={H - 8} fontSize={11} textAnchor="middle"
-        fill="currentColor">position along the bed, V / V_R (a shape, not a size)</text>
+        fill="currentColor">bed volume fraction V / V_R (illustrative rate constant)</text>
       <text x={12} y={(T + H - B) / 2} fontSize={11} textAnchor="middle"
         fill="currentColor" transform={`rotate(-90 12 ${(T + H - B) / 2})`}>
         conversion of CO
       </text>
       {line(declared, "var(--mantine-color-red-6)", "2 3", "declared")}
-      {line(limit, "var(--mantine-color-teal-7)", "6 3", "limit")}
+      {line(limit, "var(--mantine-color-teal-7)", "6 3", "equilibrium")}
       {line(approach, "var(--mantine-color-orange-6)", "3 3", "approach")}
       {prof && (
         <polyline fill="none" stroke="var(--mantine-color-blue-6)"
@@ -301,6 +294,20 @@ function LadderPlot({ prof, limit, approach, declared }: {
   );
 }
 
+/** A worked example: headed "Example n", standing where its quantity is defined. */
+function Example({ n, title, children }: { n: number; title: string; children: React.ReactNode }): JSX.Element {
+  return (
+    <Box p="xs" data-example={n} style={CARD}>
+      <Title order={5}>Example {n}. {title}</Title>
+      <Stack gap={6} mt={4}>{children}</Stack>
+    </Box>
+  );
+}
+
+const WAIT = (
+  <Text size="sm" c="dimmed">The example is evaluated when the run of the engine has returned.</Text>
+);
+
 export function ReactorLadderTool(): JSX.Element {
   const [T, setT] = useState(600);
   const [dT, setDT] = useState(25);
@@ -310,23 +317,27 @@ export function ReactorLadderTool(): JSX.Element {
   const run = useMethodRun(LADDER_WITNESS, ov, JSON.stringify([T, dT, X]),
     "choupoSolve");
   const r = run.result;
+  const live: EngineRun = { mode: "live", case: LADDER_WITNESS, busy: run.busy, runKey: JSON.stringify([T, dT, X]) };
   const prof = kineticProfile(r?.profiles);
   const xLimit = num(r, "limit", "conversion_wgs");
   const xApproach = num(r, "approach", "conversion_wgs");
   const xDeclared = num(r, "stoich", "conversion");
   const xPfr = num(r, "kinetic", "X_limiting");
+  const rungCheck = declaredVersusLimit(xDeclared, xLimit);
+  const rateBinds = xPfr !== null && xLimit !== null && xLimit - xPfr > 1e-4;
 
-  const sec = (id: string) => {
-    const s = LADDER_SECTIONS.find((q) => q.id === id);
-    return s ? <Section key={id} s={s} /> : null;
-  };
+  // ---- Gibbs conversion from published values ---------------------------------
+  const yG = compositionOf(r, "outGibbs");
+  const zS = compositionOf(r, "feedStoich");
+  const xGibbs = gibbsConversion(yG?.["CO"] ?? null, zS?.["CO"] ?? null,
+    num(r, "gibbs", "N_in_mol_s"), num(r, "gibbs", "N_out_mol_s"));
 
   const table = (
-    <Table striped withTableBorder withColumnBorders fz="xs">
+    <Table striped withTableBorder withColumnBorders fz="xs" data-ladder-table="">
       <Table.Thead>
         <Table.Tr>
-          <Table.Th>rung</Table.Th>
-          <Table.Th>model — what it is told</Table.Th>
+          <Table.Th>model</Table.Th>
+          <Table.Th>data supplied</Table.Th>
           <Table.Th>conversion of CO</Table.Th>
           {LADDER_SPECIES.map((sp) => <Table.Th key={sp}>y {sp}</Table.Th>)}
         </Table.Tr>
@@ -336,14 +347,13 @@ export function ReactorLadderTool(): JSX.Element {
           const y = compositionOf(r, c.stream);
           return (
             <Table.Tr key={c.unit}>
-              <Table.Td>{c.rung}</Table.Td>
               <Table.Td>
                 <b>{c.label}</b>
-                <Text size="xs" c="dimmed">{c.told}</Text>
               </Table.Td>
+              <Table.Td><Text size="xs" c="dimmed">{c.told}</Text></Table.Td>
               <Table.Td>
                 {c.kpi === null
-                  ? <Text size="xs" c="dimmed">publishes none — read y</Text>
+                  ? <>{fmt(xGibbs)}<Text span size="xs" c="dimmed"> (from y)</Text></>
                   : fmt(num(r, c.unit, c.kpi))}
               </Table.Td>
               {LADDER_SPECIES.map((sp) => (
@@ -356,153 +366,250 @@ export function ReactorLadderTool(): JSX.Element {
     </Table>
   );
 
-  const rungCheck = declaredVersusLimit(xDeclared, xLimit);
-  const rateBinds = xPfr !== null && xLimit !== null && xLimit - xPfr > 1e-4;
-
-  return (
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-      <Stack gap="md" style={{ maxWidth: 940, margin: "0 auto" }}>
-        <Box>
-          <Title order={4}>
-            The reactor ladder: stoichiometry, then the limit, then the rate
-          </Title>
-          <Text size="sm" c="dimmed" mt={4}>
-            One reaction, one feed, five models of the same reactor, climbed
-            in the order a design climbs them. Each rung asks for more
-            information than the one below; the top one asks for a
-            measurement.
-          </Text>
-        </Box>
-
-        {sec("order")}
-
-        <Box>
-          <Title order={5}>Now run it</Title>
-          <Text size="sm" mt={4}>
-            One run of the witness in your browser: equimolar CO and steam at
-            10 bar, one fifth to each reactor. Read the conversion column from
-            the top, then the curve, then move the knobs.
-          </Text>
-
-          {run.err && (
-            <Alert color="red" variant="light" mt={8}
-              title="The engine did not finish">
-              <Text size="sm">{run.err}</Text>
-            </Alert>
+  const figureBench = (
+    <Stack gap="xs" data-card="ladder-figure">
+      <Text size="xs" c="dimmed">
+        Water-gas shift, equimolar CO and steam at 10 bar, one fifth of the feed to each reactor.  The
+        drawing plots the conversion profile of the plug-flow bed against the equilibrium conversion and the
+        declared one.
+      </Text>
+      {run.err && (
+        <Alert color="red" variant="light" title="The engine stopped the run">
+          <Text size="sm">{run.err}</Text>
+        </Alert>
+      )}
+      <Box style={{
+        display: "grid", gap: 14,
+        gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+      }}>
+        <Stack gap={8} style={{ maxWidth: 300 }}>
+          <OriginMark of="assumption" note="T, |ΔT| and X as set" />
+          <KnobSlider knob={T_KNOB} value={T} onChange={setT} showWhy />
+          <KnobSlider knob={DT_KNOB} value={dT} onChange={setDT} showWhy />
+          <KnobSlider knob={X_KNOB} value={X} onChange={setX} showWhy />
+          <PanelNote>
+            Case <code>tutorials/{LADDER_WITNESS}</code>, run by <code>choupoSolve</code> in the browser.  The
+            controls write numbers that the case declares; every value shown is computed by the engine.
+          </PanelNote>
+        </Stack>
+        <Box style={{ minWidth: 0 }}>
+          <OriginMark of="engine" run={live}
+            note="the five reactors of the case solved by choupoSolve" />
+          {run.busy && (
+            <Group gap="sm" wrap="nowrap" align="center" mb={6}>
+              <Loader size="xs" />
+              <Text size="xs" c="dimmed">
+                two Newton solutions, one Gibbs minimisation and one integration in progress
+              </Text>
+            </Group>
           )}
-
-          <Box mt={10} style={{
-            display: "grid", gap: 14,
-            gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
-          }}>
-            <Stack gap={8} style={{ maxWidth: 300 }}>
-              <OriginMark of="assumption" note="T, |ΔT| and X you choose" />
-              <KnobSlider knob={T_KNOB} value={T} onChange={setT} showWhy />
-              <KnobSlider knob={DT_KNOB} value={dT} onChange={setDT} showWhy />
-              <KnobSlider knob={X_KNOB} value={X} onChange={setX} showWhy />
-              <PanelNote>
-                Runs <code>tutorials/{LADDER_WITNESS}</code> on the WASM build
-                of <code>choupoSolve</code>. The knobs write numbers the witness
-                declares; every value shown is the engine&apos;s.
-              </PanelNote>
-            </Stack>
-            <Box style={{ minWidth: 0 }}>
-              <OriginMark of="engine" note="the witness's four reactors solved in this browser (choupoSolve)" />
-              {run.busy && (
-                <Group gap="sm" wrap="nowrap" align="center" mb={6}>
-                  <Loader size="xs" />
-                  <Text size="xs" c="dimmed">
-                    two Newtons, one Gibbs minimisation and one integration
-                  </Text>
-                </Group>
-              )}
-              <LadderPlot prof={prof} limit={xLimit} approach={xApproach}
-                declared={xDeclared} />
-              <Group gap="xs" wrap="wrap" mt={4}>
-                {xPfr !== null && (
-                  <Badge variant="light" color={rateBinds ? "orange" : "teal"}>
-                    {rateBinds
-                      ? "the rate binds: the bed ends below the limit"
-                      : "equilibrium binds: the bed reaches the limit"}
-                  </Badge>
-                )}
-                <Badge variant="light" color="gray">
-                  T = {T} K · |ΔT| = {dT} K · X declared = {X.toFixed(2)}
-                </Badge>
-              </Group>
-              {rungCheck && rungCheck.exceeds && (
-                <Alert color="red" variant="light" mt={8}
-                  title="Rung 1 is a hypothesis that cannot be reached here">
-                  <Text size="sm">
-                    Rung 1 declares X = {rungCheck.declared.toFixed(4)}.  The
-                    equilibrium reactor, fed the same feed at the same {T} K
-                    and 10 bar, allows at most{" "}
-                    {rungCheck.limit.toFixed(4)}: the declared X exceeds it by{" "}
-                    {rungCheck.excess.toFixed(4)}.  No reactor of any size,
-                    held at these conditions on this feed and removing no
-                    product, reaches the declared number, so the conversion
-                    reactor&apos;s outlet is a hypothesis, not a reachable
-                    state.  The conversion reactor itself checked
-                    nothing: this page compared the two numbers the engine
-                    published.
-                  </Text>
-                </Alert>
-              )}
-              {rungCheck && !rungCheck.exceeds && (
-                <Text size="xs" c="dimmed" mt={6}>
-                  Rung 1&apos;s X = {rungCheck.declared.toFixed(4)} is at or
-                  below the equilibrium limit {rungCheck.limit.toFixed(4)} at
-                  these conditions: thermodynamics allows it.  Whether a bed
-                  of a given size reaches it is rung 3&apos;s question.
-                </Text>
-              )}
-            </Box>
-          </Box>
-          <Box mt={10}>{table}</Box>
-          <Text size="xs" c="dimmed" mt={6}>
-            The equilibrium and Gibbs rows must agree: over these four species
-            the shift is the only reaction there is. The PFR row can meet them
-            but never exceed them.
-          </Text>
+          <LadderPlot prof={prof} limit={xLimit} approach={xApproach} declared={xDeclared} />
+          <Group gap="xs" wrap="wrap" mt={4}>
+            {xPfr !== null && xLimit !== null && (
+              <Badge variant="light" color={rateBinds ? "orange" : "teal"} tt="none">
+                {rateBinds
+                  ? `bed outlet ${fmt(xPfr)}, below the equilibrium conversion ${fmt(xLimit)}`
+                  : `bed outlet ${fmt(xPfr)}, at the equilibrium conversion ${fmt(xLimit)}`}
+              </Badge>
+            )}
+            <Badge variant="light" color="gray" tt="none">
+              T = {T} K · |ΔT| = {dT} K · X declared = {X.toFixed(2)}
+            </Badge>
+          </Group>
         </Box>
-
-        {/* The run comes second (DEV.md 4c C277); the rungs then explain the
-            table the student has just read. */}
-        {sec("rung1")}
-        {sec("rung2")}
-        {sec("approach")}
-        {sec("rung3")}
-        {sec("phases")}
-
-        <LessonQuiz title="Check your understanding" questions={LADDER_QUIZ}
-          lesson={LADDER_SECTIONS} numbered={false} />
-
-        <Box>
-          <Title order={5}>What this does not show</Title>
-          <Box mt={6}>
-            {LADDER_LIMITS.map((l) => (
-              <Box key={l.id} mb={8}>
-                <Text size="sm" fw={600}>{l.title}</Text>
-                <Text size="sm" c="dimmed">{l.body}</Text>
-              </Box>
-            ))}
-          </Box>
-        </Box>
-
-        <Text size="sm">
-          The second rung in depth:{" "}
-          <Anchor component="button" type="button"
-            onClick={() => setActiveMethodTool("approach-to-equilibrium")}>
-            Approach to equilibrium
-          </Anchor>{" "}and{" "}
-          <Anchor component="button" type="button"
-            onClick={() => setActiveMethodTool("declared-pathways")}>
-            Declared pathways
-          </Anchor>.
-        </Text>
-
-        <LessonReferences tool="reactor-ladder" />
-      </Stack>
-    </Box>
+      </Box>
+      <Box>{table}</Box>
+      <Text size="xs" c="dimmed">
+        The conversion of the Gibbs row is 1 − y_CO N_out / (z_CO,0 N_in) on the published values.  The
+        equilibrium and Gibbs rows coincide, and the plug-flow row meets them and does not exceed them.
+      </Text>
+    </Stack>
   );
+
+  // ---- the worked examples: every number is read from the one run --------------
+  const nCO0 = (() => {
+    const F = num(r, "stoich", "F_in_kmol_h");
+    const z = zS?.["CO"];
+    return F !== null && z !== undefined ? F * z : null;
+  })();
+  const xi = num(r, "stoich", "extent_kmol_h");
+  const dH = num(r, "stoich", "dHrxn_kJ_per_mol");
+  const Qstoich = num(r, "stoich", "Q_kW");
+
+  const example1 = (
+    <Example n={1} title="Declared conversion against the equilibrium conversion">
+      <OriginMark of="engine" run={live} set={["declared conversion X", "temperature T"]} />
+      <OriginMark of="page" arithmetic="ξ = X n_CO,0 from the published feed flow and composition; excess = X − X_eq from the two published conversions" />
+      {rungCheck && nCO0 !== null && xi !== null ? (
+        <>
+          <Text size="sm" data-example-conversion="">
+            The conversion reactor receives n_CO,0 = {fmt(nCO0, 4)} kmol/h of CO.  Its declared conversion X
+            = {rungCheck.declared.toFixed(4)} gives the extent ξ = {fmt(xi, 4)} kmol/h (X n_CO,0 =
+            {" "}{fmt(rungCheck.declared * nCO0, 4)}), and the duty is Q = {fmt(Qstoich, 4)} kW with the enthalpy
+            of reaction {fmt(dH, 2)} kJ/mol.  The equilibrium reactor, fed the same feed at {T} K and 10 bar,
+            publishes the conversion {rungCheck.limit.toFixed(4)}.
+          </Text>
+          <Text size="sm">
+            {rungCheck.exceeds
+              ? <>The declared conversion exceeds it by {rungCheck.excess.toFixed(4)}.  No reactor of any size,
+                  held at these conditions on this feed and removing no product, reaches the declared number:
+                  the outlet of the conversion reactor is a hypothesis, not a reachable state.  The unit made
+                  no comparison; the difference is taken here from the two published numbers.</>
+              : <>The declared conversion lies at or below the equilibrium conversion by
+                  {" "}{(-rungCheck.excess).toFixed(4)}: thermodynamics allows it, and whether a bed of a given
+                  volume reaches it is the question of the plug-flow section.</>}
+          </Text>
+        </>
+      ) : WAIT}
+    </Example>
+  );
+
+  const Kl = num(r, "limit", "Kp_wgs");
+  const itL = num(r, "limit", "newtonIterations");
+  const sqrtK = Kl !== null ? Math.sqrt(Kl) : null;
+  const xHand = sqrtK !== null ? sqrtK / (1 + sqrtK) : null;
+  const example2 = (
+    <Example n={2} title="Equilibrium conversion of the shift from K">
+      <OriginMark of="engine" run={live} set={["temperature T"]} />
+      <OriginMark of="page" arithmetic="X_eq = √K/(1 + √K) from the published K; difference to the published conversion" />
+      {Kl !== null && xHand !== null && xLimit !== null ? (
+        <Text size="sm" data-example-equilibrium="">
+          At {T} K the equilibrium reactor publishes K = {fmt(Kl, 4)} after {fmt(itL, 0)} Newton iterations, and
+          the conversion {fmt(xLimit, 6)}.  The hand relation of the derivation gives √K = {fmt(sqrtK, 4)} and
+          X_eq = {fmt(xHand, 6)}; the two agree to {Math.abs(xHand - xLimit).toExponential(1)}.  The
+          conversion falls as T rises because K does.
+        </Text>
+      ) : WAIT}
+    </Example>
+  );
+
+  const yL = compositionOf(r, "outLimit");
+  const maxDiff = yL && yG
+    ? Math.max(...LADDER_SPECIES.map((sp) => Math.abs((yL[sp] ?? NaN) - (yG[sp] ?? NaN))))
+    : null;
+  const example3 = (
+    <Example n={3} title="Gibbs outlet against the equilibrium outlet">
+      <OriginMark of="engine" run={live} set={["temperature T"]} />
+      <OriginMark of="page" arithmetic="largest difference of the four mole fractions; conversion of CO from y_CO, N_out, N_in and the feed composition" />
+      {yL && yG && maxDiff !== null && Number.isFinite(maxDiff) ? (
+        <Text size="sm" data-example-gibbs="">
+          The Gibbs reactor, given no reaction, returns y_CO2 = {fmt(yG["CO2"], 6)}, y_H2 = {fmt(yG["H2"], 6)},
+          y_CO = {fmt(yG["CO"], 6)} and y_H2O = {fmt(yG["water"], 6)}.  The equilibrium reactor gives y_CO2 =
+          {" "}{fmt(yL["CO2"], 6)}.  The largest difference of the four mole fractions is
+          {" "}{maxDiff.toExponential(1)}.  The conversion of CO of the Gibbs outlet is {fmt(xGibbs, 6)},
+          against {fmt(xLimit, 6)} for the equilibrium reactor.
+        </Text>
+      ) : WAIT}
+    </Example>
+  );
+
+  const Ka = num(r, "approach", "Kp_wgs");
+  const TKa = num(r, "approach", "T_Kp_wgs");
+  const dHa = dH;
+  const sqrtKa = Ka !== null ? Math.sqrt(Ka) : null;
+  const xHandA = sqrtKa !== null ? sqrtKa / (1 + sqrtKa) : null;
+  const vh = Kl !== null && Ka !== null && TKa !== null && dHa !== null && dT > 0
+    ? { lnRatio: Math.log(Kl / Ka),
+        vanHoff: (-dHa * 1000 / 8.314462618) * (1 / T - 1 / TKa) }
+    : null;
+  const example4 = (
+    <Example n={4} title="Equilibrium constant and conversion under an approach">
+      <OriginMark of="engine" run={live} set={["temperature T", "approach |ΔT|"]} />
+      <OriginMark of="page" arithmetic="X = √K/(1 + √K) at the published K of the approach reactor; ln(K_eq/K_design) against ΔH/R (1/T − 1/T_K) with ΔH taken constant" />
+      {Ka !== null && TKa !== null && xApproach !== null && xLimit !== null ? (
+        <>
+          <Text size="sm" data-example-approach="">
+            With |ΔT| = {dT} K declared at T = {T} K, the engine evaluates K at {fmt(TKa, 1)} K
+            ({TKa > T ? "above" : TKa < T ? "below" : "at"} T, the direction it assigned) and publishes K =
+            {" "}{fmt(Ka, 4)} against {fmt(Kl, 4)} at {T} K.  The conversion is {fmt(xApproach, 6)}, below the
+            equilibrium conversion {fmt(xLimit, 6)} by {fmt(xLimit - xApproach, 6)}; the hand relation at the
+            published K gives {fmt(xHandA, 6)}.
+          </Text>
+          {vh && (
+            <Text size="sm">
+              ln(K_eq/K_design) = {fmt(vh.lnRatio, 4)}.  The van 't Hoff estimate with the published enthalpy of
+              reaction {fmt(dHa, 2)} kJ/mol held constant between {T} K and {fmt(TKa, 1)} K is
+              {" "}{fmt(vh.vanHoff, 4)}: the engine's K moves with the temperature of its Gibbs-energy data,
+              and the constant-enthalpy estimate follows it closely over this interval.
+            </Text>
+          )}
+        </>
+      ) : WAIT}
+    </Example>
+  );
+
+  const tau = num(r, "kinetic", "tau_s");
+  const Da = num(r, "kinetic", "Da_kTau");
+  const VR = num(r, "kinetic", "V_R");
+  const f99 = xPfr !== null ? bedFractionAt(prof, 0.99 * xPfr) : null;
+  const fApp = bedFractionAt(prof, xApproach);
+  const example5 = (
+    <Example n={5} title="Plug-flow conversion against the equilibrium conversion and the volume used">
+      <OriginMark of="engine" run={live} set={["temperature T"]} />
+      <OriginMark of="page" arithmetic="V/V_R at which the published profile first reaches 0.99 of its end value, and the approach conversion, by the straight segment between published points" />
+      {xPfr !== null && xLimit !== null && prof ? (
+        <Text size="sm" data-example-pfr="">
+          The bed of V_R = {fmt(VR, 4)} m³ has the residence time τ = {fmt(tau, 2)} s and k τ = {fmt(Da, 4)}
+          (the numerical product of the forward constant and τ).  Its outlet conversion is {fmt(xPfr, 6)}
+          against the equilibrium conversion {fmt(xLimit, 6)}, a difference of {(xLimit - xPfr).toExponential(1)}:
+          the profile ends {rateBinds ? "below" : "at"} the equilibrium conversion and never above it.
+          {f99 !== null
+            ? <>  It reaches 0.99 of its end value at V/V_R = {fmt(f99, 3)}</>
+            : null}
+          {fApp !== null
+            ? <>{f99 !== null ? ", and" : "  It reaches"} the conversion of the approach reactor, {fmt(xApproach, 4)},
+                at V/V_R = {fmt(fApp, 3)}</>
+            : null}
+          {(f99 !== null || fApp !== null) ? "; the remaining volume buys the last part of the conversion." : null}
+        </Text>
+      ) : WAIT}
+    </Example>
+  );
+
+  // ---- the chapter: one section per model, titled by it ------------------------
+  const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
+  const titleOf = (n: number) => LADDER_STEPS.find((s) => s.n === n)!.title;
+  const blocks: LessonBlock[] = [
+    //  The figure stands before its own text: its top is on the first screen.
+    { id: "five-models", title: titleOf(1), pieces: [bench(figureBench), { kind: "step", n: 1 }] },
+    { id: "conversion-reactor", title: titleOf(2), pieces: [{ kind: "step", n: 2 }, bench(example1)] },
+    { id: "equilibrium-reactor", title: titleOf(3), pieces: [{ kind: "step", n: 3 }, bench(example2)] },
+    { id: "gibbs-reactor", title: titleOf(4), pieces: [{ kind: "step", n: 4 }, bench(example3)] },
+    { id: "temperature-approach", title: titleOf(5), pieces: [{ kind: "step", n: 5 }, bench(example4)] },
+    { id: "plug-flow-reactor", title: titleOf(6), pieces: [{ kind: "step", n: 6 }, bench(example5)] },
+    { id: "choosing-the-model", title: titleOf(7), pieces: [{ kind: "step", n: 7 }, bench(
+      <Text size="sm" data-ladder-links="">
+        Related chapters:{" "}
+        <Anchor component="button" type="button"
+          onClick={() => setActiveMethodTool("approach-to-equilibrium")}>
+          Gibbs reactor and approach to equilibrium
+        </Anchor>{" "}and{" "}
+        <Anchor component="button" type="button"
+          onClick={() => setActiveMethodTool("declared-pathways")}>
+          Declared pathways
+        </Anchor>.
+      </Text>)] },
+  ];
+
+  const doc: LessonDoc = {
+    form: "handbook",
+    title: "Reactor models by the data available",
+    question: LADDER_OPENING,
+    openingNumber: (
+      <Group gap={8} wrap="wrap" align="center" data-opening-number="">
+        <Text size="sm">
+          At T = {T} K and 10 bar the equilibrium conversion of CO is {fmt(xLimit, 4)}; the plug-flow bed
+          ends at {fmt(xPfr, 4)}; the conversion reactor declared at {X.toFixed(2)} returns {fmt(xDeclared, 4)}.
+        </Text>
+        <OriginMark of="engine" run={live} />
+      </Group>
+    ),
+    steps: LADDER_STEPS, quiz: LADDER_QUIZ, limits: LADDER_LIMITS,
+    blocks,
+  };
+  return <LessonDocument tool="reactor-ladder" doc={doc} />;
 }
+
+export default ReactorLadderTool;
+
+export { LADDER_LIMITS, LADDER_OPENING, LADDER_QUIZ, LADDER_STEPS };
