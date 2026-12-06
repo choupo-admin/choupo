@@ -55,7 +55,7 @@ const g3 = (v: number | null | undefined): string =>
   typeof v === "number" && Number.isFinite(v) ? String(Number(v.toPrecision(3))) : "—";
 const BOX = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 4 } as const;
 const SCROLL = { overflowX: "auto", maxWidth: "100%" } as const;
-const COLORS = ["#1c7ed6", "#e8590c"] as const;
+const COLORS = ["var(--mantine-color-blue-6)", "var(--mantine-color-orange-8)"] as const;
 
 /** The time the "What the air carried away" table is read at, s. */
 const READ_AT = { id: "readAt", label: "read the table at time", unit: "s",

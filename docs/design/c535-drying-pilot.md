@@ -1,6 +1,6 @@
 # C535 Drying pilot: an entry, five anchors, origin in plain words, a second try
 
-> **STATUS: DESIGN (2026-12-05), nothing built.**  Branch `edu-drying-pilot-design`.
+> **STATUS: BUILT (2026-12-05) on the cloud branch, slices S1-S3 and S5-S8; the owner's browser review pending.**  Designed on branch `edu-drying-pilot-design`.
 > Item C535 (BACKLOG.tsv:499).  Input: the external pedagogical review the
 > architect accepted (six points).  Drying is the PILOT: nothing here reaches
 > another family before the owner has judged Drying in the browser.  Every claim
