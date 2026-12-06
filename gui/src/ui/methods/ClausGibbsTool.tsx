@@ -27,471 +27,453 @@ License
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  THE ALLOTROPE NOBODY DECLARED -- the first PROCESS page on this shelf, and
-  the reason it is a process and not a method is that its lesson only exists
-  between two units.  Every other EduTool here explains one construction; this
-  one shows the same fourteen species minimised twice, 900 K apart, and lets the
-  student read the difference off two stream tables.
+  GIBBS EQUILIBRIUM: THE CLAUS THERMAL STAGE -- a handbook chapter with a
+  live engine (C535, docs/design/c535-handbook-chapter.md).
 
-  It walks tutorials/steady/gibbs/claus01_thermal_stage, and every number on
-  the page is that case's recorded golden -- not a worked example, not a
-  textbook table.  If the case moves, the page is wrong, and the gate that
-  catches it is bin/runTests on the case itself.
+  The chapter runs tutorials/steady/gibbs/claus01_thermal_stage (bundled
+  identifier steady/gibbs/claus01_thermal_stage) in the browser, with two
+  controls written into the case's own dictionaries by methodRun's textual
+  override: the air rate (0/air, both component flows scaled together) and the
+  boiler temperature (the second `T` of system/flowsheetDict).
 
-  WHY CLAUS.  Three things a chemical engineering student should meet
-  together, and this process is where they are inseparable:
+    * the main run is the case at the controls set: its streams and unit
+      results feed Examples 1, 2, 3, 5 and 6;
+    * the boiler-temperature sweep (nine runs at the air rate set) is the
+      figure and Example 4;
+    * the air-rate sweep (nine runs at the case's boiler temperature) is the
+      table of Examples 5 and 7.
 
-    * A stoichiometry that CANNOT be written by hand, because "3/x S_x"
-      contains an unknown that is itself an equilibrium.
-    * An adiabatic temperature that is a RESULT of one design knob (the air
-      rate) rather than a specification.
-    * A compound the software does not have, which is the ordinary condition
-      of real work and is usually hidden from students entirely.
-
-  ZERO PHYSICS IN TYPESCRIPT: nothing is computed here.
+  The page computes no thermodynamic property: element totals, a Gibbs-energy
+  difference implied by the engine's mole fractions, a line fitted through it
+  and a mean molecule size are its arithmetic, in clausGibbsBench.ts, marked as
+  the page's.  The text is in clausGibbsLesson.ts.
 \*---------------------------------------------------------------------------*/
 
-import { Alert, Box, Code, Stack, Table, Text, Title } from "@mantine/core";
-import type { QuizQuestion } from "./lessonQuiz.js";
-import { LessonQuiz } from "./lessonQuiz.js";
-import { OriginMark } from "./origin.js";
-import { LessonReferences } from "./lessonStep.js";
+import { useMemo, useState } from "react";
+import { Alert, Badge, Box, Group, Loader, Slider, Stack, Table, Text, Title } from "@mantine/core";
+
+import type { RunResult } from "../../adapters/SolverAdapter.js";
+import { useMethodRun, useMethodRunSweep } from "../../case/methodRun.js";
+import { XYPlot } from "./AdsorptionIsothermsTool.js";
+import {
+  AIR_O2, ATOMS, CLAUS_WITNESS, ELEMENTS, R_GAS, airOverrides, allotropeDeltaG, boilerT, crossing, dictNumber, elementTotals,
+  linearFit, meanAllotrope,
+} from "./clausGibbsBench.js";
+import { CLAUS_LIMITS, CLAUS_OPENING, CLAUS_QUIZ, CLAUS_STEPS } from "./clausGibbsLesson.js";
+import { KnobField } from "./knobPanel.js";
+import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
+import { OriginMark, type EngineRun } from "./origin.js";
 
 const INK = "var(--mantine-color-dimmed)";
-const GRID = "var(--mantine-color-default-border)";
+const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 6 } as const;
+const C_S2 = "var(--mantine-color-blue-6)";
+const C_S8 = "var(--mantine-color-orange-6)";
 
-export const CLAUS_STEPS = [
-  {
-    n: 1,
-    title: "The plant, and the sentence it cannot finish",
-    body: "An amine unit strips hydrogen sulfide out of natural gas or a "
-      + "refinery stream and hands you a concentrated acid gas.  You cannot "
-      + "vent it and you cannot burn it to SO₂, so you make elemental "
-      + "sulfur.  The route is two reactions and they are not independent: "
-      + "burn one third of the H₂S to SO₂, then let the SO₂ oxidise the "
-      + "rest.",
-    eq: "H₂S + 3/2 O₂  →  SO₂ + H₂O            (the burner)\n"
-      + "2 H₂S + SO₂   →  3/x S_x + 2 H₂O      (the Claus reaction)",
-    after: "Add them in the ratio 1 : 1 and the oxygen is exactly enough — "
-      + "which is where the one third comes from, and why the air rate is "
-      + "the only real knob on a Claus furnace.  Now try to write the "
-      + "stream table.  The atom balance closes for any x — 3/x molecules of "
-      + "S_x carry three sulfur atoms whatever x is — but the mole count does "
-      + "not, and x is the number of sulfur atoms in the molecule that "
-      + "actually forms.  Sulfur "
-      + "vapour is S₂ when it is hot and S₈ when it is cool, with everything "
-      + "in between at the temperatures a Claus plant works at.  A hand "
-      + "calculation must assume a value for x before it can proceed, and "
-      + "the assumption changes the mole count of every stream downstream.",
-    where: [
-      { sym: "x", means: "atoms of sulfur in the allotrope that forms — the unknown", unit: "—" },
-      { sym: "S_x", means: "sulfur vapour of unspecified molecularity", unit: "—" },
-    ],
-    assumes: "Nothing yet.  This step is the problem statement.",
-    cites: "tutorials/steady/gibbs/claus01_thermal_stage/system/controlDict",
-  },
-  {
-    n: 2,
-    title: "Stop writing reactions",
-    body: "The way out is to stop specifying which reactions happen.  "
-      + "Equilibrium does not care how the atoms got rearranged; it is the "
-      + "composition that minimises the Gibbs energy subject to the atoms "
-      + "you started with.  So declare the atoms and the candidate species, "
-      + "and ask for the minimum:",
-    eq: "min_n  G(n) = Σ_i n_i μ_i(T, P, y)\n"
-      + "  subject to   A · n = b        (every element conserved)\n"
-      + "               n_i ≥ 0",
-    after: "A is the atom matrix — one row per element, one column per "
-      + "species, the entry being how many of that atom the species "
-      + "contains.  It is exactly the atoms( ) list in the case file, and "
-      + "writing it is the whole of the modelling work.  b is what the feed "
-      + "brought in.  Note what has disappeared: there is no reaction, no "
-      + "stoichiometric coefficient, no conversion, and no x.",
-    where: [
-      { sym: "G", means: "total Gibbs energy of the gas mixture", unit: "J" },
-      { sym: "n_i", means: "moles of species i at equilibrium (the unknowns)", unit: "mol" },
-      { sym: "μ_i", means: "chemical potential of species i in the mixture", unit: "J/mol" },
-      { sym: "y_i", means: "mole fraction of species i in the gas", unit: "—" },
-      { sym: "A", means: "atom matrix, A_ji = atoms of element j in species i", unit: "—" },
-      { sym: "b_j", means: "moles of element j in the feed", unit: "mol" },
-      { sym: "N", means: "number of candidate species", unit: "—" },
-      { sym: "M", means: "number of elements tracked", unit: "—" },
-    ],
-    assumes: "That the species you listed are the ones that can form.  This "
-      + "is the model's first assumption and it is yours, not the "
-      + "engine's — a species you leave out cannot appear, however "
-      + "favourable it would have been.  (Step 3 adds the second: an ideal "
-      + "gas.)",
-    cites: "GibbsReactor.H:36-38",
-  },
-  {
-    n: 3,
-    title: "One multiplier per element",
-    body: "A constrained minimum is a Lagrangian.  Attach a multiplier π_j "
-      + "to each element balance, differentiate, and the stationarity "
-      + "condition gives every mole number in closed form:",
-    eq: "n_i = exp( ln n_t − ln(P/P°) − g°_i(T)/RT + Σ_k π_k A_ki )",
-    after: "This is worth staring at.  N unknowns have collapsed into M + 1 "
-      + "— one π per element plus the total n_t — and there are five elements "
-      + "here whatever the species count.  Substituting back into the "
-      + "constraints leaves M + 1 equations for M + 1 unknowns, which is "
-      + "what the engine actually solves with a finite-difference Newton.",
-    where: [
-      { sym: "π_j", means: "element potential of element j, in units of RT (λ_j / RT)", unit: "—" },
-      { sym: "λ_j", means: "the Lagrange multiplier itself — published as a KPI", unit: "J/mol" },
-      { sym: "g°_i", means: "standard-state molar Gibbs energy of species i at T", unit: "J/mol" },
-      { sym: "R", means: "gas constant", unit: "J/(mol·K)" },
-      { sym: "T", means: "temperature", unit: "K" },
-      { sym: "P", means: "pressure", unit: "Pa" },
-      { sym: "P°", means: "the standard-state pressure, 1 bar — the engine "
-        + "takes ln(P/P°), never ln P of a pressure in Pa", unit: "Pa" },
-      { sym: "n_t", means: "total moles of gas at equilibrium (the extra "
-        + "unknown beside the π's); not N, which counts species", unit: "mol" },
-    ],
-    assumes: "Ideal gas at the 1 bar reference (fugacity coefficient φ_i = 1), so μ_i = g°_i(T) + "
-      + "RT ln(y_i P/P°).  At 1.5 bar and 1500 K that is a very good "
-      + "approximation and the engine says so rather than hiding it.",
-    cites: "GibbsMethod.cpp:78-82, GibbsMethod.cpp:85-92",
-  },
-  {
-    n: 4,
-    title: "Where g° comes from, and why COS could not play",
-    body: "Everything above rests on one number per species: g°_i(T).  The "
-      + "engine gets it from the component's own record — the enthalpy and "
-      + "entropy of formation at 298 K, integrated to T with the ideal-gas "
-      + "heat capacity.  No formation data, no Gibbs energy, no species.",
-    eq: "g°_i(T)/RT  ←  Component::g_pure_ig(T) / (R·T)",
-    after: "This is not a formality.  The catalogue's carbonyl sulfide "
-      + "record carries a molecular weight, critical constants, an Antoine "
-      + "fit and a heat capacity, and states in its own header that "
-      + "formation properties were not available from its source, so it "
-      + "omits them rather than inventing any.  That omission is honest and "
-      + "it is disqualifying: COS could not enter this reactor at all.  "
-      + "Step 8 is what the case does about it.",
-    where: [
-      { sym: "g°_i(T)", means: "standard-state Gibbs energy, referenced to the elements", unit: "J/mol" },
-    ],
-    assumes: "That the record's Cp fit covers the path from 298 K to T.  "
-      + "Here it does not quite — the furnace lands 15 K above the fits' "
-      + "declared 1500 K ceiling — and the run announces exactly that, once "
-      + "per component, in its caveat block.",
-    cites: "ElementPotential.cpp:46-48",
-  },
-  {
-    n: 5,
-    title: "The furnace: temperature as an answer",
-    body: "The furnace is adiabatic.  Nobody sets its temperature; the "
-      + "enthalpy of the products at T must equal the enthalpy of the feed, "
-      + "and T is whatever satisfies that.  An outer Newton wraps the whole "
-      + "minimisation:",
-    eq: "f(T) = H_out(T) − H_in − Q = 0,     Q = 0 for an adiabatic burner",
-    after: "Each evaluation of f is a complete Gibbs minimisation at a trial "
-      + "temperature.  Feed 100 kmol/h of acid gas (90 % H₂S, 10 % CO₂) and "
-      + "exactly enough air to burn one third of the H₂S, and the answer is "
-      + "1515.34 K — squarely in the 1200–1600 K range real Claus furnaces "
-      + "run at, from a model told nothing about Claus furnaces.",
-    where: [
-      { sym: "H_in", means: "enthalpy of the feed at its own temperature", unit: "J/s" },
-      { sym: "H_out", means: "enthalpy of the equilibrium products at T", unit: "J/s" },
-      { sym: "Q", means: "heat added to the reactor", unit: "J/s" },
-      { sym: "f(T)", means: "the energy residual the outer Newton drives to zero", unit: "J/s" },
-    ],
-    assumes: "Adiabatic, and a single gas phase.",
-    cites: "GibbsReactor.cpp:495-516",
-  },
-  {
-    n: 6,
-    title: "And now read the sulfur",
-    body: "The case runs the SAME fourteen species over the SAME five "
-      + "elements a second time, in the waste-heat boiler behind the "
-      + "furnace, isothermal at 600 K.  Nothing else changes — not the "
-      + "species list, not the atom matrix, not the method.  Only the "
-      + "temperature.",
-    after: "S₂ and S₈ swap places, and nothing in either unit was told which "
-      + "one to prefer.  Both were offered; the minimisation chose.  That is "
-      + "the x from step 1, answered — twice, differently, correctly both "
-      + "times.",
-    where: [],
-    assumes: "Both units are the gas phase alone.  Real sulfur condenses "
-      + "near 600 K and this package has no liquid sulfur — see the box "
-      + "below.",
-    cites: "tutorials/steady/gibbs/claus01_thermal_stage/expected",
-  },
-  {
-    n: 7,
-    title: "The 2 : 1, and what set it",
-    body: "Look at H₂S and SO₂ in the boiler: 2.783 % and 1.392 %, a ratio "
-      + "of 1.999270.  A conventional Claus plant is controlled to keep "
-      + "that ratio at 2 : 1 (some tail-gas variants deliberately run an "
-      + "excess of H₂S instead), because it is the stoichiometry the catalytic "
-      + "beds need — and it is controlled with the air rate, which is "
-      + "exactly what fixed it here.  The ratio was never entered as a "
-      + "ratio, but it did not fall out of the minimisation either: with "
-      + "the air declared to burn one third of the H₂S, the O and H "
-      + "balances force H₂S = 2 SO₂ whenever the hydrogen sits only in H₂S "
-      + "and H₂O and the carbon stays in CO₂.  What the minimisation decided is everything else — how "
-      + "much H₂ and CO there are, and so how far the ratio strays from two.",
-    after: "In the furnace the same ratio is 1.04, and the explanation is "
-      + "in the table below: 2.85 % H₂ and 0.80 % CO.  At "
-      + "1500 K hydrogen sulfide also cracks (H₂S → H₂ + ½ S₂), which "
-      + "consumes H₂S without consuming any SO₂ and pulls the ratio below "
-      + "two.  Hydrogen in Claus tail gas is a real and well-documented "
-      + "nuisance.  Here it is not a correction bolted on afterwards — it "
-      + "is a consequence of the same minimisation, and it explains the "
-      + "1.04.",
-    where: [],
-    assumes: "Equilibrium.  See the last box: this is not conversion.",
-    cites: "tutorials/steady/gibbs/claus01_thermal_stage/expected",
-  },
-  {
-    n: 8,
-    title: "The compound the catalogue did not have",
-    body: "Two of this case's fourteen components are not in Choupo's "
-      + "catalogue in usable form, and they are missing in two different "
-      + "ways — which is why the case carries both.",
-    after: "S₈ is absent outright: no record, anywhere.  Carbonyl sulfide is "
-      + "present but incomplete, missing exactly the formation block step 4 "
-      + "needs.  So the case writes two files into its own "
-      + "constant/components/: a new record for S₈, and an overlay for COS "
-      + "that adds the missing block and nothing else — the catalogue still "
-      + "supplies its molecular weight, its criticals and its Cp, and there "
-      + "is no second carbonyl sulfide anywhere in the tree.  Neither file "
-      + "was typed.  Both were generated from NASA TM-4513 (McBride, Gordon "
-      + "& Reno 1993, a US government work in the public domain) by one "
-      + "command, and the licence matters as much as the number: a "
-      + "compilation you may not redistribute is not a source you may quote "
-      + "from, however convenient.",
-    eq: "bin/import_nasa.py --tm4513 S8 COS --outdir <case>/constant/components",
-    where: [],
-    assumes: "That the case, not the catalogue, is the right home for a "
-      + "component you have just made.  Promoting a record to "
-      + "data/standards/ is a curation act with a reviewer; a case-local "
-      + "record is yours and travels with your case.",
-    cites: "tutorials/steady/gibbs/claus01_thermal_stage/constant/components/S8.dat",
-  },
-] as const;
+/** Air factor of the control: the multiple of that stoichiometric air. */
+const A_MIN = 0.8, A_STEP = 0.05, A_STEPS = 8, A_DEFAULT = 4;
+/** Boiler temperature of the control, K. */
+const TB_MIN = 500, TB_STEP = 50, TB_STEPS = 8, TB_DEFAULT = 2;
+const aOf = (i: number): number => dictNumber(A_MIN + A_STEP * i);
+const tbOf = (i: number): number => TB_MIN + TB_STEP * i;
 
-export const CLAUS_TABLE = [
-  { sp: "S₂", furnace: "10.43 %", boiler: "0.055 %" },
-  { sp: "S₈", furnace: "9.4 × 10⁻¹⁴", boiler: "3.44 %" },
-  { sp: "H₂S", furnace: "3.91 %", boiler: "2.783 %" },
-  { sp: "SO₂", furnace: "3.75 %", boiler: "1.392 %" },
-  { sp: "H₂", furnace: "2.85 %", boiler: "~0" },
-  { sp: "CO", furnace: "0.80 %", boiler: "~0" },
-  { sp: "COS", furnace: "0.037 %", boiler: "~0" },
-  { sp: "T", furnace: "1515.34 K (solved)", boiler: "600 K (set)" },
-] as const;
+const fx = (v: number | null | undefined, d: number): string =>
+  (v !== null && v !== undefined && Number.isFinite(v) ? v.toFixed(d) : "…");
+const fy = (v: number | null | undefined): string =>
+  (v === null || v === undefined || !Number.isFinite(v) ? "…" : v === 0 ? "0" : v < 1e-3 ? v.toExponential(2) : v.toPrecision(4));
 
-export function ClausGibbsTool(): JSX.Element {
+/** A worked example: headed "Example n", standing where its quantity is defined. */
+function Example({ n, title, children }: { n: number; title: string; children: React.ReactNode }): JSX.Element {
   return (
-    //  `minHeight: 0` is the load-bearing half: a flex child refuses to
-    //  shrink below its content without it, so the inner scroll never
-    //  engages.  Reported by the owner on the COSMO-SAC page, 2026-08-31.
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-    <Stack gap={14}>
-      <Box>
-        <Title order={3}>The allotrope nobody declared</Title>
-        <Text size="sm" mt={4}>
-          A Claus sulfur plant, worked end to end — and the one thing about it
-          that a hand calculation <strong>has to assume</strong>.  Every number on this
-          page is the recorded output of{" "}
-          <Code style={{ fontSize: 11 }}>tutorials/steady/gibbs/claus01_thermal_stage</Code>,
-          not a textbook table.
-        </Text>
-      </Box>
-
-      {CLAUS_STEPS.map((s) => (
-        <Box key={s.n}>
-          <Title order={5}>{s.n} · {s.title}</Title>
-          <Text size="sm" mt={4}>{s.body}</Text>
-          {"eq" in s && s.eq && (
-            <Box my={8} px="sm" py={8} style={{ borderLeft: `3px solid ${GRID}` }}>
-              <Text size="sm" ff="monospace" style={{ whiteSpace: "pre-wrap" }}>
-                {s.eq}
-              </Text>
-            </Box>
-          )}
-          {"after" in s && s.after && <Text size="sm">{s.after}</Text>}
-          {s.where.length > 0 && (
-            <Box mt={6} pl="sm">
-              {s.where.map((w) => (
-                <Text key={w.sym} size="xs" c={INK}>
-                  <Code style={{ fontSize: 11 }}>{w.sym}</Code> — {w.means}
-                  {w.unit !== "—" ? ` [${w.unit}]` : ""}
-                </Text>
-              ))}
-            </Box>
-          )}
-          <Text size="xs" c={INK} mt={6}>
-            <strong>Assumed here:</strong> {s.assumes}
-          </Text>
-          <Text size="xs" c={INK}>
-            <strong>In the engine:</strong>{" "}
-            <Code style={{ fontSize: 11 }}>{s.cites}</Code>
-          </Text>
-        </Box>
-      ))}
-
-      <Box>
-        <Title order={5}>The two answers, side by side</Title>
-        <OriginMark of="engine" note="the recorded run of claus01_thermal_stage, not re-run on this page" />
-        <Text size="sm" mt={4} mb={8}>
-          Same fourteen species, same five elements, same method.  More than 900 K apart.
-        </Text>
-        <Table withTableBorder withColumnBorders striped>
-          <Table.Thead>
-            <Table.Tr>
-              <Table.Th>species</Table.Th>
-              <Table.Th>furnace, adiabatic</Table.Th>
-              <Table.Th>boiler, 600 K</Table.Th>
-            </Table.Tr>
-          </Table.Thead>
-          <Table.Tbody>
-            {CLAUS_TABLE.map((r) => (
-              <Table.Tr key={r.sp}>
-                <Table.Td><Code style={{ fontSize: 11 }}>{r.sp}</Code></Table.Td>
-                <Table.Td>{r.furnace}</Table.Td>
-                <Table.Td>{r.boiler}</Table.Td>
-              </Table.Tr>
-            ))}
-          </Table.Tbody>
-        </Table>
-      </Box>
-
-      <Alert variant="light" color="orange"
-        title="Equilibrium is not conversion, and this gas does not condense">
-        <Text size="sm">
-          Two limits, stated here rather than left to be discovered.  Neither
-          is a defect in the model; both are the model being asked a narrower
-          question than the plant answers.
-        </Text>
-        <Text size="sm" mt={6}>
-          <strong>The catalytic beds are missing, and they exist for a
-          reason.</strong>  A real Claus plant puts two or three catalyst beds
-          after the boiler precisely because the Claus reaction is
-          kinetically slow at 500 K.  Equilibrium says where the composition
-          would go given unlimited time; a bed decides how far it actually
-          gets.  Nothing on this page is a conversion.
-        </Text>
-        <Text size="sm" mt={6}>
-          <strong>Sulfur condenses near 600 K and this package has no liquid
-          sulfur.</strong>  S₂, S₈, S and SO are declared{" "}
-          <Code>role nonvolatile;</Code> and the run announces on every pass
-          that their volatility is unknown rather than established.  So the
-          boiler's outlet is the composition of the GAS, not of a condenser
-          with liquid running out of the bottom.  The 3.44 % S₈ is what a
-          condenser would be handed, not what leaves it.
-        </Text>
-      </Alert>
-
-      <Box>
-        <Title order={5}>What to try</Title>
-        <Text size="sm" mt={4}>
-          Change one number in{" "}
-          <Code style={{ fontSize: 11 }}>0/air</Code> and nothing else.  Give
-          the furnace more oxygen than the one-third stoichiometry and watch
-          the H₂S : SO₂ ratio fall below two while the flame temperature
-          rises; starve it and the ratio climbs past two with unburnt H₂S in
-          the tail gas.  Real plants run an analyser on exactly that ratio and
-          trim exactly that air valve.  Then delete <Code>S8</Code> from the
-          species list in <Code>system/flowsheetDict</Code>, re-run, and see
-          what the boiler says when the molecule it needs is not on the menu —
-          which is step 2's assumption, made visible by removing it.
-        </Text>
-      </Box>
-
-      <LessonQuiz title="Check your understanding" questions={CLAUS_QUIZ}
-        lesson={CLAUS_STEPS} />
-
-      <LessonReferences tool="claus-gibbs" />
-    </Stack>
+    <Box p="xs" data-example={n} style={CARD}>
+      <Title order={5}>Example {n}. {title}</Title>
+      <Stack gap={6} mt={4}>{children}</Stack>
     </Box>
   );
 }
 
-/** The questions at the foot of the page (DEV.md 4c C158): drafts for
- *  Vitor's review, each testing a step and naming it. */
-export const CLAUS_QUIZ: readonly QuizQuestion[] = [
-  {
-    id: "unknown-x", steps: [1],
-    q: "Why can a hand calculation of the Claus stream table not close without an assumption?",
-    options: [
-      "The atom balance closes for any x, but the mole count does not, and x is the number of sulfur atoms in the allotrope that actually forms",
-      "The burner reaction is unbalanced",
-      "Hydrogen sulfide lacks any formation data",
-      "The air rate is unknown",
-    ],
-    correct: 0,
-    feedback: "Sulfur vapour is S2 when hot and S8 when cool, with everything "
-      + "between, so a guess of x changes the mole count of every stream "
-      + "downstream (step 1).",
-  },
-  {
-    id: "no-reactions", steps: [2],
-    q: "What replaces the list of reactions in the Gibbs formulation?",
-    options: [
-      "The atoms and the candidate species: minimise G subject to element conservation, with no stoichiometric coefficient or conversion",
-      "A list of conversions",
-      "A kinetic rate for each species",
-      "A fixed value of x",
-    ],
-    correct: 0,
-    feedback: "Writing the atom matrix is the whole of the modelling work; a "
-      + "species left off the list cannot appear, however favourable "
-      + "(step 2).",
-  },
-  {
-    id: "multipliers", steps: [3],
-    q: "What do the element multipliers do to the unknowns of the minimisation?",
-    options: [
-      "N species amounts collapse into M + 1 unknowns: one multiplier per element and the total",
-      "They add one unknown per species",
-      "They fix the temperature",
-      "They remove the energy balance",
-    ],
-    correct: 0,
-    feedback: "With five elements there are six unknowns whatever the species "
-      + "count, solved by a finite-difference Newton (step 3).",
-  },
-  {
-    id: "furnace-temperature", steps: [5],
-    q: "How is the furnace temperature obtained in the adiabatic Claus furnace?",
-    options: [
-      "Nobody sets it: it is the T at which the enthalpy of the products equals the enthalpy of the feed, from an outer Newton around the minimisation",
-      "It is entered in the case",
-      "It is the boiling point of sulfur",
-      "It is fixed at 600 K",
-    ],
-    correct: 0,
-    feedback: "Each evaluation of f(T) is a complete Gibbs minimisation at a "
-      + "trial temperature; the page's run gives 1515.34 K from a model told "
-      + "nothing about Claus furnaces (step 5).",
-    origins: ["engine"],
-  },
-  {
-    id: "same-species-different-answer", steps: [6],
-    q: "The same fourteen species run at the furnace and then isothermal at 600 K.  What changes between them?",
-    options: [
-      "Only the temperature, and S2 and S8 swap places without the engine being told which to prefer",
-      "The species list",
-      "The atom matrix",
-      "The method",
-    ],
-    correct: 0,
-    feedback: "Both allotropes were offered and the minimisation chose, which "
-      + "answers the x of step 1 twice, differently (step 6).",
-  },
-  {
-    id: "two-to-one", steps: [7],
-    q: "Why does the H2S : SO2 ratio sit at about 2 : 1 in the boiler?",
-    options: [
-      "Because the air was declared to burn one third of the H2S, so the O and H balances force it, while the minimisation decides only how far the ratio strays",
-      "Because the engine was told to hold a 2 : 1 ratio",
-      "Because the catalyst needs it",
-      "By chance",
-    ],
-    correct: 0,
-    feedback: "In the furnace the ratio is 1.04 because at 1500 K hydrogen "
-      + "sulfide cracks, which consumes H2S without consuming SO2 (step 7).",
-  },
-];
+const WAIT = (
+  <Text size="sm" c="dimmed">The example is evaluated once the engine's runs are in hand.</Text>
+);
+
+/** The numbers of one run the examples read. */
+interface Unit { T: number; y: Record<string, number>; k: Record<string, number> }
+const unitOf = (r: RunResult | null | undefined, name: string): Unit | null => {
+  const k = r?.kpis?.[name];
+  if (!k || !Number.isFinite(k.T)) return null;
+  const y: Record<string, number> = {};
+  for (const sp of Object.keys(ATOMS)) y[sp] = k[`y_${sp}`] ?? 0;
+  return { T: k.T!, y, k };
+};
+const streamOf = (r: RunResult | null | undefined, name: string) => r?.streams.find((s) => s.name === name) ?? null;
+
+const SPECIES_ORDER = ["S2", "S8", "S", "SO", "H2S", "SO2", "H2", "CO", "CO2", "carbonylSulfide", "CS2", "water", "N2", "O2"] as const;
+const SPECIES_LABEL: Readonly<Record<string, string>> = { carbonylSulfide: "COS", water: "H2O" };
+
+export function ClausGibbsTool(): JSX.Element {
+  const [aStep, setAStep] = useState(A_DEFAULT);
+  const [tbStep, setTbStep] = useState(TB_DEFAULT);
+  const a = aOf(aStep), Tb = tbOf(tbStep);
+
+  const main = useMethodRun(CLAUS_WITNESS, [...airOverrides(a), boilerT(Tb)], `${a}|${Tb}`, "choupoSolve");
+  const boilerSets = useMemo(
+    () => Array.from({ length: TB_STEPS + 1 }, (_, i) => [...airOverrides(a), boilerT(tbOf(i))]), [a]);
+  const bSweep = useMethodRunSweep(CLAUS_WITNESS, boilerSets, `boiler|${a}`, "choupoSolve");
+  const airSets = useMemo(
+    () => Array.from({ length: A_STEPS + 1 }, (_, i) => airOverrides(aOf(i))), []);
+  const aSweep = useMethodRunSweep(CLAUS_WITNESS, airSets, "air", "choupoSolve");
+
+  const live: EngineRun = { mode: "live", case: CLAUS_WITNESS, busy: main.busy, runKey: `${a}|${Tb}` };
+  const liveB: EngineRun = { mode: "live", case: CLAUS_WITNESS, busy: bSweep.busy, runKey: `boiler|${a}` };
+  const liveA: EngineRun = { mode: "live", case: CLAUS_WITNESS, busy: aSweep.busy, runKey: "air" };
+
+  const furnace = unitOf(main.result, "furnace");
+  const boiler = unitOf(main.result, "boiler");
+  const bPts = bSweep.results.map((r, i) => ({ T: tbOf(i), u: unitOf(r, "boiler") }));
+  const bReady = bPts.length === TB_STEPS + 1 && bPts.every((p) => p.u !== null);
+  const aPts = aSweep.results.map((r, i) => ({ a: aOf(i), f: unitOf(r, "furnace"), b: unitOf(r, "boiler") }));
+  const aReady = aPts.length === A_STEPS + 1 && aPts.every((p) => p.f !== null && p.b !== null);
+
+  const errs = [main.err, ...bSweep.errs, ...aSweep.errs].filter((e): e is string => !!e);
+  const alerts = errs.length > 0 ? (
+    <Alert color="red" variant="light" title="The engine stopped a run">
+      <Text size="xs" ff="monospace" style={{ whiteSpace: "pre-wrap" }}>{errs[0]}</Text>
+    </Alert>
+  ) : null;
+
+  // ---- the figure and its controls: first on the page -------------------------
+  const series = useMemo(() => {
+    if (!bReady) return [];
+    const top = Math.max(...bPts.flatMap((p) => [p.u!.y.S2 ?? 0, p.u!.y.S8 ?? 0]));
+    return [
+      { name: "S2", color: C_S2, line: bPts.map((p) => [p.T, p.u!.y.S2 ?? 0] as const), points: bPts.map((p) => [p.T, p.u!.y.S2 ?? 0] as const) },
+      { name: "S8", color: C_S8, line: bPts.map((p) => [p.T, p.u!.y.S8 ?? 0] as const), points: bPts.map((p) => [p.T, p.u!.y.S8 ?? 0] as const) },
+      { name: "boiler temperature set", color: INK, dash: "2 3", line: [[Tb, 0], [Tb, top]] as readonly (readonly [number, number])[] },
+    ];
+  }, [bReady, bPts, Tb]);
+
+  const figureBench = (
+    <Stack gap="xs" data-card="claus-gibbs-figure">
+      <Text size="xs" c={INK}>
+        Mole fractions of S2 and S8 in the boiler outlet gas at 1.4 bar against the boiler temperature (K), at an air
+        rate of {a.toFixed(2)} times the stoichiometric air of the case (one third of the H2S burned).
+      </Text>
+      <Box style={{ display: "grid", gap: 14, gridTemplateColumns: "minmax(200px, 240px) 1fr" }}>
+        <Stack gap={10}>
+          <OriginMark of="assumption" set={["air rate", "boiler temperature"]} />
+          <KnobField label={`air rate = ${a.toFixed(2)} × stoichiometric`}>
+            <Slider min={0} max={A_STEPS} step={1} value={aStep} onChange={setAStep} label={null} />
+          </KnobField>
+          <KnobField label={`boiler temperature = ${Tb} K`}>
+            <Slider min={0} max={TB_STEPS} step={1} value={tbStep} onChange={setTbStep} label={null} />
+          </KnobField>
+          {(main.busy || bSweep.busy || aSweep.busy) && (
+            <Group gap={6} wrap="nowrap">
+              <Loader size="xs" />
+              <Text size="xs" c={INK}>the engine is running the case…</Text>
+            </Group>
+          )}
+          <Stack gap={4}>
+            <Badge variant="light" tt="none">furnace T = {fx(furnace?.T, 2)} K</Badge>
+            <Badge variant="light" tt="none">boiler: S2 {fy(boiler?.y.S2)}, S8 {fy(boiler?.y.S8)}</Badge>
+          </Stack>
+        </Stack>
+        <Box style={{ minWidth: 0 }}>
+          <OriginMark of="engine" run={liveB}
+            note="nine runs of the case, one per boiler temperature, in this browser, at the air rate set" />
+          {bReady ? (
+            <XYPlot series={series} tight
+              xLabel="boiler temperature, K"
+              yLabel="mole fraction in the boiler outlet gas, mol/mol"
+              ariaLabel="Mole fractions of S2 and S8 in the boiler outlet gas against the boiler temperature, computed by the engine by Gibbs-energy minimisation" />
+          ) : (
+            <Text size="sm" c={INK}>{bSweep.busy ? "the engine is running the case…" : "the engine's runs have yet to arrive"}</Text>
+          )}
+          <Group gap={12} mt={4}>
+            <Text size="xs" style={{ color: C_S2 }}>━ S2</Text>
+            <Text size="xs" style={{ color: C_S8 }}>━ S8</Text>
+          </Group>
+        </Box>
+      </Box>
+    </Stack>
+  );
+
+  // ---- Example 1: the air of the burner ---------------------------------------
+  const acid = streamOf(main.result, "acidGas"), air = streamOf(main.result, "air");
+  const kmolH = (s: { F: number; composition: Record<string, number> } | null, sp: string): number | null =>
+    s ? s.F * 3600 * (s.composition[sp] ?? 0) : null;
+  const nH2S = kmolH(acid, "H2S"), nCO2 = kmolH(acid, "CO2"), nO2 = kmolH(air, "O2"), nN2 = kmolH(air, "N2");
+  const exampleAir = (
+    <Example n={1} title="Air for the burner reaction">
+      <OriginMark of="engine" run={live} note="the streams acidGas and air of the case, with the air rate set" />
+      <OriginMark of="page" arithmetic="n = F y, converted from kmol/s to kmol/h; oxygen needed = (1/2) n(H2S), the burner and the Claus reaction summed one to one; ratio = supplied/needed" />
+      {nH2S !== null && nO2 !== null ? (
+        <Table.ScrollContainer minWidth={420}>
+          <Table withTableBorder withColumnBorders fz="xs" data-example-air="">
+            <Table.Tbody>
+              <Table.Tr><Table.Td>H2S in the acid gas, kmol/h</Table.Td><Table.Td>{fx(nH2S, 3)}</Table.Td></Table.Tr>
+              <Table.Tr><Table.Td>CO2 in the acid gas, kmol/h</Table.Td><Table.Td>{fx(nCO2, 3)}</Table.Td></Table.Tr>
+              <Table.Tr><Table.Td>H2S burned to SO2 (one third), kmol/h</Table.Td><Table.Td>{fx(nH2S / 3, 3)}</Table.Td></Table.Tr>
+              <Table.Tr><Table.Td>O2 needed, kmol/h</Table.Td><Table.Td>{fx(nH2S / 2, 3)}</Table.Td></Table.Tr>
+              <Table.Tr><Table.Td>O2 in the air, kmol/h</Table.Td><Table.Td>{fx(nO2, 3)}</Table.Td></Table.Tr>
+              <Table.Tr><Table.Td>N2 in the air, kmol/h</Table.Td><Table.Td>{fx(nN2, 3)}</Table.Td></Table.Tr>
+              <Table.Tr><Table.Td>O2 supplied / O2 needed</Table.Td><Table.Td>{fx(nO2 / (nH2S / 2), 4)}</Table.Td></Table.Tr>
+            </Table.Tbody>
+          </Table>
+        </Table.ScrollContainer>
+      ) : WAIT}
+    </Example>
+  );
+
+  // ---- Example 2: element balance across the furnace --------------------------
+  const feed = streamOf(main.result, "feedGas"), fOut = streamOf(main.result, "furnaceGas");
+  const bIn = feed ? elementTotals(feed.composition, feed.F * 1000) : null;
+  const bOut = fOut ? elementTotals(fOut.composition, fOut.F * 1000) : null;
+  const exampleElements = (
+    <Example n={2} title="Element totals of the furnace feed and outlet">
+      <OriginMark of="engine" run={live} note="the streams feedGas and furnaceGas of the case; the atoms per molecule are the case's atoms( ) lists" />
+      <OriginMark of="page" arithmetic="b_j = Σ_i A_ji F y_i, with F in mol/s (kmol/s × 1000); relative difference = (out − in)/in" />
+      {bIn && bOut ? (
+        <Table.ScrollContainer minWidth={420}>
+          <Table withTableBorder withColumnBorders fz="xs" data-example-elements="">
+            <Table.Thead><Table.Tr>
+              <Table.Th>element</Table.Th><Table.Th>feed, mol/s</Table.Th><Table.Th>outlet, mol/s</Table.Th>
+              <Table.Th>relative difference</Table.Th>
+            </Table.Tr></Table.Thead>
+            <Table.Tbody>
+              {ELEMENTS.map((e) => (
+                <Table.Tr key={e}>
+                  <Table.Td>{e}</Table.Td><Table.Td>{fx(bIn[e], 3)}</Table.Td><Table.Td>{fx(bOut[e], 3)}</Table.Td>
+                  <Table.Td>{bIn[e] > 0 ? ((bOut[e] - bIn[e]) / bIn[e]).toExponential(1) : "…"}</Table.Td>
+                </Table.Tr>
+              ))}
+            </Table.Tbody>
+          </Table>
+        </Table.ScrollContainer>
+      ) : WAIT}
+      <Text size="sm">
+        Five element totals are conserved while the amount of gas changes from {fx(feed ? feed.F * 1000 : null, 3)} to{" "}
+        {fx(fOut ? fOut.F * 1000 : null, 3)} mol/s: the reaction changes the mole count and not the element totals.
+      </Text>
+    </Example>
+  );
+
+  // ---- Example 3: the potentials ----------------------------------------------
+  const exampleLambda = (
+    <Example n={3} title="Element potentials of the furnace and of the boiler">
+      <OriginMark of="engine" run={live} note="the unit results lambda_C, lambda_H, lambda_N, lambda_O and lambda_S of the furnace and of the boiler" />
+      <OriginMark of="page" arithmetic={`π_j = λ_j/(R T) with R = ${R_GAS} J/(mol K) and T the unit's temperature`} />
+      {furnace && boiler ? (
+        <Table.ScrollContainer minWidth={460}>
+          <Table withTableBorder withColumnBorders fz="xs" data-example-lambda="">
+            <Table.Thead><Table.Tr>
+              <Table.Th>element</Table.Th><Table.Th>λ, furnace, kJ/mol</Table.Th><Table.Th>π, furnace</Table.Th>
+              <Table.Th>λ, boiler, kJ/mol</Table.Th><Table.Th>π, boiler</Table.Th>
+            </Table.Tr></Table.Thead>
+            <Table.Tbody>
+              {ELEMENTS.map((e) => {
+                const lf = furnace.k[`lambda_${e}`], lb = boiler.k[`lambda_${e}`];
+                return (
+                  <Table.Tr key={e}>
+                    <Table.Td>{e}</Table.Td>
+                    <Table.Td>{fx(lf !== undefined ? lf / 1e3 : null, 2)}</Table.Td>
+                    <Table.Td>{fx(lf !== undefined ? lf / (R_GAS * furnace.T) : null, 3)}</Table.Td>
+                    <Table.Td>{fx(lb !== undefined ? lb / 1e3 : null, 2)}</Table.Td>
+                    <Table.Td>{fx(lb !== undefined ? lb / (R_GAS * boiler.T) : null, 3)}</Table.Td>
+                  </Table.Tr>
+                );
+              })}
+            </Table.Tbody>
+          </Table>
+        </Table.ScrollContainer>
+      ) : WAIT}
+      <Text size="sm">
+        Six unknowns (five potentials and the total amount) determine the fourteen species amounts of each unit.
+        The potential of an element is the chemical potential per atom of that element in the mixture:
+        at equilibrium the chemical potential of S2 equals 2 λ(S) and that of S8 equals 8 λ(S).
+      </Text>
+    </Example>
+  );
+
+  // ---- Example 4: the allotrope equilibrium ------------------------------------
+  const Pb = streamOf(main.result, "boilerGas")?.P ?? 1.4e5;
+  const dg = bReady ? bPts.map((p) => ({ T: p.T, y2: p.u!.y.S2 ?? 0, y8: p.u!.y.S8 ?? 0,
+    dg: allotropeDeltaG(p.T, Pb, p.u!.y.S2 ?? 0, p.u!.y.S8 ?? 0) })) : null;
+  const fit = dg && dg.every((r) => r.dg !== null) ? linearFit(dg.map((r) => [r.T, r.dg!] as const)) : null;
+  const cross = dg ? crossing(dg.map((r) => r.T), dg.map((r) => r.y2), dg.map((r) => r.y8)) : null;
+  const exampleAllotrope = (
+    <Example n={4} title="Dimerisation of S2 to S8 from the boiler sweep">
+      <OriginMark of="engine" run={liveB} note="the mole fractions of S2 and S8 of the nine boiler runs, at the air rate set" />
+      <OriginMark of="page" arithmetic={`Δg° = −R T ln[ y8 / (y2⁴ (P/P°)³) ], P = the boiler pressure, P° = 1 bar; a least-squares line Δg° = Δh − T Δs through the nine points; the crossing of y2 and y8 by linear interpolation between sweep points`} />
+      {dg ? (
+        <Table.ScrollContainer minWidth={420}>
+          <Table withTableBorder withColumnBorders fz="xs" data-example-allotrope="">
+            <Table.Thead><Table.Tr>
+              <Table.Th>T, K</Table.Th><Table.Th>y2</Table.Th><Table.Th>y8</Table.Th><Table.Th>Δg°, kJ/mol</Table.Th>
+            </Table.Tr></Table.Thead>
+            <Table.Tbody>
+              {dg.map((r) => (
+                <Table.Tr key={r.T}>
+                  <Table.Td>{r.T}</Table.Td><Table.Td>{fy(r.y2)}</Table.Td><Table.Td>{fy(r.y8)}</Table.Td>
+                  <Table.Td>{fx(r.dg !== null ? r.dg / 1e3 : null, 1)}</Table.Td>
+                </Table.Tr>
+              ))}
+            </Table.Tbody>
+          </Table>
+        </Table.ScrollContainer>
+      ) : WAIT}
+      {fit && (
+        <Text size="sm" data-example-allotrope-fit="">
+          The line through the nine points is Δg° = {fx(fit.a / 1e3, 1)} kJ/mol {fit.b < 0 ? "+" : "−"} T × {fx(Math.abs(fit.b), 1)} J/(mol K),
+          that is Δh = {fx(fit.a / 1e3, 1)} kJ/mol and Δs = {fx(-fit.b, 1)} J/(mol K) over 500 K to 900 K.
+          {cross !== null ? ` The mole fractions of S2 and S8 are equal near ${cross.toFixed(0)} K at this air rate.` : ""}
+        </Text>
+      )}
+      <Text size="sm">
+        The reaction is exothermic and loses entropy, so Δg° rises with temperature and the larger molecule loses
+        ground to S2 as the gas is heated.  The values follow from the two records' formation data and heat
+        capacities; the straight line is an approximation of a function that is not exactly linear.
+      </Text>
+    </Example>
+  );
+
+  // ---- Example 5: the adiabatic furnace ----------------------------------------
+  const hIn = feed?.H_kW, hOut = fOut?.H_kW;
+  const exampleAdiabatic = (
+    <Example n={5} title="Enthalpy balance and temperature of the furnace">
+      <OriginMark of="engine" run={live} set={["air rate"]} note="the enthalpy flows (elements datum) of the streams feedGas and furnaceGas, as the engine publishes them, and the furnace temperature" />
+      {furnace && hIn !== undefined && hOut !== undefined ? (
+        <Text size="sm" data-example-adiabatic="">
+          Enthalpy flow of the feed: {fx(hIn, 3)} kW.  Enthalpy flow of the equilibrium outlet at
+          T = {fx(furnace.T, 2)} K: {fx(hOut, 3)} kW.  The difference is {(hOut - hIn).toExponential(1)} kW, the
+          adiabatic condition with Q = 0.
+        </Text>
+      ) : WAIT}
+      <OriginMark of="engine" run={liveA} note="nine runs of the case, one per air rate, at the case's boiler temperature" />
+      {aReady ? (
+        <Table.ScrollContainer minWidth={380}>
+          <Table withTableBorder withColumnBorders fz="xs" data-example-flame="">
+            <Table.Thead><Table.Tr>
+              <Table.Th>air, × stoichiometric</Table.Th><Table.Th>O2 in the air, kmol/h</Table.Th><Table.Th>furnace outlet T, K</Table.Th>
+            </Table.Tr></Table.Thead>
+            <Table.Tbody>
+              {aPts.map((p) => (
+                <Table.Tr key={p.a}>
+                  <Table.Td>{p.a.toFixed(2)}</Table.Td><Table.Td>{fx(AIR_O2 * p.a, 2)}</Table.Td><Table.Td>{fx(p.f!.T, 2)}</Table.Td>
+                </Table.Tr>
+              ))}
+            </Table.Tbody>
+          </Table>
+        </Table.ScrollContainer>
+      ) : WAIT}
+      <Text size="sm">
+        The furnace temperature rises with the air rate over this range, as more hydrogen sulfide is oxidised to
+        sulfur dioxide and water.
+      </Text>
+    </Example>
+  );
+
+  // ---- Example 6: the two outlets ----------------------------------------------
+  const xF = furnace ? meanAllotrope(furnace.y) : null, xB = boiler ? meanAllotrope(boiler.y) : null;
+  const exampleOutlets = (
+    <Example n={6} title="Furnace and boiler outlet compositions">
+      <OriginMark of="engine" run={live} set={["air rate", "boiler temperature"]} note="the mole fractions of the units furnace and boiler, and the duty of the boiler" />
+      <OriginMark of="page" arithmetic="x̄ = (y1 + 2 y2 + 8 y8)/(y1 + y2 + y8), over the elemental sulfur species S, S2 and S8" />
+      {furnace && boiler ? (
+        <Table.ScrollContainer minWidth={420}>
+          <Table withTableBorder withColumnBorders fz="xs" data-example-outlets="">
+            <Table.Thead><Table.Tr>
+              <Table.Th>species</Table.Th><Table.Th>furnace outlet, {fx(furnace.T, 2)} K</Table.Th>
+              <Table.Th>boiler outlet, {fx(boiler.T, 0)} K</Table.Th>
+            </Table.Tr></Table.Thead>
+            <Table.Tbody>
+              {SPECIES_ORDER.map((sp) => (
+                <Table.Tr key={sp}>
+                  <Table.Td>{SPECIES_LABEL[sp] ?? sp}</Table.Td><Table.Td>{fy(furnace.y[sp])}</Table.Td><Table.Td>{fy(boiler.y[sp])}</Table.Td>
+                </Table.Tr>
+              ))}
+              <Table.Tr><Table.Td>x̄, atoms per molecule of elemental sulfur</Table.Td><Table.Td>{fx(xF, 2)}</Table.Td><Table.Td>{fx(xB, 2)}</Table.Td></Table.Tr>
+            </Table.Tbody>
+          </Table>
+        </Table.ScrollContainer>
+      ) : WAIT}
+      {boiler && (
+        <Text size="sm">
+          Duty of the boiler (reactor result Q): {fx(boiler.k.Q_kW, 1)} kW, heat removed from the gas in cooling
+          from {fx(furnace?.T, 1)} K to {fx(boiler.T, 0)} K.
+        </Text>
+      )}
+    </Example>
+  );
+
+  // ---- Example 7: the ratio ----------------------------------------------------
+  const exampleRatio = (
+    <Example n={7} title="Hydrogen sulfide to sulfur dioxide ratio against the air rate">
+      <OriginMark of="engine" run={liveA} note="nine runs of the case, one per air rate, at the case's boiler temperature" />
+      <OriginMark of="page" arithmetic="r = y(H2S)/y(SO2) of the unit's outlet" />
+      {aReady ? (
+        <Table.ScrollContainer minWidth={460}>
+          <Table withTableBorder withColumnBorders fz="xs" data-example-ratio="">
+            <Table.Thead><Table.Tr>
+              <Table.Th>air, × stoichiometric</Table.Th><Table.Th>r, furnace</Table.Th><Table.Th>r, boiler</Table.Th>
+              <Table.Th>y(H2), furnace</Table.Th><Table.Th>y(CO), furnace</Table.Th>
+            </Table.Tr></Table.Thead>
+            <Table.Tbody>
+              {aPts.map((p) => (
+                <Table.Tr key={p.a}>
+                  <Table.Td>{p.a.toFixed(2)}</Table.Td>
+                  <Table.Td>{fx(p.f!.y.H2S! / p.f!.y.SO2!, 3)}</Table.Td>
+                  <Table.Td>{fx(p.b!.y.H2S! / p.b!.y.SO2!, 3)}</Table.Td>
+                  <Table.Td>{fy(p.f!.y.H2)}</Table.Td><Table.Td>{fy(p.f!.y.CO)}</Table.Td>
+                </Table.Tr>
+              ))}
+            </Table.Tbody>
+          </Table>
+        </Table.ScrollContainer>
+      ) : WAIT}
+      <Text size="sm">
+        Air above the stoichiometric rate lowers the ratio and air below it raises the ratio, in both units.  At
+        the stoichiometric rate the boiler ratio is close to two, and the departure of the furnace ratio from
+        two accompanies the hydrogen and carbon monoxide of the furnace equilibrium.
+      </Text>
+    </Example>
+  );
+
+  // ---- the chapter: one section per quantity or method, titled by it ----------
+  const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
+  const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
+    ({ id, title: CLAUS_STEPS.find((s) => s.n === n)!.title, pieces: [{ kind: "step", n }, ...after] });
+  const blocks: LessonBlock[] = [
+    //  The figure stands before its own text: its top is on the first screen.
+    { id: "claus-reactions", title: CLAUS_STEPS[0]!.title,
+      pieces: [bench(figureBench), { kind: "step", n: 1 }, bench(exampleAir)] },
+    section("gibbs-minimisation", 2, bench(exampleElements)),
+    section("element-potentials", 3, bench(exampleLambda)),
+    section("standard-gibbs-energy", 4, bench(exampleAllotrope)),
+    section("adiabatic-temperature", 5, bench(exampleAdiabatic)),
+    section("sulfur-allotropes", 6, bench(exampleOutlets)),
+    section("h2s-so2-ratio", 7, bench(exampleRatio)),
+    section("species-outside-catalogue", 8),
+  ];
+
+  const doc: LessonDoc = {
+    form: "handbook",
+    title: "Gibbs equilibrium: the Claus thermal stage",
+    question: CLAUS_OPENING,
+    openingNumber: (
+      <Group gap={8} wrap="wrap" align="center" data-opening-number="">
+        <Text size="sm">
+          At {a.toFixed(2)} times the stoichiometric air the adiabatic furnace outlet is at {fx(furnace?.T, 2)} K; the
+          mean sulfur molecule has {fx(xF, 2)} atoms there and {fx(xB, 2)} atoms in the boiler outlet at {Tb} K.
+        </Text>
+        <OriginMark of="engine" run={live} set={["air rate", "boiler temperature"]} />
+      </Group>
+    ),
+    steps: CLAUS_STEPS, quiz: CLAUS_QUIZ, limits: CLAUS_LIMITS,
+    blocks,
+  };
+  return <LessonDocument tool="claus-gibbs" doc={doc} alerts={alerts} />;
+}
+
+export default ClausGibbsTool;
+
+export { CLAUS_LIMITS, CLAUS_OPENING, CLAUS_QUIZ, CLAUS_STEPS };
