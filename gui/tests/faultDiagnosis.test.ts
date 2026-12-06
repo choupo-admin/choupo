@@ -437,14 +437,32 @@ describe("the page", () => {
     expect(html).not.toContain("data-challenge-derived");
     expect((html.match(/data-challenge-picker/g) ?? []).length).toBe(1);
   });
-  it("says first that every plant is a toy and that no engine runs", () => {
+  it("says beside its first figure that every plant is a toy and that no engine runs", () => {
     expect(html).toContain("Every plant here is a toy");
-    expect(html).toContain("Nothing on this page runs the engine");
+    expect(html).toContain("The chapter runs no engine");
+    expect(html.indexOf('data-figure="alarm"')).toBeLessThan(html.indexOf("data-toy-banner"));
   });
   it("runs no engine: none of its modules imports a run hook, the adapter or the solver", () => {
     for (const f of ["faultDiagnosisMath", "faultSignals", "faultChallenge", "FaultFigures", "FaultDiagnosisTool", "FaultCharts", "FaultDiagrams"]) {
       const src = read(`../src/ui/methods/${f}.${f.startsWith("Fault") ? "tsx" : "ts"}`).replace(/\/\*[\s\S]*?\*\//g, "");
       expect(src, f).not.toMatch(/methodRun|WasmAdapter|SolverAdapter|useCaseFilesRun/);
+    }
+  });
+});
+
+describe("the handbook form", () => {
+  it("is a handbook chapter: no lead, no prediction gate, problems and limits at the foot", () => {
+    const src = read("../src/ui/methods/FaultDiagnosisTool.tsx");
+    expect(src).toMatch(/form: "handbook"/);
+    expect(src).not.toMatch(/lead:|gate\(|data-waits-for-prediction/);
+    expect(html).toContain("Problems");
+    expect(html).toContain("Limits and sources");
+    for (let n = 1; n <= 7; n++) expect(html, `example ${n}`).toContain(`data-example="${n}"`);
+  });
+  it("addresses no reader: no second person in any file of the page", () => {
+    for (const f of ["FaultDiagnosisTool.tsx", "faultDiagnosisLesson.ts", "FaultFigures.tsx", "FaultDiagrams.tsx", "faultChallenge.ts", "FaultCharts.tsx"]) {
+      const src = read(`../src/ui/methods/${f}`).replace(/\/\*[\s\S]*?\*\//g, "").split("\n").filter((l) => !/^\s*\/\//.test(l)).join("\n");
+      expect(src, f).not.toMatch(/\b(you|your|yours|yourself)\b/i);
     }
   });
 });
@@ -466,7 +484,7 @@ describe("the lesson", () => {
     for (const page of ["p. 163", "pp. 397", "p. 398", "pp. 407 to 408", "p. 191", "pp. 400 to 401"]) expect(text, page).toContain(page);
     const reading = FAULT_DIAGNOSIS_LIMITS.find((l) => l.id === "reading")!.body;
     for (const title of ["Venkatasubramanian", "Chiang, Russell and Braatz", "Isermann", "Tennessee Eastman"]) expect(reading).toContain(title);
-    expect(reading).toContain("not read for this page");
+    expect(reading).toContain("not read for this chapter");
   });
   it("is registered, live, drawing exactly the origins it declares", () => {
     const t = METHOD_TOOLS.find((x) => x.id === "fault-diagnosis")!;
