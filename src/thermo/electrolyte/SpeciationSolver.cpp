@@ -755,6 +755,20 @@ double SpeciationSolver::logK_T(double logK25, bool hasDH, double dH_Jmol,
     return logK_T(logK25, hasDH, dH_Jmol, T);    // dH path (unchanged) or flat
 }
 
+double SpeciationSolver::dH_T(bool hasDH, double dH_Jmol,
+                              const KTcorrection& kt, double T)
+{
+    if (kt.hasAnalytic)
+    {
+        constexpr double ln10 = 2.302585092994046;
+        const auto& a = kt.a;
+        const double dadT = a[1] - a[2] / (T * T) + a[3] / (T * ln10)
+                          - 2.0 * a[4] / (T * T * T) + 2.0 * a[5] * T;
+        return constant::R * T * T * ln10 * dadT;
+    }
+    return hasDH ? dH_Jmol : 0.0;
+}
+
 // ---- solve -------------------------------------------------------------------
 
 SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosity) const

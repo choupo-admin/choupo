@@ -673,20 +673,50 @@ inline void announceEstimatedReactionEnthalpy(const std::string& record,
 // cancels for any neutral salt, so the sum sits on the ELEMENTS datum --
 // consistent with h_pure_ig).  Returns false when an ion lacks the tier
 // (ions.dat slice-2 fields) -- the caller must then keep the legacy path.
+//
+// ONE home, a bridge LIST (C631 S3a): the cation-anion pair below is the
+// two-entry case of it.  `missing`, when given, receives the first species
+// that has no record or no `hfAq` (the caller's refusal names it).
+inline bool ionAqReference(
+    const std::vector<std::pair<std::string, double>>& bridge,
+    double& hfAqSum, double& cpAqSum, std::string* missing = nullptr)
+{
+    std::vector<DictPtr> rows;
+    for (const auto& [sp, nu] : bridge)
+    {
+        (void)nu;
+        auto r = findIon(sp);
+        if (!r || !r->found("hfAq"))
+        {
+            if (missing) *missing = sp;
+            return false;
+        }
+        rows.push_back(r);
+    }
+    for (const auto& [sp, nu] : bridge)
+    {
+        (void)nu;
+        announceEstimatedSpeciesDatum(sp, "hfAq",
+            "the aqueous ion reference of the salt (sum nu*hfAq: the energy"
+            " balance's enthalpy datum for the electrolyte)");
+    }
+    hfAqSum = 0.0;
+    cpAqSum = 0.0;
+    for (std::size_t k = 0; k < bridge.size(); ++k)
+    {
+        hfAqSum += bridge[k].second * rows[k]->lookupScalar("hfAq");
+        cpAqSum += bridge[k].second
+                 * rows[k]->lookupScalarOrDefault("cpAq", 0.0);
+    }
+    return true;
+}
+
 inline bool ionAqReference(const std::string& cation, const std::string& anion,
                            double nu_c, double nu_a,
                            double& hfAqSum, double& cpAqSum)
 {
-    auto c = findIon(cation), a = findIon(anion);
-    if (!c || !a || !c->found("hfAq") || !a->found("hfAq")) return false;
-    for (const std::string& sp : { cation, anion })
-        announceEstimatedSpeciesDatum(sp, "hfAq",
-            "the aqueous ion reference of the salt (sum nu*hfAq: the energy"
-            " balance's enthalpy datum for the electrolyte)");
-    hfAqSum = nu_c * c->lookupScalar("hfAq") + nu_a * a->lookupScalar("hfAq");
-    cpAqSum = nu_c * c->lookupScalarOrDefault("cpAq", 0.0)
-            + nu_a * a->lookupScalarOrDefault("cpAq", 0.0);
-    return true;
+    return ionAqReference({ { cation, nu_c }, { anion, nu_a } },
+                          hfAqSum, cpAqSum);
 }
 
 // Criss-Cobble 1964 (JACS 86, 5390, Table II): the salt's T-AVERAGED ionic

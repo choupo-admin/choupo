@@ -2180,6 +2180,7 @@ ThermoPackage ThermoPackageBuilder::buildV2(const DictPtr& v2, const Database& d
             tbl += "[enthalpy rung] " + out.comp(i).name() + " | " + rr.rung
                  + " | reference form: " + rr.referenceForm + "\n";
         }
+        tbl += out.ionDerivedLegReport();   // C631 S3a
         static std::set<std::string> printed;
         if (printed.insert(tbl).second) std::cout << tbl;
     }

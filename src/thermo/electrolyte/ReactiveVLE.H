@@ -441,6 +441,16 @@ public:
     std::string neutralSpeciesForBridge(
         const std::vector<std::pair<std::string, scalar>>& bridge) const;
 
+    //  C631 S3a.  The formation of a species the solver DERIVES (OH from
+    //  water and H+), for the ion-derived enthalpy leg of a strong electrolyte
+    //  whose bridge names it: its master list, the water in the formation and
+    //  the heat of that formation at T, SpeciationSolver::dH_T of the K(T) the
+    //  run solves with.  false for a master (and for H+).
+    bool derivedSpeciesFormation(
+        const std::string& species, scalar T_K,
+        std::vector<std::pair<std::string, scalar>>& masters,
+        scalar& nuWater, scalar& dH_Jmol) const;
+
     // Speciate a material AS A LIQUID -- no phase split, no flash.  This is
     // what a stream REPORT needs: the decomposition must describe the material
     // the stream file carries, so that it collapses back onto it exactly.

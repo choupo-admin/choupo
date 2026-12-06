@@ -309,6 +309,22 @@ ReactiveVLE::doseToPH(scalar T_K, const sVector& nApp, const sVector& nTitrant,
     return electrolyte::doseToPH(in, speciate, verbosity);
 }
 
+bool ReactiveVLE::derivedSpeciesFormation(
+    const std::string& species, scalar T_K,
+    std::vector<std::pair<std::string, scalar>>& masters,
+    scalar& nuWater, scalar& dH_Jmol) const
+{
+    for (const auto& r : spec_->reactions())
+        if (r.species == species)
+        {
+            masters.assign(r.masters.begin(), r.masters.end());
+            nuWater = r.nuWater;
+            dH_Jmol = SpeciationSolver::dH_T(r.hasDH, r.dH, r.kt, T_K);
+            return true;
+        }
+    return false;
+}
+
 std::string ReactiveVLE::neutralSpeciesForBridge(
     const std::vector<std::pair<std::string, scalar>>& bridge) const
 {
