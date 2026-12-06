@@ -36,7 +36,7 @@ import { describe, expect, it } from "vitest";
 
 import { buildLoopCase, WIRINGS, type Wiring } from "../src/ui/methods/loopPlacementCase.js";
 import {
-  LOOP_PLACEMENT_LIMITS, LOOP_PLACEMENT_QUIZ, LOOP_PLACEMENT_STEPS,
+  LOOP_PLACEMENT_LIMITS, LOOP_PLACEMENT_QUIZ, LOOP_PLACEMENT_STEPS, LP_CITES,
 } from "../src/ui/methods/loopPlacementLesson.js";
 import * as M from "../src/ui/methods/loopPlacementMath.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
@@ -268,32 +268,31 @@ describe("the lesson", () => {
       expect(LOOP_PLACEMENT_STEPS.some((s) => s.n === n), `${q.id} step ${n}`).toBe(true);
   });
 
-  it("cites the engine at lines that say what the lesson claims", () => {
+  it("cites the engine by file and fragment, and the file holds the fragment", () => {
     const prose = LOOP_PLACEMENT_LIMITS.map((l) => l.body)
       .concat(LOOP_PLACEMENT_STEPS.flatMap((s) => [s.body, s.note ?? "",
         ...(s.derivation ?? []).map((d) => d.step)])).join("\n");
-    const cited = new Set([...prose.matchAll(/([A-Za-z]+\.(?:cpp|H)):(\d+)/g)].map((m) => m[0]));
-    const CLAIMS: Record<string, string> = {
-      "DynamicCSTR.cpp:1412": "std::vector<std::string> v = { \"T_jacket\", \"T_in\", \"F_in\" };",
-      "DynamicCSTR.cpp:549": "the level INTEGRATES -- no self-regulation.",
-      "DynamicCSTR.cpp:1400": "if (key.rfind(\"x_\", 0) == 0)",
-      "DynamicCSTR.cpp:1296": "if (key == \"F_in\")",
-      "VariableVolumeHoldup.cpp:141": "the vessel OVERFLOWED at t = ",
-      "PIDController.cpp:125": "+ Kp_ * e",
-      "PIDController.cpp:131": "Conditional integration (anti-windup)",
-    };
-    const files: Record<string, string> = {
-      "DynamicCSTR.cpp": "src/unitOperations/dynamic/DynamicCSTR.cpp",
-      "VariableVolumeHoldup.cpp": "src/unitOperations/dynamic/VariableVolumeHoldup.cpp",
-      "PIDController.cpp": "src/control/PIDController.cpp",
-    };
-    for (const c of cited) expect(CLAIMS[c], `uncovered citation ${c}`).toBeDefined();
-    for (const [c, want] of Object.entries(CLAIMS)) {
-      expect(cited.has(c), `claim ${c} is no longer cited`).toBe(true);
-      const [file, line] = c.split(":");
-      const text = readFileSync(join(REPO, files[file!]!), "utf-8").split("\n");
-      expect(text[Number(line) - 1], c).toContain(want);
+    //  no line number stands in prose: a cited file is named, never file:line
+    expect(prose).not.toMatch(/\.(?:cpp|H):\d+/);
+    for (const c of LP_CITES) {
+      const text = readFileSync(join(REPO, c.file), "utf-8");
+      expect(text, `${c.file} no longer holds: ${c.contains}`).toContain(c.contains);
+      expect(prose, `${c.file} is not named in the prose`).toContain(c.file.split("/").pop()!);
     }
+  });
+
+  it("is a handbook chapter: no second person in the lesson, no prediction frame", () => {
+    const all = [
+      ...LOOP_PLACEMENT_STEPS.flatMap((s) => [s.title, s.body, s.note ?? "", ...(s.derivation ?? []).map((d) => d.step),
+        ...(s.where ?? []).map((w) => w.means)]),
+      ...LOOP_PLACEMENT_LIMITS.flatMap((l) => [l.title, l.body]),
+      ...LOOP_PLACEMENT_QUIZ.flatMap((q) => [q.q, ...q.options, q.feedback]),
+    ].join("\n");
+    expect(all).not.toMatch(/\b(you|your|yours|yourself)\b/i);
+    const tool = readFileSync(join(REPO, "gui/src/ui/methods/LoopPlacementTool.tsx"), "utf-8");
+    expect(tool).toContain('form: "handbook"');
+    expect(tool).not.toMatch(/\b(you|your|yourself)\b(?![^`]*\bchoupo)/i);
+    expect(tool).not.toMatch(/lead:|gate\(|data-waits-for-prediction/);
   });
 
   it("is registered live on the control shelf, anchored on the dynamic reactor chapter", () => {

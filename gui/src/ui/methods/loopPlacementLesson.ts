@@ -13,56 +13,82 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  loopPlacementLesson -- the prose of "Where to put a control loop"
-  (DEV.md 4c C204).
+  loopPlacementLesson -- the prose of the loop-placement chapter, as DATA
+  (DEV.md 4c C204; a handbook chapter since C535,
+  docs/design/c535-handbook-chapter.md).  Pinned by tests/loopPlacement.test.ts.
 
-  THE TASK: a student who has drawn a reactor with two things to hold has to
-  leave knowing (1) how many things a plant LETS them hold, (2) which to hold
-  first, (3) how to choose which valve holds which variable, and (4) that the
-  wrong choice is not "a little worse" but can be a loop that cannot work.
+  One step per quantity or method, titled by it: the control degrees of
+  freedom, the level as an integrating variable, the steady-state gain
+  matrix, the relative gain array, the outcome of the two pairings, the order
+  in which the valves are allocated.  Each relation is stated as the engine or
+  the chapter evaluates it.  The engine statements the text relies on are
+  LP_CITES (a file and a fragment of it, never a line number), held to the
+  source by the test.
 
-  WHERE THE NUMBERS COME FROM.  Every gain, every relative gain and every
-  closed-loop outcome quoted by the page is a run of the shipped two-loop
-  reactor (tutorials/ctrl/ctrl22), re-wired by loopPlacementCase.ts and run
-  by choupoCtrl; tests/loopPlacement.test.ts re-runs them natively and holds
-  the prose to them.  The prose says "about" where a number moves with the step
-  size, and the limits say by how much.
+  WHERE THE NUMBERS COME FROM.  Every gain, relative gain and closed-loop
+  outcome drawn by the chapter is a run of the shipped two-loop reactor
+  (tutorials/ctrl/ctrl22) re-wired by loopPlacementCase.ts and run by
+  choupoCtrl.  tests/loopPlacement.test.ts re-runs the same wirings natively
+  and holds the prose to them.
 
-  THE SOURCES, read at the page (DEV.md 4c C204; lessonReferences.json): Seborg,
+  SOURCES, read (lessonReferences.json, entry "loop-placement"): Seborg,
   Edgar, Mellichamp and Doyle, Process Dynamics and Control, 4th ed. (2017):
-  Section 13.1 (degrees of freedom), Section 13.2.1 Guideline 1 (a
-  non-self-regulating variable must be controlled), Section 18.2 (Bristol's
-  relative gain array, Eqs. 18-24 to 18-38 and the recommendation).  Bristol's
-  original paper is cited by that book and is NOT in the library, so the page
-  names it only as the book does.  The ordering "inventory, then throughput,
-  then quality" is Choupo's own design judgement: the Design Guide's
-  'Inventory first' paragraph carries the first move; the middle move is this
-  page's reading and is labelled an assumption, because no source in the
-  library states it.
+  Section 13.1 (degrees of freedom), Section 13.2.1 Guidelines 1 and 3,
+  Section 18.2 (Bristol's relative gain array, Eqs. 18-24 to 18-38 and the
+  recommendation).  Bristol's paper is cited by that book and is not in the
+  library, so it is named only as the book names it.  The order "inventory,
+  then throughput, then quality" is Choupo's own design judgement: the Design
+  Guide's paragraph on inventory carries the first move; the middle move is
+  the chapter's reading and is labelled an assumption.
 \*---------------------------------------------------------------------------*/
 
 import type { LessonLimit, LessonStep } from "./lessonStep.js";
 import type { QuizQuestion } from "./lessonQuiz.js";
+import {
+  BASE_F_KMOL_S, BASE_TJ_K, LOOP_GAIN, STEP_F_KMOL_S, STEP_TJ_K, TAU_I_S,
+} from "./loopPlacementMath.js";
+
+/** One citation of the engine: the file must hold the fragment. */
+export interface LpCite { readonly file: string; readonly contains: string }
+
+export const LP_CITES: readonly LpCite[] = [
+  { file: "src/unitOperations/dynamic/DynamicCSTR.cpp",
+    contains: "std::vector<std::string> v = { \"T_jacket\", \"T_in\", \"F_in\" };" },
+  { file: "src/unitOperations/dynamic/DynamicCSTR.cpp",
+    contains: "the level INTEGRATES -- no self-regulation." },
+  { file: "src/unitOperations/dynamic/DynamicCSTR.cpp",
+    contains: "if (key.rfind(\"x_\", 0) == 0)" },
+  { file: "src/unitOperations/dynamic/DynamicCSTR.cpp",
+    contains: "if (key == \"F_in\")" },
+  { file: "src/unitOperations/dynamic/VariableVolumeHoldup.cpp",
+    contains: "the vessel OVERFLOWED at t = " },
+  { file: "src/control/PIDController.cpp", contains: "+ Kp_ * e" },
+  { file: "src/control/PIDController.cpp", contains: "Conditional integration (anti-windup)" },
+];
 
 export const LOOP_PLACEMENT_STEPS: readonly LessonStep[] = [
   {
     n: 1,
-    title: "Count the valves before you draw a loop",
-    body: "A loop needs a valve to move. The number of things a plant lets you "
-      + "hold is the number of independent valves, not the number you would "
-      + "like to hold. Two valves in series on one pipe are one valve.",
+    title: "Control degrees of freedom",
+    body: "The number of variables that can be held at set values equals the "
+      + "number of independent manipulated inputs. A valve counts once per "
+      + "line: a second valve in series on the same pipe adds no degree of "
+      + "freedom. The reactor of this chapter has three independent lines: "
+      + "feed, product and jacket utility.",
     derivation: [
       { step: "A model with N_V variables and N_E independent equations leaves "
-          + "this many to specify (Seborg et al., Sec. 13.1, p. 230).",
+          + "this many to specify (Seborg et al., Sec. 13.1, Eq. 13-1).",
         eq: String.raw`N_F = N_V - N_E` },
-      { step: "Some of them are disturbances you cannot move (the feed's "
-          + "state). What is left can be controlled, and by the General Rule "
-          + "it equals the number of independent manipulated inputs.",
+      { step: "Some of them are disturbances that cannot be moved, such as the "
+          + "state of the feed. The remainder can be controlled, and by the "
+          + "General Rule it equals the number of independent manipulated "
+          + "inputs (Eq. 13-2).",
         eq: String.raw`N_F = N_{FC} + N_D` },
-      { step: "In the engine the vessel exposes four manipulated variables "
-          + "(DynamicCSTR.cpp:1412): the jacket temperature, the inlet "
-          + "temperature, the feed rate and the outflow. This page's reactor "
-          + "uses three, because the feed arrives without a heater: the feed valve, the "
+      { step: "The engine's vessel exposes the jacket temperature, the inlet "
+          + "temperature and the feed rate, and with a variable volume also "
+          + "the outflow (DynamicCSTR.cpp, availableMVs). The feed of this "
+          + "reactor arrives without a heater, so the inlet temperature is "
+          + "not a valve here: the independent lines are the feed valve, the "
           + "product valve and the jacket's utility valve." },
     ],
     formula: String.raw`N_{FC} = N_F - N_D`,
@@ -70,30 +96,30 @@ export const LOOP_PLACEMENT_STEPS: readonly LessonStep[] = [
       { sym: "N_V", means: "the number of process variables of the model" },
       { sym: "N_E", means: "the number of independent equations of the model" },
       { sym: "N_F", means: "the model's degrees of freedom, N_V minus N_E" },
-      { sym: "N_D", means: "the number of disturbance variables, inputs you "
-          + "cannot manipulate" },
+      { sym: "N_D", means: "the number of disturbance variables, inputs that "
+          + "cannot be manipulated" },
       { sym: "N_{FC}", means: "the control degrees of freedom: the number of "
           + "variables that can be held independently" },
     ],
-    note: "A stream that splits, or two that merge, cannot have all three "
-      + "flows set at once (Seborg et al., Fig. 13.1).",
+    note: "A stream that splits, or two that merge, cannot have all its flows "
+      + "set at once (Seborg et al., Fig. 13.1).",
   },
   {
     n: 2,
-    title: "Hold the inventory first",
-    body: "A level does not settle by itself: with a fixed outflow the vessel "
-      + "fills until it overflows. Seborg's Guideline 1 says such "
-      + "non-self-regulating variables must be controlled. Take the level "
-      + "loop away and the engine stops the run.",
+    title: "Level as an integrating variable",
+    body: "A liquid level has no steady state of its own when the outflow is "
+      + "a manipulated flow: the vessel fills until it overflows. Seborg's "
+      + "Guideline 1 requires such non-self-regulating variables to be "
+      + "controlled. With the level loop removed, the engine stops the run.",
     derivation: [
-      { step: "The engine states it when the run starts: the outflow is a "
-          + "manipulated flow, so the level integrates the imbalance "
-          + "(DynamicCSTR.cpp:549).",
+      { step: "The engine announces it at the start of the run: the outflow "
+          + "is a manipulated flow, so the level integrates the imbalance "
+          + "(DynamicCSTR.cpp, the start-up line 'no self-regulation').",
         eq: String.raw`A_c\,\frac{\mathrm{d}h}{\mathrm{d}t} = v\,\bigl(F_\mathrm{in} - F_\mathrm{out}\bigr)` },
-      { step: "Nothing in this equation pulls h back to a set value: only a "
-          + "controller on F_out can. The engine then stops a run whose vessel "
-          + "fills past its declared height, rather than clamping the level "
-          + "(VariableVolumeHoldup.cpp:141)." },
+      { step: "Nothing in this equation returns h to a set value: only a "
+          + "controller acting on F_out can. A vessel that fills past its "
+          + "declared height is refused, not clamped, because the liquid "
+          + "that would spill is in no stream (VariableVolumeHoldup.cpp)." },
     ],
     formula: String.raw`A_c\,\frac{\mathrm{d}h}{\mathrm{d}t} = v\,\bigl(F_\mathrm{in} - F_\mathrm{out}\bigr)`,
     where: [
@@ -108,24 +134,26 @@ export const LOOP_PLACEMENT_STEPS: readonly LessonStep[] = [
       { sym: "F_\\mathrm{out}", means: "the molar outflow", unit: "kmol/s" },
     ],
     note: "The same holds for a gas pressure with a fixed vent, or a "
-      + "temperature with no heat leaving it: look for the integrators first.",
+      + "temperature with no heat leaving: the integrators are identified "
+      + "first.",
   },
   {
     n: 3,
-    title: "Measure the gains on the engine, never type them",
-    body: "The array needs the steady-state effect of each valve on each "
-      + "variable. Step one valve, hold the others, wait, and divide what "
-      + "moved by what you moved (Seborg et al., Eq. 18-38). Here: three runs "
-      + "of the reactor, level loop closed.",
+    title: "Steady-state gain matrix",
+    body: "The array requires the steady-state effect of each valve on each "
+      + "controlled variable: one valve is stepped, the others are held, the "
+      + "run settles, and the change of the variable is divided by the step "
+      + "(Seborg et al., Eq. 18-38). Three runs of the reactor, with the "
+      + "level loop closed, give the 2x2 matrix.",
     derivation: [
-      { step: "Run 1 is the base: jacket at 345 K, feed at 1.0e-3 kmol/s. Run 2 "
-          + "raises the jacket by 2 K. Run 3 raises the feed by 2.0e-5 kmol/s "
-          + "(2 %). Each runs long enough to settle." },
+      { step: `Run 1 is the base: jacket at ${BASE_TJ_K} K, feed at ${BASE_F_KMOL_S} `
+          + `kmol/s. Run 2 raises the jacket by ${STEP_TJ_K} K. Run 3 raises the feed by `
+          + `${STEP_F_KMOL_S} kmol/s (2 %). Each run is long enough to settle.` },
       { step: "Rows are the controlled variables (the temperature and the "
           + "product's mole fraction), columns the manipulated ones. The "
-          + "engine's cv x_2Butanol is that mole fraction "
-          + "(DynamicCSTR.cpp:1400) and mv F_in scales the feed "
-          + "(DynamicCSTR.cpp:1296).",
+          + "engine's controlled variable x_2Butanol is that mole fraction "
+          + "(DynamicCSTR.cpp, getCV) and the manipulated variable F_in "
+          + "scales the feed (DynamicCSTR.cpp, setMV).",
         eq: String.raw`K_{ij} = \frac{\Delta y_i}{\Delta u_j}` },
     ],
     formula: String.raw`\begin{bmatrix}\Delta T\\ \Delta x\end{bmatrix}
@@ -146,25 +174,27 @@ export const LOOP_PLACEMENT_STEPS: readonly LessonStep[] = [
       { sym: "\\Delta T_J", means: "the step in the jacket temperature", unit: "K" },
       { sym: "\\Delta F", means: "the step in the molar feed rate", unit: "kmol/s" },
     ],
-    note: "Gains change with operating point and step size: the limits give "
-      + "the spread measured here.",
+    note: "The engine integrates the full dynamics to a fixed end time, so a "
+      + "gain is a finite difference of end-of-run values. Gains change "
+      + "with operating point and step size: the limits give the spread.",
   },
   {
     n: 4,
-    title: "The relative gain array chooses the pairing",
-    body: "Bristol's array compares each gain with what it becomes once the "
-      + "other loop is closed. It needs only the gains. Pair so that the "
-      + "relative gains are positive and close to one. A negative one means "
-      + "closing the other loop reverses this one's gain.",
+    title: "Relative gain array",
+    body: "Bristol's array compares each gain with the gain the same pairing "
+      + "has once the other loop is closed, and needs only the gain matrix. "
+      + "Pairings are chosen with positive relative gains as close to one as "
+      + "possible. A negative relative gain means that closing the other "
+      + "loop reverses the sign of this one.",
     derivation: [
       { step: "The relative gain is a ratio of two gains: the open-loop one, "
-          + "the other valve fixed, over the closed-loop one, the other "
-          + "variable held at its set point (Seborg et al., Eq. 18-24).",
+          + "with the other valve fixed, over the closed-loop one, with the "
+          + "other variable held at its set point (Seborg et al., Eq. 18-24).",
         eq: String.raw`\lambda_{11} = \frac{(\partial y_1/\partial u_1)_{u_2}}{(\partial y_1/\partial u_1)_{y_2}}` },
-      { step: "For a 2x2, eliminate the second valve with the second "
-          + "variable held (Eqs. 18-30 to 18-34).",
+      { step: "For a 2x2, eliminating the second valve with the second "
+          + "variable held gives the closed form (Eqs. 18-30 to 18-34).",
         eq: String.raw`\lambda_{11} = \frac{1}{1 - \dfrac{K_{12}K_{21}}{K_{11}K_{22}}}` },
-      { step: "Each row and each column sums to one (Eq. 18-35), so one "
+      { step: "Each row and each column sums to one (Eq. 18-35), so a single "
           + "number fills the array." },
     ],
     formula: String.raw`\Lambda = \begin{bmatrix}\lambda & 1-\lambda\\ 1-\lambda & \lambda\end{bmatrix}`,
@@ -172,127 +202,152 @@ export const LOOP_PLACEMENT_STEPS: readonly LessonStep[] = [
       { sym: "\\Lambda", means: "the relative gain array, one row per controlled "
           + "variable and one column per valve" },
       { sym: "y_1", means: "the first controlled variable (the temperature)" },
+      { sym: "y_2", means: "the second controlled variable (the product's mole fraction)" },
       { sym: "u_1", means: "the first manipulated variable (the jacket temperature)" },
+      { sym: "u_2", means: "the second manipulated variable (the feed rate)" },
+      { sym: "\\partial y_1/\\partial u_1", means: "the partial derivative of the first variable "
+          + "with respect to the first valve, at the condition stated by its subscript" },
+      { sym: "K_{ij}", means: "the steady-state gain from valve j to variable i" },
       { sym: "\\lambda_{11}", means: "the relative gain between y_1 and u_1" },
       { sym: "\\lambda", means: "\\(\\lambda_{11}\\), which also equals \\(\\lambda_{22}\\)" },
     ],
     note: "At 1 the loops do not interact; between 0 and 1 the other loop "
-      + "makes this one stiffer; above 1 weaker; below 0 it changes sign.",
+      + "stiffens this one; above 1 it weakens this one; below 0 it changes "
+      + "the sign.",
   },
   {
     n: 5,
-    title: "The wrong pairing, run on the engine",
-    body: "The array gives the two pairings a relative gain each. The "
-      + "temperature on the jacket and the composition on the feed rate "
-      + "come out positive. Swap them and one is negative. Wire the case "
-      + "both ways with the same recipe and watch.",
+    title: "Closed-loop outcome of the two pairings",
+    body: "The array gives each pairing a relative gain. The temperature on "
+      + "the jacket with the composition on the feed rate comes out "
+      + "positive; the swapped pairing comes out negative. The engine runs "
+      + "both wirings with one recipe and the same set points.",
     derivation: [
-      { step: "Both wirings keep the shipped level loop. Each other loop gets "
-          + "the same recipe: half a unit of loop gain and an integral time "
-          + "of 300 s, its sign following its measured gain. The engine's "
-          + "PID acts on the error set point minus measurement "
-          + "(PIDController.cpp:125)." },
-      { step: "In the swapped wiring the feed-rate loop drives the feed to "
-          + "its lower limit and stays there: while the output is clamped, "
-          + "the integral stops (PIDController.cpp:131), the other loop "
-          + "keeps pushing the jacket, and the temperature never reaches "
-          + "its set point." },
+      { step: `Both wirings keep the shipped level loop. Each other loop is given the `
+          + `same recipe: a loop gain K Kp of ${LOOP_GAIN} and an integral time of ${TAU_I_S} s, `
+          + "its sign following its measured gain. The engine's controller "
+          + "acts on the error set point minus measurement "
+          + "(PIDController.cpp, positional form)." },
+      { step: "In the swapped wiring the feed-rate loop is driven to its "
+          + "lower limit and remains there: while the output is clamped, the "
+          + "integral stops (PIDController.cpp, conditional integration), "
+          + "the other loop keeps moving the jacket, and the temperature does "
+          + "not reach its set point." },
     ],
-    note: "A positive relative gain far from one is not free: the closed-loop "
-      + "gain is the open-loop gain divided by it.",
+    formula: String.raw`u = u_0 + K_p\,e + K_i\int_0^t e\,\mathrm{d}t' - K_d\,\frac{\mathrm{d}y}{\mathrm{d}t},
+      \qquad e = y_\mathrm{sp} - y`,
+    where: [
+      { sym: "u", means: "the controller output, clamped to its declared minimum and maximum" },
+      { sym: "u_0", means: "the declared bias of the output" },
+      { sym: "K_p", means: "the proportional gain, in output units per unit of error" },
+      { sym: "K_i", means: "the integral gain, equal to K_p divided by the integral time" },
+      { sym: "K_d", means: "the derivative gain, taken on the measurement (zero here)" },
+      { sym: "e", means: "the error, set point minus measurement" },
+      { sym: "y", means: "the measured variable" },
+      { sym: "y_\\mathrm{sp}", means: "the set point of the measured variable" },
+      { sym: "t'", means: "the integration variable of time", unit: "s" },
+      { sym: "\\mathrm{d}t'", means: "a small interval of the integration variable", unit: "s" },
+      { sym: "\\mathrm{d}y/\\mathrm{d}t", means: "the rate of change of the measurement" },
+      { sym: "\\mathrm{d}t", means: "a small interval of time", unit: "s" },
+    ],
+    note: "The engine's controller is the positional form with K_i entered "
+      + "directly (here K_i = K_p / tau_I), not the textbook's K_c(1 + 1/(tau_I s)). "
+      + "The closed-loop gain is the open-loop gain divided by the relative gain.",
   },
   {
     n: 6,
-    title: "Inventory first, then throughput, then quality",
-    body: "Spend the valves in that order. The level takes the outflow valve. "
-      + "Then decide who sets throughput: if the feed rate is fixed, the "
-      + "last valve holds one quality variable and the other floats. The "
-      + "natural wiring made the composition loop set the feed.",
+    title: "Order of allocation of the valves",
+    body: "The valves are allocated in the order inventory, throughput, "
+      + "quality. The level takes the outflow valve. If the feed rate is "
+      + "then fixed, the last valve holds one quality variable and the other "
+      + "floats. The natural wiring made the composition loop set the feed.",
     derivation: [
-      { step: "Inventory first is the design guide's first move and Seborg's "
-          + "Guideline 1. A quality comes third (Guideline 3: a direct "
-          + "measure of product quality). The middle step, who sets the "
-          + "production rate, is this page's reading, not a cited rule." },
-      { step: "Count on this flowsheet: three valves, four wishes (level, "
-          + "temperature, composition and a fixed feed). One wish must go. "
+      { step: "Inventory first is the Design Guide's first move and Seborg's "
+          + "Guideline 1. A quality variable comes third (Guideline 3: a "
+          + "direct measure of product quality). The middle step, who sets "
+          + "the production rate, is the chapter's reading and not a cited "
+          + "rule." },
+      { step: "The count for this flowsheet is three valves against four "
+          + "wishes (level, temperature, composition and a fixed feed). "
           + "Fixing the feed leaves two valves for three variables, so the "
-          + "temperature floats while the composition is held. The run "
+          + "temperature floats while the composition is held; the engine "
           + "reports where it settles." },
     ],
-    note: "In a real plant, throughput is a business decision before it is a "
-      + "loop; the page counts valves and does not decide it for you.",
+    note: "In a plant, throughput is a business decision before it is a "
+      + "loop; the count of valves does not decide it.",
   },
 ];
 
 export const LOOP_PLACEMENT_LIMITS: readonly LessonLimit[] = [
   {
     id: "steady-state-only",
-    title: "The array is steady-state arithmetic.",
-    body: "It uses only gains at settled values and says nothing of speed. A "
-      + "pairing the array likes can still be slow, and one it dislikes can "
-      + "still work when one loop is much faster than the other (Seborg "
-      + "et al., remark 1, p. 334). The page's runs show what happens with "
-      + "equal tuning effort on both loops, nothing more.",
+    title: "Steady-state character of the array",
+    body: "The array uses only gains at settled values and carries no "
+      + "information on speed. A pairing the array favours can still be slow, "
+      + "and one it disfavours can work when one loop is much faster than "
+      + "the other (Seborg et al., remark 1, p. 334). The runs of this "
+      + "chapter apply equal tuning effort to both loops and show nothing more.",
   },
   {
     id: "one-point",
-    title: "One operating point, and the gain moves with the step.",
+    title: "Operating point and step size",
     body: "The three runs measure the gains at one base point with small "
-      + "steps. Taking steps five times larger moves the relative gain from "
-      + "1.9 to about 2.0; steps in the other direction, to about 1.8. The "
-      + "sign of the swapped pairing's gain does not change over that range.",
+      + "steps. Steps five times larger move the relative gain from 1.9 to "
+      + "about 2.0; steps of five times the size in the other direction move "
+      + "it to about 1.8. The sign of the swapped pairing's gain is the same "
+      + "over that range.",
   },
   {
     id: "toy-reactor",
-    title: "The reactor is a toy and the tuning is the page's.",
-    body: "The reaction is a first-order isomerisation chosen to be simple, not "
-      + "fitted to data. The PI recipe is an assumption, the same for every "
-      + "pairing so that the pairing is the only difference. Other gains "
-      + "did not rescue the swapped wiring in the tests the page ran, but "
-      + "that is a few trials, not a proof.",
+    title: "Reactor model and tuning recipe",
+    body: "The reaction is a first-order isomerisation chosen for simplicity "
+      + "and not fitted to data. The PI recipe is an assumption, identical "
+      + "for every pairing so that the pairing is the only difference. "
+      + "Other loop gains did not rescue the swapped wiring in the trials "
+      + "run, which are a few trials and not a proof.",
   },
   {
     id: "feed-as-valve",
-    title: "Controlling a composition with the feed rate is unusual.",
-    body: "It is here to make a square two-by-two out of this one vessel, and "
-      + "the page says what it costs: the feed rate becomes whatever the "
-      + "quality needs. Real plants usually fix the feed and hold quality "
-      + "with a temperature or a ratio.",
+    title: "Composition controlled by the feed rate",
+    body: "The feed rate is used as a valve to form a square two-by-two "
+      + "from this one vessel; the feed rate then becomes whatever the "
+      + "quality requires. Plants usually fix the feed and hold quality with "
+      + "a temperature or a ratio.",
   },
   {
     id: "two-by-two",
-    title: "Two by two only, and the level is taken as closed.",
-    body: "Seborg's treatment extends the array to larger systems, where it "
-      + "is harder to read. The level loop is in every run and the gains "
-      + "are measured with it closed, which is itself the 'inventory first' "
-      + "choice; the page does not put the level in the array.",
+    title: "Two-by-two array with the level closed",
+    body: "Seborg's treatment extends the array to larger systems, where "
+      + "it is harder to read. The level loop is present in every run and "
+      + "the gains are measured with it closed, which is itself the "
+      + "inventory-first choice; the level is not an element of the array.",
   },
   {
     id: "middle-step-is-judgement",
-    title: "'Then throughput' is not a cited rule.",
-    body: "The first move has two sources and the last one has a textbook "
-      + "guideline. The middle move is a reading of how the sources "
-      + "combine, and the page labels it that way. The Theory Guide carries no "
-      + "section on pairing or the array: the link goes to the dynamic "
-      + "reactor chapter, whose control contract this page uses.",
+    title: "Throughput as the middle step",
+    body: "The first move has two sources and the last has a textbook "
+      + "guideline. The middle move is a reading of how the sources combine "
+      + "and is labelled so. The Theory Guide carries no section on pairing "
+      + "or the array: the link goes to the dynamic reactor chapter, whose "
+      + "control contract the runs use.",
   },
 ];
 
 export const LOOP_PLACEMENT_QUIZ: readonly QuizQuestion[] = [
   {
     id: "valves-not-wishes", steps: [1],
-    q: "A vessel has a feed valve, a product valve and a jacket valve. Someone "
-      + "wants to hold the level, the temperature, the composition and a fixed "
-      + "product flow. What is the right reading?",
+    q: "A vessel has a feed valve, a product valve and a jacket valve. The "
+      + "variables to hold are the level, the temperature, the composition "
+      + "and a fixed product flow. What is the correct reading?",
     options: [
-      "Four wishes against three valves: one cannot be held independently",
-      "Four wishes are fine: a loop only needs a measurement",
-      "Add a second valve on the feed line and there will be four",
+      "Four variables against three valves: one cannot be held independently",
+      "Four variables are admissible: a loop requires only a measurement",
+      "A second valve on the feed line makes four valves",
     ],
     correct: 0,
     feedback: "The control degrees of freedom are the independent valves. A "
-      + "second valve on the same pipe sets nothing new, and the measurement "
-      + "does not move anything. One wish has to give way, and the choice of "
+      + "second valve on the same pipe sets nothing new, and a measurement "
+      + "moves nothing. One variable has to be given up, and the choice of "
       + "which is the design.",
   },
   {
@@ -300,46 +355,47 @@ export const LOOP_PLACEMENT_QUIZ: readonly QuizQuestion[] = [
     q: "The level loop is removed and the pairing of the other two is kept. "
       + "What does the engine do?",
     options: [
-      "It runs on and the level drifts a little",
+      "It runs on and the level drifts slightly",
       "It stops the run with an overflow message, because nothing holds the level",
-      "It clamps the level at the top and carries on",
+      "It clamps the level at the top and continues",
     ],
     correct: 1,
     feedback: "The level integrates the flow imbalance, so with no loop on it "
       + "any imbalance grows until the vessel is full. The engine stops "
       + "instead of clamping, because spilled liquid would be in no stream. "
-      + "The loop that holds the level goes first.",
+      + "The loop that holds the level is allocated first.",
     origins: ["engine"],
   },
   {
     id: "negative-lambda", steps: [4, 5],
-    q: "A pairing has a negative relative gain. What is the right conclusion?",
+    q: "A pairing has a negative relative gain. What is the correct conclusion?",
     options: [
-      "The loop is just a little slower than usual",
-      "Closing the other loop reverses this loop's gain, so do not use that pairing",
-      "The gains must have been measured with too large a step",
+      "The loop is slightly slower than usual",
+      "Closing the other loop reverses this loop's gain, so the pairing is excluded",
+      "The gains were measured with too large a step",
     ],
     correct: 1,
     feedback: "The closed-loop gain has the opposite sign to the open-loop "
-      + "gain, so the two loops fight. In the engine run the swapped pairing "
-      + "drives the feed to its lower limit and never reaches the "
-      + "temperature set point. The sign survives the choice of step size.",
+      + "gain, so the two loops oppose each other. In the engine run the "
+      + "swapped pairing drives the feed to its lower limit and does not "
+      + "reach the temperature set point. The sign is the same at every step "
+      + "size tried.",
     origins: ["engine"],
   },
   {
     id: "closed-gain", steps: [4, 5],
-    q: "In the natural wiring the relative gain is about 1.9. What does it say "
-      + "about the temperature loop once the composition loop is closed?",
+    q: "In the natural wiring the relative gain is about 1.9. What does it "
+      + "state about the temperature loop once the composition loop is closed?",
     options: [
       "Its effective gain is about half what it was",
       "Its effective gain is about twice what it was",
-      "Nothing: only the sign matters",
+      "Only the sign is informative",
     ],
     correct: 0,
     feedback: "The closed-loop gain is the open-loop gain divided by "
       + "lambda, so about 1/1.9: the loops interact and each is weaker with "
-      + "the other closed. The pairing is right but not free, which is why "
-      + "the array's recommendation says positive and close to one.",
+      + "the other closed. The pairing is admissible and not free, which is "
+      + "why the recommendation asks for positive values close to one.",
     origins: ["engine"],
   },
 ];
