@@ -80,7 +80,7 @@ describe("the chapter as data: one section per quantity or method", () => {
     const o = prose(MCCABE_OPENING);
     for (const frag of ["number of equilibrium stages", "equilibrium curve", "constant molar overflow",
       "q-line", "total reflux", "minimum reflux", "pinch", "engine's bubble-point calculation",
-      "the page's geometry on that curve"]) expect(o, frag).toContain(frag);
+      "constructed geometrically on that curve"]) expect(o, frag).toContain(frag);
   });
 
   it("is written as a handbook: no coaching, no promise of minutes, no second person", () => {

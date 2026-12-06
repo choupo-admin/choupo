@@ -68,9 +68,9 @@ export const PONCHON_STEPS: readonly LessonStep[] = [
       + "saturated vapour, a vapour at its dew temperature.  A point between the curves is a two-phase "
       + "mixture, and a mixture of two streams lies on the straight line joining them, divided in the "
       + "inverse ratio of their amounts: the material and the energy balance of an adiabatic mixing are "
-      + "both linear in the amounts.  Every construction of the chapter is this property.  The engine "
+      + "both linear in the amounts.  Every construction of the chapter rests on this property.  The engine "
       + "computes the two curves and the tie lines (operation enthalpyConcentration, 40 intervals in "
-      + "composition); the page draws the difference points and the stages on them.  The column of the "
+      + "composition); the difference points and the stages are constructed on them.  The column of the "
       + "chapter has a total condenser returning saturated liquid, a saturated-liquid feed and a partial "
       + "reboiler; the distillate composition and the reflux ratio are set by the controls, the feed and "
       + "bottoms compositions are fixed and stated under the diagram.",
@@ -122,26 +122,26 @@ export const PONCHON_STEPS: readonly LessonStep[] = [
     body: "A tie line joins a saturated liquid \\((x, h)\\) to the saturated vapour \\((y^*, H)\\) in "
       + "equilibrium with it; the two share one temperature.  An equilibrium stage is one tie line: the "
       + "liquid and the vapour leaving it are its two ends.  The engine publishes each equilibrium as one "
-      + "row carrying both ends and the temperature, so that the reader of the table pairs nothing.  A row "
+      + "row carrying both ends and the temperature, so that no pairing of separate rows is required.  A row "
       + "is solved from the liquid side (role bubble: the bubble temperature of a grid composition and "
       + "its vapour, BubblePoint::compute) or from the vapour side (role dew: the liquid whose equilibrium "
       + "vapour is a grid composition, found by inverting the same bubble calculation), so every tie line "
       + "ends on the vapour curve.  A node the engine could not solve is published with a status word and "
-      + "its reason; the page breaks the curves there and interpolates nothing across it.  Between rows the "
+      + "its reason; the construction breaks the curves there and interpolates nothing across it.  Between rows the "
       + "page interpolates linearly.  At an azeotrope \\(y^* = x\\) and the tie line is vertical; the "
       + "construction of a column is confined to one side of it.",
   },
   {
     n: 4,
     title: "Difference point of the rectifying section",
-    body: "Consider an envelope around the condenser and the stages above a section between stages "
+    body: "An envelope is taken around the condenser and the stages above a section between stages "
       + "\\(n\\) and \\(n+1\\) of the rectifying section.  The vapour \\(V_{n+1}\\) enters it; the liquid "
       + "\\(L_n\\) and the distillate \\(D\\) leave it, and the condenser removes the heat \\(Q_C\\).  The "
       + "three balances state that \\(V_{n+1}\\) is the sum of \\(L_n\\) and a fictitious stream of flow "
       + "\\(D\\), composition \\(x_D\\) and molar enthalpy \\(\\Delta_D\\).  That stream is the same for "
       + "every section between stages, so the points of \\(L_n\\) and \\(V_{n+1}\\) lie on a straight "
       + "line through the fixed point \\((x_D, \\Delta_D)\\), the difference point.  It is the net flow of "
-      + "enthalpy up the section per mole of distillate, and it is the state of no stream.  With a total "
+      + "enthalpy up the section per mole of distillate, and it is not the state of any physical stream.  With a total "
       + "condenser the vapour from the top stage has the distillate composition, \\(y_1 = x_D\\), and the "
       + "reflux \\(L_0 = R\\,D\\) returns at \\(h_D\\); the balance around the condenser places the point.  "
       + "With a partial condenser the distillate is a vapour and the reflux the liquid in equilibrium "
@@ -174,7 +174,7 @@ V_{n+1}\,H_{n+1} &= L_n\,h_n + D\,h_D + Q_C
       { sym: "R", means: "external reflux ratio, reflux returned per mole of distillate", unit: "mol/mol" },
       { sym: "H_1", means: "molar enthalpy of the vapour from the top stage, saturated vapour at x_D", unit: "J/mol" },
     ],
-    note: "The page reads h_D on the liquid curve and H_1 on the vapour curve, both at x_D "
+    note: "The construction reads h_D on the liquid curve and H_1 on the vapour curve, both at x_D "
       + "(deltaD in case/ponchonSavarit.ts).",
   },
   {
@@ -238,7 +238,7 @@ V_{n+1}\,H_{n+1} &= L_n\,h_n + D\,h_D + Q_C
       + "the choice that gives the fewest stages for a saturated-liquid feed; from it the lines are drawn "
       + "from \\(\\Delta_B\\).  The construction ends at the stage whose liquid reaches \\(x_B\\); that "
       + "stage is the partial reboiler.  The count is a whole number of equilibrium stages, and the last "
-      + "stage in general passes the bottoms composition.  The page performs the construction in "
+      + "stage in general passes the bottoms composition.  The construction is performed in "
       + "case/ponchonSavarit.ts (stepStages) on the engine's rows; it is geometry, and the engine's "
       + "column models are separate calculations.",
   },
@@ -251,7 +251,7 @@ V_{n+1}\,H_{n+1} &= L_n\,h_n + D\,h_D + Q_C
       + "and the number of stages is unbounded.  The textbook construction extends the tie line through "
       + "the feed point to \\(x_D\\) and reads \\(\\Delta_{D,min}\\) there; it is exact where that tie "
       + "line is the first to be met.  On an equilibrium curve with an inflection, as that of ethanol and "
-      + "water, a tie line elsewhere in the column can be met first (a tangent pinch).  The page "
+      + "water, a tie line elsewhere in the column can be met first (a tangent pinch).  The construction "
       + "therefore extends every tie line between \\(x_B\\) and \\(x_D\\), those below the feed through "
       + "\\(\\Delta_B\\) and the overall line, and takes the highest \\(\\Delta_D\\) (minimumReflux in "
       + "case/ponchonSavarit.ts).  At total reflux the difference points are at infinity, the lines are "
@@ -316,7 +316,7 @@ export const PONCHON_QUIZ: readonly QuizQuestion[] = [
     correct: 2,
     feedback: "The material and energy balances over the top of the column make the liquid, the vapour "
       + "and one fixed point collinear at every section between stages; the point is a net flow of "
-      + "enthalpy per mole of distillate and the state of no stream.",
+      + "enthalpy per mole of distillate and not the state of any physical stream.",
   },
   {
     id: "condenser-duty", steps: [4],
@@ -366,7 +366,7 @@ export const PONCHON_LIMITS: readonly LessonLimit[] = [
     title: "Fixed feed and bottoms",
     body: "The curves and the tie lines are the engine's (operation enthalpyConcentration, case "
       + "props/scan/hxy01_ethanol_water_1atm); the difference points, the stages and the minimum reflux "
-      + "are the page's geometry on them.  The feed is a saturated liquid of fixed composition and the "
+      + "are constructed geometrically on them.  The feed is a saturated liquid of fixed composition and the "
       + "bottoms composition is fixed; the distillate composition and the reflux ratio are the two "
       + "controls.  A feed of another thermal condition is a feed point off the liquid curve, at its own "
       + "enthalpy.",
@@ -393,9 +393,9 @@ export const PONCHON_LIMITS: readonly LessonLimit[] = [
     body: "At the pure ends the gap is 41.5 kJ/mol for water (373.1 K) and "
       + "40.7 kJ/mol for ethanol (351.5 K); commonly tabulated latent heats "
       + "at the normal boiling point are about 40.7 and 38.6 kJ/mol, so the "
-      + "engine's are about 2 % and 5 % higher.  The cause has not been "
-      + "traced; the construction is geometry on whatever the engine "
-      + "publishes.",
+      + "engine's are about 2 % and 5 % higher.  The source of the difference "
+      + "has not been identified; the construction uses the engine's values as "
+      + "published.",
   },
   {
     id: "partial-condenser",
@@ -408,7 +408,7 @@ export const PONCHON_LIMITS: readonly LessonLimit[] = [
     id: "azeotrope",
     title: "Azeotrope of the pair",
     body: "The engine's curve for ethanol and water has an azeotrope, where the tie line is vertical.  "
-      + "The construction is drawn for distillate compositions below it; the page reports its position "
+      + "The construction is drawn for distillate compositions below it; the construction reports its position "
       + "as interpolated between the engine's rows.",
   },
   {

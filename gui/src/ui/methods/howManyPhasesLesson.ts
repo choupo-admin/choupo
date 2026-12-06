@@ -55,7 +55,7 @@ export const PHASES_OPENING = "At fixed temperature \\(T\\) and pressure \\(P\\)
   + "energy.  The chapter treats one binary liquid, water (1) and 1-butanol (2) at "
   + `${PHASES_T_K} K and 1 bar on the UNIQUAC model: the curves are computed by the engine `
   + "(operation propertyScanBinary with its stability block), and the lever rule, the tangents and "
-  + "the distance for the feed set in the control are arithmetic of the page on the engine's "
+  + "the distance for the feed set in the control are this chapter's arithmetic on the engine's "
   + "activities.";
 
 export const PHASES_STEPS: readonly LessonStep[] = [
@@ -74,7 +74,7 @@ export const PHASES_STEPS: readonly LessonStep[] = [
       + "because \\(\\ln x_i\\) diverges there.  Validity: a liquid at low pressure, where the Gibbs "
       + "energy is independent of \\(P\\) and the standard state of each component is the pure liquid "
       + "at \\(T\\); the activity coefficients are those of the case's model and parameter set, and "
-      + "the curve is as good as that set.",
+      + "the accuracy of the curve is that of the set.",
     formula: String.raw`\frac{g_\mathrm{mix}}{RT} = x_1 \ln a_1 + x_2 \ln a_2 \qquad a_i = x_i\,\gamma_i`,
     where: [
       { sym: "g_\\mathrm{mix}", means: "The molar Gibbs energy of mixing: the Gibbs "
@@ -191,8 +191,8 @@ export const PHASES_STEPS: readonly LessonStep[] = [
   {
     n: 5,
     title: "Tangent-plane distance",
-    body: "Remove from a large amount of the feed a small amount of a trial phase of composition "
-      + "\\(y\\).  Per mole of trial phase the Gibbs energy changes by "
+    body: "A small amount of a trial phase of composition \\(y\\) is removed from a large amount of the "
+      + "feed.  Per mole of trial phase the Gibbs energy changes by "
       + "\\(RT\\,\\mathrm{tm}(y)\\), where \\(\\mathrm{tm}\\) is the height of the curve "
       + "\\(g\\) above the tangent drawn at the feed.  The feed is stable as one liquid if, and "
       + "only if, \\(\\mathrm{tm}(y) \\ge 0\\) at every \\(y\\).  One composition with "
@@ -249,7 +249,7 @@ export const PHASES_STEPS: readonly LessonStep[] = [
       + "more than \\(10^{-3}\\) in mole fraction from the feed is reported as marginal, the "
       + "neighbourhood of a critical solution point, and the flash then attempts the split and "
       + "publishes two liquids only if one is verified.  A finite set of starts is a search: a "
-      + "negative value is a proof, and its absence is as strong as the starts.",
+      + "negative value is a proof, while its absence establishes stability only at the compositions the starts reach.",
     formula: String.raw`\mathrm{tm}_\mathrm{eng} = 1 + \sum_i Y_i\bigl(\ln Y_i + \ln\gamma_i - h_i - 1\bigr) = 1 + S\bigl[\mathrm{tm}(y) + \ln S - 1\bigr] \qquad h_i = \ln\bigl(z_i\gamma_i(z)\bigr) \qquad S = \sum_i Y_i`,
     where: [
       { sym: "\\mathrm{tm}_\\mathrm{eng}", means: "The modified distance the engine's test evaluates "
@@ -262,7 +262,7 @@ export const PHASES_STEPS: readonly LessonStep[] = [
       { sym: "\\gamma_i(z)", means: "The activity coefficient of component i at the feed.", unit: "-" },
     ],
     derivation: [
-      { step: "Substitute Y_i = S y_i in the engine's sum and collect the terms in S; the bracket holds the tangent-plane distance of the composition y.",
+      { step: "With Y_i = S y_i in the engine's sum and the terms in S collected, the bracket holds the tangent-plane distance of the composition y.",
         eq: String.raw`\mathrm{tm}_\mathrm{eng} = 1 + S\bigl[\mathrm{tm}(y) + \ln S - 1\bigr]` },
       { step: "At fixed y the derivative with respect to S is tm(y) + ln S, zero at S = exp(-tm); every iterate therefore lies on or above the value at that S.",
         eq: String.raw`\mathrm{tm}_\mathrm{eng} \ge 1 - \exp\bigl[-\mathrm{tm}(y)\bigr]` },
@@ -355,8 +355,8 @@ export const PHASES_LIMITS: readonly { id: string; title: string; body: string }
   {
     id: "citation",
     title: "Source of the criterion",
-    body: "Michelsen's paper was cited through the engine's own bibliography entry and was left unread "
-      + "for this chapter; the equations are re-derived from the chemical potential and checked "
+    body: "Michelsen (1982), as cited in the engine's bibliography; the paper was not consulted "
+      + "for this chapter, and the equations are re-derived from the chemical potential and checked "
       + "against the engine's tables.",
   },
 ];
