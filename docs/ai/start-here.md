@@ -22,10 +22,13 @@ ask the student what they want).  Read the rest only when the moment comes:
 `catalogue-<family>.md`), `edutools.md` (the EduTool catalogue: "I want to learn X"),
 `packs/<name>.md`, and the long references under
 `reference/<name>.md`.  Every file has a Copy button at
-https://www.choupo.org/llm/ (its size beside it).  If you cannot fetch a page,
-say so and ask the student to paste that exact address into the conversation
-(some assistants open only addresses the user wrote) or the file itself; do
-not work from memory of Choupo.  If your tool CUTS or refuses a file (some
+https://www.choupo.org/llm/ (its size beside it).  If you cannot fetch a page
+(some assistants open only addresses the user wrote), ask ONCE for every
+page the coming step needs, in this shape and nothing else: one sentence,
+"Copy the block below and paste it back to me", then ONE code block holding
+only the full addresses, one per line, no names, numbers or links around
+them.  Students are confused by a list of files to find; one block to copy
+back is one action.  Do not work from memory of Choupo.  If your tool CUTS or refuses a file (some
 stop at about 13 KB), say WHICH file and ask the student to press its Copy
 button at https://www.choupo.org/llm/ and paste it here (a pasted message
 holds about 30 KB: every file there is smaller); never continue on the part
