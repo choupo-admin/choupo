@@ -25391,6 +25391,8 @@ defect — look for what else went with it.
 
 > **C632. THE TWO-PHASE REACTIVE FLASH WITHOUT ONE FAMILY (2026-12-06).**  flash12 without NH3 near 374 K and flash13 without acetic acid do not converge (singular outer Jacobian), on the old binary too with a 1e-12 trace.  Status: BACKLOG.tsv.
 
+> **C633. AN ASSISTANT-WRITTEN CASE OPENS AS 'RUN FAILED' (2026-12-06).**  A case with no 0/ files for its outlets is refused and the app asks 'Complete 0/'; Vítor raised it twice.  Status: BACKLOG.tsv.
+
 ## 4d. DIAGNOSED AND REVERTED, ready to be redone from this record
 
 > **2026-09-24.**  The change below was written, compiled, RUN, and then
