@@ -7425,13 +7425,19 @@ Adiabatic mixing of 36 kmol/h liquid water at 300 K with 36 kmol/h steam at 450 
   \draw[->] ($(decanter01.east)+(0,0.34)$) -- ($(decanter01.east)+(1.05,0.34)$) node[at end, above, font=\tiny, anchor=south east] {organicRich};
 \end{tikzpicture}
 \end{tutscheme}
-\tutwhat{Residue-curve map of water + ethanol + benzene at 1.01325 bar on the HETEROGENEOUS bubble point (two liquids under one vapour), from the three catalogue NRTL pairs; a three-phase flash supplies the solved pass. See system/postDict.}
+\tutwhat{Residue-curve map of water + ethanol + benzene at 1.01325 bar on the HETEROGENEOUS bubble point (two liquids under one vapour): NRTL, the catalogue ethanol-water pair and the hotVLE sets of the two benzene pairs. A three-phase flash supplies the solved pass. See system/postDict and README.}
 \begin{tutnarrative}
 the solved pass under the residue-curve map of system/postDict (read that file first: it holds the case's question).
 
-A `ternary` view needs one solved choupoSolve pass and the case's package; a feed and a flash suffice. The flash here is the three-phase point of vlle07\_ethanol\_benzene\_water\_azeotrope (45 / 10 / 45 mol \% of water / ethanol / benzene at 339.6 K, 1.01325 bar: a water-rich liquid, a benzene-rich liquid and a vapour), kept so the map's two-liquid nodes can be read beside a three-phase flash of the same package.
+A `ternary` view needs one solved choupoSolve pass and the case's package; a feed and a flash suffice. The flash here is a three-phase point of the same package: 45 / 10 / 45 mol \% of water / ethanol / benzene at 339.6 K, 1.01325 bar gives a water-rich liquid (0.925 / 0.073 / 0.003), a benzene-rich liquid (0.020 / 0.050 / 0.930) and a vapour (0.247 / 0.141 / 0.612), vapour fraction 0.459. Its vapour is NOT on its own tie line, so this point is not the azeotrope: the azeotrope is the map's unstable node.
 
 \end{tutnarrative}
+\tutreadme{The residue-curve map of water + ethanol + benzene at 1.01325 bar, a mixture that boils as two liquids over part of the triangle. It is a system/postDict ternary request with no column; the flowsheet (one three-phase flash) only supplies the solved pass a view needs.}
+\tutreadme{choupoSolve tutorials/steady/flash/rcm01\_water\_ethanol\_benzene}
+\tutreadme{The map and its tables are written under postProcessing/ternary\_waterEthanolBenzene/: map (the figure), curves, grid, singular, liquids (one or two liquids per node), binodal (the boiling two-liquid envelope) and tielines.}
+\tutreadme{155 of 325 grid nodes boil as two liquids; every one has a stable pair. At the ternary azeotrope the liquids are 0.7633 / 0.2179 / 0.0188 and 0.1258 / 0.2366 / 0.6377, the second 0.8607 of the liquid. All 36 residue curves run from the ternary azeotrope to a pure component: three distillation regions.}
+\tutreadme{NRTL with the catalogue ethanol-water pair and the named set hotVLE of benzene-water and benzene-ethanol (Theory Guide sec:pairs-benzene-hot): Choupo's own fit for a boiling liquid at 1 atm, the choice of column28\_young\_benzene\_dehydration. With the default set binary of the two benzene pairs the same map has 22 nodes that are unstable as one liquid and have no stable pair of liquids (a third liquid of the model near 339 K), and its ternary azeotrope sits on a spurious two-liquid lobe at 339.26 K. The run would say so (a WARNING, the nodes left out of the field and marked on the map); it is not a map to teach from.}
+\tutreadme{The ternary azeotrope against Young (1902): 338.00 K, 0.233 / 0.228 / 0.539 as the record of the hotVLE sets cites it. The sets were fitted to that point, so this is fit consistency, not an independent anchor. Nothing else on the map is held to a measurement. The engine solves two liquids at most.}
 
 \clearpage
 \tutentry{valve02\_wet\_letdown\_water}{tutorials/steady/flash/valve02\_wet\_letdown\_water}

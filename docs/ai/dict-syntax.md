@@ -1299,7 +1299,10 @@ the case's package declares two `liquidPhases`, a node whose liquid is unstable
 at its bubble point is solved as two liquids under one vapour, and the
 publication gains the tables `liquids`, `binodal` and `tielines`; a package
 with one liquid phase prints a WARNING with the count of unstable nodes and
-draws the one-liquid map.  Witness
+draws the one-liquid map.  A node with no stable pair of liquids (a third
+liquid of the model) is left out of the field, marked on the map (table
+`nopair`) and named in a WARNING: check the pair sets (for water + ethanol +
+benzene at the boil, `set hotVLE;` on the two benzene pairs).  Witness
 `tutorials/steady/flash/rcm01_water_ethanol_benzene`; Theory Guide
 `sec:ternary-heterogeneous`.
 
