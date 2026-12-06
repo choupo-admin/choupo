@@ -431,7 +431,7 @@ export function CalculatedToBoughtTool(): JSX.Element {
         <LessonQuiz title="Check your understanding" questions={CB_QUIZ} lesson={CB_STEPS} />
         <Text size="sm">
           Related:{" "}
-          <Anchor component="button" type="button" onClick={() => setActiveMethodTool("control-valve")}>Why does a correctly sized valve still control badly?</Anchor>{" "}
+          <Anchor component="button" type="button" onClick={() => setActiveMethodTool("control-valve")}>Control valves: installed characteristic and gain</Anchor>{" "}
           (another place where a calculated size meets the line it sits in).
         </Text>
       </Stack>

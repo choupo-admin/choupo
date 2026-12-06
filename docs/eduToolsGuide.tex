@@ -4460,79 +4460,108 @@ over the engine's own equilibrium curve and judged against the engine's
 rigorously integrated still.
 \declaredanchor{ch:rayleigh}
 
-\subsection*{Pump against system curve \quad(\code{tool=pump-system})}
-The first chapter (\emph{Pump}) of the \emph{Pressure and flow} family (\code{family=pressure-and-flow}: \emph{Pump},
-\emph{Gas line}, \emph{Compress}, \emph{Choose}, \emph{Letdown}), every chapter on the family skeleton with a ten-minute
-lead.  The control valve joins the family once a source for its installed characteristic and authority has been read;
-its page cites none today.
+\subsection*{The Pressure and flow family \quad(\code{family=pressure-and-flow})}
+Pressure and flow is read as one family of six chapters, in a handbook's order: \emph{Pump} (\code{pump-system}), \emph{Gas line}
+(\code{gas-line}), \emph{Valve} (\code{control-valve}), \emph{Letdown} (\code{letdown}), \emph{Compression} (\code{compression}) and
+\emph{Selection} (\code{compressor-choice}); the order is a suggestion, not a lock.  Since 2026-12-06 they are handbook chapters with a
+live engine (\file{docs/design/c535-handbook-chapter.md}): the opening paragraph is the summary, the figure and its controls follow at
+once, one section per quantity or method titled by it, worked examples where the quantity is defined, optional problems last, and nothing
+waits for an answer.  The control valve joined the family when its source, the Control Valve Handbook (6th ed., 2023), had been read.
 
-The operating point as an intersection: the pump's pressure rise falling
-with flow against the pipe system's demand rising with it.  The tool is
-explicit that the ``pump curve'' is whatever the pump \emph{model}
-published, and greys it out with the caveat spelled in full when the model
-was specified by a fixed pressure rise and the curve is therefore the
-specification echoed back.
+\subsection*{Centrifugal pump in its system \quad(\code{tool=pump-system})}
+A centrifugal pump and the line it feeds, written as a handbook chapter with a live engine; the \emph{Pump} chapter of the
+\emph{Pressure and flow} family.  Its opening paragraph is the chapter's summary: the system curve
+$\Delta p_\mathrm{sys} = \rho g\,\Delta z + (fL/D + \sum K)\,\rho v^2/2$, the falling pump curve, the operating point at their
+intersection, the head $H = \Delta p/(\rho g)$, and one engine number, the operating point of the figure.  The figure and its
+controls come next, drawn by the engine at once: the pump's pressure rise and the pipe's pressure drop against the feed flow, in bar
+and kmol/h, thirteen converged solutions of case \code{pumpSystem01\_operating\_point} with the shaft power, the efficiency, the
+diameter, the length and the static rise set beside it.  Then one section per quantity, titled by it: system curve, friction factor
+and fittings, pump characteristic (head, efficiency and power), operating point, net positive suction head, flow control by
+throttling and by speed.  Each section gives the definition, the relation with its units as the \code{pipe} and \code{pump} units
+evaluate it, and its validity.  Where the engine's relation is not the textbook's, both are given and named: the static term is the
+elevation alone, without a difference of terminal pressures; the pipe holds the temperature; a fitting is a constant $K$; the pump
+of the figure is the hyperbola $\Delta p = \eta W/Q$ of a declared shaft power and efficiency, with no shut-off head and no
+best-efficiency point; a pump on a declared curve is read linearly between the rows of its record, with no correction for speed or
+viscosity; the suction-line loss of the NPSH available is a declared constant; the affinity laws are stated and evaluated nowhere,
+the pump having no speed variable.  Seven worked examples stand where their quantity is defined, all computed from the runs on
+screen: the three terms of the system curve at one flow, the exponent of the distributed friction over the sweep, the constant
+product $\Delta p\,F$ of the typed-efficiency pump, the head, efficiency and shaft power of a pump on a declared curve (a second
+engine run, case \code{pump04\_manufacturer\_curve}, whose record is illustrative), the operating point by interpolation between two
+swept flows, the NPSH available against $\mathrm{NPSH}_3$ and the minimum $\max(1.25\,\mathrm{NPSH}_3,\ \mathrm{NPSH}_3 + 0.6\,\mathrm{m})$
+with the static head and the suction-line loss under the reader's hand, and the pressure and power the fittings take at the
+operating point.  Four problems, optional, come last, before the limits and the references.  Nothing waits for an answer, and every
+number carries its origin mark.
 \declaredanchor{ch:rotating}
 
-\subsection*{Why does a correctly sized valve still control badly? \quad(\code{tool=control-valve})}\label{sec:edu-control-valve}
-A control valve is sized once, at one flow, and then asked to work over all of
-them.  The page runs the engine's pump and pipe
-(\code{pumpSystem01\_operating\_point}, swept over the flow, in the browser) and
-reads the pump's rise and the line's drop at a rated flow you choose; the
-valve's \emph{authority} $a$, the share of the available pressure it holds wide
-open, comes from those two numbers and is never typed.  Seven cards.
-(1)~\emph{A valve is a resistance in series}: the pump's rise stacked as static
-elevation, line and valve, re-split as you move the opening; the engine's pump
-rise and line loss at the rated and the minimum flow are in a table, with the
-constant-power pump's rise at the minimum flow printed against the constant
-source head the toy assumes.  (2)~\emph{The inherent characteristic}: linear,
-equal percentage ($R$ declared) and quick opening, drawn as conventions of valve
-makers, with no source cited.  (3)~\emph{Installed}: the installed flow
-$q=f/\sqrt{a+(1-a)f^2}$, derived in four lines on the page, over the inherent
-promise, with the opening below which it is more than a tenth above it.
-(4)~\emph{The loop gain}: $\mathrm{d}q/\mathrm{d}x$ for the three shapes, the
-largest and smallest gain and their ratio printed (the page ranks nothing), and
-the gain margin that ratio leaves.  (5)~\emph{Rangeability}: one big valve
-against a running plus a starting valve, with the opening each sits at at the
-minimum load and the installed turndown; the two opposed pieces of advice are
-put as a question.  (6)~\emph{Choking and cavitation at small flow}: the valve
-drop against the flow, largest where the flow is smallest, with the letdown
-page's own choked drop and cavitation index and the water's vapour pressure
-from a \code{choupoProps} run at your temperature.  (7)~\emph{Which way it
-fails}: six services, authored consequences for fail open, closed and in place,
-marked \emph{authored, not computed}.  The characteristics, $R$, the lowest
-controlling opening, $F_L$ and the starting valve's size are the student's or
-the page's declared values, marked as such.
+\subsection*{Control valves: installed characteristic and gain \quad(\code{tool=control-valve})}\label{sec:edu-control-valve}
+A control valve in the line it serves, written as a handbook chapter with a live engine.  Its opening paragraph is the chapter's
+summary: the flow coefficient, the inherent characteristic, the authority $a$ of a valve that shares the pump's pressure rise with its
+line, the installed relation $q = f/\sqrt{a+(1-a)f^2}$, and one engine number, the authority of the line on screen.  The figure and its
+controls come next, drawn by the engine at once: the pressure balance of a pump, a pipe and a valve in series, from the case
+\code{pumpSystem01\_operating\_point} swept over the flow in the browser, with the engine's pump rise, line drop and static head at the
+rated and at the minimum flow.  Then one section per quantity, titled by it: pressure balance of a pumped line, flow coefficient and the
+sizing equation, inherent flow characteristics, valve authority, installed flow characteristic, valve gain and loop gain, rangeability
+and installed turndown, choked flow and cavitation, fail position on loss of actuator air.  Each relation is stated as the engine or the
+page evaluates it.  Where the engine is not the textbook, both are given and named: the pump of the case has constant shaft power, so its
+rise is $\eta W/Q$ and not a tested curve; the pipe takes its friction factor from the Churchill correlation and its fittings as
+resistance coefficients, so its loss is not exactly quadratic; the engine's valve unit takes a downstream pressure only, so the flow
+coefficient is the page's, tied to the fitting's resistance coefficient by $K = 2A^2/(\rho C^2)$; the installed relation holds the
+available pressure constant, which the engine's pump does not.  Nine worked examples stand where their quantity is defined, computed from
+the run on screen: the pressure left for the valve, its flow coefficient in SI and in trade units (liquid sizing equation, $N_1$ from the
+Control Valve Handbook, specific gravity taken as 1), the capacity fraction at half travel, the authority along the sweep, the installed
+flow at half travel, the valve's drop at the minimum flow under the constant-pressure relation and under the engine's pump, the gain
+ratio against the 4:1 band and the gain margin it leaves, the opening and the installed turndown at the minimum load, and the choked
+drop at the minimum flow with the water's vapour pressure from a \code{choupoProps} run.  The three inherent formulas, the rangeability,
+the lowest controlling opening and $F_L$ are declared values, marked as such; the fail-position section is authored text, marked
+\emph{authored, not computed}.  Five problems, optional, come last, before the limits and the references.  Nothing waits for an answer,
+and every number carries its origin mark.
 \declaredanchor{sec:control-valve}
 
-\subsection*{Which compressor, and how far can I turn it down? \quad(\code{tool=compressor-choice})}\label{sec:edu-compressor-choice}
-A compressor is chosen from the gas as it enters the machine, a volume flow, and
-a pressure ratio, not from kilograms and kilowatts.  The page runs two sized
-compressors of the engine in the browser (the air machine of
-\code{compressor03\_staged\_design} and the make-up compressor of
-\code{ammonia02\_full\_plant}) and reads their design sheets.  Five cards.
-(1)~\emph{The duty is a volume and a ratio}: the two duties side by side, and the
-air machine's volume and ratio handed to the other gas, which moves the mass flow
-and the head per kilogram but, because the molar mass cancels from
-$W=P_1Q(r^{m}-1)/(m\eta_p)$, hardly the power.  (2)~\emph{Where each family can
-exist}: the machine chart the engine selects from (Brown 2005, Fig.~1-2), drawn
-from the \emph{engine's own export} in the design sheet, never from corners typed
-on the page, with the duty as a point you drag; the machines whose rectangle holds
-it light up, the engine's pick is starred and its tie-break (the order of its
-list; the book gives none) and its two fall-backs are stated; the four compressors
-of the reference ammonia plant are marked from a \emph{recorded} run, labelled as
-such.  (3)~\emph{Seven questions the chart does not answer}: a grid for four
-machines, \emph{authored, not computed}, with a tally over the questions you
-tick.  (4)~\emph{The highest pressure the machine can make}: the driver's limit
-for a positive-displacement machine, a shut-off head that is a multiple you set
-for a centrifugal one, the vessel's design pressure you set, the verdict, and a
-link to the Overpressure page for the relief.  (5)~\emph{The anti-surge valve is
-not free}: the engine compresses the total flow the machine must pass, cooled and
-with the recycle returning hot, and the page prints power, discharge temperature
-and energy per kilogram delivered against the design.  The engine holds no
-characteristic map, so the surge flow and the shut-off head are the student's
-declared values; surge itself, speed control, suction throttling and cylinder
-unloading are not on the page, and it says why.
+\subsection*{Large pressure letdown \quad(\code{tool=letdown})}\label{sec:edu-letdown}
+The reduction of the pressure of a liquid or a gas across a valve, written as a handbook chapter with a live engine.  Its opening
+paragraph is the chapter's summary: no shaft work and no heat, so $h_2(T_2,P_2) = h_1(T_1,P_1)$, with the outlet temperature and vapour
+fraction as results, and one engine number.  The figure and its controls come next, drawn by the engine at once: the static pressure
+along the flow path of the second of two throttles that take liquid ammonia from 140\,bar to storage, against the vapour pressure, with
+the storage pressure, the line bore and the pressure recovery factor $F_L$ as controls, and a table of what the engine reports for both
+throttles.  Then one section per quantity or method, titled by it: isenthalpic expansion, flashing of a liquid and the vapour fraction at
+the outlet, volumetric flow and line velocity, choked flow of a gas in a nozzle and in a control valve, the Joule-Thomson temperature
+change, pressure recovery and the vena contracta, cavitation, flashing in the valve, choked flow of a liquid, staged pressure reduction,
+multi-stage trims, installation, energy recovery by a hydraulic turbine or an expander, noise, and gas blow-by.  Each relation is given as
+the engine's \code{valve} unit evaluates it, or as the page's arithmetic where the engine has no such relation, and said to be so.  Where
+the engine is not the textbook, both are named: the engine carries no kinetic-energy term and uses neither the ideal-gas nor the
+incompressible-liquid special case, pricing both ends on the enthalpy surface of the package and solving a pressure-enthalpy flash; it
+flashes the whole mixture, dissolved gases included, where the textbook divides sensible by latent heat; it evaluates no Joule-Thomson
+coefficient, the temperature change being the root of the enthalpy balance on the equation of state; its outlet volume is homogeneous.
+The engine sizes no valve: the choked-flow, vena-contracta and cavitation relations are IEC 60534-2-1 as an open library implements them,
+evaluated on the engine's fluid properties with $F_L$ and $x_T$ as controls.  Thirteen worked examples stand where their quantity is
+defined, all on the live runs of \code{letdown01\_ammonia\_flashing} and \code{letdown02\_valve\_fluid\_properties}.  Six problems,
+optional, come last, before the limits and the references.  Nothing waits for an answer, and every number carries its origin mark.
+
+\subsection*{Compressor selection \quad(\code{tool=compressor-choice})}\label{sec:edu-compressor-choice}
+The selection of a compressor type (reciprocating, screw, centrifugal, axial), written as a handbook chapter with a live engine.  The
+opening paragraph is the chapter's summary: a type is selected from the actual volume flow at the suction and the overall pressure ratio,
+not from the mass flow or the power, since for a given volume, ratio and suction state the gas power is
+$W=P_1Q(r^{m}-1)/(m\,\eta_p)$, from which the molar mass cancels; one engine number follows (the duty and the type of the air machine).
+The selection chart comes next, drawn at once from the \emph{engine's own export} in the design sheet (Brown 2005, Fig.~1-2, as the engine
+reads it), with its axes and units stated, the duty as a point moved by two controls, and the four compressors of the reference ammonia
+plant marked from a \emph{recorded} run.  Then one section per quantity or method, titled by it: the selection chart and the engine's rule
+(first region of its list, the fall-back below a ratio of 1.4, the reciprocating type outside every region); the duty, with the head and
+the exponents as \code{CompressorDesign.cpp} evaluates them (the isentropic exponent from the package's entropy, the compressibility
+averaged over the stage) beside the ideal-gas form; the types of compressor, with what the engine takes for each (efficiency and its
+kind, mechanical loss, discharge-temperature limit, ratio of one stage) and the page of the source it cites, and a table of seven service
+characteristics that is \emph{authored, not computed}; the impellers per section from the head-per-impeller rule, and the specific speed;
+the number of sections, the fewest whose hottest discharge is within the limit, with equal ratios and the intercooler pressure drop; the
+operating limits of each type (surge and stonewall, discharge temperature, rod load as a force balance); the maximum discharge pressure
+against a closed outlet (the driver's limit for a positive-displacement machine, a shut-off head set by the reader for a centrifugal one);
+the surge margin and the anti-surge recycle; the datasheet.  Nine worked examples stand where their quantity is defined, on two live runs
+(\code{compressor03\_staged\_design} and the make-up compressor of \code{ammonia02\_full\_plant}): the two duties on the chart; the
+recorded plant points; one volume flow and ratio given to two gases; impellers per section beside the engine's count; the specific speed
+of the first impeller at stated shaft speeds (the page's arithmetic: the engine holds no speed); the sections for one to four against the
+sheet's temperature limit; the highest pressure against a closed outlet; the engine's re-runs of the machine on recycle, cooled and hot;
+and the design sheet as the run wrote it, with every defaulted input and its source.  The engine holds no characteristic map, no shaft
+speed and no cylinder size: surge and stonewall lines, a band of specific speed and a rod load are not computed, and the chapter says so.
+Six problems, optional, come last, before the limits and the reference.  Nothing waits for an answer, and every number carries its origin
+mark.
 \declaredanchor{sec:compressor-choice}
 
 \subsection*{From the calculated to the bought \quad(\code{tool=calculated-to-bought})}\label{sec:edu-calculated-to-bought}
@@ -4565,58 +4594,59 @@ an uncertainty you must name.  The stock lists are the witness's own
 assumption, not a maker's catalogue; the page predicts no engine number.
 \declaredanchor{sec:hx-bought}
 
-\subsection*{How far can a gas line go? \quad(\code{tool=gas-line})}\label{sec:edu-gas-line}
-A liquid in a pipe loses pressure in a straight line; a gas expands as it loses pressure, speeds up, and loses it
-faster and faster until the steady equation cannot be solved at all.  The page is the engine's gas line
-(\code{pipe} fed an all-vapour inlet; nitrogen, 8~bar, 300~K, 300~m of 50~mm steel pipe, the tutorial
-\code{pipe09\_isothermal\_gas\_line}) with two sliders, the flow and the length.  Three steps and three cards.
-(1)~\emph{The pressure along the line}: the exact isothermal profile, the equation
-$P_1^2 - P_2^2 = cG^2[fL/D + 2\ln(P_1/P_2)]$ inverted at each position, beside the mean-density shortcut (the same
-equation without the logarithm), with the choking pressure $P_\mathrm{ch} = G\sqrt{c}$ and $L_\mathrm{max}$ marked;
-past $L_\mathrm{max}$ the chart stops where the engine stops the run, and the page quotes the engine's advice
-(\code{Pipe.cpp}:893--897).  (2)~\emph{Why the shortcut fails}: the error of its outlet pressure against the length,
-with the engine's 40~\% advisory level marked as \emph{the engine's flag level, not a bound derived from the
-equations}, and a table at six lengths that equals the tutorial's README at the case's flow.  (3)~\emph{The
-isothermal Mach number}: $\mathrm{Ma}_T = u/\sqrt{c} = P_\mathrm{ch}/P$ along the line, equal to $1/\sqrt{\gamma}$ in
-adiabatic terms at choking (for the $\gamma$ of a diatomic ideal gas the page assumes; the engine does not use it),
-and a table of what the model leaves out, each row tied to the engine line that refuses it or says so.  The friction
-factor is Churchill's, as the engine writes it, and moves with the flow because the Reynolds number does; it is the
-same at every section of one line.  At the case's own 45~kmol/h and 300~m the page's numbers equal the tutorial's
-golden to $10^{-7}$ (outlet pressure 5.460~bar exact and 5.480~bar by the shortcut, $L_\mathrm{max}$ = 549.1~m,
-$P_\mathrm{ch}$ = 0.5322~bar, $\mathrm{Ma}_T$ 0.0665 in and 0.0975 out), and an independent hand script and a
-fourth-order Runge--Kutta integration of the differential form agree.  Limits stated on the page: isothermal by
-assumption, $Z$ held at its inlet value, a horizontal line, one diameter, no fittings, nothing past the limit.
-Reference: the compressible-flow chapter of Coulson and Richardson, Vol.~1 (catalogue record only; the chapter was
-not read for the page).  Theory: Section~\ref{sec:pipe-gasline}.
+\subsection*{Compressible flow of a gas in a pipe \quad(\code{tool=gas-line})}\label{sec:edu-gas-line}
+The pressure drop of a gas line when the density changes along it, written as a handbook chapter over the engine's gas line
+(\code{pipe} fed an all-vapour inlet; nitrogen, 8~bar, 300~K, 50~mm steel pipe, the tutorial
+\code{pipe09\_isothermal\_gas\_line}).  Its opening paragraph is the chapter's summary: at constant mass flux the gas accelerates
+as its pressure falls, the isothermal balance integrates to $P_1^2 - P_2^2 = cG^2[fL/D + 2\ln(P_1/P_2)]$, the mean-density formula
+is that equation without the logarithm, and the flow chokes where the velocity reaches $\sqrt{c}$.  The pressure profile and its two
+controls (flow and length) come next, with the choking pressure and the longest line marked.  Then one section per quantity, titled
+by it: isothermal flow, friction factor, mean-density formula, Mach number and choked flow, adiabatic flow, validity of the engine's
+gas line.  Each relation is stated as \code{Pipe::solveGasLine} evaluates it, and named where the textbook differs: $c$ is the inlet
+pressure over the property package's inlet vapour density, so $Z$ is held at its inlet value; the loss coefficients of fittings enter
+the same bracket as $fL/D$; the outlet pressure is found by Newton's method kept between the choking pressure and the inlet pressure;
+the friction factor is the Darcy factor from Churchill's explicit expression, one value for the line because $\mathrm{Re} = GD/\mu$
+is the same at every section; the 40~\% advisory is a convention of the engine and not a bound derived from the equations; a line at
+or beyond $L_\mathrm{max}$ stops the run by name.  The engine's line is isothermal.  The adiabatic section gives the textbook
+relations of a perfect gas, $fL^*/D$ against the Mach number with choking at $\mathrm{Ma} = 1$ against the isothermal limit
+$1/\sqrt{k}$, and the heat an isothermal wall supplies, as the page's own arithmetic with $k = 1.4$, marked as such.  Seven worked
+examples stand where their quantity is defined: the outlet pressure, the Reynolds number and friction factor, the mean-density
+formula by length (the table of the tutorial's README at the case's flow), the formula at a 10~\% and a 40~\% drop, the choking
+pressure and the longest line, the same line with an adiabatic wall, the heat of the isothermal wall.  Six problems, optional, come
+last, before the limits and the references.  Nothing waits for an answer, and every number carries its origin mark.  At the case's
+own 45~kmol/h and 300~m the page's numbers equal the tutorial's golden to $10^{-7}$ (outlet pressure 5.460~bar, 5.480~bar by the
+mean-density formula, $L_\mathrm{max}$ = 549.1~m, $P_\mathrm{ch}$ = 0.5322~bar); an independent hand script and a fourth-order
+Runge--Kutta integration of the differential form agree, and the adiabatic relation is held to a Runge--Kutta integration of its own
+equation and to the mass and energy balances.  The page does not run the engine in the browser.  Reference: the compressible-flow
+chapter of Coulson and Richardson, Vol.~1 (catalogue record only; the chapter was not read for the page).
+Theory: Section~\ref{sec:pipe-gasline}.
 \declaredanchor{sec:pipe-gasline}
 
-\subsection*{Compressing a gas \quad(\code{tool=compression})}\label{sec:edu-compression}
-Why one stage cannot compress a gas from 1 to 12~bar, why the pressure ratios
-of a staged machine come out equal, and what the real gas adds, worked on the
-engine's own staged design.  The page starts from the polytropic head of
-Brown (2005, Eq.~2.73) and the discharge temperature $T_2 = T_1
-r^{(n-1)/n}$ (Eq.~5.16), separates the isentropic efficiency from the
-polytropic one (the same 0.75 is 0.719 at the engine's section ratio and
-0.656 over the whole ratio of 12), turns a temperature limit into a ceiling
-on the ratio of one section, and \emph{derives} that $N$ sections cooled
-back to the suction temperature take the equal ratio $R^{1/N}$ (a Lagrange
-multiplier on the logarithm of the product of the ratios; Brown gives the
-two-section result, Eqs.~3.14--3.17).  The student moves the number of
-sections (one to four) and the intercooler temperature, and reads the total
-shaft power, each section's discharge temperature against the declared limit
-and the work saved against a single section; at the engine's own design
-(three sections of air cooled back to 298.15~K, 1281.9~kW) the page's total
-is the engine's, and a test holds the page's section~1 (412.44~K, 87\,036~J/kg,
-427.31~kW) to the specification sheet to the digits it prints.  The last step
-runs the make-up compressor of the reference ammonia plant (hydrogen and
-nitrogen, 25 to 245~bar, two sections) and shows the compressibility and the
-exponent the package contributes: the head is $Z_\mathrm{avg}$ times the
-ideal-gas head, 2.3\,\% more in the first section and 7.5\,\% more in the
-second.  Away from the engine's own design the page holds the exponent of
-section~1 for every section, which it says; it sizes no machine, no frame, no
-surge margin and no intercooler as an exchanger.  Witnesses:
-\code{tutorials/steady/rotating/compressor03\_staged\_design} and
-\code{tutorials/plant/ammonia02\_full\_plant}.
+\subsection*{Gas compression \quad(\code{tool=compression})}\label{sec:edu-compression}
+The work, head and discharge temperature of a gas compressor and the division of a pressure ratio into intercooled sections, written
+as a handbook chapter with a live engine.  Its opening paragraph is the chapter's summary: the isentropic work
+$w_s = h(T_{2s},P_2) - h_1$, the isentropic efficiency $\eta_s = w_s/w$, the polytropic head
+$H_\mathrm{p} = Z R_s T_1\,\frac{n}{n-1}\,(r^{(n-1)/n}-1)$, the discharge temperature $T_2 = T_1 r^{(n-1)/n}$, the equal ratio
+$R^{1/N}$ of $N$ intercooled sections, and one engine sentence.  The figure and its controls come next, drawn by the engine at
+once: the gas temperature against the pressure (logarithmic) for the staged design, section by section with its intercoolers, and
+for the single adiabatic pass of the flowsheet unit, with the limit on the discharge temperature.  The three controls (suction
+temperature, discharge pressure, discharge temperature limit) are written into the witness's declared scalars and the engine solves
+it again; one run gives both calculations.  Then one section per quantity, titled by it: compression path, isentropic work and
+head, isentropic efficiency and the discharge of an adiabatic pass, polytropic head and polytropic efficiency, the relation between
+the two efficiencies, discharge temperature and the ratio limit of a section, real-gas effects, staging with intercooling and the
+optimum ratio per section, power saved by staging.  Each section gives the definition, the relation with its units as the engine
+evaluates it, and its validity; the polytropic relations are cited at their pages in Brown (2005).  Where the engine's relation is
+not the textbook's, both are given and named: the compressor unit follows the isentropic path on the package's entropy and takes
+the discharge temperature from the inversion of its enthalpy, with no heat-capacity ratio; the staged design takes the exponent of
+each section from the package's isentropic end temperature, the discharge from the polytropic relation and not from an enthalpy
+balance, the compressibility as the arithmetic mean of the two end states, and prints the closure of the polytropic power against
+the enthalpy rise; the ratio per section is found by bisection with the intercooler pressure drops, so it lies above $R^{1/N}$; the
+number of sections is the first, from one to twelve, whose hottest discharge is within the limit.  Nine worked examples stand where
+their quantity is defined, eight on the service of the controls and one on the hydrogen-nitrogen make-up compressor of an ammonia
+plant (25 to 245~bar, two sections), read from the engine's runs; the power for other numbers of sections holds the exponent of the
+engine's first section, which the page says.  Five problems, optional, come last, before the limits and the references.  Nothing
+waits for an answer, and every number carries its origin mark.  The design sizes no frame, surge margin or intercooler area.
+Witnesses: \code{tutorials/steady/rotating/compressor03\_staged\_design} and \code{tutorials/plant/ammonia02\_full\_plant}.
 \declaredanchor{sec:compressor-design}
 
 \subsection*{Adsorption breakthrough \quad(\code{tool=breakthrough})}

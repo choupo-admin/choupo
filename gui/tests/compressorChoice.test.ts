@@ -349,7 +349,8 @@ describe("compressor-choice: the chapter", () => {
     const text = steps.map((s) => `${s.body} ${s.note ?? ""}`).join(" ");
     for (const r of air().chart.regions)
       for (const v of [r.QminCfm, r.QmaxCfm, r.rMaxAtQmin, r.rMaxAtQmax])
-        expect(new RegExp(`(^|[^0-9.])${String(v).replace(".", "\\.")}([^0-9]|$)`).test(text),
+        // a head constant in ft·lbf/lb (the head-per-impeller rule's 100 and 200) is not a chart corner
+        expect(new RegExp(`(^|[^0-9.])${String(v).replace(".", "\\.")}(?![0-9])(?!\\s*ft)`).test(text),
           `the chapter states the corner ${v}`).toBe(false);
   });
   it("the closed-outlet section links a step the overpressure lesson has", () => {

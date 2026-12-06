@@ -105,18 +105,18 @@ An EduTool explains one method on worked examples and sets the method's answer b
 
 ### Hydraulics & control
 
-- **Pump vs system curve** (`pump-system`, core): Find a pump's operating point where it meets the system curve.
-- **Compressing a gas: work, discharge temperature and staging** (`compression`, core): Compress a gas in stages: work, discharge temperature, intercooling, real gas.
+- **Centrifugal pump in its system** (`pump-system`, core): System curve, pump curve, operating point, NPSH and flow control.
+- **Gas compression: work, head, efficiency and staging** (`compression`, core): Gas compression: head, efficiencies, discharge temperature, real gas, staging.
 - **How a plant tells you something is wrong** (`fault-diagnosis`, core): Find what is wrong with a plant from its measurements.
 - **Where to put a control loop** (`loop-placement`, core): Count valves, hold the inventory, pair loops by relative gain.
-- **Which compressor, and how far can I turn it down?** (`compressor-choice`, core): Duty as volume and ratio, machine chart, highest pressure, anti-surge cost.
-- **Why does a correctly sized valve still control badly?** (`control-valve`, core): See what a line does to a control valve: authority, gain, rangeability.
-- **Large pressure letdown: choked flow, cavitation, flashing and noise** (`letdown`, advanced): See what a large pressure letdown does: choking, cavitation, flashing.
+- **Compressor selection** (`compressor-choice`, core): Type from inlet volume flow and pressure ratio; sections, limits, datasheet.
+- **Control valves: installed characteristic and gain** (`control-valve`, core): Flow coefficient, authority, installed characteristic, gain and choking of a valve.
+- **Large pressure letdown: throttling, flashing, choked flow and cavitation** (`letdown`, advanced): Pressure letdown across a valve: flashing, choked flow, cavitation, energy recovery.
 - **Column control (structure & instruments)** (`column-control`, core): See which measurements a column's composition loops can use.
 - **Frequency response (Bode diagram)** (`bode`, core): Check a loop's stability and margins before switching it on.
 - **Operator panels and alarms** (`operator-panels`, core): Choose what an operator sees, in what form, and which alarms.
 - **Data reconciliation, and how Bayes helps** (`data-reconciliation`, advanced): Make noisy plant meters close a mass balance, with Bayes.
-- **How far can a gas line go?** (`gas-line`, core): See how a gas line chokes, and where the textbook shortcut fails.
+- **Compressible flow of a gas in a pipe** (`gas-line`, core): Pressure drop, choking and the longest line of a gas pipe.
 
 ### Process design & economics
 
@@ -165,5 +165,5 @@ An EduTool explains one method on worked examples and sets the method's answer b
 - **Mixtures** (`mixtures`): From the kinds of model that price a liquid mixture, to the local-composition idea, a pair predicted from groups, a pair fitted to measurements, and where a fitted model stops being trustworthy.  Steps: Models (`four-ways-mixture`); Derive (`local-composition`); Predict (`unifac-theory`); Fit (`database-to-parameters`); Limits (`fitted-model-limits`).
 - **Phase equilibrium** (`phase-equilibrium`): From one pure fluid, whose equation of state gives a liquid root and a vapour root, to a mixture, where equal fugacities are not yet proof of the phases present.  Steps: Roots (`two-roots`); Stability (`how-many-phases`).
 - **Heat** (`heat`): The rating of a heat exchanger, the cooling tower, the exergy of heat and of streams, the utilities that supply heat and cold, and the pinch that targets the utilities of a network.  Steps: Exchanger (`entu`); Tower (`merkel`); Exergy (`what-is-exergy`); Utilities (`utilities-heat-quality`); Pinch (`pinch-composite`).
-- **Pressure and flow** (`pressure-and-flow`): From the pump that does not set the flow, through a gas line that chokes and a compressor built in stages, to letting a high pressure down without harm.  Steps: Pump (`pump-system`); Gas line (`gas-line`); Compress (`compression`); Choose (`compressor-choice`); Letdown (`letdown`).
+- **Pressure and flow** (`pressure-and-flow`): The pump in its system, compressible flow in a gas line, the control valve in its line, the letdown of a large pressure, the compression of a gas and the selection of a compressor.  Steps: Pump (`pump-system`); Gas line (`gas-line`); Valve (`control-valve`); Letdown (`letdown`); Compression (`compression`); Selection (`compressor-choice`).
 - **Absorption and extraction** (`absorption-extraction`): How many stages, or how tall a column, moving a solute from one phase to another needs.  Steps: Stages (`kremser`); Height (`transfer-unit`); Units (`one-flux-many-units`); Extraction (`hunter-nash`).

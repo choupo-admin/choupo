@@ -413,13 +413,15 @@ export const METHOD_FAMILIES: readonly MethodPath[] = [
     //  characteristic and the authority has been read (its lesson cites none).
     id: "pressure-and-flow",
     title: "Pressure and flow",
-    intro: "From the pump that does not set the flow, through a gas line that chokes and a compressor built in stages, to letting a high pressure down without harm.",
+    intro: "The pump in its system, compressible flow in a gas line, the control valve in its line, the letdown of a large pressure, the compression of a gas and the selection of a compressor.",
+    // A handbook's order (C535 rollout, 2026-12-06): liquid flow, gas flow, the valve in the line, the letdown, then the machines.
     steps: [
-      { tool: "pump-system", label: "Pump", why: "The pump does not set the flow: its curve and the line's curve cross, and the crossing is the flow." },
-      { tool: "gas-line", label: "Gas line", why: "A gas speeds up as it loses pressure, so a long line chokes, and the mean-density shortcut fails first." },
-      { tool: "compression", label: "Compress", why: "Why one stage cannot do it: staged work, discharge temperature and the real gas." },
-      { tool: "compressor-choice", label: "Choose", why: "A machine chosen from volume and ratio, then the price of turn-down and anti-surge." },
-      { tool: "letdown", label: "Letdown", why: "What a large pressure drop does to a stream: choking, cavitation, flashing and noise." },
+      { tool: "pump-system", label: "Pump", why: "System curve, pump characteristic, operating point, NPSH, and control by throttling or speed." },
+      { tool: "gas-line", label: "Gas line", why: "Pressure drop of a gas line when the density changes along it, and the choking limit." },
+      { tool: "control-valve", label: "Valve", why: "The valve shares the pump's pressure rise with the line: authority, installed characteristic, gain, choking." },
+      { tool: "letdown", label: "Letdown", why: "Isenthalpic expansion across a valve: flashing, Joule-Thomson cooling, choked flow, cavitation, energy recovery." },
+      { tool: "compression", label: "Compression", why: "Work, head and discharge temperature of a gas compressor; sections and intercooling." },
+      { tool: "compressor-choice", label: "Selection", why: "The compressor type from inlet volume flow and pressure ratio, its sections, its limits and its datasheet." },
     ],
   },
   {
@@ -1331,10 +1333,10 @@ export const METHOD_TOOLS: MethodTool[] = [
     theory: "ch:hx-entu",
   },
   {
-    id: "pump-system", level: "core", blurb: "Find a pump's operating point where it meets the system curve.", label: "Pump vs system curve",
+    id: "pump-system", level: "core", blurb: "System curve, pump curve, operating point, NPSH and flow control.", label: "Centrifugal pump in its system",
     discipline: "Hydraulics & control", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "The operating point is an intersection: the pump model's rise falling with flow (a constant-power model, not a centrifugal pump's measured curve, and no basis for selecting one) against the pipe system's demand rising with it — crossed where the engine's own columns cross.",
+    teaches: "The system curve (static head, Darcy-Weisbach friction, fittings), the pump characteristic (head, efficiency, shaft power), the operating point at their intersection, the net positive suction head available against required, and flow control by throttling and by speed, each as the engine's pipe and pump units evaluate it, with worked examples computed from the runs on screen.",
     theory: "ch:rotating",
   },
   //  COMMISSIONED 2026-11-19 (DEV.md 4c C442), Vitor: "Parece que os EduTools
@@ -1345,16 +1347,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  rotating equipment moving a fluid against a pressure.  `theory` is the
   //  Theory Guide's compressor-design section.
   {
-    id: "compression", level: "core", blurb: "Compress a gas in stages: work, discharge temperature, intercooling, real gas.",
-    label: "Compressing a gas: work, discharge temperature and staging",
+    id: "compression", level: "core", blurb: "Gas compression: head, efficiencies, discharge temperature, real gas, staging.",
+    label: "Gas compression: work, head, efficiency and staging",
     discipline: "Hydraulics & control", kind: "construction", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "Isentropic and polytropic work and efficiency; why the discharge temperature "
-      + "limits one stage; why N sections with intercooling take equal pressure ratios "
-      + "(derived) and how much work that saves against one stage; and the real-gas "
-      + "correction, the mean compressibility and the exponent from the package -- on the "
-      + "engine's staged design of an air compressor (1 to 12 bar, three sections) and of the "
-      + "reference plant's make-up compressor, each formula read at its page in Brown (2005).",
+    teaches: "Isentropic work and head on the property package; isentropic and polytropic efficiency and the relation between them; the discharge temperature and the ratio limit it sets on one section; the mean compressibility and the exponent of a real gas; N sections with intercooling at equal pressure ratios (derived) and the power that saves; each relation as the engine's compressor unit and staged design evaluate it, on a live air compressor and on the make-up compressor of an ammonia plant.",
     theory: "sec:compressor-design",
   },
   //  COMMISSIONED 2026-11-19 (DEV.md 4c C460), Vitor: "E outra sobre heuristicas
@@ -1437,17 +1434,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  student's, because the engine has no characteristic map (so surge itself,
   //  speed control and suction throttling are not built, and the page says why).
   {
-    id: "compressor-choice", level: "core", blurb: "Duty as volume and ratio, machine chart, highest pressure, anti-surge cost.",
-    label: "Which compressor, and how far can I turn it down?",
+    id: "compressor-choice", level: "core", blurb: "Type from inlet volume flow and pressure ratio; sections, limits, datasheet.",
+    label: "Compressor selection",
     discipline: "Hydraulics & control", kind: "construction", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "A compressor is chosen from the gas as it enters the machine (a volume flow) and a pressure "
-      + "ratio, not from kilograms and kilowatts: two gases with the same volume and ratio need nearly the same power "
-      + "and very different heads. The engine's own machine chart, drawn from its design sheet, shows which families "
-      + "can take a duty and how it breaks a tie; seven practitioner questions (authored) say what the chart does not; "
-      + "a one-section ceiling shows the highest pressure a blocked discharge can reach and the relief that implies; and "
-      + "two engine runs price the anti-surge recycle at part load, cooled and hot. No surge line is computed: the engine "
-      + "holds no characteristic map, and the page says so.",
+    teaches: "A compressor type (reciprocating, screw, centrifugal, axial) is selected from the actual inlet volume flow and the pressure ratio, on the chart the engine selects from and publishes in its design sheet. The chapter gives the duty and the head as the engine evaluates them, what the engine takes for each type with its page in the source, the impellers per section and the specific speed, the number of sections set by the discharge temperature, the operating limits of each type (surge and stonewall, discharge temperature, rod load), the highest pressure against a closed outlet, the cost of the anti-surge recycle from two engine runs, and the datasheet the engine writes. The engine holds no characteristic map, no shaft speed and no cylinder size, and the chapter says what follows from each.",
     theory: "sec:compressor-choice",
   },
   //  COMMISSIONED 2026-11-25 (C509): "why does a correctly sized valve still
@@ -1459,17 +1450,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  cavitation are letdown.ts's.  The last card, the fail position, is
   //  authored text and says so.
   {
-    id: "control-valve", level: "core", blurb: "See what a line does to a control valve: authority, gain, rangeability.",
-    label: "Why does a correctly sized valve still control badly?",
+    id: "control-valve", level: "core", blurb: "Flow coefficient, authority, installed characteristic, gain and choking of a valve.",
+    label: "Control valves: installed characteristic and gain",
     discipline: "Hydraulics & control", kind: "construction", status: "live",
-    origins: ["engine", "page", "assumption"],
-    teaches: "A control valve shares the pump's pressure with its line, so the drop on its datasheet "
-      + "is whatever the line leaves: the engine's pump and pipe give the valve's authority at a rated "
-      + "flow. Then the inherent characteristics (linear, equal percentage, quick opening, by "
-      + "convention), the installed flow derived in four lines, the loop gain the controller feels "
-      + "against the opening and its largest-to-smallest ratio, the installed turndown of one big "
-      + "valve against a running and a starting valve, why choking and cavitation are checked at "
-      + "small flow, and, as authored text and not computed, why the fail position is not one word.",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "The flow coefficient and the liquid sizing equation; the three inherent characteristics; the authority of a valve that shares a pump's pressure rise with its line, formed from the engine's pump-and-pipe sweep; the installed characteristic q = f/sqrt(a + (1-a) f^2) and its derivation; the installed valve gain, its largest-to-smallest ratio over the travel and the gain margin it leaves; rangeability against installed turndown; the choked pressure drop and cavitation at minimum flow; and, as authored text, the fail position.",
     theory: "sec:control-valve",
   },
   //  COMMISSIONED 2026-10-20 (DEV.md 4c C119), Vitor: the Pi theorem only
@@ -1601,25 +1586,12 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  an adiabatic flash), the closest chapter it has.  First version, for
   //  Vitor's review.
   {
-    id: "letdown", level: "advanced", blurb: "See what a large pressure letdown does: choking, cavitation, flashing.",
-    label: "Large pressure letdown: choked flow, cavitation, flashing and noise",
+    id: "letdown", level: "advanced", blurb: "Pressure letdown across a valve: flashing, choked flow, cavitation, energy recovery.",
+    label: "Large pressure letdown: throttling, flashing, choked flow and cavitation",
     discipline: "Hydraulics & control", kind: "construction",
     status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "What a valve taking a large pressure drop does to the "
-      + "stream, and why its severity depends on the fluid's state, its "
-      + "vapour pressure, the valve's F_L and x_T, its geometry and the "
-      + "flow: the ammonia separator liquid let down 140 -> 20 -> "
-      + "1 bar through the engine's isenthalpic valve -- the dissolved gas "
-      + "first, then the ammonia flashing, the temperature falling to the "
-      + "two-phase equilibrium state at the outlet pressure and the volume "
-      + "growing about forty times; the purge gas's mass flow choked at a "
-      + "pressure ratio of 70; the vena contracta against the vapour "
-      + "pressure (cavitation versus flashing, F_L yours) and the liquid "
-      + "choke; staged "
-      + "and tortuous-path trims, where the valve is installed, hardened "
-      + "trims, and power-recovery turbines instead of a valve; and why the "
-      + "noise follows the dissipated power.",
+    teaches: "The letdown of a liquid or a gas across a valve as an isenthalpic expansion: the outlet temperature and vapour fraction from the enthalpy balance as the engine's valve solves it, the ammonia separator liquid let down 140 -> 20 -> 1 bar (dissolved gas first, then the ammonia flashing, the volume growing about forty times); the Joule-Thomson temperature change and the choked mass flow of the purge gas at a pressure ratio of 70; the vena contracta against the vapour pressure (cavitation, flashing, the liquid choke, F_L a control); staged trims, installation, power-recovery turbines and expanders; and noise as a fraction of the dissipated power.",
     theory: "ch:bubble-dew-ref",
   },
   {
@@ -3154,17 +3126,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  of tutorials/steady/hydraulics/pipe09_isothermal_gas_line, held to its
   //  golden by gasLine.test.ts.  On the pump and pipe shelf.
   {
-    id: "gas-line", level: "core", blurb: "See how a gas line chokes, and where the textbook shortcut fails.",
-    label: "How far can a gas line go?",
+    id: "gas-line", level: "core", blurb: "Pressure drop, choking and the longest line of a gas pipe.",
+    label: "Compressible flow of a gas in a pipe",
     discipline: "Hydraulics & control", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "The compressible isothermal gas line of the engine's pipe: the pressure along the "
-      + "line from the exact equation and from the mean-density shortcut, the shortcut's error "
-      + "against the length with the engine's own 40 % flag level marked as a flag and not a "
-      + "bound, and the isothermal Mach number with the choking pressure and the longest line "
-      + "the flow can use, beyond which the engine stops the run.  Two sliders (flow and length), "
-      + "numbers equal to the recorded run of pipe09_isothermal_gas_line at the case's own "
-      + "flow and length.",
+    teaches: "Compressible flow of a gas in a pipe of constant area: the isothermal equation as the engine's pipe evaluates it, the Darcy friction factor at a Reynolds number that is the same at every section, the mean-density (incompressible) formula and its error, the isothermal Mach number, the choking pressure and the longest line a flow can use, and the adiabatic line of a perfect gas beside it (the page's arithmetic; the engine's line is isothermal).  Two controls (flow and length); numbers equal to the recorded run of pipe09_isothermal_gas_line at the case's own flow and length.",
     theory: "sec:pipe-gasline",
   },
   //  COMMISSIONED 2026-11-25 (SESSIONS.md, the how-many-phases EduTool): at
