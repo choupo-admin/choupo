@@ -103,8 +103,8 @@ F\,z &= D\,x_D + B\,x_B\\
       toolLabel: "Residue curve maps",
       stepTitle: "What a simple column can make from a feed: the lever rule",
       body: "With three components the boundaries are curves across a triangle "
-        + "and the products a simple column can reach are read off the "
-        + "region the feed sits in. That page computes the map with the engine.",
+        + "and the products a simple column can reach are read from the "
+        + "region that contains the feed. The chapter on residue curve maps computes the map with the engine.",
     },
   },
   {
@@ -241,7 +241,7 @@ Y = \frac{N - N_\mathrm{min}^{\mathrm{FUG}}}{N + 1} = 1 - \exp\!\left[\frac{1 + 
       + "volatility falls and the wall thickens as the pressure rises. The base sets the "
       + "upper bound: the bubble temperature of the bottoms must stay below the available "
       + "heating medium by the reboiler's approach, and below the temperature at which the "
-      + "bottoms degrade; a vacuum column is the answer when it will not. In the engine the "
+      + "bottoms degrade; where it cannot, the column is operated under vacuum. In the engine the "
       + "pressure is a declared input of the column, one value for all stages in the case of "
       + "the record, and the stage solution takes it as given. The link to the coolant is "
       + "made at sizing: the area of "
@@ -501,7 +501,7 @@ C_\mathrm{inst} = \sum_{\text{five items}} C_\mathrm{TM}
       + "whose curve is still falling at the largest N, the ratio to the true minimum is "
       + "somewhat larger than the one printed. Three properties of the cost model set it. First, heat "
       + "dominates: at the default prices the utilities are several times the capital "
-      + "charge at every point, so a small saving of duty pays for much steel. Second, the "
+      + "charge at every point, so a small reduction of duty justifies a large increase in installed cost. Second, the "
       + "installed cost itself has a minimum along the curve, at a reflux moderately above "
       + "the lowest, because the exchangers and the diameter shrink faster than the shell "
       + "grows; between that point and the optimum only the shell and the trays rise, "
@@ -689,7 +689,7 @@ export const COLUMN_DESIGN_QUIZ: readonly QuizQuestion[] = [
       "To the minimum stage count",
     ],
     correct: 1,
-    feedback: "Dearer heat is saved by spending capital: more stages meet the "
+    feedback: "A higher heat price is offset by capital: more stages meet the "
       + "specification at a lower reflux, as the heat-price control shows.",
   },
   {

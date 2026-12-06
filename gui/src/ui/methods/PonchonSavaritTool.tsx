@@ -205,7 +205,7 @@ export function PonchonSavaritTool(): JSX.Element {
           all tie lines λ lies between {kJ(lamMin)} and {kJ(lamMax)} kJ/mol, a spread
           of {fx((lamMax - lamMin) / lamMin * 100, 1)} %; between the pure ends the vapour end is richer in ethanol
           than the liquid end, and λ includes that change of composition.
-          {xAz !== null ? `  The tie lines collapse at the azeotrope, x = ${xAz.toFixed(3)}.` : ""}
+          {xAz !== null ? `  The tie lines shrink to zero length at the azeotrope, x = ${xAz.toFixed(3)}.` : ""}
         </Text>
       ) : pending("The values are read")}
     </Example>

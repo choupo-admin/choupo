@@ -386,7 +386,7 @@ describe("the tool draws it as a handbook chapter", () => {
   });
 
   it("keeps the text on screen when the engine has produced nothing", () => {
-    expect(SRC).toContain("No shortcut answer yet");
+    expect(SRC).toContain("No shortcut result is available");
     expect(SRC.match(/<LessonDocument/g) ?? []).toHaveLength(1);
   });
 
@@ -396,7 +396,7 @@ describe("the tool draws it as a handbook chapter", () => {
     expect(SRC).toContain("{d.locus}");
     expect(SRC).toContain("{f.label}: {f.message}");
     expect(SRC).toContain(
-      'title="The ladder did not reach the separation"');
+      'title="The stage counts tried do not reach the separation"');
     const src = prose(SRC);
     expect(src).toContain("evaluated at the feed bubble point");
     expect(src).toContain("empirical correlation");

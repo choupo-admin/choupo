@@ -312,7 +312,7 @@ export function McCabeTool({ catalogue, localUnifac, componentFiles }: {
             ? <Group gap={8}><Loader size="sm" /><Text size="sm" c="dimmed">computing the equilibrium curve…</Text></Group>
             : <Text size="sm" c="dimmed" ta="center" maw={460}>
                 The engine computes the equilibrium curve y*(x) of the pair at P; the operating
-                lines and the staircase are drawn on it by the page.
+                lines and the staircase are constructed on it.
               </Text>}
         </Box>
       )}
