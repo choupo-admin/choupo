@@ -109,10 +109,10 @@ export const TEACH_GRAPHS: readonly TeachGraph[] = [
   {
     id: "rsr",
     label: "Reactor - separator - recycle",
-    blurb: "The architecture almost every plant has somewhere: react, "
-      + "separate, and send the unconverted material back. One loop, one "
-      + "edge to cut, and only one sensible place to cut it. This is the "
-      + "shape of the real case running further down the page.",
+    blurb: "Reaction, separation and a recycle of unconverted material: one "
+      + "loop, one backward edge in the declared order, and one tear. This is "
+      + "the structure of the bundled case process03_recycle, which the "
+      + "engine sections of this chapter run.",
     nComponents: 4,
     units: [
       { name: "mixer01", kind: "mixer" },
@@ -134,13 +134,13 @@ export const TEACH_GRAPHS: readonly TeachGraph[] = [
   {
     id: "shared",
     label: "Two loops sharing one edge",
-    blurb: "A recycle round the whole train AND a shorter loop back from the "
-      + "flash to the mixer. Two cycles, so as written it takes two tears — "
-      + "and that is not the best this flowsheet can do. Both cycles run "
-      + "through the mixer's outlet, so ONE cut would open both; the reason "
-      + "the declared order cannot use it is that the edge points FORWARD, "
-      + "and Choupo refuses a forward tear by name. Move the mixer "
-      + "to the end of the order and watch the tear count fall to one.",
+    blurb: "A recycle round the whole train and a shorter loop from the "
+      + "flash back to the mixer: two cycles, and two tears in the declared "
+      + "order. Both cycles pass through the mixer's outlet, so one cut "
+      + "there opens both; the declared order cannot use it, because that "
+      + "edge points forward and the engine refuses a forward tear by name. "
+      + "With the mixer last in the order the same edge points backward and "
+      + "the plan needs one tear.",
     nComponents: 3,
     units: [
       { name: "mixer01", kind: "mixer" },
@@ -166,11 +166,10 @@ export const TEACH_GRAPHS: readonly TeachGraph[] = [
   {
     id: "independent",
     label: "Two loops that share nothing",
-    blurb: "Two recycles in series with no edge in common. Here no reordering "
-      + "helps: opening both cycles takes two tears whatever order you "
-      + "declare, and the panel will tell you so. The contrast with the "
-      + "graph above is the point — whether one cut can do the work of two "
-      + "is a property of the topology, and reordering is how you find out.",
+    blurb: "Two recycles in series with no edge in common. No order opens "
+      + "both cycles with fewer than two tears. Whether one cut can serve "
+      + "two cycles is a property of the topology, and the exhaustive search "
+      + "over orders decides it.",
     nComponents: 5,
     units: [
       { name: "mix1", kind: "mixer" },
@@ -574,8 +573,92 @@ export const TEAR_DECLARED = "recycle";
  *  forgotten to declare the cut.  The engine then refuses with MISSING TEAR,
  *  names the cycle it found and names the declaration that would close it. */
 export function withdrawTearOverrides(): DictOverride[] {
-  return [{ file: TEAR_SOLVER_DICT, from: "tearStreams", to: "tearStreamsOff" }];
+  return [{ file: TEAR_SOLVER_DICT, from: "tearStreams", to: TEAR_WITHDRAWN_KEY }];
 }
+
+/** The name the declaration is renamed to.  The engine refuses a top-level
+ *  solverDict key it does not read (`'<key>' is not a key choupoSolve reads`,
+ *  Flowsheet.cpp, the check on the recycle keys), so a rename to an arbitrary
+ *  word stops the run before the plan is validated and the plan refusal never
+ *  appears.  A unit-type name is a key the engine does read, as the block of
+ *  that type's numerics; the list under it is not a tear list, and the plan
+ *  is validated with no tear declared. */
+export const TEAR_WITHDRAWN_KEY = "mixer";
+
+/** The same witness under Wegstein's method instead of the default Newton. */
+export const WEGSTEIN_OVERRIDES: DictOverride[] = [
+  { file: TEAR_SOLVER_DICT, key: "recycleSolver", word: "Wegstein" },
+];
+
+/** Variables of the tear vector the engine prints for the Newton branch:
+ *  `Recycle outer loop (Newton over 1 tear stream(s), 6 variables):`. */
+export function newtonTearVariables(log: string | null | undefined): number | null {
+  const m = /Recycle outer loop \(Newton over (\d+) tear stream\(s\), (\d+) variables\)/
+    .exec(log ?? "");
+  return m ? Number(m[2]) : null;
+}
+
+/** Iterations of the recycle loop, from the engine's closing line:
+ *  `Recycle converged in 2 Newton iteration(s)`. */
+export function recycleIterations(log: string | null | undefined): number | null {
+  const m = /Recycle converged in (\d+) (?:Newton|Wegstein|direct substitution)/
+    .exec(log ?? "");
+  return m ? Number(m[1]) : null;
+}
+
+/** The order the engine prints as `A valid declaration order`: the units in
+ *  declared position order, a unit released when every stream it consumes is
+ *  a feed, a declared tear or the output of a unit already placed; ties go to
+ *  the lowest declared position (Flowsheet.cpp, validateSequentialPlan, the
+ *  ready-set loop).  Null when a cycle remains. */
+export function validOrder(
+  g: TeachGraph, tears: readonly string[], order: readonly number[],
+): number[] | null {
+  const n = g.units.length;
+  const pos = positions(order);
+  const tearSet = new Set(tears);
+  const fwd: Set<number>[] = Array.from({ length: n }, () => new Set<number>());
+  const indeg = new Array<number>(n).fill(0);
+  for (const e of g.edges) {
+    if (!isInternal(e) || tearSet.has(e.name)) continue;
+    const p = e.from as number, c = e.to as number;
+    if (p !== c && !fwd[p]!.has(c)) { fwd[p]!.add(c); indeg[c]!++; }
+  }
+  const lowest = (set: Set<number>): number =>
+    [...set].reduce((m, u) => ((pos.get(u) ?? 0) < (pos.get(m) ?? 0) ? u : m));
+  const ready = new Set<number>();
+  for (let i = 0; i < n; ++i) if (indeg[i] === 0) ready.add(i);
+  const out: number[] = [];
+  while (ready.size > 0) {
+    const v = lowest(ready);
+    ready.delete(v);
+    out.push(v);
+    for (const w of fwd[v]!) { indeg[w]!--; if (indeg[w] === 0) ready.add(w); }
+  }
+  return out.length === n ? out : null;
+}
+
+// ---- The invariance of the loop's iteration matrix under the cut -------------
+
+export type Mat2 = readonly [readonly [number, number], readonly [number, number]];
+
+export const mul2 = (a: Mat2, b: Mat2): Mat2 => [
+  [a[0][0] * b[0][0] + a[0][1] * b[1][0], a[0][0] * b[0][1] + a[0][1] * b[1][1]],
+  [a[1][0] * b[0][0] + a[1][1] * b[1][0], a[1][0] * b[0][1] + a[1][1] * b[1][1]],
+];
+
+/** Real eigenvalues of a 2 x 2 matrix, larger first (the examples use
+ *  non-negative matrices, whose discriminant is positive). */
+export function eig2(m: Mat2): [number, number] {
+  const tr = m[0][0] + m[1][1];
+  const det = m[0][0] * m[1][1] - m[0][1] * m[1][0];
+  const d = Math.sqrt(Math.max(0, tr * tr / 4 - det));
+  return [tr / 2 + d, tr / 2 - d];
+}
+
+/** Two units' Jacobians of one loop, as the example of the chapter states them. */
+export const LOOP_J1: Mat2 = [[0.6, 0.1], [0.2, 0.5]];
+export const LOOP_J2: Mat2 = [[0.5, 0.3], [0.1, 0.4]];
 
 /** The engine's own findings, lifted out of a run's log verbatim.
  *

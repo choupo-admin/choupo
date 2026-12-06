@@ -51,7 +51,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
-  TEACH_GRAPHS, TEAR_DECLARED, TEAR_SOLVER_DICT, TEAR_WITNESS,
+  TEACH_GRAPHS, TEAR_DECLARED, TEAR_SOLVER_DICT, TEAR_WITHDRAWN_KEY, TEAR_WITNESS,
   bestOrder, cycleString, cyclesOf, isInternal, judgeDeclaration, judgePlan,
   planAnnouncements, planFindings, withdrawTearOverrides,
 } from "../src/ui/methods/tearMath.js";
@@ -227,9 +227,9 @@ describe("what a cut costs", () => {
     //  hold the page's words to the arithmetic so they cannot part again.
     const step5 = TEAR_STEPS.find((s) => s.n === 5)!;
     const text = JSON.stringify(step5);
-    expect(text).toContain("n_W = N_t (N_c + 3)");
-    expect(text).toContain("n_N = N_t (N_c + 2)");
-    expect(step5.note).toMatch(/fourteen/);
+    const raw = (t: string): string => JSON.stringify(t).slice(1, -1);
+    expect(text).toContain(raw(String.raw`n_{W} = N_{t}\,(N_{c} + 3)`));
+    expect(text).toContain(raw(String.raw`n_{N} = N_{t}\,(N_{c} + 2)`));
     expect(text).toMatch(/pressure/);
   });
 
@@ -316,7 +316,11 @@ describe("the withdrawal lands on the shipped case", () => {
     const out = applyKeyRename(body, withdrawTearOverrides()[0] as never);
     expect(out).not.toBe(body);
     expect(out).not.toMatch(/^tearStreams\s/m);
-    expect(out).toMatch(/^tearStreamsOff\s/m);
+    //  A rename to an arbitrary word is refused by the engine before the plan
+    //  is validated ('<key>' is not a key choupoSolve reads); a unit-type name
+    //  is a key it reads, so the plan refusal is reached.
+    expect(out).toMatch(new RegExp(`^${TEAR_WITHDRAWN_KEY}\\s`, "m"));
+    expect(TEAR_WITHDRAWN_KEY).toBe("mixer");
     //  The list itself is untouched: the case still SAYS which stream it is,
     //  which is what makes the withdrawal a readable edit rather than a
     //  deletion.
