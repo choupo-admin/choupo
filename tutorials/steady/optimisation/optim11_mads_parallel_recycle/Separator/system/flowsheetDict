@@ -1,0 +1,7 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  PEQ 2026-27 -- Ammonia, 1200 t/day           |
+\*-----------------------------------------------------------------------------*/
+
+type      isothermalFlash;
+operation { T $T_sep;  P $P_sep; }
+boundary  { inlets ( Feed );  outlets ( Liquid  Vapour ); }
