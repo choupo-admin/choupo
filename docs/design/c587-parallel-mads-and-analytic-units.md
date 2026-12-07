@@ -31,17 +31,17 @@ The document has three parts and then SLICES, RISKS and OPEN QUESTIONS.
 
 | fact | where |
 |---|---|
-| `mads(eval, x0, lo, hi, opts)`: ONE evaluator of ONE point, called synchronously | `src/solver/MADS.H:144-150, 190-194`; `src/solver/MADS.cpp:104-108, 145-166` |
+| `mads(eval, x0, lo, hi, opts)`: ONE evaluator of ONE point, called synchronously | `src/solver/MADS.H` (the `MADSEvaluator` type and the `mads` declaration); `src/solver/MADS.cpp:143-163` |
 | search step EMPTY | `MADS.H:95`; banner `src/outerDriver/OptimizationDriver.cpp:758` |
-| opportunistic poll: the first dominating trial ends the poll | `MADS.H:96`; `MADS.cpp:290-304` (`&& !dominating` in both loops) |
-| poll order: direction j = 0..n-1, sign + then -; then the secondary centre, first direction only, and only when the primary poll did not dominate | `MADS.cpp:290-306` |
-| incumbents are recomputed from the WHOLE cache after each iteration; a tie in f keeps the entry inserted first | `MADS.cpp:173-190` (`e->f < xF->f`, strict) and `all.push_back` at `MADS.cpp:164` |
-| barrier threshold update reads the whole cache | `MADS.cpp:308-329` |
-| bounds by projection; integers rounded in `project`, mesh floor 1 | `MADS.cpp:136-143, 216-226` |
-| failed evaluation = h = +inf, counted | `MADS.cpp:153-162` |
-| cache keyed on the projected point; a hit is not re-simulated | `MADS.cpp:133, 147-149` |
-| the budget is tested inside the poll loop | `MADS.cpp:302` |
-| self-check HS35 and CB3, two runs compared for determinism | `MADS.cpp:367-400`; called every run at `OptimizationDriver.cpp:709-716` |
+| opportunistic poll: the first dominating trial ends the poll | `MADS.H:96`; `MADS.cpp:289-302` (`&& !dominating` in both loops) |
+| poll order: direction j = 0..n-1, sign + then -; then the secondary centre, first direction only, and only when the primary poll did not dominate | `MADS.cpp:289-305` |
+| incumbents are recomputed from the WHOLE cache after each iteration; a tie in f keeps the entry inserted first | `MADS.cpp:170-187` (`e->f < xF->f`, strict) and `all.push_back` at `MADS.cpp:161` |
+| barrier threshold update reads the whole cache | `MADS.cpp:308-328` |
+| bounds by projection; integers rounded in `project`, mesh floor 1 | `MADS.cpp:133-140, 211-223` |
+| failed evaluation = h = +inf, counted | `MADS.cpp:150-159` |
+| cache keyed on the projected point; a hit is not re-simulated | `MADS.cpp:130, 144-146` |
+| the budget is tested inside the poll loop | `MADS.cpp:300` |
+| self-check HS35 and CB3, two runs compared for determinism | `MADS.cpp:340-419`; called every run at `OptimizationDriver.cpp:709-716` |
 | the driver's evaluator: re-read the flowsheet dict, write the variables, SWAP `std::cout`/`std::cerr` to a sink, call the simulator closure, read objective and constraints, account a failure in the ledger | `OptimizationDriver.cpp:774-843` (the stream swap: `:792-793`, restored `:833-834`) |
 | MADS options in the driver | `src/outerDriver/OptimizationDriver.H:206-210` |
 | integer variables: declared `integer`, native under MADS, enumerated under the other methods | `OptimizationDriver.cpp:242-264, 440` |
@@ -65,7 +65,7 @@ None of them runs a FLOWSHEET per job.
 A second, older thread pool lives in `newtonND`: the finite-difference
 Jacobian, opt-in by `NDOptions::parallel`, "set ONLY when the residual F is
 thread-safe ... The recycle / flowsheet Newton mutates unit state -> leave
-false" (`src/solver/NewtonND.H:245-248`; the pool `src/solver/NewtonND.cpp:276-289`).
+false" (`src/solver/NewtonND.H:256-258`; the pool `src/solver/NewtonND.cpp:276-292`).
 It is switched on by the column's MESH (`src/unitOperations/distillation/DistillationColumn.cpp:4425`
 and `:6492`) and the pellet model (`src/unitOperations/reactor/pellet/PelletDiffusion.cpp:279`).
 So the THERMO layer under a `const ThermoPackage` is already built for
@@ -78,29 +78,29 @@ flowsheet layer was never asked to be.
 Read in `DistillationColumn::solveSimultaneous`
 (`DistillationColumn.cpp:2819-7855`, one function).
 
-* **Unknowns** (`:6184-6191`): N stage blocks of `mv = n + 2` =
+* **Unknowns** (`:6184-6193`): N stage blocks of `mv = n + 2` =
   `[x_0..x_{n-2}, T, V, L]`, then the equilibrium extents (`iXi`), then the
   distillate `D` when the specification is `bottomsRate`/`boilupRatio`
   (`iD`), then the decanter's tail (`iDecF`).
 * **Residual**: a LAMBDA, `residualFwith` (`:6255`), closed over the locals of
   the function; wrapped as `residualF` (`:6438`).  Rows per stage: n-1
-  component balances (`:6321-6338`), the summation (`:6340`), the total
-  balance or the stage-1 vapour rule (`:6341-6349`), and the energy balance
-  or a specification row (`:6350-6400`); rows beyond the blocks for D and the
-  extents (`:6406-6425`).  Every row is scaled to a fraction (`:6205-6231`).
+  component balances (`:6322-6338`), the summation (`:6340`), the total
+  balance or the stage-1 vapour rule (`:6341-6350`), and the energy balance
+  or a specification row (`:6351-6409`); rows beyond the blocks for D and the
+  extents (`:6413-6429`).  Every row is scaled to a fraction (`:6207-6231`).
   It is NOT a member, has no name outside the function, and cannot be called
   by anything but the Newton twelve lines below it.
 * **Jacobian**: FINITE DIFFERENCES with respect to the INTERNAL unknowns only.
   Three-colour differences when the column carries no tail, no reaction and no
-  Murphree efficiency (`:6566-6586`), dense differences otherwise; the one
+  Murphree efficiency (`:6567-6586`), dense differences otherwise; the one
   closed-form piece is the `ln x` term of a chemical-equilibrium row
-  (`:6443-6452`, `:6587-6588`).  The analytic band assembler that exists
-  (`:4625-4707`, `analyticBands`) belongs to the constant-molal-overflow MESH
+  (`:6444-6452`, `:6587-6588`).  The analytic band assembler that exists
+  (`:4624-4707`, `analyticBands`) belongs to the constant-molal-overflow MESH
   (the seed), not to the full MESH, and is also with respect to the stage
   unknowns only.
 * **Inlet streams**: enter as captured CONSTANTS — `Ffeed[j]`, `zfeed[j][i]`
   in the component and total rows (`:6332-6336, 6346-6349`) and
-  `stageFeedEnthalpy[j]` in the energy row (`:6243-6246, 6397`).  No
+  `stageFeedEnthalpy[j]` in the energy row (`:6240-6244, 6405`).  No
   derivative of any row with respect to a feed's flow, composition,
   temperature or pressure is formed anywhere.
 * **Design variables**: `R`, `D`, `Bspec`, `boilup` enter as captured constants
@@ -108,7 +108,7 @@ Read in `DistillationColumn::solveSimultaneous`
   ("The free duties are computed post hoc", `:6174`).  No derivative with
   respect to any of them.  The stage count N and the feed stage are
   STRUCTURE: N sizes the unknown vector (`:6187`), a feed's stage is the index
-  `r.j` (`:6243`).  A changed `nStages` is a new column
+  `r.j` (`:6241-6242`).  A changed `nStages` is a new column
   (`tutorials/steady/optimisation/optim06_integer_stages/system/outerDict`,
   header: "each one a NEW run").
 * **The audit hook**: one `JacobianAuditLedger` per unit per run, handed by the
@@ -127,15 +127,15 @@ variables of any equation.
 ### 1.4 Choupo-IP
 
 `solver::InteriorPoint::solve(const NLPProblem&, const IPOptions&)`
-(`src/solver/ip/InteriorPoint.H:139-150`): Algorithm A of Wächter & Biegler
-2006 (`InteriorPoint.H:31-36`).  The problem type
-(`src/solver/ip/NLPProblem.H:79-133`): `min f(x)` s.t. `cL <= c(x) <= cU`,
+(`src/solver/ip/InteriorPoint.H:143`): Algorithm A of Wächter & Biegler
+2006 (`InteriorPoint.H`, Description).  The problem type
+(`src/solver/ip/NLPProblem.H:86` onwards): `min f(x)` s.t. `cL <= c(x) <= cU`,
 `xL <= x <= xU`; the caller WRITES the gradient of f and the Jacobian of c;
-the Jacobian is a DENSE row-major matrix (`NLPProblem.H:77`); the Hessian of
+the Jacobian is a DENSE row-major matrix (`NLPProblem.H:84`); the Hessian of
 the Lagrangian defaults to central differences of the analytic gradient, 2n
-gradient evaluations (`NLPProblem.H:38-41, 118-121`), or is whatever the
+gradient evaluations (`NLPProblem.H`, Description, and `:125-128`), or is whatever the
 problem supplies.  A failed evaluation returns `false` and the optimiser
-halves the step (`NLPProblem.H:104-106`).
+halves the step (`NLPProblem.H:116-118`).
 
 Two problems implement it: the Gibbs reactor (`GibbsNLP`,
 `src/unitOperations/reactor/gibbsMethod/InteriorPointGibbs.cpp:72`, analytic
@@ -250,7 +250,7 @@ Measured by reading the solve path.  Each item below is, alone, a reason:
    a data race.
 3. **The simulator closure writes unguarded shared state**: the pass counter
    and the two lazily built package caches
-   (`choupoSolve/main.cpp:1071-1074, 1076, 1092-1113`).
+   (`choupoSolve/main.cpp:1071-1074, 1076, 1093-1113`).
 4. **The balance alarm is a process-wide set**
    (`src/reporting/BalanceAlarm.H:95-99`), read after the reports
    (`choupoSolve/main.cpp:1131`).
@@ -266,14 +266,14 @@ Measured by reading the solve path.  Each item below is, alone, a reason:
    the four above are the ones that are written during a solve with no lock.
 6. **Files in the case directory**: with `solutionControl { write true; }` a
    pass writes instants under the current directory
-   (`choupoSolve/main.cpp:246-254`), and the restart hook reads them back
-   (`:286-294`); see section 2 for what a MADS run of the witness actually
+   (`choupoSolve/main.cpp:244-254`), and the restart hook reads them back
+   (`:292-299`); see section 2 for what a MADS run of the witness actually
    opens for writing.
 7. **The driver's own ledger** (`ledger_`, `closureKeysSaid_`,
-   `OptimizationDriver.H:228-246`) is mutated inside the evaluator
+   `OptimizationDriver.H:234-247`) is mutated inside the evaluator
    (`OptimizationDriver.cpp:776, 837-840`).
 
-`NewtonND.H:245-248` already says it in one line: the flowsheet Newton
+`NewtonND.H:256-258` already says it in one line: the flowsheet Newton
 "mutates unit state -> leave false".
 
 ### A.2 The decision: one PROCESS per evaluation, by `fork` without `exec`
@@ -300,8 +300,8 @@ possible later; the list in A.1 is the bill, and nothing in this design
 depends on it.
 
 The parent is single-threaded when it forks: the only threads the engine
-creates are joined before their call returns (`ParallelFor.cpp:124-128`,
-`NewtonND.cpp:289` onwards), and with the pool active the parent runs no
+creates are joined before their call returns (`ParallelFor.cpp:124-126`,
+`NewtonND.cpp:291-292`), and with the pool active the parent runs no
 simulation between forks.
 
 ### A.3 `EvaluationPool` (new, `src/outerDriver/EvaluationPool.{H,cpp}`)
@@ -364,7 +364,7 @@ public:
   so once.  This changes the wall clock only.
 
 The pool is not MADS's: the integer enumeration (`runIntegerEnumeration`,
-`OptimizationDriver.H:219`, one whole SQP per integer value), the
+`OptimizationDriver.H:224`, one whole SQP per integer value), the
 finite-difference gradients of `sqp` and `interiorPoint` (n or 2n simulations
 per gradient, `OptimizationDriverIP.cpp:386-387`) and the sensitivity sweep
 are the same shape — a list of independent points — and take the same pool
@@ -405,10 +405,10 @@ The list is consumed in BLOCKS of `block` consecutive points:
   dropped (the iteration is a success).
 
 This is the OPPORTUNISTIC POLL BY BLOCK.  `block 1` is today's algorithm,
-point for point (the same loop conditions as `MADS.cpp:290-306`, and the
-budget test of `:302`).  `block >= 2n + 4` is a COMPLETE iteration: search
+point for point (the same loop conditions as `MADS.cpp:289-305`, and the
+budget test of `:300`).  `block >= 2n + 4` is a COMPLETE iteration: search
 and both polls evaluated together, the best point taken from the cache as
-always (`MADS.cpp:173-190`).  In between, a block is the unit of opportunism.
+always (`MADS.cpp:170-187`).  In between, a block is the unit of opportunism.
 What the student is told: a larger block spends MORE simulations per
 iteration and FEWER rounds of waiting; the count and the wall clock are both
 printed so the trade is seen.
@@ -421,7 +421,7 @@ BYTE-IDENTICAL for `threads` = 1, 2, ..., N.  It holds because:
    depend on `evaluationBlock`, never on `threads`;
 2. results enter the cache in list order, and every later decision
    (incumbents, the barrier threshold, the outcome) reads the cache
-   (`MADS.cpp:173-190, 308-329`); a tie in f keeps the earlier entry;
+   (`MADS.cpp:170-187, 308-328`); a tie in f keeps the earlier entry;
 3. each evaluation is a function of its point only: with the pool active
    EVERY evaluation, the start point and `threads 1` included, runs in a child
    forked from a parent that has run no simulation;
@@ -442,7 +442,7 @@ Two further identities, each a gate that READS a run the suite already makes
   evaluations before it — a defect found, to be named and queued, and the
   reason the pool isolates.
 
-`verifyMADS` (kept, `MADS.cpp:367` onwards) gains, on its two analytic
+`verifyMADS` (kept, `MADS.cpp:419`) gains, on its two analytic
 problems: `block 4` evaluated by `parallelFor` at 1 and at 4 threads, the two
 histories compared exactly; and `search quadratic` reaching the published
 optimum within the same tolerance, its simulation count printed beside the
@@ -465,8 +465,8 @@ witness, not by the citation.
 
 Why not the Gaussian process of `src/solver/BayesOpt.H` first: it is a GLOBAL
 surrogate whose hyperparameters are re-fitted by a seeded pattern search at
-every fit (`BayesOpt.H:79-82`) and its only entry point is the whole
-optimiser (`BayesOpt.H:179-181`: `bayesOpt(...)`; no fit/predict type in the
+every fit (`BayesOpt.H:86-89`) and its only entry point is the whole
+optimiser (`BayesOpt.H:178-180`: `bayesOpt(...)`; no fit/predict type in the
 header), so using it as a search step means first extracting a
 `GaussianProcess` from `BayesOpt.cpp`.  The quadratic model is a linear
 solve, has no hyperparameter, and is local — which is what a search step
@@ -481,7 +481,7 @@ infeasible one):**
 
 1. *Points.*  Every cache entry with `ok` whose scaled distance to the centre
    is within `searchRadius` (default 2) frames in every coordinate; scaled
-   coordinate = (x - lo) / range, as the mesh already is (`MADS.H:89-91`).
+   coordinate = (x - lo) / range, as the mesh already is (`MADS.H:90-92`).
    Failed points enter no model.
 2. *Enough?*  p points, q = (n+1)(n+2)/2 coefficients.  p < n + 1: no search
    for this centre, said in the log.  n + 1 <= p < q: the
@@ -540,7 +540,7 @@ options
   capped by `CHOUPO_THREADS`), with a ceiling of 4 from the laptop budget
   ("at most 4 compiles or suites at once").  `bin/runTests` already sets
   `CHOUPO_THREADS` so that cases times threads stays within the machine
-  (`ParallelFor.H:49-50`).
+  (`ParallelFor.H:50-51`).
 * Each child gets `CHOUPO_THREADS = max(1, cap / threads)` so that a column's
   parallel Jacobian inside an evaluation does not multiply the thread count.
   Measured (M7): on a 10-CPU machine with a cap of 8, four children of two
@@ -675,7 +675,7 @@ unit declares each outlet quantity as a variable with one defining row,
 what it buys is that every unit's outlets look the same from outside.
 
 **Scales are constants.**  The full MESH divides its material rows by the
-total feed (`DistillationColumn.cpp:6205-6222`).  As an analytic unit the
+total feed (`DistillationColumn.cpp:6207-6231`).  As an analytic unit the
 scale is FROZEN at the unit's solved point; otherwise the derivative with
 respect to a feed flow would carry the derivative of the scale.
 
@@ -691,11 +691,11 @@ handed to anyone as it stands.  On the extracted evaluator:
 
 | block | rows touched | derivative | new work |
 |---|---|---|---|
-| State | all | what C566 step 3 settles (analytic thermo derivatives of C545 plus numeric remainder); until then the coloured differences of `:6566-6586`, declared `finiteDifference` | none here |
+| State | all | what C566 step 3 settles (analytic thermo derivatives of C545 plus numeric remainder); until then the coloured differences of `:6567-6586`, declared `finiteDifference` | none here |
 | Inlet: feed component flows | component rows `:6332-6336` (-F z_i, scaled), total rows `:6346-6349` | analytic, constants | small |
-| Inlet: feed T, P and composition through the feed enthalpy | energy row `:6397` via `stageFeedEnthalpy` `:6243-6246` | differences of the ONE function `feedEnthalpy` (n + 2 enthalpy calls, no column solve), or its analytic derivative where the package gives one | small |
-| Design: R | stage-1 rows `:6345, 6352`, the reflux enthalpy term `:6376-6396` | analytic (the row is linear in R at fixed state) | small |
-| Design: D, B, boil-up | `:6319-6320, 6349-6351, 6399, 6410` | analytic, linear | small |
+| Inlet: feed T, P and composition through the feed enthalpy | energy row `:6405` via `stageFeedEnthalpy` `:6240-6244` | differences of the ONE function `feedEnthalpy` (n + 2 enthalpy calls, no column solve), or its analytic derivative where the package gives one | small |
+| Design: R | stage-1 rows `:6345, 6352`, the reflux enthalpy term `:6362-6398` | analytic (the row is linear in R at fixed state) | small |
+| Design: D, B, boil-up | `:6301, 6318-6319, 6352, 6401, 6413` | analytic, linear | small |
 | Outlet rows | new | analytic (products of state entries) | small |
 | Design: nStages, feedStage | structure | not variables of this residual; see B.6 | — |
 
@@ -813,12 +813,12 @@ what is stated in the read pages and what follows from Choupo's own code.
   block-tridiagonal claim of `settled-contracts.md:2186` still holds and is
   still audited), from the previous iterate's profile.
 * The optimiser is Choupo-IP on that small problem (tens of variables,
-  dense, which is what `NLPProblem.H:77` is), with EXACT gradients from the
+  dense, which is what `NLPProblem.H:84` is), with EXACT gradients from the
   sensitivities of B.3 and the damped BFGS that `OuterNLP` already carries
   (`OptimizationDriverIP.cpp:154-228`; to be moved to `src/solver/ip/` so two
   callers share it).  A column that fails to converge at a trial design is an
   evaluation that returns `false`: Algorithm A halves the step
-  (`NLPProblem.H:104-106`) — no new failure path.
+  (`NLPProblem.H:116-118`) — no new failure path.
 * Trays vanish from the ENDS: linear rows eps_j >= eps_{j+1} going away from
   the feed zone in each section remove the symmetry by which any tray could
   be the one to disappear (Choupo's own rule; the read source obtains the
@@ -838,7 +838,7 @@ Why this one, for Choupo as it is:
    was never asked to do.
 2. The full-space alternative (every stage unknown a variable of the
    interior-point problem) needs the Hessian of the Lagrangian of the MESH:
-   by differences that is 2n Jacobians per iteration (`NLPProblem.H:38-41`),
+   by differences that is 2n Jacobians per iteration (`NLPProblem.H:125-128`),
    by quasi-Newton it is a dense matrix in hundreds of variables with a
    handful of true degrees of freedom.  The reduced space keeps the Hessian
    in the handful.
@@ -882,7 +882,7 @@ gives the outer one the response F(x) = value at the inner optimum.
 
 1. **It can jump.**  If the inner problem has two local optima, a small
    change of x can move the inner solver from one to the other: F is
-   discontinuous.  MADS survives a jump (that is its ground, `MADS.H:36-42`);
+   discontinuous.  MADS survives a jump (that is its ground, `MADS.H:38-43`);
    `sqp` and `interiorPoint`, which difference F, do not.
 2. **It has kinks** where the inner active set changes (a bound of an
    efficiency, the purity constraint going slack).  Continuous, not
@@ -899,14 +899,14 @@ Rules:
   start.
 * **The inner problem starts from its DECLARED start at every evaluation**,
   never from the previous evaluation's optimum: otherwise F(x) depends on
-  the order of the evaluations, the cache (`MADS.cpp:147-149`) is wrong and
+  the order of the evaluations, the cache (`MADS.cpp:144-146`) is wrong and
   the contract of A.4 is void.  (Under the pool this holds by construction;
   it is stated because the serial builds have no such protection.)
 * **What the unit returns when the inner problem fails**: NOT the
   un-optimised design, not the last iterate dressed as a result.  The unit's
   `solve` returns not converged with the inner status by name ("inner
   optimisation: locally infeasible" / "iteration limit" / "restoration
-  failed" — the names of `InteriorPoint.H:51-60`).  For a plain run that is
+  failed" — the names of `InteriorPoint.H:82-91`).  For a plain run that is
   exit 1.  For an outer evaluation it is a failed evaluation through the
   path that exists (`OptimizationDriver.cpp:799-800`): h = +inf under MADS.
 * **The outer method is checked**: `sqp` or `interiorPoint` over a flowsheet
@@ -937,7 +937,7 @@ residuals of the group's units concatenated, the links removed by column
 identity, one sparse Jacobian assembled from the units' entries, solved by
 the SAME `newtonND` contract (globalisation, audits, announced bounds) with a
 sparse linear solve (`src/solver/SparseLU.H` exists; `newtonND` has dense and
-block-tridiagonal paths only, `NewtonND.H:157-203`).  Start: the units'
+block-tridiagonal paths only, `NewtonND.H:181-203`).  Start: the units'
 sequential solution — the group is a REFINEMENT of a converged sweep, as the
 full MESH is a refinement of its constant-molal-overflow seed
 (`DistillationColumn.cpp:6165-6168`).
@@ -1055,7 +1055,7 @@ C.2 has no slice: it waits for the decision.
 8. **The default thread count when `threads` is absent**: the project rule
    capped at 4 (proposed) or 1 (nothing concurrent unless written)?
 9. **The claim "the parent is single-threaded at fork"** was read at two
-   pools (`ParallelFor.cpp:124-128`, `NewtonND.cpp:276-289`); the reviewer
+   pools (`ParallelFor.cpp:124-126`, `NewtonND.cpp:276-292`); the reviewer
    should look for a third (a detached thread, a library) that this reading
    missed.
 10. **Monotone efficiencies** (B.6) remove the symmetry but also forbid a
