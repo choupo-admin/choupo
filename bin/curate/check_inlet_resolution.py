@@ -514,6 +514,7 @@ WHAT THIS DOES NOT CHECK, said plainly:
     (`ThermoPackage::Kvec` dereferenced a null EoS handle); the refusal that
     replaced the crash is not fired by this gate.
 """
+from _column_sources import COLUMN_SOURCES   # C566 S3
 import os
 import pathlib
 import re
@@ -1255,7 +1256,10 @@ def main() -> int:
         # (i1) SOURCE: every inlet-vf reader goes through the one home, and
         #  none keeps a bare `vf` read beside it.
         for rel in INLET_READERS:
-            src = strip_comments((UNITS / rel).read_text())
+            #  C566 S3: the column is a file SET (bin/curate/_column_sources.py)
+            src = strip_comments(COLUMN_SOURCES.read_text()
+                                 if rel == "distillation/DistillationColumn.cpp"
+                                 else (UNITS / rel).read_text())
             if not re.search(r"\bresolvedInletVaporFraction\s*\(", src):
                 fail.append(
                     f"(i1) {rel} no longer reads its inlet through "

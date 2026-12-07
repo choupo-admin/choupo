@@ -81,7 +81,7 @@ ROOT = Path(__file__).resolve().parents[2]
 BIN = ROOT / "build" / "linux64Gcc" / "choupoSolve"
 BASE = ROOT / "tutorials" / "steady" / "flash" / "flash01_benzene_toluene"
 MAIN = ROOT / "src" / "applications" / "choupoSolve" / "main.cpp"
-COLUMN = ROOT / "src" / "unitOperations" / "distillation" / "DistillationColumn.cpp"
+from _column_sources import COLUMN_SOURCES as COLUMN   # C566 S3: the column is a file SET now
 FLASH20 = ROOT / "tutorials" / "steady" / "flash" / "flash20_ethanol_water_pcsaft"
 FLOOR = 200.0
 

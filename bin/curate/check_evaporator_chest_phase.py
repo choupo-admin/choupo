@@ -275,7 +275,7 @@ import case_records   # noqa: E402  (C413: a pinned case carries no record copy)
 
 ROOT = Path(__file__).resolve().parents[2]
 EVAP = ROOT / "src" / "unitOperations" / "heatTransfer" / "Evaporator.cpp"
-COLUMN = ROOT / "src" / "unitOperations" / "distillation" / "DistillationColumn.cpp"
+from _column_sources import COLUMN_SOURCES as COLUMN   # C566 S3: the column is a file SET now
 SHARED = ROOT / "src" / "unitOperations" / "flash" / "StreamEquilibrium.H"
 
 #  The fixture's components come from a shipped case's `constant/` tree, read
