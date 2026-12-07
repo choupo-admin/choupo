@@ -640,5 +640,105 @@ ColumnReaction readColumnReaction(const DictPtr& dict, const ThermoPackage& ther
     return r;
 }
 
+void refuseDeclaredColumnKeys(const DictPtr& dict, const ThermoPackage& thermo,
+                              const ColumnSpec& spec)
+{
+    const DictPtr& operDict = spec.operDict;
+    //  The Newton: ONE home for the choice (operation `newton`, solverDict `lineSearch`).
+    std::string newtonWord = operDict->lookupWordOrDefault("newton", "bounded");
+    if (newtonWord != "bounded" && newtonWord != "legacy")
+        throw std::runtime_error("DistillationColumn(simultaneous): operation"
+            " `newton` must be `bounded` (default) or `legacy`, got '"
+            + newtonWord + "'");
+    if (dict->found("lineSearch"))
+    {
+        if (operDict->found("newton"))
+            throw std::runtime_error("DistillationColumn(simultaneous): both"
+                " operation `newton " + newtonWord + ";` and solverDict"
+                " `lineSearch " + dict->lookupWord("lineSearch") + ";` are"
+                " declared.  They are ONE choice (armijo = newton bounded,"
+                " none = newton legacy): declare it once.");
+        const std::string ls = dict->lookupWord("lineSearch");
+        if (ls != "armijo" && ls != "none")
+            throw std::runtime_error("DistillationColumn(simultaneous): solverDict"
+                " `lineSearch` must be `armijo` (default) or `none` (the legacy"
+                " Newton), got '" + ls + "'");
+        newtonWord = (ls == "none") ? "legacy" : "bounded";
+    }
+    const bool meshBoxed = (newtonWord != "legacy");
+
+    const std::string seedWord = operDict->lookupWordOrDefault("seed", "default");
+    if (seedWord != "default" && seedWord != "thermodynamic")
+        throw std::runtime_error("DistillationColumn '" + dict->name() + "': operation"
+            " `seed` must be `default` or `thermodynamic`, got '" + seedWord + "'.");
+
+    if (meshBoxed && (dict->found("maxStepT") || dict->found("maxStepX")))
+    {
+        const scalar mT = dict->found("maxStepT")
+            ? dict->lookupScalar("maxStepT")
+            : std::numeric_limits<scalar>::infinity();
+        const scalar mX = dict->found("maxStepX")
+            ? dict->lookupScalar("maxStepX")
+            : std::numeric_limits<scalar>::infinity();
+        if (!(mT > 0.0))
+            throw std::runtime_error("DistillationColumn(simultaneous):"
+                " solverDict `maxStepT` must be > 0 K, got "
+                + std::to_string(mT));
+        if (!(mX > 0.0))
+            throw std::runtime_error("DistillationColumn(simultaneous):"
+                " solverDict `maxStepX` must be > 0, got "
+                + std::to_string(mX));
+    }
+    if (!meshBoxed && (dict->found("maxStepT") || dict->found("maxStepX")))
+        throw std::runtime_error("DistillationColumn(simultaneous): solverDict"
+            " maxStepT / maxStepX cap the bounded Newton's step and are not"
+            " read by the legacy Newton (`newton legacy;` / `lineSearch none;`);"
+            " a declared cap nothing reads is refused.");
+
+    const std::string jacWord = dict->lookupWordOrDefault("jacobian", "auto");
+    if (jacWord != "auto" && jacWord != "fd" && jacWord != "analytic")
+        throw std::runtime_error("DistillationColumn(simultaneous): solverDict"
+            " `jacobian` must be auto, fd or analytic, got '" + jacWord + "'");
+
+    //  The pseudoTransient block: its keys and ranges, then the non-reactive restriction.
+    if (dict->found("pseudoTransient"))
+    {
+        DictPtr pd = dict->subDict("pseudoTransient");
+        static const char* const known[] = {"Co0", "maxCo", "growthMax", "serExponent",
+            "nOuterCorrectors", "maxSteps", "handOffTol", "acceptRatio", "maxRejected"};
+        for (const auto& k : pd->keys())
+        {
+            bool ok = false;
+            for (const char* kk : known) ok = ok || k == kk;
+            if (!ok)
+                throw std::runtime_error("DistillationColumn '" + dict->name()
+                    + "': pseudoTransient { " + k + " } is not a key the column reads"
+                      " (Co0, maxCo, growthMax, serExponent, nOuterCorrectors,"
+                      " maxSteps, handOffTol, acceptRatio, maxRejected)");
+        }
+        const struct { const char* key; scalar lo; } ranges[] = {
+            {"Co0", 0.0}, {"maxCo", 0.0}, {"growthMax", 1.0}, {"serExponent", 0.0},
+            {"nOuterCorrectors", 0.0}, {"maxSteps", 0.0}, {"handOffTol", 0.0},
+            {"acceptRatio", 0.0}, {"maxRejected", -1.0}};
+        for (const auto& r : ranges)
+            if (pd->found(r.key))
+            {
+                const scalar v = pd->lookupScalar(r.key);
+                if (!(v > r.lo))
+                    throw std::runtime_error("DistillationColumn '" + dict->name()
+                        + "': pseudoTransient { " + r.key + " } must be > " + std::to_string(r.lo)
+                        + ", got " + std::to_string(v));
+            }
+        if (spec.rx.reactive)
+            throw std::runtime_error("DistillationColumn '" + dict->name()
+                + "': pseudoTransient is wired for the non-reactive CMO simultaneous MESH"
+                  " only (P1); it is refused on a reactive column");
+    }
+
+    if (spec.twoLiq && (spec.rx.reactive || thermo.hasReactiveEquilibrium()))
+        throw std::runtime_error("DistillationColumn '" + dict->name() + "': `liquidPhases two;` is not"
+            " combined with a reacting column (the reactive equilibrium rows of a split stage are not built).");
+}
+
 }   // namespace columnInternal
 }   // namespace Choupo

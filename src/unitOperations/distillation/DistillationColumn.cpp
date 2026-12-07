@@ -796,6 +796,10 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     auto operDict = dict->subDict("operation");
     ColumnSpec spec = readColumnSpec(dict, thermo, verbosity, companion("condenser"),
         [&]() { return readDecanter(operDict, dict->name(), thermo); }, decanterR_);
+    //  C566 S4b: the reaction block is read here too, and every refusal that depends on the
+    //  declaration alone is raised BEFORE the first feed is priced or a line printed.
+    spec.rx = readColumnReaction(dict, thermo, spec.fullMeshWord);
+    refuseDeclaredColumnKeys(dict, thermo, spec);
     const bool&        fullMeshWord = spec.fullMeshWord;
     const scalar&      EmvMesh = spec.EmvMesh;
     const bool&        murphreeMesh = spec.murphreeMesh;
@@ -1062,7 +1066,6 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     //  The reaction HEAT is NOT fed back into the CMO flows: this is the honest
     //  bubble-point SCREENING model for reactive distillation; the full energy
     //  coupling is the deferred full-MESH step.
-    spec.rx = readColumnReaction(dict, thermo, fullMeshWord);
     ColumnReaction& rxs = spec.rx;
     const sVector& nu = rxs.nu;
     std::vector<std::size_t>& rxStages = rxs.rxStages;
@@ -1326,25 +1329,13 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     //  (armijo = bounded, none = legacy); a case declares it ONCE, and both
     //  at once is refused.  The block's keys reach `dict` through
     //  buildAugmentedDict, so they are read here as top-level entries.
+    //  (C566 S4b: the word's refusals -- not bounded|legacy, both homes declared,
+    //  lineSearch not armijo|none -- are raised in refuseDeclaredColumnKeys at read time.)
     std::string newtonWord =
         operDict->lookupWordOrDefault("newton", "bounded");
-    if (newtonWord != "bounded" && newtonWord != "legacy")
-        throw std::runtime_error("DistillationColumn(simultaneous): operation"
-            " `newton` must be `bounded` (default) or `legacy`, got '"
-            + newtonWord + "'");
     if (dict->found("lineSearch"))
     {
-        if (operDict->found("newton"))
-            throw std::runtime_error("DistillationColumn(simultaneous): both"
-                " operation `newton " + newtonWord + ";` and solverDict"
-                " `lineSearch " + dict->lookupWord("lineSearch") + ";` are"
-                " declared.  They are ONE choice (armijo = newton bounded,"
-                " none = newton legacy): declare it once.");
         const std::string ls = dict->lookupWord("lineSearch");
-        if (ls != "armijo" && ls != "none")
-            throw std::runtime_error("DistillationColumn(simultaneous): solverDict"
-                " `lineSearch` must be `armijo` (default) or `none` (the legacy"
-                " Newton), got '" + ls + "'");
         newtonWord = (ls == "none") ? "legacy" : "bounded";
         if (verbosity >= 1)
             std::cout << "  [solver] column Newton: lineSearch " << ls
@@ -1741,9 +1732,6 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     //  returned NOT converged (below, once per Newton phase), never the
     //  default.  A declared `stageProfile` wins over both.
     const std::string seedWord = operDict->lookupWordOrDefault("seed", "default");
-    if (seedWord != "default" && seedWord != "thermodynamic")
-        throw std::runtime_error("DistillationColumn '" + dict->name() + "': operation"
-            " `seed` must be `default` or `thermodynamic`, got '" + seedWord + "'.");
     const bool seedThermoAsked = (seedWord == "thermodynamic");
     sVector seedFeedFlow(n, 0.0);                  // the feeds' component flows, [kmol/s]
     if (reactive)                                  // the blended composition the default seed uses
@@ -1955,14 +1943,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             const scalar mX = dict->found("maxStepX")
                 ? dict->lookupScalar("maxStepX")
                 : std::numeric_limits<scalar>::infinity();
-            if (!(mT > 0.0))
-                throw std::runtime_error("DistillationColumn(simultaneous):"
-                    " solverDict `maxStepT` must be > 0 K, got "
-                    + std::to_string(mT));
-            if (!(mX > 0.0))
-                throw std::runtime_error("DistillationColumn(simultaneous):"
-                    " solverDict `maxStepX` must be > 0, got "
-                    + std::to_string(mX));
+            //  (maxStepT / maxStepX > 0 is refused at read time, refuseDeclaredColumnKeys.)
             opts.maxStep.assign(nU, std::numeric_limits<scalar>::infinity());
             for (std::size_t j = 0; j < N; ++j)
             {
@@ -1976,11 +1957,6 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                           << "\n";
         }
     }
-    if (!meshBoxed && (dict->found("maxStepT") || dict->found("maxStepX")))
-        throw std::runtime_error("DistillationColumn(simultaneous): solverDict"
-            " maxStepT / maxStepX cap the bounded Newton's step and are not"
-            " read by the legacy Newton (`newton legacy;` / `lineSearch none;`);"
-            " a declared cap nothing reads is refused.");
 
     //  THE MESH JACOBIAN IS BLOCK-TRIDIAGONAL, AND THE SOLVER IS TOLD SO.
     //  Stage j's residual sees only stages j-1, j, j+1 (measured on the
@@ -2012,9 +1988,6 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     //  applies and says so.  The first iteration's dense FD audit still
     //  measures the analytic bands against finite differences.
     const std::string jacWord = dict->lookupWordOrDefault("jacobian", "auto");
-    if (jacWord != "auto" && jacWord != "fd" && jacWord != "analytic")
-        throw std::runtime_error("DistillationColumn(simultaneous): solverDict"
-            " `jacobian` must be auto, fd or analytic, got '" + jacWord + "'");
     long analyticPackageEvals = 0;
     std::mutex analyticCountLock;
     std::string analyticWhyNot;
@@ -2626,29 +2599,15 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     {
         solver::PTOptions& o = ptOpt;
         DictPtr pd = ptAsked ? dict->subDict("pseudoTransient") : DictPtr();
-        static const char* const known[] = {"Co0", "maxCo", "growthMax", "serExponent",
-            "nOuterCorrectors", "maxSteps", "handOffTol", "acceptRatio", "maxRejected"};
-        if (pd)
-            for (const auto& k : pd->keys())
-            {
-                bool ok = false;
-                for (const char* kk : known) ok = ok || k == kk;
-                if (!ok)
-                    throw std::runtime_error("DistillationColumn '" + dict->name()
-                        + "': pseudoTransient { " + k + " } is not a key the column reads"
-                          " (Co0, maxCo, growthMax, serExponent, nOuterCorrectors,"
-                          " maxSteps, handOffTol, acceptRatio, maxRejected)");
-            }
+        //  (the block's unknown keys and out-of-range values are refused at read time,
+        //  refuseDeclaredColumnKeys; a default is in range by construction.)
         std::ostringstream tb;
         auto rd = [&](const char* k, scalar def, scalar lo) -> scalar
         {
             scalar v = def;
             const bool decl = pd && pd->found(k);
             if (decl) v = pd->lookupScalar(k);
-            if (!(v > lo))
-                throw std::runtime_error("DistillationColumn '" + dict->name()
-                    + "': pseudoTransient { " + k + " } must be > " + std::to_string(lo)
-                    + ", got " + std::to_string(v));
+            (void)lo;
             tb << (tb.tellp() > 0 ? ", " : "") << k << " " << v << (decl ? " (declared)" : " (default)");
             return v;
         };
@@ -2663,10 +2622,6 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         o.maxRejected = static_cast<int>(rd("maxRejected", o.maxRejected, -1.0));
         ptTable = tb.str();
     }
-    if (ptAsked && reactive)
-        throw std::runtime_error("DistillationColumn '" + dict->name()
-            + "': pseudoTransient is wired for the non-reactive CMO simultaneous MESH"
-              " only (P1); it is refused on a reactive column");
     //  Runs the march from `uStart`, announces it, then polishes with today's
     //  Newton (cmoPhases) from the hand-off point.  `rung` names the caller.
     auto ptSolve = [&](const sVector& uStart, const std::string& rung, bool explicitAsk) -> solver::NDResult
@@ -3149,9 +3104,6 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         else std::fill(splitIn.begin(), splitIn.end(), static_cast<char>(0));
     };
     const auto conv_or_ok = [](bool ran, bool conv) { return ran && conv; };
-    if (twoLiq && (reactive || thermo.hasReactiveEquilibrium()))
-        throw std::runtime_error("DistillationColumn '" + dict->name() + "': `liquidPhases two;` is not"
-            " combined with a reacting column (the reactive equilibrium rows of a split stage are not built).");
     auto twoLiquidSolve = [&](std::size_t mvB, sVector& wBase, const solver::NDOptions& obase,
                               const std::function<sVector(const sVector&, const SplitCtx&)>& resBase,
                               bool& converged, const std::string& modelName,

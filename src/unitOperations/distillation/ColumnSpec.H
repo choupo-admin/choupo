@@ -117,6 +117,13 @@ ColumnSpec readColumnSpec(const DictPtr& dict, const ThermoPackage& thermo, int 
 ColumnReaction readColumnReaction(const DictPtr& dict, const ThermoPackage& thermo,
                                   bool fullMeshWord);
 
+//  C566 S4b: the refusals that depend on nothing but the declared dictionary and the
+//  reaction block (the Newton word, the seed word, the step caps, the Jacobian word,
+//  the pseudoTransient block, two liquids with a reaction).  Called right after
+//  readColumnReaction, so a refused column says so before any work is printed.
+void refuseDeclaredColumnKeys(const DictPtr& dict, const ThermoPackage& thermo,
+                              const ColumnSpec& spec);
+
 }   // namespace columnInternal
 }   // namespace Choupo
 
