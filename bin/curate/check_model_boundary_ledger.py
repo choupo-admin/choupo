@@ -31,7 +31,7 @@ THE FIVE ARMS, each probed through the real binary.
 
   A3  THE REMAINING RESIDUAL DECIDES, UNDER THE DECLARED CRITERIA.  With
       the step accounted, basis01's transporter closes at 100 % and raises
-      no alarm, while its RAW closure of 92.54 % is still printed.  Declare
+      no alarm, while its RAW closure (90.55 % since C631) is still printed.  Declare
       `modelBoundaryClosure { tolerance 1e-30; }` in the case's solverDict
       and the same step is REFUSED: nothing is credited, the remaining
       residual goes back to the raw one, and the alarm returns.  The
@@ -292,9 +292,9 @@ def main() -> int:
                 failures.append("A1: the step is zero on the case the ruling"
                                 " was measured from -- nothing is being"
                                 " accounted")
-            if not near(raw, -2.9706, 1.0e-3):
+            if not near(raw, -3.7795, 1.0e-3):
                 failures.append("A1: the raw imbalance moved: %s kW, expected"
-                                " -2.9706 kW" % raw)
+                                " -3.7795 kW" % raw)
             # the same three, in the CSV, agreeing with the JSON
             try:
                 if not near(float(t["raw_imbalance_kW"]), raw, 1.0e-3) \
@@ -362,12 +362,17 @@ def main() -> int:
         #  read 37.0149 / 40.0000 kW and -2.9851 kW; they moved to 37.0294 and
         #  -2.9706 kW on 2026-11-16 -- the aqueous world prices water's vapour
         #  through the H2O(g) record, now derived from the IAPWS curve.)
+        #  On 2026-12-07 they moved to 36.2205 kW, -3.7795 kW and 90.55 %:
+        #  C631 puts the heat of the aqueous reactions in the reactive
+        #  package's enthalpy, and the transporter row's aqueousReactions_kW
+        #  (-0.8084 kW) is the whole move of the raw imbalance (-0.8089 kW);
+        #  the step still accounts all of it (adjusted closure 100 %).
         try:
-            if not near(float(t["dH_kW"]), 37.0294, 1.0e-3) \
+            if not near(float(t["dH_kW"]), 36.2205, 1.0e-3) \
                or not near(float(t["energy_items_kW"]), 40.0, 1.0e-3) \
-               or not near(float(t["energy_closure_pct"]), 92.57, 0.05):
+               or not near(float(t["energy_closure_pct"]), 90.55, 0.05):
                 failures.append("A3: the RAW closure figures the ruling named"
-                                " are gone: expected dH 37.0294 and items"
+                                " are gone: expected dH 36.2205 and items"
                                 " 40.0000 on the transporter row")
         except (KeyError, ValueError):
             failures.append("A3: the RAW closure columns are unreadable")
