@@ -67,7 +67,7 @@ import {
 
 import { useStore } from "../state/store.js";
 import { dutyFixed } from "../case/resultUnits.js";
-import { dutyLabel, formatDuty, formatSig } from "../state/displayUnits.js";
+import { dutyLabel, formatDuty, formatSig, kToDisplay, paToDisplay, pressureLabel, temperatureLabel } from "../state/displayUnits.js";
 import { SortTh, useSortable } from "./SortableTable.js";
 import { massBalance } from "../case/balances.js";
 import { annualUtilitiesLine } from "../case/annualBasis.js";
@@ -1146,6 +1146,7 @@ function SheetView({ sheet, path, designFiles }: { sheet: DesignSheet; path: str
 //  (T in K, P in Pa, F in kmol/s, mdot in kg/s).  A key the sheet does not
 //  carry is UNDEFINED and drawn as a dash -- never zero.
 function PortTable({ label, ports }: { label: string; ports: DesignPort[] }) {
+  const dp = useStore((st) => st.displayPrefs);   // C640: T and P follow the preferences
   if (ports.length === 0) return null;
   const cell = (v: number | undefined, f: (x: number) => string) =>
     v === undefined ? "—" : f(v);
@@ -1153,7 +1154,7 @@ function PortTable({ label, ports }: { label: string; ports: DesignPort[] }) {
     <Table withTableBorder fz="sm" ff="monospace" w="auto">
       <Table.Thead><Table.Tr>
         <Table.Th>{label}</Table.Th><Table.Th>stream</Table.Th><Table.Th>bc</Table.Th>
-        <Table.Th ta="right">T (K)</Table.Th><Table.Th ta="right">P (bar)</Table.Th>
+        <Table.Th ta="right">T ({temperatureLabel(dp.temperature)})</Table.Th><Table.Th ta="right">P ({pressureLabel(dp.pressure)})</Table.Th>
         <Table.Th ta="right">F (kmol/h)</Table.Th><Table.Th ta="right">ṁ (kg/h)</Table.Th>
         <Table.Th ta="right">vf</Table.Th>
       </Table.Tr></Table.Thead>
@@ -1163,8 +1164,8 @@ function PortTable({ label, ports }: { label: string; ports: DesignPort[] }) {
             <Table.Td c="dimmed">{p.key}</Table.Td>
             <Table.Td>{p.global || "—"}</Table.Td>
             <Table.Td c="dimmed">{p.bc || "—"}</Table.Td>
-            <Table.Td ta="right">{cell(p.T, (x) => x.toFixed(2))}</Table.Td>
-            <Table.Td ta="right">{cell(p.P, (x) => (x / 1e5).toFixed(3))}</Table.Td>
+            <Table.Td ta="right">{cell(p.T, (x) => kToDisplay(x, dp.temperature).toFixed(2))}</Table.Td>
+            <Table.Td ta="right">{cell(p.P, (x) => formatSig(paToDisplay(x, dp.pressure), 4))}</Table.Td>
             <Table.Td ta="right">{cell(p.F, (x) => (x * 3600).toFixed(3))}</Table.Td>
             <Table.Td ta="right">{cell(p.mdot, (x) => (x * 3600).toFixed(1))}</Table.Td>
             <Table.Td ta="right">{cell(p.vapourFraction, (x) => x.toFixed(3))}</Table.Td>
