@@ -28,10 +28,11 @@ import { MantineProvider } from "@mantine/core";
 import { describe, expect, it } from "vitest";
 
 import {
-  PATENT_SOURCES, addMonthsIso, curveOf, defaultCurves, defaultInputs,
-  originatorVolume, pasteBlock, readCurve, readStep, runModel, scenarios,
+  CASE_DECLARED_PRICE_EUR, ENGINE_FACTS, PATENT_SOURCES, addMonthsIso, curveOf, defaultCurves,
+  defaultInputs, discountedMeanPrice, engineYears, equivalentPriceFactor, fallingPv, fullRevenue,
+  originatorVolume, pasteBlock, pvOfRevenue, ratioOfYear, readCurve, readStep, runModel, scenarios,
 } from "../src/ui/methods/patentExpiryMath.js";
-import { PATENT_LIMITS, PATENT_STEPS } from "../src/ui/methods/patentExpiryLesson.js";
+import { PATENT_LIMITS, PATENT_OPENING, PATENT_QUIZ, PATENT_STEPS } from "../src/ui/methods/patentExpiryLesson.js";
 import { PatentExpiryTool } from "../src/ui/methods/PatentExpiryTool.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 
@@ -225,6 +226,68 @@ describe("the model against hand arithmetic", () => {
   });
 });
 
+describe("the engine's side of the ramp-up and the single price", () => {
+  it("each fact names a line of EconomicsPass.cpp that holds its needle", () => {
+    for (const f of Object.values(ENGINE_FACTS)) {
+      const lines = read(f.file).split("\n");
+      expect(lines[f.line - 1] ?? "", f.says).toContain(f.needle.split("(")[0]!.trim().slice(0, 18));
+      expect(read(f.file)).toContain(f.needle);
+    }
+  });
+  it("the case's declared price per tablet is its price per kg times the tablet mass", () => {
+    near(5513.8 * 0.00072546, CASE_DECLARED_PRICE_EUR, 1e-4);
+  });
+  // engine-shaped rows: the ammonia case's ramp 0.6, 0.85, then full production, i = 0.10
+  const rows = [-2, -1, 0, 1, 2, 3, 4].map((year) => ({
+    year, revenue: year < 1 ? 0 : 100 * (year === 1 ? 0.6 : year === 2 ? 0.85 : 1),
+    discountFactor: Math.pow(1.1, -year), productionFraction: year < 1 ? 0 : year === 1 ? 0.6 : year === 2 ? 0.85 : 1,
+  }));
+  const ys = engineYears(rows);
+  it("operating years only, the full-production revenue from the first full year", () => {
+    expect(ys.map((y) => y.t)).toEqual([1, 2, 3, 4]);
+    near(fullRevenue(ys), 100);
+  });
+  it("the equivalent price reproduces the present value of the falling revenue", () => {
+    const ratios = [0.46, 0.335, 0.21];
+    const f = equivalentPriceFactor(ys, ratios);
+    near(ratioOfYear(ratios, 9), 0.21);
+    // the engine at one price f x p0 gives f x PV at p0; the falling price gives fallingPv
+    near(f * pvOfRevenue(ys), fallingPv(ys, fullRevenue(ys), ratios), 1e-12);
+  });
+  it("discountedMeanPrice: the Problems' 2-year example and the identity of its definition", () => {
+    near(discountedMeanPrice([2, 4], [6, 3], 0.1), 20.826446280991735 / 5.123966942148760, 1e-12);
+    expect(discountedMeanPrice([2, 4], [6, 3], 0.1)).toBeGreaterThan(4.0);
+    expect(discountedMeanPrice([2, 4], [6, 3], 0.1)).toBeLessThan(4.1);
+  });
+  it("the model's own p* equals discountedMeanPrice on its rows", () => {
+    const m = runModel(defaultInputs());
+    near(discountedMeanPrice(m.rows.map((r) => r.soldTablets), m.rows.map((r) => r.price), 0.1), m.pasteTabletPrice, 1e-12);
+  });
+});
+
+describe("the answers of the numerical problems", () => {
+  const q = (id: string) => PATENT_QUIZ.find((x) => x.id === id)!;
+  it("V_0 = 500e6 / 10 = 50 million tablets", () => {
+    expect(q("volume-v0").options[q("volume-v0").correct]).toContain("50 million");
+    near(500e6 / 10, 50e6);
+  });
+  it("share in market year 2: 48 x (0.30 + 0.45)/2 / 3 = 6.0 million", () => {
+    expect(q("share-year-two").options[q("share-year-two").correct]).toContain("6.0 million");
+    near(48 * ((0.30 + 0.45) / 2) / 3, 6.0);
+  });
+  it("PV at the first entry: 100 / 1.1^2 = 82.64", () => {
+    expect(q("pv-first-entry").options[q("pv-first-entry").correct]).toContain("82.6");
+    near(100 / 1.21, 82.6446, 1e-5);
+  });
+  it("p* of the two-year example is 4.06", () => {
+    expect(q("pstar-two-years").options[q("pstar-two-years").correct]).toContain("4.06");
+    near(discountedMeanPrice([2, 4], [6, 3], 0.1), 4.065, 1e-3);
+  });
+  it("the correct option is not always in the same position", () => {
+    expect(new Set(PATENT_QUIZ.map((x) => x.correct)).size).toBeGreaterThanOrEqual(3);
+  });
+});
+
 describe("the calendar", () => {
   it("3 Dec 2035 + 7 months (EC 2009's average gap) is 3 Jul 2036", () => {
     expect(addMonthsIso("2035-12-03", 7)).toBe("2036-07-03");
@@ -240,10 +303,23 @@ describe("the rendered page", () => {
   const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(PatentExpiryTool)));
   const s = runModel(defaultInputs());
 
-  it("says first that it is not a freedom-to-operate analysis and names the dossier section", () => {
-    expect(html).toContain("data-not-fto");
+  it("states that the chapter is not a freedom-to-operate analysis and names the dossier section", () => {
+    expect(PATENT_OPENING).toContain("not a freedom-to-operate analysis");
     expect(html).toContain("not a freedom-to-operate analysis");
     expect(html).toContain("section 3.6");
+  });
+  it("is a handbook chapter: eight examples, the engine's two among them, and the problems", () => {
+    for (let n = 1; n <= 8; n++) expect(html).toContain(`data-example="${n}"`);
+    expect(html).toContain("data-engine=\"ramp\"");
+    expect(html).toContain("data-engine=\"price\"");
+    expect(html).toContain("Problems");
+  });
+  it("addresses no reader: no you or your in the lesson, the opening or the quiz", () => {
+    const text = [PATENT_OPENING, ...PATENT_STEPS.flatMap((x) => [x.title, x.body, ...(x.derivation ?? []).map((d) => d.step)]),
+      ...PATENT_QUIZ.flatMap((q) => [q.q, q.feedback, ...q.options]), ...PATENT_LIMITS.map((l) => l.body)].join(" ");
+    expect(text).not.toMatch(/\b[Yy]ou(r|rs|rself)?\b/);
+    const shown = html.replace(/<style[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, " ");
+    expect(shown).not.toMatch(/\b[Yy]ou(r|rs|rself)?\b/);
   });
   it("shows a row per operating year and the numbers it computed", () => {
     for (const r of s.rows) expect(html).toContain(`data-year-row="${r.j}"`);
@@ -273,7 +349,7 @@ describe("the rendered page", () => {
 });
 
 describe("the lesson and the registry", () => {
-  it("the registry entry is a live notes page with the three origins and the economics anchor", () => {
+  it("the registry entry is a live notes page with its origins and the economics anchor", () => {
     const t = METHOD_TOOLS.find((x) => x.id === "patent-expiry")!;
     expect(t.status).toBe("live"); expect(t.kind).toBe("notes");
     expect(t.discipline).toBe("Process design & economics");
