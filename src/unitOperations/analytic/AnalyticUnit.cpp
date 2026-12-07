@@ -152,7 +152,7 @@ void printSensitivities(std::ostream& os, const AnalyticUnit& u,
         os << (c ? ", " : " ") << s.columnNames[c]
            << (u.derivativeOf(nS + c) == Derivative::analytic ? " [a]" : " [fd]");
     os << ")\n";
-    os << std::setprecision(6);
+    os << std::right << std::setprecision(6);
     const std::vector<std::string> oNames = u.outletNames();
     for (std::size_t o = 0; o < s.nOutlets; ++o)
     {
