@@ -2870,6 +2870,32 @@ and two limits are held: Fair's mist-flow mass flux and Palen's critical heat fl
 \end{tutgolden}
 
 \clearpage
+\tutentry{column33\_reflux\_return\_cmo}{tutorials/steady/distillation/column33\_reflux\_return\_cmo}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column01) at (0.0,-0.0) {\textbf{column01}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(column01.west)+(-1.05,0.00)$) -- ($(column01.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column01.east)+(0,-0.17)$) -- ($(column01.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column01.east)+(0,0.17)$) -- ($(column01.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Reflux returned to stage 4 by a share (benzene/toluene; equals the 12-stage column, an identity)}
+\begin{tutnarrative}
+WHAT IT IS. column02's benzene/toluene column (15 stages, feed on stage 8, R = 2, D = 50 kmol/h, 1 atm, `model simultaneous;`) with ONE change: the reflux is returned to stage 4 instead of stage 1,
+
+refluxReturn ( \{ stage 4; share 1; \} );
+
+Stages 1-3 then receive no liquid. They are DRY: L = 0 on them, the vapour passes through unchanged (y, T and x equal to stage 4's), and the column works as if it had 15 - 3 = 12 stages. The run prints the shares, the dry stages and the active stage count N - sum\_k k c\_k = 12 (k counted from 0 at stage 1; Kraemer et al. 2009, eq. 12).
+
+THE TARGET IS AN IDENTITY, not a number from a paper. This column must equal a 12-stage column with its feed on stage 5 (column02 with `nStages 12; feedStage 5;`): the same D, B, both duties, T\_top, T\_bottom, x\_D, x\_B and the same wet-stage profile, to the Newton tolerance. Measured (C587 S-B3a1, this build): KPIs to a relative 7.3e-12, Newton 5 iterations here against 4 on the shorter column. The shares exist so that an optimiser can move the reflux return continuously (relaxed column design); a plain run with one share of 1 is the vertex where the relaxed column becomes a real one.
+
+WHAT TO LOOK AT: the `[shares]` lines under the column header; the profile, where stages 1-3 repeat stage 4; compare with column02 (the same column with the reflux on stage 1: three more stages of rectification, a purer distillate).
+
+Sources: K. Kraemer, S. Kossack, W. Marquardt, "Efficient optimization-based design of distillation processes for homogeneous azeotropic mixtures", Ind. Eng. Chem. Res. 48 (2009) 6749-6764, eqs. 1, 9, 12 (the reflux distributed over candidate stages; the active stage count). Theory Guide, sec:column-reflux-return. Golden `expected` written from this run.
+
+\end{tutnarrative}
+
+\clearpage
 \tutentry{packing01\_schulz\_0p10bar}{tutorials/steady/distillation/packing01\_schulz\_0p10bar}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -13062,13 +13088,6 @@ sensitivity01\_column\_reflux -- the column01 benzene/toluene column (classical 
 \end{tutgolden}
 
 \clearpage
-\tutentry{optim12\_mads\_search}{tutorials/steady/optimisation/optim12\_mads\_search}
-\tutwhat{optim07's problem with the MADS search step on: \code{search quadratic}, measured beside \code{none} and \code{speculative} at seeds 0 to 3}
-\begin{tutnarrative}
-Quadratic models of $V_{\mathrm{strip}}$ and of the purity constraint are fitted on the simulations already done near the best point and minimised on the mesh; one simulation tests the minimiser, and a success skips the poll.  Each iteration prints a \code{search:} line with the model (\code{LS}, \code{MFN}) or the reason for none.  Measured simulations at seeds 0..3: no search 126, 146, 149, 173; speculative 108, 119, 132, 186; quadratic 101, 95, 107, 87; the worst quadratic optimum lies 0.18\,\% above optim06's.  On the analytic HS35 and CB3 problems the quadratic search needed more simulations, so the search stays opt-in (Theory Guide, \code{sec:mads-search}).  The golden was written from the run, not by \code{runTests --record}.
-\end{tutnarrative}
-
-\clearpage
 \tutentry{optim08\_bayesian\_membrane}{tutorials/steady/optimisation/optim08\_bayesian\_membrane}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -13258,6 +13277,39 @@ N2Feed -[N2Boost]-[N2Cooler]-+ +-[MakeupMix]-[MakeupComp1]-[Aftercooler]-+ H2Fee
 TOPOLOGY ONLY. Stream state lives in 0/, one file per stream.
 
 \end{tutnarrative}
+
+\clearpage
+\tutentry{optim12\_mads\_search}{tutorials/steady/optimisation/optim12\_mads\_search}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column01) at (0.0,-0.0) {\textbf{column01}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(column01.west)+(-1.05,0.00)$) -- ($(column01.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column01.east)+(0,-0.17)$) -- ($(column01.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column01.east)+(0,0.17)$) -- ($(column01.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{optim07's problem (stages and reflux, purity on the progressive barrier) with the MADS search step ON: search quadratic, beside none and speculative at seeds 0..3, simulations counted}
+\begin{tutnarrative}
+sensitivity01\_column\_reflux -- the column01 benzene/toluene column (classical Raoult textbook problem, no azeotrope), reused UNCHANGED as the inner problem of a sensitivity sweep: system/outerDict varies units[0].operation.refluxRatio over R = 1.5 .. 5.0 (10 points) and reads T\_top, T\_bottom, x\_D\_LK, x\_B\_HK and V\_strip (the reboiler-duty proxy) -- the classic purity-vs-energy trade-off, one CSV row per R.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{stream}{bottoms}{F}{0.0138888888889}
+\goldrow{stream}{bottoms}{T}{382.835821649}
+\goldrow{stream}{distillate}{F}{0.0138888888889}
+\goldrow{stream}{distillate}{T}{353.655257632}
+\goldrow{stream}{feed}{F}{0.0277777777778}
+\goldrow{stream}{feed}{T}{370}
+\goldrow{kpi}{column01}{B}{0.0138888888889}
+\goldrow{kpi}{column01}{D}{0.0138888888889}
+\goldrow{kpi}{column01}{L\_rect}{0.0402701822917}
+\goldrow{kpi}{column01}{L\_strip}{0.0486801296476}
+\goldrow{kpi}{column01}{Q\_condenser\_kW}{-1699.17569038}
+\goldrow{kpi}{column01}{Q\_reboiler\_kW}{1065.48051187}
+\goldrow{kpi}{column01}{Q\_reboiler\_ownEnvelope\_kW}{1206.00096369}
+\goldrow{kpi}{column01}{R}{2.899453125}
+\goldmore{14}
+\end{tutgolden}
 
 \clearpage
 \tutentry{pareto01\_purity\_energy}{tutorials/steady/optimisation/pareto01\_purity\_energy}

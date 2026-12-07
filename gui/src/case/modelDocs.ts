@@ -497,6 +497,9 @@ const SLOT_MODEL_DEST: Record<string, ModelDest> = {
   //  The feed stage (C560): the chapter that sweeps it and reads the cost of a misplaced feed.
   "distillationColumn.operation.feedStage":                        { guide: "theory", dest: "ch:feed-stage" },
   "distillationColumn.operation.murphreeEfficiency":               { guide: "theory", dest: "sec:murphree-mesh" },
+  //  Reflux and feed shares (C587 S-B3): where the reflux returns, and one feed spread over stages.
+  "distillationColumn.operation.refluxReturn":                     { guide: "theory", dest: "sec:column-reflux-return" },
+  "distillationColumn.operation.feeds.stages":                     { guide: "theory", dest: "sec:column-reflux-return" },
   //  The column's START (C546): `seed thermodynamic;` opens the section that
   //  derives the profile; `seed default;` has no derivation of its own, and what
   //  its reader needs is the seed ladder of the User Guide's practice chapter.

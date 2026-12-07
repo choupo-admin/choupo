@@ -27778,11 +27778,29 @@ CMO Jacobian and the banded differences are switched off and the Newton takes
 dense finite differences, announced at verbosity 2.  The printed active stage
 count is $N - \sum_j j\,c_j$ (reboiler included) and the tray count one less.
 
-\paragraph{Not yet.}  The full MESH (\code{model fullMESH}) rows with shares,
-the partial condenser, the decanter, \code{bottomsRate}/\code{boilupRatio},
-side draws, reaction, Murphree efficiency, two liquids, and the hydraulics
-and sizing of a column with dry stages are refused by name until each is
-built and tested.
+\paragraph{The full MESH with shares.}  Under \code{model fullMESH} the
+same component terms enter the full-MESH rows (the CMO phase that seeds it
+already carries them, so the dry stages start at $L = 0$).  The reflux is
+priced once per trial at the bubble point of the condensed top vapour,
+$h_R = h_L(\yv_D, T_\text{reflux})$, the state in which the stage-0 energy row
+already prices it.  Stage 0 keeps $V_0 = (R+1) D$; its energy row takes
+$c_0 R D h_R$ in place of $R D h_R$.  A receiving stage $j$
+($1 \le j \le N-2$) gains $-c_j R D$ in its total row and $+c_j R D h_R$ in its
+energy row; the reboiler's rows are unchanged.  The Jacobian is taken by dense
+differences, announced.  The removal identity holds here too: on the
+benzene/toluene column of \code{column06\_fullMESH} the reflux returned to
+stage 2 or 4 gives the 14- or 12-stage column's wet-stage $\xv$, $T$, $V$, $L$
+to $2\times10^{-10}$ (stage 2) and $4\times10^{-13}$ (stage 4) relative in $\xv$, and the dry stages
+carry $L$ of order $10^{-17}$ kmol/s.  The Newton then takes 6 iterations
+against the shorter column's 4.
+
+\paragraph{Refused.}  The partial condenser, the decanter,
+\code{bottomsRate}/\code{boilupRatio} (which needs the partial condenser),
+side draws, reaction, Murphree efficiency, two liquids, a feed on a stage
+above the topmost share (it would run up a stage with no liquid), and the
+\code{hydraulics} block (and with it the column sizing, which reads the
+hydraulics' diameter) are refused by name until each is built and tested
+with dry stages.  Every other column model refuses the keys.
 
 \subsection{Wang-Henke bubble-point method}
 

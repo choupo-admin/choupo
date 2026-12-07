@@ -77,6 +77,15 @@ operation { nStages 15; refluxRatio 3.0; distillateRate 42 kmol/h; P 1.01325 bar
 }
 ```
 
+Reflux returned below stage 1, one feed over several stages (simultaneous or fullMESH; total condenser, `refluxRatio` + `distillateRate`, no side draw, reaction, Murphree, decanter, two liquids or `hydraulics {}`: each refused by name):
+```
+operation { nStages 15; refluxRatio 2.0; distillateRate 50 kmol/h; P 1.01325 bar;
+    refluxReturn ( { stage 3; share 0.5; } { stage 4; share 0.5; } );   // absent = all on stage 1; shares in [0,1] sum to 1; never the reboiler
+    feeds ( { stream feed; stages ( { stage 7; share 0.4; } { stage 9; share 0.6; } ); } );   // `stage 8;` stays the short form
+}
+```
+Stages above the topmost share are DRY (L = 0, the vapour passes); a feed there is refused.  A reflux returned whole to stage k+1 equals the column with k fewer stages (column33_reflux_return_cmo).  KPI `nStagesActive` = N - sum_k k c_k (k from 0 at stage 1, reboiler included), published only with shares.  Theory Guide `sec:column-reflux-return`.
+
 Models: `WangHenke` = bubble-point sweep, cheap per pass, hundreds of passes, can fail near azeotropes; `simultaneous` = Newton on the whole column, ~6 iterations, stable through azeotropes; both assume constant molar overflow (CMO: no stage energy balance, so the reboiler duty is a remainder and does not close its own envelope). `fullMESH` carries the stage energy balances: it IS the rigorous MESH (the literature's Naphtali-Sandholm method; reactive columns and `murphreeEfficiency` run on it). CMO suits similar molar latent heats; else `fullMESH` (column30). A CMO run prints a `[model]` line. CMO to `fullMESH`: copy `converged/internalStates/<unit>` to `0/internalStates/<unit>` (or change the word); a cold decanter changes stage-1 physics there: `azeotropic-column.md` §6. `choupo-init0` writes no column seed; one declared interior needs EVERY reader's (`stream-state.md` §7). How-to: User Guide `sec:column-practice`.
 
 DOF: feed, P, nStages, feedStage fixed; `refluxRatio` + (`distillateRate` or `distillateRecovery`) = exactly specified. Both → refused. `distillateRecovery` (single feed only) is the fraction of that component's feed flow reaching the distillate; the engine searches the rate (for recycles).
