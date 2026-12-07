@@ -644,6 +644,7 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   materials: {
     quiz: MATERIALS_QUIZ, quizName: "MATERIALS_QUIZ", lesson: MATERIALS_STEPS, lessonName: "MATERIALS_STEPS",
     file: "src/ui/methods/MaterialsTool.tsx", tool: MaterialsTool,
+    maxQuestions: { n: 14, why: "C535 handbook chapter: the six questions of the earlier page keep their ids, eight numerical problems (wall, allowance, material, cost ratio, creep, PREN, carbon equivalent, weight) are added with their answers" },
   },
   "claus-gibbs": {
     quiz: CLAUS_QUIZ, quizName: "CLAUS_QUIZ", lesson: CLAUS_STEPS, lessonName: "CLAUS_STEPS",
