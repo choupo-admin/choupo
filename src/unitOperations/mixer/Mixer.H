@@ -57,6 +57,7 @@ Description
 #include "unitOperations/UnitOperation.H"
 
 #include <map>
+#include <memory>
 #include <string>
 
 namespace Choupo {
@@ -85,8 +86,16 @@ public:
         return kpis_;
     }
 
+    //  The view the recycle loop reads (C587 S-C1): closed form, kept only
+    //  while the flowsheet records its chain-product tear Jacobian.
+    std::shared_ptr<const analytic::ChainView> chainView() const override
+    {
+        return chainView_;
+    }
+
 private:
     inline static const std::string type_ = "mixer";
+    std::shared_ptr<const analytic::ChainView> chainView_;   // S-C1, kept after solve
     std::vector<ProcessStream>      produced_;
     std::map<std::string, scalar>   kpis_;
 };
