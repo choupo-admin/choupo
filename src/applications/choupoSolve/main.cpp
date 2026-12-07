@@ -76,6 +76,7 @@ Description
 #include "thermo/adsorbent/AdsorbentRegistry.H"
 #include "thermo/utility/UtilityCatalogue.H"
 #include "outerDriver/OuterDriver.H"
+#include "outerDriver/EvaluationPool.H"
 #include "io/DesignSheetWriter.H"
 #include "io/EquipmentListWriter.H"
 #include "postProcessing/layout/PlantLayout.H"
@@ -1549,6 +1550,7 @@ try
                              " sets it)\n";
             }
         }
+        EvaluationPool::setHost("choupoSolve", haveSolutionCtl);   // C587 A.3
         driver->setSimulator     (simulate);
         driver->setFlowsheetDict (flowsheetDict);
         driver->setPostDict      (postDict);   // may be null; drivers that don't need it ignore

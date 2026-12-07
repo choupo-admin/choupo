@@ -118,6 +118,13 @@ public:
     //- True when this process runs bodies in forked children.
     bool forks() const { return forks_; }
 
+    //- What the HOST binary is, set once by its main(): the pool is for
+    //  choupoSolve only (A.3), and `solutionControl { write true; }` refuses
+    //  it.  A binary that never calls setHost is refused by name.
+    static void setHost(const std::string& binary, bool writesInstants);
+    static const std::string& hostBinary();
+    static bool hostWritesInstants();
+
 private:
     Options opts_;
     bool    forks_ = false;

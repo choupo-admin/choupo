@@ -347,6 +347,20 @@ EvaluationPool::EvaluationPool(Options opts) : opts_(std::move(opts))
 #endif
 }
 
+namespace
+{
+std::string g_hostBinary;
+bool        g_hostWrites = false;
+}
+
+void EvaluationPool::setHost(const std::string& binary, bool writesInstants)
+{
+    g_hostBinary = binary;
+    g_hostWrites = writesInstants;
+}
+const std::string& EvaluationPool::hostBinary() { return g_hostBinary; }
+bool EvaluationPool::hostWritesInstants() { return g_hostWrites; }
+
 std::string EvaluationPool::describe() const
 {
     if (!forks_) return "serial: " + why_;
