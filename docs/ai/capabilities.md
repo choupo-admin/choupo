@@ -69,6 +69,7 @@ Section file: https://www.choupo.org/llm/capabilities/numerics-control.md
 - Process control (PID, step response, loops)
 - Dynamics without control (start-up, feed and bleed)
 - Recycles (tear streams)
+- Tear Jacobian as a chain product of unit sensitivities (recycleJacobian chain, analytic tear Jacobian, unit-solve meter)
 
 ## Pharmaceutical (oral solid dose) plant and batch manufacture
 

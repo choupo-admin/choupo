@@ -638,6 +638,20 @@ export function postDictKeyTheoryLink(key: string): string | null {
   return dest ? guideUrl("theoryGuide", dest) : null;
 }
 
+// The solverDict RECYCLE keys whose word chooses a METHOD with a section of
+// its own (C587 S-C1): `recycleJacobian chain;` opens the chain-product tear
+// Jacobian.  A real \label of docs/theoryGuide.tex (recycleKeyTheoryLink test).
+const RECYCLE_KEY_DEST: Record<string, string> = {
+  recycleJacobian: "sec:tear-newton",   // chain product of the units' blocks, the audit, the meter
+};
+
+// The Theory link of a solverDict recycle key, or null for a key with no
+// section of its own.
+export function recycleKeyTheoryLink(key: string): string | null {
+  const dest = RECYCLE_KEY_DEST[key];
+  return dest ? guideUrl("theoryGuide", dest) : null;
+}
+
 // The METHOD an outerDict's optimisation block names (`method sqp;`,
 // `method interiorPoint;`, ...): the Theory Guide section that derives it.
 // Real \labels of docs/theoryGuide.tex.

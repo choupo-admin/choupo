@@ -36,8 +36,11 @@ Description
     implements it.  Since S-B2 the full-MESH column does (ColumnAnalytic),
     and the interface is published in docs/ai/extending.md; it stays
     PROVISIONAL in what S-B2 could not settle: every derivative of the column
-    is a finite difference until C566 step 3, and no consumer (a tear
-    Jacobian, a stack) has read it yet.
+    is a finite difference until C566 step 3.  Its first consumer is the
+    recycle loop (C587 S-C1, `recycleJacobian chain;`): the flash and the
+    full-MESH column hand their d outlet / d inlet to the tear Jacobian as a
+    ChainView (ChainJacobian.H), audited there against the unit differenced
+    alone (Theory Guide sec:tear-newton).
 
     An ADAPTER beside UnitOperation, whose solve() stays the contract of
     every unit; nothing here changes what a unit solves.  A view is of ONE

@@ -146,7 +146,7 @@ of them for completeness' sake would bury the ones worth reading.
 | `process01_reactor_flash` | First two-unit flowsheet (CSTR → flash) |
 | `process02_reactor_hx_flash` | Three units with T propagation |
 | `process02_with_design` | Same flowsheet + `postDict` with sizing + Turton costing |
-| `process03_recycle` | Reactor-separator-recycle with Wegstein on tear stream |
+| `process03_recycle` | Reactor-separator-recycle with Newton on the tear stream (`recycleSolver Wegstein;` to compare). Adding `recycleJacobian chain;` builds the tear Jacobian as the chain product of the units' own blocks (flash view, mixer and splitter in closed form, the CSTR differenced alone): 116 -> 52 unit solves, same answer (Theory Guide `sec:tear-newton`). |
 | `process04_research_workflow` | Case-local `constant/parameters/<model>/<pair>.dat` instead of inline pairs in `thermoPackage` — the "fit-promote" pattern target |
 | `sensitivity01_column_reflux` | `outerDict` sweep, CSV output, R vs V_reboiler |
 | `sensitivity03_status_failed_holes` | `outerDict` sweep through the balance limit: failed rows kept with `status`/`reason`, end-of-sweep summary |

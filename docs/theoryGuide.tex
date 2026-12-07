@@ -48997,6 +48997,100 @@ differs from the one-phase sensitivity by a factor of about six.  Printed
 under the same double switch as the flash (verbosity~3 and
 \code{CHOUPO\_ANALYTIC\_SENSITIVITIES}).
 
+\subsection{The tear Jacobian as a chain product (provisional)}\label{sec:tear-newton}
+
+The Newton on the tears (Section~\ref{ch:newton-tears}) needs
+$\partial G/\partial x$, the derivative of one sweep of the loop with respect
+to the tear variables $x$ (each tear's component flows, $T$ and $P$).  By
+default it differences whole sweeps: one sweep per tear variable and side,
+every unit solved each time.  \code{recycleJacobian chain;} in
+\code{system/solverDict} builds it instead from the units' own derivatives.
+One sweep is run at $x$, and through it the derivative of every stream with
+respect to $x$ is carried FORWARD:
+\begin{equation}
+  S_{\text{tear}} = I, \qquad
+  S_{\text{out}} = \sum_{\text{in}} L_{\text{out},\text{in}}\, S_{\text{in}}, \qquad
+  \frac{\partial G}{\partial x} = S_{\text{tear}}\big|_{\text{end of sweep}},
+\end{equation}
+where $L_{\text{out},\text{in}} = \partial(\text{outlet})/\partial(\text{inlet})$
+is the unit's block at its solved point, in the same $n+2$ stream variables.
+The block comes, unit by unit, from
+\begin{itemize}
+  \item an \textbf{analytic view} (Section~\ref{sec:analytic-unit}): the
+        isothermal flash and the full-MESH column, from their sensitivities
+        $-J_s^{-1}[J_{\text{inlet}}\ J_{\text{design}}]$ (the declared $T$ and
+        $P$ of a flash carry no inlet dependence);
+  \item \textbf{closed form}: the splitter
+        ($\partial F_{i,k}/\partial F_{i,\text{in}} = f_k$,
+        $\partial T_k/\partial T_{\text{in}} = \partial P_k/\partial P_{\text{in}} = 1$,
+        exact) and the mixer ($\partial F_{i,\text{out}}/\partial F_{i,k}=1$;
+        $P_{\text{out}}=\min_k P_k$, whose derivative at a tie of $t$ inlets is
+        taken as the average of its one-sided slopes, $1/t$ each, which is what
+        a central difference sees; a declared $T$ has no dependence; the
+        adiabatic $T_{\text{out}}$ by the implicit function of
+        $H_{\text{out}}(F_{\text{out}},T_{\text{out}},P_{\text{out}}) =
+        \sum_k H_k(F_k,T_k,P_k)$,
+        $\mathrm{d}T_{\text{out}} = (\mathrm{d}\sum_k H_k -
+        \partial_F H_{\text{out}}\,\mathrm{d}F_{\text{out}} -
+        \partial_P H_{\text{out}}\,\mathrm{d}P_{\text{out}})/\partial_T H_{\text{out}}$,
+        every $H$ priced on the surface the balance closes on and its slopes
+        differenced on that price, never by a second $(P,H)$ flash).  A mixer
+        carrying crystals, on the legacy dominant-phase rung, with no outlet
+        state or a pinned saturated outlet has no view and says why;
+  \item otherwise the unit \textbf{differenced alone}: a central difference
+        (step $10^{-5}$ of the stream's total flow, or of $\max(|T|,1)$,
+        $\max(|P|,1)$; one-sided at a zero flow) of that unit only, one pair
+        of unit solves per inlet variable that moves with $x$; announced once
+        per unit.
+\end{itemize}
+A loop with an energy wire, or a sweep on which a unit fails, refuses the
+chain for that step and uses the whole-loop differences, announced.
+
+\paragraph{The audit.}  \code{recycleJacobian chain;} measures, on the first
+Jacobian only, (i) each view against the same unit differenced alone, the
+largest $|L_{\text{view}}-L_{\text{fd}}|$ relative to the row's largest
+$|L_{\text{fd}}|$, with the entry that attains it, and (ii) the whole chain
+Jacobian against the whole-loop differences.  Both are printed numbers, never
+refusals; \code{chainUnaudited} skips them.  Measured (2026-12-07): the flash
+of \code{process03\_recycle} $9.6\times10^{-5}$; the two full-MESH columns
+of \code{column24\_pressure\_swing\_acetone\_methanol} (52 and 62 stages)
+$2.7\times10^{-7}$ and $3.9\times10^{-5}$; the splitter $9\times10^{-12}$;
+the adiabatic mixer of \code{process03\_recycle} $2.0\times10^{-8}$.  On
+\code{cavett01\_recycle\_train} the flashes reach $9.2\times10^{-3}$ and the
+mixers $6.7\times10^{-2}$, every one on the derivative with respect to a
+TRACE component's flow, where the difference of the unit is one-sided: the
+differenced value of $\partial T_{\text{mixed2}}/\partial F_{15,\text{V3}}$
+moves from $-30.8$ to $-71.0$ when the step goes from $10^{-5}$ to $10^{-4}$,
+and the view reproduces each value to $3\times10^{-5}$ when given the same
+step.  The departure is the differences' truncation, not the view's error;
+the audit is read with that in mind.
+
+\paragraph{Cost, and when it pays.}  The meter printed with the key counts
+unit solves by unit.  The whole-loop differences cost $2N_x$ sweeps per
+Jacobian, every unit solved in each; the chain costs one sweep plus the
+units differenced alone.  Measured (2026-12-07, \code{chainUnaudited}
+against the default, same tear solution within $5\times10^{-8}$ of the tear
+flow, the same Newton iterations): \code{cavett01\_recycle\_train} (two tears,
+36 variables, four flashes, two mixers) 3114 unit solves to 132, 0.94~s to
+0.17~s; \code{column24} run on the tear Newton (two full-MESH columns, one
+tear of 4 variables) 41 to 13 solves of each column, 4.25~s to 1.73~s;
+\code{process03\_recycle} 116 to 52 solves, the CSTR (no view, differenced
+alone) then taking 31 of them.  It pays when the tear is wide and the
+expensive units have views; a loop of units without views gains only what
+differencing one unit instead of the whole loop gains.
+
+\paragraph{Validity.}  The chain is exact up to each block's own error: a
+view is of one regime (a phase that appears between iterates is not in
+it), and a differenced block carries its truncation.  The Newton's
+convergence test is on the residual, never on the Jacobian, so a less exact
+Jacobian can cost iterations but not the answer.  An ill-posed loop stays
+ill-posed: \code{column23\_extractive\_ethanol\_water\_glycol} fixes both
+distillate rates, which leaves the solvent's circulating flow a nearly free
+direction of the tear residual; the whole-loop Newton walks 98 iterations,
+and a different Jacobian sends the step elsewhere along that direction (one
+chain run ended at another solvent flow, another on a trial where the
+recovery column failed).  It is not a witness for this method.
+
 % ---------------------------------------------------------------------------
 \vspace{2em}
 \begin{center}\rule{0.35\linewidth}{0.4pt}\end{center}
