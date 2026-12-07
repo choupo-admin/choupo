@@ -680,6 +680,7 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "property-origins": {
     quiz: ORIGINS_QUIZ, quizName: "ORIGINS_QUIZ", lesson: ORIGINS_SECTIONS, lessonName: "ORIGINS_SECTIONS",
     file: "src/ui/methods/PropertyOriginsTool.tsx", tool: PropertyOriginsTool,
+    maxQuestions: { n: 8, why: "C535 handbook chapter: the four questions of the earlier page keep their ids, four numerical problems (Tb of 2-butanone, Tc at the cited Tb, Pc of n-hexane, omega from its definition) are added with their answers" },
   },
   "property-trust": {
     quiz: TRUST_QUIZ, quizName: "TRUST_QUIZ", lesson: TRUST_STEPS, lessonName: "TRUST_STEPS",

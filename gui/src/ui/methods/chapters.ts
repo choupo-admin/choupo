@@ -1646,6 +1646,16 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "why-a-fitted-parameter-is-only-as-good-as-what-it-was-held-beside": "pure-salt-end-points-and-the-case-s-own-k-t",
     "θ-and-ψ-held-constant-in-temperature": "temperature-dependence-of-θ-and-ψ",
   },
+  "sentence-to-decision": {
+    // 2026-12-07 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
+    "a-sentence-is-not-yet-a-question-the-engine-can-answer": "specification-of-the-request",
+    "check-how-you-read-a-verdict": "problems",
+    "data-and-where-each-point-came-from": "measured-data-and-their-uncertainty",
+    "the-decision-is-yours-and-it-names-what-it-rests-on": "statement-of-the-decision",
+    "the-fit-with-its-partition-and-its-band-declared-first": "weighted-least-squares",
+    "the-held-out-test-other-points-and-how-independent-they-are": "held-out-error",
+    "the-verdict-in-context": "acceptance-band-and-verdict",
+  },
 };
 
 /** The renamed keys of one tool (old -> new); empty for a tool that renamed none. */

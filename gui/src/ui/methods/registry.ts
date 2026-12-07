@@ -257,14 +257,14 @@ export const METHOD_PATHS: MethodPath[] = [
     title: "From a measurement to a parameter",
     intro: "From where a number comes from to the model parameter fitted to it.",
     steps: [
-      { tool: "property-origins", why: "Measured, fitted or estimated: how an estimate is made and what it costs." },
+      { tool: "property-origins", why: "Measured, correlated or estimated: how an estimate is made and what it costs." },
       { tool: "property-data-sources", why: "Where a measured value is found, how it is cited, and whether it may be published." },
       { tool: "property-trust", why: "Consistency of a property record, tested before it is used." },
       { tool: "local-composition", why: "The models whose binary parameters the data fix: Wilson, NRTL, UNIQUAC." },
       { tool: "least-squares", why: "How a parameter is fitted to measurements, and what the fit can and cannot tell." },
       { tool: "database-to-parameters", why: "A ThermoML block becomes an NRTL pair: the curation pipeline's rule, run by the engine in the browser." },
-      { tool: "sentence-to-decision", why: "One worked example, from a request in plain language to a decision that can be defended: the data, the fit, the held-out test and the verdict in context." },
-      { tool: "sle-pair", why: "Fit a pair to how much solid dissolves, and see which end of the composition range solubility fixes." },
+      { tool: "sentence-to-decision", why: "Fit, held-out test and verdict of a binary pair: weights, held-out error, band and coverage, on a shipped case." },
+      { tool: "sle-pair", why: "A pair fitted to how much solid dissolves; the engine's ice condition beside the relation, and the composition range solubility fixes." },
       { tool: "salt-mixing", why: "Pitzer mixing parameters from a measured two-salt solubility curve, with other temperatures held out." },
       { tool: "four-ways-mixture", why: "Mixture models by the information each requires, compared on measured data." },
     ],
@@ -613,17 +613,12 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  runs the Joback estimation of acetone beside the case's own cited
     //  reference values, so the method's error is on screen, computed on
     //  the page from the engine's published numbers.
-    id: "property-origins", level: "core", blurb: "Trace each property value to measured, fitted or estimated.",
-    label: "Where do properties come from? (estimation, Joback)",
+    id: "property-origins", level: "core", blurb: "Measured, correlated and estimated property values; Joback group contribution.",
+    label: "Origin of property data (measurement, correlation, Joback)",
     discipline: "Property data & parameters",
     kind: "notes", status: "live",
     origins: ["engine", "page", "reference"],
-    teaches: "That every number in a component's data file has a PROVENANCE "
-      + "-- measured, fitted, or estimated -- and the reflex question to ask "
-      + "of each: measured by whom, fitted over what window, estimated from "
-      + "which groups at what typical error.  The anatomy of a .dat file by "
-      + "what CONSUMES each field, and the standing rule that estimation is "
-      + "a curation-time act, never a runtime one.",
+    teaches: "That a property value is measured, correlated (a fitted model parameter, valid inside its window) or estimated from structure; the first-order Joback group-contribution relations and their error against cited values; and the rule that an estimate enters the catalogue by curation, never at run time.",
     theory: "sec:data-provenance-questions",
   },
   {
@@ -701,15 +696,11 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  page, teaching the right words in the wrong place: the ladder's
     //  subject is not what a temperature is, it is when a database can be
     //  believed.
-    id: "property-trust", level: "core", blurb: "Consistency tests of a property record before it is used.", label: "Consistency of property data",
+    id: "property-trust", level: "core", blurb: "Consistency tests of property records and measured equilibrium data.", label: "Consistency of property data",
     discipline: "Property data & parameters",
     kind: "notes", status: "live",
-    origins: ["engine", "page", "reference"],
-    teaches: "Never trust a thermophysical record merely because it exists: "
-      + "test its internal consistency and read its declared validity. "
-      + "Thirteen records cross-examined against themselves, live -- water's "
-      + "own file disagrees with itself by 0.70 K, and a predictive glycerol "
-      + "correlation that asked to be validated misses by a factor of 19.",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "Internal consistency of property data without an outside measurement: a pure record's vapour pressure at its own normal boiling point must give one atmosphere, and binary equilibrium data must satisfy the Gibbs-Duhem equation (Herington area test). Thirteen records are tested live, then measured ethanol-water data.",
     theory: "ch:fitted-model-limits",
   },
   {
@@ -733,12 +724,12 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  methanol-water, six pages, each showing a real artefact of the tree:
     //  the shipped fit case's declaration, its two measured series, its golden,
     //  the engine's per-point tables and the catalogue record the fit became.
-    id: "sentence-to-decision", level: "advanced", blurb: "Walk one request from a sentence to a defensible decision.",
-    label: "From a sentence to a decision: fit, test, verdict",
+    id: "sentence-to-decision", level: "advanced", blurb: "Fit, held-out test and verdict of a binary pair, with the live engine.",
+    label: "Fitting and testing a binary pair: from a request to a decision",
     discipline: "Property data & parameters",
     kind: "notes", status: "live",
     origins: ["engine", "page", "reference"],
-    teaches: "How a request in plain language becomes a fit, a test and a decision, on methanol and water: what the sentence leaves out, the two measured series and where each point came from, the fit with its partition and its band declared before it, the held-out test with fit and held-out points drawn apart and the residual of every point against its condition, how independent the test is, the verdict read for this test set, this range and this property, and the conclusion that can be signed.",
+    teaches: "The specification of a fit request, the weighted least-squares fit of an NRTL pair and the weights the engine uses, the held-out error and its measurement floor, the independence of the test, the acceptance band declared before the fit, the coverage of the verdict over the requested range, and the statement of a decision, on the shipped methanol-water case.",
     theory: "ch:fittable",
   },
   {
@@ -943,20 +934,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  a solid.  Computed on the page (no engine operation fits or predicts
   //  the solubility of a molecular solid), from cited measurements.
   {
-    id: "sle-pair", level: "advanced", blurb: "Fit an NRTL pair to how much solid a solvent dissolves.",
+    id: "sle-pair", level: "advanced", blurb: "NRTL pair fitted to the solubility of a solid.",
     label: "Pair parameters from the solubility of a solid",
     discipline: "Property data & parameters", kind: "construction", status: "live",
-    origins: ["page", "reference", "assumption"],
-    teaches: "That a saturated solution measures an activity coefficient: "
-      + "the ideal solubility from the solid's measured melting point and "
-      + "enthalpy of fusion (the same in every solvent), the heat-capacity "
-      + "term sized and then neglected, one gamma per measured solubility, "
-      + "two NRTL parameters fitted to them with every fourth point held "
-      + "out, and what such a pair cannot know -- the solvent's own "
-      + "coefficient and the solid-rich end, where equally good fits "
-      + "disagree by orders of magnitude.  Benzoic acid in acetone, "
-      + "2-propanol, acetic acid and cyclohexane (one article), with three "
-      + "predictions written before the page answers.",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "That a saturated solution measures an activity coefficient: the saturation condition of a solid, its Gibbs energy of fusion and ideal solubility, the heat-capacity term neglected, one gamma per measured solubility, two NRTL parameters fitted with points held out, and the composition range such a pair leaves open; the engine's own ice condition is run live beside the relation.",
     theory: "ch:activity",
   },
   {

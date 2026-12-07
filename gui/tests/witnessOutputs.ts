@@ -278,7 +278,7 @@ export const WITNESS_OUTPUTS: readonly WitnessOutput[] = [
   {
     caseDir: "tutorials/props/thermo/phaseSplit01_freeze_water_ethanol",
     file: "freeze.csv",
-    readBy: ["phaseSplitScan.test.ts"],
+    readBy: ["phaseSplitScan.test.ts", "slePair.test.ts"],
   },
   {
     caseDir: "tutorials/props/thermo/phaseSplit01_freeze_water_ethanol",
