@@ -4890,6 +4890,37 @@
           }
         }
       ]
+    },
+    "rules-of-thumb": {
+      "references": [
+        {
+          "text": "Turton, R.; Shaeiwitz, J. A.; Bhattacharyya, D.; Whiting, W. B. (2018). Analysis, Synthesis, and Design of Chemical Processes, 5th ed. Prentice Hall / Pearson. ISBN 978-0-13-417740-3.",
+          "note": "One of the rule-of-thumb appendices the Process Design Heuristics guide names as the ones it extends.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library: ISBN 9780134177403, Prentice Hall PTR, 2018, author Richard A. Turton (C259 design-and-economics audit; C259 numerics audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Seider, W. D.; et al. (2017). Product and Process Design Principles: Synthesis, Analysis and Evaluation, 4th ed. Wiley. ISBN 978-1-119-28263-1.",
+          "note": "One of the rule-of-thumb appendices the Process Design Heuristics guide names as the ones it extends.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 9781119282631: 4th ed., Wiley, 2016 (copyright 2017), xxxiv + 738 pp. (C259 design-and-economics audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Towler, G.; Sinnott, R. (2012). Chemical Engineering Design: Principles, Practice and Economics of Plant and Process Design, 2nd ed. Butterworth-Heinemann. ISBN 978-0-08-096659-5.",
+          "note": "One of the rule-of-thumb appendices the Process Design Heuristics guide names as the ones it extends.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 9780080966595: title, subtitle, 2nd ed., Butterworth-Heinemann, 2012, 1320 pp., by-statement 'Gavin Towler, Ray Sinnott' (C259 design-and-economics audit; record re-read 2026-11-09)",
+            "date": "2026-11-09"
+          }
+        }
+      ]
     }
   }
 }
