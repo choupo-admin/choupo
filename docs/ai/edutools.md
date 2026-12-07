@@ -78,7 +78,7 @@ An EduTool explains one method on worked examples and sets the method's answer b
 
 ### Heat transfer & energy
 
-- **Rules of thumb (what equipment do I even pick?)** (`rules-of-thumb`, introductory): Pick starting equipment from process-design rules of thumb.
+- **Design heuristics (choosing equipment before simulating)** (`rules-of-thumb`, introductory): Design heuristics and the index of the Process Design Heuristics guide.
 - **Equilibrium moisture content** (`which-towel-dries-first`, core): The moisture a solid dries toward in a gas of given state.
 - **Psychrometrics** (`psychro`, core): Humid-gas properties and the psychrometric chart, computed at the pressure set.
 - **Heating and cooling utilities** (`utilities-heat-quality`, core): Utility levels, the level each duty takes, and the work of cold.

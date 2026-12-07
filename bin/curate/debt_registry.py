@@ -1178,7 +1178,6 @@ LESSON_ABSENCE_UNCLASSIFIED = {
     "gui/src/ui/methods/RayleighTool.tsx": 2,
     "gui/src/ui/methods/RelaxationFigures.tsx": 1,
     "gui/src/ui/methods/ResidueCurvesTool.tsx": 3,
-    "gui/src/ui/methods/RulesOfThumbTool.tsx": 1,
     "gui/src/ui/methods/RunLogTool.tsx": 6,
     "gui/src/ui/methods/SolventMixtureTool.tsx": 1,
     "gui/src/ui/methods/SourWaterTool.tsx": 1,
