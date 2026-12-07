@@ -1882,6 +1882,7 @@ IsothermalFlash::solveCore(const FlashInput&    in,
         //  tolerances the trace-component branch below already uses, so the
         //  published split is the minimum, not where one simplex tired.
         const int vlleSearchEvals = totalEvals;     // C550 S0: search count
+        llSplit::PolishedVLLE vlleNewton;           // C550 S3v1 (opt-in)
         if (!bestV.empty())
         {
             solver::NMOptions np = nmo;
@@ -1891,12 +1892,81 @@ IsothermalFlash::solveCore(const FlashInput&    in,
             np.simplexInitFactor = 0.01;
             sVector x0 = bestV;
             scalar  g0 = bestG;
-            for (int rep = 0; rep < 5; ++rep)
+            //  C550 S3v1, `model tpdNewton;`: the equal-fugacity Newton at
+            //  the fixed set (V, L_alpha, L_beta) from the best start
+            //  (llSplit::polishEqualFugacityVLLE) INSTEAD of the five
+            //  restarts.  Its answer stands only if it converged, G did not
+            //  rise, it lies inside the search's box and the search's own
+            //  objective at it is not above the start; otherwise the five
+            //  restarts run, announced.  Everything after this block (the
+            //  phase-dropping re-solves, the publication) is unchanged.
+            if (opts.llTpdFirst)
             {
-                auto res = solver::nelderMead(vlleObjective, x0, lo, hi, np);
-                totalEvals += res.evaluations;
-                if (res.f <= g0) { x0 = res.x; g0 = res.f; }
+                scalar b1, b2, b3; sVector sy, sxa, sxb;
+                if (unpackVLLE(bestV, b1, b2, b3, sy, sxa, sxb))
+                {
+                    vlleNewton = llSplit::polishEqualFugacityVLLE(
+                        thermo.phase(pAlpha), thermo.phase(pBeta), in.T, in.z,
+                        act, gasAct, lnPoverPsat, lnPhiVap,
+                        !realVapour && !assocVapour,
+                        b1, b2, sy, sxa, 1.0e-12, 60);
+                    (void) b3; (void) sxb;
+                }
+                else
+                    vlleNewton.reason = "the best start is not a three-phase state";
+                totalEvals += vlleNewton.evaluations + vlleNewton.derivEvals;
+                if (vlleNewton.accepted)
+                {
+                    //  back in the search's variables (the searched y is the
+                    //  condensable part of the vapour)
+                    scalar sumYg = 0.0;
+                    for (std::size_t g : gasAct) sumYg += vlleNewton.y[g];
+                    sVector yc = vlleNewton.y;
+                    for (std::size_t i : act) yc[i] /= (1.0 - sumYg);
+                    const sVector vN = packStart(vlleNewton.bV, vlleNewton.bA,
+                                                 yc, vlleNewton.xA);
+                    bool inBox = true;
+                    for (std::size_t q = 0; q < nVars; ++q)
+                        if (!(vN[q] >= lo[q] && vN[q] <= hi[q])) inBox = false;
+                    const scalar gN = inBox ? vlleObjective(vN) : INFEAS;
+                    if (inBox) ++totalEvals;
+                    if (!inBox)
+                    {
+                        vlleNewton.accepted = false;
+                        vlleNewton.reason = "its root lies outside the search's box"
+                                            " (a phase or a mole fraction below 1e-4)";
+                    }
+                    else if (!(gN <= g0 + 1.0e-12))
+                    {
+                        vlleNewton.accepted = false;
+                        vlleNewton.reason = "the search's objective at its root is"
+                                            " above the best start";
+                    }
+                    else { x0 = vN; g0 = gN; }
+                }
+                if (!vlleNewton.accepted)
+                {
+                    if (opts.verbosity >= 1)
+                        std::cerr << "NOTE: VLLE flash (model tpdNewton): the"
+                                     " equal-fugacity Newton was not accepted ("
+                                  << vlleNewton.reason << "); the five Nelder-Mead"
+                                     " restarts of the best start run instead"
+                                     " (announced).\n";
+                    AdvisoryLog::instance().add("solver", "info",
+                        "isothermalFlash VLLE",
+                        "model tpdNewton: the equal-fugacity Newton at the fixed"
+                        " three-phase set was not accepted (" + vlleNewton.reason
+                        + "); the five Nelder-Mead restarts polished the best"
+                          " start instead.");
+                }
             }
+            if (!vlleNewton.accepted)
+                for (int rep = 0; rep < 5; ++rep)
+                {
+                    auto res = solver::nelderMead(vlleObjective, x0, lo, hi, np);
+                    totalEvals += res.evaluations;
+                    if (res.f <= g0) { x0 = res.x; g0 = res.f; }
+                }
             bestV = x0;
             bestG = g0;
         }
@@ -1914,11 +1984,35 @@ IsothermalFlash::solveCore(const FlashInput&    in,
                       << "  ΔG = G_split - G_z: " << (bestG - gFeed) << "\n\n";
         }
         //  C550 S0: search and polish apart.  Verbosity >= 4 ONLY.
-        if (opts.verbosity >= 4)
+        if (opts.llTpdFirst && opts.verbosity >= 3)
+        {
+            std::cout << "  equal-fugacity Newton (model tpdNewton): ";
+            if (vlleNewton.accepted)
+                std::cout << "accepted, replaces the five restarts";
+            else
+                std::cout << "NOT accepted (" << vlleNewton.reason
+                          << "), the five restarts polished";
+            std::cout << "; " << vlleNewton.iterations << " iterations, max |d ln f| "
+                      << std::scientific << std::setprecision(3)
+                      << vlleNewton.residual0 << " -> " << vlleNewton.residual
+                      << ", G/RT change " << (vlleNewton.gibbs - vlleNewton.gibbs0)
+                      << " (" << vlleNewton.jacobian << ")\n\n";
+        }
+        if (opts.verbosity >= 4 && !opts.llTpdFirst)
             std::cout << "[flash] VLLE work: search " << vlleSearchEvals
                       << " evaluations (" << starts.size()
                       << " starts), polish " << (totalEvals - vlleSearchEvals)
                       << " evaluations (5 restarts of the best start)\n";
+        else if (opts.verbosity >= 4)
+            std::cout << "[flash] VLLE work: search " << vlleSearchEvals
+                      << " evaluations (" << starts.size()
+                      << " starts), polish " << (totalEvals - vlleSearchEvals)
+                      << " evaluations (equal-fugacity Newton: "
+                      << vlleNewton.iterations << " iterations, "
+                      << vlleNewton.evaluations << " states, "
+                      << vlleNewton.derivEvals << " differenced property calls"
+                      << (vlleNewton.accepted ? "" : "; NOT accepted, then 5 restarts")
+                      << ")\n";
 
         bool   tpdUnstable = false, vapourForms = false;
         bool   tpdMarginal = false;
@@ -3081,14 +3175,19 @@ int IsothermalFlash::solve(const DictPtr& dict,
                   " Rachford-Rice + Wegstein) | gibbsMinimisation (direct"
                   " Gibbs minimisation -- required for a liquid-liquid split,"
                   " where the K-value iteration converges to the trivial"
-                  " K = 1 saddle) | tpdNewton (liquid-liquid only: the"
+                  " K = 1 saddle) | tpdNewton (liquid-liquid: the"
                   " stability test and the equal-activity Newton first,"
-                  " the Gibbs minimisation only if they fail).");
-        if (declaredModel == "tpdNewton" && opts.phaseSet != PhaseSet::LL)
+                  " the Gibbs minimisation only if they fail; VLLE: the"
+                  " three-phase search polished by an equal-fugacity"
+                  " Newton instead of five simplex restarts).");
+        //  C550 S3v1: the word also runs on `phaseSet VLLE;` (the Newton
+        //  polish of the three-phase search, and S3a's route in the LL
+        //  re-solves that search hands over to).
+        if (declaredModel == "tpdNewton" && opts.phaseSet == PhaseSet::VL)
             throw std::runtime_error("flash: `model tpdNewton;` is the"
-                " stability-driven route of the liquid-liquid split and needs"
-                " `phaseSet LL;` (VL runs the K-value iteration, VLLE the"
-                " Gibbs minimisation).");
+                " Newton route of the liquid-liquid split and of the"
+                " three-phase polish and needs `phaseSet LL;` or `phaseSet"
+                " VLLE;` (VL runs the K-value iteration).");
         if (declaredModel == "tpdNewton") opts.llTpdFirst = true;
         if (declaredModel == "rachfordRice" && opts.phaseSet != PhaseSet::VL)
             throw std::runtime_error("flash: `model rachfordRice;` with"

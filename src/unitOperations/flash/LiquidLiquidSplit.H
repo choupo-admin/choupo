@@ -63,6 +63,7 @@ Description
 
 #include <algorithm>
 #include <cmath>
+#include <functional>
 #include <string>
 #include <vector>
 
@@ -459,6 +460,278 @@ inline Polished splitFromIncipientPhase(const Phase& pA, const Phase& pB,
     for (std::size_t i : act)
         K[i] = std::max<scalar>(gZ[i], 1.0e-300) / std::max<scalar>(gW[i], 1.0e-300);
     return splitFromK(pA, pB, T, z, act, K, gFeed, analyticJacobian);
+}
+
+//  ===========================================================================
+//  THREE PHASES (C550 S3v1): THE EQUAL-FUGACITY NEWTON AT THE FIXED SET
+//  (V, L_alpha, L_beta) -- the three-phase rows beside the two-phase ones.
+//
+//  The VLLE flash's Gibbs minimisation ends in a "polish" of five tight
+//  Nelder-Mead restarts of the best start (IsothermalFlash.cpp).  This is
+//  the second-order replacement, opt-in under `model tpdNewton;`.  Unknowns:
+//  the MOLE NUMBERS, per mole of feed, of every present condensable
+//  component in the vapour (v_i) and in the alpha liquid (l_i); the beta
+//  liquid is the balance b_i = z_i - v_i - l_i.  A gas-only species stays
+//  wholly in the vapour (v_g = z_g), as in the search.  With
+//
+//      mu^V_i = ln y_i + ln(P / f_ref_i) + ln phi_i(y),   y = v / N_V,
+//      mu^A_i = ln x^A_i + ln gamma_i(x^A),               x^A = l / N_A,
+//      mu^B_i = ln x^B_i + ln gamma_i(x^B),               x^B = b / N_B,
+//
+//  the 2 n_A equations are  mu^V_i - mu^B_i = 0  and  mu^A_i - mu^B_i = 0:
+//  the gradient of the objective the search descends,
+//  G/RT = sum_i (v_i mu^V_i + l_i mu^A_i + b_i mu^B_i) (+ the gas-only
+//  vapour terms), so the Jacobian is that objective's Hessian,
+//
+//      J = [ H^V + H^B      H^B     ]     H^p_ik = d mu^p_i / d n^p_k
+//          [    H^B      H^A + H^B  ],           = delta_ik / n^p_i - 1 / N_p
+//                                                  + d ln(gamma|phi)_i / d n^p_k.
+//
+//  The liquids' d ln gamma / d n are the model's own analytic derivatives
+//  when it has them (`dLnGammaDx`), forward differences in the mole numbers
+//  otherwise; the vapour's d ln phi / d n is zero for an ideal gas and
+//  forward differences of the caller's ln phi otherwise.  The step is halved
+//  until every mole number stays positive, max |f| falls AND G does not
+//  rise.  Accepted only when max |f| < tol, the two liquids are distinct and
+//  G is not above where the Newton started; otherwise the caller keeps its
+//  five restarts and says so.
+//
+//  A binary has no three-phase state at a (T, P) chosen freely (phase rule),
+//  so there J is singular or the residual has no root: the Newton reports it
+//  and the restarts run, as before.
+//  ===========================================================================
+struct PolishedVLLE
+{
+    bool        accepted    = false;
+    int         iterations  = 0;
+    int         evaluations = 0;      // states evaluated (residual + G), line search included
+    int         derivEvals  = 0;      // extra property calls of a differenced Jacobian block
+    scalar      residual0   = 0.0;    // max |f| where the search stopped
+    scalar      residual    = 0.0;    // max |f| at the last iterate
+    scalar      gibbs0      = 0.0;    // G/RT at the start
+    scalar      gibbs       = 0.0;    // G/RT at the last iterate
+    scalar      bV = 0.0, bA = 0.0;   // vapour and alpha-liquid fractions of the feed
+    sVector     y, xA, xB;
+    std::string reason;               // why it was NOT accepted (empty if it was)
+    std::string jacobian;             // which derivatives the Hessian used
+};
+
+inline PolishedVLLE polishEqualFugacityVLLE(
+    const Phase& pA, const Phase& pB, scalar T, const sVector& z,
+    const std::vector<std::size_t>& act,
+    const std::vector<std::size_t>& gasAct,
+    const sVector& lnPoverRef,
+    const std::function<sVector(const sVector&)>& lnPhiVap,
+    bool vapourIdeal,
+    scalar bV0, scalar bA0, const sVector& y0, const sVector& xA0,
+    scalar tol, int maxIter)
+{
+    const std::size_t n  = z.size();
+    const std::size_t nA = act.size();
+    const std::size_t m  = 2 * nA;            // v[act...], l[act...]
+
+    PolishedVLLE out;
+    out.bV = bV0; out.bA = bA0; out.y = y0; out.xA = xA0;
+
+    scalar zGas = 0.0;
+    for (std::size_t g : gasAct) zGas += z[g];
+
+    struct State
+    {
+        scalar  NV = 0.0, NA = 0.0, NB = 0.0, G = 0.0;
+        sVector y, xA, xB;            // mole fractions, full length
+        sVector lgA, lgB, lphi;       // ln gamma, ln phi, full length
+        sVector f;                    // the 2 nA residuals
+    };
+    //  u -> the state, its residual and its Gibbs energy; false when u is
+    //  not a state (a mole number not positive, a property not finite).
+    auto eval = [&](const sVector& u, State& s) -> bool
+    {
+        s.NV = zGas; s.NA = 0.0; s.NB = 0.0;
+        for (std::size_t a = 0; a < nA; ++a)
+        {
+            const scalar b = z[act[a]] - u[a] - u[nA + a];
+            if (!(u[a] > 0.0) || !(u[nA + a] > 0.0) || !(b > 0.0)) return false;
+            s.NV += u[a]; s.NA += u[nA + a]; s.NB += b;
+        }
+        s.y.assign(n, 0.0); s.xA.assign(n, 0.0); s.xB.assign(n, 0.0);
+        for (std::size_t a = 0; a < nA; ++a)
+        {
+            const std::size_t i = act[a];
+            s.y [i] = u[a] / s.NV;
+            s.xA[i] = u[nA + a] / s.NA;
+            s.xB[i] = (z[i] - u[a] - u[nA + a]) / s.NB;
+        }
+        for (std::size_t g : gasAct) s.y[g] = z[g] / s.NV;
+        ++out.evaluations;
+        const auto gA = pA.activityCoefficients(T, s.xA);
+        const auto gB = pB.activityCoefficients(T, s.xB);
+        s.lphi = lnPhiVap(s.y);
+        s.lgA.assign(n, 0.0); s.lgB.assign(n, 0.0);
+        s.f.assign(m, 0.0);
+        s.G = 0.0;
+        for (std::size_t a = 0; a < nA; ++a)
+        {
+            const std::size_t i = act[a];
+            if (!(gA[i] > 0.0) || !(gB[i] > 0.0)) return false;
+            s.lgA[i] = std::log(gA[i]);
+            s.lgB[i] = std::log(gB[i]);
+            const scalar muV = std::log(s.y [i]) + lnPoverRef[i] + s.lphi[i];
+            const scalar muA = std::log(s.xA[i]) + s.lgA[i];
+            const scalar muB = std::log(s.xB[i]) + s.lgB[i];
+            s.f[a]      = muV - muB;
+            s.f[nA + a] = muA - muB;
+            s.G += u[a] * muV + u[nA + a] * muA
+                 + (z[i] - u[a] - u[nA + a]) * muB;
+        }
+        for (std::size_t g : gasAct)
+            s.G += z[g] * (std::log(s.y[g]) + lnPoverRef[g] + s.lphi[g]);
+        for (scalar v : s.f) if (!std::isfinite(v)) return false;
+        return std::isfinite(s.G);
+    };
+    auto norm = [](const sVector& f) {
+        scalar r = 0.0;
+        for (auto v : f) r = std::max(r, std::abs(v));
+        return r;
+    };
+
+    sVector u(m, 0.0);
+    for (std::size_t a = 0; a < nA; ++a)
+    {
+        u[a]      = bV0 * y0 [act[a]];
+        u[nA + a] = bA0 * xA0[act[a]];
+    }
+    State s;
+    if (!eval(u, s)) { out.reason = "the starting point is not a three-phase state"; return out; }
+    scalar r = norm(s.f);
+    out.residual0 = r;  out.residual = r;
+    out.gibbs0    = s.G; out.gibbs   = s.G;
+
+    const ActivityModel* amA = analyticActivity(pA);
+    const ActivityModel* amB = analyticActivity(pB);
+    out.jacobian = std::string("liquids ")
+        + ((amA && amB) ? "analytic" : "forward differences")
+        + ", vapour " + (vapourIdeal ? "ideal gas (exact)" : "forward differences of ln phi");
+
+    //  d ln gamma_a / d n_b of one liquid whose mole numbers are `mol`
+    //  (full length, total N), into D (nA x nA).
+    auto gammaBlock = [&](const Phase& p, const ActivityModel* am,
+                          const sVector& mol, scalar N, const sVector& lg0,
+                          std::vector<sVector>& D) -> bool
+    {
+        if (am && dLnGammaDx(*am, T, mol, act, D)) return true;
+        D.assign(nA, sVector(nA, 0.0));
+        for (std::size_t b = 0; b < nA; ++b)
+        {
+            const scalar h = 1.0e-7 * std::max<scalar>(mol[act[b]], 1.0e-6);
+            sVector xp(n, 0.0);
+            for (std::size_t i : act) xp[i] = mol[i] / (N + h);
+            xp[act[b]] = (mol[act[b]] + h) / (N + h);
+            ++out.derivEvals;
+            const auto gp = p.activityCoefficients(T, xp);
+            for (std::size_t a = 0; a < nA; ++a)
+            {
+                if (!(gp[act[a]] > 0.0)) return false;
+                D[a][b] = (std::log(gp[act[a]]) - lg0[act[a]]) / h;
+                if (!std::isfinite(D[a][b])) return false;
+            }
+        }
+        return true;
+    };
+
+    int it = 0;
+    for (; it < maxIter && r > tol; ++it)
+    {
+        sVector molA(n, 0.0), molB(n, 0.0);
+        for (std::size_t a = 0; a < nA; ++a)
+        {
+            molA[act[a]] = u[nA + a];
+            molB[act[a]] = z[act[a]] - u[a] - u[nA + a];
+        }
+        std::vector<sVector> DA, DB, DV(nA, sVector(nA, 0.0));
+        if (!gammaBlock(pA, amA, molA, s.NA, s.lgA, DA)
+         || !gammaBlock(pB, amB, molB, s.NB, s.lgB, DB))
+        { out.reason = "a liquid's activity derivative is not finite"; break; }
+        if (!vapourIdeal)
+        {
+            bool ok = true;
+            for (std::size_t b = 0; b < nA && ok; ++b)
+            {
+                const scalar h  = 1.0e-7 * std::max<scalar>(u[b], 1.0e-6);
+                const scalar Np = s.NV + h;
+                sVector yp(n, 0.0);
+                for (std::size_t a = 0; a < nA; ++a) yp[act[a]] = u[a] / Np;
+                yp[act[b]] = (u[b] + h) / Np;
+                for (std::size_t g : gasAct) yp[g] = z[g] / Np;
+                ++out.derivEvals;
+                const sVector lp = lnPhiVap(yp);
+                for (std::size_t a = 0; a < nA; ++a)
+                {
+                    DV[a][b] = (lp[act[a]] - s.lphi[act[a]]) / h;
+                    if (!std::isfinite(DV[a][b])) ok = false;
+                }
+            }
+            if (!ok) { out.reason = "the vapour's ln phi derivative is not finite"; break; }
+        }
+
+        std::vector<sVector> J(m, sVector(m, 0.0));
+        for (std::size_t a = 0; a < nA; ++a)
+            for (std::size_t b = 0; b < nA; ++b)
+            {
+                const scalar d  = (a == b) ? 1.0 : 0.0;
+                const scalar hV = d / u[a]            - 1.0 / s.NV + DV[a][b];
+                const scalar hA = d / u[nA + a]       - 1.0 / s.NA + DA[a][b];
+                const scalar hB = d / molB[act[a]]    - 1.0 / s.NB + DB[a][b];
+                J[a][b]           = hV + hB;
+                J[a][nA + b]      = hB;
+                J[nA + a][b]      = hB;
+                J[nA + a][nA + b] = hA + hB;
+            }
+
+        sVector rhs(m);
+        for (std::size_t q = 0; q < m; ++q) rhs[q] = -s.f[q];
+        sVector du;
+        try { du = solver::gaussSolve(J, rhs); }
+        catch (const std::exception&) { out.reason = "singular Jacobian (no isolated three-phase state)"; break; }
+        bool finite = true;
+        for (scalar v : du) if (!std::isfinite(v)) finite = false;
+        if (!finite) { out.reason = "singular Jacobian (no isolated three-phase state)"; break; }
+
+        //  Halve the step until the state is admissible, the residual falls
+        //  and the Gibbs energy does not rise (1e-13: the rounding of G).
+        scalar alpha = 1.0;
+        bool   moved = false;
+        for (int ls = 0; ls < 40; ++ls, alpha *= 0.5)
+        {
+            sVector ut(m);
+            for (std::size_t q = 0; q < m; ++q) ut[q] = u[q] + alpha * du[q];
+            State st;
+            if (!eval(ut, st)) continue;
+            const scalar rt = norm(st.f);
+            if (rt < r && st.G <= s.G + 1.0e-13)
+            { u = ut; s = st; r = rt; moved = true; break; }
+        }
+        if (!moved) { out.reason = "no step lowers the residual without raising G"; break; }
+    }
+    out.iterations = it;
+    out.residual   = r;
+    out.gibbs      = s.G;
+    if (r > tol)
+    {
+        if (out.reason.empty()) out.reason = "did not converge";
+        return out;
+    }
+
+    scalar gap = 0.0;
+    for (std::size_t i : act) gap = std::max(gap, std::abs(s.xA[i] - s.xB[i]));
+    if (gap < 1.0e-6) { out.reason = "converged onto two copies of one liquid"; return out; }
+    if (s.G > out.gibbs0 + 1.0e-12)
+    { out.reason = "the root it reached lies above the search's Gibbs energy"; return out; }
+
+    out.accepted = true;
+    out.bV = s.NV; out.bA = s.NA;
+    out.y = s.y; out.xA = s.xA; out.xB = s.xB;
+    return out;
 }
 
 //  THE LABEL RULE.  Liquid alpha is the one richer in `iA` relative to `iB`

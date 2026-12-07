@@ -181,6 +181,10 @@ struct FlashOptions
     // have one, then the verification every LL answer passes; the
     // Nelder-Mead Gibbs minimisation runs only when that route fails, and
     // says so.  Default false: the minimisation first, byte for byte.
+    // VLLE (C550 S3v1): the same word replaces the five Nelder-Mead
+    // restarts that polish the three-phase search by the equal-fugacity
+    // Newton at the fixed set (llSplit::polishEqualFugacityVLLE), with the
+    // restarts as the announced fall-back.
     bool             llTpdFirst = false;
 
     // Optional sink for the per-iteration composition residual |Δx|.
