@@ -56,7 +56,10 @@ Description
 #pragma once
 
 #include "core/Types.H"
+#include "solver/BlockTridiagonal.H"
 #include "solver/NewtonND.H"
+#include "thermo/ThermoPackage.H"
+#include "unitOperations/distillation/ColumnDecanter.H"
 
 #include <cstddef>
 #include <functional>
@@ -109,5 +112,85 @@ void lnQAudit(const LnQProblem& p,
               const std::function<sVector(const sVector&)>& smooth,
               const std::function<void(const sVector&, std::vector<sVector>&)>& closed,
               const sVector& u, std::size_t row0, std::size_t stride, const char* tag);
+
+//  ---------------------------------------------------------------------------
+//  ONE DIFFERENTIATED CMO BALANCE (C566 S9b).  The chain rule of the CMO MESH
+//  (component balances, the summation row, the equal-activity rows of a split
+//  stage, the decanter's tail) is written once, in cmoBalanceTerms, and emits
+//  each term to a sink: three block bands, or a dense matrix.
+//  ---------------------------------------------------------------------------
+
+//  Where the terms go.  Bands: entry (r, c) is block r/bs, band c/bs - r/bs + 1,
+//  and a term outside the three bands is a logic error (said by name).
+class JacobianSink
+{
+public:
+    explicit JacobianSink(std::vector<sVector>& dense) : dense_(&dense) {}
+    JacobianSink(solver::BlockBands& bands, std::size_t bs) : bands_(&bands), bs_(bs) {}
+
+    //  Dense: a zero matrix of order `tot`.  Bands: the caller hands them zeroed.
+    void clear(std::size_t tot) { if (dense_) dense_->assign(tot, sVector(tot, 0.0)); }
+
+    scalar& at(std::size_t r, std::size_t c)
+    {
+        if (dense_) return (*dense_)[r][c];
+        const std::size_t jr = r / bs_, jc = c / bs_;
+        if (jc + 1 < jr || jc > jr + 1) offBand(r, c);
+        return bands_->b[jr][jc + 1 - jr][r - jr*bs_][c - jc*bs_];
+    }
+
+    struct Row
+    {
+        JacobianSink* s;  std::size_t r;
+        scalar& operator[](std::size_t c) const { return s->at(r, c); }
+    };
+    Row operator[](std::size_t r) { return Row{this, r}; }
+
+private:
+    [[noreturn]] static void offBand(std::size_t r, std::size_t c);
+    std::vector<sVector>* dense_ = nullptr;
+    solver::BlockBands*   bands_ = nullptr;
+    std::size_t           bs_ = 1;
+};
+
+//  What the CMO balance reads.  Pointers are to the column's live state (the
+//  continuation moves D, R, the traffic and the reflux blend between solves).
+struct CmoTerms
+{
+    std::size_t N = 0, n = 0, nv = 0, nDec = 0;
+    const ThermoPackage* thermo = nullptr;
+    scalar P = 0.0;
+    const std::vector<scalar>* L = nullptr;
+    const std::vector<scalar>* V = nullptr;
+    const std::vector<scalar>* Udraw = nullptr;
+    const std::vector<scalar>* Wdraw = nullptr;
+    const scalar* D = nullptr;
+    const scalar* Bf = nullptr;
+    const scalar* R = nullptr;
+    scalar Rseed = 0.0;
+    scalar balanceScale = 1.0;
+    bool decant = false;
+    const columnDecanter::Spec* decSpec = nullptr;
+    const scalar* decHomS = nullptr;
+    const std::vector<char>* splitExplicitI = nullptr;
+    const ActivityModel* liquidRowsActivity = nullptr;     // the equal-activity rows of a split stage
+    const ActivityModel* decanterRowsActivity = nullptr;   // the decanter's layers
+    bool psatOnlyR = false;      // d ln R/dT is the vapour-pressure correlation's own derivative
+    bool sabotage = false;       // CHOUPO_COLUMN_JACOBIAN_SABOTAGE=1 (a gate's planted term)
+    std::function<void(const sVector&)> requireFractions;
+    std::function<void(long)> countEvaluations;
+};
+
+//  The terms of the CMO MESH Jacobian at `u`, in blocks of `bs` unknowns; `in`
+//  names the split stages of a padded system (nullptr: blocks not padded).
+void cmoBalanceTerms(const CmoTerms& ctx, const sVector& u, std::size_t bs,
+                     const std::vector<char>* in, JacobianSink& J);
+
+//  CHOUPO_COLUMN_CMO_AUDIT=1: the analytic bands against a dense CENTRAL
+//  difference of the same residual, per band, relative to the row's largest
+//  entry.  Silent otherwise.
+bool bandsAuditAsked();
+void bandsAudit(const std::function<sVector(const sVector&)>& residual, const sVector& u,
+                const solver::BlockBands& B, const char* tag);
 
 }  // namespace Choupo::columnJacobian
