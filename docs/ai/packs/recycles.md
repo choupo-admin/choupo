@@ -34,26 +34,14 @@ recycleMaxIter   50;              // default 100
 recycleWegsteinQmin  -1.0;        // Wegstein only; default -1.0; -0.7 = more damping
 recycleWegsteinQmax   0.0;        // Wegstein only; default 0.0
 recycleDEDamping     0.7;         // DominantEigenvalue only; Orbach-Crowe Eq 18 alpha in (0,1]; default 0.7 (the paper's)
-recycleDELambdaTol   0.01;        // DominantEigenvalue only; two successive lambda agree within this fraction; default 0.01
-recycleDELambdaMax   0.9;         // DominantEigenvalue only; refuse a move when |lambda| is above; default 0.9 (Choupo's bound)
-recycleDEMinCosine   0.9;         // DominantEigenvalue only; refuse a move when differences are not parallel; default 0.9 (Choupo's guard)
+recycleDELambdaTol   0.01;        // DominantEigenvalue only; lambda agreement; default 0.01
+recycleDELambdaMax   0.9;         // DominantEigenvalue only; max |lambda|; default 0.9 (Choupo's bound)
+recycleDEMinCosine   0.9;         // DominantEigenvalue only; min cosine of differences; default 0.9 (Choupo's guard)
 recycleJacobian      chain;       // Newton only; finiteDifference (default) | chain | chainUnaudited
 ```
 
-* `recycleJacobian chain;` (C587 S-C1, provisional): the tear Jacobian is
-  the CHAIN PRODUCT of each unit's block d outlet / d inlet, carried forward
-  through ONE sweep, instead of differencing whole sweeps.  Blocks: flash and
-  full-MESH column by their analytic views, splitter and mixer in closed form,
-  any other unit differenced alone (announced).  `chain` prints, on the first
-  Jacobian, each view's mismatch against its unit differenced alone and the
-  whole Jacobian's against whole-loop differences; `chainUnaudited` skips
-  both.  Declaring the key prints the meter: unit solves by unit.  It pays
-  on wide tears and expensive units with views (cavett01: 3114 -> 132 unit
-  solves; two full-MESH columns in a loop: 41 -> 13 solves each), same
-  answer, same iterations.  Refused beside a solver other than Newton.
-  Code: `Flowsheet.cpp:3606` (the key), `:4229` (the product), `:4429`
-  (the block audit); `Mixer.cpp:881`, `Splitter.cpp:124` (closed forms).
-  Theory: `sec:tear-newton`.
+* `recycleJacobian chain;` (C587): tear Jacobian as the chain product of
+  unit blocks over one sweep, audited once (`chainUnaudited` skips it).
 
 * `Newton`: unknowns are, per tear stream, every component molar flow, T and
   P; one full sweep of all units per residual evaluation.  Typically 3-10

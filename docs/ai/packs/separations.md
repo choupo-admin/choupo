@@ -152,7 +152,7 @@ Decanter (two liquids, no vapour): needs a `gammaGamma` package as in §5 (or a 
 { name DEC; type isothermalFlash; in feed; outputs ( waterRich butanolRich );
   operation { T 320 K; P 1.013 bar; phaseSet LL; alphaRich water; betaRich nButanol; } }
 ```
-`phaseSet`: `VL` (default) · `LL` · `VLLE` (outputs vapour, liquidAlpha, liquidBeta) · `auto`. `alphaRich`/`betaRich` decide which liquid goes to which port. LL and VLLE default to `model tpdNewton;` (C550 S3c; `model gibbsMinimisation;` selects the earlier multi-start Nelder-Mead minimisation-first machine, for teaching; `rachfordRice` with LL is refused: it collapses to K=1). `model tpdNewton;` (LL or VLLE, the default; with VLLE it replaces the multi-start three-phase search by a stability-driven phase addition -- stability test of the two-phase state, the negative-tm trial added as the third phase, equal-fugacity Newton, verification -- with the search as the announced fall-back; with LL it) runs the stability-driven route first -- second-order tangent-plane test, incipient phase, Rachford-Rice, equal-activity Newton with the model's analytic Jacobian where it has one, then the usual verification -- and falls back to the Gibbs minimisation (Nelder-Mead, announced) only if that route gives no verified split; the log prints a three-line round table. If the feed does not split at (T, P) the second port carries F = 0 and the log says single phase; move T. LL and VLLE require both liquids on ONE activity model.
+`phaseSet`: `VL` (default) · `LL` · `VLLE` (ports vapour, liquidAlpha, liquidBeta) · `auto`; `alphaRich`/`betaRich` route the liquids. LL and VLLE default to `model tpdNewton;` (C550 S3c: stability test, incipient phase, Newton, verification; the Nelder-Mead Gibbs minimisation is the announced fall-back, or first with `model gibbsMinimisation;`); `rachfordRice` with LL is refused (K=1). No split at (T, P): second port F = 0. Both liquids on ONE activity model.
 
 ## 7. Design guidance (do this by hand BEFORE writing the case)
 
@@ -178,7 +178,7 @@ Worked example (benzene/toluene, FUG shortcut `btA` then rigorous `btB`, with th
 
 <!-- RUN: in a scratch dir, CHOUPO_HOME=/home/vitor/Choupo; /home/vitor/Choupo/bin/choupo-init0 btA; /home/vitor/Choupo/choupoSolve btA (exit 0); same for btB (exit 0, "Converged: yes", massBalance closure 100.000 %); btC = btB + `model simultaneous;` and `model fullMESH;` (exit 0, 6 iterations each). Run 2026-11-01. -->
 
-<!-- SOURCES (file:line, read 2026-11-01; the Shortcut and DistillationColumn rows re-pointed 2026-12-07 after C566 S3-S16 by grep on the cited text):
+<!-- SOURCES (file:line; re-pointed 2026-12-07 after C566):
  shortcut keys lightKey/heavyKey/recoveryLK/HK: src/unitOperations/distillation/ShortcutColumn.cpp:97-99
  refluxRatio / refluxFactor XOR, no default: ShortcutColumn.cpp:287-302
  runs at feed P, ports distillate/bottoms: ShortcutColumn.cpp:73-76,336-343

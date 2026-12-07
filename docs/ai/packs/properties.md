@@ -153,11 +153,9 @@ The student opens the case in the app (File, Open Case from .zip) and runs it. I
   dataset "constant/experiments/A-B-fit.dat"; output { file consistency.csv; } }`.
 * `hConsistency` is not a data test: it checks that Choupo's own enthalpy surface obeys
   its identities for named components (`tutorials/props/thermoTest/h_surface_identity`).
-* `stabilityCertificate` PROVES, where a search only fails to find: for one liquid composition at
-  (T, P) on the case's NRTL it prints PROVEN STABLE (tm >= -eps for every trial), UNSTABLE (the
-  composition and tm) or UNDECIDED (boxes used), `eps` and `maxBoxes` declared (defaults 1e-4,
-  200000).  The proof is for the model and parameters as stored, not the real mixture; an ideal
-  model or NRTL with `ternaryTerms` is refused by name
+* `stabilityCertificate` PROVES one liquid at (T, P) on the case's NRTL: PROVEN STABLE,
+  UNSTABLE (composition, tm) or UNDECIDED; `eps` 1e-4, `maxBoxes` 200000 by default.  A proof
+  of the stored model, not the mixture; ideal or `ternaryTerms` refused
   (`tutorials/props/thermo/stability02_water_ethanol_benzene`).
 * THE PHASE-SPLIT WARNING. A pair can validate on bubble temperatures and still
   predict TWO liquids. Then a VLE flash REFUSES. That is the model telling the truth

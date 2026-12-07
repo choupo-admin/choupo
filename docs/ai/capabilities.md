@@ -59,6 +59,7 @@ Section file: https://www.choupo.org/llm/capabilities/numerics-control.md
 - Fault detection and diagnosis (what is wrong with the plant ...)
 - Why chemistry is stiff and how a solver goes fast ...
 - evaluationBlock, threads, evaluationCpuLimit in options of method mads; (C587 S-A3a) ...
+- search (none, speculative or quadratic) in options of method mads ...
 - method bayesian; (C499): Bayesian optimisation for an expensive simulation, opt-in ...
 - <stream>.pH as a response of a sweep, gridSweep, design spec ...
 - fdMode auto; in method sqp (C496, reviewed): opt-in noise-aware finite ...
@@ -70,7 +71,6 @@ Section file: https://www.choupo.org/llm/capabilities/numerics-control.md
 - Process control (PID, step response, loops)
 - Dynamics without control (start-up, feed and bleed)
 - Recycles (tear streams)
-- Tear Jacobian as a chain product of unit sensitivities (recycleJacobian chain, analytic tear Jacobian, unit-solve meter)
 
 ## Pharmaceutical (oral solid dose) plant and batch manufacture
 
@@ -173,6 +173,7 @@ Section file: https://www.choupo.org/llm/capabilities/separations.md
 - Flash, phase split (VLE, LLE, bubble/dew point)
 - Specified flash (PH, PS, TV/F, PV/F; isentropic expansion, throttling, wet ...)
 - Distillation (column, MESH, shortcut, Fenske-Underwood-Gilliland)
+- Which column stages carry two liquids (stage liquid splitting, outer ...)
 - Absorption, stripping, extraction
 - Gas-solid (cyclone, bag filter, conveying)
 - Particle-size distribution on one grid (sieve classes, PSD, d50, d80 ...)
