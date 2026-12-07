@@ -79,6 +79,7 @@ forced to `false` and the engine rebuilt: arm (c) (the diagnosis no longer says 
 retry was tried) and both (f) rescues (column22 simultaneous and fullMESH, exit 2,
 "failed to converge") fail; restored and rebuilt, the gate passes.
 """
+from _column_sources import COLUMN_SOURCES   # C566 S3: the column is a file SET now
 import os
 import re
 import shutil
@@ -290,7 +291,7 @@ def arm_retry(tmp):
 
 
 def arm_source():
-    dc = strip_comments((SRC / "DistillationColumn.cpp").read_text())
+    dc = strip_comments(COLUMN_SOURCES.read_text())
     calls = [m.start() for m in re.finditer(r"\bdiagnoseFailure\s*\(", dc)]
     guarded = len(re.findall(
         r"(?:if\s*\(\s*!\s*resF\.converged\s*\)|else\s+if\s*\(\s*!\s*res\.converged(?:\s*&&\s*!\s*twoLiq)?\s*\))\s*diagnoseFailure\s*\(", dc))

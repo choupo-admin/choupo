@@ -159,7 +159,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SRC = ROOT / "src" / "unitOperations" / "distillation" / "DistillationColumn.cpp"
+from _column_sources import COLUMN_SOURCES as SRC   # C566 S3: the column is a file SET now
 
 #  The fixture's components come from a shipped case's `constant/` tree, read
 #  only.  The FLOWSHEET and the STREAM are written here: a gate that fires a

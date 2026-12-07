@@ -436,20 +436,25 @@ describe("the lesson", () => {
     const FILES: Record<string, string> = {
       "DesignSpec.cpp": "src/outerDriver/DesignSpec.cpp",
       "DistillationColumn.cpp": "src/unitOperations/distillation/DistillationColumn.cpp",
+      //  The column was split by concern; the prose still names DistillationColumn.cpp for all of them.
+      "ColumnInternal.H": "src/unitOperations/distillation/ColumnInternal.H",
+      "ColumnFeed.cpp": "src/unitOperations/distillation/ColumnFeed.cpp",
+      "ColumnWangHenke.cpp": "src/unitOperations/distillation/ColumnWangHenke.cpp",
+      "ColumnCommon.cpp": "src/unitOperations/distillation/ColumnCommon.cpp",
       "ShortcutColumn.cpp": "src/unitOperations/distillation/ShortcutColumn.cpp",
     };
     //  The claim of the prose, and the text of the file that makes it true.
     const CLAIMS: readonly [file: string, claim: string, text: string | RegExp][] = [
       ["DesignSpec.cpp", "a Newton iteration around the whole column", "solver::newtonND(residual, x0, opts)"],
-      ["DistillationColumn.cpp", "the published key purities", /kpis\["x_D_LK"\]\s*= xD\[lk\];\s*kpis\["x_B_HK"\]\s*= xB\[1 - lk\];/],
+      ["ColumnInternal.H", "the published key purities", /kpis\["x_D_LK"\]\s*= xD\[lk\];\s*kpis\["x_B_HK"\]\s*= xB\[1 - lk\];/],
       ["DistillationColumn.cpp", "the energy balance closed on the reboiler", "decSpec.hasReturnT ? dH - Q_cond - Q_refluxHeater : dH - Q_cond;"],
-      ["DistillationColumn.cpp", "constant molar overflow, with fullMESH as the model with stage energy balances",
+      ["ColumnCommon.cpp", "constant molar overflow, with fullMESH as the model with stage energy balances",
         "constant molar overflow -- no stage energy balance;"],
       ["DistillationColumn.cpp", "the liquid part of the feed, qF, joins the liquid of the feed stage", "feedLiq[r.j] += r.q * r.F;"],
-      ["DistillationColumn.cpp", "L' = L + qF", "const scalar Lp  = Ll + q * F;"],
-      ["DistillationColumn.cpp", "the enthalpic q of a single-phase feed", "fq.q         = (HV - HF) / (HV - HL);"],
-      ["DistillationColumn.cpp", "a two-phase feed keeps its molar liquid fraction", /fq\.q = 1\.0 - st\.vf;\s*if \(st\.split\) return fq;/],
-      ["DistillationColumn.cpp", "the feed enthalpy at the feed's own pressure", "const scalar HF = feedEnthalpy(st, 1.0, T, Pfeed, z, thermo, h);"],
+      ["ColumnWangHenke.cpp", "L' = L + qF", "const scalar Lp  = Ll + q * F;"],
+      ["ColumnFeed.cpp", "the enthalpic q of a single-phase feed", "fq.q         = (HV - HF) / (HV - HL);"],
+      ["ColumnFeed.cpp", "a two-phase feed keeps its molar liquid fraction", /fq\.q = 1\.0 - st\.vf;\s*if \(st\.split\) return fq;/],
+      ["ColumnFeed.cpp", "the feed enthalpy at the feed's own pressure", "const scalar HF = feedEnthalpy(st, 1.0, T, Pfeed, z, thermo, h);"],
       ["DistillationColumn.cpp", "a declared feedQuality that contradicts the stream stops the run", "refuseContradictoryFeedQuality(operDict, feedDict, *r.state, fq,"],
       ["DistillationColumn.cpp", "the boil-up the page reads", "V_boilup_kmol_h"],
       ["ShortcutColumn.cpp", "Gilliland in Molokanov's form", "Gilliland (Molokanov)"],
@@ -457,7 +462,8 @@ describe("the lesson", () => {
       ["ShortcutColumn.cpp", "the exponent", "std::pow(std::max(inside, 1.0e-12), 0.206)"],
       ["ShortcutColumn.cpp", "the published feed stage is the stages above the feed", "feedStage = N - N_S;"],
     ];
-    for (const file of Object.keys(FILES)) expect(all, `${file} is cited`).toContain(file);
+    const PROSE_NAME = (f: string) => (/^Column.*\.(cpp|H)$/.test(f) ? "DistillationColumn.cpp" : f);
+    for (const file of Object.keys(FILES)) expect(all, `${file} is cited`).toContain(PROSE_NAME(file));
     for (const m of all.matchAll(/([A-Za-z]+\.(?:cpp|H))/g)) expect(FILES[m[1]!], `uncovered file ${m[1]}`).toBeDefined();
     for (const [file, claim, want] of CLAIMS) {
       const src = read(FILES[file]!);

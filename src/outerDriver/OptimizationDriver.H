@@ -155,7 +155,10 @@ public:
         int threw        = 0;   // the simulator or the post chain threw
         int nonFinite    = 0;   // the objective / a constraint is not finite
         int closure      = 0;   // the run's OWN mass/element closure above the band
-        int failed() const { return notConverged + threw + nonFinite + closure; }
+        int crashed      = 0;   // the forked evaluation died by a signal (pool only)
+        int timedOut     = 0;   // the forked evaluation passed its CPU limit (pool only)
+        int failed() const { return notConverged + threw + nonFinite + closure
+                                  + crashed + timedOut; }
         std::string byCause() const;          // "did not converge 3, ..."
         void add(const EvaluationLedger& o);
     };
@@ -208,6 +211,11 @@ private:
     int                     madsSeed_    = 0;
     scalar                  madsPoll0_   = 0.1;
     scalar                  madsTau_     = 0.5;
+    int                     madsBlock_   = 1;       // evaluationBlock (C587 A.4/A.6)
+    int                     madsThreads_ = 0;       // 0 = not declared
+    scalar                  madsCpuLimit_ = 0.0;    // evaluationCpuLimit, s; 0 = none
+    int                     madsSearch_  = 0;       // options.search: 0 none, 1 speculative (C587 A.5)
+    bool                    madsPool_    = false;   // evaluationBlock or threads declared
     bool                    fdCentral_   = false;
     bool                    fdAuto_      = false;   // fdMode auto (C496)
 
@@ -230,7 +238,7 @@ private:
 
     //  The failed-evaluation ledger of this run() and the one way an
     //  evaluation is marked failed: counted by cause, said with the point.
-    enum class Fail { None, NotConverged, Threw, NonFinite, Closure };
+    enum class Fail { None, NotConverged, Threw, NonFinite, Closure, Crashed, TimedOut };
     EvaluationLedger        ledger_;
     void noteFailedEvaluation(Fail kind, const std::string& cause,
                               const std::vector<scalar>& xUser);
@@ -240,7 +248,11 @@ private:
     //  whose run publishes a mass/element closure above the conservation
     //  band is a FAILED evaluation, never a value.  Reads what the run
     //  itself published (ClosureGuard.H); recomputes nothing.
-    bool closureViolated(const SimulationResult& r, std::string& cause);
+    //  `unpublished` non-null (a forked child): the 'publishes none' note is
+    //  NOT printed, the flag is set for the parent, which says it once.
+    bool closureViolated(const SimulationResult& r, std::string& cause,
+                         bool* unpublished = nullptr);
+    void sayClosureUnpublishedOnce();
     void checkReplayClosure(const SimulationResult& r) const;
     bool                    closureNoteDone_ = false;   // 'publishes none' said once
     std::set<std::string>   closureKeysSaid_;           // one line per cause

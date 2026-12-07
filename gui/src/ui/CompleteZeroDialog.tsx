@@ -65,12 +65,15 @@ export const EV_OFFER_COMPLETE_ZERO = "choupo:offer-complete-zero";
  *  a failed run and two clicks on every new case).  Missing INLETS, a recycle
  *  without a seed, or orphan files still go to the offer. */
 export const EV_AUTO_COMPLETE_ZERO = "choupo:auto-complete-zero";
+/** `runAfter: false` -- complete and announce only (the paste door, which has
+ *  not been asked to run). */
+export type AutoDetail = { runAfter?: boolean };
 export type OfferDetail = Partial<Incomplete0> & { hint?: string[] };
 
 export function CompleteZeroDialog() {
   const [phase, setPhase] = useState<Phase | null>(null);
 
-  const run = useCallback(async (auto = false) => {
+  const run = useCallback(async (auto = false, runAfter = true) => {
     if (!auto) setPhase({ kind: "running" });
     const st = useStore.getState();
     const resolved = await resolveAdapter("wasm");
@@ -98,11 +101,18 @@ export function CompleteZeroDialog() {
     //  was written and run again; the modal opens only when -init0 failed.
     if (auto && ok && h.generated.length > 0) {
       notifications.show({
-        color: "yellow", autoClose: 9000,
+        color: "yellow", autoClose: 12000,
         title: `0/ completed for ${h.generated.length} stream${h.generated.length === 1 ? "" : "s"}`,
-        message: "Initial estimates from your inlets, not results (the engine's -init0; "
-          + "no file you wrote was touched). Running again -- the Log lists every file.",
+        message: `Initial estimates from your inlets, not results (the engine's -init0): ${h.generated.join(", ")}. `
+          + "No file you wrote was touched. "
+          + (runAfter ? "Running now -- the Log lists every file." : "The Log lists every file."),
       });
+      if (runAfter) window.dispatchEvent(new CustomEvent("choupo:run"));
+      return;
+    }
+    //  AUTO and nothing to write (the hint was wrong, or the files live where
+    //  the engine finds them): not a result -- go on to the run.
+    if (auto && ok && h.generated.length === 0 && runAfter) {
       window.dispatchEvent(new CustomEvent("choupo:run"));
       return;
     }
@@ -113,7 +123,10 @@ export function CompleteZeroDialog() {
 
   useEffect(() => {
     const onRun = () => { void run(); };
-    const onAuto = () => { void run(true); };
+    const onAuto = (e: Event) => {
+      const d = ((e as CustomEvent).detail ?? {}) as AutoDetail;
+      void run(true, d.runAfter !== false);
+    };
     const onOffer = (e: Event) => {
       const d = ((e as CustomEvent).detail ?? {}) as OfferDetail;
       const missing = d.missing ?? d.hint ?? [];

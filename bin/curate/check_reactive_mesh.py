@@ -80,7 +80,7 @@ import case_records  # noqa: E402  (C420: the probe copy has one home)
 
 ROOT = Path(__file__).resolve().parents[2]
 CASE = ROOT / "tutorials" / "steady" / "distillation" / "column19_mtbe_reactive_mesh"
-COLUMN = ROOT / "src" / "unitOperations" / "distillation" / "DistillationColumn.cpp"
+from _column_sources import COLUMN_SOURCES as COLUMN   # C566 S3: the column is a file SET now
 R_GAS = 8.314462
 FAILS = []
 

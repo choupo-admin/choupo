@@ -86,7 +86,7 @@ DIST = ROOT / "tutorials" / "steady" / "distillation"
 C19 = DIST / "column19_mtbe_reactive_mesh"
 C20 = DIST / "column20_mtbe_kinetic_mesh"
 USEROP03 = ROOT / "tutorials" / "steady" / "userops" / "userOp03_case_rate_law"
-COLUMN = ROOT / "src" / "unitOperations" / "distillation" / "DistillationColumn.cpp"
+from _column_sources import COLUMN_SOURCES as COLUMN   # C566 S3: the column is a file SET now
 FAILS = []
 NU = {"methanol": -1.0, "isoButene": -1.0, "methylTertButylEther": 1.0}
 RX_STAGES = [5, 6, 7, 8, 9]

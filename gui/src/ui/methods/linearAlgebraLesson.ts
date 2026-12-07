@@ -139,8 +139,8 @@ export const LA_STEPS: readonly LessonStep[] = [
       { sym: "\\Delta x", means: "the Newton step: the move at which the linear model vanishes" },
       { sym: "x_{\\mathrm{new}}", means: "the next iterate" },
     ],
-    note: "In the engine: the right-hand side −F is formed at src/solver/NewtonND.cpp:758 and the "
-      + "step is returned by the dense solver at src/solver/NewtonND.cpp:905.",
+    note: "In the engine: the right-hand side −F is formed at src/solver/NewtonND.cpp:771 and the "
+      + "step is returned by the dense solver at src/solver/NewtonND.cpp:918.",
   },
   {
     n: 2,
@@ -187,7 +187,7 @@ export const LA_STEPS: readonly LessonStep[] = [
       { sym: "n", means: "the number of equations" },
       { sym: "k", means: "the index of the elimination stage" },
     ],
-    note: "In the engine: gaussSolve factors once and solves once (src/solver/NewtonND.cpp:461); the stiff "
+    note: "In the engine: gaussSolve factors once and solves once (src/solver/NewtonND.cpp:474); the stiff "
       + "integrator factors its iteration matrix once per step (src/solver/ODE/Rosenbrock23.cpp:838) and "
       + "back-solves it for several right-hand sides (src/solver/ODE/Rosenbrock23.cpp:988). The multipliers "
       + "are stored in the lower triangle where the zeros appear (src/solver/LU.cpp:110-111). The example's "
@@ -303,7 +303,7 @@ export const LA_STEPS: readonly LessonStep[] = [
       + "(src/solver/BlockTridiagonal.H:46). Pivoting is applied inside each pivot block and not across "
       + "blocks, which is the method's stated limit (src/solver/BlockTridiagonal.H:49-51). The Newton step "
       + "of a column takes this route when the case declares the structure, and the solver checks the "
-      + "declaration before use (src/solver/NewtonND.cpp:861).",
+      + "declaration before use (src/solver/NewtonND.cpp:874).",
   },
   {
     n: 6,

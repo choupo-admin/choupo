@@ -54,7 +54,7 @@ The order, one stop after each (the user reads and decides):
    exactly (as many knobs as targets); `optimization` for a best value, with
    `method sqp;` as soon as a constraint exists and ALL variables are continuous (an INTEGER knob
    such as a feed stage or the stage count: `method mads;` with `integer true;`, snippet in
-   `outer-drivers.md`; sqp would float it) (it prints the shadow price of
+   `outer-drivers.md`, which also has the opt-in `evaluationBlock`/`threads` keys for an expensive evaluation; sqp would float it) (it prints the shadow price of
    each active constraint: report them, they are the answer to "what does the
    limit cost?"); `paretoSweep` when two objectives pull apart.  Without a
    constraint a minimum usually sits on a bound: that is a missing constraint.

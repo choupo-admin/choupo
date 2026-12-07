@@ -1,4 +1,5 @@
-# Independent check of the witness (numpy only): NRTL of the three catalogue pairs
+# Independent check of the witness (numpy only): NRTL of the three pairs the case carries in
+# constant/parameters/NRTL (ethanol-water: the 2026-12 sealed pair, a_ij -2.30868844, b_ij 804.73962627)
 # (water/ethanol/benzene) at 298.15 K, G/RT of mixing minimised over k = 2 and k = 3
 # liquid phases by random-start Nelder-Mead.  Run:  python3 ll_check.py
 import numpy as np, sys
@@ -8,7 +9,7 @@ def taus(T):
     a=np.zeros((3,3)); b=np.zeros((3,3)); al=np.zeros((3,3))
     def setp(i,j,aij,bij,aji,bji,alpha):
         a[i,j]=aij;b[i,j]=bij;a[j,i]=aji;b[j,i]=bji;al[i,j]=al[j,i]=alpha
-    setp(1,0,-0.8009,246.18,3.4578,-586.0809,0.30)      # ethanol i, water j
+    setp(1,0,-2.30868844,804.73962627,5.12458889,-1255.41078574,0.30)      # ethanol i, water j
     setp(2,0,-4.81337487,2998.99064462,1.73792402,1556.88047758,0.32352424)  # benzene i, water j
     setp(1,2,0,158.84169614,0,529.37627733,0.30)        # ethanol i, benzene j
     tau=a+b/T
@@ -67,3 +68,15 @@ for k in (2, 3):
     fv, x = best; s = np.exp(x.reshape(3, k)); s /= s.sum(1, keepdims=True)
     print(k, fv, [(z * s[:, a] / np.sum(z * s[:, a])).round(4).tolist() for a in range(k)],
           [np.sum(z * s[:, a]).round(4) for a in range(k)])
+# --- tpd of the engine's published liquids (typed to six digits from the run), minimised on a grid
+xa=np.array([0.927331,0.067440,0.005229]); xb=np.array([0.005453,0.024831,0.969716])
+for nm_,xr in (('waterRich',xa),('organicRich',xb)):
+    xr=xr/xr.sum(); h=np.log(xr)+lngamma(xr,T)
+    best=(1e9,None); N=400
+    for i in range(1,N):
+        for j in range(1,N-i):
+            y=np.array([i/N,j/N,1-(i+j)/N]); 
+            d=float(np.sum(y*(np.log(y)+lngamma(y,T)-h)))
+            if d<best[0]: best=(d,y)
+    print('tpd grid min from',nm_,best[0],best[1])
+print('activity diff', np.log(xa)+lngamma(xa/xa.sum(),T)-np.log(xb)-lngamma(xb/xb.sum(),T))

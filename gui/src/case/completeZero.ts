@@ -140,6 +140,20 @@ export function probablyMissingZero(caseFiles: CaseFiles): string[] {
   const b = fs["boundary"];
   const inl = b && typeof b === "object" && !Array.isArray(b) ? (b as Record<string, unknown>)["inlets"] : undefined;
   if (Array.isArray(inl)) for (const x of inl) if (typeof x === "string") names.add(x);
+  //  The units-with-inputs/outputs form (what an assistant writes for a
+  //  column): every stream a unit names is a graph stream.  Without this the
+  //  hint saw NOTHING in such a case (C634).
+  const units = fs["units"];
+  if (Array.isArray(units)) {
+    for (const u of units) {
+      if (!u || typeof u !== "object" || Array.isArray(u)) continue;
+      for (const key of ["inputs", "outputs"]) {
+        const v = (u as Record<string, unknown>)[key];
+        const list = Array.isArray(v) ? v : typeof v === "string" ? [v] : [];
+        for (const x of list) if (typeof x === "string" && x) names.add(x);
+      }
+    }
+  }
   return [...names].filter((n) => zeroStatePath(have, n) === undefined).sort();
 }
 

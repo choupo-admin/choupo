@@ -62,7 +62,7 @@ import gatekit  # noqa: E402
 
 SCAN_ROOTS = ("src", "src/solver/PseudoTransient.H", "src/solver/PseudoTransient.cpp",
               "test/pseudo_transient_check.cpp")
-SOURCES = ["PseudoTransient.cpp", "NewtonND.cpp", "LU.cpp", "BlockTridiagonal.cpp"]
+SOURCES = ["PseudoTransient.cpp", "NewtonND.cpp", "ParallelFor.cpp", "LU.cpp", "BlockTridiagonal.cpp"]
 C02 = "tutorials/steady/distillation/column02_simultaneous"
 C22 = "tutorials/steady/distillation/column22_wide_boiling_retry"
 NUM = re.compile(r"[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?")

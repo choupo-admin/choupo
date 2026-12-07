@@ -152,7 +152,9 @@ describe("the chapter as data: one section per quantity or method", () => {
   });
 
   it("every engine statement a section relies on is still in the engine and in the page's geometry", () => {
-    const col = readFileSync(join(REPO, "src/unitOperations/distillation/DistillationColumn.cpp"), "utf-8");
+    //  The column was split by concern (C566): the CMO text, the feed quality and the q relations moved.
+    const col = ["ColumnCommon.cpp", "ColumnFeed.cpp", "ColumnInternal.H"]
+      .map((f) => readFileSync(join(REPO, "src/unitOperations/distillation", f), "utf-8")).join("\n");
     expect(col).toContain("constant molar overflow -- no stage energy balance");
     expect(col).toContain("CmoFeedQuality cmoFeedQuality(");
     expect(col).toContain("q = (H_V,sat - H_F) / (H_V,sat - H_L,sat)");
