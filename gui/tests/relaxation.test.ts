@@ -29,10 +29,12 @@ import refs from "../src/ui/methods/lessonReferences.json";
 import { describe, expect, it } from "vitest";
 
 import { applyDictOverride } from "../src/case/methodRun.js";
-import { RELAXATION_LIMITS, RELAXATION_STEPS } from "../src/ui/methods/relaxationLesson.js";
+import {
+  RELAXATION_LIMITS, RELAXATION_OPENING, RELAXATION_QUIZ, RELAXATION_STEPS,
+} from "../src/ui/methods/relaxationLesson.js";
 import {
   ENGINE_QMAX, ENGINE_QMIN, GAIN_MAX, GAIN_MIN, INEXACT_TIGHT, OPEN_QMAX, OPEN_QMIN, W_MAX,
-  converges, drive, effectiveSlope, inexactDrive, optimalW, passesToReduce, region,
+  asymptoticRatio, passCount, tearDeltas, converges, drive, effectiveSlope, inexactDrive, optimalW, passesToReduce, region,
   relaxationOverrides,
 } from "../src/ui/methods/relaxationMath.js";
 import { wegsteinStep } from "../src/ui/methods/wegsteinMath.js";
@@ -157,9 +159,9 @@ describe("Wegstein is relaxation with w = 1 - q (step 5)", () => {
 });
 
 describe("the lesson", () => {
-  it("has nine numbered steps and three limits, every formula derived", () => {
+  it("has nine numbered steps and four limits, every formula derived", () => {
     expect(RELAXATION_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
-    expect(RELAXATION_LIMITS.length).toBe(3);
+    expect(RELAXATION_LIMITS.length).toBe(4);
     for (const s of RELAXATION_STEPS)
       if (s.formula) expect(s.derivation?.length ?? 0, `step ${s.n}`).toBeGreaterThan(0);
   });
@@ -176,6 +178,40 @@ describe("the lesson", () => {
     }
   });
 
+  it("the handbook form: sections titled by quantity, the page's own file set carries no second person", () => {
+    const src = ["relaxationLesson.ts", "RelaxationTool.tsx", "RelaxationFigures.tsx", "relaxationMath.ts"]
+      .map((f) => readFileSync(join(GUI, "src", "ui", "methods", f), "utf8")).join("\n");
+    const tool = readFileSync(join(GUI, "src", "ui", "methods", "RelaxationTool.tsx"), "utf8");
+    expect(tool).toContain('form: "handbook"');
+    expect(tool).not.toMatch(/lead:|LessonPredict|gate\(/);
+    //  string literals and JSX text only: comments are the developers'
+    const noComments = src.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+    expect(noComments.match(/\b(you|your|yours|yourself)\b/gi) ?? []).toEqual([]);
+    expect(RELAXATION_OPENING).not.toMatch(/\b(you|your)\b/i);
+    expect(RELAXATION_STEPS.map((s) => s.title)).toEqual([
+      "Direct substitution and the loop gain", "Relaxation",
+      "Range of convergent relaxation factors", "Optimal relaxation factor",
+      "Wegstein's method as relaxation", "Newton's method and the line search",
+      "Segregated solvers and the fixed factor", "Inexact inner solves",
+      "Relaxation in the engine: keys and a measured recycle"]);
+  });
+
+  it("the problems' answers are the arithmetic of the module", () => {
+    const q = (id: string) => RELAXATION_QUIZ.find((x) => x.id === id)!;
+    expect(2 / (1 - -3)).toBe(0.5);
+    expect(q("w-bound").options[q("w-bound").correct]).toContain("0.50");
+    expect(optimalW(0.75)).toBeCloseTo(4, 12);
+    expect(passesToReduce(0.75, 1)).toBe(49);
+    expect(q("w-opt").options[q("w-opt").correct]).toContain("w_opt = 4");
+    expect(effectiveSlope(-1.5, 0.5)).toBeCloseTo(-0.25, 12);
+    expect(passesToReduce(-1.5, 0.5)).toBe(10);
+    expect(q("passes").options[q("passes").correct]).toContain("-0.25, 10 passes");
+    expect(effectiveSlope(0.47, 0.6)).toBeCloseTo(0.682, 12);
+    expect(q("engine-ratio").options[q("engine-ratio").correct]).toBe("0.68");
+    //  the position of the right option varies
+    expect(new Set(RELAXATION_QUIZ.map((x) => x.correct)).size).toBeGreaterThanOrEqual(4);
+  });
+
   it("cites the original paper once and the engine's lines by file:line", () => {
     const all = JSON.stringify(RELAXATION_STEPS);
     expect(all).toContain("Wegstein");
@@ -189,6 +225,45 @@ describe("the lesson", () => {
     expect(step5).toContain("-1 to 0");
     expect(ENGINE_QMIN).toBe(-1);
     expect(ENGINE_QMAX).toBe(0);
+  });
+});
+
+describe("the engine's recycle log (recorded 2026-12-06, engine commit fb10f9efb4)", () => {
+  //  process03_recycle under `recycleSolver directSubstitution; recycleRelaxation w;`:
+  //  the |Δtear|2 column of each run's "Recycle outer loop" table, and its verdict line.
+  const table = (rows: string[]): string => [
+    "Recycle outer loop (DirectSubstitution over 1 tear stream(s)):",
+    "   it    |Δtear|2     |F_tear|                      γ-info",
+    "  ----  -----------  ----------",
+    "[thermo] a line the table must not read 7 1.0 x",
+    ...rows.map((d, i) => `  ${i}     ${d}    0.8340      kmol/h`),
+    "  ----  -----------  ----------",
+    "Recycle converged in 12 DirectSubstitution iteration(s)  (|Δtear|2 = 6.836e-06).",
+  ].join("\n");
+  const W1 = ["4.000e+00", "8.956e-03", "3.528e-03", "1.992e-03", "1.020e-03", "5.137e-04", "2.567e-04",
+    "1.273e-04", "6.251e-05", "3.035e-05", "1.453e-05", "6.836e-06"];
+
+  it("reads the table, the pass count and the asymptotic ratio", () => {
+    const d = tearDeltas(table(W1));
+    expect(d.length).toBe(12);
+    expect(d[0]).toBe(4);
+    expect(d[11]).toBeCloseTo(6.836e-6, 12);
+    expect(passCount(table(W1))).toBe(12);
+    expect(tearDeltas("no table here")).toEqual([]);
+    expect(tearDeltas(undefined)).toEqual([]);
+    //  the recorded w = 1 run: ratios 0.486, 0.479, 0.470 -> geometric mean about 0.478
+    expect(asymptoticRatio(d, 3)).toBeCloseTo(0.478, 3);
+    expect(asymptoticRatio(d.slice(0, 3), 3)).toBeNull();
+    expect(asymptoticRatio([1, 0, 0, 0], 2)).toBeNull();
+  });
+
+  it("the relaxation law predicts the recorded ratios at w = 0.6 and 0.3 to 0.01", () => {
+    //  recorded last-pass ratios: w = 0.6 -> 0.692, 0.690, 0.688; w = 0.3 -> 0.845, 0.843, 0.844 (see the log)
+    const rho1 = asymptoticRatio(tearDeltas(table(W1)), 3) as number;
+    expect(Math.abs(1 - 0.6 + 0.6 * rho1 - 0.690)).toBeLessThan(0.01);
+    expect(Math.abs(1 - 0.3 + 0.3 * rho1 - 0.844)).toBeLessThan(0.01);
+    //  and the first passes decay by 1 - w (a mode of gain near 0)
+    expect(1 - 0.3).toBeCloseTo(0.7, 12);
   });
 });
 

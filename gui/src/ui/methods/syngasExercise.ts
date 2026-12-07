@@ -112,7 +112,7 @@ const FS = "system/flowsheetDict";
 /** A 0/ seed for a stream the shift bench adds.  The engine overwrites it:
  *  an intermediate stream's 0/ file is where the solve STARTS, never what it
  *  answers (CLAUDE.md 3, the 0/ completeness contract). */
-const SHIFT_SEED = `// Seed for a stream the EduTool's shift bench adds; the solve overwrites it.
+const SHIFT_SEED = `// Seed for a stream the chapter's shift bench adds; the solve overwrites it.
 componentMolarFlows
 {
     CH4      0.01 kmol/h;
@@ -489,8 +489,8 @@ const LOW: SyngasMove = {
   id: "shipped-low", label: "as shipped (S/C 0.8)", bench: "reformer", edits: [], stages: [1],
   expect: "S/C 0.8 at 1000 K and 1 bar: the carbon-free gas has a carbon activity above "
     + "one, so 0.2485 kmol/h of graphite deposits per kmol/h of methane and the activity "
-    + "settles at 1.000; the module reads 3.838 because the carbon on the catalyst is "
-    + "missing from the gas.",
+    + "settles at 1.000; the module reads 3.838 because the gas outlet excludes "
+    + "the deposited carbon.",
   quotes: [q(0, "C_solid", 0.2485), q(0, "a_C", 1), q(0, "M", 3.838)] };
 
 const PSA0: SyngasMove = {
@@ -530,7 +530,7 @@ export const MOVES: { readonly [P in SyngasPart]: readonly SyngasMove[] } = {
       edits: [{ ...RH, from: "P          1.0 bar;", to: "P          25 bar;" },
               { ...RH, from: "T          1000.0 K;", to: "T          1200 K;" }],
       expect: "Still at 25 bar, 200 K hotter: 0.924 converted, H2/CO 4.71, for 66.99 kW.  "
-        + "Temperature buys back most of what pressure cost.  The module: 3.000.",
+        + "The higher temperature recovers most of the conversion that pressure removed.  The module: 3.000.",
       quotes: [q(0, "X_CH4", 0.924), q(0, "H2_CO", 4.71), q(0, "Q_kW", 66.99), q(0, "M", 3)] },
   ],
   carbon: [
@@ -555,11 +555,11 @@ export const MOVES: { readonly [P in SyngasPart]: readonly SyngasMove[] } = {
     { ...SHIFTED, id: "one-stage", label: "one stage at 480 K",
       edits: [{ file: FS, unit: "hts", from: "operation   { T 650 K; }", to: "operation   { T 480 K; }" }],
       expect: "The first stage at 480 K leaves 0.0187 kmol/h of CO -- the outlet of the two "
-        + "stages -- and the second stage, at the same temperature, has nothing left to do.",
+        + "stages -- and the second stage, at the same temperature, converts nothing further.",
       quotes: [q(1, "CO_kmol_h", 0.0187), q(2, "CO_kmol_h", 0.0187)] },
     { ...SHIFTED, id: "no-lts", label: "high-temperature stage only",
       edits: [{ file: FS, unit: "lts", from: "operation   { T 480 K; }", to: "operation   { T 650 K; }" }],
-      expect: "With the second stage held at 650 K, 0.1731 kmol/h of CO slips through: the "
+      expect: "With the second stage held at 650 K, 0.1731 kmol/h of CO leaves with the gas: the "
         + "hot stage alone stops where its own equilibrium does, H2/CO 22.08.",
       quotes: [q(2, "CO_kmol_h", 0.1731), q(2, "H2_CO", 22.08)] },
   ],
@@ -573,7 +573,7 @@ export const MOVES: { readonly [P in SyngasPart]: readonly SyngasMove[] } = {
     { ...PSA0, id: "plow5", label: "regenerate at 5 bar",
       edits: [{ file: FS, from: "P_low         1.2 bar;", to: "P_low         5.0 bar;" }],
       expect: "At 5 bar CO joins the methane in the product and the purity falls to 0.9057, "
-        + "while the recovery creeps up to 0.7882.",
+        + "while the recovery rises to 0.7882.",
       quotes: [q(0, "purity_H2", 0.9057), q(0, "recovery_H2", 0.7882)] },
     { ...PSA0, id: "purge05", label: "purge 0.05",
       edits: [{ file: FS, from: "purgeRatio    0.15;", to: "purgeRatio    0.05;" }],

@@ -84,7 +84,7 @@ import { MCCABE_QUIZ, MCCABE_STEPS } from "../src/ui/methods/mccabeLesson.js";
 import { DR_QUIZ, DR_STEPS } from "../src/ui/methods/dataReconciliationLesson.js";
 import { SIMPLICITY_QUIZ, SIMPLICITY_STEPS } from "../src/ui/methods/correlationSimplicityLesson.js";
 import { BUND_QUIZ, BUND_STEPS } from "../src/ui/methods/bundLesson.js";
-import { LADDER_QUIZ, LADDER_SECTIONS } from "../src/ui/methods/reactorLadderLesson.js";
+import { LADDER_QUIZ, LADDER_STEPS } from "../src/ui/methods/reactorLadderLesson.js";
 import { FEL_QUIZ, FEL_STEPS } from "../src/ui/methods/frontEndLoadingLesson.js";
 import { IP_QUIZ, IP_STEPS } from "../src/ui/methods/ipStrategyLesson.js";
 import { StandardStateTool } from "../src/ui/methods/StandardStateTool.js";
@@ -262,7 +262,8 @@ import { SAFETY_QUIZ, SAFETY_STEPS } from "../src/ui/methods/processSafetyLesson
 import { DS_QUIZ, DS_STEPS } from "../src/ui/methods/dataSourcesLesson.js";
 import { DataSourcesTool } from "../src/ui/methods/DataSourcesTool.js";
 import { ORIGINS_QUIZ, ORIGINS_SECTIONS, PropertyOriginsTool } from "../src/ui/methods/PropertyOriginsTool.js";
-import { TRUST_QUIZ, TRUST_SECTIONS, PropertyTrustTool } from "../src/ui/methods/PropertyTrustTool.js";
+import { PropertyTrustTool } from "../src/ui/methods/PropertyTrustTool.js";
+import { TRUST_QUIZ, TRUST_STEPS } from "../src/ui/methods/propertyTrustLesson.js";
 import { PSYCHRO_QUIZ, PSYCHRO_STEPS } from "../src/ui/methods/psychroLesson.js";
 import { PUMP_QUIZ, PUMP_STEPS } from "../src/ui/methods/pumpSystemLesson.js";
 import { RAYLEIGH_QUIZ, RAYLEIGH_STEPS } from "../src/ui/methods/rayleighLesson.js";
@@ -295,7 +296,7 @@ import { SyngasTool } from "../src/ui/methods/SyngasTool.js";
 import { TEAR_QUIZ, TEAR_STEPS } from "../src/ui/methods/tearLesson.js";
 import { TearStreamsTool } from "../src/ui/methods/TearStreamsTool.js";
 import { THERMOMETER_QUIZ, THERMOMETER_STEPS } from "../src/ui/methods/ThermometerTrustTool.js";
-import { THIELE_QUIZ, THIELE_STEPS } from "../src/ui/methods/ThielePelletTool.js";
+import { THIELE_QUIZ, THIELE_STEPS } from "../src/ui/methods/thieleLesson.js";
 import { UNIFAC_QUIZ, UNIFAC_STEPS, UnifacTheoryTool } from "../src/ui/methods/UnifacTheoryTool.js";
 import { VAN_HEERDEN_QUIZ, VAN_HEERDEN_STEPS } from "../src/ui/methods/vanHeerdenLesson.js";
 import { WEGSTEIN_QUIZ, WEGSTEIN_STEPS } from "../src/ui/methods/wegsteinLesson.js";
@@ -372,7 +373,7 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
     quiz: OPT_QUIZ_ALL, quizName: "OPT_QUIZ_ALL",
     lesson: OPT_STEPS_ALL, lessonName: "OPT_STEPS_ALL",
     file: "src/ui/methods/OptimizersTool.tsx", tool: OptimizersTool,
-    maxQuestions: { n: 11, why: "C499: the page carries two lessons, the three optimisers (7 questions) and the Bayesian section (4), drawn in one quiz" },
+    maxQuestions: { n: 15, why: "C499, C535: the chapter carries two lessons, the three optimisers with their quantitative problems (10 questions) and the Bayesian sections (5), drawn as one list of problems" },
   },
   "stiff-chemistry": {
     quiz: SC_QUIZ, quizName: "SC_QUIZ",
@@ -420,12 +421,13 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   },
   "reactor-ladder": {
     quiz: LADDER_QUIZ, quizName: "LADDER_QUIZ",
-    lesson: LADDER_SECTIONS, lessonName: "LADDER_SECTIONS",
+    lesson: LADDER_STEPS, lessonName: "LADDER_STEPS",
     file: "src/ui/methods/ReactorLadderTool.tsx", tool: ReactorLadderTool,
   },
   "front-end-loading": {
     quiz: FEL_QUIZ, quizName: "FEL_QUIZ", lesson: FEL_STEPS, lessonName: "FEL_STEPS",
     file: "src/ui/methods/FrontEndLoadingTool.tsx", tool: FrontEndLoadingTool,
+    maxQuestions: { n: 11, why: "C535 handbook chapter: the six questions of the earlier page keep their ids, five numerical problems are added with their answers" },
   },
   "ip-strategy": {
     quiz: IP_QUIZ, quizName: "IP_QUIZ", lesson: IP_STEPS, lessonName: "IP_STEPS",
@@ -450,6 +452,7 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "site-process-price": {
     quiz: SITE_PROCESS_PRICE_QUIZ, quizName: "SITE_PROCESS_PRICE_QUIZ", lesson: SITE_PROCESS_PRICE_STEPS, lessonName: "SITE_PROCESS_PRICE_STEPS",
     file: "src/ui/methods/SiteProcessPriceTool.tsx", tool: SiteProcessPriceTool,
+    maxQuestions: { n: 10, why: "C535 handbook chapter: the six questions of the earlier page keep their ids, four numerical problems (crossing weight, yield, cycle and scale, shelf price) are added with their answers" },
   },
   "demand-forecast": {
     quiz: DEMAND_QUIZ, quizName: "DEMAND_QUIZ", lesson: DEMAND_STEPS, lessonName: "DEMAND_STEPS",
@@ -503,6 +506,7 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "active-set-qp": {
     quiz: QP_QUIZ, quizName: "QP_QUIZ", lesson: QP_STEPS, lessonName: "QP_STEPS",
     file: "src/ui/methods/ActiveSetQpTool.tsx", tool: ActiveSetQpTool,
+    maxQuestions: { n: 9, why: "C535 handbook chapter: the four questions of the earlier page keep their ids, five numerical problems are added" },
   },
   "adsorption-isotherms": {
     quiz: ISO_QUIZ, quizName: "ISO_QUIZ", lesson: ISO_STEPS, lessonName: "ISO_STEPS",
@@ -563,6 +567,7 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "electrolyte-models": {
     quiz: EM_QUIZ, quizName: "EM_QUIZ", lesson: EM_STEPS, lessonName: "EM_STEPS",
     file: "src/ui/methods/ElectrolyteModelsTool.tsx", tool: ElectrolyteModelsTool,
+    maxQuestions: { n: 8, why: "C535 handbook chapter: the five questions of the earlier page keep their ids, three numerical problems (limiting law, Davies, osmotic pressure) are added with their answers" },
   },
   "element-potential": {
     quiz: EP_QUIZ, quizName: "EP_QUIZ", lesson: EP_STEPS, lessonName: "EP_STEPS",
@@ -607,6 +612,7 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "least-squares": {
     quiz: LS_QUIZ, quizName: "LS_QUIZ", lesson: LS_STEPS, lessonName: "LS_STEPS",
     file: "src/ui/methods/LeastSquaresTool.tsx", tool: LeastSquaresTool,
+    maxQuestions: { n: 12, why: "C535 handbook chapter: the six questions of the earlier page keep their ids, six numerical problems (reduced sum, interval, held-out deviation and verdict, damping history, finite-difference step, damped step) are added with their answers" },
   },
   "control-valve": {
     quiz: CV_QUIZ, quizName: "CV_QUIZ", lesson: CV_STEPS, lessonName: "CV_STEPS",
@@ -643,6 +649,7 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   materials: {
     quiz: MATERIALS_QUIZ, quizName: "MATERIALS_QUIZ", lesson: MATERIALS_STEPS, lessonName: "MATERIALS_STEPS",
     file: "src/ui/methods/MaterialsTool.tsx", tool: MaterialsTool,
+    maxQuestions: { n: 14, why: "C535 handbook chapter: the six questions of the earlier page keep their ids, eight numerical problems (wall, allowance, material, cost ratio, creep, PREN, carbon equivalent, weight) are added with their answers" },
   },
   "claus-gibbs": {
     quiz: CLAUS_QUIZ, quizName: "CLAUS_QUIZ", lesson: CLAUS_STEPS, lessonName: "CLAUS_STEPS",
@@ -675,9 +682,10 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "property-origins": {
     quiz: ORIGINS_QUIZ, quizName: "ORIGINS_QUIZ", lesson: ORIGINS_SECTIONS, lessonName: "ORIGINS_SECTIONS",
     file: "src/ui/methods/PropertyOriginsTool.tsx", tool: PropertyOriginsTool,
+    maxQuestions: { n: 8, why: "C535 handbook chapter: the four questions of the earlier page keep their ids, four numerical problems (Tb of 2-butanone, Tc at the cited Tb, Pc of n-hexane, omega from its definition) are added with their answers" },
   },
   "property-trust": {
-    quiz: TRUST_QUIZ, quizName: "TRUST_QUIZ", lesson: TRUST_SECTIONS, lessonName: "TRUST_SECTIONS",
+    quiz: TRUST_QUIZ, quizName: "TRUST_QUIZ", lesson: TRUST_STEPS, lessonName: "TRUST_STEPS",
     file: "src/ui/methods/PropertyTrustTool.tsx", tool: PropertyTrustTool,
   },
   psychro: {
@@ -739,6 +747,7 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "salt-mixing": {
     quiz: SALT_MIXING_QUIZ, quizName: "SALT_MIXING_QUIZ", lesson: SALT_MIXING_STEPS, lessonName: "SALT_MIXING_STEPS",
     file: "src/ui/methods/SaltMixingTool.tsx",
+    maxQuestions: { n: 8, why: "C535 handbook chapter: the four earlier questions keep their ids; four numerical problems with answers are added" },
   },
   "sines-pta": {
     quiz: SINES_QUIZ, quizName: "SINES_QUIZ", lesson: SINES_STEPS, lessonName: "SINES_STEPS",
@@ -751,6 +760,7 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "solvent-mixture": {
     quiz: SOLVENT_QUIZ, quizName: "SOLVENT_QUIZ", lesson: SOLVENT_STEPS, lessonName: "SOLVENT_STEPS",
     file: "src/ui/methods/SolventMixtureTool.tsx",
+    maxQuestions: { n: 8, why: "C535 handbook chapter: the four questions of the earlier page keep their ids, four numerical problems (distance, blend, basis conversion, variance identity) are added with their answers" },
   },
   "sour-water": {
     quiz: SOURWATER_QUIZ, quizName: "SOURWATER_QUIZ", lesson: SOURWATER_STEPS, lessonName: "SOURWATER_STEPS",
@@ -807,6 +817,7 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "open-molecular-tools": {
     quiz: OT_QUIZ, quizName: "OT_QUIZ", lesson: OT_STEPS, lessonName: "OT_STEPS",
     file: "src/ui/methods/OpenMolecularToolsTool.tsx", tool: OpenMolecularToolsTool,
+    maxQuestions: { n: 11, why: "C535 handbook chapter: the four questions of the earlier page keep their ids, seven numerical problems (entropy at 101325 Pa, symmetry number, vibrational population, size term, Gibbs-ensemble acceptance, xtb deviation, molar mass) are added with their answers" },
   },
   "operator-panels": {
     quiz: PANEL_QUIZ, quizName: "PANEL_QUIZ", lesson: PANEL_STEPS, lessonName: "PANEL_STEPS",

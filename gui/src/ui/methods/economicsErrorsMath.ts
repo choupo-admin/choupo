@@ -76,8 +76,8 @@ export function irrOf(cf: readonly number[]): number | null {
  *   refuses     the run stops and names the fault
  *   announces   the run goes on and prints the fault
  *   constructs  the engine's own calculation is done the right way, in one
- *               place, and published -- but nothing compares it with yours
- *   none        Choupo does not catch this; you must check it
+ *               place, and published -- but nothing compares it with the author's
+ *   none        Choupo does not catch this; the author checks it
  */
 export type GuardKind = "refuses" | "announces" | "constructs" | "none";
 
@@ -107,7 +107,7 @@ export const GUARDS: Readonly<Record<ClassId, readonly Guard[]>> = {
       says: "a numeric `streamFactor` beside a `batchPlan` stops the run: the year's production has ONE home, the plan (`streamFactor fromBatchPlan;`).",
       gate: "check_batch_plan" },
     { kind: "none", file: "", needle: "",
-      says: "Choupo does not compare the production with the market. Choupo does not catch a plant sized for more than the market buys; you must check it (see the demand-forecast tool)." },
+      says: "Choupo does not compare the production with the market. Choupo does not catch a plant sized for more than the market buys; the check belongs to the author (the forecast is in the demand-forecast tool)." },
   ],
   twoRevenues: [
     { kind: "constructs", file: "src/postProcessing/EconomicsPass.cpp",
@@ -119,7 +119,7 @@ export const GUARDS: Readonly<Record<ClassId, readonly Guard[]>> = {
       says: "with `breakEven {}` declared, the engine prints the operating break-even and the NPV one (found by pricing the same appraisal again) from the SAME revenue as the NPV, with its fixed and variable costs shown.",
       gate: "check_economic_extensions" },
     { kind: "none", file: "", needle: "",
-      says: "Choupo does not catch a break-even computed by hand on another revenue; you must check it against the revenue line of the cash flow." },
+      says: "Choupo does not catch a break-even computed by hand on another revenue; the check belongs to the author, against the revenue line of the cash flow." },
   ],
   taxBase: [
     { kind: "constructs", file: "src/postProcessing/EconomicsPass.cpp",
@@ -127,7 +127,7 @@ export const GUARDS: Readonly<Record<ClassId, readonly Guard[]>> = {
       says: "the tax is the rate times the TAXABLE income (revenue - cost of manufacture - depreciation), and the cash-flow table writes both the taxable income and the tax of every year, so a hand calculation can be compared line by line.",
       gate: "check_economic_sensitivity" },
     { kind: "none", file: "", needle: "",
-      says: "Nothing refuses a tax rate applied to sales in YOUR spreadsheet; the engine's rows are the thing to compare it with." },
+      says: "Nothing refuses a tax rate applied to sales in a spreadsheet of the author's; the engine's rows are what such a spreadsheet is compared with." },
   ],
   royalty: [
     { kind: "refuses", file: "src/postProcessing/EconomicsPass.cpp",
@@ -135,7 +135,7 @@ export const GUARDS: Readonly<Record<ClassId, readonly Guard[]>> = {
       says: "a `royalty {}` without the last operating year that carries it stops the run, and the royalty is charged in years 1..expiry only; a royalty with no end is the error.",
       gate: "check_economic_extensions" },
     { kind: "none", file: "", needle: "",
-      says: "Choupo does not catch a royalty whose window you declared wrongly against the patent, nor one paid for a licence you do not hold; you must check it (and see the patent-expiry tool for the calendar)." },
+      says: "Choupo does not catch a royalty whose window was declared wrongly against the patent, nor one paid for a licence that is not held; the check belongs to the author (the calendar is in the patent-expiry tool)." },
   ],
   workingCapital: [
     { kind: "refuses", file: "src/postProcessing/EconomicsPass.cpp",
@@ -146,7 +146,7 @@ export const GUARDS: Readonly<Record<ClassId, readonly Guard[]>> = {
       says: "a period written as a bare number (read by the grammar as seconds) stops the run." },
     { kind: "constructs", file: "src/postProcessing/EconomicsPass.cpp",
       needle: "wcb.fractionRule = in.workingCapitalFraction * FCI",
-      says: "the case declares ONE method; the build-up is printed with the fraction-of-FCI figure beside it. Choupo does not choose among methods, and does not catch a convenient choice: you must check it." },
+      says: "the case declares ONE method; the build-up is printed with the fraction-of-FCI figure beside it. Choupo does not choose among methods, and does not catch a convenient choice; the check belongs to the author." },
   ],
   discountRate: [
     { kind: "announces", file: "src/postProcessing/EconomicsPass.cpp",
@@ -154,9 +154,9 @@ export const GUARDS: Readonly<Record<ClassId, readonly Guard[]>> = {
       says: "an IRR above 200 % prints a warning that the cash flow dwarfs the investment (a mis-scaled appraisal). It does not look at the discount rate." },
     { kind: "announces", file: "src/postProcessing/EconomicsPass.cpp",
       needle: "Multiple-IRR guard",
-      says: "a cumulative cash flow that changes sign more than once flags that the IRR may not be unique: use the NPV." },
+      says: "a cumulative cash flow that changes sign more than once flags that the IRR may not be unique, so that the NPV is the figure to use." },
     { kind: "none", file: "", needle: "",
-      says: "Choupo does not judge the discount rate you declare, and the sensitivity can move it (`discountRate`). Choupo does not catch a rate of 40-80 %; you must defend your rate." },
+      says: "Choupo does not judge the discount rate declared, and the sensitivity can move it (`discountRate`). Choupo does not catch a rate of 40-80 %; the rate is defended by its author." },
   ],
   units: [
     { kind: "constructs", file: "src/reporting/UtilityAllocationReport.cpp",
@@ -166,7 +166,7 @@ export const GUARDS: Readonly<Record<ClassId, readonly Guard[]>> = {
       needle: "Dimensions(0, -2, 0, 0, 0)",
       says: "a quantity written with a unit is checked against the dimension the key expects (for example the land price in currency per m2) and a mismatch stops the run, so a per-m3 price cannot stand in for a per-m2 one." },
     { kind: "none", file: "", needle: "",
-      says: "A utility `cost` is a bare number in EUR per GJ. Choupo does not catch a EUR/kWh price typed in that slot unconverted, or a bill you multiply by hand; you must check it." },
+      says: "A utility `cost` is a bare number in EUR per GJ. Choupo does not catch a EUR/kWh price typed in that slot unconverted, or a bill multiplied by hand; the check belongs to the author." },
   ],
   unitCost: [
     { kind: "refuses", file: "src/postProcessing/costing/DeclaredQuote.cpp",
@@ -181,7 +181,7 @@ export const GUARDS: Readonly<Record<ClassId, readonly Guard[]>> = {
       says: "a `buildings {}` price per m2 (or per room grade) without its source and reason stops the run; the area is the GMP rooms' own.",
       gate: "check_economic_extensions" },
     { kind: "none", file: "", needle: "",
-      says: "Choupo does not compare your unit cost with another's. Choupo does not catch a cost per m2 five times another's; the declared source and reason are what make the spread visible." },
+      says: "Choupo does not compare one unit cost with another's. Choupo does not catch a cost per m2 five times another's; the declared source and reason are what make the spread visible." },
   ],
 };
 

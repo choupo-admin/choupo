@@ -35,10 +35,13 @@ import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import {
-  AACE_CLASSES, DELIVERABLE_ROWS, FEL_NUMBERINGS, FEL_STAGES, bandOf,
-  bestEqualsWorst, decide, firstSeparatingClass, separatingRatio,
+  AACE_CLASSES, DELIVERABLE_ROWS, FEL_NUMBERINGS, FEL_STAGES, RECORDED_LADDER,
+  RECORDED_STAGE_CASES, bandOf, bestEqualsWorst, decide, firstSeparatingClass,
+  normalCdf, orderProbability, separatingRatio,
 } from "../src/ui/methods/frontEndLoading.js";
-import { FEL_LIMITS, FEL_STEPS } from "../src/ui/methods/frontEndLoadingLesson.js";
+import {
+  FEL_LIMITS, FEL_OPENING, FEL_QUIZ, FEL_STEPS,
+} from "../src/ui/methods/frontEndLoadingLesson.js";
 import { DEFAULT_A, DEFAULT_B } from "../src/ui/methods/FrontEndLoadingTool.js";
 import { texParses } from "../src/ui/methods/lessonTex.js";
 import {
@@ -96,9 +99,8 @@ describe("the AACE transcription is the engine's one home, field by field", () =
 describe("what the lesson says about the table is computed from it", () => {
   it("the overlap is exact: 5's best is 3's worst, 4's best is 2's worst", () => {
     expect(bestEqualsWorst()).toEqual([[5, 3], [4, 2]]);
-    expect(step(4)).toContain("Class 5 at its optimistic end is the same band "
-      + "as Class 3 at its pessimistic end");
-    expect(step(4)).toContain("Class 4 at its best is Class 2 at its worst");
+    expect(step(4)).toContain("\\(i=5, j=3\\) (-20 %, +30 %)");
+    expect(step(4)).toContain("\\(i=4, j=2\\) (-15 %, +20 %)");
   });
 
   it("the two separating ratios step 6 quotes are the table's", () => {
@@ -164,14 +166,28 @@ describe("what the lesson says about the table is computed from it", () => {
     expect(p).toBeLessThan(1);
   });
 
-  it("the correlated-difference numbers step 6's note quotes", () => {
+  it("the correlated-difference numbers the chapter quotes", () => {
     const sD = (rho: number) => Math.sqrt(1 + 1 - 2 * rho);   // sigma_A = sigma_B = 1
     expect(sD(0.9)).toBeCloseTo(0.4472, 4);
     expect(sD(0)).toBeCloseTo(1.4142, 4);
     expect(sD(1)).toBe(0);
-    const note = prose(FEL_STEPS.find((s) => s.n === 6)!.note!);
-    expect(note).toContain(`≈ ${sD(0.9).toFixed(2)} σ`);
-    expect(note).toContain(`it is ${sD(0).toFixed(2)} σ`);
+    expect(sD(0.75)).toBeCloseTo(0.7071, 4);
+    expect(sD(0.5)).toBeCloseTo(1, 12);
+  });
+
+  it("the order probability: the normal law, the correlation, the limits", () => {
+    expect(normalCdf(0)).toBeCloseTo(0.5, 7);
+    expect(normalCdf(1.2815515655)).toBeCloseTo(0.9, 6);
+    expect(normalCdf(-1)).toBeCloseTo(1 - normalCdf(1), 12);
+    //  A = 100, B = 130 at the Class 4 optimistic end: the bands overlap, and
+    //  the order is still probable; the correlation raises it.
+    const p0 = orderProbability(100, 130, 4, "optimistic", 0);
+    const p9 = orderProbability(100, 130, 4, "optimistic", 0.9);
+    expect(p0).toBeGreaterThan(0.85);
+    expect(p0).toBeLessThan(1);
+    expect(p9).toBeGreaterThan(p0);
+    //  equal options: a coin
+    expect(orderProbability(100, 100, 4, "optimistic", 0.3)).toBeCloseTo(0.5 + (0.5 - 0.5), 1);
   });
 
   it("step 3's Class 4 fractions are the table's", () => {
@@ -234,7 +250,7 @@ describe("the lesson", () => {
     for (const q of quotes) expect(rec, q).toContain(q);
   });
 
-  it("the two reactor volumes step 7 quotes are the ladder's goldens", () => {
+  it("the two reactor volumes of Example 5 are the ladder's goldens", () => {
     const golden = (c: string, re: RegExp): number => {
       const m = tree(`tutorials/steady/reactors/${c}/expected`).match(re);
       expect(m, c).not.toBeNull();
@@ -244,8 +260,8 @@ describe("the lesson", () => {
       /^equipment\s+converter\s+values\.V_R\s+(\S+)/m);
     const vD = golden("ammoniaReactor04_kineticSizing",
       /^kpi\s+converter\s+V_R\s+(\S+)/m);
-    expect(step(7)).toContain(`${vC.toFixed(2)} m³`);
-    expect(step(7)).toContain(`${vD.toFixed(2)} m³`);
+    expect(RECORDED_LADDER.approach.volume).toBe(vC);
+    expect(RECORDED_LADDER.kinetic.volume).toBe(vD);
     //  ... and rung 4's volume is solved to the 5 K approach the step names.
     expect(tree("tutorials/steady/reactors/ammoniaReactor04_kineticSizing/system/outerDict"))
       .toMatch(/path converter\.approach_K;\s+value 5\.0;/);
@@ -315,6 +331,88 @@ describe("the stages are the research record's", () => {
     const bed = tree("tutorials/plant/ammoniaPEQ_baseCase/CONVERTER/Bed3/system/flowsheetDict");
     expect(bed).toMatch(/^type\s+pfr;/m);
     expect(bed).toMatch(/V_R\s+\$V_Bed3;/);
+  });
+});
+
+describe("the stored results of the stage cases are their goldens", () => {
+  it("each fixed capital is the case's `kpi economics FCI` row", () => {
+    for (const c of RECORDED_STAGE_CASES) {
+      const m = tree(`tutorials/${c.case}/expected`)
+        .match(/^kpi\s+economics\s+FCI\s+(\S+)/m);
+      expect(m, c.case).not.toBeNull();
+      expect(c.fci, c.case).toBe(Number(m![1]));
+      expect(c.commit, c.case).toMatch(/^[0-9a-f]{10}$/);
+    }
+  });
+
+  it("the ratios of Example 6 and its problem", () => {
+    const [f, b, r] = RECORDED_STAGE_CASES.map((c) => c.fci) as [number, number, number];
+    const c4 = AACE_CLASSES.find((x) => x.cls === 4)!;
+    const need = separatingRatio(c4, "pessimistic");
+    expect(b / f).toBeCloseTo(1.5046, 3);
+    expect(r / f).toBeCloseTo(2.8691, 3);
+    expect(b / f).toBeLessThan(need);
+    expect(r / f).toBeGreaterThan(need);
+    expect(need).toBeCloseTo(2.142857, 5);
+  });
+});
+
+describe("the problems and their answers", () => {
+  const q = (id: string) => FEL_QUIZ.find((x) => x.id === id)!;
+  const c = (n: number) => AACE_CLASSES.find((r) => r.cls === n)!;
+
+  it("keeps the ids of the earlier questions", () => {
+    for (const id of ["fel-and-feed", "which-numbering", "range-of-ranges",
+      "overlapping-bands", "size-more-than-once", "choupo-class"])
+      expect(q(id), id).toBeTruthy();
+  });
+
+  it("the quantitative answers are the table's arithmetic", () => {
+    const b5 = bandOf(50, c(5), "pessimistic");
+    expect([b5.lo, b5.hi]).toEqual([25, 100]);
+    expect(q("band-class-5").options[q("band-class-5").correct]).toContain("25 to 100");
+    expect(separatingRatio(c(3), "optimistic")).toBeCloseTo(1.2222, 4);
+    expect(q("separating-ratio-class-3").options[q("separating-ratio-class-3").correct]).toBe("1.22");
+    expect(separatingRatio(c(4), "pessimistic", 2)).toBeCloseTo(2.857, 3);
+    expect(q("high-range-multiplied").options[q("high-range-multiplied").correct]).toBe("2.86");
+    expect(Math.sqrt(2 * (1 - 0.75))).toBeCloseTo(0.7071, 4);
+    expect(q("correlated-difference").options[q("correlated-difference").correct]).toBe("0.71 σ");
+  });
+
+  it("the correct option does not always sit in the same place", () => {
+    const pos = new Set(FEL_QUIZ.map((x) => x.correct));
+    expect(pos.size).toBeGreaterThanOrEqual(3);
+  });
+
+  it("every question names steps that exist", () => {
+    for (const x of FEL_QUIZ)
+      for (const n of x.steps) expect(FEL_STEPS.some((s) => s.n === n), x.id).toBe(true);
+  });
+});
+
+describe("the chapter addresses no reader", () => {
+  const src = (f: string) => readFileSync(new URL(`../src/ui/methods/${f}`, import.meta.url), "utf-8");
+  const strip = (t: string) => t.replace(/\/\*[\s\S]*?\*\//g, "").split("\n")
+    .filter((l) => !/^\s*\/\//.test(l)).join("\n");
+
+  it("no you / your in the strings of the lesson, the tool and the data", () => {
+    for (const f of ["frontEndLoadingLesson.ts", "FrontEndLoadingTool.tsx", "frontEndLoading.ts"])
+      expect(strip(src(f)), f).not.toMatch(/\b(you|your|yours|yourself)\b/i);
+    expect(FEL_OPENING).not.toMatch(/\b(you|your)\b/i);
+  });
+
+  it("no coaching imperative opens a sentence of the prose", () => {
+    const texts = [FEL_OPENING, ...FEL_STEPS.map((s) => s.body),
+      ...FEL_QUIZ.map((x) => x.q + " " + x.feedback)];
+    for (const t of texts)
+      expect(t).not.toMatch(/(^|\. )(Try|Notice|Watch|Imagine|Raise|Choose|Predict|Read|Look|Do not|Click)\b/);
+  });
+
+  it("is a handbook chapter with no prediction gate", () => {
+    const t = src("FrontEndLoadingTool.tsx");
+    expect(t).toContain('form: "handbook"');
+    expect(t).not.toContain("gate(");
+    expect(t).not.toContain("data-waits-for-prediction");
   });
 });
 

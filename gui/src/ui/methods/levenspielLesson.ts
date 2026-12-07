@@ -13,324 +13,253 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  The reactor-sizing lesson, as DATA, for the same reason the Kremser and
-  Hunter-Nash ones are: prose is the part of a tool that rots with nothing
-  failing, and an argument held as data can be asserted to still run end to
-  end.
+  The text of the chapter "Reactor sizing: the Levenspiel plot" (tool
+  levenspiel; C535, docs/design/c535-handbook-chapter.md): the opening
+  paragraph, one step per quantity or method, the problems and the limits.
 
-  ONE IDEA, and everything else on the page is geometry on it: plot the
-  RECIPROCAL rate against conversion and the design equations become areas.
-  The PFR collects the area under the curve; the CSTR is a rectangle, because
-  a perfectly mixed tank does its entire duty at its outlet condition.  Which
-  of the two is smaller is then a question about the SHAPE of the curve, and
-  it is read off the picture rather than remembered -- including the case that
-  surprises students, where the curve falls and the stirred tank wins.
+  Each relation is written as the engine evaluates it, read in
+  src/unitOperations/reactor/PFR.cpp (the single-reaction path: the RK4 march
+  in reactor volume, the profile columns X and minus_r_<limiting>) and
+  src/unitOperations/reactor/CSTR.cpp (the extent equation, the KPIs
+  X_limiting, minus_r_<limiting> and V_R, and the concentration basis).  The
+  figure and the worked examples are in LevenspielTool.tsx; the arithmetic of
+  the examples that the engine does not do is in levenspielBench.ts.
 \*---------------------------------------------------------------------------*/
 
-import type { LessonStep, SymbolGloss } from "./lessonStep.js";
+import type { LessonLimit, LessonStep } from "./lessonStep.js";
 import type { QuizQuestion } from "./lessonQuiz.js";
-export type { LessonStep, SymbolGloss };
+export type { LessonLimit, LessonStep };
+
+/** The opening paragraph: the chapter's summary. */
+export const LEVENSPIEL_OPENING = "The volume \\(V\\) of a continuous reactor that converts a fraction \\(X\\) of the limiting "
+  + "reactant A of a feed \\(F_{A0}\\) follows from the mole balance of A.  Plotted against \\(X\\), the reciprocal "
+  + "rate \\(1/(-r_A)\\) turns the two ideal designs into areas of one chart (Levenspiel): the plug-flow reactor "
+  + "(PFR) needs \\(V = F_{A0}\\int_0^X \\mathrm{d}X/(-r_A)\\), the area under the curve, and the perfectly mixed "
+  + "tank (CSTR) needs \\(V = F_{A0}\\,X/(-r_A)_\\mathrm{exit}\\), the rectangle of width \\(X\\) and height "
+  + "\\(1/(-r_A)\\) at the outlet.  The construction applies when \\(-r_A\\) is a function of \\(X\\) alone, as for "
+  + "one reaction, one liquid phase and one temperature.  Where \\(1/(-r_A)\\) rises with \\(X\\), as for a rate "
+  + "law of positive order, the rectangle contains the area and the tank is the larger reactor; where the curve "
+  + "falls, the order reverses.  The figure is the engine's evaluation of one PFR and one CSTR of the same feed, "
+  + "kinetics and volume.";
 
 export const LEVENSPIEL_STEPS: readonly LessonStep[] = [
   {
     n: 1,
-    title: "The plot that turns a rate into a volume",
-    body: "Both continuous-reactor design equations are built from the same "
-      + "quantity: dX divided by the rate at which the limiting reactant is "
-      + "consumed.  So plot the reciprocal rate, 1/(−r_A), against conversion "
-      + "X, and the integral you would otherwise do by hand becomes an area "
-      + "you can see.  Multiply that area by F_A0, the molar feed rate of the "
-      + "limiting reactant, and it is a volume in m³.  Area is volume — that "
-      + "is the whole method, and everything below is geometry on this one "
-      + "picture.",
-    formula: String.raw`\begin{array}{lll}
-\text{PFR:} & V = F_{A0} \displaystyle\int_0^X \frac{\mathrm{d}X}{-r_A} & \text{the area under the curve}\\[8pt]
-\text{CSTR:} & V = F_{A0}\, \dfrac{X}{\left.(-r_A)\right|_\mathrm{exit}} & \text{a rectangle of that height}
-\end{array}`,
+    title: "Reactor volume as an area",
+    body: "Both continuous-reactor design equations are built from one quantity, \\(\\mathrm{d}X\\) divided by "
+      + "the rate at which A is consumed.  For a plug-flow reactor the composition changes along the flow and "
+      + "each slice of volume converts the feed by its local rate; the mole balance of A over a slice is "
+      + "\\(F_{A0}\\,\\mathrm{d}X = (-r_A)\\,\\mathrm{d}V\\), and its integral from the inlet (\\(X = 0\\)) to "
+      + "the outlet is the area under \\(1/(-r_A)\\) against \\(X\\), multiplied by \\(F_{A0}\\).  The "
+      + "conversion is \\(X = (F_{A0} - F_A)/F_{A0}\\) and \\(F_{A0}\\) is the molar flow of the limiting "
+      + "reactant at the inlet.  The relation is exact for steady flow without axial dispersion.  The engine "
+      + "does not march in \\(X\\): the PFR unit integrates the mole balances of every species in reactor "
+      + "volume by a fourth-order Runge-Kutta scheme with a fixed number of steps (nSteps, "
+      + "PFR.cpp), and publishes, at the inlet and after each step, the molar flows, \\(X\\) and "
+      + "\\(-r_A\\) in the columns F_<component>, X and minus_r_<limiting>.  The area of this chapter is the "
+      + "trapezoid sum over those published points, so it differs from the engine's volume by the "
+      + "truncation of that sum and of the scheme.",
+    formula: String.raw`V = F_{A0} \int_0^X \frac{\mathrm{d}X}{-r_A}`,
     where: [
-      { sym: "V", means: "The reactor volume — the quantity this whole "
-        + "construction exists to produce.  Note the direction of travel: in "
-        + "the engine the volume is an input and the conversion is the "
-        + "result; this diagram reads the same equation backwards, sizing a "
-        + "reactor for a conversion you want.", unit: "m³" },
-      { sym: "F_{A0}", means: "The molar feed rate of the limiting reactant A: "
-        + "its inlet mole fraction times the total inlet molar flow, fixed "
-        + "once and used as the reference for every conversion on the page.  "
-        + "It is what turns an area into a volume.", unit: "mol/s" },
-      { sym: "X", means: "Conversion of the limiting reactant — the fraction "
-        + "of A fed that has been consumed.  In this corpus the letter X "
-        + "carries three other meanings you will meet on neighbouring pages: "
-        + "dry-basis moisture content in drying, a solute mole ratio in "
-        + "Kremser, and the Gilliland abscissa in the shortcut-column page.  "
-        + "Here it is conversion and nothing else.", unit: "dimensionless" },
-      { sym: "\\mathrm{d}X",
-        means: "A differential slice of conversion — the width of "
-        + "one strip under the curve.  The engine does not march in X: it "
-        + "integrates the mole balance in reactor volume and computes X at "
-        + "each stored point.  The two are the same equation with the "
-        + "variable changed, which is why a strip's area is a slice of volume "
-        + "per mole of feed.", unit: "dimensionless" },
-      { sym: "r_A", means: "The rate of reaction of A per unit volume.  Since "
-        + "A is a reactant its stoichiometric coefficient is negative, so "
-        + "r_A itself is negative while the reaction runs forward.  That is "
-        + "why the minus sign in −r_A is written explicitly: it makes the "
-        + "plotted quantity a positive rate of consumption.  On a reversible "
-        + "law it goes negative past equilibrium — the sign is information, "
-        + "not an error.", unit: "mol/(m³·s)" },
+      { sym: "V", means: "volume of the plug-flow reactor", unit: "m³" },
+      { sym: "F_{A0}", means: "molar flow of the limiting reactant A at the reactor inlet", unit: "mol/s" },
+      { sym: "X", means: "conversion of the limiting reactant, the fraction of the inlet flow consumed", unit: "mol/mol" },
+      { sym: "\\mathrm{d}X", means: "differential of the conversion", unit: "mol/mol" },
+      { sym: "r_A", means: "rate of reaction of A per unit volume; negative for a reactant, so that -r_A is the rate of consumption", unit: "mol/(m³ s)" },
     ],
-    note: "Read the ordinate as a price: a slow reaction is a small −r_A, "
-      + "hence a tall ordinate, hence an expensive reactor.  Where the curve "
-      + "is high, conversion is dear; where it is low, it is cheap.  The "
-      + "construction needs one condition to mean anything — that −r_A be a "
-      + "function of X alone.  Both reactors on this page satisfy it the "
-      + "simplest way: isothermal, one liquid phase, one reaction, and the "
-      + "volumetric flow held at its feed value.  The T knob stops at 360 K for "
-      + "that reason: the 50/50 ethanol/acetic acid feed boils near 364 K at 1 atm "
-      + "and is all vapour near 376 K, where the reactors switch to vapour "
-      + "concentrations and the conversion would jump by phase change, not by kinetics.",
+    note: "The axis of the figure is 1/(-r_A) in (m³ s)/mol.  A slow reaction is a tall ordinate and an "
+      + "expensive reactor.",
   },
   {
     n: 2,
-    title: "The CSTR is a rectangle, because it is all one point",
-    body: "A tubular reactor changes composition along its length: each slice "
-      + "works at its own local conversion, so the reactor accumulates the "
-      + "whole area from 0 up to the outlet X.  A perfectly mixed tank has no "
-      + "such gradient.  The vessel is at its outlet composition everywhere, "
-      + "so every mole of feed is converted at the exit rate — one rate, for "
-      + "the entire job.  That is why its volume is a conversion divided by a "
-      + "single number, and why on this plot it is a rectangle: width X_exit, "
-      + "height the ordinate at that same X_exit.",
-    formula: String.raw`\begin{aligned}
-V_\mathrm{CSTR} &= \frac{F_{A0}\, X_\mathrm{exit}}{\left.(-r_A)\right|_\mathrm{exit}}\\[4pt]
-\text{rectangle:}\quad &\text{width } X_\mathrm{exit}, \quad \text{height } \frac{1}{\left.(-r_A)\right|_\mathrm{exit}}
-\end{aligned}`,
+    title: "Perfectly mixed tank",
+    body: "In a perfectly mixed tank at steady state the composition is uniform and equal to that of the "
+      + "outlet, so every mole fed reacts at the single rate \\((-r_A)_\\mathrm{exit}\\).  The mole balance of "
+      + "A over the tank is \\(F_{A0}\\,X_\\mathrm{exit} = (-r_A)_\\mathrm{exit}\\,V_\\mathrm{CSTR}\\), exact "
+      + "for the ideal tank and not an approximation: on the Levenspiel plot it is the rectangle of width "
+      + "\\(X_\\mathrm{exit}\\) and height \\(1/(-r_A)_\\mathrm{exit}\\).  The engine's CSTR unit solves the "
+      + "same balance for the extent of reaction \\(\\xi\\) (mol/s) of the declared volume, \\(\\xi = r(\\xi)\\,V\\), "
+      + "by a bracketed one-dimensional Newton iteration (CSTR.cpp), and publishes \\(X\\) as the KPI "
+      + "X_limiting, the rate \\(-r_A = |\\nu_A|\\,\\xi/V\\) as minus_r_<limiting>, and the volume as V_R.  "
+      + "The volume is therefore an input of the engine and the conversion a result; the chart reads the "
+      + "same equation in the other direction, as the volume that a conversion requires.",
+    formula: String.raw`V_\mathrm{CSTR} = \frac{F_{A0}\, X_\mathrm{exit}}{(-r_A)_\mathrm{exit}}`,
     where: [
-      { sym: "V_\\mathrm{CSTR}",
-        means: "The volume of the perfectly mixed tank — the "
-        + "rectangle.  Nothing is approximated to get it: it is the exact "
-        + "mole balance of an ideal CSTR, drawn instead of solved.",
-        unit: "m³" },
-      { sym: "X_\\mathrm{exit}",
-        means: "The conversion at the tank's outlet — one "
-        + "number, not a profile, because a perfectly mixed vessel has no "
-        + "gradient: the whole vessel sits at its exit state.  That is also "
-        + "why the rectangle's height is read at the exit and not anywhere "
-        + "else.", unit: "dimensionless" },
+      { sym: "V_\\mathrm{CSTR}", means: "volume of the perfectly mixed tank", unit: "m³" },
+      { sym: "X_\\mathrm{exit}", means: "conversion at the outlet, equal to the conversion everywhere in the tank", unit: "mol/mol" },
+      { sym: "(-r_A)_\\mathrm{exit}", means: "rate of consumption of A at the outlet composition", unit: "mol/(m³ s)" },
     ],
-    note: "Nothing was approximated to get the rectangle.  It is the exact "
-      + "mole balance of an ideal CSTR — F_A0·X = (−r_A)·V — drawn instead of "
-      + "solved.  The plot below takes its width and height from the engine's "
-      + "own published X_limiting and minus_r KPIs, so the rectangle is the "
-      + "reactor the solver actually converged on.",
   },
   {
     n: 3,
-    title: "Ordinary kinetics: the rectangle swallows the area",
-    body: "For a rate that falls as the reactant is consumed — any positive "
-      + "order in that reactant at a fixed temperature, which is most of what "
-      + "you meet (an adiabatic exothermic reactor heats up as it converts, "
-      + "and its rate can rise instead) — 1/(−r_A) rises with X.  The exit ordinate is then the highest one on the "
-      + "whole interval, so the rectangle drawn at that height contains the "
-      + "entire area beneath the curve.  Same feed, same chemistry, same "
-      + "conversion: the stirred tank needs the larger volume, and the "
-      + "picture says by how much.  The chip beside the plot measures exactly "
-      + "that ratio, at the CSTR's own conversion.",
-    formula: String.raw`\begin{aligned}
-\frac{1}{-r_A} \text{ increasing on } [0, X] \;&\Rightarrow\; \int_0^X \frac{\mathrm{d}X}{-r_A} \le \frac{X}{\left.(-r_A)\right|_\mathrm{exit}}\\[4pt]
-\text{hence}\quad V_\mathrm{PFR} &\le V_\mathrm{CSTR} \quad \text{for the same feed and the same conversion}
-\end{aligned}`,
+    title: "Rate law and concentration basis",
+    body: "The rate that the two units evaluate is the single-reaction mass-action law of the reaction "
+      + "dictionary: \\(r = k\\prod_j C_j^{n_j}\\), with the orders \\(n_j\\) declared in the stoichiometry "
+      + "list (a species of order 0 does not enter) and the rate constant of the Arrhenius form "
+      + "\\(k = A\\exp[-E_a/(RT)]\\) at the feed temperature, which both units hold for the whole reactor "
+      + "(isothermal).  The rate of consumption of the limiting reactant is \\(-r_A = -\\nu_A\\,r\\) and "
+      + "\\(\\mathrm{d}F_j/\\mathrm{d}V = \\nu_j\\,r\\) in the PFR.  The concentration is a molar flow divided by "
+      + "a volumetric flow, \\(C_j = F_j/Q\\).  For a liquid feed the engine takes \\(Q\\) at the feed state "
+      + "and holds it through the reactor, \\(Q = F\\,\\bar M/\\rho_L\\), with \\(\\rho_L\\) from the property "
+      + "kernel's liquid density (a feed with a small vapour fraction keeps the liquid basis and is announced; "
+      + "the textbook liquid-phase reactor also holds \\(Q\\) constant).  A vapour feed is priced from the "
+      + "equation of state; the CSTR holds the feed value, and the PFR re-evaluates \\(Q\\) at the local molar "
+      + "flow (PFR.cpp, localVolumetricFlow), which differs from the constant-flow reading of the textbook for a gas that changes its "
+      + "number of moles.  The two cases of this chapter are liquid.  When the case declares a catalyst loading "
+      + "\\(\\rho_\\mathrm{cat}\\) (kg/m³), a rate constant per mass of catalyst is multiplied by "
+      + "\\(1000\\,\\rho_\\mathrm{cat}\\) and the effectiveness factor of the pellet is taken as 1 and "
+      + "announced.  For the pseudo-first-order case of the chapter, \\(r = k\\,C_A\\), the two designs have "
+      + "closed forms in the Damköhler number \\(\\mathrm{Da} = k\\tau\\), with \\(\\tau = V/Q\\) the space "
+      + "time: \\(X_\\mathrm{PFR} = 1 - e^{-\\mathrm{Da}}\\) and \\(X_\\mathrm{CSTR} = \\mathrm{Da}/(1 + \\mathrm{Da})\\).",
+    formula: String.raw`r = k \prod_j C_j^{n_j} \qquad k = A \exp\!\left(-\frac{E_a}{R\,T}\right) \qquad C_j = \frac{F_j}{Q} \qquad -r_A = -\nu_A\, r`,
     where: [
-      { sym: "V_\\mathrm{PFR}",
-        means: "The volume of the tubular reactor — the area "
-        + "under the curve.  The inequality on this line is the whole reason "
-        + "a plug-flow reactor is smaller than a tank for the same job "
-        + "whenever the ordinate rises with conversion: the tank pays the "
-        + "exit price for every mole, the tube pays each mole its own price.",
-        unit: "m³" },
+      { sym: "r", means: "rate of the reaction as written, per unit volume of reactor", unit: "mol/(m³ s)" },
+      { sym: "k", means: "rate constant; its unit follows from the orders", unit: "depends on the orders" },
+      { sym: "C_j", means: "molar concentration of species j", unit: "mol/m³" },
+      { sym: "n_j", means: "order of the rate law in species j, as declared in the stoichiometry list" },
+      { sym: "A", means: "pre-exponential factor of the Arrhenius law", unit: "1/s for a first-order law" },
+      { sym: "E_a", means: "activation energy", unit: "J/mol" },
+      { sym: "R", means: "gas constant", unit: "J/(mol K)" },
+      { sym: "T", means: "reactor temperature, equal to the feed temperature", unit: "K" },
+      { sym: "F_j", means: "molar flow of species j", unit: "mol/s" },
+      { sym: "Q", means: "volumetric flow through the reactor", unit: "m³/s" },
+      { sym: "\\nu_A", means: "stoichiometric coefficient of A in the reaction as written; negative for a reactant" },
     ],
-    note: "The same reading explains tanks in series.  Each tank is its own "
-      + "rectangle standing on the previous tank's conversion, so N tanks are "
-      + "a staircase of rectangles over one curve — where the curve rises, "
-      + "more than the area but less than one big tank, closing on the area "
-      + "as N grows.  An infinite chain of stirred tanks is a plug-flow reactor, "
-      + "which is this same statement said twice.",
+    note: "The effect of the bulk-rate assumption is stated under the limits.",
   },
   {
     n: 4,
-    title: "The surprise: when the curve falls, the CSTR wins",
-    body: "Nothing in that geometry cared which way the curve ran — the "
-      + "rising came from the kinetics, not from the method.  Any rate that "
-      + "improves with conversion turns the picture over.  The classical case "
-      + "is autocatalysis, where a product accelerates the reaction: at zero "
-      + "conversion there is almost nothing to catalyse it, so 1/(−r_A) "
-      + "starts high, falls as the product builds up, and climbs again only "
-      + "once the reactant runs short.  On that falling branch the exit "
-      + "ordinate is the lowest on the interval, the rectangle sits under the "
-      + "curve, and the stirred tank is the smaller reactor.  A mixed tank "
-      + "delivers fresh reactant straight into a product-rich environment; a "
-      + "tubular reactor has to crawl through the slow inlet region first.  "
-      + "If the law has no uncatalysed path at all, the rate at X = 0 is "
-      + "exactly zero, the ordinate is unbounded, and a plug-flow reactor "
-      + "cannot start when it is fed no product — it needs a seed of product in the "
-      + "feed, or a recycle.  A stirred tank does not create product "
-      + "either.  With no product in the feed or in the initial charge, "
-      + "the product balance dC_P/dt = −C_P/τ + k·C_A·C_P is zero at C_P = "
-      + "0, so the washout state (no product, reactant leaving as it "
-      + "arrived) is always a steady state of the tank.  A reacting steady "
-      + "state exists beside it only when k·C_A0·τ > 1 (C_A0 the inlet "
-      + "concentration of A, τ the residence time), and the tank reaches it "
-      + "only if product is present at some moment: an initial charge, an "
-      + "inoculum, an initiation step.  What the tank does is sustain a "
-      + "seed, by back-mixing: product already inside is carried straight "
-      + "into the fresh feed, which a plug-flow reactor does not do without "
-      + "a recycle.  Whether a steady state exists and whether a start-up "
-      + "can reach it are two different questions.",
-    formula: String.raw`\begin{aligned}
-\text{autocatalytic:}\quad -r_A &= k\, C_A\, C_P\\
-C_P = 0 \text{ at } X = 0 \;&\Rightarrow\; -r_A = 0 \;\Rightarrow\; \frac{1}{-r_A} \text{ unbounded there}
-\end{aligned}`,
+    title: "Comparison of the two reactors at equal conversion",
+    body: "For a rate that falls with conversion, as for any positive order in the reactant at constant "
+      + "temperature, \\(1/(-r_A)\\) rises with \\(X\\).  The outlet ordinate is then the largest of the "
+      + "interval and the rectangle at that height contains the whole area, so the plug-flow reactor is the "
+      + "smaller for the same feed and conversion.  The ratio \\(V_\\mathrm{CSTR}/V_\\mathrm{PFR}\\) is the "
+      + "rectangle over the area and depends on the shape of the curve alone; for the first-order law it is "
+      + "\\(X/[(1 - X)(-\\ln(1 - X))]\\), which tends to 1 as \\(X \\to 0\\) and grows without bound as "
+      + "\\(X \\to 1\\).  An adiabatic exothermic reactor heats as it converts and its rate may rise instead, "
+      + "which the isothermal construction does not cover.  A series of \\(N\\) tanks of equal conversion step "
+      + "is a staircase of rectangles, each standing on the conversion of the previous tank at the height of its "
+      + "own outlet; on a rising curve its area lies between the area under the curve and the single "
+      + "rectangle, and it tends to the area as \\(N\\) grows, so that an infinite chain of tanks is a "
+      + "plug-flow reactor.",
+    formula: String.raw`\frac{1}{-r_A} \text{ increasing on } [0, X] \;\Rightarrow\; \int_0^X \frac{\mathrm{d}X}{-r_A} \le \frac{X}{(-r_A)_\mathrm{exit}} \;\Rightarrow\; V_\mathrm{PFR} \le V_\mathrm{CSTR}`,
     where: [
-      { sym: "C_A", means: "The molar concentration of A that the rate law "
-        + "sees — a molar flow divided by a volumetric flow.  The volumetric "
-        + "flow is evaluated once at the inlet composition and held constant "
-        + "through the reactor, which is the ordinary constant-density "
-        + "reading and what makes a single residence time well defined.",
-        unit: "mol/m³" },
-      { sym: "C_P", means: "The concentration of a product, formed the same "
-        + "way — there is no separate product path in the engine.  A product "
-        + "enters the forward rate only if its stoichiometry entry declares "
-        + "its own reaction order; an undeclared product contributes nothing. "
-        + " That is what makes an autocatalytic law expressible here rather "
-        + "than a special case.", unit: "mol/m³" },
-      { sym: "k", means: "The rate constant of the law as written.  Its units "
-        + "are whatever makes the product of concentrations come out as "
-        + "mol/(m³·s) — they depend on the orders, so they are not fixed in "
-        + "advance.", unit: "depends on the reaction orders" },
+      { sym: "V_\\mathrm{PFR}", means: "volume of the plug-flow reactor for the same feed and conversion", unit: "m³" },
     ],
-    note: "Read this off the plot rather than memorising which reactor wins: "
-      + "whichever way the curve runs, compare the rectangle at the exit "
-      + "height against the area, and the smaller one is the smaller reactor.  "
-      + "Neither witness below is autocatalytic — both are pseudo-first-order "
-      + "in ethanol, so both curves rise — so the falling branch is described "
-      + "here, not demonstrated.  Choupo can express one — but note where: a "
-      + "product that declares its own `order` in the stoichiometry list "
-      + "enters the forward rate like any other species, and the PFR simply "
-      + "integrates it.  The single-reaction CSTR grammar refuses it by "
-      + "name: its extent Newton claims the residual is monotone in the "
-      + "extent, which a forward order on a product breaks, so it points you "
-      + "at the multi-reaction `reactions ( ... )` grammar instead.  The "
-      + "asymmetry matters on this very step, where the CSTR is the "
-      + "unit that wins.",
   },
   {
     n: 5,
-    title: "Two reactors beat one, and the picture says which two",
-    body: "When 1/(−r_A) falls and then rises, neither single reactor is the "
-      + "best answer, and the best arrangement is read straight off the "
-      + "curve: a CSTR carried as far as the minimum of 1/(−r_A) — the "
-      + "cheapest ordinate there is, where its rectangle is at its shallowest "
-      + "— followed by a PFR that takes the rest, collecting only the area on "
-      + "the rising branch that nothing can avoid.  Each reactor is used "
-      + "exactly where its own geometry is favourable.  For an ordinary "
-      + "rising curve the minimum sits at X = 0, the CSTR shrinks to nothing, "
-      + "and the rule degenerates into the answer you already had.",
-    formula: String.raw`\begin{aligned}
-\frac{V_\mathrm{total}}{F_{A0}} &= \frac{X^*}{\left.(-r_A)\right|_{X^*}} + \int_{X^*}^{X_f} \frac{\mathrm{d}X}{-r_A}\\[4pt]
-\frac{\mathrm{d}}{\mathrm{d}X^*} \text{ of that total} &= X^* \frac{\mathrm{d}}{\mathrm{d}X}\!\left[\frac{1}{-r_A}\right] = 0
-\;\Rightarrow\; X^* \text{ at the curve's minimum}
-\end{aligned}`,
+    title: "Rate that rises with conversion: autocatalysis",
+    body: "The inequality of the previous section follows from the curve rising, not from the method.  A rate "
+      + "that increases with conversion reverses it.  In an autocatalytic reaction a product P accelerates the "
+      + "consumption of A: at \\(X = 0\\) there is little P, so \\(1/(-r_A)\\) starts high, falls as P "
+      + "accumulates and rises again only when A runs short.  On the falling branch the outlet ordinate is the "
+      + "lowest of the interval, the rectangle lies under the curve and the tank is the smaller reactor.  If "
+      + "the law lacks an uncatalysed path, \\(-r_A = 0\\) at \\(X = 0\\) with no P in the feed, the ordinate is "
+      + "unbounded there and a plug-flow reactor fed no product cannot start; it needs a seed of product in the "
+      + "feed or a recycle.  A stirred tank does not create product either.  With no product in the feed or in "
+      + "the initial charge, the product balance \\(\\mathrm{d}C_P/\\mathrm{d}t = -C_P/\\tau + k\\,C_A\\,C_P\\) is "
+      + "zero at \\(C_P = 0\\), so the washout state (no product, reactant leaving as it arrived) is always a "
+      + "steady state of the tank.  A reacting steady state exists beside it only when \\(k\\,C_{A0}\\,\\tau > 1\\) "
+      + "(\\(C_{A0}\\) the inlet concentration of A, \\(\\tau\\) the residence time), and the tank reaches it only "
+      + "if product is present at some moment: an initial charge, an inoculum, an initiation step.  What the tank "
+      + "does is sustain a seed, by back-mixing: product already inside is carried straight into the fresh feed, "
+      + "which a plug-flow reactor does not do without a recycle.  Whether a steady state exists and whether a "
+      + "start-up can reach it are two different questions.  In the engine a product enters the forward rate of "
+      + "the PFR when its stoichiometry entry declares an order, and the unit integrates it.  The "
+      + "single-reaction CSTR grammar stops with a message naming the multi-reaction grammar "
+      + "(reactions ( ... )), because its extent iteration assumes that the residual is monotone in the "
+      + "extent (CSTR.cpp), which a forward order on a product violates.  The two cases of this chapter are "
+      + "pseudo-first-order in ethanol and their curves rise, so the falling branch is computed in Example 5 "
+      + "from a declared rate law and not from a case.",
+    formula: String.raw`-r_A = k\, C_A\, C_P \qquad C_P = 0 \text{ at } X = 0 \;\Rightarrow\; -r_A = 0 \;\Rightarrow\; \frac{1}{-r_A} \text{ unbounded there}`,
     where: [
-      { sym: "V_\\mathrm{total}",
-        means: "The volume of the two reactors in series: a "
-        + "tank carried to the minimum of the ordinate, then a tube taking "
-        + "the rest.  This combination is a lesson construction — no engine "
-        + "site computes it and no tutorial flowsheet puts a tank and a tube "
-        + "in series, so what you see here is the two published volumes "
-        + "added, not a simulated train.", unit: "m³" },
-      { sym: "X^*", means: "The conversion at which you switch from the tank "
-        + "to the tube — the abscissa of the curve's minimum.  The derivative "
-        + "in the second line is why: at the minimum the extra volume of "
-        + "widening the rectangle exactly matches the strip the tube would "
-        + "have cost.", unit: "dimensionless" },
-      { sym: "X_f", means: "The final conversion demanded of the train — the "
-        + "specification, the thing you were told to achieve.",
-        unit: "dimensionless" },
+      { sym: "C_A", means: "molar concentration of A", unit: "mol/m³" },
+      { sym: "C_P", means: "molar concentration of the product P that catalyses the reaction", unit: "mol/m³" },
     ],
-    note: "The derivative is worth doing once: differentiating the rectangle "
-      + "gives 1/(−r_A) + X*·d[1/(−r_A)]/dX, and extending the CSTR by dX "
-      + "removes exactly 1/(−r_A) of integral from the PFR, so the two "
-      + "ordinate terms cancel and only X*·d[1/(−r_A)]/dX is left.  The "
-      + "optimum is where the curve is flat — not where the two reactors are "
-      + "equal in size, and not at any conversion a rule of thumb supplies.",
+  },
+  {
+    n: 6,
+    title: "Tank and tube in series",
+    body: "When \\(1/(-r_A)\\) falls and then rises, neither single reactor is the smallest arrangement.  A "
+      + "tank carried to the minimum of \\(1/(-r_A)\\), where its rectangle is shallowest, followed by a tube "
+      + "that takes the conversion from there to \\(X_f\\), has the least total volume: each reactor works where its "
+      + "geometry is favourable.  Differentiating the total volume with respect to the switching conversion "
+      + "\\(X^*\\) gives the condition: the tank's rectangle grows by \\(1/(-r_A) + X^*\\,\\mathrm{d}[1/(-r_A)]/\\mathrm{d}X\\) "
+      + "per unit of \\(X^*\\) and the tube's area falls by \\(1/(-r_A)\\), so the optimum is where the "
+      + "curve is flat, \\(\\mathrm{d}[1/(-r_A)]/\\mathrm{d}X = 0\\), which is the minimum of the ordinate and "
+      + "not the conversion at which the two volumes are equal.  For a curve that rises from \\(X = 0\\) the "
+      + "minimum is at \\(X = 0\\), the tank vanishes and the tube alone is the optimum.  The combination of "
+      + "this section is a construction: no unit of the engine computes it and no bundled flowsheet places a "
+      + "tank and a tube in series, so its volume is the sum of the two volumes of the chart.",
+    formula: String.raw`\frac{V_\mathrm{total}}{F_{A0}} = \frac{X^*}{(-r_A)_{X^*}} + \int_{X^*}^{X_f} \frac{\mathrm{d}X}{-r_A} \qquad \frac{\mathrm{d}}{\mathrm{d}X^*}\!\left(\frac{V_\mathrm{total}}{F_{A0}}\right) = X^* \frac{\mathrm{d}}{\mathrm{d}X}\!\left[\frac{1}{-r_A}\right] = 0`,
+    where: [
+      { sym: "V_\\mathrm{total}", means: "total volume of the tank followed by the tube", unit: "m³" },
+      { sym: "X^*", means: "conversion at the outlet of the tank, where the tube begins", unit: "mol/mol" },
+      { sym: "(-r_A)_{X^*}", means: "rate of consumption of A at the conversion X*", unit: "mol/(m³ s)" },
+      { sym: "X_f", means: "final conversion required of the train", unit: "mol/mol" },
+    ],
   },
 ];
 
-export const LEVENSPIEL_LIMITS: readonly {
-  id: string; title: string; body: string;
-}[] = [
+export const LEVENSPIEL_LIMITS: readonly LessonLimit[] = [
   {
     id: "single-reaction",
-    title: "One reaction, one ordinate — selectivity is not on this plot.",
-    body: "The curve is drawn for one limiting reactant consumed by one "
-      + "reaction, which is what both witnesses declare. Where reactions run "
-      + "in parallel or in series, the reactor with the smaller volume is "
-      + "routinely not the one with the better yield of what you wanted: a "
-      + "tank's uniform, low reactant concentration favours a different "
-      + "product distribution from a tube's gradient. That trade-off is "
-      + "invisible here — it needs the whole product distribution, not a "
-      + "single rate.",
+    title: "Single reaction",
+    body: "The curve is drawn for one limiting reactant consumed by one reaction, which both cases declare. "
+      + "Where reactions run in parallel or in series, the reactor of smaller volume is often not the one of "
+      + "better yield of the desired product: the uniform, low reactant concentration of a tank and the "
+      + "gradient of a tube give different product distributions.  That comparison needs the whole product "
+      + "distribution, not a single rate.",
   },
   {
     id: "isothermal",
-    title: "One temperature, and a rate that must depend on X alone.",
-    body: "Both reactors here run isothermal at the feed temperature; "
-      + "Choupo's PFR also offers adiabatic and jacketed modes, and this "
-      + "construction is not drawn for them. The ordinate only means "
-      + "something if a given conversion implies a given rate in both "
-      + "reactors. An adiabatic pair nearly satisfies that, because the "
-      + "energy balance ties T to X the same way in each; a cooled reactor or "
-      + "an imposed temperature profile along a tube does not, and then two "
-      + "reactors at the same X are simply not at the same rate.",
+    title: "Isothermal operation",
+    body: "Both reactors run isothermal at the feed temperature; the engine's PFR also offers adiabatic and "
+      + "jacketed modes, and this construction is drawn for none of them.  The ordinate is a function of the "
+      + "conversion only if a given conversion implies a given rate in both reactors.  An adiabatic pair nearly "
+      + "satisfies that, because the energy balance ties the temperature to the conversion in the same way; a "
+      + "cooled reactor or an imposed temperature profile along a tube does not.  The temperature control stops "
+      + "at 351 K, near the normal boiling point of ethanol: above the bubble point of the feed the reactors "
+      + "switch to vapour concentrations and the conversion changes by phase change as well as by kinetics.",
   },
   {
-    id: "constant-density",
-    title: "Volumetric flow is held at the feed value.",
-    body: "Both units compute concentrations from Q = F_in · v_mol(feed) and "
-      + "keep it constant through the reactor — the incompressible-liquid "
-      + "assumption their own sources state. A gas-phase reaction that "
-      + "changes the number of moles, or a pressure drop along a tube, moves "
-      + "the concentration for reasons the conversion axis cannot carry, and "
-      + "the two constructions stop being comparable in the simple way drawn "
-      + "here.",
+    id: "constant-volumetric-flow",
+    title: "Volumetric flow at the feed value",
+    body: "Both units compute the concentrations of a liquid feed from the volumetric flow at the feed state, "
+      + "held constant through the reactor.  A gas-phase reaction that changes the number of moles, or a "
+      + "pressure drop along a tube, changes the concentration for reasons that the conversion axis does not "
+      + "carry; the PFR re-evaluates the flow along a vapour feed and the CSTR holds the feed value, so the "
+      + "two constructions are comparable in the simple way drawn here only for a liquid.",
   },
   {
     id: "bulk-rate",
-    title: "Rates are evaluated at bulk conditions — η = 1, and no decay.",
-    body: "Where a case declares a catalyst loading, the reactors convert a "
-      + "per-mass rate constant into a volumetric one and then evaluate the "
-      + "rate at the bulk composition and temperature: the effectiveness "
-      + "factor is taken as one, which the engine announces rather than "
-      + "assumes silently. A real pellet with internal diffusion resistance "
-      + "has η < 1, so an area drawn from bulk rates understates the volume. "
-      + "Catalyst decay with time on stream is not modelled at all, and a "
-      + "steady plot has no axis to show it on.",
+    title: "Bulk rate and catalyst decay",
+    body: "Where a case declares a catalyst loading, the reactors convert a per-mass rate constant to a "
+      + "volumetric one and evaluate the rate at the bulk composition and temperature: the effectiveness "
+      + "factor is taken as one, which the engine announces.  A pellet with internal diffusion resistance has "
+      + "an effectiveness factor below one, so an area drawn from bulk rates understates the volume.  Catalyst "
+      + "decay with time on stream is outside the model of a steady unit.",
   },
   {
-    id: "not-validation",
-    title: "Area matching V_R checks the drawing, not the chemistry.",
-    body: "The chips compare this page's trapezoids against the reactor "
-      + "volume the case declares. Agreement means the graphical construction "
-      + "reproduces the engine's own integration over the engine's own "
-      + "points — the residual is trapezoid-versus-RK4 truncation on one grid "
-      + "— and it is not evidence that the kinetics are right. The witnesses' "
-      + "reaction file says so itself: its Arrhenius parameters are "
-      + "illustrative, a mass-conserving test reaction rather than a fitted "
-      + "esterification rate.",
+    id: "area-and-volume",
+    title: "Agreement of area and volume",
+    body: "The comparison of the trapezoid area with the declared volume tests the drawing.  Agreement means "
+      + "that the graphical construction reproduces the engine's own integration over the engine's own "
+      + "points, the residual being trapezoid-versus-RK4 truncation on one grid; it is not evidence that the "
+      + "kinetics are right.  The reaction file of the two cases states that its Arrhenius parameters are "
+      + "illustrative, a mass-conserving test reaction and not a fitted esterification rate.",
+  },
+  {
+    id: "autocatalytic-example",
+    title: "Autocatalytic law of Example 5",
+    body: "Example 5 evaluates a declared rate law of the form of step 5 with a stated product fraction in "
+      + "the feed.  It is arithmetic on that assumption and not a run of the engine; every bundled case of the chapter is "
+      + "first order and its curve rises.",
   },
 ];
 
-/** The questions at the foot of the page (DEV.md 4c C158): drafts for
- *  Vitor's review, each testing a step and naming it. */
+/** The problems at the foot of the chapter: optional, each testing a section and naming it. */
 export const LEVENSPIEL_QUIZ: readonly QuizQuestion[] = [
   {
     id: "area-is-volume", steps: [1],
@@ -342,9 +271,8 @@ export const LEVENSPIEL_QUIZ: readonly QuizQuestion[] = [
       "A selectivity",
     ],
     correct: 0,
-    feedback: "Both design equations are built from dX over the rate, so the "
-      + "integral becomes an area, and a tall ordinate means an expensive "
-      + "reactor (step 1).",
+    feedback: "Both design equations are built from dX over the rate, so the integral becomes an area "
+      + "and a tall ordinate means a large reactor (Reactor volume as an area).",
   },
   {
     id: "rectangle", steps: [2],
@@ -352,15 +280,15 @@ export const LEVENSPIEL_QUIZ: readonly QuizQuestion[] = [
     options: [
       "The vessel is at its outlet composition everywhere, so all feed converts at the single exit rate: width X, height the exit ordinate",
       "It is approximated by a rectangle for convenience",
-      "A CSTR lacks a volume",
+      "A CSTR cannot be sized",
       "The rate is constant",
     ],
     correct: 0,
-    feedback: "Nothing is approximated: it is the exact mole balance F_A0 X = "
-      + "(-r_A) V drawn instead of solved (step 2).",
+    feedback: "The rectangle is the exact mole balance F_A0 X = (-r_A) V drawn instead of solved "
+      + "(Perfectly mixed tank).",
   },
   {
-    id: "ordinary-kinetics", steps: [3],
+    id: "ordinary-kinetics", steps: [4],
     q: "For ordinary kinetics, where the rate falls with conversion, which reactor is smaller?",
     options: [
       "The CSTR, since the rectangle is smaller",
@@ -369,27 +297,25 @@ export const LEVENSPIEL_QUIZ: readonly QuizQuestion[] = [
       "Neither has a volume",
     ],
     correct: 1,
-    feedback: "1/(-r_A) rises with X, so the stirred tank needs the larger "
-      + "volume and tanks in series staircase down toward the PFR "
-      + "(step 3).",
+    feedback: "1/(-r_A) rises with X, so the tank needs the larger volume, and tanks in series form a "
+      + "staircase that approaches the PFR (Comparison of the two reactors at equal conversion).",
   },
   {
-    id: "autocatalysis", steps: [4],
+    id: "autocatalysis", steps: [5],
     q: "On a falling stretch of 1/(-r_A), as in autocatalysis, which reactor is smaller?",
     options: [
       "The PFR always",
-      "The CSTR, since the rectangle at the exit height sits under the area",
+      "The CSTR, since the rectangle at the exit height lies under the area",
       "Neither can be sized",
       "Both are equal",
     ],
     correct: 1,
-    feedback: "The geometry never cared which way the curve ran; compare the "
-      + "rectangle at the exit height with the area, and the smaller is the "
-      + "smaller reactor (step 4).",
+    feedback: "The geometry is independent of the direction of the curve: the smaller of the rectangle at "
+      + "the exit height and the area is the smaller reactor (Rate that rises with conversion: autocatalysis).",
   },
   {
-    id: "two-reactors", steps: [5],
-    q: "When 1/(-r_A) falls and then rises, what is the best arrangement?",
+    id: "two-reactors", steps: [6],
+    q: "When 1/(-r_A) falls and then rises, what is the smallest arrangement?",
     options: [
       "A PFR first, then a CSTR",
       "A CSTR carried to the minimum of 1/(-r_A), followed by a PFR for the rest",
@@ -397,8 +323,7 @@ export const LEVENSPIEL_QUIZ: readonly QuizQuestion[] = [
       "Two CSTRs of equal size",
     ],
     correct: 1,
-    feedback: "Each reactor is used exactly where its own geometry is "
-      + "favourable; for an ordinary rising curve the minimum is at X = 0 "
-      + "and the CSTR shrinks to nothing (step 5).",
+    feedback: "Each reactor works where its geometry is favourable; for a curve rising from X = 0 the "
+      + "minimum is at X = 0 and the tank vanishes (Tank and tube in series).",
   },
 ];

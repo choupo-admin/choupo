@@ -71,11 +71,11 @@ export const ORIGIN_MEANING: Readonly<Record<OriginKind, string>> = {
     + "(WebAssembly) on the page's witness case, or the recorded run of a "
     + "named case",
   page: "computed on this page -- by its own TypeScript, or as arithmetic "
-    + "written out on it -- from numbers shown there: a closed form you can "
-    + "redo by hand; not the engine",
+    + "written out on it -- from numbers shown there: a closed form that can "
+    + "be redone by hand; not the engine",
   reference: "read from a cited source (a paper, a standard, a data sheet), "
     + "not computed in Choupo",
-  assumption: "an input -- a value you set with a control, or one the "
+  assumption: "an input -- a value set with a control, or one the "
     + "example's author declared -- not a result",
 };
 
@@ -106,7 +106,7 @@ export const ORIGIN_WORDS: Readonly<Record<OriginKind, string>> = {
  *  chapter wears the same top (C535 rollout, 2026-12-06, delegated by the
  *  owner after he saw Drying: Heat).  Every other family renders the kind
  *  names exactly as before. */
-export const STUDENT_WORDS_FAMILIES: readonly string[] = ["drying", "heat", "pressure-and-flow", "absorption-extraction", "adsorption", "distillation"];
+export const STUDENT_WORDS_FAMILIES: readonly string[] = ["drying", "heat", "pressure-and-flow", "absorption-extraction", "adsorption", "distillation", "mixtures", "phase-equilibrium"];
 
 export type OriginWordsMode = "kinds" | "words";
 

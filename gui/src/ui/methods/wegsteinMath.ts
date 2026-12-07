@@ -553,3 +553,49 @@ export function recycleResidual(
   const hit = convergence?.find((c) => c.label === want);
   return hit && hit.residuals.length > 0 ? [...hit.residuals] : null;
 }
+
+// ---- The engine runs of the measured section -------------------------------
+//
+//  Four solves of the witness, each a few keys of its system/solverDict:
+//  plain substitution, and the Wegstein accelerator at three clamps.  The
+//  shipped solverDict carries `recycleSolver Newton;` (replaced by a word) and
+//  the two clamp keys commented out, so a clamp is APPENDED -- a knob can
+//  replace a declared value, not add a key.
+
+export interface EngineRunSpec {
+  id: string;
+  /** The label of the run in the tables and the plot. */
+  label: string;
+  solver: "directSubstitution" | "Wegstein";
+  /** The appended clamp; absent keeps the engine default [-1, 0]. */
+  clamp?: { qMin: number; qMax: number };
+}
+
+export const ENGINE_RUNS: readonly EngineRunSpec[] = [
+  { id: "direct", label: "direct substitution", solver: "directSubstitution" },
+  { id: "w1", label: "Wegstein [-1, 0] (default)", solver: "Wegstein" },
+  { id: "w5", label: "Wegstein [-5, 0]", solver: "Wegstein",
+    clamp: { qMin: -5, qMax: 0 } },
+  { id: "w5p", label: "Wegstein [-5, 0.9]", solver: "Wegstein",
+    clamp: { qMin: -5, qMax: 0.9 } },
+];
+
+export function engineRunOverrides(r: EngineRunSpec): DictOverride[] {
+  const out: DictOverride[] = [
+    { file: WITNESS_SOLVER_DICT, key: "recycleSolver", word: r.solver },
+  ];
+  if (r.clamp)
+    out.push(
+      { file: WITNESS_SOLVER_DICT, append: `recycleWegsteinQmin ${r.clamp.qMin};` },
+      { file: WITNESS_SOLVER_DICT, append: `recycleWegsteinQmax ${r.clamp.qMax};` });
+  return out;
+}
+
+/** The clamp summary the engine prints per tear when the loop closes
+ *  (Flowsheet.cpp, verbosity 1): cuts and updates, or null when the log
+ *  carries no such line. */
+export function clampSummary(log: string | null | undefined):
+  { cut: number; updates: number } | null {
+  const m = /Wegstein q clamped to \[[^\]]*\] in (\d+) of (\d+) updates/.exec(log ?? "");
+  return m ? { cut: Number(m[1]), updates: Number(m[2]) } : null;
+}

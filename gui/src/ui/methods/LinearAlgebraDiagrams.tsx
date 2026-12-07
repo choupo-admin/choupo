@@ -97,15 +97,15 @@ function MiniMat({ M, x, y, cw = 26, hl, title }: {
 // ---- map ----------------------------------------------------------------------
 export function MapDiagram(): JSX.Element {
   return (
-    <Diagram id="map" w={560} h={250} caption="Newton's J dx = -F in the middle; each idea of the page answers one question about it.">
+    <Diagram id="map" w={560} h={250} caption="Newton's J dx = -F in the middle; each section of the chapter treats one aspect of it.">
       <Box_ x={200} y={100} w={160} h={48} text={"Newton step in Choupo\nJ dx = -F"} fill="#fff3e0" stroke={ORANGE} />
       {[
-        [10, 10, "1  why solve?\ntwo rulers cross", 200, 100],
-        [200, 10, "2  how?\nelimination, LU", 280, 100],
-        [390, 10, "3  tiny pivot\nswap rows", 330, 100],
-        [10, 190, "4  wobbly table\ncondition number", 220, 148],
-        [200, 190, "5  structure\ncolumn = band", 280, 148],
-        [390, 190, "6-7  the bowl\ncurvature, CG", 340, 148],
+        [10, 10, "1  Newton step\ntangent lines", 200, 100],
+        [200, 10, "2  LU\nelimination, reuse", 280, 100],
+        [390, 10, "3  pivoting\nrounding error", 330, 100],
+        [10, 190, "4  conditioning\ncondition number", 220, 148],
+        [200, 190, "5  structure\nblock bands", 280, 148],
+        [390, 190, "6-8  definiteness\nconjugate gradient", 340, 148],
       ].map(([x, y, t, tx, ty], i) => (
         <g key={i}>
           <Box_ x={x as number} y={y as number} w={160} h={44} text={t as string} />
@@ -119,13 +119,13 @@ export function RulerDiagram(): JSX.Element {
   const pts: string[] = [];
   for (let x = 20; x <= 260; x += 8) pts.push(`${x},${150 - 90 * Math.sin((x - 20) / 90) + 30}`);
   return (
-    <Diagram id="ruler" w={300} h={190} caption="A curve you cannot solve, a ruler (tangent) you can: the ruler hits zero close to the curve's own zero.">
+    <Diagram id="ruler" w={300} h={190} caption="The tangent of a curve at the current guess: its zero lies close to the curve's own zero.">
       <line x1={10} y1={150} x2={290} y2={150} stroke={INK} />
       <polyline points={pts.join(" ")} fill="none" stroke={BLUE} strokeWidth={2} />
       <circle cx={92} cy={pts.length ? 150 - 90 * Math.sin(72 / 90) + 30 : 0} r={4} fill={ORANGE} />
       <line x1={40} y1={30} x2={190} y2={150} stroke={RED} strokeDasharray="5 3" strokeWidth={1.6} />
       <circle cx={190} cy={150} r={4} fill={GREEN} />
-      <text x={100} y={60} fill={RED}>ruler</text>
+      <text x={100} y={60} fill={RED}>tangent</text>
       <text x={176} y={170} fill={GREEN}>next guess</text>
       <text x={60} y={118} fill={ORANGE}>guess</text>
     </Diagram>);
@@ -137,13 +137,13 @@ export function EliminationDiagram(): JSX.Element {
   const f = luFactor(EX_A, false);
   const stage1 = e.steps[1]!.after, stage2 = e.steps[2]!.after;
   return (
-    <Diagram id="elimination" w={560} h={190} caption="Zeros appear column by column (red). The multipliers that made them are kept: L below, U the staircase. L times U is the table again.">
+    <Diagram id="elimination" w={560} h={190} caption="Zeros appear column by column (red). The multipliers that made them are kept: L below the diagonal, U upper triangular. L times U is the table again.">
       <MiniMat M={EX_A} x={20} y={30} title="A" />
       <Arrow x1={105} y1={62} x2={130} y2={62} />
       <MiniMat M={stage1} x={140} y={30} title="column 1 cleared" hl={(i, j) => j === 0 && i > 0} />
       <Arrow x1={225} y1={62} x2={250} y2={62} />
       <MiniMat M={stage2} x={260} y={30} title="column 2 cleared" hl={(i, j) => j < i} />
-      <MiniMat M={f.L} x={390} y={30} cw={24} title="L (receipt)" hl={(i, j) => j < i} />
+      <MiniMat M={f.L} x={390} y={30} cw={24} title="L (multipliers)" hl={(i, j) => j < i} />
       <MiniMat M={f.U} x={480} y={30} cw={24} title="U" />
       <text x={20} y={140}>multipliers kept in L:</text>
       <text x={20} y={156}>{e.steps.map((s) => g(s.mult)).join(", ")}</text>
@@ -173,7 +173,7 @@ export function CostBlocksDiagram(): JSX.Element {
 export function DigitsDiagram(): JSX.Element {
   const big = "10000000", small = "00000001";
   return (
-    <Diagram id="digits" w={560} h={170} caption="Six digits of room. Ten million and one: the one lands beyond the window and falls off, and with it the information the answer needed.">
+    <Diagram id="digits" w={560} h={170} caption="Six significant digits. In ten million and one the final 1 lies beyond the sixth digit and is lost, and with it the information the solution needs.">
       <text x={20} y={22} fontWeight={700}>10000000 + 1 on a six-digit calculator</text>
       {big.split("").map((d, i) => (
         <g key={i}>
@@ -227,7 +227,7 @@ export function BandDiagram(): JSX.Element {
       })}
     </g>);
   return (
-    <Diagram id="band" w={440} h={200} caption="Every unknown against every unknown (left) against each tray talking only to its neighbours (right): 144 entries against 72 here, and the gap widens with every tray you add.">
+    <Diagram id="band" w={440} h={200} caption="Every unknown against every unknown (left) against each tray talking only to its neighbours (right): 144 entries against 72 here, and the gap widens with every added tray.">
       {grid(10, false, "dense: n squared entries")}
       {grid(230, true, "block-tridiagonal")}
     </Diagram>);
@@ -344,7 +344,7 @@ export function PositiveMeansDiagram(): JSX.Element {
     ["A = [[2, -1], [-1, 2]]", A_NEGATIVE_ENTRIES, "negative entries, yet x'Ax is positive in every direction: positive definite"]];
   return (
     <Diagram id="positiveMeans" w={520} h={250}
-      caption="'Positive' is about the number x'Ax (the rise when you step in direction x), never about the entries of A. Dashed ring: zero. Green outside it: positive. Red inside it: negative.">
+      caption="'Positive' is about the number x'Ax (the rise for a step in direction x), never about the entries of A. Dashed ring: zero. Green outside it: positive. Red inside it: negative.">
       {cases.map(([name, A, note], k) => (
         <g key={name}>
           <text x={130 + k * 260} y={16} textAnchor="middle" fontWeight={700}>{name}</text>
@@ -388,7 +388,7 @@ export function FanDiagram(): JSX.Element {
   const rows: [string, number, number][] = [["2 unknowns", 2, 3], ["3 unknowns", 3, 1], ["6 unknowns", 6, 1.2]];
   return (
     <Diagram id="fan" w={460} h={290}
-      caption="Look along each principal axis: a parabola whose curvature is the eigenvalue. Green opens up, red down, grey is flat. All green: a bowl in any number of variables.">
+      caption="Along each principal axis the surface is a parabola whose curvature is the eigenvalue. Green opens up, red down, grey is flat. All green: a bowl in any number of variables.">
       {rows.map(([lab, n, c], r) => (
         <g key={lab}>
           <text x={8} y={22 + r * 92} fontWeight={700}>{lab}</text>

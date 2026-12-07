@@ -322,7 +322,7 @@ export const KINDS: { readonly [k in LogKind]: KindInfo } = {
   refusal: { label: "refusal", color: "red",
     says: "the engine stopped: no answer exists" },
   app: { label: "this app", color: "gray",
-    says: "written by this app's runner in your browser, not by the engine; "
+    says: "written by this app's runner in the browser, not by the engine; "
       + "a terminal run has none of these" },
 };
 
@@ -376,29 +376,27 @@ export interface LogMarker {
   readonly failure?: boolean;
 }
 
-const ACT_ADVISORY = "Read it and decide whether it touches YOUR question. "
-  + "The run went on, and the number it gave is the number the model gives "
-  + "there — but it is no longer covered by the data or the model's stated "
-  + "range. If your conclusion depends on it, check the record's range, "
-  + "choose a model or record that covers the conditions, or report the "
-  + "caveat with the answer.";
+const ACT_ADVISORY = "The run went on, and the number it gave is the number "
+  + "the model gives there; it lies outside the data or the stated range of "
+  + "the model.  A conclusion that depends on it is qualified by the "
+  + "record's range, by a model or record that covers the conditions, or by "
+  + "the caveat reported with the answer.";
 
-const ACT_DIVERGENCE = "Before you use any number below it, read "
-  + "`requested` against `solved`: the answer is the answer to the second. "
-  + "If that is not the question you are asking, change the case so it asks "
-  + "it (for shortcut01: a rigorous column instead of the shortcut), or "
-  + "supply what was missing; never quote the number as if it answered the "
-  + "first.";
+const ACT_DIVERGENCE = "The answer belongs to the `solved` line, not to the "
+  + "`requested` line.  A number below the block answers the second question "
+  + "only; when that is not the question posed, the case is changed so that "
+  + "it asks it (for shortcut01, a rigorous column in place of the "
+  + "shortcut), or what was missing is supplied.";
 
-const ACT_REFUSAL = "There is no answer to read, and no number on screen "
-  + "came from this run. The message names the file, the rule it breaks "
-  + "and, usually, the remedy: fix the case and run it again.";
+const ACT_REFUSAL = "No answer exists, and no number on screen came from "
+  + "this run.  The message names the file, the rule it breaks and, usually, "
+  + "the remedy; the case is corrected and run again.";
 
-const ACT_NOT_CONVERGED = "There is no answer. The stream table that "
-  + "follows is the LAST ITERATE, not a solution; no converged/ is written "
-  + "and the exit code is 1. Give the loop more iterations, a better "
-  + "starting guess in 0/, or look at why it is not contracting — never "
-  + "use those numbers.";
+const ACT_NOT_CONVERGED = "No answer exists.  The stream table that follows "
+  + "is the last iterate, not a solution; no converged/ is written and the "
+  + "exit code is 1.  The remedies are more iterations, a better starting "
+  + "guess in 0/, or an examination of why the loop does not contract.  "
+  + "The numbers of such a run are not used.";
 
 export const MARKERS: readonly LogMarker[] = [
   // ---- header ----------------------------------------------------------------
@@ -406,7 +404,7 @@ export const MARKERS: readonly LogMarker[] = [
     opens: { startsWith: "\\*----" }, cite: "banner",
     means: "The banner. Its first line carries the version — and, on a "
       + "development build, the exact commit — that produced this log: the "
-      + "first thing to quote when you ask someone about a run." },
+      + "identifier to quote when a run is reported." },
   { id: "caseDirectory", kind: "header", stream: "out",
     startsWith: "Case directory:", cite: "caseDirectory",
     means: "The folder the engine was pointed at. In the browser it is "
@@ -427,8 +425,8 @@ export const MARKERS: readonly LogMarker[] = [
     means: "The case's own one-line description, from system/controlDict." },
   { id: "verbosity", kind: "header", stream: "out", startsWith: "Verbosity:",
     cite: "verbosityLine",
-    means: "How much this log says, from system/controlDict (0 to 4). Change "
-      + "it in the viewer and watch the log grow or shrink." },
+    means: "How much this log says, from system/controlDict (0 to 4). The "
+      + "viewer's selector changes it, and the log grows or shrinks with it." },
   { id: "outerDict", kind: "header", stream: "out", startsWith: "outerDict:",
     cite: "outerDictLine",
     means: "Whether an outer driver (a sweep, an optimisation) wraps the "
@@ -548,8 +546,9 @@ export const MARKERS: readonly LogMarker[] = [
     pattern: /^\[outer \d+\] Rachford-Rice Newton \(inner\):/,
     looksLike: "[outer N] Rachford-Rice Newton (inner):", cite: "rrNewton",
     means: "The Rachford-Rice Newton, iterate by iterate: V, the residual "
-      + "g(V), its slope and the step. Watch g(V) fall by orders of "
-      + "magnitude — that is what quadratic convergence looks like." },
+      + "g(V), its slope and the step. A fall of g(V) by "
+      + "orders of magnitude, the error roughly squared at each row, is "
+      + "quadratic convergence." },
   { id: "bubbleNewton", kind: "trace", stream: "out",
     startsWith: "Bubble-T Newton-Raphson:", cite: "bubbleNewton",
     means: "The bubble-point Newton, iterate by iterate: T, the residual "
@@ -597,14 +596,14 @@ export const MARKERS: readonly LogMarker[] = [
     startsWith: "WARNING: recycle Newton did NOT converge", cite: "recycleFailed",
     failure: true,
     means: "The recycle loop ran out of iterations before its residual met "
-      + "the tolerance. The run continues to the end so you can see where it "
-      + "stopped, and then exits with code 1.",
+      + "the tolerance. The run continues to the end so that the point "
+      + "where it stopped is visible, and then exits with code 1.",
     act: ACT_NOT_CONVERGED },
   // ---- balances and files -------------------------------------------------------
   { id: "txy", kind: "written", stream: "out", startsWith: "[txy] scanning",
     cite: "txy",
     means: "A diagnostic sweep for the T-x-y diagram, after the solve. Any "
-      + "range warning it raises is about the sweep, not your operating point, "
+      + "range warning it raises is about the sweep, not the operating point, "
       + "and the line says so." },
   { id: "reportsDir", kind: "written", stream: "out", startsWith: "Reports (->",
     opens: "region", cite: "reportsDir",
@@ -622,8 +621,8 @@ export const MARKERS: readonly LogMarker[] = [
   { id: "reportEnergyBoundary", kind: "written", stream: "out",
     startsWith: "[report] globalEnergyBoundary", cite: "reportEnergyBoundary",
     means: "The first law at the plant boundary: the residual in kW, and a "
-      + "percentage when there is an exchanged energy to divide it by. Read "
-      + "the kW: a residual is a number to look at, not a box to tick." },
+      + "percentage when there is an exchanged energy to divide it by.  The "
+      + "residual in kW is the quantity that carries the information." },
   { id: "reportEnergyByUnit", kind: "written", stream: "out",
     startsWith: "[report] energyBalance_byUnit", cite: "reportEnergyByUnit",
     means: "The energy balance unit by unit." },
@@ -708,11 +707,11 @@ export const MARKERS: readonly LogMarker[] = [
     cite: "unmarked",
     means: "A component record declares no review status: it makes no claim "
       + "about whether its values were checked. It is announced once, here, "
-      + "and does NOT ride the advisory log — so it is never in the caveat "
+      + "and is not put on the advisory log, so it never appears in the caveat "
       + "block, even when the block says \"none raised\".",
-    act: "Nothing to fix in your case. Know that the record's numbers carry "
-      + "no review claim; if your answer leans on them, read the record's "
-      + "sources." },
+    act: "Nothing in the case is wrong.  The record's numbers carry no "
+      + "review claim; an answer that depends on them is qualified by the "
+      + "record's sources." },
   // ---- refusal ------------------------------------------------------------------
   { id: "error", kind: "refusal", stream: "err", startsWith: "ERROR: ",
     opens: "region", cite: "error",
@@ -1074,7 +1073,7 @@ export interface VerbosityStep {
 
 export const VERBOSITY: readonly VerbosityStep[] = [
   { level: 0, adds: "the header, the stream tables before and after, and "
-      + "each unit's banner — never what happens inside a unit. Not silent.",
+      + "each unit's banner; nothing of what happens inside a unit.  Level 0 is not silent.",
     first: ["banner", "application", "topology", "unitBanner", "summary"] },
   { level: 1, adds: "the two blocks at the end: the divergence verdict and "
       + "the caveat block.", first: ["divergenceNone", "caveatsBlock"],
@@ -1092,3 +1091,62 @@ export const VERBOSITY: readonly VerbosityStep[] = [
   { level: 4, adds: "the Newton tables of every later composition pass too.",
     first: [], cite: "rrTableGuard" },
 ];
+
+// ---- Numbers read out of a classified log (the worked examples) ----------------
+
+/** One row of a Rachford-Rice Newton table: iterate, V, g, g', step. */
+export interface NewtonRow {
+  readonly iter: number; readonly V: number; readonly g: number;
+  readonly dg: number | null; readonly step: number | null;
+}
+
+/** The rows of the first Newton table after the first rrNewton marker: the
+ *  contiguous lines that begin with an integer and a decimal V.  Nothing is
+ *  typed; an empty array means the log printed no table. */
+export function newtonRows(lines: readonly LogLine[]): NewtonRow[] {
+  const at0 = lines.findIndex((l) => l.via === "marker" && l.marker?.id === "rrNewton");
+  if (at0 < 0) return [];
+  const rows: NewtonRow[] = [];
+  const num = "(-?\\d+\\.\\d+(?:e[+-]?\\d+)?)";
+  const re = new RegExp(`^\\s*(\\d+)\\s+${num}\\s+${num}(?:\\s+${num})?(?:\\s+${num})?`);
+  for (let i = at0 + 1; i < lines.length; i++) {
+    const l = lines[i]!;
+    if (l.blank) { if (rows.length) break; continue; }
+    const m = re.exec(l.text);
+    if (!m) { if (rows.length) break; continue; }
+    rows.push({ iter: Number(m[1]), V: Number(m[2]), g: Number(m[3]),
+      dg: m[4] !== undefined ? Number(m[4]) : null,
+      step: m[5] !== undefined ? Number(m[5]) : null });
+  }
+  return rows;
+}
+
+/** The five numbers and the criterion of a reactive flash's verdict. */
+export interface FiveNumbers {
+  readonly rawInitial: number; readonly rawFinal: number;
+  readonly normInitial: number; readonly normFinal: number;
+  readonly reduction: number; readonly criterion: string;
+}
+
+/** Read the block that follows the `fiveNumbers` marker; null when the log
+ *  does not print one. */
+export function fiveNumbersOf(lines: readonly LogLine[]): FiveNumbers | null {
+  const at0 = lines.findIndex((l) => l.via === "marker" && l.marker?.id === "fiveNumbers");
+  if (at0 < 0) return null;
+  const block = lines.slice(at0, at0 + 14).map((l) => l.text);
+  const pair = (key: RegExp): [number, number] | null => {
+    for (const t of block) {
+      const m = key.exec(t);
+      if (m) return [Number(m[1]), Number(m[2])];
+    }
+    return null;
+  };
+  const raw = pair(/raw\s+\|r\|1\s+initial\s+(\S+)\s+->\s+final\s+(\S+)/);
+  const nrm = pair(/normalized\s+initial\s+(\S+)\s+->\s+final\s+(\S+)/);
+  const red = block.map((t) => /reduction\s+normFinal\/normInitial\s*=\s*(\S+)/.exec(t))
+    .find((m) => m);
+  const crit = block.map((t) => /^\s*criterion\s+(.*)$/.exec(t)).find((m) => m);
+  if (!raw || !nrm || !red || !crit) return null;
+  return { rawInitial: raw[0], rawFinal: raw[1], normInitial: nrm[0],
+    normFinal: nrm[1], reduction: Number(red[1]), criterion: crit[1]!.trim() };
+}

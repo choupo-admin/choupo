@@ -96,7 +96,7 @@ export function useDecaySweep(
         if (seq !== runSeq.current) return;
         if (resolved.kind === "unavailable") {
           const why = resolved.fallbackReason
-            ?? "The real solver could not be loaded (build the WASM).";
+            ?? "The real solver could not be loaded.";
           setState({ results: Array(n).fill(null), errs: Array(n).fill(why), done: n, busy: false });
           return;
         }

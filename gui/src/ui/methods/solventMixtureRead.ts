@@ -134,3 +134,62 @@ export function readObservationsCsv(text: string): Observation[] {
     };
   });
 }
+
+// ---- a component record's hansen block ------------------------------------------------------
+
+export interface HansenRecord {
+  /** The triple, MPa^1/2 (the record carries Pa^1/2). */
+  dD: number; dP: number; dH: number;
+  /** The interaction radius, MPa^1/2; NaN on a solvent record. */
+  R0: number;
+}
+
+/** The `hansen { dD; dP; dH; R0; }` block of a component record, converted from
+ *  Pa^1/2 to MPa^1/2 by the engine's own factor of 1000 (HansenMixture.cpp's MPA);
+ *  null when the record has no such block. */
+export function readHansenRecord(record: string | undefined): HansenRecord | null {
+  if (!record) return null;
+  const at = record.search(/^hansen\s*\{/m);
+  if (at < 0) return null;
+  const body = record.slice(at, record.indexOf("}", at));
+  const get = (k: string): number => {
+    const m = new RegExp(`\\b${k}\\s+([0-9.eE+-]+)\\s*;`).exec(body);
+    return m ? Number(m[1]) / 1000 : NaN;
+  };
+  return { dD: get("dD"), dP: get("dP"), dH: get("dH"), R0: get("R0") };
+}
+
+// ---- the solubilityParameter operation's CSV --------------------------------------------------
+
+export interface SolubilityRow {
+  substance: string;
+  /** The Hildebrand parameter the engine derived, MPa^1/2. */
+  delta: number;
+  /** J/mol at the run's temperature (Watson). */
+  dHvap: number;
+  /** cm^3/mol. */
+  Vm: number;
+  /** The independently published value, MPa^1/2; NaN where the record declares none. */
+  published: number;
+  devPct: number;
+}
+
+/** Parse the solubilityParameter CSV: substance, delta_MPa05, dHvap_J_per_mol,
+ *  Vm_cm3_per_mol, published_MPa05, dev_pct.  Throws on an unknown header. */
+export function readSolubilityCsv(text: string): SolubilityRow[] {
+  const lines = text.split(/\r?\n/).filter((l) => l.trim() !== "");
+  if (lines.length === 0) return [];
+  const cols = lines[0]!.split(",");
+  const ix = (c: string) => {
+    const i = cols.indexOf(c);
+    if (i < 0) throw new Error(`solubilityParameter CSV lacks the column ${c}`);
+    return i;
+  };
+  const iS = ix("substance"), iD = ix("delta_MPa05"), iH = ix("dHvap_J_per_mol"), iV = ix("Vm_cm3_per_mol"),
+    iP = ix("published_MPa05"), iE = ix("dev_pct");
+  return lines.slice(1).map((l) => {
+    const f = l.split(",");
+    return { substance: f[iS] ?? "", delta: num(f[iD]), dHvap: num(f[iH]), Vm: num(f[iV]),
+      published: num(f[iP]), devPct: num(f[iE]) };
+  });
+}

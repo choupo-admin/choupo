@@ -27,14 +27,14 @@ License
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  The route-screening EduTool (C24), held to its witness and its data.
+  The route-screening chapter (C24; handbook form, C535), held to its witness
+  and its data.
 
-  The page does arithmetic on a TRANSCRIPTION -- molar masses and
-  stoichiometric coefficients -- so the transcription is held here to the
-  records it was copied from: every MW to its catalogue component, every
-  coefficient to the witness's constant/reactions.  The numbers the lesson
-  QUOTES are held to the witness's golden, and the knobs to the slots the
-  witness declares.
+  The chapter does arithmetic on a TRANSCRIPTION -- molar masses, formation
+  data and stoichiometric coefficients -- so the transcription is held here to
+  the records it was copied from.  The numbers the chapter quotes are held to
+  the witness's golden, the worked answers of the problems are recomputed, and
+  the knobs are held to the slots the witness declares.
 \*---------------------------------------------------------------------------*/
 
 import { readFileSync } from "node:fs";
@@ -42,12 +42,14 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import {
-  SCREEN_LIMITS, SCREEN_SECTIONS,
+  RECORD, RS_OPENING, SCREEN_LIMITS, SCREEN_QUIZ, SCREEN_SECTIONS,
 } from "../src/ui/methods/routeScreeningLesson.js";
 import {
-  MW, PRICE_PLACEHOLDERS, ROUTES, SCREEN_WITNESS, atomEconomy, grossMargin,
-  screenOverrides,
-} from "../src/ui/methods/RouteScreeningTool.js";
+  FORMATION, MW, PRICE_PLACEHOLDERS, ROUTES, atomEconomy, breakEvenPrice,
+  coproductPerProduct, equilibriumConversion, grossMargin, lnKConstant,
+  rawPerProduct, reaction298, sumNu,
+} from "../src/ui/methods/routeScreeningMath.js";
+import { SCREEN_WITNESS, screenOverrides } from "../src/ui/methods/RouteScreeningTool.js";
 import { applyDictOverride } from "../src/case/methodRun.js";
 import { texParses } from "../src/ui/methods/lessonTex.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
@@ -65,17 +67,35 @@ function golden(unit: string, key: string): number {
   return Number(m[1]);
 }
 
-const prose = (s: string): string => s.replace(/\s+/g, " ").trim();
-const body = (id: string): string =>
-  prose(SCREEN_SECTIONS.find((s) => s.id === id)!.body);
+/** The gate's rule: a typed literal equals its row to half a unit of its last digit. */
+function typedMatches(literal: string, value: number): boolean {
+  const mant = literal.split(/[eE]/)[0]!;
+  const decimals = (mant.split(".")[1] ?? "").length;
+  const exp = literal.includes("e") ? Number(literal.split("e")[1]) : 0;
+  const half = 0.5 * Math.pow(10, exp - decimals);
+  return Math.abs(Number(literal) - value) <= half * 1.0000001;
+}
+
+const A = ROUTES[0]!, B = ROUTES[1]!, C = ROUTES[2]!;
 
 describe("the transcription the arithmetic runs on", () => {
   it("every molar mass is the catalogue record's", () => {
     for (const [c, mw] of Object.entries(MW)) {
-      const rec = tree(`data/standards/components/${c}.dat`);
-      const m = rec.match(/^MW\s+([0-9.]+)/m);
+      const m = tree(`data/standards/components/${c}.dat`).match(/^MW\s+([0-9.]+)/m);
       expect(m, `${c}.dat declares no MW`).not.toBeNull();
       expect(mw, c).toBe(Number(m![1]));
+    }
+  });
+
+  it("every formation enthalpy and absolute entropy is the catalogue record's", () => {
+    for (const [c, f] of Object.entries(FORMATION)) {
+      const rec = tree(`data/standards/components/${c}.dat`);
+      const h = rec.match(/^\s*dHf_298\s+(-?[0-9.]+)/m);
+      const s = rec.match(/^\s*s_298\s+(-?[0-9.]+)/m);
+      expect(h, `${c}.dat dHf_298`).not.toBeNull();
+      expect(s, `${c}.dat s_298`).not.toBeNull();
+      expect(f.dHf, `${c} dHf`).toBe(Number(h![1]));
+      expect(f.s, `${c} s`).toBe(Number(s![1]));
     }
   });
 
@@ -105,50 +125,126 @@ describe("the transcription the arithmetic runs on", () => {
   });
 });
 
-describe("the filters", () => {
-  it("atom economy: A and C are 100 %, B loses about a third to water", () => {
-    const ae = ROUTES.map(atomEconomy);
-    expect(ae[0]).toBeCloseTo(1, 6);
-    expect(ae[1]).toBeCloseTo(0.640, 3);
-    expect(ae[2]).toBeCloseTo(1, 3);
+describe("the arithmetic of the filters", () => {
+  it("atom economy: A and C are 1, B puts a third of its mass in water", () => {
+    expect(atomEconomy(A)).toBeCloseTo(1, 6);
+    expect(atomEconomy(B)).toBeCloseTo(0.640, 3);
+    expect(atomEconomy(C)).toBeCloseTo(1, 3);
+    expect(coproductPerProduct(B)).toBeCloseTo(MW["water"]! / MW["methanol"]!, 3);
   });
 
-  it("with the placeholders, C wins on paper and B loses money", () => {
+  it("with the placeholder prices C leads, A is marginal and B loses money", () => {
     const gm = ROUTES.map((r) => grossMargin(r, PRICE_PLACEHOLDERS));
     expect(gm[2]!).toBeGreaterThan(gm[0]!);
+    expect(gm[0]!).toBeGreaterThan(0);
     expect(gm[1]!).toBeLessThan(0);
   });
 
-  it("the lesson's hydrogen arithmetic is the table's", () => {
-    const perKg = (r: number) =>
-      (-(ROUTES[r]!.nu["H2"] ?? 0) * MW["H2"]!) / MW["methanol"]!;
-    expect(perKg(1).toFixed(2)).toBe("0.19");
-    expect(perKg(0).toFixed(2)).toBe("0.13");
-    expect(body("margin") + prose(SCREEN_SECTIONS[1]!.check!.a)).toContain("0.19 kg");
+  it("the break-even price restores a zero margin", () => {
+    for (const r of [A, B]) {
+      const be = breakEvenPrice(r, "H2", PRICE_PLACEHOLDERS)!;
+      expect(grossMargin(r, { ...PRICE_PLACEHOLDERS, H2: be })).toBeCloseTo(0, 10);
+    }
+    expect(breakEvenPrice(C, "H2", PRICE_PLACEHOLDERS)).toBeNull();
   });
 
-  it("quotes the equilibrium conversions and heats the engine computes", () => {
-    const eq = body("equilibrium");
-    expect(eq).toContain(`${Math.round(100 * golden("equilA", "conversion_routeA"))} %`);
-    expect(eq).toContain(`${Math.round(100 * golden("equilB", "conversion_routeB"))} %`);
-    expect(golden("equilC", "conversion_routeC")).toBeGreaterThan(0.9999);
-    const heat = body("heat");
-    expect(heat).toContain(`${Math.round(-golden("stoichA", "dHrxn_kJ_per_mol"))} kJ`);
-    expect(heat).toContain(`${Math.round(-golden("stoichB", "dHrxn_kJ_per_mol"))} kJ`);
-    expect(heat).toContain(`${Math.round(-golden("stoichC", "dHrxn_kJ_per_mol") / 2)} kJ`);
+  it("the hydrogen per kilogram of methanol quoted in Example 1", () => {
+    expect(rawPerProduct(B, "H2").toFixed(3)).toBe("0.189");
+    expect(rawPerProduct(A, "H2").toFixed(3)).toBe("0.126");
+  });
+
+  it("the bisection reproduces the engine's conversion from the engine's K", () => {
+    for (const [r, tol] of [[A, 1e-8], [B, 1e-8], [C, 1e-7]] as const) {
+      const lnK = Math.log(golden(`equil${r.key}`, `Kp_route${r.key}`));
+      const x = equilibriumConversion(r, lnK, 50);
+      expect(Math.abs(x - golden(`equil${r.key}`, `conversion_route${r.key}`)), r.key).toBeLessThan(tol);
+    }
+  });
+
+  it("Σν of the three routes is -2, -2 and -1", () => {
+    expect([sumNu(A), sumNu(B), sumNu(C)]).toEqual([-2, -2, -1]);
+  });
+
+  it("the hand estimate is within a factor of two and a half of the engine's K at 525 K", () => {
+    for (const r of ROUTES) {
+      const ratio = Math.exp(lnKConstant(r, 525)) / golden(`equil${r.key}`, `Kp_route${r.key}`);
+      expect(ratio, r.key).toBeGreaterThan(0.4);
+      expect(ratio, r.key).toBeLessThan(2.5);
+    }
+  });
+
+  it("the heat of reaction at 298.15 K from the formation data is the sign and size the engine gives at 525 K", () => {
+    for (const r of ROUTES) {
+      const nuP = r.nu["methanol"]!;
+      const hand = reaction298(r).dH / nuP / 1000;
+      const eng = golden(`stoich${r.key}`, "dHrxn_kJ_per_mol") / nuP;
+      expect(Math.sign(hand), r.key).toBe(Math.sign(eng));
+      expect(Math.abs(hand / eng - 1), r.key).toBeLessThan(0.25);
+    }
+  });
+});
+
+describe("the recorded numbers the chapter quotes", () => {
+  it("each literal of RECORD is its golden row", () => {
+    expect(typedMatches(RECORD.KpA, golden("equilA", "Kp_routeA"))).toBe(true);
+    expect(typedMatches(RECORD.KpB, golden("equilB", "Kp_routeB"))).toBe(true);
+    expect(typedMatches(RECORD.XA, golden("equilA", "conversion_routeA"))).toBe(true);
+    expect(typedMatches(RECORD.XB, golden("equilB", "conversion_routeB"))).toBe(true);
+    expect(typedMatches(RECORD.yCH4, golden("gibbsC", "y_CH4"))).toBe(true);
+    expect(typedMatches(RECORD.yWater, golden("gibbsC", "y_water"))).toBe(true);
+  });
+
+  it("the record is the witness at its own controls", () => {
+    expect(golden("equilA", "T")).toBe(RECORD.T_K);
+    expect(golden("gibbsC", "P")).toBe(RECORD.P_bar * 1e5);
+    expect(RECORD.case).toBe(SCREEN_WITNESS);
   });
 
   it("the Gibbs reactor leaves route C essentially no methanol", () => {
     expect(golden("gibbsC", "y_methanol")).toBeLessThan(1e-8);
     expect(golden("gibbsC", "y_CO2")).toBeGreaterThan(0.1);
-    expect(body("selectivity")).toContain("$10^{-10}$");
   });
 });
 
-describe("the page", () => {
+describe("the problems' answers, recomputed", () => {
+  const q = (id: string) => SCREEN_QUIZ.find((x) => x.id === id)!;
+  const answer = (id: string) => q(id).options[q(id).correct]!;
+
+  it("hydrogen price at zero margin for route B at 0.40 and 0.05 €/kg", () => {
+    const be = breakEvenPrice(B, "H2", { ...PRICE_PLACEHOLDERS, methanol: 0.40, CO2: 0.05 })!;
+    expect(be.toFixed(2)).toBe("1.76");
+    expect(answer("hydrogen-break-even")).toContain("1.76");
+  });
+
+  it("K of route A at 500 K from constant ΔH and ΔS", () => {
+    const k = Math.exp(lnKConstant(A, 500));
+    expect(k.toExponential(1)).toBe("1.0e-2");
+    expect(answer("hand-estimate-K")).toContain("1.0 × 10⁻²");
+    const { dH, dS } = reaction298(A);
+    expect(dH / 1000).toBeCloseTo(-90.4, 1);
+    expect(dS).toBeCloseTo(-219, 0);
+  });
+
+  it("heat to remove for 10 kg/s of methanol by route A", () => {
+    const perMol = -golden("stoichA", "dHrxn_kJ_per_mol");
+    expect(perMol.toFixed(1)).toBe("98.4");
+    expect(((10 / (MW["methanol"]! / 1000)) * perMol / 1000).toFixed(1)).toBe("30.7");
+    expect(answer("heat-duty")).toContain("30.7");
+  });
+
+  it("the correct options do not all stand in one position", () => {
+    const positions = new Set(SCREEN_QUIZ.map((x) => x.correct));
+    expect(positions.size).toBeGreaterThanOrEqual(3);
+  });
+
+  it("every problem points at a section that exists", () => {
+    const ns = new Set(SCREEN_SECTIONS.map((s) => s.n));
+    for (const x of SCREEN_QUIZ) for (const n of x.steps) expect(ns.has(n), x.id).toBe(true);
+  });
+});
+
+describe("the chapter", () => {
   it("is registered, live, on the process design & economics shelf", () => {
-    //  Moved from "Reaction engineering" on 2026-10-10: its deciding filter
-    //  is the gross margin per route (FEL-1 screening), not a reactor model.
     const t = METHOD_TOOLS.find((m) => m.id === "route-screening");
     expect(t?.status).toBe("live");
     expect(t?.discipline).toBe("Process design & economics");
@@ -157,17 +253,38 @@ describe("the page", () => {
 
   it("parses every piece of mathematics it carries", () => {
     const tex: string[] = ROUTES.map((r) => r.tex);
+    const inline = (s: string) => {
+      for (const m of s.matchAll(/\\\((.+?)\\\)/g)) tex.push(m[1]!);
+    };
+    inline(RS_OPENING);
     for (const s of SCREEN_SECTIONS) {
-      s.body.split("$").forEach((p, i) => { if (i % 2 === 1) tex.push(p); });
-      if (s.eq) tex.push(s.eq);
+      inline(s.body); inline(s.note ?? "");
+      if (s.formula) tex.push(s.formula);
+      for (const d of s.derivation ?? []) if (d.eq) tex.push(d.eq);
       tex.push(...(s.where ?? []).map((g) => g.sym));
     }
+    for (const x of SCREEN_QUIZ) { inline(x.q); inline(x.feedback); }
     for (const t of tex) expect(texParses(t), `does not parse: ${t}`).toBe(true);
   });
 
-  it("says the prices are placeholders, and declares none in the case", () => {
+  it("states that the prices are placeholders, and the case declares none", () => {
     expect(SCREEN_LIMITS.find((l) => l.id === "prices")).toBeTruthy();
     expect(read("system/flowsheetDict")).toMatch(/NO PRICE IS\s+DECLARED HERE/);
+  });
+
+  it("addresses no reader: no second person in any string of the chapter", () => {
+    const text = JSON.stringify([RS_OPENING, SCREEN_SECTIONS, SCREEN_QUIZ, SCREEN_LIMITS]);
+    expect(text).not.toMatch(/\b(you|your|yours|yourself)\b/i);
+    const src = ["src/ui/methods/RouteScreeningTool.tsx", "src/ui/methods/routeScreeningMath.ts"]
+      .map((f) => readFileSync(new URL(`../${f}`, import.meta.url), "utf-8")
+        .replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "")).join("\n");
+    expect(src).not.toMatch(/\b(you|your|yours|yourself)\b/i);
+  });
+
+  it("keeps no lead, no anchor tag and no prediction gate", () => {
+    const src = readFileSync(new URL("../src/ui/methods/RouteScreeningTool.tsx", import.meta.url), "utf-8");
+    expect(src).toContain('form: "handbook"');
+    expect(src).not.toMatch(/\blead:|predict/);
   });
 
   it("every knob lands on a slot the witness declares", () => {

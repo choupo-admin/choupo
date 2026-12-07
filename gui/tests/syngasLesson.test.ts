@@ -66,7 +66,7 @@ import {
   BENCHES, BENCH_STAGES, KNOBS, MOVES, START, applyEdit, benchCase, benchRaw, fmtReadout,
   readout, unitSpan, type BenchId, type RunData, type SyngasMove, type SyngasPart,
 } from "../src/ui/methods/syngasExercise.js";
-import { SYNGAS_LIMITS, SYNGAS_STEPS } from "../src/ui/methods/syngasLesson.js";
+import { SYNGAS_LIMITS, SYNGAS_OPENING, SYNGAS_STEPS } from "../src/ui/methods/syngasLesson.js";
 import { texParses } from "../src/ui/methods/lessonTex.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 
@@ -201,7 +201,7 @@ describe("syngas: every guided move, run by the native engine", () => {
 
 // ---- the claims the lesson makes about those runs ----------------------------------------
 
-const all = prose(SYNGAS_STEPS.map((s) =>
+const all = prose(`${SYNGAS_OPENING} ` + SYNGAS_STEPS.map((s) =>
   `${s.title} ${s.body} ${s.note ?? ""} ${s.leadsTo?.body ?? ""}`).join(" "));
 
 describe("syngas: what the lesson says the runs show", () => {
@@ -214,7 +214,7 @@ describe("syngas: what the lesson says the runs show", () => {
       for (const s of stagesOf(m)) { expect(fmtReadout("M", readout(d, s, "M")), `${m.id} ${s.label}`).toBe("3.000"); n++; }
     }
     expect(n).toBeGreaterThanOrEqual(10);
-    expect(all).toContain("reads 3.000 on every guided move of parts 1, 2 and 4");
+    expect(all).toContain("The module of the steam reformer is 3.000 in every case of the temperature, pressure, steam and shift examples");
   }, 120_000);
   it("one shift stage at 480 K gives exactly the two stages' outlet", () => {
     const two = run(START.shift);
@@ -277,49 +277,68 @@ describe("syngas: the lesson text", () => {
       for (const g of s.where ?? []) expect(texParses(g.sym), `step ${s.n} ${g.sym}`).toBe(true);
     }
   });
-  it("names gasification as told, not run, and the reason is the engine's own refusal", () => {
-    expect(all).toContain("Gasification is told here, not run");
+  it("names gasification as described and not run, and the reason is the engine's own refusal", () => {
+    expect(all).toContain("Gasification is described here and not run");
     expect(tree("src/unitOperations/reactor/EquilibriumReactor.cpp"))
       .toContain("a solid in the feed is not implemented");
   });
-  it("every file:line it cites lands on what it claims", () => {
+  it("cites each engine file by name, never by line, and each statement it relies on is in that file", () => {
     const FILES: Record<string, string> = {
       "GibbsReactor.cpp": "src/unitOperations/reactor/GibbsReactor.cpp",
       "GibbsSolidPhase.cpp": "src/unitOperations/reactor/gibbsMethod/GibbsSolidPhase.cpp",
       "EquilibriumReactor.cpp": "src/unitOperations/reactor/EquilibriumReactor.cpp",
       "PSA.cpp": "src/unitOperations/separation/PSA.cpp",
     };
-    const cited = new Set([...all.matchAll(/([A-Za-z]+\.cpp):(\d+)(?:-(\d+))?/g)].map((m) => m[0]));
-    const CLAIMS: Record<string, string | RegExp> = {
-      "GibbsReactor.cpp:182": 'const scalar P         = operDict->lookupScalar("P", Dims::pressure);',
-      "GibbsReactor.cpp:182-185": /lookupWordOrDefault\("mode", "isothermal"\);[\s\S]*mode != "isothermal" && mode != "adiabatic"[\s\S]*unknown mode/,
-      "GibbsReactor.cpp:238-241": /lookupWordList\("elements"\);[\s\S]*lookupDictList\("species"\);/,
-      "GibbsReactor.cpp:551": "return enthalpy(e, Tt) - H_in - Q_J_s;",
-      "GibbsReactor.cpp:806": 'kpis_["Q_kW"] = H_out_kW - H_in_kW;',
-      "GibbsSolidPhase.cpp:102-107": /scalar lnActivity\([\s\S]*scalar a = -g_over_RT;[\s\S]*a \+= e\.pi\[k\] \* p\.A\[k\]\[s\];[\s\S]*return a;/,
-      "GibbsSolidPhase.cpp:245": "if (v.lnActivityWithout > pureSolidPhase::kLnActivityAppears)",
-      "EquilibriumReactor.cpp:63": 'const scalar P      = feedDict->lookupScalar("P", Dims::pressure);',
-      "EquilibriumReactor.cpp:64": 'const scalar T      = operDict->lookupScalarOrDefault("T", T_feed);   // isothermal',
-      "EquilibriumReactor.cpp:86-90": /if \(n0\[i\] > 0\.0\)\s*throw std::runtime_error\("equilibriumReactor: the feed carries pure"[\s\S]*a solid in the feed is not implemented/,
-      "EquilibriumReactor.cpp:105": 'auto rxnList = dict->lookupDictList("reactions");',
-      "EquilibriumReactor.cpp:121": "pureSolidPhase::reactionEquilibrium(thermo, nu[j], T);   // Kp from dG°(T)",
-      "EquilibriumReactor.cpp:200": "g_j = Sum_i nu_ij (x_i - ln n_tot + ln P/P0) - ln Kp_j  = 0",
-      "EquilibriumReactor.cpp:1099": 'if (haveDuty) kpis_["Q_kW"] = Q_W / 1000.0;',
-      "PSA.cpp:196": "Dq[i] = std::max<scalar>(0.0, eta * (q_high[i] - q_low[i]));",
-      "PSA.cpp:205-206": /capacity = Dq\[i\] \* w \* F_in;[\s\S]*S\[i\] = std::min\(capacity, avail\);/,
-      "PSA.cpp:225": "const scalar G = gamma * F_in;",
-      "PSA.cpp:248": "nR[i]  = std::max<scalar>(0.0, z_in[i] * F_in - S[i] - G * x_R[i]);",
-      "PSA.cpp:314-315": /kpis_\["recovery_" \+ lightKey\] = [\s\S]*kpis_\["purity_"   \+ lightKey\] = /,
+    expect(all).not.toMatch(/\.cpp:\d/);
+    const cited = new Set([...all.matchAll(/([A-Za-z]+\.cpp)/g)].map((m) => m[1]!));
+    expect([...cited].sort()).toEqual(Object.keys(FILES).sort());
+    const CLAIMS: Record<string, (string | RegExp)[]> = {
+      "GibbsReactor.cpp": [
+        'const scalar P         = operDict->lookupScalar("P", Dims::pressure);',
+        /lookupWordOrDefault\("mode", "isothermal"\);[\s\S]*mode != "isothermal" && mode != "adiabatic"[\s\S]*unknown mode/,
+        /lookupWordList\("elements"\);[\s\S]*lookupDictList\("species"\);/,
+        "return enthalpy(e, Tt) - H_in - Q_J_s;",
+        'kpis_["Q_kW"] = H_out_kW - H_in_kW;',
+      ],
+      "GibbsSolidPhase.cpp": [
+        /scalar lnActivity\([\s\S]*scalar a = -g_over_RT;[\s\S]*a \+= e\.pi\[k\] \* p\.A\[k\]\[s\];[\s\S]*return a;/,
+        "if (v.lnActivityWithout > pureSolidPhase::kLnActivityAppears)",
+      ],
+      "EquilibriumReactor.cpp": [
+        'const scalar P      = feedDict->lookupScalar("P", Dims::pressure);',
+        'const scalar T      = operDict->lookupScalarOrDefault("T", T_feed);   // isothermal',
+        /if \(n0\[i\] > 0\.0\)\s*throw std::runtime_error\("equilibriumReactor: the feed carries pure"[\s\S]*a solid in the feed is not implemented/,
+        'auto rxnList = dict->lookupDictList("reactions");',
+        "pureSolidPhase::reactionEquilibrium(thermo, nu[j], T);   // Kp from dG°(T)",
+        "g_j = Sum_i nu_ij (x_i - ln n_tot + ln P/P0) - ln Kp_j  = 0",
+        'if (haveDuty) kpis_["Q_kW"] = Q_W / 1000.0;',
+      ],
+      "PSA.cpp": [
+        "Dq[i] = std::max<scalar>(0.0, eta * (q_high[i] - q_low[i]));",
+        /capacity = Dq\[i\] \* w \* F_in;[\s\S]*S\[i\] = std::min\(capacity, avail\);/,
+        "const scalar G = gamma * F_in;",
+        "nR[i]  = std::max<scalar>(0.0, z_in[i] * F_in - S[i] - G * x_R[i]);",
+        /kpis_\["recovery_" \+ lightKey\] = [\s\S]*kpis_\["purity_"   \+ lightKey\] = /,
+      ],
     };
-    for (const c of cited) expect(CLAIMS[c], `uncovered citation ${c}`).toBeDefined();
-    for (const [c, want] of Object.entries(CLAIMS)) {
-      expect(cited.has(c), `claim ${c} is no longer cited`).toBe(true);
-      const [file, lines] = c.split(":") as [string, string];
-      const src = tree(FILES[file]!).split("\n");
-      const [a, b] = lines.split("-").map(Number);
-      const text = b === undefined ? (src[a! - 1] ?? "") : src.slice(a! - 1, b).join("\n");
-      if (typeof want === "string") expect(text, c).toContain(want);
-      else expect(text, c).toMatch(want);
+    for (const [file, wants] of Object.entries(CLAIMS)) {
+      const src = tree(FILES[file]!);
+      for (const want of wants)
+        if (typeof want === "string") expect(src, `${file}: ${want}`).toContain(want);
+        else expect(src, `${file}: ${want}`).toMatch(want);
     }
+  });
+  it("is a handbook chapter and addresses no reader", () => {
+    const strip = (t: string): string => t.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+    const files = ["SyngasTool.tsx", "syngasLesson.ts", "syngasExercise.ts"]
+      .map((f) => strip(tree(`gui/src/ui/methods/${f}`)));
+    for (const f of files) {
+      expect(f).not.toMatch(/\b(you|your|yourself)\b/i);
+      expect(f).not.toMatch(/\b(Try|Notice|Watch|Imagine|Raise|Pick)\b/);
+    }
+    const tool = files[0]!;
+    expect(tool).toContain('form: "handbook"');
+    expect(tool).not.toMatch(/\blead:/);
+    expect(tool).not.toContain("data-waits-for-prediction");
   });
 });

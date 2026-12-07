@@ -30,13 +30,15 @@ License
   EquilibriumLandscapesTool -- what the equilibrium model with an approach
   temperature can reach, surveyed over five reaction systems.
 
-  THE PAGE IS A SCROLLING LESSON, the companion of ApproachToEquilibriumTool
-  and built on its shape: steps 1-2 above the interactive earn it, steps 3-5
-  read off it, step 6 closes on the contrast panel, the limits close the
-  page.  The same knob conventions (a MAGNITUDE slider floored at 0 because
+  THE CHAPTER "Equilibrium composition maps and the temperature approach"
+  (C535, docs/design/c535-handbook-chapter.md): the figure and its controls
+  first, then one section per quantity (Gibbs minimisation, temperature and
+  pressure, the approach, the local slope, the global direction, the standard
+  Gibbs energy of three routes), a worked example in each, the problems, the
+  limits.  The same knob conventions (a MAGNITUDE slider floored at 0 because
   the engine refuses a negative one), the same data path (a bundled witness
   run in the browser through `useMethodRun`), the same rule: ZERO PHYSICS IN
-  TYPESCRIPT.
+  TYPESCRIPT.  The text is in equilibriumLandscapesLesson.ts.
 
   THE DATA PATH, and why no generated JSON.  Each system is a `gibbsMap`
   witness under tutorials/props/gibbs/ that DECLARES `temperatureApproach 0;`
@@ -112,11 +114,12 @@ import { useMethodRun, type DictOverride } from "../../case/methodRun.js";
 import type { RunResult } from "../../adapters/SolverAdapter.js";
 import { parseGibbsMapCsv, type GibbsMapData } from "../plotting/gibbsMapCsv.js";
 import { KnobSlider, PanelNote, type PanelKnob } from "./knobPanel.js";
-import { LessonLimits, lessonStepper, LessonReferences } from "./lessonStep.js";
-import { LANDSCAPE_LIMITS, LANDSCAPE_QUIZ, LANDSCAPE_STEPS } from "./equilibriumLandscapesLesson.js";
-import { LessonQuiz } from "./lessonQuiz.js";
+import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
+import {
+  LANDSCAPE_LIMITS, LANDSCAPE_OPENING, LANDSCAPE_QUIZ, LANDSCAPE_STEPS,
+} from "./equilibriumLandscapesLesson.js";
 import { setActiveMethodTool } from "./registry.js";
-import { OriginMark } from "./origin.js";
+import { OriginMark, type EngineRun } from "./origin.js";
 
 const INK = "var(--mantine-color-dimmed)";
 const GRID = "var(--mantine-color-default-border)";
@@ -248,11 +251,11 @@ export function approachOverride(dT: number): DictOverride[] {
 /** The magnitude knob: floor 0 because the engine's is (GibbsMapOp.cpp:
  *  135–144 refuses a negative magnitude by name). */
 export const LANDSCAPE_DT_KNOB: PanelKnob = {
-  id: "dT", label: "approach |ΔT| — a magnitude; the engine assigns the sign per cell",
+  id: "dT", label: "approach magnitude |ΔT|; the engine assigns the sign per cell",
   min: 0, max: 100, step: 5, unit: "K",
-  why: "Zero draws the true equilibrium.  Above zero the witness runs a "
-    + "second time with this magnitude written into its declared "
-    + "`temperatureApproach`, the engine decides the sign at every cell from "
+  why: "At zero the curves are the true equilibrium.  Above zero the witness "
+    + "runs a second time with this magnitude written into its declared "
+    + "`temperatureApproach`; the engine decides the sign at every cell from "
     + "the thermicity of the overall transformation there, and the dashed "
     + "curves are what the model then reports at each physical T.",
 };
@@ -323,6 +326,44 @@ export function tallyWord(t: DirectionTally | null):
   if (t.endo === 0) return "exothermic";
   if (t.exo === 0) return "endothermic";
   return "mixed";
+}
+
+/** Slope of a curve at the grid temperature `T`: the central difference of
+ *  its two neighbours (one-sided at an end), the page's own arithmetic on
+ *  engine numbers.  `null` where the curve has fewer than two points or `T`
+ *  is not one of its temperatures. */
+export function slopeAt(c: Curve, T: number): number | null {
+  const i = c.T.indexOf(T);
+  if (i < 0 || c.T.length < 2) return null;
+  const lo = Math.max(0, i - 1), hi = Math.min(c.T.length - 1, i + 1);
+  return (c.v[hi]! - c.v[lo]!) / (c.T[hi]! - c.T[lo]!);
+}
+
+/** The signed approach (`deltaT_K`) the engine solved one cell with. */
+export function signedAt(data: GibbsMapData | null, T: number, P_Pa: number): number | null {
+  const cell = data?.cells.find((c) => c.T_K === T && c.P_Pa === P_Pa);
+  return cell ? cell.deltaT_K : null;
+}
+
+/** The metric of a curve at one of its temperatures, or `null`. */
+export function valueAt(c: Curve, T: number): number | null {
+  const i = c.T.indexOf(T);
+  return i < 0 ? null : c.v[i]!;
+}
+
+/** The largest spread among the pressure curves at one temperature, and where:
+ *  `null` when fewer than two curves share a temperature. */
+export function largestPressureSpread(curves: Curve[]): { T: number; spread: number } | null {
+  let best: { T: number; spread: number } | null = null;
+  const first = curves[0];
+  if (!first || curves.length < 2) return null;
+  for (const T of first.T) {
+    const vs = curves.map((c) => valueAt(c, T)).filter((v): v is number => v !== null);
+    if (vs.length < 2) continue;
+    const spread = Math.max(...vs) - Math.min(...vs);
+    if (best === null || spread > best.spread) best = { T, spread };
+  }
+  return best;
 }
 
 function fmt(v: number | null | undefined, digits: number): string {
@@ -398,70 +439,132 @@ function LandscapeChart({ base, shifted, w, dT }: {
   );
 }
 
-// ---- the page ----------------------------------------------------------------
+// ---- the chapter ---------------------------------------------------------------
+
+const CARD = { border: `1px solid ${GRID}`, borderRadius: 6 } as const;
+const CELL = { padding: "2px 6px" } as const;
+const MONO = { padding: "2px 6px", fontFamily: "monospace" } as const;
+
+/** A worked example: headed "Example n", standing where its quantity is defined. */
+function Example({ n, title, children }: { n: number; title: string; children: React.ReactNode }): JSX.Element {
+  return (
+    <Box p="xs" data-example={n} style={CARD}>
+      <Title order={5}>Example {n}. {title}</Title>
+      <Stack gap={6} mt={4}>{children}</Stack>
+    </Box>
+  );
+}
+
+function Grid({ head, rows }: { head: readonly string[]; rows: readonly (readonly React.ReactNode[])[] }): JSX.Element {
+  return (
+    <Box style={{ overflowX: "auto" }}>
+      <table style={{ borderCollapse: "collapse", fontSize: 12, width: "100%" }}>
+        <thead>
+          <tr>
+            {head.map((h) => (
+              <th key={h} style={{ textAlign: "left", padding: "2px 6px", borderBottom: `1px solid ${GRID}` }}>{h}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r, i) => (
+            <tr key={i}>
+              {r.map((c, k) => <td key={k} style={k === 0 ? CELL : MONO}>{c}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </Box>
+  );
+}
+
+const WAIT = <Text size="sm" c="dimmed">The example is evaluated once the engine's run is in hand.</Text>;
+const NEEDS_APPROACH = (
+  <Text size="sm" c="dimmed">The example is evaluated at an approach magnitude above zero.</Text>
+);
+
+const signed = (v: number | null | undefined, digits: number): string =>
+  v === null || v === undefined || !Number.isFinite(v) ? "—" : `${v > 0 ? "+" : ""}${v.toFixed(digits)}`;
+
+const mapOf = (r: RunResult | null): GibbsMapData | null => {
+  const csv = r?.csvFiles?.["map.csv"];
+  return csv ? parseGibbsMapCsv(csv) : null;
+};
+const diagOf = (r: RunResult | null, op: string) =>
+  r?.operationResults?.find((o) => o.name === op && o.type === "gibbsMap")?.diagnostics;
 
 export function EquilibriumLandscapesTool(): JSX.Element {
   const [witnessId, setWitnessId] = useState(AMMONIA.id);
   const w = LANDSCAPE_WITNESSES.find((x) => x.id === witnessId) ?? AMMONIA;
-  const [dT, setDT] = useState(0);
+  const [dT, setDT] = useState(25);
+  const isNo = w.id === THERMAL_NO.id;
+  const isAmmonia = w.id === AMMONIA.id;
 
   //  The equilibrium run is the case AS DECLARED (temperatureApproach 0).
   const baseRun = useMethodRun(w.witness, [], JSON.stringify([w.id, "base"]), "choupoProps");
-  //  The shifted run exists only when the slider is above zero; a null
+  //  The shifted run exists only when the control is above zero; a null
   //  witness makes the hook idle rather than running the same question twice.
   const shiftOv = useMemo(() => approachOverride(dT), [dT]);
   const shiftRun = useMethodRun(dT > 0 ? w.witness : null, shiftOv,
     JSON.stringify([w.id, dT]), "choupoProps");
-
-  const mapOf = (r: RunResult | null): GibbsMapData | null => {
-    const csv = r?.csvFiles?.["map.csv"];
-    return csv ? parseGibbsMapCsv(csv) : null;
-  };
-  const diagOf = (r: RunResult | null) =>
-    r?.operationResults?.find((o) => o.name === w.op && o.type === "gibbsMap")?.diagnostics;
+  //  The runs of Examples 3 and 6 are of the ammonia and thermal-NO witnesses;
+  //  where the selected system is one of them its own runs are used.
+  const noBaseRun = useMethodRun(isNo ? null : THERMAL_NO.witness, [], JSON.stringify(["no", "base"]), "choupoProps");
+  const noShiftRun = useMethodRun(!isNo && dT > 0 ? THERMAL_NO.witness : null, shiftOv,
+    JSON.stringify(["no", dT]), "choupoProps");
+  const ammoniaRun = useMethodRun(isAmmonia ? null : AMMONIA.witness, [], "contrast", "choupoProps");
+  const srkRun = useMethodRun(SRK_CONTRAST.witness, [], "srk", "choupoSolve");
+  const fixRun = useMethodRun(FIXATION_WITNESS, [], "fixation", "choupoProps");
 
   const baseData = useMemo(() => mapOf(baseRun.result), [baseRun.result]);
   const shiftData = useMemo(() => mapOf(shiftRun.result), [shiftRun.result]);
   const base = useMemo(() => curvesOf(baseData), [baseData]);
   const shifted = useMemo(() => curvesOf(shiftData), [shiftData]);
-  const baseDiag = diagOf(baseRun.result);
-  const shiftDiag = diagOf(shiftRun.result);
+  const baseDiag = diagOf(baseRun.result, w.op);
+  const shiftDiag = diagOf(shiftRun.result, w.op);
   const tally = tallyOf(shiftDiag);
   const word = tallyWord(tally);
   const shifts = useMemo(() => largestShift(base, shifted), [base, shifted]);
   const nUnconv = baseDiag?.["n_unconverged"];
+  const ready = base.length > 0 && base[0]!.T.length > 0;
+  const shiftReady = dT > 0 && shifted.length > 0;
 
-  //  The contrast panel (step 6): the ammonia witness as declared, and the
-  //  corpus's SRK case at the same point.  Two runs, both engine numbers.
-  const contrastRun = useMethodRun(AMMONIA.witness, [], "contrast", "choupoProps");
-  const srkRun = useMethodRun(SRK_CONTRAST.witness, [], "srk", "choupoSolve");
-  const fixRun = useMethodRun(FIXATION_WITNESS, [], "fixation", "choupoProps");
+  const noBase = useMemo(() => (isNo ? base : curvesOf(mapOf(noBaseRun.result))), [isNo, base, noBaseRun.result]);
+  const noShifted = useMemo(() => (isNo ? shifted : curvesOf(mapOf(noShiftRun.result))), [isNo, shifted, noShiftRun.result]);
+  const noShifts = useMemo(() => largestShift(noBase, noShifted), [noBase, noShifted]);
+
+  const cDiag = isAmmonia ? baseDiag : diagOf(ammoniaRun.result, AMMONIA.op);
+  const ySRK = srkRun.result?.kpis?.[SRK_CONTRAST.unit]?.[SRK_CONTRAST.kpi];
   const routeDiag = (op: string) =>
     fixRun.result?.operationResults?.find((o) => o.name === op && o.type === "reactionGibbs")?.diagnostics;
-  const cDiag = contrastRun.result?.operationResults
-    ?.find((o) => o.name === AMMONIA.op && o.type === "gibbsMap")?.diagnostics;
-  const ySRK = srkRun.result?.kpis?.[SRK_CONTRAST.unit]?.[SRK_CONTRAST.kpi];
 
   const busy = baseRun.busy || shiftRun.busy;
   const err = baseRun.err ?? shiftRun.err;
-  const step = lessonStepper(LANDSCAPE_STEPS);
+  const live = (caseName: string, b: boolean, key: string): EngineRun =>
+    ({ mode: "live", case: caseName, busy: b, runKey: key });
+  const liveSel = live(w.witness, busy, `${w.id}:${dT}`);
 
   const onWitness = (id: string) => {
     if (LANDSCAPE_WITNESSES.some((x) => x.id === id)) setWitnessId(id);
   };
 
+  const alerts = err ? (
+    <Alert color="red" variant="light" title="The engine stopped the run">
+      <Text size="sm">{err}</Text>
+    </Alert>
+  ) : null;
+
+  // ---- the figure and its controls: first on the page -----------------------
   const controls = (
     <>
-      <OriginMark of="assumption" note="the witness and |ΔT| you choose" />
+      <OriginMark of="assumption" set={["system", "approach magnitude"]} />
       <KnobSlider knob={LANDSCAPE_DT_KNOB} value={dT} onChange={setDT} showWhy />
       <PanelNote>
-        Runs <code>tutorials/{w.witness}</code> in your browser on the WASM
-        build of <code>choupoProps</code>: the <code>gibbsMap</code> op at
-        every cell of its declared T × P grid, once as declared and — above
-        zero — once more with |ΔT| written into its declared{" "}
-        <code>temperatureApproach</code>.  Every point is a Gibbs solve;
-        the segments only join neighbours, and an unconverged cell is left
-        out rather than drawn.
+        Case <code>tutorials/{w.witness}</code>, run with <code>choupoProps</code>: the{" "}
+        <code>gibbsMap</code> operation at every cell of its declared T × P grid, once as declared
+        and, above zero, once more with |ΔT| written into its declared{" "}
+        <code>temperatureApproach</code>.  Every point is a Gibbs solve; the segments join
+        neighbours, and an unconverged cell is omitted from the curve.
       </PanelNote>
     </>
   );
@@ -469,25 +572,22 @@ export function EquilibriumLandscapesTool(): JSX.Element {
   const readout = (
     <Box>
       <Group gap="xs" wrap="wrap" mb={8}>
-        <Badge variant="light" color="blue">
-          {w.reaction}
-        </Badge>
-        <Badge variant="light" color="gray">
-          lesson predicts: {w.predicted.thermicity} · {w.predicted.moles}
+        <Badge variant="light" color="blue" tt="none">{w.reaction}</Badge>
+        <Badge variant="light" color="gray" tt="none">
+          expected from the reaction: {w.predicted.thermicity} · {w.predicted.moles}
         </Badge>
         {typeof nUnconv === "number" && (
-          <Badge variant="light" color={nUnconv === 0 ? "green" : "yellow"}>
+          <Badge variant="light" tt="none" color={nUnconv === 0 ? "green" : "yellow"}>
             {baseDiag?.["n_cells"] ?? "—"} cells · {nUnconv} unconverged
           </Badge>
         )}
       </Group>
       <Text size="sm">
         {dT === 0
-          ? "|ΔT| = 0: the curves are the true equilibrium at each physical "
-            + "temperature and pressure, and the engine assigned no direction "
-            + "— nothing was declared."
+          ? "|ΔT| = 0: the curves are the true equilibrium at each physical temperature and pressure, "
+            + "and no direction was assigned."
           : tally === null
-            ? "Waiting for the shifted run."
+            ? "The shifted run is in progress."
             : (
               <>
                 The engine assigned the direction at each of{" "}
@@ -496,251 +596,287 @@ export function EquilibriumLandscapesTool(): JSX.Element {
                 endothermic (T − |ΔT|), <b>{tally.undetermined}</b> undetermined
                 (T + |ΔT| by announced default).
                 {word === "mixed"
-                  ? <> The map crosses a thermicity boundary, so no single signed
-                      value describes it; the CSV carries each cell&apos;s own.</>
+                  ? <> The map crosses a thermicity boundary, and the CSV carries the sign of each cell.</>
                   : word
                     ? <> The run is unanimously <b>{word}</b>
                         {word === w.predicted.thermicity
-                          ? ", as step 2 predicts for this feed."
-                          : " — which is not what the lesson predicted; read "
-                            + "the engine, not the page."}</>
+                          ? ", as expected for this feed."
+                          : ", which differs from the thermicity expected for this feed."}</>
                     : null}
               </>
             )}
       </Text>
-      {dT > 0 && shifts.length > 0 && (
-        <Text size="sm" mt={6}>
-          Where the approach moves this landscape most — the temperature at
-          which the shifted curve is farthest from the equilibrium one, per
-          pressure:{" "}
-          {shifts.map((s, i) => (
-            <span key={s.P_Pa}>
-              {i > 0 ? "; " : ""}
-              <b>{barOf(s.P_Pa)} bar</b> at T = {s.T.toFixed(0)} K
-              ({s.delta > 0 ? "+" : ""}{fmtMetric(s.delta, w.logAxis)}
-              {" "}in the metric
-              {w.moreIsMoreConverted
-                ? (s.delta < 0 ? ", short of equilibrium" : ", beyond the equilibrium at T")
-                : (s.delta > 0 ? ", short of equilibrium" : ", beyond the equilibrium at T")})
-            </span>
-          ))}
-          .
-        </Text>
-      )}
-      {dT > 0 && w.id === THERMAL_NO.id && shifts.some((s) => s.delta > 0) && (
-        <Alert color="yellow" variant="light" mt={8}
-          title="A minor product moved the wrong way: the global caveat">
-          The engine read the overall transformation of this feed —
-          combustion, exothermic — and took T + |ΔT| at every cell.  NO
-          formation is endothermic, so at T + |ΔT| the model reports more NO
-          than the true equilibrium at the physical temperature.  One number
-          per feed cannot resolve a product whose thermicity opposes the
-          feed&apos;s; the engine says so on every run (GibbsReactor.cpp:415–417).
-        </Alert>
-      )}
     </Box>
   );
 
-  const routeTable = (
-    <Box mt={8} p="sm" style={{ border: `1px solid ${GRID}`, borderRadius: 6 }}>
-      <OriginMark of="engine" note="the fixation witness run in this browser (choupoProps)" />
-      <Text size="sm" fw={600}>
-        Three overall routes to fixed nitrogen, priced by <code>reactionGibbs</code> — read from the run, never typed
+  const figure = (
+    <Stack gap="xs" data-card="equilibrium-landscapes-figure">
+      <SegmentedControl fullWidth value={witnessId} onChange={onWitness}
+        data={LANDSCAPE_WITNESSES.map((x) => ({ value: x.id, label: x.label }))} />
+      <Text size="xs" c="dimmed">
+        {w.metricLabel}, against the physical temperature, at the pressures of the case's grid.  Full
+        lines: the true equilibrium; dashed lines, when |ΔT| is above zero: the model with that approach.
       </Text>
+      <Box style={{ display: "grid", gap: 14, gridTemplateColumns: "minmax(200px, 250px) 1fr" }}>
+        <Stack gap={8}>{controls}</Stack>
+        <Box style={{ minWidth: 0 }}>
+          <OriginMark of="engine" run={liveSel}
+            note="every point is a Gibbs solve of the case's gibbsMap operation" />
+          {busy && (
+            <Group gap="sm" wrap="nowrap" align="center" mb={6}>
+              <Loader size="xs" />
+              <Text size="xs" c="dimmed">one Gibbs minimisation per cell</Text>
+            </Group>
+          )}
+          <LandscapeChart base={base} shifted={shifted} w={w} dT={dT} />
+          {readout}
+        </Box>
+      </Box>
+    </Stack>
+  );
+
+  // ---- Example 1: the metric at three temperatures --------------------------
+  const temps = ready ? (() => {
+    const T = base[0]!.T;
+    return [T[0]!, T[Math.floor((T.length - 1) / 2)]!, T[T.length - 1]!];
+  })() : [];
+  const ex1 = (
+    <Example n={1} title="Equilibrium metric of the selected system at three temperatures">
+      <OriginMark of="engine" run={liveSel} />
+      {ready ? (
+        <>
+          <Text size="xs" c="dimmed">{w.reaction}; metric: {w.metricLabel}.</Text>
+          <Grid head={["P [bar]", ...temps.map((t) => `T = ${t.toFixed(0)} K`)]}
+            rows={base.map((c) => [barOf(c.P_Pa),
+              ...temps.map((t) => fmtMetric(valueAt(c, t), w.logAxis))])} />
+          <Text size="xs" c="dimmed">
+            {baseDiag?.["n_cells"] ?? "—"} Gibbs solves, {nUnconv ?? "—"} unconverged; the lowest, the middle
+            and the highest temperature of the case's grid are listed.
+          </Text>
+        </>
+      ) : WAIT}
+    </Example>
+  );
+
+  // ---- Example 2: change with temperature and with pressure -----------------
+  const spread = ready ? largestPressureSpread(base) : null;
+  const ex2 = (
+    <Example n={2} title="Change of the metric with temperature and with pressure">
+      <OriginMark of={["engine", "page"]} run={liveSel}
+        arithmetic="change with T = metric at the highest T minus metric at the lowest T of a curve; spread = largest, over the grid temperatures, of the highest minus the lowest metric among the pressure curves" />
+      {ready ? (
+        <>
+          <Grid head={["P [bar]", "metric at lowest T", "metric at highest T", "change with T"]}
+            rows={base.map((c) => {
+              const lo = c.v[0], hi = c.v[c.v.length - 1];
+              return [barOf(c.P_Pa), fmtMetric(lo, w.logAxis), fmtMetric(hi, w.logAxis),
+                w.logAxis ? (hi !== undefined && lo !== undefined && lo > 0 ? `× ${(hi / lo).toExponential(2)}` : "—")
+                  : signed(hi !== undefined && lo !== undefined ? hi - lo : null, 4)];
+            })} />
+          <Text size="sm">
+            Largest spread among the pressure curves at one temperature:{" "}
+            {spread ? `${fmtMetric(spread.spread, w.logAxis)} at T = ${spread.T.toFixed(0)} K` : "—"}.
+            {" "}Expected from the reaction: {w.predicted.thermicity}, {w.predicted.moles}.
+          </Text>
+        </>
+      ) : WAIT}
+    </Example>
+  );
+
+  // ---- Example 3: ammonia at ambient, converter temperature, converter pressure
+  const yAmb = cDiag?.[CONTRAST_ANCHORS.ambient.key];
+  const yHot = cDiag?.[CONTRAST_ANCHORS.hotAmbientP.key];
+  const yConv = cDiag?.[CONTRAST_ANCHORS.converter.key];
+  const ySrk = typeof ySRK === "number" ? ySRK : null;
+  const ex3 = (
+    <Example n={3} title="Ammonia at ambient conditions and at converter conditions">
+      <OriginMark of={["engine", "page"]} run={live(AMMONIA.witness, ammoniaRun.busy || srkRun.busy, "contrast")}
+        arithmetic="factor = y at 700 K and 200 bar divided by y at 700 K and 1 bar; correction = (y SRK − y ideal gas) / y ideal gas" />
+      {typeof yAmb === "number" && typeof yConv === "number" ? (
+        <>
+          <Group gap="xs" wrap="wrap">
+            <Badge variant="light" color="green" size="lg" tt="none">
+              {CONTRAST_ANCHORS.ambient.label} · y_NH3 = {fmt(yAmb, 4)}
+            </Badge>
+            <Badge variant="light" color="orange" size="lg" tt="none">
+              {CONTRAST_ANCHORS.hotAmbientP.label} · y_NH3 = {fmt(yHot, 4)}
+            </Badge>
+            <Badge variant="light" color="blue" size="lg" tt="none">
+              {CONTRAST_ANCHORS.converter.label}, ideal gas · y_NH3 = {fmt(yConv, 4)}
+            </Badge>
+            <Badge variant="light" color="grape" size="lg" tt="none">
+              {CONTRAST_ANCHORS.converter.label}, SRK (gibbs10) · y_NH3 = {fmt(ySrk, 4)}
+            </Badge>
+          </Group>
+          <Text size="sm">
+            At 700 K the pressure raises the equilibrium mole fraction by the factor{" "}
+            {typeof yHot === "number" && yHot > 0 ? (yConv / yHot).toFixed(1) : "—"}.
+            {ySrk !== null && yConv > 0
+              ? <> The equation of state changes the ideal-gas value at 200 bar by {signed(100 * (ySrk - yConv) / yConv, 1)} %.</>
+              : null}
+          </Text>
+          <Text size="xs" c="dimmed">
+            The first three are anchor KPIs of <code>tutorials/{AMMONIA.witness}</code> (the map kernel,
+            ideal gas, stoichiometric N₂ + 3 H₂); the fourth is the <code>y_NH3</code> KPI of{" "}
+            <code>tutorials/{SRK_CONTRAST.witness}</code>, the Gibbs reactor on the same feed under SRK.  At
+            ambient conditions the synthesis is favoured by equilibrium, and no rate law of the corpus
+            reaches that pressure.  At converter temperature and ambient pressure the equilibrium has been
+            lowered by temperature; the route table of the last section prices the same loss as a change of
+            sign of ΔG° between 298.15 K and 700 K.
+          </Text>
+        </>
+      ) : WAIT}
+      {(ammoniaRun.err || srkRun.err) && (
+        <Alert color="red" variant="light" title="A run did not finish">
+          <Text size="sm">{ammoniaRun.err ?? srkRun.err}</Text>
+        </Alert>
+      )}
+    </Example>
+  );
+
+  // ---- Example 4: the direction the engine assigned, and where it moved most -
+  const ex4 = (
+    <Example n={4} title="Direction assigned by the engine and the cell displaced most">
+      <OriginMark of={["engine", "assumption"]} run={liveSel} set={["system", "approach magnitude"]} />
+      {dT === 0 ? NEEDS_APPROACH : tally === null || !shiftReady ? WAIT : (
+        <>
+          <Text size="sm">
+            |ΔT| = {dT} K.  Of <b>{tally.exo + tally.endo + tally.undetermined}</b> solves,{" "}
+            <b>{tally.exo}</b> were taken exothermic, <b>{tally.endo}</b> endothermic and{" "}
+            <b>{tally.undetermined}</b> undetermined.
+          </Text>
+          <Grid head={["P [bar]", "T of largest displacement [K]", "reported − equilibrium", "reading"]}
+            rows={shifts.map((s) => [barOf(s.P_Pa), s.T.toFixed(0), signed(s.delta, w.logAxis ? 6 : 4),
+              (w.moreIsMoreConverted ? s.delta < 0 : s.delta > 0) ? "short of equilibrium" : "beyond equilibrium at T"])} />
+        </>
+      )}
+    </Example>
+  );
+
+  // ---- Example 5: displacement against slope times magnitude ----------------
+  const ex5 = (
+    <Example n={5} title="Displacement of the metric and the slope times the approach">
+      <OriginMark of={["engine", "page"]} run={liveSel} set={["system", "approach magnitude"]}
+        arithmetic="slope = central difference of the equilibrium curve over the neighbouring grid temperatures; estimate = signed approach × slope" />
+      {dT === 0 ? NEEDS_APPROACH : !shiftReady ? WAIT : (
+        <>
+          <Grid head={["P [bar]", "T [K]", "signed approach [K]", "slope [1/K]", "estimate", "engine difference"]}
+            rows={shifts.map((s) => {
+              const c = base.find((x) => x.P_Pa === s.P_Pa);
+              const sl = c ? slopeAt(c, s.T) : null;
+              const sg = signedAt(shiftData, s.T, s.P_Pa);
+              return [barOf(s.P_Pa), s.T.toFixed(0), signed(sg, 1),
+                sl === null ? "—" : sl.toExponential(3),
+                sg === null || sl === null ? "—" : signed(sg * sl, w.logAxis ? 6 : 4),
+                signed(s.delta, w.logAxis ? 6 : 4)];
+            })} />
+          <Text size="xs" c="dimmed">
+            The estimate is first order in |ΔT|; the engine difference is the exact one.  The two agree
+            where the curve is nearly straight over the displacement and differ where it bends.
+          </Text>
+        </>
+      )}
+    </Example>
+  );
+
+  // ---- Example 6: thermal NO under the global direction ---------------------
+  const noReady = noBase.length > 0 && noShifted.length > 0 && dT > 0;
+  const nAbove = noShifts.filter((s) => s.delta > 0).length;
+  const ex6 = (
+    <Example n={6} title="Thermal NO under the direction of the overall transformation">
+      <OriginMark of={["engine", "page"]} run={live(THERMAL_NO.witness, noBaseRun.busy || noShiftRun.busy || (isNo && busy), `no:${dT}`)}
+        set={["approach magnitude"]}
+        arithmetic="reported NO = equilibrium NO at T + the engine difference of the two runs at that cell" />
+      {dT === 0 ? NEEDS_APPROACH : !noReady ? WAIT : (
+        <>
+          <Grid head={["P [bar]", "T of largest displacement [K]", "equilibrium y_NO", "reported y_NO", "reported − equilibrium"]}
+            rows={noShifts.map((s) => {
+              const c = noBase.find((x) => x.P_Pa === s.P_Pa);
+              const eq = c ? valueAt(c, s.T) : null;
+              return [barOf(s.P_Pa), s.T.toFixed(0), fmtMetric(eq, true),
+                eq === null ? "—" : fmtMetric(eq + s.delta, true), signed(s.delta, 6)];
+            })} />
+          <Text size="sm">
+            |ΔT| = {dT} K.  At {nAbove} of {noShifts.length} pressures the reported NO exceeds the equilibrium
+            value at the physical temperature.  The engine took the direction of the overall combustion,
+            exothermic, at every cell; NO formation is endothermic, so that T + |ΔT| lies higher on a rising
+            curve.  The engine announces this on every run (GibbsReactor.cpp).
+          </Text>
+        </>
+      )}
+    </Example>
+  );
+
+  // ---- Example 7: the route table -------------------------------------------
+  const ex7 = (
+    <Example n={7} title="Standard Gibbs energy and equilibrium constant of three routes">
+      <OriginMark of="engine" run={live(FIXATION_WITNESS, fixRun.busy, "fixation")} />
       {fixRun.busy && (
-        <Group gap="sm" wrap="nowrap" align="center" mt={4}>
+        <Group gap="sm" wrap="nowrap" align="center">
           <Loader size="xs" />
-          <Text size="xs" c="dimmed">the fixation witness is running</Text>
+          <Text size="xs" c="dimmed">the reactionGibbs run is in progress</Text>
         </Group>
       )}
-      <Box mt={6} style={{ overflowX: "auto" }}>
-        <table style={{ borderCollapse: "collapse", fontSize: 12, width: "100%" }}>
-          <thead>
-            <tr>
-              {["route (as written)", "electron donor", "T [K]", "ΔH° [kJ/mol]", "ΔS° [J/(mol·K)]", "ΔG° [kJ/mol]", "ln K", "verdict"].map((h) => (
-                <th key={h} style={{ textAlign: "left", padding: "2px 6px",
-                  borderBottom: `1px solid ${GRID}` }}>{h}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {ROUTE_ROWS.map((r) => {
-              const d = routeDiag(r.op);
-              const dG = d?.[routeKey(r, "dG_kJ_mol")];
-              return (
-                <tr key={`${r.op}-${r.rxn}-${r.T_K}`}>
-                  <td style={{ padding: "2px 6px" }}>{r.label}</td>
-                  <td style={{ padding: "2px 6px" }}>{r.donor}</td>
-                  <td style={{ padding: "2px 6px" }}>{r.T_K === 298 ? "298.15" : r.T_K === 310 ? "310.15" : r.T_K}</td>
-                  <td style={{ padding: "2px 6px", fontFamily: "monospace" }}>{fmt(d?.[routeKey(r, "dH_kJ_mol")], 1)}</td>
-                  <td style={{ padding: "2px 6px", fontFamily: "monospace" }}>{fmt(d?.[routeKey(r, "dS_J_molK")], 1)}</td>
-                  <td style={{ padding: "2px 6px", fontFamily: "monospace" }}>{fmt(dG, 1)}</td>
-                  <td style={{ padding: "2px 6px", fontFamily: "monospace" }}>{fmt(d?.[routeKey(r, "lnK")], 1)}</td>
-                  <td style={{ padding: "2px 6px" }}>
-                    {typeof dG !== "number" ? "—" : dG < 0 ? "exergonic" : "endergonic"}
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </Box>
-      <Text size="xs" c="dimmed" mt={6}>
-        Diagnostics of <code>tutorials/{FIXATION_WITNESS}</code>: every species
-        on its declared standard state (the sugar on its solid rung, water as a
-        pure liquid by the vaporisation crossing, the gases on theirs), the
-        datum the elements/formation convention at 298.15 K.  A row that is
-        not in this table is a refusal the lesson quotes: the sugar route
-        is asked at the datum temperature only (glucose.dat's Cp is an
-        aqueous one, standing in for a crystal's, so the witness does not
-        integrate it), and liquid water is not asked at 700 K.  Exergonic
-        means the equilibrium permits it — nothing here is a rate.
+      <Grid head={["route (as written)", "electron donor", "T [K]", "ΔH° [kJ/mol]", "ΔS° [J/(mol·K)]", "ΔG° [kJ/mol]", "ln K", "verdict"]}
+        rows={ROUTE_ROWS.map((r) => {
+          const d = routeDiag(r.op);
+          const dG = d?.[routeKey(r, "dG_kJ_mol")];
+          return [r.label, r.donor, r.T_K === 298 ? "298.15" : r.T_K === 310 ? "310.15" : String(r.T_K),
+            fmt(d?.[routeKey(r, "dH_kJ_mol")], 1), fmt(d?.[routeKey(r, "dS_J_molK")], 1), fmt(dG, 1),
+            fmt(d?.[routeKey(r, "lnK")], 1), typeof dG !== "number" ? "—" : dG < 0 ? "exergonic" : "endergonic"];
+        })} />
+      <Text size="xs" c="dimmed">
+        Diagnostics of <code>tutorials/{FIXATION_WITNESS}</code>: every species on its declared standard
+        state (the sugar on its solid rung, water as a pure liquid by the vaporisation crossing, the gases
+        on theirs), the datum the elements at 298.15 K.  The sugar route is asked at the datum temperature
+        only, because the Cp of glucose.dat is an aqueous one standing in for a crystal's, and liquid water
+        is not asked at 700 K.  Exergonic means that the equilibrium permits the route; the table states
+        no rate.
       </Text>
       {fixRun.err && (
-        <Alert color="red" variant="light" mt={6} title="The fixation witness did not finish">
+        <Alert color="red" variant="light" title="The reactionGibbs run did not finish">
           <Text size="sm">{fixRun.err}</Text>
         </Alert>
       )}
-    </Box>
+    </Example>
   );
 
-  const contrast = (
-    <Box mt={8} p="sm" style={{ border: `1px solid ${GRID}`, borderRadius: 6 }}>
-      <OriginMark of="engine" note="the anchor KPIs of two witness runs in this browser" />
-      <Text size="sm" fw={600}>
-        The industrial route on the landscape: the same Gibbs minimisation, three times — read from the runs, never typed
-      </Text>
-      {(contrastRun.busy || srkRun.busy) && (
-        <Group gap="sm" wrap="nowrap" align="center" mt={4}>
-          <Loader size="xs" />
-          <Text size="xs" c="dimmed">the ammonia witness and gibbs10 are running</Text>
-        </Group>
-      )}
-      <Group gap="xs" wrap="wrap" mt={6}>
-        <Badge variant="light" color="green" size="lg">
-          {CONTRAST_ANCHORS.ambient.label} · y_NH3 ={" "}
-          {fmt(cDiag?.[CONTRAST_ANCHORS.ambient.key], 4)}
-        </Badge>
-        <Badge variant="light" color="orange" size="lg">
-          {CONTRAST_ANCHORS.hotAmbientP.label} · y_NH3 ={" "}
-          {fmt(cDiag?.[CONTRAST_ANCHORS.hotAmbientP.key], 4)}
-        </Badge>
-        <Badge variant="light" color="blue" size="lg">
-          {CONTRAST_ANCHORS.converter.label}, ideal gas · y_NH3 ={" "}
-          {fmt(cDiag?.[CONTRAST_ANCHORS.converter.key], 4)}
-        </Badge>
-        <Badge variant="light" color="grape" size="lg">
-          {CONTRAST_ANCHORS.converter.label}, SRK (gibbs10) · y_NH3 ={" "}
-          {fmt(typeof ySRK === "number" ? ySRK : null, 4)}
-        </Badge>
-      </Group>
-      <Text size="xs" c="dimmed" mt={6}>
-        The first three are anchor KPIs of{" "}
-        <code>tutorials/{AMMONIA.witness}</code> (the map kernel, ideal gas,
-        stoichiometric N₂ + 3 H₂); the fourth is the <code>y_NH3</code> KPI of{" "}
-        <code>tutorials/{SRK_CONTRAST.witness}</code>, the Gibbs reactor on the
-        same feed under SRK.  Ambient: the industrial reaction is favourable
-        there too, and no rate law in this tree reaches that pressure.
-        Converter temperature at ambient pressure: the equilibrium the higher temperature
-        has pushed down (the route table above prices the same loss as a sign change of
-        ΔG° between 298.15 K and 700 K).  Converter pressure: what the
-        compressor buys back — and the ideal-to-SRK gap is the fugacity
-        correction an approach would otherwise absorb.
-      </Text>
-      {(contrastRun.err || srkRun.err) && (
-        <Alert color="red" variant="light" mt={6} title="A contrast run did not finish">
-          <Text size="sm">{contrastRun.err ?? srkRun.err}</Text>
-        </Alert>
-      )}
-    </Box>
+  const pathways = (
+    <Text size="sm">
+      The level above the species list, in which the reactions a catalyst runs are declared, the
+      kinetically frozen ones are left off the list and each declared reaction has its own approach,
+      is treated in the chapter{" "}
+      <Anchor component="button" type="button" onClick={() => setActiveMethodTool("declared-pathways")}>
+        Declared pathways
+      </Anchor>.
+    </Text>
   );
 
-  return (
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-      <Stack gap="md" style={{ maxWidth: 940, margin: "0 auto" }}>
-        <Box>
-          <Title order={4}>
-            Equilibrium landscapes, and what an approach temperature can reach
-          </Title>
-          <Text size="sm" c="dimmed" mt={4}>
-            The same Gibbs kernel over five reaction systems the corpus already
-            solves: the whole conversion-versus-temperature curve at three
-            pressures, and what one declared approach magnitude does to each —
-            where it moves the answer, where it cannot, and the one case where
-            it moves a product the wrong way.  It closes on nitrogen fixation:
-            the three overall routes — a sugar as the electron donor, water as
-            the donor, hydrogen as the donor — priced on one formation surface,
-            and what does and does not transfer from a converter to an enzyme.
-          </Text>
-        </Box>
+  // ---- the chapter: one section per quantity, titled by it ------------------
+  const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
+  const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
+    ({ id, title: LANDSCAPE_STEPS.find((s) => s.n === n)!.title, pieces: [{ kind: "step", n }, ...after] });
+  const blocks: LessonBlock[] = [
+    //  The figure stands before its own text: its top is on the first screen.
+    { id: "gibbs-minimisation", title: LANDSCAPE_STEPS[0]!.title,
+      pieces: [bench(figure), { kind: "step", n: 1 }, bench(ex1)] },
+    section("temperature-pressure", 2, bench(ex2), bench(ex3)),
+    section("approach", 3, bench(ex4), bench(pathways)),
+    section("local-slope", 4, bench(ex5)),
+    section("global-direction", 5, bench(ex6)),
+    section("routes", 6, bench(ex7)),
+  ];
 
-        {step(1)}
-
-        <Box>
-          <Title order={5}>Now survey it</Title>
-          <Text size="sm" mt={4}>
-            Pick a system.  The solid curves are the true equilibrium at 1, 10
-            and 100 bar; move |ΔT| and the dashed curves are what the model
-            with that approach reports at each physical temperature, the sign
-            decided by the engine at every cell.
-          </Text>
-          <SegmentedControl mt={8} fullWidth value={witnessId} onChange={onWitness}
-            data={LANDSCAPE_WITNESSES.map((x) => ({ value: x.id, label: x.label }))} />
-          <Text size="xs" c="dimmed" mt={6}>{w.metricLabel}</Text>
-
-          {err && (
-            <Alert color="red" variant="light" mt={8} title="The engine did not finish">
-              <Text size="sm">{err}</Text>
-            </Alert>
-          )}
-
-          <Box mt={10} style={{
-            display: "grid", gap: 14,
-            gridTemplateColumns: "minmax(200px, 250px) 1fr",
-          }}>
-            <Stack gap={8}>{controls}</Stack>
-            <Box style={{ minWidth: 0 }}>
-              <OriginMark of={["engine", "page"]} note="every point is a Gibbs solve run in this browser; the largest shift between the two runs is read on this page" />
-              {busy && (
-                <Group gap="sm" wrap="nowrap" align="center" mb={6}>
-                  <Loader size="xs" />
-                  <Text size="xs" c="dimmed">
-                    one Gibbs minimisation per cell — seconds, not instantly
-                  </Text>
-                </Group>
-              )}
-              <LandscapeChart base={base} shifted={shifted} w={w} dT={dT} />
-              {readout}
-            </Box>
-          </Box>
-        </Box>
-
-        {/* The survey comes second (DEV.md 4c C277); step 2 explains it. */}
-        {step(2)}
-        {step(3)}
-        {step(4)}
-        {step(5)}
-        {step(6)}
-        {routeTable}
-        {contrast}
-
-        <LessonQuiz title="Check your understanding" questions={LANDSCAPE_QUIZ}
-          lesson={LANDSCAPE_STEPS} />
-
-        <LessonLimits limits={LANDSCAPE_LIMITS} />
-
-        <Text size="sm">
-          The level above this one — where you declare the reactions a
-          catalyst runs, leave the kinetically frozen ones off the list, and
-          give each declared reaction its own approach — is the page{" "}
-          <Anchor component="button" type="button"
-            onClick={() => setActiveMethodTool("declared-pathways")}>
-            Declared pathways
-          </Anchor>.
-        </Text>
-
-        <LessonReferences tool="equilibrium-landscapes" />
-      </Stack>
-    </Box>
-  );
+  const doc: LessonDoc = {
+    form: "handbook",
+    title: "Equilibrium composition maps and the temperature approach",
+    question: LANDSCAPE_OPENING,
+    steps: LANDSCAPE_STEPS, quiz: LANDSCAPE_QUIZ, limits: LANDSCAPE_LIMITS,
+    blocks,
+  };
+  return <LessonDocument tool="equilibrium-landscapes" doc={doc} alerts={alerts} />;
 }
+
+export default EquilibriumLandscapesTool;
+
+export { LANDSCAPE_LIMITS, LANDSCAPE_OPENING, LANDSCAPE_QUIZ, LANDSCAPE_STEPS };

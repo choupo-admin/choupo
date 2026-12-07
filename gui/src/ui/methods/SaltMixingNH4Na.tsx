@@ -81,7 +81,7 @@ export function NH4NaFieldsCard(): JSX.Element {
     return { traces: tr, nField: rows.length, nInv: invariantRows().length };
   }, []);
   return (
-    <Card id="nh4na-fields" title="NaCl + NH4Cl: the measured saturation fields and the fitted rows">
+    <Card id="nh4na-fields" title="Example 10. NaCl + NH4Cl: measured saturation fields and fitted rows">
       <OriginMark of={["reference", "engine"]}
         note={`dots: ${nField} rows of Farelo, Fernandes & Avelino 2005, Table 1, read from the case's own file; crosses: the re-solved solubility of the engine's fit (${NH4NA_RUN.logs[0]}); ${nInv} invariant points in Table 3`} />
       <Box data-figure="nh4na-fields" style={{ width: "100%", height: 360 }}>
@@ -102,7 +102,7 @@ export function NH4NaFieldsCard(): JSX.Element {
 export function NH4NaZeroCard(): JSX.Element {
   const mixed = CASE_ROWS.filter((r) => r.role !== "binary");
   return (
-    <Card id="nh4na-zero" title="What the two mixing parameters have to explain, row by row">
+    <Card id="nh4na-zero" title="Example 11. Saturation residual of each row at mixing zero and at the fit">
       <OriginMark of={["engine"]}
         note={`r = ln IAP - ln K(T) of the saturating solid; recorded run of ${NH4NA_RUN.caseDir} (${NH4NA_RUN.logs[0]}), commit ${NH4NA_RUN.commit}`} />
       <Text size="xs" c="dimmed" mb={4}>
@@ -169,11 +169,11 @@ export function NH4NaDiagnosisCard(): JSX.Element {
   );
   const f2 = (x: { theta: number; psi: number }): string => `${g(x.theta)} / ${g(x.psi)}`;
   return (
-    <Card id="nh4na-diagnosis" title="Why a fitted parameter is only as good as what it was held beside">
+    <Card id="nh4na-diagnosis" title="Example 12. The fitted pair and the K(T) it is held beside">
       <OriginMark of={["engine", "reference"]}
         note={`three recorded runs of ${NH4NA_RUN.caseDir} (${NH4NA_RUN.logs.join(", ")}); the binary rows are Farelo et al. 2005 Tables 1-2 and 1993 Table 1`} />
       <Text size="sm" mb={6}>
-        <b>1. Price the pure salts first.</b>  The same laboratory also measured each salt alone.
+        (1) Pure salts. The same laboratory also measured each salt alone.
         With the catalogue's K(T) the engine mispredicts those end-points: sal-ammoniac reaches
         SI {g(worst.rFit / LN10)} at {worst.T} K, a solubility error of {worst.errPct} %.  A mixing
         signal is about a percent, so theta and psi would absorb that error.
@@ -185,7 +185,7 @@ export function NH4NaDiagnosisCard(): JSX.Element {
       <Text size="xs" c="dimmed" mb={6}>Catalogue K(T), every end-point of the laboratory:</Text>
       {binaryTable(BINARY_CATALOGUE)}
       <Text size="sm" mt={10} mb={6}>
-        <b>2. Fit both ways, then ask each crystallisation field alone.</b>  If the model is right the NaCl
+        (2) Fit with each K(T), then each crystallisation field alone. If the model is right the NaCl
         field and the NH4Cl field give the same theta and psi.  With the catalogue's K(T) they do not:
         the grade is rejected.  With the case's own K(T), drawn from the binary rows, they agree.
       </Text>
@@ -202,14 +202,14 @@ export function NH4NaDiagnosisCard(): JSX.Element {
         </Table.Tbody>
       </Table>
       <Text size="sm" mt={10}>
-        <b>3. Only a combination is identified.</b>  The correlation of the two estimates is {g(CASE_FIT.correlation)}:
+        (3) Identified combination. The correlation of the two estimates is {g(CASE_FIT.correlation)}:
         the data fix theta + {CASE_FIT.combinationWeight} psi = {g(comb(CASE_FIT.theta, CASE_FIT.psi))},
         and theta alone is known only to ± {g(CASE_FIT.thetaSe)}.  The diagnostic fit with psi forced to
         zero gives theta {g(CASE_FIT.thetaOnly)}, close to that combination, but the two fields then disagree
-        and its grade is rejected.  Quote the pair, not either number.
+        and its grade is rejected.  The pair is quoted, not either number.
       </Text>
       <Text size="sm" mt={6}>
-        <b>4. What was held out.</b>  In-sample, the largest solubility error is {g(CASE_FIT.inSampleMaxPct)} %.
+        (4) Held-out rows. In-sample, the largest solubility error is {g(CASE_FIT.inSampleMaxPct)} %.
         On rows the fit never saw:
       </Text>
       <Table withTableBorder fz="xs" data-table="nh4na-heldout">

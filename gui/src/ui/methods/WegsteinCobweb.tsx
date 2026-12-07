@@ -220,7 +220,7 @@ const Figure = lazy(async () => {
       //  the sweep's answer, across to the diagonal.  Faint, because it is
       //  the comparison and not the subject.
       traces.push({
-        type: "scatter", mode: "lines", name: "direct substitution would go",
+        type: "scatter", mode: "lines", name: "direct substitution step",
         x: [xk, xk, gk], y: [xk, gk, gk],
         line: { color: PLOT_COLORS.series[5], width: 1.5, dash: "dot" },
         hoverinfo: "skip",
@@ -233,7 +233,7 @@ const Figure = lazy(async () => {
         layout={{
           ...darkLayout,
           title: {
-            text: `${name}: one sweep against its own input — and where the secant says to go next`,
+            text: `${name}: one sweep against its own input, and the next iterate given by the secant`,
             font: { ...darkLayout.font, size: 13 },
           },
           //  BOTH axes carry `constrain: "domain"`.  `scaleanchor` makes
@@ -267,22 +267,19 @@ export function WegsteinCobweb(props: CobwebProps) {
       </Suspense>
       {props.map.c === 0 && (
         <Text size="xs" c="dimmed" mt={4}>
-          With the coupling at zero the secant lies ON the map line, and that
-          is the lesson rather than a redundancy: a straight map has the same
-          slope everywhere, so two visited points measure it exactly and the
-          crossing is the true fixed point. Turn the coupling up and the two
-          lines separate — the secant then measures the slope along the path
-          the iteration happened to take, which is not the same thing.
+          With the coupling at zero the secant lies on the map line: a straight
+          map has the same slope everywhere, so two visited points measure it
+          exactly and the crossing is the fixed point. With a non-zero
+          coupling the two lines separate, and the secant measures the slope
+          along the path of the iteration.
         </Text>
       )}
       {props.map.c !== 0 && (
         <Text size="xs" c="dimmed" mt={4}>
-          No curve is drawn because the coupling is {props.map.c.toFixed(2)}:
-          with the two variables coupled, g({props.varIndex === 0 ? "F" : "T"})
-          is not a function of {props.varIndex === 0 ? "F" : "T"} alone, so
-          there is no curve to draw. The points are the sweeps actually taken,
-          and the secant through the last two is exactly what Wegstein uses —
-          it never needed the curve.
+          The coupling is {props.map.c.toFixed(2)}: with the two variables coupled,
+          g({props.varIndex === 0 ? "F" : "T"}) is a function of both, and the
+          map of one variable alone is not drawn. The points are the sweeps
+          taken, and the secant through the last two is the one Wegstein uses.
         </Text>
       )}
     </Box>

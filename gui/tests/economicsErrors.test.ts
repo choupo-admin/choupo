@@ -36,7 +36,7 @@ import {
   utilityBill, wcDefaults, workingCapitals, type ClassId,
 } from "../src/ui/methods/economicsErrorsMath.js";
 import {
-  ECON_ERRORS_LIMITS, ECON_ERRORS_STEPS,
+  ECON_ERRORS_LIMITS, ECON_ERRORS_OPENING, ECON_ERRORS_QUIZ, ECON_ERRORS_STEPS,
 } from "../src/ui/methods/economicsErrorsLesson.js";
 import { EconomicsErrorsTool } from "../src/ui/methods/EconomicsErrorsTool.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
@@ -226,28 +226,44 @@ describe("class 8: a declared unit cost", () => {
   });
 });
 
-describe("the page", () => {
+describe("the chapter", () => {
   const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(EconomicsErrorsTool)));
-  it("draws all eight classes, each with a guard box and a wrong and a right side", () => {
-    for (const c of CLASSES) {
-      expect(html, c).toContain(`data-class="${c}"`);
+  it("is a handbook chapter with its fifteen examples and a section per quantity", () => {
+    expect(ECON_ERRORS_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    for (let n = 1; n <= 15; n++) expect(html, `Example ${n}`).toContain(`data-example="${n}"`);
+  });
+  it("draws the illustrative plants' wrong and right sides and every class's guard note", () => {
+    for (const c of ["twoRevenues", "taxBase", "royalty", "workingCapital", "discountRate", "units", "unitCost"] as ClassId[])
       expect(html, c).toContain(`data-guard="${c}"`);
-    }
-    expect((html.match(/data-side="wrong"/g) ?? []).length).toBe(8);
-    expect((html.match(/data-side="right"/g) ?? []).length).toBe(8);
-  });
-  it("says plainly where Choupo does not catch the mistake", () => {
-    expect(html).toContain("does NOT catch this");
-    expect(html).toContain("Choupo does not catch a royalty");
-  });
-  it("prints the default numbers computed here", () => {
     expect(html).toContain("data-sold-wrong");
     expect(html).toContain("data-wc-spread");
-    expect(html).toContain("data-illustrations");
+    expect(html).toContain("data-coverage=\"sold\"");
   });
-  it("names no product, group or report", () => {
-    const text = [html, JSON.stringify(ECON_ERRORS_STEPS), JSON.stringify(ECON_ERRORS_LIMITS)].join(" ");
-    expect(text).not.toMatch(/apalutamide|donepezil|PIF|Keytruda|Metex|Perjeta/i);
+  it("says plainly where the engine applies no check", () => {
+    expect(html).toContain("no check in the engine");
+    expect(html).toContain("Choupo does not catch a royalty");
+  });
+  it("names no product, group or report, and addresses no reader", () => {
+    const strings = [html, JSON.stringify(ECON_ERRORS_STEPS), JSON.stringify(ECON_ERRORS_LIMITS), JSON.stringify(ECON_ERRORS_QUIZ), ECON_ERRORS_OPENING].join(" ");
+    expect(strings).not.toMatch(/apalutamide|donepezil|PIF|Keytruda|Metex|Perjeta/i);
+    const visible = strings.replace(/<[^>]*>/g, " ");
+    expect(visible).not.toMatch(/\b(you|your|yours|yourself)\b/i);
+  });
+});
+
+describe("the problems", () => {
+  it("each quantitative answer is the arithmetic of the chapter", () => {
+    const a = annuityFactor(0.1, 10);
+    near(-30 + 6 * a, 6.867402634228114);
+    near(npvBreakEvenN(plantDefaults(), 3), 5.990913955013555);
+    const r = royalty({ rate: 0.08, sales: 30, window: 3, L: 10, i: 0.1 });
+    near(r.pvRight, 5.968444778362133); near(r.pvWrong, 14.746961053691232);
+    near(workingCapitals(wcDefaults()).c, 27.534246575342465);
+    near(irrOf([-30, ...Array(10).fill(6)])!, 0.15098414477112565);
+  });
+  it("the correct options are not all in one position", () => {
+    expect(new Set(ECON_ERRORS_QUIZ.map((q) => q.correct)).size).toBeGreaterThanOrEqual(3);
+    expect(ECON_ERRORS_QUIZ.map((q) => q.id)).toEqual(expect.arrayContaining(["sold-min", "tax-base", "irr-rate", "units-bill", "break-even-quantity", "royalty-pv", "working-capital-build"]));
   });
 });
 

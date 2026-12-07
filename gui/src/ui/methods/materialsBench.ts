@@ -171,8 +171,11 @@ export interface VesselAnswer {
   t_wall_mm: number | null;
   weight_kg: number | null;
   D_m: number | null;
+  H_m: number | null;
   F_M: number | null;
   F_P: number | null;
+  B1: number | null;
+  B2: number | null;
   purchased: number | null;
   bareModule: number | null;
   currency: string;
@@ -195,8 +198,11 @@ export function vesselAnswer(
     t_wall_mm: t === null ? null : t * 1000,
     weight_kg: v("weight"),
     D_m: v("D"),
+    H_m: v("H"),
     F_M: f("F_M"),
     F_P: f("F_P"),
+    B1: f("B1"),
+    B2: f("B2"),
     purchased: it.cost?.purchased ?? null,
     bareModule: it.cost?.bareModule ?? null,
     currency: it.cost?.currency ?? "",

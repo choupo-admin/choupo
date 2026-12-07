@@ -13,59 +13,72 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  The Bode-diagram lesson, as DATA, so the arithmetic it claims can be
-  recomputed against the tool's own `bodeMath` in tests/bodeLesson.test.ts —
-  a page must not teach against its own code.
+  The Bode-diagram chapter, as DATA, so the arithmetic it states can be
+  recomputed against the tool's own `bodeMath` in tests/bodeLesson.test.ts.
 
-  THE SPINE.  A Bode diagram is not a plot of a signal; it is a plot of a
-  SYSTEM, one number per frequency, and it exists because a linear system
-  answers a sinusoid with a sinusoid of the same frequency.  That sentence
-  buys everything else on the page: the two axes, the four elements, the two
-  crossovers and the two margins.
+  FORM.  A handbook chapter of process control (C535): the opening paragraph
+  is the summary; one section per quantity or method; worked examples inside
+  the sections (drawn by BodeTool.tsx from the engine's runs, or from the
+  chapter's own arithmetic, each marked); problems and limits last.
 
-  THE HONESTY SPINE, which is the other half and must not be allowed to blur.
-  Choupo integrates plants in the time domain and MEASURES a frequency
-  response one frequency per run; it computes no transfer function, no
-  margin, and no Bode curve for a controller.  Steps 1-4 are about the thing
-  the engine does, and the page runs it.  Steps 5-8 are classical arithmetic
-  drawn in the browser, and the page says so at the top of that section in
-  those words.  Every claim about the engine below carries the file and line
-  that makes it true.
+  WHAT IS THE ENGINE'S AND WHAT IS NOT.  Choupo integrates plants in the time
+  domain and MEASURES a frequency response one frequency per run; it computes
+  no transfer function, no margin and no Bode curve for a controller.  The
+  first sections concern the quantity the engine measures; the sections on
+  the controller, the open loop and the margins are classical arithmetic
+  evaluated by this chapter, and say so where they begin.  Every statement
+  about the engine carries the file and line that makes it true.
 \*---------------------------------------------------------------------------*/
 
 import type { LessonLimit, LessonStep } from "./lessonStep.js";
 import type { QuizQuestion } from "./lessonQuiz.js";
 
+export const BODE_OPENING = "The frequency response of a stable, linear, time-invariant system is "
+  + "the steady answer to a sinusoidal input: an output sinusoid of the same angular frequency "
+  + "\\(\\omega\\), whose amplitude ratio \\(\\mathrm{AR}\\) and phase \\(\\varphi\\) depend on "
+  + "\\(\\omega\\) alone.  The Bode diagram plots \\(20\\log_{10}\\mathrm{AR}\\) and \\(\\varphi\\) "
+  + "against \\(\\omega\\) on a logarithmic axis.  Blocks in series multiply their amplitude ratios "
+  + "and add their phases, so on these axes an open loop is the sum of its blocks.  Two "
+  + "frequencies are read from it: the gain crossover \\(\\omega_c\\), where \\(\\mathrm{AR}=1\\), "
+  + "and the phase crossover \\(\\omega_u\\), where \\(\\varphi=-180^\\circ\\); the phase margin and "
+  + "the gain margin measure the distance from the stability boundary at each.  Choupo measures "
+  + "one point of the diagram per run: the tank of the figure is driven by a sinusoidal feed, the "
+  + "engine integrates it, and a least-squares fit reads the amplitude and phase of the outlet.  "
+  + "The first-order closed form is drawn through the engine's points; the controller, the open "
+  + "loop and the margins are classical arithmetic evaluated by this chapter.";
+
 export const BODE_STEPS: readonly LessonStep[] = [
   {
     n: 1,
-    title: "A linear system answers a sinusoid with a sinusoid",
-    body: "Push a process with a steady sine wave and wait.  The start-up "
-      + "transient dies away, and what is left at the outlet is a sine wave "
-      + "of the same frequency — never a different one, never a distorted "
-      + "shape.  Only two things about it have changed: how big the swing "
-      + "is, and how far behind the input it runs.  That is what a linear, "
-      + "time-invariant and stable system buys you, and each word does work: "
-      + "linearity keeps the frequency and the shape, time invariance keeps "
-      + "the answer the same from one cycle to the next, and stability is "
-      + "what makes the start-up transient die away — an unstable system "
-      + "has no steady sinusoidal response to read.  That is the entire "
-      + "premise of the diagram.  Two "
-      + "numbers per frequency; sweep the frequency and you have two "
-      + "curves.  Those two curves are the Bode diagram.",
+    title: "Frequency response of a linear system",
+    body: "A linear, time-invariant and stable system driven by a sinusoid answers, once the "
+      + "start-up transient has decayed, with a sinusoid of the same frequency.  Linearity "
+      + "preserves the frequency and the shape, time invariance makes the answer the same from "
+      + "one cycle to the next, and stability makes the transient decay; an unstable system has "
+      + "no steady sinusoidal response.  The output differs from the input in two quantities "
+      + "only, its amplitude and its phase, and a sweep of the frequency gives two curves: the "
+      + "Bode diagram.  The engine realises the experiment directly: its `sinusoidal` signal "
+      + "writes the drive onto a manipulated variable (src/control/signal/Signals.H:124), the "
+      + "dynamic driver integrates the plant, and the `frequencyResponse {}` block fits the "
+      + "outlet after a discard window (src/dynamicDriver/DynamicDriver.cpp:2108-2155).  One run "
+      + "is one point of the diagram.  The fit is the linear least-squares problem "
+      + "\\(y\\approx a+b\\sin\\omega t+c\\cos\\omega t\\) over the fit window, solved in closed "
+      + "form from its 3 x 3 normal equations; the amplitude is the hypotenuse of \\(b\\) and "
+      + "\\(c\\) (src/dynamicDriver/DynamicDriver.cpp:2131), the phase is "
+      + "\\(\\operatorname{atan2}(c,b)\\) (src/dynamicDriver/DynamicDriver.cpp:2133), published "
+      + "as the lag of the outlet behind the drive (src/dynamicDriver/DynamicDriver.cpp:2145), "
+      + "and the share of the outlet's variance that a single sinusoid leaves unexplained is "
+      + "published as `fit_residual_rel` (src/dynamicDriver/DynamicDriver.cpp:2150).  The "
+      + "engine's own description of this output is \"one point of a Bode plot\" "
+      + "(src/control/signal/Signal.H:42).",
     derivation: [
-      { step: "Drive one inlet with a sinusoid.  This is a real experiment, "
-          + "not a thought experiment: Choupo's `sinusoidal` signal writes "
-          + "exactly this onto a manipulated variable "
-          + "(src/control/signal/Signals.H:124).",
+      { step: "The drive on one inlet, a sinusoid about a mean.",
         eq: String.raw`u(t) = \mathrm{mean} + A \sin(\omega t)`},
-      { step: "Integrate the plant until the free response has decayed, then "
-          + "look at the outlet.  It is a sinusoid at the same ω, so it can "
-          + "be written with just two unknowns.",
+      { step: "The outlet after the transient has decayed: a sinusoid of the same frequency, "
+          + "described by two unknowns.",
         eq: String.raw`y(t) = \mathrm{mean}_\mathrm{out} + A\, \mathrm{AR} \sin(\omega t + \varphi)`},
-      { step: "Those two unknowns are what a Bode diagram plots, each "
-          + "against ω on a logarithmic axis.  Nothing else about the "
-          + "response is needed, because nothing else about it can differ." },
+      { step: "The two unknowns are the ordinates of the Bode diagram, each against ω "
+          + "on a logarithmic axis." },
     ],
     formula: String.raw`\begin{aligned}
 \text{in}\quad u(t) &= \mathrm{mean} + A \sin(\omega t)\\
@@ -73,59 +86,37 @@ export const BODE_STEPS: readonly LessonStep[] = [
  \qquad \text{(transient gone)}
 \end{aligned}`,
     where: [
-      { sym: "u", means: "the input signal — the manipulated variable the "
-        + "experiment drives (here a tracer feed rate)" },
-      { sym: "y", means: "the output signal — the measured response (here "
-        + "the outlet tracer flow)" },
+      { sym: "u", means: "the input signal, the manipulated variable of the experiment (here a tracer feed rate)" },
+      { sym: "y", means: "the output signal, the measured response (here the outlet tracer flow)" },
       { sym: "t", means: "time", unit: "s" },
-      { sym: "A", means: "the amplitude of the input swing, in the input's "
-        + "own units — half the peak-to-peak" },
+      { sym: "A", means: "the amplitude of the input swing, in the input's own units (half the peak-to-peak)" },
       { sym: "\\mathrm{mean} \\,/\\, \\mathrm{mean}_\\mathrm{out}",
-        means: "the steady values the input and the "
-        + "output oscillate about; a Bode diagram is about the swing, and "
-        + "these drop out of it" },
-      { sym: "\\omega",
-        means: "Angular frequency of the drive — ω = 2π·f, and the "
-        + "x-axis of both curves", unit: "rad/s" },
-      { sym: "\\mathrm{AR}",
-        means: "the amplitude ratio — the output swing divided by "
-        + "the input swing.  The magnitude curve" },
-      { sym: "\\varphi",
-        means: "the phase — how far the output sinusoid is shifted "
-        + "relative to the input.  Negative means the output runs behind: a "
-        + "lag.  The phase curve", unit: "rad (drawn in degrees)" },
+        means: "the steady values about which the input and the output oscillate; they drop out of the diagram" },
+      { sym: "\\omega", means: "angular frequency of the drive, ω = 2π f; the abscissa of both curves", unit: "rad/s" },
+      { sym: "\\mathrm{AR}", means: "the amplitude ratio, the output swing divided by the input swing; the magnitude curve" },
+      { sym: "\\varphi", means: "the phase of the output relative to the input; negative for a lag; the phase curve", unit: "rad (drawn in degrees)" },
     ],
-    note: "This is why the diagram is worth learning even though nothing in "
-      + "a chemical plant is exactly linear: around a steady operating "
-      + "point, over a small enough swing, almost everything is — and a "
-      + "control loop is precisely a machine for keeping a plant near one "
-      + "operating point with small swings.",
+    note: "Around an operating point and over a small swing most process units behave linearly, "
+      + "and a control loop holds a plant near one operating point with small swings; the "
+      + "diagram describes that linearised behaviour.",
   },
   {
     n: 2,
-    title: "Why frequency and magnitude are logarithmic, and what a decibel is",
-    body: "Two reasons, and the first is the one that matters.  A process, "
-      + "a valve, a sensor and a controller sit in series, and their "
-      + "amplitude ratios multiply while their phases add.  Take the "
-      + "logarithm of the magnitude and multiplication becomes addition too: "
-      + "on log axes a whole loop is drawn by stacking its blocks, which is "
-      + "the only reason the diagram is usable with a pencil.  The second "
-      + "reason is range: a loop that matters spans three or four decades of "
-      + "frequency and several of magnitude, and neither fits on a linear "
-      + "axis.",
+    title: "Logarithmic axes and the decibel",
+    body: "A process, a valve, a sensor and a controller in series multiply their amplitude "
+      + "ratios and add their phases.  The logarithm of the magnitude turns the product into a "
+      + "sum, so that on logarithmic axes an open loop is drawn by stacking its blocks.  A loop "
+      + "of interest spans three or four decades of frequency and several of magnitude, which a "
+      + "linear axis cannot hold.  The magnitude is expressed in decibels, defined on power as "
+      + "\\(10\\log_{10}(P_2/P_1)\\); power is proportional to the square of amplitude, which "
+      + "gives the factor 20 for an amplitude ratio.",
     derivation: [
-      { step: "Blocks in series multiply their magnitudes and add their "
-          + "phases — that is what a complex product is.",
+      { step: "Blocks in series multiply their magnitudes and add their phases (a complex product).",
         eq: String.raw`\lvert G_1 G_2 \rvert = \lvert G_1 \rvert \lvert G_2 \rvert \qquad \angle(G_1 G_2) = \angle G_1 + \angle G_2`},
-      { step: "So take 20·log10 of the magnitude and it adds as well.  The "
-          + "factor is 20, not 10, because the decibel is defined on power, "
-          + "10·log10(P2/P1), and power goes as the square of amplitude: "
-          + "10·log10(AR²) = 20·log10(AR).  For what follows, what matters "
-          + "is only that it is a fixed multiple of the logarithm.",
+      { step: "The decibel is a fixed multiple of the logarithm of the amplitude ratio, so that it "
+          + "also adds: 10·log10(AR²) = 20·log10(AR).",
         eq: String.raw`\mathrm{dB} = 20 \log_{10}(\mathrm{AR})`},
-      { step: "Two landmarks worth memorising, both recomputable on any "
-          + "calculator: unity is the zero of the axis, and a halving of "
-          + "the swing is about −6 dB.",
+      { step: "Three values that recur: unity, the corner of a lag and the halving of a swing.",
         eq: String.raw`\begin{aligned}
 \mathrm{AR} = 1 \quad &\longrightarrow\quad 20 \log_{10}(1) = 0\ \mathrm{dB}\\
 \mathrm{AR} = 1/\sqrt{2} \quad &\longrightarrow\quad 20 \log_{10}(0.70711) = -3.0103\ \mathrm{dB}\\
@@ -134,55 +125,36 @@ export const BODE_STEPS: readonly LessonStep[] = [
     ],
     formula: String.raw`\mathrm{dB} = 20 \log_{10}(\mathrm{AR})`,
     where: [
-      { sym: "\\mathrm{dB}",
-        means: "Decibel — the magnitude axis, 20·log10 of the "
-        + "amplitude ratio.  0 dB is a system that passes the swing "
-        + "unchanged; negative is attenuation" },
-      { sym: "G", means: "the system's response at one frequency, as a "
-        + "complex number: its magnitude is AR and its angle is φ.  G₁ and "
-        + "G₂ are two blocks in series" },
-      { sym: "\\mathrm{decade}",
-        means: "a factor of ten in frequency.  Slopes on this "
-        + "diagram are quoted in dB per decade" },
+      { sym: "\\mathrm{dB}", means: "the decibel, 20 log10 of the amplitude ratio; 0 dB is a system that passes the swing unchanged, a negative value is attenuation" },
+      { sym: "G", means: "the response of a system at one frequency as a complex number, of magnitude AR and angle φ; G₁ and G₂ are two blocks in series" },
+      { sym: "\\mathrm{decade}", means: "a factor of ten in frequency; slopes are quoted in dB per decade" },
     ],
-    note: "A decade is a factor of ten in frequency, and it is the unit the "
-      + "horizontal axis is ruled in.  A slope of −20 dB/decade means the "
-      + "output swing falls by a factor "
-      + "of ten for every factor of ten in frequency.  Recognising the two "
-      + "or three slopes a chemical loop actually produces is most of what "
-      + "reading a Bode diagram by eye consists of.",
+    note: "A slope of -20 dB/decade is a fall of the output swing by a factor of ten for every "
+      + "factor of ten in frequency.  The slopes met in chemical loops are 0, -20 and, "
+      + "above two lags, -40 dB/decade.",
   },
   {
     n: 3,
-    title: "The first-order lag, derived from the tank the engine integrates",
-    body: "A stirred tank at constant volume, fed a tracer.  This is the one "
-      + "element on this page that Choupo can measure, so it is the one "
-      + "worth deriving properly — and the derivation starts from the "
-      + "engine's own equation, not from a transfer function someone wrote "
-      + "down.  The unit integrates dn/dt = F·z_in − F·(n/Σn) with the "
-      + "outflow equal to the inflow "
-      + "(src/unitOperations/dynamic/DynamicCSTR.cpp:805-808).",
+    title: "The first-order lag of a stirred tank",
+    body: "A constant-volume stirred tank fed with a tracer is the one element that the engine "
+      + "measures, and its lag follows from the engine's own balance.  The unit integrates "
+      + "dn/dt = F z_in - F (n/Sum n), with the outflow equal to the inflow "
+      + "(src/unitOperations/dynamic/DynamicCSTR.cpp:805-808).  The witness case holds F fixed "
+      + "by substituting tracer for carrier, so that the residence time cannot move with the "
+      + "experiment.  Written for the tracer in mole fraction, the balance is a first-order "
+      + "ordinary differential equation whose time constant is the residence time that the "
+      + "unit computes for itself (src/unitOperations/dynamic/DynamicCSTR.cpp:629).  Substituting "
+      + "\\(x_\\mathrm{in}=\\exp(i\\omega t)\\) gives the response in one line, and its "
+      + "magnitude and angle are the two curves of the diagram.",
     derivation: [
-      { step: "Write that balance for the tracer alone, in mole fraction, "
-          + "with the total inventory N and the flow F both constant "
-          + "(the witness case holds F fixed by substituting tracer for "
-          + "carrier, so the tank's residence time cannot move with the "
-          + "experiment).",
+      { step: "The tracer balance with constant inventory N and constant flow F.",
         eq: String.raw`N \frac{\mathrm{d}x}{\mathrm{d}t} = F x_\mathrm{in} - F x`},
-      { step: "Divide by F.  The group that appears is the residence time — "
-          + "the same one the unit computes for itself at "
-          + "src/unitOperations/dynamic/DynamicCSTR.cpp:629.",
+      { step: "Division by F introduces the residence time.",
         eq: String.raw`\tau = \frac{N}{F} \qquad \tau \frac{\mathrm{d}x}{\mathrm{d}t} + x = x_\mathrm{in}`},
-      { step: "Now feed it the sinusoid of step 1 and look for a sinusoidal "
-          + "answer of the same frequency: x = AR·sin(ω·t + φ).  "
-          + "Differentiate, substitute, and match the sin and cos parts.",
-        eq: String.raw`x_\mathrm{in} = \sin(\omega t) \quad \Rightarrow \quad \tau \omega\, \mathrm{AR} \cos(\omega t + \varphi) + \mathrm{AR} \sin(\omega t + \varphi) = \sin(\omega t)`},
-      { step: "Matching gives two equations in AR and φ; solving them is the "
-          + "whole content of the first-order Bode curve.  Written in "
-          + "complex form (substitute x_in = exp(i·ω·t) in the same ODE) it "
-          + "is one line.",
+      { step: "The sinusoid of section 1 is substituted and the sine and cosine parts are matched; "
+          + "in complex form (x_in = exp(iωt)) the result is one expression.",
         eq: String.raw`G(i\omega) = \frac{1}{1 + i\omega\tau}`},
-      { step: "Take the magnitude and the angle of that complex number.",
+      { step: "The magnitude and the angle of that complex number.",
         eq: String.raw`\mathrm{AR} = \frac{1}{\sqrt{1 + (\omega\tau)^2}} \qquad \varphi = -\arctan(\omega\tau)`},
     ],
     formula: String.raw`\begin{aligned}
@@ -191,71 +163,55 @@ G(i\omega) &= \frac{1}{1 + i\omega\tau}\\[4pt]
 \mathrm{AR} &= \frac{1}{\sqrt{1 + (\omega\tau)^2}} &\qquad \varphi &= -\arctan(\omega\tau)
 \end{aligned}`,
     where: [
-      { sym: "N", means: "the total molar inventory held in the tank — what "
-        + "the case declares as `holdupMolar`", unit: "kmol" },
-      { sym: "F", means: "the molar flow through the tank, in at the feed "
-        + "and out at the outlet (constant volume, so the two are equal)",
-        unit: "kmol/s" },
-      { sym: "x \\,/\\, x_\\mathrm{in}",
-        means: "the tracer's mole fraction inside the tank "
-        + "(= at the outlet, because it is well mixed) and in the feed" },
-      { sym: "\\tau",
-        means: "the time constant — here the residence time N/F.  "
-        + "It is the only thing about this plant the diagram depends on",
-        unit: "s" },
-      { sym: "i", means: "the imaginary unit; substituting s = i·ω into a "
-        + "transfer function is what turns it into a frequency response" },
-      { sym: "s", means: "the Laplace variable.  A lag is 1/(τ·s + 1); "
-        + "everything on this page is that object evaluated at s = i·ω" },
+      { sym: "N", means: "the total molar inventory of the tank, declared by the case as `holdupMolar`", unit: "kmol" },
+      { sym: "F", means: "the molar flow through the tank (constant volume: inflow equals outflow)", unit: "kmol/s" },
+      { sym: "x \\,/\\, x_\\mathrm{in}", means: "the tracer mole fraction in the tank (equal to that at the outlet, the tank being well mixed) and in the feed" },
+      { sym: "\\tau", means: "the time constant, here the residence time N/F; the only property of the plant on which the curve depends", unit: "s" },
+      { sym: "i", means: "the imaginary unit; the substitution s = iω turns a transfer function into a frequency response" },
+      { sym: "s", means: "the Laplace variable; a lag is 1/(τs + 1)" },
     ],
-    note: "Two things follow that a student should carry away.  The answer "
-      + "depends on ω and τ only through their product, so every "
-      + "first-order lag in the world has the same curve, slid along the "
-      + "frequency axis by its own τ — which is exactly what the τ knob "
-      + "below does to the measured points.  And the magnitude can never "
-      + "exceed 1: a single tank cannot amplify a swing.",
+    note: "The response depends on \\(\\omega\\) and \\(\\tau\\) only through their product, so every "
+      + "first-order lag has the same curve displaced along the frequency axis by its own "
+      + "\\(\\tau\\); the amplitude ratio cannot exceed 1.  The engine realises the relation in "
+      + "discrete time: the drive is held across each step, which adds a phase bias stated in "
+      + "Limits.",
   },
   {
     n: 4,
-    title: "The corner, and the two asymptotes that meet at it",
-    body: "Sketching a first-order lag by hand takes three facts.  Far below "
-      + "the corner the tank follows the input faithfully and the magnitude "
-      + "is flat at 0 dB with no lag.  Far above it, the tank averages the "
-      + "input away: the magnitude falls at −20 dB per decade and the phase "
-      + "sits at −90°.  The corner is at ω·τ = 1, where the two asymptotes "
-      + "cross — and the true curve passes 3 dB below that crossing, with "
-      + "exactly half the total phase spent.",
+    title: "Corner frequency and asymptotes",
+    body: "The curve of a first-order lag is fixed by three facts.  For \\(\\omega\\tau\\ll1\\) "
+      + "the amplitude ratio is 1 (0 dB) and the phase is zero.  For \\(\\omega\\tau\\gg1\\) "
+      + "the amplitude ratio falls as \\(1/(\\omega\\tau)\\), that is -20 dB per decade, and the "
+      + "phase approaches -90 degrees.  The two asymptotes meet at the corner frequency "
+      + "\\(\\omega=1/\\tau\\); there the true curve lies 3.0103 dB below their intersection and "
+      + "half of the total phase, -45 degrees, is spent.  The corner is also the identification "
+      + "rule: the frequency at which the amplitude ratio has fallen to 0.707 of its "
+      + "low-frequency value is \\(1/\\tau\\), and the -45 degree point gives the same value "
+      + "independently.",
     formula: String.raw`\begin{array}{llll}
 \omega\tau \ll 1 & \mathrm{AR} \to 1 & 0\ \mathrm{dB} & \varphi \to 0^\circ\\
 \omega\tau = 1 & \mathrm{AR} = 1/\sqrt{2} & -3.0103\ \mathrm{dB} & \varphi = -45^\circ\\
 \omega\tau \gg 1 & \mathrm{AR} \to 1/(\omega\tau) & -20\ \mathrm{dB}/\text{decade} & \varphi \to -90^\circ
 \end{array}`,
     where: [
-      { sym: "\\text{corner frequency}",
-        means: "ω = 1/τ, where the two asymptotes "
-        + "meet.  A tank with a 240 s residence time corners at "
-        + "1/240 = 4.167e-3 rad/s", unit: "rad/s" },
+      { sym: "\\text{corner frequency}", means: "ω = 1/τ, where the two asymptotes meet; a tank of residence time 240 s has its corner at 1/240 = 4.167e-3 rad/s", unit: "rad/s" },
     ],
-    note: "Read the three lines the other way and they are a measurement "
-      + "recipe: find the frequency at which the swing has fallen to 0.707 "
-      + "of its low-frequency value, and its reciprocal is the time "
-      + "constant.  The −45° point gives the same answer independently, "
-      + "which is why publishing both curves is worth the paper.",
   },
   {
     n: 5,
-    title: "The other three elements, by sight",
-    body: "A chemical loop is almost always a product of four kinds of "
-      + "block, and a reader who can recognise each by its slope and its "
-      + "phase can sketch the whole loop without arithmetic.  A gain moves "
-      + "the magnitude curve up or down bodily and does nothing at all to "
-      + "the phase — which is what makes it the knob a margin is bought and "
-      + "sold with.  An integrator (a level in a tank with a pump on the "
-      + "outlet, a batch temperature under constant heating) falls at −20 "
-      + "dB/decade everywhere and holds a flat −90°.  A dead time (a pipe "
-      + "run, a belt, an analyser cycle) is the dangerous one: its "
-      + "magnitude is exactly one at every frequency — it hides completely "
-      + "from the magnitude curve — while its phase falls without bound.",
+    title: "Gain, integrator and dead time",
+    body: "A chemical loop is the product of four kinds of block.  A gain moves the magnitude "
+      + "curve bodily and leaves the phase unchanged.  An integrator (a level in a tank with a "
+      + "pumped outlet, a batch temperature under constant heating) has a magnitude falling at "
+      + "-20 dB/decade at every frequency and a constant phase of -90 degrees.  A dead time "
+      + "(a pipe run, a conveyor, an analyser cycle) has a magnitude of exactly one at every "
+      + "frequency, so that the magnitude curve does not show it, and a phase that falls "
+      + "without bound.  The gain of the process is identified by the engine from a step "
+      + "response and published with the dead time and the lag (src/propertyOps/ReactionCurve.H:221).  "
+      + "Choupo's unit operations lack a transport delay; the only delay in the dynamic "
+      + "driver is one step between a routed outlet and its inlet, announced as such "
+      + "(src/unitOperations/dynamic/DynamicUnitOperation.H:151-154), so the dead-time curve has "
+      + "no engine answer to be checked against.",
     formula: String.raw`\begin{array}{llll}
 \text{gain} & K & \lvert G \rvert = K & \text{slope } 0 \quad \angle G = 0\\
 \text{lag} & \dfrac{1}{\tau s + 1} & \lvert G \rvert = \dfrac{1}{\sqrt{1 + (\omega\tau)^2}}
@@ -265,57 +221,46 @@ G(i\omega) &= \frac{1}{1 + i\omega\tau}\\[4pt]
 \text{dead time} & \exp(-\theta s) & \lvert G \rvert = 1 & \text{slope } 0 \quad \angle G = -\omega\theta
 \end{array}`,
     where: [
-      { sym: "K", means: "the steady-state gain of the process — how far the "
-        + "output finally moves per unit of sustained input change.  The "
-        + "engine identifies one from a step response and publishes it "
-        + "(src/propertyOps/ReactionCurve.H:221)" },
-      { sym: "\\theta",
-        means: "Dead time — a pure delay: nothing happens at all "
-        + "for θ seconds, then the response begins", unit: "s" },
+      { sym: "K", means: "the steady-state gain of the process, the final change of the output per unit sustained change of the input" },
+      { sym: "\\theta", means: "dead time, a pure delay", unit: "s" },
     ],
-    note: "The dead time's phase, −ω·θ radians, is linear in ω, so on a "
-      + "logarithmic frequency axis it plunges ever more steeply and passes "
-      + "−180° and −360° and keeps going.  A loop with a dead time can "
-      + "therefore always be destabilised by turning the gain up far "
-      + "enough, and no amount of derivative action repeals it.  Choupo has "
-      + "no unit operation that models a transport delay, so unlike the "
-      + "lag above this curve has no engine answer to be checked against.",
+    note: "The phase of a dead time, \\(-\\omega\\theta\\), is linear in \\(\\omega\\) and passes "
+      + "-180 and -360 degrees without limit.  A loop containing a dead time is therefore "
+      + "destabilised by a sufficiently large gain, whatever the derivative action.",
   },
   {
     n: 6,
-    title: "The controller is a block too",
-    body: "A PID controller has a frequency response like anything else, "
-      + "and reading it explains the two things students are told to "
-      + "memorise.  Integral action is huge at low frequency (it is what "
-      + "kills offset) and contributes up to −90° of phase there — it is "
-      + "the term that costs phase margin (gain alone can destabilise a "
-      + "loop too; integral action makes it happen at a lower gain).  "
-      + "Derivative action grows at high frequency and contributes up to "
-      + "+90° — it is the term that buys phase back, and the term that "
-      + "amplifies measurement noise, for the same reason.  Between them, "
-      + "at ω = 1/√(τ_I·τ_D), the two cancel and the controller is a pure "
-      + "gain — a single frequency, widening into a band of nearly pure "
-      + "gain only when τ_I is much larger than τ_D.",
+    title: "The PID controller as a block",
+    body: "A PID controller has a frequency response like any block.  In the ideal textbook "
+      + "form the integral term is large at low frequency and contributes up to -90 degrees of "
+      + "phase there; the derivative term grows with frequency and contributes up to +90 "
+      + "degrees, and amplifies measurement noise for the same reason.  The two cancel at "
+      + "\\(\\omega = 1/\\sqrt{\\tau_I\\tau_D}\\), where the controller is a pure gain.  The "
+      + "engine's controller is written in the parallel form "
+      + "\\(u = u_\\mathrm{bias} + K_p e + K_i\\int e\\,\\mathrm{d}t - K_d\\,\\mathrm{d}PV/\\mathrm{d}t\\) "
+      + "(src/control/PIDController.cpp:123-127), and states the conversion from the textbook "
+      + "spelling in the message it raises when a case declares that spelling "
+      + "(src/control/PIDController.cpp:75).  The curve drawn here is that of the ideal "
+      + "textbook form.  The engine differentiates the measured variable over one time step, "
+      + "not the error (src/control/PIDController.cpp:115-120), so that its derivative term "
+      + "has no set-point response, while the proportional and integral terms act on the "
+      + "error.  It also stops integrating while the output is outside its bounds "
+      + "(src/control/PIDController.cpp:135); that is a nonlinear operation and has no "
+      + "frequency response.",
     derivation: [
-      { step: "The textbook ideal form — the one most published tuning "
-          + "rules are written in (some are given for the series or the "
-          + "parallel form instead, and must be converted first).",
+      { step: "The ideal textbook form, in which most published tuning rules are written (some are "
+          + "given for the series or the parallel form and are converted first).",
         eq: String.raw`G_c(s) = K_c \left( 1 + \frac{1}{\tau_I s} + \tau_D s \right)`},
-      { step: "Substitute s = i·ω.  1/i = −i, so the integral term is "
-          + "negative imaginary and the derivative term positive imaginary: "
-          + "they sit on the same axis and subtract.",
+      { step: "With s = iω, 1/i = -i: the integral term is negative imaginary, the "
+          + "derivative term positive imaginary, and they subtract.",
         eq: String.raw`G_c(i\omega) = K_c \left( 1 + i \left( \omega\tau_D - \frac{1}{\omega\tau_I} \right) \right)`},
-      { step: "Magnitude and angle follow at once.  The bracket is purely "
-          + "real — the controller contributes no phase at all — exactly "
-          + "where the two terms cancel, at ω = 1/√(τ_I·τ_D).",
+      { step: "Magnitude and angle.  The bracket is real, and the controller adds no phase, at "
+          + "ω = 1/√(τ_I·τ_D).",
         eq: String.raw`\begin{aligned}
 \lvert G_c \rvert &= K_c \sqrt{1 + \left( \omega\tau_D - \frac{1}{\omega\tau_I} \right)^2}\\[4pt]
 \angle G_c &= \arctan\!\left( \omega\tau_D - \frac{1}{\omega\tau_I} \right)
 \end{aligned}`},
-      { step: "Choupo's PID is written in the parallel form, and the engine "
-          + "states the conversion itself, in the refusal it raises when a "
-          + "case declares the textbook spelling in the dict "
-          + "(src/control/PIDController.cpp:75).",
+      { step: "The conversion to the gains of the dict.",
         eq: String.raw`K_p = K_c \qquad K_i = \frac{K_c}{\tau_I} \qquad K_d = K_c \tau_D`},
     ],
     formula: String.raw`\begin{aligned}
@@ -323,47 +268,34 @@ G_c(i\omega) &= K_c \left( 1 + i \left( \omega\tau_D - \frac{1}{\omega\tau_I} \r
 K_p &= K_c &\qquad K_i &= \frac{K_c}{\tau_I} &\qquad K_d &= K_c \tau_D
 \end{aligned}`,
     where: [
-      { sym: "G_c", means: "the controller's response at one frequency" },
-      { sym: "K_c", means: "controller gain in the textbook form — the "
-        + "proportional action" },
-      { sym: "\\tau_I",
-        means: "Integral time: how long the integral term takes "
-        + "to repeat the proportional action.  Small τ_I is aggressive "
-        + "integral action", unit: "s" },
-      { sym: "\\tau_D", means: "Derivative time — how far ahead the derivative "
-        + "term extrapolates", unit: "s" },
+      { sym: "G_c", means: "the response of the controller at one frequency" },
+      { sym: "K_c", means: "controller gain in the textbook form, the proportional action" },
+      { sym: "\\tau_I", means: "integral time, the time the integral term takes to repeat the proportional action; a small value is strong integral action", unit: "s" },
+      { sym: "\\tau_D", means: "derivative time, the lead with which the derivative term extrapolates the error", unit: "s" },
       { sym: "K_p \\,/\\, K_i \\,/\\, K_d",
-        means: "the three gains Choupo's dict "
-        + "actually declares, in the parallel form u = u_bias + K_p·e + "
-        + "K_i·∫e·dt − K_d·d(PV)/dt (src/control/PIDController.cpp:123-127).  "
-        + "e is in the measured variable's (PV's) unit and u in the "
-        + "manipulated variable's (MV's), so K_p is dimensionless only when "
-        + "the two share a unit",
+        means: "the three gains of the engine's dict, in the parallel form; e is in the unit of the measured variable (PV) and u in that of the manipulated variable (MV), so that K_p is dimensionless only when the two share a unit",
         unit: "K_p [MV/PV], K_i [MV/(PV·s)], K_d [MV·s/PV]" },
     ],
-    note: "What is drawn here is the ideal derivative term.  The controller "
-      + "the engine runs differentiates the measured variable over one time "
-      + "step, not the error (src/control/PIDController.cpp:115-120), which is a "
-      + "different object at high frequency, and its derivative term has no "
-      + "set-point response (no derivative kick) — the P and I terms still "
-      + "act on the error (src/control/PIDController.cpp:123-127).  It also freezes its integral when the actuator saturates "
-      + "(src/control/PIDController.cpp:135), which is not a linear "
-      + "operation and therefore has no "
-      + "frequency response whatsoever.  A Bode diagram is a statement "
-      + "about the linear part of a loop.",
   },
   {
     n: 7,
     title: "The open loop, and the two crossover frequencies",
-    body: "Everything about stability is read from one object: the open "
-      + "loop — what a signal meets going once round the ring with the "
-      + "feedback connection cut.  Multiply the blocks (add them on this "
-      + "diagram) and ask a single question.  If a disturbance at some "
-      + "frequency comes back round with its phase inverted, the negative "
-      + "feedback has become positive; if it also comes back at least as "
-      + "big as it left, it grows each lap and the loop oscillates.  So two "
-      + "frequencies matter, and each is read off one curve and answered on "
-      + "the other.",
+    body: "Stability is read from the open loop: the response met by a signal that goes once "
+      + "round the ring with the feedback connection cut.  Its magnitude is the product of the "
+      + "blocks and its phase the sum, drawn here as the sum of the curves.  If a disturbance "
+      + "returns with its phase inverted, negative feedback has become positive, and if it also "
+      + "returns at least as large as it left, it grows at each passage and the loop oscillates.  "
+      + "Two frequencies result, each read on one curve and judged on the other: the gain "
+      + "crossover \\(\\omega_c\\), where the open-loop magnitude is 1, gives the phase margin; "
+      + "the phase crossover \\(\\omega_u\\), where the open-loop phase is -180 degrees, gives "
+      + "the gain margin.  With a dead time the phase crosses -180 degrees repeatedly, and the "
+      + "margins are read at the first crossing; the construction scans a logarithmic grid and "
+      + "refines the first sign change by bisection.  The margins are conventions of "
+      + "distance, not guarantees: the gain margin covers a valve more effective than its "
+      + "datasheet, the phase margin covers a delay, a filter or a fouling layer absent from "
+      + "the model, and the usual targets of 30 to 45 degrees and a factor of 2 are "
+      + "conventions.  The figure of this section is the construction of the chapter, "
+      + "classical arithmetic that the engine does not compute.",
     formula: String.raw`\begin{aligned}
 L(i\omega) &= G_c(i\omega)\, G_p(i\omega)\\[4pt]
 \text{gain crossover}\quad & \lvert L(\omega_c) \rvert = 1 \ (0\ \mathrm{dB})
@@ -372,209 +304,159 @@ L(i\omega) &= G_c(i\omega)\, G_p(i\omega)\\[4pt]
  &\Rightarrow\quad & \mathrm{GM} = \frac{1}{\lvert L(\omega_u) \rvert}
 \end{aligned}`,
     where: [
-      { sym: "L", means: "the open-loop response: controller times process "
-        + "times everything else in the ring (valve, sensor, delay)" },
-      { sym: "G_p", means: "the process response — the plant as the "
-        + "controller sees it, from manipulated variable to measurement" },
-      { sym: "\\omega_c", means: "the gain crossover frequency, where the "
-        + "open-loop magnitude passes through 1.  The phase margin is read "
-        + "here", unit: "rad/s" },
-      { sym: "\\omega_u", means: "the phase crossover frequency, where the "
-        + "open-loop phase passes through −180°.  The gain margin is read "
-        + "here.  It is also the frequency at which the loop would "
-        + "oscillate", unit: "rad/s" },
-      { sym: "\\mathrm{PM}",
-        means: "Phase margin — how many more degrees of lag the "
-        + "loop could take at ω_c before the phase reached −180°", unit: "°" },
-      { sym: "\\mathrm{GM}",
-        means: "Gain margin — the factor by which the loop gain "
-        + "could be multiplied before the magnitude reached 1 at ω_u.  "
-        + "Often quoted in dB" },
+      { sym: "L", means: "the open-loop response: controller, process and every other block of the ring (valve, sensor, delay)" },
+      { sym: "G_p", means: "the process response from the manipulated variable to the measurement" },
+      { sym: "\\omega_c", means: "the gain crossover frequency, where the open-loop magnitude is 1; the phase margin is read here", unit: "rad/s" },
+      { sym: "\\omega_u", means: "the phase crossover frequency, where the open-loop phase is -180 degrees; the gain margin is read here, and it is the frequency at which the loop would oscillate", unit: "rad/s" },
+      { sym: "\\mathrm{PM}", means: "the phase margin, the additional lag that the loop tolerates at ω_c before the phase reaches -180 degrees", unit: "°" },
+      { sym: "\\mathrm{GM}", means: "the gain margin, the factor by which the loop gain can be multiplied before the magnitude reaches 1 at ω_u; often quoted in dB" },
     ],
-    note: "Both margins answer 'how much room is there', and they answer it "
-      + "in two different currencies because the two ways a loop is "
-      + "surprised are different.  The gain margin covers a valve that is "
-      + "twice as effective as the datasheet said; the phase margin covers "
-      + "a sample time, a filter or a fouling layer that nobody put in the "
-      + "model.  The classroom targets — roughly 30° to 45° of phase and a "
-      + "factor of 2 in gain — are conventions, not theorems.",
   },
   {
     n: 8,
-    title: "What the criterion assumes, and where it stops being true",
-    body: "The reading above is the Bode form of the Nyquist stability "
-      + "criterion, and it is a special case with conditions.  It holds "
-      + "when the open loop is itself stable and its phase crosses −180° "
-      + "once, falling.  Give the loop a resonance, or an unstable open "
-      + "loop (an exothermic reactor held on the middle steady state), or "
-      + "a magnitude curve that touches 0 dB three times, and the simple "
-      + "reading can say 'stable' about a loop that is not.  The general "
-      + "statement is Nyquist's, and it counts encirclements rather than "
-      + "reading two numbers.",
+    title: "Validity of the margin criterion",
+    body: "The reading of section 7 is the Bode form of the Nyquist stability criterion, with "
+      + "conditions: the open loop is itself stable and its phase crosses -180 degrees once, "
+      + "falling.  A resonance, an unstable open loop (an exothermic reactor held at the middle "
+      + "steady state) or a magnitude curve that crosses 0 dB three times can make the simple "
+      + "reading report a stable loop that is not.  The general statement is Nyquist's, which "
+      + "counts encirclements of the point -1 instead of reading two numbers.  An integrating "
+      + "process under integral action has its pole at the origin, outside the stated "
+      + "condition; the construction then reports whether the phase already lies below -180 "
+      + "degrees at the lowest frequency drawn, in which case no margin is read.",
     where: [
-      { sym: "\\mathrm{margin}",
-        means: "a distance from a boundary, never a promise "
-        + "of good behaviour: a loop can have 45° of phase margin and still "
-        + "ring unacceptably, and the diagram will not tell you so" },
+      { sym: "\\mathrm{margin}", means: "a distance from a boundary, not a statement of acceptable behaviour: a loop of 45 degrees of phase margin can still ring beyond its specification" },
     ],
-    note: "This is also why the interactive below draws the margins with "
-      + "both crossover frequencies marked rather than printing a verdict.  "
-      + "The page's job is to show you where the two numbers come from; "
-      + "whether they are enough for your plant is a judgement, and it is "
-      + "yours.",
   },
 ];
 
 export const BODE_LIMITS: readonly LessonLimit[] = [
   {
     id: "no-frequency-domain",
-    title: "Choupo computes no transfer function, and no margin.",
-    body: "Searched across src/ on 2026-09-12: nothing in the engine "
-      + "evaluates a transfer function, a Nyquist plot, a gain margin or a "
-      + "phase margin.  What the engine has is a time integrator and the "
-      + "`frequencyResponse {}` experiment, which measures one point of a "
-      + "Bode diagram per run "
-      + "(src/dynamicDriver/DynamicDriver.cpp:2108-2155).  The measured "
-      + "curve on this page is that experiment, swept.  The constructed "
-      + "curve, the elements and both margins are classical arithmetic "
-      + "drawn in the browser and are not an engine answer.",
+    title: "Frequency-domain computation in the engine",
+    body: "Search across src/ on 2026-09-12: the engine's frequency-domain content is a time "
+      + "integrator and the `frequencyResponse {}` experiment, which measures one point of a "
+      + "Bode diagram per run (src/dynamicDriver/DynamicDriver.cpp:2108-2155).  The measured "
+      + "points of this chapter are that experiment, swept.  Transfer functions, Nyquist "
+      + "plots, the gain margin and the phase margin are evaluated only by this chapter's "
+      + "TypeScript: the constructed curve, the elements and both margins are classical "
+      + "arithmetic and are not an engine answer.",
   },
   {
     id: "one-judged-element",
-    title: "Only the first-order lag is checked against the engine.",
-    body: "The measured points are laid on the constructed first-order "
-      + "curve, so that element is verified on screen at every run.  The "
-      + "integrator, the dead time and the PID have no engine answer in "
-      + "this tree to be checked against — no unit operation models a "
-      + "transport delay, and the controller's own frequency response is "
-      + "not computed anywhere.  Their curves are the textbook closed "
-      + "forms, and that is all they are.",
+    title: "Engine check of the first-order lag",
+    body: "The measured points are laid on the constructed first-order curve, so that this "
+      + "element is compared with the engine at every run.  The integrator, the dead time and "
+      + "the PID have no engine answer in this tree to be compared with: no unit operation "
+      + "models a transport delay, and the frequency response of the controller is not "
+      + "computed.  Their curves are the textbook closed forms.",
   },
   {
     id: "linear-only",
-    title: "A Bode diagram is a statement about a linearised plant.",
-    body: "The witness tank is rigorously linear in the tracer, which is "
-      + "why the engine's fit residual is so small — and that is the "
-      + "unusual case, arranged deliberately so the comparison means "
-      + "something.  A real loop is linear only near an operating point "
-      + "and over a small swing.  Saturation, a valve's characteristic and "
-      + "the controller's own anti-windup are all outside this description "
-      + "entirely.",
+    title: "Linearisation",
+    body: "The witness tank is linear in the tracer, which is why the fit residual of the "
+      + "engine is small; the case is arranged so that the comparison is meaningful.  A real "
+      + "loop is linear near an operating point and over a small swing.  Saturation, the "
+      + "characteristic of a valve and the anti-windup of the controller lie outside this "
+      + "description.",
   },
   {
     id: "measured-bias",
-    title: "The measurement has a phase lag of its own, and it is not removed.",
-    body: "The engine applies the sine drive as a zero-order hold: it is "
-      + "evaluated at the start of each step and held constant across it "
-      + "(src/dynamicDriver/DynamicDriver.cpp:1855-1857).  A held sinusoid "
-      + "trails the continuous one by half a step, so the response the fit "
-      + "reads carries a lag of exactly ω·Δt/2 radians — the hold puts it "
-      + "there, not the act of reading the states on a grid.  Here Δt "
-      + "is set to the drive period over 1000, so that bias is π/1000 = "
-      + "3.1416e-3 rad = 0.18° at every point of the sweep.  It is printed "
-      + "beside the residual and deliberately not corrected away — a "
-      + "measurement system's own contribution is part of what a student "
-      + "should learn to look for.",
+    title: "Phase bias of the measurement",
+    body: "The engine applies the sine drive as a zero-order hold: it is evaluated at the "
+      + "start of each step and held across it (src/dynamicDriver/DynamicDriver.cpp:1855-1857).  "
+      + "A held sinusoid trails the continuous one by half a step, so the response read by the "
+      + "fit carries a lag of \\(\\omega\\Delta t/2\\) radians.  Here \\(\\Delta t\\) is the drive "
+      + "period divided by 1000, so that the bias is \\(\\pi/1000\\) = 3.1416e-3 rad = 0.18 "
+      + "degrees at every point of the sweep.  It is printed beside the residual and left "
+      + "uncorrected, being part of the measurement.",
   },
   {
     id: "no-closed-loop-run",
-    title: "The tuned loop is not simulated here.",
-    body: "The margins are read off the construction.  Nothing on this page "
-      + "closes the loop and integrates it, so nothing here confirms that "
-      + "the settings you chose behave as the margins suggest.  Choupo does "
-      + "run closed loops — that is what `choupoCtrl` and the PID are for "
-      + "(tutorials/ctrl/) — and where the three numbers K, τ and θ should "
-      + "come from is the engine's own step-response identification, the "
-      + "`reactionCurve` property operation "
-      + "(src/propertyOps/ReactionCurve.H), which also publishes three "
-      + "cited tuning rules and their disagreement.",
+    title: "Closed-loop behaviour",
+    body: "The margins are read from the construction; the loop is neither closed nor "
+      + "integrated here, so that the margins are not confirmed by a closed-loop run.  Choupo "
+      + "runs closed loops (`choupoCtrl` and the PID; tutorials/ctrl/), and the numbers K, "
+      + "\\(\\tau\\) and \\(\\theta\\) are identified by the engine from a step response in the "
+      + "`reactionCurve` property operation (src/propertyOps/ReactionCurve.H), which also "
+      + "publishes three cited tuning rules (src/propertyOps/ReactionCurve.H:137) and their "
+      + "disagreement.",
   },
   {
     id: "theory-guide-gap",
-    title: "The Theory Guide has no frequency-response chapter.",
-    body: "Every EduTool names a Theory Guide destination; this one points "
-      + "at the PID chapter (ch:pid), which derives the controller whose "
-      + "three terms are drawn above, and at nothing about Bode diagrams, "
-      + "because docs/theoryGuide.tex contains no such section.  The "
-      + "derivations above are therefore this page's own, with no formal "
-      + "treatment behind them to check them against.  Stated rather than "
-      + "left for a reader to discover by following the link.",
+    title: "Theory Guide coverage",
+    body: "The Theory Guide destination of this chapter is the PID chapter (ch:pid), which "
+      + "derives the controller whose three terms are drawn here; docs/theoryGuide.tex "
+      + "contains no section on frequency response.  The derivations above are this "
+      + "chapter's own.",
   },
 ];
 
-/** The questions at the foot of the page (DEV.md 4c C158): drafts for
- *  Vitor's review, each testing a step and naming it. */
+/** Problems at the foot of the chapter (ids kept from the earlier form). */
 export const BODE_QUIZ: readonly QuizQuestion[] = [
   {
     id: "sine-in-sine-out", steps: [1],
-    q: "A stable linear time-invariant process is pushed with a steady sine wave.  What comes out once the transient has died?",
+    q: "A stable linear time-invariant process is driven by a steady sine wave.  What is the outlet once the transient has decayed?",
     options: [
       "A sine wave of a different frequency",
       "A distorted wave with harmonics",
-      "A sine wave of the same frequency, changed only in size and in delay",
+      "A sine wave of the same frequency, changed only in amplitude and in phase",
       "A constant",
     ],
     correct: 2,
-    feedback: "Linearity keeps frequency and shape, time invariance keeps the "
-      + "answer the same each cycle, and stability lets the transient die; "
-      + "only the swing and the lag change (step 1).",
+    feedback: "Linearity keeps frequency and shape, time invariance keeps the answer the same each cycle, and stability lets the transient decay; only the swing and the lag change (section 1).",
+    origins: ["page"],
   },
   {
     id: "log-axes", steps: [2],
     q: "Why are magnitude and frequency drawn on logarithmic axes?",
     options: [
-      "Because the amplitude ratios of blocks in series multiply, so on log axes a loop is drawn by stacking blocks",
-      "Because chemical processes are never linear",
+      "Because the amplitude ratios of blocks in series multiply, so that on logarithmic axes a loop is drawn by stacking blocks",
+      "Because chemical processes are nonlinear",
       "Because a linear axis cannot show negative values",
-      "Only to make the curves look smoother",
+      "Only for the smoothness of the curves",
     ],
     correct: 0,
-    feedback: "Amplitude ratios multiply and phases add; the logarithm turns "
-      + "the multiplication into addition, and a loop spans decades of "
-      + "frequency that no linear axis could show (step 2).",
+    feedback: "Amplitude ratios multiply and phases add; the logarithm turns the multiplication into addition, and a loop spans decades of frequency that a linear axis cannot hold (section 2).",
+    origins: ["page"],
   },
   {
     id: "corner", steps: [4],
-    q: "For a first-order lag, what happens at the corner, omega times tau = 1?",
+    q: "For a first-order lag, what holds at the corner, omega times tau = 1?",
     options: [
       "The magnitude is zero and the phase is -180 degrees",
-      "The true curve is 3 dB below the crossing of the asymptotes and half the total phase is spent",
+      "The true curve is 3 dB below the crossing of the asymptotes and half of the total phase is spent",
       "The magnitude is flat and the phase is zero",
-      "The loop becomes unstable",
+      "The loop is unstable",
     ],
     correct: 1,
-    feedback: "The two asymptotes meet at the corner, but the true curve passes "
-      + "3 dB below, with exactly half of the total phase lag, -45 degrees "
-      + "(step 4).",
+    feedback: "The two asymptotes meet at the corner, and the true curve lies 3 dB below their intersection, with half of the total phase lag, -45 degrees (section 4).",
+    origins: ["page"],
   },
   {
     id: "integral-costs-phase", steps: [6],
-    q: "Which statement about PID action on the Bode diagram is right?",
+    q: "Which statement about PID action on the Bode diagram holds?",
     options: [
-      "Integral action is large at low frequency and costs phase margin; derivative action adds phase but amplifies noise",
+      "Integral action is large at low frequency and costs phase margin; derivative action adds phase and amplifies noise",
       "Derivative action costs phase margin",
       "Integral action is large at high frequency",
       "Neither term affects the phase",
     ],
     correct: 0,
-    feedback: "Integral action kills offset at low frequency and contributes "
-      + "up to -90 degrees of phase; derivative action grows at high "
-      + "frequency, buying up to +90 degrees back and amplifying measurement "
-      + "noise (step 6).",
+    feedback: "Integral action removes offset at low frequency and contributes up to -90 degrees of phase; derivative action grows at high frequency, adding up to +90 degrees and amplifying measurement noise (section 6).",
+    origins: ["page"],
   },
   {
     id: "margins", steps: [7, 8],
-    q: "Reading the gain and phase margins as 'stable' is safe only under what condition?",
+    q: "Under what condition is a reading of the gain and phase margins as stability safe?",
     options: [
       "Always: they are a universal test",
       "When the open loop is stable and its phase crosses -180 degrees once, falling",
       "When the dead time is zero",
-      "When the controller lacks an integral term",
+      "When the controller has no integral term",
     ],
     correct: 1,
-    feedback: "The Bode reading is a special case of Nyquist's criterion.  A "
-      + "resonance, an unstable open loop or a magnitude curve touching 0 dB "
-      + "three times can make it say stable about a loop that is not "
-      + "(step 8; the margins themselves are defined in step 7).",
+    feedback: "The Bode reading is a special case of Nyquist's criterion.  A resonance, an unstable open loop or a magnitude curve crossing 0 dB three times can make it report a stable loop that is not (section 8; the margins are defined in section 7).",
+    origins: ["page"],
   },
 ];

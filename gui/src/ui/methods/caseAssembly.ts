@@ -127,6 +127,14 @@ export const CITES = {
     contains: 'p / "constant" / "components" / (name + ".dat")' },
   componentSealed: { file: "src/thermo/Database.cpp", symbol: "Database::componentDict",
     contains: "const bool sealed = records::sealed();" },
+  componentStandards: { file: "src/thermo/Database.cpp", symbol: "Database::componentDict",
+    contains: 'fs::path(root_) / "standards" / "components" / (name + ".dat");' },
+  componentShadow: { file: "src/thermo/Database.cpp", symbol: "Database::componentDict",
+    contains: "records::checkLocalShadow(sub, caseLocal);" },
+  componentLocalTier: { file: "src/thermo/Database.cpp", symbol: "Database::componentDict",
+    contains: 'fs::path(root_) / "local"  / "components" / (name + ".dat");' },
+  componentSealedRefusal: { file: "src/thermo/Database.cpp", symbol: "Database::componentDict",
+    contains: "SEALED case: component '" },
   solve: { file: MAIN, symbol: "runSimulation",
     contains: "int rc = flowsheet.solve(flowsheetDict, thermo, verbosity);" },
   stateRead: { file: FLOWSHEET, symbol: "Flowsheet::solve",
@@ -215,13 +223,13 @@ export interface FolderQuestion {
 
 /** The three questions, in the order a reader meets them. */
 export const FOLDERS: readonly FolderQuestion[] = [
-  { dir: "system", question: "HOW",
+  { dir: "system", question: "how",
     says: "how to run: which binary, how loudly, which units in which "
       + "order, with which numerical options" },
-  { dir: "constant", question: "WITH WHAT",
+  { dir: "constant", question: "with what",
     says: "with what: the substances and the thermodynamic models the run "
       + "may use — data that does not change while the case runs" },
-  { dir: "0", question: "FROM WHERE",
+  { dir: "0", question: "from where",
     says: "from where: the state of every stream before the solve, one "
       + "file per stream" },
 ];
@@ -257,7 +265,7 @@ export const FILE_ROLES: readonly FileRole[] = [
     says: "Empty, and that is correct. It is the file the GUI opens — the "
       + "handle that says \"this folder is a Choupo case\". The engine never "
       + "opens it: runCase and choupoSolve are given the folder. The GUI may "
-      + "store the canvas layout you save in it.",
+      + "store the canvas layout saved from the app.",
     declares: [],
     readers: [
       { who: "the GUI", cite: "guiCho",
@@ -268,8 +276,8 @@ export const FILE_ROLES: readonly FileRole[] = [
   },
   {
     path: "README.md", folder: "root",
-    says: "The lesson that goes with the case, in prose: what it shows and "
-      + "what to try. It is for you. The engine never opens it.",
+    says: "The description that accompanies the case, in prose: what the case "
+      + "demonstrates. The engine never opens it.",
     declares: [],
     readers: [
       { who: "the GUI", cite: "guiReadme",
@@ -293,8 +301,8 @@ export const FILE_ROLES: readonly FileRole[] = [
       { who: "engine", cite: "controlDictRead",
         when: "at start-up, right after the flowsheetDict is parsed" },
       { who: "engine", cite: "verbosityRead",
-        when: "immediately, before any thermodynamics is loaded, so even "
-          + "the loading is as quiet or as loud as you asked" },
+        when: "immediately, before any thermodynamics is loaded, so the "
+          + "loading itself is as quiet or as loud as the declared verbosity sets" },
       { who: "engine", cite: "reportsRead",
         when: "at start-up; the reports themselves run after the solve" },
       { who: "engine", cite: "applicationRead",
@@ -303,7 +311,7 @@ export const FILE_ROLES: readonly FileRole[] = [
   },
   {
     path: "system/flowsheetDict", folder: "system",
-    says: "The TOPOLOGY, and nothing else: a list of units, here one. Each "
+    says: "The topology, and nothing else: a list of units, here one. Each "
       + "unit gives its `name`, its `type` (which C++ class to build), its "
       + "`model` (which machine inside that class), the streams it reads "
       + "(`in feed;`) and writes (`outputs ( liquid vapor );`), and the "
@@ -328,7 +336,7 @@ export const FILE_ROLES: readonly FileRole[] = [
           + "type has" },
       { who: "engine", cite: "flashPressureDims",
         when: "when the flash runs: the operation pressure is asked for AS A "
-          + "PRESSURE, and a temperature found there is refused" },
+          + "PRESSURE, and a temperature found there is rejected" },
     ],
   },
   {
@@ -336,7 +344,7 @@ export const FILE_ROLES: readonly FileRole[] = [
     says: "Numerical options, by unit TYPE: the block `isothermalFlash { ... }` "
       + "applies to every isothermal flash in the case (tolerance, iteration "
       + "limits, the outer accelerator). A key the unit's own entry in "
-      + "flowsheetDict also declares is NOT overwritten — the unit wins. "
+      + "flowsheetDict also declares is not overwritten: the unit's own value prevails. "
       + "Optional: without it the built-in defaults apply.",
     declares: ["isothermalFlash", "tolerance", "maxIter"],
     readers: [
@@ -352,7 +360,7 @@ export const FILE_ROLES: readonly FileRole[] = [
   },
   {
     path: "constant/thermoPhysPropDict", folder: "constant",
-    says: "The thermophysical system, declared rather than defaulted: the "
+    says: "The thermophysical system, declared and not defaulted: the "
       + "components (`components ( benzene toluene );`), and an "
       + "`equilibrium` block saying how phases are computed — formulation "
       + "gammaPhi, a liquid with `activityModel ideal;` (gamma = 1, Raoult's "
@@ -365,7 +373,7 @@ export const FILE_ROLES: readonly FileRole[] = [
         when: "at start-up (a sector of a larger plant may inherit it from a "
           + "folder above)" },
       { who: "engine", cite: "thermoRecordType",
-        when: "at start-up: a file that does not declare what it is is refused" },
+        when: "at start-up: a file that does not declare what it is is rejected" },
       { who: "engine", cite: "thermoBuild",
         when: "at the start of every pass: the whole package is assembled "
           + "from this file and the component records" },
@@ -376,12 +384,12 @@ export const FILE_ROLES: readonly FileRole[] = [
         when: "inside that build: the liquid's model word" },
       { who: "engine", cite: "activityLookup",
         when: "the word is looked up among the registered activity models; "
-          + "an unknown one is refused, with the list" },
+          + "an unknown one is rejected, with the list" },
     ],
   },
   {
     path: "constant/propertyManifest", folder: "constant",
-    says: "The PINS. This case does not carry copies of the records it reads: "
+    says: "The pins. This case holds no copies of the records it reads: "
       + "benzene and toluene come from the installation catalogue, and this "
       + "file names, one line each, the catalogue record the run was made "
       + "against, by the hash of its parsed content, plus one line per scanned "
@@ -397,7 +405,7 @@ export const FILE_ROLES: readonly FileRole[] = [
       { who: "engine", cite: "sealVerify",
         when: "at start-up, before any thermodynamics: each pin is re-hashed "
           + "against the catalogue record and a changed one is announced "
-          + "(refused under `CHOUPO_PINS=refuse` or `runCase --strict`)" },
+          + "(a stop under `CHOUPO_PINS=refuse` or `runCase --strict`)" },
       { who: "engine", cite: "componentFile",
         when: "each time a component is loaded: a record of the case's own "
           + "constant/components/ would be looked for first -- there is none "
@@ -407,8 +415,8 @@ export const FILE_ROLES: readonly FileRole[] = [
   },
   {
     path: "0/feed", folder: "0",
-    says: "The state of the stream entering the plant — the only one you "
-      + "really author here: 40 kmol/h of benzene and 60 kmol/h of toluene "
+    says: "The state of the stream entering the plant — the only one "
+      + "authored here: 40 kmol/h of benzene and 60 kmol/h of toluene "
       + "(`componentMolarFlows`), at T = 370 K and P = 100000 Pa. Four "
       + "numbers, and for a two-component stream four is exactly the count "
       + "that fixes it.",
@@ -418,12 +426,12 @@ export const FILE_ROLES: readonly FileRole[] = [
         when: "at the start of the solve, after the package is built (a "
           + "stream's numbers need the component list to mean anything)" },
       { who: "engine", cite: "stateT",
-        when: "T is read AS A TEMPERATURE, converted to kelvin" },
+        when: "T is read as a temperature, converted to kelvin" },
       { who: "engine", cite: "stateP",
-        when: "P is read AS A PRESSURE, converted to pascal" },
+        when: "P is read as a pressure, converted to pascal" },
       { who: "engine", cite: "vfCheck",
         when: "a third intensive value beside T and P on a mixture is "
-          + "refused here" },
+          + "rejected here" },
       { who: "engine", cite: "completeness",
         when: "before the solve: every stream the topology names must have "
           + "its file here" },
@@ -432,9 +440,9 @@ export const FILE_ROLES: readonly FileRole[] = [
   {
     path: "0/liquid", folder: "0",
     says: "A starting state for the liquid the flash will produce. The "
-      + "completeness rule counts EVERY stream the flowsheet names, outlets "
+      + "completeness rule counts every stream the flowsheet names, outlets "
       + "included, so the file must exist; the flash overwrites the values. "
-      + "bin/choupo-init0 writes such files for you.",
+      + "bin/choupo-init0 writes such files.",
     declares: ["componentMolarFlows", "T", "P"],
     readers: [
       { who: "engine", cite: "stateRead",
@@ -535,7 +543,7 @@ export const NARRATION: readonly NarrationMark[] = [
   { id: "application", startsWith: "Application:",
     answers: "system/controlDict", means: "the binary named by `application`" },
   { id: "verbosity", startsWith: "Verbosity:", answers: "system/controlDict",
-    means: "how much of the run you will see" },
+    means: "how much of the run is printed" },
   { id: "outer", startsWith: "outerDict:",
     means: "no outer driver: one pass, not a sweep" },
   { id: "post", startsWith: "postDict:",
@@ -613,7 +621,7 @@ export interface CaseBreak {
 
 export const BREAKS: readonly CaseBreak[] = [
   {
-    id: "delete-feed", label: "Delete 0/feed",
+    id: "delete-feed", label: "0/feed deleted",
     edit: { kind: "remove", file: "0/feed" },
     rule: "N streams, N files: the flowsheet names a stream called feed, so "
       + "0/ must hold a file for it.",
@@ -622,17 +630,17 @@ export const BREAKS: readonly CaseBreak[] = [
     expect: "MISSING  0/feed",
   },
   {
-    id: "misspell-model", label: "Misspell the activity model",
+    id: "misspell-model", label: "Activity model misspelled",
     edit: { kind: "replace", file: "constant/thermoPhysPropDict",
       find: "activityModel ideal;", replace: "activityModel idael;" },
     rule: "A word the engine dispatches on must be a word it knows: an "
-      + "unknown model is refused by name, never replaced by a default.",
+      + "unknown model is rejected by name, never replaced by a default.",
     stopsAt: "while the thermodynamic package is being built, before 0/ is read",
     site: "activityRefusal",
     expect: "unknown activity model 'idael'",
   },
   {
-    id: "three-variables", label: "Declare T, P and vaporFraction",
+    id: "three-variables", label: "T, P and vaporFraction declared",
     edit: { kind: "replace", file: "0/feed",
       find: "P               100000 Pa;\n",
       replace: "P               100000 Pa;\nvaporFraction   0.3;\n" },
@@ -643,10 +651,10 @@ export const BREAKS: readonly CaseBreak[] = [
     expect: "OVER-SPECIFIED",
   },
   {
-    id: "unit-typo", label: "Write the pressure unit in lower case",
+    id: "unit-typo", label: "Pressure unit in lower case",
     edit: { kind: "replace", file: "0/feed",
       find: "100000 Pa;", replace: "100000 pa;" },
-    rule: "A unit the parser does not know is refused where it is read; "
+    rule: "A unit word the parser does not know is rejected where it is read; "
       + "unit names are case-sensitive (pa is not Pa).",
     stopsAt: "while 0/feed is being parsed, before any of its values is used",
     site: "unitUnknown",
@@ -717,4 +725,94 @@ export function refusalOf(log: string | null | undefined): string | null {
     }
   }
   return out.join("\n").replace(/\s+$/, "") || null;
+}
+
+// ---- Readings of the witness's files (page arithmetic, held by tests) -------
+
+const stripComments = (text: string): string =>
+  text.replace(/\/\*[\s\S]*?\*\//g, " ").replace(/\/\/[^\n]*/g, " ");
+
+/** The SI factor of the units the witness writes (src/core/Units.cpp: bar
+ *  and kmol/h; Pa and K are SI).  The test holds them to Units.H. */
+const SI_OF: { readonly [unit: string]: { f: number; si: string } } = {
+  "kmol/h": { f: 1 / 3600, si: "kmol/s" },
+  bar: { f: 1e5, si: "Pa" },
+  Pa: { f: 1, si: "Pa" },
+  K: { f: 1, si: "K" },
+};
+
+export interface DeclaredQuantity {
+  readonly file: string;
+  readonly key: string;
+  readonly written: number;
+  readonly unit: string;
+  readonly si: number;
+  readonly siUnit: string;
+}
+
+/** Every `key value unit;` entry of the three files that carry the witness's
+ *  numbers, with the value the engine stores.  Read from the text. */
+export function declaredQuantities(
+  raw: { readonly [rel: string]: string },
+): DeclaredQuantity[] {
+  const out: DeclaredQuantity[] = [];
+  const rx = /([A-Za-z_][\w]*)\s+(-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?)\s+([A-Za-z/]+)\s*;/g;
+  for (const file of ["0/feed", "system/flowsheetDict"]) {
+    const text = stripComments(raw[file] ?? "");
+    let m: RegExpExecArray | null;
+    while ((m = rx.exec(text)) !== null) {
+      const spec = SI_OF[m[3]!];
+      if (!spec) continue;
+      const written = Number(m[2]);
+      out.push({ file, key: m[1]!, written, unit: m[3]!, si: written * spec.f,
+        siUnit: spec.si });
+    }
+  }
+  return out;
+}
+
+/** The components the witness's thermoPhysPropDict lists. */
+export function componentsOf(raw: { readonly [rel: string]: string }): string[] {
+  const m = /components\s*\(([^)]*)\)/.exec(stripComments(raw["constant/thermoPhysPropDict"] ?? ""));
+  return m ? m[1]!.trim().split(/\s+/).filter((w) => w !== "") : [];
+}
+
+/** The streams the flowsheetDict names (`in` and `outputs`), in order. */
+export function streamsOf(raw: { readonly [rel: string]: string }): string[] {
+  const text = stripComments(raw["system/flowsheetDict"] ?? "");
+  const out: string[] = [];
+  const inRx = /\bin\s+(\w+)\s*;/g;
+  const outRx = /\boutputs\s*\(([^)]*)\)/g;
+  let m: RegExpExecArray | null;
+  while ((m = inRx.exec(text)) !== null) out.push(m[1]!);
+  while ((m = outRx.exec(text)) !== null)
+    for (const w of m[1]!.trim().split(/\s+/)) if (w !== "") out.push(w);
+  return [...new Set(out)];
+}
+
+/** The numbers 0/<stream> declares: one per entry of componentMolarFlows,
+ *  plus each of T and P. */
+export function declaredNumbers(text: string): number {
+  const code = stripComments(text);
+  const flows = /componentMolarFlows\s*\{([^}]*)\}/.exec(code);
+  const n = flows
+    ? (flows[1]!.match(/\w+\s+-?[\d.eE+-]+\s+[A-Za-z/]+\s*;/g) ?? []).length : 0;
+  const has = (k: string): number => new RegExp(`(^|[\\s;{])${k}\\s+-?[\\d.]`, "m").test(code) ? 1 : 0;
+  return n + has("T") + has("P");
+}
+
+export type RecordTier = "case" | "standards";
+
+/** The tier an unsealed run reads each listed component from, by the
+ *  precedence of Database::componentDict: a case file under
+ *  constant/components/ is laid over the catalogue; otherwise the catalogue
+ *  record is read (and pinned when the manifest names it). */
+export function recordSources(raw: { readonly [rel: string]: string }):
+  { name: string; tier: RecordTier; pinned: boolean }[] {
+  const manifest = stripComments(raw["constant/propertyManifest"] ?? "");
+  return componentsOf(raw).map((name) => ({
+    name,
+    tier: raw[`constant/components/${name}.dat`] !== undefined ? "case" : "standards",
+    pinned: manifest.includes(`"components/${name}.dat"`),
+  }));
 }

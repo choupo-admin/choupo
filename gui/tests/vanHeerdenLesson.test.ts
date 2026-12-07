@@ -26,265 +26,177 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import {
-  VAN_HEERDEN_LIMITS, VAN_HEERDEN_STEPS,
+  VAN_HEERDEN_LIMITS, VAN_HEERDEN_OPENING, VAN_HEERDEN_QUIZ, VAN_HEERDEN_STEPS,
 } from "../src/ui/methods/vanHeerdenLesson.js";
 
 const SRC = readFileSync(
   new URL("../src/ui/methods/VanHeerdenTool.tsx", import.meta.url), "utf-8");
+const LESSON = readFileSync(
+  new URL("../src/ui/methods/vanHeerdenLesson.ts", import.meta.url), "utf-8");
 
 /** Line breaks and run-on spacing are LAYOUT; asserting through them would
  *  make a re-wrap look like a changed claim. */
 const prose = (s: string): string => s.replace(/\s+/g, " ").trim();
-
 const step = (n: number) => VAN_HEERDEN_STEPS.find((s) => s.n === n)!;
 
-describe("the ignition / extinction lesson", () => {
-  it("has five steps, numbered without a gap", () => {
-    expect(VAN_HEERDEN_STEPS).toHaveLength(5);
+describe("the chapter on ignition and extinction", () => {
+  it("has five sections, numbered without a gap, each with a formula and glosses", () => {
     expect(VAN_HEERDEN_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5]);
+    for (const s of VAN_HEERDEN_STEPS) {
+      expect(s.formula, `step ${s.n} lost its formula`).toBeTruthy();
+      expect((s.where ?? []).length, `step ${s.n} lost its glosses`).toBeGreaterThan(0);
+    }
   });
 
-  it("gives every step a formula — this construction is algebra, not a mood", () => {
-    for (const s of VAN_HEERDEN_STEPS)
-      expect(s.formula, `step ${s.n} lost its formula`).toBeTruthy();
+  it("opens with its summary: the two curves, three states, the slope condition, hysteresis", () => {
+    const o = prose(VAN_HEERDEN_OPENING);
+    for (const w of ["heat generated", "sigmoid", "three", "middle state", "hysteresis"])
+      expect(o, w).toContain(w);
   });
 
   it("derives the two curves from the ONE residual the engine solves", () => {
-    //  G and R are a SPLIT of phi, not a second model beside it; a page that
-    //  drew them without saying so would be presenting a parallel
-    //  calculation as if it were the engine's own.
     const s1 = step(1);
     expect(prose(s1.formula!)).toContain(String.raw`\varphi(T) &= H_\mathrm{out}(T) - H_\mathrm{in} - Q_\mathrm{ext}(T) = 0`);
-    expect(prose(s1.formula!)).toContain(String.raw`\varphi(T) &= R(T) - G(T)`);
+    expect(prose(s1.formula!)).toContain(String.raw`G(T) &= H_\mathrm{in} - H\bigl(T_\mathrm{in}, x(T)\bigr)`);
     expect(prose(s1.note!)).toContain("identity");
-    expect(prose(s1.note!)).toContain("R − G reproduces phi exactly");
+    expect(prose(s1.note!)).toContain("R − G reproduces the engine's residual phi");
   });
 
-  it("names the sigmoid and the line, and refuses to call R exactly straight", () => {
-    //  The witness's own header calls the removal a straight line, and in the
-    //  textbook idealisation it is.  What Choupo publishes is the exact
-    //  enthalpy difference, so the drawn curve bends where cp and the outlet
-    //  composition vary — the step says which of the two the reader is
-    //  looking at.
+  it("states the textbook line and the engine's exact enthalpy difference, both named", () => {
     const s2 = step(2);
-    expect(prose(s2.body)).toContain("straight line in T");
-    expect(prose(s2.body)).toContain("cut a sigmoid once, twice or three times");
-    expect(prose(s2.formula!)).toContain(String.raw`R(T) &= F c_p (T - T_\mathrm{in}) + \mathrm{UA}\,(T - T_\mathrm{coolant})`);
-    expect(prose(s2.note!)).toContain("not straight by construction");
+    expect(prose(s2.body)).toContain("straight line in");
+    expect(prose(s2.body)).toContain("intersect a sigmoid once, twice or three times");
+    expect(prose(s2.formula!)).toContain(String.raw`R(T) &= F\, c_p\,(T - T_\mathrm{in}) + \mathrm{UA}\,(T - T_\mathrm{coolant})`);
+    expect(prose(s2.body)).toContain("The engine does not use a constant heat capacity");
   });
 
-  it("STATES THE STABILITY CRITERION as a slope comparison", () => {
-    //  The load-bearing sentence of the whole page: a steady state CANNOT be
-    //  stable unless the removal line is steeper than the generation curve
-    //  there -- a NECESSARY condition, not a sufficient one (C22 slice 2).
+  it("states the slope condition as necessary, not sufficient", () => {
     const s3 = step(3);
-    expect(prose(s3.formula!)).toContain(String.raw`\frac{\mathrm{d}Q_\mathrm{rem}}{\mathrm{d}T} &> \frac{\mathrm{d}Q_\mathrm{gen}}{\mathrm{d}T}`);
-    expect(prose(s3.formula!)).toContain(String.raw`\frac{\mathrm{d}R}{\mathrm{d}T} &> \frac{\mathrm{d}G}{\mathrm{d}T}`);
-    expect(prose(s3.body)).toContain("removal line is steeper");
-    expect(prose(s3.body)).toContain("necessary condition");
-    expect(prose(s3.formula!)).not.toContain(String.raw`\longrightarrow \quad \text{stable}`);
-    expect(prose(s3.note!)).toContain("middle one fails this test");
-    //  And the distinction the criterion exists to draw.
-    expect(prose(s3.note!))
-      .toContain("\"The solver converged\" and \"the plant can run there\" are different claims");
+    expect(prose(s3.formula!)).toContain(String.raw`\frac{\mathrm{d}R}{\mathrm{d}T} > \frac{\mathrm{d}G}{\mathrm{d}T}`);
+    expect(prose(s3.body)).toContain("necessary and not sufficient");
+    expect(prose(s3.body)).toContain("the middle one is crossed by the generation curve from below");
   });
 
-  it("makes ignition and extinction a TANGENCY, and says the jump is one-way", () => {
-    //  Two roots merging is why the state disappears rather than merely
-    //  becoming unstable, and the asymmetry is the safety lesson: the
-    //  setting that ignites is not the setting that extinguishes.
+  it("makes ignition and extinction a tangency and the two limits distinct", () => {
     const s4 = step(4);
     expect(prose(s4.formula!)).toContain(String.raw`\frac{\mathrm{d}G}{\mathrm{d}T} = \frac{\mathrm{d}R}{\mathrm{d}T}`);
-    expect(prose(s4.formula!)).toContain("the two roots merge");
     expect(prose(s4.body)).toContain("tangent");
-    expect(prose(s4.note!)).toContain("hysteresis");
-    expect(prose(s4.note!))
-      .toContain("why a runaway is not the mirror image of a shutdown");
-    expect(prose(s4.note!)).toContain("back the parameter off");
+    expect(prose(s4.body)).toContain("hysteresis");
   });
 
-  it("hands the operator the removal line's slope and intercept", () => {
-    //  The handles are the point of step 5: coolant temperature slides the
-    //  line, UA and flow tilt it.
+  it("gives the removal line's slope and intercept and the multiplicity bound", () => {
     const s5 = step(5);
     expect(prose(s5.formula!))
       .toContain(String.raw`R(T) &= (F c_p + \mathrm{UA})\, T - (F c_p T_\mathrm{in} + \mathrm{UA}\, T_\mathrm{coolant})`);
-    expect(prose(s5.body)).toContain("Coolant temperature enters the intercept");
-    expect(prose(s5.body)).toContain("UA and the total flow enter the slope");
+    expect(prose(s5.formula!)).toContain(String.raw`> \frac{4\gamma}{\gamma - 4}`);
+    expect(prose(s5.body)).toContain("coolant temperature enters the intercept only");
+    expect(prose(s5.note!)).toContain("tutorials/steady/reactors/cstr06_jacketed");
   });
 
-  it("says the witness is ADIABATIC rather than implying a coolant knob", () => {
-    //  cstr08_furusawa_bistable declares `thermalMode adiabatic;` and no UA
-    //  or T_coolant key, so no knob on this page can move a coolant.  The
-    //  jacketed case is named instead of the gap being left silent.
-    const s5 = step(5);
-    expect(prose(s5.note!)).toContain("witness is adiabatic");
-    expect(prose(s5.note!))
-      .toContain("tutorials/steady/reactors/cstr06_jacketed");
-    //  Measured on the shipped witness: doubling a feed flow steepens R AND
-    //  lifts G's plateau, so neither curve alone predicts the root count.
-    expect(prose(s5.note!))
-      .toContain("cannot be read off either curve alone");
-  });
-
-  //  C259.  The page used to send the reader to cstr06 "to see the jacket and
-  //  not the multiplicity", implying its own witness (cstr05) showed three
-  //  crossings; cstr05's golden pins steadyStates 1.  The note now quotes the
-  //  new witness's crossings and the multiplicity criterion with numbers, and
-  //  this test RECOMPUTES them from the case's own files and golden, so a
-  //  re-recorded case or an edited rate law cannot leave the prose behind.
-  it("quotes the witness's three crossings and recomputes its criterion", () => {
+  it("the chapter case still declares what the chapter says of it", () => {
     const CASE = "../../tutorials/steady/reactors/cstr08_furusawa_bistable/";
     const read = (f: string) => readFileSync(new URL(CASE + f, import.meta.url), "utf-8");
     const golden = read("expected");
-    const kpi = (key: string) => Number(
-      new RegExp(`^kpi\\s+reactor\\s+${key}\\s+(\\S+)`, "m").exec(golden)![1]);
-    expect(kpi("steadyStates")).toBe(3);
-    const note = prose(step(5).note!);
-    expect(note).toContain(`${kpi("T_out").toFixed(1)} K`);   // the reported, ignited root
-    //  ALL THREE crossings (C378 pilot review, PC-04: only the reported one
-    //  was held, and the other two went stale when the case was re-recorded).
-    //  The golden pins the reported root; the case header's table lists the
-    //  three the engine prints, and must agree with the golden on the third.
-    const roots = [...read("system/flowsheetDict").matchAll(
-      /^\s+(\d+\.\d+) K\s+(extinguished|middle|ignited)/gm)].map((m) => Number(m[1]));
-    expect(roots).toHaveLength(3);
-    expect(roots[2]!.toFixed(2)).toBe(kpi("T_out").toFixed(2));
-    for (const r of roots) expect(note).toContain(`${r.toFixed(1)} K`);
-    expect(note).toContain("tutorials/steady/reactors/cstr08_furusawa_bistable");
-    //  B = Ea dT_ad / (R T_in^2) and its bound 4 gamma / (gamma - 4), from
-    //  the Ea in constant/reactions, the T in 0/feed and the 57.8 K rise the
-    //  case header states (the engine's scan ceiling minus T_in).
-    const Ea = Number(/^\s*Ea\s+(\S+);/m.exec(read("constant/reactions"))![1]);
-    const Tin = Number(/^T\s+(\S+)\s*K;/m.exec(read("0/feed"))![1]);
-    expect(read("system/flowsheetDict")).toContain("adiabatic rise of 57.8 K");
-    const R = 8.314462618, dTad = 57.8;
-    const gamma = Ea / (R * Tin);
-    const B = Ea * dTad / (R * Tin * Tin);
-    expect(note).toContain(`B = ${B.toFixed(1)} against a bound of ${(4 * gamma / (gamma - 4)).toFixed(1)}`);
-    expect(B).toBeGreaterThan(4 * gamma / (gamma - 4));
-    expect(note).toContain(`T_in is ${Tin} K`);
+    expect(Number(/^kpi\s+reactor\s+steadyStates\s+(\S+)/m.exec(golden)![1])).toBe(3);
+    const fd = read("system/flowsheetDict");
+    expect(fd).toContain("adiabatic rise of 57.8 K");
+    expect(fd).toMatch(/thermalMode\s+adiabatic;/);
+    expect(prose(VAN_HEERDEN_LIMITS.find((l) => l.id === "one-reaction-here")!.body))
+      .toContain("57.8 K");
   });
 });
 
-describe("the limits keep this from reading as a safety argument", () => {
-  it("carries all seven", () => {
+describe("the limits keep the chapter from reading as a safety argument", () => {
+  const limit = (id: string) => VAN_HEERDEN_LIMITS.find((l) => l.id === id)!;
+
+  it("carries all eight, each titled by a noun phrase", () => {
     const ids = VAN_HEERDEN_LIMITS.map((l) => l.id);
     for (const id of [
       "steady-state-only", "static-criterion", "ordering-not-analysis",
-      "lumped-cstr", "one-reaction-here", "not-a-safety-analysis",
-      "property-windows",
+      "scan-resolution", "lumped-cstr", "one-reaction-here",
+      "not-a-safety-analysis", "property-windows",
     ]) expect(ids, `limit ${id} went missing`).toContain(id);
-    expect(ids).toHaveLength(7);
+    expect(ids).toHaveLength(8);
+    for (const l of VAN_HEERDEN_LIMITS) expect(l.title, l.id).not.toMatch(/[.:?]$/);
   });
-
-  const limit = (id: string) => VAN_HEERDEN_LIMITS.find((l) => l.id === id)!;
 
   it("says plainly that the diagram is not a hazard assessment", () => {
-    //  The one claim this page must never make by omission.
-    const l = limit("not-a-safety-analysis");
-    expect(prose(l.body)).toContain("Loss of coolant");
-    expect(prose(l.body)).toContain("It is not an answer to any of them");
+    expect(prose(limit("not-a-safety-analysis").body)).toContain("Loss of coolant");
+    expect(prose(limit("not-a-safety-analysis").body)).toContain("does not replace any of them");
   });
 
-  it("keeps the slope test NECESSARY rather than sufficient", () => {
-    //  Passing dR/dT > dG/dT does not prove dynamic stability; an oscillation
-    //  is available to a state that passes it.
-    const l = limit("static-criterion");
-    expect(prose(l.body)).toContain("rules a steady state out when it fails");
-    expect(prose(l.body)).toContain("sustained oscillation");
+  it("keeps the slope test necessary and the middle marking an ordering", () => {
+    expect(prose(limit("static-criterion").body)).toContain("sustained oscillation");
+    expect(prose(limit("ordering-not-analysis").body)).toContain("by ordering");
+    expect(prose(limit("ordering-not-analysis").body)).toContain("finite difference");
   });
 
-  it("admits the unstable flag is ORDERING, matching what the tool does", () => {
-    //  classifySteadyStates sorts by T and flags index 1 of exactly three.
-    //  It evaluates no slope, and the limit must not imply it does.
-    const l = limit("ordering-not-analysis");
-    expect(prose(l.body)).toContain("evaluates dG/dT and dR/dT nowhere");
-    expect(prose(l.body)).toContain("no stability claim at all");
-    expect(SRC).toContain("unstable: three && i === 1");
+  it("states the scan resolution of the root count", () => {
+    expect(prose(limit("scan-resolution").body)).toContain("change of sign");
   });
 
-  it("sends the transient to the unit that actually integrates one", () => {
-    const l = limit("steady-state-only");
-    expect(prose(l.body)).toContain("no thermal inertia");
-    expect(prose(l.body)).toContain("dynamicCSTR");
+  it("sends the transient to the unit that integrates one", () => {
+    expect(prose(limit("steady-state-only").body)).toContain("dynamicCSTR");
   });
 
   it("does not claim to replay the engine's extrapolation advisories", () => {
-    //  The page renders run.err verbatim and nothing else; the advisories
-    //  live in the run's own output, and saying so beats implying they are
-    //  here.
-    const l = limit("property-windows");
-    expect(prose(l.body)).toContain("this page does not repeat them");
+    expect(prose(limit("property-windows").body)).toContain("which this chapter does not repeat");
     const code = SRC.replace(/\/\*[\s\S]*?\*\//g, " ").replace(/\/\/[^\n]*/g, " ");
-    expect(code, "the page grew an advisory surface — update the limit")
-      .not.toContain("advisor");
+    expect(code, "the chapter grew an advisory surface — update the limit").not.toContain("advisor");
   });
 });
 
-describe("the tool renders it as a scrolling lesson", () => {
-  it("scrolls, and is no longer a docked panel", () => {
-    expect(SRC).toContain('overflowY: "auto"');
-    expect(SRC).toContain("maxWidth: 940");
-    //  Comments are not code: only what runs decides whether this is a panel.
+describe("the problems keep their ids and point at their sections", () => {
+  it("has the four problems of the old page", () => {
+    expect(VAN_HEERDEN_QUIZ.map((q) => q.id))
+      .toEqual(["two-curves", "which-crossing", "hysteresis", "removal-line"]);
+    for (const q of VAN_HEERDEN_QUIZ)
+      for (const n of q.steps) expect(VAN_HEERDEN_STEPS.some((s) => s.n === n)).toBe(true);
+  });
+});
+
+describe("the tool draws it as a handbook chapter with a live engine", () => {
+  it("sets the handbook form and carries no prediction gate, lead or anchor tag", () => {
+    expect(SRC).toContain('form: "handbook"');
     const code = SRC.replace(/\/\*[\s\S]*?\*\//g, " ").replace(/\/\/[^\n]*/g, " ");
-    expect(code).not.toContain("MethodSetupRail");
+    for (const w of ["gate(", "data-waits-for-prediction", "lead:", "LessonQuiz"])
+      expect(code, w).not.toContain(w);
   });
 
-  it("gives the inline SVG an explicit height", () => {
-    //  In a scrolling column there is no flex parent to stretch against, and
-    //  an svg at height 100 % of an auto-height box collapses to nothing.
+  it("puts the figure before the first section's text, then the examples in order", () => {
+    const at = (needle: string) => {
+      const i = SRC.lastIndexOf(needle);
+      expect(i, needle).toBeGreaterThan(0);
+      return i;
+    };
+    const blocks = SRC.indexOf("const blocks: LessonBlock[]");
+    expect(SRC.indexOf("bench(figureBench), { kind: \"step\", n: 1 }", blocks)).toBeGreaterThan(blocks);
+    for (let n = 1; n < 5; ++n)
+      expect(SRC.indexOf(`bench(example${n})`, blocks)).toBeLessThan(SRC.indexOf(`bench(example${n + 1})`, blocks));
+    expect(at("<VanHeerdenSvg")).toBeGreaterThan(0);
+  });
+
+  it("keeps the knobs in a two-column grid beside the plot and an explicit SVG height", () => {
+    expect(SRC).toContain('gridTemplateColumns: "minmax(200px, 240px) 1fr"');
     expect(SRC).toContain("height: 460");
   });
 
-  it("has ONE renderer, used by BOTH branches", () => {
-    expect((SRC.match(/const lessonStep = /g) ?? []).length).toBe(1);
-    const guard = SRC.indexOf("if (view === null) {");
-    expect(guard).toBeGreaterThan(0);
-    expect(SRC.indexOf("const lessonStep = "),
-      "the renderer is defined inside a branch").toBeLessThan(guard);
-    const empty = SRC.slice(guard, SRC.indexOf("const chips = ("));
-    expect(empty, "the empty state shows no lesson")
-      .toContain("[1, 2, 3, 4, 5].map(lessonStep)");
-    expect(empty, "the empty state drops the limits").toContain("{lessonLimits}");
-  });
-
-  it("puts the question first, the plot second, and the explanation after", () => {
-    //  Anchored on the RENDER SITE of the chart, not on an import: what
-    //  matters is where the picture is drawn relative to the argument.
-    const main = SRC.lastIndexOf("{lessonHead}");
-    const at = (needle: string) => {
-      const i = SRC.indexOf(needle, main);
-      expect(i, `${needle} is missing from the page`).toBeGreaterThan(0);
-      return i;
-    };
-    const plot = at("<VanHeerdenSvg");
-    expect(at("{lessonStep(1)}")).toBeLessThan(plot);
-    //  DEV.md 4c C277: steps 2-3 moved BELOW the diagram, so the student has
-    //  the curves under their hand before the algebra that explains them.
-    expect(at("{lessonStep(2)}")).toBeGreaterThan(plot);
-    expect(at("{lessonStep(3)}")).toBeGreaterThan(plot);
-    expect(at("{lessonStep(4)}")).toBeGreaterThan(plot);
-    expect(at("{lessonStep(5)}")).toBeGreaterThan(plot);
-    expect(at("{lessonLimits}")).toBeGreaterThan(at("{lessonStep(5)}"));
-    //  The steps run in order, 1..5, down the page.
-    expect(at("{lessonStep(1)}")).toBeLessThan(at("{lessonStep(2)}"));
-    expect(at("{lessonStep(2)}")).toBeLessThan(at("{lessonStep(3)}"));
-    expect(at("{lessonStep(4)}")).toBeLessThan(at("{lessonStep(5)}"));
-  });
-
-  it("keeps the knobs in a two-column grid beside the plot", () => {
-    expect(SRC).toContain('gridTemplateColumns: "minmax(200px, 240px) 1fr"');
-    expect(SRC).toContain("<Stack gap={8}>{controls}</Stack>");
-  });
-
   it("keeps the engine's refusal verbatim", () => {
-    //  A refusal is a teaching surface; paraphrasing one is the failure this
-    //  block exists against.
-    expect(SRC).toContain(
-      "The run refused or failed — the engine's message, verbatim");
+    expect(SRC).toContain("The run refused or failed — the engine's message, verbatim");
     expect(SRC).toContain("{run.err}");
-    const main = SRC.lastIndexOf("{lessonHead}");
-    expect(SRC.indexOf("{alerts}", main)).toBeGreaterThan(0);
+  });
+
+  it("marks each example's origin and the recorded one with its case and commit", () => {
+    expect(SRC).toContain('mode: "recorded"');
+    expect(SRC).toContain("engineCommit");
+    for (let n = 1; n <= 5; ++n) expect(SRC).toContain(`<Example n={${n}}`);
+  });
+});
+
+describe("the page does not address the reader", () => {
+  it("has no you/your in its strings", () => {
+    const strip = (t: string) => t.replace(/\/\*[\s\S]*?\*\//g, " ").replace(/^\s*\/\/.*$/gm, " ");
+    for (const [name, text] of [["tool", SRC], ["lesson", LESSON]] as const)
+      expect(strip(text), name).not.toMatch(/\b[Yy]ou(r|rs|rself)?\b/);
   });
 });

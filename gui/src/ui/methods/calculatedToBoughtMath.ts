@@ -76,6 +76,10 @@ export interface ExchangerReading {
   cost: number | null;
   currency: string;
   surplus: number;        // bought / calculated - 1: the rounding surplus + the margin
+  /** The duty the bought bundle delivers over the duty, U F LMTD A_bought / |Q|,
+   *  from the sheet's own U, F, LMTD and Q_kW of the bought bundle; null when
+   *  one of them is absent. */
+  delivered: number | null;
 }
 
 /** The condenser's numbers, as the engine wrote them.  null when the run
@@ -94,7 +98,37 @@ export function readExchanger(result: RunResult | null | undefined): ExchangerRe
     shellBought: Number.isFinite(v["shellID_bought"]) ? v["shellID_bought"]! : null,
     cost: it.cost?.purchased ?? null, currency: it.cost?.currency ?? "",
     surplus: v["A_bought"]! / v["A_calculated"]! - 1,
+    delivered: deliveredRatio(v),
   };
+}
+
+/** U F LMTD A / |Q| of the sheet's bought bundle (the duty it delivers over the
+ *  duty), or null when a key is absent or the duty is zero. */
+function deliveredRatio(v: Record<string, number>): number | null {
+  const { U, F, LMTD, A_bought, Q_kW } = v;
+  if (![U, F, LMTD, A_bought, Q_kW].every((x) => Number.isFinite(x))) return null;
+  const q = Math.abs(Q_kW!) * 1000;
+  return q > 0 ? (U! * F! * LMTD! * A_bought!) / q : null;
+}
+
+/** The largest fall of the overall coefficient the bought bundle tolerates and
+ *  still delivers the duty, 1 - 1/delivered, by the bundle's own coefficient
+ *  (the engine's numbers); null when the sheet lacks them. */
+export function toleratedFall(r: ExchangerReading): number | null {
+  return r.delivered !== null && r.delivered > 0 ? Math.max(0, 1 - 1 / r.delivered) : null;
+}
+
+/** The same fall by the page's rule with the coefficient of the CALCULATED
+ *  bundle held: 1 - A_calc / A_bought. */
+export function toleratedFallHeldU(r: ExchangerReading): number {
+  return Math.max(0, 1 - r.calculated / r.bought);
+}
+
+/** The smallest bore a ceiling allows at the flow of a line: d sqrt(v / v_max)
+ *  (the engine's own relation, sqrt(4 Q / (pi v_max)), written with the bought
+ *  bore and velocity it printed). */
+export function minimumBore(bore: number, velocity: number, velocityMax: number): number {
+  return bore * Math.sqrt(velocity / velocityMax);
 }
 
 export interface MarginPoint { margin: number; reading: ExchangerReading }

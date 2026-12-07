@@ -310,8 +310,7 @@ export const FARELO_2005_SYSTEMS: readonly Farelo05System[] = [
 export const LITERATURE_MIXING = [
   { system: "NaCl-KCl", theta: -0.012, psi: -0.0018, T: "298.15 K",
     basis: "osmotic coefficients of the mixtures, I up to 4.8 mol/kg",
-    where: "Pitzer & Kim, J. Am. Chem. Soc. 96 (1974) 5701, Table I, p. 5704 "
-      + "(~/Choupo-Literature/pitzer1974-electrolytes-iv-mixed.pdf)" },
+    where: "Pitzer & Kim, J. Am. Chem. Soc. 96 (1974) 5701, Table I, p. 5704" },
   { system: "NaCl-LiCl", theta: 0.012, psi: -0.003, T: "298.15 K",
     basis: "osmotic coefficients, I up to 6 mol/kg",
     where: "Pitzer & Kim (1974) Table I, p. 5704" },

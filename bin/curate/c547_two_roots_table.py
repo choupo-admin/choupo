@@ -20,6 +20,9 @@ per isotherm, 1 to 60 bar in steps of 0.5 bar:
                  roots); nan above the critical temperature
   Psat_propane   the component record's vapour-pressure correlation (its
                  model word and fitted window `Trange` are copied beside it)
+  engineCommit   the commit the engine's own banner prints (one for all six
+                 runs, or the script stops), and `case`, the name of the
+                 scratch case, so the page's recorded mark names its run
   advisories     every "[eos] ... PSEUDO-ROOT" line of the run's log, verbatim, in
                  the order printed (the engine announces each label once per
                  run: the vapour label from the scan of Z, and at some
@@ -54,6 +57,11 @@ FLUID = "propane"
 RECORD = os.path.join("data", "standards", "components", FLUID + ".dat")
 TEMPERATURES = [280, 300, 320, 340, 360, 380]
 P_FROM_BAR, P_TO_BAR, N_POINTS = 1, 60, 119
+
+#  The name the page prints for the recorded run: a scratch case this script
+#  writes (no tutorial holds it), one per isotherm.
+CASE_NAME = ("scratch propertyScan1D in P, pure propane, formulation phiPhi, model PengRobinson "
+             "(bin/curate/c547_two_roots_table.py)")
 
 CONTROL = """application   choupoProps;
 description   "C547 scratch: the vapour-label Z of pure propane on Peng-Robinson along one isotherm";
@@ -119,6 +127,9 @@ def run_isotherm(T, tmp):
         raise RuntimeError("%d rows at %d K, asked %d" % (len(rows), T, N_POINTS))
     advisories = [line.strip() for line in run.stdout.splitlines()
                   if line.startswith("[eos]") and "PSEUDO-ROOT" in line]
+    stamp = re.search(r"\(commit ([0-9a-f]+)\)", run.stdout)
+    if not stamp:
+        raise RuntimeError("the engine's banner carries no commit at %d K" % T)
     bubbles = {r["P_bubble"] for r in rows}
     if len(bubbles) != 1:
         raise RuntimeError("P_bubble of a pure fluid moved along the isotherm at %d K" % T)
@@ -129,6 +140,7 @@ def run_isotherm(T, tmp):
           % (T, run.returncode, rows[0]["P_bubble"], rows[0]["Psat_" + FLUID],
              len(advisories)), flush=True)
     return {
+        "engineCommit": stamp.group(1),
         "T_K": T,
         "P_bubble_Pa": num(rows[0]["P_bubble"]),
         "Psat_corr_Pa": num(rows[0]["Psat_" + FLUID]),
@@ -153,9 +165,13 @@ def main():
     fluid["PsatRange_K"] = [float(lo), float(hi)]
     with tempfile.TemporaryDirectory(prefix="c547_") as tmp:
         isotherms = [run_isotherm(T, tmp) for T in TEMPERATURES]
+    commits = {iso.pop("engineCommit") for iso in isotherms}
+    if len(commits) != 1:
+        raise RuntimeError("the isotherms were run by more than one engine: %s" % sorted(commits))
     out = {
         "_comment": "RECORDED engine run: written by bin/curate/c547_two_roots_table.py "
                     "(choupoProps, propertyScan1D per isotherm). Do not edit by hand.",
+        "case": CASE_NAME, "engineCommit": commits.pop(),
         "eos": "Peng-Robinson", "fluid": fluid, "isotherms": isotherms,
     }
     with open(OUT, "w") as fh:

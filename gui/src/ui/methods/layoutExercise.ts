@@ -49,7 +49,10 @@ export const LAYOUT_DICT = "system/layoutDict";
 export const DRUM = "letdown";
 export const ROOM = "controlRoom";
 
-/** What the reader can turn.  Every field is a number or word that the
+/** The item the let-down drum is set against in the chapter's examples. */
+export const REFERENCE_ITEM = "separator";
+
+/** What the controls turn.  Every field is a number or word that the
  *  witness's layoutDict DECLARES; the shipped values are the file's own
  *  (held to it by the test). */
 export interface LayoutKnobs {
@@ -67,9 +70,9 @@ export const SHIPPED: LayoutKnobs = {
   measure: "edgeToEdge",
 };
 
-/** One move the guided exercise asks for, by name.  The `expect` sentence is
- *  what the reader should see the engine say; the test holds each one to the
- *  witness's own geometry, and the page shows the engine's actual answer
+/** One move of the exercise, by name.  The `expect` sentence is
+ *  what the engine is expected to say; the test holds each one to the
+ *  witness's own geometry, and the chapter shows the engine's actual answer
  *  beside it, so a sentence that stopped being true would be visible. */
 export interface LayoutPreset {
   id: string;
@@ -80,29 +83,27 @@ export interface LayoutPreset {
 
 export const PRESETS: readonly LayoutPreset[] = [
   { id: "shipped", label: "1 · as shipped", knobs: SHIPPED,
-    expect: "one separation finding: the let-down drum 1.894 m from the "
-      + "separator, edge to edge, against the 4 m the case declares between "
-      + "two vessels.  Announced; the run finishes." },
+    expect: "one separation finding: the let-down drum stands short of the 4 m declared between "
+      + "two vessels, edge to edge, from the separator.  Announced; the run finishes." },
   { id: "drum-moved", label: "2 · drum to x = 62 m", knobs: { ...SHIPPED, drumX: 62 },
-    expect: "no finding: the clear distance is now about 4.4 m." },
+    expect: "no finding: the clear distance to the separator exceeds the declared 4 m." },
   { id: "drum-overlap", label: "3 · drum into the separator", knobs: { ...SHIPPED, drumX: 57.5 },
-    expect: "a REFUSAL: the two footprints interpenetrate, and the run stops "
-      + "with exit 2 and no layout to draw." },
+    expect: "a refusal: the two footprints interpenetrate, and the run stops with exit status 2 "
+      + "and no layout published." },
   { id: "centre", label: "4 · measure centre to centre",
     knobs: { ...SHIPPED, measure: "centreToCentre" },
-    expect: "the same pair, now 3.5 m apart centre to centre, still short of "
-      + "the same 4 m -- a different rule under the same number." },
+    expect: "the same pair, 3.5 m apart centre to centre, below the same 4 m: a different rule "
+      + "under the same number." },
   { id: "wind-ne", label: "5 · wind from the north-east", knobs: { ...SHIPPED, windFrom: 45 },
-    expect: "the control room, not moved, now lies downwind of both "
-      + "compressors." },
+    expect: "the control room, unmoved, lies downwind of both compressors." },
   { id: "room-downwind", label: "6 · control room north-east",
     knobs: { ...SHIPPED, roomX: 80, roomY: 20 },
-    expect: "the control room downwind of the separator and the let-down "
-      + "drum, and closer than 30 m to four process items." },
+    expect: "the control room downwind of the separator and the let-down drum, and closer than "
+      + "30 m to four process items." },
   { id: "room-zone", label: "7 · control room by the compressors",
     knobs: { ...SHIPPED, roomX: 6, roomY: -20 },
-    expect: "the control room inside the make-up compressor's zone 2 "
-      + "envelope, and closer than 30 m to four process items." },
+    expect: "the control room inside the make-up compressor's zone 2 envelope, and closer than "
+      + "30 m to four process items." },
 ];
 
 const XY_PATTERN = (key: string): RegExp =>

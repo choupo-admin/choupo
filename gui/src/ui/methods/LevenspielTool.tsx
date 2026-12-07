@@ -43,7 +43,7 @@ License
   pinned by the test suite — so the PFR curve and the CSTR rectangle share
   ONE chart and the comparison is between reactors, never between chemistries.
   When the app's CURRENT run carries a servable PFR profile or CSTR KPI set,
-  a source toggle offers "Current run" beside the classroom witnesses.
+  a source toggle offers "Current run" beside the two chapter cases.
 
   ZERO physics in TypeScript, with the AUTHORIZED VIEW-GEOMETRY EXCEPTIONS,
   each labeled where it happens:
@@ -72,18 +72,18 @@ License
   clipping, rectangle, knob map) must stay importable by the node test
   runner (tests/levenspielTool.test.ts).
 
-  THE PAGE IS A SCROLLING LESSON, not an instrument panel: the argument lives
-  as DATA in levenspielLesson.ts (steps + limits) so a test can assert it
-  still runs end to end, the definitions sit ABOVE the chart and the
-  consequences BELOW it, and ONE hoisted renderer serves both this file's
-  returns — a tool that hid its explanation on the branch where the engine
-  produced nothing would be hiding it exactly when it is most needed.
+  THE CHAPTER (C535 handbook form, docs/design/c535-handbook-chapter.md): the
+  text is DATA in levenspielLesson.ts (opening paragraph, six steps, limits,
+  problems) so a test can assert that it still runs end to end; the figure
+  and its controls stand first, drawn by the engine at once, and a worked
+  example stands in each section where its quantity is defined.  The
+  arithmetic of the examples that the engine does not do is in
+  levenspielBench.ts.
 \*---------------------------------------------------------------------------*/
 
 import { useMemo, useState } from "react";
-import { lessonStepper, LessonReferences } from "./lessonStep.js";
 import {
-  Alert, Badge, Box, Group, Loader, SegmentedControl, Stack, Text, Title,
+  Alert, Badge, Box, Group, Loader, SegmentedControl, Stack, Table, Text, Title,
   Tooltip,
 } from "@mantine/core";
 
@@ -91,15 +91,23 @@ import type { StreamResult, UnitProfile } from "../../adapters/SolverAdapter.js"
 import { useMethodRun, type ScalarOverride } from "../../case/methodRun.js";
 import { useStore } from "../../state/store.js";
 import { KnobNumber, PanelNote } from "./knobPanel.js";
-import { LEVENSPIEL_LIMITS, LEVENSPIEL_QUIZ, LEVENSPIEL_STEPS } from "./levenspielLesson.js";
-import { LessonQuiz } from "./lessonQuiz.js";
+import {
+  LEVENSPIEL_LIMITS, LEVENSPIEL_OPENING, LEVENSPIEL_QUIZ, LEVENSPIEL_STEPS,
+} from "./levenspielLesson.js";
+import {
+  LessonDocument, type LessonBlock, type LessonDoc, type Piece,
+} from "./lessonDocument.js";
+import {
+  autoCstr, autoMinimumX, autoPfr, autoTankThenTube, curveMinimum,
+  firstOrderRatio, firstOrderXCstr, firstOrderXPfr, staircaseSpecificVolume,
+} from "./levenspielBench.js";
 // The ONE existing trapezoid-integrator home in the Methods workspace (the
 // Rayleigh construction owns the same piecewise-linear area-in-view with the
 // same coverage refusal).  Reused rather than duplicated — the arity doctrine;
 // a shared geometry module is the right home the day a maintainer can move
 // both callers onto it.
 import { trapezoidAreaInView, type AreaPoint } from "./RayleighTool.js";
-import { OriginMark } from "./origin.js";
+import { OriginMark, type EngineRun } from "./origin.js";
 
 /** Per-unit KPI block as the adapter delivers it (RunResult.kpis[unit]). */
 export type KpiRow = { [key: string]: number };
@@ -344,7 +352,7 @@ export interface KnobTarget {
 export interface LevenspielKnob {
   /** Stable id — the key of the knob-value state bag. */
   id: string;
-  /** What the student reads beside the control. */
+  /** What is read beside the control. */
   label: string;
   /** The dict key as written in the target file(s). */
   key: string;
@@ -367,7 +375,7 @@ const BOTH_FEEDS: readonly KnobTarget[] = [
   { witness: CSTR_WITNESS, file: "0/feed" },
 ];
 
-/** The classroom knobs — all engine-side levers.  T reaches the Arrhenius
+/** The controls of the chapter — all engine-side levers.  T reaches the Arrhenius
  *  rate constant, the two feed flows set F_lim,in and the composition the
  *  rate law sees, and the PFR's V_R sets how far along the curve the area
  *  runs (X_out moves with it). */
@@ -414,22 +422,26 @@ export function knobOverridesFor(
   return out;
 }
 
-// The provenance lines, always visible in classroom mode.
+// The provenance lines, always visible for the chapter's own cases.
 const PROVENANCE_RUNS =
-  `Runs tutorials/${PFR_WITNESS} and tutorials/${CSTR_WITNESS} with your `
-  + "parameters, in your browser (choupoSolve WASM).";
+  `Runs tutorials/${PFR_WITNESS} and tutorials/${CSTR_WITNESS} with the control values, `
+  + "in the browser (choupoSolve, WebAssembly build).";
 const PROVENANCE_TWINS =
-  "The two witnesses are twins — byte-identical 0/feed, constant/reactions "
-  + "(ethanol esterification, pseudo-first-order in ethanol) and thermo — so "
-  + "the PFR area and the CSTR rectangle are directly comparable on one "
-  + "chart.  The CSTR keeps its authored V_R = 0.005 m³ (declared inline, "
-  + "out of the override grammar's reach — a recorded knob absence).";
+  "The two cases have identical feed, reaction file (ethanol esterification, pseudo-first-order in ethanol) "
+  + "and thermophysical system, so the PFR area and the CSTR rectangle are comparable on one chart.  The CSTR "
+  + "keeps its declared V_R of 0.005 m³, written inline in its dictionary, where the control grammar does "
+  + "not reach.";
 
+/** The declared product fraction of the feed and the conversions of Example 5. */
+const AUTO_SEED = 0.01;
+const AUTO_XF: readonly number[] = [0.5, 0.9, 0.99];
+/** The numbers of tanks in series of Example 4. */
+const STAIRCASE_N: readonly number[] = [1, 2, 4, 8];
 
 // ---- Display formatting -----------------------------------------------------
 
 function fmt(v: number | null | undefined, d = 4): string {
-  return typeof v === "number" && Number.isFinite(v) ? v.toPrecision(d) : "—";
+  return typeof v === "number" && Number.isFinite(v) ? v.toPrecision(d) : "…";
 }
 const fmtTick = (v: number) => String(Number(v.toPrecision(3)));
 
@@ -443,7 +455,7 @@ const INK = "var(--mantine-color-dimmed)";
 const CURVE_COLOR = "#26c6da";     // the 1/(−r) curve off the PFR profile
 const AREA_COLOR = "#26c6da";      // the shaded PFR area (light fill)
 const RECT_COLOR = "#ffb74d";      // the CSTR rectangle
-const CLIP_COLOR = "#ff8a65";      // the equilibrium-asymptote annotation
+const CLIP_COLOR = "#ff8a65";      // where 1/(−r) stops being finite
 
 interface PfrChartView {
   curve: ClippedCurve;
@@ -460,8 +472,8 @@ function LevenspielSvg({ pfr, cstr, limiting, busyOverlay }: {
   pfr: PfrChartView | null;
   cstr: CstrChartView | null;
   limiting: string;
-  /** A newer classroom run is in flight: keep the last chart visible and
-   *  overlay a loader — never a blank. */
+  /** A newer run is in flight: keep the last chart visible and overlay a
+   *  loader — never a blank. */
   busyOverlay: boolean;
 }): JSX.Element {
   const pts = pfr ? pfr.curve.pts : [];
@@ -494,7 +506,7 @@ function LevenspielSvg({ pfr, cstr, limiting, busyOverlay }: {
     .map((p) => `${toX(p.x).toFixed(2)},${toY(p.f).toFixed(2)}`).join(" ");
 
   return (
-    <Box style={{ flex: 1, minHeight: 0, position: "relative" }}>
+    <Box style={{ position: "relative" }}>
       {busyOverlay && (
         <Box style={{ position: "absolute", inset: 0, display: "flex",
           alignItems: "center", justifyContent: "center", zIndex: 1,
@@ -502,8 +514,8 @@ function LevenspielSvg({ pfr, cstr, limiting, busyOverlay }: {
           <Loader size="sm" />
         </Box>
       )}
-      <svg viewBox={`0 0 ${FW} ${FH}`} width="100%" height="100%"
-        preserveAspectRatio="xMidYMid meet" role="img"
+      <svg viewBox={`0 0 ${FW} ${FH}`} width="100%" role="img"
+        preserveAspectRatio="xMidYMid meet" style={{ maxHeight: 420 }}
         aria-label="Levenspiel plot: reciprocal reaction rate versus
           conversion; PFR area shaded, CSTR rectangle outlined">
         {/* grid + axes */}
@@ -525,7 +537,7 @@ function LevenspielSvg({ pfr, cstr, limiting, busyOverlay }: {
         ))}
         <text x={(FX0 + FX1) / 2} y={FH - 6} textAnchor="middle"
           fontSize={12} fill={INK}>
-          X — conversion of {limiting}
+          X, conversion of {limiting}, mol/mol
         </text>
         <text x={14} y={(FY0 + FY1) / 2} textAnchor="middle" fontSize={12}
           fill={INK} transform={`rotate(-90 14 ${(FY0 + FY1) / 2})`}>
@@ -574,9 +586,8 @@ function LevenspielSvg({ pfr, cstr, limiting, busyOverlay }: {
           </>
         )}
 
-        {/* where 1/(−r) stops being finite — excluded points REPORTED, never
-            silently dropped, and NOT diagnosed: the chart measures that the
-            rate vanished, not why */}
+        {/* where 1/(−r) stops being finite: the excluded points are counted
+            and annotated; the chart measures that the rate vanished, not why */}
         {pfr && pfr.curve.xClip !== null && (
           <g>
             <line x1={toX(pfr.curve.xClip)} y1={FY0}
@@ -584,9 +595,8 @@ function LevenspielSvg({ pfr, cstr, limiting, busyOverlay }: {
               stroke={CLIP_COLOR} strokeWidth={1.4} strokeDasharray="3 3" />
             <text x={toX(pfr.curve.xClip) - 4} y={FY1 - 8} fontSize={10}
               textAnchor="end" fill={CLIP_COLOR}>
-              rate vanishes here — {pfr.curve.excludedCount} published
-              point{pfr.curve.excludedCount === 1 ? "" : "s"} with −r ≤ 0
-              excluded (reported, not hidden)
+              −r ≤ 0 from here: {pfr.curve.excludedCount} published
+              point{pfr.curve.excludedCount === 1 ? "" : "s"} excluded
             </text>
           </g>
         )}
@@ -595,14 +605,35 @@ function LevenspielSvg({ pfr, cstr, limiting, busyOverlay }: {
   );
 }
 
-// ---- The tool ---------------------------------------------------------------
+// ---- The chapter ------------------------------------------------------------
+
+const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 6 } as const;
+
+/** A worked example: headed "Example n", standing where its quantity is defined. */
+function Example({ n, title, children }: { n: number; title: string; children: React.ReactNode }): JSX.Element {
+  return (
+    <Box p="xs" data-example={n} style={CARD}>
+      <Title order={5}>Example {n}. {title}</Title>
+      <Stack gap={6} mt={4}>{children}</Stack>
+    </Box>
+  );
+}
+
+const WAIT = (
+  <Text size="sm" c="dimmed">
+    The example is evaluated once the engine's runs of the two reactors are in hand.
+  </Text>
+);
+
+const sci = (v: number | null | undefined): string =>
+  (typeof v === "number" && Number.isFinite(v) ? v.toExponential(2) : "…");
 
 export function LevenspielTool(): JSX.Element {
   const appResult = useStore((s) => s.runResult);
 
-  // ---- Source: the classroom witnesses vs the app's current run.  The
-  // toggle appears only when the current run carries a SERVABLE feed (a PFR
-  // profile with a minus_r_ column, or a CSTR KPI design triple).
+  // ---- Source: the two chapter cases vs the app's current run.  The toggle
+  // appears only when the current run carries a SERVABLE feed (a PFR profile
+  // with a minus_r_ column, or a CSTR KPI design triple).
   const appPfr = useMemo(
     () => findPfrFeeds(appResult?.profiles, appResult?.kpis)[0] ?? null,
     [appResult]);
@@ -614,7 +645,7 @@ export function LevenspielTool(): JSX.Element {
   const src: "classroom" | "current" =
     appServable && source === "current" ? "current" : "classroom";
 
-  // ---- Classroom knobs → per-witness overrides → TWO in-browser solves -----
+  // ---- Knobs → per-case overrides → TWO in-browser solves ------------------
   const [knobs, setKnobs] = useState<LevenspielKnobValues>(defaultKnobValues);
   const knobsKey = JSON.stringify(knobs);
   const pfrRun = useMethodRun(
@@ -624,6 +655,10 @@ export function LevenspielTool(): JSX.Element {
     src === "classroom" ? CSTR_WITNESS : null,
     knobOverridesFor(knobs, CSTR_WITNESS), knobsKey, "choupoSolve");
   const busy = pfrRun.busy || cstrRun.busy;
+  const pfrLive: EngineRun | undefined = src === "classroom"
+    ? { mode: "live", case: PFR_WITNESS, busy: pfrRun.busy, runKey: knobsKey } : undefined;
+  const cstrLive: EngineRun | undefined = src === "classroom"
+    ? { mode: "live", case: CSTR_WITNESS, busy: cstrRun.busy, runKey: knobsKey } : undefined;
 
   const pfrFeed = useMemo(
     () => (src === "current"
@@ -660,6 +695,7 @@ export function LevenspielTool(): JSX.Element {
     return {
       unit: pfrFeed.unit, limiting: pfrFeed.limiting,
       curve, x0, xEnd, area, FlimIn, Vview, V_R, relDev,
+      Da: pfrFeed.kpis?.["Da_kTau"] ?? null, Xkpi: pfrFeed.kpis?.["X_limiting"] ?? null,
     };
   }, [pfrFeed]);
 
@@ -675,15 +711,17 @@ export function LevenspielTool(): JSX.Element {
     return {
       unit: cstrFeed.unit, limiting: cstrFeed.limiting,
       rect, FlimIn, Vview, relDev,
+      Da: cstrFeed.kpis["Da_kTau"] ?? null,
     };
   }, [cstrFeed, cstrStreams]);
 
-  // ---- The punchline: rectangle vs area AT THE SAME X ----------------------
-  // Classroom-only: only there are the two constructions guaranteed to share
-  // feed and kinetics (the witnesses are twins and the knobs write the same
-  // values into both).  Both operands are F_A0-normalized [m³·s/mol], so no
-  // F cancels wrongly.  Null when the CSTR's X lies past the curve's finite
-  // coverage — a partial area would silently understate the integral.
+  // ---- The comparison: rectangle vs area AT THE SAME X ---------------------
+  // Only for the chapter's own cases: only there are the two constructions
+  // guaranteed to share feed and kinetics (the cases are twins and the
+  // controls write the same values into both).  Both operands are
+  // F_A0-normalized [m³·s/mol], so no F cancels wrongly.  Null when the
+  // CSTR's X lies past the curve's finite coverage — a partial area would
+  // understate the integral.
   const punchline = useMemo(() => {
     if (src !== "classroom" || !pfrView || !cstrView) return null;
     if (pfrView.limiting !== cstrView.limiting) return null;
@@ -694,15 +732,15 @@ export function LevenspielTool(): JSX.Element {
     return { areaAtX, ratio: cstrView.rect.specificVolume / areaAtX };
   }, [src, pfrView, cstrView]);
 
-  // ---- The setup panel's content: source, knobs, provenance ----------------
+  // ---- The controls ---------------------------------------------------------
   const controls = (
     <>
-      <OriginMark of="assumption" note="T and the feed you set" />
+      <OriginMark of="assumption" note="temperature, feed flows and PFR volume set in the controls" />
       {(appServable || source === "current") && (
         <SegmentedControl size="xs" value={src} fullWidth
           onChange={(v) => setSource(v === "current" ? "current" : "classroom")}
           data={[
-            { label: "Classroom", value: "classroom" },
+            { label: "Chapter cases", value: "classroom" },
             { label: "Current run", value: "current" },
           ]} />
       )}
@@ -711,9 +749,7 @@ export function LevenspielTool(): JSX.Element {
           {busy && (
             <Group gap={6} wrap="nowrap" align="center">
               <Loader size="xs" />
-              <Text size="xs" c="dimmed">
-                re-solving both reactors — seconds, not instantly
-              </Text>
+              <Text size="xs" c="dimmed">solving both reactors</Text>
             </Group>
           )}
           {LEVENSPIEL_KNOBS.map((k) => (
@@ -733,7 +769,7 @@ export function LevenspielTool(): JSX.Element {
   const alerts = (
     <>
       {src === "classroom" && pfrRun.err !== null && (
-        <Alert color="red" variant="light" m={12}
+        <Alert color="red" variant="light"
           title="The PFR run refused or failed — the engine's message, verbatim">
           <Text size="xs" ff="monospace" style={{ whiteSpace: "pre-wrap" }}>
             {pfrRun.err}
@@ -741,7 +777,7 @@ export function LevenspielTool(): JSX.Element {
         </Alert>
       )}
       {src === "classroom" && cstrRun.err !== null && (
-        <Alert color="red" variant="light" m={12}
+        <Alert color="red" variant="light"
           title="The CSTR run refused or failed — the engine's message, verbatim">
           <Text size="xs" ff="monospace" style={{ whiteSpace: "pre-wrap" }}>
             {cstrRun.err}
@@ -751,241 +787,381 @@ export function LevenspielTool(): JSX.Element {
     </>
   );
 
-  /*  ONE renderer for the lesson, above BOTH returns: the empty state and the
-   *  full page show the same steps.  A tool that hides its explanation when
-   *  the engine produced nothing is exactly backwards — the reader with no
-   *  chart is the reader who most needs the argument. */
-  const lessonStep = lessonStepper(LEVENSPIEL_STEPS);
-
-  const lessonHead = (
-    <Box>
-      <Title order={3}>Sizing a reactor, where the area is the volume</Title>
-      <Text size="sm" c="dimmed" mt={4}>
-        One curve, two shapes under it — and the shape of the curve decides
-        which reactor you should build.
-      </Text>
-    </Box>
-  );
-
-  const lessonLimits = (
-    <Box>
-      <Title order={5}>What this does not model</Title>
-      <Box mt={4} style={{ display: "grid", columnGap: 16, rowGap: 6,
-        gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))" }}>
-        {LEVENSPIEL_LIMITS.map((l) => (
-          <Text key={l.id} size="xs" c="dimmed">
-            <b>{l.title}</b> {l.body}
-          </Text>
-        ))}
-      </Box>
-    </Box>
-  );
-
-  // ---- Nothing drawable yet: per-source honest states -----------------------
-  if (pfrView === null && cstrView === null) {
-    return (
-      <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-        <Stack gap="md" style={{ maxWidth: 940, margin: "0 auto" }}>
-        {lessonHead}
-        {alerts}
-        {[1, 2, 3, 4, 5].map(lessonStep)}
-        <Stack gap={8} style={{ maxWidth: 280 }}>{controls}</Stack>
-        <Box style={{ display: "flex", alignItems: "center",
-          justifyContent: "center", padding: 12 }}>
-          {src === "classroom"
-            && pfrRun.err === null && cstrRun.err === null
-            && (busy || pfrRun.result === null || cstrRun.result === null) ? (
-            <Group gap="sm" wrap="nowrap" align="center">
-              <Loader size="sm" />
-              <Text size="sm" c="dimmed">
-                the engine is solving both reactors — seconds, not instantly
-              </Text>
-            </Group>
-          ) : (
-            <Text size="sm" c="dimmed" ta="center" maw={480}>
-              {src === "classroom"
-                ? "The classroom runs finished but published neither "
-                  + "Levenspiel surface"
-                : "This run serves neither side of the Levenspiel "
-                  + "construction"}
-              {" "}— it needs a PFR profile carrying X and minus_r_&lt;comp&gt;
-              columns, or a CSTR KPI block carrying minus_r_&lt;comp&gt;,
-              X_limiting and V_R.
-            </Text>
-          )}
-        </Box>
-        {lessonLimits}
-        </Stack>
-      </Box>
-    );
-  }
-
   const limiting = pfrView?.limiting ?? cstrView?.limiting ?? "A";
+  const nothing = pfrView === null && cstrView === null;
+  const waiting = src === "classroom" && pfrRun.err === null && cstrRun.err === null
+    && (busy || pfrRun.result === null || cstrRun.result === null);
 
-  return (
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-      <Stack gap="md" style={{ maxWidth: 940, margin: "0 auto" }}>
-      {lessonHead}
-      {alerts}
-      {lessonStep(1)}
-
-      <Box>
-        <Title order={5}>Now read the two reactors the engine solved</Title>
-        <Text size="sm" mt={4}>
-          Here, the same duty done twice.  The shaded area is the PFR&apos;s
-          volume and the outlined rectangle is the CSTR&apos;s, both drawn from
-          the engines&apos; own published points — the twins share a feed, a
-          reaction file and a thermophysical system, so the only difference on
-          the chart is the reactor.  Turn a knob and watch the two shapes move
-          against each other.
-        </Text>
-      </Box>
-
+  // ---- The figure and its controls: first on the page -----------------------
+  const figureBench = (
+    <Stack gap="xs" data-card="levenspiel-figure">
+      <Text size="xs" c={INK}>
+        Reciprocal rate 1/(−r_{limiting}), (m³ s)/mol, against conversion X of {limiting} (mol/mol) for the PFR
+        (curve, shaded area) and the CSTR (outlined rectangle) of the same feed, kinetics and volume.
+      </Text>
       <Box style={{ display: "grid", gap: 14,
         gridTemplateColumns: "minmax(200px, 240px) 1fr" }}>
         <Stack gap={8}>{controls}</Stack>
         <Box style={{ minWidth: 0 }}>
-      <OriginMark of={["engine", "page"]} note="the (X, -r) points are the two reactors solved in this browser (choupoSolve); the area, the rectangle and their ratio are this page's geometry on them" />
-
-      {/* Chips: what each construction honestly claims. */}
-      <Group gap="sm" wrap="wrap" align="center" px={12} py={6}
-        style={{ flexShrink: 0 }}>
-        {pfrView && (
-          <Tooltip withArrow multiline w={440}
-            label={"PFR: V = F_lim,in·∫dX/(−r).  Every ordinate is the "
-              + "engine's published minus_r column at its own RK4 points; "
-              + "F_lim,in is the profile's own inlet F_"
-              + `${pfrView.limiting} sample (${fmt(pfrView.FlimIn)} mol/s).  `
-              + "Agreement means the graphical construction reproduces the "
-              + "engine's integration — the residual is trapezoid-vs-RK4 "
-              + "truncation on the same grid — never evidence the model is "
-              + "right."}>
-            <Badge variant="light" color="cyan" tt="none"
-              styles={{ root: { cursor: "help" } }}>
-              PFR area·F_lim,in = {fmt(pfrView.Vview)} m³ vs V_R ={" "}
-              {fmt(pfrView.V_R)} m³
-              {pfrView.relDev !== null
-                && ` (Δ = ${pfrView.relDev.toExponential(2)})`}
-            </Badge>
-          </Tooltip>
-        )}
-        {pfrView && pfrView.Vview === null && (
-          <Text size="xs" c="dimmed">
-            PFR area = {fmt(pfrView.area)} (m³·s)/mol per mole of feed — the
-            absolute-volume comparison needs the profile&apos;s inlet
-            F_{pfrView.limiting} sample, which this run did not publish.
+          <OriginMark of={["engine", "page"]}
+            note="the (X, −r) points are the two reactors solved in this browser (choupoSolve); the area, the rectangle and their ratio are the chapter's geometry on them" />
+          <Group gap="sm" wrap="wrap" align="center" py={6}>
+            {pfrView && (
+              <Tooltip withArrow multiline w={440}
+                label={"PFR: V = F_lim,in·∫dX/(−r).  Every ordinate is the engine's published minus_r column at "
+                  + "its own RK4 points; F_lim,in is the profile's own inlet F_"
+                  + `${pfrView.limiting} sample (${fmt(pfrView.FlimIn)} mol/s).  Agreement means that the `
+                  + "construction reproduces the engine's integration, the residual being trapezoid-versus-RK4 "
+                  + "truncation on the same grid; it is not evidence that the model is right."}>
+                <Badge variant="light" color="cyan" tt="none"
+                  styles={{ root: { cursor: "help" } }}>
+                  PFR area·F_lim,in = {fmt(pfrView.Vview)} m³ vs V_R ={" "}
+                  {fmt(pfrView.V_R)} m³
+                  {pfrView.relDev !== null
+                    && ` (Δ = ${pfrView.relDev.toExponential(2)})`}
+                </Badge>
+              </Tooltip>
+            )}
+            {pfrView && pfrView.Vview === null && (
+              <Text size="xs" c="dimmed">
+                PFR area = {fmt(pfrView.area)} (m³·s)/mol per mole of feed; the absolute volume needs the
+                profile's inlet F_{pfrView.limiting} sample, which this run did not publish.
+              </Text>
+            )}
+            {cstrView && (
+              <Tooltip withArrow multiline w={440}
+                label={cstrView.Vview !== null
+                  ? "CSTR: V = F_lim,in·X/(−r), the engine's design identity restated from four published "
+                    + "numbers: the feed stream's F·z_"
+                    + `${cstrView.limiting} (${fmt(cstrView.FlimIn)} mol/s, arithmetic on two stream `
+                    + "numbers) and the KPIs X_limiting, minus_r and V_R.  It closes to rounding because the "
+                    + "engine solved this equation."
+                  : "No unique feed stream carrying "
+                    + `${cstrView.limiting} is published by this run, so F_lim,in cannot be formed from `
+                    + "published numbers; the rectangle is compared in F_A0-normalized units (m³·s/mol)."}>
+                <Badge variant="light" color="orange" tt="none"
+                  styles={{ root: { cursor: "help" } }}>
+                  {cstrView.Vview !== null
+                    ? `CSTR rect·F_lim,in = ${fmt(cstrView.Vview)} m³ vs V_R = `
+                      + `${fmt(cstrView.rect.V_R)} m³ (Δ = ${sci(cstrView.relDev)})`
+                    : `CSTR rectangle = ${fmt(cstrView.rect.specificVolume)} `
+                      + "(m³·s)/mol, F_A0-normalized (no unique feed stream)"}
+                </Badge>
+              </Tooltip>
+            )}
+            {punchline && cstrView && (
+              <Tooltip withArrow multiline w={460}
+                label={"Same feed and chemistry: the two cases have identical 0/feed and constant/reactions, "
+                  + "and the controls write the same T and feed into both.  "
+                  + `At the CSTR's own X = ${fmt(cstrView.rect.X)} the rectangle contains the area because `
+                  + "1/(−r) rises with X for a positive order.  Both operands are F_A0-normalized (m³·s/mol)."}>
+                <Badge variant="light" color={punchline.ratio > 1 ? "teal" : "yellow"}
+                  tt="none" styles={{ root: { cursor: "help" } }}>
+                  at X = {fmt(cstrView.rect.X)}: CSTR rectangle ={" "}
+                  {fmt(punchline.ratio, 3)} × PFR area
+                </Badge>
+              </Tooltip>
+            )}
+            {src === "classroom" && !punchline && pfrView && cstrView && (
+              <Text size="xs" c="dimmed">
+                No comparison at equal X: the CSTR's X lies outside the curve's finite coverage, and a
+                partial area would understate the integral.
+              </Text>
+            )}
+            {src === "current" && pfrView && cstrView && (
+              <Text size="xs" c="dimmed">
+                The comparison at equal X is made for the chapter's own cases: the two units of a current run
+                are not verified to share feed and kinetics.
+              </Text>
+            )}
+          </Group>
+          {nothing ? (
+            <Text size="sm" c="dimmed" maw={520}>
+              {waiting
+                ? "The engine is solving both reactors."
+                : (src === "classroom"
+                  ? "The runs finished and published neither surface of the construction"
+                  : "This run serves neither side of the construction")
+                  + ": a PFR profile with the columns X and minus_r_<component>, or a CSTR KPI block with "
+                  + "minus_r_<component>, X_limiting and V_R."}
+            </Text>
+          ) : (
+            <LevenspielSvg
+              pfr={pfrView
+                ? { curve: pfrView.curve, x0: pfrView.x0, xEnd: pfrView.xEnd }
+                : null}
+              cstr={cstrView ? { rect: cstrView.rect } : null}
+              limiting={limiting}
+              busyOverlay={src === "classroom" && busy} />
+          )}
+          <Text size="xs" c="dimmed" mt={4}>
+            Ordinate: 1/(−r_{limiting}), a display transform of the engine's published (X, −r) points.
+            Shaded area: trapezoids over those points from X = {fmt(pfrView?.x0 ?? 0, 2)} to X_PFR, the
+            chapter's geometry; the RK4 that made the points is the engine's.  Rectangle: X_out/(−r_out) from the
+            CSTR's published KPIs.  No kinetics are evaluated by the chapter.
           </Text>
-        )}
-        {cstrView && (
-          <Tooltip withArrow multiline w={440}
-            label={cstrView.Vview !== null
-              ? "CSTR: V = F_lim,in·X/(−r) — the engine's own design "
-                + "identity, restated from four independently published "
-                + "numbers: the feed stream's F·z_"
-                + `${cstrView.limiting} (${fmt(cstrView.FlimIn)} mol/s, `
-                + "arithmetic on two engine stream numbers) and the KPIs "
-                + "X_limiting, minus_r, V_R.  It closes at ~1e-12 on the "
-                + "witness because the engine solved exactly this equation."
-              : "No unique feed stream carrying "
-                + `${cstrView.limiting} is published by this run, so `
-                + "F_lim,in is not derivable from published numbers — the "
-                + "rectangle is compared in F_A0-normalized units "
-                + "(m³·s/mol) instead, and this is said rather than a "
-                + "flow invented."}>
-            <Badge variant="light" color="orange" tt="none"
-              styles={{ root: { cursor: "help" } }}>
-              {cstrView.Vview !== null
-                ? `CSTR rect·F_lim,in = ${fmt(cstrView.Vview)} m³ vs V_R = `
-                  + `${fmt(cstrView.rect.V_R)} m³ (Δ = `
-                  + `${cstrView.relDev !== null
-                    ? cstrView.relDev.toExponential(2) : "—"})`
-                : `CSTR rectangle = ${fmt(cstrView.rect.specificVolume)} `
-                  + "(m³·s)/mol — F_A0-normalized (no unique feed stream)"}
-            </Badge>
-          </Tooltip>
-        )}
-        {punchline && cstrView && (
-          <Tooltip withArrow multiline w={460}
-            label={"Same job, same chemistry: the witnesses are twins (same "
-              + "0/feed, same constant/reactions — pinned by the test "
-              + "suite) and the knobs write the same T and feed into both.  "
-              + `At the CSTR's own X = ${fmt(cstrView.rect.X)}, the `
-              + "rectangle circumscribes the area because 1/(−r) rises with "
-              + "X for positive-order kinetics: the CSTR does its entire "
-              + "duty at the outlet's lowest rate, the PFR only its last "
-              + "sliver.  Both operands are F_A0-normalized (m³·s/mol), "
-              + "off the engine's own published points."}>
-            <Badge variant="light" color={punchline.ratio > 1 ? "teal" : "yellow"}
-              tt="none" styles={{ root: { cursor: "help" } }}>
-              same X = {fmt(cstrView.rect.X)}: CSTR rectangle ={" "}
-              {fmt(punchline.ratio, 3)}× the PFR area
-            </Badge>
-          </Tooltip>
-        )}
-        {src === "classroom" && !punchline && pfrView && cstrView && (
-          <Text size="xs" c="dimmed">
-            no same-X comparison — the CSTR&apos;s X lies outside the
-            curve&apos;s finite coverage (a partial area would understate the
-            integral, so none is claimed).
-          </Text>
-        )}
-        {src === "current" && pfrView && cstrView && (
-          <Text size="xs" c="dimmed">
-            same-X punchline is classroom-only: this run&apos;s two units are
-            not verified to share feed and kinetics, and comparing areas
-            across different chemistries would be a different claim.
-          </Text>
-        )}
-      </Group>
-
-      {/* The chart. */}
-      <LevenspielSvg
-        pfr={pfrView
-          ? { curve: pfrView.curve, x0: pfrView.x0, xEnd: pfrView.xEnd }
-          : null}
-        cstr={cstrView ? { rect: cstrView.rect } : null}
-        limiting={limiting}
-        busyOverlay={src === "classroom" && busy} />
-
-      {/* The view-geometry provenance, each transform labeled (the standing
-          Methods rule: what this file computes, it declares). */}
-      <Box px={12} pb={8} style={{ flexShrink: 0 }}>
-        <Text size="xs" c="dimmed">
-          Ordinate: 1/(−r_{limiting}) — an ordinate transform for display over
-          the engine&apos;s published (X, −r) points [(m³·s)/mol].
-          {" "}Shaded area: trapezoids over those same points from X ={" "}
-          {fmt(pfrView?.x0 ?? 0, 2)} to X_PFR — this page's own view geometry;
-          the RK4 that made the points is the engine&apos;s.
-          {" "}Rectangle: X_out·1/(−r_out) from the CSTR&apos;s published
-          KPIs.  Nothing here re-derives kinetics.
-        </Text>
-        {pfrView && pfrView.curve.excludedCount > 0 && (
-          <Text size="xs" c="dimmed">
-            {pfrView.curve.excludedCount} published point
-            {pfrView.curve.excludedCount === 1 ? "" : "s"} where the rate
-            vanishes (−r ≤ 0) excluded from the 1/(−r) view — reported here
-            and annotated on the chart, never silently dropped.  Why it
-            vanishes is not decided here: equilibrium is one reason, a
-            consumed limiting reactant and a rate law asked a question
-            outside its window are others.
-          </Text>
-        )}
-      </Box>
+          {pfrView && pfrView.curve.excludedCount > 0 && (
+            <Text size="xs" c="dimmed">
+              {pfrView.curve.excludedCount} published point
+              {pfrView.curve.excludedCount === 1 ? "" : "s"} with −r ≤ 0 excluded from the 1/(−r) view and
+              annotated on the chart.  The rate vanishes for an equilibrium approached by a reversible law, a
+              consumed limiting reactant or a rate law outside its window; the chart does not decide which.
+            </Text>
+          )}
         </Box>
       </Box>
-
-      {/* The chart comes second (DEV.md 4c C277); steps 2-3 explain it. */}
-      {lessonStep(2)}
-      {lessonStep(3)}
-      {lessonStep(4)}
-      {lessonStep(5)}
-      {lessonLimits}
-
-        <LessonQuiz title="Check your understanding" questions={LEVENSPIEL_QUIZ}
-          lesson={LEVENSPIEL_STEPS} />
-
-        <LessonReferences tool="levenspiel" />
-      </Stack>
-    </Box>
+    </Stack>
   );
+
+  // ---- Example 1: the PFR volume as an area ----------------------------------
+  const examplePfr = (
+    <Example n={1} title="Volume of the plug-flow reactor from the area under 1/(−r)">
+      <OriginMark of="engine" run={pfrLive}
+        note="the (X, −r) points and F at every RK4 point of the PFR, and the declared V_R" />
+      <OriginMark of="page"
+        arithmetic="area = trapezoid sum of 1/(−r) over the published points from the inlet to the outlet; V = F_lim,in × area, F_lim,in the profile's inlet F of the limiting reactant" />
+      {pfrView ? (
+        <Table.ScrollContainer minWidth={460}>
+          <Table withTableBorder withColumnBorders fz="xs" data-example-pfr="">
+            <Table.Thead><Table.Tr>
+              <Table.Th>quantity</Table.Th><Table.Th>value</Table.Th><Table.Th>source</Table.Th>
+            </Table.Tr></Table.Thead>
+            <Table.Tbody>
+              <Table.Tr><Table.Td>outlet conversion X</Table.Td><Table.Td>{fmt(pfrView.xEnd)}</Table.Td><Table.Td>engine</Table.Td></Table.Tr>
+              <Table.Tr><Table.Td>F_lim,in, mol/s</Table.Td><Table.Td>{fmt(pfrView.FlimIn)}</Table.Td><Table.Td>engine</Table.Td></Table.Tr>
+              <Table.Tr><Table.Td>area under 1/(−r), (m³ s)/mol</Table.Td><Table.Td>{fmt(pfrView.area)}</Table.Td><Table.Td>chapter</Table.Td></Table.Tr>
+              <Table.Tr><Table.Td>V = F_lim,in × area, m³</Table.Td><Table.Td>{fmt(pfrView.Vview)}</Table.Td><Table.Td>chapter</Table.Td></Table.Tr>
+              <Table.Tr><Table.Td>declared V_R, m³</Table.Td><Table.Td>{fmt(pfrView.V_R)}</Table.Td><Table.Td>engine</Table.Td></Table.Tr>
+              <Table.Tr><Table.Td>relative difference</Table.Td><Table.Td>{sci(pfrView.relDev)}</Table.Td><Table.Td>chapter</Table.Td></Table.Tr>
+            </Table.Tbody>
+          </Table>
+        </Table.ScrollContainer>
+      ) : WAIT}
+      <Text size="sm">
+        The area is the volume per mole of feed of the limiting reactant; multiplied by the inlet molar flow it
+        reproduces the declared volume to the truncation of the trapezoid sum over the engine's points.
+      </Text>
+    </Example>
+  );
+
+  // ---- Example 2: the CSTR volume as a rectangle -----------------------------
+  const exampleCstr = (
+    <Example n={2} title="Volume of the stirred tank from the rectangle at the outlet rate">
+      <OriginMark of="engine" run={cstrLive}
+        note="X_limiting, minus_r_<limiting> and V_R of the CSTR, and the feed stream's flow and composition" />
+      <OriginMark of="page"
+        arithmetic="rectangle = X/(−r) at the outlet; V = F_lim,in × rectangle, F_lim,in = F z of the feed stream" />
+      {cstrView ? (
+        <Table.ScrollContainer minWidth={460}>
+          <Table withTableBorder withColumnBorders fz="xs" data-example-cstr="">
+            <Table.Thead><Table.Tr>
+              <Table.Th>quantity</Table.Th><Table.Th>value</Table.Th><Table.Th>source</Table.Th>
+            </Table.Tr></Table.Thead>
+            <Table.Tbody>
+              <Table.Tr><Table.Td>outlet conversion X</Table.Td><Table.Td>{fmt(cstrView.rect.X)}</Table.Td><Table.Td>engine</Table.Td></Table.Tr>
+              <Table.Tr><Table.Td>−r at the outlet, mol/(m³ s)</Table.Td><Table.Td>{fmt(cstrView.rect.minusR)}</Table.Td><Table.Td>engine</Table.Td></Table.Tr>
+              <Table.Tr><Table.Td>height 1/(−r), (m³ s)/mol</Table.Td><Table.Td>{fmt(cstrView.rect.invR)}</Table.Td><Table.Td>chapter</Table.Td></Table.Tr>
+              <Table.Tr><Table.Td>rectangle X/(−r), (m³ s)/mol</Table.Td><Table.Td>{fmt(cstrView.rect.specificVolume)}</Table.Td><Table.Td>chapter</Table.Td></Table.Tr>
+              <Table.Tr><Table.Td>F_lim,in, mol/s</Table.Td><Table.Td>{fmt(cstrView.FlimIn)}</Table.Td><Table.Td>engine</Table.Td></Table.Tr>
+              <Table.Tr><Table.Td>V = F_lim,in × rectangle, m³</Table.Td><Table.Td>{fmt(cstrView.Vview)}</Table.Td><Table.Td>chapter</Table.Td></Table.Tr>
+              <Table.Tr><Table.Td>declared V_R, m³</Table.Td><Table.Td>{fmt(cstrView.rect.V_R)}</Table.Td><Table.Td>engine</Table.Td></Table.Tr>
+              <Table.Tr><Table.Td>relative difference</Table.Td><Table.Td>{sci(cstrView.relDev)}</Table.Td><Table.Td>chapter</Table.Td></Table.Tr>
+            </Table.Tbody>
+          </Table>
+        </Table.ScrollContainer>
+      ) : WAIT}
+      <Text size="sm">
+        No integration is involved: the engine solved F_A0 X = (−r) V for the extent of reaction, so the
+        rectangle closes on the declared volume to rounding.
+      </Text>
+    </Example>
+  );
+
+  // ---- Example 3: first-order closed forms against the engine -----------------
+  const firstOrderRows = src === "classroom" && pfrView && cstrView
+    && pfrView.Da !== null && pfrView.Xkpi !== null && cstrView.Da !== null
+    ? [
+      { name: "PFR", da: pfrView.Da, xEngine: pfrView.Xkpi, xForm: firstOrderXPfr(pfrView.Da), form: "1 − exp(−Da)" },
+      { name: "CSTR", da: cstrView.Da, xEngine: cstrView.rect.X, xForm: firstOrderXCstr(cstrView.Da), form: "Da/(1 + Da)" },
+    ] : null;
+  const exampleFirstOrder = (
+    <Example n={3} title="Pseudo-first-order law: closed forms against the engine">
+      <OriginMark of="engine" run={cstrLive}
+        note="Da_kTau and X_limiting, the KPIs of each unit; the law is first order in ethanol and zero in the other species" />
+      <OriginMark of="page" arithmetic="X_PFR = 1 − exp(−Da); X_CSTR = Da/(1 + Da)" />
+      {firstOrderRows ? (
+        <Table.ScrollContainer minWidth={460}>
+          <Table withTableBorder withColumnBorders fz="xs" data-example-first-order="">
+            <Table.Thead><Table.Tr>
+              <Table.Th>reactor</Table.Th><Table.Th>Da = kτ (engine)</Table.Th><Table.Th>X (engine)</Table.Th>
+              <Table.Th>closed form</Table.Th><Table.Th>X (closed form)</Table.Th><Table.Th>difference</Table.Th>
+            </Table.Tr></Table.Thead>
+            <Table.Tbody>
+              {firstOrderRows.map((r) => (
+                <Table.Tr key={r.name}>
+                  <Table.Td>{r.name}</Table.Td><Table.Td>{fmt(r.da)}</Table.Td><Table.Td>{fmt(r.xEngine)}</Table.Td>
+                  <Table.Td>{r.form}</Table.Td><Table.Td>{fmt(r.xForm)}</Table.Td>
+                  <Table.Td>{sci(Math.abs(r.xEngine - r.xForm))}</Table.Td>
+                </Table.Tr>
+              ))}
+            </Table.Tbody>
+          </Table>
+        </Table.ScrollContainer>
+      ) : (
+        <Text size="sm" c="dimmed">
+          The example is evaluated for the chapter's two cases once both KPI blocks, with Da_kTau and
+          X_limiting, are in hand.
+        </Text>
+      )}
+      <Text size="sm">
+        The closed forms hold for a first-order law at constant volumetric flow, the reading of both units
+        here; the difference of the PFR is the truncation of the RK4 march.
+      </Text>
+    </Example>
+  );
+
+  // ---- Example 4: the two reactors at one conversion; tanks in series ---------
+  const stair = punchline && pfrView && cstrView
+    ? STAIRCASE_N.map((n) => ({
+      n, v: staircaseSpecificVolume(pfrView.curve.pts, cstrView.rect.X, n),
+    })) : null;
+  const ratioForm = punchline && cstrView ? firstOrderRatio(cstrView.rect.X) : null;
+  const exampleCompare = (
+    <Example n={4} title="Stirred tank and tube at one conversion; tanks in series">
+      <OriginMark of="engine" run={pfrLive}
+        note="the PFR's published (X, −r) points and the CSTR's X_limiting and minus_r" />
+      <OriginMark of="page"
+        arithmetic="area at X = trapezoid sum of the PFR's 1/(−r) from the inlet to the CSTR's X; tank ratio = rectangle/area; N tanks of equal conversion step X/N: sum of (X/N)/(−r)(X i/N), the ordinate by linear interpolation on the PFR's points" />
+      {punchline && cstrView && stair ? (
+        <>
+          <Table.ScrollContainer minWidth={460}>
+            <Table withTableBorder withColumnBorders fz="xs" data-example-compare="">
+              <Table.Thead><Table.Tr>
+                <Table.Th>arrangement for X = {fmt(cstrView.rect.X)}</Table.Th>
+                <Table.Th>V/F_A0, (m³ s)/mol</Table.Th><Table.Th>relative to the PFR</Table.Th>
+              </Table.Tr></Table.Thead>
+              <Table.Tbody>
+                <Table.Tr>
+                  <Table.Td>PFR (area)</Table.Td><Table.Td>{fmt(punchline.areaAtX)}</Table.Td><Table.Td>1</Table.Td>
+                </Table.Tr>
+                {[...stair].reverse().map((r) => (
+                  <Table.Tr key={r.n}>
+                    <Table.Td>{r.n === 1 ? "1 CSTR (rectangle)" : `${r.n} CSTRs in series`}</Table.Td>
+                    <Table.Td>{fmt(r.v)}</Table.Td>
+                    <Table.Td>{r.v !== null ? fmt(r.v / punchline.areaAtX, 4) : "…"}</Table.Td>
+                  </Table.Tr>
+                ))}
+              </Table.Tbody>
+            </Table>
+          </Table.ScrollContainer>
+          <Text size="sm" data-example-compare-ratio="">
+            The rectangle is {fmt(punchline.ratio, 4)} times the area at X = {fmt(cstrView.rect.X)}.  For the
+            first-order law the ratio X/[(1 − X)(−ln(1 − X))] is {fmt(ratioForm, 4)} at that X (chapter's
+            arithmetic).  The staircase of N tanks falls from the rectangle toward the area as N grows.
+          </Text>
+        </>
+      ) : WAIT}
+    </Example>
+  );
+
+  // ---- Example 5: the autocatalytic law, declared -----------------------------
+  const xs = autoMinimumX(AUTO_SEED);
+  const exampleAuto = (
+    <Example n={5} title="Autocatalytic law: the order of the reactors reverses">
+      <OriginMark of="assumption"
+        assumed={`−r_A = k C_A C_P with C_P = C_A0 (s + X), a product fraction s = ${AUTO_SEED} of the feed and one mole of P formed per mole of A consumed; no engine case`} />
+      <OriginMark of="page"
+        arithmetic="in units of k C_A0 τ: V_CSTR = X/[(1 − X)(s + X)]; V_PFR = ln[(s + X)/(s (1 − X))]/(1 + s); minimum of 1/(−r) at X* = (1 − s)/2; tank to X* then tube = X*/[(1 − X*)(s + X*)] + V_PFR(X_f) − V_PFR(X*)" />
+      <Table.ScrollContainer minWidth={460}>
+        <Table withTableBorder withColumnBorders fz="xs" data-example-auto="">
+          <Table.Thead><Table.Tr>
+            <Table.Th>X_f</Table.Th><Table.Th>PFR</Table.Th><Table.Th>CSTR</Table.Th>
+            <Table.Th>smaller of the two</Table.Th><Table.Th>CSTR to X*, then PFR</Table.Th>
+          </Table.Tr></Table.Thead>
+          <Table.Tbody>
+            {AUTO_XF.map((xf) => {
+              const p = autoPfr(AUTO_SEED, xf), c = autoCstr(AUTO_SEED, xf);
+              const t = autoTankThenTube(AUTO_SEED, xf);
+              return (
+                <Table.Tr key={xf}>
+                  <Table.Td>{xf}</Table.Td><Table.Td>{fmt(p, 4)}</Table.Td><Table.Td>{fmt(c, 4)}</Table.Td>
+                  <Table.Td>{c < p ? "CSTR" : "PFR"}</Table.Td><Table.Td>{fmt(t, 4)}</Table.Td>
+                </Table.Tr>
+              );
+            })}
+          </Table.Tbody>
+        </Table>
+      </Table.ScrollContainer>
+      <Text size="sm">
+        Volumes are in units of k C_A0 τ, with s = {AUTO_SEED}.  The ordinate 1/(−r_A) has its least value at
+        X* = {fmt(xs, 4)}.  At the lower conversion the tank is the smaller reactor; at the higher the tube is;
+        the tank followed by a tube is smaller than either alone wherever X_f exceeds X*.
+      </Text>
+    </Example>
+  );
+
+  // ---- Example 6: where the engine's curve is least ---------------------------
+  const minPt = pfrView ? curveMinimum(pfrView.curve.pts) : null;
+  const lastPt = pfrView ? pfrView.curve.pts[pfrView.curve.pts.length - 1]! : null;
+  const exampleSeries = (
+    <Example n={6} title="Least ordinate of the engine's curve and the switching conversion">
+      <OriginMark of="engine" run={pfrLive} note="the PFR's published (X, −r) points" />
+      <OriginMark of="page" arithmetic="least 1/(−r) over the published points; outlet ordinate; their ratio" />
+      {pfrView && minPt && lastPt ? (
+        <Table.ScrollContainer minWidth={460}>
+          <Table withTableBorder withColumnBorders fz="xs" data-example-series="">
+            <Table.Thead><Table.Tr>
+              <Table.Th>point of the PFR curve</Table.Th><Table.Th>X</Table.Th><Table.Th>1/(−r), (m³ s)/mol</Table.Th>
+            </Table.Tr></Table.Thead>
+            <Table.Tbody>
+              <Table.Tr><Table.Td>least ordinate (X*)</Table.Td><Table.Td>{fmt(minPt.x)}</Table.Td><Table.Td>{fmt(minPt.f)}</Table.Td></Table.Tr>
+              <Table.Tr><Table.Td>outlet</Table.Td><Table.Td>{fmt(lastPt.x)}</Table.Td><Table.Td>{fmt(lastPt.f)}</Table.Td></Table.Tr>
+              <Table.Tr><Table.Td>outlet over least</Table.Td><Table.Td>…</Table.Td><Table.Td>{fmt(lastPt.f / minPt.f, 4)}</Table.Td></Table.Tr>
+            </Table.Tbody>
+          </Table>
+        </Table.ScrollContainer>
+      ) : WAIT}
+      <Text size="sm">
+        {pfrView && minPt && minPt.x <= pfrView.x0 + 1e-12
+          ? "The least ordinate is at the inlet point, X* = 0: the tank of the series vanishes and the tube alone is the smallest arrangement for this curve."
+          : "The least ordinate lies inside the interval: a tank carried to X* followed by a tube is smaller than the tube alone."}
+        {" "}Example 5 gives a curve whose least ordinate is inside the interval.
+      </Text>
+    </Example>
+  );
+
+  // ---- The chapter: one section per quantity or method, titled by it --------
+  const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
+  const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
+    ({ id, title: LEVENSPIEL_STEPS.find((s) => s.n === n)!.title, pieces: [{ kind: "step", n }, ...after] });
+  const blocks: LessonBlock[] = [
+    //  The figure stands before its own text: its top is on the first screen.
+    { id: "reactor-volume", title: LEVENSPIEL_STEPS[0]!.title,
+      pieces: [bench(figureBench), { kind: "step", n: 1 }, bench(examplePfr)] },
+    section("perfectly-mixed-tank", 2, bench(exampleCstr)),
+    section("rate-law", 3, bench(exampleFirstOrder)),
+    section("equal-conversion", 4, bench(exampleCompare)),
+    section("autocatalysis", 5, bench(exampleAuto)),
+    section("series", 6, bench(exampleSeries)),
+  ];
+
+  const doc: LessonDoc = {
+    form: "handbook",
+    title: "Reactor sizing: the Levenspiel plot",
+    question: LEVENSPIEL_OPENING,
+    openingNumber: (
+      <Group gap={8} wrap="wrap" align="center" data-opening-number="">
+        <Text size="sm">
+          Conversion of {limiting} in the two units at the volumes set: PFR X = {fmt(pfrView?.xEnd, 4)},
+          {" "}CSTR X = {fmt(cstrView?.rect.X, 4)}.
+        </Text>
+        <OriginMark of="engine" run={pfrLive} />
+      </Group>
+    ),
+    steps: LEVENSPIEL_STEPS, quiz: LEVENSPIEL_QUIZ, limits: LEVENSPIEL_LIMITS,
+    blocks,
+  };
+  return <LessonDocument tool="levenspiel" doc={doc} alerts={alerts} />;
 }
+
+export default LevenspielTool;

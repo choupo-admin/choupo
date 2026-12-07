@@ -54,7 +54,7 @@ import {
   panelCaseFiles, panelDictText, variantById, type PanelSpec,
 } from "../src/case/operatorPanels.js";
 import { OperatorPanelsTool } from "../src/ui/methods/OperatorPanelsTool.js";
-import { PANEL_LIMITS, PANEL_STEPS } from "../src/ui/methods/operatorPanelsLesson.js";
+import { PANEL_LIMITS, PANEL_OPENING, PANEL_QUIZ, PANEL_STEPS } from "../src/ui/methods/operatorPanelsLesson.js";
 import { REPO } from "./witnessOutputs.js";
 import { witnessOutput } from "./witnessRead.js";
 
@@ -205,5 +205,33 @@ describe("the page", () => {
     const esc = (s: string): string => s.replace(/&/g, "&amp;").replace(/'/g, "&#x27;").replace(/"/g, "&quot;");
     for (const s of PANEL_STEPS) expect(html).toContain(esc(s.title.slice(0, 24)));
     for (const l of PANEL_LIMITS) expect(html).toContain(esc(l.title.slice(0, 24)));
+  });
+
+  it("is a handbook chapter: its sections are the steps, in order, with the opening paragraph first", () => {
+    const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(OperatorPanelsTool)));
+    expect(html).toContain("data-handbook-opening");
+    expect(html).toContain("data-handbook-section=\"published-quantities\"");
+    expect(html).toContain("data-handbook-section=\"panel-audit\"");
+    expect(html).toContain("Problems");
+    expect(html).toContain("Limits and sources");
+    expect(html.indexOf("data-handbook-opening")).toBeLessThan(html.indexOf("data-handbook-section"));
+    expect(PANEL_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+  });
+
+  it("every problem points at steps that exist", () => {
+    const ns = new Set(PANEL_STEPS.map((s) => s.n));
+    for (const q of PANEL_QUIZ) for (const n of q.steps) expect(ns.has(n), `${q.id} step ${n}`).toBe(true);
+  });
+
+  it("no string of the chapter addresses the reader", () => {
+    const you = /\b(you|your|yourself)\b/i;
+    const strings = [PANEL_OPENING,
+      ...PANEL_STEPS.flatMap((s) => [s.title, s.body, s.note ?? ""]),
+      ...PANEL_LIMITS.flatMap((l) => [l.title, l.body]),
+      ...PANEL_QUIZ.flatMap((q) => [q.q, q.feedback, ...q.options]),
+      ...PANEL_VARIANTS.flatMap((v) => [v.label, v.story, v.answer]),
+      ...growthStages().map((g) => g.why),
+      ...DEFECTS.map((d) => d.explanation)];
+    for (const t of strings) expect(you.test(t), t.slice(0, 60)).toBe(false);
   });
 });

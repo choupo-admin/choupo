@@ -298,7 +298,7 @@ function toyFindings(stages: readonly BatchStage[], trains: readonly BatchTrain[
       out.push({ id: `overYear:${t.name}`, kind: "overYear", subject: t.name,
         value: t.requiredTime, limit: t.availableTime,
         message: `train ${t.name} needs ${t.requiredTime.toFixed(1)} h of ${t.availableTime} h; `
-          + `the engine REFUSES such a plan` });
+          + `the engine refuses such a plan` });
   return out;
 }
 
@@ -479,6 +479,27 @@ export function everyOrder(spec: MultiSpec): OrderRow[] {
     const rot = [...order.slice(k), ...order.slice(0, k)];
     return { order, required: plan.trains[0]!.requiredTime, cycle: rot.join(" > ") };
   });
+}
+
+// ---- the year from a published campaign ------------------------------------
+
+/** max_j (o_j + t_j): the time the first lot needs to pass through every
+ *  stage, read back from a published campaign span of `nFirst` lots. */
+export function passLatency(spanFirst: number, nFirst: number, limitingCycle: number): number {
+  return spanFirst - (nFirst - 1) * limitingCycle;
+}
+
+/** The year's hours of ONE product on one train from the published first
+ *  campaign: span(n) = span(nFirst) + (n - nFirst) T_L, whole campaigns of
+ *  n_c lots and a last one of the remainder, each followed by the changeover. */
+export function yearHours(
+  lots: number, perCampaign: number, changeover: number,
+  spanFirst: number, nFirst: number, limitingCycle: number,
+): number {
+  const span = (n: number) => spanFirst + (n - nFirst) * limitingCycle;
+  const full = Math.floor(lots / perCampaign);
+  const rem = lots % perCampaign;
+  return full * (span(perCampaign) + changeover) + (rem > 0 ? span(rem) + changeover : 0);
 }
 
 // ---- where each formula was read -----------------------------------------

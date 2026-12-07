@@ -7,336 +7,290 @@
         |        O ptimization  |
        /|\                      |
 -------------------------------------------------------------------------------
+License
+    This file is part of Choupo.
+
+    Choupo is free software: you can redistribute it and/or modify it
+    under the terms of the GNU General Public License as published
+    by the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Choupo is distributed in the hope that it will be useful, but WITHOUT
+    ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+    FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public
+    License for more details (https://www.gnu.org/licenses/gpl-3.0.html).
+
     SPDX-License-Identifier: GPL-3.0-or-later
+
     Credit and attribution: see AUTHORS
     Required legal notices:  see NOTICE
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  The speciation-versus-pH lesson, as DATA, for the same reason every other
-  lesson in this directory is: prose is the part of a tool that rots with
-  nothing failing, and an argument held as data can be asserted to still run
-  end to end.
+  The text of the chapter "Carbonate speciation against pH: the Bjerrum
+  diagram" (tool bjerrum; C535, docs/design/c535-handbook-chapter.md): the
+  opening paragraph, one section per quantity, the problems and the limits.
 
-  THE REASON THIS TOOL EXISTS IS NOT THE DIAGRAM.  Every textbook draws it.
-  What no textbook can show is that the horizontal axis is a RESULT -- and
-  that this is a CHOICE, visible in one word of the case file.  A book
-  substitutes pH into the mass-action expressions, which is arithmetic and
-  always works; Choupo will do that too (`pH 7.8;` fixes [H+] and DROPS the
-  electroneutrality row, reporting the net charge the composition carries
-  instead of forcing it to zero -- the mode a measured laboratory pH needs).
-  This witness declines it: every op says `pH solve;`, so each point had to
-  be a beaker somebody could weigh out and the pH came back from charge.
-  A student who has understood that will never again think the pH of a
-  bicarbonate solution OF GIVEN COMPOSITION is something you choose -- nor
-  that an engine which lets you type one has therefore computed it.  An
-  imposed-pH diagram is a different, valid specification (C150 R11): it
-  needs one total left free, an acid or base amount, to carry the charge.
+  Each relation is written as the engine evaluates it, read in
+  src/propertyOps/Speciate.cpp (the `speciate` operation: totals, pH given or
+  solved, diagnostics) and src/thermo/electrolyte/SpeciationSolver.cpp (mass
+  action in activities, K(T), Davies).  The case is
+  the bundled witness of the tool (props/electrolyte, carbonate pH).  The figure and the
+  worked examples are in BjerrumTool.tsx; their arithmetic is in
+  bjerrumBench.ts.
 
-  WHAT THE ENGINE ACTUALLY EMITS, checked against the witness before this
-  prose was written: 44 `speciate` operations, each publishing pH, the
-  molality and activity coefficient of CO2(aq), HCO3- and CO3--, the ionic
-  strength, the water activity, the charge residual, and three saturation
-  indices.  Nothing here is computed in TypeScript.
+  Quoted numbers (recomputed from the case's golden by
+  bin/curate/check_bjerrum_prose.py): the two crossings 6.341 and 10.262,
+  the activity coefficient of carbonate there, 0.90 and 0.81, and the depth of
+  the sum-to-one shortfall, 0.9997.
 \*---------------------------------------------------------------------------*/
 
-import type { LessonStep, SymbolGloss } from "./lessonStep.js";
+import type { LessonLimit, LessonStep } from "./lessonStep.js";
 import type { QuizQuestion } from "./lessonQuiz.js";
-export type { LessonStep, SymbolGloss };
+export type { LessonStep, LessonLimit };
+
+/** The opening paragraph: the chapter's summary. */
+export const BJERRUM_OPENING = "Dissolved carbon dioxide in water is a family of three forms, the molecule CO2(aq), the "
+  + "bicarbonate ion HCO3- and the carbonate ion CO3--, which differ by one proton each.  The total carbon of a "
+  + "solution is fixed by what was dissolved; the pH decides which form carries it.  A distribution (Bjerrum) "
+  + "diagram plots the fraction of each form against pH.  In this chapter the diagram is built from 44 separate "
+  + "equilibrium calculations of the engine, each a solution of the same total carbonate with a different amount "
+  + "of strong acid or strong base, and the pH of each is a result of its own charge balance, not a value "
+  + "set.  The two crossings of the curves fall near the two dissociation exponents of the record, and the "
+  + "distance between each crossing and its exponent is fixed by the activity coefficients of the ions.  The "
+  + "figure is the diagram of the engine's run at the temperature and total carbonate set.";
+
+/** The numbers of the stored result of the witness at its own controls (298.15 K,
+ *  1 mmol/kg), quoted by the text and by the recorded paragraph of Example 4:
+ *  one home, recomputed from the golden by bin/curate/check_bjerrum_prose.py. */
+export const BJERRUM_RECORDED = { crossing1: "6.341", crossing2: "10.262", gamma1: "0.90", gamma2: "0.81" } as const;
 
 export const BJERRUM_STEPS: readonly LessonStep[] = [
   {
     n: 1,
-    title: "One family, three forms, and a proton moving between them",
-    body: "Dissolve carbon dioxide in water and it does not stay one thing.  "
-      + "It becomes a family: the dissolved gas CO2(aq), the bicarbonate ion "
-      + "HCO3-, and the carbonate ion CO3--, each differing from the next by "
-      + "one proton.  Nothing is created or destroyed as you move between "
-      + "them — the total carbon is fixed — so what a diagram of this system "
-      + "shows is not how much carbon there is, but which form it is in.",
+    title: "Dissociation equilibria of dissolved carbon dioxide",
+    body: "Each form of the family differs from the next by one proton.  The two steps are written on dissolved CO2, "
+      + "first loss of a proton to bicarbonate and second loss to carbonate, and each is governed by a mass-action "
+      + "law in activities.  In the convention of the PHREEQC database from which the records are curated, CO2(aq) "
+      + "stands for all dissolved CO2, the small amount of true carbonic acid H2CO3 included; the constant of the "
+      + "H2CO3 molecule alone is a different, much larger number.  The records are written in the formation "
+      + "direction (CO2aq-formation, logK25 = 6.352; CO3-formation, logK25 = -10.329, in data/standards/chemistry), "
+      + "so the exponents of the dissociation are pK_1 = 6.352 and pK_2 = 10.329 at 298.15 K, one sign convention "
+      + "apart from the files.  The entry of CO2(aq) also declares one water molecule (nuWater), so the engine's law "
+      + "carries a factor of the activity of water, a_w, which stays above 0.9997 in every solution of the "
+      + "witness at its default controls; the exponents of this chapter leave that factor out and the worked "
+      + "example reports its size.  The activity of a species is the product of its activity coefficient and its "
+      + "molality (molality basis, Davies model of the case's thermoPhysPropDict); CO2(aq) is neutral and has an "
+      + "activity coefficient of 1.",
     formula: String.raw`\begin{aligned}
-\ce{CO2(aq) + H2O &<=> HCO3^- + H^+} &\qquad& K_1\\
-\ce{HCO3^- &<=> CO3^2- + H^+} &\qquad& K_2
+K_1 &= \frac{a_{\mathrm{H}}\,a_{\mathrm{HCO_3}}}{a_{\mathrm{CO_2}}} & K_2 &= \frac{a_{\mathrm{H}}\,a_{\mathrm{CO_3}}}{a_{\mathrm{HCO_3}}}\\
+a_i &= \gamma_i\,m_i & \mathrm{p}K &= -\log_{10} K
 \end{aligned}`,
     where: [
-      { sym: "K_1",
-        means: "the first dissociation constant, written on dissolved CO2: the "
-        + "loss of the first proton, from dissolved CO2 to bicarbonate.  In "
-        + "the convention of the PHREEQC data used here, CO2(aq) stands for "
-        + "all the dissolved CO2, the small amount of true carbonic acid "
-        + "H2CO3 included (often written H2CO3*); the constant of the H2CO3 "
-        + "molecule alone is a different, much larger number" },
-      { sym: "K_2",
-        means: "the second: the loss of the proton from bicarbonate to carbonate" },
+      { sym: "K_1", means: "first dissociation constant, CO2(aq) + H2O to HCO3- + H+ (the water-activity factor is left out here)", unit: "dimensionless" },
+      { sym: "K_2", means: "second dissociation constant, HCO3- to CO3-- + H+", unit: "dimensionless" },
+      { sym: "a_{\\mathrm{H}}", means: "activity of the hydrogen ion, whose negative decimal logarithm is the pH of the engine" },
+      { sym: "a_{\\mathrm{HCO_3}}", means: "activity of the bicarbonate ion" },
+      { sym: "a_{\\mathrm{CO_2}}", means: "activity of the dissolved molecule CO2(aq)" },
+      { sym: "a_{\\mathrm{CO_3}}", means: "activity of the carbonate ion" },
+      { sym: "a_i", means: "activity of species i on the molality basis" },
+      { sym: "\\gamma_i", means: "activity coefficient of species i, from the Davies model of the case" },
+      { sym: "m_i", means: "molality of species i", unit: "mol/kg" },
+      { sym: "\\mathrm{p}K", means: "negative decimal logarithm of a dissociation constant", unit: "dimensionless" },
     ],
-    note: "The two constants are not free numbers on this page: they come "
-      + "from data/standards/chemistry/CO2aq-formation.dat and "
-      + "CO3-formation.dat, curated from the USGS PHREEQC database (public "
-      + "domain), and each carries a van't Hoff enthalpy and a full analytic "
-      + "log K(T) — which is why the temperature knob moves them.",
+    note: "The pH of the engine is -log10 of the activity of the free hydrogen ion, on the Davies convention: it is "
+      + "neither the total proton concentration nor the operational scale of a meter calibrated with buffers.",
   },
   {
     n: 2,
-    title: "The pH is not a knob here — and that is the whole lesson",
-    body: "A textbook plots the three fractions against pH by putting pH into "
-      + "the two mass-action expressions and solving for the ratios.  That is "
-      + "arithmetic, and it always works.  Choupo will do it too: “pH 7.8;” is "
-      + "a legal declaration.  Look at what it costs.  Fixing [H+] removes the "
-      + "electroneutrality equation, so the run reports the net charge the "
-      + "composition carries instead of forcing it to zero — the curve you "
-      + "drew describes a real beaker only if something you did not write "
-      + "down carries the missing charge: the Na+ or Cl- of the base or acid "
-      + "that set the pH, or a buffer.  The diagram is real; its counter-ion "
-      + "is untracked.  An imposed-pH diagram is a valid specification, not "
-      + "a forbidden one — it answers a different question, and it describes "
-      + "a real solution once it says what carries the charge: an amount of "
-      + "acid or base left free to hold the pH, which equilibrium codes such "
-      + "as PHREEQC let you name.  What no specification can do is fix every "
-      + "total, the pH and neutrality at once.  In Choupo the given-pH mode "
-      + "is for "
-      + "a measured pH off a laboratory sheet, which is a datum somebody read "
-      + "off an instrument.  This case declares “pH solve;” instead, so [H+] "
-      + "joins the unknowns and charge is what decides it: the solution must "
-      + "be electrically neutral, and given everything else in the beaker "
-      + "that fixes [H+].",
-    formula: String.raw`\sum_i z_i m_i = 0 \quad \longrightarrow \quad [\ce{H+}] \text{, and therefore } \mathrm{pH}`,
+    title: "Electroneutrality and the pH",
+    body: "A speciation operation takes the totals of the master species and either a given pH or the request to "
+      + "solve it (Speciate.cpp: \"pH 7.8;\" or \"pH solve;\").  With a given pH the activity of the hydrogen ion is "
+      + "fixed and its mole balance is dropped, so the solution is neutral only through a strong acid or base that "
+      + "no total declares, and the run reports the net charge the composition carries instead of forcing it to zero "
+      + "(diagnostics chargeResidual, with chargeImposed = 0).  An imposed-pH diagram is a valid specification; it "
+      + "describes a real solution once the amount of acid or base that holds the pH is named.  The witness of this "
+      + "chapter declares \"pH solve;\" on every operation: the hydrogen-ion molality joins the unknowns of the Newton "
+      + "iteration and the electroneutrality condition closes the system.  The totals are then those of a real "
+      + "solution, the pH is the result, and the reported residual is the convergence residual of the charge balance "
+      + "(chargeImposed = 1: the electroneutrality condition is imposed).",
+    formula: String.raw`\sum_i z_i\,m_i = 0 \quad\longrightarrow\quad a_{\mathrm{H}} = 10^{-\mathrm{pH}}`,
     where: [
-      { sym: "\\sum", means: "The sum runs over every aqueous species in the "
-        + "converged table — the masters, H+, OH- and every complex.  It is "
-        + "not decoration: this is a row the solver assembles and imposes, "
-        + "and it is the row that closes the system when the pH is unknown.  "
-        + "A precipitated solid is not in it (a crystal is neutral)." },
-      { sym: "z_i", means: "The charge number of species i, signed: +1 for "
-        + "Na+, −2 for CO3--, 0 for a neutral such as CO2(aq).  It is not "
-        + "fitted — it is read off the species' own curated identity record, "
-        + "and every formation reaction is checked to conserve it before the "
-        + "solve begins.", unit: "dimensionless (elementary charges, signed)" },
-      { sym: "m_i", means: "The molality of species i: moles of i per "
-        + "kilogram of solvent, not per litre of solution.  A concentration "
-        + "declared per litre has to pass through a density before it can "
-        + "enter here, and the engine announces that conversion.",
-        unit: "mol/kg water" },
-      { sym: "\\mathrm{pH}",
-        means: "A result on this page.  With “pH solve;” the free "
-        + "H+ molality joins the Newton unknowns and the row above is what "
-        + "closes for it.  It is reported with its scale: −log10(γ_H · m_H) "
-        + "on the Davies charge-symmetric convention, so this is a free H+ "
-        + "activity — not the total proton concentration, and not the "
-        + "operational scale a laboratory meter reads against buffers.",
-        unit: "dimensionless (a decimal logarithm)" },
+      { sym: "z_i", means: "signed charge number of species i: +1 for Na+, -2 for CO3--, 0 for CO2(aq)", unit: "dimensionless" },
+      { sym: "m_i", means: "molality of species i; the sum runs over every aqueous species of the converged table, H+, OH- and every complex included", unit: "mol/kg" },
+      { sym: "a_{\\mathrm{H}}", means: "activity of the hydrogen ion that results from the solved molality" },
+      { sym: "\\mathrm{pH}", means: "negative decimal logarithm of the hydrogen-ion activity", unit: "dimensionless" },
     ],
-    note: "So the horizontal axis of the diagram below is not an axis anybody "
-      + "set.  It is 44 separate equilibrium calculations, each landing "
-      + "wherever its own charge balance puts it — which is exactly what "
-      + "happens when you titrate in a laboratory, and exactly why a "
-      + "titration curve has the shape it has.",
+    note: "The case declares \"totalsBasis stoichiometric;\" on every operation.  The default basis reads the totals as "
+      + "a laboratory analysis, in which a charge imbalance is a measurement error and the run warns that the solved "
+      + "pH absorbs it; here the imbalance is the titrant.  The declaration changes no number, only what the engine "
+      + "says about it.",
   },
   {
     n: 3,
-    title: "Every point is a beaker",
-    body: "Because this case does not set the pH, the only way to move along "
-      + "its diagram is to change what is in the solution.  The total carbonate is held at 1 "
-      + "mmol/kg throughout; what varies is how much strong acid or strong "
-      + "base sits beside it.  Each of the 44 points is a real neutral "
-      + "mixture — something you could weigh out and dissolve.",
-    formula: String.raw`\begin{array}{ll}
-\mathrm{Na}/C_T = 0 & \text{dissolved } \ce{CO2} \text{ (carbonic acid)}\\
-\mathrm{Na}/C_T = 1 & \text{sodium bicarbonate } (\ce{NaHCO3})\\
-\mathrm{Na}/C_T = 2 & \text{sodium carbonate } (\ce{Na2CO3})\\
-\mathrm{Na}/C_T > 2 & \ce{Na2CO3} + \text{caustic soda}\\
-\text{the acid side} & \text{dissolved } \ce{CO2} + \text{hydrochloric acid}
-\end{array}`,
-    note: "The case declares “totalsBasis stoichiometric;” to say so.  Without "
-      + "it the engine reads the totals as a laboratory analysis, where a "
-      + "charge imbalance means somebody mismeasured, and warns that the "
-      + "solved pH absorbs the error.  That warning is right for a lab sheet "
-      + "and wrong here: this imbalance is the titrant.  Declaring the basis "
-      + "changes no number — it changes what the engine says about them.",
+    title: "Titration coordinate and the composition of each solution",
+    body: "The 44 operations share one total carbonate C_T (one case variable, read by every operation) and differ "
+      + "in the amount of strong base (sodium, as NaOH) or strong acid (chloride, as HCl) added to it.  Each is a "
+      + "neutral mixture that could be weighed out.  The ratio of added sodium to total carbonate is the titration "
+      + "coordinate: 0 is dissolved CO2, 1 is sodium bicarbonate, 2 is sodium carbonate, and above 2 the excess is "
+      + "caustic soda; the acid side is dissolved CO2 with hydrochloric acid.  The titrant amounts of the case are "
+      + "fixed in mol/kg, so a change of C_T moves every solution along the coordinate.  The product of the two constants "
+      + "gives an exact identity of the mass-action laws: the pH of any solution equals the mean of the two "
+      + "exponents plus half the logarithm of the ratio of the activities of carbonate and dissolved CO2.  For "
+      + "the solution of sodium bicarbonate the textbook estimate is the mean alone.",
+    formula: String.raw`\mathrm{pH} = \tfrac{1}{2}\left(\mathrm{p}K_1 + \mathrm{p}K_2\right) + \tfrac{1}{2}\log_{10}\frac{a_{\mathrm{CO_3}}}{a_{\mathrm{CO_2}}}`,
     where: [
-      { sym: "C_T", means: "The total carbonate, held fixed at the same value "
-        + "in all 44 beakers — the one quantity that does not vary from point "
-        + "to point.  That is what makes the diagram a statement about which "
-        + "form the carbon is in rather than how much of it there is.  It is "
-        + "declared once as a case variable and read by every operation.",
-        unit: "mol/kg water (the witness declares 0.001)" },
-      { sym: "\\mathrm{Na}",
-        means: "The total sodium in the beaker, added as strong "
-        + "base (NaOH).  Na/C_T is therefore the titration coordinate: how "
-        + "many equivalents of base per carbonate.  It is an input — the "
-        + "thing you weigh out — while the pH it produces is the output.",
-        unit: "mol/kg water" },
+      { sym: "\\mathrm{pH}", means: "negative decimal logarithm of the hydrogen-ion activity of the solution", unit: "dimensionless" },
+      { sym: "\\mathrm{p}K_1", means: "apparent first dissociation exponent, pH - log10(a_HCO3/a_CO2)", unit: "dimensionless" },
+      { sym: "\\mathrm{p}K_2", means: "apparent second dissociation exponent, pH - log10(a_CO3/a_HCO3)", unit: "dimensionless" },
+      { sym: "a_{\\mathrm{CO_3}}", means: "activity of the carbonate ion" },
+      { sym: "a_{\\mathrm{CO_2}}", means: "activity of the dissolved molecule CO2(aq)" },
     ],
+    note: "The textbook mean 1/2 (pK_1 + pK_2) is the pH of sodium bicarbonate when the carbonate and the dissolved "
+      + "CO2 are present in equal activity, which the proton balance of the pure salt approaches but does not reach.",
   },
   {
     n: 4,
-    title: "The crossovers land on the pK's, and nobody put them there",
-    body: "Read the diagram, at its default settings of 298.15 K and "
-      + "1 mmol/kg total carbonate, where two curves cross.  Below the first "
-      + "crossover the solution is essentially dissolved CO2; between the two "
-      + "it is bicarbonate; above the second it is carbonate.  The crossovers "
-      + "are where two forms are present in equal amounts — and, if every "
-      + "activity coefficient were 1, that would happen at the pH equal to "
-      + "the pK of the step that separates them.  The K's are inputs — the "
-      + "chemistry records of step 1 — but no crossover was: nothing told "
-      + "the solver where to put one, and the titration simply arrives "
-      + "there.  In activities the exact statement, for the first step, is "
-      + "pH = pK1 + log10(a_HCO3 / a_CO2): at equal molalities what is left "
-      + "is log10(γ_HCO3 / γ_CO2), not zero.",
-    formula: String.raw`\begin{aligned}
-\ce{CO2(aq)} &= \ce{HCO3^-} &\quad& \text{at } \mathrm{pH}\ 6.341 &\quad& (\mathrm{p}K_1 = 6.352)\\
-\ce{HCO3^-} &= \ce{CO3^2-} &\quad& \text{at } \mathrm{pH}\ 10.262 &\quad& (\mathrm{p}K_2 = 10.329)
-\end{aligned}`,
+    title: "Distribution fractions and the crossings",
+    body: "The fraction of a form is its molality over the molality of the three drawn forms.  Two forms are present "
+      + "in equal amounts where their curves cross.  With every activity coefficient equal to 1 that happens at the "
+      + "pH equal to the exponent of the step that separates them; in activities the first crossing satisfies "
+      + "pH = pK_1 + log10(gamma_HCO3 / gamma_CO2), and the second pH = pK_2 + log10(gamma_CO3 / gamma_HCO3).  The "
+      + "exponents are inputs, the records of step 1; no crossing is.  At 298.15 K and 1 mmol/kg of total carbonate "
+      + "the crossings of the engine's run lie at pH 6.341 and 10.262, below the exponents 6.352 and 10.329 of the "
+      + "records.  The first shift is the activity coefficient of bicarbonate alone (CO2(aq) being neutral); the "
+      + "carbonate, with an activity coefficient of 0.90 at that pH, is a trace there and moves nothing.  The second "
+      + "is the ratio of the carbonate coefficient, 0.81 at that crossing, to the bicarbonate coefficient.  The "
+      + "crossings are interpolated between the two solutions that bracket them: the axis holds 44 sampled points "
+      + "and none falls exactly on a crossing.",
+    formula: String.raw`f_j = \frac{m_j}{m_{\mathrm{CO_2}} + m_{\mathrm{HCO_3}} + m_{\mathrm{CO_3}}} \qquad \mathrm{pH}_{\times,1} = \mathrm{p}K_1 + \log_{10}\frac{\gamma_{\mathrm{HCO_3}}}{\gamma_{\mathrm{CO_2}}}\qquad \mathrm{pH}_{\times,2} = \mathrm{p}K_2 + \log_{10}\frac{\gamma_{\mathrm{CO_3}}}{\gamma_{\mathrm{HCO_3}}}`,
     where: [
-      { sym: "\\mathrm{p}K_1",
-        means: "−log10 of the equilibrium constant for the first "
-        + "dissociation, CO2(aq) + H2O = HCO3- + H+.  Choupo's chemistry "
-        + "record writes the reaction the other way round, as a formation, "
-        + "so the file carries logK25 = +6.352 for CO2aq-formation and the "
-        + "number you read here is its negative-log twin — the same "
-        + "constant, one convention apart, which is exactly the kind of sign "
-        + "that gets copied wrong between a book and a data file",
-        unit: "dimensionless" },
-      { sym: "\\mathrm{p}K_2", means: "the same for the second dissociation, "
-        + "HCO3- = CO3-- + H+ (the record is CO3-formation, logK25 = "
-        + "−10.329).  It is nearly four pH units above pK1, which is why the "
-        + "three curves separate rather than overlapping",
-        unit: "dimensionless" },
+      { sym: "f_j", means: "fraction of form j among the three drawn forms", unit: "dimensionless" },
+      { sym: "m_j", means: "molality of form j", unit: "mol/kg" },
+      { sym: "m_{\\mathrm{CO_2}}", means: "molality of CO2(aq)", unit: "mol/kg" },
+      { sym: "m_{\\mathrm{HCO_3}}", means: "molality of the bicarbonate ion", unit: "mol/kg" },
+      { sym: "m_{\\mathrm{CO_3}}", means: "molality of the carbonate ion", unit: "mol/kg" },
+      { sym: "\\mathrm{pH}_{\\times,1}", means: "pH at which the fractions of CO2(aq) and bicarbonate are equal", unit: "dimensionless" },
+      { sym: "\\mathrm{pH}_{\\times,2}", means: "pH at which the fractions of bicarbonate and carbonate are equal", unit: "dimensionless" },
+      { sym: "\\mathrm{p}K_1", means: "first dissociation exponent", unit: "dimensionless" },
+      { sym: "\\mathrm{p}K_2", means: "second dissociation exponent", unit: "dimensionless" },
+      { sym: "\\gamma_{\\mathrm{HCO_3}}", means: "activity coefficient of the bicarbonate ion at the crossing" },
+      { sym: "\\gamma_{\\mathrm{CO_2}}", means: "activity coefficient of CO2(aq), equal to 1" },
+      { sym: "\\gamma_{\\mathrm{CO_3}}", means: "activity coefficient of the carbonate ion at the crossing" },
     ],
-    note: "Both crossovers sit slightly below the thermodynamic pK, and the "
-      + "gap is that quotient of activity coefficients: the engine works in activities, a "
-      + "textbook diagram works in concentrations and takes every gamma as 1. "
-      + " The first crossover is moved by the bicarbonate's gamma alone — "
-      + "about 0.975 there, the dissolved CO2 being neutral with gamma 1 — so "
-      + "it shifts only slightly; the carbonate's own gamma there, 0.90, "
-      + "moves nothing, carbonate being a trace at that pH.  The second is "
-      + "moved by the ratio of the "
-      + "carbonate's gamma to the bicarbonate's, and the divalent carbonate is "
-      + "the one that feels it most: 0.81 against 0.95.  Both crossover "
-      + "pH's are interpolated between the two beakers that bracket them: the "
-      + "axis is 44 sampled points, not a continuum, and no beaker lands "
-      + "exactly on a crossing.",
+    note: "A textbook diagram works in concentrations and takes every activity coefficient as 1; the engine works in "
+      + "activities, so its crossings sit below the exponents by the logarithms above.",
   },
   {
     n: 5,
-    title: "The three fractions do not sum to one",
-    body: "Add up the three species' molalities at any point in the middle "
-      + "of the range, divide by all the carbon in the beaker, and you get "
-      + "0.9997, not 1.  (The curves plotted below will not show you that: "
-      + "they are renormalised onto the three, so they sum to exactly 1 by "
-      + "construction, and the shortfall is printed separately beneath "
-      + "them.)  That missing 0.03 % is not round-off and "
-      + "it is not an error: it is a fourth species, the ion pair NaHCO3(aq), "
-      + "which the curated chemistry carries and a three-curve drawing has no "
-      + "room for.  The sodium you added as titrant is not a spectator — it "
-      + "associates weakly with bicarbonate and takes a little of the carbon "
-      + "out of the diagram you are reading.",
-    note: "Look also at where that species is absent.  In the eleven beakers "
-      + "with no sodium in them at all — the whole acid side, and Na/C_T = 0 "
-      + "— the pair does not exist, and the "
-      + "engine refuses to report a species that is not in its table rather "
-      + "than printing a zero — absent and zero are different claims.  This "
-      + "matters more than it looks: a real 'inert' background electrolyte "
-      + "usually is not one either.  Potassium nitrate at 0.5 mol/kg puts "
-      + "5.4 % of all the carbon into KHCO3(aq).",
+    title: "Ion pairing and the closure of the three forms",
+    body: "The three drawn forms do not account for all the carbon of a sodium-bearing solution.  The curated chemistry "
+      + "carries the ion pair NaHCO3(aq), so the sodium added as titrant associates weakly with bicarbonate and "
+      + "removes a little carbon from the three-form drawing: through the middle of the range the three molalities "
+      + "sum to 0.9997 of the total carbon, not 1.  The shortfall is the pair and not round-off.  The curves of the "
+      + "figure are renormalised onto the three drawn forms, so they sum to exactly 1; the shortfall is reported "
+      + "separately.  The pair is reported only where the species exists in the engine's table: in the solutions "
+      + "that contain no sodium (the acid side and the first base solution) the diagnostic is absent, which differs "
+      + "from a reported zero.",
+    formula: String.raw`\varphi = \frac{m_{\mathrm{CO_2}} + m_{\mathrm{HCO_3}} + m_{\mathrm{CO_3}}}{m_{\mathrm{CO_2}} + m_{\mathrm{HCO_3}} + m_{\mathrm{CO_3}} + m_{\mathrm{NaHCO_3}}}`,
+    where: [
+      { sym: "\\varphi", means: "closure of the three drawn forms: the fraction of the carbon of the three forms and the pair that the three forms hold", unit: "dimensionless" },
+      { sym: "m_{\\mathrm{CO_2}}", means: "molality of CO2(aq)", unit: "mol/kg" },
+      { sym: "m_{\\mathrm{HCO_3}}", means: "molality of the bicarbonate ion", unit: "mol/kg" },
+      { sym: "m_{\\mathrm{CO_3}}", means: "molality of the carbonate ion", unit: "mol/kg" },
+      { sym: "m_{\\mathrm{NaHCO_3}}", means: "molality of the ion pair NaHCO3(aq); taken as zero in the quotient where the engine reports none", unit: "mol/kg" },
+    ],
+    note: "A background electrolyte is rarely inert in this respect: the case's variables block records that 0.5 mol/kg "
+      + "of potassium nitrate puts 5.4 % of all the carbon into KHCO3(aq).",
   },
   {
     n: 6,
-    title: "Two ways to move the diagram, and they are different",
-    body: "Raise the temperature and the pK's themselves move: each constant "
-      + "carries its own enthalpy of reaction, so the two steps respond by "
-      + "different amounts and the two crossovers slide by different "
-      + "distances.  Raise the ionic strength instead and the pK's do not "
-      + "move at all — but the activity coefficients fall, hardest for the "
-      + "divalent carbonate ion, and the crossovers move anyway.  Two "
-      + "mechanisms, one appearance.",
-    note: "Only the temperature knob is here.  The background-electrolyte "
-      + "knob is not built.  What it would show follows from step 4 by "
-      + "hand: at 0.5 mol/kg of KNO3, Davies drops the carbonate gamma from "
-      + "0.903 to 0.289 and the bicarbonate's from 0.975 to 0.733 (one ionic "
-      + "strength, so the univalent gamma is the fourth root of the "
-      + "divalent one), and the first crossover of the free species moves "
-      + "from pH 6.341 to about 6.22 (6.352 + log10 0.733).  Counting the "
-      + "KHCO3(aq) pair with the bicarbonate would move it further, to about "
-      + "6.17.  Two defects in the sealing machinery blocked it "
-      + "and were fixed on 2026-08-30; what remains is the curation half, "
-      + "which is the honest blocker — the chemistry list carries no "
-      + "LiHCO3aq record, and potassium is the wrong carrier precisely "
-      + "because KHCO3(aq) would take 5.4 % of the carbon out of the "
-      + "diagram.  Saying so is better than a knob that half works.",
+    title: "Temperature and ionic strength",
+    body: "The diagram moves in two ways of different origin.  A change of temperature moves the constants: the records "
+      + "of both steps carry the PHREEQC analytic expression, and the engine takes log K(T) as the value at 298.15 K "
+      + "plus the change of that expression between 298.15 K and T, with the constant-enthalpy van't Hoff relation as "
+      + "the fallback for a record without an analytic form (SpeciationSolver.cpp, K(T) priority).  The textbook "
+      + "relation with a constant enthalpy is therefore not the one evaluated for these two records, and the two "
+      + "crossings move by different amounts.  A change of ionic strength leaves the constants unchanged and lowers "
+      + "the activity coefficients, most for the divalent carbonate (Davies), which moves the crossings by the "
+      + "logarithms of step 4.  Davies' relation, with A = 0.51 at 298.15 K and scaled in T by the solvent "
+      + "factor of the engine, is the model of the case; it is quoted in the literature as useful to about "
+      + "0.5 mol/kg of ionic strength.",
+    formula: String.raw`\log_{10}\gamma_z = -A\,z^{2}\left(\frac{\sqrt{I}}{1+\sqrt{I}} - 0.3\,I\right)`,
+    where: [
+      { sym: "\\gamma_z", means: "activity coefficient of an ion of charge number z" },
+      { sym: "A", means: "Debye-Hückel slope of the Davies model; 0.51 at 298.15 K", unit: "dimensionless" },
+      { sym: "z", means: "charge number of the ion", unit: "dimensionless" },
+      { sym: "I", means: "ionic strength on the molality basis", unit: "mol/kg" },
+    ],
+    note: "The case holds no background-electrolyte control: a second control for the ionic strength at fixed "
+      + "exponents would separate the two mechanisms, and the curated chemistry has no ion-pair record for a "
+      + "background cation that would leave the three-form closure unchanged.  The background-electrolyte knob is "
+      + "not built; the ionic-strength effect is evaluated from Davies' relation in Example 7.",
   },
 ];
-
-import type { LessonLimit } from "./lessonStep.js";
-export type { LessonLimit };
 
 export const BJERRUM_LIMITS: readonly LessonLimit[] = [
   {
     id: "not-validated",
-    title: "This is a structural witness, not a validation.",
-    body: "No titration measurement is compared against anywhere in this "
-      + "case.  The crossovers landing near the two pK's is an internal "
-      + "consistency check — that the network, the activity model and the "
-      + "charge balance compose into the diagram the chemistry predicts — "
-      + "and not agreement with an experiment.",
+    title: "Structural witness",
+    body: "No titration measurement is compared against anywhere in this case.  The crossings landing near the two "
+      + "exponents is an internal consistency check that the network, the activity model and the charge balance "
+      + "compose into the diagram the chemistry predicts, and not agreement with an experiment.",
   },
   {
     id: "davies-band",
-    title: "The activity model is Davies, and it has a band.",
-    body: "Davies is a charge-only extension of Debye-Hückel: it returns the "
-      + "same gamma for every ion of the same charge and exactly 1 for every "
-      + "neutral species, and it is usually quoted as useful to roughly "
-      + "0.5 mol/kg ionic strength.  At the 1 mmol/kg of this diagram it is "
-      + "comfortable; the run announces the band when a point leaves it.",
+    title: "Davies activity model",
+    body: "Davies is a charge-only extension of Debye-Hückel: it returns the same coefficient for every ion of one "
+      + "charge and exactly 1 for every neutral species, and it is quoted as useful to roughly 0.5 mol/kg of ionic "
+      + "strength.  The ionic strength of the witness at its default settings stays below 0.01 mol/kg; the run "
+      + "announces the band when a point leaves it.",
   },
   {
     id: "complete-only-to-the-reaction-list",
-    title: "The diagram is complete only up to the reactions somebody wrote down.",
-    body: "NaHCO3(aq) appears because a record for it exists.  Lithium forms "
-      + "no carbonate pair here — which is a statement about this reaction "
-      + "list, not about nature: LiHCO3(aq) exists and is weak, and the "
-      + "database simply has nothing to say about it.  A species with no "
-      + "record is invisible, and invisible is not the same as absent.",
+    title: "Reaction list",
+    body: "NaHCO3(aq) appears because a record for it exists.  Lithium forms no carbonate pair in this list, a "
+      + "statement about the list and not about nature: LiHCO3(aq) exists and is weak.  A species without a record "
+      + "is invisible, and invisible is not the same as absent.",
   },
   {
     id: "no-gas-phase",
-    title: "This is a closed solution: no CO2 escapes.",
-    body: "Total carbonate is held fixed at every point.  A real beaker open "
-      + "to the air loses CO2 as it is acidified and gains it as it is made "
-      + "alkaline, which changes the total and bends the whole diagram.  "
-      + "Choupo can pin a gas phase — “atmosphere { pCO2 ...; }”, as "
-      + "pb82_calcite_open_co2 does — but this case deliberately does not, "
-      + "because a closed system is the one the textbook diagram assumes.",
+    title: "Closed solution",
+    body: "The total carbonate is held fixed at every point.  A solution open to the air loses CO2 as it is "
+      + "acidified and gains it as it is made alkaline, which changes the total and bends the whole diagram.  The "
+      + "engine can pin a gas phase (\"atmosphere { pCO2 ...; }\", as pb82_calcite_open_co2 does); this case "
+      + "declares none, the closed system being the one the textbook diagram assumes.",
   },
   {
     id: "no-precipitation",
-    title: "Nothing precipitates here, and the engine says how close it came.",
-    body: "Every sodium-bearing point reports saturation indices for "
-      + "nahcolite, natron and trona — 33 of the 44, the acid side having no "
-      + "sodium and therefore no such mineral to be saturated in.  At "
-      + "1 mmol/kg they stay far below zero, which is why this "
-      + "stays a clean acid-base diagram.  Make the total carbonate a hundred "
-      + "times larger and the diagram acquires a ceiling the drawing has no "
-      + "way to show.",
+    title: "Precipitation",
+    body: "Every sodium-bearing point reports saturation indices for nahcolite, natron and trona; the acid side holds "
+      + "no sodium and reports none.  At 1 mmol/kg they stay far below zero, so the diagram remains an acid-base "
+      + "diagram.  A total carbonate a hundred times larger adds a ceiling that the drawing cannot show.",
   },
   {
     id: "one-family",
-    title: "One acid-base family, chosen for that reason.",
-    body: "Carbonate is two steps and three forms, the smallest system that "
-      + "shows two crossovers and a middle species rising and falling between "
-      + "them.  Boron would be simpler — one step, two curves crossing once "
-      + "(pK 9.24) — and the catalogue carries it (the H3BO3 species and the "
-      + "BOH4-formation reaction; tutorials/props/electrolyte/borate01_felmyWeare "
-      + "speciates it), but this page's witness and its sliders are the "
-      + "carbonate case, so boron is not drawn here.",
+    title: "One acid-base family",
+    body: "Carbonate is two steps and three forms, the smallest system with two crossings and a middle species that "
+      + "rises and falls between them.  Boric acid, one step with pK 9.24, is carried by the catalogue "
+      + "(tutorials/props/electrolyte/borate01_felmyWeare speciates it); the witness and the controls of this "
+      + "chapter are the carbonate case.",
+  },
+  {
+    id: "background-electrolyte",
+    title: "Background electrolyte",
+    body: "The ionic-strength control is outside the chapter's controls (the knob is not built).  A measured run "
+      + "recorded in the case's variables block, 0.5 mol/kg of potassium nitrate, moved the first crossing from "
+      + "pH 6.341 to 6.177 with the KHCO3(aq) pair in the chemistry; the chapter reports the effect of Davies' "
+      + "relation alone in Example 7.",
   },
 ];
 
-/** The questions at the foot of the page (DEV.md 4c C158): drafts for
- *  Vitor's review, each testing a step and naming it. */
+/** The problems at the foot of the chapter (optional; ids kept). */
 export const BJERRUM_QUIZ: readonly QuizQuestion[] = [
   {
     id: "which-form", steps: [1],
-    q: "Moving along the carbonate family from CO2(aq) to HCO3- to CO3--, what does a speciation diagram show?",
+    q: "Along the carbonate family from CO2(aq) to HCO3- to CO3--, what does a speciation diagram show?",
     options: [
       "How much carbon there is in the solution",
       "Which form the fixed total carbon is in",
@@ -344,51 +298,48 @@ export const BJERRUM_QUIZ: readonly QuizQuestion[] = [
       "How much strong acid has been consumed",
     ],
     correct: 1,
-    feedback: "Nothing is created or destroyed between the forms; the total "
-      + "carbon is fixed, so the diagram says which form it is in, not how "
-      + "much there is (step 1).",
+    feedback: "Nothing is created or destroyed between the forms; the total carbon is fixed, so the diagram gives the "
+      + "form that carries it, not the amount (Dissociation equilibria of dissolved carbon dioxide).",
   },
   {
     id: "ph-not-a-knob", steps: [2, 3],
-    q: "Why does the page not simply set the pH and compute the fractions?",
+    q: "Why does the witness solve the pH of each solution instead of setting it and computing the fractions?",
     options: [
-      "Fixing [H+] removes the electroneutrality equation, so the curve describes a beaker only if something unwritten carries the charge that is lacking",
+      "Fixing [H+] removes the electroneutrality equation, so the curve describes a solution only if something unwritten carries the missing charge",
       "The engine cannot accept a pH declaration",
       "The pH is a measured quantity that cannot be varied",
       "Mass action does not apply at fixed pH",
     ],
     correct: 0,
-    feedback: "Declaring the pH is legal but drops the charge balance.  Here "
-      + "every point is a real neutral mixture of carbonate with strong acid "
-      + "or base, and the pH is the result of that beaker's own equilibrium "
-      + "(steps 2 and 3).",
+    feedback: "Declaring the pH is legal but drops the charge balance.  Here every point is a neutral mixture of "
+      + "carbonate with strong acid or base, and its pH results from its own equilibrium (Electroneutrality and the "
+      + "pH; Titration coordinate and the composition of each solution).",
   },
   {
     id: "crossovers", steps: [4],
-    q: "The crossovers of the curves land close to the pK values, though nobody entered them as crossovers.  What does that tell you?",
+    q: "The crossings of the curves lie close to the pK values, though no crossing was entered.  What does the agreement show?",
     options: [
-      "The crossovers are drawn by hand on the page",
+      "The crossings are drawn by hand",
       "Two forms are present in equal amounts at the pK of the step separating them, shifted slightly by activity coefficients",
       "The activity coefficients are always exactly one",
       "The pK values depend on the total carbonate",
     ],
     correct: 1,
-    feedback: "Equal amounts of two forms means pH = pK when every gamma is 1; "
-      + "the engine works in activities, so the crossovers sit slightly below "
-      + "the thermodynamic pK (step 4).",
+    feedback: "Equal amounts of two forms mean pH = pK when every coefficient is 1; the engine works in activities, so "
+      + "the crossings sit slightly below the thermodynamic pK (Distribution fractions and the crossings).",
   },
   {
     id: "temperature-vs-ionic", steps: [6],
-    q: "Raising the ionic strength moves the crossovers although the pK values do not change.  Why?",
+    q: "A rise of the ionic strength moves the crossings although the pK values do not change.  Why?",
     options: [
       "The temperature rises with ionic strength",
-      "The activity coefficients fall, hardest for the divalent carbonate ion",
+      "The activity coefficients fall, most for the divalent carbonate ion",
       "The total carbonate changes",
       "The pK values change but are not shown",
     ],
     correct: 1,
-    feedback: "Temperature moves the constants themselves, each by its own "
-      + "enthalpy; ionic strength leaves the constants alone but lowers the "
-      + "activity coefficients, so the crossovers move anyway (step 6).",
+    feedback: "Temperature moves the constants, each by its own temperature function; the ionic strength leaves the "
+      + "constants alone but lowers the activity coefficients, so the crossings move anyway (Temperature and ionic "
+      + "strength).",
   },
 ];

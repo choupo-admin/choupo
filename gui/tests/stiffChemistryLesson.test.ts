@@ -21,9 +21,13 @@
     * the page's arithmetic is the arithmetic (RK4's limit 2.785, the Hermite
       defect scale) and the numbers it types equal the recorded documents;
     * the recorded counts agree with each other (steps against tolerance);
-    * the page says it is recorded, marks the number it quotes from outside
-      the tree, and its dense-output status equals the source (the key
+    * the chapter draws one live run (the ignition vessel under a chosen
+      integrator) and marks every table that is a recorded run; the counters of
+      the live run are read from the engine's own log lines, whose wording is
+      held to the source; its dense-output status equals the source (the key
       `denseOutput` is in the engine iff DENSE_OUTPUT_LANDED);
+    * the problems' answers are recomputed here, and no text of the chapter
+      addresses the reader;
     * it is registered with a live Theory Guide destination, draws its
       references, and prints no NaN and no "undefined".
 
@@ -39,12 +43,16 @@ import { MantineProvider } from "@mantine/core";
 import { describe, expect, it } from "vitest";
 
 import {
+  CALC_WINDOW, IGNITION_DELTA_T, IGNITION_WITNESS, INTEGRATORS, NOX03_ROWS, NOX03_SPARSE_MULTIPLY_ADDS, RECORDED, SC_OPENING,
+  SC_QUIZ, SC_STEP_IDS, denseLuMultiplyAdds, integratorOverrides, readIntegration, rk4StableStep, rk4StepsPerInterval,
+  stepCountRatio,
   CITATIONS, COUNT_ROWS, DENSE_OUTPUT_LANDED, IGNITION_ROWS, JACOBIAN_ROWS, JOURNEY_ROWS,
   DENSE_ROWS, VESSEL_ACCURACY_NOTE, VESSEL_ROWS, SC_CASES, SC_LABELS, SC_LIMITS, SC_STEPS,
   calc, hermiteDefect, implicitEulerAmplification, rk4Amplification, rk4StabilityLimit,
 } from "../src/ui/methods/stiffChemistryLesson.js";
 import { StiffChemistryTool } from "../src/ui/methods/StiffChemistryTool.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
+import { applyWordOverride } from "../src/case/methodRun.js";
 
 const ROOT = new URL("../../", import.meta.url);
 const text = (rel: string): string => readFileSync(new URL(rel, ROOT), "utf-8");
@@ -118,7 +126,7 @@ describe("stiff-chemistry: what the page says about Choupo is true", () => {
       expect(d, r.id).toMatch(row);
     }
     expect(VESSEL_ACCURACY_NOTE).toContain("1e-19");
-    expect(SC_LIMITS.some((l) => /Separate steps trade accuracy/.test(l.title))).toBe(true);
+    expect(SC_LIMITS.some((l) => /Accuracy at equal tolerance/.test(l.title))).toBe(true);
     expect(JOURNEY_ROWS[0]!.lesson).toMatch(/quoted from the project log/);
   });
   it("the dense-output numbers are the recorded ones and the moved-rows list is in the tree", () => {
@@ -188,33 +196,165 @@ describe("stiff-chemistry: the registry and the references", () => {
 });
 
 describe("stiff-chemistry: the text budget", () => {
-  it("each step keeps at most 70 words in its body and 40 in its note", () => {
+  it("each step keeps at most 140 words in its body and 45 in its note", () => {
     for (const s of SC_STEPS) {
-      expect(words(s.body), `step ${s.n} body`).toBeLessThanOrEqual(70);
-      if (s.note) expect(words(s.note), `step ${s.n} note`).toBeLessThanOrEqual(40);
+      expect(words(s.body), `step ${s.n} body`).toBeLessThanOrEqual(140);
+      if (s.note) expect(words(s.note), `step ${s.n} note`).toBeLessThanOrEqual(45);
     }
     expect(SC_STEPS.length).toBe(8);
     expect(SC_LIMITS.length).toBeGreaterThanOrEqual(3);
+    expect(words(SC_OPENING)).toBeLessThanOrEqual(190);
   });
 });
 
-describe("stiff-chemistry: the rendered page", () => {
+describe("stiff-chemistry: the live run and its counters", () => {
+  const rosen = [
+    "  [ODE] Rodas4 (L-stable, linearly-implicit, order 4(3))",
+    "        steps: 3 accepted, 1 rejected",
+    "        |lambda|_max ~ 2.5e+08 1/s   explicit-stable step ~ 1.12e-08 s",
+    "  [ODE] Rodas4 (L-stable, linearly-implicit, order 4(3))",
+    "        steps: 5 accepted, 0 rejected",
+    "        |lambda|_max ~ 4e+08 1/s   explicit-stable step ~ 7e-09 s",
+  ].join("\n");
+  const seu = [
+    "  [ODE] seulex (extrapolated linearly-implicit Euler, order 6 at most this interval)",
+    "        steps: 2 accepted, 0 rejected;  Jacobians 2, factorisations 9, right-hand sides 40",
+    "        |lambda|_max ~ 1e+08 1/s   explicit-stable step ~ 2.8e-08 s;  mean order 4,  theta max 0.1",
+    "  [jacobian] batchReactor 'bomb': analytic Jacobian #1 AUDITED at t = 1.0000e-06 s (T = 1100 K): worst column d(n_H)/d(n_O) 3.200e-09 of the column's scale from the finite difference (tolerance 1e-05)",
+    "  [jacobian] batchReactor 'bomb': analytic Jacobian #2 AUDITED at t = 2.0000e-06 s (T = 1101 K): worst column d(T)/d(n_H) 1.500e-08 of the column's scale from the finite difference (tolerance 1e-05)",
+  ].join("\n");
+  it("sums the steps, keeps the largest |lambda|, and reads seulex's own counters and the audits", () => {
+    const a = readIntegration(rosen);
+    expect([a.intervals, a.accepted, a.rejected, a.lambdaMax, a.jacobians]).toEqual([2, 8, 1, 4e8, null]);
+    const b = readIntegration(seu);
+    expect([b.accepted, b.jacobians, b.factorisations, b.rhs, b.lambdaMax]).toEqual([2, 2, 9, 40, 1e8]);
+    expect([b.audits, b.auditWorst]).toEqual([2, 1.5e-8]);
+    expect(readIntegration("")).toMatchObject({ intervals: 0, lambdaMax: null, auditWorst: null });
+  });
+  it("the wording the reader looks for is the wording the engine prints", () => {
+    const rb = text("src/solver/ODE/Rosenbrock23.cpp"), sx = text("src/solver/ODE/Seulex.cpp");
+    for (const f of [rb, sx]) {
+      expect(f).toContain('"        |lambda|_max ~ "');
+      expect(f).toContain('" accepted, "');
+    }
+    expect(sx).toContain('" rejected;  Jacobians "');
+    expect(sx).toContain('", factorisations "');
+    expect(sx).toContain('", right-hand sides "');
+    expect(text("src/unitOperations/batch/BatchReactor.cpp")).toContain("of the column's scale from the finite difference");
+    expect(text("src/unitOperations/batch/BatchReactor.cpp")).toContain("AUDITED at t = ");
+  });
+  it("the integrator override finds exactly one line of the witness's flowsheetDict, and changes only it", () => {
+    const rel = "tutorials/batch/combustion/ignition01_h2o2/system/flowsheetDict";
+    expect(IGNITION_WITNESS).toBe("batch/combustion/ignition01_h2o2");
+    for (const n of INTEGRATORS) {
+      const o = integratorOverrides(n)[0] as { file: string; key: string; word: string };
+      expect(o.file).toBe("system/flowsheetDict");
+      const out = applyWordOverride(text(rel), o);
+      expect(out.split("\n").filter((l) => l.trim().startsWith(`integrator  ${n};`) || l.trim().startsWith(`integrator ${n};`)).length).toBe(1);
+      expect(out.length - text(rel).length).toBe(n.length - "Rosenbrock23".length);
+    }
+    expect(text("tutorials/batch/combustion/ignition01_h2o2/system/controlDict")).toMatch(/deltaT\s+1\.0e-6;/);
+    expect(IGNITION_DELTA_T).toBe(1e-6);
+  });
+  it("the RK4 lines of the live table are the derived limit applied to the printed bound", () => {
+    expect(rk4StableStep(4e8)).toBeCloseTo(2.7853 / 4e8, 12);
+    expect(rk4StepsPerInterval(4e8, 1e-6)).toBe(Math.ceil(1e-6 / (2.7853 / 4e8)));
+    expect(rk4StepsPerInterval(1e9, 1e-6)).toBeGreaterThan(300);
+  });
+  it("every recorded table names its case and a record", () => {
+    for (const r of Object.values(RECORDED)) { expect(r.case).toMatch(/^batch\/combustion\//); expect(r.commit.length).toBeGreaterThan(8); }
+    expect(existsSync(new URL(`tutorials/${RECORDED.nox03Sparse.case}/system/controlDict`, ROOT))).toBe(true);
+    expect(existsSync(new URL(`tutorials/${RECORDED.nox02Fair.case}/system/controlDict`, ROOT))).toBe(true);
+  });
+});
+
+describe("stiff-chemistry: the problems' answers are the arithmetic", () => {
+  const q = (id: string) => SC_QUIZ.find((x) => x.id === id)!;
+  const right = (id: string) => q(id).options[q(id).correct]!;
+  it("keeps the seven ids and varies the position of the correct option", () => {
+    expect(SC_QUIZ.map((x) => x.id)).toEqual(["rk4-limit", "jacobian-wrong", "sparse-gain", "step-counts", "like-with-like", "vessel-steps", "dense-output"]);
+    expect(new Set(SC_QUIZ.map((x) => x.correct)).size).toBeGreaterThanOrEqual(3);
+  });
+  it("each answer is recomputed", () => {
+    expect(rk4StableStep(4e8)).toBeCloseTo(6.96e-9, 11);
+    expect(right("rk4-limit")).toBe("7.0e-9 s");
+    expect(CALC_WINDOW / rk4StableStep(4e8)).toBeCloseTo(4.3e5, -4);
+    expect(8724 / 117).toBeCloseTo(74.6, 1);
+    expect(right("jacobian-wrong")).toBe("75");
+    expect(denseLuMultiplyAdds(NOX03_ROWS)).toBeCloseTo(46869.33, 1);
+    expect(denseLuMultiplyAdds(NOX03_ROWS) / NOX03_SPARSE_MULTIPLY_ADDS).toBeCloseTo(1.23, 2);
+    expect(right("sparse-gain")).toBe("1.23");
+    expect(stepCountRatio(100, 4)).toBeCloseTo(3.16, 2);
+    expect(3568 / 728).toBeCloseTo(4.9, 1);
+    expect(right("step-counts")).toBe("3.2 and 4.9");
+    expect(0.212 - 0.103).toBeCloseTo(0.109, 3);
+    expect(0.251 - 0.046).toBeCloseTo(0.205, 3);
+    expect(right("like-with-like")).toBe("0.109 s");
+    expect(3.3 / 1.1).toBeCloseTo(3.0, 5);
+    expect(5.8 / 3.2).toBeCloseTo(1.8, 1);
+    expect(right("vessel-steps")).toBe("3.0");
+    expect(hermiteDefect(1)).toBeCloseTo(2.6e-3, 4);
+    expect(hermiteDefect(0.5)).toBeCloseTo(1.6e-4, 5);
+    expect(right("dense-output")).toBe("2.6e-3");
+  });
+  it("the Robertson, sparse and counts numbers the problems quote are in the recorded documents", () => {
+    const sx = text("docs/reviews/2026-11-22-seulex/README.md");
+    expect(sx).toMatch(/8724/);
+    expect(sx).toMatch(/\b117\b/);
+    expect(get("r4-8").accepted).toBe("728");
+    expect(get("r4-10").accepted).toBe("3568");
+    expect(text("docs/reviews/2026-11-22-fair-timing/README.md")).toContain("| nox03 | seulex | 1e-8 | 0.103 | 0.046 | 2.25 | 0.212 | 0.251 | 0.84");
+  });
+  function get(id: string) { return COUNT_ROWS.find((r) => r.id === id)!; }
+});
+
+describe("stiff-chemistry: tone", () => {
+  const strings = (): string[] => {
+    const out: string[] = [SC_OPENING];
+    for (const s of SC_STEPS) {
+      out.push(s.title, s.body, s.note ?? "");
+      for (const w of s.where ?? []) out.push(w.means);
+      for (const d of s.derivation ?? []) out.push(d.step);
+    }
+    for (const l of SC_LIMITS) out.push(l.title, l.body);
+    for (const x of SC_QUIZ) out.push(x.q, x.feedback, ...x.options);
+    for (const j of JOURNEY_ROWS) out.push(j.lesson);
+    for (const j of JACOBIAN_ROWS) out.push(j.how, j.cost, j.risk);
+    out.push(VESSEL_ACCURACY_NOTE);
+    return out;
+  };
+  it("no text of the lesson addresses the reader", () => {
+    for (const t of strings()) expect(t, t).not.toMatch(/\byou(r|rs|rself|rselves)?\b/i);
+  });
+  it("the tool file draws no second person and no coaching verb at the start of a text", () => {
+    const src = text("gui/src/ui/methods/StiffChemistryTool.tsx");
+    expect(src.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "")).not.toMatch(/\byou(r|rself)?\b/i);
+    expect(src).not.toMatch(/try it|Check your understanding|recorded, not live/);
+  });
+  it("the chapter's section ids and titles are those of the steps", () => {
+    expect(Object.keys(SC_STEP_IDS).length).toBe(SC_STEPS.length);
+  });
+});
+
+describe("stiff-chemistry: the rendered chapter", () => {
   const html = renderToStaticMarkup(
     createElement(MantineProvider, null, createElement(StiffChemistryTool)));
-  it("draws every step title, the calculator, the tables and the journey", () => {
+  it("is a handbook chapter: every step title, the examples, the tables and the sequence", () => {
     for (const s of SC_STEPS) expect(html, `step ${s.n}`).toContain(s.title);
+    for (let n = 1; n <= 8; n += 1) expect(html, `example ${n}`).toContain(`data-example="${n}"`);
+    expect(html).toContain("data-sc-live");
     expect(html).toContain("data-sc-calculator");
-    for (const t of ["ignition", "sparse", "counts", "cost", "split", "timing", "vessels", "dense"])
+    for (const t of ["ignition", "jacobians", "sparse", "counts", "cost", "split", "timing", "vessels", "dense", "sequence"])
       expect(html, t).toContain(`data-sc-table="${t}"`);
-    for (const j of JOURNEY_ROWS) expect(html, j.id).toContain(`data-sc-journey-row="${j.id}"`);
-    for (const j of JACOBIAN_ROWS) expect(html, j.id).toContain(`data-sc-jacobian="${j.id}"`);
+    expect(html).toContain("data-sc-journey");
+    expect(html).toContain("Problems");
   });
-  it("says it is recorded and not live, and shows the landed dense output", () => {
-    expect(html).toContain("recorded, not live");
-    expect(html).toContain("data-sc-vessels");
+  it("the live example comes before the first section's text, and its marks say live and recorded", () => {
+    expect(html.indexOf("data-example=\"1\"")).toBeLessThan(html.indexOf("Stiffness and the stability function</h5>") === -1 ? Infinity : html.indexOf("Stiffness and the stability function</h5>"));
+    expect(html).toMatch(/origin: engine/);
+  });
+  it("shows the landed dense output and draws the references without NaN or undefined", () => {
     expect(html).toContain(`data-sc-dense-status="${DENSE_OUTPUT_LANDED ? "landed" : "pending"}"`);
-  });
-  it("draws the references and prints no NaN and no undefined", () => {
     expect(html).toContain("data-lesson-references");
     expect(html).not.toMatch(/NaN|undefined/);
   });

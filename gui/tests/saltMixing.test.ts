@@ -54,7 +54,7 @@ import {
   lnKspCatalogue, lnKspMeasured, lnKspOfRow, measuredBinaryMolality, NACL, PSI_CAT, ROWS,
   scoreModels, sixSystems, THETA_CAT,
 } from "../src/ui/methods/saltMixingModel.js";
-import { SALT_PREDICTIONS } from "../src/ui/methods/saltMixingLesson.js";
+import { SALT_MIXING_QUIZ, SALT_MIXING_STEPS } from "../src/ui/methods/saltMixingLesson.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 
 vi.mock("../src/ui/plotting/plotly.js", () => ({
@@ -267,23 +267,55 @@ describe("the page", () => {
     expect([...t.origins].sort()).toEqual(["assumption", "engine", "page", "reference"]);
   });
 
-  it("draws three moments, three predictions with nothing revealed, the design and Verify", async () => {
+  it("is a handbook chapter: examples, live engine, problems, no predictions, no moments", async () => {
     const { SaltMixingTool } = await import("../src/ui/methods/SaltMixingTool.js");
     const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(SaltMixingTool)));
-    for (const m of ["understand", "experiment", "verify"]) expect(html).toContain(`data-moment="${m}"`);
-    for (const p of SALT_PREDICTIONS) {
-      expect(html).toContain(`data-prediction="${p.id}"`);
-      expect(html).not.toContain(`data-revealed="${p.id}"`);
-    }
-    expect(html).toContain("Adding KCl to a solution saturated with NaCl");
-    expect(html).toContain("higher or a lower total molality");
-    expect(html).toContain("largest mixing effect");
+    expect(html).toContain("data-handbook-opening");
+    for (let n = 1; n <= 9; n++) expect(html).toContain(`data-example="${n}"`);
+    for (const s of ["data-moment=", "data-prediction=", "data-lesson-lead", "data-waits-for-prediction"])
+      expect(html).not.toContain(s);
+    expect(html).toContain("data-live-engine");
     expect(html).toContain("data-design=");
-    expect(html).toContain("to which temperature would you cool it");
     for (const f of ["binary", "branches", "residuals", "isotherm"]) expect(html).toContain(`data-figure="${f}"`);
-    for (const t of ["models", "engine", "ksp", "records", "rows"]) expect(html).toContain(`data-table="${t}"`);
+    for (const t of ["models", "engine", "ksp", "records", "rows", "estimates"]) expect(html).toContain(`data-table="${t}"`);
+    expect(html).toContain("Problems");
     expect(html).toContain("in-sample");
     expect(html).toContain("data-lesson-references");
     expect(html).toContain("Sources of the measured data");
+  });
+
+  it("opens with the figure: the phase diagram stands before the first section's text", async () => {
+    const { SaltMixingTool } = await import("../src/ui/methods/SaltMixingTool.js");
+    const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(SaltMixingTool)));
+    expect(html.indexOf('data-figure="isotherm"')).toBeGreaterThan(0);
+    expect(html.indexOf('data-figure="isotherm"')).toBeLessThan(html.indexOf("A crystal of the salt MX"));
+  });
+
+  it("no string of the chapter addresses the reader", async () => {
+    const lesson = await import("../src/ui/methods/saltMixingLesson.js");
+    const text = JSON.stringify([lesson.SALT_MIXING_STEPS, lesson.SALT_MIXING_LIMITS, lesson.SALT_MIXING_QUIZ,
+      lesson.SALT_MIXING_OPENING]);
+    expect(text).not.toMatch(/\b(you|your|yourself)\b/i);
+    const { SaltMixingTool } = await import("../src/ui/methods/SaltMixingTool.js");
+    const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(SaltMixingTool)));
+    const visible = html.replace(/<style[\s\S]*?<\/style>/g, " ").replace(/<[^>]*>/g, " ");
+    expect(visible).not.toMatch(/\b(you|your|yourself)\b/i);
+  });
+
+  it("the problems carry the arithmetic their answers state", () => {
+    //  mixing-term: 2 m_K theta + m_K (m_Cl + m_Na) psi at 5.12 NaCl + 2.08 KCl, catalogue theta and psi
+    const mix = 2 * 2.08 * THETA_CAT.value + 2.08 * (7.2 + 5.12) * PSI_CAT.value;
+    expect(mix).toBeCloseTo(-0.0884, 4);
+    const q = SALT_MIXING_QUIZ.find((x) => x.id === "mixing-term")!;
+    expect(q.options[q.correct]).toContain("-0.0884");
+    //  frozen-ion: m (m + 1) = 6.15^2
+    const m = (-1 + Math.sqrt(1 + 4 * 6.15 * 6.15)) / 2;
+    expect(m).toBeCloseTo(5.67, 2);
+    //  yield: 74.55 (4.00 - 2.50)
+    expect(74.55 * 1.5).toBeCloseTo(112, 0);
+    //  significance: 0.0067 / 0.0020 and 0.0062 / 0.0100
+    expect(0.00665515 / 0.00201164).toBeCloseTo(3.3, 1);
+    expect(SALT_MIXING_QUIZ.map((x) => x.correct)).toEqual([1, 3, 1, 0, 2, 3, 0, 1]);
+    for (const x of SALT_MIXING_QUIZ) for (const n of x.steps) expect(SALT_MIXING_STEPS.some((s) => s.n === n)).toBe(true);
   });
 });

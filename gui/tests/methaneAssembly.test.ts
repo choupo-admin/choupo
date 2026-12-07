@@ -48,7 +48,7 @@ import {
 } from "../src/case/methaneAssembly.js";
 import type { TrajectoryData } from "../src/adapters/SolverAdapter.js";
 import { texParses } from "../src/ui/methods/lessonTex.js";
-import { METHANE_LIMITS, METHANE_STEPS, METHANE_TASK } from "../src/ui/methods/methaneAssemblyLesson.js";
+import { METHANE_LIMITS, METHANE_OPENING, METHANE_QUIZ, METHANE_STEPS } from "../src/ui/methods/methaneAssemblyLesson.js";
 import { tutorialByName } from "../src/cases/tutorials.js";
 import { MethaneAssemblyTool } from "../src/ui/methods/MethaneAssemblyTool.js";
 import { METHOD_PATHS, METHOD_TOOLS } from "../src/ui/methods/registry.js";
@@ -82,7 +82,7 @@ describe("methane-assembly: registry and path", () => {
     expect(t?.status).toBe("live");
     expect(t?.discipline).toBe("Reaction engineering");
     expect(t?.theory).toBe("ch:gas-kinetics");
-    expect(t?.origins).toEqual(["engine", "reference", "assumption"]);
+    expect(t?.origins).toEqual(["engine", "page", "reference", "assumption"]);
   });
   it("sits after the rate-constant page in the reaction engineering path", () => {
     const p = METHOD_PATHS.find((x) => x.id === "reaction-engineering");
@@ -313,21 +313,60 @@ describe("methane-assembly: the lesson", () => {
     expect(src).toContain("tr.back().second - tr.front().second) < 200.0");
   });
   it("uses no dash made of hyphens in its own prose", () => {
-    const prose = [METHANE_TASK, ...METHANE_STEPS.flatMap((s) => [s.body, s.note ?? "", ...(s.derivation ?? []).map((d) => d.step)]),
+    const prose = [METHANE_OPENING, ...METHANE_STEPS.flatMap((s) => [s.body, s.note ?? "", ...(s.derivation ?? []).map((d) => d.step)]),
       ...METHANE_LIMITS.map((l) => l.body)];
     for (const p of prose) expect(p, p).not.toMatch(/ -- | - /);
   });
 });
 
-describe("methane-assembly: the page", () => {
-  it("opens on the question and every step, with no run started", () => {
-    const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(MethaneAssemblyTool)));
-    expect(html).toContain("Assemble methane combustion");
-    expect(html).toContain("Start from the hydrogen");
-    expect(html).not.toContain("cases done");
+describe("methane-assembly: the handbook chapter", () => {
+  const src = tree("gui/src/ui/methods/MethaneAssemblyTool.tsx");
+  const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(MethaneAssemblyTool)));
+  const strings = (): string[] => [
+    METHANE_OPENING,
+    ...METHANE_STEPS.flatMap((x) => [x.title, x.body, x.note ?? "", ...(x.where ?? []).map((w) => w.means)]),
+    ...METHANE_LIMITS.flatMap((l) => [l.title, l.body]),
+    ...METHANE_QUIZ.flatMap((q) => [q.q, q.feedback, ...q.options]),
+    ...[...src.matchAll(/>\s*([^<>{}\n][^<>{}]*[a-z][^<>{}]*)\s*</g)].map((m) => m[1]!),
+    ...[...src.matchAll(/"([^"\n]{12,})"/g)].map((m) => m[1]!),
+  ];
+  it("is a handbook chapter, opened on its summary and its figure, with no run waiting for a press", () => {
+    expect(src).toContain('form: "handbook"');
+    expect(html).toContain("Assembly of a methane combustion mechanism");
+    expect(html).toContain("ignition delay");
+    expect(html).toContain("data-card=\"methane-assembly-figure\"");
+    expect(html.indexOf("methane-assembly-figure")).toBeLessThan(html.indexOf(METHANE_STEPS[0]!.body.slice(0, 20)));
     expect(html).not.toContain("integrating the vessel once per reaction");
-    for (const s of METHANE_STEPS) expect(html).toContain(s.title.slice(0, 18).replace("'", "&#x27;"));
-    expect(html).toContain("run the six rungs");
-    expect(html).toContain(`${PETERSEN.T_K} K, ${PETERSEN.P_atm} atm`);
+    expect(html).toContain(`${PETERSEN.T_K} K`);
+  });
+  it("has one section per quantity or method, the figure first, and Problems last", () => {
+    for (const x of METHANE_STEPS) expect(html).toContain(x.title);
+    const at = METHANE_STEPS.map((x) => html.indexOf(x.title));
+    expect(at.every((v, i) => i === 0 || v > at[i - 1]!)).toBe(true);
+    expect(html).toContain("Problems");
+    expect(html.indexOf("Problems")).toBeGreaterThan(at[at.length - 1]!);
+  });
+  it("keeps the seven problems with their ids", () => {
+    expect(METHANE_QUIZ.map((q) => q.id)).toEqual(["delay-definition", "core-spectator", "open-chain",
+      "wrong-reasons", "start-and-end", "ethane-route", "as-good-as"]);
+  });
+  it("holds the examples where their quantity is defined", () => {
+    for (let n = 1; n <= 7; n++) expect(html, `Example ${n}`).toContain(`Example ${n}.`);
+    const at = [1, 2, 3, 4, 5, 6, 7].map((n) => html.indexOf(`Example ${n}.`));
+    expect(at.every((v, i) => i === 0 || v > at[i - 1]!)).toBe(true);
+  });
+  it("never addresses the reader and carries no prediction gate, lead or anchor tag", () => {
+    for (const t of strings()) {
+      expect(t, t).not.toMatch(/\b(you|your|yours|yourself)\b/i);
+      expect(t, t).not.toMatch(/^(try|notice|watch|imagine|raise|choose|predict)\b/i);
+    }
+    expect(src).not.toMatch(/\bgate\(|data-waits-for-prediction|lead:|ANCHOR/);
+    expect(html).not.toMatch(/Try it with the engine|What you see|Check your understanding/);
+  });
+  it("names the page as an actor nowhere in its prose", () => {
+    for (const t of strings()) expect(t, t).not.toMatch(/\bthe page (asks|draws|reads|takes|evaluates|lists|says|shows|only)\b/i);
+  });
+  it("draws every origin kind the registry declares, in the registry's order", () => {
+    for (const k of ["engine", "page", "reference", "assumption"]) expect(src).toContain(`"${k}"`);
   });
 });

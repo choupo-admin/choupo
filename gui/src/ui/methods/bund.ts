@@ -206,7 +206,7 @@ export function problems(b: Bund, tanks: readonly Tank[]): string[] {
   const out: string[] = [];
   if (!(b.L > 0 && b.W > 0)) out.push("the bund needs a positive length and width");
   if (!(b.wall > 0)) out.push("the wall needs a positive height");
-  if (b.slope < 0) out.push("the floor falls towards the sump: a negative slope is not this page's geometry");
+  if (b.slope < 0) out.push("the floor falls towards the sump, so a negative slope is outside this chapter's geometry");
   if (fall(b) >= b.wall) out.push(`the floor falls ${fall(b).toFixed(2)} m across the bund, as much as the wall is high at the sump: the far end would have no wall at all`);
   if (b.freeboard < 0 || b.freeboard >= b.wall) out.push("the freeboard must be at least zero and less than the wall height");
   for (const t of tanks) {

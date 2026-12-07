@@ -58,11 +58,11 @@ import { describe, expect, it } from "vitest";
 import { parse, toJson } from "../src/dict/index.js";
 import { parseScalarString } from "../src/dict/json.js";
 import {
-  CAMPAIGN_SOURCES, everyOrder, lotsPerYear, multiPlan, permutations, scheduleCampaign,
-  singlePlan, type MultiSpec, type SingleSpec, type StageSpec,
+  CAMPAIGN_SOURCES, everyOrder, lotsPerYear, multiPlan, passLatency, permutations, scheduleCampaign,
+  singlePlan, yearHours, type MultiSpec, type SingleSpec, type StageSpec,
 } from "../src/ui/methods/campaignPlanMath.js";
 import {
-  CAMPAIGN_PLAN_LIMITS, CAMPAIGN_PLAN_QUIZ, CAMPAIGN_PLAN_STEPS,
+  CAMPAIGN_PLAN_LIMITS, CAMPAIGN_PLAN_OPENING, CAMPAIGN_PLAN_QUIZ, CAMPAIGN_PLAN_STEPS,
 } from "../src/ui/methods/campaignPlanLesson.js";
 import {
   TOY_A_DEFAULT, TOY_B_DEFAULT, toyASpec, toyBSpec,
@@ -146,15 +146,12 @@ describe("every engine claim is held to the line it cites", () => {
     }
     expect(CAMPAIGN_SOURCES.length).toBeGreaterThanOrEqual(20);
   });
-  it("the lesson names the lines it relies on", () => {
+  it("the lesson names the files it relies on, never a line number", () => {
     const text = JSON.stringify(CAMPAIGN_PLAN_STEPS);
-    for (const cite of ["BatchPlanPass.H:97", "BatchPlanPass.H:98", "BatchPlanPass.H:101-102",
-      "BatchPlanPass.H:108", "BatchPlanPass.H:109", "BatchPlanPass.H:111", "BatchPlanPass.H:112",
-      "BatchPlanPass.H:113", "BatchPlanPass.H:114", "BatchPlanPass.H:120", "BatchPlanPass.H:121",
-      "BatchPlanPass.H:122", "BatchPlanPass.H:123", "BatchPlanPass.H:210", "BatchPlanPass.H:214",
-      "BatchPlanPass.H:219-220", "BatchPlanPass.cpp:518", "postDict:170", "postDict:178",
-      "postDict:112", "postDict:113"])
-      expect(text, cite).toContain(cite);
+    for (const file of ["BatchPlanPass.H", "BatchPlanPass.cpp", "apalutamide01_tablets/system/postDict"])
+      expect(text, file).toContain(file);
+    expect(text).not.toMatch(/BatchPlanPass\.(H|cpp):\d/);
+    expect(text).not.toMatch(/postDict:\d/);
   });
   it("every cited range in the lesson still lies on the text it describes", () => {
     const h = read("src/postProcessing/BatchPlanPass.H").split("\n");
@@ -482,20 +479,30 @@ describe("two products: the order moves nothing; three products: it moves the ye
 
 describe("the page", () => {
   const tool = html(createElement(CampaignPlanTool));
-  it("names both halves at their heads", () => {
+  it("draws both illustrative plants, each named at its head", () => {
     expect((tool.match(/data-half="toy"/g) ?? []).length).toBe(2);
-    expect((tool.match(/data-half="engine"/g) ?? []).length).toBe(2);
-    expect(tool).toContain("The toy");
-    expect(tool).toContain("The engine");
+    expect(tool).toContain("Illustrative plant");
   });
-  it("draws the live Gantt of both toys with the engine's drawing", () => {
+  it("is a handbook chapter: eight worked examples, problems, limits, no lead and no prediction gate", () => {
+    for (let n = 1; n <= 8; n++) expect(tool, `Example ${n}`).toContain(`data-example="${n}"`);
+    expect(tool).toContain("Problems");
+    expect(tool).toContain("Limits and sources");
+    expect(tool).not.toContain("data-waits-for-prediction");
+    expect(tool).not.toContain("Check your understanding");
+  });
+  it("draws the live Gantt of both illustrative plants with the engine's drawing", () => {
     expect((tool.match(/data-batch-gantt=""/g) ?? []).length).toBe(2);
     expect(tool).toContain('data-toy="a"');
     expect(tool).toContain('data-toy="b"');
   });
-  it("the engine halves wait for a click and say which case they run", () => {
-    expect(tool).toContain('data-engine-run="apalutamide01_tablets"');
-    expect(tool).toContain('data-engine-run="donepezil02_two_strengths"');
+  it("the engine examples name the case they read and wait for its run", () => {
+    expect(tool).toContain("data-example-pending");
+    expect(tool).toContain("apalutamide01_tablets");
+    expect(tool).toContain("donepezil02_two_strengths");
+  });
+  it("the figure stands before the first section's text", () => {
+    expect(tool.indexOf('data-toy="a"')).toBeLessThan(tool.indexOf("Stages and trains", tool.indexOf('data-toy="a"')));
+    expect(tool.indexOf("Stages and trains")).toBeLessThan(tool.indexOf('data-toy="a"'));
   });
   it("toy A states T_L, the limiting stage and the hours against the available ones", () => {
     const a = html(createElement(ToyA, { k: TOY_A_DEFAULT, setK: () => {} }));
@@ -513,10 +520,11 @@ describe("the page", () => {
     expect(a).toContain("data-mismatch");
     expect(html(createElement(ToyA, { k: TOY_A_DEFAULT, setK: () => {} }))).not.toContain("data-mismatch");
   });
-  it("toy A says when the engine would refuse the plan", () => {
+  it("toy A says when the engine refuses the plan", () => {
     const a = html(createElement(ToyA, {
       k: { ...TOY_A_DEFAULT, perYear: 20000, lot: 20, available: 800 }, setK: () => {} }));
     expect(a).toContain("data-over");
+    expect(a).toContain("The engine refuses this plan");
   });
   it("toy B: two products say the order is free, three say it is worth hours", () => {
     const two = html(createElement(ToyB, { k: TOY_B_DEFAULT, setK: () => {} }));
@@ -527,7 +535,7 @@ describe("the page", () => {
     expect(three).toContain("fewest hours");
     expect((three.match(/data-order-row=/g) ?? []).length).toBe(6);
   });
-  it("the engine half draws a published plan with the same bars (a toy-shaped plan stands in)", () => {
+  it("a published plan is drawn with the same bars, a toy-shaped plan standing in", () => {
     const plan = singlePlan(toyASpec(TOY_A_DEFAULT));
     const h = html(createElement(PublishedPlan, { plan, caseName: "x" }));
     expect(h).toContain("data-published-summary");
@@ -535,13 +543,61 @@ describe("the page", () => {
     const m = html(createElement(PublishedPlan, { plan: multiPlan(toyBSpec({ ...TOY_B_DEFAULT, count: 3 })), caseName: "y" }));
     expect(m).toContain("data-published-stage");
     expect(m).toContain("campaign");
+    const bare = html(createElement(PublishedPlan, { plan, caseName: "x", tables: false }));
+    expect(bare).not.toContain("data-published-stage");
+    expect(bare).toContain("data-batch-gantt");
   });
   it("HalfBanner names its half", () => {
-    expect(html(createElement(HalfBanner, { half: "toy", children: "x" }))).toContain("The toy");
-    expect(html(createElement(HalfBanner, { half: "engine", children: "x" }))).toContain("The engine");
+    expect(html(createElement(HalfBanner, { half: "toy", children: "x" }))).toContain("Illustrative plant");
+    expect(html(createElement(HalfBanner, { half: "engine", children: "x" }))).toContain("Plan published by the engine");
   });
-  it("the page names the 928.2 h and 2127 h of the engine half", () => {
-    expect(tool).toContain("928.2 h and 2127 h");
+});
+
+describe("the chapter's relations, worked on the illustrative plant", () => {
+  it("the latency and the year are recovered from the first campaign's span", () => {
+    //  default: span(8) = 14 + 7 x 7 = 63, so max(o + t) = 63 - 7 x 7 = 14
+    expect(passLatency(63, 8, 7)).toBeCloseTo(14, 12);
+    expect(yearHours(40, 8, 24, 63, 8, 7)).toBeCloseTo(435, 9);
+  });
+  it("a last campaign of the remainder: 25 lots in campaigns of 7 agree with the full plan", () => {
+    const plan = singlePlan(toyASpec({ ...TOY_A_DEFAULT, lot: 160, lotsPerCampaign: 7 }));
+    const t = plan.trains[0]!;
+    expect(plan.summary.lotsPerYear).toBe(25);
+    near(yearHours(25, 7, t.changeover, t.campaignSpan, 7, t.cycleTime), t.requiredTime, 1e-12, "H");
+  });
+  it("problem 'campaign-hours': 12 lots, n_c = 6, max(o+t) = 14 h, T_L = 5 h, 20 h clean: 118 h", () => {
+    expect(yearHours(12, 6, 20, 14 + 5 * 5, 6, 5)).toBeCloseTo(118, 12);
+  });
+  it("problem 'limiting': terms 3.5, 4, 3 give T_L = 4 h and u = 0.875", () => {
+    expect(Math.max(7 / 2, 4, 3)).toBe(4);
+    expect(7 / 2 / 4).toBeCloseTo(0.875, 12);
+  });
+  it("problem 'tank': tank cycle 1 + 1 + 4 + 1 = 7 h against a dryer of 4 h: u = 4/7", () => {
+    const sp = { ...toyASpec(TOY_A_DEFAULT) };
+    const plan = singlePlan({ ...sp, train: { ...sp.train, stages: sp.train.stages.slice(0, 2) } });
+    expect(plan.stages[0]!.cycleTime).toBeCloseTo(7, 12);
+    expect(plan.stages[1]!.utilisation).toBeCloseTo(4 / 7, 12);
+  });
+  it("problem 'lots': 9000 / 350 is 26 lots and 9100 kg", () => {
+    expect(lotsPerYear(9000, 350)).toBe(26);
+    expect(26 * 350).toBe(9100);
+  });
+  it("problem 'three-products': the two cyclic orders pay 11 h and 17 h of coating cleans", () => {
+    const spec = toyBSpec({ ...TOY_B_DEFAULT, count: 3 });
+    const rows = everyOrder(spec);
+    const hrs = [...new Set(rows.map((r) => r.cycle))].map((c) => rows.find((r) => r.cycle === c)!.required);
+    expect(Math.abs(hrs[0]! - hrs[1]!)).toBeCloseTo(6, 9);
+  });
+  it("the quiz offers its right answers in varied positions", () => {
+    expect(new Set(CAMPAIGN_PLAN_QUIZ.map((q) => q.correct)).size).toBeGreaterThanOrEqual(3);
+    expect(CAMPAIGN_PLAN_QUIZ.map((q) => q.id)).toEqual(["limiting", "tank", "lots", "campaign-hours",
+      "two-products", "three-products", "occupancy"]);
+  });
+  it("no string of the chapter addresses the reader", () => {
+    const text = JSON.stringify([CAMPAIGN_PLAN_OPENING, CAMPAIGN_PLAN_STEPS, CAMPAIGN_PLAN_QUIZ, CAMPAIGN_PLAN_LIMITS])
+      + read("gui/src/ui/methods/CampaignPlanTool.tsx") + read("gui/src/ui/methods/campaignPlanToy.ts");
+    expect(text).not.toMatch(/\b[Yy]ou(r|rs|rself)?\b/);
+    expect(text).not.toMatch(/\b(Try|Notice|Watch|Imagine|Raise|Slide|Move the)\b/);
   });
 });
 

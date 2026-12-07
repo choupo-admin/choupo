@@ -13,21 +13,19 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  The reactor ladder, as DATA (commission C23, 2026-09-28).
+  The text of the chapter "Reactor models by the data available" (tool
+  reactor-ladder; C535, docs/design/c535-handbook-chapter.md; first written as
+  commission C23, 2026-09-28): the opening paragraph, one step per reactor
+  model, the problems and the limits.
 
-  WHY THIS PAGE EXISTS.  The architect asked how a reaction-engineering course
-  is built and found the order he had been taught -- rate law first,
-  equilibrium as its long-time limit -- in the syllabus he looked up.  A design
-  goes the other way: what the atoms allow, then what thermodynamics allows,
-  and only then, when the decision in hand needs a volume, what the rate
-  delivers.  Process simulators carry exactly that ladder of reactor models,
-  and so does Choupo.  This page climbs it on ONE reaction and ONE feed.
-
-  THE PROSE CARRIES ITS MATHEMATICS BETWEEN `$` MARKS and the page draws it
-  with KaTeX; every symbol an equation uses is glossed in that section's
-  `where`.  Every engine claim carries the file:line it was READ at when this
-  was written -- a drafting discipline, not a gate (see CLAUDE.md §6, "A
-  CITATION REQUIREMENT CHANGED WHAT THE READERS READ").
+  Each relation is written as the engine evaluates it, read in
+  src/unitOperations/reactor/ConversionReactor.cpp (solve), EquilibriumReactor.cpp
+  (solve), GibbsReactor.cpp and gibbsMethod/ (the element-potential solve),
+  TemperatureApproach.H (the sign rule), PFR.cpp (the single-reaction path: rate,
+  local volumetric flow, RK4 march) and thermo/reaction/Reaction.cpp
+  (equilibrium, equilibriumKc).  Citations name the file and the function,
+  never a line.  The figure and the worked examples are in ReactorLadderTool.tsx;
+  their numbers are the engine's, from one run of one bundled case.
 
   MEASURED on the native build before this file was written, witness
   tutorials/steady/reactors/ladder01_wgs_three_rungs, equimolar CO + H2O at
@@ -39,395 +37,336 @@
               gibbs  y_CO2          0.420716387613   (= limit, X/2)
               pfr    X at V_R       0.841432775225
       550 K   limit 0.883502911646, pfr 0.883502788958   (the bed reaches the limit;
-              re-measured 2026-11-19 on the gas basis, DEV.md 4c C421 -- the
-              0.865598497629 first written here was the old liquid-basis PFR)
+              re-measured 2026-11-19 on the gas basis, DEV.md 4c C421)
       650 K   limit 0.797474319208, pfr 0.797474319208
       700 K   limit 0.753662089481, pfr 0.753662089481
       600 K with a 50 K approach = 0.797474319208 = the 650 K limit, exactly.
+  Hand check of the shift at 600 K: K 28.1587, X_eq 0.8414.
 \*---------------------------------------------------------------------------*/
 
+import type { LessonStep, LessonLimit } from "./lessonStep.js";
 import type { QuizQuestion } from "./lessonQuiz.js";
+export type { LessonStep, LessonLimit };
 
-export interface LadderGloss { sym: string; means: string; unit?: string }
+/** The opening paragraph: the chapter's summary. */
+export const LADDER_OPENING = "A reaction of known stoichiometry can be represented in a flowsheet by five reactor "
+  + "models, ordered by the data each requires.  The conversion reactor takes the stoichiometry and a declared "
+  + "conversion \\(X\\) of the limiting reactant.  The equilibrium reactor takes the stoichiometry and computes the "
+  + "equilibrium constant \\(K(T)\\) from the standard Gibbs energies of formation held in the catalogue.  The Gibbs "
+  + "reactor takes only the elements and a list of species and minimises the Gibbs energy of the outlet.  The "
+  + "temperature approach \\(\\Delta T\\) places the equilibrium reactor short of equilibrium by one calibrated "
+  + "number.  The plug-flow reactor takes the stoichiometry and a measured rate law and integrates it along the "
+  + "bed.  Each model requires more data than the one before it, and the last requires data that has to be "
+  + "measured on the catalyst.  The figure is the engine's evaluation of the water-gas shift, "
+  + "CO + H\\(_2\\)O \\(\\rightleftharpoons\\) CO\\(_2\\) + H\\(_2\\), for one equimolar feed at 10 bar divided into "
+  + "five equal parts, one for each model: the conversion of CO that each model returns, and the profile of the "
+  + "plug-flow bed against the equilibrium conversion.";
 
-export interface LadderSection {
-  /** Position on the page (and the block marker the symbol gate splits on). */
-  n: number;
-  id: string;
-  /** Which rung this section describes (0 for the frame around them). */
-  rung: 0 | 1 | 2 | 3;
-  title: string;
-  /** Prose; mathematics between `$` marks. */
-  body: string;
-  /** The section's display equation, KaTeX. */
-  eq?: string;
-  /** Every symbol `eq` uses. */
-  where?: readonly LadderGloss[];
-  /** What the rung NEEDS before it can answer -- the cost of climbing. */
-  needs?: string;
-  /** A question to answer before reading on. */
-  check?: { q: string; a: string };
-}
-
-export const LADDER_SECTIONS: readonly LadderSection[] = [
+export const LADDER_STEPS: readonly LessonStep[] = [
   {
     n: 1,
-    id: "order",
-    rung: 0,
-    title: "The order a design climbs in",
-    body: "A reaction-engineering course usually begins with the rate law and "
-      + "reaches equilibrium at the end, as the limit of a very long reactor.  "
-      + "A design runs the other way.  The first question is what the atoms "
-      + "allow, the second is what thermodynamics allows, and only when a "
-      + "decision needs a volume does anyone ask what the rate delivers.  "
-      + "Each rung needs more information than the one below it, and the "
-      + "information on the top rung is the most expensive to get: somebody "
-      + "has to measure it.  So a design climbs only as far as the decision "
-      + "in front of it requires.  This page runs one reaction, the "
-      + "water-gas shift $\\mathrm{CO} + \\mathrm{H_2O} \\rightleftharpoons "
-      + "\\mathrm{CO_2} + \\mathrm{H_2}$, on one equimolar feed at 10 bar, "
-      + "split five ways to five models of the same reactor, in one run.",
+    title: "Five models of one reaction",
+    body: "The water-gas shift is exothermic, reversible and has the same number of gas moles on both sides, "
+      + "\\(\\Delta\\nu = 0\\).  The case of the figure divides one feed of CO and water into five equal parts and "
+      + "sends each part to a different model of the same reactor at the same temperature and pressure.  What each "
+      + "model is given is listed in the second column of the table: the conversion reactor the stoichiometry and "
+      + "\\(X\\); the equilibrium reactor the stoichiometry alone; the equilibrium reactor with an approach the "
+      + "same and a magnitude \\(\\Delta T\\); the Gibbs reactor the elements and four species and no reaction; the "
+      + "plug-flow reactor the stoichiometry, the orders, a rate constant and a bed volume.  The data are of "
+      + "different cost.  A conversion is supplied by a plant, a patent or a vendor.  The formation data of the "
+      + "equilibrium and Gibbs reactors are in the catalogue.  A rate law is measured on one catalyst over one "
+      + "range of conditions, and is the costliest of the five.  A design proceeds as far along the list as the "
+      + "decision in hand requires, and the sections below take the models in that order.",
   },
   {
     n: 2,
-    id: "rung1",
-    rung: 1,
-    title: "Rung 1 — what the atoms allow: a declared conversion",
-    body: "The conversion reactor is told the stoichiometry, the limiting "
-      + "reactant and a conversion $X$, and returns every outlet flow by "
-      + "arithmetic (ConversionReactor.cpp:221–239).  There is no solver.  "
-      + "It is the right model for a first mass balance, and whenever $X$ "
-      + "is known from a running plant, a patent or a vendor.  What it cannot "
-      + "do is tell you whether $X$ is possible: the only bounds it checks are "
-      + "$0 \\le X \\le 1$ and that no outlet amount goes negative "
-      + "(ConversionReactor.cpp:216–219 and 230–233).  The witness declares $X = 0.90$ "
-      + "on purpose.  At 600 K that is above this feed's equilibrium, and the "
-      + "rung prints it without complaint.  The page above does complain: it "
-      + "puts the declared $X$ beside the equilibrium reactor's answer for "
-      + "the same feed, temperature and pressure — two numbers the engine "
-      + "publishes — and warns, in red, whenever the first exceeds the "
-      + "second.  Above the limit, rung 1 is a hypothesis no reactor can "
-      + "reach at those conditions.",
-    eq: String.raw`\xi = \frac{X\,n_{\mathrm{CO},0}}{-\nu_{\mathrm{CO}}}
+    title: "Conversion reactor",
+    body: "The conversion reactor is given the stoichiometry, the limiting reactant and a conversion \\(X\\), and "
+      + "returns every outlet flow by arithmetic: the extent of reaction is the converted amount of the limiting "
+      + "reactant divided by its coefficient, and each species changes by its coefficient times that extent "
+      + "(ConversionReactor.cpp, solve).  No equation is solved and no thermodynamic constant is read in forming the "
+      + "composition.  The unit checks that \\(0 \\le X \\le 1\\) and that no outlet amount is negative.  The duty is "
+      + "the enthalpy difference of the outlet and inlet states on the package's own enthalpy, published with its "
+      + "two parts, the reaction at the outlet temperature and the sensible heating of the feed to it.  The model "
+      + "serves a first mass balance, and any case where \\(X\\) is known from a running plant.  A declared "
+      + "\\(X\\) above the equilibrium conversion of the same feed, temperature and pressure is accepted and runs "
+      + "to exit 0; the unit holds no equilibrium constant to compare it with.  Example 1 compares the declared "
+      + "conversion with the equilibrium reactor's published conversion.",
+    formula: String.raw`\xi = \frac{X\,n_{\mathrm{CO},0}}{-\nu_{\mathrm{CO}}}
 \qquad n_i = n_{i,0} + \nu_i\,\xi`,
     where: [
-      { sym: "\\xi", means: "the extent of reaction", unit: "kmol/h" },
-      { sym: "X", means: "the declared conversion of the limiting reactant, "
-        + "CO here — an input, not a result", unit: "–" },
-      { sym: "n_{\\mathrm{CO},0}", means: "the CO fed", unit: "kmol/h" },
-      { sym: "\\nu_{\\mathrm{CO}}", means: "the stoichiometric coefficient "
-        + "of CO, −1", unit: "–" },
-      { sym: "n_i", means: "the outlet flow of species i", unit: "kmol/h" },
-      { sym: "n_{i,0}", means: "the inlet flow of species i", unit: "kmol/h" },
-      { sym: "\\nu_i", means: "the stoichiometric coefficient of species i, "
-        + "negative for a reactant", unit: "–" },
+      { sym: "\\xi", means: "extent of reaction", unit: "kmol/h" },
+      { sym: "X", means: "declared conversion of the limiting reactant, CO here: an input of the model", unit: "mol/mol" },
+      { sym: "n_{\\mathrm{CO},0}", means: "CO fed to the unit", unit: "kmol/h" },
+      { sym: "\\nu_{\\mathrm{CO}}", means: "stoichiometric coefficient of CO, equal to −1", unit: "–" },
+      { sym: "n_i", means: "outlet flow of species i", unit: "kmol/h" },
+      { sym: "n_{i,0}", means: "inlet flow of species i", unit: "kmol/h" },
+      { sym: "\\nu_i", means: "stoichiometric coefficient of species i, negative for a reactant", unit: "–" },
     ],
-    needs: "The stoichiometry, and one number somebody else must supply.",
-    check: {
-      q: "Why does this rung accept X = 0.90 when thermodynamics forbids it?",
-      a: "Because nothing on this rung knows the equilibrium constant.  It "
-        + "balances atoms; whether the number is reachable is a question for "
-        + "the rung above.  Nothing in the engine compares the two today; "
-        + "this page does, from the two numbers the engine publishes, and "
-        + "says so in red when X lies above the limit.",
-    },
   },
   {
     n: 3,
-    id: "rung2",
-    rung: 2,
-    title: "Rung 2 — what thermodynamics allows: the limit",
-    body: "The equilibrium reactor is told the same reaction and no "
-      + "conversion.  It computes $K(T)$ from the Gibbs energies of formation "
-      + "the catalogue already holds and solves for the composition that "
-      + "satisfies it.  There is no rate and no volume in it.  For the shift, "
-      + "two moles of gas give two (Δν = 0), so in the ideal-gas quotient "
-      + "this witness declares the explicit pressure factor cancels (a "
-      + "non-ideal equation of state could still bring a pressure effect "
-      + "through the fugacity coefficients) and, on an "
-      + "equimolar feed, the whole solve collapses to one line you can check "
-      + "by hand.  With the engine's $K(600\\,\\mathrm{K}) = 28.1587$, "
-      + "$\\sqrt{K} = 5.3065$ and $X_\\mathrm{eq} = 0.8414$, which is the "
-      + "number in the table.  The Gibbs reactor gets there by another road: "
-      + "it is given elements and species and no reaction at all, and it "
-      + "minimises the mixture's Gibbs energy.  Over exactly these four "
-      + "species the only reaction they permit is the shift, so the two must "
-      + "agree to every digit.  Add methane to its list and they would not "
-      + "(the page Declared pathways is that lesson).",
-    eq: String.raw`K(T) = \exp\!\left(-\frac{\Delta G^\circ(T)}{R\,T}\right)
-= \frac{y_{\mathrm{CO_2}}\,y_{\mathrm{H_2}}}{y_{\mathrm{CO}}\,y_{\mathrm{H_2O}}}
-= \frac{X_\mathrm{eq}^2}{(1-X_\mathrm{eq})^2}
-\;\;\Rightarrow\;\;
-X_\mathrm{eq} = \frac{\sqrt{K}}{1+\sqrt{K}}`,
+    title: "Equilibrium reactor",
+    body: "The equilibrium reactor is given the same reaction and no conversion.  It computes the equilibrium "
+      + "constant from the standard Gibbs energies of the species as ideal gases at the reactor temperature "
+      + "(Reaction::equilibrium, from the formation data of the catalogue), with the standard pressure "
+      + "\\(P_0 = 1\\) bar, and solves for the extents at which the reaction quotient equals \\(K\\).  The Newton "
+      + "iteration is carried on the logarithm of the amounts, and its iteration count is published.  For an "
+      + "ideal-gas package the quotient is \\(\\prod_i (y_i P/P_0)^{\\nu_i}\\); for a real-gas package the fugacity "
+      + "coefficients of the outlet composition enter the quotient as well, which the textbook ideal-gas form "
+      + "omits.  The conversion published by the unit is the extent divided by the extent at which the first "
+      + "reactant is exhausted, \\(\\xi/\\xi_{\\max}\\).  For the shift \\(\\Delta\\nu = 0\\), so the pressure "
+      + "factor of the quotient is 1 and \\(K\\) is the same on a pressure, a concentration and a mole-fraction "
+      + "basis.  On an equimolar feed the whole solution reduces to one line, given in the derivation.  \\(K\\) "
+      + "falls with temperature because the shift is exothermic, by the van 't Hoff relation "
+      + "\\(\\mathrm{d}\\ln K/\\mathrm{d}T = \\Delta H/(R T^2)\\).  The model contains no rate and no volume: "
+      + "it states the conversion that no reactor can exceed at these conditions, however large.",
+    formula: String.raw`K(T) = \exp\!\left(-\frac{\Delta G^\circ(T)}{R\,T}\right) = \prod_i \left(\frac{y_i\,P}{P_0}\right)^{\nu_i}
+\qquad \Delta G^\circ = \sum_i \nu_i\,g^\circ_i(T)`,
     where: [
-      { sym: "K", means: "the equilibrium constant of the shift; with "
-        + "Δν = 0 it is the same on a pressure and a mole-fraction basis",
-        unit: "–" },
-      { sym: "T", means: "the reactor temperature", unit: "K" },
-      { sym: "\\Delta G^\\circ", means: "the standard Gibbs energy of "
-        + "reaction, Σ ν_i g_i° from the formation data", unit: "J/mol" },
-      { sym: "R", means: "the gas constant", unit: "J/(mol·K)" },
-      { sym: "y_{\\mathrm{CO_2}}", means: "the outlet mole fraction of CO₂; "
-        + "likewise H₂, CO and H₂O", unit: "–" },
-      { sym: "y_{\\mathrm{H_2}}", means: "the outlet mole fraction of H₂",
-        unit: "–" },
-      { sym: "y_{\\mathrm{CO}}", means: "the outlet mole fraction of CO",
-        unit: "–" },
-      { sym: "y_{\\mathrm{H_2O}}", means: "the outlet mole fraction of "
-        + "water", unit: "–" },
-      { sym: "X_\\mathrm{eq}", means: "the equilibrium conversion of CO — "
-        + "a result here", unit: "–" },
+      { sym: "K", means: "equilibrium constant of the reaction at the reactor temperature", unit: "–" },
+      { sym: "T", means: "reactor temperature", unit: "K" },
+      { sym: "\\Delta G^\\circ", means: "standard Gibbs energy of reaction", unit: "J/mol" },
+      { sym: "R", means: "gas constant", unit: "J/(mol K)" },
+      { sym: "y_i", means: "outlet mole fraction of species i", unit: "mol/mol" },
+      { sym: "P", means: "reactor pressure", unit: "Pa" },
+      { sym: "P_0", means: "standard pressure, 1 bar", unit: "Pa" },
+      { sym: "\\nu_i", means: "stoichiometric coefficient of species i", unit: "–" },
+      { sym: "g^\\circ_i", means: "standard Gibbs energy of species i as an ideal gas, from the formation data", unit: "J/mol" },
+      { sym: "y_{\\mathrm{CO_2}}", means: "outlet mole fraction of CO₂", unit: "mol/mol" },
+      { sym: "y_{\\mathrm{H_2}}", means: "outlet mole fraction of H₂", unit: "mol/mol" },
+      { sym: "y_{\\mathrm{CO}}", means: "outlet mole fraction of CO", unit: "mol/mol" },
+      { sym: "y_{\\mathrm{H_2O}}", means: "outlet mole fraction of water", unit: "mol/mol" },
+      { sym: "X", means: "conversion of CO on the equimolar feed", unit: "mol/mol" },
+      { sym: "X_\\mathrm{eq}", means: "equilibrium conversion of CO, the value of X that satisfies the equation", unit: "mol/mol" },
     ],
-    needs: "Formation data (already curated, so free) and a decision about "
-      + "which reactions — or which species — are allowed.",
-    check: {
-      q: "Heat the reactor from 550 K to 700 K.  Which way does the limit move, "
-        + "and why?",
-      a: "Down, from 0.884 to 0.754: the shift is exothermic, so K falls as T "
-        + "rises (van 't Hoff).  A hotter bed is faster and allows less.",
-    },
+    derivation: [
+      { step: "With Δν = 0 the pressure factor of the quotient equals 1, and for the shift the quotient is written "
+          + "with the four outlet mole fractions.",
+        eq: String.raw`K = \frac{y_{\mathrm{CO_2}}\,y_{\mathrm{H_2}}}{y_{\mathrm{CO}}\,y_{\mathrm{H_2O}}}` },
+      { step: "An equimolar feed of CO and water converted to the fraction X of CO gives, with no change in the "
+          + "number of moles, the outlet mole fractions below.",
+        eq: String.raw`y_{\mathrm{CO_2}} = y_{\mathrm{H_2}} = \frac{X}{2}
+\qquad y_{\mathrm{CO}} = y_{\mathrm{H_2O}} = \frac{1-X}{2}` },
+      { step: "The quotient becomes the square of one ratio, and its root gives the equilibrium conversion.",
+        eq: String.raw`K = \frac{X_\mathrm{eq}^2}{(1-X_\mathrm{eq})^2}
+\;\;\Rightarrow\;\; X_\mathrm{eq} = \frac{\sqrt{K}}{1+\sqrt{K}}` },
+    ],
   },
   {
     n: 4,
-    id: "approach",
-    rung: 2,
-    title: "Rung 2, with a margin — the temperature approach",
-    body: "No real bed reaches the limit, because the last few per cent cost "
-      + "most of the volume (rung 3 shows how much).  Before any rate law "
-      + "exists, a designer states how far short of the limit the bed will "
-      + "sit, and states it as a temperature: $K$ is evaluated at "
-      + "$T + \\Delta T$ for a reaction that is exothermic as it runs, at "
-      + "$T - \\Delta T$ for one that is endothermic.  You declare only the "
-      + "magnitude and the engine picks the side from a probe solve at $T$ "
-      + "(EquilibriumReactor.cpp:746–789; announced in the run log).  The "
-      + "outlet stays at the physical $T$; only $K$ moves.  $\\Delta T$ is a "
-      + "number calibrated from plants and catalyst vendors, never predicted, "
-      + "and it is the bridge between the limit and a real reactor.  The "
-      + "page Approach to equilibrium teaches it in full.",
-    eq: String.raw`K_\mathrm{design} = K\!\left(T + \Delta T\right)
-\quad\text{(exothermic as it runs)}`,
+    title: "Gibbs reactor over the same species",
+    body: "The Gibbs reactor is given the elements, a list of species with their atom counts, and no reaction.  "
+      + "Its outlet minimises the Gibbs energy of the mixture subject to conservation of every element of the "
+      + "feed, solved in the engine through one element potential per element (GibbsReactor.cpp, solve; "
+      + "gibbsMethod/ElementPotential.cpp).  The reactions the model can express are those that the species list "
+      + "allows: the number of independent reactions is the number of species minus the rank of the atom matrix, "
+      + "which is 4 − 3 = 1 for CO, H\\(_2\\)O, CO\\(_2\\) and H\\(_2\\) over the elements C, H and O.  That one "
+      + "reaction is the shift, so the Gibbs reactor and the equilibrium reactor evaluate the same condition from "
+      + "the same standard Gibbs energies and agree to the precision of their two solvers.  A species added to the "
+      + "list, methane for example, adds a reaction, and the two models then differ unless the equilibrium reactor "
+      + "is given the added reaction as well; the chapter on declared pathways treats that case.  The Gibbs reactor "
+      + "publishes the outlet mole fractions and the element potentials and no conversion.",
+    formula: String.raw`\min_{n \ge 0}\; G(T,P,n) \quad \text{subject to} \quad A\,n = b
+\qquad N_\mathrm{rxn} = N_\mathrm{sp} - \operatorname{rank} A`,
     where: [
-      { sym: "K_\\mathrm{design}", means: "the equilibrium constant the "
-        + "design is solved against", unit: "–" },
-      { sym: "K", means: "the equilibrium constant as a function of "
-        + "temperature, as in rung 2", unit: "–" },
-      { sym: "T", means: "the physical reactor temperature, which the outlet "
-        + "keeps", unit: "K" },
-      { sym: "\\Delta T", means: "the declared approach, a magnitude",
-        unit: "K" },
+      { sym: "G", means: "Gibbs energy of the outlet mixture, the quantity minimised", unit: "J" },
+      { sym: "T", means: "reactor temperature", unit: "K" },
+      { sym: "P", means: "reactor pressure", unit: "Pa" },
+      { sym: "n", means: "vector of outlet molar flows of the listed species, the unknown", unit: "mol/s" },
+      { sym: "A", means: "atom matrix: one row per element, one column per species", unit: "atoms per molecule" },
+      { sym: "b", means: "atom inventory of the feed, equal to A applied to the feed flows", unit: "mol/s of atoms" },
+      { sym: "N_\\mathrm{rxn}", means: "number of independent reactions the species list permits", unit: "–" },
+      { sym: "N_\\mathrm{sp}", means: "number of listed species", unit: "–" },
     ],
-    needs: "One number from experience: how far from equilibrium beds of "
-      + "this kind actually run.",
-    check: {
-      q: "At 600 K a 50 K approach gives exactly the 650 K limit.  Why exactly?",
-      a: "On an ideal gas the composition depends on the temperature only "
-        + "through K, and the approach moves only K.  So evaluating K at "
-        + "650 K and running at 600 K gives the 650 K composition.",
-    },
   },
   {
     n: 5,
-    id: "rung3",
-    rung: 3,
-    title: "Rung 3 — what the rate delivers: a volume",
-    body: "Only now does a volume appear.  The plug-flow reactor integrates "
-      + "the rate along the bed.  Its reverse term is built from the same "
-      + "equilibrium constant, $k_r = k_f / K$ (PFR.cpp:221–229), so the net "
-      + "rate vanishes exactly at the limit: the profile rises toward the "
-      + "rung-2 line and cannot cross it, however long the bed.  That "
-      + "closure holds here for two reasons worth naming: the law's orders "
-      + "are the stoichiometric coefficients (mass action), and the shift "
-      + "has Δν = 0, so K on a concentration basis is the same number as "
-      + "the dimensionless thermodynamic K.  For a reaction that changes "
-      + "the number of moles, the K in $k_r = k_f / K$ must be written on "
-      + "the same basis and standard state as the rate law (the engine "
-      + "converts for an ideal gas, Reaction.cpp:266–256, which is the basis "
-      + "of the batch reactor; this PFR refuses such a reverse "
-      + "term by name when the reaction changes the number of moles, PFR.cpp:223–224), and a law whose "
-      + "orders are not the stoichiometric ones does not vanish at "
-      + "equilibrium through that ratio alone.  Read the "
-      + "shape.  Most of the conversion arrives in the first part of the bed, "
-      + "and the approach line is crossed early.  After that, most of the "
-      + "remaining volume buys the last couple of per cent.  That tail is why "
-      + "the approach heuristic exists.  Now cool the bed to 550 K.  The limit "
-      + "rises to 0.884 and, on this witness's gas basis, the same bed reaches it "
-      + "(0.8835028 against 0.8835029): this bed is long enough at every "
-      + "temperature on the slider, so equilibrium is what binds throughout.  "
-      + "A shorter bed, or a less active catalyst, would end below the limit "
-      + "first where the rate is slowest, at the cool end, and the badge on the "
-      + "plot says which of the two binds for the values you set.  That is why "
-      + "industry runs the shift in two beds: a hot one where the rate is fast, "
-      + "then a cooler one on a more active catalyst, where the limit is higher.",
-    eq: String.raw`\frac{\mathrm{d}F_{\mathrm{CO}}}{\mathrm{d}V} = -r, \qquad
-r = k_f(T)\left(C_{\mathrm{CO}}\,C_{\mathrm{H_2O}}
-- \frac{C_{\mathrm{CO_2}}\,C_{\mathrm{H_2}}}{K(T)}\right), \qquad
-k_f = A\,\exp\!\left(-\frac{E_a}{R\,T}\right)`,
+    title: "Temperature approach",
+    body: "A converter in service leaves its catalyst short of equilibrium, and a design that is sized on the "
+      + "equilibrium conversion states a flow that the plant does not deliver.  Before a rate law exists, the "
+      + "temperature approach places the outlet short of equilibrium by one calibrated number.  In the engine the "
+      + "equilibrium constant of each declared reaction is evaluated at \\(T + s\\,\\Delta T\\), where \\(s\\) is "
+      + "+1 for a reaction that runs exothermically from the feed and −1 for one that runs endothermically "
+      + "(TemperatureApproach.H, EquilibriumReactor.cpp, solve).  A case declares only the magnitude "
+      + "\\(\\Delta T\\); the unit solves the equilibrium at the physical temperature once, reads the direction in "
+      + "which each reaction runs and its enthalpy change, and takes the sign from them, printing the "
+      + "direction in the run.  The outlet temperature, the enthalpy and the duty stay at the physical \\(T\\); "
+      + "only \\(K\\) moves, and the temperature at which \\(K\\) was evaluated is published.  The textbook "
+      + "definition of an approach, used on plant data, runs the other way: from the measured outlet composition "
+      + "the temperature \\(T_\\mathrm{eq}\\) is found at which that composition would be the equilibrium one, and "
+      + "the approach is \\(T_\\mathrm{eq} - T\\).  The engine's reading is temperature to composition and the "
+      + "plant's is composition to temperature; both name the same horizontal distance on a plot of conversion "
+      + "against temperature.  The value of \\(\\Delta T\\) is calibrated from plants and catalyst vendors and is "
+      + "not predicted by the model.  The chapter on the Gibbs reactor and the approach to equilibrium treats the "
+      + "sign rule and the restrictions of a single parameter.",
+    formula: String.raw`K_\mathrm{design} = K\!\left(T + s\,\Delta T\right)
+\qquad s = \begin{cases} +1 & \text{exothermic as it runs} \\ -1 & \text{endothermic as it runs} \end{cases}`,
     where: [
-      { sym: "F_{\\mathrm{CO}}", means: "the CO molar flow at a point in the "
-        + "bed", unit: "mol/s" },
-      { sym: "V", means: "the reactor volume from the inlet to that point",
-        unit: "m³" },
-      { sym: "r", means: "the net rate of the shift per unit volume",
-        unit: "mol/(m³·s)" },
-      { sym: "k_f", means: "the forward rate constant", unit: "m³/(mol·s)" },
-      { sym: "T", means: "the reactor temperature", unit: "K" },
-      { sym: "C_{\\mathrm{CO}}", means: "the CO concentration; likewise "
-        + "H₂O, CO₂ and H₂", unit: "mol/m³" },
-      { sym: "C_{\\mathrm{H_2O}}", means: "the water concentration",
-        unit: "mol/m³" },
-      { sym: "C_{\\mathrm{CO_2}}", means: "the CO₂ concentration",
-        unit: "mol/m³" },
-      { sym: "C_{\\mathrm{H_2}}", means: "the H₂ concentration",
-        unit: "mol/m³" },
-      { sym: "K", means: "the equilibrium constant of rung 2 (Δν = 0, so the "
-        + "concentration basis is the same number)", unit: "–" },
-      { sym: "A", means: "the pre-exponential factor", unit: "m³/(mol·s)" },
-      { sym: "E_a", means: "the activation energy", unit: "J/mol" },
-      { sym: "R", means: "the gas constant", unit: "J/(mol·K)" },
+      { sym: "K_\\mathrm{design}", means: "equilibrium constant against which the outlet is solved", unit: "–" },
+      { sym: "K", means: "equilibrium constant as a function of temperature, as in the previous section", unit: "–" },
+      { sym: "T", means: "physical reactor temperature, which the outlet keeps", unit: "K" },
+      { sym: "s", means: "sign assigned by the engine from the direction and the enthalpy change of the reaction", unit: "–" },
+      { sym: "\\Delta T", means: "declared approach, a magnitude", unit: "K" },
+      { sym: "T_\\mathrm{eq}", means: "temperature at which the measured outlet composition would be the equilibrium composition", unit: "K" },
+      { sym: "\\Delta T_\\mathrm{plant}", means: "approach as defined on plant data, T_eq − T", unit: "K" },
     ],
-    needs: "A rate law somebody measured, on this catalyst, over this range: "
-      + "the most expensive fact on the page.  (The case run here carries an "
-      + "illustrative one, not a measured one.)",
-    check: {
-      q: "Could a longer bed ever beat the equilibrium reactor's number?",
-      a: "No.  At the limit the forward and reverse terms are equal, because "
-        + "the reverse constant is k_f/K on the same basis as the rate law "
-        + "(here Δν = 0, so the basis does not change K), so the rate there "
-        + "is zero.  Volume buys approach to the limit, never passage beyond "
-        + "it.",
-    },
+    derivation: [
+      { step: "The plant's definition of the approach, from the measured outlet composition y.",
+        eq: String.raw`\prod_i y_i^{\nu_i} = K(T_\mathrm{eq}) \qquad \Delta T_\mathrm{plant} = T_\mathrm{eq} - T` },
+    ],
   },
   {
     n: 6,
-    id: "phases",
-    rung: 0,
-    title: "Where each rung is used",
-    body: "In a conceptual design, choosing the route and the flowsheet, the "
-      + "first two rungs carry the work.  They need no catalyst data, and the "
-      + "question is only whether the route is worth pursuing.  In basic "
-      + "engineering the equilibrium reactor with an approach temperature "
-      + "sizes the recycle and the separation around a realistic outlet.  "
-      + "The kinetic rung is climbed when the decision is the reactor itself: "
-      + "its volume, the temperature profile, the catalyst charge, a "
-      + "debottleneck.  A student who starts at rung 3 can calculate a volume "
-      + "without knowing whether the target was possible.  One who climbs "
-      + "from rung 1 knows at every step what the number rests on.",
+    title: "Plug-flow reactor",
+    body: "The plug-flow reactor integrates the rate along the bed volume.  The single-reaction path of the engine "
+      + "(PFR.cpp, solve) holds the temperature and the pressure of the feed along the bed, takes the forward rate "
+      + "from the orders declared in the reaction and an Arrhenius constant, and marches the molar flows of the "
+      + "species with a fourth-order Runge-Kutta method in a fixed number of equal volume steps.  A concentration "
+      + "is a molar flow divided by the local volumetric flow.  For a vapour feed the local volumetric flow is "
+      + "recomputed at every stage from the outlet composition of that stage and the vapour density of the case's "
+      + "equation of state, \\(Q = F_t \\bar{M}/\\rho_v\\); a liquid feed keeps its feed flow.  The textbook "
+      + "ideal-gas form instead fixes the flow from the expansion factor of the reaction; for the shift, "
+      + "\\(\\Delta\\nu = 0\\), the two agree.  The reverse term is built from the equilibrium constant of the "
+      + "equilibrium reactor, \\(k_r = k_f/K_c\\), where \\(K_c = K_p\\,(P_0/R T)^{\\Delta\\nu}\\) is the ideal-gas "
+      + "concentration constant; the reverse law is mass action on the products.  The net rate then vanishes "
+      + "exactly where the equilibrium reactor places its outlet, so the conversion profile rises toward the "
+      + "equilibrium conversion and cannot cross it, however long the bed.  That closure holds when the orders of "
+      + "the forward law are the stoichiometric coefficients and \\(K_c\\) is on the basis of the rate law; for a "
+      + "reaction that changes the number of moles the single-reaction path stops the run with the reaction "
+      + "named, because the concentration basis of \\(K_c\\) would differ from the one it was written on.  The "
+      + "published \\(k\\tau\\), with \\(\\tau = V_R/Q\\), is the product of the forward constant and the "
+      + "residence time as numbers; it is dimensionless only for a first-order law, and for the second-order law "
+      + "of this witness it is a number that carries the units of \\(k\\).  The rate constant of the witness is "
+      + "illustrative, set so that the explicit march is stable, and fixes how fast the profile approaches its "
+      + "ceiling, never where the ceiling is.",
+    formula: String.raw`\frac{\mathrm{d}F_i}{\mathrm{d}V} = \nu_i\,r \qquad
+r = k_f\left(C_{\mathrm{CO}}\,C_{\mathrm{H_2O}} - \frac{C_{\mathrm{CO_2}}\,C_{\mathrm{H_2}}}{K_c}\right)
+\qquad k_f = A\,\exp\!\left(-\frac{E_a}{R\,T}\right) \qquad C_i = \frac{F_i}{Q}`,
+    where: [
+      { sym: "F_i", means: "molar flow of species i at a point of the bed", unit: "mol/s" },
+      { sym: "V", means: "bed volume from the inlet to that point", unit: "m³" },
+      { sym: "\\nu_i", means: "stoichiometric coefficient of species i", unit: "–" },
+      { sym: "r", means: "net rate of the reaction per unit bed volume", unit: "mol/(m³ s)" },
+      { sym: "k_f", means: "forward rate constant", unit: "m³/(mol s)" },
+      { sym: "C_{\\mathrm{CO}}", means: "CO concentration", unit: "mol/m³" },
+      { sym: "C_{\\mathrm{H_2O}}", means: "water concentration", unit: "mol/m³" },
+      { sym: "C_{\\mathrm{CO_2}}", means: "CO₂ concentration", unit: "mol/m³" },
+      { sym: "C_{\\mathrm{H_2}}", means: "H₂ concentration", unit: "mol/m³" },
+      { sym: "K_c", means: "equilibrium constant on the concentration basis; equal to K of the equilibrium reactor when Δν = 0", unit: "–" },
+      { sym: "A", means: "pre-exponential factor of the forward constant", unit: "m³/(mol s)" },
+      { sym: "E_a", means: "activation energy", unit: "J/mol" },
+      { sym: "R", means: "gas constant", unit: "J/(mol K)" },
+      { sym: "T", means: "bed temperature, constant along the bed", unit: "K" },
+      { sym: "C_i", means: "concentration of species i", unit: "mol/m³" },
+      { sym: "Q", means: "local volumetric flow at that point of the bed", unit: "m³/s" },
+    ],
+  },
+  {
+    n: 7,
+    title: "Choosing the model by the data available",
+    body: "The model is chosen by the data at hand and by the decision that the number serves.  In a conceptual "
+      + "design, where the route and the flowsheet are chosen, the conversion and equilibrium reactors carry the "
+      + "work: they need no catalyst data, and the question is whether the route merits further study.  In basic "
+      + "engineering an equilibrium reactor with an approach temperature sizes the recycle and the separation "
+      + "around a realistic outlet.  The kinetic reactor is used when the decision is the reactor itself: its "
+      + "volume, its temperature profile, the catalyst charge or a debottleneck.  A volume computed from a rate "
+      + "law without the equilibrium conversion of the same feed carries no check that its target is reachable; "
+      + "the equilibrium reactor supplies that check at no cost in data.  The hierarchy of design decisions that "
+      + "this order follows is that of Douglas, Conceptual Design of Chemical Processes (listed under the "
+      + "references).",
   },
 ];
 
-export interface LadderLimit { id: string; title: string; body: string }
-
-export const LADDER_LIMITS: readonly LadderLimit[] = [
+export const LADDER_LIMITS: readonly LessonLimit[] = [
   {
     id: "volume-is-a-shape",
-    title: "The PFR's rate constant is illustrative, and its volume is the gas's.",
-    body: "The kinetic reactor takes the feed as a gas and prices its "
-      + "concentrations on the gas, Q = F R T / P from the case's equation of "
-      + "state (before DEV.md 4c C421 it priced a gas on the components' 25 C "
-      + "liquid volumes, and this page said the volume axis was a shape, not "
-      + "a size).  The rate constant is still pfr02's illustrative one, "
-      + "chosen so the explicit marching stays stable: it is not a measured "
-      + "catalyst's.  What the profile shows is the approach to its ceiling; "
-      + "the volume at which it arrives is not a design number.",
+    title: "Rate constant and bed volume",
+    body: "The kinetic reactor takes the feed as a gas and prices its concentrations on the gas, Q = F R T / P "
+      + "from the case's equation of state (before DEV.md 4c C421 it priced a gas on the components' 25 C "
+      + "liquid volumes).  The rate constant is the illustrative one of the pfr02 case, chosen so that the "
+      + "explicit marching stays stable; it is not a measured catalyst's.  The profile shows the approach to "
+      + "its ceiling; the bed volume at which it arrives is not a design number.  On the recorded measurements "
+      + "of 2026-11-19 the end of the bed meets the equilibrium conversion to better than 1e-6 over the whole "
+      + "temperature range of the control, so equilibrium is what limits the bed throughout; a shorter bed or a "
+      + "less active catalyst would end below it first at the cool end.",
   },
   {
     id: "isothermal",
-    title: "Every reactor here is isothermal.",
-    body: "A real high-temperature shift bed is adiabatic: the exothermic "
-      + "reaction heats the gas, which lowers the limit as the bed proceeds.  "
-      + "That coupling is the next rung of realism and is not on this page.",
+    title: "Isothermal operation",
+    body: "Every reactor of the case is isothermal at the feed temperature.  A real high-temperature shift bed is "
+      + "adiabatic: the exothermic reaction heats the gas, which lowers the equilibrium conversion as the bed "
+      + "proceeds.  Industry runs the shift in two beds, a hot one where the rate is fast and a cooler one on a "
+      + "more active catalyst where the equilibrium conversion is higher.  The coupled adiabatic bed is outside "
+      + "this chapter.",
   },
   {
     id: "one-reaction",
-    title: "One reaction, ideal gas.",
-    body: "With several reactions, rung 1 needs a conversion for each of "
-      + "them, and rung 2 needs a decision about which ones equilibrate: the "
-      + "page Declared pathways.  At 10 bar the shift is close enough to an "
-      + "ideal gas that the case declares one.",
+    title: "One reaction, ideal gas",
+    body: "With several reactions the conversion reactor needs an extent or conversion for each, and the "
+      + "equilibrium reactor needs a decision about which reactions equilibrate: the chapter on declared "
+      + "pathways.  At 10 bar the shift is close enough to an ideal gas that the case declares one.",
   },
   {
     id: "no-cross-check",
-    title: "The engine does not warn when rung 1 exceeds rung 2; this page does.",
-    body: "The conversion reactor does not compare a declared conversion "
-      + "with the equilibrium one (ConversionReactor.cpp:216–219 and 230–233 "
-      + "check only "
-      + "0 ≤ X ≤ 1 and non-negative outlets), so a flowsheet case with an "
-      + "impossible X runs to exit 0.  This page compares the declared X "
-      + "with the equilibrium reactor's conversion for the same feed, T and "
-      + "P, both published by the same run, and warns when the first is "
-      + "higher.  Outside this page, the student has to make that "
-      + "comparison.",
+    title: "Declared conversion against the equilibrium conversion",
+    body: "The conversion reactor applies two checks (ConversionReactor.cpp, solve): 0 ≤ X ≤ 1, and "
+      + "non-negative outlet amounts.  A flowsheet case with an unreachable X runs to exit 0.  Example 1 compares "
+      + "the declared X with the equilibrium reactor's conversion for the same feed, temperature and pressure, both "
+      + "published by the same run.  The comparison is arithmetic of the chapter on two engine values; the "
+      + "conversion reactor does not make it.",
   },
 ];
 
-/** The questions at the foot of the page (DEV.md 4c C158): drafts for
- *  Vitor's review.  `steps` are section numbers; the sections are not
- *  numbered on the page, so the quiz points back by their titles.  None
- *  repeats a section's own check question. */
+/** The problems at the foot of the chapter (DEV.md 4c C158); each points back to its sections. */
 export const LADDER_QUIZ: readonly QuizQuestion[] = [
   {
-    id: "climb-order", steps: [1, 6],
-    q: "In what order does a design climb the ladder, and why?",
+    id: "climb-order", steps: [1, 7],
+    q: "In what order are the reactor models selected in a design, and why?",
     options: [
-      "The rate first, since equilibrium is only the limit of a very long reactor",
-      "Atoms, then thermodynamics, then the rate: each rung needs more "
-        + "information, and more expensive information, than the one below",
-      "Straight to the rate, because only it gives a volume, and a volume is "
-        + "what a design needs",
+      "The kinetic model first, since equilibrium is only the limit of a very long reactor",
+      "Stoichiometry, then thermodynamics, then the rate: each requires more data, and more costly data, than the one before",
+      "The kinetic model throughout, because only it gives a volume, and a volume is what a design needs",
     ],
     correct: 1,
-    feedback: "A course often begins with the rate law; a design runs the "
-      + "other way, and climbs only as far as the decision in front of it "
-      + "requires.  The top rung needs a rate law somebody measured on this "
-      + "catalyst — the most expensive fact on the page.  A student who "
-      + "starts there can compute a volume without knowing whether the "
-      + "target was possible.",
+    feedback: "A course often begins with the rate law, and a design proceeds the other way, as far as the "
+      + "decision in hand requires.  The kinetic model requires a rate law measured on the catalyst, the costliest "
+      + "of the data, and a volume computed without the equilibrium conversion carries no check that its target "
+      + "is reachable.",
   },
   {
-    id: "declared-above-limit", steps: [2],
-    q: "At 600 K the page shows the declared conversion 0.90 beside the "
-      + "equilibrium reactor's 0.841 for the same feed.  How should the 0.90 "
-      + "be read?",
+    id: "declared-above-limit", steps: [2, 3],
+    q: "The conversion reactor is declared at a conversion above the equilibrium conversion of the same feed, "
+      + "temperature and pressure.  How is the declared number to be read?",
     options: [
-      "As a hypothesis no reactor can reach at these conditions",
-      "As the conversion of a long enough plug-flow bed",
-      "As a conversion the conversion reactor has checked against equilibrium",
+      "As a hypothesis that no reactor can reach at these conditions",
+      "As the conversion of a sufficiently long plug-flow bed",
+      "As a conversion that the conversion reactor has checked against equilibrium",
     ],
     correct: 0,
-    feedback: "The conversion reactor balances atoms and knows no equilibrium "
-      + "constant, so it prints 0.90 without complaint; the engine compares "
-      + "nothing.  The page puts the two published numbers side by side and "
-      + "warns in red.  Above the limit, rung 1 is a hypothesis — and outside "
-      + "this page, making that comparison is the student's job.",
+    feedback: "The conversion reactor balances atoms and holds no equilibrium constant, so it returns the outlet "
+      + "of the declared conversion at exit 0.  Above the equilibrium conversion that outlet is a hypothesis, "
+      + "and the comparison of Example 1 is made on the two published numbers.",
     origins: ["engine", "assumption"],
   },
   {
-    id: "gibbs-agrees", steps: [3],
-    q: "The equilibrium reactor and the Gibbs reactor agree to every digit "
-      + "here.  What would make them differ?",
+    id: "gibbs-agrees", steps: [3, 4],
+    q: "The equilibrium reactor and the Gibbs reactor agree to the precision of their solvers on these four "
+      + "species.  What would make them differ?",
     options: [
-      "Raising the pressure, because the shift's equilibrium depends on it",
-      "A species list for the Gibbs reactor that permits another reaction, "
-        + "such as one that makes methane",
+      "A higher pressure, because the shift's equilibrium depends on it",
+      "A species list for the Gibbs reactor that permits another reaction, such as one that makes methane",
       "Nothing: they are the same solver under two names",
     ],
     correct: 1,
-    feedback: "The Gibbs reactor is given species and no reactions, and "
-      + "minimises the mixture's Gibbs energy; over these four species the "
-      + "only reaction they permit is the shift, so the two must agree.  Add "
-      + "methane and they would not.  Pressure is not the answer either.  "
-      + "This tool's witness declares an ideal-gas vapour, and for an "
-      + "ideal-gas reaction quotient the explicit pressure factor cancels "
-      + "because Δν = 0 (two moles of gas give two).  With a non-ideal "
-      + "equation of state the fugacity coefficients can still bring a "
-      + "pressure effect — but both reactors would then read the same "
-      + "coefficients from the same package, so pressure would move them "
-      + "together, not apart.",
+    feedback: "The number of reactions the Gibbs reactor can express is the number of species minus the rank of "
+      + "the atom matrix; for these four species it is one, the shift.  Pressure moves neither: Δν = 0, so the "
+      + "pressure factor of the quotient is 1 for an ideal-gas package, and under a real-gas package both models "
+      + "read the same fugacity coefficients from the same package and move together.",
   },
   {
-    id: "approach-moves-k", steps: [4],
-    q: "A designer declares a 25 K approach for the shift, run at 600 K.  "
-      + "What does the engine change?",
+    id: "approach-moves-k", steps: [5],
+    q: "An approach of 25 K is declared for the shift, run at 600 K.  What does the engine change?",
     options: [
       "The outlet temperature becomes 625 K",
       "The rate constant is evaluated at 625 K",
@@ -435,30 +374,25 @@ export const LADDER_QUIZ: readonly QuizQuestion[] = [
       "K is evaluated at 575 K, because an approach always lowers the temperature",
     ],
     correct: 2,
-    feedback: "The approach is a magnitude; the engine picks its side from "
-      + "the thermicity of the reaction as it runs, and for an exothermic one "
-      + "K is taken at T + ΔT, where it is smaller.  Only K moves — the outlet "
-      + "stays at the physical temperature — and ΔT is calibrated from plants "
-      + "and catalyst vendors, never predicted.",
+    feedback: "The approach is a magnitude and the engine takes the side from the direction and the enthalpy "
+      + "change of the reaction as it runs; for an exothermic reaction K is taken at T + ΔT, where it is "
+      + "smaller.  Only K moves, the outlet stays at the physical temperature, and ΔT is calibrated from plant "
+      + "data, not predicted.",
     origins: ["assumption"],
   },
   {
-    id: "bed-vs-limit", steps: [3, 5],
-    q: "Cool the plug-flow bed from 600 K to 550 K: the limit rises from 0.841 "
-      + "to 0.884.  What does this witness's bed deliver, and what may it never do?",
+    id: "bed-vs-limit", steps: [3, 6],
+    q: "The plug-flow bed is cooled and the equilibrium conversion rises.  What may the bed's conversion never "
+      + "do, and what decides how close it comes?",
     options: [
-      "It delivers less than the limit, because the equilibrium constant falls when the bed is cooled",
-      "It reaches the new limit here, and it can never cross it",
-      "It crosses the limit, because a cooler bed holds the gas longer",
+      "It may never fall below the equilibrium conversion, and its volume decides how close it comes",
+      "It may never exceed the equilibrium conversion, and the rate against the bed volume decides how close it comes",
+      "It may exceed the equilibrium conversion in a long bed, because a cooler bed holds the gas longer",
     ],
     correct: 1,
-    feedback: "The shift is exothermic, so cooling raises K and the limit "
-      + "(rung 2), and the bed, run on the gas basis since C421, reaches it "
-      + "(0.8835028 against 0.8835029).  The profile can never cross it: the "
-      + "reverse term is built from the same K, so the net rate vanishes "
-      + "there.  Whether the rate or the equilibrium binds depends on the "
-      + "bed's volume and the catalyst, which is why industry runs the shift "
-      + "in two beds, hot then cool.",
+    feedback: "The reverse term is built from the same equilibrium constant, so the net rate vanishes at the "
+      + "equilibrium conversion and volume buys approach to it, never passage beyond it.  Whether the rate or "
+      + "the equilibrium limits the outlet depends on the bed volume and the activity of the catalyst.",
     origins: ["engine", "assumption"],
   },
 ];

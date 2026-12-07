@@ -127,7 +127,7 @@ export function marginalRows(id: SystemId, k: CostKnobs): MarginalRow[] {
 
 const XD_KNOB: PanelKnob = {
   id: "xD",
-  label: "Distillate purity asked for, light-key mole fraction",
+  label: "Specified distillate purity, light-key mole fraction",
   min: 0.5, max: 0.99, step: 0.005,
   why: "The distillate purity of the material balance. Beyond the azeotrope of "
     + "ethanol/water the figure marks it out of reach of a single column; the "
@@ -139,9 +139,8 @@ const PRICE_KNOB: PanelKnob = {
   label: "Price of the reboiler's heat",
   unit: "EUR/kWh",
   min: 0.01, max: 0.2, step: 0.005,
-  why: "Starts at the price of the engine's low-pressure steam record. Dearer "
-    + "heat is saved by spending capital: the cost optimum moves to more stages "
-    + "and less reflux.",
+  why: "Initial value: the price of the engine's low-pressure steam record. A "
+    + "higher heat price moves the cost optimum to more stages and less reflux.",
 };
 
 const CHARGE_KNOB: PanelKnob = {
@@ -498,11 +497,10 @@ export function ColumnDesignTool(): JSX.Element {
         </Table>
       </Wide>
       <Text size="xs" c="dimmed">
-        Recorded run: <code>bin/curate/c501_column_design_table.py</code> edits{" "}
-        <code>nStages</code> and the targets in copies of{" "}
-        <code>tutorials/steady/distillation/column21_design_curve_ethanol_water</code> and runs{" "}
-        <code>choupoSolve</code> on each; that case reproduces any row (change <code>nStages</code>{" "}
-        and <code>feedStage</code>). The feed enters at {f(rec.feedFraction, 2)} of the column.
+        Recorded run: each row is <code>choupoSolve</code> on a copy of{" "}
+        <code>tutorials/steady/distillation/column21_design_curve_ethanol_water</code> with{" "}
+        <code>nStages</code> and the targets set; the case reproduces any row with{" "}
+        <code>nStages</code> and <code>feedStage</code> set to that row&apos;s values. The feed enters at {f(rec.feedFraction, 2)} of the column.
       </Text>
     </Example>
   );
@@ -605,8 +603,8 @@ export function ColumnDesignTool(): JSX.Element {
         At 1 atm the overhead condenses well above the temperature of cooling water, and the base
         boils below the condensing temperature of low-pressure steam, so atmospheric pressure
         serves both ends with the two cheapest utilities. The mean temperature differences that
-        size the two exchangers are declared in the case&apos;s <code>postDict</code>; the reader
-        checks them against the two temperatures above.
+        size the two exchangers are declared in the case&apos;s <code>postDict</code>; they
+        are to be checked against the two temperatures above.
       </Text>
     </Example>
   ) : null;
@@ -685,8 +683,8 @@ export function ColumnDesignTool(): JSX.Element {
       </Wide>
       <Text size="sm">
         The ratio of height to diameter is a check the cost arithmetic leaves aside: a very slender
-        tower needs a thicker wall or guying against wind, and the reader judges the tallest
-        points of the curve with that in mind.
+        tower needs a thicker wall or guying against wind; the tallest
+        points of the curve are subject to that check.
       </Text>
     </Example>
   );
@@ -783,7 +781,7 @@ export function ColumnDesignTool(): JSX.Element {
               <Table.Tr key={m.from}>
                 <Table.Td>{m.from}</Table.Td><Table.Td>{m.to}</Table.Td>
                 <Table.Td>{f(m.capitalPerStage, 0)}</Table.Td><Table.Td>{f(m.savedPerStage, 0)}</Table.Td>
-                <Table.Td>{m.savedPerStage > m.capitalPerStage ? "pays" : "costs more than it saves"}</Table.Td>
+                <Table.Td>{m.savedPerStage > m.capitalPerStage ? "saving exceeds charge" : "charge exceeds saving"}</Table.Td>
               </Table.Tr>))}
           </Table.Tbody>
         </Table>
@@ -823,7 +821,7 @@ export function ColumnDesignTool(): JSX.Element {
     <Group gap={10} align="center" wrap="wrap">
       <Text size="sm" fw={600}>Mixture</Text>
       <SegmentedControl size="xs" value={id} onChange={(v) => setMixture(v as SystemId)}
-        data={[{ label: "ethanol / water (real)", value: "ew" },
+        data={[{ label: "ethanol / water (non-ideal)", value: "ew" },
           { label: "benzene / toluene (ideal control)", value: "bt" }]} />
     </Group>
   );

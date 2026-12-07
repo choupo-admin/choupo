@@ -43,11 +43,11 @@ import { describe, expect, it } from "vitest";
 
 import {
   ASSEMBLY, BREAKS, CASE_ASSEMBLY_WITNESS, CITES, FILE_ROLES, FOLDERS,
-  NARRATION, applyBreak, breakDiff, citeText, declaresKeyword, narrationOf, refusalOf,
+  NARRATION, applyBreak, componentsOf, declaredNumbers, declaredQuantities, recordSources, streamsOf, breakDiff, citeText, declaresKeyword, narrationOf, refusalOf,
   writtenFiles,
 } from "../src/ui/methods/caseAssembly.js";
 import {
-  CASE_ASSEMBLY_LIMITS, CASE_ASSEMBLY_STEPS,
+  CASE_ASSEMBLY_LIMITS, CASE_ASSEMBLY_OPENING, CASE_ASSEMBLY_QUIZ, CASE_ASSEMBLY_STEPS,
 } from "../src/ui/methods/caseAssemblyLesson.js";
 import { TEAR_STEPS } from "../src/ui/methods/tearLesson.js";
 import { RUN_LOG_STEPS } from "../src/ui/methods/runLogLesson.js";
@@ -156,8 +156,8 @@ describe("the lesson", () => {
     expect(t?.kind).toBe("notes");
   });
 
-  it("numbers its steps 1..6 and keeps its limits apart", () => {
-    expect(CASE_ASSEMBLY_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6]);
+  it("numbers its steps 1..7 and keeps its limits apart", () => {
+    expect(CASE_ASSEMBLY_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7]);
     expect(new Set(CASE_ASSEMBLY_LIMITS.map((l) => l.id)).size)
       .toBe(CASE_ASSEMBLY_LIMITS.length);
   });
@@ -195,6 +195,82 @@ describe("the lesson", () => {
       if (m.reads) expect(Object.keys(raw())).toContain(m.reads);
     for (const n of NARRATION)
       if (n.answers) expect(Object.keys(raw())).toContain(n.answers);
+  });
+});
+
+// ---- 2b. The handbook chapter: readings of the files and the tone ----------
+
+describe("the readings of the witness's files", () => {
+  it("lists the components, the streams and the numbers the feed declares", () => {
+    expect(componentsOf(raw())).toEqual(["benzene", "toluene"]);
+    expect(streamsOf(raw())).toEqual(["feed", "liquid", "vapor"]);
+    const nC = componentsOf(raw()).length;
+    expect(declaredNumbers(raw()["0/feed"]!)).toBe(nC + 2);
+    for (const f of streamsOf(raw())) expect(raw()[`0/${f}`]).toBeDefined();
+  });
+
+  it("converts the quantities by the factors of the engine's unit table", () => {
+    const q = declaredQuantities(raw());
+    const benzene = q.find((x) => x.key === "benzene")!;
+    expect(benzene.si).toBeCloseTo(40 / 3600, 12);
+    expect(benzene.siUnit).toBe("kmol/s");
+    const bar = q.find((x) => x.unit === "bar")!;
+    expect(bar.si).toBe(1e5);
+    const units = readFileSync(join(REPO, "src/core/Units.H"), "utf-8");
+    expect(units).toMatch(/bar_to_Pa\s*=\s*1\.0e5;/);
+  });
+
+  it("reads the tier of each component by the precedence of the reader", () => {
+    const r = recordSources(raw());
+    expect(r.map((x) => x.name)).toEqual(["benzene", "toluene"]);
+    expect(r.every((x) => x.tier === "standards" && x.pinned)).toBe(true);
+    const withCase = { ...raw(), "constant/components/benzene.dat": "MW 78;" };
+    expect(recordSources(withCase)[0]!.tier).toBe("case");
+  });
+});
+
+describe("the chapter is a handbook chapter", () => {
+  const texts = (): string[] => {
+    const out: string[] = [CASE_ASSEMBLY_OPENING];
+    for (const s of CASE_ASSEMBLY_STEPS) {
+      out.push(s.title, s.body, s.note ?? "");
+      for (const d of s.derivation ?? []) out.push(d.step);
+      if (s.leadsTo) out.push(s.leadsTo.body);
+    }
+    for (const l of CASE_ASSEMBLY_LIMITS) out.push(l.title, l.body);
+    for (const q of CASE_ASSEMBLY_QUIZ) out.push(q.q, q.feedback, ...q.options);
+    for (const f of FILE_ROLES) out.push(f.says, ...f.readers.map((r) => r.when));
+    for (const b of BREAKS) out.push(b.label, b.rule, b.stopsAt);
+    for (const n of NARRATION) out.push(n.means);
+    return out;
+  };
+
+  it("addresses the reader nowhere (the one exception is another chapter's quoted title)", () => {
+    const own = texts().filter((t) => t !== CASE_ASSEMBLY_STEPS[2]!.leadsTo!.stepTitle);
+    for (const t of own) expect(t, t.slice(0, 60)).not.toMatch(/\b(you|your|yourself)\b/i);
+  });
+
+  it("opens with a summary paragraph and titles its sections by their subject", () => {
+    expect(CASE_ASSEMBLY_OPENING.length).toBeGreaterThan(400);
+    expect(CASE_ASSEMBLY_STEPS.map((s) => s.title)).toEqual([
+      "Layout of a case", "Dictionary grammar and units", "Order of assembly",
+      "Topology and state of a stream", "Precedence of records",
+      "Files written by a run", "Stops on a damaged case"]);
+  });
+
+  it("the problems carry their answers, and the correct option varies", () => {
+    expect(new Set(CASE_ASSEMBLY_QUIZ.map((q) => q.correct)).size).toBeGreaterThan(2);
+    const byId = (id: string) => CASE_ASSEMBLY_QUIZ.find((q) => q.id === id)!;
+    const n = (id: string) => byId(id).options[byId(id).correct];
+    expect(n("degrees-of-freedom")).toBe(String(5 + 2));
+    expect(n("flow-units")).toBe((250 / 3600).toFixed(4));
+  });
+
+  it("the precedence the chapter states is the reader's: standards base, case overlay, local lowest", () => {
+    const src = readFileSync(join(REPO, "src/thermo/Database.cpp"), "utf-8");
+    const body = src.slice(src.indexOf("DictPtr Database::componentDict"));
+    expect(body.indexOf("standards")).toBeLessThan(body.indexOf("Precedence, lowest -> highest"));
+    expect(body).toMatch(/proposed\s+<\s+standards\s+<\s+case-local/);
   });
 });
 

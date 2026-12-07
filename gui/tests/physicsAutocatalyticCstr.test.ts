@@ -27,7 +27,7 @@ License
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  Physics held by recomputation (Levenspiel, step 4): a stirred tank with
+  Physics held by recomputation (Levenspiel, step 5): a stirred tank with
   r = k C_A C_P and NO product in the feed or the initial charge.  Mixing does
   not create product: C_P = 0 is always a steady state.  A reacting steady
   state C_P* = C_A0 - 1/(k tau) exists beside it only when k C_A0 tau > 1, and
@@ -72,11 +72,11 @@ describe("autocatalytic CSTR: existence of a steady state versus start-up", () =
 });
 
 describe("the page says it", () => {
-  const body = prose(LEVENSPIEL_STEPS.find((s) => s.n === 4)!.body);
+  const body = prose(LEVENSPIEL_STEPS.find((s) => s.n === 5)!.body);
   it("no longer says the tank provides a seed by construction", () => {
     expect(body).not.toContain("which a stirred tank provides by construction");
     expect(body).toContain("A stirred tank does not create product either");
     expect(body).toContain("sustain a seed");
-    expect(body).toContain("k·C_A0·τ > 1");
+    expect(body).toContain("k\\,C_{A0}\\,\\tau > 1");
   });
 });

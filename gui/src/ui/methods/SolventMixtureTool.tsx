@@ -12,44 +12,52 @@
     Required legal notices:  see NOTICE
 \*---------------------------------------------------------------------------*/
 
-/*---------------------------------------------------------------------------*\
-  CHOOSING A SOLVENT, OR A SOLVENT MIXTURE (DEV.md 4c C128) -- five pages:
-  the question (the target and the solvents, every parameter with its source
-  and reference temperature); PREDICT FIRST (the student commits a best
-  composition before any curve is shown); the curve of Ra against
-  composition, pure solvents at the ends, the minimum marked, the phase word
-  drawn at every point, the Teas triangle beside it; the real case
-  (polystyrene with hexane + acetone and hexane + nitromethane) and the
-  thesis's own observations beside a screen of thirteen solvents; what a
-  small distance is and is not.
 
-  WHERE EVERY NUMBER COMES FROM.  Three witnesses under
-  tutorials/props/solvents/ run in the reader's browser through the WASM
-  choupoProps, and every Ra, RED, Teas fraction and phase word on these
-  pages is read from the CSV the engine's `hansenMixture` operation wrote.
-  The page draws; it computes nothing -- the test bans Math.sqrt and friends
-  from this file.  The observations are a case INPUT the third witness ships
-  under constant/experimental/, read from the bundle.
+/*---------------------------------------------------------------------------*\
+  SolventMixtureTool -- the chapter "Choosing a solvent, or a solvent
+  mixture" (a handbook chapter, docs/design/c535-handbook-chapter.md; the page
+  of DEV.md 4c C128).
+
+  THE READER'S TASK, in one sentence: a substance is to be dissolved; which
+  solvent, or which blend of two, lies inside its sphere of Hansen parameters,
+  and is the blend one liquid?  The chapter opens on the engine's distance
+  along a blend line, drawn at once from the `hansenMixture` operation run in
+  the browser (choupoProps) on one of three bundled witnesses, with a control
+  for the system and one for the composition point.  Then one section per
+  quantity, with the worked examples computed on the engine's rows.
+
+  WHAT IS WHOSE.  The distances, the blended triples, the volume fractions
+  and the phase words are the engine's, read from the CSV the operation
+  wrote.  The target's centre and radius and the molar volumes are read from
+  the case's own records.  The chapter's arithmetic (solventMixtureHand.ts) is
+  the hand calculation set beside them, marked `page`; the ratings are the
+  thesis's, a case input read from the bundle, marked `reference`.
 \*---------------------------------------------------------------------------*/
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import type { ReactNode } from "react";
+import { useMemo, useRef, useState } from "react";
 import {
-  Alert, Badge, Box, Button, Group, Loader, SegmentedControl, Slider, Stack, Table, Text, Title,
+  Badge, Box, Group, Loader, SegmentedControl, Slider, Stack, Table, Text, Title,
 } from "@mantine/core";
 
 import { tutorialByName } from "../../cases/tutorials.js";
 import { useMethodRun } from "../../case/methodRun.js";
-import { OriginMark, type OriginKind } from "./origin.js";
-import { LessonLimits, lessonStepper, LessonReferences } from "./lessonStep.js";
-import { SOLVENT_LIMITS, SOLVENT_QUIZ, SOLVENT_STEPS } from "./solventMixtureLesson.js";
-import { LessonQuiz } from "./lessonQuiz.js";
+import { caseComponentRecord, caseComponentScalar } from "../../case/caseRecordRead.js";
+import { inkVar } from "../../theme/inks.js";
+import { OriginMark } from "./origin.js";
+import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import {
-  minimumRow, readBlendCsv, readObservationsCsv, type BlendPoint, type BlendTable,
-  type Observation,
+  ENGINE_CLAIMS, SM_OPENING, SOLVENT_LIMITS, SOLVENT_QUIZ, SOLVENT_STEPS,
+} from "./solventMixtureLesson.js";
+import {
+  minimumRow, readBlendCsv, readHansenRecord, readObservationsCsv, readSolubilityCsv,
+  type BlendPoint, type BlendTable, type Observation, type SolubilityRow,
 } from "./solventMixtureRead.js";
+import {
+  agreesWithSphere, distance, distanceSquared, distanceTerms, hildebrand, mixTriple, rowAt, teas, tripleLength,
+  volumeFractionOfSecond, type Triple,
+} from "./solventMixtureHand.js";
 
-/** The bundled witnesses this page runs in the browser, and the CSVs their
+/** The bundled witnesses the chapter runs in the browser, and the CSVs their
  *  propsDicts declare.  The names here must match the dicts' `output { file }`
  *  words; the test holds them to each other. */
 export const SYNTHETIC_WITNESS = "props/solvents/solvent01_synthetic_mixture";
@@ -60,40 +68,35 @@ export const REAL_NITRO_CSV = "hansen_hexane_nitromethane.csv";
 export const OBSERVED_WITNESS = "props/solvents/solvent03_polystyrene_observed";
 export const OBSERVED_CSV = "hansen_screen.csv";
 export const OBSERVATIONS_PATH = "constant/experimental/hansen1967_table23_polystyrene.csv";
+export const LADDER_WITNESS = "props/molecular/solubility01_hildebrand_ladder";
+export const LADDER_CSV = "solubility.csv";
+
+/** The files of ENGINE_CLAIMS, so that the test reads them back. */
+export const ENGINE_FILES: readonly string[] = [...new Set(ENGINE_CLAIMS.map((c) => c.file))];
 
 const GRID = "var(--mantine-color-default-border)";
 const INK = "var(--mantine-color-dimmed)";
 const TEXT = "var(--mantine-color-text)";
 const SURFACE = "var(--mantine-color-body)";
 
-/** One colour per PHASE WORD, fixed: a word keeps its colour on every page. */
+/** One colour per PHASE WORD, fixed: a word keeps its colour in every figure. */
 const PHASE_COLOR: Record<string, string> = {
-  homogeneous: "#1baf7a", twoPhase: "#e34948", notVerified: "#8a8f98", pure: "#2a78d6",
+  homogeneous: inkVar.success, twoPhase: inkVar.error, notVerified: INK, pure: inkVar.info,
 };
 const PHASE_LABEL: Record<string, string> = {
-  homogeneous: "homogeneous (one liquid)", twoPhase: "two-phase (refused as one solvent)",
+  homogeneous: "homogeneous (one liquid)", twoPhase: "two-phase (declined as one solvent)",
   notVerified: "not verified (the model cannot decide)", pure: "pure solvent",
 };
-const CURVE = "#2a78d6";
-const TARGET = "#eb6834";
-const GUESS = "#6250d6";
-
-type PageId = "question" | "predict" | "curve" | "real" | "limits";
-const PAGES: { value: PageId; label: string }[] = [
-  { value: "question", label: "1 · The question" },
-  { value: "predict", label: "2 · Predict first" },
-  { value: "curve", label: "3 · The curve" },
-  { value: "real", label: "4 · Polystyrene" },
-  { value: "limits", label: "5 · What it is not" },
-];
-
-// ---- number formatting ------------------------------------------------------------
+const CURVE = inkVar.info;
+const TARGET = inkVar.model;
 
 export function fmt(x: number, d = 2): string {
   return Number.isFinite(x) ? x.toFixed(d) : "—";
 }
 
-// ---- the Ra plot ------------------------------------------------------------------------
+const PENDING = "The example is evaluated when the witness runs have returned.";
+
+// ---- the Ra plot --------------------------------------------------------------------
 
 interface RaPlotProps {
   table: BlendTable;
@@ -101,15 +104,15 @@ interface RaPlotProps {
   xLabel: string;
   /** The target's R0 in MPa^1/2 (NaN when none): drawn as the RED = 1 line. */
   r0: number;
-  guess?: number | null;
-  height?: number;
+  /** The point of the composition control: marked on the curve. */
+  selected?: number;
 }
 
-/** Ra against the second solvent's declared fraction, one point per row,
- *  each point painted with its phase word.  A refused point has no Ra and
- *  is drawn as a cross on the axis.  Linear axes; the x range is 0..1. */
-function RaPlot({ table, xLabel, r0, guess, height = 300 }: RaPlotProps): JSX.Element {
-  const W = 720, H = height, L = 60, R = 16, T = 14, B = 44;
+/** Ra against the second solvent's declared fraction, one point per row, each
+ *  painted with its phase word.  A declined point has no Ra and is drawn as a
+ *  cross on the axis.  Linear axes; the x range is 0..1. */
+function RaPlot({ table, xLabel, r0, selected }: RaPlotProps): JSX.Element {
+  const W = 720, H = 300, L = 60, R = 16, T = 14, B = 44;
   const rows = table.rows;
   const ys = rows.map((r) => r.Ra).filter((v) => Number.isFinite(v));
   const yMax = Math.max(1e-9, ...ys, Number.isFinite(r0) ? r0 : 0) * 1.1;
@@ -128,6 +131,7 @@ function RaPlot({ table, xLabel, r0, guess, height = 300 }: RaPlotProps): JSX.El
       if (d < bd) { bd = d; near = r; }
     }
   }
+  const sel = selected !== undefined ? rows[selected] : undefined;
   const yTicks = [0, 0.25, 0.5, 0.75, 1].map((f) => f * yMax);
   let path = "";
   let pen = false;
@@ -173,12 +177,6 @@ function RaPlot({ table, xLabel, r0, guess, height = 300 }: RaPlotProps): JSX.El
             </text>
           </g>
         )}
-        {typeof guess === "number" && Number.isFinite(guess) && (
-          <g>
-            <line x1={sx(guess)} x2={sx(guess)} y1={T} y2={H - B} stroke={GUESS} strokeDasharray="3 3" />
-            <text x={sx(guess) + 4} y={T + 12} fontSize={11} fill={GUESS}>your guess</text>
-          </g>
-        )}
         <path d={path} fill="none" stroke={CURVE} strokeWidth={2} strokeLinejoin="round" />
         {rows.map((r) => Number.isFinite(r.Ra)
           ? <circle key={r.point} cx={sx(r.s)} cy={sy(r.Ra)} r={4.5}
@@ -195,6 +193,9 @@ function RaPlot({ table, xLabel, r0, guess, height = 300 }: RaPlotProps): JSX.El
               minimum Ra {fmt(best.Ra, 3)} at {fmt(best.s, 2)}
             </text>
           </g>
+        )}
+        {sel && (
+          <line x1={sx(sel.s)} x2={sx(sel.s)} y1={T} y2={H - B} stroke={TEXT} strokeDasharray="3 3" />
         )}
         {near && (
           <g>
@@ -227,12 +228,12 @@ function RaPlot({ table, xLabel, r0, guess, height = 300 }: RaPlotProps): JSX.El
   );
 }
 
-// ---- the Teas triangle --------------------------------------------------------------------
+// ---- the Teas triangle -----------------------------------------------------------------
 
 /** The Teas ternary: corners dispersion (bottom left), polar (bottom right),
  *  hydrogen bonding (top).  Each point is placed by the fractions the engine
- *  wrote -- fd, fp, fh -- which sum to one, so the placement is a weighted
- *  sum of the three corners and nothing else is computed. */
+ *  wrote, which sum to one, so the placement is a weighted sum of the three
+ *  corners and nothing else is computed. */
 function TeasTriangle({ table }: { table: BlendTable }): JSX.Element {
   const W = 320, H = 290, m = 24;
   const D = [m, H - m], P = [W - m, H - m], Hc = [W / 2, m];
@@ -270,32 +271,25 @@ function TeasTriangle({ table }: { table: BlendTable }): JSX.Element {
   );
 }
 
-// ---- small helpers ---------------------------------------------------------------------------
+// ---- small helpers ----------------------------------------------------------------------
 
-/** A panel.  `origin` is REQUIRED (DEV.md 4c C112): every panel on this
- *  page states where its numbers came from. */
-function Panel({ title, origin, originNote, children }: {
-  title: string; origin: OriginKind | readonly OriginKind[];
-  originNote?: string; children: ReactNode;
-}): JSX.Element {
+const CARD = { border: `1px solid ${GRID}`, borderRadius: 6 } as const;
+
+/** A worked example: headed "Example n", standing where its quantity is defined. */
+function Example({ n, title, children }: { n: number; title: string; children: React.ReactNode }): JSX.Element {
   return (
-    <Box px="sm" py="sm" style={{ border: `1px solid ${GRID}`, borderRadius: 6 }}>
-      <Text size="xs" c="dimmed" fw={700} tt="uppercase" mb={4}>{title}</Text>
-      <Box mb={8}><OriginMark of={origin} note={originNote} /></Box>
-      <Stack gap={10}>{children}</Stack>
+    <Box p="xs" data-example={n} style={CARD}>
+      <Title order={5}>Example {n}. {title}</Title>
+      <Stack gap={6} mt={4}>{children}</Stack>
     </Box>
   );
 }
 
-function EngineSource({ witness, csv }: { witness: string; csv: string }): JSX.Element {
+function PanTable({ children }: { children: React.ReactNode }): JSX.Element {
   return (
-    <Text size="xs" c="dimmed">
-      Every number here is read from{" "}
-      <Text span ff="monospace" size="xs">{csv}</Text>, written by the engine&apos;s{" "}
-      <Text span ff="monospace" size="xs">hansenMixture</Text> operation when the witness{" "}
-      <Text span ff="monospace" size="xs">{witness}</Text> ran in your browser. The page
-      draws it and computes nothing.
-    </Text>
+    <Box data-pan-x="" style={{ width: "100%", overflowX: "auto" }}>
+      <Table striped withTableBorder withColumnBorders fz="xs" mt={6}>{children}</Table>
+    </Box>
   );
 }
 
@@ -313,312 +307,405 @@ function PhaseSummary({ table }: { table: BlendTable }): JSX.Element {
   );
 }
 
-/** The run of one witness, started on demand and kept. */
-function useWitness(witness: string, started: boolean) {
-  return useMethodRun(started ? witness : null, [], "", "choupoProps");
-}
+const Waiting = ({ what }: { what: string }): JSX.Element => (
+  <Group gap={8}><Loader size="xs" /><Text size="sm" c="dimmed">{what}</Text></Group>
+);
 
-function Waiting({ witness, err }: { witness: string; err: string | null }): JSX.Element {
-  if (err) {
-    return (
-      <Alert color="red" variant="light" title="the engine run did not finish">
-        <Text size="sm">{err}</Text>
-      </Alert>
-    );
-  }
-  return (
-    <Group gap={8}>
-      <Loader size="xs" />
-      <Text size="sm" c="dimmed">running {witness} with choupoProps in your browser…</Text>
-    </Group>
-  );
-}
+/** The pure end's triple of a table: the first or last row carries the pure solvent. */
+const endTriple = (t: BlendTable, last: boolean): Triple | null => {
+  const r = last ? t.rows[t.rows.length - 1] : t.rows[0];
+  return r && Number.isFinite(r.dD) ? { dD: r.dD, dP: r.dP, dH: r.dH } : null;
+};
 
-// ---- the pages ------------------------------------------------------------------------------
+type SysId = "synthetic" | "acetone" | "nitromethane";
 
-const step = lessonStepper(SOLVENT_STEPS);
-
-function QuestionPage(): JSX.Element {
-  return (
-    <Stack gap="md">
-      {step(1)}
-      {step(2)}
-      <Panel title="the records this lesson runs on" origin={["reference", "assumption"]}
-        originNote="the synthetic pair is invented for the arithmetic; Hansen's 1967 placements are transcribed from his thesis">
-        <Text size="sm">
-          Page 2 and 3 use a <b>synthetic</b> pair -- solventA (16, 2, 4), solventB (16, 10, 12)
-          and a polymer P at (17, 6, 8) with R0 = 4, all MPa½, all invented so the
-          arithmetic is checkable by hand; the engine announces them as not real on every
-          run.  Page 4 uses <b>Hansen&apos;s own</b> placements of 1967: polystyrene (his
-          solute G) at (8.6, 3.0, 2.0) with radius 3.5 in his (cal/cm³)½, and solvents
-          from his Table 2.1, each transcribed into a case-local record with the thesis
-          page and row beside it, converted to Pa½ and marked interim.  Every record
-          declares the temperature its triple was placed at (adopted 25 °C; the thesis
-          prints none beside its tables), and no correction moves it elsewhere.
-        </Text>
-      </Panel>
-    </Stack>
-  );
-}
-
-function PredictPage({ guess, setGuess, committed, commit }: {
-  guess: number; setGuess: (v: number) => void; committed: boolean; commit: () => void;
-}): JSX.Element {
-  return (
-    <Stack gap="md">
-      {step(3)}
-      <Panel title="your prediction -- before the curve" origin="assumption"
-        originNote="your guess, and the synthetic pair's declared parameters">
-        <Text size="sm">
-          solventA is (16, 2, 4), solventB is (16, 10, 12), the polymer is (17, 6, 8), all
-          MPa½.  At which <b>volume fraction of solventB</b> do you expect the blend to
-          come closest to the polymer?
-        </Text>
-        <Slider min={0} max={1} step={0.05} value={guess} onChange={setGuess}
-          label={(v) => `${(100 * v).toFixed(0)} % B`} disabled={committed}
-          marks={[{ value: 0, label: "pure A" }, { value: 0.5, label: "50:50" }, { value: 1, label: "pure B" }]} />
-        <Group mt={18}>
-          <Button size="xs" onClick={commit} disabled={committed}>
-            {committed ? `committed: ${(100 * guess).toFixed(0)} % B` : "commit this guess"}
-          </Button>
-          <Text size="xs" c="dimmed">The curve on page 3 stays hidden until you commit.</Text>
-        </Group>
-      </Panel>
-    </Stack>
-  );
-}
-
-function CurvePage({ table, guess, committed }: {
-  table: BlendTable; guess: number; committed: boolean;
-}): JSX.Element {
-  const best = minimumRow(table);
-  const r0 = best && Number.isFinite(best.RED) && best.RED > 0 ? best.Ra / best.RED : NaN;
-  const ends = table.rows.filter((r) => r.phase === "pure");
-  return (
-    <Stack gap="md">
-      {step(4)}
-      {!committed ? (
-        <Alert color="gray" variant="light" title="predict first">
-          <Text size="sm">Commit a guess on page 2; the curve is revealed after it.</Text>
-        </Alert>
-      ) : (
-        <>
-          <Panel title="Ra along the A/B line -- the engine's rows" origin="engine"
-            originNote="the hansenMixture operation, run in this browser (choupoProps)">
-            <RaPlot table={table} xLabel={table.solvents[1] ?? "B"} r0={r0} guess={guess} />
-            {best && (
-              <Text size="sm">
-                Your guess: <b>{(100 * guess).toFixed(0)} % B</b>.  The engine&apos;s minimum:{" "}
-                <b>Ra = {fmt(best.Ra, 3)} MPa½ at {(100 * best.s).toFixed(0)} % B</b>
-                {Number.isFinite(best.RED) ? ` (RED ${fmt(best.RED, 3)})` : ""};
-                the pure ends sit at{" "}
-                {ends.map((r) => `${r.label} ${fmt(r.Ra, 3)}`).join(" and ")}.
-              </Text>
-            )}
-            <PhaseSummary table={table} />
-            <EngineSource witness={SYNTHETIC_WITNESS} csv={SYNTHETIC_CSV} />
-          </Panel>
-          <Group align="flex-start" grow>
-            <Panel title="the same path on the Teas triangle" origin="engine"
-              originNote="the engine's rows, drawn on the triangle">
-              <TeasTriangle table={table} />
-              <Text size="xs" c="dimmed">
-                The triangle normalises the magnitude away: it shows the character of the
-                interaction, never its strength.  Read it beside the curve, not instead of it.
-              </Text>
-            </Panel>
-            <Box>{step(5)}</Box>
-          </Group>
-        </>
-      )}
-    </Stack>
-  );
-}
-
-function BlendTableView({ table }: { table: BlendTable }): JSX.Element {
-  return (
-    <Box style={{ overflowX: "auto" }}>
-      <Table fz="xs" striped withTableBorder>
-        <Table.Thead>
-          <Table.Tr>
-            <Table.Th>s ({table.rows[0]?.basis})</Table.Th>
-            {table.solvents.map((s) => <Table.Th key={s}>φ {s}</Table.Th>)}
-            <Table.Th>dD</Table.Th><Table.Th>dP</Table.Th><Table.Th>dH</Table.Th>
-            <Table.Th>Ra</Table.Th><Table.Th>RED</Table.Th><Table.Th>phase</Table.Th>
-          </Table.Tr>
-        </Table.Thead>
-        <Table.Tbody>
-          {table.rows.map((r) => (
-            <Table.Tr key={r.point}>
-              <Table.Td>{fmt(r.s, 2)}</Table.Td>
-              {table.solvents.map((s) => <Table.Td key={s}>{fmt(r.phi[s] ?? NaN, 3)}</Table.Td>)}
-              <Table.Td>{fmt(r.dD)}</Table.Td><Table.Td>{fmt(r.dP)}</Table.Td><Table.Td>{fmt(r.dH)}</Table.Td>
-              <Table.Td>{fmt(r.Ra, 3)}</Table.Td><Table.Td>{fmt(r.RED, 3)}</Table.Td>
-              <Table.Td style={{ color: PHASE_COLOR[r.phase] ?? INK }}>{r.phase}</Table.Td>
-            </Table.Tr>
-          ))}
-        </Table.Tbody>
-      </Table>
-    </Box>
-  );
-}
-
-function RealPage({ acetone, nitro, screen, observations }: {
-  acetone: BlendTable; nitro: BlendTable; screen: BlendTable; observations: Observation[];
-}): JSX.Element {
-  const r0of = (t: BlendTable) => {
-    const b = minimumRow(t);
-    return b && Number.isFinite(b.RED) && b.RED > 0 ? b.Ra / b.RED : NaN;
-  };
-  const obsOf = new Map(observations.map((o) => [o.solvent, o]));
-  const bestA = minimumRow(acetone), bestN = minimumRow(nitro);
-  return (
-    <Stack gap="md">
-      {step(6)}
-      <Panel title="polystyrene against hexane + acetone, by volume" origin={["engine", "reference"]}
-        originNote="the engine's rows on Hansen's own placements">
-        <RaPlot table={acetone} xLabel={acetone.solvents[1] ?? "acetone"} r0={r0of(acetone)} />
-        {bestA && (
-          <Text size="sm">
-            Minimum Ra = {fmt(bestA.Ra, 3)} MPa½ (RED {fmt(bestA.RED, 3)}) at{" "}
-            {(100 * bestA.s).toFixed(0)} % acetone by volume; pure ends{" "}
-            {acetone.rows.filter((r) => r.phase === "pure").map((r) => `${r.label} RED ${fmt(r.RED, 3)}`).join(", ")}.
-          </Text>
-        )}
-        <PhaseSummary table={acetone} />
-        <EngineSource witness={REAL_WITNESS} csv={REAL_ACETONE_CSV} />
-      </Panel>
-      {step(7)}
-      <Panel title="polystyrene against hexane + nitromethane, by mole" origin={["engine", "reference"]}
-        originNote="the engine's rows on Hansen's own placements">
-        <RaPlot table={nitro} xLabel={nitro.solvents[1] ?? "nitromethane"} r0={r0of(nitro)} />
-        {bestN && (
-          <Text size="sm">
-            Minimum over the points that survive: Ra = {fmt(bestN.Ra, 3)} MPa½ (RED{" "}
-            {fmt(bestN.RED, 3)}) at mole fraction {fmt(bestN.s, 2)} of nitromethane (volume
-            fraction {fmt(bestN.phi.nitromethane ?? NaN, 3)}).
-          </Text>
-        )}
-        <PhaseSummary table={nitro} />
-        <BlendTableView table={nitro} />
-        <EngineSource witness={REAL_WITNESS} csv={REAL_NITRO_CSV} />
-      </Panel>
-      {step(8)}
-      <Panel title="thirteen pure solvents: predicted RED beside the thesis's rating" origin={["engine", "reference"]}
-        originNote="RED is the engine's; the ratings are the thesis's observations">
-        <Box style={{ overflowX: "auto" }}>
-          <Table fz="xs" striped withTableBorder>
-            <Table.Thead>
-              <Table.Tr>
-                <Table.Th>solvent</Table.Th><Table.Th>dD</Table.Th><Table.Th>dP</Table.Th>
-                <Table.Th>dH</Table.Th><Table.Th>Ra</Table.Th><Table.Th>RED</Table.Th>
-                <Table.Th>predicted</Table.Th><Table.Th>observed (Table 2.3)</Table.Th>
-              </Table.Tr>
-            </Table.Thead>
-            <Table.Tbody>
-              {[...screen.rows].sort((a, b) => a.RED - b.RED).map((r) => {
-                const o = obsOf.get(r.label);
-                const inside = r.RED < 1;
-                const agrees = o ? (inside ? o.rating <= 2 : o.rating >= 3) : null;
-                return (
-                  <Table.Tr key={r.point}>
-                    <Table.Td>{r.label}</Table.Td>
-                    <Table.Td>{fmt(r.dD)}</Table.Td><Table.Td>{fmt(r.dP)}</Table.Td><Table.Td>{fmt(r.dH)}</Table.Td>
-                    <Table.Td>{fmt(r.Ra, 3)}</Table.Td><Table.Td>{fmt(r.RED, 3)}</Table.Td>
-                    <Table.Td style={{ color: inside ? PHASE_COLOR.homogeneous : PHASE_COLOR.twoPhase }}>
-                      {inside ? "inside the sphere" : "outside"}
-                    </Table.Td>
-                    <Table.Td>
-                      {o ? `${o.rating} — ${o.ratingMeaning}` : "no observation shipped"}
-                      {agrees === false ? " (the thesis's own residual)" : ""}
-                    </Table.Td>
-                  </Table.Tr>
-                );
-              })}
-            </Table.Tbody>
-          </Table>
-        </Box>
-        <Text size="xs" c="dimmed">
-          Observations: {observations[0]?.source ?? "—"}.  The ratings are the thesis&apos;s
-          1..6 scale; inside / outside is the engine&apos;s RED against the radius the same
-          thesis fitted through these observations.
-        </Text>
-        <EngineSource witness={OBSERVED_WITNESS} csv={OBSERVED_CSV} />
-      </Panel>
-    </Stack>
-  );
-}
-
-// ---- the page ------------------------------------------------------------------------------
+// ---- the chapter ---------------------------------------------------------------------------
 
 export function SolventMixtureTool(): JSX.Element {
-  const [page, setPage] = useState<PageId>("question");
-  const [guess, setGuess] = useState(0.5);
-  const [committed, setCommitted] = useState(false);
-  //  Each witness starts the first time a page needs it and is kept.
-  const [synStarted, setSynStarted] = useState(false);
-  const [realStarted, setRealStarted] = useState(false);
-  useEffect(() => {
-    if (page === "curve") setSynStarted(true);
-    if (page === "real") setRealStarted(true);
-  }, [page]);
-  const syn = useWitness(SYNTHETIC_WITNESS, synStarted);
-  const real = useWitness(REAL_WITNESS, realStarted);
-  const obs = useWitness(OBSERVED_WITNESS, realStarted);
+  const [sys, setSys] = useState<SysId>("acetone");
+  const [idx, setIdx] = useState(13);
+  //  The four witnesses start with the chapter and are kept.
+  const syn = useMethodRun(SYNTHETIC_WITNESS, [], "", "choupoProps");
+  const real = useMethodRun(REAL_WITNESS, [], "", "choupoProps");
+  const obs = useMethodRun(OBSERVED_WITNESS, [], "", "choupoProps");
+  const ladder = useMethodRun(LADDER_WITNESS, [], "", "choupoProps");
   const synTable = useMemo(() => readBlendCsv(syn.result?.csvFiles?.[SYNTHETIC_CSV] ?? ""), [syn.result]);
   const acetone = useMemo(() => readBlendCsv(real.result?.csvFiles?.[REAL_ACETONE_CSV] ?? ""), [real.result]);
   const nitro = useMemo(() => readBlendCsv(real.result?.csvFiles?.[REAL_NITRO_CSV] ?? ""), [real.result]);
   const screen = useMemo(() => readBlendCsv(obs.result?.csvFiles?.[OBSERVED_CSV] ?? ""), [obs.result]);
-  const observations = useMemo(() => {
+  const ladderRows: SolubilityRow[] = useMemo(
+    () => readSolubilityCsv(ladder.result?.csvFiles?.[LADDER_CSV] ?? ""), [ladder.result]);
+  const observations: Observation[] = useMemo(() => {
     const text = tutorialByName(OBSERVED_WITNESS)?.files.extraFiles?.[OBSERVATIONS_PATH];
     return text ? readObservationsCsv(text) : [];
   }, []);
-  const synReady = synTable.rows.length > 0;
-  const realReady = acetone.rows.length > 0 && nitro.rows.length > 0 && screen.rows.length > 0;
+  const rawSyn = tutorialByName(SYNTHETIC_WITNESS)?.files.rawFiles;
+  const rawReal = tutorialByName(REAL_WITNESS)?.files.rawFiles;
+  const tgtSyn = readHansenRecord(caseComponentRecord(rawSyn, "polymerP"));
+  const tgtReal = readHansenRecord(caseComponentRecord(rawReal, "polystyrene"));
 
-  return (
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-      <Stack gap="md" style={{ maxWidth: 980, margin: "0 auto" }}>
+  const SYSTEMS: Record<SysId, { table: BlendTable; target: ReturnType<typeof readHansenRecord>; label: string }> = {
+    synthetic: { table: synTable, target: tgtSyn, label: "solventA + solventB against polymer P (invented parameters)" },
+    acetone: { table: acetone, target: tgtReal, label: "n-hexane + acetone against polystyrene (volume basis)" },
+    nitromethane: { table: nitro, target: tgtReal, label: "n-hexane + nitromethane against polystyrene (mole basis)" },
+  };
+  const cur = SYSTEMS[sys];
+  const ready = cur.table.rows.length > 0 && cur.target !== null;
+  const row = ready ? cur.table.rows[Math.min(idx, cur.table.rows.length - 1)] : undefined;
+  const end0 = endTriple(cur.table, false), end1 = endTriple(cur.table, true);
+  const targetTriple: Triple | null = cur.target ? { dD: cur.target.dD, dP: cur.target.dP, dH: cur.target.dH } : null;
+  const best = ready ? minimumRow(cur.table) : null;
+
+  // ---- the figure and its controls ----------------------------------------------------
+  const handAt = (r: BlendPoint | undefined) => {
+    if (!r || !end0 || !end1 || !targetTriple) return null;
+    const phiB = r.phi[cur.table.solvents[1] ?? ""];
+    if (phiB === undefined || !Number.isFinite(phiB)) return null;
+    const m = mixTriple(end0, end1, phiB);
+    const Ra = distance(m, targetTriple);
+    return { m, Ra, RED: cur.target && Number.isFinite(cur.target.R0) ? Ra / cur.target.R0 : NaN };
+  };
+  const hand = handAt(row);
+  const figureBench = (
+    <Box data-figure="">
+      <Group gap="md" align="flex-end" wrap="wrap">
         <Box>
-          <Title order={3}>Choosing a solvent, or a solvent mixture</Title>
-          <Text size="sm" c="dimmed" mt={4}>
-            Hansen&apos;s three parameters, the distance of a solvent or a blend from the
-            substance to be dissolved, the volume-fraction rule for a mixture, and the
-            phase check that decides whether the blend is one liquid at all. You predict
-            the best composition before the engine shows its curve; then the real case,
-            beside what Hansen observed.
-          </Text>
+          <Text size="xs" c="dimmed">System</Text>
+          <SegmentedControl size="xs" value={sys} onChange={(v) => setSys(v as SysId)}
+            data={[
+              { value: "acetone", label: "hexane + acetone" },
+              { value: "nitromethane", label: "hexane + nitromethane" },
+              { value: "synthetic", label: "synthetic pair" },
+            ]} />
         </Box>
-        <Alert color="gray" variant="light" title="Affinity, not solubility">
-          <Text size="sm">
-            A small Hansen distance is a compatibility indicator in this approach -- the
-            solvent lies where the substance was observed to dissolve or swell. No
-            saturation concentration follows from it, and none is shown here.
-          </Text>
-        </Alert>
-        <SegmentedControl fullWidth value={page} onChange={(v) => setPage(v as PageId)} data={PAGES} />
-        {page === "question" && <QuestionPage />}
-        {page === "predict" && (
-          <PredictPage guess={guess} setGuess={setGuess} committed={committed}
-            commit={() => setCommitted(true)} />
-        )}
-        {page === "curve" && (synReady
-          ? <CurvePage table={synTable} guess={guess} committed={committed} />
-          : <Waiting witness={SYNTHETIC_WITNESS} err={syn.err} />)}
-        {page === "real" && (realReady
-          ? <RealPage acetone={acetone} nitro={nitro} screen={screen} observations={observations} />
-          : <Waiting witness={REAL_WITNESS} err={real.err ?? obs.err} />)}
-        {page === "limits" && (
-          <Stack gap="md">
-            {step(9)}
-            <LessonLimits limits={SOLVENT_LIMITS} />
-          </Stack>
-        )}
-
-        <LessonQuiz title="Check your understanding" questions={SOLVENT_QUIZ} lesson={SOLVENT_STEPS} />
-
-        <LessonReferences tool="solvent-mixture" />
-      </Stack>
+        <Box style={{ flex: 1, minWidth: 220 }}>
+          <Text size="xs" c="dimmed">Composition point ({cur.table.rows[0]?.basis ?? "volume"} basis, fraction of {cur.table.solvents[1] ?? "B"})</Text>
+          <Slider min={0} max={Math.max(1, cur.table.rows.length - 1)} step={1} value={Math.min(idx, Math.max(0, cur.table.rows.length - 1))}
+            onChange={setIdx} label={(v) => fmt(cur.table.rows[v]?.s ?? NaN, 2)} />
+        </Box>
+      </Group>
+      <Box mt={6}><OriginMark of={["engine", "page"]}
+        note="the rows are the hansenMixture operation run in the browser (choupoProps); the hand column is the chapter's arithmetic on the pure triples and the record of the target" /></Box>
+      {ready ? (
+        <>
+          <Text size="sm" mt={4}>{cur.label}.</Text>
+          <RaPlot table={cur.table} xLabel={cur.table.solvents[1] ?? "B"}
+            r0={cur.target && Number.isFinite(cur.target.R0) ? cur.target.R0 : NaN}
+            selected={Math.min(idx, cur.table.rows.length - 1)} />
+          <PhaseSummary table={cur.table} />
+          {row && (
+            <PanTable>
+              <Table.Thead>
+                <Table.Tr>
+                  <Table.Th>point s = {fmt(row.s, 2)}</Table.Th><Table.Th>φ {cur.table.solvents[1]}</Table.Th>
+                  <Table.Th>δd</Table.Th><Table.Th>δp</Table.Th><Table.Th>δh</Table.Th>
+                  <Table.Th>Ra</Table.Th><Table.Th>RED</Table.Th><Table.Th>phase</Table.Th>
+                </Table.Tr>
+              </Table.Thead>
+              <Table.Tbody>
+                <Table.Tr data-row="engine">
+                  <Table.Td>engine</Table.Td><Table.Td>{fmt(row.phi[cur.table.solvents[1] ?? ""] ?? NaN, 3)}</Table.Td>
+                  <Table.Td>{fmt(row.dD, 3)}</Table.Td><Table.Td>{fmt(row.dP, 3)}</Table.Td><Table.Td>{fmt(row.dH, 3)}</Table.Td>
+                  <Table.Td>{fmt(row.Ra, 3)}</Table.Td><Table.Td>{fmt(row.RED, 3)}</Table.Td>
+                  <Table.Td style={{ color: PHASE_COLOR[row.phase] ?? INK }}>{row.phase}</Table.Td>
+                </Table.Tr>
+                <Table.Tr data-row="hand">
+                  <Table.Td>hand (section 3)</Table.Td><Table.Td>{fmt(row.phi[cur.table.solvents[1] ?? ""] ?? NaN, 3)}</Table.Td>
+                  <Table.Td>{fmt(hand?.m.dD ?? NaN, 3)}</Table.Td><Table.Td>{fmt(hand?.m.dP ?? NaN, 3)}</Table.Td>
+                  <Table.Td>{fmt(hand?.m.dH ?? NaN, 3)}</Table.Td>
+                  <Table.Td>{fmt(hand?.Ra ?? NaN, 3)}</Table.Td><Table.Td>{fmt(hand?.RED ?? NaN, 3)}</Table.Td>
+                  <Table.Td>{row.phase === "twoPhase" ? "rule alone; declined by the engine" : "agrees"}</Table.Td>
+                </Table.Tr>
+              </Table.Tbody>
+            </PanTable>
+          )}
+        </>
+      ) : <Waiting what="Running the hansenMixture witnesses with choupoProps in the browser." />}
     </Box>
   );
+
+  const openingNumber = ready && best ? (
+    <Group gap={8} wrap="wrap" align="center" data-opening-number="">
+      <Text size="sm">
+        {cur.label}: minimum Ra = {fmt(best.Ra, 3)} MPa½ (RED {fmt(best.RED, 3)}) at {fmt(best.s, 2)} of
+        {" "}{cur.table.solvents[1]}; pure ends {cur.table.rows.filter((r) => r.phase === "pure")
+          .map((r) => `${r.label} ${fmt(r.Ra, 3)}`).join(" and ")}.
+      </Text>
+      <OriginMark of="engine" note="the hansenMixture rows of the selected system, run in the browser" />
+    </Group>
+  ) : undefined;
+
+  // ---- Example 1: the Hildebrand parameter, from the cohesive energy and from the triple ----
+  const ladderOf = (name: string) => ladderRows.find((r) => r.substance === name);
+  const exHildebrand = (() => {
+    const names: { name: string; triple: Triple | null }[] = [
+      { name: "acetone", triple: endTriple(acetone, true) },
+      { name: "nHexane", triple: endTriple(acetone, false) },
+    ];
+    return (
+      <Example n={1} title="Hildebrand parameter of acetone and n-hexane">
+        <OriginMark of={["engine", "page"]}
+          arithmetic="delta = sqrt((dHvap - R T) / V); |triple| = sqrt(dD^2 + dP^2 + dH^2)"
+          note="dHvap and V are the solubilityParameter operation's rows at 298.15 K; the triples are the engine's pure points of the hexane + acetone witness" />
+        {ladderRows.length > 0 && acetone.rows.length > 0 ? (
+          <PanTable>
+            <Table.Thead>
+              <Table.Tr>
+                <Table.Th>substance</Table.Th><Table.Th>ΔHvap, J/mol</Table.Th><Table.Th>V, cm³/mol</Table.Th>
+                <Table.Th>δ hand, MPa½</Table.Th><Table.Th>δ engine, MPa½</Table.Th>
+                <Table.Th>|triple|, MPa½</Table.Th><Table.Th>|triple| against δ, %</Table.Th>
+              </Table.Tr>
+            </Table.Thead>
+            <Table.Tbody>
+              {names.map(({ name, triple }) => {
+                const L = ladderOf(name);
+                const dh = L ? hildebrand(L.dHvap, 298.15, L.Vm) : NaN;
+                const len = triple ? tripleLength(triple) : NaN;
+                return (
+                  <Table.Tr key={name}>
+                    <Table.Td>{name}</Table.Td><Table.Td>{fmt(L?.dHvap ?? NaN, 0)}</Table.Td>
+                    <Table.Td>{fmt(L?.Vm ?? NaN, 2)}</Table.Td><Table.Td>{fmt(dh, 3)}</Table.Td>
+                    <Table.Td>{fmt(L?.delta ?? NaN, 3)}</Table.Td><Table.Td>{fmt(len, 3)}</Table.Td>
+                    <Table.Td>{fmt(100 * (len - (L?.delta ?? NaN)) / (L?.delta ?? NaN), 2)}</Table.Td>
+                  </Table.Tr>
+                );
+              })}
+            </Table.Tbody>
+          </PanTable>
+        ) : <Text size="sm" c="dimmed">{PENDING}</Text>}
+        <Text size="sm">
+          The length of a Hansen triple and the Hildebrand parameter from the cohesive energy are two routes
+          to one quantity.  The triples are transcribed placements of the thesis and the cohesive energy is
+          derived from a latent heat at 298.15 K by the Watson correlation, so the difference in the last column
+          is the agreement of two independent routes and is not expected to vanish.
+        </Text>
+      </Example>
+    );
+  })();
+
+  // ---- Example 2: the distance of pure acetone from polystyrene ----------------------------
+  const exDistance = (() => {
+    const acet = endTriple(acetone, true);
+    const lastRow = acetone.rows[acetone.rows.length - 1];
+    return (
+      <Example n={2} title="Distance of pure acetone from polystyrene">
+        <OriginMark of={["engine", "page", "reference"]}
+          arithmetic="Ra^2 = 4 (dD - dD0)^2 + (dP - dP0)^2 + (dH - dH0)^2; RED = Ra / R0"
+          note="the centre and radius of polystyrene are Hansen's (1967, Table 4.1) as the case's record carries them; the engine's Ra is the hansenMixture row of the pure end" />
+        {acet && targetTriple && tgtReal && lastRow ? (
+          <Text size="sm" data-example-distance="">
+            Acetone ({fmt(acet.dD, 3)}, {fmt(acet.dP, 3)}, {fmt(acet.dH, 3)}) MPa½ against the centre
+            ({fmt(targetTriple.dD, 3)}, {fmt(targetTriple.dP, 3)}, {fmt(targetTriple.dH, 3)}) MPa½:
+            Ra² = 4 × ({fmt(acet.dD - targetTriple.dD, 3)})² + ({fmt(acet.dP - targetTriple.dP, 3)})² + ({fmt(acet.dH - targetTriple.dH, 3)})²
+            = {fmt(distanceTerms(acet, targetTriple).d, 3)} + {fmt(distanceTerms(acet, targetTriple).p, 3)} + {fmt(distanceTerms(acet, targetTriple).h, 3)}
+            = {fmt(distanceSquared(acet, targetTriple), 3)} MPa, so Ra = {fmt(distance(acet, targetTriple), 3)} MPa½
+            and RED = {fmt(distance(acet, targetTriple), 3)} / {fmt(tgtReal.R0, 4)} = {fmt(distance(acet, targetTriple) / tgtReal.R0, 3)}.
+            The engine's row gives Ra = {fmt(lastRow.Ra, 3)} MPa½ and RED = {fmt(lastRow.RED, 3)}: inside the sphere,
+            near its surface.
+          </Text>
+        ) : <Text size="sm" c="dimmed">{PENDING}</Text>}
+      </Example>
+    );
+  })();
+
+  // ---- Example 3: a blend closer than either of its solvents -----------------------------
+  const exMixture = (() => {
+    const mid = rowAt(synTable, 0.5);
+    const a = endTriple(synTable, false), b = endTriple(synTable, true);
+    const hm = a && b ? mixTriple(a, b, 0.5) : null;
+    const bestA = minimumRow(acetone);
+    const handBest = bestA ? handAt2(acetone, bestA, tgtReal) : null;
+    return (
+      <Example n={3} title="Blends closer to the solute than either solvent">
+        <OriginMark of={["engine", "page", "assumption"]}
+          arithmetic="delta_mix = (1 - phi) delta_A + phi delta_B, then Ra of section 2"
+          note="the synthetic pair and its polymer are invented so that the arithmetic can be followed by hand (the engine announces them as not real); the hexane + acetone minimum is on Hansen's placements" />
+        {mid && a && b && hm && targetTriple && tgtSyn ? (
+          <Text size="sm" data-example-mixture="">
+            Synthetic pair: solventA ({fmt(a.dD, 1)}, {fmt(a.dP, 1)}, {fmt(a.dH, 1)}) and solventB
+            ({fmt(b.dD, 1)}, {fmt(b.dP, 1)}, {fmt(b.dH, 1)}) MPa½, polymer P at ({fmt(tgtSyn.dD, 1)}, {fmt(tgtSyn.dP, 1)}, {fmt(tgtSyn.dH, 1)}),
+            R0 = {fmt(tgtSyn.R0, 1)} MPa½.  The pure ends lie at Ra = {fmt(synTable.rows[0]!.Ra, 3)} and
+            {" "}{fmt(synTable.rows[synTable.rows.length - 1]!.Ra, 3)} (RED {fmt(synTable.rows[0]!.RED, 2)}), outside the sphere.  At the
+            volume fraction 0.5 the average is ({fmt(hm.dD, 1)}, {fmt(hm.dP, 1)}, {fmt(hm.dH, 1)}) MPa½ and
+            Ra² = 4 × ({fmt(hm.dD - tgtSyn.dD, 1)})² + ({fmt(hm.dP - tgtSyn.dP, 1)})² + ({fmt(hm.dH - tgtSyn.dH, 1)})²
+            = {fmt(distanceSquared(hm, tgtSyn), 3)} MPa, Ra = {fmt(distance(hm, tgtSyn), 3)} MPa½ and
+            RED = {fmt(distance(hm, tgtSyn) / tgtSyn.R0, 2)}; the engine's row gives Ra = {fmt(mid.Ra, 3)} MPa½.
+            The blend is {fmt(synTable.rows[0]!.Ra / mid.Ra, 1)} times closer than either solvent and lies inside the sphere.
+          </Text>
+        ) : <Text size="sm" c="dimmed">{PENDING}</Text>}
+        {bestA && handBest ? (
+          <Text size="sm" data-example-real="">
+            Hansen's placements, hexane + acetone against polystyrene: the pure ends lie at RED {fmt(acetone.rows[0]!.RED, 3)} and
+            {" "}{fmt(acetone.rows[acetone.rows.length - 1]!.RED, 3)}; the engine's minimum is Ra = {fmt(bestA.Ra, 3)} MPa½
+            (RED {fmt(bestA.RED, 3)}) at {fmt(bestA.s, 2)} acetone by volume, the hand average at that fraction giving
+            Ra = {fmt(handBest.Ra, 3)} MPa½.  One end lies outside the sphere and the blend lies well inside it; the pair is one liquid
+            at every point (UNIFAC, section 6), so the blend is a candidate solvent.
+          </Text>
+        ) : null}
+      </Example>
+    );
+  })();
+
+  function handAt2(t: BlendTable, r: BlendPoint, tgt: ReturnType<typeof readHansenRecord>) {
+    const a = endTriple(t, false), b = endTriple(t, true);
+    const phiB = r.phi[t.solvents[1] ?? ""];
+    if (!a || !b || !tgt || phiB === undefined) return null;
+    return { Ra: distance(mixTriple(a, b, phiB), tgt) };
+  }
+
+  // ---- Example 4: the declared basis and the volume fractions -------------------------------
+  const exBasis = (() => {
+    const r = rowAt(nitro, 0.5);
+    const V0 = caseComponentScalar(rawReal, "nHexane", "Vliq");
+    const V1 = caseComponentScalar(rawReal, "nitromethane", "Vliq");
+    const phi1 = r?.phi.nitromethane;
+    return (
+      <Example n={4} title="Mole fraction 0.5 of nitromethane in n-hexane, as a volume fraction">
+        <OriginMark of={["engine", "page"]}
+          arithmetic="phi_1 = x V_1 / ((1 - x) V_0 + x V_1)"
+          note="the molar volumes are the Vliq of the two component records; the engine's fraction is the hexane + nitromethane row printed beside the declared one" />
+        {r && V0 !== undefined && V1 !== undefined && phi1 !== undefined ? (
+          <Text size="sm" data-example-basis="">
+            V(hexane) = {fmt(V0 * 1e6, 2)} cm³/mol and V(nitromethane) = {fmt(V1 * 1e6, 2)} cm³/mol give
+            φ = 0.5 × {fmt(V1 * 1e6, 2)} / (0.5 × {fmt(V0 * 1e6, 2)} + 0.5 × {fmt(V1 * 1e6, 2)})
+            = {fmt(volumeFractionOfSecond(0.5, V0, V1), 4)}; the engine's row prints
+            φ(nitromethane) = {fmt(phi1, 4)}.  Equal moles occupy unequal volumes, and the
+            average of section 3 weights nitromethane by {fmt(phi1, 3)}, not by 0.5.
+          </Text>
+        ) : <Text size="sm" c="dimmed">{PENDING}</Text>}
+      </Example>
+    );
+  })();
+
+  // ---- the Teas triangle bench ----------------------------------------------------------------
+  const teasBench = ready ? (
+    <Box data-teas="">
+      <OriginMark of={["engine", "page"]}
+        note="the fractions are the engine's columns fd, fp, fh; the hand fractions of the target are the chapter's arithmetic on its record" />
+      <Group align="flex-start" wrap="wrap" mt={4}>
+        <Box style={{ flex: "0 1 340px", minWidth: 240 }}><TeasTriangle table={cur.table} /></Box>
+        {targetTriple && (
+          <Text size="sm" style={{ flex: 1, minWidth: 220 }} data-example-teas="">
+            Target of the selected system: f_d = {fmt(teas(targetTriple).fd, 3)}, f_p = {fmt(teas(targetTriple).fp, 3)},
+            f_h = {fmt(teas(targetTriple).fh, 3)} by hand from its record; the engine's columns give
+            {" "}{fmt(cur.table.rows[0]?.fdT ?? NaN, 3)}, {fmt(cur.table.rows[0]?.fpT ?? NaN, 3)} and {fmt(cur.table.rows[0]?.fhT ?? NaN, 3)}.
+          </Text>
+        )}
+      </Group>
+    </Box>
+  ) : <Waiting what="Waiting for the engine rows." />;
+
+  // ---- Example 5: the phase check on hexane + nitromethane ---------------------------------------
+  const exPhase = (() => {
+    const r = rowAt(nitro, 0.6);
+    const a = endTriple(nitro, false), b = endTriple(nitro, true);
+    const phiB = r?.phi.nitromethane;
+    const m = a && b && phiB !== undefined ? mixTriple(a, b, phiB) : null;
+    const rule = m && targetTriple ? distance(m, targetTriple) : NaN;
+    const survivors = minimumRow(nitro);
+    return (
+      <Example n={5} title="Phase check of hexane + nitromethane">
+        <OriginMark of={["engine", "page"]}
+          arithmetic="Ra of the averaged triple at the fraction the engine printed"
+          note="the words, tm and the volume fractions are the engine's rows; the rule's distance at a declined point is the chapter's arithmetic, shown for comparison and published by the engine nowhere" />
+        {nitro.rows.length > 0 && r && tgtReal ? (
+          <>
+            <PhaseSummary table={nitro} />
+            <Text size="sm" data-example-phase="">
+              At the mole fraction {fmt(r.s, 2)} of nitromethane (φ = {fmt(phiB ?? NaN, 3)}) the tangent-plane
+              distance is tm = {fmt(r.tm, 4)}, below the tolerance of −0.001, and the engine's word is
+              {" "}{r.phase}; it publishes no Ra.  The rule alone would give Ra = {fmt(rule, 3)} MPa½ and
+              RED = {fmt(rule / tgtReal.R0, 3)}, inside the sphere.  The minimum over the points that
+              the engine publishes is Ra = {fmt(survivors?.Ra ?? NaN, 3)} MPa½ (RED {fmt(survivors?.RED ?? NaN, 3)}) at
+              the mole fraction {fmt(survivors?.s ?? NaN, 2)}: a pure end, outside the sphere.  The averaged number
+              would have been the best on the line and describes a solvent that does not exist.
+            </Text>
+          </>
+        ) : <Text size="sm" c="dimmed">{PENDING}</Text>}
+        {synTable.rows.length > 0 && (
+          <Text size="sm">
+            The synthetic pair runs on an ideal liquid: its {synTable.rows.filter((q) => q.phase === "notVerified").length} blend
+            points carry the word notVerified, because the test of an ideal liquid answers homogeneous for every pair.
+          </Text>
+        )}
+      </Example>
+    );
+  })();
+
+  // ---- Example 6: thirteen pure solvents against the observed ratings --------------------------
+  const exObserved = (() => {
+    const byName = new Map(observations.map((o) => [o.solvent, o]));
+    const rows = [...screen.rows].sort((a, b) => a.RED - b.RED);
+    const matched = rows.filter((r) => byName.has(r.label));
+    const agree = matched.filter((r) => agreesWithSphere(r.RED, byName.get(r.label)!.rating));
+    return (
+      <Example n={6} title="Thirteen pure solvents against Hansen's ratings for polystyrene">
+        <OriginMark of={["engine", "page", "reference"]}
+          arithmetic="agreement: RED < 1 with a rating of 1 or 2, or RED > 1 with a rating of 3 or more"
+          note="RED is the engine's; the ratings are Hansen's observations (1967, Table 2.3, column G), a case input read from the bundle" />
+        {rows.length > 0 && observations.length > 0 ? (
+          <>
+            <PanTable>
+              <Table.Thead>
+                <Table.Tr>
+                  <Table.Th>solvent</Table.Th><Table.Th>δd</Table.Th><Table.Th>δp</Table.Th><Table.Th>δh</Table.Th>
+                  <Table.Th>Ra</Table.Th><Table.Th>RED</Table.Th><Table.Th>position</Table.Th>
+                  <Table.Th>observed rating</Table.Th><Table.Th>agreement</Table.Th>
+                </Table.Tr>
+              </Table.Thead>
+              <Table.Tbody>
+                {rows.map((r) => {
+                  const o = byName.get(r.label);
+                  return (
+                    <Table.Tr key={r.point}>
+                      <Table.Td>{r.label}</Table.Td>
+                      <Table.Td>{fmt(r.dD)}</Table.Td><Table.Td>{fmt(r.dP)}</Table.Td><Table.Td>{fmt(r.dH)}</Table.Td>
+                      <Table.Td>{fmt(r.Ra, 3)}</Table.Td><Table.Td>{fmt(r.RED, 3)}</Table.Td>
+                      <Table.Td>{r.RED < 1 ? "inside" : "outside"}</Table.Td>
+                      <Table.Td>{o ? `${o.rating}, ${o.ratingMeaning}` : "not rated"}</Table.Td>
+                      <Table.Td>{o ? (agreesWithSphere(r.RED, o.rating) ? "agrees" : "differs") : "—"}</Table.Td>
+                    </Table.Tr>
+                  );
+                })}
+              </Table.Tbody>
+            </PanTable>
+            <Text size="sm" data-example-observed="">
+              {agree.length} of {matched.length} pure solvents agree with the sphere.  The solvents that differ:
+              {" "}{matched.filter((r) => !agreesWithSphere(r.RED, byName.get(r.label)!.rating))
+                .map((r) => `${r.label} (RED ${fmt(r.RED, 3)}, rating ${byName.get(r.label)!.rating})`).join("; ") || "none"}.
+              Observations: {observations[0]?.source ?? "\u2014"}.
+            </Text>
+          </>
+        ) : <Text size="sm" c="dimmed">{PENDING}</Text>}
+      </Example>
+    );
+  })();
+
+  // ---- the chapter ------------------------------------------------------------------------------
+  const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
+  const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
+    ({ id, title: SOLVENT_STEPS.find((s) => s.n === n)!.title, pieces: [{ kind: "step", n }, ...after] });
+  const blocks: LessonBlock[] = [
+    //  The figure stands before its own text: its top is on the first screen.
+    { id: "parameters", title: SOLVENT_STEPS[0]!.title,
+      pieces: [bench(figureBench), { kind: "step", n: 1 }, bench(exHildebrand)] },
+    section("distance", 2, bench(exDistance)),
+    section("mixture", 3, bench(exMixture)),
+    section("basis", 4, bench(exBasis)),
+    section("teas", 5, bench(teasBench)),
+    section("phase", 6, bench(exPhase)),
+    section("observed", 7, bench(exObserved)),
+    section("affinity", 8),
+  ];
+  const doc: LessonDoc = {
+    form: "handbook",
+    title: "Choosing a solvent, or a solvent mixture",
+    question: SM_OPENING,
+    openingNumber,
+    steps: SOLVENT_STEPS, quiz: SOLVENT_QUIZ, limits: SOLVENT_LIMITS,
+    blocks,
+  };
+  return <LessonDocument tool="solvent-mixture" doc={doc} />;
 }
+
+export default SolventMixtureTool;

@@ -13,20 +13,19 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  The equilibrium-landscapes lesson, pinned where it would rot silently.
+  The equilibrium-landscapes chapter (C535, handbook form), pinned where it
+  would rot silently.
 
-  What the page was commissioned for is held first: the sign the engine
-  assigns is PER CELL and read from the feed's OVERALL thermicity, which is
-  why a minor endothermic product inside an exothermic feed is moved BEYOND
-  its equilibrium -- and the correction the biological page received the
-  same day: there is NO hydrogen on the biological route, the electron donor
-  is the organism's substrate, and the temperature approach does NOT transfer
-  to an enzyme.
-
-  The rest pins the claims ABOUT THE ENGINE that go false when the engine
-  moves, the witnesses' identities, and the tool's arithmetic -- grouping,
-  an argmax over two sets of engine numbers, and a tally read off the run's
-  own diagnostics.  The engine runs in a browser; nothing here runs it.
+  What the chapter is held to: the sign the engine assigns is PER CELL and
+  read from the feed's OVERALL thermicity, so that a minor endothermic
+  product inside an exothermic feed is moved BEYOND its equilibrium; the
+  biological routes carry no hydrogen feed, and the temperature approach does
+  not transfer to an enzyme.  The rest pins the claims ABOUT THE ENGINE that
+  go false when the engine moves, the witnesses' identities, the tool's
+  arithmetic (grouping, an argmax over two sets of engine numbers, a slope, a
+  tally read off the run's own diagnostics) and the form: a handbook chapter,
+  with no second person in any string the reader sees.  The engine runs in a
+  browser; nothing here runs it.
 \*---------------------------------------------------------------------------*/
 
 import { readFileSync } from "node:fs";
@@ -34,18 +33,22 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import {
-  LANDSCAPE_LIMITS, LANDSCAPE_STEPS,
+  LANDSCAPE_LIMITS, LANDSCAPE_OPENING, LANDSCAPE_QUIZ, LANDSCAPE_STEPS,
 } from "../src/ui/methods/equilibriumLandscapesLesson.js";
 import {
   CONTRAST_ANCHORS, FIXATION_WITNESS, LANDSCAPE_DT_KNOB, LANDSCAPE_WITNESSES,
-  ROUTE_ROWS, SRK_CONTRAST, approachOverride, curvesOf, largestShift,
-  routeKey, tallyOf, tallyWord, type Curve,
+  ROUTE_ROWS, SRK_CONTRAST, approachOverride, curvesOf, largestPressureSpread, largestShift,
+  routeKey, signedAt, slopeAt, tallyOf, tallyWord, valueAt, type Curve,
 } from "../src/ui/methods/EquilibriumLandscapesTool.js";
+import { chapterSlug } from "../src/ui/methods/chapters.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import type { GibbsMapData } from "../src/ui/plotting/gibbsMapCsv.js";
 
 const TOOL_SRC = readFileSync(
   new URL("../src/ui/methods/EquilibriumLandscapesTool.tsx", import.meta.url),
+  "utf-8");
+const LESSON_SRC = readFileSync(
+  new URL("../src/ui/methods/equilibriumLandscapesLesson.ts", import.meta.url),
   "utf-8");
 
 /** Line breaks are LAYOUT; asserting through them makes a re-wrap look like a
@@ -59,142 +62,162 @@ const all = (n: number): string => {
     ...(s.derivation ?? []).map((d) => d.step)].join(" "));
 };
 
-//  DEV.md 4c C277: emphasis capitals in the lesson prose were lower-cased, so the
-//  pinned phrases below follow; the claims they pin are unchanged.
-describe("the equilibrium-landscapes lesson", () => {
-  it("has six steps, numbered without a gap", () => {
-    expect(LANDSCAPE_STEPS).toHaveLength(6);
+describe("the equilibrium-landscapes chapter", () => {
+  it("has six sections, numbered without a gap, each titled by its quantity", () => {
     expect(LANDSCAPE_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6]);
+    expect(LANDSCAPE_STEPS.map((s) => chapterSlug(s.title))).toEqual([
+      "equilibrium-composition-by-gibbs-minimisation",
+      "effect-of-temperature-and-pressure-on-the-equilibrium",
+      "temperature-approach",
+      "local-slope-of-the-equilibrium-curve",
+      "global-direction-of-the-approach-and-a-minor-product",
+      "standard-gibbs-energy-of-three-routes-to-ammonia",
+    ]);
   });
 
-  it("opens on the kernel and the two permitted metrics, and names the ban", () => {
-    const s = all(1);
-    expect(s).toContain("element yield");
-    expect(s).toContain("refused by name where the species is also produced");
-    expect(s).toContain("GibbsMapOp.cpp:168–213");
-    expect(prose(step(1).formula!)).toContain(String.raw`Y_E = \frac{a_{E,p}\, n_p}{b_E}`);
+  it("opens on the Gibbs minimisation and the two permitted metrics, and names the ban", () => {
+    const t = all(1);
+    expect(t).toContain("minimises the Gibbs energy of the mixture subject to the element balances");
+    expect(t).toContain("element-potential kernel");
+    expect(t).toContain("mole fraction");
+    expect(t).toContain("element yield");
+    expect(t).toContain("A species conversion is refused by name where the species is also produced");
+    expect(prose(LANDSCAPE_OPENING)).toContain("minimum Gibbs energy under the element balances");
   });
 
   it("reads the shape off two signs: thermicity and mole change", () => {
-    const s = all(2);
-    expect(s).toContain("Van 't Hoff");
-    expect(s).toContain("mole-conserving");
-    expect(s).toContain("the three pressures give the same curve");
-    const f = prose(step(2).formula!);
-    expect(f).toContain(String.raw`\frac{\Delta H_\mathrm{rxn}}{R\,T^{2}}`);
-    expect(f).toContain(String.raw`^{-\Delta\nu}`);
-    //  The ammonia curve's cold 100 bar leg is a vapour pressure, not a
-    //  conversion, and the page must say so where the curve is introduced.
-    expect(s).toContain("is reading a vapour pressure");
+    const t = all(2);
+    expect(t).toContain("van 't Hoff");
+    expect(t).toContain("fewer moles is favoured by pressure");
+    expect(t).toContain("the curves of all pressures coincide");
+    expect(t).toContain("supersaturated, condenses it");
+    expect(step(2).formula).toContain("K_y");
   });
 
-  it("says the sign is decided PER CELL from the feed's overall thermicity", () => {
-    const s = all(3);
-    expect(s).toContain("direction is decided per cell");
-    expect(s).toContain("GibbsReactor.cpp:69–163");
-    expect(s).toContain("`deltaT_K` column");
-    expect(s).toContain("crosses a thermicity boundary");
-    const f = prose(step(3).formula!);
-    expect(f).toContain(String.raw`s = -\operatorname{sgn}\!\left(\Delta H_\mathrm{rxn}\right)`);
+  it("says the sign is decided PER CELL from the feed's overall thermicity, and where the chemistry is shifted", () => {
+    const t = all(3);
+    expect(t).toContain("decided at every cell");
+    expect(t).toContain("GibbsReactor::approachDirection");
+    expect(t).toContain("overall");
+    expect(t).toContain("T' = T + s|\\Delta T|");
+    expect(t).toContain("vapour pressures and the enthalpy at \\(T\\)");
+    expect(t).toContain("refused if negative");
+    expect(t).toContain("deltaT_K");
+    expect(t).toContain("one home, TemperatureApproach.H");
   });
 
   it("makes the local slope the reason one magnitude means different things", () => {
-    const s = all(4);
-    expect(s).toContain("horizontal move along the equilibrium curve");
-    expect(s).toContain("nothing at all on a flat one");
-    expect(s).toMatch(/exchange rate between them/);
+    const t = all(4);
+    expect(t).toContain("local slope");
+    expect(t).toContain("horizontal displacement");
+    expect(t).toContain("a vertical distance");
   });
 
-  it("draws the GLOBAL caveat on thermal NO and calls it a model limitation", () => {
-    const s = all(5);
-    expect(s).toContain("GibbsReactor.cpp:427–429");  // C259: was the reversed "413–412"
-    expect(s).toContain("reports more NO than the true equilibrium");
-    expect(s).toContain("limitation of the single-number model, not a finding about flames");
-    expect(prose(step(5).formula!)).toContain(String.raw`\ce{N2 + O2 <=> 2 NO}`);
+  it("states the global direction on thermal NO and calls it a property of a single-number model", () => {
+    const t = all(5);
+    expect(t).toContain("global");
+    expect(t).toContain("minor product");
+    expect(t).toContain("more NO than the true equilibrium");
+    expect(t).toContain("a property of a single-number model, not a finding about flames");
+    expect(t).toContain("Zeldovich");
   });
 
-  it("carries NO hydrogen on the biological route -- Vitor's correction of 2026-09-27", () => {
-    //  The sentence the correction was about.  A page that shows
-    //  N2 + 3 H2 at 298 K as the biological reaction teaches Haber-Bosch
-    //  chemistry at ambient conditions, which is a different lesson.
-    const s = all(6);
-    //  C259: "no hydrogen" was true of the FEED and false of the enzyme,
-    //  which evolves about one H2 per N2 as an obligatory by-product.  The
-    //  pin now holds both halves: none fed, and the by-product named.
-    expect(s).toContain("No hydrogen is fed on the biological route");
-    expect(s).toContain("obligatory by-product, about one H₂ per N₂ fixed");
-    expect(s).toContain("protons and electrons");
-    expect(s).toContain("balanced by electron count");
-    const f = prose(step(6).formula!);
-    expect(f).toContain(String.raw`\ce{C6H12O6(s) + 4 N2 + 6 H2O(l) -> 6 CO2 + 8 NH3}`);
-    expect(f).toContain(String.raw`\ce{N2 + 3 H2O(l) -> 2 NH3 + 3/2 O2}`);
-    expect(f).toContain(String.raw`\ce{N2 + 3 H2 -> 2 NH3}`);
+  it("carries NO hydrogen feed on the biological routes and says what transfers to an enzyme", () => {
+    const t = all(6);
+    expect(t).toContain("carry no hydrogen feed");
+    expect(t).toContain("24 electrons");
+    expect(t).toContain("6 electrons per N");
+    expect(t).toContain("What transfers from the converter to an enzyme");
+    expect(t).toContain("The temperature approach does not transfer");
+    expect(t).toContain("batchReactor or dynamicCSTR");
+    const f = step(6).formula!;
+    expect(f).toContain("C6H12O6(s) + 4 N2 + 6 H2O(l) -> 6 CO2 + 8 NH3");
+    expect(f).toContain("N2 + 3 H2O(l) -> 2 NH3 + 3/2 O2");
+    expect(f).not.toMatch(/C6H12O6[^&]*H2 /);
   });
 
-  it("says what transfers to an enzyme and what does not", () => {
-    const s = all(6);
-    expect(s).toContain("has no meaning for an enzyme");
-    expect(s).toContain("equilibrium limit");
-    expect(s).toContain("extent bookkeeping");
-    expect(s).toContain("`batchReactor` or a `dynamicCSTR`");
-    expect(s).toContain("never a Gibbs reactor");
+  it("quotes the engine's refusals", () => {
+    const t = all(6);
+    expect(t).toContain("a gibbsMap with glucose beside the gases refused");
+    expect(t).toContain("heat of sublimation");
+    const l = prose(LANDSCAPE_LIMITS.map((x) => x.body).join(" "));
+    expect(l).toContain("h_formation liquid leg needs liquidHeatCapacity");
+    expect(l).toContain("the engine refuses a pressure outside the table by name");
   });
 
-  it("quotes the engine's refusals rather than hiding them", () => {
-    const s = all(6);
-    //  Measured natively, on a copy of the witness with the sugar route at
-    //  310.15 K, and on a gibbsMap with glucose beside gases.
-    expect(s).toContain("h_formation liquid leg needs liquidHeatCapacity");
-    expect(s).toContain("wrong by a heat of sublimation");
-    expect(s).toContain("Component.cpp:1729–1697");  // C259: the refusal moved; 1538 is now rung()
-    expect(s).toContain("Reaction.cpp:320–316");
-    expect(s).toContain("Formula.cpp:485–496");
+  it("gives every equation a where-list", () => {
+    for (const s of LANDSCAPE_STEPS) {
+      if (s.formula) expect(s.where?.length ?? 0, `step ${s.n}`).toBeGreaterThan(0);
+    }
   });
 
-  it("cites nothing for the enzyme, and says so", () => {
-    //  Nothing in this repository describes nitrogenase; inventing a
-    //  citation converts unsourced into falsely sourced.
-    const s = all(6);
-    expect(s).toContain("No document in this repository describes nitrogenase");
-    expect(s).not.toMatch(/et al\.|doi:/);
-  });
-
-  it("gives every equation a where-list -- the gate holds it, so does this", () => {
-    for (const s of LANDSCAPE_STEPS)
-      if (s.formula)
-        expect(s.where?.length, `step ${s.n} has a formula and no glosses`)
-          .toBeGreaterThan(0);
+  it("keeps the problems' ids and points each back to a section by title", () => {
+    expect(LANDSCAPE_QUIZ.map((q) => q.id)).toEqual(
+      ["kinetic-statement", "two-signs", "per-cell", "slope", "global-caveat"]);
+    for (const q of LANDSCAPE_QUIZ) {
+      expect(q.steps.every((n) => LANDSCAPE_STEPS.some((s) => s.n === n))).toBe(true);
+      expect(q.feedback).not.toMatch(/\(step \d/);
+    }
   });
 });
 
-describe("what the page declines to claim", () => {
+describe("what the chapter declines to claim", () => {
+  const limit = (id: string): string => prose(LANDSCAPE_LIMITS.find((l) => l.id === id)!.body);
+
   it("bounds every curve to the ideal-gas kernel", () => {
-    const l = LANDSCAPE_LIMITS.find((x) => x.id === "ideal-gas-kernel")!;
-    expect(prose(l.body)).toContain("ElementPotential.cpp:47–48");
-    expect(prose(l.body)).toContain("fugacityModel idealGas");
+    expect(limit("ideal-gas-kernel")).toContain("ideal-gas Gibbs energy alone");
+    expect(limit("ideal-gas-kernel")).toContain("fugacityModel idealGas");
   });
 
-  it("names the one-condensable branch and says no witness reaches the counted one", () => {
-    const l = LANDSCAPE_LIMITS.find((x) => x.id === "gas-phase-metric")!;
-    expect(prose(l.body)).toContain("ElementPotential.cpp:71");
-    expect(prose(l.body)).toContain("no cell reaches that second branch");
-    //  C150 R07: the second branch is no longer silent -- the map counts
-    //  and announces it, and the page must not say otherwise.
-    expect(prose(l.body)).toContain("n_supersaturated_not_condensed");
-    expect(prose(l.body)).not.toMatch(/converged and unannounced\.\s+On these/);
+  it("names the one-condensable branch and the counted second branch", () => {
+    const l = limit("gas-phase-metric");
+    expect(l).toContain("one condensable species is supersaturated");
+    expect(l).toContain("n_supersaturated_not_condensed");
+    expect(l).toContain("which is not the equilibrium");
   });
 
-  it("says the sugar route is asked at the datum by the page's choice, glucose now carrying a Cp (C453 K/L)", () => {
-    const l = LANDSCAPE_LIMITS.find((x) => x.id === "biological-routes-at-the-datum-only")!;
-    expect(prose(l.body)).toContain("liquidHeatCapacity (Kishore 1993");
-    expect(prose(l.body)).not.toContain("glucose.dat has no Cp on any rung");
-    expect(prose(l.body)).toContain("not asked at 700 K");
+  it("says the sugar route is asked at the datum by the witness's choice, glucose carrying a Cp", () => {
+    const l = limit("biological-routes-at-the-datum-only");
+    expect(l).toContain("298.15 K only");
+    expect(l).toContain("liquidHeatCapacity (Kishore 1993");
+    expect(l).toContain("with no heat capacity at all still refuses");
   });
 
-  it("names the Gibbs reactors it left out and why", () => {
-    const l = LANDSCAPE_LIMITS.find((x) => x.id === "the-survey-is-five-of-twenty-two")!;
-    expect(prose(l.body)).toContain("adiabatic");
-    expect(prose(l.body)).toContain("Claus");
+  it("names the Gibbs reactors it left out and why, and each limit by a noun phrase", () => {
+    expect(limit("the-survey-is-five-of-twenty-two")).toContain("the Claus furnace");
+    for (const l of LANDSCAPE_LIMITS) {
+      expect(l.title, l.id).not.toMatch(/[.:]$|\b(is|are|does|not)\b/);
+    }
+  });
+});
+
+describe("the form: a handbook chapter that addresses nobody", () => {
+  const strings = [LESSON_SRC, TOOL_SRC];
+  it("sets form handbook, with no lead, no prediction gate and no anchor tag", () => {
+    expect(TOOL_SRC).toContain('form: "handbook"');
+    expect(TOOL_SRC).not.toMatch(/\blead:/);
+    expect(TOOL_SRC).not.toMatch(/gate\(|data-waits-for-prediction|predictions:/);
+    expect(TOOL_SRC).not.toContain("LessonQuiz title=");
+  });
+
+  it("writes no second person in any literal of the page", () => {
+    for (const src of strings) {
+      const body = src.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
+      expect(body).not.toMatch(/"[^"\n]*\b(you|your|yours|yourself)\b[^"\n]*"/i);
+      expect(body).not.toMatch(/>[^<>{}\n]*\b(you|your|yourself)\b[^<>{}\n]*</i);
+    }
+  });
+
+  it("heads its seven examples 'Example N' and draws the figure in the first block", () => {
+    for (let n = 1; n <= 7; n++) expect(TOOL_SRC).toContain(`<Example n={${n}} title=`);
+    expect(TOOL_SRC).toMatch(/pieces: \[bench\(figure\), \{ kind: "step", n: 1 \}, bench\(ex1\)\]/);
+  });
+
+  it("keeps every example title short enough that its chapter key is the whole title", () => {
+    for (const m of TOOL_SRC.matchAll(/<Example n=\{(\d)\} title="([^"]+)"/g)) {
+      const heading = `Example ${m[1]}. ${m[2]}`;
+      expect(heading.length, heading).toBeLessThanOrEqual(80);
+    }
   });
 });
 
@@ -251,6 +274,31 @@ describe("the tool's arithmetic", () => {
     expect(tallyWord(null)).toBeNull();
   });
 
+  it("reads the slope of a curve by central differences and gives the cell's signed approach", () => {
+    const c: Curve = { P_Pa: 1e5, T: [300, 320, 340, 360], v: [0.9, 0.7, 0.4, 0.3] };
+    expect(slopeAt(c, 320)).toBeCloseTo((0.4 - 0.9) / 40, 12);   // central
+    expect(slopeAt(c, 300)).toBeCloseTo((0.7 - 0.9) / 20, 12);   // one-sided at the end
+    expect(slopeAt(c, 333)).toBeNull();
+    expect(valueAt(c, 340)).toBe(0.4);
+    expect(valueAt(c, 341)).toBeNull();
+    const d: GibbsMapData = {
+      cells: [{ T_K: 320, P_Pa: 1e5, deltaT_K: -25, converged: true, metric: 0.7, x: {} }],
+      Ts: [320], Ps: [1e5], species: [], solids: [], deltaT: 0,
+    };
+    expect(signedAt(d, 320, 1e5)).toBe(-25);
+    expect(signedAt(d, 330, 1e5)).toBeNull();
+    expect(signedAt(null, 320, 1e5)).toBeNull();
+  });
+
+  it("finds the largest spread among the pressure curves, and none for a single curve", () => {
+    const a: Curve = { P_Pa: 1e5, T: [300, 400], v: [0.5, 0.1] };
+    const b: Curve = { P_Pa: 1e6, T: [300, 400], v: [0.6, 0.4] };
+    const s = largestPressureSpread([a, b])!;
+    expect(s.T).toBe(400);
+    expect(s.spread).toBeCloseTo(0.3, 12);
+    expect(largestPressureSpread([a])).toBeNull();
+  });
+
   it("writes ONE dict scalar and asserts the bare unit every witness declares", () => {
     expect(approachOverride(50)).toEqual([
       { file: "system/propsDict", key: "temperatureApproach", value: 50, unit: "" },
@@ -273,7 +321,7 @@ describe("the tool's arithmetic", () => {
 });
 
 describe("the witnesses, and why they are these", () => {
-  it("covers the table of step 2: five gibbsMap witnesses under props/gibbs", () => {
+  it("covers the table of the temperature-and-pressure section: five gibbsMap witnesses under props/gibbs", () => {
     expect(LANDSCAPE_WITNESSES.map((w) => w.witness)).toEqual([
       "props/gibbs/landscape01_ammonia_synthesis",
       "props/gibbs/landscape02_water_gas_shift",
@@ -314,12 +362,10 @@ describe("the witnesses, and why they are these", () => {
 });
 
 describe("the registry entry", () => {
-  it("is live, shelved under reaction engineering, and says what it teaches", () => {
+  it("is live and shelved under reaction engineering", () => {
     const e = METHOD_TOOLS.find((m) => m.id === "equilibrium-landscapes")!;
     expect(e.status).toBe("live");
     expect(e.discipline).toBe("Reaction engineering");
     expect(e.kind).toBe("notes");
-    expect(prose(e.teaches)).toContain("the biological routes carrying no H₂ at all");
-    expect(prose(e.teaches)).toContain("the temperature approach does not");
   });
 });

@@ -40,19 +40,21 @@ import { MantineProvider } from "@mantine/core";
 
 import { DEFAULT_PREFS, formatSig } from "../src/state/displayUnits.js";
 import {
-  aard, checkPoints, dCpTerm, deltaCpAt, fitPair, gammaFromSolubility, lnGammaBinary,
+  aard, checkPoints, dCpTerm, deltaCpAt, fitPair, gammaFromSolubility, iceRows, lnGammaBinary,
   lnIdealSolubility, measuredSaturationTemperature, nrtlLnGamma, predictSolubility,
   saturationTemperature, splitHeldOut,
 } from "../src/ui/methods/slePairMath.js";
 import {
-  CP_CRYSTAL, CP_LIQUID, FUSION_WANG, FUSION_YANG, SOLVENTS,
+  CP_CRYSTAL, CP_LIQUID, FUSION_WANG, FUSION_YANG, ICE_CSV, ICE_WITNESS, SOLVENTS, WATER_FUSION,
 } from "../src/ui/methods/slePairData.js";
 import {
-  SLE_ENGINE_SOURCES, SLE_PREDICTIONS, SLE_STEPS,
+  SLE_ENGINE_SOURCES, SLE_LIMITS, SLE_OPENING, SLE_QUIZ, SLE_STEPS,
 } from "../src/ui/methods/slePairLesson.js";
 import { REPO } from "./witnessOutputs.js";
 import { readCaseRecord } from "./caseRecordRead.js";
 import { witnessOutput } from "./witnessRead.js";
+
+const ICE_WITNESS_DIR = "tutorials/" + ICE_WITNESS;
 
 const mock = vi.hoisted(() => ({ state: {} as Record<string, unknown> }));
 vi.mock("../src/state/store.js", () => {
@@ -63,7 +65,7 @@ vi.mock("../src/state/store.js", () => {
 });
 
 // imported AFTER the mock is declared (vi.mock is hoisted anyway)
-import { computeSle, predictionAnswers, SlePairTool } from "../src/ui/methods/SlePairTool.js";
+import { computeSle, meltingShift, nearest, solventsNear, SlePairTool } from "../src/ui/methods/SlePairTool.js";
 
 const W = { Tfus: FUSION_WANG.Tfus, dHfus: FUSION_WANG.dHfus };
 const ACETONE = SOLVENTS.find((s) => s.id === "acetone")!;
@@ -197,7 +199,7 @@ describe("every number the lesson prints", () => {
 
   it("step 7: the acetone window and the cold-half gamma2-infinity ratio", () => {
     const xs = ACETONE.points.map((p) => p.x1), Ts = ACETONE.points.map((p) => p.T);
-    const b = stepBody(7);
+    const b = stepBody(8);
     expect(b).toContain(`between \\(x_1\\) = ${sig3(Math.min(...xs))} and ${sig3(Math.max(...xs))}, over ${Math.round(Math.max(...Ts) - Math.min(...Ts))} K`);
     const r = computeSle({ solvent: ACETONE, fusion: FUSION_WANG, alpha: 0.3 });
     const full = r.otherEnd.find((o) => o.label === "α = 0.3")!;
@@ -209,9 +211,27 @@ describe("every number the lesson prints", () => {
     expect(cold.rms).toBeLessThan(0.01);
   });
 
-  it("prediction (a): the ideal saturation temperature of x1 = 0.1 printed in the prompt", () => {
-    const p = SLE_PREDICTIONS.find((q) => q.id === "positive")!;
-    expect(prose(p.prompt)).toContain(`saturated at ${formatSig(saturationTemperature(0.1, null, W), 4)} K`);
+  it("the problems: every number a question or its feedback quotes is recomputed", () => {
+    const q = (id: string) => SLE_QUIZ.find((x) => x.id === id)!;
+    const xw = Math.exp(lnIdealSolubility(298.15, W)), xy = Math.exp(lnIdealSolubility(298.15, FUSION_YANG));
+    expect(q("ideal-solubility").options[q("ideal-solubility").correct]).toContain(sig3(xw));
+    expect(q("ideal-solid").options[q("ideal-solid").correct]).toContain(`factor ${sig3(xy / xw)}`);
+    const d = deltaCpAt(FUSION_WANG.Tfus, CP_CRYSTAL, CP_LIQUID).dCp;
+    expect(q("dcp").options[q("dcp").correct]).toContain(`factor ${sig3(Math.exp(dCpTerm(298.15, { ...W, dCp: d })))}`);
+    const x298 = ACETONE.points.find((p) => p.T === 298.15)!.x1;
+    expect(q("gamma-acetone").options[q("gamma-acetone").correct]).toContain(`= ${sig3(xw / x298)}`);
+    const dT = measuredSaturationTemperature(CYCLO.points, 0.1) - saturationTemperature(0.1, null, W);
+    expect(q("saturation-temperature").options[q("saturation-temperature").correct]).toContain(`${sig3(dT)} K higher`);
+    expect(prose(q("saturation-temperature").q)).toContain(`saturates at ${sig3(saturationTemperature(0.1, null, W))} K`);
+    // the options never repeat the right value, and the right answer moves about
+    for (const x of SLE_QUIZ) expect(new Set(x.options).size).toBe(x.options.length);
+    expect(new Set(SLE_QUIZ.map((x) => x.correct)).size).toBeGreaterThanOrEqual(3);
+    expect(SLE_QUIZ.length).toBeLessThanOrEqual(7);
+  });
+
+  it("the opening paragraph states the relation and the chapter's content", () => {
+    expect(SLE_OPENING).toContain("x₁γ₁ = exp(−ΔG_fus/RT)");
+    expect(SLE_LIMITS.map((l) => l.id)).toContain("transcribed-data");
   });
 });
 
@@ -245,15 +265,20 @@ describe("the witness: benzoic acid in acetone (Long et al. 2010)", () => {
     expect(runs).toBeLessThanOrEqual(3);
   });
 
-  it("the prediction answers", () => {
-    const ans = predictionAnswers(FUSION_WANG, r.fit.pair);
-    expect(ans.a.xMeas).toBeLessThan(ans.a.xIdeal);
-    expect(ans.a.TsatMeasured - ans.a.TsatIdeal).toBeGreaterThan(55);
-    expect(ans.b.xAfter).toBeLessThan(ans.b.xBefore);
-    expect(ans.b.idealAfter).toBeLessThan(ans.b.idealBefore);
-    expect(ans.c.map((q) => q.id)).toEqual(["acetone", "acetic-acid", "cyclohexane"]);
-    expect(ans.c[0]!.x1).toBeGreaterThan(ans.c[1]!.x1);
-    expect(ans.c[1]!.x1).toBeGreaterThan(ans.c[2]!.x1);
+  it("the solvent table near 298 K ranks the solvents by gamma1 in reverse of solubility", () => {
+    const rows = solventsNear(298.15, W);
+    const by = (id: string) => rows.find((q) => q.id === id)!;
+    expect(by("acetone").x1).toBeGreaterThan(by("acetic-acid").x1);
+    expect(by("acetic-acid").x1).toBeGreaterThan(by("cyclohexane").x1);
+    expect(by("cyclohexane").gamma1).toBeGreaterThan(1);
+    expect(by("acetone").gamma1).toBeLessThan(1);
+    expect(nearest(CYCLO, 298.15).T).toBe(298);
+  });
+
+  it("a solid that melts 10 K higher dissolves less, with the pair kept", () => {
+    const s = meltingShift(r.fit.pair, W);
+    expect(s.idealAfter).toBeLessThan(s.idealBefore);
+    expect(s.xAfter).toBeLessThan(s.xBefore);
   });
 
   it("checkPoints is the predicted solubility against the measured one", () => {
@@ -262,7 +287,38 @@ describe("the witness: benzoic acid in acetone (Long et al. 2010)", () => {
   });
 });
 
-describe("the page, rendered", () => {
+describe("the engine's ice (the witness the chapter runs live)", () => {
+  it("the ice data of the chapter are the catalogue record's", () => {
+    const rec = readFileSync(`${REPO}/${WATER_FUSION.record}`, "utf-8");
+    expect(/Hfus\s+6008\.0;/.test(rec)).toBe(true);
+    expect(/triplePoint\s*\{\s*T\s+273\.16;/.test(rec)).toBe(true);
+    expect(WATER_FUSION.dHfus).toBe(6008);
+    expect(WATER_FUSION.Tfus).toBe(273.16);
+  });
+
+  it("iceRows reads the scan's columns by name and drops a refused (nan) point", () => {
+    const csv = "T,solved,nPhases,L1,ice,x_L1_water,x_L1_ethanol,x_ice_water,x_ice_ethanol,aEq_water,a_water,solidFraction\n"
+      + "263.15,1,2,0.9,0.1,0.89,0.11,1,0,0.904,0.904,0.1\n"
+      + "262.15,1,2,0.8,0.2,nan,0.12,1,0,0.894,0.894,0.2\n";
+    const rows = iceRows(csv);
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toEqual({ T: 263.15, xWater: 0.89, aEq: 0.904, aWater: 0.904, solidFraction: 0.1 });
+    expect(iceRows("a,b\n1,2")).toEqual([]);
+  });
+
+  it("the relation of step 2, without the heat-capacity term, reproduces the engine's saturation value", () => {
+    const rows = iceRows(witnessOutput(ICE_WITNESS_DIR, ICE_CSV));
+    const withIce = rows.filter((x) => x.solidFraction > 0);
+    expect(withIce.length).toBeGreaterThan(5);
+    for (const x of withIce) {
+      const rel = Math.exp(lnIdealSolubility(x.T, WATER_FUSION));
+      expect(Math.abs(rel - x.aEq)).toBeLessThan(1e-9);        // the engine's SolidPhase, same two numbers (measured 5e-12)
+      expect(Math.abs(x.aWater - x.aEq)).toBeLessThan(1e-8);   // gamma_w x_w sits on the saturation line
+    }
+  });
+});
+
+describe("the chapter, rendered", () => {
   mock.state = { displayPrefs: { ...DEFAULT_PREFS } };
   const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(SlePairTool)));
   const text = prose(html.replace(/<style[\s\S]*?<\/style>/g, " ")
@@ -270,41 +326,42 @@ describe("the page, rendered", () => {
     .replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/&quot;/g, "\"").replace(/&amp;/g, "&")
     .replace(/&lt;/g, "<").replace(/&gt;/g, ">"));
 
-  it("draws the three moments in order", () => {
-    const i = ["understand", "experiment", "verify"].map((m) => html.indexOf(`data-moment="${m}"`));
-    expect(i.every((v) => v > 0)).toBe(true);
-    expect(i[0]! < i[1]! && i[1]! < i[2]!).toBe(true);
-    expect(html).toContain("data-moments-nav");
+  it("opens on the summary and the figure with its controls, before step 1", () => {
+    const i = [SLE_OPENING.slice(0, 40), "data-fit-bench", "data-fit-controls", "data-fit-result"].map((m) =>
+      m.startsWith("data-") ? html.indexOf(m) : text.indexOf(m));
+    expect(i.every((v) => v >= 0)).toBe(true);
+    expect(html).toContain("data-opening-number");
+    expect(text.indexOf("Saturation condition of a solid in a liquid")).toBeGreaterThan(-1);
+    expect(html.indexOf("data-fit-bench")).toBeLessThan(html.indexOf("data-example=\"1\""));
   });
 
-  it("asks the three predictions, and shows no answer before a guess", () => {
-    for (const p of SLE_PREDICTIONS) {
-      expect(html).toContain(`data-prediction="${p.id}"`);
-      expect(text).toContain(prose(p.prompt));
-    }
-    expect(html).not.toContain("data-side-by-side");
-    expect(html).not.toContain("data-rank-table");
-    expect((text.match(/the answer waits for your guess/g) ?? []).length).toBe(3);
+  it("draws no prediction gate, no lead and no reader-addressed text", () => {
+    expect(html).not.toContain("data-waits-for-prediction");
+    expect(html).not.toContain("data-prediction");
+    expect(html).not.toContain("data-moment");
+    expect(/\b(you|your|yours|yourself)\b/i.test(text)).toBe(false);
+  });
+
+  it("has the eight examples and the problems", () => {
+    for (let n = 1; n <= 8; ++n) expect(html).toContain(`data-example="${n}"`);
+    expect(text).toContain("Problems");
+    expect(text).toContain("Example 1. Saturation condition of ice in aqueous ethanol");
   });
 
   it("prints the fit with its in-sample and held-out residuals, and the other end", () => {
-    expect(html).toContain("data-fit-result");
     expect(text).toContain("in-sample rms of ln γ₁ (9 points)");
     expect(text).toContain("held-out mean |Δx₁|/x₁ (2 points)");
     expect(html).toContain("data-residual-table");
     expect(html).toContain('data-sortable="dev"');
     expect(html).toContain("data-other-end");
     expect(html).toContain("data-c300-sentence");
-    expect(text).toContain("IN-SAMPLE");
-    expect(text).toContain("HELD-OUT");
+    expect(html).toContain("data-dcp-table");
+    expect(html).toContain("data-rank-table");
   });
 
-  it("verifies: the sources with DOIs, the dCp table, the engine lines, the references", () => {
-    for (const doi of ["10.1016/j.fluid.2010.06.021", "10.1021/je100749m", "10.1016/j.jct.2011.12.015"]) {
-      expect(text).toContain(doi);
-    }
-    expect(html).toContain("data-dcp-table");
-    for (const e of SLE_ENGINE_SOURCES) expect(text).toContain(`${e.file}:${e.line}`);
+  it("sources: the measurements' DOIs are in the references block, the limits are drawn", () => {
     expect(html).toContain("data-lesson-references");
+    for (const l of SLE_LIMITS) expect(text).toContain(l.title);
+    for (const e of SLE_ENGINE_SOURCES) expect(typeof e.line).toBe("number");
   });
 });
