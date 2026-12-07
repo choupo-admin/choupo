@@ -27721,6 +27721,69 @@ equilibrium $K_{n,i}$ of every stage is the package's at the vapour that
 stage sends up, $K_{n,i}(T_n, P_n, \xv_n, \yv_n)$: under a non-ideal vapour the
 fugacity coefficients belong to $\yv_n$, not to $\xv_n$.
 
+\subsubsection{Returning the reflux by shares: the CMO phase}\label{sec:column-reflux-return}
+
+A column may return its reflux to a stage below the top, or spread it over
+several stages, and may spread one feed over several stages
+(\code{operation.refluxReturn ( \{ stage <k>; share <c>; \} ... );} and a feed
+entry's \code{stages ( \{ stage <s>; share <phi>; \} ... );}).  This is the
+variable-reflux-location superstructure of Kraemer, Kossack and Marquardt
+(Ind.\ Eng.\ Chem.\ Res.\ 48 (2009) 6749--6764): the reflux $R\,x_D$ enters
+stage $n$ with the share $b_{R,n}$ and feed $k$ with the share $b_{F,k,n}$
+(their eq.~(1), p.~6752), each set of shares closing to one (eq.~(9),
+p.~6753), and the number of trays the column really uses is
+$N_T = N_\text{max} - \sum_n n\, b_{R,n}$ (eq.~(12), p.~6753).  The stages
+above the topmost share receive no liquid: they are DRY, the vapour passes
+through them and nothing is transferred.  Kraemer et al.\ note (p.~6752) that
+such dry trays need no smoothing because pressure drops and heat losses are
+neglected; Choupo's column has one pressure for every stage, so the same
+condition holds here.
+
+\paragraph{As implemented (CMO phase, \code{model simultaneous}).}  With
+0-based stages $j = 0 \dots N-1$ (stage $0$ is the top tray under the total
+condenser, $N-1$ the reboiler) and shares $c_j \ge 0$, $\sum_j c_j = 1$,
+$c_{N-1} = 0$, the constant-molal-overflow traffic becomes
+\begin{equation}
+   L_j = R\,D \sum_{k \le j} c_k + \sum_{t \le j} \left( q_t F_t - U_t \right),
+   \qquad V_0 = (R+1)\,D,\quad V_{j+1} = V_j - (1-q_j)F_j + W_j ,
+\end{equation}
+so $L_j$ is exactly zero on every stage above the topmost share (a feed or a
+draw there is refused) and the vapour is unchanged: all of it still rises to
+the condenser.  The component rows gain the reflux terms
+\begin{equation}
+   M_{0,i} \mathrel{+}= (1 - c_0)\, R D\, y_{0,i}, \qquad
+   M_{j,i} \mathrel{-}= c_j\, R D\, y_{0,i} \quad (1 \le j \le N-2),
+\end{equation}
+with $y_0$ the vapour the condenser condenses, taken unnormalised as stage 0's
+row already takes it.  Without shares every row is the one of the section
+above, bit for bit.  A feed with shares stays ONE feed: its quality and its
+key numbers are published once, under its own name, and only the per-stage
+sums receive $\phi_s F$ (its enthalpy in the full MESH likewise, since the
+feed enthalpy is linear in $F$).
+
+\paragraph{The dry-stage root.}  On a dry stage $L_j = L_{j-1} = 0$ and the
+row reads $V_j y_{j,i} = V_{j+1} y_{j+1,i}$ with $V_j = V_{j+1}$: the vapour
+leaves as it came.  The stage's liquid is still an unknown, fixed by
+$y_j = K_j(T_j, \xv_j)\, \xv_j$ and $\sum_i y_{j,i} = 1$: it is the liquid in
+equilibrium with the vapour passing, at its dew point.  At one column pressure
+that is the first wet stage's own liquid and temperature, so a dry stage
+prints the $\xv$, $\yv$ and $T$ of the stage below it.  A column with its
+reflux returned whole to stage $k+1$ is therefore the column with $k$ fewer
+stages, its feeds $k$ stages higher, on every wet stage to the Newton
+tolerance; this identity is the case \code{column33\_reflux\_return\_cmo}.
+
+\paragraph{The Jacobian.}  The receiving-stage term reads stage 0's vapour,
+so the Jacobian is no longer block-tridiagonal: with shares the closed-form
+CMO Jacobian and the banded differences are switched off and the Newton takes
+dense finite differences, announced at verbosity 2.  The printed active stage
+count is $N - \sum_j j\,c_j$ (reboiler included) and the tray count one less.
+
+\paragraph{Not yet.}  The full MESH (\code{model fullMESH}) rows with shares,
+the partial condenser, the decanter, \code{bottomsRate}/\code{boilupRatio},
+side draws, reaction, Murphree efficiency, two liquids, and the hydraulics
+and sizing of a column with dry stages are refused by name until each is
+built and tested.
+
 \subsection{Wang-Henke bubble-point method}
 
 The algorithm (Wang \& Henke 1966, \cite{WH}) breaks the coupled system
