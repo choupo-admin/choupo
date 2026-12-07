@@ -179,7 +179,11 @@ def main():
         if says not in out:
             failures.append(f"{label}: the run does not say it took the analytic path ('{says}' absent)")
             continue
-        if need_split and not re.search(r"puts [1-9]\d* stage\(s\) in the split set", out):
+        # Two wordings of a non-empty split set: the tangent-plane test's first
+        # entry, and (C566 S12, DistillationColumn.cpp:2638) the set the phase
+        # policy froze.  Either must name at least one stage.
+        if need_split and not re.search(r"puts [1-9]\d* stage\(s\) in the split set"
+                                        r"|the split set the phase\s+policy froze, [1-9]\d* stage\(s\)", out):
             failures.append(f"{label}: the probe has no split stage: the arm would be vacuous")
             continue
         dep = departures(out)
