@@ -65,7 +65,7 @@ export interface FactorRow<K extends string> {
   source: string;
 }
 
-const PTW = "Peters, Timmerhaus & West, Plant Design and Economics for Chemical Engineers, 5th ed. (2003), ch. 6, tabulates this as a fraction of delivered equipment cost by process type (solid, solid-fluid, fluid): read it there and declare your value with that source";
+const PTW = "Peters, Timmerhaus & West, Plant Design and Economics for Chemical Engineers, 5th ed. (2003), ch. 6, tabulates this as a fraction of delivered equipment cost by process type (solid, solid-fluid, fluid): read it there and declare the value with that source";
 
 export const DIRECT_ROWS: readonly FactorRow<DirectKey>[] = [
   { key: "installation", label: "Equipment installation", range: null, source: PTW },
@@ -77,18 +77,18 @@ export const DIRECT_ROWS: readonly FactorRow<DirectKey>[] = [
   { key: "land", label: "Land", range: null, source: PTW },
   { key: "services", label: "Service facilities", range: null, source: PTW },
   { key: "insulation", label: "Insulation (if not inside installation)", range: null,
-    source: "no number given: declare it with your source" },
+    source: "no number given: declare the value with its source" },
 ];
 
 export const INDIRECT_ROWS: readonly FactorRow<IndirectKey>[] = [
   { key: "engineering", label: "Engineering and supervision", range: null,
-    source: "books quote it on another base than the direct cost: declare yours with your source" },
+    source: "books quote it on another base than the direct cost: declare the value with its source" },
   { key: "construction", label: "Construction expenses", range: null,
-    source: "books quote it on another base than the direct cost: declare yours with your source" },
+    source: "books quote it on another base than the direct cost: declare the value with its source" },
   { key: "fee", label: "Contractor's fee", range: null,
-    source: "declare it with your source" },
+    source: "declare the value with its source" },
   { key: "contingency", label: "Contingency", range: null,
-    source: "declare it with your source" },
+    source: "declare the value with its source" },
 ];
 
 export type DirectFactors = Readonly<Record<DirectKey, number>>;
@@ -141,7 +141,12 @@ export function outsideRange(value: number, r: Range | null): "below" | "above" 
 
 // ---- 4. the engine's bare-module route -------------------------------------------
 
-export interface EquipItem { name: string; cp: number; fbm: number }
+export interface EquipItem {
+  name: string; cp: number; fbm: number;
+  /** bare-module factor at base conditions (carbon steel, ambient pressure):
+   *  B1 + B2.  Absent: the item is at base conditions and C_BM,0 = C_BM. */
+  fbm0?: number;
+}
 
 /** Choupo's FCI = contingencyFee x sum C_BM + siteFactor x sum C_BM0
  *  (EconomicsPass.cpp:3084).  On this page the items are at base conditions,
@@ -153,6 +158,7 @@ export const ENGINE_SITE_FACTOR = 0.50;       // EconomicsPass.cpp:2932
 export interface BareModule {
   sumCp: number;
   sumCbm: number;
+  sumCbm0: number;
   ctm: number;
   fci: number;
   impliedLang: number;
@@ -164,9 +170,10 @@ export function bareModule(
 ): BareModule {
   const sumCp = items.reduce((s, x) => s + x.cp, 0);
   const sumCbm = items.reduce((s, x) => s + x.cp * x.fbm, 0);
+  const sumCbm0 = items.reduce((s, x) => s + x.cp * (x.fbm0 ?? x.fbm), 0);
   const ctm = contingencyFee * sumCbm;
-  const fci = ctm + siteFactor * sumCbm;
-  return { sumCp, sumCbm, ctm, fci, impliedLang: sumCp > 0 ? fci / sumCp : NaN };
+  const fci = ctm + siteFactor * sumCbm0;
+  return { sumCp, sumCbm, sumCbm0, ctm, fci, impliedLang: sumCp > 0 ? fci / sumCp : NaN };
 }
 
 export interface ThreeRoutes {
@@ -350,6 +357,9 @@ export interface LoanInputs {
   graceYears: number;
   termYears: number;
   repayment: Repayment;
+  /** share of the capital outlay made at the end of each construction year
+   *  (sums to 1, one entry per year); absent: equal shares. */
+  capitalSchedule?: readonly number[];
 }
 
 /** ILLUSTRATION values. */
@@ -393,7 +403,8 @@ export function loanSchedule(L: LoanInputs): LoanSchedule {
   const rows: LoanRow[] = [];
   let B = 0, idc = 0, drawn = 0;
   for (let k = 1; k <= Nc; k++) {
-    const draw = L.debtFraction * L.fci / Nc;
+    const w = L.capitalSchedule && L.capitalSchedule.length === Nc ? L.capitalSchedule[k - 1]! : 1 / Nc;
+    const draw = L.debtFraction * L.fci * w;
     const cap = r * B;
     const open = B;
     B += cap + draw;
@@ -416,6 +427,137 @@ export function loanSchedule(L: LoanInputs): LoanSchedule {
   }
   return { rows, loanDrawn: drawn, idc, atStartup: P, interestPaidTotal: paid,
     equity: L.fci - drawn, idcNote: Nc === 1 };
+}
+
+// ---- the engine's cost chain, re-evaluated from its design sheets -------------------
+
+/** Turton's size correlation: log10 Cp0 = K1 + K2 log10 S + K3 (log10 S)^2. */
+export function purchasedBase(K1: number, K2: number, K3: number, S: number): number {
+  const l = Math.log10(S);
+  return Math.pow(10, K1 + K2 * l + K3 * l * l);
+}
+
+/** The local size exponent of that correlation, d ln Cp0 / d ln S. */
+export function localExponent(K2: number, K3: number, S: number): number {
+  return K2 + 2 * K3 * Math.log10(S);
+}
+
+/** Capacity scaling with a fixed exponent n: C2 = C1 (S2/S1)^n. */
+export function scaleBySize(c1: number, s1: number, s2: number, n: number): number {
+  return c1 * Math.pow(s2 / s1, n);
+}
+
+/** Bringing a cost to another date by an index ratio: C2 = C1 I2/I1. */
+export function updateByIndex(c1: number, i1: number, i2: number): number {
+  return c1 * i2 / i1;
+}
+
+/** The engine's purchased cost: the 2001 base cost by the index ratio and the exchange rate. */
+export function engineCp(cp2001: number, cepci: number, cepci2001: number, usdToEur: number): number {
+  return cp2001 * cepci / cepci2001 * usdToEur;
+}
+
+/** C_BM = Cp (B1 + B2 F_M F_P); at base conditions F_M = F_P = 1. */
+export function bareModuleCost(cp: number, B1: number, B2: number, FM: number, FP: number): number {
+  return cp * (B1 + B2 * FM * FP);
+}
+
+/** One item of the engine's run, as its design sheet carries it. */
+export interface EngineCostItem {
+  unit: string;
+  equipment: string;
+  material: string;
+  correlation: string;
+  sizeKey: string;
+  S: number;
+  K1: number; K2: number; K3: number;
+  B1: number; B2: number; FM: number; FP: number;
+  cp2001: number; cepci: number; cepci2001: number; usdToEur: number;
+  cp: number; cbm: number; ctm: number;
+}
+
+interface SheetLike {
+  unit: string; equipment: string; material: string;
+  cost?: null | { sizeKey: string; correlation: string; purchased?: number; bareModule?: number;
+    totalModule?: number; factors: readonly { key: string; value: number }[] };
+}
+
+/** The items whose sheets carry a complete cost block: the engine's numbers, read. */
+export function engineCostItems(sheets: readonly SheetLike[]): EngineCostItem[] {
+  const out: EngineCostItem[] = [];
+  for (const sh of sheets) {
+    const c = sh.cost;
+    if (!c || c.purchased === undefined || c.bareModule === undefined || c.totalModule === undefined) continue;
+    const g = (k: string): number => c.factors.find((f) => f.key === k)?.value ?? NaN;
+    out.push({
+      unit: sh.unit, equipment: sh.equipment, material: sh.material,
+      correlation: c.correlation, sizeKey: c.sizeKey, S: g("S"),
+      K1: g("K1"), K2: g("K2"), K3: g("K3"), B1: g("B1"), B2: g("B2"), FM: g("F_M"), FP: g("F_P"),
+      cp2001: g("Cp_2001"), cepci: g("cepci"), cepci2001: g("cepci2001"), usdToEur: g("usdToEur"),
+      cp: c.purchased, cbm: c.bareModule, ctm: c.totalModule,
+    });
+  }
+  return out;
+}
+
+/** The items as the three-route table takes them: Cp, F_BM and F_BM at base conditions. */
+export function toEquipItems(items: readonly EngineCostItem[], scale = 1e-6): EquipItem[] {
+  return items.map((x) => ({ name: x.unit, cp: x.cp * scale, fbm: x.cbm / x.cp, fbm0: x.B1 + x.B2 }));
+}
+
+export interface EngineLoanRow {
+  year: number; draw: number; idc: number; interest: number; principal: number; balance: number;
+}
+
+/** What the engine's run printed of the capital, working capital and loan (the log). */
+export interface CostLog {
+  sumCbm: number; sumCbm0: number; contingencyFee: number; siteFactor: number; fci: number;
+  wcFraction: number; wc: number; tci: number;
+  langFactor: number; lang: number;
+  rawBill: number | null; revenue: number | null; com: number | null;
+  loan: { drawn: number; idc: number; atStartup: number; interestPaid: number; equity: number;
+    rows: EngineLoanRow[] } | null;
+}
+
+const num = (m: RegExpMatchArray | null, i = 1): number | null => (m ? Number(m[i]) : null);
+
+/** Reads the economic appraisal the engine prints.  null when the section is absent. */
+export function parseCostLog(log: string): CostLog | null {
+  const cbm = num(log.match(/SUM C_BM\s+(\d+)/));
+  const base = num(log.match(/SUM C_BM_base\s+(\d+)/));
+  const fci = log.match(/FCI = ([\d.]+)\*SC_BM \+ ([\d.]+)\*SC_BM_base = (\d+)/);
+  const wc = log.match(/WC\s+= ([\d.]+)\*FCI\s+= (\d+)/);
+  const tci = num(log.match(/TCI = FCI \+ WC\s+= (\d+)/));
+  const lang = log.match(/\[Lang cross-check\] ([\d.]+)\*SCp = (\d+)/);
+  if (cbm === null || base === null || !fci || !wc || tci === null || !lang) return null;
+  let loan: CostLog["loan"] = null;
+  const drawn = num(log.match(/loan drawn\s+=\s+(\d+)/));
+  const at = log.indexOf("year by year (EUR; equity CF");
+  if (drawn !== null && at >= 0) {
+    const rows: EngineLoanRow[] = [];
+    for (const line of log.slice(at).split("\n").slice(2)) {
+      const m = line.match(/^\s+(-?\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+\d+\s+-?\d+\s+-?\d+/);
+      if (!m) break;
+      rows.push({ year: Number(m[1]), draw: Number(m[2]), idc: Number(m[3]), interest: Number(m[4]),
+        principal: Number(m[5]), balance: Number(m[6]) });
+    }
+    loan = {
+      drawn, rows,
+      idc: num(log.match(/interest during construction\s+=\s+(\d+)/)) ?? NaN,
+      atStartup: num(log.match(/loan at start-up P\s+=\s+(\d+)/)) ?? NaN,
+      interestPaid: num(log.match(/interest paid in operation\s+=\s+(\d+)/)) ?? NaN,
+      equity: num(log.match(/equity invested\s+=\s+(\d+)/)) ?? NaN,
+    };
+  }
+  return {
+    sumCbm: cbm, sumCbm0: base, contingencyFee: Number(fci[1]), siteFactor: Number(fci[2]), fci: Number(fci[3]),
+    wcFraction: Number(wc[1]), wc: Number(wc[2]), tci,
+    langFactor: Number(lang[1]), lang: Number(lang[2]),
+    rawBill: num(log.match(/C_RM \(raw materials\)\s+= (\d+)/)),
+    revenue: num(log.match(/R \(total revenue\)\s+=\s+(\d+)/)),
+    com: num(log.match(/COM_d \(total\)\s+= (\d+)/)),
+    loan,
+  };
 }
 
 // ---- the lines the lesson cites, held to the engine by the test -------------------
