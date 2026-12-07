@@ -32,17 +32,27 @@
   contradict a sentence on the page.
 \*---------------------------------------------------------------------------*/
 
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import { join, resolve, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { MantineProvider } from "@mantine/core";
 import { describe, expect, it } from "vitest";
 
-import { LS_LIMITS, LS_STEPS } from "../src/ui/methods/leastSquaresLesson.js";
+
+import {
+  LS_CITATIONS, LS_LIMITS, LS_OPENING, LS_QUIZ, LS_STEPS,
+} from "../src/ui/methods/leastSquaresLesson.js";
 
 import {
   LS_BAND_DEFAULT_PCT, LS_FIT_LOG, LS_LAMBDA0_DEFAULT_EXP,
   LS_MAXITER_DEFAULT, LS_OP, LS_PARITY, LS_PROPS_FILE, LS_WITNESS,
-  dampingMove, evidenceLines, lambda0Of, lsOverrides, readFitHistory,
-  readParity,
+  COVERAGE_95, bandInKelvin, dampingMove, declaredOption, evidenceLines,
+  fdStepOf, inverseTSpread, lambda0Of, lsOverrides, meanHeldOutT, readDataset,
+  readFitHistory, readParity, stdErrorOf, weightedSum, widening,
 } from "../src/ui/methods/leastSquaresRun.js";
+import { LeastSquaresTool } from "../src/ui/methods/LeastSquaresTool.js";
 import { applyDictOverride, methodCase } from "../src/case/methodRun.js";
 import { tutorialByName } from "../src/cases/tutorials.js";
 
@@ -148,105 +158,283 @@ describe("the knobs write real declared scalars", () => {
   });
 });
 
-// ---- The prose, against the engine's own recorded answer --------------------
+// ---- The chapter, against the engine's own recorded answer ------------------
 
-describe("every number the lesson quotes is the engine's", () => {
-  //  THE GOLDEN IS THE ONE ARTEFACT IN THE TREE THAT CAN CONTRADICT THE PAGE.
-  //  `tutorials/.../expected` is committed, is written by `bin/runTests
-  //  --record` from a real run, and is what the suite compares every future
-  //  run against -- so a sentence checked against it cannot quietly go false
-  //  while the engine still passes its own regression.  A number this page
-  //  states that the golden does not carry was removed from the prose rather
-  //  than left unpinned; what the page needs beyond this lives in the live
-  //  panels, drawn from the run in front of the reader.
+const here = dirname(fileURLToPath(import.meta.url));
+const ROOT = resolve(here, "../..");
+
+const stepText = (s: typeof LS_STEPS[number]): string =>
+  [s.title, s.body, s.note ?? "", s.formula ?? "",
+    ...(s.derivation ?? []).flatMap((d) => [d.step, d.eq ?? ""]),
+    ...(s.where ?? []).map((g) => `${g.sym} ${g.means} ${g.unit ?? ""}`)].join("\n");
+const TEXT = [LS_OPENING, ...LS_STEPS.map(stepText),
+  ...LS_LIMITS.map((l) => `${l.title}\n${l.body}`)].join("\n");
+
+describe("the chapter: shape", () => {
+  it("steps run 1..n without gap, each with a title and a body", () => {
+    expect(LS_STEPS.map((s) => s.n)).toEqual(LS_STEPS.map((_, i) => i + 1));
+    expect(LS_STEPS.length).toBeGreaterThanOrEqual(5);
+    for (const s of LS_STEPS) {
+      expect(s.title.trim().length, `step ${s.n} title`).toBeGreaterThan(10);
+      expect(s.body.trim().length, `step ${s.n} body`).toBeGreaterThan(80);
+    }
+  });
+
+  it("limits are titled by a noun phrase and carry distinct ids", () => {
+    expect(LS_LIMITS.length).toBeGreaterThanOrEqual(4);
+    expect(new Set(LS_LIMITS.map((l) => l.id)).size).toBe(LS_LIMITS.length);
+    for (const l of LS_LIMITS) expect(l.body.trim().length).toBeGreaterThan(80);
+  });
+
+  it("no user-visible string of the chapter addresses the reader", () => {
+    const prose = [LS_OPENING, ...LS_STEPS.map((s) => [s.title, s.body, s.note ?? "",
+      ...(s.derivation ?? []).map((d) => d.step)].join("\n")),
+    ...LS_LIMITS.map((l) => `${l.title}\n${l.body}`),
+    ...LS_QUIZ.map((q) => [q.q, ...q.options, q.feedback, q.hint ?? ""].join("\n"))].join("\n");
+    expect(prose).not.toMatch(/\byou(r|rs|rself)?\b/i);
+    const tool = readFileSync(new URL("../src/ui/methods/LeastSquaresTool.tsx", import.meta.url), "utf-8")
+      .replace(/\/\*[\s\S]*?\*\//g, "");
+    expect(tool).not.toMatch(/\byou(r|rs|rself)?\b/i);
+  });
+
+  it("carries the six questions of the earlier page under their ids, and the numerical problems", () => {
+    const ids = LS_QUIZ.map((q) => q.id);
+    for (const id of ["inverse-question", "why-squares", "lm", "in-sample", "order", "identifiable"])
+      expect(ids).toContain(id);
+    expect(LS_QUIZ.filter((q) => q.id.startsWith("problem-")).length).toBeGreaterThanOrEqual(5);
+  });
+});
+
+describe("the chapter: each engine statement has a line", () => {
+  it("reads every citation back from the file it names", () => {
+    for (const c of LS_CITATIONS) {
+      const path = join(ROOT, c.file);
+      expect(existsSync(path), `${c.file} is not in the tree`).toBe(true);
+      const text = readFileSync(path, "utf-8").split("\n")[c.line - 1] ?? "";
+      expect(text, `${c.file}:${c.line} should carry ${JSON.stringify(c.contains)}`)
+        .toContain(c.contains);
+    }
+  });
+
+  it("names, in prose, the files its citations point to (no line numbers in the prose)", () => {
+    for (const f of ["FitParameters.cpp", "EvidencePartition.H", "CurationDossier.cpp",
+      "PropertyOperation.H", "FitWeighting.H"])
+      expect(TEXT).toContain(f);
+    expect(TEXT).not.toMatch(/\.(cpp|H):\d+/);
+  });
+});
+
+describe("the chapter: what it says the engine does", () => {
+  it("the in-sample statistic is called one, and the model's flexibility named", () => {
+    expect(TEXT).toMatch(/in-sample/);
+    expect(TEXT).toMatch(/flexibility/);
+  });
+
+  it("the order of the contract: declared before the fit, fit container only, fingerprint", () => {
+    expect(TEXT).toMatch(/before the fit/i);
+    expect(TEXT).toMatch(/handed the fit container only/);
+    expect(TEXT).toMatch(/fingerprint/i);
+  });
+
+  it("names the five verdict words and the refusal to choose a threshold", () => {
+    for (const w of ["notClaimed", "validationRefused", "heldOutPerformed", "notValidated", "validated"])
+      expect(TEXT, `the verdict ladder omits ${w}`).toContain(w);
+    expect(TEXT).toMatch(/does not choose a threshold/);
+  });
+
+  it("the Jacobian is finite-differenced, with both parts of its error", () => {
+    expect(TEXT).toMatch(/forward difference/);
+    expect(TEXT).toMatch(/fdStep/);
+    expect(TEXT).toMatch(/truncation/);
+    expect(TEXT).toMatch(/round-off/);
+  });
+
+  it("the damping rule: Marquardt's diagonal, 0.7, 2.5, 10 and the ceiling", () => {
+    expect(TEXT).toMatch(/lambda0/);
+    expect(TEXT).toMatch(/diag/);
+    for (const f of ["0.7", "2.5"]) expect(TEXT).toContain(f);
+    expect(TEXT).toMatch(/10\^\{12\}/);
+  });
+
+  it("identifiability is a separate claim, with the engine's two thresholds", () => {
+    expect(TEXT).toMatch(/identifiab/i);
+    expect(TEXT).toMatch(/separately determined/);
+    expect(TEXT).toMatch(/error structure|Error structure/);
+    expect(TEXT).toContain("10^{8}");
+    expect(TEXT).toContain("0.999");
+  });
+});
+
+describe("the chapter: its engine numbers are the golden's", () => {
+  //  The golden is the one artefact in the tree that can contradict the
+  //  chapter.  The prose types none of these numbers; the tests pin the facts
+  //  the prose and the examples rest on.
   const expected = readFileSync(new URL(
     "../../tutorials/props/curation/curate02_vle_heldout_ethanol_water/expected",
     import.meta.url), "utf-8");
-
   const diagOf = (key: string): number => {
-    const m = new RegExp(`^diag\\s+${LS_OP}\\s+${key}\\s+(\\S+)`, "m")
-      .exec(expected);
+    const m = new RegExp(`^diag\\s+${LS_OP}\\s+${key}\\s+(\\S+)`, "m").exec(expected);
     expect(m, `the golden carries no diag row '${key}'`).toBeTruthy();
     return Number(m![1]);
   };
-  const text = [...LS_STEPS.map((s) => [s.title, s.body, s.note ?? "",
-    ...(s.derivation ?? []).map((d) => d.step),
-    ...(s.where ?? []).map((g) => g.means)].join("\n")),
-  ...LS_LIMITS.map((l) => `${l.title}\n${l.body}`)].join("\n");
+  const props = tutorialByName(LS_WITNESS)!.files.rawFiles![LS_PROPS_FILE]!;
 
-  it("the fitted and held-out counts the page states are the run's", () => {
+  it("the counts the examples use: ten fitted, four held out, two parameters, eight degrees", () => {
     expect(diagOf("n_data")).toBe(10);
     expect(diagOf("n_heldout")).toBe(4);
     expect(diagOf("n_params")).toBe(2);
     expect(diagOf("dof")).toBe(8);
-    expect(text).toMatch(/leaving ten and four/i);
-    expect(text).toMatch(/four on this page/i);
-    expect(text).toMatch(/two NRTL|two on this page/i);
   });
 
-  it("Student's t at these degrees of freedom is the value quoted", () => {
-    expect(diagOf("t_crit95")).toBe(2.306);
-    expect(text).toContain("2.306");
-    //  ... and the page's reason for quoting it: 1.96 is the large-sample
-    //  limit and this fit has eight degrees of freedom.
-    expect(text).toContain("1.96");
+  it("t95 at eight degrees of freedom is the engine's tabulated value, read from its source", () => {
+    const src = readFileSync(join(ROOT, "src/propertyOps/FitParameters.cpp"), "utf-8");
+    const table = /tbl\[\] = \{([\s\S]*?)\};/.exec(src)![1]!
+      .replace(/\/\/[^\n]*/g, "").split(",").map((v) => Number(v.trim())).filter(Number.isFinite);
+    expect(table[8]).toBe(diagOf("t_crit95"));
+    expect(table[30]).toBe(2.042);
+    //  above 30 the engine uses the normal value
+    expect(src).toContain("return 1.960;");
   });
 
-  it("the condition number and the correlation are as the page describes", () => {
-    const cond = diagOf("cond_JtJ");
-    expect(cond).toBeGreaterThan(25);
-    expect(cond).toBeLessThan(40);
-    expect(text).toMatch(/near 32/);
-    expect(diagOf("max_abs_corr")).toBeGreaterThan(0.93);
-    expect(diagOf("max_abs_corr")).toBeLessThan(0.95);
-    expect(text).toMatch(/0\.94/);
-    //  the history the page tells: the first, four-parameter version
-    expect(text).toMatch(/4e11/);
-    expect(text).toMatch(/ten-thousandth/);
-    //  and the two thresholds the engine's own verdict uses
-    expect(text).toContain("1e8");
-    expect(text).toContain("0.999");
+  it("the run is validated, identifiable, and the engine's limits are the ones the chapter names", () => {
+    expect(expected).toMatch(new RegExp(`^verdict\\s+${LS_OP}\\s+verdict\\s+validated\\s`, "m"));
     expect(diagOf("identifiable")).toBe(1);
     expect(diagOf("well_conditioned")).toBe(1);
+    expect(diagOf("cond_JtJ")).toBeLessThan(1e8);
+    expect(diagOf("max_abs_corr")).toBeLessThan(0.999);
+    const src = readFileSync(join(ROOT, "src/propertyOps/FitParameters.cpp"), "utf-8");
+    expect(src).toContain("cond < 1.0e8");
+    expect(src).toContain("maxAbsCorr < 0.999");
   });
 
-  it("the run is `validated` AND identifiable, which the page says in words",
-    () => {
-      expect(expected).toMatch(
-        new RegExp(`^verdict\\s+${LS_OP}\\s+verdict\\s+validated\\s`, "m"));
-      expect(diagOf("identifiable")).toBe(1);
-      expect(text).toMatch(/validated/);
-      expect(text).toMatch(/individually determined/i);
-    });
-
-  it("the held-out deviation really is inside the band the case declares", () => {
-    const props = tutorialByName(LS_WITNESS)!.files.rawFiles![LS_PROPS_FILE]!;
-    const band = Number(/^\s*maxAAD\s+([0-9.eE+-]+)\s+percent;/m
-      .exec(props)![1]);
+  it("the held-out deviation is inside the band the case declares", () => {
+    const band = Number(/^\s*maxAAD\s+([0-9.eE+-]+)\s+percent;/m.exec(props)![1]);
+    expect(band).toBe(LS_BAND_DEFAULT_PCT);
     expect(diagOf("aad_heldout_pct")).toBeLessThanOrEqual(band);
-    //  The page says the margin is a factor, not an order of magnitude; that
-    //  claim is checked here rather than asserted on the page.
-    expect(band / diagOf("aad_heldout_pct")).toBeLessThan(3);
-    expect(band / diagOf("aad_heldout_pct")).toBeGreaterThan(1);
   });
 
-  it("the band's own size in kelvin is the one the page quotes", () => {
-    //  "0.061 % of a ~354 K bubble temperature is about 0.22 K".
-    const aadPct = diagOf("aad_heldout_pct");
-    const aadK = diagOf("aad_heldout_K");
-    const T = 100 * aadK / aadPct;          // the mean held-out temperature
-    expect(T).toBeGreaterThan(350);
-    expect(T).toBeLessThan(360);
-    expect(0.00061 * T).toBeGreaterThan(0.20);
-    expect(0.00061 * T).toBeLessThan(0.24);
-    expect(text).toMatch(/0\.22 K/);
+  it("the chi2 the engine prints is the plain sum of squares of the in-sample residuals", () => {
+    //  rms = sqrt(chi2 / N), reduced = chi2 / nu: the relations of step 7.
+    expect(diagOf("rms")).toBeCloseTo(Math.sqrt(diagOf("chi2") / diagOf("n_data")), 9);
+    expect(diagOf("chi2_reduced")).toBeCloseTo(diagOf("chi2") / diagOf("dof"), 9);
+    expect(diagOf("chi2")).toBe(diagOf("chi2_in_sample"));
   });
 
-  it("the search-bound argument quotes the bounds the case declares", () => {
-    const props = tutorialByName(LS_WITNESS)!.files.rawFiles![LS_PROPS_FILE]!;
+  it("the case declares equal weights, as the chapter says", () => {
+    expect(props).toContain("objective { method leastSquares; }");
+    expect(diagOf("weighted")).toBe(0);
+    expect(TEXT).toMatch(/declares `weighting equal`/);
+  });
+
+  it("the case's bounds on the b coefficients are the ones the chapter names", () => {
     expect(props).toMatch(/b_ij;\s+initial\s+\S+\s+min\s+-3000;\s+max\s+3000;/);
-    expect(text).toContain("15");
-    expect(text).toContain("3000");
+    expect(TEXT).toContain("3000 K");
+  });
+});
+
+describe("the examples' arithmetic", () => {
+  const raw = tutorialByName(LS_WITNESS)!.files.rawFiles!;
+  const dsPath = Object.keys(raw).find((p) => p.startsWith("constant/experiments/"))!;
+  const data = readDataset(raw[dsPath]!);
+
+  it("reads the dataset's stated uncertainties and temperatures: fourteen rows", () => {
+    expect(data).not.toBeNull();
+    expect(data!.length).toBe(14);
+    expect(data![0]!.x1).toBe(0.015);
+    expect(data![0]!.U).toBe(0.45);
+    expect(data![13]!.T).toBe(351.37);
+  });
+
+  it("refuses a dataset whose uncertainties and rows differ in number", () => {
+    expect(readDataset("values ( 0.1 0.2 );\ndata (\n 0.1 350 0.2\n);")).toBeNull();
+    expect(readDataset("nothing here")).toBeNull();
+  });
+
+  it("declaredOption reads a scalar of the options block", () => {
+    expect(declaredOption(raw[LS_PROPS_FILE]!, "fdStep")).toBe(1e-4);
+    expect(declaredOption(raw[LS_PROPS_FILE]!, "lambda0")).toBe(1e-3);
+    expect(declaredOption(raw[LS_PROPS_FILE]!, "absent")).toBeNull();
+  });
+
+  it("the weighted sum divides each residual by U/1.96", () => {
+    expect(weightedSum([0.1, -0.2], [0.2, 0.4])).toBeCloseTo(2 * Math.pow(0.5 * COVERAGE_95, 2), 12);
+  });
+
+  it("the standard error is the half-width over t; the widening is t over 1.96 less one", () => {
+    expect(stdErrorOf(4.612, 2.306)).toBeCloseTo(2, 12);
+    expect(widening(2.306)).toBeCloseTo(0.17653, 4);
+  });
+
+  it("the finite-difference step is relative above one and absolute below", () => {
+    expect(fdStepOf(250, 1e-4)).toBeCloseTo(0.025, 12);
+    expect(fdStepOf(0.3, 1e-4)).toBeCloseTo(1e-4, 12);
+    expect(fdStepOf(-250, 1e-4)).toBeCloseTo(0.025, 12);
+  });
+
+  it("the band in kelvin follows from the mean held-out temperature the run implies", () => {
+    expect(meanHeldOutT(0.04, 0.14)).toBeCloseTo(350, 9);
+    expect(bandInKelvin(0.06, 350)).toBeCloseTo(0.21, 9);
+  });
+
+  it("the relative variation of 1/T is (Tmax - Tmin) / Tmean", () => {
+    expect(inverseTSpread([350, 360, 370])).toBeCloseTo(20 / 360, 12);
+  });
+});
+
+describe("the problems' answers, recomputed", () => {
+  const q = (id: string) => LS_QUIZ.find((x) => x.id === id)!;
+  const right = (id: string): string => q(id).options[q(id).correct]!;
+
+  it("reduced sum of squares: 0.07 over 3 degrees of freedom", () => {
+    const r = [0.1, -0.2, 0, 0.1, -0.1];
+    const chi2 = r.reduce((a, v) => a + v * v, 0);
+    expect(chi2).toBeCloseTo(0.07, 12);
+    expect((chi2 / (5 - 2)).toFixed(4)).toBe("0.0233");
+    expect(right("problem-reduced-sum")).toContain("0.0233");
+  });
+
+  it("interval half-width: t times the root of s2 times the diagonal entry", () => {
+    const se = Math.sqrt(0.01 * 400);
+    expect(se).toBeCloseTo(2, 12);
+    expect((2.306 * se).toFixed(2)).toBe("4.61");
+    expect((1.96 * se).toFixed(2)).toBe("3.92");
+    expect(right("problem-interval")).toContain("4.61");
+  });
+
+  it("held-out deviation and its verdict against a band of 0.030 per cent", () => {
+    const r = [0.1, -0.2, 0.15, -0.05], T = [354, 353, 355, 352];
+    const aad = 100 / 4 * r.reduce((a, v, i) => a + Math.abs(v) / T[i]!, 0);
+    expect(aad.toFixed(3)).toBe("0.035");
+    expect(aad).toBeGreaterThan(0.030);
+    expect(aad).toBeLessThan(0.061);
+    expect(right("problem-deviation")).toContain("0.035 %, notValidated");
+  });
+
+  it("damping after accepted, accepted, rejected, rejected, accepted", () => {
+    const lam = 1e-3 * 0.7 * 0.7 * 2.5 * 2.5 * 0.7;
+    expect(lam.toExponential(2)).toBe("2.14e-3");
+    expect(right("problem-damping")).toContain("2.14e-3");
+  });
+
+  it("finite-difference step of a 250 K parameter", () => {
+    expect(right("problem-fd-step")).toContain("2.5e-2");
+    expect(fdStepOf(250, 1e-4)).toBeCloseTo(0.025, 12);
+  });
+
+  it("the Marquardt step of the linear example, with and without damping", () => {
+    const x = [1, 2, 3], y = [1.1, 1.9, 3.2];
+    const JtJ = x.reduce((a, v) => a + v * v, 0);
+    const Jtr = x.reduce((a, v, i) => a + v * (0 * v - y[i]!), 0);
+    expect(JtJ).toBe(14);
+    expect(Jtr).toBeCloseTo(-14.5, 12);
+    expect((-Jtr / JtJ).toFixed(3)).toBe("1.036");
+    expect((-Jtr / (JtJ * 2)).toFixed(3)).toBe("0.518");
+    expect(right("problem-steps")).toBe("0.518");
+  });
+
+  it("each correct option sits at a varied position", () => {
+    const positions = new Set(LS_QUIZ.map((x) => x.correct));
+    expect(positions.size).toBeGreaterThanOrEqual(3);
   });
 });
 
@@ -335,9 +523,9 @@ describe("readParity", () => {
 
 describe("dampingMove — the engine's own decision, read off its own ratio", () => {
   it("names the three factors the engine uses", () => {
-    expect(dampingMove(1e-3, 7e-4)).toMatch(/ACCEPTED/);
-    expect(dampingMove(3.91e-7, 9.77e-7)).toMatch(/REJECTED/);
-    expect(dampingMove(1e-3, 1e-2)).toMatch(/SINGULAR/);
+    expect(dampingMove(1e-3, 7e-4)).toMatch(/accepted/);
+    expect(dampingMove(3.91e-7, 9.77e-7)).toMatch(/rejected/);
+    expect(dampingMove(1e-3, 1e-2)).toMatch(/singular/);
   });
 
   it("catches the step the old chi2-based rule got WRONG", () => {
@@ -345,7 +533,7 @@ describe("dampingMove — the engine's own decision, read off its own ratio", ()
     //  step, and the printed chi2 does not change at the CSV's six
     //  significant figures.  A rule that read the objective called it "no
     //  change"; the ratio cannot.
-    expect(dampingMove(9.55e-5, 6.68e-5)).toMatch(/ACCEPTED/);
+    expect(dampingMove(9.55e-5, 6.68e-5)).toMatch(/accepted/);
   });
 
   it("reports an unrecognised move as itself rather than guessing", () => {
@@ -384,5 +572,28 @@ describe("evidenceLines", () => {
   it("returns nothing when there is no log, rather than inventing one", () => {
     expect(evidenceLines(null)).toEqual([]);
     expect(evidenceLines("nothing to see here")).toEqual([]);
+  });
+});
+
+// ---- The chapter as drawn ------------------------------------------------------
+
+describe("the chapter as drawn, before the engine has answered", () => {
+  const h = renderToStaticMarkup(
+    createElement(MantineProvider, null, createElement(LeastSquaresTool)));
+
+  it("is a handbook chapter: opening paragraph, figure first, no lead, no anchors, no gate", () => {
+    expect(h).toContain("data-handbook-opening");
+    expect(h).toContain("data-opening-number");
+    expect(h).not.toContain("data-lesson-lead");
+    expect(h).not.toContain("data-lesson-anchor-tag");
+    expect(h).not.toContain("data-waits-for-prediction");
+    expect(h.indexOf("data-search")).toBeLessThan(h.indexOf('data-handbook-section="weighting"'));
+  });
+
+  it("draws every section under its own title, eight examples, and the problems", () => {
+    for (const s of LS_STEPS) expect(h, s.title).toContain(s.title);
+    for (let n = 1; n <= 8; ++n) expect(h).toContain(`data-example="${n}"`);
+    expect(h).toContain(">Problems<");
+    expect(h).not.toMatch(/NaN|undefined/);
   });
 });
