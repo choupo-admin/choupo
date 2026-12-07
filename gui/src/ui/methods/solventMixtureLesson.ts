@@ -12,283 +12,282 @@
     Required legal notices:  see NOTICE
 \*---------------------------------------------------------------------------*/
 
+
 /*---------------------------------------------------------------------------*\
-  solventMixtureLesson -- the text of "Choosing a solvent, or a solvent
-  mixture" (DEV.md 4c C128, slice 2).
+  solventMixtureLesson -- the text of the chapter "Choosing a solvent, or a
+  solvent mixture" (a handbook chapter, docs/design/c535-handbook-chapter.md;
+  the page of DEV.md 4c C128).
 
-  THE PEDAGOGY IS VITOR'S: the student declares (reads) the target and the
-  solvents with every parameter's source and reference temperature, PREDICTS
-  the best composition before the curve is shown, then sees the engine's
-  curve of the Hansen distance against composition with the pure solvents at
-  the ends, the minimum marked and the phase word drawn at every point, then
-  the real case beside the measurements, and last what a small distance is
-  and is not.  Sequence: synthetic -> real -> experiment.
+  The chapter states the Hansen method as the ENGINE's `hansenMixture`
+  operation evaluates it (src/propertyOps/HansenMixture.cpp): the distance,
+  the volume-fraction mixture rule, the conversion of a declared basis, the
+  Teas fractions and the phase check by Michelsen's tangent-plane test.  One
+  section per quantity.  Every number a section shows is read from the CSV of
+  one of four bundled witnesses (tutorials/props/solvents/solvent01..03 and
+  tutorials/props/molecular/solubility01_hildebrand_ladder) run in the
+  browser, or is the chapter's own arithmetic on those rows and marked so.
 
-  EVERY ENGINE CLAIM CARRIES THE LINE IT WAS READ AT, and
-  tests/solventMixtureLesson.test.ts holds each citation to the statement it
-  names.  Every number the pages show is read from the three witnesses' CSVs
-  (tutorials/props/solvents/solvent01..03), written by the engine's
-  hansenMixture operation in the reader's browser; the page draws and
-  computes nothing.  The primary source of every real parameter is Hansen's
-  1967 thesis, named by title; its tables are transcribed in the witnesses'
-  case-local records, not here.
+  `ENGINE_CLAIMS` gives, for each engine file the sections name, the
+  statements the sections rely on; gui/tests/solventMixtureLesson.test.ts
+  reads every one back from the tree.
 \*---------------------------------------------------------------------------*/
 
 import type { LessonLimit, LessonStep } from "./lessonStep.js";
 import type { QuizQuestion } from "./lessonQuiz.js";
 
+/** The engine statements the sections rely on, by file; the test finds each one. */
+export const ENGINE_CLAIMS: readonly { file: string; fragment: string; says: string }[] = [
+  { file: "src/propertyOps/HansenMixture.cpp", fragment: "return std::sqrt(4.0 * a * a + b * b + c * c);",
+    says: "the distance, with the factor 4 on the dispersion term" },
+  { file: "src/propertyOps/HansenMixture.cpp", fragment: "p.dD += phi[i] * solvents[i].dD;",
+    says: "the volume-fraction average of each parameter" },
+  { file: "src/propertyOps/HansenMixture.cpp", fragment: "p.z[i] = phi[i] / solvents[i].Vliq;",
+    says: "the mole fractions of the phase check from the volume fractions" },
+  { file: "src/propertyOps/HansenMixture.cpp", fragment: "const scalar V0 = n0 * solvents[0].Vliq, V1 = n1 * solvents[1].Vliq;",
+    says: "the conversion of a mole or mass basis to volume fractions" },
+  { file: "src/propertyOps/HansenMixture.cpp", fragment: 'p.phase = st.unstable ? "twoPhase" : "homogeneous";',
+    says: "the phase word from the tangent-plane test" },
+  { file: "src/propertyOps/HansenMixture.cpp", fragment: 'if (p.phase != "twoPhase")',
+    says: "a two-phase point receives no distance" },
+  { file: "src/propertyOps/HansenMixture.cpp", fragment: 'if (checkModel == "ideal")',
+    says: "an ideal liquid cannot decide: the word is notVerified" },
+  { file: "src/propertyOps/HansenMixture.cpp", fragment: "the Hansen parameters are held constant at their reference",
+    says: "no temperature correction of the parameters" },
+  { file: "src/propertyOps/HansenMixture.cpp", fragment: "if (p.hasRa && (!best || p.Ra < best->Ra)) best = &p;",
+    says: "the minimum distance over the points that have one" },
+  { file: "src/propertyOps/HansenMixture.cpp", fragment: "Ra IS AN AFFINITY, NOT A SOLUBILITY",
+    says: "the run prints that the distance is an affinity" },
+  { file: "src/thermo/Component.cpp", fragment: 'if (!h->found("Tref"))',
+    says: "a hansen block requires its reference temperature" },
+  { file: "src/thermo/Component.cpp", fragment: 'if (h->found("R0"))',
+    says: "the radius is optional" },
+  { file: "src/solver/StabilityTest.cpp", fragment: "best.unstable = (best.tmMin < tmTol);",
+    says: "a minimum tangent-plane distance below the tolerance means a second liquid" },
+  { file: "src/solver/StabilityTest.cpp", fragment: "tm += Yi * (std::log(Yi) + lnGamma[i] - h[i] - 1.0);",
+    says: "the tangent-plane distance of a trial composition" },
+  { file: "src/propertyOps/SolubilityParameter.cpp", fragment: "d.delta = std::sqrt(eCoh / d.Vm);",
+    says: "the Hildebrand parameter from the cohesive energy" },
+  { file: "src/propertyOps/SolubilityParameter.cpp", fragment: "const scalar eCoh = d.dHvap - constant::R * T;",
+    says: "the cohesive energy as the latent heat less R T" },
+];
+
+export const SM_OPENING = "A solvent, or a blend of two solvents, is chosen for a substance by the distance between "
+  + "their Hansen solubility parameters.  Each liquid is a point \\(( \\delta_d, \\delta_p, \\delta_h )\\), the "
+  + "dispersion, polar and hydrogen-bonding parts of its cohesive energy density; the substance to be dissolved is a "
+  + "point together with a radius, the sphere that encloses the solvents observed to dissolve it.  A solvent lies "
+  + "inside the sphere when its distance \\(R_a\\) is smaller than the radius \\(R_0\\), that is when "
+  + "\\(\\mathrm{RED} = R_a / R_0 < 1\\).  A blend is placed by the volume-fraction average of its parts, and "
+  + "the engine admits the blend as one solvent only where the activity model of the case finds the pair to be one "
+  + "liquid.  The distance is a compatibility indicator fitted to observations of dissolution; a saturation "
+  + "concentration is outside what it gives.  The figure shows the engine's distance along a blend line, "
+  + "and each section defines one quantity with a worked example on the engine's rows.";
+
 export const SOLVENT_STEPS: readonly LessonStep[] = [
-  // ---- Page 1: the question --------------------------------------------------
   {
     n: 1,
-    title: "Which solvent, for what, at what temperature",
-    body: "A formulator does not ask what a solvent's parameters are; she "
-      + "asks which solvent, or which blend, will take up this substance -- a "
-      + "polymer to be coated, a resin to be thinned, a dye to be carried -- "
-      + "at the temperature the process runs at.  Hansen's answer (The Three "
-      + "Dimensional Solubility Parameter and Solvent Diffusion Coefficient, "
-      + "1967) is geometric.  Every liquid gets three numbers, the dispersion, "
-      + "polar and hydrogen-bonding parts of its cohesive energy density, "
-      + "which add in quadrature to the single Hildebrand parameter of the "
-      + "solubility-parameter lesson.  A solute gets the same three numbers "
-      + "plus a fourth: the centre of the cloud of solvents observed to "
-      + "dissolve it, and the radius of that cloud.  Choupo reads the triple "
-      + "from a hansen block on each record, and requires the temperature the "
-      + "placement was made at beside it (Component.cpp:281): a triple with "
-      + "no temperature is a number from an unstated state.  The radius is "
-      + "optional, because a solvent has none (Component.cpp:297).",
-    formula: String.raw`\delta^2 = \delta_d^2 + \delta_p^2 + \delta_h^2`,
+    title: "Hansen solubility parameters",
+    body: "The cohesive energy density \\(c\\) of a liquid is the energy that holds it together per unit "
+      + "volume, the energy of vaporization to the ideal-gas state divided by the molar volume.  Its square root "
+      + "is the Hildebrand parameter \\(\\delta\\).  Hansen divides the cohesive energy into three additive "
+      + "contributions, from dispersion (London) forces, permanent dipoles and hydrogen bonds, so that "
+      + "\\(\\delta^2\\) is the sum of three squares.  Parameters are expressed in MPa½, equal to "
+      + "(J/cm³)½; the thesis of Hansen (1967) prints them in (cal/cm³)½, and one unit of "
+      + "that is 2.0455 MPa½.  The engine reads the triple from a hansen block of the component record in "
+      + "Pa½ and requires the reference temperature \\(T_\\mathrm{ref}\\) of the placement beside it.  The "
+      + "triple is held constant at that temperature: the engine applies no temperature correction, and the "
+      + "declared temperature of an operation decides the phase check only.  The radius \\(R_0\\) belongs to "
+      + "a solute, not to a solvent, and is optional on a record.",
+    formula: String.raw`\delta^2 = c = \frac{E_{\mathrm{coh}}}{V} = \frac{\Delta H_{\mathrm{vap}} - R\,T}{V} = \delta_d^2 + \delta_p^2 + \delta_h^2`,
     where: [
       { sym: "\\delta", means: "the Hildebrand solubility parameter, the square root of the cohesive energy density", unit: "MPa½" },
-      { sym: "\\delta_d", means: "its dispersion (London) part", unit: "MPa½" },
-      { sym: "\\delta_p", means: "its permanent-dipole (polar) part", unit: "MPa½" },
-      { sym: "\\delta_h", means: "its hydrogen-bonding part", unit: "MPa½" },
+      { sym: "c", means: "the cohesive energy density", unit: "MPa" },
+      { sym: "E_{\\mathrm{coh}}", means: "the molar cohesive energy, the energy of vaporization to the ideal-gas state", unit: "J/mol" },
+      { sym: "V", means: "the liquid molar volume", unit: "cm3/mol" },
+      { sym: "\\Delta H_{\\mathrm{vap}}", means: "the molar enthalpy of vaporization at the temperature T", unit: "J/mol" },
+      { sym: "R", means: "the gas constant", unit: "J/(mol K)" },
+      { sym: "T", means: "the temperature of the liquid", unit: "K" },
+      { sym: "\\delta_d", means: "the dispersion (London) part of the parameter", unit: "MPa½" },
+      { sym: "\\delta_p", means: "the permanent-dipole (polar) part", unit: "MPa½" },
+      { sym: "\\delta_h", means: "the hydrogen-bonding part", unit: "MPa½" },
     ],
-    note: "The thesis prints its parameters in (cal/cm3)½; the records "
-      + "convert to the engine's Pa½ by the square root of 4.184e6 and "
-      + "keep the thesis's own digits in a comment beside each value.  The "
-      + "temperature is not decorative: no correction exists in this engine, "
-      + "so the parameters are held constant at their reference temperature "
-      + "as an approximation and the run says so (HansenMixture.cpp:291); "
-      + "the declared T decides one thing only, the phase check of page 3.",
+    derivation: [
+      { step: "The cohesive energy density of a liquid is the molar cohesive energy over the molar volume.", eq: String.raw`c = \frac{E_{\mathrm{coh}}}{V}` },
+      { step: "Vaporization to an ideal gas removes the pair interactions and performs the work R T on the surroundings, so the energy removed is the enthalpy of vaporization less R T.", eq: String.raw`E_{\mathrm{coh}} = \Delta H_{\mathrm{vap}} - R\,T` },
+      { step: "Hansen divides the energy into three additive parts and each part, divided by V, is the square of one parameter.", eq: String.raw`E_{\mathrm{coh}} = E_d + E_p + E_h \;\Rightarrow\; \delta^2 = \delta_d^2 + \delta_p^2 + \delta_h^2` },
+    ],
+    note: "In the engine: SolubilityParameter.cpp derives the Hildebrand parameter from the latent heat and the "
+      + "molar volume (the cohesive energy as the latent heat less R T); Component.cpp reads the hansen block and "
+      + "refuses a triple without its Tref; HansenMixture.cpp holds the triple constant at that temperature.",
   },
   {
     n: 2,
-    title: "The distance, and the sphere",
-    body: "Hansen found that the solvents dissolving a given solute cluster "
-      + "into a closed volume, and that the volume is a sphere only when the "
-      + "dispersion axis is drawn at twice the scale of the other two -- "
-      + "which is where the factor 4 on the first term comes from (his "
-      + "Eq. 8.2; HansenMixture.cpp:124).  The distance from the solute's "
-      + "centre is Ra; divided by the solute's radius it is the relative "
-      + "energy difference, below one inside the sphere and above one "
-      + "outside.  Choupo publishes RED only where the target's record "
-      + "declares a radius, and Ra alone otherwise: a cut-off the record did "
-      + "not measure would be an invented one.",
+    title: "Hansen distance and relative energy difference",
+    body: "The solvents observed to dissolve a given solute fill a closed region of the three-dimensional "
+      + "parameter space.  Hansen (1967) found the region to be a sphere when the dispersion axis is drawn at "
+      + "twice the scale of the other two, which puts the factor 4 on the first term of the squared distance "
+      + "(Eq. 8.2 of the thesis, an empirical statement about the shape of the solubility volumes and not a "
+      + "derivation).  The distance \\(R_a\\) from the centre of the sphere, divided by its radius \\(R_0\\), "
+      + "is the relative energy difference: below 1 the solvent lies inside the sphere, above 1 outside.  "
+      + "The engine publishes RED only where the target record declares \\(R_0\\); a record without a radius "
+      + "receives the distance alone, because a cut-off the record did not measure would be an invented one.",
     formula: String.raw`R_a^2 = 4\,(\delta_d - \delta_{d0})^2 + (\delta_p - \delta_{p0})^2 + (\delta_h - \delta_{h0})^2, \qquad \mathrm{RED} = \frac{R_a}{R_0}`,
     where: [
-      { sym: "R_a", means: "the Hansen distance from the solvent (or blend) to the solute's centre", unit: "MPa½" },
-      { sym: "\\delta_{d0}", means: "the solute's dispersion parameter, the centre of its sphere", unit: "MPa½" },
-      { sym: "\\delta_{p0}", means: "the solute's polar parameter", unit: "MPa½" },
-      { sym: "\\delta_{h0}", means: "the solute's hydrogen-bonding parameter", unit: "MPa½" },
-      { sym: "\\mathrm{RED}", means: "the relative energy difference: inside the sphere below 1, outside above 1", unit: "-" },
-      { sym: "R_0", means: "the solute's interaction radius, the radius of its sphere -- a measured fit, declared on its record or absent", unit: "MPa½" },
+      { sym: "R_a", means: "the Hansen distance from the solvent or blend to the centre of the solute's sphere", unit: "MPa½" },
+      { sym: "\\delta_{d0}", means: "the dispersion parameter of the solute, the centre of its sphere", unit: "MPa½" },
+      { sym: "\\delta_{p0}", means: "the polar parameter of the solute", unit: "MPa½" },
+      { sym: "\\delta_{h0}", means: "the hydrogen-bonding parameter of the solute", unit: "MPa½" },
+      { sym: "\\mathrm{RED}", means: "the relative energy difference, below 1 inside the sphere", unit: "-" },
+      { sym: "R_0", means: "the interaction radius of the solute, a fitted radius declared on its record", unit: "MPa½" },
     ],
+    note: "In the engine: HansenMixture.cpp evaluates the distance in Pa½ and the report divides by 1000; "
+      + "Component.cpp reads R0 as optional.",
   },
-  // ---- Page 2: predict first -------------------------------------------------
   {
     n: 3,
-    title: "Two solvents, one line between them",
-    body: "A blend of two solvents is placed by the volume-fraction average of "
-      + "each parameter (HansenMixture.cpp:405-407): as the fraction of the "
-      + "second solvent runs from zero to one, the blend's point runs along "
-      + "the straight line between the two pure points, and its distance to "
-      + "the solute changes along the way.  This is a rule of thumb, not a "
-      + "theorem.  It assumes that each solvent keeps its own split of "
-      + "cohesive energy when mixed, and that the mixture's volume is the "
-      + "sum of the parts.  It is also the rule Hansen checked his placements "
-      + "against: two non-solvents lying on opposite sides of a solute's "
-      + "sphere give a blend that lies inside it, and he reports that this "
-      + "was always found to be the case, with a very few boundary "
-      + "exceptions (thesis, Section 2.5).  Before the engine shows you the "
-      + "curve, predict: at which volume fraction of the second solvent is "
-      + "the blend closest to the target?  Set your guess below and commit "
-      + "it; the curve stays hidden until you do.",
+    title: "Mixture of solvents",
+    body: "A blend of solvents is placed by the volume-fraction average of each parameter.  As the fraction of "
+      + "the second solvent of a pair runs from 0 to 1, the point of the blend runs along the straight line "
+      + "between the two pure points and its distance to the solute varies along it.  The rule is exact within "
+      + "regular-solution theory, which assumes that the volumes add and that the interaction between two "
+      + "unlike molecules is the geometric mean of those between like molecules; the derivation shows what it "
+      + "prices: the energy of dissolving the solute in the blend, relative to the blend itself, is proportional "
+      + "to the squared distance of the averaged parameter from the solute.  Two non-solvents on opposite sides "
+      + "of a sphere therefore give a blend inside it, an effect Hansen reports as found in nearly every case "
+      + "he tested, with a very few boundary exceptions (thesis, Section 2.5).  Hansen applies the relation to "
+      + "each of the three parameters, with the factor 4 of the dispersion term retained.",
     formula: String.raw`\delta_{k,\mathrm{mix}} = \sum_i \phi_i\, \delta_{k,i}, \qquad k = d,\, p,\, h`,
     where: [
-      { sym: "\\delta_{k,\\mathrm{mix}}", means: "the blend's parameter of kind k", unit: "MPa½" },
-      { sym: "k", means: "which of the three parts: dispersion, polar or hydrogen bonding", unit: "-" },
-      { sym: "d", means: "the dispersion part, as an index", unit: "-" },
-      { sym: "p", means: "the polar part, as an index", unit: "-" },
-      { sym: "h", means: "the hydrogen-bonding part, as an index", unit: "-" },
+      { sym: "\\delta_{k,\\mathrm{mix}}", means: "the parameter of kind k of the blend", unit: "MPa½" },
+      { sym: "k", means: "the kind of parameter: dispersion, polar or hydrogen bonding", unit: "-" },
+      { sym: "d", means: "the dispersion kind, as an index", unit: "-" },
+      { sym: "p", means: "the polar kind, as an index", unit: "-" },
+      { sym: "h", means: "the hydrogen-bonding kind, as an index", unit: "-" },
       { sym: "\\phi_i", means: "the volume fraction of solvent i in the blend", unit: "-" },
-      { sym: "\\delta_{k,i}", means: "solvent i's parameter of kind k", unit: "MPa½" },
+      { sym: "\\delta_{k,i}", means: "the parameter of kind k of solvent i", unit: "MPa½" },
       { sym: "i", means: "a solvent of the blend", unit: "-" },
+      { sym: "U^E", means: "the energy of mixing of a regular solution, per unit volume of the solution", unit: "J/cm3" },
+      { sym: "\\Phi_i", means: "the volume fraction of component i in the solution", unit: "-" },
+      { sym: "\\Phi_j", means: "the volume fraction of component j in the solution", unit: "-" },
+      { sym: "\\Delta U", means: "the energy of mixing of the solute into the premixed blend, per unit volume of the solution", unit: "J/cm3" },
+      { sym: "\\Phi_0", means: "the volume fraction of the solute in the solution", unit: "-" },
+      { sym: "\\delta_0", means: "the parameter of the solute, one kind at a time", unit: "MPa½" },
+      { sym: "\\delta_i", means: "the parameter of solvent i, one kind at a time", unit: "MPa½" },
+      { sym: "\\delta_j", means: "the parameter of solvent j, one kind at a time", unit: "MPa½" },
+      { sym: "\\phi_j", means: "the volume fraction of solvent j in the blend", unit: "-" },
+      { sym: "j", means: "a second solvent of the blend, in the pair sum", unit: "-" },
+      { sym: "\\delta_{\\mathrm{mix}}", means: "the volume-fraction average of the parameter of the solvents, one kind at a time", unit: "MPa½" },
     ],
-    note: "A composition declared by mass or by mole is converted to volume "
-      + "fractions through each solvent's molar volume -- the record's Vliq "
-      + "at 25 C, which carries that approximation too -- and the run prints "
-      + "both fractions beside every point (HansenMixture.cpp:448).  The "
-      + "synthetic example of this page is built so the arithmetic is "
-      + "checkable by hand: the two solvents share their dispersion "
-      + "parameter and differ by 8 in both the polar and the hydrogen-bonding "
-      + "one, and the polymer sits exactly between them on those two axes, "
-      + "one unit above on the first.",
+    derivation: [
+      { step: "The regular solution of Hildebrand and Scott has the energy of mixing, per unit volume, in the volume fractions \u03a6 of its components, with each pair weighted by the squared difference of its parameters.",
+        eq: String.raw`U^E = \sum_{i<j} \Phi_i\,\Phi_j\,(\delta_i - \delta_j)^2` },
+      { step: "A solute 0 at the volume fraction \u03a60 is added to a blend premixed at the fractions \u03c6i, so that \u03a6i = (1 \u2212 \u03a60) \u03c6i.  The energy of the solution, less (1 \u2212 \u03a60) times the energy of the premixed blend, is the energy of mixing of the solute into the blend.",
+        eq: String.raw`\Delta U = \Phi_0 (1-\Phi_0) \left[ \sum_i \phi_i\,(\delta_i - \delta_0)^2 - \sum_{i<j} \phi_i\,\phi_j\,(\delta_i - \delta_j)^2 \right]` },
+      { step: "With the average of the parameters, the variance of the solvents about it equals the weighted sum of the squared pair differences, and the first sum splits into the variance plus the squared distance of the average from the solute.",
+        eq: String.raw`\sum_i \phi_i\,(\delta_i - \delta_0)^2 = \sum_{i<j} \phi_i\,\phi_j\,(\delta_i - \delta_j)^2 + (\delta_{\mathrm{mix}} - \delta_0)^2` },
+      { step: "The pair sums cancel: the solute sees the blend as one solvent at the averaged parameter.",
+        eq: String.raw`\Delta U = \Phi_0 (1-\Phi_0)\,(\delta_{\mathrm{mix}} - \delta_0)^2, \qquad \delta_{\mathrm{mix}} = \sum_i \phi_i\,\delta_i` },
+    ],
+    note: "In the engine: HansenMixture.cpp forms the three averages and then evaluates the distance of section 2 on "
+      + "the averaged triple.  The average is a statement about volume fractions; a blend declared by mole or "
+      + "mass is converted first.",
   },
-  // ---- Page 3: the curve -----------------------------------------------------
   {
     n: 4,
-    title: "The curve, with the pure solvents at its ends",
-    body: "The engine evaluates the blend at every grid composition and "
-      + "publishes one row per point: the composition in the declared basis "
-      + "and as volume fractions, the blended triple, Ra, RED where the "
-      + "target has a radius, and a phase word.  The minimum of Ra over the "
-      + "points that have one is marked (HansenMixture.cpp:530); your guess "
-      + "is marked beside it.  On the synthetic example both pure solvents "
-      + "sit at Ra = 6 and the midpoint at Ra = 2, so the blend is three "
-      + "times closer than either of its parts -- the whole reason mixtures "
-      + "are worth the trouble.  Beside the curve, the Teas triangle draws "
-      + "the same path: the engine writes the three fractions of each point "
-      + "and of the target, and the page draws them.",
+    title: "Composition basis and volume fractions",
+    body: "A blend declared by mole fraction \\(x_i\\) or mass fraction \\(w_i\\) is converted to the volume "
+      + "fractions of section 3 through the molar volumes \\(V_i\\) of the pure liquids, with the volumes taken "
+      + "as additive.  Each solvent record supplies its liquid molar volume at 25 °C, which is therefore "
+      + "part of the approximation.  A mass basis first converts to moles through the molar masses \\(M_i\\).  "
+      + "The engine prints the volume fractions beside every point, so that a declared basis and the "
+      + "fractions the average used are read together.",
+    formula: String.raw`\phi_i = \frac{n_i\,V_i}{\sum_j n_j\,V_j}, \qquad n_i = x_i \ \text{or}\ n_i = \frac{w_i}{M_i}`,
+    where: [
+      { sym: "n_i", means: "the amount of solvent i in the declared composition, per unit of the declared basis", unit: "mol" },
+      { sym: "V_i", means: "the liquid molar volume of solvent i at 25 °C, the record's Vliq", unit: "cm3/mol" },
+      { sym: "n_j", means: "the amount of solvent j, the index of the sum", unit: "mol" },
+      { sym: "V_j", means: "the liquid molar volume of solvent j", unit: "cm3/mol" },
+      { sym: "x_i", means: "the mole fraction of solvent i as declared", unit: "-" },
+      { sym: "w_i", means: "the mass fraction of solvent i as declared", unit: "-" },
+      { sym: "M_i", means: "the molar mass of solvent i", unit: "g/mol" },
+    ],
+    note: "In the engine: HansenMixture.cpp forms the volumes n_i V_i for a mole or mass basis and normalises them; "
+      + "the mole fractions of the phase check of section 6 are obtained back from the volume fractions through the "
+      + "same molar volumes.",
+  },
+  {
+    n: 5,
+    title: "Teas fractions",
+    body: "The Teas triangle plots the three fractions of the parameters of a point.  The fractions sum to 1, "
+      + "so a solvent or a blend is a point of a ternary diagram, with the dispersion, polar and hydrogen-bonding "
+      + "corners.  Normalisation removes the magnitude of the cohesive energy: two liquids of the same balance of "
+      + "forces and very different cohesive strength plot at one point.  The triangle therefore shows the character "
+      + "of the interaction and is read beside the distance, whose magnitude it omits.  A blend path is a straight line in the triangle, because the normalisation is a central projection; equal steps of composition do not give equal steps along it.",
     formula: String.raw`f_d = \frac{\delta_d}{\delta_d + \delta_p + \delta_h}, \qquad f_p = \frac{\delta_p}{\delta_d + \delta_p + \delta_h}, \qquad f_h = \frac{\delta_h}{\delta_d + \delta_p + \delta_h}`,
     where: [
       { sym: "f_d", means: "the Teas dispersion fraction", unit: "-" },
       { sym: "f_p", means: "the Teas polar fraction", unit: "-" },
-      { sym: "f_h", means: "the Teas hydrogen-bonding fraction; the three sum to one", unit: "-" },
+      { sym: "f_h", means: "the Teas hydrogen-bonding fraction; the three sum to 1", unit: "-" },
     ],
-    note: "The triangle normalises the magnitude away: two solvents with the "
-      + "same balance of forces and very different cohesive strength plot at "
-      + "the same point, so the triangle shows the character of the "
-      + "interaction and never its strength.  Read it beside the Ra curve, "
-      + "never instead of it.",
+    note: "In the engine: HansenMixture.cpp writes the three fractions of every point and of the target to the CSV; "
+      + "the triangle of this chapter places each point as the weighted sum of the three corners.",
   },
-  {
-    n: 5,
-    title: "Is the blend one liquid?  Three answers",
-    body: "The mixture rule describes one liquid.  At every blend point the "
-      + "engine asks the case's own activity model whether the solvent pair "
-      + "is stable as one liquid, through Michelsen's tangent-plane test -- "
-      + "the same test the flash's phaseSet auto runs "
-      + "(HansenMixture.cpp:419-421; a minimum tangent-plane "
-      + "distance below the tolerance of -1e-3 means a second liquid, "
-      + "StabilityTest.cpp:241) -- and "
-      + "publishes a word.  Homogeneous: one liquid, the rule applies with "
-      + "its assumptions.  Two-phase: a second liquid; the engine refuses to "
-      + "represent the pair as one homogeneous solvent there -- no averaged "
-      + "triple, no Ra, no RED for that point (HansenMixture.cpp:429).  A "
-      + "two-phase pair is not useless, it may serve an extraction; it is "
-      + "only not one solvent.  Not verified: nothing in the case can "
-      + "decide -- an ideal liquid has no excess Gibbs energy and can never "
-      + "demix, so its answer would be homogeneous for every pair ever "
-      + "asked (HansenMixture.cpp:358).  The synthetic example runs on an "
-      + "ideal liquid on purpose, so every blend point on this page carries "
-      + "that third word honestly.",
-    formula: String.raw`\mathrm{tm}(Y) = 1 + \sum_i Y_i \left(\ln Y_i + \ln\gamma_i(y) - h_i - 1\right), \qquad \mathrm{tm}_{\min} < 0 \;\Rightarrow\; \text{two liquids}`,
-    where: [
-      { sym: "\\mathrm{tm}", means: "the tangent-plane distance of a trial composition from the plane drawn at the blend's composition", unit: "-" },
-      { sym: "y", means: "a trial composition the test probes, y = Y / sum of Y", unit: "-" },
-      { sym: "Y", means: "the trial as a vector of unnormalised mole numbers, the variable tm is minimised over", unit: "-" },
-      { sym: "Y_i", means: "the unnormalised mole numbers of the trial, component i", unit: "-" },
-      { sym: "\\gamma_i(y)", means: "the activity coefficient of component i at the trial composition y; this is the term that lets a non-ideal liquid fail the test (StabilityTest.cpp:69)", unit: "-" },
-      { sym: "h_i", means: "the logarithm of component i's activity at the blend's own composition, the reference the plane is drawn from", unit: "-" },
-      { sym: "\\mathrm{tm}_{\\min}", means: "the smallest tangent-plane distance found over the probes", unit: "-" },
-    ],
-  },
-  // ---- Page 4: the real case -------------------------------------------------
   {
     n: 6,
-    title: "Polystyrene, hexane and acetone: better than either",
-    body: "The real case is Hansen's own: polystyrene as he placed it in "
-      + "1967 (his solute G, centre and radius from the thesis's Table 4.1) "
-      + "and solvents from his Table 2.1, each value transcribed into a "
-      + "case-local record with its citation and marked interim.  Pure hexane "
-      + "lies outside the sphere and pure acetone just inside its edge (RED 0.927); in the "
-      + "thesis's own test both were rated 3, strongly swollen with slight "
-      + "solubility.  Their blend by volume runs between them and dips well "
-      + "inside the sphere near the middle.  UNIFAC, the case's activity "
-      + "model, finds the pair one liquid at every point, so the word is "
-      + "homogeneous all along -- which is what makes this blend a "
-      + "candidate at all.",
-    formula: String.raw`\mathrm{RED}(\phi) = \frac{R_a(\phi)}{R_0} < 1 \quad \text{inside the sphere}`,
+    title: "Phase check of the blend",
+    body: "The mixture rule describes one liquid.  At every blend point the engine asks the activity model of the "
+      + "case whether the solvent pair is stable as one liquid, through the tangent-plane test of Michelsen "
+      + "(1982), the test that the flash with automatic phase set also runs.  A smallest tangent-plane distance "
+      + "below the tolerance of −1e-3 means a second liquid.  The word of the point is then one of three.  "
+      + "Homogeneous: one liquid, and the rule applies with its assumptions.  Two-phase: a second liquid, and the "
+      + "engine declines to represent the pair as one solvent at that point; no averaged triple, distance or RED is "
+      + "published for it.  A two-phase pair may serve an extraction; it is only not one solvent.  Not verified: "
+      + "the case cannot decide, because an ideal liquid has no excess Gibbs energy and cannot demix, so the "
+      + "test would answer homogeneous for every pair.  The word of a pure end is pure.",
+    formula: String.raw`\mathrm{tm}(Y) = 1 + \sum_i Y_i \left(\ln Y_i + \ln\gamma_i(y) - h_i - 1\right), \qquad \mathrm{tm}_{\min} < 0 \;\Rightarrow\; \text{two liquids}`,
     where: [
-      { sym: "\\phi", means: "the volume fraction of the second solvent along the blend line", unit: "-" },
-      { sym: "R_a(\\phi)", means: "the Hansen distance of the blend at that fraction", unit: "MPa½" },
+      { sym: "\\mathrm{tm}", means: "the tangent-plane distance of a trial composition from the plane drawn at the composition of the blend", unit: "-" },
+      { sym: "y", means: "a trial composition the test probes, y = Y / sum of Y", unit: "-" },
+      { sym: "Y", means: "the trial as a vector of unnormalised mole numbers, the variable tm is minimised over", unit: "-" },
+      { sym: "Y_i", means: "the unnormalised mole number of the trial, component i", unit: "-" },
+      { sym: "\\gamma_i(y)", means: "the activity coefficient of component i at the trial composition y, the term that lets a non-ideal liquid fail the test", unit: "-" },
+      { sym: "h_i", means: "the logarithm of the activity of component i at the composition of the blend, the reference from which the plane is drawn", unit: "-" },
+      { sym: "\\mathrm{tm}_{\\min}", means: "the smallest tangent-plane distance found over the probes", unit: "-" },
     ],
-    note: "The parameters of this page were placed in 1967 and are decades "
-      + "old; the records cite the thesis page and row for each one.  The "
-      + "reference temperature is adopted as 25 C, which the thesis's tables "
-      + "do not print beside the values and every later compilation of them "
-      + "states; the run uses T = 25 C so nothing is moved away from it.",
+    note: "In the engine: HansenMixture.cpp calls the tangent-plane test of StabilityTest.cpp on the liquid phase of "
+      + "the case, with the mole fractions obtained from the volume fractions; a point with the word two-phase "
+      + "receives no distance, and the minimum of the run is taken over the points that have one.",
   },
   {
     n: 7,
-    title: "Hexane and nitromethane: the rule likes it, the liquid refuses",
-    body: "Replace acetone with nitromethane.  Both ends are now far outside "
-      + "the sphere and the mixture rule puts the middle of the line inside "
-      + "it -- on paper, a blend the rule also likes (its best RED on the line "
-      + "is 0.754, against 0.660 for hexane and acetone, so by the rule "
-      + "alone it is the weaker of the two, but well inside).  But hexane and "
-      + "nitromethane are an immiscible pair at room temperature, and the "
-      + "case's UNIFAC says so: wherever the tangent-plane test finds a "
-      + "second liquid the engine refuses the point.  No Ra is published "
-      + "there, the point is drawn as two-phase, and the minimum is taken "
-      + "over the points that survive.  Here the model refuses every blend "
-      + "the rule would have put inside the sphere, and the few that survive "
-      + "lie outside it: no blend of these two dissolves polystyrene.  The "
-      + "averaged number would have put the middle of the line inside, and it "
-      + "describes a solvent that does not exist.  This composition is "
-      + "declared by mole, so the page also shows the conversion to volume "
-      + "fractions the engine printed.",
-    formula: String.raw`x_i \;\to\; \phi_i = \frac{x_i\, V_i}{\sum_j x_j\, V_j}`,
+    title: "Comparison with observed dissolution",
+    body: "The sphere of a solute is fitted to observations of which solvents dissolve it, so the comparison of "
+      + "the computed RED with the observations of the same thesis tests the transcription and the arithmetic of "
+      + "the distance on the training set of the method and is not an independent prediction.  Hansen (1967, "
+      + "Table 2.3) rated the action of each solvent on polystyrene from 1 (soluble) to 6 (no visible effect).  "
+      + "The chapter places the boundary of the sphere between the ratings 2 and 3, so that a solvent agrees with the sphere when RED < 1 and the "
+      + "rating is 1 or 2, or RED > 1 and the rating is 3 or more.  The thesis states its own residual: about "
+      + "one solvent in forty outside the sphere dissolves the polymer, and about one in forty well inside it "
+      + "does not.",
+    formula: String.raw`\mathrm{RED} < 1 \;\Leftrightarrow\; \text{rating} \le 2`,
     where: [
-      { sym: "x_i", means: "the mole fraction of solvent i as declared", unit: "-" },
-      { sym: "V_i", means: "solvent i's liquid molar volume, the record's Vliq", unit: "m3/mol" },
-      { sym: "x_j", means: "the mole fraction of solvent j (the sum runs over both)", unit: "-" },
-      { sym: "V_j", means: "solvent j's liquid molar volume", unit: "m3/mol" },
-      { sym: "j", means: "a solvent of the blend, the index the sum runs over", unit: "-" },
+      { sym: "\\mathrm{RED}", means: "the relative energy difference of the pure solvent against polystyrene", unit: "-" },
     ],
+    note: "In the engine: the witness carries the ratings as a case input (constant/experimental), with the thesis "
+      + "table and row on each line; the distances are those of the hansenMixture operation on the pure solvents.",
   },
   {
     n: 8,
-    title: "Thirteen pure solvents beside what Hansen observed",
-    body: "The third witness screens thirteen of the thesis's solvents pure "
-      + "against polystyrene -- one row each, no blend, the word pure -- and "
-      + "beside each row the page draws the rating the same thesis recorded "
-      + "for that solvent in its Table 2.3 (1 soluble ... 6 no visible "
-      + "effect), kept in the case's constant/experimental with the citation "
-      + "on every row.  Said plainly: Hansen's sphere for this polymer was "
-      + "drawn through these very observations, so agreement shows that the "
-      + "transcription and the distance arithmetic reproduce his placement; "
-      + "it is a check of the method on its own training set, not an "
-      + "independent prediction.  The thesis states its residual itself: "
-      + "about one solvent in forty beyond the radius dissolves, and about "
-      + "one in forty well inside it does not.  Nitroethane, outside at RED "
-      + "1.39 and rated almost soluble, and cyclohexane, just outside at RED "
-      + "1.06 and rated soluble, are that residual in this set.",
-    formula: String.raw`\mathrm{RED} < 1 \;\text{or}\; \mathrm{RED} > 1 \quad \text{against a rating of } 1 \ldots 6`,
-    where: [
-      { sym: "\\mathrm{RED}", means: "the relative energy difference of the pure solvent, inside the sphere below 1", unit: "-" },
-    ],
-  },
-  // ---- Page 5: what this is and is not --------------------------------------
-  {
-    n: 9,
-    title: "What a small distance is, and is not",
-    body: "Ra is a distance in a space that was fitted to dissolves / "
-      + "does-not-dissolve observations.  A small Ra, or a RED below one, "
-      + "says the solvent lies in the region where the substance was "
-      + "observed to dissolve or swell -- a compatibility indicator in this "
-      + "approach.  No saturation concentration in grams per litre follows "
-      + "from it: the engine publishes none and says so on every run "
-      + "(HansenMixture.cpp:575).  Nor does the distance know how fast "
-      + "dissolution is, what the solution's viscosity will be, whether the "
-      + "solvent evaporates at a useful rate, or what it costs -- the "
-      + "thesis itself lists those as the reasons a formulator rejects most "
-      + "of the blends the geometry allows.",
-    formula: String.raw`R_a \;\text{small does not mean}\; c_{\mathrm{sat}} \;\text{large}`,
+    title: "Affinity and solubility",
+    body: "The distance lies in a space fitted to observations of dissolution and non-dissolution.  A small "
+      + "distance, or a RED below 1, states that the solvent lies where the substance was observed to dissolve or "
+      + "swell: a compatibility indicator.  A saturation concentration in grams per litre does not follow from it, "
+      + "and the engine prints that statement on every run.  The rate of dissolution, the viscosity of the "
+      + "solution, the evaporation rate of the solvent and its cost lie outside the distance too, and the thesis "
+      + "lists them as the reasons a formulator rejects most of the blends the geometry allows.",
+    formula: String.raw`R_a \;\text{small does not imply}\; c_{\mathrm{sat}} \;\text{large}`,
     where: [
       { sym: "R_a", means: "the Hansen distance of the solvent or blend from the solute", unit: "MPa½" },
-      { sym: "c_{\\mathrm{sat}}", means: "a saturation concentration, which this method does not give", unit: "g/L" },
+      { sym: "c_{\\mathrm{sat}}", means: "a saturation concentration, outside what the method gives", unit: "g/L" },
     ],
   },
 ];
@@ -296,109 +295,163 @@ export const SOLVENT_STEPS: readonly LessonStep[] = [
 export const SOLVENT_LIMITS: readonly LessonLimit[] = [
   {
     id: "rule-of-thumb",
-    title: "The mixture rule is a rule of thumb",
-    body: "A volume-fraction average assumes each solvent keeps its own split "
-      + "of cohesive energy when mixed and that the volumes add.  Hansen "
-      + "checked it on mixtures of non-solvents and found it held with a few "
-      + "boundary exceptions; nothing here derives it.",
+    title: "Volume-fraction mixture rule",
+    body: "The rule is exact within regular-solution theory (volumes that add, geometric-mean interaction between "
+      + "unlike molecules) and carries those assumptions to a blend of polar or hydrogen-bonded liquids.  Hansen "
+      + "checked it on mixtures of non-solvents and reports it as found in nearly every case, with a very few "
+      + "boundary exceptions.",
   },
   {
     id: "no-temperature-correction",
-    title: "No temperature correction exists",
-    body: "Every parameter is held at the temperature its record declares.  "
-      + "The declared T is used for the phase check only, and a T away from "
-      + "any Tref is announced into the run's caveat block.",
+    title: "Reference temperature of the parameters",
+    body: "Every parameter is held at the temperature its record declares.  The declared temperature of an "
+      + "operation is used for the phase check only, and a temperature away from the reference is announced in "
+      + "the caveat block of the run.  The synthetic pair is declared at 298.15 K.",
   },
   {
     id: "phase-check-is-the-model",
-    title: "The phase check is only as good as the activity model",
-    body: "Homogeneous or two-phase is what the case's model says about the "
-      + "pair, through the tangent-plane test.  UNIFAC predicts from groups "
-      + "and nothing in these witnesses was fitted to any of these pairs; an "
-      + "ideal liquid cannot decide at all, and the page says so with its "
-      + "third word rather than with a quiet average.",
+    title: "Activity model of the phase check",
+    body: "Homogeneous or two-phase is the statement of the activity model of the case about the pair, through "
+      + "the tangent-plane test.  UNIFAC predicts from groups and no parameter of the witnesses was fitted to "
+      + "these pairs; an ideal liquid cannot decide, and the word notVerified marks the point.",
   },
   {
     id: "training-set",
-    title: "The confrontation is on the method's own training set",
-    body: "Hansen's sphere for polystyrene was drawn through the Table 2.3 "
-      + "observations the third witness compares it with.  Agreement there "
-      + "reproduces his placement; it does not test the method on a solvent "
-      + "he never tried.",
+    title: "Comparison on the training set",
+    body: "The sphere of polystyrene was drawn through the Table 2.3 observations that the comparison uses.  "
+      + "Agreement reproduces the placement of the thesis; it is not a test on a solvent that Hansen never tried.",
   },
   {
     id: "transcription",
-    title: "Transcribed from page images, marked interim",
-    body: "The real parameters were read off the thesis's scanned tables, not "
-      + "its OCR text, whose columns are scrambled; each record carries the "
-      + "row and page.  A second reading is pending, and the records say so.",
+    title: "Transcribed parameters",
+    body: "The parameters of the real witnesses were read from the scanned tables of the thesis and are marked "
+      + "interim in their records, with the row and page of each; the acetone triple was cross-read against the "
+      + "1969 paper.  A second reading of the remaining values is pending.",
+  },
+  {
+    id: "derivation-source",
+    title: "Source of the derivation",
+    body: "The derivation of section 3 follows the regular-solution theory of Hildebrand and Scott and the "
+      + "variance identity; it was worked in this chapter and has not been checked against a numbered equation of "
+      + "a textbook.",
   },
 ];
 
 export const SOLVENT_QUIZ: readonly QuizQuestion[] = [
   {
     id: "red", steps: [2],
-    q: "A solvent has a relative energy difference (RED) of 1.4 to a "
-      + "solute.  What does that say?",
+    q: "A solvent has a relative energy difference (RED) of 1.4 to a solute.  What does that state?",
     options: [
-      "The solvent lies outside the solute's sphere, so it is not expected to dissolve it",
+      "The solvent lies outside the sphere of the solute and is not expected to dissolve it",
       "The solvent dissolves 1.4 times the saturation concentration of the ideal case",
-      "The solvent is inside the sphere, in the region where the solute dissolves",
+      "The solvent lies inside the sphere, in the region where the solute dissolves",
       "The solvent evaporates 1.4 times faster than the reference",
     ],
     correct: 0,
-    feedback: "RED is the distance Ra divided by the solute's radius: "
-      + "below one is inside the sphere, above one outside.  It is a "
-      + "compatibility indicator on dissolves / does-not-dissolve "
-      + "observations (step 2).",
+    feedback: "RED is the distance Ra divided by the radius of the solute: below 1 is inside the sphere, above 1 "
+      + "outside.  It is a compatibility indicator fitted to observations of dissolution (section on the distance).",
   },
   {
-    id: "mixture-rule", steps: [5, 7],
-    q: "The mixture rule puts the middle of a hexane-nitromethane line "
-      + "inside a polymer's sphere, yet the engine draws no Ra for those blend "
-      + "points.  Why?",
+    id: "mixture-rule", steps: [3, 6],
+    q: "The mixture rule places the middle of a hexane + nitromethane line inside the sphere of a polymer, yet the "
+      + "engine publishes no Ra for those points.  Why?",
     options: [
-      "Because both pure solvents are inside the sphere",
-      "The rule describes one liquid, and the tangent-plane test finds the pair splits into two, so the averaged solvent does not exist",
-      "Because the engine never computes a distance for a blend",
-      "Because nitromethane carries no Hansen parameters of its own",
+      "Both pure solvents lie inside the sphere",
+      "The rule describes one liquid, and the tangent-plane test finds that the pair splits into two, so the averaged solvent does not exist",
+      "The engine computes no distance for a blend",
+      "Nitromethane carries no Hansen parameters of its own",
     ],
     correct: 1,
-    feedback: "The averaged triple describes a single homogeneous liquid; "
-      + "where the case's activity model finds a second liquid the point "
-      + "is drawn two-phase, with no Ra and no RED (steps 5 and 7).  The "
-      + "averaged number would describe a solvent that does not exist.",
+    feedback: "The averaged triple describes a single homogeneous liquid; where the activity model finds a second "
+      + "liquid the point is marked two-phase, with no Ra and no RED.  The averaged number would describe a solvent "
+      + "that does not exist.",
   },
   {
-    id: "better-blend", steps: [6],
-    q: "Hexane (outside the sphere) and acetone (just inside its edge) "
-      + "are blended for polystyrene.  What does the blend show?",
+    id: "better-blend", steps: [3],
+    q: "Hexane (outside the sphere) and acetone (just inside its edge) are blended for polystyrene.  What does the "
+      + "blend show?",
     options: [
-      "A blend can never be better than its best pure component",
+      "A blend is never better than its best pure component",
       "Mixing always moves a point toward the centre of the sphere",
       "Only the average of the two RED values matters",
       "A blend can lie well inside the sphere although one end lies outside, if the pair stays one liquid",
     ],
     correct: 3,
-    feedback: "The blend's averaged parameters can dip well inside the "
-      + "sphere near the middle of the line, and since UNIFAC finds the "
-      + "pair one liquid all along, it is a genuine candidate (step 6).",
+    feedback: "The averaged parameters can fall well inside the sphere near the middle of the line, and since UNIFAC "
+      + "finds the pair one liquid all along, the blend is a genuine candidate.",
   },
   {
-    id: "small-distance", steps: [8, 9],
-    q: "A solvent has a small Hansen distance to a solute.  Which "
-      + "question does that NOT answer?",
+    id: "small-distance", steps: [7, 8],
+    q: "A solvent has a small Hansen distance to a solute.  Which quantity does that leave undetermined?",
     options: [
-      "Whether the solvent is in the region where the solute was seen to dissolve or swell",
-      "How many grams per litre dissolve, how fast, and at what viscosity and cost",
-      "Whether the distance arithmetic reproduces the placement of the sphere",
+      "Whether the solvent lies in the region where the solute was seen to dissolve or swell",
+      "The grams per litre that dissolve, how fast, and at what viscosity and cost",
+      "Whether the arithmetic of the distance reproduces the placement of the sphere",
       "Whether a pure solvent lies inside or outside the sphere",
     ],
     correct: 1,
-    feedback: "Ra is a distance in a space fitted to dissolves / does-not-"
-      + "dissolve observations, so it gives compatibility only: no "
-      + "saturation concentration, rate, viscosity, evaporation or cost "
-      + "follows (step 9).  The comparison with observed ratings is on "
-      + "the method's own training set (step 8).",
+    feedback: "Ra is a distance in a space fitted to observations of dissolution and non-dissolution, so it gives "
+      + "compatibility only: no saturation concentration, rate, viscosity, evaporation or cost follows.",
+  },
+  {
+    id: "ra-by-hand", steps: [2],
+    q: "A solvent has the parameters (15, 8, 6) MPa½ and the solute the centre (17, 6, 8) MPa½ with the "
+      + "radius 5 MPa½.  What are Ra and the position of the solvent?",
+    options: [
+      "Ra = 3.46 MPa½, RED = 0.69, well inside the sphere",
+      "Ra = 24 MPa½, RED = 4.8, outside the sphere",
+      "Ra = 4.90 MPa½, RED = 0.98, inside the sphere and near its surface",
+      "Ra = 6.00 MPa½, RED = 1.2, outside the sphere",
+    ],
+    correct: 2,
+    feedback: "Ra² = 4 (15 − 17)² + (8 − 6)² + (6 − 8)² = 16 + 4 + 4 = 24 MPa, "
+      + "so Ra = 4.90 MPa½ and RED = 4.90 / 5 = 0.98.  Omitting the factor 4 gives 3.46; leaving the square "
+      + "root untaken gives 24; adding the absolute differences gives 6.",
+  },
+  {
+    id: "blend-by-hand", steps: [3],
+    q: "Solvent A is (16, 2, 4) MPa½ and solvent B (16, 10, 12) MPa½; the solute is at (17, 6, 8) "
+      + "MPa½.  A blend of 25 % B by volume has what Ra?",
+    options: [
+      "6.00 MPa½",
+      "3.46 MPa½",
+      "3.00 MPa½",
+      "2.00 MPa½",
+    ],
+    correct: 1,
+    feedback: "The blend is at 0.75 (16, 2, 4) + 0.25 (16, 10, 12) = (16, 4, 6) MPa½, so "
+      + "Ra² = 4 (16 − 17)² + (4 − 6)² + (6 − 8)² = 12 and Ra = 3.46 MPa½.  "
+      + "The pure solvents are at 6.00 and the 50:50 blend at 2.00; 3.00 omits the factor 4.",
+  },
+  {
+    id: "basis-by-hand", steps: [4],
+    q: "A hexane (V = 131.6 cm³/mol) + nitromethane (V = 54.10 cm³/mol) blend is declared at the mole "
+      + "fraction 0.5 of nitromethane.  What is the volume fraction of nitromethane used by the average?",
+    options: [
+      "0.500",
+      "0.709",
+      "0.411",
+      "0.291",
+    ],
+    correct: 3,
+    feedback: "φ = 0.5 × 54.10 / (0.5 × 131.6 + 0.5 × 54.10) = 54.10 / 185.7 = 0.291.  "
+      + "The ratio of the molar volumes, 0.411, is not a fraction, and 0.709 is the fraction of hexane.",
+  },
+  {
+    id: "variance-identity", steps: [3],
+    q: "Two solvents have the parameter 10 and 20 MPa½ at the volume fractions 0.25 and 0.75; the solute has "
+      + "18 MPa½.  By the identity of the derivation, what is the energy term Σ φᵢ "
+      + "(δᵢ − δ₀)² less the pair term Σ φᵢ φⱼ "
+      + "(δᵢ − δⱼ)²?",
+    options: [
+      "0.25 MPa",
+      "19.0 MPa",
+      "18.75 MPa",
+      "0.50 MPa",
+    ],
+    correct: 0,
+    feedback: "The average is 0.25 × 10 + 0.75 × 20 = 17.5 MPa½, and (17.5 − 18)² = 0.25 MPa.  "
+      + "Directly: 0.25 × 64 + 0.75 × 4 = 19.0 and the pair term is 0.25 × 0.75 × 100 = 18.75, "
+      + "and 19.0 − 18.75 = 0.25.",
   },
 ];
