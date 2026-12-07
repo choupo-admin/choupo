@@ -682,6 +682,7 @@ const OUTER_METHOD_DEST: Record<string, string> = {
   mads: "ch:mads",
   bayesian: "ch:bayesopt",
   interiorPoint: "sec:outer-interior-point",   // Choupo-IP on the process problem, FD gradients, damped BFGS
+  columnRelaxation: "sec:column-relaxation",   // C587 S-B4a: relaxed column design (Kraemer et al. 2009), loose then tight
 };
 
 // The Theory link of an optimisation method, or null for an unknown word.

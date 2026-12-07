@@ -582,7 +582,7 @@ single term of weight $1$ is bit-equal to the plain \code{kind kpi} objective, a
 \code{sense maximise} flips the sum exactly as it flips a single response.  An empty
 \code{terms} list, a repeated response, and a response the run does not publish are refused
 by name.  A response that carries dimensions (a stream flow, $T$, $P$) needs a weight that
-declares the inverse dimensions (bracket form, \code{[0 0 1 0 -1]} for $1/\text{molar flow}$): a bare
+declares the inverse dimensions (bracket form, \code{[0 0 1 0 -1]} for $1/\text{molar flow}$, or the named units \code{h/kmol}, \code{s/kmol}): a bare
 number would add unlike quantities and is refused.  Unit KPIs carry no dimension metadata, so
 their weights are the case's own responsibility.  Validity: the sum is only as meaningful as
 the weights are; the driver does not scale terms.  Source: the construct is the standard
@@ -19910,6 +19910,77 @@ limit active with multiplier $1.1808$ in both; the interior-point iterate
 stops about $\mu/z$ inside the active lower bound of the feed pressure).  On
 a two-variable problem whose active set the first QP finds, the SQP is the
 cheaper method, and the case says so.
+
+% ---------------------------------------------------------------------
+\section{The relaxed column design problem}\label{sec:column-relaxation}
+
+\code{method columnRelaxation;} (\code{src/outerDriver/OptimizationDriverColumn.cpp}) solves the
+\emph{relaxed} problem of column design of Kraemer, Kossack and Marquardt (Ind.\ Eng.\ Chem.\
+Res.\ 48 (2009) 6749--6764, superstructure (a), Fig.~2, p.~6752) on a one-unit case: one
+full-MESH column with a total condenser.  The reflux $RD$ is returned over the candidate
+stages $k$ the case lists in \code{refluxReturn} by shares $c_k$, and each feed over the stages
+of its \code{stages} list by shares $\phi_{f,s}$ (section~\ref{sec:column-reflux-return}).  The
+variables are those shares and the declared \code{refluxRatio}, \code{distillateRate}:
+\begin{align}
+  \min_{R,D,c,\phi}\; & f(R,D,c,\phi) \nonumber\\
+  \text{s.t.}\;& \textstyle\sum_k c_k = 1,\qquad \sum_s \phi_{f,s} = 1,\qquad 0\le c_k,\phi_{f,s}\le 1,\\
+  & \textstyle\sum_{t\le s}\phi_{f,t} - \sum_{j\le s} c_j \le 0 \quad\text{for each feed $f$ and stage $s$},
+     \label{eq:relax-cumulative}\\
+  & g(R,D,c,\phi) \le 0 \quad\text{(the declared constraints)}.\nonumber
+\end{align}
+Row \eqref{eq:relax-cumulative} keeps every feed below the reflux, top-down; it is written only
+when the reflux has two or more candidates.  The shares written into the column are
+renormalised to sum one (the column refuses a sum off by more than $10^{-12}$), and the
+objective and rows carry that map's chain rule, so their gradients are those of what is
+evaluated.  The problem is solved by Choupo-IP (section~\ref{sec:outer-interior-point}).
+
+\paragraph{Loose, then tight (Kraemer et al., sec.~5.5, p.~6755).}  The LOOSE step uses the
+purity as declared, $x_{D,c}\ge p$.  On a fractional reflux distribution that bound is weak:
+the distillate is the vapour of stage 1, and liquid returned below it lets the upper stages
+carry it.  The TIGHT step starts from the loose answer with Kraemer's eq.~17 (p.~6754):
+\begin{equation}
+  \textstyle\sum_k c_k\, y_{k,c} \;\ge\; p ,
+\end{equation}
+$y_k$ the vapour of candidate stage $k$; an upper bound on a component is mirrored.  At an
+integral $c$ the two rows coincide.  Bottoms bounds are unchanged (the bottom end is fixed).
+
+\paragraph{Gradients and their audit.}  Every trial is ONE column solve from the case's seed;
+the gradients come from the column's analytic view
+(section~\ref{sec:analytic-unit-column}): the share and design columns of $J$ in closed form,
+the State block differenced.  The Hessian is the damped BFGS of the interior-point driver,
+moved unchanged to \code{src/solver/ip/DampedBFGS.H} (\code{optim10}'s history and output are
+identical before and after the move).  \code{options \{ gradientAudit true; \}} compares, at
+each optimum, every entry of $\nabla f$ and of the nonlinear rows with whole solves: forward
+differences $D(h)$ at $h=10^{-3}, 5\cdot10^{-4}, 2.5\cdot10^{-4}$ in the optimiser's
+coordinates, $D_R(h)=2D(h/2)-D(h)$, $D_{RR}=(4D_R(h/2)-D_R(h))/3$.  It prints
+$\varepsilon_L=\max_j\big(|\delta\partial_j f| + \sum_r|\lambda_r|\,|\delta J_{rj}|\big)$, the
+error of the Lagrangian gradient, and $\varepsilon_L/s_d$ with $s_d$ the dual scaling of the
+KKT error $E_0$ (Wächter and Biegler 2006, eq.~5): the part of $E_0$ the gradients cannot
+certify.  The tolerance \code{ipTol} is set above it.
+
+\paragraph{Measured (benzene/toluene, Biegler, Grossmann and Westerberg 1997, Table 17.4).}
+Eight stages, feed 70/30 kmol/h at its bubble point at 1.12~bar over stages 2--7, maximise
+$P_1 - 50R$ with $x_{D,\text{benzene}}\ge 0.95$: $R=0.92870$, $D=59.356$~kmol/h, objective
+$12.9205$, the feed on stage 5 (book tray 4), integral to $2\cdot10^{-6}$, in 32 iterations and
+33 column solves, none failed; the book prints $r=0.925$, $P_1=59.396$, $13.144$ (a comparison,
+not a test: an ideal package with its own vapour pressures and one pressure).  The audit:
+$\varepsilon_L/s_d = 2.1\cdot10^{-7}$ ($s_d=1$, $\lambda_{x}=793$); the first Richardson level
+alone gave $2.5\cdot10^{-4}$, the reference's own truncation, which the second level removes.
+With the reflux over stages 1--3 and a cost of 10 per active stage, the loose answer is
+fractional ($c=(0.408, 0.592, 0)$, $N_{\text{active}}=7.408$, objective $-65.251$) and the tight
+one integral ($c$ on stage 2, the feed on stage 6, $N_{\text{active}}=7$, objective $-66.799$);
+$\varepsilon_L/s_d$ was $7\cdot10^{-8}$ to $10^{-6}$ over the variants, so \code{ipTol}
+$=10^{-5}$ is kept.  Identity (pass/fail): the eight-stage column at the integer vertex (reflux
+on stage 2, feed on stage 6) equals the ordinary seven-stage column with the feed on stage 5 to
+the twelve printed digits in flows, $T$, $H$ and duties, $10^{-12}$ in the mole fractions; the
+view's objective equals the run's publication.
+
+\paragraph{What is and is not shown.}  Shown: the relaxed optimum is a KKT point of the
+relaxation to \code{ipTol}, with gradients audited against whole solves.  Not shown: that it is
+the global optimum of the relaxation, or that the integer design nearest to it is optimal; the
+integer neighbourhood around the relaxed answer is the next slice.  Refused by name: more than
+one unit, another column model, a postDict, side draws, an evaluation pool, integer variables,
+responses the view cannot differentiate.
 
 % ---------------------------------------------------------------------
 \section{Derivative-free constrained optimisation: MADS}\label{ch:mads}
