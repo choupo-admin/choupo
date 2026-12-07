@@ -118,7 +118,7 @@ import {
 import type { UnitSpec } from "../case/types.js";
 import type { EquipmentItem, EquipmentListRow, RunResult } from "../adapters/SolverAdapter.js";
 import { collapseBanks } from "../case/equipmentBanks.js";
-import { secondLawSurface, type SecondLawSurface } from "../case/secondLawSurface.js";
+import { secondLawSurface, stabilityCertificateRows, type SecondLawSurface } from "../case/secondLawSurface.js";
 
 export function ReportsWorkspace() {
   const runResult = useStore((s) => s.runResult);
@@ -216,7 +216,7 @@ function ReportsBody({ runResult }: { runResult: RunResult }) {
                                      economics={runResult.economics} />,
     mass:       () => <MassBody runResult={runResult} />,
     energy:     () => <EnergyBody gb={runResult.globalEnergyBoundary} />,
-    secondLaw:  () => <SecondLawBody surface={secondLaw} />,
+    secondLaw:  () => <><SecondLawBody surface={secondLaw} /><StabilityCertificateBlock kpis={runResult.kpis} /></>,
     liquidProperties: () => (runResult.propertySources
       ? <LiquidPropertiesReport report={runResult.propertySources} /> : null),
     pfd:        () => <PfdBody runResult={runResult} />,
@@ -562,6 +562,43 @@ export function SecondLawBody({ surface }: { surface: SecondLawSurface }) {
         tolerance) is a definite violation of the second law. Exergy destroyed = T0 · S_gen
         {surface.T0_K !== null ? ` (T0 = ${sig(surface.T0_K, 5)} K, the engine's reference state)` : ""};
         stream exergy is H − T0 S on the elements datum, so only differences across a unit are meaningful.
+      </Text>
+    </>
+  );
+}
+
+/*  Phase stability certificate (C550 S2c): only when a column published it. */
+export function StabilityCertificateBlock({ kpis }: { kpis: RunResult["kpis"] }) {
+  const rows = stabilityCertificateRows(kpis);
+  if (rows.length === 0) return null;
+  return (
+    <>
+      <Text size="sm" fw={600} mt="md">Phase stability certificate</Text>
+      <Table withTableBorder fz="sm" ff="monospace" w="auto" mt={4}>
+        <Table.Thead>
+          <Table.Tr>
+            <Table.Th>Column</Table.Th><Table.Th ta="right">Proven</Table.Th>
+            <Table.Th ta="right">Certified unstable</Table.Th>
+            <Table.Th ta="right">Undecided</Table.Th>
+            <Table.Th ta="right">Not certifiable</Table.Th>
+          </Table.Tr>
+        </Table.Thead>
+        <Table.Tbody>
+          {rows.map((r) => (
+            <Table.Tr key={r.unit}>
+              <Table.Td>{r.unit}</Table.Td>
+              <Table.Td ta="right">{r.proven}</Table.Td>
+              <Table.Td ta="right" c={r.certUnstable > 0 ? "red.5" : undefined}>{r.certUnstable}</Table.Td>
+              <Table.Td ta="right" c={r.undecided > 0 ? "yellow.5" : undefined}>{r.undecided}</Table.Td>
+              <Table.Td ta="right" c={r.notCertifiable > 0 ? "yellow.5" : undefined}>{r.notCertifiable}</Table.Td>
+            </Table.Tr>
+          ))}
+        </Table.Tbody>
+      </Table>
+      <Text size="xs" c="dimmed" mt={2}>
+        Counts are stages. Proven means proven for the model and parameters as stored, at each stage's
+        own (T, P); it says nothing about the real mixture. Information only: the column's answer is
+        unchanged (opt-in, certifyLiquids yes).
       </Text>
     </>
   );

@@ -406,7 +406,7 @@ self.addEventListener("message", async (e) => {
               //
               //  Adding a tree (economics/ is the next one the architecture
               //  names) is one entry here plus one channel in the adapter.
-              const OUTPUT_ROOTS = ["converged", "design", "postProcessing"];
+              const OUTPUT_ROOTS = ["converged", "design", "postProcessing", "reports"];
               const outputs = {};
               for (const r of OUTPUT_ROOTS) outputs[r] = {};
 
@@ -435,7 +435,13 @@ self.addEventListener("message", async (e) => {
                     try {
                       outputs[root][path.substring("/case/".length)] =
                         Module.FS.readFile(path, { encoding: "utf8" });
-                      if (root === "postProcessing" && name.endsWith(".csv"))
+                      //  reports/ (C638): shown in the Case tree, and its CSVs plus
+                      //  the sidecars the pages read keep their plotting-channel
+                      //  copy under the SAME keys they had before reports/ was a root.
+                      if ((root === "postProcessing" && name.endsWith(".csv"))
+                          || (root === "reports" && (name.endsWith(".csv")
+                              || name === "balanceTrajectory.meta" || name === "elementBalance.meta"
+                              || name === "entropyBalance.meta" || name === "exergyBalance.meta")))
                         csvFiles[path.substring("/case/".length)] =
                           outputs[root][path.substring("/case/".length)];
                     } catch (_) {
@@ -566,6 +572,14 @@ self.addEventListener("message", async (e) => {
                 log("[worker] collected " + Object.keys(outputs.postProcessing).length
                     + " postProcessing/ file(s)");
                 self.postMessage({ type: "postProcessingFiles", files: outputs.postProcessing });
+              }
+
+              // reports/ (balances, laws, pinch, economics, ...) -> the Case tab,
+              // read-only, its own channel (C638).
+              if (Object.keys(outputs.reports).length > 0) {
+                log("[worker] collected " + Object.keys(outputs.reports).length
+                    + " reports/ file(s)");
+                self.postMessage({ type: "reportFiles", files: outputs.reports });
               }
 
               // Real-time instant files -> the time scrubber.  Carried on their

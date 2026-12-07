@@ -181,3 +181,28 @@ export function secondLawSurface(
   }
   return out;
 }
+
+/*  C550 S2c: the phase-stability certificate a column publishes (opt-in
+ *  `certifyLiquids yes;`).  Read from the unit KPIs the engine stamped
+ *  (ColumnLiquidStability.cpp, certifyStages); a unit without all four KPIs
+ *  has no row, and no row means no block -- no placeholder.  */
+export interface StabilityCertificateRow {
+  unit: string;
+  proven: number;
+  certUnstable: number;
+  undecided: number;
+  notCertifiable: number;
+}
+
+export function stabilityCertificateRows(
+  kpis: { [unit: string]: { [key: string]: number } } | undefined,
+): StabilityCertificateRow[] {
+  const out: StabilityCertificateRow[] = [];
+  for (const [unit, k] of Object.entries(kpis ?? {})) {
+    const p = k["stagesProven"], u = k["stagesCertUnstable"],
+          d = k["stagesUndecided"], n = k["stagesNotCertifiable"];
+    if ([p, u, d, n].every((v) => typeof v === "number" && Number.isFinite(v)))
+      out.push({ unit, proven: p!, certUnstable: u!, undecided: d!, notCertifiable: n! });
+  }
+  return out;
+}

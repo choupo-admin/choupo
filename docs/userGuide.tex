@@ -3781,6 +3781,13 @@ unit, so a negative value beyond the tolerance is a definite violation of the
 second law; the exergy destroyed is $T_0\,S_{\mathrm{gen}}$ with $T_0$ read
 from the report's own sidecar.  When a run wrote no ledger the section says so
 and shows nothing in its place; the app computes no entropy balance of its own.
+When a column ran with \code{certifyLiquids yes;}, a small \emph{Phase
+stability certificate} table follows, one row per column with the engine's
+counts of stages proven, certified unstable, undecided and not certifiable;
+\emph{proven} means proven for the model and parameters as stored, at each
+stage's own $(T,P)$.  The run's whole \file{reports/} folder (balances, laws,
+and so on) also appears in the Case tree beside \file{converged/}, read-only
+and marked as run output; it is the current run's files, never a stored copy.
 
 \paragraph{Which liquid properties each unit used.}\label{sec:reports-liquid-properties}
 When a run priced a liquid density, viscosity, surface tension or

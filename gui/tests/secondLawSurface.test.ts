@@ -70,3 +70,16 @@ describe("secondLawSurface", () => {
     expect(splitCsvLine('a,"b,c",d')).toEqual(["a", "b,c", "d"]);
   });
 });
+
+import { stabilityCertificateRows } from "../src/case/secondLawSurface";
+describe("stabilityCertificateRows (C550 S2c KPIs)", () => {
+  it("one row per unit that published all four counts; none otherwise", () => {
+    const rows = stabilityCertificateRows({
+      col1: { stagesProven: 18, stagesCertUnstable: 1, stagesUndecided: 0, stagesNotCertifiable: 2, reflux: 3 },
+      flash1: { T: 300 },
+      col2: { stagesProven: 5 },
+    });
+    expect(rows).toEqual([{ unit: "col1", proven: 18, certUnstable: 1, undecided: 0, notCertifiable: 2 }]);
+    expect(stabilityCertificateRows(undefined)).toEqual([]);
+  });
+});

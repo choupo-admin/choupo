@@ -146,6 +146,7 @@ type WorkerMessage =
   | { type: "csvFiles"; files: { [relPath: string]: string } }
   | { type: "convergedFiles"; files: { [relPath: string]: string } }
   | { type: "designFiles"; files: { [relPath: string]: string } }
+  | { type: "reportFiles"; files: { [relPath: string]: string } }
   | { type: "postProcessingFiles"; files: { [relPath: string]: string } }
   | { type: "instantTreeFiles"; files: { [relPath: string]: string }; written: number; shown: number }
   | { type: "instants"; files: { [relPath: string]: string } }
@@ -168,6 +169,7 @@ export class WasmAdapter implements SolverAdapter {
       let convergedFiles: { [relPath: string]: string } | null = null;
       let designFiles: { [relPath: string]: string } | null = null;
       let postProcessingFiles: { [relPath: string]: string } | null = null;
+      let reportFiles: { [relPath: string]: string } | null = null;
       let instantFiles: { [relPath: string]: string } | null = null;
       let instantTree: RunResult["instantTree"] | null = null;
       let proposals: { [relPath: string]: string } | null = null;
@@ -258,6 +260,7 @@ export class WasmAdapter implements SolverAdapter {
         //  Its own field, never folded into convergedFiles: that one's
         //  non-empty guard is read as "the run converged", and a case with
         //  no sizing pass must not look like a case that failed to solve.
+        if (reportFiles && Object.keys(reportFiles).length > 0) result.reportFiles = reportFiles;
         if (designFiles && Object.keys(designFiles).length > 0) {
           result.designFiles = designFiles;
           //  THE ONE SEAM that joins a vessel bank's layout envelope to its
@@ -334,6 +337,8 @@ export class WasmAdapter implements SolverAdapter {
           convergedFiles = msg.files;
         } else if (msg.type === "designFiles") {
           designFiles = msg.files;
+        } else if (msg.type === "reportFiles") {
+          reportFiles = msg.files;
         } else if (msg.type === "postProcessingFiles") {
           postProcessingFiles = msg.files;
         } else if (msg.type === "instantTreeFiles") {
