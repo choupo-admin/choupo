@@ -1522,6 +1522,26 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "now-run-the-screen": "order-of-the-filters",
     "the-funnel-the-cheapest-filter-first": "order-of-the-filters",
   },
+  "economics-errors": {
+    // 2026-12-07 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
+    "a-building-cost-per-square-metre-five-times-another-s": "unit-cost-of-a-building",
+    "a-declared-unit-cost": "unit-cost-of-a-building",
+    "a-royalty-is-paid-while-a-licensed-patent-covers-the-product": "royalty-window",
+    "a-sold-quantity-that-is-not-the-plant-s-production": "quantity-sold",
+    "a-utility-bill-1000-times-its-own-arithmetic-units": "units-of-a-utility-bill",
+    "an-economics-chapter-is-arithmetic-and-arithmetic-can-be-wrong-without-looking-w": "quantity-sold",
+    "check-your-understanding": "problems",
+    "one-quantity-two-revenues-the-break-even-is-not-the-npv-s": "break-even-and-net-present-value-on-one-revenue",
+    "the-break-even-and-the-npv-on-one-revenue": "break-even-and-net-present-value-on-one-revenue",
+    "the-discount-rate-and-the-irr-on-one-curve": "discount-rate-and-internal-rate-of-return",
+    "the-royalty-window": "royalty-window",
+    "the-sold-quantity": "quantity-sold",
+    "the-tax-base": "tax-on-taxable-income",
+    "the-tax-is-charged-on-taxable-income-not-on-sales": "tax-on-taxable-income",
+    "the-utility-bill-and-its-units": "units-of-a-utility-bill",
+    "three-working-capitals-on-one-plant": "working-capital",
+    "working-capital-three-methods-three-very-different-numbers": "working-capital",
+  },
 };
 
 /** The renamed keys of one tool (old -> new); empty for a tool that renamed none. */
