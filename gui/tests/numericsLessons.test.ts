@@ -53,7 +53,6 @@ import {
   WEGSTEIN_LIMITS, WEGSTEIN_STEPS,
 } from "../src/ui/methods/wegsteinLesson.js";
 import { QP_LIMITS, QP_STEPS } from "../src/ui/methods/activeSetQpLesson.js";
-import { LS_LIMITS, LS_STEPS } from "../src/ui/methods/leastSquaresLesson.js";
 import {
   RECYCLE_QMAX_DEFAULT, RECYCLE_QMIN_DEFAULT,
 } from "../src/ui/methods/wegsteinMath.js";
@@ -77,19 +76,15 @@ const MODULES = [
   "gui/src/ui/methods/activeSetQpMath.ts",
   "gui/src/ui/methods/activeSetQpLesson.ts",
   "gui/src/ui/methods/ActiveSetQpTool.tsx",
-  //  The least-squares page carries NO `*Math.ts`: it recomputes nothing (see
-  //  leastSquaresRun.ts's header for why), so its three modules are the lesson
-  //  data, the readers over the engine's own output, and the page.
-  "gui/src/ui/methods/leastSquaresLesson.ts",
-  "gui/src/ui/methods/leastSquaresRun.ts",
-  "gui/src/ui/methods/LeastSquaresTool.tsx",
+  //  The least-squares chapter left this list (C535 handbook form): its prose
+  //  names engine files without line numbers, and its citations, claims and
+  //  shape are held in tests/leastSquaresRun.test.ts.
 ];
 
 const PAGES: [string, readonly LessonStep[], readonly LessonLimit[]][] = [
   ["tear streams", TEAR_STEPS, TEAR_LIMITS],
   ["Wegstein", WEGSTEIN_STEPS, WEGSTEIN_LIMITS],
   ["active-set QP", QP_STEPS, QP_LIMITS],
-  ["least squares", LS_STEPS, LS_LIMITS],
 ];
 
 
@@ -252,64 +247,6 @@ describe("each page SAYS the engine fact it rests on", () => {
     expect(qp).toMatch(/standard deviation/i);
     //  ... and the identity is called an identity, not an attributed share.
     expect(qp).toMatch(/identity, not (an attribution|a share)/i);
-  });
-
-  const ls = pageText(LS_STEPS, LS_LIMITS);
-
-  it("least squares: the in-sample number is called one, and disclaimed", () => {
-    //  The whole page exists because a fit reproducing its own data proves
-    //  nothing, so that sentence must be in the prose and not only implied by
-    //  a panel heading.
-    expect(ls).toMatch(/IN-SAMPLE|in-sample/);
-    expect(ls).toMatch(/flexibility|says nothing at all|nothing about/i);
-  });
-
-  it("least squares: the ORDER of the contract is stated as an order", () => {
-    //  band -> partition -> fit -> verdict.  A band declared after the fit is
-    //  not a band, and the guarantee is a DATA-FLOW fact, never a rule.
-    expect(ls).toMatch(/before the fit/i);
-    expect(ls).toMatch(/never handed them|is never handed|data flow/i);
-    expect(ls).toMatch(/part\.fit\(\)/);
-    expect(ls).toMatch(/part\.validation\(\)/);
-    expect(ls).toMatch(/fingerprint/i);
-  });
-
-  it("least squares: names all five verdict words", () => {
-    for (const w of ["notClaimed", "validationRefused", "heldOutPerformed",
-      "notValidated", "validated"])
-      expect(ls, `the page names the verdict ladder but omits ${w}`)
-        .toContain(w);
-    //  ... and the refusal that makes the ladder honest: with evidence held
-    //  out and NO band declared the engine claims nothing rather than
-    //  choosing a threshold on the reader's behalf.
-    expect(ls).toMatch(/claims nothing|will not choose a threshold/i);
-  });
-
-  it("least squares: the Jacobian is named as FINITE-DIFFERENCED, with its price",
-    () => {
-      expect(ls).toMatch(/forward difference|finite[- ]difference/i);
-      expect(ls).toMatch(/fdStep/);
-      expect(ls).toMatch(/truncation/);
-      expect(ls).toMatch(/round-off/);
-    });
-
-  it("least squares: the damping rule is quoted as the engine runs it", () => {
-    expect(ls).toMatch(/lambda0/);
-    expect(ls).toMatch(/0\.7/);
-    expect(ls).toMatch(/2\.5/);
-    //  Marquardt's scaling, not Levenberg's identity -- the page must say
-    //  WHICH diagonal, because this fit's four parameters differ by three
-    //  orders of magnitude and identity damping would treat them alike.
-    expect(ls).toMatch(/diag/);
-  });
-
-  it("least squares: identifiability is named as a DIFFERENT question", () => {
-    expect(ls).toMatch(/identifiab/i);
-    expect(ls).toMatch(
-      /different question|two separate claims|separately determined/i);
-    //  ... and the assumption behind those intervals is admitted, because the
-    //  run does not test it.
-    expect(ls).toMatch(/error structure/i);
   });
 
   it("QP: the one-way arrow of the reconciliation is stated", () => {
@@ -523,32 +460,6 @@ describe("every file:line these pages cite into the engine resolves", () => {
     //  the normalised law rows the multipliers belong to (C22 slice 2)
     ["src/streams/AnalysisReconciler.cpp", 129, "c.coeff[r] * req.rows[r].sigma"],
     ["src/streams/AnalysisReconciler.cpp", 138, "v /= nrm"],
-    // --- least squares: the optimiser
-    ["src/propertyOps/FitParameters.cpp", 133, "chi2 = "],
-    ["src/propertyOps/FitParameters.cpp", 259, "lambda*diag(J^T J)"],
-    ["src/propertyOps/FitParameters.cpp", 280, "A[i][i] *= (1.0 + lambda)"],
-    ["src/propertyOps/FitParameters.cpp", 1014, "fdStep * std::max"],
-    ["src/propertyOps/FitParameters.cpp", 1020, "(r_h[k] - r_curr[k]) / h"],
-    ["src/propertyOps/FitParameters.cpp", 1027, "lambda *= 10.0"],
-    ["src/propertyOps/FitParameters.cpp", 1032, "std::clamp(trial[j].value"],
-    ["src/propertyOps/FitParameters.cpp", 1050, "lambda *= 0.7"],
-    ["src/propertyOps/FitParameters.cpp", 1057, "lambda *= 2.5"],
-    //  C259: the two convergence declarations (relative fall on an accepted
-    //  step; the step floor on a rejected one, C245).
-    ["src/propertyOps/FitParameters.cpp", 1052, "if (rel < tol) { converged = true; break; }"],
-    ["src/propertyOps/FitParameters.cpp", 1056, "1.0e-3 * fdStep"],
-    ["src/propertyOps/FitParameters.cpp", 682, "lambda0"],
-    // --- least squares: the apparatus around it, which is the actual lesson
-    ["src/propertyOps/FitParameters.cpp", 542, "EvidencePartition::read"],
-    ["src/propertyOps/EvidencePartition.H", 260, "fit() const"],
-    ["src/propertyOps/EvidencePartition.H", 261, "validation() const"],
-    ["src/propertyOps/EvidencePartition.H", 343, "fingerprint() const"],
-    ["src/propertyOps/FitParameters.cpp", 245, "tCrit95(int dof)"],
-    ["src/propertyOps/FitParameters.cpp", 1253, "const bool identifiable ="],
-    ["src/propertyOps/FitParameters.cpp", 1589, "curationVerdict"],
-    ["src/propertyOps/CurationDossier.cpp", 61, "notClaimed"],
-    ["src/propertyOps/CurationDossier.cpp", 74, "notValidated"],
-    ["src/propertyOps/PropertyOperation.H", 118, "curation() const"],
   ];
 
   it("lands each load-bearing citation on the statement it claims", () => {
