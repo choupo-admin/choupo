@@ -1,0 +1,18 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*--- MT1 feed 2 (Table VIII, p. 2946): vapour fraction 0 at 1.2 bar; T from the engine's PVF flash (choupoProps flashSpec), the paper prints 390.387 K. ---*/
+componentMolarFlows
+{
+    benzene    27.5 kmol/h;
+    toluene    12.5 kmol/h;
+    oXylene    10 kmol/h;
+}
+
+T               372.324015164 K;
+P               1.2 bar;
