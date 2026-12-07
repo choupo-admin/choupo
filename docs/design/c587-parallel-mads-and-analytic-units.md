@@ -234,7 +234,7 @@ Measured by reading the solve path.  Each item below is, alone, a reason:
 
 1. **The evaluator swaps the process's `std::cout` and `std::cerr`**
    (`OptimizationDriver.cpp:792-793`, restored `:833-834`; the same idiom in
-   the other four back-ends at `:518, 1026, 1603`).  `rdbuf` is process-wide:
+   the other back-ends at `:518, 1026, 1603`).  `rdbuf` is process-wide:
    two evaluators would write into each other's sink and restore each other's
    buffer.  The engine prints from 1464 `std::cout` sites under
    `src/unitOperations`, `src/thermo`, `src/streams`, `src/solver` (grep
