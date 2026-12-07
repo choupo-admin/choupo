@@ -156,3 +156,36 @@ describe("the wiring (source arms)", () => {
     expect(read("gui/src/ui/OpenFromAnswerDialog.tsx")).toContain("probablyMissingZero(next)");
   });
 });
+
+//  C634: an assistant's extractive column (units with inputs/outputs, feeds in
+//  0/, no file for the outlets).  The refusal text is the engine's own, read
+//  from choupoSolve on a copy of column03 with 0/bottoms and 0/distillate removed.
+describe("C634: outlets are completed without a dialog", () => {
+  const COLUMN_REFUSAL = [
+    "[stderr] ERROR: Flowsheet: 0/ COMPLETENESS violated BEFORE the solve (graph stream IDs != 0/ state files):",
+    "[stderr]   MISSING  0/bottoms  (graph stream, no state file)",
+    "[stderr]   MISSING  0/distillate  (graph stream, no state file)",
+    "[stderr] An invalid 0/ must never contaminate the seeds -- fix the state tree (bin/choupo-init0 materialises missing files; a RELOCATED file is moved with `mv`, its contents unchanged).",
+  ].join("\n");
+  const column = (): CaseFiles => ({
+    controlDict: {}, thermoPackage: {},
+    flowsheet: { units: [{ name: "column", type: "distillationColumn",
+      inputs: ["feed"], outputs: ["distillate", "bottoms"] }] },
+    extraFiles: { "0/feed": "T 300;" }, rawFiles: { "0/feed": "T 300;" },
+  });
+  it("the column refusal is only MISSING lines: the run-time auto path takes it", () => {
+    const r = parseIncomplete0(COLUMN_REFUSAL)!;
+    expect(r.missing).toEqual(["bottoms", "distillate"]);
+    expect(r.other).toEqual([]);
+  });
+  it("the hint sees streams named by units (was empty before C634)", () => {
+    expect(probablyMissingZero(column())).toEqual(["bottoms", "distillate"]);
+  });
+  it("Run and the paste door complete first, with no dialog", () => {
+    const top = read("gui/src/ui/TopBar.tsx");
+    expect(top).toContain("probablyMissingZero(caseFiles)");
+    expect(top).toContain("EV_AUTO_COMPLETE_ZERO");
+    const dlg = read("gui/src/ui/OpenFromAnswerDialog.tsx");
+    expect(dlg).toContain("EV_AUTO_COMPLETE_ZERO, { detail: { runAfter: false } }");
+  });
+});

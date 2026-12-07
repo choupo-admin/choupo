@@ -255,8 +255,11 @@ Three rules the engine enforces (it refuses, naming the remedy):
   generates the rest by propagating from the inlets.  In the browser app,
   **File > Complete 0/** does the same (it writes only the missing files,
   never overwrites one you wrote, and refuses a recycle with no tear seed);
-  when a run is refused ONLY for missing graph-stream files, the app does it
-  by itself, announced, and runs again.
+  when 0/ lacks only outlet or interior streams, the app does it by itself
+  when the student presses Run (or applies your files), announced in the Log
+  and a notification that name every file written, and runs: write the feeds
+  and the tear seeds, leave the outlets (`bottoms`, `distillate`, products) out.
+  A missing feed or tear seed is refused by name.
   Do not invent intermediate states.
 * Units run **in declared order**.  Every unit input must be an inlet, an
   output of an EARLIER unit, or a declared tear.  A loop without a declared
