@@ -2278,7 +2278,7 @@
     {
       "id": "site-process-price",
       "label": "Where to build it, what to make, and what it sells for",
-      "blurb": "Site ranking, patent mass basis and the margin chain to the shelf price.",
+      "blurb": "Site ranking, patent mass basis and the margin chain to shelf price.",
       "level": "core",
       "discipline": "Process design & economics",
       "teaches": "The market-side decisions that precede the cost chapters: the weighted score of a site and the crossing weight at which the ranking changes; a method for reading patents for a route; the process mass intensity, E-factor, yield, cycle time and scale factor of a patent example, set beside the mass balance and batch plan of an engine run of a tablet plant; and the margin chain between the shelf price and the ex-factory price, evaluated downward and upward on declared stages, beside the engine's declared price. No weight, margin or tax rate is shipped as a fact.",

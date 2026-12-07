@@ -2362,7 +2362,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  build, which route, and what the product sells for at the plant gate.
   //  A NOTES page, no engine run; ships no weight, margin or tax rate.
   {
-    id: "site-process-price", level: "core", blurb: "Site ranking, patent mass basis and the margin chain to the shelf price.",
+    id: "site-process-price", level: "core", blurb: "Site ranking, patent mass basis and the margin chain to shelf price.",
     label: "Where to build it, what to make, and what it sells for",
     discipline: "Process design & economics", kind: "notes",
     status: "live",

@@ -1614,7 +1614,6 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "solvents-and-atex-why-the-spray-drying-suite-is-a-room-of-its-own": "solvents-and-hazardous-areas",
     "sources-and-how-each-was-reached": "sources",
     "the-pressure-cascade-air-flows-from-clean-to-less-clean": "pressure-and-the-cascade",
-    "the-teaching-building-as-the-engine-checked-it": "cleanliness-grades",
     "three-airlocks-a-step-a-bubble-and-a-sink": "airlocks-cascade-bubble-and-sink",
     "three-flows-one-way-each-kept-apart": "flows-of-people-material-and-waste",
     "turn-the-coating-room-s-pressure-down-and-watch-two-rules-part": "pressure-and-the-cascade",

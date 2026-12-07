@@ -133,7 +133,7 @@ An EduTool explains one method on worked examples and sets the method's answer b
 - **Demand forecast for a drug product** (`demand-forecast`, core): Compare three forecast methods on one editable demand history.
 - **Capital cost of a plant** (`plant-cost`, core): Fixed capital from purchased cost: size, index, bare-module, Lang, loan.
 - **Operating cost, cash flow and break-even of a plant** (`plant-running-cost`, core): Cost of manufacture, cash flow, NPV, payback and break-even of a plant.
-- **Where to build it, what to make, and what it sells for** (`site-process-price`, core): Site ranking, patent mass basis and the margin chain to the shelf price.
+- **Where to build it, what to make, and what it sells for** (`site-process-price`, core): Site ranking, patent mass basis and the margin chain to shelf price.
 - **Batch plant organisation: lots, campaigns and the Gantt chart** (`campaign-plan`, core): Lots, limiting cycle time, campaigns and yearly hours of a batch plant.
 - **From the calculated to the bought** (`calculated-to-bought`, core): Margin and stock between a calculated size and a bought one.
 
