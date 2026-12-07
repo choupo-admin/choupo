@@ -13,98 +13,51 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  SlePairTool -- "Pair parameters from the solubility of a solid" (DEV.md 4c
+  SlePairTool -- the chapter "Pair parameters from the solubility of a
+  solid" (a handbook chapter, docs/design/c535-handbook-chapter.md; DEV.md 4c
   C316): a binary NRTL pair obtained INDIRECTLY, from how much of a solid a
-  solvent dissolves.  Three moments (C305): Understand (the equilibrium
-  condition, the ideal solubility, the dCp term sized and neglected, one
-  gamma per measurement), Experiment (the fit with every fourth point held
-  out, what the measurements cannot see, three predictions written before
-  the page answers) and Verify (every number's source, the engine lines the
-  page relies on, the assumptions and the references).
+  solvent dissolves.
 
-  EVERY NUMBER IS COMPUTED ON THIS PAGE (slePairMath.ts, pure and tested)
-  from MEASUREMENTS (slePairData.ts, cited).  No engine run: the engine has
-  no operation that fits or predicts the solubility of a molecular solid
-  (slePairLesson.ts SLE_ENGINE_SOURCES, read back by the test).  Its NRTL is
+  WHAT THE ENGINE COMPUTES AND WHAT THIS CHAPTER COMPUTES.  The engine
+  evaluates the saturation condition of a solid for ICE (choupoProps,
+  phaseSplitScan on the bundled case phaseSplit01_freeze_water_ethanol, run
+  in the browser): Example 1 sets its printed numbers beside the relation of
+  step 1.  The engine has no operation that turns the measured solubility of
+  a molecular solid into an activity coefficient or fits a pair to it
+  (src/propertyOps/FitParameters.cpp reads vapour-liquid and liquid-liquid
+  evidence), so the benzoic-acid arithmetic and the regression are this
+  chapter's (slePairMath.ts, pure and tested) and are marked `page`; the
+  measurements are cited (slePairData.ts).  Its NRTL is the engine's loop
   transcribed and held to the engine's printed gamma by tests/slePair.test.ts.
 
   Charts are inline SVG (the EpsilonNtuTool / PinchCompositeTool precedent):
   the plotly bundle cannot load outside a browser, and the render test draws
-  this page with react-dom/server.
+  this chapter with react-dom/server.
 \*---------------------------------------------------------------------------*/
 
-import { useMemo, useState, type ReactNode } from "react";
+import { useMemo, useState } from "react";
 import {
-  Badge, Box, Button, Group, NumberInput, SegmentedControl, Table, Text, Title,
+  Box, Group, NumberInput, SegmentedControl, Select, Stack, Table, Text, Title,
 } from "@mantine/core";
 
 import { useStore } from "../../state/store.js";
 import { DEFAULT_PREFS, formatSig } from "../../state/displayUnits.js";
+import { useMethodRun } from "../../case/methodRun.js";
 import { SortTh, useSortable } from "../SortableTable.js";
-import { LessonReferences, lessonStepper, TexText } from "./lessonStep.js";
+import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { OriginMark } from "./origin.js";
-import { LessonQuiz } from "./lessonQuiz.js";
+import { SLE_LIMITS, SLE_OPENING, SLE_QUIZ, SLE_STEPS } from "./slePairLesson.js";
 import {
-  SLE_ENGINE_SOURCES, SLE_LIMITS, SLE_PREDICTIONS, SLE_QUIZ, SLE_STEPS, type SlePrediction,
-} from "./slePairLesson.js";
-import {
-  ARCHIVE, CP_CRYSTAL, CP_LIQUID, FUSION_WANG, FUSION_YANG, LONG_2010, REVIEW_STATUS,
-  SOLVENTS, type SolidFusion, type SolventSeries,
+  CP_CRYSTAL, CP_LIQUID, FUSION_WANG, FUSION_YANG, ICE_CSV, ICE_WITNESS, SOLVENTS, WATER_FUSION,
+  type SolidFusion, type SolventSeries,
 } from "./slePairData.js";
 import {
-  aard, checkPoints, dCpTerm, deltaCpAt, fitPair, gammaFromSolubility, lnGammaBinary,
-  lnIdealSolubility, measuredSaturationTemperature, predictSolubility, saturationTemperature,
-  splitHeldOut, type BinaryPair, type Fusion,
+  aard, checkPoints, dCpTerm, deltaCpAt, fitPair, gammaFromSolubility, iceRows, lnGammaBinary,
+  lnIdealSolubility, predictSolubility, R_GAS, splitHeldOut,
+  type BinaryPair, type Fusion,
 } from "./slePairMath.js";
 
 const BORDER = "var(--mantine-color-default-border)";
-
-// ---- The three moments ---------------------------------------------------------
-
-export type SleMomentId = "understand" | "experiment" | "verify";
-
-export const SLE_MOMENTS: readonly { id: SleMomentId; title: string; lead: string }[] = [
-  { id: "understand", title: "Understand · a solubility is an activity coefficient",
-    lead: "Why a saturated solution measures γ₁, what the solid alone decides (the ideal "
-      + "solubility), and the heat-capacity term: sized, then neglected." },
-  { id: "experiment", title: "Experiment · fit, hold out, predict",
-    lead: "Fit two NRTL parameters to the activity coefficients with every fourth "
-      + "measurement held out; see what the measurements cannot pin; and, before each "
-      + "answer, write what you expect." },
-  { id: "verify", title: "Verify · every number, its source and its assumptions",
-    lead: "The measurements with their articles and DOIs, the fusion data and the heat "
-      + "capacities, the engine lines this page relies on, what the method assumes, and "
-      + "where to read further." },
-];
-
-function MomentsNav(): JSX.Element {
-  const go = (id: SleMomentId) => {
-    const el = typeof document === "undefined" ? null
-      : document.querySelector(`[data-moment="${id}"]`);
-    el?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-  return (
-    <Group gap={6} data-moments-nav="">
-      {SLE_MOMENTS.map((m, i) => (
-        <Button key={m.id} size="compact-sm" variant="light" onClick={() => go(m.id)}>
-          {i + 1} · {m.title.split(" · ")[0]}
-        </Button>
-      ))}
-    </Group>
-  );
-}
-
-function Moment({ id, children }: { id: SleMomentId; children: ReactNode }): JSX.Element {
-  const m = SLE_MOMENTS.find((x) => x.id === id)!;
-  const n = SLE_MOMENTS.indexOf(m) + 1;
-  return (
-    <Box data-moment={id} pt="sm" style={{ borderTop: `2px solid ${BORDER}`, scrollMarginTop: 8 }}>
-      <Title order={4}>{n} · {m.title}</Title>
-      <Text size="sm" c="dimmed" mt={2} mb="sm">{m.lead}</Text>
-      <Box style={{ display: "flex", flexDirection: "column", gap: 16 }}>{children}</Box>
-    </Box>
-  );
-}
 
 // ---- A small SVG plot ------------------------------------------------------------
 
@@ -268,42 +221,23 @@ export function computeSle({ solvent, fusion, alpha }: SleState) {
   return { s, train, held, fit, inSample, heldOut, curve, extrap, ideal, Tmin, Tmax, Tmid, Thot, otherEnd };
 }
 
-// ---- Predictions -----------------------------------------------------------------
-
-function PredictionCard({ p, children }: { p: SlePrediction; children: ReactNode }): JSX.Element {
-  return (
-    <Box px="sm" py="xs" data-prediction={p.id}
-      style={{ border: `1px solid ${BORDER}`, borderRadius: 6,
-        borderLeft: `3px solid var(--mantine-color-${p.id === "rank" ? "grape" : "accent"}-5)` }}>
-      <Group gap={8} mb={4}>
-        <Title order={5}>{p.title}</Title>
-        {p.id === "rank" && (
-          <Badge color="grape" variant="light" styles={{ root: { textTransform: "none" } }}>
-            DESIGN QUESTION — measured answers, no grade
-          </Badge>
-        )}
-      </Group>
-      <Text size="sm">{p.prompt}</Text>
-      <Text size="xs" c="dimmed" mt={4}>{p.check}</Text>
-      <Box mt={8}>{children}</Box>
-    </Box>
-  );
+/** The measured point of a series nearest a temperature. */
+export function nearest(series: SolventSeries, T: number) {
+  return series.points.reduce((b, p) => (Math.abs(p.T - T) < Math.abs(b.T - T) ? p : b));
 }
 
-function SideBySide({ rows }: { rows: { what: string; yours: string; page: string }[] }): JSX.Element {
+
+// ---- The chapter -----------------------------------------------------------------------
+
+const CARD = { border: `1px solid ${BORDER}`, borderRadius: 6 } as const;
+
+/** A worked example: headed "Example n", standing where its quantity is defined. */
+function Example({ n, title, children }: { n: number; title: string; children: React.ReactNode }): JSX.Element {
   return (
-    <Table withTableBorder fz="xs" mt={6} data-side-by-side="">
-      <Table.Thead>
-        <Table.Tr><Table.Th /><Table.Th>your prediction</Table.Th><Table.Th>computed / measured</Table.Th></Table.Tr>
-      </Table.Thead>
-      <Table.Tbody>
-        {rows.map((r) => (
-          <Table.Tr key={r.what}>
-            <Table.Td>{r.what}</Table.Td><Table.Td>{r.yours}</Table.Td><Table.Td>{r.page}</Table.Td>
-          </Table.Tr>
-        ))}
-      </Table.Tbody>
-    </Table>
+    <Box p="xs" data-example={n} style={CARD}>
+      <Title order={5}>Example {n}. {title}</Title>
+      <Stack gap={6} mt={4}>{children}</Stack>
+    </Box>
   );
 }
 
@@ -311,152 +245,31 @@ const numOrNull = (v: string | number): number | null =>
   (typeof v === "number" && Number.isFinite(v)) ? v
     : (typeof v === "string" && v.trim() !== "" && Number.isFinite(Number(v)) ? Number(v) : null);
 
-/** The measured point of a series nearest a temperature. */
-export function nearest(series: SolventSeries, T: number) {
-  return series.points.reduce((b, p) => (Math.abs(p.T - T) < Math.abs(b.T - T) ? p : b));
+function PanTable({ children }: { children: React.ReactNode }): JSX.Element {
+  return (
+    <Box data-pan-x="" style={{ width: "100%", overflowX: "auto" }}>
+      <Table striped withTableBorder withColumnBorders fz="xs" mt={6}>{children}</Table>
+    </Box>
+  );
 }
 
-/** The answers the three predictions reveal -- pure, for the test. */
-export function predictionAnswers(fusion: SolidFusion, acetonePair: BinaryPair) {
-  const s: Fusion = { Tfus: fusion.Tfus, dHfus: fusion.dHfus };
-  const cyc = SOLVENTS.find((v) => v.id === "cyclohexane")!;
-  const c298 = nearest(cyc, 298.15);
-  const a = {
-    xMeas: c298.x1, T: c298.T, xIdeal: Math.exp(lnIdealSolubility(c298.T, s)),
-    TsatIdeal: saturationTemperature(0.1, null, s),
-    TsatMeasured: measuredSaturationTemperature(cyc.points, 0.1),
-  };
-  const sHi: Fusion = { ...s, Tfus: s.Tfus + 10 };
-  const b = {
-    idealBefore: Math.exp(lnIdealSolubility(298.15, s)),
-    idealAfter: Math.exp(lnIdealSolubility(298.15, sHi)),
-    xBefore: predictSolubility(298.15, acetonePair, s).x1,
-    xAfter: predictSolubility(298.15, acetonePair, sHi).x1,
-  };
-  const c = (["acetone", "acetic-acid", "cyclohexane"] as const).map((id) => {
-    const v = SOLVENTS.find((q) => q.id === id)!;
-    const p = nearest(v, 298.15);
+/** The measured point of each of the four series nearest a temperature. */
+export function solventsNear(T: number, s: Fusion) {
+  return SOLVENTS.map((v) => {
+    const p = nearest(v, T);
     const xid = Math.exp(lnIdealSolubility(p.T, s));
-    return { id, label: v.label, T: p.T, x1: p.x1, xIdeal: xid, gamma1: xid / p.x1 };
+    return { id: v.id, label: v.label, T: p.T, x1: p.x1, xIdeal: xid, gamma1: xid / p.x1 };
   });
-  return { a, b, c };
 }
 
-function PositivePrediction({ ans, g }: {
-  ans: ReturnType<typeof predictionAnswers>["a"]; g: (v: number) => string;
-}): JSX.Element {
-  const p = SLE_PREDICTIONS.find((x) => x.id === "positive")!;
-  const [dir, setDir] = useState<string>("");
-  const [Tg, setTg] = useState<string | number>("");
-  const [shown, setShown] = useState(false);
-  const TgN = numOrNull(Tg);
-  return (
-    <PredictionCard p={p}>
-      <Group gap={8} align="flex-end" wrap="wrap">
-        <SegmentedControl size="xs" value={dir} onChange={setDir}
-          data={[{ label: "higher than ideal", value: "higher" }, { label: "lower than ideal", value: "lower" }]} />
-        <NumberInput size="xs" w={200} label="saturation T of x₁ = 0.1 (K)" value={Tg} onChange={setTg} />
-        <Button size="xs" disabled={dir === ""} onClick={() => setShown(true)}>show the measurements</Button>
-      </Group>
-      {dir === "" && <Text size="xs" c="dimmed" mt={4}>Choose higher or lower first: the answer waits for your guess.</Text>}
-      {shown && (
-        <>
-          <OriginMark of={["reference", "page"]} note="measured: Long et al. 2010; ideal and interpolation: this page" />
-          <SideBySide rows={[
-            { what: `solubility in cyclohexane at ${g(ans.T)} K`, yours: dir,
-              page: `measured ${g(ans.xMeas)} against ideal ${g(ans.xIdeal)}: lower, by a factor ${g(ans.xIdeal / ans.xMeas)}` },
-            { what: "saturation temperature of x₁ = 0.1", yours: TgN === null ? "—" : `${g(TgN)} K`,
-              page: `${g(ans.TsatMeasured)} K measured (ideal ${g(ans.TsatIdeal)} K): ${g(ans.TsatMeasured - ans.TsatIdeal)} K higher` },
-          ]} />
-        </>
-      )}
-    </PredictionCard>
-  );
+/** Example 7: the melting point of the solid raised by 10 K with the pair kept. */
+export function meltingShift(pair: BinaryPair, s: Fusion, dT = 10) {
+  const hi: Fusion = { ...s, Tfus: s.Tfus + dT };
+  return {
+    idealBefore: Math.exp(lnIdealSolubility(298.15, s)), idealAfter: Math.exp(lnIdealSolubility(298.15, hi)),
+    xBefore: predictSolubility(298.15, pair, s).x1, xAfter: predictSolubility(298.15, pair, hi).x1,
+  };
 }
-
-function TfusPrediction({ ans, g }: {
-  ans: ReturnType<typeof predictionAnswers>["b"]; g: (v: number) => string;
-}): JSX.Element {
-  const p = SLE_PREDICTIONS.find((x) => x.id === "tfus")!;
-  const [dir, setDir] = useState<string>("");
-  const [by, setBy] = useState<string | number>("");
-  const [shown, setShown] = useState(false);
-  const byN = numOrNull(by);
-  return (
-    <PredictionCard p={p}>
-      <Group gap={8} align="flex-end" wrap="wrap">
-        <SegmentedControl size="xs" value={dir} onChange={setDir}
-          data={[{ label: "rises", value: "rises" }, { label: "falls", value: "falls" }, { label: "stays", value: "stays" }]} />
-        <NumberInput size="xs" w={200} label="by about (%)" value={by} onChange={setBy} />
-        <Button size="xs" disabled={dir === ""} onClick={() => setShown(true)}>compute</Button>
-      </Group>
-      {dir === "" && <Text size="xs" c="dimmed" mt={4}>Choose first: the answer waits for your guess.</Text>}
-      {shown && (
-        <>
-          <OriginMark of={["page", "assumption"]} note="the acetone pair (α = 0.3, fusion data of Wang, Lai &amp; Chen 2010) fitted on this page; T_fus + 10 K is your change" />
-          <SideBySide rows={[
-            { what: "solubility in acetone at 298.15 K", yours: `${dir}${byN !== null ? ` by about ${g(byN)} %` : ""}`,
-              page: `${g(ans.xBefore)} → ${g(ans.xAfter)}: falls by ${g(100 * (1 - ans.xAfter / ans.xBefore))} %` },
-            { what: "ideal solubility at 298.15 K", yours: "—",
-              page: `${g(ans.idealBefore)} → ${g(ans.idealAfter)}` },
-          ]} />
-        </>
-      )}
-    </PredictionCard>
-  );
-}
-
-function RankPrediction({ ans, g }: {
-  ans: ReturnType<typeof predictionAnswers>["c"]; g: (v: number) => string;
-}): JSX.Element {
-  const p = SLE_PREDICTIONS.find((x) => x.id === "rank")!;
-  const [order, setOrder] = useState<string>("");
-  const [shown, setShown] = useState(false);
-  return (
-    <PredictionCard p={p}>
-      <Group gap={8} align="flex-end" wrap="wrap">
-        <SegmentedControl size="xs" value={order} onChange={setOrder}
-          data={[
-            { label: "acetone > acetic acid > cyclohexane", value: "acetone > acetic acid > cyclohexane" },
-            { label: "acetic acid > acetone > cyclohexane", value: "acetic acid > acetone > cyclohexane" },
-            { label: "cyclohexane first", value: "cyclohexane first" },
-          ]} />
-        <Button size="xs" disabled={order === ""} onClick={() => setShown(true)}>show the measurements</Button>
-      </Group>
-      {order === "" && <Text size="xs" c="dimmed" mt={4}>Rank first: the answer waits for your guess.</Text>}
-      {shown && (
-        <>
-          <OriginMark of={["reference", "page"]} note="measured: Long et al. 2010 (one article, one method); ideal and γ₁: this page" />
-          <Text size="xs" mt={4}>Your ranking: {order}</Text>
-          <Table withTableBorder fz="xs" mt={6} data-rank-table="">
-            <Table.Thead><Table.Tr>
-              <Table.Th>solvent</Table.Th><Table.Th>T (K)</Table.Th><Table.Th>x₁ measured</Table.Th>
-              <Table.Th>x₁ ideal</Table.Th><Table.Th>γ₁</Table.Th>
-            </Table.Tr></Table.Thead>
-            <Table.Tbody>
-              {ans.map((r) => (
-                <Table.Tr key={r.id}>
-                  <Table.Td>{r.label}</Table.Td><Table.Td>{g(r.T)}</Table.Td><Table.Td>{g(r.x1)}</Table.Td>
-                  <Table.Td>{g(r.xIdeal)}</Table.Td><Table.Td>{g(r.gamma1)}</Table.Td>
-                </Table.Tr>
-              ))}
-            </Table.Tbody>
-          </Table>
-          <Text size="xs" c="dimmed" mt={4}>
-            The ideal column is the same for every solvent — the solid decides it.  The ranking is
-            the ranking of γ₁.  2-propanol, the fourth solvent of the same article, dissolves
-            practically as much as acetone at 298 K: a design that has to choose between those two
-            chooses on something else (boiling point, safety, price).
-          </Text>
-        </>
-      )}
-    </PredictionCard>
-  );
-}
-
-// ---- The page ------------------------------------------------------------------------
-
-const step = lessonStepper(SLE_STEPS);
 
 export function SlePairTool(): JSX.Element {
   const prefs = useStore((s) => s.displayPrefs) ?? DEFAULT_PREFS;
@@ -465,33 +278,38 @@ export function SlePairTool(): JSX.Element {
   const [solventId, setSolventId] = useState<SolventSeries["id"]>("acetone");
   const [fusionId, setFusionId] = useState<"wang" | "yang">("wang");
   const [alphaIn, setAlphaIn] = useState<string | number>(0.3);
+  const [iceT, setIceT] = useState<string | null>("258.15");
   const alpha = Math.min(0.6, Math.max(0.05, numOrNull(alphaIn) ?? 0.3));
   const solvent = SOLVENTS.find((v) => v.id === solventId)!;
-  const fusion = fusionId === "wang" ? FUSION_WANG : FUSION_YANG;
+  const fusion: SolidFusion = fusionId === "wang" ? FUSION_WANG : FUSION_YANG;
   const r = useMemo(() => computeSle({ solvent, fusion, alpha }), [solvent, fusion, alpha]);
-  //  The predictions are asked about the DEFAULT solid data and the acetone
-  //  pair at alpha 0.3, so their printed prompts stay true whatever the
-  //  Experiment controls are set to.
-  const answers = useMemo(() => predictionAnswers(FUSION_WANG, computeSle({
-    solvent: SOLVENTS.find((v) => v.id === "acetone")!, fusion: FUSION_WANG, alpha: 0.3 }).fit.pair), []);
   const sFus: Fusion = { Tfus: fusion.Tfus, dHfus: fusion.dHfus };
+  const dcp = deltaCpAt(fusion.Tfus, CP_CRYSTAL, CP_LIQUID);
 
-  // Understand: every series, measured, on ln x vs 1000/T, with the ideal line
+  // ---- the engine's ice, run in the browser ----------------------------------------
+  const run = useMethodRun(ICE_WITNESS, [], "freeze", "choupoProps");
+  const live = { mode: "live" as const, case: ICE_WITNESS, busy: run.busy, runKey: "freeze" };
+  const ice = useMemo(() => {
+    const csv = Object.entries(run.result?.csvFiles ?? {}).find(([k]) => k.endsWith(ICE_CSV))?.[1];
+    return csv ? iceRows(csv) : [];
+  }, [run.result]);
+  const iceRow = ice.find((x) => x.T.toFixed(2) === iceT) ?? null;
+
+  // ---- the plots --------------------------------------------------------------------
+  const COLORS = [C_MEAS, C_FIT, C_ALT, C_HELD];
   const understandSeries: Series[] = [
     { name: "ideal solubility (every solvent)", kind: "line", color: C_IDEAL,
       pts: [270, fusion.Tfus].map((T) => [1000 / T, lnIdealSolubility(T, sFus)] as [number, number]) },
     ...SOLVENTS.map((v, i) => ({
-      name: v.label, kind: "dot" as const,
-      color: [C_MEAS, C_FIT, C_ALT, C_HELD][i]!,
+      name: v.label, kind: "dot" as const, color: COLORS[i]!,
       pts: v.points.map((p) => [1000 / p.T, Math.log(p.x1)] as [number, number]),
     })),
   ];
   const gammaSeries: Series[] = SOLVENTS.map((v, i) => ({
-    name: v.label, kind: "dot" as const, color: [C_MEAS, C_FIT, C_ALT, C_HELD][i]!,
+    name: v.label, kind: "dot" as const, color: COLORS[i]!,
     pts: gammaFromSolubility(v.points, sFus).map((p) => [p.T, Math.log(p.gamma1)] as [number, number]),
   }));
 
-  // the residual table
   type Row = { T: number; x1: number; gMeas: number; gModel: number; xPred: number; dev: number; role: string };
   const rows: Row[] = useMemo(() => {
     const heldSet = new Set(r.held);
@@ -504,14 +322,10 @@ export function SlePairTool(): JSX.Element {
     });
   }, [r, solvent]);
   const sortable = useSortable(rows, {
-    T: (x) => x.T, x1: (x) => x.x1, gMeas: (x) => x.gMeas, gModel: (x) => x.gModel,
-    xPred: (x) => x.xPred, dev: (x) => x.dev, role: (x) => x.role,
+    T: (x: Row) => x.T, x1: (x: Row) => x.x1, gMeas: (x: Row) => x.gMeas, gModel: (x: Row) => x.gModel,
+    xPred: (x: Row) => x.xPred, dev: (x: Row) => x.dev, role: (x: Row) => x.role,
   });
-
-  const dcp = deltaCpAt(fusion.Tfus, CP_CRYSTAL, CP_LIQUID);
   const cpRows = solvent.points.map((p) => ({ T: p.T, term: dCpTerm(p.T, { ...sFus, dCp: dcp.dCp }) }));
-
-  // the other end: gamma1 and gamma2 against x1 at T_OTHER_END for each alternative fit
   const otherSeries: Series[] = r.otherEnd.map((o, i) => ({
     name: `ln γ₂, ${o.label}`, kind: i === r.otherEnd.length - 1 ? "dash" : "line",
     color: [C_FIT, C_MEAS, C_IDEAL, C_HELD, C_ALT][i % 5]!,
@@ -522,216 +336,303 @@ export function SlePairTool(): JSX.Element {
   }));
   const xs = solvent.points.map((p) => p.x1);
 
-  return (
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} p="md" data-tool="sle-pair">
-      <Box style={{ maxWidth: 900, display: "flex", flexDirection: "column", gap: 16 }}>
+  // ---- the figure, drawn at once, with its controls -----------------------------------
+  const fitBench = (
+    <Stack gap="xs" data-fit-bench="">
+      <Group gap={12} align="flex-end" wrap="wrap" data-fit-controls="">
         <Box>
-          <Title order={3}>Pair parameters from the solubility of a solid</Title>
-          <Text size="sm" c="dimmed" mt={4}>
-            How much benzoic acid a solvent dissolves is a measurement of an activity coefficient.
-            This page turns four measured solubility series into γ₁, fits two NRTL parameters to
-            them, holds part of the data out to test the fit, and shows what such a pair cannot
-            know.  Every number is computed on this page from cited measurements.
-          </Text>
-          <Box mt={8}><MomentsNav /></Box>
+          <Text size="xs" fw={600}>solvent</Text>
+          <SegmentedControl size="xs" value={solventId} onChange={(v) => setSolventId(v as SolventSeries["id"])}
+            data={SOLVENTS.map((v) => ({ label: v.label, value: v.id }))} />
         </Box>
-
-        <Moment id="understand">
-          {step(1)}
-          {step(2)}
-          {step(3)}
-          <Box>
-            <OriginMark of={["reference", "page"]}
-              note={`measured: Long et al. 2010; ideal line: this page, from ${fusion.label} (T_fus ${g(fusion.Tfus)} K, ΔH_fus ${g(fusion.dHfus / 1000)} kJ/mol)`} />
-            <SvgPlot sig={sig} xLabel="1000 / T  [1/K]" yLabel="ln x₁" series={understandSeries} />
-            <Text size="xs" c="dimmed" mt={2}>
-              The straight line is the ideal solubility; it reaches ln x₁ = 0 at the melting point.
-              Points above it dissolve more than ideally (γ₁ &lt; 1), points below it less (γ₁ &gt; 1).
-            </Text>
-          </Box>
-          {step(4)}
-          {step(5)}
-          <Box>
-            <OriginMark of={["reference", "page"]} note="γ₁ = x₁ⁱᵈ/x₁ at each measured point" />
-            <SvgPlot sig={sig} xLabel="T  [K]" yLabel="ln γ₁" series={gammaSeries} height={220} />
-          </Box>
-        </Moment>
-
-        <Moment id="experiment">
-          {step(6)}
-          <Group gap={12} align="flex-end" wrap="wrap" data-fit-controls="">
-            <Box>
-              <Text size="xs" fw={600}>solvent</Text>
-              <SegmentedControl size="xs" value={solventId} onChange={(v) => setSolventId(v as SolventSeries["id"])}
-                data={SOLVENTS.map((v) => ({ label: v.label, value: v.id }))} />
-            </Box>
-            <Box>
-              <Text size="xs" fw={600}>fusion data of the solid</Text>
-              <SegmentedControl size="xs" value={fusionId} onChange={(v) => setFusionId(v as "wang" | "yang")}
-                data={[{ label: FUSION_WANG.label, value: "wang" }, { label: FUSION_YANG.label, value: "yang" }]} />
-            </Box>
-            <NumberInput size="xs" w={120} label="α (NRTL)" value={alphaIn} onChange={setAlphaIn}
-              min={0.05} max={0.6} step={0.05} decimalScale={2} />
-          </Group>
-          <Box data-fit-result="">
-            <OriginMark of={["page", "reference", "assumption"]}
-              note={`fitted on this page to ${r.train.length} of ${solvent.points.length} points of Long et al. 2010 (${solvent.label}); α and the fusion data are your choice`} />
-            <Table withTableBorder fz="sm" mt={6}>
-              <Table.Tbody>
-                <Table.Tr><Table.Td>b₁₂ / K</Table.Td><Table.Td>{g(r.fit.pair.b12)}</Table.Td>
-                  <Table.Td>b₂₁ / K</Table.Td><Table.Td>{g(r.fit.pair.b21)}</Table.Td></Table.Tr>
-                <Table.Tr><Table.Td>in-sample rms of ln γ₁ ({r.train.length} points)</Table.Td><Table.Td>{g(r.fit.rmsLnGamma)}</Table.Td>
-                  <Table.Td>α</Table.Td><Table.Td>{g(alpha)}</Table.Td></Table.Tr>
-                <Table.Tr><Table.Td>in-sample mean |Δx₁|/x₁</Table.Td><Table.Td>{g(100 * aard(r.inSample))} %</Table.Td>
-                  <Table.Td>held-out mean |Δx₁|/x₁ ({r.held.length} points)</Table.Td><Table.Td>{g(100 * aard(r.heldOut))} %</Table.Td></Table.Tr>
-              </Table.Tbody>
-            </Table>
-            <Text size="xs" c="dimmed" mt={4}>
-              In-sample: the points the fit saw.  Held-out: every fourth point, predicted only.  The
-              held-out points lie INSIDE the measured temperature range, so they test interpolation;
-              the cold-half fit below tests extrapolation.
-            </Text>
-          </Box>
-          <Box>
-            <OriginMark of={["reference", "page"]} note="points: Long et al. 2010; curves: this page" />
-            <SvgPlot sig={sig} xLabel="1000 / T  [1/K]" yLabel="ln x₁" series={[
-              { name: "ideal", kind: "line", color: C_IDEAL, pts: r.ideal },
-              { name: "NRTL fit, measured range", kind: "line", color: C_FIT, pts: r.curve },
-              { name: "NRTL fit, extrapolated to T_fus", kind: "dash", color: C_FIT, pts: r.extrap },
-              { name: "fitted points", kind: "dot", color: C_MEAS, pts: r.train.map((p) => [1000 / p.T, Math.log(p.x1)]) },
-              { name: "held-out points", kind: "ring", color: C_HELD, pts: r.held.map((p) => [1000 / p.T, Math.log(p.x1)]) },
-            ]} />
-          </Box>
-          <Table withTableBorder fz="xs" data-residual-table="">
-            <Table.Thead><Table.Tr>
-              <SortTh s={sortable} k="T">T (K)</SortTh>
-              <SortTh s={sortable} k="x1">x₁ measured</SortTh>
-              <SortTh s={sortable} k="gMeas">γ₁ from data</SortTh>
-              <SortTh s={sortable} k="gModel">γ₁ NRTL</SortTh>
-              <SortTh s={sortable} k="xPred">x₁ predicted</SortTh>
-              <SortTh s={sortable} k="dev">Δx₁/x₁ (%)</SortTh>
-              <SortTh s={sortable} k="role">role</SortTh>
-            </Table.Tr></Table.Thead>
-            <Table.Tbody>
-              {sortable.rows.map((x) => (
-                <Table.Tr key={x.T}>
-                  <Table.Td>{g(x.T)}</Table.Td><Table.Td>{g(x.x1)}</Table.Td><Table.Td>{g(x.gMeas)}</Table.Td>
-                  <Table.Td>{g(x.gModel)}</Table.Td><Table.Td>{g(x.xPred)}</Table.Td><Table.Td>{g(x.dev)}</Table.Td>
-                  <Table.Td>{x.role}</Table.Td>
-                </Table.Tr>
-              ))}
-            </Table.Tbody>
-          </Table>
-          <Text size="xs" c="dimmed">
-            Read the sign of the last-but-one column down the table: scatter about zero means the
-            model's form can follow the data; a run of one sign means it cannot, whatever the
-            parameters (select cyclohexane to see it).
-          </Text>
-
-          {step(7)}
-          <Box data-other-end="">
-            <OriginMark of={["page", "reference"]}
-              note={`each row fitted on this page to measurements of Long et al. 2010 (${solvent.label}); ${g(r.Tmid)} K lies inside the data, ${g(r.Thot)} K outside`} />
-            <Table withTableBorder fz="xs" mt={6}>
-              <Table.Thead><Table.Tr>
-                <Table.Th>fit</Table.Th><Table.Th>in-sample rms ln γ₁</Table.Th>
-                <Table.Th>mean |Δx₁|/x₁, all points (%)</Table.Th>
-                <Table.Th>x₁ at {g(r.Tmid)} K</Table.Th><Table.Th>x₁ at {g(r.Thot)} K</Table.Th>
-                <Table.Th>γ₂^∞ at {T_OTHER_END} K</Table.Th><Table.Th>note</Table.Th>
-              </Table.Tr></Table.Thead>
-              <Table.Tbody>
-                {r.otherEnd.map((o) => (
-                  <Table.Tr key={o.label}>
-                    <Table.Td>{o.label}</Table.Td><Table.Td>{g(o.rms)}</Table.Td><Table.Td>{g(100 * o.aardAll)}</Table.Td>
-                    <Table.Td>{g(o.xMid)}</Table.Td><Table.Td>{g(o.xHot)}</Table.Td><Table.Td>{g(Math.exp(o.lnG2inf))}</Table.Td>
-                    <Table.Td>{o.split ? "predicts a liquid–liquid split: more than one saturated liquid; the most dilute is shown" : ""}</Table.Td>
-                  </Table.Tr>
-                ))}
-              </Table.Tbody>
-            </Table>
-            <SvgPlot sig={sig} xLabel="x₁ (the solid's mole fraction)" yLabel={`ln γ₂ at ${T_OTHER_END} K`}
-              series={otherSeries} band={[Math.min(...xs), Math.max(...xs)]} height={240} />
-            <Text size="xs" c="dimmed" mt={2}>
-              Shaded: the composition window the measurements cover.  Inside it the fits nearly agree;
-              towards x₁ = 1 — the solvent dilute in the molten solid — they part.
-            </Text>
-            <Text size="sm" mt={6} data-c300-sentence="">
-              <TexText text={"What an SLE-only pair cannot do: describe the acid-rich end, or the solvent's "
-                + "own coefficient \\(\\gamma_2\\), anywhere the solution was not saturated.  Its residuals "
-                + "are IN-SAMPLE for the points it was fitted to and HELD-OUT for the points it only "
-                + "predicted (DEV.md 4c C300: a grade is labelled for what it is, and a held-out residual "
-                + "is recorded beside the in-sample one, never in place of it) — and both are residuals "
-                + "on the solvent-rich side.  Neither says anything about the other end."} />
-            </Text>
-          </Box>
-
-          <Title order={5}>Predict before the page answers</Title>
-          <PositivePrediction ans={answers.a} g={g} />
-          <TfusPrediction ans={answers.b} g={g} />
-          <RankPrediction ans={answers.c} g={g} />
-        </Moment>
-
-        <Moment id="verify">
-          <Box>
-            <Title order={5}>The measurements</Title>
-            <OriginMark of="reference" note={`${ARCHIVE} as finding aid; reviewStatus ${REVIEW_STATUS}`} />
-            <Text size="xs" mt={4}>{LONG_2010.text} doi:{LONG_2010.doi} — {LONG_2010.taken}.</Text>
-            <Text size="xs" mt={4}>{FUSION_WANG.source.text} doi:{FUSION_WANG.source.doi} — {FUSION_WANG.source.taken}.</Text>
-            <Text size="xs" mt={4}>{FUSION_YANG.source.text} doi:{FUSION_YANG.source.doi} — {FUSION_YANG.source.taken}.</Text>
-            <Text size="xs" c="dimmed" mt={4}>
-              Transcribed from the archive's files, not yet compared against the articles' own tables;
-              the DOIs, authors, titles, volumes and pages were checked on Crossref (2026-11-11).
-              The solubility uncertainties are the archive's combined expanded values (95 %): about
-              2 % of x₁ in acetone, 2-propanol and acetic acid, about 5 % in cyclohexane.
-            </Text>
-          </Box>
-          <Box>
-            <Title order={5}>The heat-capacity term at each measured temperature ({solvent.label})</Title>
-            <OriginMark of={["reference", "page"]}
-              note={`Cp lines through Yang et al. 2012: crystal ${g(dcp.cpS)}, liquid ${g(dcp.cpL)} J/(mol·K) at ${g(fusion.Tfus)} K; ΔCp = ${g(dcp.dCp)} J/(mol·K)`} />
-            <Table withTableBorder fz="xs" mt={6} data-dcp-table="">
-              <Table.Thead><Table.Tr><Table.Th>T (K)</Table.Th><Table.Th>ΔCp term added to ln x₁ⁱᵈ</Table.Th><Table.Th>factor on x₁ⁱᵈ</Table.Th></Table.Tr></Table.Thead>
-              <Table.Tbody>
-                {cpRows.map((c) => (
-                  <Table.Tr key={c.T}><Table.Td>{g(c.T)}</Table.Td><Table.Td>{g(c.term)}</Table.Td><Table.Td>{g(Math.exp(c.term))}</Table.Td></Table.Tr>
-                ))}
-              </Table.Tbody>
-            </Table>
-          </Box>
-          <Box>
-            <Title order={5}>What the engine has, and the lines this page relies on</Title>
-            <Text size="xs" mt={4}>
-              The engine has no operation that fits a pair to the solubility of a solid, or
-              predicts that solubility for a molecular solid: its crystallising solid and the
-              flash's liquid + solid branch serve ice today.  So this page computes, and its NRTL
-              is the engine's loop transcribed — tests/slePair.test.ts holds it to the γ the engine
-              printed for the catalogue ethanol–water pair (props case
-              nrtl01_ethanol_water_package) to 1e-10.
-            </Text>
-            <Table withTableBorder fz="xs" mt={6} data-engine-sources="">
-              <Table.Thead><Table.Tr><Table.Th>file:line</Table.Th><Table.Th>what it says</Table.Th></Table.Tr></Table.Thead>
-              <Table.Tbody>
-                {SLE_ENGINE_SOURCES.map((e) => (
-                  <Table.Tr key={`${e.file}:${e.line}`}>
-                    <Table.Td ff="monospace">{e.file}:{e.line}</Table.Td><Table.Td>{e.claim}</Table.Td>
-                  </Table.Tr>
-                ))}
-              </Table.Tbody>
-            </Table>
-          </Box>
-          <Box>
-            <Title order={5}>Assumptions</Title>
-            {SLE_LIMITS.map((l) => (
-              <Box key={l.id} mt={6} data-limit={l.id}>
-                <Text size="sm" fw={600}>{l.title}</Text>
-                <Text size="sm"><TexText text={l.body} /></Text>
-              </Box>
-            ))}
-          </Box>
-          <LessonQuiz title="Check your understanding" questions={SLE_QUIZ} lesson={SLE_STEPS} />
-          <LessonReferences tool="sle-pair" />
-        </Moment>
+        <Box>
+          <Text size="xs" fw={600}>fusion data of the solid</Text>
+          <SegmentedControl size="xs" value={fusionId} onChange={(v) => setFusionId(v as "wang" | "yang")}
+            data={[{ label: FUSION_WANG.label, value: "wang" }, { label: FUSION_YANG.label, value: "yang" }]} />
+        </Box>
+        <NumberInput size="xs" w={120} label="α (NRTL)" value={alphaIn} onChange={setAlphaIn}
+          min={0.05} max={0.6} step={0.05} decimalScale={2} />
+      </Group>
+      <Box>
+        <OriginMark of={["reference", "page"]} note="points: Long et al. 2010; curves: this chapter's arithmetic" />
+        <SvgPlot sig={sig} xLabel="1000 / T  [1/K]" yLabel="ln x₁" series={[
+          { name: "ideal", kind: "line", color: C_IDEAL, pts: r.ideal },
+          { name: "NRTL fit, measured range", kind: "line", color: C_FIT, pts: r.curve },
+          { name: "NRTL fit, extrapolated to T_fus", kind: "dash", color: C_FIT, pts: r.extrap },
+          { name: "fitted points", kind: "dot", color: C_MEAS, pts: r.train.map((p) => [1000 / p.T, Math.log(p.x1)]) },
+          { name: "held-out points", kind: "ring", color: C_HELD, pts: r.held.map((p) => [1000 / p.T, Math.log(p.x1)]) },
+        ]} />
       </Box>
-    </Box>
+      <Box data-fit-result="">
+        <OriginMark of={["page", "reference", "assumption"]} assumed={`α = ${g(alpha)}; ${fusion.label}`}
+          note={`fitted to ${r.train.length} of ${solvent.points.length} points of Long et al. 2010 (${solvent.label})`} />
+        <Table withTableBorder fz="sm" mt={6}>
+          <Table.Tbody>
+            <Table.Tr><Table.Td>b₁₂ / K</Table.Td><Table.Td>{g(r.fit.pair.b12)}</Table.Td>
+              <Table.Td>b₂₁ / K</Table.Td><Table.Td>{g(r.fit.pair.b21)}</Table.Td></Table.Tr>
+            <Table.Tr><Table.Td>in-sample rms of ln γ₁ ({r.train.length} points)</Table.Td><Table.Td>{g(r.fit.rmsLnGamma)}</Table.Td>
+              <Table.Td>α</Table.Td><Table.Td>{g(alpha)}</Table.Td></Table.Tr>
+            <Table.Tr><Table.Td>in-sample mean |Δx₁|/x₁</Table.Td><Table.Td>{g(100 * aard(r.inSample))} %</Table.Td>
+              <Table.Td>held-out mean |Δx₁|/x₁ ({r.held.length} points)</Table.Td><Table.Td>{g(100 * aard(r.heldOut))} %</Table.Td></Table.Tr>
+          </Table.Tbody>
+        </Table>
+        <Text size="xs" c="dimmed" mt={4}>
+          In-sample: the points the fit used.  Held-out: every fourth point, predicted only.  The held-out
+          points lie inside the measured temperature range and therefore test interpolation.
+        </Text>
+      </Box>
+    </Stack>
   );
+
+  // ---- Example 1: ice, the engine --------------------------------------------------------
+  const iceWater = iceRow ? Math.exp(lnIdealSolubility(iceRow.T, WATER_FUSION)) : null;
+  const exampleIce = (
+    <Example n={1} title="Saturation condition of ice in aqueous ethanol">
+      <OriginMark of={["engine", "page", "reference"]} run={live}
+        arithmetic={`exp(−ΔH_fus/R (1/T − 1/T_t)) with ΔH_fus = ${WATER_FUSION.dHfus} J/mol and T_t = ${WATER_FUSION.Tfus} K`}
+        note={`the liquor's composition, γ_w x_w and the engine's saturation value aEq are rows of ${ICE_CSV} from the engine's phaseSplitScan on ${ICE_WITNESS}; the water data are those of ${WATER_FUSION.record}`} />
+      <Text size="sm">
+        Water (1) crystallises as ice from a liquor of water and ethanol, cooled from 0 to −20 °C at 1 atm; the
+        engine solves one isothermal flash at each temperature with the NRTL pair of the catalogue.  Where ice
+        is present the liquor sits on the saturation line of step 1 with the solid pure and the solvent
+        ethanol.
+      </Text>
+      <Select size="xs" w={200} label="temperature of the flash, K" allowDeselect={false}
+        data={ice.filter((x) => x.solidFraction > 0).map((x) => x.T.toFixed(2))}
+        value={iceT} onChange={setIceT} disabled={ice.length === 0} />
+      {iceRow && iceWater !== null ? (
+        <Text size="sm" data-example-ice="">
+          T = {iceRow.T.toFixed(2)} K: the liquor holds x_w = {g(iceRow.xWater)} of water and the engine's
+          γ_w x_w = {g(iceRow.aWater)}, hence γ_w = {g(iceRow.aWater / iceRow.xWater)}.  The relation of step 2
+          without the heat-capacity term gives exp(−ΔG_fus/RT) = {g(iceWater)}; the engine prints {g(iceRow.aEq)}
+          as its own saturation value.  The two differ by {g(Math.abs(iceWater - iceRow.aEq))} and the solid
+          fraction at this temperature is {g(iceRow.solidFraction)}.
+        </Text>
+      ) : (
+        <Text size="sm" c="dimmed">
+          {run.err ?? "The example is evaluated when the engine's run of the scan has arrived."}
+        </Text>
+      )}
+    </Example>
+  );
+
+  // ---- Example 2: Gibbs energy of fusion ----------------------------------------------------
+  const lnWith = lnIdealSolubility(298.15, { ...sFus, dCp: dcp.dCp }, true);
+  const lnWithout = lnIdealSolubility(298.15, sFus);
+  const exampleFusion = (
+    <Example n={2} title="Gibbs energy of fusion of benzoic acid at 298.15 K">
+      <OriginMark of={["reference", "page"]}
+        arithmetic="ΔG_fus = −R T × [the right-hand side of step 2]; the two terms evaluated separately"
+        note={`${fusion.label}: T_fus ${g(fusion.Tfus)} K, ΔH_fus ${g(fusion.dHfus / 1000)} kJ/mol; ΔC_p from lines through Yang et al. 2012`} />
+      <Text size="sm" data-example-fusion="">
+        Enthalpy term: −ΔH_fus/R (1/T − 1/T_fus) = {g(lnWithout)}, so ΔG_fus = {g(-R_GAS * 298.15 * lnWithout / 1000)} kJ/mol
+        without the heat-capacity term.  With ΔC_p = {g(dcp.dCp)} J/(mol·K) the second term adds {g(lnWith - lnWithout)} to
+        the logarithm, and ΔG_fus becomes {g(-R_GAS * 298.15 * lnWith / 1000)} kJ/mol.
+      </Text>
+    </Example>
+  );
+
+  // ---- Example 3: ideal solubility, two laboratories -------------------------------------------
+  const exampleIdeal = (
+    <Example n={3} title="Ideal solubility of benzoic acid from two laboratories">
+      <OriginMark of={["reference", "page"]}
+        arithmetic="x_id = exp(−ΔH_fus/R (1/T − 1/T_fus))"
+        note="the fusion data are the two laboratories' measurements; the evaluation is this chapter's" />
+      <PanTable>
+        <Table.Thead><Table.Tr>
+          <Table.Th>laboratory</Table.Th><Table.Th>T_fus (K)</Table.Th><Table.Th>ΔH_fus (kJ/mol)</Table.Th>
+          <Table.Th>x_id at 298.15 K</Table.Th><Table.Th>x_id at 323.15 K</Table.Th>
+        </Table.Tr></Table.Thead>
+        <Table.Tbody>
+          {[FUSION_WANG, FUSION_YANG].map((f) => (
+            <Table.Tr key={f.label}>
+              <Table.Td>{f.label}</Table.Td><Table.Td>{g(f.Tfus)}</Table.Td><Table.Td>{g(f.dHfus / 1000)}</Table.Td>
+              <Table.Td>{g(Math.exp(lnIdealSolubility(298.15, f)))}</Table.Td>
+              <Table.Td>{g(Math.exp(lnIdealSolubility(323.15, f)))}</Table.Td>
+            </Table.Tr>
+          ))}
+        </Table.Tbody>
+      </PanTable>
+      <Box>
+        <SvgPlot sig={sig} xLabel="1000 / T  [1/K]" yLabel="ln x₁" series={understandSeries} height={240} />
+        <Text size="xs" c="dimmed" mt={2}>
+          The straight line is the ideal solubility of the selected laboratory's data; it reaches ln x₁ = 0
+          at the melting point.  A point above it dissolves more than ideally (γ₁ &lt; 1), a point below it less
+          (γ₁ &gt; 1).
+        </Text>
+      </Box>
+    </Example>
+  );
+
+  // ---- Example 4: the heat-capacity term at each measured temperature ------------------------------
+  const exampleCp = (
+    <Example n={4} title={`Heat-capacity term at each measured temperature (${solvent.label})`}>
+      <OriginMark of={["reference", "page"]}
+        arithmetic="(ΔC_p/R)(T_fus/T − 1 + ln(T/T_fus)); factor = its exponential"
+        note={`Cp lines through Yang et al. 2012: crystal ${g(dcp.cpS)}, liquid ${g(dcp.cpL)} J/(mol·K) at ${g(fusion.Tfus)} K; ΔC_p = ${g(dcp.dCp)} J/(mol·K)`} />
+      <PanTable>
+        <Table.Thead><Table.Tr><Table.Th>T (K)</Table.Th><Table.Th>term added to ln x₁ⁱᵈ</Table.Th><Table.Th>factor on x₁ⁱᵈ</Table.Th></Table.Tr></Table.Thead>
+        <Table.Tbody data-dcp-table="">
+          {cpRows.map((c) => (
+            <Table.Tr key={c.T}><Table.Td>{g(c.T)}</Table.Td><Table.Td>{g(c.term)}</Table.Td><Table.Td>{g(Math.exp(c.term))}</Table.Td></Table.Tr>
+          ))}
+        </Table.Tbody>
+      </PanTable>
+    </Example>
+  );
+
+  // ---- Example 5: gamma of the four solvents -------------------------------------------------------------
+  const near = solventsNear(298.15, sFus);
+  const exampleGamma = (
+    <Example n={5} title="Activity coefficient of benzoic acid in four solvents near 298 K">
+      <OriginMark of={["reference", "page"]}
+        arithmetic="γ₁ = x₁ⁱᵈ/x₁ at the measured point nearest 298.15 K"
+        note="measured: Long et al. 2010 (one article, one method); ideal solubility and γ₁: this chapter's arithmetic" />
+      <PanTable>
+        <Table.Thead><Table.Tr>
+          <Table.Th>solvent</Table.Th><Table.Th>T (K)</Table.Th><Table.Th>x₁ measured</Table.Th>
+          <Table.Th>x₁ ideal</Table.Th><Table.Th>γ₁</Table.Th>
+        </Table.Tr></Table.Thead>
+        <Table.Tbody data-rank-table="">
+          {near.map((q) => (
+            <Table.Tr key={q.id}>
+              <Table.Td>{q.label}</Table.Td><Table.Td>{g(q.T)}</Table.Td><Table.Td>{g(q.x1)}</Table.Td>
+              <Table.Td>{g(q.xIdeal)}</Table.Td><Table.Td>{g(q.gamma1)}</Table.Td>
+            </Table.Tr>
+          ))}
+        </Table.Tbody>
+      </PanTable>
+      <Text size="xs" c="dimmed">
+        The ideal column is the same for every solvent, because the solid decides it; the order of the
+        solubilities is the reverse of the order of γ₁.  2-propanol, the fourth solvent of the article,
+        dissolves practically as much as acetone near 298 K.
+      </Text>
+      <SvgPlot sig={sig} xLabel="T  [K]" yLabel="ln γ₁" series={gammaSeries} height={220} />
+    </Example>
+  );
+
+  // ---- Example 6: the fit beside the measurement ------------------------------------------------------------
+  const exampleFit = (
+    <Example n={6} title={`Fitted pair beside the measurements (${solvent.label})`}>
+      <OriginMark of={["page", "reference", "assumption"]} assumed={`α = ${g(alpha)}; ${fusion.label}`}
+        note={`each row: the measurement of Long et al. 2010, the γ₁ it gives (step 5), the NRTL value of the fitted pair and the solubility the pair predicts`} />
+      <PanTable>
+        <Table.Thead><Table.Tr>
+          <SortTh s={sortable} k="T">T (K)</SortTh>
+          <SortTh s={sortable} k="x1">x₁ measured</SortTh>
+          <SortTh s={sortable} k="gMeas">γ₁ from data</SortTh>
+          <SortTh s={sortable} k="gModel">γ₁ NRTL</SortTh>
+          <SortTh s={sortable} k="xPred">x₁ predicted</SortTh>
+          <SortTh s={sortable} k="dev">Δx₁/x₁ (%)</SortTh>
+          <SortTh s={sortable} k="role">role</SortTh>
+        </Table.Tr></Table.Thead>
+        <Table.Tbody data-residual-table="">
+          {sortable.rows.map((x: Row) => (
+            <Table.Tr key={x.T}>
+              <Table.Td>{g(x.T)}</Table.Td><Table.Td>{g(x.x1)}</Table.Td><Table.Td>{g(x.gMeas)}</Table.Td>
+              <Table.Td>{g(x.gModel)}</Table.Td><Table.Td>{g(x.xPred)}</Table.Td><Table.Td>{g(x.dev)}</Table.Td>
+              <Table.Td>{x.role}</Table.Td>
+            </Table.Tr>
+          ))}
+        </Table.Tbody>
+      </PanTable>
+      <Text size="xs" c="dimmed">
+        Residuals that scatter about zero show that the form of the model follows the data; a run of one
+        sign shows that it cannot, whatever the parameters (cyclohexane).
+      </Text>
+    </Example>
+  );
+
+  // ---- Example 7: a solid that melts 10 K higher -----------------------------------------------------------------
+  const acetonePair = useMemo(() => computeSle({ solvent: SOLVENTS.find((v) => v.id === "acetone")!, fusion, alpha }).fit.pair,
+    [fusion, alpha]);
+  const shift = meltingShift(acetonePair, sFus);
+  const exampleShift = (
+    <Example n={7} title="Solubility in acetone of a solid that melts 10 K higher">
+      <OriginMark of={["page", "assumption"]} assumed="the acetone pair of the controls kept; ΔH_fus kept; T_fus + 10 K"
+        arithmetic="the saturation condition solved for x₁ with T_fus raised"
+        note="the pair is a property of the solvent and the solute; the melting point enters only through the ideal solubility" />
+      <Text size="sm" data-example-shift="">
+        At 298.15 K the ideal solubility changes from {g(shift.idealBefore)} to {g(shift.idealAfter)} and the
+        solubility predicted with the acetone pair from {g(shift.xBefore)} to {g(shift.xAfter)}, a fall of{" "}
+        {g(100 * (1 - shift.xAfter / shift.xBefore))} %.
+      </Text>
+    </Example>
+  );
+
+  // ---- Example 8: the other end ---------------------------------------------------------------------------------
+  const exampleEnd = (
+    <Example n={8} title={`Pairs that agree on the measurements and part elsewhere (${solvent.label})`}>
+      <OriginMark of={["page", "reference"]}
+        note={`each row fitted to measurements of Long et al. 2010 (${solvent.label}); ${g(r.Tmid)} K lies inside the data, ${g(r.Thot)} K outside`} />
+      <Box data-other-end="">
+        <PanTable>
+          <Table.Thead><Table.Tr>
+            <Table.Th>fit</Table.Th><Table.Th>in-sample rms ln γ₁</Table.Th>
+            <Table.Th>mean |Δx₁|/x₁, all points (%)</Table.Th>
+            <Table.Th>x₁ at {g(r.Tmid)} K</Table.Th><Table.Th>x₁ at {g(r.Thot)} K</Table.Th>
+            <Table.Th>γ₂^∞ at {T_OTHER_END} K</Table.Th><Table.Th>note</Table.Th>
+          </Table.Tr></Table.Thead>
+          <Table.Tbody>
+            {r.otherEnd.map((o) => (
+              <Table.Tr key={o.label}>
+                <Table.Td>{o.label}</Table.Td><Table.Td>{g(o.rms)}</Table.Td><Table.Td>{g(100 * o.aardAll)}</Table.Td>
+                <Table.Td>{g(o.xMid)}</Table.Td><Table.Td>{g(o.xHot)}</Table.Td><Table.Td>{g(Math.exp(o.lnG2inf))}</Table.Td>
+                <Table.Td>{o.split ? "two saturated liquids (liquid–liquid split); the most dilute is shown" : ""}</Table.Td>
+              </Table.Tr>
+            ))}
+          </Table.Tbody>
+        </PanTable>
+        <SvgPlot sig={sig} xLabel="x₁ (the solid's mole fraction)" yLabel={`ln γ₂ at ${T_OTHER_END} K`}
+          series={otherSeries} band={[Math.min(...xs), Math.max(...xs)]} height={240} />
+        <Text size="xs" c="dimmed" mt={2}>
+          Shaded: the composition window of the measurements.  Inside it the fits nearly agree; towards
+          x₁ = 1, the solvent dilute in the molten solid, they part.
+        </Text>
+        <Text size="sm" mt={6} data-c300-sentence="">
+          A pair obtained from solubility alone leaves the acid-rich end and the solvent's own coefficient
+          γ₂ outside what was measured.  Its residuals are in-sample for the points it was fitted to and
+          held-out for the points it only predicted (DEV.md 4c C300: a grade is labelled for what it is, and
+          a held-out residual is recorded beside the in-sample one, never in place of it); both are residuals
+          on the solvent-rich side.
+        </Text>
+      </Box>
+    </Example>
+  );
+
+  const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
+  const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
+    ({ id, title: SLE_STEPS.find((s) => s.n === n)!.title, pieces: [{ kind: "step", n }, ...after] });
+  const blocks: LessonBlock[] = [
+    { id: "fit", title: "Solubility of benzoic acid and the fitted NRTL pair", pieces: [bench(fitBench)] },
+    section("saturation", 1, bench(exampleIce)),
+    section("fusion", 2, bench(exampleFusion)),
+    section("ideal", 3, bench(exampleIdeal)),
+    section("heat-capacity", 4, bench(exampleCp)),
+    section("gamma", 5, bench(exampleGamma)),
+    section("regression", 6, bench(exampleFit)),
+    section("prediction", 7, bench(exampleShift)),
+    section("coverage", 8, bench(exampleEnd)),
+  ];
+
+  const doc: LessonDoc = {
+    form: "handbook",
+    title: "Pair parameters from the solubility of a solid",
+    question: SLE_OPENING,
+    openingNumber: (
+      <Group gap={8} wrap="wrap" align="center" data-opening-number="">
+        <Text size="sm">
+          Benzoic acid in {solvent.label}, {fusion.label}: b₁₂ = {g(r.fit.pair.b12)} K, b₂₁ = {g(r.fit.pair.b21)} K at
+          α = {g(alpha)}; in-sample rms of ln γ₁ {g(r.fit.rmsLnGamma)} over {r.train.length} points, held-out mean
+          deviation of x₁ {g(100 * aard(r.heldOut))} % over {r.held.length}.
+        </Text>
+        <OriginMark of={["page", "reference"]} note="fitted in this chapter's arithmetic to the measurements of Long et al. 2010" />
+      </Group>
+    ),
+    steps: SLE_STEPS, quiz: SLE_QUIZ, limits: SLE_LIMITS,
+    blocks,
+  };
+  return <LessonDocument tool="sle-pair" doc={doc} />;
 }
+
+export default SlePairTool;
