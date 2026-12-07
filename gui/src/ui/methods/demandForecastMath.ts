@@ -37,8 +37,8 @@
   quantity it produces is compared with the market it must come from.
 
   UNITS.  The page asks the scale of the series (units, thousands, millions)
-  and of the answer, converts through units, and refuses until both are
-  chosen, refuses a series that jumps by an order of magnitude between
+  and of the answer, converts through units, and stops until both are
+  chosen, stops on a series that jumps by an order of magnitude between
   adjacent years (a thousands/millions mix) unless the jump is confirmed,
   and warns when the plant and the forecast differ by two orders.
 
@@ -125,11 +125,11 @@ export function tQuantile(p: number, df: number): number {
 
 export interface UnitsInput {
   values: readonly number[];
-  /** the scale the series is written in, or "" while the student has not said */
+  /** the scale the series is written in, or "" while it is not stated */
   seriesScale: Scale | "";
-  /** the scale the student wants the answer in, or "" */
+  /** the scale the answer is wanted in, or "" */
   answerScale: Scale | "";
-  /** a jump this large between adjacent years is refused unless confirmed */
+  /** a jump this large between adjacent years stops the computation unless confirmed */
   jumpConfirmed: boolean;
 }
 
@@ -145,9 +145,9 @@ export const JUMP_RATIO = 10;
 export function unitsCheck(u: UnitsInput, years: readonly number[]): UnitsVerdict {
   const refusals: string[] = [];
   if (u.seriesScale === "")
-    refusals.push("Say what unit the historic series is written in (units, thousands or millions).");
+    refusals.push("The unit of the historic series (units, thousands or millions) is not stated.");
   if (u.answerScale === "")
-    refusals.push("Say what unit you want the answer in (units, thousands or millions).");
+    refusals.push("The unit of the answer (units, thousands or millions) is not stated.");
   if (u.values.some((v) => !Number.isFinite(v) || v <= 0))
     refusals.push("Every value of the series must be a positive number.");
   if (!u.jumpConfirmed) {
@@ -155,8 +155,8 @@ export function unitsCheck(u: UnitsInput, years: readonly number[]): UnitsVerdic
       const a = u.values[k - 1] ?? NaN, b = u.values[k] ?? NaN;
       if (a > 0 && b > 0 && (b / a >= JUMP_RATIO || a / b >= JUMP_RATIO)) {
         refusals.push(`The series jumps from ${a} to ${b} between ${years[k - 1]} and ${years[k]}, `
-          + `a factor of ${(b > a ? b / a : a / b).toFixed(1)}: that looks like thousands mixed with `
-          + `millions. Correct the series, or confirm the jump is real.`);
+          + `a factor of ${(b > a ? b / a : a / b).toFixed(1)}, which is the pattern of thousands mixed with `
+          + `millions. The series is corrected, or the jump is confirmed as real.`);
         break;
       }
     }
@@ -171,7 +171,7 @@ export function scaleWarnings(plantPacks: number, meanForecastPacks: number): st
     const r = plantPacks / meanForecastPacks;
     if (r >= 100 || r <= 0.01)
       w.push(`The plant's design production is ${r.toExponential(1)} times the forecast market: `
-        + "two orders of magnitude apart is the signature of a thousands/millions slip.");
+        + "two orders of magnitude apart is the pattern of a thousands/millions slip.");
   }
   return w;
 }
@@ -357,7 +357,7 @@ export function forecast(method: MethodId, inp: ForecastInputs): Forecast | null
       const raw = f.predict(year);
       market = toPacks(Math.max(raw, 0), inp.kind, inp.dddPerPack);
       if (raw < 0 && !notes.some((n) => n.startsWith("The fitted line goes below zero")))
-        notes.push("The fitted line goes below zero within the horizon; the market is floored at zero.");
+        notes.push("The fitted line goes below zero within the horizon; the market is set to zero there.");
       const hw = f.halfWidth(year, inp.level);
       lo = toPacks(Math.max(raw - hw, 0), inp.kind, inp.dddPerPack);
       hi = toPacks(Math.max(raw + hw, 0), inp.kind, inp.dddPerPack);
@@ -415,4 +415,46 @@ export function pasteBlock(f: Forecast, designPacks: number, tabletsPerPack: num
     "// system/postDict, economics { ... }",
     "streamFactor fromBatchPlan;",
   ].join("\n");
+}
+
+// ---- the engine's reading of the two declarations (chapter examples) -----------
+
+/** Lots a year the engine's batch plan makes for a declared production: the
+ *  whole lots that cover it, N = ceil(Q / B), B being the product mass of one
+ *  lot (src/postProcessing/BatchPlanPass.cpp, `pr.lotsPerYear`: the ceiling
+ *  with a relative tolerance of 1e-9 against round-off). */
+export function lotsFor(productionKg: number, lotProductKg: number): number {
+  if (!(productionKg > 0) || !(lotProductKg > 0)) return 0;
+  const ratio = productionKg / lotProductKg;
+  return Math.max(1, Math.ceil(ratio - 1e-9 * ratio));
+}
+
+/** The split of an operating year's cost of manufacture, read from two rows of
+ *  the engine's cash-flow table: the engine evaluates
+ *  COM_d(u) = 0.180 FCI + 2.73 C_OL + 1.23 u C_var (EconomicsPass.cpp,
+ *  `comAt`), linear in the production fraction u, so two years at different u
+ *  give the slope (the part that follows the production) and the intercept
+ *  (the part that does not).  Null when the two fractions coincide. */
+export function costSplit(u1: number, com1: number, u2: number, com2: number):
+  { variable: number; fixed: number } | null {
+  if (!(Math.abs(u2 - u1) > 1e-12)) return null;
+  const variable = (com2 - com1) / (u2 - u1);
+  return { variable, fixed: com1 - variable * u1 };
+}
+
+/** Present value, at the start-up instant, of the revenue a ramp-up leaves
+ *  unsold: sum over the ramp years of (1 - u_j) R / (1 + i)^j. */
+export function forgoneRevenue(fullRevenue: number, ramp: readonly number[], rate: number): number {
+  return ramp.reduce((a, u, k) => a + (1 - u) * fullRevenue / Math.pow(1 + rate, k + 1), 0);
+}
+
+/** The largest ratio between adjacent values of a series, always at least 1
+ *  (the quantity the units check compares with JUMP_RATIO). */
+export function maxAdjacentRatio(values: readonly number[]): number {
+  let m = 1;
+  for (let k = 1; k < values.length; k++) {
+    const a = values[k - 1] ?? NaN, b = values[k] ?? NaN;
+    if (a > 0 && b > 0) m = Math.max(m, b > a ? b / a : a / b);
+  }
+  return m;
 }
