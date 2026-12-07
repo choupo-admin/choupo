@@ -2368,23 +2368,12 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  plant as one example.  A NOTES page, no engine run, beside
   //  `economics-errors`.
   {
-    id: "plant-running-cost", level: "core", blurb: "Turn balances and investment into a cost of production and verdict.",
-    label: "What a plant costs to run, and when it pays",
+    id: "plant-running-cost", level: "core", blurb: "Cost of manufacture, cash flow, NPV, payback and break-even of a plant.",
+    label: "Operating cost, cash flow and break-even of a plant",
     discipline: "Process design & economics", kind: "notes",
     status: "live",
-    origins: ["page", "reference", "assumption"],
-    teaches: "How the balances and the investment of one plant become a "
-      + "verdict: the cost of production itemised (direct, indirect, fixed, "
-      + "general) with each factor a declared input and a pointer "
-      + "to the book that tabulates it, set against Choupo's three-term COM_d "
-      + "on the same bills; the crew from shifts and hours; depreciation by "
-      + "asset class against one straight line; fixed and variable costs "
-      + "and the break-even capacity; the cash flow with a discount rate "
-      + "built from components, NPV, IRR and discounted payback; a "
-      + "one-at-a-time sensitivity with elasticities; and the market "
-      + "arithmetic (price index, currency, apparent consumption, FOB and "
-      + "CIF, unit margin). Each engine statement carries the line it was "
-      + "read at, and what Choupo does not compute is said.",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "The cost of manufacture itemised and in the engine's three terms; the crew from shifts and hours; straight-line depreciation and asset classes; the cash flow with construction years, ramp-up, start-up cost and a loan; NPV, IRR and paybacks; the operating, NPV and price break-evens; one-at-a-time sensitivity and the price elasticity; price levels, currency and market arithmetic. Two bundled cases run in the browser and the engine's printed terms are set beside the chapter's relations.",
     theory: "ch:economics",
   },
   //  COMMISSIONED 2026-11-03 (DEV.md 4c C212, the market side): where to

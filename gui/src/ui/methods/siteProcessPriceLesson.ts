@@ -179,8 +179,8 @@ export const SITE_PROCESS_PRICE_STEPS: readonly LessonStep[] = [
     ],
     leadsTo: {
       tool: "plant-running-cost",
-      toolLabel: "What a plant costs to run, and when it pays",
-      stepTitle: "The market arithmetic that feeds the price and the volume",
+      toolLabel: "Operating cost, cash flow and break-even of a plant",
+      stepTitle: "Price levels, currency and market arithmetic",
       body: "The ex-factory price is the price of the running-cost page; its market step does the index, currency and unit-margin arithmetic.",
     },
   },

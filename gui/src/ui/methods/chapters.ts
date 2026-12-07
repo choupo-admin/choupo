@@ -1498,6 +1498,17 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "the-factored-estimate-every-addition-is-a-fraction-you-declare": "the-factored-estimate",
     "working-capital-three-methods-and-the-spread-printed": "working-capital",
   },
+  "plant-running-cost": {
+    // 2026-12-07 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
+    "check-your-understanding": "problems",
+    "depreciation-by-asset-class-against-one-straight-line": "depreciation-straight-line-and-asset-classes",
+    "fixed-and-variable-costs-and-the-capacity-at-which-the-plant-breaks-even": "break-even-the-operating-npv-and-price-answers",
+    "labour-by-shifts-operators-on-duty-are-not-operators-on-the-payroll": "operating-labour-crew-from-shifts-and-hours",
+    "sensitivity-which-input-moves-the-answer-and-by-how-much-per-cent": "sensitivity-one-input-at-a-time",
+    "the-cash-flow-the-discount-rate-and-what-npv-irr-and-payback-say": "cash-flow-net-present-value-internal-rate-of-return-and-payback",
+    "the-cost-of-production-line-by-line-and-choupo-s-three-term-version-of-it": "cost-of-manufacture-the-itemised-sum-and-the-three-term-form",
+    "the-market-arithmetic-that-feeds-the-price-and-the-volume": "price-levels-currency-and-market-arithmetic",
+  },
 };
 
 /** The renamed keys of one tool (old -> new); empty for a tool that renamed none. */
