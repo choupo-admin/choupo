@@ -555,6 +555,58 @@ design problem; it solves an analysis problem (forward
 simulation of a given hardware).  The design problem belongs to
 the outer driver.
 
+\subsection{The evaluation pool --- forked evaluations of a black box}\label{sec:outer-evaluation-pool}
+
+\noindent\emph{Status: the engine part is built (\file{EvaluationPool.\{H,cpp\}}); no dictionary key
+reaches it yet, so no case can use it.}
+
+\paragraph{Why a process and not a thread.}
+One evaluation of an optimiser runs the whole simulator, and the simulator keeps mutable
+state in objects an evaluation reads and writes (caches, per-unit state, announce-once
+flags, the history stream).  Threads would share them.  A forked child owns a private copy of
+the address space, so two evaluations cannot disturb each other, and the pipe is the child's only
+channel: it returns one record (\code{ok}, the objective, the constraint residuals, the failure
+kind and cause, the closure guard's key) and \code{\_exit}s.  A bare fork from a 20~MB parent
+costs 0.66~ms (measured, design note C587, M4).
+
+\paragraph{What the child does, in order.}
+(1) \code{PR\_SET\_PDEATHSIG}: a child never outlives its parent; (2) \code{/dev/null} onto
+descriptors 1 and 2, so nothing it prints reaches the parent's output, \code{std::clog} and
+\code{printf} included; (3) \code{solver::setThreadCap(childThreadCap)}, an explicit setter that
+both the parallel finite-difference Jacobian and \code{workerThreads} take the minimum with
+(0 = none; with no cap set both return what they always returned); (4) \code{RLIMIT\_CPU} when a
+limit is declared; (5) the body, the record, \code{\_exit}.  The records come back in the
+\emph{order of the list of points}, whatever finished first.
+
+\paragraph{``Failed'' against ``not carried out''.}
+Only a property of the \emph{point} may enter an optimiser's cache of failed points.
+A child that returns a record (ok or failed by the model) gives that record; one killed by
+\code{SIGSEGV}, \code{SIGFPE}, \code{SIGABRT}, \code{SIGBUS} or \code{SIGILL} is \emph{Crashed}
+and one that exhausts its declared CPU limit (\code{SIGXCPU}) is \emph{TimedOut}.  A child the
+machine removed (\code{SIGKILL}, \code{SIGTERM}, \code{SIGINT}, \code{SIGHUP}, a short record,
+a failed \code{fork}) says nothing about the point: the live children are drained and the point is
+re-run once, alone; if it ends the same way again the run stops with an error naming the point,
+the signal or \code{errno} and the available memory.  It is never counted as a failed evaluation.
+
+\paragraph{The thread cap.}
+Every thread count of a child is at most \code{childThreadCap}; so $p$ children of $c$ threads
+use $p\,c$ cores, and the parent's \code{CHOUPO\_THREADS} still binds both.  Before each launch
+the parent reads \code{MemAvailable} and starts no further child while it is under 2~GB plus one
+child's measured resident size (a notice on \code{stderr}; the wall clock changes, the results do
+not).  A process that already has more than one thread refuses to fork, by name.
+
+\paragraph{What is and is not promised.}
+Promised: the records are those the body returns, in list order, at any number of children, and
+with the pool absent (serial back end: WebAssembly, Windows, or
+\code{CHOUPO\_EVALUATION\_POOL=serial}) they are the same records.  Not promised: that a
+declared CPU limit trips at the same point on every machine (CPU time of a multi-threaded child
+depends on its cap); and with no limit declared, a child that never ends blocks the run exactly
+as an endless evaluation does today.  The pool prints nothing to \code{stdout}.
+
+Source: \file{outerDriver/EvaluationPool.\{H,cpp\}}, \file{solver/ParallelFor.\{H,cpp\}}
+(\code{setThreadCap}), \file{solver/NewtonND.cpp} (\code{jacobianThreads}); design note
+\file{docs/design/c587-parallel-mads-and-analytic-units.md}, A.3.
+
 \subsection{Recycles and tear streams}
 
 Westerberg \cite{Westerberg1979} Chapter 6 frames the recycle
