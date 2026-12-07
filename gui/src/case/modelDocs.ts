@@ -310,6 +310,7 @@ const OP_DEST: Record<string, { pdf: string; dest?: string }> = {
   poreTransport:      { pdf: "theoryGuide.pdf", dest: "sec:dspmde-model" },   // DSPM-DE pore at imposed J_v (the help index agrees, C166)
   polarisationIndex:  { pdf: "theoryGuide.pdf", dest: "sec:polarisation-multiionic" }, // Geraldes & Afonso 2007
   compactionFit:      { pdf: "theoryGuide.pdf", dest: "ch:powder-compaction" }, // Heckel, Kawakita, Ryshkewitch-Duckworth (C195)
+  stabilityCertificate: { pdf: "theoryGuide.pdf", dest: "sec:stability-certificate" }, // proven liquid stability (C550 S2b2)
   isothermEval:       { pdf: "theoryGuide.pdf", dest: "ch:adsorption" },      // the curated isotherm
   thielePellet:       { pdf: "theoryGuide.pdf", dest: "ch:thiele" },          // Thiele modulus, effectiveness
   reactionCurve:      { pdf: "theoryGuide.pdf", dest: "sec:reactioncurve" },  // open-loop identification

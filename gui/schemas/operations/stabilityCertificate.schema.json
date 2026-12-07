@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://choupo.org/schemas/operations/stabilityCertificate.schema.json",
+  "title": "stabilityCertificate operation",
+  "x-choupo": {"discipline": "Thermodynamics", "activity": "curate", "package": true},
+  "description": "Liquid-stability certificate: PROVES that a declared liquid composition has no trial composition with a tangent-plane distance below -eps (PROVEN STABLE), or exhibits one (UNSTABLE, with the composition and tm), or reports that the box budget ran out (UNDECIDED). It bounds the tangent-plane distance over boxes of the composition simplex with outward-rounded interval arithmetic and the case's NRTL; a search that finds nothing proves nothing, this does. The verdict is for the model and the parameters as stored, at (T, P), under the printed libm assumption; it is not a statement about the real mixture or about a unit that uses the phase. An ideal model, or NRTL with ternary terms, has no interval enclosure and is REFUSED by name.",
+  "type": "object",
+  "properties": {
+    "state": {
+      "type": "object",
+      "title": "Thermodynamic state",
+      "description": "The (T, P, composition) at which the liquid is certified; every component of the case needs a positive mole fraction (normalised).",
+      "properties": {
+        "T": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "title": "Temperature",
+          "unit": "K"
+        },
+        "P": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "title": "Pressure",
+          "description": "Carried so the verdict names the state it was asked at; an activity model does not depend on it.",
+          "unit": "Pa"
+        },
+        "composition": {
+          "type": "object",
+          "title": "Mole composition (Sum xi = 1)"
+        }
+      },
+      "required": [
+        "T",
+        "P",
+        "composition"
+      ]
+    },
+    "eps": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "title": "Tolerance eps",
+      "description": "PROVEN STABLE proves tm >= -eps for every trial composition and UNSTABLE exhibits tm < -eps. A declared choice, printed with every verdict; defaults to 1e-4."
+    },
+    "maxBoxes": {
+      "type": "number",
+      "minimum": 1,
+      "title": "Box budget",
+      "description": "The most boxes whose bound may be evaluated before the verdict is UNDECIDED; defaults to 200000."
+    }
+  },
+  "required": [
+    "state"
+  ],
+  "additionalProperties": false
+}

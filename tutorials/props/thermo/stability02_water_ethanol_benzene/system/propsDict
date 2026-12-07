@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  stability02_water_ethanol_benzene -- two ternary feeds, one PROVEN stable
+  and one shown UNSTABLE, on the same NRTL surface.
+
+  WHAT IT IS.  Two stabilityCertificate operations (C550 S2b2;
+  solver::certifyLiquidStability, Theory Guide sec:stability-certificate)
+  on water/ethanol/benzene at 298.15 K, 1 bar, with the catalogue NRTL pairs
+  (no ternary terms):
+    * stable    water .30, ethanol .60, benzene .10 -- the feed a search
+                (Michelsen's test) finds nothing against and therefore
+                proves nothing about; the certificate bounds tm below by
+                -eps over the whole simplex (eps 1e-4, box budget 200000);
+    * unstable  water .55, ethanol .05, benzene .40 -- inside the
+                miscibility gap of the model: the certificate exhibits a
+                composition y at which tm < -eps, with the enclosure of tm.
+  TARGET.  PROVEN STABLE for the first (the box count is printed) and
+  UNSTABLE with the point and tm for the second; each verdict is "proven
+  for the model and parameters as stored, at (T, P)", never for the real
+  mixture or for a unit that uses the phase.  The assumption on the C
+  library's exp/log (1 ulp, widened 2) is printed with every verdict.
+  SOURCE.  NRTL pairs data/standards/parameters/NRTL/ethanol-water.dat,
+  benzene-ethanol.dat, benzene-water.dat; Theory Guide
+  sec:stability-certificate.
+  RECORDED: the expected file is written from the run (C550 S2b2); the
+  architect records it.
+\*---------------------------------------------------------------------------*/
+
+operations
+(
+    {
+        name      stable;
+        type      stabilityCertificate;
+        state     { T 298.15 K;  P 1 bar;
+                    composition { water 0.30; ethanol 0.60; benzene 0.10; } }
+        eps       1e-4;
+        maxBoxes  200000;
+    }
+    {
+        name      unstable;
+        type      stabilityCertificate;
+        state     { T 298.15 K;  P 1 bar;
+                    composition { water 0.55; ethanol 0.05; benzene 0.40; } }
+        eps       1e-4;
+        maxBoxes  200000;
+    }
+);

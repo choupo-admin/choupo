@@ -64,6 +64,7 @@ License
 #include "ReactionCurve.H"
 #include "PsychrometricChart.H"
 #include "HConsistency.H"
+#include "StabilityCertificateOp.H"
 #include "IsothermEval.H"
 #include "FreezingPoint.H"
 #include "PitzerActivity.H"
@@ -243,6 +244,7 @@ void PropertyOperation::registerBuiltins()
     // state identities (dh/dT == Cp_phase, the 298 K anchor, Kirchhoff),
     // not just loci.
     reg("hConsistency", []{ return std::make_unique<HConsistency>(); });
+    reg("stabilityCertificate", []{ return std::make_unique<StabilityCertificateOp>(); });
     reg("enrtlMixedSolvent", []{ return std::make_unique<ENRTLMixedSolventOp>(); });
     reg("enrtlMultiSalt", []{ return std::make_unique<ENRTLMultiSaltOp>(); });
     // The salt-by-salt regression of Pitzer / eNRTL parameters against

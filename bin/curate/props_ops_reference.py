@@ -54,7 +54,7 @@ GROUPS = [
         "psychrometricChart", "steamTables")),
     ("Mixtures and activity", (
         "activityCoefficients", "gibbsMap", "vleConsistency",
-        "hConsistency")),
+        "hConsistency", "stabilityCertificate")),
     ("Electrolytes", (
         "speciate", "pitzerActivity", "electrolyteActivity",
         "enrtlMultiSalt", "enrtlMixedSolvent", "scalingScan", "exchange")),

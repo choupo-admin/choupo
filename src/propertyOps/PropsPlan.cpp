@@ -77,7 +77,7 @@ const std::map<std::string, OpSlots>& table()
         for (const char* ty : { "bellDelawareBench", "elementalComposition", "exergy",
                                 "flashSpec",
                                 "explainProperty", "extractionShortcut", "hConsistency",
-                                "minimumReflux", "mixingRules", "pairLookup", "componentLookup", "propertyPoint",
+                                "minimumReflux", "mixingRules", "stabilityCertificate", "pairLookup", "componentLookup", "propertyPoint",
                                 "transportBench" })
             m[ty] = {};
 
