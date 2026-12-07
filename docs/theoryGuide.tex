@@ -25011,8 +25011,8 @@ iteration per probe.
 The finish is \textbf{opt-in} (\code{StabilityStarts::secondOrder} in
 \code{src/solver/StabilityTest.H}; the result then carries the list of minima
 and the work counters, printed by \code{secondOrderWorkLine}); without it the
-test is the first-order one above, unchanged.  The liquid--liquid flash asks for it under
-\code{model tpdNewton;} (Section~\ref{sec:ll-stability-driven}).
+test is the first-order one above, unchanged.  The liquid--liquid flash asks for it by default
+(\code{model tpdNewton;}, Section~\ref{sec:ll-stability-driven}).
 
 \subsubsection*{Multi-component probing: which starting points}
 
@@ -25656,10 +25656,17 @@ equations; both forms have the same roots.  Source:
 \code{llSplit::polishEqualActivity},
 \code{src/unitOperations/flash/LiquidLiquidSplit.H}.
 
-\paragraph{The stability-driven route: \code{model tpdNewton;} (opt-in).}\label{sec:ll-stability-driven}
-The default liquid--liquid flash minimises $G$ by Nelder--Mead from several
-starts and then polishes and verifies the answer.  The word
-\code{model tpdNewton;} (with \code{phaseSet LL;}; refused for VL; with
+\paragraph{The stability-driven route: \code{model tpdNewton;} (the default).}\label{sec:ll-stability-driven}
+Since C550 S3c this route is the default of the liquid--liquid and VLLE
+flashes, decided on the measured tables of the slices before it (same
+published answers within the polish tolerance, no search evaluation on five
+of six liquid--liquid cases, twenty to forty times fewer evaluations on the
+VLLE ternaries; the VLLE binary that falls back costs about a fifth more,
+announced).  The word \code{model gibbsMinimisation;} selects the earlier
+machine, the multi-start Nelder--Mead minimisation of $G$ followed by its
+polish and verification, for teaching and comparison; \code{model
+tpdNewton;} stays accepted as the default's own name.  The default route
+(\code{phaseSet LL;}; refused for VL; with
 \code{phaseSet VLLE;} the same word replaces the three-phase search by the
 stability-driven phase addition of Section~\ref{sec:vlle-phase-addition} and
 its polish by a Newton, Section~\ref{sec:vlle-polish-newton}, and the
@@ -25796,9 +25803,9 @@ packed into the simplex): \file{vlle03\_audit\_artificial} gave $K_{A}^{\alpha}=
 or $0.04965$ for the two orders; it now agrees to $6\times10^{-7}$.
 
 \paragraph{The polish as a Newton: \code{model tpdNewton;} with \code{phaseSet VLLE;}
-(opt-in).}\label{sec:vlle-polish-newton}
+(the default; \code{model gibbsMinimisation;} keeps the restarts).}\label{sec:vlle-polish-newton}
 The five restarts cost a tenth to a fifth of the flash's objective evaluations
-and end where a simplex tires.  With \code{model tpdNewton;} the best start is
+and end where a simplex tires.  By default the best start is
 instead taken to the equal-fugacity point of the \emph{fixed} phase set
 $(V, L_\alpha, L_\beta)$ by a Newton
 (\file{LiquidLiquidSplit.H}, \code{polishEqualFugacityVLLE}).  The unknowns are

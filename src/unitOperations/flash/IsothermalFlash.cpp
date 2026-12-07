@@ -3395,9 +3395,12 @@ FlashOptions IsothermalFlash::readOptions(const DictPtr&       dict,
     //  A solve made for ANOTHER unit reads that unit's dictionary and so its
     //  word; a stream no consumer owns keeps `FlashOptions{}`.  Validation
     //  of the word stays in `solve()`.
-    if (dict->lookupWordOrDefault("model", "") == "tpdNewton"
+    //  C550 S3c: the stability-driven route is the DEFAULT of LL and VLLE
+    //  (FlashOptions::llTpdFirst = true); `model gibbsMinimisation;` is the
+    //  word that selects the Nelder-Mead minimisation first, for teaching.
+    if (dict->lookupWordOrDefault("model", "") == "gibbsMinimisation"
         && opts.phaseSet != PhaseSet::VL)
-        opts.llTpdFirst = true;
+        opts.llTpdFirst = false;
     return opts;
 }
 
@@ -3476,6 +3479,9 @@ int IsothermalFlash::solve(const DictPtr& dict,
 
         rachfordRice       K-value iteration: Rachford-Rice inside, Wegstein
                            (or direct substitution) outside on composition.
+        tpdNewton          (C550 S3c, the DEFAULT of LL and VLLE) stability
+                           test, equal-activity Newton; the minimisation only
+                           as the announced fall-back.
         gibbsMinimisation  direct minimisation of the Gibbs energy of mixing.
                            Not an optimisation of taste: for a SYMMETRIC
                            gamma-model the K-value iteration converges to the
@@ -3494,7 +3500,7 @@ int IsothermalFlash::solve(const DictPtr& dict,
     const bool reactivePkg = thermo.hasReactiveEquilibrium();
     const std::string declaredModel = dict->lookupWordOrDefault("model", "");
     const char* impliedModel =
-        (opts.phaseSet == PhaseSet::VL) ? "rachfordRice" : "gibbsMinimisation";
+        (opts.phaseSet == PhaseSet::VL) ? "rachfordRice" : "tpdNewton";
 
     if (!declaredModel.empty())
     {
@@ -3515,7 +3521,9 @@ int IsothermalFlash::solve(const DictPtr& dict,
                   " Rachford-Rice + Wegstein) | gibbsMinimisation (direct"
                   " Gibbs minimisation -- required for a liquid-liquid split,"
                   " where the K-value iteration converges to the trivial"
-                  " K = 1 saddle) | tpdNewton (liquid-liquid: the"
+                  " K = 1 saddle; selected, it runs the minimisation FIRST) |"
+                  " tpdNewton (the DEFAULT of liquid-liquid and VLLE since"
+                  " C550 S3c; liquid-liquid: the"
                   " stability test and the equal-activity Newton first,"
                   " the Gibbs minimisation only if they fail; VLLE: the"
                   " third phase added from the stability test of the"
@@ -3531,7 +3539,11 @@ int IsothermalFlash::solve(const DictPtr& dict,
                 " Newton route of the liquid-liquid split and of the"
                 " three-phase polish and needs `phaseSet LL;` or `phaseSet"
                 " VLLE;` (VL runs the K-value iteration).");
+        //  C550 S3c: `tpdNewton` is the default's own name (accepted for
+        //  the dictionaries written before it became the default);
+        //  `gibbsMinimisation` selects the minimisation-first route.
         if (declaredModel == "tpdNewton") opts.llTpdFirst = true;
+        if (declaredModel == "gibbsMinimisation") opts.llTpdFirst = false;
         if (declaredModel == "rachfordRice" && opts.phaseSet != PhaseSet::VL)
             throw std::runtime_error("flash: `model rachfordRice;` with"
                 " `phaseSet " + operDict->lookupWord("phaseSet") + ";`.  A"

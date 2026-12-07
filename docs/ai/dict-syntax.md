@@ -467,21 +467,23 @@ Gibbs surface, not about the real mixture.  It never refuses, never changes
 the answer, the regime or the exit code; printed at verbosity >= 2.  Absent
 or `no`: output byte-identical.  Theory: `sec:stability-certificate`.
 
-## `isothermalFlash` model slot: `tpdNewton` (liquid-liquid and VLLE, opt-in)
+## `isothermalFlash` model slot: `tpdNewton` (liquid-liquid and VLLE, the DEFAULT since C550 S3c)
 
-With `phaseSet LL;` the flash's default machine (`model gibbsMinimisation;`,
-implied) is a multi-start Nelder-Mead minimisation of the Gibbs energy,
-verified afterwards.  `model tpdNewton;` runs the stability-driven route
-first: the second-order tangent-plane test names the incipient phase,
+With `phaseSet LL;` or `VLLE;` the flash's default machine is `model
+tpdNewton;` (implied; the word stays accepted).  `model gibbsMinimisation;`
+selects the earlier machine, a multi-start Nelder-Mead minimisation of the
+Gibbs energy, verified afterwards, for teaching and comparison.  The default
+runs the stability-driven route first: the second-order tangent-plane test names the incipient phase,
 Rachford-Rice and successive substitution place the split, the
 equal-activity Newton solves it (with the liquids' analytic d ln gamma / d n
 when the activity model has them, forward differences otherwise), and the
 usual verification judges it.  The Nelder-Mead minimisation runs only when
 that route gives no split below the feed, and the run says so.  Refused with
-`phaseSet VL`.  A case that does not write the word is unchanged.
+`phaseSet VL`.  A case that does not write the word takes this route (C550
+S3c); `model gibbsMinimisation;` restores the earlier route byte for byte.
 Theory: `sec:ll-stability-driven`.
 
-With `phaseSet VLLE;` the same word runs a stability-driven phase addition
+With `phaseSet VLLE;` the default runs a stability-driven phase addition
 INSTEAD of the multi-start three-phase search: (LL first) tangent-plane test
 of the feed as one liquid -> liquid-liquid split from the negative-tm trial
 -> the vapour as trial phase over the pair -> the three phase fractions at

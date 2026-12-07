@@ -524,6 +524,9 @@ const SLOT_MODEL_DEST: Record<string, ModelDest> = {
   "isothermalFlash.operation.certifyLiquids":                      { guide: "theory", dest: "sec:stability-certificate" },
   "flash.operation.certifyLiquids":                                { guide: "theory", dest: "sec:stability-certificate" },
   "flash.model:tpdNewton":                                         { guide: "theory", dest: "sec:ll-stability-driven" },
+  //  C550 S3c: the stability-driven route is the default; the teaching word opens the same section.
+  "isothermalFlash.model:gibbsMinimisation":                       { guide: "theory", dest: "sec:ll-stability-driven" },
+  "flash.model:gibbsMinimisation":                                 { guide: "theory", dest: "sec:ll-stability-driven" },
   "column.model:totalReflux":                                      { guide: "theory", dest: "sec:total-reflux" },
   "column.model:rateBased":                                        { guide: "theory", dest: "sec:rateBasedSegment" },
   "column.operation.efficiency.model:AIChE":                       { guide: "theory", dest: "sec:eff-aiche" },
