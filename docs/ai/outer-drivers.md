@@ -315,7 +315,7 @@ what was read and every deviation).  Same `variables`, `objective` and
   integers stay integers); if it dominates, the poll is skipped.  Default `none`: no number
   moves.  The iteration table prints `found by search` or `found by poll`; the history gains
   `nSearch,foundBy`; the end prints search points simulated and wins.  Own rule, from memory;
-  `search quadratic` refused by name (not built).  Theory Guide `sec:mads-search`.
+  `options { search quadratic; }` (S-A4c) fits quadratic models of f and of each constraint on the cache near each centre, minimises them on the mesh, falls back to the speculative point (said); the log prints a `search:` line per iteration (model kind and points, or why none), the history gains `searchInfo` (only when the key is set), the end prints models LS/MFN/none and fallbacks.  Measured: it did NOT save simulations on optim07, HS35 or CB3 (table in `optim12_mads_search`'s header and Theory Guide `sec:mads-search`); opt-in.  Theory Guide `sec:mads-search`.
 * A constraint is relaxable: an infeasible trial point is kept while its violation is
   below a falling threshold; the end prints `ACTIVE` for constraints within 1e-3 of their
   bound.  There are NO Lagrange multipliers (use `sqp` for shadow prices on a smooth
