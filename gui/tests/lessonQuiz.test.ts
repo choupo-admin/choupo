@@ -262,7 +262,8 @@ import { SAFETY_QUIZ, SAFETY_STEPS } from "../src/ui/methods/processSafetyLesson
 import { DS_QUIZ, DS_STEPS } from "../src/ui/methods/dataSourcesLesson.js";
 import { DataSourcesTool } from "../src/ui/methods/DataSourcesTool.js";
 import { ORIGINS_QUIZ, ORIGINS_SECTIONS, PropertyOriginsTool } from "../src/ui/methods/PropertyOriginsTool.js";
-import { TRUST_QUIZ, TRUST_SECTIONS, PropertyTrustTool } from "../src/ui/methods/PropertyTrustTool.js";
+import { PropertyTrustTool } from "../src/ui/methods/PropertyTrustTool.js";
+import { TRUST_QUIZ, TRUST_STEPS } from "../src/ui/methods/propertyTrustLesson.js";
 import { PSYCHRO_QUIZ, PSYCHRO_STEPS } from "../src/ui/methods/psychroLesson.js";
 import { PUMP_QUIZ, PUMP_STEPS } from "../src/ui/methods/pumpSystemLesson.js";
 import { RAYLEIGH_QUIZ, RAYLEIGH_STEPS } from "../src/ui/methods/rayleighLesson.js";
@@ -681,7 +682,7 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
     file: "src/ui/methods/PropertyOriginsTool.tsx", tool: PropertyOriginsTool,
   },
   "property-trust": {
-    quiz: TRUST_QUIZ, quizName: "TRUST_QUIZ", lesson: TRUST_SECTIONS, lessonName: "TRUST_SECTIONS",
+    quiz: TRUST_QUIZ, quizName: "TRUST_QUIZ", lesson: TRUST_STEPS, lessonName: "TRUST_STEPS",
     file: "src/ui/methods/PropertyTrustTool.tsx", tool: PropertyTrustTool,
   },
   psychro: {
