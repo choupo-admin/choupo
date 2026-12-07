@@ -1181,7 +1181,7 @@ IsothermalFlash::solveCore(const FlashInput&    in,
             hdr << std::scientific << std::setprecision(3)
                 << (tpdFirstOk ? "LL flash: the stability-driven split did not verify"
                                : "LL flash: the Gibbs minimisation's split did not verify")
-                   " (equal-activity residual " << chk.res << ", TPD tm "
+                << " (equal-activity residual " << chk.res << ", TPD tm "
                 << chk.tmA << " / " << chk.tmB << "); restarting from the"
                    " negative-TPD trial compositions";
             std::cerr << "NOTE: " << hdr.str() << ".\n";
