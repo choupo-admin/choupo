@@ -84,6 +84,10 @@ struct Polished
     //  has them; "analytic, differences where a derivative was not finite"
     //  if an iteration fell back).
     std::string jacobian;
+    //  C550 S3v2: successive-substitution steps on K that splitFromK took
+    //  before the Newton (two ln gamma calls each); a work count, read only
+    //  by the VLLE sequence's work line.
+    int         kSteps     = 0;
 };
 
 //  C550 S3a: the liquid's activity model when it has ANALYTIC mole-number
@@ -397,8 +401,10 @@ inline Polished splitFromK(const Phase& pA, const Phase& pB, scalar T,
     };
     scalar beta = 0.5;
     sVector xA(n, 0.0), xB(n, 0.0);
+    int kSteps = 0;
     for (int it = 0; it < 100; ++it)
     {
+        ++kSteps;
         //  Rachford-Rice by bisection on (0, 1): f decreases in beta.
         if (!(rr(1.0e-12) > 0.0 && rr(1.0 - 1.0e-12) < 0.0))
         { none.reason = "no Rachford-Rice root in (0, 1) from these K-values"; return none; }
@@ -429,6 +435,7 @@ inline Polished splitFromK(const Phase& pA, const Phase& pB, scalar T,
     }
     Polished p = polishEqualActivity(pA, pB, T, z, act, beta, xA, xB, gFeed,
                                      1.0e-12, 60, analyticJacobian);
+    p.kSteps = kSteps;
     if (p.accepted
         && !(gibbsOfSplit(pA, pB, T, act, p.beta, p.xA, p.xB) < gFeed - 1.0e-10))
     {
@@ -732,6 +739,121 @@ inline PolishedVLLE polishEqualFugacityVLLE(
     out.bV = s.NV; out.bA = s.NA;
     out.y = s.y; out.xA = s.xA; out.xB = s.xB;
     return out;
+}
+
+//  ===========================================================================
+//  PHASE FRACTIONS OF THREE PHASES AT FIXED K-VALUES (C550 S3v2).
+//
+//  Michelsen & Mollerup (2007), Thermodynamic Models, 2nd ed., Ch. 11, p. 288
+//  (the fluid-phase part of eqs. 24-26, no solid former): at composition-
+//  independent fugacity coefficients the phase fractions minimise
+//
+//      Q(beta) = sum_f beta_f - sum_i z_i ln E_i,   E_i = sum_f beta_f / phi_if,
+//      dQ/d beta_f          = 1 - sum_i z_i / (E_i phi_if),               (25)
+//      d2Q/d beta_f d beta_k = sum_i z_i / (E_i^2 phi_if phi_ik),         (26)
+//
+//  a convex function; x_if = z_i / (E_i phi_if) (p. 289).  Written here with
+//  the alpha liquid as the reference, 1/phi_i = (1, K^V_i, K^B_i) for (alpha,
+//  vapour, beta), K^V_i = y_i / x^A_i and K^B_i = x^B_i / x^A_i.  Newton with
+//  the book's step rule (p. 288, iii-iv): the step is reduced so that every
+//  fraction stays positive and Q falls.  Returns false when a fraction ends
+//  below `floor` (that phase is not present at these K-values) or the
+//  iteration does not converge; the caller then has no three-phase estimate.
+//  Present condensable components only (`act`).
+//  ===========================================================================
+inline bool threePhaseFractions(const sVector& z,
+                                const std::vector<std::size_t>& act,
+                                const sVector& KV, const sVector& KB,
+                                scalar& bV, scalar& bA, scalar& bB,
+                                sVector& y, sVector& xA, sVector& xB,
+                                int& iterations, scalar floor = 1.0e-6)
+{
+    const std::size_t n = z.size();
+    scalar b[3] = { bA, bV, bB };                 // alpha, vapour, beta
+    auto kOf = [&](std::size_t f, std::size_t i) {
+        return f == 0 ? 1.0 : (f == 1 ? KV[i] : KB[i]);
+    };
+    auto qOf = [&](const scalar* bb, scalar& Q) -> bool
+    {
+        Q = bb[0] + bb[1] + bb[2];
+        for (std::size_t i : act)
+        {
+            const scalar E = bb[0] + bb[1] * KV[i] + bb[2] * KB[i];
+            if (!(E > 0.0)) return false;
+            Q -= z[i] * std::log(E);
+        }
+        return std::isfinite(Q);
+    };
+    scalar Q = 0.0;
+    if (!(b[0] > 0.0 && b[1] > 0.0 && b[2] > 0.0) || !qOf(b, Q)) return false;
+    bool conv = false;
+    iterations = 0;
+    for (int it = 0; it < 100; ++it)
+    {
+        scalar g[3] = { 1.0, 1.0, 1.0 };
+        scalar H[3][3] = { {0,0,0}, {0,0,0}, {0,0,0} };
+        for (std::size_t i : act)
+        {
+            const scalar E = b[0] + b[1] * KV[i] + b[2] * KB[i];
+            for (std::size_t f = 0; f < 3; ++f)
+            {
+                g[f] -= z[i] * kOf(f, i) / E;
+                for (std::size_t k = 0; k < 3; ++k)
+                    H[f][k] += z[i] * kOf(f, i) * kOf(k, i) / (E * E);
+            }
+        }
+        const scalar gmax = std::max({ std::abs(g[0]), std::abs(g[1]), std::abs(g[2]) });
+        if (gmax < 1.0e-12) { conv = true; break; }
+        ++iterations;
+        //  H d = g by Gaussian elimination with partial pivoting
+        scalar A[3][4];
+        for (int r = 0; r < 3; ++r) { for (int c = 0; c < 3; ++c) A[r][c] = H[r][c]; A[r][3] = g[r]; }
+        bool singular = false;
+        for (int c = 0; c < 3 && !singular; ++c)
+        {
+            int piv = c;
+            for (int r = c + 1; r < 3; ++r) if (std::abs(A[r][c]) > std::abs(A[piv][c])) piv = r;
+            if (!(std::abs(A[piv][c]) > 1.0e-300)) { singular = true; break; }
+            if (piv != c) for (int q = 0; q < 4; ++q) std::swap(A[c][q], A[piv][q]);
+            for (int r = c + 1; r < 3; ++r)
+            {
+                const scalar m = A[r][c] / A[c][c];
+                for (int q = c; q < 4; ++q) A[r][q] -= m * A[c][q];
+            }
+        }
+        if (singular) return false;
+        scalar d[3];
+        for (int r = 2; r >= 0; --r)
+        {
+            scalar sum = A[r][3];
+            for (int c = r + 1; c < 3; ++c) sum -= A[r][c] * d[c];
+            d[r] = sum / A[r][r];
+        }
+        scalar lam = 1.0;
+        for (int f = 0; f < 3; ++f)               // no fraction below a tenth of itself
+            if (d[f] > 0.0) lam = std::min(lam, 0.9 * b[f] / d[f]);
+        bool stepped = false;
+        for (int h = 0; h < 40; ++h, lam *= 0.5)
+        {
+            const scalar t[3] = { b[0] - lam * d[0], b[1] - lam * d[1], b[2] - lam * d[2] };
+            scalar Qt = 0.0;
+            if (qOf(t, Qt) && Qt <= Q)
+            { b[0] = t[0]; b[1] = t[1]; b[2] = t[2]; Q = Qt; stepped = true; break; }
+        }
+        if (!stepped) return false;
+    }
+    if (!conv) return false;
+    if (b[0] < floor || b[1] < floor || b[2] < floor) return false;
+    bA = b[0]; bV = b[1]; bB = b[2];
+    y.assign(n, 0.0); xA.assign(n, 0.0); xB.assign(n, 0.0);
+    for (std::size_t i : act)
+    {
+        const scalar E = b[0] + b[1] * KV[i] + b[2] * KB[i];
+        xA[i] = z[i] / E;
+        y [i] = KV[i] * xA[i];
+        xB[i] = KB[i] * xA[i];
+    }
+    return true;
 }
 
 //  THE LABEL RULE.  Liquid alpha is the one richer in `iA` relative to `iB`

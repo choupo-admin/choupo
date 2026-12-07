@@ -1859,7 +1859,230 @@ IsothermalFlash::solveCore(const FlashInput&    in,
         int     bestStart  = -1;
         bool    bestConv   = false;
 
-        for (std::size_t k = 0; k < starts.size(); ++k)
+        //  C550 S3v2, `model tpdNewton;`: STABILITY-DRIVEN PHASE ADDITION
+        //  instead of the multi-start search.  Michelsen & Mollerup (2007),
+        //  Thermodynamic Models, 2nd ed., Ch. 11: the phase split at a GIVEN
+        //  number of phases is a local minimisation by a second-order method
+        //  (sec. 4, pp. 289-290, eqs. 27-30); the number of phases is decided
+        //  by the stability analysis of the converged F-phase state (sec. 5,
+        //  pp. 290-291), and "a composition w with a negative tangent plane
+        //  distance ... can be utilised for generating initial estimates for
+        //  an F+1-phase calculation" (sec. 6, pp. 291-292, eqs. 33-34).  Two
+        //  routes to a two-phase state and its third phase, in this order:
+        //   LL first  (1) the tangent-plane test of the feed as one liquid,
+        //                 second-order finish (C550 S1);
+        //             (2) the liquid-liquid split from its negative-tm trial
+        //                 (llSplit::splitFromIncipientPhase);
+        //             (3) the vapour as the trial phase over that pair: the
+        //                 incipient vapour y_i ~ x_i gamma_i f_ref_i/(phi_i P)
+        //                 has tm = 1 - sum_i (...) < 0 when the sum exceeds 1;
+        //             (4) the three phase fractions at the K-values of (2)-(3)
+        //                 (llSplit::threePhaseFractions, p. 288 eqs. 25-26);
+        //   VL first  (1) the vapour-liquid flash of the feed (the VL branch);
+        //             (2) the tangent-plane test of its liquid;
+        //             (3) that liquid split in two from the negative-tm trial;
+        //                 with the vapour of (1), the three-phase estimate.
+        //  Then, either way: the equal-fugacity Newton at the fixed set (C550
+        //  S3v1) and the verification -- the root inside the search's box,
+        //  its Gibbs energy (the search's own objective) below the feed's and
+        //  not above the two-phase state's, and its alpha liquid not unstable
+        //  to a further liquid (at equal fugacities one phase's tangent plane
+        //  is every phase's, eq. 33).  A route that does not hold names
+        //  itself; when neither holds today's search runs, announced.  What
+        //  follows the search (the phase-dropping re-solves, the publication)
+        //  reads `bestV` / `bestG` and is unchanged.
+        llSplit::PolishedVLLE vlleNewton;           // C550 S3v1 (opt-in)
+        bool        seqDone = false;                // the sequence published bestV
+        std::string seqWhy, seqRoute;               // why it did not; which route did
+        int seqVlIter = 0, seqTpdSubst = 0, seqTpdGamma = 0, seqTpdDeriv = 0,
+            seqTpdNewton = 0, seqLlK = 0, seqLlNewton = 0, seqObj = 0,
+            seqRr = 0, seqStates = 0, seqDeriv = 0, seqGammaOther = 0;
+        scalar seqTm = 0.0, seqTmAfter = 0.0, seqG2 = 0.0;
+        if (opts.llTpdFirst)
+        {
+            solver::StabilityStarts so;
+            so.secondOrder = true;
+            auto tally = [&](const solver::StabilityResult& r)
+            {
+                seqTpdSubst  += r.firstOrderIterations;
+                seqTpdNewton += r.newtonIterations;
+                seqTpdGamma  += r.gammaEvaluations;
+                seqTpdDeriv  += r.derivativeEvaluations;
+            };
+            //  G/RT of one liquid x (per mole of it), the objective's reference
+            auto gLiquid = [&](const sVector& x) -> scalar
+            {
+                ++seqGammaOther;
+                const auto gX = thermo.phase(pAlpha).activityCoefficients(in.T, x);
+                scalar g = 0.0;
+                for (std::size_t i : act)
+                    g += x[i] * (std::log(std::max<scalar>(x[i], 1.0e-30))
+                               + std::log(std::max<scalar>(gX[i], 1.0e-30)));
+                return g;
+            };
+            //  the Newton from a three-phase estimate, and the verification
+            auto newtonAndVerify = [&](scalar bV0, scalar bA0, const sVector& y0,
+                                       const sVector& xA0, scalar g2,
+                                       std::string& why) -> bool
+            {
+                llSplit::PolishedVLLE nw = llSplit::polishEqualFugacityVLLE(
+                    thermo.phase(pAlpha), thermo.phase(pBeta), in.T, in.z,
+                    act, gasAct, lnPoverPsat, lnPhiVap,
+                    !realVapour && !assocVapour,
+                    bV0, bA0, y0, xA0, 1.0e-12, 60);
+                seqStates += nw.evaluations;  seqDeriv += nw.derivEvals;
+                if (!nw.accepted)
+                { why = "the three-phase Newton was not accepted (" + nw.reason + ")";
+                  return false; }
+                scalar sumYg = 0.0;
+                for (std::size_t g : gasAct) sumYg += nw.y[g];
+                sVector yc = nw.y;
+                for (std::size_t i : act) yc[i] /= (1.0 - sumYg);
+                const sVector vN = packStart(nw.bV, nw.bA, yc, nw.xA);
+                for (std::size_t q = 0; q < nVars; ++q)
+                    if (!(vN[q] >= lo[q] && vN[q] <= hi[q]))
+                    { why = "the three-phase root lies outside the search's box"
+                            " (a phase or a mole fraction below 1e-4)"; return false; }
+                const scalar gN = vlleObjective(vN);
+                ++seqObj;
+                if (!(gN < gFeed - 1.0e-10))
+                { why = "the three-phase root is not below the feed's"
+                        " single-liquid Gibbs energy"; return false; }
+                if (!(gN <= g2 + 1.0e-12))
+                { why = "the three-phase root is above the two-phase state's"
+                        " Gibbs energy"; return false; }
+                const auto st3 = solver::michelsenTPD(thermo.phase(pAlpha),
+                    in.T, in.P, nw.xA, -1.0e-3, 100, 1.0e-6, so);
+                tally(st3);
+                seqTmAfter = st3.tmMin;
+                if (st3.unstable)
+                { why = "the alpha liquid of the three-phase root is still"
+                        " unstable (a further liquid lowers G)"; return false; }
+                vlleNewton = nw;
+                seqG2 = g2;
+                bestV = vN;  bestG = gN;  bestConv = true;
+                return true;
+            };
+
+            std::string whyLL, whyVL;
+            //  ---- LL first ----
+            do
+            {
+                if (!gasAct.empty())
+                { whyLL = "a gas-only species is present"; break; }
+                const auto st = solver::michelsenTPD(thermo.phase(pAlpha),
+                    in.T, in.P, in.z, -1.0e-3, 100, 1.0e-6, so);
+                tally(st);
+                seqTm = st.tmMin;
+                if (!st.unstable)
+                { whyLL = "the feed as one liquid is not unstable"; break; }
+                llSplit::Polished ll = llSplit::splitFromIncipientPhase(
+                    thermo.phase(pAlpha), thermo.phase(pBeta), in.T, in.z, act,
+                    st.trialY, gFeed, true);
+                seqLlK += ll.kSteps;  seqLlNewton += ll.iterations;
+                if (!ll.accepted)
+                { whyLL = "the feed's split from the negative-tm trial was not"
+                          " accepted (" + ll.reason + ")"; break; }
+                llSplit::labelByHints(iA, iB, ll.beta, ll.xA, ll.xB);
+                //  the vapour as the trial phase over the pair (alpha read)
+                ++seqGammaOther;
+                const auto gX = thermo.phase(pAlpha).activityCoefficients(in.T, ll.xA);
+                sVector yI(n, 0.0), KV(n, 1.0), KB(n, 1.0);
+                scalar sI = 0.0, sK = 0.0;
+                for (std::size_t i : act)
+                { yI[i] = ll.xA[i] * gX[i] * std::exp(-lnPoverPsat[i]); sI += yI[i]; }
+                for (std::size_t i : act) yI[i] /= sI;
+                const sVector lpI = lnPhiVap(yI);
+                for (std::size_t i : act)
+                {
+                    KV[i] = gX[i] * std::exp(-lnPoverPsat[i] - lpI[i]);
+                    KB[i] = ll.xB[i] / std::max<scalar>(ll.xA[i], 1.0e-300);
+                    sK += ll.xA[i] * KV[i];
+                }
+                if (!(sK > 1.0 + 1.0e-8))
+                { whyLL = "no vapour is favourable over the feed's two liquids"
+                          " (the vapour trial's tm is not negative)"; break; }
+                scalar bV0 = 0.2, bA0 = 0.8 * (1.0 - ll.beta), bB0 = 0.8 * ll.beta;
+                sVector y0, xA0, xB0;
+                if (!llSplit::threePhaseFractions(in.z, act, KV, KB, bV0, bA0, bB0,
+                                                  y0, xA0, xB0, seqRr))
+                { whyLL = "the three phase fractions at the two-phase K-values"
+                          " leave one phase absent"; break; }
+                const scalar g2 = (1.0 - ll.beta) * gLiquid(ll.xA)
+                                + ll.beta * gLiquid(ll.xB);
+                if (newtonAndVerify(bV0, bA0, y0, xA0, g2, whyLL))
+                { seqDone = true; seqRoute = "LL first"; }
+            } while (false);
+            //  ---- VL first ----
+            if (!seqDone) do
+            {
+                FlashOptions sub = opts;
+                sub.phaseSet   = PhaseSet::VL;
+                sub.verbosity  = 0;
+                sub.llTpdFirst = false;
+                const FlashSolution vl = solveCore(in, thermo, sub);
+                seqVlIter = vl.iterations;
+                if (!vl.converged)
+                { whyVL = "the vapour-liquid flash of the feed did not converge"; break; }
+                const scalar V0 = vl.V_over_F;
+                if (!(V0 > 1.0e-4 && V0 < 1.0 - 1.0e-4))
+                { whyVL = "the vapour-liquid flash of the feed is not two-phase"; break; }
+                sVector xL(n, 0.0);               // its liquid, present condensables
+                scalar sx = 0.0;
+                for (std::size_t i : act) { xL[i] = vl.x[i]; sx += xL[i]; }
+                if (!(sx > 0.0))
+                { whyVL = "the vapour-liquid flash left no condensable liquid"; break; }
+                for (std::size_t i : act) xL[i] /= sx;
+                const auto st = solver::michelsenTPD(thermo.phase(pAlpha),
+                    in.T, in.P, xL, -1.0e-3, 100, 1.0e-6, so);
+                tally(st);
+                seqTm = st.tmMin;
+                if (!st.unstable)
+                { whyVL = "the liquid of the vapour-liquid flash is not unstable"; break; }
+                const scalar gL = gLiquid(xL);
+                scalar g2 = (1.0 - V0) * gL;
+                {
+                    const sVector lp = lnPhiVap(vl.y);
+                    for (std::size_t i : act)
+                        if (vl.y[i] > 0.0)
+                            g2 += V0 * vl.y[i] * (std::log(vl.y[i]) + lnPoverPsat[i] + lp[i]);
+                    for (std::size_t g : gasAct)
+                        if (vl.y[g] > 0.0)
+                            g2 += V0 * vl.y[g] * (std::log(vl.y[g]) + lnPoverPsat[g] + lp[g]);
+                }
+                llSplit::Polished ll = llSplit::splitFromIncipientPhase(
+                    thermo.phase(pAlpha), thermo.phase(pBeta), in.T, xL, act,
+                    st.trialY, gL, true);
+                seqLlK += ll.kSteps;  seqLlNewton += ll.iterations;
+                if (!ll.accepted)
+                { whyVL = "that liquid's split from the negative-tm trial was not"
+                          " accepted (" + ll.reason + ")"; break; }
+                llSplit::labelByHints(iA, iB, ll.beta, ll.xA, ll.xB);
+                if (newtonAndVerify(V0, (1.0 - V0) * (1.0 - ll.beta), vl.y, ll.xA,
+                                    g2, whyVL))
+                { seqDone = true; seqRoute = "VL first"; }
+            } while (false);
+            if (!seqDone)
+            {
+                seqWhy = "LL first: " + whyLL + "; VL first: " + whyVL;
+                if (opts.verbosity >= 1)
+                    std::cerr << "NOTE: VLLE flash (model tpdNewton): the"
+                                 " stability-driven phase addition did not verify ("
+                              << seqWhy << "); the multi-start Gibbs search runs"
+                                 " instead (announced).\n";
+                AdvisoryLog::instance().add("solver", "info",
+                    "isothermalFlash VLLE",
+                    "model tpdNewton: the stability-driven phase addition did not"
+                    " verify (" + seqWhy + "); the multi-start Gibbs search ran"
+                    " instead.");
+            }
+        }
+        //  one count per property call or iteration, added as they are
+        const int seqWork = seqVlIter + seqTpdSubst + seqTpdGamma + seqTpdDeriv
+                          + 2 * seqLlK + seqLlNewton + seqGammaOther + seqRr
+                          + seqStates + seqDeriv + seqObj;
+
+        for (std::size_t k = 0; !seqDone && k < starts.size(); ++k)
         {
             auto res = solver::nelderMead(vlleObjective, starts[k], lo, hi, nmo);
             totalEvals += res.evaluations;
@@ -1882,8 +2105,7 @@ IsothermalFlash::solveCore(const FlashInput&    in,
         //  tolerances the trace-component branch below already uses, so the
         //  published split is the minimum, not where one simplex tired.
         const int vlleSearchEvals = totalEvals;     // C550 S0: search count
-        llSplit::PolishedVLLE vlleNewton;           // C550 S3v1 (opt-in)
-        if (!bestV.empty())
+        if (!bestV.empty() && !seqDone)
         {
             solver::NMOptions np = nmo;
             np.maxIter           = 4000;
@@ -1971,7 +2193,44 @@ IsothermalFlash::solveCore(const FlashInput&    in,
             bestG = g0;
         }
 
-        if (opts.verbosity >= 3)
+        //  C550 S3v2: the sequence's own lines (model tpdNewton only).
+        if (opts.llTpdFirst && opts.verbosity >= 3)
+        {
+            std::cout << "VLLE flash, stability-driven phase addition (model"
+                         " tpdNewton): ";
+            if (seqDone)
+                std::cout << "verified (" << seqRoute << "), no Nelder-Mead search\n"
+                          << "  tm of the two-phase state's trial "
+                          << std::scientific << std::setprecision(3) << seqTm
+                          << "; three-phase Newton: " << vlleNewton.iterations
+                          << " iterations, max |d ln f| " << vlleNewton.residual0
+                          << " -> " << vlleNewton.residual << " ("
+                          << vlleNewton.jacobian << ")\n"
+                          << "  G/RT: two-phase state " << std::setprecision(6) << seqG2
+                          << ", three phases " << bestG << ", feed as one liquid "
+                          << gFeed << "; tm of the alpha liquid at the root "
+                          << std::setprecision(3) << seqTmAfter << "\n\n";
+            else
+                std::cout << "NOT verified (" << seqWhy
+                          << "); the multi-start search below ran\n\n";
+        }
+        if (opts.llTpdFirst && opts.verbosity >= 4)
+            std::cout << "[flash] VLLE sequence work: " << seqWork
+                      << " (stability tests " << seqTpdSubst
+                      << " substitution steps, " << seqTpdNewton
+                      << " Newton iterations, " << seqTpdGamma << " ln gamma, "
+                      << seqTpdDeriv << " derivative calls; liquid split "
+                      << seqLlK << " K steps of 2 ln gamma, " << seqLlNewton
+                      << " Newton iterations; " << seqGammaOther
+                      << " other ln gamma; phase fractions " << seqRr
+                      << " iterations; VL flash " << seqVlIter
+                      << " iterations; three-phase Newton " << seqStates
+                      << " states, " << seqDeriv
+                      << " differenced property calls; " << seqObj
+                      << " objective); " << (seqDone ? "verified, " + seqRoute
+                                                     : std::string("NOT verified"))
+                      << "\n";
+        if (opts.verbosity >= 3 && !seqDone)
         {
             std::cout << "VLLE flash via Gibbs minimisation (Nelder-Mead, "
                       << starts.size() << " multi-starts):\n"
@@ -1984,7 +2243,7 @@ IsothermalFlash::solveCore(const FlashInput&    in,
                       << "  ΔG = G_split - G_z: " << (bestG - gFeed) << "\n\n";
         }
         //  C550 S0: search and polish apart.  Verbosity >= 4 ONLY.
-        if (opts.llTpdFirst && opts.verbosity >= 3)
+        if (opts.llTpdFirst && !seqDone && opts.verbosity >= 3)
         {
             std::cout << "  equal-fugacity Newton (model tpdNewton): ";
             if (vlleNewton.accepted)
@@ -2003,7 +2262,7 @@ IsothermalFlash::solveCore(const FlashInput&    in,
                       << " evaluations (" << starts.size()
                       << " starts), polish " << (totalEvals - vlleSearchEvals)
                       << " evaluations (5 restarts of the best start)\n";
-        else if (opts.verbosity >= 4)
+        else if (opts.verbosity >= 4 && !seqDone)
             std::cout << "[flash] VLLE work: search " << vlleSearchEvals
                       << " evaluations (" << starts.size()
                       << " starts), polish " << (totalEvals - vlleSearchEvals)
