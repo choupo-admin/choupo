@@ -54,13 +54,10 @@ const LABEL_SITE = /title\s*:\s*(\{\s*text\s*:)?|<(Table\.Th|SortTh)\b|ColHeader
 /** Declared exceptions: [file, text of the line, reason].  Each is OPEN debt or
  *  a label that is not a display-unit quantity; the audit of C640 lists them. */
 const EXCEPTIONS: Array<[string, string, string]> = [
-  ["ui/plotting/GibbsMapPlot.tsx", "T [°C]", "OPEN: the Gibbs map's grid is declared in degC and bar in the case (C640 hand-back)"],
-  ["ui/plotting/GibbsMapPlot.tsx", "P [bar]", "OPEN: same grid as above"],
-  ["ui/plotting/TrajectoryPlot.tsx", "T [K]", "OPEN: the right axis mixes controller channels whose kind the engine does not publish"],
-  ["ui/PlantLayoutTables.tsx", "T (K)", "OPEN: pipe register strings are built in case/ in K and bar (shared with the layout export)"],
-  ["ui/PlantLayoutTables.tsx", "P (bar)", "OPEN: same register"],
-  ["ui/ReportsWorkspace.tsx", "Ex destroyed [kW]", "OPEN: the second-law table (C638) is kW"],
-  ["ui/ReportsWorkspace.tsx", "F (kmol/h)", "flow, not in this lint's token set"],
+  //  KEPT (C640 close-out): the right axis carries every `.SP/.PV/.MV` channel, the
+  //  large-magnitude fallback, ghost traces, reference lines and the band -- none
+  //  of which the engine tags as a temperature -- so converting would mislabel.
+  ["ui/plotting/TrajectoryPlot.tsx", "T [K]", "the right axis mixes controller channels whose kind the engine does not publish"],
 ];
 
 describe("no plot or table label hard-codes the unit of a convertible quantity", () => {
@@ -77,4 +74,30 @@ describe("no plot or table label hard-codes the unit of a convertible quantity",
       expect(hits, "hard-coded unit in a label").toEqual([]);
     });
   }
+});
+
+//  C640 close-out: the pipe register converts on screen and keeps K/bar for the export.
+import { pipeRegister } from "../src/case/layoutTables.js";
+import { DEFAULT_PREFS, flowUnitForBasis } from "../src/state/displayUnits.js";
+describe("pipe register units", () => {
+  const layout: any = { pipes: [{ stream: "S1", from: "A", to: "B", fromKind: "unit", toKind: "unit",
+    length: 10, T: 300.3, P: 2e5, F_mass: 2, vf: 0 }] };
+  it("default (export): K, bar, kg/s", () => {
+    const r = pipeRegister(layout)!;
+    expect(r.heads).toEqual({ T: "T (K)", P: "P (bar)", flow: "Flow (kg/s)" });
+    expect(r.rows[0]!.T).toBe("300.3");
+    expect(r.rows[0]!.P).toBe("2.00");
+  });
+  it("on screen: degC, kPa, kg/h", () => {
+    const r = pipeRegister(layout, { ...DEFAULT_PREFS, temperature: "degC", pressure: "kPa", flow: "kg/h" })!;
+    expect(r.heads).toEqual({ T: "T (°C)", P: "P (kPa)", flow: "Flow (kg/h)" });
+    expect(r.rows[0]!.T).toBe("27.2");
+    expect(r.rows[0]!.P).toBe("200");
+    expect(Number(r.rows[0]!.flow)).toBeCloseTo(7200, 6);
+  });
+  it("port table: each column in its basis", () => {
+    expect(flowUnitForBasis("kg/h", "molar")).toBe("kmol/h");
+    expect(flowUnitForBasis("mol/s", "molar")).toBe("mol/s");
+    expect(flowUnitForBasis("mol/s", "mass")).toBe("kg/h");
+  });
 });

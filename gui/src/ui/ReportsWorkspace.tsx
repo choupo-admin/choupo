@@ -67,7 +67,7 @@ import {
 
 import { useStore } from "../state/store.js";
 import { dutyFixed } from "../case/resultUnits.js";
-import { dutyLabel, formatDuty, formatSig, kToDisplay, paToDisplay, pressureLabel, temperatureLabel } from "../state/displayUnits.js";
+import { dutyLabel, flowLabel, flowToDisplay, flowUnitForBasis, formatDuty, formatSig, kToDisplay, kWToDisplay, paToDisplay, pressureLabel, temperatureLabel } from "../state/displayUnits.js";
 import { SortTh, useSortable } from "./SortableTable.js";
 import { massBalance } from "../case/balances.js";
 import { annualUtilitiesLine } from "../case/annualBasis.js";
@@ -509,6 +509,7 @@ const sig = (v: number, d = 4): string =>
     ? v.toExponential(d - 1) : Number(v.toPrecision(d)).toString();
 
 export function SecondLawBody({ surface }: { surface: SecondLawSurface }) {
+  const duty = useStore((s) => s.displayPrefs.duty);   // C640: exergy follows the Duty preference
   // The ledger is the ENGINE's (src/reporting/SecondLawLedger.H); the GUI
   // draws its rows and computes nothing.
   if (surface.rows.length === 0) {
@@ -526,9 +527,9 @@ export function SecondLawBody({ surface }: { surface: SecondLawSurface }) {
         <Table.Thead>
           <Table.Tr>
             <Table.Th>Unit</Table.Th><Table.Th>Type</Table.Th>
-            <Table.Th ta="right">S_gen [W/K]</Table.Th>
+            <Table.Th ta="right" title="Entropy has no display preference: always W/K">S_gen [W/K]</Table.Th>
             <Table.Th ta="right">Tolerance [W/K]</Table.Th>
-            <Table.Th ta="right">Ex destroyed [kW]</Table.Th>
+            <Table.Th ta="right">Ex destroyed [{dutyLabel(duty)}]</Table.Th>
             <Table.Th>Outcome</Table.Th>
           </Table.Tr>
         </Table.Thead>
@@ -542,7 +543,7 @@ export function SecondLawBody({ surface }: { surface: SecondLawSurface }) {
                 <Table.Td c="dimmed">{r.type}</Table.Td>
                 <Table.Td ta="right" c={colour}>{sig(r.sGenWperK)}</Table.Td>
                 <Table.Td ta="right" c="dimmed">{sig(r.toleranceWperK, 3)}</Table.Td>
-                <Table.Td ta="right">{r.exDestroyedKW === null ? "—" : sig(r.exDestroyedKW)}</Table.Td>
+                <Table.Td ta="right">{r.exDestroyedKW === null ? "—" : sig(kWToDisplay(r.exDestroyedKW, duty))}</Table.Td>
                 <Table.Td c={colour}>
                   {r.outcome === "NOT_JUDGED" ? "NOT JUDGED" : r.outcome}
                   {r.outcome !== "HOLDS" && r.reason !== "" ? ` — ${r.reason}` : ""}
@@ -1148,6 +1149,8 @@ function SheetView({ sheet, path, designFiles }: { sheet: DesignSheet; path: str
 function PortTable({ label, ports }: { label: string; ports: DesignPort[] }) {
   const dp = useStore((st) => st.displayPrefs);   // C640: T and P follow the preferences
   if (ports.length === 0) return null;
+  const uF = flowUnitForBasis(dp.flow, "molar");   // F is kmol/s in the sheet, ṁ kg/s
+  const uM = flowUnitForBasis(dp.flow, "mass");
   const cell = (v: number | undefined, f: (x: number) => string) =>
     v === undefined ? "—" : f(v);
   return (
@@ -1155,7 +1158,7 @@ function PortTable({ label, ports }: { label: string; ports: DesignPort[] }) {
       <Table.Thead><Table.Tr>
         <Table.Th>{label}</Table.Th><Table.Th>stream</Table.Th><Table.Th>bc</Table.Th>
         <Table.Th ta="right">T ({temperatureLabel(dp.temperature)})</Table.Th><Table.Th ta="right">P ({pressureLabel(dp.pressure)})</Table.Th>
-        <Table.Th ta="right">F (kmol/h)</Table.Th><Table.Th ta="right">ṁ (kg/h)</Table.Th>
+        <Table.Th ta="right">F ({flowLabel(uF)})</Table.Th><Table.Th ta="right">ṁ ({flowLabel(uM)})</Table.Th>
         <Table.Th ta="right">vf</Table.Th>
       </Table.Tr></Table.Thead>
       <Table.Tbody>
@@ -1166,8 +1169,8 @@ function PortTable({ label, ports }: { label: string; ports: DesignPort[] }) {
             <Table.Td c="dimmed">{p.bc || "—"}</Table.Td>
             <Table.Td ta="right">{cell(p.T, (x) => kToDisplay(x, dp.temperature).toFixed(2))}</Table.Td>
             <Table.Td ta="right">{cell(p.P, (x) => formatSig(paToDisplay(x, dp.pressure), 4))}</Table.Td>
-            <Table.Td ta="right">{cell(p.F, (x) => (x * 3600).toFixed(3))}</Table.Td>
-            <Table.Td ta="right">{cell(p.mdot, (x) => (x * 3600).toFixed(1))}</Table.Td>
+            <Table.Td ta="right">{cell(p.F, (x) => flowToDisplay(x, uF).toFixed(3))}</Table.Td>
+            <Table.Td ta="right">{cell(p.mdot, (x) => flowToDisplay(x, uM).toFixed(1))}</Table.Td>
             <Table.Td ta="right">{cell(p.vapourFraction, (x) => x.toFixed(3))}</Table.Td>
           </Table.Tr>
         ))}

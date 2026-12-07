@@ -128,6 +128,7 @@ import {
   formatDuty,
   formatFlow,
   formatPressure,
+  pressureLabel,
   formatSig,
   formatTemperature,
   temperatureLabel,
@@ -1198,6 +1199,7 @@ export function KpisSection({ kpis }: { kpis: { [k: string]: number } }) {
   const sig = useStore((s) => s.displayPrefs.sigFigs);
   const duty = useStore((s) => s.displayPrefs.duty);
   const tUnit = useStore((s) => s.displayPrefs.temperature);
+  const pUnit = useStore((s) => s.displayPrefs.pressure);
   const entries = Object.entries(kpis)
     // Drop the raw "Q" in W: "Q_kW" carries the same number, friendlier.
     .filter(([k]) => !(k === "Q" && "Q_kW" in kpis))
@@ -1224,6 +1226,8 @@ export function KpisSection({ kpis }: { kpis: { [k: string]: number } }) {
                     ? (kpiLabel(k, kpis) ?? k).replace("[kW]", `[${dutyLabel(duty)}]`)
                     : k === "T"
                     ? (kpiLabel(k, kpis) ?? k).replace("[K]", `[${temperatureLabel(tUnit)}]`)
+                    : k === "P"
+                    ? (kpiLabel(k, kpis) ?? k).replace("[Pa]", `[${pressureLabel(pUnit)}]`)
                     : (kpiLabel(k, kpis) ?? k)}
                 </Text>
               </Table.Td>
@@ -1233,6 +1237,7 @@ export function KpisSection({ kpis }: { kpis: { [k: string]: number } }) {
                     ? (PHASE_SET_NAMES[v] ?? formatSig(v, sig))
                   : k === "Q_kW" ? formatDuty(v, duty, sig)
                   : k === "T" ? formatTemperature(v, tUnit, sig)
+                  : k === "P" ? formatPressure(v, pUnit, sig)
                   : formatSig(v, sig)}
                 </Text>
               </Table.Td>

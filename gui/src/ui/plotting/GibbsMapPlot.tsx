@@ -44,6 +44,8 @@ License
  *  the composition table and emit the equivalent gibbsReactor dict.
  */
 import { Plot, PLOT_CONFIG, darkLayout } from "./plotly.js";
+import { useStore } from "../../state/store.js";
+import { kToDisplay, paToDisplay, pressureLabel, temperatureLabel } from "../../state/displayUnits.js";
 
 export type { GibbsMapCell, GibbsMapData } from "./gibbsMapCsv.js";
 export { parseGibbsMapCsv } from "./gibbsMapCsv.js";
@@ -66,6 +68,13 @@ export function GibbsMapPlot({ data, metricLabel, caption, window: win, kineticB
   // continuous colour scale with a colorbar legend.  This is not a limitation
   // dressed up -- it is MORE honest than a smoothed heatmap: every square is a
   // real Gibbs solve, nothing is interpolated between cells (the forum's rule).
+  //  C640: axes and hover follow the Temp / Pressure preferences.  DISPLAY only:
+  //  the case's grid (T_K, P_Pa) and the declared boxes stay as authored.
+  const prefs = useStore((s) => s.displayPrefs);
+  const tU = temperatureLabel(prefs.temperature);
+  const pU = pressureLabel(prefs.pressure);
+  const dT = (K: number) => kToDisplay(K, prefs.temperature);
+  const dP = (Pa: number) => paToDisplay(Pa, prefs.pressure);
   const okCells = data.cells.filter((c) => c.converged);
   const badCells = data.cells.filter((c) => !c.converged);
   // square size in px so the 25x25 grid tiles with a small gap (heatmap feel).
@@ -73,8 +82,8 @@ export function GibbsMapPlot({ data, metricLabel, caption, window: win, kineticB
 
   const traces: any[] = [{
     type: "scatter", mode: "markers", name: "",
-    x: okCells.map((c) => c.T_K - 273.15),
-    y: okCells.map((c) => c.P_Pa / 1e5),
+    x: okCells.map((c) => dT(c.T_K)),
+    y: okCells.map((c) => dP(c.P_Pa)),
     marker: {
       symbol: "square", size: sq,
       color: okCells.map((c) => c.metric),
@@ -85,13 +94,13 @@ export function GibbsMapPlot({ data, metricLabel, caption, window: win, kineticB
       line: { width: 0 },
     },
     customdata: okCells.map((c) => c.metric),
-    hovertemplate: "T %{x:.0f} °C · P %{y:.3g} bar<br>" + metricLabel
+    hovertemplate: `T %{x:.0f} ${tU} · P %{y:.3g} ${pU}<br>` + metricLabel
       + " = %{customdata:.4g}<br>click for the full composition<extra></extra>",
   }];
   if (badCells.length > 0) {
     traces.push({
       type: "scatter", mode: "markers",
-      x: badCells.map((c) => c.T_K - 273.15), y: badCells.map((c) => c.P_Pa / 1e5),
+      x: badCells.map((c) => dT(c.T_K)), y: badCells.map((c) => dP(c.P_Pa)),
       marker: { symbol: "x-thin", size: sq * 0.6, color: "rgba(180,180,180,0.8)", line: { width: 1.4 } },
       name: `not converged (${badCells.length})`,
       hovertemplate: "NOT CONVERGED — no value here<extra></extra>",
@@ -105,13 +114,14 @@ export function GibbsMapPlot({ data, metricLabel, caption, window: win, kineticB
     font: { size: 10, color: "#aaa" }, align: "left",
   }];
   const boxShape = (b: WindowBox, color: string, dash: string) => ({
-    type: "rect", x0: b.Tmin_C, x1: b.Tmax_C, y0: b.Pmin_bar, y1: b.Pmax_bar,
+    type: "rect", x0: dT(b.Tmin_C + 273.15), x1: dT(b.Tmax_C + 273.15),
+    y0: dP(b.Pmin_bar * 1e5), y1: dP(b.Pmax_bar * 1e5),
     line: { color, width: 1.5, dash }, fillcolor: color.replace("1)", "0.08)"),
   });
   if (win) {
     shapes.push(boxShape(win, "rgba(120,190,120,1)", "solid"));
     annotations.push({
-      text: win.label, x: (win.Tmin_C + win.Tmax_C) / 2, y: win.Pmax_bar,
+      text: win.label, x: dT((win.Tmin_C + win.Tmax_C) / 2 + 273.15), y: dP(win.Pmax_bar * 1e5),
       yanchor: "bottom", showarrow: false, font: { size: 10, color: "rgb(120,190,120)" },
     });
   }
@@ -119,7 +129,7 @@ export function GibbsMapPlot({ data, metricLabel, caption, window: win, kineticB
     shapes.push(boxShape(kineticBand, "rgba(220,150,90,1)", "dash"));
     annotations.push({
       text: kineticBand.label + " — DECLARED, NOT COMPUTED",
-      x: (kineticBand.Tmin_C + kineticBand.Tmax_C) / 2, y: kineticBand.Pmin_bar,
+      x: dT((kineticBand.Tmin_C + kineticBand.Tmax_C) / 2 + 273.15), y: dP(kineticBand.Pmin_bar * 1e5),
       yanchor: "top", showarrow: false, font: { size: 9, color: "rgb(220,150,90)" },
     });
   }
@@ -130,8 +140,8 @@ export function GibbsMapPlot({ data, metricLabel, caption, window: win, kineticB
       layout={{
         ...darkLayout, autosize: true,
         margin: { ...darkLayout.margin, t: 34, b: 84 },
-        xaxis: { ...darkLayout.xaxis, title: { text: "T [°C]" } },
-        yaxis: { ...darkLayout.yaxis, title: { text: "P [bar]" }, type: "log" },
+        xaxis: { ...darkLayout.xaxis, title: { text: `T [${tU}]` } },
+        yaxis: { ...darkLayout.yaxis, title: { text: `P [${pU}]` }, type: "log" },
         shapes, annotations, showlegend: badCells.length > 0,
         legend: { ...darkLayout.legend, orientation: "h", y: 1.06, x: 0 },
       }}

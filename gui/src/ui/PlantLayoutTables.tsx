@@ -57,6 +57,7 @@ import { IconChevronDown, IconChevronRight } from "@tabler/icons-react";
 
 import type { PlantLayout } from "../adapters/SolverAdapter.js";
 import { phaseCss, PHASE_WORDS, utilityCss } from "../case/plantLayout.js";
+import { useStore } from "../state/store.js";
 import {
   FINDINGS_CAPTION, findingRows, itemRows, layoutNotes, LEGEND_CONTROLS, LEGEND_PHASES,
   LEGEND_PIPES, LEGEND_SHAPES, PARTICLE_WORD, PIPE_REGISTER_CAPTION, pipeRegister,
@@ -118,7 +119,8 @@ export function PlantLayoutLegend({ pipes = false }: { pipes?: boolean }) {
  *  not route and why.  Every number is the engine's (the stream table's
  *  T, P and mass flow; the route's own length). */
 export function PipeRegister({ layout }: { layout: PlantLayout }) {
-  const reg = pipeRegister(layout);
+  const prefs = useStore((s) => s.displayPrefs);   // C640: the on-screen register follows the units
+  const reg = pipeRegister(layout, prefs);
   if (!reg) return null;
   return (
     <>
@@ -131,9 +133,9 @@ export function PipeRegister({ layout }: { layout: PlantLayout }) {
             <Table.Th>Stream</Table.Th>
             <Table.Th>From → to</Table.Th>
             <Table.Th>Phase</Table.Th>
-            <Table.Th ta="right">T (K)</Table.Th>
-            <Table.Th ta="right">P (bar)</Table.Th>
-            <Table.Th ta="right">Flow (kg/s)</Table.Th>
+            <Table.Th ta="right">{reg.heads.T}</Table.Th>
+            <Table.Th ta="right">{reg.heads.P}</Table.Th>
+            <Table.Th ta="right">{reg.heads.flow}</Table.Th>
             <Table.Th ta="right">Length (m)</Table.Th>
           </Table.Tr></Table.Thead>
           <Table.Tbody>
