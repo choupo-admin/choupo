@@ -1,6 +1,6 @@
 # Reference KPIs (golden master, auto-recorded by runTests --record).
 # Written 2026-12-07 by the general from a finished run of this case (scratch log sb4c/o14.out,
-# exit 0, real 3m39s), not by runTests --record; the architect records it.
+# "converged": true, PROBLEM SOLVED, real 3m39s), not by runTests --record; the architect records it.
 # units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
 # kind   name      key         expected        reltol
 stream  bottoms                F                0.0180639055016    1e-4
