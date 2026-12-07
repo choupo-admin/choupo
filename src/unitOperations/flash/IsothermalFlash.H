@@ -189,6 +189,10 @@ struct FlashOptions
     // restarts as the announced fall-back.
     bool             llTpdFirst = true;
 
+    // VL (C550 S5): `model nonsmooth;` -- the inner equation in the nonsmooth
+    // form of Watson (2018) eq. 4.26.  Default false: Rachford-Rice Newton.
+    bool             vlNonsmooth = false;
+
     // Optional sink for the per-iteration composition residual |Δx|.
     // The unit-op layer wires this to UnitOperation::recordResidual so
     // the GUI's convergence plot can show the outer-loop history.

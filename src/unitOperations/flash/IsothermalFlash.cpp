@@ -95,6 +95,65 @@ scalar dRR_dV(const sVector& z, const sVector& K, scalar V)
     return s;
 }
 
+//  ---- The NONSMOOTH VL equation (C550 S5, opt-in `model nonsmooth;`) -----
+//
+//  Watson (2018, PhD thesis, MIT, section 4.4, eq. 4.26, p. 116):
+//      mid{ alpha, -g(alpha), alpha - 1 } = 0,
+//  g the Rachford-Rice function and mid the median of three numbers.  ONE
+//  equation for all three regimes: alpha = 0 (subcooled: g(0) <= 0),
+//  alpha in (0,1) with g = 0 (two-phase), alpha = 1 (superheated: g(1) >= 0);
+//  p. 116 gives the three cases, p. 108-109 the mid operator.
+//  Here F(alpha) = mid{...} is nondecreasing, F < 0 for alpha < 0 and
+//  F > 0 for alpha > 1 (mid clamps -g into [alpha-1, alpha]), so the root
+//  lies in [0,1] and 1 + alpha (K-1) > 0 there: g has no pole.  The solve is
+//  a semismooth Newton (the generalized derivative of the median is that of
+//  the argument it selects: 1, -g', 1) kept inside a sign-bracket of F, with
+//  a bisection step when the Newton step leaves the bracket.
+struct NonsmoothVL
+{
+    scalar alpha;
+    int    iterations;
+    scalar residual;
+    bool   converged;
+};
+
+scalar midOf3(scalar a, scalar b, scalar c)
+{
+    return std::max(std::min(a, b), std::min(std::max(a, b), c));
+}
+
+NonsmoothVL solveNonsmoothVL(const sVector& z, const sVector& K,
+                             scalar alpha0, scalar tol, int maxIter)
+{
+    auto F = [&](scalar a, scalar& dF)
+    {
+        const scalar b = -RR(z, K, a), c = a - 1.0;
+        const scalar f = midOf3(a, b, c);
+        //  the selected argument's derivative: 1, -g', 1
+        dF = (f == b && b != a && b != c) ? -dRR_dV(z, K, a) : 1.0;
+        return f;
+    };
+    scalar lo = 0.0, hi = 1.0, dF = 1.0;
+    scalar a = std::min(std::max(alpha0, 0.0), 1.0);
+    NonsmoothVL out{a, 0, 0.0, false};
+    for (int it = 0; it < maxIter; ++it)
+    {
+        const scalar f = F(a, dF);
+        out.alpha = a; out.iterations = it; out.residual = std::abs(f);
+        if (!std::isfinite(f)) return out;
+        if (std::abs(f) <= tol) { out.converged = true; return out; }
+        if (f < 0.0) lo = a; else hi = a;
+        scalar an = (dF > 0.0) ? a - f / dF : 0.5 * (lo + hi);
+        if (!(an >= lo && an <= hi)) an = 0.5 * (lo + hi);
+        if (hi - lo < 1.0e-15) { out.converged = true; return out; }
+        a = an;
+    }
+    scalar d = 1.0;
+    out.residual = std::abs(F(a, d)); out.alpha = a;
+    out.converged = out.residual <= tol;
+    return out;
+}
+
 //  ---- The LIQUID+SOLID (SLE) branch -- migration S4b (2026-08-09) --------
 //
 //  A declared crystallizing SolidPhase beside ONE liquid and NO vapour is a
@@ -3014,6 +3073,14 @@ IsothermalFlash::solveCore(const FlashInput&    in,
 
         if (liquidVerdict)
         {
+            if (opts.vlNonsmooth)
+            {
+                const auto ns = solveNonsmoothVL(in.z, sol.K, 0.5, opts.tolerance, opts.maxIter);
+                sol.iterations += ns.iterations;
+                if (opts.verbosity >= 3)
+                    std::cout << "  nonsmooth mid{a, -g, a-1}: alpha = " << ns.alpha
+                              << " (" << ns.iterations << " iterations)\n";
+            }
             //  C458: never reached with a gas-only species above its trace
             //  (z > 1/kNoLiquidK makes g(V=0) > 0); a condensate holding
             //  only the cap's own trace is a liquid (ThermoPackage::
@@ -3028,6 +3095,14 @@ IsothermalFlash::solveCore(const FlashInput&    in,
         }
         if (vapourVerdict)
         {
+            if (opts.vlNonsmooth)
+            {
+                const auto ns = solveNonsmoothVL(in.z, sol.K, 0.5, opts.tolerance, opts.maxIter);
+                sol.iterations += ns.iterations;
+                if (opts.verbosity >= 3)
+                    std::cout << "  nonsmooth mid{a, -g, a-1}: alpha = " << ns.alpha
+                              << " (" << ns.iterations << " iterations)\n";
+            }
             sol.regime    = "superheated vapor";
             sol.V_over_F  = 1.0;
             sol.y         = in.z;
@@ -3072,7 +3147,38 @@ IsothermalFlash::solveCore(const FlashInput&    in,
         auto dres = [&](scalar V) { return dRR_dV(in.z, sol.K, V); };
 
         scalar V0 = (outerIt == 0) ? 0.5 : sol.V_over_F;
-        auto r = solver::newton1D(fres, dres, V0, nro);
+        solver::NRResult r;
+        if (opts.vlNonsmooth)
+        {
+            //  C550 S5: Watson eq. 4.26 in place of the bracketed Newton.
+            const auto ns = solveNonsmoothVL(in.z, sol.K, V0, opts.tolerance,
+                                             opts.maxIter);
+            r.x = ns.alpha; r.iterations = ns.iterations;
+            r.residual = ns.residual; r.converged = ns.converged;
+            if (showInner)
+                std::cout << "    nonsmooth mid{a, -g, a-1}: alpha = "
+                          << std::fixed << std::setprecision(10) << ns.alpha
+                          << ", |F| = " << std::scientific << ns.residual
+                          << ", " << ns.iterations << " iterations\n";
+        }
+        else
+            r = solver::newton1D(fres, dres, V0, nro);
+        //  The one equation also decides the boundary regimes: a root AT the
+        //  end of [0,1] is a single phase (Watson eq. 4.26, the other two
+        //  cases), named as the pre-test names it.
+        if (opts.vlNonsmooth && r.converged && (r.x == 0.0 || r.x == 1.0))
+        {
+            const bool liq = (r.x == 0.0);
+            sol.regime    = liq ? "subcooled liquid" : "superheated vapor";
+            sol.V_over_F  = r.x;
+            sol.iterations += r.iterations;
+            sol.residual  = r.residual;
+            sol.converged = true;
+            if (liq) { sol.x = in.z; sol.y.assign(n, 0.0); }
+            else     { sol.y = in.z; sol.x.assign(n, 0.0); }
+            phaseTrivial = true;
+            break;
+        }
 
         //  CONVERGENCE ON V, NOT ONLY ON g (external review R-007, DEV.md 4c
         //  C467; the architect's ruling after the first review).  The residual
@@ -3516,10 +3622,14 @@ int IsothermalFlash::solve(const DictPtr& dict,
                   " package's own announce says what it solved), or declare a"
                   " non-reactive formulation in constant/thermoPhysPropDict.");
         if (declaredModel != "rachfordRice" && declaredModel != "gibbsMinimisation"
-            && declaredModel != "tpdNewton")
+            && declaredModel != "tpdNewton" && declaredModel != "nonsmooth")
             throw std::runtime_error("flash: unknown `model " + declaredModel
                 + ";`.  Available: rachfordRice (K-value iteration:"
-                  " Rachford-Rice + Wegstein) | gibbsMinimisation (direct"
+                  " Rachford-Rice + Wegstein) | nonsmooth (vapour-liquid only: the"
+                  " Rachford-Rice function in the nonsmooth form of Watson"
+                  " 2018 eq. 4.26, one equation for subcooled, two-phase and"
+                  " superheated, solved by a semismooth Newton) |"
+                  " gibbsMinimisation (direct"
                   " Gibbs minimisation -- required for a liquid-liquid split,"
                   " where the K-value iteration converges to the trivial"
                   " K = 1 saddle; selected, it runs the minimisation FIRST) |"
@@ -3543,6 +3653,7 @@ int IsothermalFlash::solve(const DictPtr& dict,
         //  C550 S3c: `tpdNewton` is the default's own name (accepted for
         //  the dictionaries written before it became the default);
         //  `gibbsMinimisation` selects the minimisation-first route.
+        if (declaredModel == "nonsmooth") opts.vlNonsmooth = true;
         if (declaredModel == "tpdNewton") opts.llTpdFirst = true;
         if (declaredModel == "gibbsMinimisation") opts.llTpdFirst = false;
         if (declaredModel == "rachfordRice" && opts.phaseSet != PhaseSet::VL)
@@ -3554,6 +3665,10 @@ int IsothermalFlash::solve(const DictPtr& dict,
                 " satisfies every equality and is not a split.  Declare"
                 " `model gibbsMinimisation;` or drop the line (that is the"
                 " default for this phase set).");
+        if (declaredModel == "nonsmooth" && opts.phaseSet != PhaseSet::VL)
+            throw std::runtime_error("flash: `model nonsmooth;` is the"
+                " vapour-liquid equation (Watson 2018, eq. 4.26) and needs"
+                " the default `phaseSet VL;`.");
         if (declaredModel == "gibbsMinimisation" && opts.phaseSet == PhaseSet::VL)
             throw std::runtime_error("flash: `model gibbsMinimisation;` with"
                 " a VL phase set.  The Gibbs path of this unit resolves the"
