@@ -1,0 +1,123 @@
+/*---------------------------------------------------------------------------*\
+       \|/       C hemicals     | Open-source, glass-box chemical process simulator
+      \\|//      H eat-transfer | https://choupo.org
+     \\\|///     O perations    |
+      \\|//      U nits         | Copyright (C) 2026 Vítor Geraldes
+       \|/       P roperties    | Licence: GPL-3.0-or-later
+        |        O ptimization  |
+       /|\                      |
+-------------------------------------------------------------------------------
+License
+    This file is part of Choupo.
+
+    Choupo is free software: you can redistribute it and/or modify it
+    under the terms of the GNU General Public License as published
+    by the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Choupo is distributed in the hope that it will be useful, but WITHOUT
+    ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+    FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public
+    License for more details (https://www.gnu.org/licenses/gpl-3.0.html).
+
+    SPDX-License-Identifier: GPL-3.0-or-later
+
+    Credit and attribution: see AUTHORS
+    Required legal notices:  see NOTICE
+\*---------------------------------------------------------------------------*/
+
+//  ColumnSpec.H -- what a column's dictionary DECLARES, read once (C566 S4a).
+//  Reading only: no physics.  `readColumnSpec` is the head of the simultaneous
+//  solve's lookups (operation keys, condenser, specification pair, feeds, side
+//  draws) moved verbatim, and `readColumnReaction` the `reaction {}` block; each
+//  is called at the point of the orchestrator where its text used to stand, so
+//  every print and refusal keeps its place in the output.  Namespace
+//  Choupo::columnInternal.
+
+#ifndef ColumnSpec_H
+#define ColumnSpec_H
+
+#include "unitOperations/distillation/ColumnInternal.H"
+
+#include <functional>
+#include <memory>
+#include <optional>
+
+namespace Choupo
+{
+namespace columnInternal
+{
+
+//  One feed of the column as declared (stream or inline), with its resolved state.
+struct FeedRecord
+{
+    std::size_t j = 0;
+    scalar F = 0.0, q = 1.0, T = 0.0;
+    scalar P = 0.0;                        // the STREAM's pressure (C235); 0 = the column's
+    sVector z;
+    std::optional<FeedThermalState> state; // its resolution, when it is a stream
+    std::string           name = "the feed";
+    std::optional<scalar> qDeclared;       // operation.feeds.quality, cross-checked
+};
+
+enum class KaForm { vantHoff, records, formula };
+
+//  The `reaction {}` block (reactive columns only; `reactive` false = all defaults).
+struct ColumnReaction
+{
+    bool    reactive = false;
+    sVector nu;
+    std::vector<std::size_t> rxStages;
+    scalar  Ka298 = 1.0, dHrxn = 0.0;      // K_a(T) = Ka298 exp(-dHrxn/R (1/T - 1/298.15))
+    KaForm  kaForm = KaForm::vantHoff;
+    std::shared_ptr<Formula> lnKaFormula;  // `equilibrium { lnKa "..."; }`
+    scalar  kaTmin = 0.0, kaTmax = 0.0;    // its declared validity (0 = none)
+    bool    kinetic = false, adsorption = false;
+    bool    kineticExpr = false;
+    std::unique_ptr<ReactionRate> exprLaw;
+    scalar  kfA = 0.0, kfEa = 0.0, krA = 0.0, krEa = 0.0, mCatPerStage = 0.0;
+    sVector Kads;                          // adsorption equilibrium constants
+    sVector order;                         // FORWARD order (kinetic mode only)
+};
+
+struct ColumnSpec
+{
+    DictPtr operDict;
+    bool    fullMeshWord = false;
+    scalar  EmvMesh = 1.0;
+    bool    murphreeMesh = false;
+    bool    multiFeed = false;
+    DictPtr feedDict, compDict;            // null for a multi-feed column
+    scalar  P = 0.0;
+    std::size_t N = 0;
+    bool    hasR = false, hasD = false, hasBr = false, hasBu = false, specBoil = false;
+    CondenserType condenser = CondenserType::total;
+    bool    decant = false;
+    columnDecanter::Spec decSpec;
+    bool    partialCond = false, murphreeTopIsDevice = false;
+    bool    twoLiq = false;
+    scalar  R = 0.0, D = 0.0, Bspec = 0.0, boilup = 0.0;   // the declared start of R and D
+    std::vector<scalar>  Ffeed, feedLiq, feedTmol, Udraw, Wdraw;
+    std::vector<sVector> feedComp;
+    std::vector<FeedRecord> feedRecords;
+    scalar  Tf = 0.0;
+    std::size_t NF = 0;
+    sVector z;
+    std::size_t nDraws = 0;
+    ColumnReaction rx;                     // filled by readColumnReaction
+};
+
+//  decOwn: the unit's companion("condenser"); readDecanterFn: the unit's readDecanter
+//  on (operDict, name, thermo); decanterR: the unit's decanterR_.
+ColumnSpec readColumnSpec(const DictPtr& dict, const ThermoPackage& thermo, int verbosity,
+                          const UnitOperation::Companion* decOwn,
+                          const std::function<columnDecanter::Spec()>& readDecanterFn,
+                          scalar decanterR);
+
+ColumnReaction readColumnReaction(const DictPtr& dict, const ThermoPackage& thermo,
+                                  bool fullMeshWord);
+
+}   // namespace columnInternal
+}   // namespace Choupo
+
+#endif
