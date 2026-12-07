@@ -26,7 +26,7 @@
   Colours come from the theme's inks (never a hex literal).
 \*---------------------------------------------------------------------------*/
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import { Alert, Box, Group, Loader, Stack, Table, Text, Title } from "@mantine/core";
 
@@ -63,14 +63,21 @@ export interface HeteroState {
 /** The run of the bundled case, started when the section is near the screen, and its tables read. */
 export function useHeteroRun(): HeteroState {
   const [seen, setSeen] = useState(false);
-  const watch = useCallback((el: Element | null) => {
-    if (!el || seen) return;
+  //  The watched element is held in state and observed from an effect, so the
+  //  observer follows the element React actually keeps mounted and is
+  //  disconnected on unmount (a callback ref that built its own observer never
+  //  fired in the browser: the section stayed on "the run starts ...").
+  const [el, setEl] = useState<Element | null>(null);
+  const watch = useCallback((node: Element | null) => { if (node) setEl(node); }, []);
+  useEffect(() => {
+    if (seen || !el) return;
     if (typeof IntersectionObserver === "undefined") { setSeen(true); return; }
     const io = new IntersectionObserver((es) => {
       if (es.some((e) => e.isIntersecting)) { setSeen(true); io.disconnect(); }
     }, { rootMargin: "600px" });
     io.observe(el);
-  }, [seen]);
+    return () => io.disconnect();
+  }, [el, seen]);
   const r = useMethodRun(seen ? RCM_HETERO_WITNESS : null, [], "heterogeneous", "choupoSolve");
   const run = useMemo(() => {
     const res = r.result;
