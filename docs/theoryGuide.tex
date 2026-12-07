@@ -25436,9 +25436,15 @@ byte for byte what it was.  Measured on the six shipped liquid--liquid cases
 streams equal the default's to the 12 digits printed; the search evaluations
 fall from 277--1629 to 0 on all six; but the route's first split is a
 stationary point that fails the verification on two cases
-(\code{vlle06\_benzene\_water\_ll\_298}, tm $-8.7\times10^{-2}$, which then pays
-1371 Nelder--Mead evaluations; \code{vlle08\_ll\_local\_minimum\_witness}, tm
-$-3.97\times10^{-2}$, 2863 as before).  Source:
+(\code{vlle06\_benzene\_water\_ll\_298}, tm $-8.7\times10^{-2}$;
+\code{vlle08\_ll\_local\_minimum\_witness}, tm $-3.97\times10^{-2}$).  Before
+the Nelder--Mead restart, the route is restarted once from the verification's
+own negative-TPD trial compositions, the two outer trials taken together (the
+feed projected between them gives the fraction, so both liquids lie outside
+the unstable middle) and then each trial as either liquid; this is announced
+and the restart runs the Nelder--Mead seeds only if it verified nothing.  It
+verifies the split of \code{vlle06} (0 restart evaluations instead of 1371);
+\code{vlle08} still pays its 2863.  Source:
 \code{src/unitOperations/flash/IsothermalFlash.cpp}, \code{LiquidLiquidSplit.H}.
 
 \subsection*{Beyond two liquids: VLLE (delivered)}
