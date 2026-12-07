@@ -93,7 +93,12 @@ Description
       * Poll size Delta and mesh size delta = min(Delta, Delta^2) as in
         Algorithm 2.1.
       * Search step: EMPTY (no search points; stated, not implied).
-      * Opportunistic poll: the first dominating trial ends the poll.
+      * Opportunistic poll: the first dominating trial ends the poll.  With
+        `block` b > 1 the poll list (primary poll, then the secondary
+        centre's reduced poll) is consumed in blocks of b consecutive points;
+        the block's results enter the cache and are classified in LIST order,
+        and a dominating point in a block drops the rest of the list.  b = 1
+        is the line above, point for point.
       * Secondary centre polled with +/- the first direction only (the
         reduced poll); rho = 0 (own choice; the notes call it a trigger).
       * Bounds by PROJECTION onto the box (a trial point is clipped to
@@ -139,6 +144,12 @@ struct MADSResponse
 };
 using MADSEvaluator = std::function<MADSResponse(const sVector&)>;
 
+//  A BLOCK of points handed over together; the answer has one response per
+//  point, in the same order.  The evaluator may compute them in any order or
+//  in parallel: the algorithm reads the answers in LIST order only (C587 A.4).
+using MADSBlockEvaluator =
+    std::function<std::vector<MADSResponse>(const std::vector<sVector>&)>;
+
 struct MADSTrace
 {
     int         iteration = 0;
@@ -166,6 +177,13 @@ struct MADSOptions
     int     maxEval      = 2000;
     int     seed         = 0;       // Halton index offset
     std::vector<bool> isInt;        // empty = all continuous
+    int     block        = 1;       // poll points handed to the evaluator together
+                                    //   (1 = today's opportunistic poll, point for point;
+                                    //   >= 2n+2 = a complete poll)
+    MADSBlockEvaluator evalBlock;   // null: the one-point evaluator, in list order
+    //  The search step (C587 A.5).  Only `none` is built (S-A2); the other
+    //  two are refused by name until their slice lands.
+    enum class Search { none, speculative, quadratic } search = Search::none;
     std::function<void(const MADSTrace&)> onIter;
 };
 
@@ -193,7 +211,9 @@ MADSResult mads(const MADSEvaluator& eval,
                 const MADSOptions& opts);
 
 //  Glass-box self-check, run before every MADS run: HS35 and CB3 against
-//  their published optima.  Returns the worst |f - f*|; throws
+//  their published optima, and checks the BLOCK contract: block 1 through the
+//  block evaluator equals the one-point path, and block 4 evaluated by
+//  parallelFor at 1 and at 4 threads gives the identical history.  Returns the worst |f - f*|; throws
 //  std::runtime_error on a miss (a merge-blocking gate, as verifySQP).
 scalar verifyMADS(int verbosity = 0);
 

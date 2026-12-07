@@ -19929,6 +19929,43 @@ $f=\max\{x_1^4+x_2^2,\;(2-x_1)^2+(2-x_2)^2,\;2e^{-x_1+x_2}\}$, nonsmooth
 \cite{HANSOcmp}.  It also checks that two runs with the same seed are
 identical.
 
+\subsection{Evaluating the poll in blocks}\label{sec:mads-block}
+When one simulation is expensive, the poll can hand several trial points
+to the evaluator together.  \code{solver::mads} consumes the poll as ONE
+ordered list --- the primary centre's $2n$ points (direction $j=0,\dots,n-1$,
+sign $+$ then $-$), then the secondary centre's reduced poll --- fixed
+before any of it is evaluated, in blocks of $b$ consecutive points
+(\code{MADSOptions::block}, default $b=1$):
+\begin{itemize}
+\item a point already in the cache, or equal to an earlier point of the same
+  block, is not sent; it is counted as a cache hit, in list order;
+\item a block is cut to the evaluations the budget still allows, and when the
+  budget is reached the list stops being consumed (later points are neither
+  looked up nor counted);
+\item the block's results enter the cache and are classified in LIST order,
+  whatever the order in which the evaluator computed them;
+\item if any point of the block dominated the incumbent, the rest of the list
+  is dropped.
+\end{itemize}
+With $b=1$ this is the opportunistic poll of §\ref{sec:mads-poll}, point for
+point (same history, same \code{cached} column, same cache hits).  With
+$b\ge 2n+2$ it is a complete poll.  A larger $b$ spends \emph{more}
+simulations per iteration and waits for \emph{fewer} rounds: both are
+reported.  The incumbents and the barrier threshold are recomputed from the
+whole cache, a tie in $f$ keeping the entry inserted first, so the outcome
+depends on $b$ and on the list --- never on the number of threads that
+computed the block.  The search step that precedes the poll in each
+iteration is empty here; when it is added its points will form their own
+block, whatever $b$ is.
+
+The self-check (§\ref{sec:mads-selfcheck}) proves the contract on its two
+problems every run: block 1 through the block evaluator equals the one-point
+path, and block 4 evaluated by \code{parallelFor} on 1 and on 4 threads gives
+the identical iteration history and optimum.  The source is the design note
+\code{docs/design/c587-parallel-mads-and-analytic-units.md}, §A.4; the
+mathematics is unchanged from the progressive-barrier variant above, only
+the order in which trial points are \emph{evaluated} changes.
+
 \paragraph{Power and limit.} \textbf{Power:} no gradient, so a table, a
 regime switch or an integer does not break it; constraints through the
 progressive barrier; integers native.  \textbf{Limit:} more simulations
