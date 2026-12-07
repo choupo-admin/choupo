@@ -49,6 +49,7 @@ Description
 #include <cstdlib>
 #include <cstring>
 #include <deque>
+#include <filesystem>
 #include <fstream>
 #include <iostream>
 #include <map>
@@ -271,8 +272,33 @@ void writeAll(int fd, const std::string& s)
     }
 }
 
+//  A CHILD WRITES NOTHING TO THE CASE DIRECTORY (design A.3).  The report
+//  writers (sizing, pinch, economics, ...) open "reports/..." relative to the
+//  working directory and the engine offers no write switch, so the child works
+//  in a private directory whose entries are symlinks to every entry of the case
+//  directory except `reports`; reads go through the links, every write lands
+//  in the private `reports`, which the parent removes with the whole root.
+//  False only if that directory could not be built.
+bool enterScratch(const std::string& root, std::size_t index,
+                  const std::vector<std::filesystem::path>& entries)
+{
+    namespace fs = std::filesystem;
+    std::error_code ec;
+    const fs::path dir = fs::path(root) / std::to_string(index);
+    fs::create_directories(dir, ec);
+    if (ec) return false;
+    for (const auto& e : entries)
+    {
+        fs::create_symlink(e, dir / e.filename(), ec);
+        if (ec) return false;
+    }
+    return ::chdir(dir.c_str()) == 0;
+}
+
 [[noreturn]] void childMain(int wfd, const EvaluationPool::Options& o, const sVector& x,
-                            const std::function<EvalRecord(const sVector&)>& body)
+                            const std::function<EvalRecord(const sVector&)>& body,
+                            const std::string& scratchRoot, std::size_t index,
+                            const std::vector<std::filesystem::path>& entries)
 {
 #if defined(__linux__)
     ::prctl(PR_SET_PDEATHSIG, SIGKILL);                                   // 1
@@ -295,7 +321,16 @@ void writeAll(int fd, const std::string& s)
         struct rlimit rl{s, s + 2};
         ::setrlimit(RLIMIT_CPU, &rl);
     }
-    EvalRecord r;                                                         // 5
+    const bool isolated = enterScratch(scratchRoot, index, entries);      // 5
+    EvalRecord r;
+    if (!isolated)       // no private directory: write nothing at all rather than race
+    {
+        r.ok = false;
+        r.cause = "the child could not build its private working directory";
+        writeAll(wfd, encode(r));
+        ::close(wfd);
+        ::_exit(0);
+    }
     try { r = body(x); }
     catch (const std::exception& e)
     {
@@ -410,6 +445,26 @@ std::vector<EvalRecord> EvaluationPool::run(
             + " threads (/proc/self/status); a fork would copy locks held by threads"
               " that do not exist in the child");
 
+    //  The children's private working directories (see enterScratch).
+    namespace fs = std::filesystem;
+    struct ScratchRoot
+    {
+        std::string path;
+        ~ScratchRoot() { if (!path.empty()) { std::error_code ec; fs::remove_all(path, ec); } }
+    } scratch;
+    std::vector<fs::path> caseEntries;
+    {
+        std::error_code ec;
+        const fs::path cwd = fs::current_path(ec);
+        std::string tmpl = (fs::temp_directory_path(ec) / "choupo-pool-XXXXXX").string();
+        if (ec || !::mkdtemp(&tmpl[0]))
+            throw std::runtime_error("EvaluationPool: cannot create the children's private"
+                                     " working directory root under " + tmpl);
+        scratch.path = tmpl;
+        for (const auto& e : fs::directory_iterator(cwd, ec))
+            if (e.path().filename() != "reports") caseEntries.push_back(e.path());
+    }
+
     SignalScope signals;
     struct Reaper                                   // children left over by a throw
     {
@@ -463,7 +518,7 @@ std::vector<EvalRecord> EvaluationPool::run(
             ::close(fds[0]);
             // Close the read ends of the siblings this child inherited.
             for (const auto& c : live) ::close(c.fd);
-            childMain(fds[1], opts_, xs[index], body);
+            childMain(fds[1], opts_, xs[index], body, scratch.path, index, caseEntries);
         }
         ::close(fds[1]);                            // the parent's copy of the write end
         Child c;
