@@ -25011,10 +25011,8 @@ iteration per probe.
 The finish is \textbf{opt-in} (\code{StabilityStarts::secondOrder} in
 \code{src/solver/StabilityTest.H}; the result then carries the list of minima
 and the work counters, printed by \code{secondOrderWorkLine}); without it the
-test is the first-order one above, unchanged.  Until the liquid--liquid flash
-carries its own dictionary word for it, the environment variable
-\code{CHOUPO\_TPD\_SECOND\_ORDER} turns it on for a whole run as a measurement
-switch (the value \code{trace} prints each call's work line to stderr).
+test is the first-order one above, unchanged.  The liquid--liquid flash asks for it under
+\code{model tpdNewton;} (Section~\ref{sec:ll-stability-driven}).
 
 \subsubsection*{Multi-component probing: which starting points}
 
@@ -25403,6 +25401,45 @@ numpy Newton).  Validity: the choice changes the conditioning, not the
 equations; both forms have the same roots.  Source:
 \code{llSplit::polishEqualActivity},
 \code{src/unitOperations/flash/LiquidLiquidSplit.H}.
+
+\paragraph{The stability-driven route: \code{model tpdNewton;} (opt-in).}\label{sec:ll-stability-driven}
+The default liquid--liquid flash minimises $G$ by Nelder--Mead from several
+starts and then polishes and verifies the answer.  The word
+\code{model tpdNewton;} (with \code{phaseSet LL;}; refused for VL and VLLE)
+runs Michelsen's own sequence first and falls back to the minimisation only
+when it fails:
+\begin{enumerate}
+\item the tangent-plane test of Section~\ref{sec:tpd-second-order}, finished
+  at second order, names the incipient phase $w$;
+\item $K_i=\gamma_i(z)/\gamma_i(w)$, Rachford--Rice for $\beta$, successive
+  substitution on $K_i=\gamma_{\alpha,i}/\gamma_{\beta,i}$
+  (\code{llSplit::splitFromIncipientPhase});
+\item the equal-activity Newton of Section~\ref{sec:ll-minor-unknown}.  With
+  the word, its Jacobian is analytic when both liquids' activity model has
+  $\partial\ln\gamma_i/\partial n_k$ (NRTL, UNIQUAC, Wilson, UNIFAC); with
+  $x_{M,i}=(z_i-\beta x_{m,i})/(1-\beta)$,
+  $\partial x_{M,i}/\partial x_{m,k}=-\delta_{ik}\beta/(1-\beta)$,
+  $\partial x_{M,i}/\partial\beta=(z_i-x_{m,i})/(1-\beta)^2$ and
+  $\partial\ln\gamma_i/\partial x_k=M_{ik}/\sum x$ (degree-0 models), so
+  $\partial f_i/\partial x_{m,k}=-\tfrac{\beta}{1-\beta}\bigl(\delta_{ik}/x_{M,i}
+  +\partial\ln\gamma^{M}_i/\partial x_k\bigr)-\delta_{ik}/x_{m,i}-\partial\ln\gamma^{m}_i/\partial x_k$
+  and the $\beta$ column follows by the chain rule.  Other models, or a
+  non-finite derivative, use forward differences; the round table names which;
+\item the verification of Section~\ref{sec:ll-verified}, unchanged.
+\end{enumerate}
+A split that fails the verification, or no split from the route, runs the
+Nelder--Mead minimisation (and the restart of Section~\ref{sec:ll-verified}),
+announced on \code{stderr}.  The log prints a three-line round table (the test,
+the Newton with its Jacobian, the verification).  Without the word the flash is
+byte for byte what it was.  Measured on the six shipped liquid--liquid cases
+(old tree against new, same machine, laptop under load): the published
+streams equal the default's to the 12 digits printed; the search evaluations
+fall from 277--1629 to 0 on all six; but the route's first split is a
+stationary point that fails the verification on two cases
+(\code{vlle06\_benzene\_water\_ll\_298}, tm $-8.7\times10^{-2}$, which then pays
+1371 Nelder--Mead evaluations; \code{vlle08\_ll\_local\_minimum\_witness}, tm
+$-3.97\times10^{-2}$, 2863 as before).  Source:
+\code{src/unitOperations/flash/IsothermalFlash.cpp}, \code{LiquidLiquidSplit.H}.
 
 \subsection*{Beyond two liquids: VLLE (delivered)}
 
