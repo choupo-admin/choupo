@@ -555,7 +555,7 @@ export function LeastSquaresTool(): JSX.Element {
             <Badge variant="outline">condition estimate {sci(diag["cond_JtJ"] ?? NaN, 2)}</Badge>
             <Badge variant="outline">max |correlation| {fmt(diag["max_abs_corr"] ?? NaN, 6)}</Badge>
           </Group>
-          <Text size="sm">
+          <Text size="sm" component="div">
             The engine's limits are a condition estimate of 1e8 and a correlation of modulus 0.999.{" "}
             {Number.isFinite(spread) && (
               <>

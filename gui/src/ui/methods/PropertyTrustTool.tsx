@@ -139,7 +139,6 @@ export function PropertyTrustTool(): JSX.Element {
         Vapour pressure of thirteen pure-component records at the temperature each record declares as its normal
         boiling point, 1 atm, evaluated by the engine from the record's own correlation (Pa divided by 101 325 Pa).
         The residual r of section 1 is printed in per cent; a value above {FLAG_PCT} per cent in magnitude is bold.
-        The result of the engine is a table, and a table is drawn.
       </Text>
       <OriginMark of={["engine", "page", "reference"]} run={liveLadder}
         note="P_sat at each record's declared T_b is the engine's run; the T_b are the records' declared values, typed in the case; r = P_sat/P_atm − 1 is computed on this page" />
