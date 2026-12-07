@@ -1656,6 +1656,20 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "the-held-out-test-other-points-and-how-independent-they-are": "held-out-error",
     "the-verdict-in-context": "acceptance-band-and-verdict",
   },
+  "least-squares": {
+    // 2026-12-07 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
+    "a-different-question-from-every-other-solver-in-this-simulator": "sum-of-squared-residuals",
+    "check-your-understanding": "problems",
+    "gauss-newton-pretend-the-model-is-linear-and-it-becomes-one-solve": "normal-equations-of-the-gauss-newton-step",
+    "identifiability-is-a-different-question-and-this-fit-passes-it": "identifiability-of-the-parameters",
+    "levenberg-marquardt-one-number-that-slides-between-two-methods": "levenberg-marquardt-damping",
+    "the-jacobian-is-finite-differenced-and-here-that-is-the-honest-default": "finite-difference-jacobian",
+    "the-order-is-band-partition-fit-verdict-and-it-is-enforced-by-data-flow": "held-out-deviation-and-acceptance-band",
+    "the-search-watched-running": "sum-of-squared-residuals",
+    "the-verdict-and-the-band-it-is-a-judgement-against": "held-out-deviation-and-acceptance-band",
+    "what-survives-the-run-and-what-a-reader-months-later-can-check": "record-of-a-fitted-parameter",
+    "why-squares-and-what-choosing-them-quietly-assumes": "weighting-and-the-error-model",
+  },
 };
 
 /** The renamed keys of one tool (old -> new); empty for a tool that renamed none. */

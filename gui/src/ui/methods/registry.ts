@@ -1897,20 +1897,12 @@ export const METHOD_TOOLS: MethodTool[] = [
     theory: "sec:ip-barrier",
   },
   {
-    id: "least-squares", level: "core", blurb: "See what a fitted parameter is worth, and when it is not.",
+    id: "least-squares", level: "core", blurb: "Fitted parameters: Levenberg-Marquardt, covariance, intervals, held-out verdict.",
     label: "Least squares: what a fitted parameter is worth",
     discipline: "Property data & parameters", kind: "construction",
     status: "live",
-    origins: ["engine", "reference", "assumption"],
-    teaches: "That Levenberg-Marquardt is the easy half.  Watch the damping "
-      + "being repriced up and down on a real NRTL fit -- and then meet the "
-      + "apparatus that makes the answer worth quoting: three measurements "
-      + "withheld from the fitter by data flow rather than by rule, an "
-      + "acceptance band declared with its reason BEFORE anything was "
-      + "fitted, and a verdict published as a WORD.  Turn the band and watch "
-      + "that word change while the residual does not move -- which is "
-      + "exactly why a real curation declares it first.  The same run is "
-      + "`validated` and NOT individually identifiable at once.",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "Parameter estimation by least squares as the engine's fitParameters carries it out: the sum of squares and its weighting, the normal equations, the Levenberg-Marquardt damping and its update, the finite-difference Jacobian, the covariance and interval of each parameter derived, identifiability, and the held-out deviation judged against a band declared before the fit. Eight worked examples on one live run; six numerical problems with answers.",
     theory: "ch:lm",
   },
   //  COMMISSIONED 2026-09-27 (C15): how the Gibbs reactor SOLVES, not what it

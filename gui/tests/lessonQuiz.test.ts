@@ -611,6 +611,7 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "least-squares": {
     quiz: LS_QUIZ, quizName: "LS_QUIZ", lesson: LS_STEPS, lessonName: "LS_STEPS",
     file: "src/ui/methods/LeastSquaresTool.tsx", tool: LeastSquaresTool,
+    maxQuestions: { n: 12, why: "C535 handbook chapter: the six questions of the earlier page keep their ids, six numerical problems (reduced sum, interval, held-out deviation and verdict, damping history, finite-difference step, damped step) are added with their answers" },
   },
   "control-valve": {
     quiz: CV_QUIZ, quizName: "CV_QUIZ", lesson: CV_STEPS, lessonName: "CV_STEPS",
