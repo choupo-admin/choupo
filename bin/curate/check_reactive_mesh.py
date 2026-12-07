@@ -48,6 +48,16 @@ MTBE, 15 stages, partial condenser, reactive stages 6-10):
       total condenser with bottomsRate/boilupRatio, and a reacting species with no
       formation datum.  (The kinetic form under the full MESH was refused here
       until C233 built it; `check_kinetic_mesh` owns it now.)
+  (i) THE CLOSED-FORM ln x TERM AUDITED (C566 S9a, ruling g): the binary, under
+      CHOUPO_COLUMN_LNQ_AUDIT=1, prints per phase the worst departure of its Jacobian
+      row (closed-form nu/x term + finite differences of the rest) from a central
+      difference of the WHOLE row with a step of 1e-4 of the fraction itself (the one
+      reference that resolves nu/x at an exhausted reactant).  On column05
+      (simultaneous) and column19 (full MESH) the line is printed at the first
+      accepted K_a step and at the converged profile and must read below 1e-6 of the
+      row's largest entry (measured 3.2e-9 and 3.6e-9).  A second arm plants a wrong
+      factor on nu/x (CHOUPO_COLUMN_LNQ_SABOTAGE=1, x1.02) and the audit must see it
+      (measured 2e-2) -- a gate that cannot see the planted factor is not a gate.
   (g) SOURCE: the C169 refusal sentence is gone, the extents and the mole
       change are in the full-MESH rows, and the energy rows carry no
       reaction-heat term.
@@ -95,8 +105,10 @@ def strip_comments(text):
     return re.sub(r"//[^\n]*", "", text)
 
 
-def run(case: Path):
+def run(case: Path, extra_env=None):
     env = dict(os.environ, CHOUPO_HOME=str(ROOT))
+    if extra_env:
+        env.update(extra_env)
     p = subprocess.run([str(ROOT / "choupoSolve"), "."], cwd=str(case),
                        env=env, capture_output=True, text=True, timeout=900)
     return p.returncode, p.stdout + p.stderr
@@ -460,6 +472,40 @@ def main():
                      % (res["simultaneous"], res["fullMESH"]))
             print("  (h) column05 (Sum nu = 0 esterification): conversion %.4f under simultaneous, %.4f under fullMESH"
                   % (res["simultaneous"], res["fullMESH"]))
+
+        # ---------------------------------------------------------------- (i)
+        AUD = re.compile(r"\[audit\] (.+?) equilibrium row.*?max difference (\S+) of the row's largest entry")
+        AUDIT_TOL, SEEN_FLOOR = 1.0e-6, 1.0e-3
+        arms = (("column05", ROOT / "tutorials" / "steady" / "distillation" / "column05_reactive_methylacetate",
+                 ("CMO MESH (first K_a step)", "CMO MESH")),
+                ("column19", CASE, ("full MESH (first K_a step)", "full MESH")))
+        for label, src_case, tags in arms:
+            for sabotage in (False, True):
+                d = tmp / ("audit_%s_%s" % (label, "sab" if sabotage else "ok"))
+                case_records.copytree(src_case, d, ignore=shutil.ignore_patterns("reports", "converged", "iterations"))
+                envx = {"CHOUPO_COLUMN_LNQ_AUDIT": "1"}
+                if sabotage:
+                    envx["CHOUPO_COLUMN_LNQ_SABOTAGE"] = "1"
+                rca, outa = run(d, envx)
+                seen = {m.group(1): float(m.group(2)) for m in AUD.finditer(outa)}
+                if rca != 0:
+                    fail("(i) %s did not run under the audit (exit %d)" % (label, rca))
+                    continue
+                if sabotage and "SABOTAGED closed-form ln x term" not in outa:
+                    fail("(i) %s: the sabotage switch did not announce itself" % label)
+                for tag in tags:
+                    if tag not in seen:
+                        fail("(i) %s: no audit line for %r (the audit is not wired at that point)" % (label, tag))
+                    elif not sabotage and not seen[tag] < AUDIT_TOL:
+                        fail("(i) %s: the closed-form ln x term departs from the central difference of the whole row by %.3e at %r (> %.0e)"
+                             % (label, seen[tag], tag, AUDIT_TOL))
+                    elif sabotage and not seen[tag] > SEEN_FLOOR:
+                        fail("(i) %s: the planted x1.02 on nu/x was NOT seen by the audit at %r (%.3e, needs > %.0e)"
+                             % (label, tag, seen[tag], SEEN_FLOOR))
+                if not sabotage:
+                    print("  (i) %s audit: %s" % (label, ", ".join("%s %.2e" % (k, seen[k]) for k in tags if k in seen)))
+                else:
+                    print("  (i) %s sabotage (x1.02 on nu/x) seen: %s" % (label, ", ".join("%s %.2e" % (k, seen[k]) for k in tags if k in seen)))
 
         # ---------------------------------------------------------------- (g)
         src = strip_comments(COLUMN.read_text())
