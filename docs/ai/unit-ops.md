@@ -1425,6 +1425,14 @@ is the package's at the vapour that stage sends up.
   infeasible trials refused; `legacy` (monotone search, no bounds, clamped
   residual) is declared only where the bounded one is known to stall --
   stripper02, a heel case -- and is announced when declared.
+  ONE solve leaves the bounded contract on the engine's own account, as the
+  named rung `reaction-off seed`: the constant-molal phase 1 (reaction off) of
+  a column that carries a `reaction` block, under the default `newton bounded`
+  (`simultaneous` and `fullMESH` alike).  It runs the legacy search with no
+  bounds and no fraction refusals, because the products nobody feeds sit on
+  x = 0 and the bounded search stalls on that face; it only seeds, phase 2 and
+  the full MESH run the bounded contract.  Announced in a `[solver]` line at
+  verbosity >= 1 (Theory Guide `sec:column-reaction-off-seed`).
   `seed default|thermodynamic;` in `operation` picks the starting profile
   (C184 slice 2): `default` is the feed-temperature ramp every column has
   always had; `thermodynamic` starts from the package's own equilibrium (the

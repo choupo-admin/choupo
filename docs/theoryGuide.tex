@@ -39192,6 +39192,46 @@ iteration limit and a timeout, and it moves no number of a converged run.
 Measured 2026-11-30 on the 18 shipped \code{model fullMESH} cases: the window
 stopped none of them.
 
+\paragraph{The rung \code{reaction-off seed}: where the legacy Newton still runs, and why.}\label{sec:column-reaction-off-seed}
+A column's Newton runs the bounded contract by default (\code{newton bounded;}):
+an Armijo line search, every carried mole fraction in $[0,1]$, every stage
+temperature inside a window built from the saturation temperatures of the
+components fed, and a trial with a negative mole fraction or a non-positive
+$\gamma_i x_i$ in a reaction-equilibrium row refused.  One solve is taken out of
+that contract by the engine itself, and it carries a name so that it is seen.
+\emph{Scope, exactly:} the constant-molal phase~1 (reaction switched off) of a
+column whose dictionary carries a \code{reaction} block, under the default
+\code{newton bounded}; under \code{model simultaneous} and \code{model fullMESH}
+alike, because the full MESH is seeded by that phase.  That solve runs the
+\emph{legacy} Newton: the monotone line search, no bounds and no typical
+magnitudes, and no refusal of a negative mole fraction.  Everything after it ---
+phase~2 with the reaction on, the $K_a$ and catalyst continuations, the full
+MESH --- and every column without a \code{reaction} block run the bounded
+contract.  A case that declares \code{newton legacy;} (one shipped case, a sour-water
+stripper whose bounded search stalls) is legacy throughout by its own
+declaration, and the rung does not apply to it.
+
+\emph{Why it is kept.}  With the reaction off, a product that no feed carries
+sits exactly on $x_i=0$ on every stage.  That is a face of the box, and a rule
+that keeps the iterate inside the box shortens every step that points through
+the face: the bounded search was measured to stall there on the esterification
+column, and the unconverged iterate then seeded phase~2, which failed.  Phase~1
+is only a seed --- its answer is never published --- so it takes the search that
+may step through the face, and phase~2, where the seeding of the quotient lifts
+every species off zero, takes the bounded contract.  The alternative, retiring
+the legacy search, would remove no code: the declared \code{newton legacy;} of
+the stripper needs the same search and the same clamped residual.
+
+\emph{How it is seen.}  At verbosity $\ge 1$ the run prints, each time the rung
+runs, a \code{[solver]} line that names the rung \code{reaction-off seed}, says
+that the column carries a \code{reaction} block, and states what the solve gives
+up (bounds, fraction refusals) and that it only seeds.  In the residual the
+contract is two switches of the solve's continuation state, not a mode of the
+equations: \emph{refuse a negative fraction} (off under \code{newton legacy;}
+and while this rung runs) and \emph{refuse a non-positive $\gamma x$ in the
+equilibrium row} (off under \code{newton legacy;}, where the row is clamped at
+$10^{-300}$).
+
 \paragraph{The four steps.}  With $z_i$ the feed composition (all feeds
 summed), $N$ stages numbered $j=0$ (top) to $N-1$ (bottom), and $P$ the
 column pressure:
