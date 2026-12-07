@@ -67,6 +67,39 @@ scalar rateOnTrial(const columnState::ColumnEval& ev, const sVector& xj, scalar 
 //  A state with a negative mole fraction is not a state: refused as an InfeasibleTrial.
 void requireFractions(const columnState::ColumnEval& ev, const sVector& xj);
 
+//  ONE HOME EACH (C566 S6c).  Both residuals call these; the arithmetic keeps the order the two
+//  forms always had, so every residual is the same double as before.
+//
+//  The stage component balance (before the caller's balanceScale).  `L`, `V` are the stage
+//  liquid and vapour flows of the residual in hand (CMO traffic, or the full MESH unknowns);
+//  `Dist` the distillate flow, `Lbot` the liquid leaving the reboiler (the CMO's B, the full
+//  MESH's L_N); `xReflux` the decanter's reflux composition (nullptr: no decanter) with
+//  `RtD` = R D; `gen` applies the reaction generation nu_i xi_j (CMO: the stage has an extent
+//  unknown; full MESH: xi_j != 0).
+scalar componentBalance(std::size_t j, std::size_t N, std::size_t i,
+                        const sVector& L, const sVector& V, scalar Dist, scalar Lbot,
+                        const sVector& Udraw, const sVector& Wdraw,
+                        const sVector& Ffeed, const std::vector<sVector>& zfeed,
+                        const std::vector<sVector>& x, const std::vector<sVector>& y,
+                        scalar RtD, const sVector* xReflux,
+                        bool gen, scalar nuI, scalar xi);
+
+//  The molar extent of a stage in force [kmol/s]: 0 when the reaction is not `active` or the
+//  stage has no extent (`ext` < 0); kinetic: rate x catalyst mass x continuation; equilibrium:
+//  the unknown `unk[base + ext]`.
+scalar extentOf(const columnState::ColumnEval& ev, bool active, int ext,
+                const sVector& xj, scalar Tj, const sVector& unk, std::size_t base);
+
+//  The chemical-equilibrium row of a reactive stage:
+//  sum_i nu_i ln(gamma_i x_i) - ln K_a(T) - (1 - s) lnOffset.
+//  `boxed`: the bounded Newton's contract, gamma x <= 0 is a refused trial (C245 slice 2);
+//  otherwise it is clamped at 1e-300 (the legacy Newton and the full MESH).  `lnXClosed`:
+//  ln x_i is the closed-form part (C545), only gamma_i is logged here.  `who` names the
+//  residual in the refusal.
+scalar reactionEquilibriumRow(const columnState::ColumnEval& ev, scalar Tj, const sVector& xj,
+                              scalar s, scalar lnOffset, bool boxed, bool lnXClosed,
+                              const char* who);
+
 //  The residual of the CMO MESH at the unknown vector `u`.
 sVector residualWith(const columnState::ColumnEval& ev, const sVector& u,
                      const SplitCtx* sctx, bool lnXClosed = false);

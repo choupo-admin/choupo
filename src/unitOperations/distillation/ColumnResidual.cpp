@@ -140,6 +140,74 @@ void requireFractions(const columnState::ColumnEval& ev, const sVector& xj)
                 + std::to_string(xj[i]) + " < 0 (infeasible trial)");
 }
 
+scalar componentBalance(std::size_t j, std::size_t N, std::size_t i,
+                        const sVector& L, const sVector& V, scalar Dist, scalar Lbot,
+                        const sVector& Udraw, const sVector& Wdraw,
+                        const sVector& Ffeed, const std::vector<sVector>& zfeed,
+                        const std::vector<sVector>& x, const std::vector<sVector>& y,
+                        scalar RtD, const sVector* xReflux,
+                        bool gen, scalar nuI, scalar xi)
+{
+    scalar m;
+    if (j == 0)                                      // stage 1 (see readCondenserType)
+    {
+        m = L[0]*x[0][i] + Dist*y[0][i] - V[1]*y[1][i];
+        if (xReflux) m += RtD*(y[0][i] - (*xReflux)[i]);   // the reflux is not x_D
+    }
+    else if (j == N-1)                               // partial reboiler
+        m = V[N-1]*y[N-1][i] + Lbot*x[N-1][i]
+            + Udraw[N-1]*x[N-1][i] + Wdraw[N-1]*y[N-1][i]
+            - L[N-2]*x[N-2][i] - Ffeed[N-1]*zfeed[N-1][i];
+    else                                             // any interior stage
+        m = (L[j] + Udraw[j])*x[j][i] + (V[j] + Wdraw[j])*y[j][i]
+            - L[j-1]*x[j-1][i] - V[j+1]*y[j+1][i] - Ffeed[j]*zfeed[j][i];
+    if (gen) m -= nuI * xi;                          // reaction generation nu_i xi_j
+    return m;
+}
+
+scalar extentOf(const columnState::ColumnEval& ev, bool active, int ext,
+                const sVector& xj, scalar Tj, const sVector& unk, std::size_t base)
+{
+    if (!(ext >= 0 && active)) return 0.0;
+    if (ev.kinetic)                                  // computed from the rate x catalyst mass
+        return rateOnTrial(ev, xj, Tj) * ev.mCatPerStage * ev.cont.mCatScale / 1000.0;
+    return unk[base + static_cast<std::size_t>(ext)];   // equilibrium: a free unknown
+}
+
+scalar reactionEquilibriumRow(const columnState::ColumnEval& ev, scalar Tj, const sVector& xj,
+                              scalar s, scalar lnOffset, bool boxed, bool lnXClosed,
+                              const char* who)
+{
+    const std::size_t n = ev.n;
+    const sVector& nu = ev.nu;
+    const sVector gam = ev.thermo.activity().gamma(Tj, xj);
+    scalar lnQ = 0.0;
+    for (std::size_t i = 0; i < n; ++i)
+        if (nu[i] != 0.0)
+        {
+            if (boxed)
+            {
+                //  gamma x <= 0 has no logarithm: a refused trial, not
+                //  ln(1e-300) = -690.8 with a flat Jacobian column
+                //  (C245 slice 2; the seed floor keeps the start > 0)
+                const scalar a = gam[i] * xj[i];
+                if (!(a > 0.0))
+                    throw InfeasibleTrial(std::string("DistillationColumn(") + who + "):"
+                        " a reactive-stage trial has gamma x <= 0 for '"
+                        + ev.thermo.comp(i).name() + "' (infeasible trial)");
+                if (lnXClosed && xj[i] > 0.0)        // ln x_i is the closed-form part
+                    lnQ += nu[i] * std::log(std::max(gam[i], 1.0e-300));
+                else
+                    lnQ += nu[i] * std::log(a);
+            }
+            else
+                lnQ += nu[i] * std::log(std::max(
+                    (lnXClosed && xj[i] > 0.0) ? gam[i]      // C545: ln x_i in closed form
+                                               : gam[i] * xj[i], 1.0e-300));
+        }
+    return lnQ - ev.lnKaAt(Tj) - (1.0 - s) * lnOffset;
+}
+
 sVector residualWith(const columnState::ColumnEval& ev, const sVector& u,
                      const SplitCtx* sctx, bool lnXClosed)
 {
@@ -164,24 +232,20 @@ sVector residualWith(const columnState::ColumnEval& ev, const sVector& u,
     const bool decant = ev.decant;
     const columnDecanter::Spec& decSpec = ev.decSpec;
     const bool reactive = ev.reactive, kinetic = ev.kinetic;
-    const std::vector<int>& extentOf = ev.extentOf;
+    const std::vector<int>& extentOfStage = ev.extentOf;
     const std::vector<std::size_t>& rxStages = ev.rxStages;
     const sVector& nu = ev.nu;
-    const scalar mCatPerStage = ev.mCatPerStage;
     const bool rxnActive = ev.cont.rxnActive;
-    const scalar mCatScale = ev.cont.mCatScale;
     const scalar homotopyS = ev.cont.homotopyS;
     const sVector& lnOffset = ev.cont.lnOffset;
     const scalar decHomS = ev.cont.decHomS;
     const columnDecanter::Trial& decFrozen = ev.cont.decFrozen;
-    const auto& lnKaAt = ev.lnKaAt;
     auto applyMurphree = [&](std::vector<sVector>& yy) { ev.applyMurphree(yy); };
     auto unpack = [&](const sVector& uu, std::size_t j, sVector& xj, scalar& Tj) {
         ev.lay.unpackStage(uu, j, xj, Tj);
     };
     auto requireFractions = [&](const sVector& xj) { columnResidual::requireFractions(ev, xj); };
     auto stageKOnTrial = [&](scalar Tj, const sVector& xj) { return columnResidual::stageKOnTrial(ev, Tj, xj); };
-    auto rateOnTrial = [&](const sVector& xj, scalar Tj) { return columnResidual::rateOnTrial(ev, xj, Tj); };
     std::vector<sVector> x(N), y(N), K(N);
     sVector T(N);
     for (std::size_t j = 0; j < N; ++j) {
@@ -214,32 +278,12 @@ sVector residualWith(const columnState::ColumnEval& ev, const sVector& u,
     const scalar Rt = decant ? dt.R : R;
     sVector g(nU, 0.0);
     for (std::size_t j = 0; j < N; ++j) {
-        const int ext = reactive ? extentOf[j] : -1;
-        scalar xi = 0.0;                               // molar extent on stage j [kmol/s]
-        if (ext >= 0 && rxnActive)
-        {
-            if (kinetic)                               // computed from the rate × catalyst mass
-            {
-                xi = rateOnTrial(x[j], T[j]) * mCatPerStage * mCatScale / 1000.0;
-            }
-            else
-                xi = u[N*nv + ext];                    // equilibrium: a free unknown
-        }
+        const int ext = reactive ? extentOfStage[j] : -1;
+        const scalar xi = extentOf(ev, rxnActive, ext, x[j], T[j], u, N*nv);   // molar extent on stage j [kmol/s]
         for (std::size_t i = 0; i + 1 < n; ++i) {       // M_{j,i}  (out − in − generation)
-            scalar m;
-            if (j == 0)                                  // stage 1 (see readCondenserType)
-            {
-                m = Lc[0]*x[0][i] + D*y[0][i] - Vc[1]*y[1][i];
-                if (decant) m += Rt*D*(y[0][i] - dt.xReflux[i]);   // the reflux is not x_D
-            }
-            else if (j == N-1)                           // partial reboiler
-                m = Vc[N-1]*y[N-1][i] + Bf*x[N-1][i]
-                    + Udraw[N-1]*x[N-1][i] + Wdraw[N-1]*y[N-1][i]
-                    - Lc[N-2]*x[N-2][i] - Ffeed[N-1]*zfeed[N-1][i];
-            else                                         // any interior stage
-                m = (Lc[j] + Udraw[j])*x[j][i] + (Vc[j] + Wdraw[j])*y[j][i]
-                    - Lc[j-1]*x[j-1][i] - Vc[j+1]*y[j+1][i] - Ffeed[j]*zfeed[j][i];
-            if (ext >= 0) m -= nu[i] * xi;              // reaction generation ν_i·ξ_j
+            const scalar m = componentBalance(j, N, i, Lc, Vc, D, Bf, Udraw, Wdraw, Ffeed, zfeed,
+                                              x, y, Rt*D, decant ? &dt.xReflux : nullptr,
+                                              ext >= 0, nu[i], xi);
             g[j*nv + i] = m * balanceScale;             // a fraction of the feed
         }
         scalar sy = 0.0;                                // E_j: Σ y − 1
@@ -253,26 +297,8 @@ sVector residualWith(const columnState::ColumnEval& ev, const sVector& u,
         {
             if (!rxnActive) { g[N*nv + k] = u[N*nv + k]; continue; }   // phase 1: ξ_k -> 0
             const std::size_t j = rxStages[k];
-            const sVector gam = thermo.activity().gamma(T[j], x[j]);
-            scalar lnQ = 0.0;
-            for (std::size_t i = 0; i < n; ++i)
-                if (nu[i] != 0.0)
-                {
-                    //  gamma x <= 0 has no logarithm: a refused trial, not
-                    //  ln(1e-300) = -690.8 with a flat Jacobian column
-                    //  (C245 slice 2; the seed floor keeps the start > 0)
-                    const scalar a = gam[i] * x[j][i];
-                    if (meshBoxed && !(a > 0.0))
-                        throw InfeasibleTrial("DistillationColumn(simultaneous):"
-                            " a reactive-stage trial has gamma x <= 0 for '"
-                            + thermo.comp(i).name() + "' (infeasible trial)");
-                    if (lnXClosed && x[j][i] > 0.0)      // ln x_i is the closed-form part
-                        lnQ += nu[i] * std::log(std::max(gam[i], 1.0e-300));
-                    else
-                        lnQ += nu[i] * std::log(meshBoxed ? a : std::max(a, 1.0e-300));
-                }
-            g[N*nv + k] = lnQ - lnKaAt(T[j])
-                        - (1.0 - homotopyS) * lnOffset[k];
+            g[N*nv + k] = reactionEquilibriumRow(ev, T[j], x[j], homotopyS, lnOffset[k],
+                                                 meshBoxed, lnXClosed, "simultaneous");
         }
     if (decant)
     {
@@ -304,12 +330,9 @@ sVector residualFullWith(const columnState::FullEval& fe, const sVector& w,
     const bool decant = ev.decant;
     const columnDecanter::Spec& decSpec = ev.decSpec;
     const bool reactive = ev.reactive, kinetic = ev.kinetic;
-    const std::vector<int>& extentOf = ev.extentOf;
+    const std::vector<int>& extentOfStage = ev.extentOf;
     const std::vector<std::size_t>& rxStages = ev.rxStages;
     const sVector& nu = ev.nu;
-    const scalar mCatPerStage = ev.mCatPerStage;
-    const scalar mCatScale = ev.cont.mCatScale;
-    const auto& lnKaAt = ev.lnKaAt;
     const bool rxnOnF = fe.sw.rxnOn;
     const scalar sF = fe.sw.s;
     const sVector& lnOffF = fe.sw.lnOff;
@@ -327,7 +350,6 @@ sVector residualFullWith(const columnState::FullEval& fe, const sVector& w,
         fe.lay.unpackStage(ww, j, xj, Tj, Vj, Lj);
     };
     auto stageKOnTrial = [&](scalar Tj, const sVector& xj) { return columnResidual::stageKOnTrial(ev, Tj, xj); };
-    auto rateOnTrial = [&](const sVector& xj, scalar Tj) { return columnResidual::rateOnTrial(ev, xj, Tj); };
     std::vector<sVector> xs(N), ys(N);
     sVector Ts(N), Vs(N), Ls(N);
     for (std::size_t j = 0; j < N; ++j) {
@@ -374,19 +396,14 @@ sVector residualFullWith(const columnState::FullEval& fe, const sVector& w,
     //  D: a declared constant, or an unknown (bottomsRate/boilupRatio).
     const scalar Dd = specBoil ? w[iD] : D;
     //  The stage extents in force, and the whole mole change they make.
-    sVector xiKin(N, 0.0);                       // kinetic: xi_j = r(T_j, x_j, gamma_j) m_cat,j
-    if (kinetic && rxnOnF)
-        for (std::size_t k = 0; k < nRx; ++k)
-        {
-            const std::size_t jr = rxStages[k];
-            xiKin[jr] = rateOnTrial(xs[jr], Ts[jr]) * mCatPerStage
-                        * mCatScale / 1000.0;
-        }
-    auto xiOf = [&](std::size_t j) -> scalar {
-        if (kinetic) return xiKin[j];
-        const int e = reactive ? extentOf[j] : -1;
-        return (e >= 0 && rxnOnF) ? w[iXi + static_cast<std::size_t>(e)] : 0.0;
-    };
+    sVector xiStage(N, 0.0);                     // kinetic: xi_j = r(T_j, x_j, gamma_j) m_cat,j
+    for (std::size_t k = 0; k < nRx; ++k)
+    {
+        const std::size_t jr = rxStages[k];
+        if (kinetic || reactive)
+            xiStage[jr] = extentOf(ev, rxnOnF, extentOfStage[jr], xs[jr], Ts[jr], w, iXi);
+    }
+    auto xiOf = [&](std::size_t j) -> scalar { return xiStage[j]; };
     scalar xiSum = 0.0;
     for (std::size_t j = 0; j < N; ++j) xiSum += xiOf(j);
     const scalar BfF = specBoil ? Bspec
@@ -394,20 +411,9 @@ sVector residualFullWith(const columnState::FullEval& fe, const sVector& w,
     for (std::size_t j = 0; j < N; ++j) {
         const scalar xij = xiOf(j);
         for (std::size_t i = 0; i + 1 < n; ++i) {        // component balances
-            scalar m;
-            if (j == 0)
-            {
-                m = Ls[0]*xs[0][i] + Dd*ys[0][i] - Vs[1]*ys[1][i];
-                if (decant) m += RtF*D*(ys[0][i] - dtF.xReflux[i]);   // the reflux is not x_D
-            }
-            else if (j == N-1)
-                m = Vs[N-1]*ys[N-1][i] + Ls[N-1]*xs[N-1][i]
-                    + Udraw[N-1]*xs[N-1][i] + Wdraw[N-1]*ys[N-1][i]
-                    - Ls[N-2]*xs[N-2][i] - Ffeed[N-1]*zfeed[N-1][i];
-            else
-                m = (Ls[j]+Udraw[j])*xs[j][i] + (Vs[j]+Wdraw[j])*ys[j][i]
-                    - Ls[j-1]*xs[j-1][i] - Vs[j+1]*ys[j+1][i] - Ffeed[j]*zfeed[j][i];
-            if (xij != 0.0) m -= nu[i] * xij;            // generation nu_i xi_j
+            const scalar m = componentBalance(j, N, i, Ls, Vs, Dd, Ls[N-1], Udraw, Wdraw, Ffeed, zfeed,
+                                              xs, ys, RtF*D, decant ? &dtF.xReflux : nullptr,
+                                              xij != 0.0, nu[i], xij);
             g[j*mv + i] = m * balanceScale;
         }
         scalar sy = 0.0; for (std::size_t i = 0; i < n; ++i) sy += ys[j][i];
@@ -493,14 +499,8 @@ sVector residualFullWith(const columnState::FullEval& fe, const sVector& w,
         {
             if (!rxnOnF) { g[iXi + k] = w[iXi + k]; continue; }
             const std::size_t j = rxStages[k];
-            const sVector gam = thermo.activity().gamma(Ts[j], xs[j]);
-            scalar lnQ = 0.0;
-            for (std::size_t i = 0; i < n; ++i)
-                if (nu[i] != 0.0)
-                    lnQ += nu[i] * std::log(std::max(
-                        (lnXClosed && xs[j][i] > 0.0) ? gam[i]       // C545: ln x_i in closed form
-                                                      : gam[i] * xs[j][i], 1.0e-300));
-            g[iXi + k] = lnQ - lnKaAt(Ts[j]) - (1.0 - sF) * lnOffF[k];
+            g[iXi + k] = reactionEquilibriumRow(ev, Ts[j], xs[j], sF, lnOffF[k],
+                                                false, lnXClosed, "fullMESH");
         }
     return g;
 }

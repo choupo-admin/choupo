@@ -52,6 +52,7 @@ License
 #include "ColumnLayout.H"
 #include "ColumnState.H"
 #include "ColumnResidual.H"
+#include "ColumnLadder.H"
 #include "solver/NewtonRaphson.H"
 #include "thermo/electrolyte/ReactiveVLE.H"
 #include "solver/NewtonND.H"
@@ -1720,10 +1721,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             if (ok) uWarm = packSeed(Tw, xw);
         }
 
-    solver::NDOptions opts;
-    opts.tolerance = 1.0e-9;
-    opts.maxIter   = 80;
-    opts.parallel  = true;     // the MESH residual is a pure function (thread-safe)
+    solver::NDOptions opts = columnLadder::baseNewtonOptions(80);   // the MESH residual is a pure function (thread-safe)
 
     //  THE SIMULTANEOUS MESH DECLARES ITS BOX AND TAKES THE ARMIJO CONTRACT
     //  (DEV.md 4c C245 slice 2; the full MESH below was slice 1's proof
@@ -1752,18 +1750,8 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     }
     else
     {
-        scalar tsMin = 0.0, tsMax = 0.0;
-        for (std::size_t i = 0; i < n; ++i)
-        {
-            bool fed = false;
-            for (std::size_t j = 0; j < N && !fed; ++j)
-                fed = Ffeed[j] > 0.0 && zfeed[j][i] > 0.0;
-            if (!fed) continue;
-            const scalar ts = pureSaturationTemperature(thermo, i, P);
-            if (!(ts > 0.0)) continue;
-            tsMin = (tsMin > 0.0) ? std::min(tsMin, ts) : ts;
-            tsMax = std::max(tsMax, ts);
-        }
+        const auto satRange = columnLadder::feedSaturationRange(thermo, P, N, n, Ffeed, zfeed);
+        const scalar tsMin = satRange.tsMin, tsMax = satRange.tsMax;
         cmoLay.box(opts.lower, opts.upper, tsMin, tsMax, Tseed);
         cmoLay.typX(opts.typX, totFeed, Rseed);
         opts.globalisation = solver::Globalisation::armijo;
@@ -3544,9 +3532,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         }
         if (specBoil) w0[iD] = D;
         if (decant) for (std::size_t k = 0; k < nDec; ++k) w0[iDecF + k] = res.x[iDec + k];
-        solver::NDOptions optsF;
-        optsF.tolerance = 1.0e-9; optsF.maxIter = 60; optsF.parallel = true;
-        if (reactive) optsF.maxIter = 80;
+        solver::NDOptions optsF = columnLadder::baseNewtonOptions(reactive ? 80 : 60);
         //  C536: a stalled full MESH fails fast and by name (NDOptions::stallWindow).
         optsF.stallWindow = 5;  optsF.stallFactor = 0.9;
         //  THE FULL MESH DECLARES ITS BOX AND TAKES THE ARMIJO CONTRACT
@@ -3572,18 +3558,8 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         //  eliminated fraction 1 - sum(x) is NOT boxed here (a linear
         //  inequality; slice 2).  Extents carry no bound.
         {
-            scalar tsMin = 0.0, tsMax = 0.0;
-            for (std::size_t i = 0; i < n; ++i)
-            {
-                bool fed = false;
-                for (std::size_t j = 0; j < N && !fed; ++j)
-                    fed = Ffeed[j] > 0.0 && zfeed[j][i] > 0.0;
-                if (!fed) continue;
-                const scalar ts = pureSaturationTemperature(thermo, i, P);
-                if (!(ts > 0.0)) continue;
-                tsMin = (tsMin > 0.0) ? std::min(tsMin, ts) : ts;
-                tsMax = std::max(tsMax, ts);
-            }
+            const auto satRange = columnLadder::feedSaturationRange(thermo, P, N, n, Ffeed, zfeed);
+            const scalar tsMin = satRange.tsMin, tsMax = satRange.tsMax;
             fullLay.box(optsF.lower, optsF.upper, tsMin, tsMax, T);
             optsF.globalisation = solver::Globalisation::armijo;
             if (verbosity >= 2)
