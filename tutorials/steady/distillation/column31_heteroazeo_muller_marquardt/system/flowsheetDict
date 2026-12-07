@@ -20,10 +20,16 @@
   the condensate splits, bottoms 95.8 % ethanol) and SS2 (low purity: the
   condensate is one liquid, bottoms 89.1 % ethanol).
 
-  WHICH STATE THIS CASE IS.  SS2.  The engine solves SS2 and REFUSES SS1 by
-  name (README, "SS1"): on SS1 the liquid on trays 1 to 3 lies inside the
-  miscibility gap of this model, and the column's two-liquid stage solve does
-  not carry it.  The refusal is the finding; nothing was tuned to avoid it.
+  WHICH STATE THIS CASE IS.  SS2.  The column declares `liquidPhases two;`
+  so the OUTER PHASE POLICY of the column (Theory Guide,
+  section "The column phase policy") tests every stage liquid on the converged
+  state: on SS2 no stage is unstable, the set stays empty and the verdict is
+  ACCEPTED, the same numbers as without the line (run, 2026-12-07).  SS1 is
+  NOT reached: from a declared start of the measured SS1 profile the one-liquid
+  column is refused by name (stage 2 unstable as one liquid, tm -0.011), and
+  with `liquidPhases two;` the policy splits stage 2, then stages 1 and 2,
+  and the Newton on that set stalls (|F| 2.5e-2), reported as 'not converged'
+  with the last converged set {}.  The finding is recorded, nothing was tuned.
 
   THE TOPOLOGY, and why the engine's own decanter is not used.
   (As recorded.  The column's decanter has since gained a return policy --
@@ -102,6 +108,7 @@ units
             distillateRate 6.815e-3 mol/s;  // the overhead vapour; gives Q_reboiler = 285 W
             P              101.3 kPa;
             murphreeEfficiency 0.70;
+            liquidPhases   two;            // the outer phase policy tests every stage liquid
             condenser      { type partial; }
             feeds
             (
