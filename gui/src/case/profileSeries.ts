@@ -91,7 +91,7 @@ const SIDE_LABEL: { [k: string]: string } = { T_hot: "hot side", T_cold: "cold s
 const RULES: Rule[] = [
   //  T_hot / T_cold are the two sides of an exchanger profile: one temperature
   //  panel, so the reader sees the two curves against each other (C266 item 2).
-  { id: "temperature", title: "Temperature T (K)", /* canonical; the unit shown follows the display preference */ chip: "Temperature", weight: 0.8,
+  { id: "temperature", title: "Temperature T", chip: "Temperature", weight: 0.8,
     match: (k) => k === "T" || k === "T_K" || k === "T_hot" || k === "T_cold",
     label: (k) => SIDE_LABEL[k] ?? k },
   { id: "liquid", title: "Liquid mole fraction x (-)", chip: "Liquid x", weight: 1.3,
