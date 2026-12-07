@@ -33,6 +33,7 @@ Description
 #include "unitOperations/distillation/ColumnJacobian.H"
 
 #include "core/InfeasibleTrial.H"
+#include "core/PropertySourceLog.H"
 #include "thermo/activityCoefficient/ActivityModel.H"
 
 #include <algorithm>
@@ -503,7 +504,9 @@ void bandsAudit(const std::function<sVector(const sVector&)>& residual, const sV
             }
         }
     }
-    std::cout << "  [audit] " << tag << " analytic bands against a dense central difference of the"
+    std::string type, unit;
+    PropertySourceLog::instance().current(type, unit);
+    std::cout << "  [audit] " << tag << " '" << unit << "' analytic bands against a dense central difference of the"
                  " same residual (h = 6e-6 max(|u|, 0.1); relative to the row's largest entry): sub "
               << std::scientific << std::setprecision(3) << worst[0] << ", diag " << worst[1]
               << ", sup " << worst[2] << std::defaultfloat << "; " << skipped << " of " << tot
