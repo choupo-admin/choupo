@@ -713,47 +713,72 @@ int OptimizationDriver::runColumnRelaxation()
     // ---- The gradient audit: whole solves, Richardson-extrapolated --------------------------
     //  Forward differences at h and h/2, D_R = 2 D(h/2) - D(h) (removes the O(h) term); h = 1e-3
     //  in the NLP's coordinates (scaled continuous variables, raw shares).
-    auto audit = [&](const sVector& x, const sVector& lambda, const std::string& where)
+    //  The audit returns the error of the Lagrangian gradient in the IP's SCALED dual residual:
+    //  E_0 divides ||grad L||_inf by s_d = max(s_max, (||lambda||_1 + ||z||_1)/(m + nBounds))/s_max
+    //  (InteriorPoint.cpp:311, s_max = 100), so eps_L / s_d is the part of E_0 the gradients
+    //  cannot certify -- the floor under which ipTol asks for nothing the evaluation can show.
+    auto audit = [&](const solver::IPResult& R, const std::string& where)
     {
+        const sVector& x = R.x;
+        const sVector& lambda = R.lambda;
         const Eval base = evaluate(x);
         if (!base.ok) { std::cout << "  [audit " << where << "] base point failed\n"; return 0.0; }
-        std::cout << "\n  GRADIENT AUDIT at the " << where << " point (adapter vs whole solves,\n"
-                  << "  forward differences at h = 1e-3 and 5e-4, Richardson D_R = 2 D(h/2) - D(h)):\n"
-                  << "    variable                         row               adapter          D_R"
-                     "              |adapter - D_R|   |D(h/2) - D_R|\n";
-        scalar epsL = 0.0;
+        std::cout << "\n  GRADIENT AUDIT at the " << where << " point (adapter vs whole solves):\n"
+                  << "  forward differences D(h) at h = 1e-3, 5e-4, 2.5e-4 (NLP coordinates); Richardson\n"
+                  << "  D_R(h) = 2 D(h/2) - D(h) removes the O(h) term, D_RR = (4 D_R(h/2) - D_R(h)) / 3 the\n"
+                  << "  O(h^2) term; |D_R(h/2) - D_RR| estimates the reference's own error.\n"
+                  << "    variable                         row               adapter          D_RR"
+                     "             |adapter - D_RR|  |D_R(h/2) - D_RR|\n";
+        scalar epsL = 0.0, epsRef = 0.0;
         for (std::size_t j = 0; j < nX; ++j)
         {
             const scalar h = 1.0e-3;
-            sVector x1 = x, x2 = x;
-            x1[j] += h; x2[j] += 0.5 * h;
-            const Eval e1 = evaluate(x1), e2 = evaluate(x2);
-            if (!e1.ok || !e2.ok) { std::cout << "    " << varNames[j] << ": a perturbed solve failed\n"; continue; }
-            auto line = [&](const std::string& row, scalar ad, scalar f0, scalar f1, scalar f2, scalar w)
+            sVector x1 = x, x2 = x, x4 = x;
+            x1[j] += h; x2[j] += 0.5 * h; x4[j] += 0.25 * h;
+            const Eval e1 = evaluate(x1), e2 = evaluate(x2), e4 = evaluate(x4);
+            if (!e1.ok || !e2.ok || !e4.ok)
+            { std::cout << "    " << varNames[j] << ": a perturbed solve failed\n"; continue; }
+            scalar eRef = 0.0;
+            auto line = [&](const std::string& row, scalar ad, scalar f0, scalar f1, scalar f2,
+                            scalar f4, scalar w)
             {
-                const scalar D1 = (f1 - f0) / h, D2 = (f2 - f0) / (0.5 * h), DR = 2.0 * D2 - D1;
+                const scalar D1 = (f1 - f0) / h, D2 = (f2 - f0) / (0.5 * h), D4 = (f4 - f0) / (0.25 * h);
+                const scalar R1 = 2.0 * D2 - D1, R2 = 2.0 * D4 - D2, RR = (4.0 * R2 - R1) / 3.0;
                 std::cout << "    " << std::left << std::setw(33) << varNames[j] << std::setw(18)
                           << row.substr(0, 17) << std::right << std::scientific << std::setprecision(8)
-                          << std::setw(16) << ad << " " << std::setw(16) << DR << "  "
-                          << std::setprecision(2) << std::setw(10) << std::abs(ad - DR) << "      "
-                          << std::setw(10) << std::abs(D2 - DR) << "\n";
-                return w * std::abs(ad - DR);
+                          << std::setw(16) << ad << " " << std::setw(16) << RR << "  "
+                          << std::setprecision(2) << std::setw(10) << std::abs(ad - RR) << "        "
+                          << std::setw(10) << std::abs(R2 - RR) << "\n";
+                eRef += w * std::abs(R2 - RR);
+                return w * std::abs(ad - RR);
             };
-            scalar e = line("objective", base.gradF[j], base.f, e1.f, e2.f, 1.0);
+            scalar e = line("objective", base.gradF[j], base.f, e1.f, e2.f, e4.f, 1.0);
             for (std::size_t r = 0; r < nRows; ++r)
             {
-                bool lin = r < nShareEq;
-                for (const auto& q : cum) (void) q;
-                if (rowNames[r].rfind("feed '", 0) == 0) lin = true;
-                if (lin) continue;                    // linear rows: exact by construction
+                if (r < nShareEq || rowNames[r].rfind("feed '", 0) == 0) continue;   // linear rows: exact
                 const scalar lam = r < lambda.size() ? std::abs(lambda[r]) : 0.0;
-                e += line(rowNames[r], base.J[r][j], base.c[r], e1.c[r], e2.c[r], lam);
+                e += line(rowNames[r], base.J[r][j], base.c[r], e1.c[r], e2.c[r], e4.c[r], lam);
             }
             epsL = std::max(epsL, e);
+            epsRef = std::max(epsRef, eRef);
         }
-        std::cout << "  largest error of a Lagrangian-gradient entry, sum |lambda_r| |dJ_r| + |dgradF|:"
-                  << std::scientific << std::setprecision(3) << " " << epsL << "\n";
-        return epsL;
+        scalar l1 = 0.0, z1 = 0.0;
+        for (scalar v : lambda) l1 += std::abs(v);
+        for (scalar v : R.zLower) z1 += std::abs(v);
+        for (scalar v : R.zUpper) z1 += std::abs(v);
+        std::size_t nB = 0;
+        for (std::size_t j = 0; j < nX; ++j) nB += (std::isfinite(lo[j]) ? 1 : 0) + (std::isfinite(hi[j]) ? 1 : 0);
+        const scalar sMax = 100.0;
+        const scalar sd = std::max(sMax, (l1 + z1) / static_cast<scalar>(nRows + std::max<std::size_t>(nB, 1))) / sMax;
+        std::cout << "  row multipliers lambda:";
+        for (std::size_t r = 0; r < lambda.size(); ++r)
+            std::cout << " " << rowNames[r] << " " << std::scientific << std::setprecision(4) << lambda[r] << ";";
+        std::cout << "\n  largest error of a Lagrangian-gradient entry, |dgradF| + sum |lambda_r| |dJ_r|:"
+                  << std::scientific << std::setprecision(3) << " eps_L = " << epsL
+                  << "  (the reference's own, same sum: " << epsRef << ")\n"
+                  << "  the IP's dual scaling s_d = " << sd << " (||lambda||_1 " << l1 << ", ||z||_1 " << z1
+                  << "); eps_L / s_d = " << epsL / sd << "  (the part of E_0 the gradients cannot certify)\n";
+        return epsL / sd;
     };
 
     // ---- The two steps -----------------------------------------------------------------------
@@ -777,7 +802,7 @@ int OptimizationDriver::runColumnRelaxation()
             const scalar fu = (objSense_ == Sense::Maximise) ? -e.f : e.f;
             std::cout << "  " << std::setw(3) << it << "  " << std::setprecision(10) << std::defaultfloat
                       << std::setw(16) << fu << "  " << std::scientific << std::setprecision(2) << E0
-                      << "    " << std::fixed << std::setprecision(4) << std::setw(9) << e.nAct
+                      << "    " << std::fixed << std::setprecision(4) << std::setw(9) << (reflux ? e.nAct : std::nan(""))
                       << "      " << std::setw(8) << largestFraction(x) << "    " << std::scientific
                       << std::setprecision(2) << e.cond << "   " << std::setprecision(8);
             for (scalar v : e.resp) std::cout << v << "   ";
@@ -796,8 +821,8 @@ int OptimizationDriver::runColumnRelaxation()
     };
 
     const solver::IPResult Rl = step("LOOSE: the purity as declared (Kraemer sec. 5.5, p. 6755)", x0);
-    scalar epsLoose = 0.0, epsTight = 0.0;
-    if (relaxAudit_) epsLoose = audit(Rl.x, Rl.lambda, "loose optimum");
+    scalar epsLoose = 0.0, epsTight = -1.0;
+    if (relaxAudit_) epsLoose = audit(Rl, "loose optimum");
     bool anyTight = false;
     for (bool b : tightRow) anyTight = anyTight || b;
     solver::IPResult Rt = Rl;
@@ -808,7 +833,7 @@ int OptimizationDriver::runColumnRelaxation()
                      " x_D,c >= p becomes sum_k c_k y_{k,c} >= p, y_k the vapour of reflux candidate k;"
                      " an upper bound is mirrored.  Started from the loose answer.\n";
         Rt = step("TIGHT: eq. 17", Rl.x);
-        if (relaxAudit_) epsTight = audit(Rt.x, Rt.lambda, "tight optimum");
+        if (relaxAudit_) epsTight = audit(Rt, "tight optimum");
     }
     else
         std::cout << "\n  TIGHT step: not run -- " << (reflux && reflux->variable
@@ -823,18 +848,23 @@ int OptimizationDriver::runColumnRelaxation()
                   << xF[i] * s[i] << "\n";
     printShares(xF, "  ");
     if (eF.ok)
+    {
         std::cout << "  objective " << std::setprecision(10)
-                  << ((objSense_ == Sense::Maximise) ? -eF.f : eF.f)
-                  << ";  nStagesActive " << std::setprecision(6) << eF.nAct
-                  << " (trays " << eF.nAct - 1.0 << ")\n";
+                  << ((objSense_ == Sense::Maximise) ? -eF.f : eF.f) << ";  nStagesActive ";
+        if (reflux) std::cout << std::setprecision(6) << eF.nAct << "\n";
+        else std::cout << "fixed (no reflux shares: every stage of `nStages` is wet)\n";
+    }
     std::cout << "  largest fractional share " << std::setprecision(3) << std::scientific
               << largestFraction(xF) << "  (" << (largestFraction(xF) <= 1.0e-3 ? "integral to 1e-3"
               : "FRACTIONAL") << ")\n"
               << "  column solves " << ledger_.total << ", failed " << failedTrials
               << ", view residual evaluations " << viewCallsTotal << "\n";
     if (relaxAudit_)
-        std::cout << "  gradient audit: Lagrangian-gradient error " << epsLoose << " (loose), "
-                  << epsTight << " (tight)\n";
+    {
+        std::cout << "  gradient audit, scaled (eps_L / s_d): " << epsLoose << " (loose), ";
+        if (epsTight < 0.0) std::cout << "tight not run"; else std::cout << epsTight << " (tight)";
+        std::cout << ";  ipTol " << ipTol_ << "\n";
+    }
     std::cout << "  The relaxed optimum is a local one; nothing here proves it global, and the integer\n"
                  "  neighbourhood around it (C587 S-B4b) is not built in this slice.\n"
               << "============================================\n";
@@ -845,9 +875,10 @@ int OptimizationDriver::runColumnRelaxation()
     lastConverged_ = Rt.converged();
     lastFeasible_  = Rt.constraintViolation <= 1.0e-6;
     std::ofstream csv(reportFile_);
-    csv << "step,objective,kktError,iterations\n"
-        << "loose," << -Rl.objective << "," << Rl.kktError << "," << Rl.iterations << "\n"
-        << "tight," << -Rt.objective << "," << Rt.kktError << "," << Rt.iterations << "\n";
+    const scalar sgU = (objSense_ == Sense::Maximise) ? -1.0 : 1.0;   // the user's objective = sg * f
+    csv << std::setprecision(12) << "step,objective,kktError,iterations\n"
+        << "loose," << sgU * Rl.objective << "," << Rl.kktError << "," << Rl.iterations << "\n";
+    if (tight) csv << "tight," << sgU * Rt.objective << "," << Rt.kktError << "," << Rt.iterations << "\n";
 
     //  Replay: the relaxed column itself, its shares written into the case.
     {
