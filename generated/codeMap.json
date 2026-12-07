@@ -941,6 +941,9 @@
   "EnthalpyInversion": [
    "src/unitOperations/reactor/ReactorOutlet.H"
   ],
+  "EnthalpyRung": [
+   "src/thermo/ThermoPackage.H"
+  ],
   "Entry": [
    "src/solver/NewtonND.H",
    "src/unitOperations/UnitAcceptance.H"
@@ -1351,6 +1354,9 @@
   ],
   "IonExchanger": [
    "src/unitOperations/separation/IonExchanger.H"
+  ],
+  "IonLeg": [
+   "src/thermo/ThermoPackage.H"
   ],
   "IonSpec": [
    "src/thermo/electrolyte/ENRTLMultiSalt.H"
@@ -2264,6 +2270,9 @@
   ],
   "ReactionGibbs": [
    "src/propertyOps/ReactionGibbs.H"
+  ],
+  "ReactionHeat": [
+   "src/thermo/electrolyte/ReactiveVLE.H"
   ],
   "ReactionRate": [
    "src/thermo/reaction/ReactionRate.H"
@@ -11741,6 +11750,7 @@
    "src/thermo/electrolyte/PitzerForm.H",
    "src/thermo/electrolyte/PitzerSingleSalt.H",
    "src/thermo/electrolyte/ReactiveVLE.H",
+   "src/thermo/electrolyte/SaltFromCatalogue.H",
    "src/thermo/electrolyte/SolventProperties.H",
    "src/thermo/electrolyte/SpeciationSolver.H",
    "src/thermo/equationOfState/EquationOfState.H",
@@ -30108,6 +30118,7 @@
    "src/propertyOps/Speciate.cpp",
    "src/streams/StreamStateIO.cpp",
    "src/thermo/Component.cpp",
+   "src/thermo/ThermoPackage.cpp",
    "src/thermo/ThermoPackageBuilder.cpp",
    "src/thermo/activityCoefficient/ElectrolyteActivity.cpp",
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
