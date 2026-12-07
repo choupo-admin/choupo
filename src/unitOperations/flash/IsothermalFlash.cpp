@@ -3321,6 +3321,17 @@ FlashOptions IsothermalFlash::readOptions(const DictPtr&       dict,
         opts.llAlphaRichComp = thermo.indexOf(operDict->lookupWord("alphaRich"));
     if (operDict->found("betaRich"))
         opts.llBetaRichComp  = thermo.indexOf(operDict->lookupWord("betaRich"));
+    //  C550 S3v3: the unit's declared `model tpdNewton;` is part of the
+    //  unit's recipe, so it is read HERE, in the one place every solve made
+    //  on behalf of the unit takes its options from: the unit's own solve,
+    //  the resolution of its feed (`inletEquilibriumOptions`, which the
+    //  energy report and the stream equilibrium reuse) and the re-solves.
+    //  A solve made for ANOTHER unit reads that unit's dictionary and so its
+    //  word; a stream no consumer owns keeps `FlashOptions{}`.  Validation
+    //  of the word stays in `solve()`.
+    if (dict->lookupWordOrDefault("model", "") == "tpdNewton"
+        && opts.phaseSet != PhaseSet::VL)
+        opts.llTpdFirst = true;
     return opts;
 }
 
@@ -3607,6 +3618,7 @@ int IsothermalFlash::solve(const DictPtr& dict,
         {
             FlashInput fin; fin.F = 1.0; fin.T = T_feed; fin.P = P_feed; fin.z = in.z;
             FlashOptions fopts; fopts.verbosity = 0; fopts.phaseSet = opts.phaseSet;
+            fopts.llTpdFirst = opts.llTpdFirst;   // C550 S3v3: this unit's own feed
             //  A VLLE feed is resolved by a Gibbs minimisation whose answer
             //  depends on its tolerances and its alpha/beta seeds; resolved
             //  under the DEFAULTS it landed 1.7 % of the vapour fraction away
@@ -3619,7 +3631,10 @@ int IsothermalFlash::solve(const DictPtr& dict,
             //  the report resolve one state, not two that agree today.
             if (feedRecipe) fopts = *feedRecipe;
             else if (!feedMeansThreePhase && opts.phaseSet == PhaseSet::VLLE)
+            {
                 fopts.phaseSet = PhaseSet::VL;   // the producer's search
+                fopts.llTpdFirst = false;
+            }
             //  A feed state the package cannot resolve is a NAMED gap, never a
             //  crashed case and never a silent fall-back to the old pricing:
             //  the duty would then be a number about a state the engine just
