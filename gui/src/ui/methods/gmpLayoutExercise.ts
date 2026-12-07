@@ -166,7 +166,7 @@ export const MOVES: { readonly [P in GmpPart]: readonly GmpMove[] } = {
   grades: [
     { id: "compression-C", label: "compression room to grade C",
       edits: [{ room: "compression", from: "grade D;", to: "grade C;" }],
-      expect: "raising ONE room's grade asks for everything a cleaner room "
+      expect: "raising one room's grade asks for everything a cleaner room "
         + "needs: it must now be above the D corridor by the step (cascade), "
         + "every door from it to a D room is a change of grade with no airlock "
         + "(three of them), and the operators, gowned only for D, enter it "
@@ -237,7 +237,7 @@ export const MOVES: { readonly [P in GmpPart]: readonly GmpMove[] } = {
         "ungownedEntry:operators:compression"] },
   ],
   containment: [
-    { id: "dispensing-contained", label: "contain the dispensary",
+    { id: "dispensing-contained", label: "dispensary declared contained",
       edits: [{ room: "dispensing", from: "containment no;", to: "containment yes;" }],
       expect: "declaring the dispensary contained changes what its doors must "
         + "be: it opens directly on the corridor and through a cascade "
@@ -248,7 +248,7 @@ export const MOVES: { readonly [P in GmpPart]: readonly GmpMove[] } = {
       edits: [{ from: "{ between ( sprayDrying sdOut );     type door; }",
                 to: "{ between ( sprayDrying sdOut );     type door; }\n"
                   + "        { between ( sprayDrying corridor );  type door; }" }],
-      expect: "a contained room opened directly on the corridor.  Its pressure "
+      expect: "a contained room opens directly on the corridor.  Its pressure "
         + "happens to be right (10 Pa below), and the door is still announced: "
         + "containment is about the airlock, not only the number.",
       findings: ["containmentAccess:sprayDrying:corridor"] },
@@ -265,7 +265,7 @@ export const MOVES: { readonly [P in GmpPart]: readonly GmpMove[] } = {
     { id: "operators-through-blending", label: "operators walk through blending",
       edits: [{ from: "path ( outside lobby gowning corridor compression );",
                 to: "path ( outside lobby gowning corridor blending compression );" }],
-      expect: "the operators now pass THROUGH the blending room, which the "
+      expect: "the operators now pass through the blending room, which the "
         + "product also passes through: the two flows cross there.",
       findings: ["flowCrossing:blending:operators|product"] },
     { id: "product-back", label: "product back through the corridor",
@@ -298,13 +298,13 @@ export const MOVES: { readonly [P in GmpPart]: readonly GmpMove[] } = {
       edits: [{ from: "{ between ( lobby electrical );      type stair; }",
                 to: "{ between ( lobby electrical );      type lift; }" }],
       expect: "the electrical room's only way down is now a lift, and a lift "
-        + "is not an exit: no escape.",
+        + "is not an exit: the room is left without a way out.",
       findings: ["noEscape:electrical:"] },
     { id: "stair-door", label: "the stair becomes a door",
       edits: [{ from: "{ between ( lobby electrical );      type stair; }",
                 to: "{ between ( lobby electrical );      type door; }" }],
-      expect: "REFUSED: a door joins two rooms of one floor, and these two are "
-        + "on different floors.  A building that cannot exist is refused; a "
+      expect: "Stopped by the engine: a door joins two rooms of one floor, and these two "
+        + "are on different floors.  A building that cannot exist is stopped; a "
         + "building that breaks a rule is announced.",
       findings: [], refusal: "a door joins two rooms of ONE floor" },
   ],

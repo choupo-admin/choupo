@@ -13,189 +13,205 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  gmpLayoutLesson -- the text of "The GMP interior of a tablet plant: rooms,
-  air and the ways through them" (DEV.md 4c C101).
+  gmpLayoutLesson -- the text of the chapter "The GMP interior of a tablet
+  plant: rooms, air and the ways through them" (DEV.md 4c C101; C535,
+  handbook form).
 
-  THE OUTLINE IS VITOR'S, approved 2026-10-19 ("Avanca como achares melhor
-  e eu depois dou feedback no final") and recorded in DEV.md 4c C101: eight
-  parts -- the cleanliness grades, the pressure cascade, the airlocks,
-  gowning, containment, the unidirectional flows, solvents and ATEX, escape
-  -- in that order, and a closing part on what the model does not do.
+  THE OUTLINE IS VITOR'S, approved 2026-10-19 (DEV.md 4c C101): the
+  cleanliness grades, the pressure cascade, the airlocks, gowning,
+  containment, the unidirectional flows, solvents and ATEX, escape, and a
+  closing section on a real building of the corpus.
 
-  EVERY ENGINE CLAIM CARRIES THE LINE IT WAS READ AT, and
-  tests/gmpLayoutLesson.test.ts holds each citation to the source text it
-  names.  The engine half is src/postProcessing/layout/BuildingLayout.cpp
-  (the reader and every rule) and src/core/AdvisorySummary.H (the caveat
-  block's heading).
+  The engine half is src/postProcessing/layout/BuildingLayout.cpp (the reader
+  and every rule) and src/core/AdvisorySummary.H (the caveat block's
+  heading).  tests/gmpLayoutLesson.test.ts holds each rule a note names to
+  the finding of that name in the source, and each move's finding ids to a
+  native run.
 
   NO NUMBER HERE IS A STANDARD'S, with one exception that is named: the
   10 Pa guidance value of EU GMP Annex 1 para 4.14, which the teaching
   building declares as its step with that source.  Every other pressure,
-  grade, distance and room is an AUTHOR-SET ASSUMPTION of the teaching
-  building, labelled so.  What was READ, and how: EU GMP Annex 1 (the
-  Commission's PDF of 22 August 2022, C(2022) 5938 final: section 1, paras
-  4.4 and 4.12 to 4.14, and the glossary entry for an airlock), reused under
-  the Commission's document-reuse policy (Decision 2011/833/EU) with the
-  source acknowledged; and Directive 1999/92/EC, Annex I (EUR-Lex), for the
-  zone definitions.  Both are PARAPHRASED.  EudraLex Part I Chapters 3 and 5
-  (the non-sterile basis, added on the C150 review), the ISPE Baseline Guides and the
-  WHO HVAC guideline are named by title only and marked NOT READ.  Nothing
-  is quoted: the test refuses a quotation mark in the steps.
+  grade, distance and room is an author-set assumption of the teaching
+  building.  The two texts read are PARAPHRASED, nothing is quoted: the test
+  refuses a quotation mark in the steps.
 \*---------------------------------------------------------------------------*/
 
 import type { LessonLimit, LessonStep } from "./lessonStep.js";
 import type { QuizQuestion } from "./lessonQuiz.js";
 
-/** Every source the page names, with what was taken from it and how it was
- *  reached.  Drawn at the foot of the page. */
+export const GMP_LAYOUT_TITLE =
+  "The GMP interior of a tablet plant: rooms, air and the ways through them";
+
+/** The chapter's summary, drawn in normal ink under the title. */
+export const GMP_LAYOUT_OPENING =
+  "A pharmaceutical plant is laid out inside a building: an item is placed by the room it stands in, "
+  + "the grade of that room, the pressure that sets which way air leaks through its doors, and the "
+  + "routes that people, material and waste take through it.  A room carries a grade of cleanliness "
+  + "\\(r\\) (A to D, or CNC for a room with none), a pressure \\(p\\) above outside, and openings to "
+  + "its neighbours.  The cascade holds when the cleaner of two connected rooms is above the other by "
+  + "at least a step \\(\\Delta p_\\mathrm{min}\\), \\(p_\\mathrm{clean} - p_\\mathrm{less} \\ge "
+  + "\\Delta p_\\mathrm{min}\\); an airlock is classed by its pressure against the spaces it opens on; "
+  + "a contained room is held below its neighbours; and a hazardous-area room stands at least "
+  + "\\(s_\\mathrm{ATEX}\\) from an ignition room.  Choupo reads such a building from the case, stops "
+  + "on one that cannot exist and announces each rule that a building breaks.  The figure is the "
+  + "teaching building of the examples, a small oral-solid-dose block, as the engine checked it.";
+
+/** One source the chapter names, with what was taken from it. */
 export interface GmpSource { id: string; cite: string; used: string }
+
+/** One sentence on how the sources were reached. */
+export const GMP_SOURCES_PROVENANCE =
+  "European Commission Annex 1 and Directive 1999/92/EC were consulted and are paraphrased; the "
+  + "guides from ISPE and WHO and Chapters 3 and 5 of EudraLex Part I are named as the basis of a "
+  + "non-sterile plant, and no number or rule of this chapter comes from them.";
 
 export const GMP_SOURCES: readonly GmpSource[] = [
   { id: "annex1",
     cite: "European Commission, EudraLex Volume 4, EU Guidelines for Good "
       + "Manufacturing Practice, Annex 1: Manufacture of Sterile Medicinal "
       + "Products, C(2022) 5938 final, 22 August 2022",
-    used: "read: section 1 (scope), paras 4.4 (the four grades), 4.12 "
+    used: "section 1 (scope), paras 4.4 (the four grades), 4.12 "
       + "(airlocks, personnel and material, changing in stages), 4.13 (doors "
       + "not opened together), 4.14 (the 10 Pa guidance value and the "
       + "positively or negatively pressurised airlocks of containment) and "
-      + "the glossary entry for an airlock; paraphrased in steps 1 to 5.  "
-      + "Reused under the Commission's document-reuse policy (Commission "
-      + "Decision 2011/833/EU), the source acknowledged here." },
+      + "the glossary entry for an airlock.  Reused under the Commission's "
+      + "document-reuse policy (Decision 2011/833/EU), the source acknowledged here." },
   { id: "atex-1999-92",
     cite: "Directive 1999/92/EC of the European Parliament and of the Council "
       + "of 16 December 1999 on minimum requirements for improving the safety "
       + "and health protection of workers potentially at risk from explosive "
       + "atmospheres, Annex I (EUR-Lex, CELEX 31999L0092)",
-    used: "read: the definitions of the gas zones 0, 1 and 2 and the dust "
+    used: "the definitions of the gas zones 0, 1 and 2 and the dust "
       + "zones 20, 21 and 22 by how often and how long an explosive "
-      + "atmosphere is present, and its note that a layer of dust counts as "
-      + "a source; paraphrased in step 11." },
+      + "atmosphere is present, and the note that a layer of dust counts as "
+      + "a source." },
   { id: "eudralex-ch3-ch5",
     cite: "European Commission, EudraLex Volume 4, EU Guidelines for Good "
       + "Manufacturing Practice, Part I, Chapter 3 (Premises and Equipment) "
       + "and Chapter 5 (Production)",
-    used: "named as the GMP basis of a NON-sterile plant: premises, and the "
+    used: "the GMP basis of a non-sterile plant: premises, and the "
       + "prevention of cross-contamination by a risk assessment of product "
-      + "and containment (step 1).  NOT READ for this page; no rule or "
-      + "number on it comes from them." },
+      + "and containment." },
   { id: "ispe-osd",
     cite: "ISPE Baseline Guide, Volume 2: Oral Solid Dosage Forms",
-    used: "named as the industry's design guide for a tablet plant.  NOT "
-      + "READ; no number or rule on this page comes from it, and its tables "
-      + "grant no redistribution." },
+    used: "the industry's design guide for a tablet plant." },
   { id: "ispe-risk",
     cite: "ISPE Baseline Guide, Volume 7: Risk-Based Manufacture of "
       + "Pharmaceutical Products",
-    used: "named as the guide to containment by exposure band.  NOT READ." },
+    used: "the guide to containment by exposure band." },
   { id: "who-hvac",
     cite: "World Health Organization, Good manufacturing practices: "
       + "guidelines on heating, ventilation and air-conditioning systems for "
       + "non-sterile pharmaceutical products",
-    used: "named as the guide to the air systems behind the grades of a "
-      + "non-sterile plant.  NOT READ." },
+    used: "the guide to the air systems behind the grades of a "
+      + "non-sterile plant." },
+  { id: "bernoulli",
+    cite: "Bird, R. B., Stewart, W. E. and Lightfoot, E. N., Transport "
+      + "Phenomena, 2nd ed., Wiley, 2002, Chapter 7 (Equations of change for "
+      + "isothermal systems), the Bernoulli equation for an inviscid, "
+      + "incompressible stream",
+    used: "the velocity of air through a crack at a pressure difference, "
+      + "as the sharp-edged-orifice limit." },
   { id: "record",
     cite: "Choupo design record, A GMP interior is declared and checked "
       + "(docs/design/a-gmp-interior-is-declared-and-checked.md)",
-    used: "read in full: the grammar of the building block, the decisions "
-      + "taken on stated defaults, what is refused and what is announced, "
-      + "and what is not checked." },
+    used: "the grammar of the building block, the decisions "
+      + "taken on stated defaults, what is stopped and what is announced, "
+      + "and what is outside the check." },
 ];
 
 export const GMP_LAYOUT_STEPS: readonly LessonStep[] = [
-  // ---- Part 1: cleanliness grades --------------------------------------------
   {
     n: 1,
-    title: "A tablet plant is laid out inside a building",
-    body: "A chemical plant is laid out on a plot; a pharmaceutical plant is "
-      + "laid out inside a building, and the questions change.  Where an item "
-      + "stands matters less than which room it stands in, how clean that room "
-      + "is kept, which way the air moves through its doors, and who and what "
-      + "walks through it.  The cleanliness of a room is its grade.  The "
-      + "European GMP guideline for sterile products, Annex 1, names four: "
-      + "grade A, the critical zone where the product is open to the air during "
-      + "the riskiest operations; grade B, the room around a grade A zone; and "
-      + "grades C and D, cleanrooms for the less critical stages.  A tablet is "
-      + "not a sterile product, and Annex 1 is written for sterile products -- "
-      + "but its own scope says that some of its principles, among them the "
-      + "design of premises, the classification of cleanrooms and gowning, may "
-      + "be used for products that are not sterile.  So an oral-solid-dose "
-      + "plant may borrow the vocabulary by declaration.  In this example the "
-      + "rooms where the product is open are declared grade D by analogy, and "
-      + "the rest controlled, not classified (CNC), the industry's word for a "
-      + "room with no grade -- the example's choice, justified in its case, "
-      + "not a requirement for every oral-solid-dose plant.  For a product "
-      + "that is not sterile the GMP basis is the general guide itself -- its "
-      + "chapters on premises (3) and production (5), with the prevention of "
-      + "cross-contamination and a quality risk assessment of the product and "
-      + "its containment -- and which grade, if any, a room gets is that "
-      + "assessment's answer, not a value looked up.",
+    title: "Cleanliness grades",
+    body: "The cleanliness of a room is its grade.  The European GMP guideline for "
+      + "sterile products, Annex 1, names four: grade A, the critical zone where the "
+      + "product is open to the air during the riskiest operations; grade B, the room "
+      + "around a grade A zone; and grades C and D, cleanrooms for the less critical "
+      + "stages.  Annex 1 is written for sterile products, and its scope states that some "
+      + "of its principles, among them the design of premises, the classification of "
+      + "cleanrooms and gowning, may be used for products that are not sterile.  An "
+      + "oral-solid-dose plant may therefore borrow the vocabulary by declaration.  In "
+      + "the teaching building the rooms where the product is open are declared grade D "
+      + "by analogy, and the others CNC (controlled, not classified), the industry's word "
+      + "for a room with no grade.  This is the building's choice, justified in its "
+      + "case.  For a product that is not sterile the GMP basis is the general guide: "
+      + "its Chapter 3 on premises and Chapter 5 on production, with the prevention of "
+      + "cross-contamination and a quality risk assessment of the product and its "
+      + "containment, and the grade of a room, if any, is the answer of that assessment.  "
+      + "The engine orders the grades by a rank \\(r\\) and compares ranks, never "
+      + "particle counts.",
     formula: String.raw`r(\text{A}) = 4,\; r(\text{B}) = 3,\; r(\text{C}) = 2,\; r(\text{D}) = 1,\; r(\text{CNC}) = 0,\; r(\text{outside}) = -1`,
     where: [
       { sym: "r", means: "the cleanliness rank the engine gives a grade: the "
         + "higher, the cleaner" },
     ],
-    note: "The grades are paraphrased from Annex 1 para 4.4 and its scope from "
-      + "section 1.  The ranks: src/postProcessing/layout/BuildingLayout.cpp:"
-      + "120-127.  A room's grade is one of the five words, read at "
-      + "BuildingLayout.cpp:440; any other word is refused.",
+    note: "In the engine: rankOf and the grade word read in "
+      + "src/postProcessing/layout/BuildingLayout.cpp; any word other than the five "
+      + "grades stops the run.  Grades paraphrased from Annex 1 para 4.4, scope from "
+      + "section 1.",
   },
   {
     n: 2,
-    title: "What Choupo reads: rooms, openings and flows, all declared",
-    body: "A case declares its building in system/layoutDict as a building "
-      + "block: the floors, each room as a box on a floor with its grade and "
-      + "its pressure, every opening between two spaces (a door on one floor, "
-      + "a stair or a lift between two), and the three flows -- personnel, "
-      + "material, waste -- as the list of rooms each passes through.  An "
-      + "airlock is not a kind of door: it is a room with a role (personnel "
-      + "airlock, material airlock, or gowning room) and a regime, because it "
-      + "has a floor, a grade and a pressure of its own.  The engine then does "
-      + "two different things, and the difference is the first lesson of the "
-      + "page.  A building that cannot exist -- two rooms sharing a volume, a "
-      + "door between rooms with no common wall, a door between two floors -- "
-      + "is refused: the run stops and names the defect.  A building that "
-      + "exists but breaks a rule is announced: the run finishes, and the "
-      + "finding is printed on the error stream, again in the caveat block at "
-      + "the end under PLANT LAYOUT, and in the result the page draws.  The "
-      + "teaching building below, seventeen rooms on two floors, raises no "
-      + "finding as designed; every exercise changes one declaration and shows "
-      + "what the engine says.  Try the first: raise the compression room to "
-      + "grade C, and see what one cleaner room asks of its neighbours.",
-    note: "An airlock's role and regime: BuildingLayout.cpp:436-438 and "
-      + "BuildingLayout.cpp:441-442.  Two rooms sharing a volume refused: "
-      + "BuildingLayout.cpp:538-542.  Every announcement goes to the error "
-      + "stream and the advisory log in one call, BuildingLayout.cpp:80-83; "
-      + "the caveat block's heading for that log is "
-      + "src/core/AdvisorySummary.H:117.",
+    title: "What the case declares: a building that cannot exist and one that breaks a rule",
+    body: "A case declares its building in system/layoutDict as a building block: the "
+      + "floors; each room as a box on a floor with its grade and its pressure; every "
+      + "opening between two spaces (a door on one floor, a stair or a lift between two); "
+      + "and the three flows, personnel, material and waste, each as the list of rooms it "
+      + "passes through.  An airlock is a room with a role (personnel airlock, material "
+      + "airlock or gowning room) and a regime, because it has a floor, a grade and a "
+      + "pressure of its own.  The engine distinguishes two outcomes.  A building that "
+      + "cannot exist, two rooms sharing a volume, a door between rooms with no common "
+      + "wall, a door between two floors, is stopped: the run ends and names the defect.  "
+      + "A building that exists and breaks a rule is announced: the run finishes and each "
+      + "finding is printed on the error stream, repeated in the caveat block under PLANT "
+      + "LAYOUT and published in the result block that the figures draw.  The teaching "
+      + "building, seventeen rooms on two floors, raises no finding as designed; each "
+      + "example below changes one declaration and sets the engine's answer beside it.",
+    note: "In the engine: the airlock role and regime words, two rooms sharing a volume "
+      + "and a door between floors stop the run in BuildingLayout.cpp; every "
+      + "announcement goes to the error stream and the advisory log in one call, and the "
+      + "caveat block's heading is in src/core/AdvisorySummary.H.",
   },
-
-  // ---- Part 2: the pressure cascade ------------------------------------------
   {
     n: 3,
-    title: "The pressure cascade: air flows from clean to less clean",
-    body: "A door is never perfectly tight and is opened many times a shift, "
-      + "so the design aims for the air through it to move the right way: out "
-      + "of the cleaner room, into the less clean one.  That is done by "
-      + "holding the cleaner room at a higher pressure, which sets the "
-      + "direction of the leakage through a closed door.  It does not "
-      + "guarantee that nothing crosses: an open door, the wake of a person "
-      + "or a trolley, turbulence and a failed extract fan carry air and "
-      + "particles both ways, which is why doors are interlocked, flows "
-      + "are monitored and alarmed, and a static pressure difference is "
-      + "one control among several.  Annex 1 gives a guidance value of "
-      + "at least 10 Pa between adjacent rooms of different grades; the "
-      + "teaching building declares that value as its step, with that source "
-      + "(a choice of the example, for its grade D rooms), "
-      + "and the engine checks every pressure against the step the case "
-      + "declared -- a case that declares none is refused, because no step is "
-      + "shipped.  Pressures are declared as a commissioning sheet writes "
-      + "them, each room against another room or against outside, and the "
-      + "engine adds them up along that chain to one pressure per room.  Then, "
-      + "for every door between two rooms of different grade, the cleaner one "
-      + "must be higher by the step.  A door between a CNC room and outside is "
-      + "not asked: nothing graded is at stake.",
-    formula: String.raw`p_i = p_{\mathrm{ref}(i)} + \Delta p_i, \qquad p_\mathrm{clean} - p_\mathrm{less} \ge \Delta p_\mathrm{min}`,
+    title: "Pressure and the cascade",
+    body: "A door is not tight and is opened many times a shift, so the design aims for "
+      + "the air through it to move out of the cleaner room into the less clean one.  "
+      + "Holding the cleaner room at the higher pressure sets the direction of leakage "
+      + "through a closed door.  It does not stop crossings: an open door, the wake of a "
+      + "person or a trolley, turbulence and a failed extract fan carry air and "
+      + "particles both ways, and a static pressure difference is one control among "
+      + "several, with interlocked doors and monitored, alarmed flows.  Annex 1 gives a "
+      + "guidance value of at least 10 Pa between adjacent rooms of different grades.  "
+      + "The teaching building declares that value as its step, with that source, and "
+      + "the engine checks every pressure against the step the case declared; a case "
+      + "that declares none is stopped, because no step is built in.  Pressures are "
+      + "declared as a commissioning sheet writes them, each room against another room or "
+      + "against outside, and the engine adds them along that chain to one pressure per "
+      + "room.  For every opening between two rooms of different grade, neither an "
+      + "airlock, the cleaner room must be above the other by the step.  An opening "
+      + "between a CNC room and outside is not asked: nothing graded is at stake, and "
+      + "neither is a pair of which one room is contained and the other not (see "
+      + "containment).",
+    derivation: [
+      { step: "Let room i be declared a difference \\(\\Delta p_i\\) above the room "
+        + "\\(\\mathrm{ref}(i)\\); outside is the datum with \\(p = 0\\).  Adding the "
+        + "differences down the chain to outside gives the pressure of room i above "
+        + "outside.",
+        eq: String.raw`p_i = \Delta p_i + p_{\mathrm{ref}(i)}` },
+      { step: "Air leaks through a crack of a closed door from the higher pressure to the "
+        + "lower.  For a sharp-edged opening and an incompressible stream, Bernoulli's "
+        + "equation between the two rooms, with the velocity head of the room air "
+        + "neglected, gives the velocity in the crack for a difference \\(\\Delta p\\) "
+        + "(Bird, Stewart and Lightfoot, Chapter 7).",
+        eq: String.raw`\Delta p = \tfrac{1}{2}\,\rho\, v^2 \;\Rightarrow\; v = \sqrt{\frac{2\,\Delta p}{\rho}}` },
+      { step: "The direction of that velocity is the sign of the pressure difference, so "
+        + "the leak runs from clean to less clean exactly when the clean room is the "
+        + "higher; the step \\(\\Delta p_\\mathrm{min}\\) is the margin kept over zero.",
+        eq: String.raw`p_\mathrm{clean} - p_\mathrm{less} \ge \Delta p_\mathrm{min}` },
+    ],
+    formula: String.raw`p_i = p_{\mathrm{ref}(i)} + \Delta p_i, \qquad p_\mathrm{clean} - p_\mathrm{less} \ge \Delta p_\mathrm{min}, \qquad v = \sqrt{\frac{2\,\Delta p}{\rho}}`,
     where: [
       { sym: "p_i", means: "room i's pressure above outside, as the engine "
         + "resolves it", unit: "Pa" },
@@ -209,51 +225,45 @@ export const GMP_LAYOUT_STEPS: readonly LessonStep[] = [
         unit: "Pa" },
       { sym: "\\Delta p_\\mathrm{min}", means: "the step the case declares "
         + "(cascade minimumStep)", unit: "Pa" },
+      { sym: "\\Delta p", means: "the pressure difference across a closed door",
+        unit: "Pa" },
+      { sym: "\\rho", means: "the density of the air", unit: "kg/m3" },
+      { sym: "v", means: "the velocity of the air in the crack", unit: "m/s" },
     ],
-    note: "The 10 Pa guidance value is Annex 1 para 4.14.  An undeclared step "
-      + "refused: BuildingLayout.cpp:375-378; the chain added up: "
-      + "BuildingLayout.cpp:518; a CNC room against outside not asked: "
-      + "BuildingLayout.cpp:820; the comparison and the finding: "
-      + "BuildingLayout.cpp:822-823.",
+    note: "In the engine: the chain is added in BuildingLayout.cpp where the pressure of "
+      + "each room is resolved, and the rule is cascadeCheck, finding cascade.  The "
+      + "10 Pa guidance value is Annex 1 para 4.14.  The velocity is the chapter's "
+      + "arithmetic; the engine publishes pressures and findings only.",
   },
   {
     n: 4,
-    title: "Turn the coating room's pressure down and watch two rules part",
-    body: "In the teaching building the coating room (grade D, 25 Pa) opens "
-      + "onto packaging (CNC, 5 Pa) through a cascade airlock at 15 Pa.  Lower "
-      + "the coating room's pressure in the exercise below.  At 16 Pa nothing "
-      + "is said: the room is still 11 Pa above packaging, and the airlock "
-      + "still lies between its neighbours.  At 15 Pa the cascade itself holds "
-      + "-- exactly 10 Pa -- but the airlock rule fires: an airlock at the same "
-      + "pressure as the room it should step down from is no step.  At 12 Pa "
-      + "both fire.  Two rules, one number: the cascade asks how much higher "
-      + "the cleaner room is, the airlock rule asks whether the airlock is "
-      + "really between its two sides.  Type any value and read which one "
-      + "the engine names.",
-  },
-
-  // ---- Part 3: airlocks ----------------------------------------------------------
-  {
-    n: 5,
-    title: "Three airlocks: a step, a bubble and a sink",
-    body: "Annex 1 asks for an airlock wherever people or material move "
-      + "between grades, separate ones for personnel and material where "
-      + "possible, with doors that are not opened together; its glossary calls "
-      + "an airlock an enclosed space with interlocked doors that keeps the "
-      + "pressure difference between its neighbours.  What an airlock does is "
-      + "set by its pressure, and the case declares which of three it is.  A "
-      + "cascade airlock lies between its two sides, one more step down the "
-      + "cascade.  A bubble airlock is higher than both sides by the step, so "
-      + "air leaves it through both doors and air from either side is pushed "
-      + "back.  A sink airlock is lower than both by the step, so air enters "
-      + "it through both doors and is exhausted, and what is in the air on "
-      + "one side is drawn away from the other.  Both reduce what crosses "
-      + "with the doors closed; neither proves that nothing does (step 3).  "
-      + "The engine does not take "
-      + "the word on trust: it checks the declared regime against the "
-      + "declared pressures.  Try it below -- declare the sink airlock into "
-      + "the spray-drying suite a bubble, without changing its pressure, and "
-      + "then a cascade.",
+    title: "Airlocks: cascade, bubble and sink",
+    body: "Annex 1 asks for an airlock wherever people or material move between grades, "
+      + "separate ones for personnel and material where possible, with doors that are not "
+      + "opened together; its glossary describes an airlock as an enclosed space with "
+      + "interlocked doors that keeps the pressure difference between its neighbours.  "
+      + "What an airlock does is set by its pressure, and the case declares which of "
+      + "three it is.  A cascade airlock lies between its two sides, one more step down "
+      + "the cascade.  A bubble airlock is above both sides by the step, so air leaves "
+      + "through both doors and air from either side is pushed back.  A sink airlock is "
+      + "below both by the step, so air enters through both doors and is exhausted, and "
+      + "what is in the air on one side is drawn away from the other.  Both reduce what "
+      + "crosses with the doors closed and neither proves that nothing does.  The "
+      + "engine does not take the word on trust: it checks the declared regime against "
+      + "the declared pressures.  A cascade airlock must also separate its two sides "
+      + "by the cascade step, and a door to an airlock is left out of the direct "
+      + "cascade check, because the airlock rule speaks for it.",
+    derivation: [
+      { step: "Air crosses each door from the higher pressure to the lower.  At the "
+        + "airlock the two doors lead to spaces j of pressures \\(p_j\\), and the flow "
+        + "through door j leaves the airlock when \\(p_\\mathrm{AL} - p_j > 0\\).",
+        eq: String.raw`\operatorname{sgn}\,(p_\mathrm{AL} - p_j)` },
+      { step: "Bubble: both signs positive, with margin at least the step over the "
+        + "highest neighbour.  Sink: both negative, with margin at least the step under "
+        + "the lowest neighbour.  Cascade: one positive and one negative, the airlock "
+        + "strictly between its neighbours.",
+        eq: String.raw`\text{bubble: } p_\mathrm{AL} - \max_j p_j \ge \Delta p_\mathrm{min}, \qquad \text{sink: } \min_j p_j - p_\mathrm{AL} \ge \Delta p_\mathrm{min}, \qquad \text{cascade: } \min_j p_j < p_\mathrm{AL} < \max_j p_j` },
+    ],
     formula: String.raw`\text{bubble: } p_\mathrm{AL} - \max_j p_j \ge \Delta p_\mathrm{min}, \qquad \text{sink: } \min_j p_j - p_\mathrm{AL} \ge \Delta p_\mathrm{min}, \qquad \text{cascade: } \min_j p_j < p_\mathrm{AL} < \max_j p_j`,
     where: [
       { sym: "p_\\mathrm{AL}", means: "the airlock's pressure above outside",
@@ -262,179 +272,140 @@ export const GMP_LAYOUT_STEPS: readonly LessonStep[] = [
         + "through a door, a stair or a lift" },
       { sym: "p_j", means: "the pressure of space j above outside (outside "
         + "itself counts as zero)", unit: "Pa" },
+      { sym: "\\Delta p_\\mathrm{min}", means: "the cascade step the case declares",
+        unit: "Pa" },
     ],
-    note: "Paraphrased from Annex 1 paras 4.12 and 4.13 and the glossary.  The "
-      + "bubble: BuildingLayout.cpp:860; the sink: BuildingLayout.cpp:865; the "
-      + "cascade airlock strictly between: BuildingLayout.cpp:872-873; and "
-      + "the cascade asked of its two sides across it: "
-      + "BuildingLayout.cpp:878-881.  A door to an airlock is left out of the "
-      + "direct cascade check, BuildingLayout.cpp:834, because the airlock "
-      + "rule speaks for it.",
+    note: "In the engine: the airlock rule of BuildingLayout.cpp, finding airlockRegime, "
+      + "with the cascade asked of the two sides across a cascade airlock.  Paraphrased "
+      + "from Annex 1 paras 4.12 and 4.13 and the glossary.",
   },
   {
-    n: 6,
-    title: "Why the airlock of a contained room is a sink",
-    body: "The spray-drying suite of the teaching building is contained (part "
-      + "5): its powder must stay in.  Its airlocks are sinks, at 5 Pa, and the "
-      + "suite itself is at 15 Pa -- above its airlocks.  That is not a "
-      + "mistake, and the engine does not announce it: air leaves the suite "
-      + "into each sink and is exhausted there, while air from the dispensary "
-      + "(or, on the far side, the blending room) enters the same sink from "
-      + "its other door, so the design intent is that the suite's air does "
-      + "not reach the dispensary -- an intent the pressures support with "
-      + "the doors closed, not a demonstration.  A sink is lower than the contained room by design, "
-      + "and the engine exempts a sink from the rule that a contained room must "
-      + "be negative to its neighbours.  Declare the same airlock a bubble and "
-      + "the exemption goes with the word: the suite must now be below it by "
-      + "the step, and it is above it.  Declare it a cascade and the engine "
-      + "says more: a cascade passes the room's air on to the next room, which "
-      + "is exactly what a contained room must not do.",
-    note: "The sink's exemption: BuildingLayout.cpp:916; the cascade airlock "
-      + "on a contained room announced: BuildingLayout.cpp:911-912.",
-  },
-
-  // ---- Part 4: gowning ------------------------------------------------------------
-  {
-    n: 7,
-    title: "Gowning: people change for the grade they enter",
-    body: "People are the largest source of particles in a clean room, so "
-      + "they change their clothes on the way in -- in a gowning room, which "
-      + "is a personnel airlock where garments change.  Annex 1 describes "
-      + "personnel airlocks as stages of increasing cleanliness, and asks that "
-      + "the last stage be, at rest, of the grade of the room it leads to.  "
-      + "The engine walks every personnel flow room by room and keeps one "
-      + "number: the grade the person is gowned for, which is the grade of the "
-      + "last gowning room passed.  Stepping outside, or into a CNC room, "
-      + "un-gowns.  Entering a graded room cleaner than the gown is announced.  "
-      + "Two exercises: declare the gowning room CNC (the garments are now "
-      + "for CNC), or send the operators round it.",
+    n: 5,
+    title: "Gowning",
+    body: "People are the largest source of particles in a clean room, so they change "
+      + "their clothes on the way in, in a gowning room: a personnel airlock where "
+      + "garments change.  Annex 1 describes personnel airlocks as stages of increasing "
+      + "cleanliness and asks that the last stage be, at rest, of the grade of the room "
+      + "it leads to.  The engine walks every personnel flow room by room and keeps one "
+      + "number, the rank for which the person is gowned: the rank of the last gowning "
+      + "room passed.  Outside, or a CNC room, drops the gown.  Entering a graded room "
+      + "cleaner than the gown is announced.",
     formula: String.raw`r_\mathrm{room} \le g`,
     where: [
       { sym: "r_\\mathrm{room}", means: "the rank of a graded room the person "
-        + "enters (step 1's r)" },
+        + "enters (section 1's r)" },
       { sym: "g", means: "the rank of the last gowning room passed since the "
         + "flow last left outside or a CNC room; minus one when none" },
     ],
-    note: "Paraphrased from Annex 1 para 4.12 and its item (i).  Outside "
-      + "un-gowns at BuildingLayout.cpp:981, a gowning room sets the gown at "
-      + "BuildingLayout.cpp:983, a CNC room un-gowns at BuildingLayout.cpp:986, "
-      + "and the entry is announced at BuildingLayout.cpp:987-988.",
+    note: "In the engine: the walk over each personnel flow in BuildingLayout.cpp, "
+      + "finding ungownedEntry.  Paraphrased from Annex 1 para 4.12.",
   },
-
-  // ---- Part 5: containment ----------------------------------------------------------
   {
-    n: 8,
-    title: "Containment of a potent ingredient: the cascade turned round",
-    body: "Some active ingredients are potent enough that the dust of a few "
-      + "milligrams is a hazard to the people who breathe it.  How potent a "
-      + "substance is, for this purpose, is a band set from its toxicology -- "
-      + "the occupational exposure band -- which the supplier's safety data "
-      + "sheet and the company's industrial hygienists provide.  Choupo does "
-      + "not know it.  The case says a room is contained, with its reason, and "
-      + "the engine then asks two things of that room.  It is negative to its "
-      + "neighbours by the step, so the air moves in and the dust stays in -- "
-      + "the cascade turned round, which is why Annex 1 para 4.14 allows the "
-      + "pressures to be modified for hazardous materials.  And it opens only "
-      + "on another contained room or through a bubble or sink airlock, never "
-      + "directly onto a corridor.  Here the cascade and the containment pull "
-      + "in opposite directions: the corridor wants to be clean and higher, "
-      + "the suite wants to be lower; the airlock is how a design reconciles "
-      + "them.  Try declaring the dispensary contained, or opening a door "
-      + "from the spray-drying suite onto the corridor.",
+    n: 6,
+    title: "Containment of a potent ingredient",
+    body: "Some active ingredients are potent enough that the dust of a few milligrams "
+      + "is a hazard to the people who breathe it.  How potent a substance is for this "
+      + "purpose is a band set from its toxicology, the occupational exposure band, which "
+      + "the supplier's safety data sheet and the company's industrial hygienists "
+      + "provide.  The engine takes no exposure band.  The case says a room is "
+      + "contained, with its reason, and the engine asks two things of that room.  It is "
+      + "below its neighbours by the step, so the air moves in and the dust stays in: "
+      + "the cascade turned round, which Annex 1 para 4.14 allows by letting the "
+      + "pressures be modified for hazardous materials.  And it opens only on another "
+      + "contained room or through a bubble or sink airlock, never directly onto a "
+      + "corridor.  The corridor is held clean and high and the suite low, and the "
+      + "airlock reconciles them.  The spray-drying suite of the teaching building is "
+      + "contained.  Its airlocks are sinks, at 5 Pa, and the suite itself is at 15 Pa, "
+      + "above its airlocks.  Air leaves the suite into each sink and is exhausted there, "
+      + "while air from the dispensary, or on the far side the blending room, enters the "
+      + "same sink from its other door, so the design intent is that the suite's air "
+      + "does not reach the dispensary.  The pressures support that intent with the "
+      + "doors closed; they do not demonstrate it.  A sink is lower than the contained "
+      + "room by design, and the engine exempts a sink from the rule that a contained "
+      + "room be below its neighbours.  A bubble loses the exemption: the suite must "
+      + "then be below it by the step.  A cascade airlock passes the room's air to the "
+      + "next room, which a contained room must not do, and the engine says so.",
     formula: String.raw`p_j - p_\mathrm{c} \ge \Delta p_\mathrm{min} \quad \text{for every neighbour } j \text{ that is not a sink airlock}`,
     where: [
+      { sym: "p_j", means: "the pressure of the space the contained room opens on",
+        unit: "Pa" },
       { sym: "p_\\mathrm{c}", means: "the contained room's pressure above "
         + "outside", unit: "Pa" },
+      { sym: "\\Delta p_\\mathrm{min}", means: "the cascade step the case declares",
+        unit: "Pa" },
     ],
-    note: "The containment word: BuildingLayout.cpp:454-455.  A contained "
-      + "room opening directly on a space that is neither contained nor an "
-      + "airlock: BuildingLayout.cpp:906-907; the pressure rule: "
-      + "BuildingLayout.cpp:918-919.  The cascade is not asked between a "
-      + "contained room and a room that is not, BuildingLayout.cpp:816, "
-      + "because the two rules would contradict each other there.",
-  },
-
-  // ---- Part 6: unidirectional flows ------------------------------------------------------
-  {
-    n: 9,
-    title: "Three flows, one way each, kept apart",
-    body: "Three things move through a tablet plant.  People come in from the "
-      + "street, gown and go to work.  Material comes in raw and leaves "
-      + "packed, one way, never back through a room it has left -- a room it "
-      + "returned to would hold clean and less clean product together.  Waste "
-      + "leaves by its own route.  The engine reads each flow as the list of "
-      + "spaces it passes through and checks it against the rules this "
-      + "example's building declares -- the one-way material rule is a way "
-      + "of organising this plant, not a GMP requirement for every one: "
-      + "campaigns, closed systems and separation in time can justify "
-      + "another arrangement, and each needs its own analysis.  Every step must cross a "
-      + "declared door, stair or lift; people must use personnel airlocks and "
-      + "material and waste material airlocks; a material flow must never "
-      + "enter a room twice; and a room that a personnel flow and the material "
-      + "flow both pass through is a crossing, as is a room the waste and the "
-      + "material both pass through.  The first and last rooms of a flow are "
-      + "where it starts and ends -- the room an operator works in -- so "
-      + "meeting there is the work, not a crossing.  Where two flows must "
-      + "share a room (one corridor in a small plant), the case declares the "
-      + "room shared and says why (closed containers, separation in time by "
-      + "procedure); the engine requires the reason.  Try sending the rejects "
-      + "out through the product train, or the operators through the blending "
-      + "room.",
-    note: "A step through a wall: BuildingLayout.cpp:938-941; the wrong "
-      + "airlock: BuildingLayout.cpp:952-956; a material flow entering a room "
-      + "twice: BuildingLayout.cpp:968-969; the rooms a flow passes through: "
-      + "BuildingLayout.cpp:1002-1007; the crossing: BuildingLayout.cpp:1019-1020; "
-      + "waste meeting material: BuildingLayout.cpp:1026; a shared room needs "
-      + "its reason: BuildingLayout.cpp:779.",
+    note: "In the engine: the containment word is read with the room; the rules are the "
+      + "access test and the pressure test of BuildingLayout.cpp, findings "
+      + "containmentAccess and containmentNotNegative; the cascade is not asked between a "
+      + "contained room and one that is not, because the two rules would contradict each "
+      + "other.  Annex 1 para 4.14.",
   },
   {
-    n: 10,
-    title: "A legal route is not a good one",
-    body: "The third flow exercise sends the product from the dispensary "
-      + "down the corridor to blending, skipping the spray-drying suite.  "
-      + "Every door it uses exists, so there is no flow through a wall; but "
-      + "the corridor is the operators' way to the presses and the rejects' "
-      + "way out, and the engine now finds both flows meeting the product "
-      + "there.  A single central corridor that carries everything is the "
-      + "textbook objection to a small plant's layout, and the answer is a "
-      + "separate material route -- or, where the plant is too small for one, "
-      + "a shared declaration with a reason someone will have to defend.",
+    n: 7,
+    title: "Flows of people, material and waste",
+    body: "Three things move through a tablet plant.  People come in from the street, "
+      + "gown and go to work.  Material comes in raw and leaves packed, one way, without "
+      + "returning through a room it has left; a room it returned to would hold clean "
+      + "and less clean product together.  Waste leaves by its own route.  The engine "
+      + "reads each flow as the list of spaces it passes through and checks it against "
+      + "the rules the building declares.  The one-way material rule is a way of "
+      + "organising this plant and a GMP requirement of none: campaigns, closed systems "
+      + "and separation in time can justify another arrangement, and each needs its own "
+      + "analysis.  Every step of a flow crosses a declared door, stair or lift; people "
+      + "use personnel airlocks and material and waste use material airlocks; a material "
+      + "flow enters no room twice; and a room that a personnel flow and the material "
+      + "flow both pass through is a crossing, as is a room the waste and the material "
+      + "both pass through.  The first and last rooms of a flow are where it starts and "
+      + "ends, the room an operator works in, so meeting there is the work and not a "
+      + "crossing.  Where two flows must share a room, one corridor in a small plant, the "
+      + "case declares the room shared with its reason, closed containers or separation "
+      + "in time by procedure, and the engine requires the reason.  A route may use only "
+      + "doors that exist and still be a poor one: a single central corridor carrying "
+      + "operators, rejects and product is the textbook objection to the layout of a "
+      + "small plant, and the answer is a separate material route or a shared "
+      + "declaration with a reason that someone defends.",
+    note: "In the engine: the flow walk of BuildingLayout.cpp; findings flowBreak (a step "
+      + "through a wall), wrongAirlock, materialRevisit, flowCrossing and "
+      + "wasteMeetsMaterial; the reason of a shared room is read with the block.",
   },
-
-  // ---- Part 7: solvents and ATEX ----------------------------------------------------------
   {
-    n: 11,
-    title: "Solvents and ATEX: why the spray-drying suite is a room of its own",
-    body: "An amorphous solid dispersion -- the drug dissolved in a polymer so "
-      + "that it stays amorphous and dissolves well -- is often made by spray "
-      + "drying a solution in an organic solvent.  The suite where the solvent "
-      + "evaporates is then a hazardous area.  The European workplace directive "
-      + "on explosive atmospheres classifies a place by how often and how "
-      + "long an explosive atmosphere is present: for a gas or vapour, zone 0 "
-      + "where it is present continuously, for long periods or frequently; "
-      + "zone 1 where it is likely occasionally in normal operation; zone 2 "
-      + "where it is not likely in normal operation and short-lived if it "
-      + "occurs; and zones 20, 21 and 22 the same for a cloud of combustible "
-      + "dust -- which a dryer's powder can be, and the directive counts a "
-      + "layer of dust as a source too.  So the suite is its own room, "
-      + "zoned, and kept away from ignition sources such as switchgear and "
-      + "motors that are not rated for the zone.  A room is not a zone because "
-      + "a solvent is in it: a classification starts from each source of "
-      + "release, its grade (how often and how long it releases), the "
-      + "ventilation and its availability, and from those sets the zone and "
-      + "its extent -- a study this page does not do, so the zone of each "
-      + "room is an input the case declares.  The case declares the zone "
-      + "of each room with its source, which rooms are ignition sources with "
-      + "the reason, and the separation between them; the engine announces "
-      + "an ATEX room that is an ignition room, opens on one through a door, "
-      + "or stands closer to one than the separation, measured as the clear "
-      + "distance between the two room volumes -- a geometric check of the "
-      + "declaration, which does not show that an ignition source is "
-      + "itself protected.  It also announces a "
-      + "building that has both and declares no separation at all, rather "
-      + "than pass it.  In the teaching building the electrical room above "
-      + "the lobby is about 7.3 m from the suite; raise the separation past "
-      + "that, or remove it.",
+    n: 8,
+    title: "Solvents and hazardous areas",
+    body: "An amorphous solid dispersion, the drug dissolved in a polymer so that it "
+      + "stays amorphous and dissolves well, is often made by spray drying a solution in "
+      + "an organic solvent.  The suite where the solvent evaporates is a hazardous area.  "
+      + "The European workplace directive on explosive atmospheres classifies a place by "
+      + "how often and how long an explosive atmosphere is present: for a gas or vapour, "
+      + "zone 0 where it is present continuously, for long periods or frequently; zone 1 "
+      + "where it is likely occasionally in normal operation; zone 2 where it is unlikely "
+      + "in normal operation and short-lived if it occurs; and zones 20, 21 and 22 the "
+      + "same for a cloud of combustible dust, which a dryer's powder can be, the "
+      + "directive counting a layer of dust as a source too.  The suite is a room of its "
+      + "own, zoned, and kept away from ignition sources such as switchgear and motors "
+      + "that are not rated for the zone.  A room is a zone because of its sources of "
+      + "release, their grade, the ventilation and its availability, and a "
+      + "classification study sets the zone and its extent; this chapter makes no such "
+      + "study, so the zone of each room is an input the case declares.  The case "
+      + "declares the zone of each room with its source, which rooms are ignition "
+      + "sources with the reason, and the separation between them.  The engine "
+      + "announces a hazardous-area room that is itself an ignition room, one that opens "
+      + "on such a room through a door, or one closer to it than the separation, the "
+      + "distance being the clear distance between the two room volumes.  It also "
+      + "announces a building with both kinds of room and no declared separation, rather "
+      + "than pass it.  The check is geometric.  Explosion venting or suppression, the "
+      + "certification of the electrical equipment, an exterior wall to vent through and "
+      + "the extent of each zone come from a classification study and a design "
+      + "that the check does not reach.",
+    derivation: [
+      { step: "Along one axis the clear distance of two intervals is zero when they "
+        + "overlap and the gap between the nearer ends otherwise.",
+        eq: String.raw`g_x = \max\left(0,\; x_{1,\min} - x_{2,\max},\; x_{2,\min} - x_{1,\max}\right)` },
+      { step: "The distance between two boxes is the minimum of the distance between a "
+        + "point of one and a point of the other.  The squared distance is a sum over the "
+        + "axes of independent terms, so its minimum is the sum of the per-axis minima, "
+        + "which are the gaps.",
+        eq: String.raw`s = \sqrt{g_x^2 + g_y^2 + g_z^2}` },
+    ],
     formula: String.raw`s = \sqrt{g_x^2 + g_y^2 + g_z^2} \ge s_\mathrm{ATEX}`,
     where: [
       { sym: "s", means: "the clear distance between the two room volumes "
@@ -446,173 +417,165 @@ export const GMP_LAYOUT_STEPS: readonly LessonStep[] = [
       { sym: "s_\\mathrm{ATEX}", means: "the separation the case declares "
         + "(atexSeparation distance)", unit: "m" },
     ],
-    note: "The zone definitions are paraphrased from Directive 1999/92/EC, "
-      + "Annex I.  A zone is one of the six numbers, BuildingLayout.cpp:456-466; "
-      + "an ignition room declares its reason, BuildingLayout.cpp:471.  The "
-      + "clear distance: BuildingLayout.cpp:197-204.  No separation declared: "
-      + "BuildingLayout.cpp:1043-1044; one room both: BuildingLayout.cpp:1055-1056; "
-      + "a door between them: BuildingLayout.cpp:1060-1061; too close: "
-      + "BuildingLayout.cpp:1068-1070.",
+    note: "In the engine: boxGap and the ATEX test of BuildingLayout.cpp, finding "
+      + "atexIgnition, and atexSeparationUndeclared where no separation is declared.  "
+      + "Zone definitions paraphrased from Directive 1999/92/EC, Annex I.",
   },
   {
-    n: 12,
-    title: "What the zone does not tell the engine",
-    body: "A real solvent suite is also built to survive what it is zoned "
-      + "against: the dryer and its ducts carry explosion venting or "
-      + "suppression, a room that vents does so to an outside wall, the "
-      + "electrical equipment inside is certified for the zone, and the "
-      + "extent of each zone comes from a classification study of every "
-      + "release.  Choupo checks none of that.  It checks only the rooms "
-      + "the case declared as hazardous against the rooms the case declared "
-      + "as ignition sources, at the distance the case declared.  Whether "
-      + "the suite has an exterior wall to vent through, or whether the "
-      + "zone is right, is the student's to show.",
+    n: 9,
+    title: "Escape",
+    body: "Every room has a way out to the open air through doors and stairs.  A lift "
+      + "is not one: in a fire it is the one way down that nobody may use.  The engine "
+      + "walks the openings from outside inwards, leaving lifts out, and announces every "
+      + "room it cannot reach.  The check is a reachability test of the declared "
+      + "openings and certifies no evacuation: travel distance, exit width and the "
+      + "number of exits are outside it.  In the teaching building the electrical "
+      + "room upstairs is reached by a stair; as a lift it is left without a way out, and as a door "
+      + "it is a building that cannot exist, because a door joins two rooms of one "
+      + "floor.",
+    note: "In the engine: the walk over the openings in BuildingLayout.cpp, finding "
+      + "noEscape, with lifts left out; a door between two floors stops the run.",
   },
-
-  // ---- Part 8: escape --------------------------------------------------------------------
   {
-    n: 13,
-    title: "Escape: a lift is not an exit",
-    body: "Every room must have a way out to the open air through doors and "
-      + "stairs.  A lift is not one: in a fire it is the one way down nobody "
-      + "may use.  The engine walks the openings from outside inwards, "
-      + "leaving lifts out, and announces every room it cannot reach -- a "
-      + "geometric check that a way out exists, not a certification of "
-      + "evacuation (no travel distance, exit width or exit count).  In "
-      + "the teaching building the electrical room upstairs is reached by a "
-      + "stair; turn it into a lift and the room has no escape.  Then turn it "
-      + "into a door instead, and see the other half of step 2: a door "
-      + "between two floors is not a building at all, and the engine refuses "
-      + "it outright.",
-    note: "Lifts left out of the walk: BuildingLayout.cpp:1090; the room with "
-      + "no way out announced: BuildingLayout.cpp:1098.  A door between two "
-      + "floors refused: BuildingLayout.cpp:616-619.  Travel distance to an "
-      + "exit, door widths and the number of exits are not checked.",
-  },
-
-  // ---- The real witness -------------------------------------------------------------------
-  {
-    n: 14,
-    title: "Now read a real one",
-    body: "The teaching building is small on purpose: every rule holds, and "
-      + "each exercise breaks one.  The corpus carries a whole oral-solid-dose "
-      + "plant with its building declared, the apalutamide tablet case written "
-      + "for a student project group: dozens of rooms on two floors, "
-      + "contained suites, flows of all three kinds, a shared room with its "
-      + "reason.  Open it, read its building block from top to bottom, and "
-      + "for each room ask the questions of this page: what grade, against "
-      + "what pressure, through which airlock, who walks through it, and "
-      + "where its air goes.  Then read the findings the engine raises on it "
-      + "-- and every value the case says is an author-set assumption for "
-      + "the group to replace.",
+    n: 10,
+    title: "A tablet plant of the corpus",
+    body: "The teaching building is small on purpose: every rule holds, and each example "
+      + "breaks one.  The corpus carries a whole oral-solid-dose plant with its building "
+      + "declared, the apalutamide tablet case written for a student project group: "
+      + "dozens of rooms on two floors, contained suites, flows of all three kinds and a "
+      + "shared room with its reason.  Its building block reads with the same questions "
+      + "as the sections above: the grade of each room, the pressure it is declared "
+      + "against, the airlock it is reached through, who walks through it and where its "
+      + "air goes.  The findings the engine raises on it and the values that the case "
+      + "marks as author-set assumptions are the group's to review.",
   },
 ];
 
-/** What this page, and the engine under it, does not do. */
+/** The quantities and assumptions this chapter's checks stop at. */
 export const GMP_LAYOUT_LIMITS: readonly LessonLimit[] = [
-  { id: "hvac", title: "No air: no air changes, no HVAC, no filters",
-    body: "A grade is a word the case declares; nothing computes the air "
-      + "changes, the supply and extract flows that hold each pressure, the "
-      + "filter classes, or the air-handling units behind them, and nothing "
-      + "checks the particle or microbial limits of a grade." },
-  { id: "doors", title: "No door positions or widths",
-    body: "A door is an opening between two rooms that share a wall; where on "
-      + "the wall it is, how wide it is, which way it swings and whether it "
-      + "is interlocked are not in the grammar.  Corridor widths are not "
-      + "checked either." },
-  { id: "travel", title: "No travel distances",
-    body: "Escape is reachability through doors and stairs: the length of "
-      + "the route to an exit, and the number of exits a room needs, are not "
-      + "checked." },
-  { id: "recovery", title: "No room recovery times or pressure dynamics",
-    body: "Every pressure is a declared steady value.  What happens while a "
-      + "door is open, how fast a room recovers its grade after a "
-      + "disturbance, and the alarms on a pressure difference are not "
-      + "modelled." },
-  { id: "penetrations", title: "No pipes or ducts through walls",
-    body: "A pipe or a duct crossing a room's wall, and how it is sealed, is "
-      + "not checked." },
-  { id: "judgement", title: "Nothing judges whether a declaration is right",
-    body: "The engine checks the building against the grades, pressures, "
-      + "zones and distances the case declared.  It does not say whether a "
-      + "room should be grade D, whether 10 Pa is enough, whether a powder "
-      + "needs containment, or whether a zone is the right one: those are "
-      + "the project's risk assessment, defended with a source.  A building "
-      + "that raises no finding obeys the rules of this example; it is not "
-      + "shown to be GMP-compliant, contained, or safe from ignition." },
+  { id: "hvac", title: "Air systems",
+    body: "A grade is a word the case declares.  The air changes, the supply and extract "
+      + "flows that hold each pressure, the filter classes, the air-handling units "
+      + "behind them and the particle or microbial limits of a grade are outside the "
+      + "check." },
+  { id: "doors", title: "Door positions and widths",
+    body: "A door is an opening between two rooms that share a wall.  Where on the wall "
+      + "it is, how wide it is, which way it swings, whether it is interlocked and the "
+      + "width of the corridors are outside the grammar." },
+  { id: "travel", title: "Travel distances",
+    body: "Escape is reachability through doors and stairs.  The length of the route to "
+      + "an exit and the number of exits a room needs are outside the check." },
+  { id: "recovery", title: "Pressure dynamics",
+    body: "Every pressure is a declared steady value.  What happens while a door is "
+      + "open, how fast a room recovers its grade after a disturbance and the alarms on "
+      + "a pressure difference are outside the model; the crack velocity of section 3 "
+      + "is the chapter's own arithmetic at a steady difference." },
+  { id: "penetrations", title: "Pipes and ducts through walls",
+    body: "A pipe or a duct that crosses the wall of a room, and how it is sealed, is "
+      + "outside the check." },
+  { id: "judgement", title: "The declared grades, pressures, zones and distances",
+    body: "The engine checks the building against what the case declared.  Whether a "
+      + "room should be grade D, whether 10 Pa is enough, whether a powder needs "
+      + "containment and whether a zone is the right one belong to the project's risk "
+      + "assessment, defended with a source.  A building that raises no finding obeys "
+      + "the rules of this example; it is not shown to be GMP-compliant, contained or "
+      + "safe from ignition." },
+  { id: "host", title: "The host case",
+    body: "The building is checked inside a copy of the tutorial sprayDryer07_design, "
+      + "which dries an aqueous sucrose solution with hot air; the suite is declared a "
+      + "gas zone 1 solvent suite for the examples.  Every room, grade, pressure and "
+      + "distance of the teaching building is an author-set assumption except the 10 Pa "
+      + "step." },
 ];
 
-/** The questions at the foot of the page (DEV.md 4c C158): drafts for
- *  Vitor's review, each testing a step and naming it. */
+/** The problems: each tests a section and names it; the worked answer is the feedback. */
 export const GMP_LAYOUT_QUIZ: readonly QuizQuestion[] = [
   {
-    id: "room-not-spot", steps: [1],
-    q: "In a tablet plant laid out inside a building, what matters more than the exact position of an item?",
+    id: "two-rules", steps: [3, 4],
+    q: "The coating room is lowered to 15 Pa, packaging is at 5 Pa and the cascade airlock between them is at 15 Pa.  The step is 10 Pa.  Which finding does the engine raise?",
     options: [
-      "Which room it stands in, how clean that room is kept, which way the air moves through its doors and who walks through it",
-      "Its distance from the street",
-      "Its colour",
-      "Its price",
+      "None: the room is exactly 10 Pa above packaging",
+      "The cascade rule, because 15 Pa is below 25 Pa",
+      "Both the cascade rule and the airlock rule",
+      "The airlock rule only: the airlock is not strictly between 5 Pa and 15 Pa, although the room is 10 Pa above packaging",
     ],
-    correct: 0,
-    feedback: "A pharmaceutical plant is laid out inside a building, and the "
-      + "room's grade, pressure, air direction and traffic are the questions "
-      + "(step 1).",
+    correct: 3,
+    feedback: "The cascade is asked across the airlock, 15 - 5 = 10 Pa, which "
+      + "meets the step.  The airlock rule asks for a pressure strictly between "
+      + "its neighbours, and 15 Pa is not between 5 Pa and 15 Pa "
+      + "(sections Pressure and the cascade, Airlocks).",
   },
   {
-    id: "cascade", steps: [3],
-    q: "What does holding the cleaner room at a higher pressure achieve?",
-    options: [
-      "It guarantees nothing crosses a door",
-      "It sets the direction of leakage through a closed door, from clean to less clean, without guaranteeing that nothing crosses",
-      "It makes the room sterile",
-      "It lowers the air-change rate",
-    ],
-    correct: 1,
-    feedback: "An open door, the wake of a person or a failed fan carry air "
-      + "both ways, which is why doors are interlocked and flows monitored "
-      + "(step 3).",
-  },
-  {
-    id: "two-rules", steps: [4],
-    q: "Lowering the coating room's pressure to 15 Pa makes the airlock rule fire although the 10 Pa cascade still holds.  Why?",
-    options: [
-      "The two rules test different things: an airlock at the same pressure as the room it should step down from is no step",
-      "The cascade rule is wrong",
-      "The airlock has the wrong grade",
-      "The engine double counts",
-    ],
-    correct: 0,
-    feedback: "Two rules, one number: the cascade needs a pressure gap between "
-      + "neighbours, while the airlock rule asks that it lies in the "
-      + "cascade between its two sides (step 4).",
-  },
-  {
-    id: "sink", steps: [5, 6],
+    id: "sink", steps: [4, 6],
     q: "Why can the airlock of a contained room be a sink, at a lower pressure than the suite it serves?",
     options: [
-      "Air leaves the suite into the sink and is exhausted there, so the suite's powder does not reach the neighbouring room",
-      "A mistake the engine overlooks",
-      "A contained room lacks an airlock",
       "Because sinks are always cleaner",
+      "A contained room needs no airlock",
+      "A mistake that the engine overlooks",
+      "Air leaves the suite into the sink and is exhausted there, so the suite's powder does not reach the neighbouring room",
     ],
-    correct: 0,
-    feedback: "For a contained room the powder must stay in, so the cascade is "
+    correct: 3,
+    feedback: "For a contained room the powder stays in, so the cascade is "
       + "turned round; the sink is exempt from the usual rule for this "
-      + "reason (step 6; the three airlock kinds are in step 5).",
+      + "reason (sections Containment of a potent ingredient and Airlocks).",
   },
   {
-    id: "lift", steps: [13],
+    id: "lift", steps: [9],
     q: "Why does the escape check leave lifts out of the walk?",
     options: [
-      "A lift is not an exit: in a fire it is the one way nobody may use",
       "Lifts are too slow",
+      "A lift is not an exit: in a fire it is the one way nobody may use",
       "Lifts lack doors",
       "Lifts are always on the ground floor",
     ],
-    correct: 0,
+    correct: 1,
     feedback: "The engine walks the openings from outside inwards without "
       + "lifts and announces every room it cannot reach; it is a geometric "
-      + "check, not a certification of evacuation (step 13).",
+      + "check and certifies no evacuation (section Escape).",
+  },
+  {
+    id: "crack-velocity", steps: [3],
+    q: "Air of density 1.2 kg/m3 leaks through a sharp-edged crack of a closed door at a pressure difference of 10 Pa.  What is the velocity in the crack?",
+    options: ["0.4 m/s", "2.9 m/s", "4.1 m/s", "16.7 m/s"],
+    correct: 2,
+    feedback: "v = sqrt(2 x 10 / 1.2) = sqrt(16.67) = 4.08 m/s, so 4.1 m/s.  "
+      + "The velocity grows as the square root of the difference: 25 Pa gives "
+      + "6.5 m/s (section Pressure and the cascade).",
+  },
+  {
+    id: "chain-pressure", steps: [3],
+    q: "A sink airlock is declared 20 Pa below a dispensary that is 25 Pa above outside.  What pressure above outside does the engine resolve for the airlock?",
+    options: ["5 Pa", "-20 Pa", "45 Pa", "25 Pa"],
+    correct: 0,
+    feedback: "The chain adds the declared differences: -20 + 25 = 5 Pa above "
+      + "outside (section Pressure and the cascade).",
+  },
+  {
+    id: "airlock-class", steps: [4],
+    q: "An airlock at 15 Pa opens on a room at 25 Pa and on a room at 5 Pa.  The step is 10 Pa.  Which regime can it be declared without a finding?",
+    options: [
+      "A sink: it is below the higher room",
+      "A bubble: it is above the lower room by 10 Pa",
+      "A cascade airlock: it lies strictly between 5 Pa and 25 Pa",
+      "Any of the three",
+    ],
+    correct: 2,
+    feedback: "Bubble needs p - 25 >= 10, which 15 Pa fails (-10).  Sink needs "
+      + "5 - 15 >= 10, which fails (-10).  Cascade needs 5 < 15 < 25, which "
+      + "holds (section Airlocks).",
+  },
+  {
+    id: "atex-distance", steps: [8],
+    q: "Two rooms have a gap of 6 m along x, 4 m along y and 1 m in height between their volumes.  What clear distance does the engine measure, and does a separation of 8 m hold?",
+    options: [
+      "7.3 m, and the separation fails",
+      "11 m, and the separation holds",
+      "7.3 m, and the separation holds",
+      "6 m, and the separation fails",
+    ],
+    correct: 0,
+    feedback: "s = sqrt(6^2 + 4^2 + 1^2) = sqrt(53) = 7.28 m, below 8 m, so an "
+      + "atexIgnition finding is raised.  Adding the gaps (11 m) overstates the "
+      + "distance (section Solvents and hazardous areas).",
   },
 ];
