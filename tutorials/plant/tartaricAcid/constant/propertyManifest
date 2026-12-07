@@ -22,7 +22,7 @@ propertyManifest
     {
         "chemistry/aceticAcid-dissolution.dat"  "99bfeeeb65c909aa335d2fae84480c0ccb9a9aaac24b26bee6afdb8091cb08e6";
         "components/CaSO4.dat"  "fca177b8969fb57553ce0b8605e996260a47765d2aa40da542096ee32fd3e347";
-        "components/KOH.dat"  "42ac554e98ef0bd2fad9b74f503dc9709d1c562da83fa6236c777b0d04b188a6";
+        "components/KOH.dat"  "e1c6ddae569e6de5707bc6882c03f005387f38dad9a6bc1b3562590030ceea9a";
         "components/calciumHydroxide.dat"  "908bcce3216400672556c95c3cc6cfaa4bc82498b329b71f42d5be026a3e5403";
         "components/calciumTartrate.dat"  "601c5b80175fbcbe30b45580d5db3d22bf37e2e4583af5b4c598468ef8a8bc01";
         "components/potassiumBitartrate.dat"  "f9187fd79668cb21ddfea2bda139120fb3fd36c1c9698034f92300e8903b2e50";
@@ -33,6 +33,8 @@ propertyManifest
         "parameters/solution/"  "relevant:cb20193e004b29a8d4d9d48728a15977f6c0dfb76bff12b030742b130dbdebb3";
         "parameters/solution/tartaricAcid-water.dat"  "4585411d6937b8c7669e336691a68d3ee8b5e73229dda4eb7ec4af6500e40546";
         "species/Ca.dat"  "89b69a4594eee78e2de09dce31c19515881d4012c15578bcb767a8cd5d0f5de1";
+        "species/K.dat"  "c4107e1618124ffbc2d59c9c81bee9e5583e39bb912f3e170d447862abfa63e2";
+        "species/OH.dat"  "98259ca11eab721d7ea066607140c389b6b7f946e6df0d7c435c6ea1ee5fd0c5";
         "species/Tart.dat"  "cfe40acd421b4051eab9c8e0c90a22df12ee5152443444d9f72323a806ea437e";
     }
 }

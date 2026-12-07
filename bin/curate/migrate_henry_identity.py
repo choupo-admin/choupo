@@ -92,6 +92,15 @@ NETWORK_PARTICIPANTS = {
            " molecular solubility (dilute limit); network home"
            " chemistry/aceticAcid-dissolution.dat (gas key C2H4O2 per the"
            " gasOf formula contract)",
+    # HCl moved here from the WATCHLIST when C631 S3a gave HCl.dat its typed
+    # ion bridge (aqueousMapping H+ + Cl-, a strong acid): the tool then
+    # reads it as reactive and refuses the automatic derivation.  The pair
+    # stays the molecular physical solubility; the bridge is full
+    # ionisation, not a gas-liquid record, so no cross-convention diagnostic.
+    "HCl":  "strong acid with a typed ion bridge (HCl.dat aqueousMapping"
+            " H+ + Cl-, C631 S3a); pair = physical molecular solubility"
+            " (dilute limit); no chemistry/ dissolution record -- the bridge"
+            " is full ionisation, a different family",
     # Nonionising dissolved gases the PHREEQC network ALSO prices (their
     # chemistry/ record dissolves the same molecular species): the pair and
     # the network record are two parameterisations of ONE family -> the
@@ -117,8 +126,6 @@ _WATCH_REASONS = {
     "SO2":  "hydrolyses to bisulfite above ~1 mol%% (record's own caveat);"
             " no sulfite network in the corpus -- physical molecular"
             " solubility, dilute limit",
-    "HCl":  "strong acid, fully ionises in water; H below is the molecular"
-            " (physical) limit; no chloride-ionisation gas record in corpus",
     "HCN":  "weak acid (pKa 9.2); no cyanide network in corpus",
     "HCHO": "hydrates to methylene glycol; no hydration network in corpus",
     "Cl2":  "hydrolyses/disproportionates; no chlorine network in corpus",

@@ -6,8 +6,8 @@ stream  distillate             F                0.00138888888889 1e-4
 stream  feed                   F                0.0277777777778  1e-4
 kpi     tower                  B                0.0263888888889  1e-4
 kpi     tower                  D                0.00138888888889 1e-4
-kpi     tower                  Q_condenser_kW   -57.0263370383   1e-4
-kpi     tower                  Q_reboiler_kW    79.2408920086    1e-4
+kpi     tower                  Q_condenser_kW   -65.8221290665   1e-4
+kpi     tower                  Q_reboiler_kW    98.9765526687    1e-4
 kpi     tower                  R                0.5              1e-4
 kpi     tower                  T_bottom         371.451137452    1e-4
 kpi     tower                  T_top            356.19446911     1e-4
@@ -23,14 +23,14 @@ kpi     tower                  x_D_CO2          0.199997290749   1e-4
 kpi     tower                  x_D_H2S          -0               1e-4
 kpi     tower                  x_D_NH3          0.298944114931   1e-4
 kpi     tower                  x_D_water        0.50105859432    1e-4
-utility tower                  heating.steamLP.duty_kW 79.2408920086    1e-4
+utility tower                  heating.steamLP.duty_kW 98.9765526687    1e-4
 utility tower                  heating.steamLP.T 371.451137452    1e-4
-utility tower                  heating.steamLP.kg_s 0.0362492644138  1e-4
-utility tower                  heating.steamLP.eur_h 3.42320653477    1e-4
-utility tower                  cooling.coolingWater.duty_kW -57.0263370383   1e-4
+utility tower                  heating.steamLP.kg_s 0.0452774714861  1e-4
+utility tower                  heating.steamLP.eur_h 4.27578707529    1e-4
+utility tower                  cooling.coolingWater.duty_kW -65.8221290665   1e-4
 utility tower                  cooling.coolingWater.T 356.19446911     1e-4
-utility tower                  cooling.coolingWater.kg_s 1.36426643632    1e-4
-utility tower                  cooling.coolingWater.eur_h 0.0821179253352  1e-4
+utility tower                  cooling.coolingWater.kg_s 1.57469208293    1e-4
+utility tower                  cooling.coolingWater.eur_h 0.0947838658558  1e-4
 # THE SELECTIVITY LESSON, pinned on the converged per-tray profile (self-
 # recorded rows -- the claims of the case header, held numerically):
 # CO2 strips overhead (m_HCO3 falls 5 decades tray 2 -> reboiler), H2S does
@@ -52,11 +52,24 @@ csv     reports/unitOperations/tower/profile.csv 7:m_H2Saq        0.0078624833  
 stream  bottoms                T                371.451137452    1e-4
 stream  distillate             T                356.19446911     1e-4
 stream  feed                   T                360              1e-4
-boundary global                 H_feeds_kW       -7668.83062653   1e-4
-boundary global                 Q_boundary_kW    22.2145549702    1e-4
-boundary global                 H_products_kW    -7646.61607156   1e-4
-boundary global                 residual_kW      0                abs:0.001376
-kpi     tower                  Q_reboiler_ownEnvelope_kW 86.2439126956    1e-4
+boundary global                 H_feeds_kW       -7689.67955777   1e-4
+boundary global                 Q_boundary_kW    33.1544236022    1e-4
+boundary global                 H_products_kW    -7656.52513417   1e-4
+boundary global                 residual_kW      0                abs:0.001648
+kpi     tower                  Q_reboiler_ownEnvelope_kW 86.3050140248    1e-4
 boundary global                 noBoundary       false            exact
-boundary global                 residual_denom_kW 136.267229047    1e-4
+boundary global                 residual_denom_kW 164.798681735    1e-4
 kpi     tower                  tpdTested        0                1e-4
+stream  boilup                 F                0.00208333333333 1e-4
+stream  boilup                 T                371.451137452    1e-4
+stream  condensate             F                0.00208333333333 1e-4
+stream  condensate             T                356.19446911     1e-4
+stream  overhead               F                0.00208333333333 1e-4
+stream  overhead               T                356.19446911     1e-4
+stream  reflux                 F                0.000694444444444 1e-4
+stream  reflux                 T                356.19446911     1e-4
+stream  sumpLiquid             F                0.0284722222222  1e-4
+stream  sumpLiquid             T                369.72717614     1e-4
+kpi     tower                  V_boilup_kmol_h  7.5              1e-4
+kpi     tower                  aqueousReactions_kW 10.939868632     1e-4
+kpi     tower                  boilupRatio      0.0789473684211  1e-4

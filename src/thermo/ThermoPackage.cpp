@@ -37,6 +37,8 @@ License
 #include "activityCoefficient/ActivityModel.H"
 #include "electrolyte/ElectrolyteModel.H"
 #include "electrolyte/ReactiveVLE.H"
+#include "electrolyte/SaltFromCatalogue.H"   // ionAqReference: the one home of the ion sum (C631 S3a)
+#include "core/ReadLog.H"                    // the witness column asks only records already parsed (C631 S3b-1)
 #include "electrolyte/SpeciationSolver.H"
 #include "equationOfState/EquationOfState.H"
 #include "phase/Phase.H"
@@ -130,6 +132,7 @@ ThermoPackage& ThermoPackage::operator=(ThermoPackage&& o) noexcept
         mixtureMembersByToken_ = std::move(o.mixtureMembersByToken_);
         auditFindings_      = std::move(o.auditFindings_);
         reactive_           = std::move(o.reactive_);
+        ionLegs_            = std::move(o.ionLegs_);
         aqueous_            = std::move(o.aqueous_);
         speciator_          = std::move(o.speciator_);
         for (auto& p : phases_) if (p) p->rebindComponents(&components_);
@@ -222,7 +225,312 @@ const electrolyte::SpeciationSolver& ThermoPackage::speciator() const
 
 void ThermoPackage::adoptReactiveEngine(
     std::unique_ptr<electrolyte::ReactiveVLE> e)
-{ reactive_ = std::move(e); }
+{
+    reactive_ = std::move(e);
+    resolveIonDerivedLegs();
+}
+
+//  C631 S3a.  See the header.  Refusal 1 of the design fires here, at the
+//  build: a bridge species with no record or no hfAq is named with the key to
+//  curate, never priced as zero.
+void ThermoPackage::resolveIonDerivedLegs()
+{
+    ionLegs_.assign(n(), IonLeg{});
+    if (!reactive_) return;
+    const std::size_t solvent = reactive_->config().solventIdx;
+    for (std::size_t i = 0; i < n(); ++i)
+    {
+        const Component& c = components_[i];
+        if (i == solvent || c.aqueousSpeciationDeclared()
+         || !c.hasAqueousMapping())
+            continue;
+        IonLeg leg;
+        std::vector<std::pair<std::string, double>> plain;
+        for (const auto& st : c.aqueousMapping())
+        {
+            std::ostringstream o; o << st.nu;
+            leg.bridgeText += (leg.bridgeText.empty() ? "" : " + ")
+                            + st.species.key + " " + o.str();
+            std::vector<std::pair<std::string, scalar>> masters;
+            scalar nuW = 0.0, dH = 0.0;
+            if (st.species.key != "H"
+             && reactive_->derivedSpeciesFormation(st.species.key, 298.15,
+                                                   masters, nuW, dH))
+            {
+                leg.derived.emplace_back(st.species.key, st.nu);
+                leg.nuWater += st.nu * nuW;
+                for (const auto& [m, k] : masters)
+                    plain.emplace_back(m, st.nu * k);
+            }
+            else
+                plain.emplace_back(st.species.key, st.nu);
+        }
+        //  SCOPE (S3a, measured 2026-12-06): the leg is taken by an ACID or a
+        //  BASE -- a bridge that names H+ or a species the solver derives
+        //  (OH-) -- which is what a titrant is.  A NEUTRAL SALT with a bridge
+        //  to masters only (NaCl, CaCl2, CaCO3 as Ca + HCO3) keeps today's
+        //  refusal: the same sum would price it, and it was measured to move
+        //  three shipped cases (flash21_brine_co2_pitzer, analysis01, analysis02:
+        //  stream enthalpies, an energy report where none was).  Widening is
+        //  deleting this test; it is the architect's decision, not this
+        //  slice's.
+        bool acidOrBase = !leg.derived.empty();
+        for (const auto& st : c.aqueousMapping())
+            if (st.species.key == "H") acidOrBase = true;
+        if (!acidOrBase) continue;
+        std::string missing;
+        if (!electrolyte::ionAqReference(plain, leg.hfSum, leg.cpSum, &missing))
+            throw std::runtime_error("reactive electrolyteGammaPhi: apparent"
+                " electrolyte '" + c.name() + "' is priced on the ion-derived"
+                " enthalpy leg, sum nu (hfAq + cpAq (T - 298.15 K)) over its"
+                " bridge (" + leg.bridgeText + "), and aqueous species '"
+                + missing + "' carries no `hfAq` -- curate `hfAq { value"
+                " <J/mol>; unit J/mol; }` in species/" + missing + ".dat (the"
+                " aqueous standard enthalpy of formation, H+(aq) = 0"
+                " convention).  A missing datum is never priced as zero.");
+        for (const auto& [sp, nu] : plain)
+        {
+            auto row = electrolyte::findIon(sp);
+            if (row && !row->found("cpAq")
+             && AdvisoryLog::instance().add("thermo", "warning",
+                    "ionDerivedLeg cpAq " + sp,
+                    "no cpAq: the ion-derived leg is flat in T for this"
+                    " species"))
+                std::cerr << "[thermo] species '" << sp << "': no cpAq -- the"
+                    " ion-derived leg of " << c.name() << " is flat in T for"
+                    " it (" << std::abs(nu) << " x its heat capacity"
+                    " [J/(mol K)] of sensible heat per kelvin from 298.15 K is"
+                    " not carried)\n";
+        }
+        leg.on = true;
+        ionLegs_[i] = std::move(leg);
+    }
+}
+
+scalar ThermoPackage::ionDerivedLeg(std::size_t i, scalar T) const
+{
+    const IonLeg& leg = ionLegs_.at(i);
+    scalar h = leg.hfSum + leg.cpSum * (T - 298.15);
+    if (leg.derived.empty()) return h;
+    if (leg.nuWater != 0.0)
+        h += leg.nuWater * speciesPhaseEnthalpy(reactive_->config().solventIdx,
+                 T, 101325.0, "liquid", ReferenceContext::StandardPhase);
+    for (const auto& [sp, nu] : leg.derived)
+    {
+        std::vector<std::pair<std::string, scalar>> masters;
+        scalar nuW = 0.0, dH = 0.0;
+        reactive_->derivedSpeciesFormation(sp, T, masters, nuW, dH);
+        h += nu * dH;
+    }
+    return h;
+}
+
+std::string ThermoPackage::ionDerivedLegReport() const
+{
+    std::string out;
+    char buf[160];
+    for (std::size_t i = 0; i < ionLegs_.size(); ++i)
+    {
+        const IonLeg& leg = ionLegs_[i];
+        if (!leg.on) continue;
+        std::snprintf(buf, sizeof buf, "%.3f", ionDerivedLeg(i, 298.15) * 1.0e-3);
+        out += "[enthalpy rung] " + components_[i].name()
+             + ": ion-derived leg over " + leg.bridgeText + " = " + buf
+             + " kJ/mol at 298.15 K (aqueous, infinite dilution; the activity"
+               " coefficients' own enthalpy is not included)\n";
+        for (const auto& [sp, nu] : leg.derived)
+        {
+            (void)nu;
+            std::vector<std::pair<std::string, scalar>> masters;
+            scalar nuW = 0.0, dH = 0.0;
+            reactive_->derivedSpeciesFormation(sp, 298.15, masters, nuW, dH);
+            scalar hk = nuW * speciesPhaseEnthalpy(
+                reactive_->config().solventIdx, 298.15, 101325.0, "liquid",
+                ReferenceContext::StandardPhase) + dH;
+            double hfM = 0.0, cpM = 0.0;
+            std::vector<std::pair<std::string, double>> m2(masters.begin(),
+                                                           masters.end());
+            if (electrolyte::ionAqReference(m2, hfM, cpM)) hk += hfM;
+            auto row = electrolyte::findIon(sp);
+            std::snprintf(buf, sizeof buf, "%.3f", hk * 1.0e-3);
+            out += "[enthalpy rung]     " + sp + " is a species the solver"
+                   " DERIVES: priced from its masters, water and its own K(T),"
+                   " " + buf + " kJ/mol at 298.15 K";
+            if (row && row->found("hfAq"))
+            {
+                const scalar hf = row->lookupScalar("hfAq");
+                std::snprintf(buf, sizeof buf, "%.3f (difference %.3f)",
+                              hf * 1.0e-3, (hk - hf) * 1.0e-3);
+                out += "; species table hfAq " + std::string(buf)
+                     + " kJ/mol, a witness, not a source";
+            }
+            out += "\n";
+        }
+    }
+    return out;
+}
+
+void ThermoPackage::refuseBridgeWithoutNeutralSpecies() const
+{
+    if (!reactive_) return;
+    for (std::size_t i = 0; i < n(); ++i)
+    {
+        const EnthalpyRung rr = enthalpyRung(i);
+        if (!rr.wantsNeutralSpecies || !rr.neutralSpecies.empty()) continue;
+        std::string searched;
+        for (const auto& h : reactive_->reactionHeats(298.15))
+            searched += (searched.empty() ? "" : ", ") + h.equation;
+        throw std::runtime_error(
+            "reactive package: component '" + components_[i].name()
+            + "' is priced on the " + rr.rung + " and carries the bridge ("
+            + rr.bridge + ") to aqueous species, but NO neutral species of the"
+              " aqueous network is formed with that stoichiometry, so the"
+              " component has no reference form to count the progress of its"
+              " reactions from.  Formations searched (masters reduced, water"
+              " ignored): " + (searched.empty() ? "none" : searched)
+            + ".  Remedy: add the neutral species' formation to the case's"
+              " chemistry (as HAc is for aceticAcid and NH3aq for NH3), or"
+              " correct the component's aqueousMapping.");
+    }
+}
+
+void ThermoPackage::resolveReactionReferenceForms()
+{
+    if (!reactive_) return;
+    std::vector<std::vector<std::pair<std::string, scalar>>> forms(n());
+    for (std::size_t i = 0; i < n(); ++i) forms[i] = enthalpyRung(i).form;
+    reactive_->setReferenceForms(std::move(forms));
+}
+
+scalar ThermoPackage::reactionEnthalpy(scalar T, const sVector& nApp) const
+{
+    //  Refusal 6 of the design: with no bridged component present the engine
+    //  is not even asked (exactly 0, no speciation).
+    if (!reactive_ || !reactive_->carriesBridgedComponent(nApp)) return 0.0;
+    return reactive_->reactionEnthalpy(T, nApp);
+}
+
+std::string ThermoPackage::reactionHeatsReport() const
+{
+    if (!reactive_) return {};
+    const auto heats = reactive_->reactionHeats(298.15);
+    if (heats.empty()) return {};
+    std::string out = "[reaction heats] dH_r = R T^2 d ln K / dT of the K(T)"
+                      " this run solves with, at 298.15 K\n";
+    std::size_t wSp = 0, wEq = 0;
+    for (const auto& h : heats)
+    {
+        wSp = std::max(wSp, h.species.size());
+        wEq = std::max(wEq, h.equation.size());
+    }
+    char buf[200];
+    for (const auto& h : heats)
+    {
+        std::snprintf(buf, sizeof buf, "[reaction heats]     %-*s  %-*s  %-10s  ",
+                      static_cast<int>(wSp), h.species.c_str(),
+                      static_cast<int>(wEq), h.equation.c_str(), h.form.c_str());
+        out += buf;
+        if (h.form == "flat") out += "flat K: no heat";
+        else
+        {
+            std::snprintf(buf, sizeof buf, "%10.3f kJ/mol", h.dH_Jmol * 1.0e-3);
+            out += buf;
+        }
+        //  The witness (two routes, the difference printed; refuses nothing):
+        //  the same heat from the species table, where the species formed and
+        //  every master carry hfAq (H+ is 0 by convention) and the solvent its
+        //  liquid datum.  Only species records the run has ALREADY parsed
+        //  are asked (core/ReadLog.H): a record is never read for the sake
+        //  of this column, so it cannot add a consumed record to a case's
+        //  pins nor ask a sealed case for a file it does not carry.
+        if (h.form != "flat")
+        {
+            bool ok = true;
+            scalar sum = 0.0;
+            auto hf = [&](const std::string& sp, scalar& v)
+            {
+                if (sp == "H") { v = 0.0; return true; }
+                const auto f = records::resolveRecord("species/" + sp + ".dat");
+                if (f.empty() || readlog::state().paths.count(f.string()) == 0)
+                    return false;
+                auto row = electrolyte::findAqueousSpecies(sp);
+                if (!row || !row->found("hfAq")) return false;
+                v = row->lookupScalar("hfAq");
+                return true;
+            };
+            scalar v = 0.0;
+            if (hf(h.species, v)) sum += v; else ok = false;
+            for (const auto& [m, nu] : h.masters)
+            {
+                if (!ok) break;
+                if (hf(m, v)) sum -= nu * v; else ok = false;
+            }
+            if (ok && h.nuWater != 0.0)
+            {
+                try
+                {
+                    sum -= h.nuWater * speciesPhaseEnthalpy(
+                        reactive_->config().solventIdx, 298.15, 101325.0,
+                        "liquid", ReferenceContext::StandardPhase);
+                }
+                catch (const std::exception&) { ok = false; }
+            }
+            if (ok)
+            {
+                std::snprintf(buf, sizeof buf,
+                              "   species table: %.3f (difference %+.3f)",
+                              sum * 1.0e-3, (h.dH_Jmol - sum) * 1.0e-3);
+                out += buf;
+            }
+        }
+        out += "\n";
+    }
+    std::string forms;
+    for (std::size_t i = 0; i < n(); ++i)
+    {
+        const EnthalpyRung rr = enthalpyRung(i);
+        std::string f;
+        if (rr.wantsNeutralSpecies && !rr.neutralSpecies.empty())
+            f = components_[i].name() + " as " + rr.neutralSpecies;
+        else if (onIonDerivedLeg(i))
+            f = components_[i].name() + " as " + ionLegs_[i].bridgeText
+              + " (ion-derived leg)";
+        if (!f.empty()) forms += (forms.empty() ? "" : ", ") + f;
+    }
+    if (!forms.empty())
+        out += "[reaction heats] reference forms: " + forms + "\n";
+    //  C631 S3b-2: the heats are in the liquid enthalpy; what is NOT.
+    out += "[reaction heats] in the liquid enthalpy and entropy of this"
+           " package: H_rx = sum of (reaction progress x dH_r) counted from"
+           " the reference forms; the entropy carries H_rx/T\n";
+    out += "[reaction heats] the activity coefficients' own enthalpy is NOT"
+           " included (valid at low molality)\n";
+    std::string vol;
+    for (std::size_t i = 0; i < n(); ++i)
+    {
+        const EnthalpyRung rr = enthalpyRung(i);
+        if (!rr.wantsNeutralSpecies || rr.neutralSpecies.empty()) continue;
+        const std::string datum =
+            rr.rung.rfind("molecular liquid", 0) == 0 ? "liquid datum"
+          : rr.rung.rfind("ideal-gas", 0) == 0        ? "ideal-gas datum"
+          :                                             "Watson-slope fallback";
+        vol += (vol.empty() ? "" : ", ") + components_[i].name()
+             + " (" + datum + ")";
+    }
+    if (!vol.empty())
+        out += "[reaction heats] heat of solution of the volatile solutes is"
+               " NOT in the liquid leg: " + vol + "\n";
+    out += "[reaction heats] entropy of the reactive liquid: reaction term"
+           " H_rx/T included; the mixing term uses apparent mole fractions"
+           " (C612)\n";
+    return out;
+}
+
+bool ThermoPackage::pricedOnFormationSurface(std::size_t i) const
+{
+    if (i >= n()) return false;
+    return components_[i].hasGibbsData() || onIonDerivedLeg(i);
+}
 
 void ThermoPackage::setReactiveConvergence(
     const solver::ConvergenceControls& c, bool defaulted)
@@ -1681,7 +1989,8 @@ scalar ThermoPackage::H_real(scalar T, scalar P_Pa, const sVector& y) const
 // the crystal on the SAME elements floor:  h_aq = Hf_crystal + dHsoln + INTcp.
 // This resolves WHICH solvent the dHsoln is read for and returns dHsoln [J/mol]
 // (nullopt when the component is not such a solute).
-std::optional<scalar> ThermoPackage::dHsolnForSolute(std::size_t i) const
+std::optional<scalar> ThermoPackage::dHsolnForSolute(std::size_t i, bool announce,
+                                                     std::string* source) const
 {
     if (i >= n()) return std::nullopt;
     const Component& c = components_[i];
@@ -1700,7 +2009,8 @@ std::optional<scalar> ThermoPackage::dHsolnForSolute(std::size_t i) const
     if (SolutionRegistry::has(c.name(), solvent))
     {
         const SolutionPair& sp = SolutionRegistry::byPair(c.name(), solvent);
-        if (defaulted)
+        if (source) *source = "solution/" + c.name() + "-" + solvent + ".dat";
+        if (defaulted && announce)
             if (AdvisoryLog::instance().add("thermo", "info", "solution",
                     "dHsoln(" + c.name() + "): solvent not named -> DEFAULT = "
                     + solvent + "; solution/" + c.name() + "-" + solvent + ".dat"
@@ -1763,7 +2073,13 @@ std::optional<scalar> ThermoPackage::dHsolnForSolute(std::size_t i) const
             }
             if (seen && !clash)
             {
-                if (AdvisoryLog::instance().add("thermo", "info",
+                if (source)
+                {
+                    *source = "admitted solid phase";
+                    for (const auto& ph : aqueous_.solidPhases)
+                        if (byPhase.count(ph)) { *source += " " + ph; break; }
+                }
+                if (announce && AdvisoryLog::instance().add("thermo", "info",
                         "dHsoln-solidPhase " + c.name(),
                         "from the admitted solid phase's equilibrium dH"))
                     std::cerr << "[thermo] dHsoln(" << c.name() << "): "
@@ -1802,6 +2118,10 @@ bool ThermoPackage::hasEnthalpyDatum(std::size_t i) const
         if (el.hasAqueousReference() && i == el.soluteIndex())
             return true;
     }
+    // Route 3 (C631 S3a): the ion-derived leg of a strong electrolyte on the
+    // REACTIVE package.  Gated by the same fact as the rung in
+    // speciesPhaseEnthalpy; a bridge species without hfAq refused the build.
+    if (onIonDerivedLeg(i)) return true;
     return false;
 }
 
@@ -1906,6 +2226,11 @@ scalar ThermoPackage::H_liquid_formation(scalar T, const sVector& x) const
     // pair is genuinely refit.
     if (!hasElectrolyte() && activity_ && activity_->calorimetricFit())
         h += activity_->excessEnthalpy(T, x);
+    //  C631 S3b-2: the heat of the aqueous reactions, the solved speciation
+    //  measured from each component's reference form (sec:reactive-reaction-
+    //  heat).  Exactly 0, and no speciation, off the reactive package and for
+    //  a liquid with no bridged component.
+    h += reactionEnthalpy(T, x);
     return h;
 }
 
@@ -1962,6 +2287,23 @@ scalar ThermoPackage::speciesPhaseEnthalpy(std::size_t i, scalar T,
             cpAq = c.hasCpLiquid() ? c.cpLiquid().H(T, 298.15) : 0.0;
         return c.Hf298() + *dHsoln + cpAq;
     }
+    //  ION-DERIVED rung (C631 S3a): a strong electrolyte on the reactive
+    //  package is the sum of its bridge species at infinite dilution.  It
+    //  comes BEFORE a component liquid Cp on purpose: a nonvolatile's
+    //  "liquid Cp" is a solid-datum proxy (KOH), never the dissolved state.
+    if (onIonDerivedLeg(i)) return ionDerivedLeg(i, T);
+    //  Refusal 11: a nonvolatile on the reactive package with no bridge and
+    //  no liquid leg.  The generic text below offers a liquid Cp, which does
+    //  not get a run here (the next stop is the missing liquid datum); the
+    //  remedy that works is the bridge.
+    if (reactive_ && c.isNonvolatile() && !c.hasCpLiquid()
+        && !c.hasAqueousMapping())
+        throw std::runtime_error("Component '" + c.name() + "': a nonvolatile"
+            " on the reactive electrolyteGammaPhi package with no enthalpy"
+            " leg -- declare its bridge to aqueous species on the record"
+            " (`dissociatesTo { <ion> <nu>; ... }` or `aqueousMapping`), and"
+            " it is priced on the ion-derived leg, sum nu (hfAq + cpAq (T -"
+            " 298.15 K)).  (Refused on the formation-datum liquid leg.)");
     if (c.hasCpLiquid())
     {
         if (hasElectrolyte() && i == electrolyte().solventIndex())
@@ -1997,6 +2339,111 @@ scalar ThermoPackage::speciesPhaseEnthalpy(std::size_t i, scalar T,
         std::cerr << "[thermo] " << c.name() << ": no liquidHeatCapacity --"
                      " liquid leg uses the ANNOUNCED Watson-slope fallback\n";
     return c.h_pure_ig(T) - c.Hvap_latent(T);
+}
+
+ThermoPackage::EnthalpyRung ThermoPackage::enthalpyRung(std::size_t i) const
+{
+    //  C631 S3a-0.  The order IS speciesPhaseEnthalpy's: dissolved/crystalline
+    //  rung, then a declared liquid Cp, then the gas-only trace, then the
+    //  announced Watson-slope fallback (refused for a nonvolatile or a record
+    //  with no liquid model).  Nothing is announced and nothing is priced.
+    EnthalpyRung r;
+    if (i >= n()) { r.rung = r.referenceForm = "out of range"; return r; }
+    const Component& c = components_[i];
+    auto fmt = [](const std::vector<std::pair<std::string, scalar>>& v)
+    {
+        std::string s;
+        for (const auto& [sp, nu] : v)
+        {
+            std::ostringstream o; o << nu;
+            s += (s.empty() ? "" : " + ") + sp + " " + o.str();
+        }
+        return s.empty() ? std::string("-") : s;
+    };
+    std::vector<std::pair<std::string, scalar>> bridge;
+    {
+        auto it = aqueous_.aqueousMapping.find(ComponentId(c.name()));
+        if (it != aqueous_.aqueousMapping.end())
+            for (const auto& st : it->second)
+                bridge.emplace_back(st.species.key, st.nu);
+    }
+    const std::string bridgeTxt = fmt(bridge);
+    const auto* rcfg = reactiveConfig();
+    auto neutral = [&]() -> std::string
+    {
+        if (bridge.empty()) return "no bridge: not in any reaction";
+        const std::string m = reactive_->neutralSpeciesForBridge(bridge);
+        r.wantsNeutralSpecies = true;
+        r.neutralSpecies = m;
+        r.bridge = bridgeTxt;
+        if (!m.empty()) r.form = {{ m.substr(0, m.find('|')), 1.0 }};
+        return m.empty() ? "NO neutral species matches the bridge ("
+                           + bridgeTxt + ")"
+                         : "neutral species " + m + " (= " + bridgeTxt + ")";
+    };
+    if (rcfg && i == rcfg->solventIdx)
+    {
+        r.rung = "solvent liquid";
+        r.referenceForm = "itself; enters no reaction";
+        return r;
+    }
+    std::optional<scalar> dh;
+    std::string src;
+    try { dh = dHsolnForSolute(i, /*announce*/ false, &src); }
+    catch (const std::exception& e)
+    {
+        r.rung = "dissolved/crystalline: REFUSES at pricing";
+        r.referenceForm = e.what();
+        return r;
+    }
+    if (dh)
+    {
+        r.rung = "dissolved/crystalline, " + src;
+        if (src.rfind("admitted solid phase", 0) == 0 && reactive_)
+        {
+            const std::string ph = src.substr(src.rfind(' ') + 1);
+            r.form = reactive_->masterComposition(ph);
+            r.referenceForm = "products of the dissolution of " + ph + ": "
+                + fmt(r.form);
+        }
+        else
+        {
+            r.form = bridge;
+            r.referenceForm = "dissociated ions: " + bridgeTxt;
+        }
+        return r;
+    }
+    if (onIonDerivedLeg(i))
+    {
+        r.rung = "ion-derived leg, sum nu (hfAq + cpAq (T - 298.15 K))";
+        r.referenceForm = "dissociated ions: " + bridgeTxt;
+        r.form = bridge;
+        return r;
+    }
+    if (c.hasCpLiquid())
+    {
+        r.rung = "molecular liquid leg (liquid Cp)";
+        r.referenceForm = neutral();
+        return r;
+    }
+    if (c.isGasOnly())
+    {
+        r.rung = "ideal-gas leg (gas-only trace)";
+        r.referenceForm = neutral() + "; for the progress only";
+        return r;
+    }
+    if (c.hasNoLiquidModel() || c.isNonvolatile())
+    {
+        r.rung = "REFUSED at pricing (no liquid Cp, "
+               + std::string(c.isNonvolatile() ? "nonvolatile" : "no liquid model")
+               + ")";
+        r.referenceForm = bridge.empty() ? "-" : bridgeTxt;
+        r.form = bridge;
+        return r;
+    }
+    r.rung = "Watson-slope fallback h_ig - Hvap (announced)";
+    r.referenceForm = neutral() + "; for the progress only";
+    return r;
 }
 
 //  C377: the electrolyte solvent above its liquid-Cp window.  See the header.
@@ -2184,8 +2631,13 @@ scalar ThermoPackage::H_stream_formation(scalar T, scalar P_Pa,
         //  catalogue -- no record declares a non-gas rung AND carries an
         //  idealGasHeatCapacity{} block (measured 2026-08-06) -- so the second
         //  clause is the routing a FUTURE such record will need.
+        //  C631 S3a: an apparent electrolyte on the ion-derived leg is
+        //  wholly liquid too.  HCl carries an ideal-gas Cp and a gas datum
+        //  and would otherwise sit in the vapour half about 75 kJ/mol from
+        //  its ions.
         if (!components_[i].hasCpIdealGas()
-            || !components_[i].datumOnIdealGasRung())
+            || !components_[i].datumOnIdealGasRung()
+            || onIonDerivedLeg(i))
         {
             hNonvol += z[i] * speciesPhaseEnthalpy(
                 i, T, P_Pa, "liquid", ReferenceContext::StandardPhase);
@@ -2268,6 +2720,11 @@ scalar ThermoPackage::S_liquid_formation(scalar T, const sVector& x) const
                         ? activity_->excessEnthalpy(T, x) : 0.0;
         s += hE / T - constant::R * gE_RT;
     }
+    //  C631 S3b-2: the exact partner of the reaction term of
+    //  H_liquid_formation.  At equilibrium sum nu mu = 0 for every reaction,
+    //  so G is that of the reference forms and S = (H - G)/T gains H_rx/T.
+    //  The mixing term above still uses the APPARENT mole fractions (C612).
+    s += reactionEnthalpy(T, x) / T;
     return s;
 }
 

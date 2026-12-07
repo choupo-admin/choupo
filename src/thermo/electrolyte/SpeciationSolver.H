@@ -547,6 +547,15 @@ public:
     //   A1 + A2 T + A3/T + A4 log10(T) + A5/T^2 + A6 T^2.
     static double analyticLogK(const std::array<double,6>& a, double T);
 
+    //- C631: the heat of a reaction, dH_r(T) = R T^2 ln(10) d(log10 K)/dT
+    //  [J/mol], the analytic T-derivative of logK_T above with the SAME
+    //  arguments and the same priority (analytic > van't Hoff > flat), so K(T)
+    //  and the heat cannot be given different data (Gibbs-Helmholtz):
+    //  analytic  R T^2 ln10 (A2 - A3/T^2 + A4/(T ln10) - 2 A5/T^3 + 2 A6 T);
+    //  van't Hoff  dH, constant;  flat  0.
+    static double dH_T(bool hasDH, double dH_Jmol, const KTcorrection& kt,
+                       double T);
+
 private:
     std::vector<SpeciationReaction> reactions_;
     std::vector<MineralEntry>       minerals_;

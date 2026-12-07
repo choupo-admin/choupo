@@ -194,8 +194,8 @@ export const WEGSTEIN_STEPS: readonly LessonStep[] = [
       { sym: "N_c", means: "number of components in the flowsheet" },
     ],
     note: "In the engine: src/unitOperations/flowsheet/Flowsheet.cpp:1997-2030 (the Wegstein packing, "
-      + "the pressure in bar at Flowsheet.cpp:2011, the renormalisation at Flowsheet.cpp:2065); Flowsheet.cpp:4004-4013 (the Newton packing, "
-      + "the pressure in pascals at Flowsheet.cpp:4011).  A vector mixes a flow of order 1e-4 kmol/s, fractions "
+      + "the pressure in bar at Flowsheet.cpp:2011, the renormalisation at Flowsheet.cpp:2065); Flowsheet.cpp:4017-4026 (the Newton packing, "
+      + "the pressure in pascals at Flowsheet.cpp:4024).  A vector mixes a flow of order 1e-4 kmol/s, fractions "
       + "of order 1, a temperature near 360 K and a pressure of a few bar.",
   },
   {
@@ -345,7 +345,7 @@ q &= \operatorname{clamp}\!\left( \frac{s}{s - 1},\ q_\mathrm{min},\ q_\mathrm{m
       { sym: "q_\\mathrm{max}", means: "the largest coefficient allowed; zero refuses every positive coefficient" },
     ],
     note: "In the engine: the Wegstein class defaults to [-5, 0] (src/solver/Wegstein.H:74-75); the "
-      + "recycle loop constructs it with [-1, 0] (src/unitOperations/flowsheet/Flowsheet.cpp:3747-3748), "
+      + "recycle loop constructs it with [-1, 0] (src/unitOperations/flowsheet/Flowsheet.cpp:3760-3761), "
       + "so a recycle that declares nothing runs at the gentler clamp.  The two guards of the "
       + "degenerate cases are at src/solver/Wegstein.cpp:74-80 and the positivity guard at Wegstein.cpp:88-92.  "
       + "A cut is announced: at verbosity 1 the run prints \"q clamped to [q_min, q_max] in N of M "
@@ -413,9 +413,9 @@ q &= \operatorname{clamp}\!\left( \frac{s}{s - 1},\ q_\mathrm{min},\ q_\mathrm{m
       { sym: "\\mathrm{scale}_i", means: "the characteristic size of variable i, which makes each residual entry dimensionless before the entries are compared" },
       { sym: "r_i", means: "entry i of the tear residual after division by its scale" },
     ],
-    note: "In the engine: Flowsheet.cpp:3639 (the Wegstein test), the norm at Flowsheet.cpp:2101-2110, the pressure "
-      + "in bar at Flowsheet.cpp:2006-2011; the Newton scales at Flowsheet.cpp:4068-4087, applied at Flowsheet.cpp:4144, with the engine's own "
-      + "comment on the latent under-convergence of the unscaled test at Flowsheet.cpp:4070-4071; the physical "
+    note: "In the engine: Flowsheet.cpp:3914 (the Wegstein test), the norm at Flowsheet.cpp:2101-2110, the pressure "
+      + "in bar at Flowsheet.cpp:2006-2011; the Newton scales at Flowsheet.cpp:4081-4100, applied at Flowsheet.cpp:4157, with the engine's own "
+      + "comment on the latent under-convergence of the unscaled test at Flowsheet.cpp:4083-4084; the physical "
       + "residuals at Flowsheet.cpp:2117-2122.",
   },
   {
@@ -470,7 +470,7 @@ export const WEGSTEIN_LIMITS: readonly LessonLimit[] = [
       + "split out (src/unitOperations/flowsheet/Flowsheet.cpp:1997-2030 and src/unitOperations/flowsheet/Flowsheet.cpp:2039-2101).  The pressure "
       + "has been a tear variable since DEV.md 4c C186 (5).  The vapour fraction of a torn stream is "
       + "whatever the previous sweep left on it, which the engine's Newton side calls the phase proxy "
-      + "(Flowsheet.cpp:4227-4228); only at convergence is the state one the whole plant agrees on.",
+      + "(Flowsheet.cpp:4240-4241); only at convergence is the state one the whole plant agrees on.",
   },
   {
     id: "not-selection",

@@ -16,6 +16,7 @@
 #include <cmath>
 #include <functional>
 #include <limits>
+#include <map>
 #include "core/Advisory.H"
 
 #include <iomanip>
@@ -68,6 +69,14 @@ namespace num {
 //  Basis floor: below this there is no solvent water, hence no liquid to
 //  speciate and no molality to convert against.
 constexpr scalar kgwFloor       = 1.0e-12;      // kg water
+
+//  C631 S3b-2.  Below this solvent mole fraction a liquid is not this
+//  package's aqueous phase and carries no reaction heat (announced once).
+//  The speciation's own guard is kgwFloor on whatever amounts it is given,
+//  and an enthalpy passes MOLE FRACTIONS: x_water = 1e-9 would be speciated
+//  at an absurd molality.  0.5 = water is the majority of what it is the
+//  declared solvent of.  The cost is stated: H steps at the bound.
+constexpr scalar reactionHeatSolventBound = 0.5;
 
 //  The ORGANIC split -- an inner Newton on the equality of ACTIVITY
 //  ln(gamma_org x_org) = ln(gamma_aq x_aq), solved to machine precision
@@ -228,6 +237,20 @@ ReactiveVLE::speciateAsLiquid(scalar T_K, const sVector& nApp) const
         throw std::runtime_error("ReactiveVLE::speciateAsLiquid: the material"
             " carries no solvent water -- there is no aqueous phase to"
             " speciate.");
+    const SpeciationInput in = liquidInput(T_K, nApp, kgw);
+    //  S3b: an admitted solid set goes through the ONE door (coupled route,
+    //  numbers unchanged; narration off -- this is a report utility whose
+    //  caller owns the stream's own narration).
+    if (cfg_.admittedSolids.empty()) return spec_->solve(in, 0);
+    return solidEq::SolidEquilibriumService::equilibrateMinerals(
+        *spec_, in, cfg_.admittedSolids, 0,
+        solidEq::SolidEquilibriumService::Route::coupled,
+        /*narrate*/ false).aqueous;
+}
+
+SpeciationInput
+ReactiveVLE::liquidInput(scalar T_K, const sVector& nApp, scalar kgw) const
+{
     SpeciationInput in;
     in.T = T_K;
     in.solvePH = true;                     // electroneutrality closes it
@@ -240,14 +263,109 @@ ReactiveVLE::speciateAsLiquid(scalar T_K, const sVector& nApp) const
         for (const auto& [master, nu] : fam.mapping)
             in.totals[master] += nu * q / kgw;
     }
-    //  S3b: an admitted solid set goes through the ONE door (coupled route,
-    //  numbers unchanged; narration off -- this is a report utility whose
-    //  caller owns the stream's own narration).
-    if (cfg_.admittedSolids.empty()) return spec_->solve(in, 0);
-    return solidEq::SolidEquilibriumService::equilibrateMinerals(
-        *spec_, in, cfg_.admittedSolids, 0,
-        solidEq::SolidEquilibriumService::Route::coupled,
-        /*narrate*/ false).aqueous;
+    return in;
+}
+
+bool ReactiveVLE::carriesBridgedComponent(const sVector& nApp) const
+{
+    for (const auto& fam : cfg_.families)
+        if (!fam.mapping.empty() && fam.apparentIdx < nApp.size()
+            && nApp[fam.apparentIdx] > 0.0)
+            return true;
+    return false;
+}
+
+scalar ReactiveVLE::speciesFormationHeat(const std::string& species,
+                                         scalar T_K) const
+{
+    if (species == "H") return 0.0;
+    for (const auto& r : spec_->reactions())
+        if (r.species == species)
+        {
+            scalar d = SpeciationSolver::dH_T(r.hasDH, r.dH, r.kt, T_K);
+            for (const auto& [m, nu] : r.masters)
+                if (m != species) d += nu * speciesFormationHeat(m, T_K);
+            return d;
+        }
+    return 0.0;                            // a master
+}
+
+scalar ReactiveVLE::reactionEnthalpy(scalar T_K, const sVector& nApp) const
+{
+    //  (6) no bridged component: nothing can react.  Exactly 0, no solve.
+    if (!carriesBridgedComponent(nApp)) return 0.0;
+
+    //  (8) a declared organic liquid.
+    if (!cfg_.organic.members.empty())
+    {
+        if (AdvisoryLog::instance().add("thermo", "info",
+                "reaction heat: organic liquid",
+                "reaction heat not priced with a declared organic liquid"))
+            std::cerr << "[reaction heats] reaction heat not priced with a"
+                         " declared organic liquid: the two liquids leave as"
+                         " one apparent liquid, so the term is 0 on this"
+                         " package\n";
+        return 0.0;
+    }
+
+    //  (7) the solvent bound.
+    scalar nTot = 0.0;
+    for (const scalar v : nApp) nTot += std::max(v, 0.0);
+    const scalar nW = (cfg_.solventIdx < nApp.size())
+                    ? std::max(nApp[cfg_.solventIdx], 0.0) : 0.0;
+    auto locus = [&]()
+    {
+        std::ostringstream o;
+        o << "T = " << T_K << " K, x_solvent = "
+          << (nTot > 0.0 ? nW / nTot : 0.0);
+        return o.str();
+    };
+    //  No water at all (a neat reagent, the unit vector a solid correction
+    //  prices a dissolved leg on): no aqueous phase, nothing reacts, and
+    //  nothing is said, as for (6).
+    if (!(nW > 0.0)) return 0.0;
+    if (nW < num::reactionHeatSolventBound * nTot)
+    {
+        if (AdvisoryLog::instance().add("thermo", "info",
+                "reaction heat: solvent bound",
+                "liquid below the solvent bound: reaction heat 0"))
+            std::cerr << "[reaction heats] a liquid below the solvent bound"
+                         " (x_solvent < " << num::reactionHeatSolventBound
+                      << ") is not this package's aqueous phase: its reaction"
+                         " heat is 0 (first met at " << locus() << ")\n";
+        return 0.0;
+    }
+
+    if (refForms_.size() != cfg_.apparent.size())
+        throw std::logic_error("reactionEnthalpy: the reference forms were"
+            " not set for this engine (ThermoPackage::"
+            "resolveReactionReferenceForms)");
+    const scalar kgw = nW * cfg_.solventMW;
+    SpeciationResult res;
+    try { res = spec_->solve(liquidInput(T_K, nApp, kgw), 0); }
+    catch (const std::exception& e)
+    {
+        //  (9) never a zero.
+        throw std::runtime_error("reactionEnthalpy: the speciation did not"
+            " converge at " + locus() + " (" + e.what() + ")");
+    }
+
+    scalar h = 0.0;
+    for (const auto& row : res.rows)
+    {
+        if (!(row.molality > 0.0)) continue;    // a master's d is 0
+        h += kgw * row.molality * speciesFormationHeat(row.name, T_K);
+    }
+    for (std::size_t i = 0; i < nApp.size() && i < refForms_.size(); ++i)
+    {
+        if (!(nApp[i] > 0.0)) continue;
+        for (const auto& [sp, nu] : refForms_[i])
+            h -= nApp[i] * nu * speciesFormationHeat(sp, T_K);
+    }
+    if (!std::isfinite(h))
+        throw std::runtime_error("reactionEnthalpy: the speciation did not"
+            " converge at " + locus() + " (non-finite reaction heat)");
+    return h;
 }
 
 DoseToPHResult
@@ -307,6 +425,95 @@ ReactiveVLE::doseToPH(scalar T_K, const sVector& nApp, const sVector& nTitrant,
             /*narrate*/ false).aqueous;
     };
     return electrolyte::doseToPH(in, speciate, verbosity);
+}
+
+bool ReactiveVLE::derivedSpeciesFormation(
+    const std::string& species, scalar T_K,
+    std::vector<std::pair<std::string, scalar>>& masters,
+    scalar& nuWater, scalar& dH_Jmol) const
+{
+    for (const auto& r : spec_->reactions())
+        if (r.species == species)
+        {
+            masters.assign(r.masters.begin(), r.masters.end());
+            nuWater = r.nuWater;
+            dH_Jmol = SpeciationSolver::dH_T(r.hasDH, r.dH, r.kt, T_K);
+            return true;
+        }
+    return false;
+}
+
+std::vector<ReactiveVLE::ReactionHeat> ReactiveVLE::reactionHeats(scalar T_K) const
+{
+    std::vector<ReactionHeat> out;
+    for (const auto& r : spec_->reactions())
+    {
+        ReactionHeat h;
+        h.species = r.species;
+        h.masters.assign(r.masters.begin(), r.masters.end());
+        h.nuWater = r.nuWater;
+        h.form = r.kt.hasAnalytic ? "analytic" : (r.hasDH ? "van't Hoff" : "flat");
+        h.dH_Jmol = SpeciationSolver::dH_T(r.hasDH, r.dH, r.kt, T_K);
+        //  Positive terms first, as the records read: "H2O - H = OH".
+        std::vector<std::pair<std::string, scalar>> terms;
+        if (r.nuWater != 0.0) terms.emplace_back("H2O", r.nuWater);
+        for (const auto& [m, nu] : r.masters) terms.emplace_back(m, nu);
+        std::stable_sort(terms.begin(), terms.end(),
+                         [](const auto& a, const auto& b)
+                         { return a.second > 0.0 && b.second < 0.0; });
+        for (const auto& [m, nu] : terms)
+        {
+            const scalar a = std::abs(nu);
+            std::string coef;
+            if (std::abs(a - 1.0) > 1.0e-12)
+            {
+                std::ostringstream o; o << a; coef = o.str() + " ";
+            }
+            if (h.equation.empty()) h.equation = (nu < 0.0 ? "- " : "") + coef + m;
+            else h.equation += (nu < 0.0 ? " - " : " + ") + coef + m;
+        }
+        h.equation += " = " + r.species;
+        out.push_back(std::move(h));
+    }
+    return out;
+}
+
+std::string ReactiveVLE::neutralSpeciesForBridge(
+    const std::vector<std::pair<std::string, scalar>>& bridge) const
+{
+    //  Both sides reduced to the solver's master set by the same chaining:
+    //  H is kept as itself, a master is itself, a derived species goes
+    //  through its formation list.  nuWater is not part of the comparison.
+    auto reduce = [this](const std::vector<std::pair<std::string, scalar>>& v)
+    {
+        std::map<std::string, scalar> m;
+        for (const auto& [sp, nu] : v)
+        {
+            if (sp == "H") { m["H"] += nu; continue; }
+            for (const auto& [mm, k] : masterComposition(sp))
+                m[mm] += nu * k;
+        }
+        for (auto it = m.begin(); it != m.end();)
+            it = (std::abs(it->second) < 1.0e-12) ? m.erase(it) : std::next(it);
+        return m;
+    };
+    const auto want = reduce(bridge);
+    std::string out;
+    for (const auto& r : spec_->reactions())
+    {
+        if (r.z != 0.0) continue;
+        const auto have = reduce(r.masters);
+        if (have.size() != want.size()) continue;
+        bool same = true;
+        for (const auto& [k, v] : want)
+        {
+            auto it = have.find(k);
+            if (it == have.end() || std::abs(it->second - v) > 1.0e-9)
+            { same = false; break; }
+        }
+        if (same) out += (out.empty() ? "" : "|") + r.species;
+    }
+    return out;
 }
 
 std::vector<std::pair<std::string, scalar>>

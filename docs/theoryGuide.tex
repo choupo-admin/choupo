@@ -10875,17 +10875,18 @@ $\code{pH\_residual}=|\code{pH\_out}-\text{target}|$ is the second route
 to the same number; that speciation is the block the outlet stream
 carries.
 
-\paragraph{What $T_\text{out}$ excludes.}  The stream enthalpy of the
-reactive package does not carry the heat of the aqueous reactions, so
-equation~\eqref{eq:doser-energy} is the heat of \emph{mixing} the two
-streams as apparent components and nothing else: the heat of
-neutralisation is missing from $T_\text{out}$.  The run says so on every
-block, and $T_\text{out}$ is not among the unit's KPIs.  The missing term
-scales with the equivalents neutralised per kilogram of water: small in a
-pH trim of a few millimoles per kilogram, the whole temperature rise in a
-concentrated neutralisation, where the unit's temperature must not be
-used.  Carrying the heat of the aqueous reactions in the stream enthalpy
-is backlog item C631.
+\paragraph{What $T_\text{out}$ includes.}  The liquid enthalpy of the
+reactive package carries the heat of the aqueous reactions
+(\S\ref{sec:reactive-reaction-heat}, Eq.~\eqref{eq:reactive-reaction-term}),
+so equation~\eqref{eq:doser-energy} is the enthalpy balance of the
+\emph{neutralised} stream and $T_\text{out}$ is its temperature: a KPI of the
+unit (\code{T\_out}).  The block prints the change of the reaction term across
+the unit in kW (negative: heat released into the stream), a part of the
+balance shown apart.  Because the constants of the law move with temperature,
+a concentrated dose makes the law's temperature loop take more than one pass;
+the printed residual is the one confirmed at $T_\text{out}$.  Still not in
+$T_\text{out}$, and announced by the package: the activity coefficients' own
+enthalpy and the heat of solution of the volatile solutes.
 
 \paragraph{The titrant is a stream.}  The unit declares two outlets and
 names the second as supplied, \dict{outputs ( adjusted dose ); supplies (
@@ -10926,6 +10927,261 @@ titrant \{ massComposition \{ ... \} T <K>; \} maximumDose <kg/kg>; \}}
 Source: \file{src/unitOperations/mixer/ReagentDoser.cpp}; the law is
 \code{ThermoPackage::doseReactiveToPH}.  Tutorial:
 \code{doser01\_acetic\_ammonia\_pH}.
+
+\subsection{A strong acid or base on the reactive package: the ion-derived leg}\label{sec:reactive-ion-leg}
+
+On the reactive shape of \dict{formulation electrolyteGammaPhi} the liquid
+enthalpy is a sum over \emph{apparent} components, each priced on its own leg
+(the table the run prints as \code{[enthalpy rung]}).  A strong acid or base
+has no molecular form in water and no liquid of its own to integrate: its
+record carries only the bridge to its ions (\dict{dissociatesTo \{ Na 1; OH 1; \}},
+or \dict{aqueousMapping}).  Such a component is priced as the sum of its
+bridge species at infinite dilution,
+\begin{equation}
+  h_i(T) \;=\; \sum_k \nu_{ik}\, h_k(T), \qquad
+  h_k(T) \;=\; h^{\circ}_{f,\mathrm{aq},k} + c_{p,\mathrm{aq},k}\,(T - 298.15~\mathrm{K}),
+  \label{eq:reactive-ion-leg}
+\end{equation}
+on the convention $h(\mathrm{H^+,aq}) = 0$ (\dict{hfAq}, \dict{cpAq} of the
+species records; the same sum the molality shape uses for its salt,
+\code{electrolyte::ionAqReference}).  One bridge species is treated
+differently: a species the speciation solver itself \emph{derives} from its
+masters, which is $\mathrm{OH^-}$ ($\mathrm{H_2O} - \mathrm{H^+}$).  It takes
+its enthalpy from what it is derived from,
+\begin{equation}
+  h_k(T) \;=\; \sum_m \nu_{km}\, h_m(T) \;+\; \nu_{k,w}\, h_w(T) \;+\; \Delta H_k(T),
+  \qquad
+  \Delta H_k(T) \;=\; R\,T^2 \ln 10 \,\frac{\mathrm{d}\log_{10} K_k}{\mathrm{d}T},
+  \label{eq:reactive-ion-leg-derived}
+\end{equation}
+with $h_w$ the solvent's liquid leg and $K_k(T)$ the very constant the run
+solves the speciation with (analytic form differentiated in closed form; a
+van~'t Hoff record gives its $\Delta H$; a flat $K$ gives zero).  The
+hydroxide ion therefore has one enthalpy in the package, the one consistent
+with $K_w(T)$, and its tabulated \dict{hfAq} is printed beside it as a
+witness, not read as a source: $-230.043$ against $-229.990$~kJ/mol at
+298.15~K with the shipped records.  The run prints the leg of each such
+component at 298.15~K ($-470.163$~kJ/mol for NaOH as
+$\mathrm{Na^+} + \mathrm{OH^-}$).
+
+\paragraph{Scope and validity.}  The leg is taken by an apparent electrolyte
+(a bridge and no \dict{aqueousSpeciation} set) whose bridge names
+$\mathrm{H^+}$ or a derived species: an acid or a base, which is what a
+titrant is.  It wins over a component \dict{liquidHeatCapacity} (for a
+nonvolatile that block is a solid-datum proxy, never the dissolved state);
+the dissolved/crystalline rungs keep their precedence.  A component on the
+leg is wholly liquid at any vapour fraction.  A neutral salt bridged to
+masters only keeps the refusal it has on this package today.  The leg is the
+infinite-dilution standard state: the enthalpy of the activity coefficients
+is not included (valid at low molality); the heat the aqueous reactions
+release when the base meets an acid is in the stream enthalpy
+(\S\ref{sec:reactive-reaction-heat}).  A bridge
+species with no \dict{hfAq} refuses the build with the file and key to
+curate; a missing \dict{cpAq} leaves the leg flat in $T$ for that species
+and is announced.
+
+\paragraph{In Choupo.}  \code{ThermoPackage::ionDerivedLeg},
+\code{ThermoPackage::hasEnthalpyDatum} (its third route) and
+\code{ThermoPackage::pricedOnFormationSurface}, the question \code{mixer},
+the isothermal flash and the multi-stream exchanger ask before they choose
+the formation surface (\file{src/thermo/ThermoPackage.cpp});
+\code{SpeciationSolver::dH\_T}
+(\file{src/thermo/electrolyte/SpeciationSolver.cpp}).  The reactors and the
+batch units still ask for a \dict{standardThermochemistry} block on every
+component.
+
+\subsection{The heat of an aqueous reaction, read from the constant the run solves with}\label{sec:reactive-reaction-heat}
+
+Every aqueous formation the speciation solver holds carries an equilibrium
+constant $K_r(T)$, and with it a heat.  The engine does not store the two
+separately: the heat is the temperature derivative of the constant
+(van~'t Hoff, the Gibbs--Helmholtz relation applied to
+$\Delta G^\circ_r = -RT\ln K_r$),
+\begin{equation}
+  \Delta H_r(T) \;=\; R\,T^2\,\frac{\mathrm{d}\ln K_r}{\mathrm{d}T}
+  \;=\; R\,T^2 \ln 10\,\frac{\mathrm{d}\log_{10} K_r}{\mathrm{d}T},
+  \label{eq:reactive-reaction-heat}
+\end{equation}
+evaluated in closed form on the same record data and with the same priority
+as $K_r(T)$ itself.  For an analytic record,
+$\log_{10}K = \log_{10}K_{25} + a(T) - a(298.15)$ with
+$a(T) = A_1 + A_2T + A_3/T + A_4\log_{10}T + A_5/T^2 + A_6T^2$,
+\begin{equation}
+  \Delta H_r(T) \;=\; R\,T^2\ln 10\,\Bigl(A_2 - \frac{A_3}{T^2}
+  + \frac{A_4}{T\ln 10} - \frac{2A_5}{T^3} + 2A_6T\Bigr);
+  \label{eq:reactive-reaction-heat-analytic}
+\end{equation}
+for a van~'t Hoff record $\Delta H_r$ is the record's \dict{dH}, constant in
+$T$; for a record with neither, $K$ is flat and the heat is zero.  A record
+that carries both an analytic form and a \dict{dH} is read on its analytic
+form for $K$ and therefore for the heat (water: \dict{dH} 56\,400, the
+analytic form gives 56\,359~J/mol at 298.15~K).  Because the heat is a
+derivative of the constant, the two cannot be given different data.
+
+\paragraph{What a run prints.}  A reactive
+\dict{formulation electrolyteGammaPhi} package prints, once, the table
+\code{[reaction heats]}: one row per formation with its equation, the form of
+its $K(T)$ (\code{analytic}, \code{van't Hoff}, or \code{flat K: no heat}) and
+$\Delta H_r$ at 298.15~K; then the \emph{reference form} of each bridged
+component, the neutral species its liquid leg prices it as (acetic acid as
+\code{HAc}, ammonia as \code{NH3aq}).  Where the species formed and every
+master of the row carry \dict{hfAq} in records the run has already read, the
+row also shows the same heat from the species table and the difference: a
+witness of two routes, which refuses nothing.  The table closes with what the
+enthalpy term built on these heats does \emph{not} carry (below).
+
+\paragraph{The term in the liquid enthalpy.}  The liquid enthalpy of the
+reactive package is the sum of its component legs plus the heat of the aqueous
+reactions,
+\begin{equation}
+  H_L(T,\mathbf{x}) \;=\; \sum_i x_i\,h_i^\text{leg}(T) \;+\; H_\text{rx},
+  \qquad
+  H_\text{rx} \;=\; m_w\sum_j m_j\,d_j(T) \;-\; \sum_i x_i\,D_i(T),
+  \label{eq:reactive-reaction-term}
+\end{equation}
+where $m_w$ is the mass of solvent water in the liquid, $m_j$ the molality of
+species $j$ in the solved speciation, $d_j(T)$ the heat of forming species $j$
+from the masters, H$^+$ and water (Eq.~\eqref{eq:reactive-reaction-heat} of its
+own $K_j(T)$; zero for a master and for H$^+$; a formation that names another
+derived species chains through it), and
+$D_i=\sum_k \nu_{ik}\,d_k$ the same heat summed over the \emph{reference form}
+of component $i$.  The solved state and the reference state hold the same
+master totals, so the difference is $\sum_r \xi_r\,\Delta H_r$: reaction
+progress times reaction heat, and nothing else.  It is a state function of
+$(T,\mathbf{x})$: no unit adds a heat, and a unit that prices its streams on
+the formation surface (the mixer, the flashes, the heater, the dosing unit,
+the energy report) inherits it.
+
+The reference form is the dissolved thing the component's leg prices, so it is
+decided by the rung the leg takes, not by the component's class:
+\begin{center}\small
+\begin{tabular}{p{0.44\linewidth}p{0.48\linewidth}}
+\hline
+rung of the liquid leg & reference form \\
+\hline
+molecular liquid (a liquid $C_p$), gas-only, or the announced fallback &
+the neutral species whose formation equals the component's bridge
+(acetic acid as \code{HAc}, ammonia as \code{NH3aq}, CO$_2$ as \code{CO2aq}) \\
+ion-derived leg (\S\ref{sec:reactive-ion-leg}) &
+the bridge species (NaOH as Na$^+$ + OH$^-$, so $D=d_\text{OH}$) \\
+dissolved/crystalline, from a solution record &
+the bridge species \\
+dissolved/crystalline, from an admitted solid phase &
+the products of that phase's own dissolution reaction \\
+solvent, or a component with no bridge & itself: enters no reaction \\
+\hline
+\end{tabular}
+\end{center}
+A caustic stream therefore has $H_\text{rx}=0$ (its OH$^-$ is its reference
+form), and when it meets a strong acid the term falls by $d_\text{OH}$ per
+mole of water formed: the neutralised stream is priced exactly as its ions and
+water.
+
+\paragraph{Which liquid is speciated.}  Five rules, each visible in the run.
+(i)~The liquid as given, by the plain speciation, never through the
+precipitation route: the heat of precipitation belongs to the
+dissolved/crystalline rung, and where a resolved state carries crystals the
+term is evaluated on the liquid less those crystals.
+(ii)~Only when a bridged component is present: otherwise the term is exactly
+zero and no speciation runs, so a water or water--organic liquid on this
+package is untouched (what is dropped is water's own ionisation,
+$10^{-7}$~mol/kg times 56~kJ/mol).  A liquid with no water at all is likewise
+zero.
+(iii)~With a declared organic liquid the term is zero and the run says
+\code{reaction heat not priced with a declared organic liquid}: the two
+liquids leave as one apparent liquid, and speciating it would put all of the
+acid in all of the water.
+(iv)~Below a solvent mole fraction of 0.5 the liquid is not this package's
+aqueous phase: the term is zero and announced once with the temperature and
+composition where it was first met.  The enthalpy steps at that bound.
+(v)~A speciation that does not converge inside an enthalpy call is a named
+error, never a zero.
+
+\paragraph{Entropy.}  At equilibrium every reaction has
+$\sum\nu\mu=0$, so the Gibbs energy of the liquid is that of the reference
+forms at their activities in the mixture, and $S=(H-G)/T$ gains exactly
+\begin{equation}
+  S_\text{rx} \;=\; \frac{H_\text{rx}}{T}.
+  \label{eq:reactive-reaction-entropy}
+\end{equation}
+The liquid entropy of the package carries this term from the same speciation.
+Its mixing term is still written with the apparent mole fractions, not the
+activities of the reference forms; the run announces the split
+(\code{reaction term H\_rx/T included; the mixing term uses apparent mole
+fractions}), and a second-law verdict on a reactive liquid is read with that
+in mind.
+
+\paragraph{Validity, and what is still announced.}
+The term is that of an ideal dilute solution: the activity coefficients' own
+enthalpy, $-RT^2\,\partial\ln\gamma/\partial T$, is omitted, and the run says
+so.  The heat of \emph{solution} of the volatile solutes (NH$_3$, CO$_2$,
+H$_2$S, acetic acid) is not in the liquid leg, which keeps its liquid,
+ideal-gas or fallback datum; the run names the components.  On a sour-water
+stripper that heat is the larger aqueous heat, so a duty that moved with this
+term is not thereby complete.  The molality basis is the apparent water: the
+water formed or consumed by the reactions is neglected in $m_w$ (0.018~kg/mol
+times the molality reacted).  $\partial H_L/\partial T>0$ is proven for the
+ideal term (an equilibrium shifts towards its endothermic side on heating) and
+checked, not proven, with activity coefficients.  Consumers of a liquid heat
+capacity (exchanger and column sizing) keep the frozen-composition $C_p$,
+while $H_L$ now carries the reactions' apparent heat capacity.
+
+\paragraph{Strong titrants and the report column.}  NaOH, KOH and HCl are priced
+on the ion-derived leg (\S\ref{sec:reactive-ion-leg}), so their reference form is
+their ions and a caustic or a strong-acid stream carries $H_\text{rx}=0$; the
+neutralisation heat appears when the streams meet, as the fall of
+$d_\text{OH}$ per mole of water formed.  The energy report by unit
+(\file{energyBalance\_byUnit.csv}) ends, on a reactive package only, with the
+column \code{aqueousReactions\_kW}: the change of $H_\text{rx}$ across the unit
+(outlets minus inlets), also a KPI of the report, not an energy item (the
+heat is already inside the stream enthalpies, so the column is a reading, not
+an addition to the balance).  An isothermal mixer of 1~kmol/h HCl and 1~kmol/h
+NaOH in water therefore reads $Q=-15.6552$~kW and a column of $-15.6552$~kW:
+the whole duty is the reaction term.  The \code{reagentDoser} reports the
+neutralised stream's \code{T\_out} with the term included.
+
+\paragraph{Known limits.}  (a)~The solvent bound of 0.5 is a step of
+$H_L$ in composition, announced once; on a column, a distillate that crosses
+it (stripper02 near $x_\text{water}=0.501$) takes the term and its neighbours
+below the bound take none, which is an open finding, not a modelled
+discontinuity.  (b)~The package is recognised as reactive only when a
+\emph{molecular} reactive component is present in the component list
+(\code{aqueousSpeciation} naming a neutral species), so a case of strong
+electrolytes alone is not classified as reactive.  \texttt{neutralisation01\_hcl\_naoh\_heat}
+lists acetic acid at zero flow for that reason alone; this is a limit of the
+classification, not of the physics.
+
+\paragraph{Refusal.}  A component priced on a molecular, gas-only or fallback
+liquid leg that carries a bridge to aqueous species must find, in the network,
+a neutral species whose formation reduces to that bridge on the solver's
+master set (water ignored).  When none exists the component has no form to
+count reaction progress from, and the build refuses, naming the bridge and the
+formations searched.
+
+\paragraph{Anchor.}  The heat of ionisation of water is the shared path of
+every neutralisation.  Parker's critical review of the neutralisation
+calorimetry\cite{Parker1965} (p.~1) selects 13\,345~cal/mol at 25~$^\circ$C,
+55\,835~J/mol; the engine's $K_w(T)$ gives 56\,359~J/mol by
+Eq.~\eqref{eq:reactive-reaction-heat-analytic}, $+0.94$~\%.  The difference
+belongs to the fitted temperature form of the water-dissociation record, is
+larger than the uncertainty of the calorimetric value, and is stated here as a
+miss of that size, not as agreement.  The weak-acid heats (acetic acid
+410~J/mol, ammonium 52\,090~J/mol) are the records' own values and are
+identities under this law, not anchors.
+
+\paragraph{In Choupo.}  \code{SpeciationSolver::dH\_T} beside
+\code{SpeciationSolver::logK\_T}
+(\file{src/thermo/electrolyte/SpeciationSolver.cpp});
+\code{ReactiveVLE::reactionHeats}
+(\file{src/thermo/electrolyte/ReactiveVLE.cpp});
+\code{ReactiveVLE::reactionEnthalpy}, the term and its five rules, in the
+same source; \code{ThermoPackage::reactionHeatsReport},
+\code{ThermoPackage::refuseBridgeWithoutNeutralSpecies},
+\code{ThermoPackage::resolveReactionReferenceForms} and the term's two call
+sites, \code{H\_liquid\_formation} and \code{S\_liquid\_formation}
+(\file{src/thermo/ThermoPackage.cpp}); the resolved state with crystals,
+\code{flashState::hOfState}
+(\file{src/unitOperations/flash/StreamEquilibrium.H}).
 
 \subsection{The solution algorithm: Newton in log-molality}
 
@@ -42222,6 +42478,13 @@ speciation stack (Chapter~\ref{ch:electrolytes}).
 
 \bibitem{Parkhurst2013} Parkhurst, D. L. and Appelo, C. A. J., ``Description of Input and Examples for PHREEQC Version~3 --- A Computer Program for Speciation, Batch-Reaction, One-Dimensional Transport, and Inverse Geochemical Calculations'', U.S.\ Geological Survey Techniques and Methods, book~6, chap.~A43 (2013). The public-domain speciation engine whose mass-action databases (\file{phreeqc.dat}) Choupo's \file{speciation.dat} catalogue is derived from, and whose charge-balance percent-error convention (Eq.~\ref{eq:percent-error}) and charge-balance pH closure the speciation solver follows.
 
+\bibitem{Parker1965} Parker, V. B., \emph{Thermal Properties of Aqueous
+Uni-univalent Electrolytes}, National Standard Reference Data Series
+NSRDS--NBS~2, U.S.\ National Bureau of Standards, Washington, D.C.\
+(1965). The compiled relative apparent molar enthalpies $\Phi_L(m)$ at
+$25^\circ$C (e.g.\ NaOH) against which the Silvester--Pitzer $T$-slots
+are regressed and the \code{calorimetricFit} gate is evaluated.
+
 \bibitem{MalmbergMaryott1956} Malmberg, C. G., \& Maryott, A. A.,
 ``Dielectric Constant of Water from 0\textdegree\ to 100\textdegree
 C,'' \emph{J. Res. Natl.\ Bur.\ Stand.}\ \textbf{56}(1), 1--8, 1956.
@@ -42726,13 +42989,6 @@ publication allowed.
 pp.~1348--1350 of the 5th edition).  The linear, Freundlich and Langmuir forms,
 the log--log and $1/q$ against $1/c$ plots, and the batch balance whose plot
 against $c$ meets the isotherm.
-
-\bibitem{Parker1965} Parker, V. B., \emph{Thermal Properties of Aqueous
-Uni-univalent Electrolytes}, National Standard Reference Data Series
-NSRDS--NBS~2, U.S.\ National Bureau of Standards, Washington, D.C.\
-(1965). The compiled relative apparent molar enthalpies $\Phi_L(m)$ at
-$25^\circ$C (e.g.\ NaOH) against which the Silvester--Pitzer $T$-slots
-are regressed and the \code{calorimetricFit} gate is evaluated.
 
 \bibitem{WH} Wang, J. C., \& Henke, G. E., ``Tridiagonal Matrix for
 Distillation'', \emph{Hydrocarbon Processing}, 45(8), 155 (1966). The

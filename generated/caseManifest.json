@@ -6,10 +6,10 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2029,
+  "cases": 2031,
   "witnesses": 16,
   "validationOp": 6,
-  "anchored": 40
+  "anchored": 41
  },
  "cases": {
   "data/curation/batches/henry_sander": {
@@ -29510,6 +29510,21 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/flowsheets/doser02_acetic_koh": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "reagentDoser"
+   ],
+   "thermo": {
+    "formulation": "electrolyteGammaPhi",
+    "activityModels": [
+     "davies"
+    ],
+    "aqueousChemistry": true
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/flowsheets/esterification2sector": {
    "application": "choupoSolve",
    "thermo": {
@@ -29535,6 +29550,23 @@
     ]
    },
    "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/flowsheets/neutralisation01_hcl_naoh_heat": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "mixer"
+   ],
+   "thermo": {
+    "formulation": "electrolyteGammaPhi",
+    "activityModels": [
+     "davies"
+    ],
+    "aqueousChemistry": true
+   },
+   "roles": [
+    "anchored"
+   ],
    "hasGolden": true
   },
   "tutorials/steady/flowsheets/plant01_two_sectors": {
@@ -35140,8 +35172,10 @@
     "tutorials/steady/flowsheets/composite01_two_flashes",
     "tutorials/steady/flowsheets/credo01_valve_heater_drum",
     "tutorials/steady/flowsheets/doser01_acetic_ammonia_pH",
+    "tutorials/steady/flowsheets/doser02_acetic_koh",
     "tutorials/steady/flowsheets/esterification2sector",
     "tutorials/steady/flowsheets/inletState01_undeclared_vapour",
+    "tutorials/steady/flowsheets/neutralisation01_hcl_naoh_heat",
     "tutorials/steady/flowsheets/plant01_two_sectors",
     "tutorials/steady/flowsheets/plant02_basename_twins",
     "tutorials/steady/flowsheets/process01_reactor_flash",
@@ -36058,6 +36092,7 @@
     "tutorials/steady/flowsheets/ammonia01_synthesis_loop",
     "tutorials/steady/flowsheets/cavett01_recycle_train",
     "tutorials/steady/flowsheets/inletState01_undeclared_vapour",
+    "tutorials/steady/flowsheets/neutralisation01_hcl_naoh_heat",
     "tutorials/steady/flowsheets/process03_recycle",
     "tutorials/steady/flowsheets/process05_isomerization_recycle",
     "tutorials/steady/flowsheets/proxy01_gas_loop",
@@ -36183,7 +36218,8 @@
     "tutorials/ctrl/ctrl17_signal_shapes"
    ],
    "reagentDoser": [
-    "tutorials/steady/flowsheets/doser01_acetic_ammonia_pH"
+    "tutorials/steady/flowsheets/doser01_acetic_ammonia_pH",
+    "tutorials/steady/flowsheets/doser02_acetic_koh"
    ],
    "screen": [
     "tutorials/steady/solids/screen01_dolomite_karra",
@@ -37435,6 +37471,8 @@
     "tutorials/steady/flash/marcilla01_lls_tie_triangle",
     "tutorials/steady/flash/marcilla02_lls_ternary_invariant",
     "tutorials/steady/flowsheets/doser01_acetic_ammonia_pH",
+    "tutorials/steady/flowsheets/doser02_acetic_koh",
+    "tutorials/steady/flowsheets/neutralisation01_hcl_naoh_heat",
     "tutorials/steady/membranes/membrane07_scaling_si",
     "tutorials/steady/membranes/membrane08_softened_scaling",
     "tutorials/steady/membranes/membrane09_index_vs_rigorous",

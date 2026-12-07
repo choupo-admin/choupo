@@ -1,0 +1,34 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  flowsheetDict of doser01_acetic_ammonia_pH: one reagentDoser.  The titrant
+  stream `titrantDose` is COMPUTED by the unit and enters the plant
+  (`supplies`); its composition and temperature are the unit's specification.
+\*---------------------------------------------------------------------------*/
+units
+(
+    {
+        name        dose01;
+        type        reagentDoser;
+        in          acidFeed;
+        outputs     ( adjusted  titrantDose );
+        supplies    ( titrantDose );      // computed here, enters the plant
+
+        operation
+        {
+            pH            6.0;            // target of outputs[0]
+            titrant
+            {
+                massComposition { KOH 0.10;  water 0.90; }
+                T             298.15 K;
+            }
+            maximumDose   0.2 kg/kg;     // titrant solution per kg of inlet
+        }
+    }
+);

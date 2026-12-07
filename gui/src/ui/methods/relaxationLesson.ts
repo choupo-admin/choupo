@@ -81,7 +81,7 @@ export const RELAXATION_STEPS: readonly LessonStep[] = [
       { sym: "k", means: "the pass number" },
     ],
     note: "In the engine: the tear vector, the packing of G(x) and the convergence test "
-      + "|G(x) - x|_2 < recycleTol are in src/unitOperations/flowsheet/Flowsheet.cpp:3866 "
+      + "|G(x) - x|_2 < recycleTol are in src/unitOperations/flowsheet/Flowsheet.cpp:3879 "
       + "(the change of the whole vector, flows and temperature together; see Limits).",
   },
   {
@@ -203,9 +203,9 @@ export const RELAXATION_STEPS: readonly LessonStep[] = [
       + "it only when the residual does not fall enough (the sufficient-decrease condition of Armijo, "
       + "Nocedal and Wright, Numerical Optimization, section 3.1).  The engine's tear Newton takes this "
       + "contract (src/solver/NewtonND.cpp:619, enabled at "
-      + "src/unitOperations/flowsheet/Flowsheet.cpp:4156).  The adjustable quantity is a cap on the "
+      + "src/unitOperations/flowsheet/Flowsheet.cpp:4169).  The adjustable quantity is a cap on the "
       + "step: no tear unknown moves more than a stated multiple of its scale in one step, "
-      + "`recycleMaxStep` (src/unitOperations/flowsheet/Flowsheet.cpp:4158-4176).",
+      + "`recycleMaxStep` (src/unitOperations/flowsheet/Flowsheet.cpp:4171-4189).",
     derivation: [
       { step: "Newton's step for the residual r(x) = G(x) - x, whose slope is a - 1.",
         eq: String.raw`u_{k+1} = u_{k} - \frac{r(u_{k})}{a - 1} = 0`},
@@ -304,7 +304,7 @@ export const RELAXATION_STEPS: readonly LessonStep[] = [
     note: "In the engine: RateBasedSegment.cpp:701 (factor 1e-3), RateBasedSegment.cpp:702 (cap 1e-6), "
       + "RateBasedSegment.cpp:776 (the tolerance), RateBasedSegment.cpp:777 (the full-tolerance flag), "
       + "RateBasedSegment.cpp:828 (the loop ends on such a pass); NewtonND.cpp:163 (the step h), "
-      + "called at NewtonND.cpp:675, for the tear at Flowsheet.cpp:4246.  The toy of the example "
+      + "called at NewtonND.cpp:675, for the tear at Flowsheet.cpp:4259.  The toy of the example "
       + "gains one decade of inner accuracy per inner iteration, an assumption of the toy.",
   },
   {
@@ -316,11 +316,11 @@ export const RELAXATION_STEPS: readonly LessonStep[] = [
       + "Newton;` takes an optional `recycleMaxStep`.  A declared value is announced in the run log.  "
       + "The engine stops on the key by name when a value lies outside its range, when "
       + "`recycleWegsteinQmin` exceeds `recycleWegsteinQmax` "
-      + "(src/unitOperations/flowsheet/Flowsheet.cpp:3738-3749), or when a relaxation factor is "
+      + "(src/unitOperations/flowsheet/Flowsheet.cpp:3751-3762), or when a relaxation factor is "
       + "declared beside another solver "
-      + "(src/unitOperations/flowsheet/Flowsheet.cpp:3578-3596).  The relaxed update is applied to the "
+      + "(src/unitOperations/flowsheet/Flowsheet.cpp:3591-3609).  The relaxed update is applied to the "
       + "whole tear vector with one factor "
-      + "(src/unitOperations/flowsheet/Flowsheet.cpp:3902-3907).  The tutorial recycle "
+      + "(src/unitOperations/flowsheet/Flowsheet.cpp:3915-3920).  The tutorial recycle "
       + "process03_recycle, run under direct substitution at w = 0.3, 0.6 and 1, gives the same fixed "
       + "point by three paths; the iteration counts and decay ratios below are read from the engine's "
       + "own log.",

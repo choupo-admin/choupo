@@ -3054,7 +3054,7 @@ int IsothermalFlash::solve(const DictPtr& dict,
 
         bool useForm = true;
         for (std::size_t i = 0; i < thermo.n(); ++i)
-            if (!thermo.comp(i).hasGibbsData()) { useForm = false; break; }
+            if (!thermo.pricedOnFormationSurface(i)) { useForm = false; break; }
         scalar H_in, H_out;
         if (useForm)
         {

@@ -346,7 +346,7 @@ describe("step 8: inexact inner solves", () => {
       "RateBasedSegment.cpp:828": "if (ch < 1.0e-10 && fullTol) break;",
       "NewtonND.cpp:163": "return std::sqrt(std::numeric_limits<scalar>::epsilon())",
       "NewtonND.cpp:675": "Jd = fdJacobian(Fcount, x, Fx, rule, opts.parallel);",
-      "Flowsheet.cpp:4246": "res = solver::newtonND(residual, x0, ndo);",
+      "Flowsheet.cpp:4259": "res = solver::newtonND(residual, x0, ndo);",
     };
     const HOME: Record<string, string> = {
       "RateBasedSegment.cpp": "src/unitOperations/distillation/RateBasedSegment.cpp",

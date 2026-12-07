@@ -25393,6 +25393,8 @@ defect — look for what else went with it.
 
 > **C633. EDUTOOLS: A SECOND REVIEW AFTER THE HANDBOOK PHASE (Vitor, 2026-12-06: "Usa isto que identificaste para fazer uma segunda revisão depois de teres fechado esta fase Perry").**  Status OPEN, size L, waits on C535.  After every EduTool is a handbook chapter, a second pass against the standard of top-university course notes: an independent reader per family (not shown the architect's judgement), defects S1/S2/S3 with file:line; every number inherited from the old pages re-read at its primary source or withdrawn; one symbol glossary across chapters; every section titled by its quantity; problems with worked solutions kept apart; page arithmetic moved to the engine where the engine can do it; one session with real students before a chapter is called done.  The first independent reading (overpressure, COSMO-SAC, bund) was launched on 2026-12-06 and is its starting point.  Why: the form is a handbook's; its substance has not been judged by anyone outside.  Status: BACKLOG.tsv.
 
+> **C634. AN ASSISTANT-WRITTEN CASE OPENS AS 'RUN FAILED' (2026-12-06).**  A case with no 0/ files for its outlets is refused and the app asks 'Complete 0/'; Vítor raised it twice.  Status: BACKLOG.tsv.
+
 ## 4d. DIAGNOSED AND REVERTED, ready to be redone from this record
 
 > **2026-09-24.**  The change below was written, compiled, RUN, and then

@@ -1361,7 +1361,7 @@ The standard reaction thermochemistry of declared reactions -- dH, dS, dG and ln
 
 ## `reagentDoser`  (reagentDoser operation)
 
-Brings one liquid, aqueous inlet to a target pH by dosing a titrant (an acid, a base or a salt) whose flow is the unit's ANSWER. The unit declares `outputs ( <adjusted> <dose> ); supplies ( <dose> );`: the titrant stream is computed here and enters the plant. The dose is the root of the net charge at the imposed pH (the dose-to-pH law of the speciation chapter); the outlet is the (P, H) state of the dosed material, and its temperature EXCLUDES the heat of the aqueous reactions. The case decides the target, the titrant and the bound, never the chemistry, which stays with the declared reactive aqueous system.
+Brings one liquid, aqueous inlet to a target pH by dosing a titrant (an acid, a base or a salt) whose flow is the unit's ANSWER. The unit declares `outputs ( <adjusted> <dose> ); supplies ( <dose> );`: the titrant stream is computed here and enters the plant. The dose is the root of the net charge at the imposed pH (the dose-to-pH law of the speciation chapter); the outlet is the (P, H) state of the dosed material, and its temperature INCLUDES the heat of the aqueous reactions (it is in the package liquid enthalpy). The case decides the target, the titrant and the bound, never the chemistry, which stays with the declared reactive aqueous system.
 
 | Field | Required | Type | Unit | Description |
 |---|:-:|---|---|---|

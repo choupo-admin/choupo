@@ -50,10 +50,14 @@ Description
     evaluated at a temperature, so the two are iterated: law at T, flash of
     its answer, law again when the temperature moved more than 1e-3 K.
 
-    WHAT T_out EXCLUDES.  This package's stream enthalpy does not carry the
-    heat of the aqueous reactions (neutralisation), so T_out is the
-    temperature of MIXING only.  It is announced on every run and is not a
-    KPI until the caloric rung lands (C629 S3).
+    WHAT T_out INCLUDES.  This package's liquid enthalpy carries the heat of
+    the aqueous reactions (C631: sum of reaction progress times dH_r =
+    R T^2 d ln K / dT of the K(T) the law solves with, counted from each
+    component's reference form), so T_out is the temperature of the
+    NEUTRALISED stream and is a KPI.  The run prints the term's change
+    across the unit in kW.  Still NOT in it, and announced by the package:
+    the activity coefficients' own enthalpy and the heat of solution of the
+    volatile solutes.
 
     The outlet carries the speciation block of the confirming `pH solve`
     speciation at (T_out, the mixed material): its pH against the target is
