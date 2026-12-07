@@ -25615,6 +25615,11 @@ converged $F$-phase state, whose phases share one tangent plane
 ($\ln\hat f_{i1}=\dots=\ln\hat f_{iF}$, eq.~33, p.~291): a trial composition
 $\mathbf w$ with a negative tangent-plane distance (eq.~34) ``can be utilised
 for generating initial estimates for an $F{+}1$-phase calculation'' (p.~292).
+The word is read once, with the rest of the unit's recipe
+(\file{IsothermalFlash.cpp}, \code{readOptions}), so it reaches every solve made on
+behalf of the unit that declares it: its own equilibrium, the resolution of its
+feed, the re-solves and the silent ones; a solve made for another unit follows
+that unit's dictionary, and a stream no unit owns keeps the default search.
 With the word declared the engine runs that sequence \emph{before} any simplex
 (\file{IsothermalFlash.cpp}, the VLLE entry), by two routes in this order.
 \begin{description}[leftmargin=*,nosep]
