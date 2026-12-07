@@ -57,6 +57,7 @@ License
 #include "thermo/electrolyte/ReactiveVLE.H"
 #include "solver/NewtonND.H"
 #include "solver/BlockTridiagonal.H"
+#include "unitOperations/analytic/ColumnAnalytic.H"
 #include "solver/PseudoTransient.H"
 #include "unitOperations/distillation/ColumnStageSplit.H"
 #include "unitOperations/distillation/ColumnLiquidStability.H"
@@ -73,6 +74,7 @@ License
 #include <atomic>
 #include <functional>
 #include <cmath>
+#include <cstdlib>
 #include <iomanip>
 #include <iostream>
 #include <memory>
@@ -3951,6 +3953,28 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                                 " Newton -- stage stability or admissibility, named above -- not for want of iterations)"
                               : "")
                       << "  (V,L now energy-consistent, not CMO)\n";
+        //  THE ANALYTIC VIEW (C587 S-B2, PROVISIONAL): the sensitivities of
+        //  the products and the duties to the feeds and to the column's
+        //  specification pair, at this solved regime.  OFF unless asked twice
+        //  -- verbosity >= 3 AND the environment variable
+        //  CHOUPO_ANALYTIC_SENSITIVITIES, the flash's own switch (S-B1) --
+        //  because tutorials at verbosity 3 pin their log.  It reads the
+        //  converged state and writes nothing back: no number of the solve
+        //  moves.
+        if (verbosity >= 3 && std::getenv("CHOUPO_ANALYTIC_SENSITIVITIES"))
+        {
+            std::string why;
+            if (analytic::ColumnAnalytic::describes(fullEv, resF.converged, twoLiq, why))
+            {
+                analytic::ColumnAnalytic view(fullEv, feedRecords, resF.x,
+                                              fullBlockTri && !resF.structureFallback);
+                analytic::printSensitivities(std::cout, view,
+                                             analytic::sensitivities(view));
+            }
+            else
+                std::cout << "\nAnalytic view (PROVISIONAL, C587): not available: "
+                          << why << "\n";
+        }
     }
     else if (!res.converged && !twoLiq)
         diagnoseFailure(residual, res, false, false, false);
