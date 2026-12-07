@@ -194,6 +194,10 @@ struct UnitEnergy
     int       nProcIn   = 0;     // # process (non-utility) inlets
     int       nProcOut  = 0;     // # process (non-utility) outlets
     EnergyRef ref       = EnergyRef::None;
+    //  C631 S3b-3: the aqueous-reaction term inside the process streams'
+    //  enthalpies (inlets, outlets), kW; the report shows out - in apart.
+    scalar    rxIn      = 0.0;
+    scalar    rxOut     = 0.0;
     //  A UTILITY CIRCUIT DECLARED ON ONE END ONLY (2026-09-09, found by Vitor
     //  on the green-ammonia global energy panel).  See `unitEnergyBalance`:
     //  the tag was IGNORED for this unit and every stream counted as process
@@ -286,10 +290,18 @@ inline scalar solidH_elements(const ProcessStream& s, const ThermoPackage& therm
 // allowed to propagate (Vitor's law: throw-on-gap, never a silent downgrade to
 // a second datum that would drop the reaction heat).
 inline scalar streamH_elements(const ProcessStream& s,
-                               const ThermoPackage& thermo)
+                               const ThermoPackage& thermo,
+                               scalar* reactionTerm = nullptr)
 {
     scalar H;
+    scalar rx = 0.0;
+    //  C631 S3b-3: the heat of the aqueous reactions inside H, kW, priced
+    //  leg for leg as the package adds it (H_liquid_formation per liquid
+    //  phase, the crystal correction of hOfState).  Asked only on the
+    //  reactive package; 0 elsewhere without a speciation.
+    const bool wantRx = reactionTerm && thermo.hasReactiveEquilibrium();
     if (auto sp = streamSplit(s, thermo))
+    {
         //  A RESOLVED STATE MAY CARRY CRYSTALS THE STREAM FILE DOES NOT --
         //  `sp->x` is the APPARENT liquid, any precipitate resolved here still
         //  inside it, priced as dissolved -- so `hOfState` moves each such mole
@@ -300,8 +312,46 @@ inline scalar streamH_elements(const ProcessStream& s,
         //  (flash19: 0.1557 kW, against a unit that correctly reports zero).
         //  Amounts are on the resolution's F = 1 basis, so they scale by s.F.
         H = s.F * flashState::hOfState(*sp, s.T, s.P, s.z, thermo);
+        if (wantRx)
+        {
+            const auto& fs = *sp;
+            const scalar bV = fs.V_over_F;
+            if (fs.threePhase || fs.liquidLiquid)
+            {
+                const auto ports = vllePorts(fs, thermo.n());
+                for (const auto* ph : { &ports.vapour, &ports.alpha, &ports.beta })
+                    if (ph->beta > 0.0 && ph->vf < 1.0)
+                        rx += ph->beta * (1.0 - ph->vf)
+                            * thermo.reactionEnthalpy(s.T, ph->z);
+            }
+            else if (bV < 1.0 - 1.0e-9)
+            {
+                const scalar bL = (bV <= 1.0e-9) ? 1.0 : 1.0 - bV;
+                const sVector& xl = (bV <= 1.0e-9) ? s.z : fs.x;
+                sVector with(thermo.n(), 0.0), less(thermo.n(), 0.0);
+                bool crystals = false;
+                for (std::size_t i = 0; i < thermo.n() && i < xl.size(); ++i)
+                {
+                    const scalar s_i = (i < fs.solidFlows.size())
+                                     ? std::max(fs.solidFlows[i], 0.0) : 0.0;
+                    if (s_i > 0.0) crystals = true;
+                    with[i] = bL * xl[i];
+                    less[i] = std::max(with[i] - s_i, 0.0);
+                }
+                //  the liquid leg is priced on the liquid LESS its crystals
+                //  (hOfState's own move), the same material the outlet is.
+                rx = thermo.reactionEnthalpy(s.T, crystals ? less : with);
+            }
+            rx *= s.F;
+        }
+    }
     else
+    {
         H = s.F * thermo.H_stream_formation(s.T, s.P, s.vf, s.z);
+        if (wantRx && s.vf < 1.0)
+            rx = s.F * (1.0 - s.vf) * thermo.reactionEnthalpy(s.T, s.z);
+    }
+    if (reactionTerm) *reactionTerm = rx;
     return H + solidH_elements(s, thermo);
 }
 
@@ -364,10 +414,11 @@ inline UnitEnergy unitEnergyBalance(const std::vector<const ProcessStream*>& ins
     {
         if (!s) continue;
         any = true;
-        const scalar h = streamH_elements(*s, thermo);
+        scalar rx = 0.0;
+        const scalar h = streamH_elements(*s, thermo, &rx);
         if (s->category.empty() || !applyTag)
         {
-            u.hIn += h; ++u.nProcIn;
+            u.hIn += h; u.rxIn += rx; ++u.nProcIn;
             if (!s->category.empty()) u.utilityTagIgnored.push_back(s->name);
         }
         else u.qBoundary += h;   // utility supplies heat in
@@ -376,10 +427,11 @@ inline UnitEnergy unitEnergyBalance(const std::vector<const ProcessStream*>& ins
     {
         if (!s) continue;
         any = true;
-        const scalar h = streamH_elements(*s, thermo);
+        scalar rx = 0.0;
+        const scalar h = streamH_elements(*s, thermo, &rx);
         if (s->category.empty() || !applyTag)
         {
-            u.hOut += h; ++u.nProcOut;
+            u.hOut += h; u.rxOut += rx; ++u.nProcOut;
             if (!s->category.empty()) u.utilityTagIgnored.push_back(s->name);
         }
         else u.qBoundary -= h;    // utility carries heat out

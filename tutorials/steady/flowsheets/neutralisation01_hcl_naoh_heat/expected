@@ -1,0 +1,26 @@
+# Authored anchor row (NOT recorded): Parker 1965, NSRDS-NBS 2, p. 1:
+# 13 345 cal/mol x 4.184 = 55 835 J/mol; one kmol/h of water formed => -15.5097 kW.
+# The engine's law reads +0.94 % above it (known miss, K_w(T) form); 2e-2 states it.
+# kind   name      key         expected        reltol  claim
+kpi     mix01                  Q_kW             -15.5097222222   2e-2     anchor
+stream  acidFeed               F                0.278055555556   1e-4
+stream  acidFeed               T                298.15           1e-4
+stream  adjusted               F                0.556111111111   1e-4
+stream  adjusted               T                298.15           1e-4
+stream  base                   F                0.278055555556   1e-4
+stream  base                   T                298.15           1e-4
+kpi     mix01                  F_out            0.556111111111   1e-4
+kpi     mix01                  P_out            101325           1e-4
+kpi     mix01                  T_out            298.15           1e-4
+kpi     mix01                  aqueousReactions_kW -15.6551915717   1e-4
+kpi     mix01                  n_in             2                1e-4
+kpi     mix01                  vf               0                1e-4
+boundary global                 H_feeds_kW       -159288.126905   1e-4
+boundary global                 Q_boundary_kW    -15.6551918736   1e-4
+boundary global                 H_products_kW    -159303.782097   1e-4
+boundary global                 noBoundary       false            exact
+boundary global                 residual_denom_kW 15.6551918736    1e-4
+utility mix01                  cooling.chilledWater.duty_kW -15.6551918736   1e-4
+utility mix01                  cooling.chilledWater.T 298.15           1e-4
+utility mix01                  cooling.chilledWater.kg_s 0.745485327315   1e-4
+utility mix01                  cooling.chilledWater.eur_h 0.22543476298    1e-4

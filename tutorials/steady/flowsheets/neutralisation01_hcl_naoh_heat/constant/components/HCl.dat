@@ -1,0 +1,80 @@
+// [imported] origin "data/standards/components/HCl.dat" (Choupo-2608 release) -- owned + sha256-verified by constant/propertyManifest
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Hydrogen chloride  (HCl, CAS 7647-01-0)
+
+  Combustion product of Cl-bearing fuels (PVC, etc.); waste-incinerator
+  flue gas.  Strong acid in aqueous absorption.  The HCl + 1/2 O2 ->
+  1/2 Cl2 + H2O Deacon process is a Gibbs-equilibrium pedagogical case
+  (mildly exothermic, equilibrium-limited at high T).
+  Sources: constants cross-checked vs CoolProp 7.2.0 reference EOS (MIT);
+           standardThermochemistry vs NASA TM-4513 (McBride-Gordon-Reno 1993).
+\*---------------------------------------------------------------------------*/
+
+name        HCl;
+formula     HCl;
+CAS         7647-01-0;
+
+// role solute (v0.28+): in a water solvent the K-value comes from
+// HenrysLaw/HCl-water.dat instead of Antoine/Raoult.
+role        solute;
+
+// The typed bridge to its aqueous species: a strong acid, fully dissociated
+// in water, HCl = H+ + Cl- (the form aceticAcid.dat carries; no
+// `aqueousSpeciation` set, because no molecular HCl(aq) is in the network).
+// On the reactive electrolyteGammaPhi package it makes HCl an apparent
+// electrolyte, wholly liquid, priced on the ion-derived leg
+// (species/Cl.dat; H+(aq) = 0); listed in `volatiles` it is refused until a
+// gas-liquid record exists.  Added 2026-12-06 (C631 S3a); the record is
+// INTERIM until the owner's review of this line.
+reviewStatus   interim;
+aqueousMapping ( { species H; nu 1; } { species Cl; nu 1; } );
+
+MW          36.461;            // kg/kmol
+Tc          324.55;             // K
+Pc          83.10;              // bar
+omega       0.133;              // [-]
+Tb          188.00;             // K
+HvapTb      16100;              // J/mol
+Vliq        3.05e-5;            // m^3/mol
+VliqT       188.00;      // K -- the temperature Vliq belongs to: the stored value is a volume at the normal boiling point: batch vliq_datum_temperature (evidence.tsv; the value is unchanged)
+//  ANCHOR, never an input.  The engine DERIVES the Hildebrand
+//  parameter from HvapTb and Vliq (the tree stores no derivative);
+//  this is what ChemSep v8.3 computed independently, so the
+//  derivation has something to be wrong against.
+solubilityParameter 12190;   // Pa^0.5  [anchor, ChemSep v8.3, Artistic-2.0]
+
+standardThermochemistry
+{
+    dHf_298    -92310.0;        // J/mol  -- ideal-gas reference
+    s_298      186.90;          // J/(mol·K)
+}
+
+vaporPressure
+{
+    model         Antoine;
+    // log10(Psat [bar]) = A - B / (T[K] + C)
+    // Poling, Prausnitz & O'Connell 5e, App. A Antoine set (via the
+    // MIT-licensed `chemicals` 1.5.2 data distribution; INTERIM pending
+    // primary review (Vitor))
+    coefficients  (4.29490   745.780   -14.27);
+    Trange        (160  201);
+}
+
+idealGasHeatCapacity
+{
+    model         polynomial;
+    coefficients  (30.67   -7.201e-3   1.246e-5   -3.898e-9);
+    Trange        (250  1500);
+}
+
+cosmo
+{
+    VT2005
+    {
+        model       COSMOSAC;
+        variant     "2002";
+        source      "VT-2005 sigma-profile database (Mullins et al., Ind. Eng. Chem. Res. 45 (2006) 4389; DFT-COSMO), file VT2005-1064-PROF.txt bundled in usnistgov/COSMOSAC; CAS 7647-01-0";
+        licence     externalRestricted;   // VT-2005: redistribution NOT confirmed -- values NOT shipped
+        installed   false;                 // install your own copy: bin/choupo-import-cosmo (-> data/local/cosmo/VT2005/)
+    }
+}

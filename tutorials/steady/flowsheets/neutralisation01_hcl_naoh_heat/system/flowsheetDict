@@ -1,0 +1,10 @@
+units
+(
+    {
+        name        mix01;
+        type        mixer;
+        inputs      ( acidFeed base );
+        outputs     ( adjusted );
+        operation   { T 298.15 K; }      // isothermal: the heat is the answer
+    }
+);

@@ -1230,6 +1230,31 @@ inline scalar hOfState(const FlashSolution& fs,
         h += s_i * (thermo.comp(i).h_formation(T, "solid")
                     - thermo.H_liquid_formation(T, e));
     }
+    //  C631 S3b-2: the liquid's reaction heat is a state function of the
+    //  liquid that EXISTS.  `fs.x` still holds the precipitate, so the term
+    //  H_liquid_formation added above speciated a supersaturated liquid; it
+    //  is moved onto the liquid less its crystals, the material the outlet
+    //  stream of the same state is priced on (flash16: without this the
+    //  report reads 0.0333 kW between an unpinned feed and its own products).
+    //  Zero off the reactive package and with a declared organic liquid.
+    if (!(fs.threePhase || fs.liquidLiquid) && bV < 1.0 - 1.0e-9)
+    {
+        bool crystals = false;
+        const scalar bL = (bV <= 1.0e-9) ? 1.0 : 1.0 - bV;
+        const sVector& xl = (bV <= 1.0e-9) ? z : fs.x;
+        sVector with(thermo.n(), 0.0), less(thermo.n(), 0.0);
+        for (std::size_t i = 0; i < thermo.n() && i < xl.size(); ++i)
+        {
+            const scalar s_i = (i < fs.solidFlows.size())
+                             ? std::max(fs.solidFlows[i], 0.0) : 0.0;
+            if (s_i > 0.0) crystals = true;
+            with[i] = bL * xl[i];
+            less[i] = std::max(with[i] - s_i, 0.0);
+        }
+        if (crystals)
+            h += thermo.reactionEnthalpy(T, less)
+               - thermo.reactionEnthalpy(T, with);
+    }
     return h;
 }
 

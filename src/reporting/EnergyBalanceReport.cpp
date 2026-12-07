@@ -94,7 +94,12 @@ void EnergyBalanceReport::run(const DictPtr& dict, const ReportContext& ctx)
     //  quantities, never collapsed: see reporting/ModelBoundaryLedger.H.
     f << "unit,H_in_kW,H_out_kW,dH_kW,energy_items_kW,energy_closure_pct,"
          "reference,raw_imbalance_kW,boundary_step_kW,remaining_kW,"
-         "adjusted_closure_pct,boundary,byConstruction\n";
+         "adjusted_closure_pct,boundary,byConstruction";
+    //  C631 S3b-3: one more column, LAST, and only on the reactive package:
+    //  the change of the heat of the aqueous reactions across each unit.
+    const bool rxColumn = ctx.thermo.hasReactiveEquilibrium();
+    if (rxColumn) f << ",aqueousReactions_kW";
+    f << "\n";
     //  `byConstruction` (DEV.md 4c C174): EMPTY unless the unit computed one
     //  of its energy terms as the remainder of this balance, then the word
     //  `verified` | `notVerified` -- see reporting/ClosureByConstruction.H.
@@ -179,6 +184,9 @@ void EnergyBalanceReport::run(const DictPtr& dict, const ReportContext& ctx)
         scalar      closure = 0.0;         // the RAW closure, as always
         bool        hasClosure = false;    // false -> the field is written EMPTY
         scalar      sumExternal = 0.0;
+        //  C631 S3b-3: the change of the aqueous-reaction term across the
+        //  unit (out - in, kW), a part of dH shown apart; reactive package only.
+        scalar      rxChange = 0.0;
         //  The heat GENUINELY supplied across the unit's boundary.  Kept
         //  APART from `items` on purpose: when a unit declares no duty,
         //  `items` is set to dH for the CSV (its implied net duty), and
@@ -419,6 +427,7 @@ void EnergyBalanceReport::run(const DictPtr& dict, const ReportContext& ctx)
         r.type = u.type;
         r.kind = 0;
         r.hIn = e.hIn; r.hOut = e.hOut; r.dH = dH; r.items = items;
+        r.rxChange = e.rxOut - e.rxIn;
         r.supplied = supplied;
         r.closure = closure; r.declares = declares;
         r.hasClosure = hasClosure;
@@ -512,13 +521,15 @@ void EnergyBalanceReport::run(const DictPtr& dict, const ReportContext& ctx)
     for (const auto& r : rows)
     {
         if (r.kind == 1) { f << r.name << ",n/a,n/a,n/a,n/a,n/a,gap,"
-                                "n/a,n/a,n/a,n/a,n/a,\n"; continue; }
+                                "n/a,n/a,n/a,n/a,n/a,"
+                                << (rxColumn ? ",n/a" : "") << "\n"; continue; }
         if (r.kind == 2)
         {
             f << r.name << ",n/a,n/a,n/a,";
             if (r.nItems > 0)
                 f << std::fixed << std::setprecision(4) << r.sumExternal;
-            f << ",n/a,n/a,n/a,n/a,n/a,n/a,n/a,\n";
+            f << ",n/a,n/a,n/a,n/a,n/a,n/a,n/a,"
+              << (rxColumn ? ",n/a" : "") << "\n";
             continue;
         }
 
@@ -707,9 +718,17 @@ void EnergyBalanceReport::run(const DictPtr& dict, const ReportContext& ctx)
             const auto cw = constructionWord.find(r.name);
             const std::string word =
                 cw == constructionWord.end() ? "" : cw->second.status;
-            if (le) f << "," << le->status << "," << word << "\n";
+            if (le) f << "," << le->status << "," << word;
             else
-                f << "n/a,n/a,n/a,n/a,n/a," << word << "\n";
+                f << "n/a,n/a,n/a,n/a,n/a," << word;
+            if (rxColumn)
+                f << "," << std::fixed << std::setprecision(6) << r.rxChange;
+            //  Published beside the unit's own KPIs so a case can pin it; NOT
+            //  an energy item (the curated set of EnergyItems.H does not name
+            //  it): it is a part of dH, never an addition to it.
+            if (rxColumn)
+                ctx.result.kpis[r.name]["aqueousReactions_kW"] = r.rxChange;
+            f << "\n";
         }
 
         // pass-12 (student): a ~1% first-law gap sat silently in the CSV while

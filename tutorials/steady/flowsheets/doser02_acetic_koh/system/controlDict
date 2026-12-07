@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  doser02_acetic_koh -- a pH trim whose heat you can see: the dose is
+  concentrated, so the stream warms.
+
+  What it IS.  An acetic-acid stream (3 kmol/h in 1000 kmol/h of water) is
+  brought to pH 6.0 by a `reagentDoser` adding 10 wt % potassium hydroxide
+  at 298.15 K.  Same unit and same grammar as doser01_acetic_ammonia_pH; what
+  changes is the titrant: a strong base, concentrated enough that the heat of
+  the aqueous reactions (acetic acid + OH-, and the ionisation of water) is
+  no longer millikelvins.  The heat is a term of the stream enthalpy, so
+  `T_out` is the temperature of the neutralised stream, and the energy
+  report's `aqueousReactions_kW` column shows how much of the unit's enthalpy
+  change is that term.
+
+  Target.  pH 6.0 on `adjusted`; the dose is the answer, published as the
+  stream `titrantDose` (`supplies`).  What to see: T_out above the feed's
+  298.15 K, and the column equal to the reaction term the unit prints.
+
+  Sources.  The reaction heats are the records' own (acetic acid dH in
+  HAc-formation.dat; water ionisation in water-dissociation.dat; no
+  anchor here -- the neutralisation heat is anchored in
+  neutralisation01_hcl_naoh_heat).  Davies ions: the ionic strength stays
+  below about 0.3 mol/kg.  The case is sealed and runs from its own constant/.
+\*---------------------------------------------------------------------------*/
+
+application   choupoSolve;
+description  "A pH trim with a concentrated KOH dose: the heat of the aqueous reactions warms the stream";
+verbosity     2;
+
+reports
+{
+    streamTable    { }
+    massBalance    { }
+}

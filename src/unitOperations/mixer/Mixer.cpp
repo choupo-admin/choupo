@@ -83,7 +83,7 @@ int Mixer::solve(const DictPtr& dict,
 
     bool useFormation = true;
     for (std::size_t i = 0; i < n; ++i)
-        if (!thermo.comp(i).hasGibbsData()) { useFormation = false; break; }
+        if (!thermo.pricedOnFormationSurface(i)) { useFormation = false; break; }
 
     //  THE DECLARED OUTLET TEMPERATURE, read BEFORE the inlet loop.  It used
     //  to be read after it, which cost nothing until an inlet arrived that

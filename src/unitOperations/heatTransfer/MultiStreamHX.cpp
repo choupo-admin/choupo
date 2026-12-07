@@ -59,7 +59,7 @@ int MultiStreamHX::solve(const DictPtr& dict,
     // exchanger the per-component zero cancels in h_out - h_in either way.
     bool useFormation = true;
     for (std::size_t i = 0; i < n; ++i)
-        if (!thermo.comp(i).hasGibbsData()) { useFormation = false; break; }
+        if (!thermo.pricedOnFormationSurface(i)) { useFormation = false; break; }
     const scalar Tref = 298.15;
     auto hStream = [&](scalar T, scalar P, scalar vf, const sVector& z) -> scalar
     {

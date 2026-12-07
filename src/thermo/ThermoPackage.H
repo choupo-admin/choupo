@@ -610,7 +610,91 @@ public:
     // with what H_liquid_formation / H_ig will compute, so it gates the
     // electrolyte route exactly as the kernel does (calorimetricFit) -- never
     // a false "has datum" that the kernel would then throw on.
+    //   (3) C631 S3a: on the REACTIVE package, a strong electrolyte priced on
+    //       the ion-derived leg (onIonDerivedLeg) -- its bridge species all
+    //       carry hfAq, or the build refused.
     bool hasEnthalpyDatum(std::size_t i) const;
+
+    //- C631 S3a.  Is component i priced on the ION-DERIVED leg?  True only on
+    //  the reactive package, for an APPARENT ELECTROLYTE (a typed bridge to
+    //  aqueous species and no `aqueousSpeciation` set: the classifier's own
+    //  test, SystemClassifier.cpp) that is not the solvent AND is an acid or
+    //  a base (its bridge names H+ or a species the solver derives, OH-); a
+    //  neutral salt keeps its refusal (scope note in the .cpp).  The
+    //  dissolved/crystalline rungs keep their precedence inside
+    //  speciesPhaseEnthalpy; this leg wins over a component liquid Cp.
+    bool onIonDerivedLeg(std::size_t i) const
+    { return i < ionLegs_.size() && ionLegs_[i].on; }
+
+    //- The leg itself [J/mol], design c631 section 4.3:
+    //    h = sum nu_k h_k(T) over the bridge,
+    //    h_k = hfAq_k + cpAq_k (T - 298.15 K)            k a master, or H+
+    //    h_k = sum nu h_master + nuWater h_w(T) + d_k(T)  k a species the
+    //          solver DERIVES (OH-): d_k = R T^2 d ln K_k / dT of its own K(T)
+    //  so a derived bridge species has ONE enthalpy in H, its masters', never
+    //  a second one from its own hfAq.
+    scalar ionDerivedLeg(std::size_t i, scalar T_K) const;
+
+    //- One line per component on the leg: the bridge, the leg at 298.15 K,
+    //  and for a derived bridge species the species-table witness.  Empty
+    //  when none.  (Printed by the builder beside the rung table.)
+    std::string ionDerivedLegReport() const;
+
+    //- THE SURFACE QUESTION units ask before choosing between the formation
+    //  surface (H_stream_formation) and the sensible one: a
+    //  standardThermochemistry block, or the ion-derived leg above.  It is
+    //  comp(i).hasGibbsData() for every package but the reactive one.
+    bool pricedOnFormationSurface(std::size_t i) const;
+
+    //- C631 S3a-0: WHICH rung of `speciesPhaseEnthalpy` prices component i
+    //  and the REFERENCE FORM (4.2 of docs/design/c631-heat-of-aqueous-
+    //  reactions.md) that rung implies.  Reads only; announces nothing; moves
+    //  no number.  The order below mirrors speciesPhaseEnthalpy's.
+    struct EnthalpyRung
+    {
+        std::string rung;           // the leg speciesPhaseEnthalpy takes
+        std::string referenceForm;  // what the leg prices the component AS
+        //  C631 S3b-1: set on the molecular, gas-only and fallback rungs of a
+        //  component that carries a bridge.  `neutralSpecies` is the network's
+        //  neutral species whose formation equals the bridge ("" = none:
+        //  refusal 3 of the design); `bridge` is the bridge as text.
+        bool        wantsNeutralSpecies = false;
+        std::string neutralSpecies;
+        std::string bridge;
+        //  C631 S3b-2: the reference form as (species, nu) pairs, the list
+        //  the reaction heat is counted from.  Empty for the solvent and for
+        //  a component with no bridge.
+        std::vector<std::pair<std::string, scalar>> form;
+    };
+    EnthalpyRung enthalpyRung(std::size_t i) const;
+
+    //- C631 S3b-1.  The `[reaction heats]` table of a reactive package: per
+    //  aqueous formation the solver holds, dH_r = R T^2 d ln K / dT at
+    //  298.15 K of the K(T) the run solves with, and the reference form of
+    //  each bridged component, and what the term in H does NOT carry.  Empty
+    //  off the reactive package.
+    std::string reactionHeatsReport() const;
+
+    //- C631 S3b-1, refusal 3 of the design: a component on a molecular,
+    //  gas-only or fallback rung that carries a bridge, with NO neutral
+    //  species of the network whose formation equals that bridge, has no
+    //  reference form to count reaction progress from.  Throws at the build,
+    //  naming the bridge and the species searched.
+    void refuseBridgeWithoutNeutralSpecies() const;
+
+    //- C631 S3b-2.  Hands the reactive engine the REFERENCE FORM of every
+    //  component, read from the rung its enthalpy takes (enthalpyRung): the
+    //  thing the leg prices, from which the reaction progress is counted.
+    //  Called once by the builder, after refusal 3.
+    void resolveReactionReferenceForms();
+
+    //- C631 S3b-2.  The heat of the aqueous reactions of a LIQUID given as
+    //  apparent amounts [J for those amounts; J/mol for mole fractions]:
+    //  electrolyte::ReactiveVLE::reactionEnthalpy.  It is PART of
+    //  H_liquid_formation (and, over T, of S_liquid_formation); exposed so a
+    //  unit can show it apart.  Exactly 0, with no speciation, off the
+    //  reactive package and when no bridged component is present.
+    scalar reactionEnthalpy(scalar T, const sVector& nApp) const;
 
     // ---- Aqueous-solution tier (data/standards/solution/) ----------------
     // Standard enthalpy of solution [J/mol] of a DISSOLVED molecular solute
@@ -623,7 +707,11 @@ public:
     // no-silent-crutch credo, applied to solvents).  The crystalliser reads
     // the SAME number so its duty and the elements-datum stream balance
     // reconcile from one sourced value.
-    std::optional<scalar> dHsolnForSolute(std::size_t i) const;
+    //  `announce` false = the same decision with no advisory and no stderr line
+    //  (the rung table of C631 S3a-0 asks it at build time and must not print
+    //  what the run would not); `source` receives where the number came from.
+    std::optional<scalar> dHsolnForSolute(std::size_t i, bool announce = true,
+                                          std::string* source = nullptr) const;
 
     // C377: the electrolyte SOLVENT's liquid enthalpy above its liquid-Cp
     // record's declared window, from the component's reference equation
@@ -1218,6 +1306,19 @@ private:
     // Reactive coupled speciation+VLE engine (null for every non-reactive
     // package; the flash delegates to it when present).
     std::unique_ptr<electrolyte::ReactiveVLE> reactive_;
+    //  C631 S3a: the ion-derived leg of each apparent electrolyte, resolved
+    //  ONCE when the reactive engine is adopted (records are read there, not
+    //  in the enthalpy call).  `plain` species are masters and H+; `derived`
+    //  ones carry nu and take d_k(T) from the engine at each call.
+    struct IonLeg
+    {
+        bool   on = false;
+        scalar hfSum = 0.0, cpSum = 0.0, nuWater = 0.0;
+        std::vector<std::pair<std::string, scalar>> derived;
+        std::string bridgeText;
+    };
+    std::vector<IonLeg> ionLegs_;
+    void resolveIonDerivedLegs();                          // .cpp
     AqueousChemistry                         aqueous_;
     // Built on first use from the DECLARED model; mutable so a const
     // query can materialise it without the case pre-paying for a

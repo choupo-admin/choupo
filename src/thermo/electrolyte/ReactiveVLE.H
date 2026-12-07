@@ -433,6 +433,87 @@ public:
     std::vector<std::pair<std::string, scalar>>
     masterComposition(const std::string& species) const;
 
+    //  C631 S3a-0 (reads only).  The NEUTRAL species of the network whose
+    //  formation, reduced to masters (H kept, nuWater ignored), equals the
+    //  given component bridge reduced the same way (acetic acid -> HAc,
+    //  NH3 -> NH3aq).  Names every match, "" when none.  The bridge is the
+    //  component's `aqueousMapping` as (species, nu) pairs.
+    std::string neutralSpeciesForBridge(
+        const std::vector<std::pair<std::string, scalar>>& bridge) const;
+
+    //  C631 S3a.  The formation of a species the solver DERIVES (OH from
+    //  water and H+), for the ion-derived enthalpy leg of a strong electrolyte
+    //  whose bridge names it: its master list, the water in the formation and
+    //  the heat of that formation at T, SpeciationSolver::dH_T of the K(T) the
+    //  run solves with.  false for a master (and for H+).
+    bool derivedSpeciesFormation(
+        const std::string& species, scalar T_K,
+        std::vector<std::pair<std::string, scalar>>& masters,
+        scalar& nuWater, scalar& dH_Jmol) const;
+
+    //  C631 S3b-1.  One row per aqueous formation the solver holds: the heat
+    //  dH_r(T) = R T^2 d ln K / dT of the K(T) the run solves with
+    //  (SpeciationSolver::dH_T, the derivative of logK_T on the same data),
+    //  the equation as the record writes it (masters and water on the left,
+    //  the species formed on the right) and the FORM of its K(T):
+    //  "analytic", "van't Hoff" or "flat".  Reads only.
+    struct ReactionHeat
+    {
+        std::string species;
+        std::string equation;
+        std::string form;
+        scalar      dH_Jmol = 0.0;
+        std::vector<std::pair<std::string, scalar>> masters;
+        scalar      nuWater = 0.0;
+    };
+    std::vector<ReactionHeat> reactionHeats(scalar T_K) const;
+
+    //  C631 S3b-2.  THE HEAT OF THE AQUEOUS REACTIONS of a liquid, in joules
+    //  for the apparent amounts given (J/mol when `nApp` are mole fractions):
+    //
+    //      H_rx = kg_w * sum_j m_j d_j(T)  -  sum_i n_i D_i(T)
+    //
+    //  with m_j the molalities of the solved speciation, d_j(T) the heat of
+    //  forming species j from the masters, H+ and water (dH_T of the K(T) the
+    //  run solves with; 0 for a master and for H+), and D_i the same heat
+    //  summed over the REFERENCE FORM of component i -- the dissolved thing
+    //  its enthalpy leg prices (setReferenceForms).  The solved state and the
+    //  reference state carry the same master totals, so the difference is
+    //  sum_r xi_r dH_r: reaction progress only.
+    //
+    //  Five rules (docs/design/c631-heat-of-aqueous-reactions.md 4.2):
+    //    * the liquid AS GIVEN, by the plain speciation, never the mineral
+    //      route (the units have taken the solids out; the heat of
+    //      precipitation has its own home in the dissolved/crystalline rung);
+    //    * no bridged component present: exactly 0, no speciation, no message;
+    //    * a declared organic liquid: 0, announced once (the two liquids leave
+    //      as one apparent liquid; speciating it would put all of the acid in
+    //      all of the water);
+    //    * solvent mole fraction below `reactionHeatSolventBound`: 0,
+    //      announced once with the locus (no solvent at all: 0, silent);
+    //    * a speciation that does not converge is a NAMED THROW, never a zero.
+    scalar reactionEnthalpy(scalar T_K, const sVector& nApp) const;
+
+    //  True when `nApp` carries, above zero, a component with a bridge to
+    //  aqueous species.  The gate of reactionEnthalpy, exposed so the package
+    //  does not call it at all for a water or water-organic liquid.
+    bool carriesBridgedComponent(const sVector& nApp) const;
+
+    //  The reference form of each apparent component (package order), as
+    //  (species, nu) pairs: the neutral species for a molecular, gas or
+    //  fallback leg (acetic acid -> HAc), the bridge species for the
+    //  ion-derived and dissolved/crystalline legs (NaOH -> Na + OH), the
+    //  products of its own dissolution reaction for an admitted solid phase.
+    //  WHICH one is a fact of the rung the package's enthalpy takes, so the
+    //  package sets it (ThermoPackage::resolveReactionReferenceForms), once.
+    void setReferenceForms(
+        std::vector<std::vector<std::pair<std::string, scalar>>> forms)
+    { refForms_ = std::move(forms); }
+
+    //  d_j(T): heat of forming `species` from masters, H+ and water [J/mol].
+    //  A formation that names another derived species chains through it.
+    scalar speciesFormationHeat(const std::string& species, scalar T_K) const;
+
     // Speciate a material AS A LIQUID -- no phase split, no flash.  This is
     // what a stream REPORT needs: the decomposition must describe the material
     // the stream file carries, so that it collapses back onto it exactly.
@@ -459,6 +540,11 @@ public:
 private:
     ReactiveVLEConfig                 cfg_;
     std::unique_ptr<SpeciationSolver> spec_;
+    std::vector<std::vector<std::pair<std::string, scalar>>> refForms_;
+    //  The speciation input of a liquid given as apparent amounts (the one
+    //  construction speciateAsLiquid and reactionEnthalpy share).
+    SpeciationInput liquidInput(scalar T_K, const sVector& nApp,
+                                scalar kgw) const;
     // Gas-liquid K(T) per volatile (anchored analytic > van't Hoff > flat --
     // the same K(T) doctrine as the speciation records, mirrored here).
     scalar gasLogK(const GasEntry& g, scalar T_K) const;

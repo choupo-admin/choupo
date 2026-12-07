@@ -1,0 +1,43 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  neutralisation01_hcl_naoh_heat -- the heat of a strong acid meeting a strong
+  base, in a plain isothermal mixer.
+
+  What it IS.  Dilute hydrochloric acid and dilute sodium hydroxide, one
+  kmol/h of each in 1000 kmol/h of water, merged in a `mixer` held at
+  298.15 K.  The mixer's duty Q_kW is the heat the neutralisation releases
+  (the calorimeter's reading); the energy report's `aqueousReactions_kW`
+  column shows the same number as the change of the heat of the aqueous
+  reactions across the unit, which sits inside the stream enthalpies.
+  `aceticAcid` is listed only so the package is the reactive one (it needs a
+  molecular reactive component); its flow is zero.
+
+  Target.  The heat of ionisation of water at 25 C, 13 345 cal/mol =
+  55 835 J/mol (Parker 1965, NSRDS-NBS 2, p. 1, the critically reviewed
+  value), as the `anchor` row of `expected`: Q_kW for one kmol/h of water
+  formed.  The engine's law reads about 0.9 % above it, a KNOWN MISS whose
+  cause is the K_w(T) form of `water-dissociation.dat`; the row's tolerance
+  states the miss, it does not hide it.
+
+  Sources.  Parker, V.B. (1965), Thermal Properties of Aqueous Uni-univalent
+  Electrolytes, NSRDS-NBS 2, p. 1; design: docs/design/c631-heat-of-aqueous-
+  reactions.md sections 4 and 8.  The case is sealed and runs from its own
+  constant/.
+\*---------------------------------------------------------------------------*/
+
+application   choupoSolve;
+description  "Dilute HCl + NaOH in an isothermal mixer: the heat of ionisation of water";
+verbosity     2;
+
+reports
+{
+    streamTable    { }
+    massBalance    { }
+}
