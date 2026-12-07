@@ -47,6 +47,7 @@ Description
 #include <iostream>
 
 #include "core/Dictionary.H"
+#include "core/Interval.H"
 #include "core/ThermoResolution.H"
 #include "thermo/RecordLaws.H"
 #include "core/Types.H"
@@ -54,6 +55,7 @@ Description
 #include <functional>
 #include <map>
 #include <memory>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
@@ -136,6 +138,37 @@ public:
     virtual bool hasAnalyticDerivatives() const { return false; }
     virtual void lnGammaDerivatives(scalar T_K, const sVector& x,
                                     sVector& dlng_dn, sVector& dlng_dT) const;
+
+    // ---- Interval enclosure of ln gamma (C550 S2b1): OPTIONAL ----------------
+    // The stability certificate (solver/StabilityCertificate.H; Theory Guide
+    // sec:stability-certificate) bounds the tangent-plane distance over a BOX
+    // of compositions, so it needs ln gamma_i enclosed over a box, not at a
+    // point.  A model that can enclose its own formula overrides both methods
+    // below; one that cannot keeps the defaults and the certifier answers
+    // "not certifiable" with the reason this model gives, by name.
+    //
+    //   notCertifiableReason()  "" when lnGammaInterval is implemented for
+    //     the model AS CONFIGURED; otherwise the sentence the certifier prints.
+    //   lnGammaInterval(T, x, lnGamma, excessPart)
+    //     x[i] is an interval of the mole fraction of i (0 <= lo <= hi; a
+    //     degenerate interval is a point).  On return, for EVERY composition
+    //     in the box that lies on the simplex:
+    //       lnGamma[i]     contains ln gamma_i;
+    //       excessPart[i]  contains e_i, where g^E/RT = sum_i x_i e_i.
+    //     e_i = ln gamma_i always qualifies; a model returns something tighter
+    //     when its g^E has such a form (NRTL: e_i = N_i/D_i).
+    virtual std::string notCertifiableReason() const
+    {
+        return "activity model '" + modelName()
+             + "' has no interval enclosure of ln gamma";
+    }
+    virtual void lnGammaInterval(scalar /*T_K*/, const std::vector<Interval>& /*x*/,
+                                 std::vector<Interval>& /*lnGamma*/,
+                                 std::vector<Interval>& /*excessPart*/) const
+    {
+        throw std::runtime_error("ActivityModel::lnGammaInterval: "
+                                 + notCertifiableReason());
+    }
 
     // Minimum-parameter-set MANIFEST (validation boundary, NOT the hot path):
     // per-component property keys this model needs.  Default none.  (NRTL/Wilson/

@@ -310,6 +310,7 @@ const OP_DEST: Record<string, { pdf: string; dest?: string }> = {
   poreTransport:      { pdf: "theoryGuide.pdf", dest: "sec:dspmde-model" },   // DSPM-DE pore at imposed J_v (the help index agrees, C166)
   polarisationIndex:  { pdf: "theoryGuide.pdf", dest: "sec:polarisation-multiionic" }, // Geraldes & Afonso 2007
   compactionFit:      { pdf: "theoryGuide.pdf", dest: "ch:powder-compaction" }, // Heckel, Kawakita, Ryshkewitch-Duckworth (C195)
+  stabilityCertificate: { pdf: "theoryGuide.pdf", dest: "sec:stability-certificate" }, // proven liquid stability (C550 S2b2)
   isothermEval:       { pdf: "theoryGuide.pdf", dest: "ch:adsorption" },      // the curated isotherm
   thielePellet:       { pdf: "theoryGuide.pdf", dest: "ch:thiele" },          // Thiele modulus, effectiveness
   reactionCurve:      { pdf: "theoryGuide.pdf", dest: "sec:reactioncurve" },  // open-loop identification
@@ -514,6 +515,18 @@ const SLOT_MODEL_DEST: Record<string, ModelDest> = {
   "distillationColumn.operation.packing.model:RochaBravoFair":     { guide: "theory", dest: "sec:packing-rbf" },
   "distillationColumn.operation.packing.model:Delft":              { guide: "theory", dest: "sec:packing-delft" },
   "distillationColumn.operation.packing.model:BilletSchultes":     { guide: "theory", dest: "sec:billetSchultes" },
+  //  The liquid-liquid flash's stability-driven route (C550 S3a): `model tpdNewton;`.
+  //  Since C550 S3v1 the word also runs with `phaseSet VLLE;` (the Newton polish,
+  //  sec:vlle-polish-newton) and, since S3v2, the stability-driven phase addition
+  //  (sec:vlle-phase-addition); sec:ll-stability-driven opens with both pointers.
+  "isothermalFlash.model:tpdNewton":                               { guide: "theory", dest: "sec:ll-stability-driven" },
+  //  C550 S2c: the opt-in certificate of the published liquids (information only).
+  "isothermalFlash.operation.certifyLiquids":                      { guide: "theory", dest: "sec:stability-certificate" },
+  "flash.operation.certifyLiquids":                                { guide: "theory", dest: "sec:stability-certificate" },
+  "flash.model:tpdNewton":                                         { guide: "theory", dest: "sec:ll-stability-driven" },
+  //  C550 S3c: the stability-driven route is the default; the teaching word opens the same section.
+  "isothermalFlash.model:gibbsMinimisation":                       { guide: "theory", dest: "sec:ll-stability-driven" },
+  "flash.model:gibbsMinimisation":                                 { guide: "theory", dest: "sec:ll-stability-driven" },
   "column.model:totalReflux":                                      { guide: "theory", dest: "sec:total-reflux" },
   "column.model:rateBased":                                        { guide: "theory", dest: "sec:rateBasedSegment" },
   "column.operation.efficiency.model:AIChE":                       { guide: "theory", dest: "sec:eff-aiche" },
