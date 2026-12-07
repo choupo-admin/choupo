@@ -41,6 +41,7 @@ License
 #include "unitOperations/flash/IncipientPhase.H"
 #include "solver/Wegstein.H"
 
+#include <cstdlib>
 #include <cmath>
 #include <iomanip>
 #include <iostream>
@@ -52,6 +53,7 @@ License
 #include "unitOperations/flash/StreamEquilibrium.H"
 #include "thermo/electrolyte/ReactiveVLE.H"
 #include "thermo/activityCoefficient/ActivityModel.H"
+#include "unitOperations/analytic/FlashAnalytic.H"
 #include "thermo/equationOfState/EquationOfState.H"
 #include "thermo/vaporPressure/VaporPressureModel.H"
 
@@ -2880,6 +2882,25 @@ int IsothermalFlash::solve(const DictPtr& dict,
                 "isothermalFlash operating state", opts.verbosity);
     }
     if (opts.verbosity >= 2) printFlashResult(sol, thermo, in);
+
+    //  THE ANALYTIC VIEW (C587 S-B1, PROVISIONAL): the sensitivities of the
+    //  outlets to the feed flows and to T, P at this solved two-phase
+    //  regime.  OFF unless asked twice -- verbosity >= 3 AND the environment
+    //  variable CHOUPO_ANALYTIC_SENSITIVITIES -- because tutorials at
+    //  verbosity 3 pin their log and this is new output.
+    if (opts.verbosity >= 3 && std::getenv("CHOUPO_ANALYTIC_SENSITIVITIES"))
+    {
+        std::string why;
+        if (analytic::FlashAnalytic::describes(sol, opts, reactivePkg, why))
+        {
+            analytic::FlashAnalytic view(in, sol, thermo);
+            analytic::printSensitivities(std::cout, view,
+                                         analytic::sensitivities(view));
+        }
+        else
+            std::cout << "\nAnalytic view (PROVISIONAL, C587): not available: "
+                      << why << "\n";
+    }
 
     // ---- Duty Q (the heat exchanged) -----------------------------------
     //   Q = F · (H_out - H_in).  H_in is the FEED at its inlet conditions
