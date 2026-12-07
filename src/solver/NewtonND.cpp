@@ -32,6 +32,7 @@ License
 #include "NewtonND.H"
 #include "LU.H"
 #include "BlockTridiagonal.H"
+#include "ParallelFor.H"
 
 #include <algorithm>
 #include <array>
@@ -97,6 +98,8 @@ unsigned allowedCpus()
     return std::thread::hardware_concurrency();
 }
 
+}   // namespace (jacobianThreads has external linkage: declared in ParallelFor.H)
+
 std::size_t jacobianThreads(std::size_t n)
 {
     struct Cap { std::size_t rule = 1; std::size_t declared = 0; };
@@ -133,8 +136,11 @@ std::size_t jacobianThreads(std::size_t n)
                          " wall clock changes.\n";
         });
     }
+    if (const std::size_t tc = threadCap(); tc > 0) t = std::min(t, tc);
     return std::min(t, n);
 }
+
+namespace {
 #endif
 
 scalar normL2(const sVector& v)
@@ -278,13 +284,20 @@ std::vector<sVector> fdJacobian(const std::function<sVector(const sVector&)>& F,
     {
         std::atomic<std::size_t> next{0};  // dynamic load balancing (columns vary in cost)
         std::exception_ptr eptr;           // a residual may throw on a perturbed point;
-        std::mutex eMutex;                 // surface it (a thread exception would terminate)
+        std::size_t eCol = 0;              // surface the one of the LOWEST column (the
+        std::mutex eMutex;                 // serial loop throws there), whatever thread was first
         auto worker = [&]()
         {
-            try
-            { for (std::size_t j = next.fetch_add(1); j < n; j = next.fetch_add(1)) column(j); }
-            catch (...)
-            { std::lock_guard<std::mutex> lk(eMutex); if (!eptr) eptr = std::current_exception(); }
+            for (std::size_t j = next.fetch_add(1); j < n; j = next.fetch_add(1))
+            {
+                try { column(j); }
+                catch (...)
+                {
+                    std::lock_guard<std::mutex> lk(eMutex);
+                    if (!eptr || j < eCol) { eptr = std::current_exception(); eCol = j; }
+                    return;
+                }
+            }
         };
         std::vector<std::thread> pool;
         pool.reserve(nThreads);
