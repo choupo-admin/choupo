@@ -34,6 +34,8 @@
  *     back).
  */
 
+import { kToDisplay, temperatureLabel, type TemperatureUnit } from "../state/displayUnits.js";
+
 export type ProfileGroupId =
   | "temperature" | "liquid" | "vapour" | "massFraction" | "molarFlow"
   | "conversion" | "efficiency" | "molality"
@@ -56,6 +58,11 @@ export interface ProfileGroup {
   /** Relative height of the panel. */
   weight: number;
   defaultOn: boolean;
+  /** The unit the group's values are shown in, when the group is a quantity the
+   *  display preferences convert (temperature); undefined otherwise. */
+  unit?: string;
+  /** Canonical (engine) value -> displayed value; identity unless `unit` is set. */
+  convert: (v: number) => number;
   /** The text of a series in the legend (the engine's name without the
    *  group's prefix); the hover keeps the engine's name. */
   label: (key: string) => string;
@@ -84,7 +91,7 @@ const SIDE_LABEL: { [k: string]: string } = { T_hot: "hot side", T_cold: "cold s
 const RULES: Rule[] = [
   //  T_hot / T_cold are the two sides of an exchanger profile: one temperature
   //  panel, so the reader sees the two curves against each other (C266 item 2).
-  { id: "temperature", title: "Temperature T (K)", chip: "Temperature", weight: 0.8,
+  { id: "temperature", title: "Temperature T (K)", /* canonical; the unit shown follows the display preference */ chip: "Temperature", weight: 0.8,
     match: (k) => k === "T" || k === "T_K" || k === "T_hot" || k === "T_cold",
     label: (k) => SIDE_LABEL[k] ?? k },
   { id: "liquid", title: "Liquid mole fraction x (-)", chip: "Liquid x", weight: 1.3,
@@ -120,6 +127,7 @@ const RULES: Rule[] = [
  *  one with), titled by its own name. */
 export function groupProfileSeries(
   columns: { [name: string]: number[] }, xAxis: string,
+  temperature: TemperatureUnit = "K",
 ): ProfileGroup[] {
   const keys = Object.keys(columns).filter((k) => k !== xAxis);
   const used = new Set<string>();
@@ -128,8 +136,14 @@ export function groupProfileSeries(
     const ks = keys.filter((k) => r.match(k));
     if (ks.length === 0) continue;
     ks.forEach((k) => used.add(k));
+    //  the display preference decides the temperature panel's unit: the title
+    //  is built from the same label that converts the values (C640)
+    const isT = r.id === "temperature";
     out.push({
-      id: r.id, title: r.title, chip: r.chip, keys: ks, kind: r.kind ?? "line",
+      id: r.id, chip: r.chip, keys: ks, kind: r.kind ?? "line",
+      title: isT ? `Temperature T (${temperatureLabel(temperature)})` : r.title,
+      ...(isT ? { unit: temperatureLabel(temperature) } : {}),
+      convert: isT ? (v: number) => kToDisplay(v, temperature) : (v: number) => v,
       ...(r.range ? { range: r.range } : {}), weight: r.weight, defaultOn: true,
       label: r.label ?? same,
     });
@@ -138,7 +152,7 @@ export function groupProfileSeries(
     if (used.has(k)) continue;
     out.push({
       id: `other:${k}`, title: k, chip: k, keys: [k], kind: "line", weight: 0.8,
-      defaultOn: true, label: same,
+      defaultOn: true, label: same, convert: (v: number) => v,
     });
   }
   //  A STAGED column opens on what its reader asked for.
