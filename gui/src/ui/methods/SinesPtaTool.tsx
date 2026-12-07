@@ -13,69 +13,84 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  SinesPtaTool -- "Economic appraisal and project risk: lessons from the
-  Sines PTA plant" (DEV.md 4c C143).
+  SinesPtaTool -- the chapter "Economic appraisal and project risk: lessons
+  from the Sines PTA plant" (DEV.md 4c C143; a handbook chapter since C535).
 
-  A NOTES page with ONE interactive: a simplified, pre-tax, unfinanced
-  discounted cash flow the student moves, with its break-even spread, NPV
-  against the spread, and a tornado.  NO ENGINE RUN, and that is the
-  subject rather than an omission: the case is about the economic analysis
-  that decides whether a simulation is worth building at all.
+  THE TASK (CLAUDE.md section 10): from the documents of a real plant's
+  appraisal to the relations of a discounted cash flow with its spread, its
+  merchant share and its break-even, each statement with its source and its
+  status, and the risks the documents record read as four separate facts.
+
+  ONE FIGURE, drawn at once: a simplified, pre-tax, unfinanced appraisal on
+  inputs that are mostly assumptions, with its NPV against a constant spread
+  and its break-even.  It is the chapter's own arithmetic (sinesPta.ts) and
+  is marked as such.  The engine computes a discounted cash flow of its own
+  but has no spread, no captive customer and no merchant share; Example 6
+  runs a bundled case (economics04, a spray-drying plant) with its tax rate
+  set to zero and reads the engine's NPV as a straight line in the selling
+  price, as a STAND-IN for the structure of the relation, never as the Sines
+  plant.
 
   FOUR KINDS OF STATEMENT, told apart in ink AND in words on every table and
   beside every result: documented, attributed conclusion, own calculation,
-  assumption (sinesPta.ts `Status`).  The notice that the calculator is an
-  illustrative teaching scenario sits IMMEDIATELY beside its results, not
-  only in the limits at the end; tests/sinesPta.test.ts holds that.
+  assumption (sinesPta.ts `Status`).  The notice that the appraisal is an
+  illustrative teaching scenario sits IMMEDIATELY beside its results;
+  tests/sinesPta.test.ts holds that.
 
   THE FACTS are in sinesPta.ts and the prose in sinesPtaLesson.ts, both
   React-free, both from one record (docs/design/the-sines-pta-plant-
   appraisal-and-project-risk.md) and both held by tests/sinesPta.test.ts.
 
-  THE TWO LINE COLOURS are Mantine blue-6 (#228be6) and orange-8 (#e8590c),
-  the pair the Front-End Loading page validated, re-run here with the
-  dataviz palette validator against the Plotly chrome of BOTH schemes
-  (#ffffff and #1f1f1f): every check PASSES in both (lightness band, chroma,
-  CVD separation 27.7, normal-vision 34.5, contrast >= 3:1).  The second
-  line is ALSO dashed and both are named in the legend, so identity is never
-  colour alone.
+  THE TWO LINE COLOURS are the semantic inks "info" and "warning" (theme/
+  inks), read inside render for the scheme in force; the second line is also
+  dashed and both are named in the legend, so identity is never colour alone.
 \*---------------------------------------------------------------------------*/
 
 import { useMemo, useState } from "react";
 
 import {
-  Anchor, Badge, Box, Group, Paper, Stack, Table, Text, Title,
+  Alert, Anchor, Badge, Box, Group, Loader, Paper, Stack, Table, Text, Title,
 } from "@mantine/core";
 
+import { useMethodRun } from "../../case/methodRun.js";
+import { ink } from "../../theme/inks.js";
 import { Plot, PLOT_COLORS, PLOT_CONFIG, darkLayout } from "../plotting/plotly.js";
 import { TornadoPlot } from "../plotting/TornadoPlot.js";
 import { KnobNumber, PanelNote } from "./knobPanel.js";
-import { LessonLimits, lessonStepper, LessonReferences } from "./lessonStep.js";
+import {
+  LessonDocument, type LessonBlock, type LessonDoc, type Piece,
+} from "./lessonDocument.js";
+import { OriginMark, type EngineRun } from "./origin.js";
+import { ECON_DEFAULTS, ECON_WITNESS, econOverrides } from "./plantRunEngine.js";
 import {
   SINES_CHECKLIST, SINES_INSTITUTIONAL_NOTE, SINES_LIMITS, SINES_MARKET_QUOTES,
-  SINES_PURPOSE, SINES_QUIZ, SINES_RISKS, SINES_SCOPE, SINES_STEPS, SINES_TITLE,
-  type Quote, type Recorded, type RiskCard,
+  SINES_OPENING, SINES_QUIZ, SINES_RISKS, SINES_SCOPE, SINES_STEPS,
+  SINES_TITLE, type Quote, type Recorded, type RiskCard,
 } from "./sinesPtaLesson.js";
 import {
   APPRAISAL_INPUTS, CAPEX_HISTORY, DEFAULT_APPRAISAL, IVL_REPORT_URLS,
-  LOSS_METRICS, PERIOD_WORD, PUBLISHED_SPREADS, SCENARIO_NOTICE, SOURCES,
-  STATUS_MEANING, STATUS_WORD, TIMELINE, appraise, breakEvenSpread, fmtMoney,
-  npvCurve, offtakeRows, tornadoFigure, type Appraisal, type Period,
-  type Status,
+  LOSS_METRICS, OFFTAKE, PERIOD_WORD, PUBLISHED_SPREADS, SCENARIO_NOTICE,
+  SOURCES, STATUS_MEANING, STATUS_WORD, TIMELINE, annuityFactor, appraise,
+  breakEvenSpread, downsideCases, lineThrough, merchantShareAt, npvCurve,
+  npvSlopeInSpread, offtakeRows, publishedComparison, pvCapitalTerms,
+  tornadoFigure, type Appraisal, type Period, type Status,
 } from "./sinesPta.js";
 import { setActiveMethodTool } from "./registry.js";
-import { OriginMark } from "./origin.js";
-import { LessonQuiz } from "./lessonQuiz.js";
-
-const HUE_A = "#228be6";
-const HUE_B = "#e8590c";
-
-const step = lessonStepper(SINES_STEPS);
 
 const STATUS_COLOR: Record<Status, string> = {
   documented: "teal", attributed: "violet", calculation: "blue",
   assumption: "orange",
 };
+
+/** Two selling prices of the bundled powder, EUR/kg, between which the
+ *  engine's NPV is read (Example 6): set by the chapter, not by the case. */
+const EX_LO = 15;
+const EX_HI = 25;
+const ENGINE_NOTE = "src/postProcessing/EconomicsPass.cpp: `appraise` builds the "
+  + "cash flow of each year from the revenue, the cost of manufacture, the "
+  + "royalty and the working capital, and the `breakEven { price (...); }` "
+  + "block publishes, per stream, the price at which the NPV is zero by "
+  + "bisection on a copy of the appraisal.";
 
 const fx = (v: number, d = 1): string =>
   Number.isFinite(v) ? v.toFixed(d).replace("-", "−") : "—";
@@ -100,6 +115,26 @@ function PanTable({ children }: { children: React.ReactNode }): JSX.Element {
   );
 }
 
+/** A worked example: headed "Example n", standing where its quantity is defined. */
+function Example({ n, title, children }: {
+  n: number; title: string; children: React.ReactNode;
+}): JSX.Element {
+  return (
+    <Box p="xs" data-example={n}
+      style={{ border: "1px solid var(--mantine-color-default-border)", borderRadius: 6 }}>
+      <Title order={5}>Example {n}. {title}</Title>
+      <Stack gap={6} mt={4}>{children}</Stack>
+    </Box>
+  );
+}
+
+/** The one short note per section: what the engine does and the file it is in. */
+function InEngine({ id, children }: { id: string; children: React.ReactNode }): JSX.Element {
+  return (
+    <Text size="xs" c="dimmed" data-engine={id}>In the engine: {children}</Text>
+  );
+}
+
 /** A quotation in its document's language, with the translation beside it. */
 function QuoteView({ q }: { q: Quote }): JSX.Element {
   return (
@@ -118,12 +153,12 @@ const GRID = {
   gridTemplateColumns: "repeat(auto-fit, minmax(min(220px, 100%), 1fr))",
 } as const;
 
-/** How to read the page: the four kinds of statement. */
+/** How the statements are marked: the four kinds. */
 function StatusLegend(): JSX.Element {
   const all: Status[] = ["documented", "attributed", "calculation", "assumption"];
   return (
-    <Paper withBorder p="xs" radius="sm">
-      <Text size="sm" fw={600}>How to read this page</Text>
+    <Paper withBorder p="xs" radius="sm" data-testid="status-legend">
+      <Text size="sm" fw={600}>Status of a statement</Text>
       <Text size="xs" mt={2}>
         Every number and statement is one of four kinds, marked with its word:
       </Text>
@@ -135,14 +170,13 @@ function StatusLegend(): JSX.Element {
         ))}
       </Box>
       <Text size="xs" mt={4}>
-        And every documented fact says when it is from, because information
-        that came during construction or afterwards was not available at the
-        decision: {(Object.keys(PERIOD_WORD) as Period[])
-          .map((p) => PERIOD_WORD[p]).join("; ")}.
+        Every documented fact carries its date, because information that came
+        during construction or afterwards came after the decision:{" "}
+        {(Object.keys(PERIOD_WORD) as Period[]).map((p) => PERIOD_WORD[p]).join("; ")}.
       </Text>
       <Text size="xs" mt={4}>
-        Interpretations are written as readings ("one possible reading"),
-        never as facts, and a link between a risk, a
+        Interpretations are written as readings (&ldquo;one possible
+        reading&rdquo;), never as facts, and a link between a risk, a
         decision and an outcome is stated only where a document states it.
       </Text>
     </Paper>
@@ -173,6 +207,8 @@ function InputGrid({ a, set }: {
 }
 
 function NpvSpreadChart({ a }: { a: Appraisal }): JSX.Element {
+  const hueA = ink("info");
+  const hueB = ink("warning");
   const asSet = npvCurve(a, 0, 300);
   const stopsYear = a.captiveStopsAfter === 0 || a.captiveStopsAfter > 2;
   const down = npvCurve({ ...a, captiveStopsAfter: 2 }, 0, 300);
@@ -196,14 +232,14 @@ function NpvSpreadChart({ a }: { a: Appraisal }): JSX.Element {
   }));
   const traces: Record<string, unknown>[] = [{
     type: "scatter", mode: "lines", name: "NPV, inputs as set",
-    x: asSet.s, y: asSet.npv, line: { color: HUE_A, width: 2 },
+    x: asSet.s, y: asSet.npv, line: { color: hueA, width: 2 },
     hovertemplate: "spread %{x:.0f} US$/t<br>NPV %{y:.0f} M EUR<extra>as set</extra>",
   }];
   if (stopsYear) {
     traces.push({
       type: "scatter", mode: "lines",
       name: "NPV, captive customer stops after year 2",
-      x: down.s, y: down.npv, line: { color: HUE_B, width: 2, dash: "dash" },
+      x: down.s, y: down.npv, line: { color: hueB, width: 2, dash: "dash" },
       hovertemplate: "spread %{x:.0f} US$/t<br>NPV %{y:.0f} M EUR"
         + "<extra>customer stops after year 2</extra>",
     });
@@ -212,7 +248,7 @@ function NpvSpreadChart({ a }: { a: Appraisal }): JSX.Element {
     traces.push({
       type: "scatter", mode: "markers", name: `break-even s* = ${fx(sStar, 0)} US$/t`,
       x: [sStar], y: [0],
-      marker: { color: HUE_A, size: 11, symbol: "diamond",
+      marker: { color: hueA, size: 11, symbol: "diamond",
         line: { color: PLOT_COLORS.background, width: 2 } },
       hovertemplate: "break-even %{x:.0f} US$/t<extra></extra>",
     });
@@ -234,101 +270,6 @@ function NpvSpreadChart({ a }: { a: Appraisal }): JSX.Element {
         }}
         config={PLOT_CONFIG}
         useResizeHandler style={{ width: "100%", height: "100%" }} />
-    </Box>
-  );
-}
-
-function Appraiser(): JSX.Element {
-  const [a, setA] = useState<Appraisal>(DEFAULT_APPRAISAL);
-  const set = (k: keyof Appraisal, v: number) => setA((p) => ({ ...p, [k]: v }));
-  const r = useMemo(() => appraise(a), [a]);
-  const sStar = useMemo(() => breakEvenSpread(a), [a]);
-  const fig = useMemo(() => tornadoFigure(a), [a]);
-  return (
-    <Box data-testid="sines-appraisal">
-      <Title order={5}>The simplified appraisal, in numbers</Title>
-      <OriginMark of={["page", "assumption"]} note="this page's calculation on inputs that are assumptions; no engine run (the per-row words below are finer)" />
-      <Paper withBorder p="xs" radius="sm" mt={6} data-testid="sines-results"
-        style={{ borderLeft: "4px solid var(--mantine-color-orange-6)" }}>
-        <Text size="sm" fw={600} data-testid="scenario-notice">{SCENARIO_NOTICE}</Text>
-        <Group gap="xs" mt={6} wrap="wrap">
-          <Badge size="lg" variant="light" color={r.npv >= 0 ? "teal" : "red"}>
-            NPV = {fx(r.npv, 0)} M EUR
-          </Badge>
-          <Badge size="lg" variant="light" color="blue">
-            break-even spread s* = {fx(sStar, 0)} US$/t
-          </Badge>
-          <Badge size="lg" variant="light" color="gray">
-            merchant share (year 2) = {fx(100 * r.merchantShare, 1)} %
-          </Badge>
-          <Badge size="lg" variant="light" color="gray">
-            PV of capital = {fx(r.pvCapex, 0)} M EUR
-          </Badge>
-        </Group>
-        <Group gap={6} mt={6} wrap="wrap">
-          <StatusBadge status="calculation" />
-          <Text size="xs">
-            on the inputs below, of which two are documented and the rest are
-            assumptions.  Pre-tax and unfinanced: it cannot say whether the
-            project could service its debt.
-          </Text>
-        </Group>
-      </Paper>
-      <Text size="sm" mt={10} fw={600}>The inputs</Text>
-      <Text size="xs" mt={2}>
-        Move any input.  The word under each says whether its default is
-        documented or an assumption; the line under it says where it comes
-        from, and when.
-      </Text>
-      <Box mt={8}><InputGrid a={a} set={set} /></Box>
-      <Box mt={10}><NpvSpreadChart a={a} /></Box>
-      <Text size="xs" c="dimmed">
-        Dotted verticals: three of IVL's published spreads, all of them later
-        information (published 2015 on) and none of them the Sines plant's
-        own; the West figure is a 50:50 North America : Europe index.  Solid
-        line: the NPV with every input as set; dashed: the same with the
-        captive customer stopping after operating year 2 (drawn only while
-        your own setting is a later year or never).  Diamond: the constant
-        break-even spread.
-      </Text>
-      <Box mt={12}>
-        <Title order={6}>One input at a time: the tornado</Title>
-        <TornadoPlot fig={fig} colors={{ low: HUE_A, high: HUE_B }} />
-        <PanelNote>{fig.caveat}</PanelNote>
-      </Box>
-      <Box mt={10} style={{ maxHeight: 300, overflowY: "auto" }}>
-        <PanTable>
-          <Table.Thead>
-            <Table.Tr>
-              <Table.Th>year k</Table.Th><Table.Th>t [yr]</Table.Th>
-              <Table.Th>production [kt]</Table.Th><Table.Th>captive [kt]</Table.Th>
-              <Table.Th>merchant [kt]</Table.Th><Table.Th>CF [M EUR]</Table.Th>
-              <Table.Th>discount factor</Table.Th>
-            </Table.Tr>
-          </Table.Thead>
-          <Table.Tbody>
-            {r.years.map((y) => (
-              <Table.Tr key={y.k}>
-                <Table.Td>{y.k}</Table.Td><Table.Td>{y.t}</Table.Td>
-                <Table.Td>{fx(y.production, 0)}</Table.Td>
-                <Table.Td>{fx(y.captiveVolume, 0)}</Table.Td>
-                <Table.Td>{fx(y.merchantVolume, 0)}</Table.Td>
-                <Table.Td>{fx(y.cashFlow, 1)}</Table.Td>
-                <Table.Td>{fx(y.discountFactor, 3)}</Table.Td>
-              </Table.Tr>
-            ))}
-          </Table.Tbody>
-        </PanTable>
-      </Box>
-      <PanelNote>
-        The year table, like every result above, is this page's calculation on
-        the inputs as set.  No public document gives the business plan's
-        conversion cost, fixed costs, assumed spread, discount rate or cash
-        flows.  Not modelled: taxes and depreciation, financing and debt
-        service, working capital, receivables, and any cost of a delay.  The
-        tornado writes its NPVs in EUR, so that {fmtMoney(-1.5e8)} reads
-        minus EUR 150 million.
-      </PanelNote>
     </Box>
   );
 }
@@ -373,252 +314,660 @@ function RiskCardView({ c }: { c: RiskCard }): JSX.Element {
   );
 }
 
-// ---- the page --------------------------------------------------------------
+// ---- the chapter -----------------------------------------------------------
 
 export function SinesPtaTool(): JSX.Element {
+  const [a, setA] = useState<Appraisal>(DEFAULT_APPRAISAL);
+  const set = (k: keyof Appraisal, v: number) => setA((p) => ({ ...p, [k]: v }));
+  const r = useMemo(() => appraise(a), [a]);
+  const sStar = useMemo(() => breakEvenSpread(a), [a]);
+  const slope = useMemo(() => npvSlopeInSpread(a), [a]);
+  const npv0 = useMemo(() => appraise({ ...a, spread: 0 }).npv, [a]);
+  const fig = useMemo(() => tornadoFigure(a), [a]);
+  const cases = useMemo(() => downsideCases(a), [a]);
+  const compare = useMemo(() => publishedComparison(a), [a]);
   const offtake = offtakeRows();
   const periods = Object.keys(PERIOD_WORD) as Period[];
-  return (
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-      <Stack gap="md" style={{ maxWidth: 980, margin: "0 auto" }}>
-        <Box>
-          <Title order={4}>{SINES_TITLE}</Title>
-          <Text size="sm" mt={4}>{SINES_PURPOSE}</Text>
-          <Text size="sm" c="dimmed" mt={4}>{SINES_SCOPE}  Every fact carries
-            its primary source and page; the documents are listed, with what
-            each one is and a public link, at the end of the page.</Text>
-          <Text size="xs" c="dimmed" mt={4} data-testid="institutional-note">
-            {SINES_INSTITUTIONAL_NOTE}
+
+  // ---- the engine's runs, Example 6 (a stand-in case) -------------------------
+  const pre = { ...ECON_DEFAULTS, taxRate: 0 };
+  const runLo = useMethodRun(ECON_WITNESS, econOverrides(pre, EX_LO), `tax0|${EX_LO}`, "choupoSolve");
+  const runHi = useMethodRun(ECON_WITNESS, econOverrides(pre, EX_HI), `tax0|${EX_HI}`, "choupoSolve");
+  const ecoLo = runLo.result?.economics ?? null;
+  const ecoHi = runHi.result?.economics ?? null;
+  const eng = ecoLo !== null && ecoHi !== null
+    ? lineThrough(EX_LO, ecoLo.NPV / 1e6, EX_HI, ecoHi.NPV / 1e6) : null;
+  const pEngine = ecoLo?.breakEvenPrices?.find((b) => b.stream === "powder")?.breakEven ?? null;
+  const pLine = eng !== null && Number.isFinite(eng.root) ? eng.root : null;
+  const runZero = useMethodRun(pLine !== null ? ECON_WITNESS : null,
+    econOverrides(pre, pLine ?? EX_LO), `tax0|${pLine}`, "choupoSolve");
+  const ecoZero = runZero.result?.economics ?? null;
+  const runMark: EngineRun = {
+    mode: "live", case: ECON_WITNESS, busy: runLo.busy || runHi.busy || runZero.busy,
+  };
+  const engineErr = [runLo, runHi, runZero].find((q) => q.err !== null)?.err ?? null;
+  const engineWaiting = [runLo, runHi].some((q) => q.busy || q.result === null)
+    || (pLine !== null && (runZero.busy || runZero.result === null));
+
+  const ref = r.years[Math.min(1, r.years.length - 1)]!;
+  const spreadMargin = a.spread - a.conversionCost;
+  const usesOfFunds = 425 + 12 + 97;
+  const below = compare.filter((c) => c.gap > 0).length;
+
+  // ---- the figure and its controls --------------------------------------------
+  const figure = (
+    <Box data-testid="sines-appraisal">
+      <OriginMark of={["page", "assumption"]}
+        note="this chapter's calculation on inputs that are assumptions, except the capacity and the capital; no engine run (the per-row words below are finer)" />
+      <Paper withBorder p="xs" radius="sm" mt={6} data-testid="sines-results"
+        style={{ borderLeft: "4px solid var(--mantine-color-orange-6)" }}>
+        <Text size="sm" fw={600} data-testid="scenario-notice">{SCENARIO_NOTICE}</Text>
+        <Group gap="xs" mt={6} wrap="wrap">
+          <Badge size="lg" variant="light" color={r.npv >= 0 ? "teal" : "red"}>
+            NPV = {fx(r.npv, 0)} M EUR
+          </Badge>
+          <Badge size="lg" variant="light" color="blue">
+            break-even spread s* = {fx(sStar, 0)} US$/t
+          </Badge>
+          <Badge size="lg" variant="light" color="gray">
+            merchant share (year 2) = {fx(100 * r.merchantShare, 1)} %
+          </Badge>
+          <Badge size="lg" variant="light" color="gray">
+            PV of capital = {fx(r.pvCapex, 0)} M EUR
+          </Badge>
+        </Group>
+        <Group gap={6} mt={6} wrap="wrap">
+          <StatusBadge status="calculation" />
+          <Text size="xs">
+            on the inputs below, of which two are documented and the rest are
+            assumptions.  Pre-tax and unfinanced: the result says nothing on
+            whether the project could service its debt.
           </Text>
-        </Box>
-
-        <StatusLegend />
-
-        {step(1)}
-
-        {/* The appraiser comes second (DEV.md 4c C277): the student moves the
-            inputs and watches the NPV before the documents are laid out; the
-            steps and tables that follow say where each default came from. */}
-        <Appraiser />
-
-        {step(2)}
-        {step(3)}
-        <OriginMark of="reference" note="each value is the cited document's, with its status word" />
-
-        <PanTable>
-          <Table.Thead>
-            <Table.Tr>
-              <Table.Th>when</Table.Th><Table.Th>perimeter, as the document stated it</Table.Th>
-              <Table.Th>EUR M</Table.Th><Table.Th>status</Table.Th>
-              <Table.Th>source</Table.Th>
-            </Table.Tr>
-          </Table.Thead>
-          <Table.Tbody>
-            {CAPEX_HISTORY.map((c) => (
-              <Table.Tr key={`${c.when}-${c.value}`}>
-                <Table.Td style={{ whiteSpace: "nowrap" }}>{c.when}</Table.Td>
-                <Table.Td>{c.perimeter}</Table.Td>
-                <Table.Td>{c.value}</Table.Td>
-                <Table.Td><StatusBadge status={c.status} /></Table.Td>
-                <Table.Td>{c.source}</Table.Td>
-              </Table.Tr>
-            ))}
-          </Table.Tbody>
-        </PanTable>
-        <Text size="xs" c="dimmed">
-          Different perimeters: compare each value only with its own
-          definition.  The page draws no ratio between them.
-        </Text>
-
-        {step(4)}
-        <OriginMark of="reference" note="each value is the cited document's, with its status word" />
-
-        <PanTable>
-          <Table.Thead>
-            <Table.Tr>
-              <Table.Th>quantity</Table.Th><Table.Th>kt/yr</Table.Th>
-              <Table.Th>status</Table.Th><Table.Th>source</Table.Th>
-            </Table.Tr>
-          </Table.Thead>
-          <Table.Tbody>
-            {offtake.map((o) => (
-              <Table.Tr key={o.quantity}>
-                <Table.Td>{o.quantity}</Table.Td>
-                <Table.Td style={{ whiteSpace: "nowrap" }}>{o.value}</Table.Td>
-                <Table.Td><StatusBadge status={o.status} /></Table.Td>
-                <Table.Td>{o.source}</Table.Td>
-              </Table.Tr>
-            ))}
-          </Table.Tbody>
-        </PanTable>
-
-        {step(5)}
-        {step(6)}
-
-        {step(7)}
-        <OriginMark of="reference" note="the published spreads, with their status words" />
-        <PanTable>
-          <Table.Thead>
-            <Table.Tr>
-              <Table.Th>year</Table.Th><Table.Th>Asia PTA [US$/t]</Table.Th>
-              <Table.Th>West PTA index, 50:50 North America : Europe [US$/t]</Table.Th>
-              <Table.Th>published in</Table.Th>
-              <Table.Th>status</Table.Th><Table.Th>source</Table.Th>
-            </Table.Tr>
-          </Table.Thead>
-          <Table.Tbody>
-            {PUBLISHED_SPREADS.map((r) => (
-              <Table.Tr key={r.year}>
-                <Table.Td>{r.year}</Table.Td><Table.Td>{r.asia}</Table.Td>
-                <Table.Td>{r.west ?? "—"}</Table.Td>
-                <Table.Td>IVL {r.published}</Table.Td>
-                <Table.Td><StatusBadge status={r.status} /></Table.Td>
-                <Table.Td>{r.source}</Table.Td>
-              </Table.Tr>
-            ))}
-          </Table.Tbody>
-        </PanTable>
-        <Text size="xs" c="dimmed">
-          IVL's "industry spread": selling price less raw-material
-          consumption.  Later information, all of it: none of these figures
-          was available at the 2007-2008 decision, and none is the Sines
-          plant's realised spread.  For retrospective scenarios only.
-        </Text>
-        <Box>
-          {SINES_MARKET_QUOTES.map((q) => <QuoteView key={q.original} q={q} />)}
-        </Box>
-
-        {step(8)}
-        <OriginMark of="reference" note="each risk quotes the documents it names" />
-        <Box style={{ display: "grid", gap: 10,
-          gridTemplateColumns: "repeat(auto-fit, minmax(min(420px, 100%), 1fr))" }}>
-          {SINES_RISKS.map((c) => <RiskCardView key={c.n} c={c} />)}
-        </Box>
-
-        {step(9)}
-        <OriginMark of="reference" note="what the cited documents record, with their status words" />
-        {periods.map((p) => {
-          const rows = TIMELINE.filter((t) => t.period === p);
-          if (rows.length === 0) return null;
-          return (
-            <Box key={p}>
-              <Text size="sm" fw={600}>{PERIOD_WORD[p]}</Text>
-              <PanTable>
-                <Table.Thead>
-                  <Table.Tr>
-                    <Table.Th>when</Table.Th><Table.Th>what the documents record</Table.Th>
-                    <Table.Th>status</Table.Th><Table.Th>source</Table.Th>
-                  </Table.Tr>
-                </Table.Thead>
-                <Table.Tbody>
-                  {rows.map((t) => (
-                    <Table.Tr key={t.when + t.event}>
-                      <Table.Td style={{ whiteSpace: "nowrap" }}>{t.when}</Table.Td>
-                      <Table.Td>{t.event}</Table.Td>
-                      <Table.Td><StatusBadge status={t.status} /></Table.Td>
-                      <Table.Td>{t.source}</Table.Td>
-                    </Table.Tr>
-                  ))}
-                </Table.Tbody>
-              </PanTable>
-            </Box>
-          );
-        })}
-
-        {step(10)}
-        <OriginMark of={["reference", "page"]} note="each row's status word says whether its value is the document's or this page's calculation" />
-        <PanTable>
-          <Table.Thead>
-            <Table.Tr>
-              <Table.Th>metric</Table.Th><Table.Th>what kind of number</Table.Th>
-              <Table.Th>what it measures</Table.Th>
-              <Table.Th>value</Table.Th><Table.Th>status</Table.Th>
-              <Table.Th>source</Table.Th>
-            </Table.Tr>
-          </Table.Thead>
-          <Table.Tbody>
-            {LOSS_METRICS.map((m) => (
-              <Table.Tr key={m.metric}>
-                <Table.Td><b>{m.metric}</b></Table.Td><Table.Td>{m.kind}</Table.Td>
-                <Table.Td>{m.definition}</Table.Td>
-                <Table.Td style={{ whiteSpace: "nowrap" }}>{m.value}</Table.Td>
-                <Table.Td><StatusBadge status={m.status} /></Table.Td>
-                <Table.Td>{m.source}</Table.Td>
-              </Table.Tr>
-            ))}
-          </Table.Tbody>
-        </PanTable>
-        <Text size="xs" c="red" fw={600}>
-          These figures overlap.  Do not add them.
-        </Text>
-
-        {step(11)}
-        {/* A plain list: Mantine's List wraps its labels 20 px past the
-            item's own box (measured at 390 px), which a phone clips. */}
-        <Box component="ul" style={{ margin: 0, paddingLeft: 20 }}>
-          {SINES_CHECKLIST.map((c) => (
-            <Text component="li" size="sm" key={c} mb={4}>{c}</Text>
-          ))}
-        </Box>
-
-        <LessonLimits limits={SINES_LIMITS} />
-
-        <Box>
-          <Title order={5}>Sources: what each document is, and where to read it</Title>
-          <PanTable>
-            <Table.Tbody>
-              {SOURCES.map((s) => (
-                <Table.Tr key={s.short}>
-                  <Table.Td style={{ whiteSpace: "nowrap", verticalAlign: "top" }}>
-                    <b>{s.short}</b>
-                  </Table.Td>
-                  <Table.Td>
-                    <Text size="xs">{s.cite}</Text>
-                    <Text size="xs" c="dimmed">{s.nature}.</Text>
-                    {s.short.startsWith("IVL-AR") ? (
-                      <Text size="xs">
-                        {Object.entries(IVL_REPORT_URLS).map(([k, u], i) => (
-                          <span key={k}>{i > 0 && " · "}
-                            <Anchor href={u} target="_blank" rel="noopener noreferrer"
-                              size="xs">{k}</Anchor>
-                          </span>
-                        ))}
-                      </Text>
-                    ) : (
-                      <Anchor href={s.url} target="_blank" rel="noopener noreferrer"
-                        size="xs" style={{ overflowWrap: "anywhere" }}>
-                        open the document
-                      </Anchor>
-                    )}
-                  </Table.Td>
-                </Table.Tr>
-              ))}
-            </Table.Tbody>
-          </PanTable>
-          <Text size="xs" c="dimmed" mt={4}>
-            Pages are printed pages, except where "PDF p." is written.
-            Quotations from Portuguese and Spanish documents are given in the
-            original with an English translation; the translations are this
-            page's.
-          </Text>
-        </Box>
-
-        <Text size="sm">
-            Next:{" "}
-            <Anchor component="button" type="button"
-              onClick={() => setActiveMethodTool("front-end-loading")}>
-              Front-End Loading
-            </Anchor>{" "}(the stage gates of card 8) and{" "}
-            <Anchor component="button" type="button"
-              onClick={() => setActiveMethodTool("route-screening")}>
-              Screening routes to a product
-            </Anchor>{" "}(the gross margin as the first filter).
-        </Text>
-
-        <LessonQuiz title="Check your understanding" questions={SINES_QUIZ} lesson={SINES_STEPS} />
-
-        <LessonReferences tool="sines-pta" />
-      </Stack>
+        </Group>
+      </Paper>
+      <Box mt={8}><NpvSpreadChart a={a} /></Box>
+      <Text size="xs" c="dimmed">
+        Dotted verticals: three of IVL&apos;s published spreads, all of them later
+        information (published 2015 on) and none of them the Sines plant&apos;s
+        own; the West figure is a 50:50 North America : Europe index.  Solid
+        line: the NPV with every input as set; dashed: the same with the
+        captive customer stopping after operating year 2 (drawn while the
+        set value is a later year or none).  Diamond: the constant
+        break-even spread.
+      </Text>
+      <Text size="sm" mt={10} fw={600}>Inputs of the appraisal</Text>
+      <Text size="xs" mt={2}>
+        The word under each input says whether its default is documented or
+        an assumption; the line under it says where it comes from, and when.
+      </Text>
+      <Box mt={8}><InputGrid a={a} set={set} /></Box>
     </Box>
   );
+
+  // ---- Example 1: the cash flow of an operating year --------------------------
+  const ex1 = (
+    <Example n={1} title="Cash flow of operating year 2 from the spread">
+      <OriginMark of={["page", "assumption"]}
+        arithmetic="CF = 1e-3 [P (s - c_v) - V_m d] / X - F on the inputs as set"
+        note="the appraisal's inputs as set; the capacity is documented, the rest are assumptions" />
+      <PanTable>
+        <Table.Thead><Table.Tr>
+          <Table.Th>quantity</Table.Th><Table.Th>value</Table.Th><Table.Th>unit</Table.Th>
+        </Table.Tr></Table.Thead>
+        <Table.Tbody>
+          <Table.Tr><Table.Td>spread s</Table.Td><Table.Td>{fx(a.spread, 0)}</Table.Td><Table.Td>US$/t</Table.Td></Table.Tr>
+          <Table.Tr><Table.Td>margin per tonne, s − c_v</Table.Td><Table.Td>{fx(spreadMargin, 0)}</Table.Td><Table.Td>US$/t</Table.Td></Table.Tr>
+          <Table.Tr><Table.Td>production P</Table.Td><Table.Td>{fx(ref.production, 0)}</Table.Td><Table.Td>kt/yr</Table.Td></Table.Tr>
+          <Table.Tr><Table.Td>merchant volume V_m</Table.Td><Table.Td>{fx(ref.merchantVolume, 0)}</Table.Td><Table.Td>kt/yr</Table.Td></Table.Tr>
+          <Table.Tr><Table.Td>margin on all tonnes, P (s − c_v)</Table.Td><Table.Td>{fx(1e-3 * ref.production * spreadMargin, 1)}</Table.Td><Table.Td>M US$/yr</Table.Td></Table.Tr>
+          <Table.Tr><Table.Td>discount on merchant tonnes, V_m d</Table.Td><Table.Td>{fx(1e-3 * ref.merchantVolume * a.merchantDiscount, 1)}</Table.Td><Table.Td>M US$/yr</Table.Td></Table.Tr>
+          <Table.Tr><Table.Td>after the exchange rate X, in EUR</Table.Td><Table.Td>{fx(ref.cashFlow + a.fixedCost, 1)}</Table.Td><Table.Td>M EUR/yr</Table.Td></Table.Tr>
+          <Table.Tr><Table.Td>fixed costs F</Table.Td><Table.Td>{fx(a.fixedCost, 1)}</Table.Td><Table.Td>M EUR/yr</Table.Td></Table.Tr>
+          <Table.Tr><Table.Td><b>cash flow CF</b></Table.Td><Table.Td><b>{fx(ref.cashFlow, 1)}</b></Table.Td><Table.Td>M EUR/yr</Table.Td></Table.Tr>
+        </Table.Tbody>
+      </PanTable>
+      <InEngine id="spread">
+        the engine&apos;s cash flow starts from a revenue (the product price times the
+        mass balance) and the cost of manufacture; the spread of this section is
+        this chapter&apos;s arithmetic.
+      </InEngine>
+    </Example>
+  );
+
+  // ---- Example 2: the present value of the capital -----------------------------
+  const capTerms = pvCapitalTerms(a);
+  const ex2 = (
+    <Example n={2} title="Present value of the capital">
+      <OriginMark of={["page", "reference", "assumption"]}
+        arithmetic="PV = sum over j of (C/N_c)(1+i)^-j"
+        note="the capital is the November 2008 investment (CPI-2019 p. 309); the construction period and the rate are assumptions" />
+      <PanTable>
+        <Table.Thead><Table.Tr>
+          <Table.Th>construction year j</Table.Th><Table.Th>payment C/N_c [M EUR]</Table.Th>
+          <Table.Th>discount factor</Table.Th><Table.Th>present value [M EUR]</Table.Th>
+        </Table.Tr></Table.Thead>
+        <Table.Tbody>
+          {capTerms.map((t) => (
+            <Table.Tr key={t.j}>
+              <Table.Td>{t.j}</Table.Td><Table.Td>{fx(t.payment, 1)}</Table.Td>
+              <Table.Td>{fx(t.factor, 4)}</Table.Td><Table.Td>{fx(t.pv, 1)}</Table.Td>
+            </Table.Tr>
+          ))}
+        </Table.Tbody>
+      </PanTable>
+      <Text size="sm">
+        Present value of the capital: {fx(r.pvCapex, 1)} M EUR against {fx(a.capex, 0)} M
+        EUR undiscounted.  The uses of funds of the same proposal, the
+        investment with opex and financing costs, were 425 + 12 + 97 = {usesOfFunds} M
+        EUR; an unfinanced appraisal takes the investment alone.
+      </Text>
+    </Example>
+  );
+
+  // ---- Example 3: merchant shares ------------------------------------------------
+  const ex3 = (
+    <Example n={3} title="Merchant share at capacity and in year 2">
+      <OriginMark of={["page", "reference", "assumption"]}
+        arithmetic="φ_m = 1 − min(Q_c, P)/P"
+        note="the capacity, the contract's maximum and the customer's need are documented (LSB-2012, LSB-2014); the volume taken and the utilisation are assumptions" />
+      <PanTable>
+        <Table.Thead><Table.Tr>
+          <Table.Th>case</Table.Th><Table.Th>P [kt/yr]</Table.Th>
+          <Table.Th>Q_c [kt/yr]</Table.Th><Table.Th>merchant share</Table.Th>
+        </Table.Tr></Table.Thead>
+        <Table.Tbody>
+          <Table.Tr><Table.Td>nominal capacity, the contract&apos;s maximum</Table.Td>
+            <Table.Td>{OFFTAKE.capacity}</Table.Td><Table.Td>{OFFTAKE.contract}</Table.Td>
+            <Table.Td>{fx(merchantShareAt(OFFTAKE.capacity, OFFTAKE.contract), 3)}</Table.Td></Table.Tr>
+          <Table.Tr><Table.Td>nominal capacity, the whole need of the PET plants</Table.Td>
+            <Table.Td>{OFFTAKE.capacity}</Table.Td><Table.Td>{OFFTAKE.need}</Table.Td>
+            <Table.Td>{fx(merchantShareAt(OFFTAKE.capacity, OFFTAKE.need), 3)}</Table.Td></Table.Tr>
+          <Table.Tr><Table.Td>operating year 2 of the appraisal, volume as set</Table.Td>
+            <Table.Td>{fx(ref.production, 0)}</Table.Td><Table.Td>{fx(a.captive, 0)}</Table.Td>
+            <Table.Td>{fx(merchantShareAt(ref.production, a.captive), 3)}</Table.Td></Table.Tr>
+        </Table.Tbody>
+      </PanTable>
+      <Text size="sm">
+        The need of the PET plants follows from the ratio of PTA to PET:
+        {" "}{OFFTAKE.ptaPerPet} × {OFFTAKE.petCapacity} = {fx(OFFTAKE.ptaPerPet * OFFTAKE.petCapacity, 0)} kt/yr,
+        against the {OFFTAKE.need} kt/yr the registration document states.
+      </Text>
+    </Example>
+  );
+
+  // ---- Example 4: the year table and the present value --------------------------
+  const ex4 = (
+    <Example n={4} title="Cash flows, discount factors and the NPV">
+      <OriginMark of={["page", "assumption"]}
+        arithmetic="NPV = PV(operating cash flows) − PV(capital)"
+        note="the appraisal's inputs as set" />
+      <Box style={{ maxHeight: 300, overflowY: "auto" }}>
+        <PanTable>
+          <Table.Thead>
+            <Table.Tr>
+              <Table.Th>year k</Table.Th><Table.Th>t [yr]</Table.Th>
+              <Table.Th>production [kt]</Table.Th><Table.Th>captive [kt]</Table.Th>
+              <Table.Th>merchant [kt]</Table.Th><Table.Th>CF [M EUR]</Table.Th>
+              <Table.Th>discount factor</Table.Th>
+            </Table.Tr>
+          </Table.Thead>
+          <Table.Tbody>
+            {r.years.map((y) => (
+              <Table.Tr key={y.k}>
+                <Table.Td>{y.k}</Table.Td><Table.Td>{y.t}</Table.Td>
+                <Table.Td>{fx(y.production, 0)}</Table.Td>
+                <Table.Td>{fx(y.captiveVolume, 0)}</Table.Td>
+                <Table.Td>{fx(y.merchantVolume, 0)}</Table.Td>
+                <Table.Td>{fx(y.cashFlow, 1)}</Table.Td>
+                <Table.Td>{fx(y.discountFactor, 3)}</Table.Td>
+              </Table.Tr>
+            ))}
+          </Table.Tbody>
+        </PanTable>
+      </Box>
+      <Text size="sm">
+        Present value of the operating cash flows {fx(r.pvOperating, 1)} M EUR, of the
+        capital {fx(r.pvCapex, 1)} M EUR: NPV = {fx(r.npv, 1)} M EUR.  For one construction year,
+        no delay and a constant cash flow the annuity relation gives the
+        same sum; the annuity factor of the operating life at the rate set is{" "}
+        {fx(annuityFactor(a.discountRate, a.life), 3)}.
+      </Text>
+      <PanelNote>
+        No public document gives the business plan&apos;s conversion cost, fixed
+        costs, assumed spread, discount rate or cash flows.  Taxes and
+        depreciation, financing and debt service, working capital,
+        receivables and any cost of a delay are outside the appraisal.
+      </PanelNote>
+      <InEngine id="npv">
+        the engine discounts a cash flow with tax, depreciation, working
+        capital and a construction schedule (src/postProcessing/EconomicsPass.cpp,
+        `appraise`); the operating cost, cash flow and break-even chapter
+        runs it.
+      </InEngine>
+    </Example>
+  );
+
+  // ---- Example 5: the break-even from the line -------------------------------------
+  const ex5 = (
+    <Example n={5} title="Break-even spread from the line NPV(s)">
+      <OriginMark of={["page", "assumption"]}
+        arithmetic="s* = −NPV(0)/b, with b the discounted sum of 1e-3 P_k / X"
+        note="the appraisal's inputs as set" />
+      <Text size="sm" data-testid="break-even-line">
+        NPV at s = 0: {fx(npv0, 1)} M EUR.  Slope b = {fx(slope, 4)} M EUR per US$/t.
+        Break-even spread s* = {fx(-npv0 / slope, 1)} US$/t.  The NPV recomputed
+        at s* is {fx(appraise({ ...a, spread: sStar }).npv, 6)} M EUR.
+      </Text>
+    </Example>
+  );
+
+  // ---- Example 6: the engine, as a stand-in -------------------------------------------
+  const ex6 = (
+    <Example n={6} title="NPV against the selling price in the engine's cash flow">
+      <OriginMark of={["engine", "page"]} run={runMark}
+        arithmetic="the line through the engine's two NPVs, and its zero, are this chapter's arithmetic on the engine's numbers"
+        note="a stand-in: the bundled spray-drying case economics04 with its tax rate set to zero and the powder price set to two values; the plant is not the Sines plant, and its price is not a spread" />
+      <Text size="sm">
+        The engine&apos;s NPV is read at two selling prices of the powder,
+        {" "}{EX_LO} and {EX_HI} EUR/kg, with the tax rate set to zero so that the
+        cash flow is pre-tax like the appraisal of this chapter.  The costs
+        of the case are independent of the powder price, except the royalty,
+        a fixed fraction of the sales, so the NPV is a straight line in the
+        price, and the zero of that line is set beside the break-even price
+        the engine publishes.
+      </Text>
+      {engineErr !== null && (
+        <Alert color="red" variant="light" title="The engine reported an error: its message, verbatim">
+          <Text size="xs" ff="monospace" style={{ whiteSpace: "pre-wrap" }}>{engineErr}</Text>
+        </Alert>
+      )}
+      {engineErr === null && engineWaiting && (
+        <Group gap="sm" wrap="nowrap" align="center">
+          <Loader size="xs" />
+          <Text size="xs" c="dimmed">The engine is solving the case at the two prices.</Text>
+        </Group>
+      )}
+      {ecoLo !== null && ecoHi !== null && eng !== null && (
+        <PanTable>
+          <Table.Thead><Table.Tr>
+            <Table.Th>quantity</Table.Th><Table.Th ta="right">engine</Table.Th>
+            <Table.Th ta="right">line through the two NPVs</Table.Th>
+          </Table.Tr></Table.Thead>
+          <Table.Tbody>
+            <Table.Tr><Table.Td>NPV at {EX_LO} EUR/kg [M EUR]</Table.Td>
+              <Table.Td ta="right">{fx(ecoLo.NPV / 1e6, 3)}</Table.Td><Table.Td ta="right">—</Table.Td></Table.Tr>
+            <Table.Tr><Table.Td>NPV at {EX_HI} EUR/kg [M EUR]</Table.Td>
+              <Table.Td ta="right">{fx(ecoHi.NPV / 1e6, 3)}</Table.Td><Table.Td ta="right">—</Table.Td></Table.Tr>
+            <Table.Tr><Table.Td>slope [M EUR per EUR/kg]</Table.Td>
+              <Table.Td ta="right">—</Table.Td><Table.Td ta="right">{fx(eng.slope, 3)}</Table.Td></Table.Tr>
+            <Table.Tr><Table.Td>price at which the NPV is zero [EUR/kg]</Table.Td>
+              <Table.Td ta="right">{pEngine === null ? "—" : fx(pEngine, 4)}</Table.Td>
+              <Table.Td ta="right">{fx(eng.root, 4)}</Table.Td></Table.Tr>
+            <Table.Tr><Table.Td>NPV of the engine at the zero of the line [M EUR]</Table.Td>
+              <Table.Td ta="right">{ecoZero === null ? "—" : fx(ecoZero.NPV / 1e6, 5)}</Table.Td>
+              <Table.Td ta="right">0</Table.Td></Table.Tr>
+          </Table.Tbody>
+        </PanTable>
+      )}
+      <Text size="xs" c="dimmed">
+        The engine finds its break-even price by bisection on its own
+        appraisal, to a tolerance; the line needs no iteration.  The
+        same structure holds for the spread in the appraisal of this
+        chapter, where the slope is the discounted tonnes sold per unit of
+        spread.
+      </Text>
+      <InEngine id="break-even-price">{ENGINE_NOTE}</InEngine>
+    </Example>
+  );
+
+  // ---- the tornado and Example 7 ------------------------------------------------------
+  const tornado = (
+    <Box>
+      <Title order={6}>One input at a time: the tornado</Title>
+      <OriginMark of={["page", "assumption"]}
+        arithmetic="the appraisal evaluated at the two ends of each input, the others as set"
+        note="the ends of the spread are retrospective published figures; the other ends are assumptions" />
+      <TornadoPlot fig={fig} colors={{ low: ink("info"), high: ink("warning") }} />
+      <PanelNote>{fig.caveat}</PanelNote>
+    </Box>
+  );
+
+  const ex7 = (
+    <Example n={7} title="Downside cases of the appraisal">
+      <OriginMark of={["page", "assumption"]}
+        arithmetic="the appraisal evaluated with one input moved, the others as set"
+        note="the downside cases are assumptions (the customer, the delay, the whole output merchant) and one retrospective published spread" />
+      <PanTable>
+        <Table.Thead><Table.Tr>
+          <Table.Th>case</Table.Th><Table.Th>moved</Table.Th>
+          <Table.Th ta="right">NPV [M EUR]</Table.Th>
+          <Table.Th ta="right">break-even s* [US$/t]</Table.Th>
+        </Table.Tr></Table.Thead>
+        <Table.Tbody>
+          {cases.map((c) => (
+            <Table.Tr key={c.label}>
+              <Table.Td>{c.label}</Table.Td><Table.Td>{c.moved}</Table.Td>
+              <Table.Td ta="right">{fx(c.npv, 1)}</Table.Td>
+              <Table.Td ta="right">{fx(c.breakEven, 1)}</Table.Td>
+            </Table.Tr>
+          ))}
+        </Table.Tbody>
+      </PanTable>
+      <Text size="xs" c="dimmed">
+        A start-up delay moves the operating years later and adds no cost,
+        and a customer that stops buying costs the merchant discount on its
+        tonnes: these two rows are the model&apos;s, and the costs of a real
+        delay or of a lost volume are not in them.
+      </Text>
+    </Example>
+  );
+
+  // ---- Example 8: the break-even beside the published spreads ----------------------------
+  const ex8 = (
+    <Example n={8} title="Break-even spread beside the published spreads">
+      <OriginMark of={["page", "reference", "assumption"]}
+        arithmetic="the gap is s* − s; the NPV is the appraisal at that constant spread"
+        note="the spreads are IVL's published figures, later information and not the Sines plant's own; the break-even is the appraisal's, from assumed inputs" />
+      <PanTable>
+        <Table.Thead><Table.Tr>
+          <Table.Th>published spread</Table.Th><Table.Th ta="right">s [US$/t]</Table.Th>
+          <Table.Th ta="right">s* − s [US$/t]</Table.Th>
+          <Table.Th ta="right">NPV at constant s [M EUR]</Table.Th>
+        </Table.Tr></Table.Thead>
+        <Table.Tbody>
+          {compare.map((c) => (
+            <Table.Tr key={c.label}>
+              <Table.Td>{c.label}</Table.Td><Table.Td ta="right">{c.spread}</Table.Td>
+              <Table.Td ta="right">{fx(c.gap, 1)}</Table.Td>
+              <Table.Td ta="right">{fx(c.npv, 1)}</Table.Td>
+            </Table.Tr>
+          ))}
+        </Table.Tbody>
+      </PanTable>
+      <Text size="sm" data-testid="published-count">
+        With the inputs as set, the break-even spread is {fx(sStar, 1)} US$/t and
+        {" "}{below} of the {compare.length} published figures lie below it.  The
+        figures are other regions&apos; and later than the decision, the
+        break-even rests on assumed conversion and fixed costs, and a constant
+        spread is compared with a series that varies: the table orders
+        magnitudes and states no judgement on the project.
+      </Text>
+    </Example>
+  );
+
+  // ---- the tables ---------------------------------------------------------------------------
+  const capexTable = (
+    <Box>
+      <OriginMark of="reference" note="each value is the cited document's, with its status word" />
+      <PanTable>
+        <Table.Thead>
+          <Table.Tr>
+            <Table.Th>when</Table.Th><Table.Th>perimeter, as the document stated it</Table.Th>
+            <Table.Th>EUR M</Table.Th><Table.Th>status</Table.Th>
+            <Table.Th>source</Table.Th>
+          </Table.Tr>
+        </Table.Thead>
+        <Table.Tbody>
+          {CAPEX_HISTORY.map((c) => (
+            <Table.Tr key={`${c.when}-${c.value}`}>
+              <Table.Td style={{ whiteSpace: "nowrap" }}>{c.when}</Table.Td>
+              <Table.Td>{c.perimeter}</Table.Td>
+              <Table.Td>{c.value}</Table.Td>
+              <Table.Td><StatusBadge status={c.status} /></Table.Td>
+              <Table.Td>{c.source}</Table.Td>
+            </Table.Tr>
+          ))}
+        </Table.Tbody>
+      </PanTable>
+      <Text size="xs" c="dimmed">
+        The values have different perimeters and are compared only with their
+        own definitions; the chapter draws no ratio between them.
+      </Text>
+    </Box>
+  );
+
+  const offtakeTable = (
+    <Box>
+      <OriginMark of="reference" note="each value is the cited document's, with its status word" />
+      <PanTable>
+        <Table.Thead>
+          <Table.Tr>
+            <Table.Th>quantity</Table.Th><Table.Th>kt/yr</Table.Th>
+            <Table.Th>status</Table.Th><Table.Th>source</Table.Th>
+          </Table.Tr>
+        </Table.Thead>
+        <Table.Tbody>
+          {offtake.map((o) => (
+            <Table.Tr key={o.quantity}>
+              <Table.Td>{o.quantity}</Table.Td>
+              <Table.Td style={{ whiteSpace: "nowrap" }}>{o.value}</Table.Td>
+              <Table.Td><StatusBadge status={o.status} /></Table.Td>
+              <Table.Td>{o.source}</Table.Td>
+            </Table.Tr>
+          ))}
+        </Table.Tbody>
+      </PanTable>
+    </Box>
+  );
+
+  const spreadsTable = (
+    <Box>
+      <OriginMark of="reference" note="the published spreads, with their status words" />
+      <PanTable>
+        <Table.Thead>
+          <Table.Tr>
+            <Table.Th>year</Table.Th><Table.Th>Asia PTA [US$/t]</Table.Th>
+            <Table.Th>West PTA index, 50:50 North America : Europe [US$/t]</Table.Th>
+            <Table.Th>published in</Table.Th>
+            <Table.Th>status</Table.Th><Table.Th>source</Table.Th>
+          </Table.Tr>
+        </Table.Thead>
+        <Table.Tbody>
+          {PUBLISHED_SPREADS.map((q) => (
+            <Table.Tr key={q.year}>
+              <Table.Td>{q.year}</Table.Td><Table.Td>{q.asia}</Table.Td>
+              <Table.Td>{q.west ?? "—"}</Table.Td>
+              <Table.Td>IVL {q.published}</Table.Td>
+              <Table.Td><StatusBadge status={q.status} /></Table.Td>
+              <Table.Td>{q.source}</Table.Td>
+            </Table.Tr>
+          ))}
+        </Table.Tbody>
+      </PanTable>
+      <Text size="xs" c="dimmed">
+        IVL&apos;s &ldquo;industry spread&rdquo;: selling price less raw-material
+        consumption.  Later information, all of it: none of these figures
+        was available at the 2007-2008 decision, and none is the Sines
+        plant&apos;s realised spread.  They serve retrospective scenarios only.
+      </Text>
+      <Box mt={6}>
+        {SINES_MARKET_QUOTES.map((q) => <QuoteView key={q.original} q={q} />)}
+      </Box>
+    </Box>
+  );
+
+  const risks = (
+    <Box>
+      <OriginMark of="reference" note="each risk quotes the documents it names" />
+      <Box style={{ display: "grid", gap: 10,
+        gridTemplateColumns: "repeat(auto-fit, minmax(min(420px, 100%), 1fr))" }}>
+        {SINES_RISKS.map((c) => <RiskCardView key={c.n} c={c} />)}
+      </Box>
+    </Box>
+  );
+
+  const timeline = (
+    <Box>
+      <OriginMark of="reference" note="what the cited documents record, with their status words" />
+      {periods.map((p) => {
+        const rows = TIMELINE.filter((t) => t.period === p);
+        if (rows.length === 0) return null;
+        return (
+          <Box key={p}>
+            <Text size="sm" fw={600}>{PERIOD_WORD[p]}</Text>
+            <PanTable>
+              <Table.Thead>
+                <Table.Tr>
+                  <Table.Th>when</Table.Th><Table.Th>what the documents record</Table.Th>
+                  <Table.Th>status</Table.Th><Table.Th>source</Table.Th>
+                </Table.Tr>
+              </Table.Thead>
+              <Table.Tbody>
+                {rows.map((t) => (
+                  <Table.Tr key={t.when + t.event}>
+                    <Table.Td style={{ whiteSpace: "nowrap" }}>{t.when}</Table.Td>
+                    <Table.Td>{t.event}</Table.Td>
+                    <Table.Td><StatusBadge status={t.status} /></Table.Td>
+                    <Table.Td>{t.source}</Table.Td>
+                  </Table.Tr>
+                ))}
+              </Table.Tbody>
+            </PanTable>
+          </Box>
+        );
+      })}
+    </Box>
+  );
+
+  const lossTable = (
+    <Box>
+      <OriginMark of={["reference", "page"]} note="each row's status word says whether its value is the document's or this chapter's calculation" />
+      <PanTable>
+        <Table.Thead>
+          <Table.Tr>
+            <Table.Th>metric</Table.Th><Table.Th>what kind of number</Table.Th>
+            <Table.Th>what it measures</Table.Th>
+            <Table.Th>value</Table.Th><Table.Th>status</Table.Th>
+            <Table.Th>source</Table.Th>
+          </Table.Tr>
+        </Table.Thead>
+        <Table.Tbody>
+          {LOSS_METRICS.map((m) => (
+            <Table.Tr key={m.metric}>
+              <Table.Td><b>{m.metric}</b></Table.Td><Table.Td>{m.kind}</Table.Td>
+              <Table.Td>{m.definition}</Table.Td>
+              <Table.Td style={{ whiteSpace: "nowrap" }}>{m.value}</Table.Td>
+              <Table.Td><StatusBadge status={m.status} /></Table.Td>
+              <Table.Td>{m.source}</Table.Td>
+            </Table.Tr>
+          ))}
+        </Table.Tbody>
+      </PanTable>
+      <Text size="xs" c="red" fw={600}>
+        These figures overlap and are not added.
+      </Text>
+    </Box>
+  );
+
+  const checklist = (
+    //  A plain list: Mantine's List wraps its labels 20 px past the item's own
+    //  box (measured at 390 px), which a phone clips.
+    <Box component="ul" style={{ margin: 0, paddingLeft: 20 }}>
+      {SINES_CHECKLIST.map((c) => (
+        <Text component="li" size="sm" key={c} mb={4}>{c}</Text>
+      ))}
+    </Box>
+  );
+
+  const sources = (
+    <Box>
+      <PanTable>
+        <Table.Tbody>
+          {SOURCES.map((s) => (
+            <Table.Tr key={s.short}>
+              <Table.Td style={{ whiteSpace: "nowrap", verticalAlign: "top" }}>
+                <b>{s.short}</b>
+              </Table.Td>
+              <Table.Td>
+                <Text size="xs">{s.cite}</Text>
+                <Text size="xs" c="dimmed">{s.nature}.</Text>
+                {s.short.startsWith("IVL-AR") ? (
+                  <Text size="xs">
+                    {Object.entries(IVL_REPORT_URLS).map(([k, u], i) => (
+                      <span key={k}>{i > 0 && " · "}
+                        <Anchor href={u} target="_blank" rel="noopener noreferrer"
+                          size="xs">{k}</Anchor>
+                      </span>
+                    ))}
+                  </Text>
+                ) : (
+                  <Anchor href={s.url} target="_blank" rel="noopener noreferrer"
+                    size="xs" style={{ overflowWrap: "anywhere" }}>
+                    open the document
+                  </Anchor>
+                )}
+              </Table.Td>
+            </Table.Tr>
+          ))}
+        </Table.Tbody>
+      </PanTable>
+      <Text size="xs" c="dimmed" mt={4}>
+        Pages are printed pages, except where &ldquo;PDF p.&rdquo; is written.
+        Quotations from Portuguese and Spanish documents are given in the
+        original with an English translation; the translations are this
+        chapter&apos;s.
+      </Text>
+      <Text size="sm" mt={6}>
+        Related chapters:{" "}
+        <Anchor component="button" type="button"
+          onClick={() => setActiveMethodTool("front-end-loading")}>
+          Front-End Loading
+        </Anchor>{" "}(the stage gates of the risk cards) and{" "}
+        <Anchor component="button" type="button"
+          onClick={() => setActiveMethodTool("route-screening")}>
+          Screening routes to a product
+        </Anchor>{" "}(the gross margin as the first filter).
+      </Text>
+    </Box>
+  );
+
+  // ---- the chapter: one section per quantity or method, titled by it --------------------
+  const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
+  const titleOf = (n: number) => SINES_STEPS.find((s) => s.n === n)!.title;
+  const blocks: LessonBlock[] = [
+    //  The figure and its controls stand before the first section's text.
+    { id: "spread", title: titleOf(1),
+      pieces: [bench(figure), bench(<StatusLegend />), { kind: "step", n: 1 }, bench(ex1)] },
+    { id: "capital", title: titleOf(2),
+      pieces: [{ kind: "step", n: 2 }, bench(capexTable), bench(ex2)] },
+    { id: "offtake", title: titleOf(3),
+      pieces: [{ kind: "step", n: 3 }, bench(offtakeTable), bench(ex3)] },
+    { id: "npv", title: titleOf(4), pieces: [{ kind: "step", n: 4 }, bench(ex4)] },
+    { id: "break-even", title: titleOf(5),
+      pieces: [{ kind: "step", n: 5 }, bench(ex5), bench(ex6)] },
+    { id: "sensitivity", title: titleOf(6),
+      pieces: [{ kind: "step", n: 6 }, bench(tornado), bench(ex7)] },
+    { id: "market", title: titleOf(7),
+      pieces: [{ kind: "step", n: 7 }, bench(spreadsTable), bench(ex8)] },
+    { id: "risks", title: titleOf(8), pieces: [{ kind: "step", n: 8 }, bench(risks)] },
+    { id: "chronology", title: titleOf(9), pieces: [{ kind: "step", n: 9 }, bench(timeline)] },
+    { id: "loss-figures", title: titleOf(10), pieces: [{ kind: "step", n: 10 }, bench(lossTable)] },
+    { id: "contents", title: titleOf(11), pieces: [{ kind: "step", n: 11 }, bench(checklist)] },
+    { id: "documents", title: titleOf(12), pieces: [{ kind: "step", n: 12 }, bench(sources)] },
+  ];
+
+  const doc: LessonDoc = {
+    form: "handbook",
+    title: SINES_TITLE,
+    question: SINES_OPENING,
+    openingNumber: (
+      <Box data-opening-number="">
+        <Group gap={8} wrap="wrap" align="center">
+          <Text size="sm">
+            The simplified appraisal on the inputs as set: NPV {fx(r.npv, 0)} M EUR,
+            break-even spread {fx(sStar, 0)} US$/t.
+          </Text>
+          <OriginMark of={["page", "assumption"]}
+            note="the chapter's calculation on assumed inputs; an illustrative teaching scenario" />
+        </Group>
+        <Text size="xs" c="dimmed" mt={4}>{SINES_SCOPE}</Text>
+        <Text size="xs" c="dimmed" mt={4} data-testid="institutional-note">
+          {SINES_INSTITUTIONAL_NOTE}
+        </Text>
+      </Box>
+    ),
+    steps: SINES_STEPS, quiz: SINES_QUIZ, limits: SINES_LIMITS,
+    blocks,
+  };
+  return <LessonDocument tool="sines-pta" doc={doc} />;
 }
