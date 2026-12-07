@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  optim13_column_relaxation_biegler / system/outerDict
+
+  Biegler, Grossmann & Westerberg 1997, p. 589: maximise P1 - 50 r subject to
+  x_benzene(distillate) >= 0.95 and r <= 0.95.  P1 is the distillate flow in
+  kmol/h, so its weight carries h/kmol; r is dimensionless.  The continuous
+  variables are the reflux ratio and the distillate rate (the relaxed
+  problem's design columns); the feed's shares in system/flowsheetDict are
+  the relaxed integer decision.  The lower bounds (r 0.3, D 40 kmol/h) and
+  the upper bound on D (69 kmol/h) are this case's, not the book's: they
+  only fence the search.  Theory Guide sec:column-relaxation.
+\*---------------------------------------------------------------------------*/
+
+type    optimization;
+method  columnRelaxation;
+
+variables
+(
+    { path units[0].operation.refluxRatio;    min 0.3;  max 0.95; }
+    { path units[0].operation.distillateRate; min 40 kmol/h; max 69 kmol/h; }
+);
+
+objective
+{
+    kind   weightedSum;
+    terms  ( { kpi distillate.F; weight 1 h/kmol; }
+             { kpi column01.R;   weight -50; } );
+    sense  maximise;
+}
+
+constraints ( { kpi distillate.x_benzene; atLeast 0.95; } );
+
+options
+{
+    maxIter       60;
+    ipTol         1e-5;
+}

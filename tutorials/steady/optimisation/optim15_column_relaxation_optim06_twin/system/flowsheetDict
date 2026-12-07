@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  optim15_column_relaxation_optim06_twin  --  WHAT THIS CASE IS: the column
+  question of optim06_integer_stages (how many stages, at which reflux, for
+  x_benzene(distillate) >= 0.98 at the least boiling?) answered by
+  RELAXATION instead of enumeration (`method columnRelaxation`,
+  system/outerDict).  The column is a 14-stage superstructure; the reflux is
+  returned over stages 1..7 by continuous shares, so 14 down to 8 stages are
+  active (stages above the return are dry).  The feed stays on stage 8, as in
+  optim06 (a one-stage `feeds` entry: fixed, not a decision).  Theory Guide
+  sec:column-relaxation; Kraemer, Kossack & Marquardt 2009, superstructure (a).
+
+  TWO DIFFERENCES FROM optim06, both forced and both declared:
+  (1) the model is the full MESH (`model fullMESH;`): the relaxation runs on
+      it only (OptimizationDriverColumn.cpp:248-258);
+  (2) the objective is the reboiler duty Q_reboiler_kW, not V_strip: the
+      relaxed problem differentiates only R, Q_condenser_kW, Q_reboiler_kW,
+      nStagesActive and the products' F and x_ (OptimizationDriverColumn.cpp:
+      373-375), and the full MESH does not publish V_strip.
+  The comparison is therefore made against optim06's ENUMERATION run on the
+  same model and objective (a scratch copy of optim06 with `model fullMESH;`
+  and `path column01.Q_reboiler_kW;`; run 2026-12-07):
+
+    N   enumeration (fullMESH, sqp)        relaxation + neighbourhood (this case)
+    8-11  R <= 6 cannot reach 0.98        --
+    12  1891.28 kW at R 4.794579          --
+    13  1418.20 kW at R 3.708914          1319.87 kW at R 3.48326  (feed 7 from top)
+    14  1179.085 kW at R 3.160165  BEST   1179.085 kW at R 3.160165  BEST
+                                          relaxed (tight): 1179.0854, 14 active
+                                          stages, shares integral (8e-8)
+    simulator passes  132                 72
+
+  The two methods give the same column (N = 14, R 3.160165, Q_reboiler
+  1179.085 kW).  This is a SAME-MODEL COMPARISON, not an identity: the
+  enumeration's 13-stage row keeps the feed 8 stages from the TOP, the
+  relaxation's neighbour keeps it on the same superstructure stage (7 from
+  the bottom), so those two 13-stage columns are different columns.  The
+  optimum rides the top of the stage range: the 15-stage neighbour is listed
+  INADMISSIBLE (no declared reflux candidate above stage 1), as optim06 has
+  no N = 15.
+
+  WHAT IS A CHECK (pass/fail, the run throws otherwise): the replay of the
+  best ordinary column equals its table row bit for bit (printed:
+  "REPLAY fingerprint ..., its table row ...: IDENTICAL").  The golden pins
+  the rest as UNCHANGED, not right.  Feed and stream states are optim06's
+  (benzene/toluene 50/50, 100 kmol/h, 370 K, 1 atm), so the two cases stay
+  side by side.
+\*---------------------------------------------------------------------------*/
+
+// stream state lives on disk in 0/ (per-stream files); flowsheetDict is TOPOLOGY only
+
+units
+(
+    {
+        name        column01;
+        type        distillationColumn;
+        model       fullMESH;
+        inputs      ( feed );          // a one-entry list: the `feeds` block below places it
+        outputs     ( distillate  bottoms );
+
+        operation
+        {
+            nStages        14;
+            refluxReturn   ( { stage 1; share 0.1428571428571428; } { stage 2; share 0.1428571428571428; } { stage 3; share 0.1428571428571428; } { stage 4; share 0.1428571428571428; } { stage 5; share 0.1428571428571428; } { stage 6; share 0.1428571428571428; } { stage 7; share 0.1428571428571429; } );
+            feeds          ( { stream feed; stage 8; } );   // FIXED, as in optim06: one stage, no shares
+            refluxRatio    3.0;
+            distillateRate 50.0 kmol/h;
+            P              1.01325 bar;
+        }
+
+        // Looser tol + higher iter cap — the sweep visits R values from
+        // 1.5 to 5 and high-R cases need more outer iterations to converge.
+        compositionTol   1e-6;
+        maxOuterIter     800;
+    }
+);

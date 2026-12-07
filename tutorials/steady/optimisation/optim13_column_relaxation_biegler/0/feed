@@ -1,0 +1,19 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*--- Choupo stream state.  Biegler et al. 1997 Table 17.4: F = 100, at its bubble point at 1.12 bar,
+     z = (0.70, 0.30); its bubble T from the engine's own PVF flash (a stream state is T and P; vf + P is refused). ---*/
+
+componentMolarFlows
+{
+    benzene    70 kmol/h;
+    toluene    30 kmol/h;
+}
+
+T               363.291129564 K;   // the bubble point at 1.12 bar: choupoProps flashSpec PVF (vf 0), sb4a/bub
+P               1.12 bar;
