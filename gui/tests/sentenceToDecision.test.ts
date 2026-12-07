@@ -57,9 +57,9 @@ const near = (a: number, b: number, rel = 1e-4, what = ""): void => {
 const CASE = "tutorials/props/curation/curate04_nrtl_methanol_water";
 const parityCsv = (): string => witnessOutput(CASE, "parity.csv");
 const residualsCsv = (): string => witnessOutput(CASE, "postProcessing/fit_nrtl/residuals.csv");
-const html = (page: number): string => renderToStaticMarkup(createElement(MantineProvider, null,
+const html = (): string => renderToStaticMarkup(createElement(MantineProvider, null,
   createElement(SentenceToDecisionTool, {
-    initialPage: page, injected: { parity: parityCsv(), residuals: residualsCsv() },
+    injected: { parity: parityCsv(), residuals: residualsCsv() },
   })));
 
 //  THE PROSE CITATIONS OF THE LESSON, each with the text the lesson says is
@@ -201,7 +201,7 @@ describe("sentence-to-decision: what the prose and the quiz say is true of the n
   });
 
   it("the quiz: shape, a correct index in range, steps the lesson has", () => {
-    expect(SD_QUIZ.length).toBe(4);
+    expect(SD_QUIZ.length).toBe(7);
     const have = new Set(SD_STEPS.map((s) => s.n));
     for (const q of SD_QUIZ) {
       expect(q.q.endsWith("?")).toBe(true);
@@ -213,23 +213,31 @@ describe("sentence-to-decision: what the prose and the quiz say is true of the n
   });
 });
 
-describe("sentence-to-decision: the page", () => {
+describe("sentence-to-decision: the chapter", () => {
   it("is a live tool of the registry on the property shelf", () => {
     const t = METHOD_TOOLS.find((m) => m.id === "sentence-to-decision");
     expect(t?.status).toBe("live");
     expect(t?.discipline).toBe("Property data & parameters");
   });
 
-  it("page 1 shows the sentence and the words becoming keys, with lines read from the file", () => {
-    const h = html(1);
+  it("is a handbook chapter: eight sections, eight examples, no pager, no prediction gate", () => {
+    const h = html();
+    expect(h).not.toContain("data-pager");
+    expect(h).not.toContain("data-waits-for-prediction");
+    for (let n = 1; n <= 8; n++) expect(h).toContain(`data-example="${n}"`);
+    for (const st of SD_STEPS) expect(h).toContain(st.title);
+  });
+
+  it("section 1 shows the request and the words becoming keys, with lines read from the file", () => {
+    const h = html();
     expect(h).toContain("data-sentence=");
     expect((h.match(/data-sentence-row=/g) ?? []).length).toBe(5);
     expect(h).toContain("0.33 percent");
-    expect(h).toContain("50.7 to 101.3 kPa".replace("50.7", "50.7"));
+    expect(h).toContain("50.7 to 101.3 kPa");
   });
 
-  it("page 2 names both articles, their hashes and their review status", () => {
-    const h = html(2);
+  it("section 2 names both articles, their hashes and their review status", () => {
+    const h = html();
     expect(h).toContain("10.1016/j.jct.2009.11.020");
     expect(h).toContain("10.1021/je200341c");
     expect(h).toContain(FIT_SERIES.sha256);
@@ -239,48 +247,82 @@ describe("sentence-to-decision: the page", () => {
     expect(h).toContain("role: validation");
   });
 
-  it("page 3 shows the declaration and the engine's golden numbers and the in-sample figure", () => {
-    const h = html(3);
+  it("section 3 shows the declaration, the engine's golden numbers, the weighted sum of squares against its expectation", () => {
+    const h = html();
     expect(h).toContain("fit_nrtl");
     expect(h).toContain(RECORD_PARSED.fingerprint);
     expect(h).toContain(RECORD_PARSED.b_ij.toFixed(2));
     expect(h).toContain("in-sample");
-    expect(h).toContain('data-figure="x"');
+    expect(h).toContain("data-chi2=");
+    const ratio = golden("fit_nrtl", "chi2_reduced") * golden("fit_nrtl", "t_crit95") ** 2;
+    expect(h).toContain(`${ratio.toFixed(1)} times`);
   });
 
-  it("page 4 draws fit and held-out points as two roles, says the independence level, and the unit", () => {
-    const h = html(4);
-    expect((h.match(/data-role="fit"/g) ?? []).length).toBe(108); // 54 in each of two figures
-    expect((h.match(/data-role="heldOut"/g) ?? []).length).toBe(26); // 13 in each
-    expect(h).toContain('data-independence="anotherStudy"');
-    expect(h).toContain("Another study.");
+  it("the figures draw fit and held-out points as two roles", () => {
+    const h = html();
+    // the head figure, the in-sample figure and the pressure figure each carry the 54 fitted points
+    expect((h.match(/data-role="fit"/g) ?? []).length).toBe(162);
+    expect((h.match(/data-role="heldOut"/g) ?? []).length).toBe(26); // 13 in each of two figures
+    expect(h).toContain('data-figure="x"');
+    expect(h).toContain('data-figure="P"');
+    expect(h).toContain('data-figure="coverage"');
+  });
+
+  it("section 4 gives the held-out error, its measurement floor and the region the average hides", () => {
+    const h = html();
     expect((h.match(/data-held-row=/g) ?? []).length).toBe(13);
     expect(h).toContain("residual, K");
+    expect(h).toContain("data-aad=");
+    expect(h).toContain("data-floor=");
     expect(h).toContain("data-worst=");
+    // the floor the text states: sqrt(2/pi) * mean(U) / k_c
+    const meanU = HELD_SERIES.U.reduce((a, v) => a + v, 0) / HELD_SERIES.U.length;
+    const floor = Math.sqrt(2 / Math.PI) * (meanU / golden("fit_nrtl", "t_crit95"));
+    expect(h).toContain(`about ${floor.toFixed(2)} K`);
   });
 
-  it("page 5 reads the verdict for this test set, this range and this property", () => {
-    const h = html(5);
+  it("section 5 says the independence level", () => {
+    const h = html();
+    expect(h).toContain('data-independence="anotherStudy"');
+    expect(h).toContain("Another study.");
+  });
+
+  it("sections 6 and 7 read the verdict for this test set, this range and this property", () => {
+    const h = html();
     expect(h).toContain('data-verdict="validated"');
     expect(h).toContain("meets the criterion for this test set");
     expect(h).toContain("this range");
     expect(h).toContain("this property");
-    expect(h).toContain('data-figure="coverage"');
     expect(h).toContain("The request reaches below the test");
     expect(h).toContain("Validated is not best");
   });
 
-  it("page 6 asks for the decision and offers the model answer with the Explorer link", () => {
-    const h = html(6);
-    expect(h).toContain("Your decision");
+  it("section 8 states the decision and links the Explorer", () => {
+    const h = html();
     expect(h).toContain("data-model-answer=");
     expect(h).toContain("lens=evidence");
   });
 
-  it("every page carries the quiz, four questions", () => {
-    for (let n = 1; n <= 6; n++) {
-      const h = html(n);
-      expect(h).toContain("Check how you read a verdict");
+  it("no user-visible string addresses the reader", () => {
+    const h = html().replace(/<[^>]*>/g, " ");
+    expect(h).not.toMatch(/\b(you|your|yourself)\b/i);
+    for (const file of ["SentenceToDecisionTool.tsx", "sentenceToDecisionLesson.ts"]) {
+      const src = read(`gui/src/ui/methods/${file}`);
+      const strings = src.match(/"[^"\n]*"|`[^`]*`/g) ?? [];
+      for (const lit of strings) expect(lit, file).not.toMatch(/\byou(r|rself)?\b/i);
     }
+  });
+
+  it("the problems carry their answers: seven questions, the correct option in varied positions", () => {
+    expect(SD_QUIZ.length).toBe(7);
+    expect(new Set(SD_QUIZ.map((q) => q.correct)).size).toBeGreaterThanOrEqual(3);
+    const q = SD_QUIZ.find((x) => x.id === "request-above-top")!;
+    const above = (100 * (REQUEST_P_KPA[1] - RECORD_PARSED.validity.PmaxPa / 1000)) / (REQUEST_P_KPA[1] - REQUEST_P_KPA[0]);
+    expect(q.options[q.correct]).toBe(`${above.toFixed(1)} %`);
+    const k = SD_QUIZ.find((x) => x.id === "band-in-kelvin")!;
+    const meanT = HELD_SERIES.T.reduce((a, v) => a + v, 0) / HELD_SERIES.T.length;
+    expect(k.options[k.correct]).toBe(`${(0.0033 * meanT).toFixed(2)} K`);
+    const c = SD_QUIZ.find((x) => x.id === "chi2-excess")!;
+    expect(c.options[c.correct]).toBe((golden("fit_nrtl", "chi2_reduced") * golden("fit_nrtl", "t_crit95") ** 2).toFixed(1));
   });
 });
