@@ -206,7 +206,7 @@ variables                                  // 1..n knobs, RAW dict paths
 
 objective
 {
-    kind     kpi;             // kpi | stream | cost | costTotal
+    kind     kpi;             // kpi | stream | cost | costTotal | weightedSum
     path     column01.V_strip;
     sense    minimise;        // minimise (default) | maximise
 }
@@ -227,6 +227,13 @@ report  { file optimization_history.csv; }
   `cost` → `<unit>.{purchasedCost,bareModuleCost,totalModuleCost}`;
   `costTotal` → path is just the cost field name, summed over all units.
   The cost kinds REQUIRE a `system/postDict` with a sizing + costing chain.
+* `objective.kind weightedSum` (C587 S-B4o, every method): `terms ( { kpi
+  <response>; weight <w>; } ... );` is summed in the order written, one term
+  of weight 1 is bit-equal to `kind kpi`.  A response with dimensions (a stream
+  flow, T, P) needs a weight of the inverse dimensions in bracket form
+  (`weight [0 0 1 0 -1] 50;`), else refused; an empty list, a repeated
+  response and an unknown response are refused by name.  Theory Guide
+  `sec:outer-weighted-sum`.
 * Bounds are hard box constraints; an evaluation that fails to converge gets
   an infinite penalty (the simplex contracts away from it) — announced, not
   hidden.  Inner-pass chatter is silenced; the optimum is replayed once at

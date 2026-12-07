@@ -1037,7 +1037,7 @@ variables
 
 objective
 {
-    kind   kpi;                       // kpi | stream | cost | costTotal
+    kind   kpi;                       // kpi | stream | cost | costTotal | weightedSum (terms ( { kpi r; weight w; } ... ))
     path   vessel.water_recovery;
     sense  maximise;                  // minimise (default) | maximise
 }

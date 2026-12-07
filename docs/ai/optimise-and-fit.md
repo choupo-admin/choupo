@@ -23,6 +23,9 @@ What the user must bring (ask for what is missing, ONE question at a time):
    recovery), a stream quantity, or money (`cost`, `costTotal`: needs a
    `system/postDict` with sizing and costing, and the PRICES are the user's,
    written in `constant/economics` with their source; you never supply one).
+   A sum of several responses is `kind weightedSum; terms ( { kpi <r>; weight
+   <w>; } ... );` (every method; a dimensional response needs a weight of the
+   inverse dimensions, bracket form; see `outer-drivers.md`).
 5. The constraints: purity, capacity, temperature or pressure limits, a
    recovery.  A constraint nobody states is violated by the optimum.
 
