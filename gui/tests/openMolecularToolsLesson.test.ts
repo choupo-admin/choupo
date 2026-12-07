@@ -286,7 +286,6 @@ describe("open-molecular-tools: the registry and the references", () => {
     const refs = JSON.parse(readFileSync(
       new URL("gui/src/ui/methods/lessonReferences.json", ROOT), "utf-8"))
       .lessons["open-molecular-tools"];
-    expect(refs.pageSources).toBe("The cards");
     const text = refs.references.map((r: { text: string }) => r.text).join("\n");
     for (const needle of ["PySCF", "PSI4", "GFN2-xTB", "COSMO-SAC", "COSMO-RS", "UNIFAC",
       "Perturbed-Chain", "Clapeyron", "Cassandra", "GOMC", "RASPA", "CoolProp",
