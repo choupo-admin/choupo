@@ -391,7 +391,7 @@ export interface LicenceClassRow {
   copyValues: string;
   redistribute: string;
   /** the file and the line the rule stands on */
-  rule: { file: string; line: number };
+  rule: { file: string; line: number; contains: string };
 }
 
 export const LICENCE_CLASSES: readonly LicenceClassRow[] = [
@@ -402,7 +402,7 @@ export const LICENCE_CLASSES: readonly LicenceClassRow[] = [
     read: "yes", cite: "yes, as scholarly practice",
     copyValues: "yes, declaring `licence publicDomain;`",
     redistribute: "yes",
-    rule: { file: "bin/curate/check_source_licence.py", line: 564 },
+    rule: { file: "bin/curate/check_source_licence.py", line: 564, contains: "ACCEPTED_PUBLIC_DOMAIN" },
   },
   {
     cls: "open",
@@ -412,7 +412,7 @@ export const LICENCE_CLASSES: readonly LicenceClassRow[] = [
     copyValues: "yes, with attribution, share-alike honoured on that data, "
       + "changes stated",
     redistribute: "yes, under its own licence",
-    rule: { file: "docs/design/where-to-find-property-data.md", line: 124 },
+    rule: { file: "docs/design/where-to-find-property-data.md", line: 124, contains: "**DATA**" },
   },
   {
     cls: "aggregator",
@@ -422,7 +422,7 @@ export const LICENCE_CLASSES: readonly LicenceClassRow[] = [
     copyValues: "only the primary measurement, read through it and cited "
       + "to the original paper",
     redistribute: "no",
-    rule: { file: "docs/design/where-to-find-property-data.md", line: 125 },
+    rule: { file: "docs/design/where-to-find-property-data.md", line: 125, contains: "aggregator" },
   },
   {
     cls: "noncommercial",
@@ -431,7 +431,7 @@ export const LICENCE_CLASSES: readonly LicenceClassRow[] = [
     read: "yes", cite: "as a cross-check only",
     copyValues: "no, not even cited",
     redistribute: "no",
-    rule: { file: "docs/design/where-to-find-property-data.md", line: 126 },
+    rule: { file: "docs/design/where-to-find-property-data.md", line: 126, contains: "NonCommercial" },
   },
   {
     cls: "no-grant",
@@ -440,7 +440,7 @@ export const LICENCE_CLASSES: readonly LicenceClassRow[] = [
     read: "yes, where access exists", cite: "yes",
     copyValues: "no: local only, in the private data/local/ tree",
     redistribute: "no",
-    rule: { file: "bin/curate/check_source_licence.py", line: 416 },
+    rule: { file: "bin/curate/check_source_licence.py", line: 416, contains: "EXCLUDED_TABLES" },
   },
 ];
 

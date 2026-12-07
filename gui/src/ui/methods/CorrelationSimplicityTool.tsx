@@ -27,22 +27,36 @@ License
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  WHY ENGINEERING CORRELATIONS ARE SIMPLE (DEV.md 4c C119) -- five pages:
-  dimensional analysis; what the Pi theorem gives and does not; asymptotic
-  regimes and similarity; master and slave; correlations in practice.
+  DIMENSIONAL ANALYSIS AND THE FORM OF ENGINEERING CORRELATIONS (DEV.md 4c
+  C119; handbook chapter, C535).  The chapter's figure and eleven examples:
 
-  WHERE EVERY NUMBER COMES FROM.  Page 1 is exact rational arithmetic on the
-  dimensional matrix (correlationSimplicityMath.ts).  Page 4 is Haken's
-  two-variable model, integrated on the page, beside its closed-form
-  reduction.  Pages 2, 3 and 5 draw, differentiate and fit the ENGINE'S OWN
+    figure     the Moody plane, the engine's Colebrook curves and the exact
+               laminar law, with the engine's transition band shaded
+    Example 1  the dimensional matrix, rank and groups (exact rational arithmetic)
+    Example 2  an invented friction law beside the engine's curve
+    Example 3  the laminar law: the engine's f against 64/Re
+    Example 4  fully rough flow: f and its local slope at high Re
+    Example 5  the local logarithmic slope of the engine's curves
+    Example 6  Haken's two-variable model, full against reduced
+    Example 7  the flat-plate Nusselt number as arithmetic
+    Example 8  a power law fitted over one decade
+    Example 9  Churchill's expression as a blend of its two asymptotes
+    Example 10 the spread of the correlations in the transition band
+    Example 11 the critical Reynolds numbers against the engine's band
+
+  WHERE EVERY NUMBER COMES FROM.  Example 1 is exact rational arithmetic on the
+  dimensional matrix (correlationSimplicityMath.ts).  Example 6 is Haken's
+  model, integrated in the chapter beside its closed-form reduction.  The
+  figure and Examples 2-5, 8-10 draw, differentiate and fit the ENGINE'S OWN
   correlations, read from the two sweep CSVs that
   `props/hydraulics/moody02_correlation_sweeps` writes when the WASM build of
-  choupoProps runs it in the reader's browser -- no friction factor and no
-  Nusselt number is computed in TypeScript.  The run starts the first time a
-  page needs it and is kept for the rest of the visit.
+  choupoProps runs it in the browser: no friction factor and no Nusselt number
+  is computed in TypeScript.  Example 7 is arithmetic of a formula the engine
+  does not carry.  Example 11 sets figures taken from the sources of the last
+  section beside the engine's own band.
 \*---------------------------------------------------------------------------*/
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import {
   Alert, Badge, Box, Checkbox, Chip, Group, Loader, SegmentedControl, Slider, Stack, Table,
@@ -50,19 +64,21 @@ import {
 } from "@mantine/core";
 
 import { useMethodRun } from "../../case/methodRun.js";
+import { ink } from "../../theme/inks.js";
 import { OriginMark, type OriginKind } from "./origin.js";
-import { LessonLimits, Tex, lessonStepper, LessonReferences } from "./lessonStep.js";
+import { Tex } from "./lessonStep.js";
+import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import {
-  SIMPLICITY_LIMITS, SIMPLICITY_QUIZ, SIMPLICITY_SOURCES, SIMPLICITY_STEPS,
+  CRITICAL_RE, SIMPLICITY_LIMITS, SIMPLICITY_OPENING, SIMPLICITY_QUIZ, SIMPLICITY_SOURCES,
+  SIMPLICITY_SOURCES_HEADING, SIMPLICITY_STEPS,
 } from "./correlationSimplicityLesson.js";
-import { LessonQuiz } from "./lessonQuiz.js";
 import {
   BASE_DIMS, PROBLEMS, blend, curveOf, dimsOf, fitDecade, groupTex, hakenEigenvalues, hakenRun,
   keysOf, localSlope, parseSweepCsv, piGroups, q, reachWithin, rref, wiggle,
   type Curve, type DimProblem, type SweepTable,
 } from "./correlationSimplicityMath.js";
 
-/** The bundled tutorial this page runs in the browser. */
+/** The bundled tutorial this chapter runs in the browser. */
 export const SIMPLICITY_WITNESS = "props/hydraulics/moody02_correlation_sweeps";
 export const MOODY_CSV = "moodySweep.csv";
 export const NUSSELT_CSV = "nusseltSweep.csv";
@@ -73,26 +89,13 @@ const TEXT = "var(--mantine-color-text)";
 const SURFACE = "var(--mantine-color-body)";
 
 /** Categorical hues in FIXED order (never cycled); a colour follows its
- *  entity -- a roughness, a correlation -- and never its rank on screen. */
-const SLOT = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6",
-  "#e34948"] as const;
-const slot = (i: number): string => SLOT[i % SLOT.length]!;
-const CORR_COLOR: Record<string, string> = {
-  Colebrook: SLOT[0], Churchill: SLOT[1], Haaland: SLOT[2], Blasius: SLOT[3],
-  Gnielinski: SLOT[0], DittusBoelter: SLOT[1],
-};
+ *  entity, a roughness or a correlation, and never its rank on screen.  They
+ *  are the project's semantic inks, read at render. */
+const SLOT_KINDS = ["info", "warning", "success", "experimental", "model", "heat", "work",
+  "error"] as const;
+const slot = (i: number): string => ink(SLOT_KINDS[i % SLOT_KINDS.length]!);
 /** The tube-side Nusselt correlations; Kern is shell-side and not drawn. */
 const TUBE_NU = ["Gnielinski", "DittusBoelter"] as const;
-
-type PageId = "dims" | "pi" | "asym" | "slave" | "practice";
-const PAGES: { value: PageId; label: string }[] = [
-  { value: "dims", label: "1 · Dimensional analysis" },
-  { value: "pi", label: "2 · What Π gives" },
-  { value: "asym", label: "3 · Asymptotes" },
-  { value: "slave", label: "4 · Master and slave" },
-  { value: "practice", label: "5 · In practice" },
-];
-const NEEDS_ENGINE: ReadonlySet<PageId> = new Set(["pi", "asym", "practice"]);
 
 // ---- number formatting ------------------------------------------------------------
 
@@ -306,23 +309,7 @@ function CurvePlot({ series, xLog = true, yLog = true, xLabel, yLabel, yDomain, 
     </Box>
   );
 }
-
 // ---- small shared pieces ---------------------------------------------------------------
-
-/** A result panel.  `origin` is REQUIRED (DEV.md 4c C112): every panel on
- *  this page states where its numbers came from. */
-function Panel({ title, origin, originNote, children }: {
-  title: string; origin: OriginKind | readonly OriginKind[];
-  originNote?: string; children: ReactNode;
-}): JSX.Element {
-  return (
-    <Box px="sm" py="sm" style={{ border: `1px solid ${GRID}`, borderRadius: 6 }}>
-      <Text size="xs" c="dimmed" fw={700} tt="uppercase" mb={4}>{title}</Text>
-      <Box mb={8}><OriginMark of={origin} note={originNote} /></Box>
-      <Stack gap={10}>{children}</Stack>
-    </Box>
-  );
-}
 
 function LabeledSlider({ label, value, min, max, step, onChange, show }: {
   label: ReactNode; value: number; min: number; max: number; step: number;
@@ -360,19 +347,60 @@ function EngineSource(): JSX.Element {
       <Text span ff="monospace" size="xs">frictionBench</Text> /{" "}
       <Text span ff="monospace" size="xs">heatTransferBench</Text> when the
       witness <Text span ff="monospace" size="xs">{SIMPLICITY_WITNESS}</Text> ran
-      in your browser: 20 points per decade, each the correlation the pipe and the
+      in the browser: 20 points per decade, each the correlation the pipe and the
       exchanger use. No measurement enters.
     </Text>
   );
 }
+/** A worked example: headed "Example n", standing where its quantity is defined.
+ *  `origin` is REQUIRED (DEV.md 4c C112): every example states where its numbers came from. */
+function Example({ n, title, origin, originNote, children }: {
+  n: number; title: string; origin: OriginKind | readonly OriginKind[];
+  originNote?: string; children: ReactNode;
+}): JSX.Element {
+  return (
+    <Box px="sm" py="sm" data-example={n} style={{ border: `1px solid ${GRID}`, borderRadius: 6 }}>
+      <Title order={5}>Example {n}. {title}</Title>
+      <Box mt={4} mb={8}><OriginMark of={origin} note={originNote} /></Box>
+      <Stack gap={10}>{children}</Stack>
+    </Box>
+  );
+}
 
-// ---- Page 1: dimensional analysis ---------------------------------------------------------
+function Tbl({ children }: { children: ReactNode }): JSX.Element {
+  return <Box style={{ overflowX: "auto" }}><Table withTableBorder fz="xs" style={{ width: "auto" }}>{children}</Table></Box>;
+}
+
+/** The value of a series at the grid point nearest Re (NaN when none is within 1e-6 decades). */
+function valAt(c: Curve, s: readonly number[], Re: number): number {
+  let best = -1, bd = Infinity;
+  c.Re.forEach((r, i) => { const d = Math.abs(Math.log10(r / Re)); if (d < bd) { bd = d; best = i; } });
+  return best < 0 || bd > 1e-6 ? NaN : s[best]!;
+}
+const regimeSplit = (c: Curve) => (i: number) => c.regime[i] !== c.regime[i - 1];
 
 function Frac({ n, d }: { n: number; d: number }): JSX.Element {
   return <>{d === 1 ? String(n) : `${n}/${d}`}</>;
 }
 
-export function DimensionalPage(): JSX.Element {
+/** The same curve with a gap where the regime changes, so that a plot does not
+ *  draw a line across the switch of law the slope was not taken across. */
+function brokenAtRegimes(c: Curve, y: readonly number[]): { x: number[]; y: number[] } {
+  const out = { x: [] as number[], y: [] as number[] };
+  c.Re.forEach((Re, i) => {
+    if (i > 0 && c.regime[i] !== c.regime[i - 1]) { out.x.push(NaN); out.y.push(NaN); }
+    out.x.push(Re); out.y.push(y[i]!);
+  });
+  return out;
+}
+
+function slopeAt(c: Curve, s: readonly number[], Re: number): number {
+  let best = -1, bd = Infinity;
+  c.Re.forEach((r, i) => { const d = Math.abs(Math.log10(r / Re)); if (d < bd) { bd = d; best = i; } });
+  return best < 0 || bd > 1e-6 ? NaN : s[best]!;
+}
+
+export function DimensionalExample(): JSX.Element {
   const [pid, setPid] = useState<DimProblem["id"]>("friction");
   const P = PROBLEMS[pid];
   const [selBy, setSelBy] = useState<Record<string, string[]>>({
@@ -399,18 +427,14 @@ export function DimensionalPage(): JSX.Element {
     const { R } = rref(BASE_DIMS.map((_, r) => ordered.map((v) => q(v.dims[r]!))));
     return { ordered, R };
   }, [res, core, vars]);
-
   return (
-    <Stack gap="md">
-      {step(1)}
-      {step(2)}
-      <Panel title="the dimensional matrix, live" origin={["page", "assumption"]}
-        originNote="the rank and the groups are computed on this page from the variables you tick">
+    <Example n={1} title="Dimensionless groups of two problems" origin={["page", "assumption"]}
+      originNote="the rank and the groups are computed in the chapter from the variables selected">
         <SegmentedControl size="xs" value={pid} onChange={(v) => setPid(v as DimProblem["id"])}
           data={[{ value: "friction", label: PROBLEMS.friction.title },
             { value: "convection", label: PROBLEMS.convection.title }]} />
         <Box>
-          <Text size="xs" c="dimmed" mb={4}>the variables the problem depends on (tick and untick)</Text>
+          <Text size="xs" c="dimmed" mb={4}>the variables of the problem (a checked variable is included)</Text>
           <Stack gap={4}>
             {P.candidates.map((v) => (
               <Checkbox key={v.id} size="xs" checked={sel.includes(v.id)}
@@ -452,8 +476,7 @@ export function DimensionalPage(): JSX.Element {
         </Group>
         <Box>
           <Text size="xs" c="dimmed" mb={4}>
-            the core (repeating variables) -- it must hold exactly r = {res.rank} of them, and
-            their columns must be independent
+            the core (repeating variables): exactly r = {res.rank} of them, with independent columns
           </Text>
           <Group gap={6}>
             {vars.map((v) => (
@@ -464,7 +487,7 @@ export function DimensionalPage(): JSX.Element {
             ))}
           </Group>
           <Group gap={6} mt={6}>
-            <Text size="xs" c="dimmed">presets:</Text>
+            <Text size="xs" c="dimmed">core sets:</Text>
             {P.alternativeCores.map((c) => (
               <Badge tt="none" key={c.join(",")} variant="outline" style={{ cursor: "pointer" }}
                 onClick={() => {
@@ -533,15 +556,11 @@ export function DimensionalPage(): JSX.Element {
             </Stack>
           </>
         )}
-      </Panel>
-      {step(3)}
-    </Stack>
+    </Example>
   );
 }
 
-// ---- Page 2: what Pi gives -------------------------------------------------------------
-
-export function PiPage({ moody }: { moody: SweepTable }): JSX.Element {
+export function RippleExample({ moody }: { moody: SweepTable }): JSX.Element {
   const keys = useMemo(() => keysOf(moody, "relRough"), [moody]);
   const [eps, setEps] = useState(1e-3);
   const e = keys.includes(eps) ? eps : (keys[0] ?? 0);
@@ -550,11 +569,8 @@ export function PiPage({ moody }: { moody: SweepTable }): JSX.Element {
   const c = useMemo(() => curveOf(moody, "relRough", e, "f_Colebrook", "in_Colebrook"), [moody, e]);
   const w = c.Re.map((Re, i) => wiggle(Re, c.y[i]!, a, k));
   return (
-    <Stack gap="md">
-      {step(4)}
-      {step(5)}
-      <Panel title="an invented law beside the engine's" origin={["engine", "page", "assumption"]}
-        originNote="Colebrook is the engine's sweep run in this browser; the ripple is this page's, at the amplitude and frequency you set">
+    <Example n={2} title="An invented friction law beside the engine's" origin={["engine", "page", "assumption"]}
+      originNote="Colebrook is the engine's sweep run in this browser; the ripple is computed in the chapter, at the amplitude and frequency set with the controls">
         <RoughnessPicker keys={keys} value={e} onChange={setEps} />
         <LabeledSlider label={<>ripple amplitude <Tex src="a" mode="inline" /></>} value={a}
           min={0} max={0.3} step={0.01} onChange={setA} show={a.toFixed(2)} />
@@ -562,44 +578,22 @@ export function PiPage({ moody }: { moody: SweepTable }): JSX.Element {
           value={k} min={0.5} max={4} step={0.5} onChange={setK} show={k.toFixed(1)} />
         <CurvePlot xLabel="Re" yLabel="f (Darcy)"
           series={[
-            { label: "Colebrook (engine)", x: c.Re, y: c.y, color: CORR_COLOR.Colebrook! },
-            { label: "invented: Colebrook × ripple", x: c.Re, y: w, color: SLOT[4], dash: "6 4" },
+            { label: "Colebrook (engine)", x: c.Re, y: c.y, color: slot(0) },
+            { label: "invented: Colebrook × ripple", x: c.Re, y: w, color: slot(4), dash: "6 4" },
           ]} />
         <Text size="xs" c="dimmed">
           Both curves depend on Re and ε/D and on nothing else, so dimensional analysis
-          accepts both. The ripple is computed on the page from the formula above, at
+          accepts both. The ripple is computed from the formula above, at
           the engine&apos;s own grid points (k is capped at 4 per decade so the 20 points
           per decade can still draw it).
         </Text>
         <EngineSource />
-      </Panel>
-    </Stack>
+    </Example>
   );
 }
 
-// ---- Page 3: asymptotes and similarity -----------------------------------------------------
-
-/** A cut wherever the engine names a different regime on either side. */
-const regimeSplit = (c: Curve) => (i: number) => c.regime[i] !== c.regime[i - 1];
-
-/** The same curve with a gap where the regime changes, so a plot does not
- *  draw a line across the switch of law the slope was not taken across. */
-function brokenAtRegimes(c: Curve, y: readonly number[]): { x: number[]; y: number[] } {
-  const out = { x: [] as number[], y: [] as number[] };
-  c.Re.forEach((Re, i) => {
-    if (i > 0 && c.regime[i] !== c.regime[i - 1]) { out.x.push(NaN); out.y.push(NaN); }
-    out.x.push(Re); out.y.push(y[i]!);
-  });
-  return out;
-}
-
-function slopeAt(c: Curve, s: readonly number[], Re: number): number {
-  let best = -1, bd = Infinity;
-  c.Re.forEach((r, i) => { const d = Math.abs(Math.log10(r / Re)); if (d < bd) { bd = d; best = i; } });
-  return best < 0 || bd > 1e-6 ? NaN : s[best]!;
-}
-
-export function AsymptotesPage({ moody }: { moody: SweepTable }): JSX.Element {
+/** The chapter's figure: the Moody plane from the engine, shown before the first section. */
+export function MoodyFigure({ moody }: { moody: SweepTable }): JSX.Element {
   const keys = useMemo(() => keysOf(moody, "relRough"), [moody]);
   const curves = useMemo(() => keys.map((e) => {
     const c = curveOf(moody, "relRough", e, "f_Colebrook", "in_Colebrook");
@@ -607,15 +601,15 @@ export function AsymptotesPage({ moody }: { moody: SweepTable }): JSX.Element {
   }), [moody, keys]);
   const lam = useMemo(() => curveOf(moody, "relRough", keys[0] ?? 0, "fL_Churchill"), [moody, keys]);
   const label = (e: number) => (e === 0 ? "ε/D = 0" : `ε/D = ${fmtSig(e, 2)}`);
-  const decades = [1e2, 1e3, 1e4, 1e5, 1e6, 1e7, 1e8];
   return (
-    <Stack gap="md">
-      {step(6)}
-      {step(7)}
-      {step(8)}
-      <Panel title="the Moody plane, from the engine" origin={["engine", "page"]}
-        originNote="the curves are the engine's sweep run in this browser; the local slopes are taken on this page">
-        <CurvePlot xLabel="Re" yLabel="f (Darcy)" height={340} yDomain={[5e-3, 1]}
+    <Box px="sm" py="sm" data-handbook-figure="" style={{ border: `1px solid ${GRID}`, borderRadius: 6 }}>
+      <Title order={5}>Figure 1. Friction factor of a pipe against the Reynolds number</Title>
+      <Box mt={4} mb={8}>
+        <OriginMark of={["engine", "page"]}
+          note="the curves are the engine's sweep run in this browser; the exact laminar law is the engine's fL_Churchill column" />
+      </Box>
+      <Stack gap={10}>
+        <CurvePlot xLabel="Re" yLabel="f (Darcy)" height={300} yDomain={[5e-3, 1]}
           bands={[TRANSITION_BAND]}
           series={[
             ...curves.map(({ e, c }, i) => ({ label: `Colebrook, ${label(e)}`, x: c.Re, y: c.y,
@@ -627,8 +621,25 @@ export function AsymptotesPage({ moody }: { moody: SweepTable }): JSX.Element {
           roughness falls on one line; the dashed line is the same law published beside
           Churchill&apos;s expression, continued past 2300 until it leaves the plot.
           The shaded band is the engine&apos;s transition band: there the regime is not
-          determined by Re, and the curves drawn through it are not predictions (step 14).
+          determined by Re, and the curves drawn through it are not predictions (section on the transition band).
         </Text>
+        <EngineSource />
+      </Stack>
+    </Box>
+  );
+}
+
+export function SlopeExample({ moody }: { moody: SweepTable }): JSX.Element {
+  const keys = useMemo(() => keysOf(moody, "relRough"), [moody]);
+  const curves = useMemo(() => keys.map((e) => {
+    const c = curveOf(moody, "relRough", e, "f_Colebrook", "in_Colebrook");
+    return { e, c, s: localSlope(c.Re, c.y, regimeSplit(c)) };
+  }), [moody, keys]);
+  const label = (e: number) => (e === 0 ? "ε/D = 0" : `ε/D = ${fmtSig(e, 2)}`);
+  const decades = [1e2, 1e3, 1e4, 1e5, 1e6, 1e7, 1e8];
+  return (
+    <Example n={5} title="Local logarithmic slope of the friction curves" origin={["engine", "page"]}
+      originNote="the curves are the engine's sweep run in this browser; the local slopes are taken in the chapter">
         <CurvePlot xLabel="Re" yLabel="local slope d ln f / d ln Re" yLog={false}
           yDomain={[-1.1, 0.1]} bands={[TRANSITION_BAND]}
           series={curves.map(({ e, c, s }, i) => ({ label: label(e), ...brokenAtRegimes(c, s),
@@ -658,17 +669,14 @@ export function AsymptotesPage({ moody }: { moody: SweepTable }): JSX.Element {
         <Text size="xs" c="dimmed">
           The slope is a finite difference of ln f against ln Re between neighbouring grid
           points of the same regime, central inside a regime and one-sided at its ends,
-          computed on the page. Blasius&apos; exponent is −0.25 for comparison.
+          computed in the chapter. Blasius&apos; exponent is −0.25 for comparison.
         </Text>
-        <EngineSource />
-      </Panel>
-    </Stack>
+      <EngineSource />
+    </Example>
   );
 }
 
-// ---- Page 4: master and slave --------------------------------------------------------------
-
-export function SlavePage(): JSX.Element {
+export function HakenExample(): JSX.Element {
   const [lr, setLr] = useState(2);           // log10(gamma / eps)
   const eps = 1, gamma = 10 ** lr;
   const x0 = 0.02 * Math.sqrt(eps * gamma), tEnd = 8;
@@ -676,11 +684,8 @@ export function SlavePage(): JSX.Element {
   const ev = hakenEigenvalues(eps, gamma);
   const xs = run.xStar;
   return (
-    <Stack gap="md">
-      {step(9)}
-      {step(10)}
-      <Panel title="Haken's model: the full pair against the reduced equation" origin={["page", "assumption"]}
-        originNote="both systems integrated on this page, at the ratio you set; no engine run">
+    <Example n={6} title="Haken's model: the full pair against the reduced equation" origin={["page", "assumption"]}
+      originNote="both systems are integrated in the chapter, at the ratio set with the control; no engine run">
         <LabeledSlider label={<>scale ratio <Tex src="\gamma/\varepsilon" mode="inline" /></>}
           value={lr} min={0} max={3} step={0.05} onChange={setLr} show={fmtSig(gamma / eps, 3)} />
         <Group gap={8} wrap="wrap">
@@ -697,36 +702,209 @@ export function SlavePage(): JSX.Element {
         </Group>
         <CurvePlot xLog={false} yLog={false} xLabel="t (units of 1/ε)" yLabel="x / x*"
           series={[
-            { label: "full system (RK4)", x: run.t, y: run.x.map((v) => v / xs), color: SLOT[0] },
+            { label: "full system (RK4)", x: run.t, y: run.x.map((v) => v / xs), color: slot(0) },
             { label: "reduced (closed form)", x: run.t, y: run.xReduced.map((v) => v / xs),
-              color: SLOT[1], dash: "6 4" },
+              color: slot(1), dash: "6 4" },
           ]} />
         <CurvePlot xLog={false} yLog={false} xLabel="t (units of 1/ε)" yLabel="y / y*"
           series={[
-            { label: "slave y, full system", x: run.t, y: run.y.map((v) => v / eps), color: SLOT[2] },
+            { label: "slave y, full system", x: run.t, y: run.y.map((v) => v / eps), color: slot(2) },
             { label: "slaved y = x²/γ", x: run.t, y: run.ySlaved.map((v) => v / eps),
-              color: SLOT[4], dash: "6 4" },
+              color: slot(4), dash: "6 4" },
           ]} />
         <Text size="xs" c="dimmed">
           ε = 1 and x(0) = 0.02 x*, y(0) = 0. Both equations of the full system are
-          integrated on the page by classical fourth-order Runge-Kutta with a step that
-          resolves 1/γ; the reduced curve is the closed form of step 9, evaluated. No
-          engine run is involved in this page.
+          integrated in the chapter by classical fourth-order Runge-Kutta with a step that
+          resolves 1/γ; the reduced curve is the closed form of the slaving section, evaluated. No
+          engine run is involved in this example.
         </Text>
-      </Panel>
-      {step(11)}
-    </Stack>
+    </Example>
   );
 }
 
-// ---- Page 5: correlations in practice ---------------------------------------------------
+// ---- Example 3: the laminar law ------------------------------------------------------
+
+export function LaminarExample({ moody }: { moody: SweepTable }): JSX.Element {
+  const c = useMemo(() => curveOf(moody, "relRough", 0, "f_Colebrook", "in_Colebrook"), [moody]);
+  const ch = useMemo(() => curveOf(moody, "relRough", 0, "f_Churchill"), [moody]);
+  const slopes = useMemo(() => localSlope(c.Re, c.y, regimeSplit(c)), [c]);
+  const rows = [1e2, 1e3];
+  return (
+    <Example n={3} title="Friction factor of laminar flow against 64/Re" origin={["engine", "page"]}
+      originNote="f and the regime are the engine's sweep; the quotient 64/Re and the product f Re are formed in the chapter"
+    >
+      <Tbl>
+        <Table.Thead>
+          <Table.Tr>
+            <Table.Th>Re</Table.Th>
+            <Table.Th style={{ textAlign: "right" }}>f, engine (Colebrook column)</Table.Th>
+            <Table.Th style={{ textAlign: "right" }}>f, engine (Churchill column)</Table.Th>
+            <Table.Th style={{ textAlign: "right" }}>64/Re</Table.Th>
+            <Table.Th style={{ textAlign: "right" }}>f Re</Table.Th>
+            <Table.Th style={{ textAlign: "right" }}>local slope</Table.Th>
+          </Table.Tr>
+        </Table.Thead>
+        <Table.Tbody>
+          {rows.map((Re) => {
+            const f = valAt(c, c.y, Re);
+            return (
+              <Table.Tr key={Re}>
+                <Table.Td>{fmtRe(Re)}</Table.Td>
+                <Table.Td style={{ textAlign: "right", fontFamily: "monospace" }}>{f.toPrecision(8)}</Table.Td>
+                <Table.Td style={{ textAlign: "right", fontFamily: "monospace" }}>{valAt(ch, ch.y, Re).toPrecision(8)}</Table.Td>
+                <Table.Td style={{ textAlign: "right", fontFamily: "monospace" }}>{(64 / Re).toPrecision(8)}</Table.Td>
+                <Table.Td style={{ textAlign: "right", fontFamily: "monospace" }}>{(f * Re).toPrecision(8)}</Table.Td>
+                <Table.Td style={{ textAlign: "right", fontFamily: "monospace" }}>{valAt(c, slopes, Re).toFixed(4)}</Table.Td>
+              </Table.Tr>
+            );
+          })}
+        </Table.Tbody>
+      </Tbl>
+      <Text size="sm">
+        The engine's value equals 64/Re and the product f Re is the constant 64, to the
+        digits printed; roughness plays no part (the Colebrook column at eps/D = 0 and the
+        Churchill column agree).
+      </Text>
+    </Example>
+  );
+}
+
+// ---- Example 4: fully rough flow ------------------------------------------------------
+
+export function RoughExample({ moody }: { moody: SweepTable }): JSX.Element {
+  const rough = [1e-3, 1e-2];
+  const Res = [1e5, 1e6, 1e7, 1e8];
+  const data = useMemo(() => rough.map((e) => {
+    const c = curveOf(moody, "relRough", e, "f_Colebrook", "in_Colebrook");
+    return { e, c, s: localSlope(c.Re, c.y, regimeSplit(c)) };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }), [moody]);
+  return (
+    <Example n={4} title="Friction factor of a rough pipe at high Reynolds number" origin={["engine", "page"]}
+      originNote="f is the engine's Colebrook column; the slope and the change from the previous Re are taken in the chapter">
+      <Tbl>
+        <Table.Thead>
+          <Table.Tr>
+            <Table.Th>eps/D</Table.Th>
+            <Table.Th>Re</Table.Th>
+            <Table.Th style={{ textAlign: "right" }}>f, engine</Table.Th>
+            <Table.Th style={{ textAlign: "right" }}>change from the previous row</Table.Th>
+            <Table.Th style={{ textAlign: "right" }}>local slope</Table.Th>
+          </Table.Tr>
+        </Table.Thead>
+        <Table.Tbody>
+          {data.flatMap(({ e, c, s }) => Res.map((Re, k) => {
+            const f = valAt(c, c.y, Re);
+            const fPrev = k > 0 ? valAt(c, c.y, Res[k - 1]!) : NaN;
+            return (
+              <Table.Tr key={`${e}-${Re}`}>
+                <Table.Td>{fmtSig(e, 2)}</Table.Td>
+                <Table.Td>{fmtRe(Re)}</Table.Td>
+                <Table.Td style={{ textAlign: "right", fontFamily: "monospace" }}>{f.toFixed(6)}</Table.Td>
+                <Table.Td style={{ textAlign: "right", fontFamily: "monospace" }}>
+                  {k > 0 ? `${(100 * (f / fPrev - 1)).toFixed(2)} %` : "–"}
+                </Table.Td>
+                <Table.Td style={{ textAlign: "right", fontFamily: "monospace" }}>{valAt(c, s, Re).toFixed(5)}</Table.Td>
+              </Table.Tr>
+            );
+          }))}
+        </Table.Tbody>
+      </Tbl>
+      <Text size="sm">
+        Each decade of Re changes f by less than the previous one did, and the local slope
+        tends to zero: the friction factor depends on eps/D alone.
+      </Text>
+    </Example>
+  );
+}
+
+// ---- Example 7: the flat-plate Nusselt number, arithmetic ----------------------------------
+
+const FLAT_PLATE_COEFF = 0.332;
+
+export function BoundaryLayerExample(): JSX.Element {
+  const Rex = 1e5;
+  return (
+    <Example n={7} title="Laminar flat-plate Nusselt number" origin={["page", "assumption"]}
+      originNote="arithmetic of the relation of the section; the engine carries no flat-plate correlation">
+      <Tbl>
+        <Table.Thead>
+          <Table.Tr>
+            <Table.Th>Re_x</Table.Th>
+            <Table.Th>Pr</Table.Th>
+            <Table.Th style={{ textAlign: "right" }}>Nu_x = 0.332 Re_x^(1/2) Pr^(1/3)</Table.Th>
+          </Table.Tr>
+        </Table.Thead>
+        <Table.Tbody>
+          {[0.7, 7, 70].map((Pr) => (
+            <Table.Tr key={Pr}>
+              <Table.Td>{fmtRe(Rex)}</Table.Td>
+              <Table.Td>{Pr}</Table.Td>
+              <Table.Td style={{ textAlign: "right", fontFamily: "monospace" }}>
+                {(FLAT_PLATE_COEFF * Math.sqrt(Rex) * Pr ** (1 / 3)).toFixed(1)}
+              </Table.Td>
+            </Table.Tr>
+          ))}
+        </Table.Tbody>
+      </Tbl>
+      <Text size="sm">
+        A hundredfold change of Pr changes Nu_x by a factor of 100^(1/3), 4.64, and a
+        hundredfold change of Re_x by a factor of 10: the exponents are those of the
+        scaling argument, and the coefficient 0.332 is the one of the similarity
+        solution at Pr = 1.  The values hold for the laminar plate with uniform wall
+        temperature; they are not comparable with the pipe correlations of Examples 8
+        to 10, whose length scale is the diameter.
+      </Text>
+    </Example>
+  );
+}
+
+// ---- Example 11: critical Reynolds numbers against the engine's band --------------------------
+
+export function CriticalExample({ moody }: { moody: SweepTable }): JSX.Element {
+  const c = useMemo(() => curveOf(moody, "relRough", 0, "f_Colebrook", "in_Colebrook"), [moody]);
+  const firstOf = (g: string): number => c.Re[c.regime.indexOf(g)] ?? NaN;
+  const lastBefore = (g: string): number => {
+    const i = c.regime.indexOf(g);
+    return i > 0 ? c.Re[i - 1]! : NaN;
+  };
+  return (
+    <Example n={11} title="Critical Reynolds numbers against the engine's band" origin={["reference", "engine"]}
+      originNote="the figures are those of the sources listed after the example; the grid points are the engine's regime column">
+      <Tbl>
+        <Table.Thead>
+          <Table.Tr>
+            <Table.Th style={{ textAlign: "right" }}>Re</Table.Th>
+            <Table.Th>what was reported</Table.Th>
+            <Table.Th>by whom</Table.Th>
+          </Table.Tr>
+        </Table.Thead>
+        <Table.Tbody>
+          {CRITICAL_RE.map((r) => (
+            <Table.Tr key={`${r.value}-${r.what}`}>
+              <Table.Td style={{ textAlign: "right", fontFamily: "monospace" }}>{r.value}</Table.Td>
+              <Table.Td>{r.what}</Table.Td>
+              <Table.Td>{r.who}</Table.Td>
+            </Table.Tr>
+          ))}
+        </Table.Tbody>
+      </Tbl>
+      <Text size="sm">
+        The engine's regime column names the flow laminar up to the grid point Re ={" "}
+        {fmtSig(lastBefore("transition"), 4)} and transitional from Re = {fmtSig(firstOf("transition"), 4)}, and turbulent
+        from Re = {fmtSig(firstOf("turbulent"), 4)} (the declared limits are 2300 and 4000, between grid points).
+        The lower critical values of the measurements, 2020 to 2060, lie below the engine's
+        laminar limit, and the upper value, 13 000, above its turbulent limit: the band is the
+        range in which the state depends on the disturbances, and its edges are conventions.
+      </Text>
+    </Example>
+  );
+}
 
 type FitCurveId = "colebrook" | "gnielinski";
 
-export function PracticePage({ moody, nusselt }: { moody: SweepTable; nusselt: SweepTable }): JSX.Element {
-  const keys = useMemo(() => keysOf(moody, "relRough"), [moody]);
+export function FitExample({ moody, nusselt }: { moody: SweepTable; nusselt: SweepTable }): JSX.Element {
   const prs = useMemo(() => keysOf(nusselt, "Pr"), [nusselt]);
-
   // ---- (a) one decade, one power law
   const [which, setWhich] = useState<FitCurveId>("colebrook");
   const pr = prs.includes(7) ? 7 : (prs[0] ?? 7);
@@ -761,47 +939,9 @@ export function PracticePage({ moody, nusselt }: { moody: SweepTable; nusselt: S
     return out;
   }, [win, lastStart]);
   const yName = which === "colebrook" ? "f" : "Nu";
-
-  // ---- (b) the blend of asymptotes
-  const [eps, setEps] = useState(1e-3);
-  const e = keys.includes(eps) ? eps : (keys[0] ?? 0);
-  const [n, setN] = useState(12);
-  const ch = useMemo(() => ({
-    f: curveOf(moody, "relRough", e, "f_Churchill"),
-    fL: curveOf(moody, "relRough", e, "fL_Churchill"),
-    fT: curveOf(moody, "relRough", e, "fT_Churchill"),
-  }), [moody, e]);
-  const blendN = ch.f.Re.map((_, i) => blend(ch.fL.y[i]!, ch.fT.y[i]!, n));
-  const maxDev = (yy: readonly number[]) => yy.reduce((m, v, i) => Math.max(m, Math.abs(v / ch.f.y[i]! - 1)), 0);
-  const dev12 = useMemo(() => maxDev(ch.f.Re.map((_, i) => blend(ch.fL.y[i]!, ch.fT.y[i]!, 12))),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [ch]);
-  const devN = maxDev(blendN);
-
-  // ---- (c) the transition zone -- its own roughness, smooth by default, so
-  //  Blasius (which carries no roughness term) is asked a question it can
-  //  answer and the spread is about the transition, not about Blasius.
-  const [epsT, setEpsT] = useState(0);
-  const eT = keys.includes(epsT) ? epsT : (keys[0] ?? 0);
-  const fNames = useMemo(() => moody.cols.filter((c) => c.startsWith("f_")).map((c) => c.slice(2)), [moody]);
-  const spread = useMemo(() => {
-    const fc = fNames.map((nm) => curveOf(moody, "relRough", eT, `f_${nm}`, `in_${nm}`));
-    const nc = TUBE_NU.map((nm) => curveOf(nusselt, "Pr", pr, `Nu_${nm}`, `in_${nm}`));
-    const sp = (cs: Curve[]) => cs[0]!.Re.map((_, i) => {
-      const v = cs.map((c) => c.y[i]!);
-      return (Math.max(...v) - Math.min(...v)) / Math.min(...v);
-    });
-    return { fc, nc, sf: sp(fc), sn: sp(nc) };
-  }, [moody, nusselt, fNames, eT, pr]);
-  const rows = spread.fc[0]!.Re.map((Re, i) => ({ Re, i }))
-    .filter(({ Re }) => Re >= 1e3 * (1 - 1e-9) && Re <= 1.6e4 && Math.abs(Math.log10(Re) * 10
-      - Math.round(Math.log10(Re) * 10)) < 1e-6);
-
   return (
-    <Stack gap="md">
-      {step(12)}
-      <Panel title="one decade, one power law" origin={["engine", "page"]}
-        originNote="the engine's sweep, fitted on this page">
+    <Example n={8} title="Power law fitted over one decade of the engine's curve" origin={["engine", "page"]}
+      originNote="the engine's sweep, fitted in the chapter">
         <SegmentedControl size="xs" value={which}
           onChange={(v) => { setWhich(v as FitCurveId); setI0(null); }}
           data={[{ value: "colebrook", label: "Colebrook, smooth pipe" },
@@ -825,9 +965,9 @@ export function PracticePage({ moody, nusselt }: { moody: SweepTable; nusselt: S
           bands={[{ x0: a, x1: 10 * a, label: "fitted decade" }]}
           series={[
             { label: which === "colebrook" ? "Colebrook (engine)" : "Gnielinski (engine)",
-              x: win.Re, y: win.y, color: SLOT[0] },
+              x: win.Re, y: win.y, color: slot(0) },
             { label: "power law fitted on one decade", x: win.Re,
-              y: win.Re.map((r) => fit.C * r ** fit.m), color: SLOT[1], dash: "6 4" },
+              y: win.Re.map((r) => fit.C * r ** fit.m), color: slot(1), dash: "6 4" },
           ]} />
         <Box style={{ overflowX: "auto" }}>
           <Table withTableBorder fz="xs" style={{ width: "auto" }}>
@@ -852,14 +992,32 @@ export function PracticePage({ moody, nusselt }: { moody: SweepTable; nusselt: S
           </Table>
         </Box>
         <Text size="xs" c="dimmed">
-          Least squares of ln {yName} on ln Re over the grid points of the decade, computed on
-          the page; only points inside the correlation&apos;s own window are used.
+          Least squares of ln {yName} on ln Re over the grid points of the decade, computed in
+          the chapter; only points inside the correlation&apos;s own window are used.
         </Text>
-      </Panel>
+    </Example>
+  );
+}
 
-      {step(13)}
-      <Panel title="Churchill's expression as a blend of its two asymptotes" origin={["engine", "page", "assumption"]}
-        originNote="the asymptotes and f are the engine's; the blend at your n is this page's">
+export function BlendExample({ moody }: { moody: SweepTable }): JSX.Element {
+  const keys = useMemo(() => keysOf(moody, "relRough"), [moody]);
+  const [eps, setEps] = useState(1e-3);
+  const e = keys.includes(eps) ? eps : (keys[0] ?? 0);
+  const [n, setN] = useState(12);
+  const ch = useMemo(() => ({
+    f: curveOf(moody, "relRough", e, "f_Churchill"),
+    fL: curveOf(moody, "relRough", e, "fL_Churchill"),
+    fT: curveOf(moody, "relRough", e, "fT_Churchill"),
+  }), [moody, e]);
+  const blendN = ch.f.Re.map((_, i) => blend(ch.fL.y[i]!, ch.fT.y[i]!, n));
+  const maxDev = (yy: readonly number[]) => yy.reduce((m, v, i) => Math.max(m, Math.abs(v / ch.f.y[i]! - 1)), 0);
+  const dev12 = useMemo(() => maxDev(ch.f.Re.map((_, i) => blend(ch.fL.y[i]!, ch.fT.y[i]!, 12))),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [ch]);
+  const devN = maxDev(blendN);
+  return (
+    <Example n={9} title="Churchill's expression as a blend of its two asymptotes" origin={["engine", "page", "assumption"]}
+      originNote="the asymptotes and f are the engine's; the blend at the exponent set with the control is computed in the chapter">
         <RoughnessPicker keys={keys} value={e} onChange={setEps} />
         <LabeledSlider label={<>blending exponent <Tex src="n" mode="inline" /></>} value={n}
           min={1} max={30} step={1} onChange={setN} show={String(n)} />
@@ -871,31 +1029,51 @@ export function PracticePage({ moody, nusselt }: { moody: SweepTable; nusselt: S
         </Group>
         <CurvePlot xLabel="Re" yLabel="f (Darcy)" yDomain={[1e-3, 1]} bands={[TRANSITION_BAND]}
           series={[
-            { label: "laminar asymptote 64/Re", x: ch.fL.Re, y: ch.fL.y, color: SLOT[2], dash: "4 4" },
-            { label: "turbulent branch f_t", x: ch.fT.Re, y: ch.fT.y, color: SLOT[3], dash: "4 4" },
-            { label: "Churchill f (engine)", x: ch.f.Re, y: ch.f.y, color: CORR_COLOR.Churchill! },
-            { label: `blend at n = ${n}`, x: ch.f.Re, y: blendN, color: SLOT[0], width: 1.5 },
+            { label: "laminar asymptote 64/Re", x: ch.fL.Re, y: ch.fL.y, color: slot(2), dash: "4 4" },
+            { label: "turbulent branch f_t", x: ch.fT.Re, y: ch.fT.y, color: slot(3), dash: "4 4" },
+            { label: "Churchill f (engine)", x: ch.f.Re, y: ch.f.y, color: slot(1) },
+            { label: `blend at n = ${n}`, x: ch.f.Re, y: blendN, color: slot(0), width: 1.5 },
           ]} />
         <Text size="xs" c="dimmed">
           The two asymptotes and Churchill&apos;s f are the engine&apos;s (columns
-          fL_Churchill, fT_Churchill, f_Churchill); the blend is computed on the page from the
+          fL_Churchill, fT_Churchill, f_Churchill); the blend is computed in the chapter from the
           two asymptotes alone. Inside the shaded band every n draws a smooth curve and none
           of them is the friction factor of a real pipe: the blend is an interpolation that
           keeps a solver continuous, not a model of the transition.
         </Text>
-      </Panel>
+    </Example>
+  );
+}
 
-      {step(14)}
-      <Panel title="the transition band: the correlations disagree, and Re does not decide the regime"
-        origin={["engine", "page"]}
-        originNote="the correlations are the engine's sweep; the spread is computed on this page">
+export function SpreadExample({ moody, nusselt }: { moody: SweepTable; nusselt: SweepTable }): JSX.Element {
+  const keys = useMemo(() => keysOf(moody, "relRough"), [moody]);
+  const prs = useMemo(() => keysOf(nusselt, "Pr"), [nusselt]);
+  const pr = prs.includes(7) ? 7 : (prs[0] ?? 7);
+  const [epsT, setEpsT] = useState(0);
+  const eT = keys.includes(epsT) ? epsT : (keys[0] ?? 0);
+  const fNames = useMemo(() => moody.cols.filter((c) => c.startsWith("f_")).map((c) => c.slice(2)), [moody]);
+  const spread = useMemo(() => {
+    const fc = fNames.map((nm) => curveOf(moody, "relRough", eT, `f_${nm}`, `in_${nm}`));
+    const nc = TUBE_NU.map((nm) => curveOf(nusselt, "Pr", pr, `Nu_${nm}`, `in_${nm}`));
+    const sp = (cs: Curve[]) => cs[0]!.Re.map((_, i) => {
+      const v = cs.map((c) => c.y[i]!);
+      return (Math.max(...v) - Math.min(...v)) / Math.min(...v);
+    });
+    return { fc, nc, sf: sp(fc), sn: sp(nc) };
+  }, [moody, nusselt, fNames, eT, pr]);
+  const rows = spread.fc[0]!.Re.map((Re, i) => ({ Re, i }))
+    .filter(({ Re }) => Re >= 1e3 * (1 - 1e-9) && Re <= 1.6e4 && Math.abs(Math.log10(Re) * 10
+      - Math.round(Math.log10(Re) * 10)) < 1e-6);
+  return (
+    <Example n={10} title="Spread of the correlations in the transition band" origin={["engine", "page"]}
+      originNote="the correlations are the engine's sweep; the spread is computed in the chapter">
         <RoughnessPicker keys={keys} value={eT} onChange={setEpsT} />
         <CurvePlot xLabel="Re" yLabel="spread s (0.1 = 10 %)" yLog={false} height={240}
           xDomain={[1e3, 1e5]} bands={[TRANSITION_BAND]}
           series={[
-            { label: `friction, ε/D = ${fmtSig(eT, 2)}`, x: spread.fc[0]!.Re, y: spread.sf, color: SLOT[0] },
+            { label: `friction, ε/D = ${fmtSig(eT, 2)}`, x: spread.fc[0]!.Re, y: spread.sf, color: slot(0) },
             { label: `Nusselt (tube-side), Pr = ${fmtSig(pr, 2)}`, x: spread.nc[0]!.Re, y: spread.sn,
-              color: SLOT[1] },
+              color: slot(1) },
           ]} />
         <Box style={{ overflowX: "auto" }}>
           <Table withTableBorder fz="xs" style={{ width: "auto" }}>
@@ -929,37 +1107,20 @@ export function PracticePage({ moody, nusselt }: { moody: SweepTable; nusselt: S
           † the engine flags the point as outside that correlation&apos;s own window (below
           2300 a substituted laminar law, or an extrapolation; Blasius at any ε/D above zero,
           because it has no roughness term). The Nusselt spread is Gnielinski against
-          Dittus-Boelter only -- Kern is a shell-side correlation and is left out. A row
+          Dittus-Boelter only; Kern is a shell-side correlation and is left out. A row
           inside the band is what each correlation returns there, not what a pipe at that Re
           does: the regime itself is not determined by Re in the band.
         </Text>
         <EngineSource />
-      </Panel>
-
-      {step(15)}
-      <Box>
-        <Title order={5}>Sources of step 15, and how each was read</Title>
-        {SIMPLICITY_SOURCES.map((s) => (
-          <Box key={s.id} mt={6}>
-            <Text size="sm">{s.cite}</Text>
-            <Text size="xs" c="dimmed">{s.used}</Text>
-          </Box>
-        ))}
-      </Box>
-    </Stack>
+    </Example>
   );
 }
 
-// ---- the page ------------------------------------------------------------------------------
-
-const step = lessonStepper(SIMPLICITY_STEPS);
+// ---- the chapter ---------------------------------------------------------------------------
 
 export function CorrelationSimplicityTool(): JSX.Element {
-  const [page, setPage] = useState<PageId>("dims");
-  //  The engine run starts the first time a page needs it, and is kept.
-  const [started, setStarted] = useState(false);
-  useEffect(() => { if (NEEDS_ENGINE.has(page)) setStarted(true); }, [page]);
-  const run = useMethodRun(started ? SIMPLICITY_WITNESS : null, [], "", "choupoProps");
+  //  The engine run starts at once: the figure is drawn from it.
+  const run = useMethodRun(SIMPLICITY_WITNESS, [], "", "choupoProps");
   const moody = useMemo(() => parseSweepCsv(run.result?.csvFiles?.[MOODY_CSV] ?? ""), [run.result]);
   const nusselt = useMemo(() => parseSweepCsv(run.result?.csvFiles?.[NUSSELT_CSV] ?? ""), [run.result]);
   const ready = moody.rows.length > 0 && nusselt.rows.length > 0;
@@ -976,51 +1137,71 @@ export function CorrelationSimplicityTool(): JSX.Element {
       return (
         <Group gap={8}>
           <Loader size="xs" />
-          <Text size="sm" c="dimmed">
-            running {SIMPLICITY_WITNESS} with choupoProps in your browser…
-          </Text>
+          <Text size="sm" c="dimmed">running {SIMPLICITY_WITNESS} with choupoProps in the browser…</Text>
         </Group>
       );
     }
     return body();
   };
 
-  return (
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-      <Stack gap="md" style={{ maxWidth: 980, margin: "0 auto" }}>
-        <Box>
-          <Title order={3}>Why engineering correlations are simple</Title>
-          <Text size="sm" c="dimmed" mt={4}>
-            From dimensional analysis to master and slave scales. The Buckingham Π theorem
-            reduces the number of variables, but the function it leaves is arbitrary; that
-            correlations end up with few groups and very simple formulas that fit to a design
-            tolerance comes from somewhere else -- from asymptotic regimes, from the separation
-            of scales, and from the narrow range a correlation is fitted over.
-          </Text>
-        </Box>
-        <Alert color="gray" variant="light" title="Synthetic data, said plainly">
-          <Text size="sm">
-            The curves on pages 2, 3 and 5 are the engine&apos;s own friction-factor and
-            Nusselt correlations, evaluated by the engine on a grid. They stand in for the
-            truth a student differentiates and fits: no measurement enters this
-            page.
-          </Text>
-        </Alert>
-        <SegmentedControl fullWidth value={page} onChange={(v) => setPage(v as PageId)} data={PAGES} />
-        {page === "dims" && <DimensionalPage />}
-        {page === "pi" && engineGate(() => <PiPage moody={moody} />)}
-        {page === "asym" && engineGate(() => <AsymptotesPage moody={moody} />)}
-        {page === "slave" && <SlavePage />}
-        {page === "practice" && engineGate(() => <PracticePage moody={moody} nusselt={nusselt} />)}
-        {run.busy && page !== "dims" && page !== "slave" && ready && (
-          <Text size="xs" c="dimmed">re-running…</Text>
-        )}
-        <LessonQuiz title="Check your understanding (all five pages)"
-          questions={SIMPLICITY_QUIZ} lesson={SIMPLICITY_STEPS} />
-        <LessonLimits limits={SIMPLICITY_LIMITS} />
+  const bench = (node: ReactNode): Piece => ({ kind: "bench", node });
+  const titleOf = (n: number): string => SIMPLICITY_STEPS.find((s) => s.n === n)!.title;
+  const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
+    ({ id, title: titleOf(n), pieces: [{ kind: "step", n }, ...after] });
+  const gated = (fn: () => JSX.Element): Piece => bench(engineGate(fn));
 
-        <LessonReferences tool="correlation-simplicity" />
-      </Stack>
+  const sources = (
+    <Box>
+      <Title order={5}>{SIMPLICITY_SOURCES_HEADING}</Title>
+      {SIMPLICITY_SOURCES.map((s) => (
+        <Box key={s.id} mt={6}>
+          <Text size="sm">{s.cite}</Text>
+          <Text size="xs" c="dimmed">{s.used}</Text>
+        </Box>
+      ))}
     </Box>
   );
+
+  const blocks: LessonBlock[] = [
+    section("pi-theorem", 1),
+    section("null-space", 2, bench(<DimensionalExample />)),
+    section("non-uniqueness", 3),
+    section("reduction", 4),
+    section("unspecified-function", 5, gated(() => <RippleExample moody={moody} />)),
+    section("laminar", 6, gated(() => <LaminarExample moody={moody} />)),
+    section("fully-rough", 7, gated(() => <RoughExample moody={moody} />)),
+    section("smooth-turbulent", 8, gated(() => <SlopeExample moody={moody} />)),
+    section("slaving", 9, bench(<HakenExample />)),
+    section("scale-separation", 10),
+    section("boundary-layer", 11, bench(<BoundaryLayerExample />)),
+    section("power-law", 12, gated(() => <FitExample moody={moody} nusselt={nusselt} />)),
+    section("blend", 13, gated(() => <BlendExample moody={moody} />)),
+    section("transition-band", 14, gated(() => <SpreadExample moody={moody} nusselt={nusselt} />)),
+    section("critical-reynolds", 15, gated(() => <CriticalExample moody={moody} />), bench(sources)),
+  ];
+
+  const f5 = ready ? valAt(curveOf(moody, "relRough", 1e-3, "f_Colebrook"), curveOf(moody, "relRough", 1e-3, "f_Colebrook").y, 1e5) : NaN;
+  const doc: LessonDoc = {
+    form: "handbook",
+    title: "Dimensional analysis and the form of engineering correlations",
+    question: SIMPLICITY_OPENING,
+    openingNumber: (
+      <Group gap={8} wrap="wrap" align="center" data-opening-number="">
+        <Text size="sm">
+          {ready
+            ? `Engine run: Colebrook f = ${fmtSig(f5, 5)} at Re = 1e5 and eps/D = 1e-3.`
+            : "Engine run: evaluating the friction and Nusselt sweeps…"}
+        </Text>
+        <OriginMark of="engine" note="the engine's run of the sweep case in this browser" />
+      </Group>
+    ),
+    steps: SIMPLICITY_STEPS, quiz: SIMPLICITY_QUIZ, limits: SIMPLICITY_LIMITS,
+    blocks,
+  };
+  return (
+    <LessonDocument tool="correlation-simplicity" doc={doc}
+      alerts={engineGate(() => <MoodyFigure moody={moody} />)} />
+  );
 }
+
+export default CorrelationSimplicityTool;

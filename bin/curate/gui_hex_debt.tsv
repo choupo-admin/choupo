@@ -60,8 +60,6 @@ gui/src/ui/methods/ChromatographyTool.tsx	2
 gui/src/ui/methods/ColumnControlTool.tsx	10
 gui/src/ui/methods/ColumnDesignTool.tsx	7
 gui/src/ui/methods/ColumnNetworkTool.tsx	5
-gui/src/ui/methods/CorrelationSimplicityTool.tsx	8
-gui/src/ui/methods/DemandForecastTool.tsx	3
 gui/src/ui/methods/DryerArrangements.tsx	3
 gui/src/ui/methods/DryingCards.tsx	17
 gui/src/ui/methods/DryingCurveTool.tsx	7
@@ -85,7 +83,6 @@ gui/src/ui/methods/LubScaleupTool.tsx	2
 gui/src/ui/methods/MerkelTool.tsx	6
 gui/src/ui/methods/MethaneAssemblyTool.tsx	6
 gui/src/ui/methods/OneFluxManyUnitsTool.tsx	5
-gui/src/ui/methods/PatentExpiryTool.tsx	2
 gui/src/ui/methods/PinchCompositeTool.tsx	4
 gui/src/ui/methods/PumpSystemTool.tsx	3
 gui/src/ui/methods/RayleighTool.tsx	5

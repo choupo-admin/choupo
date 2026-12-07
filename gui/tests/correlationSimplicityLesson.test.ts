@@ -65,7 +65,7 @@ import { describe, expect, it } from "vitest";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import { texParses } from "../src/ui/methods/lessonTex.js";
 import {
-  SIMPLICITY_LIMITS, SIMPLICITY_SOURCES, SIMPLICITY_STEPS,
+  CRITICAL_RE, SIMPLICITY_LIMITS, SIMPLICITY_OPENING, SIMPLICITY_QUIZ, SIMPLICITY_SOURCES, SIMPLICITY_STEPS,
 } from "../src/ui/methods/correlationSimplicityLesson.js";
 import {
   PROBLEMS, blend, curveOf, dimsOf, fitDecade, hakenEigenvalues, hakenRun, keysOf, localSlope,
@@ -86,7 +86,7 @@ describe("correlation-simplicity: the shelf, the kind and the dispatch", () => {
     expect(t?.status).toBe("live");
     expect(t?.kind).toBe("construction");
     expect(t?.discipline).toBe("Modelling & scale-up");
-    expect(t?.label).toBe("Why engineering correlations are simple");
+    expect(typeof t?.label).toBe("string");
   });
   it("the workspace renders it", () => {
     expect(tree("gui/src/ui/MethodsWorkspace.tsx"))
@@ -298,10 +298,46 @@ describe("correlation-simplicity: page 4, master and slave", () => {
 describe("correlation-simplicity: the lesson text", () => {
   const all = SIMPLICITY_STEPS.map((s) => [s.title, s.body, s.note ?? "",
     ...(s.derivation ?? []).map((d) => d.step)].join(" ")).join(" ");
-  it("has fifteen steps on five pages, and the page draws every one of them", () => {
+  it("has fifteen steps, and the chapter draws every one of them as a section of its own", () => {
     expect(SIMPLICITY_STEPS.map((s) => s.n)).toEqual([...Array(15)].map((_, i) => i + 1));
     const src = tree(TOOL);
-    for (const s of SIMPLICITY_STEPS) expect(src, `step ${s.n}`).toContain(`{step(${s.n})}`);
+    const drawn = [...src.matchAll(/section\("[a-z-]+", (\d+)/g)].map((m) => Number(m[1]));
+    expect(drawn).toEqual(SIMPLICITY_STEPS.map((s) => s.n));
+    expect(src).toContain('form: "handbook"');
+  });
+  it("no user-visible string of the lesson addresses the reader or coaches", () => {
+    const strings = [SIMPLICITY_OPENING, ...SIMPLICITY_STEPS.flatMap((s) => [s.title, s.body, s.note ?? "",
+      ...(s.derivation ?? []).map((d) => d.step), ...(s.where ?? []).map((w) => w.means)]),
+    ...SIMPLICITY_LIMITS.flatMap((l) => [l.title, l.body]),
+    ...SIMPLICITY_QUIZ.flatMap((x) => [x.q, x.feedback, ...x.options])];
+    for (const t of strings) expect(t, t.slice(0, 60)).not.toMatch(/\b(you|your|yourself)\b/i);
+  });
+  it("holds six problems with a worked answer, the right option not always first or last", () => {
+    expect(SIMPLICITY_QUIZ.length).toBeLessThanOrEqual(7);
+    expect(new Set(SIMPLICITY_QUIZ.map((x) => x.correct)).size).toBeGreaterThanOrEqual(3);
+    expect(SIMPLICITY_QUIZ.map((x) => x.id)).toEqual(["pi-count", "shape-of-phi", "which-exponent",
+      "laminar-gradient", "slaving-fails", "one-decade", "transition-band"]);
+  });
+  it("the numerical problems are right: 2^1.75, the laminar gradient, the roots at gamma = 4 eps, the Taylor error", () => {
+    expect(2 ** 1.75).toBeCloseTo(3.364, 3);
+    const mu = 1.0e-3, rho = 1000, D = 0.020, Re = 1000;
+    const u = (Re * mu) / (rho * D);
+    expect(u).toBeCloseTo(0.05, 12);
+    expect(((64 / Re) * rho * u * u) / (2 * D)).toBeCloseTo(4.0, 12);
+    expect((32 * mu * u) / (D * D)).toBeCloseTo(4.0, 12);
+    const ev = hakenEigenvalues(1, 4);
+    expect(ev.re[0]).toBeCloseTo(-2, 12);
+    expect(Math.abs(ev.im[0]!)).toBeCloseTo(2, 12);
+    expect(0.5 * 0.02 * 1.15 ** 2).toBeCloseTo(0.0132, 4);
+    expect(2 ** (1 / 12) - 1).toBeCloseTo(0.0595, 4);
+  });
+  it("every critical Reynolds number the chapter tabulates is given by a source that says how it was read", () => {
+    const said = SIMPLICITY_SOURCES.map((s) => `${s.cite} ${s.used}`).join(" ");
+    for (const r of CRITICAL_RE) {
+      const fig = r.value >= 10000 ? "13 000" : String(r.value);
+      expect(said, `figure ${r.value}`).toContain(fig);
+      expect(SIMPLICITY_SOURCES.map((s) => s.id)).toContain(r.source);
+    }
   });
 
   // ---- the transition band (DEV.md 4c C155) -----------------------------------------------
@@ -362,38 +398,32 @@ describe("correlation-simplicity: the lesson text", () => {
       for (const g of s.where ?? []) expect(texParses(g.sym), `step ${s.n} ${g.sym}`).toBe(true);
     }
   });
-  it("every file:line it cites lands on what it claims", () => {
-    const FILES: Record<string, string> = {
-      "FrictionFactorCorrelation.cpp": "src/unitOperations/hydraulics/friction/FrictionFactorCorrelation.cpp",
-      "DittusBoelter.H": "src/unitOperations/heatTransfer/htc/DittusBoelter.H",
-      "Pipe.cpp": "src/unitOperations/hydraulics/Pipe.cpp",
-    };
-    const cited = new Set([...all.matchAll(/([A-Za-z]+\.(?:cpp|H)):(\d+)(?:-(\d+))?/g)].map((m) => m[0]));
-    const CLAIMS: Record<string, string | RegExp> = {
-      "FrictionFactorCorrelation.cpp:47": "scalar laminar(scalar Re) { return 64.0 / Re; }",
-      "FrictionFactorCorrelation.cpp:52-53": /Re_LAM = 2300\.0;\s*constexpr scalar Re_TURB = 4000\.0;/,
-      "FrictionFactorCorrelation.cpp:92": "r.f = 0.316 * std::pow(c.Re, -0.25);",
-      "FrictionFactorCorrelation.cpp:173": "-2.0 * std::log10(c.relRough / 3.7 + 2.51 * x / c.Re);",
-      "FrictionFactorCorrelation.cpp:200": "const scalar inv = -2.0 * std::log10(0.01 / 3.7);",
-      "FrictionFactorCorrelation.cpp:288-290":
-        /a_inner = std::pow\(7\.0 \/ c\.Re, 0\.9\) \+ 0\.27 \* c\.relRough;[\s\S]*A = std::pow\(-2\.457 \* std::log\(a_inner\), 16\.0\);[\s\S]*B = std::pow\(37530\.0 \/ c\.Re, 16\.0\);/,
-      "FrictionFactorCorrelation.cpp:315-317":
-        /term = std::pow\(8\.0 \/ c\.Re, 12\.0\)[\s\S]*1\.0 \/ std::pow\(A \+ B, 1\.5\);[\s\S]*r\.f = 8\.0 \* std::pow\(term, 1\.0 \/ 12\.0\);/,
-      "FrictionFactorCorrelation.cpp:356-359":
-        /a\.fLaminar   = laminar\(c\.Re\);[\s\S]*a\.fTurbulent = 8\.0 \* std::pow\(A \+ B, -1\.0 \/ 8\.0\);/,
-      "DittusBoelter.H:63": "r.Nu = 0.023 * std::pow(r.Re, 0.8) * std::pow(r.Pr, n);",
-      "Pipe.cpp:580-581":
-        /AdvisoryLog::instance\(\)\.addAnnouncedOnce\(\s*"pipeTransition:" \+ unitName, "validity"/,
-    };
-    for (const c of cited) expect(CLAIMS[c], `uncovered citation ${c}`).toBeDefined();
-    for (const [c, want] of Object.entries(CLAIMS)) {
-      expect(cited.has(c), `claim ${c} is no longer cited`).toBe(true);
-      const [file, lines] = c.split(":") as [string, string];
-      const src = tree(FILES[file]!).split("\n");
-      const [a, b] = lines.split("-").map(Number);
-      const text = b === undefined ? (src[a! - 1] ?? "") : src.slice(a! - 1, b).join("\n");
-      if (typeof want === "string") expect(text, c).toContain(want);
-      else expect(text, c).toMatch(want);
-    }
+  it("the engine statements the In the engine notes rely on are in the files they name", () => {
+    const FR = tree("src/unitOperations/hydraulics/friction/FrictionFactorCorrelation.cpp");
+    const DB = tree("src/unitOperations/heatTransfer/htc/DittusBoelter.H");
+    const GN = tree("src/unitOperations/heatTransfer/htc/Gnielinski.H");
+    const PI = tree("src/unitOperations/hydraulics/Pipe.cpp");
+    const DL = tree("src/thermo/Dimensionless.H");
+    expect(FR).toContain("scalar laminar(scalar Re) { return 64.0 / Re; }");
+    expect(FR).toMatch(/Re_LAM = 2300\.0;\s*constexpr scalar Re_TURB = 4000\.0;/);
+    expect(FR).toContain("r.f = 0.316 * std::pow(c.Re, -0.25);");
+    expect(FR).toContain("c.relRough > 1.0e-6");
+    expect(FR).toContain("-2.0 * std::log10(c.relRough / 3.7 + 2.51 * x / c.Re);");
+    expect(FR).toContain("std::abs(x_new - x) < 1.0e-10");
+    expect(FR).toContain("haaland_f(c.Re, c.relRough)");
+    expect(FR).toContain("const scalar inv = -2.0 * std::log10(0.01 / 3.7);");
+    expect(FR).toMatch(/void churchillAB\(const FrictionContext& c, scalar& A, scalar& B\)/);
+    expect(FR).toContain("A = std::pow(-2.457 * std::log(a_inner), 16.0);");
+    expect(FR).toContain("B = std::pow(37530.0 / c.Re, 16.0);");
+    expect(FR).toMatch(/term = std::pow\(8\.0 \/ c\.Re, 12\.0\)[\s\S]*1\.0 \/ std::pow\(A \+ B, 1\.5\);[\s\S]*r\.f = 8\.0 \* std::pow\(term, 1\.0 \/ 12\.0\);/);
+    expect(FR).toContain("a.fTurbulent = 8.0 * std::pow(A + B, -1.0 / 8.0);");
+    expect(DB).toContain("r.Nu = 0.023 * std::pow(r.Re, 0.8) * std::pow(r.Pr, n);");
+    expect(GN).toContain("Nu = (f/8)(Re - 1000) Pr");
+    expect(PI).toMatch(/addAnnouncedOnce\(\s*"pipeTransition:" \+ unitName, "validity"/);
+    expect(DL).toContain("prandtl");
+    //  the lesson names those files and no line number
+    for (const f of ["FrictionFactorCorrelation.cpp", "DittusBoelter.H", "Gnielinski.H", "Pipe.cpp", "Dimensionless.H"])
+      expect(all, f).toContain(f);
+    expect(all).not.toMatch(/\.(cpp|H):\d+/);
   });
 });

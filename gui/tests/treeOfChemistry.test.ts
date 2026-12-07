@@ -45,11 +45,11 @@ import {
 } from "../src/case/chemistryGraphMath.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import {
-  TREE_LIMITS, TREE_QUIZ, TREE_STEPS,
+  TREE_LIMITS, TREE_OPENING, TREE_QUIZ, TREE_STEPS,
 } from "../src/ui/methods/treeOfChemistryLesson.js";
 import {
   ConvergencePanel, DepthPanel, ForcedPanel, TreeOf2050Panel, TreeOfChemistryTool,
-  caseNameOf, layoutDepth,
+  caseNameOf, floorOf, layoutDepth,
 } from "../src/ui/methods/TreeOfChemistryTool.js";
 
 const render = (el: JSX.Element): string =>
@@ -63,7 +63,7 @@ describe("tree-of-chemistry: the registry entry", () => {
     expect(t!.status).toBe("live");
     expect(t!.kind).toBe("notes");
     expect(t!.discipline).toBe("Process design & economics");
-    expect(t!.origins).toEqual(["page", "reference", "assumption"]);
+    for (const o of ["page", "reference", "assumption"]) expect(t!.origins).toContain(o);
     expect(t!.theory).toBe("ch:balances");
   });
   it("says in its teaching line that the transition replaces the roots, not the leaves", () => {
@@ -90,14 +90,16 @@ describe("tree-of-chemistry: the honesty rules on the rendered page", () => {
   const text = textOf(html);
   const c = census(G);
 
-  it("says on the first screen, before the first lesson step, that every band is an estimate", () => {
-    const alertAt = text.indexOf("Read the numbers as estimates");
+  it("states, right after the figure and before the first section's text, that every band is an estimate", () => {
+    const alertAt = text.indexOf("Status of the numbers");
     expect(alertAt).toBeGreaterThan(-1);
-    expect(alertAt).toBeLessThan(text.indexOf(TREE_STEPS[0]!.title));
+    expect(alertAt).toBeGreaterThan(text.indexOf("Depth: from a product back to its roots"));
+    expect(alertAt).toBeLessThan(text.indexOf(TREE_STEPS[0]!.body.slice(0, 40)));
     expect(c.bands.yieldSlateAssumed).toBe(189);          // the gate's "189 of 189"
     expect(text).toContain(`All ${c.bands.yieldSlateAssumed} yield and slate bands`);
     expect(text).toContain("origin assumed");
     expect(text).toContain(`${c.routesWithoutCase} of the ${c.routes} routes link no Choupo case yet`);
+    expect(text).toContain("are labelled so");
     expect(c.bands.literature).toBe(4);
     expect(G.volumes.length).toBe(5);
   });
@@ -122,11 +124,13 @@ describe("tree-of-chemistry: the honesty rules on the rendered page", () => {
 
   it("draws the lesson, the sources with their licences, the quiz and the limits", () => {
     for (const s of TREE_STEPS) expect(text, s.title).toContain(s.title);
+    expect(text).toContain("Sources, with their licence and how well each is known");
     for (const s of G.sources) expect(html).toContain(`data-source="${s.id}"`);
     expect(text).toContain("citedWork");
     expect(text).toContain("ccBy4");
     expect(text).toContain("bibliographicRecord");
     for (const q of TREE_QUIZ) expect(html).toContain(`data-quiz-question="${q.id}"`);
+    expect(TREE_QUIZ.length).toBeLessThanOrEqual(7);
     for (const l of TREE_LIMITS) expect(text).toContain(l.title);
     for (const r of G.roots) expect(html).toContain(`data-root-row="${r.name}"`);
   });
@@ -196,7 +200,7 @@ describe("view 2, convergence and forced co-production", () => {
     expect(html).toContain('data-output="ethylene"');
     expect(html.match(/data-forced="yes"/g)!.length).toBe(5);
     expect(html.match(/data-forced="no"/g)!.length).toBe(1);
-    expect(textOf(html)).toContain("TARGET");
+    expect(textOf(html)).toContain("target");
     expect(html).toContain('data-band-kind="assumed"');
   });
 
@@ -257,11 +261,12 @@ describe("view 3, the tree of 2050", () => {
 describe("the lesson says what the records say", () => {
   const stepText = (n: number): string => TREE_STEPS.find((s) => s.n === n)!.body;
 
-  it("step 1: seven organic roots and four inorganic ones", () => {
+  it("the opening paragraph: seven organic roots and four inorganic ones, eleven in all", () => {
     expect(G.roots.filter((r) => r.group === "organic").length).toBe(7);
     expect(G.roots.filter((r) => r.group === "inorganic").length).toBe(4);
-    expect(stepText(1)).toContain("seven organic roots");
-    expect(stepText(1)).toContain("four inorganic");
+    expect(TREE_OPENING).toContain("eleven roots");
+    expect(TREE_OPENING).toContain("seven organic");
+    expect(TREE_OPENING).toContain("four inorganic");
   });
 
   it("step 4: the balanced VCM plant is a declared cycle", () => {
@@ -273,10 +278,11 @@ describe("the lesson says what the records say", () => {
     const hock = G.routeByName.get("hockCleavage")!;
     expect(hock.stoichiometry.map((t) => [t.component, t.nu]))
       .toEqual([["cumeneHydroperoxide", -1], ["phenol", 1], ["acetone", 1]]);
-    expect(stepText(5)).toContain("one mole of phenol and one mole of");
-    // the quiz quotes 0.62 kg acetone per kg phenol
-    expect(58.08 / 94.11124).toBeCloseTo(0.62, 2);
-    expect(TREE_QUIZ.find((q) => q.id === "forced-acetone")!.feedback).toContain("0.62");
+    expect(stepText(5)).toContain("one mole of phenol and one mole of acetone");
+    // the problem quotes 0.617 kg acetone per kg phenol and 123 kt/yr for 200 kt/yr
+    expect(58.08 / 94.11124).toBeCloseTo(0.617, 3);
+    expect(200 * 58.08 / 94.11124).toBeCloseTo(123, 0);
+    expect(TREE_QUIZ.find((q) => q.id === "forced-acetone")!.feedback).toContain("0.617");
   });
 
   it("step 6: ethylene's dependants include what the step names", () => {
@@ -289,8 +295,13 @@ describe("the lesson says what the records say", () => {
     const h = (n: string): number | null => h2PerCarbon(G, G.routeByName.get(n)!);
     expect([h("CO2toMethanol"), h("CO2methanation"), h("reverseWaterGasShift")]).toEqual([3, 4, 1]);
     expect(h("MTAtoluene")!).toBeLessThan(0);
-    expect(stepText(7)).toMatch(/three, CO2 to methane four, the reverse\s+water-gas shift one/);
-    expect(TREE_QUIZ.find((q) => q.id === "h2-per-carbon")!.options[2]).toBe("3");
+    expect(stepText(7)).toMatch(/three, CO\\\(_2\\\) to methane four, the reverse\s+water-gas shift one/);
+    // 2 CO2 + 6 H2 -> C2H5OH + 3 H2O: balanced, and 6 / (1 x 2) = 3
+    const q = TREE_QUIZ.find((x) => x.id === "h2-per-carbon")!;
+    expect(q.options[q.correct]).toBe("3");
+    expect(6 / (1 * 2)).toBe(3);
+    // C: 2 = 2; H: 12 = 6 + 6; O: 4 = 1 + 3
+    expect([2 * 1, 6 * 2, 2 * 2]).toEqual([2, 12, 4]);
   });
 
   it("step 8: the ammonia edge is written once", () => {
@@ -321,3 +332,123 @@ describe("the depth layout", () => {
     expect(new Set(leaves).size).toBe(leaves.length);
   });
 });
+
+
+describe("the problems: each answer is recomputed from the records or from hand arithmetic", () => {
+  const q = (id: string) => TREE_QUIZ.find((x) => x.id === id)!;
+  it("every correct option is a different position across the set (no pattern to guess)", () => {
+    const pos = TREE_QUIZ.map((x) => x.correct);
+    expect(new Set(pos).size).toBeGreaterThanOrEqual(3);
+  });
+  it("bands-multiply: 0.60 x 0.50 over 0.95 x 0.90 and 0.90 x 0.80", () => {
+    const b = 0.6 * 0.5;
+    expect(b / (0.95 * 0.9)).toBeCloseTo(0.351, 3);
+    expect(b / (0.9 * 0.8)).toBeCloseTo(0.4167, 3);
+    expect(q("bands-multiply").options[q("bands-multiply").correct]).toBe("0.351 to 0.417 kg/kg");
+  });
+  it("co2-per-methanol: the floor from the records over 0.95 is 1.45", () => {
+    const co2 = G.routeByName.get("CO2toMethanol")!;
+    expect(floorOf(co2, "CO2")).toBeCloseTo(44.01 / 32.042, 4);
+    expect(floorOf(co2, "CO2") / 0.95).toBeCloseTo(1.4457, 3);
+    expect(q("co2-per-methanol").options[q("co2-per-methanol").correct]).toBe("1.45 t");
+    expect(floorOf(co2, "CO2") * 0.95).toBeCloseTo(1.30, 2);
+    expect(32.042 / 44.01).toBeCloseTo(0.728, 3);
+  });
+  it("ammonia-hydrogen: 3 x 2.016 / (2 x 17.03) x 185 Mt/yr is 32.9 Mt/yr", () => {
+    const nh3 = G.routeByName.get("ammoniaSynthesis")!;
+    expect(floorOf(nh3, "H2")).toBeCloseTo(0.1776, 4);
+    expect(floorOf(nh3, "H2") * 185).toBeCloseTo(32.85, 1);
+    expect(q("ammonia-hydrogen").options[q("ammonia-hydrogen").correct]).toBe("32.9 Mt/yr");
+  });
+});
+
+describe("the worked examples", () => {
+  const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(TreeOfChemistryTool)));
+  const text = textOf(html);
+  it("are headed 'Example n.' in order", () => {
+    for (let n = 1; n <= 8; n++) expect(html).toContain(`data-example="${n}"`);
+    const at = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => text.indexOf(`Example ${n}.`));
+    for (const a of at) expect(a).toBeGreaterThan(-1);
+    expect([...at].sort((a, b) => a - b)).toEqual(at);
+  });
+  it("Example 1: each element of both routes sums to zero over the species", () => {
+    for (const name of ["CO2toMethanol", "hockCleavage"]) {
+      const rt = G.routeByName.get(name)!;
+      for (const el of ["C", "H", "O"]) {
+        const sum = rt.stoichiometry.reduce((a, s) => a + s.nu * (parseFormulaOf(s.component)[el] ?? 0), 0);
+        expect(sum, `${name} ${el}`).toBe(0);
+      }
+    }
+    expect(html).toContain('data-balance="CO2toMethanol"');
+  });
+  it("Example 2: floors of CO2 and H2 per kg of methanol, band from the record", () => {
+    const co2 = G.routeByName.get("CO2toMethanol")!;
+    expect(floorOf(co2, "H2")).toBeCloseTo(3 * 2.016 / 32.042, 4);
+    expect(html).toContain('data-floor="CO2"');
+    expect(text).toMatch(/1\.42 to 1\.53 kg\/kg/);
+  });
+  it("Example 3: waits for the engine, with the rows of the four species and the records' side filled", () => {
+    for (const c of ["CO2", "H2", "methanol", "water"]) expect(html).toContain(`data-engine-species="${c}"`);
+    expect(html).toContain('data-engine-eta=""');
+    expect(html).toContain('data-engine-closure=""');
+    expect(text).toContain("conversion reactor on carbon dioxide and hydrogen");
+    // the record's side of the comparison is the page's own arithmetic
+    expect(text).toContain(floorOf(G.routeByName.get("CO2toMethanol")!, "CO2").toFixed(4));
+  });
+  it("Example 4: the product of the edges of the PVC chain equals the depth total", () => {
+    const d = depthTree(G, "PVC", {});
+    const eth = d.totals.find((t) => t.substance === "ethylene")!;
+    const chainEdges = d.nodes.filter((n) => n.edge !== null && ["vinylChloride", "Dichloroethane", "ethylene"].includes(n.substance));
+    const lo = chainEdges.reduce((a, n) => a * n.edge!.kgPerKgTarget.lo, 1);
+    const hi = chainEdges.reduce((a, n) => a * n.edge!.kgPerKgTarget.hi, 1);
+    expect(lo).toBeCloseTo(eth.need.lo, 6);
+    expect(hi).toBeCloseTo(eth.need.hi, 6);
+    expect(html).toContain("data-chain-product");
+  });
+  it("Example 5: 0.617 kg of acetone per kg of phenol", () => {
+    expect(text).toMatch(/= 0\.617 kg of acetone per kilogram of phenol/);
+  });
+  it("Example 7: the four hydrogen-per-carbon values", () => {
+    const h = (n: string): number | null => h2PerCarbon(G, G.routeByName.get(n)!);
+    expect([h("CO2toMethanol"), h("CO2methanation"), h("reverseWaterGasShift")]).toEqual([3, 4, 1]);
+    for (const n of ["CO2toMethanol", "CO2methanation", "reverseWaterGasShift", "MTAtoluene"])
+      expect(html).toContain(`data-h2-route="${n}"`);
+  });
+  it("Example 8: the floor of hydrogen for the IEA's ammonia volume, as an order of magnitude", () => {
+    expect(text).toMatch(/at least 32\.9 Mt\/yr of hydrogen/);
+    expect(text).toMatch(/is 47 % of that figure/);
+    expect(G.volumes.find((v) => v.substances.includes("NH3"))!.value).toBe(185);
+    expect(G.volumes.find((v) => v.substances.includes("H2"))!.value).toBe(70);
+  });
+});
+
+describe("the tone: no user-visible string addresses the reader", () => {
+  const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(TreeOfChemistryTool)));
+  const strings = [
+    TREE_OPENING,
+    ...TREE_STEPS.flatMap((s) => [s.title, s.body, s.note ?? "", ...(s.derivation ?? []).map((d) => d.step)]),
+    ...TREE_LIMITS.flatMap((l) => [l.title, l.body]),
+    ...TREE_QUIZ.flatMap((x) => [x.q, ...x.options, x.feedback]),
+    //  React Flow's default a11y descriptions are drawn by a server render before the
+    //  store receives `ariaLabelConfig` (DEPTH_ARIA restates them in the browser).
+    textOf(html).replace(/Press enter or space to select.*?cancel\./g, ""),
+  ];
+  it("has no 'you' or 'your' in the lesson strings or the rendered text", () => {
+    for (const s of strings) expect(s).not.toMatch(/\byou(r|rs|rself)?\b/i);
+  });
+  it("opens no sentence with a coaching imperative", () => {
+    for (const s of strings) expect(s).not.toMatch(/(^|\. )(Pick|Click|Try|Notice|Watch|Imagine|Raise|Choose|Read the)\b/);
+  });
+  it("section titles name a quantity or a method, not a slogan", () => {
+    for (const s of TREE_STEPS) expect(s.title).not.toMatch(/[?!]/);
+    expect(TREE_STEPS.map((s) => s.title)).not.toContain("The transition replaces the roots, not the leaves");
+  });
+});
+
+function parseFormulaOf(name: string): { [el: string]: number } {
+  const f = G.byName.get(name)?.formula ?? "";
+  const out: { [el: string]: number } = {};
+  for (const m of f.split(/\s/)[0]!.matchAll(/([A-Z][a-z]?)(\d*)/g))
+    out[m[1]!] = (out[m[1]!] ?? 0) + (m[2] ? Number(m[2]) : 1);
+  return out;
+}

@@ -1209,24 +1209,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  Nusselt are only its two examples.  `theory` is the Theory Guide's
   //  transport chapter.
   {
-    id: "correlation-simplicity", level: "intro", blurb: "Understand why engineering correlations stay simple.",
-    label: "Why engineering correlations are simple",
+    id: "correlation-simplicity", level: "intro", blurb: "Why dimensional analysis leaves correlations arbitrary, and what makes them simple.",
+    label: "Dimensional analysis and the form of correlations",
     discipline: "Modelling & scale-up", kind: "construction", status: "live",
-    origins: ["engine", "page", "assumption"],
-    teaches: "That the Buckingham Pi theorem only REDUCES the number of "
-      + "variables -- f = Phi(Re, eps/D) is still an arbitrary function -- and "
-      + "that the simplicity of a correlation comes from elsewhere: asymptotic "
-      + "regimes where a group drops out or enters as a power (laminar 64/Re, "
-      + "fully rough flow), the separation of scales in which a fast slave "
-      + "follows a slow master (Haken's two-variable model, the boundary "
-      + "layer), and the narrow range and generous tolerance a power law is "
-      + "fitted with -- the dimensional matrix reduced exactly, the Moody "
-      + "plane and its local slopes, a one-decade fit whose exponent drifts, "
-      + "and Churchill's expression rebuilt from its two asymptotes as the "
-      + "interpolation it is, every curve the engine's own -- and why the "
-      + "laminar-turbulent transition band is a region of instability where "
-      + "Re alone does not decide the regime, from Reynolds' 1883 apparatus "
-      + "to the measured onset of sustained turbulence.",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "That the Buckingham Pi theorem fixes the arguments of a correlation and not its form, and that the simplicity of engineering correlations comes from asymptotic regimes (laminar 64/Re, fully rough flow), from the slaving of fast variables to slow ones, and from the narrow range and generous tolerance of a fit; the engine's friction and Nusselt sweeps are read beside the arithmetic.",
     theory: "ch:why-transport",
   },
   //  COMMISSIONED 2026-11-13 by Vitor ("isto e tremendamente importante e
@@ -2163,25 +2150,19 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  exclusive period or a licence enters a project only through the
   //  appraisal.
   {
-    id: "ip-strategy", level: "intro", blurb: "Decide between a patent and a trade secret.",
+    id: "ip-strategy", level: "intro", blurb: "Patent, trade secret and filing timing: criteria, cases and legal limits.",
     label: "Intellectual property as competitive strategy",
     discipline: "Process design & economics", kind: "notes",
     status: "live",
     origins: ["page", "reference", "assumption"],
-    teaches: "Patent or trade secret as a decision: can it be "
-      + "reverse-engineered, can infringement be detected, how long it "
-      + "lasts against the 20-year term, what filing costs. The clock a "
-      + "filing starts (priority year, 18-month publication, the PCT's 30 "
-      + "months), IP as a weapon and its counter-moves, the Unified Patent "
-      + "Court, employee inventions, and the limits. Worked cases from "
-      + "Whittle to the reverse-osmosis membrane patents of Loeb and "
-      + "Sourirajan and Cadotte. Not legal advice.",
+    teaches: "Patent or trade secret as a decision by five criteria: reverse engineering, detectability, useful life against the 20-year term, filing and enforcement cost, staff turnover. The filing clock (priority year, 18-month publication, PCT 30 months) and the period of exclusion it leaves. IP as a weapon and its counter-moves, the Unified Patent Court, employee inventions, unlawful conduct. Cases from insufficiency of disclosure and Whittle's turbojet to the reverse-osmosis membrane patents. Not legal advice.",
     theory: "ch:economics",
   },
   //  COMMISSIONED 2026-10-31 (DEV.md 4c C191 A); the graph it draws is the
   //  curated record data/standards/routes/ (docs/design/the-tree-of-
   //  chemistry-is-a-record.md), the architect's message is in its README.
-  //  A NOTES page with no engine run: the numbers are stoichiometric
+  //  A NOTES page; since C535 one engine run (a conversion reactor on CO2 + 3 H2)
+  //  sits beside the records.  The numbers are stoichiometric
   //  arithmetic over the records (origin `page`), every yield band is the
   //  curator's estimate (`assumption`, drawn as one, with its reason) and
   //  the IEA volumes and ammonia intensities are `reference`.
@@ -2192,28 +2173,18 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  balances chapter: the page's one equation is the element balance and
   //  the mass arithmetic built on it.
   {
-    id: "tree-of-chemistry", level: "intro", blurb: "See commodity chemicals as one tree from eleven roots.",
+    id: "tree-of-chemistry", level: "intro", blurb: "Commodity chemicals as one graph of routes from eleven roots.",
     label: "The tree of chemistry: a hundred products, eleven roots",
     discipline: "Process design & economics", kind: "notes",
     status: "live",
-    origins: ["page", "reference", "assumption"],
-    teaches: "That the commodity chemicals are one tree: seven organic roots "
-      + "(ethylene, propylene, the C4s, benzene, toluene, the xylenes, "
-      + "synthesis gas with methanol) and four inorganic ones (ammonia, "
-      + "sulfuric acid, chlorine with caustic, the nitric and phosphoric "
-      + "acids), read three ways from one graph of balanced routes: depth "
-      + "(the kilograms of each raw material behind a kilogram of PVC, phenol "
-      + "or methanol, as a band, never a point), convergence and forced "
-      + "co-production (the acetone that follows every phenol, the slate a "
-      + "cracker cannot refuse), and the tree of 2050 (hydrogen per carbon "
-      + "derived from the stoichiometry) -- and that the sustainable "
-      + "transition replaces the roots, not the leaves.  Every yield band is "
-      + "the curator's estimate and the page draws it as one.",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "Commodity chemicals as one directed graph of balanced routes from seven organic and four inorganic roots: the mass of each raw material behind a kilogram of product as a band (stoichiometric floor over the curator's yield), forced co-products from the equation, hydrogen per carbon atom derived from the stoichiometry, and the finding that the transition replaces the roots, not the leaves; one engine run (a conversion reactor on CO2 + 3 H2) sets the stoichiometry beside the records. Every yield band is the curator's estimate and is drawn as one.",
     theory: "ch:balances",
   },
   //  COMMISSIONED 2026-11-02 (DEV.md 4c C195, the architect's scope after
   //  Vitor: in the pharmaceutical industry the market is "muito influenciado
-  //  pelas patentes e pelos genericos").  A NOTES page with no engine run:
+  //  pelas patentes e pelos genericos").  A NOTES page; since C535 the engine's
+  //  appraisal of a plant with a ramp-up sits beside the market arithmetic:
   //  the volume and price per year are arithmetic on curves the student
   //  declares and can edit (origin `page`); the points a published study
   //  states (FDA 2019; EC 2009) are `reference` and every other point is
@@ -2223,21 +2194,12 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  `rampUp` and the one `price` of the case should be.  `theory` is the
   //  discounted-cash-flow chapter, whose present value the page uses.
   {
-    id: "patent-expiry", level: "intro", blurb: "See how patent expiry and generic entry reshape price.",
+    id: "patent-expiry", level: "intro", blurb: "Price erosion, generic volume and the economics of an expiring patent.",
     label: "Patent expiry and generic entry",
     discipline: "Process design & economics", kind: "notes",
     status: "live",
-    origins: ["page", "reference", "assumption"],
-    teaches: "That a generic drug plant is designed for a market its "
-      + "originator's patent calendar creates: the price falls with the "
-      + "number of generic producers (or with time), the volume moves to "
-      + "the generics along a second curve, and the newcomer wins a share "
-      + "of it -- all declared as editable curves whose points are marked "
-      + "stated (a published study gives that number) or assumed -- and "
-      + "what the case's economics reads from them (a rampUp list and one "
-      + "discounted-volume-weighted price), with the revenue at risk if the "
-      + "entry is a year or two late or the erosion deeper.  Not a "
-      + "freedom-to-operate analysis.",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "Patent expiry and generic entry: the generic price ratio against the number of producers or time, the generic share and the newcomer's volume, revenue and its present value at the launch and at first entry, and the rampUp list and single price the case's economics reads, set beside the engine's appraisal of a plant with a ramp-up. Curve points are marked stated or assumed. Not a freedom-to-operate analysis.",
     theory: "ch:economics",
   },
   //  COMMISSIONED 2026-11-02 (DEV.md 4c C210, synthesis items E7 and E8 of
@@ -2255,20 +2217,12 @@ export const METHOD_TOOLS: MethodTool[] = [
     theory: "ch:economics",
   },
   {
-    id: "demand-forecast", level: "core", blurb: "Compare three forecast methods on one editable demand history.",
+    id: "demand-forecast", level: "core", blurb: "Three demand forecasts on one history, set beside two engine runs.",
     label: "Demand forecast for a drug product",
     discipline: "Process design & economics", kind: "notes",
     status: "live",
-    origins: ["page", "assumption"],
-    teaches: "That a demand forecast is an assumption with a method behind "
-      + "it, not a measurement: three methods side by side from one "
-      + "editable history -- a trend regression with its fit statistics and "
-      + "prediction band, daily doses times prevalence times treatment "
-      + "share, and a market-share penetration curve -- with a units check "
-      + "that refuses to mix thousands and millions, the capacity factor "
-      + "made explicit as an assumption beside the sold quantity and the "
-      + "market, and the yearly volume in the keys and units the batch "
-      + "plan's economics reads (streamFactor, rampUp).",
+    origins: ["engine", "page", "assumption"],
+    teaches: "Three forecasts of the yearly volume of a drug product on one history, each with its assumption: a least-squares trend with its prediction interval, a count of doses from the patients and a logistic share of the market. The units of the series are checked, the capacity factor is tabulated as an assumption beside the sold quantity and the market, and the volume is turned into the production fractions (rampUp) and the design production that the economics of a case reads. Two engine runs show what the engine does with them: the cash flow of the ammonia plant at its declared ramp-up (revenue proportional to the fraction, the cost of manufacture linear in it) and the batch plan of the tablet plant for the design production (whole lots, train occupancy, the revenue at the declared price).",
     theory: "ch:economics",
   },
   {
