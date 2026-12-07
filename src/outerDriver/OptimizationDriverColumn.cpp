@@ -959,7 +959,7 @@ int OptimizationDriver::runColumnRelaxation()
     }
 
     //  The feeds, by position in the case's `feeds` list (or the one `feedStage`).
-    struct FeedPos { std::string name; long bStar = 0; bool moves = false; };
+    struct FeedPos { std::string name; long bStar = 0; bool moves = false; std::vector<long> cand; };
     std::vector<FeedPos> feedPos;
     const bool feedList = op->found("feeds");
     if (feedList)
@@ -978,6 +978,7 @@ int OptimizationDriver::runColumnRelaxation()
                 for (std::size_t m = 1; m < c.size(); ++m) if (c[m] > c[mBest]) mBest = m;
                 sStar = static_cast<long>(G->stage[mBest]);
                 fp.moves = G->variable;
+                for (std::size_t st : G->stage) fp.cand.push_back(static_cast<long>(st));
             }
             else sStar = static_cast<long>(F[k]->lookupScalar("stage"));
             fp.bStar = Nsup - sStar + 1;
@@ -992,6 +993,9 @@ int OptimizationDriver::runColumnRelaxation()
         feedPos.push_back(fp);
     }
 
+    std::vector<long> refluxCand;
+    if (reflux && reflux->variable)
+        for (std::size_t st : reflux->stage) refluxCand.push_back(static_cast<long>(st));
     std::vector<long> counts;
     {
         const long r = std::lround(nActStar);
@@ -1039,7 +1043,18 @@ int OptimizationDriver::runColumnRelaxation()
                 nb.b.push_back(b);
                 nb.s.push_back(N2 - b + 1);
             }
+            //  The neighbour inside the POSED problem: an ordinary column of N2 stages is the
+            //  superstructure with the reflux on stage Nsup - N2 + 1 and each feed on
+            //  Nsup - b + 1 (the W0 identity); both must be declared candidates.
+            const long kRefl = Nsup - N2 + 1;
             if (N2 < 3) nb.inadmissible = "fewer than 3 stages";
+            else if (refluxCand.empty() ? N2 != Nsup
+                     : std::find(refluxCand.begin(), refluxCand.end(), kRefl) == refluxCand.end())
+                nb.inadmissible = refluxCand.empty()
+                    ? "the stage count is not a variable here (no reflux shares declared): nStages "
+                      + std::to_string(Nsup) + " is the case's"
+                    : "reflux on superstructure stage " + std::to_string(kRefl)
+                      + ", not a declared `refluxReturn` candidate";
             for (std::size_t k = 0; k < nb.s.size() && nb.inadmissible.empty(); ++k)
             {
                 if (nb.s[k] < 2)
@@ -1047,6 +1062,11 @@ int OptimizationDriver::runColumnRelaxation()
                         + ": a feed on or above the reflux return (stage 1 refused, ColumnCommon.cpp:64-73)";
                 else if (nb.s[k] > N2)
                     nb.inadmissible = "feed '" + feedPos[k].name + "' below the reboiler";
+                else if (!feedPos[k].cand.empty()
+                         && std::find(feedPos[k].cand.begin(), feedPos[k].cand.end(), Nsup - nb.b[k] + 1)
+                            == feedPos[k].cand.end())
+                    nb.inadmissible = "feed '" + feedPos[k].name + "' on superstructure stage "
+                        + std::to_string(Nsup - nb.b[k] + 1) + ", not a declared candidate";
             }
             nbs.push_back(nb);
             std::size_t k = 0;
@@ -1194,14 +1214,14 @@ int OptimizationDriver::runColumnRelaxation()
         for (std::size_t k = 0; k < nb.s.size(); ++k) fs << (k ? "," : "") << nb.s[k] << " [" << nb.b[k] << "]";
         if (!nb.inadmissible.empty())
         {
-            std::cout << "  " << std::setw(6) << nb.N << "  " << std::left << std::setw(28) << fs.str()
+            std::cout << "  " << std::right << std::setw(6) << nb.N << "  " << std::left << std::setw(28) << fs.str()
                       << std::right << "  --     INADMISSIBLE, not run: " << nb.inadmissible << "\n";
             continue;
         }
         for (int a = 0; a < 2; ++a)
         {
             const auto& S = nb.st[a];
-            std::cout << "  " << std::setw(6) << nb.N << "  " << std::left << std::setw(28) << fs.str()
+            std::cout << "  " << std::right << std::setw(6) << nb.N << "  " << std::left << std::setw(28) << fs.str()
                       << std::right << "  " << (a == 0 ? "A" : "B") << (nb.won == a ? "*" : " ") << "    ";
             if (!S.ok) { std::cout << "FAILED -- " << S.why << "\n"; continue; }
             std::cout << std::setprecision(10) << std::defaultfloat << std::setw(16) << S.f << "  ";
@@ -1244,7 +1264,10 @@ int OptimizationDriver::runColumnRelaxation()
     std::cout << "\n  BEST ORDINARY COLUMN: " << best->N << " stages, feed";
     for (std::size_t k = 0; k < best->s.size(); ++k)
         std::cout << " '" << feedPos[k].name << "' stage " << best->s[k] << " (" << best->b[k] << " from the bottom)";
-    std::cout << ", start " << (best->won == 0 ? "A" : "B") << "; objective " << std::setprecision(10) << W.f << "\n"
+    std::cout << ", start " << (best->won == 0 ? "A" : "B") << "; objective " << std::setprecision(10) << W.f << "\n";
+    for (std::size_t i = 0; i < nC; ++i)
+        std::cout << "  " << vars_[i].path << " = " << std::setprecision(17) << W.x[i] * s[i] << " (SI, every digit)\n";
+    std::cout << std::setprecision(10)
               << "  GAP: relaxed (" << (wasTight ? "tight" : "loose") << ") objective - best enumerated = "
               << std::showpos << fRelaxed - W.f << std::noshowpos << "  (" << fRelaxed << " - " << W.f << ")\n"
               << "  The relaxed value bounds nothing unless the relaxation found its global minimum, which\n"
