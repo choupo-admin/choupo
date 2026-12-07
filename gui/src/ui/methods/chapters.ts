@@ -1798,6 +1798,19 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "view-2-convergence-and-forced-co-production": "dependants-of-a-root",
     "view-3-the-tree-of-2050-the-roots-replaced": "replacement-of-a-root",
   },
+  "correlation-simplicity": {
+    // 2026-12-07 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
+    "check-your-understanding-all-five-pages": "problems",
+    "how-many-groups-the-pi-theorem": "number-of-dimensionless-groups-the-pi-theorem",
+    "over-one-decade-anything-smooth-is-a-power-law": "power-law-fit-over-one-decade",
+    "sources-of-step-15-and-how-each-was-read": "sources-of-the-critical-reynolds-numbers-and-how-each-was-read",
+    "the-engineering-form-a-boundary-layer-slaved-to-the-outer-flow": "the-boundary-layer-slaved-to-the-outer-flow",
+    "the-groups-are-not-unique": "non-uniqueness-of-the-groups",
+    "what-reynolds-saw-two-critical-numbers-and-why-the-upper-one-moves": "critical-reynolds-numbers-reynolds-experiments-and-later-measurements",
+    "what-the-theorem-gives-fewer-variables": "reduction-in-the-number-of-variables",
+    "when-the-separation-is-lost": "loss-of-scale-separation",
+    "which-groups-the-null-space-of-the-dimensional-matrix": "dimensionless-groups-from-the-null-space-of-the-dimensional-matrix",
+  },
 };
 
 /** The renamed keys of one tool (old -> new); empty for a tool that renamed none. */

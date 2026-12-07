@@ -1209,24 +1209,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  Nusselt are only its two examples.  `theory` is the Theory Guide's
   //  transport chapter.
   {
-    id: "correlation-simplicity", level: "intro", blurb: "Understand why engineering correlations stay simple.",
-    label: "Why engineering correlations are simple",
+    id: "correlation-simplicity", level: "intro", blurb: "Why dimensional analysis leaves correlations arbitrary, and what makes them simple.",
+    label: "Dimensional analysis and the form of correlations",
     discipline: "Modelling & scale-up", kind: "construction", status: "live",
-    origins: ["engine", "page", "assumption"],
-    teaches: "That the Buckingham Pi theorem only REDUCES the number of "
-      + "variables -- f = Phi(Re, eps/D) is still an arbitrary function -- and "
-      + "that the simplicity of a correlation comes from elsewhere: asymptotic "
-      + "regimes where a group drops out or enters as a power (laminar 64/Re, "
-      + "fully rough flow), the separation of scales in which a fast slave "
-      + "follows a slow master (Haken's two-variable model, the boundary "
-      + "layer), and the narrow range and generous tolerance a power law is "
-      + "fitted with -- the dimensional matrix reduced exactly, the Moody "
-      + "plane and its local slopes, a one-decade fit whose exponent drifts, "
-      + "and Churchill's expression rebuilt from its two asymptotes as the "
-      + "interpolation it is, every curve the engine's own -- and why the "
-      + "laminar-turbulent transition band is a region of instability where "
-      + "Re alone does not decide the regime, from Reynolds' 1883 apparatus "
-      + "to the measured onset of sustained turbulence.",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "That the Buckingham Pi theorem fixes the arguments of a correlation and not its form, and that the simplicity of engineering correlations comes from asymptotic regimes (laminar 64/Re, fully rough flow), from the slaving of fast variables to slow ones, and from the narrow range and generous tolerance of a fit; the engine's friction and Nusselt sweeps are read beside the arithmetic.",
     theory: "ch:why-transport",
   },
   //  COMMISSIONED 2026-11-13 by Vitor ("isto e tremendamente importante e
