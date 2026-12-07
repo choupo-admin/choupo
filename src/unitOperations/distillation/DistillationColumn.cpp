@@ -1433,7 +1433,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     using SplitCtx = columnResidual::SplitCtx;
     //  Per stage of the split set: 1 when the stage's EXPLICIT liquid is liquid I (its minority liquid
     //  at the seed) and the lever rule gives liquid II; 0 when liquid II is explicit.  Written by
-    //  twoLiquidSolve for the Newton it runs, read by the padded system's rows and analytic Jacobian.
+    //  the phase policy (its restart and the hand-off) for the Newton it runs, read by the padded system's rows and analytic Jacobian.
     std::vector<char> splitExplicitI;
     //  THE EXPLICIT COMPOSITION TERM OF THE EQUILIBRIUM ROW, IN CLOSED FORM
     //  (C545; Theory Guide sec:reactive-lnq-closed-form).  The row reads
@@ -2461,7 +2461,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     //  the one-liquid diagnosis reads the ONE-liquid residual and Newton, which here had converged, so
     //  it answered "could not tell" about a system that was not the one that failed.
     std::string splitFailNote;
-    //  C562: twoLiquidSolve rewrites `splitIn` before it can throw (a split that does not polish), while
+    //  C562: a two-liquid solve may rewrite `splitIn` before it throws (a padded start it cannot evaluate), while
     //  `splitCtx` and the iterate stay those of the last COMMITTED Newton.  After a throw the set is put
     //  back to the committed one, so the published liquids (K, beta, xI/xII, enthalpies) all read one
     //  consistent state -- before, a stage in the new set with no liquid I in the old context reached
@@ -2472,7 +2472,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         else std::fill(splitIn.begin(), splitIn.end(), static_cast<char>(0));
     };
     //  THE SPLIT OF ONE STAGE AT FIXED (T, P, x) (C566 S12: one home, read by the phase policy's
-    //  `initialise` and by the legacy two-liquid solve the fullMESH still runs).  The ladder: the
+    //  `initialise`, on the seed and on the fullMESH since S13a).  The ladder: the
     //  liquid-liquid flash's own split, then the tangent-plane trial mirrored through x with the
     //  shortening factors, each through `columnStageSplit::polish`; the first that polishes wins.
     //  The lever fraction returned is the POLISHED one.
@@ -2523,8 +2523,8 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         out.ok = pol.ok;  out.s = pol.s;  out.why = why;
         return out;
     };
-    //  ONE NEWTON SOLVE OF THE PADDED SYSTEM AT A FROZEN SET (C566 S12: the body the legacy two-liquid
-    //  solve and the phase policy's `solve` share).  Reads the set from `splitIn` and the explicit-liquid
+    //  ONE NEWTON SOLVE OF THE PADDED SYSTEM AT A FROZEN SET (C566 S12: the body of the phase policy's
+    //  `solve`, on the CMO seed and, since S13a, on the fullMESH).  Reads the set from `splitIn` and the explicit-liquid
     //  choice from `splitExplicitI`; `u2` is the padded start.  Commits the end state (wBase, splitCtx,
     //  the split measures, the failure note) and prints it.  The pseudo-transient fallback runs only
     //  when `allowPT`; `*usedPT` says it ran.  `*uEnd` is the padded end vector, `*evals` the residual
@@ -2831,141 +2831,6 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         if (uEnd) *uEnd = r2.x;
         if (evals) *evals = padEvals.load();
     };
-    auto twoLiquidSolve = [&](std::size_t mvB, sVector& wBase, const solver::NDOptions& obase,
-                              const std::function<sVector(const sVector&, const SplitCtx&)>& resBase,
-                              bool& converged, const std::string& modelName,
-                              bool fromUnconverged = false,
-                              const std::vector<char>* stopIfSetUnchanged = nullptr) -> bool
-    {
-        const auto liq = thermo.phasesOfType("liquid");
-        if (liq.empty() || n < 2) return false;
-        const Phase& ph = thermo.phase(liq[0]);
-        //  The unknowns beyond the stage blocks (the decanter's R, w and layers; the full MESH's
-        //  extents and D) ride at the TAIL, unchanged by the padding: [N padded blocks | tail].
-        const std::size_t tail = wBase.size() - N * mvB;
-        const scalar isoWas = splitIsoMax, leverWas = splitLeverMax, bMinWas = splitBetaMin, bMaxWas = splitBetaMax;
-        splitIsoMax = 0.0;  splitLeverMax = 0.0;  splitBetaMin = 0.0;  splitBetaMax = 0.0;   // a second start re-measures
-        std::fill(splitIn.begin(), splitIn.end(), static_cast<char>(0));
-        //  A first Newton that did NOT converge leaves an iterate that may hold a negative or
-        //  non-normalised liquid: the tangent-plane test and the split seeds need a positive one.
-        //  The clamp is a START only, never an answer.
-        if (fromUnconverged)
-            for (std::size_t j = 0; j < N; ++j)
-            {
-                scalar sx = 0.0;
-                for (std::size_t i = 0; i + 1 < n; ++i)
-                { wBase[j*mvB + i] = std::max<scalar>(wBase[j*mvB + i], 1.0e-10); sx += wBase[j*mvB + i]; }
-                if (sx > 1.0 - 1.0e-10)
-                    for (std::size_t i = 0; i + 1 < n; ++i) wBase[j*mvB + i] *= (1.0 - 1.0e-10) / sx;
-            }
-        std::vector<sVector> xs(N, sVector(n, 0.0));
-        sVector Ts(N, 0.0);
-        for (std::size_t j = 0; j < N; ++j)
-        {
-            scalar sx = 0.0;
-            for (std::size_t i = 0; i + 1 < n; ++i) { xs[j][i] = wBase[j*mvB + i]; sx += xs[j][i]; }
-            xs[j][n-1] = 1.0 - sx;
-            Ts[j] = wBase[j*mvB + (n-1)];
-        }
-        std::vector<solver::StabilityResult> stab;
-        try { stab = columnLiquidStability::stageStability(ph, P / 1.0e5, Ts, xs); }
-        catch (const std::exception& e)
-        {
-            std::cout << "  [two liquids] liquidPhases two: the stage liquids could not be tested ("
-                      << e.what() << "); the one-liquid profile stands\n";
-            return false;
-        }
-        constexpr scalar tmEnter = -1.0e-6;
-        std::vector<std::size_t> flagged;
-        for (std::size_t j = 0; j < N; ++j)
-        {
-            splitTm[j] = stab[j].tmMin > -1.0e-10 ? 0.0 : stab[j].tmMin;
-            if (stab[j].tmMin < tmEnter) flagged.push_back(j);
-        }
-        if (stopIfSetUnchanged)
-        {
-            //  SET UPDATE AFTER A CONVERGED SPLIT: the caller re-tests the converged profile.  The same
-            //  set (or no flagged stage: the committed split stands and the final check judges it) ends
-            //  the update; nothing is solved and the committed state is left as it was.
-            std::vector<char> now(N, 0);
-            for (std::size_t j : flagged) now[j] = 1;
-            if (flagged.empty() || now == *stopIfSetUnchanged)
-            {
-                splitIn = *stopIfSetUnchanged;
-                splitIsoMax = isoWas;  splitLeverMax = leverWas;  splitBetaMin = bMinWas;  splitBetaMax = bMaxWas;
-                return false;
-            }
-        }
-        if (flagged.empty())
-        {
-            if (verbosity >= 1)
-                std::cout << "  [two liquids] liquidPhases two: every stage liquid is stable as ONE liquid"
-                             " (tangent-plane test, " << N << " stages); the column is the one-liquid column.\n";
-            return false;
-        }
-        for (std::size_t j : flagged)
-            if (j + 3 > N)
-                throw std::runtime_error("DistillationColumn '" + dict->name() + "': stage " + std::to_string(j + 1)
-                    + " (T = " + std::to_string(Ts[j]) + " K, tm = " + std::to_string(stab[j].tmMin)
-                    + ") splits, and it is the reboiler or the stage above it: the reboiler's own energy envelope"
-                      " is priced for one liquid, so two liquids there are not built (stages 1 .. N-2 may split).");
-        //  Seeds: the liquid-liquid flash's own split of each flagged stage (Michelsen trial,
-        //  Gibbs minimisation, equal-activity polish: one home), then the kernel's Newton polish.
-        columnStageSplit::LiquidModel lm;
-        lm.gamma = [&](scalar T, const sVector& xx) { return ph.activityCoefficients(T, xx); };
-        lm.K = [&](scalar T, const sVector& xx) { return stageKOnTrial(T, xx); };
-        splitCtx.in.assign(N, 0);  splitCtx.xI.assign(N, sVector());  splitCtx.xII.assign(N, sVector());
-        splitCtx.beta.assign(N, 0.0);
-        std::vector<columnStageSplit::Split> seed(N);
-        //  WHICH LIQUID IS EXPLICIT (C566).  The kernel carries one liquid explicitly (its fractions and
-        //  its lever fraction b) and derives the other from the lever rule, (x - b x_explicit)/(1 - b).
-        //  That division is an EXTRAPOLATION by 1/(1 - b): with the labels fixed (I the lighter liquid,
-        //  II explicit) a stage whose liquid I is a trace -- the first aqueous drops on the top tray of a
-        //  dehydration column, beta = 0.993 -- derives its 0.7 % liquid from a difference amplified 146
-        //  times, any Newton step that moves x by 1e-4 makes a fraction of liquid I negative, the trial is
-        //  refused, the line search shortens to nothing and the Newton stalls.  So the explicit liquid of
-        //  a stage is its MINORITY liquid at the seed (explicitI: liquid I explicit with 1 - beta); the
-        //  lever rule then derives the majority liquid, an interpolation.  The labels, the published
-        //  beta, xI, xII and the liquid the vapour is priced on (I) do not change.
-        std::vector<char>& explicitI = splitExplicitI;
-        explicitI.assign(N, 0);
-        sVector molarMass(n, 0.0);                      // the label of the two liquids reads it (columnStageSplit::label)
-        for (std::size_t i = 0; i < n; ++i) molarMass[i] = thermo.comp(i).MW();
-        for (std::size_t j : flagged)
-        {
-            const SplitCandidate sc = splitCandidate(lm, molarMass, Ts[j], xs[j], stab[j]);
-            if (sc.nCands == 0)
-                throw std::runtime_error("DistillationColumn '" + dict->name() + "': stage " + std::to_string(j + 1)
-                    + " is flagged by the tangent-plane test (tm = " + std::to_string(stab[j].tmMin)
-                    + ") but it gives no second-liquid trial composition: the split cannot be seeded.");
-            if (!sc.ok)
-                throw std::runtime_error("DistillationColumn '" + dict->name() + "': the split of stage "
-                    + std::to_string(j + 1) + " did not polish from any of " + std::to_string(sc.nCands)
-                    + " seed pairs (" + sc.why + ").");
-            struct { columnStageSplit::Split s; } pol{sc.s};
-            seed[j] = pol.s;
-            splitIn[j] = 1;
-            explicitI[j] = pol.s.beta > 0.5 ? 1 : 0;
-        }
-        const std::size_t bs = mvB + n;                       // the padded block
-        sVector u2(N * bs + tail, 0.0);
-        for (std::size_t k = 0; k < tail; ++k) u2[N*bs + k] = wBase[N*mvB + k];
-        for (std::size_t j = 0; j < N; ++j)
-        {
-            for (std::size_t k = 0; k < mvB; ++k) u2[j*bs + k] = wBase[j*mvB + k];
-            for (std::size_t i = 0; i + 1 < n; ++i)
-                u2[j*bs + mvB + i] = !splitIn[j] ? xs[j][i] : explicitI[j] ? seed[j].xI[i] : seed[j].xII[i];
-            //  The lever fraction of the START is the polished one.  Until C566 it was recomputed by
-            //  betaOfPair, which holds its answer inside (0.02, 0.98) (a guard for a raw seed pair): a
-            //  polished split with under 2 % of one liquid started the Newton at another beta, so the
-            //  lever rule gave a liquid that was not the polished one and the equal-activity rows began
-            //  at 0.19 instead of 1e-13, on a path to the trivial solution (the two liquids equal).
-            u2[j*bs + mvB + n - 1] = !splitIn[j] ? 0.0 : explicitI[j] ? 1.0 - seed[j].beta : seed[j].beta;
-        }
-        paddedSolve(mvB, wBase, u2, obase, resBase, converged, modelName, lm, true, nullptr, nullptr, nullptr);
-        return true;
-    };
-
     // ===== THE OUTER PHASE POLICY ON ONE PROBLEM (C566 step 4, S12) ==========
     //  WHICH stages carry two liquids is decided by columnPhasePolicy::Policy (ColumnPhasePolicy.H: the
     //  loop, entry, the pinned exit, repetition, budget); this lambda gives it the column: one Newton
@@ -2983,11 +2848,22 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     std::vector<solver::StabilityResult>& phaseVerdict = phaseVerdict_;   // per stage; empty unless the policy ACCEPTED
     phaseVerdict.clear();
     std::vector<char>          phaseExplicitAtConverged;    // the explicit-liquid choice of the last converged round
+    std::vector<char>          phaseExplicitAtLast;         // the explicit-liquid choice of the last solve
+    //  The CMO seed of a `fullMESH` column (S13a): its outcome is handed over, so it neither refuses,
+    //  nor diagnoses, nor warns, nor prints the report (the fullMESH's report carries its rounds).
+    bool                       phasePolicySeedOfFull = false;
+    //  `startSet`/`startU`/`startExplicit` (S13a, the hand-off of DESIGN 2.6): the problem's first solve
+    //  is the padded one at the handed set from the handed padded start; `first` then only gives the
+    //  base layout (its size).  `firstEvals` (>= 0) is the base ladder's own evaluation count.
     auto runPhasePolicy = [&](const std::string& problemName, const std::string& modelName, std::size_t mvB,
                               const solver::NDOptions& obase,
                               const std::function<sVector(const sVector&)>& baseResidual,
                               const std::function<sVector(const sVector&, const SplitCtx&)>& resBase,
-                              const solver::NDResult& first, sVector& wBase, bool& converged) -> bool
+                              const solver::NDResult& first, sVector& wBase, bool& converged,
+                              const columnPhasePolicy::StageSet* startSet = nullptr,
+                              const sVector* startU = nullptr,
+                              const std::vector<char>* startExplicit = nullptr,
+                              long firstEvals = -1) -> bool
     {
         namespace cpp = columnPhasePolicy;
         const auto liq = thermo.phasesOfType("liquid");
@@ -3004,6 +2880,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
 
         std::fill(splitIn.begin(), splitIn.end(), static_cast<char>(0));
         splitExplicitI.assign(N, 0);
+        if (startExplicit && startExplicit->size() == N) splitExplicitI = *startExplicit;
         std::fill(splitTm.begin(), splitTm.end(), 0.0);
         splitIsoMax = 0.0;  splitLeverMax = 0.0;  splitBetaMin = 0.0;  splitBetaMax = 0.0;
         phaseVerdict.clear();
@@ -3046,7 +2923,8 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                     firstCall = false;
                     sr.converged = first.converged;
                     sr.u = first.x;
-                    sr.residualEvals = work.totalResidualEvals();     // the base ladder's, before the policy
+                    sr.residualEvals = firstEvals >= 0 ? firstEvals    // the base ladder's, before the policy
+                                                       : work.totalResidualEvals();
                     if (!first.converged)
                         for (std::size_t j = 0; j < N; ++j)
                         {
@@ -3209,7 +3087,8 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             return u2;
         };
 
-        const cpp::Outcome out = phasePolicy.run(prob, cpp::StageSet(N, 0), first.x);
+        const cpp::Outcome out = phasePolicy.run(prob, startSet ? *startSet : cpp::StageSet(N, 0),
+                                                 startU ? *startU : first.x);
         phaseOutcome = out;
         phasePolicyRan = true;
         const bool accepted = (out.end == cpp::End::accepted);
@@ -3218,12 +3097,15 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         splitIn.assign(out.set.begin(), out.set.end());
         splitIn.resize(N, 0);
         splitExplicitI = explicitAtSolve;
+        phaseExplicitAtLast = explicitAtSolve;
         const bool oneRoundOneLiquid = (out.nRounds == 1 && cpp::empty(out.set));
-        if (verbosity >= 1 && !(oneRoundOneLiquid && accepted))
+        bool everySetEmpty = true;                  // every round of the column solve so far (seed and fullMESH)
+        for (const auto& rd : phasePolicy.rounds()) if (!cpp::empty(rd.set)) everySetEmpty = false;
+        if (verbosity >= 1 && !phasePolicySeedOfFull && !(oneRoundOneLiquid && accepted && everySetEmpty))
             std::cout << phasePolicy.report();
         if (verbosity >= 1)
             std::cout << "  [phase policy] " << out.message << "\n";
-        if (out.end == cpp::End::structuralSplit)
+        if (out.end == cpp::End::structuralSplit && !phasePolicySeedOfFull)
             throw std::runtime_error("DistillationColumn '" + dict->name() + "': " + out.message
                 + "  The reboiler's own energy envelope is priced for one liquid, so two liquids there are"
                   " not built (stages 1 .. N-2 may split).");
@@ -3238,7 +3120,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                 std::cout << "  [phase policy] the verdict of this round is the published stage-stability verdict"
                              " (columnLiquidStability::check prints it and does not derive it again)\n";
         }
-        if (!accepted && !oneRoundOneLiquid)
+        if (!accepted && !oneRoundOneLiquid && !phasePolicySeedOfFull)
         {
             const std::string note = out.message + (splitFailNote.empty() || lastWasBase ? std::string() : "  " + splitFailNote);
             std::cerr << "  [diagnosis] " << note << "\n";
@@ -3250,7 +3132,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             //  No set change was made: the base solve stands as it is (accepted: the column that asks
             //  for two liquids and has no unstable stage IS the one-liquid column, bit for bit).
             splitRan = false;
-            if (accepted && verbosity >= 1)
+            if (accepted && verbosity >= 1 && !phasePolicySeedOfFull)
                 std::cout << "  [two liquids] liquidPhases two: every stage liquid is stable as ONE liquid"
                              " (tangent-plane test, " << N << " stages); the column is the one-liquid column.\n";
             return false;
@@ -3261,6 +3143,74 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         if (lastWasBase) { splitRan = false;  splitFinalResidual = baseResidualNorm; }
         (void)ptAnyUsed;
         return true;
+    };
+
+    // ===== THE SEED'S PHASE POLICY (C566 S12; S13a: also the CMO seed of `fullMESH`, DESIGN 2.6) =====
+    //  Under `simultaneous` the CMO problem IS the column and this is its whole two-liquid solve.  Under
+    //  `fullMESH` the CMO seed runs the same policy first (before S13a it ran no split solve at all); its
+    //  outcome is HANDED to the fullMESH (`Policy::handOff`), whose own policy run gives the verdict, so
+    //  here the seed neither refuses, nor diagnoses, nor warns (`phasePolicySeedOfFull`).
+    auto seedPhasePolicy = [&](bool underFull) -> void
+    {
+        const std::string seedModel = underFull ? "fullMESH, CMO seed phase" : "simultaneous";
+        phasePolicySeedOfFull = underFull;
+        //  A one-liquid column whose liquid sits in a miscibility gap on some stage may well be one
+        //  the one-liquid Newton cannot solve (Young's dehydration column): its best iterate is then
+        //  the START of the split system, announced, and the column is judged on the split Newton.
+        const bool oneLiquidOk = res.converged;
+        sVector wb = res.x;
+        bool conv = true;
+        //  The decanter shifted the CMO traffic by (R - R0) D above; the residual re-applies the
+        //  shift from the SEED traffic, so the solve starts from the seed and the shift is redone.
+        std::vector<scalar> Lsv = L, Vsv = V;
+        if (decant) { L = decL0;  V = decV0; }
+        if (!oneLiquidOk && verbosity >= 1)
+            std::cout << "  [two liquids] the one-liquid Newton did not converge (|F| = " << std::scientific
+                      << std::setprecision(3) << res.residual << std::defaultfloat << "); its best iterate is"
+                         " the start of the split system (tangent-plane test on it)\n";
+        bool ran = false;
+        const auto resSplit = [&](const sVector& w, const SplitCtx& c) { return residualWith(w, &c); };
+        //  THE PHASE POLICY (C566 step 4, S12) decides the split set: the base solve above is its first
+        //  round; every unstable stage enters at once, a pinned stage that is no longer unstable leaves,
+        //  and the run is accepted only on a converged round with no unstable liquid.  It replaced the
+        //  set logic of the two-liquid solve, the twenty re-seeding rounds and the heterogeneous start.
+        //  A stage the reboiler rule forbids is never entered; the run is refused by name (thrown) when
+        //  such a stage is still unstable at the round that would otherwise be accepted.
+        try
+        {
+            ran = runPhasePolicy("seed", seedModel, nv, opts, residual, resSplit, res, wb, conv);
+        }
+        catch (const std::exception& e)
+        {
+            if (phasePolicyRan && phaseOutcome.end == columnPhasePolicy::End::structuralSplit) throw;
+            //  a padded system that could not be evaluated at its start: the last committed state stands
+            restoreCommittedSplitSet();
+            ran = splitRan;  conv = false;
+            const std::string note = std::string("the two-liquid solve stopped: ") + e.what();
+            std::cout << "  [two liquids] " << note << "\n";
+            AdvisoryLog::instance().add("solver", "warning", "distillationColumn",
+                                        "column '" + dict->name() + "' (" + seedModel + ", two liquids): " + note);
+        }
+        if (ran)
+        {
+            res.x = wb;
+            res.iterations += splitIters;
+            res.residual = splitFinalResidual;
+            res.converged = conv;
+            if (decant)
+            {
+                const scalar dRD2 = (wb[iDec] - decR0) * D;
+                R = wb[iDec];
+                for (std::size_t j = 0; j < N; ++j) { L[j] = decL0[j] + dRD2; V[j] = decV0[j] + dRD2; }
+            }
+            for (std::size_t j = 0; j < N; ++j) unpack(res.x, j, x[j], T[j]);
+        }
+        else
+        {
+            L = Lsv;  V = Vsv;
+            if (!oneLiquidOk && !underFull) diagnoseFailure(residual, res, false, false, false);
+        }
+        phasePolicySeedOfFull = false;
     };
 
     // ===== FULL-MESH refinement (Naphtali-Sandholm) =========================
@@ -3281,6 +3231,22 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     //  The banner's own numbers under `fullMESH`: the full MESH's iterations and
     //  residual (res.iterations stays the CMO seed's, which the KPI publishes).
     bool bannerFull = false;  int bannerIters = 0;  scalar bannerResid = 0.0;
+    //  THE SEED'S PHASE POLICY UNDER `fullMESH` (C566 S13a, DESIGN 2.6): the CMO seed runs the policy
+    //  first, and its outcome is HANDED to the fullMESH by `Policy::handOff` -- accepted: its state and
+    //  set; not accepted but a round converged: that round's state and set, announced; no round
+    //  converged: the one-liquid iterate with no split stage, announced.  An unconverged split state is
+    //  never handed over.  One Policy, one budget, for both problems.
+    columnPhasePolicy::HandOff phaseHandOff;
+    bool phaseHandOffSet = false;
+    if (fullMeshWord && twoLiq)
+    {
+        seedPhasePolicy(true);
+        if (phasePolicyRan)
+        {
+            phaseHandOff = phasePolicy.handOff(phaseOutcome);
+            phaseHandOffSet = true;
+        }
+    }
     if (fullMeshWord)
     {
         const std::size_t mv = n + 2;              // x_{0..n-2}, T, V, L per stage
@@ -3394,7 +3360,13 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             o << std::scientific << std::setprecision(3) << v;
             return o.str();
         };
-        if (cmoSeedFailed)
+        if (phaseHandOffSet && phaseHandOff.announced)
+        {
+            const std::string msg = "column '" + dict->name() + "' (" + fmModel + "): " + phaseHandOff.note;
+            AdvisoryLog::instance().add("solver", "warning", "distillationColumn", msg);
+            std::cerr << "  [solver] " << msg << "\n";
+        }
+        if (cmoSeedFailed && !(phaseHandOffSet && phaseHandOff.from == columnPhasePolicy::HandOff::From::lastConverged))
         {
             const std::string msg = "column '" + dict->name() + "' (" + fmModel
                 + "): the constant-molal-overflow phase that seeds the full"
@@ -3414,6 +3386,49 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         }
         if (specBoil) w0[iD] = D;
         if (decant) for (std::size_t k = 0; k < nDec; ++k) w0[iDecF + k] = res.x[iDec + k];
+        //  THE HANDED STATE (S13a).  Accepted: the seed's last solve, already unpacked into x, T, V, L
+        //  above, so w0 is it.  Otherwise the state handed over is not the last solve's: x, T and the
+        //  decanter's tail (with the traffic it shifts) are read from it.  A non-empty handed set starts
+        //  the fullMESH PADDED: each stage block [x, T, V, L] then the seed's [explicit liquid, its lever
+        //  fraction], with the seed's explicit-liquid choice.
+        const bool handPadded = phaseHandOffSet && !columnPhasePolicy::empty(phaseHandOff.set);
+        sVector u2Hand;
+        std::vector<char> explicitHand;
+        if (phaseHandOffSet && phaseHandOff.from != columnPhasePolicy::HandOff::From::accepted
+            && !phaseHandOff.u.empty())
+        {
+            const sVector& uh = phaseHandOff.u;
+            const std::size_t tailS = res.x.size() - N * nv;
+            const std::size_t blk = (uh.size() - tailS) / N;
+            for (std::size_t j = 0; j < N; ++j)
+            {
+                for (std::size_t i = 0; i + 1 < n; ++i) w0[j*mv+i] = uh[j*blk + i];
+                w0[j*mv + (n-1)] = uh[j*blk + (n-1)];
+            }
+            if (decant)
+            {
+                for (std::size_t k = 0; k < nDec; ++k) w0[iDecF + k] = uh[N*blk + (iDec - N*nv) + k];
+                const scalar dRD2 = (w0[iDecF] - decR0) * D;
+                for (std::size_t j = 0; j < N; ++j)
+                { w0[j*mv + n] = decV0[j] + dRD2;  w0[j*mv + n+1] = decL0[j] + dRD2; }
+            }
+        }
+        if (handPadded)
+        {
+            const sVector& uh = phaseHandOff.u;
+            const std::size_t tailS = res.x.size() - N * nv;
+            const std::size_t blk = (uh.size() - tailS) / N;          // the seed's padded block, nv + n
+            const std::size_t bsF = mv + n, tailF = mU - N * mv;
+            u2Hand.assign(N * bsF + tailF, 0.0);
+            for (std::size_t j = 0; j < N; ++j)
+            {
+                for (std::size_t k = 0; k < mv; ++k) u2Hand[j*bsF + k] = w0[j*mv + k];
+                for (std::size_t k = 0; k < n; ++k)  u2Hand[j*bsF + mv + k] = uh[j*blk + nv + k];
+            }
+            for (std::size_t k = 0; k < tailF; ++k) u2Hand[N*bsF + k] = w0[N*mv + k];
+            explicitHand = phaseHandOff.from == columnPhasePolicy::HandOff::From::accepted
+                         ? phaseExplicitAtLast : phaseExplicitAtConverged;
+        }
         solver::NDOptions optsF = columnLadder::baseNewtonOptions(reactive ? 80 : 60);
         //  C536: a stalled full MESH fails fast and by name (NDOptions::stallWindow).
         optsF.stallWindow = 5;  optsF.stallFactor = 0.9;
@@ -3562,13 +3577,17 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         }
         return resF;
         };   // fullPhases
-        auto resF = fullPhases(w0);
+        //  A padded hand-off starts the fullMESH on the padded system at the handed set: the phase
+        //  policy's first round below; the one-liquid ladder is not run.
+        solver::NDResult resF;
+        if (!handPadded) resF = fullPhases(w0);
+        else { resF.x = w0;  resF.converged = false;  resF.residual = std::numeric_limits<scalar>::quiet_NaN(); }
         //  RETRY RUNG (C184 slice 2), the full MESH: from the thermodynamic
         //  profile's T and x with the constant-molal flows the CMO already
         //  gave, only when the run from the CMO seed returned NOT converged.
         //  The same residual, the same box, the same verdict rule: the final
         //  answer is the full MESH's own, never another model's.
-        if (!resF.converged && retryWithThermoSeed)
+        if (!handPadded && !resF.converged && retryWithThermoSeed)
         {
             announceTrialRefusals();   // the CMO-seeded run's own announcement, before the retry resets it
             const std::string kFullFirst = "the full MESH seeded from the constant-molal-overflow profile";
@@ -3609,51 +3628,53 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         }
         announceTrialRefusals();
         for (std::size_t j = 0; j < N; ++j) unpackF(resF.x, j, x[j], T[j], V[j], L[j]);
-        if (twoLiq && resF.converged)
+        //  THE PHASE POLICY ON THE FULLMESH (C566 S13a, DESIGN 2.1 and 2.6).  The loop continues on the
+        //  padded fullMESH with what is left of the column's budget (at least one set change): from the
+        //  base fullMESH just solved (its end, converged or not, is the round's state), or -- a padded
+        //  hand-off -- from the seed's set and state.  It replaced the fullMESH's own two-liquid solve,
+        //  which ran once from a converged one-liquid fullMESH, with its private threshold, its twenty
+        //  re-seeding rounds and the reboiler refusal it caught.  The verdict is the fullMESH's.
+        bool fullPolicyReported = false;
+        if (twoLiq)
         {
             sVector wb = resF.x;
-            bool conv = true;
-            if (twoLiquidSolve(mv, wb, optsF,
-                               [&](const sVector& w, const SplitCtx& c)
-                               { fullResidualEvals.fetch_add(1, std::memory_order_relaxed); return residualFwith(w, &c); },
-                               conv, "fullMESH"))
+            bool conv = resF.converged;
+            const auto resFull = [&](const sVector& w, const SplitCtx& c)
+            { fullResidualEvals.fetch_add(1, std::memory_order_relaxed); return residualFwith(w, &c); };
+            const long evBase = fullResidualEvals.load();
+            bool ran = false;
+            phaseOutcome = columnPhasePolicy::Outcome();
+            phasePolicyRan = false;
+            try
             {
-                //  SET UPDATE AFTER A CONVERGED SPLIT (C566).  The split set was read on the ONE-liquid
-                //  profile; with the top stage split, its second liquid runs down and the stages below
-                //  may leave the one-liquid region in turn (or a stage may return to it).  The converged
-                //  profile is re-tested and re-seeded by the same functions until the set no longer
-                //  changes (at most twenty rounds, each announced); a stall keeps the last set.
-                const auto resFull = [&](const sVector& w, const SplitCtx& c)
-                { fullResidualEvals.fetch_add(1, std::memory_order_relaxed); return residualFwith(w, &c); };
-                int itSplit = splitIters;
-                for (int round = 1; conv && round <= 20; ++round)
-                {
-                    const std::vector<char> setWas = splitIn;
-                    sVector wn = wb;
-                    bool cn = true, rn = false;
-                    try { rn = twoLiquidSolve(mv, wn, optsF, resFull, cn, "fullMESH", false, &setWas); }
-                    catch (const std::exception& e)
-                    {
-                        restoreCommittedSplitSet();
-                        std::cout << "  [two liquids] set update stopped: " << e.what()
-                                  << "  The split set of the last Newton that ran stands.\n";
-                        break;
-                    }
-                    if (!rn) break;
-                    if (verbosity >= 1)
-                        std::cout << "  [two liquids] set update, round " << round << ": the converged profile was"
-                                     " re-tested, the split set changed and the column was solved again on it\n";
-                    wb = wn;  conv = cn;  itSplit += splitIters;
-                }
-                splitIters = itSplit;
+                ran = handPadded
+                    ? runPhasePolicy("fullMESH", "fullMESH", mv, optsF, residualF, resFull, resF, wb, conv,
+                                     &phaseHandOff.set, &u2Hand, &explicitHand)
+                    : runPhasePolicy("fullMESH", "fullMESH", mv, optsF, residualF, resFull, resF, wb, conv,
+                                     nullptr, nullptr, nullptr, evBase);
+            }
+            catch (const std::exception& e)
+            {
+                if (phasePolicyRan && phaseOutcome.end == columnPhasePolicy::End::structuralSplit) throw;
+                //  a padded system that could not be evaluated at its start: the last committed state stands
+                restoreCommittedSplitSet();
+                ran = false;  conv = false;
+                resF.converged = false;  res.converged = false;
+                const std::string note = std::string("the two-liquid solve stopped: ") + e.what();
+                std::cout << "  [two liquids] " << note << "\n";
+                AdvisoryLog::instance().add("solver", "warning", "distillationColumn",
+                                            "column '" + dict->name() + "' (fullMESH, two liquids): " + note);
+                fullPolicyReported = true;
+            }
+            if (ran)
+            {
                 resF.x = wb;
+                resF.iterations += splitIters;
                 res.iterations += splitIters;
+                resF.converged = conv;
+                resF.residual = splitFinalResidual;
+                if (!conv) { res.converged = false;  resF.stopReason.clear();  fullPolicyReported = true; }
                 for (std::size_t j = 0; j < N; ++j) unpackF(resF.x, j, x[j], T[j], V[j], L[j]);
-                if (!conv)
-                {
-                    resF.converged = false;  res.converged = false;
-                    resF.residual = splitFinalResidual;  resF.stopReason.clear();
-                }
             }
         }
         if (reactive)
@@ -3711,7 +3732,8 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             }
             catch (const std::exception&) {}
         }
-        if (!resF.converged && twoLiq && !splitFailNote.empty())
+        if (fullPolicyReported) {}       // the phase policy gave the verdict by name (S13a)
+        else if (!resF.converged && twoLiq && !splitFailNote.empty())
         {
             //  the system that failed is the padded one: its own account, never the one-liquid diagnosis
             std::cerr << "  [diagnosis] " << splitFailNote << "\n";
@@ -3766,64 +3788,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     else if (!res.converged && !twoLiq)
         diagnoseFailure(residual, res, false, false, false);
     else if (twoLiq)
-    {
-        //  A one-liquid column whose liquid sits in a miscibility gap on some stage may well be one
-        //  the one-liquid Newton cannot solve (Young's dehydration column): its best iterate is then
-        //  the START of the split system, announced, and the column is judged on the split Newton.
-        const bool oneLiquidOk = res.converged;
-        sVector wb = res.x;
-        bool conv = true;
-        //  The decanter shifted the CMO traffic by (R - R0) D above; the residual re-applies the
-        //  shift from the SEED traffic, so the solve starts from the seed and the shift is redone.
-        std::vector<scalar> Lsv = L, Vsv = V;
-        if (decant) { L = decL0;  V = decV0; }
-        if (!oneLiquidOk && verbosity >= 1)
-            std::cout << "  [two liquids] the one-liquid Newton did not converge (|F| = " << std::scientific
-                      << std::setprecision(3) << res.residual << std::defaultfloat << "); its best iterate is"
-                         " the start of the split system (tangent-plane test on it)\n";
-        bool ran = false;
-        const auto resSplit = [&](const sVector& w, const SplitCtx& c) { return residualWith(w, &c); };
-        //  THE PHASE POLICY (C566 step 4, S12) decides the split set: the base solve above is its first
-        //  round; every unstable stage enters at once, a pinned stage that is no longer unstable leaves,
-        //  and the run is accepted only on a converged round with no unstable liquid.  It replaced the
-        //  set logic of the two-liquid solve, the twenty re-seeding rounds and the heterogeneous start.
-        //  A stage the reboiler rule forbids is never entered; the run is refused by name (thrown) when
-        //  such a stage is still unstable at the round that would otherwise be accepted.
-        try
-        {
-            ran = runPhasePolicy("seed", "simultaneous", nv, opts, residual, resSplit, res, wb, conv);
-        }
-        catch (const std::exception& e)
-        {
-            if (phasePolicyRan && phaseOutcome.end == columnPhasePolicy::End::structuralSplit) throw;
-            //  a padded system that could not be evaluated at its start: the last committed state stands
-            restoreCommittedSplitSet();
-            ran = splitRan;  conv = false;
-            const std::string note = std::string("the two-liquid solve stopped: ") + e.what();
-            std::cout << "  [two liquids] " << note << "\n";
-            AdvisoryLog::instance().add("solver", "warning", "distillationColumn",
-                                        "column '" + dict->name() + "' (simultaneous, two liquids): " + note);
-        }
-        if (ran)
-        {
-            res.x = wb;
-            res.iterations += splitIters;
-            res.residual = splitFinalResidual;
-            res.converged = conv;
-            if (decant)
-            {
-                const scalar dRD2 = (wb[iDec] - decR0) * D;
-                R = wb[iDec];
-                for (std::size_t j = 0; j < N; ++j) { L[j] = decL0[j] + dRD2; V[j] = decV0[j] + dRD2; }
-            }
-            for (std::size_t j = 0; j < N; ++j) unpack(res.x, j, x[j], T[j]);
-        }
-        else
-        {
-            L = Lsv;  V = Vsv;
-            if (!oneLiquidOk) diagnoseFailure(residual, res, false, false, false);
-        }
-    }
+        seedPhasePolicy(false);
     // ========================================================================
 
     // Distillate: x_D = y_1 = K_1·x_1, normalised -- the condensate of stage
