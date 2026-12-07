@@ -135,10 +135,11 @@ def main():
 
     try:
         # ---- I3: zero catalyst = no reaction block ------------------------------------------------------
-        rc0, o0 = go(solve, C20, lambda c: set_key(c, r"catalystMass\s+[^;]+;", "catalystMass 0 kg;"))
+        rc0, o0 = go(solve, C20, lambda c: set_key(c, r"(\n\s+)catalystMass\s+[^;]+;", r"\1catalystMass 0 kg;"))
         rc1, o1 = go(solve, C20, lambda c: set_key(c, r"\n        reaction\n        \{.*?\n        \}\n", "\n"))
         if rc0 != 0 or rc1 != 0:
-            fail(f"I3 column20: exit {rc0} with catalystMass 0 kg, {rc1} without the reaction block")
+            why = next((ln.strip() for ln in o1.splitlines() if ln.startswith("ERROR")), "") if rc1 else ""
+            fail(f"I3 FINDING column20: exit {rc0} with catalystMass 0 kg, {rc1} without the reaction block {why}")
         else:
             w, k, only = compare(o0, o1)
             notes.append(f"I3 {w:.1e} ({k})")
@@ -146,7 +147,7 @@ def main():
                 fail(f"I3 FINDING column20: zero catalyst differs from no reaction block by {w:.3e} relative at {k}")
         # ---- I4: the limit E -> 1 -------------------------------------------------------------------------
         def murph(e):
-            return lambda c: set_key(c, r"murphreeEfficiency\s+[^;]+;", "murphreeEfficiency %s;" % e)
+            return lambda c: set_key(c, r"(\n\s+)murphreeEfficiency\s+[^;]+;", r"\1murphreeEfficiency %s;" % e)
         runs = {}
         for tag, e in (("1", "1.0"), ("1m6", "0.999999"), ("1m3", "0.999"), ("07", "0.70")):
             rc, runs[tag] = go(solve, C27, murph(e))
@@ -213,6 +214,8 @@ variants
         rcB, oB = go(solve, C26, companion)
         if rcA != 0 or rcB != 0:
             fail(f"I6 column26: exit {rcA} without the companion, {rcB} with the copy")
+        elif "variants: `tieLines`" not in oB:
+            fail("I6 column26: the companion variant was not read (the probe edit did nothing)")
         else:
             w, k, only = compare(oA, oB)
             notes.append(f"I6 {w:.1e} ({k})")
@@ -222,6 +225,8 @@ variants
         fail(f"the gate's own edit did not apply: {e}")
     except gatekit.GateRefusal as e:
         fail(str(e))
+    if failures:
+        print("measured: " + "; ".join(notes))
     return gatekit.verdict("check_column_invariants", failures, "; ".join(notes))
 
 
