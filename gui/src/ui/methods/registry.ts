@@ -2223,21 +2223,12 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  `rampUp` and the one `price` of the case should be.  `theory` is the
   //  discounted-cash-flow chapter, whose present value the page uses.
   {
-    id: "patent-expiry", level: "intro", blurb: "See how patent expiry and generic entry reshape price.",
+    id: "patent-expiry", level: "intro", blurb: "Price erosion, generic volume and the economics of an expiring patent.",
     label: "Patent expiry and generic entry",
     discipline: "Process design & economics", kind: "notes",
     status: "live",
-    origins: ["page", "reference", "assumption"],
-    teaches: "That a generic drug plant is designed for a market its "
-      + "originator's patent calendar creates: the price falls with the "
-      + "number of generic producers (or with time), the volume moves to "
-      + "the generics along a second curve, and the newcomer wins a share "
-      + "of it -- all declared as editable curves whose points are marked "
-      + "stated (a published study gives that number) or assumed -- and "
-      + "what the case's economics reads from them (a rampUp list and one "
-      + "discounted-volume-weighted price), with the revenue at risk if the "
-      + "entry is a year or two late or the erosion deeper.  Not a "
-      + "freedom-to-operate analysis.",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "Patent expiry and generic entry: the generic price ratio against the number of producers or time, the generic share and the newcomer's volume, revenue and its present value at the launch and at first entry, and the rampUp list and single price the case's economics reads, set beside the engine's appraisal of a plant with a ramp-up. Curve points are marked stated or assumed. Not a freedom-to-operate analysis.",
     theory: "ch:economics",
   },
   //  COMMISSIONED 2026-11-02 (DEV.md 4c C210, synthesis items E7 and E8 of

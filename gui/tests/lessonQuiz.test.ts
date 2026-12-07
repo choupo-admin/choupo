@@ -440,6 +440,7 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "patent-expiry": {
     quiz: PATENT_QUIZ, quizName: "PATENT_QUIZ", lesson: PATENT_STEPS, lessonName: "PATENT_STEPS",
     file: "src/ui/methods/PatentExpiryTool.tsx", tool: PatentExpiryTool,
+    maxQuestions: { n: 9, why: "C535 handbook chapter: the five questions of the earlier page keep their ids, four numerical problems are added with their answers" },
   },
   "economics-errors": {
     quiz: ECON_ERRORS_QUIZ, quizName: "ECON_ERRORS_QUIZ", lesson: ECON_ERRORS_STEPS, lessonName: "ECON_ERRORS_STEPS",

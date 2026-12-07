@@ -1721,6 +1721,17 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "try-it-move-the-dead-time": "constant-pressure-cake-filtration",
     "where-the-average-rate-peaks": "average-rate-and-the-best-volume-per-cycle",
   },
+  "patent-expiry": {
+    // 2026-12-07 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
+    "check-your-understanding": "problems",
+    "in-this-industry-the-patent-decides-the-business-case": "market-volume-before-loss-of-exclusivity",
+    "late-by-a-year-the-market-moves-on-without-you": "revenue-and-present-value",
+    "price-erosion-is-a-curve-and-there-are-two-ways-to-index-it": "generic-price-ratio",
+    "the-market-the-originator-leaves-behind": "market-volume-before-loss-of-exclusivity",
+    "the-numbers-to-paste-into-the-case": "the-ramp-up-list-and-the-single-price-of-the-case",
+    "volume-moves-to-the-generics-along-a-second-curve": "generic-share-and-the-newcomer-s-volume",
+    "what-the-plant-s-economics-reads-from-the-market": "the-ramp-up-list-and-the-single-price-of-the-case",
+  },
 };
 
 /** The renamed keys of one tool (old -> new); empty for a tool that renamed none. */

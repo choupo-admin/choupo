@@ -353,7 +353,7 @@ describe("the lesson and the registry", () => {
     const t = METHOD_TOOLS.find((x) => x.id === "patent-expiry")!;
     expect(t.status).toBe("live"); expect(t.kind).toBe("notes");
     expect(t.discipline).toBe("Process design & economics");
-    expect([...t.origins].sort()).toEqual(["assumption", "page", "reference"]);
+    expect([...t.origins].sort()).toEqual(["assumption", "engine", "page", "reference"]);
     expect(t.theory).toBe("ch:economics");
     expect(read("docs/theoryGuide.tex")).toContain("\\label{ch:economics}");
   });
