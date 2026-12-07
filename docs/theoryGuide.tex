@@ -25081,6 +25081,201 @@ could still slip a split past a too-sparse probe set --- which is why
 Michelsen Part~I's second-order Newton on $\mathrm{tpd}$ remains the
 rigorous tool on the roadmap.
 
+\subsection{A certificate of stability: bounding the tangent-plane distance on every box}
+\label{sec:stability-certificate}
+
+The test of \S\ref{sec:tpd} \emph{searches}: it follows a handful of starts
+downhill and reports the lowest $\mathrm{tm}$ it met.  A negative value is a
+proof of instability; the absence of one proves nothing, because a start may
+simply not have been placed in the right basin.  The certifier
+(\code{solver::certifyLiquidStability}, \code{src/solver/StabilityCertificate.H})
+asks the other question: can it be \emph{proven} that no trial composition
+anywhere on the simplex lies below the tangent plane by more than a declared
+amount $\varepsilon$?  It answers with one of three verdicts, and it never
+changes what the search or a flash decides.
+
+\subsubsection*{What is bounded}
+
+Write a trial phase as $Y_i = s\,y_i$ with $\sum_i y_i = 1$.  The quantity of
+\eqref{eq:tpd-tm} is then $\mathrm{tm} = 1 + s\,(\ln s + \mathrm{tpd}(\yv) - 1)$
+with $\mathrm{tpd}$ of \eqref{eq:tpd-def}, and its least value over the scale
+$s$ is taken at $s = e^{-\mathrm{tpd}}$:
+\begin{equation}
+  \begin{aligned}
+  \min_{s>0}\,\mathrm{tm}(s\,\yv) &= 1 - e^{-\mathrm{tpd}(\yv)}, \\
+  \mathrm{tpd}(\yv) &= \sum_i y_i \ln y_i + \frac{g^E(\yv)}{RT}
+                     - \sum_i y_i h_i ,
+  \qquad h_i = \ln\bigl(z_i\gamma_i(\zv)\bigr).
+  \end{aligned}
+  \label{eq:cert-D}
+\end{equation}
+So ``$\mathrm{tm}\ge-\varepsilon$ for every $\mathbf{Y}>0$'' is the same
+statement as
+\begin{equation}
+  \mathrm{tpd}(\yv) \;\ge\; -\ln(1+\varepsilon)
+  \quad\text{for every } \yv \text{ on the simplex.}
+  \label{eq:cert-threshold}
+\end{equation}
+
+\subsubsection*{Intervals with outward widening}
+
+A proof needs numbers that cannot err on the wrong side.  Every quantity is
+carried as a closed interval $[\underline a,\overline a]$ of doubles that
+\emph{contains} the real value (\code{src/core/Interval.H}).  A sum, difference,
+product or quotient is evaluated in the ordinary round-to-nearest arithmetic
+and each end is then moved one unit in the last place outward; round-to-nearest
+errs by at most half a unit, so the result is an enclosure with no assumption
+about the machine.  The range of $y\ln y$ on an interval is taken in closed
+form (convex, minimum $-1/e$ at $y=1/e$).  The logarithm and the exponential
+come from the C library: their values are \emph{assumed} accurate to one unit
+in the last place and each end is moved two units outward.  That is an
+assumption about the library, not something the engine proves, and every
+certificate prints it.
+
+The activity model supplies the enclosure of its own formula over a box of
+compositions through one optional method, \code{ActivityModel::lnGammaInterval}:
+for every composition of the box it returns intervals that contain
+$\ln\gamma_i$ and intervals that contain functions $e_i$ with
+$g^E/RT=\sum_i y_i e_i$.  NRTL implements it (\code{NRTL::lnGammaInterval}).
+With $N_i=\sum_j\tau_{ji}G_{ji}y_j$, $D_i=\sum_k G_{ki}y_k$, $q_i=N_i/D_i$ and
+$t_j=y_j/D_j$, the formula of \S\ref{sec:nrtl} reads
+\begin{equation}
+  \ln\gamma_i \;=\; q_i + \sum_j t_j\,G_{ij}\,(\tau_{ij}-q_j),
+  \qquad \frac{g^E}{RT} \;=\; \sum_i y_i\,q_i ,
+  \label{eq:cert-nrtl}
+\end{equation}
+and two facts keep the enclosures narrow on a wide box: $q_i$ is a weighted
+mean of the $\tau_{ji}$ (weights $G_{ji}y_j\ge0$, $\tau_{ii}=0$ included), so
+its interval is intersected with $[\min_j\tau_{ji},\max_j\tau_{ji}]$; and
+$t_i=y_i/(y_i+S_i)$, $S_i=\sum_{k\ne i}G_{ki}y_k$, rises with $y_i$ and falls
+with $S_i$, so its range is read at the corners and stays inside $[0,1]$.
+$\tau_{ij}$ and $G_{ij}$ are enclosed from the stored $a_{ij}$, $b_{ij}$,
+$\alpha_{ij}$ and $T$.
+
+\subsubsection*{Two bounds on a box, and bisection}
+
+A box is a product of intervals for $y_1,\dots,y_{n-1}$; $y_n=1-\sum_{i<n}y_i$
+follows.  Two lower bounds of $\mathrm{tpd}$ over the part of the box that
+lies on the simplex are computed and the larger is kept.
+\begin{description}
+\item[First order.] The natural interval extension of \eqref{eq:cert-D}:
+  $\sum_i\bigl([y_i\ln y_i] + [y_i]\,([e_i]-[h_i])\bigr)$.  Its error is
+  proportional to the width $w$ of the box.
+\item[Centred (mean-value form).] On the simplex,
+  $\partial\,\mathrm{tpd}/\partial y_i = g_i - g_n$ with
+  $g_i=\ln y_i+\ln\gamma_i(\yv)-h_i$: the derivative of $\ln\gamma$ drops out
+  by the Gibbs--Duhem relation, and the $+1$ of $\mathrm{d}(y\ln y)$ cancels
+  between $i$ and $n$.  The mean-value theorem along the segment from the
+  box centre $\mathbf{c}$ to $\yv$ (the box cut by the simplex is convex)
+  then gives
+  \begin{equation}
+    \mathrm{tpd}(\yv) \;\ge\; \mathrm{tpd}(\mathbf{c})
+      + \sum_{i<n}\bigl([g_i]-[g_n]\bigr)\,(y_i-c_i),
+    \label{eq:cert-centred}
+  \end{equation}
+  with $[g_i]$ the enclosure of $g_i$ over the box.  It needs the enclosure
+  of $\ln\gamma$ only --- no second derivatives.  Where the reduced gradient
+  vanishes its enclosure has width of order $w$, so the bound errs by order
+  $w^2$.
+\end{description}
+The difference matters exactly where it is needed.  At the feed itself
+$\mathrm{tpd}=0$ with zero reduced gradient, so every box near the feed has a
+true minimum within $O(w^2)$ of zero: a first-order bound cannot discard it
+until $w$ is of order $\varepsilon$, and the number of such boxes grows as
+$\varepsilon^{-(n-1)/2}$; the centred bound discards it at $w$ of order
+$\sqrt{\varepsilon}$.  A box that touches a face $y_i=0$ (where $\ln y_i$ is
+unbounded), or whose centre is not inside the simplex, keeps the first-order
+bound alone.
+
+A box whose bound satisfies \eqref{eq:cert-threshold} is discarded.  Otherwise
+$\mathrm{tpd}$ is enclosed at its centre; if the upper end is below the
+threshold the feed is unstable and the centre is returned.  Otherwise the box
+is cut in two along its widest edge.  The first $20\,000$ boxes are taken
+breadth first (coarse centres find an instability early), the rest depth
+first.  The search stops at a declared budget of boxes (default $200\,000$),
+and a box narrower than $10^{-12}$ that is still undecided is left unresolved.
+The default $\varepsilon$ is $10^{-4}$, a declared choice printed with every
+verdict; it is not the marginal floor of \eqref{eq:tpd-marginal}.
+
+\subsubsection*{The verdicts, and what each one proves}
+
+\begin{description}
+\item[\code{PROVEN STABLE}] every box was discarded:
+  $\mathrm{tm}\ge-\varepsilon$ for every trial composition.  Printed with
+  $\varepsilon$ and the number of boxes.  It does \emph{not} say
+  $\mathrm{tm}\ge0$: a further liquid with $-\varepsilon\le\mathrm{tm}<0$ is
+  not excluded.
+\item[\code{UNSTABLE}] a composition is exhibited at which the enclosure of
+  $\mathrm{tm}$ lies below $-\varepsilon$.  Printed with the point and the
+  enclosure.  The point is the first one found, not the minimum of
+  $\mathrm{tm}$.
+\item[\code{UNDECIDED}] the budget ran out or a box was left unresolved.
+  Printed with the boxes used.  Nothing is proven either way.
+\end{description}
+A fourth answer is not a verdict on the liquid: \code{NOT CERTIFIABLE}, when
+the activity model has no interval method (it is named: every model other
+than plain NRTL today, and NRTL with \code{ternaryTerms}) or the feed has a
+component with $z_i\le0$.
+
+Every sentence ends with \emph{for the model and parameters as stored, at
+$(T,P)$}.  What is proven is a property of the model's Gibbs-energy surface
+with the pair parameters, the temperature and the feed taken as the doubles
+the run holds, under the assumption on the C library stated above.  It is
+not a statement about the real mixture (the parameters carry their own
+uncertainty), not about the engine's double-precision evaluation of $\gamma$
+in a flash, and not about a unit that contains the liquid.  An activity model
+does not depend on pressure; $P$ only names the state.
+
+\subsubsection*{Measured}
+
+NRTL with the catalogue's pairs at $298.15$~K, budget $200\,000$ boxes
+(\code{test/c550\_stability\_certificate.cpp}; the counts equal those of the
+measurement program \code{test/c550\_interval\_tm\_measure.cpp}):
+
+\begin{center}
+\begin{tabular}{llrr}
+\toprule
+feed & $\varepsilon$ & first order alone & centred \\
+\midrule
+ethanol/water $0.5/0.5$ & $10^{-4}$ & $1\,423$ & $61$ \\
+ & $10^{-6}$ & $15\,505$ & $85$ \\
+ & $10^{-8}$ & $159\,803$ & $109$ \\
+ethanol/benzene $0.5/0.5$ & $10^{-4}$ & $3\,235$ & $89$ \\
+ & $10^{-6}$ & $30\,679$ & $141$ \\
+ & $10^{-8}$ & undecided & $201$ \\
+water/ethanol/benzene $0.3/0.6/0.1$ & $10^{-4}$ & undecided & $1\,741$ \\
+ & $10^{-6}$ & undecided & $2\,511$ \\
+ & $10^{-8}$ & undecided & $3\,283$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The feed water/ethanol/benzene $0.55/0.05/0.40$ is returned
+\code{UNSTABLE} after $104$ boxes at $\yv=(0.90625,\,0.0625,\,0.03125)$ with
+$\mathrm{tm}\le-1.2530\times10^{-2}$; the same point evaluated in plain
+doubles through \code{NRTL::gamma} gives $\mathrm{tpd}=-1.24524\times10^{-2}$.
+As a tripwire, $384\,333$ random points in $20\,000$ random boxes were
+evaluated in plain doubles and none fell below the bound of its box; that is
+evidence of inclusion, not a proof of rigour.
+
+\paragraph{Validity and limits.}  Plain NRTL only.  Measured on two binaries
+and one ternary; no four-component run.  A feed with a trace component costs
+more boxes because the boxes on the face keep the first-order bound.  Near a
+plait point the quadratic term that the centred bound relies on vanishes and
+the count must grow; that was not measured.  The certifier has no caller in a
+flash or a column yet.
+
+\paragraph{Source.}  The tangent-plane criterion: Michelsen, \emph{Fluid Phase
+Equilibria} 9 (1982) 1--19.  The reduction \eqref{eq:cert-D}, the bounds of
+\eqref{eq:cert-nrtl} and the simplex form \eqref{eq:cert-centred} are derived
+here; the centred (mean-value) form is the standard second-order inclusion of
+interval analysis, stated without a book consulted for this section.  The
+interval-Newton treatment of phase stability (Hua, Brennecke and Stadtherr,
+\emph{Fluid Phase Equilibria} 116 (1996) 52--59; Tessier, Brennecke and
+Stadtherr, \emph{Chem.\ Eng.\ Sci.} 55 (2000) 1785--1796, volume and pages
+unconfirmed) was \emph{not read}; nothing here is taken from it and Choupo
+does not implement it.
+
 \subsection*{The Gibbs surface}
 
 For a two-phase split of a feed of composition $\xv_z$ at temperature
