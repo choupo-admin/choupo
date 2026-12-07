@@ -1711,6 +1711,16 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "three-questions-pick-the-source": "selection-of-a-source",
     "uncertainty-travels-with-the-number": "uncertainty-and-the-held-out-deviation",
   },
+  "filter-press-cycle": {
+    // 2026-12-07 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
+    "a-cake-that-grows-against-a-cloth": "constant-pressure-cake-filtration",
+    "check-your-understanding": "problems",
+    "how-flat-the-peak-is": "sensitivity-of-the-rate-to-the-volume-per-cycle",
+    "the-cycle-filter-wash-and-everything-else": "the-press-cycle-filtration-washing-and-dead-time",
+    "the-press-the-engine-runs": "number-of-presses",
+    "try-it-move-the-dead-time": "constant-pressure-cake-filtration",
+    "where-the-average-rate-peaks": "average-rate-and-the-best-volume-per-cycle",
+  },
 };
 
 /** The renamed keys of one tool (old -> new); empty for a tool that renamed none. */

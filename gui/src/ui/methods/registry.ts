@@ -2359,17 +2359,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  and the cycle; the curve is algebra on them (filterCycle.ts) and six more
   //  engine runs of the same case sit on it.
   {
-    id: "filter-press-cycle", level: "core", blurb: "Find the cake size that gives a press its best rate.",
-    label: "When do I open the press?",
+    id: "filter-press-cycle", level: "core", blurb: "Best volume per cycle of a filter press and its flat maximum.",
+    label: "Cake filtration: the filter-press cycle",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
-    origins: ["engine", "page"],
-    teaches: "The filter-press cycle: Ruth's constant-pressure law (t/V a straight line in V, its "
-      + "slope and intercept the engine's own K_p and B), the cycle as filtration, washing and a dead "
-      + "time, and the average rate over the whole cycle, which has a maximum where the time that "
-      + "grows as V squared equals the dead time.  The page moves the dead time and draws the average "
-      + "rate against the volume per cycle with six engine runs of the case on the curve, marks the "
-      + "optimum and the case's own cycle, and shows how flat the peak is: opening at half or at twice "
-      + "the best volume loses exactly the same share.",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "Constant-pressure cake filtration: Ruth's law derived, K_p and B from the engine's own properties and set beside the printed answers of the textbook example, the cycle as filtration, washing and a dead time, and the average rate over the whole cycle, whose maximum lies where the time that grows as V squared equals the dead time. Seven worked examples on the engine's run of filter02_caco3_pressWashing, one more engine run at the best volume, the loss of rate by opening early or late, and the number of presses.",
     theory: "sec:cakeFilter-batchPress",
   },
   //  COMMISSIONED 2026-11-25 (DEV.md 4c C506, the page of its engine half): an

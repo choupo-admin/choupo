@@ -99,6 +99,9 @@ export const SOLVENT_STEPS: readonly LessonStep[] = [
       + "a solute, not to a solvent, and is optional on a record.",
     formula: String.raw`\delta^2 = c = \frac{E_{\mathrm{coh}}}{V} = \frac{\Delta H_{\mathrm{vap}} - R\,T}{V} = \delta_d^2 + \delta_p^2 + \delta_h^2`,
     where: [
+      { sym: "E_{d}", means: "the dispersion part of the cohesive energy", unit: "J/mol" },
+      { sym: "E_{p}", means: "the polar part of the cohesive energy", unit: "J/mol" },
+      { sym: "E_{h}", means: "the hydrogen-bonding part of the cohesive energy", unit: "J/mol" },
       { sym: "\\delta", means: "the Hildebrand solubility parameter, the square root of the cohesive energy density", unit: "MPa½" },
       { sym: "c", means: "the cohesive energy density", unit: "MPa" },
       { sym: "E_{\\mathrm{coh}}", means: "the molar cohesive energy, the energy of vaporization to the ideal-gas state", unit: "J/mol" },

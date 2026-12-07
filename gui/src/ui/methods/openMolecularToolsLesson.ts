@@ -516,6 +516,11 @@ export const OT_STEPS: readonly LessonStep[] = [
       + "water and sets them beside the engine's record and beside the two quantum programs of the table.",
     formula: String.raw`S = R\left[\ln\frac{q}{N_{\mathrm{A}}} + 1 + T\left(\frac{\partial \ln q}{\partial T}\right)_{V}\right]`,
     where: [
+      { sym: "q_{\\mathrm{t}}", means: "the translational partition function", unit: "–" },
+      { sym: "q_{\\mathrm{r}}", means: "the rotational partition function", unit: "–" },
+      { sym: "q_{\\mathrm{v}}", means: "the vibrational partition function", unit: "–" },
+      { sym: "\\pi", means: "the ratio of the circumference of a circle to its diameter", unit: "–" },
+      { sym: "e", means: "the base of the natural logarithm", unit: "–" },
       { sym: "S", means: "molar entropy of the ideal gas", unit: "J/(mol K)" },
       { sym: "R", means: "gas constant", unit: "J/(mol K)" },
       { sym: "q", means: "molecular partition function in the volume V, the product of the translational, rotational and vibrational factors" },
@@ -569,6 +574,7 @@ export const OT_STEPS: readonly LessonStep[] = [
       + "and beside a fitted NRTL pair.",
     formula: String.raw`\ln\gamma_i = \ln\gamma_i^{\mathrm{comb}} + \frac{A_i}{a_{\mathrm{eff}}}\sum_m p_i(\sigma_m)\left[\ln\Gamma_{\mathrm{S}}(\sigma_m) - \ln\Gamma_i(\sigma_m)\right]`,
     where: [
+      { sym: "l_{j}", means: "the bulk factor of component j", unit: "–" },
       { sym: "\\gamma_i", means: "activity coefficient of component i in the mixture" },
       { sym: "\\gamma_i^{\\mathrm{comb}}", means: "combinatorial (Staverman-Guggenheim) part, from molecular sizes" },
       { sym: "A_i", means: "cavity surface area of component i", unit: "angstrom^2" },
@@ -606,8 +612,8 @@ export const OT_STEPS: readonly LessonStep[] = [
     ],
     note: "In the engine: src/thermo/activityCoefficient/CosmoSac.cpp (the grid, the exchange-energy matrix, the "
       + "damped fixed-point iteration for Gamma, and the combinatorial sums).  The 2002 constants and the "
-      + "LVPP-HFTZVP-2018 refit are two variants of the same equations; a profile of a different protocol is "
-      + "refused by name.  Theory Guide: ch:cosmosac.",
+      + "LVPP-HFTZVP-2018 refit are two variants of the same equations; a profile of a different protocol "
+      + "stops the run, with its name.  Theory Guide: ch:cosmosac.",
   },
   {
     n: 3,
@@ -627,6 +633,10 @@ export const OT_STEPS: readonly LessonStep[] = [
       + "measured column, so the agreement shown is that of one implementation with another.",
     formula: String.raw`\ln\gamma_i = \ln\gamma_i^{\mathrm{C}} + \sum_k \nu_k^{(i)}\left[\ln\Gamma_k - \ln\Gamma_k^{(i)}\right]`,
     where: [
+      { sym: "\\Psi_{mk}", means: "the interaction factor of group m on group k", unit: "–" },
+      { sym: "\\Psi_{km}", means: "the interaction factor of group k on group m", unit: "–" },
+      { sym: "\\Psi_{nm}", means: "the interaction factor of group n on group m", unit: "–" },
+      { sym: "\\Theta_{n}", means: "the surface fraction of group n", unit: "–" },
       { sym: "\\gamma_i", means: "activity coefficient of component i" },
       { sym: "\\gamma_i^{\\mathrm{C}}", means: "combinatorial part" },
       { sym: "\\nu_k^{(i)}", means: "number of groups k in a molecule of component i" },
