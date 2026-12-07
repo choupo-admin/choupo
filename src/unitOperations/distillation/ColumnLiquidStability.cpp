@@ -38,6 +38,8 @@ License
 
 #include "core/Advisory.H"
 #include "solver/StabilityTest.H"
+#include "solver/StabilityCertificate.H"
+#include <chrono>
 #include "thermo/ThermoPackage.H"
 #include "thermo/phase/Phase.H"
 
@@ -237,6 +239,116 @@ int check(const std::string& unitName, const ThermoPackage& thermo, scalar P_bar
     std::cerr << m.str() << "\n";
     AdvisoryLog::instance().add("model", "error", "distillationColumn", m.str());
     return 1;
+}
+
+
+void certifyStages(const std::string& unitName, const ThermoPackage& thermo, scalar P_bar,
+                   UnitProfile& profile, std::map<std::string, scalar>& kpis, int verbosity)
+{
+    const auto t0 = std::chrono::steady_clock::now();
+    const std::size_t n = thermo.n();
+    const auto itT = profile.columns.find("T");
+    if (itT == profile.columns.end() || profile.xAxis != "stage") return;
+    const std::size_t N = itT->second.size();
+    std::vector<const std::vector<scalar>*> xc(n, nullptr);
+    for (std::size_t i = 0; i < n; ++i)
+    {
+        auto it = profile.columns.find("x_" + thermo.comp(i).name());
+        if (it == profile.columns.end() || it->second.size() != N) return;
+        xc[i] = &it->second;
+    }
+    const auto itB = profile.columns.find("beta");
+    const bool hasBeta = (itB != profile.columns.end() && itB->second.size() == N);
+    const bool reactive = thermo.hasReactiveEquilibrium();
+    const bool activity = thermo.hasActivity();
+
+    //  rank: worst verdict of a stage's liquids
+    const auto code = [](solver::StabilityVerdict v)
+    {
+        switch (v)
+        {
+            case solver::StabilityVerdict::ProvenStable:  return 1;
+            case solver::StabilityVerdict::Unstable:      return -1;
+            case solver::StabilityVerdict::Undecided:     return 0;
+            default:                                      return -2;
+        }
+    };
+    const auto severity = [](int c) { return c == 1 ? 0 : c == -2 ? 1 : c == 0 ? 2 : 3; };
+    std::vector<scalar> proven(N, -2.0);
+    std::vector<std::string> note(N);
+    std::string modelName, firstReason;
+    long boxes = 0;
+    scalar eps = 0.0;
+    for (std::size_t j = 0; j < N; ++j)
+    {
+        std::vector<std::pair<std::string, sVector>> liqs;
+        if (hasBeta && itB->second[j] > 0.0)
+            for (const char* pre : {"xI_", "xII_"})
+            {
+                sVector xl(n, 0.0);
+                for (std::size_t i = 0; i < n; ++i)
+                    xl[i] = profile.columns.at(std::string(pre) + thermo.comp(i).name())[j];
+                liqs.push_back({std::string(pre) == "xI_" ? "I" : "II", xl});
+            }
+        else
+        {
+            sVector xl(n, 0.0);
+            for (std::size_t i = 0; i < n; ++i) xl[i] = (*xc[i])[j];
+            liqs.push_back({"", xl});
+        }
+        int worst = 1;
+        for (auto& l : liqs)
+        {
+            int c = -2;
+            std::string tag;
+            if (reactive || !activity || n < 2)
+            {
+                tag = reactive ? "reactive equilibrium package" : !activity ? "no activity model" : "single component";
+            }
+            else
+            {
+                scalar sum = 0.0;
+                for (auto v : l.second) sum += v;
+                if (sum > 0.0) for (auto& v : l.second) v /= sum;
+                try
+                {
+                    const auto cert = solver::certifyLiquidStability(thermo.activity(), itT->second[j],
+                                                                    P_bar * 1.0e5, l.second);
+                    c = code(cert.verdict);
+                    modelName = cert.model; eps = cert.eps; boxes += cert.boxes;
+                    tag = cert.verdictWord();
+                    if (cert.verdict == solver::StabilityVerdict::NotCertifiable && firstReason.empty())
+                        firstReason = cert.reason;
+                }
+                catch (const std::exception& e) { tag = std::string("NOT CERTIFIABLE (") + e.what() + ")"; c = -2; }
+            }
+            if (severity(c) > severity(worst)) worst = c;
+            note[j] += (note[j].empty() ? "" : "; ") + (l.first.empty() ? std::string() : "liquid " + l.first + " ") + tag;
+        }
+        proven[j] = worst;
+    }
+    long cP = 0, cU = 0, cD = 0, cN = 0;
+    for (auto c : proven) { if (c == 1) ++cP; else if (c == -1) ++cU; else if (c == 0) ++cD; else ++cN; }
+    profile.columns["proven"]     = proven;
+    kpis["stagesProven"]          = static_cast<scalar>(cP);
+    kpis["stagesCertUnstable"]    = static_cast<scalar>(cU);
+    kpis["stagesUndecided"]       = static_cast<scalar>(cD);
+    kpis["stagesNotCertifiable"]  = static_cast<scalar>(cN);
+    if (verbosity < 2) return;
+    const scalar secs = std::chrono::duration<scalar>(std::chrono::steady_clock::now() - t0).count();
+    std::cout << "  [certify] distillationColumn '" << unitName << "': stage liquid stability certificate"
+                 " (C550 S2c, `certifyLiquids yes;`; information only: the answer above is unchanged)\n"
+              << "    proven (model, T, P):  model = " << (modelName.empty() ? "none" : modelName)
+              << ", each stage at its own T and P = " << P_bar << " bar\n";
+    for (std::size_t j = 0; j < N; ++j)
+        std::cout << "    stage " << std::setw(3) << (j + 1) << "  T = " << std::fixed << std::setprecision(2)
+                  << itT->second[j] << " K  " << note[j] << "\n";
+    std::cout << "    stages: proven " << cP << ", unstable " << cU << ", undecided " << cD
+              << ", not certifiable " << cN << " (of " << N << ")";
+    if (!firstReason.empty()) std::cout << "; first reason: " << firstReason;
+    std::cout << "\n    " << boxes << " boxes at eps " << std::scientific << std::setprecision(1) << eps
+              << std::defaultfloat << "; certificate time " << std::setprecision(3) << secs << " s\n    "
+              << solver::StabilityCertificate::assumptions() << "\n\n";
 }
 
 
