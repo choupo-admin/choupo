@@ -57,6 +57,8 @@ Description
 
 #include "core/Types.H"
 #include "solver/NewtonND.H"
+#include "thermo/activityCoefficient/ActivityModel.H"
+#include "thermo/phase/LiquidPhase.H"
 #include "thermo/phase/Phase.H"
 
 #include <algorithm>
@@ -75,7 +77,51 @@ struct Polished
     scalar      beta       = 0.0;
     sVector     xA, xB;
     std::string reason;               // why it was NOT accepted (empty if it was)
+    //  C550 S3a: which Jacobian the Newton used, for the round table:
+    //  "forward differences" (the default, unchanged) or "analytic" (the
+    //  liquids' own d ln gamma / d n, when the caller asked and the model
+    //  has them; "analytic, differences where a derivative was not finite"
+    //  if an iteration fell back).
+    std::string jacobian;
 };
+
+//  C550 S3a: the liquid's activity model when it has ANALYTIC mole-number
+//  derivatives (ActivityModel.H:134-137), else null -- the caller then keeps
+//  forward differences, as before.
+inline const ActivityModel* analyticActivity(const Phase& p)
+{
+    if (const auto* liq = dynamic_cast<const LiquidPhase*>(&p))
+        if (liq->activity().hasAnalyticDerivatives()) return &liq->activity();
+    return nullptr;
+}
+
+//  d ln gamma_i / d x_k at x over the present components, from the model's
+//  M_ik = N d ln gamma_i / d n_k at the NORMALISED composition: every model
+//  with analytic derivatives is degree 0 in x (ActivityModel.H:120-127), so
+//  the partial in the unnormalised x the Newton evaluates at is M_ik / sum x.
+//  False when a derivative is not finite.
+inline bool dLnGammaDx(const ActivityModel& am, scalar T, const sVector& x,
+                       const std::vector<std::size_t>& act,
+                       std::vector<sVector>& D)
+{
+    const std::size_t n = x.size();
+    scalar s = 0.0;
+    for (std::size_t i : act) s += x[i];
+    if (!(s > 0.0)) return false;
+    sVector xn(n, 0.0);
+    for (std::size_t i : act) xn[i] = x[i] / s;
+    sVector M, dT;
+    am.lnGammaDerivatives(T, xn, M, dT);
+    const std::size_t nA = act.size();
+    D.assign(nA, sVector(nA, 0.0));
+    for (std::size_t a = 0; a < nA; ++a)
+        for (std::size_t b = 0; b < nA; ++b)
+        {
+            D[a][b] = M[act[a] * n + act[b]] / s;
+            if (!std::isfinite(D[a][b])) return false;
+        }
+    return true;
+}
 
 //  The Gibbs energy of mixing per mole of feed, /RT -- the same function the
 //  minimisation descends (IsothermalFlash.cpp), restated over the present
@@ -105,7 +151,8 @@ inline Polished polishMinorUnknown(const Phase& pMaj, const Phase& pMin, scalar 
                                    scalar betaMin0,
                                    const sVector& xMaj0, const sVector& xMin0,
                                    scalar gMinimised,
-                                   scalar tol, int maxIter)
+                                   scalar tol, int maxIter,
+                                   bool analyticJacobian = false)
 {
     const std::size_t n  = z.size();
     const std::size_t nA = act.size();
@@ -167,25 +214,76 @@ inline Polished polishMinorUnknown(const Phase& pMaj, const Phase& pMin, scalar 
     out.residual0 = r;
     out.residual  = r;
 
+    //  C550 S3a: the exact Jacobian of the residual above, when asked and
+    //  both liquids' models have analytic derivatives.  With
+    //  x_maj_i = (z_i - beta x_min_i)/(1 - beta):
+    //    d x_maj_i / d x_min_k = -delta_ik beta/(1 - beta),
+    //    d x_maj_i / d beta    = (z_i - x_min_i)/(1 - beta)^2,
+    //  and d ln gamma_i / d x_k = M_ik / sum x (dLnGammaDx).
+    const ActivityModel* amMaj = analyticJacobian ? analyticActivity(pMaj) : nullptr;
+    const ActivityModel* amMin = analyticJacobian ? analyticActivity(pMin) : nullptr;
+    const bool useAnalytic = amMaj && amMin;
+    auto analyticJ = [&](const sVector& uu, std::vector<sVector>& J) -> bool
+    {
+        sVector xMaj, xMin; scalar beta;
+        if (!unpack(uu, xMaj, xMin, beta)) return false;
+        std::vector<sVector> DMaj, DMin;
+        if (!dLnGammaDx(*amMaj, T, xMaj, act, DMaj)) return false;
+        if (!dLnGammaDx(*amMin, T, xMin, act, DMin)) return false;
+        const scalar dk = -beta / (1.0 - beta);
+        sVector c(nA);
+        for (std::size_t a = 0; a < nA; ++a)
+        {
+            const std::size_t i = act[a];
+            c[a] = (z[i] - xMin[i]) / ((1.0 - beta) * (1.0 - beta));
+        }
+        J.assign(m, sVector(m, 0.0));
+        for (std::size_t a = 0; a < nA; ++a)
+        {
+            const std::size_t i = act[a];
+            for (std::size_t b = 0; b < nA; ++b)
+                J[a][b] = DMaj[a][b] * dk - DMin[a][b];
+            J[a][a] += dk / xMaj[i] - 1.0 / xMin[i];
+            scalar db = c[a] / xMaj[i];
+            for (std::size_t b = 0; b < nA; ++b) db += DMaj[a][b] * c[b];
+            J[a][nA] = db;
+            J[nA][a] = 1.0;
+        }
+        for (const auto& row : J)
+            for (scalar v : row) if (!std::isfinite(v)) return false;
+        return true;
+    };
+    out.jacobian = useAnalytic ? "analytic" : "forward differences";
+
     int it = 0;
     for (; it < maxIter && r > tol; ++it)
     {
         //  Forward-difference Jacobian, the step scaled on each unknown.
         std::vector<sVector> J(m, sVector(m, 0.0));
-        bool jacOk = true;
-        for (std::size_t k = 0; k < m && jacOk; ++k)
+        bool haveJ = false;
+        if (useAnalytic)
         {
-            scalar h = 1.0e-7 * std::max<scalar>(std::abs(u[k]), 1.0e-6);
-            sVector up = u, fp;
-            up[k] += h;
-            if (!residual(up, fp))
-            {
-                up[k] = u[k] - h; h = -h;
-                if (!residual(up, fp)) { jacOk = false; break; }
-            }
-            for (std::size_t q = 0; q < m; ++q) J[q][k] = (fp[q] - f[q]) / h;
+            haveJ = analyticJ(u, J);
+            if (!haveJ)
+                out.jacobian = "analytic, differences where a derivative was not finite";
         }
-        if (!jacOk) { out.reason = "no admissible finite-difference step"; break; }
+        if (!haveJ)
+        {
+            bool jacOk = true;
+            for (std::size_t k = 0; k < m && jacOk; ++k)
+            {
+                scalar h = 1.0e-7 * std::max<scalar>(std::abs(u[k]), 1.0e-6);
+                sVector up = u, fp;
+                up[k] += h;
+                if (!residual(up, fp))
+                {
+                    up[k] = u[k] - h; h = -h;
+                    if (!residual(up, fp)) { jacOk = false; break; }
+                }
+                for (std::size_t q = 0; q < m; ++q) J[q][k] = (fp[q] - f[q]) / h;
+            }
+            if (!jacOk) { out.reason = "no admissible finite-difference step"; break; }
+        }
 
         sVector rhs(m);
         for (std::size_t q = 0; q < m; ++q) rhs[q] = -f[q];
@@ -253,14 +351,15 @@ inline Polished polishEqualActivity(const Phase& pA, const Phase& pB, scalar T,
                                     scalar beta0,
                                     const sVector& xA0, const sVector& xB0,
                                     scalar gMinimised,
-                                    scalar tol = 1.0e-12, int maxIter = 60)
+                                    scalar tol = 1.0e-12, int maxIter = 60,
+                                    bool analyticJacobian = false)
 {
     const bool minorIsBeta = (beta0 <= 0.5);
     if (minorIsBeta)
         return polishMinorUnknown(pA, pB, T, z, act, beta0, xA0, xB0,
-                                  gMinimised, tol, maxIter);
+                                  gMinimised, tol, maxIter, analyticJacobian);
     Polished k = polishMinorUnknown(pB, pA, T, z, act, 1.0 - beta0, xB0, xA0,
-                                    gMinimised, tol, maxIter);
+                                    gMinimised, tol, maxIter, analyticJacobian);
     std::swap(k.xA, k.xB);          // kernel frame (major, minor) -> (alpha, beta)
     k.beta = 1.0 - k.beta;
     return k;
@@ -285,7 +384,8 @@ inline Polished polishEqualActivity(const Phase& pA, const Phase& pB, scalar T,
 inline Polished splitFromK(const Phase& pA, const Phase& pB, scalar T,
                            const sVector& z,
                            const std::vector<std::size_t>& act,
-                           sVector K, scalar gFeed)
+                           sVector K, scalar gFeed,
+                           bool analyticJacobian = false)
 {
     const std::size_t n = z.size();
     Polished none;
@@ -326,7 +426,8 @@ inline Polished splitFromK(const Phase& pA, const Phase& pB, scalar T,
         }
         if (dK < 1.0e-6) break;
     }
-    Polished p = polishEqualActivity(pA, pB, T, z, act, beta, xA, xB, gFeed);
+    Polished p = polishEqualActivity(pA, pB, T, z, act, beta, xA, xB, gFeed,
+                                     1.0e-12, 60, analyticJacobian);
     if (p.accepted
         && !(gibbsOfSplit(pA, pB, T, act, p.beta, p.xA, p.xB) < gFeed - 1.0e-10))
     {
@@ -339,7 +440,8 @@ inline Polished splitFromK(const Phase& pA, const Phase& pB, scalar T,
 inline Polished splitFromIncipientPhase(const Phase& pA, const Phase& pB,
                                         scalar T, const sVector& z,
                                         const std::vector<std::size_t>& act,
-                                        const sVector& w, scalar gFeed)
+                                        const sVector& w, scalar gFeed,
+                                        bool analyticJacobian = false)
 {
     const std::size_t n = z.size();
     //  The feed as liquid alpha, the incipient phase as liquid beta:
@@ -356,7 +458,7 @@ inline Polished splitFromIncipientPhase(const Phase& pA, const Phase& pB,
     const auto gW = pB.activityCoefficients(T, wn);
     for (std::size_t i : act)
         K[i] = std::max<scalar>(gZ[i], 1.0e-300) / std::max<scalar>(gW[i], 1.0e-300);
-    return splitFromK(pA, pB, T, z, act, K, gFeed);
+    return splitFromK(pA, pB, T, z, act, K, gFeed, analyticJacobian);
 }
 
 //  THE LABEL RULE.  Liquid alpha is the one richer in `iA` relative to `iB`

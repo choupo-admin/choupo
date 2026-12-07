@@ -453,6 +453,20 @@ Rule of thumb: to know a unit's output order, read its `producedStreams()` in th
 source (glass-box) or the per-op entry in `unit-ops.md`.  Never assume the name you
 wrote selects the stream — position does.
 
+## `isothermalFlash` model slot: `tpdNewton` (liquid-liquid, opt-in)
+
+With `phaseSet LL;` the flash's default machine (`model gibbsMinimisation;`,
+implied) is a multi-start Nelder-Mead minimisation of the Gibbs energy,
+verified afterwards.  `model tpdNewton;` runs the stability-driven route
+first: the second-order tangent-plane test names the incipient phase,
+Rachford-Rice and successive substitution place the split, the
+equal-activity Newton solves it (with the liquids' analytic d ln gamma / d n
+when the activity model has them, forward differences otherwise), and the
+usual verification judges it.  The Nelder-Mead minimisation runs only when
+that route gives no split below the feed, and the run says so.  Refused with
+`phaseSet VL` or `VLLE`.  A case that does not write the word is unchanged.
+Theory: `sec:ll-stability-driven`.
+
 ## `heatExchanger` model slot: `epsNTU` (default) vs `geometry`
 
 The two-stream `heatExchanger` accepts a `model` selector (the slot right

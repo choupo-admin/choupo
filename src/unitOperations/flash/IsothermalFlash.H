@@ -174,6 +174,15 @@ struct FlashOptions
     // Empty = cold.  It names no phase, so the hints still label the answer.
     sVector          llWarmK;
 
+    // LL only (C550 S3a): `model tpdNewton;`.  The stability-driven route
+    // first: the tangent-plane test finished at second order (S1), the
+    // incipient phase -> Rachford-Rice -> successive substitution ->
+    // equal-activity Newton with the liquids' ANALYTIC Jacobian when they
+    // have one, then the verification every LL answer passes; the
+    // Nelder-Mead Gibbs minimisation runs only when that route fails, and
+    // says so.  Default false: the minimisation first, byte for byte.
+    bool             llTpdFirst = false;
+
     // Optional sink for the per-iteration composition residual |Δx|.
     // The unit-op layer wires this to UnitOperation::recordResidual so
     // the GUI's convergence plot can show the outer-loop history.

@@ -514,6 +514,9 @@ const SLOT_MODEL_DEST: Record<string, ModelDest> = {
   "distillationColumn.operation.packing.model:RochaBravoFair":     { guide: "theory", dest: "sec:packing-rbf" },
   "distillationColumn.operation.packing.model:Delft":              { guide: "theory", dest: "sec:packing-delft" },
   "distillationColumn.operation.packing.model:BilletSchultes":     { guide: "theory", dest: "sec:billetSchultes" },
+  //  The liquid-liquid flash's stability-driven route (C550 S3a): `model tpdNewton;`.
+  "isothermalFlash.model:tpdNewton":                               { guide: "theory", dest: "sec:ll-stability-driven" },
+  "flash.model:tpdNewton":                                         { guide: "theory", dest: "sec:ll-stability-driven" },
   "column.model:totalReflux":                                      { guide: "theory", dest: "sec:total-reflux" },
   "column.model:rateBased":                                        { guide: "theory", dest: "sec:rateBasedSegment" },
   "column.operation.efficiency.model:AIChE":                       { guide: "theory", dest: "sec:eff-aiche" },

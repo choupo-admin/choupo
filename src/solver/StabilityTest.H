@@ -180,10 +180,7 @@ struct StabilityStarts
     std::vector<sVector> compositions;
     //  C550 S1: finish every probe by the restricted-step Newton on tm (see
     //  the file header).  Default false: the first-order path, byte for byte.
-    //  MEASUREMENT SWITCH until the flash's own word lands (C550 S3a): the
-    //  environment variable CHOUPO_TPD_SECOND_ORDER turns it on for every
-    //  call of a run; the value `trace` also prints each call's work line to
-    //  stderr.  Unset, nothing reads it but one getenv.
+    //  The isothermal flash asks for it under `model tpdNewton;` (C550 S3a).
     bool                 secondOrder = false;
 };
 

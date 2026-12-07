@@ -352,18 +352,6 @@ FinishOutcome newtonFinish(const Phase&         phase,
     return out;
 }
 
-//  CHOUPO_TPD_SECOND_ORDER: 0 unset, 1 set, 2 set to `trace`.  Read once.
-int secondOrderEnv()
-{
-    static const int v = []
-    {
-        const char* e = std::getenv("CHOUPO_TPD_SECOND_ORDER");
-        if (!e) return 0;
-        return std::strcmp(e, "trace") == 0 ? 2 : 1;
-    }();
-    return v;
-}
-
 } // anonymous
 
 StabilityResult michelsenTPD(const Phase&   phase,
@@ -403,8 +391,7 @@ StabilityResult michelsenTPD(const Phase&   phase,
     //  Each probe is one successive-substitution loop on Y; we keep
     //  the trialY with the lowest (most negative) tm.
     // -----------------------------------------------------------------
-    const int  envSecond   = secondOrderEnv();
-    const bool secondOrder = extra.secondOrder || envSecond > 0;
+    const bool secondOrder = extra.secondOrder;
     const ActivityModel* activity = nullptr;
     scalar tmFirst = std::numeric_limits<scalar>::infinity();
     if (secondOrder)
@@ -528,8 +515,6 @@ StabilityResult michelsenTPD(const Phase&   phase,
             d = std::max(d, std::abs(best.trialY[i] - z[i]));
         best.marginal = d > tmMarginalDistinct;
     }
-    if (envSecond == 2)
-        std::fprintf(stderr, "%s\n", secondOrderWorkLine(best).c_str());
     return best;
 }
 

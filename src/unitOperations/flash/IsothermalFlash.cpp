@@ -646,7 +646,12 @@ IsothermalFlash::solveCore(const FlashInput&    in,
         // -----------------------------------------------------------------
 
         // Decision-only Michelsen TPD (cheap pre-check).
-        auto stab = solver::michelsenTPD(thermo.phase(phaseAlpha), in.T, in.P, in.z);
+        //  `model tpdNewton;` runs the test with the second-order finish of
+        //  each probe (C550 S1); otherwise the defaults, call for call.
+        solver::StabilityStarts tpdStarts;
+        tpdStarts.secondOrder = opts.llTpdFirst;
+        auto stab = solver::michelsenTPD(thermo.phase(phaseAlpha), in.T, in.P,
+                                         in.z, -1.0e-3, 100, 1.0e-6, tpdStarts);
 
         if (opts.verbosity >= 3)
         {
@@ -828,7 +833,8 @@ IsothermalFlash::solveCore(const FlashInput&    in,
         {
             auto warm = llSplit::splitFromK(thermo.phase(phaseAlpha),
                                             thermo.phase(phaseBeta), in.T, in.z,
-                                            act, opts.llWarmK, gFeed);
+                                            act, opts.llWarmK, gFeed,
+                                            opts.llTpdFirst);
             solver::StabilityResult wsA, wsB;
             if (warm.accepted)
             {
@@ -937,12 +943,47 @@ IsothermalFlash::solveCore(const FlashInput&    in,
         nmo.simplexInitFactor = 0.10;
 
         scalar bestG     = std::numeric_limits<scalar>::infinity();
+        llSplit::Polished viaTpd;
         sVector bestV;
         int     totalEvals  = 0;
         int     bestStart   = -1;
         bool    bestConv    = false;
 
-        for (std::size_t k = 0; k < starts.size(); ++k)
+        //  C550 S3a, `model tpdNewton;`: the stability-driven route FIRST.
+        //  The second-order tangent-plane test has named the incipient phase;
+        //  Rachford-Rice, successive substitution and the equal-activity
+        //  Newton (analytic Jacobian where the model has one) turn it into
+        //  a split, and the verification below judges it like any other.
+        //  The Nelder-Mead minimisation runs only if this route gives no
+        //  split below the feed, and that is announced.
+        llSplit::Polished viaFirst;
+        bool tpdFirstOk = false;
+        if (opts.llTpdFirst)
+        {
+            if (opts.verbosity >= 3)
+                std::cout << solver::secondOrderWorkLine(stab) << "\n";
+            sVector w(n, 0.0);
+            for (std::size_t i : act)
+                if (i < stab.trialY.size()) w[i] = stab.trialY[i];
+            viaFirst = llSplit::splitFromIncipientPhase(
+                thermo.phase(phaseAlpha), thermo.phase(phaseBeta), in.T, in.z,
+                act, w, gFeed, true);
+            tpdFirstOk = viaFirst.accepted;
+            if (!tpdFirstOk && opts.verbosity >= 1)
+                std::cerr << "NOTE: LL flash (model tpdNewton): the route from"
+                             " the incipient phase gave no split ("
+                          << viaFirst.reason << "); falling back to the Gibbs"
+                             " minimisation (Nelder-Mead).\n";
+        }
+        if (tpdFirstOk)
+        {
+            viaTpd = viaFirst;
+            bestG  = llSplit::gibbsOfSplit(thermo.phase(phaseAlpha),
+                thermo.phase(phaseBeta), in.T, act, viaFirst.beta,
+                viaFirst.xA, viaFirst.xB);
+            bestConv = true;
+        }
+        for (std::size_t k = 0; k < starts.size() && !tpdFirstOk; ++k)
         {
             auto res = solver::nelderMead(gibbsObjective, starts[k], lo, hi, nmo);
             totalEvals += res.evaluations;
@@ -957,7 +998,7 @@ IsothermalFlash::solveCore(const FlashInput&    in,
 
         const int llSearchEvals = totalEvals;       // C550 S0: search count
         int llRestartEvals = 0, llRestartRuns = 0;  // C550 S0: restart count
-        if (opts.verbosity >= 3)
+        if (opts.verbosity >= 3 && !tpdFirstOk)
         {
             std::cout << "LL flash via Gibbs minimisation (Nelder-Mead, "
                       << starts.size() << " multi-starts):\n"
@@ -979,7 +1020,6 @@ IsothermalFlash::solveCore(const FlashInput&    in,
         // If that fails too, the answer is NOT converged.  This used to
         // return "single liquid" with converged = true, which every caller
         // published as the answer (DEV.md 4c C123, finding 3).
-        llSplit::Polished viaTpd;
         if (!(bestG < gFeed - 1.0e-10))
         {
             sVector w(n, 0.0);
@@ -987,7 +1027,7 @@ IsothermalFlash::solveCore(const FlashInput&    in,
                 if (i < stab.trialY.size()) w[i] = stab.trialY[i];
             viaTpd = llSplit::splitFromIncipientPhase(
                 thermo.phase(phaseAlpha), thermo.phase(phaseBeta), in.T, in.z,
-                act, w, gFeed);
+                act, w, gFeed, opts.llTpdFirst);
             if (opts.verbosity >= 3)
                 std::cout << "  the minimisation found nothing below the feed;"
                              " Michelsen's route from the incipient phase: "
@@ -1039,7 +1079,7 @@ IsothermalFlash::solveCore(const FlashInput&    in,
         const auto pol = viaTpd.accepted ? viaTpd
             : llSplit::polishEqualActivity(
                 thermo.phase(phaseAlpha), thermo.phase(phaseBeta), in.T, in.z,
-                act, betaFinal, xA, xB, bestG);
+                act, betaFinal, xA, xB, bestG, 1.0e-12, 60, opts.llTpdFirst);
         if (pol.accepted)
         {
             betaFinal = pol.beta; xA = pol.xA; xB = pol.xB;
@@ -1110,6 +1150,29 @@ IsothermalFlash::solveCore(const FlashInput&    in,
             return c;
         };
         LLCheck chk = verifyLL(xA, xB, &tpdTrialA, &tpdTrialB);
+        if (opts.llTpdFirst && tpdFirstOk && opts.verbosity >= 3)
+        {
+            //  THE ROUND TABLE the student reads: what each step of the
+            //  stability-driven route did, in order.
+            std::cout << std::scientific << std::setprecision(3)
+                << "[flash] LL model tpdNewton: stability-driven route, no Nelder-Mead\n"
+                << "  1 tangent-plane test (second order): tm_min " << stab.tmMin
+                << " (" << stab.tmMinFirstOrder << " by substitution alone), "
+                << stab.minima.size() << " minima, "
+                << stab.newtonIterations << " Newton iterations, "
+                << stab.derivativeEvaluations << " derivative evaluations ("
+                << (stab.analyticDerivatives ? "analytic" : "finite-difference")
+                << ")\n"
+                << "  2 incipient phase -> Rachford-Rice -> successive"
+                   " substitution -> equal-activity Newton: "
+                << viaFirst.iterations << " Newton iterations, "
+                << viaFirst.jacobian << " Jacobian, max |ln a_alpha - ln a_beta| "
+                << viaFirst.residual << ", beta " << viaFirst.beta << "\n"
+                << "  3 verification: equal-activity residual " << chk.res
+                << ", tm alpha " << chk.tmA << ", tm beta " << chk.tmB << " -> "
+                << (llOk(chk) ? "verified" : "NOT verified (restart follows)")
+                << "\n" << std::defaultfloat;
+        }
         bool restarted = false;
         if (!llOk(chk))
         {
@@ -1134,7 +1197,8 @@ IsothermalFlash::solveCore(const FlashInput&    in,
                 const auto pr = llSplit::polishEqualActivity(
                     thermo.phase(phaseAlpha), thermo.phase(phaseBeta), in.T,
                     in.z, act, b0, a0, b0v,
-                    std::numeric_limits<scalar>::infinity());
+                    std::numeric_limits<scalar>::infinity(),
+                    1.0e-12, 60, opts.llTpdFirst);
                 if (!pr.accepted) return;
                 const LLCheck c = verifyLL(pr.xA, pr.xB, nullptr, nullptr);
                 if (!llOk(c))
@@ -1170,7 +1234,7 @@ IsothermalFlash::solveCore(const FlashInput&    in,
                 for (std::size_t i : act) w[i] /= sw;
                 const auto viaW = llSplit::splitFromIncipientPhase(
                     thermo.phase(phaseAlpha), thermo.phase(phaseBeta), in.T,
-                    in.z, act, w, gFeed);
+                    in.z, act, w, gFeed, opts.llTpdFirst);
                 if (viaW.accepted) consider(viaW.beta, viaW.xA, viaW.xB);
                 scalar betaMax = 1.0;
                 for (std::size_t i : act)
@@ -2943,13 +3007,22 @@ int IsothermalFlash::solve(const DictPtr& dict,
                   " not a unit-level choice: remove the `model` line (the"
                   " package's own announce says what it solved), or declare a"
                   " non-reactive formulation in constant/thermoPhysPropDict.");
-        if (declaredModel != "rachfordRice" && declaredModel != "gibbsMinimisation")
+        if (declaredModel != "rachfordRice" && declaredModel != "gibbsMinimisation"
+            && declaredModel != "tpdNewton")
             throw std::runtime_error("flash: unknown `model " + declaredModel
                 + ";`.  Available: rachfordRice (K-value iteration:"
                   " Rachford-Rice + Wegstein) | gibbsMinimisation (direct"
                   " Gibbs minimisation -- required for a liquid-liquid split,"
                   " where the K-value iteration converges to the trivial"
-                  " K = 1 saddle).");
+                  " K = 1 saddle) | tpdNewton (liquid-liquid only: the"
+                  " stability test and the equal-activity Newton first,"
+                  " the Gibbs minimisation only if they fail).");
+        if (declaredModel == "tpdNewton" && opts.phaseSet != PhaseSet::LL)
+            throw std::runtime_error("flash: `model tpdNewton;` is the"
+                " stability-driven route of the liquid-liquid split and needs"
+                " `phaseSet LL;` (VL runs the K-value iteration, VLLE the"
+                " Gibbs minimisation).");
+        if (declaredModel == "tpdNewton") opts.llTpdFirst = true;
         if (declaredModel == "rachfordRice" && opts.phaseSet != PhaseSet::VL)
             throw std::runtime_error("flash: `model rachfordRice;` with"
                 " `phaseSet " + operDict->lookupWord("phaseSet") + ";`.  A"
@@ -2967,7 +3040,8 @@ int IsothermalFlash::solve(const DictPtr& dict,
                 " machine is for (`phaseSet LL;` / `phaseSet VLLE;`).");
     }
     if (opts.verbosity >= 2 && !reactivePkg)
-        std::cout << "  [flash] model " << impliedModel
+        std::cout << "  [flash] model "
+                  << (declaredModel.empty() ? std::string(impliedModel) : declaredModel)
                   << (declaredModel.empty() ? "  (implied by the phase set)"
                                             : "  (declared)") << "\n";
 
