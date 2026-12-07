@@ -48878,6 +48878,50 @@ Chemistry} (Cornell University Press, 1953), Chs.~VIII--IX; G.~Odian,
 H.~S.~Fogler, \emph{Elements of Chemical Reaction Engineering}
 (Pearson, 5th ed.), §9.
 
+\section{The analytic view of a unit (provisional)}\label{sec:analytic-unit}
+
+\noindent\textbf{Status: provisional.}  The interface described here is not
+frozen until the distillation column implements it; it is not yet a published
+extension point.  Implemented in \code{src/unitOperations/analytic/}
+(\code{AnalyticUnit.H}, \code{FlashAnalytic.*}).
+
+A unit made of equations can expose them.  The \emph{analytic view} is an
+adapter beside \code{UnitOperation}; \code{solve()} remains the contract of
+every unit and nothing in the view changes what a unit solves.  The view
+declares variables of three kinds --- State $s$, Inlet $a$, Design $d$ ---
+and $n_s$ rows $r(s,a,d)=0$, square in the State.  Outlets are functions
+$o(s,d)$ with their derivative entries.  A view belongs to one solved
+\emph{regime} (a name); a point that leaves it returns the status
+\code{leftRegime}, never a smoothed answer.
+
+\paragraph{Sensitivities.}  At the solved point
+\begin{equation}
+\frac{\partial s}{\partial(a,d)} = -\,J_s^{-1}\,[\,J_a\;\;J_d\,],\qquad
+\frac{\partial o}{\partial(a,d)} = G_s\,\frac{\partial s}{\partial(a,d)} + G_d ,
+\end{equation}
+with $J_s=\partial r/\partial s$, $J_a=\partial r/\partial a$,
+$J_d=\partial r/\partial d$, and $G_s=\partial o/\partial s$,
+$G_d=\partial o/\partial d$.  One dense LU factorisation of $J_s$ and one
+back-substitution per Inlet or Design column.  The sensitivities are exact
+only to the accuracy of the derivative of each block, which the view declares
+column by column (analytic or finite difference).
+
+\paragraph{The two-phase isothermal flash at a fixed regime.}  State: the
+liquid and vapour component flows $l_i$, $v_i$; Inlet: the feed component
+flows $f_i$; Design: $T$ and $P$.  With $x=l/\sum l$, $y=v/\sum v$,
+\begin{align}
+r^{\mathrm{mat}}_i &= f_i - l_i - v_i ,\\
+r^{\mathrm{eq}}_i  &= y_i - K_i(T,P,x,y)\,x_i ,
+\end{align}
+with $K_i$ the package's own K-value.  The sum of the equilibrium rows is the
+Rachford--Rice condition.  The material rows and the Inlet block are exact
+constants; the $K$-dependent entries are central finite differences of the
+package's $K$-values.  Ports for a single-component two-phase stream are
+refused by name: such a stream is fixed by its vapour-fraction pin, not by
+$(T,P)$.  The feed's own $T$ and $P$ are not variables because the split does
+not read them.  The printed table appears at verbosity~3 only when the
+environment variable \code{CHOUPO\_ANALYTIC\_SENSITIVITIES} is set.
+
 % ---------------------------------------------------------------------------
 \vspace{2em}
 \begin{center}\rule{0.35\linewidth}{0.4pt}\end{center}
