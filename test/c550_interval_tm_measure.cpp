@@ -593,7 +593,7 @@ int main(int argc, char** argv)
                 "feed", "eps", "bound", "verdict", "boxes", "pending", "minWidth", "wall s");
     Verdict criterion = Verdict::Undecided; long criterionBoxes = 0;
     for (const auto& c : cases)
-        for (double eps : {1.0e-4, 1.0e-6})
+        for (double eps : {1.0e-4, 1.0e-6, 1.0e-8})
             for (int centred = 0; centred < 2; ++centred)
             {
                 const Run r = certify(*c.m, c.z, eps, budget, centred != 0);
