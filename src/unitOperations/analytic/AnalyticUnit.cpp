@@ -32,8 +32,13 @@ Description
 #include "unitOperations/analytic/AnalyticUnit.H"
 #include "solver/LU.H"
 
+#include <algorithm>
+#include <cmath>
+#include <cstddef>
 #include <iomanip>
 #include <ostream>
+#include <string>
+#include <vector>
 
 namespace Choupo::analytic
 {
@@ -49,6 +54,7 @@ SensitivityResult sensitivities(const AnalyticUnit& u)
         res.columnNames.push_back(vars[j].name);
 
     const sVector v0 = u.solvedPoint();
+    const std::size_t calls0 = u.residualCalls();
     sVector r0;
     res.status = u.residual(v0, r0);
     if (res.status != Status::ok)
@@ -102,6 +108,7 @@ SensitivityResult sensitivities(const AnalyticUnit& u)
         else
             res.dOutlet[e.row][e.col - nS] += e.value;
     }
+    res.residualEvals = u.residualCalls() - calls0;
     return res;
 }
 
@@ -125,6 +132,17 @@ void printSensitivities(std::ostream& os, const AnalyticUnit& u,
                                                      : "finite difference")
        << "; max |residual| at the solved point " << std::scientific
        << std::setprecision(2) << s.residualNorm << "\n";
+    if (s.residualEvals > 0)
+        os << "  cost: " << s.residualEvals << " residual evaluations for "
+           << s.columnNames.size() << " sensitivity columns (one State "
+              "Jacobian at the solved point, one dense factorisation, one "
+              "back-substitution per column)\n";
+    if (u.outletDerivative() == Derivative::finiteDifference)
+        os << "  outlet functions differenced (central); the sensitivities "
+              "carry the differences' error through J_s^{-1}\n";
+    for (const auto& p : u.inlets())
+        if (!p.sensitivitiesAvailable)
+            os << "  port " << p.stream << " refused: " << p.whyNot << "\n";
     for (const auto& p : u.outlets())
         if (!p.sensitivitiesAvailable)
             os << "  port " << p.stream << " refused: " << p.whyNot << "\n";
@@ -134,11 +152,13 @@ void printSensitivities(std::ostream& os, const AnalyticUnit& u,
         os << (c ? ", " : " ") << s.columnNames[c]
            << (u.derivativeOf(nS + c) == Derivative::analytic ? " [a]" : " [fd]");
     os << ")\n";
-    os << std::setprecision(6);
+    os << std::right << std::setprecision(6);
+    const std::vector<std::string> oNames = u.outletNames();
     for (std::size_t o = 0; o < s.nOutlets; ++o)
     {
-        os << "  o[" << std::setw(2) << o << "] = " << std::setw(13)
-           << s.outletValue[o] << " :";
+        os << "  o[" << std::setw(2) << o << "]";
+        if (o < oNames.size()) os << " " << oNames[o];
+        os << " = " << std::setw(13) << s.outletValue[o] << " :";
         for (std::size_t c = 0; c < s.columnNames.size(); ++c)
             os << " " << std::setw(13) << s.dOutlet[o][c];
         os << "\n";

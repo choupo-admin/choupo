@@ -52,6 +52,7 @@ Section file: https://www.choupo.org/llm/capabilities/numerics-control.md
 
 - The figure a control engineer looks at first (a loop's ...)
 - Analytic derivatives of an activity model, an analytic MESH Jacobian ...
+- Sensitivities of a unit's outlets to its feeds and specification ...
 - Analytic derivatives of ln phi (d ln phi/dx, dT, dP ...)
 - Is this symmetric matrix indefinite, and how many positive, negative ...
 - Can Choupo solve a nonlinear program (smooth objective, nonlinear equalities ...)
@@ -69,6 +70,7 @@ Section file: https://www.choupo.org/llm/capabilities/numerics-control.md
 - Process control (PID, step response, loops)
 - Dynamics without control (start-up, feed and bleed)
 - Recycles (tear streams)
+- Tear Jacobian as a chain product of unit sensitivities (recycleJacobian chain, analytic tear Jacobian, unit-solve meter)
 
 ## Pharmaceutical (oral solid dose) plant and batch manufacture
 

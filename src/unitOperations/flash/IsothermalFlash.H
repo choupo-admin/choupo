@@ -214,6 +214,11 @@ public:
         return produced_;
     }
 
+    std::shared_ptr<const analytic::ChainView> chainView() const override
+    {
+        return chainView_;
+    }
+
     std::map<std::string, scalar> kpis() const override
     {
         return kpis_;
@@ -256,6 +261,7 @@ public:
 private:
     inline static const std::string type_ = "isothermalFlash";
     std::vector<ProcessStream>      produced_;
+    std::shared_ptr<const analytic::ChainView> chainView_;   // S-C1, kept after solve
     std::map<std::string, scalar>   kpis_;
 };
 

@@ -68,6 +68,7 @@ Description
 #pragma once
 
 #include "core/Types.H"
+#include "ColumnLayout.H"
 
 #include <functional>
 #include <string>
@@ -84,19 +85,9 @@ enum class Cause
     couldNotTell
 };
 
-//- How the unknowns and equations map onto the column's physics.
-struct Layout
-{
-    enum class Kind { simultaneous, fullMESH } kind = Kind::simultaneous;
-    std::size_t N = 0;                  // stages
-    std::size_t n = 0;                  // components
-    std::size_t block = 0;              // unknowns per stage (n, or n + 2)
-    std::size_t nExtents = 0;           // reaction-extent unknowns, last
-    bool        distillateUnknown = false;   // fullMESH with a boil-up spec: D first of the extras
-    bool        partialCondenser = false;
-    int         feedStage = -1;         // first (or only) feed stage, 0-based, -1 unknown
-    std::vector<std::string> comp;      // component names
-};
+//- How the unknowns and equations map onto the column's physics: the
+//  column's own ColumnLayout (C566 S5), the one home of the map.
+using Layout = columnLayout::Layout;
 
 //- What the column knew when its Newton gave up.
 struct Facts
@@ -143,9 +134,9 @@ struct Verdict
 
 using ResidualFn = std::function<sVector(const sVector&)>;
 
-//- The names, in the column's words (exposed for the tests).
-std::string equationName(const Layout& L, std::size_t row);
-std::string unknownName(const Layout& L, std::size_t col);
+//- The names, in the column's words (exposed for the tests): the layout's.
+inline std::string equationName(const Layout& L, std::size_t row) { return L.rowName(row); }
+inline std::string unknownName(const Layout& L, std::size_t col) { return L.unknownName(col); }
 
 //- THE DIAGNOSIS.  `x` is the best iterate the Newton returned.
 Verdict diagnose(const Facts& f, const Layout& L,

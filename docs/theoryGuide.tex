@@ -49683,10 +49683,14 @@ H.~S.~Fogler, \emph{Elements of Chemical Reaction Engineering}
 
 \section{The analytic view of a unit (provisional)}\label{sec:analytic-unit}
 
-\noindent\textbf{Status: provisional.}  The interface described here is not
-frozen until the distillation column implements it; it is not yet a published
-extension point.  Implemented in \code{src/unitOperations/analytic/}
-(\code{AnalyticUnit.H}, \code{FlashAnalytic.*}).
+\noindent\textbf{Status: provisional.}  Two units implement the interface, the
+two-phase flash and the full-MESH distillation column
+(Section~\ref{sec:analytic-unit-column}), and it is published as an extension
+point (\code{docs/ai/extending.md}).  It stays provisional in what is not yet
+settled: every derivative of the column is a finite difference, and no
+flowsheet method reads a view yet.  Implemented in
+\code{src/unitOperations/analytic/} (\code{AnalyticUnit.H},
+\code{FlashAnalytic.*}, \code{ColumnAnalytic.*}).
 
 A unit made of equations can expose them.  The \emph{analytic view} is an
 adapter beside \code{UnitOperation}; \code{solve()} remains the contract of
@@ -49724,6 +49728,171 @@ refused by name: such a stream is fixed by its vapour-fraction pin, not by
 $(T,P)$.  The feed's own $T$ and $P$ are not variables because the split does
 not read them.  The printed table appears at verbosity~3 only when the
 environment variable \code{CHOUPO\_ANALYTIC\_SENSITIVITIES} is set.
+
+\subsection{The full-MESH column as an analytic unit (provisional)}\label{sec:analytic-unit-column}
+
+The view of a converged \code{model fullMESH;} column is an adapter over the
+residual the column's own Newton solves (\code{columnResidual::residualFullWith});
+no row is written a second time.
+
+\paragraph{Variables.}  State: the unknowns of the column's layout, $N$ stage
+blocks $[x_{1..n-1},\,T,\,V,\,L]_j$, then the equilibrium extents of the
+reactive stages, then $D$ when the specification is (bottoms rate, boil-up
+ratio).  Inlet: for every feed, its component flows $f_i = F z_i$, its
+temperature and its pressure.  Design: the column's specification pair,
+$(R, D)$ or $(B, V_N/B)$.  The number of stages and the feed stage are
+structure, not variables of this residual.
+
+\paragraph{Rows.}  The rows are the column's own, with the scales its Newton
+computed (the material rows divided by the total feed, the energy rows by the
+total feed times the mean latent heat of the seed profile); these scales are
+constants of the view and are \emph{not} re-derived at the solved point.  The
+Inlet variables enter through the stage feed flow and composition, the total
+feed read by the bottoms row, and the stage feed enthalpy
+$H_F(F, z, T, P)$ of the energy rows; the Design variables through the
+stage-1 rows, the reflux enthalpy term and the bottoms row.
+
+\paragraph{Outlets.}  Functions of the variables, not unknowns: the distillate
+($D\,y_{D,i}$, with $y_D$ the normalised vapour of stage~1, at its bubble
+point under a total condenser and at $T_1$ under a partial one), the bottoms
+($L_N x_{N,i}$, $T_N$), and two heat ports,
+\begin{align}
+Q_C &= -V_1\,[\,h_V(y_D,T_1) - h_L(y_D,T_D)\,] \quad\text{(total)},\qquad
+Q_C = -[\,V_2 h_V(y_2,T_2) - L_1 h_L(x_1,T_1) - D\,h_V(y_D,T_1)\,] \quad\text{(partial)},\\
+Q_R &= V_N h_V(y_N,T_N) + L_N h_L(x_N,T_N) - L_{N-1} h_L(x_{N-1},T_{N-1}) - H_{F,N},
+\end{align}
+the condenser's and the reboiler's own envelopes on the stage traffic (side
+draws on stage $N$ add their terms).
+
+\paragraph{Derivatives, and what a sensitivity costs.}  Every block is a
+central finite difference today and is declared so: the State block with the
+Newton's own step $10^{-7}\max(|x|,1)$, by three colours ($6(n+2)$ residual
+evaluations) where the column's Newton declared and measured the
+block-tridiagonal structure, densely ($2 m$ for $m$ unknowns) with a
+reaction, a Murphree efficiency or $D$ among the unknowns; each Inlet and
+Design column by two residual evaluations; the outlet functions by
+differences of themselves.  The sensitivities therefore carry the
+differences' error through $J_s^{-1}$ and are not exact; they will be when
+the State block is assembled in closed form.  Measured against central
+differences of whole solves (2026-12-07): on \code{column06\_fullMESH}
+(15 stages, 2 components, total condenser) 37 residual evaluations for 6
+columns, residual at the solved point $4.2\times10^{-14}$, and
+$\partial(\text{products, duties})/\partial(R, D, f_{\text{benzene}}, T_F)$
+within $1.5\times10^{-4}$ relative; on
+\code{column19\_mtbe\_reactive\_mesh} (15 stages, 9 components, five
+reactive stages, partial condenser) 391 evaluations for 24 columns, residual
+$2.0\times10^{-13}$, and
+$\partial(\cdot)/\partial(V_N/B, B, f_{\text{methanol}})$ within
+$3.5\times10^{-3}$ relative.  These departures contain the truncation and
+the ten-digit print resolution of the whole-solve differences, which were not
+separated from the adapter's own error; a tolerance set on these gradients is
+set from these numbers.
+
+\paragraph{Validity and refusals.}  A view is of one solved regime and lives
+inside the column's solve; its result is a value.  Refused by name: a
+decanter column, a column with \code{liquidPhases two;}, a column that did
+not converge, and the port of a two-phase feed (its split re-resolves with
+$(T,P,z)$; a pure two-phase stream is fixed by its vapour-fraction pin).  A
+feed within a fraction of a kelvin of its bubble point is a case in point:
+on \code{column06\_fullMESH} the feed is $0.27$~K subcooled, and a
+whole-solve difference with a $0.37$~K step crosses the bubble point and
+differs from the one-phase sensitivity by a factor of about six.  Printed
+under the same double switch as the flash (verbosity~3 and
+\code{CHOUPO\_ANALYTIC\_SENSITIVITIES}).
+
+\subsection{The tear Jacobian as a chain product (provisional)}\label{sec:tear-newton}
+
+The Newton on the tears (Section~\ref{ch:newton-tears}) needs
+$\partial G/\partial x$, the derivative of one sweep of the loop with respect
+to the tear variables $x$ (each tear's component flows, $T$ and $P$).  By
+default it differences whole sweeps: one sweep per tear variable and side,
+every unit solved each time.  \code{recycleJacobian chain;} in
+\code{system/solverDict} builds it instead from the units' own derivatives.
+One sweep is run at $x$, and through it the derivative of every stream with
+respect to $x$ is carried FORWARD:
+\begin{equation}
+  S_{\text{tear}} = I, \qquad
+  S_{\text{out}} = \sum_{\text{in}} L_{\text{out},\text{in}}\, S_{\text{in}}, \qquad
+  \frac{\partial G}{\partial x} = S_{\text{tear}}\big|_{\text{end of sweep}},
+\end{equation}
+where $L_{\text{out},\text{in}} = \partial(\text{outlet})/\partial(\text{inlet})$
+is the unit's block at its solved point, in the same $n+2$ stream variables.
+The block comes, unit by unit, from
+\begin{itemize}
+  \item an \textbf{analytic view} (Section~\ref{sec:analytic-unit}): the
+        isothermal flash and the full-MESH column, from their sensitivities
+        $-J_s^{-1}[J_{\text{inlet}}\ J_{\text{design}}]$ (the declared $T$ and
+        $P$ of a flash carry no inlet dependence);
+  \item \textbf{closed form}: the splitter
+        ($\partial F_{i,k}/\partial F_{i,\text{in}} = f_k$,
+        $\partial T_k/\partial T_{\text{in}} = \partial P_k/\partial P_{\text{in}} = 1$,
+        exact) and the mixer ($\partial F_{i,\text{out}}/\partial F_{i,k}=1$;
+        $P_{\text{out}}=\min_k P_k$, whose derivative at a tie of $t$ inlets is
+        taken as the average of its one-sided slopes, $1/t$ each, which is what
+        a central difference sees; a declared $T$ has no dependence; the
+        adiabatic $T_{\text{out}}$ by the implicit function of
+        $H_{\text{out}}(F_{\text{out}},T_{\text{out}},P_{\text{out}}) =
+        \sum_k H_k(F_k,T_k,P_k)$,
+        $\mathrm{d}T_{\text{out}} = (\mathrm{d}\sum_k H_k -
+        \partial_F H_{\text{out}}\,\mathrm{d}F_{\text{out}} -
+        \partial_P H_{\text{out}}\,\mathrm{d}P_{\text{out}})/\partial_T H_{\text{out}}$,
+        every $H$ priced on the surface the balance closes on and its slopes
+        differenced on that price, never by a second $(P,H)$ flash).  A mixer
+        carrying crystals, on the legacy dominant-phase rung, with no outlet
+        state or a pinned saturated outlet has no view and says why;
+  \item otherwise the unit \textbf{differenced alone}: a central difference
+        (step $10^{-5}$ of the stream's total flow, or of $\max(|T|,1)$,
+        $\max(|P|,1)$; one-sided at a zero flow) of that unit only, one pair
+        of unit solves per inlet variable that moves with $x$; announced once
+        per unit.
+\end{itemize}
+A loop with an energy wire, or a sweep on which a unit fails, refuses the
+chain for that step and uses the whole-loop differences, announced.
+
+\paragraph{The audit.}  \code{recycleJacobian chain;} measures, on the first
+Jacobian only, (i) each view against the same unit differenced alone, the
+largest $|L_{\text{view}}-L_{\text{fd}}|$ relative to the row's largest
+$|L_{\text{fd}}|$, with the entry that attains it, and (ii) the whole chain
+Jacobian against the whole-loop differences.  Both are printed numbers, never
+refusals; \code{chainUnaudited} skips them.  Measured (2026-12-07): the flash
+of \code{process03\_recycle} $9.6\times10^{-5}$; the two full-MESH columns
+of \code{column24\_pressure\_swing\_acetone\_methanol} (52 and 62 stages)
+$2.7\times10^{-7}$ and $3.9\times10^{-5}$; the splitter $9\times10^{-12}$;
+the adiabatic mixer of \code{process03\_recycle} $2.0\times10^{-8}$.  On
+\code{cavett01\_recycle\_train} the flashes reach $9.2\times10^{-3}$ and the
+mixers $6.7\times10^{-2}$, every one on the derivative with respect to a
+TRACE component's flow, where the difference of the unit is one-sided: the
+differenced value of $\partial T_{\text{mixed2}}/\partial F_{15,\text{V3}}$
+moves from $-30.8$ to $-71.0$ when the step goes from $10^{-5}$ to $10^{-4}$,
+and the view reproduces each value to $3\times10^{-5}$ when given the same
+step.  The departure is the differences' truncation, not the view's error;
+the audit is read with that in mind.
+
+\paragraph{Cost, and when it pays.}  The meter printed with the key counts
+unit solves by unit.  The whole-loop differences cost $2N_x$ sweeps per
+Jacobian, every unit solved in each; the chain costs one sweep plus the
+units differenced alone.  Measured (2026-12-07, \code{chainUnaudited}
+against the default, same tear solution within $5\times10^{-8}$ of the tear
+flow, the same Newton iterations): \code{cavett01\_recycle\_train} (two tears,
+36 variables, four flashes, two mixers) 3114 unit solves to 132, 0.94~s to
+0.17~s; \code{column24} run on the tear Newton (two full-MESH columns, one
+tear of 4 variables) 41 to 13 solves of each column, 4.25~s to 1.73~s;
+\code{process03\_recycle} 116 to 52 solves, the CSTR (no view, differenced
+alone) then taking 31 of them.  It pays when the tear is wide and the
+expensive units have views; a loop of units without views gains only what
+differencing one unit instead of the whole loop gains.
+
+\paragraph{Validity.}  The chain is exact up to each block's own error: a
+view is of one regime (a phase that appears between iterates is not in
+it), and a differenced block carries its truncation.  The Newton's
+convergence test is on the residual, never on the Jacobian, so a less exact
+Jacobian can cost iterations but not the answer.  An ill-posed loop stays
+ill-posed: \code{column23\_extractive\_ethanol\_water\_glycol} fixes both
+distillate rates, which leaves the solvent's circulating flow a nearly free
+direction of the tear residual; the whole-loop Newton walks 98 iterations,
+and a different Jacobian sends the step elsewhere along that direction (one
+chain run ended at another solvent flow, another on a trial where the
+recovery column failed).  It is not a witness for this method.
 
 % ---------------------------------------------------------------------------
 \vspace{2em}

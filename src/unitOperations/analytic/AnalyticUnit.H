@@ -33,8 +33,14 @@ Description
     block Jacobians (State, Inlet, Design), outlets as functions with their
     derivative entries, and typed ports.  PROVISIONAL (C587 design B.1,
     B.2): the interface is not frozen until the distillation column
-    implements it (S-B2); it is not published in docs/ai/extending.md nor in
-    the capability index before then.
+    implements it.  Since S-B2 the full-MESH column does (ColumnAnalytic),
+    and the interface is published in docs/ai/extending.md; it stays
+    PROVISIONAL in what S-B2 could not settle: every derivative of the column
+    is a finite difference until C566 step 3.  Its first consumer is the
+    recycle loop (C587 S-C1, `recycleJacobian chain;`): the flash and the
+    full-MESH column hand their d outlet / d inlet to the tear Jacobian as a
+    ChainView (ChainJacobian.H), audited there against the unit differenced
+    alone (Theory Guide sec:tear-newton).
 
     An ADAPTER beside UnitOperation, whose solve() stays the contract of
     every unit; nothing here changes what a unit solves.  A view is of ONE
@@ -116,6 +122,9 @@ public:
     virtual Status jacobian(const sVector& v, unsigned blocks,
                             std::vector<Entry>& J) const = 0;
     virtual Derivative derivativeOf(std::size_t col) const = 0;
+    //  How the outlet functions' own derivative entries are obtained (S-B2:
+    //  the column differences them; the flash's are constants).
+    virtual Derivative outletDerivative() const { return Derivative::analytic; }
     virtual solver::BlockTri stateStructure() const { return {}; }
 
     // Outlets are FUNCTIONS of (State, Design) with their derivative
@@ -126,6 +135,13 @@ public:
     virtual sVector solvedPoint() const = 0;
     virtual std::vector<Port> inlets()  const = 0;
     virtual std::vector<Port> outlets() const = 0;
+
+    //  One name per outlet function, in the order of outlet(); empty: the
+    //  print falls back to the outlet's index (S-B2).
+    virtual std::vector<std::string> outletNames() const { return {}; }
+    //  Residual evaluations spent by this view so far (the meter of C587
+    //  B.3: what a sensitivity really costs).  0: not counted.
+    virtual std::size_t residualCalls() const { return 0; }
 };
 
 //  d outlet / d (Inlet and Design variables) at the unit's solved point.
@@ -141,6 +157,7 @@ struct SensitivityResult
     std::vector<sVector>      dState;
     sVector                   outletValue;
     scalar                    residualNorm = 0.0;   // |r| at the solved point
+    std::size_t               residualEvals = 0;    // spent by this call (0: not counted)
 };
 
 SensitivityResult sensitivities(const AnalyticUnit& u);

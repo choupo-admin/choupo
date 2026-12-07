@@ -73,6 +73,7 @@ namespace Choupo {
 // methods includes thermo/ThermoPackage.H itself (build hygiene 3/6).
 class ThermoPackage;
 namespace solver { struct JacobianAuditLedger; }   // solver/NewtonND.H
+namespace analytic { struct ChainView; }            // analytic/ChainJacobian.H
 
 class UnitOperation
 {
@@ -90,6 +91,15 @@ public:
     // part of each unit-op's contract; the Flowsheet binds them to names
     // via its `outputs (... )` declaration.
     virtual std::vector<ProcessStream> producedStreams() const { return {}; }
+
+    //  THE ANALYTIC VIEW THIS UNIT KEPT AFTER ITS LAST solve() (C587 S-C1,
+    //  PROVISIONAL): d(outlet streams)/d(inlet streams) at the solved point,
+    //  for the recycle loop's chain-product Jacobian.  Kept ONLY while
+    //  analytic::chainRecording() is on (the default path computes nothing
+    //  extra); nullptr: this unit has no view and the loop differences it
+    //  alone.  The value survives solve() because the unit does.
+    virtual std::shared_ptr<const analytic::ChainView> chainView() const
+    { return nullptr; }
 
     //  HOW THIS UNIT MAPS AN EXTENSIVE INVENTORY FROM ITS INLET TO ITS
     //  OUTLETS -- a DECLARED CAPABILITY, never inferred from the class

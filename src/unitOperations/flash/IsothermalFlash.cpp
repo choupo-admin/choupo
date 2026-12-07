@@ -55,6 +55,7 @@ License
 #include "thermo/electrolyte/ReactiveVLE.H"
 #include "thermo/activityCoefficient/ActivityModel.H"
 #include "unitOperations/analytic/FlashAnalytic.H"
+#include "unitOperations/analytic/ChainJacobian.H"
 #include "thermo/equationOfState/EquationOfState.H"
 #include "thermo/vaporPressure/VaporPressureModel.H"
 
@@ -3634,6 +3635,38 @@ int IsothermalFlash::solve(const DictPtr& dict,
         else
             std::cout << "\nAnalytic view (PROVISIONAL, C587): not available: "
                       << why << "\n";
+    }
+
+    //  THE VIEW THE RECYCLE LOOP READS (C587 S-C1, PROVISIONAL): the same
+    //  sensitivities, kept on the unit, ONLY while the flowsheet is
+    //  recording for its chain-product tear Jacobian (`recycleJacobian
+    //  chain;`).  Nothing is printed and nothing flows back into the solve.
+    chainView_.reset();
+    if (analytic::chainRecording())
+    {
+        std::string why;
+        std::vector<std::string> outs;
+        if (dict->found("outputs")) outs = dict->lookupWordList("outputs");
+        if (!analytic::FlashAnalytic::describes(sol, opts, reactivePkg, why))
+            chainView_ = analytic::unavailableChainView(why);
+        else if (outs.size() != 2)
+            chainView_ = analytic::unavailableChainView(
+                "the flash does not have a liquid and a vapour outlet");
+        else
+        {
+            analytic::FlashAnalytic view(in, sol, thermo);
+            const auto s = analytic::sensitivities(view);
+            const long n = static_cast<long>(thermo.n());
+            //  T and P fall back to the feed's when `operation` omits them:
+            //  then the feed's T, P ARE the design columns
+            std::vector<long> cols;
+            for (long j = 0; j < n; ++j) cols.push_back(j);
+            cols.push_back(operDict->found("T") ? -1 : n);
+            cols.push_back(operDict->found("P") ? -1 : n + 1);
+            chainView_ = analytic::makeChainView(s, view.regime(), thermo.n(),
+                {outs[0], outs[1]}, {0, thermo.n() + 2}, {""}, {cols},
+                analytic::Derivative::finiteDifference, s.residualEvals);
+        }
     }
 
     // ---- Duty Q (the heat exchanged) -----------------------------------
