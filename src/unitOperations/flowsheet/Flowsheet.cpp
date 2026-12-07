@@ -4239,8 +4239,11 @@ int Flowsheet::solve(const DictPtr& dict,
             {
                 if (recJac == "chainUnaudited") ndo.denseAudit = false;
                 std::set<std::string> chainAnnounced;
+                bool chainAuditPending = (recJac == "chain");
                 ndo.denseJacobian = [&](const sVector& xin, std::vector<sVector>& J)
                 {
+                    const bool auditBlocks = chainAuditPending;
+                    chainAuditPending = false;
                     const std::size_t m = nc + 2, nx = xin.size();
                     sVector x = xin;
                     for (std::size_t i = 0; i < frozen.size(); ++i)
@@ -4344,39 +4347,46 @@ int Flowsheet::solve(const DictPtr& dict,
                                     }
                                 }
                             }
-                            if (view)
+                            //  ONE BLOCK d outlet / d inlet, by name; the
+                            //  accumulation is the same whatever made it.
+                            auto accumulate = [&](const analytic::ChainView& v)
                             {
-                                if (chainAnnounced.insert(uname).second)
-                                    std::cout << "  [recycle] chain Jacobian: unit '" << uname
-                                              << "' by its analytic view (" << view->regime << ")\n";
-                                for (std::size_t ko = 0; ko < view->outStreams.size(); ++ko)
+                                for (std::size_t ko = 0; ko < v.outStreams.size(); ++ko)
                                 {
-                                    auto sn = Snew.find(view->outStreams[ko]);
+                                    auto sn = Snew.find(v.outStreams[ko]);
                                     if (sn == Snew.end()) continue;
                                     for (std::size_t a = 0; a < m; ++a)
-                                        for (std::size_t ki = 0; ki < view->inStreams.size(); ++ki)
+                                        for (std::size_t ki = 0; ki < v.inStreams.size(); ++ki)
                                         {
-                                            auto si = S.find(view->inStreams[ki]);
+                                            auto si = S.find(v.inStreams[ki]);
                                             if (si == S.end()) continue;
                                             for (std::size_t b = 0; b < m; ++b)
                                             {
-                                                const scalar l = view->L[ko * m + a][ki * m + b];
+                                                const scalar l = v.L[ko * m + a][ki * m + b];
                                                 if (l == 0.0) continue;
                                                 for (std::size_t j = 0; j < nx; ++j)
                                                     sn->second[a][j] += l * si->second[b][j];
                                             }
                                         }
                                 }
-                            }
-                            else
+                            };
+                            //  DIFFERENCED ALONE: one unit solve per perturbed inlet
+                            //  variable that moves with x (two: central).  The block
+                            //  holds only the perturbed columns (`perturbed`).
+                            std::vector<std::vector<char>> perturbed;
+                            auto differenceAlone = [&]()
                             {
-                                //  DIFFERENCED ALONE: one unit solve per perturbed inlet
-                                //  variable that moves with x (two: central).
+                                auto d = std::make_shared<analytic::ChainView>();
+                                d->available = true; d->nComp = nc;
+                                d->regime = "differenced alone";
+                                d->inStreams = live; d->outStreams = outsPresent;
+                                d->L.assign(outsPresent.size() * m, sVector(live.size() * m, 0.0));
+                                perturbed.assign(live.size(), std::vector<char>(m, 0));
                                 const auto base = streams_;
-                                std::size_t cols = 0;
                                 analytic::setChainRecording(false);   // no view is wanted of a probe
-                                for (const auto& i : live)
+                                for (std::size_t ki = 0; ki < live.size(); ++ki)
                                 {
+                                    const std::string& i = live[ki];
                                     const sVector v0 = vars(i);
                                     scalar Ftot = 0.0;
                                     for (std::size_t q = 0; q < nc; ++q) Ftot += v0[q];
@@ -4404,17 +4414,70 @@ int Flowsheet::solve(const DictPtr& dict,
                                         const scalar den = oneSided ? h : 2.0 * h;
                                         for (std::size_t q = 0; q < outsPresent.size(); ++q)
                                             for (std::size_t a = 0; a < m; ++a)
-                                            {
-                                                const scalar d = (op[q][a] - om[q][a]) / den;
-                                                if (d == 0.0) continue;
-                                                auto& row = Snew[outsPresent[q]][a];
-                                                for (std::size_t j = 0; j < nx; ++j)
-                                                    row[j] += d * S[i][b][j];
-                                            }
-                                        ++cols;
+                                                d->L[q * m + a][ki * m + b] = (op[q][a] - om[q][a]) / den;
+                                        perturbed[ki][b] = 1;
                                     }
                                 }
                                 analytic::setChainRecording(true);
+                                return d;
+                            };
+                            if (view)
+                            {
+                                if (chainAnnounced.insert(uname).second)
+                                    std::cout << "  [recycle] chain Jacobian: unit '" << uname
+                                              << "' by its analytic view (" << view->regime << ")\n";
+                                //  THE BLOCK AUDIT (`chain`, first Jacobian only): the
+                                //  view against the same unit differenced alone, the
+                                //  largest |L_view - L_fd| over the perturbed columns,
+                                //  relative to the row's largest |L_fd|.  A number,
+                                //  never a refusal.
+                                if (auditBlocks)
+                                {
+                                    const auto d = differenceAlone();
+                                    scalar mis = 0.0; std::string where;
+                                    for (std::size_t q = 0; q < outsPresent.size(); ++q)
+                                    {
+                                        const auto ko = static_cast<std::size_t>(std::find(view->outStreams.begin(),
+                                            view->outStreams.end(), outsPresent[q]) - view->outStreams.begin());
+                                        for (std::size_t a = 0; a < m; ++a)
+                                        {
+                                            scalar rowMax = 0.0;
+                                            for (std::size_t c = 0; c < d->L[q * m + a].size(); ++c)
+                                                rowMax = std::max(rowMax, std::abs(d->L[q * m + a][c]));
+                                            for (std::size_t ki = 0; ki < live.size(); ++ki)
+                                            {
+                                                const auto kv = static_cast<std::size_t>(std::find(view->inStreams.begin(),
+                                                    view->inStreams.end(), live[ki]) - view->inStreams.begin());
+                                                for (std::size_t b = 0; b < m; ++b)
+                                                {
+                                                    if (!perturbed[ki][b]) continue;
+                                                    const scalar lv = view->L[ko * m + a][kv * m + b];
+                                                    const scalar lf = d->L[q * m + a][ki * m + b];
+                                                    const scalar e = std::abs(lv - lf) / std::max(rowMax, 1.0e-300);
+                                                    if (std::abs(lv - lf) > 0.0 && e > mis)
+                                                    {
+                                                        mis = e;
+                                                        where = "d " + outsPresent[q] + "[" + std::to_string(a) + "] / d "
+                                                              + live[ki] + "[" + std::to_string(b) + "]: view "
+                                                              + std::to_string(lv) + ", differenced " + std::to_string(lf);
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                    std::cout << "  [recycle] chain audit: unit '" << uname
+                                              << "' view vs differenced alone, max relative mismatch "
+                                              << std::scientific << std::setprecision(3) << mis
+                                              << std::defaultfloat << (where.empty() ? "" : " (" + where + ")") << "\n";
+                                }
+                                accumulate(*view);
+                            }
+                            else
+                            {
+                                const auto d = differenceAlone();
+                                std::size_t cols = 0;
+                                for (const auto& pk : perturbed) for (char c : pk) cols += c;
+                                accumulate(*d);
                                 if (chainAnnounced.insert(uname).second)
                                     std::cout << "  [recycle] chain Jacobian: unit '" << uname
                                               << "' differenced ALONE (" << why << "): "
@@ -4583,6 +4646,11 @@ int Flowsheet::solve(const DictPtr& dict,
                 for (const auto& kv : g_unitSolves)
                     std::cout << " " << kv.first << "=" << kv.second;
                 std::cout << "\n";
+                if (recJac == "chain")
+                    std::cout << "  [recycle] chain audit: the whole tear Jacobian against the"
+                                 " whole-loop finite differences at iteration 0, max relative"
+                                 " mismatch " << std::scientific << std::setprecision(3)
+                              << res.analyticMismatch << std::defaultfloat << "\n";
             }
             if (!res.converged)
             {
