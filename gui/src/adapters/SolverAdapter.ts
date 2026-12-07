@@ -1594,8 +1594,12 @@ export interface SolverAdapter {
     /** `init0`: run the engine's own `-init0` (choupoSolve only) instead of
      *  a solve -- the browser's `bin/choupo-init0`.  The files it wrote come
      *  back in `RunResult.init0Files`.  An adapter that cannot do it (the
-     *  mock) ignores the flag and returns no `init0Files`. */
-    opts?: { init0?: boolean },
+     *  mock) ignores the flag and returns no `init0Files`.
+     *  `expectFailure`: the page runs this case to SHOW a refusal or a failed
+     *  run (a chapter's worked example); the reason is what the page says.  The
+     *  run ledger counts such a failure as `expected`, not `failed`, and counts a
+     *  run that finishes instead as `failed` (the page's claim no longer holds). */
+    opts?: { init0?: boolean; expectFailure?: string },
   ): Promise<RunResult>;
 }
 

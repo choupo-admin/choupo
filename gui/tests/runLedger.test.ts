@@ -79,6 +79,21 @@ describe("runLedger arithmetic", () => {
     expect(el.getAttribute("data-run-state")).toBe("idle");
   });
 
+  //  2026-12-07 (site smoke of lote 8): three chapters run a case on open to
+  //  SHOW a refusal; the ledger counted those as failures and the site was not
+  //  published.  A run the page declares will fail is counted apart, and a
+  //  declared run that finishes is a failure of the page's claim.
+  it("keeps a failure the page declared apart from a run that failed", () => {
+    const el = withDocument();
+    noteRunStarted(); noteRunSettled("expected", "choupoSolve: [wasm] exited with code 2");
+    expect(el.getAttribute("data-engine-expected")).toBe("1");
+    expect(el.getAttribute("data-engine-failed")).toBeNull();
+    expect(el.getAttribute("data-run-state")).toBe("idle");
+    const w = readFileSync(new URL("../src/adapters/WasmAdapter.ts", import.meta.url), "utf-8");
+    expect(w).toMatch(/noteRunSettled\(expectFailure \? "expected" : "failed"/);
+    expect(w).toMatch(/status === "done" && expectFailure/);
+  });
+
   it("says when the engine could not be loaded at all", () => {
     const el = withDocument();
     noteEngineUnavailable("HTTP 404 at /wasm/choupoSolve.js");

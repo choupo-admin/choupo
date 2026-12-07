@@ -158,7 +158,7 @@ export class WasmAdapter implements SolverAdapter {
     onChunk: (chunk: string) => void,
     signal?: AbortSignal,
     binaryOverride?: string,
-    opts?: { init0?: boolean },
+    opts?: { init0?: boolean; expectFailure?: string },
   ): Promise<RunResult> {
     return new Promise((resolve) => {
       let log = "";
@@ -288,8 +288,12 @@ export class WasmAdapter implements SolverAdapter {
         }
         //  An -init0 run answers with the files it wrote, possibly none.
         if (init0Files) result.init0Files = init0Files;
+        const expectFailure = opts?.expectFailure;
         if (cancelled) noteRunSettled("cancelled", ledgerBinary);
-        else if (status === "done") {
+        else if (status === "done" && expectFailure) {
+          noteRunSettled("failed",
+            `${ledgerBinary}: the page declared this run would not finish (${expectFailure}), and it finished`);
+        } else if (status === "done") {
           const carried = (Object.keys(result) as (keyof RunResult)[])
             .filter((k) => k !== "status" && k !== "log" && k !== "streams"
               && k !== "convergence" && result[k] !== undefined);
@@ -298,7 +302,7 @@ export class WasmAdapter implements SolverAdapter {
         } else {
           const last = displayLog.split("\n").map((l) => l.trim()).reverse()
             .find((l) => /(?:error|fatal|refused|failed|exited with code)/i.test(l));
-          noteRunSettled("failed",
+          noteRunSettled(expectFailure ? "expected" : "failed",
             `${ledgerBinary}: ${last ?? "did not finish (no error line in its log)"}`);
         }
         resolve(result);

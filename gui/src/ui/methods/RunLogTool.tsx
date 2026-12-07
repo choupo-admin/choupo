@@ -351,7 +351,7 @@ function useWitness(id: RunId) {
   const run = RUNS.find((r) => r.id === id) ?? RUNS[0]!;
   const state = useCaseFilesRun(
     () => filesToCaseFiles(run.case, witnessRaw(run, 3)), `example:${run.id}`,
-    "choupoSolve");
+    "choupoSolve", run.exit !== 0 ? { failure: `the ${run.id} run exits ${run.exit}` } : undefined);
   const log = state.result?.log ?? state.log ?? "";
   const lines = useMemo(() => (log ? classifyLog(log) : []), [log]);
   return { run, state, log, lines };
@@ -407,7 +407,8 @@ export function RunLogTool(): JSX.Element {
       setBuildErr(e instanceof Error ? e.message : String(e));
       throw e;
     }
-  }, `${run.id}@${verbosity}`, "choupoSolve");
+  }, `${run.id}@${verbosity}`, "choupoSolve",
+    run.exit !== 0 ? { failure: `the ${run.id} run exits ${run.exit}` } : undefined);
 
   const log = state.result?.log ?? state.log ?? "";
   const lines = useMemo(() => (log ? classifyLog(log) : []), [log]);
