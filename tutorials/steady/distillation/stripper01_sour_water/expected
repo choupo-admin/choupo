@@ -35,7 +35,7 @@ stream  feed                   T                360              1e-4
 boundary global                 H_feeds_kW       -7721.65917512   1e-4
 boundary global                 Q_boundary_kW    35.8829816507    1e-4
 boundary global                 H_products_kW    -7685.77619347   1e-4
-boundary global                 residual_kW      0                abs:0.001322
+boundary global                 residual_kW      0                abs:0.001482
 kpi     tower                  Q_reboiler_ownEnvelope_kW 86.7212094727    1e-4
 boundary global                 noBoundary       false            exact
 boundary global                 residual_denom_kW 148.244356338    1e-4

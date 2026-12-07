@@ -27,9 +27,9 @@
   states the miss, it does not hide it.
 
   Sources.  Parker, V.B. (1965), Thermal Properties of Aqueous Uni-univalent
-  Electrolytes, NSRDS-NBS 2, p. 1; design: docs/design/c631-heat-of-aqueous-
-  reactions.md sections 4 and 8.  The case is sealed and runs from its own
-  constant/.
+  Electrolytes, NSRDS-NBS 2, p. 1; design:
+  docs/design/c631-heat-of-aqueous-reactions.md sections 4 and 8.  The case
+  is sealed and runs from its own constant/.
 \*---------------------------------------------------------------------------*/
 
 application   choupoSolve;
