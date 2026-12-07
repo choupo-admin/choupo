@@ -24994,6 +24994,25 @@ than the floor and the answer is one liquid.  Source: Michelsen, \emph{Fluid
 Phase Equilibria} 9 (1982) 1--19, for the test; the band is Choupo's own
 decision rule.
 
+\paragraph{A marginal \emph{published} liquid.}
+The same band applies to each liquid of a two-liquid answer.  The
+liquid--liquid flash tests both published liquids with the tangent-plane
+test; a liquid is refused (and the restart attempted) only when its
+$\mathrm{tm}_{\min}<-10^{-3}$, and a liquid whose $\mathrm{tm}_{\min}$ lies
+in $[-10^{-3},-10^{-8})$ at a trial distinct from it is \emph{accepted to
+$\mathrm{tm}>-10^{-3}$}: the answer, its compositions, fractions, $K$ values
+and exit code are unchanged.  What changes is the wording.  The word
+``verified'' (or ``both liquids stable'') is not printed for such an answer;
+the regime line, the \code{NOTE} of the restart and one advisory entry carry
+the sentence ``a published liquid is marginal: a further liquid at
+(composition) has $\mathrm{tm}=\dots$, above the refusal threshold
+$-1.0\times10^{-3}$''.  A negative $\mathrm{tm}$ at a distinct composition is
+a proof that a further liquid lowers $G$, so the announcement is the honest
+statement; the answer stands because the Gibbs energy at stake is far inside
+the activity model's own uncertainty.  Measured by the independent review on
+the witness \code{vlle08\_ll\_local\_minimum\_witness}: $\mathrm{tm}=-1.376\times10^{-4}$, a third liquid of
+fraction $0.0044$ lowering $G/RT$ by $3\times10^{-7}$.
+
 \subsubsection*{Multi-component probing: which starting points}
 
 Equation~\eqref{eq:tpd-ss} only finds \emph{a} stationary point ---
@@ -25351,11 +25370,13 @@ lowest Gibbs energy is published.  If nothing verifies the run is
 \emph{refused} (not converged, exit~2): ``LL flash did not reach equilibrium:
 residual \ldots, TPD \ldots''.  An answer that verifies at the first pass is
 not touched, so every earlier case is unchanged to the byte.  Witness
-\code{vlle08\_ll\_local\_minimum\_witness}: on the three catalogue NRTL pairs the
-restart finds the lower two-liquid stationary split, but its liquids are
-TPD-unstable, because the model's equilibrium for that feed has \emph{three}
-liquids ($G/RT = -0.12425$ against $-0.12236$ for two); the run is refused and
-says that a third liquid is favoured, which \code{phaseSet LL} cannot represent.
+\code{vlle10\_ll\_third\_liquid\_refusal}: at the feed 60/8/32 of water, ethanol and
+benzene the restart finds a two-liquid split with equal activities whose liquids
+are TPD-unstable ($\mathrm{tm}=-8.4\times10^{-3}$, below the refusal threshold
+$-10^{-3}$): a third liquid is favoured, the run is refused and says so, because
+\code{phaseSet LL} cannot represent three liquids.  At the neighbouring feed
+55/5/40 (\code{vlle08\_ll\_local\_minimum\_witness}) the same test gives
+$\mathrm{tm}=-1.4\times10^{-4}$ and the split is accepted and announced as marginal.
 
 \paragraph{Which liquid the Newton solves for.}\label{sec:ll-minor-unknown}
 The equal-activity Newton has as unknowns the composition and the feed

@@ -1,0 +1,32 @@
+/*---------------------------------------------------------------------------*\
+  vlle10_ll_third_liquid_refusal -- liquid-liquid flash of water + ethanol +
+  benzene at 298.15 K, feed 60 / 8 / 32 kmol/h, the three NRTL pairs the case
+  carries.  DELIBERATE REFUSAL: the two-liquid split with equal activities
+  exists, but both liquids are TPD-unstable (tm -8.4e-3, below the refusal
+  threshold -1e-3), a third liquid is favoured and phaseSet LL cannot hold
+  three; the run exits 2 and says so instead of publishing the split.  Its
+  marginal neighbour (tm -1.4e-4, accepted and announced) is
+  vlle08_ll_local_minimum_witness.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        decanter01;
+        type        isothermalFlash;
+        in          feed;
+        outputs     ( waterRich  organicRich );
+
+        operation
+        {
+            T          298.15 K;
+            P          1.01325 bar;
+            phaseSet   LL;
+            alphaRich  water;
+            betaRich   benzene;
+        }
+
+        compositionTol   1e-5;
+        maxOuterIter     200;
+    }
+);

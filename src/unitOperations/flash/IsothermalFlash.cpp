@@ -768,6 +768,50 @@ IsothermalFlash::solveCore(const FlashInput&    in,
             }
         }
 
+        //  A MARGINAL PUBLISHED LIQUID (C550 S0b).  The tangent-plane test of
+        //  each published liquid may land in the marginal band (tm between
+        //  -1e-3 and -1e-8, a trial distinct from the liquid): a proof that a
+        //  further liquid lowers G, too weak to refuse.  The answer is kept
+        //  (acceptance unchanged) and SAID, by one sentence for every path.
+        //  Empty when neither liquid is marginal.
+        auto marginalPublishedSentence = [&](const char* nameA, bool mA,
+            scalar tmA, const sVector& yA, const char* nameB, bool mB,
+            scalar tmB, const sVector& yB) -> std::string
+        {
+            if (!mA && !mB) return std::string();
+            std::ostringstream m;
+            m << "a published liquid is marginal";
+            int cnt = 0;
+            auto one = [&](const char* nm, scalar tm, const sVector& y)
+            {
+                scalar sw = 0.0;
+                for (std::size_t i : act) if (i < y.size()) sw += y[i];
+                m << (cnt++ ? "; and in liquid " : ": in liquid ") << nm
+                  << " a further liquid at (";
+                bool first = true;
+                for (std::size_t i : act)
+                    if (i < y.size())
+                    {
+                        if (!first) m << ", ";
+                        first = false;
+                        m << thermo.comp(i).name() << " " << std::defaultfloat
+                          << std::setprecision(3) << (sw > 0.0 ? y[i] / sw : y[i]);
+                    }
+                m << ") has tm = " << std::scientific
+                  << std::setprecision(3) << tm;
+            };
+            if (mA) one(nameA, tmA, yA);
+            if (mB) one(nameB, tmB, yB);
+            m << "; above the refusal threshold -1.0e-3";
+            return m.str();
+        };
+        auto announceMarginalPublished = [&](const std::string& sentence)
+        {
+            if (sentence.empty()) return;
+            AdvisoryLog::instance().add("solver", "warning",
+                "isothermalFlash LL", sentence);
+        };
+
         // A WARM START (FlashOptions::llWarmK), accepted only when both
         // liquids it reaches pass the stability test -- then it IS the stable
         // two-liquid answer and the minimisation would add nothing.
@@ -776,12 +820,23 @@ IsothermalFlash::solveCore(const FlashInput&    in,
             auto warm = llSplit::splitFromK(thermo.phase(phaseAlpha),
                                             thermo.phase(phaseBeta), in.T, in.z,
                                             act, opts.llWarmK, gFeed);
-            if (warm.accepted
-                && !solver::michelsenTPD(thermo.phase(phaseAlpha), in.T, in.P, warm.xA).unstable
-                && !solver::michelsenTPD(thermo.phase(phaseAlpha), in.T, in.P, warm.xB).unstable)
+            solver::StabilityResult wsA, wsB;
+            if (warm.accepted)
+            {
+                wsA = solver::michelsenTPD(thermo.phase(phaseAlpha), in.T, in.P, warm.xA);
+                wsB = solver::michelsenTPD(thermo.phase(phaseAlpha), in.T, in.P, warm.xB);
+            }
+            if (warm.accepted && !wsA.unstable && !wsB.unstable)
             {
                 llSplit::labelByHints(iA, iB, warm.beta, warm.xA, warm.xB);
-                sol.regime       = "two-phase liquid (LL from the previous answer, both liquids stable)";
+                const std::string wMarg = marginalPublishedSentence(
+                    "alpha", wsA.marginal, wsA.tmMin, wsA.trialY,
+                    "beta", wsB.marginal, wsB.tmMin, wsB.trialY);
+                sol.regime       = wMarg.empty()
+                    ? "two-phase liquid (LL from the previous answer, both liquids stable)"
+                    : "two-phase liquid (LL from the previous answer, accepted to"
+                      " tm > -1.0e-3; " + wMarg + ")";
+                announceMarginalPublished(wMarg);
                 sol.liquidLiquid = true;
                 sol.V_over_F     = warm.beta;
                 sol.x            = warm.xA;
@@ -1012,6 +1067,8 @@ IsothermalFlash::solveCore(const FlashInput&    in,
             scalar res = 0.0;
             scalar tmA = 0.0, tmB = 0.0;
             bool   uA = false, uB = false;
+            bool   mA = false, mB = false;      // marginal band (accepted)
+            sVector yA, yB;                      // the further liquids' trials
         };
         auto llOk = [&](const LLCheck& c)
         { return c.res <= LL_RES_TOL && !c.uA && !c.uB; };
@@ -1034,6 +1091,9 @@ IsothermalFlash::solveCore(const FlashInput&    in,
             const auto sb = solver::michelsenTPD(thermo.phase(phaseAlpha), in.T, in.P, xb);
             c.tmA = sa.tmMin; c.uA = sa.unstable;
             c.tmB = sb.tmMin; c.uB = sb.unstable;
+            c.mA = sa.marginal && !sa.unstable;
+            c.mB = sb.marginal && !sb.unstable;
+            c.yA = sa.trialY; c.yB = sb.trialY;
             if (trialA) *trialA = sa.trialY;
             if (trialB) *trialB = sb.trialY;
             return c;
@@ -1141,12 +1201,22 @@ IsothermalFlash::solveCore(const FlashInput&    in,
                 //  each trial as either liquid, so the verified split can
                 //  arrive under the other pair of names (C553 b).
                 if (llSplit::labelByHints(iA, iB, betaFinal, xA, xB))
+                {
                     std::swap(chk.tmA, chk.tmB);
+                    std::swap(chk.mA, chk.mB);
+                    std::swap(chk.yA, chk.yB);
+                }
                 std::ostringstream ok;
+                const std::string rMarg = marginalPublishedSentence(
+                    "alpha", chk.mA, chk.tmA, chk.yA,
+                    "beta", chk.mB, chk.tmB, chk.yB);
                 ok << std::scientific << std::setprecision(3)
-                   << "LL flash: restart verified a split (equal-activity"
+                   << "LL flash: restart "
+                   << (rMarg.empty() ? "verified" : "accepted")
+                   << " a split (equal-activity"
                       " residual " << chk.res << ", TPD tm " << chk.tmA << " / "
                    << chk.tmB << ", G/RT " << bestGr << ")";
+                if (!rMarg.empty()) ok << "; " << rMarg;
                 std::cerr << "NOTE: " << ok.str() << ".\n";
             }
             else if (marginalFeed)
@@ -1196,11 +1266,21 @@ IsothermalFlash::solveCore(const FlashInput&    in,
             }
         }
 
+        const std::string pubMarg = marginalPublishedSentence(
+            "alpha", chk.mA, chk.tmA, chk.yA,
+            "beta", chk.mB, chk.tmB, chk.yB);
         sol.regime     = restarted
-            ? "two-phase liquid (LL, restarted from the negative-TPD trial and verified)"
+            ? (pubMarg.empty()
+               ? "two-phase liquid (LL, restarted from the negative-TPD trial and verified)"
+               : "two-phase liquid (LL, restarted from the negative-TPD trial and accepted to tm > -1.0e-3)")
             : viaTpd.accepted
             ? "two-phase liquid (LL via the stability test's incipient phase)"
             : "two-phase liquid (LL via Gibbs minimisation)";
+        if (!pubMarg.empty())
+        {
+            sol.regime += "; " + pubMarg;
+            announceMarginalPublished(pubMarg);
+        }
         if (marginalFeed)
         {
             std::ostringstream m;
