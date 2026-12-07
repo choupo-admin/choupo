@@ -874,12 +874,12 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  row deep-links into the guide's own chapter.  What it adds is a filter
     //  across all sixty titles at once and the guide's framing kept in front
     //  of the reader.
-    id: "rules-of-thumb", level: "intro", blurb: "Pick starting equipment from process-design rules of thumb.",
-    label: "Rules of thumb (what equipment do I even pick?)",
+    id: "rules-of-thumb", level: "intro", blurb: "Design heuristics and the index of the Process Design Heuristics guide.",
+    label: "Design heuristics (choosing equipment before simulating)",
     discipline: "Heat transfer & energy",
     kind: "notes", status: "live",
-    origins: ["reference"],
-    teaches: "Process-design heuristics for the choice of equipment: twenty-six chapters of process-design heuristics, from flowsheet structure and reactor type through separation trains, membranes, solids, exchangers and pinch to hydraulics, relief and cost, each one click from the chapter that states it.  And the posture that makes a heuristic useful rather than dangerous: a rule is a starting bet, not a verdict, this simulator is glass-box so that a rule can be tested against it in an afternoon, and anything that could touch safety follows the named standard instead.",
+    origins: ["page", "reference", "assumption"],
+    teaches: "Design heuristics as hypotheses: the number of designs a problem carries (the product of the options of its decisions), the condition under which a heuristic screen repays its cost, the deviation of a stated range from a simulated value, and the decisions that belong to a standard. The figure indexes the twenty-six chapters of the Process Design Heuristics guide, each row opening the guide at the chapter that states the rule.",
     //  The Theory Guide derives no heuristic, so Help lands on its MAP
     //  (which chapter derives what) -- an index for an index.  It used to
     //  carry "ch:gibbs-reactor", copied from the entry above (C277).
