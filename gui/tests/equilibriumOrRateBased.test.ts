@@ -249,7 +249,11 @@ describe("equilibrium-or-rate-based: the lesson", () => {
     };
     for (const [file, wants] of Object.entries(CLAIMS)) {
       expect(all, `the chapter no longer names ${file}`).toContain(file);
-      const text = tree(`src/unitOperations/distillation/${file}`);
+      //  The column was split by concern (C566): the chapter's "DistillationColumn.cpp" is the group.
+      const text = file === "DistillationColumn.cpp"
+        ? ["DistillationColumn", "ColumnSpec", "ColumnCommon", "ColumnWangHenke", "ColumnTotalReflux"]
+            .map((f) => tree(`src/unitOperations/distillation/${f}.cpp`)).join("\n")
+        : tree(`src/unitOperations/distillation/${file}`);
       for (const want of wants) expect(text, `${file}: ${want}`).toContain(want);
     }
   });

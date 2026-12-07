@@ -128,7 +128,7 @@ describe("the relations the chapter says the engine evaluates", () => {
     expect(src).toContain("equimolar counter-diffusion is NOT imposed");
   });
   it("the KPI HETP of both packed beds is the bed height over the Fenske stages", () => {
-    const rb = read(DIST + "RateBasedSegment.cpp"), tu = read(DIST + "DistillationColumn.cpp");
+    const rb = read(DIST + "RateBasedSegment.cpp"), tu = read(DIST + "ColumnTotalReflux.cpp");
     expect(rb).toContain("e.Nt = std::log((e.xT / (1.0 - e.xT)) / (e.xB / (1.0 - e.xB))) / std::log(e.alpha);");
     expect(rb).toContain("e.HETP = Hbed / e.Nt;");
     expect(rb).toContain("e.alpha = std::sqrt(alphaAt(y0, e.Ttop, Ptop) * alphaAt(xb, Tbelow, Pface[M]));");
