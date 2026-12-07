@@ -2881,7 +2881,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         std::fill(splitIn.begin(), splitIn.end(), static_cast<char>(0));
         splitExplicitI.assign(N, 0);
         if (startExplicit && startExplicit->size() == N) splitExplicitI = *startExplicit;
-        std::fill(splitTm.begin(), splitTm.end(), 0.0);
+        if (!startSet) std::fill(splitTm.begin(), splitTm.end(), 0.0);   // a handed set keeps the tm it entered with
         splitIsoMax = 0.0;  splitLeverMax = 0.0;  splitBetaMin = 0.0;  splitBetaMax = 0.0;
         phaseVerdict.clear();
 
@@ -3581,7 +3581,11 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         //  policy's first round below; the one-liquid ladder is not run.
         solver::NDResult resF;
         if (!handPadded) resF = fullPhases(w0);
-        else { resF.x = w0;  resF.converged = false;  resF.residual = std::numeric_limits<scalar>::quiet_NaN(); }
+        else
+        {
+            resF.x = w0;  resF.converged = false;  resF.iterations = 0;
+            resF.residual = std::numeric_limits<scalar>::quiet_NaN();
+        }
         //  RETRY RUNG (C184 slice 2), the full MESH: from the thermodynamic
         //  profile's T and x with the constant-molal flows the CMO already
         //  gave, only when the run from the CMO seed returned NOT converged.
