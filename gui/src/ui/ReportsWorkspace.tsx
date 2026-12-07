@@ -118,6 +118,7 @@ import {
 import type { UnitSpec } from "../case/types.js";
 import type { EquipmentItem, EquipmentListRow, RunResult } from "../adapters/SolverAdapter.js";
 import { collapseBanks } from "../case/equipmentBanks.js";
+import { secondLawSurface, type SecondLawSurface } from "../case/secondLawSurface.js";
 
 export function ReportsWorkspace() {
   const runResult = useStore((s) => s.runResult);
@@ -174,6 +175,7 @@ function ReportsBody({ runResult }: { runResult: RunResult }) {
 
   //  THE FACTS, ONCE.  Everything below that decides whether a section exists
   //  reads `sections`; nothing gates inline.
+  const secondLaw = useMemo(() => secondLawSurface(runResult.csvFiles), [runResult.csvFiles]);
   const facts: ReportFacts = {
     equipment: (runResult.equipment?.length ?? 0) > 0,
     sheets: tree.files.length > 0,
@@ -186,6 +188,9 @@ function ReportsBody({ runResult }: { runResult: RunResult }) {
     batchPlan: !!runResult.batchPlan,
     pfd: runResult.streams.length > 0,
     propertySources: (runResult.propertySources?.used.length ?? 0) > 0,
+    //  Every steady run writes the ledger; the energy ledger is the marker of
+    //  a steady run, so a run that lost the second-law files says so below.
+    secondLaw: secondLaw.present || !!runResult.globalEnergyBoundary,
   };
   const sections = reportSections(facts);
   const caseName = useStore((s) => s.tutorialName);
@@ -211,6 +216,7 @@ function ReportsBody({ runResult }: { runResult: RunResult }) {
                                      economics={runResult.economics} />,
     mass:       () => <MassBody runResult={runResult} />,
     energy:     () => <EnergyBody gb={runResult.globalEnergyBoundary} />,
+    secondLaw:  () => <SecondLawBody surface={secondLaw} />,
     liquidProperties: () => (runResult.propertySources
       ? <LiquidPropertiesReport report={runResult.propertySources} /> : null),
     pfd:        () => <PfdBody runResult={runResult} />,
@@ -492,6 +498,70 @@ export function EnergyBody({ gb }: { gb: RunResult["globalEnergyBoundary"] }) {
         in this equation; the absolute values are large and negative for that reason — only differences are
         physical. Q + W is what actually crosses the plant boundary (a duty served by a boundary steam stream
         is already inside Σ H feeds; an internal exchange is not boundary heat).
+      </Text>
+    </>
+  );
+}
+
+/*  ---- Second law and exergy ------------------------------------------- */
+const sig = (v: number, d = 4): string =>
+  !Number.isFinite(v) ? "—" : Math.abs(v) >= 1e5 || (v !== 0 && Math.abs(v) < 1e-3)
+    ? v.toExponential(d - 1) : Number(v.toPrecision(d)).toString();
+
+export function SecondLawBody({ surface }: { surface: SecondLawSurface }) {
+  // The ledger is the ENGINE's (src/reporting/SecondLawLedger.H); the GUI
+  // draws its rows and computes nothing.
+  if (surface.rows.length === 0) {
+    return (
+      <Text size="sm" c="dimmed" ff="monospace">
+        {surface.absentReason ?? "The run wrote no second-law ledger (see the run log)."}{" "}
+        The GUI computes no entropy balance of its own.
+      </Text>
+    );
+  }
+  const verdictColour = surface.violates > 0 ? "red.5" : surface.notJudged > 0 ? "yellow.5" : "teal.4";
+  return (
+    <>
+      <Table withTableBorder fz="sm" ff="monospace" w="auto">
+        <Table.Thead>
+          <Table.Tr>
+            <Table.Th>Unit</Table.Th><Table.Th>Type</Table.Th>
+            <Table.Th ta="right">S_gen [W/K]</Table.Th>
+            <Table.Th ta="right">Tolerance [W/K]</Table.Th>
+            <Table.Th ta="right">Ex destroyed [kW]</Table.Th>
+            <Table.Th>Outcome</Table.Th>
+          </Table.Tr>
+        </Table.Thead>
+        <Table.Tbody>
+          {surface.rows.map((r) => {
+            const colour = r.outcome === "VIOLATES" ? "red.5"
+              : r.outcome === "NOT_JUDGED" ? "yellow.5" : undefined;
+            return (
+              <Table.Tr key={r.unit} fw={r.kind === "plant" ? 700 : undefined}>
+                <Table.Td>{r.unit}</Table.Td>
+                <Table.Td c="dimmed">{r.type}</Table.Td>
+                <Table.Td ta="right" c={colour}>{sig(r.sGenWperK)}</Table.Td>
+                <Table.Td ta="right" c="dimmed">{sig(r.toleranceWperK, 3)}</Table.Td>
+                <Table.Td ta="right">{r.exDestroyedKW === null ? "—" : sig(r.exDestroyedKW)}</Table.Td>
+                <Table.Td c={colour}>
+                  {r.outcome === "NOT_JUDGED" ? "NOT JUDGED" : r.outcome}
+                  {r.outcome !== "HOLDS" && r.reason !== "" ? ` — ${r.reason}` : ""}
+                </Table.Td>
+              </Table.Tr>
+            );
+          })}
+        </Table.Tbody>
+      </Table>
+      <Text size="xs" c={verdictColour} mt={4}>
+        {surface.holds} HOLDS / {surface.violates} VIOLATES / {surface.notJudged} NOT JUDGED
+        {surface.runReason !== "" ? ` — ${surface.runReason}` : ""} — the engine's second-law ledger.
+      </Text>
+      <Text size="xs" c="dimmed" mt={2}>
+        S_gen = Σ(F s)out − Σ(F s)in − Σ Q/T, each heat taken at the stream temperature that favours the
+        unit, so S_gen is a LOWER BOUND on the entropy generated and a negative S_gen (beyond the
+        tolerance) is a definite violation of the second law. Exergy destroyed = T0 · S_gen
+        {surface.T0_K !== null ? ` (T0 = ${sig(surface.T0_K, 5)} K, the engine's reference state)` : ""};
+        stream exergy is H − T0 S on the elements datum, so only differences across a unit are meaningful.
       </Text>
     </>
   );

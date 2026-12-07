@@ -3766,6 +3766,22 @@ into the case's \file{reports/} directory and announces the file:
 \end{tabularx}
 \end{center}
 
+\paragraph{The second law and exergy, unit by unit.}\label{sec:reports-second-law}
+Right after \emph{Global energy balance}, the Reports workspace has a
+\emph{Second law and exergy} section drawn from the files every steady run
+writes (\file{reports/balances/entropyBalance\_byUnit.csv},
+\file{exergyBalance\_byUnit.csv} and \file{reports/laws/summary.csv}).  One row
+per unit gives the entropy generated $S_{\mathrm{gen}}$ in W/K, the tolerance
+the engine judged it against, the exergy destroyed in kW, and the outcome:
+\emph{HOLDS}, \emph{VIOLATES} (in the alarm red) or \emph{NOT JUDGED}, the last
+two with the engine's reason beside them.  The plant row closes the table and
+a line counts the units by outcome.  $S_{\mathrm{gen}}$ is a \emph{lower
+bound}, because a heat is taken at the stream temperature that favours the
+unit, so a negative value beyond the tolerance is a definite violation of the
+second law; the exergy destroyed is $T_0\,S_{\mathrm{gen}}$ with $T_0$ read
+from the report's own sidecar.  When a run wrote no ledger the section says so
+and shows nothing in its place; the app computes no entropy balance of its own.
+
 \paragraph{Which liquid properties each unit used.}\label{sec:reports-liquid-properties}
 When a run priced a liquid density, viscosity, surface tension or
 diffusivity, the Reports workspace has a \emph{Liquid properties used}

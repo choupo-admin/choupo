@@ -441,13 +441,13 @@ self.addEventListener("message", async (e) => {
                     } catch (_) {
                       /* ignore individual file failures */
                     }
-                  } else if (name.endsWith(".csv") || name === "balanceTrajectory.meta" || name === "elementBalance.meta" || /\.(estimate-.*|estimated)\.dat$/.test(name)) {
+                  } else if (name.endsWith(".csv") || name === "balanceTrajectory.meta" || name === "elementBalance.meta" || name === "entropyBalance.meta" || name === "exergyBalance.meta" || /\.(estimate-.*|estimated)\.dat$/.test(name)) {
                     try {
                       const body = Module.FS.readFile(path, { encoding: "utf8" });
                       const rel = path.startsWith("/case/")
                         ? path.substring("/case/".length)
                         : path;
-                      if (name.endsWith(".csv") || name === "balanceTrajectory.meta" || name === "elementBalance.meta") csvFiles[rel] = body;
+                      if (name.endsWith(".csv") || name === "balanceTrajectory.meta" || name === "elementBalance.meta" || name === "entropyBalance.meta" || name === "exergyBalance.meta") csvFiles[rel] = body;
                       else proposals[rel] = body;
                     } catch (_) {
                       /* ignore individual file failures */
