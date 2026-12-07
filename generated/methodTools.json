@@ -199,8 +199,8 @@
       "steps": [
         {
           "tool": "property-origins",
-          "label": "Where do properties come from? (estimation, Joback)",
-          "why": "Measured, fitted or estimated: how an estimate is made and what it costs.",
+          "label": "Origin of property data (measurement, correlation, Joback)",
+          "why": "Measured, correlated or estimated: how an estimate is made and what it costs.",
           "href": "/app/?workspace=methods&tool=property-origins&path=measurement-to-parameter"
         },
         {
@@ -235,20 +235,20 @@
         },
         {
           "tool": "sentence-to-decision",
-          "label": "From a sentence to a decision: fit, test, verdict",
-          "why": "One worked example, from a request in plain language to a decision that can be defended: the data, the fit, the held-out test and the verdict in context.",
+          "label": "Fitting and testing a binary pair: from a request to a decision",
+          "why": "Fit, held-out test and verdict of a binary pair: weights, held-out error, band and coverage, on a shipped case.",
           "href": "/app/?workspace=methods&tool=sentence-to-decision&path=measurement-to-parameter"
         },
         {
           "tool": "sle-pair",
           "label": "Pair parameters from the solubility of a solid",
-          "why": "Fit a pair to how much solid dissolves, and see which end of the composition range solubility fixes.",
+          "why": "A pair fitted to how much solid dissolves; the engine's ice condition beside the relation, and the composition range solubility fixes.",
           "href": "/app/?workspace=methods&tool=sle-pair&path=measurement-to-parameter"
         },
         {
           "tool": "salt-mixing",
           "label": "Salt mixtures: Pitzer mixing parameters from ternary solubility",
-          "why": "Fit Pitzer mixing parameters to a measured two-salt solubility curve, and hold other temperatures out.",
+          "why": "Pitzer mixing parameters from a measured two-salt solubility curve, with other temperatures held out.",
           "href": "/app/?workspace=methods&tool=salt-mixing&path=measurement-to-parameter"
         },
         {
@@ -776,11 +776,11 @@
     },
     {
       "id": "property-origins",
-      "label": "Where do properties come from? (estimation, Joback)",
-      "blurb": "Trace each property value to measured, fitted or estimated.",
+      "label": "Origin of property data (measurement, correlation, Joback)",
+      "blurb": "Measured, correlated and estimated property values; Joback group contribution.",
       "level": "core",
       "discipline": "Property data & parameters",
-      "teaches": "That every number in a component's data file has a PROVENANCE -- measured, fitted, or estimated -- and the reflex question to ask of each: measured by whom, fitted over what window, estimated from which groups at what typical error.  The anatomy of a .dat file by what CONSUMES each field, and the standing rule that estimation is a curation-time act, never a runtime one.",
+      "teaches": "That a property value is measured, correlated (a fitted model parameter, valid inside its window) or estimated from structure; the first-order Joback group-contribution relations and their error against cited values; and the rule that an estimate enters the catalogue by curation, never at run time.",
       "origins": [
         "engine",
         "page",
@@ -831,14 +831,15 @@
     {
       "id": "property-trust",
       "label": "Consistency of property data",
-      "blurb": "Consistency tests of a property record before it is used.",
+      "blurb": "Consistency tests of property records and measured equilibrium data.",
       "level": "core",
       "discipline": "Property data & parameters",
-      "teaches": "Never trust a thermophysical record merely because it exists: test its internal consistency and read its declared validity. Thirteen records cross-examined against themselves, live -- water's own file disagrees with itself by 0.70 K, and a predictive glycerol correlation that asked to be validated misses by a factor of 19.",
+      "teaches": "Internal consistency of property data without an outside measurement: a pure record's vapour pressure at its own normal boiling point must give one atmosphere, and binary equilibrium data must satisfy the Gibbs-Duhem equation (Herington area test). Thirteen records are tested live, then measured ethanol-water data.",
       "origins": [
         "engine",
         "page",
-        "reference"
+        "reference",
+        "assumption"
       ],
       "href": "/app/?workspace=methods&tool=property-trust"
     },
@@ -858,11 +859,11 @@
     },
     {
       "id": "sentence-to-decision",
-      "label": "From a sentence to a decision: fit, test, verdict",
-      "blurb": "Walk one request from a sentence to a defensible decision.",
+      "label": "Fitting and testing a binary pair: from a request to a decision",
+      "blurb": "Fit, held-out test and verdict of a binary pair, with the live engine.",
       "level": "advanced",
       "discipline": "Property data & parameters",
-      "teaches": "How a request in plain language becomes a fit, a test and a decision, on methanol and water: what the sentence leaves out, the two measured series and where each point came from, the fit with its partition and its band declared before it, the held-out test with fit and held-out points drawn apart and the residual of every point against its condition, how independent the test is, the verdict read for this test set, this range and this property, and the conclusion that can be signed.",
+      "teaches": "The specification of a fit request, the weighted least-squares fit of an NRTL pair and the weights the engine uses, the held-out error and its measurement floor, the independence of the test, the acceptance band declared before the fit, the coverage of the verdict over the requested range, and the statement of a decision, on the shipped methanol-water case.",
       "origins": [
         "engine",
         "page",
@@ -1041,11 +1042,12 @@
     {
       "id": "sle-pair",
       "label": "Pair parameters from the solubility of a solid",
-      "blurb": "Fit an NRTL pair to how much solid a solvent dissolves.",
+      "blurb": "NRTL pair fitted to the solubility of a solid.",
       "level": "advanced",
       "discipline": "Property data & parameters",
-      "teaches": "That a saturated solution measures an activity coefficient: the ideal solubility from the solid's measured melting point and enthalpy of fusion (the same in every solvent), the heat-capacity term sized and then neglected, one gamma per measured solubility, two NRTL parameters fitted to them with every fourth point held out, and what such a pair cannot know -- the solvent's own coefficient and the solid-rich end, where equally good fits disagree by orders of magnitude.  Benzoic acid in acetone, 2-propanol, acetic acid and cyclohexane (one article), with three predictions written before the page answers.",
+      "teaches": "That a saturated solution measures an activity coefficient: the saturation condition of a solid, its Gibbs energy of fusion and ideal solubility, the heat-capacity term neglected, one gamma per measured solubility, two NRTL parameters fitted with points held out, and the composition range such a pair leaves open; the engine's own ice condition is run live beside the relation.",
       "origins": [
+        "engine",
         "page",
         "reference",
         "assumption"
@@ -1055,10 +1057,10 @@
     {
       "id": "salt-mixing",
       "label": "Salt mixtures: Pitzer mixing parameters from ternary solubility",
-      "blurb": "Fit Pitzer mixing parameters to a measured NaCl-KCl solubility curve.",
+      "blurb": "Pitzer mixing parameters θ and ψ from measured NaCl-KCl solubility.",
       "level": "advanced",
       "discipline": "Property data & parameters",
-      "teaches": "Why a second salt with a common ion changes a salt's solubility (the common ion against the ionic strength), what the single-salt Pitzer parameters already predict for NaCl + KCl + water, and how the two mixing parameters theta and psi are read off a measured solubility curve by a linear least-squares fit -- in-sample at the temperature fitted, held out at the others. Also: a solubility product from a record's van't Hoff enthalpy against one anchored on the measured binary, the eutonic point, six ternary chloride systems and where charge makes mixing matter, and cooling a saturated brine to crystallise KCl.",
+      "teaches": "Why a second salt with a common ion changes a salt's solubility (common ion against ionic strength); what the single-salt Pitzer parameters predict for NaCl + KCl + water; how θ and ψ follow from a measured solubility curve by linear least squares, in-sample at the fitted temperature and held out at the others; the solubility product from a record or from the measured binary; the eutonic point; other second salts; a cooling crystallisation.",
       "origins": [
         "engine",
         "page",
@@ -1964,12 +1966,13 @@
     {
       "id": "least-squares",
       "label": "Least squares: what a fitted parameter is worth",
-      "blurb": "See what a fitted parameter is worth, and when it is not.",
+      "blurb": "Fitted parameters: Levenberg-Marquardt, covariance, intervals, held-out verdict.",
       "level": "core",
       "discipline": "Property data & parameters",
-      "teaches": "That Levenberg-Marquardt is the easy half.  Watch the damping being repriced up and down on a real NRTL fit -- and then meet the apparatus that makes the answer worth quoting: three measurements withheld from the fitter by data flow rather than by rule, an acceptance band declared with its reason BEFORE anything was fitted, and a verdict published as a WORD.  Turn the band and watch that word change while the residual does not move -- which is exactly why a real curation declares it first.  The same run is `validated` and NOT individually identifiable at once.",
+      "teaches": "Parameter estimation by least squares as the engine's fitParameters carries it out: the sum of squares and its weighting, the normal equations, the Levenberg-Marquardt damping and its update, the finite-difference Jacobian, the covariance and interval of each parameter derived, identifiability, and the held-out deviation judged against a band declared before the fit. Eight worked examples on one live run; six numerical problems with answers.",
       "origins": [
         "engine",
+        "page",
         "reference",
         "assumption"
       ],

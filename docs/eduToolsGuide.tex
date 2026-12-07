@@ -1885,37 +1885,61 @@ blocks of the file, the two stages, and the grade with its cap.  Five problems, 
 last, before the limits and the references.  Nothing waits for an answer, and every number carries its origin mark.
 \declaredanchor{ch:criticals}
 
-\subsection*{From a sentence to a decision \quad(\code{tool=sentence-to-decision})}
-One request in plain language --- \emph{fit NRTL for methanol--water at 1\,atm
-and tell me if I can use it for a column at 0.5--1\,atm} --- walked through six
-pages on the shipped case \code{curate04\_nrtl\_methanol\_water}, each page
-showing an artefact of the tree and none invented: the words of the request
-mapped to the keys of the case's own declaration; the two measured series with
-their articles, archive blocks, hashes, per-point uncertainties and review
-status; the fit with its partition and its band declared before it; the
-held-out test, fit and held-out points drawn apart with the residual of every
-point in kelvin against composition and against pressure, the independence of
-the test said (another study or a split of one) and the region the average
-hides; the verdict read for this test set, this range and this property
-against the pressure span of the request; and the sentence the student writes.
-The fit is the engine's, read from the case's golden and run in the browser;
-the page adds only a residual's ratio to its stated uncertainty and the
-root-mean-square of a group of residuals.  A four-question quiz asks how to
-read a verdict.  The last page links to the Explorer's Evidence view, which draws the same
-measured points against every candidate model for a pair.
+\subsection*{Least squares: what a fitted parameter is worth \quad(\code{tool=least-squares})}\label{sec:edu-least-squares}
+Parameter estimation by least squares, written as a handbook chapter with a live engine: the sum of squared residuals
+$\chi^2(p)=\sum_i r_i(p)^2$, the covariance $C=s^2(J'J)^{-1}$, the interval $\hat p_j\pm t_{95}(\nu)\sqrt{C_{jj}}$ and the held-out verdict.
+The Levenberg--Marquardt search of the engine's \code{fitParameters} on one case (\code{curate02\_vle\_heldout\_ethanol\_water}: ten fitted
+ethanol--water bubble temperatures, two NRTL coefficients, four withheld) is drawn at once, with the damping and the iteration ceiling as
+controls.  One section per quantity or method follows: the sum of squares, weighting and the error model, the normal equations, the damping
+and its update, the finite-difference Jacobian, the in-sample statistics, the covariance and interval (derived), identifiability, the
+held-out deviation against the band declared before the fit, the verdict, and the record.  Where the engine is not the textbook, both are
+given: no factor $\tfrac12$ in $\chi^2$, weights $1/U$ with the expanded uncertainty, damping repriced by fixed factors rather than by a gain
+ratio, a pivot-ratio condition estimate, and $t_{95}$ tabulated to 30 degrees of freedom.  Eight worked examples, twelve problems.
+
+\subsection*{Origin of property data \quad(\code{tool=property-origins})}\label{sec:edu-property-origins}
+A property value of a component record is measured, correlated (a parameter of an equation regressed to measurements, valid inside its
+window) or estimated from the structure of the molecule.  The chapter sets the engine's first-order Joback group-contribution estimate of
+acetone, ethanol or benzene (\code{props/estimate}) beside the values their cases cite and beside the catalogue's record, derives the
+group-contribution fit by the normal equations, evaluates the Joback relations as the engine does (the acentric factor by the Lee--Kesler
+relation), carries the error of the boiling point into the critical temperature, and states the rule that an estimate enters the catalogue
+by curation, never at run time.  Eight problems, four of them numerical with answers.
+
+\subsection*{Consistency of property data \quad(\code{tool=property-trust})}\label{sec:edu-property-trust}
+The tests a property record can pass or fail with no outside measurement.  A pure component whose record declares both a normal boiling
+point $T_{\mathrm b}$ and a vapour-pressure correlation must give $P_{\mathrm{sat}}(T_{\mathrm b})=101\,325$\,Pa; thirteen records, from
+hydrogen to glycerol, are evaluated live by the engine, and the sensitivity of the residual to a boiling-point error follows from the
+Clapeyron equation.  A binary measured set is tested by recovering $\gamma_i$ from modified Raoult's law and applying the Gibbs--Duhem
+residual and Herington's area test, run live on the ethanol--water data of the bundled case \code{compare\_vle\_etoh\_water}.  Seven
+problems, three of them numerical.
+
+\subsection*{Fitting and testing a binary pair: from a request to a decision \quad(\code{tool=sentence-to-decision})}\label{sec:edu-sentence-to-decision}
+A handbook chapter on one request, \emph{fit NRTL for methanol--water at 1\,atm and tell me if I can use it for a column at 0.5--1\,atm},
+on the shipped case \code{curate04\_nrtl\_methanol\_water}, with the engine run in the browser at once.  The figure of the engine's
+residual of every point, fitted and held-out points drawn apart, follows the opening paragraph.  Then one section per method: the
+specification of the request as the keys of the case; the measured series with their per-point expanded uncertainties; the weighted
+least-squares fit, derived from the likelihood and stated as the engine evaluates it, with the weight $1/U_k$ and its consequence for the
+expected sum of squares; the held-out error in kelvin and in per cent, with the floor $\sigma\sqrt{2/\pi}$ the measurement alone allows;
+the independence of the test; the acceptance band declared before the fit and the verdict; the coverage of the verdict over the pressure
+span of the request; and the statement of a decision.  Eight worked examples, seven problems with answers.
 \declaredanchor{ch:fittable}
 
-\subsection*{A pair from solubility data \quad(\code{tool=sle-pair})}
-The activity coefficient of a solute is extracted from measured solid
-solubility (benzoic acid in four solvents), an NRTL pair is fitted with
-every fourth point held out, and the page shows that a solubility-only pair
-fixes the solvent-rich end of the composition range and not the other.
+\subsection*{Pair parameters from the solubility of a solid \quad(\code{tool=sle-pair})}\label{sec:edu-sle-pair}
+A handbook chapter.  The saturation condition of a solid, $x_1\gamma_1=\exp(-\Delta G_\mathrm{fus}/RT)$, is derived from the equality of
+chemical potentials, and $\Delta G_\mathrm{fus}$ is built from the melting point, the enthalpy of fusion and the heat-capacity jump.  Benzoic
+acid in four solvents (Long et al.\ 2010) gives one activity coefficient per measured solubility; two NRTL parameters are fitted with every
+fourth point held out; the ideal solubility, the neglected heat-capacity term and the composition range that solubility fixes are worked as
+examples.  One example runs the engine's ice condition (\code{phaseSplit01\_freeze\_water\_ethanol}) in the browser beside the relation.
+Seven problems close the chapter.
 \declaredanchor{ch:fittable}
 
-\subsection*{Pitzer mixing parameters from a solubility curve \quad(\code{tool=salt-mixing})}
-The mixing parameters $\theta_{\mathrm{Na,K}}$ and $\psi_{\mathrm{Na,K,Cl}}$
-are fitted to the measured NaCl--KCl--H$_2$O solubility branches at one
-temperature and tested on the temperatures held out.
+\subsection*{Salt mixtures: Pitzer mixing parameters from ternary solubility \quad(\code{tool=salt-mixing})}\label{sec:edu-salt-mixing}
+The solubility of two salts with a common ion, written as a handbook chapter: the solubility product, the common-ion effect, the Pitzer
+mixing terms $\theta$ and $\psi$ (derived from the mixing part of the excess Gibbs energy) and their least-squares estimation from the
+measured NaCl + KCl + water curve of Farelo et al.\ (1993), the error of a value fitted at one temperature and applied at another, the
+eutonic point, other second salts (Farelo et al.\ 2005), and a cooling crystallisation of KCl.  The engine's single-salt kernel (case
+\code{pitzer\_gamma\_hamer\_wu}) runs in the browser beside the chapter's Pitzer sum; the engine's fit of $\theta$ and $\psi$
+(\code{electrolyteMixingFit}, curation case \code{K-Na-Cl}) is quoted from its golden, beside the chapter's own estimate, whose
+$K_\mathrm{sp}(T)$ is anchored on the measured binary instead of the catalogue's.  Nine worked examples and eight problems with answers.
 \declaredanchor{ch:pitzer-hmw}
 
 \subsection{Choosing an electrolyte activity model}\label{sec:edu-electrolyte-models}

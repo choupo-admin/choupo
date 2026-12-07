@@ -34,16 +34,16 @@ An EduTool explains one method on worked examples and sets the method's answer b
 
 ### Property data & parameters
 
-- **Where do properties come from? (estimation, Joback)** (`property-origins`, core): Trace each property value to measured, fitted or estimated.
+- **Origin of property data (measurement, correlation, Joback)** (`property-origins`, core): Measured, correlated and estimated property values; Joback group contribution.
 - **Where to find property data** (`property-data-sources`, introductory): Find a property datum and decide whether it may be published.
 - **From molecules to properties: the open tools** (`open-molecular-tools`, advanced): Find the open program that answers a question about a molecule.
-- **Consistency of property data** (`property-trust`, core): Consistency tests of a property record before it is used.
+- **Consistency of property data** (`property-trust`, core): Consistency tests of property records and measured equilibrium data.
 - **Binary parameters from measured data** (`database-to-parameters`, advanced): Regress an NRTL pair on measured bubble points, and grade it.
-- **From a sentence to a decision: fit, test, verdict** (`sentence-to-decision`, advanced): Walk one request from a sentence to a defensible decision.
-- **Pair parameters from the solubility of a solid** (`sle-pair`, advanced): Fit an NRTL pair to how much solid a solvent dissolves.
-- **Salt mixtures: Pitzer mixing parameters from ternary solubility** (`salt-mixing`, advanced): Fit Pitzer mixing parameters to a measured NaCl-KCl solubility curve.
+- **Fitting and testing a binary pair: from a request to a decision** (`sentence-to-decision`, advanced): Fit, held-out test and verdict of a binary pair, with the live engine.
+- **Pair parameters from the solubility of a solid** (`sle-pair`, advanced): NRTL pair fitted to the solubility of a solid.
+- **Salt mixtures: Pitzer mixing parameters from ternary solubility** (`salt-mixing`, advanced): Pitzer mixing parameters θ and ψ from measured NaCl-KCl solubility.
 - **Choosing an electrolyte activity model** (`electrolyte-models`, advanced): Compare Davies, Pitzer and eNRTL on one salt against measurement.
-- **Least squares: what a fitted parameter is worth** (`least-squares`, core): See what a fitted parameter is worth, and when it is not.
+- **Least squares: what a fitted parameter is worth** (`least-squares`, core): Fitted parameters: Levenberg-Marquardt, covariance, intervals, held-out verdict.
 
 ### Separations & phase equilibria
 

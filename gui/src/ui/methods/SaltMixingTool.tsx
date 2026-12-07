@@ -724,7 +724,7 @@ export function SaltMixingTool(): JSX.Element {
         of {g(catScore.window.rms)} g/kg in the chapter's window and, in the engine's case, a mean absolute
         deviation of {g(KNACL_HELD.aadPctNaCl)} % of the solubility on the {KNACL_HELD.nNaCl} NaCl-field rows and{" "}
         {g(KNACL_HELD.aadPctKCl)} % on the {KNACL_HELD.nKCl} KCl-field rows. In the engine's fit the NaCl field
-        and the KCl field alone give different values of θ and ψ, which the engine grades as refused; the
+        and the KCl field alone give different values of θ and ψ, a disagreement the engine's verdict on the fit records; the
         correlation of nearly −1 means that only a combination of the two is determined.
       </Text>
     </Example>

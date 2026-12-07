@@ -80,7 +80,6 @@ gui/src/ui/methods/FrontEndLoadingTool.tsx	4
 gui/src/ui/methods/GasLineTool.tsx	6
 gui/src/ui/methods/HowManyPhasesTool.tsx	7
 gui/src/ui/methods/KnowKTool.tsx	5
-gui/src/ui/methods/LeastSquaresTool.tsx	4
 gui/src/ui/methods/LevenspielTool.tsx	6
 gui/src/ui/methods/LinearAlgebraDiagrams.tsx	14
 gui/src/ui/methods/LinearAlgebraFigures.tsx	9
@@ -94,7 +93,6 @@ gui/src/ui/methods/PumpSystemTool.tsx	3
 gui/src/ui/methods/RayleighTool.tsx	5
 gui/src/ui/methods/RelaxationFigures.tsx	10
 gui/src/ui/methods/ResidueCurvesTool.tsx	6
-gui/src/ui/methods/SentenceToDecisionTool.tsx	4
 gui/src/ui/methods/SolventMixtureTool.tsx	7
 gui/src/ui/methods/StackDispersionTool.tsx	18
 gui/src/ui/methods/TearStreamsTool.tsx	3

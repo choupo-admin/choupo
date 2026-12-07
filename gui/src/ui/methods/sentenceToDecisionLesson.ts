@@ -96,7 +96,7 @@ export const SD_STEPS: readonly LessonStep[] = [
       + "\\(\\chi^{2}/k_{\\mathrm{c}}^{2}\\), which has the same minimiser and an expected value "
       + "\\(\\nu/k_{\\mathrm{c}}^{2}\\) for an exact model.  The residual is the bubble temperature at the "
       + "measured composition and pressure, so the composition is treated as exact.  The reported rms residual "
-      + "and the largest residual are in kelvin and unweighted; only the sum of squares carries the weights.  "
+      + "and the largest residual are plain residuals in kelvin, without weights; only the sum of squares carries the weights.  "
       + "A fit adjusts the model to the points it sees, so every number of this section is in-sample.",
     formula: String.raw`\chi^{2}=\sum_{k=1}^{N}\left(\frac{T_{\mathrm{meas},k}-T_{\mathrm{calc},k}}{\sigma_k}\right)^{2},\qquad \chi^{2}_{\mathrm{engine}}=\sum_{k=1}^{N}\left(\frac{r_k}{U_k}\right)^{2}=\frac{\chi^{2}}{k_{\mathrm{c}}^{2}},\qquad r_k=T_{\mathrm{calc},k}-T_{\mathrm{meas},k}`,
     where: [
@@ -127,7 +127,7 @@ export const SD_STEPS: readonly LessonStep[] = [
     body: "The fitted model is evaluated at the points of the held-out series, which entered neither the "
       + "parameters nor the weights, and the residual of each is drawn against its condition, in kelvin: one "
       + "average can hide a region that the model represents badly.  The held-out error is the mean "
-      + "absolute deviation, unweighted, in kelvin and as a percentage of the measured temperature, the "
+      + "absolute deviation, without weights, in kelvin and as a percentage of the measured temperature, the "
       + "unit the acceptance band is written in.  A measurement alone bounds how small the error can be: for "
       + "a normal error of standard deviation \\(\\sigma\\), the mean absolute value is "
       + "\\(\\sigma\\sqrt{2/\\pi}\\), since \\(2\\int_0^\\infty z\\,\\phi(z)\\,\\mathrm{d}z\\) with the normal "
