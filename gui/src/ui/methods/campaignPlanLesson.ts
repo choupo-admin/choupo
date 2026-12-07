@@ -76,6 +76,7 @@ export const CAMPAIGN_PLAN_STEPS: readonly LessonStep[] = [
     ],
     formula: String.raw`N=\left\lceil \frac{Q}{B}\right\rceil,\qquad V_j=\frac{f_j\,B}{\rho_j\,\varphi_j}`,
     where: [
+      { sym: "j", means: "index of a stage of the train" },
       { sym: "N", means: "lots made in a year, a whole number" },
       { sym: "Q", means: "product demanded in a year", unit: "kg/yr" },
       { sym: "B", means: "product in one lot, the unit that quality control releases", unit: "kg" },

@@ -121,9 +121,9 @@ An EduTool explains one method on worked examples and sets the method's answer b
 ### Process design & economics
 
 - **Front-End Loading: how industry stages a design** (`front-end-loading`, introductory): See how industry stages a design behind decision gates.
-- **Plant layout: where each item stands, and why** (`plant-layout`, core): Decide where each item stands by safety, access and pipe.
+- **Plant layout: where each item stands, and why** (`plant-layout`, core): Separation, wind and zone checks and pipe lengths of a plot plan.
 - **The GMP interior of a tablet plant: rooms, air and the ways through them** (`gmp-layout`, core): Lay out a tablet plant's rooms, air grades and routes.
-- **Materials of construction, seals and gaskets: the Pareto, and how to choose** (`materials`, core): Choose materials of construction, seals and gaskets by the Pareto.
+- **Materials of construction, seals and gaskets** (`materials`, core): Materials of construction, seals and gaskets: wall and cost in each material.
 - **Screening routes to a product (methanol)** (`route-screening`, core): Screen routes to a product cheapest filter first.
 - **Economic appraisal and project risk: lessons from the Sines PTA plant** (`sines-pta`, core): Read the risks of a real plant's appraisal from public documents.
 - **Intellectual property as competitive strategy** (`ip-strategy`, introductory): Decide between a patent and a trade secret.
@@ -131,11 +131,11 @@ An EduTool explains one method on worked examples and sets the method's answer b
 - **Patent expiry and generic entry** (`patent-expiry`, introductory): See how patent expiry and generic entry reshape price.
 - **Ways a pharmaceutical-plant economics goes wrong** (`economics-errors`, core): Spot eight recurring mistakes in a plant economics chapter.
 - **Demand forecast for a drug product** (`demand-forecast`, core): Compare three forecast methods on one editable demand history.
-- **What a plant costs to build** (`plant-cost`, core): Estimate what a plant costs to build and why methods disagree.
-- **What a plant costs to run, and when it pays** (`plant-running-cost`, core): Turn balances and investment into a cost of production and verdict.
+- **Capital cost of a plant** (`plant-cost`, core): Fixed capital from purchased cost: size, index, bare-module, Lang, loan.
+- **Operating cost, cash flow and break-even of a plant** (`plant-running-cost`, core): Cost of manufacture, cash flow, NPV, payback and break-even of a plant.
 - **Where to build it, what to make, and what it sells for** (`site-process-price`, core): Rank sites and processes before the cost pages begin.
-- **How a batch plant is organised: lots, campaigns and the Gantt chart** (`campaign-plan`, core): Move a live Gantt chart: lots, campaigns, limiting stage and hours.
-- **From the calculated to the bought** (`calculated-to-bought`, core): Exchanger, pipe and driver rounded up to a purchasable size.
+- **Batch plant organisation: lots, campaigns and the Gantt chart** (`campaign-plan`, core): Lots, limiting cycle time, campaigns and yearly hours of a batch plant.
+- **From the calculated to the bought** (`calculated-to-bought`, core): Margin and stock between a calculated size and a bought one.
 
 ### Process safety
 

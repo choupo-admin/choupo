@@ -56,7 +56,6 @@ gui/src/ui/methods/AdsorptionIsothermsTool.tsx	5
 gui/src/ui/methods/BatchAdsorptionTool.tsx	3
 gui/src/ui/methods/BatchStaircasePlot.tsx	2
 gui/src/ui/methods/BjerrumTool.tsx	3
-gui/src/ui/methods/CalculatedToBoughtTool.tsx	1
 gui/src/ui/methods/ChromatographyTool.tsx	2
 gui/src/ui/methods/ColumnControlTool.tsx	10
 gui/src/ui/methods/ColumnDesignTool.tsx	7
@@ -92,7 +91,6 @@ gui/src/ui/methods/MethaneAssemblyTool.tsx	6
 gui/src/ui/methods/OneFluxManyUnitsTool.tsx	5
 gui/src/ui/methods/PatentExpiryTool.tsx	2
 gui/src/ui/methods/PinchCompositeTool.tsx	4
-gui/src/ui/methods/PlantRunTool.tsx	11
 gui/src/ui/methods/PumpSystemTool.tsx	3
 gui/src/ui/methods/RayleighTool.tsx	5
 gui/src/ui/methods/RelaxationFigures.tsx	10

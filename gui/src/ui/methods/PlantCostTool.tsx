@@ -498,7 +498,7 @@ export function PlantCostTool(): JSX.Element {
         {" "}{fx(ap.paper!.langK, 1)} x {fx(pl.sum, 5)} = {fx(pl.product, 3)} million EUR, printed by the paper as {fx(ap.paper!.printedPlant, 2)} million EUR
         (&quot;Costs of establishing the plant&quot;, Table 3): {pl.reproduces ? "the arithmetic reproduces the published figure." : "the arithmetic differs from the published figure."}
         {" "}Lang&apos;s fluids factor of {fx(LANG_FACTORS.fluids, 2)} would give {fx(LANG_FACTORS.fluids * pl.sum, 2)} million EUR: the 4.7 of the paper&apos;s reference and Lang&apos;s 1947 value differ by 1 %.
-        The paper gives costs only, so a bare-module route has no factors to start from here (the factor of 1.0 in the list selector is a placeholder of this chapter).
+        The paper gives costs only, so the bare-module factors of this list are a placeholder of this chapter (the factor of 1.0 in the list selector).
       </Text>
     </Example>
   );

@@ -1530,139 +1530,47 @@ A year-end discounted cash flow with straight-line depreciation, no
 inflation, no financing and no construction period; the engine's own appraisal
 has more than that, and the page does not reproduce it.
 
-\subsection{What a plant costs to build}\label{sec:edu-plant-cost}
-
+\subsection*{Capital cost of a plant \quad(\code{tool=plant-cost})}\label{sec:edu-plant-cost}
+A handbook chapter on the capital to build a plant.  Fixed capital $F$ and working capital $W$ are set out with three routes from the
+purchased cost $C_p$ of the equipment: Lang's multiplier $F=K\sum C_p$, the factored estimate, and the bare-module route
+$F=1.18\sum C_{\mathrm{BM}}+b\sum C_{\mathrm{BM},0}$ that the engine evaluates.  The figure is drawn from one engine run of
+\code{economics03\_startup\_years} (the ammonia loop, sized, costed and appraised with a loan), with the equipment list, process type,
+site factor and contingency-and-fee multiplier as controls.  One section per quantity follows: purchased cost as a function of size
+(the log-quadratic correlation and its local exponent, against the six-tenths rule), cost indices, the bare-module chain and the engine's
+fixed capital, Lang's factor and the multiplier the engine's route implies (derived as a cost-weighted mean of the bare-module factors),
+the factored estimate, working capital by three rules, and interest during construction with the loan schedule beside the engine's
+financing table.  Nine worked examples carry the engine's numbers; one reads a published list (Asgharian et al., Table~3).  On this
+high-pressure alloy list the engine's fixed capital is 2.8 times its own Lang cross-check, and the chapter derives why.  Seven problems
+with answers.
 \declaredanchor{ch:economics}
 
-\noindent\textit{\small Tool:} \code{tool=plant-cost}.  \textit{\small
-Case it starts from:} none (two invented equipment lists, one of them a
-pharmaceutical tablet plant, and a third list read from a published paper); no engine run.
-
-\subsubsection*{The question}
-
-\emph{I have a list of equipment.  What number do I put on the capital to
-build the plant, on the money that keeps it running, and on a loan that pays
-for part of it, and why do the methods disagree?}
-
-The page builds the fixed capital three ways from one equipment list:
-Lang's multiplier, $F_{\mathrm{L}}=K\,C_{\mathrm{Be}}$, with his three
-factors (3.10 for solids, 3.63 for solids with fluids, 4.74 for fluids;
-H.~J.~Lang, \emph{Chem.\ Eng.}\ \textbf{54}(10) 117 (1947) and
-\textbf{55}(6) 112 (1948)); a factored estimate,
-$D=C_{\mathrm{Be}}(1+\sum f_i)$ and $F_{\mathrm{f}}=D+D\sum g_j$, in which
-every fraction is the student's input, with a pointer (no number) to the
-book chapter that tabulates it beside it, because a range not checked
-against its book is not printed; and the
-bare-module route Choupo itself uses, $1.18\,C_{\mathrm{BM}}$ plus a site
-factor of $0.50$ on the base-case sum.  The three are printed side by side
-with their spread, and the page says that the spread is the lesson.  The
-working capital follows by three methods (itemised in days, a fraction of
-the sales, a fraction of the fixed capital) with their spread, and a loan is
-drawn year by year with its interest during construction.
-
-\subsubsection*{What the engine says}
-
-Every engine claim on the page is quoted with the line it was read at
-(\code{EconomicsPass.cpp}, \code{Turton.cpp}, \code{CostingModel.H}), and the
-test of the page opens those files and holds each quoted line to its text.
-
-\subsubsection*{What to vary, what to watch}
-
-\begin{tryit}
-Switch from the tablet plant to the fluid-processing list and watch Lang's
-number move with its factor while the bare-module number moves with the
-items.  Move the piping fraction up and down and read how far the factored
-estimate moves.  In the loan, lengthen the construction by
-a year and watch the interest during construction grow.
-\end{tryit}
-
-\begin{pitfall}
-\textbf{That a factor is a quotation.}  Every default is an illustration and
-the page prints no typical range; neither replaces a vendor's price or your
-own declared value with its source.
-\end{pitfall}
-
-\subsubsection*{A worked example from the literature}
-
-The third example list is Table~3 of H.~Asgharian \emph{et al.},
-\emph{Energy Conversion and Management} \textbf{315} (2024) 118764
-(doi 10.1016/j.enconman.2024.118764), a decentralised green-ammonia plant of
-about 8.5~kg/h: eight rows from the electrolyser (0.19~M\texteuro) to the
-flash tank (0.015~M\texteuro), totalling 0.887~M\texteuro.  The article states
-``This is an open access article under the CC BY license''; only the numbers
-of the table are re-typed, no figure is copied.  The authors estimate the
-cost of establishing the plant with a Lang factor of 4.7 (their reference
-[50], fluid processing) and print 4.17~M\texteuro; the page reproduces it
-($4.7\times0.88687=4.168$, which rounds to 4.17), and shows beside it the
-4.74 of Lang's 1947 paper, which would give 4.20.  The paper gives no
-bare-module factor, so the page sets $F_{\mathrm{BM}}=1$ as a placeholder
-and says so.
-
-\subsubsection*{What this tool does not carry}
-
-No risk analysis, no cost index or location factor, and none of the engine's
-per-item material and pressure factors; the equity cash flow and the tax
-effect of the loan are the engine's and are not drawn.
-
-\subsection{What a plant costs to run, and when it pays}\label{sec:edu-plant-running-cost}
-
+\subsection*{Operating cost, cash flow and break-even of a plant \quad(\code{tool=plant-running-cost})}\label{sec:edu-plant-running-cost}
+A handbook chapter on what a plant costs to run and when it pays.  The annual cost of manufacture and the revenue give the taxable income
+and the cash flow of each year; discounted at the rate $i$ they sum to the net present value, and a break-even is the fraction of the
+capacity, or the selling price, at which the appraisal returns zero.  The chapter derives the cash flow, the operating break-even
+$x^{*}=F/(R-V)$ and the price break-even, and runs two bundled cases in the browser: \code{economics04\_building\_royalty\_breakeven}
+(discount rate, tax rate, product price and project life as controls, and a second run at the engine's break-even price, whose net present
+value returns to zero) and \code{economics03\_startup\_years} (construction schedule, ramp-up, start-up cost and loan).  The engine's
+printed terms of $\mathrm{COM}_d=0.180\,I+2.73\,C_{OL}+1.23\,(C_{RM}+C_{UT}+C_{WT})$, its operators per shift, its year table and its
+break-evens are set beside the chapter's relations.  The itemised cost of production, the crew from shifts, depreciation by asset class,
+the tornado and the market arithmetic are the chapter's own arithmetic on an illustrative plant.  Seven problems with answers.
 \declaredanchor{ch:economics}
 
-\noindent\textit{\small Tool:} \code{tool=plant-running-cost}.  \textit{\small
-Case it starts from:} none (one illustrative plant of round numbers); no
-engine run.
+\subsection*{Materials of construction, seals and gaskets \quad(\code{tool=materials})}\label{sec:edu-materials}
+A handbook chapter on the material of a wall.  The engine sizes the shell of a vessel, $t=PD/(2SE-1.2P)+c_\mathrm{a}$, and prices it,
+$C_\mathrm{BM}=C_p(B_1+B_2F_MF_P)$; the material enters through the allowable stress $S$ and the material factor $F_M$.  A bench re-runs
+an ammonia loop in every material record and sets the wall, the cost relation and the shell mass beside the engine's numbers.  The
+sections give the families of materials in the order of use, the metallurgy (crystal structure, iron-carbon diagram, ductile-brittle
+transition, creep, welding, sensitisation), the corrosion allowance, cracking mechanisms, hydrogen attack, ammonia stress-corrosion
+cracking and the selection of gaskets, seals and elastomers; fourteen problems follow, eight of them numerical.
+\declaredanchor{ch:size-vessel}
 
-\subsubsection*{The question}
-
-\emph{I have the mass and energy balance of a plant and an investment.  What
-does it cost to run, at what capacity does it break even, and does it pay?}
-
-The page carries one plant through seven short calculations.  The cost of
-production is itemised in four groups, direct, indirect, fixed and general,
-with every factor an input and, beside it, a pointer without numbers to the
-book that tabulates it (Peters, Timmerhaus and West, chapter~6): the student
-reads it there and declares the value with that source.  The raw materials are the balance's quantity times a price,
-never a percentage.  The same bills are then priced in Choupo's three terms,
-$\mathrm{COM}_d = 0.180\,I + 2.73\,C_{OL} + 1.23\,(C_{RM}+C_{UT}+C_{WT})$,
-with the difference explained term by term.  The crew is derived from the
-hours a post is staffed and the hours one operator is paid; depreciation is
-set by asset class against one straight line; the break-even capacity is
-drawn three ways (accounting, cash, and NPV equal to zero); the cash flow
-gives NPV, IRR and discounted payback with a discount rate built as
-$(1+T_1)(1+T_2)-1$; a one-at-a-time sensitivity gives a tornado and the
-elasticities; and the last step does the market arithmetic (price index,
-currency, apparent consumption, FOB and CIF, unit margin).
-
-\subsubsection*{What Choupo does and does not do}
-
-Every engine statement on the page carries the line of
-\code{EconomicsPass.cpp} it was read at, and the test of the page opens the
-file and holds each to its text.  Choupo has the three-term cost, a crew from
-a correlation or a declaration, straight-line depreciation over one life, the
-cash flow with its NPV, IRR and paybacks, and a one-at-a-time sensitivity,
-and, when the case declares them, a break-even (the operating one and the NPV
-one, from the same revenue), a royalty charged inside a declared patent
-window, a building cost from the rooms' areas priced by grade, and the
-working capital by three methods side by side.  It has no itemised cost of
-production and no depreciation by asset class.
-
-\subsubsection*{What to vary, what to watch}
-
-\begin{tryit}
-Change the shifts per day from three to one and watch the people per post
-fall and the labour bill with them; then change the maintenance factor and read
-the NPV move.  Put the NPV break-even fraction back into the
-cash flow and read a net present value of zero.  Raise the step of the
-sensitivity from ten to thirty per cent and see which bar changes length
-faster than the others.
-\end{tryit}
-
-\begin{pitfall}
-\textbf{That a starting value is your plant's value.}  The starting values
-are illustrations, and a one-at-a-time tornado ranks levers;
-it does not measure risk.  The numbers on the page are illustrations, and
-nothing on it is financial or legal advice.
-\end{pitfall}
+\subsection*{Plant layout: where each item stands, and why \quad(\code{tool=plant-layout})}\label{sec:edu-plant-layout}
+A handbook chapter on the plot plan of the ammonia synthesis loop, declared in \code{system/layoutDict} and checked by the engine in
+the browser at every change of the controls.  Sections: item extents from the sizer; separation distance, edge to edge or centre to
+centre, derived and keyed on pairs of equipment kinds; why Choupo ships no spacing table; the draft arrangement; the downwind sector
+test; the zone envelopes; routed pipe lengths and plot area.  Nine worked examples read the engine's layout block and set the chapter's
+arithmetic beside its findings.  Six problems with answers.
 
 \subsection{Where to build it, what to make, and what it sells for}\label{sec:edu-site-process-price}
 
@@ -1732,71 +1640,17 @@ the page is legal advice, a market study or a freedom-to-operate opinion, and
 every starting value is an illustration.
 \end{pitfall}
 
-\subsection{How a batch plant is organised: lots, campaigns and the Gantt chart}\label{sec:edu-campaign-plan}
+\subsection*{Batch plant organisation: lots, campaigns and the Gantt chart \quad(\code{tool=campaign-plan})}\label{sec:edu-campaign-plan}
+\noindent\textit{Cases it starts from:} \code{batch/plant/apalutamide01\_tablets} and
+\code{batch/plant/donepezil02\_two\_strengths}, run in the browser; the two illustrative plants are computed in the chapter and run
+no engine.
 
-\noindent\textit{\small Tool:} \code{tool=campaign-plan}.  \textit{\small
-Cases it starts from:} \code{batch/plant/apalutamide01\_tablets} and
-\code{batch/plant/donepezil02\_two\_strengths}, run in the browser by a button
-on the page; the two toy plants are invented and run no engine.
-
-\subsubsection*{The question}
-
-\emph{My plant makes several products in lots.  Which stage paces it, how many
-hours of the year does it need, where does a continuous machine such as a spray
-dryer fit, and does the order of the campaigns matter?}
-
-The page has two halves and says which one you are in.  In the \textbf{toy}
-half a plant of five stages (a solution tank, a spray dryer, a blender, a
-press and a coater) is redrawn as a Gantt chart while you move the lot, the
-lots per campaign, the changeover, the dryer's operating time, the demand and
-the number of tanks; the limiting stage is outlined as it moves, with
-$T_{\mathrm{L}}=\max_j t_j/N_{\mathrm{op},j}$, each stage's utilisation and the
-year's required hours against the available ones recomputed live.  A second toy
-makes two or three products in single-product campaigns, with a clean at the
-coating pan that depends on the direction of the change; the order is a drag,
-and the page lists every order with its hours.  In the \textbf{engine} half a
-button runs the case and the page draws the plan Choupo published, with the
-same bars, and recomputes nothing.
-
-\subsubsection*{What the engine says}
-
-The toy is a second implementation of \code{BatchPlanPass.H} (lines 97--123
-for one product, 205--224 for several), held by the page's test to what the
-engine published for the two cases to $10^{-6}$: every cycle, $T_{\mathrm{L}}$,
-offset, campaign, busy hour and Gantt bar.  With two products the year
-pays each direction once whichever product goes first (\code{BatchPlanPass.H}:208--210),
-so donepezil02's two trains need 880.2~h and 2079~h in either order; from three
-products the order matters, and only through the directional cleans
-(\code{BatchPlanPass.H}:219--220).  A semicontinuous stage that the case rates
-(apalutamide01's spray dryer, \code{operatingTime fromFlowsheet}, postDict
-line 178) runs through the lot, the tank that feeds it is held for its whole
-run (\code{dischargeTime throughFedStage}, postDict line 170), and the dryer is
-cleaned at the campaign changeover, not between lots.
-
-\subsubsection*{What to vary, what to watch}
-
-\begin{tryit}
-With one solution tank the tank is outlined as the limiting stage: it is held
-through the dryer's run.  Choose two tanks and the outline jumps to the dryer.
-Then lengthen the dryer's operating time: the tank's cycle grows with it, and
-the page warns that the plan asks the dryer for a rate it was not rated at.  In
-the second toy, make the third product and reorder the campaigns: the hours
-differ between the two cycles, by exactly the difference of the directional
-cleans.
-\end{tryit}
-
-\begin{pitfall}
-\textbf{That the cheapest order is the right one.}  It is the order with the
-fewest hours; the demand, the shelf life and the safety stock decide the rest.
-The engine takes the order as given and never optimises it.
-\end{pitfall}
-
-\subsubsection*{What this tool does not carry}
-
-One train and no intermediate stores (a real plant decouples trains with
-stores, each with its own hours), no mixed sequencing inside a campaign, no
-per-product mass balances, and a clean is hours here, not a cleaning
-validation (EU GMP Annex~15).
+A handbook chapter on the stages and trains of a batch plant, the lot and the number of lots $N=\lceil Q/B\rceil$, the stage cycle and
+the limiting cycle time $T_{\mathrm{L}}=\max_j t_j/N_{\mathrm{op},j}$, units in and out of phase, the campaign span
+$\mathrm{span}(n)=\max_j(o_j+t_j)+(n-1)T_{\mathrm{L}}$ and the year's hours against the available ones, a spray dryer inside a lot
+regime (the tank held through the dryer's run), and several products in single-product campaigns with directional cleans.  Eight worked
+examples set these relations beside the plans that Choupo published for the two cases, and the Gantt chart of an illustrative plant
+answers its controls at once.  Seven problems with answers.
 
 \subsection{Stack height: Gaussian plume dispersion}\label{sec:edu-stack-dispersion}
 \noindent\textit{\small Tool:} \code{tool=stack-dispersion}.
@@ -3037,34 +2891,14 @@ Six problems, optional, come last, before the limits and the reference.  Nothing
 mark.
 \declaredanchor{sec:compressor-choice}
 
-\subsection*{From the calculated to the bought \quad(\code{tool=calculated-to-bought})}\label{sec:edu-calculated-to-bought}
-A calculation gives a minimum specification and a purchase gives a size.  The
-page runs the engine's own condenser design with a margin you set and a stock
-list of tube lengths and shells that the witness declares
-(\code{hxBought01\_margin\_and\_stock}, in the browser), and reads the three
-areas it prints side by side: the \emph{calculated} one, the one \emph{required
-with the margin}, and the \emph{bought} one, which is also the area the cost is
-priced on.  Six cards.  (1)~\emph{A calculation gives a minimum; a purchase
-gives a size}: the three areas as bars, the tubes, the length and shell bought
-and the purchased cost, at the margin you move from nothing to thirty percent.
-(2)~\emph{A margin is a decision about an uncertainty you can name}: the engine
-is swept over the margin and the page marks the cheapest swept margin whose
-bought area still delivers the duty if the overall coefficient falls by the
-fraction you set ($A\ge A_\mathrm{calc}/(1-u)$, the page's arithmetic on the
-engine's areas).  (3)~\emph{The stock steps}: one engine run per stock length
-at your margin, the length with the smallest installed area in bold.
-(4)~\emph{A pipe: the next nominal size up}: the engine's line list for the
-pumped-drum case with the velocity ceiling of the liquid window moved by you,
-and the smallest bore that ceiling allows ($d_\mathrm{min}=d\sqrt{v/v_\mathrm{max}}$,
-the page's arithmetic from the engine's own bore and velocity) beside the size
-bought; only the 4~inch line is priced, and the page says so.
-(5)~\emph{A driver}: the staged compressor's shaft power and the rating the
-engine printed at its margin, the engine's own note on that margin quoted from
-the run's log, the rating at a margin you set and a frame ladder you declare
-(the engine has none).  (6)~\emph{What the margin costs and what it covers}: the
-cost against the margin in steps, with the sentence that a margin is chosen for
-an uncertainty you must name.  The stock lists are the witness's own
-assumption, not a maker's catalogue; the page predicts no engine number.
+\subsection*{From the calculated to the bought: margin, stock and rating \quad(\code{tool=calculated-to-bought})}\label{sec:edu-calculated-to-bought}
+A handbook chapter on how a calculated size becomes a bought one.  It runs the condenser of \code{hxBought01\_margin\_and\_stock} and
+prints the calculated, required and bought areas side by side with the cost priced on the bought area; the stock tube lengths and
+shells; the margin as a decision against a named uncertainty, with the cheapest swept margin that covers a fall of the overall
+coefficient and the fall the bought bundle tolerates from its own coefficient; the next nominal size of a pipe from the engine's line
+list; and the driver rating and frame of a compressor.  Where the engine differs from the textbook rule $A_{\mathrm{req}}=(1+m)A_{\mathrm{calc}}$
+the chapter says so: the engine asks the bought bundle for a delivered duty of at least $(1+m)|Q|$ with the overall coefficient
+recomputed for each tube count.  Six worked examples read the engine's runs; seven problems with answers.
 \declaredanchor{sec:hx-bought}
 
 \subsection*{Compressible flow of a gas in a pipe \quad(\code{tool=gas-line})}\label{sec:edu-gas-line}

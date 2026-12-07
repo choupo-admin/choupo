@@ -132,8 +132,11 @@ export const PLANT_RUN_STEPS: readonly LessonStep[] = [
       + "fixed capital, so an outflow at \\(j<0\\) is compounded to start-up by the same factor \\((1+i)^{-j}\\); the working capital is invested in full at year 0; "
       + "a loss year's tax is a credit unless the case declares otherwise; a ramp-up, a start-up cost and a royalty window enter the year they belong to; a loan "
       + "changes the equity view and leaves the project NPV unchanged.",
-    formula: String.raw`\mathrm{CF}_{j}=(R_{j}-K_{j}-d_{j})(1-t)+d_{j}\qquad \mathrm{NPV}=\sum_{j=-N_c+1}^{n}\frac{\mathrm{CF}_{j}}{(1+i)^{j}}\qquad \mathrm{CF}_{n}\mathrel{+}=W+\sigma\,I\,(1-t)\qquad 1+i=(1+T_{1})(1+T_{2})`,
+    formula: String.raw`\mathrm{CF}_{j}=(R_{j}-K_{j}-d_{j})(1-t)+d_{j}\qquad \mathrm{NPV}=\sum_{j=-N_c+1}^{n}\frac{\mathrm{CF}_{j}}{(1+i)^{j}}\qquad \mathrm{CF}_{n}=\mathrm{CF}^{\mathrm{op}}_{n}+W+\sigma\,I\,(1-t)\qquad 1+i=(1+T_{1})(1+T_{2})`,
     where: [
+      { sym: "\\mathrm{CF}_{n}", means: "after-tax cash flow of the last year n, with working capital and salvage returned", unit: "million EUR" },
+      { sym: "\\mathrm{CF}^{\\mathrm{op}}_{n}", means: "after-tax cash flow of the last year from operation alone", unit: "million EUR" },
+      { sym: "G_{j}", means: "taxable income of year j: revenue less cost of manufacture less depreciation", unit: "million EUR per year" },
       { sym: "\\mathrm{CF}_{j}", means: "after-tax cash flow of year j; negative for the capital outflows of the construction years j <= 0", unit: "million EUR per year" },
       { sym: "R_{j}", means: "revenue of operating year j", unit: "million EUR per year" },
       { sym: "K_{j}", means: "cost of manufacture of year j, without depreciation and financing (royalty and start-up cost included)", unit: "million EUR per year" },
@@ -168,6 +171,7 @@ export const PLANT_RUN_STEPS: readonly LessonStep[] = [
       + "pricing the appraisal again with only that quantity moved. Because the NPV is linear in the selling price, the price answer follows from two appraisals.",
     formula: String.raw`x^{*}=\frac{F}{S-V}\qquad F=C(0)\qquad V=C(1)-C(0)\qquad p^{*}=p-\frac{\mathrm{NPV}}{b}`,
     where: [
+      { sym: "a", means: "net present value at a selling price of zero, the intercept of NPV(p) = a + b p", unit: "million EUR" },
       { sym: "x^{*}", means: "operating break-even: the fraction of the design production at which sales equal the total cost" },
       { sym: "F", means: "the part of the total cost that does not move with the quantity: the cost at zero sales", unit: "million EUR per year" },
       { sym: "S", means: "sales at full capacity", unit: "million EUR per year" },

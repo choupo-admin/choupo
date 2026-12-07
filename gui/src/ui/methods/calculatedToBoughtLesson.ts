@@ -60,6 +60,10 @@ export const CB_STEPS: readonly LessonStep[] = [
       + "\\(A_{\\mathrm{bought}}/A_{\\mathrm{calc}}-1\\) is therefore the margin plus a rounding surplus that nobody chose.",
     formula: String.raw`\begin{gathered}A_{\mathrm{calc}} = \frac{|Q|}{U\,F\,\Delta T_{\mathrm{lm}}}\\ A_{\mathrm{req}} = (1+m)\,A_{\mathrm{calc}}\\ A_{\mathrm{bought}} = \pi\,d_{\mathrm{o}}\,L\,N,\quad U\,F\,\Delta T_{\mathrm{lm}}\,A_{\mathrm{bought}} \ge (1+m)\,|Q|\end{gathered}`,
     where: [
+      { sym: "\\pi", means: "the ratio of a circle's circumference to its diameter" },
+      { sym: "n", means: "a trial number of tubes, a whole number from 1 upwards" },
+      { sym: "D", means: "a shell inside diameter from the stock the case declares", unit: "m" },
+      { sym: "A", means: "the outside area of a bundle", unit: "m2" },
       { sym: "A_{\\mathrm{calc}}", means: "the area of the smallest bundle that delivers the duty", unit: "m2" },
       { sym: "Q", means: "the heat duty", unit: "W" },
       { sym: "U", means: "the overall heat-transfer coefficient, from the film coefficients, the wall and the declared fouling", unit: "W/(m2 K)" },
@@ -78,7 +82,7 @@ export const CB_STEPS: readonly LessonStep[] = [
       { step: "A margin asks the bundle to deliver the duty times one plus the margin.  At the coefficient of the calculated bundle the required area is the calculated area times the same factor.",
         eq: String.raw`U\,F\,\Delta T_{\mathrm{lm}}\,A_{\mathrm{req}} = (1+m)\,|Q| \;\Rightarrow\; A_{\mathrm{req}} = (1+m)\,A_{\mathrm{calc}}` },
       { step: "Tubes are whole and the area of a bundle is the outside surface of its tubes; the smallest whole N that reaches the required duty fixes the bought area, at or above the required one.",
-        eq: String.raw`N = \min\left\{n \in \mathbb{N} : U(n)\,F\,\Delta T_{\mathrm{lm}}\,\pi d_{\mathrm{o}} L\,n \ge (1+m)\,|Q|\right\}` },
+        eq: String.raw`N = \min\left\{n \ge 1 : U(n)\,F\,\Delta T_{\mathrm{lm}}\,\pi d_{\mathrm{o}} L\,n \ge (1+m)\,|Q|\right\}` },
     ],
     note: "In the engine (ShellTubeHX.cpp), the margin is a duty target: the loop finds the smallest tube count whose delivered duty U F ΔT_lm A reaches (1+m)|Q| with the coefficient U "
       + "recomputed for each tube count.  The sheet's A_margined is the product (1+m) A_calc, a nominal figure; A_bought is the area of the bundle the loop built.  The textbook relation holds "
@@ -92,22 +96,22 @@ export const CB_STEPS: readonly LessonStep[] = [
       + "tube count is a whole number, the installed area is a sawtooth function of the stock length and of the margin, and the length of the "
       + "smallest area changes with the margin.  The shell is the smallest listed inside diameter that holds the bundle's calculated diameter; "
       + "the bundle is not enlarged to fill the shell.  Restricting the list to a single length shows what each length would cost.",
-    formula: String.raw`A_{\mathrm{bought}} = \min_{L \in \mathcal{S}}\ \pi\,d_{\mathrm{o}}\,L\,N(L),\qquad D_{\mathrm{bought}} = \min\{D \in \mathcal{D} : D \ge D_{\mathrm{bundle}}\}`,
+    formula: String.raw`A_{\mathrm{bought}} = \min_{L \in S_L}\ \pi\,d_{\mathrm{o}}\,L\,N(L),\qquad D_{\mathrm{bought}} = \min\{D \in S_D : D \ge D_{\mathrm{bundle}}\}`,
     where: [
       { sym: "A_{\\mathrm{bought}}", means: "the installed area of the bought bundle", unit: "m2" },
-      { sym: "\\mathcal{S}", means: "the set of stock tube lengths the case declares", unit: "–" },
+      { sym: "S_L", means: "the set of stock tube lengths the case declares", unit: "–" },
       { sym: "d_{\\mathrm{o}}", means: "the outside diameter of a tube", unit: "m" },
       { sym: "L", means: "a stock tube length", unit: "m" },
       { sym: "N(L)", means: "the smallest whole tube count that delivers the required duty on the length L", unit: "–" },
       { sym: "D_{\\mathrm{bought}}", means: "the inside diameter of the shell bought", unit: "m" },
-      { sym: "\\mathcal{D}", means: "the set of stock shell inside diameters the case declares", unit: "m" },
+      { sym: "S_D", means: "the set of stock shell inside diameters the case declares", unit: "m" },
       { sym: "D_{\\mathrm{bundle}}", means: "the shell inside diameter the bundle needs, from the bundle diameter and the clearance", unit: "m" },
     ],
     derivation: [
       { step: "On a fixed length the delivered duty rises with the tube count, so the smallest count that reaches the target is found once; the area it gives is a multiple of the area of one tube.",
         eq: String.raw`A(L) = \pi\,d_{\mathrm{o}}\,L\,N(L)` },
       { step: "The loop repeats this for every stock length and keeps the smallest installed area; the shell is chosen afterwards from its own list.",
-        eq: String.raw`A_{\mathrm{bought}} = \min_{L \in \mathcal{S}} A(L)` },
+        eq: String.raw`A_{\mathrm{bought}} = \min_{L \in S_L} A(L)` },
     ],
     note: "In the engine (ShellTubeHX.cpp), the tube lengths and the shell diameters are the case's own lists; the lists of the chapter's case are declared as the case's assumption, not a maker's catalogue. "
       + "The cost correlation is evaluated on the bought area and does not see the shell's diameter beyond it.",
@@ -256,7 +260,7 @@ export const CB_QUIZ: readonly QuizQuestion[] = [
       "That the stock offers it",
     ],
     correct: 2,
-    feedback: "A margin pays for something unknown; without the name of it, there is no way to say whether it is too small or too large (section 3).",
+    feedback: "A margin pays for an uncertainty; only a named uncertainty lets the margin be judged too small or too large (section 3).",
     origins: ["page"],
   },
   {

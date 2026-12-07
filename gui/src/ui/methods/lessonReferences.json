@@ -1699,7 +1699,6 @@
       ]
     },
     "plant-layout": {
-      "pageSources": "Sources, and how each was reached",
       "references": [
         {
           "text": "Center for Chemical Process Safety (2018). Guidelines for Siting and Layout of Facilities, 2nd ed. Wiley-AIChE. ISBN 978-1-119-47463-0.",
@@ -1722,7 +1721,6 @@
       ]
     },
     "materials": {
-      "pageSources": "Sources, and how each was reached",
       "references": [
         {
           "text": "Fontana, M. G. (1986). Corrosion Engineering, 3rd ed. McGraw-Hill. ISBN 0-07-021463-8.",

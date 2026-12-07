@@ -301,7 +301,7 @@ function Pending({ b }: { b: Bench }): JSX.Element {
   return (
     <Text size="sm" c="dimmed">
       {b.run.err !== null
-        ? "The engine refused the plan at the present controls (see the engine report); the example resumes when a layout is published."
+        ? "The engine stopped at the present controls (see the engine report); the example resumes once a layout is published."
         : "Awaiting the engine's layout for this witness."}
     </Text>
   );

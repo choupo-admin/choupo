@@ -301,6 +301,9 @@ export const PLANT_LAYOUT_STEPS: readonly LessonStep[] = [
       + "is right only for the wind of the site it stands on.",
     formula: String.raw`\beta = \beta_\mathrm{plan} + \theta_\mathrm{N}, \qquad \left| \beta - (\theta_\mathrm{from} + 180\,\text{deg}) \right| \le \alpha \quad\text{and}\quad s_\mathrm{c} \le R`,
     where: [
+      { sym: "\\theta_\\mathrm{down}", means: "true bearing the wind blows towards, opposite to theta_from", unit: "deg" },
+      { sym: "v_x", means: "east component of the plan vector from the release source to the ignition source", unit: "m" },
+      { sym: "v_y", means: "north component of the same plan vector, along the plan's +y axis", unit: "m" },
       { sym: "\\beta", means: "true bearing from the release source's centre to the ignition "
         + "source's", unit: "deg" },
       { sym: "\\beta_\\mathrm{plan}", means: "the same bearing on the plan, clockwise from the "
@@ -385,10 +388,10 @@ export const PLANT_LAYOUT_STEPS: readonly LessonStep[] = [
       + "the case declares a land price, the economic appraisal prices that area, so a move of an "
       + "item shows in metres of pipe, in square metres of plot and in money.  Pipe diameter, "
       + "pressure drop and pipe cost lie outside the layout block.",
-    formula: String.raw`L = \sum_{k=1}^{n} \lVert \mathbf{p}_k - \mathbf{p}_{k-1} \rVert, \qquad f = \frac{A_\mathrm{fp}}{A_\mathrm{plot}}`,
+    formula: String.raw`L = \sum_{k=1}^{n} \lVert \vec{p}_k - \vec{p}_{k-1} \rVert, \qquad f = \frac{A_\mathrm{fp}}{A_\mathrm{plot}}`,
     where: [
       { sym: "L", means: "length of one routed pipe", unit: "m" },
-      { sym: "\\mathbf{p}_k", means: "the k-th point of the route, from the source nozzle "
+      { sym: "\\vec{p}_k", means: "the k-th point of the route, from the source nozzle "
         + "(k = 0) to the target nozzle (k = n)", unit: "m" },
       { sym: "n", means: "number of segments of the route" },
       { sym: "f", means: "share of the plot that the footprints cover" },
@@ -489,14 +492,14 @@ export const PLANT_LAYOUT_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "short-distance", steps: [3, 6],
-    q: "A separator of diameter 2.668 m stands at x = 56 m and a drum of diameter 0.544 m is "
+    q: "A separator of diameter 2.6 m stands at x = 56 m and a drum of diameter 0.6 m is "
       + "to stand on the same y, east of it, with 4 m declared edge to edge.  What is the least "
       + "x of the drum?",
-    options: ["63.21 m", "61.61 m", "60.00 m", "57.61 m"],
+    options: ["63.20 m", "61.60 m", "60.00 m", "58.40 m"],
     correct: 1,
-    feedback: "x = 56 + (2.668 + 0.544)/2 + 4 = 56 + 1.606 + 4 = 61.61 m.  60.00 m ignores the "
-      + "radii, 57.61 m subtracts them, and 63.21 m adds the diameters in place of the radii.  "
-      + "At 60.00 m the clear distance is 2.39 m and the engine announces the shortfall; "
+    feedback: "x = 56 + (2.6 + 0.6)/2 + 4 = 56 + 1.6 + 4 = 61.60 m.  60.00 m ignores the "
+      + "radii, 58.40 m subtracts them, and 63.20 m adds the diameters in place of the radii.  "
+      + "At 60.00 m the clear distance is 2.40 m and the engine announces the shortfall; "
       + "overlapping footprints stop the run.",
   },
   {

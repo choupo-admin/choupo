@@ -192,10 +192,9 @@ function golden(unit: string, field: string): number {
   return Number(m[1]);
 }
 /** The engine's arithmetic, recomputed: the wall and weight
- *  (VesselMechanics.cpp:29-35, E = 1 and 3 mm, the defaults this witness
- *  takes), the vessel pressure factor (Turton.cpp:323-328, on P read as
- *  gauge since DEV.md 4c C86, Turton.cpp:694) and the bare-module cost
- *  (Turton.cpp:754). */
+ *  (VesselMechanics.cpp, E = 1 and 3 mm, the defaults this witness takes),
+ *  the vessel pressure factor (Turton.cpp, on P read as gauge since DEV.md
+ *  4c C86) and the bare-module cost (Turton.cpp). */
 function priced(unit: string, m: MaterialRecord, P: number) {
   const D = golden(unit, "values.D"), H = golden(unit, "values.H");
   const t = (P * 1e5 * D) / (2 * m.sigma_y! * 1e6 * 1.0 - 1.2 * P * 1e5) + 0.003;

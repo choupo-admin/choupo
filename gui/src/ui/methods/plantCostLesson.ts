@@ -135,6 +135,7 @@ export const PLANT_COST_STEPS: readonly LessonStep[] = [
       + "sum, not the sum at the actual conditions, carries \\(b\\): the site does not become more costly because a vessel runs at a higher pressure.",
     formula: String.raw`C_{\mathrm{BM}}=C_p\left(B_1+B_2F_{\mathrm M}F_{\mathrm P}\right)\qquad F_{\mathrm e}=a\sum_{k}C_{\mathrm{BM},k}+b\sum_{k}C_{\mathrm{BM},0,k}`,
     where: [
+      { sym: "C_{\\mathrm{BM},k}", means: "bare-module cost of item k", unit: "EUR" },
       { sym: "C_{\\mathrm{BM}}", means: "bare-module cost of an item: the item installed", unit: "EUR" },
       { sym: "B_1,B_2", means: "constants of the kind of equipment (equipment part and material-and-pressure part of the factor)" },
       { sym: "F_{\\mathrm M}", means: "material factor of the item (1 for carbon steel)" },
@@ -185,7 +186,7 @@ export const PLANT_COST_STEPS: readonly LessonStep[] = [
       + "delivered equipment cost, so a value read there is divided by \\(1+\\sum f_i\\) before it is entered as a fraction of the direct cost. The fractions "
       + "depend on the kind of process and are tabulated there; the chapter prints none of them, and the values in the tables below are illustrations set by "
       + "the reader. Land is part of the sum and is not depreciable.",
-    formula: String.raw`D=C_{\mathrm{Be}}\left(1+\sum_{i}f_i\right)\qquad I=D\sum_{j}g_j\qquad F_{\mathrm{f}}=D+I\qquad \sigma=\frac{\max(F_{\mathrm{L}},F_{\mathrm{f}},F_{\mathrm{e}})}{\min(F_{\mathrm{L}},F_{\mathrm{f}},F_{\mathrm{e}})}`,
+    formula: String.raw`D=C_{\mathrm{Be}}\left(1+\sum_{i}f_i\right)\qquad I=D\sum_{j}g_j\qquad F_{\mathrm{f}}=D+I\qquad \sigma=\frac{\max(F_{\mathrm L},F_{\mathrm{f}},F_{\mathrm e})}{\min(F_{\mathrm L},F_{\mathrm{f}},F_{\mathrm e})}`,
     where: [
       { sym: "D", means: "direct costs of the plant", unit: "million EUR" },
       { sym: "C_{\\mathrm{Be}}", means: "purchased cost of the equipment, delivered: the sum of C_p over the list", unit: "million EUR" },

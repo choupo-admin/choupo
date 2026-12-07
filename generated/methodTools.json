@@ -149,7 +149,7 @@
         },
         {
           "tool": "plant-cost",
-          "label": "What a plant costs to build",
+          "label": "Capital cost of a plant",
           "why": "Turns the sized equipment into what the plant costs to build.",
           "href": "/app/?workspace=methods&tool=plant-cost&path=distillation"
         }
@@ -2106,12 +2106,13 @@
     {
       "id": "plant-layout",
       "label": "Plant layout: where each item stands, and why",
-      "blurb": "Decide where each item stands by safety, access and pipe.",
+      "blurb": "Separation, wind and zone checks and pipe lengths of a plot plan.",
       "level": "core",
       "discipline": "Process design & economics",
-      "teaches": "That a plot plan is a set of decisions about distance -- safety (the domino effect), pipe and access (a tube bundle must be pulled out along its own axis); what a separation distance is, why it is keyed on pairs of equipment kinds and must say whether it is measured edge to edge or centre to centre, and why Choupo ships no spacing table (the published ones grant no redistribution, so the case declares its own, with a source); a guided exercise on the ammonia loop's declared plan, checked by the engine in the browser: a short distance announced, an overlap refused; the prevailing wind (ignition sources upwind of releases) and the hazardous-area zones 0, 1 and 2 as envelopes the case declares; and what the model does not do -- pipe cost and pressure drop (the engine routes and measures the pipes, and the page shows their lengths), structures, drainage.",
+      "teaches": "The plot plan as three quantities (safety distance, pipe length, access): item extents from the sizer, separation edge to edge or centre to centre and its keying on kinds of equipment, why no spacing table is shipped, the draft arrangement, the downwind sector and zone-envelope checks on declared sources, and routed pipe lengths and plot area, each computed on the ammonia loop's declared plan by the engine in the browser and set beside the chapter's own arithmetic.",
       "origins": [
         "engine",
+        "page",
         "assumption"
       ],
       "href": "/app/?workspace=methods&tool=plant-layout"
@@ -2131,13 +2132,15 @@
     },
     {
       "id": "materials",
-      "label": "Materials of construction, seals and gaskets: the Pareto, and how to choose",
-      "blurb": "Choose materials of construction, seals and gaskets by the Pareto.",
+      "label": "Materials of construction, seals and gaskets",
+      "blurb": "Materials of construction, seals and gaskets: wall and cost in each material.",
       "level": "core",
       "discipline": "Process design & economics",
-      "teaches": "Why the material of every wall decides a plant -- corrosion, strength at temperature, toughness, cost; the Pareto of the materials chemical plants are built from, as a teaching ordering: carbon steel first and why, austenitic stainless (304/316, molybdenum against chlorides), duplex, nickel alloys, titanium, copper alloys in exchangers, aluminium in the cold, linings, non-metallics and refractories; the metallurgy behind it -- ferrite and austenite, carbon in iron, the ductile-brittle transition, creep, the weld and its heat-affected zone, sensitisation and the L grades, passivity; how a material is chosen -- corrosion allowance and the wall, the temperature window, chloride stress-corrosion cracking, pitting, hydrogen embrittlement and high temperature hydrogen attack, ammonia stress-corrosion cracking of carbon steel, and the material factor in the cost; pump seals, gaskets, packing and elastomer compatibility; and what Choupo does with a material, on a bench where the engine re-sizes and re-prices one vessel for every material record in the tree.",
+      "teaches": "The wall of a vessel and its bare-module cost as functions of the material (allowable stress, material factor, pressure factor), run by the engine on one vessel in every material record; the families of materials in the order of use; metallurgy (crystal structure, iron-carbon diagram, ductile-brittle transition, creep, welding, sensitisation); corrosion allowance, cracking mechanisms, hydrogen attack and ammonia cracking; gaskets, seals and elastomers.",
       "origins": [
         "engine",
+        "page",
+        "reference",
         "assumption"
       ],
       "href": "/app/?workspace=methods&tool=materials"
@@ -2240,12 +2243,13 @@
     },
     {
       "id": "plant-cost",
-      "label": "What a plant costs to build",
-      "blurb": "Estimate what a plant costs to build and why methods disagree.",
+      "label": "Capital cost of a plant",
+      "blurb": "Fixed capital from purchased cost: size, index, bare-module, Lang, loan.",
       "level": "core",
       "discipline": "Process design & economics",
-      "teaches": "How to put a number on the capital to build a plant from a list of equipment, and why the methods disagree: Lang's multiplier (his three factors, cited), a factored estimate in which every fraction is the student's input with a pointer to the book that tabulates it beside it, and Choupo's bare-module route read from the engine, side by side with their spread; the working capital by three methods with the spread printed; and a loan year by year with the interest during construction.  A pharmaceutical tablet plant is one of the two example lists.  Not a risk analysis, and a factor is not a quote.",
+      "teaches": "Purchased cost as a function of size, the cost index, the bare-module chain and the fixed capital as Choupo evaluates them from its own sized and costed ammonia loop (live engine run); Lang's multiplier and the multiplier the engine's route implies; the factored estimate; working capital by three rules; and the loan with interest during construction beside the engine's financing table.",
       "origins": [
+        "engine",
         "page",
         "reference",
         "assumption"
@@ -2254,12 +2258,13 @@
     },
     {
       "id": "plant-running-cost",
-      "label": "What a plant costs to run, and when it pays",
-      "blurb": "Turn balances and investment into a cost of production and verdict.",
+      "label": "Operating cost, cash flow and break-even of a plant",
+      "blurb": "Cost of manufacture, cash flow, NPV, payback and break-even of a plant.",
       "level": "core",
       "discipline": "Process design & economics",
-      "teaches": "How the balances and the investment of one plant become a verdict: the cost of production itemised (direct, indirect, fixed, general) with each factor a declared input and a pointer to the book that tabulates it, set against Choupo's three-term COM_d on the same bills; the crew from shifts and hours; depreciation by asset class against one straight line; fixed and variable costs and the break-even capacity; the cash flow with a discount rate built from components, NPV, IRR and discounted payback; a one-at-a-time sensitivity with elasticities; and the market arithmetic (price index, currency, apparent consumption, FOB and CIF, unit margin). Each engine statement carries the line it was read at, and what Choupo does not compute is said.",
+      "teaches": "The cost of manufacture itemised and in the engine's three terms; the crew from shifts and hours; straight-line depreciation and asset classes; the cash flow with construction years, ramp-up, start-up cost and a loan; NPV, IRR and paybacks; the operating, NPV and price break-evens; one-at-a-time sensitivity and the price elasticity; price levels, currency and market arithmetic. Two bundled cases run in the browser and the engine's printed terms are set beside the chapter's relations.",
       "origins": [
+        "engine",
         "page",
         "reference",
         "assumption"
@@ -2281,11 +2286,11 @@
     },
     {
       "id": "campaign-plan",
-      "label": "How a batch plant is organised: lots, campaigns and the Gantt chart",
-      "blurb": "Move a live Gantt chart: lots, campaigns, limiting stage and hours.",
+      "label": "Batch plant organisation: lots, campaigns and the Gantt chart",
+      "blurb": "Lots, limiting cycle time, campaigns and yearly hours of a batch plant.",
       "level": "core",
       "discipline": "Process design & economics",
-      "teaches": "How a plant makes several products in lots: the stages of a train, the lot as the unit QC releases, the cycle of each stage and the limiting one, parallel units in and out of phase, campaigns and changeovers against the year's available hours, a continuous spray dryer inside a lot regime, and the order of two or three products with cleans that depend on the direction. A toy plant redraws its Gantt chart with the sliders, and the plans the engine published for an apalutamide and a donepezil plant are drawn with the same bars. One train and no stores; the order is listed, never optimised.",
+      "teaches": "Organisation of a batch plant: the stages of a train, the lot and the number of lots, the cycle and limiting cycle time of a stage, units in and out of phase, campaigns and changeovers against the year's available hours, a continuous spray dryer inside a lot regime, and the order of several products with directional cleans. The chapter derives the limiting cycle time, the campaign span and the order independence, and reads the plans that the engine published for an apalutamide and a donepezil plant, in eight worked examples.",
       "origins": [
         "engine",
         "page",
@@ -2311,10 +2316,10 @@
     {
       "id": "calculated-to-bought",
       "label": "From the calculated to the bought",
-      "blurb": "Exchanger, pipe and driver rounded up to a purchasable size.",
+      "blurb": "Margin and stock between a calculated size and a bought one.",
       "level": "core",
       "discipline": "Process design & economics",
-      "teaches": "That a calculation yields a minimum specification and a purchase yields a size: a condenser designed by the engine with a set margin and a stock of tube lengths and shells the case declares, the calculated, required and bought areas side by side with the cost priced on the bought one; the margin as a decision about a named uncertainty, with the cheapest swept margin that covers it; the pipe's next nominal size and the flow area it adds over the smallest bore the velocity window allows; and the compressor driver's margin with a declared frame ladder.",
+      "teaches": "Margin and stock between the calculated and the bought size: the calculated, required and bought area of a condenser designed by the engine with a stock of tube lengths and shells, and the cost priced on the bought area; the margin as a decision about a named uncertainty, with the cheapest swept margin that covers it and the fall of the overall coefficient the bought bundle tolerates; the next nominal size of a pipe and the flow area it adds over the smallest bore the velocity ceiling allows; the compressor driver's margin, rating and frame.",
       "origins": [
         "engine",
         "page",
