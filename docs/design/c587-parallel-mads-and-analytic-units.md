@@ -153,7 +153,76 @@ integrators.
 
 ## 2. MEASURED for this design (2026-12-07, worktree build of 673e50afdc)
 
-MEASUREMENTS_PLACEHOLDER
+Machine: the laptop, 10 allowed CPUs (`nproc`), load average 0.6-3.7 during
+the runs (other work on the machine; times are single runs, not means).  All
+runs with `./choupoSolve` of the worktree on scratch copies under
+`/tmp/claude-1000/s/617902865262/scratchpad/c587/`.
+
+**M1. The MADS witness today** (`optim07_mads_mixed_column`, unchanged):
+converged, "poll size below tolerance", 32 iterations, **126 simulations**, 27
+cache hits, optimum `nStages = 14`, `refluxRatio = 2.901563`, objective
+`3.482054e-02` kmol/s, feasible.  Wall **0.46 s** for the whole run (user 0.43
+s), peak resident memory 20 MB.  Two runs give the same
+`optimization_history.csv` (md5 `8c28382bcffed4f2c415db3680328ce6`, 33 lines).
+So one evaluation of this witness costs about 3.4 ms (0.43 s / 127 passes,
+self-check included).
+
+**M2. The enumeration today** (`optim06_integer_stages`, unchanged): best
+`nStages = 14`, objective `3.47900e-02`; 3 of 7 stage counts converged
+feasible; "failed evaluations across the enumeration: 2 of 74"; wall 0.26 s.
+
+**M3. One column solve** (optim07 without its `outerDict`): wall 0.05 s whole
+process, 20 MB; with `model fullMESH;` added: 0.03 s.  The process start, the
+case read and the reports are inside these numbers: an `exec` per evaluation
+would cost about ten times the evaluation itself on this witness.
+
+**M4. `fork` + pipe + `waitpid`** from a parent holding 20 MB of touched
+memory (a 25-line C++ test, 1000 repetitions): **0.66 ms** each.  That is 19 %
+of one optim07 evaluation and nothing beside an expensive one.
+
+**M5. Files written by a MADS run** (`strace -f -e trace=openat,creat,mkdir,rename,unlink`
+on optim07): `optimization_history.csv`, then `reports/balances/*`,
+`reports/laws/*` and `converged/*` — EACH ONCE, by the replay at the optimum.
+The 126 evaluations write no file in the case directory.
+
+**M6. Throughput of independent solves, evaluation single-threaded** (the
+recycle plant `tutorials/plant/ammoniaPEQ02_feasibility50bar`; user time
+equals wall time, so one thread): one alone 0.17 s; FOUR at once, each in its
+own copy, 0.164 s for the four.  Four processes, four times the work, the
+same wall clock.
+
+**M7. Throughput when the evaluation already uses the cores** (the reactive
+full MESH `tutorials/steady/distillation/column19_mtbe_reactive_mesh`, whose
+Jacobian runs on the `newtonND` thread pool):
+
+| processes at once | `CHOUPO_THREADS` | wall for all | wall per solve |
+|---|---|---|---|
+| 1 | unset (8 threads) | 1.96 s | 1.96 s |
+| 1 | 1 | 9.38 s | 9.38 s |
+| 4 | 1 | 9.35 s | 2.34 s |
+| 8 | 1 | 15.0 s | 1.87 s |
+| 4 | 2 | 6.68 s | 1.67 s |
+
+All eight copies wrote the same `converged/distillate` (one md5), at 1, 2
+and 8 Jacobian threads and under contention: the thread count of the inner
+Jacobian does not move a bit here.  And: ONE solve with the cores to itself
+(1.96 s) is as fast per solve as eight at once (1.87 s); four processes of
+two threads are 1.17 times better.  Where the evaluation is a parallel-
+Jacobian column, the cores are already spent and the pool buys almost
+nothing.
+
+**What the measurements say about the design.**
+
+1. No shipped optimisation case is an expensive black box (optim07: 3.4 ms
+   per evaluation).  The byte-identity contract can be shown on optim07; the
+   WALL-TIME gain cannot.  The evidence needs a witness whose evaluation is
+   expensive AND single-threaded — a flowsheet with a recycle (M6 scales) —
+   and slice S-A3 must build it (A.7).
+2. The pool and the MESH's Jacobian threads compete for the same cores (M7).
+   The per-child cap of A.6 is not a detail: it decides whether the pool
+   helps.
+3. `fork` without `exec` is cheap enough even for the cheapest witness (M4
+   against M1); `exec` is not (M3).
 
 ---
 
@@ -286,8 +355,9 @@ public:
   { write true; }` under an outer driver that declares it ("every evaluation
   would write the same instants"); the slice that builds the pool lists, with
   `strace -f -e trace=openat` on its witness, every file an evaluation opens
-  for writing, and each is either absent, refused, or moved to the parent
-  (section 2 gives today's list for the witness).
+  for writing, and each is either absent, refused, or moved to the parent.
+  Measured today on optim07 (M5): the evaluations write none; every file is
+  the replay's or the history, both the parent's.
 * **Memory** (CLAUDE.md rule 4: nothing new starts under 2 GB available):
   before each launch the parent reads `MemAvailable`; while it is under 2 GB
   plus one child's measured resident size it starts no further child and says
@@ -473,6 +543,14 @@ options
   (`ParallelFor.H:49-50`).
 * Each child gets `CHOUPO_THREADS = max(1, cap / threads)` so that a column's
   parallel Jacobian inside an evaluation does not multiply the thread count.
+  Measured (M7): on a 10-CPU machine with a cap of 8, four children of two
+  threads are the best of the combinations tried (1.67 s per solve against
+  1.96 s for one solve with eight threads) and eight children of one thread
+  are no better than no pool at all (1.87 s).  So for an evaluation that is a
+  parallel-Jacobian column the pool is worth at most about 1.2 on this
+  machine, and the header SAYS which regime the run is in: it prints the
+  first evaluation's user time over its wall time (above 1.5: "the
+  evaluation already uses several cores; expect little from threads").
 * The run header prints: the back-end (`describe()`), threads, block, the
   per-child thread cap, and — when the back-end is serial — "the block of 8 is
   evaluated one point after another: same result, wall clock only".
@@ -482,20 +560,26 @@ options
 Witnesses: `tutorials/steady/optimisation/optim07_mads_mixed_column` (integer
 `nStages` 8..14 and reflux 1.5..6, purity on the barrier) and
 `optim06_integer_stages` (the same problem by enumeration, the reference
-optimum).  The backlog row C587 names a third, the IPA/DIPE column with
-stages, feed and draw; it enters when that case is on `main`.
+optimum).  They carry the OPTIMUM, the SIMULATION COUNT and the BYTE
+IDENTITY.  They cannot carry the wall time: an optim07 evaluation is 3.4 ms
+(M1) and a fork is 0.66 ms (M4).  The wall-time witness is new and is
+S-A3's to build: MADS over a flowsheet with a recycle, whose evaluation is
+single-threaded (M6 is the ceiling it can approach: four at once in the
+time of one).  The backlog row C587 names one more, the IPA/DIPE column with
+stages, feed and draw; it enters when that case is on `main`, and M7 says
+what to expect of it if its column is a full MESH: little from the pool.
 
 | measure | how | accept |
 |---|---|---|
 | baseline (today) | section 2 | — |
 | `search quadratic`, block 1, no pool | scratch copy of optim07 | optimum no worse than today's by more than `tolX` of each range; simulations printed beside today's; if MORE simulations, the search does not become the default |
-| `evaluationBlock` 1, 4, 8 x `threads` 1, 4, 8 | scratch copies | per block: the three history files `cmp`-identical; wall time and simulation count tabulated |
+| `evaluationBlock` 1, 4, 8 x `threads` 1, 4, 8 | scratch copies of optim07 AND of the recycle witness | per block: the three history files `cmp`-identical; simulation count tabulated; wall time tabulated on the recycle witness (on optim07 it is reported and expected flat) |
 | forked `block 1 threads 1` against in-process | scratch copy | history identical (or a named finding) |
 | a child killed mid-run (`kill -9` on one evaluation, by hand) | scratch copy | the run continues, the evaluation is listed failed with its cause |
 | browser | `make wasm-gui`, the case opened | the header says serial; same optimum |
 
-No number is predicted here.  The wall-time gain is bounded above by the
-measured concurrency of independent solves in section 2.
+No number is predicted here.  The wall-time gain is bounded above by M6 for
+a single-threaded evaluation and by M7 for one that already uses the cores.
 
 ---
 
@@ -907,14 +991,14 @@ start at once; S-B2 onwards wait for C566 step 2.
 |---|---|---|---|---|
 | **S-A1** block evaluation in `mads` | `MADSOptions::block`, `evalBlock`; the ordered trial list and the block loop of A.4; `verifyMADS` gains block 4 at 1 and 4 threads (via `parallelFor`), histories equal | `src/solver/MADS.{H,cpp}` | `./choupoSolve` on a scratch copy of optim07 with no new key: `optimization_history.csv` byte-identical to today's (section 2 keeps today's); the self-check line prints the block identity | Theory Guide `sec:mads-block` (new subsection of `ch:mads`, after `sec:mads-poll`, `docs/theoryGuide.tex:19834`); link unchanged; no case yet |
 | **S-A2** `EvaluationPool` (fork back-end, serial back-end) | A.3 whole; `Fail::Crashed`, `Fail::TimedOut`; the `strace` inventory of files an evaluation writes, each disposed of; the `solutionControl` refusal | `src/outerDriver/EvaluationPool.{H,cpp}` (new); `OptimizationDriver.H` (the `Fail` enum only) | a 40-line driver-free test in `verifyMADS`'s style is NOT enough (no flowsheet): the evidence is S-A3's.  Here: unit evidence that `run` returns records in list order when the bodies sleep in reverse order, that a body calling `abort()` yields `Crashed`, that a body sleeping past the time-out yields `TimedOut` — run by hand from a scratch `main`, output in the hand-back | Theory Guide `sec:outer-evaluation-pool` (what a process buys, the contract); `docs/ai/outer-drivers.md` |
-| **S-A3** MADS on the pool | `runMads` split into `evaluatePoint` (child side) and the accounting (parent side); the keys `evaluationBlock`, `threads`, `evaluationTimeout`; header lines; the per-child `CHOUPO_THREADS` | `OptimizationDriver.cpp` (`runMads` and option reading only); `gui/src/case/modelDocs.ts` (keys) | A.7 rows 3-5 on scratch copies of optim07: `cmp` of the history files across threads 1/4/8 for blocks 1/4/8; the wall times; forked-against-in-process identity; a killed child | `sec:mads-block` extended (the contract, the trade); Tutorials Guide and catalogue: new case `optim09_mads_parallel` (optim07 with `evaluationBlock 8; threads 4;`); `docs/ai/optimise-and-fit.md`; capability row |
-| **S-A4** quadratic search | A.5 whole: point selection, MFN and least-squares models, the model subproblem by `mads`, mesh projection, poll ordering, the new table columns; `verifyMADS` with search | `src/solver/QuadraticModel.{H,cpp}` (new); `MADS.{H,cpp}`; `OptimizationDriver.cpp` (the `search` key, the table) | A.7 row 2: optim07 with `search quadratic`: optimum, simulations, successes by step, beside the baseline; HS35 and CB3 counts with and without | `sec:mads-search`; `modelDocs.ts` key `search:quadratic`; new case `optim10_mads_search`; ai file; capability row.  The Conn & Le Digabel paper READ or the section says "Choupo's own rule" |
+| **S-A3** MADS on the pool | `runMads` split into `evaluatePoint` (child side) and the accounting (parent side); the keys `evaluationBlock`, `threads`, `evaluationTimeout`; header lines; the per-child `CHOUPO_THREADS` | `OptimizationDriver.cpp` (`runMads` and option reading only); `gui/src/case/modelDocs.ts` (keys) | A.7 rows 3-5 on scratch copies of optim07: `cmp` of the history files across threads 1/4/8 for blocks 1/4/8; the wall times; forked-against-in-process identity; a killed child | `sec:mads-block` extended (the contract, the trade); Tutorials Guide and catalogue: new case `optim11_mads_parallel_recycle` (MADS over a recycle flowsheet, `evaluationBlock 8; threads 4;` — the expensive single-threaded witness of A.7; `optim09` and `optim10` are taken); `docs/ai/optimise-and-fit.md`; capability row |
+| **S-A4** quadratic search | A.5 whole: point selection, MFN and least-squares models, the model subproblem by `mads`, mesh projection, poll ordering, the new table columns; `verifyMADS` with search | `src/solver/QuadraticModel.{H,cpp}` (new); `MADS.{H,cpp}`; `OptimizationDriver.cpp` (the `search` key, the table) | A.7 row 2: optim07 with `search quadratic`: optimum, simulations, successes by step, beside the baseline; HS35 and CB3 counts with and without | `sec:mads-search`; `modelDocs.ts` key `search:quadratic`; new case `optim12_mads_search`; ai file; capability row.  The Conn & Le Digabel paper READ or the section says "Choupo's own rule" |
 | **S-A5** the pool for the other drivers | integer enumeration children and the finite-difference gradients of `sqp` / `interiorPoint` through `EvaluationPool`; same contract (results in list order) | `OptimizationDriver.cpp` (`runIntegerEnumeration`, `fdResponseGradients` call sites), `OptimizationDriverIP.cpp` | optim06 with `threads 1/4`: the integer table byte-identical; wall times | `sec:outer-evaluation-pool` extended; ai file |
 | **S-A6** `search gp` (only if S-A4's evidence asks) | extract a `GaussianProcess` (fit, predict) from `BayesOpt.cpp`; a search point by expected improvement times probability of feasibility on the mesh | `src/solver/BayesOpt.{H,cpp}`, `MADS.cpp` | `bayesOpt`'s own goldens unmoved; a non-smooth witness where it beats `quadratic` | `sec:mads-search` extended |
 | **S-B1** the interface, on a small unit | `AnalyticUnit.H`; implemented by the two-phase flash at a fixed phase set (B.5); the sensitivity `d outlet / d inlet` printed at verbosity 3 and checked against central differences of whole flash solves | `src/unitOperations/analytic/AnalyticUnit.H` (new); the flash's files | one flash case: the sensitivity matrix against differences, largest relative departure printed | Theory Guide `sec:analytic-unit` (variables, rows, blocks, the sensitivity formula); `docs/ai/extending.md`; capability row; no GUI key |
 | **S-B2** the full MESH as an analytic unit (after C566 step 2) | B.3's table on the extracted evaluator: inlet and design blocks, outlet rows, frozen scales, `solvedPoint`; sensitivities checked against differences of whole column solves | the files C566 creates for the evaluator; `DistillationColumn.{H,cpp}` (the adapter only) | one tail-free full-MESH case (column06 is in the settled contract's measured list, `settled-contracts.md:2196-2198`): d(x_D, x_B, duties)/d(R, feed flow) against differences | `sec:analytic-unit-column`; ai `column-design.md` |
 | **S-B3** bypass efficiency in the MESH residual | eps_j per tray in the extracted evaluator (eps = 1 everywhere must reproduce the full MESH rows exactly); feed fractions; their design derivatives | the evaluator's files | residual at eps = 1 equal to the full MESH residual entry for entry on one case; a column with one tray at eps = 0 equal (profiles, to the Newton tolerance) to the column with that tray removed | `sec:column-bypass-efficiency`; the Dowling & Biegler and Kraemer papers READ, or the section says what is Choupo's own |
-| **S-B4** the column's design relaxation | the reduced-space problem of B.6 as an `NLPProblem`; damped BFGS moved to `src/solver/ip/`; ordering rows; round and re-solve; the iteration table and the efficiency strip in the log; the check value of Table 17.4 as a self-check | `src/unitOperations/distillation/ColumnDesignNLP.{H,cpp}` (new); `src/solver/ip/DampedBFGS.H` (moved) | the Table 17.4 problem: objective, r, feed tray beside the published 13.144, 0.925, tray 4; optim06's problem: stage count and reflux beside the enumeration's table, the gap printed | `sec:column-design-relaxation`; `modelDocs.ts` key; new case `optim11_column_relaxation`; Tutorials Guide, catalogue, ai `column-design.md`, capability row; an EduTool chapter is a SEPARATE item (Distillation family, C535) |
+| **S-B4** the column's design relaxation | the reduced-space problem of B.6 as an `NLPProblem`; damped BFGS moved to `src/solver/ip/`; ordering rows; round and re-solve; the iteration table and the efficiency strip in the log; the check value of Table 17.4 as a self-check | `src/unitOperations/distillation/ColumnDesignNLP.{H,cpp}` (new); `src/solver/ip/DampedBFGS.H` (moved) | the Table 17.4 problem: objective, r, feed tray beside the published 13.144, 0.925, tray 4; optim06's problem: stage count and reflux beside the enumeration's table, the gap printed | `sec:column-design-relaxation`; `modelDocs.ts` key; new case `optim13_column_relaxation`; Tutorials Guide, catalogue, ai `column-design.md`, capability row; an EduTool chapter is a SEPARATE item (Distillation family, C535) |
 | **S-C1** analytic tear Jacobian (after S-B1) | chain product of unit sensitivities in Newton-on-tears; a non-analytic unit differenced alone; announced per unit | `Flowsheet.cpp` (the tear Newton's Jacobian builder only) | one recycle case with a flash in the loop: same tear solution, the count of loop sweeps before and after | `sec:tear-newton` extended; ai file |
 
 C.2 has no slice: it waits for the decision.
@@ -929,6 +1013,7 @@ C.2 has no slice: it waits for the decision.
 | `fork` in a parent that holds a live thread | low (read: every pool joins before returning) | a child deadlocks on a lock held at fork | the pool asserts it is called from a single-threaded parent where the platform can tell (`/proc/self/status` Threads: 1) and refuses otherwise by name |
 | Children write a file nobody listed | medium | corrupted output in the case directory | the `strace` inventory is an acceptance criterion of S-A2, repeated on a plant-sized optimisation case, not only the column |
 | Memory: 8 children of a large plant on a 15 GB laptop | medium | the machine swaps, other generals die | default ceiling 4; the `MemAvailable` gate of A.3; `CHOUPO_THREADS` honoured |
+| No shipped case is an expensive black box (M1): the gain is shown on a case built for the purpose | certain | "parallel MADS" demonstrated on a toy | the recycle witness is a real flowsheet from the corpus with an outer problem a student would pose (a purge or a loop pressure against a cost); if its evaluation is still under 50 ms the slice says so and reports the ratio honestly |
 | The quadratic search costs more simulations than it saves on a mixed-integer problem with 2 variables | medium (optim07 is small and already near its bound) | no gain to show | the search stays opt-in until A.7's row shows a gain; the default flips only on evidence |
 | Block opportunism spends more simulations than the serial poll | certain for large blocks | a student reads "parallel is worse" in the count | both numbers printed side by side with the sentence of A.4; the case's header says which it optimises |
 | The minimum-Frobenius-norm rule and the search radius are from memory of unread papers | certain | a rule mis-stated as the literature's | every such rule is labelled Choupo's own until the paper is read (S-A4's criterion) |
