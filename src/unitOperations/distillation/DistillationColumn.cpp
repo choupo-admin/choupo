@@ -3783,7 +3783,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         {
             ran = runPhasePolicy("seed", "simultaneous", nv, opts, residual, resSplit, res, wb, conv);
         }
-        catch (const std::runtime_error& e)
+        catch (const std::exception& e)
         {
             if (phasePolicyRan && phaseOutcome.end == columnPhasePolicy::End::structuralSplit) throw;
             //  a padded system that could not be evaluated at its start: the last committed state stands
