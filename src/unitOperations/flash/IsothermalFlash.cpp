@@ -3441,11 +3441,14 @@ int IsothermalFlash::solve(const DictPtr& dict,
                   " K = 1 saddle) | tpdNewton (liquid-liquid: the"
                   " stability test and the equal-activity Newton first,"
                   " the Gibbs minimisation only if they fail; VLLE: the"
-                  " three-phase search polished by an equal-fugacity"
-                  " Newton instead of five simplex restarts).");
-        //  C550 S3v1: the word also runs on `phaseSet VLLE;` (the Newton
-        //  polish of the three-phase search, and S3a's route in the LL
-        //  re-solves that search hands over to).
+                  " third phase added from the stability test of the"
+                  " two-phase state and solved by an equal-fugacity"
+                  " Newton, the three-phase search only if that does"
+                  " not verify).");
+        //  C550 S3v1 / S3v2: the word also runs on `phaseSet VLLE;` (the
+        //  stability-driven phase addition before the three-phase search,
+        //  the Newton polish of that search when it runs, and S3a's route
+        //  in the LL re-solves the search hands over to).
         if (declaredModel == "tpdNewton" && opts.phaseSet == PhaseSet::VL)
             throw std::runtime_error("flash: `model tpdNewton;` is the"
                 " Newton route of the liquid-liquid split and of the"

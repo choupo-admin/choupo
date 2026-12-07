@@ -25690,7 +25690,16 @@ is favourable (step 3), and its vapour--liquid flash is not two-phase, so the
 sequence has no three-phase state to offer, the search runs, and the word
 costs 522 counts more than without the sequence; the published
 liquid--liquid state equals the default's to every printed digit.
-GSENTENCE
+On the four ternaries the sequence's $G/RT$ is $2$ to $3\times10^{-15}$
+\emph{below} the default's (the rounding of $G$; the same root the Newton
+polish reached from the search's best start), and the published component
+flows differ from the default's by at most $1.1\times10^{-7}$ of the feed
+(\file{rcm01}), the uncertainty the default's simplex polish leaves.  Only the
+unit's own equilibrium solve carries the word: the other three-phase solves
+a run makes at \code{verbosity 0} (the resolution of the feed's state for the
+energy balance among them) do not read the \code{model} slot and run the
+default search, as before; on \file{vlle03} that is four further solves of
+the five the run makes.
 
 \paragraph{A phase the search cannot justify is re-solved, not
 renormalised.}\label{sec:vlle-drop-phase}
