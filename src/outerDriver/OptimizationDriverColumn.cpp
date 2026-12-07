@@ -69,16 +69,20 @@ Description
 #include "result/ResultEmitter.H"
 #include "solver/ip/DampedBFGS.H"
 #include "solver/ip/InteriorPoint.H"
+#include "io/InternalStateIO.H"
 #include "streams/StreamOverrides.H"
 #include "unitOperations/analytic/ChainJacobian.H"
 
 #include <algorithm>
 #include <cmath>
+#include <cstdint>
+#include <cstring>
 #include <deque>
 #include <fstream>
 #include <functional>
 #include <iomanip>
 #include <iostream>
+#include <limits>
 #include <map>
 #include <sstream>
 #include <stdexcept>
@@ -126,6 +130,8 @@ struct Eval
     std::vector<sVector> J;
     sVector resp;              // each declared constraint's response, user terms
     scalar nAct = 0.0, cond = 0.0;
+    std::uint64_t fp = 0;      // the converged column, bit for bit (outlets + stage profile)
+    sVector T;                 // its stage temperatures, top down
     std::size_t viewCalls = 0;
 };
 
@@ -198,6 +204,27 @@ private:
     mutable std::vector<Iterate> iterates_;
     mutable solver::DampedBFGS bfgs_;
 };
+
+//  FNV-1a over the bytes of every double of the column's answer: its outlets (the view's
+//  outlet vector) and every column of its stage profile, in the map's order.  Two runs with
+//  the same fingerprint published the same column bit for bit.
+std::uint64_t columnFingerprint(const sVector& outlets, const UnitProfile& p)
+{
+    std::uint64_t h = 1469598103934665603ULL;
+    auto eat = [&](scalar v)
+    {
+        unsigned char b[sizeof(scalar)];
+        std::memcpy(b, &v, sizeof(scalar));
+        for (unsigned char c : b) { h ^= c; h *= 1099511628211ULL; }
+    };
+    for (scalar v : outlets) eat(v);
+    for (const auto& [name, col] : p.columns)
+    {
+        for (char c : name) { h ^= static_cast<unsigned char>(c); h *= 1099511628211ULL; }
+        for (scalar v : col) eat(v);
+    }
+    return h;
+}
 
 std::string afterLastDot(const std::string& p)
 {
@@ -363,7 +390,7 @@ int OptimizationDriver::runColumnRelaxation()
                     cum.push_back({a, groups[a].stage[m]});
     std::size_t nShareEq = 0;
     for (const auto& g : groups) if (g.variable) ++nShareEq;
-    const std::size_t nRows = nShareEq + eqDecl.size() + cum.size() + inDecl.size();
+    std::size_t nRows = nShareEq + eqDecl.size() + cum.size() + inDecl.size();
 
     auto normalised = [&](const ShareGroup& g, const sVector& x)
     {
@@ -375,10 +402,18 @@ int OptimizationDriver::runColumnRelaxation()
         return c;
     };
 
+    //  S-B4b: the neighbourhood reshapes the clone into an ordinary column (`shape`), and every
+    //  successful trial leaves its stage profile in `lastProfile` (the start A of a neighbour).
+    std::function<void(const DictPtr&)> shape;
+    UnitProfile lastProfile;
+    scalar curNStages = 0.0;
+
     auto evaluate = [&](const sVector& x) -> Eval
     {
         Eval E;
         auto clone = Dictionary::fromFile(flowsheetDict_->sourceName());
+        if (shape) shape(clone);
+        curNStages = clone->lookupDictList("units")[0]->subDict("operation")->lookupScalar("nStages");
         StreamOverrides ov;
         for (std::size_t i = 0; i < nC; ++i) clone->setScalarAtPath(vars_[i].path, x[i] * s[i]);
         std::vector<sVector> cn(groups.size());
@@ -406,6 +441,8 @@ int OptimizationDriver::runColumnRelaxation()
             }
             if (E.cause.empty())
             {
+                const auto pit = result.profiles.find(uname);
+                lastProfile = (pit != result.profiles.end()) ? pit->second : UnitProfile{};
                 auto it = analytic::designRecords().find(uname);
                 if (it == analytic::designRecords().end())
                     E.cause = "the column recorded no design view (no full-MESH solve)";
@@ -437,6 +474,8 @@ int OptimizationDriver::runColumnRelaxation()
         std::map<std::string, std::size_t> col;
         for (std::size_t c = 0; c < nCol; ++c) col[S.columnNames[c]] = c;
         const sVector& o = S.outletValue;
+        E.fp = columnFingerprint(o, lastProfile);
+        if (const auto tc = lastProfile.columns.find("T"); tc != lastProfile.columns.end()) E.T = tc->second;
         auto dOut = [&](std::size_t row, std::size_t c) { return S.dOutlet[row][c]; };
 
         //  A response: value and gradient over the view's columns.
@@ -452,6 +491,8 @@ int OptimizationDriver::runColumnRelaxation()
                 return x[r.var] * s[r.var];
             }
             case Resp::Outlet:
+                if (r.row >= o.size() && r.row == 2 * nComp + 6)
+                    return curNStages;           //- an ordinary column: nStagesActive = nStages, fixed
                 for (std::size_t c = 0; c < nCol; ++c) g[c] = dOut(r.row, c);
                 return o[r.row];
             case Resp::Flow:
@@ -587,6 +628,7 @@ int OptimizationDriver::runColumnRelaxation()
             Resp na; na.kind = Resp::Outlet; na.row = 2 * nComp + 6;
             E.nAct = respond(na, false, g);
         }
+        else E.nAct = curNStages;
         E.ok = true;
         for (scalar v : E.c) if (!std::isfinite(v)) E.ok = false;
         if (!std::isfinite(E.f)) E.ok = false;
@@ -865,34 +907,385 @@ int OptimizationDriver::runColumnRelaxation()
         if (epsTight < 0.0) std::cout << "tight not run"; else std::cout << epsTight << " (tight)";
         std::cout << ";  ipTol " << ipTol_ << "\n";
     }
-    std::cout << "  The relaxed optimum is a local one; nothing here proves it global, and the integer\n"
-                 "  neighbourhood around it (C587 S-B4b) is not built in this slice.\n"
+    std::cout << "  The relaxed optimum is a local one; nothing here proves it global.\n"
               << "============================================\n";
-
-    lastX_.assign(nC, 0.0);
-    for (std::size_t i = 0; i < nC; ++i) lastX_[i] = xF[i] * s[i];
-    lastF_ = eF.ok ? ((objSense_ == Sense::Maximise) ? -eF.f : eF.f) : 0.0;
-    lastConverged_ = Rt.converged();
-    lastFeasible_  = Rt.constraintViolation <= 1.0e-6;
     std::ofstream csv(reportFile_);
     const scalar sgU = (objSense_ == Sense::Maximise) ? -1.0 : 1.0;   // the user's objective = sg * f
     csv << std::setprecision(12) << "step,objective,kktError,iterations\n"
         << "loose," << sgU * Rl.objective << "," << Rl.kktError << "," << Rl.iterations << "\n";
     if (tight) csv << "tight," << sgU * Rt.objective << "," << Rt.kktError << "," << Rt.iterations << "\n";
 
-    //  Replay: the relaxed column itself, its shares written into the case.
+    // =====================================================================================
+    //  S-B4b: THE NEIGHBOURHOOD OF ORDINARY COLUMNS (C587 DESIGN 4.2 steps 3-6).
+    //  Stage counts floor/ceil of nStagesActive* and one more on each side (so +-1 also when
+    //  the relaxed count is integral); each feed s*-1, s*, s*+1 around its dominant stage in
+    //  BOTTOM numbering (b = nStages - s + 1, the reboiler b = 1), so a feed keeps its height
+    //  above the reboiler when the stage count moves.  A TUPLE loop internal to this method
+    //  (the one-integer limit of runIntegerEnumeration, OptimizationDriver.cpp:2073-2081,
+    //  stays: lifting it for every method is queued separately).  Each neighbour is an
+    //  ordinary column (no shares: `refluxReturn` removed, each feed on one `stage`) with
+    //  (R, D) re-optimised by the same IP from the relaxed (R, D), from TWO starts:
+    //    A  the relaxed profile restricted to its wet stages, handed as the column's declared
+    //       stageProfile (resampled to the neighbour's count by the column, announced); a
+    //       declared seed has no fallback to the default seed (DistillationColumn.cpp:1667-1672:
+    //       the thermodynamic retry runs only when no seed is declared), so a start-A trial that
+    //       does not converge is a FAILED evaluation and cannot change branch silently;
+    //    B  the unit's own seed (the case's 0/, exactly as a plain run).
+    // =====================================================================================
+    const bool wasTight = tight;
+    const scalar fRelaxed = eF.ok ? ((objSense_ == Sense::Maximise) ? -eF.f : eF.f) : std::nan("");
+    const sVector xRelaxed = xF;
+    const auto Nsup = static_cast<long>(op->lookupScalar("nStages"));
+    const scalar nActStar = (reflux && eF.ok) ? eF.nAct : static_cast<scalar>(Nsup);
+
+    //  Start A: the relaxed profile, its wet stages (from the topmost stage of the rounded
+    //  active count down to the reboiler), renumbered 1..M; only `T` and the `x_` columns
+    //  (what the reader takes, DistillationColumn.cpp:285-330).
+    UnitProfile seedA;
+    {
+        const UnitProfile relaxedProfile = lastProfile;          // eF's run (the last evaluate)
+        const long nWet = std::max(2L, std::min(Nsup, std::lround(nActStar)));
+        const std::size_t k0 = static_cast<std::size_t>(Nsup - nWet);
+        seedA.xAxis = "stage";
+        sVector st;
+        for (long j = 0; j < nWet; ++j) st.push_back(static_cast<scalar>(j + 1));
+        seedA.columns["stage"] = st;
+        for (const auto& [name, col] : relaxedProfile.columns)
+            if ((name == "T" || name.rfind("x_", 0) == 0) && col.size() == static_cast<std::size_t>(Nsup))
+                seedA.columns[name] = sVector(col.begin() + static_cast<long>(k0), col.end());
+        if (!seedA.columns.count("T"))
+            throw std::runtime_error(M + "the relaxed column published no stage profile with T and"
+                " x_ columns; start A of the neighbourhood cannot be built.");
+    }
+
+    //  The feeds, by position in the case's `feeds` list (or the one `feedStage`).
+    struct FeedPos { std::string name; long bStar = 0; bool moves = false; };
+    std::vector<FeedPos> feedPos;
+    const bool feedList = op->found("feeds");
+    if (feedList)
+    {
+        const auto F = op->lookupDictList("feeds");
+        for (std::size_t k = 0; k < F.size(); ++k)
+        {
+            FeedPos fp; fp.name = F[k]->lookupWord("stream");
+            long sStar = 0;
+            if (F[k]->found("stages"))
+            {
+                const ShareGroup* G = nullptr;
+                for (const auto& g : groups) if (g.feed == fp.name) G = &g;
+                const sVector c = normalised(*G, xRelaxed);
+                std::size_t mBest = 0;
+                for (std::size_t m = 1; m < c.size(); ++m) if (c[m] > c[mBest]) mBest = m;
+                sStar = static_cast<long>(G->stage[mBest]);
+                fp.moves = G->variable;
+            }
+            else sStar = static_cast<long>(F[k]->lookupScalar("stage"));
+            fp.bStar = Nsup - sStar + 1;
+            feedPos.push_back(fp);
+        }
+    }
+    else if (op->found("feedStage"))
+    {
+        FeedPos fp; fp.name = "feedStage";
+        fp.bStar = Nsup - static_cast<long>(op->lookupScalar("feedStage")) + 1;
+        fp.moves = true;
+        feedPos.push_back(fp);
+    }
+
+    std::vector<long> counts;
+    {
+        const long r = std::lround(nActStar);
+        if (std::abs(nActStar - static_cast<scalar>(r)) <= 1.0e-3) counts = { r - 1, r, r + 1 };
+        else
+        {
+            const long fl = static_cast<long>(std::floor(nActStar));
+            counts = { fl - 1, fl, fl + 1, fl + 2 };
+        }
+    }
+
+    struct Neighbour
+    {
+        long N = 0;
+        std::vector<long> b, s;            // per feed: bottom and top numbering
+        std::string inadmissible;          // non-empty: listed, not run
+        struct Start
+        {
+            bool ran = false, ok = false, ipConverged = false, feasible = false;
+            std::string why;
+            scalar f = 0.0;                // the user's objective
+            sVector x;                     // the IP's answer (scaled R, D)
+            std::size_t iterations = 0, solves = 0;
+            std::uint64_t fp = 0;
+            sVector T, resp;
+        } st[2];
+        bool twoStates = false;
+        std::string twoStatesNote;
+        int won = -1;                      // 0 = A, 1 = B
+    };
+    std::vector<Neighbour> nbs;
+    for (long N2 : counts)
+    {
+        std::vector<std::vector<long>> choice;
+        for (const auto& fp : feedPos)
+            choice.push_back(fp.moves ? std::vector<long>{ fp.bStar - 1, fp.bStar, fp.bStar + 1 }
+                                      : std::vector<long>{ fp.bStar });
+        std::vector<std::size_t> idx(choice.size(), 0);
+        for (;;)
+        {
+            Neighbour nb; nb.N = N2;
+            for (std::size_t k = 0; k < choice.size(); ++k)
+            {
+                const long b = choice[k][idx[k]];
+                nb.b.push_back(b);
+                nb.s.push_back(N2 - b + 1);
+            }
+            if (N2 < 3) nb.inadmissible = "fewer than 3 stages";
+            for (std::size_t k = 0; k < nb.s.size() && nb.inadmissible.empty(); ++k)
+            {
+                if (nb.s[k] < 2)
+                    nb.inadmissible = "feed '" + feedPos[k].name + "' on stage " + std::to_string(nb.s[k])
+                        + ": a feed on or above the reflux return (stage 1 refused, ColumnCommon.cpp:64-73)";
+                else if (nb.s[k] > N2)
+                    nb.inadmissible = "feed '" + feedPos[k].name + "' below the reboiler";
+            }
+            nbs.push_back(nb);
+            std::size_t k = 0;
+            while (k < idx.size() && ++idx[k] == choice[k].size()) { idx[k] = 0; ++k; }
+            if (k == idx.size()) break;
+        }
+    }
+
+    //  The ordinary column a neighbour is.
+    auto shapeFor = [&](const Neighbour& nb) -> std::function<void(const DictPtr&)>
+    {
+        return [&, nb](const DictPtr& c)
+        {
+            const DictPtr o = c->lookupDictList("units")[0]->subDict("operation");
+            o->erase("refluxReturn");
+            o->setScalarAtPath("nStages", static_cast<scalar>(nb.N));
+            if (feedList)
+            {
+                const auto F = o->lookupDictList("feeds");
+                for (std::size_t k = 0; k < F.size(); ++k)
+                {
+                    F[k]->erase("stages");
+                    F[k]->erase("stage");
+                    F[k]->insert("stage", EntryValue{ static_cast<scalar>(nb.s[k]) });
+                }
+            }
+            else if (!feedPos.empty())
+                o->setScalarAtPath("feedStage", static_cast<scalar>(nb.s[0]));
+        };
+    };
+
+    //  The NLP of an ordinary column: (R, D) only, the declared rows only, no eq. 17.
+    groups.clear();
+    reflux = nullptr;
+    cum.clear();
+    nShareEq = 0;
+    nX = nC;
+    tight = false;
+    nRows = eqDecl.size() + inDecl.size();
+    lo.resize(nC); hi.resize(nC); varNames.resize(nC);
+    rowNames.clear();
+    cL.assign(nRows, 0.0); cU.assign(nRows, 0.0);
+    for (std::size_t k : eqDecl) rowNames.push_back(constraints_[k].path);
+    for (std::size_t k : inDecl) { cL[rowNames.size()] = -solver::kInf; rowNames.push_back(constraints_[k].path); }
+    const sVector xStartRD(xRelaxed.begin(), xRelaxed.begin() + static_cast<long>(nC));
+    auto userF = [&](const Eval& e) { return (objSense_ == Sense::Maximise) ? -e.f : e.f; };
+    auto better = [&](scalar a, scalar b) { return objSense_ == Sense::Maximise ? a > b : a < b; };
+    auto setStart = [&](int a)
+    {
+        if (a == 0) InternalStateIO::setSeedOverride({ { uname, { { "stageProfile", seedA } } } });
+        else InternalStateIO::clearSeedOverride();
+    };
+    auto maxDT = [](const sVector& a, const sVector& b)
+    {
+        if (a.size() != b.size()) return std::numeric_limits<scalar>::infinity();
+        scalar d = 0.0;
+        for (std::size_t j = 0; j < a.size(); ++j) d = std::max(d, std::abs(a[j] - b[j]));
+        return d;
+    };
+
+    std::cout << "\n=============  The neighbourhood of ordinary columns (C587 S-B4b)  =============\n"
+              << "  relaxed nStagesActive* " << std::setprecision(6) << nActStar << " -> stage counts";
+    for (long c : counts) std::cout << " " << c;
+    std::cout << " (floor/ceil and one more each side)\n";
+    for (const auto& fp : feedPos)
+        std::cout << "  feed '" << fp.name << "': dominant relaxed stage b* = " << fp.bStar
+                  << " from the bottom (reboiler b = 1)" << (fp.moves ? ", tried b*-1, b*, b*+1" : ", fixed") << "\n";
+    std::cout << "  each neighbour: an ordinary column, (R, D) re-optimised by Choupo-IP from the relaxed"
+                 " (R, D),\n  from start A (the relaxed profile's " << seedA.columns["stage"].size()
+              << " wet stages, declared stageProfile, in memory) and start B (the unit's own seed);\n"
+                 "  evaluated serially (one view is recorded per process; a pool is refused above)\n";
+
+    const std::size_t solvesBeforeNb = static_cast<std::size_t>(ledger_.total);
+    for (auto& nb : nbs)
+    {
+        if (!nb.inadmissible.empty()) continue;
+        shape = shapeFor(nb);
+        for (int a = 0; a < 2; ++a)
+        {
+            auto& S = nb.st[a];
+            setStart(a);
+            const std::size_t before = static_cast<std::size_t>(ledger_.total);
+            ColumnNLP nlp(evaluate, xStartRD, lo, hi, cL, cU, varNames, rowNames);
+            solver::IPOptions ipo;
+            ipo.par.tol = ipTol_;
+            ipo.par.maxIterations = static_cast<std::size_t>(std::max(1, maxIter_));
+            std::ostringstream ipLog;
+            ipo.log = &ipLog;
+            const solver::IPResult R = solver::InteriorPoint::solve(nlp, ipo);
+            S.ran = true;
+            S.ipConverged = R.converged();
+            S.iterations = R.iterations;
+            S.x = R.x;
+            const Eval e = evaluate(R.x);      // THE ROW'S RUN: the answer the table prints
+            S.solves = static_cast<std::size_t>(ledger_.total) - before;
+            S.ok = e.ok;
+            S.why = e.ok ? (S.ipConverged ? "" : solver::statusName(R.status)) : e.cause;
+            if (e.ok)
+            {
+                S.f = userF(e); S.fp = e.fp; S.T = e.T; S.resp = e.resp;
+                S.feasible = R.constraintViolation <= 1.0e-6;
+            }
+        }
+        //  Two starts, two columns?  Compared at the SAME design first: start A run at B's
+        //  (R, D); a stage T apart by more than 1e-3 K there is a second steady state.
+        if (nb.st[0].ok && nb.st[1].ok)
+        {
+            const scalar df = std::abs(nb.st[0].f - nb.st[1].f);
+            const scalar dT = maxDT(nb.st[0].T, nb.st[1].T);
+            if (df > ipTol_ * std::max(1.0, std::abs(nb.st[1].f)) || dT > 1.0e-3)
+            {
+                setStart(0);
+                const Eval eAB = evaluate(nb.st[1].x);
+                const scalar dTsame = eAB.ok ? maxDT(eAB.T, nb.st[1].T) : std::nan("");
+                std::ostringstream w;
+                w << std::scientific << std::setprecision(2);
+                if (eAB.ok && dTsame <= 1.0e-3)
+                    w << "one steady state: at B's (R, D) start A converges to B's column (max |dT| "
+                      << dTsame << " K); the two IP answers differ by |df| " << df << ", max |dT| " << dT << " K";
+                else
+                {
+                    nb.twoStates = true;
+                    w << "TWO STEADY STATES: at B's (R, D) start A gives another column ("
+                      << (eAB.ok ? "max |dT| " : "start A failed there: ")
+                      << (eAB.ok ? std::to_string(dTsame) + " K" : eAB.cause) << ")";
+                }
+                nb.twoStatesNote = w.str();
+            }
+        }
+        int w = -1;
+        for (int a = 0; a < 2; ++a)
+            if (nb.st[a].ok && nb.st[a].feasible && (w < 0 || better(nb.st[a].f, nb.st[w].f))) w = a;
+        nb.won = w;
+    }
+    shape = nullptr;
+    InternalStateIO::clearSeedOverride();
+
+    //  The table: every row, inadmissible and failed included, both starts, both numberings.
+    std::cout << "\n  stages  feed stage(s) top [bottom]   start  objective          R            D [kmol/h]"
+                 "    IP          feasible  it  solves  fingerprint\n";
+    const Neighbour* best = nullptr;
+    for (const auto& nb : nbs)
+    {
+        std::ostringstream fs;
+        for (std::size_t k = 0; k < nb.s.size(); ++k) fs << (k ? "," : "") << nb.s[k] << " [" << nb.b[k] << "]";
+        if (!nb.inadmissible.empty())
+        {
+            std::cout << "  " << std::setw(6) << nb.N << "  " << std::left << std::setw(28) << fs.str()
+                      << std::right << "  --     INADMISSIBLE, not run: " << nb.inadmissible << "\n";
+            continue;
+        }
+        for (int a = 0; a < 2; ++a)
+        {
+            const auto& S = nb.st[a];
+            std::cout << "  " << std::setw(6) << nb.N << "  " << std::left << std::setw(28) << fs.str()
+                      << std::right << "  " << (a == 0 ? "A" : "B") << (nb.won == a ? "*" : " ") << "    ";
+            if (!S.ok) { std::cout << "FAILED -- " << S.why << "\n"; continue; }
+            std::cout << std::setprecision(10) << std::defaultfloat << std::setw(16) << S.f << "  ";
+            for (std::size_t i = 0; i < nC; ++i)
+            {
+                scalar v = S.x[i] * s[i];
+                if (afterLastDot(vars_[i].path) == "distillateRate") v *= 3600.0;
+                std::cout << std::setprecision(8) << std::setw(12) << v << "  ";
+            }
+            std::cout << std::left << std::setw(12) << (S.ipConverged ? "converged" : S.why.substr(0, 11))
+                      << std::right << (S.feasible ? "yes" : "NO ") << "      " << std::setw(3) << S.iterations
+                      << "  " << std::setw(5) << S.solves << "   " << std::hex << std::setw(16)
+                      << std::setfill('0') << S.fp << std::dec << std::setfill(' ') << "\n";
+        }
+        if (!nb.twoStatesNote.empty()) std::cout << "          " << nb.twoStatesNote << "\n";
+        if (nb.won >= 0 && (!best || better(nb.st[nb.won].f, best->st[best->won].f))) best = &nb;
+    }
+    std::size_t nTwo = 0;
+    for (const auto& nb : nbs) nTwo += nb.twoStates ? 1 : 0;
+    std::cout << "  (* = the start that won the row; R and D as the IP left them; fingerprint = FNV-1a over\n"
+                 "   the column's outlets and stage profile, bit for bit)\n"
+              << "  two steady states: " << (nTwo ? std::to_string(nTwo) + " neighbour(s), named above" : "none occurred")
+              << ";  neighbourhood column solves " << (static_cast<std::size_t>(ledger_.total) - solvesBeforeNb) << "\n";
+    for (const auto& nb : nbs)
+    {
+        if (!nb.inadmissible.empty()) { csv << "neighbour,N=" << nb.N << ",inadmissible\n"; continue; }
+        for (int a = 0; a < 2; ++a)
+        {
+            csv << "neighbour,N=" << nb.N << ";feeds=";
+            for (std::size_t k = 0; k < nb.s.size(); ++k) csv << (k ? "|" : "") << nb.s[k];
+            csv << ";start=" << (a == 0 ? "A" : "B") << "," << (nb.st[a].ok ? nb.st[a].f : std::nan(""))
+                << "," << (nb.st[a].ok && nb.st[a].feasible ? "feasible" : "not") << "," << nb.st[a].iterations << "\n";
+        }
+    }
+    if (!best)
+        throw std::runtime_error(M + "no neighbour converged to a feasible ordinary column; the"
+            " relaxed answer has no integer column beside it (table above).");
+
+    const auto& W = best->st[best->won];
+    std::cout << "\n  BEST ORDINARY COLUMN: " << best->N << " stages, feed";
+    for (std::size_t k = 0; k < best->s.size(); ++k)
+        std::cout << " '" << feedPos[k].name << "' stage " << best->s[k] << " (" << best->b[k] << " from the bottom)";
+    std::cout << ", start " << (best->won == 0 ? "A" : "B") << "; objective " << std::setprecision(10) << W.f << "\n"
+              << "  GAP: relaxed (" << (wasTight ? "tight" : "loose") << ") objective - best enumerated = "
+              << std::showpos << fRelaxed - W.f << std::noshowpos << "  (" << fRelaxed << " - " << W.f << ")\n"
+              << "  The relaxed value bounds nothing unless the relaxation found its global minimum, which\n"
+              << "  nothing here proves; the gap is printed, not attributed.\n";
+
+    //  FINAL REPLAY: the winner with its winning start (so it equals its row bit for bit).
+    lastX_.assign(nC, 0.0);
+    for (std::size_t i = 0; i < nC; ++i) lastX_[i] = W.x[i] * s[i];
+    lastF_ = W.f;
+    lastConverged_ = W.ipConverged;
+    lastFeasible_  = W.feasible;
+    csv << "best," << W.f << ",N=" << best->N << ",start=" << (best->won == 0 ? "A" : "B") << "\n"
+        << "gap," << fRelaxed - W.f << ",,\n";
     {
         auto clone = Dictionary::fromFile(flowsheetDict_->sourceName());
-        for (std::size_t i = 0; i < nC; ++i) clone->setScalarAtPath(vars_[i].path, lastX_[i]);
-        for (const auto& g : groups)
-        {
-            const sVector c = normalised(g, xF);
-            for (std::size_t m = 0; m < c.size(); ++m) clone->setScalarAtPath(g.dictPath[m], c[m]);
-        }
-        std::cout << "\n[replaying the relaxed column]\n";
-        auto finalResult = simulator_(clone, StreamOverrides{});
+        shapeFor(*best)(clone);
+        for (std::size_t i = 0; i < nC; ++i) clone->setScalarAtPath(vars_[i].path, W.x[i] * s[i]);
+        setStart(best->won);
+        std::cout << "\n[replaying the best ordinary column with its winning start "
+                  << (best->won == 0 ? "A (the relaxed profile)" : "B (the unit's own seed)") << "]\n";
+        analytic::clearDesignRecords();
+        analytic::setDesignRecording(true);
+        SimulationResult finalResult;
+        try { finalResult = simulator_(clone, StreamOverrides{}); }
+        catch (...) { analytic::setDesignRecording(false); InternalStateIO::clearSeedOverride(); throw; }
+        analytic::setDesignRecording(false);
+        InternalStateIO::clearSeedOverride();
+        ++ledger_.total;
         if (const std::string why = simulationFailure(finalResult); !why.empty())
-            throw std::runtime_error(M + "the replay of the relaxed answer FAILED -- " + why);
+            throw std::runtime_error(M + "the replay of the best ordinary column FAILED -- " + why);
+        std::uint64_t fpReplay = 0;
+        const auto it = analytic::designRecords().find(uname);
+        const auto pit = finalResult.profiles.find(uname);
+        if (it != analytic::designRecords().end() && pit != finalResult.profiles.end())
+            fpReplay = columnFingerprint(it->second->s.outletValue, pit->second);
+        std::cout << "  REPLAY fingerprint " << std::hex << std::setw(16) << std::setfill('0') << fpReplay
+                  << ", its table row " << std::setw(16) << W.fp << std::dec << std::setfill(' ') << ": "
+                  << (fpReplay == W.fp ? "IDENTICAL (bit for bit)" : "DIFFERENT -- the replay is not its row") << "\n";
+        if (fpReplay != W.fp)
+            throw std::runtime_error(M + "the replay differs from its table row (a pass/fail identity,"
+                " C587 DESIGN 5 W0).");
         checkReplayClosure(finalResult);
         setFinalResult(finalResult);
         if (emitJson_) emitResultJson(std::cout, finalResult);
