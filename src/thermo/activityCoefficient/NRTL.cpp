@@ -42,6 +42,7 @@ License
 #include <cmath>
 #include <filesystem>
 #include <iostream>
+#include <limits>
 #include <map>
 #include <stdexcept>
 
@@ -624,6 +625,85 @@ scalar NRTL::nGE_RT(scalar T, const sVector& nm) const
         g += nm[i] * S / D;
     }
     return g;
+}
+
+// ---------------------------------------------------------------------------
+//  Interval enclosure of ln gamma over a box (C550 S2b1; Theory Guide
+//  sec:stability-certificate).  With
+//      N_i = sum_j tau_ji G_ji x_j,   D_i = sum_k G_ki x_k,   q_i = N_i/D_i,
+//      t_j = x_j / D_j,
+//  the formula of gamma() above reads
+//      ln gamma_i = q_i + sum_j t_j G_ij (tau_ij - q_j),   g^E/RT = sum_i x_i q_i.
+//  Two facts keep the enclosure from blowing up with the box:
+//    * q_i is a weighted mean of the tau_ji (weights G_ji x_j >= 0), so it is
+//      intersected with [min_j tau_ji, max_j tau_ji] (j = i included, tau_ii = 0);
+//    * t_i = x_i / (x_i + S_i), S_i = sum_{k != i} G_ki x_k, rises with x_i and
+//      falls with S_i, so its range over the box is taken at the corners and
+//      stays inside [0, 1] (G_ii = 1).
+//  tau and G are enclosed from the stored a, b, alpha and T (exp widened as
+//  core/Interval.H states).
+// ---------------------------------------------------------------------------
+std::string NRTL::notCertifiableReason() const
+{
+    if (!dgMat_.empty())
+        return "activity model 'NRTL' with ternaryTerms has no interval"
+               " enclosure of ln gamma";
+    return "";
+}
+
+void NRTL::lnGammaInterval(scalar T, const std::vector<Interval>& x,
+                           std::vector<Interval>& lnGamma,
+                           std::vector<Interval>& excessPart) const
+{
+    if (!dgMat_.empty())
+        throw std::runtime_error("NRTL::lnGammaInterval: " + notCertifiableReason());
+    if (x.size() != n_)
+        throw std::runtime_error("NRTL::lnGammaInterval: x.size() != n_components");
+    const std::size_t n = n_;
+    const double inf = std::numeric_limits<double>::infinity();
+
+    std::vector<Interval> tau(n*n, Interval(0.0)), G(n*n, Interval(1.0));
+    for (std::size_t i = 0; i < n; ++i)
+        for (std::size_t j = 0; j < n; ++j)
+        {
+            if (i == j) continue;
+            tau[i*n + j] = Interval(a(i,j)) + Interval(b(i,j)) / Interval(T);
+            G  [i*n + j] = iexp(-(Interval(alpha(i,j)) * tau[i*n + j]));
+        }
+
+    std::vector<Interval> q(n), t(n);
+    for (std::size_t i = 0; i < n; ++i)
+    {
+        double tLo = inf, tHi = -inf;
+        Interval N(0.0), D(0.0), S(0.0);
+        for (std::size_t j = 0; j < n; ++j)
+        {
+            tLo = std::min(tLo, tau[j*n + i].lo);
+            tHi = std::max(tHi, tau[j*n + i].hi);
+            const Interval gx = G[j*n + i] * x[j];
+            N = N + tau[j*n + i] * gx;
+            D = D + gx;
+            if (j != i) S = S + gx;
+        }
+        q[i] = Interval(tLo, tHi);
+        if (D.lo > 0.0) q[i] = intersect(N / D, q[i]);
+        double lo = 0.0, hi = 1.0;
+        if (x[i].lo > 0.0)
+            lo = std::max(0.0, (Interval(x[i].lo) / (Interval(x[i].lo) + Interval(S.hi))).lo);
+        if (S.lo > 0.0)
+            hi = std::min(1.0, (Interval(x[i].hi) / (Interval(x[i].hi) + Interval(S.lo))).hi);
+        t[i] = Interval(lo, hi);
+    }
+
+    lnGamma.assign(n, Interval(0.0));
+    for (std::size_t i = 0; i < n; ++i)
+    {
+        Interval s = q[i];
+        for (std::size_t j = 0; j < n; ++j)
+            s = s + t[j] * G[i*n + j] * (tau[i*n + j] - q[j]);
+        lnGamma[i] = s;
+    }
+    excessPart = q;
 }
 
 } // namespace Choupo

@@ -117,6 +117,14 @@ public:
     void lnGammaDerivatives(scalar T_K, const sVector& x,
                             sVector& dlng_dn, sVector& dlng_dT) const override;
 
+    //  Interval enclosure of ln gamma over a box (C550 S2b1; convention in
+    //  ActivityModel.H; Theory Guide sec:stability-certificate).  Plain NRTL
+    //  only: with `ternaryTerms` the model answers "not certifiable".
+    std::string notCertifiableReason() const override;
+    void lnGammaInterval(scalar T_K, const std::vector<Interval>& x,
+                         std::vector<Interval>& lnGamma,
+                         std::vector<Interval>& excessPart) const override;
+
     //  THE UNIT OF EACH PAIR PARAMETER THIS MODEL READS (DEV.md 4c C172),
     //  declared once, beside the formula that gives it its unit (the .cpp).
     //  A fit publishes it for a fitted pair parameter; a key absent here has
