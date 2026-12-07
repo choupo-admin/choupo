@@ -5,20 +5,20 @@
 # liquid is marginal ... above the refusal threshold -1.0e-3", exit 0.
 # units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
 # kind   name      key         expected        reltol
-stream  feed                   F                0.0277777777778    1e-4
-stream  feed                   T                298.15             1e-4
-stream  organicRich            F                0.0113696325566    1e-4
-stream  organicRich            T                298.15             1e-4
-stream  waterRich              F                0.0164081452207    1e-4
-stream  waterRich              T                298.15             1e-4
-kpi     decanter01             F_alpha          0.0164081452207    1e-4
-kpi     decanter01             F_beta           0.0113696325566    1e-4
-kpi     decanter01             F_in             0.0277777777778    1e-4
-kpi     decanter01             P                101325             1e-4
-kpi     decanter01             T                298.15             1e-4
-kpi     decanter01             betaFraction     0.409306772038     1e-4
-kpi     decanter01             phaseSet         1                  1e-4
-boundary global               H_feeds_kW       -4213.113988       1e-4
-boundary global               Q_boundary_kW    0                  1e-4
-boundary global               H_products_kW    -4213.113964       1e-4
-boundary global               noBoundary       false              exact
+stream  feed                   F                0.0277777777778  1e-4
+stream  feed                   T                298.15           1e-4
+stream  organicRich            F                0.0113696325574  1e-4
+stream  organicRich            T                298.15           1e-4
+stream  waterRich              F                0.0164081452204  1e-4
+stream  waterRich              T                298.15           1e-4
+kpi     decanter01             F_alpha          0.0164081452204  1e-4
+kpi     decanter01             F_beta           0.0113696325574  1e-4
+kpi     decanter01             F_in             0.0277777777778  1e-4
+kpi     decanter01             P                101325           1e-4
+kpi     decanter01             T                298.15           1e-4
+kpi     decanter01             betaFraction     0.409306772067   1e-4
+kpi     decanter01             phaseSet         1                1e-4
+boundary global                 H_feeds_kW       -4213.11398816   1e-4
+boundary global                 Q_boundary_kW    0                1e-4
+boundary global                 H_products_kW    -4213.11396423   1e-4
+boundary global                 noBoundary       false            exact
