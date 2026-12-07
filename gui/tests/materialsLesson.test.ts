@@ -20,7 +20,7 @@
       records on disk, with each record's own numbers;
     * the bench's edit, applied to the REAL witness and read back entry by
       entry -- an edit that changed the wrong vessel would still run;
-    * the sentences step 23 asks the reader to look for, recomputed here from
+    * the sentences of the bench section, recomputed here from
       the witness's golden sizes and the records by the engine's own
       arithmetic (VesselMechanics.cpp, Turton.cpp), after that arithmetic is
       first tied to the golden for the shipped materials -- so a sentence
@@ -43,7 +43,7 @@ import {
   type MaterialRecord,
 } from "../src/ui/methods/materialsBench.js";
 import {
-  MATERIALS_LIMITS, MATERIALS_SOURCES, MATERIALS_STEPS, PARETO_ROWS,
+  MATERIALS_LIMITS, MATERIALS_OPENING, MATERIALS_QUIZ, MATERIALS_SOURCES, MATERIALS_STEPS, PARETO_ROWS,
 } from "../src/ui/methods/materialsLesson.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 
@@ -57,6 +57,8 @@ const allText = [
     ...(s.derivation ?? []).map((d) => d.step)]),
   ...MATERIALS_LIMITS.flatMap((l) => [l.title, l.body]),
   ...PARETO_ROWS.flatMap((r) => [r.family, r.firstFor, r.defeatedBy]),
+  MATERIALS_OPENING,
+  ...MATERIALS_QUIZ.flatMap((q) => [q.q, ...q.options, q.feedback]),
 ].join(" ").replace(/\s+/g, " ");
 
 // ---- registry --------------------------------------------------------------------
@@ -146,15 +148,18 @@ describe("materials: reading the engine's answer", () => {
   it("reads one vessel's row off the equipment list, and only that row", () => {
     const eq: EquipmentItem[] = [
       { unit: "a", item: "a", type: "vessel", material: "SS304",
-        values: { t_wall: 0.01, weight: 100, D: 1 },
+        values: { t_wall: 0.01, weight: 100, D: 1, H: 3 },
         cost: { purchased: 1, bareModule: 2, totalModule: 3, currency: "EUR",
-                factors: { F_M: 2.34, F_P: 1.5 } } },
+                factors: { F_M: 2.34, F_P: 1.5, B1: 2.25, B2: 1.82 } } },
       { unit: "b", item: "b", type: "vessel", material: "carbonSteel", values: {} },
     ];
     const a = vesselAnswer(eq, "a")!;
     expect(a.t_wall_mm).toBeCloseTo(10, 12);
     expect(a.F_M).toBe(2.34);
     expect(a.F_P).toBe(1.5);
+    expect(a.B1).toBe(2.25);
+    expect(a.B2).toBe(1.82);
+    expect(a.H_m).toBe(3);
     expect(a.bareModule).toBe(2);
     expect(vesselAnswer(eq, "b")!.t_wall_mm).toBeNull();
     expect(vesselAnswer(eq, "c")).toBeNull();
@@ -177,7 +182,7 @@ describe("materials: reading the engine's answer", () => {
   });
 });
 
-// ---- what step 23 asks the reader to look for -------------------------------------
+// ---- what the bench section states -------------------------------------
 
 /** A golden `equipment <unit> <field> <value>` row of the witness. */
 function golden(unit: string, field: string): number {
@@ -284,10 +289,25 @@ function grepSrc(re: RegExp): string[] {
 // ---- the lesson text -----------------------------------------------------------------
 
 describe("materials: the lesson text", () => {
-  it("steps are numbered 1..N without a gap", () => {
+  it("steps are numbered 1..N without a gap, and the tool draws a section for each", () => {
     MATERIALS_STEPS.forEach((s, i) => expect(s.n).toBe(i + 1));
     const tool = tree("gui/src/ui/methods/MaterialsTool.tsx");
-    for (const s of MATERIALS_STEPS) expect(tool).toContain(`{step(${s.n})}`);
+    for (const s of MATERIALS_STEPS) expect(tool, `step ${s.n}`).toMatch(new RegExp(`section\\("[a-z-]+", ${s.n}[,)]|titleOf\\(${s.n}\\)|n: ${s.n} \\}`));
+  });
+  it("is a handbook chapter: no second person, no coaching imperative, no line citation", () => {
+    const tool = tree("gui/src/ui/methods/MaterialsTool.tsx");
+    const prose = `${allText} ${MATERIALS_SOURCES.map((s) => `${s.cite} ${s.used}`).join(" ")}`;
+    expect(prose).not.toMatch(/\b(you|your|yours|yourself)\b/i);
+    expect(tool.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "")).not.toMatch(/>[^<{]*\b(you|your)\b[^<{]*</i);
+    expect(prose).not.toMatch(/\b(try|notice|watch|imagine|raise)\b/i);
+    expect(prose).not.toMatch(/\.(cpp|H):\d+/);
+    expect(prose).not.toMatch(/postDict:\d+/);
+    expect(tool).toContain('form: "handbook"');
+    expect(tool).not.toContain("lead:");
+  });
+  it("the opening paragraph states both relations the engine evaluates", () => {
+    expect(MATERIALS_OPENING).toContain("t=PD/(2SE-1.2P)+c_\\mathrm{a}");
+    expect(MATERIALS_OPENING).toContain("C_\\mathrm{BM}=C_p\\,(B_1+B_2F_MF_P)");
   });
   it("quotes nothing", () => {
     expect(allText).not.toMatch(/["“”]/);
@@ -300,18 +320,15 @@ describe("materials: the lesson text", () => {
       for (const g of s.where ?? []) expect(texParses(g.sym), `step ${s.n} ${g.sym}`).toBe(true);
     }
   });
-  it("marks every code, standard and book it names as NOT READ, and says how the rest was reached", () => {
-    for (const id of ["loginow-phelps", "api-941", "asme-iid", "turton", "corrosion-data",
-      "api-682", "astm-a240", "callister", "iiw-ce"])
-      expect(MATERIALS_SOURCES.find((s) => s.id === id)!.used, id).toContain("NOT READ");
-    for (const id of ["loginow", "records", "peq-postdict"])
-      expect(MATERIALS_SOURCES.find((s) => s.id === id)!.used, id).toMatch(/^read/);
-    //  The Tesoro page was read; the report was not -- both said.
-    const csb = MATERIALS_SOURCES.find((s) => s.id === "csb-tesoro")!.used;
-    expect(csb).toContain("web page was read");
-    expect(csb).toContain("report itself NOT READ");
+  it("cites the texts of record by chapter or equation, and names what it does not reproduce", () => {
+    const ids = MATERIALS_SOURCES.map((s) => s.id);
+    for (const id of ["asme-viii", "turton", "callister", "fontana", "perry", "loginow", "csb-tesoro", "standards", "records"])
+      expect(ids).toContain(id);
+    expect(MATERIALS_SOURCES.find((s) => s.id === "asme-viii")!.cite).toContain("UG-27(c)(1)");
+    expect(MATERIALS_SOURCES.find((s) => s.id === "turton")!.cite).toMatch(/Chapter 7.*Appendix A/);
+    expect(allText).toContain("are not reproduced");
   });
-  it("calls the Pareto a teaching ordering and carries no share", () => {
+  it("calls the ordering of the families a teaching ordering and carries no share", () => {
     expect(allText).toContain("teaching ordering");
     expect(allText).not.toMatch(/\d+\s*(%|per cent) of (the )?(market|tonnage|plants)/i);
     for (const r of PARETO_ROWS) expect(`${r.firstFor} ${r.defeatedBy}`).not.toMatch(/\d/);
@@ -323,66 +340,80 @@ describe("materials: the lesson text", () => {
     for (const uns of ["S30400", "S31600", "S32205", "N10276", "N06625", "N04400", "R50400",
       "C70600", "S30403", "S31603"]) expect(allText).toContain(uns);
   });
-  it("every file:line it cites lands on what it claims", () => {
-    const at = (rel: string, a: number, b?: number): string =>
-      tree(rel).split("\n").slice(a - 1, b ?? a).join("\n");
-    const SRC = "src/postProcessing/";
-    const CLAIMS: Record<string, [string, number, number | undefined, string | RegExp]> = {
-      "VesselMechanics.cpp:33-34": [`${SRC}sizing/VesselMechanics.cpp`, 33, 34,
-        /w\.t_wall = P_Pa \* D_m \/ \(2\.0 \* sigma_Pa \* jointEfficiency - 1\.2 \* P_Pa\)\s*\+ corrosionAllow_m;/],
-      "VesselMechanics.cpp:30": [`${SRC}sizing/VesselMechanics.cpp`, 30, undefined,
-        "const scalar sigma_Pa = material.sigma_y * 1.0e6;"],
-      "VesselMechanics.cpp:35": [`${SRC}sizing/VesselMechanics.cpp`, 35, undefined,
-        "w.weight = material.density * constant::pi * D_m * H_m * w.t_wall;"],
-      "VesselMechanics.cpp:29": [`${SRC}sizing/VesselMechanics.cpp`, 29, undefined,
-        "const scalar P_Pa     = pressureDesign_bar * 1.0e5;"],
-      "VesselMechanics.H:58-60": [`${SRC}sizing/VesselMechanics.H`, 58, 60, /GAUGE/],
-      "DesignDefaults.cpp:46": [`${SRC}sizing/DesignDefaults.cpp`, 46, undefined,
-        '"corrosionAllow", 0.003, "m",'],
-      "Turton.cpp:752-754": [`${SRC}costing/Turton.cpp`, 752, 754,
-        /const scalar F_M\s+= \(mat\.F_M > 0\.0\) \? mat\.F_M : 1\.0;[\s\S]*C_BM\s+= Cp_target \* \(c\.B1 \+ c\.B2 \* F_M \* F_P\);/],
-      "Turton.cpp:323-328": [`${SRC}costing/Turton.cpp`, 323, 328,
-        /denom = 2\.0 \* \(sigma_bar - 0\.6 \* P_gauge_bar\);[\s\S]*std::max\(\(t_w \+ 0\.00315\) \/ 0\.0063, 1\.0\)/],
-      "Turton.cpp:328": [`${SRC}costing/Turton.cpp`, 328, undefined,
-        "return std::max((t_w + 0.00315) / 0.0063, 1.0);"],
-      "Turton.cpp:694": [`${SRC}costing/Turton.cpp`, 694, undefined,
-        "const scalar P_gauge    = std::max(P_des_bar, 0.0);"],
-      "Turton.cpp:688-694": [`${SRC}costing/Turton.cpp`, 688, 694,
-        /pressureDesign, which IS gauge[\s\S]*P_gauge\s+= std::max\(P_des_bar, 0\.0\);/],
-      "Turton.cpp:80": [`${SRC}costing/Turton.cpp`, 80, undefined, '"V_R"'],
-      //  C150 R06: the exchanger F_P above its sourced 140 bar g, announced.
-      "Turton.cpp:733-742": [`${SRC}costing/Turton.cpp`, 733, 742,
-        /if \(&c == &hxCoeffs && P_gauge > 140\.0\)[\s\S]*EXTRAPOLATED[\s\S]*std::cout << v\.str\(\);/],
-      "MaterialLimits.cpp:41": [`${SRC}sizing/MaterialLimits.cpp`, 41, undefined,
-        "if (!(pressureDesign_bar > material.maxP)) return;"],
-      "MaterialLimits.cpp:56-57": [`${SRC}sizing/MaterialLimits.cpp`, 56, 57,
-        /material\.maxT > 0\.0[\s\S]*if \(!\(T_K > material\.maxT\)\) return;/],
-      "MaterialRegistry.cpp:58": ["src/materials/MaterialRegistry.cpp", 58, undefined,
-        'm.maxT    = d->lookupScalarOrDefault("maxT",    0.0);'],
-      "Material.H:55": ["src/materials/Material.H", 55, undefined, /sigma_y.*allowable stress/],
-      "postDict:192-196": ["tutorials/plant/ammoniaPEQ_baseCase/system/postDict", 192, 196,
-        /MATERIAL, one rule[\s\S]*SS304 where it goes below 0 C, because austenitic stainless keeps its\s+toughness there and the generic carbon-steel record states no\s+minimum design temperature/],
-      "postDict:196-200": ["tutorials/plant/ammoniaPEQ_baseCase/system/postDict", 196, 200,
-        /HYDROGEN\s+SERVICE INCLUDED[\s\S]*NOT checked here/],
-      "postDict:192-193": ["tutorials/plant/ammoniaPEQ_baseCase/system/postDict", 192, 193,
-        /SS316 where the process side exceeds the carbon\s+steel record's maxT \(700 K\)/],
-    };
-    const cited = new Set([...allText.matchAll(
-      /(VesselMechanics\.(?:cpp|H)|DesignDefaults\.cpp|Turton\.cpp|VesselSize\.cpp|MaterialLimits\.cpp|MaterialRegistry\.cpp|Material\.H|postDict):(\d+)(?:-(\d+))?/g)]
-      .map((m) => m[0]));
-    for (const c of cited) expect(CLAIMS[c], `uncovered citation ${c}`).toBeDefined();
-    for (const [c, [rel, a, b, want]] of Object.entries(CLAIMS)) {
-      expect(cited.has(c), `claim ${c} is no longer cited`).toBe(true);
-      const text = at(rel, a, b);
-      if (typeof want === "string") expect(text, c).toContain(want);
-      else expect(text, c).toMatch(want);
-    }
+  it("the engine statements the chapter makes hold in the source", () => {
+    const vm = tree("src/postProcessing/sizing/VesselMechanics.cpp");
+    expect(vm).toMatch(/w\.t_wall = P_Pa \* D_m \/ \(2\.0 \* sigma_Pa \* jointEfficiency - 1\.2 \* P_Pa\)\s*\+ corrosionAllow_m;/);
+    expect(vm).toContain("const scalar sigma_Pa = material.sigma_y * 1.0e6;");
+    expect(vm).toContain("w.weight = material.density * constant::pi * D_m * H_m * w.t_wall;");
+    expect(tree("src/postProcessing/sizing/DesignDefaults.cpp")).toContain('"corrosionAllow", 0.003, "m",');
+    const tu = tree("src/postProcessing/costing/Turton.cpp");
+    expect(tu).toMatch(/const scalar F_M\s+= \(mat\.F_M > 0\.0\) \? mat\.F_M : 1\.0;[\s\S]*C_BM\s+= Cp_target \* \(c\.B1 \+ c\.B2 \* F_M \* F_P\);/);
+    expect(tu).toMatch(/denom = 2\.0 \* \(sigma_bar - 0\.6 \* P_gauge_bar\);[\s\S]*std::max\(\(t_w \+ 0\.00315\) \/ 0\.0063, 1\.0\)/);
+    expect(tu).toContain("const scalar P_gauge    = std::max(P_des_bar, 0.0);");
+    expect(tu).toContain("2.25, 1.82,                 // vessel-like bare-module");
+    expect(tu).toMatch(/EXTRAPOLATED/);
+    expect(tree("src/postProcessing/sizing/MaterialLimits.cpp")).toContain("if (!(pressureDesign_bar > material.maxP)) return;");
+    expect(tree("src/materials/Material.H")).toMatch(/sigma_y.*allowable stress/);
+    const peq = tree("tutorials/plant/ammoniaPEQ_baseCase/system/postDict");
+    expect(peq).toMatch(/SS304 where it goes below 0 C, because austenitic stainless keeps its\s+toughness there and the generic carbon-steel record states no\s+minimum design temperature/);
+    expect(peq).toMatch(/HYDROGEN\s+SERVICE INCLUDED[\s\S]*NOT checked here/);
+    expect(peq).toMatch(/SS316 where the process side exceeds the carbon\s+steel record's maxT \(700 K\)/);
   });
   it("says what the records say about their own provenance", () => {
     expect(tree("data/standards/assets/carbonSteel.dat"))
       .toContain("THESE SIX NUMBERS ARE UNSOURCED DESIGN ASSERTIONS (AP6,");
-    expect(allText).toContain("carbonSteel's own header calls its six numbers unsourced");
+    expect(allText).toContain("calls its six numbers unsourced design assertions");
     for (const r of ["SS304", "SS316"])
       expect(tree(`data/standards/assets/${r}.dat`)).toMatch(/F_M 2\.34|F_M 3\.05/);
+  });
+});
+
+// ---- the problems: the answers recomputed ----------------------------------------------
+
+describe("materials: the problems", () => {
+  const q = (id: string) => MATERIALS_QUIZ.find((x) => x.id === id)!;
+  const right = (id: string) => q(id).options[q(id).correct]!;
+  const wall = (P: number, D: number, S: number, ca: number) => (P * 1e5 * D) / (2 * S * 1e6 - 1.2 * P * 1e5) + ca;
+  it("keeps the ids of the earlier questions and varies the position of the right option", () => {
+    for (const id of ["default", "passivity", "cold", "welding", "allowance", "joints"]) expect(q(id)).toBeDefined();
+    expect(new Set(MATERIALS_QUIZ.map((x) => x.correct)).size).toBeGreaterThanOrEqual(4);
+    for (const x of MATERIALS_QUIZ) {
+      expect(x.correct).toBeLessThan(x.options.length);
+      for (const n of x.steps) expect(MATERIALS_STEPS.some((s) => s.n === n)).toBe(true);
+    }
+  });
+  it("the wall problem: 17.4 mm", () => {
+    expect(wall(20, 2.0, 140, 0.003) * 1000).toBeCloseTo(17.41, 2);
+    expect(right("wall-numeric")).toBe("17.4 mm");
+  });
+  it("the allowance problem: 65 % of the wall", () => {
+    const tp = wall(2, 1.5, 140, 0);
+    expect(0.002 / (tp + 0.002)).toBeCloseTo(0.651, 3);
+    expect(right("allowance-share")).toBe("65 %");
+  });
+  it("the material problem: the pressure walls of aluminium and SS316 at 25 bar differ by 1.74", () => {
+    expect(wall(25, 1, 80, 0) / wall(25, 1, 138, 0)).toBeCloseTo(1.74, 2);
+    expect(right("wall-material")).toBe("1.74");
+  });
+  it("the cost problem: (B1 + B2 F_M)/(B1 + B2) at F_P = 1", () => {
+    expect((2.25 + 1.82 * 3.05) / (2.25 + 1.82)).toBeCloseTo(1.92, 2);
+    expect(right("cost-ratio")).toBe("1.92");
+  });
+  it("the creep, PREN, carbon-equivalent and weight problems", () => {
+    expect(0.4 * 933).toBeCloseTo(373.2, 1);
+    expect(right("creep-onset")).toBe("373 K");
+    expect(17 + 3.3 * 2.1 + 16 * 0.05).toBeCloseTo(24.73, 2);
+    expect(right("pren-316")).toBe("24.7");
+    expect(0.2 + 1 / 6 + 0.3 / 5).toBeCloseTo(0.4267, 3);
+    expect(right("carbon-equivalent")).toBe("0.43");
+    expect(7850 * Math.PI * 1 * 3 * 0.012).toBeCloseTo(887.8, 1);
+    expect(right("shell-weight")).toBe("888 kg");
+  });
+  it("the records give the numbers the problems use", () => {
+    const by = (n: string) => constructionMaterials().find((m) => m.name === n)!;
+    expect(by("aluminium").sigma_y).toBe(80);
+    expect(by("SS316").sigma_y).toBe(138);
+    expect(by("SS316").F_M).toBe(3.05);
+    expect(by("carbonSteel").density).toBe(7850);
   });
 });
