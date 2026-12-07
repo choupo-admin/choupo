@@ -2587,8 +2587,7 @@ tool is the sanctioned way out.
 `choupoSolve -init0` in WASM, no `--force`): it adds only the missing files to
 the open case, lists and logs each one it generated (marked *generated* in the
 Case tree), keeps every file the case already has, and refuses a recycle with
-no seed exactly as the tool does.  A run refused for an incomplete `0/` offers
-it.  Download the case `.zip` afterwards to keep the generated files.
+no seed exactly as the tool does.  When `0/` lacks only outlet or interior streams the app does it by itself on Run (or when files are applied from an AI answer), announced in the Log and a notification that list every file, with no dialog and no refused run; a missing feed or a recycle with no seed is refused by name.  Download the case `.zip` afterwards to keep the generated files.
 
 **It materialises the INTERIOR half too** (2026-09-07). A state directory is a
 restartable snapshot, so a unit that *reads* an interior gets one written at
