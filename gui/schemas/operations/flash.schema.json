@@ -31,6 +31,16 @@
       "description": "Which phases the flash is allowed to find. `auto` makes the phase set a RESULT rather than an input — the engine decides from what it already trusts and ANNOUNCES the set it chose, which is what the case dicts claimed all along while still making the author type it.",
       "unit": "-"
     },
+    "certifyLiquids": {
+      "type": "string",
+      "enum": [
+        "yes",
+        "no"
+      ],
+      "title": "Certify the published liquids",
+      "description": "Opt-in, information only (C550 S2c); see isothermalFlash. Default no.",
+      "unit": "-"
+    },
     "alphaRich": {
       "type": "string",
       "title": "Component rich in the alpha liquid",

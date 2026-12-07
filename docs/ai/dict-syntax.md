@@ -453,6 +453,20 @@ Rule of thumb: to know a unit's output order, read its `producedStreams()` in th
 source (glass-box) or the per-op entry in `unit-ops.md`.  Never assume the name you
 wrote selects the stream — position does.
 
+## `isothermalFlash` `operation { certifyLiquids yes; }` (opt-in, information only)
+
+After the result, each liquid the flash publishes (and the feed when it is one
+single liquid) is handed to the stability certifier at the flash's own T and P
+and one verdict line is printed: `PROVEN STABLE` (tm >= -eps for every trial
+composition, eps and the box count printed), `UNSTABLE` (a composition y with
+tm < -eps), `UNDECIDED` (box budget out) or `NOT CERTIFIABLE` with its reason
+(an activity model with no interval enclosure -- NRTL only so far --, a liquid
+with a component at z <= 0, a reactive package).  Every verdict is "proven for
+the model and parameters as stored, at (T, P)": a statement about the model's
+Gibbs surface, not about the real mixture.  It never refuses, never changes
+the answer, the regime or the exit code; printed at verbosity >= 2.  Absent
+or `no`: output byte-identical.  Theory: `sec:stability-certificate`.
+
 ## `isothermalFlash` model slot: `tpdNewton` (liquid-liquid and VLLE, opt-in)
 
 With `phaseSet LL;` the flash's default machine (`model gibbsMinimisation;`,

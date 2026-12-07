@@ -37,6 +37,7 @@ License
 #include "solver/NewtonND.H"
 #include "solver/NewtonRaphson.H"
 #include "solver/StabilityTest.H"
+#include "solver/StabilityCertificate.H"
 #include "unitOperations/flash/LiquidLiquidSplit.H"
 #include "unitOperations/flash/IncipientPhase.H"
 #include "solver/Wegstein.H"
@@ -356,6 +357,71 @@ VllePorts vllePorts(const FlashSolution& sol, std::size_t n)
     }
     return p;
 }
+
+//  C550 S2c, FLASH HALF: `operation { certifyLiquids yes; }`.  INFORMATION
+//  ONLY: each liquid the flash PUBLISHES (and the feed when it is one single
+//  liquid) is handed to solver::certifyLiquidStability at the flash's own
+//  (T, P) and the verdict line is printed.  Read after the answer is final,
+//  never read by the flash: the solution, the regime and every exit code are
+//  what they were without the key.  A verdict is a statement about the
+//  activity model's Gibbs surface as stored (Theory Guide
+//  \\ref{sec:stability-certificate}), not about the real mixture and not
+//  about the engine's own evaluation of gamma.  NOT CERTIFIABLE is printed
+//  with its reason (a model with no interval enclosure, a liquid with a
+//  component at z <= 0, a reactive package) and is never an error.
+static void printLiquidCertificates(const FlashSolution&  sol,
+                             const ThermoPackage&  thermo,
+                             const FlashInput&     in)
+{
+    struct Liq { std::string label; sVector x; };
+    std::vector<Liq> liqs;
+    if (sol.threePhase)
+    {
+        const auto ports = vllePorts(sol, thermo.n());
+        liqs.push_back({"liquid alpha", ports.alpha.z});
+        liqs.push_back({"liquid beta",  ports.beta.z});
+    }
+    else if (sol.liquidLiquid)
+    {
+        liqs.push_back({"liquid alpha", sol.x});
+        liqs.push_back({"liquid beta",  sol.y});
+    }
+    else if (sol.V_over_F <= 0.0)
+        liqs.push_back({"feed (one single liquid)", sol.x});
+    else if (sol.V_over_F < 1.0)
+        liqs.push_back({"liquid", sol.x});
+    std::cout << "  [flash] liquid stability certificate (C550 S2c, `certifyLiquids yes;`;"
+                 " information only: the answer above is unchanged)\n";
+    if (liqs.empty())
+    {
+        std::cout << "    no liquid is published (single vapour): nothing to certify\n\n";
+        return;
+    }
+    const bool reactive = thermo.hasReactiveEquilibrium();
+    for (const auto& l : liqs)
+    {
+        std::cout << "    " << l.label << ": ";
+        if (reactive || !thermo.hasActivity())
+        {
+            std::cout << "NOT CERTIFIABLE: "
+                      << (reactive ? "the package resolves a reactive electrolyte"
+                                     " equilibrium (speciation is solved jointly)"
+                                   : "the package has no activity-coefficient model"
+                                     " (equation-of-state liquid)")
+                      << "; nothing proven at T = " << in.T << " K, P = " << in.P
+                      << " Pa\n";
+            continue;
+        }
+        sVector x = l.x;
+        scalar sum = 0.0;
+        for (auto v : x) sum += v;
+        if (sum > 0.0) for (auto& v : x) v /= sum;
+        const auto c = solver::certifyLiquidStability(thermo.activity(), in.T, in.P, x);
+        std::cout << c.sentence() << "\n";
+    }
+    std::cout << "    " << solver::StabilityCertificate::assumptions() << "\n\n";
+}
+
 
 //  A MARGINAL PUBLISHED LIQUID (C550 S0b).  The tangent-plane test of each
 //  published liquid may land in the marginal band (tm between -1e-3 and
@@ -3534,6 +3600,10 @@ int IsothermalFlash::solve(const DictPtr& dict,
                 "isothermalFlash operating state", opts.verbosity);
     }
     if (opts.verbosity >= 2) printFlashResult(sol, thermo, in);
+    //  C550 S2c: the opt-in certificate of the published liquids (read-only).
+    if (opts.verbosity >= 2
+        && operDict->lookupWordOrDefault("certifyLiquids", "no") == "yes")
+        printLiquidCertificates(sol, thermo, in);
 
     //  THE ANALYTIC VIEW (C587 S-B1, PROVISIONAL): the sensitivities of the
     //  outlets to the feed flows and to T, P at this solved two-phase
@@ -4210,6 +4280,7 @@ UnitAcceptance IsothermalFlash::acceptance() const
         "stays in the liquid (K = 0)";
     return a;
 }
+
 
 } // namespace Choupo
 

@@ -520,6 +520,9 @@ const SLOT_MODEL_DEST: Record<string, ModelDest> = {
   //  sec:vlle-polish-newton) and, since S3v2, the stability-driven phase addition
   //  (sec:vlle-phase-addition); sec:ll-stability-driven opens with both pointers.
   "isothermalFlash.model:tpdNewton":                               { guide: "theory", dest: "sec:ll-stability-driven" },
+  //  C550 S2c: the opt-in certificate of the published liquids (information only).
+  "isothermalFlash.operation.certifyLiquids":                      { guide: "theory", dest: "sec:stability-certificate" },
+  "flash.operation.certifyLiquids":                                { guide: "theory", dest: "sec:stability-certificate" },
   "flash.model:tpdNewton":                                         { guide: "theory", dest: "sec:ll-stability-driven" },
   "column.model:totalReflux":                                      { guide: "theory", dest: "sec:total-reflux" },
   "column.model:rateBased":                                        { guide: "theory", dest: "sec:rateBasedSegment" },
