@@ -13,11 +13,13 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  filterPressCycle -- "When do I open the press?" (C511), held to the engine.
+  filterPressCycle -- the chapter "Cake filtration: the filter-press cycle" (C511, C535
+  handbook form), held to the engine.
 
-  THE CLAIM HELD: the page's average-rate curve, built from the engine's own
-  K_p and B and the wash law CakeFilter writes (lines 336-338, 371-373
-  and 405 of CakeFilter.cpp), reproduces the engine's cycle time.  Two kinds of evidence:
+  THE CLAIM HELD: the chapter's average-rate curve, built from the engine's own
+  K_p and B and the wash law CakeFilter writes (K_p, B, t_f, the wash rate,
+  volume and time and the cycle of CakeFilter::solve, named by fragments in
+  FILTER_CITES), reproduces the engine's cycle time.  Two kinds of evidence:
 
     * the witness run of filter02_caco3_pressWashing in THIS tree
       (witnessOutputs.ts, log.choupoSolve): the page's cycle equals the
@@ -28,7 +30,7 @@
           ./choupoSolve <scratch copy of the case>
       (volumes 1.5, 3.37, 5, 6, 8, 10 m3; dead times 5, 20 and 90 min), the
       kpi cycleTime_s of each.  The page's formula equals every one to 1e-9
-      (measured 2e-12).  These stand for the six live dots on the page.
+      (measured 2e-12).  These stand for the six live dots of the figure.
 \*---------------------------------------------------------------------------*/
 
 import { describe, it, expect } from "vitest";
@@ -39,18 +41,21 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { MantineProvider } from "@mantine/core";
 
 import { REPO } from "./witnessOutputs.js";
+import { chapterSlug } from "../src/ui/methods/chapters.js";
 import { witnessOutput } from "./witnessRead.js";
 import { applyDictOverride } from "../src/case/methodRun.js";
 import { tutorialByName } from "../src/cases/tutorials.js";
 import {
-  averageRate, band, cycleTime, factsFromKpis, filtrationTime, optimum, pressesFor,
-  quadratic, rateRatio, washTime, type PressFacts,
+  BOOK, averageRate, band, cycleTime, declaredWashPath, factsFromKpis, filtrationTime, optimum,
+  pressesFor, quadratic, rateRatio, washPathFactor, washTime, type PressFacts,
 } from "../src/ui/methods/filterCycle.js";
 import {
-  AUTHORED_TCLEAN_MIN, AUTHORED_V_M3, DEAD_KNOB, FilterPressTool, PRESS_WITNESS, SWEEP_V,
-  TABLE_X, sweepOverrides,
+  AUTHORED_TCLEAN_MIN, AUTHORED_V_M3, CHAPTER_TITLE, DEAD_KNOB, EXAMPLES, FilterPressTool,
+  PRESS_WITNESS, SWEEP_V, TABLE_X, sweepOverrides,
 } from "../src/ui/methods/FilterPressTool.js";
-import { PRESS_LIMITS, PRESS_QUIZ, PRESS_STEPS } from "../src/ui/methods/filterPressCycleLesson.js";
+import {
+  FILTER_CITES, FILTER_OPENING, PRESS_LIMITS, PRESS_QUIZ, PRESS_STEPS,
+} from "../src/ui/methods/filterPressCycleLesson.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 
 const CASE = "tutorials/steady/solids/filter02_caco3_pressWashing";
@@ -72,19 +77,6 @@ const RUNS: readonly (readonly [number, number, number])[] = [
   [90, 1.5, 5510.01185168], [90, 3.37, 5861.11616752], [90, 5, 6360.84978446],
   [90, 6, 6756.72612268], [90, 8, 7752.18518043], [90, 10, 9019.25274661],
 ];
-
-const CLAIMS: Record<string, [string, number, number | undefined, string | RegExp]> = {
-  "CakeFilter.cpp:336": ["src/unitOperations/solids/CakeFilter.cpp", 336, undefined, "mu * alpha * cS / (A * A * dp)"],
-  "CakeFilter.cpp:337": ["src/unitOperations/solids/CakeFilter.cpp", 337, undefined, "mu * Rm / (A * dp)"],
-  "CakeFilter.cpp:336-337": ["src/unitOperations/solids/CakeFilter.cpp", 336, 337, /mu \* alpha \* cS[\s\S]*mu \* Rm/],
-  "CakeFilter.cpp:338": ["src/unitOperations/solids/CakeFilter.cpp", 338, undefined, "0.5 * Kp * Vcyc * Vcyc + B * Vcyc"],
-  "CakeFilter.cpp:361": ["src/unitOperations/solids/CakeFilter.cpp", 361, undefined, /throughWashing"\) washFactor = 0\.25/],
-  "CakeFilter.cpp:361-373": ["src/unitOperations/solids/CakeFilter.cpp", 361, 373, /washFactor = 0\.25[\s\S]*rateW = washFactor[\s\S]*tWash = VwCyc \/ rateW/],
-  "CakeFilter.cpp:371-373": ["src/unitOperations/solids/CakeFilter.cpp", 371, 373, /rateW = washFactor \/ \(Kp \* Vcyc \+ B\)[\s\S]*VwCyc = QwVol \* Vcyc \/ Qf[\s\S]*tWash = VwCyc \/ rateW/],
-  "CakeFilter.cpp:372": ["src/unitOperations/solids/CakeFilter.cpp", 372, undefined, "VwCyc = QwVol * Vcyc / Qf"],
-  "CakeFilter.cpp:405": ["src/unitOperations/solids/CakeFilter.cpp", 405, undefined, "tc      = tFilt + tWash + tClean"],
-  "CakeFilter.cpp:406": ["src/unitOperations/solids/CakeFilter.cpp", 406, undefined, "presses = Qf * tc / Vcyc"],
-};
 
 describe("the arithmetic", () => {
   const P: PressFacts = { Kp: 37.72, B: 16.01, washOverFactor: 0.4 };
@@ -181,8 +173,8 @@ describe("the page equals the engine's own run of filter02 (witness, this tree)"
 });
 
 describe("the page equals eighteen recorded engine runs (the live dots)", () => {
-  const e = factsFromKpis(witnessKpis())!;
-  it("every recorded cycleTime_s equals the page's formula", () => {
+  it("every recorded cycleTime_s equals the closed-form formula", () => {
+    const e = factsFromKpis(witnessKpis())!;
     expect(RUNS.length).toBe(18);
     for (const [td, V, tc] of RUNS)
       expect(cycleTime(e.facts, V, 60 * td) / tc, `${td} min, ${V} m3`).toBeCloseTo(1, 9);
@@ -215,43 +207,166 @@ describe("the bundled case and the overrides", () => {
       expect(td).toBeLessThanOrEqual(DEAD_KNOB.max);
     }
   });
-  it("every engine line the page cites says what the page claims for it", () => {
-    const text = [
-      "src/ui/methods/filterPressCycleLesson.ts", "src/ui/methods/FilterPressTool.tsx",
-      "src/ui/methods/filterCycle.ts",
-    ].map((f) => readFileSync(join(REPO, "gui", f), "utf-8")).join("\n");
-    const cited = new Set([...text.matchAll(/CakeFilter\.cpp:\d+(?:-\d+)?/g)].map((m) => m[0]));
-    for (const c of cited) expect(CLAIMS[c], `uncovered citation ${c}`).toBeDefined();
-    for (const c of Object.keys(CLAIMS)) expect(cited.has(c), `claim ${c} is no longer cited`).toBe(true);
-    const src = readFileSync(join(REPO, "src/unitOperations/solids/CakeFilter.cpp"), "utf-8").split("\n");
-    for (const [c, [rel, a, b, want]] of Object.entries(CLAIMS)) {
-      expect(rel, c).toBe("src/unitOperations/solids/CakeFilter.cpp");
-      const t = src.slice(a - 1, b ?? a).join("\n");
-      if (typeof want === "string") expect(t, c).toContain(want);
-      else expect(t, c).toMatch(want);
+  it("every engine statement the chapter relies on is read back out of CakeFilter.cpp", () => {
+    const src = readFileSync(join(REPO, "src/unitOperations/solids/CakeFilter.cpp"), "utf-8");
+    const solve = src.slice(src.indexOf("int CakeFilter::solve("), src.indexOf("UnitAcceptance CakeFilter::acceptance()"));
+    expect(solve.length).toBeGreaterThan(1000);
+    for (const [key, c] of Object.entries(FILTER_CITES)) {
+      expect(c.file, key).toBe("src/unitOperations/solids/CakeFilter.cpp");
+      expect(c.symbol, key).toBe("CakeFilter::solve");
+      expect(solve, key).toContain(c.contains);
     }
+  });
+  it("the case declares throughWashing, whose factor is the 1/4 the chapter states", () => {
+    expect(declaredWashPath(fs)).toBe("throughWashing");
+    expect(washPathFactor("throughWashing")).toBe(0.25);
+    expect(washPathFactor("sameAsFiltrate")).toBe(1);
+    expect(washPathFactor("other")).toBeNull();
+    expect(washPathFactor(null)).toBeNull();
   });
 });
 
-describe("the page", () => {
+describe("the book's printed answers", () => {
+  it("BOOK equals the golden anchor rows of filter02 (one home for the typed literals)", () => {
+    const golden = readFileSync(join(REPO, CASE, "expected"), "utf-8");
+    const row = (key: string): number =>
+      Number(new RegExp(`^kpi\\s+press\\s+${key}\\s+(\\S+)`, "m").exec(golden)![1]);
+    for (const k of ["Kp_s_m6", "B_s_m3", "filtrationTime_s", "washTime_s", "cycleTime_s"] as const)
+      expect(BOOK[k], k).toBe(row(k));
+    expect(golden).toContain("8.937e-4");
+    expect(BOOK.mu_Pa_s).toBe(8.937e-4);
+  });
+  it("the engine's constants and times sit within 1 % of the book's (the golden's own band)", () => {
+    const k = witnessKpis();
+    for (const key of ["Kp_s_m6", "B_s_m3", "filtrationTime_s", "washTime_s", "cycleTime_s"] as const)
+      expect(Math.abs(k[key]! / BOOK[key] - 1), key).toBeLessThan(0.01);
+  });
+  it("the hand computation of Example 1 closes on the engine's own K_p and B", () => {
+    const k = witnessKpis();
+    const Kp = k["mu_liquid_Pa_s"]! * k["alpha_m_kg"]! * k["cS_kg_m3"]! / (k["area_m2"]! ** 2 * k["pressureDrop_Pa"]!);
+    const B = k["mu_liquid_Pa_s"]! * k["mediumResistance_1_m"]! / (k["area_m2"]! * k["pressureDrop_Pa"]!);
+    expect(Kp / k["Kp_s_m6"]!).toBeCloseTo(1, 9);
+    expect(B / k["B_s_m3"]!).toBeCloseTo(1, 9);
+  });
+  it("w/f of Example 2 from the engine's wash and filtrate flows equals the one from its wash time", () => {
+    const k = witnessKpis();
+    const e = factsFromKpis(k)!;
+    expect(k["wash_m3_s"]! / k["filtrate_m3_s"]! / 0.25).toBeCloseTo(e.facts.washOverFactor, 9);
+  });
+});
+
+describe("the chapter", () => {
   const html = (c: () => JSX.Element): string =>
     renderToStaticMarkup(createElement(MantineProvider, null, createElement(c)));
+  const read = (f: string): string => readFileSync(join(REPO, "gui/src/ui/methods", f), "utf-8");
+  const TOOL = read("FilterPressTool.tsx");
 
   it("is registered on the Separations shelf, live, with its theory anchor", () => {
     const t = METHOD_TOOLS.find((x) => x.id === "filter-press-cycle")!;
-    expect(t.label).toBe("When do I open the press?");
     expect(t.discipline).toBe("Separations & phase equilibria");
     expect(t.status).toBe("live");
     expect(t.theory).toBe("sec:cakeFilter-batchPress");
   });
-  it("renders its five steps, the card, the quiz and the limits", () => {
+
+  it("is drawn by the one renderer in its handbook form, with no gate, no lead and no prediction", () => {
+    expect(TOOL).toContain('<LessonDocument tool="filter-press-cycle"');
+    expect(TOOL).toMatch(/^\s+form: "handbook",/m);
+    for (const gone of ["gate(", "lead:", "data-waits-for-prediction", 'kind: "predict"', "lessonStepper"])
+      expect(TOOL, gone).not.toContain(gone);
+  });
+
+  it("draws the title, the opening and one number, the figure and its controls first, then the sections", () => {
     const h = html(FilterPressTool);
-    expect(h).toContain("When do I open the press?");
-    expect(h).toContain("data-card=\"cycle\"");
-    expect(h).toContain("What this does not show");
+    expect(h).toContain(CHAPTER_TITLE);
+    expect(h).toContain("In cake filtration at constant pressure drop");
+    expect(h.indexOf("data-opening-number")).toBeLessThan(h.indexOf("data-card=\"cycle\""));
+    expect(h.indexOf("data-card=\"cycle\"")).toBeLessThan(h.indexOf(PRESS_STEPS[1]!.title));
     for (const s of PRESS_STEPS) expect(h).toContain(s.title);
+    for (const n of Object.values(EXAMPLES)) expect(h, `Example ${n}`).toContain(`data-example="${n}"`);
+    expect(h).toContain("Problems");
+    expect(h).toContain("Limits");
+    expect(h).toContain("data-wash-switch");
+    for (const none of ["Commit my prediction", "data-waits-for-prediction", "data-lesson-lead", "In ten minutes",
+      "Try it", "Check your understanding", "What this does not show"])
+      expect(h, none).not.toContain(none);
     expect(PRESS_STEPS.length).toBe(5);
     expect(PRESS_LIMITS.length).toBeGreaterThanOrEqual(5);
-    expect(PRESS_QUIZ.length).toBeGreaterThanOrEqual(4);
+    expect(PRESS_QUIZ.length).toBeLessThanOrEqual(7);
+  });
+
+  it("addresses no reader: no second person, no coaching, in any string of the chapter", () => {
+    const strings = [FILTER_OPENING, ...PRESS_STEPS.flatMap((s) => [s.title, s.body, s.note ?? "",
+      ...(s.where ?? []).map((w) => w.means), ...(s.derivation ?? []).map((d) => d.step)]),
+    ...PRESS_LIMITS.flatMap((l) => [l.title, l.body]),
+    ...PRESS_QUIZ.flatMap((q) => [q.q, q.feedback, q.hint ?? "", ...q.options]),
+    DEAD_KNOB.label, DEAD_KNOB.why];
+    const code = (t: string): string => t.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+    const all = strings.join("\n") + "\n" + [TOOL, read("filterCycle.ts")].map(code).join("\n");
+    for (const re of [/\byou\b/i, /\byour\b/i, /\byourself\b/i, /in ten minutes/i, /by the end of/i,
+      /misconception/i, /\bpredict/i, /\bthe page\b/i, /\bthis page\b/i])
+      expect(all.replace(/the page's own|\bpage:/g, ""), String(re)).not.toMatch(re);
+    // the origin mark's declared category "page" is the only use of the word as a kind
+    expect((TOOL.match(/\byou\b/gi) ?? []).length).toBe(0);
+  });
+
+  it("states what the engine does differently from the textbook, and says so in the chapter", () => {
+    const all = PRESS_STEPS.map((s) => s.body + (s.note ?? "")).join(" ");
+    expect(all).toContain("per unit area");                    // Ruth's law: the area is folded into K_p and B
+    expect(all).toContain("carries \\(1/A^2\\)");
+    expect(all).toContain("in proportion to");                // the wash volume grows with V
+    expect(all).toContain("fixes the wash volume");            // the textbook example
+    expect(all).toContain("publishes no optimum");             // the optimum is the chapter's closed form
+  });
+
+  it("every section's key is chapterSlug of its title, whole, and the old titles map onto them", () => {
+    const h = html(FilterPressTool);
+    const alias: Record<string, string> = {
+      "a-cake-that-grows-against-a-cloth": "constant-pressure-cake-filtration",
+      "the-cycle-filter-wash-and-everything-else": "the-press-cycle-filtration-washing-and-dead-time",
+      "where-the-average-rate-peaks": "average-rate-and-the-best-volume-per-cycle",
+      "how-flat-the-peak-is": "sensitivity-of-the-rate-to-the-volume-per-cycle",
+      "the-press-the-engine-runs": "number-of-presses",
+    };
+    const keys = PRESS_STEPS.map((s) => chapterSlug(s.title));
+    for (const [old, now] of Object.entries(alias)) {
+      expect(keys, old).toContain(now);
+      expect(chapterSlug(PRESS_STEPS[keys.indexOf(now)]!.title).length).toBeLessThan(80);
+    }
+    for (const s of PRESS_STEPS) expect(h).toContain(s.title);
+    for (const n of Object.values(EXAMPLES)) {
+      expect(chapterSlug(`Example ${n}. x`).startsWith(`example-${n}`)).toBe(true);
+    }
+  });
+
+  it("the problems vary the position of the right answer and each gives its working", () => {
+    const pos = new Set(PRESS_QUIZ.map((q) => q.correct));
+    expect(pos.size).toBeGreaterThanOrEqual(3);
+    for (const q of PRESS_QUIZ) {
+      expect(q.feedback.length, q.id).toBeGreaterThan(60);
+      expect(q.steps.every((n) => n >= 1 && n <= PRESS_STEPS.length), q.id).toBe(true);
+    }
+    expect(PRESS_QUIZ.map((q) => q.id)).toEqual(["ruth-line", "dead-time-meaning", "no-wash-optimum",
+      "more-dead-time", "wash-opens-earlier", "symmetry", "presses"]);
+  });
+
+  it("the answers of the problems are the closed forms of the chapter", () => {
+    // ruth-line: t/V = 16 + 19 V at V = 3 m3
+    expect(19 * 3 ** 2 + 16 * 3).toBe(219);
+    // dead-time-meaning
+    expect(3.0 / (300 + 200 + 1500) * 3600).toBeCloseTo(5.4, 9);
+    // no-wash-optimum: K_p = 40, B = 0, t_d = 1800 s
+    const p: PressFacts = { Kp: 40, B: 0, washOverFactor: 0 };
+    expect(optimum(p, 1800).V).toBeCloseTo(9.4868, 4);
+    expect(optimum(p, 1800).tFilt).toBeCloseTo(1800, 9);
+    // more-dead-time
+    expect(4.0 * Math.sqrt(45 / 20)).toBeCloseTo(6.0, 12);
+    // wash-opens-earlier
+    expect(Math.sqrt(0.5 / 0.9)).toBeCloseTo(0.745, 3);
+    // symmetry: beta = 1
+    expect(rateRatio(1, 0.5)).toBeCloseTo(6 / 7, 12);
+    expect(rateRatio(1, 2)).toBeCloseTo(6 / 7, 12);
+    expect(rateRatio(0, 2)).toBeCloseTo(0.8, 12);
+    // presses
+    expect(5.0e-3 * 2700 / 6.0).toBeCloseTo(2.25, 12);
   });
 });
