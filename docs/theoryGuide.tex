@@ -27028,7 +27028,11 @@ temperature factor alone (no activity model inside), and the run says which.
 The balance of stage $j$ is linear in $x_{j-1}$, $x_j$, $y_j$, $y_{j+1}$ with
 the constant-molar-overflow flows as coefficients, so the three block bands of
 the Jacobian follow from \eqref{eq:mesh-dy} without evaluating the residual;
-the summation row is $\sum_i\partial y_i/\partial(\cdot)$.  Reactive columns,
+the summation row is $\sum_i\partial y_i/\partial(\cdot)$.  This chain rule
+is written once: one function emits each term of the differentiated balance,
+for a plain stage, a split stage and the decanter's tail alike, and the three
+bands (or the dense matrix, where the decanter couples every stage) are read
+off those terms.  Reactive columns,
 columns with a Murphree efficiency below one, Henry solutes, associating or
 equation-of-state vapours and models without analytic derivatives keep the
 coloured finite differences, announced.  NRTL and UNIQUAC differentiate
