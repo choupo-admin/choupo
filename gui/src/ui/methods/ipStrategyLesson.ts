@@ -1369,27 +1369,27 @@ export const IP_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "filing-clock", steps: [6],
-    q: "A first application is filed on 2026-03-31.  On which date is it published, "
+    q: "A first application is filed on 2022-03-31.  On which date is it published, "
       + "at the 18 months of EPC Art. 93(1), when the day is clamped to the end of a "
       + "shorter month (the calculator's convention)?",
-    options: ["2027-09-29", "2027-10-01", "2027-09-30", "2027-10-31"],
+    options: ["2023-09-29", "2023-10-01", "2023-09-30", "2023-10-31"],
     correct: 2,
-    feedback: "March 2026 plus 18 months is September 2027, which has 30 days, so "
-      + "the 31st clamps to 2027-09-30.  The clamp is the calculator's convention, "
+    feedback: "March 2022 plus 18 months is September 2023, which has 30 days, so "
+      + "the 31st clamps to 2023-09-30.  The clamp is the calculator's convention, "
       + "not a rule read in a source.",
   },
   {
     id: "pct-entry", steps: [6],
-    q: "A first application is filed on 2026-08-31.  Under the calculator's "
+    q: "A first application is filed on 2022-08-31.  Under the calculator's "
       + "convention, on which dates does the national phase of a PCT application "
       + "fall due, at 30 months (PCT Art. 22(1)) and at 31 months at the "
       + "European Patent Office (EPC Rule 159(1))?",
-    options: ["2029-03-02 and 2029-03-31", "2029-02-28 and 2029-04-01",
-      "2029-03-01 and 2029-04-01", "2029-02-28 and 2029-03-31"],
+    options: ["2025-03-02 and 2025-03-31", "2025-02-28 and 2025-04-01",
+      "2025-03-01 and 2025-04-01", "2025-02-28 and 2025-03-31"],
     correct: 3,
-    feedback: "August 2026 plus 30 months is February 2029, which has 28 days, so "
-      + "the date clamps to 2029-02-28; plus 31 months is March 2029, which has 31 "
-      + "days, so 2029-03-31.",
+    feedback: "August 2022 plus 30 months is February 2025, which has 28 days, so "
+      + "the date clamps to 2025-02-28; plus 31 months is March 2025, which has 31 "
+      + "days, so 2025-03-31.",
   },
   {
     id: "exclusion-period", steps: [6],

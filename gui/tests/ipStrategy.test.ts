@@ -521,9 +521,9 @@ describe("ip-strategy: the chapter's arithmetic", () => {
 describe("ip-strategy: the numerical problems hold the answers they print", () => {
   const q = (id: string) => IP_QUIZ.find((x) => x.id === id)!;
   it("filing clock, PCT entry and exclusion period", () => {
-    expect(q("filing-clock").options[q("filing-clock").correct]).toBe(addMonths("2026-03-31", 18));
+    expect(q("filing-clock").options[q("filing-clock").correct]).toBe(addMonths("2022-03-31", 18));
     const pct = q("pct-entry").options[q("pct-entry").correct];
-    expect(pct).toBe(`${addMonths("2026-08-31", 30)} and ${addMonths("2026-08-31", 31)}`);
+    expect(pct).toBe(`${addMonths("2022-08-31", 30)} and ${addMonths("2022-08-31", 31)}`);
     expect(q("exclusion-period").options[q("exclusion-period").correct])
       .toBe(`${exclusionMonths(48, 120) / 12} years`);
   });

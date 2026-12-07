@@ -2163,19 +2163,12 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  exclusive period or a licence enters a project only through the
   //  appraisal.
   {
-    id: "ip-strategy", level: "intro", blurb: "Decide between a patent and a trade secret.",
+    id: "ip-strategy", level: "intro", blurb: "Patent, trade secret and filing timing: criteria, cases and legal limits.",
     label: "Intellectual property as competitive strategy",
     discipline: "Process design & economics", kind: "notes",
     status: "live",
     origins: ["page", "reference", "assumption"],
-    teaches: "Patent or trade secret as a decision: can it be "
-      + "reverse-engineered, can infringement be detected, how long it "
-      + "lasts against the 20-year term, what filing costs. The clock a "
-      + "filing starts (priority year, 18-month publication, the PCT's 30 "
-      + "months), IP as a weapon and its counter-moves, the Unified Patent "
-      + "Court, employee inventions, and the limits. Worked cases from "
-      + "Whittle to the reverse-osmosis membrane patents of Loeb and "
-      + "Sourirajan and Cadotte. Not legal advice.",
+    teaches: "Patent or trade secret as a decision by five criteria: reverse engineering, detectability, useful life against the 20-year term, filing and enforcement cost, staff turnover. The filing clock (priority year, 18-month publication, PCT 30 months) and the period of exclusion it leaves. IP as a weapon and its counter-moves, the Unified Patent Court, employee inventions, unlawful conduct. Cases from insufficiency of disclosure and Whittle's turbojet to the reverse-osmosis membrane patents. Not legal advice.",
     theory: "ch:economics",
   },
   //  COMMISSIONED 2026-10-31 (DEV.md 4c C191 A); the graph it draws is the

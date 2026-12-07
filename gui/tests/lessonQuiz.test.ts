@@ -432,6 +432,7 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "ip-strategy": {
     quiz: IP_QUIZ, quizName: "IP_QUIZ", lesson: IP_STEPS, lessonName: "IP_STEPS",
     file: "src/ui/methods/IpStrategyTool.tsx", tool: IpStrategyTool,
+    maxQuestions: { n: 12, why: "C535 handbook chapter: the seven questions of the earlier page keep their ids, five numerical problems on the filing clock and the salt passage are added with their answers" },
   },
   "tree-of-chemistry": {
     quiz: TREE_QUIZ, quizName: "TREE_QUIZ", lesson: TREE_STEPS, lessonName: "TREE_STEPS",
