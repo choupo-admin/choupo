@@ -955,6 +955,8 @@ IsothermalFlash::solveCore(const FlashInput&    in,
             }
         }
 
+        const int llSearchEvals = totalEvals;       // C550 S0: search count
+        int llRestartEvals = 0, llRestartRuns = 0;  // C550 S0: restart count
         if (opts.verbosity >= 3)
         {
             std::cout << "LL flash via Gibbs minimisation (Nelder-Mead, "
@@ -1199,6 +1201,7 @@ IsothermalFlash::solveCore(const FlashInput&    in,
             for (const auto& sd : seeds)
             {
                 const auto res = solver::nelderMead(gibbsObjective, sd, lo, hi, nmo);
+                llRestartEvals += res.evaluations; ++llRestartRuns;
                 scalar b2; sVector a2, b2v;
                 if (!unpack(res.x, b2, a2, b2v)) continue;
                 consider(b2, a2, b2v);
@@ -1275,6 +1278,15 @@ IsothermalFlash::solveCore(const FlashInput&    in,
             }
         }
 
+        //  C550 S0: the work of this solve, split.  Verbosity >= 4 ONLY (the
+        //  default is 3, so default logs are unchanged).
+        if (opts.verbosity >= 4)
+            std::cout << "[flash] LL work: search " << llSearchEvals
+                      << " evaluations (" << starts.size() << " starts), restart "
+                      << llRestartEvals << " evaluations (" << llRestartRuns
+                      << " runs), Newton polish " << pol.iterations
+                      << " iterations, route from incipient phase "
+                      << (viaTpd.accepted ? "used" : "not used") << "\n";
         const std::string pubMarg = marginalPublishedSentence(
             "alpha", chk.mA, chk.tmA, chk.yA,
             "beta", chk.mB, chk.tmB, chk.yB);
@@ -1738,6 +1750,7 @@ IsothermalFlash::solveCore(const FlashInput&    in,
         //  The winning start is restarted from its own point at the tight
         //  tolerances the trace-component branch below already uses, so the
         //  published split is the minimum, not where one simplex tired.
+        const int vlleSearchEvals = totalEvals;     // C550 S0: search count
         if (!bestV.empty())
         {
             solver::NMOptions np = nmo;
@@ -1769,6 +1782,12 @@ IsothermalFlash::solveCore(const FlashInput&    in,
                       << "  G(feed only)  : " << gFeed << "\n"
                       << "  ΔG = G_split - G_z: " << (bestG - gFeed) << "\n\n";
         }
+        //  C550 S0: search and polish apart.  Verbosity >= 4 ONLY.
+        if (opts.verbosity >= 4)
+            std::cout << "[flash] VLLE work: search " << vlleSearchEvals
+                      << " evaluations (" << starts.size()
+                      << " starts), polish " << (totalEvals - vlleSearchEvals)
+                      << " evaluations (5 restarts of the best start)\n";
 
         bool   tpdUnstable = false, vapourForms = false;
         bool   tpdMarginal = false;
