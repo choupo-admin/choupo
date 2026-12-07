@@ -964,7 +964,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  law, phi and Pi from a_w, deviations from the tree's measured tables
   //  (gui/src/case/electrolyteModels.ts).  25 C only, by the scope.
   {
-    id: "electrolyte-models", level: "advanced", blurb: "Davies, Pitzer and eNRTL against measured activities, and the model each solution needs.",
+    id: "electrolyte-models", level: "advanced", blurb: "Davies, Pitzer and eNRTL against measured activities; the model a solution needs.",
     label: "Activity models for aqueous electrolytes",
     discipline: "Property data & parameters", kind: "selection", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
