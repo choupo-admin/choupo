@@ -781,11 +781,13 @@ IsothermalFlash::solveCore(const FlashInput&    in,
             if (!mA && !mB) return std::string();
             std::ostringstream m;
             m << "a published liquid is marginal";
+            int cnt = 0;
             auto one = [&](const char* nm, scalar tm, const sVector& y)
             {
                 scalar sw = 0.0;
                 for (std::size_t i : act) if (i < y.size()) sw += y[i];
-                m << ": a further liquid at (";
+                m << (cnt++ ? "; and in liquid " : ": in liquid ") << nm
+                  << " a further liquid at (";
                 bool first = true;
                 for (std::size_t i : act)
                     if (i < y.size())
@@ -795,12 +797,12 @@ IsothermalFlash::solveCore(const FlashInput&    in,
                         m << thermo.comp(i).name() << " " << std::defaultfloat
                           << std::setprecision(3) << (sw > 0.0 ? y[i] / sw : y[i]);
                     }
-                m << ") from liquid " << nm << " has tm = " << std::scientific
+                m << ") has tm = " << std::scientific
                   << std::setprecision(3) << tm;
             };
             if (mA) one(nameA, tmA, yA);
             if (mB) one(nameB, tmB, yB);
-            m << ", above the refusal threshold -1.0e-3";
+            m << "; above the refusal threshold -1.0e-3";
             return m.str();
         };
         auto announceMarginalPublished = [&](const std::string& sentence)
