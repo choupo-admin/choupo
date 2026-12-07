@@ -2174,7 +2174,8 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  COMMISSIONED 2026-10-31 (DEV.md 4c C191 A); the graph it draws is the
   //  curated record data/standards/routes/ (docs/design/the-tree-of-
   //  chemistry-is-a-record.md), the architect's message is in its README.
-  //  A NOTES page with no engine run: the numbers are stoichiometric
+  //  A NOTES page; since C535 one engine run (a conversion reactor on CO2 + 3 H2)
+  //  sits beside the records.  The numbers are stoichiometric
   //  arithmetic over the records (origin `page`), every yield band is the
   //  curator's estimate (`assumption`, drawn as one, with its reason) and
   //  the IEA volumes and ammonia intensities are `reference`.
@@ -2185,28 +2186,18 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  balances chapter: the page's one equation is the element balance and
   //  the mass arithmetic built on it.
   {
-    id: "tree-of-chemistry", level: "intro", blurb: "See commodity chemicals as one tree from eleven roots.",
+    id: "tree-of-chemistry", level: "intro", blurb: "Commodity chemicals as one graph of routes from eleven roots.",
     label: "The tree of chemistry: a hundred products, eleven roots",
     discipline: "Process design & economics", kind: "notes",
     status: "live",
-    origins: ["page", "reference", "assumption"],
-    teaches: "That the commodity chemicals are one tree: seven organic roots "
-      + "(ethylene, propylene, the C4s, benzene, toluene, the xylenes, "
-      + "synthesis gas with methanol) and four inorganic ones (ammonia, "
-      + "sulfuric acid, chlorine with caustic, the nitric and phosphoric "
-      + "acids), read three ways from one graph of balanced routes: depth "
-      + "(the kilograms of each raw material behind a kilogram of PVC, phenol "
-      + "or methanol, as a band, never a point), convergence and forced "
-      + "co-production (the acetone that follows every phenol, the slate a "
-      + "cracker cannot refuse), and the tree of 2050 (hydrogen per carbon "
-      + "derived from the stoichiometry) -- and that the sustainable "
-      + "transition replaces the roots, not the leaves.  Every yield band is "
-      + "the curator's estimate and the page draws it as one.",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "Commodity chemicals as one directed graph of balanced routes from seven organic and four inorganic roots: the mass of each raw material behind a kilogram of product as a band (stoichiometric floor over the curator's yield), forced co-products from the equation, hydrogen per carbon atom derived from the stoichiometry, and the finding that the transition replaces the roots, not the leaves; one engine run (a conversion reactor on CO2 + 3 H2) sets the stoichiometry beside the records. Every yield band is the curator's estimate and is drawn as one.",
     theory: "ch:balances",
   },
   //  COMMISSIONED 2026-11-02 (DEV.md 4c C195, the architect's scope after
   //  Vitor: in the pharmaceutical industry the market is "muito influenciado
-  //  pelas patentes e pelos genericos").  A NOTES page with no engine run:
+  //  pelas patentes e pelos genericos").  A NOTES page; since C535 the engine's
+  //  appraisal of a plant with a ramp-up sits beside the market arithmetic:
   //  the volume and price per year are arithmetic on curves the student
   //  declares and can edit (origin `page`); the points a published study
   //  states (FDA 2019; EC 2009) are `reference` and every other point is

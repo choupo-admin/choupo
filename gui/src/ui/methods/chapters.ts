@@ -1780,6 +1780,24 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "units-first-thousands-and-millions": "units-of-a-series",
     "what-the-case-s-economics-reads": "production-fraction-and-design-production",
   },
+  "tree-of-chemistry": {
+    // 2026-12-07 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
+    "a-hundred-products-eleven-roots": "roots-and-routes",
+    "a-route-is-a-balanced-equation": "atom-balance-of-a-route",
+    "along-a-chain-the-bands-multiply": "chains-of-routes",
+    "check-your-understanding": "problems",
+    "convergence-and-forced-co-production": "dependants-of-a-root",
+    "convergence-what-hangs-from-a-root": "dependants-of-a-root",
+    "forced-co-production": "forced-co-products",
+    "hydrogen-per-carbon-the-currency-of-the-transition": "hydrogen-per-carbon-atom",
+    "reading-a-route": "atom-balance-of-a-route",
+    "the-eleven-roots-and-how-much-hangs-from-each": "roots-and-routes",
+    "the-roots-replaced": "replacement-of-a-root",
+    "the-transition-replaces-the-roots-not-the-leaves": "replacement-of-a-root",
+    "view-1-depth-from-a-product-back-to-its-roots": "roots-and-routes",
+    "view-2-convergence-and-forced-co-production": "dependants-of-a-root",
+    "view-3-the-tree-of-2050-the-roots-replaced": "replacement-of-a-root",
+  },
 };
 
 /** The renamed keys of one tool (old -> new); empty for a tool that renamed none. */
