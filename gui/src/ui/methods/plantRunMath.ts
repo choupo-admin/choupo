@@ -128,9 +128,9 @@ export const ENGINE_FACTS = {
 /** Things the engine does NOT have, each stated with the search that showed it. */
 export const ENGINE_ABSENCES: readonly { id: string; says: string }[] = [
   { id: "itemised",
-    says: "Choupo has no itemised cost of production (supervision, maintenance, overhead, administration, selling, research as separate lines): COM_d is Turton's three-term form." },
+    says: "The engine's cost of manufacture is Turton's three-term form COM_d; the itemised lines (supervision, maintenance, overhead, administration, selling, research) are the chapter's own arithmetic." },
   { id: "classes",
-    says: "Choupo has no depreciation by asset class; straight line over one life is the only method." },
+    says: "Depreciation by asset class is the chapter's own arithmetic; the engine's method is straight line over one life." },
 ];
 
 // ---- the factor ranges, and the book each is read from ----------------------
@@ -148,8 +148,8 @@ export interface FactorRange {
   source: string;
 }
 
-const PTW = "Peters, Timmerhaus & West (2003), Plant Design and Economics for Chemical Engineers, 5th ed., ch. 6, tabulates this factor; Towler & Sinnott, Chemical Engineering Design, ch. 8, and Turton et al., Analysis, Synthesis and Design of Chemical Processes, ch. 8, treat the cost of production too. Read it there and declare your value with that source";
-const NONE = "declare it with your own source";
+const PTW = "Peters, Timmerhaus & West (2003), Plant Design and Economics for Chemical Engineers, 5th ed., ch. 6, tabulates this factor; Towler & Sinnott, Chemical Engineering Design, ch. 8, and Turton et al., Analysis, Synthesis and Design of Chemical Processes, ch. 8, treat the cost of production too. The value is read there and declared with that source";
+const NONE = "declare it with its own source";
 
 //  NO RANGE IS SHIPPED (commander's rule, 2026-11-03): a range cited to a book
 //  and recalled, not checked against it, would turn "unsourced" into "falsely
@@ -172,7 +172,7 @@ export const RANGES: readonly FactorRange[] = [
   { key: "insurance", label: "Insurance", basis: "fixed capital",
     lo: null, hi: null, start: 0.007, source: PTW },
   { key: "royalty", label: "Royalties", basis: "sales (this page; the book states it on the cost of production)",
-    lo: null, hi: null, start: 0, source: "the licence you hold; " + NONE },
+    lo: null, hi: null, start: 0, source: "the licence held; " + NONE },
   { key: "admin", label: "Administration", basis: "labour + supervision + maintenance",
     lo: null, hi: null, start: 0.15, source: PTW },
   { key: "selling", label: "Distribution and selling", basis: "cost of production",

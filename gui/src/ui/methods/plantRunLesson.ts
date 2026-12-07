@@ -12,45 +12,48 @@
     Required legal notices:  see NOTICE
 \*---------------------------------------------------------------------------*/
 
+
 /*---------------------------------------------------------------------------*\
-  What a plant costs to run, and when it pays -- the lesson
-  (commission C212, item B).
+  Operating cost, cash flow and break-even of a plant -- the chapter, as DATA
+  (commission C212, item B; a handbook chapter since C535).  Pinned by
+  tests/plantRun.test.ts.
 
-  THE TASK, in one sentence (CLAUDE.md section 10): a student who has the
-  mass and energy balance of a plant, and an investment, must be able to turn
-  them into a cost of production, a cash flow and a verdict -- and know, line
-  by line, which factor is theirs to declare, which book tabulates it,
-  and which part Choupo computes and which part it does not.
-
-  Written in our own words from open or primary sources; nothing is taken
-  from lecture material.  The plant is an illustration and so is every
-  number that is not an engine line with its file and line.
+  SOURCES.  The relations are those the engine evaluates
+  (src/postProcessing/EconomicsPass.cpp, `appraise` and the break-even block),
+  in the form its run prints them; the engine's own output cites Turton et al.
+  (Analysis, Synthesis and Design of Chemical Processes, 5th ed.) Eq. 7.5 for
+  the fixed capital and Eq. 8.1 for COM_d.  The factors of the itemised cost
+  are pointers to Peters, Timmerhaus & West (Plant Design and Economics for
+  Chemical Engineers, 5th ed., 2003, ch. 6): a factor is declared with its
+  source, and the chapter ships no range of its own.  The illustrative plant of
+  the sections and every number not marked as the engine's are round numbers.
 \*---------------------------------------------------------------------------*/
 
 import type { LessonLimit, LessonStep } from "./lessonStep.js";
 import type { QuizQuestion } from "./lessonQuiz.js";
 
+export const PLANT_RUN_OPENING =
+  "The annual cost of manufacture of a plant, \\(K\\), together with the revenue \\(R\\), gives the taxable income and the cash flow \\(\\mathrm{CF}_j\\) of each year \\(j\\); "
+  + "discounted at the rate \\(i\\), the flows sum to the net present value, \\(\\mathrm{NPV}=\\sum_j \\mathrm{CF}_j(1+i)^{-j}\\). "
+  + "The internal rate of return is the rate at which the NPV is zero, the discounted payback is the year at which the running sum of discounted flows reaches zero, "
+  + "and a break-even is the fraction of the capacity, or the selling price, at which the appraisal returns zero. "
+  + "The figure below is the engine's appraisal of one spray-drying plant: its cash flow and the running sum of its discounted flows. "
+  + "The sections that follow give the cost of manufacture, the operating labour, depreciation, the cash flow, the break-even, the one-at-a-time sensitivity "
+  + "and the arithmetic of price levels. Every number is the engine's run, this chapter's arithmetic on it, a reference, or a value set by the reader, and is marked as such.";
+
 export const PLANT_RUN_STEPS: readonly LessonStep[] = [
   {
     n: 1,
-    title: "The cost of production, line by line, and Choupo's three-term version of it",
-    body: "The cost of production is what it costs to make the product for "
-      + "a year, before the plant is paid for. It is built in four groups: "
-      + "direct costs (what changes with the quantity made and with the "
-      + "crew: raw materials, which come from the mass balance and never "
-      + "from a percentage; labour; supervision; utilities; maintenance; "
-      + "operating supplies; royalties; catalysts and solvents; laboratory), "
-      + "indirect costs (the plant overhead), fixed costs (depreciation, "
-      + "local taxes, insurance, rent) and general expenses (administration, "
-      + "distribution and selling, research), with the cost of borrowing "
-      + "added at the end. Each line outside the mass balance is a factor "
-      + "times a base, and the factor is yours: the table points to the "
-      + "book that tabulates it (a pointer, not a number: read it there and "
-      + "declare your value with that source). Choupo does it in three terms: a fraction of the "
-      + "fixed capital, a multiple of the labour bill and a multiple of the "
-      + "bills for materials and utilities (Turton's form). The two are "
-      + "set side by side on one plant below, and the difference is "
-      + "explained term by term; it is not an error in either.",
+    title: "Cost of manufacture: the itemised sum and the three-term form",
+    body: "The cost of manufacture is what is paid to make the product for a year, before the plant itself is paid for. It is grouped as direct costs "
+      + "(raw materials, which follow from the mass balance and the price and never from a percentage; labour; supervision; utilities; maintenance; operating "
+      + "supplies; royalties; catalysts and solvents; laboratory), indirect costs (the plant overhead), fixed costs (depreciation, local taxes, insurance, rent) "
+      + "and general expenses (administration, distribution and selling, research); the cost of borrowing is added at the end. Every line outside the mass balance "
+      + "is a factor times a base, and the factor is declared with its source: the table in Example 2 gives, for each, the book that tabulates it (Peters, "
+      + "Timmerhaus & West, 2003, ch. 6) and no value. Selling and research are fractions of the cost itself, \\(T=A+sT+rT\\), so \\(T\\) is solved, not summed. "
+      + "As the engine evaluates it, the cost of manufacture without depreciation has three terms, a fraction of the fixed capital, a multiple of the labour bill "
+      + "and a multiple of the bills of materials and utilities (Turton et al., Eq. 8.1). The two forms group the same bills differently, and the difference is "
+      + "read term by term. The engine sets the waste-treatment term to zero and says so in its run.",
     formula: String.raw`T=\frac{A}{1-s-r}\qquad \mathrm{COM}_d=0.180\,I+2.73\,C_{OL}+1.23\,(C_{RM}+C_{UT}+C_{WT})`,
     where: [
       { sym: "T", means: "cost of production: every line below, depreciation included, financing not", unit: "million EUR per year" },
@@ -64,23 +67,21 @@ export const PLANT_RUN_STEPS: readonly LessonStep[] = [
       { sym: "C_{UT}", means: "cost of utilities", unit: "million EUR per year" },
       { sym: "C_{WT}", means: "cost of waste treatment; the engine sets it to zero", unit: "million EUR per year" },
     ],
+    derivation: [
+      { step: "Selling and research are charged as fractions of the cost itself", eq: String.raw`T=A+sT+rT` },
+      { step: "Solving for T", eq: String.raw`T=\frac{A}{1-s-r}` },
+    ],
   },
   {
     n: 2,
-    title: "Labour by shifts: operators on duty are not operators on the payroll",
-    body: "A post that must be staffed during every hour the plant runs "
-      + "needs more than one person, because a person works about 1960 h a "
-      + "year (49 weeks of 40 h in the engine's default) and the post has "
-      + "to be covered for the hours the plant works. The post is staffed "
-      + "for the shifts you choose: one shift a day, two, or three, on the "
-      + "days a year the plant operates. Divide the hours the post is "
-      + "covered by the hours one person works and round the crew up. "
-      + "Round the clock, 8760 h, that is 4.47 people per post; Choupo "
-      + "uses 4.5 for every plant, and applies it to the operators per "
-      + "shift from Turton's correlation or from a crew you declare. The "
-      + "wage is the loaded cost of an hour paid, so the labour bill is the "
-      + "crew times the wage times the hours paid.",
-    formula: String.raw`H_{post}=n_{s}\,h_{s}\,D\qquad N_{hired}=\left\lceil N_{shift}\,\frac{H_{post}}{H_{op}}\right\rceil\qquad C_{OL}=N_{hired}\,w\,H_{op}`,
+    title: "Operating labour: crew from shifts and hours",
+    body: "A post that must be staffed during every hour the plant runs needs more than one person, because one person is paid for about 1960 h a year "
+      + "(49 weeks of 40 h, the engine's default). The post is staffed for the shifts worked on the days the plant operates; the hours of the post divided by "
+      + "the hours of one person, rounded up, give the people per post. Round the clock, 8760 h, that is 4.47 per post; the engine takes 4.5 for every plant. "
+      + "As the engine evaluates it, the operators per shift are Turton's correlation in the number of particulate-solids steps \\(P\\) and of non-particulate "
+      + "processing steps \\(N_{np}\\) (or a crew declared in the case), the positions are 4.5 times that number, and the labour bill is the positions times the "
+      + "loaded wage times the paid hours. The wage is the cost of an hour paid.",
+    formula: String.raw`H_{post}=n_{s}\,h_{s}\,D\qquad N_{hired}=\left\lceil N_{shift}\,\frac{H_{post}}{H_{op}}\right\rceil\qquad C_{OL}=N_{hired}\,w\,H_{op}\qquad N_{OL}=\left(6.29+31.7\,P^{2}+0.23\,N_{np}\right)^{1/2}`,
     where: [
       { sym: "H_{post}", means: "hours a year a post must be staffed", unit: "hour per year" },
       { sym: "n_{s}", means: "shifts worked per day" },
@@ -90,24 +91,22 @@ export const PLANT_RUN_STEPS: readonly LessonStep[] = [
       { sym: "N_{shift}", means: "operators needed on duty during a shift" },
       { sym: "H_{op}", means: "hours one operator is paid for in a year", unit: "hour per year" },
       { sym: "w", means: "loaded wage per hour paid", unit: "EUR per hour" },
+      { sym: "C_{OL}", means: "cost of operating labour", unit: "EUR per year" },
+      { sym: "N_{OL}", means: "operators per shift from Turton's correlation, as the engine prints it" },
+      { sym: "P", means: "particulate-solids processing steps" },
+      { sym: "N_{np}", means: "non-particulate processing steps, a value the case declares (default 7 in the engine)" },
     ],
   },
   {
     n: 3,
-    title: "Depreciation by asset class, against one straight line",
-    body: "Depreciation is not a payment; it is the part of the cost of "
-      + "the plant the tax rules let you charge to each year. Charged to "
-      + "the year, it lowers the taxable income, so it saves tax, and the "
-      + "cash flow gets the depreciation back. Different assets are "
-      + "written off over different lives: engineering and start-up in a "
-      + "few years, equipment in about ten, buildings in decades, and the "
-      + "last two may keep a residual value. The lives and the residuals "
-      + "are set by the tax rules of the country and the year; the page "
-      + "gives illustrations, and you declare yours. Writing the whole plant "
-      + "off over one life, as Choupo does, is simpler and changes when the "
-      + "tax is saved, not the total: the sooner the shield, the more it "
-      + "is worth at a positive discount rate. Choupo has straight line "
-      + "only; any other word is announced and straight line is used.",
+    title: "Depreciation: straight line and asset classes",
+    body: "Depreciation is not a payment. It is the part of the cost of the plant that the tax rules allow to be charged to each year; charged to the year it "
+      + "lowers the taxable income, and the cash flow takes the depreciation back because it was never paid. Different assets are written off over different "
+      + "lives (engineering and start-up in a few years, equipment in about ten, buildings in decades, the last two possibly with a residual value), set by the "
+      + "tax rules of a country and a year. Writing the whole plant off over one life changes when the tax is saved and not the total: the sooner the shield, "
+      + "the larger its present value at a positive discount rate. As the engine evaluates it, depreciation is the fixed capital over one depreciable life, "
+      + "straight line, charged in the years up to that life (which may be shorter than the project life); any other method named in a case is announced as not "
+      + "implemented and straight line is used.",
     formula: String.raw`d_{j}=\sum_{k}\frac{I_{k}\,(1-\rho_{k})}{L_{k}}\;[\,j\le L_{k}\,]\qquad \mathrm{PV}_{shield}=\sum_{j}\frac{t\,d_{j}}{(1+i)^{j}}`,
     where: [
       { sym: "d_{j}", means: "depreciation charged in year j", unit: "million EUR per year" },
@@ -123,107 +122,102 @@ export const PLANT_RUN_STEPS: readonly LessonStep[] = [
   },
   {
     n: 4,
-    title: "Fixed and variable costs, and the capacity at which the plant breaks even",
-    body: "Some costs do not move with the quantity made (the crew, the "
-      + "maintenance, the depreciation, the taxes); others do (raw "
-      + "materials, utilities, catalysts, a royalty on sales). Draw sales "
-      + "and the total cost against the fraction of the capacity that is "
-      + "sold: the lines cross at the break-even capacity, the fraction "
-      + "below which the plant loses money. There are three of them and "
-      + "they are not the same number: on the total cost with depreciation "
-      + "(accounting), on the cash cost without it (cash), and the fraction "
-      + "at which the NPV is zero. Quote which. The last one must use the "
-      + "same revenue and costs as the NPV (this is class 2 of the page on "
-      + "ways an economics goes wrong): put the break-even back in the NPV "
-      + "and it must return zero, which the page does. Choupo computes both "
-      + "when the case declares `breakEven {}`: the operating one, with the "
-      + "fixed and variable costs it used printed, and the NPV one, found by "
-      + "pricing the same appraisal again; it ships no verdict.",
-    formula: String.raw`x^{*}=\frac{F}{S-V}\qquad F=C(0)\qquad V=C(1)-C(0)`,
+    title: "Cash flow, net present value, internal rate of return and payback",
+    body: "In each operating year the revenue less the cost of manufacture and the depreciation is the taxable income; tax is charged on it; the depreciation, "
+      + "which was not paid, is added back. The capital goes out before the first year and the working capital at start-up; the working capital, and the "
+      + "salvage after tax, return in the last year. Discounting every flow to the start-up instant and summing gives the NPV; the rate at which it is zero is "
+      + "the IRR; the discounted payback is the year in which the running sum of the discounted flows turns positive. The discount rate is declared: it can be "
+      + "built from components (a risk-free rate and a premium) that multiply and do not add, and in current prices inflation is a further factor. "
+      + "As the engine evaluates it, year 0 is the end of construction; capital leaves at the end of each construction year in the declared fractions of the "
+      + "fixed capital, so an outflow at \\(j<0\\) is compounded to start-up by the same factor \\((1+i)^{-j}\\); the working capital is invested in full at year 0; "
+      + "a loss year's tax is a credit unless the case declares otherwise; a ramp-up, a start-up cost and a royalty window enter the year they belong to; a loan "
+      + "changes the equity view and leaves the project NPV unchanged.",
+    formula: String.raw`\mathrm{CF}_{j}=(R_{j}-K_{j}-d_{j})(1-t)+d_{j}\qquad \mathrm{NPV}=\sum_{j=-N_c+1}^{n}\frac{\mathrm{CF}_{j}}{(1+i)^{j}}\qquad \mathrm{CF}_{n}\mathrel{+}=W+\sigma\,I\,(1-t)\qquad 1+i=(1+T_{1})(1+T_{2})`,
     where: [
-      { sym: "x^{*}", means: "break-even capacity: the fraction of the design production at which sales equal the total cost" },
-      { sym: "F", means: "the part of the total cost that does not move with the quantity: the cost at zero sales", unit: "million EUR per year" },
-      { sym: "S", means: "sales at full capacity", unit: "million EUR per year" },
-      { sym: "V", means: "the part of the total cost that grows from zero to full capacity", unit: "million EUR per year" },
-      { sym: "C(x)", means: "total cost of production when a fraction x of the capacity is sold", unit: "million EUR per year" },
+      { sym: "\\mathrm{CF}_{j}", means: "after-tax cash flow of year j; negative for the capital outflows of the construction years j <= 0", unit: "million EUR per year" },
+      { sym: "R_{j}", means: "revenue of operating year j", unit: "million EUR per year" },
+      { sym: "K_{j}", means: "cost of manufacture of year j, without depreciation and financing (royalty and start-up cost included)", unit: "million EUR per year" },
+      { sym: "d_{j}", means: "depreciation charged in year j", unit: "million EUR per year" },
+      { sym: "t", means: "tax rate on taxable income" },
+      { sym: "\\mathrm{NPV}", means: "net present value at the discount rate, referred to start-up", unit: "million EUR" },
+      { sym: "N_c", means: "years of construction" },
+      { sym: "n", means: "project life", unit: "year" },
+      { sym: "i", means: "discount rate" },
+      { sym: "W", means: "working capital, invested at start-up and recovered at the end", unit: "million EUR" },
+      { sym: "\\sigma", means: "salvage value recovered at the end, as a fraction of the fixed capital" },
+      { sym: "I", means: "fixed capital investment", unit: "million EUR" },
+      { sym: "T_{1}", means: "first component of the discount rate, for example the risk-free rate" },
+      { sym: "T_{2}", means: "second component, for example the risk premium; inflation when the flows are in current prices" },
+    ],
+    derivation: [
+      { step: "Taxable income of year j: revenue less cost less depreciation", eq: String.raw`G_{j}=R_{j}-K_{j}-d_{j}` },
+      { step: "Profit after tax at rate t; depreciation, never paid, is added back", eq: String.raw`\mathrm{CF}_{j}=G_{j}(1-t)+d_{j}=(R_{j}-K_{j})(1-t)+t\,d_{j}` },
+      { step: "Each flow is brought to start-up by (1 + i) to the power of minus its year", eq: String.raw`\mathrm{NPV}=\sum_{j}\mathrm{CF}_{j}\,(1+i)^{-j}` },
     ],
   },
   {
     n: 5,
-    title: "The cash flow, the discount rate, and what NPV, IRR and payback say",
-    body: "Each year: sales less the cost of production is the gross "
-      + "profit; tax is charged on what is left after depreciation; "
-      + "depreciation, which was never paid, comes back; the investment and "
-      + "the working capital go out at the start and the working capital "
-      + "(and, taxed, the salvage) return at the end. Discount each year to "
-      + "now: the sum is the NPV, the discount rate at which it is zero is "
-      + "the IRR, and the discounted payback is the year in which the "
-      + "running total of discounted flows turns positive. The discount "
-      + "rate is yours: it can be built from a risk-free component and a "
-      + "risk premium, and the components multiply, not add; if the flows "
-      + "are in current prices, inflation is a component too, and if they "
-      + "are in constant prices it is not. This is what Choupo's appraisal "
-      + "computes (it has more besides: a construction schedule, a ramp-up "
-      + "and financing).",
-    formula: String.raw`C_{j}=(S-K-d_{j})(1-t)+d_{j}\qquad \mathrm{NPV}=-(I+W)+\sum_{j=1}^{n}\frac{C_{j}}{(1+i)^{j}}+\frac{W+\sigma\,I\,(1-t)}{(1+i)^{n}}\qquad 1+i=(1+T_{1})(1+T_{2})`,
+    title: "Break-even: the operating, NPV and price answers",
+    body: "Some costs do not move with the quantity made (the crew, maintenance, depreciation, taxes); others do (raw materials, utilities, catalysts, a royalty on "
+      + "sales). Sales and total cost drawn against the fraction of the capacity sold cross at the operating break-even, the fraction below which the plant loses "
+      + "money. Three break-evens exist and they differ: the operating one on the total cost, the one at which the NPV is zero for the fraction of the "
+      + "capacity sold, and the one at which the NPV is zero for the selling price. The last two use the same revenue and costs as the NPV, so putting the "
+      + "break-even back into the appraisal must return zero. As the engine evaluates it, with a `breakEven {}` block declared, the fixed part is "
+      + "\\(F=0.180\\,I+2.73\\,C_{OL}+d\\) and the variable part \\(V=1.23\\,(C_{RM}+C_{UT}+C_{WT})\\) at full production, with the revenue net of a royalty on sales; "
+      + "the start-up cost, the ramp-up, the tax and the capital charge are outside the operating answer. The NPV answer and the price answer are found by "
+      + "pricing the appraisal again with only that quantity moved. Because the NPV is linear in the selling price, the price answer follows from two appraisals.",
+    formula: String.raw`x^{*}=\frac{F}{S-V}\qquad F=C(0)\qquad V=C(1)-C(0)\qquad p^{*}=p-\frac{\mathrm{NPV}}{b}`,
     where: [
-      { sym: "C_{j}", means: "after-tax cash flow of operating year j", unit: "million EUR per year" },
-      { sym: "S", means: "sales of the year", unit: "million EUR per year" },
-      { sym: "K", means: "cash cost of production of the year: the cost without depreciation and financing", unit: "million EUR per year" },
-      { sym: "d_{j}", means: "depreciation charged in year j", unit: "million EUR per year" },
-      { sym: "t", means: "tax rate on taxable income" },
-      { sym: "\\mathrm{NPV}", means: "net present value at the discount rate", unit: "million EUR" },
-      { sym: "I", means: "fixed capital investment, paid at year 0", unit: "million EUR" },
-      { sym: "W", means: "working capital, paid at year 0 and recovered at the end", unit: "million EUR" },
-      { sym: "n", means: "project life", unit: "year" },
-      { sym: "i", means: "discount rate" },
-      { sym: "\\sigma", means: "salvage value recovered at the end, as a fraction of the fixed capital" },
-      { sym: "T_{1}", means: "first component of the discount rate, for example the risk-free rate" },
-      { sym: "T_{2}", means: "second component, for example the risk premium; inflation when the flows are in current prices" },
+      { sym: "x^{*}", means: "operating break-even: the fraction of the design production at which sales equal the total cost" },
+      { sym: "F", means: "the part of the total cost that does not move with the quantity: the cost at zero sales", unit: "million EUR per year" },
+      { sym: "S", means: "sales at full capacity", unit: "million EUR per year" },
+      { sym: "V", means: "the part of the total cost that grows from zero to full capacity", unit: "million EUR per year" },
+      { sym: "C(x)", means: "total cost of production when a fraction x of the capacity is sold", unit: "million EUR per year" },
+      { sym: "p^{*}", means: "selling price at which the NPV is zero, every other input held", unit: "EUR per kg" },
+      { sym: "p", means: "declared selling price", unit: "EUR per kg" },
+      { sym: "\\mathrm{NPV}", means: "net present value at the price p", unit: "million EUR" },
+      { sym: "b", means: "change of the NPV per unit of selling price; constant, because the NPV is linear in the price", unit: "million EUR per (EUR per kg)" },
+    ],
+    derivation: [
+      { step: "Total cost at the fraction x is linear in x; sales are proportional to x", eq: String.raw`C(x)=F+V\,x\qquad \text{sales}=S\,x` },
+      { step: "Sales equal cost where", eq: String.raw`S\,x^{*}=F+V\,x^{*}\;\Rightarrow\;x^{*}=\frac{F}{S-V}` },
+      { step: "NPV linear in p: NPV(p) = a + b p, zero at p*", eq: String.raw`a+b\,p^{*}=0\;\Rightarrow\;p^{*}=p-\frac{\mathrm{NPV}}{b}` },
     ],
   },
   {
     n: 6,
-    title: "Sensitivity: which input moves the answer, and by how much per cent",
-    body: "Move one input at a time by the same relative amount, say "
-      + "10 %, and read the NPV at each end: the bars, sorted, are the "
-      + "tornado. The elasticity puts the bars in one unit: the relative "
-      + "change of the NPV for a relative change of the input, so that "
-      + "inputs of different kinds (a price, a capital, a rate) can be "
-      + "ranked together. Look first at the cost inputs that are "
-      + "about a tenth of the cost of production or more; a factor that is "
-      + "two per cent of the cost cannot decide the project however hard "
-      + "it is argued about. Choupo's `sensitivity {}` block does the same "
-      + "one-at-a-time calculation on the inputs the case declares. It "
-      + "attaches no probability to any input and is not an uncertainty "
-      + "analysis, and neither is this page: inputs move together in "
-      + "reality, and a tornado does not.",
-    formula: String.raw`E_{x}=\frac{\mathrm{NPV}(x_{0}(1+\delta))-\mathrm{NPV}(x_{0}(1-\delta))}{2\,\delta\;\mathrm{NPV}(x_{0})}`,
+    title: "Sensitivity: one input at a time",
+    body: "One input is moved at a time by the same relative amount, for example 10 %, and the NPV is read at each end; the bars, sorted, form the tornado. "
+      + "The elasticity puts the bars in one unit, the relative change of the NPV for a relative change of the input, so that inputs of different kinds (a price, "
+      + "a capital, a rate) are ranked together. A cost input of about a tenth of the cost of production or more can decide a project; one of two per cent "
+      + "cannot. For the selling price the elasticity follows from the break-even price alone: the NPV is linear in the price and zero at \\(p^{*}\\), so "
+      + "\\(E_p=p/(p-p^{*})\\). As the engine evaluates it, a `sensitivity {}` block moves the declared inputs one at a time on the converged flowsheet, through the "
+      + "same cash-flow arithmetic, and publishes the inputs in order of the NPV swing. The block attaches no probability to any end and is not an uncertainty "
+      + "analysis; inputs move together in reality and a tornado does not.",
+    formula: String.raw`E_{x}=\frac{\mathrm{NPV}(x_{0}(1+\delta))-\mathrm{NPV}(x_{0}(1-\delta))}{2\,\delta\;\mathrm{NPV}(x_{0})}\qquad E_{p}=\frac{p}{p-p^{*}}`,
     where: [
       { sym: "E_{x}", means: "elasticity of the NPV to the input x: per cent of NPV per per cent of x" },
       { sym: "x_{0}", means: "the value of the input in the base case" },
       { sym: "\\delta", means: "the relative step, for example 0.10 for 10 %" },
       { sym: "\\mathrm{NPV}(x)", means: "net present value when the input has the value x and everything else is as in the base case", unit: "million EUR" },
+      { sym: "E_{p}", means: "elasticity of the NPV to the selling price" },
+      { sym: "p", means: "selling price in the base case", unit: "EUR per kg" },
+      { sym: "p^{*}", means: "selling price at which the NPV is zero", unit: "EUR per kg" },
+    ],
+    derivation: [
+      { step: "NPV linear in p and zero at p*", eq: String.raw`\mathrm{NPV}(p)=b\,(p-p^{*})` },
+      { step: "Elasticity (p / NPV) times the slope b", eq: String.raw`E_{p}=\frac{p}{b\,(p-p^{*})}\,b=\frac{p}{p-p^{*}}` },
     ],
   },
   {
     n: 7,
-    title: "The market arithmetic that feeds the price and the volume",
-    body: "A price or a cost quoted for another year must be brought to "
-      + "the price level of the year of the analysis before it is used: "
-      + "multiply by the ratio of a price index now to the index in the "
-      + "year of the quotation (for equipment, a plant-cost index; the "
-      + "page does not give one, you declare yours with its source). A "
-      + "figure in another currency is multiplied by a rate you declare "
-      + "and date. The market a plant can supply is first estimated from "
-      + "apparent consumption, production plus imports minus exports; "
-      + "customs data are often FOB (free on board, at the exporter's "
-      + "port) and the buyer pays CIF (cost, insurance, freight), so the "
-      + "uplift for freight and insurance, which you declare, is added "
-      + "before comparing with a delivered price. The unit gross margin, "
-      + "the price less the raw-material cost per unit, is the first "
-      + "check that a product is worth making at all. For the volume "
-      + "forecast itself, see the demand-forecast page.",
+    title: "Price levels, currency and market arithmetic",
+    body: "A price or a cost quoted for another year is brought to the price level of the year of the analysis by the ratio of a price index now to the index "
+      + "in the year of the quotation (for equipment, a plant-cost index declared with its source). A figure in another currency is multiplied by a declared, dated "
+      + "rate. The market a plant can supply is first estimated from the apparent consumption, production plus imports minus exports; customs data are often "
+      + "FOB (free on board, at the exporter's port) and the buyer pays CIF (cost, insurance, freight), so a declared uplift for freight and insurance is added "
+      + "before a comparison with a delivered price. The unit gross margin, the price less the raw-material cost per unit, is the first check that a product "
+      + "is worth making. The volume forecast is the subject of the demand-forecast chapter.",
     formula: String.raw`P_{now}=P_{x}\,\frac{J_{now}}{J_{x}}\qquad A=Q+M-X\qquad P_{CIF}=P_{FOB}\,(1+\phi+\nu)\qquad g=p-\frac{C_{RM}}{N}`,
     where: [
       { sym: "P_{now}", means: "a price or cost brought to the price level of the year of the analysis" },
@@ -244,18 +238,6 @@ export const PLANT_RUN_STEPS: readonly LessonStep[] = [
       { sym: "N", means: "units sold in the year", unit: "unit per year" },
     ],
   },
-  {
-    n: 8,
-    title: "What this page does not say",
-    body: "It is not financial or legal advice. The plant, its prices, its "
-      + "wages, its tax rate and its discount rate are round numbers that "
-      + "show the arithmetic; they are not a market study, a quotation or "
-      + "a Choupo run. A factor's starting value is an illustration, not the value of a typical "
-      + "chemical plant and says nothing about yours. A one-at-a-time "
-      + "sensitivity is not a measure of risk. The itemised cost is not "
-      + "what Choupo computes, and the two are shown side by side on "
-      + "purpose, so that you can see what each includes.",
-  },
 ];
 
 export const PLANT_RUN_QUIZ: readonly QuizQuestion[] = [
@@ -265,13 +247,12 @@ export const PLANT_RUN_QUIZ: readonly QuizQuestion[] = [
     options: [
       "6, the number on duty in a shift",
       "18, three crews of six",
-      "25: the posts are staffed 7920 h a year, 7920/1960 = 4.04 people per post, 6 x 4.04 = 24.2, rounded up",
       "36, to cover sickness",
+      "25: the posts are staffed 7920 h a year, 7920/1960 = 4.04 people per post, 6 x 4.04 = 24.2, rounded up",
     ],
-    correct: 2,
-    feedback: "The crew follows from the hours a post must be covered and the "
-      + "hours one person works, not from the number of shifts. Round the "
-      + "clock, 8760 h, it would be 4.47 per post; Choupo uses 4.5.",
+    correct: 3,
+    feedback: "The crew follows from the hours a post must be covered and the hours one person works, not from the number of shifts. Round the clock, "
+      + "8760 h, it would be 4.47 per post; the engine takes 4.5.",
     steps: [2],
     origins: ["assumption"],
   },
@@ -280,15 +261,13 @@ export const PLANT_RUN_QUIZ: readonly QuizQuestion[] = [
     q: "The itemised cost without depreciation and the engine's COM_d come out 6 million apart on the same plant. What is the right conclusion?",
     options: [
       "One of them has an error and must be corrected",
-      "They group the same bills differently: the engine charges a fixed fraction of the capital, multiples of the labour and of the bills, and has no waste term; the difference is read term by term",
       "The itemised one is always the larger",
       "COM_d includes depreciation and the itemised one does not",
+      "They group the same bills differently: the engine charges a fixed fraction of the capital, multiples of the labour and of the bills, and has no waste term; the difference is read term by term",
     ],
-    correct: 1,
-    feedback: "COM_d is 0.180 I + 2.73 C_OL + 1.23 (C_RM + C_UT + C_WT) and "
-      + "excludes depreciation; the factors stand for what the itemised "
-      + "lines add up to on a typical plant. Neither is more correct; the "
-      + "page shows each term of one against the group of lines it stands for.",
+    correct: 3,
+    feedback: "COM_d is 0.180 I + 2.73 C_OL + 1.23 (C_RM + C_UT + C_WT) and excludes depreciation; the factors stand for what the itemised lines add up to on a "
+      + "typical plant. Neither is more correct; Example 2 sets each term of one against the group of lines it stands for.",
     steps: [1],
   },
   {
@@ -301,99 +280,69 @@ export const PLANT_RUN_QUIZ: readonly QuizQuestion[] = [
       "The NPV before tax changes",
     ],
     correct: 2,
-    feedback: "Depreciation moves tax between years. Money saved earlier is "
-      + "worth more, so the order matters at i > 0. Choupo writes the whole "
-      + "plant off over one life, straight line.",
+    feedback: "Depreciation moves tax between years. Money saved earlier is worth more, so the order matters at i > 0. The engine writes the whole plant off "
+      + "over one life, straight line.",
     steps: [3],
-  },
-  {
-    id: "break-even-npv",
-    q: "A report finds a break-even capacity of 40 % but the plant is just break-even in NPV at 61 %. Which is the more likely reason?",
-    options: [
-      "The NPV is wrong",
-      "The 40 % is on cash cost without depreciation, or on another revenue; the NPV break-even carries the capital and the time value",
-      "Break-even capacities are always lower than 61 %",
-      "Tax makes the NPV break-even lower",
-    ],
-    correct: 1,
-    feedback: "Quote which break-even is meant. The accounting one includes "
-      + "depreciation, the cash one does not, and the NPV one also pays for "
-      + "the capital at the discount rate. Put any of them back in the cash "
-      + "flow it came from: only the last one returns an NPV of zero.",
-    steps: [4],
-  },
-  {
-    id: "rate-composition",
-    q: "A risk-free component of 3 % and a risk premium of 6 % give a discount rate of what?",
-    options: [
-      "9 %, the sum",
-      "9.18 %, since 1.03 x 1.06 - 1 = 0.0918",
-      "18 %, the product of the percentages",
-      "3 %, the lower",
-    ],
-    correct: 1,
-    feedback: "The components multiply: (1 + T1)(1 + T2) = 1 + i. With flows "
-      + "in current prices inflation is one more factor; in constant prices "
-      + "it is left out.",
-    steps: [5],
-    origins: ["assumption"],
-  },
-  {
-    id: "elasticity",
-    q: "An elasticity of NPV to the selling price of 5 and to the fixed capital of -1.6 means what?",
-    options: [
-      "The capital matters more than the price",
-      "A 1 % rise in the price raises the NPV by about 5 %, a 1 % rise in the capital lowers it by about 1.6 %; the price is the bigger lever for this plant",
-      "Both are errors, elasticities lie between -1 and 1",
-      "The NPV is 5 million",
-    ],
-    correct: 1,
-    feedback: "Elasticity is the per cent change of the NPV per per cent "
-      + "change of the input. It is not a probability and not a size of "
-      + "uncertainty: a lever can be large and still well known.",
-    steps: [6],
   },
   {
     id: "index",
     q: "A cost of 10 in a year when the index was 400 is brought to a year when it is 500. What is the new cost?",
-    options: ["8", "12.5", "10", "50"],
-    correct: 1,
-    feedback: "cost x index_now / index_then = 10 x 500/400 = 12.5. Using "
-      + "the ratio the wrong way round lowers a cost that has risen.",
+    options: ["8", "10", "12.5", "50"],
+    correct: 2,
+    feedback: "cost x index_now / index_then = 10 x 500/400 = 12.5. The ratio the wrong way round lowers a cost that has risen.",
     steps: [7],
+  },
+  {
+    id: "npv-small",
+    q: "A project spends 100 at year 0 and returns 60 at the end of each of years 1 and 2. At a discount rate of 10 %, what is the NPV?",
+    options: ["+20.0, the undiscounted sum", "-4.13", "+10.0", "+4.13"],
+    correct: 3,
+    feedback: "NPV = -100 + 60/1.10 + 60/1.10^2 = -100 + 54.55 + 49.59 = +4.13. The undiscounted sum, +20, ignores the time value; the IRR of this "
+      + "project is slightly above 13 %, where the NPV falls to zero.",
+    steps: [4],
+  },
+  {
+    id: "break-even-fraction",
+    q: "A plant has a fixed cost F = 3.0 million EUR per year, a variable cost V = 1.5 at full capacity and sales S = 6.2 at full capacity. What is the operating break-even?",
+    options: ["0.48, F/S", "0.64, F/(S - V)", "0.97, (F + V)/S", "0.52, V/(S - F)"],
+    correct: 1,
+    feedback: "x* = F/(S - V) = 3.0/(6.2 - 1.5) = 0.638. F/S = 0.484 leaves out the variable cost that every unit sold carries; (F + V)/S = 0.726 is the "
+      + "cost of full capacity over its sales, not a fraction.",
+    steps: [5],
+  },
+  {
+    id: "price-linear",
+    q: "The NPV of a plant is 5.0 million EUR at a selling price of 20 EUR/kg and 2.0 million EUR at 18 EUR/kg, every other input held. At what price is the NPV zero?",
+    options: ["16.7 EUR/kg", "14.0 EUR/kg", "18.0 EUR/kg", "12.0 EUR/kg"],
+    correct: 0,
+    feedback: "The NPV is linear in the price, with slope b = (5.0 - 2.0)/(20 - 18) = 1.5 million EUR per EUR/kg, so p* = 20 - 5.0/1.5 = 16.67 EUR/kg. "
+      + "The elasticity at 20 EUR/kg is p/(p - p*) = 20/3.33 = 6.",
+    steps: [5, 6],
   },
 ];
 
 export const PLANT_RUN_LIMITS: readonly LessonLimit[] = [
   {
     id: "illustrations",
-    title: "The numbers on this page are illustrations.",
-    body: "The plant, its prices, wages, tax rate and discount rate are "
-      + "round numbers chosen to show the arithmetic. The only numbers that "
-      + "are not are the engine's coefficients, each with the line of the "
-      + "engine it was read at. The factors of the cost of production carry a "
-      + "pointer to the book that tabulates them and no range: a range "
-      + "recalled and not checked against the book would be falsely sourced.",
+    title: "Illustrative plant and starting values",
+    body: "The plant of the itemised sections, its prices, wages, tax rate and discount rate are round numbers chosen to show the arithmetic. The factors of "
+      + "the cost of production carry a pointer to the book that tabulates them and no range: a range recalled and not checked against the book would be "
+      + "falsely sourced. The engine's coefficients carry the file of the engine in which they are set. The textbook equations are cited as the engine's own "
+      + "output cites them; the chapter's arithmetic reproduces the engine's relations and is not a second source.",
   },
   {
     id: "engine",
-    title: "Choupo computes less than this page does.",
-    body: "Choupo has Turton's three-term cost of manufacture, a crew from "
-      + "a correlation or a declaration, straight-line depreciation over "
-      + "one life, the cash flow, NPV, IRR, paybacks and a one-at-a-time "
-      + "sensitivity, and, when the case declares them, a break-even, a "
-      + "royalty charged inside a declared patent window, a building cost "
-      + "from the rooms' areas and the working capital by three methods. "
-      + "It has no itemised cost of production and no depreciation by "
-      + "asset class.",
+    title: "Scope of the engine's appraisal",
+    body: "The engine computes Turton's three-term cost of manufacture, a crew from a correlation or a declaration, straight-line depreciation over one life, "
+      + "the cash flow with a construction schedule, a ramp-up, a start-up cost, a royalty window and a loan, NPV, IRR, paybacks, a one-at-a-time sensitivity, "
+      + "and, when the case declares them, the break-evens, a building cost from the rooms' areas and the working capital by three methods. "
+      + "The itemised cost of production and depreciation by asset class are the chapter's arithmetic only.",
   },
   {
     id: "not-advice",
-    title: "Not financial or legal advice; one at a time is not risk.",
-    body: "Depreciation lives, tax rates and royalties are set by the "
-      + "rules and contracts that apply to you, which the page cannot "
-      + "know. A tornado moves one input at a time and attaches no "
-      + "probability to any of them; it ranks levers, it does not "
-      + "measure risk.",
+    title: "Tax rules, royalties and risk",
+    body: "Depreciation lives, tax rates and royalties are set by the rules and contracts that apply to the project, which a chapter cannot know; the "
+      + "arithmetic is not financial or legal advice. A tornado moves one input at a time and attaches no probability to any of them: it ranks levers and "
+      + "does not measure risk.",
   },
 ];
