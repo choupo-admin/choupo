@@ -2189,28 +2189,12 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  tenant is what the shelf rule forbids.  `theory` is the vessel-sizing
   //  section, where the wall the bench changes is derived.
   {
-    id: "materials", level: "core", blurb: "Choose materials of construction, seals and gaskets by the Pareto.",
-    label: "Materials of construction, seals and gaskets: the Pareto, and how to choose",
+    id: "materials", level: "core", blurb: "Materials of construction, seals and gaskets: wall and cost in each material.",
+    label: "Materials of construction, seals and gaskets",
     discipline: "Process design & economics", kind: "notes",
     status: "live",
-    origins: ["engine", "assumption"],
-    teaches: "Why the material of every wall decides a plant -- corrosion, "
-      + "strength at temperature, toughness, cost; the Pareto of the materials "
-      + "chemical plants are built from, as a teaching ordering: carbon steel "
-      + "first and why, austenitic stainless (304/316, molybdenum against "
-      + "chlorides), duplex, nickel alloys, titanium, copper alloys in "
-      + "exchangers, aluminium in the cold, linings, non-metallics and "
-      + "refractories; the metallurgy behind it -- ferrite and austenite, "
-      + "carbon in iron, the ductile-brittle transition, creep, the weld and "
-      + "its heat-affected zone, sensitisation and the L grades, passivity; "
-      + "how a material is chosen -- corrosion allowance and the wall, the "
-      + "temperature window, chloride stress-corrosion cracking, pitting, "
-      + "hydrogen embrittlement and high temperature hydrogen attack, "
-      + "ammonia stress-corrosion cracking of carbon steel, and the material "
-      + "factor in the cost; pump seals, gaskets, packing and elastomer "
-      + "compatibility; and what Choupo does with a material, on a bench "
-      + "where the engine re-sizes and re-prices one vessel for every "
-      + "material record in the tree.",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "The wall of a vessel and its bare-module cost as functions of the material (allowable stress, material factor, pressure factor), run by the engine on one vessel in every material record; the families of materials in the order of use; metallurgy (crystal structure, iron-carbon diagram, ductile-brittle transition, creep, welding, sensitisation); corrosion allowance, cracking mechanisms, hydrogen attack and ammonia cracking; gaskets, seals and elastomers.",
     theory: "ch:size-vessel",
   },
   //  Route screening (C24, 2026-09-29): three known routes to methanol
@@ -2451,13 +2435,13 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  (held by a test to what the engine published for two cases) and the
   //  engine's own published plans drawn with the same bars.
   {
-    id: "campaign-plan", level: "core", blurb: "Move a live Gantt chart: lots, campaigns, limiting stage and hours.",
-    label: "How a batch plant is organised: lots, campaigns and the Gantt chart",
+    id: "campaign-plan", level: "core", blurb: "Lots, limiting cycle time, campaigns and yearly hours of a batch plant.",
+    label: "Batch plant organisation: lots, campaigns and the Gantt chart",
     discipline: "Process design & economics", kind: "construction",
     status: "live",
     theory: "sec:campaign-ledger",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "How a plant makes several products in lots: the stages of a train, the lot as the unit QC releases, the cycle of each stage and the limiting one, parallel units in and out of phase, campaigns and changeovers against the year's available hours, a continuous spray dryer inside a lot regime, and the order of two or three products with cleans that depend on the direction. A toy plant redraws its Gantt chart with the sliders, and the plans the engine published for an apalutamide and a donepezil plant are drawn with the same bars. One train and no stores; the order is listed, never optimised.",
+    teaches: "Organisation of a batch plant: the stages of a train, the lot and the number of lots, the cycle and limiting cycle time of a stage, units in and out of phase, campaigns and changeovers against the year's available hours, a continuous spray dryer inside a lot regime, and the order of several products with directional cleans. The chapter derives the limiting cycle time, the campaign span and the order independence, and reads the plans that the engine published for an apalutamide and a donepezil plant, in eight worked examples.",
   },
   //  WHICH SOLVENT, OR WHICH SOLVENT MIXTURE (2026-10-21, DEV.md 4c C128,
   //  Vitor: the student PREDICTS the best composition before the curve is
@@ -2498,11 +2482,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  sizer.  The minimum pipe bore, the rating at the student's margin and the
   //  cover test are the page's arithmetic and say so.
   {
-    id: "calculated-to-bought", level: "core", blurb: "Exchanger, pipe and driver rounded up to a purchasable size.",
+    id: "calculated-to-bought", level: "core", blurb: "Margin and stock between a calculated size and a bought one.",
     label: "From the calculated to the bought",
     discipline: "Process design & economics", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "That a calculation yields a minimum specification and a purchase yields a size: a condenser designed by the engine with a set margin and a stock of tube lengths and shells the case declares, the calculated, required and bought areas side by side with the cost priced on the bought one; the margin as a decision about a named uncertainty, with the cheapest swept margin that covers it; the pipe's next nominal size and the flow area it adds over the smallest bore the velocity window allows; and the compressor driver's margin with a declared frame ladder.",
+    teaches: "Margin and stock between the calculated and the bought size: the calculated, required and bought area of a condenser designed by the engine with a stock of tube lengths and shells, and the cost priced on the bought area; the margin as a decision about a named uncertainty, with the cheapest swept margin that covers it and the fall of the overall coefficient the bought bundle tolerates; the next nominal size of a pipe and the flow area it adds over the smallest bore the velocity ceiling allows; the compressor driver's margin, rating and frame.",
     theory: "sec:hx-bought",
   },
   //  COMMISSIONED 2026-11-25 (DEV.md 4c C511): a plate-and-frame press has a

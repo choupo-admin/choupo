@@ -1427,6 +1427,45 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "so-this-is-why-correlations-are-simple": "reduced-laws-in-engineering-practice",
     "two-clocks-and-the-ratio-that-decides": "reduction-of-a-fast-variable",
   },
+  "calculated-to-bought": {
+    // 2026-12-07 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
+    "a-calculation-gives-a-minimum-a-purchase-gives-a-size": "calculated-required-and-bought-area",
+    "a-driver-the-sizer-s-margin-and-the-frame-above-it": "driver-rating-and-frame",
+    "a-margin-is-a-decision-about-an-uncertainty-you-can-name": "margin-against-a-named-uncertainty-and-its-cost",
+    "a-pipe-the-next-nominal-size-up": "pipe-the-next-nominal-size",
+    "check-your-understanding": "problems",
+    "the-stock-steps-tube-length-and-shell-diameter": "stock-tube-lengths-and-shell-diameters",
+    "what-the-margin-costs-and-what-it-covers": "margin-against-a-named-uncertainty-and-its-cost",
+  },
+  "campaign-plan": {
+    // 2026-12-07 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
+    "a-batch-plant-is-a-recipe-of-stages-run-in-trains": "stages-and-trains",
+    "a-continuous-machine-inside-a-lot-regime-the-spray-dryer": "a-continuous-machine-in-a-lot-regime-the-spray-dryer",
+    "campaigns-changeovers-and-the-year-s-hours": "campaign-span-changeover-and-occupancy",
+    "check-your-understanding": "problems",
+    "parallel-units-in-phase-out-of-phase": "units-in-phase-and-out-of-phase",
+    "the-cycle-of-a-stage-and-the-stage-that-paces-the-train": "cycle-time-limiting-cycle-time-and-utilisation",
+    "the-lot-is-the-unit-qc-releases-and-it-fixes-the-number-of-lots": "lot-size-and-number-of-lots",
+    "two-products-on-one-plant-why-the-order-barely-matters-and-when-it-does": "several-products-campaign-order-and-directional-cleans",
+  },
+  "materials": {
+    // 2026-12-07 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
+    "a-plant-is-a-set-of-containers-that-must-not-fail": "the-wall-corrosion-strength-toughness-and-cost",
+    "copper-alloys-in-exchangers-aluminium-in-the-cold": "copper-alloys-and-aluminium",
+    "corrosion-rate-corrosion-allowance-and-the-wall": "shell-wall-and-corrosion-allowance",
+    "cost-the-material-factor-and-what-it-multiplies": "the-material-factor-in-bare-module-cost",
+    "creep-strength-that-leaks-away-with-time": "creep-and-the-homologous-temperature",
+    "on-the-bench-one-vessel-every-material-the-records-carry": "wall-and-cost-of-one-vessel-in-every-material-record",
+    "sensitisation-the-l-grades-and-why-passivity-can-fail": "sensitisation-the-l-grades-and-loss-of-passivity",
+    "the-pareto-carbon-steel-first-and-why": "carbon-steel",
+    "the-pareto-drawn": "families-of-materials-in-order-of-use",
+    "the-temperature-window-and-the-mechanisms-that-crack": "temperature-window-and-cracking-mechanisms",
+    "welding-and-the-heat-affected-zone": "welding-the-heat-affected-zone-and-the-carbon-equivalent",
+    "what-choupo-does-with-a-material": "material-records-in-the-engine",
+    "when-316-is-not-enough-duplex-nickel-alloys-titanium": "duplex-stainless-steel-nickel-alloys-and-titanium",
+    "where-a-plant-actually-leaks-joints-and-shafts": "gaskets-and-flanged-joints",
+    "why-carbon-steel-breaks-in-the-cold-and-stainless-does-not": "the-ductile-brittle-transition",
+  },
 };
 
 /** The renamed keys of one tool (old -> new); empty for a tool that renamed none. */

@@ -4787,6 +4787,28 @@
           }
         }
       ]
+    },
+    "calculated-to-bought": {
+      "references": [
+        {
+          "text": "Towler, G.; Sinnott, R. (2008). Chemical Engineering Design: Principles, Practice and Economics of Plant and Process Design, 1st ed. Butterworth-Heinemann (Elsevier), Amsterdam.",
+          "note": "The velocity window of a process line (section 5.6) and the design margin on an exchanger, as the engine's line list and the case cite them.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "Library copy Books/towler-chemical-engineering-design-1ed.pdf: title, authors, 'Copyright 2008, Elsevier Inc.' and ISBN 978-0-7506-8423-1 read in the text layer of PDF pp. 1-5; PDF pp. 588-593 read in the text layer, Table 10.7 read as a 300 dpi page image, row by row, and Figs. 10.25-10.28 viewed (printed page = PDF page - 18) (dryer-selection, expert review 2026-11-21)",
+            "date": "2026-11-21"
+          }
+        },
+        {
+          "text": "Brown, R. N. (2005). Compressors: Selection and Sizing, 3rd ed. Gulf Professional Publishing (Elsevier). ISBN 0-7506-7545-4.",
+          "note": "The driver margin of 110 % on the compressor's shaft power, p. 307, as the engine's compressor sizer cites it.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "The library copy Books/brown-compressors-selection-sizing-3ed.pdf whose authors, title, edition, publisher and ISBN were read for the compression lesson (C442, 2026-11-19); the figure is the one the engine's design sheet cites; p. 3 not re-read for this entry",
+            "date": "2026-11-19"
+          }
+        }
+      ]
     }
   }
 }
