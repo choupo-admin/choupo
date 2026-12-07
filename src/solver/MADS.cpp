@@ -32,6 +32,7 @@ Reference
 
 #include "MADS.H"
 #include "ParallelFor.H"
+#include "QuadraticModel.H"
 
 #include <algorithm>
 #include <cmath>
@@ -40,6 +41,7 @@ Reference
 #include <iostream>
 #include <limits>
 #include <map>
+#include <sstream>
 #include <stdexcept>
 
 namespace Choupo::solver {
@@ -115,9 +117,6 @@ MADSResult mads(const MADSEvaluator& eval,
                                  " size, between 1 and 64");
     if (!(opts.tau > 0.0 && opts.tau < 1.0))
         throw std::runtime_error("mads: tau must lie in (0,1)");
-    if (opts.search == MADSOptions::Search::quadratic)
-        throw std::runtime_error("mads: `search quadratic` is not built yet"
-                                 " (C587 S-A4b); `none` and `speculative` are");
 
     std::vector<bool> isInt = opts.isInt;
     isInt.resize(n, false);
@@ -393,8 +392,13 @@ MADSResult mads(const MADSEvaluator& eval,
         //  from the point it reached, the step put on the CURRENT mesh
         //  (integers: whole numbers, at least 1 when the step moved them).
         int nSearch = 0;
-        if (opts.search == MADSOptions::Search::speculative && haveDir)
-        {
+        std::string searchInfo;
+
+        //  The speculative point (also the fallback of `quadratic`): empty
+        //  when there is no direction, it does not move, or it is cached.
+        auto speculativePoint = [&]() {
+            std::vector<sVector> out;
+            if (!haveDir) return out;
             sVector xs(n);
             bool moved = false;
             for (std::size_t i = 0; i < n; ++i)
@@ -411,14 +415,142 @@ MADSResult mads(const MADSEvaluator& eval,
             xs = project(xs);
             for (std::size_t i = 0; i < n; ++i)
                 if (xs[i] != lastBase[i]) moved = true;
-            if (moved && !cache.count(xs))
+            if (moved && !cache.count(xs)) out.push_back(xs);
+            return out;
+        };
+
+        //  `quadratic` (A.5): per centre, models of f and of each c_j on the
+        //  cache points within `searchRadius` FRAMES of the centre (coordinates
+        //  u = (x - centre)/frame, per variable), minimised by mads on the
+        //  models inside the box and the radius; the minimiser put on the
+        //  mesh around the centre.  The models of the primary centre are kept
+        //  to order the poll.
+        struct CentreModel { QuadraticModel f; std::vector<QuadraticModel> c; sVector centre; bool ok = false; };
+        CentreModel primModel;
+        std::vector<sVector> quadPts, quadCentres;
+        if (opts.search == MADSOptions::Search::quadratic)
+        {
+            const Entry* cs[2] = { xF, xI };
+            const char*  nm[2] = { "feas", "infeas" };
+            for (int ci = 0; ci < 2; ++ci)
             {
-                const int before = nEval;
-                stage = 1;
-                runList({xs}, 1, {lastBase});
-                nSearch = nEval - before;
-                R.searchTried += nSearch;
+                const Entry* ce = cs[ci];
+                if (!ce || (ci == 1 && ce == cs[0])) continue;
+                std::vector<sVector> U;
+                std::vector<const Entry*> pts;
+                for (const Entry* en : all)
+                {
+                    if (!en->ok) continue;
+                    sVector u(n);
+                    bool inside = true;
+                    for (std::size_t i = 0; i < n && inside; ++i)
+                    {
+                        u[i] = (en->x[i] - ce->x[i]) / e[i];
+                        if (std::abs(u[i]) > opts.searchRadius) inside = false;
+                    }
+                    if (inside) { U.push_back(std::move(u)); pts.push_back(en); }
+                }
+                sVector yf(pts.size());
+                for (std::size_t r = 0; r < pts.size(); ++r) yf[r] = pts[r]->f;
+                CentreModel cm;
+                cm.centre = ce->x;
+                cm.f = fitQuadratic(U, yf);
+                bool good = cm.f.ok();
+                const std::size_t mc = ce->c.size();
+                for (std::size_t j = 0; j < mc && good; ++j)
+                {
+                    sVector yc(pts.size());
+                    for (std::size_t r = 0; r < pts.size(); ++r) yc[r] = pts[r]->c[j];
+                    cm.c.push_back(fitQuadratic(U, yc));
+                    if (!cm.c.back().ok()) good = false;
+                }
+                cm.ok = good;
+                if (!searchInfo.empty()) searchInfo += "; ";
+                searchInfo += nm[ci];
+                searchInfo += ": ";
+                if (!good)
+                {
+                    ++R.modelsNone;
+                    searchInfo += "no model (" + (cm.f.ok()
+                        ? std::string("a constraint model is degenerate")
+                        : cm.f.label()) + ")";
+                    continue;
+                }
+                if (cm.f.kind == QuadraticModel::Kind::LS) ++R.modelsLS; else ++R.modelsMFN;
+                searchInfo += cm.f.label();
+                if (ce == primary) primModel = cm;
+                //  The subproblem, on the models.
+                sVector slo(n), shi(n);
+                for (std::size_t i = 0; i < n; ++i)
+                {
+                    slo[i] = std::max(lo[i], ce->x[i] - opts.searchRadius * e[i]);
+                    shi[i] = std::min(hi[i], ce->x[i] + opts.searchRadius * e[i]);
+                    if (isInt[i]) { slo[i] = std::ceil(slo[i]); shi[i] = std::floor(shi[i]); }
+                }
+                bool boxOk = true;
+                for (std::size_t i = 0; i < n; ++i) if (!(shi[i] > slo[i])) boxOk = false;
+                if (!boxOk) { searchInfo += " (model box empty)"; continue; }
+                auto mEval = [&](const sVector& x) {
+                    sVector u(n);
+                    for (std::size_t i = 0; i < n; ++i) u[i] = (x[i] - ce->x[i]) / e[i];
+                    MADSResponse r;
+                    r.f = cm.f.eval(u);
+                    for (const QuadraticModel& q : cm.c) r.c.push_back(q.eval(u));
+                    return r;
+                };
+                MADSOptions io;
+                io.maxEval = 2000; io.maxIter = 500; io.epsStop = 1.0e-6;
+                io.seed = 0; io.isInt = isInt;
+                const MADSResult sub = mads(mEval, ce->x, slo, shi, io);
+                if (!sub.found) { searchInfo += " (model minimisation failed)"; continue; }
+                sVector xm(n);
+                for (std::size_t i = 0; i < n; ++i)
+                    xm[i] = ce->x[i] + m[i] * std::round((sub.x[i] - ce->x[i]) / m[i]);
+                xm = project(xm);
+                const sVector um = [&]() { sVector u(n); for (std::size_t i = 0; i < n; ++i) u[i] = (xm[i] - ce->x[i]) / e[i]; return u; }();
+                bool same = true;
+                for (std::size_t i = 0; i < n; ++i) if (xm[i] != ce->x[i]) same = false;
+                bool dup = false;
+                for (const sVector& qp : quadPts) if (qp == xm) dup = true;
+                if (same) { searchInfo += " (model minimiser is the centre)"; continue; }
+                if (cache.count(xm) || dup) { searchInfo += " (model minimiser already evaluated)"; continue; }
+                {
+                    std::ostringstream os;
+                    os << std::setprecision(4) << " -> predicted f " << cm.f.eval(um);
+                    searchInfo += os.str();
+                }
+                quadPts.push_back(xm); quadCentres.push_back(ce->x);
             }
+        }
+
+        std::vector<sVector> searchList, searchCentres;
+        if (opts.search == MADSOptions::Search::quadratic)
+        {
+            searchList = quadPts; searchCentres = quadCentres;
+            if (searchList.empty())
+            {
+                const std::vector<sVector> sp = speculativePoint();
+                if (!sp.empty())
+                {
+                    searchList = sp; searchCentres = {lastBase};
+                    ++R.searchFallbacks;
+                    searchInfo += "  => no model point: speculative point instead";
+                }
+                else searchInfo += "  => no model point, no speculative point: no search";
+            }
+        }
+        else if (opts.search == MADSOptions::Search::speculative)
+        {
+            searchList = speculativePoint();
+            if (!searchList.empty()) searchCentres = {lastBase};
+        }
+        if (!searchList.empty())
+        {
+            const int before = nEval;
+            stage = 1;
+            runList(searchList, searchList.size(), searchCentres);
+            nSearch = nEval - before;
+            R.searchTried += nSearch;
         }
         const bool searchWon = dominating;
 
@@ -440,6 +572,33 @@ MADSResult mads(const MADSEvaluator& eval,
                     }
             };
             addAround(primary, n);
+            if (primModel.ok)
+            {
+                //  Ordered by the primary centre's models: predicted feasible
+                //  first, then predicted f, ties by the list index (stable).
+                const std::size_t np = pollList.size();
+                std::vector<std::size_t> idx(np);
+                std::vector<scalar> pf(np), ph(np);
+                for (std::size_t a = 0; a < np; ++a)
+                {
+                    idx[a] = a;
+                    const sVector xp = project(pollList[a]);
+                    sVector uu(n);
+                    for (std::size_t i = 0; i < n; ++i) uu[i] = (xp[i] - primary->x[i]) / e[i];
+                    pf[a] = primModel.f.eval(uu);
+                    ph[a] = 0.0;
+                    for (const QuadraticModel& q : primModel.c)
+                        { const scalar v = q.eval(uu); if (v > 0.0) ph[a] += v * v; }
+                }
+                std::stable_sort(idx.begin(), idx.end(), [&](std::size_t a, std::size_t b) {
+                    const bool fa = (ph[a] == 0.0), fb = (ph[b] == 0.0);
+                    if (fa != fb) return fa;
+                    return pf[a] < pf[b];
+                });
+                std::vector<sVector> pl2;
+                for (std::size_t a : idx) pl2.push_back(pollList[a]);
+                pollList = pl2;
+            }
             if (secondary) addAround(secondary, 1);
             stage = 2;
             runList(pollList, static_cast<std::size_t>(std::max(1, opts.block)), centres);
@@ -472,7 +631,7 @@ MADSResult mads(const MADSEvaluator& eval,
             haveDir = true; lastBase = domEntry->x; lastDir = domStep;
             if (domStage == 1) ++R.searchWins;
         }
-        else if (opts.search == MADSOptions::Search::speculative && !dominating)
+        else if (opts.search != MADSOptions::Search::none && !dominating)
             haveDir = false;                      // the direction is spent
 
         MADSTrace tr;
@@ -487,6 +646,7 @@ MADSResult mads(const MADSEvaluator& eval,
         if (best) { tr.x = best->x; tr.f = best->f; tr.h = best->h; }
         tr.evaluations = R.evaluations;
         tr.nSearch = nSearch;
+        tr.searchInfo = searchInfo;
         tr.foundBy = !dominating ? "" : (searchWon ? "search" : "poll");
         if (opts.onIter) opts.onIter(tr);
 
@@ -643,6 +803,42 @@ scalar checkMads(const MadsProblem& p, int verbosity)
                       << S0.searchWins << " of " << S0.searchTried
                       << " search points dominated\n";
     }
+
+    //  THE QUADRATIC SEARCH (C587 A.5): the same four contracts, and the
+    //  counts beside `none` and `speculative` (the table of S-A4b).
+    {
+        const auto quad = MADSOptions::Search::quadratic;
+        std::vector<MADSTrace> q1, q4;
+        const MADSResult Q1 = solveMads(p, 0, 4, 1, &q1, quad);
+        const MADSResult Q4 = solveMads(p, 0, 4, 4, &q4, quad);
+        const MADSResult Q0 = solveMads(p, 0, 0, 1, nullptr, quad);
+        const MADSResult Q0b = solveMads(p, 0, 0, 1, nullptr, quad);
+        const scalar errQ = std::abs(Q0.f - p.fStar);
+        if (!Q0.feasible || !(errQ < p.tol))
+            throw std::runtime_error("verifyMADS FAILED on " + p.name + ": search quadratic f="
+                + std::to_string(Q0.f) + " vs published " + std::to_string(p.fStar));
+        if (Q0.f != Q0b.f || Q0.evaluations != Q0b.evaluations || Q0.x != Q0b.x)
+            throw std::runtime_error("verifyMADS FAILED on " + p.name
+                + ": search quadratic is not deterministic");
+        if (!sameHist(q1, q4) || Q1.f != Q4.f || Q1.evaluations != Q4.evaluations
+            || Q1.x != Q4.x)
+            throw std::runtime_error("verifyMADS FAILED on " + p.name + ": search quadratic"
+                " at block 4 gave different histories at 1 and 4 threads");
+        if (verbosity >= 3)
+        {
+            const MADSResult Sp = solveMads(p, 0, 0, 1, nullptr, MADSOptions::Search::speculative);
+            std::cout << "  [verifyMADS] " << p.name << "  search quadratic: |df| = "
+                      << std::scientific << std::setprecision(2) << errQ << ", "
+                      << Q0.evaluations << " evals (none " << R.evaluations
+                      << ", speculative " << Sp.evaluations << "), "
+                      << Q0.searchWins << " of " << Q0.searchTried
+                      << " search points dominated; models LS " << Q0.modelsLS
+                      << " MFN " << Q0.modelsMFN << " none " << Q0.modelsNone
+                      << ", speculative fallbacks " << Q0.searchFallbacks
+                      << "; block 4 at 1 and 4 threads identical (" << Q1.evaluations
+                      << " evals)\n";
+        }
+    }
     return err;
 }
 
@@ -650,7 +846,7 @@ scalar checkMads(const MadsProblem& p, int verbosity)
 
 scalar verifyMADS(int verbosity)
 {
-    scalar worst = 0.0;
+    scalar worst = verifyQuadraticModel(verbosity);
 
     //  HS35 (Beale): objective and constraint as in the SQP self-check;
     //  published optimum f* = 0.11111111 (Schittkowski, "An updated set of
