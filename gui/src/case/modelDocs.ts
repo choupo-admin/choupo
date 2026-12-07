@@ -515,6 +515,8 @@ const SLOT_MODEL_DEST: Record<string, ModelDest> = {
   "distillationColumn.operation.packing.model:Delft":              { guide: "theory", dest: "sec:packing-delft" },
   "distillationColumn.operation.packing.model:BilletSchultes":     { guide: "theory", dest: "sec:billetSchultes" },
   //  The liquid-liquid flash's stability-driven route (C550 S3a): `model tpdNewton;`.
+  //  Since C550 S3v1 the word also runs with `phaseSet VLLE;` (the Newton polish,
+  //  sec:vlle-polish-newton); sec:ll-stability-driven opens with that pointer.
   "isothermalFlash.model:tpdNewton":                               { guide: "theory", dest: "sec:ll-stability-driven" },
   "flash.model:tpdNewton":                                         { guide: "theory", dest: "sec:ll-stability-driven" },
   "column.model:totalReflux":                                      { guide: "theory", dest: "sec:total-reflux" },

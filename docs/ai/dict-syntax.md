@@ -453,7 +453,7 @@ Rule of thumb: to know a unit's output order, read its `producedStreams()` in th
 source (glass-box) or the per-op entry in `unit-ops.md`.  Never assume the name you
 wrote selects the stream — position does.
 
-## `isothermalFlash` model slot: `tpdNewton` (liquid-liquid, opt-in)
+## `isothermalFlash` model slot: `tpdNewton` (liquid-liquid and VLLE, opt-in)
 
 With `phaseSet LL;` the flash's default machine (`model gibbsMinimisation;`,
 implied) is a multi-start Nelder-Mead minimisation of the Gibbs energy,
@@ -464,8 +464,24 @@ equal-activity Newton solves it (with the liquids' analytic d ln gamma / d n
 when the activity model has them, forward differences otherwise), and the
 usual verification judges it.  The Nelder-Mead minimisation runs only when
 that route gives no split below the feed, and the run says so.  Refused with
-`phaseSet VL` or `VLLE`.  A case that does not write the word is unchanged.
+`phaseSet VL`.  A case that does not write the word is unchanged.
 Theory: `sec:ll-stability-driven`.
+
+With `phaseSet VLLE;` the same word keeps the multi-start three-phase search
+and replaces its polish (five tight Nelder-Mead restarts of the best start)
+by an equal-fugacity Newton at the fixed set (V, L_alpha, L_beta): unknowns
+the mole numbers of each condensable in the vapour and the alpha liquid,
+equations mu_V = mu_beta and mu_alpha = mu_beta, Jacobian the Hessian of G/RT
+(analytic d ln gamma / d n where the model has it, ideal-gas vapour exact,
+forward differences otherwise), steps halved until the residual falls and G
+does not rise.  Accepted only if converged (1e-12), inside the search's box
+and not above the best start; otherwise the five restarts run, announced
+(`NOTE: VLLE flash (model tpdNewton): ... not accepted (...)`).  A binary has
+no isolated three-phase state at a free (T, P): expect the fall-back there.
+The LL re-solves the VLLE flash hands over to (vapour below 1 %) take the
+stability-driven route above.  At `verbosity 4` the line
+`[flash] VLLE work:` gives search and polish evaluations apart.
+Theory: `sec:vlle-polish-newton`.
 
 ## `heatExchanger` model slot: `epsNTU` (default) vs `geometry`
 

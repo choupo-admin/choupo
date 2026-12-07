@@ -25405,7 +25405,10 @@ equations; both forms have the same roots.  Source:
 \paragraph{The stability-driven route: \code{model tpdNewton;} (opt-in).}\label{sec:ll-stability-driven}
 The default liquid--liquid flash minimises $G$ by Nelder--Mead from several
 starts and then polishes and verifies the answer.  The word
-\code{model tpdNewton;} (with \code{phaseSet LL;}; refused for VL and VLLE)
+\code{model tpdNewton;} (with \code{phaseSet LL;}; refused for VL; with
+\code{phaseSet VLLE;} the same word replaces the polish of the three-phase
+search by a Newton, Section~\ref{sec:vlle-polish-newton}, and the
+liquid--liquid re-solves that search hands over to take the route below)
 runs Michelsen's own sequence first and falls back to the minimisation only
 when it fails:
 \begin{enumerate}
@@ -25536,6 +25539,68 @@ and the better point is kept.  Before this, the published split depended on the
 \emph{order of the component list} (which only decides how the same starts are
 packed into the simplex): \file{vlle03\_audit\_artificial} gave $K_{A}^{\alpha}=0.04978$
 or $0.04965$ for the two orders; it now agrees to $6\times10^{-7}$.
+
+\paragraph{The polish as a Newton: \code{model tpdNewton;} with \code{phaseSet VLLE;}
+(opt-in).}\label{sec:vlle-polish-newton}
+The five restarts cost a tenth to a fifth of the flash's objective evaluations
+and end where a simplex tires.  With \code{model tpdNewton;} the best start is
+instead taken to the equal-fugacity point of the \emph{fixed} phase set
+$(V, L_\alpha, L_\beta)$ by a Newton
+(\file{LiquidLiquidSplit.H}, \code{polishEqualFugacityVLLE}).  The unknowns are
+the mole numbers per mole of feed of every present condensable component in the
+vapour, $v_i$, and in the $\alpha$ liquid, $l_i$; the $\beta$ liquid is the
+balance, $b_i = z_i - v_i - l_i$, and a gas-only species stays wholly in the
+vapour, as in the search.  With $N_V=\sum v$ (plus the gas-only moles),
+$N_\alpha=\sum l$, $N_\beta=\sum b$ and
+\begin{align*}
+\mu^V_i &= \ln\frac{v_i}{N_V} + \ln\frac{P}{f^{\mathrm{ref}}_i} + \ln\phi_i(y), &
+\mu^\alpha_i &= \ln\frac{l_i}{N_\alpha} + \ln\gamma_i(x^\alpha), &
+\mu^\beta_i &= \ln\frac{b_i}{N_\beta} + \ln\gamma_i(x^\beta),
+\end{align*}
+the $2n$ equations are
+\[
+  \mu^V_i - \mu^\beta_i = 0, \qquad \mu^\alpha_i - \mu^\beta_i = 0 ,
+\]
+which is the gradient of the objective the search descends,
+$G/RT=\sum_i\left(v_i\mu^V_i + l_i\mu^\alpha_i + b_i\mu^\beta_i\right)$
+(Gibbs--Duhem removes the composition derivatives).  The Jacobian is therefore
+that objective's Hessian,
+\[
+  J = \begin{pmatrix} H^V + H^\beta & H^\beta \\ H^\beta & H^\alpha + H^\beta \end{pmatrix},
+  \qquad
+  H^p_{ik} = \frac{\partial \mu^p_i}{\partial n^p_k}
+           = \frac{\delta_{ik}}{n^p_i} - \frac{1}{N_p}
+             + \frac{\partial \ln(\gamma\ \text{or}\ \phi)_i}{\partial n^p_k},
+\]
+with the liquids' $\partial\ln\gamma/\partial n$ from the activity model's own
+analytic derivatives when it has them (forward differences in the mole numbers
+otherwise), and the vapour's $\partial\ln\phi/\partial n$ zero for an ideal gas
+and forward differences of $\ln\phi$ otherwise; the printed line names which.
+Each step is halved until every mole number stays positive,
+$\max_i|f_i|$ falls \emph{and} $G$ does not rise (to $10^{-13}$, the rounding
+of $G$).  The Newton is accepted only if it converges
+($\max_i|f_i| < 10^{-12}$ within 60 iterations), the two liquids are distinct,
+its root lies inside the search's box, and the search's objective there is not
+above the best start; then it \emph{replaces} the five restarts.  Otherwise the
+five restarts run exactly as before and the run says so (a \code{NOTE} and a
+model-assumption line).  Everything after the polish --- the re-solves of
+Section~\ref{sec:vlle-drop-phase}, the publication --- is unchanged.
+
+A binary has no three-phase state at a freely chosen $(T,P)$ (phase rule), so
+there the Hessian is singular or the equations have no root: the Newton
+reports it and the restarts run (\file{vlle04\_two\_liquids\_decanter}: not
+accepted, singular Jacobian; the published liquid--liquid state equals the
+default's to every printed digit).  Measured on the shipped ternaries with the
+word written into a scratch copy (2026-12-07): the polish falls from
+$1391$, $1454$ and $1494$ objective evaluations to $5$ (three Newton
+iterations, $\max|f|$ from $2$--$3\times10^{-3}$ to below $10^{-14}$) on
+\file{vlle03\_audit\_artificial}, \file{vlle07\_ethanol\_benzene\_water\_azeotrope}
+and \file{rcm01\_water\_ethanol\_benzene}; $G/RT$ is $2$ to $3\times10^{-15}$
+\emph{below} the default's; the published component flows differ from the
+default's by at most $1.1\times10^{-7}$ of the feed, the uncertainty a simplex
+stopped at $\texttt{tolF}=10^{-14}$ leaves on a flat minimum.  The
+\emph{search} (6414 to 13720 evaluations) is untouched by this word and is now
+all but the whole cost.
 
 \paragraph{A phase the search cannot justify is re-solved, not
 renormalised.}\label{sec:vlle-drop-phase}
