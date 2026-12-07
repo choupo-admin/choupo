@@ -1351,6 +1351,10 @@ std::vector<solver::SQPResponse> OptimizationDriver::evaluateResponsesPooled(
                                { return responsesBody(x, s, eqIdx, ineqIdx, needPost); });
     if (pool.forks()) EvaluationPool::noteRemotePasses(xss.size());
     noteChildThreads(recs);
+    //  The in-process simulator leaves `std::left` on std::cout (the tables of
+    //  the run print left-aligned after it); a child's pass does not reach this
+    //  process, so the flag the run shows is pinned here, as the MADS table's.
+    std::cout << std::left;
     for (std::size_t k = 0; k < xss.size(); ++k)
         out.push_back(responsesAccount(recs[k], xss[k], s, eqIdx.size(), ineqIdx.size(),
                                        lastCause));
@@ -2130,22 +2134,26 @@ int OptimizationDriver::runIntegerEnumeration()
             std::ostringstream sink;
             auto* coutBuf = std::cout.rdbuf(sink.rdbuf());
             std::unique_ptr<OptimizationDriver> drv;
+            EvaluationLedger L;
             try
             {
                 drv = makeInner(v);
                 drv->disablePool();
                 drv->run();
+                L = drv->evaluations();
             }
             catch (const std::exception& e)
             {
                 std::cout << "  [enumeration] " << iv.path << " = " << v
                           << " FAILED (" << e.what() << ")\n";
+                //  As the serial loop: a child that refused still counted its
+                //  evaluations; its row is empty (no objective, not converged).
+                if (drv) L = drv->evaluations();
+                drv.reset();
             }
             std::cout.rdbuf(coutBuf);
             rec.ok   = true;
             rec.f    = drv ? drv->solutionF() : std::numeric_limits<scalar>::quiet_NaN();
-            EvaluationLedger L;
-            if (drv) L = drv->evaluations();
             rec.c = { drv && drv->solutionConverged() ? 1.0 : 0.0,
                       drv && drv->solutionFeasible()  ? 1.0 : 0.0,
                       static_cast<scalar>(L.total), static_cast<scalar>(L.notConverged),
@@ -2155,7 +2163,6 @@ int OptimizationDriver::runIntegerEnumeration()
             rec.text = sink.str();
             return rec;
         });
-        if (pool->forks()) EvaluationPool::noteRemotePasses(nValues);
         noteChildThreads(recs);
         scalar bestF = 0.0;
         bool haveBest = false;
@@ -2183,6 +2190,7 @@ int OptimizationDriver::runIntegerEnumeration()
                 L.closure = static_cast<int>(rec.c[6]); L.crashed = static_cast<int>(rec.c[7]);
                 L.timedOut = static_cast<int>(rec.c[8]);
                 ledger_.add(L);
+                if (pool->forks()) EvaluationPool::noteRemotePasses(static_cast<std::size_t>(L.total));
             }
             rows.push_back(r);
             csv << v << "," << r.f << "," << (r.conv ? 1 : 0)
