@@ -5493,6 +5493,14 @@ sort the table by that column; the first click sorts ascending, the next
 descending, an empty value always goes last, and a table you have not
 clicked keeps the order the engine wrote.
 
+\paragraph{Plots follow the Units menu too.}  The pressure, temperature,
+time, flow and duty you choose in the Units menu apply to the axes of the plots
+as well as to the tables: with temperature in \si{\celsius} the Profile,
+T--x--y and holdup-temperature plots label their axis in \si{\celsius} and
+draw the values in \si{\celsius}, and the time axis of a trajectory or a batch
+timeline follows the time unit.  The hover text names the unit it shows.  An
+exported CSV is labelled with the unit it carries.
+
 \paragraph{What the Plots and Streams views open on.}  After a run the
 \emph{Plots} view lands on a unit's \emph{Profile} when a unit published one
 (a column opens on its stage profile; before, it opened on the two-bar element
