@@ -3969,9 +3969,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         if (analytic::chainRecording())
         {
             std::string why;
-            std::vector<std::string> ins, outs;
-            if (dict->found("inputs")) ins = dict->lookupWordList("inputs");
-            else if (dict->found("in")) ins.push_back(dict->lookupWord("in"));
+            std::vector<std::string> outs;
             if (dict->found("outputs")) outs = dict->lookupWordList("outputs");
             if (!analytic::ColumnAnalytic::describes(fullEv, resF.converged, twoLiq, why))
                 chainView_ = analytic::unavailableChainView(why);
@@ -3993,8 +3991,6 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                 {
                     if (!ports[k].sensitivitiesAvailable)
                     { bad = "feed '" + feedRecords[k].name + "': " + ports[k].whyNot; break; }
-                    if (std::find(ins.begin(), ins.end(), feedRecords[k].name) == ins.end())
-                    { bad = "feed '" + feedRecords[k].name + "' is not one of the unit's inputs"; break; }
                     inNames.push_back(feedRecords[k].name);
                     std::vector<long> c;
                     for (std::size_t w = 0; w < n + 2; ++w)

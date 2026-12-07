@@ -2911,15 +2911,13 @@ int IsothermalFlash::solve(const DictPtr& dict,
     if (analytic::chainRecording())
     {
         std::string why;
-        std::vector<std::string> ins, outs;
-        if (dict->found("inputs")) ins = dict->lookupWordList("inputs");
-        else if (dict->found("in")) ins.push_back(dict->lookupWord("in"));
+        std::vector<std::string> outs;
         if (dict->found("outputs")) outs = dict->lookupWordList("outputs");
         if (!analytic::FlashAnalytic::describes(sol, opts, reactivePkg, why))
             chainView_ = analytic::unavailableChainView(why);
-        else if (ins.size() != 1 || outs.size() != 2)
+        else if (outs.size() != 2)
             chainView_ = analytic::unavailableChainView(
-                "the flash does not have one inlet and a liquid and a vapour outlet");
+                "the flash does not have a liquid and a vapour outlet");
         else
         {
             analytic::FlashAnalytic view(in, sol, thermo);
@@ -2932,7 +2930,7 @@ int IsothermalFlash::solve(const DictPtr& dict,
             cols.push_back(operDict->found("T") ? -1 : n);
             cols.push_back(operDict->found("P") ? -1 : n + 1);
             chainView_ = analytic::makeChainView(s, view.regime(), thermo.n(),
-                {outs[0], outs[1]}, {0, thermo.n() + 2}, {ins[0]}, {cols},
+                {outs[0], outs[1]}, {0, thermo.n() + 2}, {""}, {cols},
                 analytic::Derivative::finiteDifference, s.residualEvals);
         }
     }

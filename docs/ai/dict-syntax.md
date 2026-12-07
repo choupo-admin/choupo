@@ -1059,6 +1059,7 @@ instruction the author believes is in force):
 | `recycleWegsteinQmin`, `recycleWegsteinQmax` | clamp of Wegstein's q; every cut is counted and printed (verbosity 2 per iteration, verbosity 1 "q clamped to [qMin, qMax] in N of M updates on tear X") | `-1`, `0` |
 | `recycleRelaxation w;` | fixed relaxation factor, `0 < w <= 1`; ONLY with `directSubstitution` | `1` |
 | `recycleMaxStep f;` | Newton on the tears: no tear unknown moves more than `f` x its scale per step | no cap |
+| `recycleJacobian chain;` | Newton on the tears: the Jacobian as the CHAIN PRODUCT of the units' own sensitivities (flash and full-MESH column by their analytic views; any other unit differenced alone), audited once against whole-loop differences; `chainUnaudited` skips the audit; `finiteDifference` is the default's name. Declaring it prints the unit-solve meter | `finiteDifference` (word absent: nothing printed) |
 | `recycleDELambdaMax`, `recycleDEMinCosine`, `recycleDELambdaTol`, `recycleDEDamping` | the `DominantEigenvalue` aid | see theory guide |
 | `reactiveEquilibrium { tolerance relTol maxIter }`, `modelBoundaryClosure { ... }` | convergence triple of those solvers | announced defaults |
 | `<unitType> { ... }` | a block per unit TYPE, merged into every unit of that type whose own dict does not declare the key | per unit |

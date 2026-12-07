@@ -63,6 +63,8 @@ struct ChainView
     std::string why;                    // when not available
     std::string regime;                 // printed
     std::size_t nComp = 0;              // streams carry nComp + 2 variables
+    //  an inlet named "" is THE unit's single input (the augmented unit
+    //  dictionary does not carry the stream names; the flowsheet binds it)
     std::vector<std::string> inStreams, outStreams;
     //  L[ko*(nComp+2)+v][ki*(nComp+2)+w] = d out(ko).var(v) / d in(ki).var(w)
     std::vector<sVector> L;

@@ -2425,7 +2425,7 @@ int Flowsheet::solve(const DictPtr& dict,
             "tearStreams", "recycleSolver", "recycleTol", "optimisationRecycleTol", "recycleMaxIter",
             "recycleWegsteinQmin", "recycleWegsteinQmax",
             "recycleDELambdaMax", "recycleDEMinCosine", "recycleDELambdaTol",
-            "recycleDEDamping", "recycleRelaxation", "recycleMaxStep",
+            "recycleDEDamping", "recycleRelaxation", "recycleMaxStep", "recycleJacobian",
             "reactiveEquilibrium", "modelBoundaryClosure"};
         const auto types = UnitOperation::availableTypes();
         for (const auto& k : solverDict_->keys())
@@ -4330,13 +4330,17 @@ int Flowsheet::solve(const DictPtr& dict,
                                     if (!it->second->available) why = it->second->why;
                                     else
                                     {
-                                        const auto& v = *it->second;
+                                        const auto& v0 = *it->second;
+                                        auto vb = std::make_shared<analytic::ChainView>(v0);
+                                        if (vb->inStreams.size() == 1 && vb->inStreams[0].empty() && ins.size() == 1)
+                                            vb->inStreams[0] = ins[0];
+                                        const auto& v = *vb;
                                         bool covers = (v.nComp == nc);
                                         for (const auto& o : outsPresent)
                                             if (std::find(v.outStreams.begin(), v.outStreams.end(), o) == v.outStreams.end()) covers = false;
                                         for (const auto& i : live)
                                             if (std::find(v.inStreams.begin(), v.inStreams.end(), i) == v.inStreams.end()) covers = false;
-                                        if (covers) view = it->second; else why = "the view does not cover this unit's streams";
+                                        if (covers) view = vb; else why = "the view does not cover this unit's streams";
                                     }
                                 }
                             }
