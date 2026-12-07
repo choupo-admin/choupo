@@ -1466,6 +1466,29 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "where-a-plant-actually-leaks-joints-and-shafts": "gaskets-and-flanged-joints",
     "why-carbon-steel-breaks-in-the-cold-and-stainless-does-not": "the-ductile-brittle-transition",
   },
+  "plant-layout": {
+    // 2026-12-07 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
+    "a-plot-plan-is-a-set-of-decisions-about-distance": "the-plot-plan-and-what-it-settles",
+    "a-separation-distance-and-the-word-that-says-how-it-is-measured": "separation-distance-and-the-way-it-is-measured",
+    "check-your-understanding": "problems",
+    "hazardous-area-zones-atex-where-an-ignition-source-may-not-be": "hazardous-area-zones",
+    "part-1-why-layout-matters": "the-plot-plan-and-what-it-settles",
+    "part-2-separation-distances": "separation-distance-and-the-way-it-is-measured",
+    "part-3-the-exercise": "the-plot-plan-and-what-it-settles",
+    "part-4-the-wind-and-the-zones": "prevailing-wind-and-ignition-sources",
+    "part-5-the-trade-offs": "pipe-length-plot-area-and-the-cost-of-distance",
+    "read-the-announcement-then-move-the-item-until-it-goes": "separation-distance-and-the-way-it-is-measured",
+    "sources-and-how-each-was-reached": "sources",
+    "start-from-a-draft-bin-choupo-layout-draft": "the-draft-arrangement",
+    "the-bench-the-ammonia-loop-s-plot-plan-checked-by-the-engine": "the-plot-plan-and-what-it-settles",
+    "the-prevailing-wind-keep-ignition-sources-upwind-of-releases": "prevailing-wind-and-ignition-sources",
+    "the-same-4-m-two-different-rules": "separation-distance-and-the-way-it-is-measured",
+    "tight-saves-pipe-spread-buys-distance-and-access": "pipe-length-plot-area-and-the-cost-of-distance",
+    "what-choupo-knows-about-an-item-its-own-size-or-one-you-declare": "item-extents",
+    "what-the-engine-said": "the-plot-plan-and-what-it-settles",
+    "who-publishes-the-distances-and-why-choupo-ships-none": "sources-of-spacing-distances",
+    "why-the-distance-depends-on-what-the-two-items-are": "separation-by-kind-of-equipment",
+  },
 };
 
 /** The renamed keys of one tool (old -> new); empty for a tool that renamed none. */

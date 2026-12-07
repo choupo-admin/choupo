@@ -2129,24 +2129,12 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  Guide has no layout chapter, and a vessel's D and H -- the footprint the
   //  layout reads -- are what that section derives.
   {
-    id: "plant-layout", level: "core", blurb: "Decide where each item stands by safety, access and pipe.",
+    id: "plant-layout", level: "core", blurb: "Separation, wind and zone checks and pipe lengths of a plot plan.",
     label: "Plant layout: where each item stands, and why",
     discipline: "Process design & economics", kind: "construction",
     status: "live",
-    origins: ["engine", "assumption"],
-    teaches: "That a plot plan is a set of decisions about distance -- "
-      + "safety (the domino effect), pipe and access (a tube bundle must be "
-      + "pulled out along its own axis); what a separation distance is, why it "
-      + "is keyed on pairs of equipment kinds and must say whether it is "
-      + "measured edge to edge or centre to centre, and why Choupo ships no "
-      + "spacing table (the published ones grant no redistribution, so the "
-      + "case declares its own, with a source); a guided exercise on the "
-      + "ammonia loop's declared plan, checked by the engine in the browser: "
-      + "a short distance announced, an overlap refused; the prevailing wind "
-      + "(ignition sources upwind of releases) and the hazardous-area zones "
-      + "0, 1 and 2 as envelopes the case declares; and what the model does "
-      + "not do -- pipe cost and pressure drop (the engine routes and measures "
-      + "the pipes, and the page shows their lengths), structures, drainage.",
+    origins: ["engine", "page", "assumption"],
+    teaches: "The plot plan as three quantities (safety distance, pipe length, access): item extents from the sizer, separation edge to edge or centre to centre and its keying on kinds of equipment, why no spacing table is shipped, the draft arrangement, the downwind sector and zone-envelope checks on declared sources, and routed pipe lengths and plot area, each computed on the ammonia loop's declared plan by the engine in the browser and set beside the chapter's own arithmetic.",
     theory: "ch:size-vessel",
   },
   //  COMMISSIONED 2026-10-19 (DEV.md 4c C101): "Sera que podes fazer um
