@@ -357,6 +357,45 @@ VllePorts vllePorts(const FlashSolution& sol, std::size_t n)
     return p;
 }
 
+//  A MARGINAL PUBLISHED LIQUID (C550 S0b).  The tangent-plane test of each
+//  published liquid may land in the marginal band (tm between -1e-3 and
+//  -1e-8, a trial distinct from the liquid): a proof that a further liquid
+//  lowers G, too weak to refuse.  The answer is kept (acceptance unchanged)
+//  and SAID, by one sentence for every path (LL, warm start, VLLE sub-answers).
+//  Empty when neither liquid is marginal.
+static std::string marginalPublishedSentenceFor(
+    const ThermoPackage& thermo, const std::vector<std::size_t>& act,
+    const char* nameA, bool mA, scalar tmA, const sVector& yA,
+    const char* nameB, bool mB, scalar tmB, const sVector& yB)
+{
+    if (!mA && !mB) return std::string();
+    std::ostringstream m;
+    m << "a published liquid is marginal";
+    int cnt = 0;
+    auto one = [&](const char* nm, scalar tm, const sVector& y)
+    {
+        scalar sw = 0.0;
+        for (std::size_t i : act) if (i < y.size()) sw += y[i];
+        m << (cnt++ ? "; and in liquid " : ": in liquid ") << nm
+          << " a further liquid at (";
+        bool first = true;
+        for (std::size_t i : act)
+            if (i < y.size())
+            {
+                if (!first) m << ", ";
+                first = false;
+                m << thermo.comp(i).name() << " " << std::defaultfloat
+                  << std::setprecision(3) << (sw > 0.0 ? y[i] / sw : y[i]);
+            }
+        m << ") has tm = " << std::scientific
+          << std::setprecision(3) << tm;
+    };
+    if (mA) one(nameA, tmA, yA);
+    if (mB) one(nameB, tmB, yB);
+    m << "; above the refusal threshold -1.0e-3";
+    return m.str();
+}
+
 FlashSolution
 IsothermalFlash::solveCore(const FlashInput&    in,
                            const ThermoPackage& thermo,
@@ -768,42 +807,12 @@ IsothermalFlash::solveCore(const FlashInput&    in,
             }
         }
 
-        //  A MARGINAL PUBLISHED LIQUID (C550 S0b).  The tangent-plane test of
-        //  each published liquid may land in the marginal band (tm between
-        //  -1e-3 and -1e-8, a trial distinct from the liquid): a proof that a
-        //  further liquid lowers G, too weak to refuse.  The answer is kept
-        //  (acceptance unchanged) and SAID, by one sentence for every path.
-        //  Empty when neither liquid is marginal.
         auto marginalPublishedSentence = [&](const char* nameA, bool mA,
             scalar tmA, const sVector& yA, const char* nameB, bool mB,
             scalar tmB, const sVector& yB) -> std::string
         {
-            if (!mA && !mB) return std::string();
-            std::ostringstream m;
-            m << "a published liquid is marginal";
-            int cnt = 0;
-            auto one = [&](const char* nm, scalar tm, const sVector& y)
-            {
-                scalar sw = 0.0;
-                for (std::size_t i : act) if (i < y.size()) sw += y[i];
-                m << (cnt++ ? "; and in liquid " : ": in liquid ") << nm
-                  << " a further liquid at (";
-                bool first = true;
-                for (std::size_t i : act)
-                    if (i < y.size())
-                    {
-                        if (!first) m << ", ";
-                        first = false;
-                        m << thermo.comp(i).name() << " " << std::defaultfloat
-                          << std::setprecision(3) << (sw > 0.0 ? y[i] / sw : y[i]);
-                    }
-                m << ") has tm = " << std::scientific
-                  << std::setprecision(3) << tm;
-            };
-            if (mA) one(nameA, tmA, yA);
-            if (mB) one(nameB, tmB, yB);
-            m << "; above the refusal threshold -1.0e-3";
-            return m.str();
+            return marginalPublishedSentenceFor(thermo, act, nameA, mA, tmA, yA,
+                                                nameB, mB, tmB, yB);
         };
         auto announceMarginalPublished = [&](const std::string& sentence)
         {
@@ -1387,6 +1396,34 @@ IsothermalFlash::solveCore(const FlashInput&    in,
             if (in.z[i] > 1.0e-10)
                 (thermo.comp(i).isGasOnly() ? gasAct : act).push_back(i);
         const std::size_t nA = act.size();
+        //  C550 S0b: the one-liquid sub-answers below (VL / LL re-solves) are
+        //  held by the tangent-plane test of their liquid.  Acceptance is
+        //  `!unstable`, as before; a MARGINAL liquid is also SAID, once, by
+        //  the same sentence as the LL branch (`subMarg`, appended to the
+        //  published regime and put on AdvisoryLog where the sub-answer is
+        //  returned).
+        std::string subMarg;
+        auto subLiquidStable = [&](const sVector& x) -> bool
+        {
+            const auto st = solver::michelsenTPD(thermo.phase(pAlpha),
+                                                 in.T, in.P, x);
+            if (!st.unstable && st.marginal)
+            {
+                const std::string w = marginalPublishedSentenceFor(
+                    thermo, act, "alpha", true, st.tmMin, st.trialY,
+                    "", false, 0.0, sVector());
+                if (subMarg.find(w) == std::string::npos)
+                    subMarg += (subMarg.empty() ? "" : "; ") + w;
+            }
+            return !st.unstable;
+        };
+        auto announceSubMarg = [&](FlashSolution& s)
+        {
+            if (subMarg.empty()) return;
+            s.regime += "; " + subMarg;
+            AdvisoryLog::instance().add("solver", "warning",
+                "isothermalFlash VLLE", subMarg);
+        };
         if (!gasAct.empty() && nA == 0)
         {
             //  ONLY gas-only species present: one vapour, nothing to split.
@@ -1833,8 +1870,7 @@ IsothermalFlash::solveCore(const FlashInput&    in,
                     //  a second liquid under the vapour?  (A V/F of 1 has no
                     //  liquid to test.)
                     holds = !(s2.V_over_F < 1.0 - 1.0e-12)
-                         || !solver::michelsenTPD(thermo.phase(pAlpha),
-                                                  in.T, in.P, s2.x).unstable;
+                         || subLiquidStable(s2.x);
                 }
                 if (holds)
                 {
@@ -1856,6 +1892,7 @@ IsothermalFlash::solveCore(const FlashInput&    in,
                     s2.regime = s2.regime + " -- VLLE: the three-phase search"
                                 " found nothing; the stability tests chose this"
                                 " narrower solve (announced)";
+                    announceSubMarg(s2);
                     return s2;
                 }
             }
@@ -2080,8 +2117,7 @@ IsothermalFlash::solveCore(const FlashInput&    in,
                             sv.verbosity = 0;
                             FlashSolution s3 = solveCore(in, thermo, sv);
                             if (s3.converged && (s3.V_over_F > 1.0 - 1.0e-12
-                                || !solver::michelsenTPD(thermo.phase(pAlpha),
-                                                         in.T, in.P, s3.x).unstable))
+                                || subLiquidStable(s3.x)))
                             {
                                 s2 = s3;
                                 holds = true;
@@ -2098,8 +2134,7 @@ IsothermalFlash::solveCore(const FlashInput&    in,
                 else
                 {
                     holds = s2.V_over_F > 1.0 - 1.0e-12
-                         || !solver::michelsenTPD(thermo.phase(pAlpha),
-                                                  in.T, in.P, s2.x).unstable;
+                         || subLiquidStable(s2.x);
                     what = dropLiquid
                         ? "one liquid below 1 % of the feed: re-solved as VL"
                         : "the two liquids are one phase: re-solved as VL";
@@ -2118,6 +2153,7 @@ IsothermalFlash::solveCore(const FlashInput&    in,
                     + "; the published state is the re-solved one.");
                 s2.regime = s2.regime + " -- VLLE: " + what;
                 s2.iterations = totalEvals;
+                announceSubMarg(s2);
                 return s2;
             }
         }
