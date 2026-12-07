@@ -102,7 +102,7 @@ interface Bench {
   patch: (p: Partial<LayoutKnobs>) => void;
   run: ReturnType<typeof useCaseFilesRun>;
   layout: PlantLayout | undefined;
-  stash: LayoutPopOutStash | null;
+  popStash: LayoutPopOutStash | null;
   engine: EngineRun;
 }
 
@@ -119,7 +119,7 @@ function useBench(): Bench {
     return files;
   }, `${LAYOUT_WITNESS}\u0000${JSON.stringify(knobs)}`, "choupoSolve");
   const layout = run.result?.layout;
-  const stash = useMemo<LayoutPopOutStash | null>(() => {
+  const popStash = useMemo<LayoutPopOutStash | null>(() => {
     if (run.busy || run.err !== null || !built.current) return null;
     const lay = run.result?.layout;
     if (!canPopOutLayout(lay)) return null;
@@ -131,15 +131,15 @@ function useBench(): Bench {
   }, [run.result, run.busy, run.err]);
   //  An open pop-out tab follows the run: each new run redraws it.
   useEffect(() => {
-    if (!stash) return;
-    try { refreshLayoutStash(window.localStorage, stash); } catch { /* blocked */ }
-  }, [stash]);
+    if (!popStash) return;
+    try { refreshLayoutStash(window.localStorage, popStash); } catch { /* blocked */ }
+  }, [popStash]);
   const engine: EngineRun = {
     mode: "live", case: LAYOUT_WITNESS, busy: run.busy,
     responds: ["the placement, the wind and the measure word"], runKey: JSON.stringify(knobs),
   };
   return {
-    knobs, preset, run, layout: run.err === null ? layout : undefined, stash, engine,
+    knobs, preset, run, layout: run.err === null ? layout : undefined, popStash, engine,
     setKnobs: (k, p) => { setK(k); setPreset(p); },
     patch: (p) => { setK((k) => ({ ...k, ...p })); setPreset(""); },
   };
@@ -148,7 +148,7 @@ function useBench(): Bench {
 // ---- the figure and its controls --------------------------------------------------------------
 
 function BenchFigure({ b }: { b: Bench }): JSX.Element {
-  const { run, layout, stash } = b;
+  const { run, layout, popStash } = b;
   const scene = useMemo(() => layoutScene(layout), [layout]);
   const lines = layoutLines(run.log);
   return (
@@ -159,15 +159,15 @@ function BenchFigure({ b }: { b: Bench }): JSX.Element {
         note="placements and separations are the case's declarations; findings, routes and areas are the engine's layout check" />
       {run.err === null && scene && (
         <Box mt={8}>
-          {stash && (
+          {popStash && (
             <Group justify="flex-end" mb={4} gap="xs">
               <Button size="compact-xs" variant="default"
                 leftSection={<IconExternalLink size={13} />}
                 title="Open this plot plan full-window in a new browser tab"
-                onClick={() => openLayoutPopOut(stash)}>
+                onClick={() => openLayoutPopOut(popStash)}>
                 Open in new tab
               </Button>
-              <ExportLayoutButton layout={stash.layout} stale={NOT_STALE} getStash={() => stash} />
+              <ExportLayoutButton layout={popStash.layout} stale={NOT_STALE} getStash={() => popStash} />
             </Group>
           )}
           <PlantLayout3D scene={scene} height={420} />

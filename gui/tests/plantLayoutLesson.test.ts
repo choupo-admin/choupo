@@ -412,10 +412,10 @@ describe("plant layout: the problems' answers", () => {
     expect([hit(-40, 10), hit(-40, -30), hit(40, 0), hit(-80, 0)]).toEqual([true, false, false, false]);
     expect(ans("wind")).toBe("(-40, 10)");
   });
-  it("short-distance: 56 + (2.668 + 0.544)/2 + 4 = 61.61 m", () => {
-    expect(56 + (2.668 + 0.544) / 2 + 4).toBeCloseTo(61.606, 3);
-    expect(ans("short-distance")).toBe("61.61 m");
-    expect(60 - 56 - (2.668 + 0.544) / 2).toBeCloseTo(2.394, 3);
+  it("short-distance: 56 + (2.6 + 0.6)/2 + 4 = 61.60 m", () => {
+    expect(56 + (2.6 + 0.6) / 2 + 4).toBeCloseTo(61.6, 9);
+    expect(ans("short-distance")).toBe("61.60 m");
+    expect(60 - 56 - (2.6 + 0.6) / 2).toBeCloseTo(2.4, 9);
   });
   it("plot-share: 3 000 / 25 000 = 12 %", () => { expect(3000 / 25000).toBeCloseTo(0.12, 12); expect(ans("plot-share")).toBe("12 %"); });
   it("zone-distance: a 15 x 10 m room 10 m east of the axis is 2.5 m away, inside r = 4.5 m", () => {
