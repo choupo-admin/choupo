@@ -27,6 +27,7 @@ License
 \*---------------------------------------------------------------------------*/
 
 #include "unitOperations/distillation/ColumnInternal.H"
+#include "unitOperations/distillation/ColumnSpec.H"
 #include "core/InfeasibleTrial.H"
 #include "unitOperations/distillation/ColumnWork.H"
 #include "thermo/PropertyDomainError.H"
@@ -788,98 +789,48 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         columnwork::ColumnWork& w; int v;
         ~WorkPrinter() { if (v >= 2 && !w.rungs.empty()) std::cout << w.line(); }
     } workPrinter{work, verbosity};
-    auto operDict = dict->subDict("operation");
-    //  A REACTIVE FULL MESH CARRIES THE REACTION (DEV.md 4c C231, C233).
-    //  C169 refused `model fullMESH;` over a `reaction {}` because the stage
-    //  rows carried no extent; they do now: the equilibrium extents as
-    //  unknowns (component rows -nu_i xi, total rows -sumNu xi, NO
-    //  heat-of-reaction term -- the energy rows price on the elements datum,
-    //  which already holds it), or, for a `kinetics {}` block, the extent
-    //  COMPUTED per reactive stage from the rate and the catalyst mass.
-    //  Where this column's advisories begin (the failure diagnosis reads
-    //  only what THIS solve raised, ColumnDiagnosis.H).
+    //  C566 S4a: the dictionary's declarations are READ by one function
+    //  (ColumnSpec.cpp, the lookups moved verbatim); the names below are
+    //  references to its fields (or copies, where this body changes them).
     const std::size_t advisoryMark = AdvisoryLog::instance().entries().size();
-    const bool fullMeshWord = [&] {
-        const std::string m = dict->lookupWordOrDefault(
-            "model", operDict->lookupWordOrDefault("method", "WangHenke"));
-        return m == "fullMESH" || m == "MESH" || m == "NaphtaliSandholm";
-    }();
-    //  MURPHREE VAPOUR EFFICIENCY IN THE MESH ROWS (C538).  The vapour is not an
-    //  unknown of either Newton below: it is eliminated, y_j = K_j x_j.  With a
-    //  declared efficiency the elimination becomes a recursion from the reboiler
-    //  upwards,
-    //
-    //      y_j = y_{j+1} + E_MV ( y*_j - y_{j+1} ),      y*_j = K_j x_j,
-    //
-    //  on every TRAY; the reboiler (last stage) and a partial condenser (stage 1)
-    //  are equilibrium devices, as on the Wang-Henke path.  Stages count from the
-    //  top; under a total condenser stage 1 is the top tray.  Every balance row
-    //  then reads this y; the summation row  sum_i y_j,i = 1  still puts the
-    //  liquid at its bubble point (sum y_{j+1} = 1 below it).  y_j now depends on
-    //  every stage below, so the Jacobian is no longer block-tridiagonal: the
-    //  structure is NOT declared and the Newton takes the dense finite-difference
-    //  Jacobian, said aloud.  E_MV = 1 never enters this code: same bytes.
-    //  On a stage with TWO LIQUIDS y*_j is the vapour in equilibrium with both
-    //  (equal activities: K^I x^I = K^II x^II), so the definition does not
-    //  depend on which liquid is named; the overall liquid x_j has no K of its
-    //  own and is not used.  A modelling choice, printed when it applies.
-    const scalar EmvMesh = operDict->lookupScalarOrDefault("murphreeEfficiency", 1.0);
-    if (EmvMesh <= 0.0)
-        throw std::runtime_error("DistillationColumn: murphreeEfficiency must be "
-            "POSITIVE -- a tray that transfers nothing is not a tray");
-    const bool murphreeMesh = (EmvMesh != 1.0);
-    // A MULTI-FEED column takes its feeds as flowsheet STREAMS (`inputs (...)` ->
-    // `inputStreams`), so the plant-boundary mass + energy balance sees them.  A
-    // single-feed column keeps the legacy `in feed;` (-> `feed{}` + `composition{}`).
-    const bool   multiFeed = dict->found("inputStreams");
-    const DictPtr feedDict = multiFeed ? nullptr : dict->subDict("feed");
-    const DictPtr compDict = multiFeed ? nullptr : dict->subDict("composition");
+    auto operDict = dict->subDict("operation");
+    ColumnSpec spec = readColumnSpec(dict, thermo, verbosity, companion("condenser"),
+        [&]() { return readDecanter(operDict, dict->name(), thermo); }, decanterR_);
+    //  C566 S4b: the reaction block is read here too, and every refusal that depends on the
+    //  declaration alone is raised BEFORE the first feed is priced or a line printed.
+    spec.rx = readColumnReaction(dict, thermo, spec.fullMeshWord);
+    refuseDeclaredColumnKeys(dict, thermo, spec);
+    const bool&        fullMeshWord = spec.fullMeshWord;
+    const scalar&      EmvMesh = spec.EmvMesh;
+    const bool&        murphreeMesh = spec.murphreeMesh;
+    const bool&        multiFeed = spec.multiFeed;
+    const DictPtr&     feedDict = spec.feedDict;
+    const scalar&      P = spec.P;
+    const std::size_t  n = thermo.n();
+    const std::size_t& N = spec.N;
+    const bool&        hasR = spec.hasR;
+    const bool&        specBoil = spec.specBoil;
+    const CondenserType& condenser = spec.condenser;
+    const bool&        decant = spec.decant;
+    columnDecanter::Spec& decSpec = spec.decSpec;
+    const bool&        partialCond = spec.partialCond;
+    const bool&        murphreeTopIsDevice = spec.murphreeTopIsDevice;
+    const bool&        twoLiq = spec.twoLiq;
+    scalar R = spec.R, D = spec.D;                 // this body moves both
+    const scalar&      Bspec = spec.Bspec;
+    const scalar&      boilup = spec.boilup;
+    const std::vector<scalar>&  Ffeed = spec.Ffeed;
+    std::vector<scalar>         feedLiq = spec.feedLiq;     // reassigned below
+    const std::vector<scalar>&  feedTmol = spec.feedTmol;
+    const std::vector<scalar>&  Udraw = spec.Udraw;
+    const std::vector<scalar>&  Wdraw = spec.Wdraw;
+    const std::vector<sVector>& feedComp = spec.feedComp;
+    std::vector<FeedRecord>&    feedRecords = spec.feedRecords;   // q is set below
+    const scalar&      Tf = spec.Tf;
+    const std::size_t& NF = spec.NF;
+    const sVector&     z = spec.z;
+    const std::size_t& nDraws = spec.nDraws;
 
-    const scalar P  = multiFeed
-        ? operDict->lookupScalar("P", Dims::pressure)
-        : operDict->lookupScalarOrDefault("P", feedDict->lookupScalar("P", Dims::pressure),
-                                          Dims::pressure);
-
-    const std::size_t n = thermo.n();
-    auto readComp = [&](const DictPtr& cd) {
-        sVector zz(n, 0.0); scalar s = 0.0;
-        for (const auto& k : cd->keys()) zz[thermo.indexOf(k)] = cd->lookupScalar(k);
-        for (auto v : zz) s += v;
-        if (s > 0.0) for (auto& v : zz) v /= s;
-        return zz;
-    };
-
-    const std::size_t N  = static_cast<std::size_t>(operDict->lookupScalar("nStages"));
-    //  THE COLUMN'S TWO DEGREES OF FREEDOM (C231).  Either (refluxRatio,
-    //  distillateRate) -- the form every column here has always taken -- or
-    //  (bottomsRate, boilupRatio), the form a reactive column is usually
-    //  specified in: with a mole-changing reaction D is no longer F - B, so D
-    //  becomes an unknown of the full MESH closed by the top balance.  Any
-    //  other mixture of the four keys refuses by name.
-    const bool hasR  = operDict->found("refluxRatio");
-    const bool hasD  = operDict->found("distillateRate");
-    const bool hasBr = operDict->found("bottomsRate");
-    const bool hasBu = operDict->found("boilupRatio");
-    const bool specBoil = hasBr || hasBu;
-    const CondenserType condenser = readCondenserType(operDict, dict->name(), verbosity);
-    const bool decant = (condenser == CondenserType::decanter);
-    columnDecanter::Spec decSpec;
-    //  `condenser { thermo <variant>; }`: the package handed over through the one door
-    //  (UnitOperation::setCompanion) goes into the Spec and is picked INSIDE ColumnDecanter;
-    //  this file passes the column's package everywhere and never sees the other.
-    const Companion* decOwn = companion("condenser");
-    if (decOwn && !decant)
-        throw std::runtime_error("DistillationColumn '" + dict->name() + "': `condenser { thermo "
-            + decOwn->variant + "; }` selects a property variant for the condenser, and only"
-              " `type decanter` reads one (it decides the liquid-liquid split).");
-    if (decant) decSpec = readDecanter(operDict, dict->name(), thermo);
-    if (operDict->found("refluxTemperature"))
-        throw std::runtime_error("DistillationColumn '" + dict->name()
-            + "': `refluxTemperature` (subcooled reflux) is read by `model"
-              " WangHenke;` only.  The simultaneous MESH paths return saturated"
-              " reflux; remove the key or select WangHenke.");
-    const bool partialCond = (condenser == CondenserType::partial);
-    const bool murphreeTopIsDevice = partialCond;   // a decanter, like a total condenser, sits above tray 1
     auto applyMurphree = [EmvMesh, murphreeTopIsDevice](std::vector<sVector>& y)
     {
         const std::size_t Ns = y.size();
@@ -889,275 +840,6 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             for (std::size_t i = 0; i < y[j].size(); ++i)
                 y[j][i] = y[j+1][i] + EmvMesh * (y[j][i] - y[j+1][i]);
     };
-    //  TWO LIQUIDS ON A STAGE (C538 P3a): `liquidPhases one;` (default, the path every column has)
-    //  or `two;` -- solve one liquid first, test every stage, carry the flagged stages as two liquids.
-    const std::string liqWord = operDict->lookupWordOrDefault("liquidPhases", "one");
-    if (liqWord != "one" && liqWord != "two")
-        throw std::runtime_error("DistillationColumn '" + dict->name() + "': operation"
-            " `liquidPhases` must be `one` (default) or `two`, got '" + liqWord + "'.");
-    const bool twoLiq = (liqWord == "two");
-    //  C538 P3c: a decanter COEXISTS with split stages -- its rows ride at the Newton's tail
-    //  (ColumnDecanter.H) and the padded stage blocks sit in front of them.
-    if (twoLiq && specBoil)
-        throw std::runtime_error("DistillationColumn '" + dict->name() + "': `liquidPhases two;` is built"
-            " for the (refluxRatio, distillateRate) columns and for the decanter column;"
-            " `bottomsRate` / `boilupRatio` is not combined with split stages yet.");
-    scalar R = 0.0, D = 0.0, Bspec = 0.0, boilup = 0.0;
-    if (specBoil)
-    {
-        if (!(hasBr && hasBu) || hasR || hasD)
-            throw std::runtime_error("DistillationColumn '" + dict->name()
-                + "': the column's two specifications are either"
-                " (`refluxRatio`, `distillateRate`) or (`bottomsRate`,"
-                " `boilupRatio`) -- both keys of ONE pair and none of the"
-                " other.  Found:" + std::string(hasR ? " refluxRatio" : "")
-                + (hasD ? " distillateRate" : "") + (hasBr ? " bottomsRate" : "")
-                + (hasBu ? " boilupRatio" : "") + ".  A third specification"
-                " would over-determine the column; one missing leaves it"
-                " under-determined.");
-        if (!fullMeshWord)
-            throw std::runtime_error("DistillationColumn '" + dict->name()
-                + "': `bottomsRate` / `boilupRatio` close the top balance for"
-                " the distillate through the full MESH's total rows; declare"
-                " `model fullMESH;` (the constant-molal-overflow methods take"
-                " `refluxRatio` and `distillateRate`).");
-        if (!partialCond)
-            throw std::runtime_error("DistillationColumn '" + dict->name()
-                + "': `bottomsRate` / `boilupRatio` are implemented with a"
-                " PARTIAL condenser (`condenser { type partial; }`: stage 1 is"
-                " the condenser and the distillate leaves as vapour).  With a"
-                " total condenser declare `refluxRatio` and `distillateRate`.");
-        Bspec  = operDict->lookupScalar("bottomsRate", Dims::molarFlow);
-        boilup = operDict->lookupScalar("boilupRatio");
-        if (!(Bspec > 0.0) || !(boilup > 0.0))
-            throw std::runtime_error("DistillationColumn '" + dict->name()
-                + "': `bottomsRate` and `boilupRatio` must be positive.");
-    }
-    else if (decant && decSpec.mode == columnDecanter::Spec::SplitMode::product)
-    {
-        //  decanter-split: the layer's product IS the distillate; the returned share of the
-        //  layer is free, and `refluxRatio` closes it (it replaces the lever row).
-        const std::string o = decSpec.other();
-        if (!hasR)
-            throw std::runtime_error("DistillationColumn '" + dict->name() + "': `condenser { " + o
-                + " { product; } }` fixes the " + o + " layer's product and leaves the share of that"
-                " layer returned to the column free: declare `refluxRatio` (reflux / distillate) to"
-                " close it, or declare the share instead, `" + o + " { reflux <fraction>; }`.");
-        D = decSpec.product;
-        if (hasD)
-        {
-            const scalar Dd = operDict->lookupScalar("distillateRate", Dims::molarFlow);
-            if (std::abs(Dd - D) > 1.0e-9 * std::max(D, Dd))
-                throw std::runtime_error("DistillationColumn '" + dict->name() + "': `distillateRate` ("
-                    + std::to_string(Dd * 3600.0) + " kmol/h) and `condenser { " + o + " { product; } }` ("
-                    + std::to_string(D * 3600.0) + " kmol/h) are the SAME stream and disagree.  Keep one.");
-        }
-        R = operDict->lookupScalar("refluxRatio");
-        if (!(R > 0.0))
-            throw std::runtime_error("DistillationColumn '" + dict->name() + "': `refluxRatio` must be positive.");
-        decSpec.Rspec = R;
-    }
-    else if (decant)
-    {
-        if (hasR && decSpec.mode == columnDecanter::Spec::SplitMode::fraction)
-            throw std::runtime_error("DistillationColumn '" + dict->name() + "': `refluxRatio` with"
-                " `condenser { " + decSpec.other() + " { reflux " + std::to_string(decSpec.phi) + "; } }`:"
-                " the declared share fixes the reflux, so R is a RESULT.  Remove `refluxRatio`, or"
-                " declare the layer's product instead of its share (`" + decSpec.other()
-                + " { product <flow>; }`), which takes `refluxRatio`.");
-        if (hasR)
-            throw std::runtime_error("DistillationColumn '" + dict->name() + "': `refluxRatio` with"
-                " `condenser { type decanter; reflux " + decSpec.word + "; }`: the decanter returns the"
-                " WHOLE " + decSpec.word + " layer, so it fixes the reflux and R is a RESULT (printed in"
-                " the decanter block), not a specification.  Remove `refluxRatio`; the column's"
-                " specification is `distillateRate`.");
-        if (!hasD)
-            throw std::runtime_error("DistillationColumn '" + dict->name() + "': a decanter column is"
-                " specified by `distillateRate` alone (the decanter fixes the reflux).");
-        R = decanterR_;
-        D = operDict->lookupScalar("distillateRate", Dims::molarFlow);
-    }
-    else
-    {
-        R = operDict->lookupScalar("refluxRatio");
-        D = operDict->lookupScalar("distillateRate", Dims::molarFlow);
-    }
-
-    // ---- per-stage feed / side-draw maps -------------------------------
-    //  General RadFrac-style staircase: any stage may receive a feed and/or
-    //  bleed a liquid (U) or vapour (W) side draw.  The single `feed{}` block
-    //  is feed #1 (backward compatible); extra `feeds(...)` and `sideDraws(...)`
-    //  lists add more.  Feeds on the same stage are merged (mole-weighted z, q).
-    std::vector<scalar>  Ffeed(N, 0.0), feedLiq(N, 0.0), feedTmol(N, 0.0),
-                         Udraw(N, 0.0), Wdraw(N, 0.0);
-    std::vector<sVector> feedComp(N, sVector(n, 0.0));
-    //  EVERY FEED IS KEPT AS ITSELF for the full MESH's stage energy rows
-    //  (C131 review, 2026-10-25).  The rows used to price stage j's feed as
-    //  q hL(z, T) + (1-q) hV(z, T) on the MERGED per-stage scalars: a quality
-    //  blend at the overall composition for a two-phase feed (the 5.51 kW
-    //  `feedEnthalpy` below exists to avoid, on column01), and a
-    //  molar-average temperature for two feeds sharing a stage.  The duty
-    //  block below prices the same feed at its equilibrium (x, y), so under
-    //  `fullMESH` the profile was solved against one feed enthalpy and the
-    //  reboiler duty closed against another.  Each feed is priced once, by
-    //  its own state, in `stageFeedEnthalpy` below -- through `feedEnthalpy`,
-    //  the duty's own home, and on the duty's own surface (C169).
-    struct FeedRecord
-    {
-        std::size_t j = 0;
-        scalar F = 0.0, q = 1.0, T = 0.0;
-        scalar P = 0.0;                        // the STREAM's pressure (C235); 0 = the column's
-        sVector z;
-        std::optional<FeedThermalState> state; // its resolution, when it is a stream
-        std::string           name = "the feed";
-        std::optional<scalar> qDeclared;       // operation.feeds.quality, cross-checked
-    };
-    std::vector<FeedRecord> feedRecords;
-    auto addFeed = [&](std::size_t j, scalar Ff, scalar qf, scalar Tff, const sVector& zf,
-                       const FeedThermalState* st = nullptr, scalar Pff = 0.0) {
-        Ffeed[j] += Ff; feedLiq[j] += qf * Ff; feedTmol[j] += Ff * Tff;
-        for (std::size_t i = 0; i < n; ++i) feedComp[j][i] += Ff * zf[i];
-        FeedRecord r; r.j = j; r.F = Ff; r.q = qf; r.T = Tff; r.z = zf; r.P = Pff;
-        if (st) r.state = *st;
-        feedRecords.push_back(std::move(r));
-    };
-
-    // Representative primary-feed scalars (initial-guess anchor, profile
-    // marker).  The per-stage arrays above carry the real physics.
-    scalar       Tf = 0.0;
-    std::size_t  NF = 0;
-    sVector      z(n, 0.0);
-
-    //  EVERY FEED'S THERMAL STATE IS RESOLVED FROM ITS STREAM, IN BOTH
-    //  BRANCHES (the single-feed one since 2026-09-12; the multi-feed one
-    //  since 2026-10-05, DEV.md §4d D1, decided by Vítor in C35).  Each
-    //  resolution is kept with its FEED (`FeedRecord`, above) so the duty
-    //  block and the full MESH's energy rows can price a two-phase feed at
-    //  its equilibrium compositions (x, y), the rule `reporting/BalanceMath.H`
-    //  prices the same stream by -- feed by feed, so two feeds sharing a
-    //  stage are two terms (until C131 such a stage kept the blend at its
-    //  merged q).  The multi-feed branch used to read each stream's CARRIED
-    //  `vf`, so an unpinned feed that resolves vapour or two-phase reached the
-    //  MESH as a liquid -- not live on the corpus that day (measured, see
-    //  DEV.md D1).
-
-    if (multiFeed)   // ---- feeds are flowsheet streams, mapped to stages ----------
-    {
-        std::map<std::string, DictPtr> byName;
-        for (const auto& s : dict->lookupDictList("inputStreams")) byName[s->name()] = s;
-        if (!operDict->found("feeds"))
-            throw std::runtime_error("DistillationColumn: a multi-input column needs "
-                "`operation { feeds ( { stream <name>; stage <k>; } ... ); }` to map each "
-                "input stream to a stage.");
-        bool first = true;
-        for (const auto& fe : operDict->lookupDictList("feeds"))
-        {
-            const std::string sName = fe->lookupWord("stream");
-            const std::size_t st = static_cast<std::size_t>(fe->lookupScalar("stage"));
-            if (st < 1 || st > N)
-                throw std::runtime_error("DistillationColumn: a feed `stage` is out of range.");
-            if (st == 1)
-                refuseStageOneTerm(dict->name(), "feed '" + sName + "'",
-                                   kStageOneFeedRemedy);
-            auto it = byName.find(sName);
-            if (it == byName.end())
-                throw std::runtime_error("DistillationColumn: feed stream '" + sName
-                    + "' is not among the column's `inputs (...)`.");
-            const auto& sd = it->second;
-            const scalar  Ff  = sd->lookupScalar("F", Dims::molarFlow);
-            const scalar  Tfe = sd->lookupScalar("T", Dims::temperature);
-            const sVector zf  = readComp(sd->subDict("composition"));
-            // The feed's thermal state lives in the STREAM (information follows the
-            // streams): the McCabe--Thiele quality q = 1 - vf, with vf what the
-            // stream MEANS -- its declaration when pinned, its producer's answer
-            // when produced, and otherwise its own equilibrium at (T, P, z),
-            // single phase included (the same one home as the single-feed
-            // branch).  A redundant operation.feeds.quality that DISAGREES is
-            // exactly the column08-class silent bug (a vapour feed declared
-            // liquid) -> REFUSE it loudly.
-            const scalar Pfe = sd->lookupScalarOrDefault("P", P, Dims::pressure);
-            const FeedThermalState fst =
-                resolveFeedThermalState(sd, Tfe, Pfe, zf, thermo, dict->name());
-            //  q is set below, from the feed's enthalpy (C169), and a declared
-            //  `quality` is cross-checked against THAT.
-            addFeed(st - 1, Ff, 1.0 - fst.vf, Tfe, zf, &fst, Pfe);
-            feedRecords.back().name = sName;
-            if (fe->found("quality"))
-                feedRecords.back().qDeclared = fe->lookupScalar("quality");
-            if (first) { Tf = Tfe; NF = st; z = zf; first = false; }
-        }
-    }
-    else             // ---- legacy single feed{} block + feedStage ----------------
-    {
-        Tf = feedDict->lookupScalar("T", Dims::temperature);
-        NF = static_cast<std::size_t>(operDict->lookupScalar("feedStage"));
-        if (NF < 1 || NF > N)
-            throw std::runtime_error("DistillationColumn(simultaneous): feedStage "
-                "must be 2..nStages");
-        if (NF == 1)
-            refuseStageOneTerm(dict->name(), "the feed (`feedStage 1`)",
-                               kStageOneFeedRemedy);
-        z = readComp(compDict);
-        //  SAME RULE AS WANG-HENKE, and the same one home reached from both --
-        //  this branch used to read `feedQuality` with its own default, which
-        //  is how one defect came to have two transcriptions.
-        const scalar Pfp = feedDict->lookupScalarOrDefault("P", P, Dims::pressure);
-        const FeedThermalState primaryFeedState =
-            resolveFeedThermalState(feedDict, Tf, Pfp, z, thermo, dict->name());
-        //  Cross-checked below, against the q the column uses (C169).
-        addFeed(NF - 1, feedDict->lookupScalar("F", Dims::molarFlow),
-                1.0 - primaryFeedState.vf, Tf, z, &primaryFeedState, Pfp);
-        feedRecords.back().name =
-            feedDict->lookupWordOrDefault("streamName", "the feed");
-
-        // legacy INLINE extra feeds (a side channel -- NOT on the flowsheet graph,
-        // so the plant-boundary balance misses them; prefer `inputs (...)` streams).
-        if (operDict->found("feeds"))
-            for (const auto& fe : operDict->lookupDictList("feeds"))
-            {
-                const std::size_t st = static_cast<std::size_t>(fe->lookupScalar("stage"));
-                if (st < 1 || st > N)
-                    throw std::runtime_error("DistillationColumn: a feed `stage` is out of range.");
-                if (st == 1)
-                    refuseStageOneTerm(dict->name(), "an inline `feeds` entry",
-                                       kStageOneFeedRemedy);
-                const scalar Ff = fe->lookupScalar("F", Dims::molarFlow);
-                const scalar qf = fe->lookupScalarOrDefault("quality", 1.0);
-                const scalar Tfe = fe->lookupScalarOrDefault("T", Tf, Dims::temperature);
-                addFeed(st - 1, Ff, qf, Tfe, readComp(fe->subDict("composition")));
-                //  An inline feed is a dict declaration, not a stream: it has
-                //  no state to resolve, so it is priced at its declared q (a
-                //  blend at its own z).  Its q DEFAULTS to 1 when `quality` is
-                //  not declared, and that default is not announced -- a gap
-                //  recorded in docs/design/review-c131-separations.md (M5).
-                //  No corpus case uses an inline feed.
-            }
-    }
-    // side draws:  sideDraws ( { stage k; phase liquid|vapor; rate ..; } ... )
-    std::size_t nDraws = 0;
-    if (operDict->found("sideDraws"))
-        for (const auto& dr : operDict->lookupDictList("sideDraws"))
-        {
-            const std::size_t st = static_cast<std::size_t>(dr->lookupScalar("stage"));
-            if (st < 1 || st > N)
-                throw std::runtime_error("DistillationColumn: a sideDraw `stage` is out of range.");
-            if (st == 1)
-                refuseStageOneTerm(dict->name(), "a side draw", kStageOneDrawRemedy);
-            const scalar rate = dr->lookupScalar("rate", Dims::molarFlow);
-            //  Same rule as the `model` slot above (2026-09-07): the else was
-            //  a catch-all, so `phase vapou;` drew LIQUID -- byte-identical to
-            //  a liquid draw, while the vapour draw it asked for moves the
-            //  reboiler duty by 10 %.  A declared word the site does not know
-            //  refuses.
-            const std::string ph = dr->lookupWordOrDefault("phase", "liquid");
-            if (ph != "liquid" && ph != "vapor" && ph != "vapour" && ph != "V")
-                throw std::runtime_error("DistillationColumn: "
-                    + registryRefusal::message("side-draw phase", ph,
-                        {"liquid", "vapour", "vapor", "V"}, "Accepted"));
-            if (ph == "vapor" || ph == "vapour" || ph == "V") Wdraw[st - 1] += rate;
-            else                                              Udraw[st - 1] += rate;
-            ++nDraws;
-        }
 
     //  THE ONE ENTHALPY SURFACE of this column (C169): the CMO q below, the
     //  full MESH's rows, its feeds, its energy scale and both duties read it.
@@ -1384,221 +1066,25 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     //  The reaction HEAT is NOT fed back into the CMO flows: this is the honest
     //  bubble-point SCREENING model for reactive distillation; the full energy
     //  coupling is the deferred full-MESH step.
-    sVector nu(n, 0.0);
-    std::vector<std::size_t> rxStages;
-    scalar Ka298 = 1.0, dHrxn = 0.0;               // K_a(T) = Ka298·exp(-dHrxn/R·(1/T − 1/298.15))
-    enum class KaForm { vantHoff, records, formula };
-    KaForm kaForm = KaForm::vantHoff;
-    std::shared_ptr<Formula> lnKaFormula;          // `equilibrium { lnKa "..."; }`
-    scalar kaTmin = 0.0, kaTmax = 0.0;             // its declared validity (0 = none)
-    bool   kinetic = false, adsorption = false;    // kinetic (rate) vs equilibrium mode
-    //  `kinetics { model expression; }` (C233): the rate is a law WRITTEN in the
-    //  case and read by the reaction factory; the column hands it T, P, x and
-    //  the PACKAGE's activities a[i] = gamma_i x_i.
-    bool   kineticExpr = false;
-    std::unique_ptr<ReactionRate> exprLaw;
-    scalar kfA = 0.0, kfEa = 0.0, krA = 0.0, krEa = 0.0, mCatPerStage = 0.0;
-    sVector Kads(n, 0.0);                           // adsorption equilibrium constants
-    sVector order(n, 0.0);                          // FORWARD order (kinetic mode only)
-    const bool reactive = dict->found("reaction"); if (reactive) announceDeclaredHeatDivergence(*dict->subDict("reaction"), "DistillationColumn '" + dict->name() + "'");
-    if (reactive)
-    {
-        auto rx = dict->subDict("reaction");
-        for (const auto& s : rx->lookupDictList("stoichiometry"))
-            nu[thermo.indexOf(s->lookupWord("component"))] = s->lookupScalar("nu");
-        scalar sumNu = 0.0; for (auto v : nu) sumNu += v;
-        if (std::abs(sumNu) > 1.0e-9 && !fullMeshWord)
-            throw std::runtime_error("DistillationColumn: a reaction with"
-                " Sum nu != 0 (" + std::to_string(sumNu) + ") changes the"
-                " internal molar flows, which `model simultaneous;` holds"
-                " constant (constant molal overflow).  Declare `model"
-                " fullMESH;`: its total rows carry the mole change"
-                " (-Sum nu xi) and its energy rows price the heat of reaction"
-                " on the elements datum.  Sum nu = 0 reactions (esterification)"
-                " run under either model.");
-        for (auto v : rx->lookupList("reactiveStages"))
-            rxStages.push_back(static_cast<std::size_t>(v) - 1);
-        if (rx->found("kinetics"))                 // KINETIC (rate-limited) reactive distillation
-        {
-            kinetic = true;
-            auto kin = rx->subDict("kinetics");
-            //  A declared word the site dispatches on refuses a word it does
-            //  not know (the 2026-09-07 rule): this was `== "adsorption"` with
-            //  every other word -- a typo included -- silently running the
-            //  pseudo-homogeneous law.
-            const std::string kinModel =
-                kin->lookupWordOrDefault("model", "pseudoHomogeneous");
-            if (kinModel != "pseudoHomogeneous" && kinModel != "adsorption"
-                && kinModel != "expression")
-                throw std::runtime_error("DistillationColumn: "
-                    + registryRefusal::message("reaction kinetics model", kinModel,
-                        {"pseudoHomogeneous", "adsorption", "expression"}, "Accepted"));
-            adsorption = (kinModel == "adsorption");
-            kineticExpr = (kinModel == "expression");
-            if (kineticExpr)
-            {
-                //  The law is read by the reaction FACTORY from a copy of the
-                //  block that holds only what the law reads: `model` and
-                //  `catalystMass` are the COLUMN's keys.
-                const std::string who = "DistillationColumn '" + dict->name()
-                    + "' (kinetics model expression)";
-                if (kin->found("forward") || kin->found("reverse") || kin->found("adsorption"))
-                    throw std::runtime_error(who + ": `forward`, `reverse` and"
-                        " `adsorption` belong to the native kinetics words; an"
-                        " expression law writes its own legs inside the law.");
-                DictPtr rxCopy = rx->deepCopy();
-                DictPtr kinCopy = rxCopy->subDict("kinetics");
-                kinCopy->erase("model");
-                kinCopy->erase("catalystMass");
-                kinCopy->insert("type", std::string("expression"));
-                RateOffer offer;
-                offer.pressure      = true;
-                offer.concentration = false;
-                offer.concentrationBasis = "the column forms no concentration";
-                offer.activities    = true;
-                exprLaw = ReactionRate::New(rxCopy, thermo, who, offer);
-                //  The law read the COPY; the keys it consumed are the
-                //  factory's reader's, and are declared so here (its own key
-                //  list already refuses a misspelt one by name).
-                for (const auto& key : kin->keys())
-                    if (key != "model" && key != "catalystMass")
-                        kin->noteForeignBlock(key);
-                if (exprLaw->declaredBasis() != "catalystMass")
-                    throw std::runtime_error(who + ": the column's kinetic stage"
-                        " carries a CATALYST MASS (`catalystMass` on the"
-                        " kinetics block), so the law must declare `basis"
-                        " catalystMass;` -- a rate per reactor volume has no"
-                        " volume on a stage to multiply.");
-            }
-            else {
-            auto fwd = kin->subDict("forward"); kfA = fwd->lookupScalar("A"); kfEa = fwd->lookupScalar("Ea");
-            auto rev = kin->subDict("reverse"); krA = rev->lookupScalar("A"); krEa = rev->lookupScalar("Ea");
-            //  THE FORWARD ORDER HAS ONE HOME, and this reader had escaped it
-            //  (found 2026-09-27, beside D06): the rate used |nu| as the
-            //  exponent of every reactant without reading `order` at all --
-            //  a sixth reader of the decision §5 says has one home.  It now
-            //  goes through Reaction::forwardOrder like the CSTR, the PFR, the
-            //  batch reactor, the dynamic CSTR and RateLaw: a declared order is
-            //  honoured, a reactant with none REFUSES by name.  The REVERSE leg
-            //  stays mass-action on the products (nu > 0), the order detailed
-            //  balance fixes.  The equilibrium mode reads no order.
-            for (const auto& s : rx->lookupDictList("stoichiometry"))
-            {
-                const std::string c = s->lookupWord("component");
-                const std::size_t i = thermo.indexOf(c);
-                order[i] = Reaction::forwardOrder(*s, nu[i], c,
-                    "DistillationColumn (kinetic reaction)");
-            }
-            if (adsorption)
-            {
-                std::vector<bool> declaredK(n, false);
-                for (const auto& a : kin->lookupDictList("adsorption"))
-                {
-                    const std::size_t i = thermo.indexOf(a->lookupWord("component"));
-                    Kads[i] = a->lookupScalar("K");
-                    declaredK[i] = true;
-                }
-                //  An UNDECLARED K on a species that is IN the rate law makes
-                //  its adsorbed activity a'_i = K_i a_i / M_i identically zero
-                //  and switches a whole leg of the rate off -- the forward leg
-                //  for a reactant, the reverse leg for a product.  Until D06
-                //  (2026-09-27) the product case was worse still: the reverse
-                //  leg skipped a zero activity and priced the product at unit
-                //  activity.  Either way it is a number nobody declared, so a
-                //  reacting species without its K refuses.  (An explicit
-                //  `K 0;` is a claim and is honoured; an INERT species with no
-                //  K adsorbs nothing, which is what its absence says.)
-                for (std::size_t i = 0; i < n; ++i)
-                    if (nu[i] != 0.0 && !declaredK[i])
-                        throw std::runtime_error("DistillationColumn: the"
-                            " `adsorption` kinetics give every species in the"
-                            " rate law an adsorbed activity a'_i = K_i a_i / M_i,"
-                            " and '" + thermo.comp(i).name() + "' (nu = "
-                            + std::to_string(nu[i]) + ") declares no K in"
-                            " `kinetics.adsorption`.\n"
-                            "    Without it a'_i is zero and the "
-                            + std::string(nu[i] < 0.0 ? "FORWARD" : "REVERSE")
-                            + " leg of the rate vanishes -- a number nobody"
-                            " declared.\n"
-                            "    REMEDY: add `{ component " + thermo.comp(i).name()
-                            + "; K <value>; }` to `kinetics.adsorption`"
-                            " (an explicit `K 0;` is honoured as a claim).");
-            }
-            }   // native words
-            const scalar mCatTot = kin->lookupScalar("catalystMass", Dims::mass);   // kg total
-            mCatPerStage = (!rxStages.empty()) ? mCatTot * 1000.0 / rxStages.size() : 0.0;  // g/stage
-        }
-        else                                       // EQUILIBRIUM reactive distillation
-        {
-            auto eq = rx->subDict("equilibrium");
-            const int nForms = (eq->found("Ka298") ? 1 : 0) + (eq->found("Ka") ? 1 : 0)
-                             + (eq->found("fromRecords") ? 1 : 0)
-                             + (eq->found("lnKa") ? 1 : 0);
-            if (nForms != 1)
-                throw std::runtime_error("DistillationColumn '" + dict->name()
-                    + "': `reaction.equilibrium` declares its K_a(T) in EXACTLY"
-                    " ONE form: `Ka298` (+ `dHrxn`), `Ka`, `fromRecords;` or"
-                    " `lnKa \"<formula>\";` (+ `parameters {}`); found "
-                    + std::to_string(nForms) + ".");
-            if (eq->found("Ka298"))                // van't Hoff form
-            { Ka298 = eq->lookupScalar("Ka298"); dHrxn = eq->lookupScalarOrDefault("dHrxn", 0.0); }
-            else if (eq->found("Ka"))              // constant K_a
-            { Ka298 = eq->lookupScalar("Ka"); dHrxn = 0.0; }
-            else if (eq->found("fromRecords"))
-                kaForm = KaForm::records;
-            else
-            {
-                kaForm = KaForm::formula;
-                //  ln K_a(T) WRITTEN in the case (the C67 rule): dimensionless,
-                //  T the only state symbol, every parameter with its unit.
-                const std::string text = eq->lookupWord("lnKa");
-                std::vector<std::string> known = { "T" };
-                std::vector<std::pair<std::string, std::pair<scalar, Dimensions>>> prm;
-                if (eq->found("parameters"))
-                {
-                    auto pd = eq->subDict("parameters");
-                    for (const auto& key : pd->keys())
-                    {
-                        if (!pd->hasDimensions(key))
-                            throw std::runtime_error("DistillationColumn: lnKa"
-                                " parameter `" + key + "` carries no unit"
-                                " (write `-` for a pure number).");
-                        prm.push_back({key, {pd->lookupScalar(key), pd->dimensionsOf(key)}});
-                        known.push_back(key);
-                    }
-                }
-                Formula::Resolver resolve = [&](const std::string& id)
-                    -> std::optional<Formula::Symbol>
-                {
-                    Formula::Symbol sy;
-                    if (id == "T") { sy.slot = 0; sy.dims = Dims::temperature; return sy; }
-                    for (const auto& pr : prm)
-                        if (pr.first == id)
-                        { sy.constant = true; sy.value = pr.second.first;
-                          sy.dims = pr.second.second; return sy; }
-                    return std::nullopt;
-                };
-                Formula::TableResolver noTables =
-                    [](const std::string&) -> std::shared_ptr<const Formula::Table>
-                    { return nullptr; };
-                lnKaFormula = std::make_shared<Formula>(Formula::compile(
-                    text, resolve, noTables,
-                    "DistillationColumn '" + dict->name() + "' reaction.equilibrium.lnKa",
-                    known));
-                if (lnKaFormula->dims() != Dims::dimensionless)
-                    throw std::runtime_error("DistillationColumn: `lnKa` must be"
-                        " dimensionless (it is the logarithm of an activity"
-                        " quotient); write the temperature as `T / Kelvin` with"
-                        " `Kelvin 1 K;` among the parameters.");
-                if (eq->found("validity"))
-                {
-                    auto vd = eq->subDict("validity");
-                    kaTmin = vd->lookupScalar("Tmin", Dims::temperature);
-                    kaTmax = vd->lookupScalar("Tmax", Dims::temperature);
-                }
-            }
-        }
-    }
+    ColumnReaction& rxs = spec.rx;
+    const sVector& nu = rxs.nu;
+    std::vector<std::size_t>& rxStages = rxs.rxStages;
+    const scalar& Ka298 = rxs.Ka298;
+    const scalar& dHrxn = rxs.dHrxn;
+    const KaForm& kaForm = rxs.kaForm;
+    const std::shared_ptr<Formula>& lnKaFormula = rxs.lnKaFormula;
+    const scalar& kaTmin = rxs.kaTmin;
+    const scalar& kaTmax = rxs.kaTmax;
+    const bool& kinetic = rxs.kinetic;
+    const bool& adsorption = rxs.adsorption;
+    const bool& kineticExpr = rxs.kineticExpr;
+    const std::unique_ptr<ReactionRate>& exprLaw = rxs.exprLaw;
+    const scalar& kfA = rxs.kfA;  const scalar& kfEa = rxs.kfEa;
+    const scalar& krA = rxs.krA;  const scalar& krEa = rxs.krEa;
+    const scalar& mCatPerStage = rxs.mCatPerStage;
+    const sVector& Kads = rxs.Kads;
+    const sVector& order = rxs.order;
+    const bool& reactive = rxs.reactive;
     //  ln K_a(T): THE ONE HOME of the equilibrium constant, whatever form the
     //  case declared.  `Ka298`/`dHrxn`/`Ka` keep their arithmetic exactly (the
     //  logarithm of the same product), so the esterification columns are
@@ -1843,25 +1329,13 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     //  (armijo = bounded, none = legacy); a case declares it ONCE, and both
     //  at once is refused.  The block's keys reach `dict` through
     //  buildAugmentedDict, so they are read here as top-level entries.
+    //  (C566 S4b: the word's refusals -- not bounded|legacy, both homes declared,
+    //  lineSearch not armijo|none -- are raised in refuseDeclaredColumnKeys at read time.)
     std::string newtonWord =
         operDict->lookupWordOrDefault("newton", "bounded");
-    if (newtonWord != "bounded" && newtonWord != "legacy")
-        throw std::runtime_error("DistillationColumn(simultaneous): operation"
-            " `newton` must be `bounded` (default) or `legacy`, got '"
-            + newtonWord + "'");
     if (dict->found("lineSearch"))
     {
-        if (operDict->found("newton"))
-            throw std::runtime_error("DistillationColumn(simultaneous): both"
-                " operation `newton " + newtonWord + ";` and solverDict"
-                " `lineSearch " + dict->lookupWord("lineSearch") + ";` are"
-                " declared.  They are ONE choice (armijo = newton bounded,"
-                " none = newton legacy): declare it once.");
         const std::string ls = dict->lookupWord("lineSearch");
-        if (ls != "armijo" && ls != "none")
-            throw std::runtime_error("DistillationColumn(simultaneous): solverDict"
-                " `lineSearch` must be `armijo` (default) or `none` (the legacy"
-                " Newton), got '" + ls + "'");
         newtonWord = (ls == "none") ? "legacy" : "bounded";
         if (verbosity >= 1)
             std::cout << "  [solver] column Newton: lineSearch " << ls
@@ -2258,9 +1732,6 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     //  returned NOT converged (below, once per Newton phase), never the
     //  default.  A declared `stageProfile` wins over both.
     const std::string seedWord = operDict->lookupWordOrDefault("seed", "default");
-    if (seedWord != "default" && seedWord != "thermodynamic")
-        throw std::runtime_error("DistillationColumn '" + dict->name() + "': operation"
-            " `seed` must be `default` or `thermodynamic`, got '" + seedWord + "'.");
     const bool seedThermoAsked = (seedWord == "thermodynamic");
     sVector seedFeedFlow(n, 0.0);                  // the feeds' component flows, [kmol/s]
     if (reactive)                                  // the blended composition the default seed uses
@@ -2472,14 +1943,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             const scalar mX = dict->found("maxStepX")
                 ? dict->lookupScalar("maxStepX")
                 : std::numeric_limits<scalar>::infinity();
-            if (!(mT > 0.0))
-                throw std::runtime_error("DistillationColumn(simultaneous):"
-                    " solverDict `maxStepT` must be > 0 K, got "
-                    + std::to_string(mT));
-            if (!(mX > 0.0))
-                throw std::runtime_error("DistillationColumn(simultaneous):"
-                    " solverDict `maxStepX` must be > 0, got "
-                    + std::to_string(mX));
+            //  (maxStepT / maxStepX > 0 is refused at read time, refuseDeclaredColumnKeys.)
             opts.maxStep.assign(nU, std::numeric_limits<scalar>::infinity());
             for (std::size_t j = 0; j < N; ++j)
             {
@@ -2493,11 +1957,6 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                           << "\n";
         }
     }
-    if (!meshBoxed && (dict->found("maxStepT") || dict->found("maxStepX")))
-        throw std::runtime_error("DistillationColumn(simultaneous): solverDict"
-            " maxStepT / maxStepX cap the bounded Newton's step and are not"
-            " read by the legacy Newton (`newton legacy;` / `lineSearch none;`);"
-            " a declared cap nothing reads is refused.");
 
     //  THE MESH JACOBIAN IS BLOCK-TRIDIAGONAL, AND THE SOLVER IS TOLD SO.
     //  Stage j's residual sees only stages j-1, j, j+1 (measured on the
@@ -2529,9 +1988,6 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     //  applies and says so.  The first iteration's dense FD audit still
     //  measures the analytic bands against finite differences.
     const std::string jacWord = dict->lookupWordOrDefault("jacobian", "auto");
-    if (jacWord != "auto" && jacWord != "fd" && jacWord != "analytic")
-        throw std::runtime_error("DistillationColumn(simultaneous): solverDict"
-            " `jacobian` must be auto, fd or analytic, got '" + jacWord + "'");
     long analyticPackageEvals = 0;
     std::mutex analyticCountLock;
     std::string analyticWhyNot;
@@ -3143,29 +2599,15 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     {
         solver::PTOptions& o = ptOpt;
         DictPtr pd = ptAsked ? dict->subDict("pseudoTransient") : DictPtr();
-        static const char* const known[] = {"Co0", "maxCo", "growthMax", "serExponent",
-            "nOuterCorrectors", "maxSteps", "handOffTol", "acceptRatio", "maxRejected"};
-        if (pd)
-            for (const auto& k : pd->keys())
-            {
-                bool ok = false;
-                for (const char* kk : known) ok = ok || k == kk;
-                if (!ok)
-                    throw std::runtime_error("DistillationColumn '" + dict->name()
-                        + "': pseudoTransient { " + k + " } is not a key the column reads"
-                          " (Co0, maxCo, growthMax, serExponent, nOuterCorrectors,"
-                          " maxSteps, handOffTol, acceptRatio, maxRejected)");
-            }
+        //  (the block's unknown keys and out-of-range values are refused at read time,
+        //  refuseDeclaredColumnKeys; a default is in range by construction.)
         std::ostringstream tb;
         auto rd = [&](const char* k, scalar def, scalar lo) -> scalar
         {
             scalar v = def;
             const bool decl = pd && pd->found(k);
             if (decl) v = pd->lookupScalar(k);
-            if (!(v > lo))
-                throw std::runtime_error("DistillationColumn '" + dict->name()
-                    + "': pseudoTransient { " + k + " } must be > " + std::to_string(lo)
-                    + ", got " + std::to_string(v));
+            (void)lo;
             tb << (tb.tellp() > 0 ? ", " : "") << k << " " << v << (decl ? " (declared)" : " (default)");
             return v;
         };
@@ -3180,10 +2622,6 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         o.maxRejected = static_cast<int>(rd("maxRejected", o.maxRejected, -1.0));
         ptTable = tb.str();
     }
-    if (ptAsked && reactive)
-        throw std::runtime_error("DistillationColumn '" + dict->name()
-            + "': pseudoTransient is wired for the non-reactive CMO simultaneous MESH"
-              " only (P1); it is refused on a reactive column");
     //  Runs the march from `uStart`, announces it, then polishes with today's
     //  Newton (cmoPhases) from the hand-off point.  `rung` names the caller.
     auto ptSolve = [&](const sVector& uStart, const std::string& rung, bool explicitAsk) -> solver::NDResult
@@ -3666,9 +3104,6 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         else std::fill(splitIn.begin(), splitIn.end(), static_cast<char>(0));
     };
     const auto conv_or_ok = [](bool ran, bool conv) { return ran && conv; };
-    if (twoLiq && (reactive || thermo.hasReactiveEquilibrium()))
-        throw std::runtime_error("DistillationColumn '" + dict->name() + "': `liquidPhases two;` is not"
-            " combined with a reacting column (the reactive equilibrium rows of a split stage are not built).");
     auto twoLiquidSolve = [&](std::size_t mvB, sVector& wBase, const solver::NDOptions& obase,
                               const std::function<sVector(const sVector&, const SplitCtx&)>& resBase,
                               bool& converged, const std::string& modelName,
