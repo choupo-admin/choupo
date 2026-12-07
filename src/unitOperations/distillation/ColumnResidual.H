@@ -34,6 +34,7 @@ Description
     `residualWith`, `stageKOnTrial` and `rateOnTrial` were lambdas inside
     DistillationColumn::solveSimultaneous; their bodies are moved here
     unchanged and read the state they captured through ColumnEval.
+    S6b adds `residualFullWith`, the full MESH residual (state in FullEval).
 \*---------------------------------------------------------------------------*/
 
 #pragma once
