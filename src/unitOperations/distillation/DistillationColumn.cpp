@@ -58,6 +58,7 @@ License
 #include "solver/NewtonND.H"
 #include "solver/BlockTridiagonal.H"
 #include "unitOperations/analytic/ColumnAnalytic.H"
+#include "unitOperations/analytic/ChainJacobian.H"
 #include "solver/PseudoTransient.H"
 #include "unitOperations/distillation/ColumnStageSplit.H"
 #include "unitOperations/distillation/ColumnLiquidStability.H"
@@ -3961,6 +3962,52 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         //  because tutorials at verbosity 3 pin their log.  It reads the
         //  converged state and writes nothing back: no number of the solve
         //  moves.
+        //  THE VIEW THE RECYCLE LOOP READS (C587 S-C1, PROVISIONAL): kept on
+        //  the unit ONLY while the flowsheet records for its chain-product
+        //  tear Jacobian (`recycleJacobian chain;`); nothing is printed.
+        chainView_.reset();
+        if (analytic::chainRecording())
+        {
+            std::string why;
+            std::vector<std::string> ins, outs;
+            if (dict->found("inputs")) ins = dict->lookupWordList("inputs");
+            else if (dict->found("in")) ins.push_back(dict->lookupWord("in"));
+            if (dict->found("outputs")) outs = dict->lookupWordList("outputs");
+            if (!analytic::ColumnAnalytic::describes(fullEv, resF.converged, twoLiq, why))
+                chainView_ = analytic::unavailableChainView(why);
+            else if (outs.size() != 2)
+                chainView_ = analytic::unavailableChainView(
+                    "the column has draws beyond the distillate and the bottoms");
+            else
+            {
+                analytic::ColumnAnalytic view(fullEv, feedRecords, resF.x,
+                                              fullBlockTri && !resF.structureFallback);
+                const auto s = analytic::sensitivities(view);
+                const std::size_t nS = view.rows().size();
+                const std::size_t n = fullEv.ev.n;
+                const auto ports = view.inlets();
+                std::vector<std::string> inNames;
+                std::vector<std::vector<long>> inCols;
+                std::string bad;
+                for (std::size_t k = 0; k < ports.size() && bad.empty(); ++k)
+                {
+                    if (!ports[k].sensitivitiesAvailable)
+                    { bad = "feed '" + feedRecords[k].name + "': " + ports[k].whyNot; break; }
+                    if (std::find(ins.begin(), ins.end(), feedRecords[k].name) == ins.end())
+                    { bad = "feed '" + feedRecords[k].name + "' is not one of the unit's inputs"; break; }
+                    inNames.push_back(feedRecords[k].name);
+                    std::vector<long> c;
+                    for (std::size_t w = 0; w < n + 2; ++w)
+                        c.push_back(static_cast<long>(ports[k].first - nS + w));
+                    inCols.push_back(c);
+                }
+                if (!bad.empty()) chainView_ = analytic::unavailableChainView(bad);
+                else
+                    chainView_ = analytic::makeChainView(s, view.regime(), n,
+                        {outs[0], outs[1]}, {0, n + 2}, inNames, inCols,
+                        view.outletDerivative(), s.residualEvals);
+            }
+        }
         if (verbosity >= 3 && std::getenv("CHOUPO_ANALYTIC_SENSITIVITIES"))
         {
             std::string why;
