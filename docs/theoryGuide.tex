@@ -25285,11 +25285,13 @@ lowest Gibbs energy is published.  If nothing verifies the run is
 \emph{refused} (not converged, exit~2): ``LL flash did not reach equilibrium:
 residual \ldots, TPD \ldots''.  An answer that verifies at the first pass is
 not touched, so every earlier case is unchanged to the byte.  Witness
-\code{vlle08\_ll\_local\_minimum\_witness}: on the three catalogue NRTL pairs the
-restart finds the lower two-liquid stationary split, but its liquids are
-TPD-unstable, because the model's equilibrium for that feed has \emph{three}
-liquids ($G/RT = -0.12425$ against $-0.12236$ for two); the run is refused and
-says that a third liquid is favoured, which \code{phaseSet LL} cannot represent.
+\code{vlle10\_ll\_third\_liquid\_refusal}: at the feed 60/8/32 of water, ethanol and
+benzene the restart finds a two-liquid split with equal activities whose liquids
+are TPD-unstable ($\mathrm{tm}=-8.4\times10^{-3}$, below the refusal threshold
+$-10^{-3}$): a third liquid is favoured, the run is refused and says so, because
+\code{phaseSet LL} cannot represent three liquids.  At the neighbouring feed
+55/5/40 (\code{vlle08\_ll\_local\_minimum\_witness}) the same test gives
+$\mathrm{tm}=-1.4\times10^{-4}$ and the split is accepted and announced as marginal.
 
 \paragraph{Which liquid the Newton solves for.}\label{sec:ll-minor-unknown}
 The equal-activity Newton has as unknowns the composition and the feed

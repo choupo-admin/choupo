@@ -1,9 +1,12 @@
 /*---------------------------------------------------------------------------*\
   vlle08_ll_local_minimum_witness -- liquid-liquid flash of water + ethanol +
-  benzene at 298.15 K, one decanter, the three catalogue NRTL pairs.  WITNESS of
-  a local Gibbs minimum: the minimiser used to stop in one and publish it at
-  exit 0.  The run now verifies equal activities and the tangent plane of both
-  liquids; the verified split and the old wrong one are in the README.
+  benzene at 298.15 K, one decanter, the three NRTL pairs the case carries.
+  WITNESS of an ANNOUNCED MARGINAL liquid: the first split is a local Gibbs
+  minimum and is not published; the restart accepts a split whose liquids have
+  tm = -1.4e-4 (a third liquid of 0.4 % of the feed, 3e-7 in G/RT) and the run
+  says "a published liquid is marginal" and exits 0.  Refused instead when tm
+  falls below -1e-3: vlle10_ll_third_liquid_refusal.  The numbers and the
+  independent check (ll_check.py) are in the README.
 \*---------------------------------------------------------------------------*/
 
 units
