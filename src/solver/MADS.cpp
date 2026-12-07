@@ -31,6 +31,7 @@ Reference
 \*---------------------------------------------------------------------------*/
 
 #include "MADS.H"
+#include "ParallelFor.H"
 
 #include <algorithm>
 #include <cmath>
@@ -114,6 +115,9 @@ MADSResult mads(const MADSEvaluator& eval,
                                  " size, between 1 and 64");
     if (!(opts.tau > 0.0 && opts.tau < 1.0))
         throw std::runtime_error("mads: tau must lie in (0,1)");
+    if (opts.search != MADSOptions::Search::none)
+        throw std::runtime_error("mads: the search step is not built yet"
+                                 " (only `search none`)");
 
     std::vector<bool> isInt = opts.isInt;
     isInt.resize(n, false);
@@ -286,23 +290,108 @@ MADSResult mads(const MADSEvaluator& eval,
             if (tr.h < hIold) improving = true;
         };
 
-        auto pollAround = [&](const Entry* centre, std::size_t nDir) {
-            for (std::size_t j = 0; j < nDir && !dominating; ++j)
-                for (int sgn = 1; sgn >= -1 && !dominating; sgn -= 2)
+        //  One ordered list, consumed in blocks of `blockSize` consecutive
+        //  points (C587 A.4).  A point already in the cache, or equal to an
+        //  earlier point of the same block, is not sent (a cache hit, counted
+        //  in order); a block is cut to the evaluations the budget still
+        //  allows; the block's results enter the cache and are classified in
+        //  list order; a dominating point drops the rest of the list.
+        auto runList = [&](const std::vector<sVector>& list, std::size_t blockSize) {
+            std::size_t pos = 0;
+            while (pos < list.size() && !dominating && R.evaluations < opts.maxEval)
+            {
+                const long remaining = static_cast<long>(opts.maxEval) - R.evaluations;
+                std::vector<sVector> items;                 // projected, list order
+                std::vector<bool>    isNew;
+                std::vector<sVector> send;
+                for (std::size_t q = pos; q < list.size() && items.size() < blockSize; ++q)
                 {
-                    sVector xt = centre->x;
-                    for (std::size_t i = 0; i < n; ++i)
-                        xt[i] += sgn * cols[j][i];
-                    bool fromCache;
-                    const Entry& tr = evaluate(xt, fromCache);
-                    if (fromCache) ++nCache; else ++nEval;
-                    classify(tr);
-                    if (R.evaluations >= opts.maxEval) return;
+                    sVector x = project(list[q]);
+                    bool hit = cache.count(x) > 0;
+                    if (!hit)
+                        for (const sVector& s : send) if (s == x) { hit = true; break; }
+                    if (!hit)
+                    {
+                        if (static_cast<long>(send.size()) >= remaining) break;
+                        send.push_back(x);
+                    }
+                    items.push_back(std::move(x));
+                    isNew.push_back(!hit);
                 }
+                std::vector<MADSResponse> resp;
+                if (!send.empty())
+                {
+                    if (opts.evalBlock)
+                    {
+                        resp = opts.evalBlock(send);
+                        if (resp.size() != send.size())
+                            throw std::runtime_error("mads: the block evaluator returned"
+                                " a different number of responses than points");
+                    }
+                    else
+                        for (const sVector& s : send) resp.push_back(eval(s));
+                }
+                std::size_t si = 0;
+                for (std::size_t q = 0; q < items.size(); ++q)
+                {
+                    const Entry* tr = nullptr;
+                    if (isNew[q])
+                    {
+                        const MADSResponse& r = resp[si++];
+                        ++R.evaluations;
+                        Entry en;
+                        en.x = items[q];
+                        en.ok = r.ok && std::isfinite(r.f);
+                        for (scalar cj : r.c) if (!std::isfinite(cj)) en.ok = false;
+                        if (en.ok)
+                        {
+                            en.f = r.f; en.c = r.c; en.h = 0.0;
+                            for (scalar cj : r.c) if (cj > 0.0) en.h += cj * cj;
+                        }
+                        else ++R.failures;
+                        auto ins = cache.emplace(items[q], std::move(en));
+                        all.push_back(&ins.first->second);
+                        tr = &ins.first->second;
+                        ++nEval;
+                    }
+                    else
+                    {
+                        ++R.cacheHits; ++nCache;
+                        tr = &cache.find(items[q])->second;
+                    }
+                    classify(*tr);
+                }
+                pos += items.size();
+            }
         };
-        pollAround(primary, n);
-        if (secondary && !dominating && R.evaluations < opts.maxEval)
-            pollAround(secondary, 1);
+
+        //  Step 1, the search: EMPTY in this slice (A.5 fills the hook).  Its
+        //  points (at most two) are ALWAYS THEIR OWN BLOCK, whatever `block`
+        //  is; a dominating one skips the poll.
+        {
+            std::vector<sVector> searchList;
+            if (!searchList.empty()) runList(searchList, searchList.size());
+        }
+
+        //  Step 2, the poll: primary (direction j, sign + then -), then the
+        //  secondary centre's reduced poll (first direction), as one list.
+        if (!dominating)
+        {
+            std::vector<sVector> pollList;
+            auto addAround = [&](const Entry* centre, std::size_t nDir) {
+                for (std::size_t j = 0; j < nDir; ++j)
+                    for (int sgn = 1; sgn >= -1; sgn -= 2)
+                    {
+                        sVector xt = centre->x;
+                        for (std::size_t i = 0; i < n; ++i)
+                            xt[i] += sgn * cols[j][i];
+                        pollList.push_back(std::move(xt));
+                    }
+            };
+            addAround(primary, n);
+            if (secondary) addAround(secondary, 1);
+            runList(pollList, static_cast<std::size_t>(std::max(1, opts.block)));
+        }
 
         std::string outcome;
         if (dominating)
@@ -375,7 +464,11 @@ struct MadsProblem
     scalar tol;
 };
 
-MADSResult solveMads(const MadsProblem& p, int seed)
+//  `block` 0: the one-point evaluator (today's path); otherwise the block
+//  evaluator, each block run by parallelFor on `threads` threads.  `hist`
+//  collects every iteration's trace for an exact comparison.
+MADSResult solveMads(const MadsProblem& p, int seed, int block = 0,
+                     std::size_t threads = 1, std::vector<MADSTrace>* hist = nullptr)
 {
     auto eval = [&](const sVector& x) {
         MADSResponse r;
@@ -384,6 +477,17 @@ MADSResult solveMads(const MadsProblem& p, int seed)
         return r;
     };
     MADSOptions o;
+    if (block >= 1)
+    {
+        o.block = block;
+        o.evalBlock = [&](const std::vector<sVector>& pts) {
+            std::vector<MADSResponse> out(pts.size());
+            parallelFor(pts.size(), threads,
+                        [&](std::size_t i) { out[i] = eval(pts[i]); });
+            return out;
+        };
+    }
+    if (hist) o.onIter = [hist](const MADSTrace& t) { hist->push_back(t); };
     o.maxEval = 4000;
     o.maxIter = 1000;
     o.epsStop = 1.0e-5;
@@ -411,6 +515,42 @@ scalar checkMads(const MadsProblem& p, int verbosity)
     if (R.f != R2.f || R.evaluations != R2.evaluations)
         throw std::runtime_error("verifyMADS FAILED on " + p.name + ": two"
             " runs with the same seed differ -- the search is not deterministic");
+
+    //  THE BLOCK CONTRACT (C587 A.4).  (a) block 1 through the block
+    //  evaluator IS the one-point path; (b) block 4 gives the same history at
+    //  1 and at 4 threads, and still reaches the published optimum.
+    auto sameHist = [](const std::vector<MADSTrace>& a, const std::vector<MADSTrace>& b) {
+        if (a.size() != b.size()) return false;
+        for (std::size_t i = 0; i < a.size(); ++i)
+            if (a[i].iteration != b[i].iteration || a[i].pollSize != b[i].pollSize
+                || a[i].nPoll != b[i].nPoll || a[i].nCached != b[i].nCached
+                || a[i].outcome != b[i].outcome || a[i].f != b[i].f
+                || a[i].h != b[i].h || a[i].x != b[i].x
+                || a[i].evaluations != b[i].evaluations) return false;
+        return true;
+    };
+    std::vector<MADSTrace> h0, h1, h4a, h4b;
+    const MADSResult R0 = solveMads(p, 0, 0, 1, &h0);
+    const MADSResult R1 = solveMads(p, 0, 1, 1, &h1);
+    const MADSResult B1 = solveMads(p, 0, 4, 1, &h4a);
+    const MADSResult B4 = solveMads(p, 0, 4, 4, &h4b);
+    if (!sameHist(h0, h1) || R0.f != R1.f || R0.evaluations != R1.evaluations
+        || R0.cacheHits != R1.cacheHits)
+        throw std::runtime_error("verifyMADS FAILED on " + p.name + ": block 1 through the"
+            " block evaluator differs from the one-point path");
+    if (!sameHist(h4a, h4b) || B1.f != B4.f || B1.x != B4.x
+        || B1.evaluations != B4.evaluations || B1.cacheHits != B4.cacheHits)
+        throw std::runtime_error("verifyMADS FAILED on " + p.name + ": block 4 at 1 and"
+            " at 4 threads gave different histories -- the block contract is broken");
+    const scalar errB = std::abs(B1.f - p.fStar);
+    if (!B1.feasible || !(errB < p.tol))
+        throw std::runtime_error("verifyMADS FAILED on " + p.name + ": block 4 f="
+            + std::to_string(B1.f) + " vs published " + std::to_string(p.fStar));
+    if (verbosity >= 3)
+        std::cout << "  [verifyMADS] " << p.name << "  block identity: block 1 == one-point"
+                  << " (" << R0.evaluations << " evals); block 4 at 1 and 4 threads identical"
+                  << " (" << B1.evaluations << " evals, " << h4a.size() << " iterations, |df| = "
+                  << std::scientific << std::setprecision(2) << errB << ")\n";
     return err;
 }
 
