@@ -4453,7 +4453,8 @@ int Flowsheet::solve(const DictPtr& dict,
                                                     if (!perturbed[ki][b]) continue;
                                                     const scalar lv = view->L[ko * m + a][kv * m + b];
                                                     const scalar lf = d->L[q * m + a][ki * m + b];
-                                                    const scalar e = std::abs(lv - lf) / std::max(rowMax, 1.0e-300);
+                                                    const scalar e = rowMax > 0.0 ? std::abs(lv - lf) / rowMax   // relative to the row's largest entry
+                                                                                  : std::abs(lv - lf);          // an all-zero row has no scale: absolute
                                                     if (std::abs(lv - lf) > 0.0 && e > mis)
                                                     {
                                                         mis = e;
