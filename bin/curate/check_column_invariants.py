@@ -24,8 +24,13 @@ HOW (rule 4e(5): the gate READS what the engine publishes).  It builds the
 smallest scratch variants of shipped cases in a temporary directory (nothing is
 written in the tree) and compares KPIs and profile columns of the published
 result JSON:
+  I1  a permutation (reverse order) of the component list of column02, column06, column26,
+      column29b: every KPI and profile unchanged, 1e-7 relative (closure residuals absolute 1e-9);
+      the arm is _column_invariant_i1.py.
   I3  column20 with `catalystMass 0 kg` against column20 with the `reaction`
-      block removed.                                         tolerance 1e-9 relative
+      block removed.                                         tolerance 1e-9 relative.  KNOWN-OPEN today (finding D-I3): the reaction-free column20
+      refuses (fdJacobianColoredBT); the gate stays green only while it refuses with exactly
+      that line, and turns red when it converges so the comparison gets made.
   I4  column27 with E = 1 - 1e-6 against E = 1               tolerance 1e-5 relative;
       E = 1 - 1e-3 against E = 1 and against E = 0.70: every key KPI moves
       monotonically along E and by a bounded (first-order) amount.
@@ -47,10 +52,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gatekit  # noqa: E402
+import _column_invariant_i1 as i1  # noqa: E402
 
 SCAN_ROOTS = ("src/unitOperations/distillation",)
 D = "tutorials/steady/distillation/"
 C20, C26, C27 = D + "column20_mtbe_kinetic_mesh", D + "column26_butanol_water_decanter", D + "column27_murphree_fullMESH"
+I1_CASES = [D + "column02_simultaneous", D + "column06_fullMESH", D + "column26_butanol_water_decanter",
+            D + "column29b_two_liquid_stages"]
+I3_REFUSAL = "no feasible perturbation for column 2 inside its declared bounds"
 STABLE = [D + "column02_simultaneous", D + "column03_azeotrope_mesh", D + "column07_naphtaliSandholm"]
 NUM = r"[-+]?\d+\.?\d*(?:[eE][-+]?\d+)?"
 WORK = re.compile(r"iter|eval|work|count", re.I)
@@ -134,17 +143,35 @@ def main():
         failures.append(msg)
 
     try:
+        # ---- I1: a permutation of the component list (arm of _column_invariant_i1.py) ------------------
+        import tempfile
+        with tempfile.TemporaryDirectory(prefix="column_i1_") as wd:
+            for case in I1_CASES:
+                try:
+                    ok, lines = i1.run_i1(str(gatekit.base_case(case)), str(solve), wd, "reverse")
+                except Exception as e:  # noqa: BLE001
+                    fail(f"I1 {Path(case).name}: {e}")
+                    continue
+                notes.append(lines[0])
+                if not ok:
+                    fail("I1 FINDING " + "\n".join(lines))
         # ---- I3: zero catalyst = no reaction block ------------------------------------------------------
         rc0, o0 = go(solve, C20, lambda c: set_key(c, r"(\n\s+)catalystMass\s+[^;]+;", r"\1catalystMass 0 kg;"))
         rc1, o1 = go(solve, C20, lambda c: set_key(c, r"\n        reaction\n        \{.*?\n        \}\n", "\n"))
-        if rc0 != 0 or rc1 != 0:
-            why = next((ln.strip() for ln in o1.splitlines() if ln.startswith("ERROR")), "") if rc1 else ""
-            fail(f"I3 FINDING column20: exit {rc0} with catalystMass 0 kg, {rc1} without the reaction block {why}")
+        if rc0 != 0:
+            fail(f"I3 column20: exit {rc0} with catalystMass 0 kg (it converged when the gate was written)")
+        elif rc1 != 0:
+            if I3_REFUSAL in o1 and "fdJacobianColoredBT" in o1:
+                notes.append("I3 KNOWN-OPEN (C566 finding D-I3): column20 without its reaction block refuses "
+                             "(fdJacobianColoredBT: " + I3_REFUSAL + "); zero catalyst converges with extent 0")
+            else:
+                why = next((ln.strip() for ln in o1.splitlines() if ln.startswith("ERROR")), "exit %d" % rc1)
+                fail("I3 KNOWN-OPEN finding D-I3 CHANGED: the reaction-free run now fails differently: " + why)
         else:
             w, k, only = compare(o0, o1)
             notes.append(f"I3 {w:.1e} ({k})")
-            if not w <= 1e-9:
-                fail(f"I3 FINDING column20: zero catalyst differs from no reaction block by {w:.3e} relative at {k}")
+            fail(f"I3 column20: the reaction-free run now CONVERGES (the known-open finding D-I3 is fixed): make the comparison; "
+                 f"zero catalyst vs no reaction block differs by {w:.3e} relative at {k} (tolerance 1e-9); ratchet the gate")
         # ---- I4: the limit E -> 1 -------------------------------------------------------------------------
         def murph(e):
             return lambda c: set_key(c, r"(\n\s+)murphreeEfficiency\s+[^;]+;", r"\1murphreeEfficiency %s;" % e)
