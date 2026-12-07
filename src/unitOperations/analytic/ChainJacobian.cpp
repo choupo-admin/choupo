@@ -45,6 +45,19 @@ const std::map<std::string, std::shared_ptr<const ChainView>>& chainViews()
 { return g_views; }
 void clearChainViews() { g_views.clear(); }
 
+namespace
+{
+thread_local bool g_designRecording = false;
+thread_local std::map<std::string, std::shared_ptr<const DesignRecord>> g_design;
+}
+bool designRecording() { return g_designRecording; }
+void setDesignRecording(bool on) { g_designRecording = on; }
+void recordDesign(const std::string& unit, std::shared_ptr<const DesignRecord> r)
+{ g_design[unit] = std::move(r); }
+const std::map<std::string, std::shared_ptr<const DesignRecord>>& designRecords()
+{ return g_design; }
+void clearDesignRecords() { g_design.clear(); }
+
 std::shared_ptr<ChainView> unavailableChainView(const std::string& why)
 {
     auto v = std::make_shared<ChainView>();

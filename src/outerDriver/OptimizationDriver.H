@@ -210,7 +210,7 @@ private:
     // feasibility map parses the same block, so the two can never drift.
     using Constraint = ConstraintSpec;
 
-    enum class Method { NelderMead, Sqp, Mads, Bayesian, InteriorPoint };
+    enum class Method { NelderMead, Sqp, Mads, Bayesian, InteriorPoint, ColumnRelaxation };
 
     std::vector<Var>        vars_;
     std::vector<Constraint> constraints_;
@@ -288,6 +288,8 @@ private:
     int runMads();
     int runBayesian();   // method bayesian (src/solver/BayesOpt.H, C499)
     int runInteriorPoint();   // method interiorPoint (OptimizationDriverIP.cpp)
+    int runColumnRelaxation();   // method columnRelaxation (OptimizationDriverColumn.cpp, C587 S-B4a)
+    bool                    relaxAudit_ = false;   // options.gradientAudit (columnRelaxation)
 
     //  One simulator pass -> objective and constraints (SQP sign convention),
     //  shared by runSqp and runInteriorPoint.

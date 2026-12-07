@@ -260,6 +260,13 @@ void OptimizationDriver::checkReplayClosure(const SimulationResult& r) const
     }
 }
 
+//  The objective reader with external linkage (C587 S-B4a: the relaxed column design reads the
+//  run's publication through the same function, weights' dimensions checked).
+scalar readObjective(const SimulationResult& r, OptimizationDriver::Kind kind,
+                     const std::string& path,
+                     const std::vector<OptimizationDriver::ObjTerm>& terms)
+{ return extractObjective(r, kind, path, terms); }
+
 OptimizationDriver::OptimizationDriver(const DictPtr& d)
   : outerDict_(d)
 {
@@ -269,8 +276,10 @@ OptimizationDriver::OptimizationDriver(const DictPtr& d)
     else if (method == "mads")       method_ = Method::Mads;
     else if (method == "bayesian")   method_ = Method::Bayesian;
     else if (method == "interiorPoint") method_ = Method::InteriorPoint;
+    else if (method == "columnRelaxation") method_ = Method::ColumnRelaxation;
     else throw std::runtime_error("OptimizationDriver: method must be"
-        " 'nelderMead', 'sqp', 'mads', 'bayesian' or 'interiorPoint' (got '" + method + "')");
+        " 'nelderMead', 'sqp', 'mads', 'bayesian', 'interiorPoint' or 'columnRelaxation'"
+        " (got '" + method + "')");
 
     // -----------------------------------------------------------------
     //  variables  ( {path; min; max; initial;}... );
@@ -449,6 +458,13 @@ OptimizationDriver::OptimizationDriver(const DictPtr& d)
                 " must be 'forward', 'central' or 'auto' (got '" + m + "')");
         }
         if (op->found("ipTol")) ipTol_ = op->lookupScalar("ipTol");
+        if (op->found("gradientAudit"))
+        {
+            if (method_ != Method::ColumnRelaxation)
+                throw std::runtime_error("OptimizationDriver: options.gradientAudit serves"
+                    " `method columnRelaxation;` only");
+            relaxAudit_ = op->lookupWordOrDefault("gradientAudit", "false") == "true";
+        }
         bool anyIntVar = false;
         for (const auto& v : vars_) anyIntVar = anyIntVar || v.isInt;
         if (madsPool_ && fdAuto_ && !anyIntVar && method_ != Method::Mads)
@@ -579,6 +595,21 @@ int OptimizationDriver::run()
     {
         resolveStarts();
         return runBayesian();
+    }
+    //  C587 S-B4a: the relaxed column design owns its variables (the shares are the case's
+    //  lists); an integer variable is the neighbourhood's (S-B4b), not built here.
+    if (method_ == Method::ColumnRelaxation)
+    {
+        for (const auto& v : vars_)
+            if (v.isInt)
+                throw std::runtime_error("OptimizationDriver(columnRelaxation): variable '"
+                    + v.path + "' is declared `integer`; the relaxed problem moves the reflux"
+                    " and feed SHARES the case declares (`refluxReturn`, a feed's `stages`)"
+                    " and the continuous variables, and the enumeration of the integer"
+                    " neighbourhood is not built yet (C587 S-B4b).  Remove `integer`"
+                    " variables.");
+        resolveStarts();
+        return runColumnRelaxation();
     }
     for (const auto& v : vars_)
         if (v.isInt) return runIntegerEnumeration();

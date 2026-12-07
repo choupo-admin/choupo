@@ -3919,6 +3919,30 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                         view.outletDerivative(), s.residualEvals);
             }
         }
+        //  THE DESIGN VIEW (C587 S-B4a, `method columnRelaxation;`): kept as a VALUE only while
+        //  the outer driver records it (analytic::designRecording, off by default); nothing is
+        //  printed and no number of the solve moves.
+        if (analytic::designRecording())
+        {
+            auto rec = std::make_shared<analytic::DesignRecord>();
+            std::string why;
+            if (!analytic::ColumnAnalytic::describes(fullEv, resF.converged, twoLiq, why))
+                rec->why = why;
+            else
+            {
+                analytic::ColumnAnalytic view(fullEv, feedRecords, resF.x,
+                                              fullBlockTri && !resF.structureFallback);
+                rec->s = analytic::sensitivities(view);
+                rec->regime = view.regime();
+                rec->outletNames = view.outletNames();
+                rec->nComp = fullEv.ev.n;
+                for (std::size_t i = 0; i < fullEv.ev.n; ++i)
+                    rec->components.push_back(fullEv.lay.compName(i));
+                rec->available = (rec->s.status == analytic::Status::ok);
+                if (!rec->available) rec->why = "the view's sensitivities: " + rec->s.message;
+            }
+            analytic::recordDesign(dict->name(), rec);
+        }
         if (verbosity >= 3 && std::getenv("CHOUPO_ANALYTIC_SENSITIVITIES"))
         {
             std::string why;
