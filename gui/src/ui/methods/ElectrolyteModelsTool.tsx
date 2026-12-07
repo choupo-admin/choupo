@@ -13,18 +13,25 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  ElectrolyteModelsTool -- "I have a solution with salts; which activity model
-  should I declare, and what do I lose with the others?"
+  ElectrolyteModelsTool -- "Activity models for aqueous electrolytes", a
+  handbook chapter (C535 rollout, step 6).
 
-  The ENGINE computes every model value: four props cases per salt (Pitzer
-  and eNRTL through the package a process unit declares, Davies through the
-  speciation solver on free ions and with the catalogue's ion pairs), run
-  with choupoProps in the browser on open, plus two cases for step 6 on MgSO4
-  that run when the student presses its button (one is refused by design).  The
-  PAGE draws them beside the measured tables of the tree and does the small
-  closed-form arithmetic gui/src/case/electrolyteModels.ts holds (the limiting
-  law, a mean from activities, phi from a_w, Pi from a_w, deviations); every
-  panel says which is which.
+  THE TASK (CLAUDE.md section 10): for a solution of salts, state what the
+  Debye-Hueckel limit, Davies, Pitzer and eNRTL each give for the mean
+  activity and osmotic coefficients, how far each is from the evaluated
+  table of the same salt at 25 C, what the difference costs as an osmotic
+  pressure, which model the composition of the solution calls for, and what
+  the engine does when the catalogue lacks a pair.
+
+  WHAT IS THE ENGINE'S.  Four props cases per salt run in the browser with
+  choupoProps on open: Pitzer and eNRTL through the package a process unit
+  declares (electrolyteActivity), Davies through the speciation solver on
+  free ions and with the catalogue's ion pairs; two more cases for MgSO4 run
+  on the reader's request (one is refused by design).  The CHAPTER draws them
+  beside the measured tables of the tree and does the closed-form arithmetic
+  gui/src/case/electrolyteModels.ts holds (the limiting law, Davies' and
+  Pitzer's equations evaluated by hand, a mean from activities, phi from a_w,
+  Pi from a_w, deviations); every panel and example says which is which.
 \*---------------------------------------------------------------------------*/
 
 import { useMemo, useState } from "react";
@@ -35,18 +42,18 @@ import {
 
 import { useCaseFilesRun } from "../../case/methodRun.js";
 import { filesToCaseFiles } from "../../cases/tutorials.js";
+import { ink } from "../../theme/inks.js";
 import {
   A_PHI_25, DAVIES_I_MAX, EM_CASE_NAME, EM_REFUSAL_MS, EM_REFUSAL_SALT, EM_SALTS, M_WATER, R_GAS, T_25, V_WATER_25,
-  awFromPhi, chooseModel, daviesMolalities, debyeHuckelLimit, deviation, deviationNearI,
+  awFromPhi, chooseModel, daviesHandGamma, daviesMolalities, debyeHuckelLimit, deviation, deviationNearI,
   emMolalities, emOnOpenCaseFiles, emPackageCaseFiles, emPackageThermo, ionicStrength, nuOf,
-  osmoticPressureBar, pairedSpecies, readDaviesRun, readPackageRun, saltById,
+  osmoticPressureBar, pairedSpecies, pitzerHandGamma, readDaviesRun, readPackageRun, saltById,
   type ChoiceAnswers, type MeasuredTable, type ModelPoint, type SaltDef,
 } from "../../case/electrolyteModels.js";
-import { inSampleAgainst, measuredTable, pairRecord, pairStem } from "./electrolyteModelsData.js";
+import { inSampleAgainst, measuredTable, pairRecord, pairStem, pitzerParams } from "./electrolyteModelsData.js";
 import { OriginMark, type OriginKind } from "./origin.js";
-import { LessonLimits, LessonReferences, lessonStepper } from "./lessonStep.js";
-import { EM_LIMITS, EM_QUIZ, EM_STEPS } from "./electrolyteModelsLesson.js";
-import { LessonQuiz } from "./lessonQuiz.js";
+import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
+import { EM_LIMITS, EM_OPENING, EM_QUIZ, EM_STEPS } from "./electrolyteModelsLesson.js";
 
 // ---- drawing ------------------------------------------------------------------------
 
@@ -55,16 +62,19 @@ const INK = "var(--mantine-color-dimmed)";
 const TEXT = "var(--mantine-color-text)";
 
 interface SeriesStyle { key: string; label: string; color: string; dash?: string }
-const STYLE: Record<string, SeriesStyle> = {
-  pitzer: { key: "pitzer", label: "Pitzer", color: "#2a78d6" },
-  enrtl: { key: "enrtl", label: "eNRTL", color: "#1baf7a", dash: "10 4" },
-  davies: { key: "davies", label: "Davies, free ions", color: "#c0392b" },
-  daviesPairs: { key: "daviesPairs", label: "Davies + catalogue ion pairs", color: "#eb6834", dash: "4 3" },
-  dh: { key: "dh", label: "Debye-Hückel limit", color: "#8a8f98", dash: "2 3" },
-};
 
-/** The limit drawn alone (step 1) is the subject of its plot: solid. */
-const DH_ALONE: SeriesStyle = { key: "dhAlone", label: "Debye-Hückel limit", color: "#5c6370" };
+/** The series styles, resolved at render so that the ink follows the colour mode. */
+function seriesStyles(): Record<"pitzer" | "enrtl" | "davies" | "daviesPairs" | "dh" | "dhAlone", SeriesStyle> {
+  return {
+    pitzer: { key: "pitzer", label: "Pitzer", color: ink("info") },
+    enrtl: { key: "enrtl", label: "eNRTL", color: ink("success"), dash: "10 4" },
+    davies: { key: "davies", label: "Davies, free ions", color: ink("error") },
+    daviesPairs: { key: "daviesPairs", label: "Davies + catalogue ion pairs", color: ink("warning"), dash: "4 3" },
+    dh: { key: "dh", label: "Debye-Hückel limit", color: INK, dash: "2 3" },
+    //  The limit drawn alone is the subject of its plot: solid.
+    dhAlone: { key: "dhAlone", label: "Debye-Hückel limit", color: TEXT },
+  };
+}
 
 const fmt = (v: number, d = 3): string => {
   if (!Number.isFinite(v)) return "—";
@@ -158,8 +168,10 @@ function Legend({ items, dotLabel, openLabel }: {
   );
 }
 
-// ---- panels ----------------------------------------------------------------------------
 
+// ---- cards ----------------------------------------------------------------------------
+
+/** A boxed block of the figure and its controls; the origin is required and literal at every use. */
 function Panel({ title, origin, originNote, children }: {
   title: string; origin: OriginKind | readonly OriginKind[];
   originNote?: string; children: ReactNode;
@@ -169,6 +181,20 @@ function Panel({ title, origin, originNote, children }: {
       <Text size="xs" c="dimmed" fw={700} tt="uppercase" mb={4}>{title}</Text>
       <Box mb={8}><OriginMark of={origin} note={originNote} /></Box>
       <Stack gap={10}>{children}</Stack>
+    </Box>
+  );
+}
+
+/** A worked example: headed "Example n", standing where its quantity is defined. */
+function Example({ n, title, origin, originNote, children }: {
+  n: number; title: string; origin: OriginKind | readonly OriginKind[];
+  originNote?: string; children: ReactNode;
+}): JSX.Element {
+  return (
+    <Box p="xs" data-example={n} style={{ border: `1px solid ${GRID}`, borderRadius: 6, minWidth: 0 }}>
+      <Title order={5}>Example {n}. {title}</Title>
+      <Box mt={4} mb={6}><OriginMark of={origin} note={originNote} /></Box>
+      <Stack gap={8}>{children}</Stack>
     </Box>
   );
 }
@@ -195,7 +221,7 @@ function Status({ busy, err, what }: { busy: boolean; err: string | null; what: 
   return null;
 }
 
-const step = lessonStepper(EM_STEPS);
+
 const SALT_SHORT: Record<string, string> = { NaCl: "NaCl", KCl: "KCl", CaCl2: "CaCl₂", Na2SO4: "Na₂SO₄" };
 
 interface ModelRow {
@@ -203,9 +229,10 @@ interface ModelRow {
   inSample: string; heldOut: boolean;
 }
 
-// ---- the page ------------------------------------------------------------------------------
+// ---- the chapter ---------------------------------------------------------------------------
 
 export function ElectrolyteModelsTool(): JSX.Element {
+  const STYLE = seriesStyles();
   const [saltId, setSaltId] = useState<string>(EM_SALTS[0]!.id);
   const s: SaltDef = saltById(saltId);
   const table: MeasuredTable = useMemo(() => measuredTable(s), [s]);
@@ -232,13 +259,13 @@ export function ElectrolyteModelsTool(): JSX.Element {
   const recP = pairRecord(s, "Pitzer"), recE = pairRecord(s, "eNRTL");
   const vP = inSampleAgainst(recP, table), vE = inSampleAgainst(recE, table);
   const models: ModelRow[] = [
-    { key: "pitzer", label: "Pitzer", style: STYLE.pitzer!, pts: pitzer,
+    { key: "pitzer", label: "Pitzer", style: STYLE.pitzer, pts: pitzer,
       inSample: vP.inSample ? `yes: ${vP.why}` : `no: ${vP.why}`, heldOut: vP.heldOutRows },
-    { key: "enrtl", label: "eNRTL", style: STYLE.enrtl!, pts: enrtl,
+    { key: "enrtl", label: "eNRTL", style: STYLE.enrtl, pts: enrtl,
       inSample: vE.inSample ? `yes: ${vE.why}` : `no: ${vE.why}`, heldOut: vE.heldOutRows },
-    { key: "davies", label: "Davies, free ions", style: STYLE.davies!, pts: davies,
+    { key: "davies", label: "Davies, free ions", style: STYLE.davies, pts: davies,
       inSample: "no: Davies has no fitted parameter", heldOut: false },
-    { key: "daviesPairs", label: "Davies + ion pairs", style: STYLE.daviesPairs!, pts: daviesPairs,
+    { key: "daviesPairs", label: "Davies + ion pairs", style: STYLE.daviesPairs, pts: daviesPairs,
       inSample: "no: the ion pairs' constants are the catalogue's", heldOut: false },
   ];
   //  The two Davies curves differ only where the catalogue forms an ion pair
@@ -253,7 +280,7 @@ export function ElectrolyteModelsTool(): JSX.Element {
   const heldOutRow = (r: { index: number }) => r.index % 4 === 3 && r.index !== 0 && r.index !== table.rows.length - 1;
   const anyHeld = models.some((m) => m.heldOut);
 
-  // ---- step 1 plot: ln gamma vs sqrt(I), the limit alone ----------------------------
+  // ---- the limiting law alone: ln gamma vs sqrt(I) -------------------------------------
   const dhLine: [number, number][] = useMemo(() => {
     const out: [number, number][] = [];
     for (let k = 0; k <= 60; k++) {
@@ -268,10 +295,10 @@ export function ElectrolyteModelsTool(): JSX.Element {
   const first = table.rows[0]!;
   const dhFirst = debyeHuckelLimit(s, first.m);
 
-  // ---- step 3 plots ---------------------------------------------------------------------
+  // ---- the model plots -------------------------------------------------------------------
   const drawn = models.filter((m) => m.key !== "daviesPairs" || pairsMatter);
   const asLine = (m: ModelRow, w: "gamma" | "phi"): Line => ({ style: m.style, pts: m.pts.map((p) => [p.m, p[w]]) });
-  const dhGamma: Line = { style: STYLE.dh!, pts: ms.map((m) => [m, debyeHuckelLimit(s, m).gamma]) };
+  const dhGamma: Line = { style: STYLE.dh, pts: ms.map((m) => [m, debyeHuckelLimit(s, m).gamma]) };
   const gMeas = table.rows.map((r) => r.gamma), pMeas = table.rows.map((r) => r.phi);
   const gLo = Math.max(0, Math.min(...gMeas) * 0.7), gHi = Math.max(1.05, Math.max(...gMeas) * 1.25);
   const pLo = Math.min(0.5, Math.min(...pMeas) - 0.1), pHi = Math.max(1.1, Math.max(...pMeas) + 0.1);
@@ -283,15 +310,18 @@ export function ElectrolyteModelsTool(): JSX.Element {
   const sg = split("gamma"), sp = split("phi");
   const leftFrame = models.filter((m) => m.pts.some((p) => p.gamma > gHi || p.gamma < gLo)).map((m) => m.label);
 
-  // ---- step 4 ---------------------------------------------------------------------------
+  // ---- the molality of the worked examples ------------------------------------------------
   const mOptions = table.rows.map((r) => String(r.m));
   const [mPick, setMPick] = useState<string>("0.5");
   const mSel = mOptions.includes(mPick) ? Number(mPick) : table.rows[Math.min(4, table.rows.length - 1)]!.m;
   const rowSel = table.rows.find((r) => r.m === mSel)!;
+  const Isel = ionicStrength(s, mSel);
   const awMeas = awFromPhi(s, mSel, rowSel.phi);
   const piMeas = osmoticPressureBar(awMeas);
+  const at = (m: ModelRow): ModelPoint | undefined => m.pts.find((x) => x.m === mSel);
+  const dev = (g: number | undefined): string => (g === undefined ? "—" : pct(100 * (g - rowSel.gamma) / rowSel.gamma, 2));
 
-  // ---- step 5 ---------------------------------------------------------------------------
+  // ---- selection --------------------------------------------------------------------------
   const [ans, setAns] = useState<ChoiceAnswers>({
     ionicStrength: "0.1to0.5", severalSalts: false, otherSolvent: false, acidGases: false,
   });
@@ -299,13 +329,12 @@ export function ElectrolyteModelsTool(): JSX.Element {
   const dav01 = deviationNearI(davies, table, s, 0.1), dav05 = deviationNearI(davies, table, s, 0.5);
   const pit05 = deviationNearI(pitzer, table, s, 0.5);
 
-  // ---- step 6 ---------------------------------------------------------------------------
-  //  The two MgSO4 runs start when the student asks, never on open: one of
-  //  them is DESIGNED to be refused (no eNRTL record for Mg-SO4), and a run a
-  //  page starts on open must finish -- the site smoke counts every run that
-  //  exits non-zero as a failure of the page, and it cannot tell a refusal
-  //  the lesson wants from an engine that broke.  The refusal the student
-  //  sees is the same engine's, one click away.
+  // ---- pair records ------------------------------------------------------------------------
+  //  The two MgSO4 runs start on request, never on open: one of them is
+  //  DESIGNED to be refused (no eNRTL record for Mg-SO4), and a run started
+  //  on open must finish -- the site smoke counts every run that exits
+  //  non-zero as a failure of the page and cannot tell a refusal the lesson
+  //  wants from an engine that broke.  The refusal is the same engine's.
   const mg = EM_REFUSAL_SALT;
   const [askMg, setAskMg] = useState(false);
   const runRP = useCaseFilesRun(askMg
@@ -319,286 +348,397 @@ export function ElectrolyteModelsTool(): JSX.Element {
     .find((l) => /fatal error|no parameters/i.test(l)) ?? null;
 
   const busyAny = runP.busy || runE.busy || runD.busy || runDP.busy;
+  const pp = pitzerParams(s);
+  const pitzerHand = pp ? pitzerHandGamma(s, pp, mSel) : NaN;
+  const daviesHand = daviesHandGamma(s, mSel);
 
-  return (
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-      <Stack gap="md" style={{ maxWidth: 980, margin: "0 auto" }}>
-        <Box>
-          <Title order={3}>Choosing an electrolyte activity model</Title>
-          <Text size="sm" c="dimmed" mt={4}>
-            You have a solution with salts and must declare an activity model for it. This page puts
-            Davies, Pitzer and eNRTL side by side on one salt against its measured activity and osmotic
-            coefficients at 25 °C, turns the difference into the osmotic pressure a membrane must
-            overcome, and ends with the choice as four questions. The models are run by the engine in
-            your browser; the page draws them and does only the arithmetic it prints.
-          </Text>
-        </Box>
-
-        <Panel title="your salt" origin="assumption"
-          originNote="the salt is your choice; every panel below follows it">
-          <SegmentedControl fullWidth data={EM_SALTS.map((x) => ({ value: x.id, label: SALT_SHORT[x.id] ?? x.id }))}
-            value={saltId} onChange={setSaltId} />
-          <Text size="sm">
-            {s.label}: {s.nuC} {s.cation}<sup>{s.zc > 1 ? `${s.zc}+` : "+"}</sup> and {s.nuA} {s.anion}
-            <sup>{s.za > 1 ? `${s.za}−` : "−"}</sup> per formula unit, so I = {fmt(ionicStrength(s, 1), 0)} × m.
-            Measured table: {table.rows.length} rows from {fmt(table.rows[0]!.m, 2)} to {fmt(mMax, 2)} mol/kg
-            (I up to {fmt(Imax, 2)} mol/kg).
-          </Text>
-        </Panel>
-
-        {step(1)}
-        <Panel title="the Debye-Hückel limit alone, against the measured table" origin={["page", "reference"]}
-          originNote="the line is this page's arithmetic with the engine's A_phi = 0.3915; the dots are the evaluated table">
-          <Plot aria="limiting law plot" logX={false} x0={0} x1={Math.sqrt(Imax) * 1.02}
-            y0={Math.min(lnMin, -3 * A_PHI_25 * s.zc * s.za * Math.sqrt(Imax)) * 1.05 - 0.05}
-            y1={Math.max(0.1, lnMax + 0.1)}
-            xLabel="√I, (mol/kg)^½" yLabel="ln γ±"
-            lines={[{ style: DH_ALONE, pts: dhLine }]} dots={{ label: "measured", pts: lnMeas }} />
-          <Legend items={[DH_ALONE]} dotLabel={`measured: ${tableCite(table)}`} />
-          <Text size="xs" c="dimmed">
-            The line is ln γ± = −3 × {A_PHI_25} × |{s.zc} × {s.za}| × √I. At the table's first row,
-            m = {fmt(first.m, 2)} mol/kg (I = {fmt(ionicStrength(s, first.m), 2)}), it gives
-            γ± = {fmt(dhFirst.gamma, 4)} against the measured {fmt(first.gamma, 4)}
-            ({pct(100 * (dhFirst.gamma - first.gamma) / first.gamma, 1)}), and φ = {fmt(dhFirst.phi, 4)} against{" "}
-            {fmt(first.phi, 4)}. A straight line in √I is all the limit knows.
-          </Text>
-        </Panel>
-
-        {step(2)}
-        {step(3)}
-        <Panel title="the four model runs, against the measured table" origin={["engine", "page", "reference"]}
-          originNote="each model's γ± and φ computed by choupoProps in this browser; Davies' φ, the mean with ion pairs and every deviation are this page's arithmetic; the dots are the evaluated table">
-          <Stack gap={4}>
-            <Status busy={runP.busy} err={runP.err} what="Pitzer: running choupoProps in your browser…" />
-            <Status busy={runE.busy} err={runE.err} what="eNRTL: running choupoProps in your browser…" />
-            <Status busy={runD.busy} err={runD.err} what="Davies, free ions: running the speciation solver…" />
-            <Status busy={runDP.busy} err={runDP.err} what="Davies with the catalogue's ion pairs: running…" />
-          </Stack>
-          <Plot aria="mean activity coefficient plot" logX x0={1e-3} x1={mMax * 1.05} y0={gLo} y1={gHi}
-            xLabel="m, mol/kg (log scale)" yLabel="γ±"
-            lines={[dhGamma, ...[...drawn].reverse().map((m) => asLine(m, "gamma"))]}
-            dots={{ label: "measured", pts: sg.closed, open: sg.open }} />
-          <Plot aria="osmotic coefficient plot" logX x0={1e-3} x1={mMax * 1.05} y0={pLo} y1={pHi}
-            xLabel="m, mol/kg (log scale)" yLabel="φ"
-            lines={[...drawn].reverse().map((m) => asLine(m, "phi"))}
-            dots={{ label: "measured", pts: sp.closed, open: sp.open }} />
-          <Legend items={[...drawn.map((m) => m.style), STYLE.dh!]} dotLabel={`measured: ${tableCite(table)}`}
-            openLabel={anyHeld ? "a row the eNRTL regression held out" : undefined} />
-          {!busyAny && leftFrame.length > 0 && (
-            <Text size="xs" c="dimmed">
-              {leftFrame.join(" and ")} leave{leftFrame.length === 1 ? "s" : ""} the frame of the γ± plot, which is
-              set by the measurements; the table below has the numbers. Davies is run only up to
-              I = {DAVIES_I_MAX} mol/kg.
-            </Text>
-          )}
-          <Text size="xs" c="dimmed">
-            {pairsMatter
-              ? `With the catalogue's equilibria the speciation solver forms ${pairs.join(", ")}: the dashed orange curve is the stoichiometric mean γ± computed by this page from the free-ion activities the engine wrote, ((a₊^ν₊ a₋^ν₋)/((ν₊m)^ν₊ (ν₋m)^ν₋))^(1/ν).`
-              : pairs.length
-                ? `With the catalogue's equilibria the speciation solver forms ${pairs.join(", ")} only in traces: Davies with and without them agrees to 0.5 % at every molality, and only one Davies curve is drawn.`
-                : "The catalogue holds no ion pair for these ions: one Davies curve is drawn."}
-            {" "}Davies' φ is −ln a_w /(M_w ν m) with M_w = {M_WATER} kg/mol, from the engine's a_w.
-          </Text>
-          <Wide>
-            <Table fz="xs" striped withTableBorder style={{ minWidth: 720 }}>
-              <Table.Thead><Table.Tr>
-                <Table.Th>model</Table.Th><Table.Th>γ±: mean |δ|</Table.Th><Table.Th>γ±: worst δ (at m)</Table.Th>
-                <Table.Th>φ: mean |δ|</Table.Th><Table.Th>φ: worst δ</Table.Th>
-                <Table.Th>held-out rows: mean |δ γ±|</Table.Th><Table.Th>fitted to this table?</Table.Th>
-              </Table.Tr></Table.Thead>
-              <Table.Tbody>
-                {models.filter((m) => m.key !== "daviesPairs" || pairsMatter).map((m) => {
-                  const g = deviation(m.pts, table, "gamma"), p = deviation(m.pts, table, "phi");
-                  const h = m.heldOut ? deviation(m.pts, table, "gamma", heldOutRow) : null;
-                  const rec = m.key === "pitzer" ? recP : m.key === "enrtl" ? recE : null;
-                  return (
-                    <Table.Tr key={m.key}>
-                      <Table.Td><Text span size="xs" c={m.style.color} fw={700}>{m.label}</Text></Table.Td>
-                      <Table.Td>{g ? `${fmt(g.aadPct, 2)} % (${g.n} rows)` : "—"}</Table.Td>
-                      <Table.Td>{g ? `${pct(g.worstSigned)} (${fmt(g.worstM, 2)})` : "—"}</Table.Td>
-                      <Table.Td>{p ? `${fmt(p.aadPct, 2)} %` : "—"}</Table.Td>
-                      <Table.Td>{p ? `${pct(p.worstSigned)} (${fmt(p.worstM, 2)})` : "—"}</Table.Td>
-                      <Table.Td>{h ? `${fmt(h.aadPct, 2)} % (${h.n} rows)` : "—"}</Table.Td>
-                      <Table.Td>
-                        <Badge size="xs" variant="light" color={m.inSample.startsWith("yes") ? "yellow" : "gray"}>
-                          {m.inSample.startsWith("yes") ? "in-sample" : "not regressed in this tree"}
-                        </Badge>{" "}
-                        <Text span size="xs">{m.inSample.replace(/^(yes|no): /, "")}</Text>
-                        {rec && <Text size="xs" c="dimmed" style={{ overflowWrap: "anywhere" }}>{rec.file}: source "{rec.source}"</Text>}
-                      </Table.Td>
-                    </Table.Tr>
-                  );
-                })}
-              </Table.Tbody>
-            </Table>
-          </Wide>
-          <Text size="xs" c="dimmed">
-            δ = 100 (model − measured)/measured, at each row of the table (every model was run at
-            exactly those molalities). Davies is compared only on the rows with I ≤ {DAVIES_I_MAX} mol/kg.
-            A model marked in-sample was regressed to this very table: its δ shows that the fit worked,
-            not that the model predicts.
-            {anyHeld ? " The held-out rows were left out of that regression (every fourth row), but they are interleaved points of the same source and cannot contradict it." : ""}
-          </Text>
-          <details>
-            <summary style={{ cursor: "pointer" }}><Text span size="xs">What the page declared to the engine for Pitzer and eNRTL</Text></summary>
-            <Code block fz="xs" style={{ overflowX: "auto" }}>{emPackageThermo(s, "Pitzer")}</Code>
-            <Text size="xs" mt={4}>eNRTL: the same file with <Text span ff="monospace" size="xs">model eNRTL;</Text>.
-              Davies: a <Text span ff="monospace" size="xs">speciate</Text> operation with{" "}
-              <Text span ff="monospace" size="xs">activityModel davies;</Text> on an aqueous surface declaring{" "}
-              <Text span ff="monospace" size="xs">model Davies;</Text>.</Text>
-          </details>
-        </Panel>
-
-        {step(4)}
-        <Panel title="the osmotic pressure at one molality" origin={["engine", "page", "assumption"]}
-          originNote="a_w from each engine run; Π from a_w is this page's arithmetic; the molality is your choice">
-          <Select label="molality, mol/kg (a row of the measured table)" data={mOptions} value={String(mSel)}
-            onChange={(v) => { if (v) setMPick(v); }} allowDeselect={false} style={{ maxWidth: 320 }} />
-          <Wide>
-            <Table fz="xs" striped withTableBorder style={{ minWidth: 340 }}>
-              <Table.Thead><Table.Tr>
-                <Table.Th>from</Table.Th><Table.Th>a_w</Table.Th><Table.Th>Π, bar</Table.Th><Table.Th>vs measured</Table.Th>
-              </Table.Tr></Table.Thead>
-              <Table.Tbody>
-                <Table.Tr>
-                  <Table.Td>measured, φ = {fmt(rowSel.phi, 4)}</Table.Td>
-                  <Table.Td>{fmt(awMeas, 6)}</Table.Td><Table.Td>{fmt(piMeas, 2)}</Table.Td><Table.Td>—</Table.Td>
-                </Table.Tr>
-                {(() => {
-                  const aw = awFromPhi(s, mSel, 1), pi = osmoticPressureBar(aw);
-                  return (
-                    <Table.Tr>
-                      <Table.Td>ideal, φ = 1</Table.Td>
-                      <Table.Td>{fmt(aw, 6)}</Table.Td><Table.Td>{fmt(pi, 2)}</Table.Td>
-                      <Table.Td>{pct(100 * (pi - piMeas) / piMeas, 1)}</Table.Td>
-                    </Table.Tr>
-                  );
-                })()}
-                {models.filter((m) => m.key !== "daviesPairs" || pairsMatter).map((m) => {
-                  const p = m.pts.find((x) => x.m === mSel);
-                  const pi = p ? osmoticPressureBar(p.aw) : NaN;
-                  return (
-                    <Table.Tr key={m.key}>
-                      <Table.Td><Text span size="xs" c={m.style.color} fw={700}>{m.label}</Text></Table.Td>
-                      <Table.Td>{p ? fmt(p.aw, 6) : (m.key.startsWith("davies") && ionicStrength(s, mSel) > DAVIES_I_MAX ? `not run above I = ${DAVIES_I_MAX}` : "—")}</Table.Td>
-                      <Table.Td>{p ? fmt(pi, 2) : "—"}</Table.Td>
-                      <Table.Td>{p ? pct(100 * (pi - piMeas) / piMeas, 1) : "—"}</Table.Td>
-                    </Table.Tr>
-                  );
-                })}
-              </Table.Tbody>
-            </Table>
-          </Wide>
-          <Text size="xs" c="dimmed">
-            The models' a_w are the engine's; the measured row's a_w is this page's, from the table's φ by
-            ln a_w = −ν m M_w φ with ν = {nuOf(s)} and M_w = {M_WATER} kg/mol; the ideal row is φ = 1, van 't
-            Hoff's law in its molality form (pure-water molar volume, not the solution's molarity). Π = −(R T / V̄_w) ln a_w with R = {R_GAS} J/(mol K), T = {T_25} K and
-            V̄_w = {(V_WATER_25 * 1e5).toFixed(3)} × 10⁻⁵ m³/mol, the engine's molar volume of water at 25 °C;
-            1 bar = 10⁵ Pa.
-          </Text>
-        </Panel>
-
-        {step(5)}
-        <Panel title="the choice" origin={["engine", "page", "assumption"]}
-          originNote="your answers are inputs; the deviations quoted are this page's arithmetic on the engine's runs above">
-          <Stack gap={8}>
-            <Box>
-              <Text size="sm" fw={500} mb={4}>Does the solution carry dissolved NH3, CO2 or H2S?</Text>
-              <SegmentedControl size="xs" data={["no", "yes"]} value={ans.acidGases ? "yes" : "no"}
-                onChange={(v) => setAns({ ...ans, acidGases: v === "yes" })} />
-            </Box>
-            <Box>
-              <Text size="sm" fw={500} mb={4}>Is there a solvent besides water (an alcohol, a glycol)?</Text>
-              <SegmentedControl size="xs" data={["no", "yes"]} value={ans.otherSolvent ? "yes" : "no"}
-                onChange={(v) => setAns({ ...ans, otherSolvent: v === "yes" })} />
-            </Box>
-            <Box>
-              <Text size="sm" fw={500} mb={4}>More than one salt?</Text>
-              <SegmentedControl size="xs" data={["no", "yes"]} value={ans.severalSalts ? "yes" : "no"}
-                onChange={(v) => setAns({ ...ans, severalSalts: v === "yes" })} />
-            </Box>
-            <Box>
-              <Text size="sm" fw={500} mb={4}>Highest ionic strength, mol/kg</Text>
-              <SegmentedControl size="xs"
-                data={[{ value: "below0.1", label: "below 0.1" }, { value: "0.1to0.5", label: "0.1 to 0.5" },
-                  { value: "above0.5", label: "above 0.5" }]}
-                value={ans.ionicStrength}
-                onChange={(v) => setAns({ ...ans, ionicStrength: v as ChoiceAnswers["ionicStrength"] })} />
-            </Box>
-          </Stack>
-          <Box px="sm" py="xs" style={{ borderLeft: "3px solid var(--mantine-color-accent-6, #2a78d6)" }}>
-            <Text size="sm" fw={700}>Declare {verdict.model === "pitzer" ? "Pitzer" : verdict.model === "davies" ? "Davies"
-              : verdict.model === "pitzerHMW" ? "pitzerHMW" : verdict.model === "eNRTL" ? "eNRTL" : "edwardsPitzer"}</Text>
-            <Text size="xs" ff="monospace" style={{ overflowWrap: "anywhere" }}>{verdict.declare}</Text>
-            <Stack gap={2} mt={4}>{verdict.because.map((b) => <Text key={b} size="sm">{b}</Text>)}</Stack>
-            {verdict.seeTool && <Text size="xs" c="dimmed" mt={4}>The EduTool <Text span ff="monospace" size="xs">{verdict.seeTool}</Text> works with this model.</Text>}
+  // ---- the figure and its controls: first on the page -----------------------------------------
+  const bench = (
+    <Stack gap="sm" data-card="bench">
+      <Panel title="Salt and molality" origin="assumption"
+        originNote="the salt and the molality of the worked examples are set here; every figure and example follows them">
+        <Group gap={16} align="flex-end" wrap="wrap">
+          <Box style={{ flex: "1 1 320px" }}>
+            <Text size="xs" mb={2}>salt</Text>
+            <SegmentedControl fullWidth data={EM_SALTS.map((x) => ({ value: x.id, label: SALT_SHORT[x.id] ?? x.id }))}
+              value={saltId} onChange={setSaltId} />
           </Box>
-          <Text size="sm">
-            Measured on {s.label} above: Davies on free ions is{" "}
-            {dav01 ? `${pct(dav01.pct, 1)} off the table at I = ${fmt(dav01.I, 2)}` : "not yet run"}
-            {dav05 ? ` and ${pct(dav05.pct, 1)} at I = ${fmt(dav05.I, 2)} mol/kg` : ""}; Pitzer is{" "}
-            {pit05 ? `${pct(pit05.pct, 2)} at I = ${fmt(pit05.I, 2)}` : "not yet run"}.
-            {s.id === "Na2SO4" && pairsMatter ? " On this salt Davies comes within a few per cent at low ionic strength only with the NaSO4− ion pair (the dashed orange curve of step 3), which is chemistry the catalogue declares, not something Davies knows." : ""}
-          </Text>
-        </Panel>
-
-        {step(6)}
-        <Panel title="MgSO4 under both models" origin={["engine", "reference"]}
-          originNote="two runs of choupoProps in this browser; the record list is the catalogue's files as bundled">
-          {!askMg && (
-            <Button size="xs" variant="default" data-engine-run="electrolyteModels-MgSO4"
-              onClick={() => setAskMg(true)} style={{ alignSelf: "flex-start" }}>
-              Run MgSO4 under Pitzer and under eNRTL
-            </Button>
-          )}
-          <Status busy={runRP.busy} err={null} what="running Pitzer on MgSO4…" />
-          <Status busy={runRE.busy} err={null} what="running eNRTL on MgSO4…" />
-          <Box>
-            <Text size="sm" fw={700}>Pitzer</Text>
-            <Text size="sm">{mgPitzer.length
-              ? mgPitzer.map((p) => `γ± = ${fmt(p.gamma, 4)} at ${p.m} mol/kg`).join("; ")
-              : runRP.err ?? "—"}</Text>
-          </Box>
-          <Box>
-            <Text size="sm" fw={700}>eNRTL</Text>
-            {runRE.err || refusalLine
-              ? <Text size="xs" ff="monospace" c="red" style={{ overflowWrap: "anywhere" }}>{refusalLine ?? runRE.err}</Text>
-              : <Text size="sm">{runRE.result ? "an answer -- the catalogue now holds an eNRTL record for Mg-SO4" : "—"}</Text>}
-          </Box>
+          <Select label="molality of the worked examples, mol/kg" data={mOptions} value={String(mSel)}
+            onChange={(v) => { if (v) setMPick(v); }} allowDeselect={false} style={{ maxWidth: 220 }} />
+        </Group>
+        <Text size="sm">
+          {s.label}: {s.nuC} {s.cation}<sup>{s.zc > 1 ? `${s.zc}+` : "+"}</sup> and {s.nuA} {s.anion}
+          <sup>{s.za > 1 ? `${s.za}−` : "−"}</sup> per formula unit, so I = {fmt(ionicStrength(s, 1), 0)} m.
+          Measured table: {table.rows.length} rows from {fmt(table.rows[0]!.m, 2)} to {fmt(mMax, 2)} mol/kg
+          (I up to {fmt(Imax, 2)} mol/kg).
+        </Text>
+      </Panel>
+      <Panel title="Mean activity coefficient: four engine runs against the measured table" origin={["engine", "page", "reference"]}
+        originNote="each model's γ± is computed by choupoProps in the browser; the Debye-Hückel curve, Davies' mean with ion pairs and every deviation are this chapter's arithmetic; the dots are the evaluated table">
+        <Stack gap={4}>
+          <Status busy={runP.busy} err={runP.err} what="Pitzer: engine run in progress" />
+          <Status busy={runE.busy} err={runE.err} what="eNRTL: engine run in progress" />
+          <Status busy={runD.busy} err={runD.err} what="Davies, free ions: speciation run in progress" />
+          <Status busy={runDP.busy} err={runDP.err} what="Davies with the catalogue's ion pairs: run in progress" />
+        </Stack>
+        <Plot aria="mean activity coefficient plot" logX x0={1e-3} x1={mMax * 1.05} y0={gLo} y1={gHi}
+          xLabel="m, mol/kg (log scale)" yLabel="γ±"
+          lines={[dhGamma, ...[...drawn].reverse().map((m) => asLine(m, "gamma"))]}
+          dots={{ label: "measured", pts: sg.closed, open: sg.open }} />
+        <Legend items={[...drawn.map((m) => m.style), STYLE.dh]} dotLabel={`measured: ${tableCite(table)}`}
+          openLabel={anyHeld ? "a row the eNRTL regression held out" : undefined} />
+        {!busyAny && leftFrame.length > 0 && (
           <Text size="xs" c="dimmed">
-            No MgSO4 table is in the tree, so the Pitzer numbers here are compared with nothing; the
-            point is that one model answers and the other refuses, naming the file it looked for.
+            {leftFrame.join(" and ")} {leftFrame.length === 1 ? "leaves" : "leave"} the frame, which is set by the
+            measurements; the comparison table has the numbers. Davies is run only up to I = {DAVIES_I_MAX} mol/kg.
           </Text>
-          <Wide>
-            <Table fz="xs" striped withTableBorder style={{ minWidth: 300 }}>
-              <Table.Thead><Table.Tr>
-                <Table.Th>salt</Table.Th><Table.Th>Pitzer record</Table.Th><Table.Th>eNRTL record</Table.Th>
-              </Table.Tr></Table.Thead>
-              <Table.Tbody>
-                {[...EM_SALTS, EM_REFUSAL_SALT].map((x) => {
-                  const a = pairRecord(x, "Pitzer"), b = pairRecord(x, "eNRTL");
-                  return (
-                    <Table.Tr key={x.id}>
-                      <Table.Td>{x.id}</Table.Td>
-                      <Table.Td>{a ? `${pairStem(x)}.dat` : "none"}</Table.Td>
-                      <Table.Td>{b ? `${pairStem(x)}.dat` : <Text span size="xs" c="red">none</Text>}</Table.Td>
-                    </Table.Tr>
-                  );
-                })}
-              </Table.Tbody>
-            </Table>
-          </Wide>
-        </Panel>
-
-        <LessonQuiz title="Check your understanding" questions={EM_QUIZ}
-          lesson={EM_STEPS} />
-
-        <LessonLimits limits={EM_LIMITS} />
-        <LessonReferences tool="electrolyte-models" />
-      </Stack>
-    </Box>
+        )}
+      </Panel>
+    </Stack>
   );
+
+  // ---- Example 1: the limiting law alone ----------------------------------------------------
+  const example1 = (
+    <Example n={1} title="Limiting law against the measured table" origin={["page", "reference"]}
+      originNote="the line is this chapter's arithmetic with the engine's A_phi = 0.3915; the dots are the evaluated table">
+      <Plot aria="limiting law plot" logX={false} x0={0} x1={Math.sqrt(Imax) * 1.02}
+        y0={Math.min(lnMin, -3 * A_PHI_25 * s.zc * s.za * Math.sqrt(Imax)) * 1.05 - 0.05}
+        y1={Math.max(0.1, lnMax + 0.1)}
+        xLabel="√I, (mol/kg)^½" yLabel="ln γ±"
+        lines={[{ style: STYLE.dhAlone, pts: dhLine }]} dots={{ label: "measured", pts: lnMeas }} />
+      <Legend items={[STYLE.dhAlone]} dotLabel={`measured: ${tableCite(table)}`} />
+      <Text size="sm">
+        For {s.label} the line is ln γ± = −3 × {A_PHI_25} × |{s.zc} × {s.za}| × √I. At the first row of the table,
+        m = {fmt(first.m, 2)} mol/kg (I = {fmt(ionicStrength(s, first.m), 2)} mol/kg), it gives
+        γ± = {fmt(dhFirst.gamma, 4)} against the measured {fmt(first.gamma, 4)}
+        ({pct(100 * (dhFirst.gamma - first.gamma) / first.gamma, 1)}), and φ = {fmt(dhFirst.phi, 4)} against{" "}
+        {fmt(first.phi, 4)}. A straight line in √I is all the limit contains; the measured coefficient turns and,
+        for most salts, rises again.
+      </Text>
+    </Example>
+  );
+
+  // ---- Example 2: Davies ----------------------------------------------------------------------------
+  const dFree = at(models[2]!), dPair = at(models[3]!);
+  const example2 = (
+    <Example n={2} title={`Davies' equation for ${s.label} at ${fmt(mSel, 2)} mol/kg`} origin={["engine", "page", "reference"]}
+      originNote="the free-ion and ion-pair rows are speciation runs of the engine; the equation row is this chapter's arithmetic with A = 0.51; the measured row is the evaluated table">
+      <Wide>
+        <Table fz="xs" striped withTableBorder style={{ minWidth: 520 }}>
+          <Table.Thead><Table.Tr>
+            <Table.Th>from</Table.Th><Table.Th>γ±</Table.Th><Table.Th>δ against measured</Table.Th>
+          </Table.Tr></Table.Thead>
+          <Table.Tbody>
+            <Table.Tr><Table.Td>measured, I = {fmt(Isel, 3)} mol/kg</Table.Td><Table.Td>{fmt(rowSel.gamma, 4)}</Table.Td><Table.Td>—</Table.Td></Table.Tr>
+            <Table.Tr><Table.Td>equation of the section, A = 0.51</Table.Td><Table.Td>{fmt(daviesHand, 4)}</Table.Td><Table.Td>{dev(daviesHand)}</Table.Td></Table.Tr>
+            <Table.Tr><Table.Td>engine, free ions</Table.Td>
+              <Table.Td>{dFree ? fmt(dFree.gamma, 4) : (Isel > DAVIES_I_MAX ? `not run above I = ${DAVIES_I_MAX}` : "—")}</Table.Td>
+              <Table.Td>{dev(dFree?.gamma)}</Table.Td></Table.Tr>
+            <Table.Tr><Table.Td>engine, with the catalogue's ion pairs</Table.Td>
+              <Table.Td>{dPair ? fmt(dPair.gamma, 4) : (Isel > DAVIES_I_MAX ? `not run above I = ${DAVIES_I_MAX}` : "—")}</Table.Td>
+              <Table.Td>{dev(dPair?.gamma)}</Table.Td></Table.Tr>
+          </Table.Tbody>
+        </Table>
+      </Wide>
+      <Text size="sm">
+        With I = {fmt(Isel, 3)} mol/kg: √I/(1 + √I) − 0.3 I = {fmt(Math.sqrt(Isel) / (1 + Math.sqrt(Isel)) - 0.3 * Isel, 4)}, so
+        log₁₀ γ± = −0.51 × |{s.zc} × {s.za}| × that = {fmt(Math.log10(daviesHand), 4)}. The free-ion run of the engine
+        evaluates the same equation through the speciation solver; the ion-pair run lets the catalogue's equilibria
+        remove ions from solution.
+        {pairsMatter
+          ? ` Here the solver forms ${pairs.join(", ")}, and the stoichiometric mean γ± of that run is the chapter's arithmetic on the free-ion activities the engine wrote, ((a₊^ν₊ a₋^ν₋)/((ν₊m)^ν₊ (ν₋m)^ν₋))^(1/ν).`
+          : pairs.length
+            ? ` The solver forms ${pairs.join(", ")} only in traces: the runs with and without ion pairs agree to 0.5 % at every molality, and one Davies curve is drawn in the figure.`
+            : " The catalogue holds no ion pair for these ions."}
+        {" "}The osmotic coefficient of a Davies run is −ln a_w /(M_w ν m) with M_w = {M_WATER} kg/mol, from the engine's a_w.
+        {s.id === "Na2SO4" && pairsMatter ? " For this salt Davies comes within a few per cent at low ionic strength only with the NaSO4− ion pair, which is chemistry the catalogue declares and Davies does not contain." : ""}
+      </Text>
+    </Example>
+  );
+
+  // ---- Example 3: Pitzer ----------------------------------------------------------------------------
+  const pPt = at(models[0]!);
+  const example3 = (
+    <Example n={3} title={`Pitzer's equation for ${s.label} at ${fmt(mSel, 2)} mol/kg`} origin={["engine", "page", "reference"]}
+      originNote="the engine row is a choupoProps run; the equation row is this chapter's arithmetic on the 25 °C parameters of the catalogue record; the measured row is the evaluated table">
+      {pp ? (
+        <Text size="sm">
+          Record {pairStem(s)}.dat at 25 °C: β⁽⁰⁾ = {pp.beta0}, β⁽¹⁾ = {pp.beta1}, β⁽²⁾ = {pp.beta2} kg/mol,
+          C<sup>φ</sup> = {pp.Cphi} (kg/mol)², α₁ = {pp.alpha1}, α₂ = {pp.alpha2}; A<sub>φ</sub> = {A_PHI_25} and
+          b = 1.2. At m = {fmt(mSel, 2)} mol/kg, I = {fmt(Isel, 3)} mol/kg.
+        </Text>
+      ) : null}
+      <Wide>
+        <Table fz="xs" striped withTableBorder style={{ minWidth: 520 }}>
+          <Table.Thead><Table.Tr>
+            <Table.Th>from</Table.Th><Table.Th>γ±</Table.Th><Table.Th>δ against measured</Table.Th>
+          </Table.Tr></Table.Thead>
+          <Table.Tbody>
+            <Table.Tr><Table.Td>measured</Table.Td><Table.Td>{fmt(rowSel.gamma, 4)}</Table.Td><Table.Td>—</Table.Td></Table.Tr>
+            <Table.Tr><Table.Td>equation of the section, parameters of the record</Table.Td>
+              <Table.Td>{fmt(pitzerHand, 4)}</Table.Td><Table.Td>{dev(pitzerHand)}</Table.Td></Table.Tr>
+            <Table.Tr><Table.Td>engine</Table.Td>
+              <Table.Td>{pPt ? fmt(pPt.gamma, 4) : "—"}</Table.Td><Table.Td>{dev(pPt?.gamma)}</Table.Td></Table.Tr>
+          </Table.Tbody>
+        </Table>
+      </Wide>
+      <Text size="sm">
+        The equation row and the engine row evaluate one relation with one set of parameters; their difference is
+        {pPt && Number.isFinite(pitzerHand) ? ` ${pct(100 * (pPt.gamma - pitzerHand) / pitzerHand, 3)}` : " —"}. The
+        difference from the measured row is the quality of the fit of the record.
+      </Text>
+    </Example>
+  );
+
+  // ---- Example 4: eNRTL -----------------------------------------------------------------------------
+  const ePt = at(models[1]!);
+  const example4 = (
+    <Example n={4} title={`eNRTL for ${s.label} at ${fmt(mSel, 2)} mol/kg`} origin={["engine", "reference"]}
+      originNote="the eNRTL value is a choupoProps run; the measured value is the evaluated table; the record lines are the catalogue's files as bundled">
+      <Text size="sm">
+        Engine: γ± = {ePt ? fmt(ePt.gamma, 4) : "—"} ({dev(ePt?.gamma)} against the measured {fmt(rowSel.gamma, 4)}),
+        φ = {ePt ? fmt(ePt.phi, 4) : "—"} against {fmt(rowSel.phi, 4)}.
+        {" "}In-sample: {vE.inSample ? "yes" : "no"}, {vE.why}.
+      </Text>
+      {recE && (
+        <Text size="xs" c="dimmed" style={{ overflowWrap: "anywhere" }}>
+          {recE.file}: source "{recE.source}"
+        </Text>
+      )}
+    </Example>
+  );
+
+  // ---- Example 5: the comparison over the whole table --------------------------------------------
+  const example5 = (
+    <Example n={5} title={`Models against the whole table of ${s.label}`} origin={["engine", "page", "reference"]}
+      originNote="each model's γ± and φ is computed by choupoProps; Davies' φ, the mean with ion pairs and every deviation are this chapter's arithmetic; the dots are the evaluated table">
+      <Plot aria="osmotic coefficient plot" logX x0={1e-3} x1={mMax * 1.05} y0={pLo} y1={pHi}
+        xLabel="m, mol/kg (log scale)" yLabel="φ"
+        lines={[...drawn].reverse().map((m) => asLine(m, "phi"))}
+        dots={{ label: "measured", pts: sp.closed, open: sp.open }} />
+      <Legend items={drawn.map((m) => m.style)} dotLabel={`measured: ${tableCite(table)}`}
+        openLabel={anyHeld ? "a row the eNRTL regression held out" : undefined} />
+      <Wide>
+        <Table fz="xs" striped withTableBorder style={{ minWidth: 720 }}>
+          <Table.Thead><Table.Tr>
+            <Table.Th>model</Table.Th><Table.Th>γ±: mean |δ|</Table.Th><Table.Th>γ±: worst δ (at m)</Table.Th>
+            <Table.Th>φ: mean |δ|</Table.Th><Table.Th>φ: worst δ</Table.Th>
+            <Table.Th>held-out rows: mean |δ γ±|</Table.Th><Table.Th>fitted to this table</Table.Th>
+          </Table.Tr></Table.Thead>
+          <Table.Tbody>
+            {drawn.map((m) => {
+              const g = deviation(m.pts, table, "gamma"), p = deviation(m.pts, table, "phi");
+              const h = m.heldOut ? deviation(m.pts, table, "gamma", heldOutRow) : null;
+              const rec = m.key === "pitzer" ? recP : m.key === "enrtl" ? recE : null;
+              return (
+                <Table.Tr key={m.key}>
+                  <Table.Td><Text span size="xs" c={m.style.color} fw={700}>{m.label}</Text></Table.Td>
+                  <Table.Td>{g ? `${fmt(g.aadPct, 2)} % (${g.n} rows)` : "—"}</Table.Td>
+                  <Table.Td>{g ? `${pct(g.worstSigned)} (${fmt(g.worstM, 2)})` : "—"}</Table.Td>
+                  <Table.Td>{p ? `${fmt(p.aadPct, 2)} %` : "—"}</Table.Td>
+                  <Table.Td>{p ? `${pct(p.worstSigned)} (${fmt(p.worstM, 2)})` : "—"}</Table.Td>
+                  <Table.Td>{h ? `${fmt(h.aadPct, 2)} % (${h.n} rows)` : "—"}</Table.Td>
+                  <Table.Td>
+                    <Badge size="xs" variant="light" color={m.inSample.startsWith("yes") ? "yellow" : "gray"}>
+                      {m.inSample.startsWith("yes") ? "in-sample" : "not regressed in this tree"}
+                    </Badge>{" "}
+                    <Text span size="xs">{m.inSample.replace(/^(yes|no): /, "")}</Text>
+                    {rec && <Text size="xs" c="dimmed" style={{ overflowWrap: "anywhere" }}>{rec.file}: source "{rec.source}"</Text>}
+                  </Table.Td>
+                </Table.Tr>
+              );
+            })}
+          </Table.Tbody>
+        </Table>
+      </Wide>
+      <Text size="xs" c="dimmed">
+        δ = 100 (model − measured)/measured at each row of the table; every model was run at exactly those
+        molalities. Davies is compared on the rows with I ≤ {DAVIES_I_MAX} mol/kg. A model marked in-sample was
+        regressed to this table: its δ shows that the fit worked.
+        {anyHeld ? " The held-out rows were left out of that regression (every fourth row); they are interleaved points of the same source and cannot contradict it." : ""}
+      </Text>
+      <details>
+        <summary style={{ cursor: "pointer" }}><Text span size="xs">Declaration passed to the engine for Pitzer and eNRTL</Text></summary>
+        <Code block fz="xs" style={{ overflowX: "auto" }}>{emPackageThermo(s, "Pitzer")}</Code>
+        <Text size="xs" mt={4}>eNRTL: the same file with <Text span ff="monospace" size="xs">model eNRTL;</Text>.
+          Davies: a <Text span ff="monospace" size="xs">speciate</Text> operation with{" "}
+          <Text span ff="monospace" size="xs">activityModel davies;</Text> on an aqueous surface declaring{" "}
+          <Text span ff="monospace" size="xs">model Davies;</Text>.</Text>
+      </details>
+    </Example>
+  );
+
+  // ---- Example 6: osmotic pressure --------------------------------------------------------------
+  const example6 = (
+    <Example n={6} title={`Osmotic pressure of ${s.label} at ${fmt(mSel, 2)} mol/kg`} origin={["engine", "page", "assumption"]}
+      originNote="a_w comes from each engine run; Π from a_w is this chapter's arithmetic; the molality is set in the bench">
+      <Wide>
+        <Table fz="xs" striped withTableBorder style={{ minWidth: 340 }}>
+          <Table.Thead><Table.Tr>
+            <Table.Th>from</Table.Th><Table.Th>a_w</Table.Th><Table.Th>Π, bar</Table.Th><Table.Th>against measured</Table.Th>
+          </Table.Tr></Table.Thead>
+          <Table.Tbody>
+            <Table.Tr>
+              <Table.Td>measured, φ = {fmt(rowSel.phi, 4)}</Table.Td>
+              <Table.Td>{fmt(awMeas, 6)}</Table.Td><Table.Td>{fmt(piMeas, 2)}</Table.Td><Table.Td>—</Table.Td>
+            </Table.Tr>
+            {(() => {
+              const aw = awFromPhi(s, mSel, 1), pi = osmoticPressureBar(aw);
+              return (
+                <Table.Tr>
+                  <Table.Td>ideal, φ = 1</Table.Td>
+                  <Table.Td>{fmt(aw, 6)}</Table.Td><Table.Td>{fmt(pi, 2)}</Table.Td>
+                  <Table.Td>{pct(100 * (pi - piMeas) / piMeas, 1)}</Table.Td>
+                </Table.Tr>
+              );
+            })()}
+            {drawn.map((m) => {
+              const p = m.pts.find((x) => x.m === mSel);
+              const pi = p ? osmoticPressureBar(p.aw) : NaN;
+              return (
+                <Table.Tr key={m.key}>
+                  <Table.Td><Text span size="xs" c={m.style.color} fw={700}>{m.label}</Text></Table.Td>
+                  <Table.Td>{p ? fmt(p.aw, 6) : (m.key.startsWith("davies") && Isel > DAVIES_I_MAX ? `not run above I = ${DAVIES_I_MAX}` : "—")}</Table.Td>
+                  <Table.Td>{p ? fmt(pi, 2) : "—"}</Table.Td>
+                  <Table.Td>{p ? pct(100 * (pi - piMeas) / piMeas, 1) : "—"}</Table.Td>
+                </Table.Tr>
+              );
+            })}
+          </Table.Tbody>
+        </Table>
+      </Wide>
+      <Text size="xs" c="dimmed">
+        The a_w of the models are the engine's; the a_w of the measured row is computed from the table's φ by
+        ln a_w = −ν m M_w φ with ν = {nuOf(s)} and M_w = {M_WATER} kg/mol; the ideal row is φ = 1, van 't Hoff's law
+        in its molality form (molar volume of pure water, not the molarity of the solution).
+        Π = −(R T / V̄_w) ln a_w with R = {R_GAS} J/(mol K), T = {T_25} K and
+        V̄_w = {(V_WATER_25 * 1e5).toFixed(3)} × 10⁻⁵ m³/mol, the engine's molar volume of water at 25 °C; 1 bar = 10⁵ Pa.
+      </Text>
+    </Example>
+  );
+
+  // ---- Example 7: selection -----------------------------------------------------------------------
+  const example7 = (
+    <Example n={7} title="Model declared for a solution of given composition" origin={["engine", "page", "assumption"]}
+      originNote="the four facts are inputs; the deviations quoted are this chapter's arithmetic on the engine runs of the bench">
+      <Stack gap={8}>
+        <Box>
+          <Text size="sm" fw={500} mb={4}>Dissolved NH₃, CO₂ or H₂S present</Text>
+          <SegmentedControl size="xs" data={["no", "yes"]} value={ans.acidGases ? "yes" : "no"}
+            onChange={(v) => setAns({ ...ans, acidGases: v === "yes" })} />
+        </Box>
+        <Box>
+          <Text size="sm" fw={500} mb={4}>Solvent besides water present (an alcohol, a glycol)</Text>
+          <SegmentedControl size="xs" data={["no", "yes"]} value={ans.otherSolvent ? "yes" : "no"}
+            onChange={(v) => setAns({ ...ans, otherSolvent: v === "yes" })} />
+        </Box>
+        <Box>
+          <Text size="sm" fw={500} mb={4}>More than one salt present</Text>
+          <SegmentedControl size="xs" data={["no", "yes"]} value={ans.severalSalts ? "yes" : "no"}
+            onChange={(v) => setAns({ ...ans, severalSalts: v === "yes" })} />
+        </Box>
+        <Box>
+          <Text size="sm" fw={500} mb={4}>Highest ionic strength reached, mol/kg</Text>
+          <SegmentedControl size="xs"
+            data={[{ value: "below0.1", label: "below 0.1" }, { value: "0.1to0.5", label: "0.1 to 0.5" },
+              { value: "above0.5", label: "above 0.5" }]}
+            value={ans.ionicStrength}
+            onChange={(v) => setAns({ ...ans, ionicStrength: v as ChoiceAnswers["ionicStrength"] })} />
+        </Box>
+      </Stack>
+      <Box px="sm" py="xs" style={{ borderLeft: `3px solid ${ink("info")}` }}>
+        <Text size="sm" fw={700}>Model: {verdict.model === "pitzer" ? "Pitzer" : verdict.model === "davies" ? "Davies"
+          : verdict.model === "pitzerHMW" ? "pitzerHMW" : verdict.model === "eNRTL" ? "eNRTL" : "edwardsPitzer"}</Text>
+        <Text size="xs" ff="monospace" style={{ overflowWrap: "anywhere" }}>{verdict.declare}</Text>
+        <Stack gap={2} mt={4}>{verdict.because.map((b) => <Text key={b} size="sm">{b}</Text>)}</Stack>
+        {verdict.seeTool && <Text size="xs" c="dimmed" mt={4}>Related EduTool: <Text span ff="monospace" size="xs">{verdict.seeTool}</Text>.</Text>}
+      </Box>
+      <Text size="sm">
+        Measured on {s.label}: Davies on free ions is{" "}
+        {dav01 ? `${pct(dav01.pct, 1)} from the table at I = ${fmt(dav01.I, 2)}` : "not yet run"}
+        {dav05 ? ` and ${pct(dav05.pct, 1)} at I = ${fmt(dav05.I, 2)} mol/kg` : ""}; Pitzer is{" "}
+        {pit05 ? `${pct(pit05.pct, 2)} at I = ${fmt(pit05.I, 2)}` : "not yet run"}.
+      </Text>
+    </Example>
+  );
+
+  // ---- Example 8: the pair records ------------------------------------------------------------------
+  const example8 = (
+    <Example n={8} title="MgSO₄ under Pitzer and under eNRTL" origin={["engine", "reference"]}
+      originNote="two runs of choupoProps; the record list is the catalogue's files as bundled">
+      {!askMg && (
+        <Button size="xs" variant="default" data-engine-run="electrolyteModels-MgSO4"
+          onClick={() => setAskMg(true)} style={{ alignSelf: "flex-start" }}>
+          Engine run: MgSO₄ under Pitzer and under eNRTL
+        </Button>
+      )}
+      <Status busy={runRP.busy} err={null} what="Pitzer on MgSO4: engine run in progress" />
+      <Status busy={runRE.busy} err={null} what="eNRTL on MgSO4: engine run in progress" />
+      <Box>
+        <Text size="sm" fw={700}>Pitzer</Text>
+        <Text size="sm">{mgPitzer.length
+          ? mgPitzer.map((p) => `γ± = ${fmt(p.gamma, 4)} at ${p.m} mol/kg`).join("; ")
+          : runRP.err ?? "—"}</Text>
+      </Box>
+      <Box>
+        <Text size="sm" fw={700}>eNRTL</Text>
+        {runRE.err || refusalLine
+          ? <Text size="xs" ff="monospace" c="red" style={{ overflowWrap: "anywhere" }}>{refusalLine ?? runRE.err}</Text>
+          : <Text size="sm">{runRE.result ? "an answer: the catalogue now holds an eNRTL record for Mg-SO4" : "—"}</Text>}
+      </Box>
+      <Text size="xs" c="dimmed">
+        The tree holds no MgSO4 table, so the Pitzer values are compared with nothing; one model answers and the
+        other refuses, naming the file it searched for.
+      </Text>
+      <Wide>
+        <Table fz="xs" striped withTableBorder style={{ minWidth: 300 }}>
+          <Table.Thead><Table.Tr>
+            <Table.Th>salt</Table.Th><Table.Th>Pitzer record</Table.Th><Table.Th>eNRTL record</Table.Th>
+          </Table.Tr></Table.Thead>
+          <Table.Tbody>
+            {[...EM_SALTS, EM_REFUSAL_SALT].map((x) => {
+              const a = pairRecord(x, "Pitzer"), b = pairRecord(x, "eNRTL");
+              return (
+                <Table.Tr key={x.id}>
+                  <Table.Td>{x.id}</Table.Td>
+                  <Table.Td>{a ? `${pairStem(x)}.dat` : "none"}</Table.Td>
+                  <Table.Td>{b ? `${pairStem(x)}.dat` : <Text span size="xs" c="red">none</Text>}</Table.Td>
+                </Table.Tr>
+              );
+            })}
+          </Table.Tbody>
+        </Table>
+      </Wide>
+    </Example>
+  );
+
+  const node = (n: ReactNode): Piece => ({ kind: "bench", node: n });
+  const stepBlock = (id: string, n: number, ...after: Piece[]): LessonBlock =>
+    ({ id, title: EM_STEPS.find((x) => x.n === n)!.title, pieces: [{ kind: "step", n }, ...after] });
+  const blocks: LessonBlock[] = [
+    //  The figure and its controls stand before the text: the figure's top is on the first screen.
+    { id: "limiting-law", title: EM_STEPS[0]!.title,
+      pieces: [node(bench), { kind: "step", n: 1 }, node(example1)] },
+    stepBlock("davies", 2, node(example2)),
+    stepBlock("pitzer", 3, node(example3)),
+    stepBlock("enrtl", 4, node(example4)),
+    stepBlock("comparison", 5, node(example5)),
+    stepBlock("osmotic-pressure", 6, node(example6)),
+    stepBlock("selection", 7, node(example7)),
+    stepBlock("pair-records", 8, node(example8)),
+  ];
+
+  const doc: LessonDoc = {
+    form: "handbook",
+    title: "Activity models for aqueous electrolytes",
+    question: EM_OPENING,
+    steps: EM_STEPS, quiz: EM_QUIZ, limits: EM_LIMITS,
+    blocks,
+  };
+  return <LessonDocument tool="electrolyte-models" doc={doc} />;
 }
+
+export default ElectrolyteModelsTool;
 
 /** "Hamer and Wu (1972), Table 16" from the table's own source line. */
 export function tableCite(t: MeasuredTable): string {
@@ -607,3 +747,4 @@ export function tableCite(t: MeasuredTable): string {
   const year = /\((\d{4})\)/.exec(t.source)?.[1] ?? "";
   return `${who} (${year}), ${t.location.split(",")[0]}`;
 }
+

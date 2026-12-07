@@ -30,7 +30,7 @@
 \*---------------------------------------------------------------------------*/
 
 import {
-  parseMeasuredTable, type MeasuredTable, type PkgModel, type SaltDef, type SaltId,
+  parseMeasuredTable, type MeasuredTable, type PitzerParams, type PkgModel, type SaltDef, type SaltId,
 } from "../../case/electrolyteModels.js";
 
 const TABLE_RAW = import.meta.glob(
@@ -116,4 +116,17 @@ export function inSampleAgainst(rec: PairRecord | null, t: MeasuredTable): Sampl
     why: "not regressed to this table in the tree; but the source it names fitted the parameters "
       + "to measurements of this salt at 25 °C, so the error is the quality of a fit, not a prediction",
   };
+}
+
+/** The 25 C parameters of the catalogue's Pitzer record of a salt, read from the file;
+ *  null when the catalogue holds no record. */
+export function pitzerParams(s: SaltDef): PitzerParams | null {
+  const stem = pairStem(s);
+  const key = Object.keys(PITZER_RAW).find((k) => k.endsWith(`/${stem}.dat`));
+  if (!key) return null;
+  const raw = PITZER_RAW[key]!.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\n]*/g, "");
+  const num = (k: string): number => Number(new RegExp(`\\b${k}\\s+([-0-9.eE+]+)\\s*;`).exec(raw)?.[1]);
+  const p = { beta0: num("beta0"), beta1: num("beta1"), beta2: num("beta2"), Cphi: num("Cphi"),
+    alpha1: num("alpha1"), alpha2: num("alpha2") };
+  return Object.values(p).every(Number.isFinite) ? p : null;
 }
