@@ -20080,8 +20080,40 @@ prints how many search points were simulated and how many iterations the
 search won.  The rule suits integers at their mesh floor, where the cache
 holds only two or three levels and a model would be flat; it is the same
 for any problem, and Choupo does not claim it saves simulations: the
-measured counts are in the Tutorials Guide.  \code{search quadratic} is
-refused by name until it is built.
+measured counts are in the Tutorials Guide.
+
+\paragraph{The quadratic model (solver side).}
+The second search fits, around each poll centre (the feasible incumbent,
+then the infeasible one), a quadratic $m(u) = c + g^{T}u + \tfrac12 u^{T}Hu$
+of the objective and one of \emph{each} constraint, on the cached points
+that lie within \code{searchRadius} (default 2) frames of the centre.  The
+coordinates are $u_i = (x_i - c_i)/\Delta_i$, with $\Delta_i$ the
+\emph{frame} of the iteration for that variable, not the variable's range:
+late in a run a continuous frame is $10^{-4}$ of its range while an integer's
+is still a whole step, and in range coordinates the quadratic terms of the
+two kinds would differ by eight orders of magnitude and the pivot test below
+would switch the model off exactly when the run closes in.  With $p$ points
+and $q=(n+1)(n+2)/2$ coefficients: $p<n+1$ gives no model; $n+1\le p<q$
+gives the minimum-Frobenius-norm quadratic through the points
+($H=\sum_k\lambda_k u_k u_k^{T}$, from the interpolation system
+$[\tfrac12 K\; P;\,P^{T}\; 0]$ with $K_{ij}=(u_i\!\cdot\!u_j)^2$); $p\ge q$ gives
+least squares by Householder QR.  A system whose smallest pivot is below
+$10^{-10}$ of the largest (all integers at the mesh floor, points on a line)
+is refused.  The models are minimised by \code{mads} itself, on the models, no
+simulation, inside the box and the radius, integers kept integer; the
+minimiser is put on the mesh around the centre, and dropped if it is the
+centre or already evaluated.  When no model point results, the speculative
+point stands in, and the iteration's log line says which happened (model
+kind and points, \code{no model (\ldots)}, or \code{no model point:
+speculative point instead}); the models of the primary centre also order the
+poll, predicted-feasible first, then predicted objective.  The rules are
+Choupo's own: the reference derivative-free code's model (Conn \& Le Digabel,
+\emph{Optim.\ Methods Softw.} 28(1) 139--158, 2013) was not read.  The
+self-check reproduces an exact quadratic to $10^{-14}$ at six random points.
+On HS35 and CB3 the search reaches the published optima; it does not save
+simulations there: more were used than with no search or the speculative one.  The dictionary key
+\code{search quadratic} is still refused by name; it opens in the driver
+slice.
 
 \subsection*{What you see in Choupo}
 \code{method mads;} makes \code{OptimizationDriver} announce the
