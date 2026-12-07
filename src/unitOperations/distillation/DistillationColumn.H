@@ -175,6 +175,10 @@ private:
     //  The model dispatch; `solve` wraps it with the stage-liquid stability test (C538 A).
     int solveModel(const DictPtr& dict, const ThermoPackage& thermo, int verbosity);
 
+    //  The Wang-Henke bubble-point sweep, the single-feed body of `solveModel`
+    //  (ColumnWangHenke.cpp; C566 S3 moved it verbatim).
+    int solveWangHenke(const DictPtr& dict, const ThermoPackage& thermo, int verbosity);
+
     //  Seed T and x from the case's DECLARED interior, if it declared one.
     //
     //  Returns true when the declaration was used.  A declaration that does

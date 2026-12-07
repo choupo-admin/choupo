@@ -72,6 +72,7 @@ goldens), the behaviour of callers that have not opted in beyond what their
 goldens pin, and the sum-of-fractions constraint 1 - sum(x) >= 0 of a MESH
 (a linear inequality the box cannot express; slice 2).
 """
+from _column_sources import COLUMN_SOURCES   # C566 S3: the column is a file SET now
 import re
 import shutil
 import subprocess
@@ -213,8 +214,7 @@ def main() -> int:
                         r"Globalisation::legacy\s*;", hdr) is not None,
          "NewtonND.H no longer defaults to Globalisation::legacy -- every "
          "undeclared caller would move")
-    col = strip_comments((ROOT / "src/unitOperations/distillation/"
-                          "DistillationColumn.cpp").read_text())
+    col = strip_comments(COLUMN_SOURCES.read_text())
     need("e", re.search(r"optsF\.globalisation\s*=\s*solver::Globalisation::"
                         r"armijo", col) is not None
          and re.search(r"optsF\.lower(\.assign\(|\s*=)", col) is not None
