@@ -58,8 +58,10 @@ Description
     Hessian: the damped BFGS of solver/ip/DampedBFGS.H.
 
     THEN THE NEIGHBOURHOOD (C587 S-B4b, DESIGN 4.2 steps 3-6): ordinary columns
-    around the relaxed answer (stage counts floor/ceil and +-1, each feed +-1
-    in bottom numbering, inside the declared candidates), each with (R, D)
+    around the relaxed answer (stage counts floor/ceil and +-1, each feed
+    declared with candidate `stages (...)` +-1 in bottom numbering, inside
+    those candidates; a feed on one stage -- `feedStage`, or a `feeds` entry
+    with one `stage` -- stays fixed), each with (R, D)
     re-optimised by the same IP from two interior starts (A: the relaxed
     profile's wet stages, handed in memory through InternalStateIO's seed
     override; B: the unit's own seed), the table, the best row REPLAYED with
@@ -926,7 +928,8 @@ int OptimizationDriver::runColumnRelaxation()
     // =====================================================================================
     //  S-B4b: THE NEIGHBOURHOOD OF ORDINARY COLUMNS (C587 DESIGN 4.2 steps 3-6).
     //  Stage counts floor/ceil of nStagesActive* and one more on each side (so +-1 also when
-    //  the relaxed count is integral); each feed s*-1, s*, s*+1 around its dominant stage in
+    //  the relaxed count is integral); each feed with candidate `stages` (two or more) s*-1,
+    //  s*, s*+1 around its dominant stage (a one-stage feed, `feedStage` included, is fixed) in
     //  BOTTOM numbering (b = nStages - s + 1, the reboiler b = 1), so a feed keeps its height
     //  above the reboiler when the stage count moves.  A TUPLE loop internal to this method
     //  (the one-integer limit of runIntegerEnumeration, OptimizationDriver.cpp:2073-2081,
@@ -997,7 +1000,7 @@ int OptimizationDriver::runColumnRelaxation()
     {
         FeedPos fp; fp.name = "feedStage";
         fp.bStar = Nsup - static_cast<long>(op->lookupScalar("feedStage")) + 1;
-        fp.moves = true;
+        fp.moves = false;   // one declared stage: the case made no decision of it, so it stays
         feedPos.push_back(fp);
     }
 

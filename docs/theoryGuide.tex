@@ -19981,7 +19981,11 @@ answer.  Stage counts: $\lfloor N^*_{\text{active}}\rfloor$ and $\lceil N^*_{\te
 and one more on each side, so $N^*\pm1$ is tried also when the relaxed count is integral (the
 cheap test of local integer optimality).  Feeds: each feed's dominant relaxed stage $s^*$ (the
 largest share), written in BOTTOM numbering $b = N - s + 1$ (the reboiler $b=1$), and
-$b^*-1, b^*, b^*+1$; a feed keeps its height above the reboiler when the stage count moves.  The
+$b^*-1, b^*, b^*+1$; a feed keeps its height above the reboiler when the stage count moves.
+Only a feed the case made a decision, declared with two or more candidate \code{stages (...)},
+moves; a feed on one stage (\code{feedStage}, or a \code{feeds} entry with one \code{stage})
+stays fixed at its height, and the table's header says, feed by feed, \emph{tried} or
+\emph{fixed}.  The
 candidates form a tuple (count, one position per feed), enumerated by a loop internal to this
 method.  A neighbour of $N'$ stages is the superstructure with the reflux on stage
 $N - N' + 1$ and each feed on $N - b + 1$ (the identity above), so it lies inside the posed
