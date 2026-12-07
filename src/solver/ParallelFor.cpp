@@ -33,10 +33,10 @@ License
 #include <cstdlib>
 #include <exception>
 #include <iostream>
+#include <atomic>
 #include <vector>
 
 #ifndef __EMSCRIPTEN__
-#include <atomic>
 #include <mutex>
 #include <thread>
 #if defined(__linux__)
@@ -69,6 +69,14 @@ unsigned allowedCpus()
 }
 #endif
 
+namespace
+{
+std::atomic<std::size_t> g_threadCap{0};
+}
+
+void setThreadCap(std::size_t cap) { g_threadCap.store(cap); }
+std::size_t threadCap() { return g_threadCap.load(); }
+
 std::size_t workerThreads(std::size_t declared, std::size_t jobs, const std::string& who)
 {
 #ifdef __EMSCRIPTEN__
@@ -98,6 +106,7 @@ std::size_t workerThreads(std::size_t declared, std::size_t jobs, const std::str
             }
         }
     }
+    if (const std::size_t cap = threadCap(); cap > 0) t = std::min(t, cap);
     return std::max<std::size_t>(1, std::min(t, std::max<std::size_t>(jobs, 1)));
 #endif
 }
