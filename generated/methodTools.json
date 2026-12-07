@@ -992,7 +992,7 @@
       "blurb": "Design heuristics and the index of the Process Design Heuristics guide.",
       "level": "intro",
       "discipline": "Heat transfer & energy",
-      "teaches": "Design heuristics as hypotheses: the number of designs a problem carries (the product of the options of its decisions), the condition under which a heuristic screen repays its cost, the deviation of a stated range from a simulated value, and the decisions that belong to a standard. The figure indexes the twenty-six chapters of the Process Design Heuristics guide, each row opening the guide at the chapter that states the rule.",
+      "teaches": "Design heuristics as hypotheses: the number of designs a problem carries (the product of the options of its decisions), the condition under which a heuristic screen repays its cost, the deviation of a stated range from a simulated value, and the decisions that belong to a standard. The figure indexes the chapters of the Process Design Heuristics guide, each row opening the guide at the chapter that states the rule.",
       "origins": [
         "page",
         "reference",

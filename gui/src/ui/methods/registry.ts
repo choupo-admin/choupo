@@ -859,7 +859,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     discipline: "Heat transfer & energy",
     kind: "notes", status: "live",
     origins: ["page", "reference", "assumption"],
-    teaches: "Design heuristics as hypotheses: the number of designs a problem carries (the product of the options of its decisions), the condition under which a heuristic screen repays its cost, the deviation of a stated range from a simulated value, and the decisions that belong to a standard. The figure indexes the twenty-six chapters of the Process Design Heuristics guide, each row opening the guide at the chapter that states the rule.",
+    teaches: "Design heuristics as hypotheses: the number of designs a problem carries (the product of the options of its decisions), the condition under which a heuristic screen repays its cost, the deviation of a stated range from a simulated value, and the decisions that belong to a standard. The figure indexes the chapters of the Process Design Heuristics guide, each row opening the guide at the chapter that states the rule.",
     //  The Theory Guide derives no heuristic, so Help lands on its MAP
     //  (which chapter derives what) -- an index for an index.  It used to
     //  carry "ch:gibbs-reactor", copied from the entry above (C277).
