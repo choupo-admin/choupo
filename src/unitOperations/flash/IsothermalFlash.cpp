@@ -1263,8 +1263,74 @@ IsothermalFlash::solveCore(const FlashInput&    in,
                     seeds.push_back(sA);
                 }
             }
+            //  C550 S3a2, `model tpdNewton;`: the restart of the route from
+            //  the verification's own negative-TPD trial (above) is the one
+            //  second try; the Nelder-Mead seeds run only if it verified
+            //  nothing, and that is announced.
+            //  First the two outer trial compositions TOGETHER: the feed
+            //  projected between them gives the fraction, and both liquids
+            //  lie outside the unstable middle of the tangent-plane test (a
+            //  split from ONE incipient phase keeps the feed's own phase as
+            //  its other liquid, which can sit between the two minima).
+            if (opts.llTpdFirst && !haveBest)
+            {
+                std::vector<sVector> tn;     // the trials, normalised on act
+                for (const auto& wt : trials)
+                {
+                    sVector w(n, 0.0); scalar sw = 0.0;
+                    for (std::size_t i : act)
+                        if (i < wt.size()) { w[i] = std::max<scalar>(wt[i], 1.0e-9); sw += w[i]; }
+                    if (!(sw > 0.0)) continue;
+                    for (std::size_t i : act) w[i] /= sw;
+                    bool dup = false;
+                    for (const auto& o : tn)
+                    {
+                        scalar d = 0.0;
+                        for (std::size_t i : act) d = std::max(d, std::abs(o[i] - w[i]));
+                        if (d < 0.05) dup = true;
+                    }
+                    if (!dup) tn.push_back(w);
+                }
+                for (std::size_t a = 0; a < tn.size(); ++a)
+                    for (std::size_t c = a + 1; c < tn.size(); ++c)
+                    {
+                        scalar num = 0.0, den = 0.0;
+                        for (std::size_t i : act)
+                        {
+                            num += (in.z[i] - tn[a][i]) * (tn[c][i] - tn[a][i]);
+                            den += (tn[c][i] - tn[a][i]) * (tn[c][i] - tn[a][i]);
+                        }
+                        const scalar bt = den > 0.0 ? num / den : -1.0;
+                        if (!(bt > 1.0e-6 && bt < 1.0 - 1.0e-6)) continue;
+                        consider(bt, tn[a], tn[c]);
+                    }
+            }
+            //  The seeds the Nelder-Mead restart would start from (each
+            //  negative-TPD trial as either liquid, the other liquid by the
+            //  mass balance) go to the equal-activity Newton DIRECTLY first.
+            //  A split built from the ONE incipient phase keeps the feed's
+            //  own phase as its other liquid, and that liquid can sit between
+            //  the two minima of the tangent-plane test (unstable); the
+            //  trial taken as either liquid of a two-liquid seed is what
+            //  puts both liquids outside.
+            if (opts.llTpdFirst && !haveBest)
+                for (const auto& sd : seeds)
+                {
+                    scalar b2; sVector a2, b2v;
+                    if (unpack(sd, b2, a2, b2v)) consider(b2, a2, b2v);
+                }
+            const bool routeRestartHeld = opts.llTpdFirst && haveBest;
+            if (opts.llTpdFirst && opts.verbosity >= 1)
+                std::cerr << "NOTE: LL flash (model tpdNewton): restarted the"
+                             " stability-driven route from the negative-TPD"
+                             " trial; "
+                          << (routeRestartHeld
+                              ? "it verified a split, no Nelder-Mead restart."
+                              : "it verified nothing, the Nelder-Mead restart"
+                                " follows.") << "\n";
             for (const auto& sd : seeds)
             {
+                if (routeRestartHeld) break;
                 const auto res = solver::nelderMead(gibbsObjective, sd, lo, hi, nmo);
                 llRestartEvals += res.evaluations; ++llRestartRuns;
                 scalar b2; sVector a2, b2v;
