@@ -67,12 +67,41 @@ std::pair<std::string, std::string> splitDot(const std::string& s,
 // Extract the objective scalar from the (possibly post-processed) result.
 scalar extractObjective(const SimulationResult& r,
                         OptimizationDriver::Kind kind,
-                        const std::string& path)
+                        const std::string& path,
+                        const std::vector<OptimizationDriver::ObjTerm>& terms)
 {
     using Kind = OptimizationDriver::Kind;
 
     switch (kind)
     {
+        case Kind::WeightedSum:
+        {
+            //  The responses each simulation already extracts, summed in the
+            //  order written (one term, weight 1 is bit-equal to the plain kpi).
+            scalar total = 0;
+            for (const auto& t : terms)
+            {
+                scalar v;
+                try { v = extractResponse(r, t.path, "optimization"); }
+                catch (const std::exception& e)
+                {
+                    throw std::runtime_error("objective weightedSum: term '"
+                        + t.path + "' is not a response of this run ("
+                        + e.what() + ")");
+                }
+                const Dimensions dv = expectedResponseDimensions(r, t.path);
+                if (!dv.isDimensionless()
+                    && !(t.weightHasDims
+                         && t.weightDims == Dims::dimensionless / dv))
+                    throw std::runtime_error("objective weightedSum: term '"
+                        + t.path + "' is dimensional; its weight must carry"
+                        " the inverse unit (e.g. `weight [0 0 1 0 -1] 1;` for a molar flow), a bare"
+                        " number would add unlike quantities");
+                total += t.weight * v;
+            }
+            return total;
+        }
+
         case Kind::Kpi:
         case Kind::Stream:
             // The shared dotted-path resolver handles both (unit KPI and
@@ -290,10 +319,41 @@ OptimizationDriver::OptimizationDriver(const DictPtr& d)
     else if (k == "stream"   ) objKind_ = Kind::Stream;
     else if (k == "cost"     ) objKind_ = Kind::Cost;
     else if (k == "costTotal") objKind_ = Kind::CostTotal;
+    else if (k == "weightedSum") objKind_ = Kind::WeightedSum;
     else throw std::runtime_error("OptimizationDriver: objective.kind must be"
-        " one of: kpi, stream, cost, costTotal (got '" + k + "')");
+        " one of: kpi, stream, cost, costTotal, weightedSum (got '" + k + "')");
 
-    objPath_ = obj->lookupWord("path");
+    if (objKind_ == Kind::WeightedSum)
+    {
+        //  terms ( { kpi <response>; weight <w> [unit]; } ... ) -- every method
+        //  reads the same sum (C587 S-B4o).
+        if (!obj->found("terms") || obj->lookupDictList("terms").empty())
+            throw std::runtime_error("OptimizationDriver: objective weightedSum"
+                " needs a non-empty `terms ( { kpi <response>; weight <w>; } ... );`");
+        std::string shown;
+        for (const auto& td : obj->lookupDictList("terms"))
+        {
+            ObjTerm t;
+            t.path   = td->lookupWord("kpi");
+            t.weight = td->lookupScalar("weight");
+            if (td->hasDimensions("weight"))
+            {
+                t.weightHasDims = true;
+                t.weightDims    = td->dimensionsOf("weight");
+            }
+            for (const auto& o : objTerms_)
+                if (o.path == t.path)
+                    throw std::runtime_error("OptimizationDriver: objective"
+                        " weightedSum names '" + t.path + "' twice");
+            if (!shown.empty()) shown += " + ";
+            std::ostringstream w; w << t.weight;
+            shown += w.str() + "*" + t.path;
+            objTerms_.push_back(std::move(t));
+        }
+        objPath_ = "weightedSum: " + shown;
+    }
+    else
+        objPath_ = obj->lookupWord("path");
 
     const std::string sense = obj->lookupWordOrDefault("sense", "minimise");
     if      (sense == "minimise") objSense_ = Sense::Minimise;
@@ -568,6 +628,7 @@ int OptimizationDriver::runNelderMead()
         case Kind::Stream:    std::cout << "stream";    break;
         case Kind::Cost:      std::cout << "cost";      break;
         case Kind::CostTotal: std::cout << "costTotal"; break;
+        case Kind::WeightedSum: std::cout << "weightedSum"; break;
     }
     std::cout << "  '" << objPath_ << "'   "
               << (objSense_ == Sense::Minimise ? "minimise" : "maximise") << "\n"
@@ -620,7 +681,7 @@ int OptimizationDriver::runNelderMead()
                     auto chain = PostProcessor::buildChain(postDict_);
                     for (auto& pp : chain) PostProcessor::runOrThrow(*pp, result);
                 }
-                fval = extractObjective(result, objKind_, objPath_);
+                fval = extractObjective(result, objKind_, objPath_, objTerms_);
                 if (!std::isfinite(fval)) {
                     kind  = Fail::NonFinite;
                     cause = "the objective '" + objPath_ + "' is not finite";
@@ -919,7 +980,7 @@ int OptimizationDriver::runMads()
                     auto chain = PostProcessor::buildChain(postDict_);
                     for (auto& pp : chain) PostProcessor::runOrThrow(*pp, result);
                 }
-                const scalar f = extractObjective(result, objKind_, objPath_);
+                const scalar f = extractObjective(result, objKind_, objPath_, objTerms_);
                 rec.f = (objSense_ == Sense::Maximise) ? -f : f;
                 ok = std::isfinite(rec.f);
                 for (const auto& c : constraints_)
@@ -1259,7 +1320,7 @@ EvalRecord OptimizationDriver::responsesBody(
                 auto chain = PostProcessor::buildChain(postDict_);
                 for (auto& pp : chain) PostProcessor::runOrThrow(*pp, result);
             }
-            scalar f = extractObjective(result, objKind_, objPath_);
+            scalar f = extractObjective(result, objKind_, objPath_, objTerms_);
             // SQP always MINIMISES; flip for a maximise objective.
             rec.f = (objSense_ == Sense::Maximise) ? -f : f;
 
@@ -1958,7 +2019,7 @@ int OptimizationDriver::runBayesian()
                     auto chain = PostProcessor::buildChain(postDict_);
                     for (auto& pp : chain) PostProcessor::runOrThrow(*pp, result);
                 }
-                const scalar f = extractObjective(result, objKind_, objPath_);
+                const scalar f = extractObjective(result, objKind_, objPath_, objTerms_);
                 out.f = (objSense_ == Sense::Maximise) ? -f : f;
                 for (std::size_t q = 0; q < nIneq; ++q)
                 {

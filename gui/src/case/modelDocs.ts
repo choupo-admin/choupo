@@ -690,6 +690,19 @@ export function outerMethodTheoryLink(method: string): string | null {
   return dest ? guideUrl("theoryGuide", dest) : null;
 }
 
+// The Theory link of an `objective { kind weightedSum; terms (...) }` key
+// (C587 S-B4o): `kind` and `terms` open the weighted-sum section.  Real \label
+// of docs/theoryGuide.tex.
+const OUTER_OBJECTIVE_KEY_DEST: Record<string, string> = {
+  terms: "sec:outer-weighted-sum",
+  weightedSum: "sec:outer-weighted-sum",
+};
+
+export function outerObjectiveKeyTheoryLink(key: string): string | null {
+  const dest = OUTER_OBJECTIVE_KEY_DEST[key];
+  return dest ? guideUrl("theoryGuide", dest) : null;
+}
+
 // The Theory link of an `options { ... }` key of `method mads` that belongs to
 // the evaluation pool (C587 A.6), or null.  `evaluationBlock` is the block of
 // the poll (sec:mads-block); `threads` and `evaluationCpuLimit` are the pool's

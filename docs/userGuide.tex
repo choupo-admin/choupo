@@ -4090,7 +4090,7 @@ variables
 
 objective
 {
-    kind     kpi;             // kpi | stream | cost | costTotal
+    kind     kpi;             // kpi | stream | cost | costTotal | weightedSum
     path     column01.V_strip;
     sense    minimise;        // minimise (default) | maximise
 }
@@ -4103,7 +4103,7 @@ report  { file optimization_history.csv; }
 --- an evaluation that fails to converge gets an announced infinite
 penalty and the simplex contracts away from it.  The \code{cost} /
 \code{costTotal} objective kinds run the \file{postDict} sizing +
-costing chain on every evaluation (\S\ref{sec:post}) --- see
+costing chain on every evaluation (\S\ref{sec:post}); \code{kind weightedSum; terms (\{ kpi <r>; weight <w>; \} ...);} sums several responses for every method --- see
 \file{optim01\_column\_reflux} and \file{optim02\_process\_cost}.
 
 \code{method sqp;} switches to a hand-rolled line-search Sequential

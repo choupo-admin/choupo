@@ -555,6 +555,39 @@ design problem; it solves an analysis problem (forward
 simulation of a given hardware).  The design problem belongs to
 the outer driver.
 
+\subsection{A weighted-sum objective}\label{sec:outer-weighted-sum}
+
+\noindent\emph{Status: built (\file{OptimizationDriver.cpp}, \code{extractObjective}); every
+method of the optimisation driver (\code{nelderMead}, \code{sqp}, \code{mads}, \code{bayesian},
+\code{interiorPoint}, the integer enumeration) reads the same objective.}
+A design objective is often a sum of responses that the simulation already
+publishes, for instance a product flow minus a priced utility.  The block
+\begin{lstlisting}
+objective
+{
+    kind   weightedSum;
+    terms  ( { kpi column01.V_strip; weight 1; }
+             { kpi distillate.F;     weight [0 0 1 0 -1] 50; } );
+    sense  minimise;
+}
+\end{lstlisting}
+evaluates, at every point,
+\begin{equation}
+f(\mathbf{x}) \;=\; \sum_{i=1}^{n} w_i\, r_i(\mathbf{x}),
+\end{equation}
+where $r_i$ is the response named by \code{kpi} (a unit KPI \code{<unit>.<kpi>} or a
+stream field \code{<stream>.<field>}, in canonical SI, read by the same resolver every
+outer driver uses) and $w_i$ the weight.  The terms are summed in the order written, so a
+single term of weight $1$ is bit-equal to the plain \code{kind kpi} objective, and
+\code{sense maximise} flips the sum exactly as it flips a single response.  An empty
+\code{terms} list, a repeated response, and a response the run does not publish are refused
+by name.  A response that carries dimensions (a stream flow, $T$, $P$) needs a weight that
+declares the inverse dimensions (bracket form, \code{[0 0 1 0 -1]} for $1/\text{molar flow}$): a bare
+number would add unlike quantities and is refused.  Unit KPIs carry no dimension metadata, so
+their weights are the case's own responsibility.  Validity: the sum is only as meaningful as
+the weights are; the driver does not scale terms.  Source: the construct is the standard
+scalarisation of a multi-term cost.
+
 \subsection{The evaluation pool --- forked evaluations of a black box}\label{sec:outer-evaluation-pool}
 
 \noindent\emph{Status: built (\file{EvaluationPool.\{H,cpp\}}); reached by the options
