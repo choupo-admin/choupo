@@ -44,6 +44,7 @@ License
 #include <iomanip>
 #include <iostream>
 #include <map>
+#include <memory>
 #include <sstream>
 #include <stdexcept>
 #include <string>
@@ -719,6 +720,24 @@ void refuseMisfiled(const fs::path& view, const std::string& viewName)
 }
 
 } // namespace
+
+namespace
+{
+std::unique_ptr<std::map<std::string, std::map<std::string, UnitProfile>>> seedOverride_;
+}
+
+void setSeedOverride(std::map<std::string, std::map<std::string, UnitProfile>> seeds)
+{
+    seedOverride_ = std::make_unique<std::map<std::string, std::map<std::string, UnitProfile>>>(
+        std::move(seeds));
+}
+
+void clearSeedOverride() { seedOverride_.reset(); }
+
+const std::map<std::string, std::map<std::string, UnitProfile>>* seedOverride()
+{
+    return seedOverride_.get();
+}
 
 std::map<std::string, std::map<std::string, UnitProfile>>
 read(const std::string&           viewRoot,

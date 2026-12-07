@@ -130,7 +130,15 @@ back-substitution per column.  To SEE it on a flash or a `model fullMESH;`
 column: `verbosity 3;` in `system/controlDict` AND the environment variable
 `CHOUPO_ANALYTIC_SENSITIVITIES=1` (both, so that no pinned log moves).
 
-What is provisional: every derivative of the column is a central finite
+With `refluxReturn` and/or a feed's `stages (...)` the column view also
+declares the share columns (`refluxShare[stage k]`, `feedShare[<feed>][stage
+s]`) in CLOSED FORM, plus the outlets `nStagesActive` (tray count one less) and
+`y[stage k][component]` and the 1-norm condition estimate of the State block;
+the State block and the linked sensitivities stay differenced.
+`CHOUPO_ANALYTIC_DIGITS=15` widens the printed table (diagnostic; default 6).
+A column without shares prints exactly as before.
+
+What is provisional: every other derivative of the column is a central finite
 difference today (so its sensitivities are differenced, not exact); a view
 lives inside the unit's solve and only its result (a value) may be kept; no
 flowsheet method reads a view yet.  A decanter column, a column with

@@ -45,8 +45,12 @@ Description
 
         objective
         {
-            kind        kpi;           // kpi | stream | cost | costTotal
+            kind        kpi;           // kpi | stream | cost | costTotal | weightedSum
             path        column01.V_strip;
+            // or, for any method (C587 S-B4o):
+            //   kind weightedSum;
+            //   terms ( { kpi column01.V_strip; weight 1; }
+            //           { kpi F2.F;  weight [0 0 1 0 -1] 50; } );
             sense       minimise;      // minimise (default) | maximise
         }
 
@@ -172,7 +176,20 @@ public:
     // Objective specification (public so the free objective-extractor
     // can dispatch on it from the.cpp's anonymous namespace).
     enum class Sense { Minimise, Maximise };
-    enum class Kind  { Kpi, Stream, Cost, CostTotal };
+    enum class Kind  { Kpi, Stream, Cost, CostTotal, WeightedSum };
+
+    //  One term of `objective { kind weightedSum; terms (...); }` (C587 S-B4o):
+    //  a response (the dotted key every driver reads, ResponseExtractor.H) and
+    //  its weight.  `weightDims` is what the dictionary declared on the weight
+    //  (`weight [0 0 1 0 -1] 1;` = s/mol); a term whose response has dimensions needs a
+    //  weight of the inverse dimensions.
+    struct ObjTerm
+    {
+        std::string path;
+        scalar      weight = 1.0;
+        bool        weightHasDims = false;
+        Dimensions  weightDims = Dims::dimensionless;
+    };
 
 private:
     inline static const std::string type_ = "optimization";
@@ -193,13 +210,14 @@ private:
     // feasibility map parses the same block, so the two can never drift.
     using Constraint = ConstraintSpec;
 
-    enum class Method { NelderMead, Sqp, Mads, Bayesian, InteriorPoint };
+    enum class Method { NelderMead, Sqp, Mads, Bayesian, InteriorPoint, ColumnRelaxation };
 
     std::vector<Var>        vars_;
     std::vector<Constraint> constraints_;
     Method                  method_    = Method::NelderMead;
     Kind                    objKind_   = Kind::Kpi;
-    std::string             objPath_;            // "<unit>.<field>" depending on kind
+    std::string             objPath_;            // "<unit>.<field>" depending on kind; for weightedSum the printed sum
+    std::vector<ObjTerm>    objTerms_;           // kind weightedSum only
     Sense                   objSense_  = Sense::Minimise;
 
     // Nelder-Mead options
@@ -270,6 +288,8 @@ private:
     int runMads();
     int runBayesian();   // method bayesian (src/solver/BayesOpt.H, C499)
     int runInteriorPoint();   // method interiorPoint (OptimizationDriverIP.cpp)
+    int runColumnRelaxation();   // method columnRelaxation (OptimizationDriverColumn.cpp, C587 S-B4a)
+    bool                    relaxAudit_ = false;   // options.gradientAudit (columnRelaxation)
 
     //  One simulator pass -> objective and constraints (SQP sign convention),
     //  shared by runSqp and runInteriorPoint.

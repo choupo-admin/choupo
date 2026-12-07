@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2036,
+  "cases": 2040,
   "witnesses": 16,
   "validationOp": 6,
   "anchored": 41
@@ -27572,6 +27572,23 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/distillation/column33_reflux_return_cmo": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn"
+   ],
+   "unitModels": [
+    "simultaneous"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": false
+  },
   "tutorials/steady/distillation/packing01_schulz_0p10bar": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -31517,6 +31534,57 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/optimisation/optim13_column_relaxation_biegler": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn"
+   ],
+   "unitModels": [
+    "fullMESH"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/optimisation/optim14_column_relaxation_mt1": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn"
+   ],
+   "unitModels": [
+    "fullMESH"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/optimisation/optim15_column_relaxation_optim06_twin": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn"
+   ],
+   "unitModels": [
+    "fullMESH"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/optimisation/pareto01_purity_energy": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -35110,6 +35178,7 @@
     "tutorials/steady/distillation/column31_heteroazeo_muller_marquardt",
     "tutorials/steady/distillation/column32_kettle_reboiler_boiling",
     "tutorials/steady/distillation/column32b_thermosiphon_reboiler",
+    "tutorials/steady/distillation/column33_reflux_return_cmo",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -35363,6 +35432,9 @@
     "tutorials/steady/optimisation/optim10_interior_point_membrane",
     "tutorials/steady/optimisation/optim11_mads_parallel_recycle",
     "tutorials/steady/optimisation/optim12_mads_search",
+    "tutorials/steady/optimisation/optim13_column_relaxation_biegler",
+    "tutorials/steady/optimisation/optim14_column_relaxation_mt1",
+    "tutorials/steady/optimisation/optim15_column_relaxation_optim06_twin",
     "tutorials/steady/optimisation/pareto01_purity_energy",
     "tutorials/steady/optimisation/sensitivity01_column_reflux",
     "tutorials/steady/optimisation/sensitivity02_feasibility_map",
@@ -35804,6 +35876,7 @@
     "tutorials/steady/distillation/column31_heteroazeo_muller_marquardt",
     "tutorials/steady/distillation/column32_kettle_reboiler_boiling",
     "tutorials/steady/distillation/column32b_thermosiphon_reboiler",
+    "tutorials/steady/distillation/column33_reflux_return_cmo",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -35833,6 +35906,9 @@
     "tutorials/steady/optimisation/optim06_integer_stages",
     "tutorials/steady/optimisation/optim07_mads_mixed_column",
     "tutorials/steady/optimisation/optim12_mads_search",
+    "tutorials/steady/optimisation/optim13_column_relaxation_biegler",
+    "tutorials/steady/optimisation/optim14_column_relaxation_mt1",
+    "tutorials/steady/optimisation/optim15_column_relaxation_optim06_twin",
     "tutorials/steady/optimisation/pareto01_purity_energy",
     "tutorials/steady/optimisation/sensitivity01_column_reflux",
     "tutorials/steady/optimisation/sensitivity02_feasibility_map",
@@ -38982,6 +39058,7 @@
     "tutorials/steady/distillation/column30_fullmesh_seed_ladder",
     "tutorials/steady/distillation/column32_kettle_reboiler_boiling",
     "tutorials/steady/distillation/column32b_thermosiphon_reboiler",
+    "tutorials/steady/distillation/column33_reflux_return_cmo",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -39169,6 +39246,9 @@
     "tutorials/steady/optimisation/optim09_sqp_fdmode_auto",
     "tutorials/steady/optimisation/optim10_interior_point_membrane",
     "tutorials/steady/optimisation/optim12_mads_search",
+    "tutorials/steady/optimisation/optim13_column_relaxation_biegler",
+    "tutorials/steady/optimisation/optim14_column_relaxation_mt1",
+    "tutorials/steady/optimisation/optim15_column_relaxation_optim06_twin",
     "tutorials/steady/optimisation/pareto01_purity_energy",
     "tutorials/steady/optimisation/sensitivity01_column_reflux",
     "tutorials/steady/optimisation/sensitivity02_feasibility_map",

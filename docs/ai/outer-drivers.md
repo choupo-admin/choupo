@@ -206,7 +206,7 @@ variables                                  // 1..n knobs, RAW dict paths
 
 objective
 {
-    kind     kpi;             // kpi | stream | cost | costTotal
+    kind     kpi;             // kpi | stream | cost | costTotal | weightedSum
     path     column01.V_strip;
     sense    minimise;        // minimise (default) | maximise
 }
@@ -227,6 +227,13 @@ report  { file optimization_history.csv; }
   `cost` → `<unit>.{purchasedCost,bareModuleCost,totalModuleCost}`;
   `costTotal` → path is just the cost field name, summed over all units.
   The cost kinds REQUIRE a `system/postDict` with a sizing + costing chain.
+* `objective.kind weightedSum` (C587 S-B4o, every method): `terms ( { kpi
+  <response>; weight <w>; } ... );` is summed in the order written, one term
+  of weight 1 is bit-equal to `kind kpi`.  A response with dimensions (a stream
+  flow, T, P) needs a weight of the inverse dimensions in bracket form
+  (`weight [0 0 1 0 -1] 50;`, or the named `weight 1 h/kmol;` / `s/kmol`), else refused; an empty list, a repeated
+  response and an unknown response are refused by name.  Theory Guide
+  `sec:outer-weighted-sum`.
 * Bounds are hard box constraints; an evaluation that fails to converge gets
   an infinite penalty (the simplex contracts away from it) — announced, not
   hidden.  Inner-pass chatter is silenced; the optimum is replayed once at
@@ -399,6 +406,71 @@ options { maxIter 40; fdStep 1e-3; fdMode central; ipTol 1e-5; }
   inequalities with an unknown active set, not for a small problem `sqp` solves in two steps.
 * Theory Guide `sec:outer-interior-point`.  Witness:
   `tutorials/steady/optimisation/optim10_interior_point_membrane`.
+
+### `method columnRelaxation;` — the relaxed column design (C587 S-B4a)
+
+```
+type    optimization;
+method  columnRelaxation;
+variables ( { path units[0].operation.refluxRatio; min 0.3; max 0.95; }
+            { path units[0].operation.distillateRate; min 40 kmol/h; max 69 kmol/h; } );
+objective { kind weightedSum; terms ( { kpi distillate.F; weight 1 h/kmol; } { kpi column01.R; weight -50; } ); sense maximise; }
+constraints ( { kpi distillate.x_benzene; atLeast 0.95; } );
+options { maxIter 60; ipTol 1e-5; gradientAudit true; }
+```
+
+* ONE-UNIT case: one `distillationColumn` with `model fullMESH;`, total condenser,
+  `outputs ( <distillate> <bottoms> )`, no postDict, no evaluation pool.  The candidates are the
+  case's own `refluxReturn ( { stage k; share c; } ... )` and each feed's `stages (...)` list
+  (a feed is mapped by `inputs ( feed );` + `feeds ( { stream feed; stages (...); } )`; with
+  `in feed;` the column reads `feedStage`); the shares on disk are the start.  Continuous
+  variables: `refluxRatio`, `distillateRate` only.  Integer variables refused (the stage count and
+  feed positions are enumerated by the neighbourhood below).
+* Kraemer, Kossack & Marquardt 2009: rows sum c = 1, sum phi = 1, per feed and stage
+  sum_{t<=s} phi_t <= sum_{j<=s} c_j; LOOSE step with the purity as declared, then TIGHT from the
+  loose answer with eq. 17 (x_D,c >= p becomes sum_k c_k y_{k,c} >= p); TIGHT runs only when the
+  reflux has two or more candidates and a distillate purity bound is declared.
+* Responses allowed: `<col>.R`, `<col>.Q_condenser_kW`, `<col>.Q_reboiler_kW`,
+  `<col>.nStagesActive`, `<product>.F`, `<product>.x_<c>`; others refused by name.
+* Gradients: the column's analytic view (share and design columns closed form, State block
+  differenced); one column solve per trial from the case's seed; damped BFGS Hessian.  A trial
+  that fails is a FAILED evaluation, printed.
+* `gradientAudit true`: at each optimum, every gradient entry against whole solves (forward
+  differences at h, h/2, h/4, two Richardson levels); prints eps_L and eps_L / s_d (the IP's dual
+  scaling).  MEASURED (w2, Biegler 1997 Table 17.4): eps_L / s_d = 2.1e-7 loose; 7e-8 to 1e-6 on
+  the reflux-share variants; `ipTol 1e-5` kept (10x above the largest).
+* Prints per iterate objective, E_0, nStagesActive, largest fractional share, cond(J_s), the
+  constraint responses and the share strips; then the relaxed answer.  No global optimum is
+  claimed.
+* NEIGHBOURHOOD (C587 S-B4b), always after the relaxed answer: ordinary columns (no shares)
+  with stage counts floor/ceil of nStagesActive* and one more each side (also when integral),
+  each feed b*-1, b*, b*+1 in BOTTOM numbering (b = nStages - s + 1, reboiler b = 1).  A
+  neighbour must map into the declared superstructure (reflux on stage nStages - N' + 1 a
+  `refluxReturn` candidate, each feed a `stages` candidate, no feed on stage 1); otherwise it is
+  listed INADMISSIBLE and not run.  No reflux shares = the stage count is the case's.  Each
+  neighbour: (R, D) re-optimised by the same IP from the relaxed (R, D), from start A (the
+  relaxed profile's wet stages as an in-memory declared `stageProfile`; no default-seed
+  fallback, so no silent branch change) and start B (the unit's own seed).  Disagreeing starts
+  are re-checked at the same (R, D): "two steady states" or "one steady state".  Table: every
+  row, both starts, both numberings, objective, IP status, feasible, fingerprint (FNV-1a over the
+  bits of outlets + stage profile).  Answer = best feasible row, REPLAYED with its winning start;
+  replay fingerprint must equal its row's (else the run throws).  Then "GAP: relaxed - best
+  enumerated" signed, never attributed.  Serial (no pool).  `reports/` csv gains `neighbour`,
+  `best`, `gap` rows.
+* MEASURED (scratch): w2: 7/9-stage rows inadmissible (no reflux shares), best 8 stages feed
+  stage 5, 12.920519, gap -5.2e-6; reflux over 1..3 with a stage cost of 10: 18 runs, 534
+  solves, 6-stage columns infeasible, best 7 stages feed stage 5, -66.798867, gap -1.8e-5; no
+  two steady states; replay = row (fingerprint), and a hand-written plain case of the start-B
+  winner gives `converged/` md5-identical to the replay's.
+* Theory Guide `sec:column-relaxation` (neighbourhood: `sec:column-relaxation-neighbourhood`; witnesses: `sec:column-relaxation-witnesses`).
+* TUTORIALS (C587 S-B4c), comparisons except the replay identity: `optim13_column_relaxation_biegler`
+  (Biegler 1997 Table 17.4; band at 1.05/1.12/1.20 bar 13.810/12.921/11.947 vs the book's 13.144;
+  feed tray 4 at all three), `optim15_column_relaxation_optim06_twin` (optim06's question on the
+  full MESH with Q_reboiler: same column as the enumeration, N 14, R 3.160165, 72 passes vs 132),
+  `optim14_column_relaxation_mt1` (Viswanathan & Grossmann 1993 MT1, 39-stage superstructure: the
+  relaxed steps stop at their iteration limit and the best neighbour is 36 stages vs the paper's 30;
+  the method's limit, shown).  A feed declared by `feedStage` is MOVED by the neighbourhood; a
+  one-stage `feeds ( { stream f; stage k; } )` entry keeps it fixed (OptimizationDriverColumn.cpp:996-1001).
 
 ## 4. Parameter estimation
 

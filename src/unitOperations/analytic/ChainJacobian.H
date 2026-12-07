@@ -96,4 +96,28 @@ makeChainView(const SensitivityResult& s, const std::string& regime,
 
 std::shared_ptr<ChainView> unavailableChainView(const std::string& why);
 
+//  THE DESIGN VIEW (C587 S-B4a, `method columnRelaxation;`): what the outer
+//  driver reads after one solve of a one-unit case -- the unit's
+//  sensitivities to its Design variables (reflux ratio, distillate rate, the
+//  reflux and feed shares) as a VALUE, with the names of the columns and of
+//  the outlet functions.  Recorded only while design recording is on
+//  (thread-local, off by default); nothing is printed and no number of the
+//  solve moves.  `available = false` names why (a refused regime, a run that
+//  did not converge): the driver then counts a FAILED evaluation.
+struct DesignRecord
+{
+    bool        available = false;
+    std::string why;
+    std::string regime;
+    SensitivityResult        s;
+    std::vector<std::string> outletNames;
+    std::size_t nComp = 0;
+    std::vector<std::string> components;
+};
+bool designRecording();
+void setDesignRecording(bool on);
+void recordDesign(const std::string& unit, std::shared_ptr<const DesignRecord> r);
+const std::map<std::string, std::shared_ptr<const DesignRecord>>& designRecords();
+void clearDesignRecords();
+
 } // namespace Choupo::analytic

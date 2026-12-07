@@ -83,7 +83,7 @@ ColumnAnalytic::ColumnAnalytic(const columnState::FullEval& fe,
                                const sVector& w, bool blockTri)
     : src_(fe), feeds_(feeds),
       N_(fe.ev.N), n_(fe.ev.n), mv_(fe.mv), mU_(fe.mU),
-      blockTri_(blockTri), specBoil_(fe.specBoil), partial_(fe.partialCond),
+      blockTri_(blockTri && !(fe.ev.refluxShare != nullptr)), specBoil_(fe.specBoil), partial_(fe.partialCond),
       traffic_(fe.ev.traffic),
       R_(fe.ev.R), Bspec_(fe.Bspec), boilup_(fe.boilup), totFeed_(fe.totFeed),
       Ffeed_(fe.ev.Ffeed), zfeed_(fe.ev.zfeed),
@@ -193,6 +193,37 @@ ColumnAnalytic::ColumnAnalytic(const columnState::FullEval& fe,
         vars_.push_back({"boilupRatio", VarKind::Design, false, 0.0, 0.0, boilup_, "-"});
     }
 
+    // ---- Shares (S-B3b): closed-form Design columns --------------------
+    const std::size_t nFixedDesign = vars_.size();
+    feedShareCol_.assign(feeds.size(), {});
+    bool anySplit = false;
+    for (const auto& r : feeds) if (!r.split.empty()) anySplit = true;
+    shares_ = (fe.ev.refluxShare != nullptr || anySplit) && !partial_;
+    if (shares_)
+    {
+        //  Feed shares only: the whole reflux on stage 1 is c = (1, 0, ...), and the share rows
+        //  at it are the default rows to rounding (so the reflux columns are real derivatives).
+        cShare_.assign(N, 0.0);
+        cShare_[0] = 1.0;
+        if (fe.ev.refluxShare) cShare_ = *fe.ev.refluxShare;
+        ev_.refluxShare = &cShare_;
+        iShare_ = vars_.size();
+        for (std::size_t j = 0; j + 1 < N; ++j)
+            vars_.push_back({"refluxShare[stage " + std::to_string(j + 1) + "]",
+                             VarKind::Design, false, 0.0, 1.0, 1.0, "-"});
+        for (std::size_t k = 0; k < feeds.size(); ++k)
+            for (const auto& [s, phi] : feeds[k].split)
+            {
+                (void) phi;
+                feedShareCol_[k].push_back(static_cast<long>(vars_.size()));
+                vars_.push_back({"feedShare[" + feeds[k].name + "][stage "
+                                 + std::to_string(s + 1) + "]",
+                                 VarKind::Design, false, 0.0, 1.0, 1.0, "-"});
+            }
+        iShareEnd_ = vars_.size();
+    }
+    (void) nFixedDesign;
+
     // ---- The solved point ----------------------------------------------
     v0_.assign(vars_.size(), 0.0);
     for (std::size_t c = 0; c < mU_; ++c) v0_[c] = w[c];
@@ -208,6 +239,14 @@ ColumnAnalytic::ColumnAnalytic(const columnState::FullEval& fe,
     if (!specBoil_) { v0_[iDesign_] = R_;     v0_[iDesign_ + 1] = traffic_.D; }
     else            { v0_[iDesign_] = Bspec_; v0_[iDesign_ + 1] = boilup_; }
 
+    if (shares_)
+    {
+        for (std::size_t j = 0; j + 1 < N; ++j)
+            v0_[iShare_ + j] = cShare_[j];
+        for (std::size_t k = 0; k < feeds.size(); ++k)
+            for (std::size_t m = 0; m < feeds[k].split.size(); ++m)
+                v0_[static_cast<std::size_t>(feedShareCol_[k][m])] = feeds[k].split[m].second;
+    }
     regime_ = "fullMESH, " + std::to_string(N) + " stages, " + std::to_string(n)
             + " components, " + (partial_ ? "partial" : "total") + " condenser, "
             + (fe.ev.kinetic ? "kinetic reaction on "
@@ -216,6 +255,9 @@ ColumnAnalytic::ColumnAnalytic(const columnState::FullEval& fe,
             + (fe.ev.murphreeMesh ? "Murphree trays, " : "")
             + (specBoil_ ? "specification (bottomsRate, boilupRatio)"
                          : "specification (refluxRatio, distillateRate)")
+            + (shares_ ? ", shares (reflux candidates " + std::to_string(N - 1)
+                         + ", feed shares " + std::to_string(iShareEnd_ - iShare_ - (N - 1))
+                         + "; design columns closed form)" : std::string())
             + ", State Jacobian "
             + (blockTri_ ? "three-colour differences" : "dense differences");
 }
@@ -227,6 +269,11 @@ void ColumnAnalytic::apply(const sVector& v) const
     else            { Bspec_ = v[iDesign_]; boilup_ = v[iDesign_ + 1]; }
 
     const scalar P = src_.ev.P;
+    if (shares_)
+    {
+        for (std::size_t j = 0; j + 1 < N; ++j) cShare_[j] = v[iShare_ + j];
+        cShare_[N - 1] = 0.0;
+    }
     std::vector<sVector> comp(N, sVector(n, 0.0));
     std::fill(Ffeed_.begin(), Ffeed_.end(), 0.0);
     std::fill(stageFeedH_.begin(), stageFeedH_.end(), 0.0);
@@ -243,11 +290,25 @@ void ColumnAnalytic::apply(const sVector& v) const
             for (std::size_t i = 0; i < n; ++i) z[i] = v[c + i] / F;
             T = v[c + n];  Pk = v[c + n + 1];
         }
-        Ffeed_[r.j] += F;
-        for (std::size_t i = 0; i < n; ++i) comp[r.j][i] += F * z[i];
-        stageFeedH_[r.j] += r.state
-            ? columnInternal::feedEnthalpy(*r.state, F, T, Pk, z, src_.ev.thermo, src_.hs)
-            : F * src_.hs.hQuality(1.0 - r.q, z, T);
+        auto hOf = [&](scalar Fpart) {
+            return r.state
+                ? columnInternal::feedEnthalpy(*r.state, Fpart, T, Pk, z, src_.ev.thermo, src_.hs)
+                : Fpart * src_.hs.hQuality(1.0 - r.q, z, T); };
+        if (r.split.empty())
+        {
+            Ffeed_[r.j] += F;
+            for (std::size_t i = 0; i < n; ++i) comp[r.j][i] += F * z[i];
+            stageFeedH_[r.j] += hOf(F);
+        }
+        else
+            for (std::size_t m = 0; m < r.split.size(); ++m)
+            {
+                const std::size_t s = r.split[m].first;
+                const scalar phi = v[static_cast<std::size_t>(feedShareCol_[k][m])];
+                Ffeed_[s] += phi * F;
+                for (std::size_t i = 0; i < n; ++i) comp[s][i] += phi * F * z[i];
+                stageFeedH_[s] += hOf(phi * F);
+            }
     }
     totFeed_ = 0.0;
     for (std::size_t j = 0; j < N; ++j)
@@ -356,10 +417,93 @@ Status ColumnAnalytic::jacobian(const sVector& v, unsigned blocks,
     const std::size_t hi = (blocks & DesignBlock) ? vars_.size() : iDesign_;
     for (std::size_t c = lo; c < hi; ++c)
     {
+        if (shares_ && c >= iShare_ && c < iShareEnd_) continue;      // closed form below
         const scalar h = 1.0e-6 * std::max(std::abs(v[c]), vars_[c].typical);
         const Status s = single(c, h);
         if (s != Status::ok) return s;
     }
+    if (shares_ && (blocks & DesignBlock)) return shareColumns(v, J);
+    return Status::ok;
+}
+
+//  The share columns in closed form (rows linear in every share; see the header).
+Status ColumnAnalytic::shareColumns(const sVector& v, std::vector<Entry>& J) const
+{
+    const std::size_t N = N_, n = n_, mv = mv_;
+    const scalar bs = src_.ev.balanceScale, es = src_.energyScale;
+    try
+    {
+        apply(v);
+        const sVector w(v.begin(), v.begin() + static_cast<std::ptrdiff_t>(mU_));
+        // ---- reflux candidates: y_1 (unnormalised, as the rows read it), hR ----
+        sVector x0, y0;
+        scalar T0 = 0.0, V0 = 0.0, L0 = 0.0;
+        src_.lay.unpackStage(w, 0, x0, T0, V0, L0);
+        {
+            std::vector<sVector> xs(N), ys(N);
+            sVector Ts(N), Vs(N), Ls(N);
+            const bool all = src_.ev.murphreeMesh;
+            for (std::size_t j = 0; j < N; ++j)
+            {
+                src_.lay.unpackStage(w, j, xs[j], Ts[j], Vs[j], Ls[j]);
+                if (!(all || j == 0)) continue;
+                const sVector K = columnResidual::stageKOnTrial(ev_, Ts[j], xs[j]);
+                ys[j].assign(n, 0.0);
+                for (std::size_t i = 0; i < n; ++i) ys[j][i] = K[i] * xs[j][i];
+            }
+            if (all) src_.ev.applyMurphree(ys);
+            y0 = ys[0];
+        }
+        const sVector yD = normalised(y0);
+        bool ok = true;
+        const scalar Tr = columnInternal::bubbleTWithItsVapour(src_.ev.thermo, yD, src_.ev.P,
+                                                               T0, 1.0e-12, &ok);
+        if (!ok) return Status::leftRegime;
+        const scalar hR = src_.hs.hL(yD, Tr);
+        const scalar D = specBoil_ ? w[src_.iD] : traffic_.D;
+        const scalar RD = R_ * D;
+        for (std::size_t j = 0; j + 1 < N; ++j)
+        {
+            const std::size_t c = iShare_ + j;
+            for (std::size_t i = 0; i + 1 < n; ++i)
+                J.push_back({j * mv + i, c, -RD * y0[i] * bs});
+            if (j >= 1) J.push_back({j * mv + n, c, -RD * bs});
+            J.push_back({j * mv + n + 1, c, RD * hR * es});
+        }
+        // ---- feed shares ----
+        for (std::size_t k = 0; k < feeds_.size(); ++k)
+        {
+            const auto& r = feeds_[k];
+            if (r.split.empty()) continue;
+            scalar F = r.F, T = r.T, Pk = r.P > 0.0 ? r.P : src_.ev.P;
+            sVector Fz(n);
+            for (std::size_t i = 0; i < n; ++i) Fz[i] = r.F * r.z[i];
+            if (feedFirst_[k] >= 0)
+            {
+                const std::size_t c0 = static_cast<std::size_t>(feedFirst_[k]);
+                F = 0.0;
+                for (std::size_t i = 0; i < n; ++i) { Fz[i] = v[c0 + i]; F += Fz[i]; }
+                T = v[c0 + n];  Pk = v[c0 + n + 1];
+            }
+            sVector z(n);
+            for (std::size_t i = 0; i < n; ++i) z[i] = Fz[i] / F;
+            const scalar hF = r.state
+                ? columnInternal::feedEnthalpy(*r.state, F, T, Pk, z, src_.ev.thermo, src_.hs)
+                : F * src_.hs.hQuality(1.0 - r.q, z, T);
+            for (std::size_t m = 0; m < r.split.size(); ++m)
+            {
+                const std::size_t s = r.split[m].first;
+                const std::size_t c = static_cast<std::size_t>(feedShareCol_[k][m]);
+                for (std::size_t i = 0; i + 1 < n; ++i)
+                    J.push_back({s * mv + i, c, -Fz[i] * bs});
+                J.push_back({s * mv + n, c, -F * bs});
+                if (s + 1 < N) J.push_back({s * mv + n + 1, c, hF * es});
+                else if (!specBoil_) J.push_back({s * mv + n + 1, c, -F * bs});   // B = sum F - D - draws
+            }
+        }
+    }
+    catch (const InfeasibleTrial&) { return Status::leftRegime; }
+    catch (const std::exception&)  { return Status::cannotPrice; }
     return Status::ok;
 }
 
@@ -379,7 +523,7 @@ Status ColumnAnalytic::outlet(const sVector& v, sVector& o) const
         for (std::size_t j = 0; j < N; ++j)
         {
             src_.lay.unpackStage(w, j, xs[j], Ts[j], Vs[j], Ls[j]);
-            if (!(all || j <= 1 || j == N - 1)) continue;
+            if (!(all || shares_ || j <= 1 || j == N - 1)) continue;
             const sVector K = columnResidual::stageKOnTrial(ev_, Ts[j], xs[j]);
             ys[j].assign(n, 0.0);
             for (std::size_t i = 0; i < n; ++i) ys[j][i] = K[i] * xs[j][i];
@@ -390,7 +534,7 @@ Status ColumnAnalytic::outlet(const sVector& v, sVector& o) const
         const std::size_t r = N - 1;
         const sVector yN = normalised(ys[r]);
 
-        o.assign(2 * (n + 2) + 2, 0.0);
+        o.assign(2 * (n + 2) + 2 + (shares_ ? 1 + (N - 1) * n : 0), 0.0);
         scalar Tdist = Ts[0], Qc = 0.0;
         if (partial_)
         {
@@ -421,6 +565,19 @@ Status ColumnAnalytic::outlet(const sVector& v, sVector& o) const
         if (src_.ev.Wdraw[r] > 0.0) Qr += src_.ev.Wdraw[r] * hs.hV(yN, Ts[r]);
         o[2 * n + 4] = Qc;
         o[2 * n + 5] = Qr;
+        if (shares_)
+        {
+            //  Kraemer et al. 2009, eq. 12: N - sum_k k c_k (k from 0 at stage 1; the reboiler
+            //  stage counted), and eq. 17's y_k: the normalised vapour of each candidate stage.
+            scalar act = static_cast<scalar>(N);
+            for (std::size_t k = 0; k + 1 < N; ++k) act -= static_cast<scalar>(k) * cShare_[k];
+            o[2 * n + 6] = act;
+            for (std::size_t k = 0; k + 1 < N; ++k)
+            {
+                const sVector yk = normalised(ys[k]);
+                for (std::size_t i = 0; i < n; ++i) o[2 * n + 7 + k * n + i] = yk[i];
+            }
+        }
     }
     catch (const InfeasibleTrial&) { return Status::leftRegime; }
     catch (const std::exception&)  { return Status::cannotPrice; }
@@ -431,15 +588,20 @@ Status ColumnAnalytic::outlet(const sVector& v, sVector& o) const
 Status ColumnAnalytic::outletJacobian(const sVector& v, std::vector<Entry>& G) const
 {
     G.clear();
-    const std::size_t N = N_, mv = mv_, mU = mU_;
+    const std::size_t N = N_, n = n_, mv = mv_, mU = mU_;
     //  The columns an outlet function reads: the top two and the bottom two
     //  stage blocks (every block under Murphree), the tail, the Inlet and
     //  Design columns.
     std::vector<std::size_t> cols;
     for (std::size_t j = 0; j < N; ++j)
-        if (src_.ev.murphreeMesh || j <= 1 || j + 2 >= N)
+        if (src_.ev.murphreeMesh || shares_ || j <= 1 || j + 2 >= N)
             for (std::size_t k = 0; k < mv; ++k) cols.push_back(j * mv + k);
-    for (std::size_t c = N * mv; c < vars_.size(); ++c) cols.push_back(c);
+    for (std::size_t c = N * mv; c < vars_.size(); ++c)
+        if (!(shares_ && c >= iShare_ && c < iShare_ + (N - 1))) cols.push_back(c);
+    //  The reflux candidates' columns: no outlet reads a share but nStagesActive, linearly.
+    if (shares_)
+        for (std::size_t k = 0; k + 1 < N; ++k)
+            G.push_back({2 * n + 6, iShare_ + k, -static_cast<scalar>(k)});
     for (std::size_t c : cols)
     {
         const scalar h = c < mU ? stateStep(v[c])
@@ -497,6 +659,13 @@ std::vector<std::string> ColumnAnalytic::outletNames() const
     }
     names.push_back("Q_condenser kW");
     names.push_back("Q_reboiler kW");
+    if (shares_)
+    {
+        names.push_back("nStagesActive (reboiler counted; trays = nStagesActive - 1)");
+        for (std::size_t k = 0; k + 1 < N_; ++k)
+            for (std::size_t i = 0; i < n_; ++i)
+                names.push_back("y[stage " + std::to_string(k + 1) + "][" + src_.lay.compName(i) + "]");
+    }
     return names;
 }
 

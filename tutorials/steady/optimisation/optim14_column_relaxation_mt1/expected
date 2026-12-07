@@ -1,0 +1,55 @@
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# Written 2026-12-07 by the general from a finished run of this case (scratch log sb4c/o14.out,
+# "converged": true, PROBLEM SOLVED, real 3m39s), not by runTests --record; the architect records it.
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+stream  bottoms                F                0.0180639055016    1e-4
+stream  bottoms                T                407.325373758      1e-4
+stream  distillate             F                0.00971387227617   1e-4
+stream  distillate             T                358.869124488      1e-4
+stream  feed1                  F                0.0138888888889    1e-4
+stream  feed1                  T                399.49665391       1e-4
+stream  feed2                  F                0.0138888888889    1e-4
+stream  feed2                  T                372.324015164      1e-4
+stream  boilup                 F                0.0186202500345    1e-4
+stream  boilup                 T                407.325373758      1e-4
+stream  condensate             F                0.0225798810906    1e-4
+stream  condensate             T                358.869124488      1e-4
+stream  overhead               F                0.0225798810906    1e-4
+stream  overhead               T                358.900758443      1e-4
+stream  reflux                 F                0.0128660088144    1e-4
+stream  reflux                 T                358.869124488      1e-4
+stream  sumpLiquid             F                0.0366841555361    1e-4
+stream  sumpLiquid             T                403.334525085      1e-4
+kpi     column01               B                0.0180639055016    1e-4
+kpi     column01               D                0.00971387227617   1e-4
+kpi     column01               Q_condenser_kW   -701.293740351     1e-4
+kpi     column01               Q_reboiler_kW    688.362291082      1e-4
+kpi     column01               Q_reboiler_ownEnvelope_kW 688.362291081      1e-4
+kpi     column01               R                1.32449845424      1e-4
+kpi     column01               T_bottom         407.325373758      1e-4
+kpi     column01               T_top            358.900758443      1e-4
+kpi     column01               V_boilup_kmol_h  67.0329001241      1e-4
+kpi     column01               boilupRatio      1.03079868486      1e-4
+kpi     column01               feedStage        24                 1e-4
+kpi     column01               nFeeds           2                  1e-4
+kpi     column01               nSideDraws       0                  1e-4
+kpi     column01               nStages          36                 1e-4
+kpi     column01               stagesUnstable   0                  1e-4
+kpi     column01               tpdMin           0                  1e-4
+kpi     column01               tpdMinStage      1                  1e-4
+kpi     column01               tpdTested        1                  1e-4
+kpi     column01               x_B_benzene      0.00099997934344   1e-4
+kpi     column01               x_B_oXylene      0.615100157056     1e-4
+kpi     column01               x_B_toluene      0.3838998636       1e-4
+kpi     column01               x_D_benzene      0.999000029438     1e-4
+kpi     column01               x_D_oXylene      2.57857459988e-12  1e-4
+kpi     column01               x_D_toluene      0.000999970559432  1e-4
+utility column01               heating.steamMP.duty_kW 688.362291082      1e-4
+utility column01               heating.steamMP.T 407.325373758      1e-4
+utility column01               heating.steamMP.kg_s 0.345736961869     1e-4
+utility column01               heating.steamMP.eur_h 37.1715637184      1e-4
+utility column01               cooling.coolingWater.duty_kW -701.293740351     1e-4
+utility column01               cooling.coolingWater.T 358.900758443      1e-4
+utility column01               cooling.coolingWater.kg_s 16.7773622094      1e-4
+utility column01               cooling.coolingWater.eur_h 1.00986298611      1e-4

@@ -122,6 +122,7 @@ struct IPResult
     scalar  objective = 0.0;
     scalar  constraintViolation = 0.0;   //- max over rows of the distance outside [cL, cU], at x
     scalar  kktError = 0.0;              //- E_0 of the last iterate, scaled problem
+    sVector kktHistory;                  //- E_0 at each iterate, in order (C587 S-B4a prints it per iterate)
 
     std::size_t iterations = 0;
     std::size_t inertiaCorrections = 0;  //- iterations that needed dw > 0 or dc > 0

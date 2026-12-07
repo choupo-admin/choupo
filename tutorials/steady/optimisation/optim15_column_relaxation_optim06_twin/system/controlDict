@@ -1,0 +1,16 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  optim15_column_relaxation_optim06_twin -- meta-control
+\*---------------------------------------------------------------------------*/
+
+application   choupoSolve;
+description   "optim06's column question (how many stages?) answered by relaxation of the reflux return on the full MESH, with the neighbourhood of ordinary columns";
+
+verbosity     1;

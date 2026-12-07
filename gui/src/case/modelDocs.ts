@@ -497,6 +497,9 @@ const SLOT_MODEL_DEST: Record<string, ModelDest> = {
   //  The feed stage (C560): the chapter that sweeps it and reads the cost of a misplaced feed.
   "distillationColumn.operation.feedStage":                        { guide: "theory", dest: "ch:feed-stage" },
   "distillationColumn.operation.murphreeEfficiency":               { guide: "theory", dest: "sec:murphree-mesh" },
+  //  Reflux and feed shares (C587 S-B3): where the reflux returns, and one feed spread over stages.
+  "distillationColumn.operation.refluxReturn":                     { guide: "theory", dest: "sec:column-reflux-return" },
+  "distillationColumn.operation.feeds.stages":                     { guide: "theory", dest: "sec:column-reflux-return" },
   //  The column's START (C546): `seed thermodynamic;` opens the section that
   //  derives the profile; `seed default;` has no derivation of its own, and what
   //  its reader needs is the seed ladder of the User Guide's practice chapter.
@@ -679,11 +682,25 @@ const OUTER_METHOD_DEST: Record<string, string> = {
   mads: "ch:mads",
   bayesian: "ch:bayesopt",
   interiorPoint: "sec:outer-interior-point",   // Choupo-IP on the process problem, FD gradients, damped BFGS
+  columnRelaxation: "sec:column-relaxation",   // C587 S-B4a: relaxed column design (Kraemer et al. 2009), loose then tight
 };
 
 // The Theory link of an optimisation method, or null for an unknown word.
 export function outerMethodTheoryLink(method: string): string | null {
   const dest = OUTER_METHOD_DEST[method];
+  return dest ? guideUrl("theoryGuide", dest) : null;
+}
+
+// The Theory link of an `objective { kind weightedSum; terms (...) }` key
+// (C587 S-B4o): `kind` and `terms` open the weighted-sum section.  Real \label
+// of docs/theoryGuide.tex.
+const OUTER_OBJECTIVE_KEY_DEST: Record<string, string> = {
+  terms: "sec:outer-weighted-sum",
+  weightedSum: "sec:outer-weighted-sum",
+};
+
+export function outerObjectiveKeyTheoryLink(key: string): string | null {
+  const dest = OUTER_OBJECTIVE_KEY_DEST[key];
   return dest ? guideUrl("theoryGuide", dest) : null;
 }
 

@@ -126,6 +126,9 @@ public:
     //  the column differences them; the flash's are constants).
     virtual Derivative outletDerivative() const { return Derivative::analytic; }
     virtual solver::BlockTri stateStructure() const { return {}; }
+    //  True: sensitivities() also estimates the 1-norm condition number of the State block
+    //  (S-B3b; false keeps a view's result and print exactly as before).
+    virtual bool wantsCondition() const { return false; }
 
     // Outlets are FUNCTIONS of (State, Design) with their derivative
     // entries (row = outlet index, col = local variable column).
@@ -157,6 +160,9 @@ struct SensitivityResult
     std::vector<sVector>      dState;
     sVector                   outletValue;
     scalar                    residualNorm = 0.0;   // |r| at the solved point
+    //  Hager-Higham estimate of cond_1(J_s) = |J_s|_1 |J_s^{-1}|_1 (a lower bound, seldom
+    //  more than a factor 3 off); 0 = not asked (AnalyticUnit::wantsCondition).
+    scalar                    condJs = 0.0;
     std::size_t               residualEvals = 0;    // spent by this call (0: not counted)
 };
 

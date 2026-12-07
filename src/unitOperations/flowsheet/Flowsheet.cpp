@@ -2939,7 +2939,17 @@ int Flowsheet::solve(const DictPtr& dict,
             }
         }
 
-        declaredInteriors_ = InternalStateIO::read("0", topology_, verbosity);
+        //  C587 S-B4b: an outer driver's in-memory seed replaces 0/'s files for
+        //  this pass (InternalStateIO::setSeedOverride), announced.
+        if (const auto* ov = InternalStateIO::seedOverride())
+        {
+            declaredInteriors_ = *ov;
+            if (verbosity >= 1)
+                std::cout << "  [seed] interiors handed by the outer driver (in memory) replace"
+                             " 0/internalStates for this pass\n";
+        }
+        else
+            declaredInteriors_ = InternalStateIO::read("0", topology_, verbosity);
         for (const auto& [uname, byKind] : declaredInteriors_)
         {
             //  The unit's own declaration of what it will read.  Asked of the

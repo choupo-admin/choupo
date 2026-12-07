@@ -35,6 +35,7 @@ Description
 #include <algorithm>
 #include <cmath>
 #include <cstddef>
+#include <cstdlib>
 #include <iomanip>
 #include <ostream>
 #include <string>
@@ -78,8 +79,51 @@ SensitivityResult sensitivities(const AnalyticUnit& u)
         if (e.col < nS) Js[e.row][e.col] += e.value;
         else            Jx[e.row][e.col - nS] += e.value;
     }
+    std::vector<sVector> JsT;                 // kept only when the view asks for the conditioning
+    scalar normJs = 0.0;
+    if (u.wantsCondition())
+    {
+        JsT.assign(nS, sVector(nS, 0.0));
+        for (std::size_t i = 0; i < nS; ++i)
+            for (std::size_t c = 0; c < nS; ++c) JsT[c][i] = Js[i][c];
+        for (std::size_t c = 0; c < nS; ++c)
+        {
+            scalar s = 0.0;
+            for (std::size_t i = 0; i < nS; ++i) s += std::abs(Js[i][c]);
+            normJs = std::max(normJs, s);
+        }
+    }
     std::vector<std::size_t> piv;
     solver::luFactor(Js, piv);
+    if (u.wantsCondition())
+    {
+        //  Hager (1984) / Higham (1988) estimate of |J_s^{-1}|_1: x -> J^{-1} x, sign, J^{-T}.
+        std::vector<std::size_t> pivT;
+        solver::luFactor(JsT, pivT);
+        sVector x(nS, 1.0 / static_cast<scalar>(nS));
+        scalar est = 0.0;
+        for (int it = 0; it < 6; ++it)
+        {
+            const sVector y = solver::luSolve(Js, piv, x);
+            scalar ny = 0.0;
+            sVector xi(nS);
+            for (std::size_t i = 0; i < nS; ++i) { ny += std::abs(y[i]); xi[i] = y[i] >= 0.0 ? 1.0 : -1.0; }
+            if (it > 0 && ny <= est) break;
+            est = ny;
+            const sVector z = solver::luSolve(JsT, pivT, xi);
+            std::size_t jm = 0;
+            scalar zx = 0.0;
+            for (std::size_t i = 0; i < nS; ++i)
+            {
+                zx += z[i] * x[i];
+                if (std::abs(z[i]) > std::abs(z[jm])) jm = i;
+            }
+            if (std::abs(z[jm]) <= zx) break;
+            x.assign(nS, 0.0);
+            x[jm] = 1.0;
+        }
+        res.condJs = normJs * est;
+    }
 
     res.dState.assign(nS, sVector(nCols, 0.0));
     for (std::size_t c = 0; c < nCols; ++c)
@@ -137,6 +181,10 @@ void printSensitivities(std::ostream& os, const AnalyticUnit& u,
            << s.columnNames.size() << " sensitivity columns (one State "
               "Jacobian at the solved point, one dense factorisation, one "
               "back-substitution per column)\n";
+    if (s.condJs > 0.0)
+        os << "  State block conditioning: cond_1(J_s) >= " << std::scientific
+           << std::setprecision(2) << s.condJs
+           << " (Hager-Higham estimate, a lower bound)\n";
     if (u.outletDerivative() == Derivative::finiteDifference)
         os << "  outlet functions differenced (central); the sensitivities "
               "carry the differences' error through J_s^{-1}\n";
@@ -152,7 +200,12 @@ void printSensitivities(std::ostream& os, const AnalyticUnit& u,
         os << (c ? ", " : " ") << s.columnNames[c]
            << (u.derivativeOf(nS + c) == Derivative::analytic ? " [a]" : " [fd]");
     os << ")\n";
-    os << std::right << std::setprecision(6);
+    //  CHOUPO_ANALYTIC_DIGITS (diagnostic, default 6): the digits of the table, for differencing
+    //  whole solves against it (S-B3b).
+    int digits = 6;
+    if (const char* e = std::getenv("CHOUPO_ANALYTIC_DIGITS"))
+        digits = std::max(3, std::min(17, std::atoi(e)));
+    os << std::right << std::setprecision(digits);
     const std::vector<std::string> oNames = u.outletNames();
     for (std::size_t o = 0; o < s.nOutlets; ++o)
     {
@@ -160,7 +213,7 @@ void printSensitivities(std::ostream& os, const AnalyticUnit& u,
         if (o < oNames.size()) os << " " << oNames[o];
         os << " = " << std::setw(13) << s.outletValue[o] << " :";
         for (std::size_t c = 0; c < s.columnNames.size(); ++c)
-            os << " " << std::setw(13) << s.dOutlet[o][c];
+            os << " " << std::setw(digits + 7) << s.dOutlet[o][c];
         os << "\n";
     }
     (void) vars;
