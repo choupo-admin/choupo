@@ -33,6 +33,11 @@ License
 #include "unitOperations/reactor/ReactionHeat.H"
 #include "thermo/reaction/Reaction.H"
 #include "thermo/reaction/ReactionRate.H"
+#include <functional>
+#include <limits>
+#include <map>
+#include <memory>
+#include <stdexcept>
 
 namespace Choupo
 {
