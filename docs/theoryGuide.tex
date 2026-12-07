@@ -20058,6 +20058,31 @@ every smooth case measured it needed more simulations.
 
 \paragraph{Closure guard.} In all three optimisation methods, an evaluation whose run publishes a mass or element closure above the conservation band (0.1\,\%) is a failed evaluation, and a best point whose replay is above it is not reported as an optimum.  A steady optimum's closure is held by the run's own balance reports, not by the guard.
 
+\subsection{The search step}\label{sec:mads-search}
+Before the poll, an iteration may run a \emph{search}: points chosen by any
+rule, on the mesh, whose success ends the iteration without the poll
+(a success saves the poll's simulations; a failure costs one more round of
+waiting).  The default is no search, and then no number of the run moves.
+\code{options \{ search speculative; \}} builds Choupo's first rule, stated
+as Choupo's own and from memory of the direct-search literature, not read
+from a source.  After an iteration whose success came from a point $x$ polled
+around a centre $c$, with step $d = x - c$, the next iteration first
+simulates the one point $x + d$ (the step put on the current mesh; an integer
+stays an integer, at least one step if it moved; projected on the box),
+unless it is already in the cache.  If it dominates the incumbent in the
+sense of the progressive barrier, the iteration is a success and the poll
+is skipped; if not, the direction is spent and the poll runs as usual.  The
+search is always its own block, whatever \code{evaluationBlock} is, so the
+history is the same at any thread count.  Every iteration prints which step
+found the improvement (\code{found by search} or \code{found by poll}), the
+history file gains the columns \code{nSearch} and \code{foundBy}, and the end
+prints how many search points were simulated and how many iterations the
+search won.  The rule suits integers at their mesh floor, where the cache
+holds only two or three levels and a model would be flat; it is the same
+for any problem, and Choupo does not claim it saves simulations: the
+measured counts are in the Tutorials Guide.  \code{search quadratic} is
+refused by name until it is built.
+
 \subsection*{What you see in Choupo}
 \code{method mads;} makes \code{OptimizationDriver} announce the
 self-check, then print per iteration the poll size $\Delta$, the mesh

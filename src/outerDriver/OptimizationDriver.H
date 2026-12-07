@@ -214,6 +214,7 @@ private:
     int                     madsBlock_   = 1;       // evaluationBlock (C587 A.4/A.6)
     int                     madsThreads_ = 0;       // 0 = not declared
     scalar                  madsCpuLimit_ = 0.0;    // evaluationCpuLimit, s; 0 = none
+    int                     madsSearch_  = 0;       // options.search: 0 none, 1 speculative (C587 A.5)
     bool                    madsPool_    = false;   // evaluationBlock or threads declared
     bool                    fdCentral_   = false;
     bool                    fdAuto_      = false;   // fdMode auto (C496)

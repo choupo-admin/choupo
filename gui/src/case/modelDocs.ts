@@ -661,6 +661,7 @@ export function outerMethodTheoryLink(method: string): string | null {
 // (sec:outer-evaluation-pool).  Real \labels of docs/theoryGuide.tex.
 const OUTER_POOL_KEY_DEST: Record<string, string> = {
   evaluationBlock: "sec:mads-block",
+  search: "sec:mads-search",
   threads: "sec:outer-evaluation-pool",
   evaluationCpuLimit: "sec:outer-evaluation-pool",
 };

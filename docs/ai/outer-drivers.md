@@ -310,6 +310,12 @@ what was read and every deviation).  Same `variables`, `objective` and
   `solutionControl { write true; }`, and under any other method.  Measured on the cheap
   `optim07` the pool is SLOWER (whole run 1.66 s against 0.54 s for 126 simulations, about 13 ms against 4 ms per evaluation, machine loaded): it pays when one evaluation costs far more (a recycle flowsheet; witness comes
   with slice S-A3b).  Theory Guide `sec:mads-block`, `sec:outer-evaluation-pool`.
+* SEARCH STEP (C587 A.5, opt-in, `method mads` only): `options { search speculative; }` tries,
+  before the poll, one point further along the last dominating step (on the current mesh,
+  integers stay integers); if it dominates, the poll is skipped.  Default `none`: no number
+  moves.  The iteration table prints `found by search` or `found by poll`; the history gains
+  `nSearch,foundBy`; the end prints search points simulated and wins.  Own rule, from memory;
+  `search quadratic` refused by name (not built).  Theory Guide `sec:mads-search`.
 * A constraint is relaxable: an infeasible trial point is kept while its violation is
   below a falling threshold; the end prints `ACTIVE` for constraints within 1e-3 of their
   bound.  There are NO Lagrange multipliers (use `sqp` for shadow prices on a smooth

@@ -115,9 +115,9 @@ MADSResult mads(const MADSEvaluator& eval,
                                  " size, between 1 and 64");
     if (!(opts.tau > 0.0 && opts.tau < 1.0))
         throw std::runtime_error("mads: tau must lie in (0,1)");
-    if (opts.search != MADSOptions::Search::none)
-        throw std::runtime_error("mads: the search step is not built yet"
-                                 " (only `search none`)");
+    if (opts.search == MADSOptions::Search::quadratic)
+        throw std::runtime_error("mads: `search quadratic` is not built yet"
+                                 " (C587 S-A4b); `none` and `speculative` are");
 
     std::vector<bool> isInt = opts.isInt;
     isInt.resize(n, false);
@@ -201,6 +201,11 @@ MADSResult mads(const MADSEvaluator& eval,
     scalar Delta = opts.pollSize0;
     std::string reason = "iteration cap reached";
 
+    //  The last dominating success (C587 A.5, `search speculative`): the point
+    //  and the step that reached it, from the centre it was polled around.
+    bool    haveDir = false;
+    sVector lastBase, lastDir;
+
     for (int k = 0; k < opts.maxIter; ++k)
     {
         R.iterations = k + 1;
@@ -277,16 +282,31 @@ MADSResult mads(const MADSEvaluator& eval,
 
         bool dominating = false, improving = false;
         int nEval = 0, nCache = 0;
+        const sVector* curCentre = nullptr;      // centre of the point being classified
+        const Entry*   domEntry  = nullptr;      // the first dominating point, list order
+        sVector        domStep;                  // its step from its centre
+        int            domStage  = 0;            // 1 = search, 2 = poll
+        int            stage     = 0;
+
+        auto markDom = [&](const Entry& tr) {
+            if (!dominating && curCentre)
+            {
+                domEntry = &tr; domStage = stage;
+                domStep.resize(n);
+                for (std::size_t i = 0; i < n; ++i) domStep[i] = tr.x[i] - (*curCentre)[i];
+            }
+            dominating = true;
+        };
 
         auto classify = [&](const Entry& tr) {
             if (!tr.ok) return;
             if (tr.h == 0.0)
             {
-                if (!fOld || tr.f < fOld->f) dominating = true;
+                if (!fOld || tr.f < fOld->f) markDom(tr);
                 return;
             }
             if (tr.h > hMax) return;                     // beyond the barrier
-            if (iOld && dominatesInf(tr, *iOld)) { dominating = true; return; }
+            if (iOld && dominatesInf(tr, *iOld)) { markDom(tr); return; }
             if (tr.h < hIold) improving = true;
         };
 
@@ -296,7 +316,8 @@ MADSResult mads(const MADSEvaluator& eval,
         //  in order); a block is cut to the evaluations the budget still
         //  allows; the block's results enter the cache and are classified in
         //  list order; a dominating point drops the rest of the list.
-        auto runList = [&](const std::vector<sVector>& list, std::size_t blockSize) {
+        auto runList = [&](const std::vector<sVector>& list, std::size_t blockSize,
+                           const std::vector<sVector>& centres) {
             std::size_t pos = 0;
             while (pos < list.size() && !dominating && R.evaluations < opts.maxEval)
             {
@@ -359,25 +380,54 @@ MADSResult mads(const MADSEvaluator& eval,
                         ++R.cacheHits; ++nCache;
                         tr = &cache.find(items[q])->second;
                     }
+                    curCentre = &centres[pos + q];
                     classify(*tr);
                 }
                 pos += items.size();
             }
         };
 
-        //  Step 1, the search: EMPTY in this slice (A.5 fills the hook).  Its
-        //  points (at most two) are ALWAYS THEIR OWN BLOCK, whatever `block`
-        //  is; a dominating one skips the poll.
+        //  Step 1, the search (A.5).  Its points are ALWAYS THEIR OWN BLOCK,
+        //  whatever `block` is; a dominating one skips the poll.
+        //  `speculative`: one point further along the last dominating step,
+        //  from the point it reached, the step put on the CURRENT mesh
+        //  (integers: whole numbers, at least 1 when the step moved them).
+        int nSearch = 0;
+        if (opts.search == MADSOptions::Search::speculative && haveDir)
         {
-            std::vector<sVector> searchList;
-            if (!searchList.empty()) runList(searchList, searchList.size());
+            sVector xs(n);
+            bool moved = false;
+            for (std::size_t i = 0; i < n; ++i)
+            {
+                scalar di = lastDir[i];
+                if (di != 0.0)
+                {
+                    scalar q = m[i] * std::round(di / m[i]);
+                    if (q == 0.0) q = (di > 0.0 ? m[i] : -m[i]);
+                    di = q;
+                }
+                xs[i] = lastBase[i] + di;
+            }
+            xs = project(xs);
+            for (std::size_t i = 0; i < n; ++i)
+                if (xs[i] != lastBase[i]) moved = true;
+            if (moved && !cache.count(xs))
+            {
+                const int before = nEval;
+                stage = 1;
+                runList({xs}, 1, {lastBase});
+                nSearch = nEval - before;
+                R.searchTried += nSearch;
+            }
         }
+        const bool searchWon = dominating;
 
         //  Step 2, the poll: primary (direction j, sign + then -), then the
         //  secondary centre's reduced poll (first direction), as one list.
         if (!dominating)
         {
             std::vector<sVector> pollList;
+            std::vector<sVector> centres;
             auto addAround = [&](const Entry* centre, std::size_t nDir) {
                 for (std::size_t j = 0; j < nDir; ++j)
                     for (int sgn = 1; sgn >= -1; sgn -= 2)
@@ -386,11 +436,13 @@ MADSResult mads(const MADSEvaluator& eval,
                         for (std::size_t i = 0; i < n; ++i)
                             xt[i] += sgn * cols[j][i];
                         pollList.push_back(std::move(xt));
+                        centres.push_back(centre->x);
                     }
             };
             addAround(primary, n);
             if (secondary) addAround(secondary, 1);
-            runList(pollList, static_cast<std::size_t>(std::max(1, opts.block)));
+            stage = 2;
+            runList(pollList, static_cast<std::size_t>(std::max(1, opts.block)), centres);
         }
 
         std::string outcome;
@@ -415,6 +467,13 @@ MADSResult mads(const MADSEvaluator& eval,
             Delta *= opts.tau;
         }
         recomputeIncumbents();
+        if (dominating && domEntry)
+        {
+            haveDir = true; lastBase = domEntry->x; lastDir = domStep;
+            if (domStage == 1) ++R.searchWins;
+        }
+        else if (opts.search == MADSOptions::Search::speculative && !dominating)
+            haveDir = false;                      // the direction is spent
 
         MADSTrace tr;
         tr.iteration = k + 1;
@@ -427,6 +486,8 @@ MADSResult mads(const MADSEvaluator& eval,
         const Entry* best = xF ? xF : xI;
         if (best) { tr.x = best->x; tr.f = best->f; tr.h = best->h; }
         tr.evaluations = R.evaluations;
+        tr.nSearch = nSearch;
+        tr.foundBy = !dominating ? "" : (searchWon ? "search" : "poll");
         if (opts.onIter) opts.onIter(tr);
 
         if (R.evaluations >= opts.maxEval)
@@ -468,7 +529,8 @@ struct MadsProblem
 //  evaluator, each block run by parallelFor on `threads` threads.  `hist`
 //  collects every iteration's trace for an exact comparison.
 MADSResult solveMads(const MadsProblem& p, int seed, int block = 0,
-                     std::size_t threads = 1, std::vector<MADSTrace>* hist = nullptr)
+                     std::size_t threads = 1, std::vector<MADSTrace>* hist = nullptr,
+                     MADSOptions::Search search = MADSOptions::Search::none)
 {
     auto eval = [&](const sVector& x) {
         MADSResponse r;
@@ -492,6 +554,7 @@ MADSResult solveMads(const MadsProblem& p, int seed, int block = 0,
     o.maxIter = 1000;
     o.epsStop = 1.0e-5;
     o.seed    = seed;
+    o.search  = search;
     return mads(eval, p.x0, p.lo, p.hi, o);
 }
 
@@ -526,7 +589,8 @@ scalar checkMads(const MadsProblem& p, int verbosity)
                 || a[i].nPoll != b[i].nPoll || a[i].nCached != b[i].nCached
                 || a[i].outcome != b[i].outcome || a[i].f != b[i].f
                 || a[i].h != b[i].h || a[i].x != b[i].x
-                || a[i].evaluations != b[i].evaluations) return false;
+                || a[i].evaluations != b[i].evaluations
+                || a[i].nSearch != b[i].nSearch || a[i].foundBy != b[i].foundBy) return false;
         return true;
     };
     std::vector<MADSTrace> h0, h1, h4a, h4b;
@@ -551,6 +615,34 @@ scalar checkMads(const MadsProblem& p, int verbosity)
                   << " (" << R0.evaluations << " evals); block 4 at 1 and 4 threads identical"
                   << " (" << B1.evaluations << " evals, " << h4a.size() << " iterations, |df| = "
                   << std::scientific << std::setprecision(2) << errB << ")\n";
+
+    //  THE SEARCH (C587 A.5, `search speculative`): reaches the published
+    //  optimum, is deterministic, and its history is the same at block 4 on
+    //  1 and on 4 threads (the search is always its own block).
+    {
+        const auto spec = MADSOptions::Search::speculative;
+        std::vector<MADSTrace> s1, s4;
+        const MADSResult S1 = solveMads(p, 0, 4, 1, &s1, spec);
+        const MADSResult S4 = solveMads(p, 0, 4, 4, &s4, spec);
+        const MADSResult S0 = solveMads(p, 0, 0, 1, nullptr, spec);
+        const MADSResult S0b = solveMads(p, 0, 0, 1, nullptr, spec);
+        const scalar errS = std::abs(S0.f - p.fStar);
+        if (!S0.feasible || !(errS < p.tol))
+            throw std::runtime_error("verifyMADS FAILED on " + p.name + ": search speculative f="
+                + std::to_string(S0.f) + " vs published " + std::to_string(p.fStar));
+        if (S0.f != S0b.f || S0.evaluations != S0b.evaluations)
+            throw std::runtime_error("verifyMADS FAILED on " + p.name
+                + ": search speculative is not deterministic");
+        if (!sameHist(s1, s4) || S1.f != S4.f || S1.evaluations != S4.evaluations)
+            throw std::runtime_error("verifyMADS FAILED on " + p.name + ": search speculative"
+                " at block 4 gave different histories at 1 and 4 threads");
+        if (verbosity >= 3)
+            std::cout << "  [verifyMADS] " << p.name << "  search speculative: |df| = "
+                      << std::scientific << std::setprecision(2) << errS << ", "
+                      << S0.evaluations << " evals (none: " << R.evaluations << "), "
+                      << S0.searchWins << " of " << S0.searchTried
+                      << " search points dominated\n";
+    }
     return err;
 }
 

@@ -316,6 +316,21 @@ OptimizationDriver::OptimizationDriver(const DictPtr& d)
         if (op->found("seed")       ) madsSeed_    = static_cast<int>(op->lookupScalar("seed"));
         if (op->found("initialPollSize")) madsPoll0_ = op->lookupScalar("initialPollSize");
         if (op->found("tau")        ) madsTau_     = op->lookupScalar("tau");
+        //  C587 A.5: the search step; `none` is the default (no number moves).
+        if (op->found("search"))
+        {
+            const std::string w = op->lookupWord("search");
+            if (w != "none" && method_ != Method::Mads)
+                throw std::runtime_error("OptimizationDriver: options.search is built"
+                    " for `method mads` only");
+            if      (w == "none")        madsSearch_ = 0;
+            else if (w == "speculative") madsSearch_ = 1;
+            else if (w == "quadratic")
+                throw std::runtime_error("OptimizationDriver: options.search quadratic"
+                    " is not built yet (C587 S-A4b); use `none` or `speculative`");
+            else throw std::runtime_error("OptimizationDriver: options.search must be"
+                    " `none` or `speculative` (got '" + w + "')");
+        }
         //  C587 A.6: the pool is active when either key is declared; with
         //  neither, today's run, bit for bit.
         if (op->found("evaluationBlock") || op->found("threads")
@@ -799,6 +814,7 @@ int OptimizationDriver::runMads()
         throw std::runtime_error("OptimizationDriver: cannot open '"
             + reportFile_ + "' for writing");
     csv << "iter,outcome,f,h,pollSize,meshSize,nPoll,evaluations";
+    if (madsSearch_ == 1) csv << ",nSearch,foundBy";
     for (const auto& v : vars_) csv << "," << v.path;
     csv << "\n";
 
@@ -827,7 +843,11 @@ int OptimizationDriver::runMads()
     }
     std::cout << "  poll size:     Delta0 " << madsPoll0_ << " (fraction of each range),"
                  "  tau " << madsTau_ << ",  stop below tolX " << tolX_ << "\n"
-              << "  mesh size:     delta = min(Delta, Delta^2);  search step: EMPTY\n"
+              << "  mesh size:     delta = min(Delta, Delta^2);  search step: "
+              << (madsSearch_ == 1 ? "speculative (one point further along the last"
+                                     " dominating step, its own block before the poll)"
+                                   : "EMPTY")
+              << "\n"
               << "  direction seed: " << madsSeed_
               << " (Halton index offset; same seed, same run)\n"
               << "  budget:        maxIter " << maxIter_ << ",  maxEvaluations "
@@ -959,6 +979,7 @@ int OptimizationDriver::runMads()
     opts.maxIter   = maxIter_;
     opts.maxEval   = madsMaxEval_;
     opts.seed      = madsSeed_;
+    if (madsSearch_ == 1) opts.search = solver::MADSOptions::Search::speculative;
 
     std::unique_ptr<EvaluationPool> pool;
     if (madsPool_)
@@ -1026,10 +1047,15 @@ int OptimizationDriver::runMads()
                   << "  " << std::setprecision(6) << std::setw(13) << sensed(t.f)
                   << std::setprecision(2) << "  " << std::setw(10) << t.h
                   << "  " << std::setw(12) << t.hInfeas
-                  << "  " << std::setw(10) << t.hMax << "\n";
+                  << "  " << std::setw(10) << t.hMax;
+        if (madsSearch_ == 1)
+            std::cout << "  " << (t.foundBy.empty() ? "-" : "found by " + t.foundBy)
+                      << (t.nSearch ? "  (search point simulated)" : "");
+        std::cout << "\n";
         csv << t.iteration << "," << t.outcome << "," << sensed(t.f) << ","
             << t.h << "," << t.pollSize << "," << t.meshSize << ","
             << t.nPoll << "," << t.evaluations;
+        if (madsSearch_ == 1) csv << "," << t.nSearch << "," << t.foundBy;
         for (scalar xv : t.x) csv << "," << xv;
         csv << "\n";
     };
@@ -1065,6 +1091,11 @@ int OptimizationDriver::runMads()
               << "  iterations:    " << R.iterations
               << "   simulations: " << R.evaluations
               << "   cache hits (not re-simulated): " << R.cacheHits << "\n"
+              << (madsSearch_ == 1
+                    ? "  search step:   speculative; " + std::to_string(R.searchTried)
+                      + " point(s) simulated, " + std::to_string(R.searchWins)
+                      + " iteration(s) improved by the search (the poll skipped)\n"
+                    : std::string())
               << "  final poll size Delta: " << std::scientific
               << std::setprecision(2) << R.pollSize << "\n";
     if (ledger_.failed() > 0)
