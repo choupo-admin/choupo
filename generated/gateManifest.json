@@ -2125,6 +2125,11 @@
       "exit": 0,
       "claim": "check_ai_manual_sizes: OK: 48 student-path file(s); start-here 10319 B (<= 12000); largest capabilities/reactions.md 25813 B (<= 30000)",
       "seconds": 0.0
+    },
+    "check_column_invariants": {
+      "exit": 0,
+      "claim": "check_column_invariants: OK -- I1 column02_simultaneous: 143 numbers compared, worst rel 2.707e-12 at profile:column01 stage 14 / x_benzene; I1 column06_fullMESH: 143 numbers compared, worst rel 0.000e+00 at kpi:column06 / B; I1 column26_butanol_water_decanter: 132 numbers compared, worst rel 6.395e-10 at stream:bottoms / x_water; I1 column29b_two_liquid_stages: 225 numbers compared, worst rel 1.085e-12 at kpi:column25 / splitBetaMax; I3 KNOWN-OPEN (C566 finding D-I3): column20 without its reaction block refuses (fdJacobianColoredBT: no feasible perturbation for column 2 inside its declared bounds); zero catalyst converges with extent 0; I4 E=1-1e-6 3.4e-07 (y_toluene#1); I4 E=1-1e-3 moves 3.4e-04 (y_toluene#1), non-monotone 0; I5 column02_simultaneous 0.0e+00; I5 column03_azeotrope_mesh 0.0e+00; I5 column07_naphtaliSandholm 0.0e+00; I6 0.0e+00 ()",
+      "seconds": 6.2
     }
   }
 }
