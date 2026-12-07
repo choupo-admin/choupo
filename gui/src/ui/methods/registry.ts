@@ -1994,7 +1994,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  to the engine's one home (src/postProcessing/EstimateClass.H) by its
   //  test.  First version, for Vitor's review.
   {
-    id: "front-end-loading", level: "intro", blurb: "Estimate classes, stage gates and when two cost bands decide between two options.",
+    id: "front-end-loading", level: "intro", blurb: "Estimate classes, stage gates and when two cost bands separate options.",
     label: "Front-end loading and estimate classes",
     discipline: "Process design & economics", kind: "notes",
     status: "live",
@@ -2148,19 +2148,12 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  layout chapter (the Design Guide's GMP section is the prose home, and it
   //  names this tool).
   {
-    id: "gmp-layout", level: "core", blurb: "Lay out a tablet plant's rooms, air grades and routes.",
+    id: "gmp-layout", level: "core", blurb: "Rooms, cleanliness grades, pressures and routes of a tablet plant building.",
     label: "The GMP interior of a tablet plant: rooms, air and the ways through them",
     discipline: "Process design & economics", kind: "construction",
     status: "live",
-    origins: ["engine", "assumption"],
-    teaches: "That a pharmaceutical plant is laid out inside a building: EU GMP "
-      + "Annex 1 cleanliness grades as this example declares its "
-      + "oral-solid-dose rooms, the pressure cascade, cascade, bubble and "
-      + "sink airlocks, gowning, containment of a potent ingredient, and "
-      + "one-way personnel, material and waste flows. The solvent suite as "
-      + "a declared ATEX zone and escape as reachability, each an exercise "
-      + "on a teaching building the engine checks in the browser. Air "
-      + "changes, doors and travel distances are not modelled.",
+    origins: ["engine", "page", "assumption"],
+    teaches: "A pharmaceutical plant laid out inside a building: cleanliness grades as this example declares its oral-solid-dose rooms, the pressure cascade, cascade, bubble and sink airlocks, gowning, containment of a potent ingredient and one-way personnel, material and waste flows; the solvent suite as a declared ATEX zone and escape as reachability, each worked on a teaching building the engine checks in the browser beside the chapter's own arithmetic. Air changes, doors and travel distances are outside the check.",
     theory: "ch:size-vessel",
   },
   //  COMMISSIONED 2026-10-17 (DEV.md 4c C84): "Temos algum EduTools sobre
@@ -2215,12 +2208,12 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  `theory` is the discounted-cash-flow section, the appraisal the page
   //  uses.
   {
-    id: "sines-pta", level: "core", blurb: "Read the risks of a real plant's appraisal from public documents.",
+    id: "sines-pta", level: "core", blurb: "Appraisal of a commodity plant: spread, offtake, NPV and break-even.",
     label: "Economic appraisal and project risk: lessons from the Sines PTA plant",
     discipline: "Process design & economics", kind: "notes",
     status: "live",
-    origins: ["page", "reference", "assumption"],
-    teaches: "The importance of economic appraisal, contractual robustness and downside analysis, read from risks and outcomes recorded in public documents on a world-scale PTA plant: why the price of PTA, the paraxylene it is made from and the conversion cost are analysed together, with the spread as the central measure of the margin; a capital cost stated seven times with different perimeters; an offtake contract whose 450 kt/yr is a maximum, not a guaranteed purchase, against a 700 kt/yr plant; a simplified pre-tax, unfinanced appraisal with controls, with its break-even spread and a tornado, labelled an illustrative teaching scenario; the risks the lender's risk department recorded, each read as risk identified, condition recommended, what the documents record about the decision, and later outcome; and ten loss and price figures, each defined, that overlap and must not be added.",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "The spread over the feedstock as the margin of a commodity plant; a capital cost stated with different perimeters; the merchant share of an offtake contract whose 450 kt/yr is a maximum; a simplified pre-tax, unfinanced discounted cash flow with its break-even spread, a tornado and downside cases, set beside the engine's own NPV line in the selling price on a bundled case; the risks a lender's risk department recorded, each read as risk identified, condition recommended, decision recorded and later outcome; and ten loss and price figures, each defined, that overlap and are not added. Read from public documents; an illustrative teaching scenario, not the business plan.",
     theory: "ch:economics",
   },
   //  COMMISSIONED 2026-10-24 (DEV.md 4c C140), with two addenda and two
@@ -2369,20 +2362,12 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  build, which route, and what the product sells for at the plant gate.
   //  A NOTES page, no engine run; ships no weight, margin or tax rate.
   {
-    id: "site-process-price", level: "core", blurb: "Rank sites and processes before the cost pages begin.",
+    id: "site-process-price", level: "core", blurb: "Site ranking, patent mass basis and the margin chain to the shelf price.",
     label: "Where to build it, what to make, and what it sells for",
     discipline: "Process design & economics", kind: "notes",
     status: "live",
-    origins: ["page", "assumption"],
-    teaches: "The market-side decisions that come before the cost pages: a "
-      + "weighted-criteria matrix for choosing a site, with the weight at "
-      + "which the ranking changes for each criterion; a method for reading "
-      + "patents for a route, and a patent example turned into a mass basis "
-      + "per kilogram of product, a yield and a cycle time; and the margin "
-      + "chain between the shelf price and the ex-factory price, computed "
-      + "down and back up from stages the student declares. A "
-      + "pharmaceutical product is the example. No weight, margin or tax "
-      + "rate is shipped, and nothing here is legal advice or a market study.",
+    origins: ["engine", "page", "assumption"],
+    teaches: "The market-side decisions that precede the cost chapters: the weighted score of a site and the crossing weight at which the ranking changes; a method for reading patents for a route; the process mass intensity, E-factor, yield, cycle time and scale factor of a patent example, set beside the mass balance and batch plan of an engine run of a tablet plant; and the margin chain between the shelf price and the ex-factory price, evaluated downward and upward on declared stages, beside the engine's declared price. No weight, margin or tax rate is shipped as a fact.",
     theory: "ch:economics",
   },
   //  COMMISSIONED 2026-11-08 (DEV.md 4c C249 c, Vitor: "esquemas visuais

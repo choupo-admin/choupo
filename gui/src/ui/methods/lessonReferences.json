@@ -2032,7 +2032,6 @@
       ]
     },
     "sines-pta": {
-      "pageSources": "Sources: what each document is, and where to read it",
       "references": [
         {
           "text": "Turton, R.; Shaeiwitz, J. A.; Bhattacharyya, D.; Whiting, W. B. (2018). Analysis, Synthesis, and Design of Chemical Processes, 5th ed. Prentice Hall / Pearson. ISBN 978-0-13-417740-3.",
@@ -4804,6 +4803,19 @@
             "method": "pdf",
             "evidence": "The library copy Books/brown-compressors-selection-sizing-3ed.pdf whose authors, title, edition, publisher and ISBN were read for the compression lesson (C442, 2026-11-19); the figure is the one the engine's design sheet cites; p. 3 not re-read for this entry",
             "date": "2026-11-19"
+          }
+        }
+      ]
+    },
+    "gmp-layout": {
+      "references": [
+        {
+          "text": "European Commission (2022). EudraLex Volume 4, EU Guidelines for Good Manufacturing Practice for Medicinal Products for Human and Veterinary Use, Annex 1: Manufacture of Sterile Medicinal Products. C(2022) 5938 final, Brussels, 22 August 2022.",
+          "note": "Paragraph 4.14: adjacent rooms of different grades at a minimum of 10 Pa (guidance value), the step the teaching building declares.",
+          "verified": {
+            "method": "official",
+            "evidence": "the Commission's PDF read (health.ec.europa.eu, EudraLex Volume 4 page, file 20220825_gmp-an1_en_0.pdf): title block 'Brussels, 22.8.2022, C(2022) 5938 final', paragraph 4.14 text, coming into operation 25 August 2023 (8.123: 25 August 2024)",
+            "date": "2026-12-07"
           }
         }
       ]

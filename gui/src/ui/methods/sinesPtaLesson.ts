@@ -1,4 +1,17 @@
 /*---------------------------------------------------------------------------*\
+       \|/       C hemicals     | Open-source, glass-box chemical process simulator
+      \\|//      H eat-transfer | https://choupo.org
+     \\\|///     O perations    |
+      \\|//      U nits         | Copyright (C) 2026 Vítor Geraldes
+       \|/       P roperties    | Licence: GPL-3.0-or-later
+        |        O ptimization  |
+       /|\                      |
+-------------------------------------------------------------------------------
+    SPDX-License-Identifier: GPL-3.0-or-later
+    Credit and attribution: see AUTHORS
+    Required legal notices:  see NOTICE
+\*---------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
   sinesPtaLesson -- the PROSE of "Economic appraisal and project risk:
   lessons from the Sines PTA plant" (DEV.md 4c C143; a handbook chapter since
   C535): the sections, the risks the documents record with the conditions
@@ -201,6 +214,8 @@ export const SINES_STEPS: readonly LessonStep[] = [
       + "operating cost, cash flow and break-even chapter).",
     formula: String.raw`\mathrm{NPV} = -\sum_{j=1}^{N_\mathrm{c}}\frac{C/N_\mathrm{c}}{(1+i)^{j}} + \sum_{k=1}^{N}\frac{\mathrm{CF}_k}{(1+i)^{N_\mathrm{c}+D+k}}`,
     where: [
+      { sym: "\\mathrm{CF}", means: "the cash flow of every operating year when it is the same each year", unit: "M EUR/yr" },
+      { sym: "a_{N}", means: "the annuity factor of N years at the rate i", unit: "yr" },
       { sym: "\\mathrm{NPV}", means: "the net present value at the decision, "
         + "before tax and without financing", unit: "M EUR" },
       { sym: "N_\\mathrm{c}", means: "the planned construction period", unit: "yr" },

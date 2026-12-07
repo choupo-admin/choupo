@@ -1458,77 +1458,16 @@ The molecule's volume is held constant and the originator's reply
 The sensitivities move one thing at a time on the same curves and carry no
 probability.
 
-\subsection{Ways a pharmaceutical-plant economics goes wrong}\label{sec:edu-economics-errors}
-
+\subsection*{Errors in the economics of a plant \quad(\code{tool=economics-errors})}\label{sec:edu-economics-errors}
+A handbook chapter on eight recurring errors of a plant-design economics chapter: a quantity sold above the production, a break-even
+computed on another revenue than the NPV's, tax charged on sales instead of taxable income, a royalty outside its patent window, a
+working capital chosen for its result, a discount rate read as the cause of an IRR, a utility bill in the wrong unit, and a cost per
+square metre without a declaration.  The chapter runs the bundled spray-drying case \code{economics04\_building\_royalty\_breakeven}
+in the engine (NPV against the discount rate, revenue from the product flow, break-evens with the price put back, tax of the first
+operating year, royalty window, working-capital methods, IRR, building cost by room grade) and sets the printed numbers beside each
+relation; each error is also an editable illustration of the wrong and the right calculation.  Each section states what the engine
+refuses, announces or leaves unchecked, read from its source.  Seven problems with answers.
 \declaredanchor{ch:economics}
-
-\noindent\textit{\small Tool:} \code{tool=economics-errors}.  \textit{\small
-Case it starts from:} none (one illustrative plant of round numbers); no
-engine run.
-
-\subsubsection*{The question}
-
-\emph{My group has written the economics chapter of a plant design.  Before
-we hand it in, which of the mistakes that recur in such chapters are in ours,
-and which of them would Choupo have caught?}
-
-The page takes eight error classes met in earlier plant-design reports
-(none is named here, or on the page) and shows, for each, the wrong
-calculation and the right one on the same editable inputs, side by side.
-The classes are: a sold quantity that is not the plant's production,
-$N=\min(Q,Ds)$ against a quantity raised by an unargued factor; a
-break-even computed on another revenue than the NPV's, tested by putting the
-break-even back into the NPV; the tax charged on sales instead of on taxable
-income, $T=t(S-K-d)$; a royalty charged outside the years in which a
-licensed patent is in force; three working capitals (a fraction of the fixed
-capital, a fraction of the sales, a build-up from days) that can differ by
-more than an order of magnitude; a discount rate mistaken for the cause of
-an internal rate of return, drawn as the NPV against the rate with the IRR
-where the curve crosses zero; a utility bill out by a unit conversion, with
-energy and volume refused as a mixture; and a cost per square metre that is
-a bare number instead of a declaration with a source and a reason.
-
-\subsubsection*{The guard under each class}
-
-Under every example is the answer to \emph{what does Choupo do about this?},
-read from the engine and quoted with the file it was read in, in one of four
-words: it \emph{refuses} (the run stops), \emph{announces} (the run goes on
-and prints it), \emph{constructs} (the engine's own calculation is done the
-right way in one place and published, but nothing compares it with yours),
-or does \emph{nothing}, and then the page says so in those words.  Choupo has
-no patent calendar (a royalty is charged only inside the window the case
-declares, and a window with no end is refused), computes the break-even
-quantity only when the case declares it, does not choose a working-capital
-method for you (it prints three side by side when asked) and does not judge
-a discount rate or a unit cost.  The test of the page opens the source files it
-cites and holds each guard sentence to the text it rests on, so a guard that
-disappears from the engine fails the test instead of staying on the page.
-
-\subsubsection*{What to vary, what to watch}
-
-\begin{tryit}
-In the sold-quantity example set the factor to one and then to six: the
-quantity booked goes from the market share to several times the plant's
-production, and the page marks it impossible.  Switch the series to
-thousands read as millions and watch the same.  In the discount-rate example
-raise the rate to sixty per cent: the NPV of a sound ten-year project turns
-negative, while the IRR does not move; then multiply the cash flow by six
-and read an IRR above one hundred per cent that no rate chose.
-\end{tryit}
-
-\begin{pitfall}
-\textbf{That a green run is a correct economics.}  The engine's chain is
-consistent; it does not know whether the quantity, the price, the royalty or
-the unit cost you declared are those of the plant you described.  Every
-number on this page is an illustration, none is a market study, and nothing
-on it is financial or legal advice.
-\end{pitfall}
-
-\subsubsection*{What this tool does not carry}
-
-A year-end discounted cash flow with straight-line depreciation, no
-inflation, no financing and no construction period; the engine's own appraisal
-has more than that, and the page does not reproduce it.
 
 \subsection*{Capital cost of a plant \quad(\code{tool=plant-cost})}\label{sec:edu-plant-cost}
 A handbook chapter on the capital to build a plant.  Fixed capital $F$ and working capital $W$ are set out with three routes from the
@@ -1572,73 +1511,51 @@ centre, derived and keyed on pairs of equipment kinds; why Choupo ships no spaci
 test; the zone envelopes; routed pipe lengths and plot area.  Nine worked examples read the engine's layout block and set the chapter's
 arithmetic beside its findings.  Six problems with answers.
 
-\subsection{Where to build it, what to make, and what it sells for}\label{sec:edu-site-process-price}
+\subsection*{Front-end loading and estimate classes \quad(\code{tool=front-end-loading})}\label{sec:edu-front-end-loading}
+A handbook chapter on the staged purchase of a process design: the stage-gate frame (FEL, FEED) and the AACE 18R-97 classes as a
+range of ranges, with the overlap of classes computed from the table.  The condition $C_B/C_A>(1+H)/(1+L)$ for the separation of two
+cost bands is derived, with the effect of correlated errors.  The engine runs live on a costed ammonia loop
+(\code{economics03\_startup\_years}) and prints the band of the declared class beside the table; the fixed capitals of the three
+green-ammonia stage cases and two reactor-ladder volumes are shown as stored results.  Eleven problems with answers.
 
+\subsection*{Screening routes to a product \quad(\code{tool=route-screening})}\label{sec:edu-route-screening}
+A handbook chapter on the screening of routes to a product, cheapest test first, applied to three routes to methanol (synthesis gas,
+carbon dioxide with hydrogen, direct oxidation of methane).  The figure gives, per route, the stoichiometric gross margin and the atom
+economy (the chapter's arithmetic on placeholder prices), and, from one run of \code{steady/reactors/screen01\_methanol\_routes}, the
+equilibrium conversion and constant $K$, the heat of reaction and the methanol mole fraction at the Gibbs minimum of route C.  Six
+worked examples set the engine's equilibrium conversion beside a bisection on its $K$, a hand estimate of $K$ from catalogue formation
+data beside the engine's $K$, the heat per mole and per kilogram, and the Gibbs outlet of route C.  Seven problems with answers.
+
+\subsection*{Economic appraisal and project risk: lessons from the Sines PTA plant \quad(\code{tool=sines-pta})}\label{sec:edu-sines-pta}
+A handbook chapter on the appraisal of a commodity plant read from the public documents of a real one: the spread over the feedstock,
+the capital cost and its perimeters, the offtake contract and the merchant share, the net present value of a simplified pre-tax,
+unfinanced discounted cash flow, the break-even spread (derived as the zero of the line NPV(s)), sensitivity and downside cases, the
+regional spreads, the risks the lender's risk department recorded (identified, condition recommended, decision recorded, later
+outcome), the chronology, and ten loss figures with their definitions.  One example runs a bundled engine case
+(\code{economics04\_building\_royalty\_breakeven}, tax rate zero) and reads its NPV as a straight line in the selling price, as a
+stand-in for the structure of the relation and not as the plant.  Every figure is marked documented, attributed, own calculation or
+assumption; information later than the decision is labelled.  Seven problems with answers.
+
+\subsection*{The GMP interior of a tablet plant: rooms, air and the ways through them \quad(\code{tool=gmp-layout})}\label{sec:edu-gmp-layout}
+A handbook chapter on the layout of a pharmaceutical building: cleanliness grades, the pressure chain $p_i=p_{\mathrm{ref}(i)}+\Delta p_i$
+and the cascade $p_\mathrm{clean}-p_\mathrm{less}\ge\Delta p_\mathrm{min}$, cascade, bubble and sink airlocks, gowning, containment,
+one-way flows, hazardous-area separation $s=\sqrt{g_x^2+g_y^2+g_z^2}\ge s_\mathrm{ATEX}$ and escape.  The engine checks a teaching
+building in the browser; each section sets the chapter's own arithmetic beside the engine's resolved pressures and findings, and eight
+examples change one declaration and show what the engine announces.  Air systems, door positions and travel distances are outside the
+check.  Seven problems with answers.
+
+\subsection*{Where to build it, what to make, and what it sells for \quad(\code{tool=site-process-price})}\label{sec:edu-site-process-price}
+The market-side decisions that precede the cost of a plant, written as a handbook chapter with a live engine.  The figure comes first:
+the price levels of the margin chain from a declared shelf price to the ex-factory price, with the engine's declared price per pack as
+a reference bar.  Sections, each titled by its quantity: the weighted score of a site $S_i=\sum_j w_j s_{ij}/\sum_j w_j$; the crossing
+weight $x^{*}=(R_a-R_b)/(s_{bj}-s_{aj})$ and the stability of a ranking, derived; reading patents for a route; the process mass
+intensity $\mathrm{PMI}=m_{\mathrm{in}}/m_P$, the E-factor and the yield; the cycle time and scale factor of a batch; and the margin
+chain downward and upward, with the inverse of each stage rule.  Three examples read an engine run of the donepezil tablet plant
+(\code{batch/plant/donepezil01\_tablets}): its mass balance gives the PMI with and without the feed water, its batch plan the stage
+cycles and the lot beside the cycle relation, and its declared price per kilogram is carried to a price per tablet, per pack and, by
+the declared stages, to a shelf price.  The engine computes none of the three calculations; they are the chapter's arithmetic, marked
+as such.  No weight, margin or tax rate is shipped as a fact.  Ten problems with answers.
 \declaredanchor{ch:economics}
-
-\noindent\textit{\small Tool:} \code{tool=site-process-price}.  \textit{\small
-Case it starts from:} none (invented illustrations); no engine run.
-
-\subsubsection*{The question}
-
-\emph{Before I cost a plant: where does it go, which patented route does it
-run, and what does the product earn at the plant gate?}
-
-The page does the three pieces of arithmetic that the other economics pages
-leave out, and ships no figure about any place, patent or market.  The
-\emph{site} is chosen with a weighted matrix: the page lists prompts
-(proximity to raw materials and customers, utilities, labour, transport,
-climate, incentives, land), the student declares the criteria, the weights
-and a score from 0 to 10 for each candidate, and the page computes
-$S_i=\sum_j w_j s_{ij}/\sum_j w_j$.  It then shows how fragile the ranking
-is: holding the other weights, two sites tie at exactly one weight of a given
-criterion, $x^{*}=(R_a-R_b)/(s_{bj}-s_{aj})$, and the page reports, for each
-criterion, the nearest weight at which the current leader is overtaken, and
-plots every site's score against that weight.
-
-The \emph{process} is chosen from patents with a method given as a checklist:
-start from the patents cited in an encyclopedia entry, group them by owner,
-separate industrial examples from laboratory ones, read the Examples section
-for temperatures, pressures, times and yields, and check that one patent
-covers the whole route.  A small calculator then turns an example (quantities
-charged, product isolated, times) into kilograms charged per kilogram of
-product, the process mass intensity, the E-factor, the yield against the
-theoretical amount, the cycle time, the product per hour and a scale factor
-to a target batch.  The page cites no patent and invents no number.
-
-The \emph{price} is the margin chain between the shelf and the plant gate.
-Each stage (a tax, a pharmacy, a wholesaler, a fixed fee) is the student's
-declared input, in one of four forms that are not interchangeable: a share of
-the price the stage sells at, a markup on the price it pays, a tax added on
-top, or a fixed amount per pack.  The page ships no margin and no tax rate:
-the instruction is to read the regulation of the market and declare each stage
-with its source.  The arithmetic runs from the shelf price down to the
-ex-factory price and back up from the price the plant needs, and the round
-trip must return the starting price.
-
-Beside every numeric factor the page shows the range a cited source states for
-it, with that source; where no source the project has read states one, it
-says \emph{range not cited} rather than quote a range from memory (at present
-none of the three works the page cites states a range for these factors).
-
-\subsubsection*{What to vary, what to watch}
-
-\begin{tryit}
-Raise the weight of one criterion until the leader changes and read the
-weight at which it did; compare with the weight the page reported.  Swap the
-fixed fee with the pharmacy and watch the ex-factory price move, then swap the
-tax with the pharmacy and watch it not move.
-Change a pharmacy margin from a share of its selling price to a markup on its
-cost with the same number and read the difference.
-\end{tryit}
-
-\begin{pitfall}
-\textbf{That the matrix decides, or that a patent example is a design.}  The
-weights and scores are the student's judgements and the example is one
-inventor's experiment; neither is a fact about a site or a plant.  Nothing on
-the page is legal advice, a market study or a freedom-to-operate opinion, and
-every starting value is an illustration.
-\end{pitfall}
 
 \subsection*{Batch plant organisation: lots, campaigns and the Gantt chart \quad(\code{tool=campaign-plan})}\label{sec:edu-campaign-plan}
 \noindent\textit{Cases it starts from:} \code{batch/plant/apalutamide01\_tablets} and

@@ -414,6 +414,10 @@ export const GMP_LAYOUT_STEPS: readonly LessonStep[] = [
         + "their x ranges overlap)", unit: "m" },
       { sym: "g_y", means: "the same along y", unit: "m" },
       { sym: "g_z", means: "the same in height", unit: "m" },
+      { sym: "x_{1,\\min}", means: "the lower x bound of room 1", unit: "m" },
+      { sym: "x_{1,\\max}", means: "the upper x bound of room 1", unit: "m" },
+      { sym: "x_{2,\\min}", means: "the lower x bound of room 2", unit: "m" },
+      { sym: "x_{2,\\max}", means: "the upper x bound of room 2", unit: "m" },
       { sym: "s_\\mathrm{ATEX}", means: "the separation the case declares "
         + "(atexSeparation distance)", unit: "m" },
     ],

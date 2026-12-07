@@ -166,6 +166,7 @@ export const FEL_STEPS: readonly LessonStep[] = [
       { sym: "\\sigma_B", means: "the standard uncertainty of option B's total", unit: "M€" },
       { sym: "\\rho", means: "the correlation between the two estimates' errors: 0 when independent, near 1 when they share basis, prices and method", unit: "–" },
       { sym: "\\Phi", means: "the standard normal cumulative distribution", unit: "–" },
+      { sym: "P", means: "the probability of the event in brackets", unit: "–" },
       { sym: "m_A", means: "the midpoint of option A's band", unit: "M€" },
       { sym: "m_B", means: "the midpoint of option B's band", unit: "M€" },
       { sym: "\\sigma_i", means: "the standard deviation of option i when its band is the 10 to 90 % interval", unit: "M€" },

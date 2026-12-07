@@ -120,20 +120,20 @@ An EduTool explains one method on worked examples and sets the method's answer b
 
 ### Process design & economics
 
-- **Front-End Loading: how industry stages a design** (`front-end-loading`, introductory): See how industry stages a design behind decision gates.
+- **Front-end loading and estimate classes** (`front-end-loading`, introductory): Estimate classes, stage gates and when two cost bands separate options.
 - **Plant layout: where each item stands, and why** (`plant-layout`, core): Separation, wind and zone checks and pipe lengths of a plot plan.
-- **The GMP interior of a tablet plant: rooms, air and the ways through them** (`gmp-layout`, core): Lay out a tablet plant's rooms, air grades and routes.
+- **The GMP interior of a tablet plant: rooms, air and the ways through them** (`gmp-layout`, core): Rooms, cleanliness grades, pressures and routes of a tablet plant building.
 - **Materials of construction, seals and gaskets** (`materials`, core): Materials of construction, seals and gaskets: wall and cost in each material.
-- **Screening routes to a product (methanol)** (`route-screening`, core): Screen routes to a product cheapest filter first.
-- **Economic appraisal and project risk: lessons from the Sines PTA plant** (`sines-pta`, core): Read the risks of a real plant's appraisal from public documents.
+- **Screening routes to a product (methanol)** (`route-screening`, core): Screening routes to a product, cheapest filter first.
+- **Economic appraisal and project risk: lessons from the Sines PTA plant** (`sines-pta`, core): Appraisal of a commodity plant: spread, offtake, NPV and break-even.
 - **Intellectual property as competitive strategy** (`ip-strategy`, introductory): Decide between a patent and a trade secret.
 - **The tree of chemistry: a hundred products, eleven roots** (`tree-of-chemistry`, introductory): See commodity chemicals as one tree from eleven roots.
 - **Patent expiry and generic entry** (`patent-expiry`, introductory): See how patent expiry and generic entry reshape price.
-- **Ways a pharmaceutical-plant economics goes wrong** (`economics-errors`, core): Spot eight recurring mistakes in a plant economics chapter.
+- **Errors in the economics of a plant** (`economics-errors`, core): Eight recurring economics errors against the engine's cash flow of a plant.
 - **Demand forecast for a drug product** (`demand-forecast`, core): Compare three forecast methods on one editable demand history.
 - **Capital cost of a plant** (`plant-cost`, core): Fixed capital from purchased cost: size, index, bare-module, Lang, loan.
 - **Operating cost, cash flow and break-even of a plant** (`plant-running-cost`, core): Cost of manufacture, cash flow, NPV, payback and break-even of a plant.
-- **Where to build it, what to make, and what it sells for** (`site-process-price`, core): Rank sites and processes before the cost pages begin.
+- **Where to build it, what to make, and what it sells for** (`site-process-price`, core): Site ranking, patent mass basis and the margin chain to the shelf price.
 - **Batch plant organisation: lots, campaigns and the Gantt chart** (`campaign-plan`, core): Lots, limiting cycle time, campaigns and yearly hours of a batch plant.
 - **From the calculated to the bought** (`calculated-to-bought`, core): Margin and stock between a calculated size and a bought one.
 
