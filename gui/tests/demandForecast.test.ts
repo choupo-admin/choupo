@@ -27,13 +27,13 @@ import { MantineProvider } from "@mantine/core";
 import { describe, expect, it } from "vitest";
 
 import {
-  JUMP_RATIO, dddPacks, dddReconciliation, designKgPerYear, forecast, pasteBlock,
-  penetration, regress, scaleWarnings, tCdf, tQuantile, unitsCheck,
+  JUMP_RATIO, costSplit, dddPacks, dddReconciliation, designKgPerYear, forecast, forgoneRevenue, lotsFor,
+  maxAdjacentRatio, pasteBlock, penetration, regress, scaleWarnings, tCdf, tQuantile, unitsCheck,
   type ForecastInputs,
 } from "../src/ui/methods/demandForecastMath.js";
-import { DEMAND_STEPS } from "../src/ui/methods/demandForecastLesson.js";
+import { DEMAND_LIMITS, DEMAND_OPENING, DEMAND_QUIZ, DEMAND_STEPS } from "../src/ui/methods/demandForecastLesson.js";
 import {
-  DEFAULT_SERIES, DemandForecastTool, parseSeries,
+  DEFAULT_SERIES, DemandForecastTool, LOT_WITNESS, RAMP_WITNESS, parseSeries,
 } from "../src/ui/methods/DemandForecastTool.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 
@@ -219,7 +219,75 @@ describe("the keys the economics reads", () => {
   });
 });
 
-describe("the page and the registry", () => {
+describe("the engine's reading of the two declarations", () => {
+  it("whole lots: the ceiling of the production over the lot, with the engine's round-off tolerance", () => {
+    expect(lotsFor(10000, 320)).toBe(32);          // 31.25 -> 32
+    expect(lotsFor(9600, 320)).toBe(30);           // exact: no extra lot
+    expect(lotsFor(9600 * (1 + 1e-12), 320)).toBe(30);
+    expect(lotsFor(9601, 320)).toBe(31);
+    expect(lotsFor(1, 320)).toBe(1);
+    expect(lotsFor(0, 320)).toBe(0);
+  });
+  it("the cost of manufacture is linear in the production fraction: two years give the split", () => {
+    // C = 3 + 10 u
+    const s = costSplit(0.6, 9, 1, 13)!;
+    near(s.variable, 10); near(s.fixed, 3);
+    expect(costSplit(0.5, 8, 0.5, 8)).toBeNull();
+  });
+  it("the discounted revenue a ramp-up leaves unsold", () => {
+    // R = 100, u = (0.6, 0.85), i = 10 %: 40/1.1 + 15/1.21
+    near(forgoneRevenue(100, [0.6, 0.85], 0.1), 40 / 1.1 + 15 / 1.21);
+    near(forgoneRevenue(100, [1, 1], 0.1), 0);
+  });
+  it("the largest ratio between adjacent values", () => {
+    near(maxAdjacentRatio([100, 150, 120]), 1.5);
+    near(maxAdjacentRatio([5200, 5410, 6010000]), 6010000 / 5410);
+    near(maxAdjacentRatio([5]), 1);
+  });
+});
+
+describe("the problems: every numerical answer is recomputed", () => {
+  const q = (id: string) => DEMAND_QUIZ.find((x) => x.id === id)!;
+  const right = (id: string) => q(id).options[q(id).correct]!;
+  it("trend-slope: slope 0.6 and 5.8 million packs in 2026", () => {
+    const r = regress([2021, 2022, 2023, 2024, 2025], [2, 4, 5, 4, 5])!;
+    near(r.slope, 0.6); near(r.predict(2026), 5.8); near(r.sxx, 10); near(r.slope * r.sxx, 6);
+    expect(right("trend-slope")).toContain("0.6 million packs per year and 5.8");
+  });
+  it("dose-count: 208 571 packs", () => {
+    const d = { population: 1e6, prevalence: 0.1, treated: 0.5, moleculeShare: 0.4, adherence: 0.8, dddPerDay: 1, dddPerPack: 28, growth: 0 };
+    const r = dddPacks(d, 0);
+    near(r.patients, 20000); near(r.ddd, 5.84e6); near(r.packs, 5.84e6 / 28);
+    expect(Math.round(r.packs)).toBe(208571);
+    expect(right("dose-count")).toContain("209 000");
+  });
+  it("logistic-share: 0.264 in operating year 5, 0.150 at the midpoint, 0.219 in year 4", () => {
+    const p = { sMax: 0.3, jHalf: 3, k: 1 };
+    expect(penetration(p, 5).toFixed(3)).toBe("0.264");
+    expect(penetration(p, 3).toFixed(3)).toBe("0.150");
+    expect(penetration(p, 4).toFixed(3)).toBe("0.219");
+    expect(right("logistic-share")).toBe("0.264");
+  });
+  it("capacity-factor: a share of 0.25 and a factor of 6 sell 1.5 times the market", () => {
+    near(0.25 * 6, 1.5);
+    expect(right("capacity-factor")).toContain("1.5 times the whole forecast market");
+  });
+  it("lots-covering: 32 lots and 10 240 kg", () => {
+    expect(lotsFor(10000, 320)).toBe(32); near(32 * 320, 10240);
+    expect(right("lots-covering")).toContain("32 lots and 10 240 kg");
+  });
+  it("the correct option is not always first, and every question points at a step of the chapter", () => {
+    expect(new Set(DEMAND_QUIZ.map((x) => x.correct)).size).toBeGreaterThanOrEqual(3);
+    const ns = new Set(DEMAND_STEPS.map((s) => s.n));
+    for (const x of DEMAND_QUIZ) for (const n of x.steps) expect(ns.has(n)).toBe(true);
+  });
+  it("the ids of the earlier page are kept", () => {
+    for (const id of ["units-first", "r2-not-forecast", "prediction-band", "capacity-factor", "ramp-cap"])
+      expect(DEMAND_QUIZ.some((x) => x.id === id)).toBe(true);
+  });
+});
+
+describe("the chapter and the registry", () => {
   const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(DemandForecastTool)));
   it("draws the three methods, the factor note and the paste block on the default history", () => {
     for (const m of ["trend", "ddd", "penetration"]) expect(html).toContain(`data-method-summary="${m}"`);
@@ -228,20 +296,54 @@ describe("the page and the registry", () => {
     expect(html).toContain("data-fit");
     expect(html).toContain("data-not-measurement");
   });
-  it("does not refuse the default history", () => {
+  it("does not stop on the default history", () => {
     expect(html).not.toContain("data-units-refusal");
   });
-  it("walks the lesson steps", () => {
-    expect(DEMAND_STEPS.length).toBe(8);
+  it("is a handbook chapter: the figure before the first section, eight examples, problems last", () => {
+    expect(html).toContain("data-handbook-opening");
+    const fig = html.indexOf('data-chart="compare-chart"');
+    const first = html.indexOf('data-handbook-section="units"');
+    expect(fig).toBeGreaterThan(0);
+    expect(fig).toBeLessThan(first);
+    for (let n = 1; n <= 8; n++) expect(html).toContain(`data-example="${n}"`);
+    expect(html.lastIndexOf("Problems")).toBeGreaterThan(html.indexOf('data-example="8"'));
+    expect(html).not.toContain("data-lesson-lead");
+  });
+  it("walks the six sections", () => {
+    expect(DEMAND_STEPS.length).toBe(6);
+    expect(DEMAND_STEPS.map((s) => s.title)).toEqual([
+      "Units of a series", "Method A: linear trend", "Method B: count of doses from the patients",
+      "Method C: logistic share of the market", "Capacity factor and the sold quantity",
+      "Production fraction and design production",
+    ]);
+  });
+  it("addresses the reader nowhere, in the chapter data or in the rendered text", () => {
+    const strings = JSON.stringify([DEMAND_OPENING, DEMAND_STEPS, DEMAND_QUIZ, DEMAND_LIMITS]);
+    expect(strings).not.toMatch(/\b(you|your|yours|yourself)\b/i);
+    const text = html.replace(/<[^>]*>/g, " ");
+    expect(text).not.toMatch(/\b(you|your|yourself)\b/i);
   });
   it("is a live notes page on the economics chapter", () => {
     const t = METHOD_TOOLS.find((x) => x.id === "demand-forecast")!;
     expect(t.status).toBe("live"); expect(t.kind).toBe("notes"); expect(t.theory).toBe("ch:economics");
+  });
+  it("names the two bundled witnesses without a tutorials prefix", () => {
+    expect(RAMP_WITNESS).toBe("steady/economics/economics03_startup_years");
+    expect(LOT_WITNESS).toBe("batch/plant/donepezil01_tablets");
   });
   it("the Theory Guide chapter it links to and the Tutorials Guide section exist", () => {
     expect(read("docs/theoryGuide.tex")).toContain("\\label{ch:economics}");
     const g = read("docs/eduToolsGuide.tex");
     expect(g).toContain("\\label{sec:edu-demand-forecast}");
     expect(g).toContain("tool=demand-forecast");
+  });
+  it("the engine reads the declarations the chapter writes", () => {
+    const eco = read("src/postProcessing/EconomicsPass.cpp");
+    expect(eco).toContain("0.180 * FCI + 2.73 * C_OL + 1.23 * (p * C_var)");
+    expect(eco).toContain("productionFraction(t) * R");
+    const plan = read("src/postProcessing/BatchPlanPass.cpp");
+    expect(plan).toContain("std::ceil(ratio - 1e-9 * ratio)");
+    expect(plan).toContain("pr.production = pr.lotsPerYear * pr.lotSize");
+    expect(read("tutorials/batch/plant/donepezil01_tablets/system/postDict")).toMatch(/perYear\s+\d+ kg;/);
   });
 });

@@ -50,6 +50,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { ActionIcon, Alert, Badge, Box, Group, SegmentedControl, Slider, Stack, Switch, Text, Tooltip } from "@mantine/core";
 import { IconExternalLink } from "@tabler/icons-react";
 
+import { useStore } from "../../state/store.js";
+import { paToDisplay, pressureLabel } from "../../state/displayUnits.js";
 import { Plot, PLOT_COLORS, PLOT_CONFIG, darkLayout } from "./plotly.js";
 import {
   buildMccabe, eqCurveFromTxyCsv, sweepReflux, type MccabeResult, type MccabeSpec,
@@ -284,6 +286,7 @@ function ConstructionPlot(
   { curve, res, spec, compA, compB, P }:
   { curve: ReturnType<typeof eqCurveFromTxyCsv>; res: MccabeResult; spec: MccabeSpec; compA: string; compB: string; P: number },
 ) {
+  const pUnit = useStore((s) => s.displayPrefs.pressure);   // C640: the title follows the preference
   const cx = curve!.pts.map((p) => p.x);
   const cy = curve!.pts.map((p) => p.y);
   const { xD, xW, xF } = spec;
@@ -368,7 +371,7 @@ function ConstructionPlot(
       data={data}
       layout={{
         ...darkLayout,
-        title: { text: `McCabe-Thiele · ${compA} / ${compB} · P = ${(P / 1e5).toFixed(3)} bar`,
+        title: { text: `McCabe-Thiele · ${compA} / ${compB} · P = ${paToDisplay(P, pUnit).toPrecision(4)} ${pressureLabel(pUnit)}`,
           font: { ...darkLayout.font, size: 14 } },
         xaxis: { ...darkLayout.xaxis, title: { text: `liquid mole fraction x (${compA})` }, range: [0, 1], autorange: false },
         yaxis: { ...darkLayout.yaxis, title: { text: `vapour mole fraction y (${compA})` }, range: [0, 1], autorange: false },

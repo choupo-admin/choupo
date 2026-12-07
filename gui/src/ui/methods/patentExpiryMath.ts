@@ -148,7 +148,7 @@ export function defaultCurves(): DeclaredCurve[] {
         { x: 2, y: 0.46, origin: "stated", note: `${FDA}: 54 % cut` },
         { x: 3, y: 0.335, origin: "assumed",
           note: "straight line between the stated 2 and 4 producers; the "
-            + "report's figure has it, this page did not read it" },
+            + "report's figure has it, not read for this chapter" },
         { x: 4, y: 0.21, origin: "stated", note: `${FDA}: 79 % cut` },
         { x: 5, y: 0.13, origin: "assumed",
           note: "straight line between the stated 4 and 6 producers" },
@@ -172,7 +172,7 @@ export function defaultCurves(): DeclaredCurve[] {
           note: "EC 2009 p. 1: 40 % below after two years" },
         { x: 3, y: 0.60, origin: "assumed",
           note: "held at the two-year value; the study reports nothing later "
-            + "that this page read" },
+            + "that was read for this chapter" },
       ],
     },
     {
@@ -188,7 +188,7 @@ export function defaultCurves(): DeclaredCurve[] {
         { x: 3, y: 0.55, origin: "assumed", note: "illustration: the study stops here; the curve is continued with a decreasing slope" },
         { x: 4, y: 0.63, origin: "assumed", note: "illustration, as above" },
         { x: 5, y: 0.70, origin: "assumed", note: "illustration, as above" },
-        { x: 6, y: 0.75, origin: "assumed", note: "illustration: a plateau chosen by the page, not a finding" },
+        { x: 6, y: 0.75, origin: "assumed", note: "illustration: a plateau chosen for this chapter, not a finding" },
       ],
     },
     {
@@ -442,4 +442,84 @@ export function pasteBlock(inp: PatentInputs, s: Summary): string {
     "// constant/economics, products ( ... )  -- the discounted-volume-weighted price",
     `price    ${f(s.pastePricePerKg, 1)};   // EUR/kg of packagedTablets = ${f(s.pasteTabletPrice, 3)} EUR/tablet`,
   ].join("\n");
+}
+
+// ---- The engine's side: what the economics pass does with `rampUp` and `price`
+
+/** One claim about the engine, with the line it was read at; the test opens the file and holds the needle to it. */
+export interface EngineFact { file: string; line: number; needle: string; says: string }
+
+export const ENGINE_FACTS = {
+  ramp: {
+    file: "src/postProcessing/EconomicsPass.cpp", line: 1034,
+    needle: "rampUp[static_cast<std::size_t>(t - 1)] : 1.0",
+    says: "the production fraction of operating year t is the t-th rampUp entry, 1 beyond the list.",
+  },
+  bounds: {
+    file: "src/postProcessing/EconomicsPass.cpp", line: 1132,
+    needle: "for (const auto p : tl.rampUp)",
+    says: "each rampUp entry must lie in [0, 1]; a list longer than projectLife stops the run.",
+  },
+  revenue: {
+    file: "src/postProcessing/EconomicsPass.cpp", line: 1922,
+    needle: "auto revenueAt  = [&](int t) { return timeline.productionFraction(t) * R; };",
+    says: "the revenue of operating year t is the production fraction times one full-production revenue R, built from one price per product.",
+  },
+  discount: {
+    file: "src/postProcessing/EconomicsPass.cpp", line: 2298,
+    needle: "row.discountFactor  = 1.0 / std::pow(1.0 + discountRate, t);",
+    says: "year t is discounted by (1 + i)^-t, year 0 being the end of construction.",
+  },
+} as const satisfies Record<string, EngineFact>;
+
+/** The bundled case whose economics declares a `rampUp` list. */
+export const ENGINE_WITNESS = "steady/economics/economics03_startup_years";
+
+/** The price the apalutamide case declares per tablet (constant/economics: 5513.8 EUR/kg x 0.72546 g). */
+export const CASE_DECLARED_PRICE_EUR = 4.0;
+
+/** The columns of the engine's cash-flow table this chapter reads. */
+export interface EngineRow { year: number; revenue: number; discountFactor: number; productionFraction?: number }
+export interface EngineYear { t: number; u: number; revenue: number; d: number }
+
+/** Operating years (t >= 1) of the engine's table. */
+export function engineYears(rows: readonly EngineRow[]): EngineYear[] {
+  return rows.filter((r) => r.year >= 1)
+    .map((r) => ({ t: r.year, u: r.productionFraction ?? 1, revenue: r.revenue, d: r.discountFactor }));
+}
+
+/** The revenue of a year at full production: the engine's revenue over its fraction, at the first full year. */
+export function fullRevenue(ys: readonly EngineYear[]): number {
+  const full = ys.find((y) => y.u >= 1 - 1e-12);
+  return full ? full.revenue / full.u : NaN;
+}
+
+/** Present value of the engine's revenue column: sum of revenue x discount factor. */
+export function pvOfRevenue(ys: readonly EngineYear[]): number {
+  return ys.reduce((s, y) => s + y.revenue * y.d, 0);
+}
+
+/** The ratio held for year t: the list's t-th entry, its last entry beyond. */
+export const ratioOfYear = (ratios: readonly number[], t: number): number =>
+  ratios[Math.min(Math.max(t, 1), ratios.length) - 1] ?? NaN;
+
+/** p* / P_0 for the engine's own fractions u_t and discount factors d_t and a ratio profile:
+ *  sum(u rho d) / sum(u d). */
+export function equivalentPriceFactor(ys: readonly EngineYear[], ratios: readonly number[]): number {
+  const num = ys.reduce((s, y) => s + y.u * ratioOfYear(ratios, y.t) * y.d, 0);
+  const den = ys.reduce((s, y) => s + y.u * y.d, 0);
+  return den > 0 ? num / den : NaN;
+}
+
+/** Present value of the falling-price revenue on the engine's ramp: sum(u R rho d). */
+export function fallingPv(ys: readonly EngineYear[], rFull: number, ratios: readonly number[]): number {
+  return ys.reduce((s, y) => s + y.u * rFull * ratioOfYear(ratios, y.t) * y.d, 0);
+}
+
+/** The constant price of the model's own years: sum(N p d) / sum(N d), for
+ *  volumes N, prices p and the rate i, years 1.. in order (EUR per tablet). */
+export function discountedMeanPrice(n: readonly number[], p: readonly number[], i: number): number {
+  let num = 0, den = 0;
+  n.forEach((nj, k) => { const d = Math.pow(1 + i, -(k + 1)); num += nj * (p[k] ?? 0) * d; den += nj * d; });
+  return den > 0 ? num / den : NaN;
 }

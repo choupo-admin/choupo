@@ -341,7 +341,7 @@ export function TearStreamsTool(): JSX.Element {
   const newton = useMethodRun(TEAR_WITNESS, [], "newton", "choupoSolve");
   const wegstein = useMethodRun(TEAR_WITNESS, WEGSTEIN_OVERRIDES, "wegstein", "choupoSolve");
   const withdrawn = useMethodRun(TEAR_WITNESS, withdrawTearOverrides(), "withdrawn", "choupoSolve",
-    { failure: "the withdrawn tear is refused by name" });
+    { failure: "the run with the tear withdrawn stops with the tear named" });
   const logOf = (r: typeof newton): string | undefined => r.result?.log ?? r.log ?? undefined;
   const findings = planFindings(logOf(withdrawn));
   const announcements = planAnnouncements(logOf(newton));

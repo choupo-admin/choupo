@@ -295,6 +295,8 @@ export function CaseWorkspace() {
   const designOut = useStore((s) => s.runResult?.designFiles);
   //  A props run's postProcessing/ tree (C183), same read-only merge.
   const postOut = useStore((s) => s.runResult?.postProcessingFiles);
+  //  The run's reports/ tree (C638): from the CURRENT run only, never the bundle.
+  const reportOut = useStore((s) => s.runResult?.reportFiles);
   //  What happens inside each unit rides `convergedFiles` since 2026-09-06:
   //  a state directory is a RESTARTABLE SNAPSHOT, so
   //  `converged/internalStates/<SECTOR>/<unit>` (one file per unit) is part
@@ -303,8 +305,8 @@ export function CaseWorkspace() {
   //  its trajectory.csv, on their own channel, same read-only merge.
   const instantTree = useStore((s) => s.runResult?.instantTree);
   const raw = useMemo(
-    () => mergeInstantTree(caseFiles.rawFiles ?? {}, [convergedOut, designOut, postOut], instantTree),
-    [caseFiles.rawFiles, convergedOut, designOut, postOut, instantTree]);
+    () => mergeInstantTree(caseFiles.rawFiles ?? {}, [convergedOut, designOut, postOut, reportOut], instantTree),
+    [caseFiles.rawFiles, convergedOut, designOut, postOut, reportOut, instantTree]);
   const files = useMemo(() => orderFiles(Object.keys(raw)), [raw]);
   const [activePath, setActivePath] = useState<string | null>(null);
   //  0/ files the engine's own -init0 wrote (Case > Complete 0/): marked,

@@ -99,6 +99,7 @@ import type { ExperimentalOverlay } from "./plotting/CsvAutoPlot.js";
 import type { OperationResult, PairResolution, RunResult, ValidationBlock } from "../adapters/SolverAdapter.js";
 import { downloadComponentProposal } from "../case/saveCase.js";
 import { useStore } from "../state/store.js";
+import { kToDisplay, paToDisplay, pressureLabel, temperatureLabel } from "../state/displayUnits.js";
 import type { JsonDict } from "../dict/index.js";
 import { DecisionLedger, buildLedger } from "./DecisionLedger.js";
 import { FitStatsPanel } from "./FitStatsPanel.js";
@@ -792,6 +793,8 @@ function PropertyPointPanel({
   points: PointResult[];
   references: Map<string, PointReference>;
 }) {
+  //  T and P columns follow the display preferences (C640); the log carries K and bar
+  const dp = useStore((s) => s.displayPrefs);
   const refSources = new Set<string>();
   for (const ref of references.values()) {
     if (ref.source) refSources.add(ref.source);
@@ -826,8 +829,8 @@ function PropertyPointPanel({
               <Table.Tr>
                 <Table.Th>Operation</Table.Th>
                 <Table.Th>Composition</Table.Th>
-                <ColHeader label="T (K)" help="Absolute temperature." />
-                <ColHeader label="P (bar)" help="Absolute pressure." />
+                <ColHeader label={`T (${temperatureLabel(dp.temperature)})`} help="Absolute temperature." />
+                <ColHeader label={`P (${pressureLabel(dp.pressure)})`} help="Absolute pressure." />
                 <ColHeader label="H_ig (J/mol)"
                   help="Ideal-gas mixture enthalpy. JANAF reference state: chemical elements at 298.15 K, 1 bar. H = 0 for pure elements at the reference state; H < 0 for compounds with negative heat of formation (CH4, H2O, CO2)." />
                 <ColHeader label="S_ig (J/mol·K)"
@@ -854,8 +857,8 @@ function PropertyPointPanel({
                   <Table.Tr key={p.name}>
                     <Table.Td><Text size="xs" fw={500}>{p.name}</Text></Table.Td>
                     <Table.Td>{p.composition}</Table.Td>
-                    <Table.Td style={{ textAlign: "right" }}>{fmtNum(p.T_K)}</Table.Td>
-                    <Table.Td style={{ textAlign: "right" }}>{fmtNum(p.P_bar)}</Table.Td>
+                    <Table.Td style={{ textAlign: "right" }}>{fmtNum(p.T_K === undefined ? p.T_K : kToDisplay(p.T_K, dp.temperature))}</Table.Td>
+                    <Table.Td style={{ textAlign: "right" }}>{fmtNum(p.P_bar === undefined ? p.P_bar : paToDisplay(p.P_bar * 1e5, dp.pressure))}</Table.Td>
                     {cell("H_ig",   p.H_ig)}
                     {cell("S_ig",   p.S_ig)}
                     {cell("Cp_ig",  p.Cp_ig)}

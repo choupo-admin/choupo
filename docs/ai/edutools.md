@@ -13,7 +13,7 @@ An EduTool explains one method on worked examples and sets the method's answer b
 
 ### Modelling & scale-up
 
-- **Why engineering correlations are simple** (`correlation-simplicity`, introductory): Understand why engineering correlations stay simple.
+- **Dimensional analysis and the form of correlations** (`correlation-simplicity`, introductory): Why dimensional analysis leaves correlations arbitrary, and what makes them simple.
 - **Separation of time scales** (`fast-and-slow`, advanced): Reduced models from fast and slow variables, with error and window.
 
 ### Thermodynamics
@@ -126,11 +126,11 @@ An EduTool explains one method on worked examples and sets the method's answer b
 - **Materials of construction, seals and gaskets** (`materials`, core): Materials of construction, seals and gaskets: wall and cost in each material.
 - **Screening routes to a product (methanol)** (`route-screening`, core): Screening routes to a product, cheapest filter first.
 - **Economic appraisal and project risk: lessons from the Sines PTA plant** (`sines-pta`, core): Appraisal of a commodity plant: spread, offtake, NPV and break-even.
-- **Intellectual property as competitive strategy** (`ip-strategy`, introductory): Decide between a patent and a trade secret.
-- **The tree of chemistry: a hundred products, eleven roots** (`tree-of-chemistry`, introductory): See commodity chemicals as one tree from eleven roots.
-- **Patent expiry and generic entry** (`patent-expiry`, introductory): See how patent expiry and generic entry reshape price.
+- **Intellectual property as competitive strategy** (`ip-strategy`, introductory): Patent, trade secret and filing timing: criteria, cases and legal limits.
+- **The tree of chemistry: a hundred products, eleven roots** (`tree-of-chemistry`, introductory): Commodity chemicals as one graph of routes from eleven roots.
+- **Patent expiry and generic entry** (`patent-expiry`, introductory): Price erosion, generic volume and the economics of an expiring patent.
 - **Errors in the economics of a plant** (`economics-errors`, core): Eight recurring economics errors against the engine's cash flow of a plant.
-- **Demand forecast for a drug product** (`demand-forecast`, core): Compare three forecast methods on one editable demand history.
+- **Demand forecast for a drug product** (`demand-forecast`, core): Three demand forecasts on one history, set beside two engine runs.
 - **Capital cost of a plant** (`plant-cost`, core): Fixed capital from purchased cost: size, index, bare-module, Lang, loan.
 - **Operating cost, cash flow and break-even of a plant** (`plant-running-cost`, core): Cost of manufacture, cash flow, NPV, payback and break-even of a plant.
 - **Where to build it, what to make, and what it sells for** (`site-process-price`, core): Site ranking, patent mass basis and the margin chain to shelf price.

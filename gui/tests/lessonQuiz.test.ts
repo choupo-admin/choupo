@@ -432,6 +432,7 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "ip-strategy": {
     quiz: IP_QUIZ, quizName: "IP_QUIZ", lesson: IP_STEPS, lessonName: "IP_STEPS",
     file: "src/ui/methods/IpStrategyTool.tsx", tool: IpStrategyTool,
+    maxQuestions: { n: 12, why: "C535 handbook chapter: the seven questions of the earlier page keep their ids, five numerical problems on the filing clock and the salt passage are added with their answers" },
   },
   "tree-of-chemistry": {
     quiz: TREE_QUIZ, quizName: "TREE_QUIZ", lesson: TREE_STEPS, lessonName: "TREE_STEPS",
@@ -440,6 +441,7 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "patent-expiry": {
     quiz: PATENT_QUIZ, quizName: "PATENT_QUIZ", lesson: PATENT_STEPS, lessonName: "PATENT_STEPS",
     file: "src/ui/methods/PatentExpiryTool.tsx", tool: PatentExpiryTool,
+    maxQuestions: { n: 9, why: "C535 handbook chapter: the five questions of the earlier page keep their ids, four numerical problems are added with their answers" },
   },
   "economics-errors": {
     quiz: ECON_ERRORS_QUIZ, quizName: "ECON_ERRORS_QUIZ", lesson: ECON_ERRORS_STEPS, lessonName: "ECON_ERRORS_STEPS",
@@ -457,6 +459,7 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "demand-forecast": {
     quiz: DEMAND_QUIZ, quizName: "DEMAND_QUIZ", lesson: DEMAND_STEPS, lessonName: "DEMAND_STEPS",
     file: "src/ui/methods/DemandForecastTool.tsx", tool: DemandForecastTool,
+    maxQuestions: { n: 9, why: "C535 handbook chapter: the five questions of the earlier page keep their ids, four numerical problems (least-squares slope and forecast, dose count, logistic share, whole lots) are added with their answers" },
   },
   "sentence-to-decision": {
     quiz: SD_QUIZ, quizName: "SD_QUIZ", lesson: SD_STEPS, lessonName: "SD_STEPS",

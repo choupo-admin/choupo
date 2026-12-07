@@ -1272,191 +1272,40 @@ and grades none of it.  Sources: NUREG-0700 Rev.~3 and the HSE sheet CHIS6.
 \declaredanchor{ch:membrane}
 Concentration and constant-volume diafiltration of a UF or NF batch, written as a handbook chapter with a live engine; witnesses \file{tutorials/batch/membrane/diafilter01\_nf\_desalting} and its twin \file{tutorials/batch/membrane/diafilter02\_fouling\_decline}, which differ by a \dict{fouling} block and by nothing else. The opening paragraph is the chapter's summary: the two modes differ by the diafiltrate rate $Q_d$ ($0$ or $Q_p$), each has its own clock, $\mathrm{VCF}=V_0/V$ and $N$, the closed forms at constant rejection are $\exp(-(1-R)N)$ and $\mathrm{VCF}^{-(1-R)}$, and the product loss depends on $\ln\mathrm{VCF}+N$ alone. The figure and its controls (mode, membrane twin, feed pressure, area, film coefficient, horizon) follow at once, the engine run drawn in the browser. Nine sections, one per quantity: state variables, the two modes, the two clocks, retention at constant rejection, observed rejection and polarisation, fouling by Hermia's laws, diafiltration time and the flux-concentration product, the optimum-concentration construction, and the governing group. Where the engine is not the textbook, both are given: the observed rejection $R_\mathrm{obs}$ varies along the run, so the closed forms part from the run, and $\mathrm{washoutIdeal}$ is built from the run's own $R_0$; the diavolume count is the permeated volume over $V_0$; the solvent closure is on the solution density; only the cake and intermediate laws are implemented; the flux-concentration maximum is one buffer's answer, not bracketed.  The gel law is the engine's \code{transport gelPolarisation}, which this chapter's case does not declare; the chapter applies the criterion $C\,J_f$ on the run's own flux. Seven worked examples stand under their sections, drawn from the run, the last recomputing the worked example of Millipore TB032. Five problems, optional, come last, before the limits and the references. Nothing waits for an answer, and every number carries its origin mark.
 
-\subsection{The tree of chemistry: a hundred products, eleven roots}\label{sec:edu-tree-of-chemistry}
+\subsection*{Dimensional analysis and the form of engineering correlations \quad(\code{tool=correlation-simplicity})}\label{sec:edu-correlation-simplicity}
+A handbook chapter on why engineering correlations are simple.  The Buckingham Pi theorem reduces $n$ variables of rank $r$ to $n-r$
+groups and leaves the function unspecified; the chapter derives the count, then the laminar law $f=64/\mathrm{Re}$ (Hagen--Poiseuille),
+shows complete and incomplete similarity in the engine's Colebrook curves, the slaving of a fast variable to a slow one (Haken's model
+and the boundary layer), a one-decade power-law fit, the Churchill--Usagi blend of asymptotes and the transition band as a region of
+instability, with Reynolds' critical numbers against the engine's band.  Eleven worked examples run the shipped case
+\code{props/hydraulics/moody02\_correlation\_sweeps} through \code{choupoProps} in the browser; seven problems have worked answers.
 
+\subsection*{The tree of chemistry: a hundred products, eleven roots \quad(\code{tool=tree-of-chemistry})}\label{sec:edu-tree-of-chemistry}
 \declaredanchor{ch:balances}
+The commodity chemicals as one directed graph, written as a handbook chapter on the records of \file{data/standards/routes/} and one
+engine run, the conversion reactor of \file{tutorials/steady/reactors/screen01\_methanol\_routes}.  Eleven roots (seven organic, four
+inorganic), the mass of an input per kilogram of product $m_i=b_i/y$, chains multiplying their bands, forced co-products in the ratio of
+the equation, and hydrogen per carbon atom.  Nine sections, one per quantity: roots and routes, atom balance of a route, mass of each
+input per kilogram of product, chains of routes, forced co-products, dependants of a root, hydrogen per carbon atom, replacement of a
+root, status of the numbers.  The reactor carries a conversion and no yield, so at $X=1$ it evaluates the stoichiometric floor only;
+the yield band is the chapter's arithmetic, and every band is the curator's estimate and drawn as one.  Seven problems.
 
-\noindent\textit{\small Tool:} \code{tool=tree-of-chemistry}.  \textit{\small
-Records:} the folder \file{data/standards/routes/} (its \file{README.md} is the
-grammar); no engine run, and no case is needed to read the page.
+\subsection*{Intellectual property as competitive strategy \quad(\code{tool=ip-strategy})}\label{sec:edu-ip-strategy}
+A handbook chapter on patents, trade secrets and defensive publication as instruments of competition: the five criteria that decide
+between patent and secret, the filing clock (priority year, publication at 18 months, national phase at 30 months) and the period of
+exclusion it leaves, blocking and its counter-moves, the Unified Patent Court, employee inventions and unlawful conduct, and the cases on
+record (insufficiency of disclosure, a dependent patent, Whittle's turbojet, the Wright and Watt patents, the reverse-osmosis membrane
+patents).  The worked examples are the chapter's calendar and unit arithmetic; the simulator evaluates no relation of this subject.
+Every legal statement cites the article, rule or decision it was read in.  Twelve problems.  Not legal advice.
 
-\subsubsection*{The question}
-
-\emph{The list of commodity chemicals is a hundred names long and looks
-like a hundred unrelated industries.  Is it?  And if the energy system
-changes, how much of that list has to be rebuilt?}
-
-The answer the page carries is that the list is one tree.  The products
-grow from seven organic roots --- ethylene, propylene, the C4 olefins,
-benzene, toluene, the xylenes, and synthesis gas with methanol as its first
-derivative --- and four inorganic ones --- ammonia, sulfuric acid,
-chlorine with caustic soda, and the nitric and phosphoric acids --- and the
-sustainable transition replaces the \emph{roots}, not the leaves.  The
-graph is a curated record: substances are nodes, a named production route
-is an edge, and each edge is a balanced equation (or, for a cracker whose
-feed has no formula, a stated slate) with a yield band and a citation.
-
-\subsubsection*{Three views of one graph}
-
-\begin{itemize}[leftmargin=*,nosep]
-  \item \textbf{Depth.}  Pick a product.  The page walks the routes
-        backwards to the roots and feedstocks and prints, on every edge, the
-        kilograms of each input per kilogram of what that route makes.  For a
-        reaction
-        \[
-          m_i = \frac{|\nu_i|\,M_i}{\nu_t\,M_t\,y},
-        \]
-        the floor $|\nu_i| M_i/(\nu_t M_t)$ from the balanced equation and the
-        molar masses of the component records, divided by the route's yield
-        $y$.  Because $y$ is a \emph{band}, so is $m_i$, and along a chain the
-        bands multiply.  The page starts with three worked products ---
-        ethylene and chlorine per kilogram of PVC, the Hock route to phenol
-        from benzene and propylene, and methanol from CO$_2$ with the hydrogen
-        from water --- and each can be changed by choosing another route for
-        any substance on the path.
-  \item \textbf{Convergence and forced co-production.}  Pick a root or any
-        substance.  The page lists what consumes it, everything reachable from
-        it, and the products at the leaves nothing else consumes.  Pick a
-        route and it lists what the route makes whether anyone wants it or
-        not: every product that is not its \dict{target}.  The cumene route's
-        acetone follows phenol at a fixed molar ratio; a steam cracker's
-        propylene, C4 cut and pyrolysis gasoline follow its ethylene in the
-        proportions of a slate.
-  \item \textbf{The tree of 2050.}  For each root, the incumbent routes beside
-        the transition routes, with hydrogen per carbon derived from the
-        stoichiometry as $-\nu_{\mathrm{H_2}}/(\nu_t n_{\mathrm{C}})$ (three
-        for CO$_2$ to methanol, four for CO$_2$ to methane) and the energy
-        figures where a source states one.  The ammonia edge is written once:
-        green ammonia is the same reaction fed by a different hydrogen route,
-        so what the page shows replaced is the \emph{feeder}.
-\end{itemize}
-
-\subsubsection*{What to vary, what to watch}
-
-\begin{tryit}
-Open PVC and read the two totals.  The floor of one ethylene and one
-chlorine per repeat unit is already about $0.45$ and $1.13$ kilograms per
-kilogram; the bands sit above it, and the table says by how much.  Now click
-the dichloroethane box and make it by oxychlorination instead of direct
-chlorination.  The chlorine does not go away: the new step takes its
-chlorine as HCl, which the page makes from chlorine and hydrogen, so
-hydrogen and oxygen join the totals.  The record marks that route as a
-declared cycle --- the balanced plant feeds it the HCl its own cracker
-releases --- and the page does \emph{not} net that HCl against the
-chlorine; it states the limit.  Then open phenol, go to the forced
-co-production view and read the acetone beside it: one mole per mole, so
-about $0.62$ kilograms per kilogram, and a single number rather than a
-band, because the yield does not enter that ratio.
-\end{tryit}
-
-\subsubsection*{The numbers are estimates, and the page draws them as such}
-
-\begin{pitfall}
-\textbf{That a figure on the page was measured.}  Every yield band and
-every slate share in the records is the curator's estimate
-(\dict{origin assumed}, with a reason); none was read back against a
-published table.  The page draws each as an estimate --- a dashed underline,
-the mark ``est.'', the reason on hover and again in the detail row of the
-selected route --- and says so on its first screen.  The stoichiometry is
-checked atom by atom by \file{bin/curate/check\_chemistry\_graph.py}; the only
-figures read from a source are the IEA's production volumes and four
-ammonia energy intensities, each with its page.  A route with a Choupo case
-links to it; a route without one says ``no case yet'' and links nothing.
-\end{pitfall}
-
-\subsubsection*{What this tool does not carry}
-
-The graph is a selection of the chains a course on the chemical industry
-names, not an inventory, and no check can see a route that is missing.  It
-holds no prices, no capacities beyond the IEA's five volumes, and no
-environmental inventory, so it does not say which route wins; the Choupo
-cases linked from the routes, and the route-screening tool, are where that
-is asked.  Co-products are listed, not credited.
-
-\subsection{Patent expiry and generic entry}\label{sec:edu-patent-expiry}
-
+\subsection*{Patent expiry and generic entry \quad(\code{tool=patent-expiry})}\label{sec:edu-patent-expiry}
+A handbook chapter on the market a generic tablet plant meets at loss of exclusivity.  The generic price ratio is read against the
+number of producers (Conrad and Lutter 2019) or against time (EC 2009); the generic share of the volume, the producers on the market
+and the newcomer's share give the tablets sold per year, $N_j=\min(V_0\,g_k\,w(n_k),Q)$; the revenue and its present value are taken at
+the launch and at the first generic entry.  The case's economics holds a ramp-up list $u_j=N_j/Q$ and one price $p^{*}$, the
+discounted-volume-weighted mean of the yearly prices, which the chapter derives and runs in the engine on the bundled case that declares
+\code{rampUp}.  Every curve point is marked stated or assumed.  Nine problems.  The chapter is not a freedom-to-operate analysis.
 \declaredanchor{ch:economics}
-
-\noindent\textit{\small Tool:} \code{tool=patent-expiry}.  \textit{\small
-Case it starts from:} \file{tutorials/batch/plant/apalutamide01\_tablets}
-(and, with other numbers, \file{donepezil01\_tablets}); no engine run.
-
-\subsubsection*{The question}
-
-\emph{My group designs a generic tablet plant for the day the originator's
-exclusivity ends.  What volume will the plant sell, at what price, year
-by year, what does the case's economics read from that, and how much of
-the revenue is at risk if we enter a year or two late or the price falls
-further than we assumed?}
-
-In this industry the business case is decided by a calendar, not by the
-equipment.  The page takes the originator's annual sales and its price
-before exclusivity ends, which fix the volume $V_0=S_0/P_0$ of the
-molecule, and then applies four curves that you can read and edit: the
-generic price relative to the originator's, either by the number of generic
-producers or by the years since the first generic entry; the cumulative
-share of the volume the generics take; the number of rivals in each year;
-and the share of the generic volume the newcomer wins.  In market year $k$ the
-plant sells $N=\min(V_0\,g_k\,w(n_k),Q)$ tablets at $p=P_0\,\rho\,f$, with
-$g_k$ the generic share averaged over the year (the curve is read at the
-\emph{end} of a year), $w$ the newcomer's share among $n_k$ producers, $\rho$ the
-price ratio, $f$ the depth factor of the sensitivity and $Q$ the design production.
-
-\subsubsection*{What the case reads}
-
-The economics block holds one price per kilogram and one production; the
-volume profile is its \code{rampUp} list, the fraction of the design
-production sold in each of the first operating years
-(\file{src/postProcessing/EconomicsPass.cpp} requires each entry in
-$[0,1]$ and at most \code{projectLife} entries).  The page prints that
-list and the one constant price $p^{*}=\mathrm{PV}/\sum_j N_j(1+i)^{-j}$ that gives the
-same present value as the falling prices, in the case's own units (EUR per
-kilogram of \code{packagedTablets}).  The equivalence holds for the
-discount rate you gave the page; change the rate in the case and
-re-run the page.
-
-\subsubsection*{What to vary, what to watch}
-
-\begin{tryit}
-Read the table first.  The default curves bring the plant to four
-producers in year three and a price of about $4.0$ EUR a tablet, the case's
-own price, but the volume reaches only about ten million tablets a year,
-below the fourteen million the case produces from its first year: the
-case's $25\,\%$ market share and this page's curves do not agree, and the
-column ``sold'' shows by how much.  Now switch the price index from
-``number of producers (US, FDA)'' to ``years since first entry (EU, EC)'':
-the price in year three is about $11.5$ EUR instead of $4.0$.  The two
-studies differ by that much because they measure different things in
-different markets, and your report has to say which one it follows.  Then
-open the sensitivity table: entering one year late hardly changes the present
-value at your launch (about one per cent, upwards), which hides the delay; the next
-column, brought to the first generic entry, shows the loss.
-\end{tryit}
-
-\subsubsection*{The points are marked, and so are the limits}
-
-\begin{pitfall}
-\textbf{That a curve is a forecast, or that the page tells you when you may
-sell.}  Each curve point says whether a published study states it
-(\emph{stated}: the FDA's 2019 report for the price by number of producers,
-the European Commission's sector inquiry fact sheet for the price by time
-and for the generic volume in the first two years) or the page interpolated,
-extended or chose it (\emph{assumed}, with its reason); a number you edit
-becomes \emph{assumed}.  The number of rivals and the newcomer's share have
-no source.  The databases that give price-erosion curves by product class
-are commercial and are not shipped.  The page is not a freedom-to-operate
-analysis: the dossier of the apalutamide case lists the European
-counterparts of the patent and their supplementary protection certificates
-as not verified, and the date the page starts from (3 December 2035) is
-Google Patents' anticipated expiry of one US patent.
-\end{pitfall}
-
-\subsubsection*{What this tool does not carry}
-
-The molecule's volume is held constant and the originator's reply
-(a price cut, an authorised generic, a new formulation) is not modelled.
-The sensitivities move one thing at a time on the same curves and carry no
-probability.
 
 \subsection*{Errors in the economics of a plant \quad(\code{tool=economics-errors})}\label{sec:edu-economics-errors}
 A handbook chapter on eight recurring errors of a plant-design economics chapter: a quantity sold above the production, a break-even
@@ -1640,71 +1489,17 @@ thermometer), the status of a quoted platinum melting point above the highest fi
 calibration error, and the four circles of validation after Chang.  Five worked examples; the fixed points are declared, not computed.
 \declaredanchor{sec:its90}
 
-\subsection{Demand forecast for a drug product}\label{sec:edu-demand-forecast}
-
+\subsection*{Demand forecast for a drug product \quad(\code{tool=demand-forecast})}\label{sec:edu-demand-forecast}
+A handbook chapter on the volume a plant's economics reads.  The figure comes first: the packs sold per year by three methods against
+the design production.  Sections, each titled by its quantity: the units of a series and the jump check; a linear trend with its
+prediction interval, derived from the normal equations; a count of doses from the patients; a logistic share, derived from
+$\mathrm{d}w/\mathrm{d}j=kw(1-w)$; the capacity factor and the sold quantity; and the production fractions $u_j=\min(1,N_j/Q)$ and the
+design production that the case reads.  The engine forecasts no demand: its cash flow of the ammonia plant
+(\code{economics03\_startup\_years}) at its declared ramp-up gives a revenue $R_j=u_jR$ and a cost of manufacture linear in $u_j$, and
+its batch plan of the tablet plant (\code{donepezil01\_tablets}) covers the design production with whole lots and stops, naming the
+stage, when a train needs more hours than it may run.  The history and the shares are round numbers that illustrate the arithmetic.
+Eight worked examples, nine problems with answers.
 \declaredanchor{ch:economics}
-
-\noindent\textit{\small Tool:} \code{tool=demand-forecast}.  \textit{\small
-Case it starts from:} none (an invented illustrative history); no engine run.
-
-\subsubsection*{The question}
-
-\emph{What yearly volume should our plant's economics read, how sure are we,
-and how much of it is the market's and how much is our assumption?}
-
-Three methods run on one editable history of the market, in packs or in
-defined daily doses.  \emph{A}, a straight line fitted by least squares, with
-the slope, the intercept, $R^{2}$, the standard error, the $t$ statistic and
-$p$ value of the slope and the prediction interval of a future year
-$\hat y_0\pm t_{\nu}\,s\sqrt{1+1/n+(t_0-\bar t)^2/S_{tt}}$.  \emph{B}, a dose
-count $P=N\,p\,q\,m\,c\,u\,365/D_{\mathrm{pack}}$ from the population, the
-prevalence, the treated fraction, the treatment share, the adherence and the
-doses in a pack, reconciled against the last observed year.  \emph{C}, the
-market volume times a logistic share $S(j)=S_{\max}/(1+e^{-k(j-j_{1/2})})$.
-
-\subsubsection*{Units, and the capacity factor}
-
-The page asks the unit of the series and of the answer (units, thousands,
-millions) and computes nothing until both are said; it refuses a series
-whose adjacent years differ by a factor of ten or more, which is how
-thousands pasted among millions looks, unless the jump is confirmed; and it
-warns when the plant and the forecast are two orders of magnitude apart.
-What the plant sells is the market volume times the share it holds times a
-\emph{capacity factor}.  The factor is shown as a line, together with the
-factor that would fill the plant and the sold quantity as a fraction of the
-whole market; a year in which the plant would have to sell more than the whole
-forecast market is marked.  The factor is an assumption about the world, not a
-property of the plant.
-
-\subsubsection*{What the case reads}
-
-The output is the pair the batch plan's economics reads
-(\file{src/postProcessing/EconomicsPass.cpp}): \code{rampUp}, the fraction of
-the design production sold in each operating year with each entry in
-$[0,1]$ (a year the market would exceed the plant is capped at one and marked
-plant-limited), the design production in kilograms through the tablets in a
-pack and the mass of a packaged tablet, and \code{streamFactor fromBatchPlan}.
-The price by year is not here; it is the subject of the patent-expiry tool.
-
-\begin{tryit}
-Fit the default history and read $R^{2}$ and the band: a good fit to ten years
-says the line describes them, and the band says how far a new year can sit
-from it.  Change the capacity factor from one to six and read the sold
-quantity as a fraction of the market.  Then change one number of the series
-by a factor of a thousand and watch the page refuse.
-\end{tryit}
-
-\begin{pitfall}
-\textbf{That a forecast is a measurement.}  The trend assumes the cause of the
-past continues, the dose count assumes five factors you estimated, and the
-S-curve assumes a ceiling and a speed; none of the three is tested by any
-statistic on the page.  The three disagreeing is the finding.
-\end{pitfall}
-
-\subsubsection*{What this tool does not carry}
-
-Only the volume is forecast, not the price; the history on the page is invented
-and must be replaced by a series you can cite.
 
 \section{The shelf ``Property data \& parameters''}\label{sec:edu-property-data}
 

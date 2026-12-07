@@ -149,7 +149,7 @@ export type NodeKind = "declared" | "state0" | "sector" | "output" | "interior";
  *  too.  caseTree.test.ts pins that the worker's list is a subset of this
  *  one.  `internalStates` is NOT a root: it lives inside a view.  */
 export const RUN_OUTPUT_ROOTS: readonly string[] =
-  ["converged", "design", "iterations", "economics", "postProcessing"];
+  ["converged", "design", "iterations", "economics", "postProcessing", "reports"];
 
 /*  THE ROOT, inside a state view, under which the unit interiors are filed
  *  -- the GUI's one copy of the engine's `InternalStateIO::ROOT`.  */
