@@ -79,7 +79,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 BUILD = ROOT / "build" / "linux64Gcc"
 PROBE = ROOT / "bin" / "curate" / "_newtonStallProbe.cpp"
-SOURCES = ["src/solver/NewtonND.cpp", "src/solver/LU.cpp",
+SOURCES = ["src/solver/NewtonND.cpp", "src/solver/ParallelFor.cpp", "src/solver/LU.cpp",
            "src/solver/BlockTridiagonal.cpp"]
 COL = "tutorials/steady/distillation/"
 fails = []

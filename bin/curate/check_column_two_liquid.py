@@ -47,7 +47,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gatekit  # noqa: E402
 
 SCAN_ROOTS = ("src", "test/column_stage_split_check.cpp")
-SOURCES = ["unitOperations/distillation/ColumnStageSplit.cpp", "solver/NewtonND.cpp", "solver/LU.cpp",
+SOURCES = ["unitOperations/distillation/ColumnStageSplit.cpp", "solver/NewtonND.cpp", "solver/ParallelFor.cpp", "solver/LU.cpp",
            "solver/BlockTridiagonal.cpp"]
 DECANTER = "tutorials/steady/distillation/column26_butanol_water_decanter"
 C25B = "tutorials/steady/distillation/column29b_two_liquid_stages"

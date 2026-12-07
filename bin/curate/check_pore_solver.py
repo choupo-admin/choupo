@@ -262,7 +262,7 @@ BUILD = ROOT / "build" / "linux64Gcc"
 PROBE = ROOT / "bin" / "curate" / "_poreSolverProbe.cpp"
 SOURCES = ["src/unitOperations/membrane/transport/PoreNernstPlanck.cpp",
            "src/unitOperations/membrane/massTransfer/InterfaceBalance.cpp",
-           "src/solver/NewtonND.cpp", "src/solver/LU.cpp",
+           "src/solver/NewtonND.cpp", "src/solver/ParallelFor.cpp", "src/solver/LU.cpp",
            "src/solver/BlockTridiagonal.cpp"]
 MEMB = ROOT / "tutorials" / "steady" / "membranes"
 WITNESS = MEMB / "membrane20_dspmde_pore_finite_difference"

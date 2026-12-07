@@ -81,7 +81,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 PROBE = ROOT / "bin" / "curate" / "_newtonGlobalisationProbe.cpp"
-SOURCES = ["src/solver/NewtonND.cpp", "src/solver/LU.cpp",
+SOURCES = ["src/solver/NewtonND.cpp", "src/solver/ParallelFor.cpp", "src/solver/LU.cpp",
            "src/solver/BlockTridiagonal.cpp", "src/solver/NewtonRaphson.cpp"]
 
 fails = []

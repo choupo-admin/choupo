@@ -58,7 +58,7 @@ SCAN_ROOTS = ("src/solver/SQP.cpp", "src/solver/SQP.H", "src/solver/ActiveSetQP.
               "test/sqp_default_path.cpp", "bin/curate/sqp_default_path.expected")
 
 MIN_ARMS = 25
-SOURCES = ["SQP.cpp", "ActiveSetQP.cpp", "NewtonND.cpp", "LU.cpp", "BlockTridiagonal.cpp"]
+SOURCES = ["SQP.cpp", "ActiveSetQP.cpp", "NewtonND.cpp", "ParallelFor.cpp", "LU.cpp", "BlockTridiagonal.cpp"]
 NUM = re.compile(r"[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?|nan|inf")
 
 
