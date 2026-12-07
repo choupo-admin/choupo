@@ -30,6 +30,8 @@ License
 
 #include "unitOperations/distillation/ColumnInternal.H"
 
+#include <mutex>
+
 namespace Choupo
 {
 namespace columnInternal
@@ -335,8 +337,16 @@ ProcessStream makeDistillate(const ThermoPackage& thermo,
     if (thermo.hasReactiveEquilibrium())
     {
         d.T = T_topTray;
+        //  C566 S16: the announce-once flag is guarded like the other announce-once sets.
+        static std::mutex announcedLock;
         static bool announcedReactive = false;
-        if (!announcedReactive)
+        bool firstReactive = false;
+        {
+            std::lock_guard<std::mutex> g(announcedLock);
+            firstReactive = !announcedReactive;
+            announcedReactive = true;
+        }
+        if (firstReactive)
         {
             std::cout << "  [distillate] this package resolves reactive"
                          " equilibrium, so the distillate's own bubble point is"
@@ -347,7 +357,6 @@ ProcessStream makeDistillate(const ThermoPackage& thermo,
                          " DEW point -- so this stream is published warm, by"
                          " an amount nobody has measured for a reactive"
                          " system.\n";
-            announcedReactive = true;
         }
         AdvisoryLog::instance().add("model", "warning",
             "distillationColumn distillate",

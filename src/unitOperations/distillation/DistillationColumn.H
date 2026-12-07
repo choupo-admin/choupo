@@ -104,6 +104,8 @@ Description
 
 namespace Choupo {
 
+namespace columnPublish { struct In; }
+
 class DistillationColumn : public UnitOperation
 {
 public:
@@ -209,6 +211,10 @@ private:
     int solveSimultaneous(const DictPtr& dict,
                           const ThermoPackage& thermo,
                           int verbosity);
+
+    //  C566 S16: the publication half of solveSimultaneous (ColumnPublish.cpp).
+    int publishSimultaneous(const DictPtr& dict, const ThermoPackage& thermo,
+                            int verbosity, const columnPublish::In& in);
 
     //  A DISTILLATE SPECIFIED BY RECOVERY RATHER THAN BY RATE.
     //
