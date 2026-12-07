@@ -38,7 +38,7 @@
         "no"
       ],
       "title": "Certify the published liquids",
-      "description": "Opt-in, information only (C550 S2c); see isothermalFlash. Default no.",
+      "description": "Opt-in, information only (C550 S2c). Prints, after the result, a stability verdict for each liquid the flash publishes: PROVEN STABLE, UNSTABLE (with the composition), UNDECIDED, or NOT CERTIFIABLE with its reason, each 'proven for the model and parameters as stored, at (T, P)'. It never changes the answer, the regime or the exit code. Default no.",
       "unit": "-"
     },
     "alphaRich": {
