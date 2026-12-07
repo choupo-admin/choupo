@@ -557,8 +557,10 @@ the outer driver.
 
 \subsection{The evaluation pool --- forked evaluations of a black box}\label{sec:outer-evaluation-pool}
 
-\noindent\emph{Status: the engine part is built (\file{EvaluationPool.\{H,cpp\}}); no dictionary key
-reaches it yet, so no case can use it.}
+\noindent\emph{Status: built (\file{EvaluationPool.\{H,cpp\}}); reached by the options
+\code{evaluationBlock}, \code{threads} and \code{evaluationCpuLimit} of \code{method mads}, of the
+finite-difference gradients of \code{method sqp} and \code{method interiorPoint}, and of the integer
+enumeration (see ``Which methods use the pool'' below).}
 
 \paragraph{Why a process and not a thread.}
 One evaluation of an optimiser runs the whole simulator, and the simulator keeps mutable
@@ -603,8 +605,31 @@ declared CPU limit trips at the same point on every machine (CPU time of a multi
 depends on its cap); and with no limit declared, a child that never ends blocks the run exactly
 as an endless evaluation does today.  The pool prints nothing to \code{stdout}.
 
-Source: \file{outerDriver/EvaluationPool.\{H,cpp\}}, \file{solver/ParallelFor.\{H,cpp\}}
-(\code{setThreadCap}), \file{solver/NewtonND.cpp} (\code{jacobianThreads}); design note
+\paragraph{Which methods use the pool.}
+The same three keys switch the pool on for four consumers; with none of them declared the run is
+today's, bit for bit.
+(1)~\code{mads}: the poll and the search points, in blocks (\S\ref{sec:mads-block}).
+(2)~\code{sqp} and \code{interiorPoint}: \emph{every} simulation of the run is a child's --- the
+base point, the noise probe, the line-search trials and the finite-difference points --- and the
+$n$ perturbed points of a forward gradient ($2n$ of a central one) go out as one block; the
+differences are formed by the same code from the records in list order, so the run is identical at
+any thread count.  Only the fallback side of a forward difference (taken after the first side
+failed) is a block of one.  The replay at the optimum that publishes the result stays in the
+parent.  \code{fdMode auto} keeps its noise state inside the SQP loop and is refused with the keys.
+(3)~The integer enumeration (a variable with \code{integer;} under \code{nelderMead}, \code{sqp} or
+\code{interiorPoint}): each integer value's whole inner problem is one child; the child captures what
+the inner run prints and returns it with the row, and the parent prints in the order of the values,
+so the \code{stdout} is the serial run's.  An inner problem never opens a pool of its own, and the
+best value's inner run is made once more in the parent to publish its result (a result object does
+not cross the pipe).  The per-value history file \code{integer\_point\_history.csv} is therefore the
+best value's, not the last one's.
+In every case a child's \code{jacobianThreads} after its simulation is returned in the record and the
+parent reports the largest on \code{stderr}: it must not exceed the per-child cap.  \code{nelderMead}
+without an integer variable and \code{bayesian} do not evaluate in the pool.
+
+Source: \file{outerDriver/EvaluationPool.\{H,cpp\}}, \file{outerDriver/OptimizationDriver.cpp},
+\file{outerDriver/OptimizationDriverIP.cpp}, \file{solver/SQP.cpp} (\code{fdResponseGradients}),
+\file{solver/ParallelFor.\{H,cpp\}} (\code{setThreadCap}), \file{solver/NewtonND.cpp} (\code{jacobianThreads}); design note
 \file{docs/design/c587-parallel-mads-and-analytic-units.md}, A.3.
 
 \subsection{Recycles and tear streams}

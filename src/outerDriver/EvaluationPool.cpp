@@ -104,6 +104,9 @@ std::string encode(const EvalRecord& r)
     putBytes(body, &fk, sizeof fk);
     putStr(body, r.cause);
     putStr(body, r.closureKey);
+    putStr(body, r.text);
+    const std::int32_t jt = r.jacobianThreads;
+    putBytes(body, &jt, sizeof jt);
     std::string out;
     putU64(out, body.size());
     out.append(body);
@@ -152,6 +155,10 @@ bool decode(const std::string& raw, EvalRecord& r)
     in.take(&fk, sizeof fk);
     r.cause = in.str();
     r.closureKey = in.str();
+    r.text = in.str();
+    std::int32_t jt = 0;
+    in.take(&jt, sizeof jt);
+    r.jacobianThreads = jt;
     if (in.bad) return false;
     r.ok = (flags & 1) != 0;
     r.closureUnpublished = (flags & 2) != 0;
@@ -344,6 +351,10 @@ bool enterScratch(const std::string& root, std::size_t index,
         r.ok = false;
         r.cause = "unknown exception in the evaluation";
     }
+    //  What the child's own Jacobian rule would use now, after the body has
+    //  solved: the parent reads the maximum over the records (a cap that did
+    //  not hold shows as a number above the per-child cap).
+    r.jacobianThreads = static_cast<int>(solver::jacobianThreads(1000));
     writeAll(wfd, encode(r));
     ::close(wfd);
     ::_exit(0);

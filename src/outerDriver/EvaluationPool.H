@@ -80,6 +80,10 @@ struct EvalRecord
     std::string cause;                      // empty when ok
     std::string closureKey;                 // the closure guard's key, when it fired
     bool        closureUnpublished = false; // the run publishes no closure
+    std::string text;                       // what the body would have printed (C587 S-A5: an
+                                            //   integer value's inner run, replayed in list order)
+    int         jacobianThreads = 0;        // set by the pool in the child: the thread count its
+                                            //   Jacobian rule gives AFTER the body (cap evidence)
     PoolOutcome outcome = PoolOutcome::Completed;   // set by the pool, not sent
 };
 

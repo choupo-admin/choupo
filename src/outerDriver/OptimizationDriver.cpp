@@ -334,10 +334,21 @@ OptimizationDriver::OptimizationDriver(const DictPtr& d)
         if (op->found("evaluationBlock") || op->found("threads")
             || op->found("evaluationCpuLimit"))
         {
-            if (method_ != Method::Mads)
+            //  C587 S-A5: the pool serves `mads`, the finite-difference
+            //  gradients of `sqp` / `interiorPoint` and the integer
+            //  enumeration of any method (an integer variable declared).
+            bool anyInt = false;
+            for (const auto& v : vars_) anyInt = anyInt || v.isInt;
+            const bool servesMethod = method_ == Method::Mads || method_ == Method::Sqp
+                                   || method_ == Method::InteriorPoint
+                                   || (anyInt && method_ == Method::NelderMead);
+            if (!servesMethod || (anyInt && method_ == Method::Bayesian))
                 throw std::runtime_error("OptimizationDriver: options.evaluationBlock,"
-                    " threads and evaluationCpuLimit are built for `method mads` only"
-                    " (the other methods do not evaluate in the pool yet)");
+                    " threads and evaluationCpuLimit serve `method mads`, the finite-"
+                    "difference gradients of `sqp` and `interiorPoint`, and the integer"
+                    " enumeration of `nelderMead`, `sqp` and `interiorPoint` (a variable"
+                    " with `integer;`); `nelderMead` without an integer variable and"
+                    " `bayesian` do not evaluate in the pool");
             if (op->found("evaluationBlock"))
             {
                 const scalar b = op->lookupScalar("evaluationBlock");
@@ -378,6 +389,12 @@ OptimizationDriver::OptimizationDriver(const DictPtr& d)
                 " must be 'forward', 'central' or 'auto' (got '" + m + "')");
         }
         if (op->found("ipTol")) ipTol_ = op->lookupScalar("ipTol");
+        bool anyIntVar = false;
+        for (const auto& v : vars_) anyIntVar = anyIntVar || v.isInt;
+        if (madsPool_ && fdAuto_ && !anyIntVar && method_ != Method::Mads)
+            throw std::runtime_error("OptimizationDriver: `fdMode auto` keeps its noise"
+                " state inside the SQP loop and is not evaluated in the pool; use"
+                " `fdMode forward` or `central` with evaluationBlock / threads");
     }
 
     // -----------------------------------------------------------------
@@ -1192,50 +1209,49 @@ int OptimizationDriver::runMads()
 //  the two gradient-based back-ends (sqp, interiorPoint): one evaluator, one
 //  set of refusals.
 // ---------------------------------------------------------------------------
-solver::SQPResponse OptimizationDriver::evaluateResponses(
+EvalRecord OptimizationDriver::responsesBody(
     const sVector& xs, const sVector& s,
     const std::vector<std::size_t>& eqIdx,
     const std::vector<std::size_t>& ineqIdx,
-    bool needPost, std::string& lastCause)
+    bool needPost)
 {
     const std::size_t n = vars_.size();
     const std::size_t nEq = eqIdx.size(), nIneq = ineqIdx.size();
     std::ostringstream sink;
-    ++ledger_.total;
-    solver::SQPResponse out;
-    out.h.assign(nEq, 0.0);
-    out.g.assign(nIneq, 0.0);
+    EvalRecord rec;
+    rec.c.assign(nEq + nIneq, 0.0);
 
     auto clone = Dictionary::fromFile(flowsheetDict_->sourceName());
     StreamOverrides ov;
-    std::vector<scalar> xUser(n);
     for (const auto& [fp, fv] : fixedVars_)
         if (fp.rfind("streams.", 0) == 0)
              ov.set(StreamOverrides::fromDictPath(fp), fv);
         else clone->setScalarAtPath(fp, fv);
     for (std::size_t i = 0; i < n; ++i)
     {
-        xUser[i] = xs[i] * s[i];
+        const scalar xUser = xs[i] * s[i];
         if (vars_[i].path.rfind("streams.", 0) == 0)
-            ov.set(StreamOverrides::fromDictPath(vars_[i].path), xUser[i]);
+            ov.set(StreamOverrides::fromDictPath(vars_[i].path), xUser);
         else
-            clone->setScalarAtPath(vars_[i].path, xUser[i]);
+            clone->setScalarAtPath(vars_[i].path, xUser);
     }
 
     //  `ok = false` on EVERY failure -- the simulator threw, the
     //  flowsheet did not converge, a response is not finite -- and the
     //  SQP treats it as C178 built (one-sided difference, line-search
-    //  rejection, a named stop).  Counted by cause, said with the point.
+    //  rejection, a named stop).  Counted by cause, said with the point
+    //  (by responsesAccount, in the parent).
     auto* coutBuf = std::cout.rdbuf(sink.rdbuf());
     auto* cerrBuf = std::cerr.rdbuf(sink.rdbuf());
     Fail kind = Fail::None;
     std::string cause;
+    bool unpublished = false;
     try
     {
         auto result = simulator_(clone, ov);
         cause = simulationFailure(result);
         if (!cause.empty()) kind = Fail::NotConverged;
-        else if (closureViolated(result, cause)) kind = Fail::Closure;
+        else if (closureViolated(result, cause, &unpublished)) kind = Fail::Closure;
         else
         {
             if (needPost)
@@ -1245,25 +1261,24 @@ solver::SQPResponse OptimizationDriver::evaluateResponses(
             }
             scalar f = extractObjective(result, objKind_, objPath_);
             // SQP always MINIMISES; flip for a maximise objective.
-            out.f = (objSense_ == Sense::Maximise) ? -f : f;
+            rec.f = (objSense_ == Sense::Maximise) ? -f : f;
 
             for (std::size_t e = 0; e < nEq; ++e)
             {
                 const auto& c = constraints_[eqIdx[e]];
                 const scalar resp = extractResponse(result, c.path, "constraint");
-                out.h[e] = (resp - c.rhs) / c.tol;     // tol-scaled equality
+                rec.c[e] = (resp - c.rhs) / c.tol;     // tol-scaled equality
             }
             for (std::size_t q = 0; q < nIneq; ++q)
             {
                 const auto& c = constraints_[ineqIdx[q]];
                 const scalar resp = extractResponse(result, c.path, "constraint");
-                out.g[q] = (c.op == Constraint::Op::AtMost) ? (resp - c.rhs)
-                                                            : (c.rhs - resp);
+                rec.c[nEq + q] = (c.op == Constraint::Op::AtMost) ? (resp - c.rhs)
+                                                                  : (c.rhs - resp);
             }
-            out.ok = std::isfinite(out.f);
-            for (scalar v : out.h) out.ok = out.ok && std::isfinite(v);
-            for (scalar v : out.g) out.ok = out.ok && std::isfinite(v);
-            if (!out.ok)
+            bool fin = std::isfinite(rec.f);
+            for (scalar v : rec.c) fin = fin && std::isfinite(v);
+            if (!fin)
             {
                 kind  = Fail::NonFinite;
                 cause = "the objective '" + objPath_ + "' or a constraint"
@@ -1278,14 +1293,116 @@ solver::SQPResponse OptimizationDriver::evaluateResponses(
     }
     std::cout.rdbuf(coutBuf);
     std::cerr.rdbuf(cerrBuf);
-    sink.str(""); sink.clear();
+    rec.ok       = (kind == Fail::None);
+    rec.failKind = static_cast<int>(kind);
+    rec.cause    = (kind == Fail::None) ? std::string() : cause;
+    if (kind == Fail::Closure) rec.closureKey = closureKeyLast_;
+    rec.closureUnpublished = unpublished;
+    return rec;
+}
+
+solver::SQPResponse OptimizationDriver::responsesAccount(
+    const EvalRecord& rec, const sVector& xs, const sVector& s,
+    std::size_t nEq, std::size_t nIneq, std::string& lastCause)
+{
+    ++ledger_.total;
+    solver::SQPResponse out;
+    out.h.assign(nEq, 0.0);
+    out.g.assign(nIneq, 0.0);
+    out.f = rec.f;
+    for (std::size_t e = 0; e < nEq && e < rec.c.size(); ++e) out.h[e] = rec.c[e];
+    for (std::size_t q = 0; q < nIneq && nEq + q < rec.c.size(); ++q)
+        out.g[q] = rec.c[nEq + q];
+    out.ok = rec.ok;
+    if (rec.closureUnpublished) sayClosureUnpublishedOnce();
+    Fail kind = static_cast<Fail>(rec.failKind);
+    if (rec.outcome == PoolOutcome::Crashed)  kind = Fail::Crashed;
+    if (rec.outcome == PoolOutcome::TimedOut) kind = Fail::TimedOut;
     if (kind != Fail::None)
     {
         out.ok = false;
-        lastCause = cause;
-        noteFailedEvaluation(kind, cause, xUser);
+        lastCause = rec.cause;
+        if (kind == Fail::Closure) closureKeyLast_ = rec.closureKey;
+        std::vector<scalar> xUser(xs.size());
+        for (std::size_t i = 0; i < xs.size(); ++i) xUser[i] = xs[i] * s[i];
+        noteFailedEvaluation(kind, rec.cause, xUser);
     }
     return out;
+}
+
+solver::SQPResponse OptimizationDriver::evaluateResponses(
+    const sVector& xs, const sVector& s,
+    const std::vector<std::size_t>& eqIdx,
+    const std::vector<std::size_t>& ineqIdx,
+    bool needPost, std::string& lastCause)
+{
+    const EvalRecord rec = responsesBody(xs, s, eqIdx, ineqIdx, needPost);
+    return responsesAccount(rec, xs, s, eqIdx.size(), ineqIdx.size(), lastCause);
+}
+
+std::vector<solver::SQPResponse> OptimizationDriver::evaluateResponsesPooled(
+    EvaluationPool& pool, const std::vector<sVector>& xss, const sVector& s,
+    const std::vector<std::size_t>& eqIdx, const std::vector<std::size_t>& ineqIdx,
+    bool needPost, std::string& lastCause)
+{
+    std::vector<solver::SQPResponse> out;
+    if (xss.empty()) return out;
+    const auto recs = pool.run(xss, [&](const sVector& x)
+                               { return responsesBody(x, s, eqIdx, ineqIdx, needPost); });
+    if (pool.forks()) EvaluationPool::noteRemotePasses(xss.size());
+    noteChildThreads(recs);
+    for (std::size_t k = 0; k < xss.size(); ++k)
+        out.push_back(responsesAccount(recs[k], xss[k], s, eqIdx.size(), ineqIdx.size(),
+                                       lastCause));
+    return out;
+}
+
+void OptimizationDriver::noteChildThreads(const std::vector<EvalRecord>& recs)
+{
+    for (const auto& r : recs)
+        childJacobianThreadsMax_ = std::max(childJacobianThreadsMax_, r.jacobianThreads);
+}
+
+std::unique_ptr<EvaluationPool> OptimizationDriver::makeOuterPool(const std::string& who,
+                                                                   std::size_t naturalBlock)
+{
+    if (EvaluationPool::hostBinary() != "choupoSolve")
+        throw std::runtime_error("OptimizationDriver: options.evaluationBlock /"
+            " threads (the evaluation pool) are refused outside choupoSolve (host"
+            " here: '" + (EvaluationPool::hostBinary().empty()
+                            ? std::string("unset") : EvaluationPool::hostBinary())
+            + "'): the time-integrated binaries write instants by default and have"
+              " no inventory of the files an evaluation opens yet");
+    if (EvaluationPool::hostWritesInstants())
+        throw std::runtime_error("OptimizationDriver: the evaluation pool with"
+            " controlDict `solutionControl { write true; }` is refused: every"
+            " evaluation would write the same instants");
+    naturalBlock = std::max<std::size_t>(1, naturalBlock);
+    const std::size_t machine = solver::workerThreads(0, 1024, who);
+    std::size_t th;
+    if (madsThreads_ > 0)
+        th = solver::workerThreads(static_cast<std::size_t>(madsThreads_),
+                                   static_cast<std::size_t>(madsThreads_), who);
+    else if (madsBlock_ > 1 || naturalBlock > 1)
+        th = std::min<std::size_t>({std::max<std::size_t>(naturalBlock,
+                                        static_cast<std::size_t>(madsBlock_)), 4,
+                solver::workerThreads(0, naturalBlock, who)});
+    else th = 1;
+    EvaluationPool::Options po;
+    po.threads         = th;
+    po.childThreadCap  = std::max<std::size_t>(1, machine / th);
+    po.cpuLimitSeconds = madsCpuLimit_;
+    po.who             = who;
+    poolChildCap_      = po.childThreadCap;
+    auto pool = std::make_unique<EvaluationPool>(po);
+    EvaluationPool::selfCheck();
+    std::cerr << "[evaluation pool] " << who << ": " << pool->describe()
+              << ", per-child thread cap " << po.childThreadCap
+              << (madsCpuLimit_ > 0.0 ? ""
+                    : "; no evaluationCpuLimit declared: an evaluation that never"
+                      " ends blocks the run, as it does without the pool")
+              << "\n";
+    return pool;
 }
 
 int OptimizationDriver::runSqp()
@@ -1415,8 +1532,19 @@ int OptimizationDriver::runSqp()
     // ----------------------------------------------------------------------
     std::string lastCause;     // of the most recent failed evaluation
 
+    //  C587 S-A5: with `evaluationBlock` / `threads` EVERY simulation of the
+    //  run is a forked child's -- the base point, the noise probe, the line
+    //  search and the finite-difference points (one block per gradient).
+    std::unique_ptr<EvaluationPool> pool;
+    if (madsPool_) pool = makeOuterPool("sqp", fdCentral_ ? 2 * n : n);
+
     auto evaluateAll = [&](const sVector& xs) -> solver::SQPResponse
-    { return evaluateResponses(xs, s, eqIdx, ineqIdx, needPost, lastCause); };
+    {
+        if (pool)
+            return evaluateResponsesPooled(*pool, {xs}, s, eqIdx, ineqIdx, needPost,
+                                           lastCause)[0];
+        return evaluateResponses(xs, s, eqIdx, ineqIdx, needPost, lastCause);
+    };
 
     // The constraint VALUE in user terms (for the trace; un-flips equality
     // scaling so the student sees the physical residual).
@@ -1554,7 +1682,13 @@ int OptimizationDriver::runSqp()
             << "," << t.kktCompl << "," << t.mu << "," << t.alpha << "\n";
     };
 
+    if (pool)
+        o.evalBlock = [&](const std::vector<sVector>& pts)
+        { return evaluateResponsesPooled(*pool, pts, s, eqIdx, ineqIdx, needPost, lastCause); };
     auto R = solver::sqp(evaluateAll, x0, lo, hi, nEq, nIneq, o);
+    if (pool)
+        std::cerr << "[evaluation pool] sqp: largest jacobianThreads seen inside a child "
+                  << childJacobianThreadsMax_ << " (per-child cap " << poolChildCap_ << ")\n";
     csv.close();
 
     // ----------------------------------------------------------------------
@@ -1965,6 +2099,132 @@ int OptimizationDriver::runIntegerEnumeration()
     std::unique_ptr<OptimizationDriver> best;
     long bestV = lo;
 
+    //  Builds the inner driver of one integer value (the value BAKED in).
+    auto makeInner = [&](long v)
+    {
+        auto drv = std::make_unique<OptimizationDriver>(outerDict_);
+        drv->setSimulator(simulator_);
+        drv->setFlowsheetDict(flowsheetDict_);
+        if (postDict_) drv->setPostDict(postDict_);
+        for (const auto& [fp, fv] : fixedVars_) drv->fixVariable(fp, fv);
+        drv->fixVariable(iv.path, static_cast<scalar>(v));
+        drv->suppressResultJson();
+        drv->setReportFile("integer_point_history.csv");
+        return drv;
+    };
+
+    if (madsPool_)
+    {
+        //  C587 S-A5: each value's inner problem in a child of the pool.  The
+        //  child captures what the inner run prints and returns it with the
+        //  row; the parent prints in list order, so the stdout is the serial
+        //  run's.  An inner driver never opens a pool of its own.
+        const std::size_t nValues = static_cast<std::size_t>(hi - lo + 1);
+        auto pool = makeOuterPool("integer enumeration", nValues);
+        std::vector<sVector> xs;
+        for (long v = lo; v <= hi; ++v) xs.push_back(sVector{static_cast<scalar>(v)});
+        const auto recs = pool->run(xs, [&](const sVector& xv) -> EvalRecord
+        {
+            const long v = std::lround(xv[0]);
+            EvalRecord rec;
+            std::ostringstream sink;
+            auto* coutBuf = std::cout.rdbuf(sink.rdbuf());
+            std::unique_ptr<OptimizationDriver> drv;
+            try
+            {
+                drv = makeInner(v);
+                drv->disablePool();
+                drv->run();
+            }
+            catch (const std::exception& e)
+            {
+                std::cout << "  [enumeration] " << iv.path << " = " << v
+                          << " FAILED (" << e.what() << ")\n";
+            }
+            std::cout.rdbuf(coutBuf);
+            rec.ok   = true;
+            rec.f    = drv ? drv->solutionF() : std::numeric_limits<scalar>::quiet_NaN();
+            EvaluationLedger L;
+            if (drv) L = drv->evaluations();
+            rec.c = { drv && drv->solutionConverged() ? 1.0 : 0.0,
+                      drv && drv->solutionFeasible()  ? 1.0 : 0.0,
+                      static_cast<scalar>(L.total), static_cast<scalar>(L.notConverged),
+                      static_cast<scalar>(L.threw), static_cast<scalar>(L.nonFinite),
+                      static_cast<scalar>(L.closure), static_cast<scalar>(L.crashed),
+                      static_cast<scalar>(L.timedOut) };
+            rec.text = sink.str();
+            return rec;
+        });
+        if (pool->forks()) EvaluationPool::noteRemotePasses(nValues);
+        noteChildThreads(recs);
+        scalar bestF = 0.0;
+        bool haveBest = false;
+        for (long v = lo; v <= hi; ++v)
+        {
+            const EvalRecord& rec = recs[static_cast<std::size_t>(v - lo)];
+            std::cout << "\n---- " << iv.path << " = " << v << " ----\n";
+            Row r{v, std::numeric_limits<scalar>::quiet_NaN(), false, false};
+            if (rec.outcome != PoolOutcome::Completed || rec.c.size() != 9)
+            {
+                std::cout << "  [enumeration] " << iv.path << " = " << v << " FAILED ("
+                          << (rec.cause.empty() ? "the evaluation did not return a record"
+                                                : rec.cause) << ")\n";
+                ++ledger_.total;
+                if (rec.outcome == PoolOutcome::TimedOut) ++ledger_.timedOut;
+                else                                      ++ledger_.crashed;
+            }
+            else
+            {
+                std::cout << rec.text;
+                r.f = rec.f; r.conv = rec.c[0] != 0.0; r.feas = rec.c[1] != 0.0;
+                EvaluationLedger L;
+                L.total = static_cast<int>(rec.c[2]); L.notConverged = static_cast<int>(rec.c[3]);
+                L.threw = static_cast<int>(rec.c[4]); L.nonFinite = static_cast<int>(rec.c[5]);
+                L.closure = static_cast<int>(rec.c[6]); L.crashed = static_cast<int>(rec.c[7]);
+                L.timedOut = static_cast<int>(rec.c[8]);
+                ledger_.add(L);
+            }
+            rows.push_back(r);
+            csv << v << "," << r.f << "," << (r.conv ? 1 : 0)
+                << "," << (r.feas ? 1 : 0) << "\n";
+            if (r.conv && r.feas)
+            {
+                const bool better = !haveBest
+                    || (objSense_ == Sense::Minimise ? r.f < bestF : r.f > bestF);
+                if (better) { bestF = r.f; bestV = v; haveBest = true; }
+            }
+        }
+        //  The published result is the best value's inner run, made again in
+        //  THIS process with its output discarded (a result object cannot cross
+        //  the pipe); the child's own run is the one printed above.
+        if (haveBest)
+        {
+            std::ostringstream discard;
+            auto* coutBuf = std::cout.rdbuf(discard.rdbuf());
+            auto* cerrBuf = std::cerr.rdbuf(discard.rdbuf());
+            try
+            {
+                best = makeInner(bestV);
+                best->disablePool();
+                best->run();
+            }
+            catch (...)
+            {
+                std::cout.rdbuf(coutBuf);
+                std::cerr.rdbuf(cerrBuf);
+                throw;
+            }
+            std::cout.rdbuf(coutBuf);
+            std::cerr.rdbuf(cerrBuf);
+            std::cerr << "[evaluation pool] integer enumeration: the best value's inner run"
+                         " was made once more in the parent to publish its result"
+                         " (largest jacobianThreads seen inside a child "
+                      << childJacobianThreadsMax_ << ", per-child cap " << poolChildCap_
+                      << ")\n";
+        }
+    }
+    else
+    {
     for (long v = lo; v <= hi; ++v)
     {
         std::cout << "\n---- " << iv.path << " = " << v << " ----\n";
@@ -2008,6 +2268,7 @@ int OptimizationDriver::runIntegerEnumeration()
                                                  : r.f > best->solutionF());
             if (better) { best = std::move(drv); bestV = v; }
         }
+    }
     }
     csv.close();
 

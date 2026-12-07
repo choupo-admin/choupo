@@ -298,7 +298,7 @@ what was read and every deviation).  Same `variables`, `objective` and
   — `tolX` is the final poll size as a fraction of each variable's range; `seed` is the
   Halton index offset of the poll directions (same seed, same run); a repeated point is
   not re-simulated (cache) and not counted.
-* PARALLEL EVALUATION (C587, opt-in, `choupoSolve` only, `method mads` only):
+* PARALLEL EVALUATION (C587, opt-in, `choupoSolve` only, `method mads`, and see the next item for the others):
   `options { evaluationBlock 4; threads 4; evaluationCpuLimit 0; }`.  No key: today's run,
   bit for bit.  `evaluationBlock b` hands the poll to the evaluator in blocks of `b` points
   (records classified in list order); `threads` forks that many child processes at once
@@ -307,8 +307,17 @@ what was read and every deviation).  Same `variables`, `objective` and
   point).  For a fixed `b`, the history and stdout are identical at any `threads` and with
   `CHOUPO_EVALUATION_POOL=serial`; `b = 1` through the pool equals the run without keys; a
   different `b > 1` is a different search.  Refused outside `choupoSolve`, with
-  `solutionControl { write true; }`, and under any other method.  Measured on the cheap
+  `solutionControl { write true; }`, and under `bayesian` or a `nelderMead` with no integer variable.  Measured on the cheap
   `optim07` the pool is SLOWER (whole run 1.66 s against 0.54 s for 126 simulations, about 13 ms against 4 ms per evaluation, machine loaded): it pays when one evaluation costs far more (a recycle flowsheet: witness `tutorials/steady/optimisation/optim11_mads_parallel_recycle`, 0.3 s per simulation, block 4 at 4 threads 22 % faster than at 1 thread in the case header's table).  A child writes NOTHING to the case directory: it runs in a scratch directory of links to the case, so the report files of an evaluation land in a scratch `reports/` that the parent removes.  Theory Guide `sec:mads-block`, `sec:outer-evaluation-pool`.
+* THE POOL FOR THE OTHER METHODS (C587 S-A5, same keys, `choupoSolve` only): under `method sqp` or
+  `interiorPoint` EVERY simulation is a forked child's (base point, noise probe, line search) and the
+  `n` perturbed points of a forward gradient (`2n` central) go out as one block; the run is identical
+  at any `threads`; `fdMode auto` is refused with the keys.  With an `integer;` variable (any of
+  `nelderMead`, `sqp`, `interiorPoint`) each integer value's inner problem is one child, the child's
+  printed text is replayed in the order of the values (stdout = the serial run's), no nested pool, and
+  the best value is re-run once in the parent to publish its result.  `nelderMead` without an
+  integer and `bayesian` refuse the keys.  The largest per-child `jacobianThreads` goes to stderr.
+  Theory Guide `sec:outer-evaluation-pool`.
 * SEARCH STEP (C587 A.5, opt-in, `method mads` only): `options { search speculative; }` tries,
   before the poll, one point further along the last dominating step (on the current mesh,
   integers stay integers); if it dominates, the poll is skipped.  Default `none`: no number
