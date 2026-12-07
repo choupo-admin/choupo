@@ -1151,7 +1151,7 @@ LESSON_ABSENCE_UNCLASSIFIED = {
     "gui/src/ui/methods/BreakthroughTool.tsx": 2,
     "gui/src/ui/methods/BundTool.tsx": 1,
     "gui/src/ui/methods/CampaignPlanTool.tsx": 1,
-    "gui/src/ui/methods/CaseAssemblyTool.tsx": 8,
+    "gui/src/ui/methods/CaseAssemblyTool.tsx": 9,  # +1 07-12: the run label { failure: "...refused..." } of the lote-8 publish fix, a code string, not a claim
     "gui/src/ui/methods/ColumnControlTool.tsx": 4,
     "gui/src/ui/methods/CorrelationSimplicityTool.tsx": 1,
     "gui/src/ui/methods/DatabaseToParametersTool.tsx": 5,
@@ -1180,7 +1180,7 @@ LESSON_ABSENCE_UNCLASSIFIED = {
     "gui/src/ui/methods/RunLogTool.tsx": 6,
     "gui/src/ui/methods/SourWaterTool.tsx": 1,
     "gui/src/ui/methods/StandardStateTool.tsx": 1,
-    "gui/src/ui/methods/TearStreamsTool.tsx": 2,
+    "gui/src/ui/methods/TearStreamsTool.tsx": 3,  # +1 07-12: the run label { failure: "...refused by name" } of the lote-8 publish fix, a code string, not a claim
     "gui/src/ui/methods/TreeOfChemistryTool.tsx": 1,
     "gui/src/ui/methods/VanHeerdenTool.tsx": 1,
     "gui/src/ui/methods/WegsteinCobweb.tsx": 1,
