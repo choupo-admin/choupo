@@ -27,10 +27,10 @@ License
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  Physics held by recomputation (route-screening page): the conversion the
-  page states for the Gibbs reactor is recomputed from the witness's own
-  golden rows.  A quarter of the methane burns; one half is the outlet MOLE
-  FRACTION of methane.
+  Physics held by recomputation (route-screening chapter): the conversion the
+  chapter states for the Gibbs reactor is recomputed from the witness's own
+  golden rows.  At most a quarter of the methane burns (oxygen limits); one
+  half is the outlet MOLE FRACTION of methane, a different quantity.
 \*---------------------------------------------------------------------------*/
 
 import { readFileSync } from "node:fs";
@@ -63,8 +63,10 @@ describe("route screening: Gibbs conversion of methane", () => {
     // CH4 + 2 O2 -> CO2 + 2 H2O: the oxygen burns half its moles of methane.
     expect(conversion).toBeCloseTo((feedO2 / 2) / feedCH4, 2);
     expect(golden("gibbsC", "y_CH4")).toBeCloseTo(0.5, 2);
-    const text = prose(SCREEN_SECTIONS.map((s) => s.body).join(" "));
-    expect(text).toContain("A quarter of the methane burns");
+    const six = SCREEN_SECTIONS.find((s) => s.n === 6)!;
+    const text = prose(six.body);
+    expect(text).toContain("at most a quarter of the methane burns");
     expect(text).not.toContain("Half the methane");
+    expect(six.derivation!.some((d) => (d.eq ?? "").includes("X_\\mathrm{max}"))).toBe(true);
   });
 });
