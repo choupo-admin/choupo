@@ -39214,8 +39214,16 @@ declaration, and the rung does not apply to it.
 \emph{Why it is kept.}  With the reaction off, a product that no feed carries
 sits exactly on $x_i=0$ on every stage.  That is a face of the box, and a rule
 that keeps the iterate inside the box shortens every step that points through
-the face: the bounded search was measured to stall there on the esterification
-column, and the unconverged iterate then seeded phase~2, which failed.  Phase~1
+the face.  Measured 2026-12-07 on the three shipped columns the rung serves,
+phase~1 run both ways from the same seed: on the methyl-acetate column
+(\code{column05}) the bounded search stops \emph{not converged} at
+$\|F\|=1.07$ after 70 iterations where the legacy search converges in 8
+($\|F\|=3.2\times10^{-11}$); on the two MTBE columns (\code{column19},
+\code{column20}) the bounded search converges, in 17 and 16 iterations against
+7 and 7.  In all three the phases that follow reach the same column (published
+profiles within $1.1\times10^{-10}$ relative on \code{column05}, within
+$10^{-11}$ on the other two), but on \code{column05} only from an unconverged
+seed and behind a solver warning.  Phase~1
 is only a seed --- its answer is never published --- so it takes the search that
 may step through the face, and phase~2, where the seeding of the quotient lifts
 every species off zero, takes the bounded contract.  The alternative, retiring

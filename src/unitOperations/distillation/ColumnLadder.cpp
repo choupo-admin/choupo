@@ -168,6 +168,11 @@ solver::NDResult catalystContinuation(const std::function<void(scalar)>& setScal
     return res;
 }
 
+//  THE RUNG "reaction-off seed" (C566 S10; scope and contract in ColumnLadder.H).
+//  Measured 2026-12-07, phase 1 on the bounded Newton instead (an uncommitted probe):
+//  column05 stops NOT converged at |F| = 1.07 after 70 iterations (legacy: 8, 3.2e-11);
+//  column19 and column20 converge in 17 and 16 iterations (legacy: 7 and 7).  The later
+//  phases reach the same column (1.1e-10 relative on column05, 1e-11 on the others).
 const char* const kReactionOffSeedRung = "reaction-off seed";
 
 bool reactionOffSeedApplies(bool hasReactionBlock, bool newtonBounded)
