@@ -2973,7 +2973,8 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     columnPhasePolicy::Policy  phasePolicy(columnPhasePolicy::setChangeBudget, 1);
     columnPhasePolicy::Outcome phaseOutcome;                // the last problem's outcome (the hand-off reads it)
     bool                       phasePolicyRan = false;
-    std::vector<solver::StabilityResult> phaseVerdict;      // per stage; empty unless the policy ACCEPTED
+    std::vector<solver::StabilityResult>& phaseVerdict = phaseVerdict_;   // per stage; empty unless the policy ACCEPTED
+    phaseVerdict.clear();
     std::vector<char>          phaseExplicitAtConverged;    // the explicit-liquid choice of the last converged round
     auto runPhasePolicy = [&](const std::string& problemName, const std::string& modelName, std::size_t mvB,
                               const solver::NDOptions& obase,
@@ -4646,6 +4647,7 @@ int DistillationColumn::solve(const DictPtr& dict,
                               int verbosity)
 {
     int rc = 0;
+    phaseVerdict_.clear();           // C566 S12: the policy that accepts this solve sets it
     parts_ = ColumnParts{};          // C589: streams are re-published by the path that solves
     {
         auto od0 = dict->subDict("operation");
@@ -4700,7 +4702,7 @@ int DistillationColumn::solve(const DictPtr& dict,
     //  The phase policy's last verdict on an accepted state IS the published one: the check prints it
     //  and does not re-derive it (C566 S12).
     if (columnLiquidStability::check(dict->name(), thermo, P / 1.0e5, profile_, kpis_,
-                                     phaseVerdict.empty() ? nullptr : &phaseVerdict) != 0)
+                                     phaseVerdict_.empty() ? nullptr : &phaseVerdict_) != 0)
         return 1;
     if (!produced_.empty() && readCondenserType(operDict, dict->name(), 0) == CondenserType::decanter
         && columnDecanter::checkDistillate(dict->name(), thermo,
