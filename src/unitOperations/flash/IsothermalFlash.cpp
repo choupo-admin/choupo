@@ -2054,6 +2054,15 @@ IsothermalFlash::solveCore(const FlashInput&    in,
                 //  the vapour as the trial phase over the pair (alpha read)
                 ++seqGammaOther;
                 const auto gX = thermo.phase(pAlpha).activityCoefficients(in.T, ll.xA);
+                //  A present component absent from the alpha liquid has no
+                //  liquid-liquid K (xB / xA is undefined, not large): the
+                //  LL-first route is refused by name and VL first is tried.
+                for (std::size_t i : act)
+                    if (!(ll.xA[i] > 0.0))
+                    { whyLL = "'" + thermo.comp(i).name() + "' is absent from"
+                              " the alpha liquid of the feed's split, so its"
+                              " liquid-liquid K is undefined"; break; }
+                if (!whyLL.empty()) break;
                 sVector yI(n, 0.0), KV(n, 1.0), KB(n, 1.0);
                 scalar sI = 0.0, sK = 0.0;
                 for (std::size_t i : act)
@@ -2063,7 +2072,7 @@ IsothermalFlash::solveCore(const FlashInput&    in,
                 for (std::size_t i : act)
                 {
                     KV[i] = gX[i] * std::exp(-lnPoverPsat[i] - lpI[i]);
-                    KB[i] = ll.xB[i] / std::max<scalar>(ll.xA[i], 1.0e-300);
+                    KB[i] = ll.xB[i] / ll.xA[i];   // xA > 0: checked above
                     sK += ll.xA[i] * KV[i];
                 }
                 if (!(sK > 1.0 + 1.0e-8))
