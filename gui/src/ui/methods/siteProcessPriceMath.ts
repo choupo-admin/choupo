@@ -131,15 +131,15 @@ export function matrixStart(): { sites: string[]; criteria: Criterion[] } {
   };
 }
 
-/** the prompts: what to declare, with no number attached to any of them. */
+/** the criteria to declare, each with what is declared and no number attached to it. */
 export const SITE_PROMPTS: readonly { name: string; ask: string }[] = [
-  { name: "Raw-material and customer proximity", ask: "How far, by what route, and what does moving each tonne cost you?" },
-  { name: "Utilities availability and price", ask: "Which utilities does the process need, and can the site deliver them at the duty and the price?" },
-  { name: "Labour qualification and cost", ask: "Can the site staff the crew of the running-cost page, with the qualifications the plant needs?" },
-  { name: "Transport access", ask: "Road, rail, port, pipeline: which does the product and the feed need?" },
-  { name: "Climate", ask: "Cooling-water temperature, freezing, wind and flooding: which of them touch a design variable?" },
-  { name: "Incentives", ask: "Which grants, tax terms or zones apply, for how long, and under what conditions? Declare them with their source." },
-  { name: "Land", ask: "Is there room to build, to expand and to keep the distances of the layout page?" },
+  { name: "Raw-material and customer proximity", ask: "The distance and route to each source and each customer, and the cost of moving one tonne over it." },
+  { name: "Utilities availability and price", ask: "The utilities the process needs, and the duty and the price at which the site delivers each." },
+  { name: "Labour qualification and cost", ask: "The crew of the running-cost chapter, with the qualifications the plant needs, staffed at the cost of the site." },
+  { name: "Transport access", ask: "The road, rail, port or pipeline that the product and the feed use." },
+  { name: "Climate", ask: "Cooling-water temperature, freezing, wind and flooding, each wherever it touches a design variable." },
+  { name: "Incentives", ask: "The grants, tax terms or zones that apply, for how long and under what conditions, each declared with its source." },
+  { name: "Land", ask: "The room to build, to expand and to keep the distances of the layout chapter." },
 ];
 
 // ---- 2. a patent example as a per-kg basis ---------------------------------
@@ -215,14 +215,14 @@ export function patentBasis(e: PatentExample): PatentBasis | null {
   };
 }
 
-/** the search method as a checklist: the order is the method. */
+/** the search method as an ordered list: the order is the method. */
 export const PATENT_CHECKLIST: readonly { id: string; text: string }[] = [
-  { id: "encyclopedia", text: "Start from the patents cited in an encyclopedia entry on the product or its class." },
-  { id: "owner", text: "Group what you find by owner: a company that makes the product is not a company that wrote one example." },
-  { id: "scale", text: "Separate the industrial examples from the laboratory-scale ones, by the batch size the example states." },
-  { id: "examples", text: "Read the Examples section for temperatures, pressures, times and yields, and copy each with its example number." },
-  { id: "route", text: "Check that the patent covers the WHOLE route, from your raw material to the product you sell, or name the steps it leaves out." },
-  { id: "status", text: "Look up each patent's legal status in the register of the patent office concerned; this page cannot, and a status is not a freedom-to-operate opinion." },
+  { id: "encyclopedia", text: "The starting set is the patents cited in an encyclopedia entry on the product or its class." },
+  { id: "owner", text: "The patents are grouped by owner: a company that makes the product differs from a company that wrote one example." },
+  { id: "scale", text: "Industrial examples are separated from laboratory-scale ones by the batch size each example states." },
+  { id: "examples", text: "The Examples section gives temperatures, pressures, times and yields, each copied with its example number." },
+  { id: "route", text: "One patent covers the whole route from the raw material to the product sold, or the steps it leaves out are named." },
+  { id: "status", text: "The legal status of each patent is read in the register of the patent office concerned; a status is not a freedom-to-operate opinion." },
 ];
 
 // ---- 3. the margin chain ----------------------------------------------------
@@ -240,8 +240,8 @@ export type StageKind = "onSelling" | "onCost" | "taxAdded" | "fixed";
 export interface Stage { name: string; kind: StageKind; value: number }
 
 export function stagesStart(): Stage[] {
-  // ILLUSTRATION: round numbers, no market's.  Read the regulation of your
-  // market and declare each stage with its source.
+  // ILLUSTRATION: round numbers, no market's.  The regulation of the market
+  // is read and each stage declared with its source.
   return [
     { name: "Tax on the shelf price", kind: "taxAdded", value: 0.10 },
     { name: "Pharmacy", kind: "onSelling", value: 0.20 },
@@ -302,4 +302,78 @@ export function stageProblem(s: Stage): string | null {
   if (s.kind !== "fixed" && s.value < 0) return "a rate cannot be negative";
   if (s.kind === "onSelling" && s.value >= 1) return "a share of the selling price must be below 100 %";
   return null;
+}
+
+
+// ---- 4. what the engine published, read for the worked examples -------------
+//
+//  The engine computes none of the three calculations above; it computes the
+//  quantities they are set beside: the mass balance of a tablet plant (the
+//  process mass intensity of the whole flowsheet), the batch plan (cycle times
+//  and the lot), and the price the case declares for the product (the
+//  ex-factory price).  These functions only READ those published numbers and
+//  apply this file's own relations to them.
+
+/** the part of a published stream this file reads. */
+export interface PublishedStream {
+  name: string;
+  role: string;
+  observed?: boolean;
+  /** overall mass flow, kg/s */
+  F_mass?: number;
+  /** overall mole fractions */
+  composition: { [component: string]: number };
+}
+
+export interface EngineMassBasis {
+  /** feeds that cross the boundary and are not air, kg per hour */
+  feeds: { name: string; kgPerH: number; water: boolean }[];
+  /** product stream, kg per hour of the balance */
+  productKgPerH: number;
+  totalIn: number;
+  waterIn: number;
+  /** process mass intensity of the flowsheet, water counted */
+  pmi: number;
+  eFactor: number;
+  /** the same with the water of the feeds left out of the charge */
+  pmiDry: number;
+}
+
+const isAir = (s: PublishedStream): boolean => (s.composition["N2"] ?? 0) + (s.composition["O2"] ?? 0) > 0.5;
+const isWater = (s: PublishedStream): boolean => (s.composition["water"] ?? 0) > 0.999;
+
+/**
+ * PMI of a published balance: the boundary feeds other than air, over the
+ * stream whose role is "product".  Null where no product mass is published.
+ */
+export function engineMassBasis(streams: readonly PublishedStream[], product: string): EngineMassBasis | null {
+  const prod = streams.find((s) => s.name === product && s.role === "product");
+  if (!prod || !(prod.F_mass !== undefined && prod.F_mass > 0)) return null;
+  const feeds = streams
+    .filter((s) => s.role === "feed" && !s.observed && !isAir(s) && (s.F_mass ?? 0) > 0)
+    .map((s) => ({ name: s.name, kgPerH: 3600 * (s.F_mass ?? 0), water: isWater(s) }));
+  if (feeds.length === 0) return null;
+  const productKgPerH = 3600 * prod.F_mass;
+  const totalIn = feeds.reduce((a, f) => a + f.kgPerH, 0);
+  const waterIn = feeds.filter((f) => f.water).reduce((a, f) => a + f.kgPerH, 0);
+  return {
+    feeds, productKgPerH, totalIn, waterIn,
+    pmi: totalIn / productKgPerH, eFactor: (totalIn - productKgPerH) / productKgPerH,
+    pmiDry: (totalIn - waterIn) / productKgPerH,
+  };
+}
+
+/** the ex-factory price of one dosage unit: the declared price per kg times the unit mass (kg). */
+export function pricePerUnit(pricePerKg: number, unitMassKg: number): number {
+  return pricePerKg * unitMassKg;
+}
+
+/** the engine's lot as the target batch of this file's scale factor: f = lot / balance basis. */
+export function lotScale(lotKg: number, balanceKgPerH: number): number {
+  return balanceKgPerH > 0 ? lotKg / balanceKgPerH : NaN;
+}
+
+/** product per hour of a cycle: lot over the whole cycle, and over the process time alone (the engine's printed rate). */
+export function lotRates(lotKg: number, cycleH: number, processH: number): { overCycle: number; overProcess: number } {
+  return { overCycle: cycleH > 0 ? lotKg / cycleH : NaN, overProcess: processH > 0 ? lotKg / processH : NaN };
 }

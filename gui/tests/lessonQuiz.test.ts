@@ -451,6 +451,7 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "site-process-price": {
     quiz: SITE_PROCESS_PRICE_QUIZ, quizName: "SITE_PROCESS_PRICE_QUIZ", lesson: SITE_PROCESS_PRICE_STEPS, lessonName: "SITE_PROCESS_PRICE_STEPS",
     file: "src/ui/methods/SiteProcessPriceTool.tsx", tool: SiteProcessPriceTool,
+    maxQuestions: { n: 10, why: "C535 handbook chapter: the six questions of the earlier page keep their ids, four numerical problems (crossing weight, yield, cycle and scale, shelf price) are added with their answers" },
   },
   "demand-forecast": {
     quiz: DEMAND_QUIZ, quizName: "DEMAND_QUIZ", lesson: DEMAND_STEPS, lessonName: "DEMAND_STEPS",
