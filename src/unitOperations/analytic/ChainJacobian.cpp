@@ -28,6 +28,9 @@ License
 
 #include "unitOperations/analytic/ChainJacobian.H"
 
+#include <map>
+#include <memory>
+
 namespace Choupo::analytic
 {
 

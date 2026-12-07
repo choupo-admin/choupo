@@ -32,6 +32,7 @@ License
 
 #include <cmath>
 #include <iomanip>
+#include <memory>
 #include <iostream>
 #include <stdexcept>
 

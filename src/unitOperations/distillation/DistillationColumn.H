@@ -99,6 +99,7 @@ Description
 #include "ColumnDecanter.H"
 
 #include <map>
+#include <memory>
 #include <string>
 #include <vector>
 

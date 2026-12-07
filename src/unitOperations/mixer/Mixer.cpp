@@ -37,6 +37,7 @@ License
 
 #include <cmath>
 #include <iomanip>
+#include <memory>
 #include <sstream>
 #include <iostream>
 #include <limits>

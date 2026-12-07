@@ -78,6 +78,7 @@ Description
 #include <deque>
 #include <fstream>
 #include <functional>
+#include <memory>
 #include <iomanip>
 #include <iostream>
 #include <sstream>
