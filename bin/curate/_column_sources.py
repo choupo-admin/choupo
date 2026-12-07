@@ -37,6 +37,7 @@ COLUMN_FILES = [
     "ColumnResidual.cpp",
     "ColumnLadder.cpp",
     "ColumnJacobian.cpp",
+    "ColumnPublish.cpp",     # C566 S16: the publication half of solveSimultaneous
 ]
 
 
