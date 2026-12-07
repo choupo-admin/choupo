@@ -29,6 +29,8 @@ License
 //  C566 S3: moved VERBATIM out of DistillationColumn.cpp; the shared declarations are in ColumnInternal.H.
 
 #include "unitOperations/distillation/ColumnInternal.H"
+#include <sstream>
+#include <iomanip>
 
 namespace Choupo
 {

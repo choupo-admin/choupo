@@ -49096,7 +49096,7 @@ $o(s,d)$ with their derivative entries.  A view belongs to one solved
 \end{equation}
 with $J_s=\partial r/\partial s$, $J_a=\partial r/\partial a$,
 $J_d=\partial r/\partial d$, and $G_s=\partial o/\partial s$,
-$G_d=\partial o/\partial d$.  One dense LU factorisation of $J_s$ and one
+$G_d=\partial o/\partial d$.  This is the implicit-function theorem applied to the converged residual; the Jacobian notation is that of the Newton method in Biegler, Grossmann and Westerberg (\cite{BieglerGrossmannWesterberg1997}, pp.~255--256), and no further source is claimed for the interface itself, which is Choupo's own (design: \code{docs/design/c587-parallel-mads-and-analytic-units.md}).  One dense LU factorisation of $J_s$ and one
 back-substitution per Inlet or Design column.  The sensitivities are exact
 only to the accuracy of the derivative of each block, which the view declares
 column by column (analytic or finite difference).

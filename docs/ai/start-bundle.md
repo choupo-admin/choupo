@@ -255,11 +255,8 @@ Three rules the engine enforces (it refuses, naming the remedy):
   generates the rest by propagating from the inlets.  In the browser app,
   **File > Complete 0/** does the same (it writes only the missing files,
   never overwrites one you wrote, and refuses a recycle with no tear seed);
-  when 0/ lacks only outlet or interior streams, the app does it by itself
-  when the student presses Run (or applies your files), announced in the Log
-  and a notification that name every file written, and runs: write the feeds
-  and the tear seeds, leave the outlets (`bottoms`, `distillate`, products) out.
-  A missing feed or tear seed is refused by name.
+  if 0/ lacks only outlets, Run does it itself, announced: write feeds and
+  tear seeds only; a missing one is refused by name.
   Do not invent intermediate states.
 * Units run **in declared order**.  Every unit input must be an inlet, an
   output of an EARLIER unit, or a declared tear.  A loop without a declared
@@ -701,6 +698,7 @@ Section file: https://www.choupo.org/llm/capabilities/numerics-control.md
 - Can Choupo solve a nonlinear program (smooth objective, nonlinear equalities ...)
 - Fault detection and diagnosis (what is wrong with the plant ...)
 - Why chemistry is stiff and how a solver goes fast ...
+- evaluationBlock, threads, evaluationCpuLimit in options of method mads; (C587 S-A3a) ...
 - method bayesian; (C499): Bayesian optimisation for an expensive simulation, opt-in ...
 - <stream>.pH as a response of a sweep, gridSweep, design spec ...
 - fdMode auto; in method sqp (C496, reviewed): opt-in noise-aware finite ...

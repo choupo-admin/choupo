@@ -38,6 +38,8 @@ Description
 \*---------------------------------------------------------------------------*/
 
 #include "EvaluationPool.H"
+#include <functional>
+#include <stdexcept>
 #include "solver/ParallelFor.H"
 
 #include <algorithm>
