@@ -1722,44 +1722,23 @@ path \emph{From a measurement to a parameter} walks them in order:
 \emph{a pair from solubility data} (\code{sle-pair}), \emph{salt mixing}
 (\code{salt-mixing}) and \emph{Four ways to price a mixture}.
 
-\subsection*{Where to find property data \quad(\code{tool=property-data-sources})}
-Which property, which system and which conditions pick the kind of source;
-a map of free sources with what each holds, how to cite it and what its
-licence allows; the classes of source that cannot enter a public project;
-measured, fitted and estimated values; and a real catalogue record read line
-by line.  The page computes nothing: its numbers are the catalogue's own.
+\subsection*{Sources of property data: selection, licence and provenance \quad(\code{tool=property-data-sources})}\label{sec:edu-property-data-sources}
+A handbook chapter on where a property datum comes from and what may be done with it.  Three attributes of the datum (property, system,
+conditions) select the source; a table of free sources records, for each, what it holds, how it is reached and cited, and its licence as
+the source's own page states it on the date read.  The licence classes fix the four permissions (read, cite, copy a value into a public
+record, redistribute a table).  A fitted value is judged on points the fit never saw, against a band declared before the fit from the
+stated uncertainty of the measurements; the engine fits ten measured ethanol--water points (\code{curate02\_vle\_heldout\_ethanol\_water}),
+holds out four, and publishes the deviation, the band and the verdict beside the arithmetic.  A catalogue pair record is read line by line.
+Six problems, two of them numerical.
 \declaredanchor{ch:criticals}
 
-\subsection*{From molecules to properties: the open tools \quad(\code{tool=open-molecular-tools})}\label{sec:edu-open-molecular-tools}
-Which open-source program answers which question about a molecule or a
-mixture, how to run a first example in a browser with nothing installed,
-and where each program meets Choupo, so that a student can choose a thesis
-topic.  The page computes nothing and runs no case: it is a set of fifteen
-cards under six questions.  \emph{Quantum chemistry} (PySCF, Psi4, xtb)
-gives a structure's energies, frequencies and charge surface, and from the
-frequencies the ideal-gas $C_p$, $S$ and $H$ by statistical thermodynamics;
-\emph{COSMO-type models} (Choupo's own COSMO-SAC beside the NIST benchmark
-code, and openCOSMO-RS) turn a charge surface into activity coefficients
-without mixture data; \emph{group contribution and equations of state}
-(UNIFAC and PC-SAFT in Choupo, ugropy, thermo, Clapeyron.jl) answer the same
-question from groups or molecular parameters; \emph{force-field Monte Carlo}
-(Cassandra, GOMC, RASPA) gives coexistence curves, Henry constants and
-adsorption isotherms; \emph{RDKit} goes from a SMILES string to a structure;
-\emph{CoolProp} and \emph{Cantera} are the reference side of a comparison
-(Choupo already uses both).  Each card states the program's licence and the
-document it was read from on 2026-11-22, an official page, a no-installation
-route, a short example marked \emph{ran} (executed that day, with the version
-printed) or \emph{not run} (copied from the project's own documentation),
-where it meets a Choupo record or comparison with file and line named, and
-one thesis idea.  Two honest cautions are drawn in the page: a restricted
-program can sit beside an open one (openCOSMO-RS's pipeline calls a
-quantum-chemistry program free for academic use only; the NIST benchmark's profiles are narrower in licence
-than its code), and a project's README can disagree with its own LICENSE
-file (openCOSMO-RS\_py does).  Example output is quoted only to show that
-the interface is as written.  Choupo's own tool of this kind, \code{bin/curate/rrho\_thermo.py}
-(rigid rotor, harmonic oscillator, NASA-9 fit), is named with the nine
-species it computed for the Miller \& Bowman mechanism, and a test holds
-that the tool and its records exist in the tree.
+\subsection*{From molecular structure to properties: the open tools \quad(\code{tool=open-molecular-tools})}\label{sec:edu-open-molecular-tools}
+A handbook chapter on the open programs that compute, from the structure of a molecule, the quantities a component or parameter record
+carries.  The rigid-rotor harmonic-oscillator entropy is derived and set beside the engine's ideal-gas entropy of water, run live; the
+COSMO-SAC activity coefficient is stated as the engine evaluates it and scored, live, against measured ethanol--water bubble temperatures
+and a fitted NRTL pair; Table XI of Gmehling, Li and Schiller for 1-butanol in water is reproduced by original and Dortmund UNIFAC; the
+Gibbs-ensemble acceptance rule is derived; structure identity is checked; and fifteen open programs are tabulated with their licences,
+installation routes and examples.  Eleven problems, seven of them numerical.
 \declaredanchor{ch:cosmosac}
 
 \subsection*{Stiff chemical kinetics and stiff integrators \quad(\code{tool=stiff-chemistry})}\label{sec:edu-stiff-chemistry}
@@ -1942,92 +1921,13 @@ eutonic point, other second salts (Farelo et al.\ 2005), and a cooling crystalli
 $K_\mathrm{sp}(T)$ is anchored on the measured binary instead of the catalogue's.  Nine worked examples and eight problems with answers.
 \declaredanchor{ch:pitzer-hmw}
 
-\subsection{Choosing an electrolyte activity model}\label{sec:edu-electrolyte-models}
-
-\noindent\textit{\small Tool:} \code{tool=electrolyte-models}.  \textit{\small
-Case it starts from:} none in the corpus --- the page writes its own props
-cases and runs them with \code{choupoProps} in the browser.
-
-\subsubsection*{The question}
-
-\emph{I have a solution with salts; which activity model should I declare,
-and what do I lose with the others?}
-
-The page starts from the term every model shares, the Debye--Hückel limit
-$\ln\gamma_\pm = -3A_\phi\lvert z_+z_-\rvert\sqrt{I}$ with the engine's
-$A_\phi = 0.3915$ at 25\,\textdegree C, drawn alone against the measured table
-of the salt the student picks.  It then writes what Davies (a fixed correction,
-charge only), Pitzer (short-range virial terms per cation--anion pair, with a $\beta^{(2)}$ term in the records that carry one) and
-eNRTL (a local-composition term with water and the salt as species) add, each
-equation read from the source file it names.  The student picks NaCl, KCl,
-CaCl$_2$ or Na$_2$SO$_4$; the page draws $\gamma_\pm$ and $\phi$ under each
-model against the critically evaluated values of Hamer and Wu (1972),
-Goldberg and Nuttall (1978) and Goldberg (1981) that the tree carries in
-\file{data/curation/electrolytes/}, tabulates the mean and worst deviation,
-turns the water activity of each model into the osmotic pressure a membrane
-must overcome, asks four questions (dissolved acid gases, a second solvent, a
-second salt, the ionic strength) whose answers name a model, and ends with
-MgSO$_4$, for which the catalogue holds a Pitzer record and no eNRTL record.
-
-\subsubsection*{What the engine says, and what the page computes}
-
-The engine computes every model value.  Pitzer and eNRTL run through the
-package a process unit declares (\code{formulation electrolyteGammaPhi} with
-\code{activityModel \{ model Pitzer; \}} or \code{model eNRTL;}) and the props
-operation \code{electrolyteActivity}, one operation per molality; Davies runs
-through the speciation solver (\code{speciate}, \code{activityModel davies}),
-once with the network restricted to water's dissociation and once with every
-equilibrium the catalogue holds for the ions --- for Na$_2$SO$_4$ that forms
-NaSO$_4^-$.  Every model is asked at every measured molality, so no
-deviation is interpolated.  The page computes, and prints with its constants:
-the limiting law, the stoichiometric mean $\gamma_\pm$ of the run with ion
-pairs from the free-ion activities the engine wrote, Davies' $\phi$ from the
-engine's $a_w$, the measured $a_w$ from the table's $\phi$, the osmotic
-pressure $\Pi = -(RT/\bar V_w)\ln a_w$ with the engine's
-$\bar V_w = 1.807\times10^{-5}$\,m$^3$/mol, and the deviations.  Whether a
-model was regressed to the table on screen is read from the record's own
-\code{source} and \code{fittedInCase} lines: the eNRTL records of KCl,
-CaCl$_2$ and Na$_2$SO$_4$ were, so those comparisons are marked in-sample,
-and for CaCl$_2$ and Na$_2$SO$_4$ the rows the regression held out are drawn
-open and scored apart.  The MgSO$_4$ eNRTL run is shown as the engine's
-refusal, verbatim.  The design record
-\file{docs/design/choosing-an-electrolyte-model.md} holds the measured
-numbers for each salt.
-
-\subsubsection*{What to vary, what to watch}
-
-\begin{tryit}
-On NaCl, read where Davies leaves the table: within 0.3\,\% at
-$I = 0.1$\,mol/kg and about 8\,\% at $I = 0.5$.  Switch to Na$_2$SO$_4$:
-Davies on free ions is 21\,\% off already at the first row ($I = 0.3$), and the
-curve with the catalogue's NaSO$_4^-$ ion pair comes back to within 3\,\% up to
-$I = 0.6$\,mol/kg --- the specific interaction Davies lacks, declared as
-chemistry --- and leaves again above it (+19\,\% at $I = 1.8$).  On CaCl$_2$, compare
-Pitzer and eNRTL: eNRTL was fitted to this very table and still misses it by
-up to 4.6\,\%.  In step~4, pick 1\,mol/kg of NaCl: Davies' water is ideal, so
-its osmotic pressure is the ideal one, van~'t Hoff's law in its molality form (pure-water molar volume, not the solution's molarity).
-\end{tryit}
-
-\begin{pitfall}
-\textbf{A small error on a fitted table.}  An error on the points a model was
-regressed to shows that the fit worked, not that the model predicts; the
-page says which comparisons are in-sample.  The Pitzer records and the NaCl eNRTL
-record are not regressed to a table in this tree, but their authors fitted them to
-measurements of the same salts at 25\,\textdegree C, so their small errors there
-also show the quality of a fit, not a prediction.
-\end{pitfall}
-
-\subsubsection*{What this tool does not carry}
-
-Everything is at 25\,\textdegree C, with no temperature control: 96 of the
-catalogue's 99 Pitzer pair records hold their parameters at 25\,\textdegree C
-only, and the single-salt eNRTL scales its two energies by $298.15/T$ and
-nothing else (the engine's own simplification, not the form of Chen and Evans, 1986, eq.~45); neither is tested here away from 25\,\textdegree C.  The
-measured tables start at 0.1\,mol/kg.  Only single salts in water are compared
-with measurements; \code{pitzerHMW}, the mixed-solvent eNRTL and
-\code{edwardsPitzer} appear only as answers in step~5.  Davies is drawn up to
-$I = 2$\,mol/kg.  The osmotic pressure is the thermodynamic minimum, with the
-pure-water molar volume and the bulk composition.
+\subsection*{Activity models for aqueous electrolytes \quad(\code{tool=electrolyte-models})}\label{sec:edu-electrolyte-models}
+The Debye--H\"uckel limiting law is derived and set beside Davies, Pitzer and eNRTL for NaCl, KCl, CaCl$_2$ and Na$_2$SO$_4$ at
+25~\textdegree C.  Each model is run by \code{choupoProps} (Pitzer and eNRTL through the package a unit declares, Davies through the
+speciation solver) and compared with the critically evaluated tables of Hamer and Wu, Goldberg and Nuttall, and Goldberg; the in-sample
+comparisons are marked.  Davies' and Pitzer's equations are also evaluated by hand from the catalogue record, beside the engine.  The
+deviation becomes an osmotic pressure, the model a solution's composition calls for is stated, and a pair the catalogue lacks (MgSO$_4$
+under eNRTL) is shown refused by name.  Eight problems, three of them numerical.
 \declaredanchor{ch:electrolytes}
 
 \subsection{Residue curve maps: azeotropic and extractive distillation}\label{sec:edu-residue-curves}
@@ -2265,20 +2165,19 @@ are held to their records, number by number, in \file{gui/tests/utilitiesHeatQua
 Linnhoff and Hindmarsh 1983, Wagner and Pru\ss{} 2002.
 \declaredanchor{ch:pinch}
 
-\subsection*{Choosing a solvent, or a solvent mixture \quad(\code{tool=solvent-mixture})}
-Which solvent, or which blend of two, for a given substance: Hansen's three
-parameters with the temperature they were placed at, the distance of a
-solvent from the solute's sphere and the relative energy difference where a
-radius was measured, the volume-fraction mixture rule as a checked rule of
-thumb, and a phase check that \emph{refuses} to average a pair the activity
-model finds two-phase.  The student predicts the best composition before
-the engine's curve is shown (a synthetic pair whose minimum sits at 50:50 by
-construction), then meets Hansen's own polystyrene with hexane\,+\,acetone
-and hexane\,+\,nitromethane beside the dissolution ratings he recorded.
-Every number is the \code{hansenMixture} operation's, read from the three
-witnesses under \file{tutorials/props/solvents/}; the theory and the
-approximations are in the Theory Guide's section on $R_a$ and RED.
+\subsection*{Choosing a solvent, or a solvent mixture \quad(\code{tool=solvent-mixture})}\label{sec:edu-solvent-mixture}
+A handbook chapter on the choice of a solvent or a blend of two for a solute by Hansen parameters.  The figure draws the distance $R_a$
+of the blend along a composition line from the engine's \code{hansenMixture} operation; sections define the parameters, the distance and
+the relative energy difference, the volume-fraction mixture rule with its derivation in regular-solution theory, the conversion of a
+declared basis, the Teas fractions, the tangent-plane phase check that declines to average a two-phase pair, and the comparison with
+Hansen's observed dissolution ratings.  Six worked examples on the engine's rows and eight problems with answers.
 \declaredanchor{ch:hansen-mixture}
+
+\subsection*{Design heuristics \quad(\code{tool=rules-of-thumb})}\label{sec:edu-rules-of-thumb}
+A handbook chapter on the use of a rule of thumb: the number of designs of a problem, $N=\prod_j k_j$; the cost of a heuristic screen,
+$C_1 = Ns+nc$ against $C_0=Nc$, which repays its cost when $s/c<1-n/N$; and the deviation $\delta=(Q_s-Q_h)/Q_s$ of a stated range from a
+simulated value.  The figure is the index of the Process Design Heuristics guide, filtered by title, each row opening the guide at its
+chapter.  The engine computes nothing of this subject; the worked examples are arithmetic on counts and cost ratios.
 
 \subsection*{The Drying family \quad(\code{family=drying})}
 Drying is read as one family of five chapters, in a handbook's order, each using the quantities of the ones before it:
@@ -2347,29 +2246,16 @@ try, come last, before the limits and the references.  Nothing waits for an answ
 Theory: Section~\ref{sec:drying-three-ceilings}.
 \declaredanchor{sec:drying-three-ceilings}
 
-\subsection*{When do I open the press? \quad(\code{tool=filter-press-cycle})}\label{sec:edu-filter-press-cycle}
-A plate-and-frame press filters at constant pressure and every cycle ends with a dead time $t_d$ for discharge and
-cleaning, so the \emph{average} rate over a whole cycle, $R = V/t_c$, has a maximum, and the question is at what cake
-size to open the press and how much a wrong choice costs.  Five steps and one card, on the bundled case
-\code{filter02\_caco3\_pressWashing}, run in the browser.  Ruth's law gives the filtration time
-$t_f = K_pV^2/2 + BV$ with the engine's own $K_p$ and $B$ (\code{CakeFilter.cpp}:336--338); the cycle adds the
-engine's washing time $t_w = (w/f)\,V\,(K_pV + B)$ (the wash volume is a fixed fraction of the filtrate and is
-pushed at a quarter of the final rate, lines 361--373) and the declared dead time (line 405).  Collecting terms,
-$t_c = aV^2 + bV + t_d$ with $a = (\tfrac12 + w/f)K_p$ and $b = (1 + w/f)B$, and $dR/dV = 0$ gives
-$aV_*^2 = t_d$ and $R_* = 1/(2aV_* + b)$; for no wash and $B = 0$ this is the textbook rule, the filtration time
-equal to the dead time.  Measured as a multiple $x = V/V_*$ the rate is
-$R/R_* = (2+\beta)x/(x^2 + 1 + \beta x)$ with $\beta = b/(aV_*)$, which is unchanged by $x \to 1/x$: opening at half
-the best volume and at twice it lose exactly the same share.  The card moves the dead time (a slider, minutes) and
-draws $R$ against $V$ whole, with $V_*$, the 95~\% line, the case's own cycle, and \emph{six engine runs} of the case
-(its own cycle and five other volumes, at the slider's dead time) sitting on the curve; a table lists, for
-$V/V_*$ from $1/3$ to $3$, the filtration, wash and cycle times, the rate, its share of the maximum, the cake
-thickness and the presses the feed needs.  On the case as shipped ($t_d = 20$~min, $V = 3.37$~m$^3$) the engine's
-$K_p = 37.72$~s/m$^6$ and $B = 16.01$~s/m$^3$ give $w/f = 0.4$, a best volume of 5.95~m$^3$ per cycle and a best
-rate of 8.45~m$^3$/h against the case's 7.30~m$^3$/h (86~\% of the maximum); without washing the classical rule
-puts the best volume at 7.98~m$^3$.  Limits stated on the page: a cake of constant resistance and a cloth that does
-not clog, constant pressure, one declared dead time that does not depend on the cake, and no check of the cake's
-thickness against a frame.  References: Ruth (1935), Geankoplis, Hersel and Lepek (5th ed., Section~24.2),
-McCabe, Smith and Harriott (7th ed.).  Theory: Section~\ref{sec:cakeFilter-batchPress}.
+\subsection*{Cake filtration: the filter-press cycle \quad(\code{tool=filter-press-cycle})}\label{sec:edu-filter-press-cycle}
+A handbook chapter on constant-pressure cake filtration and the cycle of a plate-and-frame press, run on the bundled case
+\code{filter02\_caco3\_pressWashing}.  The figure draws the average rate $R = V/t_c$ against the volume per cycle, with $V_*$, the
+95~\% line, the case's own cycle and six engine runs on the curve; the dead time and the wash are its controls.  Ruth's law,
+$t_f = K_pV^2/2 + BV$, is derived from Darcy's law with the cake and the cloth in series; the engine's $K_p = \mu\alpha c_S/(A^2\Delta p)$
+and $B = \mu R_m/(A\Delta p)$ carry the area.  The cycle adds the washing time and the declared dead time; collecting terms,
+$t_c = aV^2 + bV + t_d$, and $dR/dV = 0$ gives $aV_*^2 = t_d$ and $R_* = 1/(2aV_* + b)$, derived in four steps.  The engine evaluates
+the cycle at a declared volume and publishes no optimum, so $V_*$ is the chapter's closed form on the engine's constants, checked by an
+engine run at $V_*$ itself.  Seven worked examples, among them the constants of the press beside the printed answers of the textbook
+example recorded in the case's anchor rows, the loss of rate by opening early or late and the number of presses; seven problems.
 \declaredanchor{sec:cakeFilter-batchPress}
 
 \subsection*{The Phase equilibrium family \quad(\code{family=phase-equilibrium})}

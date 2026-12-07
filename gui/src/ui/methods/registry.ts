@@ -629,23 +629,12 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  rule is written at, measured / fitted / estimated, a real catalogue
     //  record quoted line by line, and an exercise.  Between the page that
     //  says how an estimate is made and the page that tests a record.
-    id: "property-data-sources", level: "intro", blurb: "Find a property datum and decide whether it may be published.",
-    label: "Where to find property data",
+    id: "property-data-sources", level: "intro", blurb: "Where property data come from, their licences, and a held-out fit.",
+    label: "Sources of property data (selection, licence, provenance)",
     discipline: "Property data & parameters",
     kind: "notes", status: "live",
-    origins: ["page", "reference", "assumption"],
-    teaches: "Which property, which system, which conditions picks the kind "
-      + "of source; a map of free sources (the ThermoML archive, the NIST "
-      + "Chemistry WebBook, the IUPAC-NIST Solubility Data Series, the NASA "
-      + "Glenn coefficients, the CODATA Key Values, Sander's Henry's law "
-      + "compilation, the ChemSep pure-component databank, PubChem for "
-      + "identity) with what each holds, how to reach and cite it and what "
-      + "its licence allows; the classes that cannot enter a public project "
-      + "(NonCommercial, no grant, provenance laundering); read, cite, copy "
-      + "a value, redistribute as four permissions; measured, fitted and "
-      + "estimated values and the held-out deviation; cite the primary, "
-      + "never the compiler; a real NRTL record's provenance read line by "
-      + "line; and an exercise deciding whether six data may be published.",
+    origins: ["engine", "page", "reference"],
+    teaches: "Which property, system and conditions select the kind of source; a map of free sources read on their own pages (the ThermoML archive, the NIST Chemistry WebBook, the IUPAC-NIST Solubility Data Series, NASA Glenn coefficients, CODATA Key Values, Sander's Henry's law compilation, the ChemSep pure-component databank, PubChem for identity) with what each holds, how it is reached and cited, and what its licence allows; the licence classes and the four permissions (read, cite, copy, redistribute); measured, fitted and estimated values; the acceptance band of a fit derived from the measurements' uncertainty and the held-out deviation, with the engine's run of one measured series; a catalogue record read line by line.",
     theory: "sec:data-provenance-questions",
   },
   {
@@ -660,21 +649,12 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  Choupo record or comparison, and one thesis idea.  Every example says
     //  whether it was run.  It sits beside `property-data-sources`: that page
     //  is about measured values, this one about computed ones.
-    id: "open-molecular-tools", level: "advanced", blurb: "Find the open program that answers a question about a molecule.",
-    label: "From molecules to properties: the open tools",
+    id: "open-molecular-tools", level: "advanced", blurb: "Open programs that compute properties from molecular structure, with licences.",
+    label: "From molecular structure to properties: the open tools",
     discipline: "Property data & parameters",
     kind: "notes", status: "live",
-    origins: ["reference"],
-    teaches: "Which open-source program answers which question about a "
-      + "molecule or a mixture: quantum chemistry (PySCF, Psi4, xtb) to "
-      + "geometry, frequencies and ideal-gas Cp and S; COSMO-SAC and "
-      + "openCOSMO-RS to activity coefficients without mixture data; UNIFAC "
-      + "and PC-SAFT with ugropy, thermo and Clapeyron; Gibbs-ensemble and "
-      + "grand-canonical Monte Carlo (Cassandra, GOMC, RASPA); RDKit from a "
-      + "SMILES string to a structure; CoolProp and Cantera as the reference "
-      + "side of a comparison.  For each: its licence and how it was read, "
-      + "how to run a first example with no installation, where it meets a "
-      + "Choupo record, and one thesis idea.",
+    origins: ["engine", "page", "reference"],
+    teaches: "Ideal-gas entropy from structure by rigid-rotor harmonic-oscillator statistics beside the engine's record; COSMO-SAC, UNIFAC and Dortmund UNIFAC as the engine evaluates them, against measured bubble temperatures and Table XI; Gibbs-ensemble acceptance; structure identity; the open programs with their licences.",
     theory: "ch:cosmosac",
   },
   {
@@ -874,12 +854,12 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  row deep-links into the guide's own chapter.  What it adds is a filter
     //  across all sixty titles at once and the guide's framing kept in front
     //  of the reader.
-    id: "rules-of-thumb", level: "intro", blurb: "Pick starting equipment from process-design rules of thumb.",
-    label: "Rules of thumb (what equipment do I even pick?)",
+    id: "rules-of-thumb", level: "intro", blurb: "Design heuristics and the index of the Process Design Heuristics guide.",
+    label: "Design heuristics (choosing equipment before simulating)",
     discipline: "Heat transfer & energy",
     kind: "notes", status: "live",
-    origins: ["reference"],
-    teaches: "Process-design heuristics for the choice of equipment: twenty-six chapters of process-design heuristics, from flowsheet structure and reactor type through separation trains, membranes, solids, exchangers and pinch to hydraulics, relief and cost, each one click from the chapter that states it.  And the posture that makes a heuristic useful rather than dangerous: a rule is a starting bet, not a verdict, this simulator is glass-box so that a rule can be tested against it in an afternoon, and anything that could touch safety follows the named standard instead.",
+    origins: ["page", "reference", "assumption"],
+    teaches: "Design heuristics as hypotheses: the number of designs a problem carries (the product of the options of its decisions), the condition under which a heuristic screen repays its cost, the deviation of a stated range from a simulated value, and the decisions that belong to a standard. The figure indexes the chapters of the Process Design Heuristics guide, each row opening the guide at the chapter that states the rule.",
     //  The Theory Guide derives no heuristic, so Help lands on its MAP
     //  (which chapter derives what) -- an index for an index.  It used to
     //  carry "ch:gibbs-reactor", copied from the entry above (C277).
@@ -964,21 +944,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  law, phi and Pi from a_w, deviations from the tree's measured tables
   //  (gui/src/case/electrolyteModels.ts).  25 C only, by the scope.
   {
-    id: "electrolyte-models", level: "advanced", blurb: "Compare Davies, Pitzer and eNRTL on one salt against measurement.",
-    label: "Choosing an electrolyte activity model",
+    id: "electrolyte-models", level: "advanced", blurb: "Davies, Pitzer and eNRTL against measured activities; the model a solution needs.",
+    label: "Activity models for aqueous electrolytes",
     discipline: "Property data & parameters", kind: "selection", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "Which activity model to declare for a solution of salts, and "
-      + "what each alternative loses: the Debye-Hückel limit every model "
-      + "shares, drawn alone against measurement; what Davies (a fixed "
-      + "correction, charge only), Pitzer (short-range ion-pair virial terms) "
-      + "and eNRTL (local composition) add to it; the same salt -- NaCl, KCl, "
-      + "CaCl2 or Na2SO4 -- under each model against its evaluated activity "
-      + "and osmotic coefficients at 25 °C, saying which comparisons are "
-      + "in-sample; the difference as the osmotic pressure a membrane must "
-      + "overcome; the choice as four questions (acid gases, a second "
-      + "solvent, a second salt, the ionic strength); and the engine's "
-      + "refusal, by name, of a pair the catalogue lacks.",
+    teaches: "The Debye-Hückel limiting law, derived, and what Davies (charge-only correction), Pitzer (fitted virial terms) and eNRTL (local composition) add to it; each equation as the engine evaluates it, with Davies and Pitzer also computed by hand beside the engine; NaCl, KCl, CaCl2 or Na2SO4 at 25 °C against evaluated activity and osmotic coefficients, with in-sample comparisons stated; the osmotic pressure a membrane must overcome, derived; the model a solution's composition calls for; and the engine's refusal, by name, of a pair the catalogue lacks.",
     theory: "ch:electrolytes",
   },
   {
@@ -2360,24 +2330,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  three parameters are, beside the Hildebrand lesson.  `theory` is the
   //  Theory Guide subsection written for it.
   {
-    id: "solvent-mixture", level: "core", blurb: "Choose a solvent or blend by Hansen distance.",
+    id: "solvent-mixture", level: "core", blurb: "Hansen distance of solvents and blends from a solute.",
     label: "Choosing a solvent, or a solvent mixture",
     discipline: "Thermodynamics", kind: "selection", status: "live",
-    origins: ["engine", "reference", "assumption"],
-    teaches: "Which solvent, or which blend of two, for a given substance: "
-      + "Hansen's three parameters with the temperature they were placed "
-      + "at, the distance of a solvent from the solute's sphere and the "
-      + "relative energy difference where a radius was measured, the "
-      + "volume-fraction mixture rule as a checked rule of thumb, and the "
-      + "phase check that refuses to average a pair the activity model "
-      + "finds two-phase -- the student predicts the best composition "
-      + "before the engine's curve is shown, on a synthetic pair whose "
-      + "minimum sits at 50:50 by construction, then meets Hansen's own "
-      + "polystyrene with hexane + acetone (better than either) and hexane "
-      + "+ nitromethane (the rule likes it, UNIFAC refuses it), beside the "
-      + "dissolution ratings he recorded; and the sentence that a small "
-      + "distance is a compatibility indicator, never a saturation "
-      + "concentration.",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "Hansen parameters and the reference temperature of a placement; the distance and the relative energy difference to the sphere of a solute; the volume-fraction mixture rule, derived within regular-solution theory; the conversion of a declared basis to volume fractions; the Teas fractions; the phase check that declines to average a pair the activity model finds two-phase; the comparison with Hansen's observed dissolution ratings.",
     theory: "ch:hansen-mixture",
   },
   //  COMMISSIONED 2026-11-24 (DEV.md 4c C503), from a reading of a practitioner's
@@ -2402,17 +2359,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  and the cycle; the curve is algebra on them (filterCycle.ts) and six more
   //  engine runs of the same case sit on it.
   {
-    id: "filter-press-cycle", level: "core", blurb: "Find the cake size that gives a press its best rate.",
-    label: "When do I open the press?",
+    id: "filter-press-cycle", level: "core", blurb: "Best volume per cycle of a filter press and its flat maximum.",
+    label: "Cake filtration: the filter-press cycle",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
-    origins: ["engine", "page"],
-    teaches: "The filter-press cycle: Ruth's constant-pressure law (t/V a straight line in V, its "
-      + "slope and intercept the engine's own K_p and B), the cycle as filtration, washing and a dead "
-      + "time, and the average rate over the whole cycle, which has a maximum where the time that "
-      + "grows as V squared equals the dead time.  The page moves the dead time and draws the average "
-      + "rate against the volume per cycle with six engine runs of the case on the curve, marks the "
-      + "optimum and the case's own cycle, and shows how flat the peak is: opening at half or at twice "
-      + "the best volume loses exactly the same share.",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "Constant-pressure cake filtration: Ruth's law derived, K_p and B from the engine's own properties and set beside the printed answers of the textbook example, the cycle as filtration, washing and a dead time, and the average rate over the whole cycle, whose maximum lies where the time that grows as V squared equals the dead time. Seven worked examples on the engine's run of filter02_caco3_pressWashing, one more engine run at the best volume, the loss of rate by opening early or late, and the number of presses.",
     theory: "sec:cakeFilter-batchPress",
   },
   //  COMMISSIONED 2026-11-25 (DEV.md 4c C506, the page of its engine half): an

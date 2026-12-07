@@ -30,19 +30,19 @@ An EduTool explains one method on worked examples and sets the method's answer b
 - **Validity of fitted activity-coefficient models** (`fitted-model-limits`, core): Tests and limits for the use of a fitted activity-coefficient model.
 - **Carbonate speciation against pH (Bjerrum)** (`bjerrum`, core): Carbonate speciation against pH from 44 engine equilibrium calculations.
 - **Enthalpy, standard state and equilibrium** (`standard-state`, core): Enthalpy, standard state, zero of enthalpy and equilibrium constant.
-- **Choosing a solvent, or a solvent mixture** (`solvent-mixture`, core): Choose a solvent or blend by Hansen distance.
+- **Choosing a solvent, or a solvent mixture** (`solvent-mixture`, core): Hansen distance of solvents and blends from a solute.
 
 ### Property data & parameters
 
 - **Origin of property data (measurement, correlation, Joback)** (`property-origins`, core): Measured, correlated and estimated property values; Joback group contribution.
-- **Where to find property data** (`property-data-sources`, introductory): Find a property datum and decide whether it may be published.
-- **From molecules to properties: the open tools** (`open-molecular-tools`, advanced): Find the open program that answers a question about a molecule.
+- **Sources of property data (selection, licence, provenance)** (`property-data-sources`, introductory): Where property data come from, their licences, and a held-out fit.
+- **From molecular structure to properties: the open tools** (`open-molecular-tools`, advanced): Open programs that compute properties from molecular structure, with licences.
 - **Consistency of property data** (`property-trust`, core): Consistency tests of property records and measured equilibrium data.
 - **Binary parameters from measured data** (`database-to-parameters`, advanced): Regress an NRTL pair on measured bubble points, and grade it.
 - **Fitting and testing a binary pair: from a request to a decision** (`sentence-to-decision`, advanced): Fit, held-out test and verdict of a binary pair, run live.
 - **Pair parameters from the solubility of a solid** (`sle-pair`, advanced): NRTL pair fitted to the solubility of a solid.
 - **Salt mixtures: Pitzer mixing parameters from ternary solubility** (`salt-mixing`, advanced): Pitzer mixing parameters θ and ψ from measured NaCl-KCl solubility.
-- **Choosing an electrolyte activity model** (`electrolyte-models`, advanced): Compare Davies, Pitzer and eNRTL on one salt against measurement.
+- **Activity models for aqueous electrolytes** (`electrolyte-models`, advanced): Davies, Pitzer and eNRTL against measured activities; the model a solution needs.
 - **Least squares: what a fitted parameter is worth** (`least-squares`, core): Fitted parameters: Levenberg-Marquardt, covariance, intervals, held-out verdict.
 
 ### Separations & phase equilibria
@@ -72,13 +72,13 @@ An EduTool explains one method on worked examples and sets the method's answer b
 - **Fluidised beds: minimum fluidisation, regimes and bubbles** (`fluidised-beds`, core): Minimum fluidisation, Geldart groups, regimes, bubbles and gas bypass.
 - **Batch membrane filtration (UF/NF)** (`batch-membrane`, core): Concentration and diafiltration of a UF/NF batch: closed forms and engine.
 - **Liquid-liquid extraction (Hunter-Nash)** (`hunter-nash`, core): Ternary diagram, tie lines and the difference point of an extraction cascade.
-- **When do I open the press?** (`filter-press-cycle`, core): Find the cake size that gives a press its best rate.
+- **Cake filtration: the filter-press cycle** (`filter-press-cycle`, core): Best volume per cycle of a filter press and its flat maximum.
 - **Phase stability and the tangent plane** (`how-many-phases`, advanced): Gibbs energy, common tangent and tangent-plane distance of a binary liquid.
 - **Roots of a cubic equation of state** (`two-roots`, core): Roots of a cubic equation of state: spinodals, saturation, the engine's root.
 
 ### Heat transfer & energy
 
-- **Rules of thumb (what equipment do I even pick?)** (`rules-of-thumb`, introductory): Pick starting equipment from process-design rules of thumb.
+- **Design heuristics (choosing equipment before simulating)** (`rules-of-thumb`, introductory): Design heuristics and the index of the Process Design Heuristics guide.
 - **Equilibrium moisture content** (`which-towel-dries-first`, core): The moisture a solid dries toward in a gas of given state.
 - **Psychrometrics** (`psychro`, core): Humid-gas properties and the psychrometric chart, computed at the pressure set.
 - **Heating and cooling utilities** (`utilities-heat-quality`, core): Utility levels, the level each duty takes, and the work of cold.

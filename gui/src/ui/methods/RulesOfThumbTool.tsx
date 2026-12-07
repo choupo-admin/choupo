@@ -27,41 +27,60 @@ License
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  RULES OF THUMB — and the page deliberately contains none of them.
+  DESIGN HEURISTICS -- a handbook chapter on the use of a rule of thumb, and
+  the index of the guide that states the rules (C535,
+  docs/design/c535-handbook-chapter.md).  The text is in rulesOfThumbLesson.ts.
 
-  Asked for by the owner, 2026-09-01, the same evening he could not find the
-  Design Guide in the Help menu.  The two are one problem: `docs/designGuide.tex`
-  IS the rules-of-thumb reference — 2400 lines, twenty-six chapters, its own
-  title "Process Design Heuristics" — and it was unreachable from the app.
+  Asked for by the owner, 2026-09-01, the same evening the Design Guide could
+  not be found in the Help menu.  `docs/designGuide.tex` IS the rules-of-thumb
+  reference (its own title is "Process Design Heuristics"), and it was
+  unreachable from the app.
 
-  THE TEMPTING BUILD IS THE WRONG ONE.  Transcribing heuristics into this file
-  would give a nicer page and a second home for numbers a student would act
-  on, several of which sit beside named safety standards.  Prose copies of
-  golden values drifted three times in this tree in one week for far smaller
-  stakes.  So this page carries the guide's STRUCTURE and no rule text: every
-  row deep-links into the PDF at that chapter's own named destination, and the
-  index is DERIVED (bin/curate/design_guide_index.py -> generated/
-  designGuideIndex.json, copied beside the PDFs by scripts/copyDocs.mjs).
+  THE CHAPTER CARRIES THE GUIDE'S STRUCTURE AND NO RULE TEXT.  Transcribing
+  heuristics here would make a second home for numbers a student acts on,
+  several beside named safety standards.  Every row deep-links into the PDF at
+  that chapter's own named destination, and the index is DERIVED
+  (bin/curate/design_guide_index.py -> generated/designGuideIndex.json, copied
+  beside the PDFs by scripts/copyDocs.mjs).  bin/curate/check_rules_of_thumb.py
+  holds the code below to that: no number beside a physical unit.
 
-  What the page adds that the PDF cannot: a filter across every chapter and
-  subsection title at once, and the guide's own framing kept in front of the
-  reader — a rule is a starting bet, not a verdict, and the point of a
-  glass-box simulator is that you can falsify it in an afternoon.
-
-  ZERO PHYSICS IN TYPESCRIPT: nothing is computed here, and nothing is quoted.
+  THE ENGINE COMPUTES NOTHING OF THIS SUBJECT.  The worked examples are
+  arithmetic on counts and cost ratios, whose inputs are the examples' own
+  and are marked as assumptions; the arithmetic is rulesOfThumbBench.ts.
 \*---------------------------------------------------------------------------*/
 
 import { useEffect, useMemo, useState } from "react";
-import { Alert, Anchor, Box, Code, Loader, Stack, Text, TextInput, Title } from "@mantine/core";
+import { Alert, Anchor, Box, Code, Loader, Stack, Table, Text, TextInput, Title } from "@mantine/core";
 import { guideUrl, openGuide } from "../../help/guideLinks.js";
+import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { OriginMark } from "./origin.js";
-import { LessonQuiz } from "./lessonQuiz.js";
+import { designCount, deviation, insideRange, screenCosts } from "./rulesOfThumbBench.js";
+import { RT_LIMITS, RT_OPENING, RT_QUIZ, RT_STEPS } from "./rulesOfThumbLesson.js";
 import { RULES_OF_THUMB_QUIZ, RULES_OF_THUMB_STEPS } from "./rulesOfThumbQuiz.js";
 
 const INK = "var(--mantine-color-dimmed)";
+const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 6 } as const;
 
 type Row = { title: string; label: string };
 type Section = Row & { subsections: readonly Row[] };
+
+/** Inputs of the examples: options per decision, designs passed, costs, a range and a run. */
+const EX_OPTIONS = [3, 4, 2, 3] as const;
+const EX_PASSED = 6;
+const EX_C = 2, EX_S = 0.05;
+const EX_QA = 2.0, EX_QB = 4.0, EX_QS = 3.5;
+
+const f = (v: number, d: number): string => v.toFixed(d);
+
+/** A worked example: headed "Example n", standing where its quantity is defined. */
+function Example({ n, title, children }: { n: number; title: string; children: React.ReactNode }): JSX.Element {
+  return (
+    <Box p="xs" data-example={n} style={CARD}>
+      <Title order={5}>Example {n}. {title}</Title>
+      <Stack gap={6} mt={4}>{children}</Stack>
+    </Box>
+  );
+}
 
 export function RulesOfThumbTool(): JSX.Element
 {
@@ -79,9 +98,8 @@ export function RulesOfThumbTool(): JSX.Element
         fetch(url, { cache: "no-cache" })
             .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
             .then((d) => setSections(d.sections as Section[]))
-            //  SAY SO.  An empty page would read as "the guide has no
-            //  chapters", which is a claim about the guide rather than
-            //  about a failed fetch.
+            //  SAY SO.  An empty list would read as a claim about the guide
+            //  rather than about a failed fetch.
             .catch((e) => setFailed(String(e)));
     }, []);
 
@@ -105,115 +123,173 @@ export function RulesOfThumbTool(): JSX.Element
         ? sections.reduce((n, s) => n + 1 + s.subsections.length, 0)
         : 0;
 
-    return (
-        //  `minHeight: 0` is the load-bearing half: a flex child refuses to
-        //  shrink below its content without it, so the inner scroll never
-        //  engages.  Reported by the owner on the COSMO-SAC page, 2026-08-31.
-        <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-        <Stack gap={12}>
-            <Box>
-                <Title order={3}>Rules of thumb</Title>
-                <Text size="sm" mt={4}>
-                    The whole of{" "}
-                    <Anchor size="sm" onClick={() => openGuide(guideUrl("designGuide"))}>
-                        Process Design Heuristics
-                    </Anchor>{" "}
-                    — what to pick when the problem stops being <em>solve this
-                    flash</em> and becomes <em>what equipment do I even choose?</em>
-                    {"  "}Every line below opens the guide at that chapter or section.
-                </Text>
-            </Box>
+    const alerts = failed !== null ? (
+        <Alert variant="light" color="red" title="The index of the guide could not be loaded">
+            <Text size="sm">
+                <Code>docs/designGuideIndex.json</Code> could not be fetched ({failed}).  The guide itself is
+                unaffected and opens from the link at the head of the figure; the list of chapters is empty
+                until the index is served beside the guide.
+            </Text>
+        </Alert>
+    ) : null;
 
-            <Alert variant="light" color="orange" title="A rule is a starting bet, not a verdict">
-                <Text size="sm">
-                    “Pick a PFR when you need high conversion of a single
-                    reaction” — the guide’s own rule — buys
-                    you 80 % of the answer for 20 % of the effort.  It is not a
-                    substitute for the run — and this simulator is glass-box
-                    precisely so you can test the bet: build the case, watch the
-                    Newton iterations, read the KPIs, and confirm or refute it.
-                    <strong> A heuristic you have personally falsified once is
-                    worth ten you memorised.</strong>
-                </Text>
-                <Text size="sm" mt={6}>
-                    Safety-critical decisions — pressure relief, fired equipment,
-                    toxic or flammable inventories, area classification, effluent
-                    limits — follow the applicable standard and competent review,
-                    never a rule of thumb.  The guide names the controlling
-                    standard wherever a number could touch safety.
-                </Text>
-            </Alert>
-
-            {failed !== null && (
-                <Alert variant="light" color="red" title="The index did not load">
-                    <Text size="sm">
-                        <Code>docs/designGuideIndex.json</Code> could not be
-                        fetched ({failed}).  This says nothing about the guide,
-                        which is still one click away above — it says this page
-                        has no index to show.  Run{" "}
-                        <Code>bin/curate/design_guide_index.py</Code> and rebuild.
-                    </Text>
-                </Alert>
-            )}
-
-            {sections === null && failed === null && <Loader size="sm" />}
-            <OriginMark of="reference" note="no number is computed or quoted here: the index is the Design Guide's own chapter list, and every rule stays in the guide" />
-
+    // ---- the figure: the index of the guide, with its filter ---------------------
+    const figureBench = (
+        <Stack gap={8} data-card="rules-of-thumb-figure">
+            <Text size="xs" c={INK}>
+                Chapters and sections of{" "}
+                <Anchor size="xs" onClick={() => openGuide(guideUrl("designGuide"))}>
+                    Process Design Heuristics
+                </Anchor>
+                , in the order of the guide.  Each row opens the guide at that destination.
+            </Text>
+            <OriginMark of="reference" note="titles and links only: the index is generated from the guide's own chapter list, and every rule stays in the guide" />
             {sections !== null && (
                 <TextInput
                     size="xs"
-                    placeholder={`Filter ${total} chapters and sections — try “pinch”, “velocity”, “crystall”`}
+                    aria-label="Filter the chapters and sections of the guide by title"
+                    placeholder={`Filter ${total} chapters and sections by title`}
                     value={q}
                     onChange={(e) => setQ(e.currentTarget.value)}
                 />
             )}
-
+            {sections === null && failed === null && <Loader size="sm" />}
             {sections !== null && shown.length === 0 && (
                 <Text size="sm" c={INK}>
-                    Nothing matches “{q}”.  The guide covers structure, reactors,
-                    separation trains, absorption, extraction, membranes, solids,
-                    evaporation, exchangers, pinch, fired heaters, compressors,
-                    drivers, hydraulics, valves, refrigeration and vacuum,
-                    storage, control, relief, effluent, cost and materials.
+                    Nothing matches “{q}”.  The guide covers structure, reactors, separation trains,
+                    absorption, extraction, membranes, solids, evaporation, exchangers, pinch, fired heaters,
+                    compressors, drivers, hydraulics, valves, refrigeration and vacuum, storage, control,
+                    relief, effluent, cost and materials.
                 </Text>
             )}
-
-            {shown.map((s) => (
-                <Box key={s.label}>
-                    <Anchor
-                        fw={600}
-                        onClick={() => openGuide(guideUrl("designGuide", s.label))}
-                    >
-                        {s.title}
-                    </Anchor>
-                    {s.subsections.length > 0 && (
-                        <Box pl="md" mt={2}>
-                            {s.subsections.map((x) => (
-                                <Box key={x.label}>
-                                    <Anchor
-                                        size="sm"
-                                        onClick={() =>
-                                            openGuide(guideUrl("designGuide", x.label))}
-                                    >
-                                        {x.title}
-                                    </Anchor>
-                                </Box>
-                            ))}
-                        </Box>
-                    )}
-                </Box>
-            ))}
-
-            {sections !== null && (
-                <Text size="xs" c={INK} mt={4}>
-                    Index derived from <Code style={{ fontSize: 11 }}>docs/designGuide.tex</Code>{" "}
-                    by <Code style={{ fontSize: 11 }}>bin/curate/design_guide_index.py</Code> —
-                    titles and links only.  The rules themselves live in the
-                    guide and nowhere else, so nothing here can drift from them.
-                </Text>
-            )}
-            <LessonQuiz title="Check your understanding" questions={RULES_OF_THUMB_QUIZ} lesson={RULES_OF_THUMB_STEPS} numbered={false} />
+            <Box style={{ maxHeight: 320, overflowY: "auto" }} p="xs" data-index-list="">
+                {shown.map((s) => (
+                    <Box key={s.label}>
+                        <Anchor
+                            fw={600}
+                            onClick={() => openGuide(guideUrl("designGuide", s.label))}
+                        >
+                            {s.title}
+                        </Anchor>
+                        {s.subsections.length > 0 && (
+                            <Box pl="md" mt={2}>
+                                {s.subsections.map((x) => (
+                                    <Box key={x.label}>
+                                        <Anchor
+                                            size="sm"
+                                            onClick={() =>
+                                                openGuide(guideUrl("designGuide", x.label))}
+                                        >
+                                            {x.title}
+                                        </Anchor>
+                                    </Box>
+                                ))}
+                            </Box>
+                        )}
+                    </Box>
+                ))}
+            </Box>
         </Stack>
-        </Box>
     );
+
+    // ---- Example 1: the number of designs ---------------------------------------
+    const N = designCount(EX_OPTIONS);
+    const exampleCount = (
+        <Example n={1} title="Number of designs of a problem with four decisions">
+            <OriginMark of={["page", "assumption"]} set={["options per decision"]}
+                arithmetic={`N = ${EX_OPTIONS.join(" × ")} = ${N}`} />
+            <Text size="sm">
+                Four decisions offer {EX_OPTIONS.join(", ")} options.  The number of complete designs is the
+                product, N = {N}, an upper bound that dependence between the decisions can only lower.
+            </Text>
+        </Example>
+    );
+
+    // ---- Example 2: cost of a screen -------------------------------------------
+    const sc = screenCosts(N, EX_PASSED, EX_C, EX_S);
+    const exampleScreen = (
+        <Example n={2} title="Cost of a screen that passes six of the designs">
+            <OriginMark of={["page", "assumption"]} set={["designs passed", "cost of a simulation", "cost of screening one design"]}
+                arithmetic="C0 = N c; C1 = N s + n c; s/c < 1 − n/N" />
+            <Table withTableBorder withColumnBorders fz="xs" data-example-screen="">
+                <Table.Thead><Table.Tr>
+                    <Table.Th>N</Table.Th><Table.Th>n</Table.Th><Table.Th>c</Table.Th><Table.Th>s</Table.Th>
+                    <Table.Th>C0</Table.Th><Table.Th>C1</Table.Th><Table.Th>C1/C0</Table.Th><Table.Th>1 − n/N</Table.Th>
+                </Table.Tr></Table.Thead>
+                <Table.Tbody><Table.Tr>
+                    <Table.Td>{N}</Table.Td><Table.Td>{EX_PASSED}</Table.Td><Table.Td>{f(EX_C, 2)}</Table.Td>
+                    <Table.Td>{f(EX_S, 2)}</Table.Td><Table.Td>{f(sc.full, 1)}</Table.Td>
+                    <Table.Td>{f(sc.screened, 1)}</Table.Td><Table.Td>{f(sc.screened / sc.full, 3)}</Table.Td>
+                    <Table.Td>{f(sc.breakEven, 4)}</Table.Td>
+                </Table.Tr></Table.Tbody>
+            </Table>
+            <Text size="sm">
+                With a simulation costing {f(EX_C, 1)} cost units and a screen {f(EX_S, 2)} per design, simulating
+                all {N} designs costs {f(sc.full, 1)} and the screened route {f(sc.screened, 1)}, a ratio of{" "}
+                {f(sc.screened / sc.full, 3)}.  The ratio s/c = {f(EX_S / EX_C, 3)} is far below the limit{" "}
+                {f(sc.breakEven, 4)}, so the cost of the screen leaves the decision to the risk that the best
+                design is among the {N - EX_PASSED} discarded.
+            </Text>
+        </Example>
+    );
+
+    // ---- Example 3: deviation of a heuristic from a run ------------------------
+    const qh = (EX_QA + EX_QB) / 2;
+    const dev = deviation(EX_QS, qh);
+    const inside = insideRange(EX_QS, EX_QA, EX_QB);
+    const exampleDeviation = (
+        <Example n={3} title="Deviation of a stated range from a simulated value">
+            <OriginMark of={["page", "assumption"]} set={["lower end of the range", "upper end of the range", "simulated value"]}
+                arithmetic="Qh = (Qa + Qb)/2; δ = (Qs − Qh)/Qs; inside when Qa ≤ Qs ≤ Qb" />
+            <Table withTableBorder withColumnBorders fz="xs" data-example-deviation="">
+                <Table.Thead><Table.Tr>
+                    <Table.Th>Qa</Table.Th><Table.Th>Qb</Table.Th><Table.Th>Qh</Table.Th>
+                    <Table.Th>Qs</Table.Th><Table.Th>δ</Table.Th><Table.Th>Qs inside [Qa, Qb]</Table.Th>
+                </Table.Tr></Table.Thead>
+                <Table.Tbody><Table.Tr>
+                    <Table.Td>{f(EX_QA, 2)}</Table.Td><Table.Td>{f(EX_QB, 2)}</Table.Td><Table.Td>{f(qh, 2)}</Table.Td>
+                    <Table.Td>{f(EX_QS, 2)}</Table.Td><Table.Td>{f(dev, 4)}</Table.Td>
+                    <Table.Td>{inside ? "inside" : "outside"}</Table.Td>
+                </Table.Tr></Table.Tbody>
+            </Table>
+            <Text size="sm">
+                A dimensionless quantity with the stated range {f(EX_QA, 1)} to {f(EX_QB, 1)} returns the centre{" "}
+                {f(qh, 1)}; the simulated value {f(EX_QS, 1)} lies inside the range, so the rule holds for the case,
+                and the deviation of the centre is {f(100 * dev, 1)} % of the simulated value.
+            </Text>
+        </Example>
+    );
+
+    // ---- the chapter: one section per quantity or method, titled by it ---------
+    const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
+    const blocks: LessonBlock[] = [
+        //  The figure stands before its own text: its top is on the first screen.
+        { id: "design-heuristic", title: RT_STEPS[0]!.title,
+          pieces: [bench(figureBench), { kind: "step", n: 1 }, bench(exampleCount)] },
+        { id: "screening", title: RT_STEPS[1]!.title, pieces: [{ kind: "step", n: 2 }, bench(exampleScreen)] },
+        { id: "deviation", title: RT_STEPS[2]!.title, pieces: [{ kind: "step", n: 3 }, bench(exampleDeviation)] },
+        { id: "standards", title: RT_STEPS[3]!.title, pieces: [{ kind: "step", n: 4 }] },
+        { id: "index", title: RT_STEPS[4]!.title, pieces: [{ kind: "step", n: 5 }] },
+    ];
+
+    const doc: LessonDoc = {
+        form: "handbook",
+        title: "Design heuristics: choosing equipment before simulating",
+        question: RT_OPENING,
+        openingNumber: sections !== null ? (
+            <Box data-opening-number="">
+                <Text size="sm">
+                    The index of the guide lists {sections.length} chapters and {total - sections.length} sections.
+                </Text>
+                <OriginMark of="reference" note="counted from the generated index of the guide's chapter and section titles" />
+            </Box>
+        ) : undefined,
+        steps: RULES_OF_THUMB_STEPS, quiz: RULES_OF_THUMB_QUIZ, limits: RT_LIMITS,
+        blocks,
+    };
+    return <LessonDocument tool="rules-of-thumb" doc={doc} alerts={alerts} />;
 }
+
+export default RulesOfThumbTool;
+
+export { RT_LIMITS, RT_OPENING, RT_QUIZ, RT_STEPS };

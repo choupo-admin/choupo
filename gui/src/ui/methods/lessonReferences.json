@@ -287,6 +287,15 @@
             "evidence": "Open Library ISBN 0139777458: authors, title, 3rd ed., Prentice Hall PTR, 1999 (C259 thermodynamics-and-reaction audit)",
             "date": "2026-11-09"
           }
+        },
+        {
+          "text": "Hansen, C. M. (1969). The universality of the solubility parameter. Ind. Eng. Chem. Prod. Res. Dev. 8(1), 2-11. doi:10.1021/i360029a002",
+          "note": "The three-component parameters and the solvent ratings the chapter compares with.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/i360029a002: authors, title, journal, volume, pages and year match",
+            "date": "2026-12-07"
+          }
         }
       ]
     },
@@ -2456,7 +2465,6 @@
       ]
     },
     "property-data-sources": {
-      "pageSources": "The map of free sources",
       "references": [
         {
           "text": "Fukano, M.; Matsuda, H.; Kurihara, K.; Ochi, K. (2006). Ebulliometric Determination of Vapor–Liquid Equilibria for Methanol + Ethanol + Dimethyl Carbonate. J. Chem. Eng. Data 51(4), 1458–1463.",
@@ -2506,6 +2514,15 @@
             "method": "official",
             "evidence": "www.codata.info/resources/databases/key1.html: CODATA's own table page names this book as its reference (C322)",
             "date": "2026-11-12"
+          }
+        },
+        {
+          "text": "Wilkinson, M. D. et al. (2016). The FAIR guiding principles for scientific data management and stewardship. Sci. Data 3, 160018. doi:10.1038/sdata.2016.18",
+          "note": "The principles behind citing and reusing a datum.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1038/sdata.2016.18: authors, title, journal, volume, pages and year match",
+            "date": "2026-12-07"
           }
         }
       ]
@@ -2836,6 +2853,15 @@
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1002/aic.690240605: authors, title, container, volume, pages and year matched (electrolyte-models EduTool)",
             "date": "2026-11-12"
+          }
+        },
+        {
+          "text": "Pitzer, K. S.; Kim, J. J. (1974). Thermodynamics of electrolytes. IV. Activity and osmotic coefficients for mixed electrolytes. J. Am. Chem. Soc. 96(18), 5701-5707. doi:10.1021/ja00825a004",
+          "note": "The mixing terms the chapter names beside the single-salt Pitzer equations.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ja00825a004: authors, title, journal, volume, issue, pages and year match",
+            "date": "2026-12-07"
           }
         }
       ]
@@ -3427,7 +3453,6 @@
       ]
     },
     "open-molecular-tools": {
-      "pageSources": "The cards",
       "references": [
         {
           "text": "Sun, Q.; Berkelbach, T. C.; Blunt, N. S.; Booth, G. H.; Guo, S.; Li, Z.; Liu, J.; McClain, J. D.; Sayfutyarova, E. R.; Sharma, S.; Wouters, S.; Chan, G. K.-L. (2018). PySCF: the Python-based simulations of chemistry framework. WIREs Comput. Mol. Sci. 8(1), e1340.",
@@ -4878,6 +4903,37 @@
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1063/1.1461829: authors, title, journal, volume, pages and year match",
             "date": "2026-12-07"
+          }
+        }
+      ]
+    },
+    "rules-of-thumb": {
+      "references": [
+        {
+          "text": "Turton, R.; Shaeiwitz, J. A.; Bhattacharyya, D.; Whiting, W. B. (2018). Analysis, Synthesis, and Design of Chemical Processes, 5th ed. Prentice Hall / Pearson. ISBN 978-0-13-417740-3.",
+          "note": "One of the rule-of-thumb appendices the Process Design Heuristics guide names as the ones it extends.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library: ISBN 9780134177403, Prentice Hall PTR, 2018, author Richard A. Turton (C259 design-and-economics audit; C259 numerics audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Seider, W. D.; et al. (2017). Product and Process Design Principles: Synthesis, Analysis and Evaluation, 4th ed. Wiley. ISBN 978-1-119-28263-1.",
+          "note": "One of the rule-of-thumb appendices the Process Design Heuristics guide names as the ones it extends.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 9781119282631: 4th ed., Wiley, 2016 (copyright 2017), xxxiv + 738 pp. (C259 design-and-economics audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Towler, G.; Sinnott, R. (2012). Chemical Engineering Design: Principles, Practice and Economics of Plant and Process Design, 2nd ed. Butterworth-Heinemann. ISBN 978-0-08-096659-5.",
+          "note": "One of the rule-of-thumb appendices the Process Design Heuristics guide names as the ones it extends.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 9780080966595: title, subtitle, 2nd ed., Butterworth-Heinemann, 2012, 1320 pp., by-statement 'Gavin Towler, Ray Sinnott' (C259 design-and-economics audit; record re-read 2026-11-09)",
+            "date": "2026-11-09"
           }
         }
       ]

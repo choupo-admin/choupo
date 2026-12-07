@@ -1670,6 +1670,57 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "what-survives-the-run-and-what-a-reader-months-later-can-check": "record-of-a-fitted-parameter",
     "why-squares-and-what-choosing-them-quietly-assumes": "weighting-and-the-error-model",
   },
+  "electrolyte-models": {
+    // 2026-12-07 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
+    "check-your-understanding": "problems",
+    "every-model-starts-from-the-same-term-an-ion-is-never-ideal-even-dilute": "debye-huckel-limiting-law",
+    "the-choice-as-four-questions": "selection-by-the-composition-of-the-solution",
+    "the-deviation-as-a-design-number-the-osmotic-pressure-a-membrane-must-overcome": "osmotic-pressure",
+    "the-same-salt-under-each-model-against-measurement": "comparison-with-measured-tables",
+    "what-each-model-adds-to-the-limit": "davies-equation",
+  },
+  "open-molecular-tools": {
+    // 2026-12-07 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
+    "check-your-understanding": "problems",
+    "choosing-a-thesis": "licences-of-open-programs-and-of-their-data",
+    "how-to-read-a-card": "licences-of-open-programs-and-of-their-data",
+    "one-chain-from-a-smiles-string-to-a-record": "ideal-gas-entropy-from-molecular-structure",
+    "start-from-the-question-not-the-program": "licences-of-open-programs-and-of-their-data",
+  },
+  "solvent-mixture": {
+    // 2026-12-07 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
+    "check-your-understanding": "problems",
+    "is-the-blend-one-liquid-three-answers": "phase-check-of-the-blend",
+    "the-curve-with-the-pure-solvents-at-its-ends": "mixture-of-solvents",
+    "the-distance-and-the-sphere": "hansen-distance-and-relative-energy-difference",
+    "thirteen-pure-solvents-beside-what-hansen-observed": "comparison-with-observed-dissolution",
+    "two-solvents-one-line-between-them": "mixture-of-solvents",
+    "which-solvent-for-what-at-what-temperature": "hansen-solubility-parameters",
+  },
+  "property-data-sources": {
+    // 2026-12-07 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
+    "a-real-record-read-line-by-line": "a-fitted-record-of-the-catalogue",
+    "a-source-is-three-things": "free-sources-and-their-licences",
+    "check-your-understanding": "problems",
+    "cite-the-measurement-not-the-compiler": "citation-of-the-primary-measurement",
+    "exercise-may-it-go-into-a-public-repository": "licence-classes-and-permitted-use",
+    "four-permissions-five-classes": "licence-classes-and-permitted-use",
+    "measured-fitted-estimated": "measured-fitted-and-estimated-values",
+    "read-cite-copy-redistribute": "licence-classes-and-permitted-use",
+    "the-record-quoted": "a-fitted-record-of-the-catalogue",
+    "three-questions-pick-the-source": "selection-of-a-source",
+    "uncertainty-travels-with-the-number": "uncertainty-and-the-held-out-deviation",
+  },
+  "filter-press-cycle": {
+    // 2026-12-07 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
+    "a-cake-that-grows-against-a-cloth": "constant-pressure-cake-filtration",
+    "check-your-understanding": "problems",
+    "how-flat-the-peak-is": "sensitivity-of-the-rate-to-the-volume-per-cycle",
+    "the-cycle-filter-wash-and-everything-else": "the-press-cycle-filtration-washing-and-dead-time",
+    "the-press-the-engine-runs": "number-of-presses",
+    "try-it-move-the-dead-time": "constant-pressure-cake-filtration",
+    "where-the-average-rate-peaks": "average-rate-and-the-best-volume-per-cycle",
+  },
 };
 
 /** The renamed keys of one tool (old -> new); empty for a tool that renamed none. */

@@ -34,10 +34,11 @@ import {
   EM_REFUSAL_SALT, EM_SALTS, awFromPhi, chooseModel, csvRow, daviesMolalities, debyeHuckelLimit,
   deviation, emDaviesCaseFiles, emFile, emMolalities, emOpName, emPackageCaseFiles, emTag,
   heldOutByCuration, ionicStrength, osmoticPressureBar, readDaviesRun, readPackageRun, saltById,
+  daviesHandGamma, pitzerHandGamma,
   type ChoiceAnswers, type RunLike,
 } from "../src/case/electrolyteModels.js";
-import { inSampleAgainst, measuredTable, pairRecord } from "../src/ui/methods/electrolyteModelsData.js";
-import { EM_CITATIONS, EM_STEPS } from "../src/ui/methods/electrolyteModelsLesson.js";
+import { inSampleAgainst, measuredTable, pairRecord, pitzerParams } from "../src/ui/methods/electrolyteModelsData.js";
+import { EM_CITATIONS, EM_OPENING, EM_QUIZ, EM_STEPS } from "../src/ui/methods/electrolyteModelsLesson.js";
 import { ElectrolyteModelsTool, tableCite } from "../src/ui/methods/ElectrolyteModelsTool.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 
@@ -69,6 +70,34 @@ describe("the page's arithmetic, against hand values", () => {
     //  phi = 1 is van 't Hoff: Pi = nu m M_w R T / V_w.
     expect(osmoticPressureBar(awFromPhi(NaCl, 1, 1)))
       .toBeCloseTo(2 * 0.018015 * 8.314462618 * 298.15 / 1.807e-5 / 1e5, 9);
+  });
+});
+
+describe("the hand evaluations of the chapter's examples", () => {
+  it("Davies by hand: NaCl at I = 0.5 gives 0.7332, and CaCl2 at 0.05 mol/kg gives 0.577 (the problem's answer)", () => {
+    expect(daviesHandGamma(NaCl, 0.5)).toBeCloseTo(0.73325, 4);
+    expect(daviesHandGamma(CaCl2, 0.05)).toBeCloseTo(0.5770, 4);
+  });
+  it("the limiting law at 0.01 mol/kg gives 0.889 (the problem's answer)", () => {
+    expect(debyeHuckelLimit(NaCl, 0.01).gamma).toBeCloseTo(0.8892, 4);
+  });
+  it("the osmotic pressure of the problem: NaCl, 0.5 mol/kg, phi 0.92, is 22.7 bar (ideal 24.7)", () => {
+    expect(osmoticPressureBar(awFromPhi(NaCl, 0.5, 0.92))).toBeCloseTo(22.737, 2);
+    expect(osmoticPressureBar(awFromPhi(NaCl, 0.5, 1))).toBeCloseTo(24.714, 2);
+  });
+  it("Pitzer by hand from the record's 25 C parameters equals the engine's mean coefficient", () => {
+    //  Engine values (choupoProps, electrolyteActivity, native run of the tree, 2026-12-07, 9 digits):
+    //  the hand evaluation of PitzerSingleSalt::lnGammaPM agreed to 1e-8 at every one of 16 points
+    //  (4 salts x 0.1, 0.5, 1, 2 mol/kg); four of them are held here.
+    const engine: [typeof NaCl, number, number][] = [
+      [NaCl, 1, 0.657171577], [KCl, 1, 0.604281387], [CaCl2, 0.5, 0.445272359], [Na2SO4, 0.5, 0.265770183],
+    ];
+    for (const [s, m, g] of engine) expect(pitzerHandGamma(s, pitzerParams(s)!, m)).toBeCloseTo(g, 8);
+  });
+  it("the record carries beta(2) for CaCl2 only among the four salts", () => {
+    expect(pitzerParams(CaCl2)!.beta2).not.toBe(0);
+    for (const s of [NaCl, KCl, Na2SO4]) expect(pitzerParams(s)!.beta2).toBe(0);
+    expect(pitzerParams(EM_REFUSAL_SALT)!.alpha1).toBe(1.4);
   });
 });
 
@@ -275,27 +304,29 @@ describe("the lesson", () => {
       expect(line, `${c.file}:${c.line}`).toContain(c.contains);
     }
   });
-  it("every line number typed into the prose lands on a held citation", () => {
-    //  EM_CITATIONS held the lines; the numbers written in the student-visible
-    //  prose drifted by 10-30 lines without any test noticing (C453).  Every
-    //  `File.ext, line N` / `lines N-M [and N-M]` in the lesson text must contain
-    //  a citation of that file.
-    const src = repo("gui/src/ui/methods/electrolyteModelsLesson.ts").split("export const EM_STEPS")[1] ?? "";
-    const re = /([A-Za-z]+\.(?:H|cpp)), lines? ([0-9]+(?:-[0-9]+)?(?: and [0-9]+(?:-[0-9]+)?)?)/g;
-    let n = 0;
-    for (const m of src.matchAll(re)) {
-      const held = EM_CITATIONS.filter((c) => c.file.endsWith("/" + m[1])).map((c) => c.line);
-      for (const r of (m[2] ?? "").split(" and ")) {
-        const [a = 0, b] = r.split("-").map(Number);
-        const hi = b ?? a;
-        expect(held.some((l) => l >= a && l <= hi), `${m[1]} ${r}`).toBe(true);
-        n++;
-      }
-    }
-    expect(n).toBeGreaterThanOrEqual(10);
+  it("the prose cites no line number: the engine files are named, the lines are held by EM_CITATIONS", () => {
+    const src = repo("gui/src/ui/methods/electrolyteModelsLesson.ts").split("export const EM_OPENING")[1] ?? "";
+    expect(src).not.toMatch(/[A-Za-z]+\.(?:H|cpp), lines? [0-9]/);
   });
-  it("has six steps, in order", () => {
-    expect(EM_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6]);
+  it("has eight sections, in order, and an opening paragraph that names the salts and the models", () => {
+    expect(EM_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+    expect(EM_STEPS.map((s) => s.title)).toContain("Debye-Hückel limiting law");
+    expect(EM_OPENING).toMatch(/Davies.*Pitzer.*eNRTL/);
+  });
+  it("addresses no reader: no second person in the lesson or in the page's strings", () => {
+    const files = ["electrolyteModelsLesson.ts", "ElectrolyteModelsTool.tsx"];
+    for (const f of files) {
+      const text = repo(`gui/src/ui/methods/${f}`).split("\n")
+        .filter((l) => !/^\s*(\/\/|\*|\/\*)/.test(l)).join("\n");
+      expect(text, f).not.toMatch(/\b(you|your|yourself)\b/i);
+    }
+  });
+  it("the problems keep their ids and every problem names sections that exist", () => {
+    const ids = EM_QUIZ.map((q) => q.id);
+    for (const id of ["ion-not-ideal", "what-each-adds", "fitted-or-not", "osmotic", "no-pair"]) expect(ids).toContain(id);
+    for (const q of EM_QUIZ) for (const n of q.steps) expect(EM_STEPS.map((x) => x.n)).toContain(n);
+    //  the position of the right answer varies
+    expect(new Set(EM_QUIZ.map((q) => q.correct)).size).toBeGreaterThan(2);
   });
   it("is registered live, on the shelf of its neighbour salt-mixing, with a real theory anchor", () => {
     const t = METHOD_TOOLS.find((x) => x.id === "electrolyte-models")!;
@@ -306,8 +337,8 @@ describe("the lesson", () => {
   });
   it("renders its lesson and controls before any run", () => {
     const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(ElectrolyteModelsTool)));
-    expect(html).toContain("Choosing an electrolyte activity model");
-    expect(html).toContain("Every model starts from the same term");
+    expect(html).toContain("Activity models for aqueous electrolytes");
+    expect(html).toContain("Debye-Hückel limiting law");
     expect(html).toContain("limiting law plot");
     expect(html).toContain("Hamer and Wu (1972)");
   });

@@ -65,14 +65,12 @@ gui/src/ui/methods/DemandForecastTool.tsx	3
 gui/src/ui/methods/DryerArrangements.tsx	3
 gui/src/ui/methods/DryingCards.tsx	17
 gui/src/ui/methods/DryingCurveTool.tsx	7
-gui/src/ui/methods/ElectrolyteModelsTool.tsx	7
 gui/src/ui/methods/EpsilonNtuTool.tsx	6
 gui/src/ui/methods/EquilibriumOrRateBasedTool.tsx	8
 gui/src/ui/methods/FaultCharts.tsx	8
 gui/src/ui/methods/FaultDiagrams.tsx	5
 gui/src/ui/methods/FaultFigures.tsx	16
 gui/src/ui/methods/FeedStageTool.tsx	9
-gui/src/ui/methods/FilterPressTool.tsx	5
 gui/src/ui/methods/FlashOperatingLineTool.tsx	1
 gui/src/ui/methods/FluidisationLabTab.tsx	11
 gui/src/ui/methods/FluidisedBedsTool.tsx	19
@@ -93,7 +91,6 @@ gui/src/ui/methods/PumpSystemTool.tsx	3
 gui/src/ui/methods/RayleighTool.tsx	5
 gui/src/ui/methods/RelaxationFigures.tsx	10
 gui/src/ui/methods/ResidueCurvesTool.tsx	6
-gui/src/ui/methods/SolventMixtureTool.tsx	7
 gui/src/ui/methods/StackDispersionTool.tsx	18
 gui/src/ui/methods/TearStreamsTool.tsx	3
 gui/src/ui/methods/ThielePelletTool.tsx	5

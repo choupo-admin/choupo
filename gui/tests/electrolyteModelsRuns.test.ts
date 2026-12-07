@@ -87,7 +87,7 @@ describe("electrolyte-models: the runs the page starts on open all finish", () =
   }
 });
 
-describe("electrolyte-models step 6: the run behind the button", () => {
+describe("electrolyte-models pair records: the run behind the button", () => {
   it("Pitzer on MgSO4 answers", () => {
     const r = runProps(emPackageCaseFiles(EM_REFUSAL_SALT, "Pitzer", EM_REFUSAL_MS));
     expect(r.status, lastErrorLine(r.out)).toBe(0);
