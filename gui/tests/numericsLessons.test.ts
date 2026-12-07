@@ -398,7 +398,7 @@ describe("every file:line these pages cite into the engine resolves", () => {
     ["src/unitOperations/flowsheet/Flowsheet.cpp", 3920, "recRelax"],
     ["src/unitOperations/flowsheet/Flowsheet.cpp", 4169, "Globalisation::armijo"],
     ["src/unitOperations/flowsheet/Flowsheet.cpp", 4171, "recycleMaxStep"],
-    ["src/solver/NewtonND.cpp", 619, "armijo"],
+    ["src/solver/NewtonND.cpp", 632, "armijo"],
     ["src/unitOperations/flowsheet/Flowsheet.cpp", 3760, "recycleWegsteinQmin"],
     ["src/unitOperations/flowsheet/Flowsheet.cpp", 3761, "recycleWegsteinQmax"],
     ["src/unitOperations/flowsheet/Flowsheet.cpp", 3879, "normL2(gx, x)"],
@@ -424,13 +424,13 @@ describe("every file:line these pages cite into the engine resolves", () => {
     ["src/unitOperations/flowsheet/Flowsheet.cpp", 3758, "γ-info"],
     ["src/unitOperations/flowsheet/Flowsheet.cpp", 3905, "|dQ/Q|"],
     ["src/unitOperations/flowsheet/Flowsheet.cpp", 3491, "FAILED solve"],
-    ["src/solver/NewtonND.cpp", 190, "central finite differences"],
+    ["src/solver/NewtonND.cpp", 196, "central finite differences"],
     //  291, not 290: the engine gained a comment line above it and the
     //  anchor was left behind.  The lesson's own citation is the RANGE
     //  288-291 and still covers it; this list holds the ONE line that must
     //  carry the string.  (Drift found 2026-09-16 by an unrelated slice --
     //  a pre-existing red that had nothing to do with it.)
-    ["src/applications/choupoSolve/main.cpp", 336, "Mass balance (global)"],
+    ["src/applications/choupoSolve/main.cpp", 337, "Mass balance (global)"],
     ["src/streams/ProcessStream.H", 96, "kmol/s"],
     // --- tear streams: the plan contract
     ["src/unitOperations/flowsheet/Flowsheet.cpp", 5433, "Flowsheet::validateSequentialPlan"],
