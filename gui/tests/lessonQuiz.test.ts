@@ -760,6 +760,7 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "solvent-mixture": {
     quiz: SOLVENT_QUIZ, quizName: "SOLVENT_QUIZ", lesson: SOLVENT_STEPS, lessonName: "SOLVENT_STEPS",
     file: "src/ui/methods/SolventMixtureTool.tsx",
+    maxQuestions: { n: 8, why: "C535 handbook chapter: the four questions of the earlier page keep their ids, four numerical problems (distance, blend, basis conversion, variance identity) are added with their answers" },
   },
   "sour-water": {
     quiz: SOURWATER_QUIZ, quizName: "SOURWATER_QUIZ", lesson: SOURWATER_STEPS, lessonName: "SOURWATER_STEPS",
@@ -816,6 +817,7 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "open-molecular-tools": {
     quiz: OT_QUIZ, quizName: "OT_QUIZ", lesson: OT_STEPS, lessonName: "OT_STEPS",
     file: "src/ui/methods/OpenMolecularToolsTool.tsx", tool: OpenMolecularToolsTool,
+    maxQuestions: { n: 11, why: "C535 handbook chapter: the four questions of the earlier page keep their ids, seven numerical problems (entropy at 101325 Pa, symmetry number, vibrational population, size term, Gibbs-ensemble acceptance, xtb deviation, molar mass) are added with their answers" },
   },
   "operator-panels": {
     quiz: PANEL_QUIZ, quizName: "PANEL_QUIZ", lesson: PANEL_STEPS, lessonName: "PANEL_STEPS",

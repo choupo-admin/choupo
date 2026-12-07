@@ -272,6 +272,12 @@ export const WITNESS_OUTPUTS: readonly WitnessOutput[] = [
     file: "hansen_screen.csv",
     readBy: ["solventMixtureLesson.test.ts"],
   },
+  //  The solvent-mixture chapter (C535): the engine's Hildebrand ladder beside the length of the Hansen triple.
+  {
+    caseDir: "tutorials/props/molecular/solubility01_hildebrand_ladder",
+    file: "solubility.csv",
+    readBy: ["solventMixtureLesson.test.ts"],
+  },
   //  The Explorer's phase-split lens (C118 stage 2): the scan's CSV and the
   //  run's stdout, whose result block (`phaseSplitScans`) the adapter reads
   //  -- the test holds the block's shaping to the CSV of the same run.

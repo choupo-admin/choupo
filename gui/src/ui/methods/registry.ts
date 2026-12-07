@@ -629,23 +629,12 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  rule is written at, measured / fitted / estimated, a real catalogue
     //  record quoted line by line, and an exercise.  Between the page that
     //  says how an estimate is made and the page that tests a record.
-    id: "property-data-sources", level: "intro", blurb: "Find a property datum and decide whether it may be published.",
-    label: "Where to find property data",
+    id: "property-data-sources", level: "intro", blurb: "Where property data come from, their licences, and a held-out fit.",
+    label: "Sources of property data (selection, licence, provenance)",
     discipline: "Property data & parameters",
     kind: "notes", status: "live",
-    origins: ["page", "reference", "assumption"],
-    teaches: "Which property, which system, which conditions picks the kind "
-      + "of source; a map of free sources (the ThermoML archive, the NIST "
-      + "Chemistry WebBook, the IUPAC-NIST Solubility Data Series, the NASA "
-      + "Glenn coefficients, the CODATA Key Values, Sander's Henry's law "
-      + "compilation, the ChemSep pure-component databank, PubChem for "
-      + "identity) with what each holds, how to reach and cite it and what "
-      + "its licence allows; the classes that cannot enter a public project "
-      + "(NonCommercial, no grant, provenance laundering); read, cite, copy "
-      + "a value, redistribute as four permissions; measured, fitted and "
-      + "estimated values and the held-out deviation; cite the primary, "
-      + "never the compiler; a real NRTL record's provenance read line by "
-      + "line; and an exercise deciding whether six data may be published.",
+    origins: ["engine", "page", "reference"],
+    teaches: "Which property, system and conditions select the kind of source; a map of free sources read on their own pages (the ThermoML archive, the NIST Chemistry WebBook, the IUPAC-NIST Solubility Data Series, NASA Glenn coefficients, CODATA Key Values, Sander's Henry's law compilation, the ChemSep pure-component databank, PubChem for identity) with what each holds, how it is reached and cited, and what its licence allows; the licence classes and the four permissions (read, cite, copy, redistribute); measured, fitted and estimated values; the acceptance band of a fit derived from the measurements' uncertainty and the held-out deviation, with the engine's run of one measured series; a catalogue record read line by line.",
     theory: "sec:data-provenance-questions",
   },
   {
@@ -660,21 +649,12 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  Choupo record or comparison, and one thesis idea.  Every example says
     //  whether it was run.  It sits beside `property-data-sources`: that page
     //  is about measured values, this one about computed ones.
-    id: "open-molecular-tools", level: "advanced", blurb: "Find the open program that answers a question about a molecule.",
-    label: "From molecules to properties: the open tools",
+    id: "open-molecular-tools", level: "advanced", blurb: "Open programs that compute properties from molecular structure, with licences.",
+    label: "From molecular structure to properties: the open tools",
     discipline: "Property data & parameters",
     kind: "notes", status: "live",
-    origins: ["reference"],
-    teaches: "Which open-source program answers which question about a "
-      + "molecule or a mixture: quantum chemistry (PySCF, Psi4, xtb) to "
-      + "geometry, frequencies and ideal-gas Cp and S; COSMO-SAC and "
-      + "openCOSMO-RS to activity coefficients without mixture data; UNIFAC "
-      + "and PC-SAFT with ugropy, thermo and Clapeyron; Gibbs-ensemble and "
-      + "grand-canonical Monte Carlo (Cassandra, GOMC, RASPA); RDKit from a "
-      + "SMILES string to a structure; CoolProp and Cantera as the reference "
-      + "side of a comparison.  For each: its licence and how it was read, "
-      + "how to run a first example with no installation, where it meets a "
-      + "Choupo record, and one thesis idea.",
+    origins: ["engine", "page", "reference"],
+    teaches: "Ideal-gas entropy from structure by rigid-rotor harmonic-oscillator statistics beside the engine's record; COSMO-SAC, UNIFAC and Dortmund UNIFAC as the engine evaluates them, against measured bubble temperatures and Table XI; Gibbs-ensemble acceptance; structure identity; the open programs with their licences.",
     theory: "ch:cosmosac",
   },
   {
@@ -2350,24 +2330,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  three parameters are, beside the Hildebrand lesson.  `theory` is the
   //  Theory Guide subsection written for it.
   {
-    id: "solvent-mixture", level: "core", blurb: "Choose a solvent or blend by Hansen distance.",
+    id: "solvent-mixture", level: "core", blurb: "Hansen distance of solvents and blends from a solute.",
     label: "Choosing a solvent, or a solvent mixture",
     discipline: "Thermodynamics", kind: "selection", status: "live",
-    origins: ["engine", "reference", "assumption"],
-    teaches: "Which solvent, or which blend of two, for a given substance: "
-      + "Hansen's three parameters with the temperature they were placed "
-      + "at, the distance of a solvent from the solute's sphere and the "
-      + "relative energy difference where a radius was measured, the "
-      + "volume-fraction mixture rule as a checked rule of thumb, and the "
-      + "phase check that refuses to average a pair the activity model "
-      + "finds two-phase -- the student predicts the best composition "
-      + "before the engine's curve is shown, on a synthetic pair whose "
-      + "minimum sits at 50:50 by construction, then meets Hansen's own "
-      + "polystyrene with hexane + acetone (better than either) and hexane "
-      + "+ nitromethane (the rule likes it, UNIFAC refuses it), beside the "
-      + "dissolution ratings he recorded; and the sentence that a small "
-      + "distance is a compatibility indicator, never a saturation "
-      + "concentration.",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "Hansen parameters and the reference temperature of a placement; the distance and the relative energy difference to the sphere of a solute; the volume-fraction mixture rule, derived within regular-solution theory; the conversion of a declared basis to volume fractions; the Teas fractions; the phase check that declines to average a pair the activity model finds two-phase; the comparison with Hansen's observed dissolution ratings.",
     theory: "ch:hansen-mixture",
   },
   //  COMMISSIONED 2026-11-24 (DEV.md 4c C503), from a reading of a practitioner's

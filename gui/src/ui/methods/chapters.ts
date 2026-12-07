@@ -1679,6 +1679,38 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "the-same-salt-under-each-model-against-measurement": "comparison-with-measured-tables",
     "what-each-model-adds-to-the-limit": "davies-equation",
   },
+  "open-molecular-tools": {
+    // 2026-12-07 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
+    "check-your-understanding": "problems",
+    "choosing-a-thesis": "licences-of-open-programs-and-of-their-data",
+    "how-to-read-a-card": "licences-of-open-programs-and-of-their-data",
+    "one-chain-from-a-smiles-string-to-a-record": "ideal-gas-entropy-from-molecular-structure",
+    "start-from-the-question-not-the-program": "licences-of-open-programs-and-of-their-data",
+  },
+  "solvent-mixture": {
+    // 2026-12-07 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
+    "check-your-understanding": "problems",
+    "is-the-blend-one-liquid-three-answers": "phase-check-of-the-blend",
+    "the-curve-with-the-pure-solvents-at-its-ends": "mixture-of-solvents",
+    "the-distance-and-the-sphere": "hansen-distance-and-relative-energy-difference",
+    "thirteen-pure-solvents-beside-what-hansen-observed": "comparison-with-observed-dissolution",
+    "two-solvents-one-line-between-them": "mixture-of-solvents",
+    "which-solvent-for-what-at-what-temperature": "hansen-solubility-parameters",
+  },
+  "property-data-sources": {
+    // 2026-12-07 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
+    "a-real-record-read-line-by-line": "a-fitted-record-of-the-catalogue",
+    "a-source-is-three-things": "free-sources-and-their-licences",
+    "check-your-understanding": "problems",
+    "cite-the-measurement-not-the-compiler": "citation-of-the-primary-measurement",
+    "exercise-may-it-go-into-a-public-repository": "licence-classes-and-permitted-use",
+    "four-permissions-five-classes": "licence-classes-and-permitted-use",
+    "measured-fitted-estimated": "measured-fitted-and-estimated-values",
+    "read-cite-copy-redistribute": "licence-classes-and-permitted-use",
+    "the-record-quoted": "a-fitted-record-of-the-catalogue",
+    "three-questions-pick-the-source": "selection-of-a-source",
+    "uncertainty-travels-with-the-number": "uncertainty-and-the-held-out-deviation",
+  },
 };
 
 /** The renamed keys of one tool (old -> new); empty for a tool that renamed none. */
