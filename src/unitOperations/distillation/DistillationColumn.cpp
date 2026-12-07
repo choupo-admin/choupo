@@ -50,6 +50,8 @@ License
 #include "ColumnTypedProperties.H"
 #include "ColumnDiagnosis.H"
 #include "ColumnLayout.H"
+#include "ColumnState.H"
+#include "ColumnResidual.H"
 #include "solver/NewtonRaphson.H"
 #include "thermo/electrolyte/ReactiveVLE.H"
 #include "solver/NewtonND.H"
@@ -817,7 +819,13 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     const bool&        partialCond = spec.partialCond;
     const bool&        murphreeTopIsDevice = spec.murphreeTopIsDevice;
     const bool&        twoLiq = spec.twoLiq;
-    scalar R = spec.R, D = spec.D;                 // this body moves both
+    scalar R = spec.R;                             // this body moves R and D
+    //  C566 S6a: the CMO flows and the continuation's switches live in these two records
+    //  (ColumnState.H); the old names below are references into them.
+    columnState::Traffic traffic;
+    columnState::Continuation cont;
+    traffic.D = spec.D;
+    scalar& D = traffic.D;
     const scalar&      Bspec = spec.Bspec;
     const scalar&      boilup = spec.boilup;
     const std::vector<scalar>&  Ffeed = spec.Ffeed;
@@ -993,9 +1001,9 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                       << decSeed.layers.wOrg << ")\n";
     }
     const scalar Rseed = R;
-    scalar decHomS = 1.0;      // reflux blend: 0 = total condenser at R = decRhom, 1 = the decanter (continuation)
+    scalar& decHomS = cont.decHomS;      // reflux blend: 0 = total condenser at R = decRhom, 1 = the decanter (continuation)
     const scalar decRhom = 8.0;
-    columnDecanter::Trial decFrozen;      // the held decanter of the continuation's first rung
+    columnDecanter::Trial& decFrozen = cont.decFrozen;      // the held decanter of the continuation's first rung
     if (decant)
     {
         decFrozen.R = decRhom;  decFrozen.w = decSeed.layers.wOrg;
@@ -1003,7 +1011,9 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     }
 
     // ---- CMO flow profile L[j] (down), V[j] (up) -----------------------
-    std::vector<scalar> L(N, 0.0), V(N, 0.0);
+    traffic.L.assign(N, 0.0);  traffic.V.assign(N, 0.0);
+    std::vector<scalar>& L = traffic.L;
+    std::vector<scalar>& V = traffic.V;
     if (specBoil)
     {
         //  The SEED's D and R from the two declared specs, ANNOUNCED (no silent
@@ -1047,7 +1057,8 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
 
     scalar totFeed = 0.0, totDraw = 0.0;
     for (std::size_t j = 0; j < N; ++j) { totFeed += Ffeed[j]; totDraw += Udraw[j] + Wdraw[j]; }
-    scalar Bf = totFeed - D - totDraw;             // bottoms by overall balance
+    traffic.Bf = totFeed - D - totDraw;            // bottoms by overall balance
+    scalar& Bf = traffic.Bf;
     if (Bf <= 0.0)
         throw InfeasibleTrial(columnDiagnosis::noBottomsSentence(dict->name(), totFeed, D, totDraw) + "  (B = sumF - D - sumDraws <= 0, infeasible trial)");
     for (std::size_t j = 1; j < N; ++j)
@@ -1325,7 +1336,6 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     //  went from 17 to 285 iterations, column19/20's CMO seed stopped
     //  NOT converged; at 0.05 they converge in 20 / 16 / 16.  What 0.05
     //  refuses is a composition no stage model could price.
-    constexpr scalar kFractionRoom = 0.05;
     //  The refusals below belong to the bounded contract.  A case may DECLARE
     //  `newton legacy;` in the column's operation to keep the legacy Newton
     //  and its legacy residual (DEV.md 4c C245 slice 3, C246 knob 1): the
@@ -1353,29 +1363,21 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     }
     const bool meshBoxed = (newtonWord != "legacy");
     //  Switched off for phase 1 of a reactive column (see there).
-    bool refuseFractions = true;
-    auto requireFractions = [&](const sVector& xj)
-    {
-        if (!meshBoxed || !refuseFractions) return;
-        for (std::size_t i = 0; i < n; ++i)
-            if (!(xj[i] >= -kFractionRoom))
-                throw InfeasibleTrial("DistillationColumn(simultaneous): a MESH"
-                    " trial has x_" + std::to_string(i) + " = "
-                    + std::to_string(xj[i]) + " < 0 (infeasible trial)");
-    };
+    bool& refuseFractions = cont.refuseFractions;
 
     // Residual: n-1 component balances + bubble-point per stage (+ reaction).
     //  rxnActive is a HOMOTOPY switch: phase 1 solves the column with the
     //  reaction OFF (extents driven to 0 -- robust, converges in a few iters);
     //  phase 2 turns the reaction ON, seeded from the converged non-reactive
     //  profile.  This is the standard way to converge reactive distillation.
-    bool rxnActive = false;
-    scalar mCatScale = 1.0;                            // catalyst-mass continuation (kinetic mode)
+    bool& rxnActive = cont.rxnActive;
+    scalar& mCatScale = cont.mCatScale;                            // catalyst-mass continuation (kinetic mode)
     //  The equilibrium-mode K_a continuation (phase 2, below): the reactive
     //  row reads  ln Q - ln K_a - (1 - s) * lnOffset_k,  so s = 1 is the
     //  column the case declared and s = 0 is the seed's own quotient.
-    scalar homotopyS = 1.0;
-    sVector lnOffset(nRx, 0.0);
+    scalar& homotopyS = cont.homotopyS;
+    cont.lnOffset.assign(nRx, 0.0);
+    sVector& lnOffset = cont.lnOffset;
 
     //  A STAGE REFUSAL ON A NEWTON TRIAL IS A FACT ABOUT THE TRIAL.  After
     //  the seed has been priced, every stage model has shown it can price
@@ -1391,65 +1393,27 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     //  and the converged profile is re-priced below with no such catch, so
     //  nothing refused is ever inside an answer.  Announced once, after the
     //  search, like every stage aid.
-    std::atomic<bool> seedPriced{false};
-    std::atomic<bool> trialRefused{false};
-    std::string       trialRefusal;                    // first message, for the announcement
-    std::mutex        trialRefusalLock;
+    //  C566 S6a: the recorder and the evaluation context of the free-function residual
+    //  (ColumnResidual.{H,cpp}); the old names are references/wrappers kept for the call sites.
+    columnState::TrialRecorder trialRec;
+    std::atomic<bool>& seedPriced = trialRec.seedPriced;
+    std::atomic<bool>& trialRefused = trialRec.trialRefused;
+    std::string&       trialRefusal = trialRec.trialRefusal;
+    std::mutex&        trialRefusalLock = trialRec.trialRefusalLock;
+    columnState::ColumnEval ev{
+        thermo, P, cmoLay, trialRec, traffic, cont,
+        N, n, nv, nU, iDec, nDec, nRx,
+        R, Rseed, balanceScale, meshBoxed,
+        Ffeed, zfeed, Udraw, Wdraw,
+        murphreeMesh, applyMurphree,
+        decant, decSpec,
+        reactive, kinetic, extentOf, rxStages, nu, mCatPerStage,
+        lnKaAt, rateAt };
+    auto requireFractions = [&](const sVector& xj) { columnResidual::requireFractions(ev, xj); };
     auto stageKOnTrial = [&](scalar Tj, const sVector& xj) -> sVector
-    {
-        columnwork::countK();
-        try
-        {
-            //  C245 3d: the incipient-vapour iteration's verdict is read; a
-            //  trial whose vapour did not converge is REFUSED, not priced on
-            //  the last iterate.  (No warm start from a shared "last accepted
-            //  vapour": the MESH residual runs its FD columns in parallel and
-            //  must stay a pure function of its argument.)
-            bool vapOk = true;
-            const sVector Kj = stageVapourK(thermo, Tj, P, xj, nullptr, &vapOk);
-            if (!vapOk)
-                throw InfeasibleTrial("DistillationColumn: the incipient-"
-                    "vapour iteration did not converge on this MESH trial");
-            return Kj;                                    // at its own vapour (C169)
-        }
-        catch (const InfeasibleTrial&) { throw; }
-        catch (const std::exception& e)
-        {
-            rethrowHardRefusal();   // C398 TG-01: a hard refusal is never a number
-            if (!seedPriced.load()) throw;
-            if (!trialRefused.exchange(true))
-            {
-                std::lock_guard<std::mutex> g(trialRefusalLock);
-                const std::string w = e.what();
-                trialRefusal = w.substr(0, w.find('\n'));
-            }
-            throw InfeasibleTrial(std::string("a stage could not price this"
-                " MESH trial: ") + e.what());
-        }
-    };
-    //  The kinetic extent of a stage on a Newton trial.  A law that has no
-    //  value at the trial (a_MeOH -> 0 under Rehfinger & Hoffmann's 1/a_MeOH,
-    //  a non-finite rate) is a fact about the TRIAL: it becomes an
-    //  InfeasibleTrial, announced, and the step is shortened.  No floor is
-    //  hidden here; a floor, if the case wants one, is WRITTEN in its law.
+    { return columnResidual::stageKOnTrial(ev, Tj, xj); };
     auto rateOnTrial = [&](const sVector& xj, scalar Tj) -> scalar
-    {
-        try { return rateAt(xj, Tj, thermo.activity().gamma(Tj, xj)); }
-        catch (const InfeasibleTrial&) { throw; }
-        catch (const std::exception& e)
-        {
-            rethrowHardRefusal();   // C398 TG-01: a hard refusal is never a number
-            if (!seedPriced.load()) throw;
-            if (!trialRefused.exchange(true))
-            {
-                std::lock_guard<std::mutex> g(trialRefusalLock);
-                const std::string w = e.what();
-                trialRefusal = w.substr(0, w.find('\n'));
-            }
-            throw InfeasibleTrial(std::string("the kinetic law has no value at"
-                " this MESH trial: ") + e.what());
-        }
-    };
+    { return columnResidual::rateOnTrial(ev, xj, Tj); };
     auto announceTrialRefusals = [&]()
     {
         if (!trialRefused.load() || verbosity < 1) return;
@@ -1461,16 +1425,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         trialRefused.store(false);
     };
 
-    //  TWO LIQUIDS ON A STAGE (C538 P3a, `liquidPhases two;`): the stages in the split set carry
-    //  their lever-rule liquid I; the vapour leaves in equilibrium with it (K at x^I), while every
-    //  balance keeps the stage's OVERALL liquid x.  `nullptr` is every column's one-liquid path.
-    struct SplitCtx
-    {
-        std::vector<char>             in;      // stage j is in the split set
-        std::vector<sVector>          xI;      // liquid I of each split stage
-        std::vector<sVector>          xII;
-        std::vector<scalar>           beta;
-    };
+    using SplitCtx = columnResidual::SplitCtx;
     //  Per stage of the split set: 1 when the stage's EXPLICIT liquid is liquid I (its minority liquid
     //  at the seed) and the lever rule gives liquid II; 0 when liquid II is explicit.  Written by
     //  twoLiquidSolve for the Newton it runs, read by the padded system's rows and analytic Jacobian.
@@ -1549,107 +1504,8 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                   << worstOwn << " of a reacting species' own entry\n";
     };
     auto residualWith = [&](const sVector& u, const SplitCtx* sctx,
-                            bool lnXClosed = false) -> sVector {
-        std::vector<sVector> x(N), y(N), K(N);
-        sVector T(N);
-        for (std::size_t j = 0; j < N; ++j) {
-            unpack(u, j, x[j], T[j]);
-            requireFractions(x[j]);
-            const bool sp = sctx && sctx->in[j];
-            const sVector& xe = sp ? sctx->xI[j] : x[j];
-            K[j] = stageKOnTrial(T[j], xe);
-            y[j].assign(n, 0.0);
-            for (std::size_t i = 0; i < n; ++i) y[j][i] = K[j][i] * xe[i];
-        }
-        if (murphreeMesh) applyMurphree(y);                // C538: trays at E_MV, see the top
-        //  THE DECANTER INSIDE THE NEWTON: R is an unknown, the CMO traffic moves with it
-        //  (every L_j and V_j shifts by (R - R_seed) D), the layers are unknowns.
-        std::vector<scalar> Lc = L, Vc = V;
-        columnDecanter::Trial dt;
-        if (decant)
-        {
-            dt = columnDecanter::unpack(decSpec, n, u, iDec, y[0], decHomS);
-            if (!(dt.R > 0.0))
-                throw InfeasibleTrial("DistillationColumn(simultaneous): decanter trial with R <= 0");
-            const scalar dRD = (dt.R - Rseed) * D;
-            for (auto& v : Lc) v += dRD;
-            for (auto& v : Vc) v += dRD;
-            for (std::size_t j = 1; j < N; ++j)
-                if (Vc[j] <= 0.0 || Lc[j] < 0.0)
-                    throw InfeasibleTrial("DistillationColumn(simultaneous): decanter trial whose"
-                        " reflux leaves a stage with no vapour or negative liquid (infeasible trial)");
-        }
-        const scalar Rt = decant ? dt.R : R;
-        sVector g(nU, 0.0);
-        for (std::size_t j = 0; j < N; ++j) {
-            const int ext = reactive ? extentOf[j] : -1;
-            scalar xi = 0.0;                               // molar extent on stage j [kmol/s]
-            if (ext >= 0 && rxnActive)
-            {
-                if (kinetic)                               // computed from the rate × catalyst mass
-                {
-                    xi = rateOnTrial(x[j], T[j]) * mCatPerStage * mCatScale / 1000.0;
-                }
-                else
-                    xi = u[N*nv + ext];                    // equilibrium: a free unknown
-            }
-            for (std::size_t i = 0; i + 1 < n; ++i) {       // M_{j,i}  (out − in − generation)
-                scalar m;
-                if (j == 0)                                  // stage 1 (see readCondenserType)
-                {
-                    m = Lc[0]*x[0][i] + D*y[0][i] - Vc[1]*y[1][i];
-                    if (decant) m += Rt*D*(y[0][i] - dt.xReflux[i]);   // the reflux is not x_D
-                }
-                else if (j == N-1)                           // partial reboiler
-                    m = Vc[N-1]*y[N-1][i] + Bf*x[N-1][i]
-                        + Udraw[N-1]*x[N-1][i] + Wdraw[N-1]*y[N-1][i]
-                        - Lc[N-2]*x[N-2][i] - Ffeed[N-1]*zfeed[N-1][i];
-                else                                         // any interior stage
-                    m = (Lc[j] + Udraw[j])*x[j][i] + (Vc[j] + Wdraw[j])*y[j][i]
-                        - Lc[j-1]*x[j-1][i] - Vc[j+1]*y[j+1][i] - Ffeed[j]*zfeed[j][i];
-                if (ext >= 0) m -= nu[i] * xi;              // reaction generation ν_i·ξ_j
-                g[j*nv + i] = m * balanceScale;             // a fraction of the feed
-            }
-            scalar sy = 0.0;                                // E_j: Σ y − 1
-            for (std::size_t i = 0; i < n; ++i) sy += y[j][i];
-            g[j*nv + (n-1)] = sy - 1.0;
-        }
-        // Reactive-stage equilibrium residuals:  Σ_i ν_i ln(γ_i x_i) − ln K_a = 0.
-        // (Kinetic mode has no extent unknowns -- the extent is computed above.)
-        if (reactive && !kinetic)
-            for (std::size_t k = 0; k < nRx; ++k)
-            {
-                if (!rxnActive) { g[N*nv + k] = u[N*nv + k]; continue; }   // phase 1: ξ_k -> 0
-                const std::size_t j = rxStages[k];
-                const sVector gam = thermo.activity().gamma(T[j], x[j]);
-                scalar lnQ = 0.0;
-                for (std::size_t i = 0; i < n; ++i)
-                    if (nu[i] != 0.0)
-                    {
-                        //  gamma x <= 0 has no logarithm: a refused trial, not
-                        //  ln(1e-300) = -690.8 with a flat Jacobian column
-                        //  (C245 slice 2; the seed floor keeps the start > 0)
-                        const scalar a = gam[i] * x[j][i];
-                        if (meshBoxed && !(a > 0.0))
-                            throw InfeasibleTrial("DistillationColumn(simultaneous):"
-                                " a reactive-stage trial has gamma x <= 0 for '"
-                                + thermo.comp(i).name() + "' (infeasible trial)");
-                        if (lnXClosed && x[j][i] > 0.0)      // ln x_i is the closed-form part
-                            lnQ += nu[i] * std::log(std::max(gam[i], 1.0e-300));
-                        else
-                            lnQ += nu[i] * std::log(meshBoxed ? a : std::max(a, 1.0e-300));
-                    }
-                g[N*nv + k] = lnQ - lnKaAt(T[j])
-                            - (1.0 - homotopyS) * lnOffset[k];
-            }
-        if (decant)
-        {
-            const sVector gd = columnDecanter::rows(thermo, decSpec, dt, y[0], decHomS, &decFrozen);
-            for (std::size_t k = 0; k < nDec; ++k) g[iDec + k] = gd[k];
-        }
-        seedPriced.store(true);
-        return g;
-    };
+                            bool lnXClosed = false) -> sVector
+    { return columnResidual::residualWith(ev, u, sctx, lnXClosed); };
     auto residual = [&](const sVector& u) -> sVector { return residualWith(u, nullptr); };
     //  The same residual less the closed-form part, and that part's derivative
     //  (C545, above): what the dense Newton differences and what it adds.

@@ -1,0 +1,131 @@
+/*---------------------------------------------------------------------------*\
+       \|/       C hemicals     | Open-source, glass-box chemical process simulator
+      \\|//      H eat-transfer | https://choupo.org
+     \\\|///     O perations    |
+      \\|//      U nits         | Copyright (C) 2026 Vítor Geraldes
+       \|/       P roperties    | Licence: GPL-3.0-or-later
+        |        O ptimization  |
+       /|\                      |
+-------------------------------------------------------------------------------
+License
+    This file is part of Choupo.
+
+    Choupo is free software: you can redistribute it and/or modify it
+    under the terms of the GNU General Public License as published
+    by the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Choupo is distributed in the hope that it will be useful, but WITHOUT
+    ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+    FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public
+    License for more details (https://www.gnu.org/licenses/gpl-3.0.html).
+
+    SPDX-License-Identifier: GPL-3.0-or-later
+
+    Credit and attribution: see AUTHORS
+    Required legal notices:  see NOTICE
+-------------------------------------------------------------------------------
+Namespace
+    Choupo::columnState
+
+Description
+    THE STATE THE CMO RESIDUAL READS, NAMED (C566 S6a).
+
+    Until S6a the simultaneous MESH's residual was a lambda that captured
+    about forty locals of solveSimultaneous.  They are gathered here, by
+    meaning, and the residual (ColumnResidual.{H,cpp}) takes them as an
+    argument.  Nothing here owns a number a second time: the fields of
+    `Traffic`, `Continuation` and `TrialRecorder` ARE the solve's variables
+    (solveSimultaneous keeps its old names as references into them), and
+    `ColumnEval` holds read-only references to the rest.  It moves no number.
+
+      Traffic        the CMO flows: L[j], V[j] (the closure's profile), D, Bf
+      Continuation   the homotopy switches the phases of the solve turn:
+                     reaction on, K_a weight, ln offsets, catalyst scale,
+                     decanter blend and the held decanter, fraction refusal
+      TrialRecorder  what a Newton trial's refusal leaves behind (the seed
+                     has been priced, a trial was refused, the first message)
+      ColumnEval     the evaluation context: package, P, layout, the spec's
+                     arrays, the reaction block, and the above
+\*---------------------------------------------------------------------------*/
+
+#pragma once
+
+#include "core/Types.H"
+#include "unitOperations/distillation/ColumnDecanter.H"
+#include "unitOperations/distillation/ColumnLayout.H"
+
+#include <atomic>
+#include <cstddef>
+#include <functional>
+#include <mutex>
+#include <string>
+#include <vector>
+
+namespace Choupo { class ThermoPackage; }
+
+namespace Choupo::columnState {
+
+struct Traffic
+{
+    std::vector<scalar> L, V;      // liquid leaving, vapour leaving each stage (CMO closure)
+    scalar D  = 0.0;               // distillate
+    scalar Bf = 0.0;               // bottoms by the overall balance
+};
+
+struct Continuation
+{
+    bool    rxnActive = false;         // phase 1 solves with the reaction OFF
+    scalar  mCatScale = 1.0;           // catalyst-mass continuation (kinetic mode)
+    scalar  homotopyS = 1.0;           // K_a continuation: 1 = the declared column
+    sVector lnOffset;                  // the quotient the seed started at, per extent
+    scalar  decHomS = 1.0;             // reflux blend: 0 = total condenser, 1 = the decanter
+    columnDecanter::Trial decFrozen;   // the held decanter of the first rung
+    bool    refuseFractions = true;    // switched off for phase 1 of a reactive column
+};
+
+struct TrialRecorder
+{
+    std::atomic<bool> seedPriced{false};
+    std::atomic<bool> trialRefused{false};
+    std::string       trialRefusal;          // first message, for the announcement
+    std::mutex        trialRefusalLock;
+};
+
+//  The two stage models the Newton prices on a trial.
+struct ColumnEval
+{
+    const ThermoPackage&          thermo;
+    const scalar&                 P;
+    const columnLayout::Layout&   lay;
+    TrialRecorder&                rec;
+    Traffic&                      traffic;
+    Continuation&                 cont;
+
+    std::size_t N = 0, n = 0, nv = 0, nU = 0, iDec = 0, nDec = 0, nRx = 0;
+    const scalar&                 R;          // the reflux ratio the body is at
+    const scalar&                 Rseed;
+    const scalar&                 balanceScale;
+    bool                          meshBoxed = true;
+
+    const std::vector<scalar>&    Ffeed;
+    const std::vector<sVector>&   zfeed;
+    const std::vector<scalar>&    Udraw;
+    const std::vector<scalar>&    Wdraw;
+
+    bool                          murphreeMesh = false;
+    std::function<void(std::vector<sVector>&)> applyMurphree;
+
+    bool                          decant = false;
+    const columnDecanter::Spec&   decSpec;
+
+    bool                          reactive = false, kinetic = false;
+    const std::vector<int>&       extentOf;
+    const std::vector<std::size_t>& rxStages;
+    const sVector&                nu;
+    scalar                        mCatPerStage = 0.0;
+    std::function<scalar(scalar)> lnKaAt;
+    std::function<scalar(const sVector&, scalar, const sVector&)> rateAt;
+};
+
+} // namespace Choupo::columnState
