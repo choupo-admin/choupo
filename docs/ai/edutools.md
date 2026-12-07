@@ -39,7 +39,7 @@ An EduTool explains one method on worked examples and sets the method's answer b
 - **From molecules to properties: the open tools** (`open-molecular-tools`, advanced): Find the open program that answers a question about a molecule.
 - **Consistency of property data** (`property-trust`, core): Consistency tests of property records and measured equilibrium data.
 - **Binary parameters from measured data** (`database-to-parameters`, advanced): Regress an NRTL pair on measured bubble points, and grade it.
-- **Fitting and testing a binary pair: from a request to a decision** (`sentence-to-decision`, advanced): Fit, held-out test and verdict of a binary pair, with the live engine.
+- **Fitting and testing a binary pair: from a request to a decision** (`sentence-to-decision`, advanced): Fit, held-out test and verdict of a binary pair, run live.
 - **Pair parameters from the solubility of a solid** (`sle-pair`, advanced): NRTL pair fitted to the solubility of a solid.
 - **Salt mixtures: Pitzer mixing parameters from ternary solubility** (`salt-mixing`, advanced): Pitzer mixing parameters θ and ψ from measured NaCl-KCl solubility.
 - **Choosing an electrolyte activity model** (`electrolyte-models`, advanced): Compare Davies, Pitzer and eNRTL on one salt against measurement.

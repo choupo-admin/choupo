@@ -700,7 +700,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     discipline: "Property data & parameters",
     kind: "notes", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "Internal consistency of property data without an outside measurement: a pure record's vapour pressure at its own normal boiling point must give one atmosphere, and binary equilibrium data must satisfy the Gibbs-Duhem equation (Herington area test). Thirteen records are tested live, then measured ethanol-water data.",
+    teaches: "The internal consistency of property data without an outside measurement: a pure record's vapour pressure at its own normal boiling point must give one atmosphere, and binary equilibrium data must satisfy the Gibbs-Duhem equation (Herington area test). Thirteen records are tested live, then measured ethanol-water data.",
     theory: "ch:fitted-model-limits",
   },
   {
@@ -724,7 +724,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  methanol-water, six pages, each showing a real artefact of the tree:
     //  the shipped fit case's declaration, its two measured series, its golden,
     //  the engine's per-point tables and the catalogue record the fit became.
-    id: "sentence-to-decision", level: "advanced", blurb: "Fit, held-out test and verdict of a binary pair, with the live engine.",
+    id: "sentence-to-decision", level: "advanced", blurb: "Fit, held-out test and verdict of a binary pair, run live.",
     label: "Fitting and testing a binary pair: from a request to a decision",
     discipline: "Property data & parameters",
     kind: "notes", status: "live",

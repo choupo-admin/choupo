@@ -834,7 +834,7 @@
       "blurb": "Consistency tests of property records and measured equilibrium data.",
       "level": "core",
       "discipline": "Property data & parameters",
-      "teaches": "Internal consistency of property data without an outside measurement: a pure record's vapour pressure at its own normal boiling point must give one atmosphere, and binary equilibrium data must satisfy the Gibbs-Duhem equation (Herington area test). Thirteen records are tested live, then measured ethanol-water data.",
+      "teaches": "The internal consistency of property data without an outside measurement: a pure record's vapour pressure at its own normal boiling point must give one atmosphere, and binary equilibrium data must satisfy the Gibbs-Duhem equation (Herington area test). Thirteen records are tested live, then measured ethanol-water data.",
       "origins": [
         "engine",
         "page",
@@ -860,7 +860,7 @@
     {
       "id": "sentence-to-decision",
       "label": "Fitting and testing a binary pair: from a request to a decision",
-      "blurb": "Fit, held-out test and verdict of a binary pair, with the live engine.",
+      "blurb": "Fit, held-out test and verdict of a binary pair, run live.",
       "level": "advanced",
       "discipline": "Property data & parameters",
       "teaches": "The specification of a fit request, the weighted least-squares fit of an NRTL pair and the weights the engine uses, the held-out error and its measurement floor, the independence of the test, the acceptance band declared before the fit, the coverage of the verdict over the requested range, and the statement of a decision, on the shipped methanol-water case.",
