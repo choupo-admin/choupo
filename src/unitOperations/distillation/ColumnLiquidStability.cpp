@@ -85,7 +85,8 @@ std::vector<solver::StabilityResult> stageStability(const Phase& ph, scalar P_ba
 }
 
 int check(const std::string& unitName, const ThermoPackage& thermo, scalar P_bar,
-          UnitProfile& profile, std::map<std::string, scalar>& kpis)
+          UnitProfile& profile, std::map<std::string, scalar>& kpis,
+          const std::vector<solver::StabilityResult>* policyVerdict)
 {
     const std::size_t n = thermo.n();
     const auto notTested = [&](const std::string& why)
@@ -140,7 +141,20 @@ int check(const std::string& unitName, const ThermoPackage& thermo, scalar P_bar
     constexpr scalar tmTol = -1.0e-3;
     std::vector<scalar> tpd(N, 0.0);
     std::vector<solver::StabilityResult> res;
-    try
+    //  THE PHASE POLICY'S LAST VERDICT IS THE PUBLISHED ONE (C566 S12).  A column whose split set was
+    //  decided by columnPhasePolicy and ACCEPTED hands over the verdict of its last round: per stage,
+    //  the tangent-plane result on the overall liquid of a one-liquid stage (stageStability, the
+    //  search below) and the worse of the two liquids of a split stage (the per-liquid call below).
+    //  It is printed here and not derived a second time.
+    const bool fromPolicy = (policyVerdict && policyVerdict->size() == N);
+    if (fromPolicy)
+    {
+        res = *policyVerdict;
+        for (std::size_t j = 0; j < N; ++j) tpd[j] = res[j].tmMin;
+        std::cout << "  [tpd] stage liquid stability: the verdict published is the phase policy's last one"
+                     " (" << N << " stages, taken on the accepted state; not derived again)\n";
+    }
+    else try
     {
         //  A column that carried two liquids on a stage (`liquidPhases two;`) publishes beta, xI_<c>
         //  and xII_<c>: the liquids that EXIST there are the two, so the overall x of such a stage

@@ -28,9 +28,11 @@ License
 
 /*---------------------------------------------------------------------------*\
   ColumnPhasePolicy -- which stages of a column carry two liquids: the OUTER
-  active-set policy, as a machine (C566 step 4, slice S11).  NOT WIRED into
-  the column yet: plain data and callbacks, built and tested against scripted
-  problems alone (test/column_phase_policy_check.cpp).
+  active-set policy, as a machine (C566 step 4, slice S11): plain data and
+  callbacks, built and tested against scripted problems alone
+  (test/column_phase_policy_check.cpp).  WIRED on the CMO problem of
+  `model simultaneous` since S12 (DistillationColumn.cpp, runPhasePolicy);
+  the fullMESH problem joins in S13a.
 
   The loop.  A SET of split stages is FROZEN for the whole of a Newton solve:
   the Newton, its line search and its Jacobian never see a set change.  An
@@ -119,7 +121,7 @@ constexpr scalar repeatTol       = 1.0e-10;                     // same start ve
 using StageSet = std::vector<char>;
 bool        empty(const StageSet& s);
 int         count(const StageSet& s);
-std::string text(const StageSet& s);                            // "{3, 4, 5}" or "{}"
+std::string text(const StageSet& s, int base = 0);              // "{3, 4, 5}" or "{}"; printed j + base
 
 //  A tangent-plane verdict, in the three classes of solver::StabilityResult.
 enum class Tm { stable, marginal, unstable };
@@ -256,7 +258,10 @@ const char* name(HandOff::From f);
 class Policy
 {
 public:
-    explicit Policy(int budget = setChangeBudget) : budget_(budget), budgetLeft_(budget) {}
+    //  `stageBase` is added to every stage number PRINTED (the column counts its stages from 1,
+    //  top to bottom; the data stay 0-based).
+    explicit Policy(int budget = setChangeBudget, int stageBase = 0)
+        : budget_(budget), budgetLeft_(budget), stageBase_(stageBase) {}
 
     //  Run the loop on one problem from (set, start).  May be called again on the next problem
     //  with the same object: budget, memory bits and counts carry over; the repetition history
@@ -278,6 +283,7 @@ public:
 
 private:
     int                budget_, budgetLeft_;
+    int                stageBase_ = 0;
     std::vector<char>  left_;           // the one bit of memory per stage
     Counts             counts_;
     std::vector<Round> rounds_;

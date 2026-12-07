@@ -48,13 +48,13 @@ int count(const StageSet& s)
     return static_cast<int>(std::count_if(s.begin(), s.end(), [](char c) { return c != 0; }));
 }
 
-std::string text(const StageSet& s)
+std::string text(const StageSet& s, int base)
 {
     std::ostringstream o;
     o << "{";
     bool first = true;
     for (std::size_t j = 0; j < s.size(); ++j)
-        if (s[j]) { o << (first ? "" : ", ") << j; first = false; }
+        if (s[j]) { o << (first ? "" : ", ") << (static_cast<int>(j) + base); first = false; }
     o << "}";
     return o.str();
 }
@@ -126,19 +126,19 @@ std::string stageLine(int stage, const Verdict& v)
     return o.str();
 }
 
-std::string changeText(const Round& r)
+std::string changeText(const Round& r, int base)
 {
     std::ostringstream o;
     bool first = true;
     for (const auto& e : r.entering)
     {
-        o << (first ? "" : "; ") << "stage " << e.stage << " enters (" << name(e.verdict.kind)
+        o << (first ? "" : "; ") << "stage " << (e.stage + base) << " enters (" << name(e.verdict.kind)
           << ", tm " << e.verdict.tm << ", beta " << e.pair.beta << ", gap " << gapOf(e.pair) << ")";
         first = false;
     }
     for (const auto& x : r.leaving)
     {
-        o << (first ? "" : "; ") << "stage " << x.stage << " leaves (" << name(x.verdict.kind)
+        o << (first ? "" : "; ") << "stage " << (x.stage + base) << " leaves (" << name(x.verdict.kind)
           << ", tm " << x.verdict.tm << ", beta " << x.beta << ")";
         first = false;
     }
@@ -211,10 +211,10 @@ Outcome Policy::run(const Problem& p, const StageSet& set0, const sVector& start
                     {
                         const bool I = (lv.first.kind == Tm::unstable);
                         std::ostringstream o;
-                        o << "REFUSED: liquid " << (I ? "I" : "II") << " of stage " << j
+                        o << "REFUSED: liquid " << (I ? "I" : "II") << " of stage " << (static_cast<int>(j) + stageBase_)
                           << " is itself unstable (tm " << (I ? lv.first.tm : lv.second.tm)
                           << "): a third liquid, or a pair that is not the stable one; not built."
-                             "  Set " << text(S) << ".";
+                             "  Set " << text(S, stageBase_) << ".";
                         return finish(End::liquidUnstable, o.str());
                     }
                 }
@@ -256,30 +256,30 @@ Outcome Policy::run(const Problem& p, const StageSet& set0, const sVector& start
                 {
                     o << "FAILED: no stage could be initialised as two liquids.  Unstable and"
                          " without a polished pair:";
-                    for (int j : notInit) o << " " << stageLine(j, ov[static_cast<std::size_t>(j)]) << ";";
-                    o << " set " << text(S) << ".";
+                    for (int j : notInit) o << " " << stageLine(j + stageBase_, ov[static_cast<std::size_t>(j)]) << ";";
+                    o << " set " << text(S, stageBase_) << ".";
                     return finish(End::notInitialised, o.str());
                 }
                 if (!r.converged)
                 {
                     o << "FAILED: the one-liquid solve did not converge and no stage of its"
-                         " iterate enters; set " << text(S) << ".";
+                         " iterate enters; set " << text(S, stageBase_) << ".";
                     return finish(End::notConverged, o.str());
                 }
                 if (!structural.empty())
                 {
                     o << "REFUSED: a stage that cannot carry two liquids splits (the reboiler or"
                          " the stage above it):";
-                    for (int j : structural) o << " " << stageLine(j, ov[static_cast<std::size_t>(j)]) << ";";
-                    o << " set " << text(S) << ".";
+                    for (int j : structural) o << " " << stageLine(j + stageBase_, ov[static_cast<std::size_t>(j)]) << ";";
+                    o << " set " << text(S, stageBase_) << ".";
                     return finish(End::structuralSplit, o.str());
                 }
-                o << "ACCEPTED: converged, no stage unstable; set " << text(S) << " ("
+                o << "ACCEPTED: converged, no stage unstable; set " << text(S, stageBase_) << " ("
                   << count(S) << " of " << N << " stages carry two liquids)";
                 if (!marginal.empty())
                 {
                     o << "; MARGINAL and kept as one liquid: stage";
-                    for (int j : marginal) o << " " << j;
+                    for (int j : marginal) o << " " << (j + stageBase_);
                 }
                 o << ".  One stable solution found from this start; no uniqueness is claimed.";
                 return finish(End::accepted, o.str());
@@ -292,7 +292,7 @@ Outcome Policy::run(const Problem& p, const StageSet& set0, const sVector& start
             if (empty(S))
             {
                 o << "FAILED: not converged as one liquid (set {}).";
-                if (out.anyConverged) o << "  Last converged set " << text(out.convergedSet) << ".";
+                if (out.anyConverged) o << "  Last converged set " << text(out.convergedSet, stageBase_) << ".";
                 return finish(End::notConverged, o.str());
             }
             const std::vector<scalar>  b  = p.beta(S, r.u);
@@ -310,7 +310,7 @@ Outcome Policy::run(const Problem& p, const StageSet& set0, const sVector& start
 
             if (leaving.empty())
             {
-                o << "FAILED: not converged with set " << text(S) << " and no pinned stage may leave";
+                o << "FAILED: not converged with set " << text(S, stageBase_) << " and no pinned stage may leave";
                 if (pinned.empty())
                     o << " (no stage is pinned at min(beta, 1 - beta) < " << pinThreshold << ").";
                 else
@@ -318,10 +318,10 @@ Outcome Policy::run(const Problem& p, const StageSet& set0, const sVector& start
                     ++counts_.failedWithPinnedStage;
                     o << "; pinned and still unstable on the overall composition:";
                     for (const auto& x : pinned)
-                        o << " " << stageLine(x.stage, x.verdict) << " beta " << x.beta << ";";
+                        o << " " << stageLine(x.stage + stageBase_, x.verdict) << " beta " << x.beta << ";";
                 }
                 o << "  Last converged set "
-                  << (out.anyConverged ? text(out.convergedSet) : std::string("none")) << ".";
+                  << (out.anyConverged ? text(out.convergedSet, stageBase_) : std::string("none")) << ".";
                 return finish(End::notConverged, o.str());
             }
             ++counts_.roundsEndedByPinnedExit;
@@ -341,12 +341,12 @@ Outcome Policy::run(const Problem& p, const StageSet& set0, const sVector& start
         {
             if (v.set != S2 || !sameVector(v.start, start2, p.scale)) continue;
             std::ostringstream o;
-            o << "FAILED: the set " << text(S2) << " from the same start state was already solved"
+            o << "FAILED: the set " << text(S2, stageBase_) << " from the same start state was already solved"
                  " (round " << (v.round - out.firstRound + 1) << " of this problem); solving it again"
                  " would repeat that solve.  Changes between the two visits:";
             for (std::size_t k = static_cast<std::size_t>(v.round); k < rounds_.size(); ++k)
                 o << " [round " << (static_cast<int>(k) - out.firstRound + 1) << ": "
-                  << changeText(rounds_[k]) << "]";
+                  << changeText(rounds_[k], stageBase_) << "]";
             return finish(End::repeated, o.str());
         }
         if (budgetLeft_ <= 0)
@@ -354,8 +354,8 @@ Outcome Policy::run(const Problem& p, const StageSet& set0, const sVector& start
             ++counts_.budgetsExhausted;
             std::ostringstream o;
             o << "FAILED: the budget of " << budget_ << " set changes per column solve is spent"
-                 " (seed and fullMESH together).  Still changing: " << changeText(rounds_[iRound])
-              << "; set " << text(S) << ".";
+                 " (seed and fullMESH together).  Still changing: " << changeText(rounds_[iRound], stageBase_)
+              << "; set " << text(S, stageBase_) << ".";
             return finish(End::budgetExhausted, o.str());
         }
         --budgetLeft_;
@@ -380,7 +380,7 @@ HandOff Policy::handOff(const Outcome& seed)
         h.set = seed.convergedSet; h.u = seed.convergedU; h.announced = true;
         h.note = "the seed's phase policy ended '" + std::string(name(seed.end))
                + "'; the rigorous solve starts from the seed's last converged round, set "
-               + text(seed.convergedSet) + ".  The verdict is the rigorous solve's.";
+               + text(seed.convergedSet, stageBase_) + ".  The verdict is the rigorous solve's.";
     }
     else
     {
@@ -406,18 +406,18 @@ std::string Policy::report() const
     int k = 0;
     for (const Round& r : rounds_)
     {
-        o << "  [phase policy] round " << ++k << " (" << r.problem << "): set " << text(r.set)
+        o << "  [phase policy] round " << ++k << " (" << r.problem << "): set " << text(r.set, stageBase_)
           << ", " << (r.converged ? "converged" : "NOT converged") << ", " << r.residualEvals
-          << " residual evaluations; " << (r.pinnedExit ? "pinned exit: " : "") << changeText(r);
+          << " residual evaluations; " << (r.pinnedExit ? "pinned exit: " : "") << changeText(r, stageBase_);
         if (!r.marginal.empty())
         {
             o << "; marginal, kept as one liquid: stage";
-            for (int j : r.marginal) o << " " << j;
+            for (int j : r.marginal) o << " " << (j + stageBase_);
         }
         if (!r.notInitialised.empty())
         {
             o << "; unstable and not initialised this round: stage";
-            for (int j : r.notInitialised) o << " " << j;
+            for (int j : r.notInitialised) o << " " << (j + stageBase_);
         }
         o << "\n";
     }
