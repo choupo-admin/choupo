@@ -49,6 +49,13 @@ Description
       lnQAudit        CHOUPO_COLUMN_LNQ_AUDIT=1: the pair measured against a
                       central difference of the whole row, with a step on the
                       fraction's own scale.
+      cmoBalanceTerms the ONE differentiated CMO balance (C566 S9b): the chain
+                      rule of the simultaneous MESH (plain stage, split stage,
+                      decanter tail), emitted to a JacobianSink (three block
+                      bands, or a dense matrix);
+      bandsAudit      CHOUPO_COLUMN_CMO_AUDIT=1: the analytic bands against a
+                      dense central difference of the same residual, per band,
+                      on the first three Jacobians of a unit's solve.
     CHOUPO_COLUMN_LNQ_SABOTAGE=1 (a gate's planted factor, never a setting)
     multiplies the nu_i/x_i terms by 1.02 and says so once; the audit must see it.
 \*---------------------------------------------------------------------------*/
