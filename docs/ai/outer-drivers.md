@@ -462,7 +462,15 @@ options { maxIter 60; ipTol 1e-5; gradientAudit true; }
   solves, 6-stage columns infeasible, best 7 stages feed stage 5, -66.798867, gap -1.8e-5; no
   two steady states; replay = row (fingerprint), and a hand-written plain case of the start-B
   winner gives `converged/` md5-identical to the replay's.
-* Theory Guide `sec:column-relaxation` (neighbourhood: `sec:column-relaxation-neighbourhood`).
+* Theory Guide `sec:column-relaxation` (neighbourhood: `sec:column-relaxation-neighbourhood`; witnesses: `sec:column-relaxation-witnesses`).
+* TUTORIALS (C587 S-B4c), comparisons except the replay identity: `optim13_column_relaxation_biegler`
+  (Biegler 1997 Table 17.4; band at 1.05/1.12/1.20 bar 13.810/12.921/11.947 vs the book's 13.144;
+  feed tray 4 at all three), `optim15_column_relaxation_optim06_twin` (optim06's question on the
+  full MESH with Q_reboiler: same column as the enumeration, N 14, R 3.160165, 72 passes vs 132),
+  `optim14_column_relaxation_mt1` (Viswanathan & Grossmann 1993 MT1, 39-stage superstructure: the
+  relaxed steps stop at their iteration limit and the best neighbour is 36 stages vs the paper's 30;
+  the method's limit, shown).  A feed declared by `feedStage` is MOVED by the neighbourhood; a
+  one-stage `feeds ( { stream f; stage k; } )` entry keeps it fixed (OptimizationDriverColumn.cpp:996-1001).
 
 ## 4. Parameter estimation
 

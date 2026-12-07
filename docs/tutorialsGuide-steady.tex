@@ -13312,6 +13312,119 @@ sensitivity01\_column\_reflux -- the column01 benzene/toluene column (classical 
 \end{tutgolden}
 
 \clearpage
+\tutentry{optim13\_column\_relaxation\_biegler}{tutorials/steady/optimisation/optim13\_column\_relaxation\_biegler}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column01) at (0.0,-0.0) {\textbf{column01}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(column01.west)+(-1.05,0.00)$) -- ($(column01.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column01.east)+(0,-0.17)$) -- ($(column01.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column01.east)+(0,0.17)$) -- ($(column01.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{The feed tray of a benzene/toluene column chosen by relaxation (Biegler, Grossmann \& Westerberg 1997, Table 17.4): a comparison}
+\begin{tutnarrative}
+WHAT THIS CASE IS: the feed tray of a benzene/toluene column chosen by RELAXATION (`method columnRelaxation`, system/outerDict): the feed is spread over six candidate stages by continuous shares, the shares are optimised with the reflux ratio and the distillate rate as ONE smooth problem (Kraemer, Kossack \& Marquardt 2009), then the ordinary columns next to the relaxed answer are re-solved and the best one is replayed.
+
+SOURCE: Biegler, Grossmann \& Westerberg, "Systematic Methods of Chemical Process Design" (Prentice Hall 1997), Example of Table 17.4: problem data p. 589, results p. 590. Benzene/toluene, ideal liquid and vapour ("Reid et al. (1987)"); 9 trays counting the total condenser and the kettle reboiler; F = 100 kmol/h, z = (0.70, 0.30), at its bubble point at 1.12 bar; tray pressures p\_reb 1.20, p\_bot 1.12, p\_top 1.08, p\_con 1.05 bar; r <= 0.95; x\_benzene(distillate) >= 0.95; maximise P1 - 50 r (P1 the distillate, kmol/h).
+
+MAPPING: Choupo's nStages counts the reboiler, not the condenser: nStages 8, stage 8 the reboiler; book tray t (bottom-up, condenser 9) = Choupo stage 9 - t. The book's feed candidates are trays 2..8 = stages 7..1; stage 1 (directly under the condenser) is refused as a feed stage (ColumnCommon.cpp:64-73), so the candidates are stages 2..7. The feed is declared at its bubble point at 1.12 bar by the ENGINE's own vf = 0 flash (363.291129564 K, choupoProps flashSpec PVF): a stream state is T and P, and vf + P alone is refused.
+
+BOOK vs CHOUPO -- A COMPARISON, NOT A CHECK. The book runs four pressures (1.05 to 1.20 bar) and its own vapour-pressure source; this case runs ONE declared pressure (1.12 bar, the feed's) on the catalogue's Antoine fits. Both differences move every number below. Their size is shown by the same case at 1.05 and 1.20 bar (column P changed, nothing else):
+
+book (p. 590) Choupo 1.05 bar 1.12 bar 1.20 bar objective P1-50r 13.144 13.8103 12.9205 11.9466 r 0.925 0.91639 0.92870 0.94215 P1 [kmol/h] 59.396 59.630 59.356 59.054 feed tray (book) 4 4 (stage 5) 4 (stage 5) 4 (stage 5) (59.396 - 50 x 0.925 = 13.146: the book's printed r is rounded.)
+
+The book's objective lies inside the band [11.947, 13.810] (spread 1.86). The feed tray agrees at all three pressures, but its margin over the next candidate (feed stage 4: 13.688 / 12.371 / 10.653; stage 6: 8.967 / 8.097 / 7.146) is 0.12 at 1.05 bar and 0.55 at 1.12 bar, smaller than the band: so the feed tray is reported as a COMPARISON too (design rule: an integer outcome is a check only when its margin exceeds the band). The book says its answer was "found in the first step in the relaxed NLP" (p. 590); here too the relaxed shares come out integral (largest fractional share 1.8e-6) on stage 5.
+
+WHAT IS A CHECK (pass/fail, the run throws otherwise): the replay of the best ordinary column equals its table row bit for bit (printed: "REPLAY fingerprint ..., its table row ...: IDENTICAL"). Everything else is pinned by the golden as UNCHANGED, never as right.
+
+A variant run (not shipped; reflux returned over stages 1..3 by shares and a stage cost: objective P1 - 50 r - 10 nStagesActive) exercises the tight step (Kraemer eq. 17): relaxed (tight) -66.79889 at 7 active stages, integral; best ordinary column 7 stages, feed stage 5 (3 from the bottom), -66.79887, R 0.95 (its bound), D 50.701 kmol/h; gap -1.8e-5.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{stream}{bottoms}{F}{0.0112901363145}
+\goldrow{stream}{bottoms}{T}{373.905673977}
+\goldrow{stream}{distillate}{F}{0.0164876414632}
+\goldrow{stream}{distillate}{T}{357.571736078}
+\goldrow{stream}{feed}{F}{0.0277777777778}
+\goldrow{stream}{feed}{T}{363.291129564}
+\goldrow{stream}{boilup}{F}{0.0299928349241}
+\goldrow{stream}{boilup}{T}{373.905673977}
+\goldrow{stream}{condensate}{F}{0.0317997108504}
+\goldrow{stream}{condensate}{T}{357.571736078}
+\goldrow{stream}{overhead}{F}{0.0317997108504}
+\goldrow{stream}{overhead}{T}{359.033319188}
+\goldrow{stream}{reflux}{F}{0.0153120693871}
+\goldrow{stream}{reflux}{T}{357.571736078}
+\goldmore{30}
+\end{tutgolden}
+
+\clearpage
+\tutentry{optim14\_column\_relaxation\_mt1}{tutorials/steady/optimisation/optim14\_column\_relaxation\_mt1}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column01) at (0.0,-0.0) {\textbf{column01}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(column01.west)+(-1.05,-0.17)$) -- ($(column01.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {feed1};
+  \draw[->] ($(column01.west)+(-1.05,0.17)$) -- ($(column01.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {feed2};
+  \draw[->] ($(column01.east)+(0,-0.17)$) -- ($(column01.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column01.east)+(0,0.17)$) -- ($(column01.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Trays, two feed trays and reflux of a benzene/toluene/o-xylene column by relaxation (Viswanathan \& Grossmann 1993, MT1): a comparison the method does not reach}
+\begin{tutnarrative}
+WHAT THIS CASE IS: the number of trays, the two feed trays and the reflux of a benzene/toluene/o-xylene column, all chosen by RELAXATION (`method columnRelaxation`, system/outerDict): the reflux return is spread over 38 candidate stages and each feed over 37 by continuous shares (115 variables with R and D), then the ordinary columns around the relaxed answer are re-solved and the best one is replayed. It is the method's largest witness, and the one where it does NOT reach the published answer: read it as that.
+
+SOURCE: Viswanathan \& Grossmann, Ind. Eng. Chem. Res. 32 (1993) 2942-2949, problem MT1: data Table VIII (p. 2946); paths Table XV (p. 2948); design Table XVI (p. 2949). Ideal liquid and vapour, "Reid et al. (1987)"; total condenser, kettle reboiler; at most 40 trays; feed 1: 50 kmol/h, z (0.15, 0.25, 0.60), vapour fraction 0.1 at 1.2 bar; feed 2: 50 kmol/h, z (0.55, 0.25, 0.20), vapour fraction 0 at 1.2 bar; p\_reb 1.25, p\_bot 1.20, p\_top 1.10, p\_con 1.05 bar; x\_benzene(top) >= 0.999; x\_tol + x\_xyl (bottoms) >= 0.999; r <= 2; minimise r + (number of trays). Candidates: every tray (p. 2946 text). Published: r 1.646, feeds on trays 12 and 19, reflux on tray 30 (bottom-up, reboiler tray 1), objective 30.646 = 1.646 + 29; the first relaxed NLP 18.647 with fractional binaries (Table XVa-b); products 34.97 / 65.03 kmol/h (Table XVIb).
+
+MAPPING: nStages 39 (the 40 trays less the condenser; stage 39 the reboiler); paper tray t = stage 40 - t. Reflux candidates trays 2..39 = stages 38..1; feed candidates the same less stage 1 (refused as a feed stage, ColumnCommon.cpp:64-73). nStagesActive counts the reboiler, so Choupo's objective R + nStagesActive = the paper's + 1 (paper: 31.646 in Choupo's form). The bottoms purity is written as x\_benzene <= 0.001 (the same row for a three-component bottoms). One pressure, 1.2 bar (the feeds'); the paper's four are not represented. The feeds are declared at their vapour fraction by the ENGINE's own PVF flash at 1.2 bar: 399.497 K (v 0.1) and 372.324 K (v 0); the paper prints 411.459 and 390.387 K, which the catalogue's vapour pressures do not reproduce at those fractions.
+
+WHAT THE RUN GIVES (2026-12-07, maxIter 100): relaxed LOOSE and TIGHT steps: ITERATION LIMIT (KKT error 65 and 114, cond(J\_s) \textasciitilde{}1e8), fractional (largest share 0.294), nStagesActive$\ast$ 37.07, R 1.991 (near its bound 2); objective 39.058 neighbourhood: 36..39 stages x 3 x 3 feed positions, 72 runs, all feasible, none with two steady states; objective falls by about 1 per stage removed, so the best sits on the neighbourhood's LOWER EDGE: 36 stages, feeds 13 and 19 from the bottom, R 1.3245, objective 37.3245 (paper's form 36.32 against 30.646); gap +1.733 (the relaxed value is no bound here) D 34.9699 kmol/h = the paper's 34.97: the consistency check (both purities and the feeds force the split) HOLDS. With maxIter 300 the steps still stop at the limit (KKT 8.4 in LOOSE), the relaxed answer is 37.80 stages, and the best neighbour is again 36 stages (feeds 13 and 20 from the bottom), objective 37.3141. So the paper's 30-tray column is six stages outside the neighbourhood the relaxation reaches; Kraemer's integrality of the tight step is NOT observed here.
+
+WHAT IS A CHECK (pass/fail): the replay equals its table row bit for bit. Everything else is a COMPARISON and the golden pins it UNCHANGED. The run takes several minutes (about 3000 column solves).
+
+\end{tutnarrative}
+
+\clearpage
+\tutentry{optim15\_column\_relaxation\_optim06\_twin}{tutorials/steady/optimisation/optim15\_column\_relaxation\_optim06\_twin}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column01) at (0.0,-0.0) {\textbf{column01}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(column01.west)+(-1.05,0.00)$) -- ($(column01.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column01.east)+(0,-0.17)$) -- ($(column01.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column01.east)+(0,0.17)$) -- ($(column01.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{optim06's column question (how many stages?) answered by relaxation of the reflux return on the full MESH, with the neighbourhood of ordinary columns}
+\begin{tutnarrative}
+WHAT THIS CASE IS: the column question of optim06\_integer\_stages (how many stages, at which reflux, for x\_benzene(distillate) >= 0.98 at the least boiling?) answered by RELAXATION instead of enumeration (`method columnRelaxation`, system/outerDict). The column is a 14-stage superstructure; the reflux is returned over stages 1..7 by continuous shares, so 14 down to 8 stages are active (stages above the return are dry). The feed stays on stage 8, as in optim06 (a one-stage `feeds` entry: fixed, not a decision). Theory Guide sec:column-relaxation; Kraemer, Kossack \& Marquardt 2009, superstructure (a).
+
+TWO DIFFERENCES FROM optim06, both forced and both declared: (1) the model is the full MESH (`model fullMESH;`): the relaxation runs on it only (OptimizationDriverColumn.cpp:248-258); (2) the objective is the reboiler duty Q\_reboiler\_kW, not V\_strip: the relaxed problem differentiates only R, Q\_condenser\_kW, Q\_reboiler\_kW, nStagesActive and the products' F and x\_ (OptimizationDriverColumn.cpp: 373-375), and the full MESH does not publish V\_strip. The comparison is therefore made against optim06's ENUMERATION run on the same model and objective (a scratch copy of optim06 with `model fullMESH;` and `path column01.Q\_reboiler\_kW;`; run 2026-12-07):
+
+N enumeration (fullMESH, sqp) relaxation + neighbourhood (this case) 8-11 R <= 6 cannot reach 0.98 -- 12 1891.28 kW at R 4.794579 -- 13 1418.20 kW at R 3.708914 1319.87 kW at R 3.48326 (feed 7 from top) 14 1179.085 kW at R 3.160165 BEST 1179.085 kW at R 3.160165 BEST relaxed (tight): 1179.0854, 14 active stages, shares integral (8e-8) simulator passes 132 72
+
+The two methods give the same column (N = 14, R 3.160165, Q\_reboiler 1179.085 kW). This is a SAME-MODEL COMPARISON, not an identity: the enumeration's 13-stage row keeps the feed 8 stages from the TOP, the relaxation's neighbour keeps it on the same superstructure stage (7 from the bottom), so those two 13-stage columns are different columns. The optimum rides the top of the stage range: the 15-stage neighbour is listed INADMISSIBLE (no declared reflux candidate above stage 1), as optim06 has no N = 15.
+
+WHAT IS A CHECK (pass/fail, the run throws otherwise): the replay of the best ordinary column equals its table row bit for bit (printed: "REPLAY fingerprint ..., its table row ...: IDENTICAL"). The golden pins the rest as UNCHANGED, not right. Feed and stream states are optim06's (benzene/toluene 50/50, 100 kmol/h, 370 K, 1 atm), so the two cases stay side by side.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{stream}{bottoms}{F}{0.0138888888889}
+\goldrow{stream}{bottoms}{T}{382.83578698}
+\goldrow{stream}{distillate}{F}{0.0138888888889}
+\goldrow{stream}{distillate}{T}{353.655272743}
+\goldrow{stream}{feed}{F}{0.0277777777778}
+\goldrow{stream}{feed}{T}{370}
+\goldrow{stream}{boilup}{F}{0.0340147493321}
+\goldrow{stream}{boilup}{T}{382.83578698}
+\goldrow{stream}{condensate}{F}{0.0577800703677}
+\goldrow{stream}{condensate}{T}{353.655272743}
+\goldrow{stream}{overhead}{F}{0.0577800703677}
+\goldrow{stream}{overhead}{T}{354.273338676}
+\goldrow{stream}{reflux}{F}{0.0438911814788}
+\goldrow{stream}{reflux}{T}{353.655272743}
+\goldmore{30}
+\end{tutgolden}
+
+\clearpage
 \tutentry{pareto01\_purity\_energy}{tutorials/steady/optimisation/pareto01\_purity\_energy}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
