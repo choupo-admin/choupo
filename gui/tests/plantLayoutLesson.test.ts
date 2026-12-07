@@ -40,10 +40,12 @@ License
       wind, zones and distances from its file), recomputed here by the
       engine's own rules -- the page shows the engine's live answer beside
       the sentence, and this keeps the sentence from drifting away from it;
-    * the numbers the lesson quotes, against the same;
-    * the lesson text: nothing quoted, every equation parses, every standard
-      it names is marked NOT READ, and every file:line it cites lands on the
-      statement it claims.
+    * the chapter's arithmetic (plantLayoutMath.ts) run on the witness's
+      golden geometry, and held to the engine's findings for every move;
+    * the problems' answers, recomputed;
+    * the lesson text: nothing quoted, no second person, every equation
+      parses, the one provenance sentence, and every engine function it names
+      present in PlantLayout.cpp.
 \*---------------------------------------------------------------------------*/
 
 import { readFileSync } from "node:fs";
@@ -58,8 +60,14 @@ import {
 } from "../src/ui/methods/layoutExercise.js";
 import { texParses } from "../src/ui/methods/lessonTex.js";
 import {
-  LAYOUT_SOURCES, PLANT_LAYOUT_LIMITS, PLANT_LAYOUT_STEPS,
+  LAYOUT_SOURCES, PLANT_LAYOUT_LIMITS, PLANT_LAYOUT_OPENING, PLANT_LAYOUT_QUIZ,
+  PLANT_LAYOUT_STEPS, SOURCES_PROVENANCE,
 } from "../src/ui/methods/plantLayoutLesson.js";
+import {
+  centreDistance, edgeDistance, leastEastX, pipeStats, pointToFootprint, sectorRows,
+  separationRows, zoneRows,
+} from "../src/ui/methods/plantLayoutMath.js";
+import type { LayoutItem, PlantLayout } from "../src/adapters/SolverAdapter.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 
 const tree = (rel: string): string =>
@@ -292,31 +300,144 @@ describe("plant layout: each guided move says what the engine's rules give", () 
   });
 });
 
+// ---- the chapter's arithmetic, on the witness ------------------------------------------
+
+const KIND_OF: Record<string, string> = { ...KIND };
+function layoutFor(k: LayoutKnobs): PlantLayout {
+  const text = witnessLayoutText();
+  const wtext = text.slice(text.indexOf("wind"));
+  const items = ITEMS.map((id) => {
+    const g = (f: string): string => {
+      const m = new RegExp(`^layout\\s+${id}\\s+${f}\\s+(\\S+)`, "m").exec(tree(`${CASE}/expected`));
+      if (!m) throw new Error(`no golden ${id}.${f}`);
+      return m[1]!;
+    };
+    const moved = id === DRUM ? { x: k.drumX, y: k.drumY } : id === ROOM ? { x: k.roomX, y: k.roomY } : null;
+    const body = entry(text, id);
+    const zones = [...body.matchAll(/zone\s+(\d);\s*radius\s+([0-9.]+)\s*m;\s*height\s+([0-9.]+)\s*m/g)]
+      .map((z) => ({ zone: Number(z[1]), radius: Number(z[2]), height: Number(z[3]) }));
+    return {
+      id, nonProcess: id === ROOM, kind: KIND_OF[id]!, sector: "",
+      shape: g("shape"), orientation: g("orientation"), footprintFrom: g("footprintFrom"),
+      x: moved?.x ?? Number(g("x")), y: moved?.y ?? Number(g("y")), z: Number(g("z")),
+      dx: Number(g("dx")), dy: Number(g("dy")), dz: Number(g("dz")),
+      ...(id === ROOM ? { ignition: "ordinary electrical equipment" } : {}),
+      ...(zones.length > 0 ? { release: { source: "", reason: "", zones } } : {}),
+    } as LayoutItem;
+  });
+  const rule = [...text.matchAll(/between\s*\(\s*(\w+)\s+(\w+)\s*\)\s*;\s*distance\s+([0-9.]+)\s*m/g)]
+    .map((m) => ({ a: m[1]!, b: m[2]!, distance: Number(m[3]) }));
+  return {
+    items, areas: [], findings: [], unplaced: [], internal: [],
+    separation: [{ source: "", reason: "", measure: k.measure, rules: rule }],
+    wind: { from: k.windFrom, planNorth: num(wtext, "planNorth"), halfAngle: num(wtext, "halfAngle"),
+      reach: num(wtext, "reach"), source: "", reason: "" },
+  } as PlantLayout;
+}
+
+describe("plant layout: the chapter's arithmetic reproduces the engine's rules on every move", () => {
+  const sep = (L: PlantLayout) => L.items.find((i) => i.id === "separator")!;
+  const drum = (L: PlantLayout) => L.items.find((i) => i.id === DRUM)!;
+  it("edge distance of the shipped pair is the golden finding", () => {
+    const L = layoutFor(SHIPPED);
+    expect(edgeDistance(sep(L), drum(L))).toBeCloseTo(golden("separation:separator:letdown", "value"), 6);
+    expect(centreDistance(sep(L), drum(L))).toBeCloseTo(3.5, 9);
+    expect(edgeDistance(sep(L), drum(L))).toBeCloseTo(3.5 - (sep(L).dx + drum(L).dx) / 2, 9);
+  });
+  it("the least x of the drum: edge to edge and centre to centre", () => {
+    const L = layoutFor(SHIPPED);
+    const xe = leastEastX(sep(L), drum(L), 4, "edgeToEdge");
+    expect(xe.toFixed(2)).toBe("61.61");
+    expect(leastEastX(sep(L), drum(L), 4, "centreToCentre")).toBe(60);
+    expect(xe - 60).toBeCloseTo((sep(L).dx + drum(L).dx) / 2, 9);
+    //  the draft's two terms (PlantLayout.cpp, draft): the declared separation governs
+    const g = Math.max(sep(L).dx, sep(L).dy, drum(L).dx, drum(L).dy);
+    const xGap = sep(L).x + sep(L).dx / 2 + g + drum(L).dx / 2;
+    expect(xGap).toBeLessThan(xe);
+    expect(Math.ceil(xe * 100 - 1e-9) / 100).toBe(61.61);
+  });
+  for (const p of PRESETS) {
+    it(`move ${p.id}: separations, sector and zone verdicts equal the engine's rules`, () => {
+      const L = layoutFor(p.knobs);
+      const want = findings(p.knobs);
+      const short = separationRows(L).filter((r) => r.short).map((r) => `separation ${r.a} ${r.b}`);
+      const pairKey = (a: string, b: string): string => [a, b].sort().join(" ");
+      expect(short.map((r) => pairKey(r.split(" ")[1]!, r.split(" ")[2]!)).sort())
+        .toEqual(want.filter((w) => w.startsWith("separation"))
+          .map((w) => pairKey(w.split(" ")[1]!, w.split(" ")[2]!)).sort());
+      const sector = sectorRows(L.items, L.wind!).filter((r) => r.announced).map((r) => r.release).sort();
+      expect(sector).toEqual(want.filter((w) => w.startsWith("downwind")).map((w) => w.split(" ")[1]!).sort());
+      const zones = zoneRows(L.items).filter((r) => r.inside).map((r) => r.release).sort();
+      expect(zones).toEqual(want.filter((w) => w.startsWith("zone")).map((w) => w.split(" ")[1]!).sort());
+    });
+  }
+  it("pointToFootprint: a box, a circle and the inside of a footprint", () => {
+    const room = layoutFor(SHIPPED).items.find((i) => i.id === ROOM)! as LayoutItem;
+    expect(pointToFootprint(room.x, room.y, room)).toBe(0);
+    expect(pointToFootprint(room.x + room.dx / 2 + 3, room.y, room)).toBeCloseTo(3, 9);
+    const sepItem = sep(layoutFor(SHIPPED));
+    expect(pointToFootprint(sepItem.x + 5, sepItem.y, sepItem)).toBeCloseTo(5 - sepItem.dx / 2, 9);
+  });
+});
+
+describe("plant layout: pipes and plot, the golden rows the examples sum", () => {
+  const rows = tree(`${CASE}/expected`);
+  const lengths = [...rows.matchAll(/^layout\s+pipe:\S+\s+length\s+([-+0-9.eE]+)/gm)].map((m) => Number(m[1]));
+  it("the pipe lengths sum to the engine's total", () => {
+    expect(lengths.length).toBe(golden("summary", "pipes"));
+    expect(lengths.reduce((a, b) => a + b, 0)).toBeCloseTo(golden("summary", "pipeLength"), 6);
+    const L = { pipes: lengths.map((length, i) => ({ id: `pipe:p${i}`, stream: `p${i}`, length })) } as unknown as PlantLayout;
+    const st = pipeStats(L)!;
+    expect(st.total).toBeCloseTo(golden("summary", "pipeLength"), 6);
+    expect(st.longest[0]!.length).toBe(Math.max(...lengths));
+    expect(pipeStats({ pipes: [] } as unknown as PlantLayout)).toBeNull();
+  });
+  it("the footprint share is the quotient of two golden rows", () => {
+    const f = golden("plot", "footprintArea") / golden("plot", "plotArea");
+    expect(f).toBeGreaterThan(0.1);
+    expect(f).toBeLessThan(0.2);
+  });
+});
+
+describe("plant layout: the problems' answers", () => {
+  const q = (id: string) => PLANT_LAYOUT_QUIZ.find((x) => x.id === id)!;
+  const ans = (id: string): string => q(id).options[q(id).correct]!;
+  it("measure-word: 4 - (3 + 1)/2 = 2 m", () => { expect(ans("measure-word")).toBe("2.0 m"); expect(4 - (3 + 1) / 2).toBe(2); });
+  it("wind: the options against the sector rule", () => {
+    const w = { from: 90, planNorth: 0, halfAngle: 30, reach: 60, source: "", reason: "" };
+    const at = (x: number, y: number): LayoutItem[] => [
+      { id: "r", release: { source: "", reason: "", zones: [] }, x: 0, y: 0 } as unknown as LayoutItem,
+      { id: "i", ignition: "x", x, y } as unknown as LayoutItem];
+    const hit = (x: number, y: number): boolean => sectorRows(at(x, y), w)[0]!.announced;
+    expect([hit(-40, 10), hit(-40, -30), hit(40, 0), hit(-80, 0)]).toEqual([true, false, false, false]);
+    expect(ans("wind")).toBe("(-40, 10)");
+  });
+  it("short-distance: 56 + (2.668 + 0.544)/2 + 4 = 61.61 m", () => {
+    expect(56 + (2.668 + 0.544) / 2 + 4).toBeCloseTo(61.606, 3);
+    expect(ans("short-distance")).toBe("61.61 m");
+    expect(60 - 56 - (2.668 + 0.544) / 2).toBeCloseTo(2.394, 3);
+  });
+  it("plot-share: 3 000 / 25 000 = 12 %", () => { expect(3000 / 25000).toBeCloseTo(0.12, 12); expect(ans("plot-share")).toBe("12 %"); });
+  it("zone-distance: a 15 x 10 m room 10 m east of the axis is 2.5 m away, inside r = 4.5 m", () => {
+    const room = { shape: "box", orientation: "alongX", x: 10, y: 0, dx: 15, dy: 10 } as unknown as LayoutItem;
+    expect(pointToFootprint(0, 0, room)).toBe(2.5);
+    expect(ans("zone-distance")).toBe("2.5 m, inside");
+  });
+  it("the correct options do not all sit in one position", () => {
+    expect(new Set(PLANT_LAYOUT_QUIZ.map((x) => x.correct)).size).toBeGreaterThanOrEqual(3);
+  });
+});
+
 // ---- the lesson text ------------------------------------------------------------------
 
 const all = prose(PLANT_LAYOUT_STEPS.map((s) => `${s.title} ${s.body} ${s.note ?? ""}`).join(" "));
-
-describe("plant layout: the numbers the lesson quotes", () => {
-  const it0 = itemsFor(SHIPPED);
-  const Dsep = golden("separator", "dx"), Ddrum = golden(DRUM, "dx");
-  it("1.894 m against 4 m", () => {
-    expect(all).toContain("1.894 m from the separator");
-    expect(golden("separation:separator:letdown", "value").toFixed(3)).toBe("1.894");
-    expect(golden("separation:separator:letdown", "limit")).toBe(4);
-  });
-  it("the drum must stand at about 61.61 m or more", () => {
-    expect(all).toContain("about 61.61 m");
-    expect((it0.get("separator")!.x + Dsep / 2 + Ddrum / 2 + 4).toFixed(2)).toBe("61.61");
-  });
-  it("3.5 m centre to centre; 2.4 m clear; 5.6 m between centres; 2.7 m and 0.5 m across", () => {
-    expect(all).toContain("3.5 m apart");
-    expect(Math.hypot(SHIPPED.drumX - 56, 0)).toBe(3.5);
-    expect((4 - Dsep / 2 - Ddrum / 2).toFixed(1)).toBe("2.4");
-    expect((4 + Dsep / 2 + Ddrum / 2).toFixed(1)).toBe("5.6");
-    expect(Dsep.toFixed(1)).toBe("2.7");
-    expect(Ddrum.toFixed(1)).toBe("0.5");
-  });
-});
+const everything = prose([
+  PLANT_LAYOUT_OPENING, SOURCES_PROVENANCE, all,
+  ...PLANT_LAYOUT_LIMITS.map((l) => `${l.title} ${l.body}`),
+  ...PLANT_LAYOUT_QUIZ.map((x) => `${x.q} ${x.options.join(" ")} ${x.feedback}`),
+  ...LAYOUT_SOURCES.map((s) => `${s.cite} ${s.used}`),
+  ...PRESETS.map((p) => `${p.label} ${p.expect}`),
+].join(" "));
 
 describe("plant layout: the lesson text", () => {
   it("quotes nothing", () => {
@@ -324,78 +445,52 @@ describe("plant layout: the lesson text", () => {
     for (const l of PLANT_LAYOUT_LIMITS) expect(l.body).not.toMatch(/["“”]/);
     for (const s of LAYOUT_SOURCES) expect(`${s.cite} ${s.used}`).not.toMatch(/["“”]/);
   });
-  it("every equation parses", () => {
+  it("addresses no reader: no second person in any string of the chapter", () => {
+    expect(everything).not.toMatch(/\byou(r|rs|rself|rselves)?\b/i);
+    for (const f of ["PlantLayoutTool.tsx", "plantLayoutLesson.ts", "layoutExercise.ts", "plantLayoutMath.ts"])
+      expect(tree(`gui/src/ui/methods/${f}`), f).not.toMatch(/\byou(r|rs|rself|rselves)?\b/i);
+  });
+  it("every equation parses and every symbol is glossed", () => {
     for (const s of PLANT_LAYOUT_STEPS) {
       if (s.formula) expect(texParses(s.formula), `step ${s.n}`).toBe(true);
+      for (const d of s.derivation ?? []) if (d.eq) expect(texParses(d.eq), `step ${s.n} derivation`).toBe(true);
       for (const g of s.where ?? []) expect(texParses(g.sym), `step ${s.n} ${g.sym}`).toBe(true);
     }
   });
-  it("marks every standard it names as NOT READ, and the directive as read", () => {
-    for (const id of ["ccps", "gap", "mecklenburgh", "iec-60079-10-1", "ei-15", "api-rp-505"])
-      expect(LAYOUT_SOURCES.find((s) => s.id === id)!.used).toContain("NOT READ");
-    expect(LAYOUT_SOURCES.find((s) => s.id === "atex-1999-92")!.used).toMatch(/^read/);
+  it("states its provenance once: the directive consulted, the tables named and not used", () => {
+    expect(SOURCES_PROVENANCE).toMatch(/^Directive 1999\/92\/EC was consulted/);
+    expect(SOURCES_PROVENANCE).toMatch(/no distance, extent or angle of this chapter comes from them/);
+    expect(everything).not.toMatch(/NOT READ|not read/);
+    expect(LAYOUT_SOURCES.find((s) => s.id === "atex-1999-92")).toBeDefined();
   });
   it("names the pipe LENGTH and claims no pipe cost (C80)", () => {
-    //  The absence that was buried: lengths exist now, and the page says so.
     expect(all).not.toMatch(/Choupo computes no pipe length/);
     expect(all).toMatch(/publishes each pipe's length/);
-    //  ... and the cost does not, and the page says THAT.
-    expect(all).toMatch(/a pipe's pressure drop and its cost/);
+    expect(all).toMatch(/pressure drop and pipe cost lie outside the layout block/);
     expect(all).not.toMatch(/pipe cost (is|of) [0-9]/i);
     const record = tree("docs/design/a-plant-layout-is-declared-and-checked.md");
     expect(record).toMatch(/## 11\. Slice 3 -- the pipes/);
     expect(record).toMatch(/NO pressure drop\s+and NO cost/);
   });
-  it("every file:line it cites lands on what it claims", () => {
-    const src = tree("src/postProcessing/layout/PlantLayout.cpp").split("\n");
-    const line = (n: number): string => src[n - 1] ?? "";
-    const span = (a: number, b: number): string => src.slice(a - 1, b).join("\n");
-    const cited = new Set([...all.matchAll(/PlantLayout\.cpp:(\d+)(?:-(\d+))?/g)].map((m) => m[0]));
-    const CLAIMS: Record<string, string | RegExp> = {
-      "PlantLayout.cpp:409": "it.dx = D; it.dy = D; it.dz = L",
-      "PlantLayout.cpp:224-227": /"D",\s+"H"[\s\S]*"shellID"[\s\S]*"chamberDiameter"/,
-      "PlantLayout.cpp:235": '"sieveTrays"',
-      "PlantLayout.cpp:5209": "already published its size",
-      "PlantLayout.cpp:5251": "No size is",
-      "PlantLayout.cpp:163": "std::hypot(a.x - b.x, a.y - b.y) - 0.5 * a.dx - 0.5 * b.dx",
-      "PlantLayout.cpp:5416-5418": /tab\.measure == "edgeToEdge"[\s\S]*clearPlan\(a, b\)[\s\S]*std::hypot/,
-      "PlantLayout.cpp:291": "`measure` is not declared",
-      "PlantLayout.cpp:5202": "it.kind   = s->second.equipmentType",
-      "PlantLayout.cpp:334": "is declared twice",
-      "PlantLayout.cpp:5420": 'addFinding("separation"',
-      "PlantLayout.cpp:6425-6426": /const scalar gap = std::max\(\{ prev\.dx, prev\.dy, it\.dx, it\.dy \}\);\s*x = prev\.x \+ 0\.5 \* prev\.dx \+ gap \+ 0\.5 \* it\.dx;/,
-      "PlantLayout.cpp:6441": "std::ceil(x * 100.0",
-      "PlantLayout.cpp:107-108": /std::cerr << "\[layout\] "[\s\S]*AdvisoryLog::instance\(\)\.add\("layout"/,
-      "PlantLayout.cpp:5333-5334": /c < -kTol && vz > kTol[\s\S]*OVERLAP/,
-      "PlantLayout.cpp:5510": "w.fromDeg + 180.0",
-      "PlantLayout.cpp:5520-5523": /planBearing\(vx, vy\)[\s\S]*w\.planNorthDeg[\s\S]*wrap180\(trueB - downwind\)[\s\S]*w\.halfAngleDeg/,
-      "PlantLayout.cpp:5519": "dist > w.reach",
-      "PlantLayout.cpp:132": "carries no unit",
-      "PlantLayout.cpp:247": 'lookupWord("ignition")',
-      "PlantLayout.cpp:5486-5489": /dPlan >= z\.radius[\s\S]*verticalOverlap\(rel\.z, z\.height, ig\.z, ig\.dz\)[\s\S]*ignitionInZone/,
-      "PlantLayout.cpp:187": "scalar pointToFootprint",
-      //  The pipes (C80): the rack route, the length, the default rack.
-      "PlantLayout.cpp:2076-2108":
-        /p\.routedBy = "rack";[\s\S]*pts\.push_back\(\{ dep\[0\], dep\[1\], z \}\);[\s\S]*pts\.push_back\(\{ dep\[0\], y, z \}\);[\s\S]*pts\.push_back\(\*q\);[\s\S]*sourcePart\(ly, lz\);\s*targetPart\(ly, lz\);/,
-      "PlantLayout.cpp:2224": "p.length += segLength(p.route[i - 1], p.route[i]);",
-      "PlantLayout.cpp:2274": "if (!rack.declared)",
-      //  The plot (C82): the envelope grown by the margin, its area, the
-      //  footprints' own area, the undeclared margin announced.
-      "PlantLayout.cpp:3046-3048":
-        /pl\.xMin = x0 - pl\.margin;[\s\S]*pl\.plotArea = \(pl\.xMax - pl\.xMin\) \* \(pl\.yMax - pl\.yMin\);/,
-      "PlantLayout.cpp:3058": "pl.footprintArea += planArea(i);",
-      "PlantLayout.cpp:3126": "if (!pl.marginDeclared)",
-    };
-    for (const c of cited) expect(CLAIMS[c], `uncovered citation ${c}`).toBeDefined();
-    for (const [c, want] of Object.entries(CLAIMS)) {
-      expect(cited.has(c), `claim ${c} is no longer cited`).toBe(true);
-      const [a, b] = c.split(":")[1]!.split("-").map(Number);
-      const text = b === undefined ? line(a!) : span(a!, b);
-      if (typeof want === "string") expect(text, c).toContain(want);
-      else expect(text, c).toMatch(want);
+  it("names no line number of the engine, and every engine function it names is in PlantLayout.cpp", () => {
+    expect(all).not.toMatch(/PlantLayout\.cpp:\d/);
+    const src = tree("src/postProcessing/layout/PlantLayout.cpp");
+    for (const fn of ["clearPlan", "pointToFootprint", "verticalOverlap", "planBearing", "wrap180", "segLength"]) {
+      expect(all, fn).toContain(fn);
+      expect(src, fn).toMatch(new RegExp(`\\b${fn}\\(`));
     }
-    expect(tree("src/core/AdvisorySummary.H").split("\n")[116])
-      .toContain('category == "layout" ? "PLANT LAYOUT"');
-    expect(all).toContain("src/core/AdvisorySummary.H:117");
+    expect(src).toMatch(/std::string draft\(/);
+    expect(all).toContain("the function draft");
+    expect(src).toContain("std::ceil(x * 100.0");
+    expect(src).toContain("w.fromDeg + 180.0");
+    expect(src).toContain("it.dx = D; it.dy = D; it.dz = L");
+    expect(tree("src/core/AdvisorySummary.H")).toContain('category == "layout" ? "PLANT LAYOUT"');
+    expect(all).toContain("PLANT LAYOUT");
+  });
+  it("is a handbook chapter: no lead, no prediction, no anchor words", () => {
+    const tool = tree("gui/src/ui/methods/PlantLayoutTool.tsx");
+    expect(tool).toContain('form: "handbook"');
+    expect(tool).not.toMatch(/predict|data-waits-for-prediction|lead:/);
+    expect(tool).toContain('setActiveMethodTool("gmp-layout")');
   });
 });
