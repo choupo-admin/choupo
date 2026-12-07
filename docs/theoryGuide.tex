@@ -24931,6 +24931,91 @@ The one-liquid sub-answers of the three-phase (VLLE) flash, whose liquid is held
 by the same test, say the same sentence (regime line and one advisory entry);
 no shipped case among the thirteen LL and VLLE tutorials triggers it.
 
+\subsubsection*{A second-order finish of each probe (opt-in)}
+\label{sec:tpd-second-order}
+
+The substitution \eqref{eq:tpd-ss} is first order, and what a probe returns
+is the lowest $\mathrm{tm}$ it \emph{visited}, a proof of instability when
+negative but not a stationary point.  The finish converges each probe to a
+minimum.  It is the procedure of Michelsen and Mollerup, \emph{Thermodynamic
+Models: Fundamentals and Computational Aspects}, 2nd ed.\ (2007), Ch.~10
+sec.~9, p.~269, eqs.~(53)--(55), written for an activity model.  With the
+unnormalised trial phase $Y$ of \eqref{eq:tpd-fixedpoint}, the variables are
+\begin{equation}
+  \alpha_i \;=\; 2\sqrt{Y_i},
+  \label{eq:tpd-alpha}
+\end{equation}
+in which the gradient and the Hessian of $\mathrm{tm}$ are
+\begin{equation}
+  g_i \;=\; \frac{\partial\,\mathrm{tm}}{\partial\alpha_i}
+      \;=\; \sqrt{Y_i}\,\bigl(\ln Y_i + \ln\gamma_i(\yv) - h_i\bigr),
+  \qquad
+  H_{ij} \;=\; \delta_{ij}\Bigl(1+\frac{g_i}{\alpha_i}\Bigr)
+        + \sqrt{y_i\,y_j}\;M_{ij},
+  \qquad
+  M_{ij} \;=\; N\,\frac{\partial\ln\gamma_i}{\partial n_j}.
+  \label{eq:tpd-newton}
+\end{equation}
+$M$ is the mole-number derivative every activity model supplies
+(\code{ActivityModel::lnGammaDerivatives}: analytic for NRTL, UNIQUAC, Wilson
+and UNIFAC, differences inside the model otherwise, announced).  Because $Y$
+is unnormalised no simplex constraint enters and $M$ is used as stored; the
+second term of $H$ follows from differentiating $g_i$, since
+$\partial\ln\gamma_i/\partial Y_j = M_{ij}/\sum_k Y_k$.  The stationarity
+condition $g=0$ is \eqref{eq:tpd-fixedpoint}; in these variables the Hessian
+of an ideal mixture at a stationary point is the identity, which is why the
+book recommends them.
+
+The step solves $(H+\lambda I)\,\Delta\alpha=-g$.  The book's words are ``a
+restricted step procedure is recommended, where step length control is
+accomplished by addition of a constant term to the diagonal of $H$'' (p.~269);
+here $\lambda$ starts at zero and is raised by decades until the shifted matrix
+is positive definite (a Cholesky factorisation succeeds), every $\alpha_i$
+stays positive and $\mathrm{tm}$ falls by a fraction $10^{-4}$ of the slope
+$g\!\cdot\!\Delta\alpha$.  The iteration ends when $\max_i|g_i|<10^{-10}$.
+Three rules make the result safe to read:
+\begin{itemize}
+  \item \textbf{The start is the probe's trajectory minimum}, never the
+    substitution's last iterate, which for a symmetric model is the trivial
+    point.  Since $\mathrm{tm}$ never rises along the Newton and is exactly
+    zero at $Y=\zv$, a start below zero cannot end at the feed.
+  \item \textbf{Convergence to $\yv=\zv$ is refused as a result} (every mole
+    fraction within $10^{-3}$ of the feed, the distance of
+    \eqref{eq:tpd-marginal}) and counted; it happens only from a start whose
+    $\mathrm{tm}$ was not negative.
+  \item \textbf{Only minima are returned}: a stationary point whose Hessian
+    is not positive definite is a saddle, counted and not returned; a finish
+    that spends its sixty iterations is counted as not converged and its
+    probe keeps the substitution's value.
+\end{itemize}
+A finish can therefore only \emph{deepen} a $\mathrm{tm}$ the substitution
+already found, or add a minimum --- possibly a positive one, the book's case
+of a feed ``fairly close to the phase boundary'' (p.~269) --- from a start
+that had none.  It never changes the sign of a proven instability, and it is
+still a search by starts, not a proof of stability.
+
+\emph{Check.}  For the symmetric regular solution
+$\ln\gamma_1=A\,x_2^2$ with $A=\ln 9/0.8$ the binodal is $x=0.1/0.9$ exactly,
+and at the feed $\zv=(0.5,0.5)$ the two minima of $\mathrm{tm}$ are the binodal
+liquids with $\mathrm{tm}=1-5\cdot 9^{-0.7}=-0.0739900$; the finish returns
+both, to $2\times10^{-16}$ in $\mathrm{tm}$
+(\code{test/stability\_second\_order\_check.cpp}, which also holds $H$ against
+differences of $g$, a one-dimensional search at $\zv=(0.3,0.7)$ and a stable
+feed whose three finishes are all refused as $\yv=\zv$).  On the feeds of the
+shipped liquid--liquid and three-phase tutorials the substitution had already
+converged: the deepest $\mathrm{tm}$ is unchanged to seven figures
+(water/1-butanol $-4.000613\times10^{-2}$, with a second minimum
+$-1.112292\times10^{-2}$ the first-order test did not report), one Newton
+iteration per probe.
+
+The finish is \textbf{opt-in} (\code{StabilityStarts::secondOrder} in
+\code{src/solver/StabilityTest.H}; the result then carries the list of minima
+and the work counters, printed by \code{secondOrderWorkLine}); without it the
+test is the first-order one above, unchanged.  Until the liquid--liquid flash
+carries its own dictionary word for it, the environment variable
+\code{CHOUPO\_TPD\_SECOND\_ORDER} turns it on for a whole run as a measurement
+switch (the value \code{trace} prints each call's work line to stderr).
+
 \subsubsection*{Multi-component probing: which starting points}
 
 Equation~\eqref{eq:tpd-ss} only finds \emph{a} stationary point ---
