@@ -43,10 +43,10 @@ import type { RunResult } from "../src/adapters/SolverAdapter.js";
 import { methodCase } from "../src/case/methodRun.js";
 import {
   CB_ITEM, CB_LINE_WITNESS, CB_MARGINS, CB_STOCK_LENGTHS, CB_WITNESS, coveringMargin,
-  driverAt, exchangerOverrides, lineOverrides, readDriver, readExchanger, readLines,
-  type MarginPoint,
+  driverAt, exchangerOverrides, lineOverrides, minimumBore, readDriver, readExchanger, readLines,
+  toleratedFall, toleratedFallHeldU, type ExchangerReading, type MarginPoint,
 } from "../src/ui/methods/calculatedToBoughtMath.js";
-import { CB_LIMITS, CB_QUIZ, CB_STEPS } from "../src/ui/methods/calculatedToBoughtLesson.js";
+import { CB_LIMITS, CB_OPENING, CB_QUIZ, CB_STEPS } from "../src/ui/methods/calculatedToBoughtLesson.js";
 import { CalculatedToBoughtTool } from "../src/ui/methods/CalculatedToBoughtTool.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import { texParses } from "../src/ui/methods/lessonTex.js";
@@ -65,8 +65,14 @@ function sheetValues(text: string): Record<string, number> {
   return out;
 }
 
+/** The same, restricted to the sheet's own top-level keys (four spaces): the
+ *  nested `F` of a stream block is not the correction factor `F`. */
+function topLevelValues(text: string): Record<string, number> {
+  return sheetValues(text.split("\n").filter((l) => /^ {4}\S/.test(l)).join("\n"));
+}
+
 function condenserResult(): RunResult {
-  const v = sheetValues(witnessOutput(HX_CASE, "design/column17/condenser"));
+  const v = topLevelValues(witnessOutput(HX_CASE, "design/column17/condenser"));
   return {
     equipment: [{ unit: "column17", item: CB_ITEM, type: "shellTubeHX", material: "carbonSteel",
       values: v, cost: { purchased: v["purchased"] ?? 0, bareModule: 0, totalModule: 0, currency: "EUR" } }],
@@ -125,6 +131,13 @@ describe("calculated-to-bought: the exchanger feed is the engine's sheet", () =>
     expect(hx!.cost).toBeGreaterThan(0);
   });
 
+  it("the bought bundle delivers at least the duty times one plus the margin", () => {
+    const hx = readExchanger(condenserResult());
+    expect(hx!.delivered).not.toBeNull();
+    expect(hx!.delivered!).toBeGreaterThanOrEqual(1 + hx!.margin - 1e-6);
+    expect(toleratedFall(hx!)!).toBeGreaterThan(0);
+  });
+
   it("returns null for a result with no such item rather than inventing numbers", () => {
     expect(readExchanger(null)).toBeNull();
     expect(readExchanger({ equipment: [] } as unknown as RunResult)).toBeNull();
@@ -135,7 +148,8 @@ describe("calculated-to-bought: the cover test, by hand", () => {
   const mk = (margin: number, bought: number): MarginPoint => ({
     margin,
     reading: { calculated: 100, margined: 100 * (1 + margin), bought, margin, nTubes: 0, tubeLength: 1,
-      shellCalculated: 0, shellBought: null, cost: bought * 10, currency: "EUR", surplus: bought / 100 - 1 },
+      shellCalculated: 0, shellBought: null, cost: bought * 10, currency: "EUR", surplus: bought / 100 - 1,
+      delivered: null },
   });
   const pts = [mk(0, 101), mk(0.1, 111), mk(0.2, 121), mk(0.3, 131)];
 
@@ -198,14 +212,50 @@ describe("calculated-to-bought: the line feed", () => {
   });
 });
 
+describe("calculated-to-bought: the tolerated fall and the minimum bore", () => {
+  const r = (calc: number, bought: number, delivered: number | null): ExchangerReading => ({
+    calculated: calc, margined: calc, bought, margin: 0, nTubes: 1, tubeLength: 1, shellCalculated: 0,
+    shellBought: null, cost: null, currency: "EUR", surplus: bought / calc - 1, delivered });
+  it("a bundle that delivers 1.25 times the duty tolerates a fall of 20 percent", () => {
+    expect(toleratedFall(r(100, 120, 1.25))).toBeCloseTo(0.2, 12);
+    expect(toleratedFall(r(100, 120, null))).toBeNull();
+  });
+  it("with the calculated coefficient held, the fall is one minus calculated over bought", () => {
+    expect(toleratedFallHeldU(r(100, 125, 1.25))).toBeCloseTo(0.2, 12);
+    expect(toleratedFallHeldU(r(100, 90, 1))).toBe(0);
+  });
+  it("the minimum bore of 100 mm at 2.4 m/s under 3.0 m/s is 89.4 mm", () => {
+    expect(minimumBore(0.1, 2.4, 3.0) * 1000).toBeCloseTo(89.44, 2);
+  });
+  it("reads the duty a bundle delivers from the sheet's own U, F, LMTD, area and duty", () => {
+    const v = { A_calculated: 40, A_margined: 44, A_bought: 45, designMargin: 0.1, nTubes: 10, tubeLength: 3,
+      shellID: 0.3, U: 600, F: 1, LMTD: 50, Q_kW: -1200 };
+    const rd = readExchanger({ equipment: [{ unit: "c", item: CB_ITEM, type: "shellTubeHX", material: "cs", values: v }] } as unknown as RunResult);
+    expect(rd!.delivered).toBeCloseTo((600 * 50 * 45) / 1.2e6, 12);
+    const w = { ...v } as Record<string, number>;
+    delete w["Q_kW"];
+    expect(readExchanger({ equipment: [{ unit: "c", item: CB_ITEM, type: "shellTubeHX", material: "cs", values: w }] } as unknown as RunResult)!.delivered).toBeNull();
+  });
+});
+
 describe("calculated-to-bought: the lesson and the page", () => {
-  it("cites no source, and every equation parses", () => {
+  it("is a handbook chapter whose problems point at sections that exist", () => {
+    expect(CB_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5]);
+    expect(CB_OPENING.length).toBeGreaterThan(200);
+  });
+  it("every equation parses, and the chapter names the sources it relies on", () => {
     for (const s of CB_STEPS) {
       if (s.formula) expect(texParses(s.formula)).toBe(true);
       for (const d of s.derivation ?? []) if (d.eq) expect(texParses(d.eq)).toBe(true);
       for (const w of s.where ?? []) expect(texParses(w.sym)).toBe(true);
     }
-    expect(JSON.stringify([CB_STEPS, CB_LIMITS, CB_QUIZ])).not.toMatch(/Brown|Moran|Perry|Sinnott|Turton/);
+    const text = JSON.stringify([CB_STEPS, CB_LIMITS, CB_QUIZ]);
+    expect(text).toContain("Towler and Sinnott 2008");
+    expect(text).not.toMatch(/Moran|Perry|Turton/);
+  });
+  it("no sentence of the chapter addresses the reader", () => {
+    const text = JSON.stringify([CB_OPENING, CB_STEPS, CB_LIMITS, CB_QUIZ]);
+    expect(text).not.toMatch(/\b(you|your|yours|yourself)\b/i);
   });
   it("every quiz question points at a step that exists", () => {
     const ns = new Set(CB_STEPS.map((s) => s.n));
@@ -221,6 +271,8 @@ describe("calculated-to-bought: the lesson and the page", () => {
   it("renders on a fixture with no NaN and no 'undefined'", () => {
     const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(CalculatedToBoughtTool)));
     expect(html).toContain("From the calculated to the bought");
+    expect(html).toContain("Example 1.");
+    expect(html).toContain("Example 6.");
     expect(html).not.toMatch(/NaN|undefined/);
   });
 });
