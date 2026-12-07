@@ -1509,6 +1509,19 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "the-cost-of-production-line-by-line-and-choupo-s-three-term-version-of-it": "cost-of-manufacture-the-itemised-sum-and-the-three-term-form",
     "the-market-arithmetic-that-feeds-the-price-and-the-volume": "price-levels-currency-and-market-arithmetic",
   },
+  "route-screening": {
+    // 2026-12-07 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
+    "check-your-understanding": "problems",
+    "filter-1-does-the-stoichiometry-make-money": "stoichiometric-gross-margin",
+    "filter-2-where-do-the-atoms-go": "atom-economy",
+    "filter-3-does-thermodynamics-allow-it-where-the-catalyst-works": "equilibrium-conversion",
+    "filter-4-how-much-heat-and-how-dangerous": "heat-of-reaction",
+    "filter-5-is-the-product-where-the-atoms-want-to-go": "composition-at-the-minimum-of-gibbs-energy",
+    "filter-6-the-questions-that-are-not-thermodynamics": "safety-environment-legal-position-economics-control-and-throughput",
+    "kinetics-last": "kinetics",
+    "now-run-the-screen": "order-of-the-filters",
+    "the-funnel-the-cheapest-filter-first": "order-of-the-filters",
+  },
 };
 
 /** The renamed keys of one tool (old -> new); empty for a tool that renamed none. */

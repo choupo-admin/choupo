@@ -2196,23 +2196,12 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  under.  Its reaction-engineering filters (equilibrium, heat,
   //  selectivity) are the content of that screening, not its question.
   {
-    id: "route-screening", level: "core", blurb: "Screen routes to a product cheapest filter first.",
+    id: "route-screening", level: "core", blurb: "Screening routes to a product, cheapest filter first.",
     label: "Screening routes to a product (methanol)",
     discipline: "Process design & economics", kind: "notes",
     status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "That routes to a product are screened on paper in order of "
-      + "cost, cheapest filter first: the stoichiometric gross margin, the "
-      + "atom economy, the equilibrium limit at the catalyst's temperature, "
-      + "the heat to remove, and whether the product is where the atoms go "
-      + "when every species is allowed; that direct oxidation of methane "
-      + "passes the first four, though it removes the most heat (127 kJ/mol "
-      + "of methanol against 98 and 59) and only ties the best atom "
-      + "economy, and fails the fifth, because the combustion "
-      + "products lie far below methanol in Gibbs energy; that the "
-      + "remaining questions (Safety, Environmental, Legal, Economics, "
-      + "Control, Throughput) need no rate constant; and that the rate law "
-      + "is bought last, for the one route that survives.",
+    teaches: "The order of the filters that remove a route to a product before any rate is measured: stoichiometric gross margin, atom economy, equilibrium conversion at the catalyst's temperature, heat of reaction, composition at the Gibbs minimum over every species; the criteria that need no rate constant; and kinetics last. Applied to three routes to methanol, where direct oxidation of methane passes the first four and fails the fifth.",
     theory: "ch:gibbs-reactor",
   },
   //  COMMISSIONED 2026-10-24 (DEV.md 4c C143), revised the same day on an
