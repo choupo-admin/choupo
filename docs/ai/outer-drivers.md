@@ -308,8 +308,7 @@ what was read and every deviation).  Same `variables`, `objective` and
   `CHOUPO_EVALUATION_POOL=serial`; `b = 1` through the pool equals the run without keys; a
   different `b > 1` is a different search.  Refused outside `choupoSolve`, with
   `solutionControl { write true; }`, and under any other method.  Measured on the cheap
-  `optim07` the pool is SLOWER (whole run 1.66 s against 0.54 s for 126 simulations, about 13 ms against 4 ms per evaluation, machine loaded): it pays when one evaluation costs far more (a recycle flowsheet; witness comes
-  with slice S-A3b).  Theory Guide `sec:mads-block`, `sec:outer-evaluation-pool`.
+  `optim07` the pool is SLOWER (whole run 1.66 s against 0.54 s for 126 simulations, about 13 ms against 4 ms per evaluation, machine loaded): it pays when one evaluation costs far more (a recycle flowsheet: witness `tutorials/steady/optimisation/optim11_mads_parallel_recycle`, 0.3 s per simulation, block 4 at 4 threads 22 % faster than at 1 thread in the case header's table).  A child writes NOTHING to the case directory: it runs in a scratch directory of links to the case, so the report files of an evaluation land in a scratch `reports/` that the parent removes.  Theory Guide `sec:mads-block`, `sec:outer-evaluation-pool`.
 * SEARCH STEP (C587 A.5, opt-in, `method mads` only): `options { search speculative; }` tries,
   before the poll, one point further along the last dominating step (on the current mesh,
   integers stay integers); if it dominates, the poll is skipped.  Default `none`: no number

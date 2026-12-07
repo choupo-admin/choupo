@@ -58,12 +58,30 @@
                      else 1.
   For a given block, stdout and optimization_history.csv are byte-identical at
   any thread count.  `CHOUPO_EVALUATION_POOL=serial` runs the same block
-  in-process.  A forked child writes no file (the parent writes the history).
+  in-process.  A forked child writes nothing to the case directory: it works
+  in a private directory of links to the case, so the report passes that run
+  inside every evaluation (pinch, inventory, economics) write into a scratch
+  copy that is removed; the parent writes the history and the reports of the
+  replay at the optimum.
 
-  WALL TIME (this laptop, 10 cores, machine NOT idle; each cell one run; the
-  table is in the run's own words: wall seconds, simulations; nothing is
-  predicted):  see the table at the end of this header, recorded from the
-  runs that wrote `expected`.
+  WALL TIME (this laptop, 10 cores, machine NOT idle: other sessions held a
+  load of 7 to 10; each cell ONE run, so read the shape, not the second
+  digit; wall seconds, measured on the build before the child's private
+  directory, which adds a few symlinks per child):
+
+      evaluationBlock   threads 1   threads 4   threads 8   simulations
+             1            27.5        26.5        24.4          77
+             4            27.5        21.5        18.6         106
+             8            24.5        18.0        16.4         110
+
+  Block 1 is today's search (one point at a time: nothing to run together,
+  the threads change little).  A larger block lets the search classify more
+  points per poll, so it simulates more (the search is a different, not a
+  worse, one: the optimum differs by 0.04 % in the objective across the
+  three blocks) and the pool runs them together.  Block 4 at four threads
+  is 22 % faster than block 4 at one; against block 1 at one thread it is
+  22 % faster, with 29 more simulations.  The history is the same at any
+  thread count for a given block.
 \*---------------------------------------------------------------------------*/
 
 type    optimization;

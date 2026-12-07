@@ -575,7 +575,7 @@ descriptors 1 and 2, so nothing it prints reaches the parent's output, \code{std
 \code{printf} included; (3) \code{solver::setThreadCap(childThreadCap)}, an explicit setter that
 both the parallel finite-difference Jacobian and \code{workerThreads} take the minimum with
 (0 = none; with no cap set both return what they always returned); (4) \code{RLIMIT\_CPU} when a
-limit is declared; (5) the body, the record, \code{\_exit}.  The records come back in the
+limit is declared; (5) a private working directory, then the body, the record, \code{\_exit}.  A child writes nothing to the case directory: the report passes of an evaluation (sizing, pinch, economics) open \code{reports/...} relative to the working directory and the engine has no write switch, so the child \code{chdir}s into a scratch directory whose entries are symbolic links to every entry of the case except \code{reports}; reads go through the links, every write lands in the scratch \code{reports/}, and the parent removes the whole scratch root after the block (the parent alone writes the history and, at the optimum, the reports).  The records come back in the
 \emph{order of the list of points}, whatever finished first.
 
 \paragraph{``Failed'' against ``not carried out''.}
