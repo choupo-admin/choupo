@@ -1626,7 +1626,6 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "a-salt-dissolves-until-its-ions-reach-the-solubility-product": "solubility-product",
     "check-your-understanding": "problems",
     "design-crystallising-kcl-selectively-from-a-nacl-kcl-brine": "cooling-crystallisation-of-kcl-from-a-nacl-kcl-brine",
-    "every-measured-row-with-the-chosen-model": "records-and-measured-rows",
     "experiment-predictions-the-fit-and-a-design": "estimation-of-θ-and-ψ-from-a-measured-branch",
     "first-the-binary-solubilities-from-a-k-sp-record-and-from-the-measurement": "origin-of-the-solubility-product",
     "fit-θ-and-ψ-to-one-temperature": "estimation-of-θ-and-ψ-from-a-measured-branch",
