@@ -3217,10 +3217,16 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             throw std::runtime_error("DistillationColumn '" + dict->name() + "': " + out.message
                 + "  The reboiler's own energy envelope is priced for one liquid, so two liquids there are"
                   " not built (stages 1 .. N-2 may split).");
-        if (accepted && !testFailed && out.overall.size() == N)
+        //  The verdict of the accepted round is the published one.  Not when no set change was made:
+        //  that column is the one-liquid column, and its check runs as the one-liquid column's does
+        //  (the same search on the published profile), so the two stay equal bit for bit.
+        if (accepted && !oneRoundOneLiquid && !testFailed && out.overall.size() == N)
         {
             phaseVerdict.assign(N, solver::StabilityResult());
             for (std::size_t j = 0; j < N; ++j) phaseVerdict[j] = splitIn[j] ? liqStab[j] : lastStab[j];
+            if (verbosity >= 1)
+                std::cout << "  [phase policy] the verdict of this round is the published stage-stability verdict"
+                             " (columnLiquidStability::check prints it and does not derive it again)\n";
         }
         if (!accepted && !oneRoundOneLiquid)
         {

@@ -151,8 +151,6 @@ int check(const std::string& unitName, const ThermoPackage& thermo, scalar P_bar
     {
         res = *policyVerdict;
         for (std::size_t j = 0; j < N; ++j) tpd[j] = res[j].tmMin;
-        std::cout << "  [tpd] stage liquid stability: the verdict published is the phase policy's last one"
-                     " (" << N << " stages, taken on the accepted state; not derived again)\n";
     }
     else try
     {
