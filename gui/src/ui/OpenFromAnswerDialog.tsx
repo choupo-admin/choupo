@@ -56,7 +56,7 @@ import { openedCaseFromAnswer, type OpenedCase } from "../cases/loadCase.js";
 import { localCaseDir } from "../case/caseName.js";
 import { writeCaseFile } from "../cases/workspace.js";
 import { probablyMissingZero } from "../case/completeZero.js";
-import { EV_OFFER_COMPLETE_ZERO } from "./CompleteZeroDialog.js";
+import { EV_AUTO_COMPLETE_ZERO, EV_OFFER_COMPLETE_ZERO } from "./CompleteZeroDialog.js";
 
 /** Window events: the dialog is opened from the File menu, the Welcome
  *  screen and the top bar's icon; its owner (MenuBar) listens. */
@@ -128,7 +128,13 @@ export function OpenFromAnswerDialog({ opened, onClose, onOpenCase }: {
       catch (e) { setError(`Applied here, but not saved on disk: ${(e as Error).message}`); }
     }
     setApplied(changed);
-    setZeroHint(probablyMissingZero(next));
+    const hint = probablyMissingZero(next);
+    setZeroHint(hint);
+    //  Outlets and interior streams are estimated by the engine's -init0 and
+    //  announced; no dialog.  (A missing feed is refused by name by -init0:
+    //  the yellow alert below then stays as the offer.)
+    if (hint.length > 0)
+      window.dispatchEvent(new CustomEvent(EV_AUTO_COMPLETE_ZERO, { detail: { runAfter: false } }));
   };
 
   const copyErrors = () => {

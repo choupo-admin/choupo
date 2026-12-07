@@ -202,7 +202,7 @@ export const RELAXATION_STEPS: readonly LessonStep[] = [
       + "step, including those that need no shortening; the line search tries the full step and shortens "
       + "it only when the residual does not fall enough (the sufficient-decrease condition of Armijo, "
       + "Nocedal and Wright, Numerical Optimization, section 3.1).  The engine's tear Newton takes this "
-      + "contract (src/solver/NewtonND.cpp:619, enabled at "
+      + "contract (src/solver/NewtonND.cpp:632, enabled at "
       + "src/unitOperations/flowsheet/Flowsheet.cpp:4169).  The adjustable quantity is a cap on the "
       + "step: no tear unknown moves more than a stated multiple of its scale in one step, "
       + "`recycleMaxStep` (src/unitOperations/flowsheet/Flowsheet.cpp:4171-4189).",
@@ -303,8 +303,8 @@ export const RELAXATION_STEPS: readonly LessonStep[] = [
     ],
     note: "In the engine: RateBasedSegment.cpp:701 (factor 1e-3), RateBasedSegment.cpp:702 (cap 1e-6), "
       + "RateBasedSegment.cpp:776 (the tolerance), RateBasedSegment.cpp:777 (the full-tolerance flag), "
-      + "RateBasedSegment.cpp:828 (the loop ends on such a pass); NewtonND.cpp:163 (the step h), "
-      + "called at NewtonND.cpp:675, for the tear at Flowsheet.cpp:4259.  The toy of the example "
+      + "RateBasedSegment.cpp:828 (the loop ends on such a pass); NewtonND.cpp:169 (the step h), "
+      + "called at NewtonND.cpp:688, for the tear at Flowsheet.cpp:4259.  The toy of the example "
       + "gains one decade of inner accuracy per inner iteration, an assumption of the toy.",
   },
   {

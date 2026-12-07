@@ -67,6 +67,7 @@ equation (C184 P0, not built); the default allowance of 25 floor-damped steps
 SABOTAGE-VERIFIED 2026-11-01, by hand, each restored (and touched) before the
 next; observed output is in the design record.
 """
+from _column_sources import COLUMN_SOURCES   # C566 S3: the column is a file SET now
 import os
 import re
 import shutil
@@ -79,7 +80,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 BUILD = ROOT / "build" / "linux64Gcc"
 PROBE = ROOT / "bin" / "curate" / "_newtonStallProbe.cpp"
-SOURCES = ["src/solver/NewtonND.cpp", "src/solver/LU.cpp",
+SOURCES = ["src/solver/NewtonND.cpp", "src/solver/ParallelFor.cpp", "src/solver/LU.cpp",
            "src/solver/BlockTridiagonal.cpp"]
 COL = "tutorials/steady/distillation/"
 fails = []
@@ -253,8 +254,7 @@ def arm_corpus(tmp):
 
 
 def arm_source():
-    dc = strip_comments((ROOT / "src/unitOperations/distillation/"
-                         "DistillationColumn.cpp").read_text())
+    dc = strip_comments(COLUMN_SOURCES.read_text())
     if not re.search(r"cmoSeedFailed\s*=\s*!\s*res\.converged", dc):
         fails.append("(d) the full-MESH block does not read res.converged "
                      "before seeding from the CMO iterate")

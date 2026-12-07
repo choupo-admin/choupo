@@ -72,7 +72,7 @@ import { ThemeModeToggle } from "./ThemeModeToggle.js";
 import { ClipboardBridge } from "./ClipboardBridge.js";
 import { EV_OPEN_ANSWER, EV_OPEN_CLIPBOARD } from "./OpenFromAnswerDialog.js";
 import { CompleteZeroDialog, EV_AUTO_COMPLETE_ZERO, EV_OFFER_COMPLETE_ZERO } from "./CompleteZeroDialog.js";
-import { parseIncomplete0 } from "../case/completeZero.js";
+import { parseIncomplete0, probablyMissingZero } from "../case/completeZero.js";
 import { CaseSwitcher } from "./CaseSwitcher.js";
 import { tabChromeFor } from "./tabChrome.js";
 import type { ReactNode } from "react";
@@ -217,6 +217,9 @@ export function TopBar({ onMinWidth, menu, siteLinkHere = true }: {
   const abortRef = useRef<AbortController | null>(null);
   //  One automatic Complete 0/ per refusal: a second refusal is offered.
   const autoZeroTried = useRef(false);
+  //  The hint a pre-flight Complete 0/ already tried (and the engine refused,
+  //  by name): not tried again on the next Run, which then shows the refusal.
+  const preflightTried = useRef("");
 
   const currentEntry = useMemo(
     () => TUTORIALS.find((t) => t.name === tutorialName) ?? null,
@@ -247,6 +250,19 @@ export function TopBar({ onMinWidth, menu, siteLinkHere = true }: {
       });
       return;
     }
+    //  PRE-FLIGHT (C634): 0/ short of a stream the flowsheet names -> complete
+    //  it with the engine's -init0 FIRST (announced, the Log lists the files)
+    //  and run from there; no refused run, no dialog.  The engine stays the
+    //  authority: if -init0 refuses (a missing feed, a recycle with no seed)
+    //  its message is shown by name and the next Run goes straight to the
+    //  engine's own refusal.
+    const hint = probablyMissingZero(caseFiles).join(",");
+    if (hint && preflightTried.current !== hint) {
+      preflightTried.current = hint;
+      window.dispatchEvent(new CustomEvent(EV_AUTO_COMPLETE_ZERO));
+      return;
+    }
+    if (!hint) preflightTried.current = "";
     startRun();
     const resolved = await resolveAdapter("wasm");
     setAdapterKind(resolved.kind);

@@ -7800,15 +7800,32 @@ WHAT THE RUN SHOWS (pinned in `expected`). Feed 45 / 10 / 45 mol \% of water / e
 \end{tutscheme}
 \tutwhat{Liquid-liquid flash of water / ethanol / benzene at 298.15 K, feed .55/.05/.40: the witness of a local Gibbs minimum that the flash used to publish at exit 0. See README.}
 \begin{tutnarrative}
-liquid-liquid flash of water + ethanol + benzene at 298.15 K, one decanter, the three catalogue NRTL pairs. WITNESS of a local Gibbs minimum: the minimiser used to stop in one and publish it at exit 0. The run now verifies equal activities and the tangent plane of both liquids; the verified split and the old wrong one are in the README.
+liquid-liquid flash of water + ethanol + benzene at 298.15 K, one decanter, the three NRTL pairs the case carries. WITNESS of an ANNOUNCED MARGINAL liquid: the first split is a local Gibbs minimum and is not published; the restart accepts a split whose liquids have tm = -1.4e-4 (a third liquid of 0.4 \% of the feed, 3e-7 in G/RT) and the run says "a published liquid is marginal" and exits 0. Refused instead when tm falls below -1e-3: vlle10\_ll\_third\_liquid\_refusal. The numbers and the independent check (ll\_check.py) are in the README.
 
 \end{tutnarrative}
-\tutreadme{Water / ethanol / benzene, feed 55 / 5 / 40 kmol/h at 298.15 K, 1.013 bar, phaseSet LL, the three catalogue NRTL pairs (benzene-water, benzene-ethanol, ethanol-water).}
-\tutreadme{This case is refused on purpose (.expect-nonconvergence): the run exits 2 and says why.}
-\tutreadme{Six Nelder-Mead starts stopped in a local minimum of the split and the run exited 0 with it (mole fractions water / ethanol / benzene, G/RT of the split -0.1197):}
-\tutreadme{Its equal-activity Newton converged (residual 6e-16) but to a stationary point that is not an equilibrium: both liquids are TPD-unstable (tm -0.030). Only a stderr warning said so.}
-\tutreadme{After the minimisation the answer is verified: equal activities to 1e-6 in ln a, and the Michelsen tangent-plane test of each published liquid stable. When that fails the flash announces a restart, seeds the Gibbs minimisation and the equal-activity Newton from the negative-TPD trial compositions, and keeps the verified split of lowest Gibbs energy. If none verifies, the run is refused by name.}
-\tutreadme{Here the restart finds the lower two-liquid stationary split (benzene-rich .007 / .030 / .963, fraction 0.4125; water-rich .931 / .064 / .0048, G/RT -0.12236, the same as the independent code below), but its liquids are TPD-unstable too (tm -0.0131, trial .477 / .108 / .415): on this model a third liquid is favoured (three liquids, G/RT -0.12425). phaseSet LL cannot represent that, so the run says "LL flash did not reach equilibrium: ... a third liquid is favoured" and exits 2.}
+\tutreadme{Water / ethanol / benzene, feed 55 / 5 / 40 kmol/h at 298.15 K, 1.013 bar, phaseSet LL, the three NRTL pairs the case carries in constant/parameters/NRTL (ethanol-water: the 2026-12 sealed pair).}
+\tutreadme{This case runs and exits 0, and the run announces that a published liquid is marginal. It used to be a refusal witness (exit 2, "a third liquid is favoured") on the older ethanol-water pair; the pair was re-sealed on 2026-12-01 and the same feed now ends differently. It is also the witness of the old defect: the flash used to stop in a local minimum of the split and publish it silently.}
+\tutreadme{1. Six Nelder-Mead starts minimise the Gibbs energy of the split; the equal-activity Newton converges (1e-15), but the liquids are TPD-unstable (tm -3.97e-02): the first split is a stationary point that is not an equilibrium. The run says so and restarts. 2. The restart seeds the minimisation and the Newton from the negative-TPD trial compositions and accepts a split with equal activities (5e-15) and tm -1.376e-04 in both liquids, G/RT -0.1300:}
+\tutreadme{3. A negative tm at a distinct composition proves that a further liquid lowers G, so the answer is NOT called verified. tm lies in the marginal band [-1e-3, -1e-8): the regime line, the NOTE and the closing advisory say "a published liquid is marginal: ... a further liquid at (water 0.509, ethanol 0.0953, benzene 0.396) has tm = -1.376e-04 ... above the refusal threshold -1.0e-3". The answer stands: the Gibbs energy at stake (3e-7 in G/RT, below) is far inside the activity model's own uncertainty. A liquid with tm below -1e-3 is refused instead: see vlle10\_ll\_third\_liquid\_refusal, the same system at another feed.}
+\tutreadme{ll\_check.py (numpy only, the pairs of constant/parameters/NRTL, random-start Nelder-Mead on G/RT of mixing, then a 400-point tpd grid from each published liquid):}
+\tutreadme{Under this model the feed has three liquids, the third one 0.0044 of the feed and 3e-7 in G/RT below the published two. The grid minimum of tpd from either published liquid is -1.5e-4 at (.51/.095/.395) (the engine's -1.376e-04, with the compositions typed to six digits here). No measured ethanol / water / benzene three-liquid tie triangle is in the archive cache, so the third liquid is a prediction of the fitted pairs, uncompared with data.}
+\begin{tutgolden}
+\goldrow{stream}{feed}{F}{0.0277777777778}
+\goldrow{stream}{feed}{T}{298.15}
+\goldrow{stream}{organicRich}{F}{0.0113696325574}
+\goldrow{stream}{organicRich}{T}{298.15}
+\goldrow{stream}{waterRich}{F}{0.0164081452204}
+\goldrow{stream}{waterRich}{T}{298.15}
+\goldrow{kpi}{decanter01}{F\_alpha}{0.0164081452204}
+\goldrow{kpi}{decanter01}{F\_beta}{0.0113696325574}
+\goldrow{kpi}{decanter01}{F\_in}{0.0277777777778}
+\goldrow{kpi}{decanter01}{P}{101325}
+\goldrow{kpi}{decanter01}{T}{298.15}
+\goldrow{kpi}{decanter01}{betaFraction}{0.409306772067}
+\goldrow{kpi}{decanter01}{phaseSet}{1}
+\goldrow{boundary}{global}{H\_feeds\_kW}{-4213.11398816}
+\goldmore{3}
+\end{tutgolden}
 
 \clearpage
 \tutentry{vlle09\_ll\_organic\_binodal\_witness}{tutorials/steady/flash/vlle09\_ll\_organic\_binodal\_witness}
@@ -7847,6 +7864,25 @@ liquid-liquid flash of water + ethanol + benzene at 298.15 K, one decanter, the 
 \goldrow{boundary}{global}{H\_feeds\_kW}{1138.84735811}
 \goldmore{3}
 \end{tutgolden}
+
+\clearpage
+\tutentry{vlle10\_ll\_third\_liquid\_refusal}{tutorials/steady/flash/vlle10\_ll\_third\_liquid\_refusal}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (decanter01) at (0.0,-0.0) {\textbf{decanter01}\\[-1pt]{\tiny isothermalFlash}};
+  \draw[->] ($(decanter01.west)+(-1.05,0.00)$) -- ($(decanter01.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(decanter01.east)+(0,-0.17)$) -- ($(decanter01.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {waterRich};
+  \draw[->] ($(decanter01.east)+(0,0.17)$) -- ($(decanter01.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {organicRich};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Liquid-liquid flash of water / ethanol / benzene at 298.15 K, feed .55/.05/.40: the witness of a local Gibbs minimum that the flash used to publish at exit 0. See README.}
+\begin{tutnarrative}
+liquid-liquid flash of water + ethanol + benzene at 298.15 K, feed 60 / 8 / 32 kmol/h, the three NRTL pairs the case carries. DELIBERATE REFUSAL: the two-liquid split with equal activities exists, but both liquids are TPD-unstable (tm -8.4e-3, below the refusal threshold -1e-3), a third liquid is favoured and phaseSet LL cannot hold three; the run exits 2 and says so instead of publishing the split. Its marginal neighbour (tm -1.4e-4, accepted and announced) is vlle08\_ll\_local\_minimum\_witness.
+
+\end{tutnarrative}
+\tutreadme{Water / ethanol / benzene, feed 60 / 8 / 32 kmol/h at 298.15 K, 1.01325 bar, phaseSet LL, the same three NRTL pairs as vlle08\_ll\_local\_minimum\_witness. Refused on purpose (.expect-refusal): exit 2.}
+\tutreadme{The Gibbs minimisation's first split does not verify (equal-activity residual 4.4e-16, TPD tm -8.361e-03), the restart finds a two-liquid split with equal activities (6.7e-16) whose liquids are still TPD-unstable (tm -8.361e-03, trial water 0.00509, ethanol 0.0223, benzene 0.973). That is below the refusal threshold -1e-3, so the run says "LL flash did not reach equilibrium ... a third liquid is favoured and phaseSet LL cannot represent three liquids" instead of publishing it. At the vlle08 feed (55 / 5 / 40) the same test gives tm -1.4e-4 and the split is accepted with an announcement.}
+\tutreadme{Found by six trial feeds of this ternary (50/10/40, 45/12/43, 40/15/45, 30/20/50 and 35/10/55 answer at exit 0 with a verified two-liquid split; 60/8/32 refuses). No independent three-liquid computation was run for this feed: the refusal rests on the engine's own tangent-plane test, whose negative tm proves a further liquid lowers G. The golden is the refusal text, not numbers.}
 
 \subsection{flowsheets}
 \grouptheory{flowsheets}

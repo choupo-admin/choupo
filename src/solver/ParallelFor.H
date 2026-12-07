@@ -64,10 +64,24 @@ Description
 namespace Choupo::solver
 {
 
+//- An explicit cap on every thread count of this process, set by a forked
+//  evaluation child (EvaluationPool) right after the fork; 0 = none.  Read
+//  by BOTH workerThreads and jacobianThreads, each taking
+//  min(its rule, CHOUPO_THREADS, threadCap()).  A setter, not setenv: the
+//  Jacobian reads its environment once per process image.
+void setThreadCap(std::size_t cap);
+std::size_t threadCap();
+
 //- The worker count for `jobs` independent items (see the rule above).
 //  `who` names the caller in the one-line notice printed when
 //  CHOUPO_THREADS binds.
 std::size_t workerThreads(std::size_t declared, std::size_t jobs, const std::string& who);
+
+#ifndef __EMSCRIPTEN__
+//- The thread count of the parallel finite-difference Jacobian of NewtonND.cpp
+//  (its rule, CHOUPO_THREADS read once per process, threadCap(), n columns).
+std::size_t jacobianThreads(std::size_t n);
+#endif
 
 //- body(i) for every i in [0, n) on `threads` threads (1: in this thread,
 //  in order).  Rethrows the exception of the lowest i that threw.

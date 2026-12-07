@@ -1,0 +1,151 @@
+/*---------------------------------------------------------------------------*\
+       \|/       C hemicals     | Open-source, glass-box chemical process simulator
+      \\|//      H eat-transfer | https://choupo.org
+     \\\|///     O perations    |
+      \\|//      U nits         | Copyright (C) 2026 Vítor Geraldes
+       \|/       P roperties    | Licence: GPL-3.0-or-later
+        |        O ptimization  |
+       /|\                      |
+-------------------------------------------------------------------------------
+License
+    This file is part of Choupo.
+
+    Choupo is free software: you can redistribute it and/or modify it
+    under the terms of the GNU General Public License as published
+    by the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Choupo is distributed in the hope that it will be useful, but WITHOUT
+    ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+    FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public
+    License for more details (https://www.gnu.org/licenses/gpl-3.0.html).
+
+    SPDX-License-Identifier: GPL-3.0-or-later
+
+    Credit and attribution: see AUTHORS
+    Required legal notices:  see NOTICE
+-------------------------------------------------------------------------------
+Description
+    Choupo::analytic::sensitivities -- the linking of C587 B.3 (PROVISIONAL).
+\*---------------------------------------------------------------------------*/
+
+#include "unitOperations/analytic/AnalyticUnit.H"
+#include "solver/LU.H"
+
+#include <iomanip>
+#include <ostream>
+
+namespace Choupo::analytic
+{
+
+SensitivityResult sensitivities(const AnalyticUnit& u)
+{
+    SensitivityResult res;
+    const auto& vars = u.variables();
+    const std::size_t nS = u.rows().size();
+    std::size_t nCols = 0;
+    for (std::size_t j = nS; j < vars.size(); ++j) ++nCols;
+    for (std::size_t j = nS; j < vars.size(); ++j)
+        res.columnNames.push_back(vars[j].name);
+
+    const sVector v0 = u.solvedPoint();
+    sVector r0;
+    res.status = u.residual(v0, r0);
+    if (res.status != Status::ok)
+    {
+        res.message = "the solved point is not priced in this regime";
+        return res;
+    }
+    for (scalar r : r0) res.residualNorm = std::max(res.residualNorm, std::abs(r));
+
+    std::vector<Entry> J;
+    res.status = u.jacobian(v0, StateBlock | InletBlock | DesignBlock, J);
+    if (res.status != Status::ok)
+    {
+        res.message = "the Jacobian is not priced in this regime";
+        return res;
+    }
+    std::vector<sVector> Js(nS, sVector(nS, 0.0));
+    std::vector<sVector> Jx(nS, sVector(nCols, 0.0));
+    for (const auto& e : J)
+    {
+        if (e.col < nS) Js[e.row][e.col] += e.value;
+        else            Jx[e.row][e.col - nS] += e.value;
+    }
+    std::vector<std::size_t> piv;
+    solver::luFactor(Js, piv);
+
+    res.dState.assign(nS, sVector(nCols, 0.0));
+    for (std::size_t c = 0; c < nCols; ++c)
+    {
+        sVector b(nS);
+        for (std::size_t i = 0; i < nS; ++i) b[i] = -Jx[i][c];
+        const sVector d = solver::luSolve(Js, piv, b);
+        for (std::size_t i = 0; i < nS; ++i) res.dState[i][c] = d[i];
+    }
+
+    res.status = u.outlet(v0, res.outletValue);
+    std::vector<Entry> G;
+    if (res.status == Status::ok) res.status = u.outletJacobian(v0, G);
+    if (res.status != Status::ok)
+    {
+        res.message = "the outlets are not priced in this regime";
+        return res;
+    }
+    res.nOutlets = res.outletValue.size();
+    res.dOutlet.assign(res.nOutlets, sVector(nCols, 0.0));
+    for (const auto& e : G)
+    {
+        if (e.col < nS)
+            for (std::size_t c = 0; c < nCols; ++c)
+                res.dOutlet[e.row][c] += e.value * res.dState[e.col][c];
+        else
+            res.dOutlet[e.row][e.col - nS] += e.value;
+    }
+    return res;
+}
+
+void printSensitivities(std::ostream& os, const AnalyticUnit& u,
+                        const SensitivityResult& s)
+{
+    const auto flags = os.flags();
+    const auto prec  = os.precision();
+    os << "\nAnalytic view (PROVISIONAL, C587): regime \"" << u.regime()
+       << "\"\n";
+    if (s.status != Status::ok)
+    {
+        os << "  sensitivities not available: " << s.message << "\n";
+        os.flags(flags);
+        return;
+    }
+    const auto& vars = u.variables();
+    const std::size_t nS = u.rows().size();
+    os << "  State block: " << nS << " variables, derivative "
+       << (u.derivativeOf(0) == Derivative::analytic ? "analytic"
+                                                     : "finite difference")
+       << "; max |residual| at the solved point " << std::scientific
+       << std::setprecision(2) << s.residualNorm << "\n";
+    for (const auto& p : u.outlets())
+        if (!p.sensitivitiesAvailable)
+            os << "  port " << p.stream << " refused: " << p.whyNot << "\n";
+    os << "  d outlet / d column  (outlet index = port first + component; "
+          "columns:";
+    for (std::size_t c = 0; c < s.columnNames.size(); ++c)
+        os << (c ? ", " : " ") << s.columnNames[c]
+           << (u.derivativeOf(nS + c) == Derivative::analytic ? " [a]" : " [fd]");
+    os << ")\n";
+    os << std::setprecision(6);
+    for (std::size_t o = 0; o < s.nOutlets; ++o)
+    {
+        os << "  o[" << std::setw(2) << o << "] = " << std::setw(13)
+           << s.outletValue[o] << " :";
+        for (std::size_t c = 0; c < s.columnNames.size(); ++c)
+            os << " " << std::setw(13) << s.dOutlet[o][c];
+        os << "\n";
+    }
+    (void) vars;
+    os.flags(flags);
+    os.precision(prec);
+}
+
+} // namespace Choupo::analytic

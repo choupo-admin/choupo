@@ -378,7 +378,7 @@ q &= \operatorname{clamp}\!\left( \frac{s}{s - 1},\ q_\mathrm{min},\ q_\mathrm{m
       { sym: "I", means: "the identity matrix" },
       { sym: "\\mathrm{d}x", means: "the Newton step: the correction added to the tear vector" },
     ],
-    note: "In the engine: src/solver/NewtonND.cpp:190-259 (central differences; a variable at a bound is "
+    note: "In the engine: src/solver/NewtonND.cpp:196-265 (central differences; a variable at a bound is "
       + "differenced on one side only, so 2 (N_c + 2) is the usual count).  The coupling knob of "
       + "the figure sets the off-diagonal entries of the toy map; at zero the loop is two independent "
       + "scalar problems.",

@@ -555,6 +555,58 @@ design problem; it solves an analysis problem (forward
 simulation of a given hardware).  The design problem belongs to
 the outer driver.
 
+\subsection{The evaluation pool --- forked evaluations of a black box}\label{sec:outer-evaluation-pool}
+
+\noindent\emph{Status: the engine part is built (\file{EvaluationPool.\{H,cpp\}}); no dictionary key
+reaches it yet, so no case can use it.}
+
+\paragraph{Why a process and not a thread.}
+One evaluation of an optimiser runs the whole simulator, and the simulator keeps mutable
+state in objects an evaluation reads and writes (caches, per-unit state, announce-once
+flags, the history stream).  Threads would share them.  A forked child owns a private copy of
+the address space, so two evaluations cannot disturb each other, and the pipe is the child's only
+channel: it returns one record (\code{ok}, the objective, the constraint residuals, the failure
+kind and cause, the closure guard's key) and \code{\_exit}s.  A bare fork from a 20~MB parent
+costs 0.66~ms (measured, design note C587, M4).
+
+\paragraph{What the child does, in order.}
+(1) \code{PR\_SET\_PDEATHSIG}: a child never outlives its parent; (2) \code{/dev/null} onto
+descriptors 1 and 2, so nothing it prints reaches the parent's output, \code{std::clog} and
+\code{printf} included; (3) \code{solver::setThreadCap(childThreadCap)}, an explicit setter that
+both the parallel finite-difference Jacobian and \code{workerThreads} take the minimum with
+(0 = none; with no cap set both return what they always returned); (4) \code{RLIMIT\_CPU} when a
+limit is declared; (5) the body, the record, \code{\_exit}.  The records come back in the
+\emph{order of the list of points}, whatever finished first.
+
+\paragraph{``Failed'' against ``not carried out''.}
+Only a property of the \emph{point} may enter an optimiser's cache of failed points.
+A child that returns a record (ok or failed by the model) gives that record; one killed by
+\code{SIGSEGV}, \code{SIGFPE}, \code{SIGABRT}, \code{SIGBUS} or \code{SIGILL} is \emph{Crashed}
+and one that exhausts its declared CPU limit (\code{SIGXCPU}) is \emph{TimedOut}.  A child the
+machine removed (\code{SIGKILL}, \code{SIGTERM}, \code{SIGINT}, \code{SIGHUP}, a short record,
+a failed \code{fork}) says nothing about the point: the live children are drained and the point is
+re-run once, alone; if it ends the same way again the run stops with an error naming the point,
+the signal or \code{errno} and the available memory.  It is never counted as a failed evaluation.
+
+\paragraph{The thread cap.}
+Every thread count of a child is at most \code{childThreadCap}; so $p$ children of $c$ threads
+use $p\,c$ cores, and the parent's \code{CHOUPO\_THREADS} still binds both.  Before each launch
+the parent reads \code{MemAvailable} and starts no further child while it is under 2~GB plus one
+child's measured resident size (a notice on \code{stderr}; the wall clock changes, the results do
+not).  A process that already has more than one thread refuses to fork, by name.
+
+\paragraph{What is and is not promised.}
+Promised: the records are those the body returns, in list order, at any number of children, and
+with the pool absent (serial back end: WebAssembly, Windows, or
+\code{CHOUPO\_EVALUATION\_POOL=serial}) they are the same records.  Not promised: that a
+declared CPU limit trips at the same point on every machine (CPU time of a multi-threaded child
+depends on its cap); and with no limit declared, a child that never ends blocks the run exactly
+as an endless evaluation does today.  The pool prints nothing to \code{stdout}.
+
+Source: \file{outerDriver/EvaluationPool.\{H,cpp\}}, \file{solver/ParallelFor.\{H,cpp\}}
+(\code{setThreadCap}), \file{solver/NewtonND.cpp} (\code{jacobianThreads}); design note
+\file{docs/design/c587-parallel-mads-and-analytic-units.md}, A.3.
+
 \subsection{Recycles and tear streams}
 
 Westerberg \cite{Westerberg1979} Chapter 6 frames the recycle
@@ -19930,6 +19982,71 @@ $f=\max\{x_1^4+x_2^2,\;(2-x_1)^2+(2-x_2)^2,\;2e^{-x_1+x_2}\}$, nonsmooth
 \cite{HANSOcmp}.  It also checks that two runs with the same seed are
 identical.
 
+\subsection{Evaluating the poll in blocks}\label{sec:mads-block}
+When one simulation is expensive, the poll can hand several trial points
+to the evaluator together.  \code{solver::mads} consumes the poll as ONE
+ordered list --- the primary centre's $2n$ points (direction $j=0,\dots,n-1$,
+sign $+$ then $-$), then the secondary centre's reduced poll --- fixed
+before any of it is evaluated, in blocks of $b$ consecutive points
+(\code{MADSOptions::block}, default $b=1$):
+\begin{itemize}
+\item a point already in the cache, or equal to an earlier point of the same
+  block, is not sent; it is counted as a cache hit, in list order;
+\item a block is cut to the evaluations the budget still allows, and when the
+  budget is reached the list stops being consumed (later points are neither
+  looked up nor counted);
+\item the block's results enter the cache and are classified in LIST order,
+  whatever the order in which the evaluator computed them;
+\item if any point of the block dominated the incumbent, the rest of the list
+  is dropped.
+\end{itemize}
+With $b=1$ this is the opportunistic poll of §\ref{sec:mads-poll}, point for
+point (same history, same \code{cached} column, same cache hits).  With
+$b\ge 2n+2$ it is a complete poll.  A larger $b$ spends \emph{more}
+simulations per iteration and waits for \emph{fewer} rounds: both are
+reported.  The incumbents and the barrier threshold are recomputed from the
+whole cache, a tie in $f$ keeping the entry inserted first, so the outcome
+depends on $b$ and on the list --- never on the number of threads that
+computed the block.  The search step that precedes the poll in each
+iteration is empty here; when it is added its points will form their own
+block, whatever $b$ is.
+
+The self-check (§\ref{sec:mads-selfcheck}) proves the contract on its two
+problems every run: block 1 through the block evaluator equals the one-point
+path, and block 4 evaluated by \code{parallelFor} on 1 and on 4 threads gives
+the identical iteration history and optimum.  The source is the design note
+\code{docs/design/c587-parallel-mads-and-analytic-units.md}, §A.4; the
+mathematics is unchanged from the progressive-barrier variant above, only
+the order in which trial points are \emph{evaluated} changes.
+
+\paragraph{Keys and the pool (C587, slice S-A3a).}
+Nothing changes unless the case declares one of three keys under
+\code{options}: \code{evaluationBlock} ($b$ above, a whole number $\ge 1$),
+\code{threads} (processes alive at once, a whole number $\ge 1$) and
+\code{evaluationCpuLimit} (CPU seconds of one evaluation, $0$ = none; it
+needs one of the other two).  With none, the run is today's run, bit for
+bit.  With \code{evaluationBlock} or \code{threads} declared, every
+simulation of the search is a forked child of
+\code{EvaluationPool} (§\ref{sec:outer-evaluation-pool}); \code{threads 1}
+forks too, so that $1$ and $N$ threads differ in nothing but the clock.
+\code{threads} absent: $\min(b, 4, \text{the project's thread rule})$ when
+$b>1$, one when only $b=1$ is declared; a declared count is capped by
+\code{CHOUPO\_THREADS} (so \code{threads 4} is not a promise).  Each child's
+thread cap is the machine's count divided by \code{threads}, at least one.
+The parent keeps the accounting in list order (the count, the failed
+evaluation lines, the closure guard's ``publishes none'' note once); a child
+that crashes or passes its CPU limit is a failed evaluation of that
+\emph{point}, counted by cause.  Two guarantees are held by comparing runs:
+for a fixed $b$ the history and \code{stdout} are identical at any
+\code{threads}, and identical with \code{CHOUPO\_EVALUATION\_POOL=serial}
+(the serial back-end, also the only one on WebAssembly and Windows);
+$b=1$ through the pool gives the history of the run without the keys.  A
+different $b>1$ is a different algorithm (it may spend more simulations per
+iteration), not a different speed of the same one.  The keys are refused
+outside \code{choupoSolve}, under \code{solutionControl} with \code{write true},
+and under any method but \code{mads}.  The back-end, the thread counts and
+the per-child cap go to \code{stderr}, never to the results.
+
 \paragraph{Power and limit.} \textbf{Power:} no gradient, so a table, a
 regime switch or an integer does not break it; constraints through the
 progressive barrier; integers native.  \textbf{Limit:} more simulations
@@ -19941,6 +20058,63 @@ is claimed.  Choupo does not rank it above \code{sqp} or Nelder-Mead: on
 every smooth case measured it needed more simulations.
 
 \paragraph{Closure guard.} In all three optimisation methods, an evaluation whose run publishes a mass or element closure above the conservation band (0.1\,\%) is a failed evaluation, and a best point whose replay is above it is not reported as an optimum.  A steady optimum's closure is held by the run's own balance reports, not by the guard.
+
+\subsection{The search step}\label{sec:mads-search}
+Before the poll, an iteration may run a \emph{search}: points chosen by any
+rule, on the mesh, whose success ends the iteration without the poll
+(a success saves the poll's simulations; a failure costs one more round of
+waiting).  The default is no search, and then no number of the run moves.
+\code{options \{ search speculative; \}} builds Choupo's first rule, stated
+as Choupo's own and from memory of the direct-search literature, not read
+from a source.  After an iteration whose success came from a point $x$ polled
+around a centre $c$, with step $d = x - c$, the next iteration first
+simulates the one point $x + d$ (the step put on the current mesh; an integer
+stays an integer, at least one step if it moved; projected on the box),
+unless it is already in the cache.  If it dominates the incumbent in the
+sense of the progressive barrier, the iteration is a success and the poll
+is skipped; if not, the direction is spent and the poll runs as usual.  The
+search is always its own block, whatever \code{evaluationBlock} is, so the
+history is the same at any thread count.  Every iteration prints which step
+found the improvement (\code{found by search} or \code{found by poll}), the
+history file gains the columns \code{nSearch} and \code{foundBy}, and the end
+prints how many search points were simulated and how many iterations the
+search won.  The rule suits integers at their mesh floor, where the cache
+holds only two or three levels and a model would be flat; it is the same
+for any problem, and Choupo does not claim it saves simulations: the
+measured counts are in the Tutorials Guide.
+
+\paragraph{The quadratic model (solver side).}
+The second search fits, around each poll centre (the feasible incumbent,
+then the infeasible one), a quadratic $m(u) = c + g^{T}u + \tfrac12 u^{T}Hu$
+of the objective and one of \emph{each} constraint, on the cached points
+that lie within \code{searchRadius} (default 2) frames of the centre.  The
+coordinates are $u_i = (x_i - c_i)/\Delta_i$, with $\Delta_i$ the
+\emph{frame} of the iteration for that variable, not the variable's range:
+late in a run a continuous frame is $10^{-4}$ of its range while an integer's
+is still a whole step, and in range coordinates the quadratic terms of the
+two kinds would differ by eight orders of magnitude and the pivot test below
+would switch the model off exactly when the run closes in.  With $p$ points
+and $q=(n+1)(n+2)/2$ coefficients: $p<n+1$ gives no model; $n+1\le p<q$
+gives the minimum-Frobenius-norm quadratic through the points
+($H=\sum_k\lambda_k u_k u_k^{T}$, from the interpolation system
+$[\tfrac12 K\; P;\,P^{T}\; 0]$ with $K_{ij}=(u_i\!\cdot\!u_j)^2$); $p\ge q$ gives
+least squares by Householder QR.  A system whose smallest pivot is below
+$10^{-10}$ of the largest (all integers at the mesh floor, points on a line)
+is refused.  The models are minimised by \code{mads} itself, on the models, no
+simulation, inside the box and the radius, integers kept integer; the
+minimiser is put on the mesh around the centre, and dropped if it is the
+centre or already evaluated.  When no model point results, the speculative
+point stands in, and the iteration's log line says which happened (model
+kind and points, \code{no model (\ldots)}, or \code{no model point:
+speculative point instead}); the models of the primary centre also order the
+poll, predicted-feasible first, then predicted objective.  The rules are
+Choupo's own: the reference derivative-free code's model (Conn \& Le Digabel,
+\emph{Optim.\ Methods Softw.} 28(1) 139--158, 2013) was not read.  The
+self-check reproduces an exact quadratic to $10^{-14}$ at six random points.
+On HS35 and CB3 the search reaches the published optima; it does not save
+simulations there: more were used than with no search or the speculative one.  The dictionary key
+\code{search quadratic} is still refused by name; it opens in the driver
+slice.
 
 \subsection*{What you see in Choupo}
 \code{method mads;} makes \code{OptimizationDriver} announce the
@@ -24821,6 +24995,25 @@ than the floor and the answer is one liquid.  Source: Michelsen, \emph{Fluid
 Phase Equilibria} 9 (1982) 1--19, for the test; the band is Choupo's own
 decision rule.
 
+\paragraph{A marginal \emph{published} liquid.}
+The same band applies to each liquid of a two-liquid answer.  The
+liquid--liquid flash tests both published liquids with the tangent-plane
+test; a liquid is refused (and the restart attempted) only when its
+$\mathrm{tm}_{\min}<-10^{-3}$, and a liquid whose $\mathrm{tm}_{\min}$ lies
+in $[-10^{-3},-10^{-8})$ at a trial distinct from it is \emph{accepted to
+$\mathrm{tm}>-10^{-3}$}: the answer, its compositions, fractions, $K$ values
+and exit code are unchanged.  What changes is the wording.  The word
+``verified'' (or ``both liquids stable'') is not printed for such an answer;
+the regime line, the \code{NOTE} of the restart and one advisory entry carry
+the sentence ``a published liquid is marginal: a further liquid at
+(composition) has $\mathrm{tm}=\dots$, above the refusal threshold
+$-1.0\times10^{-3}$''.  A negative $\mathrm{tm}$ at a distinct composition is
+a proof that a further liquid lowers $G$, so the announcement is the honest
+statement; the answer stands because the Gibbs energy at stake is far inside
+the activity model's own uncertainty.  Measured by the independent review on
+the witness \code{vlle08\_ll\_local\_minimum\_witness}: $\mathrm{tm}=-1.376\times10^{-4}$, a third liquid of
+fraction $0.0044$ lowering $G/RT$ by $3\times10^{-7}$.
+
 \subsubsection*{Multi-component probing: which starting points}
 
 Equation~\eqref{eq:tpd-ss} only finds \emph{a} stationary point ---
@@ -25178,11 +25371,13 @@ lowest Gibbs energy is published.  If nothing verifies the run is
 \emph{refused} (not converged, exit~2): ``LL flash did not reach equilibrium:
 residual \ldots, TPD \ldots''.  An answer that verifies at the first pass is
 not touched, so every earlier case is unchanged to the byte.  Witness
-\code{vlle08\_ll\_local\_minimum\_witness}: on the three catalogue NRTL pairs the
-restart finds the lower two-liquid stationary split, but its liquids are
-TPD-unstable, because the model's equilibrium for that feed has \emph{three}
-liquids ($G/RT = -0.12425$ against $-0.12236$ for two); the run is refused and
-says that a third liquid is favoured, which \code{phaseSet LL} cannot represent.
+\code{vlle10\_ll\_third\_liquid\_refusal}: at the feed 60/8/32 of water, ethanol and
+benzene the restart finds a two-liquid split with equal activities whose liquids
+are TPD-unstable ($\mathrm{tm}=-8.4\times10^{-3}$, below the refusal threshold
+$-10^{-3}$): a third liquid is favoured, the run is refused and says so, because
+\code{phaseSet LL} cannot represent three liquids.  At the neighbouring feed
+55/5/40 (\code{vlle08\_ll\_local\_minimum\_witness}) the same test gives
+$\mathrm{tm}=-1.4\times10^{-4}$ and the split is accepted and announced as marginal.
 
 \paragraph{Which liquid the Newton solves for.}\label{sec:ll-minor-unknown}
 The equal-activity Newton has as unknowns the composition and the feed
@@ -48878,6 +49073,50 @@ Chemistry} (Cornell University Press, 1953), Chs.~VIII--IX; G.~Odian,
 \emph{Principles of Polymerization} (Wiley, 4th ed.), Ch.~2; and
 H.~S.~Fogler, \emph{Elements of Chemical Reaction Engineering}
 (Pearson, 5th ed.), §9.
+
+\section{The analytic view of a unit (provisional)}\label{sec:analytic-unit}
+
+\noindent\textbf{Status: provisional.}  The interface described here is not
+frozen until the distillation column implements it; it is not yet a published
+extension point.  Implemented in \code{src/unitOperations/analytic/}
+(\code{AnalyticUnit.H}, \code{FlashAnalytic.*}).
+
+A unit made of equations can expose them.  The \emph{analytic view} is an
+adapter beside \code{UnitOperation}; \code{solve()} remains the contract of
+every unit and nothing in the view changes what a unit solves.  The view
+declares variables of three kinds --- State $s$, Inlet $a$, Design $d$ ---
+and $n_s$ rows $r(s,a,d)=0$, square in the State.  Outlets are functions
+$o(s,d)$ with their derivative entries.  A view belongs to one solved
+\emph{regime} (a name); a point that leaves it returns the status
+\code{leftRegime}, never a smoothed answer.
+
+\paragraph{Sensitivities.}  At the solved point
+\begin{equation}
+\frac{\partial s}{\partial(a,d)} = -\,J_s^{-1}\,[\,J_a\;\;J_d\,],\qquad
+\frac{\partial o}{\partial(a,d)} = G_s\,\frac{\partial s}{\partial(a,d)} + G_d ,
+\end{equation}
+with $J_s=\partial r/\partial s$, $J_a=\partial r/\partial a$,
+$J_d=\partial r/\partial d$, and $G_s=\partial o/\partial s$,
+$G_d=\partial o/\partial d$.  This is the implicit-function theorem applied to the converged residual; the Jacobian notation is that of the Newton method in Biegler, Grossmann and Westerberg (\cite{BieglerGrossmannWesterberg1997}, pp.~255--256), and no further source is claimed for the interface itself, which is Choupo's own (design: \code{docs/design/c587-parallel-mads-and-analytic-units.md}).  One dense LU factorisation of $J_s$ and one
+back-substitution per Inlet or Design column.  The sensitivities are exact
+only to the accuracy of the derivative of each block, which the view declares
+column by column (analytic or finite difference).
+
+\paragraph{The two-phase isothermal flash at a fixed regime.}  State: the
+liquid and vapour component flows $l_i$, $v_i$; Inlet: the feed component
+flows $f_i$; Design: $T$ and $P$.  With $x=l/\sum l$, $y=v/\sum v$,
+\begin{align}
+r^{\mathrm{mat}}_i &= f_i - l_i - v_i ,\\
+r^{\mathrm{eq}}_i  &= y_i - K_i(T,P,x,y)\,x_i ,
+\end{align}
+with $K_i$ the package's own K-value.  The sum of the equilibrium rows is the
+Rachford--Rice condition.  The material rows and the Inlet block are exact
+constants; the $K$-dependent entries are central finite differences of the
+package's $K$-values.  Ports for a single-component two-phase stream are
+refused by name: such a stream is fixed by its vapour-fraction pin, not by
+$(T,P)$.  The feed's own $T$ and $P$ are not variables because the split does
+not read them.  The printed table appears at verbosity~3 only when the
+environment variable \code{CHOUPO\_ANALYTIC\_SENSITIVITIES} is set.
 
 % ---------------------------------------------------------------------------
 \vspace{2em}
