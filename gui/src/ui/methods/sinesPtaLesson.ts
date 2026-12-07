@@ -1,22 +1,9 @@
 /*---------------------------------------------------------------------------*\
-       \|/       C hemicals     | Open-source, glass-box chemical process simulator
-      \\|//      H eat-transfer | https://choupo.org
-     \\\|///     O perations    |
-      \\|//      U nits         | Copyright (C) 2026 Vítor Geraldes
-       \|/       P roperties    | Licence: GPL-3.0-or-later
-        |        O ptimization  |
-       /|\                      |
--------------------------------------------------------------------------------
-    SPDX-License-Identifier: GPL-3.0-or-later
-    Credit and attribution: see AUTHORS
-    Required legal notices:  see NOTICE
-\*---------------------------------------------------------------------------*/
-
-/*---------------------------------------------------------------------------*\
   sinesPtaLesson -- the PROSE of "Economic appraisal and project risk:
-  lessons from the Sines PTA plant" (DEV.md 4c C143): the steps, the risks
-  the documents record with the conditions recommended and what the
-  documents say followed, the checklist, and the limits.
+  lessons from the Sines PTA plant" (DEV.md 4c C143; a handbook chapter since
+  C535): the sections, the risks the documents record with the conditions
+  recommended and what the documents say followed, the checklist, the limits
+  and the problems.
 
   ONE RECORD IS THE SOURCE: docs/design/the-sines-pta-plant-appraisal-and-
   project-risk.md.  Every quotation below is in that record, at the page
@@ -24,14 +11,24 @@
   there verbatim -- a quotation the record does not carry is one nobody read
   back.
 
-  THE READING DISCIPLINE, which the page states and this file follows: a
+  THE READING DISCIPLINE, which the chapter states and this file follows: a
   RISK IDENTIFIED, a CONDITION RECOMMENDED, a DECISION TAKEN and a LATER
   OUTCOME are four different facts, each with its own date and document.
-  The page shows each one where a document records it and never presumes a
+  The chapter shows each one where a document records it and never presumes a
   link between them that no document states.
 
+  THE RELATIONS are the appraisal's own (sinesPta.ts `appraise`), a pre-tax
+  discounted cash flow of the kind that the standard design-economics texts
+  develop (Turton et al., Analysis, Synthesis, and Design of Chemical
+  Processes, 5th ed., the chapters on engineering economic analysis and on
+  profitability analysis; Towler and Sinnott, Chemical Engineering Design,
+  2nd ed., the chapter on the economic evaluation of projects).  The engine
+  evaluates a discounted cash flow of its own (src/postProcessing/
+  EconomicsPass.cpp); it has no spread, no captive customer and no merchant
+  share, which are this chapter's arithmetic and are marked as such.
+
   QUOTATIONS FROM PORTUGUESE AND SPANISH DOCUMENTS ARE IN THE ORIGINAL WITH
-  AN ENGLISH TRANSLATION BESIDE THEM; the translations are this page's.
+  AN ENGLISH TRANSLATION BESIDE THEM; the translations are this chapter's.
 \*---------------------------------------------------------------------------*/
 
 import type { LessonLimit, LessonStep } from "./lessonStep.js";
@@ -47,10 +44,23 @@ export interface Quote {
 export const SINES_TITLE = "Economic appraisal and project risk: lessons from "
   + "the Sines PTA plant";
 
-/** The purpose of the page, in one sentence. */
-export const SINES_PURPOSE = "This case illustrates the importance of economic "
-  + "appraisal, contractual robustness and downside analysis, drawing on risks "
-  + "and outcomes recorded in public documents.";
+/** The chapter's first paragraph: its summary. */
+export const SINES_OPENING = "The margin of a plant that sells a commodity is "
+  + "the spread between the price of the product and the cost of the "
+  + "feedstock it consumes, less the cost of converting one into the other.  "
+  + "A discounted cash flow turns the spread, the capacity, the contracts "
+  + "that place the output and the capital into a net present value "
+  + "\\(\\mathrm{NPV}\\), and the constant spread at which that value is zero is "
+  + "the break-even spread \\(s^{*}\\).  The chapter develops this appraisal "
+  + "for a world-scale plant for purified terephthalic acid (PTA) built at "
+  + "Sines, Portugal, from 2008, whose capital cost, offtake contract, "
+  + "lender's risk opinions and outcome are recorded in public documents.  "
+  + "The calculation drawn below is a simplified, pre-tax, unfinanced "
+  + "teaching scenario on two documented inputs and labelled assumptions; it "
+  + "is neither the business plan, which is not public, nor a valuation of "
+  + "the historical project.  Each section gives a quantity or a method, its "
+  + "relation, and a worked example; the risks, the chronology and the loss "
+  + "figures follow, each statement with its source and its status.";
 
 /** The scope, stated once and soberly. */
 export const SINES_SCOPE = "An economic and pedagogical analysis, without "
@@ -66,31 +76,7 @@ export const SINES_INSTITUTIONAL_NOTE = "This educational material is published 
 export const SINES_STEPS: readonly LessonStep[] = [
   {
     n: 1,
-    title: "A case read from public documents",
-    body: "From 2008 a world-scale plant for purified terephthalic acid (PTA) "
-      + "was built in Sines, Portugal, by Artlant, a company of the PET "
-      + "producer La Seda de Barcelona (LSB), financed by the public bank Caixa "
-      + "Geral de Depósitos (CGD), which also became a shareholder.  It started "
-      + "PTA production in 2012; its main customer, LSB, filed for insolvency "
-      + "in 2013; the plant company went through a revitalisation process in "
-      + "2014-2015, and its assets were sold in 2017.  The full business plan "
-      + "is not public, and the documents show that analyses were made: a "
-      + "viability assessment of the project was available at the initial "
-      + "concession (EY-final p. 154), the bank's risk department issued "
-      + "written opinions, and the project-finance terms asked for a "
-      + "pessimistic scenario (CPI-2019 p. 311).  What the documents allow is "
-      + "narrower and still useful: to see which risks were recorded, which "
-      + "conditions were recommended, what the documents say was decided, and "
-      + "what happened later -- four different facts, each dated and sourced, "
-      + "with no link between them presumed where no document states one.  "
-      + "The sources are of different reach: a parliamentary inquiry report, "
-      + "an audit of management acts, a company's filings and accounts, and a "
-      + "later owner's reports; the list at the end says what each one is and "
-      + "where to read it.",
-  },
-  {
-    n: 2,
-    title: "From paraxylene to a bottle: price, feedstock and spread",
+    title: "Spread over the feedstock",
     body: "PTA is made from paraxylene (PX), which the inquiry report "
       + "describes as a by-product of fuel refining (CPI-2019 p. 288), and it "
       + "is \"the basic building block for all forms of polyester\": PET "
@@ -101,15 +87,17 @@ export const SINES_STEPS: readonly LessonStep[] = [
       + "MEG per kilogram of resin, and PTA and MEG together as over 75 % of "
       + "its cost (USITC-4604 p. V-1).  The same registration document adds: "
       + "\"El precio de PTA está indexado al precio del paraxileno\" (the price "
-      + "of PTA is indexed to the price of paraxylene; LSB-2012 p. 36).  A PTA "
-      + "producer earns its revenue by selling PTA; when that price moves with "
-      + "the feedstock, the product price, the feedstock cost and the "
-      + "conversion cost have to be analysed together, and the spread between "
-      + "the first two is the central measure of the margin.  Producers "
-      + "publish it: Indorama Ventures (IVL) reports an \"industry spread\" "
-      + "defined as \"Selling price less raw material consumption\", per "
-      + "tonne, for Asia and for the West (IVL-AR2015 PDF p. 98).  What the "
-      + "plant keeps is the spread less its own conversion costs.",
+      + "of PTA is indexed to the price of paraxylene; LSB-2012 p. 36).  When "
+      + "the product price moves with the feedstock, the product price, the "
+      + "feedstock cost and the conversion cost are analysed together, and "
+      + "the spread between the first two is the central measure of the "
+      + "margin.  Producers publish it: Indorama Ventures (IVL) reports an "
+      + "\"industry spread\" defined as \"Selling price less raw material "
+      + "consumption\", per tonne, for Asia and for the West (IVL-AR2015 PDF "
+      + "p. 98).  What the plant keeps per tonne is the spread less its own "
+      + "conversion cost \\(c_v\\), and the annual cash flow follows by "
+      + "multiplying by the tonnes sold (Example 1, and the relation of the "
+      + "section on net present value).",
     formula: String.raw`s = p_\mathrm{PTA} - c_\mathrm{RM}`,
     where: [
       { sym: "s", means: "the industry spread", unit: "US$/t" },
@@ -119,8 +107,8 @@ export const SINES_STEPS: readonly LessonStep[] = [
     ],
   },
   {
-    n: 3,
-    title: "The plant, and a capital cost stated with different perimeters",
+    n: 2,
+    title: "Capital cost and its perimeter",
     body: "The plant was designed for 700 000 t/yr with technology licensed "
       + "from Invista (LSB-2012 pp. 29, 37), a capacity LSB expected, in 2012, "
       + "to reach in the second year of production (LSB-2012 p. 44).  Its "
@@ -131,15 +119,17 @@ export const SINES_STEPS: readonly LessonStep[] = [
       + "investment of a financing offer, a total of uses that includes opex "
       + "and financing costs, an estimated total project cost, and gross "
       + "assets under construction -- so the table keeps each value with its "
-      + "perimeter and this page draws no ratio between them.  The conclusion "
+      + "perimeter and this chapter draws no ratio between them.  The conclusion "
       + "that the investment exceeded the budget is the inquiry report's: \"O "
       + "investimento para construção e operação da fábrica foi superior ao "
       + "orçamentado\" (the investment for building and operating the plant "
-      + "exceeded the budget; CPI-2019 p. 319).",
+      + "exceeded the budget; CPI-2019 p. 319).  An unfinanced appraisal takes "
+      + "the capital of its own perimeter, the investment only, and discounts "
+      + "it from the years in which it is spent (Example 2).",
   },
   {
-    n: 4,
-    title: "Who buys the output: the plan, the contract and its limits",
+    n: 3,
+    title: "Offtake and merchant share",
     body: "The investment assumed contracts for the purchase of the whole "
       + "output by LSB for its PET plants (CPI-2019 p. 288).  The "
       + "project-finance terms of November 2008 included a purchase contract "
@@ -161,9 +151,12 @@ export const SINES_STEPS: readonly LessonStep[] = [
       + "LSB buying all of it -- and that share is not the whole commercial "
       + "risk: the volume inside the maximum was set year by year, at a "
       + "market-indexed price, by a customer whose own credit was a risk "
-      + "(step 8).  LSB's four PET plants, 560 000 t/yr nominal, needed "
+      + "(section on risks recorded).  LSB's four PET plants, 560 000 t/yr nominal, needed "
       + "470 000 t of PTA a year (LSB-2012 p. 37), which is the 0.85 ratio of "
-      + "step 2 at work: 0.85 × 560 = 476.",
+      + "the section on the spread at work: 0.85 × 560 = 476.  The appraisal "
+      + "of this chapter sells the captive volume and the merchant volume at "
+      + "the same spread, the merchant tonne at a discount \\(d\\); the "
+      + "merchant share fixes how many tonnes bear that discount.",
     formula: String.raw`\varphi_\mathrm{m} = 1 - \frac{\min(Q_\mathrm{c},\, P)}{P}`,
     where: [
       { sym: "\\varphi_\\mathrm{m}", means: "the merchant share: the fraction "
@@ -173,33 +166,39 @@ export const SINES_STEPS: readonly LessonStep[] = [
       { sym: "P", means: "the production", unit: "kt/yr" },
     ],
     derivation: [
-      { step: "At nominal capacity and the contract's maximum (this page's "
+      { step: "At nominal capacity and the contract's maximum (this chapter's "
           + "calculation):",
         eq: String.raw`\varphi_\mathrm{m} = 1 - \frac{450}{700} = 0.357` },
       { step: "Against the whole need of the customer's PET plants instead:",
         eq: String.raw`\varphi_\mathrm{m} = 1 - \frac{470}{700} = 0.329` },
-      { step: "In the calculator above, production in year 2 is 90 % of "
+      { step: "In the appraisal, production in year 2 is 90 % of "
           + "capacity, 630 kt, so the same 450 kt leave a smaller share "
           + "(an assumption of the model, not a documented figure):",
         eq: String.raw`\varphi_\mathrm{m} = 1 - \frac{450}{630} = 0.286` },
     ],
   },
   {
-    n: 5,
-    title: "A simplified appraisal for teaching",
+    n: 4,
+    title: "Net present value of the simplified appraisal",
     body: "A simplified, pre-tax, unfinanced appraisal, simple enough to do by "
       + "hand: the capital is spent during construction; each operating year "
       + "earns the spread less the conversion cost on every tonne, loses a "
       + "discount on every merchant tonne, pays its fixed costs, and is "
       + "discounted to the decision.  The captive customer may stop buying "
-      + "after a year you choose, and then its tonnes are merchant tonnes too.  "
+      + "after a stated operating year, and then its tonnes are merchant tonnes too.  "
       + "Two inputs are documented (the capacity, and the capital of the "
       + "November 2008 proposal); every other one is an assumption, labelled "
-      + "as such.  The calculator is not a reconstruction of the business "
+      + "as such.  The appraisal is not a reconstruction of the business "
       + "plan, which is not public, and not an estimate of the historical "
       + "project's value: being unfinanced, it cannot say whether the project "
       + "could service its debt.  It is the shape of an analysis, on numbers "
-      + "you can defend or change.",
+      + "that can be defended or changed.  The cash flows of the operating "
+      + "years are discounted to the decision at the rate \\(i\\) (Turton et "
+      + "al., the chapters on engineering economic analysis and on "
+      + "profitability analysis; Towler and Sinnott, the chapter on the "
+      + "economic evaluation of projects).  The engine's own cash flow adds "
+      + "tax, depreciation and working capital to this skeleton (the "
+      + "operating cost, cash flow and break-even chapter).",
     formula: String.raw`\mathrm{NPV} = -\sum_{j=1}^{N_\mathrm{c}}\frac{C/N_\mathrm{c}}{(1+i)^{j}} + \sum_{k=1}^{N}\frac{\mathrm{CF}_k}{(1+i)^{N_\mathrm{c}+D+k}}`,
     where: [
       { sym: "\\mathrm{NPV}", means: "the net present value at the decision, "
@@ -224,39 +223,47 @@ export const SINES_STEPS: readonly LessonStep[] = [
         + "win the sale)", unit: "US$/t" },
       { sym: "X", means: "the exchange rate", unit: "US$/EUR" },
       { sym: "F", means: "the fixed costs", unit: "M EUR/yr" },
+      { sym: "s", means: "the industry spread", unit: "US$/t" },
     ],
     derivation: [
       { step: "Each operating year: the production P_k (Q u_1 in the first "
           + "year, Q u after), of which V_m,k is merchant; a kilotonne times "
           + "US$ per tonne is 1e-3 M US$, divided by the exchange rate:",
         eq: String.raw`\mathrm{CF}_k = \frac{10^{-3}\left[P_k\,(s - c_v) - V_{\mathrm{m},k}\, d\right]}{X} - F` },
+      { step: "Operating year k falls at the time N_c + D + k on the clock "
+          + "that starts at the decision; the capital leaves at the times "
+          + "1, ..., N_c.  In the case of one construction year, no delay and "
+          + "a constant cash flow CF, the sum over the operating years is an "
+          + "annuity of a_N = (1 - (1+i)^(-N))/i, discounted one more year:",
+        eq: String.raw`\mathrm{NPV} = \frac{-C + \mathrm{CF}\,a_N}{1+i}, \qquad a_N = \frac{1-(1+i)^{-N}}{i}` },
     ],
   },
   {
-    n: 6,
-    title: "The break-even spread, and what it does and does not say",
-    body: "Because the NPV is a straight line in the spread, the constant "
-      + "spread at which it is zero is exact: the value of the line at s = 0 "
-      + "divided by its slope.  It can be set beside spreads observed "
-      + "elsewhere, which is what makes it useful -- with two cautions.  "
-      + "First, a break-even close to a historical average does not mean the "
-      + "average is needed every year: the spread varies, and with a varying "
-      + "spread what decides the NPV is the time sequence of the cash flows, "
-      + "discounted (a bad first year weighs more than a bad last year).  "
-      + "Second, the published spreads in the chart are later information, "
-      + "of other regions: none of them was available at the 2007-2008 "
-      + "decision, and none is the Sines plant's own realised spread.  The "
-      + "tornado moves one input at a time between two ends and ranks them by "
-      + "how far they move the NPV.  Try downside cases of the kind the "
-      + "documents discuss: the project-finance terms asked for a pessimistic "
-      + "scenario with debt service supported only by sales to LSB (CPI-2019 "
-      + "p. 311); try also the customer stopping after year 2, a spread at the "
-      + "2014 Asian figure, and a start-up two years late.",
+    n: 5,
+    title: "Break-even spread",
+    body: "The cash flow of each year is linear in the spread, so the NPV is "
+      + "a straight line in a constant spread: \\(\\mathrm{NPV}(s) = "
+      + "\\mathrm{NPV}(0) + b\\,s\\), the slope \\(b\\) being the "
+      + "discounted tonnes sold per unit of spread.  The constant spread at "
+      + "which the NPV is zero is therefore exact: the value of the line at "
+      + "s = 0 divided by its slope.  It can be set beside spreads observed "
+      + "elsewhere, which is what makes it useful, with two cautions.  "
+      + "First, a break-even close to a historical average does not mean "
+      + "the average is needed every year: the spread varies, and with a "
+      + "varying spread what decides the NPV is the time sequence of the "
+      + "cash flows, discounted (a bad first year weighs more than a bad "
+      + "last year).  Second, the published spreads in the chart are later "
+      + "information, of other regions: none of them was available at the "
+      + "2007-2008 decision, and none is the Sines plant's own realised "
+      + "spread.  The engine's cash flow has the same structure with the "
+      + "selling price in place of the spread, and Example 6 sets the two "
+      + "beside each other on a bundled case; that case is a stand-in, not "
+      + "the Sines plant.",
     formula: String.raw`s^{*} = -\frac{\mathrm{NPV}(s = 0)}{b}, \qquad b = \sum_{k=1}^{N}\frac{10^{-3}\,P_k}{X\,(1+i)^{N_\mathrm{c}+D+k}}`,
     where: [
       { sym: "s^{*}", means: "the constant break-even spread, at which NPV = 0",
         unit: "US$/t" },
-      { sym: "\\mathrm{NPV}", means: "the net present value of step 5", unit: "M EUR" },
+      { sym: "\\mathrm{NPV}", means: "the net present value of the previous section", unit: "M EUR" },
       { sym: "s", means: "the industry spread", unit: "US$/t" },
       { sym: "b", means: "the slope of the NPV in the spread", unit: "M EUR per US$/t" },
       { sym: "N", means: "the operating life", unit: "yr" },
@@ -267,10 +274,36 @@ export const SINES_STEPS: readonly LessonStep[] = [
       { sym: "N_\\mathrm{c}", means: "the construction period", unit: "yr" },
       { sym: "D", means: "the delay", unit: "yr" },
     ],
+    derivation: [
+      { step: "The spread enters the cash flow of year k only through the "
+          + "term P_k s, so its coefficient in the NPV is the discounted sum "
+          + "of 1e-3 P_k / X; every other term does not depend on s:",
+        eq: String.raw`\mathrm{NPV}(s) = \mathrm{NPV}(0) + b\,s` },
+      { step: "Setting the NPV to zero:",
+        eq: String.raw`s^{*} = -\frac{\mathrm{NPV}(0)}{b}` },
+    ],
+  },
+  {
+    n: 6,
+    title: "Sensitivity and downside cases",
+    body: "A tornado moves one input at a time between two ends, every other "
+      + "input at its set value, and ranks the inputs by how far they move "
+      + "the NPV; it is a sensitivity and not an uncertainty analysis, since "
+      + "the ends are not equally likely and the inputs are not independent.  "
+      + "Downside cases of the kind the documents discuss are scenarios of "
+      + "the same appraisal: the project-finance terms asked for a "
+      + "pessimistic scenario with debt service supported only by sales to "
+      + "LSB (CPI-2019 p. 311); the table of Example 7 evaluates the customer "
+      + "stopping after operating year 2, a start-up two years late, a "
+      + "spread at the 2014 Asian figure and a whole output sold as merchant "
+      + "tonnes.  In this model a merchant tonne earns the spread less the "
+      + "conversion cost and less the discount \\(d\\), so a customer that "
+      + "stops buying costs \\(d\\) on each of its tonnes and no volume; a "
+      + "case in which the volume is lost is a case of lower utilisation.",
   },
   {
     n: 7,
-    title: "The market: what was recorded at the decision, and what came later",
+    title: "Regional spreads and the market",
     body: "At the decision, the documents record the risk in general terms.  "
       + "In January 2008 the bank's risk department wrote that \"Previa-se "
       + "concorrência futura dos mercados asiáticos\" (future competition from "
@@ -293,11 +326,13 @@ export const SINES_STEPS: readonly LessonStep[] = [
       + "import costs; each is a separate input of a scenario.  In 2025 the "
       + "plant's later owner listed \"competition from low-cost PTA imports\" "
       + "among its reasons for selling it (IVL-SET-2025).  No open "
-      + "year-by-year series of Asian PTA capacity was found, so none is drawn.",
+      + "year-by-year series of Asian PTA capacity was found, so none is drawn.  "
+      + "Example 8 sets the break-even spread of the appraisal beside the "
+      + "published figures, as retrospective scenarios.",
   },
   {
     n: 8,
-    title: "Risks identified, conditions recommended, and what the documents record",
+    title: "Risks recorded and conditions recommended",
     body: "CGD's risk department wrote opinions on the operation from 2008 "
       + "on; the inquiry report and the audit document them.  In January 2008 "
       + "its opinion on a first bridge loan was \"Desfavorável\" "
@@ -320,7 +355,7 @@ export const SINES_STEPS: readonly LessonStep[] = [
   },
   {
     n: 9,
-    title: "What happened",
+    title: "Chronology of the project",
     body: "Production activities began in December 2011 and PTA production in "
       + "March 2012; the November 2008 proposal had planned the end of "
       + "construction for 2010 (CPI-2019 pp. 310, 320).  The plant stopped for "
@@ -353,7 +388,7 @@ export const SINES_STEPS: readonly LessonStep[] = [
   },
   {
     n: 10,
-    title: "How much was lost depends on what you measure",
+    title: "Loss and price figures, each with its definition",
     body: "The table below gives ten figures from the documents, each with "
       + "what it measures and its status.  They overlap and must not be added: "
       + "the facilities of 2010 are inside the exposure of 2014, which was "
@@ -366,20 +401,44 @@ export const SINES_STEPS: readonly LessonStep[] = [
       + "perdas de pelo menos EUR 400M\" (CGD's overall involvement in this "
       + "project resulted in losses of at least EUR 400 M; CPI-2019 p. 323).  "
       + "It is attributed to that commission and given here as its estimate, "
-      + "not as this page's.  The lesson for a process engineer is the one of "
-      + "the capital cost in step 3: a number without its definition is not a "
+      + "not as this chapter's.  The rule is the one of "
+      + "the capital cost in the section on capital cost: a number without its definition is not a "
       + "result.",
   },
   {
     n: 11,
-    title: "What an appraisal of a project like this should contain",
-    body: "A checklist to take away.  None of it is specific to PTA, and "
-      + "none of it needs a simulator -- which is the point: these are the "
+    title: "Contents of an appraisal",
+    body: "The items below are not specific to PTA, and "
+      + "none of them needs a simulator; they are the "
       + "questions that decide whether a simulation is worth building.",
+  },
+  {
+    n: 12,
+    title: "The documents and their reach",
+    body: "From 2008 a world-scale plant for purified terephthalic acid (PTA) "
+      + "was built in Sines, Portugal, by Artlant, a company of the PET "
+      + "producer La Seda de Barcelona (LSB), financed by the public bank Caixa "
+      + "Geral de Depósitos (CGD), which also became a shareholder.  It started "
+      + "PTA production in 2012; its main customer, LSB, filed for insolvency "
+      + "in 2013; the plant company went through a revitalisation process in "
+      + "2014-2015, and its assets were sold in 2017.  The full business plan "
+      + "is not public, and the documents show that analyses were made: a "
+      + "viability assessment of the project was available at the initial "
+      + "concession (EY-final p. 154), the bank's risk department issued "
+      + "written opinions, and the project-finance terms asked for a "
+      + "pessimistic scenario (CPI-2019 p. 311).  What the documents allow is "
+      + "narrower and still useful: to see which risks were recorded, which "
+      + "conditions were recommended, what the documents say was decided, and "
+      + "what happened later -- four different facts, each dated and sourced, "
+      + "with no link between them presumed where no document states one.  "
+      + "The sources are of different reach: a parliamentary inquiry report, "
+      + "an audit of management acts, a company's filings and accounts, and a "
+      + "later owner's reports; the table says what each one is and "
+      + "where to read it.",
   },
 ];
 
-/** The checklist of step 11. */
+/** The checklist of the section "Contents of an appraisal". */
 export const SINES_CHECKLIST: readonly string[] = [
   "Analyse the product price, the feedstock cost and the conversion cost "
     + "together; the spread over the feedstock, with its history and range, "
@@ -404,8 +463,8 @@ export const SINES_CHECKLIST: readonly string[] = [
     + "counterparties, the contracts and the guarantees; where the main "
     + "contracts are with related parties, look for concentration and for "
     + "risks that move together.",
-  "Commit capital after the due diligence that a stage gate calls for, not while it is still running "
-    + "(the Front-End Loading page).",
+  "Commit capital after the due diligence that a stage gate calls for, and not while it is still running "
+    + "(the Front-End Loading chapter).",
   "Watch concentration: one lender, one customer and one feedstock source "
     + "are three single points of failure.",
 ];
@@ -581,7 +640,7 @@ export const SINES_RISKS: readonly RiskCard[] = [
     },
     later: "The Asian spread was 87 US$/t in 2014 (IVL-AR2015); IVL attributed "
       + "the higher Western spreads to import price parity (IVL-AR2014 PDF "
-      + "p. 21) -- step 7.",
+      + "p. 21) -- see the section on regional spreads and the market.",
     concept: "Market capacity and import costs: the capacity pipeline, the "
       + "cost of imports and the exchange rate are inputs of the scenarios.",
   },
@@ -707,7 +766,7 @@ export const SINES_RISKS: readonly RiskCard[] = [
       + "raising it while lending to LSB and to a subsidiary, \"a CGD foi "
       + "considerada um credor subordinado\" (CGD was considered a "
       + "subordinated creditor; EY-final p. 189).  The audit does not say by "
-      + "whom or for which claims, and this page does not generalise it.",
+      + "whom or for which claims, and this chapter does not generalise it.",
     concept: "Concentration of the lender's exposure, and the position of a "
       + "lender that is also a shareholder of the borrower's group: in this "
       + "case, the auditor records, it affected how the bank's claims were "
@@ -746,7 +805,7 @@ export const SINES_RISKS: readonly RiskCard[] = [
   },
 ];
 
-/** IVL's words about the cycle (step 7), all of them later information. */
+/** IVL's words about the cycle (the section on regional spreads), all of them later information. */
 export const SINES_MARKET_QUOTES: readonly Quote[] = [
   { original: "Continuing oversupply of PTA in Asia, which is weakening spreads "
       + "across the value chain in the region and is marginally impacting the "
@@ -766,43 +825,59 @@ export const SINES_MARKET_QUOTES: readonly Quote[] = [
 
 export const SINES_LIMITS: readonly LessonLimit[] = [
   { id: "not-the-plan",
-    title: "Not the business plan, not a historical valuation",
+    title: "Business plan and historical valuation",
     body: "The business plan is not public; no document read gives its "
       + "conversion cost, fixed costs, assumed spread, discount rate or cash "
-      + "flows.  The calculator is an illustrative teaching scenario on two "
+      + "flows.  The appraisal is an illustrative teaching scenario on two "
       + "documented inputs and labelled assumptions; its NPV and break-even "
       + "are not statements about the real project." },
   { id: "pre-tax",
-    title: "Pre-tax and unfinanced",
+    title: "Tax, financing and working capital",
     body: "Taxes and depreciation, financing and debt service, working "
       + "capital (the feedstock bought before the product is paid for) and "
-      + "receivables are not modelled, so the appraisal cannot conclude on "
+      + "receivables lie outside the appraisal, so it cannot conclude on "
       + "the project's capacity to service its debt -- the question a project "
       + "finance turns on.  How taxes and working capital would move the "
       + "break-even depends on the tax treatment, on timing and on whether "
-      + "the working capital is recovered at the end; the page does not "
+      + "the working capital is recovered at the end; the chapter does not "
       + "presume the direction." },
   { id: "delay",
-    title: "A delay only shifts revenue here",
+    title: "Start-up delay",
     body: "In this model a later start-up moves the operating years later and "
       + "changes nothing else; the costs a real delay brings (interest during "
       + "construction, a longer team on site, prices that move meanwhile) are "
-      + "not included unless you add them." },
+      + "included only when they are added to the inputs." },
+  { id: "merchant-tonnes",
+    title: "Merchant tonnes sold in full",
+    body: "A merchant tonne is sold at the spread less the discount d; the "
+      + "model keeps the whole volume sold.  A customer that stops buying "
+      + "therefore costs the discount on its tonnes and no volume, and a "
+      + "case in which the volume itself is lost is represented by a lower "
+      + "utilisation." },
   { id: "one-spread",
-    title: "One spread for the whole life",
+    title: "Constant spread",
     body: "The spread is constant over the life; the published series shows "
       + "it is not.  The tornado moves it between two published figures of "
       + "2014, which are retrospective scenarios; a cycle is not drawn." },
+  { id: "engine-stand-in",
+    title: "Engine case as a stand-in",
+    body: "The engine computes a discounted cash flow, a break-even price and "
+      + "a one-at-a-time sensitivity, and none of a spread, a captive "
+      + "customer or a merchant share.  Example 6 runs a bundled "
+      + "spray-drying case with its tax rate set to zero and reads the linear "
+      + "dependence of its NPV on the selling price; that plant is a "
+      + "stand-in for the structure of the relation, not the Sines plant, and "
+      + "its price is not a spread." },
   { id: "periods",
-    title: "What was known when",
-    body: "The capital of November 2008 and the risk opinions of 2008 were "
-      + "available at the decision.  The supply contract (2010), LSB's "
+    title: "Information available at the decision",
+    body: "The capital of November 2008 and the risk opinions of 2008 "
+      + "were available at the decision.  The supply contract (2010), LSB's "
       + "registration document (2012), IVL's spreads and market statements "
-      + "(2013-2018) and everything after start-up were not.  The page "
+      + "(2013-2018) and everything after start-up were not.  The chapter "
       + "labels later information as later; a retrospective scenario is not "
       + "a judgement on what could have been known." },
   { id: "no-capacity-series",
-    title: "No capacity series",
+    title: "Asian capacity series",
     body: "No open year-by-year series of Asian PTA capacity for 2008-2016 "
       + "was found, and a third party's chart inside a producer's report is "
       + "not reproduced.  The capacity argument is carried by the producer's "
@@ -810,85 +885,169 @@ export const SINES_LIMITS: readonly LessonLimit[] = [
   { id: "scope",
     title: "Scope",
     body: SINES_SCOPE + "  The documents cited discuss more than economics; "
-      + "this page uses what bears on the economic analysis, and reports the "
+      + "this chapter uses what bears on the economic analysis, and reports the "
       + "conditions, responses and conclusions found next to each passage it "
       + "selects." },
   { id: "unconfirmed",
-    title: "What could not be confirmed",
+    title: "Items not confirmed",
     body: "How the EUR 520 M exposure of 2014 became EUR 351 M in 2015 is not "
       + "broken down in the documents read; no insolvency declaration of the "
       + "plant company in 2017 was found in them; and the date of the "
       + "risk-department opinion the auditor records under the restructuring "
       + "(card 6) is not given.  None of these is stated here as a fact." },
+  { id: "texts",
+    title: "Textbook citations",
+    body: "The discounted-cash-flow relations are those of the standard "
+      + "design-economics texts, cited by chapter (Turton et al., 5th ed., "
+      + "engineering economic analysis and profitability analysis; Towler "
+      + "and Sinnott, 2nd ed., economic evaluation of projects); the "
+      + "derivations of the chapter are written out and carry no equation "
+      + "number of those books." },
 ];
 
 export const SINES_QUIZ: readonly QuizQuestion[] = [
   {
-    id: "spread", steps: [2],
-    q: "PTA is priced in line with its feedstock, paraxylene.  Which "
-      + "quantity does the lesson call the central measure of the plant's "
-      + "margin?",
+    id: "spread", steps: [1],
+    q: "PTA sells at 880 US$/t and the raw materials consumed per tonne cost "
+      + "650 US$/t; the conversion cost beyond them is 60 US$/t.  What is "
+      + "the spread, and what does a plant producing 630 kt/yr keep per year "
+      + "before fixed costs?",
     options: [
-      "The price of PTA alone",
-      "The price of paraxylene alone",
-      "The conversion cost per tonne",
-      "The spread between the PTA price and the raw materials consumed",
-    ],
-    correct: 3,
-    feedback: "When the product price moves with the feedstock, price and "
-      + "feedstock cost must be analysed together; the spread between them "
-      + "is the margin measure, and what the plant keeps is the spread "
-      + "less its own conversion costs (step 2).",
-  },
-  {
-    id: "perimeter", steps: [3, 10],
-    q: "The documents state the capital cost of the plant seven times, "
-      + "from about EUR 360 M to EUR 462 M.  How should the figures be "
-      + "read?",
-    options: [
-      "As a time series of one quantity, whose ratio shows the overrun",
-      "Each with its own perimeter: a number without its definition is not a result",
-      "Only the largest figure is correct and the others are errors",
-      "Averaged, since the true cost lies between the extremes",
+      "Spread 820 US$/t; 516.6 M US$/yr",
+      "Spread 230 US$/t; 107.1 M US$/yr, from a margin of 170 US$/t",
+      "Spread 230 US$/t; 144.9 M US$/yr, the spread on every tonne",
+      "Spread 170 US$/t; 107.1 M US$/yr",
     ],
     correct: 1,
-    feedback: "The figures are a budget, a financing offer, a total of "
-      + "uses with opex and financing, an estimate and gross assets under "
-      + "construction: different perimeters, so the page draws no ratio "
-      + "between them (steps 3 and 10).  The same holds for the loss "
-      + "figures, which overlap and must not be added.",
+    feedback: "The spread is the selling price less the raw materials "
+      + "consumed, 880 - 650 = 230 US$/t.  The plant keeps the spread less "
+      + "its conversion cost, 230 - 60 = 170 US$/t, on every tonne: "
+      + "170 x 630 kt = 107.1 M US$ per year.  The price less the conversion "
+      + "cost alone (820 US$/t) leaves the feedstock out.",
+    origins: ["assumption"],
   },
   {
-    id: "breakeven", steps: [5, 6],
-    q: "The break-even spread of the simplified appraisal lies close to a "
-      + "historical average spread.  What may you conclude?",
+    id: "perimeter", steps: [2, 4],
+    q: "The capital of 425 M EUR excludes opex (12) and financing costs "
+      + "(97); the total of uses is 534.  An unfinanced appraisal spends the "
+      + "425 M EUR in two equal parts at the ends of years 1 and 2 and "
+      + "discounts at 8 %.  What is the present value of the capital?",
     options: [
-      "That the average is needed in every operating year",
-      "That the project is certain to be profitable",
-      "Not that: the spread varies, and the discounted time sequence of the cash flows decides the NPV, so a bad early year weighs more",
-      "That the appraisal should be discounted at a lower rate",
+      "534 M EUR, the total of uses",
+      "364.4 M EUR, 425 discounted two years",
+      "378.9 M EUR, 212.5/1.08 + 212.5/1.08^2",
+      "425 M EUR, undiscounted",
     ],
     correct: 2,
-    feedback: "The NPV is linear in a constant spread, so the break-even "
-      + "is exact, but real spreads vary and early cash flows weigh more "
-      + "once discounted.  It is also pre-tax and unfinanced, so it "
-      + "cannot say whether debt could be serviced (steps 5 and 6).",
+    feedback: "The appraisal takes the capital of its own perimeter, the "
+      + "investment of 425 M EUR, and discounts each half from the year it "
+      + "is spent: 212.5/1.08 + 212.5/1.08^2 = 196.8 + 182.2 = 378.9 M EUR.  "
+      + "Discounting the whole sum two years gives 364.4, which treats half "
+      + "of it as spent a year later than it is; 534 mixes the perimeter of "
+      + "the uses of funds with that of the appraisal.",
+    origins: ["reference", "assumption"],
   },
   {
-    id: "regional-spread", steps: [7],
-    q: "IVL's West spread was more than twice its Asian one from 2014 to "
-      + "2017.  Why is it not the Sines plant's own realised spread?",
+    id: "merchant-share", steps: [3],
+    q: "A plant produces 630 kt in a year and its captive customer takes at "
+      + "most 450 kt.  What is the merchant share, and what does it become "
+      + "if the customer's PET plants need 470 kt?",
     options: [
-      "It is a 50:50 North America : Europe index published from 2015, and later information than the 2007-2008 decision",
-      "It is a spot price for paraxylene, not for PTA",
-      "It was measured in euros, while the plant sold in US dollars",
-      "It includes the plant's conversion costs",
+      "0.357, and 0.329",
+      "0.286, and 0.254",
+      "0.286, and 0.329",
+      "0.714, and 0.746",
+    ],
+    correct: 1,
+    feedback: "The captive volume is the smaller of the customer's take and "
+      + "the production: 1 - 450/630 = 0.286, and 1 - 470/630 = 0.254.  The "
+      + "shares 0.357 and 0.329 are those of nominal capacity, 700 kt; "
+      + "0.714 is the captive share.",
+    origins: ["assumption"],
+  },
+  {
+    id: "breakeven", steps: [4, 5],
+    q: "In the appraisal the NPV is -180 M EUR at a constant spread of "
+      + "120 US$/t and +60 M EUR at 200 US$/t, every other input fixed.  "
+      + "What is the break-even spread?",
+    options: [
+      "160 US$/t, the mean of the two spreads",
+      "150 US$/t",
+      "140 US$/t",
+      "180 US$/t, where the straight line through the two points crosses zero",
+    ],
+    correct: 3,
+    feedback: "The NPV is a straight line in a constant spread.  The slope "
+      + "is (60 + 180)/(200 - 120) = 3 M EUR per US$/t, and the line is zero "
+      + "at 120 + 180/3 = 180 US$/t.  The mean of the two spreads is not "
+      + "the zero of the line unless the two NPVs are equal and opposite.  "
+      + "A break-even close to a historical average spread does not mean "
+      + "that average is needed in every year, since the discounted time "
+      + "sequence of the cash flows decides the NPV.",
+    origins: ["assumption"],
+  },
+  {
+    id: "customer-stops", steps: [4, 6],
+    q: "In the appraisal a merchant tonne is sold at the spread less a "
+      + "discount of 30 US$/t, at an exchange rate of 1.3 US$/EUR.  By how "
+      + "much does the annual cash flow fall when a captive customer taking "
+      + "450 kt/yr stops buying and its tonnes become merchant tonnes?",
+    options: [
+      "13.5 M EUR/yr",
+      "58.5 M EUR/yr",
+      "0, the spread is unchanged",
+      "10.4 M EUR/yr",
+    ],
+    correct: 3,
+    feedback: "Each of the 450 kt now bears the discount: 450 kt x 30 "
+      + "US$/t = 13.5 M US$, and 13.5/1.3 = 10.4 M EUR per year.  13.5 "
+      + "omits the exchange rate; the spread does not change, but the "
+      + "discount applies.  The model keeps the whole volume sold, so "
+      + "the loss of the volume itself is a separate case.",
+    origins: ["assumption"],
+  },
+  {
+    id: "npv-annuity", steps: [4],
+    q: "A plant costs 300 M EUR, spent in one construction year, and "
+      + "returns a constant 40 M EUR/yr for 15 operating years, the first "
+      + "falling one year after the capital.  At a discount rate of 8 %, "
+      + "what is the NPV at the decision?",
+    options: [
+      "300 M EUR, 40 x 15 - 300",
+      "39.2 M EUR, (-300 + 40 x 8.559)/1.08",
+      "42.4 M EUR, -300 + 40 x 8.559",
+      "-277.8 M EUR, the capital alone",
+    ],
+    correct: 1,
+    feedback: "The annuity factor of 15 years at 8 % is 8.559, so the "
+      + "operating cash flows are worth 40 x 8.559 = 342.4 M EUR one year "
+      + "before the first of them; the capital leaves at t = 1 and the "
+      + "first cash flow arrives at t = 2, so NPV = (-300 + 342.4)/1.08 = "
+      + "39.2 M EUR.  Subtracting the capital from the annuity without "
+      + "the extra year of discounting gives 42.4.  The undiscounted sum "
+      + "is 300 M EUR, which is the NPV at a rate of zero.",
+    origins: ["assumption"],
+  },
+  {
+    id: "regional-spread", steps: [5, 7],
+    q: "An appraisal has a break-even spread of 150 US$/t and an NPV slope "
+      + "of 2.4 M EUR per US$/t.  IVL's Asian spread of 2014 was 87 US$/t.  "
+      + "What is the NPV at that constant spread, and why is the result "
+      + "not the plant's own?",
+    options: [
+      "-151.2 M EUR; the Asian figure is later information of another "
+        + "region, published from 2015 on, and not the plant's realised spread",
+      "+151.2 M EUR; the Asian figure is below the break-even",
+      "-360 M EUR; the NPV at zero spread",
+      "-151.2 M EUR; the Asian figure is a spot price for paraxylene",
     ],
     correct: 0,
-    feedback: "A regional index blends producers other than Sines and was "
-      + "published after the decision, so it can be set beside a "
-      + "break-even but is not the plant's realised margin (step 7).  "
-      + "A regional premium can also narrow through freight, the exchange "
-      + "rate and Asian export prices, each a separate scenario input.",
+    feedback: "The NPV is a straight line through zero at the break-even: "
+      + "2.4 x (87 - 150) = -151.2 M EUR.  The West index of 231 US$/t "
+      + "would give +194.4 M EUR.  Both are retrospective scenarios: a "
+      + "regional index blends producers other than Sines and was "
+      + "published after the 2007-2008 decision, so it can be set beside "
+      + "a break-even but is not the plant's realised margin.",
+    origins: ["reference", "assumption"],
   },
 ];
