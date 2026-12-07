@@ -409,7 +409,7 @@ sVector residualFullWith(const columnState::FullEval& fe, const sVector& w,
         const scalar xij = xiOf(j);
         for (std::size_t i = 0; i + 1 < n; ++i) {        // component balances
             const scalar m = componentBalance(j, N, i, Ls, Vs, Dd, Ls[N-1], Udraw, Wdraw, Ffeed, zfeed,
-                                              xs, ys, RtF*D, decant ? &dtF.xReflux : nullptr,
+                                              xs, ys, RtF*Dd, decant ? &dtF.xReflux : nullptr,
                                               xij != 0.0, nu[i], xij);
             g[j*mv + i] = m * balanceScale;
         }
@@ -417,7 +417,7 @@ sVector residualFullWith(const columnState::FullEval& fe, const sVector& w,
         g[j*mv + (n-1)] = sy - 1.0;                       // summation
         if (j == 0)                                       // stage 1: its vapour
             g[j*mv + n] = (partialCond ? Vs[0]            // partial: none rises
-                           : Vs[0] - (RtF + 1.0)*D)         // total: to the condenser
+                           : Vs[0] - (RtF + 1.0)*Dd)         // total: to the condenser
                           * balanceScale;
         else if (j == N-1)
             g[j*mv + n] = (Vs[N-1] + Ls[N-1] + Udraw[N-1] + Wdraw[N-1]
@@ -428,7 +428,7 @@ sVector residualFullWith(const columnState::FullEval& fe, const sVector& w,
         if (j == 0 && partialCond && specBoil)
             g[j*mv + n+1] = (Vs[N-1] - boilup*Bspec) * balanceScale;   // boil-up spec
         else if (j == 0 && partialCond)                    // energy / flow specs
-            g[j*mv + n+1] = (Ls[0] - RtF*D) * balanceScale;  // reflux = condenser liquid
+            g[j*mv + n+1] = (Ls[0] - RtF*Dd) * balanceScale;  // reflux = condenser liquid
         else if (j == 0)
         {
             //  TOTAL CONDENSER: stage 1 is the TOP TRAY and balances its
@@ -445,14 +445,14 @@ sVector residualFullWith(const columnState::FullEval& fe, const sVector& w,
                 const sVector& xWl = (decSpec.word == "organic") ? dtF.xOrg : dtF.xAq;
                 const sVector& xSl = (decSpec.word == "organic") ? dtF.xAq  : dtF.xOrg;
                 g[j*mv + n+1] = energyScale * (
-                      RtF*D*(dtF.aW * hL(xWl, decSpec.returnTWhole)
-                             + (1.0 - dtF.aW) * hL(xSl, decSpec.returnTSplit))
+                      RtF*Dd*columnInternal::refluxEnthalpy(hs, xWl, xSl, dtF.aW,
+                                                            decSpec.returnTWhole, decSpec.returnTSplit)
                     + Vs[1]*hVs(1) - Ls[0]*hLs(0) - Vs[0]*hVs(0));
             }
             else if (decant)       //  the reflux leaves the decanter at ITS temperature
             {
                 g[j*mv + n+1] = energyScale * (
-                      RtF*D*hL(dtF.xReflux, decSpec.T) + Vs[1]*hVs(1)
+                      RtF*Dd*columnInternal::refluxEnthalpy(hs, dtF.xReflux, decSpec.T) + Vs[1]*hVs(1)
                     - Ls[0]*hLs(0) - Vs[0]*hVs(0));
             }
             else
@@ -469,8 +469,10 @@ sVector residualFullWith(const columnState::FullEval& fe, const sVector& w,
                 throw InfeasibleTrial("DistillationColumn: the reflux"
                     " bubble point (total condenser) did not converge"
                     " on this MESH trial");
+            //  the reflux-heater expression, as written: the reflux priced at the
+            //  inner bubble point of the vapour (published as Q_refluxHeater_kW).
             g[j*mv + n+1] = energyScale * (
-                  RtF*D*hL(yD, Treflux) + Vs[1]*hVs(1)
+                  RtF*Dd*hL(yD, Treflux) + Vs[1]*hVs(1)
                 - Ls[0]*hLs(0) - Vs[0]*hVs(0));
             }
         }
