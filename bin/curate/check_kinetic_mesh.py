@@ -445,7 +445,7 @@ def main():
         seg = strip_comments(full_mesh_rows())
         for needle in ("rateOnTrial(ev, xj, Tj)", "ev.cont.mCatScale",
                        "extentOf(ev, rxnOnF, extentOfStage[jr], xs[jr], Ts[jr]",
-                       "m -= nuI * xi", "nu[i], xij)", "sumNuAll*xij"):
+                       "m -= nuI * xi", "nu[i], xij", "sumNuAll*xij"):
             if needle not in seg:
                 fail("(g) the full-MESH rows no longer contain %r" % needle)
         if not re.search(r"catalystContinuation\(\s*\[&\]\(scalar sc\) \{ mCatScale = sc; \}", src):

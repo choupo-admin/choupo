@@ -521,6 +521,41 @@ def check_column(case, name, block, d, info, log=""):
         s = d["streams"][m.group(1)]
         feeds.append((int(m.group(2)), s["F"],
                       [s["composition"].get(c, 0.0) for c in comps]))
+    #  C587 S-B3a1: a feed spread over stages by SHARES,
+    #  `{ stream <s>; stages ( { stage <k>; share <phi>; } ... ); }`
+    #  (src/unitOperations/distillation/ColumnSpec.cpp readFeedSplit).  On a
+    #  plain run the declared shares ARE the column that ran.  Under an outer
+    #  driver (`method columnRelaxation`) the published pass is the replay of
+    #  the best ORDINARY column, whose split is not the dict's: the result
+    #  publishes `feedStage` and `nFeeds` (ColumnPublish.cpp), so a one-stream,
+    #  one-stage replay is placed there; any other published split is not in
+    #  the result and the stage arm is said NOT checked, never guessed.
+    shared = list(re.finditer(
+        r"\{\s*stream\s+(\w+)\s*;\s*stages\s*\(((?:\s*\{[^{}]*\}\s*)+)\)", block))
+    if shared:
+        outer = (Path(case) / "system" / "outerDict").exists()
+        nStreams = len(re.findall(r"\{\s*stream\s+\w+\s*;", block))
+        if outer and nStreams == 1 and int(k.get("nFeeds", 0)) == 1 \
+                and "feedStage" in k:
+            s = d["streams"][shared[0].group(1)]
+            feeds.append((int(k["feedStage"]), s["F"],
+                          [s["composition"].get(c, 0.0) for c in comps]))
+        elif outer:
+            out.append(("skip-shares", True,
+                        "%s: a feed split by shares under an outer driver, and the"
+                        " published pass's split is not in the result (nFeeds %s)"
+                        " -- the stage arm is NOT checked"
+                        % (name, k.get("nFeeds", "absent"))))
+            return out
+        else:
+            for m in shared:
+                s = d["streams"][m.group(1)]
+                zs = [s["composition"].get(c, 0.0) for c in comps]
+                for e in re.finditer(r"stage\s+(\d+)\s*;\s*share\s+([0-9.eE+-]+)\s*;",
+                                     m.group(2)):
+                    phi = float(e.group(2))
+                    if phi > 0.0:
+                        feeds.append((int(e.group(1)), phi * s["F"], zs))
     draws = []          # (stage, phase, F)
     om = re.search(r"\boutputs\s*\(([^)]*)\)", block)
     outs = om.group(1).split() if om else []

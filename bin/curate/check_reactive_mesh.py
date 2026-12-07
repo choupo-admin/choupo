@@ -515,7 +515,7 @@ def main():
         #  C566 S6c/S15: the rows are columnResidual::residualFullWith and the
         #  helpers it calls (componentBalance holds the generation term).
         rows = strip_comments(full_mesh_rows())
-        for needle in ("m -= nuI * xi", "nu[i], xij)", "sumNuAll*xij", "iXi + k"):
+        for needle in ("m -= nuI * xi", "nu[i], xij", "sumNuAll*xij", "iXi + k"):
             if needle not in rows:
                 fail("(g) the full MESH rows no longer contain %r" % needle)
         if re.search(r"dH_rxn|reactionHeat|heatOfReaction", rows):

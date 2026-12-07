@@ -9,7 +9,7 @@
 application   choupoSolve;
 description   "The feed tray of a benzene/toluene column chosen by relaxation (Biegler, Grossmann & Westerberg 1997, Table 17.4): a comparison";
 
-verbosity     1;
+verbosity     2;      // 2: the replay's balance reports print their closure (check_mass_closure reads it)
 
 reports
 {

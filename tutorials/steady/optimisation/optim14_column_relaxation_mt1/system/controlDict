@@ -9,7 +9,7 @@
 application   choupoSolve;
 description   "Trays, two feed trays and reflux of a benzene/toluene/o-xylene column by relaxation (Viswanathan & Grossmann 1993, MT1): a comparison the method does not reach";
 
-verbosity     1;
+verbosity     2;      // 2: the replay's balance reports print their closure (check_mass_closure reads it)
 
 reports
 {
