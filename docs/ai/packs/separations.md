@@ -33,7 +33,7 @@ operation
     refluxFactor  1.3;         // R/Rmin   -- XOR --   refluxRatio 2.0;   (L/D)
 }
 ```
-Reflux is REQUIRED (no default). Computed (KPIs): `N_min` (Fenske), `R_min` (Underwood), `R`, `N_theoretical` (Gilliland), `feed_stage` (Kirkbride, counted from the top, fractional), `alpha_LK_HK`, `theta`, `D`, `B`, `x_D_LK`, `x_B_HK`. Non-key distribution follows Fenske. Both products leave as saturated liquids, each at ITS OWN bubble point at P (distillate at its condenser T, bottoms at its reboiler T; the alphas stay at the feed bubble point). It publishes `Q_condenser_kW` (negative, (R+1)·D·latent heat of the distillate) and `Q_reboiler_kW` (the remainder of the enthalpy balance); judge them as FUG estimates and take the quoted duty from `fullMESH`.
+Reflux is REQUIRED (no default). Computed (KPIs): `N_min` (Fenske), `R_min` (Underwood), `R`, `N_theoretical` (Gilliland), `feed_stage` (Kirkbride, counted from the top, fractional), `alpha_LK_HK`, `theta`, `D`, `B`, `x_D_LK`, `x_B_HK`. Both products leave as saturated liquids, each at ITS OWN bubble point at P. It publishes `Q_condenser_kW` (negative, (R+1)·D·latent heat of the distillate) and `Q_reboiler_kW` (the remainder of the enthalpy balance); take the quoted duty from `fullMESH`.
 Every alpha is taken at the feed bubble point (constant alpha). Recorded on each run as a declared approximation.
 
 DOF: feed + P fixed; 2 recoveries + 1 reflux = fully specified.
@@ -77,27 +77,27 @@ operation { nStages 15; refluxRatio 3.0; distillateRate 42 kmol/h; P 1.01325 bar
 }
 ```
 
-Reflux returned below stage 1, one feed over several stages (simultaneous or fullMESH; total condenser, `refluxRatio` + `distillateRate`, no side draw, reaction, Murphree, decanter, two liquids or `hydraulics {}`: each refused by name):
+Reflux returned below stage 1, one feed over several stages (simultaneous, fullMESH; total condenser, `refluxRatio` + `distillateRate`; side draw, reaction, Murphree, decanter, two liquids, `hydraulics {}`: refused by name):
 ```
 operation { nStages 15; refluxRatio 2.0; distillateRate 50 kmol/h; P 1.01325 bar;
-    refluxReturn ( { stage 3; share 0.5; } { stage 4; share 0.5; } );   // absent = all on stage 1; shares in [0,1] sum to 1; never the reboiler
+    refluxReturn ( { stage 3; share 0.5; } { stage 4; share 0.5; } );   // absent = all on stage 1; shares sum to 1; never the reboiler
     feeds ( { stream feed; stages ( { stage 7; share 0.4; } { stage 9; share 0.6; } ); } );   // `stage 8;` stays the short form
 }
 ```
-Stages above the topmost share are DRY (L = 0, the vapour passes); a feed there is refused.  A reflux returned whole to stage k+1 equals the column with k fewer stages (column33_reflux_return_cmo).  KPI `nStagesActive` = N - sum_k k c_k (k from 0 at stage 1, reboiler included), published only with shares.  Theory Guide `sec:column-reflux-return`.
+Stages above the topmost share are DRY; a feed there is refused.  Witness column33_reflux_return_cmo; KPI `nStagesActive`; Theory Guide `sec:column-reflux-return`.
 
-Models: `WangHenke` = bubble-point sweep, cheap per pass, hundreds of passes, can fail near azeotropes; `simultaneous` = Newton on the whole column, ~6 iterations, stable through azeotropes; both assume constant molar overflow (CMO: no stage energy balance, so the reboiler duty is a remainder and does not close its own envelope). `fullMESH` carries the stage energy balances: it IS the rigorous MESH (the literature's Naphtali-Sandholm method; reactive columns and `murphreeEfficiency` run on it). CMO suits similar molar latent heats; else `fullMESH` (column30). A CMO run prints a `[model]` line. CMO to `fullMESH`: copy `converged/internalStates/<unit>` to `0/internalStates/<unit>` (or change the word); a cold decanter changes stage-1 physics there: `azeotropic-column.md` §6. `choupo-init0` writes no column seed; one declared interior needs EVERY reader's (`stream-state.md` §7). How-to: User Guide `sec:column-practice`.
+Models: `WangHenke` = bubble-point sweep, cheap per pass, hundreds of passes, can fail near azeotropes; `simultaneous` = Newton on the whole column, ~6 iterations, stable through azeotropes; both assume constant molar overflow (CMO: no stage energy balance, so the reboiler duty is a remainder and does not close its own envelope). `fullMESH` carries the stage energy balances: it IS the rigorous MESH (reactive columns and `murphreeEfficiency` run on it). CMO suits similar molar latent heats; else `fullMESH` (column30). CMO to `fullMESH`: copy `converged/internalStates/<unit>` to `0/internalStates/<unit>`; see `azeotropic-column.md` §6 and `stream-state.md` §7. How-to: User Guide `sec:column-practice`.
 
-DOF: feed, P, nStages, feedStage fixed; `refluxRatio` + (`distillateRate` or `distillateRecovery`) = exactly specified. Both → refused. `distillateRecovery` (single feed only) is the fraction of that component's feed flow reaching the distillate; the engine searches the rate (for recycles).
+DOF: feed, P, nStages, feedStage fixed; `refluxRatio` + (`distillateRate` or `distillateRecovery`) = exactly specified. Both → refused. `distillateRecovery` is the fraction of that component's feed flow reaching the distillate; the engine searches the rate (for recycles).
 
-Published (KPIs, kW): `Q_condenser_kW` (negative), `Q_reboiler_kW`, `V_boilup_kmol_h` (vapour leaving the reboiler stage, read from the solved traffic), `boilupRatio` (= V_boilup/B), `D`, `B`, `T_top`, `T_bottom`, `L_rect`, `V_rect`, `L_strip`, `V_strip`, `x_D_LK`, `x_B_HK` (the KEYS' purities: `lightKey <name>; heavyKey <name>;` in `operation`; a binary without them takes the larger-K component; three or more components without them publish `x_D_<component>`, `x_B_<component>`), `iterations`, plus `profile` (T and x,y per stage). The reboiler duty is a remainder: judge the condenser duty against `(R+1)·D·λ`.
+Published (KPIs, kW): `Q_condenser_kW` (negative), `Q_reboiler_kW`, `V_boilup_kmol_h`, `boilupRatio` (= V_boilup/B), `D`, `B`, `T_top`, `T_bottom`, `L_rect`, `V_rect`, `L_strip`, `V_strip`, `x_D_LK`, `x_B_HK` (the KEYS' purities: `lightKey`, `heavyKey` in `operation`; three or more components without them publish `x_D_<component>`, `x_B_<component>`), `iterations`, plus `profile` (T and x,y per stage).
 
 Feed state: read from the stream (q>1 subcooled, q = 1−vf two-phase, q<0 vapour), announced; a disagreeing `feedQuality` is refused.
 
 Refusals you will meet:
 - `feedStage (n) must lie in 1..N-1 (strictly above the bottom stage …)` (ColumnWangHenke.cpp:143); simultaneous: stage 1 refused by name.
 - `multiple feeds (inputs/feeds), side draws, or reactive distillation require model simultaneous;` (ColumnWangHenke.cpp:85).
-- `a reaction with Sum nu != 0 ... changes the internal molar flows, which model simultaneous; holds constant` -- declare `model fullMESH;`. Specify it with `bottomsRate` + `boilupRatio` (partial condenser) or `refluxRatio` + `distillateRate`; mixed pairs refuse by name. Witness `column19_mtbe_reactive_mesh`. A RATE-limited reaction is `kinetics { model expression; catalystMass <kg>; basis catalystMass; rateOf extent; parameters {..} rate "..."; }` (C233): stage extent = r(T, x, gamma) x catalyst mass; the law may read `a[<component>]`. Witness `column20_mtbe_kinetic_mesh`; gate `check_kinetic_mesh`.
+- `a reaction with Sum nu != 0 ... changes the internal molar flows, which model simultaneous; holds constant` -- declare `model fullMESH;`. Pair `bottomsRate` + `boilupRatio`, or `refluxRatio` + `distillateRate`. Witness `column19_mtbe_reactive_mesh`. A RATE-limited reaction is `kinetics { model expression; catalystMass <kg>; basis catalystMass; rateOf extent; parameters {..} rate "..."; }`: `column20_mtbe_kinetic_mesh`
 - `distillateRate AND distillateRecovery are BOTH declared` (DistillationColumn.cpp:545).
 - `the overhead condensate ... is unstable as ONE liquid`: a heteroazeotropic top on a total condenser: declare the decanter (needs `gammaGamma` + two `liquidPhases`), or for a recycle-only top a `partial` condenser (recycle as vapour).  `refluxRatio` beside a decanter is refused.  KPIs `decanterLLclosure`, `decanterSplit`.
 - Entrainer column with a decanter: §7b.

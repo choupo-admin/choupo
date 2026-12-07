@@ -19916,7 +19916,7 @@ cheaper method, and the case says so.
 
 \code{method columnRelaxation;} (\code{src/outerDriver/OptimizationDriverColumn.cpp}) solves the
 \emph{relaxed} problem of column design of Kraemer, Kossack and Marquardt (Ind.\ Eng.\ Chem.\
-Res.\ 48 (2009) 6749--6764, superstructure (a), Fig.~2, p.~6752) on a one-unit case: one
+Res.\ 48 (2009) 6749--6764, superstructure (a), Fig.~2, p.~6752)~\cite{Kraemer2009} on a one-unit case: one
 full-MESH column with a total condenser.  The reflux $RD$ is returned over the candidate
 stages $k$ the case lists in \code{refluxReturn} by shares $c_k$, and each feed over the stages
 of its \code{stages} list by shares $\phi_{f,s}$ (section~\ref{sec:column-reflux-return}).  The
@@ -19958,7 +19958,7 @@ error of the Lagrangian gradient, and $\varepsilon_L/s_d$ with $s_d$ the dual sc
 KKT error $E_0$ (Wächter and Biegler 2006, eq.~5): the part of $E_0$ the gradients cannot
 certify.  The tolerance \code{ipTol} is set above it.
 
-\paragraph{Measured (benzene/toluene, Biegler, Grossmann and Westerberg 1997, Table 17.4).}
+\paragraph{Measured (benzene/toluene, Biegler, Grossmann and Westerberg 1997, Table 17.4).}\cite{BieglerGrossmannWesterberg1997}
 Eight stages, feed 70/30 kmol/h at its bubble point at 1.12~bar over stages 2--7, maximise
 $P_1 - 50R$ with $x_{D,\text{benzene}}\ge 0.95$: $R=0.92870$, $D=59.356$~kmol/h, objective
 $12.9205$, the feed on stage 5 (book tray 4), integral to $2\cdot10^{-6}$, in 32 iterations and
@@ -44898,6 +44898,10 @@ locations and number of trays for distillation columns with multiple feeds,''
 \emph{Ind. Eng. Chem. Res.}\ \textbf{32}(11), 2942--2949 (1993).
 doi:\code{10.1021/ie00023a069}.  Cited by title: the text was not read.
 
+\bibitem{Kraemer2009} Kraemer, K., Kossack, S., \& Marquardt, W., ``Efficient optimization-based
+design of distillation processes for homogeneous azeotropic mixtures,'' \emph{Ind. Eng. Chem.
+Res.}\ \textbf{48}(14), 6749--6764 (2009).  doi:\code{10.1021/ie900143e}.  Read: superstructure (a),
+loose/tight steps, eq.~12 and 17.
 \bibitem{ViswanathanGrossmann1993b} Viswanathan, J., \& Grossmann, I. E., ``An alternate
 MINLP model for finding the number of trays required for a specified separation
 objective,'' \emph{Comput. Chem. Eng.}\ \textbf{17}(9), 949--955 (1993).
