@@ -69,8 +69,8 @@ export const PLANT_COST_STEPS: readonly LessonStep[] = [
     note: "In the engine: the economics pass in src/postProcessing/EconomicsPass.cpp prints F, W and C_TCI (\"FCI\", \"WC\", \"TCI\") in the block \"CAPEX\" of its appraisal.",
     leadsTo: {
       tool: "front-end-loading",
-      toolLabel: "Front-End Loading: how industry stages a design",
-      stepTitle: "An estimate class is defined by what has been drawn",
+      toolLabel: "Front-end loading and estimate classes",
+      stepTitle: "Estimate classes",
       body: "The class of an estimate, its accuracy band and the stage at which it is made.",
     },
   },

@@ -426,6 +426,7 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "front-end-loading": {
     quiz: FEL_QUIZ, quizName: "FEL_QUIZ", lesson: FEL_STEPS, lessonName: "FEL_STEPS",
     file: "src/ui/methods/FrontEndLoadingTool.tsx", tool: FrontEndLoadingTool,
+    maxQuestions: { n: 11, why: "C535 handbook chapter: the six questions of the earlier page keep their ids, five numerical problems are added with their answers" },
   },
   "ip-strategy": {
     quiz: IP_QUIZ, quizName: "IP_QUIZ", lesson: IP_STEPS, lessonName: "IP_STEPS",

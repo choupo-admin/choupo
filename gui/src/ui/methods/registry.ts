@@ -1994,12 +1994,12 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  to the engine's one home (src/postProcessing/EstimateClass.H) by its
   //  test.  First version, for Vitor's review.
   {
-    id: "front-end-loading", level: "intro", blurb: "See how industry stages a design behind decision gates.",
-    label: "Front-End Loading: how industry stages a design",
+    id: "front-end-loading", level: "intro", blurb: "Estimate classes, stage gates and when two cost bands decide between two options.",
+    label: "Front-end loading and estimate classes",
     discipline: "Process design & economics", kind: "notes",
     status: "live",
-    origins: ["page", "reference", "assumption"],
-    teaches: "How an owner buys a process design in stages separated by gates (Front-End Loading, FEL), with FEED / basic engineering as the engineering work inside FEL-3, and why sources number the stages differently; what each stage decides, at what simulation fidelity, with which deliverables and which AACE 18R-97 estimate class; the range of ranges drawn as overlapping bands around a point estimate; why separated bands are sufficient, not necessary, to choose between two options (correlated errors, the difference estimated directly, expected cost and risk); and where Choupo stands at each stage, from the ammonia ladder to the ammonia base case.",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "Front-End Loading as stage-gate governance with FEED as the engineering of FEL-3 and the differing stage numberings; AACE 18R-97 estimate classes as a range of ranges, drawn as overlapping bands and read against the engine's printed band; the separation condition C_B/C_A > (1+H)/(1+L) and why it is sufficient, not necessary (correlated errors, P(C_A<C_B)); the sizing of a reactor at successive stages; and the position of the engine at each stage, with the fixed capitals of the green-ammonia stage cases.",
     //  The Theory Guide's discounted-cash-flow section: the appraisal the
     //  estimate class qualifies, and its own warning that a DCF inherits
     //  every uncertainty upstream of it.

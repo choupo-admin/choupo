@@ -116,8 +116,8 @@ export const MATERIALS_STEPS: readonly LessonStep[] = [
       + "Fontana, Corrosion Engineering).",
     leadsTo: {
       tool: "front-end-loading",
-      toolLabel: "Front-End Loading: how industry stages a design",
-      stepTitle: "the stages of a design",
+      toolLabel: "Front-end loading and estimate classes",
+      stepTitle: "Stages and gates",
       body: "The stage of a design at which the material of each item is fixed, and the fidelity at which it is costed, are the subject of the Front-End Loading chapter.",
     },
   },

@@ -1542,6 +1542,21 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "three-working-capitals-on-one-plant": "working-capital",
     "working-capital-three-methods-three-very-different-numbers": "working-capital",
   },
+  "front-end-loading": {
+    // 2026-12-07 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
+    "a-design-is-bought-in-stages-and-a-gate-stands-between-them": "stages-and-gates",
+    "a-size-is-decided-more-than-once": "sizing-of-equipment-at-each-stage",
+    "an-estimate-class-is-defined-by-what-has-been-drawn": "estimate-classes",
+    "check-your-understanding": "problems",
+    "draw-the-range-of-ranges": "estimate-classes",
+    "it-is-a-range-of-ranges-and-the-bands-overlap": "range-of-ranges-and-overlap-of-classes",
+    "the-simulation-matures-with-the-drawings": "definition-maturity-and-deliverables",
+    "the-stages-and-the-gates-between-them": "stages-and-gates",
+    "the-stages-are-numbered-differently-by-different-sources": "numbering-of-the-stages",
+    "two-options-a-conservative-separation-of-the-bands": "separation-of-two-estimates",
+    "when-can-an-estimate-choose-between-two-options": "separation-of-two-estimates",
+    "where-choupo-stands": "choupo-at-each-stage",
+  },
 };
 
 /** The renamed keys of one tool (old -> new); empty for a tool that renamed none. */
