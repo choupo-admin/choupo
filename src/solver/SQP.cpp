@@ -194,7 +194,8 @@ bool fdResponseGradients(const SQPEvaluator& E, const sVector& x, const SQPRespo
                          scalar fdStep, bool central, const sVector& typX,
                          sVector& gradF, std::vector<sVector>& Jh, std::vector<sVector>& Jg,
                          int& oneSided, std::string& fdNote, std::string& fdFailure,
-                         const sVector* lo, const sVector* hi)
+                         const sVector* lo, const sVector* hi,
+                         const SQPBlockEvaluator* block)
 {
     const std::size_t n = x.size();
     gradF.assign(n, 0.0);
@@ -232,18 +233,38 @@ bool fdResponseGradients(const SQPEvaluator& E, const sVector& x, const SQPRespo
     auto inside = [&](std::size_t j, scalar v)
     { return !lo || !hi || (v >= (*lo)[j] && v <= (*hi)[j]); };
 
+    //  C587 S-A5: with a block evaluator, every perturbed point the loop below
+    //  would evaluate first (x + h for each variable; also x - h under central)
+    //  goes out in ONE list, in the loop's own order; the fallback side of a
+    //  forward difference (x - h, only after x + h failed) stays a single
+    //  evaluation.  The differences are formed by the same code.
+    std::vector<SQPResponse> pre;
+    std::size_t preAt = 0;
+    if (block && *block)
+    {
+        std::vector<sVector> pts;
+        for (std::size_t j = 0; j < n; ++j)
+        {
+            const scalar h = fdStep * std::max(std::abs(x[j]), typX[j]);
+            if (inside(j, x[j] + h)) { sVector xp = x; xp[j] = x[j] + h; pts.push_back(xp); }
+            if (central && inside(j, x[j] - h)) { sVector xm = x; xm[j] = x[j] - h; pts.push_back(xm); }
+        }
+        pre = (*block)(pts);
+    }
+    const bool pooled = block && *block;
+
     for (std::size_t j = 0; j < n; ++j)
     {
         const scalar h = fdStep * std::max(std::abs(x[j]), typX[j]);
         const bool inp = inside(j, x[j] + h), inm = inside(j, x[j] - h);
         sVector xp = x; xp[j] = x[j] + h;
-        const SQPResponse rp = inp ? E(xp) : SQPResponse();
+        const SQPResponse rp = inp ? (pooled ? pre[preAt++] : E(xp)) : SQPResponse();
         const bool okp = inp && usableResponse(rp, nEq, nIneq);
 
         if (central)
         {
             sVector xm = x; xm[j] = x[j] - h;
-            const SQPResponse rm = inm ? E(xm) : SQPResponse();
+            const SQPResponse rm = inm ? (pooled ? pre[preAt++] : E(xm)) : SQPResponse();
             const bool okm = inm && usableResponse(rm, nEq, nIneq);
             if (okp && okm)  diff(j, rp,   rm,   2.0 * h);
             else if (okp)  { diff(j, rp,   base, h); announce(j, "forward",  !inm); }
@@ -281,6 +302,14 @@ SQPResult sqp(const SQPEvaluator& eval,
         ++evalCount;
         return eval(x);
     };
+
+    //  C587 S-A5: the block evaluator counts its points like E does.
+    SQPBlockEvaluator blockE;
+    if (opts.evalBlock)
+        blockE = [&](const std::vector<sVector>& xs) {
+            evalCount += static_cast<int>(xs.size());
+            return opts.evalBlock(xs);
+        };
 
     // typical-magnitude vector for FD steps
     sVector typX = opts.typX;
@@ -752,7 +781,8 @@ SQPResult sqp(const SQPEvaluator& eval,
         //  interior-point back-end of the process optimiser (SQP.H).
         if (!opts.adaptiveFd)
             return fdResponseGradients(E, x, base, nEq, nIneq, opts.fdStep, opts.central,
-                                       typX, gradF, Jh, Jg, R.fdOneSided, fdNote, fdFailure);
+                                       typX, gradF, Jh, Jg, R.fdOneSided, fdNote, fdFailure,
+                                       nullptr, nullptr, &blockE);
         for (std::size_t j = 0; j < n; ++j)
             if (!adaptiveColumn(j)) return false;
         return true;

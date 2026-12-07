@@ -241,6 +241,8 @@ public:
     const std::string& fdFailure() const { return fdFailure_; }
     const std::vector<Iterate>& iterates() const { return iterates_; }
     const solver::SQPResponse& responseAt(const sVector& x) const { return at(clip(x)); }
+    //  C587 S-A5: the perturbed points of one gradient go out as one list.
+    void setBlock(solver::SQPBlockEvaluator b) { block_ = std::move(b); }
 
 private:
     sVector clip(const sVector& x) const
@@ -273,7 +275,8 @@ private:
         ++gradientPasses_;
         const solver::SQPEvaluator E = [this](const sVector& p) { return at(p); };
         if (!solver::fdResponseGradients(E, xc, base, nEq_, nIneq_, fdStep_, central_, typX,
-                                         d.gradF, Jh, Jg, fdOneSided_, note, fdFailure_, &lo_, &hi_))
+                                         d.gradF, Jh, Jg, fdOneSided_, note, fdFailure_, &lo_, &hi_,
+                                         block_ ? &block_ : nullptr))
             return nullptr;
         if (!note.empty()) std::cout << "      -- fd: " << note << "\n";
         d.J = Jh;
@@ -284,6 +287,7 @@ private:
     }
 
     solver::SQPEvaluator eval_;
+    solver::SQPBlockEvaluator block_;
     sVector x0_, lo_, hi_;
     std::size_t nEq_, nIneq_;
     scalar fdStep_;
@@ -420,9 +424,23 @@ int OptimizationDriver::runInteriorPoint()
     for (std::size_t e : eqIdx)   rowNames.push_back(constraints_[e].path);
     for (std::size_t q : ineqIdx) rowNames.push_back(constraints_[q].path);
 
+    //  C587 S-A5: with `evaluationBlock` / `threads` every simulation of the
+    //  run is a forked child's; a gradient's perturbed points go out as one block.
+    std::unique_ptr<EvaluationPool> pool;
+    if (madsPool_) pool = makeOuterPool("interiorPoint", fdCentral_ ? 2 * n : n);
+
     OuterNLP nlp([&](const sVector& xs)
-                 { return evaluateResponses(xs, s, eqIdx, ineqIdx, needPost, lastCause); },
+                 {
+                     if (pool)
+                         return evaluateResponsesPooled(*pool, {xs}, s, eqIdx, ineqIdx,
+                                                        needPost, lastCause)[0];
+                     return evaluateResponses(xs, s, eqIdx, ineqIdx, needPost, lastCause);
+                 },
                  x0, lo, hi, nEq, nIneq, fdStep_, fdCentral_, varNames, rowNames);
+    if (pool)
+        nlp.setBlock([&](const std::vector<sVector>& pts)
+                     { return evaluateResponsesPooled(*pool, pts, s, eqIdx, ineqIdx,
+                                                      needPost, lastCause); });
 
     //  The start must be evaluable (the SQP back-end's refusal).
     if (!solver::usableResponse(nlp.responseAt(x0), nEq, nIneq))
@@ -563,6 +581,9 @@ int OptimizationDriver::runInteriorPoint()
     lastConverged_ = converged;
     lastFeasible_  = R.constraintViolation <= 1.0e-6;
 
+    if (pool)
+        std::cerr << "[evaluation pool] interiorPoint: largest jacobianThreads seen inside a child "
+                  << childJacobianThreadsMax_ << " (per-child cap " << poolChildCap_ << ")\n";
     replayAtOptimum(lastX_, needPost, "interiorPoint");
     return converged ? 0 : 1;
 }
