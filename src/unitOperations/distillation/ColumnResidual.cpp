@@ -144,7 +144,8 @@ scalar componentBalance(std::size_t j, std::size_t N, std::size_t i,
                         const sVector& Ffeed, const std::vector<sVector>& zfeed,
                         const std::vector<sVector>& x, const std::vector<sVector>& y,
                         scalar RtD, const sVector* xReflux,
-                        bool gen, scalar nuI, scalar xi)
+                        bool gen, scalar nuI, scalar xi,
+                        const sVector* refluxShare)
 {
     scalar m;
     if (j == 0)                                      // stage 1 (see readCondenserType)
@@ -159,6 +160,14 @@ scalar componentBalance(std::size_t j, std::size_t N, std::size_t i,
     else                                             // any interior stage
         m = (L[j] + Udraw[j])*x[j][i] + (V[j] + Wdraw[j])*y[j][i]
             - L[j-1]*x[j-1][i] - V[j+1]*y[j+1][i] - Ffeed[j]*zfeed[j][i];
+    //  C587 S-B3a1: the reflux returned by shares.  Stage 1's row above nets the WHOLE reflux
+    //  (L_0 x_0 + D y_0 is V_0 y_0 - R D y_0); it keeps c_0 of it, so (1 - c_0) R D y_0 is
+    //  added back, and stage j receives c_j R D y_0 (y_0 unnormalised, as stage 1's row uses).
+    if (refluxShare)
+    {
+        if (j == 0)          m += (1.0 - (*refluxShare)[0]) * RtD * y[0][i];
+        else if (j + 1 < N)  m -= (*refluxShare)[j] * RtD * y[0][i];
+    }
     if (gen) m -= nuI * xi;                          // reaction generation nu_i xi_j
     return m;
 }
@@ -280,7 +289,7 @@ sVector residualWith(const columnState::ColumnEval& ev, const sVector& u,
         for (std::size_t i = 0; i + 1 < n; ++i) {       // M_{j,i}  (out − in − generation)
             const scalar m = componentBalance(j, N, i, Lc, Vc, D, Bf, Udraw, Wdraw, Ffeed, zfeed,
                                               x, y, Rt*D, decant ? &dt.xReflux : nullptr,
-                                              ext >= 0, nu[i], xi);
+                                              ext >= 0, nu[i], xi, ev.refluxShare);
             g[j*nv + i] = m * balanceScale;             // a fraction of the feed
         }
         scalar sy = 0.0;                                // E_j: Σ y − 1

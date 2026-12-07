@@ -75,14 +75,17 @@ void requireFractions(const columnState::ColumnEval& ev, const sVector& xj);
 //  `Dist` the distillate flow, `Lbot` the liquid leaving the reboiler (the CMO's B, the full
 //  MESH's L_N); `xReflux` the decanter's reflux composition (nullptr: no decanter) with
 //  `RtD` = R D; `gen` applies the reaction generation nu_i xi_j (CMO: the stage has an extent
-//  unknown; full MESH: xi_j != 0).
+//  unknown; full MESH: xi_j != 0).  `refluxShare` (C587 S-B3a1; nullptr = the reflux returns
+//  to stage 1, today's rows bit for bit): the share c_j of R D, in the composition y_1 of the
+//  vapour the total condenser condenses, that enters stage j; stage 1 keeps c_1 of it.
 scalar componentBalance(std::size_t j, std::size_t N, std::size_t i,
                         const sVector& L, const sVector& V, scalar Dist, scalar Lbot,
                         const sVector& Udraw, const sVector& Wdraw,
                         const sVector& Ffeed, const std::vector<sVector>& zfeed,
                         const std::vector<sVector>& x, const std::vector<sVector>& y,
                         scalar RtD, const sVector* xReflux,
-                        bool gen, scalar nuI, scalar xi);
+                        bool gen, scalar nuI, scalar xi,
+                        const sVector* refluxShare = nullptr);
 
 //  The molar extent of a stage in force [kmol/s]: 0 when the reaction is not `active` or the
 //  stage has no extent (`ext` < 0); kinetic: rate x catalyst mass x continuation; equilibrium:
