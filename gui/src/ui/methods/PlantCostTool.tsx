@@ -252,7 +252,7 @@ export function PlantCostTool(): JSX.Element {
     { id: "factored", label: "Factored (illustrative fractions)", value: three.factored, color: HUE_B },
     { id: "bareModule", label: "Bare-module, page's evaluation", value: three.bareModule, color: HUE_C },
     ...(exId === "engine" && engineF !== null
-      ? [{ id: "engine", label: "Fixed capital printed by the engine", value: engineF, color: "var(--mantine-color-dimmed)" }]
+      ? [{ id: "engine", label: "Printed by the engine", value: engineF, color: "var(--mantine-color-dimmed)" }]
       : []),
   ];
   const figureCard = (

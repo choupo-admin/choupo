@@ -111,9 +111,9 @@ function ParetoTable(): JSX.Element {
           ))}
         </Table.Tbody>
       </Table>
-      <PanelNote>
+      <Box mt={6}>
         <OriginMark of="page" note="a teaching ordering, set by the chapter; no row carries a number" />
-      </PanelNote>
+      </Box>
     </Box>
   );
 }

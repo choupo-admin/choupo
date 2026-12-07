@@ -160,7 +160,7 @@ export const CAMPAIGN_PLAN_STEPS: readonly LessonStep[] = [
       + "starts when their discharge starts.  The hours the train needs in the year are the campaigns plus "
       + "their changeovers, and the ratio to the available hours is the occupancy.  For many lots the span "
       + "approaches \\(nT_\\mathrm{L}\\), the textbook simplification; the engine keeps the latency "
-      + "\\(\\max_j(o_j+t_j)-T_\\mathrm{L}\\) of the first lot through the train, XX  A plan whose hours exceed the available ones is refused, with the "
+      + "\\(\\max_j(o_j+t_j)-T_\\mathrm{L}\\) of the first lot through the train, which matters for a short campaign.  A plan whose hours exceed the available ones is refused, with the "
       + "number and the remedies.",
     derivation: [
       { step: "Lot l of a campaign (l = 1 ... n) enters the train (l-1) limiting cycles after the first, so "
