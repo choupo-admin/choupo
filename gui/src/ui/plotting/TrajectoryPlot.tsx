@@ -57,6 +57,8 @@ License
 \*---------------------------------------------------------------------------*/
 
 import type { TrajectoryData } from "../../adapters/SolverAdapter.js";
+import { useStore } from "../../state/store.js";
+import { sToDisplay, timeLabel } from "../../state/displayUnits.js";
 import { Plot, PLOT_COLORS, PLOT_CONFIG, darkLayout } from "./plotly.js";
 
 type Side = "left" | "right";
@@ -137,6 +139,10 @@ function classify(name: string, values: number[]): Side {
 export function TrajectoryPlot(props: TrajectoryPlotProps) {
   const { data, referenceLines, eventMarkers, band, ghost, filterVars, mvVars, lvVars,
     leftTitle, rightTitle, renameVars, title } = props;
+  //  time follows the display preference (C640); the engine's t is seconds.
+  const tUnit = useStore((s) => s.displayPrefs.time);
+  const tU = timeLabel(tUnit);
+  const tc = (v: number) => sToDisplay(v, tUnit);
   const names = Object.keys(data.vars).filter(
     (n) => !filterVars || filterVars.length === 0 || filterVars.includes(n),
   );
@@ -151,12 +157,12 @@ export function TrajectoryPlot(props: TrajectoryPlotProps) {
       : forceRight.has(name) ? "right" : classify(name, ys);
     const color = PLOT_COLORS.series[idx % PLOT_COLORS.series.length]!;
     const label = renameVars?.[name] ?? name;
-    const trace = makeTrace(label, data.t, ys, color, side);
+    const trace = makeTrace(label, data.t.map(tc), ys, color, side, tU);
     (side === "left" ? tracesLeft : tracesRight).push(trace);
   });
 
   // Ghost traces (a previous run) ride UNDER the live ones, faded.
-  const ghostTraces = (ghost ?? []).map((g) => makeGhost(g));
+  const ghostTraces = (ghost ?? []).map((g) => makeGhost({ ...g, t: g.t.map(tc) }));
 
   const hasRight = tracesRight.length > 0 || (ghost ?? []).some((g) => g.side === "right");
   // The live + ghost traces, ghosts first so they paint underneath.
@@ -165,8 +171,8 @@ export function TrajectoryPlot(props: TrajectoryPlotProps) {
   // ±band as a filled horizontal ribbon on the RIGHT (T) axis when present,
   // else the left — drawn as two stacked traces (lower transparent, upper
   // filled to it).  Origin of x is the data's time span.
-  const t0 = data.t[0] ?? 0;
-  const t1 = data.t[data.t.length - 1] ?? 1;
+  const t0 = tc(data.t[0] ?? 0);
+  const t1 = tc(data.t[data.t.length - 1] ?? 1);
   const bandAxis: "y" | "y2" = hasRight ? "y2" : "y";
   const bandTraces = band ? bandRibbon(band, t0, t1, bandAxis) : [];
 
@@ -187,7 +193,7 @@ export function TrajectoryPlot(props: TrajectoryPlotProps) {
       yref: "paper" as const,
       y0: 0, y1: 1,
       xref: "x" as const,
-      x0: m.x, x1: m.x,
+      x0: tc(m.x), x1: tc(m.x),
       line: { color: m.color ?? PLOT_COLORS.axis, width: 1, dash: "dot" as const },
       layer: "below" as const,
     })),
@@ -217,7 +223,7 @@ export function TrajectoryPlot(props: TrajectoryPlotProps) {
     ...(eventMarkers ?? [])
       .filter((m) => m.label)
       .map((m) => ({
-        xref: "x" as const, x: m.x, xanchor: "left" as const,
+        xref: "x" as const, x: tc(m.x), xanchor: "left" as const,
         yref: "paper" as const, y: 0.02, yanchor: "bottom" as const,
         text: m.label!, showarrow: false,
         font: { ...darkLayout.font, size: 10, color: m.color ?? PLOT_COLORS.axis },
@@ -233,7 +239,7 @@ export function TrajectoryPlot(props: TrajectoryPlotProps) {
         //  automargin: the right axis's ticks and the "t [s]" title were cut by
         //  the panel edge (C266 item 5); Plotly grows the margin to fit them.
         margin: { ...(darkLayout.margin ?? {}), r: hasRight ? 60 : (darkLayout.margin?.r ?? 20), b: 56 },
-        xaxis: {...darkLayout.xaxis, title: { text: "t [s]", standoff: 8 }, automargin: true },
+        xaxis: {...darkLayout.xaxis, title: { text: `t [${tU}]`, standoff: 8 }, automargin: true },
         yaxis: {
 ...darkLayout.yaxis,
           automargin: true,
@@ -270,6 +276,7 @@ function makeTrace(name: string,
   y: number[],
   color: string,
   side: Side,
+  tU: string,
 ) {
   return {
     type: "scatter" as const,
@@ -279,7 +286,7 @@ function makeTrace(name: string,
     y,
     yaxis: side === "right" ? ("y2" as const) : ("y" as const),
     line: { color, width: 2 },
-    hovertemplate: `${name}<br>t = %{x:.1f} s<br>y = %{y:.4g}<extra></extra>`,
+    hovertemplate: `${name}<br>t = %{x:.1f} ${tU}<br>y = %{y:.4g}<extra></extra>`,
   };
 }
 

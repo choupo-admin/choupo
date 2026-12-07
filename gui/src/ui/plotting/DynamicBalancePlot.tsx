@@ -39,6 +39,8 @@ License
 import { Badge, Group, Stack, Text } from "@mantine/core";
 
 import { dynamicBalanceView } from "../../case/dynamicBalance.js";
+import { useStore } from "../../state/store.js";
+import { sToDisplay, timeLabel } from "../../state/displayUnits.js";
 import { Plot, PLOT_COLORS, PLOT_CONFIG, darkLayout } from "./plotly.js";
 
 interface DynamicBalancePlotProps {
@@ -48,6 +50,10 @@ interface DynamicBalancePlotProps {
 
 export function DynamicBalancePlot({ trajectoryCsv, metaCsv }: DynamicBalancePlotProps) {
   const v = dynamicBalanceView(trajectoryCsv, metaCsv);
+  //  time follows the display preference (C640); the ledger's t is seconds
+  const tUnit = useStore((s) => s.displayPrefs.time);
+  const tU = timeLabel(tUnit);
+  const tX = v.t.map((t) => sToDisplay(t, tUnit));
 
   if (!v.present) {
     const reason = v.malformedReason ?? v.materialReason;
@@ -68,25 +74,25 @@ export function DynamicBalancePlot({ trajectoryCsv, metaCsv }: DynamicBalancePlo
   const inventory = [{
     type: "scatter" as const, mode: "lines" as const,
     name: "mass inventory",
-    x: v.t, y: v.massInventoryKg,
+    x: tX, y: v.massInventoryKg,
     line: { color: PLOT_COLORS.series[0], width: 2 },
-    hovertemplate: "t = %{x:.4g} s<br>M = %{y:.6g} kg<extra></extra>",
+    hovertemplate: `t = %{x:.4g} ${tU}<br>M = %{y:.6g} kg<extra></extra>`,
   }];
 
   const residuals = [
     {
       type: "scatter" as const, mode: "lines" as const,
       name: "mass residual [kg]",
-      x: v.t, y: v.massResidualKg,
+      x: tX, y: v.massResidualKg,
       line: { color: PLOT_COLORS.series[1], width: 2 },
-      hovertemplate: "t = %{x:.4g} s<br>mass residual = %{y:.3e} kg<extra></extra>",
+      hovertemplate: `t = %{x:.4g} ${tU}<br>mass residual = %{y:.3e} kg<extra></extra>`,
     },
     ...Object.entries(v.elementResiduals).map(([sym, ys], i) => ({
       type: "scatter" as const, mode: "lines" as const,
       name: `${sym} residual [kmol-atom]`,
-      x: v.t, y: ys,
+      x: tX, y: ys,
       line: { color: PLOT_COLORS.series[(i + 2) % PLOT_COLORS.series.length], width: 1.5 },
-      hovertemplate: `t = %{x:.4g} s<br>${sym} residual = %{y:.3e}<extra></extra>`,
+      hovertemplate: `t = %{x:.4g} ${tU}<br>${sym} residual = %{y:.3e}<extra></extra>`,
     })),
   ];
 
@@ -97,7 +103,7 @@ export function DynamicBalancePlot({ trajectoryCsv, metaCsv }: DynamicBalancePlo
         ...darkLayout,
         title: { text: title, font: { ...darkLayout.font, size: 12 } },
         margin: { l: 64, r: 12, t: 34, b: 34 },
-        xaxis: { ...darkLayout.xaxis, title: { text: "t (s)" } },
+        xaxis: { ...darkLayout.xaxis, title: { text: `t (${tU})` } },
         yaxis: { ...darkLayout.yaxis, title: { text: yTitle },
                  exponentformat: "e" as const },
       }}
