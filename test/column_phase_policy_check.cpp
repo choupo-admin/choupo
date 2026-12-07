@@ -18,10 +18,10 @@
 //   (I) named refusals: a liquid of a split stage unstable; a stage that is never entered splits;
 //       no stage could be initialised; one stage not initialised while another enters;
 //   (J) the pseudo-transient fallback is allowed at most once per problem.
-//  Build and run from the repository root:
-//    g++ -std=c++17 -O1 -Wall -Wextra -Wpedantic -Isrc test/column_phase_policy_check.cpp \
-//        src/unitOperations/distillation/ColumnPhasePolicy.cpp -o /tmp/column_phase_policy_check \
-//      && /tmp/column_phase_policy_check
+//  Build and run from the repository root (one line):
+//    g++ -std=c++17 -O1 -Wall -Wextra -Wpedantic -Isrc test/column_phase_policy_check.cpp
+//        src/unitOperations/distillation/ColumnPhasePolicy.cpp -o /tmp/column_phase_policy_check
+//    /tmp/column_phase_policy_check
 #include "unitOperations/distillation/ColumnPhasePolicy.H"
 
 #include <cstddef>

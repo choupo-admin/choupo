@@ -312,7 +312,7 @@ Outcome Policy::run(const Problem& p, const StageSet& set0, const sVector& start
             {
                 o << "FAILED: not converged with set " << text(S) << " and no pinned stage may leave";
                 if (pinned.empty())
-                    o << " (no stage is pinned at min(beta, 1 - beta) < " << pinThreshold << ")";
+                    o << " (no stage is pinned at min(beta, 1 - beta) < " << pinThreshold << ").";
                 else
                 {
                     ++counts_.failedWithPinnedStage;
@@ -320,7 +320,7 @@ Outcome Policy::run(const Problem& p, const StageSet& set0, const sVector& start
                     for (const auto& x : pinned)
                         o << " " << stageLine(x.stage, x.verdict) << " beta " << x.beta << ";";
                 }
-                o << ".  Last converged set "
+                o << "  Last converged set "
                   << (out.anyConverged ? text(out.convergedSet) : std::string("none")) << ".";
                 return finish(End::notConverged, o.str());
             }
