@@ -154,4 +154,8 @@ char letter(Cause c);
 std::string noBottomsSentence(const std::string& unit, double totalFeed,
                               double distillate, double sideDraws);
 
+//- A decanter observation made on an iterate that did NOT converge (C566 S13b), worded as
+//  evidence for the diagnosis.  The same observation on a converged state is a refusal.
+std::string decanterEvidence(const std::string& unit, const std::string& observation);
+
 } // namespace Choupo::columnDiagnosis

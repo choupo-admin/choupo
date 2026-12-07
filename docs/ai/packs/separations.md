@@ -39,10 +39,10 @@ Every alpha is taken at the feed bubble point (constant alpha). Recorded on each
 DOF: feed + P fixed; 2 recoveries + 1 reflux = fully specified.
 
 Refusals you will meet:
-- `ShortcutColumn: no operating reflux declared` — give `refluxFactor` or `refluxRatio` (ShortcutColumn.cpp:290).
+- `ShortcutColumn: no operating reflux declared` — give `refluxFactor` or `refluxRatio` (ShortcutColumn.cpp:291).
 - `operating reflux R = … <= R_min` — raise it (:303).
 - `Underwood's equation does not change sign …` — a non-key component has alpha between the keys; FUG cannot do it; go to `simultaneous` (:235).
-- `the FEED BUBBLE POINT did not converge` — feed T is the initial guess; check phase/pressure (:117).
+- `the FEED BUBBLE POINT did not converge` — feed T is the initial guess; check phase/pressure (:118).
 
 ## 3. distillationColumn  (alias `column`)
 
@@ -86,10 +86,10 @@ Published (KPIs, kW): `Q_condenser_kW` (negative), `Q_reboiler_kW`, `V_boilup_km
 Feed state: read from the stream (q>1 subcooled, q = 1−vf two-phase, q<0 vapour), announced; a disagreeing `feedQuality` is refused.
 
 Refusals you will meet:
-- `feedStage (n) must lie in 1..N-1 (strictly above the bottom stage …)` (DistillationColumn.cpp:1383); simultaneous: stage 1 refused by name.
-- `multiple feeds (inputs/feeds), side draws, or reactive distillation require model simultaneous;` (:1288).
+- `feedStage (n) must lie in 1..N-1 (strictly above the bottom stage …)` (ColumnWangHenke.cpp:143); simultaneous: stage 1 refused by name.
+- `multiple feeds (inputs/feeds), side draws, or reactive distillation require model simultaneous;` (ColumnWangHenke.cpp:85).
 - `a reaction with Sum nu != 0 ... changes the internal molar flows, which model simultaneous; holds constant` -- declare `model fullMESH;`. Specify it with `bottomsRate` + `boilupRatio` (partial condenser) or `refluxRatio` + `distillateRate`; mixed pairs refuse by name. Witness `column19_mtbe_reactive_mesh`. A RATE-limited reaction is `kinetics { model expression; catalystMass <kg>; basis catalystMass; rateOf extent; parameters {..} rate "..."; }` (C233): stage extent = r(T, x, gamma) x catalyst mass; the law may read `a[<component>]`. Witness `column20_mtbe_kinetic_mesh`; gate `check_kinetic_mesh`.
-- `distillateRate AND distillateRecovery are BOTH declared` (:1961).
+- `distillateRate AND distillateRecovery are BOTH declared` (DistillationColumn.cpp:545).
 - `the overhead condensate ... is unstable as ONE liquid`: a heteroazeotropic top on a total condenser: declare the decanter (needs `gammaGamma` + two `liquidPhases`), or for a recycle-only top a `partial` condenser (recycle as vapour).  `refluxRatio` beside a decanter is refused.  KPIs `decanterLLclosure`, `decanterSplit`.
 - Entrainer column with a decanter: §7b.
 - `stage N liquid ... is unstable as ONE liquid ... tm = ..`: a miscibility gap on a stage (tm < -1e-3); exit 1.   Witness `column29_refused_two_liquids`.  KPIs `tpdMin`, `stagesUnstable`, `tpdTested`.
@@ -178,25 +178,25 @@ Worked example (benzene/toluene, FUG shortcut `btA` then rigorous `btB`, with th
 
 <!-- RUN: in a scratch dir, CHOUPO_HOME=/home/vitor/Choupo; /home/vitor/Choupo/bin/choupo-init0 btA; /home/vitor/Choupo/choupoSolve btA (exit 0); same for btB (exit 0, "Converged: yes", massBalance closure 100.000 %); btC = btB + `model simultaneous;` and `model fullMESH;` (exit 0, 6 iterations each). Run 2026-11-01. -->
 
-<!-- SOURCES (file:line, read 2026-11-01):
- shortcut keys lightKey/heavyKey/recoveryLK/HK: src/unitOperations/distillation/ShortcutColumn.cpp:96-98
+<!-- SOURCES (file:line, read 2026-11-01; the Shortcut and DistillationColumn rows re-pointed 2026-12-07 after C566 S3-S16 by grep on the cited text):
+ shortcut keys lightKey/heavyKey/recoveryLK/HK: src/unitOperations/distillation/ShortcutColumn.cpp:97-99
  refluxRatio / refluxFactor XOR, no default: ShortcutColumn.cpp:287-302
- runs at feed P, ports distillate/bottoms: ShortcutColumn.cpp:73-76,315-322
- KPIs and duties: ShortcutColumn.cpp:344-375
- Underwood / bubble-point refusals: ShortcutColumn.cpp:117,199-221,234
- column model word + default WangHenke: DistillationColumn.cpp:1299-1300,2212-2213
- model refusal (accepted words): DistillationColumn.cpp:1315-1320
- multiple feeds / sideDraws need simultaneous: DistillationColumn.cpp:1327
- nStages / feedStage / refluxRatio / distillateRate  DistillationColumn.cpp:1354-1359
- P default = feed P: DistillationColumn.cpp:1338; multi-feed P required :2248
- feedStage range WH 1..N-1: DistillationColumn.cpp:1382-1385; sim 2..N :2374; recovery :1999
- maxOuterIter 200, compositionTol 1e-6 (unit level)  DistillationColumn.cpp:1445-1446
- murphreeEfficiency default 1, every model: DistillationColumn.cpp:1856,2710
- condenser { type total|partial }: DistillationColumn.cpp:136-160
- feeds {stream; stage; quality}, sideDraws {stage; rate; phase} ..  DistillationColumn.cpp:2378-2410,2416-2432
- distillateRecovery {component; fraction}, XOR rate  DistillationColumn.cpp:2002-2014,2085-2087
- KPIs Q_condenser_kW, Q_reboiler_kW, D, B, T_top: DistillationColumn.cpp:1855-1929
- fullMESH aliases MESH/NaphtaliSandholm: DistillationColumn.cpp:1306-1308
+ runs at feed P, ports distillate/bottoms: ShortcutColumn.cpp:73-76,336-343
+ KPIs and duties: ShortcutColumn.cpp:401-416 (duties), 384-389 (KPIs)
+ Underwood / bubble-point refusals: ShortcutColumn.cpp:118,199-221,235
+ column model word + default WangHenke: DistillationColumn.cpp:462-463, ColumnSpec.cpp:64
+ model refusal (accepted words): DistillationColumn.cpp:510-515
+ multiple feeds / sideDraws need simultaneous: ColumnWangHenke.cpp:79-86
+ nStages / feedStage / refluxRatio / distillateRate  ColumnSpec.cpp:112-120
+ P default = feed P: ColumnWangHenke.cpp:94-95, ColumnSpec.cpp:99-100; per-feed P ColumnSpec.cpp:319
+ feedStage range WH 1..N-1: ColumnWangHenke.cpp:136-145; sim 2..N ColumnSpec.cpp:334-337; recovery DistillationColumn.cpp:541-554
+ maxOuterIter 200, compositionTol 1e-6 (unit level)  ColumnWangHenke.cpp:236-237
+ murphreeEfficiency default 1, every model: ColumnWangHenke.cpp:322, ColumnSpec.cpp:86
+ condenser { type total|partial }: ColumnCommon.cpp:81-110
+ feeds {stream; stage; quality}, sideDraws {stage; rate; phase} ..  ColumnSpec.cpp:289-294,356-357,379-380
+ distillateRecovery {component; fraction}, XOR rate  DistillationColumn.cpp:541-554, ColumnSpec.cpp:200
+ KPIs Q_condenser_kW, Q_reboiler_kW, D, B, T_top: ColumnWangHenke.cpp:709-735, ColumnPublish.cpp:453-465,641
+ fullMESH aliases MESH/NaphtaliSandholm: ColumnSpec.cpp:65, DistillationColumn.cpp:513-514
  absorber ports (gas, solvent)->(cleanGas, richLiquid), key stages: src/unitOperations/separation/Absorber.cpp:70-100,282-289
  absorber solute rule (role solute + Henry pair): Absorber.cpp:111-114
  stripper ports (liquid, gas)->(strippedLiquid, richGas): Stripper.cpp:70-100,271-276

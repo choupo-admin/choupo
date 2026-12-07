@@ -490,7 +490,7 @@ const SLOT_MODEL_DEST: Record<string, ModelDest> = {
   //  (sec:meshAnalyticJacobianTwoLiquids, one level down, adds the split stages).
   "distillationColumn.jacobian":                                   { guide: "theory", dest: "sec:meshAnalyticJacobian" },
   "distillationColumn.designRules.condenser":                      { guide: "theory", dest: "sec:column-parts" },
-  "distillationColumn.liquidPhases":                               { guide: "theory", dest: "sec:column-two-liquid-stages" },
+  "distillationColumn.liquidPhases":                               { guide: "theory", dest: "sec:column-phase-policy" },
   // the sizing block's condenser in zones, and the computed steam film (C539)
   "distillationColumn.designRules.condenser.zones":                { guide: "theory", dest: "sec:condenser-zones" },
   "shellTubeHX.design.utilitySideFilm":                            { guide: "theory", dest: "sec:utility-condensing-film" },
@@ -502,6 +502,11 @@ const SLOT_MODEL_DEST: Record<string, ModelDest> = {
   //  its reader needs is the seed ladder of the User Guide's practice chapter.
   "distillationColumn.operation.seed:thermodynamic":               { guide: "theory", dest: "sec:column-thermo-seed" },
   "distillationColumn.operation.seed:default":                     { guide: "user",   dest: "sec:column-practice-converge" },
+  //  The column's NEWTON (C566 S10): the paragraph that states the bounded contract,
+  //  the declared legacy word and the one named rung that leaves the contract
+  //  (`reaction-off seed`, phase 1 of a column with a `reaction` block).
+  "distillationColumn.operation.newton:bounded":                   { guide: "theory", dest: "sec:column-reaction-off-seed" },
+  "distillationColumn.operation.newton:legacy":                    { guide: "theory", dest: "sec:column-reaction-off-seed" },
   "column.operation.seed:thermodynamic":                           { guide: "theory", dest: "sec:column-thermo-seed" },
   "column.operation.seed:default":                                 { guide: "user",   dest: "sec:column-practice-converge" },
   "distillationColumn.model:totalReflux":                          { guide: "theory", dest: "sec:total-reflux" },

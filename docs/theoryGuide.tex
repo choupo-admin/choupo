@@ -27831,7 +27831,11 @@ temperature factor alone (no activity model inside), and the run says which.
 The balance of stage $j$ is linear in $x_{j-1}$, $x_j$, $y_j$, $y_{j+1}$ with
 the constant-molar-overflow flows as coefficients, so the three block bands of
 the Jacobian follow from \eqref{eq:mesh-dy} without evaluating the residual;
-the summation row is $\sum_i\partial y_i/\partial(\cdot)$.  Reactive columns,
+the summation row is $\sum_i\partial y_i/\partial(\cdot)$.  This chain rule
+is written once: one function emits each term of the differentiated balance,
+for a plain stage, a split stage and the decanter's tail alike, and the three
+bands (or the dense matrix, where the decanter couples every stage) are read
+off those terms.  Reactive columns,
 columns with a Murphree efficiency below one, Henry solutes, associating or
 equation-of-state vapours and models without analytic derivatives keep the
 coloured finite differences, announced.  NRTL and UNIQUAC differentiate
@@ -27879,9 +27883,19 @@ part and contributes no closed-form entry.  The term applies to both
 \code{model simultaneous} and \code{model fullMESH}, not to a kinetic
 reaction (no equilibrium row) nor to the two-liquid padded system;
 \code{solverDict \{ jacobian fd; \}} differences this term too, for
-comparison.  Implemented in \code{DistillationColumn.cpp}
+comparison.  Implemented in \code{ColumnJacobian.cpp}
 (\code{lnQClosedForm}) through \code{NDOptions::fdResidual} and
 \code{closedFormJacobian} of the Newton solver.
+\emph{The rule behind the split:} if a row is $R = A + B$ and $\mathrm{d}A$ is
+supplied in closed form, the finite differences are taken on $R - A$, never on
+$R$; the pair (the residual without $A$, and $\mathrm{d}A$) has one builder in
+\code{ColumnJacobian}, shared by \code{model simultaneous} and \code{model fullMESH},
+and the padded two-liquid system, which has another residual, asserts that it
+was handed none.  A finite difference of $R$ cannot serve as the reference for
+$\mathrm{d}A$ (it is the very quantity no step resolves), so the term is checked
+by an audit that takes a central difference of the whole row with a step of
+$10^{-4}$ of the fraction itself (\code{CHOUPO\_COLUMN\_LNQ\_AUDIT=1}), at the first
+accepted step of the $K_a$ continuation and at the converged profile.
 
 \paragraph{Two liquids on a stage and the decanter, in the analytic Jacobian.}\label{sec:meshAnalyticJacobianTwoLiquids}
 A stage of the split set (\code{liquidPhases two;}) carries, beside $x$ and
@@ -39981,6 +39995,54 @@ iteration limit and a timeout, and it moves no number of a converged run.
 Measured 2026-11-30 on the 18 shipped \code{model fullMESH} cases: the window
 stopped none of them.
 
+\paragraph{The rung \code{reaction-off seed}: where the legacy Newton still runs, and why.}\label{sec:column-reaction-off-seed}
+A column's Newton runs the bounded contract by default (\code{newton bounded;}):
+an Armijo line search, every carried mole fraction in $[0,1]$, every stage
+temperature inside a window built from the saturation temperatures of the
+components fed, and a trial with a negative mole fraction or a non-positive
+$\gamma_i x_i$ in a reaction-equilibrium row refused.  One solve is taken out of
+that contract by the engine itself, and it carries a name so that it is seen.
+\emph{Scope, exactly:} the constant-molal phase~1 (reaction switched off) of a
+column whose dictionary carries a \code{reaction} block, under the default
+\code{newton bounded}; under \code{model simultaneous} and \code{model fullMESH}
+alike, because the full MESH is seeded by that phase.  That solve runs the
+\emph{legacy} Newton: the monotone line search, no bounds and no typical
+magnitudes, and no refusal of a negative mole fraction.  Everything after it ---
+phase~2 with the reaction on, the $K_a$ and catalyst continuations, the full
+MESH --- and every column without a \code{reaction} block run the bounded
+contract.  A case that declares \code{newton legacy;} (one shipped case, a sour-water
+stripper whose bounded search stalls) is legacy throughout by its own
+declaration, and the rung does not apply to it.
+
+\emph{Why it is kept.}  With the reaction off, a product that no feed carries
+sits exactly on $x_i=0$ on every stage.  That is a face of the box, and a rule
+that keeps the iterate inside the box shortens every step that points through
+the face.  Measured 2026-12-07 on the three shipped columns the rung serves,
+phase~1 run both ways from the same seed: on the methyl-acetate column
+(\code{column05}) the bounded search stops \emph{not converged} at
+$\|F\|=1.07$ after 70 iterations where the legacy search converges in 8
+($\|F\|=3.2\times10^{-11}$); on the two MTBE columns (\code{column19},
+\code{column20}) the bounded search converges, in 17 and 16 iterations against
+7 and 7.  In all three the phases that follow reach the same column (published
+profiles within $1.1\times10^{-10}$ relative on \code{column05}, within
+$10^{-11}$ on the other two), but on \code{column05} only from an unconverged
+seed and behind a solver warning.  Phase~1
+is only a seed --- its answer is never published --- so it takes the search that
+may step through the face, and phase~2, where the seeding of the quotient lifts
+every species off zero, takes the bounded contract.  The alternative, retiring
+the legacy search, would remove no code: the declared \code{newton legacy;} of
+the stripper needs the same search and the same clamped residual.
+
+\emph{How it is seen.}  At verbosity $\ge 1$ the run prints, each time the rung
+runs, a \code{[solver]} line that names the rung \code{reaction-off seed}, says
+that the column carries a \code{reaction} block, and states what the solve gives
+up (bounds, fraction refusals) and that it only seeds.  In the residual the
+contract is two switches of the solve's continuation state, not a mode of the
+equations: \emph{refuse a negative fraction} (off under \code{newton legacy;}
+and while this rung runs) and \emph{refuse a non-positive $\gamma x$ in the
+equilibrium row} (off under \code{newton legacy;}, where the row is clamped at
+$10^{-300}$).
+
 \paragraph{The four steps.}  With $z_i$ the feed composition (all feeds
 summed), $N$ stages numbered $j=0$ (top) to $N-1$ (bottom), and $P$ the
 column pressure:
@@ -40209,16 +40271,107 @@ and the decanter rows are algebraic (no time term), so the two liquids are at eq
 pseudo-time and the lever rule stays an identity; the steady Newton finishes from the march.  A
 one-liquid Newton that did not converge hands its best iterate to the tangent-plane test; when that
 test flags nothing, the decanter column is restarted from its heterogeneous profile (the three-phase
-vapour as liquid on the rectifying stages, blended to the feed stage).  A split set that leaves a
-stage pinned at $\beta\in\{0,1\}$ or misses an unstable stage is re-tested and re-seeded from the last iterate
-(set update, at most twenty rounds, each announced; a re-seeded split that cannot be polished stops
-the updates, is named, and leaves the set and the liquids of the last Newton that ran as the published state), and the five largest residual rows of a
+vapour as liquid on the rectifying stages, blended to the feed stage).  Which stages carry two liquids is decided by an outer policy
+(Section~\ref{sec:column-phase-policy}), and the five largest residual rows of a
 failed solve are named.  Limits, measured: with a whole-organic-layer reflux the stage liquids of a
 butanol or benzene column are one liquid (the gap lies on the aqueous side), so the combination is
 exercised on its acceptance and its unmoved numbers (\texttt{column26}), not on a split stage;
 the ethanol--water--benzene dehydration column did not converge at its first specifications,
 which were infeasible by balance (Section~\ref{sec:column-decanter}, design paragraph); designed by those
 balances it converges with every stage one liquid, so it does not exercise a split stage either.
+
+\subsection{Which stages carry two liquids: the outer phase policy}\label{sec:column-phase-policy}
+
+\paragraph{What it decides.}  A stage that carries two liquids has $n+1$ more unknowns than a one-liquid
+stage (the second liquid and the lever fraction $\beta$, Section~\ref{sec:column-two-liquid-stages}).
+Which stages those are is not a continuous quantity, so it is decided outside the Newton by a policy
+that treats the set of split stages $S$ as FROZEN for the whole of every Newton solve: the Newton, its
+line search and its Jacobian never see a set change.  An empty $S$ is the unpadded base problem, so a
+column with \code{liquidPhases two;} and no unstable stage IS the one-liquid column, number for number
+(\texttt{column31} publishes the same values with and without the line).  The policy is the same machine for the seed (constant molar overflow) and for
+the full MESH problem, \code{model simultaneous} and \code{model fullMESH}.
+
+\paragraph{The loop.}
+\begin{enumerate}
+\item Start with $S=\emptyset$ and solve the base problem by its ladder.  The budget is
+      \emph{eight} set changes for the whole column solve, one budget shared by the seed and the full MESH.
+\item \emph{Converged}: judge the state.  A liquid of a split stage that is itself unstable is
+      \emph{refused by name} (a third liquid, or a pair that is not the stable one; not built).  One-liquid
+      stages that must enter (next paragraph) all enter in the same round.  Nothing asked: the run is
+      \emph{accepted}.
+\item \emph{Not converged}: the pinned exit (below); when no stage may leave, the run fails as
+      \emph{not converged}, with the diagnosis (Section~\ref{sec:column-diagnosis}) on the real layout and
+      the last converged set named.
+\item The new set and its start vector are compared with every earlier round; a round whose set \emph{and}
+      start vector (max-norm difference below $10^{-10}$ of the unknown's scale) equal an earlier
+      round's would repeat that solve and fails by name.  When the budget is spent the run fails by name,
+      listing the stages still changing.
+\item Solve again with the new set frozen.
+\end{enumerate}
+
+\paragraph{Entry.}  A one-liquid stage is tested on its overall $x_j$, $T_j$ by Michelsen's
+tangent-plane distance (Section~\ref{sec:column-liquid-stability}).  \emph{Unstable}
+($tm<-10^{-3}$) enters when a split of it can be polished.  \emph{Marginal} (between $-10^{-3}$
+and $-10^{-8}$) enters only if confirmed: the polished pair must differ by more than $10^{-3}$ in some
+mole fraction; otherwise the stage stays one liquid and is announced as marginal.  $\beta$ and the gap are
+read from the POLISHED pair, never from the seed.  A stage that no candidate polishes does not enter that
+round (announced); if none of the round's stages could be initialised the solve fails by name.  The
+thresholds are the tangent-plane test's own: $10^{-3}$ is the tolerance below which a missing liquid is
+declared (\texttt{ColumnLiquidStability.cpp}), $10^{-8}$ is four orders above the round-off of the
+distance, $10^{-3}$ in mole fraction is the distinction between a phase and the trivial point
+(\texttt{solver/StabilityTest.H}).
+
+\paragraph{The pinned exit.}  A stage leaves the set under ONE rule, tied to the entry test: it leaves
+only when the tangent-plane test on its overall composition is not unstable.  The vanishing of a liquid is
+seen on a stalled Newton, not a converged one (the lever fraction is bounded in $(0,1)$ and a vanishing
+phase drives the iterate into the bound).  So, on a solve that did not converge, each split stage with
+$\min(\beta,1-\beta)<10^{-4}$ is tested on its overall $x$ and the ones not unstable leave
+($x^{II}:=x$, $\beta:=0$).  This is a MOVE made on an unconverged iterate, and it says so; acceptance
+still needs a converged, stable round.  A converged split stage with an interior $\beta$ never leaves.
+Because entry and exit read the same number, the chatter (enter on $tm<-10^{-3}$ with a tiny fraction,
+leave on a fraction threshold, enter again) cannot occur.
+
+\paragraph{One bit of memory.}  A stage that left by the pinned exit does not re-enter on a
+\emph{marginal} verdict in the same column solve (it re-enters on unstable).  Without it a marginal stage
+that the Newton pins would enter and leave for ever.  This is derived, not shown by a case, and is the only
+memory the policy keeps.
+
+\paragraph{Seed to full MESH: the hand-off.}  The full MESH is the rigorous answer and the seed is its
+start; the seed's outcome decides what the full MESH starts from (an unconverged split state is never
+handed over):
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+the seed ended & the full MESH starts from\\
+\midrule
+accepted & the seed's accepted state and its set (not announced)\\
+anything else, some round converged & the last converged round's state and set (announced)\\
+anything else, no round converged & the seed's one-liquid iterate, empty set (announced)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The full MESH then runs the same loop, with what is left of the budget and at least one set change; its
+verdict is the published one, and \texttt{columnLiquidStability::check} prints it and does not re-derive it.
+
+\paragraph{What is claimed.}  \emph{No uniqueness.}  An accepted run is ``one stable solution found from
+this start''; the policy does not claim that another state does not exist at the same specification
+(Section~\ref{sec:column-liquid-stability}).  Not built, and refused or failed by name where a case could
+reach them: a third liquid, a halving of a set change, collapse handling, a neighbour label rule.  The
+reboiler or the stage above it splitting is refused by name where it would otherwise be accepted.
+
+\paragraph{The counts line.}  A run in which at least one round carried a non-empty set prints the
+constants and one line per round (set, converged or not, residual evaluations, the change) and a counts
+line: solves, set changes, rounds ended by the pinned exit, solves that failed with a pinned stage that
+could not leave, budgets exhausted.  The last three are the trigger by which a later complementarity
+formulation of the active set (candidate C550) would be reopened: it is built only if shipped cases show
+them non-zero.  The slice that put the policy on the full MESH found no shipped case that walks the pinned exit.
+
+\paragraph{A measured limit.}  The Mueller--Marquardt laboratory column (\texttt{column31}, three
+components, decanter outside the column) reproduces the low-purity state (SS2) with no stage split.  From
+the measured high-purity profile (SS1) as a declared start, stage 2 is unstable as one liquid ($tm=-0.011$),
+the policy splits stages 1 and 2, and the Newton on that set stalls: reported as not converged, last converged
+set empty.  SS1 is not reached by this model from that start; nothing is claimed about whether it exists in
+it.
 
 % ---------------------------------------------------------------------
 \section{The enthalpy-concentration diagram and the Ponchon-Savarit

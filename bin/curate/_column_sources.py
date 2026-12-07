@@ -30,6 +30,14 @@ COLUMN_FILES = [
     "ColumnWangHenke.cpp",
     "ColumnHydraulicsPass.cpp",
     "ColumnTotalReflux.cpp",
+    # C566 S4a-S10: the bodies that left DistillationColumn.cpp (definitions only;
+    # their headers hold declarations a text regex would count twice)
+    "ColumnSpec.cpp",
+    "ColumnLayout.cpp",
+    "ColumnResidual.cpp",
+    "ColumnLadder.cpp",
+    "ColumnJacobian.cpp",
+    "ColumnPublish.cpp",     # C566 S16: the publication half of solveSimultaneous
 ]
 
 

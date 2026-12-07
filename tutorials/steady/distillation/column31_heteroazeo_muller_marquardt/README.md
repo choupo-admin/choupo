@@ -2,7 +2,7 @@
 
 **A measured heterogeneous azeotropic column: ethanol / water / cyclohexane,
 8 trays, decanter, one specification with two steady states. This case is the
-low-purity state (SS2); the engine refuses the high-purity one (SS1) by name.**
+low-purity state (SS2); the high-purity one (SS1) is not reached from the start tried.**
 
 Source: D. Müller, W. Marquardt, "Experimental Verification of Multiple Steady
 States in Heterogeneous Azeotropic Distillation", *Ind. Eng. Chem. Res.* **36**
@@ -96,20 +96,34 @@ Closures printed by the run: mass 100.000 %, worst element 0.0008 %,
 plant-boundary first law residual 5e-7 kW. Recycle: 104 Wegstein iterations.
 Reboiler 285.0 W; bottoms 0.733e-3 mol/s at 351.17 K.
 
-## SS1: refused by name
+## SS1: not reached, and why (re-run 2026-12-07 on the phase policy)
 
-Started from the measured SS1 profile, the one-liquid column converges with
-an overhead of 0.364 / 0.105 / 0.531 at 334.98 K (measured tray 1: 0.362 /
-0.111 / 0.527) and is then refused: the liquid on the top trays is unstable
-as one liquid (tangent-plane distance -0.004 to -0.009). Under
-`liquidPhases two;` the column carries the stages its first test flags, and
-the next tray down then fails the same test; the run stops there. With this
-activity model the two-liquid region reaches at least three trays, and the
-engine does not grow the split set far enough. Scratch runs, not pinned;
-the finding is recorded in the hand-back of C563.
+The case declares `liquidPhases two;`, so the column's outer phase policy
+(Theory Guide, "The column phase policy") tests every stage liquid. On SS2 it
+finds no unstable stage, the set stays empty, the verdict is ACCEPTED and every
+published number equals the run without the line.
 
-So the multiplicity itself is not shown by this case: one of the paper's two
-states is reproduced, the other is refused with its reason.
+SS1 was tried from a declared start: the measured SS1 vapour profile of Table 2
+(p. 5416) as the stage compositions (`0/internalStates/column31`) and as the
+tear guess. Scratch runs, not pinned:
+
+- without `liquidPhases two;` the column is refused by name: stage 2 is
+  unstable as one liquid (tm -0.011), its second liquid ethanol 0.11,
+  water 0.007, cyclohexane 0.88;
+- with `liquidPhases two;` the policy enters stage 2 (tm -0.011), then stages 1
+  and 2 (tm -0.0041, -0.0142); the Newton on that set stalls at |F| 2.5e-2
+  (best |F| 0.02566 -> 0.02524 in five iterations; stage 1 beta 0.044, stage 2
+  beta 0.345, both genuine splits) and the run ends 'not converged', last
+  converged set {}. Entry of the policy is `unstable` only; no stage was pinned
+  so the exit rule never acted;
+- the distillate fraction (0.04637 of the aqueous layer, calibrated on SS2) is
+  not the paper's 78 mL/h on SS1, where the aqueous layer is a smaller part of
+  the condensate; a fraction of 0.15 converged, but to a one-liquid state
+  (bottoms ethanol 0.907), which is another operating point, not SS1.
+
+So the multiplicity is still not shown: one measured state is reproduced and
+the other is not reached. No claim is made that SS1 does not exist in this
+model: one start was tried, and the policy claims no uniqueness either way.
 
 ## What it does not claim
 

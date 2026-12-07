@@ -291,6 +291,8 @@ Result split(const ThermoPackage& column, const Spec& spec, scalar P_Pa,
     if (!r.split)
     {
         r.xReflux = z;           // one liquid: a total condenser
+        r.feasible = false;      // no layer to return (the column words it by the declared mode)
+        r.why = "the condensate is one liquid at the decanter T";
         return r;
     }
 
@@ -306,6 +308,14 @@ Result split(const ThermoPackage& column, const Spec& spec, scalar P_Pa,
         r.aW = wholeShare(spec, Lr / (C - Lr), r.wOrg);
         for (std::size_t i = 0; i < z.size(); ++i)
             r.xReflux[i] = r.aW * xW[i] + (1.0 - r.aW) * xS[i];
+        //  THE ONE HOME OF THE TEST (C566 S13b): the declared layer can supply the reflux flow
+        //  when the whole share it implies is at most 1.  The column reads it and refuses only
+        //  on a converged state.
+        if (spec.mode == Spec::SplitMode::product && r.aW > 1.0 + 1.0e-9)
+        {
+            r.feasible = false;
+            r.why = "the declared product is larger than the layer the condensate makes";
+        }
     }
     return r;
 }

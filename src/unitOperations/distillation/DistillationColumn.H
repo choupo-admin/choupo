@@ -90,6 +90,7 @@ Description
 
 #pragma once
 
+#include "solver/StabilityTest.H"
 #include "core/Dictionary.H"
 #include "thermo/ThermoPackage.H"
 #include "unitOperations/UnitOperation.H"
@@ -102,6 +103,8 @@ Description
 #include <vector>
 
 namespace Choupo {
+
+namespace columnPublish { struct In; }
 
 class DistillationColumn : public UnitOperation
 {
@@ -213,6 +216,10 @@ private:
     int solveSimultaneous(const DictPtr& dict,
                           const ThermoPackage& thermo,
                           int verbosity);
+
+    //  C566 S16: the publication half of solveSimultaneous (ColumnPublish.cpp).
+    int publishSimultaneous(const DictPtr& dict, const ThermoPackage& thermo,
+                            int verbosity, const columnPublish::In& in);
 
     //  A DISTILLATE SPECIFIED BY RECOVERY RATHER THAN BY RATE.
     //
@@ -327,6 +334,9 @@ private:
     sVector                        subcoolWarmT_;
     std::vector<sVector>           subcoolWarmX_;
     UnitProfile                    profile_;
+    //  The phase policy's last verdict per stage on the state it ACCEPTED (liquidPhases two; C566
+    //  S12): the published stage-stability verdict.  Empty when no policy accepted this solve.
+    std::vector<solver::StabilityResult> phaseVerdict_;
     ColumnParts                    parts_;       // C589; reset at the head of solve()
     //  THE REBOILER IS THE REMAINDER OF THE FIRST LAW (DEV.md 4c C174):
     //  `Q_reboiler_kW = dH - Q_condenser`, so the column's closure verifies

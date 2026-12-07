@@ -602,4 +602,12 @@ std::string render(const Verdict& v, const std::string& unit)
     return o.str();
 }
 
+std::string decanterEvidence(const std::string& unit, const std::string& observation)
+{
+    return "  [diagnosis] column '" + unit + "': the decanter, read at the last iterate of a solve that did NOT"
+           " converge, observes: " + observation + "  This is EVIDENCE for the verdict above, not a refusal of"
+           " the specification: an iterate that has not converged is not the state the declared product"
+           " would be judged on (a refusal is issued only on a converged state).\n";
+}
+
 } // namespace Choupo::columnDiagnosis
