@@ -490,9 +490,10 @@ int DistillationColumn::solveModel(const DictPtr& dict,
                       " this column declare `murphreeEfficiency <E>;` where the"
                       " model reads it.");
 
-    //  C587 S-B3a1: reflux and feed shares are built in the CMO MESH (`model simultaneous;`)
-    //  only; every other method would read the column as if the reflux returned to stage 1.
-    if (method != "simultaneous")
+    //  C587 S-B3a1/S-B3a2: reflux and feed shares are built in the CMO MESH (`model
+    //  simultaneous;`) and the full MESH (`model fullMESH;`) only; every other method would
+    //  read the column as if the reflux returned to stage 1.
+    if (method != "simultaneous" && method != "fullMESH")
     {
         bool shares = operDict->found("refluxReturn");
         if (operDict->found("feeds"))
@@ -501,7 +502,7 @@ int DistillationColumn::solveModel(const DictPtr& dict,
         if (shares)
             throw std::runtime_error("DistillationColumn '" + dict->name() + "': reflux or feed"
                 " shares (`refluxReturn`, a feed's `stages`) are solved by `model simultaneous;`"
-                " only (shares: simultaneous only until S-B3a2); this column runs `model "
+                " and `model fullMESH;` only; this column runs `model "
                 + method + ";`.");
     }
     //  A recovery specification wraps whichever method is selected (DistillationColumn.H).
@@ -3560,7 +3561,10 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         //  The linear solve stays the dense Gauss elimination (settled
         //  contract of 2026-08-25): the matrix is the dense builder's own,
         //  entry for entry, so the iterates are the same doubles.
-        const bool fullBlockTri = (mU == N * mv) && !reactive && !kinetic && !murphreeMesh;
+        //  C587 S-B3a2: with reflux shares every receiving stage's rows read stage 1's vapour
+        //  (and the reflux's bubble point), so the structure is not block-tridiagonal: dense.
+        const bool fullBlockTri = (mU == N * mv) && !reactive && !kinetic && !murphreeMesh
+                                  && !refluxShare;
         if (fullBlockTri)
         {
             optsF.blockTri.nBlocks = N;  optsF.blockTri.blockSize = mv;
@@ -3832,7 +3836,8 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                   " once per unit per run)" : " on the first iteration";
             if (!fullBlockTri)
                 std::cout << "  [solver] full-MESH Jacobian by DENSE finite differences ("
-                          << (murphreeMesh ? "a Murphree efficiency couples every tray below"
+                          << (refluxShare ? "reflux shares: every receiving stage reads stage 1's vapour"
+                              : murphreeMesh ? "a Murphree efficiency couples every tray below"
                               : (reactive || kinetic) ? "the reaction's extents reach the bottoms row"
                               : decant ? "the decanter's unknowns ride beyond the stage blocks"
                               : "the distillate is an unknown beyond the stage blocks")
@@ -3960,7 +3965,17 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         decSpec, decSeed, hs, operDict,
         applyMurphree, lnKaAt, rateAt, decanterReflux,
         res.converged, res.iterations, res.residual};
-    return publishSimultaneous(dict, thermo, verbosity, pubIn);
+    const int published = publishSimultaneous(dict, thermo, verbosity, pubIn);
+    //  C587 S-B3a2: the active stage count N - sum_k k c_k (k 0-based from stage 1, reboiler
+    //  included; Kraemer et al. 2009 eq. 12), published ONLY when reflux shares are declared,
+    //  so no ordinary column's KPI set moves.
+    if (refluxShare)
+    {
+        scalar kMean = 0.0;
+        for (std::size_t j = 0; j < N; ++j) kMean += static_cast<scalar>(j) * (*refluxShare)[j];
+        kpis_["nStagesActive"] = static_cast<scalar>(N) - kMean;
+    }
+    return published;
 }
 
 

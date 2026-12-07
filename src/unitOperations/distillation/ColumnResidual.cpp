@@ -414,12 +414,29 @@ sVector residualFullWith(const columnState::FullEval& fe, const sVector& w,
     for (std::size_t j = 0; j < N; ++j) xiSum += xiOf(j);
     const scalar BfF = specBoil ? Bspec
         : (totFeed + sumNuAll*xiSum - Dd - totDrawF);
+    //  C587 S-B3a2: the reflux returned by shares (total condenser, no decanter: ColumnSpec.cpp
+    //  refuses the rest).  Its enthalpy hR = hL(yD, Treflux) is priced ONCE per trial, with the
+    //  same inner bubble point the stage-1 energy row uses below; absent shares, nothing here runs.
+    const sVector* cShare = ev.refluxShare;
+    scalar hRShare = 0.0;
+    if (cShare)
+    {
+        sVector yD = ys[0];
+        { scalar sy0 = 0.0; for (auto v : yD) sy0 += v;
+          if (sy0 > 0.0) for (auto& v : yD) v /= sy0; }
+        bool refluxOk = true;
+        const scalar Treflux = bubbleTWithItsVapour(thermo, yD, P, Ts[0], 1.0e-12, &refluxOk);
+        if (!refluxOk)
+            throw InfeasibleTrial("DistillationColumn: the reflux bubble point (total condenser)"
+                " did not converge on this MESH trial");
+        hRShare = hL(yD, Treflux);
+    }
     for (std::size_t j = 0; j < N; ++j) {
         const scalar xij = xiOf(j);
         for (std::size_t i = 0; i + 1 < n; ++i) {        // component balances
             const scalar m = componentBalance(j, N, i, Ls, Vs, Dd, Ls[N-1], Udraw, Wdraw, Ffeed, zfeed,
                                               xs, ys, RtF*Dd, decant ? &dtF.xReflux : nullptr,
-                                              xij != 0.0, nu[i], xij);
+                                              xij != 0.0, nu[i], xij, cShare);
             g[j*mv + i] = m * balanceScale;
         }
         scalar sy = 0.0; for (std::size_t i = 0; i < n; ++i) sy += ys[j][i];
@@ -431,6 +448,10 @@ sVector residualFullWith(const columnState::FullEval& fe, const sVector& w,
         else if (j == N-1)
             g[j*mv + n] = (Vs[N-1] + Ls[N-1] + Udraw[N-1] + Wdraw[N-1]
                         - Ls[N-2] - Ffeed[N-1] - sumNuAll*xij) * balanceScale;
+        else if (cShare)                                  // C587: stage j receives c_j R D
+            g[j*mv + n] = (Ls[j] + Vs[j] + Udraw[j] + Wdraw[j]
+                        - Ls[j-1] - Vs[j+1] - Ffeed[j] - sumNuAll*xij
+                        - (*cShare)[j]*RtF*Dd) * balanceScale;
         else
             g[j*mv + n] = (Ls[j] + Vs[j] + Udraw[j] + Wdraw[j]
                         - Ls[j-1] - Vs[j+1] - Ffeed[j] - sumNuAll*xij) * balanceScale;
@@ -464,6 +485,12 @@ sVector residualFullWith(const columnState::FullEval& fe, const sVector& w,
                       RtF*Dd*columnInternal::refluxEnthalpy(hs, dtF.xReflux, decSpec.T) + Vs[1]*hVs(1)
                     - Ls[0]*hLs(0) - Vs[0]*hVs(0));
             }
+            else if (cShare)       //  C587 S-B3a2: stage 1 keeps c_1 of the reflux
+            {
+                g[j*mv + n+1] = energyScale * (
+                      (*cShare)[0]*RtF*Dd*hRShare + Vs[1]*hVs(1)
+                    - Ls[0]*hLs(0) - Vs[0]*hVs(0));
+            }
             else
             {
             //  C245 3c: the reflux temperature is an INNER bubble
@@ -487,6 +514,11 @@ sVector residualFullWith(const columnState::FullEval& fe, const sVector& w,
         }
         else if (j == N-1)
             g[j*mv + n+1] = (Ls[N-1] - BfF) * balanceScale; // bottoms spec
+        else if (cShare)                                   // C587: + c_j R D hR
+            g[j*mv + n+1] = energyScale * (
+                  Ls[j-1]*hLs(j-1) + Vs[j+1]*hVs(j+1)
+                + stageFeedEnthalpy[j] + (*cShare)[j]*RtF*Dd*hRShare
+                - (Ls[j]+Udraw[j])*hLs(j) - (Vs[j]+Wdraw[j])*hVs(j));
         else {                                             // ENERGY balance (enthalpy residual)
             g[j*mv + n+1] = energyScale * (
                   Ls[j-1]*hLs(j-1) + Vs[j+1]*hVs(j+1)

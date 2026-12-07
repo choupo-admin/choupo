@@ -34,11 +34,24 @@ License
 #include "thermo/reaction/Reaction.H"
 #include "thermo/reaction/ReactionRate.H"
 #include <cmath>
+#include <cstdio>
 #include <functional>
 #include <limits>
 #include <map>
 #include <memory>
 #include <stdexcept>
+
+namespace
+{
+//  C587: a stage or a share in a refusal sentence, as the author typed it (16, 1.5, 0.7),
+//  never std::to_string's six fixed decimals; 15 significant digits, enough to show a sum 1e-12 off 1.
+std::string shareNum(double v)
+{
+    char b[40];
+    std::snprintf(b, sizeof b, "%.15g", v);
+    return b;
+}
+} // namespace
 
 namespace Choupo
 {
@@ -296,20 +309,20 @@ ColumnSpec readColumnSpec(const DictPtr& dict, const ThermoPackage& thermo, int 
             const std::size_t st = static_cast<std::size_t>(sr);
             if (!(sr >= 1.0) || st > N || static_cast<scalar>(st) != sr)
                 throw std::runtime_error("DistillationColumn '" + dict->name() + "': " + what
-                    + ": a `stages` entry names stage " + std::to_string(sr) + ", outside 1.."
+                    + ": a `stages` entry names stage " + shareNum(sr) + ", outside 1.."
                     + std::to_string(N) + ".");
             if (st == 1) refuseStageOneTerm(dict->name(), what, kStageOneFeedRemedy);
             if (!(phi >= 0.0 && phi <= 1.0))
                 throw std::runtime_error("DistillationColumn '" + dict->name() + "': " + what
                     + ": a feed share must lie in [0, 1]; stage " + std::to_string(st)
-                    + " declares " + std::to_string(phi) + ".");
+                    + " declares " + shareNum(phi) + ".");
             sum += phi;
             sp.emplace_back(st - 1, phi);
         }
         if (sp.empty() || !(std::abs(sum - 1.0) <= 1.0e-12))
             throw std::runtime_error("DistillationColumn '" + dict->name() + "': " + what
                 + ": the feed shares must sum to 1 (within 1e-12); they sum to "
-                + std::to_string(sum) + ".");
+                + shareNum(sum) + ".");
         feedSplit = true;
         return sp;
     };
@@ -458,8 +471,8 @@ ColumnSpec readColumnSpec(const DictPtr& dict, const ThermoPackage& thermo, int 
 
     //  C587 S-B3a1: THE REFLUX RETURNED BY SHARES, `refluxReturn ( { stage <k>; share <c>; } ... )`.
     //  The stages above the topmost share receive no liquid (dry); the CMO phase only, on the
-    //  plain (refluxRatio, distillateRate) total-condenser column, until each combination below
-    //  is built and tested (S-B3a2 lifts `model fullMESH`).
+    //  plain (refluxRatio, distillateRate) total-condenser column, CMO and full MESH alike
+    //  (S-B3a2), until each combination refused below is built and tested.
     std::vector<scalar> refluxShare;
     if (operDict->found("refluxReturn"))
     {
@@ -472,20 +485,20 @@ ColumnSpec readColumnSpec(const DictPtr& dict, const ThermoPackage& thermo, int 
             const scalar c = e->lookupScalar("share");
             const std::size_t st = static_cast<std::size_t>(sr);
             if (!(sr >= 1.0) || st > N || static_cast<scalar>(st) != sr)
-                throw std::runtime_error(u + " names stage " + std::to_string(sr)
+                throw std::runtime_error(u + " names stage " + shareNum(sr)
                     + ", outside 1.." + std::to_string(N) + ".");
             if (st == N)
                 throw std::runtime_error(u + " puts a share on stage " + std::to_string(N)
                     + ", the reboiler: the reflux is returned to a tray, never to the reboiler.");
             if (!(c >= 0.0 && c <= 1.0))
                 throw std::runtime_error(u + ": a reflux share must lie in [0, 1]; stage "
-                    + std::to_string(st) + " declares " + std::to_string(c) + ".");
+                    + std::to_string(st) + " declares " + shareNum(c) + ".");
             refluxShare[st - 1] += c;
             sum += c;
         }
         if (!(std::abs(sum - 1.0) <= 1.0e-12))
             throw std::runtime_error(u + ": the reflux shares must sum to 1 (within 1e-12);"
-                " they sum to " + std::to_string(sum) + ".");
+                " they sum to " + shareNum(sum) + ".");
     }
     if (!refluxShare.empty() || feedSplit)
     {
@@ -493,10 +506,9 @@ ColumnSpec readColumnSpec(const DictPtr& dict, const ThermoPackage& thermo, int 
             " (`refluxReturn`, a feed's `stages`)";
         auto refuse = [&](bool bad, const std::string& with) {
             if (bad) throw std::runtime_error(u + " are not combined with " + with
-                + " yet (C587 S-B3a1: the plain total-condenser column, `model simultaneous;`,"
-                  " specified by `refluxRatio` and `distillateRate`).");
+                + " yet (C587 S-B3: the plain total-condenser column, `model simultaneous;` or"
+                  " `model fullMESH;`, specified by `refluxRatio` and `distillateRate`).");
         };
-        refuse(fullMeshWord, "`model fullMESH;` (shares: simultaneous only until S-B3a2)");
         refuse(partialCond, "a partial condenser");
         refuse(decant, "a decanter");
         refuse(specBoil, "`bottomsRate` / `boilupRatio`");

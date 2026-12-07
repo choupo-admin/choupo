@@ -136,8 +136,8 @@ struct ColumnEval
     std::function<scalar(const sVector&, scalar, const sVector&)> rateAt;
 
     //  C587 S-B3a1: the reflux shares c_j (size N, c_{N-1} = 0, sum 1), read-only; nullptr =
-    //  the whole reflux on stage 1, every site bit for bit as before.  The CMO rows only: the
-    //  full MESH's rows take them in S-B3a2.
+    //  the whole reflux on stage 1, every site bit for bit as before.  Read by the CMO rows
+    //  (S-B3a1) and the full MESH's component, total and energy rows (S-B3a2).
     const std::vector<scalar>*    refluxShare = nullptr;
 };
 
