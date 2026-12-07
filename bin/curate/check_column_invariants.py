@@ -54,7 +54,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gatekit  # noqa: E402
 import _column_invariant_i1 as i1  # noqa: E402
 
-SCAN_ROOTS = ("src/unitOperations/distillation",)
+SCAN_ROOTS = ("src", "tutorials/steady/distillation")   # runs the built binary: every source can move its answer
 D = "tutorials/steady/distillation/"
 C20, C26, C27 = D + "column20_mtbe_kinetic_mesh", D + "column26_butanol_water_decanter", D + "column27_murphree_fullMESH"
 I1_CASES = [D + "column02_simultaneous", D + "column06_fullMESH", D + "column26_butanol_water_decanter",
