@@ -13,7 +13,7 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  filterCycle -- the arithmetic of "When do I open the press?" (C511).
+  filterCycle -- the arithmetic of the chapter "Cake filtration: the filter-press cycle" (C511).
 
   THE ENGINE OWNS THE PHYSICS.  CakeFilter (src/unitOperations/solids/
   CakeFilter.cpp) computes, for a plate-and-frame press (model batchPress):
@@ -32,8 +32,8 @@
   + B), so t_w = (w/f) V (K_p V + B) -- a V^2 term and a V term like the
   filtration's own.  Both fold into a quadratic t_c = a V^2 + b V + t_d with
       a = (1/2 + w/f) K_p        b = (1 + w/f) B,
-  and dR/dV = 0 gives a V*^2 = t_d.  The page's curve is held to the
-  engine's own runs: live dots on the page, and filterCycle.test.ts.
+  and dR/dV = 0 gives a V*^2 = t_d.  The chapter's curve is held to the
+  engine's own runs: live dots in the figure, and filterPressCycle.test.ts.
 
   Pure and dependency-free, so the node test runner imports it.
 \*---------------------------------------------------------------------------*/
@@ -47,6 +47,28 @@ export interface PressFacts {
   /** w / f: the wash volume as a fraction of the filtrate, divided by the
    *  wash flow's share of the final filtration rate.  0 means no washing. */
   washOverFactor: number;
+}
+
+/** The printed answers of Geankoplis, Hersel and Lepek (5th ed.) Examples 24.2-1 to
+ *  24.2-3, as the golden `expected` of tutorials/steady/solids/filter02_caco3_pressWashing
+ *  records them in its anchor rows (kpi press Kp_s_m6, B_s_m3, filtrationTime_s,
+ *  washTime_s, cycleTime_s): ONE home for the typed literals.  The viscosity is the
+ *  book's, quoted in the header of the same golden file. */
+export const BOOK = {
+  Kp_s_m6: 37.93, B_s_m3: 16.10, filtrationTime_s: 269.7, washTime_s: 194.0,
+  cycleTime_s: 1663.8, mu_Pa_s: 8.937e-4,
+} as const;
+
+/** The path factor f of the wash, from the case's `washFlowPath`: 1 for
+ *  `sameAsFiltrate` (a leaf filter), 1/4 for `throughWashing` (a plate-and-frame
+ *  press); null for any other word.  CakeFilter::solve. */
+export const washPathFactor = (word: string | null | undefined): number | null =>
+  word === "sameAsFiltrate" ? 1 : word === "throughWashing" ? 0.25 : null;
+
+/** The word of `washFlowPath` as a flowsheetDict writes it; null when absent. */
+export function declaredWashPath(raw: string | undefined): string | null {
+  const m = raw ? /^\s*washFlowPath\s+([A-Za-z]+)\s*;/m.exec(raw) : null;
+  return m ? m[1]! : null;
 }
 
 /** t_f(V) = K_p V^2 / 2 + B V, s (eq. 24.2-17). */
@@ -113,7 +135,7 @@ export function band(p: PressFacts, tDead: number, share: number): { lo: number;
   return { lo: (-c - disc) / (2 * a), hi: (-c + disc) / (2 * a) };
 }
 
-/** The presses needed to pass a filtrate flow Q_f: Q_f t_c / V (CakeFilter.cpp:406). */
+/** The presses needed to pass a filtrate flow Q_f: Q_f t_c / V (CakeFilter::solve). */
 export const pressesFor = (Qf: number, V: number, tc: number): number => (Qf * tc) / V;
 
 /** What a run's KPI block gives, as the facts above.  `washOverFactor` is

@@ -210,7 +210,7 @@ export function FluidisationLabTab(): JSX.Element {
           <Text fw={700} size="lg">This laboratory link does not read</Text>
           <Text size="sm">{parsed.refused}.</Text>
           <Text size="sm" c="dimmed">
-            Open the laboratory again from the fluidised-beds page (Methods, the button
+            The laboratory opens from the fluidised-beds chapter (Methods, the button
             &quot;Open the laboratory&quot;), or use the bare link <code>?fluidlab=1</code> for the
             three default columns.
           </Text>
@@ -317,7 +317,7 @@ function Lab({ initial }: { initial: LabSetup }): JSX.Element {
   };
   const kindData = (c: LabColumnSpec): { value: string; label: string }[] => [
     ...PARTICLES.map((p) => ({ value: p.id, label: p.label })),
-    ...(c.kind === "own" ? [{ value: "own", label: `your particle, ${c.d_um} µm, ${c.rhoP} kg/m³` }] : []),
+    ...(c.kind === "own" ? [{ value: "own", label: `declared particle, ${c.d_um} µm, ${c.rhoP} kg/m³` }] : []),
   ];
   const chooseKind = (k: number, id: string): void => {
     const x = PARTICLES.find((p) => p.id === id);
@@ -344,9 +344,10 @@ function Lab({ initial }: { initial: LabSetup }): JSX.Element {
         <Box>
           <Title order={3}>Fluidisation laboratory</Title>
           <Text size="sm" c="dimmed" mt={4}>
-            Turn up the gas, watch what each bed does and read the instruments; record your
-            readings, and from your own points find the velocity at which each bed fluidises and
-            the one at which it is carried away.  Then compare with what the page computes.
+            Each column shows the bed at the gas velocity set below, with its instruments.  Readings
+            are recorded in the notebook, and the velocity at which each bed fluidises and the one at
+            which it is carried away are read off the recorded points and compared with the computed
+            values.
           </Text>
         </Box>
 
@@ -354,7 +355,7 @@ function Lab({ initial }: { initial: LabSetup }): JSX.Element {
           <Text size="sm">
             No particle is simulated: the dots are a drawing.  The bed height, the voids (their
             size at each height, how fast they rise and how many there are), the pressure drop and
-            the regime are computed, by the fluidised-beds page&apos;s own arithmetic, in your browser;
+            the regime are computed, by the arithmetic of the fluidised-beds chapter, in the browser;
             the engine has no fluidised bed.  The number and the size of the dots, the way each
             one moves, where a void appears across the column and how fast a column empties are
             not to scale and not computed.  The column itself is drawn to scale: the same metres
@@ -363,7 +364,7 @@ function Lab({ initial }: { initial: LabSetup }): JSX.Element {
         </Alert>
 
         <Panel title="the gas, shared by every column" origin="assumption"
-          originNote="the gas and the column are the ones the page was set to when you opened this tab; the velocity is yours">
+          originNote="the gas and the column are those set in the chapter when this tab was opened; the velocity is set here">
           <Text size="sm">
             {gasLabel} at {fmt(setup.T_C, 4)} °C and {fmt(setup.P_bar, 5)} bar, ρ_g = {fmt(gas.rhoG)} kg/m³
             (ideal gas), μ = {fmt(setup.mu_uPas, 4)} µPa s.  Each column is {fmt(setup.Dt, 3)} m wide,
@@ -392,7 +393,7 @@ function Lab({ initial }: { initial: LabSetup }): JSX.Element {
           </Group>
           {reduced && (
             <Text size="xs" c="dimmed">
-              Your system asks for reduced motion: the columns are drawn as still frames with the
+              Reduced motion is requested by the system: the columns are drawn as still frames with the
               same computed numbers, and a column above its particles&apos; terminal velocity is shown
               already empty.
             </Text>
@@ -410,7 +411,7 @@ function Lab({ initial }: { initial: LabSetup }): JSX.Element {
               ) : (
                 <>
                   <Text size="xs" mt={4}>
-                    {st.spec.d_um} µm, {st.spec.rhoP} kg/m³: <b>group {st.group}</b> (the page&apos;s map)
+                    {st.spec.d_um} µm, {st.spec.rhoP} kg/m³: <b>group {st.group}</b> (the chapter&apos;s map)
                   </Text>
                   <ColumnCanvas st={st} k={k} canvases={canvases} timeRef={timeRef} reduced={reduced} />
                   <Instruments st={st} revealed={nb.shownMf[k] ?? false} revealedOut={nb.shownOut[k] ?? false} />
@@ -453,10 +454,10 @@ export const NOT_SHOWN: readonly string[] = [
   "channelling, and the plug a cohesive powder lifts as",
   "slugging in a narrow column (a computed bubble wider than the column is drawn across it and flagged, never modelled)",
   "a mixed bed: several kinds of particle in one column, their segregation and the mixture's own minimum fluidisation velocity",
-  "the structure of the turbulent and transport regimes: the page computes no bed height or voids of its own there",
-  "how fast particles are carried out: the page computes no elutriation rate",
+  "the structure of the turbulent and transport regimes: the chapter computes no bed height or voids of its own there",
+  "how fast particles are carried out: the chapter computes no elutriation rate",
   "the distributor's own pressure drop, the wall's friction and the jets above the orifices",
-  "anything the page's arithmetic does not compute",
+  "anything the chapter's arithmetic does not compute",
 ];
 
 function Instruments({ st, revealed, revealedOut }: { st: ColumnState; revealed: boolean; revealedOut: boolean }): JSX.Element {
@@ -465,8 +466,8 @@ function Instruments({ st, revealed, revealedOut }: { st: ColumnState; revealed:
     ["ΔP", st.phase === "empty" ? "0 kPa" : `${fmt(st.dP / 1000, 4)} kPa`],
     ["bed height", st.H === null ? "not computed" : `${fmt(st.H, 4)} m${st.Hfrom === "two-phase bed, outside its regime" ? " (dashed: outside its regime)" : ""}`],
     ["regime", st.phase === "empty" ? "column empty" : st.regime],
-    ["u/u_mf", revealed ? fmt(st.u / st.mf.u, 4) : "after your prediction"],
-    ["u_t", revealedOut ? fmtU(st.term.u) : "after your prediction"],
+    ["u/u_mf", revealed ? fmt(st.u / st.mf.u, 4) : "shown after the comparison"],
+    ["u_t", revealedOut ? fmtU(st.term.u) : "shown after the comparison"],
   ];
   if (st.phase === "bubbling" && top && st.bubbleBed) {
     rows.push(["d_b at the top", `${fmt(top.db * 100, 3)} cm`]);
@@ -507,14 +508,14 @@ function NotebookPanel({ states, setup, nb, setNb }: {
   const setAt = <K extends "guessMf" | "guessOut" | "shownMf" | "shownOut">(key: K, k: number, v: Notebook[K][number]): void =>
     setNb((b) => ({ ...b, [key]: (b[key] as unknown[]).map((x, j) => (j === k ? v : x)) }));
   return (
-    <Panel title="your laboratory notebook" origin={["assumption", "page"]}
-      originNote="your readings are the page's computed instruments at the velocities you chose; the reveal is the page's arithmetic">
+    <Panel title="laboratory notebook" origin={["assumption", "page"]}
+      originNote="the readings are the computed instruments at the recorded velocities; the comparison is the chapter's arithmetic">
       <Text size="sm">
         Each press of &quot;Record this reading&quot; writes the velocity, the pressure drop and the bed
-        height of every column.  Go up, then come down.  When you can read a velocity off your
-        own points, type it and only then ask for the page&apos;s.  A point recorded coming down
-        at a velocity already recorded going up is drawn over it: the page computes no
-        hysteresis, so the two coincide unless the bed was carried out in between.
+        height of every column, going up and coming down in velocity.  A velocity read off the
+        recorded points is typed in and then compared with the computed one.  A point recorded
+        coming down at a velocity already recorded going up is drawn over it: the chapter computes
+        no hysteresis, so the two coincide unless the bed was carried out in between.
       </Text>
       {nb.readings.length > 0 && (
         <Group><Button size="xs" variant="default" onClick={() => setNb(() => emptyNotebook(setup.columns.length))}>Clear the notebook</Button></Group>
@@ -538,7 +539,7 @@ function NotebookPanel({ states, setup, nb, setNb }: {
           const series = [
             { name: "going up", color: UP, points: pts("up") },
             { name: "coming down", color: DOWN, points: pts("down") },
-            ...(shownMf ? [{ name: "the page's ΔP for the full charge", color: PAGE, dash: "6 4", line: curve }] : []),
+            ...(shownMf ? [{ name: "computed ΔP for the full charge", color: PAGE, dash: "6 4", line: curve }] : []),
           ];
           return (
             <Box key={k} style={{ minWidth: 0 }}>
@@ -546,7 +547,7 @@ function NotebookPanel({ states, setup, nb, setNb }: {
               {rs.length === 0 && !shownMf ? (
                 <Text size="xs" c="dimmed">No reading yet.</Text>
               ) : (series.some((s) => (s.points?.length ?? 0) > 0 || (s.line?.length ?? 0) > 0)) ? (
-                <XYPlot ariaLabel={`your pressure drop readings for column ${k + 1}`} xLabel="u, m/s (log)" yLabel="ΔP, kPa" xlog series={series} />
+                <XYPlot ariaLabel={`recorded pressure drop readings for column ${k + 1}`} xLabel="u, m/s (log)" yLabel="ΔP, kPa" xlog series={series} />
               ) : <Text size="xs" c="dimmed">No reading with a pressure drop yet.</Text>}
               {rs.length > 0 && (
                 <Wide>
@@ -562,28 +563,28 @@ function NotebookPanel({ states, setup, nb, setNb }: {
                 </Wide>
               )}
               <Group gap="xs" align="flex-end" mt={6} wrap="wrap">
-                <NumberInput size="xs" label="your u_mf, m/s" value={nb.guessMf[k] ?? ""} w={130} min={0} decimalScale={6}
+                <NumberInput size="xs" label="read u_mf, m/s" value={nb.guessMf[k] ?? ""} w={130} min={0} decimalScale={6}
                   onChange={(v) => setAt("guessMf", k, v)} disabled={shownMf} />
-                <Button size="xs" variant="light" disabled={!mfR.ok || shownMf} onClick={() => setAt("shownMf", k, true)}>Reveal u_mf</Button>
+                <Button size="xs" variant="light" disabled={!mfR.ok || shownMf} onClick={() => setAt("shownMf", k, true)}>Compare u_mf</Button>
               </Group>
               {shownMf && mfR.ok && (
                 <Text size="xs" mt={4}>
-                  The page computes u_mf = <b>{fmtU(st.mf.u)}</b> (Ergun equal to the bed&apos;s weight);
-                  Wen and Yu&apos;s correlation gives {fmtU(st.mf.wenYu.u)}.  Yours, {fmtU(mfR.guess)}, is{" "}
-                  {mfR.diffPct >= 0 ? "+" : ""}{fmt(mfR.diffPct, 3)} % from the page&apos;s.
-                  {st.group === "C" ? "  For this cohesive powder the page's own text says the bed does not fluidise cleanly: this number is Ergun's balance, not what the powder would do." : ""}
+                  The computed u_mf is <b>{fmtU(st.mf.u)}</b> (Ergun equal to the bed&apos;s weight);
+                  Wen and Yu&apos;s correlation gives {fmtU(st.mf.wenYu.u)}.  The read value, {fmtU(mfR.guess)}, is{" "}
+                  {mfR.diffPct >= 0 ? "+" : ""}{fmt(mfR.diffPct, 3)} % from the computed value.
+                  {st.group === "C" ? "  For this cohesive powder the chapter's text says the bed does not fluidise cleanly: this number is Ergun's balance, not what the powder would do." : ""}
                 </Text>
               )}
               <Group gap="xs" align="flex-end" mt={6} wrap="wrap">
-                <NumberInput size="xs" label="your carry-away u, m/s" value={nb.guessOut[k] ?? ""} w={150} min={0} decimalScale={6}
+                <NumberInput size="xs" label="read carry-away u, m/s" value={nb.guessOut[k] ?? ""} w={150} min={0} decimalScale={6}
                   onChange={(v) => setAt("guessOut", k, v)} disabled={shownOut} />
-                <Button size="xs" variant="light" disabled={!outR.ok || shownOut} onClick={() => setAt("shownOut", k, true)}>Reveal u_t</Button>
+                <Button size="xs" variant="light" disabled={!outR.ok || shownOut} onClick={() => setAt("shownOut", k, true)}>Compare u_t</Button>
               </Group>
               {shownOut && outR.ok && (
                 <Text size="xs" mt={4}>
-                  The page computes the terminal velocity u_t = <b>{fmtU(st.term.u)}</b> (the drag
-                  balance, Re_t = {fmt(st.term.Re, 3)}).  Yours, {fmtU(outR.guess)}, is{" "}
-                  {outR.diffPct >= 0 ? "+" : ""}{fmt(outR.diffPct, 3)} % from the page&apos;s.
+                  The computed terminal velocity is u_t = <b>{fmtU(st.term.u)}</b> (the drag
+                  balance, Re_t = {fmt(st.term.Re, 3)}).  The read value, {fmtU(outR.guess)}, is{" "}
+                  {outR.diffPct >= 0 ? "+" : ""}{fmt(outR.diffPct, 3)} % from the computed value.
                 </Text>
               )}
               {!mfR.ok && !shownMf && <Text size="xs" c="dimmed">{mfR.reason}.</Text>}

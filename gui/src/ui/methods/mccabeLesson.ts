@@ -55,7 +55,7 @@ export const MCCABE_OPENING = "The McCabe-Thiele method gives the number of equi
   + "\\(R_\\mathrm{min}\\), where an operating line touches the curve at a pinch and the count "
   + "is infinite.  In the diagram below the equilibrium curve is the engine's bubble-point "
   + "calculation for the pair, the models and the pressure set in the controls; the lines and "
-  + "the staircase are the page's geometry on that curve.";
+  + "the staircase are constructed geometrically on that curve.";
 
 /** Headings of the page before it took the handbook form, each with the
  *  heading that now treats its subject: the source of the page's rows in
@@ -83,7 +83,7 @@ export const MCCABE_STEPS: readonly LessonStep[] = [
       + "pressure \\(P\\) is the composition of the vapour in equilibrium with a liquid of "
       + "composition \\(x\\) at its bubble point; the temperature varies along the curve, from "
       + "the boiling point of the less volatile component at \\(x = 0\\) to that of the more "
-      + "volatile at \\(x = 1\\).  The page asks the engine for the curve: one choupoProps run "
+      + "volatile at \\(x = 1\\).  The curve is computed by the engine: one choupoProps run "
       + "sweeps \\(x\\) from 0 to 1 in the set number of points and solves a bubble point at "
       + "each (property y_eq, BubblePoint::compute called from "
       + "src/propertyOps/PropertyEvaluator.cpp), with the activity model and the vapour "
@@ -135,7 +135,7 @@ export const MCCABE_STEPS: readonly LessonStep[] = [
       + "from stage \\(n+1\\), stages counted from the top.  The section above the feed is the "
       + "rectifying section and the section below it the stripping section; the feed changes "
       + "both internal flows, so each section has its own line.  The reflux ratio "
-      + "\\(R = L/D\\) fixes the slope of the rectifying line.  The page evaluates the "
+      + "\\(R = L/D\\) fixes the slope of the rectifying line.  The construction evaluates the "
       + "rectifying line from \\(R\\) and \\(x_D\\) (rectifyingLine) and takes the stripping "
       + "line as the straight line through \\((x_B, x_B)\\) and the point where the rectifying "
       + "line meets the q-line (feedIntersection, strippingLine, in "
@@ -202,8 +202,8 @@ y &= \frac{\bar L}{\bar V}\,x - \frac{B}{\bar V}\,x_B
       + "flow and \\((1-q)F\\) to the vapour flow; a subcooled feed also condenses vapour on "
       + "the feed stage and a superheated one evaporates liquid there.  The two operating lines "
       + "intersect on the q-line, which passes through \\((z_F, z_F)\\) with slope "
-      + "\\(q/(q-1)\\): vertical for a saturated liquid, horizontal for a saturated vapour.  On "
-      + "the page \\(q\\) is a set value and the vertical case is handled apart (qLine in "
+      + "\\(q/(q-1)\\): vertical for a saturated liquid, horizontal for a saturated vapour.  In "
+      + "the diagram \\(q\\) is a set value and the vertical case is handled apart (qLine in "
       + "gui/src/case/mccabeThiele.ts).",
     derivation: [
       { step: "The feed changes the internal flows.",
@@ -248,14 +248,14 @@ y &= \frac{\bar L}{\bar V}\,x - \frac{B}{\bar V}\,x_B
     body: "An equilibrium stage is a flash: the vapour and the liquid that leave it are in "
       + "equilibrium, so the pair \\((x_n, y_n)\\) is a point of the equilibrium curve.  The "
       + "streams that pass between stages, \\((x_n, y_{n+1})\\), are a point of the operating "
-      + "line.  The construction alternates the two relations.  As the page evaluates it "
-      + "(buildMccabe in gui/src/case/mccabeThiele.ts): start on the diagonal at "
-      + "\\((x_D, x_D)\\); move horizontally to the curve, which gives \\(x_n\\) as the liquid "
-      + "whose equilibrium vapour is \\(y_n\\); move vertically to the operating line, which "
-      + "gives \\(y_{n+1}\\); use the rectifying line while \\(x_n\\) is above the abscissa of "
-      + "the intersection of the two lines and the stripping line below it; stop at the first "
+      + "line.  The construction alternates the two relations.  As the diagram evaluates it "
+      + "(buildMccabe in gui/src/case/mccabeThiele.ts): the walk starts on the diagonal at "
+      + "\\((x_D, x_D)\\); a horizontal move to the curve gives \\(x_n\\) as the liquid "
+      + "whose equilibrium vapour is \\(y_n\\); a vertical move to the operating line gives "
+      + "\\(y_{n+1}\\); the rectifying line is used while \\(x_n\\) is above the abscissa of "
+      + "the intersection of the two lines and the stripping line below it; the walk stops at the first "
       + "\\(x_n \\le x_B\\).  The number of horizontal moves is the number of equilibrium "
-      + "stages \\(N\\).  The last step usually passes \\(x_B\\); the page also reports the "
+      + "stages \\(N\\).  The last step usually passes \\(x_B\\); the diagram also reports the "
       + "fractional count, in which the last step counts for the fraction of its length that "
       + "reaches \\(x_B\\), and \\(N\\) is that count rounded up.",
     note: "Which steps are equipment: with a total condenser the distillate and the reflux "
@@ -280,7 +280,7 @@ y &= \frac{\bar L}{\bar V}\,x - \frac{B}{\bar V}\,x_B
       + "curve and the steps shorten.  The largest steps on both sides, and therefore the "
       + "smallest \\(N\\) at a given \\(R\\), are obtained by changing lines on the first step "
       + "whose liquid composition is below the abscissa of the intersection.  That is the "
-      + "optimum feed stage, and it is the only placement the page draws: buildMccabe changes "
+      + "optimum feed stage, and it is the only placement the diagram draws: buildMccabe changes "
       + "lines there and reports the stage as the feed stage.",
     note: "The engine's column takes the feed stage as a declared input (feedStage) together "
       + "with the number of stages, and computes the product compositions.  A feed declared "
@@ -308,7 +308,7 @@ y &= \frac{\bar L}{\bar V}\,x - \frac{B}{\bar V}\,x_B
       + "product compositions.  On the engine's curve \\(\\alpha\\) varies with composition, "
       + "and the practice is to use the geometric mean of its values at the two products; "
       + "Example 5 gives the stepped count and the Fenske value side by side.  Where the curve "
-      + "meets the diagonal between the products a step makes no progress and the page reports "
+      + "meets the diagonal between the products a step makes no progress and the diagram reports "
       + "\\(N_\\mathrm{min}\\) as infinite.",
   },
   {
@@ -330,13 +330,13 @@ y &= \frac{\bar L}{\bar V}\,x - \frac{B}{\bar V}\,x_B
       { sym: "x_p", means: "liquid mole fraction at the pinch" },
       { sym: "y_p", means: "vapour mole fraction at the pinch, on the equilibrium curve" },
     ],
-    note: "As the page evaluates it (minimumReflux in gui/src/case/mccabeThiele.ts): the "
+    note: "As the diagram evaluates it (minimumReflux in gui/src/case/mccabeThiele.ts): the "
       + "intersection of the q-line with the curve is found by the change of sign of their "
       + "difference along the engine's points; the points of the curve between that "
       + "intersection and \\(x_D\\) are then scanned for the line from \\((x_D, x_D)\\) that "
       + "requires the largest reflux; the larger of the two values is \\(R_\\mathrm{min}\\).  "
       + "A tangent pinch is therefore located to the spacing of the curve's points.  At "
-      + "\\(R \\le R_\\mathrm{min}\\) the page draws no staircase and reports the stage count "
+      + "\\(R \\le R_\\mathrm{min}\\) the diagram draws no staircase and reports the stage count "
       + "as infinite.  The textbook's Underwood equations give the same limit for constant "
       + "relative volatility.",
   },
@@ -371,7 +371,7 @@ y &= \frac{\bar L}{\bar V}\,x - \frac{B}{\bar V}\,x_B
       + "the tray divided by the change an equilibrium stage would give.  In the construction "
       + "it replaces the equilibrium curve by a pseudo-equilibrium curve drawn between the "
       + "operating line and the curve, at the fraction \\(E_{MV}\\) of the vertical distance; "
-      + "steps taken to it count actual trays.  As the page evaluates it (pseudoEqCurve and "
+      + "steps taken to it count actual trays.  As the diagram evaluates it (pseudoEqCurve and "
       + "buildMccabe in gui/src/case/mccabeThiele.ts): the trays step to the pseudo-curve; a "
       + "partial reboiler and a partial condenser are equilibrium stages and step to the true "
       + "curve; \\(R_\\mathrm{min}\\) and \\(N_\\mathrm{min}\\) stay on the true curve.",
@@ -393,14 +393,14 @@ y &= \frac{\bar L}{\bar V}\,x - \frac{B}{\bar V}\,x_B
       + "the composition of its liquid.  A step between the curve and an operating line has "
       + "zero length there, at any reflux ratio, so a column fed on one side of the azeotrope "
       + "delivers products on that side only.  This is a property of the equilibrium at the "
-      + "pressure of the column and not a numerical problem of the construction.  The page "
+      + "pressure of the column and not a numerical problem of the construction.  The diagram "
       + "looks for a crossing of the diagonal strictly between \\(x_B\\) and \\(x_D\\) "
       + "(findAzeotrope in gui/src/case/mccabeThiele.ts); when it finds one it draws the curve "
       + "alone and reports the stage count as infinite.  With both products on one side of the "
       + "azeotrope the construction proceeds as usual.",
     note: "The azeotrope appears only if the activity model of the controls represents the "
       + "pair.  NRTL and Wilson need a fitted pair from the catalogue; where the catalogue "
-      + "holds none the engine's curve is the ideal one, and the page says so above the "
+      + "holds none the engine's curve is the ideal one, and the diagram says so above the "
       + "diagram.  UNIFAC predicts the pair from the groups of the components.  The usual "
       + "process answers are another pressure, which moves the azeotrope, an entrainer, or "
       + "another separation.",
@@ -432,7 +432,7 @@ export const MCCABE_LIMITS: readonly { id: string; title: string; body: string }
     title: "Location of the construction in the code",
     body: "The stripping line is strippingLine and the q-line, with its "
       + "vertical case at q = 1, is qLine, both in gui/src/case/mccabeThiele.ts; "
-      + "the equilibrium curve itself is a choupoProps run, and the page only "
+      + "the equilibrium curve itself is a choupoProps run, and the diagram only "
       + "does the geometry on it.  The diagram's controls call the bottoms "
       + "composition x_W where this text calls it x_B.",
   },

@@ -13,19 +13,18 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  OptimizersTool -- "Three ways to optimise a flowsheet".
+  OptimizersTool -- the handbook chapter "Three ways to optimise a flowsheet"
+  (C535, form "handbook").
 
-  The task it serves, in one sentence: I have a flowsheet and a target; which
-  optimiser can I trust, and how do I read what it tells me?
-
-  SIX CARDS AND A QUIZ.  The landscape (two toy functions, smooth and
-  stepped, drawn as cost bands with the limit); Nelder-Mead, SQP and MADS
-  each stepped on them; a real run (optim06's table, the engine's own); and
-  the decision.  Every fact is in optimizersLesson.ts and every number a
-  method produces is computed by optimizersMath.ts when the page draws; this
-  file only draws.  The landscapes and the three methods are the page's
-  arithmetic (origin: page); the table of card 5 is the engine's run
-  (origin: engine); the engine's MADS is cited on card 4 and differs from the page's in the ways listed there.
+  The chapter treats Nelder-Mead, SQP and MADS on two constructed landscapes,
+  the enumeration of an integer variable in the shipped case optim06, the
+  selection of a method, and (as the last sections) Bayesian optimisation.
+  Every fact is in optimizersLesson.ts and bayesOpt/bayesOptLesson.ts; every
+  number a method produces is computed by optimizersMath.ts when the chapter
+  draws; this file only draws.  The landscapes and the three methods are the
+  chapter's arithmetic (origin: page); the table of the optim06 section is a
+  recorded run of the engine (origin: engine); the engine's MADS is cited in
+  its section and differs from the chapter's in the ways listed there.
 
   ACCESSIBILITY.  A poll point is a MARK and a WORD in the table, never a
   colour alone; the limit is a dashed line AND a hatched side AND a sentence.
@@ -35,22 +34,28 @@ import { useMemo, useState } from "react";
 
 import { Anchor, Box, Button, Group, SegmentedControl, Slider, Stack, Table, Text, Title } from "@mantine/core";
 
-import { LessonLimits, LessonReferences, lessonStepper } from "./lessonStep.js";
-import { LessonQuiz } from "./lessonQuiz.js";
+import { TexText } from "./lessonStep.js";
+import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { OriginMark } from "./origin.js";
+import type { EngineRun } from "./origin.js";
 import { setActiveMethodTool } from "./registry.js";
 import {
-  CITATIONS, DECISION_ROWS, OPT_STEPS, RUN_ROWS, SHADOW_CHECK,
+  CITATIONS, DECISION_ROWS, OPT_OPENING, OPTIM06, RUN_ROWS, SHADOW_CHECK,
 } from "./optimizersLesson.js";
-import { OPT_LIMITS_ALL, OPT_QUIZ_ALL, OPT_STEPS_ALL } from "./bayesOpt/optimizersWithBayes.js";
-import { BayesOptCard } from "./bayesOpt/BayesOptCard.js";
+import {
+  OPT_LIMITS_ALL, OPT_QUIZ_ALL, OPT_STEPS_ALL,
+} from "./bayesOpt/optimizersWithBayes.js";
+import { BayesWorkbench } from "./bayesOpt/BayesOptCard.js";
+import { BAYES_STEP_OFFSET, ENGINE_STATUS } from "./bayesOpt/bayesOptLesson.js";
 import {
   BOX, MADS_SIMPLIFICATIONS, NM_PENALTY, SPEC, START, cost, enumerateStages, landscapeGrid, limit,
-  purity, refluxRequired, runMads, runMcKinnon, runNelderMead, runSqp, scorecard, smoothOptimum,
-  type LandscapeId, type MadsResult, type Pt,
+  purity, refluxRequired, runMads, runMcKinnon, runNelderMead, runSqp, scorecard, smoothClosedForm,
+  smoothOptimum, type LandscapeId, type MadsResult, type Pt,
 } from "./optimizersMath.js";
 
-const step = lessonStepper(OPT_STEPS);
+/** The recorded run the optim06 section reads: the bundled case and the tree
+ *  commit that recorded it (2026-11-24). */
+const OPTIM06_RUN: EngineRun = { mode: "recorded", case: OPTIM06.replace(/^tutorials\//, ""), commit: "f17be841fc" };
 const BORDER = "1px solid var(--mantine-color-default-border)";
 const INK = "var(--mantine-color-dimmed)";
 const ACCENT = "var(--mantine-color-teal-6)";
@@ -186,7 +191,7 @@ function Mark({ at, kind, big }: { at: Pt; kind: "circle" | "square" | "triangle
 function Cites({ ids }: { ids: readonly string[] }): JSX.Element {
   return (
     <Box data-opt-cites="" px="sm" py={6} style={{ border: BORDER, borderRadius: 4 }}>
-      <Text size="xs" c="dimmed" fw={700} tt="uppercase">in the engine</Text>
+      <Text size="xs" c="dimmed" fw={700}>In the engine</Text>
       <OriginMark of="engine" note="each line was read in this tree; the lesson test reads every one back" />
       {ids.map((id) => {
         const c = CITATIONS.find((x) => x.id === id);
@@ -239,9 +244,9 @@ function LandscapeCard(): JSX.Element {
         {probe && <Mark at={probe} kind="cross" />}
       </Plot>
       <Text size="xs" c="dimmed" data-opt-legend="">
-        Circle: the start every method gets (13.2 stages, reflux 3). Filled squares: the exact constrained optimum
-        {land === "smooth" ? " (a 1-D search along the limit)" : " at each whole stage count that can reach the purity"}. Dashed line: g = 0; hatched
-        side: the limit is violated. Click to probe.
+        Circle: the start given to every method (13.2 stages, reflux 3). Filled squares: the exact constrained optimum
+        {land === "smooth" ? " (a one-dimensional search along the limit)" : " at each whole stage count that can reach the purity"}. Dashed line: g = 0; hatched
+        side: the limit is violated. A click on the plot reads the values at that point.
       </Text>
       {probe && (
         <Text size="sm" data-opt-probe="">
@@ -264,10 +269,10 @@ function LandscapeCard(): JSX.Element {
 // ---- card 2: Nelder-Mead -----------------------------------------------------
 
 const MOVE_WORD: Record<string, string> = {
-  init: "the starting simplex", reflect: "reflect: the reflected point replaced the worst",
-  expand: "expand: the reflection beat the best, so go twice as far",
-  contract: "contract: the reflection did not help, pull the worst point toward the centre",
-  shrink: "shrink: nothing helped, every point moves toward the best",
+  init: "the starting simplex", reflect: "reflection: the reflected point replaced the worst",
+  expand: "expansion: the reflection beat the best, so the step is doubled",
+  contract: "contraction: the reflection did not help, so the worst point is pulled toward the centre",
+  shrink: "shrink: no move helped, so every point moves toward the best",
 };
 
 function NelderMeadCard(): JSX.Element {
@@ -281,7 +286,7 @@ function NelderMeadCard(): JSX.Element {
   const lab = ["b", "m", "w"];
   return (
     <Box data-opt-card="nelder-mead" px="sm" py={8} style={{ border: BORDER, borderRadius: 4 }}>
-      <OriginMark of="page" note="the engine's rules and defaults written again; the objective is cost plus a penalty" />
+      <OriginMark of={["page", "assumption"]} note="the engine's rules and defaults written again; the objective is cost plus a penalty of assumed weight" />
       <LandPick value={land} onChange={(v) => { setLand(v); setI(5); }} />
       <Plot land={land} label={`Nelder-Mead on the ${land} landscape`}>
         <polyline points={trail} fill="none" stroke={INK} strokeWidth="1.2" />
@@ -301,7 +306,7 @@ function NelderMeadCard(): JSX.Element {
       <Text size="sm" data-opt-nm-final="">
         The run ends after <b>{res.steps.length - 1}</b> iterations and <b>{res.steps[res.steps.length - 1]!.evaluations}</b> evaluations
         with "{res.reason}" at s = <b>{fmt(res.best[0], 3)}</b>, r = <b>{fmt(res.best[1], 3)}</b>, cost + penalty {fmt(res.fBest, 4)}
-        (the limit is violated by {fmt(Math.max(0, limit(land, res.best[0], res.best[1])), 5)}; the penalty weight is {NM_PENALTY}, a guess).
+        (the limit is violated by {fmt(Math.max(0, limit(land, res.best[0], res.best[1])), 5)}; the penalty weight is {NM_PENALTY}, an assumed value).
         {land === "stepped" ? " On the staircase the simplex can lie on a flat step, where the values agree and the stop test fires." : ""}
       </Text>
       <Cites ids={["parse", "unconstrained", "unconstrainedMsg", "nmReflect", "nmExpand", "nmContract", "nmShrink", "nmClip", "nmTolX", "nmTolF", "nmDefaults"]} />
@@ -337,12 +342,12 @@ function SqpCard(): JSX.Element {
     const up = runSqp("smooth", START, spec + dp), dn = runSqp("smooth", START, spec - dp);
     const ex = smoothOptimum(spec);
     const exUp = smoothOptimum(spec + dp), exDn = smoothOptimum(spec - dp);
-    return { a, central: (up.f - dn.f) / (2 * dp), exact: (exUp.f - exDn.f) / (2 * dp), exactF: ex.f };
+    return { a, central: (up.f - dn.f) / (2 * dp), exact: (exUp.f - exDn.f) / (2 * dp), exactF: ex.f, closed: smoothClosedForm(spec) };
   }, [spec]);
   const end = res.steps[res.steps.length - 1]!;
   return (
     <Box data-opt-card="sqp" px="sm" py={8} style={{ border: BORDER, borderRadius: 4 }}>
-      <OriginMark of="page" note="the engine's SQP structure written again, without Powell's relaxation and the watchdog" />
+      <OriginMark of={["page", "assumption"]} note="the engine's SQP structure written again, without Powell's relaxation and the watchdog; the purity limit is an input" />
       <LandPick value={land} onChange={(v) => { setLand(v); setI(0); }} />
       <Plot land={land} label={`SQP on the ${land} landscape`}>
         {/* the tangent is drawn in plot pixels and its ends can lie far outside the axes: clip it to the frame */}
@@ -355,8 +360,8 @@ function SqpCard(): JSX.Element {
           stroke={WARN} strokeWidth="2" />
       </Plot>
       <Text size="xs" c="dimmed">
-        Dotted line: the straight-line model of the limit at the current point. Orange segment: the step the
-        quadratic program proposes (the line search may shorten it).
+        Dotted line: the straight-line model of the limit at the current point. Orange segment: the step proposed by the
+        quadratic program (the line search may shorten it).
       </Text>
       <Stepper n={res.steps.length} i={i} setI={setI} label="iteration" />
       <Box data-pan-x="" style={{ overflowX: "auto" }}>
@@ -380,12 +385,13 @@ function SqpCard(): JSX.Element {
       </Text>
       {land === "smooth" && (
         <Box px="sm" py={6} data-opt-shadow="" style={{ border: BORDER, borderRadius: 4 }}>
-          <Text size="xs" fw={700} tt="uppercase" c="dimmed">the multiplier is a price: move the limit</Text>
+          <Text size="xs" fw={700} c="dimmed">The multiplier as a price: the purity limit varied</Text>
           <Text size="xs">purity limit p_spec = <b>{spec.toFixed(3)}</b></Text>
           <Slider min={0.95} max={0.985} step={0.005} value={spec} onChange={setSpec} aria-label="purity limit" />
           <Text size="sm" mt={4}>
-            At this limit SQP finds f* = <b>{fmt(shadow.a.f, 4)}</b> (exact {fmt(shadow.exactF, 4)}) with multiplier <b>{fmt(shadow.a.lambda, 2)}</b>.
-            Moving the limit by 0.001 each way and re-running gives df*/dp = <b>{fmt(shadow.central, 2)}</b> by SQP and <b>{fmt(shadow.exact, 2)}</b> by the exact
+            At this limit SQP finds f* = <b>{fmt(shadow.a.f, 4)}</b> (exact {fmt(shadow.exactF, 4)}) with multiplier <b>{fmt(shadow.a.lambda, 2)}</b>
+            (closed form {fmt(shadow.closed.lambda, 2)}).
+            Moving the limit by 0.001 each way and repeating the run gives df*/dp = <b>{fmt(shadow.central, 2)}</b> by SQP and <b>{fmt(shadow.exact, 2)}</b> by the exact
             search: tightening the purity by 0.001 costs about <b>{fmt(shadow.a.lambda * 0.001, 3)}</b>.
           </Text>
         </Box>
@@ -393,7 +399,7 @@ function SqpCard(): JSX.Element {
       <Text size="sm">
         The quadratic program of each step is the one of the{" "}
         <Anchor component="button" type="button" onClick={() => setActiveMethodTool("active-set-qp")}>
-          active-set QP page
+          active-set QP chapter
         </Anchor>.
       </Text>
       <Cites ids={["sqpRun", "selfCheck", "fdStep", "bfgsInit", "qp", "box", "merit", "armijo", "damped", "multipliers"]} />
@@ -479,7 +485,7 @@ function MadsCard(): JSX.Element {
         </Table>
       </Box>
       <Text size="xs" c="dimmed">
-        Mark vocabulary: {kinds.join(", ")}. {land === "stepped" ? "Dotted vertical lines are the whole-stage mesh of s: no poll step in s is finer than one stage." : "On the smooth landscape the stage count is real, so the mesh is the same in both variables."}
+        Marks: {kinds.join(", ")}. {land === "stepped" ? "Dotted vertical lines are the whole-stage mesh of s: no poll step in s is finer than one stage." : "On the smooth landscape the stage count is real, so the mesh is the same in both variables."}
       </Text>
       <Text size="sm" data-opt-mads-final="">
         This seed ends after <b>{res.steps.length}</b> iterations and <b>{res.evaluations}</b> evaluations at s = <b>{fmt(res.best[0], 3)}</b>,
@@ -505,10 +511,10 @@ function MadsCard(): JSX.Element {
         </Text>
       </Box>
       <Box px="sm" py={6} style={{ border: BORDER, borderRadius: 4 }} data-opt-mads-simplifications="">
-        <Text size="xs" fw={700} tt="uppercase" c="dimmed">what this page simplified</Text>
+        <Text size="xs" fw={700} c="dimmed">Simplifications of the chapter's MADS</Text>
         {MADS_SIMPLIFICATIONS.map((s, k) => <Text size="xs" key={k}>{k + 1}. {s}</Text>)}
         <Text size="xs" mt={4} data-opt-mads-engine="">
-          The engine's own MADS differs from this page's in its poll directions, its projection onto the box and its barrier update; the lines it is cited at are listed below.
+          The engine's own MADS differs from the chapter's in its poll directions, its projection onto the box and its barrier update; the lines it is cited at are listed below.
         </Text>
       </Box>
       <Cites ids={["parseMads", "madsRun", "madsCheck", "madsDelta", "madsDirections", "madsProject", "madsBarrier", "optim07"]} />
@@ -523,7 +529,7 @@ function RunCard(): JSX.Element {
   const central = (rows[3]![1] - rows[1]![1]) / (rows[3]![0] - rows[1]![0]);
   return (
     <Box data-opt-card="run" px="sm" py={8} style={{ border: BORDER, borderRadius: 4 }}>
-      <OriginMark of="engine" note="recorded native run of optim06_integer_stages, 2026-11-24; the lesson test re-reads the run's outputs" />
+      <OriginMark of="engine" run={OPTIM06_RUN} note="recorded native run of optim06_integer_stages, 2026-11-24; the chapter's test re-reads the run's outputs" />
       <Box data-pan-x="" style={{ overflowX: "auto" }}>
         <Table withTableBorder withColumnBorders fz="xs" verticalSpacing={3} data-opt-run-table="">
           <Table.Thead><Table.Tr><Table.Th>stages</Table.Th><Table.Th>verdict</Table.Th><Table.Th>V_strip (kmol/s)</Table.Th><Table.Th>R</Table.Th><Table.Th>multiplier of x_D_LK &gt;= 0.98</Table.Th><Table.Th>reading</Table.Th></Table.Tr></Table.Thead>
@@ -544,8 +550,8 @@ function RunCard(): JSX.Element {
         The best row (14 stages) is the case's golden: V_strip 0.03479, R 2.8994, x_D_LK 0.979999; 7 values tried, 3 converged and feasible.
       </Text>
       <Box px="sm" py={6} style={{ border: BORDER, borderRadius: 4 }} data-opt-shadow-check="">
-        <Text size="xs" fw={700} tt="uppercase" c="dimmed">the multiplier checked against the engine</Text>
-        <OriginMark of="engine" note="recorded by hand on 2026-11-24: optim06 cut to 13 and 14 stages in a scratch copy, the limit moved" />
+        <Text size="xs" fw={700} c="dimmed">The multiplier checked against the engine</Text>
+        <OriginMark of="engine" run={OPTIM06_RUN} note="recorded by hand on 2026-11-24: optim06 cut to 13 and 14 stages in a scratch copy, the limit moved" />
         <Box data-pan-x="" style={{ overflowX: "auto" }}>
           <Table withTableBorder withColumnBorders fz="xs" verticalSpacing={3}>
             <Table.Thead><Table.Tr><Table.Th>limit on x_D_LK</Table.Th><Table.Th>V_strip at 14 stages (kmol/s)</Table.Th></Table.Tr></Table.Thead>
@@ -563,11 +569,42 @@ function RunCard(): JSX.Element {
   );
 }
 
-// ---- card 6: which one -----------------------------------------------------------
+// ---- the chapter's examples and sections ----------------------------------------------
 
-function DecisionCard(): JSX.Element {
+const CARD = { border: BORDER, borderRadius: 6 } as const;
+
+/** A worked example: headed "Example n", standing in the text where its quantity is defined. */
+function Example({ n, title, children }: { n: number; title: string; children: React.ReactNode }): JSX.Element {
+  return (
+    <Box p="xs" data-example={n} style={CARD}>
+      <Title order={5}>Example {n}. {title}</Title>
+      <Stack gap="xs" mt={4}>{children}</Stack>
+    </Box>
+  );
+}
+
+/** Example 1: the closed-form optimum of the smooth landscape, derived and evaluated. */
+function ClosedFormExample(): JSX.Element {
+  const cf = useMemo(() => smoothClosedForm(), []);
+  const so = useMemo(() => smoothOptimum(), []);
+  return (
+    <Stack gap="xs" data-opt-closed-form="">
+      <OriginMark of="page" note="closed form derived in the text, evaluated here and compared with a one-dimensional search along the limit" />
+      <Text size="sm">
+        <TexText text={String.raw`On the active limit \(r/(r+1) = a\) with \(a = L/(s-s_0)\) and \(L = -\ln(1-p_\mathrm{spec})/k\), so that \(r+1 = 1/(1-a)\) and the cost along the limit is \(f(s) = 1/(1-a) + c\,s\).  With \(\mathrm{d}a/\mathrm{d}s = -a/(s-s_0)\), the condition \(\mathrm{d}f/\mathrm{d}s = 0\) reads \(L/(s-s_0-L)^2 = c\), whence \(s^{*} = s_0 + L + \sqrt{L/c}\).`} />
+      </Text>
+      <Text size="sm">
+        For p_spec = {SPEC}: L = <b>{fmt(cf.L, 4)}</b>, s* = <b>{fmt(cf.s, 4)}</b>, r* = <b>{fmt(cf.r, 4)}</b>, f* = <b>{fmt(cf.f, 4)}</b>.  A
+        one-dimensional search along the limit gives s = {fmt(so.s, 4)}, r = {fmt(so.r, 4)}, f = {fmt(so.f, 4)}.  The reflux ratio
+        lies inside its box of 1.5 to 6, so the box does not bind.
+      </Text>
+    </Stack>
+  );
+}
+
+/** Example 3: McKinnon's function with the engine's Nelder-Mead rules. */
+function McKinnonExample(): JSX.Element {
   const mk = useMemo(() => runMcKinnon(), []);
-  const score = useMemo(() => scorecard(), []);
   const first = mk.steps.slice(0, 7);
   const diam = (s: typeof mk.steps[number]): number => {
     let d = 0;
@@ -575,25 +612,52 @@ function DecisionCard(): JSX.Element {
     return d;
   };
   return (
-    <Box data-opt-card="decision" px="sm" py={8} style={{ border: BORDER, borderRadius: 4 }}>
-      <OriginMark of={["page", "reference"]} note="a reading of the three methods; McKinnon's function from his paper, run with the engine's rules" />
+    <Box data-opt-mckinnon="">
+      <OriginMark of={["page", "reference"]} note="McKinnon's function and simplex from his paper, run with the engine's Nelder-Mead rules" />
+      <Text size="sm">
+        Starting simplex (0, 0), (1, 1), ((1 + sqrt 33)/8, (1 - sqrt 33)/8); standard coefficients.  Every move is a contraction,
+        the best vertex stays at the origin and the simplex shrinks.  After <b>{mk.steps.length - 1}</b> iterations the rule reports
+        "{mk.reason}" and converged, at ({fmt(mk.best[0], 3)}, {fmt(mk.best[1], 3)}) with f = {fmt(mk.fBest, 3)}.
+        The slope of f in y at that point is 1, not 0, and f(0, -0.5) = {fmt(-0.25, 2)} is lower.
+      </Text>
+      <Box data-pan-x="" style={{ overflowX: "auto" }}>
+        <Table withTableBorder withColumnBorders fz="xs" verticalSpacing={3}>
+          <Table.Thead><Table.Tr><Table.Th>iteration</Table.Th><Table.Th>move</Table.Th><Table.Th>best f</Table.Th><Table.Th>simplex size</Table.Th></Table.Tr></Table.Thead>
+          <Table.Tbody>
+            {first.map((s) => (
+              <Table.Tr key={s.it}><Table.Td>{s.it}</Table.Td><Table.Td>{s.move}</Table.Td><Table.Td>{fmt(s.f[0], 4)}</Table.Td><Table.Td>{diam(s).toExponential(2)}</Table.Td></Table.Tr>
+            ))}
+          </Table.Tbody>
+        </Table>
+      </Box>
+    </Box>
+  );
+}
+
+/** Example 7: the selection table and the three methods on the two landscapes. */
+function SelectionExample(): JSX.Element {
+  const score = useMemo(() => scorecard(), []);
+  return (
+    <Box data-opt-card="decision">
+      <OriginMark of={["page", "reference"]} note="a reading of the three methods; the table is this chapter's runs from the one start" />
       <Stack gap={6} data-opt-decision="">
         {DECISION_ROWS.map((r) => (
           <Box key={r.id} px="sm" py={6} data-opt-decision-row={r.id} style={{ border: BORDER, borderRadius: 4 }}>
             <Text size="sm" fw={700}>{r.problem}</Text>
-            <Text size="xs"><b>Use:</b> {r.method}.</Text>
-            <Text size="xs"><b>You get:</b> {r.gives}</Text>
-            <Text size="xs"><b>Check:</b> {r.check}</Text>
+            <Text size="xs">Method: {r.method}.</Text>
+            <Text size="xs">Result: {r.gives}</Text>
+            <Text size="xs">Verification: {r.check}</Text>
           </Box>
         ))}
       </Stack>
       <Box mt={8} data-opt-nfl="">
-        <Title order={6}>No free lunch, on the page's own two landscapes</Title>
-        <OriginMark of={["page", "reference"]} note="the theorem is Wolpert and Macready's; the table is this page's runs from the one start" />
+        <Title order={6}>The three methods on the two constructed landscapes</Title>
+        <OriginMark of={["page", "reference"]} note="the theorem is Wolpert and Macready's; the table is this chapter's runs from the one start" />
         <Text size="xs" c="dimmed">
-          Gap = final cost above the exact optimum ({fmt(score.best.smooth, 4)} smooth; {fmt(score.best.stepped, 4)} stepped, the best whole
-          stage count), and the evaluations used. Read down a column for who is exact and cheap on a class, and across a row for what the same method pays on the other. Nelder-Mead does well on both toys:
-          two variables and a penalty weight that happens to suit; that is a property of the toys, not a ranking.
+          Gap: final cost above the exact optimum ({fmt(score.best.smooth, 4)} smooth; {fmt(score.best.stepped, 4)} stepped, the best whole
+          stage count), with the evaluations used.  A column shows which method is exact and cheap on a class, a row what the same method
+          pays on the other.  Nelder-Mead does well on both: two variables and a penalty weight that happens to suit, a property of
+          the constructed problems.
         </Text>
         <Box data-pan-x="" style={{ overflowX: "auto" }}>
           <Table withTableBorder withColumnBorders fz="xs" verticalSpacing={3}>
@@ -611,76 +675,99 @@ function DecisionCard(): JSX.Element {
           </Table>
         </Box>
         <Text size="sm">
-          The theorem says that over ALL possible functions, equally weighted, no algorithm beats another. It does not say your problem is
-          one of them: the smooth landscape is the class SQP exploits, and the stepped one, where its slope is blind, is the class a
-          method that polls (MADS) or enumerates the integer is built for. The engineer's job is to know the class.
+          The theorem concerns all possible functions, equally weighted; a given problem is not drawn from them.  The smooth landscape is
+          the class SQP exploits, and the stepped one, where its slope is blind, is the class for a method that polls (MADS) or
+          enumerates the integer.
         </Text>
-      </Box>
-      <Box mt={8} data-opt-mckinnon="">
-        <Title order={6}>McKinnon's example, run with the engine's Nelder-Mead rules</Title>
-        <Text size="sm">
-          Starting simplex (0, 0), (1, 1), ((1 + sqrt 33)/8, (1 - sqrt 33)/8); standard coefficients. Every move is a contraction,
-          the best vertex stays at the origin and the simplex shrinks. After <b>{mk.steps.length - 1}</b> iterations the rule says
-          "{mk.reason}" and converged, at ({fmt(mk.best[0], 3)}, {fmt(mk.best[1], 3)}) with f = {fmt(mk.fBest, 3)}.
-          The slope of f in y at that point is 1, not 0, and f(0, -0.5) = {fmt(-0.25, 2)} is lower.
-        </Text>
-        <Box data-pan-x="" style={{ overflowX: "auto" }}>
-          <Table withTableBorder withColumnBorders fz="xs" verticalSpacing={3}>
-            <Table.Thead><Table.Tr><Table.Th>iteration</Table.Th><Table.Th>move</Table.Th><Table.Th>best f</Table.Th><Table.Th>simplex size</Table.Th></Table.Tr></Table.Thead>
-            <Table.Tbody>
-              {first.map((s) => (
-                <Table.Tr key={s.it}><Table.Td>{s.it}</Table.Td><Table.Td>{s.move}</Table.Td><Table.Td>{fmt(s.f[0], 4)}</Table.Td><Table.Td>{diam(s).toExponential(2)}</Table.Td></Table.Tr>
-              ))}
-            </Table.Tbody>
-          </Table>
-        </Box>
       </Box>
       <Cites ids={["parse", "parseSqp", "parseMads", "integer", "nmTolX", "nmTolF", "audit", "closure", "closureMsg"]} />
     </Box>
   );
 }
 
+/** The engine status of Bayesian optimisation, quoted from the recorded comparison. */
+function BayesStatus(): JSX.Element {
+  return (
+    <Box data-engine-status="">
+      <OriginMark of="reference" note="the measurement of C499, recorded by the engine's maintainers; not computed by this chapter" />
+      <Text size="sm">{ENGINE_STATUS}</Text>
+    </Box>
+  );
+}
+
+function RelatedChapters(): JSX.Element {
+  return (
+    <Text size="sm">
+      Related chapters:{" "}
+      <Anchor component="button" type="button" onClick={() => setActiveMethodTool("active-set-qp")}>
+        Quadratic programming with constraints
+      </Anchor>{" "}(the inner problem of every SQP step) and{" "}
+      <Anchor component="button" type="button" onClick={() => setActiveMethodTool("least-squares")}>
+        Least squares
+      </Anchor>.
+    </Text>
+  );
+}
+
 // ---- the tool ----------------------------------------------------------------------
 
 export function OptimizersTool(): JSX.Element {
-  return (
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-      <Stack gap="md" style={{ maxWidth: 980, margin: "0 auto" }}>
-        <Box>
-          <Title order={4}>Three ways to optimise a flowsheet</Title>
-          <Text size="sm" c="dimmed" mt={4}>
-            I have a flowsheet and a target: which optimiser can I trust, and how do I read what it tells me? Nelder-Mead,
-            SQP and MADS stepped on two toy landscapes, then a real run of the shipped integer-stages case.
-          </Text>
-        </Box>
-        {step(1)}
-        <LandscapeCard />
-        {step(2)}
-        <NelderMeadCard />
-        {step(3)}
-        <SqpCard />
-        {step(4)}
-        <MadsCard />
-        {step(5)}
-        <RunCard />
-        {step(6)}
-        <DecisionCard />
-        <BayesOptCard inTool />
-        <LessonLimits limits={OPT_LIMITS_ALL} />
-        <LessonQuiz title="Check your understanding" questions={OPT_QUIZ_ALL} lesson={OPT_STEPS_ALL} />
+  const smooth = useMemo(() => smoothClosedForm(), []);
+  const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
+  const titleOf = (n: number): string => OPT_STEPS_ALL.find((s) => s.n === n)!.title;
+  const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
+    ({ id, title: titleOf(n), pieces: [{ kind: "step", n }, ...after] });
+  const b = (k: number): number => BAYES_STEP_OFFSET + k;
+
+  const blocks: LessonBlock[] = [
+    //  The figure stands before its own text: its top is on the first screen.
+    { id: "landscape", title: titleOf(1),
+      pieces: [bench(<LandscapeCard />), { kind: "step", n: 1 },
+        bench(<Example n={1} title="Closed-form optimum of the smooth landscape"><ClosedFormExample /></Example>)] },
+    section("nelder-mead", 2,
+      bench(<Example n={2} title="Nelder-Mead on the two landscapes"><NelderMeadCard /></Example>)),
+    section("mckinnon", 3,
+      bench(<Example n={3} title="Convergence reported at a non-stationary point"><McKinnonExample /></Example>)),
+    section("sqp", 4,
+      bench(<Example n={4} title="SQP on the two landscapes and the multiplier as a price"><SqpCard /></Example>)),
+    section("mads", 5,
+      bench(<Example n={5} title="MADS on the two landscapes"><MadsCard /></Example>)),
+    section("integer-enumeration", 6,
+      bench(<Example n={6} title="The enumeration of optim06"><RunCard /></Example>)),
+    section("selection", 7,
+      bench(<Example n={7} title="Selection by the shape of the problem"><SelectionExample /></Example>),
+      bench(<RelatedChapters />)),
+    section("bayes-expensive", b(1), bench(<BayesStatus />)),
+    section("bayes-gp", b(2)),
+    section("bayes-conditioning", b(3)),
+    section("bayes-ei", b(4)),
+    section("bayes-loop", b(5),
+      bench(<Example n={8} title="Bayesian optimisation and a gradient sketch at an equal budget">
+        <OriginMark of={["page", "assumption"]} note="one-variable computations of this chapter (a Gaussian process and a gradient sketch); the length scale, the noise allowance and the cost of one call are inputs" />
+        <BayesWorkbench />
+      </Example>)),
+    section("bayes-conditions", b(6)),
+  ];
+
+  const doc: LessonDoc = {
+    form: "handbook",
+    title: "Three ways to optimise a flowsheet",
+    question: OPT_OPENING,
+    openingNumber: (
+      <Group gap={8} wrap="wrap" align="center" data-opening-number="">
         <Text size="sm">
-          Related:{" "}
-          <Anchor component="button" type="button" onClick={() => setActiveMethodTool("active-set-qp")}>
-            Quadratic programming with constraints
-          </Anchor>{" "}(the inner problem of every SQP step) and{" "}
-          <Anchor component="button" type="button" onClick={() => setActiveMethodTool("least-squares")}>
-            Least squares
-          </Anchor>.
+          Constructed smooth landscape, purity limit {SPEC}: exact optimum s = {fmt(smooth.s, 3)} stages, r = {fmt(smooth.r, 3)},
+          cost f = {fmt(smooth.f, 3)}; the Lagrange multiplier of the limit is {fmt(smooth.lambda, 1)} cost units per unit of purity.
         </Text>
-        <LessonReferences tool="optimizers" />
-      </Stack>
-    </Box>
-  );
+        <OriginMark of="page" note="closed form of the constructed smooth landscape, derived in the first section" />
+      </Group>
+    ),
+    steps: OPT_STEPS_ALL,
+    quiz: OPT_QUIZ_ALL,
+    limits: OPT_LIMITS_ALL,
+    blocks,
+  };
+  return <LessonDocument tool="optimizers" doc={doc} />;
 }
 
 export default OptimizersTool;

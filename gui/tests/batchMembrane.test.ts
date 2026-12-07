@@ -76,7 +76,8 @@ import {
   defaultKnobValues, knobOverrides,
 } from "../src/ui/methods/BatchMembraneTool.js";
 import {
-  BATCH_MEMBRANE_LIMITS, BATCH_MEMBRANE_STEPS,
+  BATCH_MEMBRANE_LIMITS, BATCH_MEMBRANE_OPENING, BATCH_MEMBRANE_QUIZ,
+  BATCH_MEMBRANE_STEPS,
 } from "../src/ui/methods/batchMembraneLesson.js";
 import { methodCase } from "../src/case/methodRun.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
@@ -649,21 +650,21 @@ describe("the batch membrane lesson", () => {
     expect(s4.formula).toContain(String.raw`c/c_0 = \mathrm{VCF}^{R}`);
     //  The assumption every line spends is stated as the last move, not
     //  discovered later.
-    expect(s4.derivation!.some((d) => /pulled R out of the integral/i.test(d.step)))
+    expect(s4.derivation!.some((d) => /takes R outside the integral/i.test(d.step)))
       .toBe(true);
   });
 
   it("says the engine's idealisation is built from the run, not declared", () => {
     const s5 = BATCH_MEMBRANE_STEPS[4]!;
-    expect(s5.note).toMatch(/cannot have been arranged/);
-    expect(s5.note).toMatch(/no ideal at all/);
+    expect(s5.note).toMatch(/No case declares either number/);
+    expect(s5.note).toMatch(/publishes no ideal/);
     expect(s5.formula).toContain(String.raw`R_0 = R_\mathrm{obs} \text{ at } t = 0`);
   });
 
   it("treats a blocking law as a claim about a mechanism", () => {
     const s6 = BATCH_MEMBRANE_STEPS[5]!;
     expect(s6.formula).toContain(String.raw`\dfrac{1}{A_\mathrm{eff}} = \dfrac{1}{A_w} + r_f(v)`);
-    expect(s6.note).toMatch(/refused by name/);
+    expect(s6.note).toMatch(/stop the run and are named/);
     expect(s6.note).toMatch(/written `reason`/);
   });
 
@@ -971,5 +972,61 @@ describe("the page's own answer to the construction", () => {
     const v = buildView(rising, kpis, null)!;
     expect(v.scan!.interior).toBe(false);
     expect(v.dfOptimum).toBeNull();
+  });
+});
+
+// ---- The chapter's form (C535 handbook) -------------------------------------
+
+describe("the chapter is a handbook chapter, in the third person", () => {
+  const toolSrc = readFileSync(new URL(
+    "../src/ui/methods/BatchMembraneTool.tsx", import.meta.url), "utf-8");
+  const lessonText = [
+    BATCH_MEMBRANE_OPENING,
+    ...BATCH_MEMBRANE_STEPS.flatMap((s) => [s.title, s.body, s.note ?? "",
+      ...(s.where ?? []).map((w) => w.means),
+      ...(s.derivation ?? []).map((d) => d.step)]),
+    ...BATCH_MEMBRANE_LIMITS.flatMap((l) => [l.title, l.body]),
+    ...BATCH_MEMBRANE_QUIZ.flatMap((q) => [q.q, q.feedback, ...q.options]),
+  ].join(" ");
+
+  it("sets the handbook form and keeps no gate, lead or anchor", () => {
+    expect(toolSrc).toContain('form: "handbook"');
+    expect(toolSrc).toContain("<LessonDocument");
+    expect(toolSrc).not.toMatch(/\bgate\(/);
+    expect(toolSrc).not.toContain("data-waits-for-prediction");
+    expect(toolSrc).not.toMatch(/\blead:/);
+  });
+
+  it("never addresses the reader: no you, your or coaching imperative", () => {
+    expect(lessonText).not.toMatch(/\b(you|your|yourself)\b/i);
+    const visible = toolSrc.replace(/\/\*[\s\S]*?\*\//g, "")
+      .split("\n").filter((l) => !/^\s*\/\//.test(l)).join("\n");
+    expect(visible).not.toMatch(/\b(you|your|yourself)\b/i);
+    expect(visible).not.toMatch(/\b(Try|Notice|Watch|Imagine|Raise|Flip|Turn)\b/);
+  });
+
+  it("opens with a summary that names both modes and the governing group", () => {
+    expect(BATCH_MEMBRANE_OPENING).toMatch(/concentration/);
+    expect(BATCH_MEMBRANE_OPENING).toMatch(/constant-volume diafiltration/);
+    expect(BATCH_MEMBRANE_OPENING).toMatch(/\\ln \\mathrm\{VCF\} \+ N/);
+  });
+
+  it("titles each section by its quantity, in nine sections", () => {
+    expect(BATCH_MEMBRANE_STEPS.map((s) => s.title)).toEqual([
+      "State variables of a batch membrane run",
+      "Concentration and constant-volume diafiltration",
+      "Volume concentration factor and diavolumes",
+      "Retention at constant rejection",
+      "Observed rejection and concentration polarisation",
+      "Fouling resistance and Hermia's blocking laws",
+      "Diafiltration time and the flux-concentration product",
+      "Optimum concentration by the flux-concentration construction",
+      "Product loss and the governing group ln VCF + N",
+    ]);
+  });
+
+  it("draws seven numbered worked examples under their sections", () => {
+    for (let n = 1; n <= 7; n++)
+      expect(toolSrc).toContain(`<Example n={${n}} `);
   });
 });

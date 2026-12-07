@@ -71,8 +71,8 @@ describe("the page states its scope, not a law", () => {
   it("step 2: two modes THIS tool treats, with the variable-volume mode named", () => {
     const b = step(2);
     expect(b).not.toContain("There are exactly two pure batch operations");
-    expect(b).toContain("This tool treats two batch modes");
-    expect(b).toContain("diafiltration at variable volume");
+    expect(b).toContain("This chapter treats two batch modes");
+    expect(b).toContain("Diafiltration at variable volume");
     expect(src[398 - 1]).toContain("constantVolume_ ? f.Q_p : 0.0");
   });
   it("step 6: the flux CAN fall, for named reasons", () => {

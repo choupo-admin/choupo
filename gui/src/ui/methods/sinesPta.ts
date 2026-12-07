@@ -28,7 +28,7 @@
   EVERY NUMBER CARRIES ITS STATUS (`Status`): DOCUMENTED (read in a primary
   document, at the page given), ATTRIBUTED (a conclusion or estimate that a
   document states as its own -- the inquiry commission's, the auditor's --
-  and that this page repeats as theirs), CALCULATION (this page's own
+  and that this chapter repeats as theirs), CALCULATION (this chapter's own
   arithmetic on documented figures), or ASSUMPTION (a teaching value, or a
   modelling choice, that no document read gives).  And every documented
   figure carries WHEN it is from (`Period`), because information that came
@@ -65,7 +65,7 @@ import { fmtMoney } from "../../case/tornado.js";
 
 /** documented: read in a primary document at the page given;
  *  attributed: a conclusion or estimate a document states as its own;
- *  calculation: this page's arithmetic on documented figures;
+ *  calculation: this chapter's arithmetic on documented figures;
  *  assumption: a teaching value or modelling choice no document gives. */
 export type Status = "documented" | "attributed" | "calculation" | "assumption";
 
@@ -77,10 +77,10 @@ export const STATUS_WORD: Record<Status, string> = {
 export const STATUS_MEANING: Record<Status, string> = {
   documented: "read in a primary public document, at the page given",
   attributed: "a conclusion or estimate that a document states as its own; "
-    + "repeated here as that document's, not as this page's",
-  calculation: "this page's own arithmetic on documented figures",
+    + "repeated here as that document's, not as this chapter's",
+  calculation: "this chapter's own arithmetic on documented figures",
   assumption: "a teaching value or modelling choice that no document read "
-    + "gives; change it",
+    + "gives",
 };
 
 /** When a documented fact is from.  The decision is the period up to the
@@ -183,16 +183,16 @@ export const APPRAISAL_INPUTS: readonly AppraisalInput[] = [
     basis: "a teaching value" },
   { key: "captive", label: "volume the captive customer buys Q_c", unit: "kt/yr",
     min: 0, max: 1000, step: 10, status: "assumption",
-    basis: "the model ASSUMES the customer buys the contract's maximum every "
+    basis: "the model assumes the customer buys the contract's maximum every "
       + "year.  The 2010 contract set an annual quantity, by written offer, of "
       + "up to 450 000 t/yr while LSB was a shareholder (LSB-2012 pp. 29, 183; "
       + "LSB-2014 pp. 122-123): a maximum, not a guaranteed purchase.  At the 2008 "
-      + "decision the plan assumed the whole output (CPI-2019 p. 288); set "
-      + "700 to see that case" },
+      + "decision the plan assumed the whole output (CPI-2019 p. 288), which a value of "
+      + "700 represents" },
   { key: "captiveStopsAfter", label: "captive customer stops buying after "
       + "operating year (0 = never)", unit: "yr",
     min: 0, max: 30, step: 1, status: "assumption",
-    basis: "a downside case you set.  Later information: the customer filed "
+    basis: "a downside case set by the controls.  Later information: the customer filed "
       + "for insolvency in June 2013, about fifteen months after PTA "
       + "production began (LSB-2014 p. 8)" },
   { key: "spread", label: "industry spread S", unit: "US$/t",
@@ -220,8 +220,8 @@ export const APPRAISAL_INPUTS: readonly AppraisalInput[] = [
       + "(CPI-2019 p. 310)" },
   { key: "delayYears", label: "delay of the start-up D", unit: "yr",
     min: 0, max: 5, step: 1, status: "assumption",
-    basis: "a scenario you set.  In this model a delay only shifts the "
-      + "operating years: it adds no cost unless you add one.  Later "
+    basis: "a scenario set by the controls.  In this model a delay only shifts the "
+      + "operating years: it adds no cost unless one is added.  Later "
       + "information: PTA production began in March 2012 (CPI-2019 p. 320)" },
   { key: "discountRate", label: "discount rate i", unit: "-",
     min: 0, max: 0.3, step: 0.005, status: "assumption",
@@ -347,7 +347,7 @@ const pctText = (v: number): string => `${(100 * v).toFixed(0)} %`;
 export const TORNADO_RANGES: readonly TornadoRange[] = [
   { key: "spread", label: "spread S", low: 87, high: 231,
     text: (v) => `${v} US$/t`,
-    basis: "retrospective scenarios, not available at the decision: IVL's "
+    basis: "retrospective scenarios, later than the decision: IVL's "
       + "industry spreads for 2014, Asia 87 and West (a 50:50 North America : "
       + "Europe index, not the Sines plant's own) 231 (IVL-AR2015)" },
   { key: "capex", label: "capital cost C", low: 360, high: 462.056,
@@ -377,7 +377,7 @@ export const TORNADO_RANGES: readonly TornadoRange[] = [
 ];
 
 export const TORNADO_CAVEAT = "One input moved at a time, every other at the "
-  + "value set in the inputs.  A sensitivity, NOT an uncertainty analysis: the ends "
+  + "value set in the inputs.  A sensitivity and not an uncertainty analysis: the ends "
   + "are not equally likely and the inputs are not independent.  An "
   + "illustrative teaching scenario, not an estimate of the historical "
   + "project.";
@@ -411,6 +411,74 @@ export function tornadoFigure(a: Appraisal,
 }
 
 export { fmtMoney };
+
+// ---- the pieces the worked examples write out ----------------------------
+
+/** One payment of the capital: the construction year j, the payment C/N_c,
+ *  its discount factor and its present value [M EUR]. */
+export interface CapitalTerm { j: number; payment: number; factor: number; pv: number }
+
+export function pvCapitalTerms(a: Appraisal): CapitalTerm[] {
+  const Nc = intOf(a.constructionYears, 1);
+  const out: CapitalTerm[] = [];
+  for (let j = 1; j <= Nc; j++) {
+    const payment = a.capex / Nc;
+    const factor = df(a.discountRate, j);
+    out.push({ j, payment, factor, pv: payment * factor });
+  }
+  return out;
+}
+
+/** The annuity factor (1 - (1+i)^-N)/i; N at a zero rate. */
+export function annuityFactor(i: number, N: number): number {
+  return i === 0 ? N : (1 - Math.pow(1 + i, -N)) / i;
+}
+
+/** The line y = intercept + slope x through two points, and where it is zero. */
+export function lineThrough(x1: number, y1: number, x2: number, y2: number):
+  { slope: number; intercept: number; root: number } {
+  const slope = (y2 - y1) / (x2 - x1);
+  const intercept = y1 - slope * x1;
+  return { slope, intercept, root: -intercept / slope };
+}
+
+/** A downside case of the tornado's kind: a label, what was moved, the NPV and
+ *  the break-even spread with the other inputs as set. */
+export interface DownsideCase { label: string; moved: string; npv: number; breakEven: number }
+
+export function downsideCases(a: Appraisal): DownsideCase[] {
+  const one = (label: string, moved: string, patch: Partial<Appraisal>): DownsideCase => {
+    const b = { ...a, ...patch };
+    return { label, moved, npv: appraise(b).npv, breakEven: breakEvenSpread(b) };
+  };
+  return [
+    one("inputs as set", "nothing", {}),
+    one("captive customer stops after operating year 2",
+      "captive stops after: 2 yr", { captiveStopsAfter: 2 }),
+    one("start-up two years late", "delay D: 2 yr", { delayYears: 2 }),
+    one("spread at the 2014 Asian figure", "spread S: 87 US$/t", { spread: 87 }),
+    one("the whole output merchant", "captive volume Q_c: 0 kt/yr", { captive: 0 }),
+  ];
+}
+
+/** The break-even spread of an appraisal set beside each published spread:
+ *  the gap s* - s, and the NPV at that constant spread.  Retrospective only. */
+export interface SpreadComparison {
+  label: string; spread: number; gap: number; npv: number;
+}
+
+export function publishedComparison(a: Appraisal): SpreadComparison[] {
+  const sStar = breakEvenSpread(a);
+  const rows: SpreadComparison[] = [];
+  for (const r of PUBLISHED_SPREADS) {
+    rows.push({ label: `Asia, ${r.year}`, spread: r.asia, gap: sStar - r.asia,
+      npv: appraise({ ...a, spread: r.asia }).npv });
+    if (r.west !== null)
+      rows.push({ label: `West index, ${r.year}`, spread: r.west, gap: sStar - r.west,
+        npv: appraise({ ...a, spread: r.west }).npv });
+  }
+  return rows;
+}
 
 // ---- the documented facts the page draws ----------------------------------
 
@@ -482,19 +550,19 @@ export function offtakeRows(): OfftakeRow[] {
     { quantity: "what the plan assumed the shareholder would buy",
       value: "the whole output", period: "decision", source: "CPI-2019 p. 288",
       status: "documented" },
-    { quantity: "the contract's MAXIMUM: an annual quantity set by written "
+    { quantity: "the contract's maximum: an annual quantity set by written "
         + "offer, while LSB was a shareholder", value: `up to ${OFFTAKE.contract}`,
       period: "construction", source: "LSB-2012 pp. 29, 183; LSB-2014 pp. 122-123",
       status: "documented" },
     { quantity: `what LSB's PET plants (${OFFTAKE.petCapacity} kt/yr) needed`,
       value: `${OFFTAKE.need}`, period: "operation", source: "LSB-2012 p. 37",
       status: "documented" },
-    { quantity: "share of nominal capacity NOT covered by the contract's "
+    { quantity: "share of nominal capacity not covered by the contract's "
         + "maximum: 1 - 450/700", value: pct(merchantShareAt(OFFTAKE.capacity, OFFTAKE.contract)),
-      period: null, source: "this page's arithmetic", status: "calculation" },
+      period: null, source: "this chapter's arithmetic", status: "calculation" },
     { quantity: "the same against LSB's whole need: 1 - 470/700",
       value: pct(merchantShareAt(OFFTAKE.capacity, OFFTAKE.need)),
-      period: null, source: "this page's arithmetic", status: "calculation" },
+      period: null, source: "this chapter's arithmetic", status: "calculation" },
   ];
 }
 

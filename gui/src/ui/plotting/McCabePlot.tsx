@@ -138,20 +138,21 @@ export function McCabePlot(
     <Stack gap="sm" style={{ flex: wide ? "1 1 60%" : "1 1 auto", minWidth: 0, minHeight: 0, height: "100%" }}>
       {/* THE banners — never a silent failure; the geometry of why is announced. */}
       {res.azeotrope && (
-        <Alert color="orange" variant="light" title="Azeotrope — the staircase cannot cross y = x" py={6}>
+        <Alert color="orange" variant="light" title="Azeotrope: the staircase does not cross y = x" py={6}>
           <Text size="xs">
-            The equilibrium curve meets the 45° line at x ≈ {res.azeotrope.x.toFixed(3)} — no operating
-            line steps past it. A simple column cannot purify beyond the azeotrope (e.g. why ethanol/water
-            stops near ~89 mol%). Choose feed/product specs on one side of it.
+            The equilibrium curve meets the 45° line at x ≈ {res.azeotrope.x.toFixed(3)}; no step of the
+            staircase crosses it. A simple column at this pressure delivers no product beyond the azeotrope
+            (ethanol/water: about 89 mol% ethanol). The construction requires the feed and both product
+            compositions on one side of it.
           </Text>
         </Alert>
       )}
       {res.pinched && !res.azeotrope && (
-        <Alert color="red" variant="light" title="Pinched — infinite stages" py={6}>
+        <Alert color="red" variant="light" title="Pinch: infinite number of stages" py={6}>
           <Text size="xs">
             R = {effectiveR.toFixed(3)} ≤ R_min(q) = {res.rMin.toFixed(3)}: the operating line touches the
-            equilibrium curve{res.pinch ? ` at the pinch x ≈ ${res.pinch.x.toFixed(3)}` : ""} — the staircase
-            is trapped and N → ∞. Raise the reflux above R_min.
+            equilibrium curve{res.pinch ? ` at the pinch x ≈ ${res.pinch.x.toFixed(3)}` : ""}: the steps
+            shorten without limit and N → ∞. A finite count requires R &gt; R_min.
           </Text>
         </Alert>
       )}
@@ -177,7 +178,7 @@ export function McCabePlot(
             <Text size="xs" fw={600}>
               {useFactor ? "R / R_min" : "Reflux ratio  R"} = {(useFactor ? R : effectiveR).toFixed(2)}
             </Text>
-            <Tooltip label="bind the slider to R_min (× minimum reflux) instead of the absolute reflux ratio — '1.3× minimum' is often the better design lens" multiline w={260} withArrow>
+            <Tooltip label="Sets the reflux as a multiple of R_min instead of as the absolute ratio R; design practice specifies the reflux as a multiple of the minimum, such as 1.3 R_min." multiline w={260} withArrow>
               <Switch size="xs" checked={useFactor} label="× R_min" onChange={(e) => setUseFactor(e.currentTarget.checked)}
                 styles={{ label: { fontSize: 11 } }} />
             </Tooltip>
@@ -216,12 +217,12 @@ export function McCabePlot(
         <SetField label={`x_D (${compA})`} value={xD} onChange={(v) => setXD(clamp(v, xF + 0.01, 0.999))} />
         <SetField label={`x_W (${compA})`} value={xW} onChange={(v) => setXW(clamp(v, 0.001, xF - 0.01))} />
         <SetField label={`x_F (${compA})`} value={xF} onChange={(v) => setXF(clamp(v, xW + 0.01, xD - 0.01))} />
-        <Tooltip label="Murphree tray efficiency E_MV: each tray reaches only this fraction of the way to equilibrium, so the staircase steps to a pseudo-curve (dashed) and more trays are needed. E_MV = 1 is ideal stages. Overall column efficiency is the O'Connell correlation E_o ≈ 0.49·(α·μ_L)^-0.245 (~0.5 typical)." multiline w={300} withArrow>
+        <Tooltip label="Murphree tray efficiency E_MV: each tray reaches only this fraction of the way to equilibrium, so the staircase steps to a pseudo-curve (dashed) and more trays are needed. E_MV = 1 gives equilibrium stages. The O'Connell correlation gives the overall column efficiency, E_o ≈ 0.49·(α·μ_L)^-0.245, commonly about 0.5." multiline w={300} withArrow>
           <span style={{ display: "inline-block" }}>
             <SetField label="E_MV (tray eff.)" value={eff} onChange={(v) => setEff(clamp(v, 0.1, 1))} />
           </span>
         </Tooltip>
-        <Tooltip label="total condenser: the distillate is liquid of composition x_D and the condenser is not a stage.  partial condenser: the distillate is vapour of composition x_D and the condenser IS an equilibrium stage — the FIRST step of the staircase.  The staircase and N do not change; one fewer of the steps is a tray." multiline w={280} withArrow>
+        <Tooltip label="total condenser: the distillate is liquid of composition x_D and the condenser is not a stage.  partial condenser: the distillate is vapour of composition x_D and the condenser is an equilibrium stage, the first step of the staircase.  The staircase and N do not change; one fewer of the steps is a tray." multiline w={280} withArrow>
           <Switch size="xs" checked={!totalCondenser} label="partial condenser (one stage is the condenser)"
             onChange={(e) => setTotalCondenser(!e.currentTarget.checked)} styles={{ label: { fontSize: 11 } }} />
         </Tooltip>
@@ -292,7 +293,7 @@ function ConstructionPlot(
     { type: "scatter", mode: "lines", name: "y = x", x: [0, 1], y: [0, 1],
       line: { color: PLOT_COLORS.axis, width: 1, dash: "dash" }, hoverinfo: "skip" },
     // the REAL equilibrium curve y*(x)
-    { type: "scatter", mode: "lines", name: `y*(x) — equilibrium (real)`, x: cx, y: cy,
+    { type: "scatter", mode: "lines", name: `y*(x), equilibrium (engine's model)`, x: cx, y: cy,
       line: { color: PLOT_COLORS.accent, width: 2.5 },
       hovertemplate: `x: %{x:.4f}<br>y*: %{y:.4f}<extra></extra>` },
   ];

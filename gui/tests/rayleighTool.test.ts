@@ -52,6 +52,9 @@ import {
   knobOverrides,
   potHistory,
   trapezoidAreaInView,
+  rayleighConstantAlpha,
+  alphaInWindow,
+  rectifierIntegral,
   type AreaPoint,
 } from "../src/ui/methods/RayleighTool.js";
 // The classroom feed's mechanics (textual override + witness clone) — pure
@@ -91,7 +94,7 @@ describe("detectRayleighStill — the servability predicate", () => {
     };
     const a = detectRayleighStill(cols, vars);
     expect(a.active).toBe(false);
-    expect(a.reason).toContain("BINARY");
+    expect(a.reason).toContain("binary pot");
   });
 
   it("does NOT activate without series data — a falling holdup cannot be attested", () => {
@@ -309,5 +312,80 @@ describe("the classroom witness — still01 bundled and knob-addressable", () =>
     expect(overrides).toHaveLength(RAYLEIGH_KNOBS.length - 1);
     // The full default set covers every knob, P included.
     expect(knobOverrides(defaultKnobValues())).toHaveLength(RAYLEIGH_KNOBS.length);
+  });
+});
+
+// ---- The chapter's own arithmetic (handbook form) ---------------------------
+
+describe("constant relative volatility — the closed form of the Rayleigh equation", () => {
+  const alpha = 2.4;
+  const yStarOf = (x: number) => (alpha * x) / (1 + (alpha - 1) * x);
+  const curve = {
+    pts: Array.from({ length: 201 }, (_, i) => {
+      const x = i / 200;
+      return { x, y: yStarOf(x) };
+    }),
+  };
+
+  it("equals the graphical area on a curve of constant alpha, to the trapezoid error", () => {
+    const pot = potHistory(
+      { "p.n_a": [0.5, 0.25, 0.05], "p.n_b": [0.5, 0.45, 0.45] },
+      { active: true, unit: "p", components: ["a", "b"], moleColumns: ["p.n_a", "p.n_b"],
+        tempColumn: null, reason: null })!;
+    const con = buildConstruction(curve, pot);
+    const closed = rayleighConstantAlpha(alpha, pot.x0, pot.xEnd)!;
+    expect(closed).toBeGreaterThan(0);
+    expect(Math.abs(con.area! - closed) / closed).toBeLessThan(2e-3);
+  });
+
+  it("is zero for an unchanged pot and refuses alpha = 1 and compositions outside (0, 1)", () => {
+    expect(rayleighConstantAlpha(2.4, 0.4, 0.4)).toBeCloseTo(0, 12);
+    expect(rayleighConstantAlpha(1, 0.5, 0.2)).toBeNull();
+    expect(rayleighConstantAlpha(2, 1, 0.2)).toBeNull();
+    expect(rayleighConstantAlpha(2, 0.5, 0)).toBeNull();
+  });
+
+  it("alphaInWindow recovers a constant alpha exactly, with min = max = mean", () => {
+    const w = alphaInWindow(curve, 0.1, 0.6)!;
+    expect(w.mean).toBeCloseTo(alpha, 10);
+    expect(w.min).toBeCloseTo(alpha, 10);
+    expect(w.max).toBeCloseTo(alpha, 10);
+    expect(w.count).toBeGreaterThan(50);
+    expect(alphaInWindow(curve, 2, 3)).toBeNull();
+  });
+});
+
+describe("rectifierIntegral — the generalised Rayleigh integral on written instants", () => {
+  // A pot that loses product at constant x_D = 0.9 from x0 = 0.5: the
+  // balance gives ln(W0/W) = ln((xD - xW)/(xD - x0)) exactly; the trapezoid
+  // sum on 400 instants must reproduce it.
+  const xD0 = 0.9, x0 = 0.5, W0 = 1.0, W1 = 0.4;
+  const n = 400;
+  const nb: number[] = [], nt: number[] = [], xd: number[] = [];
+  for (let i = 0; i < n; ++i) {
+    const W = W0 + (W1 - W0) * (i / (n - 1));
+    // Component balance with constant x_D: W x = W0 x0 - xD (W0 - W).
+    const x = (W0 * x0 - xD0 * (W0 - W)) / W;
+    nb.push(W * x); nt.push(W * (1 - x)); xd.push(xD0);
+  }
+  const traj = { t: nb.map((_, i) => i), vars: {
+    "still.n_benzene": nb, "still.n_toluene": nt, "still.xD_benzene": xd } };
+
+  it("matches ln(W0/W) of the holdups on a constant-x_D pot", () => {
+    const r = rectifierIntegral(traj)!;
+    expect(r.count).toBe(n);
+    expect(r.lnW).toBeCloseTo(Math.log(W0 / W1), 12);
+    expect(r.integral).toBeCloseTo(r.lnW, 4);
+    const xW = r.xW;
+    expect(r.integral).toBeCloseTo(Math.log((xD0 - xW) / (xD0 - x0)), 4);
+  });
+
+  it("is null without the distillate column or when x_D does not exceed the pot", () => {
+    expect(rectifierIntegral(undefined)).toBeNull();
+    expect(rectifierIntegral({ t: [0, 1], vars: {
+      "still.n_benzene": [1, 0.5], "still.n_toluene": [1, 1] } })).toBeNull();
+    expect(rectifierIntegral({ t: [0, 1], vars: {
+      "still.n_benzene": [1, 0.5], "still.n_toluene": [1, 1],
+      "still.xD_benzene": [0.4, 0.4] } })).toBeNull();
   });
 });

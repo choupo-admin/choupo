@@ -20,8 +20,8 @@
        witnesses' own `newtonLog` files, written by THIS tree's engine before
        the test runs (witnessOutputs.ts).  The engine moves a printed digit,
        this goes red.
-    2. Every `file:line` the lesson cites lands on the statement it claims
-       (the numericsLessons ANCHORS precedent) and lies inside the file.
+    2. Every engine file the chapter names contains the statement the text
+       relies on (ANCHORS: file, needle; no line numbers).
     3. The labels the page draws the log with -- elements, species, atom
        counts -- are the witnesses' own declarations, and the knobs land on
        the slots the witness declares.
@@ -36,7 +36,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
 import {
-  EP_LIMITS, EP_QUOTED, EP_STEPS,
+  EP_LIMITS, EP_OPENING, EP_QUIZ, EP_QUOTED, EP_STEPS,
 } from "../src/ui/methods/elementPotentialLesson.js";
 import {
   EP_LIQUID_WITNESS, EP_LOGS, EP_UNITS, EP_WITNESS, LOG_HEADER, SHIFT_ATOMS,
@@ -96,20 +96,33 @@ describe("the lesson's shape", () => {
       if (s.formula) expect(s.where?.length ?? 0).toBeGreaterThan(0);
   });
 
-  it("is registered live on the numerics shelf and links, not copies, the Claus page", () => {
+  it("is registered live on the numerics shelf", () => {
     const t = METHOD_TOOLS.find((x) => x.id === "element-potential");
     expect(t?.status).toBe("live");
     expect(t?.theory).toBe("ch:gibbs-reactor");
-    expect(prose(EP_STEPS[0]!.body)).toContain("The allotrope nobody declared");
-    expect(METHOD_TOOLS.some((x) => x.id === "claus-gibbs")).toBe(true);
+  });
+
+  it("is a handbook chapter: the tool draws a LessonDocument of the handbook form, with no coaching", () => {
+    const tool = read("gui/src/ui/methods/ElementPotentialTool.tsx");
+    expect(tool).toContain('form: "handbook"');
+    expect(tool).toContain("<LessonDocument");
+    expect(tool).not.toMatch(/gate\(|data-waits-for-prediction|LessonPredict/);
+    //  The owner's ruling (2026-12-06): no user-visible string addresses the reader.
+    const texts = [
+      read("gui/src/ui/methods/ElementPotentialTool.tsx"),
+      read("gui/src/ui/methods/elementPotentialLesson.ts"),
+      read("gui/src/ui/methods/elementPotentialRun.ts"),
+    ].join("\n").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
+    expect(texts).not.toMatch(/\b[Yy]ou(r|rself)?\b/);
+    expect(EP_OPENING).toMatch(/\\\(M\+1\\\)/);
   });
 
   it("says the phases are searched, not added to the Newton", () => {
     //  ElementPotential.H said "the larger M+2 two-phase system is solved"
-    //  until 2026-09-27; the code bisects the liquid amount.  The page says
+    //  until 2026-09-27; the code bisects the liquid amount.  The chapter says
     //  what the code does.
     expect(prose(EP_STEPS[3]!.body)).toContain("Neither a liquid nor a solid "
-      + "makes the Newton bigger");
+      + "makes the Newton larger");
     expect(allText()).not.toMatch(/M\s*\+\s*2/);
   });
 
@@ -118,7 +131,7 @@ describe("the lesson's shape", () => {
     //  energy balance did NOT close, and it was true: the reactor priced its
     //  two-phase feed as a vapour.  The claim now follows the gate's own
     //  ledger -- a case pinned in check_energy_closure.KNOWN_OPEN is a plant
-    //  that does not close, so the page may not say it does.
+    //  that does not close, so the chapter may not say it does.
     const gate = read("bin/curate/check_energy_closure.py");
     const pinned = gate.match(/^KNOWN_OPEN = \{([\s\S]*?)^\}/m)?.[1] ?? "";
     expect(gate).toMatch(/UNIT_DUTY_IS_DH = \{[^}]*"gibbsReactor"/);
@@ -198,6 +211,37 @@ describe("every number the prose quotes is the engine's own", () => {
     expect(sameAsPrinted(Q.liquidL, L[L.length - 1]!.x)).toBe(true);
   });
 
+  it("the ratio of the liquid test, and the answers of the problems", () => {
+    const yP = pick(liquid, "liquidTest", 0, "yP_water")!;
+    const ps = pick(liquid, "liquidTest", 0, "Psat_water")!;
+    expect(sameAsPrinted(Q.liquidRatio, yP / ps)).toBe(true);
+    //  The distractor of the problem "new-phase" is the inverse ratio.
+    expect(ps / yP).toBeCloseTo(0.834, 3);
+    //  pi_C + 2 pi_O of CO2 is the CO2 row of the stationarity table.
+    const it = routeEnd(shift, "leastSquaresSeed")!.iteration;
+    const piC = pick(shift, "leastSquaresSeed", it, "pi_C")!;
+    const piO = pick(shift, "leastSquaresSeed", it, "pi_O")!;
+    expect(sameAsPrinted(Q.shiftMuCO2, piC + 2 * piO)).toBe(true);
+    //  The problems' other distractors are what their wrong readings give.
+    expect(piC + piO).toBeCloseTo(-43.48, 2);
+    expect(2 * piO).toBeCloseTo(-88.63, 2);
+    expect(Math.exp(-3)).toBeCloseTo(0.0498, 4);
+    expect(Math.exp(2 * Number(Q.shiftLnK.replace("-", "-")))).toBeGreaterThan(17);
+  });
+
+  it("the feeds the text quotes: CO of the shift reactor and the ammonia feed's total", () => {
+    const feedShift = read(`${CASE}/0/feedShift`);
+    const co = Number(/CO\s+([\d.]+) kmol\/h/.exec(feedShift)![1]) * 1000 / 3600;
+    expect(sameAsPrinted(Q.shiftFeedCO, co)).toBe(true);
+    const feedAmm = read(`${CASE}/0/feedAmmonia`);
+    const tot = [...feedAmm.matchAll(/^\s+(?:NH3|O2|N2)\s+([\d.]+) kmol\/h;/gm)]
+      .reduce((a, m) => a + Number(m[1]), 0) * 1000 / 3600;
+    expect(sameAsPrinted(Q.ammoniaFeedTotal, tot)).toBe(true);
+    const wq = Number(Q.ammoniaSeedNWater.replace(" × 10", "e").replace("⁷", "7"));
+    expect(sameAsPrinted(Q.ammoniaSeedRatio.replace(" × 10", "e").replace("⁶", "6"),
+      wq / tot)).toBe(true);
+  });
+
   it("the solid: pi_C - g_C/RT is the activity the engine tested, then the search", () => {
     const it = routeEnd(coking, "leastSquaresSeed")!.iteration;
     const piC = pick(coking, "leastSquaresSeed", it, "pi_C")!;
@@ -234,28 +278,14 @@ describe("every number the prose quotes is the engine's own", () => {
       { iteration: Q.ammoniaReseedIterations, converged: true });
     expect(sameAsPrintedOrMagnitude(Q.ammoniaReseedNormF, pick(ammonia, "primalReseed", 0, "normF")!)).toBe(true);
     //  The re-seed Newton starts exactly where the primal left off.
+    expect(sameAsPrinted(Q.ammoniaReseedLnnNH3, pick(ammonia, "primalReseed", 0, "lnn_NH3")!)).toBe(true);
     for (const q of ["pi_N", "pi_H", "pi_O", "lnN"])
       expect(pick(ammonia, "primalReseed", 0, q)).toBe(pick(ammonia, "primalSeed",
         Q.ammoniaPrimalIterations, q));
   });
 });
 
-// ---- citations ----------------------------------------------------------------
-
-/** Every `File.ext:NNN(–MMM)` the lesson cites; a bare `:NNN` inherits the
- *  file named before it ("NewtonND.cpp:478 ... (:480)"). */
-function citations(): { file: string; lo: number; hi: number }[] {
-  const src = readFileSync(join(ROOT, "gui/src/ui/methods/elementPotentialLesson.ts"), "utf-8");
-  const out: { file: string; lo: number; hi: number }[] = [];
-  let last = "";
-  for (const m of src.matchAll(/([A-Za-z]+\.(?:H|cpp))?:(\d+)(?:[–-](\d+))?/g)) {
-    if (m[1]) last = m[1];
-    else if (m.index! > 0 && /[\w.]/.test(src[m.index! - 1]!)) continue;
-    if (!last) continue;
-    out.push({ file: last, lo: Number(m[2]), hi: Number(m[3] ?? m[2]) });
-  }
-  return out;
-}
+// ---- engine statements the text relies on -----------------------------------------
 
 function resolve(file: string): string {
   const hits: string[] = [];
@@ -271,59 +301,38 @@ function resolve(file: string): string {
   return hits[0]!;
 }
 
-//  [file, line, the statement that line must carry]
-const ANCHORS: readonly [string, number, string][] = [
-  ["GibbsMethod.cpp", 52, "clampArg"],
-  ["GibbsMethod.cpp", 78, "auto residual"],
-  ["GibbsMethod.cpp", 86, "std::exp(clampArg(arg))"],
-  ["GibbsMethod.cpp", 96, "r[M] = Ntot - std::exp(ln_N)"],
-  ["GibbsMethod.cpp", 102, "sVector x0(M + 1"],
-  ["GibbsMethod.cpp", 124, "gaussSolve(AAt, Arhs)"],
-  ["GibbsMethod.cpp", 131, "ndo.tolerance = 1.0e-8"],
-  ["GibbsMethod.cpp", 132, "ndo.maxIter   = 80"],
-  ["GibbsMethod.cpp", 68, "Effective standard-state Gibbs = g_over_RT PLUS the fugacity correction"],
-  ["GibbsMethod.cpp", 237, "gibbsPrimalSeed(A, b, gTilde, N0)"],
-  ["GibbsMethod.cpp", 316, "NO clamp"],
-  ["GibbsMethod.cpp", 413, "GibbsPrimalSeed gibbsPrimalSeed("],
-  ["GibbsMethod.cpp", 523, "scalar lambda = (big > 2.0)"],
-  ["NewtonND.cpp", 675, "fdJacobian(Fcount, x, Fx"],
-  ["NewtonND.cpp", 905, "gaussSolve(J, minusFx)"],
-  ["NewtonND.cpp", 908, "Singular Jacobian"],
-  ["NewtonND.cpp", 932, "Backtracking line search"],
-  ["NewtonND.cpp", 1070, "if (normFNew < normF) break"],
-  ["ElementPotential.cpp", 63, "if (y_i * P > Psat)"],
-  ["ElementPotential.cpp", 71, "if (nSuper > 1) { eq.supersaturatedNotCondensed"],
-  ["ElementPotential.cpp", 79, "const scalar sat_y = PsatC / P"],
-  ["ElementPotential.cpp", 110, "L = 0.5 * (Llo + Lhi)"],
-  ["GibbsSolidPhase.cpp", 105, "scalar a = -g_over_RT"],
-  ["GibbsSolidPhase.cpp", 245, "v.lnActivityWithout > pureSolidPhase::kLnActivityAppears"],
-  ["GibbsSolidPhase.cpp", 273, "const scalar lim = p.b[k] / p.A[k][c]"],
-  ["GibbsSolidPhase.cpp", 324, "if (rn > 0.0) lo = n; else hi = n;"],
-  ["GibbsReactor.cpp", 814, "kpis_[\"lambda_\" + elems[j]]"],
+//  [file, the statement the chapter relies on]; each file is named in an
+//  "In the engine" note of the chapter.
+const ANCHORS: readonly [string, string][] = [
+  ["GibbsMethod.cpp", "clampArg"],
+  ["GibbsMethod.cpp", "std::exp(clampArg(arg))"],
+  ["GibbsMethod.cpp", "r[M] = Ntot - std::exp(ln_N)"],
+  ["GibbsMethod.cpp", "ndo.tolerance = 1.0e-8"],
+  ["GibbsMethod.cpp", "ndo.maxIter   = 80"],
+  ["GibbsMethod.cpp", "gaussSolve(AAt, Arhs)"],
+  ["GibbsMethod.cpp", "gibbsPrimalSeed(A, b, gTilde, N0)"],
+  ["GibbsMethod.cpp", "scalar lambda = (big > 2.0)"],
+  ["NewtonND.cpp", "fdJacobian(Fcount, x, Fx"],
+  ["NewtonND.cpp", "Singular Jacobian"],
+  ["NewtonND.cpp", "Backtracking line search"],
+  ["NewtonND.cpp", "if (normFNew < normF) break"],
+  ["ElementPotential.cpp", "if (y_i * P > Psat)"],
+  ["ElementPotential.cpp", "const scalar sat_y = PsatC / P"],
+  ["ElementPotential.cpp", "L = 0.5 * (Llo + Lhi)"],
+  ["GibbsSolidPhase.cpp", "scalar a = -g_over_RT"],
+  ["GibbsSolidPhase.cpp", "const scalar lim = p.b[k] / p.A[k][c]"],
+  ["GibbsSolidPhase.cpp", "if (rn > 0.0) lo = n; else hi = n;"],
+  ["GibbsReactor.cpp", "kpis_[\"lambda_\" + elems[j]]"],
 ];
 
-describe("every file:line the lesson cites lands on what it claims", () => {
-  const cites = citations();
-
-  it("found the citations -- an empty audit is not a passing audit", () => {
-    expect(cites.length).toBeGreaterThan(20);
-  });
-
-  it("resolves each to a real line of a real file", () => {
-    for (const c of cites) {
-      const n = readFileSync(resolve(c.file), "utf-8").split("\n").length;
-      expect(c.hi, `${c.file}:${c.lo}–${c.hi}`).toBeLessThanOrEqual(n);
-      expect(c.lo).toBeLessThanOrEqual(c.hi);
-    }
-  });
-
-  it("lands each load-bearing citation on its statement, and the page cites it", () => {
-    for (const [file, line, needle] of ANCHORS) {
-      const text = readFileSync(resolve(file), "utf-8").split("\n")[line - 1] ?? "";
-      expect(text, `${file}:${line} should carry ${JSON.stringify(needle)}`)
+describe("every engine file the chapter names carries the statement it relies on", () => {
+  it("finds each statement in its file, and the chapter names the file", () => {
+    const text = EP_STEPS.map((s) => s.note ?? "").join(" ") + " "
+      + EP_STEPS.map((s) => s.body).join(" ");
+    for (const [file, needle] of ANCHORS) {
+      expect(readFileSync(resolve(file), "utf-8"), `${file} should carry ${JSON.stringify(needle)}`)
         .toContain(needle);
-      expect(cites.some((c) => c.file === file && c.lo <= line && line <= c.hi),
-        `${file}:${line} is anchored here but the lesson does not cite it`).toBe(true);
+      expect(text, `the chapter does not name ${file}`).toContain(file.replace(/\.cpp$/, ""));
     }
   });
 });
@@ -409,10 +418,10 @@ describe("the witnesses", () => {
 //  announce it", which the engine no longer does; the page must say what the
 //  engine does, and must not offer reactiveFlash as the general remedy (its
 //  liquid is chosen on the gas-only answer and it is refused the same way).
-describe("the one-condensable limit says the engine refuses", () => {
+describe("the one-condensable limit says the engine stops the run", () => {
   const l = EP_LIMITS.find((x) => x.id === "one-condensable")!;
   it("states the refusal and its remedy", () => {
-    expect(l.body).toMatch(/refuses the run/);
+    expect(l.body).toMatch(/stops the run/);
     expect(l.body).toMatch(/directMin/);
     expect(l.body).not.toMatch(/does not\s+announce it/);
   });
@@ -420,5 +429,24 @@ describe("the one-condensable limit says the engine refuses", () => {
     const src = read("src/unitOperations/reactor/GibbsReactor.cpp");
     expect(src).toMatch(/so it is not the equilibrium, and no answer/);
     expect(src).toMatch(/Use `model directMin;`/);
+  });
+});
+
+describe("the problems", () => {
+  it("each names steps that exist, with its correct option inside the list", () => {
+    const ns = EP_STEPS.map((x) => x.n);
+    for (const q of EP_QUIZ) {
+      for (const n of q.steps) expect(ns).toContain(n);
+      expect(q.correct).toBeGreaterThanOrEqual(0);
+      expect(q.correct).toBeLessThan(q.options.length);
+    }
+  });
+  it("the correct options are not all in one position", () => {
+    expect(new Set(EP_QUIZ.map((q) => q.correct)).size).toBeGreaterThanOrEqual(3);
+  });
+  it("keeps the ids of the earlier questions", () => {
+    const ids = EP_QUIZ.map((q) => q.id);
+    for (const id of ["unknowns", "positive", "potential-meaning", "new-phase", "seed"])
+      expect(ids).toContain(id);
   });
 });

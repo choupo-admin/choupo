@@ -158,7 +158,7 @@ export function parseLab(search: string): { setup: LabSetup; refused: null } | {
   const [T_C, P_bar, mu_uPas, Lmf, Dt, orificesPerM2, Dg_cm2s, u] = vals as [number, number, number, number, number, number, number, number];
   const gasId = q.get("gas") ?? LAB_DEFAULTS.gasId;
   if (!GASES.some((g) => g.id === gasId)) {
-    return { setup: null, refused: `the gas "${gasId}" is not one of the page's (${GASES.map((g) => g.id).join(", ")})` };
+    return { setup: null, refused: `the gas "${gasId}" is not one of the chapter's (${GASES.map((g) => g.id).join(", ")})` };
   }
   if (!(T_C > -273.15)) return { setup: null, refused: "the temperature must be above absolute zero" };
   if (!(P_bar > 0)) return { setup: null, refused: "the pressure must be positive" };
@@ -185,7 +185,7 @@ export function parseLab(search: string): { setup: LabSetup; refused: null } | {
         continue;
       }
     }
-    return { setup: null, refused: `the column "${it}" is neither one of the page's particles (${PARTICLES.map((p) => p.id).join(", ")}) nor own:d_um:rhoP:eps:F` };
+    return { setup: null, refused: `the column "${it}" is neither one of the chapter's particles (${PARTICLES.map((p) => p.id).join(", ")}) nor own:d_um:rhoP:eps:F` };
   }
   return { setup: { gasId, T_C, P_bar, mu_uPas, Lmf, Dt, orificesPerM2, Dg_cm2s, u, columns }, refused: null };
 }
@@ -217,7 +217,7 @@ export function gasOf(s: LabSetup): Gas {
 
 export function labelOf(c: LabColumnSpec): string {
   const x = PARTICLES.find((p) => p.id === c.kind);
-  return x ? x.short : "your particle";
+  return x ? x.short : "declared particle";
 }
 
 // ---- the computed state of one column ------------------------------------------------
@@ -356,7 +356,7 @@ export function columnState(ci: ColumnInputs, u: number, inventory: number): Col
     notes.push("The column is empty: every particle has been carried out.  Refill it to start again.");
   } else if (group === "C") {
     phase = "cohesive";
-    notes.push(`Group C. ${GELDART_SAYS.C}  The laboratory does not animate a fluidisation the page says does not happen: the column is drawn packed at every velocity, and the instruments show the page's Ergun numbers, which assume a powder that does fluidise.`);
+    notes.push(`Group C. ${GELDART_SAYS.C}  The laboratory does not animate a fluidisation the chapter says does not happen: the column is drawn packed at every velocity, and the instruments show the chapter's Ergun numbers, which assume a powder that does fluidise.`);
   } else if (u <= mf.u) {
     phase = "fixed";
   } else if (map.at === "particulate (no bubbles)") {
@@ -379,20 +379,20 @@ export function columnState(ci: ColumnInputs, u: number, inventory: number): Col
         phase = "bubbling"; Hfrom = "two-phase bed";
         rise = riseTable(bIn, bed.H, bed.deltaMean);
         const out = moriWenOutside(bIn);
-        if (out.length > 0) notes.push(`Mori and Wen's correlation is used outside the range the page knows for it (${out.join("; ")}): the voids' sizes are extrapolated.`);
+        if (out.length > 0) notes.push(`Mori and Wen's correlation is used outside the range the chapter knows for it (${out.join("; ")}): the voids' sizes are extrapolated.`);
       } else {
         phase = "beyond"; Hfrom = "two-phase bed, outside its regime";
-        notes.push(`In the ${map.at} regime the bubbles of the two-phase picture break up; the page computes nothing of its own for this regime.  The height drawn (dashed) is the two-phase result taken outside its regime, and no voids are drawn.`);
+        notes.push(`In the ${map.at} regime the bubbles of the two-phase picture break up; the chapter computes nothing of its own for this regime.  The height drawn (dashed) is the two-phase result taken outside its regime, and no voids are drawn.`);
       }
     } else {
       H = null; Hfrom = "none";
     }
   }
   if (carriedOut && phase !== "cohesive" && phase !== "empty") {
-    notes.push("The gas is faster than these particles' terminal velocity: they are carried out through the top.  How fast the column empties is not computed (the page gives no elutriation rate); the drawing empties it at a fixed pace.");
+    notes.push("The gas is faster than these particles' terminal velocity: they are carried out through the top.  How fast the column empties is not computed (the chapter gives no elutriation rate); the drawing empties it at a fixed pace.");
   }
   if (carriedOut && phase === "cohesive") {
-    notes.push("The gas is faster than a single particle's terminal velocity; a cohesive powder leaves as clumps the page does not describe, so nothing is drawn leaving.");
+    notes.push("The gas is faster than a single particle's terminal velocity; a cohesive powder leaves as clumps the chapter does not describe, so nothing is drawn leaving.");
   }
   if (H !== null && H > columnTop) notes.push(`The computed bed height, ${H.toPrecision(3)} m, is taller than the drawn column, ${columnTop.toPrecision(3)} m: the drawing is cut at the top.`);
   if (bed && bed.profile.some((q) => q.db > ci.Dt)) {

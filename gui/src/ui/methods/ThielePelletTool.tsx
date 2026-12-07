@@ -25,66 +25,64 @@ License
     Credit and attribution: see AUTHORS
     Required legal notices:  see NOTICE
 \*---------------------------------------------------------------------------*/
-
 /*---------------------------------------------------------------------------*\
-  ThielePelletTool — the intraparticle CONCENTRATION FIELD, drawn.
+  ThielePelletTool -- the chapter "Catalyst pellet: diffusion and reaction"
+  (tool thiele), in the handbook form of C535
+  (docs/design/c535-handbook-chapter.md): the text is DATA in thieleLesson.ts
+  (opening paragraph, seven sections, problems, limits), the figure and its
+  controls stand first and are drawn by the engine at once, and a worked
+  example stands in each section where its quantity is defined.
 
-  This is the EduTool half of the pellet slice: the engine's `thielePellet`
-  property operation solves the isothermal first-order boundary-value problem
-  inside one catalyst pellet and publishes the field, the effectiveness factor
-  and the classical eta(phi) family.  Until this file existed, all of that was
-  computed on every run and nothing drew it.
+  The engine's `thielePellet` property operation solves the isothermal
+  first-order boundary-value problem inside one catalyst pellet and publishes
+  the field, the effectiveness factor and the classical eta(phi) family.
 
   WHAT IS ON SCREEN, and which published column feeds it:
 
-    * THREE CROSS-SECTIONS — slab, cylinder, sphere — each painted from its OWN
+    * THREE CROSS-SECTIONS -- slab, cylinder, sphere -- each painted from its OWN
       run's `c_over_cs` column against `xi` (the normalised coordinate from the
-      pellet CENTRE).  A slab is drawn as a slab and a disc as a disc, and at
-      one modulus the three carry visibly different colour: the sphere has the
-      most surface per unit volume, so its core is the least starved.  That
-      difference IS the lesson, so it is in the drawing rather than in a label.
-    * THE PROFILE CHART — the same `c_over_cs` as a curve against `xi`, with
-      `c_over_cs_closedForm` drawn OVER it dashed.  Both come out of the same
-      CSV row, so the method is watched being CHECKED rather than trusted, and
-      the reader can see the two lie on top of each other while the modulus and
-      the grid move underneath them.
-    * ETA, beside each shape — `eta` and `eta_closedForm` from the operation's
-      own diagnostics.  eta is the volume integral of the field and this file
-      does not take it; nothing here integrates, differentiates or interpolates.
-    * THE ETA(PHI) FAMILY (second view) — the `pelletEtaPhi.csv` family over all
+      pellet CENTRE).  At one modulus the three carry different colour: the
+      sphere has the most surface per unit volume, so its core is the least
+      starved.
+    * THE PROFILE CHART -- the same `c_over_cs` as a curve against `xi`, with
+      `c_over_cs_closedForm` drawn over it dashed.  Both come out of the same
+      CSV row, so the numerical method is checked on the figure.
+    * ETA, beside each shape -- `eta` and `eta_closedForm` from the operation's
+      own diagnostics.  eta is the volume integral of the field and nothing
+      here integrates, differentiates or interpolates.
+    * THE ETA(PHI) FAMILY (second view) -- the `pelletEtaPhi.csv` family over all
       three geometries, with the three runs' own (phi, eta) marked on it.
 
-  ZERO PHYSICS IN TYPESCRIPT, and it costs nothing here: the engine publishes
-  the numerical answer AND its closed form in the same row.  Two VIEW transforms
-  are declared where they happen and nowhere else — a log10 abscissa on the
-  family chart, and the stride that reduces a 401-row field to about eighty
-  drawn bands (a stride DROPS published rows; it never averages them, and every
-  band's colour is one published number).  See case/thielePellet.ts.
+  ZERO PHYSICS IN TYPESCRIPT in the figure: the engine publishes the numerical
+  answer AND its closed form in the same row.  Two VIEW transforms are declared
+  where they happen -- a log10 abscissa on the family chart, and the stride that
+  reduces a 401-row field to about ninety drawn bands (a stride DROPS published
+  rows and never averages them).  The worked examples add arithmetic on
+  published numbers, each marked as the chapter's own arithmetic.
 
   THREE RUNS, ONE WITNESS.  The field CSV carries one geometry because a case
-  declares one pellet, so the comparison needs three runs of
-  tutorials/props/reactor/thiele01_sphere_first_order with the catalyst record's
-  `geometry` word swapped and — for the slab alone — the characteristic
-  dimension's KEY renamed, because the engine refuses `radius` on a slab rather
-  than reinterpreting it.  Everything else about the three is identical.
+  declares one pellet, so the comparison needs three runs of the witness with
+  the catalyst record's `geometry` word swapped and, for the slab alone, the
+  characteristic dimension's KEY renamed (the engine rejects `radius` on a
+  slab).  Everything else about the three is identical.
 
-  Inline SVG (the Merkel / Levenspiel / TieTriangle precedent): the plotting
-  bundle cannot load outside a browser, and keeping the reading and the geometry
-  in a plain module lets tests/thielePelletTool.test.ts pin them with no mock.
+  Inline SVG (the Merkel / Levenspiel precedent): the plotting bundle cannot
+  load outside a browser, and the reading and the geometry live in a plain
+  module (case/thielePellet.ts) that tests/thielePelletTool.test.ts pins with
+  no mock.
 \*---------------------------------------------------------------------------*/
 
 import { useMemo, useState } from "react";
-import { lessonStepper, Tex } from "./lessonStep.js";
 import {
   Alert, Badge, Box, Group, Loader, NumberInput, SegmentedControl, Slider,
-  Stack, Text, Title, Tooltip,
+  Stack, Table, Text, Title, Tooltip,
 } from "@mantine/core";
 
 import type { RunResult } from "../../adapters/SolverAdapter.js";
 import { useMethodRun } from "../../case/methodRun.js";
 import {
   FIELD_CSV, GEOMETRIES, RATE_CONSTANT_LADDER, SWEEP_CSV, THIELE_KNOBS,
-  THIELE_LIMITS, THIELE_WITNESS, WITNESS_CARRIER, WITNESS_CATALYST,
+  THIELE_WITNESS, WITNESS_CARRIER, WITNESS_CATALYST,
   WITNESS_SPECIES, defaultKnobValues, fieldBands, fieldColor,
   fieldTemperatureRange, temperatureColor,
   nearestLadderIndex, overridesFor, readEtaPhiSweep, readPelletDiagnostics,
@@ -92,195 +90,14 @@ import {
   type FieldRead, type PelletDiagnostics, type PelletGeometry, type Read,
   type SweepRead, type ThieleKnobValues,
 } from "../../case/thielePellet.js";
-import { KnobField, KnobSlider, PanelNote } from "./knobPanel.js";
-import { OriginMark } from "./origin.js";
-import { LessonQuiz, type QuizQuestion } from "./lessonQuiz.js";
-
-/*  THE LESSON, as data rather than as markup.
- *
- *  This tool used to be an instrument panel: knobs down one side, a drawing in
- *  the middle, and a wall of small grey provenance text underneath.  Every
- *  number on it was right and none of it TAUGHT anything -- a reader who did
- *  not already know what a Thiele modulus was left knowing exactly that.  The
- *  temperature tool had already shown the shape that works: a page you scroll,
- *  where the interactive is EARNED by the paragraphs above it.
- *
- *  The steps live here, not inline in the JSX, because a test can then check
- *  that the argument still runs end to end -- that no step lost its formula,
- *  and that the two regimes are still stated as consequences a designer acts
- *  on rather than as algebra.  */
-export const THIELE_STEPS: readonly {
-  n: number; title: string; body: string; formula?: string; note?: string;
-}[] = [
-  {
-    n: 1,
-    title: "The rate you measured is not the rate you get",
-    body: "You measure a rate constant in a flask, with the catalyst ground "
-      + "to powder and everything in contact with everything.  Then you pack "
-      + "a bed with 3 mm pellets and use that same constant to size it.  The "
-      + "bed can come out too small — at the default conditions of this "
-      + "page's pellet, by a factor of about 1.5 (η = 0.67), and by a factor "
-      + "of five or more for a larger pellet or a faster reaction — and "
-      + "nothing in the arithmetic looks wrong.  What went wrong is "
-      + "geographical: the reaction happens on pore walls inside the pellet, "
-      + "and the reagent has to get there.",
-  },
-  {
-    n: 2,
-    title: "Two speeds, and only their ratio matters",
-    body: "A pellet is a race between two processes.  Reaction consumes the "
-      + "species at a rate k·c per unit volume.  Diffusion resupplies it "
-      + "through the pore network at a rate set by D_eff and by how far the "
-      + "centre is from the surface.  Neither speed means anything alone: "
-      + "double both and the pellet behaves identically.  The Thiele modulus "
-      + "is that ratio, made dimensionless.",
-    formula: "\\phi_R = R\\,\\sqrt{\\frac{k}{D_\\mathrm{eff}}} \\qquad \\phi_\\Lambda = \\frac{V}{S}\\,\\sqrt{\\frac{k}{D_\\mathrm{eff}}}",
-    note: "Two lengths differing by a factor of three — and nine in anything "
-      + "built on φ².  φ_R uses the sphere's radius (the slab's "
-      + "half-thickness) and is what the radial solution is written in; φ_Λ "
-      + "uses Λ = V/S, which for a sphere is R/3, and is what makes "
-      + "different shapes comparable.  This page shows both, always "
-      + "subscripted, because a threshold quoted for one and applied to the "
-      + "other is wrong by an order of magnitude.  φ small: diffusion wins, "
-      + "the whole pellet "
-      + "sees surface concentration.  φ large: reaction wins, the reagent is "
-      + "eaten near the surface and the interior is starved.  Note that it "
-      + "is starved, never dead: for a first-order rate with c_s > 0 the "
-      + "solution is cosh, I₀ or sinh — strictly positive everywhere, so "
-      + "the centre can be a thousandth of the surface value and is still "
-      + "reacting.  A true dead core, c = 0 over a finite region, needs an "
-      + "order below one, and this operation does not model that.",
-  },
-  {
-    n: 3,
-    title: "η is the answer to “how much of my pellet is working?”",
-    body: "The effectiveness factor is the honest bookkeeping: the rate the "
-      + "pellet actually delivers, divided by the rate it would deliver if "
-      + "every pore saw surface concentration.  It is what your flask "
-      + "constant must be multiplied by before it describes a pellet at "
-      + "these surface conditions.  Along a real bed the surface "
-      + "concentration and temperature change, and for any law but an "
-      + "isothermal first-order one η changes with them — so one pellet's "
-      + "η at one state is an estimate for the bed, not a fixed multiplier "
-      + "of its volume.  "
-      + "η = 1 means no internal gradient at all.  η = 0.19 (a factor of five) would mean the "
-      + "pellet delivers 19 % of the rate it would deliver without one — "
-      + "which is not the same as 81 % of the catalyst sitting idle.  η is "
-      + "a ratio of rates, not a fraction of mass: at first order every "
-      + "gram is reacting, most of it just at a much lower concentration.",
-    formula: "\\eta = \\frac{\\text{actual rate}}{\\text{rate at surface conditions}}",
-  },
-  {
-    n: 4,
-    title: "Two regimes, and they demand opposite things of you",
-    body: "At small φ you are kinetically controlled: η ≈ 1, and the way "
-      + "to more conversion is more catalyst activity or more temperature.  "
-      + "At large φ you are diffusion controlled: η → 3/φ_R for a sphere — "
-      + "and, note, η → 1/φ_Λ for every shape, which is exactly why Λ makes "
-      + "them collapse.  So η·k → √(k·D_eff)/Λ: the observed rate depends on "
-      + "the square root of k.  Doubling your catalyst's activity buys you "
-      + "41 %, not 100 %.  Halving the pellet size buys you the full factor "
-      + "of two.  Knowing which regime you are in tells you which lever to "
-      + "pull, and pulling the wrong one is expensive.",
-    note: "The apparent activation energy falls towards half the intrinsic "
-      + "one for the same reason — exactly half only if the diffusivity's own "
-      + "temperature dependence is negligible, which here it is not (D_eff "
-      + "comes from Fuller and rises with T).  Still the classic diagnostic: "
-      + "an Arrhenius plot whose slope is far below what the chemistry says "
-      + "is a pellet telling you it is diffusion limited.",
-  },
-  {
-    n: 5,
-    title: "You cannot measure φ. You can measure η·φ².",
-    body: "To compute φ you need k and D_eff — the two things you were "
-      + "trying to establish.  This is circular, and the way out is the "
-      + "Weisz-Prater criterion, which replaces the intrinsic k by what you "
-      + "can actually observe: the rate the pellet is delivering right now, "
-      + "its size, and the surface concentration.  It still needs D_eff — "
-      + "an estimate, from the pellet's porosity and tortuosity, not from "
-      + "the reaction — so it is a judgement under that estimate's "
-      + "uncertainty, not a measurement.  Well below 1 and you are "
-      + "kinetically controlled; well above 1 and you are not.  It answers "
-      + "the design question without ever asking for the intrinsic rate.",
-    formula: "M_W = \\eta\\,\\phi_\\Lambda^2 = \\frac{r_\\mathrm{obs}\\,\\Lambda^2}{D_\\mathrm{eff}\\,c_s}, \\qquad \\Lambda = \\frac{V}{S}",
-    note: "Read the subscript.  This is the generalised Weisz modulus, built "
-      + "on Λ = V/S — for a sphere Λ = R/3, so it is nine times smaller than "
-      + "the conventional Weisz-Prater number C_WP = r_obs·R²/(D_eff·c_s) "
-      + "built on the radius.  Both conventions are in the literature and "
-      + "neither is wrong; quoting a threshold from one while computing the "
-      + "other is.  The badge on this page is M_W, on Λ, because that is "
-      + "what the engine publishes and what makes the three shapes "
-      + "comparable.",
-  },
-];
-
-export const THIELE_QUIZ: readonly QuizQuestion[] = [
-  {
-    id: "ratio-only", steps: [2],
-    q: "Doubling both the rate constant k and the effective diffusivity "
-      + "D_eff of a pellet changes its behavior how?",
-    options: [
-      "It doubles the effectiveness factor",
-      "It halves the Thiele modulus",
-      "It does not change it: the pellet is governed by the ratio of the "
-        + "two speeds, which the Thiele modulus makes dimensionless",
-      "It moves the pellet into the diffusion-controlled regime",
-    ],
-    correct: 2,
-    feedback: "Step 2: neither speed means anything alone.  The Thiele "
-      + "modulus depends on k over D_eff, so doubling both leaves it, and "
-      + "therefore the pellet's profile, unchanged.",
-  },
-  {
-    id: "eta-meaning", steps: [3],
-    q: "A pellet has an effectiveness factor of 0.19.  What does that mean?",
-    options: [
-      "81 % of the catalyst is idle",
-      "The pellet delivers 19 % of the rate it would with surface "
-        + "concentration everywhere, and every gram still reacts, at a lower "
-        + "concentration",
-      "19 % of the pellet's volume is inert, with no reaction at all",
-      "The flask rate constant is 19 % too high everywhere in the bed",
-    ],
-    correct: 1,
-    feedback: "Step 3: eta is a ratio of rates, not a fraction of mass.  At "
-      + "first order the interior is starved, never dead, so the catalyst "
-      + "is reacting everywhere, just at lower concentration.",
-  },
-  {
-    id: "which-lever", steps: [4],
-    q: "A reaction is strongly diffusion controlled in its pellets.  You "
-      + "double the catalyst's intrinsic activity.  What do you gain?",
-    options: [
-      "About 41 %, because the observed rate scales with the square root of k",
-      "The full factor of two",
-      "Nothing at all, since the interior is dead",
-      "A factor of four, because phi is squared",
-    ],
-    correct: 0,
-    feedback: "Step 4: in the diffusion regime the observed rate goes as "
-      + "the square root of k times D_eff over the length scale, so doubling "
-      + "activity buys 41 %.  Halving the pellet size buys the full factor "
-      + "of two instead.",
-  },
-  {
-    id: "circular-phi", steps: [5],
-    q: "Why is the Weisz-Prater criterion used to judge internal diffusion "
-      + "limitation instead of the Thiele modulus itself?",
-    options: [
-      "It needs no diffusivity at all",
-      "The Thiele modulus cannot be computed for a sphere",
-      "It is always below 1 for a sphere",
-      "The Thiele modulus needs the intrinsic k, the very thing you are "
-        + "trying to establish; the criterion uses the observed rate instead",
-    ],
-    correct: 3,
-    feedback: "Step 5: you cannot measure phi, but you can measure eta times "
-      + "phi squared from the rate the pellet delivers, its size and the "
-      + "surface concentration.  It still needs an estimate of D_eff, so it "
-      + "is a judgement, not a measurement.",
-  },
-];
+import { KnobField, KnobSlider } from "./knobPanel.js";
+import { OriginMark, type EngineRun } from "./origin.js";
+import {
+  LessonDocument, type LessonBlock, type LessonDoc, type Piece,
+} from "./lessonDocument.js";
+import {
+  THIELE_LIMITS, THIELE_OPENING, THIELE_QUIZ, THIELE_STEPS,
+} from "./thieleLesson.js";
 
 // ---- palette ----------------------------------------------------------------
 
@@ -372,7 +189,7 @@ function CrossSection({ run, x, paint, tRange }: {
       <text x={cx} y={STRIP_Y + 18} textAnchor="middle" fontSize={13}
         fill={colour} fontWeight={600}>{g}</text>
       <text x={cx} y={STRIP_Y + 32} textAnchor="middle" fontSize={10} fill={INK}>
-        φ = {fmt(d?.phi, 4)} (on Λ = V/S) · φ_char = {fmt(d?.phiChar, 4)}
+        φ = {fmt(d?.phi, 4)} (on Λ = V/S) · φ_c = {fmt(d?.phiChar, 4)}
       </text>
 
       {bands.length === 0 ? (
@@ -652,6 +469,53 @@ function RateConstantKnob({ value, onChange }: {
   );
 }
 
+// ---- the chapter's worked examples ---------------------------------------------
+
+const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 6 } as const;
+
+/** A worked example: headed "Example n", standing where its quantity is defined. */
+function Example({ n, title, children }: {
+  n: number; title: string; children: React.ReactNode;
+}): JSX.Element {
+  return (
+    <Box p="xs" data-example={n} style={CARD}>
+      <Title order={5}>Example {n}. {title}</Title>
+      <Stack gap={6} mt={4}>{children}</Stack>
+    </Box>
+  );
+}
+
+const WAIT = (
+  <Text size="sm" c="dimmed">
+    The example is evaluated once the engine's runs of the three shapes are in hand.
+  </Text>
+);
+
+/** A table of cells, scrolling sideways where the page is narrow. */
+function Grid({ head, rows, tag }: {
+  head: readonly string[]; rows: readonly (readonly string[])[]; tag: string;
+}): JSX.Element {
+  return (
+    <Table.ScrollContainer minWidth={460}>
+      <Table withTableBorder withColumnBorders fz="xs" data-example-table={tag}>
+        <Table.Thead><Table.Tr>
+          {head.map((h) => <Table.Th key={h}>{h}</Table.Th>)}
+        </Table.Tr></Table.Thead>
+        <Table.Tbody>
+          {rows.map((r, i) => (
+            <Table.Tr key={i}>
+              {r.map((c, j) => <Table.Td key={j}>{c}</Table.Td>)}
+            </Table.Tr>
+          ))}
+        </Table.Tbody>
+      </Table>
+    </Table.ScrollContainer>
+  );
+}
+
+/** The shape factor s of a geometry: 0 slab, 1 cylinder, 2 sphere. */
+const shapeFactor = (g: PelletGeometry): number => GEOMETRIES.indexOf(g);
+
 // ---- the tool ----------------------------------------------------------------
 
 export function ThielePelletTool(): JSX.Element {
@@ -697,12 +561,14 @@ export function ThielePelletTool(): JSX.Element {
 
   const busy = runs.some((r) => r.busy);
   const bySphere = runs.find((r) => r.geometry === "sphere");
+  const live: EngineRun = {
+    mode: "live", case: THIELE_WITNESS, busy, runKey: knobsKey,
+    responds: ["rate constant", "dimension", "tortuosity", "surface temperature", "grid points"],
+  };
 
   //  ONE temperature range ACROSS THE THREE SHAPES, so the same colour means
-  //  the same kelvin in all of them.  Normalising each shape against its own
-  //  range would paint three different pellets identically and hide the very
-  //  comparison the strip exists for.  Null when no run published a
-  //  temperature -- the toggle then does not appear at all.
+  //  the same kelvin in all of them.  Null when no run published a
+  //  temperature: the control then does not appear.
   const tRange = useMemo(() => {
     let lo = Infinity, hi = -Infinity;
     for (const r of runs) {
@@ -718,7 +584,7 @@ export function ThielePelletTool(): JSX.Element {
 
   //  THE FAMILY IS PUBLISHED IDENTICALLY BY ALL THREE RUNS (it is parametric in
   //  phi and holds no pellet fixed), so it is read from the FIRST run that
-  //  produced one, in the fixed geometry order — and the view says which.
+  //  produced one, in the fixed geometry order.
   const family = useMemo(() => {
     for (const r of runs) {
       const csv = r.result?.csvFiles?.[SWEEP_CSV];
@@ -727,9 +593,8 @@ export function ThielePelletTool(): JSX.Element {
     return null;
   }, [runs]);
 
-  //  THE ENGINE'S OWN WORDS, lifted onto the surface.  The three runs raise the
-  //  same advisories (same records, same model), so they are de-duplicated by
-  //  their text rather than printed three times.
+  //  The engine's own advisories, de-duplicated by text (the three runs raise
+  //  the same ones).
   const advisories = useMemo(() => {
     const seen = new Map<string, { locus: string; message: string; severity: string }>();
     for (const r of runs)
@@ -745,26 +610,14 @@ export function ThielePelletTool(): JSX.Element {
   }, [runs]);
   const dEff = runs.map((r) => r.diag?.dEff).find((v) => typeof v === "number");
 
-  /*  THERE IS NO "GATE FAILED" BADGE, and the absence is deliberate.
-   *
-   *  The operation publishes `gates_pass` and case/thielePellet.ts reads it, so
-   *  the datum is on this surface — but a run that FAILS its verification exits
-   *  1, and the browser worker harvests neither CSVs nor the results JSON on a
-   *  non-zero exit code (gui/public/workers/solverWorker.js: the whole harvest
-   *  sits inside `if (rc === 0)`).  So `gatesPass === false` cannot reach this
-   *  component: a failed verification arrives as a failed RUN, and the red
-   *  alert above says so and names the remedy.  A badge conditioned on it would
-   *  be a check that can never fire — the shape this project retired a gate
-   *  over — so the condition is stated here instead of drawn.  The day the
-   *  worker harvests a non-zero run, this is the paragraph to come back to.  */
+  //  The operation publishes `gates_pass`, and a failed verification exits 1;
+  //  the browser worker harvests neither CSVs nor results on a non-zero exit
+  //  (gui/public/workers/solverWorker.js), so a failed verification arrives as
+  //  a failed RUN and is shown below with the engine's message.
 
-  /*  THE THREE RUNS FAIL THE SAME WAY, so they get ONE alert.  When the engine
-   *  refuses the OPERATION rather than the pellet — an unknown type, a missing
-   *  record — all three runs come back with byte-identical text, and three
-   *  copies of a twelve-line refusal push the drawing off the page (measured:
-   *  at 1400x900 they left the SVG box zero pixels tall).  Grouping by the
-   *  MESSAGE keeps the shape names, quotes the engine once, and never merges
-   *  two different refusals into one. */
+  //  THE THREE RUNS FAIL THE SAME WAY when the engine rejects the operation
+  //  rather than the pellet, so the failures are grouped by message: the shape
+  //  names are kept and the engine is quoted once.
   const failures = useMemo(() => {
     const byMessage = new Map<string, PelletGeometry[]>();
     for (const r of runs) {
@@ -780,24 +633,17 @@ export function ThielePelletTool(): JSX.Element {
     alerts.push(
       <Alert key={`e-${shapes.join("-")}`} color="red" variant="light" m={12}
         title={`The ${shapes.join(", ")} run${shapes.length > 1 ? "s" : ""} `
-          + "refused or failed — the engine's message, verbatim"}>
-        {/* Bounded, not truncated: the whole message is here and scrolls.  A
-            refusal the reader cannot finish reading is not a refusal, and a
-            refusal that eats the construction is not a view. */}
+          + "failed: the engine's message, verbatim"}>
+        {/* Bounded and scrollable: the whole message is shown. */}
         <Text size="xs" ff="monospace" component="div"
           style={{ whiteSpace: "pre-wrap", maxHeight: 96, overflow: "auto" }}>
           {message}
         </Text>
         <Text size="xs" mt={6}>
-          Two things reach the reader this way. If the engine does not know the
-          operation at all, this build&apos;s WebAssembly predates it — rebuild
-          with <code>make wasm-gui</code>. Otherwise the operation exits 1 when
-          its numerical answer misses the case&apos;s own declared verification
-          tolerance (field 1e-4 absolute, eta 1e-4 relative), and on a non-zero
-          exit the browser run returns no CSV at all, so the shape is not drawn.
-          At a large rate constant that is usually the grid: the boundary layer
-          is about 1/φ_char thick, and the remedy the engine names is more grid
-          points.
+          An operation unknown to the engine indicates a build that predates it.  Otherwise the operation exits
+          with failure when its numerical answer exceeds the case's declared verification tolerance (field 1e-4
+          absolute, η 1e-4 relative), and a failed run returns no profile.  At a large rate constant the cause is
+          the grid, since the boundary layer is of thickness 1/φ_c; the remedy is more grid points.
         </Text>
       </Alert>);
   }
@@ -815,17 +661,15 @@ export function ThielePelletTool(): JSX.Element {
       <Alert key={`s-${r.geometry}`} color="yellow" variant="light" m={12}
         title={`${r.field.read.skippedRows} unreadable row(s) in the ${r.geometry} field`}>
         <Text size="xs">
-          They are not drawn. A silently dropped row is a hole in the picture,
-          so it is counted here instead.
+          The rows are omitted from the drawing and counted here, since an omitted row is a gap in the picture.
         </Text>
       </Alert>);
     if (!r.field.read.xiMonotonic) alerts.push(
       <Alert key={`m-${r.geometry}`} color="orange" variant="light" m={12}
         title={`The ${r.geometry} field arrived out of order in ξ`}>
         <Text size="xs">
-          The drawing walks the rows in file order and is therefore folded. The
-          view does not re-sort them, because re-sorting would hide a change in
-          what the engine writes.
+          The drawing follows the rows in file order and is therefore folded; the rows are kept in the order the
+          engine wrote them so that a change in that order stays visible.
         </Text>
       </Alert>);
   }
@@ -835,20 +679,11 @@ export function ThielePelletTool(): JSX.Element {
       <Text size="xs">{family.read.why}</Text>
     </Alert>);
 
-  /*  THE ADVISORIES ARE NOT A FAILURE, so they do not sit with the failures.
-   *  Everything in `alerts` above is a run that did not produce an answer;
-   *  these are the engine qualifying an answer it DID produce, which belongs
-   *  beside the provenance at the foot of the lesson rather than in front of
-   *  the paragraph that introduces the pellet.  */
-  const advisoryAlert = advisories.length === 0 ? null : (
+  const advisoryNote = advisories.length === 0 ? null : (
     <Box component="details" data-engine-advisories={advisories.length}>
-      {/* Folded: nine lines of the engine's own log closing a lesson read as
-          an error dump (C276).  They stay one click away, in the engine's
-          words, because they qualify numbers this page draws. */}
       <Box component="summary" style={{ cursor: "pointer",
         fontSize: "var(--mantine-font-size-sm)" }}>
-        The engine qualifies its own answer: {advisories.length}{" "}
-        advisor{advisories.length === 1 ? "y" : "ies"} (read them)
+        Engine advisories on the answer drawn: {advisories.length}
       </Box>
       {advisories.map((a) => (
         <Text key={a.message} size="xs" mt={4}
@@ -868,11 +703,9 @@ export function ThielePelletTool(): JSX.Element {
             { label: "η(φ) family", value: "family" },
           ]} />
       </KnobField>
-      {/* THE PAINT TOGGLE appears only when the run actually published a
-          temperature.  An always-visible control that yields the same picture
-          would teach the reader that the toggle does nothing. */}
+      {/* The colour control appears only when a run published a temperature. */}
       {hasTemperature && (
-        <KnobField label="paint the pellet by">
+        <KnobField label="pellet coloured by">
           <SegmentedControl size="xs" value={paint} fullWidth
             onChange={(v) => setPaint(v === "temperature"
               ? "temperature" : "concentration")}
@@ -891,295 +724,368 @@ export function ThielePelletTool(): JSX.Element {
     </>
   );
 
-  const step = lessonStepper(THIELE_STEPS);
+  // ---- the figure and its controls ------------------------------------------
+  const figureBench = (
+    <Box style={{ display: "grid", gap: 14,
+      gridTemplateColumns: "minmax(210px, 250px) 1fr" }}>
+      <Stack gap={6}>
+        <OriginMark of="assumption" note="pellet values set in the controls" />
+        {knobRail}
+        {busy && (
+          <Group gap={6} wrap="nowrap" align="center">
+            <Loader size="xs" />
+            <Text size="xs" c={INK}>solving the three shapes…</Text>
+          </Group>
+        )}
+      </Stack>
 
-  return (
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-      <Stack gap="md" style={{ maxWidth: 940, margin: "0 auto" }}>
-
-        <Box>
-          <Title order={3}>What is a catalyst pellet doing inside?</Title>
-          <Text size="sm" c={INK} mt={4}>
-            You are about to size a packed bed.  Everything below decides
-            whether it comes out the right size, and none of it is visible
-            from outside the pellet.
-          </Text>
-        </Box>
-
-        {alerts}
-
-        {step(1)}
-
-        {/* THE FIGURE COMES SECOND, not fifth (DEV.md 4c C276): a student who
-            opens this page should have the pellet under their hand before
-            the algebra, and the two steps that follow then explain what they
-            have just watched. */}
-        <Box>
-          <Title order={5}>Watch it happen first</Title>
-          <Text size="sm" mt={4}>
-            Three shapes, the same length, the same chemistry, solved in your
-            browser.  <strong>Drag the rate constant</strong> and watch the
-            field go from nearly flat — the whole pellet working — to a skin
-            hugging the surface over a starved interior.  The dashed curve is the
-            closed-form solution drawn on top of the numerical one, so you are
-            watching the method being checked as well as the physics.
-          </Text>
-        </Box>
-
-        <Box style={{ display: "grid", gap: 14,
-          gridTemplateColumns: "minmax(210px, 250px) 1fr" }}>
-          <Stack gap={6}>
-            <OriginMark of="assumption" note="the pellet values you set" />
-            {knobRail}
-            {busy && (
-              <Group gap={6} wrap="nowrap" align="center">
-                <Loader size="xs" />
-                <Text size="xs" c={INK}>re-solving all three shapes…</Text>
-              </Group>
-            )}
-          </Stack>
-
-          <Box style={{ minWidth: 0, position: "relative" }}>
-            <OriginMark of="engine" note="three shapes solved in this browser (choupoProps); the dashed closed forms are the operation's own columns too" />
-            <Group gap="xs" wrap="wrap" align="center" mb={4}>
-              <Tooltip withArrow multiline w={430}
-                label={"D_eff is not stored anywhere: the engine derives it as "
-                  + "(epsilon_p / tau) * D_molecular from the catalyst record "
-                  + "and Fuller's correlation for the CO/N2 pair, and "
-                  + "announces the rule that produced it.  Knudsen diffusion "
-                  + "is not modelled and the run says so."}>
-                <Badge variant="light" color="teal" tt="none"
-                  styles={{ root: { cursor: "help" } }}>
-                  D_eff = {sci(dEff)} m²/s
-                </Badge>
-              </Tooltip>
-              <Tooltip withArrow multiline w={430}
-                label={"The largest |numerical - closed form| over every node "
-                  + "of the three fields, as each run published it in its own "
-                  + "diagnostics.  It is not recomputed here."}>
-                <Badge variant="light" color="cyan" tt="none"
-                  styles={{ root: { cursor: "help" } }}>
-                  worst field deviation = {sci(worstFieldDev)}
-                </Badge>
-              </Tooltip>
-              <Badge variant="light" color="grape" tt="none">
-                grid: {Number.isFinite(runs[0]?.diag?.nodes)
-                  ? runs[0]!.diag!.nodes : "—"} points
-              </Badge>
-              <Tooltip withArrow multiline w={430}
-                label={"The generalised Weisz modulus (eta times phi squared) with phi "
-                  + "built on Lambda = V/S, exactly as the engine publishes "
-                  + "it.  For a sphere Lambda = R/3, so the conventional "
-                  + "Weisz-Prater number on the radius is nine times this "
-                  + "value.  Quote the convention with the number."}>
-                <Badge variant="light" color="orange" tt="none"
-                  styles={{ root: { cursor: "help" } }}>
-                  M_W = η·φ_Λ² (sphere) ={" "}
-                  {fmt(bySphere?.diag?.weiszPrater, 4)}
-                </Badge>
-              </Tooltip>
-            </Group>
-            {busy && (
-              <Box style={{ position: "absolute", inset: 0, display: "flex",
-                alignItems: "center", justifyContent: "center", zIndex: 1,
-                background: "light-dark(rgba(255,255,255,0.5), "
-                  + "rgba(0,0,0,0.35))" }}>
-                <Loader size="sm" />
-              </Box>
-            )}
-            {/*  The height comes from the aspect ratio, never from an
-                 attribute: `height="auto"` is not a valid SVG length and the
-                 browser rejects the whole attribute with a console error.
-                 A CSS height of auto on an element with a viewBox lets the
-                 intrinsic ratio set it, which is what a scrolling page
-                 wants.  */}
-            <svg viewBox={`0 0 ${FW} ${FH}`}
-              style={{ width: "100%", height: "auto", display: "block" }}
-              preserveAspectRatio="xMidYMid meet" role="img"
-              aria-label={"Intraparticle field in a catalyst pellet: a slab, "
-                + "a cylinder and a sphere painted from the engine's own "
-                + (paint === "temperature"
-                  ? "temperature field in kelvin, "
-                  : "c/c_s concentration field, ")
-                + "each with its Thiele modulus and effectiveness factor, "
-                + "over a chart of the concentration field against the "
-                + "normalised coordinate with the closed form drawn on top "
-                + "of it"}>
-              {runs.map((r, i) => (
-                <CrossSection key={r.geometry} run={r} x={CELL_X[i]!}
-                  paint={paint} tRange={tRange} />
-              ))}
-              <RampLegend y={STRIP_Y + STRIP_H + 6} paint={paint}
-                tRange={tRange} />
-              <TraceLegend y={STRIP_Y + STRIP_H + 6} />
-              {view === "field"
-                ? <ProfileChart runs={runs} />
-                : family && family.read.ok
-                  ? <FamilyChart sweep={family.read.read} runs={runs} />
-                  : (
-                    <text x={FW / 2} y={(PLOT_T + PLOT_B) / 2}
-                      textAnchor="middle" fontSize={12} fill={INK}>
-                      no η(φ) family published yet
-                    </text>
-                  )}
-            </svg>
-          </Box>
-        </Box>
-
-        {step(2)}
-        {step(3)}
-
-        <Alert variant="light"
-          title="Why the three shapes are not three problems">
-          <Text size="sm">
-            A slab, a cylinder and a sphere give three different η at the same
-            φ — you can see the gap on the chart.  But switch to the{" "}
-            <strong>η(φ) family</strong> view and they very nearly collapse
-            onto one curve.  The trick is the characteristic length: measure φ
-            on Λ = V/S, the volume the reaction happens in divided by the area
-            the reagent enters through, and the geometry mostly cancels.  That
-            is why a designer can carry one curve instead of a catalogue of
-            shapes — and why comparing shapes at the same radius, as the strip
-            above does, is a deliberate choice and not a law.
-          </Text>
-        </Alert>
-
-        {step(4)}
-        {step(5)}
-
-        <Alert variant="light" color="orange"
-          title="The number this screen exists to make you distrust">
-          <Text size="sm">
-            The badge above reads <strong>M_W ={" "}
-            {fmt(bySphere?.diag?.weiszPrater, 4)}</strong> for the sphere — the
-            generalised modulus, on Λ = V/S — at the knob settings you are
-            holding right now.  On the radius instead, the conventional
-            Weisz-Prater number is nine times that:{" "}
-            <strong>
-              {fmt((bySphere?.diag?.weiszPrater ?? NaN) * 9, 4)}
-            </strong>.  Same pellet, same physics, two conventions, and a
-            threshold borrowed across them is off by an order of magnitude.  Turn the rate
-            constant up and watch it cross 1 while the pellet on screen grows
-            its starved interior.  Treat 1 as a screening value, not a
-            phase boundary: nothing happens abruptly there, the diffusion
-            limitation grows smoothly, and conventional practice often uses a
-            tighter figure (of order 0.3) before calling internal diffusion
-            negligible — and that figure, too, belongs to one of the two
-            conventions above, which whoever quotes it must name before it is
-            compared with either number.  What the crossing marks is that your flask constant
-            has stopped describing your bed by a margin you can no longer
-            ignore.
-          </Text>
-        </Alert>
-
-        {hasTemperature && (
-          <Box>
-            <Title order={5}>
-              6 · And the pellet is not at one temperature
-            </Title>
-            <Text size="sm" mt={4}>
-              Switch the paint to <strong>temperature</strong>.  An exothermic
-              reaction releases its heat where it happens — near the surface,
-              once φ is large — and the pellet cannot conduct it away for
-              free.  Prater’s relation makes this exact rather than
-              hand-waved: heat and mass obey the same equation inside the
-              pellet, so temperature and concentration are locked together and
-              there is no second differential equation to solve.
-            </Text>
-            <Box my={8} px="sm" py={6}
-              style={{ borderLeft: `3px solid ${GRID}` }}>
-              <Tex mode="display" src={"T - T_s = \\beta\\,T_s\\left(1 - \\frac{c}{c_s}\\right), "
-                + "\\qquad \\beta = \\frac{(-\\Delta H)\\,D_\\mathrm{eff}\\,c_s}{k_\\mathrm{eff}\\,T_s}"} />
-            </Box>
-            <Text size="sm">
-              <strong>And now the honest half.</strong>  “Exact” means exact{" "}
-              <em>within this model</em>: constant D<sub>eff</sub>, constant
-              k<sub>eff</sub>, and a rate constant that does not depend on
-              temperature.  Those are real assumptions — the diffusivity here
-              is evaluated at T<sub>s</sub> by Fuller and then held fixed
-              across a pellet whose centre is tens of kelvin hotter.
-            </Text>
-            <Text size="sm" mt={6}>
-              And it is not the coupled non-isothermal pellet: the rate
-              constant on this screen does not rise where the pellet is
-              hotter.  The real coupled problem can have three steady states
-              at one modulus and η above 1, and nothing here solves it — β is
-              the size of the excursion an Arrhenius factor <em>would</em>{" "}
-              see.
-            </Text>
-            <Text size="sm" mt={6}>
-              One more absence, easy to miss because the picture looks
-              complete: <strong>T<sub>s</sub> is prescribed, not
-              computed.</strong>  There is no heat-transfer coefficient
-              between pellet and gas here, so the external temperature drop —
-              often larger than the internal one for a strongly exothermic
-              reaction — is in no number on this screen.
-            </Text>
+      <Box style={{ minWidth: 0, position: "relative" }}>
+        <OriginMark of="engine" run={live}
+          note="three shapes solved by choupoProps; the dashed closed forms are the operation's own columns" />
+        <Group gap="xs" wrap="wrap" align="center" mb={4}>
+          <Tooltip withArrow multiline w={430}
+            label={"D_eff is derived by the engine as (epsilon_p / tau) * D_molecular "
+              + "from the catalyst record and Fuller's correlation for the CO/N2 "
+              + "pair, and the rule that produced it is announced.  Knudsen "
+              + "diffusion is outside the derived route."}>
+            <Badge variant="light" color="teal" tt="none"
+              styles={{ root: { cursor: "help" } }}>
+              D_eff = {sci(dEff)} m²/s
+            </Badge>
+          </Tooltip>
+          <Tooltip withArrow multiline w={430}
+            label={"The largest |numerical - closed form| over every node of the "
+              + "three fields, as each run published it in its own diagnostics."}>
+            <Badge variant="light" color="cyan" tt="none"
+              styles={{ root: { cursor: "help" } }}>
+              worst field deviation = {sci(worstFieldDev)}
+            </Badge>
+          </Tooltip>
+          <Badge variant="light" color="grape" tt="none">
+            grid: {Number.isFinite(runs[0]?.diag?.nodes)
+              ? runs[0]!.diag!.nodes : "—"} points
+          </Badge>
+          <Tooltip withArrow multiline w={430}
+            label={"The generalised Weisz modulus (eta times phi squared) with phi "
+              + "built on Lambda = V/S, as the engine publishes it.  For a "
+              + "sphere Lambda = R/3, so the conventional Weisz-Prater number "
+              + "on the radius is nine times this value."}>
+            <Badge variant="light" color="orange" tt="none"
+              styles={{ root: { cursor: "help" } }}>
+              M_W = η·φ² (sphere) ={" "}
+              {fmt(bySphere?.diag?.weiszPrater, 4)}
+            </Badge>
+          </Tooltip>
+        </Group>
+        {busy && (
+          <Box style={{ position: "absolute", inset: 0, display: "flex",
+            alignItems: "center", justifyContent: "center", zIndex: 1,
+            background: "light-dark(rgba(255,255,255,0.5), "
+              + "rgba(0,0,0,0.35))" }}>
+            <Loader size="sm" />
           </Box>
         )}
-
-        {advisoryAlert}
-
-        <LessonQuiz title="Check your understanding" questions={THIELE_QUIZ} lesson={THIELE_STEPS} />
-
-        <Box>
-          <Title order={5}>
-            What is the engine’s, and what is the drawing’s
-          </Title>
-          <Text size="xs" c={INK} mt={4}>
-            <b>Engine output:</b> every band and every solid curve is the{" "}
-            <code>c_over_cs</code> column of <code>{FIELD_CSV}</code> against
-            its own <code>xi</code>; every dashed curve is{" "}
-            <code>c_over_cs_closedForm</code> from the same row. η, φ,
-            φ_char, c(centre) and the deviations are the operation’s own
-            published diagnostics.
-            {view === "family" && family && family.read.ok && (
-              <> The η(φ) family is <code>{SWEEP_CSV}</code> as the{" "}
-              {family.geometry} run wrote it — all three runs publish it
-              identically, because it is parametric in φ and holds no pellet
-              fixed.</>)}
-          </Text>
-          <Text size="xs" c={INK} mt={2}>
-            <b>Drawn by this view:</b> the shapes; the stride that reduces the
-            field to about {MAX_BANDS} piecewise-constant bands (published rows
-            are dropped, never averaged); the colour ramp; and, on the family
-            chart only, a log10 abscissa.  Nothing else.  No modulus, no
-            effectiveness factor, no profile and no deviation is computed in
-            the browser.
-          </Text>
-        </Box>
-
-        <Box>
-          <Title order={5}>What this does not model</Title>
-          <Box mt={4} style={{ display: "grid", columnGap: 16, rowGap: 6,
-            gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))" }}>
-            {THIELE_LIMITS.map((l) => (
-              <Text key={l.id} size="xs" c={INK}>
-                <b>{l.title}</b> {l.body}
-              </Text>
-            ))}
-          </Box>
-        </Box>
-
-        <Box>
-          <PanelNote>
-            Runs tutorials/{THIELE_WITNESS} three times in your browser — once
-            per shape — with your parameters written into its own dicts.  The
-            species is {WITNESS_SPECIES} counter-diffusing against{" "}
-            {WITNESS_CARRIER} in the {WITNESS_CATALYST} record.
-          </PanelNote>
-          <PanelNote>
-            There is no order knob and no film-coefficient knob: the operation
-            models neither, and a knob that changed nothing would be worse than
-            its absence.
-          </PanelNote>
-        </Box>
-
-        <Text size="xs" c={TEXT}>
-          Nothing on this page is computed in the page: every η, every φ and
-          every profile point is the engine’s.
+        {/*  The height comes from the aspect ratio, never from an attribute:
+             `height="auto"` is not a valid SVG length.  */}
+        <svg viewBox={`0 0 ${FW} ${FH}`}
+          style={{ width: "100%", height: "auto", display: "block" }}
+          preserveAspectRatio="xMidYMid meet" role="img"
+          aria-label={"Intraparticle field in a catalyst pellet: a slab, "
+            + "a cylinder and a sphere painted from the engine's own "
+            + (paint === "temperature"
+              ? "temperature field in kelvin, "
+              : "c/c_s concentration field, ")
+            + "each with its Thiele modulus and effectiveness factor, "
+            + "over a chart of the concentration field against the "
+            + "normalised coordinate with the closed form drawn on top "
+            + "of it"}>
+          {runs.map((r, i) => (
+            <CrossSection key={r.geometry} run={r} x={CELL_X[i]!}
+              paint={paint} tRange={tRange} />
+          ))}
+          <RampLegend y={STRIP_Y + STRIP_H + 6} paint={paint}
+            tRange={tRange} />
+          <TraceLegend y={STRIP_Y + STRIP_H + 6} />
+          {view === "field"
+            ? <ProfileChart runs={runs} />
+            : family && family.read.ok
+              ? <FamilyChart sweep={family.read.read} runs={runs} />
+              : (
+                <text x={FW / 2} y={(PLOT_T + PLOT_B) / 2}
+                  textAnchor="middle" fontSize={12} fill={INK}>
+                  η(φ) family: awaiting the engine
+                </text>
+              )}
+        </svg>
+        <Text size="xs" c={INK} mt={4}>
+          Engine output: every band and every solid curve is the <code>c_over_cs</code> column of{" "}
+          <code>{FIELD_CSV}</code> against its own <code>xi</code>; every dashed curve is{" "}
+          <code>c_over_cs_closedForm</code> from the same row; η, φ, φ_c, c(centre) and the deviations are the
+          operation's published diagnostics.
+          {view === "family" && family && family.read.ok && (
+            <> The η(φ) family is <code>{SWEEP_CSV}</code> as the {family.geometry} run wrote it; the three runs
+            publish it identically, because it is parametric in φ and holds no pellet fixed.</>)}
+          {" "}Drawn by the view: the shapes, the stride that reduces the field to about {MAX_BANDS}{" "}
+          piecewise-constant bands (published rows are dropped and never averaged), the colour ramp and, on the
+          family chart, a log10 abscissa.  Case: {THIELE_WITNESS}, run once per shape with the control values
+          written into its dictionaries; the species is {WITNESS_SPECIES} counter-diffusing against{" "}
+          {WITNESS_CARRIER} in the {WITNESS_CATALYST} record.
         </Text>
-      </Stack>
+      </Box>
     </Box>
   );
+
+  // ---- the examples -----------------------------------------------------------
+  const diagOf = (g: PelletGeometry): PelletDiagnostics | null =>
+    runs.find((r) => r.geometry === g)?.diag ?? null;
+  const ready = runs.every((r) => r.diag !== null && r.field !== null && r.field.ok);
+  const kRate = knobs["rateConstant"] ?? RATE_KNOB.def;
+
+  const engineMark = <OriginMark of="engine" run={live} />;
+  const pageMark = (arithmetic: string) => <OriginMark of="page" arithmetic={arithmetic} />;
+
+  const example1 = (
+    <Example n={1} title="Moduli of the three shapes">
+      {engineMark}
+      {pageMark("L_c √(k/D_eff) from the published dimension and D_eff and the rate constant of the controls; φ_c Λ/L_c from the published φ_c, Λ and L_c")}
+      {ready ? (
+        <Grid tag="moduli"
+          head={["shape", "L_c, m (engine)", "Λ, m (engine)", "φ_c (engine)",
+            "L_c√(k/D_eff) (chapter)", "φ (engine)", "φ_c Λ/L_c (chapter)"]}
+          rows={GEOMETRIES.map((g) => {
+            const d = diagOf(g)!;
+            const root = Math.sqrt(kRate / (d.dEff ?? NaN));
+            return [g, sci(d.dimension), sci(d.lambda), fmt(d.phiChar, 5),
+              fmt((d.dimension ?? NaN) * root, 5), fmt(d.phi, 5),
+              fmt((d.phiChar ?? NaN) * (d.lambda ?? NaN) / (d.dimension ?? NaN), 5)];
+          })} />
+      ) : WAIT}
+      <Text size="sm">
+        The two columns computed from the published numbers reproduce φ_c and φ.  At one L_c the three shapes
+        have different Λ, so their φ differ, and the three runs are compared at one φ_c.
+      </Text>
+    </Example>
+  );
+
+  const sphereDiag = diagOf("sphere");
+  const dEffRoute = sphereDiag && sphereDiag.epsilonP !== undefined && sphereDiag.tau !== undefined
+    && sphereDiag.dMolecular !== undefined && sphereDiag.dEff !== undefined
+    ? {
+      eps: sphereDiag.epsilonP, tau: sphereDiag.tau, dMol: sphereDiag.dMolecular,
+      dEff: sphereDiag.dEff,
+      derived: sphereDiag.epsilonP * sphereDiag.dMolecular / sphereDiag.tau,
+    } : null;
+  const example2 = (
+    <Example n={2} title="Effective diffusivity of the pellet">
+      {engineMark}
+      {pageMark("ε_p D_mol/τ from the published porosity, molecular diffusivity and tortuosity; relative difference from the published D_eff")}
+      {dEffRoute ? (
+        <Grid tag="deff"
+          head={["quantity", "value", "source"]}
+          rows={[
+            ["porosity ε_p", fmt(dEffRoute.eps, 4), "engine"],
+            ["tortuosity τ", fmt(dEffRoute.tau, 4), "engine"],
+            ["D_mol (Fuller, CO in N2), m²/s", sci(dEffRoute.dMol), "engine"],
+            ["ε_p D_mol / τ, m²/s", sci(dEffRoute.derived), "chapter"],
+            ["D_eff, m²/s", sci(dEffRoute.dEff), "engine"],
+            ["relative difference", sci(Math.abs(dEffRoute.derived - dEffRoute.dEff) / dEffRoute.dEff), "chapter"],
+            ["φ_c at this τ (sphere run)", fmt(sphereDiag?.phiChar, 5), "engine"],
+          ]} />
+      ) : WAIT}
+      <Text size="sm">
+        The derived value reproduces the engine's D_eff, which confirms that this run used the derived route.  A
+        change of τ in the controls changes D_eff as 1/τ and φ_c as √τ.
+      </Text>
+    </Example>
+  );
+
+  const midRow = (g: PelletGeometry) => {
+    const r = runs.find((x) => x.geometry === g);
+    if (!r || !r.field || !r.field.ok) return null;
+    let best = r.field.read.rows[0]!;
+    for (const row of r.field.read.rows)
+      if (Math.abs(row.xi - 0.5) < Math.abs(best.xi - 0.5)) best = row;
+    return best;
+  };
+  const example3 = (
+    <Example n={3} title="Profile at the centre and at ξ = 1/2">
+      {engineMark}
+      {ready ? (
+        <Grid tag="profile"
+          head={["shape", "φ_c", "u(0) numerical", "u(0) closed form", "ξ node", "u numerical", "u closed form",
+            "max |Δu|"]}
+          rows={GEOMETRIES.map((g) => {
+            const r = runs.find((x) => x.geometry === g)!;
+            const rows = r.field && r.field.ok ? r.field.read.rows : [];
+            const c = rows[0];
+            const m = midRow(g);
+            return [g, fmt(r.diag?.phiChar, 5), fmt(c?.u, 5), fmt(c?.uClosed, 5), fmt(m?.xi, 4),
+              fmt(m?.u, 5), fmt(m?.uClosed, 5), sci(r.diag?.fieldMaxAbsDeviation)];
+          })} />
+      ) : WAIT}
+      <Text size="sm">
+        The numerical and the closed-form profile agree to the deviation of the last column, which is the
+        discretisation error of the grid shown in the figure.  At one φ_c the sphere has the highest centre
+        value of the three, and the slab the lowest.
+      </Text>
+    </Example>
+  );
+
+  const example4 = (
+    <Example n={4} title="Effectiveness factor by three routes">
+      {engineMark}
+      {pageMark("relative differences of the published η values; the sphere's closed form on the generalised modulus, (1/φ)[1/tanh(3φ) − 1/(3φ)], from the published φ")}
+      {ready ? (
+        <>
+          <Grid tag="eta"
+            head={["shape", "η volume integral", "η surface flux", "η closed form",
+              "|η − η_cf|/η_cf (engine)", "|η − η_flux|/η (chapter)"]}
+            rows={GEOMETRIES.map((g) => {
+              const d = diagOf(g)!;
+              const dv = d.eta !== undefined && d.etaFlux !== undefined
+                ? Math.abs(d.eta - d.etaFlux) / d.eta : NaN;
+              return [g, fmt(d.eta, 6), fmt(d.etaFlux, 6), fmt(d.etaClosed, 6),
+                sci(d.etaRelDeviation), sci(dv)];
+            })} />
+          <Text size="sm">
+            For the sphere the closed form on the generalised modulus, (1/φ)[1/tanh(3φ) − 1/(3φ)] with φ ={" "}
+            {fmt(sphereDiag?.phi, 5)}, is{" "}
+            {sphereDiag?.phi !== undefined
+              ? fmt((1 / sphereDiag.phi) * (1 / Math.tanh(3 * sphereDiag.phi) - 1 / (3 * sphereDiag.phi)), 6)
+              : "…"}
+            , the value of the closed-form column.
+          </Text>
+        </>
+      ) : WAIT}
+    </Example>
+  );
+
+  const sweepSeries = family && family.read.ok ? family.read.read.series : null;
+  const regimeRow = (g: PelletGeometry): string[] | null => {
+    const s = sweepSeries?.find((x) => x.geometry === g);
+    if (!s || s.points.length < 3) return null;
+    const lo = s.points[0]!;
+    const hi = s.points[s.points.length - 1]!;
+    let a = s.points[0]!;
+    for (const p of s.points)
+      if (Math.abs(Math.log(p.phi * 10 / hi.phi)) < Math.abs(Math.log(a.phi * 10 / hi.phi))) a = p;
+    const sf = shapeFactor(g);
+    const rateRatio = (hi.eta * hi.phi * hi.phi) / (a.eta * a.phi * a.phi);
+    const kRatio = (hi.phi / a.phi) ** 2;
+    return [g, fmt(lo.phiChar, 4), sci(1 - lo.eta), sci(lo.phiChar * lo.phiChar / ((sf + 1) * (sf + 3))),
+      fmt(hi.phi, 4), fmt(hi.eta * hi.phi, 5), fmt(kRatio, 4), fmt(rateRatio, 4),
+      fmt(Math.log(rateRatio) / Math.log(kRatio), 3)];
+  };
+  const regimeRows = GEOMETRIES.map(regimeRow);
+  const example5 = (
+    <Example n={5} title="Limiting regimes from the η(φ) family">
+      {engineMark}
+      {pageMark("1 − η and φ_c²/[(s+1)(s+3)] at the smallest published φ; η φ at the largest; the observed-rate ratio η φ² (largest)/(η φ² at a φ ten times smaller) for the k ratio (φ ratio)², and the exponent ln(rate ratio)/ln(k ratio)")}
+      {regimeRows.every((r) => r !== null) ? (
+        <Grid tag="regimes"
+          head={["shape", "φ_c (smallest)", "1 − η", "φ_c²/[(s+1)(s+3)]", "φ (largest)", "η φ", "k ratio",
+            "observed-rate ratio", "exponent"]}
+          rows={regimeRows as string[][]} />
+      ) : WAIT}
+      <Text size="sm">
+        The family is parametric in φ and holds no pellet fixed, so these rows describe the shapes and not the
+        pellet of the controls.  At the smallest φ the deficit 1 − η equals the series term; at the largest, η φ
+        approaches 1 for all three shapes; and across a hundredfold range of k the observed rate rises by a
+        factor smaller than 100, with an exponent between 0.5 and 1 that tends to 1/2 as φ grows.
+      </Text>
+    </Example>
+  );
+
+  const example6 = (
+    <Example n={6} title="Weisz modulus in two conventions">
+      {engineMark}
+      {pageMark("η φ² from the published η and φ; the conventional number on the characteristic dimension, M_W (L_c/Λ)², from the published M_W, L_c and Λ")}
+      {ready ? (
+        <Grid tag="weisz"
+          head={["shape", "η (engine)", "φ (engine)", "η φ² (chapter)", "M_W (engine)",
+            "conventional on L_c (chapter)", "ratio to M_W"]}
+          rows={GEOMETRIES.map((g) => {
+            const d = diagOf(g)!;
+            const f = ((d.dimension ?? NaN) / (d.lambda ?? NaN)) ** 2;
+            return [g, fmt(d.eta, 5), fmt(d.phi, 5),
+              fmt((d.eta ?? NaN) * (d.phi ?? NaN) ** 2, 5), fmt(d.weiszPrater, 5),
+              fmt((d.weiszPrater ?? NaN) * f, 5), fmt(f, 3)];
+          })} />
+      ) : WAIT}
+      <Text size="sm">
+        The generalised value M_W is η φ² on Λ.  The number built on the characteristic dimension is larger by
+        the factor (L_c/Λ)², which is 1, 4 and 9 for the slab, the cylinder and the sphere.  A threshold
+        belongs to one of the two conventions.
+      </Text>
+    </Example>
+  );
+
+  const tempRow = (g: PelletGeometry): string[] | null => {
+    const r = runs.find((x) => x.geometry === g);
+    if (!r || !r.field || !r.field.ok) return null;
+    const rows = r.field.read.rows;
+    const c = rows[0], w = rows[rows.length - 1];
+    if (!c || !w || c.tK === undefined || w.tK === undefined) return null;
+    const dT = c.tK - w.tK;
+    const beta = Math.abs(1 - c.u) > 1e-12 ? dT / (w.tK * (1 - c.u)) : NaN;
+    return [g, fmt(w.tK, 6), fmt(c.tK, 6), fmt(dT, 4), fmt(c.u, 5), sci(beta)];
+  };
+  const tempRows = GEOMETRIES.map(tempRow);
+  const example7 = (
+    <Example n={7} title="Temperature excursion in the pellet">
+      {engineMark}
+      {pageMark("T_centre − T_s from the published temperatures; β = (T_centre − T_s)/[T_s (1 − u_centre)] from the published temperature and concentration at the centre")}
+      {tempRows.every((r) => r !== null) ? (
+        <Grid tag="prater"
+          head={["shape", "T_s, K (engine)", "T_centre, K (engine)", "T_centre − T_s, K (chapter)",
+            "u(0) (engine)", "β (chapter)"]}
+          rows={tempRows as string[][]} />
+      ) : (
+        <Text size="sm" c="dimmed">
+          The temperature columns are published when the case declares a thermal block, and the runs of the
+          three shapes are needed.
+        </Text>
+      )}
+      <Text size="sm">
+        β is the same for the three shapes, since it is formed from D_eff, c_s, k_eff and T_s alone, and the
+        centre is hotter by the excursion β T_s (1 − u(0)); the shapes differ through u(0).
+      </Text>
+    </Example>
+  );
+
+  // ---- The chapter: one section per quantity, titled by it ---------------------
+  const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
+  const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
+    ({ id, title: THIELE_STEPS.find((s) => s.n === n)!.title, pieces: [{ kind: "step", n }, ...after] });
+  const blocks: LessonBlock[] = [
+    //  The figure stands before its own text: its top is on the first screen.
+    { id: "thiele-modulus", title: THIELE_STEPS[0]!.title,
+      pieces: [bench(figureBench), { kind: "step", n: 1 }, bench(example1)] },
+    section("effective-diffusivity", 2, bench(example2)),
+    section("concentration-profile", 3, bench(example3)),
+    section("effectiveness-factor", 4, bench(example4)),
+    section("limiting-regimes", 5, bench(example5)),
+    section("weisz-modulus", 6, bench(example6)),
+    section("temperature-in-the-pellet", 7, bench(example7), bench(advisoryNote)),
+  ];
+
+  const doc: LessonDoc = {
+    form: "handbook",
+    title: "Catalyst pellet: diffusion and reaction",
+    question: THIELE_OPENING,
+    openingNumber: (
+      <Group gap={8} wrap="wrap" align="center" data-opening-number="">
+        <Text size="sm">
+          Effectiveness factor at the controls set: slab η = {fmt(diagOf("slab")?.eta, 4)}, cylinder η ={" "}
+          {fmt(diagOf("cylinder")?.eta, 4)}, sphere η = {fmt(diagOf("sphere")?.eta, 4)}.
+        </Text>
+        <OriginMark of="engine" run={live} />
+      </Group>
+    ),
+    steps: THIELE_STEPS, quiz: THIELE_QUIZ, limits: THIELE_LIMITS,
+    blocks,
+  };
+  return <LessonDocument tool="thiele" doc={doc} alerts={alerts} />;
 }
+
+export default ThielePelletTool;

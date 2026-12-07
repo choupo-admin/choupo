@@ -1,0 +1,90 @@
+{
+ "about": "Recorded engine runs for the vanheerden EduTool, Example 4 (hysteresis in the reactor volume): choupoSolve on the bundled witness with V_R replaced and everything else as authored; the limit volumes bracketed by bisection on the count of steady states the engine prints (steadyStates), to 2e-8 m3.  Nothing here is computed by a script except the bisection.",
+ "engineCommit": "03c4ae94c6",
+ "case": "tutorials/steady/reactors/cstr08_furusawa_bistable",
+ "date": "2026-12-06",
+ "tau_s_per_m3": 780232.1232958181,
+ "tauSource": "kpi tau_s of the case at its declared V_R, divided by V_R (the feed's volumetric flow is fixed, so tau is proportional to V_R)",
+ "sweep": [
+  {
+   "V_R_m3": 0.0006,
+   "steadyStates": 1,
+   "roots_K": [
+    286.5915
+   ]
+  },
+  {
+   "V_R_m3": 0.0008,
+   "steadyStates": 1,
+   "roots_K": [
+    287.6739
+   ]
+  },
+  {
+   "V_R_m3": 0.001,
+   "steadyStates": 3,
+   "roots_K": [
+    289.0938,
+    312.9149,
+    333.8254
+   ]
+  },
+  {
+   "V_R_m3": 0.0012,
+   "steadyStates": 3,
+   "roots_K": [
+    291.2712,
+    305.1987,
+    336.0809
+   ]
+  },
+  {
+   "V_R_m3": 0.0014,
+   "steadyStates": 1,
+   "roots_K": [
+    337.3034
+   ]
+  },
+  {
+   "V_R_m3": 0.0016,
+   "steadyStates": 1,
+   "roots_K": [
+    338.094
+   ]
+  },
+  {
+   "V_R_m3": 0.0018,
+   "steadyStates": 1,
+   "roots_K": [
+    338.6529
+   ]
+  },
+  {
+   "V_R_m3": 0.002,
+   "steadyStates": 1,
+   "roots_K": [
+    339.0711
+   ]
+  }
+ ],
+ "limits": {
+  "extinction": {
+   "V_R_m3": 0.00082789306640625,
+   "roots_K": [
+    287.8468,
+    325.6742,
+    325.764
+   ]
+  },
+  "ignition": {
+   "V_R_m3": 0.0013528686523437503,
+   "roots_K": [
+    296.3296,
+    297.0212,
+    337.0658
+   ]
+  },
+  "hotStateAtIgnition_K": 337.0658,
+  "coldStateAtExtinction_K": 287.8342
+ }
+}

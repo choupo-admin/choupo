@@ -237,7 +237,7 @@ describe("what the rendered page prints is the recorded run's number", () => {
   const text = html.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&#x27;/g, "'");
   it("opens on ethanol/water and draws the four figures", () => {
     for (const n of [1, 2, 3, 4]) expect(html).toContain(`data-column-design-card="${n}"`);
-    expect(text).toContain("ethanol / water (real)");
+    expect(text).toContain("ethanol / water (non-ideal)");
   });
   it("prints every recorded reflux of the curve to four decimals, in a row of its N", () => {
     for (const p of designCurve("ew"))

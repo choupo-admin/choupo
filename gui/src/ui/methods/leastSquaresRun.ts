@@ -13,26 +13,17 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  leastSquaresRun -- the witness, the knobs, and READERS for the two CSVs the
-  engine's own `fitParameters` operation writes.
+  leastSquaresRun -- the witness, the knobs, READERS for the two CSVs the
+  engine's own `fitParameters` operation writes, and the small arithmetic the
+  chapter's worked examples do on what the run published.
 
-  IT IS CALLED `Run` AND NOT `Math`, AND THAT NAMING IS THE POINT.  The three
-  numerics lessons beside it carry a `*Math.ts` module because each recomputes
-  its algorithm in TypeScript: the QP page walks the working set itself, the
-  Wegstein page runs its own secants.  Each does so because the engine
-  publishes the ANSWER and not the PATH, and each says so in its own limits
-  block.
-
-  This page recomputes NOTHING.  Levenberg-Marquardt over a thermodynamic
-  package is not a transcription anybody could check; a second implementation
-  in TypeScript would be a second home for the method, and its output would be
-  presented beside the engine's under the same heading while being a different
-  program.  Everything this page draws comes out of one run of one case:
+  THE ENGINE'S NUMBERS ARE NOT RECOMPUTED.  Levenberg-Marquardt over a
+  thermodynamic package is not a transcription anybody could check; a second
+  implementation in TypeScript would be a second home for the method.
+  Everything the chapter draws comes out of one run of one case:
 
     * `fit_history.csv`  -- the engine's own iteration log: chi2, lambda and
-      every parameter, one row per LM iteration.  Declared by the case in
-      `output { fit_log ...; }` and harvested by the browser worker like any
-      other CSV the run leaves behind.
+      every parameter, one row per LM iteration.
     * `parity.csv`       -- the engine's own parity table over the FITTED
       points: x1, P, the measured bubble temperature, the model's, and the
       residual between them.
@@ -40,8 +31,12 @@
       -- chi2, the held-out AAD, the identifiability statistics, and the
       VERDICT as a word.
 
-  So the only code here is: the witness's name, three dict overrides, and two
-  header-checked CSV readers.  No arithmetic on any of it.
+  What this module adds is arithmetic ON those numbers, each function marked
+  as the chapter's own where it is drawn: the weighted sum of the stated
+  uncertainties, the standard error recovered from the published interval,
+  the finite-difference step, the band in kelvin.  The dataset the case
+  declares is read from the bundled case (its stated uncertainties and its
+  temperatures); nothing is typed.
 
   THE READERS REFUSE RATHER THAN GUESS (the thielePellet precedent).  A header
   that has drifted is named and rejected, because a reader that took columns
@@ -241,33 +236,88 @@ export function evidenceLines(log: string | null): string[] {
 /** WHAT THE ENGINE DID ON THIS ITERATION, READ OFF ITS OWN DAMPING RATIO.
  *
  *  The engine takes the accept/reject decision and does not publish it as a
- *  word, so the only honest way to name it here is to read the one number it
- *  DOES publish and that the decision moves by a fixed factor: 0.7 on an
- *  accepted step, 2.5 on a rejected one, 10 when the damped normal matrix
- *  came back singular (FitParameters.cpp:1050, FitParameters.cpp:1057,
- *  FitParameters.cpp:1027).
+ *  word, so the decision is named from the one number it does publish and
+ *  that the decision moves by a fixed factor: 0.7 on an accepted step, 2.5 on
+ *  a rejected one, 10 when the damped normal matrix was singular (the three
+ *  factors are cited in `LS_CITATIONS`).  Re-taking the decision from whether
+ *  chi2 had fallen would be a second home for it, and it misreads the last
+ *  accepted step, which moves chi2 below the six digits the CSV carries.
  *
- *  A FIRST VERSION RE-TOOK THE DECISION instead, from whether chi2 had fallen
- *  — which is a second home for a decision the engine already made, and it
- *  was WRONG on the shipped run's own last row: the CSV carries six
- *  significant figures, the last accepted step moved the objective below
- *  that, and the column called an accepted step "no change".  A ratio cannot
- *  make that mistake, because the factor is exact and large.
- *
- *  Anything else is reported as the ratio itself rather than guessed at. */
+ *  Anything else is reported as the ratio itself. */
 export function dampingMove(prev: number, now: number): string {
   if (!(prev > 0) || !(now > 0)) return "the damping is not a positive number";
   const ratio = now / prev;
   const near = (target: number): boolean =>
     Math.abs(ratio / target - 1) < 0.02;
-  if (near(0.7))
-    return "step ACCEPTED — the objective fell, so the damping eased (x0.7)";
+  if (near(0.7)) return "step accepted, damping multiplied by 0.7";
   if (near(2.5))
-    return "step REJECTED — the step was thrown away, only the damping moved "
-      + "(x2.5); the parameters beside it are unchanged";
+    return "step rejected, damping multiplied by 2.5; the parameters are those of the row above";
   if (near(10))
-    return "the damped normal matrix came back SINGULAR — damping raised a "
-      + "whole decade (x10) and the step retried";
-  return `the damping moved by x${ratio.toPrecision(3)}, which is none of the `
-    + "three factors this engine uses";
+    return "damped normal matrix singular, damping multiplied by 10 and the step repeated";
+  return `damping multiplied by ${ratio.toPrecision(3)}, none of the three factors of the engine`;
+}
+
+// ---- the dataset the case declares ------------------------------------------
+
+/** One measured point of the case's dataset, with the stated expanded
+ *  uncertainty of its bubble temperature. */
+export interface DataRow { x1: number; T: number; U: number }
+
+/** The measured points of the bundled case's dataset, with the stated
+ *  `uncertainty { T_bubble { values ( ... ) } }` of each, in file order.
+ *  Null when the file does not carry both lists with the same length: no
+ *  uncertainty is then taken from anywhere else. */
+export function readDataset(text: string): DataRow[] | null {
+  const vals = /values\s*\(([^)]*)\)/.exec(text);
+  const data = /\bdata\s*\(([^)]*)\)/.exec(text);
+  if (!vals || !data) return null;
+  const U = vals[1]!.trim().split(/\s+/).map(Number);
+  const rows = data[1]!.split(/\r?\n/).map((l) => l.trim().split(/\s+/).map(Number))
+    .filter((c) => c.length >= 2 && c.every(Number.isFinite));
+  if (rows.length === 0 || rows.length !== U.length || !U.every(Number.isFinite))
+    return null;
+  return rows.map((c, i) => ({ x1: c[0]!, T: c[1]!, U: U[i]! }));
+}
+
+/** A scalar the operation's `options` declares (fdStep, lambda0, tolerance, maxIter). */
+export function declaredOption(props: string, key: string): number | null {
+  const m = new RegExp(`^\\s*${key}\\s+([0-9.eE+-]+);`, "m").exec(props);
+  return m ? Number(m[1]) : null;
+}
+
+// ---- the arithmetic of the worked examples ----------------------------------
+
+/** Student-style conversion of a stated expanded uncertainty (95 % level) to a
+ *  standard uncertainty needs a coverage factor; the normal one is used. */
+export const COVERAGE_95 = 1.96;
+
+/** Sum over the points of (r/sigma)^2 with sigma = U / COVERAGE_95. */
+export function weightedSum(residuals: readonly number[], U: readonly number[]): number {
+  let s = 0;
+  residuals.forEach((r, i) => { s += Math.pow(r * COVERAGE_95 / U[i]!, 2); });
+  return s;
+}
+
+/** The standard error recovered from the published 95 % half-width and t. */
+export const stdErrorOf = (ci95: number, t95: number): number => ci95 / t95;
+
+/** How much wider the interval is than the normal-quantile one. */
+export const widening = (t95: number): number => t95 / COVERAGE_95 - 1;
+
+/** The engine's finite-difference step for a parameter value. */
+export const fdStepOf = (value: number, fdStep: number): number =>
+  fdStep * Math.max(Math.abs(value), 1);
+
+/** The mean held-out temperature, from the two deviations the run publishes. */
+export const meanHeldOutT = (aadPct: number, aadK: number): number =>
+  100 * aadK / aadPct;
+
+/** The acceptance band in kelvin, at the mean held-out temperature. */
+export const bandInKelvin = (bandPct: number, meanT: number): number =>
+  bandPct / 100 * meanT;
+
+/** The relative variation of 1/T over the data: (Tmax - Tmin) / Tmean. */
+export function inverseTSpread(T: readonly number[]): number {
+  const mean = T.reduce((a, b) => a + b, 0) / T.length;
+  return (Math.max(...T) - Math.min(...T)) / mean;
 }

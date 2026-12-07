@@ -13,80 +13,74 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  BodeTool — the frequency-response lesson, on TWO planes that the page never
-  lets blur into one.
+  BodeTool -- the frequency-response chapter: an engineering handbook chapter
+  of process control with a live engine (C535, docs/design/c535-handbook-chapter.md).
+  The prose is DATA (bodeLesson.ts), the arithmetic is bodeMath.ts's;
+  LessonDocument draws the chapter.
 
-  PLANE A, MEASURED.  The engine runs.  `ctrl19_freq_response_cstr` is a
+  FORM.  The opening paragraph (the summary), then the measured Bode diagram
+  of a stirred tank with its control, drawn by the engine at once; one section
+  per quantity (frequency response, the decibel, the first-order lag, the
+  corner, gain / integrator / dead time, the PID block, the open loop and its
+  margins, the validity of the criterion), each with a worked example; problems
+  and limits last.
+
+  TWO PLANES, kept apart.  PLANE A, MEASURED: `ctrl19_freq_response_cstr` is a
   stirred tank with a sinusoidal tracer substitution on its feed and a
   `frequencyResponse {}` block that least-squares fits a + b sin(wt) +
-  c cos(wt) to the outlet; one run is one point.  This page sweeps the drive
-  frequency with `useEngineSeries` — seven witness runs of choupoCtrl in the
-  browser, each with its own time step and run length — and plots what the
-  engine published.  The reader's tau knob scales the tank's authored holdup,
-  so the MEASURED points slide along the frequency axis exactly as the theory
-  says they must.
+  c cos(wt) to the outlet; one run is one point.  The chapter sweeps the drive
+  frequency with `useEngineSeries` (seven runs of choupoCtrl in the browser,
+  each with its own time step and run length) and plots what the engine
+  published.  The tank's time constant scales the case's authored holdup.
 
-  PLANE B, CONSTRUCTED.  Below a banner that says so in those words, the
-  classical arithmetic: the four elements, the open loop, the two crossovers
-  and the two margins.  Nothing in src/ computes any of it (bodeMath.ts's
-  header carries the search and its date).  The authorisation to draw it at
-  all is EpsilonNtuTool's, restated there: method geometry a tool may own
-  where the engine's own answer is the judge — and the judge exists here for
-  exactly one element, which is why the measured points are laid on the
-  constructed first-order curve and the page prints the largest disagreement
-  as a number instead of asserting agreement.
+  PLANE B, CONSTRUCTED.  Under a banner that says so, the classical
+  arithmetic: the four elements, the open loop, the two crossovers and the two
+  margins.  Nothing in src/ computes any of it (bodeMath.ts's header carries the
+  search and its date).  The authority to draw it is EpsilonNtuTool's, restated
+  there: method geometry a tool may own where the engine's own answer is the
+  judge, and the judge exists for the first-order lag only; the measured points
+  are laid on that curve and the largest disagreement is printed as a number.
 
-  WHY THE TWO PLOTS ARE INLINE SVG and not the plotting kit: plotly cannot
-  load in the node test environment, and `bodeMath` must stay importable by
-  the tests that pin it (the EpsilonNtuTool / HeatExchangerDatasheet
-  precedent).  Both drawings are aspect-fitted viewBoxes, so they widen with
-  the panel rather than needing a resize hook.
-
-  THE PAGE IS A SCROLLING LESSON, not an instrument panel: the derivation
-  comes before the construction, the knobs sit in the left column of a grid
-  beside each drawing, and the limits come last.  The prose is DATA
-  (bodeLesson.ts) so its arithmetic can be recomputed against this file's own
-  maths in the tests.
+  THE TWO PLOTS ARE INLINE SVG: plotly cannot load in the node test
+  environment and `bodeMath` must stay importable by the tests that pin it.
 \*---------------------------------------------------------------------------*/
 
 import { useMemo, useState } from "react";
 import {
-  Alert, Badge, Box, Group, Loader, SegmentedControl, Stack, Text, Title,
+  Alert, Box, Group, Loader, SegmentedControl, Stack, Table, Text, Title,
 } from "@mantine/core";
 
-import { LessonLimits, lessonStepper, LessonReferences, Tex, TexText } from "./lessonStep.js";
-import { BODE_LIMITS, BODE_QUIZ, BODE_STEPS } from "./bodeLesson.js";
-import { LessonQuiz } from "./lessonQuiz.js";
+import { Tex } from "./lessonStep.js";
+import { BODE_LIMITS, BODE_OPENING, BODE_QUIZ, BODE_STEPS } from "./bodeLesson.js";
 import { KnobSlider, PanelNote, type PanelKnob } from "./knobPanel.js";
+import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { useEngineSeries } from "../../case/engineSeries.js";
+import { ink } from "../../theme/inks.js";
 import {
   BODE_WITNESS, FIT_CYCLES, SAMPLING_PHASE_BIAS_RAD, STEPS_PER_PERIOD,
   WITNESS_DRIVE_AMPLITUDE_KMOL_S, WITNESS_TAU_S,
   bodeOverrides, bodeSweepGrid, combine, controllerResponse, dB,
   deadTimeResponse, firstOrderLagResponse, gainResponse, integratorResponse,
-  loopWindow, margins, openLoopResponse, parallelGains,
+  loopWindow, margins, openLoopResponse, parallelGains, processResponse,
   readMeasuredPoint, startsBeyondMinus180, toDeg,
   type ControllerMode, type LoopSpec, type MeasuredPoint, type Response,
 } from "./bodeMath.js";
-import { OriginMark } from "./origin.js";
+import { OriginMark, type EngineRun } from "./origin.js";
 
 // ---- Drawing constants ------------------------------------------------------
 
 const GRID = "var(--mantine-color-default-border)";
 const INK = "var(--mantine-color-dimmed)";
-const MEASURED = "#26c6da";
-const CONSTRUCTED = "#ffb74d";
-const MARK = "#ce93d8";
-const ELEMENT = "#9e9e9e";
+const ELEMENT = "var(--mantine-color-dimmed)";
+
+/** The inks of the two planes, resolved at render time (theme/inks). */
+const inks = () => ({
+  measured: ink("info"), constructed: ink("warning"), mark: ink("experimental"),
+});
 
 const VW = 760;                 // viewBox width
 const PANEL_H = 190;            // one panel (magnitude or phase)
 const X0 = 62, X1 = VW - 14;
-
-const fmt = (v: number, d = 3): string =>
-  Number.isFinite(v) ? v.toFixed(d) : "—";
-const fmtExp = (v: number, d = 3): string =>
-  Number.isFinite(v) ? v.toExponential(d) : "—";
 
 /** Decade grid lines inside [wLo, wHi], as powers of ten. */
 function decades(wLo: number, wHi: number): number[] {
@@ -181,34 +175,34 @@ const TAU_KNOB: PanelKnob = {
   unit: "s",
   why: "Scales the witness tank's authored holdup, so the residence time N/F "
     + "moves and every flow stays where it was.  The measured points slide "
-    + "along the frequency axis; the curve's shape cannot change, because a "
+    + "along the frequency axis; the curve's shape is fixed, because a "
     + "first-order lag depends on ω and τ only through their product.",
 };
 
 const LOOP_KNOBS: PanelKnob[] = [
   { id: "K", label: "process gain K", min: 0.1, max: 10, step: 0.1,
-    why: "Moves the whole magnitude curve up or down and touches the phase "
-      + "curve nowhere.  Watch the gain crossover slide and the phase margin "
-      + "change without the phase curve moving at all." },
+    why: "Moves the whole magnitude curve up or down and leaves the phase "
+      + "curve unchanged; the gain crossover slides along the curve and the "
+      + "phase margin changes with it." },
   { id: "tau", label: "process time constant τ", min: 1, max: 600, step: 1,
     unit: "s",
-    why: "The lag's corner.  Sets where the magnitude starts falling at "
-      + "−20 dB/decade and where the phase passes −45°." },
+    why: "The lag's corner: the frequency from which the magnitude falls at "
+      + "−20 dB/decade and at which the phase is −45°." },
   { id: "theta", label: "dead time θ", min: 0, max: 300, step: 1, unit: "s",
-    why: "Costs nothing on the magnitude curve and everything on the phase "
-      + "curve.  Raise it and watch the phase crossover march to the left "
-      + "while the magnitude curve does not move a pixel." },
+    why: "Leaves the magnitude curve unchanged and lowers the phase curve "
+      + "by ωθ; a larger dead time moves the phase crossover to lower "
+      + "frequency." },
   { id: "Kc", label: "controller gain K_c", min: 0.1, max: 20, step: 0.1,
-    why: "The knob an operator actually turns.  It buys speed by spending "
-      + "gain margin." },
+    why: "The gain the operator adjusts: a larger value gives a faster "
+      + "loop at the cost of gain margin." },
   { id: "tauI", label: "integral time τ_I", min: 1, max: 2000, step: 1,
     unit: "s",
-    why: "Small τ_I is aggressive integral action: more low-frequency gain, "
-      + "and up to 90° of extra lag where it acts." },
+    why: "A small τ_I is strong integral action: more low-frequency gain, "
+      + "and up to 90° of additional lag where it acts." },
   { id: "tauD", label: "derivative time τ_D", min: 0, max: 300, step: 1,
     unit: "s",
-    why: "Buys phase back near the crossover — and lifts the magnitude at "
-      + "high frequency, which is the same thing as amplifying noise." },
+    why: "Adds phase near the crossover and raises the magnitude at high "
+      + "frequency, which is also the amplification of measurement noise." },
 ];
 
 type LoopKnobs = { K: number; tau: number; theta: number;
@@ -223,6 +217,7 @@ const LOOP_DEFAULTS: LoopKnobs = {
 function MeasuredChart({ tauS, measured }: {
   tauS: number; measured: (MeasuredPoint | null)[];
 }): JSX.Element {
+  const { measured: MEASURED, constructed: CONSTRUCTED } = inks();
   //  A FIXED axis is safe HERE and nowhere else on this page: the window is
   //  set in w*tau (0.02 to 50), and a first-order lag's curve is universal in
   //  that product — it can never leave [0, -34] dB or [0, -89] deg over this
@@ -271,6 +266,7 @@ function MeasuredChart({ tauS, measured }: {
 function LoopChart({ spec, showElements }: {
   spec: LoopSpec; showElements: boolean;
 }): JSX.Element {
+  const { measured: MEASURED, constructed: CONSTRUCTED, mark: MARK } = inks();
   const { wLo, wHi } = loopWindow(spec);
   const m = margins(spec, wLo, wHi);
   const L = (w: number) => openLoopResponse(spec, w);
@@ -385,12 +381,29 @@ function LoopChart({ spec, showElements }: {
     </svg>
   );
 }
+// ---- The chapter -------------------------------------------------------------
 
-// ---- The page ---------------------------------------------------------------
+const BORDER = "1px solid var(--mantine-color-default-border)";
+const CARD = { border: BORDER, borderRadius: 6 } as const;
+const MONO = { size: "xs", ff: "monospace" } as const;
+
+/** A worked example: headed "Example n", standing in the text where its quantity is defined. */
+function Example({ n, title, children }: { n: number; title: string; children: React.ReactNode }): JSX.Element {
+  return (
+    <Box p="xs" data-example={n} style={CARD}>
+      <Title order={5}>Example {n}. {title}</Title>
+      <Stack gap={6} mt={4}>{children}</Stack>
+    </Box>
+  );
+}
+
+const PENDING = (
+  <Text size="sm" c="dimmed">
+    The engine's runs for this example have not finished; the numbers appear when they have.
+  </Text>
+);
 
 export function BodeTool(): JSX.Element {
-  const step = lessonStepper(BODE_STEPS);
-
   // ---- Plane A: the engine sweep -------------------------------------------
   const [tauS, setTauS] = useState(WITNESS_TAU_S);
   const N_POINTS = 7, WTAU_LO = 0.1, WTAU_HI = 10;
@@ -407,10 +420,8 @@ export function BodeTool(): JSX.Element {
     () => grid.map((p, i) => readMeasuredPoint(series.results[i]?.kpis, p)),
     [grid, series.results]);
 
-  /** The verification this page rests on: the largest gap between an engine
-   *  point and the constructed first-order curve at the same frequency.  It
-   *  is PRINTED, never asserted — if the construction were wrong, this is the
-   *  number that would say so. */
+  /** The largest gap between an engine point and the constructed first-order
+   *  curve at the same frequency: printed, never asserted. */
   const agreement = useMemo(() => {
     let dAr = 0, dPhiDeg = 0, worstResidual = 0, n = 0;
     for (const m of measured) {
@@ -425,7 +436,7 @@ export function BodeTool(): JSX.Element {
     return { dAr, dPhiDeg, worstResidual, n };
   }, [measured, tauS]);
 
-  // ---- Plane B: the drawing board ------------------------------------------
+  // ---- Plane B: the construction -------------------------------------------
   const [knobs, setKnobs] = useState<LoopKnobs>(LOOP_DEFAULTS);
   const [mode, setMode] = useState<ControllerMode>("PI");
   const [integrating, setIntegrating] = useState(false);
@@ -443,314 +454,413 @@ export function BodeTool(): JSX.Element {
     () => startsBeyondMinus180(spec, window_.wLo), [spec, window_]);
   const gains = useMemo(() => parallelGains(spec.controller), [spec]);
 
-  return (
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-      <Stack gap="md" style={{ maxWidth: 980, margin: "0 auto" }}>
+  // ---- origin marks -------------------------------------------------------
+  const engineRun: EngineRun = {
+    mode: "live", case: BODE_WITNESS, busy: series.busy,
+    responds: ["tank time constant"], runKey: `${tauS}:${N_POINTS}`,
+  };
+  const setTau = ["tank time constant"];
 
-        <Box>
-          <Title order={3}>
-            The Bode diagram: will this loop be stable before you switch it on?
-          </Title>
-          <Text size="sm" c="dimmed" mt={4}>
-            A control loop can be tested by turning it on and watching, which
-            is how you find out that it oscillates — with the plant running.
-            The frequency response answers the same question on paper, from
-            the open loop alone, and says how much room is left.
-          </Text>
-        </Box>
-
-        {step(1)}
-
-        {/* -------------------- PLANE A: MEASURED -------------------- */}
-        <Box style={{ borderLeft: `3px solid ${MEASURED}`, paddingLeft: 12 }}>
-          <Title order={4}>Measured: the engine sweeps a real tank</Title>
-          <Text size="sm" mt={4}>
-            Choupo has no transfer function anywhere in it. What it has is a
-            tank and a time integrator — so a frequency response here is an
-            experiment, and this is it, run in your browser. Each point below
-            is one complete run of{" "}
-            <Text span ff="monospace" size="xs">
-              tutorials/ctrl/{BODE_WITNESS}
-            </Text>{" "}
-            with the drive frequency changed: the tracer feed swings
-            sinusoidally, the engine integrates until the start-up transient
-            has decayed, and then least-squares fits{" "}
-            <Tex mode="inline" src={String.raw`a + b\sin(\omega t) + c\cos(\omega t)`} />{" "}
-            to the outlet. The amplitude is{" "}
-            <Text span ff="monospace" size="xs">hypot(b, c)</Text> and the
-            phase is <Text span ff="monospace" size="xs">atan2(c, b)</Text>{" "}
-            (src/dynamicDriver/DynamicDriver.cpp:2131-2133). Seven runs, seven points.
-          </Text>
-          <Text size="sm" mt={6}>
-            The line through them is the first-order closed form derived in
-            step 3 (below the figure), at the same τ. It is drawn by this page, not by the
-            engine — and the points are how you know it is right.
-          </Text>
-        </Box>
-
-        <Box style={{ display: "grid", gap: 16,
-          gridTemplateColumns: "minmax(200px, 240px) 1fr" }}>
+  // ---- the measured figure (first on the screen) --------------------------
+  const figure = (
+    <Box data-bode-card="measured">
+      <Box component="figure" m={0} style={{ minWidth: 0 }}>
+        <Box style={{ display: "grid", gap: 16, gridTemplateColumns: "minmax(200px, 240px) 1fr" }}>
           <Stack gap={8}>
-            <OriginMark of="assumption" note="the tank's τ you set" />
+            <OriginMark of="assumption" note="the tank's τ, set by the control" />
             <KnobSlider knob={TAU_KNOB} value={tauS} showWhy
               onChange={(v) => setTauS(v)} />
             {series.busy && (
               <Group gap={6}>
                 <Loader size="xs" />
                 <Text size="xs" c="dimmed">
-                  measuring point {Math.min(series.done + 1, N_POINTS)} of{" "}
-                  {N_POINTS}
+                  measuring point {Math.min(series.done + 1, N_POINTS)} of {N_POINTS}
                 </Text>
               </Group>
             )}
             <PanelNote>
-              Each run writes nine declared scalars into the witness dicts and
-              nothing else: the drive frequency (twice — the carrier mirrors
-              it), the end time, the time step, the cycles discarded and
-              fitted, and the tank&apos;s authored holdup for τ (the two mole
-              numbers and the volume, scaled together). The same nine
-              edits by hand in the case directory give the same answer.
+              Each run writes nine declared scalars into the witness dicts: the drive
+              frequency (twice, the carrier mirrors it), the end time, the time step,
+              the cycles discarded and fitted, and the tank&apos;s authored holdup
+              for τ (the two mole numbers and the volume, scaled together).  The same
+              nine edits made by hand in the case directory give the same answer.
             </PanelNote>
             <PanelNote>
-              Drive amplitude {WITNESS_DRIVE_AMPLITUDE_KMOL_S.toExponential(1)}{" "}
-              kmol/s, declared by the case; the amplitude ratio is the
-              engine&apos;s fitted outlet amplitude divided by it.
+              Drive amplitude {WITNESS_DRIVE_AMPLITUDE_KMOL_S.toExponential(1)} kmol/s,
+              declared by the case; the amplitude ratio is the engine&apos;s fitted
+              outlet amplitude divided by it.
             </PanelNote>
             <PanelNote>
-              The same sweep exists as a case with no browser in it:{" "}
-              <Text span ff="monospace" size="xs">
-                tutorials/ctrl/ctrl20_bode_cstr
-              </Text>{" "}
+              The same sweep exists as a case run without the browser:{" "}
+              <Text span ff="monospace" size="xs">tutorials/ctrl/ctrl20_bode_cstr</Text>{" "}
               drives four frequencies from a{" "}
-              <Text span ff="monospace" size="xs">system/outerDict</Text> sweep
-              and writes the Bode table as a CSV, with the first-order closed
-              forms pinned as anchors in its golden. This page differs in one
-              respect only: it gives each point its own time step and run
-              length instead of one clock for all of them.
+              <Text span ff="monospace" size="xs">system/outerDict</Text> sweep and
+              writes the Bode table as a CSV, with the first-order closed forms pinned
+              as anchors in its golden.  This chapter differs in one respect: each
+              point has its own time step and run length instead of one clock for all.
             </PanelNote>
           </Stack>
           <Box>
-            <OriginMark of={["engine", "page"]} note="points: the tank swept by the engine in this browser; curve: the first-order closed form on this page" />
+            <OriginMark of={["engine", "page"]} run={engineRun} set={setTau}
+              arithmetic="curve: AR = 1/√(1+(ωτ)²), φ = −arctan(ωτ)" />
             <MeasuredChart tauS={tauS} measured={measured} />
           </Box>
         </Box>
-
-        {series.failures.length > 0 && (
-          <Alert color="orange" variant="light" title="Points the engine refused">
-            {series.failures.map((f) => (
-              <Text key={f.label} size="xs" ff="monospace">
-                {f.label}: {f.message}
-              </Text>
-            ))}
-          </Alert>
-        )}
-
-        <Box>
-          <OriginMark of="page" note="the comparison of the engine's points with the closed form, computed on this page" />
-          <Title order={5}>What the comparison says, as numbers</Title>
-          {/*  No runs is not perfect agreement.  With nothing measured the
-               three worst-case figures are all zero, and printing them would
-               report a flawless comparison over an empty set — the exact
-               shape of silent falsehood this page exists to avoid.  */}
-          {agreement.n === 0 ? (
-            <Text size="sm" mt={4}>
-              No point has been measured yet, so there is nothing to compare.
-              {series.busy
-                ? " The engine is running."
-                : " If it stays this way, the WASM engine did not load — the "
-                  + "curve above is then the construction alone, with nothing "
-                  + "checking it."}
-            </Text>
-          ) : (
-            <Text size="sm" mt={4}>
-              Measured against constructed, worst of the {agreement.n} point
-              {agreement.n === 1 ? "" : "s"} run so far: amplitude ratio differs
-              by <b>{fmtExp(agreement.dAr, 2)}</b>, phase by{" "}
-              <b>{fmt(agreement.dPhiDeg, 3)}°</b>. The largest share of the
-              outlet&apos;s variance the single sinusoid failed to explain —
-              the engine&apos;s own{" "}
-              <Text span ff="monospace" size="xs">fit_residual_rel</Text> — is{" "}
-              <b>{fmtExp(agreement.worstResidual, 2)}</b>.
-            </Text>
-          )}
-          <Text size="sm" mt={6}>
-            The phase gap is not noise and it is not the construction being
-            wrong: it is the measurement&apos;s own lag. The engine holds the
-            sine drive constant across each step of length Δt (a zero-order
-            hold), and a held sinusoid trails the continuous one by half a
-            step, so the fitted phase carries exactly <Tex mode="inline" src={String.raw`-\omega\,\Delta t/2`} />. This
-            sweep sets Δt to the drive period over {STEPS_PER_PERIOD}, so that
-            bias is the same at every point:{" "}
-            <Tex mode="inline" src={`-\\pi/${STEPS_PER_PERIOD}`} /> = {fmtExp(SAMPLING_PHASE_BIAS_RAD, 3)} rad ={" "}
-            {fmt(Math.abs(toDeg(SAMPLING_PHASE_BIAS_RAD)), 3)}°. It is shown,
-            not removed.
-          </Text>
-          <Text size="xs" c="dimmed" mt={6}>
-            Run design, per point: {FIT_CYCLES} cycles fitted after enough
-            whole cycles to cover eight time constants of start-up
-            ({grid.at(0)?.discardCycles ?? 1} at the slowest point,{" "}
-            {grid.at(-1)?.discardCycles ?? 1} at the fastest),{" "}
-            {STEPS_PER_PERIOD} accepted steps per period.
-          </Text>
-        </Box>
-
-        {/* The measured figure comes second (DEV.md 4c C277); steps 2-4 then
-            name what the sweep just showed. */}
-        {step(2)}
-        {step(3)}
-        {step(4)}
-
-        {/* -------------------- PLANE B: CONSTRUCTED -------------------- */}
-        {step(5)}
-        {step(6)}
-        {step(7)}
-
-        <Alert color="yellow" variant="light"
-          title="Below this line, nothing is computed by Choupo">
-          <Text size="sm">
-            The drawing that follows is classical control arithmetic evaluated
-            in your browser: the four elements, the open loop, both crossover
-            frequencies and both margins. Searched across the engine source on
-            2026-09-12 — there is no transfer function, no Nyquist plot, no
-            gain margin and no phase margin anywhere in it. Only the
-            first-order lag above has an engine answer to be checked against,
-            and it was checked. The integrator, the dead time and the PID
-            curves here have none: Choupo has no unit operation that models a
-            transport delay, and the controller&apos;s own frequency response
-            is not computed anywhere in the tree.
-          </Text>
+        <Text component="figcaption" size="xs" c="dimmed" mt={4}
+          style={{ whiteSpace: "normal", overflowWrap: "anywhere", lineHeight: 1.35 }}>
+          Measured Bode diagram of the stirred tank.  Points: the engine&apos;s fit at
+          seven drive frequencies, ωτ from 0.1 to 10 (case{" "}
+          <Text span ff="monospace" size="xs">tutorials/ctrl/{BODE_WITNESS}</Text>).
+          Line: the first-order closed form of section &quot;The first-order lag of a
+          stirred tank&quot; at the same τ, evaluated by this chapter.
+        </Text>
+      </Box>
+      {series.failures.length > 0 && (
+        <Alert color="orange" variant="light" title="Points the engine refused">
+          {series.failures.map((f) => (
+            <Text key={f.label} size="xs" ff="monospace">{f.label}: {f.message}</Text>
+          ))}
         </Alert>
-
-        <Box style={{ display: "grid", gap: 16,
-          gridTemplateColumns: "minmax(200px, 240px) 1fr" }}>
-          <Stack gap={8}>
-            <OriginMark of="assumption" note="the controller, the process K, τ, θ and the gains you set" />
-            <Text size="xs" c="dimmed" fw={700} tt="uppercase">controller</Text>
-            <SegmentedControl size="xs" fullWidth value={mode}
-              onChange={(v) => setMode(v as ControllerMode)}
-              data={[{ label: "off", value: "off" }, { label: "P", value: "P" },
-                { label: "PI", value: "PI" }, { label: "PID", value: "PID" }]} />
-            <SegmentedControl size="xs" fullWidth
-              value={integrating ? "int" : "self"}
-              onChange={(v) => setIntegrating(v === "int")}
-              data={[{ label: "self-regulating", value: "self" },
-                { label: "+ integrator", value: "int" }]} />
-            <SegmentedControl size="xs" fullWidth
-              value={showElements ? "on" : "off"}
-              onChange={(v) => setShowElements(v === "on")}
-              data={[{ label: "loop only", value: "off" },
-                { label: "show elements", value: "on" }]} />
-            {LOOP_KNOBS.filter((k) =>
-              !(k.id === "tauI" && (mode === "off" || mode === "P"))
-              && !(k.id === "tauD" && mode !== "PID")
-              && !(k.id === "Kc" && mode === "off")).map((k) => (
-              <KnobSlider key={k.id} knob={k} showWhy
-                value={knobs[k.id as keyof LoopKnobs]}
-                onChange={(v) => setKnobs((s) => ({ ...s, [k.id]: v }))} />
-            ))}
-            <PanelNote>
-              In Choupo&apos;s own dict these three become{" "}
-              <Text span ff="monospace" size="xs">
-                gains {"{"} Kp {fmt(gains.Kp, 4)}; Ki {fmtExp(gains.Ki, 3)};
-                Kd {fmt(gains.Kd, 4)}; {"}"}
-              </Text>{" "}
-              — the engine&apos;s own conversion (src/control/PIDController.cpp:75). Where
-              K, τ and θ should come from is the engine&apos;s step-response
-              identification, not from these sliders.
-            </PanelNote>
-          </Stack>
-          <Box>
-            <OriginMark of="page" note="the loop's transfer functions, evaluated on this page" />
-            <LoopChart spec={spec} showElements={showElements} />
-          </Box>
-        </Box>
-
-        <Box>
-          <OriginMark of="page" note="the margins read off the page's curves" />
-          <Title order={5}>The two readings</Title>
-          <Group gap={8} mt={6} wrap="wrap">
-            <Badge variant="light" color={m.gain.found ? "grape" : "gray"}>
-              gain crossover ω_c ={" "}
-              {m.gain.found ? `${fmtExp(m.gain.omegaRadS, 3)} rad/s`
-                : "none in window"}
-            </Badge>
-            <Badge variant="light"
-              color={Number.isFinite(m.phaseMarginDeg)
-                ? (m.phaseMarginDeg > 0 ? "grape" : "red") : "gray"}>
-              phase margin ={" "}
-              {Number.isFinite(m.phaseMarginDeg)
-                ? (beyond
-                  ? `${fmt(m.phaseMarginDeg, 1)}° (not a reading: see below)`
-                  : `${fmt(m.phaseMarginDeg, 1)}°`)
-                : "—"}
-            </Badge>
-            <Badge variant="light" color={m.phase.found ? "cyan" : "gray"}>
-              phase crossover ω_u ={" "}
-              {m.phase.found ? `${fmtExp(m.phase.omegaRadS, 3)} rad/s`
-                : "none in window"}
-            </Badge>
-            <Badge variant="light"
-              color={Number.isFinite(m.gainMargin)
-                ? (m.gainMargin > 1 ? "cyan" : "red") : "gray"}>
-              gain margin ={" "}
-              {Number.isFinite(m.gainMargin)
-                ? `${fmt(m.gainMargin, 2)}× (${fmt(m.gainMarginDb, 1)} dB)`
-                : "—"}
-            </Badge>
-          </Group>
-          <Text size="sm" mt={8}>
-            {beyond
-              ? <TexText text={String.raw`The open loop is already beyond \(-180^\circ\) at the lowest `
-                + String.raw`frequency drawn, so the simple margin reading does not `
-                + String.raw`apply and the margins above read nothing.  With the `
-                + String.raw`integrator and integral action the low-frequency phase is `
-                + String.raw`\(-180^\circ + \omega(\tau_I - \tau - \theta)\), below \(-180^\circ\) whenever \(\tau_I\) is at or `
-                + String.raw`below \(\tau + \theta\)`
-                + (mode === "PI"
-                  ? "; under PI it then never climbs back, and the loop is "
-                    + "unstable at every gain.  "
-                  : ".  ")
-                + String.raw`Raise \(\tau_I\) above \(\tau + \theta\) before reading a margin — and note `
-                + "that the integrator's pole at the origin already breaks "
-                + "step 8's open-loop-stable assumption."} />
-              : !m.gain.found && !m.phase.found
-              ? "Neither curve crosses its line inside the window drawn, so "
-                + "neither margin exists to be read.  That is the honest "
-                + "answer and not a failure: a loop whose magnitude never "
-                + "reaches 1 cannot be destabilised by phase alone."
-              : !m.phase.found
-                ? "The phase never reaches −180° inside the window, so there "
-                  + "is no gain margin to read.  A first-order lag with a "
-                  + "pure gain is the textbook case: it cannot be made "
-                  + "unstable by turning the gain up, which is why a dead "
-                  + "time is the knob to reach for next."
-                : !m.gain.found
-                  ? "The magnitude never reaches 0 dB inside the window, so "
-                    + "there is no phase margin to read."
-                  : m.stable
-                    ? "Both margins are positive: at the frequency where the "
-                      + "loop would oscillate, what comes back round is "
-                      + "smaller than what left."
-                    : "At least one margin has gone negative — at ω_u the "
-                      + "signal comes back inverted and no smaller than it "
-                      + "left, so the loop grows its own oscillation."}
-          </Text>
-          <Text size="xs" c="dimmed" mt={6}>
-            Read as the Bode form of the Nyquist criterion, which assumes an
-            open-loop-stable loop whose phase crosses −180° once. Step 8 says
-            where that stops being true.
-          </Text>
-        </Box>
-
-        {step(8)}
-
-        <LessonQuiz title="Check your understanding" questions={BODE_QUIZ}
-          lesson={BODE_STEPS} />
-
-        <LessonLimits limits={BODE_LIMITS} />
-
-        <LessonReferences tool="bode" />
-      </Stack>
+      )}
     </Box>
   );
+
+  const mid = measured[3] ?? null;                 // ωτ = 1 exactly (grid of 7, 0.1 .. 10)
+  const midRef = mid ? firstOrderLagResponse(tauS, mid.omegaRadS) : null;
+  const dg = (v: number, d = 3): string => (Number.isFinite(v) ? v.toFixed(d) : "—");
+  const de = (v: number, d = 3): string => (Number.isFinite(v) ? v.toExponential(d) : "—");
+
+  // ---- Example 1: one run -------------------------------------------------
+  const example1 = (
+    <Example n={1} title="One run of the engine at the corner frequency">
+      <Group gap={6} wrap="wrap">
+        <OriginMark of={["engine", "assumption"]} run={engineRun} set={setTau} />
+        <OriginMark of="page" arithmetic="reference values: AR = 1/√2, φ = −45°; bias −π/1000" />
+      </Group>
+      {!(mid && midRef && grid[3]) ? PENDING : (
+        <>
+          <Text {...MONO} data-example-arithmetic="">
+            τ = {dg(tauS, 1)} s;  ωτ = {dg(grid[3].wtau, 3)};  ω = {de(mid.omegaRadS, 3)} rad/s;
+            {" "}period = {dg(grid[3].periodS, 1)} s;  {grid[3].discardCycles} cycles discarded,
+            {" "}{FIT_CYCLES} fitted;  Δt = {dg(grid[3].deltaTS, 3)} s;  {grid[3].steps} steps.{" "}
+            AR = {dg(mid.amplitudeRatio, 4)};  φ = {dg(toDeg(mid.phaseRad), 3)}°;  fit_residual_rel = {de(mid.residual, 2)}
+          </Text>
+          <Text size="sm">
+            At ωτ = 1 the closed form of the first-order lag gives AR = {dg(midRef.mag, 4)} and φ = {dg(toDeg(midRef.phaseRad), 3)}°.
+            The engine&apos;s phase differs by {dg(toDeg(mid.phaseRad - midRef.phaseRad), 3)}°, the bias of the sampled drive stated under
+            &quot;Phase bias of the measurement&quot; in Limits ({dg(toDeg(SAMPLING_PHASE_BIAS_RAD), 3)}° for {STEPS_PER_PERIOD} steps per period).
+          </Text>
+        </>
+      )}
+    </Example>
+  );
+
+  // ---- Example 2: decibels ------------------------------------------------
+  const rows2 = [0, 3, 6].map((i) => ({ i, p: grid[i]!, mp: measured[i] ?? null }));
+  const example2 = (
+    <Example n={2} title="Measured amplitude ratios in decibels">
+      <Group gap={6} wrap="wrap">
+        <OriginMark of={["engine", "assumption"]} run={engineRun} set={setTau} />
+        <OriginMark of="page" arithmetic="dB = 20·log10(AR)" />
+      </Group>
+      {rows2.some((r) => !r.mp) ? PENDING : (
+        <>
+          <Table withTableBorder data-example-table="">
+            <Table.Thead>
+              <Table.Tr><Table.Th>ωτ</Table.Th><Table.Th>AR (engine)</Table.Th><Table.Th>20 log10 AR, dB</Table.Th></Table.Tr>
+            </Table.Thead>
+            <Table.Tbody>
+              {rows2.map((r) => (
+                <Table.Tr key={r.i}>
+                  <Table.Td>{dg(r.p.wtau, 3)}</Table.Td>
+                  <Table.Td>{dg(r.mp!.amplitudeRatio, 4)}</Table.Td>
+                  <Table.Td>{dg(dB(r.mp!.amplitudeRatio), 3)}</Table.Td>
+                </Table.Tr>
+              ))}
+            </Table.Tbody>
+          </Table>
+          <Text size="sm">
+            Two such tanks in series have the square of the amplitude ratio and twice the decibels: at ωτ = 1,
+            AR = {dg(rows2[1]!.mp!.amplitudeRatio ** 2, 4)} and {dg(2 * dB(rows2[1]!.mp!.amplitudeRatio), 3)} dB.
+          </Text>
+        </>
+      )}
+    </Example>
+  );
+
+  // ---- Example 3: the sweep against the closed form -----------------------
+  const example3 = (
+    <Example n={3} title="The sweep against the first-order closed form">
+      <Group gap={6} wrap="wrap">
+        <OriginMark of={["engine", "page", "assumption"]} run={engineRun} set={setTau}
+          arithmetic="AR = 1/√(1+(ωτ)²), φ = −arctan(ωτ)" />
+      </Group>
+      {agreement.n === 0 ? PENDING : (
+        <>
+          <Box style={{ overflowX: "auto" }}>
+            <Table withTableBorder data-example-table="">
+              <Table.Thead>
+                <Table.Tr>
+                  <Table.Th>ωτ</Table.Th><Table.Th>ω, rad/s</Table.Th>
+                  <Table.Th>AR engine</Table.Th><Table.Th>AR formula</Table.Th>
+                  <Table.Th>φ engine, °</Table.Th><Table.Th>φ formula, °</Table.Th>
+                </Table.Tr>
+              </Table.Thead>
+              <Table.Tbody>
+                {grid.map((p, i) => {
+                  const mp: MeasuredPoint | null = measured[i] ?? null;
+                  const ref = firstOrderLagResponse(tauS, p.omegaRadS);
+                  return (
+                    <Table.Tr key={p.wtau}>
+                      <Table.Td>{dg(p.wtau, 3)}</Table.Td>
+                      <Table.Td>{de(p.omegaRadS, 3)}</Table.Td>
+                      <Table.Td>{mp ? dg(mp.amplitudeRatio, 4) : "—"}</Table.Td>
+                      <Table.Td>{dg(ref.mag, 4)}</Table.Td>
+                      <Table.Td>{mp ? dg(toDeg(mp.phaseRad), 3) : "—"}</Table.Td>
+                      <Table.Td>{dg(toDeg(ref.phaseRad), 3)}</Table.Td>
+                    </Table.Tr>
+                  );
+                })}
+              </Table.Tbody>
+            </Table>
+          </Box>
+          <Text size="sm">
+            Worst of the {agreement.n} point{agreement.n === 1 ? "" : "s"} run so far: the amplitude ratio
+            differs by {de(agreement.dAr, 2)} and the phase by {dg(agreement.dPhiDeg, 3)}°.  The largest share of the
+            outlet&apos;s variance that the single sinusoid leaves unexplained (the engine&apos;s{" "}
+            <Text span ff="monospace" size="xs">fit_residual_rel</Text>) is {de(agreement.worstResidual, 2)}.
+            The phase difference is the measurement&apos;s own lag: the drive is held constant across each step of
+            length Δt and trails the continuous sinusoid by half a step, so that the fitted phase carries{" "}
+            <Tex mode="inline" src={String.raw`-\omega\,\Delta t/2`} /> = <Tex mode="inline" src={`-\\pi/${STEPS_PER_PERIOD}`} />{" "}
+            = {de(SAMPLING_PHASE_BIAS_RAD, 3)} rad = {dg(Math.abs(toDeg(SAMPLING_PHASE_BIAS_RAD)), 3)}° at every point.
+            It is shown and left uncorrected.
+          </Text>
+          <Text size="xs" c="dimmed">
+            Run design, per point: {FIT_CYCLES} cycles fitted after whole cycles covering eight time constants of
+            start-up ({grid.at(0)?.discardCycles ?? 1} at the slowest point, {grid.at(-1)?.discardCycles ?? 1} at the
+            fastest), {STEPS_PER_PERIOD} accepted steps per period.
+          </Text>
+        </>
+      )}
+    </Example>
+  );
+
+  // ---- Example 4: asymptotes ------------------------------------------------
+  const lo = measured[0] ?? null, hi = measured[6] ?? null, midA = measured[3] ?? null;
+  const example4 = (
+    <Example n={4} title="Asymptotes and the corner from the engine's points">
+      <Group gap={6} wrap="wrap">
+        <OriginMark of={["engine", "assumption"]} run={engineRun} set={setTau} />
+        <OriginMark of="page" arithmetic="asymptotes: AR → 1, φ → 0 (ωτ ≪ 1); AR → 1/(ωτ), φ → −90° (ωτ ≫ 1); corner ω = 1/τ" />
+      </Group>
+      {!(lo && hi && midA) ? PENDING : (
+        <>
+          <Text {...MONO} data-example-arithmetic="">
+            corner 1/τ = {de(1 / tauS, 3)} rad/s;{" "}
+            ωτ = {dg(grid[0]!.wtau, 2)}: AR = {dg(lo.amplitudeRatio, 4)} (asymptote 1), φ = {dg(toDeg(lo.phaseRad), 2)}° (asymptote 0°);{" "}
+            ωτ = {dg(grid[6]!.wtau, 1)}: AR = {dg(hi.amplitudeRatio, 4)} (asymptote {dg(1 / grid[6]!.wtau, 4)}), φ = {dg(toDeg(hi.phaseRad), 2)}° (asymptote −90°);{" "}
+            slope from ωτ = 1 to 10: ({dg(dB(hi.amplitudeRatio), 2)} − {dg(dB(midA.amplitudeRatio), 2)}) dB / 1 decade = {dg(dB(hi.amplitudeRatio) - dB(midA.amplitudeRatio), 2)} dB/decade
+          </Text>
+          <Text size="sm">
+            At the corner the engine&apos;s amplitude ratio is {dg(midA.amplitudeRatio, 4)}, that is {dg(dB(midA.amplitudeRatio), 3)} dB,
+            against the {dg(dB(Math.SQRT1_2), 4)} dB of the closed form; the slope over the last decade approaches
+            −20 dB/decade from above as ωτ grows.
+          </Text>
+        </>
+      )}
+    </Example>
+  );
+
+  // ---- Example 5: the elements at the corner of the process lag -----------
+  const wRef = 1 / spec.process.tauS;
+  const gpRef: Response = processResponse(spec.process, wRef);
+  const example5 = (
+    <Example n={5} title="The elements of the loop at the corner of the process lag">
+      <Group gap={6} wrap="wrap">
+        <OriginMark of={["page", "assumption"]} set={["K", "τ", "θ", "integrator"]}
+          arithmetic="G_p = K · 1/(τs+1) · [1/s] · exp(−θs) at s = i/τ" />
+      </Group>
+      <Text {...MONO} data-example-arithmetic="">
+        ω = 1/τ = {de(wRef, 3)} rad/s;  gain K = {dg(spec.process.K, 2)}: {dg(dB(gainResponse(spec.process.K).mag), 2)} dB, 0°;{" "}
+        lag: {dg(dB(firstOrderLagResponse(spec.process.tauS, wRef).mag), 2)} dB, {dg(toDeg(firstOrderLagResponse(spec.process.tauS, wRef).phaseRad), 1)}°;{" "}
+        {spec.process.integrating
+          ? <>integrator: {dg(dB(integratorResponse(wRef).mag), 2)} dB, −90°;{" "}</>
+          : null}
+        {spec.process.thetaS > 0
+          ? <>dead time θ = {dg(spec.process.thetaS, 0)} s: 0 dB, {dg(toDeg(deadTimeResponse(spec.process.thetaS, wRef).phaseRad), 2)}°;{" "}</>
+          : <>no dead time;{" "}</>}
+        process: {dg(dB(gpRef.mag), 2)} dB, {dg(toDeg(gpRef.phaseRad), 1)}°
+      </Text>
+      <Text size="sm">
+        The decibels of the elements add and so do their phases; the dead time contributes only to the phase.
+      </Text>
+    </Example>
+  );
+
+  // ---- Example 6: the controller ------------------------------------------
+  const gcRef: Response = controllerResponse(spec.controller, wRef);
+  const wCancel = mode === "PID" && spec.controller.tauDS > 0
+    ? 1 / Math.sqrt(spec.controller.tauIS * spec.controller.tauDS) : NaN;
+  const gcCancel = Number.isFinite(wCancel) ? controllerResponse(spec.controller, wCancel) : null;
+  const example6 = (
+    <Example n={6} title="The controller as a block, and its gains in the engine's dict">
+      <Group gap={6} wrap="wrap">
+        <OriginMark of={["page", "assumption"]} set={["controller", "K_c", "τ_I", "τ_D"]}
+          arithmetic="K_p = K_c, K_i = K_c/τ_I, K_d = K_c·τ_D (src/control/PIDController.cpp:75); G_c = K_c(1 + i(ωτ_D − 1/(ωτ_I)))" />
+      </Group>
+      {mode === "off" ? (
+        <Text size="sm">The controller is switched off in the figure: its response is unity.</Text>
+      ) : (
+        <>
+          <Text {...MONO} data-example-arithmetic="">
+            gains {"{"} Kp {dg(gains.Kp, 4)}; Ki {de(gains.Ki, 3)}; Kd {dg(gains.Kd, 4)}; {"}"};{" "}
+            at ω = 1/τ = {de(wRef, 3)} rad/s: |G_c| = {dg(gcRef.mag, 3)} ({dg(dB(gcRef.mag), 2)} dB), ∠G_c = {dg(toDeg(gcRef.phaseRad), 2)}°
+            {gcCancel
+              ? <>;  at ω = 1/√(τ_I τ_D) = {de(wCancel, 3)} rad/s: |G_c| = {dg(gcCancel.mag, 4)} = K_c, ∠G_c = {dg(toDeg(gcCancel.phaseRad), 2)}°</>
+              : null}
+          </Text>
+          <Text size="sm">
+            The proportional gain K_c sets the level of the magnitude, the integral term lowers the phase at low
+            frequency and the derivative term raises it at high frequency.
+          </Text>
+        </>
+      )}
+    </Example>
+  );
+
+  // ---- the constructed figure ---------------------------------------------
+  const loopCard = (
+    <Box data-bode-card="loop">
+      <Alert color="yellow" variant="light" title="Constructed by this chapter, not computed by Choupo">
+        <Text size="sm">
+          The drawing that follows is classical control arithmetic evaluated by this chapter: the four
+          elements, the open loop, both crossover frequencies and both margins.  A search across the
+          engine source on 2026-09-12 finds the frequency-domain content to be the measurement of the
+          preceding figure.  Only the first-order lag has an engine answer to be compared with, and it
+          was compared.  The integrator, dead-time and PID curves are textbook closed forms; Choupo&apos;s unit
+          operations lack a transport delay, and the frequency response of the controller is evaluated
+          nowhere in the tree.
+        </Text>
+      </Alert>
+      <Box mt="sm" style={{ display: "grid", gap: 16, gridTemplateColumns: "minmax(200px, 240px) 1fr" }}>
+        <Stack gap={8}>
+          <OriginMark of="assumption" note="the controller, the process K, τ, θ and the gains, set by the controls" />
+          <Text size="xs" c="dimmed" fw={700} tt="uppercase">controller</Text>
+          <SegmentedControl size="xs" fullWidth value={mode}
+            onChange={(v) => setMode(v as ControllerMode)}
+            data={[{ label: "off", value: "off" }, { label: "P", value: "P" },
+              { label: "PI", value: "PI" }, { label: "PID", value: "PID" }]} />
+          <SegmentedControl size="xs" fullWidth
+            value={integrating ? "int" : "self"}
+            onChange={(v) => setIntegrating(v === "int")}
+            data={[{ label: "self-regulating", value: "self" },
+              { label: "+ integrator", value: "int" }]} />
+          <SegmentedControl size="xs" fullWidth
+            value={showElements ? "on" : "off"}
+            onChange={(v) => setShowElements(v === "on")}
+            data={[{ label: "loop only", value: "off" },
+              { label: "show elements", value: "on" }]} />
+          {LOOP_KNOBS.filter((k) =>
+            !(k.id === "tauI" && (mode === "off" || mode === "P"))
+            && !(k.id === "tauD" && mode !== "PID")
+            && !(k.id === "Kc" && mode === "off")).map((k) => (
+            <KnobSlider key={k.id} knob={k} showWhy
+              value={knobs[k.id as keyof LoopKnobs]}
+              onChange={(v) => setKnobs((s) => ({ ...s, [k.id]: v }))} />
+          ))}
+          <PanelNote>
+            In Choupo&apos;s dict the three controller numbers become{" "}
+            <Text span ff="monospace" size="xs">
+              gains {"{"} Kp {dg(gains.Kp, 4)}; Ki {de(gains.Ki, 3)}; Kd {dg(gains.Kd, 4)}; {"}"}
+            </Text>{" "}
+            by the engine&apos;s own conversion (src/control/PIDController.cpp:75).  K, τ and θ are
+            identified by the engine from a step response in the reactionCurve property operation.
+          </PanelNote>
+        </Stack>
+        <Box>
+          <OriginMark of="page" note="the loop's frequency responses, evaluated by this chapter" />
+          <LoopChart spec={spec} showElements={showElements} />
+          <Text size="xs" c="dimmed" mt={4}>
+            Open-loop Bode diagram (solid) and its elements (dashed grey).  The dotted vertical lines mark
+            the gain crossover (violet) and the phase crossover (cyan); the thick segments are the phase
+            margin and the gain margin.
+          </Text>
+        </Box>
+      </Box>
+    </Box>
+  );
+
+  // ---- Example 7: the margins ---------------------------------------------
+  const example7 = (
+    <Example n={7} title="Crossover frequencies and margins of the constructed loop">
+      <Group gap={6} wrap="wrap">
+        <OriginMark of={["page", "assumption"]} set={["controller", "K", "τ", "θ"]}
+          arithmetic="PM = 180° + ∠L(ω_c) at |L| = 1;  GM = 1/|L(ω_u)| at ∠L = −180°" />
+      </Group>
+      <Text {...MONO} data-example-arithmetic="">
+        ω_c = {m.gain.found ? `${de(m.gain.omegaRadS, 3)} rad/s` : "none in the window"};{" "}
+        PM = {Number.isFinite(m.phaseMarginDeg)
+          ? (beyond ? `${dg(m.phaseMarginDeg, 1)}° (not a reading)` : `${dg(m.phaseMarginDeg, 1)}°`) : "—"};{" "}
+        ω_u = {m.phase.found ? `${de(m.phase.omegaRadS, 3)} rad/s` : "none in the window"};{" "}
+        GM = {Number.isFinite(m.gainMargin) ? `${dg(m.gainMargin, 2)} (${dg(m.gainMarginDb, 1)} dB)` : "—"}
+      </Text>
+      <Text size="sm">
+        {beyond
+          ? <>The open loop lies below −180° at the lowest frequency drawn, so that the simple margin
+              reading does not apply and the margins above carry no reading.  With the integrator and
+              integral action the low-frequency phase is −180° + ω(τ_I − τ − θ), below −180° whenever τ_I
+              is at or below τ + θ{mode === "PI" ? "; under PI it then never rises again, and the loop is unstable at every gain" : ""}.
+              A margin is read for τ_I above τ + θ, and the pole of the integrator at the origin lies
+              outside the open-loop-stable condition of the section on the validity of the criterion.</>
+          : !m.gain.found && !m.phase.found
+            ? "Neither curve crosses its line inside the window drawn, so that neither margin exists.  A loop whose magnitude never reaches 1 cannot be destabilised by phase alone."
+            : !m.phase.found
+              ? "The phase stays above −180° inside the window drawn, so that no gain margin exists.  A first-order lag with a pure gain is the textbook case: no gain destabilises it, and a dead time or a second lag brings the phase crossover into the window."
+              : !m.gain.found
+                ? "The magnitude stays below 0 dB inside the window drawn, so that no phase margin exists."
+                : m.stable
+                  ? "Both margins are positive: at the frequency where the loop would oscillate, the returning signal is smaller than the one that left."
+                  : "At least one margin is negative: at ω_u the signal returns inverted and no smaller than it left, so that the loop grows its own oscillation."}
+      </Text>
+    </Example>
+  );
+
+  // ---- the chapter: one section per quantity or method --------------------
+  const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
+  const titleOf = (n: number): string => BODE_STEPS.find((s) => s.n === n)!.title;
+  const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
+    ({ id, title: titleOf(n), pieces: [{ kind: "step", n }, ...after] });
+  const blocks: LessonBlock[] = [
+    //  The figure stands before its own text: its top is on the first screen.
+    { id: "frequency-response", title: titleOf(1),
+      pieces: [bench(figure), { kind: "step", n: 1 }, bench(example1)] },
+    section("decibel", 2, bench(example2)),
+    section("first-order-lag", 3, bench(example3)),
+    section("corner", 4, bench(example4)),
+    section("elements", 5, bench(loopCard), bench(example5)),
+    section("pid", 6, bench(example6)),
+    section("open-loop", 7, bench(example7)),
+    section("validity", 8),
+  ];
+
+  const doc: LessonDoc = {
+    form: "handbook",
+    title: "Frequency response: the Bode diagram, gain and phase margins",
+    question: BODE_OPENING,
+    openingNumber: (
+      <Group gap={8} wrap="wrap" align="center" data-opening-number="">
+        <Text size="sm">
+          {mid && midRef
+            ? <>At ωτ = 1 the engine&apos;s fit of the tank&apos;s outlet gives an amplitude ratio of {dg(mid.amplitudeRatio, 4)} and
+              a phase of {dg(toDeg(mid.phaseRad), 2)}°, against {dg(midRef.mag, 4)} and {dg(toDeg(midRef.phaseRad), 2)}° of the
+              first-order closed form.</>
+            : <>The engine&apos;s fit at ωτ = 1 appears when the run has finished.</>}
+        </Text>
+        <OriginMark of="engine" run={engineRun} />
+      </Group>
+    ),
+    steps: BODE_STEPS, quiz: BODE_QUIZ, limits: BODE_LIMITS,
+    blocks,
+  };
+  return <LessonDocument tool="bode" doc={doc} />;
 }

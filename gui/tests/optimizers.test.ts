@@ -45,15 +45,16 @@ import { MantineProvider } from "@mantine/core";
 import { describe, expect, it } from "vitest";
 
 import {
-  CITATIONS, DECISION_ROWS, GOLDEN_TYPED, OPT_CASES, OPT_LABELS, OPT_LIMITS, OPT_QUIZ, OPT_STEPS,
+  CITATIONS, DECISION_ROWS, GOLDEN_TYPED, OPT_CASES, OPT_LABELS, OPT_LIMITS, OPT_OPENING, OPT_QUIZ, OPT_STEPS, PROBLEM_VALUES,
   OPTIM06, RUN_ROWS, SHADOW_CHECK,
 } from "../src/ui/methods/optimizersLesson.js";
 import {
   BOX, MADS_SIMPLIFICATIONS, NM_DEFAULTS, NM_PENALTY, SPEC, START, cost, enumerateStages, limit,
   ltmadsDirections, mckinnon, mulberry32, refluxRequired, runMads, runMcKinnon, runNelderMead,
-  runSqp, scorecard, smoothOptimum, stagesEffective,
+  runSqp, scorecard, smoothClosedForm, smoothOptimum, stagesEffective,
 } from "../src/ui/methods/optimizersMath.js";
 import { OptimizersTool } from "../src/ui/methods/OptimizersTool.js";
+import { OPT_STEPS_ALL } from "../src/ui/methods/bayesOpt/optimizersWithBayes.js";
 import { METHOD_PATHS, METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import { witnessOutput } from "./witnessRead.js";
 
@@ -234,7 +235,7 @@ describe("optimizers: MADS", () => {
   });
   it("the page lists its simplifications and says the integer rule is its own", () => {
     expect(MADS_SIMPLIFICATIONS.length).toBe(6);
-    expect(MADS_SIMPLIFICATIONS.join(" ")).toContain("the page's rule, not a statement of a paper");
+    expect(MADS_SIMPLIFICATIONS.join(" ")).toContain("this chapter's rule, not a statement of a paper");
     expect(MADS_SIMPLIFICATIONS.join(" ")).toContain("simplification");
   });
   it("the engine's MADS exists, is chosen by a word, and differs from the page's toy in the ways card 4 lists", () => {
@@ -350,7 +351,7 @@ describe("optimizers: the optim06 table is the engine's run", () => {
   });
 });
 
-describe("optimizers: no free lunch on the page's own landscapes", () => {
+describe("optimizers: no free lunch on the chapter's own landscapes", () => {
   const sc = scorecard();
   const row = (m: string) => sc.rows.find((r) => r.method === m)!;
   it("SQP is exact and cheapest on the smooth landscape and misled on the stepped one", () => {
@@ -370,11 +371,45 @@ describe("optimizers: no free lunch on the page's own landscapes", () => {
     expect(html).toContain("data-opt-nfl");
     expect(html).toContain("Wolpert, D. H.");
     expect(OPT_QUIZ.some((q) => q.id === "q-nfl")).toBe(true);
-    expect(OPT_STEPS.find((s) => s.n === 6)!.body).toContain("NO FREE LUNCH");
+    expect(OPT_STEPS.find((s) => s.n === 7)!.body).toContain("no free lunch");
   });
 });
 
-describe("optimizers: the page", () => {
+describe("optimizers: the closed form and the problems", () => {
+  it("s* = s0 + L + sqrt(L/c) equals the one-dimensional search, and its multiplier equals the SQP multiplier", () => {
+    for (const p of [0.95, 0.98, 0.981]) {
+      const cf = smoothClosedForm(p), so = smoothOptimum(p), sq = runSqp("smooth", START, p);
+      expect(cf.s).toBeCloseTo(so.s, 5);
+      expect(cf.r).toBeCloseTo(so.r, 5);
+      expect(cf.f).toBeCloseTo(so.f, 6);
+      expect(Math.abs(cf.lambda - sq.steps[sq.steps.length - 1]!.lambda) / cf.lambda).toBeLessThan(1e-4);
+    }
+  });
+  it("the multiplier is the slope of the exact optimal cost against the limit", () => {
+    const h = 1e-5;
+    const slope = (smoothOptimum(0.98 + h).f - smoothOptimum(0.98 - h).f) / (2 * h);
+    expect(Math.abs(slope - smoothClosedForm(0.98).lambda) / slope).toBeLessThan(1e-4);
+  });
+  it("the typed answers of the problems are the recomputed ones", () => {
+    const a = smoothClosedForm(0.95);
+    expect(a.s.toFixed(2)).toBe(PROBLEM_VALUES.p95.s);
+    expect(a.r.toFixed(2)).toBe(PROBLEM_VALUES.p95.r);
+    expect(a.f.toFixed(2)).toBe(PROBLEM_VALUES.p95.f);
+    const lam = smoothClosedForm(0.98).lambda;
+    expect((lam * 0.001).toFixed(3)).toBe(PROBLEM_VALUES.price.predicted);
+    expect((smoothOptimum(0.981).f - smoothOptimum(0.98).f).toFixed(3)).toBe(PROBLEM_VALUES.price.exact);
+  });
+  it("the mesh problem: poll size 0.125 gives mesh size 0.015625, and one failure gives 0.00390625", () => {
+    expect(Math.min(0.125, 0.125 ** 2)).toBe(0.015625);
+    expect(Math.min(0.0625, 0.0625 ** 2)).toBe(0.00390625);
+  });
+  it("the finite-difference count problem: 21 and 40 evaluations of 5 minutes", () => {
+    expect((20 + 1) * 5).toBe(105);
+    expect(2 * 20 * 5).toBe(200);
+  });
+});
+
+describe("optimizers: the chapter", () => {
   const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(OptimizersTool)));
   it("is registered live on the numerics shelf, on the linear-solves path after active-set-qp, with a Theory destination", () => {
     const t = METHOD_TOOLS.find((x) => x.id === "optimizers")!;
@@ -387,29 +422,59 @@ describe("optimizers: the page", () => {
     const ids = p.steps.map((s) => s.tool);
     expect(ids.indexOf("optimizers")).toBe(ids.indexOf("active-set-qp") + 1);
   });
-  it("draws six cards and the quiz, the references, the engine citations and the seed table, and no NaN", () => {
+  it("is a handbook chapter: the opening paragraph, no lead, no anchors, Problems and Limits and sources", () => {
+    expect(html).toContain("data-handbook-opening");
+    expect(html).toContain(OPT_OPENING.slice(0, 40));
+    expect(html).not.toContain("data-lesson-lead");
+    expect(html).not.toContain("data-lesson-anchor");
+    expect(html).toContain("Problems");
+    expect(html).toContain("Limits and sources");
+  });
+  it("draws the figure before the first section text, every example, the quiz, the references and no NaN", () => {
     for (const c of ["landscape", "nelder-mead", "sqp", "mads", "run", "decision"]) expect(html, c).toContain(`data-opt-card="${c}"`);
+    for (let n = 1; n <= 8; ++n) expect(html, `Example ${n}`).toContain(`data-example="${n}"`);
+    expect(html.indexOf('data-opt-card="landscape"')).toBeLessThan(html.indexOf("An optimisation problem of a flowsheet"));
     expect(html).toContain("data-lesson-quiz");
     expect(html).toContain("data-opt-mads-seeds");
     expect(html).toContain("data-opt-mads-engine");
     expect(html).toContain("data-opt-mckinnon");
+    expect(html).toContain("data-opt-closed-form");
+    expect(html).toContain("data-bayes-workbench");
+    expect(html).toContain("15 simulations against 25");
     for (const s of OPT_STEPS) expect(html, s.title).toContain(s.title.replace(/&/g, "&amp;").replace(/'/g, "&#x27;"));
     expect(html).not.toContain("NaN");
     expect(html).not.toContain("undefined");
     expect(html).toContain("Nelder, J. A.");
     expect(html).toContain("Audet, C.; Dennis");
   });
-  it("draws every optim06 row and every decision row", () => {
+  it("draws every optim06 row and every decision row, the optim06 table marked as a recorded run", () => {
     for (const r of RUN_ROWS) expect(html).toContain(`data-opt-run-row="${r.n}"`);
     for (const r of DECISION_ROWS) expect(html).toContain(`data-opt-decision-row="${r.id}"`);
   });
-  it("states its limits, and the quiz has the steps it names", () => {
+  it("states its limits, and the quiz has the steps it names, with quantitative problems and varied answers", () => {
     expect(OPT_LIMITS.map((l) => l.id)).toEqual(["toy", "sqp", "mads", "local", "multiplier"]);
-    expect(OPT_QUIZ.length).toBeGreaterThanOrEqual(5);
-    for (const q of OPT_QUIZ) for (const n of q.steps) expect(OPT_STEPS.some((s) => s.n === n)).toBe(true);
+    expect(OPT_QUIZ.length).toBeGreaterThanOrEqual(8);
+    for (const q of OPT_QUIZ) for (const n of q.steps) expect(OPT_STEPS_ALL.some((s) => s.n === n)).toBe(true);
+    expect(new Set(OPT_QUIZ.map((q) => q.correct)).size).toBeGreaterThanOrEqual(3);
+    for (const id of ["q-closed-form", "q-price", "q-fd-cost", "q-mads-mesh"]) expect(OPT_QUIZ.some((q) => q.id === id), id).toBe(true);
   });
-  it("the start and the limit the page prints are the ones the code uses", () => {
+  it("the start and the limit the chapter prints are the ones the code uses", () => {
     expect(START).toEqual([13.2, 3]);
     expect(SPEC).toBe(0.98);
+  });
+  it("no user-visible string of the chapter addresses the reader", () => {
+    const you = /\b(you|your|yours|yourself)\b/i;
+    const files = ["OptimizersTool.tsx", "optimizersLesson.ts", "optimizersMath.ts", "bayesOpt/bayesOptLesson.ts", "bayesOpt/BayesOptCard.tsx"];
+    const lit = /"((?:[^"\\\n]|\\.)*)"|`((?:[^`\\]|\\.)*)`/g;
+    for (const f of files) {
+      const src = readFileSync(new URL(`../src/ui/methods/${f}`, import.meta.url), "utf-8")
+        .replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+      for (const m of src.matchAll(lit)) expect(m[1] ?? m[2] ?? "", f).not.toMatch(you);
+      const jsx = src.replace(lit, "").replace(/\{[^{}]*\}/g, "");
+      expect(jsx, f).not.toMatch(/>[^<>]*\b(you|your)\b[^<>]*</i);
+    }
+    //  the visible text of the whole chapter (the shared foot keeps an attribute "check-your-understanding")
+    const visible = html.replace(/<style[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, " ");
+    expect(visible).not.toMatch(/\b(you|your|yourself)\b/i);
   });
 });

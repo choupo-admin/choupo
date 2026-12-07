@@ -13,24 +13,30 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  TwoRootsTool (EduTools): "Why does a fluid have two roots?" -- the loop of a
-  cubic equation of state, its spinodals, Maxwell's equal areas, metastable
-  states, and which root the engine takes.  A chapter of the Phase equilibrium
-  family.
+  TwoRootsTool (EduTools): the chapter "Roots of a cubic equation of state" of
+  the Phase equilibrium family, a handbook chapter with a live engine (C535,
+  docs/design/c535-handbook-chapter.md): the isotherm of a cubic, its
+  spinodals, the saturation pressure of the equation, the metastable states,
+  and the root the engine returns.
 
-  THE TASK, in one sentence: at one temperature and pressure the cubic gives
-  me a liquid volume and a vapour volume; which is the fluid, what are the
-  others, and which does the engine take?
+  WHAT THE READER DOES, in one sentence: an engineer opens the chapter to
+  learn, or to look up, what the roots of a cubic equation of state are at
+  one temperature and pressure, finds the isotherm and its controls on the
+  first screen, and reads the section titled by the quantity wanted.
 
   WHERE EVERY NUMBER COMES FROM.
+    ENGINE, live: a `propertyScan1D` in pressure of pure propane with a
+    Peng-Robinson vapour, synthesized and run by `choupoProps` in the browser
+    at the chosen isotherm (Z and v under the vapour label).  Where the
+    engine is not loaded the same points are read from the recorded run.
     ENGINE, recorded: `gui/src/case/twoRootsRecorded.json`, written by
-    `bin/curate/c547_two_roots_table.py` from `choupoProps` scans of pure
-    propane on Peng-Robinson: Z and v under the vapour label along each
-    isotherm, the equation's own saturation pressure (P_bubble), the record's
-    vapour-pressure correlation, and the pseudo-root advisories verbatim.
+    `bin/curate/c547_two_roots_table.py` (formulation phiPhi): the equation's
+    own saturation pressure (P_bubble), the record's vapour-pressure
+    correlation, the pseudo-root advisories verbatim, with the case's name
+    and the engine's commit.
     PAGE, live: the same cubic written for one component in
     `case/twoRoots.ts` (closed-form algebra, two bisections), which draws the
-    whole loop.  Every card says which is which, and tests/twoRoots.test.ts
+    whole loop.  Every example says which is which, and tests/twoRoots.test.ts
     holds the page's vapour root, pseudo-root and saturation pressure to the
     engine's recorded numbers.
 
@@ -42,43 +48,54 @@ import {
   Badge, Box, Group, Loader, SegmentedControl, Stack, Table, Text, Title,
 } from "@mantine/core";
 
+import { useEngineCsv } from "./engineBench.js";
 import { KnobSlider, type PanelKnob } from "./knobPanel.js";
-import { OriginMark, type OriginKind } from "./origin.js";
-import { LessonDocument, type LessonDoc } from "./lessonDocument.js";
-import { TWO_ROOTS_LIMITS, TWO_ROOTS_QUIZ, TWO_ROOTS_STEPS } from "./twoRootsLesson.js";
+import { OriginMark, type EngineRun, type OriginKind } from "./origin.js";
+import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import {
-  AofP, BofP, FLUID, ISOTHERM_TEMPERATURES, R_GAS, RECORD, cubicAt, isothermCurve,
-  isothermRecord, labelledRoot, lnPhi, loopAreas, saturation, spinodals, stateKind, zRoots,
-  type Cubic,
+  TWO_ROOTS_LIMITS, TWO_ROOTS_OPENING, TWO_ROOTS_QUIZ, TWO_ROOTS_STEPS,
+} from "./twoRootsLesson.js";
+import type { ExploreSpec } from "../../case/exploreSynth.js";
+import {
+  AofP, BofP, FLUID, ISOTHERM_TEMPERATURES, OMEGA_A, OMEGA_B, R_GAS, RECORD, criticalOfCubic,
+  cubicAt, isothermCurve, isothermRecord, labelledRoot, lnPhi, loopAreas, parseIsothermCsv,
+  saturation, spinodals, stateKind, zRoots,
+  type Cubic, type IsoPoint,
 } from "../../case/twoRoots.js";
 
 // ---- the knob ---------------------------------------------------------------------
 
 const PRESSURE_KNOB: PanelKnob = {
   id: "pressure",
-  label: "Pressure of the horizontal line",
+  label: "Pressure of the line of constant pressure",
   unit: "bar",
   min: 1, max: 60, step: 0.25,
-  why: "Moves the line of constant pressure across the isotherm. The roots, the areas and "
-    + "the fugacities are recomputed by the page's algebra at every move; the engine's "
-    + "recorded points do not move.",
+  why: "The pressure at which the roots, the areas and the fugacity coefficients of the "
+    + "examples are evaluated by the page's algebra. The engine's points are a scan over "
+    + "the whole range and are independent of it.",
 };
 
 const DEFAULT_T = 320;
+
+/** The scan the engine runs in the browser: the range and grid of the recorded run. */
+const SCAN = { from: 1e5, to: 60e5, n: 119 } as const;
+const LIVE_CASE = `scratch propertyScan1D in P, pure ${FLUID.name}, vapour model PengRobinson`;
+const RECORDED: EngineRun = { mode: "recorded", case: RECORD.case, commit: RECORD.engineCommit };
 
 // ---- small layout helpers -----------------------------------------------------------
 
 const GRID = "var(--mantine-color-default-border)";
 
-function Panel({ n, title, origin, originNote, children }: {
+/** A worked example: its number, what it computes, and the origin of its numbers. */
+function Example({ n, title, origin, run, originNote, children }: {
   n: number; title: string; origin: OriginKind | readonly OriginKind[];
-  originNote?: string; children: ReactNode;
+  run?: EngineRun; originNote?: string; children: ReactNode;
 }): JSX.Element {
   return (
-    <Box px="sm" py="sm" data-two-roots-card={n}
+    <Box px="sm" py="sm" data-example={n}
       style={{ border: `1px solid ${GRID}`, borderRadius: 6 }}>
-      <Title order={5} mb={4}>{title}</Title>
-      <Box mb={8}><OriginMark of={origin} note={originNote} /></Box>
+      <Title order={5} mb={4}>Example {n}. {title}</Title>
+      <Box mb={8}><OriginMark of={origin} note={originNote} run={run} /></Box>
       <Stack gap={10}>{children}</Stack>
     </Box>
   );
@@ -146,7 +163,7 @@ const COL = {
 
 function ChartBox({ spec }: { spec: ChartSpec }): JSX.Element {
   return (
-    <Box style={{ height: 400, minWidth: 0 }} data-two-roots-chart="">
+    <Box style={{ height: 360, minWidth: 0 }} data-two-roots-chart="">
       <Suspense fallback={<Group gap={8} p="md"><Loader size="sm" />
         <Text size="sm" c="dimmed">loading the plot…</Text></Group>}>
         <Chart spec={spec} />
@@ -181,18 +198,17 @@ export function viewAt(T_K: number, P_Pa: number): TwoRootsView {
 
 const V_MAX = 0.02;   // m3/mol: the right edge of the isotherm plots (20 L/mol)
 
-function isothermSpec(T: number, view: TwoRootsView, shade: boolean): ChartSpec {
-  const rec = isothermRecord(T);
+function isothermSpec(T: number, view: TwoRootsView, engine: readonly IsoPoint[], engineName: string): ChartSpec {
   const curve = isothermCurve(view.c, V_MAX);
   const yLo = Math.max(-40, Math.min(0, view.sp ? view.sp.PL / 1e5 * 1.15 : 0));
   const traces: object[] = [
     { type: "scatter", mode: "lines", name: "isotherm of the cubic (page algebra)",
       x: curve.map((p) => p.v * 1000), y: curve.map((p) => p.P / 1e5),
       line: { color: COL.iso, width: 2.5 } },
-    { type: "scatter", mode: "markers", name: "engine, vapour label (recorded)",
-      x: rec.points.map((p) => p.v_m3mol * 1000), y: rec.points.map((p) => p.P_Pa / 1e5),
+    { type: "scatter", mode: "markers", name: engineName,
+      x: engine.map((p) => p.v_m3mol * 1000), y: engine.map((p) => p.P_Pa / 1e5),
       marker: { color: COL.eng, size: 6, symbol: "circle-open" } },
-    { type: "scatter", mode: "markers", name: "roots at the slider's pressure (page algebra)",
+    { type: "scatter", mode: "markers", name: "roots at the set pressure (page algebra)",
       x: view.roots.map((r) => r.v * 1000), y: view.roots.map(() => view.P / 1e5),
       marker: { size: 13, symbol: "diamond", color: view.roots.map((r) =>
         r.kind === "unstable" ? COL.mid : r.kind.includes("liquid") ? COL.liq : COL.vap) },
@@ -202,9 +218,9 @@ function isothermSpec(T: number, view: TwoRootsView, shade: boolean): ChartSpec 
     { type: "line", x0: view.c.b * 1080, x1: V_MAX * 1000, y0: view.P / 1e5, y1: view.P / 1e5,
       line: { color: COL.line, width: 1.5, dash: "dash" } },
   ];
-  if (shade && view.sp) shapes.push({ type: "rect", x0: view.sp.vL * 1000, x1: view.sp.vV * 1000,
+  if (view.sp) shapes.push({ type: "rect", x0: view.sp.vL * 1000, x1: view.sp.vV * 1000,
     y0: yLo, y1: 65, fillcolor: "rgba(158,158,158,0.18)", line: { width: 0 } });
-  if (shade && view.sat) shapes.push({ type: "line", x0: view.sat.vL * 1000, x1: view.sat.vV * 1000,
+  if (view.sat) shapes.push({ type: "line", x0: view.sat.vL * 1000, x1: view.sat.vV * 1000,
     y0: view.sat.P / 1e5, y1: view.sat.P / 1e5, line: { color: COL.warm, width: 2 } });
   return { title: `${FLUID.name} on ${RECORD.eos} at ${T} K`, x: "molar volume v [L/mol]",
     y: "pressure P [bar]", traces, shapes, xLog: true,
@@ -234,9 +250,8 @@ function fugacitySpec(T: number, view: TwoRootsView): ChartSpec | null {
       yanchor: "bottom", font: { color: COL.warm } }] };
 }
 
-function engineSpec(T: number, view: TwoRootsView): ChartSpec {
-  const rec = isothermRecord(T);
-  const Ps = rec.points.map((p) => p.P_Pa);
+function engineSpec(T: number, view: TwoRootsView, engine: readonly IsoPoint[], engineName: string): ChartSpec {
+  const Ps = engine.map((p) => p.P_Pa);
   const lab = (liquid: boolean) => Ps.map((p) => labelledRoot(view.c, p, liquid));
   const vap = lab(false), liq = lab(true);
   const shapes: object[] = [];
@@ -249,12 +264,12 @@ function engineSpec(T: number, view: TwoRootsView): ChartSpec {
   if (view.sp) mark(view.sp.PV / 1e5, "vapour spinodal", COL.mid);
   return { title: `Z under each label along the ${T} K isotherm`, x: "pressure P [bar]", y: "Z",
     traces: [
-      { type: "scatter", mode: "lines", name: "page: the picker's rule, vapour label",
+      { type: "scatter", mode: "lines", name: "page: root selection rule, vapour label",
         x: Ps.map((p) => p / 1e5), y: vap.map((r) => r.Z), line: { color: COL.vap, width: 2 } },
-      { type: "scatter", mode: "lines", name: "page: the picker's rule, liquid label",
+      { type: "scatter", mode: "lines", name: "page: root selection rule, liquid label",
         x: Ps.map((p) => p / 1e5), y: liq.map((r) => r.Z), line: { color: COL.liq, width: 2 } },
-      { type: "scatter", mode: "markers", name: "engine, vapour label (recorded)",
-        x: Ps.map((p) => p / 1e5), y: rec.points.map((p) => p.Z),
+      { type: "scatter", mode: "markers", name: engineName,
+        x: Ps.map((p) => p / 1e5), y: engine.map((p) => p.Z),
         marker: { color: COL.eng, size: 7, symbol: "circle-open" } },
     ], shapes, annotations, yRange: [0, 1.05] };
 }
@@ -267,18 +282,42 @@ export function TwoRootsTool(): JSX.Element {
 
   const view = useMemo(() => viewAt(T, Pbar * 1e5), [T, Pbar]);
   const rec = isothermRecord(T);
-  const { sp, sat, areas, roots } = view;
-  const nearest = rec.points.reduce((best, p) =>
-    Math.abs(p.P_Pa - view.P) < Math.abs(best.P_Pa - view.P) ? p : best);
-  const pageAtNearest = labelledRoot(view.c, nearest.P_Pa, false);
+  const { c, sp, sat, areas, roots } = view;
 
-  const card1 = (
-    <Panel n={1} title="Try it: count the crossings"
-      origin={["page", "engine"]}
-      originNote="the curve and the diamonds are this page's algebra on the Peng-Robinson cubic with the engine's constants; the open circles are a RECORDED engine run (choupoProps, vapour label)">
+  //  THE ENGINE, LIVE: the vapour-label Z and v along the chosen isotherm.
+  const spec = useMemo<ExploreSpec>(() => ({
+    components: [FLUID.name], properties: ["Z", "v_molar"],
+    axis: { variable: "P", from: SCAN.from, to: SCAN.to, n: SCAN.n },
+    state: { T, composition: { [FLUID.name]: 1 } },
+    equationOfState: { model: "PengRobinson" },
+  }), [T]);
+  const live = useEngineCsv(spec);
+  const livePoints = useMemo(() => (live.csv ? parseIsothermCsv(live.csv) : null), [live.csv]);
+  const engine: readonly IsoPoint[] = livePoints ?? rec.points;
+  const engineRun: EngineRun = livePoints
+    ? { mode: "live", case: LIVE_CASE, responds: ["Isotherm"], busy: live.busy, runKey: T }
+    : RECORDED;
+  const engineName = livePoints ? "engine, vapour label (run now)" : "engine, vapour label (recorded run)";
+
+  const nearest = engine.reduce((best, p) =>
+    Math.abs(p.P_Pa - view.P) < Math.abs(best.P_Pa - view.P) ? p : best);
+  const pageAtNearest = labelledRoot(c, nearest.P_Pa, false);
+  const A = AofP(c, view.P), B = BofP(c, view.P);
+  const crit = criticalOfCubic();
+
+  // ---- the figure and its controls: first on the page -----------------------------------
+  const figure = (
+    <Box px="sm" py="sm" data-two-roots-figure="" style={{ border: `1px solid ${GRID}`, borderRadius: 6 }}>
       <Box style={{ display: "grid", gap: 14, gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))" }}>
-        <Stack gap={8}><KnobSlider knob={PRESSURE_KNOB} value={Pbar} onChange={setPbar} showWhy /></Stack>
         <Stack gap={8}>
+          <Group gap={10} align="center" wrap="wrap">
+            <Text size="sm" fw={600}>Isotherm</Text>
+            <SegmentedControl size="xs" value={String(T)} onChange={(v) => setT(Number(v))}
+              data={ISOTHERM_TEMPERATURES.map((t) => ({ label: `${t} K`, value: String(t) }))} />
+          </Group>
+          <KnobSlider knob={PRESSURE_KNOB} value={Pbar} onChange={setPbar} showWhy />
+        </Stack>
+        <Stack gap={6}>
           <Group gap={8} wrap="wrap" data-two-roots-chips="roots">
             <Chip filled color="teal">
               {T} K, {f(Pbar, 2)} bar: {roots.length} real root{roots.length === 1 ? "" : "s"} above B
@@ -287,27 +326,58 @@ export function TwoRootsTool(): JSX.Element {
               <Chip key={i} color={r.kind === "unstable" ? "gray" : r.kind.includes("liquid") ? "blue" : "orange"}>
                 Z = {f(r.Z, 4)}, v = {litre(r.v)} L/mol: {r.kind}
               </Chip>))}
-            <Chip color="green">
-              engine at {bar(nearest.P_Pa)} bar, vapour label: Z = {f(nearest.Z, 4)} (page: {f(pageAtNearest.Z, 4)}
-              {pageAtNearest.pseudo ? ", a pseudo-root" : ""})
-            </Chip>
           </Group>
+          <OriginMark of="page"
+            note="the curve, the roots, the grey band and the tie line are the page's algebra on the Peng-Robinson cubic with the engine's constants" />
+          <OriginMark of="engine" run={engineRun}
+            note="the open circles: Z and v under the vapour label, a propertyScan1D in pressure run by choupoProps" />
         </Stack>
       </Box>
-      <ChartBox spec={isothermSpec(T, view, false)} />
+      <ChartBox spec={isothermSpec(T, view, engine, engineName)} />
       <Text size="xs" c="dimmed">
-        Recorded run: <code>bin/curate/c547_two_roots_table.py</code> writes a <code>propertyScan1D</code>{" "}
-        case per isotherm (pure {FLUID.name}, <code>formulation phiPhi</code>, <code>model PengRobinson</code>)
-        and runs <code>choupoProps</code>. Constants from {FLUID.source}: T_c = {f(FLUID.Tc_K, 2)} K,
-        P_c = {bar(FLUID.Pc_Pa)} bar, acentric factor {f(FLUID.omega, 4)}.
+        Pure {FLUID.name}, Peng-Robinson; pressure in bar against molar volume in L/mol on a logarithmic
+        axis. Grey band: the unstable interval between the spinodal volumes. Orange segment: the tie line at
+        the saturation pressure of the cubic. Constants from <code>{FLUID.source}</code>: T_c ={" "}
+        {f(FLUID.Tc_K, 2)} K, P_c = {bar(FLUID.Pc_Pa)} bar, acentric factor {f(FLUID.omega, 4)}.
+        {live.err ? ` The engine did not run in the browser (${live.err}); the circles are the recorded run.` : ""}
       </Text>
-    </Panel>
+    </Box>
   );
 
-  const card2 = (
-    <Panel n={2} title="The spinodals of every recorded isotherm"
+  const example1 = (
+    <Example n={1} title="Roots of the cubic at one temperature and pressure"
+      origin={["page", "engine"]} run={engineRun}
+      originNote="a, b, A, B and the roots are the page's algebra; the last line sets the engine's vapour-label Z beside the page's at the nearest pressure of the scan">
+      <Text size="sm" data-two-roots-summary="parameters">
+        At {T} K: a = {c.a.toPrecision(5)} Pa m6/mol2, b = {(c.b * 1e6).toPrecision(5)} cm3/mol,
+        β = a/(bRT) = {f(c.beta, 3)}. At {f(Pbar, 2)} bar: A = {A.toPrecision(5)}, B = {B.toPrecision(5)}.
+        The cubic in Z has {roots.length} real root{roots.length === 1 ? "" : "s"} above B.
+      </Text>
+      <Wide>
+        <Table withTableBorder withColumnBorders fz="xs" data-two-roots-table="roots">
+          <Table.Thead><Table.Tr>
+            <Table.Th>root</Table.Th><Table.Th>Z</Table.Th><Table.Th>v [L/mol]</Table.Th><Table.Th>u = Z/B</Table.Th>
+          </Table.Tr></Table.Thead>
+          <Table.Tbody>
+            {roots.map((r, i) => (
+              <Table.Tr key={i}>
+                <Table.Td>{roots.length === 1 ? "single" : ["smallest", "middle", "largest"][i]}</Table.Td>
+                <Table.Td>{f(r.Z, 5)}</Table.Td><Table.Td>{litre(r.v)}</Table.Td><Table.Td>{f(r.Z / B, 3)}</Table.Td>
+              </Table.Tr>))}
+          </Table.Tbody>
+        </Table>
+      </Wide>
+      <Text size="sm" data-two-roots-summary="engine-point">
+        Engine at {bar(nearest.P_Pa)} bar, vapour label: Z = {f(nearest.Z, 5)}; page, same rule, same
+        pressure: Z = {f(pageAtNearest.Z, 5)}{pageAtNearest.pseudo ? " (a pseudo-root)" : ""}.
+      </Text>
+    </Example>
+  );
+
+  const example2 = (
+    <Example n={2} title="Spinodals of propane on six isotherms"
       origin="page"
-      originNote="the page's algebra: beta = h(u) solved by bisection on each side of the cubic's critical volume">
+      originNote="the page's algebra: beta = h(u) solved by bisection on each side of the critical volume of the cubic, the minimum of h by a golden-section search">
       <Group gap={8} wrap="wrap" data-two-roots-chips="spinodals">
         {sp
           ? <>
@@ -315,11 +385,16 @@ export function TwoRootsTool(): JSX.Element {
                 {T} K: liquid spinodal at {bar(sp.PL)} bar ({litre(sp.vL)} L/mol), vapour spinodal at{" "}
                 {bar(sp.PV)} bar ({litre(sp.vV)} L/mol)
               </Chip>
-              {sp.PL < 0 && <Chip color="orange">the liquid spinodal pressure is negative: a liquid under tension</Chip>}
+              {sp.PL < 0 && <Chip color="orange">negative liquid spinodal pressure: a liquid under tension</Chip>}
             </>
-          : <Chip filled color="gray">{T} K is above the critical temperature: the isotherm is monotone, no spinodal</Chip>}
+          : <Chip filled color="gray">{T} K is above the critical temperature: monotone isotherm</Chip>}
       </Group>
-      <ChartBox spec={isothermSpec(T, view, true)} />
+      <Text size="sm" data-two-roots-summary="critical">
+        Critical point of the cubic, the minimum of h: u_c = {f(crit.u_c, 4)}, β_c = {f(crit.beta_c, 4)}. The
+        ratio of the two constants as the engine writes them, {OMEGA_A} / {OMEGA_B} ={" "}
+        {f(OMEGA_A / OMEGA_B, 4)}, is β at the critical temperature; the two agree to the rounding of the
+        constants.
+      </Text>
       <Wide>
         <Table withTableBorder withColumnBorders fz="xs" data-two-roots-table="spinodals">
           <Table.Thead><Table.Tr>
@@ -330,10 +405,10 @@ export function TwoRootsTool(): JSX.Element {
           </Table.Tr></Table.Thead>
           <Table.Tbody>
             {ISOTHERM_TEMPERATURES.map((t) => {
-              const c = cubicAt(t), s = spinodals(c), st = saturation(c);
+              const ct = cubicAt(t), s = spinodals(ct), st = saturation(ct);
               return (
                 <Table.Tr key={t} fw={t === T ? 700 : undefined}>
-                  <Table.Td>{t}</Table.Td><Table.Td>{f(t / FLUID.Tc_K, 3)}</Table.Td><Table.Td>{f(c.beta, 3)}</Table.Td>
+                  <Table.Td>{t}</Table.Td><Table.Td>{f(t / FLUID.Tc_K, 3)}</Table.Td><Table.Td>{f(ct.beta, 3)}</Table.Td>
                   <Table.Td>{s ? bar(s.PL) : "none"}</Table.Td><Table.Td>{st ? bar(st.P) : "none"}</Table.Td>
                   <Table.Td>{s ? bar(s.PV) : "none"}</Table.Td>
                   <Table.Td>{s && st ? `${litre(s.vL)}, ${litre(st.vL)}, ${litre(st.vV)}, ${litre(s.vV)}` : "monotone isotherm"}</Table.Td>
@@ -342,33 +417,36 @@ export function TwoRootsTool(): JSX.Element {
           </Table.Tbody>
         </Table>
       </Wide>
-      <Text size="xs" c="dimmed">
-        The grey band is the unstable stretch between the two spinodal volumes; the orange segment is the
-        tie line at the saturation pressure of step 3.
-      </Text>
-    </Panel>
+    </Example>
   );
 
   const fug = fugacitySpec(T, view);
-  const card3 = (
-    <Panel n={3} title="Equal fugacities and equal areas"
-      origin={["page", "engine"]}
-      originNote="the areas and the fugacity curves are the page's algebra; P_bubble is the engine's recorded saturation pressure of the same cubic; the correlation is the component record's own, with its fitted window">
+  const example3 = (
+    <Example n={3} title="Fugacity difference and loop areas at one pressure"
+      origin="page"
+      originNote="the page's algebra: ln phi on the smallest and largest roots, and the two areas in closed form from the integral of P dv">
       <Group gap={8} wrap="wrap" data-two-roots-chips="maxwell">
         {areas
           ? <>
               <Chip filled color="teal">
-                at {f(Pbar, 2)} bar: area below the line {f(areas.below, 1)} J/mol, area above {f(areas.above, 1)} J/mol
+                {T} K, {f(Pbar, 2)} bar: area below the line {f(areas.below, 1)} J/mol, area above {f(areas.above, 1)} J/mol
               </Chip>
               <Chip color={Math.abs(areas.above - areas.below) < 1 ? "teal" : "orange"}>
                 ln φ_L − ln φ_V = {f(roots[0]!.lnPhi - roots[2]!.lnPhi, 4)}; (area above − area below) / R T ={" "}
                 {f((areas.above - areas.below) / (R_GAS * T), 4)}
               </Chip>
             </>
-          : <Chip color="gray">at {f(Pbar, 2)} bar the line cuts the isotherm once: no areas to compare</Chip>}
-        {sat && <Chip color="gray">the two vanish together at {bar(sat.P)} bar; set the slider there</Chip>}
+          : <Chip color="gray">{T} K, {f(Pbar, 2)} bar: one root, the line encloses nothing with the isotherm</Chip>}
+        {sat && <Chip color="gray">both differences are zero at {bar(sat.P)} bar, the saturation pressure of the cubic</Chip>}
       </Group>
       {fug && <ChartBox spec={fug} />}
+    </Example>
+  );
+
+  const example4 = (
+    <Example n={4} title="Saturation pressure: page, engine and correlation"
+      origin={["page", "engine"]} run={RECORDED}
+      originNote="equal fugacity is the page's algebra; P_bubble is the engine's saturation pressure of the same cubic (formulation phiPhi); the correlation is the component record's own, as the engine evaluated it">
       <Wide>
         <Table withTableBorder withColumnBorders fz="xs" data-two-roots-table="saturation">
           <Table.Thead><Table.Tr>
@@ -383,9 +461,9 @@ export function TwoRootsTool(): JSX.Element {
               return (
                 <Table.Tr key={t} fw={t === T ? 700 : undefined}>
                   <Table.Td>{t}</Table.Td><Table.Td>{st ? (st.P / 1e5).toFixed(4) : "none"}</Table.Td>
-                  <Table.Td>{eng !== null ? (eng / 1e5).toFixed(4) : "not recorded"}</Table.Td>
+                  <Table.Td>{eng !== null ? (eng / 1e5).toFixed(4) : "none (supercritical)"}</Table.Td>
                   <Table.Td>{st && eng !== null ? (st.P / eng - 1).toExponential(1) : "n/a"}</Table.Td>
-                  <Table.Td>{cor !== null ? (cor / 1e5).toFixed(4) : "not recorded"}
+                  <Table.Td>{cor !== null ? (cor / 1e5).toFixed(4) : "none (supercritical)"}
                     {cor !== null && (t < FLUID.PsatRange_K[0] || t > FLUID.PsatRange_K[1])
                       ? " (outside its window)" : ""}</Table.Td>
                   <Table.Td>{eng !== null && cor !== null ? pct(eng / cor - 1) : "n/a"}</Table.Td>
@@ -395,15 +473,15 @@ export function TwoRootsTool(): JSX.Element {
         </Table>
       </Wide>
       <Text size="xs" c="dimmed">
-        The record&apos;s {FLUID.PsatModel} correlation was fitted between {f(FLUID.PsatRange_K[0], 1)} and{" "}
-        {f(FLUID.PsatRange_K[1], 1)} K ({FLUID.source}). The last column is the distance between two models of
-        one fluid; neither is the measurement.
+        The record&apos;s {FLUID.PsatModel} correlation is fitted between {f(FLUID.PsatRange_K[0], 1)} and{" "}
+        {f(FLUID.PsatRange_K[1], 1)} K (<code>{FLUID.source}</code>). The last column is the difference between
+        two models of one fluid; neither is a measurement.
       </Text>
-    </Panel>
+    </Example>
   );
 
-  const card4 = (
-    <Panel n={4} title="What each root is at the slider's pressure"
+  const example5 = (
+    <Example n={5} title="State of each root at one pressure"
       origin="page"
       originNote="the page's algebra: each root is classified by its volume against the saturation and spinodal volumes of the isotherm">
       <Wide>
@@ -415,7 +493,7 @@ export function TwoRootsTool(): JSX.Element {
           <Table.Tbody>
             {roots.map((r, i) => (
               <Table.Tr key={i}>
-                <Table.Td>{roots.length === 1 ? "the one root" : ["smallest", "middle", "largest"][i]}</Table.Td>
+                <Table.Td>{roots.length === 1 ? "single" : ["smallest", "middle", "largest"][i]}</Table.Td>
                 <Table.Td>{f(r.Z, 5)}</Table.Td><Table.Td>{litre(r.v)}</Table.Td>
                 <Table.Td>{f(r.lnPhi, 4)}</Table.Td><Table.Td fw={700}>{r.kind}</Table.Td>
               </Table.Tr>))}
@@ -424,79 +502,74 @@ export function TwoRootsTool(): JSX.Element {
       </Wide>
       {sat && sp && (
         <Text size="sm" data-two-roots-summary="states">
-          At {T} K the liquid is metastable (superheated) between {bar(Math.max(sp.PL, 0))} and {bar(sat.P)} bar
+          At {T} K and {f(Pbar, 2)} bar. On this isotherm the liquid is metastable (superheated) between{" "}
+          {bar(Math.max(sp.PL, 0))} and {bar(sat.P)} bar
           {sp.PL < 0 ? ", and under tension down to the negative spinodal pressure" : ""}; the vapour is metastable
-          (subcooled) between {bar(sat.P)} and {bar(sp.PV)} bar. Move the slider through those windows and read the
-          state column.
+          (subcooled) between {bar(sat.P)} and {bar(sp.PV)} bar.
         </Text>
       )}
-    </Panel>
+    </Example>
   );
 
-  const card5 = (
-    <Panel n={5} title="The root the engine returned, along the isotherm"
-      origin={["engine", "page"]}
-      originNote="the open circles are the engine's recorded Z under the vapour label; the lines are the page's statement of the picker's rule for each label, on the same cubic">
-      <ChartBox spec={engineSpec(T, view)} />
+  const example6 = (
+    <Example n={6} title="Compressibility factor under the vapour label along an isotherm"
+      origin={["engine", "page"]} run={engineRun}
+      originNote="the open circles are the engine's Z under the vapour label; the lines are the page's statement of the root selection rule for each label, on the same cubic">
+      <ChartBox spec={engineSpec(T, view, engine, engineName)} />
+      <Text size="sm">
+        Between the saturation pressure and the vapour spinodal pressure the engine&apos;s points follow the
+        vapour branch: a metastable vapour, returned under the vapour label. Beyond the spinodal they follow
+        the pseudo-root, a straight line through the origin.
+      </Text>
+      <Box><OriginMark of="engine" run={RECORDED}
+        note="the advisory lines of the recorded run's log, verbatim, each label announced once" /></Box>
       {rec.advisories.length > 0
         ? <Box component="pre" p="xs" data-two-roots-advisory=""
             style={{ border: `1px solid ${GRID}`, borderRadius: 4, whiteSpace: "pre-wrap", fontSize: 12, margin: 0 }}>
             {rec.advisories.join("\n")}</Box>
         : <Text size="xs" c="dimmed" data-two-roots-advisory="">
-            The engine raised no pseudo-root advisory on this scan.</Text>}
+            The scan at {T} K raised no pseudo-root advisory: every pressure of it has a vapour root.</Text>}
       <Text size="xs" c="dimmed">
-        The advisories are quoted from the log of the recorded run, each label announced once. Between the
-        saturation line and the vapour spinodal the engine&apos;s circles stay on the vapour branch: a metastable
-        vapour, returned because the vapour was asked for. Beyond the spinodal they follow the straight
-        pseudo-root. A LIQUID advisory, where one is printed, comes from the same run&apos;s bubble-pressure
-        search, the only request of this case that asks for the liquid root: on its way to the saturation
-        pressure it tried a pressure below the liquid spinodal.
+        A liquid advisory, where one is printed, comes from the bubble-pressure search of the same recorded
+        run, its only request for the liquid root: one trial pressure of the search lay below the liquid
+        spinodal pressure.
       </Text>
-    </Panel>
+    </Example>
   );
 
-  const c0 = cubicAt(DEFAULT_T), sat0 = saturation(c0), sp0 = spinodals(c0);
-  const rec0 = isothermRecord(DEFAULT_T);
-  const lead = (
-    <>
-      The question: at one temperature and pressure a cubic equation of state can return a liquid
-      volume and a vapour volume, so which one is the fluid? The one idea: below the critical
-      temperature the isotherm has a loop; its two turning points (the spinodals) bound the states
-      that cannot exist, one pressure inside the loop makes liquid and vapour equal in fugacity (the
-      vapour pressure), and between that pressure and each spinodal a root is metastable. The first
-      number: for {FLUID.name} at {DEFAULT_T} K the loop runs from {bar(sp0!.PL)} to {bar(sp0!.PV)} bar
-      and the cubic&apos;s vapour pressure is {bar(sat0!.P)} bar on the page
-      {rec0.P_bubble_Pa !== null ? ` and ${bar(rec0.P_bubble_Pa)} bar in the engine's run` : ""}.
-    </>
-  );
-
-  const isotherm = (
-    <Group gap={10} align="center" wrap="wrap">
-      <Text size="sm" fw={600}>Recorded isotherm</Text>
-      <SegmentedControl size="xs" value={String(T)} onChange={(v) => setT(Number(v))}
-        data={ISOTHERM_TEMPERATURES.map((t) => ({ label: `${t} K`, value: String(t) }))} />
-    </Group>
-  );
+  // ---- the chapter: one section per quantity, titled by it -------------------------------
+  const bench = (node: ReactNode): Piece => ({ kind: "bench", node });
+  const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
+    ({ id, title: TWO_ROOTS_STEPS.find((s) => s.n === n)!.title, pieces: [{ kind: "step", n }, ...after] });
+  const blocks: LessonBlock[] = [
+    //  The figure stands before its own text: its top is on the first screen.
+    { id: "isotherm", title: TWO_ROOTS_STEPS[0]!.title,
+      pieces: [bench(figure), { kind: "step", n: 1 }, bench(example1)] },
+    section("spinodals", 2, bench(example2)),
+    section("saturation-pressure", 3, bench(example3), bench(example4)),
+    section("metastable-states", 4, bench(example5)),
+    section("root-selection", 5, bench(example6)),
+  ];
 
   const doc: LessonDoc = {
-    title: "Why does a fluid have two roots?",
-    lead,
-    question: "Five questions in the order a calculation meets them: why one pressure gives "
-      + "three volumes, which of them cannot exist, which pressure is the vapour pressure, what "
-      + "the states in between are, and which root the engine returns.",
+    form: "handbook",
+    title: "Roots of a cubic equation of state",
+    question: TWO_ROOTS_OPENING,
+    openingNumber: (
+      <Group gap={8} wrap="wrap" align="center" data-opening-number="">
+        <Text size="sm">
+          {FLUID.name} at {T} K:{" "}
+          {sp && sat
+            ? <>liquid spinodal {bar(sp.PL)} bar, saturation {bar(sat.P)} bar on the page
+                {rec.P_bubble_Pa !== null ? ` and ${bar(rec.P_bubble_Pa)} bar in the engine's run` : ""}, vapour
+                spinodal {bar(sp.PV)} bar.</>
+            : <>above the critical temperature of {f(FLUID.Tc_K, 2)} K; one root at every pressure.</>}
+        </Text>
+        <OriginMark of={["page", "engine"]} run={RECORDED} />
+      </Group>
+    ),
     steps: TWO_ROOTS_STEPS, quiz: TWO_ROOTS_QUIZ, limits: TWO_ROOTS_LIMITS,
-    sections: {
-      question: [{ kind: "step", n: 1 }],
-      try: [{ kind: "bench", node: card1 }],
-      see: [
-        { kind: "step", n: 2 }, { kind: "bench", node: card2 },
-        { kind: "step", n: 3 }, { kind: "bench", node: card3 },
-      ],
-      why: [
-        { kind: "step", n: 4 }, { kind: "bench", node: card4 },
-        { kind: "step", n: 5 }, { kind: "bench", node: card5 },
-      ],
-    },
+    blocks,
   };
-  return <LessonDocument tool="two-roots" doc={doc} alerts={isotherm} />;
+  return <LessonDocument tool="two-roots" doc={doc} />;
 }

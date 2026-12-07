@@ -13,7 +13,7 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  plantRun.test -- "What a plant costs to run, and when it pays"
+  plantRun.test -- "Operating cost, cash flow and break-even of a plant"
   (commission C212, item B).
 
   Every number is recomputed by arithmetic written out here (hand-worked
@@ -34,7 +34,11 @@ import {
   converted, crewOf, enginePositions, groupsOf, itemise, nominalRate, npvOf,
   paybackOf, plantStart, sensitivityOf, turton, unitMargin, irrOf, type RunPlant,
 } from "../src/ui/methods/plantRunMath.js";
-import { PLANT_RUN_QUIZ } from "../src/ui/methods/plantRunLesson.js";
+import { PLANT_RUN_QUIZ, PLANT_RUN_STEPS } from "../src/ui/methods/plantRunLesson.js";
+import {
+  comdOf, elasticityFromBreakEven, npvOfRows, operatingBreakEven, simplePaybackOfRows, operatorsPerShift,
+  otherCharges, paybackOfRows, readAppraisalLog, econOverrides, ECON_DEFAULTS,
+} from "../src/ui/methods/plantRunEngine.js";
 import { PlantRunTool } from "../src/ui/methods/PlantRunTool.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 
@@ -298,34 +302,186 @@ describe("the market arithmetic", () => {
   });
 });
 
-describe("the page", () => {
-  const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(PlantRunTool)));
-  it("draws every section, the two tables of step 1 and the charts", () => {
-    for (const k of ["data-section=\"cost\"", "data-section=\"labour\"", "data-section=\"depreciation\"",
-      "data-section=\"breakeven\"", "data-section=\"cashflow\"", "data-section=\"sensitivity\"",
-      "data-section=\"market\"", "data-itemised", "data-turton", "data-chart=\"break-even\"",
-      "data-chart=\"tornado\"", "data-illustrations"]) expect(html, k).toContain(k);
+
+/** The lines of economics04's run that the chapter reads: an excerpt of the engine's log
+ *  (choupoSolve, tutorials/steady/economics/economics04_building_royalty_breakeven). */
+const LOG04 = `  -- OPEX (Turton Eq. 8.1, COM_d) ------------------------------
+    0.180 x FCI                  =         735091 EUR/yr
+    N_OL = sqrt(6.29 + 31.7 x P^2 + 0.23 x N_np) = sqrt(6.29 + 31.7 x 0^2 + 0.23 x 1.0) = 2.55/shift -> 11.5 operating positions
+    salary/operator = 30 EUR/h x 1960 h/yr = 58800 EUR/yr
+    C_OL (labour)                =         675637 EUR/yr
+    2.73  x C_OL                 =        1844490 EUR/yr
+    C_RM (raw materials)         =        1182632 EUR/yr
+    C_UT (utilities, allocated)  =              0 EUR/yr
+    C_WT (waste)  NOT COSTED     =              0 EUR/yr  (explicit zero -- effluent/solids unpriced)
+    1.23  x (C_RM+C_UT+C_WT)     =        1454638 EUR/yr
+    COM_d (total)                =        4034218 EUR/yr   [depreciation NOT included]
+
+  -- ROYALTY (declared patent window) -------------------------
+    rate 0.0300 of the year's sales; carried by operating years 1..6; years 7..10 do not (the patent has expired)
+    a cost of manufacture: deducted before the tax like COM_d; NOT inside COM_d above; total over the project 1153484 EUR
+    source: author-set teaching assumption: a licence of the process at 3 % of sales
+
+  -- BREAK-EVEN (three answers, three questions) -------------
+    (1) OPERATING: the fraction x of nameplate production at which sales = cost of production, year at full production
+        FIXED    F = 0.180 FCI + 2.73 C_OL + depreciation =        3033340 EUR/yr
+        VARIABLE V = 1.23 (C_RM + C_UT + C_WT) at x = 1      =        1454638 EUR/yr
+        SALES    R =        6215999 EUR/yr at x = 1  (net of the royalty on sales)
+        x = F / (R - V) = 0.6371  (sales at break-even 4082528 EUR/yr; margin of safety 0.3629)
+        start-up cost, ramp-up, tax and the capital charge are NOT in it; the classification (fixed / variable) is the modelling choice above
+    (2) NPV: the fraction s of nameplate production (capital and labour fixed) at which NPV = 0, by \`appraise\` on a copy: 0.7027  (NPV there 0 EUR)
+    (3) PRICE of powder (the minimum selling price of this product): NPV = 0 at 15.4337 EUR/kg, every other price held; declared 20.0000 EUR/kg, ratio 0.7717
+        found by \`appraise\` on a copy with only that price moved: the receivables, the working capital, the tax and the royalty on sales move with it exactly as at a price end of \`sensitivity {}\`.
+    They differ because (2) carries the capital charge, the tax, the working capital, the ramp-up, the royalty window and discounting, and (1) is one year's operating cost against its sales.
+    Both use the SAME revenue R as the NPV (the products priced in constant/economics).
+
+  -- WORKING CAPITAL BY THREE METHODS ---------------------------
+    itemised build-up            : NOT computed -- no \`workingCapital {}\` block is declared
+    0.1000 x annual sales       =         640825 EUR
+    0.2000 x fixed capital      =         816767 EUR
+    USED IN THE APPRAISAL        =         612576 EUR  <- a fraction of the fixed capital (\`workingCapital 0.150000;\`)
+    spread (max - min)           =         175943 EUR  (max / min = 1.27)
+    fractions: author-set teaching assumptions (round numbers); replace with the group's own`;
+
+/** The year-by-year table of the same run (reports/economics/cashFlow.csv), EUR. */
+const ROWS04 = [
+  { year: 0, investment: -4696412, revenue: 0, opex: 0, depreciation: 0, taxableIncome: 0, tax: 0, cashFlow: -4696412 },
+  ...[1, 2, 3, 4, 5, 6].map((year) => ({ year, investment: 0, revenue: 6408247, opex: 4034218, depreciation: 453760, taxableIncome: 1728021, tax: 362884, cashFlow: 1818897 })),
+  ...[7, 8, 9].map((year) => ({ year, investment: 0, revenue: 6408247, opex: 4034218, depreciation: 453760, taxableIncome: 1920269, tax: 403256, cashFlow: 1970772 })),
+  { year: 10, investment: 0, revenue: 6408247, opex: 4034218, depreciation: 0, taxableIncome: 2374028, tax: 498546, cashFlow: 2488058 },
+].map((r) => ({ ...r, afterTaxProfit: 0, discountFactor: 0, discountedCF: 0, cumulativeDCF: 0 }));
+
+describe("the engine's printed lines, read by the chapter", () => {
+  const lg = readAppraisalLog(LOG04);
+  it("reads every term of the cost of manufacture", () => {
+    expect(lg.fciTerm).toBe(735091); expect(lg.cOL).toBe(675637); expect(lg.labourTerm).toBe(1844490);
+    expect(lg.cRM).toBe(1182632); expect(lg.cUT).toBe(0); expect(lg.cWT).toBe(0);
+    expect(lg.variableTerm).toBe(1454638); expect(lg.comD).toBe(4034218);
   });
-  it("prints the default numbers computed here", () => {
+  it("COM_d = 0.180 I + 2.73 C_OL + 1.23 (C_RM + C_UT + C_WT) on the printed bills, to the rounding of the print", () => {
+    const fci = 4083836.85251;                                  // the result's FCI
+    expect(Math.abs(comdOf(fci, lg.cOL!, lg.cRM!, lg.cUT!, lg.cWT!) - lg.comD!)).toBeLessThan(5);
+  });
+  it("the operators: (6.29 + 31.7 P^2 + 0.23 N_np)^(1/2) = 2.55 per shift, times 4.5 positions, wage and hours: the printed labour bill", () => {
+    expect(lg.P).toBe(0); expect(lg.Nnp).toBe(1); expect(lg.nPerShift).toBe(2.55);
+    const n = operatorsPerShift(lg.P!, lg.Nnp!);
+    near(n, Math.sqrt(6.52), 1e-12);
+    expect(Math.abs(4.5 * n * lg.salary! * lg.hours! - lg.cOL!)).toBeLessThan(1);
+    expect(Math.abs(n - lg.nPerShift!)).toBeLessThan(0.005);
+  });
+  it("the break-even: F, V and R printed, x = F/(R - V) = 0.6371", () => {
+    expect(lg.F).toBe(3033340); expect(lg.V).toBe(1454638); expect(lg.R).toBe(6215999);
+    near(operatingBreakEven(lg.F!, lg.R!, lg.V!)!, lg.xOperating!, 1e-4);
+    expect(lg.xOperating).toBe(0.6371); expect(lg.xNpv).toBe(0.7027);
+  });
+  it("the royalty window and the three working-capital methods", () => {
+    expect(lg.royaltyRate).toBe(0.03); expect(lg.royaltyExpiry).toBe(6); expect(lg.royaltyTotal).toBe(1153484);
+    expect(lg.wcSales).toBe(640825); expect(lg.wcFraction).toBe(816767); expect(lg.wcUsed).toBe(612576);
+  });
+  it("a missing line is null, never a number", () => {
+    const e = readAppraisalLog("");
+    expect(e.comD).toBeNull(); expect(e.F).toBeNull(); expect(e.equityNpv).toBeNull();
+  });
+});
+
+describe("the relations, set beside the engine's table (economics04)", () => {
+  const i = 0.10;
+  const rows = ROWS04.map((r) => ({ ...r, discountFactor: Math.pow(1 + i, -r.year) }));
+  it("the cash flow of a year is (R - K - d)(1 - t) + d", () => {
+    const r = rows[1]!;
+    near((r.revenue - r.opex - otherCharges(r) - r.depreciation) * (1 - 0.21) + r.depreciation, r.cashFlow, 1e-5);
+    expect(Math.abs(otherCharges(r) - 192247)).toBeLessThan(2);                        // the royalty of the window
+    expect(otherCharges(rows[7]!)).toBe(0);                      // after year 6
+  });
+  it("the NPV is the discounted sum of the table: 6 951 107 EUR at 10 %", () => {
+    expect(Math.abs(npvOfRows(rows, i) - 6951107)).toBeLessThan(5);
+  });
+  it("paybacks: 3.14 years discounted, 2.25 simple (undiscounted operating flows reach the fixed capital)", () => {
+    expect(Math.abs(paybackOfRows(rows, i, true)! - 3.14)).toBeLessThan(0.01);
+    expect(Math.abs(simplePaybackOfRows(rows, 4083836.85)! - 2.25)).toBeLessThan(0.01);
+    expect(paybackOfRows([{ ...rows[0]! }, { ...rows[1]!, cashFlow: 1 }], 0, false)).toBeNull();
+    expect(simplePaybackOfRows([{ ...rows[0]! }, { ...rows[1]!, cashFlow: 1 }], 10)).toBeNull();
+  });
+  it("the price elasticity from the break-even price: p/(p - p*), 20/(20 - 15.4337)", () => {
+    near(elasticityFromBreakEven(20, 15.4337)!, 20 / (20 - 15.4337));
+    expect(elasticityFromBreakEven(20, 20)).toBeNull();
+  });
+  it("the knobs rewrite four declared scalars, the powder price as the first price entry", () => {
+    const o = econOverrides(ECON_DEFAULTS);
+    expect(o.map((x) => ("key" in x ? x.key : "")).sort()).toEqual(["discountRate", "price", "projectLife", "taxRate"]);
+    expect(econOverrides(ECON_DEFAULTS, 15.4337).find((x) => "key" in x && x.key === "price")).toMatchObject({ value: 15.4337, occurrence: 1 });
+  });
+  it("each key is declared exactly once where the override looks for it", () => {
+    const post = read("tutorials/steady/economics/economics04_building_royalty_breakeven/system/postDict");
+    for (const k of ["discountRate", "taxRate", "projectLife"])
+      expect(post.match(new RegExp(`^\\s*${k}\\s+[0-9.]+\\s*;`, "gm"))?.length, k).toBe(1);
+    const eco = read("tutorials/steady/economics/economics04_building_royalty_breakeven/constant/economics");
+    const first = /price\s+([0-9.]+)\s*;/.exec(eco);
+    expect(Number(first![1])).toBe(20);                          // the powder: products come before raw materials
+    expect(/stream\s+powder;/.test(eco.slice(0, first!.index))).toBe(true);
+  });
+});
+
+describe("the quiz of the chapter", () => {
+  it("the new quantitative problems have the answers the arithmetic gives", () => {
+    const npv = -100 + 60 / 1.1 + 60 / 1.21;
+    near(npv, 4.1322314, 1e-6);
+    const q1 = PLANT_RUN_QUIZ.find((x) => x.id === "npv-small")!;
+    expect(q1.options[q1.correct]).toBe("+4.13");
+    near(3.0 / (6.2 - 1.5), 0.6383, 1e-3);
+    const q2 = PLANT_RUN_QUIZ.find((x) => x.id === "break-even-fraction")!;
+    expect(q2.options[q2.correct]).toContain("0.64");
+    const b = (5.0 - 2.0) / (20 - 18);
+    near(20 - 5.0 / b, 16.6667, 1e-4);
+    near(20 / (20 - 20 + 5 / b), 6, 1e-12);
+    const q3 = PLANT_RUN_QUIZ.find((x) => x.id === "price-linear")!;
+    expect(q3.options[q3.correct]).toBe("16.7 EUR/kg");
+  });
+  it("the correct option does not always stand in the same place", () => {
+    expect(new Set(PLANT_RUN_QUIZ.map((q) => q.correct)).size).toBeGreaterThanOrEqual(3);
+  });
+  it("every question points at a step of the chapter", () => {
+    const ns = new Set(PLANT_RUN_STEPS.map((s) => s.n));
+    for (const q of PLANT_RUN_QUIZ) for (const n of q.steps) expect(ns.has(n), q.id).toBe(true);
+  });
+});
+
+describe("the chapter", () => {
+  const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(PlantRunTool)));
+  it("is a handbook chapter with its sections, its examples and its illustrative arithmetic", () => {
+    for (const s of PLANT_RUN_STEPS) expect(html, s.title).toContain(s.title);
+    for (let n = 1; n <= 14; n++) expect(html, `Example ${n}`).toContain(`data-example="${n}"`);
+    for (const k of ["data-itemised", "data-turton", "data-crew", "data-depr", "data-cashflow", "data-breakeven",
+      "data-sens", "data-market-index", "data-chart=\"break-even\"", "data-chart=\"tornado\""]) expect(html, k).toContain(k);
+  });
+  it("prints the default numbers of the illustrative plant", () => {
     const p = plantStart();
     expect(html).toContain(`<b>${crewOf(p).hired}</b>`);
     expect(html).toContain(turton(p).comD.toFixed(2));
     expect(html).toContain(itemise(p).cash.toFixed(2));
     expect(html).toContain(cashFlowOf(p).npv.toFixed(2));
   });
-  it("cites each engine line it relies on", () => {
-    for (const g of Object.values(ENGINE_FACTS)) expect(html).toContain(`${g.file}:${g.line}`);
+  it("names the file of every engine statement it relies on", () => {
+    for (const g of Object.values(ENGINE_FACTS)) expect(html).toContain(g.file);
+  });
+  it("waits for the engine and draws no engine number before it has run", () => {
+    expect(html).toContain("data-pr-waiting");
+    expect(html).not.toContain("data-chart=\"cash-flow\"");
+  });
+  it("addresses the reader nowhere", () => {
+    const text = html.replace(/<[^>]*>/g, " ");
+    expect(text).not.toMatch(/\b(you|your|yours|yourself)\b/i);
   });
   //  No competitor-name test here: check_doctrine holds the ban repo-wide,
   //  and a test that spells the names is itself a site it refuses.
 });
 
 describe("the registry and the guide", () => {
-  it("lists the tool as a live notes page on the economics chapter", () => {
+  it("lists the tool as a live page on the economics chapter", () => {
     const t = METHOD_TOOLS.find((x) => x.id === "plant-running-cost")!;
-    expect(t.status).toBe("live"); expect(t.kind).toBe("notes"); expect(t.theory).toBe("ch:economics");
+    expect(t.status).toBe("live"); expect(t.theory).toBe("ch:economics");
     expect(t.discipline).toBe("Process design & economics");
-    expect(t.origins).toEqual(["page", "reference", "assumption"]);
+    expect(t.origins).toEqual(expect.arrayContaining(["page", "reference", "assumption"]));
   });
   it("the Theory Guide chapter and the Tutorials Guide section exist", () => {
     expect(read("docs/theoryGuide.tex")).toContain("\\label{ch:economics}");
@@ -333,7 +489,7 @@ describe("the registry and the guide", () => {
     expect(g).toContain("\\label{sec:edu-plant-running-cost}");
     expect(g).toContain("tool=plant-running-cost");
   });
-  it("the quiz answer to the crew question is the number the page computes", () => {
+  it("the quiz answer to the crew question is the number the chapter computes", () => {
     const q = PLANT_RUN_QUIZ.find((x) => x.id === "crew-hired")!;
     expect(q.options[q.correct]).toContain(String(crewOf(plantStart()).hired));
   });

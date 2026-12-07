@@ -128,6 +128,16 @@
             "evidence": "Open Library ISBN 0471093475: authors, title, Wiley, 1982 (C259 thermodynamics-and-reaction audit)",
             "date": "2026-11-09"
           }
+        },
+        {
+          "text": "Zeleznik, F. J.; Gordon, S. (1968). Calculation of Complex Chemical Equilibria. Ind. Eng. Chem. 60(6), 27–57.",
+          "doi": "10.1021/ie50702a006",
+          "note": "The review of the element-potential and minimisation formulations of chemical equilibrium.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie50702a006: authors, title, container, volume 60, issue 6, pages 27-57 and year 1968 matched (C535, 2026-12-06)",
+            "date": "2026-12-06"
+          }
         }
       ]
     },
@@ -276,6 +286,15 @@
             "method": "catalogue",
             "evidence": "Open Library ISBN 0139777458: authors, title, 3rd ed., Prentice Hall PTR, 1999 (C259 thermodynamics-and-reaction audit)",
             "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Hansen, C. M. (1969). The universality of the solubility parameter. Ind. Eng. Chem. Prod. Res. Dev. 8(1), 2-11. doi:10.1021/i360029a002",
+          "note": "The three-component parameters and the solvent ratings the chapter compares with.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/i360029a002: authors, title, journal, volume, pages and year match",
+            "date": "2026-12-07"
           }
         }
       ]
@@ -1542,7 +1561,6 @@
       ]
     },
     "overpressure": {
-      "pageSources": "Sources, and how each was reached",
       "references": [
         {
           "text": "Center for Chemical Process Safety (2017). Guidelines for Pressure Relief and Effluent Handling Systems, 2nd ed. Wiley-AIChE. ISBN 978-0-470-76773-3.",
@@ -1575,7 +1593,6 @@
       ]
     },
     "pool-fire": {
-      "pageSources": "Sources, how each was reached, and its licence",
       "references": [
         {
           "text": "Beyler, C. L. (2016). Fire Hazard Calculations for Large, Open Hydrocarbon Fires. In: SFPE Handbook of Fire Protection Engineering, 5th ed. Springer, pp. 2591–2663.",
@@ -1637,7 +1654,6 @@
       ]
     },
     "bund": {
-      "pageSources": "Sources, what kind of authority each is, and how each was reached",
       "references": [
         {
           "text": "Mannan, M. S. (ed.) (2012). Lees' Loss Prevention in the Process Industries, 4th ed. Butterworth-Heinemann. ISBN 978-0-12-397189-0.",
@@ -1651,7 +1667,6 @@
       ]
     },
     "stack-dispersion": {
-      "pageSources": "Sources, and which were read",
       "references": [
         {
           "text": "Hanna, S. R.; Briggs, G. A.; Hosker, R. P., Jr. (1982). Handbook on Atmospheric Diffusion. DOE/TIC-11223.",
@@ -1693,7 +1708,6 @@
       ]
     },
     "plant-layout": {
-      "pageSources": "Sources, and how each was reached",
       "references": [
         {
           "text": "Center for Chemical Process Safety (2018). Guidelines for Siting and Layout of Facilities, 2nd ed. Wiley-AIChE. ISBN 978-1-119-47463-0.",
@@ -1716,7 +1730,6 @@
       ]
     },
     "materials": {
-      "pageSources": "Sources, and how each was reached",
       "references": [
         {
           "text": "Fontana, M. G. (1986). Corrosion Engineering, 3rd ed. McGraw-Hill. ISBN 0-07-021463-8.",
@@ -2028,7 +2041,6 @@
       ]
     },
     "sines-pta": {
-      "pageSources": "Sources: what each document is, and where to read it",
       "references": [
         {
           "text": "Turton, R.; Shaeiwitz, J. A.; Bhattacharyya, D.; Whiting, W. B. (2018). Analysis, Synthesis, and Design of Chemical Processes, 5th ed. Prentice Hall / Pearson. ISBN 978-0-13-417740-3.",
@@ -2205,6 +2217,16 @@
             "evidence": "Open Library search (title Process Flowsheeting, author Westerberg): CUP, 1979, ISBN 0521220432; review in Chemie Ingenieur Technik 52(12) 965 (1980), doi 10.1002/cite.330521207 (C259 numerics audit)",
             "date": "2026-11-09"
           }
+        },
+        {
+          "text": "Karp, R. M. (1972). Reducibility among Combinatorial Problems. In Miller, R. E.; Thatcher, J. W. (eds.), Complexity of Computer Computations, pp. 85–103. Plenum, New York.",
+          "doi": "10.1007/978-1-4684-2001-2_9",
+          "note": "The NP-completeness of the feedback arc set problem, to which the fewest-tears problem reduces.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1007/978-1-4684-2001-2_9: author, title, container, pages 85-103 and year 1972 matched (C535, 2026-12-06)",
+            "date": "2026-12-06"
+          }
         }
       ]
     },
@@ -2237,6 +2259,36 @@
             "method": "web",
             "evidence": "page fetched by the commander 2026-11-21 (C463): the D list contains 'definite integral' (Laplace 1782) and no entry for 'definite' as a property of a form or matrix; the page says an ABSENCE of documentation, not a first use",
             "date": "2026-11-21"
+          }
+        },
+        {
+          "text": "Trefethen, L. N.; Bau, D. (1997). Numerical Linear Algebra. SIAM, Philadelphia.",
+          "doi": "10.1137/1.9780898719574",
+          "note": "LU factorisation, pivoting, conditioning and stability.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1137/1.9780898719574: authors, title, publisher and year 1997 matched (C535, 2026-12-06)",
+            "date": "2026-12-06"
+          }
+        },
+        {
+          "text": "Hestenes, M. R.; Stiefel, E. (1952). Methods of Conjugate Gradients for Solving Linear Systems. J. Res. Natl. Bur. Stand. 49(6), 409–436.",
+          "doi": "10.6028/jres.049.044",
+          "note": "The conjugate-gradient method.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.6028/jres.049.044: authors, title, container, volume 49, first page 409 and year 1952 matched (C535, 2026-12-06)",
+            "date": "2026-12-06"
+          }
+        },
+        {
+          "text": "Michelsen, M. L. (1982). The Isothermal Flash Problem. Part I. Stability. Fluid Phase Equilib. 9(1), 1–19.",
+          "doi": "10.1016/0378-3812(82)85001-2",
+          "note": "The tangent-plane test that asks the finite split beside the local definiteness.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/0378-3812(82)85001-2: author, title, container, volume 9, pages 1-19 and year 1982 matched (C535, 2026-12-06)",
+            "date": "2026-12-06"
           }
         }
       ]
@@ -2413,7 +2465,6 @@
       ]
     },
     "property-data-sources": {
-      "pageSources": "The map of free sources",
       "references": [
         {
           "text": "Fukano, M.; Matsuda, H.; Kurihara, K.; Ochi, K. (2006). Ebulliometric Determination of Vapor–Liquid Equilibria for Methanol + Ethanol + Dimethyl Carbonate. J. Chem. Eng. Data 51(4), 1458–1463.",
@@ -2463,6 +2514,15 @@
             "method": "official",
             "evidence": "www.codata.info/resources/databases/key1.html: CODATA's own table page names this book as its reference (C322)",
             "date": "2026-11-12"
+          }
+        },
+        {
+          "text": "Wilkinson, M. D. et al. (2016). The FAIR guiding principles for scientific data management and stewardship. Sci. Data 3, 160018. doi:10.1038/sdata.2016.18",
+          "note": "The principles behind citing and reusing a datum.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1038/sdata.2016.18: authors, title, journal, volume, pages and year match",
+            "date": "2026-12-07"
           }
         }
       ]
@@ -2793,6 +2853,15 @@
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1002/aic.690240605: authors, title, container, volume, pages and year matched (electrolyte-models EduTool)",
             "date": "2026-11-12"
+          }
+        },
+        {
+          "text": "Pitzer, K. S.; Kim, J. J. (1974). Thermodynamics of electrolytes. IV. Activity and osmotic coefficients for mixed electrolytes. J. Am. Chem. Soc. 96(18), 5701-5707. doi:10.1021/ja00825a004",
+          "note": "The mixing terms the chapter names beside the single-salt Pitzer equations.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ja00825a004: authors, title, journal, volume, issue, pages and year match",
+            "date": "2026-12-07"
           }
         }
       ]
@@ -3384,7 +3453,6 @@
       ]
     },
     "open-molecular-tools": {
-      "pageSources": "The cards",
       "references": [
         {
           "text": "Sun, Q.; Berkelbach, T. C.; Blunt, N. S.; Booth, G. H.; Guo, S.; Li, Z.; Liu, J.; McClain, J. D.; Sayfutyarova, E. R.; Sharma, S.; Wouters, S.; Chan, G. K.-L. (2018). PySCF: the Python-based simulations of chemistry framework. WIREs Comput. Mol. Sci. 8(1), e1340.",
@@ -3642,6 +3710,36 @@
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1007/s10107-004-0559-y: authors Wächter and Biegler, title, container Mathematical Programming, volume 106, pages 25-57 and year matched (online 2005, volume year 2006)",
             "date": "2026-11-25"
+          }
+        },
+        {
+          "text": "Boyd, S.; Vandenberghe, L. (2004). Convex Optimization. Cambridge University Press.",
+          "doi": "10.1017/CBO9780511804441",
+          "note": "Chapter 11: the barrier method and the central path.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1017/CBO9780511804441: authors, title, publisher and year 2004 matched (C535, 2026-12-06)",
+            "date": "2026-12-06"
+          }
+        },
+        {
+          "text": "Nocedal, J.; Wright, S. J. (2006). Numerical Optimization, 2nd ed. Springer Series in Operations Research and Financial Engineering. Springer. ISBN 978-0-387-30303-1.",
+          "doi": "10.1007/978-0-387-40065-5",
+          "note": "Chapters 16 and 19: the inertia of the KKT matrix and interior-point methods for nonlinear programming.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1007/978-0-387-40065-5: authors, title, publisher and year 2006 matched (C535, 2026-12-06)",
+            "date": "2026-12-06"
+          }
+        },
+        {
+          "text": "Hock, W.; Schittkowski, K. (1981). Test Examples for Nonlinear Programming Codes. Lecture Notes in Economics and Mathematical Systems 187. Springer.",
+          "doi": "10.1007/978-3-642-48320-2",
+          "note": "The test problems HS6, HS7, HS21, HS38 and HS116 and their published optima.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1007/978-3-642-48320-2: authors, title, publisher and year 1981 matched (C535, 2026-12-06)",
+            "date": "2026-12-06"
           }
         }
       ]
@@ -3955,6 +4053,16 @@
             "evidence": "api.crossref.org/works/10.1109/JPROC.2015.2494218: authors, title, container, volume 104, issue 1, pages 148-175, year 2016 matched",
             "date": "2026-11-24"
           }
+        },
+        {
+          "text": "Lagarias, J. C.; Reeds, J. A.; Wright, M. H.; Wright, P. E. (1998). Convergence Properties of the Nelder–Mead Simplex Method in Low Dimensions. SIAM J. Optim. 9(1), 112–147.",
+          "doi": "10.1137/S1052623496303470",
+          "note": "The convergence properties of Nelder-Mead in one and two dimensions.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1137/S1052623496303470: authors, title, container, volume 9, issue 1, pages 112-147 and year 1998 matched (C535, 2026-12-06)",
+            "date": "2026-12-06"
+          }
         }
       ]
     },
@@ -4176,7 +4284,7 @@
         {
           "text": "Maxwell, J. C. (1875). On the Dynamical Evidence of the Molecular Constitution of Bodies. Nature 11, 357–359.",
           "doi": "10.1038/011357a0",
-          "note": "The origin of the equal-area construction on the loop of an isotherm.  The article was not read for this page: the construction is re-derived in step 3 from the chemical potential, and the article is cited as its origin.",
+          "note": "The origin of the equal-area construction on the loop of an isotherm.  The article was not read for this page: the construction is re-derived in the section Saturation pressure of the equation of state from the chemical potential, and the article is cited as its origin.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1038/011357a0: author Clerk-Maxwell, title 'On the Dynamical Evidence of the Molecular Constitution of Bodies', container Nature, volume 11, pages 357-359, year 1875 matched (the article not read)",
@@ -4528,6 +4636,304 @@
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1002/9781119245964: author, title, publisher, year and ISBN matched; text not read",
             "date": "2026-12-05"
+          }
+        }
+      ]
+    },
+    "declared-pathways": {
+      "references": [
+        {
+          "text": "Smith, W. R.; Missen, R. W. (1982). Chemical Reaction Equilibrium Analysis: Theory and Algorithms. Wiley. ISBN 0-471-09347-5.",
+          "note": "The stoichiometric formulation (equilibrium along declared reactions) and the nonstoichiometric one (Gibbs minimisation under element balances), and the number of independent reactions R = N - rank A.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 0471093475: authors, title, Wiley, 1982 (C259 thermodynamics-and-reaction audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "White, W. B.; Johnson, S. M.; Dantzig, G. B. (1958). Chemical Equilibrium in Complex Mixtures. J. Chem. Phys. 28(5), 751–755.",
+          "doi": "10.1063/1.1744264",
+          "note": "The nonstoichiometric formulation the Gibbs reactor of the chapter uses.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "~/Choupo-Literature/white1958-chemical-equilibrium-complex-mixtures.pdf read; Crossref 10.1063/1.1744264 matched (C259 thermodynamics-and-reaction audit); re-checked on Crossref 2026-11-09",
+            "date": "2026-11-09"
+          }
+        }
+      ]
+    },
+    "pcsaft-theory": {
+      "references": [
+        {
+          "text": "Gross, J.; Sadowski, G. (2001). Perturbed-Chain SAFT: An Equation of State Based on a Perturbation Theory for Chain Molecules. Ind. Eng. Chem. Res. 40(4), 1244–1260.",
+          "doi": "10.1021/ie0003887",
+          "note": "The hard-chain reference, the dispersion series with its universal constants, and the pure-component parameters m, σ and ε/k.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie0003887: authors, title, container, volume 40, pages 1244-1260 and year 2001 matched (C535, 2026-12-06)",
+            "date": "2026-12-06"
+          }
+        },
+        {
+          "text": "Gross, J.; Sadowski, G. (2002). Application of the Perturbed-Chain SAFT Equation of State to Associating Systems. Ind. Eng. Chem. Res. 41(22), 5510–5515.",
+          "doi": "10.1021/ie010954d",
+          "note": "The association term with Wertheim's site fractions, the association schemes and the parameters of associating components.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie010954d: authors, title, container, volume 41, pages 5510-5515 and year 2002 matched (C535, 2026-12-06)",
+            "date": "2026-12-06"
+          }
+        }
+      ]
+    },
+    "what-is-temperature": {
+      "references": [
+        {
+          "text": "Preston-Thomas, H. (1990). The International Temperature Scale of 1990 (ITS-90). Metrologia 27(1), 3–10.",
+          "doi": "10.1088/0026-1394/27/1/002",
+          "note": "The practical scale T90, its fixed points and the interpolating instruments, among them the platinum resistance thermometer.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1088/0026-1394/27/1/002: author, title, container, volume 27, issue 1, pages 3-10 and year 1990 matched (C535, 2026-12-06)",
+            "date": "2026-12-06"
+          }
+        }
+      ]
+    },
+    "what-is-entropy": {
+      "references": [
+        {
+          "text": "Smith, J. M.; Van Ness, H. C.; Abbott, M. M. (2005). Introduction to Chemical Engineering Thermodynamics, 7th ed. McGraw-Hill. ISBN 0-07-310445-0.",
+          "note": "Textbook treatment of the entropy balance, the entropy of an ideal-gas mixture and residual properties.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 0073104450: title, '7th ed. / J.M. Smith, H.C. Van Ness, M.M. Abbott', McGraw-Hill, 2005 (C259 thermodynamics-and-reaction audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Bejan, A. (2016). Advanced Engineering Thermodynamics. Wiley. ISBN 978-1-119-05209-8.",
+          "doi": "10.1002/9781119245964",
+          "note": "The entropy generation of a process and its relation to the lost work.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/9781119245964: author, title, publisher, year and ISBN matched; text not read",
+            "date": "2026-12-05"
+          }
+        }
+      ]
+    },
+    "thermometer-trust": {
+      "references": [
+        {
+          "text": "Preston-Thomas, H. (1990). The International Temperature Scale of 1990 (ITS-90). Metrologia 27(1), 3–10.",
+          "doi": "10.1088/0026-1394/27/1/002",
+          "note": "The fixed points, the defining instruments and their ranges, and the platinum resistance thermometer between 13.8033 K and 1234.93 K.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1088/0026-1394/27/1/002: author, title, container, volume 27, issue 1, pages 3-10 and year 1990 matched (C535, 2026-12-06)",
+            "date": "2026-12-06"
+          }
+        },
+        {
+          "text": "Chang, H. (2004). Inventing Temperature: Measurement and Scientific Progress. Oxford University Press, New York.",
+          "doi": "10.1093/0195171276.001.0001",
+          "note": "Regnault's comparability, the extension of the scale beyond the fixed points, and the circularity of validating a thermometer.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1093/0195171276.001.0001: author Chang, title Inventing Temperature, publisher Oxford University Press New York, year 2004 matched (C535, 2026-12-06)",
+            "date": "2026-12-06"
+          }
+        }
+      ]
+    },
+    "fast-and-slow": {
+      "references": [
+        {
+          "text": "Segel, L. A.; Slemrod, M. (1989). The Quasi-Steady-State Assumption: A Case Study in Perturbation. SIAM Review 31(3), 446–477.",
+          "doi": "10.1137/1031091",
+          "note": "The conditions under which a fast variable may be replaced by its quasi-steady value, and the size of the error.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1137/1031091: authors, title, container, volume 31, pages 446-477 and year 1989 matched (C535, 2026-12-06)",
+            "date": "2026-12-06"
+          }
+        },
+        {
+          "text": "Fenichel, N. (1979). Geometric Singular Perturbation Theory for Ordinary Differential Equations. J. Differential Equations 31(1), 53–98.",
+          "doi": "10.1016/0022-0396(79)90152-9",
+          "note": "The slow manifold on which the reduced model lives.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/0022-0396(79)90152-9: author, title, container, volume 31, pages 53-98 and year 1979 matched (C535, 2026-12-06)",
+            "date": "2026-12-06"
+          }
+        }
+      ]
+    },
+    "thiele": {
+      "references": [
+        {
+          "text": "Thiele, E. W. (1939). Relation between Catalytic Activity and Size of Particle. Ind. Eng. Chem. 31(7), 916–920.",
+          "doi": "10.1021/ie50355a027",
+          "note": "The pellet balance, the modulus and the closed forms of the effectiveness factor for the slab, the cylinder and the sphere.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie50355a027: author, title, container, volume, issue, pages 916-920 and year 1939 matched (C535, 2026-12-06)",
+            "date": "2026-12-06"
+          }
+        },
+        {
+          "text": "Weisz, P. B.; Prater, C. D. (1954). Interpretation of Measurements in Experimental Catalysis. Advances in Catalysis 6, 143–196.",
+          "doi": "10.1016/S0360-0564(08)60390-9",
+          "note": "The observable modulus that removes the intrinsic rate constant from the test for internal diffusion; the temperature excursion in the pellet.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/s0360-0564(08)60390-9: authors, title, container, pages 143-196 and year 1954 matched; the volume number 6 is not in the Crossref record and is the Theory Guide's (C535, 2026-12-06)",
+            "date": "2026-12-06"
+          }
+        }
+      ]
+    },
+    "sour-water": {
+      "references": [
+        {
+          "text": "Edwards, T. J.; Maurer, G.; Newman, J.; Prausnitz, J. M. (1978). Vapor-liquid equilibria in multicomponent aqueous solutions of volatile weak electrolytes. AIChE J. 24(6), 966–976.",
+          "doi": "10.1002/aic.690240605",
+          "note": "The weak-electrolyte model whose Tables 7 and 8 the case chemistry reproduces, as a verification of a transcription and not a validation against measurements.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/aic.690240605: authors, title, container, volume 24, issue 6, pages 966-976 and year 1978 matched (C535, 2026-12-06)",
+            "date": "2026-12-06"
+          }
+        }
+      ]
+    },
+    "calculated-to-bought": {
+      "references": [
+        {
+          "text": "Towler, G.; Sinnott, R. (2008). Chemical Engineering Design: Principles, Practice and Economics of Plant and Process Design, 1st ed. Butterworth-Heinemann (Elsevier), Amsterdam.",
+          "note": "The velocity window of a process line (section 5.6) and the design margin on an exchanger, as the engine's line list and the case cite them.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "Library copy Books/towler-chemical-engineering-design-1ed.pdf: title, authors, 'Copyright 2008, Elsevier Inc.' and ISBN 978-0-7506-8423-1 read in the text layer of PDF pp. 1-5; PDF pp. 588-593 read in the text layer, Table 10.7 read as a 300 dpi page image, row by row, and Figs. 10.25-10.28 viewed (printed page = PDF page - 18) (dryer-selection, expert review 2026-11-21)",
+            "date": "2026-11-21"
+          }
+        },
+        {
+          "text": "Brown, R. N. (2005). Compressors: Selection and Sizing, 3rd ed. Gulf Professional Publishing (Elsevier). ISBN 0-7506-7545-4.",
+          "note": "The driver margin of 110 % on the compressor's shaft power, p. 307, as the engine's compressor sizer cites it.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "The library copy Books/brown-compressors-selection-sizing-3ed.pdf whose authors, title, edition, publisher and ISBN were read for the compression lesson (C442, 2026-11-19); the figure is the one the engine's design sheet cites; p. 3 not re-read for this entry",
+            "date": "2026-11-19"
+          }
+        }
+      ]
+    },
+    "gmp-layout": {
+      "references": [
+        {
+          "text": "European Commission (2022). EudraLex Volume 4, EU Guidelines for Good Manufacturing Practice for Medicinal Products for Human and Veterinary Use, Annex 1: Manufacture of Sterile Medicinal Products. C(2022) 5938 final, Brussels, 22 August 2022.",
+          "note": "Paragraph 4.14: adjacent rooms of different grades at a minimum of 10 Pa (guidance value), the step the teaching building declares.",
+          "verified": {
+            "method": "official",
+            "evidence": "the Commission's PDF read (health.ec.europa.eu, EudraLex Volume 4 page, file 20220825_gmp-an1_en_0.pdf): title block 'Brussels, 22.8.2022, C(2022) 5938 final', paragraph 4.14 text, coming into operation 25 August 2023 (8.123: 25 August 2024)",
+            "date": "2026-12-07"
+          }
+        }
+      ]
+    },
+    "property-origins": {
+      "references": [
+        {
+          "text": "Joback, K. G.; Reid, R. C. (1987). Estimation of pure-component properties from group-contributions. Chem. Eng. Commun. 57(1-6), 233-243. doi:10.1080/00986448708960487",
+          "note": "The first-order group-contribution method the chapter and the engine evaluate.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1080/00986448708960487: authors, title, journal, volume, pages and year match",
+            "date": "2026-12-07"
+          }
+        },
+        {
+          "text": "Lee, B. I.; Kesler, M. G. (1975). A generalized thermodynamic correlation based on three-parameter corresponding states. AIChE J. 21(3), 510-527. doi:10.1002/aic.690210313",
+          "note": "The relation the engine uses for the acentric factor from Tb, Tc and Pc.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/aic.690210313: authors, title, journal, volume, pages and year match",
+            "date": "2026-12-07"
+          }
+        },
+        {
+          "text": "Ambrose, D.; Walton, J. (1989). Vapour pressures up to their critical temperatures of normal alkanes and 1-alkanols. Pure Appl. Chem. 61(8), 1395-1403. doi:10.1351/pac198961081395",
+          "note": "The corresponding-states vapour-pressure relation the engine evaluates when a record carries no correlation.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1351/pac198961081395: authors, title, journal, volume, pages and year match",
+            "date": "2026-12-07"
+          }
+        }
+      ]
+    },
+    "property-trust": {
+      "references": [
+        {
+          "text": "Ambrose, D.; Walton, J. (1989). Vapour pressures up to their critical temperatures of normal alkanes and 1-alkanols. Pure Appl. Chem. 61(8), 1395-1403. doi:10.1351/pac198961081395",
+          "note": "The corresponding-states vapour-pressure relation the engine evaluates when a record carries no correlation.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1351/pac198961081395: authors, title, journal, volume, pages and year match",
+            "date": "2026-12-07"
+          }
+        },
+        {
+          "text": "Van Ness, H. C.; Byer, S. M.; Gibbs, R. E. (1973). Vapor-liquid equilibrium: Part I. An appraisal of data reduction methods. AIChE J. 19(2), 238-244. doi:10.1002/aic.690190206",
+          "note": "Data reduction and the consistency of binary equilibrium data.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/aic.690190206: authors, title, journal, volume, pages and year match",
+            "date": "2026-12-07"
+          }
+        },
+        {
+          "text": "Wagner, W.; Pruss, A. (2002). The IAPWS formulation 1995 for the thermodynamic properties of ordinary water substance for general and scientific use. J. Phys. Chem. Ref. Data 31(2), 387-535. doi:10.1063/1.1461829",
+          "note": "The reference for water that the water record cites.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1063/1.1461829: authors, title, journal, volume, pages and year match",
+            "date": "2026-12-07"
+          }
+        }
+      ]
+    },
+    "rules-of-thumb": {
+      "references": [
+        {
+          "text": "Turton, R.; Shaeiwitz, J. A.; Bhattacharyya, D.; Whiting, W. B. (2018). Analysis, Synthesis, and Design of Chemical Processes, 5th ed. Prentice Hall / Pearson. ISBN 978-0-13-417740-3.",
+          "note": "One of the rule-of-thumb appendices the Process Design Heuristics guide names as the ones it extends.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library: ISBN 9780134177403, Prentice Hall PTR, 2018, author Richard A. Turton (C259 design-and-economics audit; C259 numerics audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Seider, W. D.; et al. (2017). Product and Process Design Principles: Synthesis, Analysis and Evaluation, 4th ed. Wiley. ISBN 978-1-119-28263-1.",
+          "note": "One of the rule-of-thumb appendices the Process Design Heuristics guide names as the ones it extends.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 9781119282631: 4th ed., Wiley, 2016 (copyright 2017), xxxiv + 738 pp. (C259 design-and-economics audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Towler, G.; Sinnott, R. (2012). Chemical Engineering Design: Principles, Practice and Economics of Plant and Process Design, 2nd ed. Butterworth-Heinemann. ISBN 978-0-08-096659-5.",
+          "note": "One of the rule-of-thumb appendices the Process Design Heuristics guide names as the ones it extends.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 9780080966595: title, subtitle, 2nd ed., Butterworth-Heinemann, 2012, 1320 pp., by-statement 'Gavin Towler, Ray Sinnott' (C259 design-and-economics audit; record re-read 2026-11-09)",
+            "date": "2026-11-09"
           }
         }
       ]

@@ -44,9 +44,11 @@ import { describe, expect, it } from "vitest";
 import {
   chainDown, chainUp, crossingWeight, flipTable, leaderAtMultiple, matrixStart, patentBasis,
   patentStart, rankOf, stageProblem, type Stage, stagesStart, stepDown, stepUp, weightedScores,
-  PATENT_CHECKLIST, SITE_PROMPTS,
+  PATENT_CHECKLIST, SITE_PROMPTS, engineMassBasis, lotRates, lotScale, pricePerUnit, type PublishedStream,
 } from "../src/ui/methods/siteProcessPriceMath.js";
-import { SITE_PROCESS_PRICE_QUIZ, SITE_PROCESS_PRICE_STEPS } from "../src/ui/methods/siteProcessPriceLesson.js";
+import {
+  SITE_PROCESS_PRICE_LIMITS, SITE_PROCESS_PRICE_OPENING, SITE_PROCESS_PRICE_QUIZ, SITE_PROCESS_PRICE_STEPS,
+} from "../src/ui/methods/siteProcessPriceLesson.js";
 import { SiteProcessPriceTool } from "../src/ui/methods/SiteProcessPriceTool.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 
@@ -155,34 +157,106 @@ describe("the margin chain", () => {
   });
 });
 
-describe("the page", () => {
+describe("what the engine published, read", () => {
+  //  Synthetic streams with the shape of a published balance: two solid feeds, one
+  //  water feed, one air feed (N2 and O2 mole fractions above 0.5) and the product.
+  const streams: PublishedStream[] = [
+    { name: "apiFeed", role: "feed", F_mass: 0.002, composition: { water: 0, N2: 0, O2: 0 } },
+    { name: "lactoseFeed", role: "feed", F_mass: 0.03, composition: { water: 0, N2: 0, O2: 0 } },
+    { name: "granWater", role: "feed", F_mass: 0.05, composition: { water: 1, N2: 0, O2: 0 } },
+    { name: "fbdAirIn", role: "feed", F_mass: 3, composition: { water: 0.01, N2: 0.78, O2: 0.21 } },
+    { name: "observedFeed", role: "feed", observed: true, F_mass: 9, composition: { water: 0 } },
+    { name: "packagedTablets", role: "product", F_mass: 0.03, composition: { water: 0.1 } },
+  ];
+  it("PMI: the feeds other than air over the product (kg/h: 7.2 + 108 + 180 = 295.2 over 108)", () => {
+    const b = engineMassBasis(streams, "packagedTablets")!;
+    near(b.productKgPerH, 108); near(b.totalIn, 295.2); near(b.waterIn, 180);
+    near(b.pmi, 295.2 / 108); near(b.eFactor, 295.2 / 108 - 1); near(b.pmiDry, 115.2 / 108);
+    expect(b.feeds.map((x) => x.name)).toEqual(["apiFeed", "lactoseFeed", "granWater"]);
+  });
+  it("E is PMI less one, and a missing product gives no basis", () => {
+    const b = engineMassBasis(streams, "packagedTablets")!;
+    near(b.eFactor, b.pmi - 1);
+    expect(engineMassBasis(streams, "absentProduct")).toBeNull();
+    expect(engineMassBasis(streams.filter((x) => x.role !== "feed"), "packagedTablets")).toBeNull();
+  });
+  it("price per tablet is price per kg times the tablet mass: 344.55 x 290e-6 kg", () => {
+    near(pricePerUnit(344.55, 290e-6), 344.55 * 0.00029);
+  });
+  it("lot scale and rates: 300 / 200 = 1.5; 300 over a 10 h cycle and an 8 h process", () => {
+    near(lotScale(300, 200), 1.5);
+    const r = lotRates(300, 10, 8);
+    near(r.overCycle, 30); near(r.overProcess, 37.5);
+    expect(lotScale(300, 0)).toBeNaN();
+  });
+});
+
+describe("the chapter", () => {
   const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(SiteProcessPriceTool)));
-  it("draws every section and the plot", () => {
-    for (const k of ["data-section=\"site\"", "data-section=\"sensitivity\"", "data-section=\"patent-method\"",
-      "data-section=\"patent-basis\"", "data-section=\"patent-cycle\"", "data-section=\"chain-down\"",
-      "data-section=\"chain-up\"", "data-chart=\"weight-sweep\"", "data-illustrations", "data-declare"]) expect(html, k).toContain(k);
+  it("draws the figure first, then every section, example and the plot", () => {
+    for (const k of ["data-spp-card=\"figure\"", "data-chain-bars", "data-matrix", "data-scores", "data-flips", "data-chart=\"weight-sweep\"",
+      "data-patent-inputs", "data-basis", "data-cycle", "data-stages", "data-chain-down", "data-chain-up", "data-illustrations", "data-declare"]) expect(html, k).toContain(k);
+    for (let n = 1; n <= 9; n++) expect(html, `example ${n}`).toContain(`data-example="${n}"`);
+    expect(html.indexOf("data-spp-card=\"figure\"")).toBeLessThan(html.indexOf("data-example=\"1\""));
   });
   it("prints the default numbers computed here", () => {
     expect(html).toContain((54 / 8).toFixed(3));
     expect(html).toContain(patentBasis(patentStart())!.pmi.toFixed(2));
     expect(html).toContain(chainDown(20, stagesStart()).exFactory.toFixed(4));
   });
+  it("is a handbook chapter: its opening is the summary and no lead is drawn", () => {
+    expect(SITE_PROCESS_PRICE_OPENING.length).toBeGreaterThan(400);
+    expect(html).not.toContain("data-lesson-lead");
+  });
   it("ships no margin or tax figure in its lesson prose", () => {
-    const prose = SITE_PROCESS_PRICE_STEPS.map((s) => s.body).join(" ");
+    const prose = SITE_PROCESS_PRICE_STEPS.map((s) => s.body).join(" ") + SITE_PROCESS_PRICE_OPENING;
     expect(prose).not.toMatch(/\d+(\.\d+)?\s?%/);
   });
+  it("addresses no reader: no you or your in the strings of the chapter's files", () => {
+    const strip = (t: string) => t.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+    for (const f of ["siteProcessPriceLesson.ts", "SiteProcessPriceTool.tsx", "siteProcessPriceMath.ts", "siteProcessPriceRanges.ts"]) {
+      const t = strip(read(`gui/src/ui/methods/${f}`));
+      expect(t, f).not.toMatch(/\b(you|your|yourself)\b/i);
+    }
+    const visible = html.replace(/<style[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, " ");
+    expect(visible).not.toMatch(/\b(you|your|yourself)\b/i);
+  });
+  it("holds no raw colour literal", () => {
+    expect(read("gui/src/ui/methods/SiteProcessPriceTool.tsx")).not.toMatch(/#[0-9a-fA-F]{6}\b/);
+  });
   it("the quiz answers are the numbers computed here", () => {
-    const m = SITE_PROCESS_PRICE_QUIZ.find((q) => q.id === "pmi")!;
-    expect(m.options[m.correct]).toContain(patentBasis(patentStart())!.pmi.toFixed(2));
-    const w = SITE_PROCESS_PRICE_QUIZ.find((q) => q.id === "weights-sum")!;
-    expect(w.options[w.correct]).toContain("6.75"); // (3*6+9)/4
+    const answer = (id: string) => { const q = SITE_PROCESS_PRICE_QUIZ.find((x) => x.id === id)!; return q.options[q.correct]!; };
+    expect(answer("pmi")).toContain(patentBasis(patentStart())!.pmi.toFixed(2));
+    expect(answer("weights-sum")).toContain("6.75"); // (3*6+9)/4
+    // crossing weight: (40 - 52)/(5 - 9) = 3
+    expect(answer("crossing-weight")).toBe(String((40 - 52) / (5 - 9)));
+    // yield: 8.2 / (25 x 0.40) = 0.82
+    expect(answer("yield-fraction")).toContain(String(Math.round(100 * 8.2 / (25 * 0.4))));
+    // cycle 5 + 3 + 2 = 10 h: 12/10 kg per h, factor 90/12
+    expect(answer("cycle-scale")).toContain(`${12 / 10} kg per h and ${90 / 12}`);
+    // 9.00 x 1.10 / (1 - 0.25) = 13.20
+    const shelf = chainUp(9, [
+      { name: "pharmacy", kind: "onSelling", value: 0.25 }, { name: "wholesaler", kind: "onCost", value: 0.1 },
+    ]).shelf;
+    expect(answer("chain-up")).toBe(shelf.toFixed(2));
+  });
+  it("the correct options are not all in one position, and every question points at a step", () => {
+    expect(new Set(SITE_PROCESS_PRICE_QUIZ.map((q) => q.correct)).size).toBeGreaterThanOrEqual(3);
+    const ns = SITE_PROCESS_PRICE_STEPS.map((s) => s.n);
+    for (const q of SITE_PROCESS_PRICE_QUIZ) for (const n of q.steps) expect(ns, q.id).toContain(n);
+  });
+  it("keeps the link to the running-cost chapter and to the patent chapter", () => {
+    const l = SITE_PROCESS_PRICE_STEPS.flatMap((s) => (s.leadsTo ? [s.leadsTo] : []));
+    expect(l.map((x) => x.tool).sort()).toEqual(["ip-strategy", "plant-running-cost"]);
+    expect(l.find((x) => x.tool === "plant-running-cost")!.stepTitle).toBe("Price levels, currency and market arithmetic");
+    expect(SITE_PROCESS_PRICE_LIMITS.every((x) => !/[.]$/.test(x.title))).toBe(true);
   });
 });
 
 describe("the registry and the guide", () => {
   it("lists the tool as a live notes page on the economics chapter", () => {
     const t = METHOD_TOOLS.find((x) => x.id === "site-process-price")!;
-    expect(t.status).toBe("live"); expect(t.kind).toBe("notes"); expect(t.theory).toBe("ch:economics");
+    expect(t.status).toBe("live"); expect(t.theory).toBe("ch:economics");
     expect(t.discipline).toBe("Process design & economics");
   });
   it("the guide section exists", () => {

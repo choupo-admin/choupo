@@ -83,7 +83,9 @@ describe("the index is derived", () => {
     expect(headingText("2 · A thermometer measures T")).toBe("2 · A thermometer measures T");
     expect(headingText("6 · <M t=\"T\" /> is not K")).toBe("6 · T is not K");
     expect(headingText("{s.title}")).toBeNull();
-    const docs = eduToolsIndex().filter((d) => d.tool === "what-is-temperature" && d.kind === "heading");
+    //  The temperature chapter draws its sections from a lesson module (handbook form): its
+    //  chapters are indexed as steps, not as headings of its own source.
+    const docs = eduToolsIndex().filter((d) => d.tool === "what-is-temperature" && d.kind === "step");
     expect(docs.length).toBeGreaterThan(3);
   });
 });

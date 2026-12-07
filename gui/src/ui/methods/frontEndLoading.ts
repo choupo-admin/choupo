@@ -355,3 +355,68 @@ export const DELIVERABLE_ROWS: ReadonlyArray<{ name: string;
   { name: "Mechanical discipline drawings",
     byClass: ["—", "—", "S", "P", "P/C"] },
 ];
+
+// ---- Recorded runs of the shipped stage cases (handbook chapter) -----------
+
+/** A stored result of a shipped case: the `kpi economics FCI` row of its
+ *  `expected` file, in EUR, with the commit that last moved that file.  The
+ *  test holds each value to the file. */
+export interface RecordedStageCase {
+  /** Bundled identifier, no `tutorials/` prefix. */
+  case: string;
+  /** The stage the case's own README illustrates. */
+  stage: string;
+  /** Fixed capital, EUR (`kpi economics FCI`). */
+  fci: number;
+  commit: string;
+}
+
+export const RECORDED_STAGE_CASES: readonly RecordedStageCase[] = [
+  { case: "plant/ammoniaPEQ02_feasibility150bar", stage: "FEL-2, feasibility, 150 bar",
+    fci: 42032023.2292, commit: "763efeb6ff" },
+  { case: "plant/ammoniaPEQ03_basicDesign", stage: "FEL-3, basic design (process side)",
+    fci: 63239574.8943, commit: "763efeb6ff" },
+  { case: "plant/ammoniaPEQ_baseCase", stage: "the project brief's reference case",
+    fci: 120593093.14, commit: "dbca7cc1e7" },
+];
+
+/** The two converter volumes of the ammonia reactor ladder, m3
+ *  (`equipment converter values.V_R` of rung 3, `kpi converter V_R` of
+ *  rung 4). */
+export const RECORDED_LADDER = {
+  approach: { case: "steady/reactors/ammoniaReactor03_equilibriumApproach",
+    volume: 20.8443449258, commit: "cdb52c8438" },
+  kinetic: { case: "steady/reactors/ammoniaReactor04_kineticSizing",
+    volume: 8.20134984188, commit: "cf05c0c917" },
+} as const;
+
+// ---- The probability that A is the cheaper option ---------------------------
+
+/** z of the 90th percentile of the standard normal. */
+export const Z90 = 1.2815515655446004;
+
+/** Standard normal cumulative distribution, by the Abramowitz and Stegun
+ *  7.1.26 approximation of erf (absolute error below 1.5e-7). */
+export function normalCdf(z: number): number {
+  const x = Math.abs(z) / Math.SQRT2;
+  const t = 1 / (1 + 0.3275911 * x);
+  const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t
+    - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+  return z >= 0 ? 0.5 * (1 + y) : 0.5 * (1 - y);
+}
+
+/** AN ILLUSTRATION, not a property of the standard (which gives no shape):
+ *  each option's band at `corner` is read as the 10 to 90 % interval of a
+ *  normal distribution, mean at the band's midpoint, and the two errors are
+ *  correlated with coefficient `rho`.  Returns P(C_A < C_B) =
+ *  Phi((m_B - m_A) / sigma_D), sigma_D^2 = sigma_A^2 + sigma_B^2 -
+ *  2 rho sigma_A sigma_B. */
+export function orderProbability(costA: number, costB: number, cls: number,
+  corner: Corner, rho: number): number {
+  const row = AACE_CLASSES.find((r) => r.cls === cls)!;
+  const a = bandOf(costA, row, corner), b = bandOf(costB, row, corner);
+  const sA = (a.hi - a.lo) / (2 * Z90), sB = (b.hi - b.lo) / (2 * Z90);
+  const mA = (a.hi + a.lo) / 2, mB = (b.hi + b.lo) / 2;
+  const sD = Math.sqrt(Math.max(sA * sA + sB * sB - 2 * rho * sA * sB, 1e-300));
+  return normalCdf((mB - mA) / sD);
+}

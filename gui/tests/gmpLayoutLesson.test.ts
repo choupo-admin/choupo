@@ -27,7 +27,7 @@ License
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  The GMP interior EduTool (DEV.md 4c C101), held to the tree.
+  The GMP interior chapter (DEV.md 4c C101; handbook form, C535), held to the tree.
 
   What it holds, block by block:
     * the shelf, the kind, the dispatch, and the links both ways with the
@@ -42,10 +42,12 @@ License
       and the finding ids it publishes EQUAL the move's declared list (or it
       refuses with the declared message).  The sentence beside the engine's
       live answer on the page therefore cannot drift from it;
-    * the numbers the lesson quotes, against that run;
-    * the lesson text: nothing quoted, every equation parses, every source
-      not read is marked NOT READ, and every file:line it cites lands on the
-      statement it claims.
+    * the chapter's own arithmetic (gmpLayoutMath.ts), against that run: the
+      pressure chain, the margins across the doors and of the airlocks, the
+      clear distance, the escape walk, and the numbers the problems quote;
+    * the lesson text: nothing quoted, every equation parses, no second
+      person, and every rule a note names is a finding of that name in the
+      engine source.
 \*---------------------------------------------------------------------------*/
 
 import { spawnSync } from "node:child_process";
@@ -66,8 +68,13 @@ import {
   type GmpMove, type GmpPart,
 } from "../src/ui/methods/gmpLayoutExercise.js";
 import {
-  GMP_LAYOUT_LIMITS, GMP_LAYOUT_STEPS, GMP_SOURCES,
+  GMP_LAYOUT_LIMITS, GMP_LAYOUT_OPENING, GMP_LAYOUT_QUIZ, GMP_LAYOUT_STEPS, GMP_SOURCES,
+  GMP_SOURCES_PROVENANCE,
 } from "../src/ui/methods/gmpLayoutLesson.js";
+import {
+  airlockRows, chainRows, doorRows, escapeReach, gownWalk, rankOf, roomGap,
+} from "../src/ui/methods/gmpLayoutMath.js";
+import { shapeBuilding, type GmpBuilding } from "../src/adapters/buildingPayload.js";
 import { texParses } from "../src/ui/methods/lessonTex.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 
@@ -200,36 +207,136 @@ describe("GMP interior: every move, run by the native engine", () => {
       }, 60_000);
 });
 
-// ---- the numbers the lesson quotes -----------------------------------------------------
+// ---- the chapter's own arithmetic, against the engine ---------------------------------------
 
-const all = prose(GMP_LAYOUT_STEPS.map((s) => `${s.title} ${s.body} ${s.note ?? ""}`).join(" "));
-const moveText = prose(PARTS.flatMap((p) => MOVES[p].map((m) => m.expect)).join(" "));
+const asBuilding = (r: Run): GmpBuilding => shapeBuilding(r.building)!;
 
-describe("GMP interior: the numbers the lesson quotes", () => {
-  it("the electrical room is about 7.3 m from the suite (6 m, 4 m, 1 m)", () => {
-    const r = runNative([{ from: "atexSeparation { distance 6 m;",
-                           to: "atexSeparation { distance 8 m;" }]);
-    const b = r.building as { findings: { id: string; value: number }[] };
-    const f = b.findings.find((x) => x.id === "atexIgnition:sprayDrying:electrical")!;
-    expect(f.value.toFixed(1)).toBe("7.3");
-    expect(f.value).toBeCloseTo(Math.hypot(6, 4, 1), 9);
-    expect(all).toContain("about 7.3 m");
-    expect(moveText).toContain("about 7.3 m");
+describe("GMP interior: the chapter's arithmetic beside the engine's", () => {
+  it("the pressure chain, the door margins and the airlock margins agree with the building as designed", () => {
+    const r = runNative(AS_DESIGNED.edits);
+    expect(r.status, r.err).toBe(0);
+    const b = asBuilding(r);
+    expect(b.rooms).toHaveLength(17);
+    for (const row of chainRows(b)) expect(row.chapter, row.room).toBeCloseTo(row.engine, 9);
+    expect(chainRows(b).map((x) => x.room).sort()).toEqual(["gowning", "sdIn"]);
+    const doors = doorRows(b);
+    expect(doors.length).toBeGreaterThanOrEqual(4);
+    expect(doors.map((d) => d.via).filter(Boolean).sort()).toEqual(["MAL", "exitMAL", "gowning", "wasteAL"]);
+    for (const d of doors) expect(d.holds, `${d.clean} ${d.less}`).toBe(true);
+    for (const a of airlockRows(b).filter((x) => x.regime !== ""))
+      expect(a.holds, a.room).toBe(true);
+    expect(b.findings).toEqual([]);
+    //  every room is reached by the walk that leaves lifts out
+    expect(escapeReach(b).size).toBe(b.rooms.length + 1);
   }, 60_000);
-  it("the coating, packaging and exit-airlock pressures the lesson names", () => {
-    const r = runNative([]);
-    const rooms = (r.building as { rooms: { name: string; pressureToOutside: number }[] }).rooms;
-    const p = (n: string) => rooms.find((x) => x.name === n)!.pressureToOutside;
+  it("the coating, packaging and exit-airlock pressures the problems name", () => {
+    const b = asBuilding(runNative([]));
+    const p = (n: string) => b.rooms.find((x) => x.name === n)!.pressureToOutside;
     expect([p("coating"), p("packaging"), p("exitMAL")]).toEqual([25, 5, 15]);
     expect([p("sdIn"), p("sdOut"), p("sprayDrying")]).toEqual([5, 5, 15]);
-    expect(all).toContain("coating room (grade D, 25 Pa)");
-    expect(all).toContain("packaging (CNC, 5 Pa)");
-    expect(all).toContain("cascade airlock at 15 Pa");
-    expect(all).toContain("Its airlocks are sinks, at 5 Pa, and the suite itself is at 15 Pa");
+    expect(b.rooms.find((x) => x.name === "sdIn")).toMatchObject({ pressure: -20, relativeTo: "dispensing" });
+    expect(p("dispensing")).toBe(25);
+    expect(b.minimumStep).toBe(10);
   }, 60_000);
+  it("the clear distance of the electrical room from the suite is the chapter's s, and the engine's finding at 8 m", () => {
+    const edits = [{ from: "atexSeparation { distance 6 m;", to: "atexSeparation { distance 8 m;" }];
+    const r = runNative(edits);
+    const b = asBuilding(r);
+    const a = b.rooms.find((x) => x.name === "sprayDrying")!;
+    const g = b.rooms.find((x) => x.name === "electrical")!;
+    const q = roomGap(a, g);
+    expect([q.gx, q.gy, q.gz]).toEqual([6, 4, 1]);
+    const f = b.findings.find((x) => x.id === "atexIgnition:sprayDrying:electrical")!;
+    expect(f.value).toBeCloseTo(q.s, 9);
+    expect(f.value.toFixed(1)).toBe("7.3");
+    expect(q.s).toBeCloseTo(Math.hypot(6, 4, 1), 12);
+  }, 60_000);
+  it("the escape walk and the gown walk agree with the findings of their moves", () => {
+    const lift = MOVES.escape.find((m) => m.id === "stair-lift")!;
+    const bl = asBuilding(runNative(lift.edits));
+    const lost = bl.rooms.filter((r) => !escapeReach(bl).has(r.name)).map((r) => r.name);
+    expect(lost).toEqual(["electrical"]);
+    expect(bl.findings.map((f) => f.id)).toEqual(["noEscape:electrical:"]);
+    const skip = MOVES.gowning.find((m) => m.id === "skip-gowning")!;
+    const bg = asBuilding(runNative(skip.edits));
+    const flow = bg.flows.find((f) => f.kind === "personnel")!;
+    const bad = gownWalk(flow, bg).filter((x) => x.ok === false).map((x) => x.room);
+    expect(bad).toEqual(["corridor", "compression"]);
+    expect(bg.findings.filter((f) => f.kind === "ungownedEntry").map((f) => f.b).sort())
+      .toEqual([...bad].sort());
+  }, 120_000);
+});
+
+describe("GMP interior: the arithmetic on a hand-built building (no engine)", () => {
+  const room = (name: string, o: Partial<GmpBuilding["rooms"][number]>): GmpBuilding["rooms"][number] => ({
+    name, floor: "g", role: "room", grade: "D", regime: "", containment: false,
+    xMin: 0, xMax: 1, yMin: 0, yMax: 1, z: 0, height: 3, area: 1, pressure: 0,
+    relativeTo: "outside", pressureToOutside: 0, equipment: [], ...o });
+  const b: GmpBuilding = {
+    name: "fixture", source: "", reason: "", minimumStep: 10, stepSource: "", floorArea: 0,
+    occupancy: 0, floors: [], shared: [], findings: [], flows: [],
+    rooms: [room("a", { pressure: 30, pressureToOutside: 30 }),
+      room("b", { pressure: 5, pressureToOutside: 5, grade: "CNC" }),
+      room("c", { pressure: -10, relativeTo: "a", pressureToOutside: 20 }),
+      room("al", { role: "materialAirlock", regime: "cascade", pressure: 18, pressureToOutside: 18 })],
+    connections: [
+      { id: "1", a: "al", b: "a", type: "door", dP: 0 }, { id: "2", a: "al", b: "b", type: "door", dP: 0 },
+      { id: "3", a: "a", b: "c", type: "door", dP: 0 }],
+  };
+  it("adds the chain, ranks the grades and takes margins", () => {
+    expect(chainRows(b)).toEqual([{ room: "c", declared: -10, relativeTo: "a", chapter: 20, engine: 20 }]);
+    expect(["A", "B", "C", "D", "CNC", "x"].map(rankOf)).toEqual([4, 3, 2, 1, 0, -1]);
+    const al = airlockRows(b).find((r) => r.room === "al")!;
+    expect([al.pMin, al.pMax, al.cascadeMargin, al.holds]).toEqual([5, 30, 12, true]);
+    //  the airlock's own doors are left to the airlock rule; a and b are asked across it; a and c share a rank
+    expect(doorRows(b).map((d) => [d.clean, d.less, d.via, d.margin, d.holds])).toEqual([["a", "b", "al", 25, true]]);
+  });
+  it("measures the clear distance per axis", () => {
+    const x = roomGap(room("p", {}), room("q", { xMin: 4, xMax: 5, yMin: 4, yMax: 5, z: 4 }));
+    expect(x).toMatchObject({ gx: 3, gy: 3, gz: 1 });
+    expect(x.s).toBeCloseTo(Math.sqrt(19), 12);
+    expect(roomGap(room("p", {}), room("q", { xMin: 0.5, xMax: 3 })).s).toBe(0);
+  });
+});
+
+describe("GMP interior: the problems", () => {
+  const q = (id: string) => GMP_LAYOUT_QUIZ.find((x) => x.id === id)!;
+  it("the crack velocity of the problem is sqrt(2 dp / rho)", () => {
+    const v = Math.sqrt((2 * 10) / 1.2);
+    expect(v.toFixed(1)).toBe("4.1");
+    expect(q("crack-velocity").options[q("crack-velocity").correct]).toBe("4.1 m/s");
+    expect(Math.sqrt((2 * 25) / 1.2).toFixed(1)).toBe("6.5");
+    expect(q("crack-velocity").feedback).toContain("6.5 m/s");
+  });
+  it("the ATEX problem: 7.3 m, below 8 m", () => {
+    expect(Math.sqrt(6 ** 2 + 4 ** 2 + 1 ** 2).toFixed(2)).toBe("7.28");
+    expect(q("atex-distance").options[q("atex-distance").correct]).toMatch(/^7\.3 m, and the separation fails/);
+  });
+  it("the chain and airlock problems hold by hand", () => {
+    expect(-20 + 25).toBe(5);
+    expect(q("chain-pressure").options[q("chain-pressure").correct]).toBe("5 Pa");
+    const [p, lo, hi, step] = [15, 5, 25, 10];
+    expect(p - hi >= step).toBe(false);
+    expect(lo - p >= step).toBe(false);
+    expect(lo < p && p < hi).toBe(true);
+    expect(q("airlock-class").options[q("airlock-class").correct]).toMatch(/^A cascade airlock/);
+  });
+  it("the two-rules problem: across the airlock 15 - 5 meets the step, and 15 is not strictly between 5 and 15", () => {
+    expect(15 - 5 >= 10).toBe(true);
+    expect(5 < 15 && 15 < 15).toBe(false);
+    expect(q("two-rules").options[q("two-rules").correct]).toMatch(/^The airlock rule only/);
+    expect(MOVES.cascade.find((m) => m.id === "coating-15")!.findings).toEqual(["airlockRegime:exitMAL:cascade"]);
+  });
+  it("the correct options stand in at least three different positions", () => {
+    expect(new Set(GMP_LAYOUT_QUIZ.map((x) => x.correct)).size).toBeGreaterThanOrEqual(3);
+  });
 });
 
 // ---- the lesson text ----------------------------------------------------------------------
+
+const all = prose(GMP_LAYOUT_STEPS.map((s) => `${s.title} ${s.body} ${s.note ?? ""}`).join(" "));
+const moveText = prose(PARTS.flatMap((p) => MOVES[p].map((m) => m.expect)).join(" "));
+const SRC = (): string => tree("src/postProcessing/layout/BuildingLayout.cpp");
 
 describe("GMP interior: the lesson text", () => {
   it("quotes nothing", () => {
@@ -239,93 +346,68 @@ describe("GMP interior: the lesson text", () => {
     for (const s of GMP_SOURCES) expect(`${s.cite} ${s.used}`).not.toMatch(/["“”]/);
   });
   it("every equation parses", () => {
+    const pieces = [...GMP_LAYOUT_OPENING.matchAll(/\\\((.*?)\\\)/g)].map((m) => m[1]!);
+    expect(pieces.length).toBeGreaterThan(3);
+    for (const t of pieces) expect(texParses(t), t).toBe(true);
     for (const s of GMP_LAYOUT_STEPS) {
       if (s.formula) expect(texParses(s.formula), `step ${s.n}`).toBe(true);
+      for (const d of s.derivation ?? []) if (d.eq) expect(texParses(d.eq), `step ${s.n} derivation`).toBe(true);
       for (const g of s.where ?? []) expect(texParses(g.sym), `step ${s.n} ${g.sym}`).toBe(true);
     }
   });
-  it("marks every guide it names as NOT READ, and the two texts read as read", () => {
-    for (const id of ["ispe-osd", "ispe-risk", "who-hvac"])
-      expect(GMP_SOURCES.find((s) => s.id === id)!.used).toContain("NOT READ");
-    for (const id of ["annex1", "atex-1999-92", "record"])
-      expect(GMP_SOURCES.find((s) => s.id === id)!.used).toMatch(/^read/);
-    //  Annex 1's reuse basis, as the C97B record states it.
+  it("states how the sources were reached in one sentence, and cites the paragraphs it paraphrases", () => {
+    expect(GMP_SOURCES_PROVENANCE.split(". ").length).toBe(1);
     expect(GMP_SOURCES.find((s) => s.id === "annex1")!.used).toContain("2011/833/EU");
+    expect(all).toContain("Annex 1 para 4.14");
+    expect(all).toContain("Directive 1999/92/EC, Annex I");
+    expect(JSON.stringify(GMP_SOURCES)).not.toMatch(/NOT READ/);
   });
-  it("the limits name the absences the GMP record names", () => {
+  it("the limits name the quantities the GMP record names", () => {
     const record = tree("docs/design/a-gmp-interior-is-declared-and-checked.md");
     for (const w of ["door widths", "travel distances", "air-change rates", "HVAC"])
       expect(record).toContain(w);
     const limits = prose(GMP_LAYOUT_LIMITS.map((l) => `${l.title} ${l.body}`).join(" "));
-    for (const w of ["air changes", "HVAC", "wide", "length of the route", "recovers",
-                     "pipe or a duct"])
+    for (const w of ["air changes", "width", "length of the route", "recovers", "pipe or a duct"])
       expect(limits).toContain(w);
   });
-  it("every file:line it cites lands on what it claims", () => {
-    const src = tree("src/postProcessing/layout/BuildingLayout.cpp").split("\n");
-    const line = (n: number): string => src[n - 1] ?? "";
-    const span = (a: number, b: number): string => src.slice(a - 1, b).join("\n");
-    const cited = new Set([...all.matchAll(/BuildingLayout\.cpp:(\d+)(?:-(\d+))?/g)]
-      .map((m) => m[0]));
-    const CLAIMS: Record<string, string | RegExp> = {
-      "BuildingLayout.cpp:120-127":
-        /int rankOf[\s\S]*grade == "A"\) return 4;[\s\S]*grade == "CNC"\) return 0;\s*return -1;/,
-      "BuildingLayout.cpp:440": 'word(*e, "grade", w, { "A", "B", "C", "D", "CNC" })',
-      "BuildingLayout.cpp:436-438": /word\(\*e, "role", w, \{ "room", "personnelAirlock",\s*"materialAirlock", "gowning" \}\)/,
-      "BuildingLayout.cpp:441-442": /isAirlockRole\(r\.role\)\)\s*r\.regime = word\(\*e, "regime", w, \{ "cascade", "bubble", "sink" \}\)/,
-      "BuildingLayout.cpp:538-542": /ox > kTol && oy > kTol && oz > kTol[\s\S]*two rooms cannot share a volume/,
-      "BuildingLayout.cpp:80-83": /void announce[\s\S]*std::cerr << "\[building\] "[\s\S]*AdvisoryLog::instance\(\)\.add\("layout"/,
-      "BuildingLayout.cpp:375-378": /!d\.found\("cascade"\)[\s\S]*no step is shipped here/,
-      "BuildingLayout.cpp:518": "R[i].pressureToOutside = base + R[i].pressure;",
-      "BuildingLayout.cpp:820": "if (rankS(clean) < 1) return;",
-      "BuildingLayout.cpp:822-823": /if \(dp < step - kTolP\)\s*addFinding\("cascade"/,
-      "BuildingLayout.cpp:834": "if (airlockS(l.a) || airlockS(l.b)) continue;",
-      "BuildingLayout.cpp:860": 'R[i].regime == "bubble" && p - pmax < step - kTolP',
-      "BuildingLayout.cpp:865": 'R[i].regime == "sink" && pmin - p < step - kTolP',
-      "BuildingLayout.cpp:872-873": /margin = std::min\(p - pmin, pmax - p\);\s*if \(margin <= kTolP\)/,
-      "BuildingLayout.cpp:878-881": /for \(std::size_t x = 0;[\s\S]*cascadeCheck\(nb\[x\], nb\[y\], " across airlock/,
-      "BuildingLayout.cpp:916": 'if (airlockS(n) && R[n].regime == "sink") continue;',
-      "BuildingLayout.cpp:911-912": /R\[n\]\.regime == "cascade"\)\s*addFinding\("containmentAccess"/,
-      "BuildingLayout.cpp:981": "if (s == OUT) { gowned = -1; lastGown.clear(); continue; }",
-      "BuildingLayout.cpp:983": 'if (r.role == "gowning") { gowned = rankOf(r.grade);',
-      "BuildingLayout.cpp:986": "if (rk < 1) { gowned = -1; lastGown.clear(); continue; }",
-      "BuildingLayout.cpp:987-988": /if \(rk > gowned\)\s*addFinding\("ungownedEntry"/,
-      "BuildingLayout.cpp:454-455": /found\("containment"\)\)\s*r\.containment = word\(\*e, "containment", w, \{ "yes", "no" \}\) == "yes";/,
-      "BuildingLayout.cpp:906-907": /if \(!airlockS\(n\)\)\s*addFinding\("containmentAccess"/,
-      "BuildingLayout.cpp:918-919": /if \(dn < step - kTolP\)\s*addFinding\("containmentNotNegative"/,
-      "BuildingLayout.cpp:816": "if (contS(u) != contS(v)) return;",
-      "BuildingLayout.cpp:938-941": /if \(!connectedPair\(a, b\)\)[\s\S]*addFinding\("flowBreak"/,
-      "BuildingLayout.cpp:952-956": /const bool wrong = personnel \? R\[s\]\.role == "materialAirlock"[\s\S]*addFinding\("wrongAirlock"/,
-      "BuildingLayout.cpp:968-969": /if \(n != kOutside && !seen\.insert\(n\)\.second\)\s*addFinding\("materialRevisit"/,
-      "BuildingLayout.cpp:1002-1007": /auto interior = [\s\S]*for \(std::size_t k = 1; k \+ 1 < f\.path\.size\(\); \+\+k\)/,
-      "BuildingLayout.cpp:1019-1020": /if \(o\.kind == "personnel"\)\s*addFinding\("flowCrossing"/,
-      "BuildingLayout.cpp:1026": 'addFinding("wasteMeetsMaterial"',
-      "BuildingLayout.cpp:779": 'sh.reason = text(*s, "reason", w);',
-      "BuildingLayout.cpp:456-466": /found\("atex"\)[\s\S]*zi == 0 \|\| zi == 1 \|\| zi == 2 \|\| zi == 20 \|\| zi == 21 \|\| zi == 22/,
-      "BuildingLayout.cpp:471": 'if (e->found("ignition")) r.ignition = text(*e, "ignition", w);',
-      "BuildingLayout.cpp:197-204": /scalar boxGap[\s\S]*return std::sqrt\(gx \* gx \+ gy \* gy \+ gz \* gz\);/,
-      "BuildingLayout.cpp:1043-1044": /!rec\.atexSeparationDeclared\)\s*addFinding\("atexSeparationUndeclared"/,
-      "BuildingLayout.cpp:1055-1056": /if \(a == g\)\s*addFinding\("atexIgnition"/,
-      "BuildingLayout.cpp:1060-1061": /else if \(connectedPair\(a, g\)\)\s*addFinding\("atexIgnition"/,
-      "BuildingLayout.cpp:1068-1070": /const scalar gap = boxGap\(R\[a\], R\[g\]\);\s*if \(gap < rec\.atexDistance - kTol\)\s*addFinding\("atexIgnition"/,
-      "BuildingLayout.cpp:1090": 'if (e.second != "lift" && !seen[e.first])',
-      "BuildingLayout.cpp:1098": 'addFinding("noEscape"',
-      "BuildingLayout.cpp:616-619": /if \(R\[a\]\.floor != R\[b\]\.floor\)\s*refuse\(w \+ ": a door joins two rooms of ONE floor/,
-    };
-    for (const c of cited) expect(CLAIMS[c], `uncovered citation ${c}`).toBeDefined();
-    for (const [c, want] of Object.entries(CLAIMS)) {
-      expect(cited.has(c), `claim ${c} is no longer cited`).toBe(true);
-      const [a, b] = c.split(":")[1]!.split("-").map(Number);
-      const text = b === undefined ? line(a!) : span(a!, b);
-      if (typeof want === "string") expect(text, c).toContain(want);
-      else expect(text, c).toMatch(want);
-    }
-    expect(tree("src/core/AdvisorySummary.H").split("\n")[116])
-      .toContain('category == "layout" ? "PLANT LAYOUT"');
-    expect(all).toContain("src/core/AdvisorySummary.H:117");
+  it("every rule a note names is a finding of that name in the engine source", () => {
+    const src = SRC();
+    const named = [...all.matchAll(/\b(cascade|airlockRegime|ungownedEntry|containmentAccess|containmentNotNegative|flowBreak|wrongAirlock|materialRevisit|flowCrossing|wasteMeetsMaterial|atexIgnition|atexSeparationUndeclared|noEscape)\b/g)]
+      .map((m) => m[1]!);
+    expect(new Set(named).size).toBeGreaterThanOrEqual(12);
+    for (const k of new Set(named)) expect(src, k).toContain(`addFinding("${k}"`);
+    for (const fn of ["rankOf", "cascadeCheck", "boxGap"]) expect(src, fn).toContain(fn);
+    expect(src).toContain('{ "A", "B", "C", "D", "CNC" }');
+    expect(src).toContain('{ "cascade", "bubble", "sink" }');
+    expect(src).toContain("two rooms cannot share a volume");
+    expect(src).toContain("a door joins two rooms of ONE floor");
+    expect(src).toContain("R[i].pressureToOutside = base + R[i].pressure;");
+    expect(src).toContain('if (airlockS(n) && R[n].regime == "sink") continue;');
+    expect(src).toContain('if (e.second != "lift" && !seen[e.first])');
+    expect(tree("src/core/AdvisorySummary.H")).toContain('category == "layout" ? "PLANT LAYOUT"');
+    expect(all).toContain("src/core/AdvisorySummary.H");
+  });
+  it("carries the sentences the examples depend on", () => {
+    expect(all).toContain("Its airlocks are sinks, at 5 Pa, and the suite itself is at 15 Pa");
+    expect(moveText).toContain("about 7.3 m");
+    expect(all).toContain("seventeen rooms on two floors");
   });
   it("the refusal the escape move promises is the engine's own sentence", () => {
     const m = MOVES.escape.find((x) => x.id === "stair-door")!;
-    expect(tree("src/postProcessing/layout/BuildingLayout.cpp")).toContain(m.refusal!);
+    expect(SRC()).toContain(m.refusal!);
+  });
+  it("is a handbook chapter: no second person, no lead, no prediction, no anchors", () => {
+    const strip = (t: string): string => t.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+    for (const f of ["GmpLayoutTool.tsx", "gmpLayoutLesson.ts", "gmpLayoutExercise.ts", "gmpLayoutMath.ts"]) {
+      const t = strip(tree(`gui/src/ui/methods/${f}`));
+      expect(t, f).not.toMatch(/\b(you|your|yours|yourself)\b/i);
+      expect(t, f).not.toMatch(/\bgate\(|data-waits-for-prediction|lead:/);
+    }
+    const tool = tree("gui/src/ui/methods/GmpLayoutTool.tsx");
+    expect(tool).toContain('form: "handbook"');
+    expect(tool).toContain('setActiveMethodTool("plant-layout")');
+    const imperative = /^(Try|Raise|Lower|Watch|Notice|Imagine|Choose|Open|Read|Type|Turn|Declare|Send|Find)\b/;
+    for (const s of GMP_LAYOUT_STEPS) for (const sentence of s.body.split(/(?<=\.)\s+/))
+      expect(sentence, `step ${s.n}`).not.toMatch(imperative);
   });
 });

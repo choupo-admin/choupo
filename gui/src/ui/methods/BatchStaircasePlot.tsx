@@ -17,9 +17,9 @@
 
   Asked for by name: students want to SEE the stages in transient
   distillation.  A batch still with trays is a McCabe construction that MOVES,
-  and that is the whole lesson -- in a column the staircase is fixed and you
-  count it once; here it slides down the curve as the pot depletes, and the
-  distillate gets leaner while you watch.
+  and that is the whole lesson -- in a column the staircase is fixed and it is
+  counted once; here it slides down the curve as the pot depletes, and the
+  distillate gets leaner during the run.
 
   EVERY NUMBER IS THE ENGINE'S.  x_D, the reflux ratio and the pot composition
   come from the batch run's own trajectory at the selected instant; the curve
@@ -139,16 +139,17 @@ export function BatchStaircasePlot({ curve, at, trays, light }: {
       <Text size="xs" c={INK} mt={4}>
         t = {at.t.toFixed(0)} s · R = {at.R.toFixed(2)} · {trays} tray
         {trays === 1 ? "" : "s"} above the pot, so the walk takes{" "}
-        {trays + 1} equilibrium steps — the pot is one of them.  The last step
-        lands at <strong>{s.xBottom.toFixed(4)}</strong> against the engine’s
+        {trays + 1} equilibrium steps, the pot being one of them.  The last
+        step lands at <strong>{s.xBottom.toFixed(4)}</strong> against the engine’s
         pot of <strong>{at.xPot.toFixed(4)}</strong>
         {gap < 1e-3
           ? `, closing to ${gap.toExponential(1)}.`
-          : `; the gap of ${gap.toFixed(4)} is larger than this construction `
-            + "usually closes to, which is worth reading as a finding rather "
-            + "than a rounding."}
+          : `; the gap of ${gap.toFixed(4)} exceeds the interpolation error of `
+            + "the sampled curve and records a mismatch between the "
+            + "construction and the run."}
         {s.ranOut && "  The walk stopped early: the operating line has pinched "
-          + "against the equilibrium curve, so further stages buy nothing."}
+          + "against the equilibrium curve, and further stages leave the "
+          + "composition unchanged."}
       </Text>
     </Box>
   );

@@ -322,3 +322,34 @@ export function checkPoints(points: readonly { T: number; x1: number }[], pair: 
 
 export const aard = (c: readonly PointCheck[]) =>
   c.reduce((s, p) => s + Math.abs(p.relDev), 0) / Math.max(1, c.length);
+
+// ---- The engine's ice, read back --------------------------------------------------
+
+export interface IceRow {
+  T: number;
+  /** mole fraction of water in the liquor (x_L1_water) */
+  xWater: number;
+  /** the engine's gamma_w x_w (a_water) */
+  aWater: number;
+  /** the engine's saturation value exp(-dG_fus/RT) (aEq_water) */
+  aEq: number;
+  solidFraction: number;
+}
+
+/** The rows of the phaseSplitScan CSV (columns T, x_L1_water, aEq_water,
+ *  a_water, solidFraction), by header name; a row with a non-finite value is
+ *  left out (a refused point prints nan). */
+export function iceRows(csv: string): IceRow[] {
+  const lines = csv.trim().split(/\r?\n/);
+  const head = (lines[0] ?? "").split(",");
+  const col = (n: string) => head.indexOf(n);
+  const [iT, iX, iEq, iA, iS] = ["T", "x_L1_water", "aEq_water", "a_water", "solidFraction"].map(col);
+  if ([iT, iX, iEq, iA, iS].some((i) => i! < 0)) return [];
+  const out: IceRow[] = [];
+  for (const line of lines.slice(1)) {
+    const c = line.split(",").map(Number);
+    const row = { T: c[iT!]!, xWater: c[iX!]!, aEq: c[iEq!]!, aWater: c[iA!]!, solidFraction: c[iS!]! };
+    if (Object.values(row).every(Number.isFinite)) out.push(row);
+  }
+  return out;
+}

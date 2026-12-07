@@ -180,7 +180,7 @@ describe("the drawing is answerable to the run behind it", () => {
       "utf-8");
     expect(src).toContain("at.xPot.toFixed(4)");
     expect(src).toContain("s.xBottom.toFixed(4)");
-    expect(src).toContain("a finding rather");
+    expect(src).toContain("records a mismatch");
   });
 
   it("computes no physics of its own", () => {
@@ -194,34 +194,36 @@ describe("the drawing is answerable to the run behind it", () => {
   });
 });
 
-describe("the Rayleigh page teaches even when the engine produced nothing", () => {
+describe("the Rayleigh chapter draws its text even when the engine produced nothing", () => {
   const SRC = readFileSync(
     new URL("../src/ui/methods/RayleighTool.tsx", import.meta.url), "utf-8");
+  const LESSON = readFileSync(
+    new URL("../src/ui/methods/rayleighLesson.ts", import.meta.url), "utf-8");
 
-  it("renders the lesson in the no-data branch too", () => {
-    //  THE DEFECT THIS PINS, found by opening the page: the empty state
-    //  returned the knobs and an apology and nothing else, so the
-    //  explanation vanished exactly when there was no diagram to explain.
-    //  A reader whose browser cannot run the engine must still be able to
-    //  learn the method.
-    const early = SRC.indexOf("No drawable pot yet");
-    const main = SRC.indexOf("Drag the clock and watch the stages slide");
-    expect(early).toBeGreaterThan(0);
-    expect(main).toBeGreaterThan(early);
-    const emptyBranch = SRC.slice(early, main);
-    for (const n of [1, 2, 3, 4])
-      expect(emptyBranch, `step ${n} is missing from the empty state`)
-        .toContain(`{lessonStep(${n})}`);
-    expect(emptyBranch).toContain("RAYLEIGH_LIMITS.map");
+  it("draws every step through the one LessonDocument, whatever the state of the run", () => {
+    //  THE DEFECT THIS PINS, found by opening the page: an empty state that
+    //  returned the knobs and an apology made the explanation vanish exactly
+    //  when there was no diagram.  The chapter has one return, and the
+    //  figure's own states (waiting, refused, unservable) live inside the bench.
+    expect((SRC.match(/<LessonDocument\b/g) ?? []).length).toBe(1);
+    expect((SRC.match(/\n  return </g) ?? []).length).toBe(1);
+    for (const n of [1, 2, 3, 4, 5, 6])
+      expect(SRC, `step ${n} has no section`).toMatch(
+        new RegExp(`section\\("[a-z-]+", ${n}\\b|\\{ kind: "step", n: ${n} \\}`));
+    expect(SRC).toContain("limits: RAYLEIGH_LIMITS");
+    expect(SRC).toContain('form: "handbook"');
   });
 
-  it("has ONE renderer for the steps, not one per branch", () => {
-    //  Two copies would be two homes for one page, and they would drift.
-    expect((SRC.match(/const lessonStep = /g) ?? []).length).toBe(1);
-  });
-
-  it("scrolls, and the rail is gone from both branches", () => {
-    expect(SRC).toContain('overflowY: "auto"');
+  it("scrolls through the shared document, and the rail is gone", () => {
     expect(SRC).not.toContain("MethodSetupRail");
+    expect(SRC).not.toContain("lessonPredict");
+  });
+
+  it("addresses the reader nowhere in its strings", () => {
+    for (const src of [SRC, LESSON]) {
+      const lit = [...src.matchAll(/"((?:[^"\\\n]|\\.)*)"|`([^`]*)`/g)]
+        .map((m) => m[1] ?? m[2] ?? "").join("\n");
+      expect(lit).not.toMatch(/\b(you|your|yours|yourself)\b/i);
+    }
   });
 });

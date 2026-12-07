@@ -93,7 +93,8 @@ License
 \*---------------------------------------------------------------------------*/
 
 import { useCallback, useMemo, useState } from "react";
-import { lessonStepper, LessonReferences, TexText } from "./lessonStep.js";
+import { TexText } from "./lessonStep.js";
+import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import {
   Alert, Badge, Box, Group, Loader, ScrollArea, SegmentedControl, Stack, Text,
   Title, Tooltip,
@@ -104,14 +105,15 @@ import type { JsonDict } from "../../dict/json.js";
 import { useMethodRun, type ScalarOverride } from "../../case/methodRun.js";
 import { useStore } from "../../state/store.js";
 import { KnobSlider, PanelNote } from "./knobPanel.js";
-import { COLUMN_CONTROL_LIMITS, COLUMN_CONTROL_QUIZ, COLUMN_CONTROL_STEPS } from "./columnControlLesson.js";
-import { LessonQuiz } from "./lessonQuiz.js";
+import {
+  COLUMN_CONTROL_LIMITS, COLUMN_CONTROL_OPENING, COLUMN_CONTROL_QUIZ, COLUMN_CONTROL_STEPS,
+} from "./columnControlLesson.js";
 import {
   conflictPairs, heuristicsForStructure, heuristicsForTopic,
   readHeuristicsCatalogue, stanceOn,
   type ControlLoop, type ControlStructure, type Heuristic,
 } from "./columnControlRecords.js";
-import { OriginMark } from "./origin.js";
+import { OriginMark, type EngineRun } from "./origin.js";
 
 // ---- The engine surface this tool reads -------------------------------------
 // The COLUMN PAIR is the contract, never a unit or a case name: a distillation
@@ -476,11 +478,11 @@ export function qualityLoopFor(
 // ---- The provenance line ----------------------------------------------------
 
 const PROVENANCE =
-  `Runs tutorials/${COLUMN_CONTROL_WITNESS} twice with your parameters, in `
-  + "your browser (choupoSolve WASM): once as declared, once with the "
-  + "manipulated variable moved.  Every temperature is the column's own "
-  + "published stage profile; this file takes differences of them and draws "
-  + "the result.";
+  `The chapter case ${COLUMN_CONTROL_WITNESS} is solved twice by choupoSolve `
+  + "in the browser: once as declared and once with the manipulated variable "
+  + "moved.  Every temperature is the column's own published stage profile; "
+  + "the differences between stages and between the two runs are taken in this "
+  + "chapter's arithmetic.";
 
 // ---- View geometry: where an instrument sits on the section -----------------
 //
@@ -799,13 +801,13 @@ function ColumnSection(
             fill={WARN}>
             a {sectionOf(sensorStage, feedStage) === "strippingTray"
               ? "stripping tray, below the feed" : "rectifying tray, above the feed"}
-            {" "}— see the note below
+            {" "}— see the notes under the figure
           </text>
         )}
         {sensorLoop === null && (
           <text x={244} y={FH - 8} fontSize={10} fill={WARN}>
             the chosen handle is not free for composition in this structure —
-            see the note below
+            see the notes under the figure
           </text>
         )}
         {/* A loop this table cannot place IS reported, not skipped.  The
@@ -968,7 +970,7 @@ function HeuristicCard(
         )}
         <Badge size="xs" variant="outline" tt="none"
           color={cited ? "blue" : "orange"}>
-          {cited ? "cited" : "Choupo's own guide (signed)"}
+          {cited ? "cited" : "Choupo Design Guide (signed)"}
         </Badge>
         <Tooltip withArrow multiline w={430} label={h.source.verificationNote}>
           <Badge size="xs" variant="light" tt="none"
@@ -979,7 +981,7 @@ function HeuristicCard(
             {h.source.verification === "checkedCopy" ? "checked copy"
               : h.source.verification === "searchIndexQuotation"
                 ? "citation not opened"
-                : "UNVERIFIED — general knowledge"}
+                : "unverified (general knowledge)"}
           </Badge>
         </Tooltip>
       </Group>
@@ -1003,6 +1005,36 @@ function HeuristicCard(
   );
 }
 
+// ---- Worked examples ---------------------------------------------------------
+
+const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 6 } as const;
+const MONO = { size: "xs", ff: "monospace" } as const;
+
+/** A worked example: headed "Example n", standing in the text where its quantity is defined. */
+function Example({ n, title, children }: { n: number; title: string; children: React.ReactNode }): JSX.Element {
+  return (
+    <Box p="xs" data-example={n} style={CARD}>
+      <Title order={5}>Example {n}. {title}</Title>
+      <Stack gap={6} mt={4}>{children}</Stack>
+    </Box>
+  );
+}
+
+/** Fixed decimals, or a dash while the run is not there. */
+const fx = (v: number | null | undefined, d: number): string =>
+  typeof v === "number" && Number.isFinite(v) ? v.toFixed(d) : "—";
+
+/** The valve a structure puts a named loop on, or the empty string. */
+function valveOf(structure: ControlStructure | null, controlled: string): string {
+  return structure?.loops.find((l) => l.controlled === controlled)?.manipulates ?? "";
+}
+
+/** The letter a valve name is written as in the naming convention. */
+const VALVE_LETTER: { [valve: string]: string } = {
+  reflux: "L", boilup: "V", distillate: "D", bottoms: "B", condenserDuty: "condenser duty",
+};
+const letterOf = (valve: string): string => VALVE_LETTER[valve] ?? (valve || "—");
+
 // ---- The tool ---------------------------------------------------------------
 
 export function ColumnControlTool(): JSX.Element {
@@ -1022,7 +1054,7 @@ export function ColumnControlTool(): JSX.Element {
     setKnobs((s) => ({ ...s, [id]: v }));
   }, []);
 
-  // Source: the self-fed classroom witness (DEFAULT) vs the app's current run.
+  // Source: the chapter case solved here (DEFAULT) vs the app's current run.
   const appFeed = useMemo(
     () => findColumnFeeds(appResult?.profiles, appResult?.kpis)[0] ?? null,
     [appResult]);
@@ -1055,9 +1087,9 @@ export function ColumnControlTool(): JSX.Element {
         ?? null),
     [src, pertRun.result]);
 
-  //  What stage 1 is.  The classroom witness declares no condenser block, so
-  //  it runs the engine's default TOTAL condenser (stage 1 = the top tray);
-  //  the current run is read from the case's own flowsheetDict.
+  //  What stage 1 is.  The chapter case declares no condenser block, so it
+  //  runs the engine's default TOTAL condenser (stage 1 = the top tray); the
+  //  current run is read from the case's own flowsheetDict.
   const condenser: CondenserType = src === "current" && feed
     ? condenserTypeOf(appFiles?.flowsheet, feed.unit) : "total";
 
@@ -1069,7 +1101,7 @@ export function ColumnControlTool(): JSX.Element {
     const Tp = pertFeed?.profile.columns[T_COLUMN];
     const sens = Tp ? sensitivityMetric(T, Tp, relStep, condenser) : [];
     return {
-      unit: feed.unit, T, nStages: T.length, slope, sens,
+      unit: feed.unit, T, Tp: Tp ?? null, nStages: T.length, slope, sens,
       slopePick: pickStage(slope), sensPick: pickStage(sens),
       crossings: signChanges(sens),
       drum: drumStreams(feed.kpis),
@@ -1084,11 +1116,11 @@ export function ColumnControlTool(): JSX.Element {
 
   const controls = (
     <>
-      <OriginMark of="assumption" note="the structure, the handle and the column values you set" />
+      <OriginMark of="assumption" note="the structure, the handle and the column values set on this chart" />
       {showToggle && (
         <SegmentedControl size="xs" value={src} fullWidth
           onChange={(v) => setSource(v === "current" ? "current" : "classroom")}
-          data={[{ label: "Classroom", value: "classroom" },
+          data={[{ label: "Chapter case", value: "classroom" },
             { label: "Current run", value: "current" }]} />
       )}
       <Box>
@@ -1110,7 +1142,7 @@ export function ColumnControlTool(): JSX.Element {
       </Box>
       <Box>
         <Text size="xs" c="dimmed" mb={2}>
-          manipulated variable the temperature loop will use
+          manipulated variable of the temperature loop
         </Text>
         <SegmentedControl size="xs" value={handle} fullWidth
           onChange={(v) => setHandle(v as Handle)}
@@ -1126,7 +1158,7 @@ export function ColumnControlTool(): JSX.Element {
             <Group gap={6} wrap="nowrap" align="center">
               <Loader size="xs" />
               <Text size="xs" c="dimmed">
-                two solves — the base column and the perturbed one
+                two solves: the base column and the perturbed one
               </Text>
             </Group>
           )}
@@ -1137,17 +1169,16 @@ export function ColumnControlTool(): JSX.Element {
           <KnobSlider
             knob={{ id: "step", label: "perturbation for the sensitivity",
               min: 0.25, max: 5, step: 0.25, unit: "% of the handle",
-              why: "the sensitivity criterion is a finite difference, so it has "
-                + "a step size; move it and watch the selected stage stay put "
-                + "while the magnitude drifts — that is what tells you the "
-                + "answer is not an artefact of the step" }}
+              why: "the sensitivity criterion is a finite difference with a "
+                + "step size; a selected stage that changes with the step "
+                + "marks a pick that depends on the step" }}
             value={stepPct} onChange={setStepPct} showWhy />
           <PanelNote>{PROVENANCE}</PanelNote>
         </>
       )}
       {src === "current" && (
         <PanelNote>
-          Reading the app&apos;s current run. Only the slope criterion is
+          The app&apos;s current run is read.  Only the slope criterion is
           available on it: the sensitivity criterion needs a second solve with
           the manipulated variable moved, and a finished run is one operating
           point.
@@ -1170,7 +1201,7 @@ export function ColumnControlTool(): JSX.Element {
       {catalogue.refusals.length > 0 && (
         <Alert color="orange" variant="light" m={12}
           title={`${catalogue.refusals.length} heuristic record(s) could not `
-            + "be read, and each is named rather than dropped"}>
+            + "be read; each is named below"}>
           {catalogue.refusals.map((r) => (
             <Text key={r} size="xs" ff="monospace">{r}</Text>
           ))}
@@ -1179,88 +1210,29 @@ export function ColumnControlTool(): JSX.Element {
     </>
   );
 
-
-  /*  ONE renderer for the lesson, above BOTH returns: the page that has a
-   *  structure catalogue and the page that could not read one show the same
-   *  steps.  A sibling tool once shipped the explanation only in the branch
-   *  that HAD a drawing, so it vanished exactly when there was nothing to
-   *  explain -- that is the shape this avoids. */
-  const lessonStep = lessonStepper(COLUMN_CONTROL_STEPS);
-
-  const lessonHead = (
-    <Box>
-      <Title order={3}>
-        Controlling a column: five valves, and why the choice is yours
-      </Title>
-      <Text size="sm" c="dimmed" mt={4}>
-        The first of these pages that does not build you an answer.  Every
-        structure below is defensible; what is worth learning is how to choose
-        between them, and what the choice depends on.
-      </Text>
-    </Box>
-  );
-
-  const lessonLimits = (
-    <Box>
-      <Title order={5}>What this does not model</Title>
-      <Box mt={4} style={{ display: "grid", columnGap: 16, rowGap: 6,
-        gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))" }}>
-        {COLUMN_CONTROL_LIMITS.map((l) => (
-          <Text key={l.id} size="xs" c="dimmed">
-            <b>{l.title}</b> {l.body}
-          </Text>
-        ))}
-      </Box>
-    </Box>
-  );
-
-  if (!structure) {
-    return (
-      <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-        <Stack gap="md" style={{ maxWidth: 940, margin: "0 auto" }}>
-          {lessonHead}
-          {alerts}
-          {[1, 2, 3].map(lessonStep)}
-          <Box>
-            <Text size="sm" c="dimmed">
-              No control structure could be read from
-              data/standards/heuristics/ — the drawing is declared there, and
-              this tool draws nothing it cannot read.  The refusals above name
-              every record that could not be used; the lesson below is
-              unaffected, because the count and the convention are not
-              heuristics.
-            </Text>
-          </Box>
-          <Stack gap={8} style={{ maxWidth: 280 }}>{controls}</Stack>
-          {[4, 5].map(lessonStep)}
-          {lessonLimits}
-        </Stack>
-      </Box>
-    );
-  }
-
-  const rules = heuristicsForStructure(catalogue, structure.name);
+  const rules = structure ? heuristicsForStructure(catalogue, structure.name) : [];
   const trayRules = heuristicsForTopic(catalogue, "traySelection");
-  const conflicts = conflictPairs(catalogue, structure.name);
+  const conflicts = structure ? conflictPairs(catalogue, structure.name) : [];
 
   const chips = (
     <Group gap="sm" wrap="wrap" align="center">
-      <Tooltip withArrow multiline w={430} label={structure.summary}>
-        <Badge variant="light" color="grape" tt="none"
-          styles={{ root: { cursor: "help" } }}>
-          {structure.label}
-        </Badge>
-      </Tooltip>
+      {structure && (
+        <Tooltip withArrow multiline w={430} label={structure.summary}>
+          <Badge variant="light" color="grape" tt="none"
+            styles={{ root: { cursor: "help" } }}>
+            {structure.label}
+          </Badge>
+        </Tooltip>
+      )}
       <Tooltip withArrow multiline w={440}
         label={"The largest |T(n+1) − T(n)| over the stages that are trays "
           + (condenser === "partial"
             ? "(stage 1 is the partial condenser and the last stage the "
               + "reboiler, so neither can carry a tray thermocouple).  "
-            : "(with the default total condenser stage 1 is the top tray — "
-              + "the condenser is not a stage — and the last stage is the "
+            : "(with the default total condenser stage 1 is the top tray, "
+              + "the condenser is not a stage, and the last stage is the "
               + "reboiler, which carries no tray thermocouple).  ")
-          + "Read off one solved "
-          + "profile — the criterion a student can apply with a ruler."}>
+          + "Read off one solved profile."}>
         <Badge variant="light" color="cyan" tt="none"
           styles={{ root: { cursor: "help" } }}>
           slope picks {view0?.slopePick
@@ -1271,9 +1243,9 @@ export function ColumnControlTool(): JSX.Element {
       </Tooltip>
       <Tooltip withArrow multiline w={440}
         label={"The largest |ΔT| per 1 % move of the manipulated variable, "
-          + "from a second solve of the same column.  This is the number a "
-          + "published table cannot give you: it belongs to this column at "
-          + "these settings with this handle."}>
+          + "from a second solve of the same column.  A published table cannot "
+          + "give this number: it belongs to this column at these settings "
+          + "with this handle."}>
         <Badge variant="light" color="violet" tt="none"
           styles={{ root: { cursor: "help" } }}>
           sensitivity picks {view0?.sensPick
@@ -1286,17 +1258,16 @@ export function ColumnControlTool(): JSX.Element {
       </Tooltip>
       {view0?.drum && (
         <Tooltip withArrow multiline w={450}
-          label={"Choupo's Design Guide says to hold a level with the larger "
+          label={"Choupo's Design Guide holds a level with the larger "
             + "stream leaving that drum, and both streams are on this run's "
-            + "KPI row (L_rect and D, or R and D), so the rule has a number here: "
-            + `L/D = ${fmt(view0.drum.ratio, 4)}.  What the rule does not `
-            + "ship is a threshold — the published forms disagree about "
-            + "where 'larger' starts to matter, none could be pinned to a "
-            + "checked page, and so this chip says which is larger and stops "
-            + "there."}>
+            + "KPI row (L_rect and D, or R and D): "
+            + `L/D = ${fmt(view0.drum.ratio, 4)}.  The rule ships no `
+            + "threshold: the published forms differ on where 'larger' starts "
+            + "to matter, none could be pinned to a checked page, and the chip "
+            + "states which stream is larger and nothing more."}>
           <Badge variant="light" color="orange" tt="none"
             styles={{ root: { cursor: "help" } }}>
-            leaving the drum: L/D = {fmt(view0.drum.ratio, 4)} — the{" "}
+            leaving the drum: L/D = {fmt(view0.drum.ratio, 4)}, the{" "}
             {view0.drum.larger === "reflux" ? "reflux" : "distillate"} is the
             {" "}larger stream
           </Badge>
@@ -1308,188 +1279,360 @@ export function ColumnControlTool(): JSX.Element {
             ? "green" : "orange"}>
           {view0.slopePick.stage === view0.sensPick.stage
             ? "the two criteria agree"
-            : `the two criteria disagree — ${view0.slopePick.stage} against `
-              + `${view0.sensPick.stage}`}
+            : `the two criteria differ: stage ${view0.slopePick.stage} and `
+              + `stage ${view0.sensPick.stage}`}
         </Badge>
       )}
     </Group>
   );
 
-  return (
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-      <Stack gap="md" style={{ maxWidth: 940, margin: "0 auto" }}>
-
-        {lessonHead}
-        {alerts}
-
-        {lessonStep(1)}
-
-        {/* The column comes second (DEV.md 4c C277): the question, a solved
-            column to wire, then steps 2-3 naming what the student just did. */}
-        <Box>
-          <Title order={5}>Now wire one of them onto a solved column</Title>
-          <Text size="sm" mt={4}>
-            <b>Cross-section</b> draws the structure you select as a P&amp;ID
-            over a steady column: every valve, every instrument bubble, and a
-            dashed signal line from each measurement to the valve it drives.
-            Change the structure and watch the lines move — that is the whole
-            selection, made visible.  <b>Tray selection</b> puts the engine&apos;s
-            own stage-temperature profile beside the two criteria of step 4 and
-            marks the tray each one picks.  <b>Cited heuristics</b> shows what
-            published authorities said about the structure on screen, including
-            where two of them disagree.  Nothing on any of the three is scored
-            or ranked.
-          </Text>
-        </Box>
-
-        <OriginMark of={["engine", "page", "reference"]} note="the tray temperatures are two runs of the witness in this browser (choupoSolve); the slopes and the run-to-run differences are taken on this page; the heuristics are their cited authors'" />
-        {chips}
-
-        <Box style={{ display: "grid", gap: 14,
-          gridTemplateColumns: "minmax(200px, 240px) 1fr" }}>
-          <Stack gap={8}>{controls}</Stack>
-          <Box style={{ minWidth: 0, height: 500, display: "flex",
-            flexDirection: "column" }}>
-            {view === "section" ? (
-              <ColumnSection structure={structure}
-                nStages={view0?.nStages ?? 15} feedStage={feedStage}
-                sensorStage={sensorStage} sensorCriterion={sensorCriterion}
-                sensorLoop={sensorLoop} condenser={condenser}
-                busyOverlay={src === "classroom" && busy} />
-            ) : view === "tray" ? (
-              view0 ? (
-                <TrayChart T={view0.T} slope={view0.slope} sens={view0.sens}
-                  slopePick={view0.slopePick} sensPick={view0.sensPick}
-                  handle={handle} condenser={condenser}
-                  busyOverlay={src === "classroom" && busy} />
-              ) : (
-                <Box style={{ flex: 1, display: "flex", alignItems: "center",
-                  justifyContent: "center", padding: 12 }}>
-                  {busy ? <Loader size="sm" /> : (
-                    <Text size="sm" c="dimmed" ta="center" maw={520}>
-                      No column profile yet — the diagnostic activates when a
-                      solved unit publishes a per-stage profile whose axis is{" "}
-                      <b>{STAGE_COLUMN}</b> and which carries a{" "}
-                      <b>{T_COLUMN}</b> column, which is what a{" "}
-                      <code>distillationColumn</code> emits.
-                    </Text>
-                  )}
-                </Box>
-              )
-            ) : (
-              <ScrollArea style={{ flex: 1, minHeight: 0 }} type="auto">
-                <Box p={12}>
-                  <Text size="xs" c="dimmed" mb={8}>
-                    What the authorities say about <b>{structure.label}</b>.
-                    Where two disagree, both are shown with the conditions each
-                    assumed; nothing here is scored, weighted or reconciled.
-                  </Text>
-                  {rules.length === 0 && (
-                    <Text size="sm" c="dimmed" mb={12}>
-                      No record in the catalogue takes a stance on this
-                      structure. That is an absence of evidence, not a verdict —
-                      silence is not a neutral opinion, and this tool does not
-                      manufacture one.
-                    </Text>
-                  )}
-                  {rules.map((h) => (
-                    <HeuristicCard key={h.file} h={h}
-                      structure={structure.name} />
-                  ))}
-                  {conflicts.map(([a, b]) => (
-                    <Alert key={`${a.name}|${b.name}`} color="orange"
-                      variant="light" mb={12}
-                      title="Two authorities disagree here — deliberately not resolved">
-                      <Text size="xs">
-                        <b>{a.source.author} ({a.source.year})</b> {a.claim}
-                      </Text>
-                      <Text size="xs" mt={4}>
-                        <b>{b.source.author} ({b.source.year})</b> {b.claim}
-                      </Text>
-                      <Text size="xs" mt={6} c="dimmed">
-                        Read the two <i>Asserted for</i> lines above: the
-                        conditions are not the same, and which of them is yours
-                        is the judgement this tool exists to hand back to you
-                        rather than make.
-                      </Text>
-                    </Alert>
-                  ))}
-                  <Text size="xs" c="dimmed" mt={16} mb={6}
-                    style={{ fontWeight: 600 }}>
-                    On choosing the tray
-                  </Text>
-                  {trayRules.map((h) => (
-                    <HeuristicCard key={`t${h.file}`} h={h}
-                      structure={structure.name} />
-                  ))}
-                </Box>
-              </ScrollArea>
-            )}
-          </Box>
-        </Box>
-
-        {/* What this file computes, it declares (the standing EduTools rule). */}
-        <Box>
-          {sensorLoop === null && (
-            <Text size="xs" c="red">
-              In {structure.name}, {HANDLE_TEXT[handle].label} is not free for
-              composition — it is spent on{" "}
-              {structure.loops.find((l) => l.manipulates === handle)?.controlled
-                ?? "an inventory"}. The sensitivity above is a valid
-              perturbation of this column, but no loop in this structure would
-              use it; the structure that frees this handle is the one to switch
-              to.
-            </Text>
-          )}
-          {view0 && view0.crossings.length > 0 && (
-            <Text size="xs" c="dimmed">
-              The response to {HANDLE_TEXT[handle].label} changes sign between
-              stage {view0.crossings[0]!.below} and{" "}
-              {view0.crossings[0]!.above}: a sensor there has almost no gain,
-              whatever the profile looks like. The slope criterion cannot see
-              this, because it never asks the handle a question.
-            </Text>
-          )}
-          {view0 && sensorLoop !== null && sensorStage !== null
-            && (sensorLoop.measuredAt === "rectifyingTray"
-              || sensorLoop.measuredAt === "strippingTray")
-            && sectionOf(sensorStage, feedStage) !== sensorLoop.measuredAt && (
-            <Text size="xs" c="dimmed">
-              Stage {sensorStage} is a{" "}
-              {sectionOf(sensorStage, feedStage) === "strippingTray"
-                ? "stripping tray, at or below the feed"
-                : "rectifying tray, above the feed"}{" "}
-              (stage {feedStage}), yet it carries the sensor of the{" "}
-              {sensorLoop.measuredAt === "rectifyingTray" ? "top" : "bottom"}
-              {" "}loop. The criterion ranks every tray in either section, and
-              this handle&apos;s largest response sits there; whether a loop
-              should measure in the other section is the question the cited
-              same-end heuristic answers (Cited heuristics view).
-            </Text>
-          )}
-          <Text size="xs" c="dimmed">
-            Every temperature above is the column&apos;s own published stage
-            profile; this file takes a difference between adjacent stages, and a
-            difference between two engine runs, and draws them. It computes no
-            relative gain — the engine publishes no gain matrix — and it shows
-            no transient: a level that moves is an accumulation term, the engine
-            has no dynamic column, and a fabricated response would teach a
-            specific wrong thing with confidence.
-          </Text>
-        </Box>
-
-        {lessonStep(2)}
-        {lessonStep(3)}
-        {lessonStep(4)}
-        {lessonStep(5)}
-
-        {lessonLimits}
-
-        <LessonQuiz title="Check your understanding" questions={COLUMN_CONTROL_QUIZ}
-          lesson={COLUMN_CONTROL_STEPS} />
-
-        <LessonReferences tool="column-control" />
-      </Stack>
+  const figure = !structure && view === "section" ? (
+    <Box style={{ flex: 1, display: "flex", alignItems: "center",
+      justifyContent: "center", padding: 12 }}>
+      <Text size="sm" c="dimmed" ta="center" maw={520}>
+        No control structure could be read from data/standards/heuristics/.
+        The drawing is declared there, and the alert above names every record
+        that could not be used.  The sections below are unaffected, because
+        the count and the convention are not heuristics.
+      </Text>
     </Box>
+  ) : view === "section" && structure ? (
+    <ColumnSection structure={structure}
+      nStages={view0?.nStages ?? 15} feedStage={feedStage}
+      sensorStage={sensorStage} sensorCriterion={sensorCriterion}
+      sensorLoop={sensorLoop} condenser={condenser}
+      busyOverlay={src === "classroom" && busy} />
+  ) : view === "tray" ? (
+    view0 ? (
+      <TrayChart T={view0.T} slope={view0.slope} sens={view0.sens}
+        slopePick={view0.slopePick} sensPick={view0.sensPick}
+        handle={handle} condenser={condenser}
+        busyOverlay={src === "classroom" && busy} />
+    ) : (
+      <Box style={{ flex: 1, display: "flex", alignItems: "center",
+        justifyContent: "center", padding: 12 }}>
+        {busy ? <Loader size="sm" /> : (
+          <Text size="sm" c="dimmed" ta="center" maw={520}>
+            The diagnostic needs a solved unit that publishes a per-stage
+            profile whose axis is <b>{STAGE_COLUMN}</b> and which carries a{" "}
+            <b>{T_COLUMN}</b> column, as a <code>distillationColumn</code>{" "}
+            does.
+          </Text>
+        )}
+      </Box>
+    )
+  ) : (
+    <ScrollArea style={{ flex: 1, minHeight: 0 }} type="auto">
+      <Box p={12}>
+        <Text size="xs" c="dimmed" mb={8}>
+          What the authorities assert about <b>{structure?.label ?? "the structure"}</b>.
+          Where two disagree, both are shown with the conditions each
+          assumed; nothing here is scored, weighted or reconciled.
+        </Text>
+        {rules.length === 0 && (
+          <Text size="sm" c="dimmed" mb={12}>
+            No record of the catalogue takes a stance on this structure; the
+            absence of a stance is not a verdict.
+          </Text>
+        )}
+        {structure && rules.map((h) => (
+          <HeuristicCard key={h.file} h={h} structure={structure.name} />
+        ))}
+        {structure && conflicts.map(([a, b]) => (
+          <Alert key={`${a.name}|${b.name}`} color="orange"
+            variant="light" mb={12}
+            title="Two authorities disagree here; the chapter does not resolve it">
+            <Text size="xs">
+              <b>{a.source.author} ({a.source.year})</b> {a.claim}
+            </Text>
+            <Text size="xs" mt={4}>
+              <b>{b.source.author} ({b.source.year})</b> {b.claim}
+            </Text>
+            <Text size="xs" mt={6} c="dimmed">
+              The conditions asserted by the two (the <i>Asserted for</i> lines
+              above) differ.  Applying either claim to a column requires
+              comparing that column with those conditions; the chapter assigns
+              no weight to either.
+            </Text>
+          </Alert>
+        ))}
+        <Text size="xs" c="dimmed" mt={16} mb={6} style={{ fontWeight: 600 }}>
+          On the choice of the tray
+        </Text>
+        {structure && trayRules.map((h) => (
+          <HeuristicCard key={`t${h.file}`} h={h} structure={structure.name} />
+        ))}
+      </Box>
+    </ScrollArea>
   );
+
+  // ---- The run behind every example --------------------------------------------
+  const run: EngineRun = {
+    mode: "live", case: src === "classroom" ? COLUMN_CONTROL_WITNESS : "the run open in the workbench",
+    busy: src === "classroom" && busy,
+    responds: ["the column values of the chart", "the manipulated variable", "the perturbation"],
+    runKey: src === "classroom" ? `${baseKey}|${pertKey}` : `run:${view0?.unit ?? ""}`,
+  };
+  const marks = (arithmetic: string) => (
+    <>
+      <OriginMark of={["engine", "assumption"]} run={run}
+        set={["the column values of the chart", "the manipulated variable", "the perturbation"]} />
+      <OriginMark of="page" arithmetic={arithmetic} />
+    </>
+  );
+  const pending = (
+    <Text size="sm" c="dimmed" data-example-pending="">
+      The numbers of this example are read from the engine&apos;s run and appear when it has finished.
+    </Text>
+  );
+
+  const nTray = view0 ? trayRange(view0.nStages, condenser) : null;
+  const slopeAt = view0?.slopePick ? view0.slopePick.stage : null;
+  const sensAt = view0?.sensPick ? view0.sensPick.stage : null;
+  const handleLabel = HANDLE_TEXT[handle].label;
+
+  // ---- Example 1: the valves left by the inventories ---------------------------
+  const nInventory = structure?.loops.filter((l) => l.kind === "inventory").length ?? 0;
+  const exampleCount = (
+    <Example n={1} title="Valves left for composition in the structure of the chart">
+      {structure ? (
+        <>
+          <OriginMark of={["page", "reference"]}
+            arithmetic="5 valves − the inventory loops of the structure's record"
+            note="the wiring is the catalogue record of the structure; the subtraction is this chapter's" />
+          <Text {...MONO}>
+            inventory loops of {structure.name}: {nInventory} (pressure on {letterOf(valveOf(structure, "pressure"))},
+            drum level on {letterOf(valveOf(structure, "condenserLevel"))}, sump level on {letterOf(valveOf(structure, "reboilerLevel"))})
+          </Text>
+          <Text {...MONO}>
+            valves left: 5 − {nInventory} = {5 - nInventory}
+            {" "}({structure.freeForComposition.map(letterOf).join(", ")} free for composition)
+          </Text>
+          {structure.loops.some((l) => l.kind === "fixedFlow") && (
+            <Text size="xs" c="dimmed">
+              One of the remaining valves is held on a fixed flow
+              ({structure.loops.filter((l) => l.kind === "fixedFlow")
+                .map((l) => letterOf(l.manipulates)).join(", ")}),
+              so a single composition loop is closed.
+            </Text>
+          )}
+        </>
+      ) : (
+        <Text size="sm" c="dimmed">The structure records could not be read.</Text>
+      )}
+    </Example>
+  );
+
+  // ---- Example 2: the row of the naming table ----------------------------------
+  const exampleName = (
+    <Example n={2} title="Naming of the structure of the chart">
+      {structure ? (
+        <>
+          <OriginMark of={["page", "reference"]}
+            arithmetic="the row of the naming table, read from the structure's record"
+            note="the catalogue record of the structure" />
+          <Text {...MONO}>
+            {structure.name}: free {structure.freeForComposition.map(letterOf).join(", ")};
+            drum level on {letterOf(valveOf(structure, "condenserLevel"))};
+            sump level on {letterOf(valveOf(structure, "reboilerLevel"))}
+          </Text>
+          <Text size="xs" c="dimmed">{structure.summary}</Text>
+        </>
+      ) : (
+        <Text size="sm" c="dimmed">The structure records could not be read.</Text>
+      )}
+    </Example>
+  );
+
+  // ---- Example 3: the loop the chosen handle drives ----------------------------
+  const exampleLoops = (
+    <Example n={3} title="Temperature loops of the structure and the chosen handle">
+      {structure ? (
+        <>
+          <OriginMark of={["page", "reference"]}
+            arithmetic="the quality loops of the structure's record against the handle of the chart"
+            note="the catalogue record of the structure" />
+          {structure.loops.filter((l) => l.kind === "quality").map((l) => (
+            <Text key={l.controlled} {...MONO}>
+              {l.measuredAt === "rectifyingTray" ? "T_top" : "T_bot"} ← {letterOf(l.manipulates)}
+              {l.ratioWith ? ` as the ratio ${letterOf(l.manipulates)}/${letterOf(l.ratioWith)}` : ""}
+            </Text>
+          ))}
+          <Text size="xs">
+            {sensorLoop
+              ? <>The handle of the chart, {handleLabel}, drives the {sensorLoop.measuredAt === "rectifyingTray" ? "top" : "bottom"} temperature loop of {structure.name}.</>
+              : <>The handle of the chart, {handleLabel}, is held on {structure.loops.find((l) => l.manipulates === handle)?.controlled ?? "an inventory"} in {structure.name}, and no temperature loop of this structure uses it.</>}
+          </Text>
+        </>
+      ) : (
+        <Text size="sm" c="dimmed">The structure records could not be read.</Text>
+      )}
+    </Example>
+  );
+
+  // ---- Example 4: the slope criterion ------------------------------------------
+  const exampleSlope = (
+    <Example n={4} title="Tray selected by the slope criterion">
+      {marks("|T(n+1) − T(n)| for the adjacent trays, largest value")}
+      {view0 && nTray && slopeAt !== null ? (
+        <>
+          <Text {...MONO}>
+            {view0.nStages} stages; trays {nTray.lo} to {nTray.hi} ({condenser} condenser); pairs {nTray.lo} to {nTray.hi - 1}
+          </Text>
+          <Text {...MONO}>
+            n* = {slopeAt}: T({slopeAt}) = {fx(view0.T[slopeAt - 1], 2)} K, T({slopeAt + 1}) = {fx(view0.T[slopeAt], 2)} K
+          </Text>
+          <Text {...MONO}>
+            |T({slopeAt + 1}) − T({slopeAt})| = {fx(view0.slopePick?.value, 3)} K
+          </Text>
+        </>
+      ) : pending}
+    </Example>
+  );
+
+  // ---- Example 5: the sensitivity criterion ------------------------------------
+  const exampleSens = (
+    <Example n={5} title="Tray selected by the sensitivity criterion">
+      {marks("(T_perturbed − T_base)/(relative step × 100), per 1 % of the handle")}
+      {view0 && sensAt !== null && view0.Tp ? (
+        <>
+          <Text {...MONO}>
+            handle {handleLabel}, step {fx(stepPct, 2)} % of the handle
+          </Text>
+          <Text {...MONO}>
+            n* = {sensAt}: T_base = {fx(view0.T[sensAt - 1], 3)} K, T_perturbed = {fx(view0.Tp[sensAt - 1], 3)} K
+          </Text>
+          <Text {...MONO}>
+            ΔT/Δu = {fx(view0.sensPick?.value, 4)} K per 1 % of the handle
+          </Text>
+          <Text size="xs">
+            {view0.crossings.length > 0
+              ? <>The response changes sign between stage {view0.crossings[0]!.below} and stage {view0.crossings[0]!.above}; a sensor there responds little to the handle.</>
+              : <>The response keeps one sign over the trays of this run.</>}
+            {" "}The slope criterion selects stage {slopeAt ?? "—"} and the sensitivity criterion stage {sensAt}
+            {slopeAt === sensAt ? ": the two agree." : ": the two differ."}
+          </Text>
+        </>
+      ) : src === "current" ? (
+        <Text size="sm" c="dimmed">
+          The current run is one operating point; the sensitivity criterion needs the second solve of the chapter case.
+        </Text>
+      ) : pending}
+    </Example>
+  );
+
+  // ---- Example 6: the streams leaving the drum ---------------------------------
+  const exampleDrum = (
+    <Example n={6} title="Streams leaving the reflux drum">
+      {marks("L = R·D where only R is published; the ratio L/D")}
+      {view0?.drum ? (
+        <>
+          <Text {...MONO}>
+            L = {fx(view0.drum.L, 3)}, D = {fx(view0.drum.D, 3)} (the engine's units; only the ratio is used)
+          </Text>
+          <Text {...MONO}>
+            L/D = {fx(view0.drum.ratio, 4)}: the {view0.drum.larger} is the larger stream
+          </Text>
+          <Text size="xs" c="dimmed">
+            The Design Guide record holds the level with the larger stream leaving the drum and ships no
+            threshold for &quot;larger&quot;.
+          </Text>
+        </>
+      ) : pending}
+    </Example>
+  );
+
+  // ---- The notes under the figure ----------------------------------------------
+  const crossedSection = view0 && sensorLoop !== null && sensorStage !== null
+    && (sensorLoop.measuredAt === "rectifyingTray" || sensorLoop.measuredAt === "strippingTray")
+    && sectionOf(sensorStage, feedStage) !== sensorLoop.measuredAt;
+  const figureNotes = (
+    <Stack gap={4}>
+      <Text size="xs" c="dimmed">
+        <b>Cross-section</b> draws the selected structure as a P&amp;ID over a steady column: every valve, every
+        instrument bubble and a dashed signal line from each measurement to the valve it drives.
+        <b> Tray selection</b> plots the engine&apos;s stage-temperature profile beside the two criteria and
+        marks the tray each one selects.  <b>Cited heuristics</b> lists what published authorities assert about
+        the structure, including where two of them disagree.  Nothing in the three views is scored or ranked.
+      </Text>
+      {structure && sensorLoop === null && (
+        <Text size="xs" c="red">
+          In {structure.name}, {handleLabel} is spent on{" "}
+          {structure.loops.find((l) => l.manipulates === handle)?.controlled ?? "an inventory"}.
+          The sensitivity above is a valid perturbation of this column, and no loop of this structure drives it.
+        </Text>
+      )}
+      {view0 && crossedSection && sensorLoop !== null && sensorStage !== null && (
+        <Text size="xs" c="dimmed">
+          Stage {sensorStage} is a{" "}
+          {sectionOf(sensorStage, feedStage) === "strippingTray"
+            ? "stripping tray, at or below the feed"
+            : "rectifying tray, above the feed"}{" "}
+          (feed stage {feedStage}), and it carries the sensor of the{" "}
+          {sensorLoop.measuredAt === "rectifyingTray" ? "top" : "bottom"} loop.  The criterion ranks every tray
+          of either section, and the largest response of this handle lies there; whether a loop should measure in
+          the other section is the question of the cited same-end heuristic (Cited heuristics view).
+        </Text>
+      )}
+      <Text size="xs" c="dimmed">
+        Every temperature is the column&apos;s own published stage profile; the chapter takes a difference between
+        adjacent stages and a difference between two engine runs.  It computes no relative gain, because the
+        engine publishes no gain matrix, and it shows no transient: a level that moves is an accumulation term and
+        the engine has no dynamic column.
+      </Text>
+    </Stack>
+  );
+
+  const benchCard = (
+    <Stack gap="sm">
+      <OriginMark of={["engine", "page", "reference"]}
+        note="the stage temperatures are two runs of the chapter case in this browser (choupoSolve); the slopes and the run-to-run differences are this chapter's arithmetic; the heuristics are their cited authors'" />
+      {chips}
+      <Box style={{ display: "grid", gap: 14,
+        gridTemplateColumns: "minmax(200px, 240px) 1fr" }}>
+        <Stack gap={8}>{controls}</Stack>
+        <Box style={{ minWidth: 0, height: 500, display: "flex",
+          flexDirection: "column" }}>
+          {figure}
+        </Box>
+      </Box>
+      {figureNotes}
+    </Stack>
+  );
+
+  // ---- The chapter: one section per quantity or method, titled by it ------------
+  const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
+  const titleOf = (n: number): string => COLUMN_CONTROL_STEPS.find((s) => s.n === n)!.title;
+  const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
+    ({ id, title: titleOf(n), pieces: [{ kind: "step", n }, ...after] });
+  const blocks: LessonBlock[] = [
+    //  The figure stands before its own text: its top is on the first screen.
+    { id: "structure-chart", title: titleOf(1),
+      pieces: [bench(benchCard), { kind: "step", n: 1 }, bench(exampleCount)] },
+    section("structures", 2, bench(exampleName)),
+    section("interaction", 3, bench(exampleLoops)),
+    section("tray", 4, bench(exampleSlope), bench(exampleSens)),
+    section("choice", 5, bench(exampleDrum)),
+  ];
+
+  const doc: LessonDoc = {
+    form: "handbook",
+    title: "Distillation column control: structure and instrumentation",
+    question: COLUMN_CONTROL_OPENING,
+    openingNumber: (
+      <Group gap={8} wrap="wrap" align="center" data-opening-number="">
+        <Text size="sm">
+          {view0 && slopeAt !== null
+            ? <>The column of the chart has {view0.nStages} stages; the slope criterion selects stage {slopeAt}
+              {sensAt !== null ? <> and the sensitivity criterion stage {sensAt}</> : null}.</>
+            : <>The stage temperatures of the column of the chart are read from the engine&apos;s run and appear
+              when it has finished.</>}
+        </Text>
+        <OriginMark of="engine" run={run} />
+      </Group>
+    ),
+    steps: COLUMN_CONTROL_STEPS, quiz: COLUMN_CONTROL_QUIZ, limits: COLUMN_CONTROL_LIMITS,
+    blocks,
+  };
+  return <LessonDocument tool="column-control" doc={doc} alerts={alerts} />;
 }

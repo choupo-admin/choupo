@@ -133,13 +133,13 @@ export function BundSection({ bund: b, tanks, state }: {
   const usable = b.wall - b.freeboard;
   const valveX = X(-wallT - 1.1), pipeY = Y(-sumpD * 0.5);
   const alerts: string[] = [];
-  if (state.overtopped > 1e-9) alerts.push(`OVERTOPS ${m(state.overtopped, 2)} m3`);
+  if (state.overtopped > 1e-9) alerts.push(`overtops ${m(state.overtopped, 2)} m3`);
   if (state.drainOpen && state.drained > 1e-9) alerts.push(`drained ${m(state.drained, 2)} m3`);
   return (
     <svg viewBox={`0 0 ${W} ${H}`} style={SVG_STYLE} role="img"
       aria-label={`A section through a bund ${m(b.L, 1)} m long with a ${m(b.wall)} m wall, `
         + `${tanks.length} standing tanks in it, the floor falling ${m(fallE)} m to a sump `
-        + `at the left with a drain valve outside the wall (${state.drainOpen ? "OPEN" : "closed"}); `
+        + `at the left with a drain valve outside the wall (${state.drainOpen ? "open" : "closed"}); `
         + `vertical scale exaggerated ${m(ve, 1)} times. `
         + `${state.title}: the pool stands ${m(e)} m above the sump`
         + `${state.overtopped > 1e-9 ? `, and ${m(state.overtopped, 1)} m3 has gone over the wall` : ""}`
@@ -235,7 +235,7 @@ export function BundSection({ bund: b, tanks, state }: {
         points={`${valveX - 6},${pipeY - 5} ${valveX + 6},${pipeY + 5} ${valveX + 6},${pipeY - 5} ${valveX - 6},${pipeY + 5}`} />
       <Label x={valveX - 4} y={pipeY - 9} anchor="start" size={8}
         fill={state.drainOpen ? HUE_ALERT : INK} weight={state.drainOpen ? 700 : undefined}>
-        {state.drainOpen ? "OPEN" : "closed"}
+        {state.drainOpen ? "open" : "closed"}
       </Label>
       {state.drainOpen && state.drained > 1e-9 && (
         <Arrow x1={valveX - 6} y1={pipeY} x2={valveX - 12} y2={pipeY + 12} color={HUE_ALERT} />

@@ -65,13 +65,15 @@ import {
   APPRAISAL_INPUTS, CAPEX_HISTORY, DEFAULT_APPRAISAL, IVL_REPORT_URLS,
   LOSS_METRICS, OFFTAKE, PUBLISHED_SPREADS, SCENARIO_NOTICE, SOURCES,
   STATUS_WORD, TIMELINE, TORNADO_RANGES, appraise, breakEvenSpread,
-  merchantShareAt, npvCurve, npvSlopeInSpread, offtakeRows, tornadoFigure,
+  annuityFactor, downsideCases, lineThrough, merchantShareAt, npvCurve,
+  npvSlopeInSpread, offtakeRows, publishedComparison, pvCapitalTerms,
+  tornadoFigure,
   type Appraisal, type Status,
 } from "../src/ui/methods/sinesPta.js";
 import {
   SINES_CHECKLIST, SINES_INSTITUTIONAL_NOTE, SINES_LIMITS, SINES_MARKET_QUOTES,
-  SINES_PURPOSE, SINES_RISKS, SINES_SCOPE, SINES_STEPS, SINES_TITLE,
-  type Quote,
+  SINES_OPENING, SINES_QUIZ, SINES_RISKS, SINES_SCOPE, SINES_STEPS,
+  SINES_TITLE, type Quote,
 } from "../src/ui/methods/sinesPtaLesson.js";
 import { SinesPtaTool } from "../src/ui/methods/SinesPtaTool.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
@@ -160,7 +162,7 @@ describe("the appraisal against closed forms", () => {
     const sp = fig.bars.find((b) => b.input === "spread S")!;
     expect(sp.npvLow).toBeCloseTo(appraise({ ...DEFAULT_APPRAISAL, spread: 87 }).npv * 1e6, 3);
     expect(sp.npvHigh).toBeCloseTo(appraise({ ...DEFAULT_APPRAISAL, spread: 231 }).npv * 1e6, 3);
-    expect(fig.caveat).toContain("NOT an uncertainty analysis");
+    expect(fig.caveat).toContain("not an uncertainty analysis");
   });
 
   it("every input has a status and a basis; the documented defaults are the record's", () => {
@@ -204,28 +206,28 @@ describe("what the prose computes is computed from the data", () => {
     expect(merchantShareAt(630, 450)).toBeCloseTo(0.286, 3);
     expect(appraise(DEFAULT_APPRAISAL).merchantShare).toBeCloseTo(0.286, 3);
     expect(DEFAULT_APPRAISAL.capacity * DEFAULT_APPRAISAL.utilisation).toBeCloseTo(630, 9);
-    const d = SINES_STEPS.find((s) => s.n === 4)!.derivation!;
+    const d = SINES_STEPS.find((s) => s.n === 3)!.derivation!;
     const eqs = d.map((x) => x.eq).join(" ");
     for (const v of ["0.357", "0.329", "0.286", "630"]) expect(eqs).toContain(v);
     expect(d.map((x) => x.step).join(" ")).toContain("630 kt");
     expect(OFFTAKE.ptaPerPet * OFFTAKE.petCapacity).toBeCloseTo(476, 9);
-    expect(stepBody(4)).toContain("0.85 × 560 = 476");
-    expect(stepBody(4)).toContain("35.7 %");
+    expect(stepBody(3)).toContain("0.85 × 560 = 476");
+    expect(stepBody(3)).toContain("35.7 %");
     //  Emphasis capital lowered (DEV.md 4c C277); the claim is unchanged.
-    expect(stepBody(4)).toContain("maximum, not a guaranteed purchase");
-    expect(stepBody(4)).toContain("not the whole commercial risk");
+    expect(stepBody(3)).toContain("maximum, not a guaranteed purchase");
+    expect(stepBody(3)).toContain("not the whole commercial risk");
   });
 
   it("the capital cost of step 3: seven statements, kept with their perimeters, no ratio", () => {
     expect(CAPEX_HISTORY.length).toBe(7);
-    expect(stepBody(3)).toContain("stated seven times");
+    expect(stepBody(2)).toContain("stated seven times");
     const lo = Math.min(...CAPEX_HISTORY.map((c) => c.value));
     const hi = Math.max(...CAPEX_HISTORY.map((c) => c.value));
     expect([lo, hi]).toEqual([360, 462.056]);
-    expect(stepBody(3)).toContain("draws no ratio");
+    expect(stepBody(2)).toContain("draws no ratio");
     for (const c of CAPEX_HISTORY) expect(c.perimeter.length).toBeGreaterThan(10);
     //  the conclusion is attributed to the inquiry report
-    expect(stepBody(3)).toContain("is the inquiry report's");
+    expect(stepBody(2)).toContain("is the inquiry report's");
   });
 
   it("step 7's 'more than twice the Asian one in every year from 2014 to 2017'", () => {
@@ -262,9 +264,9 @@ describe("every number the page tabulates says what it is", () => {
     for (const r of rows) expect(STATUSES, r.source).toContain(r.status);
     for (const inp of APPRAISAL_INPUTS) expect(STATUSES).toContain(inp.status);
   });
-  it("an own calculation cites this page, and a documented row cites a document", () => {
+  it("an own calculation cites this chapter, and a documented row cites a document", () => {
     for (const r of rows) {
-      if (r.status === "calculation") expect(r.source).toContain("this page");
+      if (r.status === "calculation") expect(r.source).toContain("this chapter");
       else expect(r.source).toMatch(/CPI-2019|EY-final|LSB-201[24]|IVL-|EC-2007|USITC-4604/);
     }
   });
@@ -340,7 +342,7 @@ describe("the page", () => {
   it("renders every step, the tables and the limits, with no NaN", () => {
     expect(text).toContain(SINES_TITLE);
     for (const s of SINES_STEPS) expect(text).toContain(s.title);
-    expect(html).toContain("These figures overlap.");
+    expect(html).toContain("These figures overlap and are not added.");
     expect(html).toContain("break-even spread s*");
     for (const l of SINES_LIMITS) expect(text).toContain(l.title);
     for (const c of SINES_CHECKLIST.slice(0, 3)) expect(text).toContain(c.slice(0, 30));
@@ -348,8 +350,8 @@ describe("the page", () => {
     expect(html).not.toMatch(/NaN|undefined|Infinity/);
   });
 
-  it("states its purpose, its scope and the institutional note", () => {
-    expect(text).toContain(prose(SINES_PURPOSE));
+  it("states its summary, its scope and the institutional note", () => {
+    expect(SINES_OPENING.length).toBeGreaterThan(400);
     expect(text).toContain(prose(SINES_SCOPE));
     expect(text).toContain(prose(SINES_INSTITUTIONAL_NOTE));
   });
@@ -357,7 +359,7 @@ describe("the page", () => {
   it("puts the teaching-scenario notice beside the results, not only at the end", () => {
     const start = html.indexOf('data-testid="sines-results"');
     expect(start).toBeGreaterThan(0);
-    const box = html.slice(start, html.indexOf("The inputs", start));
+    const box = html.slice(start, html.indexOf("Inputs of the appraisal", start));
     expect(box).toContain('data-testid="scenario-notice"');
     expect(box.replace(/<[^>]+>/g, "")).toContain(
       "Illustrative teaching scenario — not an estimate of the historical project");
@@ -367,7 +369,7 @@ describe("the page", () => {
     expect(box).toContain("break-even spread s*");
     expect(box).toContain('data-status="calculation"');
     //  and the inputs it refers to are BELOW it
-    expect(html.indexOf("The inputs")).toBeGreaterThan(start);
+    expect(html.indexOf("Inputs of the appraisal")).toBeGreaterThan(start);
     expect(html.indexOf(APPRAISAL_INPUTS[0]!.label)).toBeGreaterThan(start);
   });
 
@@ -427,12 +429,131 @@ describe("the registry", () => {
   it("is live on the design & economics shelf, with its dispatch", () => {
     const t = METHOD_TOOLS.find((m) => m.id === "sines-pta");
     expect(t?.status).toBe("live");
-    expect(t?.kind).toBe("notes");
-    expect(t?.label).toBe(SINES_TITLE);
+      expect(t?.label).toBe(SINES_TITLE);
     expect(t?.discipline).toBe("Process design & economics");
     expect(t?.theory).toBe("ch:economics");
     expect(tree("gui/src/ui/MethodsWorkspace.tsx"))
       .toContain('tool === "sines-pta" ? <SinesPtaTool />');
     expect(tree("docs/theoryGuide.tex")).toContain("\\label{ch:economics}");
+  });
+});
+
+describe("the relations the sections write out", () => {
+  const a = DEFAULT_APPRAISAL;
+  it("the present value of the capital is the sum of its discounted parts", () => {
+    const t = pvCapitalTerms(a);
+    expect(t.length).toBe(a.constructionYears);
+    expect(t.reduce((s, x) => s + x.pv, 0)).toBeCloseTo(appraise(a).pvCapex, 12);
+    //  the problem "perimeter": 425 in two equal parts at 8 %
+    const p = pvCapitalTerms({ ...a, capex: 425, constructionYears: 2, discountRate: 0.08 });
+    expect(p.reduce((s, x) => s + x.pv, 0)).toBeCloseTo(378.944, 3);
+    expect(425 + 12 + 97).toBe(534);
+    expect(425 / 1.08 ** 2).toBeCloseTo(364.369, 3);
+  });
+
+  it("the annuity factor, and the problem 'npv-annuity'", () => {
+    expect(annuityFactor(0.08, 15)).toBeCloseTo(8.5595, 4);
+    expect(annuityFactor(0, 15)).toBe(15);
+    const npv = (-300 + 40 * annuityFactor(0.08, 15)) / 1.08;
+    expect(npv).toBeCloseTo(39.24, 2);
+    expect(-300 + 40 * annuityFactor(0.08, 15)).toBeCloseTo(42.38, 2);
+    //  and the appraisal agrees with the closed form on its own inputs
+    const q: Appraisal = { ...a, constructionYears: 1, delayYears: 0, capex: 300,
+      firstYearUtilisation: 0.9, utilisation: 0.9, captive: 0, merchantDiscount: 0,
+      spread: 60 + 1e3 * 1.3 * 40 / 630 + 0, conversionCost: 60, fixedCost: 0,
+      capacity: 700, discountRate: 0.08, life: 15 };
+    // CF = 1e-3 * 630 * (s - c_v) / X, here chosen to equal 40 M EUR/yr
+    expect(appraise(q).years[0]!.cashFlow).toBeCloseTo(40, 6);
+    expect(appraise(q).npv).toBeCloseTo(npv, 6);
+  });
+
+  it("lineThrough: the zero of a line, and the problems 'breakeven' and 'regional-spread'", () => {
+    const l = lineThrough(120, -180, 200, 60);
+    expect(l.slope).toBeCloseTo(3, 12);
+    expect(l.root).toBeCloseTo(180, 12);
+    expect((120 + 200) / 2).toBe(160);
+    expect(2.4 * (87 - 150)).toBeCloseTo(-151.2, 9);
+    expect(2.4 * (231 - 150)).toBeCloseTo(194.4, 9);
+  });
+
+  it("the downside cases are the appraisal with one input moved", () => {
+    const c = downsideCases(a);
+    expect(c[0]!.npv).toBeCloseTo(appraise(a).npv, 12);
+    expect(c[1]!.npv).toBeCloseTo(appraise({ ...a, captiveStopsAfter: 2 }).npv, 12);
+    expect(c[2]!.breakEven).toBeCloseTo(breakEvenSpread({ ...a, delayYears: 2 }), 12);
+    expect(c[3]!.npv).toBeCloseTo(appraise({ ...a, spread: 87 }).npv, 12);
+    for (const x of c.slice(1)) expect(x.npv).toBeLessThan(c[0]!.npv + 1e-9);
+  });
+
+  it("the published spreads set beside the break-even: gap and NPV from the line", () => {
+    const s = breakEvenSpread(a), b = npvSlopeInSpread(a);
+    const rows = publishedComparison(a);
+    expect(rows.length).toBe(PUBLISHED_SPREADS.length
+      + PUBLISHED_SPREADS.filter((r) => r.west !== null).length);
+    for (const r of rows) {
+      expect(r.gap).toBeCloseTo(s - r.spread, 9);
+      expect(r.npv).toBeCloseTo(-b * r.gap, 6);
+    }
+  });
+
+  it("the problems: the answers are the arithmetic of their data", () => {
+    expect((880 - 650) - 60).toBe(170);
+    expect(170 * 630 / 1e3).toBeCloseTo(107.1, 9);
+    expect(1 - 450 / 630).toBeCloseTo(0.286, 3);
+    expect(1 - 470 / 630).toBeCloseTo(0.254, 3);
+    //  a captive volume of 450 kt/yr that becomes merchant costs d on each tonne
+    const base = { ...a, captiveStopsAfter: 0 };
+    const stop = { ...a, captiveStopsAfter: 1, firstYearUtilisation: a.utilisation };
+    const dCF = appraise(base).years[3]!.cashFlow - appraise(stop).years[3]!.cashFlow;
+    expect(dCF).toBeCloseTo(1e-3 * 450 * a.merchantDiscount / a.usdPerEur, 9);
+    expect(dCF).toBeCloseTo(10.38, 2);
+    for (const q of SINES_QUIZ) {
+      expect(q.q.trim().endsWith("?"), q.id).toBe(true);
+      expect(q.options[q.correct], q.id).toBeTruthy();
+    }
+    expect(new Set(SINES_QUIZ.map((q) => q.correct)).size).toBeGreaterThan(2);
+    expect(["spread", "perimeter", "breakeven", "regional-spread"]
+      .every((id) => SINES_QUIZ.some((q) => q.id === id))).toBe(true);
+  });
+});
+
+describe("the chapter's register", () => {
+  const html = renderToStaticMarkup(createElement(MantineProvider, null,
+    createElement(SinesPtaTool)));
+  const text = html.replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'")
+    .replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/\s+/g, " ");
+  const cited = new Set(["(Check your understanding)"]);
+
+  it("never addresses the reader: no second person in the rendered chapter", () => {
+    const hits = [...text.matchAll(/\b(you|your|yours|yourself)\b/gi)].map((m) => m[0]);
+    expect(hits).toEqual([]);
+    void cited;
+  });
+
+  it("names its page nowhere but in an origin mark", () => {
+    //  "at the page given" names a page of a document, which is allowed
+    //  the shared references block says "What this page quotes" (lessonStep.tsx, not this chapter's)
+    const own = text.replace(/What this page quotes/g, "");
+    const m = own.match(/.{40}(\bthis page\b|\bthe page (asks|draws|reads|evaluates|states|shows)\b).{40}/i);
+    expect(m ? m[0] : null).toBeNull();
+  });
+
+  it("draws the engine example with its stand-in label and the file of the engine", () => {
+    expect(text).toContain("Example 6. NPV against the selling price in the engine's cash flow");
+    expect(text).toContain("src/postProcessing/EconomicsPass.cpp");
+    expect(text).toContain("In the engine:");
+    for (const n of [1, 2, 3, 4, 5, 6, 7, 8]) expect(text).toContain(`Example ${n}.`);
+  });
+
+  it("is a handbook chapter, with problems and no lead or anchor", () => {
+    expect(html).not.toContain("data-lesson-lead");
+    expect(text).toContain("Problems");
+    expect(text).toContain("Limits and sources");
+  });
+
+  it("the figure comes before the first section's text", () => {
+    expect(html.indexOf('data-testid="sines-appraisal"'))
+      .toBeLessThan(html.indexOf("The cash flow of each year") > 0 ? html.indexOf("Example 1.") : 1e9);
+    expect(html.indexOf('data-testid="sines-results"')).toBeGreaterThan(0);
   });
 });

@@ -13,13 +13,13 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  The deep dive split out of "What is a temperature?" on 2026-08-29.  Most of
-  these pins moved here WITH the material they pin: the gas-thermometer
-  witness and its knob, the Z-scan reader, ITS-90's fixed points, the
-  platinum question, and Chang's four circles.  New here, and load-bearing:
-  the Newton-iteration analogy stays DELETED (ruled, not trimmed), and the
-  page must keep pointing its circle-mappings at the pages where the numbers
-  now live.
+  The chapter "Thermometer validation and the temperature scale", in handbook
+  form (2026-12-06).  The pins that carried over: the gas-thermometer witness
+  and its knob, the Z-scan reader, ITS-90's fixed points, the platinum
+  question, Chang's four circles, and the deleted Newton-iteration analogy.
+  New: the extrapolation to zero pressure, the shared-reference example, the
+  range of the platinum resistance thermometer, the handbook form and the
+  absence of any address to the reader in the text of either file.
 \*---------------------------------------------------------------------------*/
 
 import { describe, expect, it } from "vitest";
@@ -30,10 +30,13 @@ import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import { readFileSync } from "node:fs";
 
 import {
-  CHANG_CIRCLES, CHANG_CITATION, ITS90_ABOVE_WATER, ITS90_TOP_K,
-  T_PT_MELT_C, T_PT_MELT_K, TEMPERATURE_WITNESS,
-  readZScan, worstDeparturePct,
+  CHANG_CIRCLES, CHANG_CITATION, ITS90_ABOVE_WATER, ITS90_TOP_K, SPRT_LO_K,
+  T_PT_MELT_C, T_PT_MELT_K, TEMPERATURE_WITNESS, prtRange, readZScan,
+  sharedReference, worstDeparturePct, worstReadingErrorK, zeroPressureReading,
 } from "../src/ui/methods/ThermometerTrustTool.js";
+import {
+  THERMOMETER_LIMITS, THERMOMETER_OPENING, THERMOMETER_QUIZ, THERMOMETER_STEPS,
+} from "../src/ui/methods/thermometerTrustLesson.js";
 import { texParses } from "../src/ui/methods/lessonTex.js";
 import { T_HOT_K, T_SILVER_K, T_SUBJECT_K }
   from "../src/ui/methods/WhatIsTemperatureTool.js";
@@ -43,16 +46,22 @@ const PROPS = "system/propsDict";
 const SRC = readFileSync(
   new URL("../src/ui/methods/ThermometerTrustTool.tsx", import.meta.url),
   "utf-8");
+const LESSON_SRC = readFileSync(
+  new URL("../src/ui/methods/thermometerTrustLesson.ts", import.meta.url),
+  "utf-8");
 
 const prose = (src: string): string => src.replace(/\s+/g, " ");
-
-const SPRT_LO_K = 13.8033;   //  ITS-90: triple point of equilibrium hydrogen
-const SPRT_HI_K = 1234.93;   //  ITS-90: freezing point of silver
+/** The chapter's text as a reader meets it: the steps, the limits, the problems and the opening. */
+const TEXT = prose([
+  THERMOMETER_OPENING,
+  ...THERMOMETER_STEPS.map((s) => `${s.title} ${s.body} ${s.note ?? ""}`),
+  ...THERMOMETER_LIMITS.map((l) => `${l.title} ${l.body}`),
+].join(" "));
 
 describe("the registry entry", () => {
-  it("is live, is of the notes kind, and names its three tests", () => {
+  it("is live, is of the notes kind, and names its tests", () => {
     const e = METHOD_TOOLS.find((m) => m.id === "thermometer-trust");
-    expect(e, "the deep dive left the registry").toBeTruthy();
+    expect(e, "the chapter left the registry").toBeTruthy();
     expect(e!.kind).toBe("notes");
     expect(e!.status).toBe("live");
     for (const k of ["comparability", "convergence"]) {
@@ -64,26 +73,23 @@ describe("the registry entry", () => {
 describe("the witness reaches the browser", () => {
   it("is in the bundled corpus, with the dict the knob rewrites", () => {
     const t = tutorialByName(TEMPERATURE_WITNESS);
-    expect(t, `${TEMPERATURE_WITNESS} is not bundled — the tool would draw `
-      + "an empty plot and report no error").toBeTruthy();
+    expect(t, `${TEMPERATURE_WITNESS} is not bundled`).toBeTruthy();
     expect(Object.keys(t!.files.rawFiles ?? {})).toContain(PROPS);
   });
 
-  it("runs choupoProps on a propertyScan1D that writes the CSV the tool reads", () => {
+  it("runs choupoProps on a propertyScan1D that writes the CSV the chapter reads", () => {
     const props = tutorialByName(TEMPERATURE_WITNESS)!.files.rawFiles![PROPS]!;
     expect(props).toContain("propertyScan1D");
     expect(props).toContain("gasThermometer.csv");
     expect(props).toContain("Z");
   });
 
-  it("scans at the temperature the main page is about", () => {
-    //  The two pages must be talking about the same state: the deep dive's
-    //  plot annotates itself with the main page's subject temperature.
+  it("scans at the temperature the chapter \"Temperature\" is about", () => {
     const props = tutorialByName(TEMPERATURE_WITNESS)!.files.rawFiles![PROPS]!;
     expect(props).toContain(`${T_SUBJECT_K} K`);
   });
 
-  it("the pressure knob rewrites a key that is there, exactly once", () => {
+  it("the pressure control rewrites a key that is there, exactly once", () => {
     const props = tutorialByName(TEMPERATURE_WITNESS)!.files.rawFiles![PROPS]!;
     const out = applyScalarOverride(props,
       { file: PROPS, key: "to", value: 2e7, occurrence: 1 });
@@ -114,6 +120,38 @@ describe("the readings, over the engine's own CSV", () => {
   it("has no departure to report when there are no rows", () => {
     expect(worstDeparturePct([])).toBeNull();
   });
+
+  it("gives the reading error in kelvin as (Z - 1) T, signed", () => {
+    expect(worstReadingErrorK([{ P: 1, Z: 1.02 }, { P: 2, Z: 0.97 }], 500)).toBeCloseTo(-15, 9);
+    expect(worstReadingErrorK([{ P: 1, Z: 1.02 }], 500)).toBeCloseTo(10, 9);
+    expect(worstReadingErrorK([], 500)).toBeNull();
+  });
+});
+
+describe("the extrapolation to zero pressure", () => {
+  it("recovers T from readings that are exactly linear in P", () => {
+    const T = 500;
+    const rows = [0, 1, 2, 3, 4].map((k) => ({ P: 1e6 * k + 1000, Z: 1 + 4e-9 * (1e6 * k + 1000) }));
+    const f = zeroPressureReading(rows, T)!;
+    expect(f.Z0).toBeCloseTo(1, 12);
+    expect(f.T_fit).toBeCloseTo(T, 9);
+    expect(f.slope_K_per_Pa).toBeCloseTo(T * 4e-9, 15);
+  });
+
+  it("refuses fewer than two rows and a scan at one pressure", () => {
+    expect(zeroPressureReading([], 500)).toBeNull();
+    expect(zeroPressureReading([{ P: 1, Z: 1 }], 500)).toBeNull();
+    expect(zeroPressureReading([{ P: 1, Z: 1 }, { P: 1, Z: 1.1 }], 500)).toBeNull();
+  });
+});
+
+describe("comparability and a shared error", () => {
+  it("shows the spread of the individual errors and not the common one", () => {
+    const r = sharedReference(500, 0.4, [0.01, -0.01]);
+    expect(r.spread).toBeCloseTo(0.02, 12);
+    expect(r.meanOffset).toBeCloseTo(0.4, 12);
+    expect(r.readings[0]).toBeCloseTo(500.41, 12);
+  });
 });
 
 describe("ITS-90's own ladder, and where it ends", () => {
@@ -128,10 +166,7 @@ describe("ITS-90's own ladder, and where it ends", () => {
     for (const f of ITS90_ABOVE_WATER) expect(f.T).toBeGreaterThan(273.16);
   });
 
-  it("agrees with the main page about the silver point", () => {
-    //  T_SILVER_K on the main page and the silver row here are the SAME
-    //  physical claim in two files; this is the one test that may hold both,
-    //  so they cannot drift apart silently.
+  it("agrees with the chapter \"Temperature\" about the silver point", () => {
     const ag = ITS90_ABOVE_WATER.find((f) => f.what.startsWith("silver"))!;
     expect(ag.T).toBeCloseTo(T_SILVER_K, 6);
   });
@@ -142,53 +177,55 @@ describe("ITS-90's own ladder, and where it ends", () => {
     expect(T_PT_MELT_K - ITS90_TOP_K).toBeGreaterThan(500);
   });
 
-  it("the silver point sits below both temperatures the pages argue about", () => {
-    const ag = ITS90_ABOVE_WATER.find((f) => f.what.startsWith("silver"))!;
-    expect(ag.T).toBeLessThan(T_HOT_K);
-    expect(ag.T).toBeLessThan(T_PT_MELT_K);
+  it("the silver point lies below both temperatures the chapters argue about", () => {
+    expect(T_SILVER_K).toBeLessThan(T_HOT_K);
+    expect(T_SILVER_K).toBeLessThan(T_PT_MELT_K);
   });
 
-  it("does not call gallium a freezing point while its own table says melting", () => {
+  it("calls gallium a melting point where its own table says melting", () => {
     expect(ITS90_ABOVE_WATER[0]!.what).toContain("melting");
-    expect(prose(SRC)).toContain("melting and freezing points of metals");
+    expect(TEXT).toContain("melting and freezing points of metals");
   });
 });
 
 describe("the platinum resistance thermometer's real range", () => {
   it("keeps the cold end inside the instrument that covers it", () => {
-    //  The worst error the old page carried: claiming 20 K escapes the SPRT
-    //  when the SPRT runs from 13.8033 K.  The pin holds the SUBSTANTIVE
-    //  claim, not the absolute: on 2026-08-31 an audit noted that "does not
-    //  escape AT ALL" is false of helium refrigeration, which is real
-    //  process engineering below 13.8 K, so the page was softened to
-    //  "essentially" and told the reader what lies below.  Pinning the
-    //  absolute would have re-installed the overclaim.
-    expect(prose(SRC)).not.toContain("outside the platinum resistor");
-    expect(prose(SRC)).toContain("The cold end essentially does not escape");
-    expect(prose(SRC)).toContain("liquid hydrogen at 20.39 K sits above");
-    //  and the exception is named rather than swallowed
-    expect(prose(SRC)).toContain("helium refrigeration");
+    //  The substantive claim is held, not the absolute: "does not escape at
+    //  all" is false of helium refrigeration, which is real process
+    //  engineering below 13.8 K, and the text names the exception.
+    expect(TEXT).not.toContain("outside the platinum resistor");
+    expect(TEXT).toContain("The cold end essentially stays inside it");
+    expect(TEXT).toContain("liquid hydrogen at 20.39 K lies above 13.8033 K");
+    expect(TEXT).toContain("Helium refrigeration lies below the interval");
+  });
+
+  it("classifies temperatures against the interval", () => {
+    expect(SPRT_LO_K).toBe(13.8033);
+    expect(prtRange(20.39)).toBe("inside");
+    expect(prtRange(10)).toBe("below");
+    expect(prtRange(T_HOT_K)).toBe("above");
+    expect(prtRange(T_SILVER_K)).toBe("inside");
   });
 
   it("states the instrument bounds as numbers, so a claim can be checked", () => {
-    expect(SRC).toContain(String(SPRT_LO_K));
-    expect(SRC).toContain(String(SPRT_HI_K));
+    expect(TEXT).toContain("13.8033");
+    expect(TEXT).toContain("1234.93");
   });
 
   it("says the instrument ranges overlap rather than abut", () => {
-    expect(prose(SRC)).toContain("overlap");
-    expect(SRC).toContain("24.5561");
+    expect(TEXT).toContain("overlap");
+    expect(TEXT).toContain("24.5561");
   });
 });
 
 describe("platinum's last digit, held to the evidence", () => {
   it("does not declare it decorative, and asks for the budget instead", () => {
-    expect(prose(SRC)).not.toContain("is decoration");
-    expect(prose(SRC)).toContain("budget");
+    expect(TEXT).not.toContain("is decoration");
+    expect(TEXT).toContain("uncertainty budget");
   });
 
   it("marks the fixed-point values as declared, with their citation", () => {
-    expect(prose(SRC)).toContain("Declared, not computed");
+    expect(prose(SRC)).toContain("declared, not read back here");
     expect(SRC).toContain("Preston-Thomas");
   });
 });
@@ -198,14 +235,12 @@ describe("Chang's four circles, each with its way out", () => {
     expect(CHANG_CIRCLES).toHaveLength(4);
     expect(CHANG_CIRCLES.map((c) => c.ch)).toEqual([1, 2, 3, 4]);
     for (const c of CHANG_CIRCLES) {
-      expect(c.circle.length, `circle ${c.ch} has no circularity`)
-        .toBeGreaterThan(80);
-      expect(c.escape.length, `circle ${c.ch} has no way out`)
-        .toBeGreaterThan(60);
+      expect(c.circle.length, `circle ${c.ch} has no circularity`).toBeGreaterThan(80);
+      expect(c.escape.length, `circle ${c.ch} has no way out`).toBeGreaterThan(60);
     }
   });
 
-  it("names the four escapes the book actually reports", () => {
+  it("names the four escapes the book reports", () => {
     const all = CHANG_CIRCLES.map((c) => c.escape).join(" ").toLowerCase();
     for (const key of ["spiral", "comparability", "convergence", "iteration"]) {
       expect(all, `the escape "${key}" went missing`).toContain(key);
@@ -219,79 +254,103 @@ describe("Chang's four circles, each with its way out", () => {
     expect(SRC.match(/Oxford University Press/g) ?? []).toHaveLength(1);
   });
 
-  it("says the compression is severe and points at the book", () => {
-    expect(SRC).toContain("Read the book.");
+  it("says the compression is severe and the history Chang's", () => {
+    expect(TEXT).toContain("a compression of four chapters");
+    expect(TEXT).toContain("is his");
   });
 
-  it("maps its circles onto the pages where the numbers now live", () => {
-    //  The circles earn their place by being about THIS simulator: the water
-    //  and glycerol evidence lives on the property-trust page and the
-    //  mapping must send the reader there, not claim the numbers are here.
-    expect(prose(SRC)).toContain("When a property database lies to you");
-    expect(prose(SRC)).toContain("0.70 K");
-    expect(prose(SRC)).toContain("factor-of-19");
+  it("maps its circles onto the chapter on property data by subject, with no number typed", () => {
+    expect(TEXT).toContain("chapter on consistency of property data");
+    expect(TEXT).not.toContain("0.70 K");
+    expect(TEXT).not.toContain("factor-of-19");
   });
 });
 
 describe("what the ruling deleted stays deleted", () => {
   it("carries no Newton-iteration analogy", () => {
-    //  Ruled out, not trimmed: a numerical initial guess and Chang's
-    //  epistemic iteration are not the same thing.  "epistemic iteration"
-    //  itself STAYS (it is Chang's term, quoted as his); what must never
-    //  return is the equation of the two.
-    expect(SRC).not.toContain("Newton iteration");
-    expect(SRC).not.toContain("Circle 4 is every solver");
+    for (const s of [SRC, LESSON_SRC]) {
+      expect(s).not.toContain("Newton iteration");
+      expect(s).not.toContain("Circle 4 is every solver");
+    }
   });
 });
 
-describe("the absolutes an external review caught (2026-09-28)", () => {
-  const BODY = SRC.slice(SRC.indexOf("export function ThermometerTrustTool"));
-
+describe("the absolutes an external review caught (2026-09-28), held in the handbook text", () => {
   it("platinum: no prohibition, a demand for source and budget", () => {
-    expect(prose(BODY)).not.toContain("cannot say it to a tenth of a degree");
-    expect(prose(SRC)).not.toContain("cannot carry the precision");
-    expect(prose(BODY)).toContain("says nothing, by itself, about how good the measurement is");
-    expect(prose(BODY)).toContain("uncertainty budget");
+    expect(TEXT).not.toContain("cannot say it to a tenth of a degree");
+    expect(TEXT).not.toContain("cannot carry the precision");
+    expect(TEXT).toContain("states nothing, by itself, about how good the measurement is");
+    expect(TEXT).toContain("uncertainty budget");
   });
 
   it("defining the scale is not the same as sensors existing", () => {
-    expect(prose(BODY)).not.toContain("where nothing can be touched");
-    expect(prose(BODY)).not.toContain("there is no RESISTOR");
-    expect(prose(BODY)).toContain("These are the instruments that <em>define</em> the scale");
-    expect(prose(BODY)).toContain("platinum–rhodium thermocouples");
+    expect(TEXT).not.toContain("where nothing can be touched");
+    expect(TEXT).not.toContain("there is no RESISTOR");
+    expect(TEXT).toContain("These are the instruments that define the scale");
+    expect(TEXT).toContain("platinum-rhodium thermocouples");
   });
 
   it("Z = 1 at a finite pressure is a coincidence, not ideality", () => {
-    expect(prose(BODY)).not.toContain("leaves 1 the moment the pressure is real");
-    expect(prose(BODY)).toContain("that coincidence at one state does not make it ideal");
+    expect(TEXT).not.toContain("leaves 1 the moment the pressure is real");
+    expect(TEXT).toContain("which does not make it ideal at that state");
   });
 
-  it("T_reading = Z T is the IDEALISED thermometer, said so", () => {
-    expect(SRC).toContain("T_{\\mathrm{reading}} = Z\\,T");
-    expect(prose(BODY)).toContain("That is a simplification, stated as one");
-    expect(prose(BODY)).toContain("pressure <em>ratios</em> against a reference state");
+  it("T_reading = Z T is the idealised thermometer, said so", () => {
+    expect(LESSON_SRC).toContain("T_{\\mathrm{reading}} &= \\frac{P\\,v}{R} = Z\\,T");
+    expect(TEXT).toContain("A real gas thermometer is not this idealised one");
+    expect(TEXT).toContain("pressure ratios against a reference state");
   });
 
   it("Chang's synthesis is labelled as his reading", () => {
-    expect(prose(BODY)).toContain("his reading in the philosophy of science, not a settled fact of metrology");
+    expect(TEXT).toContain("Chang's reading in the philosophy of science and not a settled fact of metrology");
   });
 
   it("comparability's limit: agreement under a shared error", () => {
-    expect(prose(BODY)).toContain("Agreement is evidence of <em>consistency</em>");
-    expect(prose(BODY)).toContain("it cannot catch an error they all share");
+    expect(TEXT).toContain("Agreement is therefore evidence of consistency");
+    expect(TEXT).toContain("the shared error remains");
   });
 
   it("the DECLINED re-layering stays declined: no second home for traceability", () => {
-    //  Repeatability, calibration and traceability are the main page's
-    //  (What is a temperature?, part B).  This is the epistemology deep dive.
-    expect(BODY).not.toContain('letter="A"');
-    expect(BODY).not.toContain("<strong>repeatability</strong>");
+    expect(SRC).not.toContain('letter="A"');
+    expect(SRC).not.toContain("<strong>repeatability</strong>");
   });
 
   it("sets its variables and equations as mathematics, and every one parses", () => {
-    const tex = [...SRC.matchAll(/(?:<M t|src)="([^"]+)"/g)].map((m) => m[1]!);
+    const tex: string[] = [];
+    for (const s of THERMOMETER_STEPS) {
+      if (s.formula) tex.push(s.formula);
+      for (const d of s.derivation ?? []) if (d.eq) tex.push(d.eq);
+      for (const w of s.where ?? []) tex.push(w.sym);
+    }
     expect(tex.length).toBeGreaterThan(8);
     for (const t of tex) expect(texParses(t), `does not parse: ${t}`).toBe(true);
-    expect(SRC).not.toContain("T = P·v / R");
+    for (const t of [...SRC.matchAll(/<M t="([^"]+)"/g)].map((m) => m[1]!))
+      expect(texParses(t), `does not parse: ${t}`).toBe(true);
+  });
+});
+
+describe("the handbook form", () => {
+  it("the problems point back to sections that exist", () => {
+    const ns = new Set(THERMOMETER_STEPS.map((s) => s.n));
+    for (const q of THERMOMETER_QUIZ) for (const n of q.steps) expect(ns.has(n), q.id).toBe(true);
+    expect(THERMOMETER_QUIZ.map((q) => q.id)).toEqual(
+      ["ideal-limit", "platinum-melting", "which-end-leaves", "shared-error"]);
+  });
+
+  it("draws through LessonDocument in handbook form, with no prediction gate", () => {
+    expect(SRC).toContain('form: "handbook"');
+    expect(SRC).toContain("<LessonDocument");
+    expect(SRC).not.toContain("LessonPredict");
+    expect(SRC).not.toContain("data-waits-for-prediction");
+  });
+
+  it("addresses the reader nowhere: no second person, no coaching imperative", () => {
+    const strip = (s: string): string => s.slice(s.indexOf("\\*---------------------------------------------------------------------------*/") + 1);
+    for (const s of [strip(SRC), strip(LESSON_SRC)]) {
+      const lit = [...s.matchAll(/"([^"\n]*)"/g)].map((m) => m[1]!).join(" ")
+        + " " + [...s.matchAll(/>([^<>{}\n]+)</g)].map((m) => m[1]!).join(" ");
+      expect(lit).not.toMatch(/\b(you|your|yourself)\b/i);
+      expect(lit).not.toMatch(/\b(try|notice|watch|imagine|drag)\b/i);
+    }
   });
 });

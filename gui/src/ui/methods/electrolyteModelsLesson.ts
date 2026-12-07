@@ -13,19 +13,18 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  The "Choosing an electrolyte activity model" lesson, as DATA.
+  Activity models for aqueous electrolytes, as a handbook chapter (C535
+  rollout, step 6): the Debye-Hueckel limiting law every model contains, and
+  what Davies, Pitzer and eNRTL add to it, each as the engine evaluates it;
+  the same salt under each model against a critically evaluated table; the
+  difference as an osmotic pressure; the choice of a model by the solution's
+  composition; the catalogue's pair records.
 
-  The question a student arrives with: I have a solution with salts; which
-  activity model should I declare, and what do I lose with the others?  The
-  page answers it in six steps -- the term every model shares, what each one
-  adds, the same salt under each against a measured table, the consequence
-  as a design number (an osmotic pressure), the choice as four questions, and
-  what happens when the catalogue lacks a pair.
-
-  Every equation written here is the one the engine runs, and the source it
-  is read from is named beside it; gui/tests/electrolyteModels.test.ts holds
-  each cited line to the text it is cited for.  Every number on the page
-  about a model's accuracy comes from the engine run the page makes; none is
+  Sources read for this chapter: the engine's own kernels (the files named in
+  each "In the engine" note), and the printed forms the earlier version of
+  this lesson cited: Pitzer and Mayorga (1973), Pitzer and Kim (1974),
+  Plummer and Busenberg (1982), Chen and Evans (1986).  Every number about a
+  model's accuracy comes from the engine run the chapter makes; none is
   written in this file.
 \*---------------------------------------------------------------------------*/
 
@@ -54,38 +53,62 @@ export const EM_CITATIONS: readonly { file: string; line: number; contains: stri
   { file: "src/propertyOps/ElectrolyteFit.H", line: 70, contains: "heldOut { every N; offset k; }" },
 ];
 
+/** The opening paragraph of the chapter: its summary. */
+export const EM_OPENING =
+  "The activity coefficient of an ion in water is below one at every "
+  + "concentration, because the Coulomb field of the ion orders its "
+  + "surroundings; the Debye-Hückel limiting law gives that effect exactly "
+  + "as the solution becomes infinitely dilute, and every model for "
+  + "electrolytes contains it as its first term. Davies adds a correction "
+  + "that depends on the charges alone, Pitzer adds a virial expansion "
+  + "whose coefficients are fitted to each salt, and eNRTL adds a local "
+  + "composition term fitted to each salt and solvent. This chapter sets "
+  + "the three beside critically evaluated activity and osmotic "
+  + "coefficients of NaCl, KCl, CaCl\\(_2\\) and Na\\(_2\\)SO\\(_4\\) at 25 °C, "
+  + "converts the difference into an osmotic pressure, and states which "
+  + "model the composition of a solution calls for.";
+
 export const EM_STEPS: readonly LessonStep[] = [
   {
     n: 1,
-    title: "Every model starts from the same term: an ion is never ideal, even dilute",
-    body: "An ion carries a charge, and a charge orders the solution around "
-      + "it: ions of the opposite sign gather a little closer, ions of the "
-      + "same sign stay a little further away.  That ionic atmosphere lowers "
-      + "the ion's energy, so its activity is lower than its molality -- and "
-      + "the effect does not vanish at the dilutions where a neutral solute "
-      + "is already ideal, because the electric field reaches far.  Debye "
-      + "and Hückel worked out the limit for very dilute solutions in 1923.  "
-      + "Every model on this page -- Davies, Pitzer, eNRTL -- contains that "
-      + "limit as its first term, and they differ only in what they add to "
-      + "it.  The panel below draws the limit ALONE against the measured "
-      + "table of the salt you pick.",
+    title: "Debye-Hückel limiting law",
+    body: "A charged ion orders the solution around it: ions of the opposite "
+      + "sign gather closer, ions of the same sign are displaced. This ionic "
+      + "atmosphere lowers the energy of the ion, so its activity is lower "
+      + "than its molality. A Coulomb field is long-ranged, and the effect "
+      + "persists at dilutions where a neutral solute is already ideal. "
+      + "Debye and Hückel (1923) derived the limit for infinite dilution; "
+      + "the derivation follows, in the forms of Pitzer's notation.",
     derivation: [
-      { step: "The ionic strength measures how much charge the solution "
-          + "carries, each ion weighted by the square of its charge:",
+      { step: "The ionic strength weights each ion by the square of its "
+          + "charge:",
         eq: String.raw`I = \tfrac{1}{2}\sum_i m_i z_i^2` },
-      { step: "Solving Poisson's equation for the potential around one ion, "
-          + "with the other ions distributed by Boltzmann's law and the "
-          + "exponential linearised, gives an atmosphere of thickness "
-          + "proportional to the inverse square root of I and an energy that "
-          + "makes the ion's activity coefficient fall as its charge squared "
-          + "times the square root of I:",
-        eq: String.raw`\ln\gamma_i = -3A_\phi\, z_i^2 \sqrt{I}` },
+      { step: "Around a central ion of charge z_i e_0, the Poisson "
+          + "equation for the mean potential, with the other ions "
+          + "Boltzmann-distributed and the exponential linearised, gives a "
+          + "screened potential. The inverse Debye length is proportional "
+          + "to the square root of the ionic strength:",
+        eq: String.raw`\psi_i(r) = \frac{z_i e_0}{4\pi\varepsilon\, r}\exp(-\kappa r), \qquad \kappa^2 = \frac{2 N_A \rho_w e_0^2}{\varepsilon\, k_B T}\, I` },
+      { step: "The potential at the ion's own position that the atmosphere "
+          + "produces is -z_i e_0 kappa/(4 pi epsilon). Charging "
+          + "the ion from zero against this potential costs the work "
+          + "-(z_i e_0)^2 kappa/(8 pi epsilon), and the activity "
+          + "coefficient is that work in units of k_B T:",
+        eq: String.raw`\ln\gamma_i = -\frac{z_i^2 e_0^2\,\kappa}{8\pi\varepsilon\, k_B T}` },
+      { step: "Substituting kappa and collecting the constants in "
+          + "Pitzer's A_phi gives the dependence on charge squared "
+          + "and on the square root of I:",
+        eq: String.raw`\ln\gamma_i = -3A_\phi\, z_i^2 \sqrt{I}, \qquad A_\phi = \frac{1}{3}\left(2\pi N_A \rho_w\right)^{1/2}\left(\frac{e_0^2}{4\pi\varepsilon\, k_B T}\right)^{3/2}` },
       { step: "A single ion's coefficient cannot be measured, because a "
-          + "solution is electrically neutral.  What is measured is the mean "
-          + "over the ions of one salt, weighted by how many of each it "
-          + "releases; electroneutrality of the salt turns the sum of squares "
-          + "into the product of the two charges:",
+          + "solution is electrically neutral. The measured quantity is the "
+          + "mean over the ions of one salt; electroneutrality turns the "
+          + "sum of squared charges into the product of the two charges:",
         eq: String.raw`\ln\gamma_\pm = \frac{\nu_+\ln\gamma_+ + \nu_-\ln\gamma_-}{\nu}, \qquad \nu_+ z_+ = \nu_- \lvert z_- \rvert` },
+      { step: "The osmotic coefficient follows from the Gibbs-Duhem "
+          + "equation of a single salt. With ln gamma_pm "
+          + "proportional to the square root of m, the integral evaluates to a "
+          + "third of the coefficient of that square root:",
+        eq: String.raw`\phi - 1 = \frac{1}{m}\int_0^m m'\,\mathrm{d}\ln\gamma_\pm(m') = -A_\phi\,\lvert z_+ z_-\rvert\sqrt{I}` },
     ],
     formula: String.raw`\ln\gamma_\pm = -3A_\phi\,\lvert z_+ z_-\rvert\sqrt{I}, \qquad \phi = 1 - A_\phi\,\lvert z_+ z_-\rvert\sqrt{I}`,
     where: [
@@ -93,10 +116,20 @@ export const EM_STEPS: readonly LessonStep[] = [
       { sym: "m_i", means: "molality of ion i: moles per kilogram of water", unit: "mol/kg" },
       { sym: "z_i", means: "charge number of ion i (+1 for Na+, -2 for SO4 2-)" },
       { sym: "i", means: "which ion" },
+      { sym: "\\psi_i", means: "mean electric potential at distance r from the central ion i", unit: "V" },
+      { sym: "r", means: "distance from the centre of the central ion", unit: "m" },
+      { sym: "e_0", means: "elementary charge, 1.602177e-19 C", unit: "C" },
+      { sym: "\\varepsilon", means: "permittivity of water, relative permittivity times the vacuum permittivity", unit: "F/m" },
+      { sym: "\\kappa", means: "inverse Debye length: the reciprocal of the thickness of the ionic atmosphere", unit: "1/m" },
+      { sym: "\\pi", means: "ratio of the circumference of a circle to its diameter" },
+      { sym: "N_A", means: "Avogadro constant, 6.022141e23", unit: "1/mol" },
+      { sym: "\\rho_w", means: "density of the solvent, water", unit: "kg/m3" },
+      { sym: "k_B", means: "Boltzmann constant, 1.380649e-23", unit: "J/K" },
+      { sym: "T", means: "temperature, 298.15 K in this chapter", unit: "K" },
       { sym: "\\gamma_i", means: "activity coefficient of ion i on the molality scale: activity divided by molality" },
-      { sym: "A_\\phi", means: "the Debye-Hückel osmotic slope of water, 0.3915 (kg/mol)^1/2 at 25 °C in the engine "
-        + "(src/thermo/electrolyte/PitzerForm.H, line 106); 3 A_phi / ln 10 = 0.510 is the familiar log10 slope", unit: "(kg/mol)^1/2" },
-      { sym: "\\gamma_\\pm", means: "mean ionic activity coefficient of the salt: the number measured tables report" },
+      { sym: "A_\\phi", means: "Debye-Hückel osmotic slope of water, 0.3915 (kg/mol)^1/2 at 25 °C in the engine; "
+        + "3 A_phi / ln 10 = 0.510 is the log10 slope", unit: "(kg/mol)^1/2" },
+      { sym: "\\gamma_\\pm", means: "mean ionic activity coefficient of the salt: the quantity measured tables report" },
       { sym: "\\nu_+", means: "cations one formula unit of the salt releases (2 for Na2SO4)" },
       { sym: "\\nu_-", means: "anions one formula unit releases (2 for CaCl2)" },
       { sym: "\\gamma_+", means: "activity coefficient of the cation" },
@@ -104,174 +137,205 @@ export const EM_STEPS: readonly LessonStep[] = [
       { sym: "\\nu", means: "ions per formula unit, nu+ + nu-" },
       { sym: "z_+", means: "charge number of the cation" },
       { sym: "z_-", means: "charge number of the anion" },
-      { sym: "\\phi", means: "the molal osmotic coefficient: how far the water's activity is from what the ions' "
-        + "number alone would give (1 for an ideal solution)" },
+      { sym: "\\phi", means: "molal osmotic coefficient: how far the water's activity is from the value the number of ions alone would give (1 for an ideal solution)" },
+      { sym: "m", means: "molality of the salt", unit: "mol/kg" },
+      { sym: "m'", means: "integration variable running over molalities from zero to m", unit: "mol/kg" },
     ],
-    note: "The limit is exact only as the solution becomes infinitely dilute.  "
-      + "The measured tables on this page start at 0.1 mol/kg, and the panel "
-      + "shows how far the limit already is from them there: it keeps "
-      + "falling as the square root of I, while the measured coefficient "
-      + "turns and, for most salts, rises again.  What each model adds is "
-      + "what bends that line back.",
+    note: "In the engine: A_phi is aPhiRef25 in src/thermo/electrolyte/PitzerForm.H, "
+      + "scaled with temperature by SolventProperties::debyeHuckelFactor. The limit is "
+      + "exact as the solution becomes infinitely dilute; the measured tables of this "
+      + "chapter begin at 0.1 mol/kg, where the line, which keeps falling as the square "
+      + "root of I, is already far from the data, because the measured coefficient turns "
+      + "and for most salts rises again. What each model adds bends the line back.",
   },
   {
     n: 2,
-    title: "What each model adds to the limit",
-    body: "Davies adds a fixed correction that depends on the charge only: "
-      + "every singly charged ion gets the same coefficient, whatever it is.  "
-      + "Pitzer adds terms for the short-range encounters of each cation-anion "
-      + "pair, a virial expansion in the molality with two or three numbers "
-      + "fitted to that salt.  eNRTL adds a local-composition term: the "
-      + "water and the ion pair are both species, with interaction energies "
-      + "between them, so another solvent is another set of pairs rather than "
-      + "another model.  The three equations below are the ones the engine "
-      + "evaluates, each read from the source file named in its line.",
+    title: "Davies equation",
+    body: "Davies adds to the limit a closest-approach factor in the "
+      + "denominator and a linear term in the ionic strength with the same "
+      + "coefficient 0.3 for every salt. The equation holds charges and "
+      + "ionic strength only: every ion of one charge has the same "
+      + "coefficient, whichever ion it is, and there is nothing to fit. The "
+      + "form is the one printed as eq 17 by Plummer and Busenberg (1982), "
+      + "who attribute it to Davies (1962); the engine uses 0.3. The engine "
+      + "declares its band as I of about 0.5 mol/kg, with Davies (1962) as "
+      + "the source. Davies gives no expression for the water: the "
+      + "speciation solver takes the water activity at \\(\\phi = 1\\) on "
+      + "the species it carries, so an osmotic coefficient computed from it "
+      + "describes ion pairing, not the water.",
+    formula: String.raw`\ln\gamma_i = -\ln(10)\,A\,z_i^2\left(\frac{\sqrt{I}}{1+\sqrt{I}} - 0.3\,I\right), \qquad \log_{10}\gamma_\pm = -A\,\lvert z_+ z_-\rvert\left(\frac{\sqrt{I}}{1+\sqrt{I}} - 0.3\,I\right)`,
+    where: [
+      { sym: "A", means: "Davies' slope on the log10 scale, 0.51 at 25 °C in the engine, 3 A_phi / ln 10 rounded", unit: "(kg/mol)^1/2" },
+    ],
+    note: "In the engine: the Davies kernel of src/thermo/electrolyte/AqueousActivity.cpp "
+      + "(A = 0.51 times debyeHuckelFactor(T)), reached through the speciation solver "
+      + "(activityModel davies) in src/thermo/electrolyte/SpeciationSolver.cpp. The "
+      + "catalogue's ion pairs enter only through that solver's equilibria.",
+  },
+  {
+    n: 3,
+    title: "Pitzer equations",
+    body: "Pitzer writes the excess Gibbs energy as the Debye-Hückel term in an "
+      + "extended form plus a virial expansion in the molality. For one salt "
+      + "the activity coefficient contains the extended limit \\(f^\\gamma\\), a "
+      + "second virial coefficient \\(B^\\gamma\\) that depends on the ionic "
+      + "strength through \\(\\beta^{(0)}\\) and \\(\\beta^{(1)}\\), and a "
+      + "third virial coefficient from \\(C^\\phi\\). The records of 2-2 salts "
+      + "add a term in \\(\\beta^{(2)}\\) (Pitzer and Kim 1974), and the "
+      + "catalogue's CaCl\\(_2\\) and MgSO\\(_4\\) records carry one. The "
+      + "form is that of Pitzer and Mayorga (1973), eqs 3 and 6-11. The "
+      + "parameters are three numbers per salt, four where a record carries "
+      + "\\(\\beta^{(2)}\\), read from the record of the catalogue at 25 °C.",
     derivation: [
-      { step: "Davies (AqueousActivity.cpp, line 175): the limit, softened by "
-          + "a closest-approach factor, plus a linear term with the same "
-          + "fixed coefficient 0.3 for every salt (the form printed as eq 17 by "
-          + "Plummer and Busenberg 1982, who attribute it to Davies 1962; "
-          + "the engine uses 0.3).  Nothing in it knows "
-          + "which ions they are.",
-        eq: String.raw`\ln\gamma_i = -\ln(10)\,A\,z_i^2\left(\frac{\sqrt{I}}{1+\sqrt{I}} - 0.3\,I\right)` },
-      { step: "Pitzer (PitzerSingleSalt.H, lines 206-216; the form of Pitzer and "
-          + "Mayorga 1973, eqs 3 and 6-11): the limit in an "
-          + "extended form f, then a second and a third virial coefficient "
-          + "of the salt -- B depends on the ionic strength through "
-          + "beta(0) and beta(1), and through a third parameter beta(2) in the "
-          + "records that carry one (Pitzer and Kim 1974 add it for 2-2 salts; "
-          + "the catalogue's CaCl2 and MgSO4 records carry one), C is a constant.  "
-          + "Three numbers per salt, four where a record carries beta(2), "
-          + "read from its record in the catalogue.",
+      { step: "The mean activity coefficient of a single salt in the "
+          + "extended form:",
         eq: String.raw`\ln\gamma_\pm = \lvert z_+ z_-\rvert f^\gamma + m\,\frac{2\nu_+\nu_-}{\nu}\,B^\gamma + m^2\,\frac{2(\nu_+\nu_-)^{3/2}}{\nu}\,C^\gamma` },
-      { step: "with the extended limit and the second virial coefficient "
-          + "(PitzerForm.H, lines 119-125 and 283-290; PitzerSingleSalt.H, line 214):",
+      { step: "with the extended limit, the second virial coefficient and "
+          + "the third virial coefficient:",
         eq: String.raw`f^\gamma = -A_\phi\left[\frac{\sqrt{I}}{1+b\sqrt{I}} + \frac{2}{b}\ln\left(1+b\sqrt{I}\right)\right], \qquad B^\gamma = 2\beta^{(0)} + \frac{2\beta^{(1)}}{\alpha_1^2 I}\left[1-\left(1+\alpha_1\sqrt{I}-\frac{\alpha_1^2 I}{2}\right)e^{-\alpha_1\sqrt{I}}\right] + \frac{2\beta^{(2)}}{\alpha_2^2 I}\left[1-\left(1+\alpha_2\sqrt{I}-\frac{\alpha_2^2 I}{2}\right)e^{-\alpha_2\sqrt{I}}\right], \qquad C^\gamma = \tfrac{3}{2}C^\phi` },
-      { step: "eNRTL (ENRTLSingleSalt.H, lines 100 and 164): a Pitzer-Debye-"
-          + "Hückel long-range term and an NRTL local-composition term for "
-          + "each ion, averaged like the limit above, on the mole-fraction "
-          + "scale; the local term holds two interaction parameters between "
-          + "water and the salt, tau_m,ca and tau_ca,m, at a non-randomness "
-          + "of 0.2.  The last factor converts to the molality scale.",
-        eq: String.raw`\ln\gamma_\pm^{x} = \frac{\nu_+\left(\ln\gamma_+^{\mathrm{PDH}}+\ln\gamma_+^{\mathrm{lc}}\right) + \nu_-\left(\ln\gamma_-^{\mathrm{PDH}}+\ln\gamma_-^{\mathrm{lc}}\right)}{\nu}, \qquad \gamma_\pm = \frac{\gamma_\pm^{x}}{1+\nu\, m\, M_w}` },
     ],
     where: [
-      { sym: "A", means: "Davies' slope on the log10 scale, 0.51 at 25 °C in the engine (AqueousActivity.cpp, line 164)", unit: "(kg/mol)^1/2" },
       { sym: "f^\\gamma", means: "Pitzer's extended Debye-Hückel term" },
-      { sym: "b", means: "Pitzer's closest-approach constant, 1.2 for every salt (PitzerForm.H, line 105)", unit: "(kg/mol)^1/2" },
-      { sym: "m", means: "molality of the salt", unit: "mol/kg" },
-      { sym: "B^\\gamma", means: "Pitzer's second virial coefficient of the salt, as it enters the activity coefficient", unit: "kg/mol" },
-      { sym: "C^\\gamma", means: "Pitzer's third virial coefficient of the salt, as it enters the activity coefficient", unit: "(kg/mol)^2" },
-      { sym: "\\beta^{(0)}", means: "the salt's first Pitzer parameter, from its catalogue record", unit: "kg/mol" },
-      { sym: "\\beta^{(1)}", means: "the salt's second Pitzer parameter, from its catalogue record", unit: "kg/mol" },
-      { sym: "C^\\phi", means: "the salt's third Pitzer parameter, from its catalogue record", unit: "(kg/mol)^2" },
-      { sym: "\\beta^{(2)}", means: "the salt's optional fourth Pitzer parameter, zero unless its catalogue record carries one", unit: "kg/mol" },
-      { sym: "\\alpha_1", means: "the ionic-strength scale of beta(1): 2.0 for salts with a univalent ion "
+      { sym: "b", means: "Pitzer's closest-approach constant, 1.2 for every salt", unit: "(kg/mol)^1/2" },
+      { sym: "B^\\gamma", means: "second virial coefficient of the salt as it enters the activity coefficient", unit: "kg/mol" },
+      { sym: "C^\\gamma", means: "third virial coefficient of the salt as it enters the activity coefficient", unit: "(kg/mol)^2" },
+      { sym: "\\beta^{(0)}", means: "first Pitzer parameter of the salt, from its catalogue record", unit: "kg/mol" },
+      { sym: "\\beta^{(1)}", means: "second Pitzer parameter of the salt, from its catalogue record", unit: "kg/mol" },
+      { sym: "C^\\phi", means: "third Pitzer parameter of the salt, from its catalogue record", unit: "(kg/mol)^2" },
+      { sym: "\\beta^{(2)}", means: "optional fourth parameter, zero unless the record carries one", unit: "kg/mol" },
+      { sym: "\\alpha_1", means: "ionic-strength scale of beta(1): 2.0 for salts with a univalent ion "
         + "(Pitzer and Mayorga 1973, p. 2301), 1.4 for 2-2 salts (Pitzer and Kim 1974, p. 5702)", unit: "(kg/mol)^1/2" },
-      { sym: "\\alpha_2", means: "the ionic-strength scale of beta(2), 12.0 (Pitzer and Kim 1974, p. 5702)", unit: "(kg/mol)^1/2" },
-      { sym: "e", means: "the base of the natural logarithm" },
+      { sym: "\\alpha_2", means: "ionic-strength scale of beta(2), 12.0 (Pitzer and Kim 1974, p. 5702)", unit: "(kg/mol)^1/2" },
+      { sym: "e", means: "base of the natural logarithm" },
+    ],
+    note: "In the engine: lnGammaPM of src/thermo/electrolyte/PitzerSingleSalt.H, built "
+      + "from fGamma and bGammaSingleSalt of src/thermo/electrolyte/PitzerForm.H; the "
+      + "parameters are read from data/standards/parameters/Pitzer/pairs/<cation>-<anion>.dat. "
+      + "Ninety-six of the catalogue's 99 Pitzer pair records hold parameters at 25 °C "
+      + "only; three carry a temperature dependence.",
+  },
+  {
+    n: 4,
+    title: "eNRTL",
+    body: "eNRTL treats the water and the ion pair as species with interaction "
+      + "energies between them: a Pitzer-Debye-Hückel long-range term plus an "
+      + "NRTL local-composition term for each ion, averaged like the limit "
+      + "in step 1, on the mole-fraction scale. The local term holds two "
+      + "interaction parameters between water and the salt, "
+      + "\\(\\tau_{m,ca}\\) and \\(\\tau_{ca,m}\\), at a non-randomness of "
+      + "0.2, and the last factor converts to the molality scale. Another "
+      + "solvent is another set of pairs, not another model.",
+    formula: String.raw`\ln\gamma_\pm^{x} = \frac{\nu_+\left(\ln\gamma_+^{\mathrm{PDH}}+\ln\gamma_+^{\mathrm{lc}}\right) + \nu_-\left(\ln\gamma_-^{\mathrm{PDH}}+\ln\gamma_-^{\mathrm{lc}}\right)}{\nu}, \qquad \gamma_\pm = \frac{\gamma_\pm^{x}}{1+\nu\, m\, M_w}`,
+    where: [
       { sym: "\\gamma_\\pm^{x}", means: "eNRTL's mean coefficient on the mole-fraction scale, before conversion" },
-      { sym: "\\gamma_+^{\\mathrm{PDH}}", means: "the cation's long-range (Pitzer-Debye-Hückel) factor in eNRTL" },
-      { sym: "\\gamma_-^{\\mathrm{PDH}}", means: "the anion's long-range factor in eNRTL" },
+      { sym: "\\gamma_+^{\\mathrm{PDH}}", means: "the cation's long-range (Pitzer-Debye-Hückel) factor" },
+      { sym: "\\gamma_-^{\\mathrm{PDH}}", means: "the anion's long-range factor" },
       { sym: "\\gamma_+^{\\mathrm{lc}}", means: "the cation's local-composition (NRTL) factor, from the two water-salt parameters" },
       { sym: "\\gamma_-^{\\mathrm{lc}}", means: "the anion's local-composition factor" },
       { sym: "M_w", means: "molar mass of water, 0.018015 kg/mol", unit: "kg/mol" },
     ],
-    note: "Pitzer's coefficients and eNRTL's two energies are FITTED to a "
-      + "salt's own measurements; Davies has nothing to fit.  That is the "
-      + "whole trade: Davies works for any ion and is right only while the "
-      + "charge dominates; the other two are right further, for the salts "
-      + "the catalogue holds a record of, and refuse the rest by name (step 6).",
+    note: "In the engine: src/thermo/electrolyte/ENRTLSingleSalt.H (the average of the "
+      + "ion terms and the molality conversion). The two energies scale as tau(T) = "
+      + "tau(25 °C) x 298.15/T, the engine's own simplification; Chen and Evans (1986, "
+      + "eq 45) give tau = a + b(1/T - 1/298.15) + c(...) with fitted b and c. The "
+      + "records are data/standards/parameters/eNRTL/<cation>-<anion>.dat.",
   },
   {
-    n: 3,
-    title: "The same salt under each model, against measurement",
-    body: "Pick a salt.  The page writes one props case per model with one "
-      + "operation per molality, runs them with choupoProps in your browser, "
-      + "and draws what each returned beside the critically evaluated table "
-      + "the tree carries for that salt.  Read two things.  Where does Davies "
-      + "leave the measurements -- at what ionic strength does its error pass "
-      + "a few per cent?  And where do Pitzer and eNRTL part from each other?  "
-      + "Before believing a small error, read the table's column that says "
-      + "whether the model was FITTED to that very table: an error on the "
-      + "points a model was fitted to shows only that the fit worked.",
+    n: 5,
+    title: "Comparison with measured tables",
+    body: "The critically evaluated tables of Hamer and Wu (1972), Goldberg and "
+      + "Nuttall (1978) and Goldberg (1981) give \\(\\gamma_\\pm\\) and "
+      + "\\(\\phi\\) of each salt from 0.1 mol/kg. The deviation of a model is "
+      + "taken at each measured molality, every model having been "
+      + "evaluated at exactly those molalities. The osmotic coefficient is "
+      + "the water's side of the same solution, tied to \\(\\gamma_\\pm\\) by "
+      + "the Gibbs-Duhem equation, and gives the water activity. Agreement "
+      + "within a small error carries information only when the model "
+      + "was not fitted to that table: an error on the fitted points shows "
+      + "that the fit worked, and the record of each model states which "
+      + "comparisons are in-sample.",
     formula: String.raw`\delta = 100\,\frac{\gamma_\pm^{\mathrm{model}} - \gamma_\pm^{\mathrm{meas}}}{\gamma_\pm^{\mathrm{meas}}}, \qquad \ln a_w = -\nu\, m\, M_w\, \phi`,
     where: [
-      { sym: "\\delta", means: "the deviation of a model from a measured value, in per cent of the measured value" },
-      { sym: "\\gamma_\\pm^{\\mathrm{model}}", means: "the mean ionic activity coefficient the engine computed with one model" },
-      { sym: "\\gamma_\\pm^{\\mathrm{meas}}", means: "the evaluated (measured) value of the table at the same molality" },
+      { sym: "\\delta", means: "deviation of a model from a measured value, in per cent of the measured value" },
+      { sym: "\\gamma_\\pm^{\\mathrm{model}}", means: "mean ionic activity coefficient the engine computed with one model" },
+      { sym: "\\gamma_\\pm^{\\mathrm{meas}}", means: "evaluated (measured) value of the table at the same molality" },
       { sym: "a_w", means: "activity of the water" },
     ],
-    note: "The osmotic coefficient is the other half of the same solution: "
-      + "it measures the water rather than the ions, and the two are tied by "
-      + "the Gibbs-Duhem equation.  Davies has no expression for the water: "
-      + "the speciation solver takes its water activity at phi = 1 on the "
-      + "species it carries (SpeciationSolver.cpp, line 1613), so its "
-      + "osmotic coefficient is 1 for a salt with no ion pair, whatever the "
-      + "concentration.",
+    note: "In the engine: Pitzer and eNRTL are run through the package a process unit "
+      + "declares (formulation electrolyteGammaPhi, the property operation "
+      + "electrolyteActivity of src/propertyOps/); the water activity of Pitzer is "
+      + "osmoticCoefficient(m, T) nu m Mw/1000 in src/thermo/electrolyte/PitzerSingleSalt.H. "
+      + "The catalogue's eNRTL records of KCl, CaCl2 and Na2SO4 were regressed to these "
+      + "tables by src/propertyOps/ElectrolyteFit.H with every fourth row held out.",
   },
   {
-    n: 4,
-    title: "The deviation as a design number: the osmotic pressure a membrane must overcome",
-    body: "A reverse-osmosis membrane passes water and holds the salt back.  "
-      + "Water flows to the salty side until the pressure there rises by the "
-      + "osmotic pressure, so that is the least pressure a pump must add to "
-      + "push water the other way.  It depends on the activity of the water, "
-      + "and therefore on the model.  An ideal solution (phi = 1) gives van 't "
-      + "Hoff's law in its molality form (nu m RT times the density of pure water, "
-      + "not the molarity of the solution); the measured osmotic coefficient below 1 lowers the "
-      + "pressure, and where it passes 1 (for NaCl, between 2 and 2.5 mol/kg "
-      + "in the table) the pressure rises past the ideal one.",
+    n: 6,
+    title: "Osmotic pressure",
+    body: "A reverse-osmosis membrane passes water and holds the salt back. "
+      + "Water flows to the salty side until the pressure there has risen by "
+      + "the osmotic pressure, which is therefore the least pressure a pump "
+      + "must add to push water the other way. It depends on the activity "
+      + "of the water and so on the model. An ideal solution "
+      + "(\\(\\phi = 1\\)) gives van 't Hoff's law in its molality form, "
+      + "with the molar volume of pure water in place of the solution's "
+      + "molarity. A measured \\(\\phi\\) below 1 lowers the pressure; where "
+      + "\\(\\phi\\) passes 1, as for NaCl between 2 and 2.5 mol/kg in the "
+      + "table, the pressure exceeds the ideal one.",
     derivation: [
-      { step: "At equilibrium across the membrane the water's chemical "
-          + "potential is the same on both sides: pure water at P on one, "
-          + "the solution at P + Pi on the other.",
-        eq: String.raw`\mu_w^{\circ}(T,P) = \mu_w^{\circ}(T,P) + \bar V_w \Pi + RT\ln a_w` },
-      { step: "Cancel the pure-water potential and take the molar volume of "
-          + "water as constant over the pressure step:",
-        eq: String.raw`\Pi = -\frac{RT}{\bar V_w}\ln a_w = \frac{RT}{\bar V_w}\,\nu\, m\, M_w\, \phi` },
+      { step: "At equilibrium across the membrane the chemical potential of "
+          + "water is equal on both sides: pure water at P on one, the "
+          + "solution at P + Pi on the other.",
+        eq: String.raw`\mu_w^{\circ}(T,P) = \mu_w^{\circ}(T,P+\Pi) + RT\ln a_w` },
+      { step: "With the molar volume of water constant over the pressure "
+          + "step, the pure-water potential at the raised pressure exceeds "
+          + "that at P by V_w Pi, and the equation solves for "
+          + "the pressure:",
+        eq: String.raw`\mu_w^{\circ}(T,P+\Pi) = \mu_w^{\circ}(T,P) + \bar V_w \Pi \quad\Rightarrow\quad \Pi = -\frac{RT}{\bar V_w}\ln a_w = \frac{RT}{\bar V_w}\,\nu\, m\, M_w\, \phi` },
     ],
     formula: String.raw`\Pi = -\frac{RT}{\bar V_w}\ln a_w`,
     where: [
       { sym: "\\mu_w^{\\circ}", means: "chemical potential of pure water", unit: "J/mol" },
-      { sym: "T", means: "temperature, 298.15 K on this page", unit: "K" },
       { sym: "P", means: "pressure on the pure-water side", unit: "Pa" },
-      { sym: "\\bar V_w", means: "molar volume of water; the page uses the engine's 1.807e-5 m3/mol at 25 °C "
-        + "(SolventProperties.H, line 78)", unit: "m3/mol" },
+      { sym: "\\bar V_w", means: "molar volume of water; the engine's 1.807e-5 m3/mol at 25 °C", unit: "m3/mol" },
       { sym: "\\Pi", means: "osmotic pressure", unit: "Pa (shown in bar)" },
       { sym: "R", means: "gas constant, 8.314462618", unit: "J/(mol K)" },
     ],
-    note: "The engine supplies a_w for each model; the line from a_w to Pi "
-      + "is the page's arithmetic, printed with its constants under the "
-      + "table.  The measured row converts the table's osmotic coefficient "
-      + "by the formula of step 3.",
+    note: "In the engine: the water activity of each model comes from the run; the line "
+      + "from a_w to Pi is this chapter's arithmetic. The molar volume of water is vWater "
+      + "in src/thermo/electrolyte/SolventProperties.H.",
   },
   {
-    n: 5,
-    title: "The choice, as four questions",
-    body: "The measurements answer the question for the salts the tree has "
-      + "tables of.  For your own solution the choice turns on four facts "
-      + "about it, asked in the order that decides: does it carry dissolved "
-      + "acid gases (NH3, CO2, H2S)?  A solvent besides water?  More than one "
-      + "salt?  And how high does its ionic strength go?  Answer them in the "
-      + "panel; the page names the model, the word you declare, and the "
-      + "reason, and quotes the deviation the run above measured for Davies "
-      + "on your chosen salt at I near 0.1 and 0.5 mol/kg, so the threshold "
-      + "is a number you have seen rather than a rule you were told.",
+    n: 7,
+    title: "Selection by the composition of the solution",
+    body: "The measurements decide the question for the salts that have tables. "
+      + "For a given solution the choice turns on four facts, asked in the "
+      + "order that decides: dissolved acid gases (NH\\(_3\\), CO\\(_2\\), "
+      + "H\\(_2\\)S) call for an Edwards-Pitzer model, because a neutral "
+      + "solute is salted out by the ions and Davies gives it a coefficient "
+      + "of exactly 1; a solvent besides water calls for eNRTL, whose "
+      + "local-composition form takes the second solvent as another set of "
+      + "pairs; more than one salt calls for Pitzer with mixing terms "
+      + "(pitzerHMW); a single salt in water calls for Davies where the ionic "
+      + "strength stays below about 0.1 mol/kg and for Pitzer above it. The "
+      + "threshold is the deviation of Davies on the measured tables, shown "
+      + "beside the selection.",
+    note: "In the engine: the declarations are activityModel edwardsPitzer, eNRTL, "
+      + "pitzerHMW, Pitzer or davies; the mixture route is treated in the chapter on "
+      + "salt mixtures, the acid-gas route in the sour-water chapter.",
   },
   {
-    n: 6,
-    title: "When the catalogue has no pair: the engine refuses, by name",
-    body: "Pitzer and eNRTL are only as wide as their records: one file per "
-      + "cation-anion pair.  When a case asks for a pair no record holds, "
-      + "the engine does not substitute a neighbour or fall back to Davies; "
-      + "it stops and names the files it looked in.  The panel's button asks "
-      + "for MgSO4 under both models -- the catalogue holds a Pitzer record "
-      + "for it and no eNRTL record -- and shows what the engine answered.  To "
-      + "see whether a pair exists before you declare it, look for the file "
-      + "the refusal names: data/standards/parameters/eNRTL/<cation>-<anion>.dat "
-      + "for eNRTL, data/standards/parameters/Pitzer/pairs/<cation>-<anion>.dat "
-      + "for Pitzer.  For eNRTL a case may also carry its own pair, in "
+    n: 8,
+    title: "Pair records",
+    body: "Pitzer and eNRTL are as wide as their records: one file per "
+      + "cation-anion pair. When a case asks for a pair that no record "
+      + "holds, the engine stops and names the files it searched; it "
+      + "substitutes no neighbour and falls back to no other model. For "
+      + "MgSO\\(_4\\) the catalogue holds a Pitzer record and lacks an eNRTL "
+      + "record, and a run of each model shows the answer of the first and "
+      + "the refusal of the second. The record files are "
+      + "data/standards/parameters/eNRTL/<cation>-<anion>.dat for eNRTL and "
+      + "data/standards/parameters/Pitzer/pairs/<cation>-<anion>.dat for "
+      + "Pitzer; for eNRTL a case may carry its own pair in "
       + "constant/electrolyte/enrtl.dat, the first place the refusal names.",
   },
 ];
@@ -279,139 +343,183 @@ export const EM_STEPS: readonly LessonStep[] = [
 export const EM_LIMITS: readonly LessonLimit[] = [
   {
     id: "25C",
-    title: "Everything here is at 25 °C.",
-    body: "The tables, the runs and the comparison are at 298.15 K, and the "
-      + "page offers no temperature control.  Off 25 °C the models are not "
-      + "equally prepared: 96 of the catalogue's 99 Pitzer pair records hold "
-      + "their parameters at 25 °C only (three carry a temperature "
-      + "dependence), and the single-salt eNRTL scales its two energies as "
-      + "tau(T) = tau(25 °C) x 298.15/T and nothing else "
-      + "(ENRTLSingleSalt.H, line 94), which is the engine's own simplification, "
-      + "not the form Chen and Evans (1986, eq 45) give, "
-      + "tau = a + b(1/T - 1/298.15) + c(...) with fitted b and c.  "
-      + "Neither model is tested here away from 25 °C.",
+    title: "Temperature",
+    body: "The tables, the runs and the comparison are at 298.15 K. Away from "
+      + "25 °C the models are not equally prepared: 96 of the catalogue's 99 "
+      + "Pitzer pair records hold their parameters at 25 °C only, and the "
+      + "single-salt eNRTL scales its two energies as tau(25 °C) x 298.15/T "
+      + "and nothing else, which is the engine's own simplification and not "
+      + "the form of Chen and Evans (1986, eq 45). Neither model is tested "
+      + "here away from 25 °C.",
   },
   {
     id: "in-sample",
-    title: "Some of the comparisons are in-sample.",
+    title: "In-sample comparisons",
     body: "The catalogue's eNRTL records for KCl, CaCl2 and Na2SO4 were "
-      + "regressed to the very tables drawn here, so their small errors show "
-      + "that the fit worked, not that the model predicts.  For CaCl2 and "
-      + "Na2SO4 the regression held every fourth row out "
-      + "(ElectrolyteFit.H, line 70); those rows are interleaved points of "
-      + "the same source and cannot contradict it.  The page reads each "
-      + "record's own source line and says which comparisons are in-sample.  "
-      + "The Pitzer records and the NaCl eNRTL record are not regressed to a "
-      + "table in this tree, but their sources fitted them to measurements of "
-      + "the same salts at 25 °C (each Pitzer record names its source line, "
-      + "Appelo 2015, Appl. Geochem. 55, which the page prints in its table; "
-      + "Chen et al. 1982, Table 1, for the eNRTL record of NaCl), so at 25 °C "
-      + "their small errors also show the quality of a fit, not a prediction.",
+      + "regressed to the tables drawn here, so their small errors show that "
+      + "the fit worked. For CaCl2 and Na2SO4 the regression held every "
+      + "fourth row out; those rows are interleaved points of the same "
+      + "source and cannot contradict it. The Pitzer records and the NaCl "
+      + "eNRTL record are not regressed to a table in this tree, but their "
+      + "sources fitted them to measurements of the same salts at 25 °C "
+      + "(each Pitzer record names its source line, Appelo 2015, Appl. "
+      + "Geochem. 55; Chen et al. 1982, Table 1, for the eNRTL record of "
+      + "NaCl), so at 25 °C their small errors also show the quality of a "
+      + "fit and not a prediction. The comparison table states each case.",
   },
   {
     id: "dilute",
-    title: "The measured tables start at 0.1 mol/kg.",
-    body: "Below that the page has no measurement; the dilute end of each "
-      + "curve is the model's alone, and step 1's limit is compared with "
-      + "the table only from 0.1 mol/kg up.",
+    title: "Measured range",
+    body: "The measured tables begin at 0.1 mol/kg. Below that molality the "
+      + "curves are the model's alone, and the limiting law is compared with "
+      + "the tables from 0.1 mol/kg upward.",
   },
   {
     id: "one-salt",
-    title: "One salt in water at a time.",
-    body: "The comparison is single-salt.  Mixtures of salts (pitzerHMW), a "
-      + "second solvent (eNRTL mixed-solvent) and dissolved acid gases "
-      + "(edwardsPitzer) appear in step 5 as answers to questions, not as "
-      + "curves checked against measurement on this page.",
+    title: "Single salt in water",
+    body: "The comparison is single-salt. Mixtures of salts (pitzerHMW), a "
+      + "second solvent (eNRTL, mixed-solvent form) and dissolved acid gases "
+      + "(edwardsPitzer) appear in the selection as stated criteria, not as "
+      + "curves checked against measurement in this chapter.",
   },
   {
     id: "davies-range",
-    title: "Davies is drawn only up to I = 2 mol/kg, and its water is ideal.",
-    body: "Two mol/kg is far beyond the ionic strengths at which an "
-      + "equation of this kind is normally used, far enough to see it "
-      + "leave (the engine declares the band, I of about 0.5 mol/kg, with its source, Davies 1962, AqueousActivity.cpp lines 121-129; the page draws four times that).  "
-      + "Its water activity is the ideal one on the species it "
-      + "carries, so its osmotic coefficient is a statement about ion "
-      + "pairing, not about the water.",
+    title: "Davies range and water activity",
+    body: "The runs of Davies extend to I = 2 mol/kg, four times the band the "
+      + "engine declares (about 0.5 mol/kg, Davies 1962), far enough to show "
+      + "the equation leave the data. The water activity of Davies is the "
+      + "ideal one on the species carried, so its osmotic coefficient "
+      + "describes ion pairing and not the water.",
   },
   {
     id: "osmotic",
-    title: "The osmotic pressure is the thermodynamic minimum.",
-    body: "It takes the molar volume of pure water for the partial molar "
-      + "volume of water in the solution, ignores the water's "
-      + "compressibility, and says nothing about the concentration at the "
-      + "membrane wall, which in a real module is higher than in the bulk.",
+    title: "Osmotic pressure",
+    body: "The pressure computed is the thermodynamic minimum. It takes the "
+      + "molar volume of pure water for the partial molar volume of water in "
+      + "the solution, ignores the compressibility of water, and omits the "
+      + "concentration at the membrane wall, which in a module exceeds the "
+      + "bulk value.",
+  },
+  {
+    id: "sources",
+    title: "Sources of the relations",
+    body: "The limiting law and the osmotic pressure are derived in the "
+      + "chapter. The Pitzer and eNRTL relations are stated as the engine "
+      + "evaluates them, with the printed forms they follow named in each "
+      + "section.",
   },
 ];
 
-/** The questions at the foot of the page (DEV.md 4c C158): drafts for
- *  Vitor's review, each testing a step and naming it. */
+/** Problems at the foot of the chapter: each names its section by title
+ *  and carries its answer. */
 export const EM_QUIZ: readonly QuizQuestion[] = [
   {
     id: "ion-not-ideal", steps: [1],
-    q: "Why is an ion's activity different from its molality even in a dilute solution?",
+    q: "Why does the activity coefficient of an ion differ from one in a dilute solution?",
     options: [
-      "Ions are always ideal when dilute",
-      "The electric field is long-ranged: an ionic atmosphere lowers the ion's energy at dilutions where a neutral solute is already ideal",
+      "Ions are ideal when dilute and the difference is experimental error",
+      "The Coulomb field is long-ranged: the ionic atmosphere lowers the energy of the ion at dilutions where a neutral solute is already ideal",
       "The solvent is not water",
       "The temperature is too low",
     ],
     correct: 1,
-    feedback: "Debye and Hueckel's limit is the term every model on the page "
-      + "starts from; it is exact only at infinite dilution (step 1).",
+    feedback: "The Debye-Hückel limit is the first term of every model in this "
+      + "chapter; it is exact only at infinite dilution (section Debye-Hückel limiting law).",
   },
   {
-    id: "what-each-adds", steps: [2],
-    q: "What is the main trade between Davies and Pitzer or eNRTL?",
+    id: "dh-limit-value", steps: [1],
+    q: "The limiting law with A_phi = 0.3915 is applied to NaCl at 0.01 mol/kg. What is the mean activity coefficient?",
     options: [
-      "Davies works for any ion but is right only while the charge dominates; the other two are fitted to a salt's own measurements",
+      "0.942",
+      "0.772",
+      "0.889",
+      "0.998",
+    ],
+    correct: 2,
+    feedback: "I = 0.01 mol/kg and |z+ z-| = 1, so ln gamma = -3 x 0.3915 x "
+      + "sqrt(0.01) = -0.11745 and gamma = exp(-0.11745) = 0.889.",
+  },
+  {
+    id: "what-each-adds", steps: [2, 3, 4],
+    q: "What separates Davies from Pitzer and eNRTL?",
+    options: [
       "Davies has the most fitted parameters",
+      "Davies adds a charge-only correction with nothing to fit; Pitzer and eNRTL add terms fitted to the salt",
       "Pitzer needs no data",
-      "eNRTL works only for water",
+      "eNRTL applies to water only",
+    ],
+    correct: 1,
+    feedback: "Davies works for any ion and is right while the charge "
+      + "dominates; the other two are right further, for the salts the "
+      + "catalogue holds a record of (sections Davies equation, Pitzer "
+      + "equations and eNRTL).",
+  },
+  {
+    id: "davies-cacl2", steps: [2],
+    q: "Davies' equation with A = 0.51 is applied to CaCl2 at 0.05 mol/kg. What is the mean activity coefficient?",
+    options: [
+      "0.577",
+      "0.793",
+      "0.409",
+      "0.866",
     ],
     correct: 0,
-    feedback: "Davies adds a charge-only correction with nothing to fit; "
-      + "Pitzer and eNRTL add terms fitted to the salt, which is where their "
-      + "accuracy comes from (step 2).",
+    feedback: "I = 0.5 x (0.05 x 4 + 0.10 x 1) = 0.15 mol/kg, sqrt(I) = 0.3873; "
+      + "sqrt(I)/(1 + sqrt(I)) - 0.3 I = 0.2792 - 0.045 = 0.2342; log10 gamma = "
+      + "-0.51 x 2 x 0.2342 = -0.2389 and gamma = 0.577.",
   },
   {
-    id: "fitted-or-not", steps: [3],
-    q: "A model agrees with a measured table within a small error.  What must you check before believing it?",
+    id: "fitted-or-not", steps: [5],
+    q: "A model agrees with a measured table within a small error. What decides whether the agreement shows predictive power?",
     options: [
-      "Whether the model was fitted to that very table",
       "The colour of the curve",
       "Whether the salt is a chloride",
-      "Nothing: small error is proof",
+      "Whether the model was fitted to that very table",
+      "Nothing: a small error is proof",
     ],
-    correct: 0,
-    feedback: "The page's table says whether the model was fitted to the "
-      + "table it is compared with; agreement with the fitting data is not a "
-      + "prediction (step 3).",
+    correct: 2,
+    feedback: "Agreement with the fitting data shows that the fit worked, not "
+      + "that the model predicts (section Comparison with measured tables).",
   },
   {
-    id: "osmotic", steps: [4],
+    id: "osmotic", steps: [6],
     q: "Why does the choice of activity model change the pressure a reverse-osmosis pump must supply?",
     options: [
-      "The osmotic pressure depends on the water activity, which differs between models",
       "The pump efficiency depends on the model",
       "The membrane changes with the model",
+      "The osmotic pressure depends on the water activity, which differs between models",
       "It does not: osmotic pressure is a constant",
     ],
-    correct: 0,
-    feedback: "Water flows to the salty side until the pressure there rises by "
-      + "the osmotic pressure, which is set by the water activity, so the "
-      + "deviation of the model is a design number (step 4).",
+    correct: 2,
+    feedback: "Water flows to the salty side until the pressure there has risen "
+      + "by the osmotic pressure, which is set by the water activity, so the "
+      + "deviation of a model is a design number (section Osmotic pressure).",
   },
   {
-    id: "no-pair", steps: [6],
-    q: "A case asks for a salt pair for which no Pitzer or eNRTL record exists.  What does the engine do?",
+    id: "osmotic-nacl", steps: [6],
+    q: "NaCl at 0.5 mol/kg has a molal osmotic coefficient of 0.92 at 298.15 K. With the molar volume of water 1.807e-5 m3/mol and M_w = 0.018015 kg/mol, what osmotic pressure follows?",
+    options: [
+      "11.4 bar",
+      "45.5 bar",
+      "24.7 bar",
+      "22.7 bar",
+    ],
+    correct: 3,
+    feedback: "ln a_w = -nu m M_w phi = -2 x 0.5 x 0.018015 x 0.92 = -0.016574; "
+      + "Pi = (8.314462618 x 298.15 / 1.807e-5) x 0.016574 = 2.274e6 Pa = "
+      + "22.7 bar. The ideal solution (phi = 1) gives 24.7 bar.",
+  },
+  {
+    id: "no-pair", steps: [8],
+    q: "A case asks for a salt pair for which no Pitzer or eNRTL record exists. What does the engine do?",
     options: [
       "Substitutes a neighbouring salt",
       "Falls back to Davies silently",
-      "Stops and names the files it looked in",
       "Sets the activity coefficient to one",
+      "Stops and names the files it searched",
     ],
-    correct: 2,
-    feedback: "The engine does not substitute or fall back; it rejects by "
-      + "name, so an absent record is seen rather than hidden (step 6).",
+    correct: 3,
+    feedback: "The engine neither substitutes nor falls back; it stops by "
+      + "name, so an absent record is visible (section Pair records).",
   },
 ];

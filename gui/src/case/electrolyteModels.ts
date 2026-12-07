@@ -77,9 +77,9 @@ export const EM_SALTS: readonly SaltDef[] = [
   salt("Na2SO4", "Na2SO4 (1-2)", "Na", "SO4", 1, 2, 2, 1),
 ];
 
-/** The salt of step 6: Pitzer has a pair record for it, eNRTL has none. */
+/** The salt of the pair-records section: Pitzer has a pair record for it, eNRTL has none. */
 export const EM_REFUSAL_SALT: SaltDef = salt("MgSO4", "MgSO4 (2-2)", "Mg", "SO4", 2, 2, 1, 1);
-/** The molalities step 6 asks about, mol/kg. */
+/** The molalities the pair-records section asks about, mol/kg. */
 export const EM_REFUSAL_MS: readonly number[] = [0.1, 0.5, 1.0];
 
 export const saltById = (id: string): SaltDef =>
@@ -286,7 +286,7 @@ export function emDaviesCaseFiles(s: SaltDef, ms: readonly number[], withPairs: 
  *  them through `emOnOpenCaseFiles` and the native test
  *  (tests/electrolyteModelsRuns.test.ts) runs exactly these, for every salt
  *  the page offers, and requires each to finish.  A run that is meant to be
- *  REFUSED (step 6, eNRTL on MgSO4) is not one of them: it starts on the
+ *  REFUSED (the pair-records section, eNRTL on MgSO4) is not one of them: it starts on the
  *  student's click, because the site smoke judges every run started on open
  *  by its exit code. */
 export const EM_ON_OPEN: readonly EmRun[] = ["Pitzer", "eNRTL", "Davies", "DaviesPairs"];
@@ -427,6 +427,34 @@ export function debyeHuckelLimit(s: SaltDef, m: number): { gamma: number; phi: n
   return { gamma: Math.exp(-3 * A_PHI_25 * zz * sI), phi: 1 - A_PHI_25 * zz * sI };
 }
 
+/** Davies' mean activity coefficient, by hand, on the molality scale:
+ *  log10 gamma_pm = -A |z_c z_a| (sqrt(I)/(1 + sqrt(I)) - 0.3 I), A = 0.51
+ *  (AqueousActivity.cpp; the form of Plummer and Busenberg 1982, eq 17). */
+export function daviesHandGamma(s: SaltDef, m: number): number {
+  const I = ionicStrength(s, m), sI = Math.sqrt(I);
+  return Math.pow(10, -A_DAVIES_25 * s.zc * s.za * (sI / (1 + sI) - 0.3 * I));
+}
+
+/** The 25 C parameters of a Pitzer pair record (kg/mol, (kg/mol)^2, (kg/mol)^1/2). */
+export interface PitzerParams { beta0: number; beta1: number; beta2: number; Cphi: number; alpha1: number; alpha2: number }
+
+/** Pitzer's single-salt ln gamma_pm at 25 C from a record's parameters, as
+ *  PitzerSingleSalt::lnGammaPM evaluates it (b = 1.2, A_phi = 0.3915):
+ *    |zc za| f + m (2 nuc nua/nu) B + m^2 (2 (nuc nua)^1.5/nu) 1.5 Cphi.  */
+export function pitzerHandGamma(s: SaltDef, p: PitzerParams, m: number): number {
+  const I = ionicStrength(s, m), sI = Math.sqrt(I), b = 1.2, nu = nuOf(s);
+  const f = -A_PHI_25 * (sI / (1 + b * sI) + (2 / b) * Math.log(1 + b * sI));
+  const bg = (alpha: number, beta: number): number => {
+    if (beta === 0) return 0;
+    const aI = alpha * alpha * I, asI = alpha * sI;
+    return (2 * beta / aI) * (1 - (1 + asI - 0.5 * aI) * Math.exp(-asI));
+  };
+  const B = 2 * p.beta0 + bg(p.alpha1, p.beta1) + bg(p.alpha2, p.beta2);
+  const C = 1.5 * p.Cphi;
+  return Math.exp(s.zc * s.za * f + m * (2 * s.nuC * s.nuA / nu) * B
+    + m * m * (2 * Math.pow(s.nuC * s.nuA, 1.5) / nu) * C);
+}
+
 /** A water activity from an osmotic coefficient: ln a_w = -phi nu m M_w. */
 export const awFromPhi = (s: SaltDef, m: number, phi: number): number =>
   Math.exp(-phi * nuOf(s) * m * M_WATER);
@@ -482,7 +510,7 @@ export function deviationNearI(points: readonly ModelPoint[], table: MeasuredTab
   return best;
 }
 
-// ---- step 5: the choice as questions ---------------------------------------------------
+// ---- selection: the choice as questions ---------------------------------------------------
 
 export interface ChoiceAnswers {
   /** Highest ionic strength the solution reaches, mol/kg. */
@@ -552,8 +580,8 @@ export function chooseModel(a: ChoiceAnswers): ChoiceVerdict {
       because: [
         "Below about I = 0.1 mol/kg the charge of an ion decides almost all of its "
           + "non-ideality, and Davies needs no parameter beyond the charge.",
-        "Pitzer is equally right there; choose it instead when its pair record exists and the "
-          + "solution may concentrate.",
+        "Pitzer is equally valid there, and is the alternative when its pair record exists and "
+          + "the solution may concentrate.",
       ],
     };
   return {
@@ -563,7 +591,7 @@ export function chooseModel(a: ChoiceAnswers): ChoiceVerdict {
       "Above I = 0.1 mol/kg the specific short-range interactions of each ion pair matter, and "
         + "Davies does not carry them; Pitzer's binary coefficients do.",
       "Its coefficients are fitted to each salt's own measurements; the catalogue holds one "
-        + "record per cation-anion pair (step 6 shows how to see whether yours exists).",
+        + "record per cation-anion pair (the section on pair records lists where they are kept).",
       "eNRTL is the alternative where a Pitzer pair is missing and an eNRTL pair exists.",
     ],
   };

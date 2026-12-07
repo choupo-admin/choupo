@@ -162,7 +162,7 @@ export function recommendedPairing(K: Gain2): "diagonal" | "swapped" {
 /** Kp and Ki for a loop whose process gain is `K` (engine units): Kp K = 0.5
  *  (times `scale`, which the page leaves at 1 and the tests vary),
  *  Ki = Kp / 300 s.  The sign follows K because the engine's PID acts on
- *  e = SP - PV (src/control/PIDController.cpp:125): a negative gain needs a
+ *  e = SP - PV (src/control/PIDController.cpp, the proportional term `Kp_ * e`): a negative gain needs a
  *  negative Kp, exactly as the shipped level loop has. */
 export function piFromGain(K: number, scale = 1): { Kp: number; Ki: number } {
   const Kp = (LOOP_GAIN * scale) / K;

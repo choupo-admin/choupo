@@ -69,7 +69,7 @@ import { applyDictOverride } from "../src/case/methodRun.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import { texParses } from "../src/ui/methods/lessonTex.js";
 import {
-  CENTRAL_IDEA, DR_LIMITS, DR_STEPS, THREE_INGREDIENTS,
+  CENTRAL_IDEA, DR_LIMITS, DR_OPENING, DR_QUIZ, DR_STEPS, THREE_INGREDIENTS,
 } from "../src/ui/methods/dataReconciliationLesson.js";
 import {
   DIAGRAM_EDGES, DIAGRAM_NODES, DRIFT_DEFAULT_METER, DRIFT_DEFAULT_SIZE, DR_OPS, DR_UNIT, DR_WITNESS, balancesCsv,
@@ -77,8 +77,10 @@ import {
   type DrOp,
 } from "../src/ui/methods/dataReconciliationRun.js";
 import {
-  BayesPage, CentralIdea, GrossPage, PriorPage, ThreeAnswersPage, WhyPage, opOf,
+  CentralIdea, CovarianceFigure, ErrorSentence, GrossFigure, MeterTests, Elimination,
+  NarrowingFigure, PlantFigure, PriorBells, ThreeAnswersFigure, YesterdayFigure, grossOf, opOf,
 } from "../src/ui/methods/DataReconciliationTool.js";
+import { BalanceTable, ReconciliationTable } from "../src/ui/methods/DataReconciliationTool.js";
 import type { MethodRunState } from "../src/case/methodRun.js";
 import { witnessOutput } from "./witnessRead.js";
 
@@ -248,46 +250,57 @@ describe("data-reconciliation: every page renders from the engine's own CSVs", (
   it("reads every operation without a refusal", () => {
     for (const op of Object.keys(DR_OPS) as DrOp[]) expect(opOf(run, op, op).why).toBeNull();
   });
-  it("page 1 draws the readings, the truth and the balance residuals", () => {
-    const h = html(createElement(WhyPage, { honest }));
+  it("the plant figure draws the readings and the truth; the residual table the balances", () => {
+    const h = html(createElement(PlantFigure, { honest }));
     expect(h).toContain("146.4");
-    expect(h).toContain("F1 + F7 - F2 = 0");
-    expect(h).toContain("A plant read at one instant");
+    expect(h).toContain("true x (synthetic)");
+    const t = html(createElement(BalanceTable, { rows: honest.balances! }));
+    expect(t).toContain("mixer");
+    expect(DR_STEPS.find((q) => q.n === 3)!.body).toContain("F1 + F7 - F2 = 0");
   });
-  it("page 2 draws the reconciled flows and the multipliers", () => {
-    const h = html(createElement(BayesPage, { honest }));
+  it("the reconciliation table draws the reconciled flows and the by-balance parts", () => {
+    const h = html(createElement(ReconciliationTable, { t: honest.streams! }));
     expect(h).toContain("99.53");
     expect(h).toContain("by reactor");
+    expect(html(createElement(BalanceTable, { rows: honest.balances!, after: true }))).toContain("after");
   });
-  it("page 3 flags F3 and reads F3 back from the balances", () => {
-    const h = html(createElement(GrossPage,
-      { run, meter: "F3", size: 15, setMeter: () => {}, setSize: () => {} }));
+  it("the meter-removed example reads F3 back from the balances, and the global test is drawn", () => {
+    const g = grossOf(run);
+    expect(g.kept.why).toBeNull();
+    expect(g.without.why).toBeNull();
+    const h = html(createElement(MeterTests, { kept: g.kept, without: g.without, meter: "F3" }));
     expect(h).toContain("F3 (flagged)");
     expect(h).toContain("(from the balances)");
-    expect(h).toContain("reactor+separator");
+    expect(html(createElement(Elimination, { kept: g.kept, without: g.without })))
+      .toContain("reactor+separator");
+    expect(html(createElement(GrossFigure, { kept: g.kept }))).toContain("flagged");
   });
-  it("page 4 draws the precision table, the covariance and the bell curves", () => {
-    const h = html(createElement(PriorPage, { honest, prior }));
+  it("the covariance example draws the precision table, the matrix and the bell curves", () => {
+    const h = html(createElement(CovarianceFigure, { honest, prior }));
     expect(h).toContain("reconciled σ (with prior)");
-    expect(h).toContain("polyline");
+    const b = html(createElement(PriorBells, { prior }));
+    expect(b).toContain("polyline");
   });
-  it("page 2 draws F1 as a distribution: read 101.40 ± 2.00, believed 99.53 ± 1.18", () => {
-    const h = html(createElement(BayesPage, { honest }));
+  it("the narrowing example draws F1 as a distribution: read 101.40 ± 2.00, believed 99.53 ± 1.18", () => {
+    const h = html(createElement(NarrowingFigure, { honest }));
     expect(h).toContain("101.40 ± 2.00");
     expect(h).toContain("99.53 ± 1.18");
     expect(h).toContain("7 meters, 4 exact balances");
     expect(h).toContain("posterior after the balances");
   });
-  it("page 3 says, beside the chi-square, that its tests are frequentist", () => {
-    const h = html(createElement(GrossPage,
-      { run, meter: "F3", size: 15, setMeter: () => {}, setSize: () => {} }));
+  it("the global test says, beside the chi-square, that its tests are frequentist", () => {
+    const h = html(createElement(YesterdayFigure, { prior }));
     expect(h).toContain("frequentist tests");
-    expect(h).toContain("Two different questions: the frequentist test and a Bayesian one");
+    expect(h).toContain("see the section on fault questions");
+    expect(DR_STEPS.find((s) => s.n === 14)!.title).toContain("Frequentist tests");
   });
-  it("page 5 draws the three answers side by side, with the engine's numbers", () => {
-    const h = html(createElement(ThreeAnswersPage, { honest, prior }));
+  it("the error example quotes the engine's rms errors", () => {
+    expect(html(createElement(ErrorSentence, { honest }))).toContain("root-mean-square error");
+  });
+  it("the comparison draws the three answers side by side, with the engine's numbers", () => {
+    const h = html(createElement(ThreeAnswersFigure, { honest, prior }));
     for (const s of ["1 · Classical reconciliation", "2 · Bayes, flat prior",
-      "3 · Bayes, yesterday&#x27;s prior", "Three answers to one snapshot"])
+      "3 · Bayes, yesterday&#x27;s prior"])
       expect(h).toContain(s);
     expect(h).toContain("99.53 ± 1.18");       // the flat-prior posterior of F1
     expect(h).toContain("99.64 ± 0.82");       // the posterior with yesterday's prior
@@ -379,9 +392,8 @@ describe("data-reconciliation: Bayes is visible and central (C137)", () => {
     expect(s1.formula).toContain(String.raw`p(x \,|\, m) \;\propto\; p(m \,|\, x)\; p(x)`);
     expect(s1.body).toContain("Bayes is not merely a different way of calculating the same result");
     expect(CENTRAL_IDEA).toContain("It is a way of representing, and updating, what we know about the state of a process.");
-    //  C277: step 1 (the idea) is followed by the plant drawing, and step 2
-    //  by what the drawing showed -- the figure comes second, not third.
-    expect(tree(TOOL)).toMatch(/\{step\(1\)\}\s*\{\/\*[\s\S]*?\*\/\}\s*<PlantDiagram/);
+    //  The handbook chapter: the plant figure stands before its own section's text.
+    expect(tree(TOOL)).toMatch(/pieces: \[figure, \{ kind: "step", n: 2 \}/);
   });
 
   it("the word frequentist stands wherever the chi-square does", () => {
@@ -389,7 +401,7 @@ describe("data-reconciliation: Bayes is visible and central (C137)", () => {
     expect(withChi.map((s) => s.n)).toEqual([11, 17]);
     for (const s of withChi) expect(s.body, `step ${s.n}`).toMatch(/frequentist/i);
     const s11 = DR_STEPS.find((s) => s.n === 11)!;
-    expect(s11.title).toContain("global test");
+    expect(s11.title).toContain("Global test");
     expect(s11.body).toContain("frequentist"); // C277: lower case, DEV.md 4c C277
     expect(DR_STEPS.find((s) => s.n === 12)!.body).toContain("Frequentist");
     expect(DR_STEPS.find((s) => s.n === 14)!.formula).toContain(String.raw`\mathrm{Pr}(H_j \,|\, m)`);
@@ -428,10 +440,25 @@ describe("data-reconciliation: the page draws, the engine computes", () => {
 describe("data-reconciliation: the lesson text", () => {
   const all = DR_STEPS.map((s) => [s.title, s.body, s.note ?? "",
     ...(s.derivation ?? []).map((d) => d.step)].join(" ")).join(" ");
-  it("has twenty steps on five pages, and the page draws every one of them", () => {
+  it("has twenty steps, each placed as one section of the chapter", () => {
     expect(DR_STEPS.map((s) => s.n)).toEqual([...Array(20)].map((_, i) => i + 1));
     const src = tree(TOOL);
-    for (const s of DR_STEPS) expect(src, `step ${s.n}`).toContain(`{step(${s.n})}`);
+    for (const s of DR_STEPS)
+      expect(src, `step ${s.n}`).toMatch(new RegExp(`section\\("[a-z-]+", ${s.n}\\b|kind: "step", n: ${s.n}\\b`));
+  });
+  it("addresses no reader: no second person in the strings of the lesson or the chapter", () => {
+    const body = strip(`${all} ${DR_OPENING} ${tree(TOOL)} ${tree(RUN)}`).replace(/\/\*[\s\S]*?\*\//g, "");
+    expect(body).not.toMatch(/\b(you|your|yours|yourself)\b/i);
+    for (const q of DR_QUIZ)
+      expect(`${q.q} ${q.options.join(" ")} ${q.feedback}`).not.toMatch(/\b(you|your)\b/i);
+    for (const l of DR_LIMITS) expect(`${l.title} ${l.body}`).not.toMatch(/\b(you|your)\b/i);
+  });
+  it("is a handbook chapter: no page, no step number, no prediction in its text", () => {
+    const text = `${all} ${DR_OPENING} ${DR_LIMITS.map((l) => l.body).join(" ")}`;
+    expect(text).not.toMatch(/\bpages?\b|\bsteps? \d/);
+    expect(tree(TOOL)).toContain('form: "handbook"');
+    expect(tree(TOOL)).not.toContain("lessonPredict");
+    expect(DR_OPENING).toContain("synthetic");
   });
   it("quotes nothing", () => {
     expect(all).not.toMatch(/["“”]/);

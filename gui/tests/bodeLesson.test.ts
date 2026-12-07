@@ -61,6 +61,17 @@ const MODULES = [
 // ---- the lesson's shape ----------------------------------------------------
 
 describe("the Bode lesson's shape", () => {
+  it("is a handbook chapter: it sets form handbook and addresses no reader", () => {
+    const tool = readFileSync(join(ROOT, "gui/src/ui/methods/BodeTool.tsx"), "utf-8");
+    expect(tool).toMatch(/form: "handbook"/);
+    for (const mod of MODULES.filter((m) => !m.endsWith("bodeMath.ts"))) {
+      const src = readFileSync(join(ROOT, mod), "utf-8");
+      //  string literals and JSX text only: comments are not user-visible
+      const visible = src.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+      expect(visible, `${mod} addresses the reader`).not.toMatch(/\byou(r|rself)?\b/i);
+    }
+  });
+
   it("runs 1..8 with no gaps and no repeats", () => {
     expect(BODE_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
   });
@@ -151,7 +162,7 @@ describe("every number the page quotes is recomputed here", () => {
   });
 
   it("the PID's cancellation frequency claim holds at 1/sqrt(tI·tD)", () => {
-    expect(stepText(6)).toContain("1/√(τ_I·τ_D)");
+    expect(stepText(6)).toContain(String.raw`\omega = 1/\sqrt{\tau_I\tau_D}`);
     const c = { mode: "PID" as const, Kc: 2, tauIS: 300, tauDS: 12 };
     const r = controllerResponse(c, 1 / Math.sqrt(c.tauIS * c.tauDS));
     expect(r.phaseRad).toBeCloseTo(0, 14);
@@ -164,12 +175,10 @@ describe("every number the page quotes is recomputed here", () => {
 
   it("step 5's dead-time claim: magnitude exactly one, phase unbounded", () => {
     const t = stepText(5);
-    //  The lesson no longer sets words in capitals for emphasis (DEV.md 4c
-    //  C277); the claims below are the same, in lower case.
     expect(t).toContain("exactly one");
-    expect(t).toContain("−ω·θ");
-    //  and the page must say Choupo has no such unit, because it has none
-    expect(t).toContain("no unit operation that models a transport delay");
+    expect(t).toContain("-\\omega\\theta");
+    //  and the chapter must say Choupo lacks such a unit, because it does
+    expect(t).toContain("Choupo's unit operations lack a transport delay");
   });
 });
 

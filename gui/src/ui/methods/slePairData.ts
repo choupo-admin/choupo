@@ -115,6 +115,17 @@ export const FUSION_YANG: SolidFusion = {
   source: YANG_2012,
 };
 
+/** The fusion data the ENGINE's crystallising ice carries, read from the
+ *  catalogue record data/standards/components/water.dat (`Hfus 6008.0;`
+ *  and the triple point 273.16 K; slePair.test.ts reads both back from the
+ *  record).  It is the one solid of this chapter whose condition the engine
+ *  evaluates itself (phaseSplitScan on an ice + liquor flash). */
+export const WATER_FUSION = { Tfus: 273.16, dHfus: 6008, record: "data/standards/components/water.dat" } as const;
+
+/** The witness case whose run is set beside the relation. */
+export const ICE_WITNESS = "props/thermo/phaseSplit01_freeze_water_ethanol";
+export const ICE_CSV = "freeze.csv";
+
 /** Yang et al. 2012, the crystal's molar heat capacity [T K, Cp J/(mol K)]. */
 export const CP_CRYSTAL: readonly (readonly [number, number])[] = [
   [281.06, 137.3865075], [287.01, 140.07317698], [293.02, 142.8819678], [299, 145.20227326],

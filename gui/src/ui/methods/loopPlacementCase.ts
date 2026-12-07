@@ -40,8 +40,9 @@
     x-Tj   : cv x_2Butanol     -> mv T_jacket
 
   cv `x_2Butanol` is the vessel's product mole fraction
-  (src/unitOperations/dynamic/DynamicCSTR.cpp:1400) and mv `F_in` scales the
-  inlet's component flows proportionally (DynamicCSTR.cpp:1296).
+  (src/unitOperations/dynamic/DynamicCSTR.cpp, its published variables) and mv
+  `F_in` scales the inlet's component flows proportionally (DynamicCSTR.cpp,
+  the `F_in` key of its manipulated variables).
 \*---------------------------------------------------------------------------*/
 
 import { applyScalarOverride } from "../../case/methodRun.js";

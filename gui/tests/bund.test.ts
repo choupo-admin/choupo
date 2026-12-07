@@ -47,7 +47,7 @@ import {
   shellHeight, simulate, termVolume, wallForEngineRule, wallLoad, G_N,
   type Bund, type ScenarioInput, type Tank,
 } from "../src/ui/methods/bund.js";
-import { BUND_LIMITS, BUND_QUIZ, BUND_SOURCES, BUND_STEPS } from "../src/ui/methods/bundLesson.js";
+import { BUND_LIMITS, BUND_OPENING, BUND_QUIZ, BUND_SOURCES, BUND_STEPS } from "../src/ui/methods/bundLesson.js";
 import { BundTool, BUND_TITLE } from "../src/ui/methods/BundTool.js";
 import { texParses } from "../src/ui/methods/lessonTex.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
@@ -298,24 +298,24 @@ describe("the lesson text", () => {
         if (d.eq) expect(texParses(d.eq), `step ${s.n} derivation`).toBe(true);
     }
   });
-  it("every bund.ts line it cites is the function it names", () => {
+  it("every bund.ts function it cites exists", () => {
     const src = tree("gui/src/ui/methods/bund.ts").split("\n");
-    const cites = [...all.matchAll(/bund\.ts:(\d+) \((\w+)/g)];
+    const cites = [...all.matchAll(/bund\.ts, function (\w+)/g)];
     expect(cites.length).toBeGreaterThan(6);
     for (const c of cites)
-      expect(src[Number(c[1]) - 1], `bund.ts:${c[1]}`).toContain(`function ${c[2]}`);
+      expect(src.some((l) => l.includes(`function ${c[1]}(`)), `bund.ts, function ${c[1]}`).toBe(true);
   });
-  it("every engine line it cites is the one it names", () => {
+  it("every engine function and line it cites exists", () => {
     const hdr = tree("src/postProcessing/layout/BundArithmetic.H").split("\n");
-    const cites = [...all.matchAll(/BundArithmetic\.H:(\d+) \((\w+)/g)];
+    const cites = [...all.matchAll(/BundArithmetic\.H, function (\w+)/g)];
     expect(cites.length).toBeGreaterThan(6);
     for (const c of cites)
-      expect(hdr[Number(c[1]) - 1], `BundArithmetic.H:${c[1]}`).toContain(`inline scalar ${c[2]}`);
+      expect(hdr.some((l) => l.includes(`inline scalar ${c[1]}(`)), `BundArithmetic.H, function ${c[1]}`).toBe(true);
     const pl = tree("src/postProcessing/layout/PlantLayout.cpp").split("\n");
-    const net = /PlantLayout\.cpp:(\d+)\) and holds/.exec(all)!;
-    expect(pl[Number(net[1]) - 1]).toContain("b.netVolume = b.grossVolume - b.displacedVolume");
-    const pit = /PlantLayout\.cpp:(\d+)\) and announces/.exec(all)!;
-    expect(pl[Number(pit[1]) - 1]).toContain("b.grossVolume = b.pitLength * b.pitWidth * b.pitDepth");
+    expect(all).toContain("PlantLayout.cpp, the line b.netVolume = b.grossVolume - b.displacedVolume");
+    expect(pl.some((l) => l.includes("b.netVolume = b.grossVolume - b.displacedVolume"))).toBe(true);
+    expect(all).toContain("PlantLayout.cpp, the line b.grossVolume = b.pitLength * b.pitWidth * b.pitDepth");
+    expect(pl.some((l) => l.includes("b.grossVolume = b.pitLength * b.pitWidth * b.pitDepth"))).toBe(true);
   });
   it("the TypeScript twin names the header function it mirrors", () => {
     const src = tree("gui/src/ui/methods/bund.ts").replace(/\n\s*\*\s*/g, " ");
@@ -349,7 +349,7 @@ describe("the lesson text", () => {
   });
   it("calls the 110 % / 25 % rule an example, never an obligation", () => {
     //  Emphasis capital lowered (DEV.md 4c C277); the claim is unchanged.
-    expect(all).toContain("treats the figures as an example");
+    expect(all).toContain("this chapter treats the figures as an example");
     expect(all).not.toMatch(/\bmust hold 110\b|\bis required by law everywhere\b/);
   });
   it("closes on Vitor's reflection, verbatim from his specification", () => {
@@ -369,14 +369,35 @@ describe("the registry and the page", () => {
   const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(BundTool)));
   const text = html.replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/&amp;/g, "&")
     .replace(/\s+/g, " ");
-  it("renders every step, the three benches, the limits and the sources, with no NaN", () => {
+  it("renders every step, the nine examples, the limits and the sources, with no NaN", () => {
     expect(text).toContain(BUND_TITLE);
     for (const s of BUND_STEPS) expect(text).toContain(s.title);
-    for (const id of ["bund-design", "bund-scenarios", "bund-exercise", "bund-closing"])
+    for (const id of ["bund-figure", "bund-design", "bund-scenarios", "bund-exercise", "bund-closing", "bund-sources"])
       expect(html).toContain(`data-testid="${id}"`);
+    for (let n = 1; n <= 9; n++) expect(html).toContain(`data-example="${n}"`);
     for (const l of BUND_LIMITS) expect(text).toContain(l.title);
     expect(text).toContain(CLOSING_REFLECTION);
     expect(html).toContain("normal operation");
+    expect(html).toContain("data-handbook-opening");
     expect(html).not.toMatch(/NaN|undefined|Infinity/);
+  });
+});
+
+describe("the handbook form", () => {
+  const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(BundTool)));
+  const strip = html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  it("opens with the figure before the first section's text, with no lead, no prediction and no second person", () => {
+    expect(html).not.toContain("data-lesson-lead");
+    expect(html).not.toContain("data-waits-for-prediction");
+    expect(html.indexOf('data-testid="bund-figure"')).toBeLessThan(html.indexOf("A chemical plant must be designed"));
+    for (const t of [BUND_OPENING, ...BUND_STEPS.map((x) => x.body), ...BUND_LIMITS.map((x) => x.body),
+      ...BUND_QUIZ.map((q) => `${q.q} ${q.options.join(" ")} ${q.feedback}`)])
+      expect(t).not.toMatch(/\b(you|your|yourself)\b/i);
+    expect(strip).not.toMatch(/\b(you|your|yourself)\b/i);
+  });
+  it("heads the sections by quantity and the foot by Problems", () => {
+    expect(strip).toContain("Problems");
+    for (const t of ["Geometric capacity", "Displaced volume", "Net volume and useful capacity", "The 110 % / 25 % capacity rule"])
+      expect(strip).toContain(t);
   });
 });

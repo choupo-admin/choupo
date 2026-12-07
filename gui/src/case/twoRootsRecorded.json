@@ -1,5 +1,7 @@
 {
  "_comment": "RECORDED engine run: written by bin/curate/c547_two_roots_table.py (choupoProps, propertyScan1D per isotherm). Do not edit by hand.",
+ "case": "scratch propertyScan1D in P, pure propane, formulation phiPhi, model PengRobinson (bin/curate/c547_two_roots_table.py)",
+ "engineCommit": "e0f6f2eac9",
  "eos": "Peng-Robinson",
  "fluid": {
   "name": "propane",

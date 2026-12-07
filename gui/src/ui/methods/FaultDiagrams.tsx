@@ -121,7 +121,7 @@ function D2(): JSX.Element {
         </g>
       ))}
       <Tx x={190} y={158} anchor="middle" size={10}>agree on the period (set equal)</Tx>
-      <Tx x={400} y={158} anchor="middle" size={10}>differ on the other two: measure those</Tx>
+      <Tx x={400} y={158} anchor="middle" size={10}>differ on the other two</Tx>
     </DiagramFrame>
   );
 }
@@ -177,7 +177,7 @@ function D5(): JSX.Element {
   ];
   const cols = [ORANGE, BLUE, GREEN, RED];
   return (
-    <DiagramFrame n={5} title="Four lessons: separate the hypotheses, use conserved quantities, use redundancy, beware a controller watching itself">
+    <DiagramFrame n={5} title="Four rules: separate the hypotheses, use conserved quantities, use redundancy, a controller can regulate its own effect">
       {t.map((r, i) => (
         <g key={r[0]}>
           <rect x={14 + 136 * i} y={30} width={124} height={96} rx={8} fill="none" stroke={cols[i]!} strokeWidth={1.6} />

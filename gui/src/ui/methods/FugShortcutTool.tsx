@@ -589,7 +589,7 @@ export function FugShortcutTool(): JSX.Element {
   // ---- The engine's error messages, verbatim ---------------------------------
   const failures = shortcut.failures.length > 0 && (
     <Alert color="red" variant="light"
-      title="choupoSolve (WASM): shortcut points that ended with an error">
+      title="choupoSolve: shortcut points that ended with an error">
       {shortcut.failures.map((f) => (
         <Text key={f.label} size="xs" ff="monospace"
           style={{ whiteSpace: "pre-wrap" }}>
@@ -652,15 +652,12 @@ export function FugShortcutTool(): JSX.Element {
           ) : !busy && shortcut.failures.length === 0 ? (
             <Box p="xl">
               <Text c="dimmed" size="sm" maw={560}>
-                No shortcut answer yet. The figure reads a{" "}
-                <code>shortcutColumn</code> run and needs{" "}
-                <code>N_min</code>, <code>R_min</code>, <code>theta</code>,{" "}
-                <code>N_theoretical</code>, <code>R</code>,{" "}
-                <code>alpha_LK_HK</code>, <code>x_D_LK</code> and{" "}
-                <code>D</code> among one unit&apos;s KPIs.  (<code>feed_stage</code>{" "}
-                is optional: the engine withholds it when the Kirkbride
+                No shortcut result is available. The figure requires the
+                shortcut column&apos;s published N_min, R_min, θ, N, R,
+                α_LK, x_D,LK and distillate flow D. The feed stage is
+                optional: the engine withholds it when the Kirkbride
                 equation cannot be formed, and the comparison then places the
-                feed at mid-column.)
+                feed at mid-column.
               </Text>
             </Box>
           ) : null}
@@ -910,7 +907,7 @@ export function FugShortcutTool(): JSX.Element {
       </Example>
       {ladder.failures.length > 0 && (
         <Alert color="red" variant="light"
-          title="choupoSolve (WASM): stage counts that ended with an error">
+          title="choupoSolve: stage counts that ended with an error">
           {ladder.failures.map((f) => (
             <Text key={f.label} size="xs" ff="monospace"
               style={{ whiteSpace: "pre-wrap" }}>
@@ -921,12 +918,12 @@ export function FugShortcutTool(): JSX.Element {
       )}
       {compare && !ladder.busy && crossing.aboveWindow && rungs.length > 0 && (
         <Alert color="orange" variant="light"
-          title="The ladder did not reach the separation">
+          title="The stage counts tried do not reach the separation">
           <Text size="xs">
             No stage count between {rungs[0]!.nStages} and{" "}
             {rungs[rungs.length - 1]!.nStages} reached x_D ={" "}
-            {target.toFixed(4)}. The answer is above the range tried: raise
-            &quot;stage counts above&quot;. The page extrapolates nothing.
+            {target.toFixed(4)}. The answer lies above the range tried; a larger value of
+            &quot;stage counts above&quot; extends the range. No value is extrapolated.
           </Text>
         </Alert>
       )}
@@ -935,7 +932,8 @@ export function FugShortcutTool(): JSX.Element {
           title="The lowest stage count tried already met the separation">
           <Text size="xs">
             {crossing.nStages} stages is the smallest count that was tried, so
-            the answer may be lower. Raise &quot;stage counts below&quot;.
+            the answer may be lower; a larger value of &quot;stage counts below&quot;
+            extends the range downward.
           </Text>
         </Alert>
       )}
@@ -944,7 +942,7 @@ export function FugShortcutTool(): JSX.Element {
         <Stack gap={8}>
           <KnobField
             label="compare with the stage-by-stage column"
-            hint="Off, the page solves the shortcut column alone.">
+            hint="When off, only the shortcut column is solved.">
             <Switch size="sm" checked={compare} onChange={(e) => setCompare(e.currentTarget.checked)}
               label={compare ? "on" : "off"} />
           </KnobField>
@@ -991,13 +989,13 @@ export function FugShortcutTool(): JSX.Element {
 
       <Text size="xs" c="dimmed">
         <strong>Assumptions behind the shortcut numbers above.</strong> The
-        relative volatility is <strong>constant</strong>, evaluated at the
+        relative volatility is constant, evaluated at the
         feed bubble point{basis
           ? ` (α_LK = ${basis.alpha.toFixed(3)} here)`
-          : ""}. The Underwood equations assume <strong>constant molar
-        overflow</strong>. The result is a <strong>stage count, not a
-        design</strong>, in equilibrium stages. The Gilliland step is an{" "}
-        <strong>empirical correlation</strong> between two derived limits.
+          : ""}. The Underwood equations assume constant molar
+        overflow. The result is a stage count, not a
+        design, in equilibrium stages. The Gilliland step is an{" "}
+        empirical correlation between two derived limits.
         {compare && crossing.nStages != null && operating
           ? ` Here the shortcut gives ${operating.N.toFixed(2)} stages and the`
             + ` stage-by-stage column reaches the same products with`

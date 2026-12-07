@@ -34,12 +34,19 @@ License
 \*---------------------------------------------------------------------------*/
 
 import { readFileSync } from "node:fs";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { MantineProvider } from "@mantine/core";
 import { describe, expect, it } from "vitest";
 
 import {
-  LIMITING_LIMITS, LIMITING_STEPS,
+  LIMITING_LIMITS, LIMITING_OPENING, LIMITING_QUIZ, LIMITING_STEPS,
 } from "../src/ui/methods/limitingReactantLesson.js";
-import { purgeLoop, purgeFromSlider } from "../src/ui/methods/LimitingReactantTool.js";
+import {
+  AMMONIA, epsilonBound, LimitingReactantTool, purgeLoop, purgeFromSlider,
+} from "../src/ui/methods/LimitingReactantTool.js";
+import { chapterSlug } from "../src/ui/methods/chapters.js";
+import { OriginWordsProvider } from "../src/ui/methods/origin.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 
 const prose = (s: string): string => s.replace(/\s+/g, " ").trim();
@@ -61,7 +68,7 @@ describe("the lesson", () => {
     expect(f).toContain(String.raw`r_\mathrm{in}`);
     //  C150 R18: the balance ties the fresh ratio to the extent and the
     //  losses; it is not FREE, but it is not removed from the design either.
-    expect(all(2)).toContain("not a free design variable");
+    expect(all(2)).toContain("ties");
     expect(all(2)).toContain("together");
     expect(all(2)).toContain("already specified");
     expect(all(2)).not.toContain("not a design variable");
@@ -81,14 +88,14 @@ describe("the lesson", () => {
     expect(s).toContain("4409.559");
   });
 
-  it("gives each heuristic its source, and says what was NOT read", () => {
+  it("gives each heuristic its source, and names what was not read back", () => {
     const s = all(5);
     expect(s).toContain("US 2,734,906");
     expect(s).toContain("EP 0 873 291 B1");
     expect(s).toContain("was not read back online");
   });
 
-  it("names the four things it does not show", () => {
+  it("states the four limits by their quantity", () => {
     expect(LIMITING_LIMITS.map((l) => l.id)).toEqual(
       ["one-reaction", "non-selective-purge", "no-kinetics", "one-witness"]);
   });
@@ -123,7 +130,8 @@ describe("the purge-loop arithmetic", () => {
     expect(rIn.toFixed(3)).toBe("3.579");
     expect(X.toFixed(3)).toBe("0.336");
     expect(all(4)).toContain(rIn.toFixed(3));
-    expect(all(6)).toContain(`X = ${X.toFixed(3)}`);
+    expect(AMMONIA.X.toFixed(3)).toBe(X.toFixed(3));
+    expect(String(AMMONIA.rInCase)).toBe(rIn.toFixed(3));
   });
 
   it("reproduces step 4's predicted shift of 0.051 for the ammonia loop", () => {
@@ -131,13 +139,86 @@ describe("the purge-loop arithmetic", () => {
     expect(r.rIn - 3).toBeCloseTo(0.0506, 3);
   });
 
-  it("refuses a fresh feed too short of B for the conversion", () => {
+  it("excludes a steady state for a fresh feed too short of B for the conversion", () => {
     expect(purgeLoop(3, -0.01, 0.35, 0.002)).toBeNull();
     expect(purgeLoop(3, -1e-4, 0.35, 0.002)).not.toBeNull();
   });
 
   it("maps the logarithmic purge slider", () => {
     expect(purgeFromSlider(-3)).toBeCloseTo(0.001, 15);
+  });
+});
+
+describe("the plant balance and the recorded run", () => {
+  it("closes step 2's balance at the ammonia point: xi + L_A = 1 and nu xi + L_B = nu (1 + eps)", () => {
+    const a = purgeLoop(AMMONIA.nu, AMMONIA.eps, AMMONIA.X, AMMONIA.p)!;
+    expect(a.xi + a.lossA).toBeCloseTo(1, 12);
+    expect(AMMONIA.nu * a.xi + a.lossB).toBeCloseTo(AMMONIA.nu * (1 + AMMONIA.eps), 12);
+  });
+
+  it("the bound is the exact limit of the closed form", () => {
+    const b = epsilonBound(0.35, 0.002);
+    expect(purgeLoop(3, b + 1e-9, 0.35, 0.002)).not.toBeNull();
+    expect(purgeLoop(3, b - 1e-6, 0.35, 0.002)).toBeNull();
+  });
+
+  it("the recirculation ratio of step 6 is r_in / (nu X) - 1 at the recorded point", () => {
+    const a = purgeLoop(3, 1e-4, 0.336, 0.002)!;
+    expect(a.rhoB).toBeCloseTo(a.rIn / (3 * 0.336) - 1, 12);
+    expect(AMMONIA.rInCase / (3 * AMMONIA.X) - 1).toBeCloseTo(2.55, 2);
+  });
+
+  it("step 4 and the quiz quote the case's inlet ratio and the same let-down and purge ratios", () => {
+    const q = LIMITING_QUIZ.find((x) => x.id === "ammonia-loop")!;
+    expect(q.q).toContain(String(AMMONIA.rInCase));
+    expect(q.feedback).toContain("2.75");
+    expect(q.feedback).toContain("3.87");
+    expect(all(4)).toContain("2.75");
+    expect(all(4)).toContain("3.87");
+  });
+});
+
+describe("the chapter as drawn", () => {
+  const html = renderToStaticMarkup(createElement(MantineProvider, null,
+    createElement(OriginWordsProvider, { value: "words" }, createElement(LimitingReactantTool))));
+  const text = html.replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/&amp;/g, "&").replace(/\s+/g, " ");
+  const h4 = [...html.matchAll(/<h4[^>]*>(.*?)<\/h4>/g)].map((m) => m[1]!.replace(/<[^>]+>/g, "").replace(/&#x27;/g, "'"));
+
+  it("draws the six sections in order, then Problems, then the limits", () => {
+    expect(h4).toEqual([...LIMITING_STEPS.map((s) => s.title), "Problems", "Limits and sources"]);
+    expect(html).toContain("data-handbook-opening");
+    expect(html).not.toContain("data-lesson-lead");
+    expect(html).not.toContain("data-waits-for-prediction");
+  });
+
+  it("puts the figure and its controls before the first section's text", () => {
+    expect(html.indexOf("data-ratio-figure")).toBeGreaterThan(html.indexOf("data-handbook-opening"));
+    expect(html.indexOf("data-ratio-figure")).toBeLessThan(html.indexOf(LIMITING_STEPS[0]!.body.slice(0, 40)));
+  });
+
+  it("draws the four examples, each with an origin mark", () => {
+    for (let n = 1; n <= 4; n++) {
+      const at = html.indexOf(`data-example="${n}"`);
+      expect(at, `Example ${n} is not drawn`).toBeGreaterThan(0);
+      expect(html.slice(at, at + 2500)).toContain("data-origin=");
+    }
+  });
+
+  it("keeps the section keys short enough to be whole titles", () => {
+    for (const s of LIMITING_STEPS) expect(chapterSlug(s.title).length).toBeLessThan(80);
+  });
+
+  it("addresses no reader: no second person in the strings of the chapter", () => {
+    const src = [
+      LIMITING_OPENING,
+      ...LIMITING_STEPS.map((s) => [s.title, s.body, s.note ?? "", ...(s.derivation ?? []).map((d) => d.step),
+        ...(s.where ?? []).map((w) => w.means)].join(" ")),
+      ...LIMITING_QUIZ.map((q) => [q.q, ...q.options, q.feedback].join(" ")),
+      ...LIMITING_LIMITS.map((l) => l.title + " " + l.body),
+      text,
+    ].join(" ");
+    expect(src).not.toMatch(/\b(you|your|yours|yourself)\b/i);
+    expect(src).not.toMatch(/\b(try|notice|watch|imagine|raise)\b/i);
   });
 });
 

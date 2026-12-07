@@ -124,6 +124,22 @@ export function smoothOptimum(spec = SPEC): { s: number; r: number; f: number } 
   return { s, r, f: r + 1 + C_STAGE * s };
 }
 
+/** Closed form of the smooth landscape (derived in the chapter): on the active
+ *  limit r/(r+1) = a = L/(s - s0) with L = -ln(1 - p)/k, the cost along it is
+ *  f(s) = 1/(1 - a) + c s and df/ds = 0 gives s* = s0 + L + sqrt(L/c).  The
+ *  multiplier is the explicit derivative of f along the limit at fixed s,
+ *  (1/(1 - a)^2)(1/(s* - s0)) dL/dp, with dL/dp = 1/(k(1 - p)).
+ *  Valid where r* lies inside the box; the tests hold it to smoothOptimum()
+ *  and to the SQP multiplier. */
+export function smoothClosedForm(spec = SPEC): { L: number; s: number; r: number; f: number; lambda: number } {
+  const L = -Math.log(1 - spec) / K_SEP;
+  const t = L + Math.sqrt(L / C_STAGE);
+  const a = L / t;
+  const r = a / (1 - a);
+  const lambda = (1 / ((1 - a) * (1 - a))) / t / (K_SEP * (1 - spec));
+  return { L, s: S0 + t, r, f: r + 1 + C_STAGE * (S0 + t), lambda };
+}
+
 /** The best integer stage count, each with its own best reflux: the
  *  enumeration optim06 does, on the toy. */
 export function enumerateStages(spec = SPEC): {
@@ -376,7 +392,7 @@ export function runSqp(land: LandscapeId, x0: Pt = START, spec = SPEC, maxIter =
     const QP = activeSetQP(qp);
     if (QP.infeasible || !QP.converged) {
       reason = "QP infeasible: the linearised limit cannot hold inside the box"
-        + " (the engine relaxes it by Powell's rule; this page stops)";
+        + " (the engine relaxes it by Powell's rule; this chapter stops)";
       steps.push({
         it, x: [xs[0] * sc[0], xs[1] * sc[1]], f: base.f, g: base.g,
         gradF: [gf[0] / sc[0], gf[1] / sc[1]], gradG: [gg[0] / sc[0], gg[1] / sc[1]],
@@ -469,11 +485,11 @@ export const MADS_SIMPLIFICATIONS: readonly string[] = [
     + "a +-2^l entry, and the two negatives), drawn afresh at every iteration from a seeded generator.",
   "Mesh and poll sizes: mesh size 4^-l and poll size 2^-l in coordinates scaled to the unit box, so the mesh size is "
     + "min(poll, poll^2) of Algorithm 2.1; a success coarsens by one level (not beyond 1), a failure refines by one.",
-  "The poll directions are random, so the seed table of the page is a property of THESE directions; other published constructions "
+  "The poll directions are random, so the seed table of this chapter is a property of these directions; other published constructions "
     + "are deterministic and give different runs from the same start.",
   "The search step is empty: only the poll step runs, and the poll is COMPLETE (every poll point is evaluated).",
   "On the stepped landscape the stage count is an integer: a poll step in it is rounded to a whole number of stages and is never zero when "
-    + "the direction is not, so the integer mesh is never finer than one stage.  This is the page's rule, not a "
+    + "the direction is not, so the integer mesh is never finer than one stage.  This is this chapter's rule, not a "
     + "statement of a paper.",
   "The progressive barrier is a simplification written from the survey of Larson, Menickelly and Wild: the violation "
     + "is h = max(0, g)^2, a trial with h above the threshold h_max is thrown away, a feasible incumbent and an "
@@ -644,7 +660,7 @@ export function runMads(land: LandscapeId, x0: Pt = START, seed = 7, maxIter = 1
     });
     if (outcome === "success") l = Math.max(0, l - 1);
     else if (outcome === "failure") l += 1;
-    if (l >= L_STOP) { reason = "poll size below 1e-3 (the mesh is as fine as the page goes)"; break; }
+    if (l >= L_STOP) { reason = "poll size below 1e-3 (the mesh is as fine as this chapter goes)"; break; }
   }
   const bestX = incF ? incF.x : incI!.x;
   const eb = cost(land, bestX[0], bestX[1]);

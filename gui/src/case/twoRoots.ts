@@ -14,8 +14,8 @@
 
 /*---------------------------------------------------------------------------*\
   twoRoots -- the algebra of ONE cubic isotherm of a pure fluid, and the
-  recorded engine run it is held against, for the EduTool chapter "Why does a
-  fluid have two roots?" (gui/src/ui/methods/TwoRootsTool.tsx).
+  recorded engine run it is held against, for the EduTool chapter "Roots of a
+  cubic equation of state" (gui/src/ui/methods/TwoRootsTool.tsx).
 
   WHAT IS THE ENGINE'S AND WHAT IS THE PAGE'S, said once.
 
@@ -62,7 +62,11 @@ export interface IsothermRecord {
   advisories: string[];
   points: IsoPoint[];
 }
-export interface TwoRootsRecord { eos: string; fluid: FluidRecord; isotherms: IsothermRecord[] }
+export interface TwoRootsRecord {
+  /** The name of the scratch case the recording script wrote, and the commit the engine's banner printed. */
+  case: string; engineCommit: string;
+  eos: string; fluid: FluidRecord; isotherms: IsothermRecord[];
+}
 
 export const RECORD = recorded as unknown as TwoRootsRecord;
 export const FLUID: FluidRecord = RECORD.fluid;
@@ -72,6 +76,23 @@ export function isothermRecord(T_K: number): IsothermRecord {
   const r = RECORD.isotherms.find((i) => i.T_K === T_K);
   if (!r) throw new Error(`twoRoots: no recorded isotherm at ${T_K} K`);
   return r;
+}
+
+/** The points of a live `propertyScan1D` in P (columns P, Z, v_molar), as the
+ *  engine wrote them; null when the text is not such a table. */
+export function parseIsothermCsv(csv: string): IsoPoint[] | null {
+  const lines = csv.trim().split(/\r?\n/);
+  const head = (lines[0] ?? "").split(",").map((h) => h.trim());
+  const iP = head.indexOf("P"), iZ = head.indexOf("Z"), iV = head.indexOf("v_molar");
+  if (iP < 0 || iZ < 0 || iV < 0) return null;
+  const out: IsoPoint[] = [];
+  for (const line of lines.slice(1)) {
+    const c = line.split(",").map(Number);
+    const p = { P_Pa: c[iP]!, Z: c[iZ]!, v_m3mol: c[iV]! };
+    if (!Number.isFinite(p.P_Pa) || !Number.isFinite(p.Z) || !Number.isFinite(p.v_m3mol)) return null;
+    out.push(p);
+  }
+  return out.length > 0 ? out : null;
 }
 
 // ---- Peng-Robinson for one component (the engine's constants) -------------------------

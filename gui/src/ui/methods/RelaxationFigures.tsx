@@ -208,7 +208,7 @@ export function SlopeHandle({ a, lo, hi, label, onGain }: {
   return (
     <svg ref={ref} viewBox={`0 0 ${S} ${S}`} width={S}
       style={{ display: "block", touchAction: "none" }}
-      role="img" aria-label={`Drag to set ${label}`}
+      role="img" aria-label={`Handle for ${label}`}
       onPointerMove={move}
       onPointerUp={() => { drag.current = false; }}
       onPointerLeave={() => { drag.current = false; }}>
@@ -225,7 +225,7 @@ export function SlopeHandle({ a, lo, hi, label, onGain }: {
           (e.target as Element).setPointerCapture(e.pointerId);
         }} />
       <text x={S / 2} y={S - 3} textAnchor="middle" fontSize={9} fill={INK}>
-        drag: {label} = {a.toFixed(2)}
+        {label} = {a.toFixed(2)}
       </text>
     </svg>
   );
@@ -289,7 +289,7 @@ export function GainMap({ a, w, onPoint }: {
         <rect x={MX0} y={my(W_MAX)} width={MX1 - MX0}
           height={my(ENGINE_W_MAX) - my(W_MAX)} fill={OVER_FILL} />
         <text x={MX1 - 4} y={my(W_MAX) + 12} textAnchor="end" fontSize={9}
-          fill={INK}>w &gt; 1: over-relaxation (Wegstein; the engine key refuses)</text>
+          fill={INK}>w &gt; 1: over-relaxation (Wegstein; outside recycleRelaxation)</text>
         <text x={mx(1.5)} y={my(0.5)} textAnchor="middle" fontSize={10}
           fill={INK}>a &gt; 1: no w converges</text>
         <text x={mx(-0.6)} y={my(0.25)} textAnchor="middle" fontSize={10}
