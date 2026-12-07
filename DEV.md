@@ -25393,6 +25393,8 @@ defect — look for what else went with it.
 
 > **C634. AN ASSISTANT-WRITTEN CASE OPENS AS 'RUN FAILED' (2026-12-06).**  A case with no 0/ files for its outlets is refused and the app asks 'Complete 0/'; Vítor raised it twice.  Status: BACKLOG.tsv.
 
+> **C635. RESIDUE CURVE MAPS OF QUATERNARY SYSTEMS (2026-12-07).**  Vítor asked how quaternary residue curves are drawn and which form serves engineering; the map is ternary only today.  Order: unfolded faces, then the structure diagram, then the tetrahedron.  Status: BACKLOG.tsv.
+
 ## 4d. DIAGNOSED AND REVERTED, ready to be redone from this record
 
 > **2026-09-24.**  The change below was written, compiled, RUN, and then
