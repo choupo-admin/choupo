@@ -7,7 +7,7 @@
 
 LOOK UP, never read end to end, and open only the part that holds the name.  Prose, reasons and worked examples: [`unit-ops.md`](unit-ops.md); every description: [`schemas-reference.md`](schemas-reference.md); components: [`components.md`](components.md).  The key-line legend is at the head of each part.
 
-Registered names: 62 steady units, 9 batch vessels, 4 time-integrated units, 59 property operations.
+Registered names: 62 steady units, 9 batch vessels, 4 time-integrated units, 60 property operations.
 
 ## Parts: the file that holds each steady unit and each props operation
 
@@ -15,7 +15,7 @@ Registered names: 62 steady units, 9 batch vessels, 4 time-integrated units, 59 
 - [`registry-reference-units-i-v.md`](registry-reference-units-i-v.md): Steady units, 26 entries, `ionExchanger` to `valve`
 - [`registry-reference-props-a-f.md`](registry-reference-props-a-f.md): Property operations, 18 entries, `activityCoefficients` to `fitParameters`
 - [`registry-reference-props-f-p.md`](registry-reference-props-f-p.md): Property operations, 20 entries, `flashSpec` to `polarisationIndex`
-- [`registry-reference-props-p-v.md`](registry-reference-props-p-v.md): Property operations, 21 entries, `poreTransport` to `vleConsistency`
+- [`registry-reference-props-p-v.md`](registry-reference-props-p-v.md): Property operations, 22 entries, `poreTransport` to `vleConsistency`
 
 ## Registries (the `model` / `type` words each factory accepts)
 

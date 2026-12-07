@@ -85,6 +85,7 @@ vapour, the boiling envelope and tie lines published).  Grammar and how to read 
 | phase split along T or P | `phaseSplitScan` | `thermo/phaseSplit01_freeze_water_ethanol` |
 | a flash at a spec pair (P,S) (P,H) (P,V/F) (T,V/F) | `flashSpec` | `thermo/flashSpec01_wet_steam_expansion` |
 | steam tables, IAPWS-95, a reference equation | `steamTables`, `referenceEoS` | `steam/steam01_if97_verification`, `thermo/refEoS01_iapws95_verification` |
+| PROVE a liquid is stable at (T, P) with the case's NRTL (or exhibit the trial that is not), eps and box budget declared | `stabilityCertificate` | `thermo/stability01_ethanol_water`, `thermo/stability02_water_ethanol_benzene` |
 | minimum reflux, stages and feed stage of a declared product pair BEFORE a column (homogeneous binary or ternary; also the verdict "no reflux makes these products") | `minimumReflux` | `compare/minReflux01_benzene_toluene`, `compare/minReflux03_benzene_toluene_xylene` |
 | LLE tie lines against measurement, extraction shortcut | `lleTieLines`, `extractionShortcut` | `compare/lle01_acetic_mibk_perry` |
 | VLE thermodynamic consistency; H surface identity | `vleConsistency`; `hConsistency` | `compare/compare_vle_etoh_water`; `thermoTest/h_surface_identity` |

@@ -642,6 +642,10 @@
     }
    ]
   },
+  "stabilityCertificate": {
+   "reads": [],
+   "writes": []
+  },
   "steamTables": {
    "reads": [],
    "writes": [

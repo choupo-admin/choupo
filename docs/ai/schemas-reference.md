@@ -17,7 +17,7 @@ person.  For prose, groupings and worked examples instead of an
 alphabetical dump, read [`unit-ops.md`](unit-ops.md) beside it; to be
 taught rather than to look something up, read the User Guide.
 
-*129 of 129 registered operations carry a schema and are documented below.*
+*130 of 130 registered operations carry a schema and are documented below.*
 
 ## `FUG`  (FUG operation)
 
@@ -1537,6 +1537,16 @@ Single-stage rotary-atomiser spray dryer producing powder and exhaust air. Compu
 | `flow` |   | string | — | Co-current (v_particle = v_gas + v_terminal) or counter-current (v_particle = v_terminal - v_gas). |
 | `carryOver` |   | object | — | Absent: every particle leaves in the powder (the cyclone behind the dryer is idle). Declared, a share c of the dry solid leaves on the ex… |
 | `atomiser` |   | object | — | Selects HOW the feed is broken into droplets, which sets the droplet size and therefore the drying time. Absent, the rotary-wheel keys ar… |
+
+## `stabilityCertificate`  (stabilityCertificate operation)
+
+Liquid-stability certificate: PROVES that a declared liquid composition has no trial composition with a tangent-plane distance below -eps (PROVEN STABLE), or exhibits one (UNSTABLE, with the composition and tm), or reports that the box budget ran out (UNDECIDED). It bounds the tangent-plane distance over boxes of the composition simplex with outward-rounded interval arithmetic and the case's NRTL; a search that finds nothing proves nothing, this does. The verdict is for the model and the parameters as stored, at (T, P), under the printed libm assumption; it is not a statement about the real mixture or about a unit that uses the phase. An ideal model, or NRTL with ternary terms, has no interval enclosure and is REFUSED by name.
+
+| Field | Required | Type | Unit | Description |
+|---|:-:|---|---|---|
+| `state` | ✓ | object | — | The (T, P, composition) at which the liquid is certified; every component of the case needs a positive mole fraction (normalised). |
+| `eps` |   | number | — | PROVEN STABLE proves tm >= -eps for every trial composition and UNSTABLE exhibits tm < -eps. A declared choice, printed with every verdic… |
+| `maxBoxes` |   | number | — | The most boxes whose bound may be evaluated before the verdict is UNDECIDED; defaults to 200000. |
 
 ## `steamTables`  (steamTables operation)
 

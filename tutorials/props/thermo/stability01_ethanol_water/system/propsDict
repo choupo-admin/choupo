@@ -1,0 +1,46 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  stability01_ethanol_water -- PROVING that a liquid is stable, not failing
+  to find that it is not.
+
+  WHAT IT IS.  The stabilityCertificate props operation (C550 S2b2;
+  solver::certifyLiquidStability, Theory Guide sec:stability-certificate).
+  For ethanol/water 50/50 mol% at 298.15 K and 1 bar it asks whether the
+  tangent-plane distance tm(Y) = 1 + sum Y_i (ln Y_i + ln gamma_i(y) - h_i - 1)
+  is >= -eps for EVERY trial composition, and answers by bounding it over
+  boxes of the composition simplex with outward-rounded interval arithmetic
+  (bisect until each box's lower bound clears -eps).  The Michelsen test the
+  flash runs SEARCHES from a few starts and proves nothing when it finds
+  nothing; this proves, or exhibits the trial, or says the budget ran out.
+
+  TARGET.  The verdict sentence PROVEN STABLE with eps = 1e-4 (a declared
+  choice, printed) and the box count; "proven for the model and parameters
+  as stored, at (T, P), in double precision with outward widening; not for
+  the real mixture".  Ethanol/water is fully miscible at 298 K, so a binary
+  proof is the easy case: the answer is known and the run shows the method
+  reach it.
+  SOURCE.  NRTL pair data/standards/parameters/NRTL/ethanol-water.dat; the
+  method: Theory Guide sec:stability-certificate (interval extension of
+  ln gamma, mean-value form on the simplex).
+  RECORDED: the expected file is written from the run (C550 S2b2); the
+  architect records it.
+\*---------------------------------------------------------------------------*/
+
+operations
+(
+    {
+        name      stab;
+        type      stabilityCertificate;
+        state     { T 298.15 K;  P 1 bar;
+                    composition { ethanol 0.5; water 0.5; } }
+        eps       1e-4;
+        maxBoxes  200000;
+    }
+);
