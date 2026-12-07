@@ -248,7 +248,7 @@ export function CaseAssemblyTool(): JSX.Element {
   const brk = BREAKS.find((b) => b.id === breakId) ?? BREAKS[0]!;
   const broken = useCaseFilesRun(
     raw ? () => filesToCaseFiles(CASE_ASSEMBLY_WITNESS, applyBreak(raw, brk)) : null,
-    brk.id, "choupoSolve");
+    brk.id, "choupoSolve", { failure: "the damaged copy is refused by the engine" });
   const refusal = refusalOf(broken.log);
   const brokenEngine: EngineRun = {
     mode: "live", case: CASE_ASSEMBLY_WITNESS, busy: broken.busy,

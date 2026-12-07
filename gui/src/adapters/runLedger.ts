@@ -51,6 +51,10 @@ License
                               error) -- NOT runs the page cancelled itself
       data-engine-cancelled   runs aborted by the page (a newer knob setting
                               supersedes the run in flight; that is routine)
+      data-engine-expected    runs that did not finish AS THE PAGE DECLARED
+                              (`expectFailure`: a chapter runs a case to show
+                              a refusal or a capped run); a declared run that
+                              finishes instead is counted under `failed`
       data-engine-failure     the most recent failure, one line: the binary and
                               the engine's own last error line
       data-engine-last-done   the most recent finished run: the binary and the
@@ -63,7 +67,7 @@ License
   tests, a node script) has no `document` and the ledger is then inert.
 \*---------------------------------------------------------------------------*/
 
-type Counter = "started" | "done" | "failed" | "cancelled";
+type Counter = "started" | "done" | "failed" | "cancelled" | "expected";
 
 function root(): HTMLElement | null {
   return typeof document !== "undefined" && document.documentElement
@@ -83,7 +87,7 @@ function count(el: HTMLElement, which: Counter): number {
 
 function refreshState(el: HTMLElement): void {
   const inFlight = count(el, "started")
-    - count(el, "done") - count(el, "failed") - count(el, "cancelled");
+    - count(el, "done") - count(el, "failed") - count(el, "cancelled") - count(el, "expected");
   el.setAttribute("data-run-state", inFlight > 0 ? "running" : "idle");
 }
 
@@ -102,12 +106,13 @@ export function noteRunStarted(): void {
  *  plus, for a failure, the engine's own last error line, and for a finished
  *  run the result blocks it carried. */
 export function noteRunSettled(
-  outcome: "done" | "failed" | "cancelled", detail: string,
+  outcome: "done" | "failed" | "cancelled" | "expected", detail: string,
 ): void {
   const el = root();
   if (!el) return;
   bump(el, outcome);
   if (outcome === "failed") el.setAttribute("data-engine-failure", oneLine(detail));
+  if (outcome === "expected") el.setAttribute("data-engine-expected-failure", oneLine(detail));
   if (outcome === "done") el.setAttribute("data-engine-last-done", oneLine(detail));
   refreshState(el);
 }
