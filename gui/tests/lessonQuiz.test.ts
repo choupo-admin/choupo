@@ -459,6 +459,7 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "demand-forecast": {
     quiz: DEMAND_QUIZ, quizName: "DEMAND_QUIZ", lesson: DEMAND_STEPS, lessonName: "DEMAND_STEPS",
     file: "src/ui/methods/DemandForecastTool.tsx", tool: DemandForecastTool,
+    maxQuestions: { n: 9, why: "C535 handbook chapter: the five questions of the earlier page keep their ids, four numerical problems (least-squares slope and forecast, dose count, logistic share, whole lots) are added with their answers" },
   },
   "sentence-to-decision": {
     quiz: SD_QUIZ, quizName: "SD_QUIZ", lesson: SD_STEPS, lessonName: "SD_STEPS",

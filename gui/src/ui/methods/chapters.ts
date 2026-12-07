@@ -1763,6 +1763,23 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "worked-case-whittle-s-turbojet-patent": "whittle-s-turbojet-patent",
     "worked-cases": "insufficiency-of-disclosure-a-process-patent-whose-recipe-fails",
   },
+  "demand-forecast": {
+    // 2026-12-07 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
+    "a-forecast-is-an-assumption-with-a-method-behind-it": "forecast-against-the-design-production",
+    "check-your-understanding": "problems",
+    "method-a-a-trend-fitted-to-the-history": "method-a-linear-trend",
+    "method-a-the-trend": "method-a-linear-trend",
+    "method-b-count-the-doses-from-the-patients": "method-b-count-of-doses-from-the-patients",
+    "method-b-doses-from-patients": "method-b-count-of-doses-from-the-patients",
+    "method-c-the-s-curve": "method-c-logistic-share-of-the-market",
+    "method-c-the-share-a-product-wins-follows-an-s-curve": "method-c-logistic-share-of-the-market",
+    "the-capacity-factor-the-number-a-plant-is-filled-with": "capacity-factor-and-the-sold-quantity",
+    "the-history-and-its-units": "units-of-a-series",
+    "the-numbers-the-economics-takes": "production-fraction-and-design-production",
+    "the-plant-the-share-and-the-capacity-factor": "capacity-factor-and-the-sold-quantity",
+    "units-first-thousands-and-millions": "units-of-a-series",
+    "what-the-case-s-economics-reads": "production-fraction-and-design-production",
+  },
 };
 
 /** The renamed keys of one tool (old -> new); empty for a tool that renamed none. */

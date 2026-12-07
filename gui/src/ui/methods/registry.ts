@@ -2239,20 +2239,12 @@ export const METHOD_TOOLS: MethodTool[] = [
     theory: "ch:economics",
   },
   {
-    id: "demand-forecast", level: "core", blurb: "Compare three forecast methods on one editable demand history.",
+    id: "demand-forecast", level: "core", blurb: "Three demand forecasts on one history, set beside two engine runs.",
     label: "Demand forecast for a drug product",
     discipline: "Process design & economics", kind: "notes",
     status: "live",
-    origins: ["page", "assumption"],
-    teaches: "That a demand forecast is an assumption with a method behind "
-      + "it, not a measurement: three methods side by side from one "
-      + "editable history -- a trend regression with its fit statistics and "
-      + "prediction band, daily doses times prevalence times treatment "
-      + "share, and a market-share penetration curve -- with a units check "
-      + "that refuses to mix thousands and millions, the capacity factor "
-      + "made explicit as an assumption beside the sold quantity and the "
-      + "market, and the yearly volume in the keys and units the batch "
-      + "plan's economics reads (streamFactor, rampUp).",
+    origins: ["engine", "page", "assumption"],
+    teaches: "Three forecasts of the yearly volume of a drug product on one history, each with its assumption: a least-squares trend with its prediction interval, a count of doses from the patients and a logistic share of the market. The units of the series are checked, the capacity factor is tabulated as an assumption beside the sold quantity and the market, and the volume is turned into the production fractions (rampUp) and the design production that the economics of a case reads. Two engine runs show what the engine does with them: the cash flow of the ammonia plant at its declared ramp-up (revenue proportional to the fraction, the cost of manufacture linear in it) and the batch plan of the tablet plant for the design production (whole lots, train occupancy, the revenue at the declared price).",
     theory: "ch:economics",
   },
   {
