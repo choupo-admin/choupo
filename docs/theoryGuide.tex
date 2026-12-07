@@ -25366,6 +25366,47 @@ with a verdict.  Tutorials \file{tutorials/props/thermo/stability01\_ethanol\_wa
 and \file{tutorials/props/thermo/stability02\_water\_ethanol\_benzene} run the
 three feeds of the table above.
 
+\paragraph{In the flash: \code{certifyLiquids yes;} (C550 S2c).}
+The isothermal flash can publish the certificate beside its answer.  With
+\code{certifyLiquids yes;} in the unit's \code{operation} dictionary each liquid the flash publishes
+(the two liquids of a split, or the liquid of a vapour--liquid flash; the
+feed itself when the answer is one single liquid) is handed to the certifier
+at the flash's own $T$ and $P$, and one verdict line per liquid is printed
+after the result, with $\varepsilon$, the box count and the sentence ``proven
+for the model and parameters as stored, at $(T,P)$''.  It is
+\emph{information only}: the line is read after the answer is final, the flash
+never reads it, and the solution, the regime and the exit code are what they
+are without the key; a case that does not write the key prints what it always
+printed.  Unlike the props operation, a model with no interval enclosure
+(UNIQUAC, an ideal liquid, NRTL with \code{ternaryTerms}), a liquid with a
+component at $x_i\le0$ or a reactive package prints \emph{NOT CERTIFIABLE}
+with its reason and the run goes on.  The two liquids of a converged split
+share their chemical potentials, so $h_i=\ln(z_i\gamma_i)$ is the same for
+both and the certificate of the one is the certificate of the other (the same
+box count, as the runs below show).  Read it as the model's statement about
+the tangent plane \emph{of that liquid}, not as a verdict on the split and not
+on the real mixture.
+
+\begin{center}
+\begin{tabular}{llll}
+\hline
+case (activity model) & published liquids & verdict (each) & boxes \\
+\hline
+vlle01 (UNIQUAC)       & alpha, beta & NOT CERTIFIABLE (no interval enclosure) & -- \\
+vlle06 (NRTL, binary)  & alpha, beta & PROVEN STABLE & 85 \\
+vlle09 (NRTL)          & alpha, beta & PROVEN STABLE & 6295 \\
+rcm01 (NRTL, VLLE)     & alpha, beta & PROVEN STABLE & 6459, 6465 \\
+vlle08 (NRTL, marginal)& alpha, beta & UNSTABLE, third liquid at $y=(0.5156,0.0938,0.3906)$, $\mathrm{tm}\le-1.0134\times10^{-4}$ & 294 \\
+\hline
+\end{tabular}
+\end{center}
+vlle08 is the case whose flash accepted a liquid pair with a marginal third
+liquid (Michelsen $\mathrm{tm}=-1.376\times10^{-4}$, above the refusal
+threshold); the certifier agrees with the flash's own note and adds the proof
+and the point, with $\varepsilon=10^{-4}$ declared and printed.  The time the
+key adds is the certifier's alone: 0.003 s (vlle08) to 0.06 s (vlle09) per
+flash on the laptop, measured (wall time with and without the key).
+
 \paragraph{Source.}  The tangent-plane criterion: Michelsen, \emph{Fluid Phase
 Equilibria} 9 (1982) 1--19.  The reduction \eqref{eq:cert-D}, the bounds of
 \eqref{eq:cert-nrtl} and the simplex form \eqref{eq:cert-centred} are derived

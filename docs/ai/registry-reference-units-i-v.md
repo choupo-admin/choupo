@@ -28,6 +28,7 @@ Isothermal two-phase flash at fixed T and P [`src/unitOperations/flash/Isotherma
 T n [K] >0
 P n [Pa] >0
 phaseSet s {VL|LL|VLLE|auto}
+certifyLiquids s {yes|no}
 alphaRich s
 betaRich s
 ```
