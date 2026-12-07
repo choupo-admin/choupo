@@ -1489,6 +1489,15 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "who-publishes-the-distances-and-why-choupo-ships-none": "sources-of-spacing-distances",
     "why-the-distance-depends-on-what-the-two-items-are": "separation-by-kind-of-equipment",
   },
+  "plant-cost": {
+    // 2026-12-07 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
+    "a-capital-cost-is-an-estimate-and-its-class-says-how-good": "fixed-capital-working-capital-and-the-estimate-class",
+    "choupo-s-own-route-and-three-numbers-that-disagree": "bare-module-cost-and-the-fixed-capital-of-the-engine",
+    "financing-a-loan-changes-who-pays-and-adds-interest-during-construction": "interest-during-construction-and-the-loan-schedule",
+    "lang-s-method-fixed-capital-is-a-multiple-of-the-purchased-equipment": "lang-s-factor-and-what-it-contains",
+    "the-factored-estimate-every-addition-is-a-fraction-you-declare": "the-factored-estimate",
+    "working-capital-three-methods-and-the-spread-printed": "working-capital",
+  },
 };
 
 /** The renamed keys of one tool (old -> new); empty for a tool that renamed none. */

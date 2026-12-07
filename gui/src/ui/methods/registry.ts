@@ -2355,21 +2355,12 @@ export const METHOD_TOOLS: MethodTool[] = [
     theory: "ch:economics",
   },
   {
-    id: "plant-cost", level: "core", blurb: "Estimate what a plant costs to build and why methods disagree.",
-    label: "What a plant costs to build",
+    id: "plant-cost", level: "core", blurb: "Fixed capital from purchased cost: size, index, bare-module, Lang, loan.",
+    label: "Capital cost of a plant",
     discipline: "Process design & economics", kind: "notes",
     status: "live",
-    origins: ["page", "reference", "assumption"],
-    teaches: "How to put a number on the capital to build a plant from a "
-      + "list of equipment, and why the methods disagree: Lang's "
-      + "multiplier (his three factors, cited), a factored estimate in "
-      + "which every fraction is the student's input with a pointer "
-      + "to the book that tabulates it beside it, and Choupo's bare-module route read "
-      + "from the engine, side by side with their spread; the working "
-      + "capital by three methods with the spread printed; and a loan "
-      + "year by year with the interest during construction.  A pharmaceutical "
-      + "tablet plant is one of the two example lists.  Not a risk "
-      + "analysis, and a factor is not a quote.",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "Purchased cost as a function of size, the cost index, the bare-module chain and the fixed capital as Choupo evaluates them from its own sized and costed ammonia loop (live engine run); Lang's multiplier and the multiplier the engine's route implies; the factored estimate; working capital by three rules; and the loan with interest during construction beside the engine's financing table.",
     theory: "ch:economics",
   },
   //  COMMISSIONED 2026-11-03 (DEV.md 4c C212, item B): the economic
