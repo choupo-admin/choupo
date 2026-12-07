@@ -78,7 +78,7 @@ export const MODELS: readonly { id: ModelId; label: string; note: string }[] = [
   { id: "holmes", label: "Holmes θ(T), ψ = 0",
     note: "θ = −6.726/T + 0.0039 (Holmes, Baes & Mesmer 1979, as Farelo et al. 1993 eq. 10 quote it), ψ = 0" },
   { id: "fit", label: "fitted here",
-    note: "θ and ψ fitted to the rows within ±1.5 K of the temperature you chose" },
+    note: "θ and ψ fitted to the rows within ±1.5 K of the chosen temperature" },
 ];
 
 const pk = LITERATURE_MIXING.find((l) => l.system === "NaCl-KCl")!;

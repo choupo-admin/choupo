@@ -14,45 +14,44 @@
 
 /*---------------------------------------------------------------------------*\
   SaltMixingTool -- "Salt mixtures: Pitzer mixing parameters from ternary
-  solubility" (DEV.md 4c C316, the architect's decision at Vitor's request).
+  solubility", a handbook chapter (C535 rollout, step 6; DEV.md 4c C316).
 
-  THE TASK (CLAUDE.md section 10): a student holding a measured solubility
-  curve of NaCl + KCl + water has to say what a second salt does to the
-  first one's solubility and why, how much of that the single-salt data
-  already predict, what the two mixing parameters theta and psi add, and
-  whether a value fitted at one temperature can be trusted at another.
+  THE TASK (CLAUDE.md section 10): from a measured solubility curve of
+  NaCl + KCl + water, say what a second salt does to the first one's
+  solubility and why, how much of that the single-salt data already
+  predict, what the two mixing parameters theta and psi add, and whether a
+  value fitted at one temperature holds at another.
 
-  THREE MOMENTS (C305): Understand (the lesson steps), Experiment (a
-  prediction before each computation, the fit, the figures, the design
-  question), Verify (the page's gamma beside the engine's, every record and
-  measured row it reads, its assumptions and references).
-
-  EVERY NUMBER HERE IS THE PAGE'S OWN (saltMixingModel.ts, pure and tested)
-  except the Verify table marked `engine`, which is a recorded engine run
-  (saltMixingEngineRecord.ts).  Nothing is graded: a guess and the computed
-  value are printed side by side.
+  WHAT IS THE ENGINE'S.  Example 3 runs the shipped witness
+  props/electrolyte/pitzer_gamma_hamer_wu (choupoProps, in the browser) and
+  sets its single-salt gamma+- beside this chapter's own Pitzer arithmetic;
+  the mixture half of that example and the engine's fit of theta and psi
+  (Example 5) are RECORDED runs (saltMixingEngineRecord.ts,
+  saltMixingKNaClRecord.ts) with the case and the commit named.  Every
+  other number is the chapter's own arithmetic (saltMixingModel.ts, pure and
+  tested), marked as such.
 \*---------------------------------------------------------------------------*/
 
 import { useMemo, useState, type ReactNode } from "react";
 import {
-  Badge, Box, Button, Checkbox, Group, SegmentedControl, Slider, Table, Text, Title,
+  Alert, Badge, Box, Checkbox, Group, Loader, SegmentedControl, Slider, Stack, Table, Text, Title,
 } from "@mantine/core";
 
+import { useMethodRun } from "../../case/methodRun.js";
 import { formatSig } from "../../state/displayUnits.js";
 import { Plot, darkLayout } from "../plotting/plotly.js";
 import { SortTh, useSortable } from "../SortableTable.js";
-import { LessonLimits, LessonReferences, lessonStepper } from "./lessonStep.js";
+import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { OriginMark } from "./origin.js";
 import { NH4NaDiagnosisCard, NH4NaFieldsCard, NH4NaZeroCard } from "./SaltMixingNH4Na.js";
-import { LessonQuiz } from "./lessonQuiz.js";
 import {
-  SALT_DESIGN_QUESTION, SALT_MIXING_LIMITS, SALT_MIXING_QUIZ, SALT_MIXING_STEPS, SALT_PREDICTIONS,
-  type SaltPrediction,
+  SALT_MIXING_LIMITS, SALT_MIXING_OPENING, SALT_MIXING_QUIZ, SALT_MIXING_STEPS,
 } from "./saltMixingLesson.js";
 import {
   FARELO_1993, FARELO_2005, FARELO_TABLE1, FARELO_TABLE2, LITERATURE_MIXING,
 } from "./saltMixingData.js";
 import { ENGINE_MIXTURES, ENGINE_RECORD, ENGINE_SINGLE_SALT } from "./saltMixingEngineRecord.js";
+import { KNACL_CASE, KNACL_FIT, KNACL_HELD } from "./saltMixingKNaClRecord.js";
 import { lnGammaPair, lnGammaPMSingle, MOLAR_MASS } from "./saltMixingMath.js";
 import {
   binaryFromKsp, branchCurve, commonIonTable, coolingDesign, eutonicAt, FIT_HALF_WIDTH,
@@ -61,101 +60,54 @@ import {
   THETA_CAT, type ModelId,
 } from "./saltMixingModel.js";
 
+/** The shipped witness the chapter runs (props, 25 C, six 1-1 salts). */
+export const SALT_MIXING_WITNESS = "props/electrolyte/pitzer_gamma_hamer_wu";
+
 const BORDER = "var(--mantine-color-default-border)";
 const g = (v: number | null | undefined): string =>
   v === null || v === undefined ? "—" : formatSig(v);
-const step = lessonStepper(SALT_MIXING_STEPS);
 
-// ---- the three moments -------------------------------------------------------
+/** A worked example: headed "Example n", standing where its quantity is defined. */
+function Example({ n, title, children }: { n: number; title: string; children: ReactNode }): JSX.Element {
+  return (
+    <Box p="xs" data-example={n} style={{ border: `1px solid ${BORDER}`, borderRadius: 6 }}>
+      <Title order={5}>Example {n}. {title}</Title>
+      <Stack gap={6} mt={4}>{children}</Stack>
+    </Box>
+  );
+}
 
-type MomentId = "understand" | "experiment" | "verify";
-export const SALT_MOMENTS: readonly { id: MomentId; title: string; lead: string }[] = [
-  { id: "understand", title: "Understand · the physical problem",
-    lead: "What a second salt does to the first one's solubility, what the "
-      + "single-salt Pitzer parameters already predict, and the two mixing "
-      + "parameters they cannot." },
-  { id: "experiment", title: "Experiment · predictions, the fit and a design",
-    lead: "Before each computation, write what you expect; the page then "
-      + "prints its number beside your guess.  Fit θ and ψ to one "
-      + "temperature and watch what happens at the others." },
-  { id: "verify", title: "Verify · every number, its record and its assumptions",
-    lead: "The page's activity coefficients beside the engine's, the "
-      + "catalogue records and the measured rows it reads, what the model "
-      + "assumes, and where to read further." },
+
+// ---- the engine's single-salt kernel, run live ----------------------------------
+
+const csvNamed = (files: { [k: string]: string } | undefined, name: string): string =>
+  Object.entries(files ?? {}).find(([k]) => k === name || k.endsWith(`/${name}`))?.[1] ?? "";
+
+/** Rows (m, gamma+-) of a pitzerActivity table: header m,gamma_pm,phi,a_w,... */
+export function readGammaRows(csv: string): { m: number; gpm: number }[] {
+  return csv.trim().split("\n").slice(1)
+    .map((l) => l.split(","))
+    .map((c) => ({ m: Number(c[0]), gpm: Number(c[1]) }))
+    .filter((r) => Number.isFinite(r.m) && Number.isFinite(r.gpm));
+}
+
+/** The row of the table whose molality is nearest to `m`. */
+export function nearestRow(rows: readonly { m: number; gpm: number }[], m: number): { m: number; gpm: number } | null {
+  let best: { m: number; gpm: number } | null = null;
+  for (const r of rows) if (best === null || Math.abs(r.m - m) < Math.abs(best.m - m)) best = r;
+  return best;
+}
+
+const SINGLE_SALT_POINTS: readonly { salt: "NaCl" | "KCl"; file: string; op: string; m: number }[] = [
+  { salt: "NaCl", file: "pitzer_nacl.csv", op: "gamma_nacl", m: 1 },
+  { salt: "NaCl", file: "pitzer_nacl.csv", op: "gamma_nacl", m: 3 },
+  { salt: "NaCl", file: "pitzer_nacl.csv", op: "gamma_nacl", m: 6 },
+  { salt: "KCl", file: "pitzer_kcl.csv", op: "gamma_kcl", m: 1 },
+  { salt: "KCl", file: "pitzer_kcl.csv", op: "gamma_kcl", m: 3 },
+  { salt: "KCl", file: "pitzer_kcl.csv", op: "gamma_kcl", m: 4.5 },
 ];
 
-function MomentsNav(): JSX.Element {
-  const go = (id: MomentId) => {
-    const el = typeof document === "undefined" ? null
-      : document.querySelector(`[data-moment="${id}"]`);
-    el?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-  return (
-    <Group gap={6} data-moments-nav="">
-      {SALT_MOMENTS.map((m, i) => (
-        <Button key={m.id} size="compact-sm" variant="light" onClick={() => go(m.id)}>
-          {i + 1} · {m.title.split(" · ")[0]}
-        </Button>
-      ))}
-    </Group>
-  );
-}
-
-function Moment({ id, children }: { id: MomentId; children: ReactNode }): JSX.Element {
-  const m = SALT_MOMENTS.find((x) => x.id === id)!;
-  const n = SALT_MOMENTS.indexOf(m) + 1;
-  return (
-    <Box data-moment={id} pt="sm" style={{ borderTop: `2px solid ${BORDER}`, scrollMarginTop: 8 }}>
-      <Title order={4}>{n} · {m.title}</Title>
-      <Text size="sm" c="dimmed" mt={2} mb="sm">{m.lead}</Text>
-      <Box style={{ display: "flex", flexDirection: "column", gap: 16 }}>{children}</Box>
-    </Box>
-  );
-}
-
-function Card({ id, title, accent = "accent", children }: {
-  id: string; title: string; accent?: string; children: ReactNode;
-}): JSX.Element {
-  return (
-    <Box px="sm" py="xs" data-card={id}
-      style={{ border: `1px solid ${BORDER}`, borderRadius: 6,
-        borderLeft: `3px solid var(--mantine-color-${accent}-5)` }}>
-      <Title order={5} mb={4}>{title}</Title>
-      {children}
-    </Box>
-  );
-}
-
-function PredictionCard({ p, children }: { p: SaltPrediction; children: ReactNode }): JSX.Element {
-  return (
-    <Box data-prediction={p.id}>
-      <Card id={`prediction-${p.id}`} title={p.title}>
-        <Text size="sm">{p.prompt}</Text>
-        <Text size="xs" c="dimmed" mt={4}>{p.check}</Text>
-        <Box mt={8}>{children}</Box>
-      </Card>
-    </Box>
-  );
-}
-
-/** The guess first; the computed answer appears only after it. */
-function Guess({ options, value, onChange, onReveal, revealed }: {
-  options: { label: string; value: string }[];
-  value: string; onChange: (v: string) => void;
-  onReveal: () => void; revealed: boolean;
-}): JSX.Element {
-  return (
-    <Group gap={8} align="center" wrap="wrap">
-      <SegmentedControl size="xs" value={value} onChange={onChange} data={options} />
-      <Button size="xs" disabled={value === "" || revealed} onClick={onReveal}>
-        compute
-      </Button>
-      {value === "" && (
-        <Text size="xs" c="dimmed">Choose first: the computation waits for your guess.</Text>
-      )}
-    </Group>
-  );
-}
+// ---- Experiment pieces ---------------------------------------------------------
 
 const plotBox = (h = 360) => ({ width: "100%", height: h });
 const layout = (title: string, x: string, y: string, extra: Record<string, unknown> = {}) => ({
@@ -302,181 +254,140 @@ function ModelTable({ fitRep }: { fitRep: ReturnType<typeof fitAt> }): JSX.Eleme
   );
 }
 
-function CommonIonPrediction({ model, fitRep }: { model: ModelId; fitRep: ReturnType<typeof fitAt> }): JSX.Element {
-  const p = SALT_PREDICTIONS.find((x) => x.id === "common-ion")!;
-  const [guess, setGuess] = useState("");
-  const [shown, setShown] = useState(false);
+
+function CommonIonTable({ model, fitRep }: { model: ModelId; fitRep: ReturnType<typeof fitAt> }): JSX.Element {
   const rows = useMemo(() => commonIonTable(model, fitRep.fit), [model, fitRep]);
   return (
-    <PredictionCard p={p}>
-      <Guess value={guess} onChange={setGuess} revealed={shown} onReveal={() => setShown(true)}
-        options={[{ label: "rises", value: "rise" }, { label: "falls", value: "fall" },
-          { label: "stays", value: "stay" }]} />
-      {shown && (
-        <Box mt={8} data-revealed="common-ion">
-          <OriginMark of={["page", "reference"]}
-            note="solved on this page at 298.15 K; measured: Farelo et al. 1993, Tables 2 and 3" />
-          <Text size="xs" mt={4}>your prediction: the NaCl solubility <b>{guess}s</b></Text>
-          <Table withTableBorder fz="xs" mt={4}>
-            <Table.Thead><Table.Tr>
-              <Table.Th>KCl [g/kg water]</Table.Th><Table.Th>common ion alone (γ frozen) [g NaCl/kg]</Table.Th>
-              <Table.Th>θ = ψ = 0 [g/kg]</Table.Th><Table.Th>{MODELS.find((m) => m.id === model)!.label} [g/kg]</Table.Th>
-              <Table.Th>measured [g/kg] (at T)</Table.Th>
-            </Table.Tr></Table.Thead>
-            <Table.Tbody>
-              {rows.map((r) => (
-                <Table.Tr key={r.kclGkg}>
-                  <Table.Td>{r.kclGkg}</Table.Td><Table.Td>{g(r.frozen)}</Table.Td>
-                  <Table.Td>{g(r.zero)}</Table.Td><Table.Td>{g(r.model)}</Table.Td>
-                  <Table.Td>{g(r.measured)} ({g(r.measuredT)} K)</Table.Td>
-                </Table.Tr>
-              ))}
-            </Table.Tbody>
-          </Table>
-          <Text size="xs" c="dimmed" mt={4}>
-            The &quot;γ frozen&quot; column keeps γ_Na and γ_Cl at their values in the pure saturated
-            NaCl solution: it is the common-ion effect alone.  The difference to the next column is
-            what the change of ionic strength does to γ, and its sign is the answer to the second
-            half of the question.
-          </Text>
-        </Box>
-      )}
-    </PredictionCard>
+    <Box data-revealed="common-ion">
+      <OriginMark of={["page", "reference"]}
+        note="solved with the chapter's arithmetic at 298.15 K; measured: Farelo et al. 1993, Tables 2 and 3" />
+      <Table withTableBorder fz="xs" mt={4}>
+        <Table.Thead><Table.Tr>
+          <Table.Th>KCl [g/kg water]</Table.Th><Table.Th>common ion alone (γ frozen) [g NaCl/kg]</Table.Th>
+          <Table.Th>θ = ψ = 0 [g/kg]</Table.Th><Table.Th>{MODELS.find((m) => m.id === model)!.label} [g/kg]</Table.Th>
+          <Table.Th>measured [g/kg] (at T)</Table.Th>
+        </Table.Tr></Table.Thead>
+        <Table.Tbody>
+          {rows.map((r) => (
+            <Table.Tr key={r.kclGkg}>
+              <Table.Td>{r.kclGkg}</Table.Td><Table.Td>{g(r.frozen)}</Table.Td>
+              <Table.Td>{g(r.zero)}</Table.Td><Table.Td>{g(r.model)}</Table.Td>
+              <Table.Td>{g(r.measured)} ({g(r.measuredT)} K)</Table.Td>
+            </Table.Tr>
+          ))}
+        </Table.Tbody>
+      </Table>
+      <Text size="xs" c="dimmed" mt={4}>
+        The frozen column keeps γ_Na and γ_Cl at their values in the pure saturated NaCl solution: the
+        common-ion effect alone. At every KCl content the full model lies below it, so the change of
+        ionic strength adds to the fall of the NaCl solubility instead of opposing it; near 6 mol/kg
+        the γ± of NaCl already rises with the ionic strength.
+      </Text>
+    </Box>
   );
 }
 
-function EutonicPrediction({ model, fitRep, T, setT }: {
-  model: ModelId; fitRep: ReturnType<typeof fitAt>; T: number; setT: (t: number) => void;
-}): JSX.Element {
-  const p = SALT_PREDICTIONS.find((x) => x.id === "eutonic")!;
-  const [guess, setGuess] = useState("");
-  const [shown, setShown] = useState(false);
+function EutonicTable({ T, fitRep }: { T: number; fitRep: ReturnType<typeof fitAt> }): JSX.Element {
   const zero = useMemo(() => eutonicAt(T, "zero", fitRep.fit), [T, fitRep]);
   const fitted = useMemo(() => eutonicAt(T, "fit", fitRep.fit), [T, fitRep]);
+  if (!zero || !fitted) return <Text size="sm" c="dimmed">No eutonic point is found at {g(T)} K.</Text>;
   return (
-    <PredictionCard p={p}>
-      <Guess value={guess} onChange={setGuess} revealed={shown} onReveal={() => setShown(true)}
-        options={[{ label: "higher", value: "higher" }, { label: "lower", value: "lower" }]} />
-      <Box mt={8}>
-        <Text size="xs">temperature of the phase diagram: {g(T)} K</Text>
-        <Slider size="xs" min={293.15} max={353.15} step={5} value={T} onChange={setT} label={null} />
-      </Box>
-      {shown && zero && fitted && (
-        <Box mt={8} data-revealed="eutonic">
-          <OriginMark of={["page", "assumption"]}
-            note={`eutonic solved on this page; fitted model: θ and ψ from the rows within ±${FIT_HALF_WIDTH} K of ${g(fitRep.Tfit)} K`} />
-          <Text size="xs" mt={4}>your prediction: the θ = ψ = 0 eutonic lies <b>{guess}</b></Text>
-          <Table withTableBorder fz="xs" mt={4}>
-            <Table.Thead><Table.Tr><Table.Th /><Table.Th>m NaCl</Table.Th><Table.Th>m KCl</Table.Th>
-              <Table.Th>total [mol/kg water]</Table.Th></Table.Tr></Table.Thead>
-            <Table.Tbody>
-              <Table.Tr><Table.Td>θ = ψ = 0</Table.Td><Table.Td>{g(zero.mM)}</Table.Td>
-                <Table.Td>{g(zero.mN)}</Table.Td><Table.Td>{g(zero.mM + zero.mN)}</Table.Td></Table.Tr>
-              <Table.Tr><Table.Td>fitted θ, ψ</Table.Td><Table.Td>{g(fitted.mM)}</Table.Td>
-                <Table.Td>{g(fitted.mN)}</Table.Td><Table.Td>{g(fitted.mM + fitted.mN)}</Table.Td></Table.Tr>
-            </Table.Tbody>
-          </Table>
-          {Math.abs(T - fitRep.Tfit) > FIT_HALF_WIDTH && (
-            <Text size="xs" c="dimmed" mt={4}>
-              This temperature is outside the fit window: the fitted row is a held-out prediction here.
-            </Text>
-          )}
-        </Box>
+    <Box data-revealed="eutonic">
+      <OriginMark of={["page", "assumption"]}
+        note={`eutonic solved with the chapter's arithmetic; fitted model: θ and ψ from the rows within ±${FIT_HALF_WIDTH} K of ${g(fitRep.Tfit)} K`} />
+      <Table withTableBorder fz="xs" mt={4}>
+        <Table.Thead><Table.Tr><Table.Th /><Table.Th>m NaCl</Table.Th><Table.Th>m KCl</Table.Th>
+          <Table.Th>total [mol/kg water]</Table.Th></Table.Tr></Table.Thead>
+        <Table.Tbody>
+          <Table.Tr><Table.Td>θ = ψ = 0</Table.Td><Table.Td>{g(zero.mM)}</Table.Td>
+            <Table.Td>{g(zero.mN)}</Table.Td><Table.Td>{g(zero.mM + zero.mN)}</Table.Td></Table.Tr>
+          <Table.Tr><Table.Td>fitted θ, ψ</Table.Td><Table.Td>{g(fitted.mM)}</Table.Td>
+            <Table.Td>{g(fitted.mN)}</Table.Td><Table.Td>{g(fitted.mM + fitted.mN)}</Table.Td></Table.Tr>
+        </Table.Tbody>
+      </Table>
+      {Math.abs(T - fitRep.Tfit) > FIT_HALF_WIDTH && (
+        <Text size="xs" c="dimmed" mt={4}>
+          This temperature is outside the fit window: the fitted row is a held-out prediction here.
+        </Text>
       )}
-      <Box mt={8}><IsothermFigure T={T} model={model} fitRep={fitRep} /></Box>
-    </PredictionCard>
+    </Box>
   );
 }
 
-function SixSystemsPrediction(): JSX.Element {
-  const p = SALT_PREDICTIONS.find((x) => x.id === "largest-mixing")!;
-  const [guess, setGuess] = useState("");
-  const [shown, setShown] = useState(false);
+function SixSystemsTable(): JSX.Element {
   const rows = useMemo(() => sixSystems(), []);
   return (
-    <PredictionCard p={p}>
-      <Guess value={guess} onChange={setGuess} revealed={shown} onReveal={() => setShown(true)}
-        options={rows.map((r) => ({ label: r.sys.label.replace(" + water", ""), value: r.sys.id }))} />
-      {shown && (
-        <Box mt={8} data-revealed="largest-mixing">
-          <OriginMark of={["page", "reference"]}
-            note="measured: Farelo, Fernandes & Avelino 2005 (rows 295-301 K); binaries-only and literature columns solved on this page" />
-          <Text size="xs" mt={4}>your prediction: {rows.find((r) => r.sys.id === guess)?.sys.label}</Text>
-          <Table withTableBorder fz="xs" mt={4}>
-            <Table.Thead><Table.Tr>
-              <Table.Th>system</Table.Th><Table.Th>T [K]</Table.Th><Table.Th>second salt [mol/kg]</Table.Th>
-              <Table.Th>measured [mol/kg]</Table.Th><Table.Th>θ = ψ = 0 [mol/kg]</Table.Th>
-              <Table.Th>Pitzer &amp; Kim θ, ψ [mol/kg]</Table.Th><Table.Th>source</Table.Th>
-            </Table.Tr></Table.Thead>
-            <Table.Tbody>
-              {rows.flatMap((s) => s.rows.map((r, i) => (
-                <Table.Tr key={`${s.sys.id}-${i}`} data-system={s.sys.id}>
-                  <Table.Td>{i === 0 ? s.sys.label : ""}</Table.Td><Table.Td>{g(r.T)}</Table.Td>
-                  <Table.Td>{g(r.mSecond)}</Table.Td><Table.Td>{g(r.measured)}</Table.Td>
-                  <Table.Td>{s.computed ? g(r.zero) : "not computed"}</Table.Td>
-                  <Table.Td>{g(r.lit)}</Table.Td>
-                  <Table.Td>Table {r.table}, p. {r.page}</Table.Td>
-                </Table.Tr>
-              )))}
-            </Table.Tbody>
-          </Table>
-          {rows.map((s) => (
-            <Text key={s.sys.id} size="xs" c="dimmed" mt={2}>
-              {s.sys.label}: {s.computed
-                ? `mean (measured − θ = ψ = 0) = ${g(s.meanDevZeroPct)} % of the measured solubility; ${s.why}`
-                : `not computed: ${s.why}`}
-            </Text>
-          ))}
-          <Text size="xs" c="dimmed" mt={4}>
-            Read the AlCl₃ rows against the others with the charges in mind: each AlCl₃ brings
-            three chlorides (a common-ion effect three times larger per mole) and an Al³⁺ that
-            meets Na⁺ or K⁺ with unequal charge, the case where the electrostatic E_θ term is
-            not zero.
-          </Text>
-        </Box>
-      )}
-    </PredictionCard>
+    <Box data-revealed="largest-mixing">
+      <OriginMark of={["page", "reference"]}
+        note="measured: Farelo, Fernandes & Avelino 2005 (rows 295-301 K); binaries-only and literature columns solved with the chapter's arithmetic" />
+      <Table withTableBorder fz="xs" mt={4}>
+        <Table.Thead><Table.Tr>
+          <Table.Th>system</Table.Th><Table.Th>T [K]</Table.Th><Table.Th>second salt [mol/kg]</Table.Th>
+          <Table.Th>measured [mol/kg]</Table.Th><Table.Th>θ = ψ = 0 [mol/kg]</Table.Th>
+          <Table.Th>Pitzer &amp; Kim θ, ψ [mol/kg]</Table.Th><Table.Th>source</Table.Th>
+        </Table.Tr></Table.Thead>
+        <Table.Tbody>
+          {rows.flatMap((s) => s.rows.map((r, i) => (
+            <Table.Tr key={`${s.sys.id}-${i}`} data-system={s.sys.id}>
+              <Table.Td>{i === 0 ? s.sys.label : ""}</Table.Td><Table.Td>{g(r.T)}</Table.Td>
+              <Table.Td>{g(r.mSecond)}</Table.Td><Table.Td>{g(r.measured)}</Table.Td>
+              <Table.Td>{s.computed ? g(r.zero) : "not computed"}</Table.Td>
+              <Table.Td>{g(r.lit)}</Table.Td>
+              <Table.Td>Table {r.table}, p. {r.page}</Table.Td>
+            </Table.Tr>
+          )))}
+        </Table.Tbody>
+      </Table>
+      {rows.map((s) => (
+        <Text key={s.sys.id} size="xs" c="dimmed" mt={2}>
+          {s.sys.label}: {s.computed
+            ? `mean (measured − θ = ψ = 0) = ${g(s.meanDevZeroPct)} % of the measured solubility; ${s.why}`
+            : `not computed: ${s.why}`}
+        </Text>
+      ))}
+      <Text size="xs" c="dimmed" mt={4}>
+        Each AlCl₃ brings three chlorides (a common-ion effect three times larger per mole) and an
+        Al³⁺ that meets Na⁺ or K⁺ with unequal charge, the case in which the electrostatic E_θ term
+        is not zero.
+      </Text>
+    </Box>
   );
 }
 
-function DesignCard({ model, fitRep }: { model: ModelId; fitRep: ReturnType<typeof fitAt> }): JSX.Element {
+function DesignTable({ model, fitRep }: { model: ModelId; fitRep: ReturnType<typeof fitAt> }): JSX.Element {
   const [Thot, setThot] = useState(353.15);
   const [Tcold, setTcold] = useState(298.15);
   const r = useMemo(() => coolingDesign(Thot, Tcold, model, fitRep.fit), [Thot, Tcold, model, fitRep]);
   return (
     <Box data-design="">
-      <Card id="design" title={SALT_DESIGN_QUESTION.title} accent="grape">
-        <Badge color="grape" variant="light" mb={4} styles={{ root: { textTransform: "none" } }}>
-          DESIGN EXERCISE — no energy balance, no kinetics
-        </Badge>
-        <Text size="sm">{SALT_DESIGN_QUESTION.prompt}</Text>
-        <Text size="xs" c="dimmed" mt={4}>{SALT_DESIGN_QUESTION.note}</Text>
-        <Group grow mt={8}>
-          <Box><Text size="xs">hot brine, saturated with both: {g(Thot)} K</Text>
-            <Slider size="xs" min={313.15} max={358.15} step={5} value={Thot} onChange={setThot} label={null} /></Box>
-          <Box><Text size="xs">cooled to: {g(Tcold)} K</Text>
-            <Slider size="xs" min={293.15} max={333.15} step={5} value={Tcold} onChange={setTcold} label={null} /></Box>
-        </Group>
-        <Box mt={8}>
-          <OriginMark of={["page", "assumption"]}
-            note={`solved on this page with the model "${MODELS.find((m) => m.id === model)!.label}"; temperatures are yours`} />
-          {r && Tcold < Thot ? (
-            <Table withTableBorder fz="xs" mt={4}>
-              <Table.Tbody>
-                <Table.Tr><Table.Td>hot brine (eutonic at {g(Thot)} K)</Table.Td>
-                  <Table.Td>{g(r.hot.mM)} mol NaCl + {g(r.hot.mN)} mol KCl per kg water</Table.Td></Table.Tr>
-                <Table.Tr><Table.Td>KCl left in solution at {g(Tcold)} K</Table.Td>
-                  <Table.Td>{g(r.coldN)} mol/kg water</Table.Td></Table.Tr>
-                <Table.Tr><Table.Td>KCl crystallised</Table.Td>
-                  <Table.Td>{g(r.kclCrystallisedGkg)} g per kg water</Table.Td></Table.Tr>
-                <Table.Tr><Table.Td>NaCl saturation ratio at {g(Tcold)} K (IAP/K_sp)</Table.Td>
-                  <Table.Td>{g(r.naclSaturationRatioCold)} {r.naclSaturationRatioCold < 1
-                    ? "— below 1: NaCl stays dissolved" : "— at or above 1: NaCl would crystallise too"}</Table.Td></Table.Tr>
-              </Table.Tbody>
-            </Table>
-          ) : <Text size="xs" c="dimmed" mt={4}>Choose a cold temperature below the hot one.</Text>}
-        </Box>
-      </Card>
+      <Badge color="grape" variant="light" mb={4} styles={{ root: { textTransform: "none" } }}>
+        solubility balance only: no energy balance, no kinetics
+      </Badge>
+      <Group grow mt={4}>
+        <Box><Text size="xs">hot brine, saturated with both: {g(Thot)} K</Text>
+          <Slider size="xs" min={313.15} max={358.15} step={5} value={Thot} onChange={setThot} label={null} /></Box>
+        <Box><Text size="xs">cooled to: {g(Tcold)} K</Text>
+          <Slider size="xs" min={293.15} max={333.15} step={5} value={Tcold} onChange={setTcold} label={null} /></Box>
+      </Group>
+      <Box mt={8}>
+        <OriginMark of={["page", "assumption"]}
+          note={`solved with the chapter's arithmetic and the model "${MODELS.find((m) => m.id === model)!.label}"; the temperatures are set by the sliders`} />
+        {r && Tcold < Thot ? (
+          <Table withTableBorder fz="xs" mt={4}>
+            <Table.Tbody>
+              <Table.Tr><Table.Td>hot brine (eutonic at {g(Thot)} K)</Table.Td>
+                <Table.Td>{g(r.hot.mM)} mol NaCl + {g(r.hot.mN)} mol KCl per kg water</Table.Td></Table.Tr>
+              <Table.Tr><Table.Td>KCl left in solution at {g(Tcold)} K</Table.Td>
+                <Table.Td>{g(r.coldN)} mol/kg water</Table.Td></Table.Tr>
+              <Table.Tr><Table.Td>KCl crystallised</Table.Td>
+                <Table.Td>{g(r.kclCrystallisedGkg)} g per kg water</Table.Td></Table.Tr>
+              <Table.Tr><Table.Td>NaCl saturation ratio at {g(Tcold)} K (IAP/K_sp)</Table.Td>
+                <Table.Td>{g(r.naclSaturationRatioCold)} {r.naclSaturationRatioCold < 1
+                  ? "(below 1: NaCl stays dissolved)" : "(at or above 1: NaCl crystallises too)"}</Table.Td></Table.Tr>
+            </Table.Tbody>
+          </Table>
+        ) : <Text size="xs" c="dimmed" mt={4}>The result requires a cold temperature below the hot one.</Text>}
+      </Box>
     </Box>
   );
 }
@@ -501,10 +412,10 @@ function EngineTable(): JSX.Element {
   return (
     <Box data-table="engine">
       <OriginMark of={["engine", "page"]}
-        note={`engine: a recorded ${ENGINE_RECORD.binary} run at commit ${ENGINE_RECORD.commit} (${ENGINE_RECORD.date}), pitzerHMW speciate and pitzerActivity, every record from data/standards/; page: this page's TypeScript`} />
+        note={`engine: a recorded ${ENGINE_RECORD.binary} run at commit ${ENGINE_RECORD.commit} (${ENGINE_RECORD.date}), pitzerHMW speciate and pitzerActivity, every record from data/standards/; page: the chapter's TypeScript`} />
       <Table withTableBorder fz="xs" mt={4}>
         <Table.Thead><Table.Tr><Table.Th>quantity</Table.Th><Table.Th>engine</Table.Th>
-          <Table.Th>page</Table.Th><Table.Th>|Δ ln γ|</Table.Th></Table.Tr></Table.Thead>
+          <Table.Th>chapter</Table.Th><Table.Th>|Δ ln γ|</Table.Th></Table.Tr></Table.Thead>
         <Table.Tbody>
           {rows.map((r) => (
             <Table.Tr key={r.key}><Table.Td>{r.what}</Table.Td>
@@ -543,7 +454,7 @@ function RecordsTable(): JSX.Element {
   const s = useSortable(rows, { what: (r) => r.what, file: (r) => r.file });
   return (
     <Box data-table="records">
-      <OriginMark of="reference" note="the catalogue records, read as the engine reads them (import.meta.glob of the same files)" />
+      <OriginMark of="reference" note="the catalogue records, as the engine reads them" />
       <Table withTableBorder fz="xs" mt={4}>
         <Table.Thead><Table.Tr><SortTh s={s} k="what">record</SortTh><SortTh s={s} k="file">file</SortTh>
           <Table.Th>values</Table.Th><Table.Th>source it names</Table.Th></Table.Tr></Table.Thead>
@@ -569,7 +480,7 @@ function KspTable(): JSX.Element {
   return (
     <Box data-table="ksp">
       <OriginMark of={["page", "reference"]}
-        note="catalogue: logK25 and dH of the solid phase; measured: Farelo et al. 1993 Table 2 with the single-salt γ± of this page" />
+        note="catalogue: logK25 and dH of the solid phase; measured: Farelo et al. 1993 Table 2 with the single-salt γ± of the chapter's arithmetic" />
       <Table withTableBorder fz="xs" mt={4}>
         <Table.Thead><Table.Tr><SortTh s={st} k="salt">salt</SortTh><SortTh s={st} k="T">T [K]</SortTh>
           <Table.Th>log₁₀ K_sp, catalogue</Table.Th><Table.Th>log₁₀ K_sp, from the measured binary</Table.Th>
@@ -598,7 +509,7 @@ function DataTable({ model, fitRep }: { model: ModelId; fitRep: ReturnType<typeo
   return (
     <Box data-table="rows">
       <OriginMark of={["reference", "page"]}
-        note="measured and Δ: Farelo et al. 1993, Tables 3 and 4 (p. 143), as published; prediction: this page, with the model chosen above" />
+        note="measured and Δ: Farelo et al. 1993, Tables 3 and 4 (p. 143), as published; prediction: the chapter's arithmetic, with the model chosen above" />
       <Box style={{ maxHeight: 360, overflowY: "auto" }} mt={4}>
         <Table withTableBorder fz="xs" stickyHeader>
           <Table.Thead><Table.Tr>
@@ -623,6 +534,60 @@ function DataTable({ model, fitRep }: { model: ModelId; fitRep: ReturnType<typeo
   );
 }
 
+
+// ---- Example 3, the live half ---------------------------------------------------
+
+function SingleSaltLive({ run }: { run: ReturnType<typeof useMethodRun> }): JSX.Element {
+  const files = run.result?.csvFiles;
+  const tables = {
+    "pitzer_nacl.csv": readGammaRows(csvNamed(files, "pitzer_nacl.csv")),
+    "pitzer_kcl.csv": readGammaRows(csvNamed(files, "pitzer_kcl.csv")),
+  };
+  const aad = (op: string): number | undefined =>
+    run.result?.operationResults?.find((o) => o.name === op)?.diagnostics?.["gamma_AAD_pct"];
+  const rows = SINGLE_SALT_POINTS.flatMap((p) => {
+    const r = nearestRow(tables[p.file as keyof typeof tables], p.m);
+    if (!r) return [];
+    const mine = Math.exp(lnGammaPMSingle(r.m, 298.15, p.salt === "NaCl" ? NACL : KCL));
+    return [{ ...p, m: r.m, engine: r.gpm, mine }];
+  });
+  return (
+    <Box data-live-engine="">
+      <OriginMark of={["engine", "page"]}
+        note={`engine: the shipped case ${SALT_MIXING_WITNESS}, operation pitzerActivity, run by choupoProps in the browser; chapter: the single-salt sum of saltMixingMath.ts at the same molality`} />
+      {run.busy && (
+        <Group gap={6} mt={4}><Loader size="xs" /><Text size="xs" c="dimmed">The engine is computing the single-salt kernel…</Text></Group>
+      )}
+      {run.err && (
+        <Alert color="red" variant="light" mt={4} title="The engine stopped before the end of the run">{run.err}</Alert>
+      )}
+      {rows.length > 0 ? (
+        <Table withTableBorder fz="xs" mt={4} data-table="live-single-salt">
+          <Table.Thead><Table.Tr><Table.Th>salt, 298.15 K</Table.Th><Table.Th>m [mol/kg]</Table.Th>
+            <Table.Th>γ±, engine</Table.Th><Table.Th>γ±, chapter</Table.Th><Table.Th>|Δ ln γ±|</Table.Th></Table.Tr></Table.Thead>
+          <Table.Tbody>
+            {rows.map((r) => (
+              <Table.Tr key={`${r.salt}-${r.m}`}>
+                <Table.Td>{r.salt}</Table.Td><Table.Td>{g(r.m)}</Table.Td>
+                <Table.Td ff="monospace">{r.engine.toPrecision(6)}</Table.Td>
+                <Table.Td ff="monospace">{r.mine.toPrecision(6)}</Table.Td>
+                <Table.Td ff="monospace">{Math.abs(Math.log(r.mine / r.engine)).toExponential(1)}</Table.Td>
+              </Table.Tr>
+            ))}
+          </Table.Tbody>
+        </Table>
+      ) : !run.busy && !run.err && <Text size="sm" c="dimmed">The comparison is drawn when the engine run has finished.</Text>}
+      {(aad("gamma_nacl") !== undefined || aad("gamma_kcl") !== undefined) && (
+        <Text size="xs" c="dimmed" mt={4}>
+          The same run compares the engine's γ± with the evaluated tables of Hamer &amp; Wu (1972): mean absolute
+          deviation {g(aad("gamma_nacl"))} % for NaCl and {g(aad("gamma_kcl"))} % for KCl, with the catalogue's
+          parameters unrefitted.
+        </Text>
+      )}
+    </Box>
+  );
+}
+
 // ---- the page --------------------------------------------------------------------
 
 export function SaltMixingTool(): JSX.Element {
@@ -634,130 +599,224 @@ export function SaltMixingTool(): JSX.Element {
   const f = fitRep.fit;
   const scores = useMemo(() => scoreModels(fitRep), [fitRep]);
   const fitScore = scores.find((x) => x.id === "fit")!;
+  const catScore = scores.find((x) => x.id === "catalogue")!;
+  const run = useMethodRun(SALT_MIXING_WITNESS, [], "base", "choupoProps");
 
-  return (
-    <Box style={{ flex: 1, minHeight: 0, overflowY: "auto" }} px="md" py="sm">
-      <Box style={{ maxWidth: 1100, display: "flex", flexDirection: "column", gap: 16 }}>
+  // ---- the figure and its controls: first on the page ---------------------------
+  const bench = (
+    <Stack gap="xs" data-card="fit">
+      <Group gap={12} align="flex-end" wrap="wrap">
         <Box>
-          <Title order={3}>Salt mixtures: Pitzer mixing parameters from ternary solubility</Title>
-          <Text size="sm" c="dimmed" mt={2}>
-            NaCl + KCl + water, 293-345 K.  The single-salt parameters come from the catalogue;
-            the measured solubilities of Farelo, von Brachel &amp; Offermann (1993) then fix the
-            two parameters only a mixture can show.
-          </Text>
-          <Box mt={8}><MomentsNav /></Box>
+          <Text size="xs" mb={2}>θ and ψ fitted to the rows within ±{FIT_HALF_WIDTH} K of</Text>
+          <SegmentedControl size="xs" value={String(Tfit)} onChange={(v) => setTfit(Number(v))}
+            data={FIT_TEMPERATURES.map((t) => ({ label: `${t} K`, value: String(t) }))} />
         </Box>
-
-        <Moment id="understand">
-          {step(1)}{step(2)}{step(3)}{step(4)}{step(5)}
-        </Moment>
-
-        <Moment id="experiment">
-          <Card id="binary" title="First: the binary solubilities, from a K_sp record and from the measurement">
-            <OriginMark of={["page", "reference"]}
-              note="points and dotted lines: Farelo et al. 1993 Tables 1 and 2; solid lines: the catalogue K_sp (logK25, van't Hoff dH) solved with the catalogue's single-salt Pitzer on this page" />
-            <BinaryFigure />
-            <Text size="xs" c="dimmed">
-              Above 300 K the catalogue's sylvite constant, carried by a van&apos;t Hoff enthalpy of{" "}
-              {KSP_KCL.dH} J/mol, falls away from the measured KCl solubility; its own record lists a
-              calorimetric dissolution enthalpy of {KSP_KCL.calorimetricDH ?? "—"} J/mol.  The ternary
-              work below therefore anchors K_sp(T) on the measured binary (step 4, second route).
-            </Text>
-          </Card>
-
-          <CommonIonPrediction model={model} fitRep={fitRep} />
-
-          <Card id="fit" title="Fit θ and ψ to one temperature">
-            <Group gap={12} align="flex-end" wrap="wrap">
-              <Box>
-                <Text size="xs" mb={2}>fit to the rows within ±{FIT_HALF_WIDTH} K of</Text>
-                <SegmentedControl size="xs" value={String(Tfit)} onChange={(v) => setTfit(Number(v))}
-                  data={FIT_TEMPERATURES.map((t) => ({ label: `${t} K`, value: String(t) }))} />
-              </Box>
-              <Checkbox size="xs" label="fit ψ as well as θ" checked={fitPsi}
-                onChange={(e) => setFitPsi(e.currentTarget.checked)} />
-              <Box>
-                <Text size="xs" mb={2}>model drawn in the figures</Text>
-                <SegmentedControl size="xs" value={model} onChange={(v) => setModel(v as ModelId)}
-                  data={MODELS.map((m) => ({ label: m.label, value: m.id }))} />
-              </Box>
-            </Group>
-            <Box mt={8} data-fit-result="">
-              <OriginMark of={["page", "reference", "assumption"]}
-                note={`fitted on this page to ${f.n} measured rows (Farelo et al. 1993, Tables 3-4); the window and whether ψ is fitted are your choices`} />
-              <Text size="sm" mt={4}>
-                θ = <b>{g(f.theta)}</b> kg/mol, ψ = <b>{f.fitPsi ? g(f.psi) : "0 (not fitted)"}</b> kg²/mol²
-                {f.corr !== null && <> · correlation of the two estimates {g(f.corr)}</>}
-              </Text>
-              <Text size="sm">
-                in-sample rms (the {fitScore.window.n} rows it was fitted to): <b>{g(fitScore.window.rms)}</b> g/kg ·
-                held-out rms (the {fitScore.outside.n} rows at other temperatures): <b>{g(fitScore.outside.rms)}</b> g/kg,
-                bias {g(fitScore.outside.bias)} g/kg
-              </Text>
-              <Text size="xs" c="dimmed" mt={2}>
-                A mixing parameter fitted to one salt pair at one temperature is in-sample there:
-                its small error at {g(Tfit)} K says only that two numbers can follow {f.n} points.
-                The held-out rows are the only ones that could have contradicted it.  Farelo et
-                al. report an experimental reproducibility of ±0.6 g/kg.
-              </Text>
-            </Box>
-            <Box mt={8}><ModelTable fitRep={fitRep} /></Box>
-            <Box mt={8}>
-              <OriginMark of="reference" note="literature values found in ~/Choupo-Literature" />
-              <Table withTableBorder fz="xs" mt={4}>
-                <Table.Thead><Table.Tr><Table.Th>system</Table.Th><Table.Th>θ</Table.Th><Table.Th>ψ</Table.Th>
-                  <Table.Th>basis</Table.Th><Table.Th>where read</Table.Th></Table.Tr></Table.Thead>
-                <Table.Tbody>
-                  {LITERATURE_MIXING.map((l) => (
-                    <Table.Tr key={l.system}><Table.Td>{l.system}</Table.Td><Table.Td>{l.theta}</Table.Td>
-                      <Table.Td>{l.psi}</Table.Td><Table.Td>{l.basis}, {l.T}</Table.Td><Table.Td>{l.where}</Table.Td></Table.Tr>
-                  ))}
-                </Table.Tbody>
-              </Table>
-            </Box>
-            <Box mt={8}><BranchFigures model={model} fitRep={fitRep} /></Box>
-            <Box mt={8}><ResidualFigure model={model} fitRep={fitRep} /></Box>
-          </Card>
-
-          <EutonicPrediction model={model} fitRep={fitRep} T={Tiso} setT={setTiso} />
-          <SixSystemsPrediction />
-          <DesignCard model={model} fitRep={fitRep} />
-          <NH4NaFieldsCard />
-          <NH4NaZeroCard />
-          <NH4NaDiagnosisCard />
-        </Moment>
-
-        <Moment id="verify">
-          <Card id="engine" title="The page's γ beside the engine's">
-            <EngineTable />
-          </Card>
-          <Card id="ksp" title="Where each K_sp comes from">
-            <KspTable />
-          </Card>
-          <Card id="records" title="The catalogue records this page reads">
-            <RecordsTable />
-          </Card>
-          <Card id="rows" title="Every measured row, with the chosen model">
-            <DataTable model={model} fitRep={fitRep} />
-          </Card>
-          <Box px="sm" py="xs" data-card="sources"
-            style={{ border: `1px solid ${BORDER}`, borderRadius: 6,
-              borderLeft: "3px solid var(--mantine-color-accent-5)" }}>
-            <Title order={5} mb={4}>Sources of the measured data</Title>
-            <Text size="xs">{FARELO_1993.cite} doi:{FARELO_1993.doi}.  Tables 1-4, pp. 142-143;
-              Table 2 constants {FARELO_TABLE2.NaCl.c.join(", ")} (NaCl) and {FARELO_TABLE2.KCl.c.join(", ")} (KCl).
-              Read from {FARELO_1993.file}.</Text>
-            <Text size="xs" mt={4}>{FARELO_2005.cite} doi:{FARELO_2005.doi}.  Tables 1, 2, 5, 6, 8 and 9,
-              pp. 1471-1473, rows between 295 and 301 K.  Read from {FARELO_2005.file}.</Text>
-            <Text size="xs" c="dimmed" mt={4}>Each table was extracted with pdftotext and every row
-              checked against the rendered page; one text-layer misreading was corrected (1993 Table 4,
-              first row, Δ = 0.27, not 0.21).</Text>
-          </Box>
-          <LessonQuiz title="Check your understanding" questions={SALT_MIXING_QUIZ} lesson={SALT_MIXING_STEPS} />
-          <LessonLimits limits={SALT_MIXING_LIMITS} title="What this page assumes" />
-          <LessonReferences tool="salt-mixing" />
-        </Moment>
+        <Checkbox size="xs" label="ψ fitted as well as θ" checked={fitPsi}
+          onChange={(e) => setFitPsi(e.currentTarget.checked)} />
+        <Box>
+          <Text size="xs" mb={2}>model drawn in the figures</Text>
+          <SegmentedControl size="xs" value={model} onChange={(v) => setModel(v as ModelId)}
+            data={MODELS.map((m) => ({ label: m.label, value: m.id }))} />
+        </Box>
+      </Group>
+      <Box data-fit-result="">
+        <OriginMark of={["page", "reference", "assumption"]}
+          note={`fitted with the chapter's arithmetic to ${f.n} measured rows (Farelo et al. 1993, Tables 3-4); the window and whether ψ is fitted are set by the controls`} />
+        <Text size="sm" mt={4}>
+          θ = <b>{g(f.theta)}</b> kg/mol, ψ = <b>{f.fitPsi ? g(f.psi) : "0 (not fitted)"}</b> kg²/mol²
+          {f.corr !== null && <> · correlation of the two estimates {g(f.corr)}</>}
+        </Text>
+        <Text size="sm">
+          in-sample rms ({fitScore.window.n} rows fitted): <b>{g(fitScore.window.rms)}</b> g/kg · held-out rms
+          ({fitScore.outside.n} rows at other temperatures): <b>{g(fitScore.outside.rms)}</b> g/kg, bias{" "}
+          {g(fitScore.outside.bias)} g/kg
+        </Text>
       </Box>
-    </Box>
+      <Box>
+        <Text size="xs">temperature of the phase diagram: {g(Tiso)} K</Text>
+        <Slider size="xs" min={293.15} max={353.15} step={5} value={Tiso} onChange={setTiso} label={null} />
+      </Box>
+      <IsothermFigure T={Tiso} model={model} fitRep={fitRep} />
+    </Stack>
   );
+
+  // ---- Example 1: the solubility product at 298.15 K ------------------------------
+  const T0 = 298.15;
+  const mSat0 = measuredBinaryMolality("NaCl", T0);
+  const gpm0 = Math.exp(lnGammaPMSingle(mSat0, T0, NACL));
+  const exampleKsp = (
+    <Example n={1} title="Solubility product of NaCl at 298.15 K from the measured solubility">
+      <OriginMark of={["page", "reference"]}
+        arithmetic="K_sp = (m_sat γ±)²; γ± from the single-salt Pitzer sum with the catalogue's NaCl record"
+        note="m_sat: Farelo et al. 1993, Table 2 correlation; the record's logK25 is read from data/standards/components/NaCl.dat" />
+      <Text size="sm" data-example-ksp="">
+        m_sat = {g(mSat0)} mol/kg water and γ± = {g(gpm0)}, so K_sp = ({g(mSat0)} × {g(gpm0)})² = {g(Math.exp(lnKspMeasured("NaCl", T0)))}
+        (mol/kg)², log₁₀ K_sp = {g(lnKspMeasured("NaCl", T0) / Math.LN10)}. The catalogue's record carries
+        log₁₀ K₂₅ = {KSP_NACL.logK25} for halite at 25 °C.
+      </Text>
+    </Example>
+  );
+
+  // ---- Example 2: the common-ion effect -------------------------------------------
+  const exampleCommon = (
+    <Example n={2} title="Solubility of NaCl in KCl solutions at 298.15 K">
+      <CommonIonTable model={model} fitRep={fitRep} />
+    </Example>
+  );
+
+  // ---- Example 3: the chapter's gamma beside the engine's --------------------------
+  const exampleEngine = (
+    <Example n={3} title="Activity coefficients of the chapter beside the engine's">
+      <Text size="sm">
+        Single-salt kernel (live): the shipped case is run by the engine and read at the molalities below.
+      </Text>
+      <SingleSaltLive run={run} />
+      <Text size="sm" mt={4}>
+        Mixture (recorded): four NaCl + KCl solutions evaluated by the engine's PitzerHMW package and by the
+        chapter's two-cation sum, with the catalogue's θ and ψ.
+      </Text>
+      <EngineTable />
+    </Example>
+  );
+
+  // ---- Example 4: the K_sp routes --------------------------------------------------
+  const exampleRoutes = (
+    <Example n={4} title="Binary solubility from the catalogue's K_sp and from the measurement">
+      <OriginMark of={["page", "reference"]}
+        note="points and dotted lines: Farelo et al. 1993 Tables 1 and 2; solid lines: the catalogue K_sp (logK25, van't Hoff dH) solved with the catalogue's single-salt Pitzer" />
+      <BinaryFigure />
+      <Text size="xs" c="dimmed">
+        Above 300 K the catalogue's sylvite constant, carried by a van&apos;t Hoff enthalpy of {KSP_KCL.dH} J/mol,
+        falls away from the measured KCl solubility; the record lists a calorimetric dissolution enthalpy of{" "}
+        {KSP_KCL.calorimetricDH ?? "—"} J/mol. The ternary estimates therefore anchor K_sp(T) on the measured
+        binary (second route).
+      </Text>
+      <KspTable />
+    </Example>
+  );
+
+  // ---- Example 5: the estimate beside the engine's ---------------------------------
+  const exampleEstimate = (
+    <Example n={5} title="Estimates of θ and ψ: the chapter's and the engine's">
+      <OriginMark of={["page", "engine", "reference"]}
+        note={`engine: recorded ${KNACL_CASE.operation} of the case ${KNACL_CASE.caseDir} at commit ${KNACL_CASE.engineCommit} (its expected file); chapter: fitted live; literature: Pitzer & Kim 1974, Table I`} />
+      <Table withTableBorder fz="xs" data-table="estimates">
+        <Table.Thead><Table.Tr><Table.Th>estimate</Table.Th><Table.Th>rows</Table.Th><Table.Th>θ [kg/mol]</Table.Th>
+          <Table.Th>ψ [kg²/mol²]</Table.Th><Table.Th>correlation</Table.Th><Table.Th>in-sample error</Table.Th></Table.Tr></Table.Thead>
+        <Table.Tbody>
+          <Table.Tr data-estimate="chapter"><Table.Td>chapter, K_sp anchored on the measured binary, window ±{FIT_HALF_WIDTH} K of {g(Tfit)} K</Table.Td>
+            <Table.Td>{f.n}</Table.Td><Table.Td>{g(f.theta)}</Table.Td><Table.Td>{f.fitPsi ? g(f.psi) : "0 (not fitted)"}</Table.Td>
+            <Table.Td>{f.corr !== null ? g(f.corr) : "—"}</Table.Td><Table.Td>rms {g(fitScore.window.rms)} g/kg</Table.Td></Table.Tr>
+          <Table.Tr data-estimate="engine"><Table.Td>engine, catalogue K(T) of the solids, window {KNACL_CASE.window}</Table.Td>
+            <Table.Td>{KNACL_FIT.nFit}</Table.Td>
+            <Table.Td>{g(KNACL_FIT.theta)} ± {g(KNACL_FIT.thetaSe)}</Table.Td>
+            <Table.Td>{g(KNACL_FIT.psi)} ± {g(KNACL_FIT.psiSe)}</Table.Td>
+            <Table.Td>{g(KNACL_FIT.correlation)}</Table.Td>
+            <Table.Td>AAD {g(KNACL_FIT.inSampleAadPct)} %, max {g(KNACL_FIT.inSampleMaxPct)} %</Table.Td></Table.Tr>
+          {LITERATURE_MIXING.map((l) => (
+            <Table.Tr key={l.system}><Table.Td>{l.system}, {l.basis}, {l.T} ({l.where})</Table.Td><Table.Td>—</Table.Td>
+              <Table.Td>{l.theta}</Table.Td><Table.Td>{l.psi}</Table.Td><Table.Td>—</Table.Td><Table.Td>—</Table.Td></Table.Tr>
+          ))}
+        </Table.Tbody>
+      </Table>
+      <Text size="xs" c="dimmed">
+        The catalogue's θ and ψ ({THETA_CAT.value}, {PSI_CAT.value}), held without a fit, leave an in-sample rms
+        of {g(catScore.window.rms)} g/kg in the chapter's window and, in the engine's case, a mean absolute
+        deviation of {g(KNACL_HELD.aadPctNaCl)} % of the solubility on the {KNACL_HELD.nNaCl} NaCl-field rows and{" "}
+        {g(KNACL_HELD.aadPctKCl)} % on the {KNACL_HELD.nKCl} KCl-field rows. In the engine's fit the NaCl field
+        and the KCl field alone give different values of θ and ψ, which the engine grades as refused; the
+        correlation of nearly −1 means that only a combination of the two is determined.
+      </Text>
+    </Example>
+  );
+
+  // ---- Example 6: held-out temperatures ---------------------------------------------
+  const exampleHeldOut = (
+    <Example n={6} title="Models scored inside and outside the fit window">
+      <ModelTable fitRep={fitRep} />
+      <Text size="xs" c="dimmed">
+        A mixing parameter fitted to one salt pair at one temperature is in-sample there: its small error at {g(Tfit)} K
+        says only that two numbers can follow {f.n} points. The held-out rows are the only ones that could have
+        contradicted it. Farelo et al. report an experimental reproducibility of ±0.6 g/kg.
+      </Text>
+      <BranchFigures model={model} fitRep={fitRep} />
+      <ResidualFigure model={model} fitRep={fitRep} />
+    </Example>
+  );
+
+  // ---- Example 7..9 ----------------------------------------------------------------
+  const exampleEutonic = (
+    <Example n={7} title="Eutonic point of NaCl + KCl at the temperature of the phase diagram">
+      <Text size="sm">Temperature of the phase diagram above the figure: {g(Tiso)} K.</Text>
+      <EutonicTable T={Tiso} fitRep={fitRep} />
+    </Example>
+  );
+  const exampleSix = (
+    <Example n={8} title="NaCl or KCl in solutions of NH₄Cl, LiCl and AlCl₃">
+      <SixSystemsTable />
+    </Example>
+  );
+  const exampleCooling = (
+    <Example n={9} title="KCl crystallised by cooling a brine saturated with both salts">
+      <DesignTable model={model} fitRep={fitRep} />
+    </Example>
+  );
+
+  // ---- records, rows and sources -----------------------------------------------------
+  const dataNode = (
+    <Stack gap="md">
+      <Box><Title order={5}>Catalogue records read</Title><RecordsTable /></Box>
+      <Box><Title order={5}>Every measured row, with the chosen model</Title><DataTable model={model} fitRep={fitRep} /></Box>
+      <Box px="sm" py="xs" data-card="sources" style={{ border: `1px solid ${BORDER}`, borderRadius: 6 }}>
+        <Title order={5} mb={4}>Sources of the measured data</Title>
+        <Text size="xs">{FARELO_1993.cite} doi:{FARELO_1993.doi}. Tables 1-4, pp. 142-143;
+          Table 2 constants {FARELO_TABLE2.NaCl.c.join(", ")} (NaCl) and {FARELO_TABLE2.KCl.c.join(", ")} (KCl).</Text>
+        <Text size="xs" mt={4}>{FARELO_2005.cite} doi:{FARELO_2005.doi}. Tables 1, 2, 5, 6, 8 and 9,
+          pp. 1471-1473, rows between 295 and 301 K.</Text>
+        <Text size="xs" c="dimmed" mt={4}>Every row was checked against the printed table; one misreading of
+          the text layer was corrected (1993 Table 4, first row, Δ = 0.27).</Text>
+      </Box>
+    </Stack>
+  );
+
+  const stepBlock = (id: string, n: number, ...after: Piece[]): LessonBlock =>
+    ({ id, title: SALT_MIXING_STEPS.find((s) => s.n === n)!.title, pieces: [{ kind: "step", n }, ...after] });
+  const node = (n: ReactNode): Piece => ({ kind: "bench", node: n });
+  const blocks: LessonBlock[] = [
+    //  The figure and its controls stand before the text: the figure's top is on the first screen.
+    { id: "solubility-product", title: SALT_MIXING_STEPS[0]!.title,
+      pieces: [node(bench), { kind: "step", n: 1 }, node(exampleKsp)] },
+    stepBlock("common-ion", 2, node(exampleCommon)),
+    stepBlock("pitzer-mixing", 3, node(exampleEngine)),
+    stepBlock("ksp-origin", 4, node(exampleRoutes)),
+    stepBlock("estimation", 5, node(exampleEstimate)),
+    stepBlock("held-out", 6, node(exampleHeldOut)),
+    stepBlock("eutonic", 7, node(exampleEutonic)),
+    stepBlock("other-salts", 8, node(exampleSix)),
+    stepBlock("cooling", 9, node(exampleCooling)),
+    stepBlock("end-points", 10, node(<NH4NaFieldsCard />), node(<NH4NaZeroCard />), node(<NH4NaDiagnosisCard />)),
+    { id: "records", title: "Records and measured rows", pieces: [node(dataNode)] },
+  ];
+
+  const doc: LessonDoc = {
+    form: "handbook",
+    title: "Salt mixtures: Pitzer mixing parameters from ternary solubility",
+    question: SALT_MIXING_OPENING,
+    openingNumber: (
+      <Group gap={8} wrap="wrap" align="center" data-opening-number="">
+        <Text size="sm">
+          NaCl + KCl + water: θ = {g(f.theta)} kg/mol and ψ = {f.fitPsi ? g(f.psi) : "0"} kg²/mol² fitted to the
+          {" "}{f.n} rows within ±{FIT_HALF_WIDTH} K of {g(Tfit)} K; the engine's fit of the 293.0-303.3 K rows gives
+          θ = {g(KNACL_FIT.theta)} and ψ = {g(KNACL_FIT.psi)}, correlated at {g(KNACL_FIT.correlation)}.
+        </Text>
+        <OriginMark of={["page", "engine"]}
+          note={`the first fit is the chapter's arithmetic; the second is the recorded ${KNACL_CASE.operation} of ${KNACL_CASE.caseDir}`} />
+      </Group>
+    ),
+    steps: SALT_MIXING_STEPS, quiz: SALT_MIXING_QUIZ, limits: SALT_MIXING_LIMITS,
+    blocks,
+  };
+  return <LessonDocument tool="salt-mixing" doc={doc} />;
 }
+
+export default SaltMixingTool;
