@@ -20111,9 +20111,30 @@ Choupo's own: the reference derivative-free code's model (Conn \& Le Digabel,
 \emph{Optim.\ Methods Softw.} 28(1) 139--158, 2013) was not read.  The
 self-check reproduces an exact quadratic to $10^{-14}$ at six random points.
 On HS35 and CB3 the search reaches the published optima; it does not save
-simulations there: more were used than with no search or the speculative one.  The dictionary key
-\code{search quadratic} is still refused by name; it opens in the driver
-slice.
+simulations there: more were used than with no search or the speculative one
+(728 against 580 on HS35, 239 against 145 on CB3).
+
+\paragraph{The quadratic search in the driver.}
+\code{options \{ search quadratic; \}} opens it for \code{method mads}.  Every
+iteration prints a \code{search:} line: for the feasible and the infeasible
+centre, the model (\code{LS} with its point count, \code{MFN} likewise) or the
+reason there is none (\code{no model (none (2 points < 3))}, \code{MFN system
+singular}, \code{LS pivot below 1e-10}), and what came of it (\code{model
+minimiser is the centre}, \code{already evaluated}, \code{speculative point
+instead}).  The history file gains \code{nSearch}, \code{foundBy} and
+\code{searchInfo}, only when \code{search} is declared; without the key the
+file is the same byte for byte (md5 \code{8c28382b...} on
+\code{optim07\_mads\_mixed\_column}).  The end prints the models built
+(LS, MFN, none) and the speculative fallbacks.  Measured on the case
+\code{optim12\_mads\_search} (optim07's problem, seeds 0 to 3 of the direction
+offset, same tolerance): simulations with no search 126, 146, 149, 173 (mean
+148.5), speculative 108, 119, 132, 186 (136.3), quadratic 101, 95, 107, 87
+(97.5); the final $V_{\mathrm{strip}}$ lies between 0.034791 and 0.034852
+kmol/s (optim06's enumerated optimum is 0.034790), the worst being the
+quadratic search at seed 3, 0.18\,\% above it.  Fewer simulations here, a
+coarser stop there, and the opposite on HS35 and CB3: the search stays
+opt-in, and four seeds of one two-variable problem are not a rule.  Block 4
+with the quadratic search gives the same history at one and at four threads.
 
 \subsection*{What you see in Choupo}
 \code{method mads;} makes \code{OptimizationDriver} announce the

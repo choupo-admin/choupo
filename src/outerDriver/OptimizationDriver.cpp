@@ -325,11 +325,9 @@ OptimizationDriver::OptimizationDriver(const DictPtr& d)
                     " for `method mads` only");
             if      (w == "none")        madsSearch_ = 0;
             else if (w == "speculative") madsSearch_ = 1;
-            else if (w == "quadratic")
-                throw std::runtime_error("OptimizationDriver: options.search quadratic"
-                    " is not built yet (C587 S-A4b); use `none` or `speculative`");
+            else if (w == "quadratic")   madsSearch_ = 2;
             else throw std::runtime_error("OptimizationDriver: options.search must be"
-                    " `none` or `speculative` (got '" + w + "')");
+                    " `none`, `speculative` or `quadratic` (got '" + w + "')");
         }
         //  C587 A.6: the pool is active when either key is declared; with
         //  neither, today's run, bit for bit.
@@ -814,7 +812,8 @@ int OptimizationDriver::runMads()
         throw std::runtime_error("OptimizationDriver: cannot open '"
             + reportFile_ + "' for writing");
     csv << "iter,outcome,f,h,pollSize,meshSize,nPoll,evaluations";
-    if (madsSearch_ == 1) csv << ",nSearch,foundBy";
+    if (madsSearch_ >= 1) csv << ",nSearch,foundBy";
+    if (madsSearch_ == 2) csv << ",searchInfo";
     for (const auto& v : vars_) csv << "," << v.path;
     csv << "\n";
 
@@ -846,6 +845,9 @@ int OptimizationDriver::runMads()
               << "  mesh size:     delta = min(Delta, Delta^2);  search step: "
               << (madsSearch_ == 1 ? "speculative (one point further along the last"
                                      " dominating step, its own block before the poll)"
+                     : madsSearch_ == 2 ? "quadratic (models of f and of each constraint on"
+                                     " the cache, minimised on the mesh; the speculative point"
+                                     " stands in when no model exists, said)"
                                    : "EMPTY")
               << "\n"
               << "  direction seed: " << madsSeed_
@@ -980,6 +982,7 @@ int OptimizationDriver::runMads()
     opts.maxEval   = madsMaxEval_;
     opts.seed      = madsSeed_;
     if (madsSearch_ == 1) opts.search = solver::MADSOptions::Search::speculative;
+    if (madsSearch_ == 2) opts.search = solver::MADSOptions::Search::quadratic;
 
     std::unique_ptr<EvaluationPool> pool;
     if (madsPool_)
@@ -1048,14 +1051,22 @@ int OptimizationDriver::runMads()
                   << std::setprecision(2) << "  " << std::setw(10) << t.h
                   << "  " << std::setw(12) << t.hInfeas
                   << "  " << std::setw(10) << t.hMax;
-        if (madsSearch_ == 1)
+        if (madsSearch_ >= 1)
             std::cout << "  " << (t.foundBy.empty() ? "-" : "found by " + t.foundBy)
                       << (t.nSearch ? "  (search point simulated)" : "");
         std::cout << "\n";
+        if (madsSearch_ == 2 && !t.searchInfo.empty())
+            std::cout << "        search: " << t.searchInfo << "\n";
         csv << t.iteration << "," << t.outcome << "," << sensed(t.f) << ","
             << t.h << "," << t.pollSize << "," << t.meshSize << ","
             << t.nPoll << "," << t.evaluations;
-        if (madsSearch_ == 1) csv << "," << t.nSearch << "," << t.foundBy;
+        if (madsSearch_ >= 1) csv << "," << t.nSearch << "," << t.foundBy;
+        if (madsSearch_ == 2)
+        {
+            std::string q = t.searchInfo;
+            for (char& ch : q) if (ch == ',' || ch == '\n') ch = ';';
+            csv << "," << q;
+        }
         for (scalar xv : t.x) csv << "," << xv;
         csv << "\n";
     };
@@ -1091,10 +1102,18 @@ int OptimizationDriver::runMads()
               << "  iterations:    " << R.iterations
               << "   simulations: " << R.evaluations
               << "   cache hits (not re-simulated): " << R.cacheHits << "\n"
-              << (madsSearch_ == 1
-                    ? "  search step:   speculative; " + std::to_string(R.searchTried)
+              << (madsSearch_ >= 1
+                    ? std::string("  search step:   ") + (madsSearch_ == 2 ? "quadratic; " : "speculative; ")
+                      + std::to_string(R.searchTried)
                       + " point(s) simulated, " + std::to_string(R.searchWins)
                       + " iteration(s) improved by the search (the poll skipped)\n"
+                    : std::string())
+              << (madsSearch_ == 2
+                    ? "  search models: LS " + std::to_string(R.modelsLS)
+                      + ", MFN " + std::to_string(R.modelsMFN)
+                      + ", no usable model " + std::to_string(R.modelsNone)
+                      + " centre(s); speculative fallback " + std::to_string(R.searchFallbacks)
+                      + " iteration(s)\n"
                     : std::string())
               << "  final poll size Delta: " << std::scientific
               << std::setprecision(2) << R.pollSize << "\n";
