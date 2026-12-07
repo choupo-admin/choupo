@@ -265,7 +265,7 @@ export const METHOD_PATHS: MethodPath[] = [
       { tool: "database-to-parameters", why: "A ThermoML block becomes an NRTL pair: the curation pipeline's rule, run by the engine in the browser." },
       { tool: "sentence-to-decision", why: "One worked example, from a request in plain language to a decision that can be defended: the data, the fit, the held-out test and the verdict in context." },
       { tool: "sle-pair", why: "Fit a pair to how much solid dissolves, and see which end of the composition range solubility fixes." },
-      { tool: "salt-mixing", why: "Fit Pitzer mixing parameters to a measured two-salt solubility curve, and hold other temperatures out." },
+      { tool: "salt-mixing", why: "Pitzer mixing parameters from a measured two-salt solubility curve, with other temperatures held out." },
       { tool: "four-ways-mixture", why: "Mixture models by the information each requires, compared on measured data." },
     ],
   },
@@ -966,21 +966,12 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  et al. (1993) at one temperature and held out at the others.  The
     //  page's Pitzer arithmetic is its own (saltMixingMath.ts), held by a
     //  test to the engine's pitzerHMW and pitzerActivity.
-    id: "salt-mixing", level: "advanced", blurb: "Fit Pitzer mixing parameters to a measured NaCl-KCl solubility curve.",
+    id: "salt-mixing", level: "advanced", blurb: "Pitzer mixing parameters θ and ψ from measured NaCl-KCl solubility.",
     label: "Salt mixtures: Pitzer mixing parameters from ternary solubility",
     discipline: "Property data & parameters",
     kind: "construction", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "Why a second salt with a common ion changes a salt's "
-      + "solubility (the common ion against the ionic strength), what the "
-      + "single-salt Pitzer parameters already predict for NaCl + KCl + "
-      + "water, and how the two mixing parameters theta and psi are read "
-      + "off a measured solubility curve by a linear least-squares fit -- "
-      + "in-sample at the temperature fitted, held out at the others. "
-      + "Also: a solubility product from a record's van't Hoff enthalpy "
-      + "against one anchored on the measured binary, the eutonic point, "
-      + "six ternary chloride systems and where charge makes mixing "
-      + "matter, and cooling a saturated brine to crystallise KCl.",
+    teaches: "Why a second salt with a common ion changes a salt's solubility (common ion against ionic strength); what the single-salt Pitzer parameters predict for NaCl + KCl + water; how θ and ψ follow from a measured solubility curve by linear least squares, in-sample at the fitted temperature and held out at the others; the solubility product from a record or from the measured binary; the eutonic point; other second salts; a cooling crystallisation.",
     theory: "ch:pitzer-hmw",
   },
   //  CHOOSING AN ELECTROLYTE MODEL (scope approved by Vitor, relayed by the

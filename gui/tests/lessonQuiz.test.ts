@@ -743,6 +743,7 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "salt-mixing": {
     quiz: SALT_MIXING_QUIZ, quizName: "SALT_MIXING_QUIZ", lesson: SALT_MIXING_STEPS, lessonName: "SALT_MIXING_STEPS",
     file: "src/ui/methods/SaltMixingTool.tsx",
+    maxQuestions: { n: 8, why: "C535 handbook chapter: the four earlier questions keep their ids; four numerical problems with answers are added" },
   },
   "sines-pta": {
     quiz: SINES_QUIZ, quizName: "SINES_QUIZ", lesson: SINES_STEPS, lessonName: "SINES_STEPS",

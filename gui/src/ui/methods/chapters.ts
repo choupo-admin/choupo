@@ -1620,6 +1620,33 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "what-choupo-reads-rooms-openings-and-flows-all-declared": "what-the-case-declares-a-building-that-cannot-exist-and-one-that-breaks-a-rule",
     "why-the-airlock-of-a-contained-room-is-a-sink": "containment-of-a-potent-ingredient",
   },
+  "salt-mixing": {
+    // 2026-12-07 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
+    "a-mixing-parameter-fitted-at-one-temperature-is-in-sample-there": "in-sample-error-at-the-fitted-temperature",
+    "a-salt-dissolves-until-its-ions-reach-the-solubility-product": "solubility-product",
+    "check-your-understanding": "problems",
+    "design-crystallising-kcl-selectively-from-a-nacl-kcl-brine": "cooling-crystallisation-of-kcl-from-a-nacl-kcl-brine",
+    "every-measured-row-with-the-chosen-model": "records-and-measured-rows",
+    "experiment-predictions-the-fit-and-a-design": "estimation-of-θ-and-ψ-from-a-measured-branch",
+    "first-the-binary-solubilities-from-a-k-sp-record-and-from-the-measurement": "origin-of-the-solubility-product",
+    "fit-θ-and-ψ-to-one-temperature": "estimation-of-θ-and-ψ-from-a-measured-branch",
+    "nacl-nh4cl-one-laboratory-one-method-case-local-k-t": "nacl-nh₄cl-one-laboratory-and-case-local-k-t",
+    "nacl-nh4cl-the-measured-saturation-fields-and-the-fitted-rows": "pure-salt-end-points-and-the-case-s-own-k-t",
+    "prediction-1-kcl-into-a-saturated-nacl-solution": "two-salts-with-one-ion-in-common",
+    "prediction-2-the-eutonic-point-with-θ-ψ-0": "eutonic-point",
+    "prediction-3-which-of-farelo-s-six-systems-mixes-most": "other-second-salts",
+    "reading-θ-and-ψ-off-a-measured-branch-is-a-linear-fit": "estimation-of-θ-and-ψ-from-a-measured-branch",
+    "the-catalogue-records-this-page-reads": "records-and-measured-rows",
+    "the-page-s-γ-beside-the-engine-s": "pitzer-mixing-terms",
+    "understand-the-physical-problem": "solubility-product",
+    "verify-every-number-its-record-and-its-assumptions": "records-and-measured-rows",
+    "what-the-two-mixing-parameters-have-to-explain-row-by-row": "pure-salt-end-points-and-the-case-s-own-k-t",
+    "what-this-page-assumes": "limits-and-sources",
+    "where-each-k-sp-comes-from": "origin-of-the-solubility-product",
+    "where-the-solubility-product-comes-from": "origin-of-the-solubility-product",
+    "why-a-fitted-parameter-is-only-as-good-as-what-it-was-held-beside": "pure-salt-end-points-and-the-case-s-own-k-t",
+    "θ-and-ψ-held-constant-in-temperature": "temperature-dependence-of-θ-and-ψ",
+  },
 };
 
 /** The renamed keys of one tool (old -> new); empty for a tool that renamed none. */
