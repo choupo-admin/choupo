@@ -253,11 +253,18 @@ export function useMethodRun(
   overrides: readonly DictOverride[],
   overridesKey: string,
   binary: MethodBinary,
+  expect?: RunExpectation,
 ): MethodRunState {
   return useCaseFilesRun(
     witness ? () => methodCase(witness, overrides) : null,
-    `${witness ?? ""}\u0000${overridesKey}`, binary);
+    `${witness ?? ""}\u0000${overridesKey}`, binary, expect);
 }
+
+/** A run the page starts in order to SHOW a refusal or a failed run (a
+ *  chapter's worked example).  `failure` says what the page shows; the run
+ *  ledger then counts the failure as expected (runLedger.ts), and a run that
+ *  finishes instead as a failure of the page's claim. */
+export interface RunExpectation { failure: string }
 
 export type MethodBinary =
   "choupoSolve" | "choupoBatch" | "choupoCtrl" | "choupoSemiContinuous" | "choupoProps";
@@ -283,7 +290,9 @@ export function useCaseFilesRun(
   build: (() => CaseFiles) | null,
   buildKey: string,
   binary: MethodBinary,
+  expect?: RunExpectation,
 ): MethodRunState {
+  const expectFailure = expect?.failure;
   const [result, setResult] = useState<RunResult | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [log, setLog] = useState<string | null>(null);
@@ -313,7 +322,8 @@ export function useCaseFilesRun(
             setBusy(false);
             return;
           }
-          const r = await resolved.adapter.run(files, () => {}, ctrl.signal, binary);
+          const r = await resolved.adapter.run(files, () => {}, ctrl.signal, binary,
+            expectFailure ? { expectFailure } : undefined);
           if (seq !== runSeq.current) return;
           setLog(r.log);
           if (r.status === "done") { setResult(r); setErr(null); }
