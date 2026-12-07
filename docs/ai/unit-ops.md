@@ -1521,7 +1521,9 @@ a `mixer`, a `phaseChanger` (reflux temperature), the returned liquid a
 declared tear fed on stage 2 (a feed on stage 1 is refused).  Witness:
 `column31_heteroazeo_muller_marquardt` (a measured ethanol / water /
 cyclohexane column; the state with one liquid in the decanter is solved, the
-state with two liquids on the top trays is refused by name).
+state with two liquids on the top trays is not reached from the declared
+start tried; the case declares `liquidPhases two;`, and the run is then
+"not converged" with the diagnosis, last converged set named).
 
 **The condenser type** (`operation { condenser { type total|partial; } }`,
 the same block that names its utility; default `total`, announced).  Both
