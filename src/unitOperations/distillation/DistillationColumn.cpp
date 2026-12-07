@@ -2302,8 +2302,18 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     {
         rxnActive = true;                              // phase 2: reaction ON, seeded from phase 1
         if (kinetic)                                   // ramp the catalyst mass (continuation):
-            for (scalar s : {0.01, 0.05, 0.2, 0.5, 1.0})   // a fast rate is stiff if switched on whole
-            { mCatScale = s; res = columnwork::columnNewton(work, "cmo.catalystRamp", residual, res.x, opts); }
+        {                                              // a fast rate is stiff if switched on whole
+            //  THE ONE CATALYST CONTINUATION (C566 S8): the adaptive one the full MESH
+            //  always ran (columnLadder::catalystContinuation); the fixed table
+            //  {0.01, 0.05, 0.2, 0.5, 1} that stood here is gone -- no shipped case
+            //  walked it (a kinetic column with Sum nu = 0 under `simultaneous`).
+            res = columnLadder::catalystContinuation(
+                [&](scalar sc) { mCatScale = sc; },
+                [&](const sVector& u0c) { return columnwork::columnNewton(work, "cmo.catalystRamp", residual, u0c, opts); },
+                res.x, verbosity, "kinetic MESH",
+                "  [solver] kinetic MESH: the non-reactive MESH seeds it; the catalyst mass was"
+                " raised to its declared value");
+        }
         else
         {
             //  THE EQUILIBRIUM PHASE 2: SEED THE QUOTIENT OFF ZERO, THEN RAMP
@@ -2364,43 +2374,19 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                 const sVector g0 = residual(uDone);
                 for (std::size_t k = 0; k < nRx; ++k) lnOffset[k] = g0[N*nv + k];
             }
-            scalar sDone = 0.0, ds = 1.0;
-            int    phase2Iters = 0;
-            std::vector<scalar> accepted;
-            while (sDone < 1.0 && ds >= 1.0 / 64.0)
-            {
-                homotopyS = std::min(1.0, sDone + ds);
-                auto r = columnwork::columnNewton(work, "cmo.kaHomotopy", residual, uDone, opts);
-                phase2Iters += r.iterations;
-                if (r.converged)
-                {
-                    uDone = r.x;
-                    sDone = homotopyS;
-                    accepted.push_back(sDone);
-                    ds    = std::min(2.0 * ds, 1.0 - sDone);
-                }
-                else
-                    ds *= 0.5;
-                res = r;
-            }
-            homotopyS = 1.0;
-            res.converged  = res.converged && sDone >= 1.0;
-            res.iterations = phase2Iters;
-            if (verbosity >= 2)
+            std::string kaHead;
             {
                 std::ostringstream m;                  // leave std::cout's format as found
                 m << "  [solver] equilibrium reactive column: every species"
                      " in the quotient seeded to >= " << kQuotientSeedFloor
                   << " on the reactive stages, then K_a reached from the"
-                     " seed's own quotient in " << accepted.size()
-                  << " continuation step(s) (s =";
-                for (scalar a : accepted) m << " " << a;
-                m << "; " << phase2Iters << " Newton iterations)"
-                  << (sDone >= 1.0 ? "" : " -- NOT reached: the step fell"
-                                          " below 1/64")
-                  << "\n";
-                std::cout << m.str();
+                     " seed's own quotient";
+                kaHead = m.str();
             }
+            res = columnLadder::kaContinuation(
+                [&](scalar sc) { homotopyS = sc; },
+                [&](const sVector& uK) { return columnwork::columnNewton(work, "cmo.kaHomotopy", residual, uK, opts); },
+                uDone, verbosity, kaHead);
         }
     }
     return res;
@@ -2678,52 +2664,20 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             refuseFractions = first.refuse;  opts = first.o;
             trialRefused.store(false);
         };
-        freezeFirstAttempt();
-        sVector Tr;  std::vector<sVector> xr;  std::string whyNot;
-        if (!thermodynamicSeed(Tr, xr, whyNot))
-        {
-            retryNote = "the thermodynamic profile could not be built (" + whyNot + ")";
-            announceRetry(cmoRung, kFirstRun, "the profile could not be built: " + whyNot, false);
-        }
-        else
-        {
-            rxnActive = false;  mCatScale = 1.0;  homotopyS = 1.0;  refuseFractions = true;
-            try
-            {
-                decanterTop(Tr, xr);
-                const solver::NDResult r2 = cmoPhases(packSeed(Tr, xr));
-                if (r2.converged)
-                {
-                    announceRetry(cmoRung, kFirstRun, "CONVERGED in " + std::to_string(r2.iterations)
-                        + " Newton iterations (the default seed stopped at |F| = "
-                        + sciStr(res.residual) + ")", true);
-                    res = r2;
-                    evidenceFrozen = false;
-                }
-                else
-                {
-                    retryNote = "the retry from the thermodynamic profile stopped at |F| = "
-                        + sciStr(r2.residual) + " after " + std::to_string(r2.iterations)
-                        + " iterations";
-                    announceRetry(cmoRung, kFirstRun, "it did NOT converge either (|F| = "
-                        + sciStr(r2.residual) + " against the first attempt's "
-                        + sciStr(res.residual) + "); the FIRST attempt's iterate is kept"
-                          " whichever ended lower, because the diagnosis is about it", false);
-                    keepFirst();
-                }
-            }
-            catch (const std::exception& e)
-            {
-                //  Optional by construction: a refusal during the retry (a hard one
-                //  included) must not turn a diagnosed NOT-converged column into a
-                //  refusal exit -- it is announced and the first result stands.
-                const std::string m = e.what();
-                retryNote = "the retry from the thermodynamic profile was refused: " + m.substr(0, m.find('\n'));
-                announceRetry(cmoRung, kFirstRun, "the profile could not be priced (" + m.substr(0, m.find('\n'))
-                    + "); the first attempt's iterate is kept", false);
-                keepFirst();
-            }
-        }
+        columnLadder::ThermoRetry rr;
+        rr.rung = cmoRung;  rr.failedRun = kFirstRun;  rr.firstStopped = "the default seed";
+        rr.firstResidual = res.residual;
+        rr.freezeFirstAttempt  = freezeFirstAttempt;
+        rr.thermodynamicSeed   = [&](sVector& Tr, std::vector<sVector>& xr, std::string& why)
+                                 { return thermodynamicSeed(Tr, xr, why); };
+        rr.announce            = announceRetry;
+        rr.prepare             = [&](const sVector&, const std::vector<sVector>&)
+                                 { rxnActive = false;  mCatScale = 1.0;  homotopyS = 1.0;  refuseFractions = true; };
+        rr.run                 = [&](sVector& Tr, std::vector<sVector>& xr)
+                                 { decanterTop(Tr, xr); return cmoPhases(packSeed(Tr, xr)); };
+        rr.onRescued           = [&](const solver::NDResult& r2) { res = r2;  evidenceFrozen = false; };
+        rr.keepFirst           = keepFirst;
+        { const std::string note = columnLadder::thermodynamicRetry(rr); if (!note.empty()) retryNote = note; }
     }
     //  RETRY RUNG 2 (C538 P1): pseudo-transient continuation, after today's
     //  ladder (default seed, then -- when it applies -- the thermodynamic
@@ -3633,44 +3587,13 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                 //  the case declared; the column is NOT converged unless it
                 //  is reached.
                 rxnOnF = true;
-                sVector wK = resF.x;
-                scalar sDone = 0.0, sTry = 0.01;
-                int itersTot = 0;
-                std::vector<scalar> acc;
-                const scalar sMin = 1.0e-4;
-                while (sDone < 1.0 && (sTry - sDone) >= sMin)
-                {
-                    mCatScale = sTry;
-                    auto r = newtonF(wK);
-                    itersTot += r.iterations;
-                    resF = r;
-                    if (verbosity >= 3)
-                        std::cout << "  [solver] kinetic full MESH: catalyst fraction s = "
-                                  << sTry << (r.converged ? " converged in " : " NOT converged after ")
-                                  << r.iterations << " iterations (|F| = " << r.residual << ")\n";
-                    if (r.converged)
-                    {
-                        wK = r.x; sDone = sTry; acc.push_back(sDone);
-                        sTry = std::min(1.0, sDone * 3.0);
-                    }
-                    else sTry = sDone + 0.5 * (sTry - sDone);
-                }
-                mCatScale = 1.0;
-                resF.converged = resF.converged && sDone >= 1.0;
-                resF.iterations = itersTot;
-                if (verbosity >= 2)
-                {
-                    std::ostringstream m;
-                    m << "  [solver] kinetic full MESH: the non-reactive full MESH"
-                         " seeds it; the catalyst mass was raised to its declared"
-                         " value in " << acc.size() << " continuation step(s)"
-                         " (s =";
-                    for (scalar a : acc) m << " " << a;
-                    m << "; " << itersTot << " Newton iterations)"
-                      << (sDone >= 1.0 ? "" : " -- NOT reached: the step fell below 1e-4")
-                      << "\n";
-                    std::cout << m.str();
-                }
+                resF = columnLadder::catalystContinuation(
+                    [&](scalar sc) { mCatScale = sc; },
+                    [&](const sVector& wK) { return newtonF(wK); },
+                    resF.x, verbosity, "kinetic full MESH",
+                    "  [solver] kinetic full MESH: the non-reactive full MESH"
+                    " seeds it; the catalyst mass was raised to its declared"
+                    " value");
             }
             else {
             constexpr scalar kFloor = 1.0e-4;
@@ -3692,37 +3615,19 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             sF = 1.0;
             { const sVector g0 = residualF(wDone);
               for (std::size_t k = 0; k < nRx; ++k) lnOffF[k] = g0[iXi + k]; }
-            scalar sDone = 0.0, ds = 1.0;
-            int    itersTot = 0;
-            std::vector<scalar> acc;
-            while (sDone < 1.0 && ds >= 1.0 / 64.0)
-            {
-                sF = std::min(1.0, sDone + ds);
-                auto r = newtonF(wDone);
-                itersTot += r.iterations;
-                if (r.converged)
-                { wDone = r.x; sDone = sF; acc.push_back(sDone);
-                  ds = std::min(2.0 * ds, 1.0 - sDone); }
-                else ds *= 0.5;
-                resF = r;
-            }
-            sF = 1.0;
-            resF.converged = resF.converged && sDone >= 1.0;
-            resF.iterations = itersTot;
-            if (verbosity >= 2)
+            std::string kaHeadF;
             {
                 std::ostringstream m;
                 m << "  [solver] reactive full MESH: the non-reactive full MESH"
                      " seeds it (the CMO seeds that one); K_a reached from the"
                      " seed's own quotient (species floored at " << kFloor
-                  << " on the reactive stages) in " << acc.size()
-                  << " continuation step(s) (s =";
-                for (scalar a : acc) m << " " << a;
-                m << "; " << itersTot << " Newton iterations)"
-                  << (sDone >= 1.0 ? "" : " -- NOT reached: the step fell below 1/64")
-                  << "\n";
-                std::cout << m.str();
+                  << " on the reactive stages)";
+                kaHeadF = m.str();
             }
+            resF = columnLadder::kaContinuation(
+                [&](scalar sc) { sF = sc; },
+                [&](const sVector& wK) { return newtonF(wK); },
+                wDone, verbosity, kaHeadF);
             }   // equilibrium form
         }
         return resF;
@@ -3744,16 +3649,16 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                 rxnOnF = firstRxnOnF;  sF = firstSF;  mCatScale = firstMCat;  lnOffF = firstLnOffF;
                 trialRefused.store(false);
             };
-            freezeFirstAttempt();
-            sVector Tr;  std::vector<sVector> xr;  std::string whyNot;
-            if (!thermodynamicSeed(Tr, xr, whyNot))
+            sVector wr(mU, 0.0);
+            columnLadder::ThermoRetry rr;
+            rr.rung = "fullMESH";  rr.failedRun = kFullFirst;  rr.firstStopped = "the CMO-seeded run";
+            rr.firstResidual = resF.residual;
+            rr.freezeFirstAttempt  = freezeFirstAttempt;
+            rr.thermodynamicSeed   = [&](sVector& Tr, std::vector<sVector>& xr, std::string& why)
+                                     { return thermodynamicSeed(Tr, xr, why); };
+            rr.announce            = announceRetry;
+            rr.prepare             = [&](const sVector& Tr, const std::vector<sVector>& xr)
             {
-                retryNote = "the thermodynamic profile could not be built (" + whyNot + ")";
-                announceRetry("fullMESH", kFullFirst, "the profile could not be built: " + whyNot, false);
-            }
-            else
-            {
-                sVector wr(mU, 0.0);
                 for (std::size_t j = 0; j < N; ++j) {
                     for (std::size_t i = 0; i + 1 < n; ++i) wr[j*mv+i] = xr[j][i];
                     wr[j*mv + (n-1)] = Tr[j];  wr[j*mv + n] = V[j];  wr[j*mv + n+1] = L[j];
@@ -3761,40 +3666,16 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                 if (specBoil) wr[iD] = D;
                 if (decant) for (std::size_t k = 0; k < nDec; ++k) wr[iDecF + k] = res.x[iDec + k];
                 rxnOnF = false;  sF = 1.0;  mCatScale = 1.0;
-                try
-                {
-                    const solver::NDResult r2 = fullPhases(wr);
-                    if (r2.converged)
-                    {
-                        announceRetry("fullMESH", kFullFirst, "CONVERGED in " + std::to_string(r2.iterations)
-                            + " Newton iterations (the CMO-seeded run stopped at |F| = "
-                            + sciStr(resF.residual) + ")", true);
-                        resF = r2;
-                        res.iterations = r2.iterations;     // the count printed is the published run's
-                        evidenceFrozen = false;
-                    }
-                    else
-                    {
-                        retryNote = "the retry from the thermodynamic profile stopped at |F| = "
-                            + sciStr(r2.residual) + " after " + std::to_string(r2.iterations)
-                            + " iterations";
-                        announceRetry("fullMESH", kFullFirst, "it did NOT converge either (|F| = "
-                            + sciStr(r2.residual) + " against the first attempt's "
-                            + sciStr(resF.residual) + "); the FIRST attempt's iterate is kept"
-                              " whichever ended lower, because the diagnosis is about it", false);
-                        keepFirstF();
-                    }
-                }
-                catch (const std::exception& e)
-                {
-                    //  Optional by construction (see the CMO rung): announced, never fatal.
-                    const std::string m = e.what();
-                    retryNote = "the retry from the thermodynamic profile was refused: " + m.substr(0, m.find('\n'));
-                    announceRetry("fullMESH", kFullFirst, "the profile could not be priced (" + m.substr(0, m.find('\n'))
-                        + "); the first attempt's iterate is kept", false);
-                    keepFirstF();
-                }
-            }
+            };
+            rr.run                 = [&](sVector&, std::vector<sVector>&) { return fullPhases(wr); };
+            rr.onRescued           = [&](const solver::NDResult& r2)
+            {
+                resF = r2;
+                res.iterations = r2.iterations;     // the count printed is the published run's
+                evidenceFrozen = false;
+            };
+            rr.keepFirst           = keepFirstF;
+            { const std::string note = columnLadder::thermodynamicRetry(rr); if (!note.empty()) retryNote = note; }
         }
         announceTrialRefusals();
         for (std::size_t j = 0; j < N; ++j) unpackF(resF.x, j, x[j], T[j], V[j], L[j]);
