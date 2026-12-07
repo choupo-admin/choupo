@@ -13026,6 +13026,13 @@ sensitivity01\_column\_reflux -- the column01 benzene/toluene column (classical 
 \end{tutgolden}
 
 \clearpage
+\tutentry{optim12\_mads\_search}{tutorials/steady/optimisation/optim12\_mads\_search}
+\tutwhat{optim07's problem with the MADS search step on: \code{search quadratic}, measured beside \code{none} and \code{speculative} at seeds 0 to 3}
+\begin{tutnarrative}
+Quadratic models of $V_{\mathrm{strip}}$ and of the purity constraint are fitted on the simulations already done near the best point and minimised on the mesh; one simulation tests the minimiser, and a success skips the poll.  Each iteration prints a \code{search:} line with the model (\code{LS}, \code{MFN}) or the reason for none.  Measured simulations at seeds 0..3: no search 126, 146, 149, 173; speculative 108, 119, 132, 186; quadratic 101, 95, 107, 87; the worst quadratic optimum lies 0.18\,\% above optim06's.  On the analytic HS35 and CB3 problems the quadratic search needed more simulations, so the search stays opt-in (Theory Guide, \code{sec:mads-search}).  The golden was written from the run, not by \code{runTests --record}.
+\end{tutnarrative}
+
+\clearpage
 \tutentry{optim08\_bayesian\_membrane}{tutorials/steady/optimisation/optim08\_bayesian\_membrane}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
