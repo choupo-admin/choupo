@@ -467,6 +467,15 @@ Gibbs surface, not about the real mixture.  It never refuses, never changes
 the answer, the regime or the exit code; printed at verbosity >= 2.  Absent
 or `no`: output byte-identical.  Theory: `sec:stability-certificate`.
 
+## `isothermalFlash` model slot: `nonsmooth` (vapour-liquid, opt-in, C550 S5)
+
+`model nonsmooth;` (needs `phaseSet VL;`, the default) solves the inner
+Rachford-Rice equation in the nonsmooth form `mid{a, -g(a), a-1} = 0`
+(Watson 2018, eq. 4.26): one equation for subcooled (a = 0), two-phase and
+superheated (a = 1), by a semismooth Newton.  Same regime and the same numbers
+as the default to the flash tolerance; refused with a reactive package, with
+`LL`/`VLLE`.  Theory: `sec:flash-nonsmooth`.
+
 ## `isothermalFlash` model slot: `tpdNewton` (liquid-liquid and VLLE, the DEFAULT since C550 S3c)
 
 With `phaseSet LL;` or `VLLE;` the flash's default machine is `model

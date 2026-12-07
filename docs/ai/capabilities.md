@@ -171,6 +171,7 @@ Section file: https://www.choupo.org/llm/capabilities/reactions.md
 Section file: https://www.choupo.org/llm/capabilities/separations.md
 
 - Flash, phase split (VLE, LLE, bubble/dew point)
+- VL flash in nonsmooth form, `model nonsmooth;` (one mid{} equation for all three regimes; C550 S5)
 - Specified flash (PH, PS, TV/F, PV/F; isentropic expansion, throttling, wet ...)
 - Distillation (column, MESH, shortcut, Fenske-Underwood-Gilliland)
 - Absorption, stripping, extraction
