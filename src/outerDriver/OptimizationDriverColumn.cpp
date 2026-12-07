@@ -47,7 +47,7 @@ Description
     vapour of candidate stage k), its upper bound mirrored.
 
     ONE column solve per trial, from the case's own seed (no warm start in
-    this slice: the warm-start fallback that could change branch
+    the relaxed steps: the warm-start fallback that could change branch
     (DistillationColumn.cpp:1652-1657) cannot occur).  Gradients from the
     column's analytic view (ColumnAnalytic, recorded as a value by
     analytic::designRecording): d outlet / d design = G_s dState + G_design,
@@ -56,6 +56,14 @@ Description
     converge, or whose view refuses its regime (two liquids on a stage, a
     homotopy not at its end), is a FAILED evaluation, said on its line.
     Hessian: the damped BFGS of solver/ip/DampedBFGS.H.
+
+    THEN THE NEIGHBOURHOOD (C587 S-B4b, DESIGN 4.2 steps 3-6): ordinary columns
+    around the relaxed answer (stage counts floor/ceil and +-1, each feed +-1
+    in bottom numbering, inside the declared candidates), each with (R, D)
+    re-optimised by the same IP from two interior starts (A: the relaxed
+    profile's wet stages, handed in memory through InternalStateIO's seed
+    override; B: the unit's own seed), the table, the best row REPLAYED with
+    its winning start and its fingerprint checked equal, the signed gap.
 
     The shares written into the case are renormalised to sum 1 (the column
     refuses a sum off by more than 1e-12, ColumnSpec.cpp:500); the objective

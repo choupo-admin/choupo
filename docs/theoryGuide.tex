@@ -19975,10 +19975,53 @@ on stage 2, feed on stage 6) equals the ordinary seven-stage column with the fee
 the twelve printed digits in flows, $T$, $H$ and duties, $10^{-12}$ in the mole fractions; the
 view's objective equals the run's publication.
 
+\paragraph{The neighbourhood of ordinary columns.}\label{sec:column-relaxation-neighbourhood}
+After the last step the method enumerates ORDINARY columns (no shares) around the relaxed
+answer.  Stage counts: $\lfloor N^*_{\text{active}}\rfloor$ and $\lceil N^*_{\text{active}}\rceil$
+and one more on each side, so $N^*\pm1$ is tried also when the relaxed count is integral (the
+cheap test of local integer optimality).  Feeds: each feed's dominant relaxed stage $s^*$ (the
+largest share), written in BOTTOM numbering $b = N - s + 1$ (the reboiler $b=1$), and
+$b^*-1, b^*, b^*+1$; a feed keeps its height above the reboiler when the stage count moves.  The
+candidates form a tuple (count, one position per feed), enumerated by a loop internal to this
+method.  A neighbour of $N'$ stages is the superstructure with the reflux on stage
+$N - N' + 1$ and each feed on $N - b + 1$ (the identity above), so it lies inside the posed
+problem only when both are DECLARED candidates; a neighbour outside, a feed on or above the
+reflux return (stage 1), or below the reboiler is listed as inadmissible and not run.  With no
+reflux shares declared the stage count is the case's: only the feeds move.  Each admissible
+neighbour is a plain column whose $(R, D)$ are re-optimised by the same Choupo-IP from the
+relaxed $(R, D)$, from TWO interior starts: (A) the relaxed stage profile restricted to its wet
+stages, handed to the column as its declared \code{stageProfile} (resampled to $N'$ by the
+column, announced); (B) the unit's own seed, as a plain run.  A declared seed has no fallback to
+the default seed (the thermodynamic retry runs only without one), so a start-A trial that does
+not converge is a failed evaluation and cannot change branch unseen.  When the two starts
+disagree (objective apart by more than \code{ipTol}$\cdot\max(1,|f|)$, or a stage $T$ by more
+than $10^{-3}$~K), start A is re-run at B's $(R, D)$: the same column there is one steady state
+(the IP difference is then named as such), another column is printed as ``two steady states''.
+The table prints every row, both starts, both numberings, the objective, the IP status,
+feasibility, and a fingerprint (FNV-1a over the bits of the column's outlets and its whole stage
+profile).  The answer is the best feasible row; it is REPLAYED with its winning start, and the
+replay's fingerprint must equal its row's (pass/fail).  Then the signed gap, relaxed objective
+minus best enumerated, is printed and not attributed: the relaxed value bounds nothing unless
+the relaxation found its global optimum, which nothing here proves.  Neighbours are evaluated
+serially (one analytic view is recorded per process; a pool is refused).
+
+\paragraph{Measured neighbourhoods.}  Biegler's problem (above): the stage count is the case's
+(no reflux shares), so the 7- and 9-stage rows are listed and not run; of the three feed
+positions at 8 stages the best is the relaxed one, stage 5 ($b=4$), objective $12.920519$ from
+both starts, against the relaxed $12.920514$: gap $-5.2\cdot10^{-6}$, inside \code{ipTol}.
+Feed on stage 4: $12.371$; on stage 6: $8.097$.  With the reflux over stages 1--3 and a cost
+of 10 per active stage: counts 6, 7, 8 each with three feed positions, 18 runs and 534 column
+solves; every 6-stage column is infeasible (the IP stops locally infeasible at $R=0.95$, the
+bound), the best is 7 stages with the feed on stage 5 ($b=3$), objective $-66.798867$, against
+the relaxed $-66.798886$: gap $-1.8\cdot10^{-5}$; next 8 stages feed on stage 5, $-67.079$.  No
+row showed two steady states.  Replay: fingerprint equal to its row in both; for the 7-stage
+winner (start B) a plain case written by hand with the row's $R$ and $D$ to every printed digit
+gives a \code{converged/} identical file by file (md5) to the replay's.
+
 \paragraph{What is and is not shown.}  Shown: the relaxed optimum is a KKT point of the
-relaxation to \code{ipTol}, with gradients audited against whole solves.  Not shown: that it is
-the global optimum of the relaxation, or that the integer design nearest to it is optimal; the
-integer neighbourhood around the relaxed answer is the next slice.  Refused by name: more than
+relaxation to \code{ipTol}, with gradients audited against whole solves; the best ordinary
+column in the declared neighbourhood, from two starts.  Not shown: that the relaxed optimum is
+global, or that the best neighbour is the best integer design beyond the neighbourhood.  Refused by name: more than
 one unit, another column model, a postDict, side draws, an evaluation pool, integer variables,
 responses the view cannot differentiate.
 

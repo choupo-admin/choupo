@@ -424,7 +424,8 @@ options { maxIter 60; ipTol 1e-5; gradientAudit true; }
   case's own `refluxReturn ( { stage k; share c; } ... )` and each feed's `stages (...)` list
   (a feed is mapped by `inputs ( feed );` + `feeds ( { stream feed; stages (...); } )`; with
   `in feed;` the column reads `feedStage`); the shares on disk are the start.  Continuous
-  variables: `refluxRatio`, `distillateRate` only.  Integer variables refused (S-B4b).
+  variables: `refluxRatio`, `distillateRate` only.  Integer variables refused (the stage count and
+  feed positions are enumerated by the neighbourhood below).
 * Kraemer, Kossack & Marquardt 2009: rows sum c = 1, sum phi = 1, per feed and stage
   sum_{t<=s} phi_t <= sum_{j<=s} c_j; LOOSE step with the purity as declared, then TIGHT from the
   loose answer with eq. 17 (x_D,c >= p becomes sum_k c_k y_{k,c} >= p); TIGHT runs only when the
@@ -439,9 +440,29 @@ options { maxIter 60; ipTol 1e-5; gradientAudit true; }
   scaling).  MEASURED (w2, Biegler 1997 Table 17.4): eps_L / s_d = 2.1e-7 loose; 7e-8 to 1e-6 on
   the reflux-share variants; `ipTol 1e-5` kept (10x above the largest).
 * Prints per iterate objective, E_0, nStagesActive, largest fractional share, cond(J_s), the
-  constraint responses and the share strips; then the relaxed answer and a replay of it.  No
-  global optimum is claimed; the integer neighbourhood is S-B4b.
-* Theory Guide `sec:column-relaxation`.
+  constraint responses and the share strips; then the relaxed answer.  No global optimum is
+  claimed.
+* NEIGHBOURHOOD (C587 S-B4b), always after the relaxed answer: ordinary columns (no shares)
+  with stage counts floor/ceil of nStagesActive* and one more each side (also when integral),
+  each feed b*-1, b*, b*+1 in BOTTOM numbering (b = nStages - s + 1, reboiler b = 1).  A
+  neighbour must map into the declared superstructure (reflux on stage nStages - N' + 1 a
+  `refluxReturn` candidate, each feed a `stages` candidate, no feed on stage 1); otherwise it is
+  listed INADMISSIBLE and not run.  No reflux shares = the stage count is the case's.  Each
+  neighbour: (R, D) re-optimised by the same IP from the relaxed (R, D), from start A (the
+  relaxed profile's wet stages as an in-memory declared `stageProfile`; no default-seed
+  fallback, so no silent branch change) and start B (the unit's own seed).  Disagreeing starts
+  are re-checked at the same (R, D): "two steady states" or "one steady state".  Table: every
+  row, both starts, both numberings, objective, IP status, feasible, fingerprint (FNV-1a over the
+  bits of outlets + stage profile).  Answer = best feasible row, REPLAYED with its winning start;
+  replay fingerprint must equal its row's (else the run throws).  Then "GAP: relaxed - best
+  enumerated" signed, never attributed.  Serial (no pool).  `reports/` csv gains `neighbour`,
+  `best`, `gap` rows.
+* MEASURED (scratch): w2: 7/9-stage rows inadmissible (no reflux shares), best 8 stages feed
+  stage 5, 12.920519, gap -5.2e-6; reflux over 1..3 with a stage cost of 10: 18 runs, 534
+  solves, 6-stage columns infeasible, best 7 stages feed stage 5, -66.798867, gap -1.8e-5; no
+  two steady states; replay = row (fingerprint), and a hand-written plain case of the start-B
+  winner gives `converged/` md5-identical to the replay's.
+* Theory Guide `sec:column-relaxation` (neighbourhood: `sec:column-relaxation-neighbourhood`).
 
 ## 4. Parameter estimation
 
