@@ -4009,49 +4009,50 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     if (decant)
     {
         decRes = decanterReflux(xD, decC, R * D);
-        if (!decRes.split && decSpec.mode == columnDecanter::Spec::SplitMode::product)
+        //  REFUSALS ONLY ON A CONVERGED STATE (C566 S13b).  `Result::feasible` is the one test; on a
+        //  solve that did not converge the iterate is not the state a declared product is judged on,
+        //  so the same observation goes to the diagnosis as evidence and the run ends not converged.
+        if (!decRes.feasible)
         {
-            //  A SPEC THAT CANNOT BE MET IS REFUSED BY NAME: below the lever ratio of the layers the
-            //  product is larger than the layer, and the decanter rows have no two-liquid solution.
             const std::string o = decSpec.other();
-            const scalar wWs = (decSpec.word == "organic") ? decSeed.layers.wOrg : decSeed.layers.wAq;
             std::ostringstream m;
-            m << "DistillationColumn '" << dict->name() << "': decanter: `" << o << " { product "
-              << D * 3600.0 << " kmol/h; }` with `refluxRatio " << decSpec.Rspec << "` cannot be met: the solve ended"
-                 " with a condensate that is ONE liquid, which is what a product LARGER than the " << o
-              << " layer leaves.  The reflux ratio must be at least the lever ratio of the two layers ("
-              << wWs / (1.0 - wWs) << " at the heteroazeotrope's start; there the whole " << o
-              << " layer is the product); raise `refluxRatio` above it or lower the product.";
+            if (!decRes.split && decSpec.mode == columnDecanter::Spec::SplitMode::product)
+            {
+                const scalar wWs = (decSpec.word == "organic") ? decSeed.layers.wOrg : decSeed.layers.wAq;
+                m << "DistillationColumn '" << dict->name() << "': decanter: `" << o << " { product "
+                  << D * 3600.0 << " kmol/h; }` with `refluxRatio " << decSpec.Rspec << "` cannot be met: the solve ended"
+                     " with a condensate that is ONE liquid, which is what a product LARGER than the " << o
+                  << " layer leaves.  The reflux ratio must be at least the lever ratio of the two layers ("
+                  << wWs / (1.0 - wWs) << " at the heteroazeotrope's start; there the whole " << o
+                  << " layer is the product); raise `refluxRatio` above it or lower the product.";
+            }
+            else if (!decRes.split)
+                m << "DistillationColumn '" << dict->name() << "': decanter: the condensate is"
+                     " ONE liquid at " << decSpec.T << " K, so there is no layer to return:"
+                     " `type decanter` with a whole-layer reflux needs a condensate inside the miscibility gap."
+                     "  Use `type total`, or a lower decanter T.";
+            else
+            {
+                //  A SPEC THAT CANNOT BE MET IS REFUSED BY NAME: the product exceeds the layer.
+                const scalar wS = (decSpec.word == "organic") ? decRes.wAq : decRes.wOrg;
+                m << "DistillationColumn '" << dict->name() << "': decanter: `" << o << " { product "
+                  << D * 3600.0 << " kmol/h; }` is LARGER than the " << o << " layer the condensate makes ("
+                  << wS * decC * 3600.0 << " kmol/h at refluxRatio " << R << "): the layer cannot supply it."
+                     "  The reflux ratio must be at least the lever ratio of the layers, "
+                  << (1.0 - wS) / wS << " (there the whole " << o << " layer is the product); raise"
+                     " `refluxRatio` above it or lower the product.";
+            }
+            if (!res.converged)
+            {
+                const std::string ev = columnDiagnosis::decanterEvidence(dict->name(), m.str());
+                std::cerr << ev;
+                AdvisoryLog::instance().add("solver", "warning", "distillationColumn",
+                    "column '" + dict->name() + "' did not converge; decanter evidence: " + m.str());
+                return 1;
+            }
             std::cerr << m.str() << "\n";
             AdvisoryLog::instance().add("model", "error", "distillationColumn", m.str());
-            decanterOneLiquid_ = true;
-            return 1;
-        }
-        if (!decRes.split)
-        {
-            const std::string msg = "DistillationColumn '" + dict->name() + "': decanter: the condensate is"
-                " ONE liquid at " + std::to_string(decSpec.T) + " K, so there is no layer to return:"
-                " `type decanter` with a whole-layer reflux needs a condensate inside the miscibility gap."
-                "  Use `type total`, or a lower decanter T.";
-            std::cerr << msg << "\n";
-            AdvisoryLog::instance().add("model", "error", "distillationColumn", msg);
-            decanterOneLiquid_ = true;
-            return 1;
-        }
-        if (decSpec.mode == columnDecanter::Spec::SplitMode::product && decRes.aW > 1.0 + 1.0e-9)
-        {
-            //  A SPEC THAT CANNOT BE MET IS REFUSED BY NAME: the product exceeds the layer.
-            const std::string o = decSpec.other();
-            const scalar wS = (decSpec.word == "organic") ? decRes.wAq : decRes.wOrg;
-            std::ostringstream m;
-            m << "DistillationColumn '" << dict->name() << "': decanter: `" << o << " { product "
-              << D * 3600.0 << " kmol/h; }` is LARGER than the " << o << " layer the condensate makes ("
-              << wS * decC * 3600.0 << " kmol/h at refluxRatio " << R << "): the layer cannot supply it."
-                 "  The reflux ratio must be at least the lever ratio of the layers, "
-              << (1.0 - wS) / wS << " (there the whole " << o << " layer is the product); raise"
-                 " `refluxRatio` above it or lower the product.";
-            std::cerr << m.str() << "\n";
-            AdvisoryLog::instance().add("model", "error", "distillationColumn", m.str());
+            decanterOneLiquid_ = !decRes.split;
             return 1;
         }
         decanterR_ = R;
