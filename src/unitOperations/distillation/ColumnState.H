@@ -63,6 +63,7 @@ Description
 #include <vector>
 
 namespace Choupo { class ThermoPackage; }
+namespace Choupo::columnInternal { struct ColumnEnthalpy; }
 
 namespace Choupo::columnState {
 
@@ -126,6 +127,33 @@ struct ColumnEval
     scalar                        mCatPerStage = 0.0;
     std::function<scalar(scalar)> lnKaAt;
     std::function<scalar(const sVector&, scalar, const sVector&)> rateAt;
+};
+
+//  The full MESH's own homotopy switches (C566 S6b): reaction on, K_a weight, ln offsets.
+struct FullSwitches
+{
+    bool    rxnOn = false;
+    scalar  s = 1.0;
+    sVector lnOff;
+};
+
+//  What the full MESH residual reads beyond the ColumnEval (layout of the stage blocks,
+//  the enthalpy surface, its scales); read-only references to the solve's values.
+struct FullEval
+{
+    const ColumnEval&                    ev;
+    const columnLayout::Layout&          lay;
+    const columnInternal::ColumnEnthalpy& hs;
+    const FullSwitches&                  sw;
+    std::size_t mv, iXi, iD, iDecF, mU;
+    bool        specBoil, partialCond;
+    const scalar& Bspec;
+    const scalar& boilup;
+    const scalar& totFeed;
+    const scalar& sumNuAll;
+    const scalar& totDrawF;
+    const scalar& energyScale;
+    const std::vector<scalar>& stageFeedEnthalpy;
 };
 
 } // namespace Choupo::columnState

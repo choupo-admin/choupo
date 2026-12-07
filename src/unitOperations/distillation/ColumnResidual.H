@@ -70,4 +70,8 @@ void requireFractions(const columnState::ColumnEval& ev, const sVector& xj);
 sVector residualWith(const columnState::ColumnEval& ev, const sVector& u,
                      const SplitCtx* sctx, bool lnXClosed = false);
 
+//  The residual of the full MESH (Naphtali-Sandholm) at the unknown vector `w` (C566 S6b).
+sVector residualFullWith(const columnState::FullEval& fe, const sVector& w,
+                         const SplitCtx* sctx, bool lnXClosed = false);
+
 } // namespace Choupo::columnResidual
