@@ -58,6 +58,7 @@ Description
 #include <cstddef>
 #include <functional>
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace Choupo::columnLadder {
@@ -125,5 +126,21 @@ struct ThermoRetry
 };
 //  Returns the note of a retry that did not rescue the column ("" when it did).
 std::string thermodynamicRetry(const ThermoRetry& r);
+
+//  THE PSEUDO-TRANSIENT RUNGS (C538 P1, Young): after the seed ladder has failed, the
+//  march (rung 2) and, if its hand-off stalled, the march again to a tight hand-off
+//  (rung 3).  Same equations, same Newton as the finisher; the first attempt's iterate
+//  is kept when the march fails too.  Announced on stderr.
+struct PseudoTransientRungs
+{
+    std::string unitName;
+    std::function<void()> freezeFirstAttempt;                         // if not already frozen
+    std::function<solver::NDResult(const std::string&)> march;        // the march, by rung label
+    std::function<void()> restoreFirst;                               // the first attempt's options and flags
+    std::function<std::pair<scalar, int>()> tighten;                  // rung 3's settings -> {handOffTol, maxSteps}
+    std::function<void()> untighten;
+    std::function<void(const solver::NDResult&)> onRescued;
+};
+void pseudoTransientRungs(const PseudoTransientRungs& p);
 
 } // namespace Choupo::columnLadder

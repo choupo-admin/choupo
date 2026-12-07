@@ -46,6 +46,7 @@ Description
 #include <iostream>
 #include <sstream>
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace Choupo::columnLadder {
@@ -212,6 +213,52 @@ std::string thermodynamicRetry(const ThermoRetry& r)
         r.keepFirst();
     }
     return note;
+}
+
+void pseudoTransientRungs(const PseudoTransientRungs& p)
+{
+    using columnInternal::sciStr;
+    p.freezeFirstAttempt();
+    try
+    {
+        const solver::NDResult r3 = p.march("simultaneous, retry rung 2");
+        if (r3.converged)
+            p.onRescued(r3);
+        else
+        {
+            p.restoreFirst();
+            //  RETRY RUNG 3 (C538 Young): THE MARCH CARRIED TO A TIGHT HAND-OFF.  Rung 2 hands
+            //  the column to the steady Newton as soon as |F| falls under the default hand-off;
+            //  a column whose composition front must still travel many stages (a heteroazeotropic
+            //  dehydration: the entrainer's front is sharp and its inventory settles slowly) is
+            //  then inside that tolerance and far from the answer, and the Newton stalls on the
+            //  front.  The same march is therefore repeated to a hand-off ten thousand times
+            //  tighter with a longer step budget -- same equations, same finisher, announced --
+            //  and only after rung 2 has failed, so no converging column is touched.
+            const std::pair<scalar, int> tight = p.tighten();
+            std::cerr << "  [solver] column '" << p.unitName << "' (retry rung 3): the pseudo-transient"
+                         " march is repeated to a tight hand-off (|F| <= " << sciStr(tight.first)
+                      << ", at most " << tight.second << " steps) because the steady Newton stalled"
+                         " from the default hand-off\n";
+            try
+            {
+                const solver::NDResult r4 = p.march("simultaneous, retry rung 3 (tight hand-off)");
+                p.untighten();
+                if (r4.converged)
+                    p.onRescued(r4);
+                else p.restoreFirst();
+            }
+            catch (...) { p.untighten();  throw; }
+        }
+    }
+    catch (const std::exception& e)
+    {
+        const std::string m = e.what();
+        std::cerr << "  [solver] column '" << p.unitName << "' (retry rung 2): the"
+                     " pseudo-transient march was refused ("
+                  << m.substr(0, m.find('\n')) << "); the first attempt's iterate is kept\n";
+        p.restoreFirst();
+    }
 }
 
 } // namespace Choupo::columnLadder

@@ -2687,61 +2687,24 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     if (!res.converged && !reactive && !ptAsked)
     {
         const solver::NDOptions optsBefore = opts;
-        if (!evidenceFrozen) freezeFirstAttempt();
-        try
+        solver::PTOptions ptBefore;  std::string ptTableBefore;
+        columnLadder::PseudoTransientRungs pr;
+        pr.unitName = dict->name();
+        pr.freezeFirstAttempt = [&]() { if (!evidenceFrozen) freezeFirstAttempt(); };
+        pr.march        = [&](const std::string& label) { return ptSolve(u0, label, false); };
+        pr.restoreFirst = [&]() { opts = optsBefore;  trialRefused.store(false); };
+        pr.tighten      = [&]() -> std::pair<scalar, int>
         {
-            const solver::NDResult r3 = ptSolve(u0, "simultaneous, retry rung 2", false);
-            if (r3.converged)
-            {
-                res = r3;
-                evidenceFrozen = false;
-                retryNote.clear();
-            }
-            else
-            {
-                opts = optsBefore; trialRefused.store(false);
-                //  RETRY RUNG 3 (C538 Young): THE MARCH CARRIED TO A TIGHT HAND-OFF.  Rung 2 hands
-                //  the column to the steady Newton as soon as |F| falls under the default hand-off;
-                //  a column whose composition front must still travel many stages (a heteroazeotropic
-                //  dehydration: the entrainer's front is sharp and its inventory settles slowly) is
-                //  then inside that tolerance and far from the answer, and the Newton stalls on the
-                //  front.  The same march is therefore repeated to a hand-off ten thousand times
-                //  tighter with a longer step budget -- same equations, same finisher, announced --
-                //  and only after rung 2 has failed, so no converging column is touched.
-                const solver::PTOptions ptBefore = ptOpt;
-                ptOpt.handOffTol = ptBefore.handOffTol * 1.0e-4;
-                if (ptOpt.maxSteps < 3000) ptOpt.maxSteps = 3000;
-                const std::string ptTableBefore = ptTable;
-                ptTable = "the settings of rung 2 except handOffTol " + sciStr(ptOpt.handOffTol)
-                          + " and maxSteps " + std::to_string(ptOpt.maxSteps) + " (set by retry rung 3)";
-                std::cerr << "  [solver] column '" << dict->name() << "' (retry rung 3): the pseudo-transient"
-                             " march is repeated to a tight hand-off (|F| <= " << sciStr(ptOpt.handOffTol)
-                          << ", at most " << ptOpt.maxSteps << " steps) because the steady Newton stalled"
-                             " from the default hand-off\n";
-                try
-                {
-                    const solver::NDResult r4 = ptSolve(u0, "simultaneous, retry rung 3 (tight hand-off)", false);
-                    ptOpt = ptBefore;  ptTable = ptTableBefore;
-                    if (r4.converged)
-                    {
-                        res = r4;
-                        evidenceFrozen = false;
-                        retryNote.clear();
-                    }
-                    else { opts = optsBefore; trialRefused.store(false); }
-                }
-                catch (...) { ptOpt = ptBefore;  ptTable = ptTableBefore;  throw; }
-            }
-        }
-        catch (const std::exception& e)
-        {
-            const std::string m = e.what();
-            std::cerr << "  [solver] column '" << dict->name() << "' (retry rung 2): the"
-                         " pseudo-transient march was refused ("
-                      << m.substr(0, m.find('\n')) << "); the first attempt's iterate is kept\n";
-            opts = optsBefore;
-            trialRefused.store(false);
-        }
+            ptBefore = ptOpt;  ptTableBefore = ptTable;
+            ptOpt.handOffTol = ptBefore.handOffTol * 1.0e-4;
+            if (ptOpt.maxSteps < 3000) ptOpt.maxSteps = 3000;
+            ptTable = "the settings of rung 2 except handOffTol " + sciStr(ptOpt.handOffTol)
+                      + " and maxSteps " + std::to_string(ptOpt.maxSteps) + " (set by retry rung 3)";
+            return { ptOpt.handOffTol, ptOpt.maxSteps };
+        };
+        pr.untighten    = [&]() { ptOpt = ptBefore;  ptTable = ptTableBefore; };
+        pr.onRescued    = [&](const solver::NDResult& r) { res = r;  evidenceFrozen = false;  retryNote.clear(); };
+        columnLadder::pseudoTransientRungs(pr);
     }
     announceTrialRefusals();
 
