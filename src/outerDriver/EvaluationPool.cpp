@@ -731,6 +731,12 @@ void EvaluationPool::selfCheck()
         (void)solver::jacobianThreads(100);
     }
 #endif
+    //  What the child must report: the per-child cap (2) where the machine
+    //  allows at least that, else the machine's own lower rule (CHOUPO_THREADS=1,
+    //  which bin/runTests sets on every pooled job, or a box with <= 3 CPUs).
+    //  Read in the parent, before any fork; the cap's claim is "never ABOVE".
+    const scalar expectedChildCap = static_cast<scalar>(
+        std::min<std::size_t>(o.childThreadCap, solver::workerThreads(0, 100, "self-check")));
     const std::vector<sVector> xs = {{1.0}, {2.0}, {3.0}, {4.0}, {5.0}};
     auto body = [&](const sVector& x) -> EvalRecord
     {
@@ -755,8 +761,9 @@ void EvaluationPool::selfCheck()
     {
         if (rs[3].outcome != PoolOutcome::Crashed || rs[3].cause.find("SIGABRT") == std::string::npos)
             fail("abort() not reported as Crashed (SIGABRT)");
-        if (!rs[4].ok || rs[4].f != 2.0)
-            fail("child thread cap is " + std::to_string(rs[4].f) + ", expected 2");
+        if (!rs[4].ok || rs[4].f != expectedChildCap)
+            fail("child thread cap is " + std::to_string(rs[4].f) + ", expected "
+                 + std::to_string(expectedChildCap));
     }
 }
 
