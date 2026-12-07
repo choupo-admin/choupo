@@ -283,7 +283,7 @@ export function drumStreams(
 ): { L: number; D: number; ratio: number; larger: "reflux" | "distillate" } | null {
   //  `L_rect` is published by the WangHenke branch only
   //  (ColumnWangHenke.cpp:724); `model simultaneous` — the witness —
-  //  publishes `R` = L/D and `D` (DistillationColumn.cpp:4777-4778), and L = R*D is the definition
+  //  publishes `R` = L/D and `D` (in DistillationColumn.cpp), and L = R*D is the definition
   //  of the reflux ratio, so the same comparison is read from those.
   const D = kpis?.["D"];
   const Lk = kpis?.["L_rect"], Rk = kpis?.["R"];
