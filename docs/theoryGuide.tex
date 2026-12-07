@@ -20018,6 +20018,34 @@ the identical iteration history and optimum.  The source is the design note
 mathematics is unchanged from the progressive-barrier variant above, only
 the order in which trial points are \emph{evaluated} changes.
 
+\paragraph{Keys and the pool (C587, slice S-A3a).}
+Nothing changes unless the case declares one of three keys under
+\code{options}: \code{evaluationBlock} ($b$ above, a whole number $\ge 1$),
+\code{threads} (processes alive at once, a whole number $\ge 1$) and
+\code{evaluationCpuLimit} (CPU seconds of one evaluation, $0$ = none; it
+needs one of the other two).  With none, the run is today's run, bit for
+bit.  With \code{evaluationBlock} or \code{threads} declared, every
+simulation of the search is a forked child of
+\code{EvaluationPool} (§\ref{sec:outer-evaluation-pool}); \code{threads 1}
+forks too, so that $1$ and $N$ threads differ in nothing but the clock.
+\code{threads} absent: $\min(b, 4, \text{the project's thread rule})$ when
+$b>1$, one when only $b=1$ is declared; a declared count is capped by
+\code{CHOUPO\_THREADS} (so \code{threads 4} is not a promise).  Each child's
+thread cap is the machine's count divided by \code{threads}, at least one.
+The parent keeps the accounting in list order (the count, the failed
+evaluation lines, the closure guard's ``publishes none'' note once); a child
+that crashes or passes its CPU limit is a failed evaluation of that
+\emph{point}, counted by cause.  Two guarantees are held by comparing runs:
+for a fixed $b$ the history and \code{stdout} are identical at any
+\code{threads}, and identical with \code{CHOUPO\_EVALUATION\_POOL=serial}
+(the serial back-end, also the only one on WebAssembly and Windows);
+$b=1$ through the pool gives the history of the run without the keys.  A
+different $b>1$ is a different algorithm (it may spend more simulations per
+iteration), not a different speed of the same one.  The keys are refused
+outside \code{choupoSolve}, under \code{solutionControl} with \code{write true},
+and under any method but \code{mads}.  The back-end, the thread counts and
+the per-child cap go to \code{stderr}, never to the results.
+
 \paragraph{Power and limit.} \textbf{Power:} no gradient, so a table, a
 regime switch or an integer does not break it; constraints through the
 progressive barrier; integers native.  \textbf{Limit:} more simulations

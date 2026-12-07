@@ -655,6 +655,21 @@ export function outerMethodTheoryLink(method: string): string | null {
   return dest ? guideUrl("theoryGuide", dest) : null;
 }
 
+// The Theory link of an `options { ... }` key of `method mads` that belongs to
+// the evaluation pool (C587 A.6), or null.  `evaluationBlock` is the block of
+// the poll (sec:mads-block); `threads` and `evaluationCpuLimit` are the pool's
+// (sec:outer-evaluation-pool).  Real \labels of docs/theoryGuide.tex.
+const OUTER_POOL_KEY_DEST: Record<string, string> = {
+  evaluationBlock: "sec:mads-block",
+  threads: "sec:outer-evaluation-pool",
+  evaluationCpuLimit: "sec:outer-evaluation-pool",
+};
+
+export function outerPoolKeyTheoryLink(key: string): string | null {
+  const dest = OUTER_POOL_KEY_DEST[key];
+  return dest ? guideUrl("theoryGuide", dest) : null;
+}
+
 // Which postDict request a published view came from, or null: a ternary
 // view's op is `ternary:<name>`; a calibration view is named `calibration_...`.
 export function postDictKeyOfView(item: { op: string; name: string }): string | null {

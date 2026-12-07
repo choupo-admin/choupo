@@ -298,6 +298,18 @@ what was read and every deviation).  Same `variables`, `objective` and
   — `tolX` is the final poll size as a fraction of each variable's range; `seed` is the
   Halton index offset of the poll directions (same seed, same run); a repeated point is
   not re-simulated (cache) and not counted.
+* PARALLEL EVALUATION (C587, opt-in, `choupoSolve` only, `method mads` only):
+  `options { evaluationBlock 4; threads 4; evaluationCpuLimit 0; }`.  No key: today's run,
+  bit for bit.  `evaluationBlock b` hands the poll to the evaluator in blocks of `b` points
+  (records classified in list order); `threads` forks that many child processes at once
+  (default `min(b, 4, thread rule)`, capped by `CHOUPO_THREADS`); `evaluationCpuLimit` is the
+  CPU seconds of one evaluation (0 = none; a child past it is a failed evaluation of that
+  point).  For a fixed `b`, the history and stdout are identical at any `threads` and with
+  `CHOUPO_EVALUATION_POOL=serial`; `b = 1` through the pool equals the run without keys; a
+  different `b > 1` is a different search.  Refused outside `choupoSolve`, with
+  `solutionControl { write true; }`, and under any other method.  Measured on the cheap
+  `optim07` the pool is SLOWER (whole run 1.66 s against 0.54 s for 126 simulations, about 13 ms against 4 ms per evaluation, machine loaded): it pays when one evaluation costs far more (a recycle flowsheet; witness comes
+  with slice S-A3b).  Theory Guide `sec:mads-block`, `sec:outer-evaluation-pool`.
 * A constraint is relaxable: an infeasible trial point is kept while its violation is
   below a falling threshold; the end prints `ACTIVE` for constraints within 1e-3 of their
   bound.  There are NO Lagrange multipliers (use `sqp` for shadow prices on a smooth
