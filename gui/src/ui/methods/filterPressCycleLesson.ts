@@ -12,344 +12,389 @@
     Required legal notices:  see NOTICE
 \*---------------------------------------------------------------------------*/
 
-/*---------------------------------------------------------------------------*\
-  The lesson of "When do I open the press?" (C511): the filter-press cycle.
-  Prose here quotes no number of the run; the numbers on the page are engine
-  runs of tutorials/steady/solids/filter02_caco3_pressWashing (FilterPressTool).
 
-  EVERY CLAIM WAS READ in src/unitOperations/solids/CakeFilter.cpp:
-    * K_p and B are lines 336-337, the filtration time line 338 (the Ruth
-      constant-pressure law with a cake of constant specific resistance and a
-      medium of constant resistance);
-    * the wash volume of one cycle is the cycle-average wash flow over one
-      cycle (line 372), so it grows in proportion to V; the wash is pushed at
-      the final filtration rate times a path factor, 1/4 for through-washing
-      in a plate-and-frame press (lines 361 and 371): t_w = (w/f) V (K_p V + B);
-    * the cycle is t_f + t_w + t_d (line 405), t_d being the declared
-      `cleaningTime`, a constant of the case, and the presses needed are the
-      filtrate flow times t_c over V (line 406).
+/*---------------------------------------------------------------------------*\
+  The text of the chapter "Cake filtration: the filter-press cycle" (tool
+  `filter-press-cycle`; C511, C535 handbook form), as DATA: the opening
+  paragraph, one step per section, the limits and the problems.  A section is
+  named by its quantity; FilterPressTool.tsx draws the figure and puts the
+  worked examples where their quantity is defined.
+
+  EVERY RELATION IS STATED AS THE ENGINE EVALUATES IT, in
+  src/unitOperations/solids/CakeFilter.cpp (CakeFilter::solve, model
+  batchPress); FILTER_CITES names each statement by a fragment of its source
+  (never a line number) and tests/filterPressCycle.test.ts reads every
+  fragment back out of the file.  Where the textbook relation differs, both
+  are named:
+
+    * the textbook writes Ruth's law per unit area; the engine folds the area
+      into K_p (1/A^2) and B (1/A), so V is the filtrate of the whole press;
+    * the wash volume of a cycle is the cycle-average wash flow over one
+      cycle, so it grows in proportion to V, and the wash is pushed at the
+      final filtration rate times a path factor f (1/4 for through-washing in
+      a plate-and-frame press); the textbook example fixes the wash volume;
+    * the dead time is one declared number of the case (`cleaningTime`);
+    * the engine evaluates the cycle at a declared V.  The optimum over V is
+      algebra on the engine's K_p and B (filterCycle.ts), not an engine run.
+
+  The prose quotes no number of a run: the examples take theirs from the
+  engine (FilterPressTool.tsx).  The book's values of Geankoplis Examples
+  24.2-1 to 24.2-3 are typed once, in filterCycle.ts (BOOK), and are held to
+  the golden anchor rows of filter02_caco3_pressWashing.
 \*---------------------------------------------------------------------------*/
 
 import type { LessonStep, SymbolGloss } from "./lessonStep.js";
 import type { QuizQuestion } from "./lessonQuiz.js";
 export type { LessonStep, SymbolGloss };
 
+/** One citation of the engine: the symbol's definition must hold the fragment. */
+export interface FilterCite { readonly file: string; readonly symbol: string; readonly contains: string }
+
+const UNIT = "src/unitOperations/solids/CakeFilter.cpp";
+
+/** The engine statements the sections rely on (a symbol and a fragment, never a line number). */
+export const FILTER_CITES: Readonly<Record<string, FilterCite>> = {
+  cakeConstant: { file: UNIT, symbol: "CakeFilter::solve", contains: "mu * alpha * cS / (A * A * dp)" },
+  clothConstant: { file: UNIT, symbol: "CakeFilter::solve", contains: "mu * Rm / (A * dp)" },
+  ruth: { file: UNIT, symbol: "CakeFilter::solve", contains: "0.5 * Kp * Vcyc * Vcyc + B * Vcyc" },
+  throughWashing: { file: UNIT, symbol: "CakeFilter::solve", contains: "throughWashing\") washFactor = 0.25" },
+  washRate: { file: UNIT, symbol: "CakeFilter::solve", contains: "washFactor / (Kp * Vcyc + B)" },
+  washVolume: { file: UNIT, symbol: "CakeFilter::solve", contains: "VwCyc = QwVol * Vcyc / Qf" },
+  washTime: { file: UNIT, symbol: "CakeFilter::solve", contains: "tWash = VwCyc / rateW" },
+  cycle: { file: UNIT, symbol: "CakeFilter::solve", contains: "tc      = tFilt + tWash + tClean" },
+  presses: { file: UNIT, symbol: "CakeFilter::solve", contains: "presses = Qf * tc / Vcyc" },
+};
+
+export const FILTER_OPENING = "In cake filtration at constant pressure drop the solids of a slurry collect on "
+  + "a filter cloth as a cake of growing thickness, and the filtrate crosses the cake and the cloth in "
+  + "series.  The filtrate volume \\(V\\) collected in the time \\(t_f\\) follows Ruth's law, "
+  + "\\(t_f = K_p V^2/2 + B V\\), with \\(K_p\\) the cake constant and \\(B\\) the cloth constant.  A "
+  + "plate-and-frame press repeats a cycle of filtration, washing and a dead time \\(t_d\\) for discharge "
+  + "and cleaning, so the quantity that sets its capacity is the average rate over the whole cycle, "
+  + "\\(R = V/t_c\\).  It has a maximum at the volume \\(V_*\\) for which the part of the cycle time that "
+  + "grows as \\(V^2\\) equals the dead time, and the maximum is flat.  The figure below is the press of "
+  + "the tutorial case filter02_caco3_pressWashing, run by the engine, with the closed form of this "
+  + "chapter drawn on the engine's \\(K_p\\) and \\(B\\).";
+
 export const PRESS_STEPS: readonly LessonStep[] = [
   {
     n: 1,
-    title: "A cake that grows against a cloth",
-    body: "A plate-and-frame press filters at a constant pressure drop.  "
-      + "The solids stay on the cloth and build a cake, and the filtrate "
-      + "must cross two resistances in series: the cloth, which does not "
-      + "change, and the cake, which thickens with every cubic metre "
-      + "that has passed.  So the filtrate flows fastest at the start and "
-      + "slows steadily.  Writing the pressure drop as flow times total "
-      + "resistance and integrating gives Ruth's law: the time per unit "
-      + "volume, t/V, is a straight line against V.  Its slope is half "
-      + "the cake constant K_p and its intercept is the cloth's B.  The "
-      + "engine reads K_p and B from the sample's cake resistance and the "
-      + "cloth's, the pressure drop and the area, and prints both.",
-    formula: String.raw`\frac{t}{V} = \frac{K_p}{2}\,V + B \qquad t_f = \frac{K_p}{2}\,V^2 + B\,V`,
+    title: "Constant-pressure cake filtration",
+    body: "The filtrate crosses two resistances in series: the cloth, of resistance \\(R_m\\), which does "
+      + "not change, and the cake, whose resistance grows in proportion to the mass of solids deposited, "
+      + "\\(c_S V\\).  Darcy's law for the two in series, at the constant pressure drop \\(\\Delta p\\) and "
+      + "over the area \\(A\\), gives the instantaneous rate; its inverse is linear in \\(V\\) and "
+      + "integrates to Ruth's law (Ruth 1935).  The time per unit volume, \\(t_f/V\\), is a straight line "
+      + "in \\(V\\), with slope \\(K_p/2\\) and intercept \\(B\\); a laboratory test at constant pressure "
+      + "yields both from that line.  The filtrate flows fastest at the start and slows as the cake "
+      + "thickens.  Here \\(V\\) is the filtrate of the whole press, so \\(K_p\\) carries \\(1/A^2\\) and "
+      + "\\(B\\) carries \\(1/A\\); the textbook form per unit area is the same law written in "
+      + "\\(V/A\\).  Validity: a cake of constant specific resistance, a cloth of constant resistance and "
+      + "a constant pressure drop.",
+    formula: String.raw`K_p = \frac{\mu\,\alpha\,c_S}{A^2\,\Delta p} \qquad B = \frac{\mu\,R_m}{A\,\Delta p} \qquad \frac{t_f}{V} = \frac{K_p}{2}\,V + B \qquad t_f = \frac{K_p}{2}\,V^2 + B\,V`,
     where: [
-      { sym: "t", means: "The time since the filtrate began to flow, at "
-        + "constant pressure drop.", unit: "s" },
-      { sym: "V", means: "The filtrate collected in the cycle so far, for the "
-        + "whole press (not per unit area).", unit: "m3" },
-      { sym: "K_p", means: "The cake constant: the specific cake resistance "
-        + "times the solids the filtrate carries, times the viscosity, over the "
-        + "square of the area and the pressure drop (CakeFilter.cpp:336).",
-        unit: "s/m6" },
-      { sym: "B", means: "The cloth constant: the viscosity times the "
-        + "cloth's resistance, over the area and the pressure drop "
-        + "(CakeFilter.cpp:337).", unit: "s/m3" },
-      { sym: "t_f", means: "The filtration time that delivers the volume V "
-        + "(CakeFilter.cpp:338).", unit: "s" },
+      { sym: "K_p", means: "Cake constant of the press.", unit: "s/m6" },
+      { sym: "\\mu", means: "Dynamic viscosity of the filtrate.", unit: "Pa·s" },
+      { sym: "\\alpha", means: "Specific resistance of the cake, a property of the solid and the pressure.",
+        unit: "m/kg" },
+      { sym: "c_S", means: "Mass of cake solids deposited per volume of filtrate.", unit: "kg/m3" },
+      { sym: "A", means: "Filtering area of the press.", unit: "m2" },
+      { sym: "\\Delta p", means: "Pressure drop across cake and cloth, constant in the cycle.", unit: "Pa" },
+      { sym: "B", means: "Cloth constant of the press.", unit: "s/m3" },
+      { sym: "R_m", means: "Resistance of the filter medium.", unit: "1/m" },
+      { sym: "t_f", means: "Filtration time that delivers the volume V, from the start of the flow.",
+        unit: "s" },
+      { sym: "V", means: "Filtrate collected so far, for the whole press (not per unit area).", unit: "m3" },
+      { sym: "t", means: "Time from the start of the flow.", unit: "s" },
+      { sym: "\\mathrm{d}V/\\mathrm{d}t", means: "Instantaneous filtrate rate of the press.", unit: "m3/s" },
+      { sym: "\\mathrm{d}t/\\mathrm{d}V", means: "Time per unit filtrate volume at the volume V.", unit: "s/m3" },
     ],
-    note: "The \"per unit area\" of the textbook form is absorbed here: "
-      + "K_p carries 1/A^2 and B carries 1/A, so V in these formulas is "
-      + "the filtrate of the whole press and the slope and intercept are the "
-      + "engine's own published numbers.",
+    derivation: [
+      { step: "Darcy's law with the cloth and the cake in series: the cake's resistance is its specific "
+        + "resistance times the solids per unit area.",
+        eq: String.raw`\frac{\mathrm{d}V}{\mathrm{d}t} = \frac{A\,\Delta p}{\mu\left(\alpha\,c_S\,V/A + R_m\right)}` },
+      { step: "Invert: the time per unit volume rises linearly with the volume collected.",
+        eq: String.raw`\frac{\mathrm{d}t}{\mathrm{d}V} = K_p\,V + B` },
+      { step: "Integrate from V = 0 at t = 0 (K_p and B are constants at constant pressure).",
+        eq: String.raw`t_f = \frac{K_p}{2}\,V^2 + B\,V` },
+    ],
+    note: "In the engine: CakeFilter::solve evaluates K_p, B and t_f with the three relations above, "
+      + "and publishes K_p, B and the times as KPIs (the chapter's figure reads them).  Source: "
+      + "Geankoplis, Hersel and Lepek, 5th ed., eqs. 24.2-14, 24.2-15 and 24.2-17 as numbered in the "
+      + "engine's source.",
   },
   {
     n: 2,
-    title: "The cycle: filter, wash, and everything else",
-    body: "A press does not filter all the time.  After the cake is "
-      + "formed it is washed, and then the press is opened, the cake dropped, "
-      + "the cloths cleaned and the frames shut.  The engine counts the wash "
-      + "separately, because its length depends on the cycle: the wash "
-      + "water of a cycle is a fixed fraction of that cycle's filtrate, and "
-      + "in a plate-and-frame press it is pushed through twice the cake and "
-      + "half the area, at a quarter of the final filtration rate.  What is "
-      + "left, the discharge and the cleaning, is a time t_d that the case "
-      + "declares and that does not care how big the cake was.  The "
-      + "number that pays the bill is the average rate over the whole "
-      + "cycle, not the rate while filtering.",
-    formula: String.raw`t_c = t_f + t_w + t_d \qquad t_w = \frac{w}{f}\,V\,(K_p V + B) \qquad R = \frac{V}{t_c}`,
+    title: "The press cycle: filtration, washing and dead time",
+    body: "After the cake is formed it is washed, then the press is opened, the cake discharged, the "
+      + "cloths cleaned and the frames closed.  The wash water of a cycle is the same fraction \\(w\\) of "
+      + "that cycle's filtrate as the wash flow is of the filtrate flow, so it grows in proportion to "
+      + "\\(V\\).  The wash is pushed at the final filtration rate, \\(1/(K_p V + B)\\), times a path "
+      + "factor \\(f\\): 1 where the wash follows the path of the filtrate (a leaf filter), and 1/4 for "
+      + "through-washing in a plate-and-frame press, in which the wash crosses twice the cake thickness "
+      + "over half the area, so the rate falls by the factor \\(2 \\times 2 = 4\\).  Hence "
+      + "\\(t_w = (w/f)\\,V\\,(K_p V + B)\\), a term in \\(V^2\\) and a term in \\(V\\) like the "
+      + "filtration time.  The remainder of the cycle, discharge and cleaning, is the dead time "
+      + "\\(t_d\\), a number the case declares that does not depend on the size of the cake.  The "
+      + "capacity of a press is the volume per whole cycle, \\(R = V/t_c\\), not the rate while "
+      + "filtering, which is highest at the start of every cycle and falls as the cake grows.",
+    formula: String.raw`t_c = t_f + t_w + t_d \qquad t_w = \frac{V_w}{(\mathrm{d}V/\mathrm{d}t)_w} = \frac{w}{f}\,V\,(K_p V + B) \qquad R = \frac{V}{t_c}`,
     where: [
-      { sym: "t_c", means: "The whole cycle, from one closing of the press "
-        + "to the next (CakeFilter.cpp:405).", unit: "s" },
-      { sym: "t_w", means: "The washing time (CakeFilter.cpp:371-373).", unit: "s" },
-      { sym: "w", means: "The wash volume of a cycle as a fraction of its "
-        + "filtrate, set by the wash flow beside the feed's filtrate flow "
-        + "(CakeFilter.cpp:372).", unit: "-" },
-      { sym: "f", means: "The path factor of the wash: its rate as a fraction of "
-        + "the final filtration rate, 1 for a leaf filter and 1/4 for "
-        + "through-washing in a plate-and-frame press (CakeFilter.cpp:361).",
-        unit: "-" },
-      { sym: "t_d", means: "The dead time: discharge and cleaning, the case's "
-        + "`cleaningTime`.  It is the slider of the page.", unit: "s" },
-      { sym: "R", means: "The average filtrate rate over a whole cycle, the "
-        + "quantity the press is run to maximise.", unit: "m3/s" },
+      { sym: "t_c", means: "Whole cycle, from one closing of the press to the next.", unit: "s" },
+      { sym: "t_f", means: "Filtration time of step 1.", unit: "s" },
+      { sym: "t_w", means: "Washing time.", unit: "s" },
+      { sym: "t_d", means: "Dead time: discharge and cleaning, the case's cleaningTime.", unit: "s" },
+      { sym: "V_w", means: "Wash volume of one cycle, w V.", unit: "m3" },
+      { sym: "\\mathrm{d}V/\\mathrm{d}t", means: "Rate of the wash, f/(K_p V + B).", unit: "m3/s" },
+      { sym: "w", means: "Wash flow as a fraction of the filtrate flow, equal to the wash volume of a cycle "
+        + "as a fraction of its filtrate.", unit: "-" },
+      { sym: "f", means: "Path factor of the wash: its rate as a fraction of the final filtration rate, "
+        + "1 for a leaf filter and 1/4 for through-washing in a plate-and-frame press.", unit: "-" },
+      { sym: "K_p", means: "Cake constant of step 1.", unit: "s/m6" },
+      { sym: "B", means: "Cloth constant of step 1.", unit: "s/m3" },
+      { sym: "V", means: "Filtrate per cycle.", unit: "m3" },
+      { sym: "R", means: "Average filtrate rate over the whole cycle.", unit: "m3/s" },
     ],
-    note: "Both t_f and t_w grow faster than V (a V-squared term and a "
-      + "V term each); t_d does not grow at all.  Filtering a little longer "
-      + "spreads t_d over more filtrate, but each extra cubic metre costs "
-      + "more time than the one before.  Those two facts, set against each "
-      + "other, make a maximum.",
+    note: "In the engine: the wash volume, its rate and its time are VwCyc, rateW and tWash of "
+      + "CakeFilter::solve, the cycle is tFilt + tWash + tClean, and the path factor is read from the "
+      + "case's washFlowPath (throughWashing: 0.25; sameAsFiltrate: 1).  Geankoplis, Hersel and Lepek, "
+      + "5th ed., eqs. 24.2-19 and 24.2-20 as numbered in the engine's source; the textbook example "
+      + "fixes the wash volume at a stated share of the filtrate volume, which the engine's cycle "
+      + "average reproduces.",
   },
   {
     n: 3,
-    title: "Where the average rate peaks",
-    body: "Collect the terms in V: the cycle is a quadratic in V with a "
-      + "constant, the dead time.  The average rate V/t_c is zero at V = 0, "
-      + "rises while the dead time is being spread, and falls once the "
-      + "growing cake dominates.  Setting its derivative to zero gives a "
-      + "result that is simple to remember: at the best cycle, the time "
-      + "that grows as the square of the volume equals the dead time.  With "
-      + "no wash and a cloth that offers no resistance, that means the "
-      + "filtration time equals the dead time; with a cloth, the filtration "
-      + "time at the best cycle is the dead time plus the cloth's share, "
-      + "B V.  The wash enters the same square term, so a press that washes "
-      + "should open earlier.",
-    formula: String.raw`t_c = a\,V^2 + b\,V + t_d \qquad a\,V_*^2 = t_d \qquad R_* = \frac{1}{2\,a\,V_* + b}`,
+    title: "Average rate and the best volume per cycle",
+    body: "Collecting the terms in \\(V\\), the cycle is a quadratic in \\(V\\) with the dead time as its "
+      + "constant.  The average rate \\(V/t_c\\) is zero at \\(V = 0\\), rises while the dead time is "
+      + "spread over more filtrate and falls once the growing cake dominates.  Its maximum is where the "
+      + "time that grows as the square of the volume equals the dead time.  With no wash and a cloth of "
+      + "negligible resistance this reads: the filtration time equals the dead time; with a cloth, the "
+      + "filtration time at the best cycle is the dead time plus the cloth's share \\(B V_*\\).  The wash "
+      + "adds to the square term, so a press that washes is opened at a smaller volume.  The best "
+      + "volume varies as the square root of the dead time: a dead time four times as long asks for a "
+      + "volume twice as large.",
+    formula: String.raw`t_c = a\,V^2 + b\,V + t_d \qquad a\,V_*^2 = t_d \qquad R_* = \frac{1}{2\,a\,V_* + b} \qquad a = \left(\frac12 + \frac{w}{f}\right)K_p \qquad b = \left(1 + \frac{w}{f}\right)B`,
     where: [
-      { sym: "a", means: "The coefficient of V squared in the cycle: "
-        + "(1/2 + w/f) K_p, from the filtration and the wash together.",
-        unit: "s/m6" },
-      { sym: "b", means: "The coefficient of V in the cycle: (1 + w/f) B.",
-        unit: "s/m3" },
-      { sym: "V_*", means: "The filtrate per cycle at which the average rate "
-        + "is largest.", unit: "m3" },
-      { sym: "R_*", means: "The largest average rate.", unit: "m3/s" },
+      { sym: "t_c", means: "Whole cycle of step 2.", unit: "s" },
+      { sym: "a", means: "Coefficient of V squared in the cycle: filtration and wash together.", unit: "s/m6" },
+      { sym: "V", means: "Filtrate per cycle.", unit: "m3" },
+      { sym: "b", means: "Coefficient of V in the cycle: filtration and wash together.", unit: "s/m3" },
+      { sym: "t_d", means: "Dead time.", unit: "s" },
+      { sym: "V_*", means: "Filtrate per cycle at which the average rate is largest.", unit: "m3" },
+      { sym: "R_*", means: "Largest average rate.", unit: "m3/s" },
+      { sym: "w", means: "Wash flow as a fraction of the filtrate flow.", unit: "-" },
+      { sym: "f", means: "Path factor of the wash.", unit: "-" },
+      { sym: "K_p", means: "Cake constant.", unit: "s/m6" },
+      { sym: "B", means: "Cloth constant.", unit: "s/m3" },
     ],
     derivation: [
-      { step: "Write the cycle as a quadratic in V.", eq: String.raw`t_c = a\,V^2 + b\,V + t_d` },
-      { step: "The rate is stationary where V/t_c has zero slope, that is where t_c equals V times its own slope.",
-        eq: String.raw`\frac{\mathrm{d}R}{\mathrm{d}V}=0 \;\Rightarrow\; t_c = V\,\frac{\mathrm{d}t_c}{\mathrm{d}V} = 2\,a\,V^2 + b\,V` },
-      { step: "Cancel the linear terms on both sides.", eq: String.raw`a\,V_*^2 = t_d` },
-      { step: "Put V_* back into R = V/t_c.", eq: String.raw`R_* = \frac{V_*}{2\,t_d + b\,V_*} = \frac{1}{2\,a\,V_* + b}` },
+      { step: "Add the filtration and wash times of steps 1 and 2 and the dead time, and collect the powers of V.",
+        eq: String.raw`t_c = a\,V^2 + b\,V + t_d` },
+      { step: "The rate R = V/t_c is stationary where its derivative vanishes, that is where t_c equals V times its own slope.",
+        eq: String.raw`\frac{\mathrm{d}R}{\mathrm{d}V} = 0 \;\Rightarrow\; t_c = V\,\frac{\mathrm{d}t_c}{\mathrm{d}V} = 2\,a\,V^2 + b\,V` },
+      { step: "The terms in V cancel on both sides, which leaves the condition of the best volume.",
+        eq: String.raw`a\,V_*^2 = t_d` },
+      { step: "Substituting V_* in R = V/t_c gives the largest rate.",
+        eq: String.raw`R_* = \frac{V_*}{2\,t_d + b\,V_*} = \frac{1}{2\,a\,V_* + b}` },
     ],
-    note: "For the dead time the page lets you move, the best volume goes "
-      + "as its square root: twice the dead time asks for a cake about 1.4 "
-      + "times as big, not twice.",
+    note: "In the engine: the engine evaluates the cycle at the declared volume and publishes no "
+      + "optimum.  V_* and R_* are the chapter's closed form on the engine's K_p, B and wash time "
+      + "(filterCycle.ts), checked against engine runs at other volumes and at V_* itself.",
   },
   {
     n: 4,
-    title: "How flat the peak is",
-    body: "The practical question is not where the maximum is but how much "
-      + "it costs to miss it.  Measure the volume as a multiple x of the "
-      + "best one.  The rate relative to its maximum depends on x and on a "
-      + "single number, beta, the cloth-and-wash term measured against the "
-      + "square term at the best cycle.  The curve has a remarkable "
-      + "symmetry: x and 1/x give the same value, so opening the press at "
-      + "half the best volume and at twice the best volume lose exactly the "
-      + "same share.  Near x = 1 the loss is second order, which is why "
-      + "an operator who opens a little early or late sees nothing wrong.  "
-      + "The loss is not small far from the best: the page tabulates it.",
+    title: "Sensitivity of the rate to the volume per cycle",
+    body: "The practical question is the loss of rate at a volume other than the best.  With the volume measured as a "
+      + "multiple \\(x\\) of the best one, the rate relative to its maximum depends on \\(x\\) and on "
+      + "one number, \\(\\beta\\), the linear (cloth and wash) term of the cycle measured against the "
+      + "square term at the best volume.  The ratio is unchanged by \\(x \\to 1/x\\): a volume half the "
+      + "best and a volume twice the best lose the same share of the rate.  Near \\(x = 1\\) the loss "
+      + "is of second order in \\(x - 1\\), so a cycle that opens a little early or late loses little; "
+      + "far from the best the loss is large, and the table of Example 6 gives it.  A larger "
+      + "cloth resistance or a wash raises \\(\\beta\\) and flattens the maximum; a longer or shorter "
+      + "dead time moves \\(V_*\\) and leaves the shape unchanged.",
     formula: String.raw`\frac{R}{R_*} = \frac{(2+\beta)\,x}{x^2 + 1 + \beta\,x} \qquad x = \frac{V}{V_*} \qquad \beta = \frac{b}{a\,V_*}`,
     where: [
-      { sym: "x", means: "The cycle's volume as a multiple of the best one "
-        + "(1 is the optimum).", unit: "-" },
-      { sym: "\\beta", means: "How large the linear (cloth and wash) term of the "
-        + "cycle is against the square term at the best volume; a larger "
-        + "beta flattens the peak.", unit: "-" },
+      { sym: "R", means: "Average rate at the volume V.", unit: "m3/s" },
+      { sym: "R_*", means: "Largest average rate.", unit: "m3/s" },
+      { sym: "\\beta", means: "Linear term of the cycle against the square term at the best volume; "
+        + "a larger value flattens the maximum.", unit: "-" },
+      { sym: "x", means: "Volume per cycle as a multiple of the best one (1 is the best).", unit: "-" },
+      { sym: "V", means: "Filtrate per cycle.", unit: "m3" },
+      { sym: "V_*", means: "Best volume per cycle.", unit: "m3" },
+      { sym: "b", means: "Coefficient of V in the cycle (step 3).", unit: "s/m3" },
+      { sym: "a", means: "Coefficient of V squared in the cycle (step 3).", unit: "s/m6" },
     ],
     derivation: [
-      { step: "Use a V_*^2 = t_d to write the dead time and the rate in units of V_*.",
+      { step: "Using a V_*^2 = t_d, write the cycle and the rate in units of V_*.",
         eq: String.raw`R = \frac{x\,V_*}{a\,V_*^2\,(x^2+1) + b\,x\,V_*}` },
-      { step: "Divide by R_* = 1 / (a V_* (2 + beta)).",
+      { step: "Divide by R_* = 1/(a V_* (2 + β)).",
         eq: String.raw`\frac{R}{R_*} = \frac{(2+\beta)\,x}{x^2 + 1 + \beta\,x}` },
-      { step: "Replace x by 1/x: the numerator and the denominator each divide by x, so the ratio is unchanged.",
+      { step: "Replacing x by 1/x divides the numerator and the denominator each by x, so the ratio is unchanged.",
         eq: String.raw`\frac{R(1/x)}{R_*} = \frac{R(x)}{R_*}` },
     ],
-    note: "A cloth that offers more resistance (a larger B), or a wash, "
-      + "raises beta and flattens the peak further; a dead time that is "
-      + "very short or very long moves V_* but not the shape.",
+    note: "In the engine: the table of Example 6 evaluates this closed form; the engine's own cycle "
+      + "times at six volumes sit on the curve of the figure.",
   },
   {
     n: 5,
-    title: "The press the engine runs",
-    body: "The tutorial case filter02 is a plate-and-frame press on a "
-      + "calcium carbonate slurry, with through-washing and a declared "
-      + "cleaning time.  The page runs it in your browser, reads K_p, "
-      + "B, the wash and the cycle from its results, and draws the average "
-      + "rate against the volume per cycle with the algebra of steps 2 to "
-      + "4.  Dots on the curve are further engine runs of the same case at "
-      + "other volumes per cycle and at your dead time; where they sit on the "
-      + "curve, the algebra is the engine's.  The press count in the table "
-      + "is the engine's own: the filtrate flow the plant must pass, times "
-      + "the cycle, over the volume of one cycle.",
-    formula: String.raw`n_\mathrm{press} = \frac{Q_f\,t_c}{V}`,
+    title: "Number of presses",
+    body: "A plant passes a filtrate flow \\(Q_f\\) fixed by its feed.  One press passes \\(R\\) over its "
+      + "whole cycle, so the number of presses is the ratio \\(Q_f/R\\), the same as the filtrate flow "
+      + "times the cycle over the volume of one cycle.  The engine reports it as a real number; "
+      + "rounding up to whole presses is a design choice.  A cycle at the best volume raises \\(R\\) "
+      + "and lowers the number of presses for the same feed.  The thickness of the cake grows in "
+      + "proportion to \\(V\\) at a given cake porosity and loading, and a frame holds a finite "
+      + "thickness: a best volume that asks for a cake thicker than the frame cannot be run.",
+    formula: String.raw`n_\mathrm{press} = \frac{Q_f\,t_c}{V} = \frac{Q_f}{R}`,
     where: [
-      { sym: "n_\\mathrm{press}", means: "The number of presses that pass the "
-        + "plant's filtrate flow on this cycle (CakeFilter.cpp:406).", unit: "-" },
-      { sym: "Q_f", means: "The filtrate flow the plant must pass, set by "
-        + "the feed: a result of the slurry's inlet.", unit: "m3/s" },
+      { sym: "n_\\mathrm{press}", means: "Number of presses that pass the plant's filtrate flow on this cycle.",
+        unit: "-" },
+      { sym: "Q_f", means: "Filtrate flow the plant must pass, set by the feed.", unit: "m3/s" },
+      { sym: "t_c", means: "Cycle time of one press.", unit: "s" },
+      { sym: "V", means: "Filtrate per cycle.", unit: "m3" },
+      { sym: "R", means: "Average rate of one press.", unit: "m3/s" },
     ],
-    note: "Because Q_f is fixed by the feed, a shorter best cycle that "
-      + "raises R also lowers the presses needed: n is Q_f / R.",
+    note: "In the engine: pressesRequired is Qf * tc / Vcyc in CakeFilter::solve, published as a KPI "
+      + "(a real number).  The cake thickness is a KPI of the case's own cycle; the engine does not "
+      + "compare it with a frame depth.",
   },
 ];
 
 export const PRESS_LIMITS: readonly { id: string; title: string; body: string }[] = [
   {
     id: "constant-resistances",
-    title: "A cake of constant resistance, a cloth that does not clog.",
-    body: "K_p uses one specific cake resistance and B one cloth resistance, "
-      + "the values the sample record adopts at one pressure drop "
-      + "(CakeFilter.cpp:336-337).  A compressible cake, whose resistance "
-      + "rises with the pressure across it, or a cloth that blinds over "
-      + "the cycles, would curve the t/V line and move the optimum.",
+    title: "Constant cake and cloth resistance",
+    body: "K_p uses one specific cake resistance and B one cloth resistance, the values the sample "
+      + "record adopts at one pressure drop.  A compressible cake, whose resistance rises with the "
+      + "pressure across it, or a cloth that blinds over the cycles, would curve the t/V line and move "
+      + "the optimum.",
   },
   {
     id: "constant-pressure",
-    title: "Constant pressure only.",
-    body: "The page is the constant-pressure press (model batchPress).  A "
-      + "press fed at constant rate, or one whose pump curve falls as the "
-      + "cake builds, follows a different law.",
+    title: "Constant pressure drop",
+    body: "The chapter treats the constant-pressure press (model batchPress).  A press fed at constant "
+      + "rate, or one whose pump curve falls as the cake builds, follows a different law.",
   },
   {
     id: "wash-model",
-    title: "The wash is the engine's, and is a fraction of the cycle's filtrate.",
-    body: "The wash volume grows in proportion to V and is pushed at a quarter "
-      + "of the final rate (through-washing in a plate-and-frame press, "
-      + "CakeFilter.cpp:361-373).  The toggle \"washing\" removes that term from "
-      + "the page's curve for the classical textbook case; the engine's "
-      + "dots always include it, so they are hidden when the wash is off.",
+    title: "Wash volume proportional to the filtrate",
+    body: "The wash volume grows in proportion to V and is pushed at a quarter of the final rate for "
+      + "through-washing in a plate-and-frame press.  The switch of the figure that removes the wash "
+      + "gives the classical textbook case; the engine's own runs always include the wash, so they "
+      + "are drawn only while the wash is included.",
   },
   {
     id: "dead-time-constant",
-    title: "The dead time is one declared number.",
-    body: "Discharge, cleaning and re-closing are the case's `cleaningTime`, "
-      + "the same for every cake.  A real press takes longer to discharge a thick "
-      + "cake; the page does not make t_d depend on V.",
+    title: "Dead time as one declared number",
+    body: "Discharge, cleaning and re-closing are the case's cleaningTime, the same for every cake.  A "
+      + "real press takes longer to discharge a thick cake; the chapter keeps t_d independent of V.",
   },
   {
     id: "frame-capacity",
-    title: "A frame has a finite thickness; the page prints the cake's, and does not stop at it.",
-    body: "The cake thickness in the table is the engine's value at the "
-      + "case's cycle, scaled in proportion to V.  Nothing in the engine "
-      + "compares it with the depth of a frame, so a best cycle that needs a "
-      + "cake thicker than the frames hold is not a cycle the press can run, "
-      + "and the page cannot tell you.",
+    title: "Cake thickness against the frame depth",
+    body: "The cake thickness of Example 6 is the engine's value at the case's cycle, scaled in "
+      + "proportion to V.  The engine compares it with no frame depth, so a best volume that needs a "
+      + "cake thicker than the frames hold is a cycle the press cannot run, and the chapter does not "
+      + "detect it.",
   },
   {
     id: "optimum-is-algebra",
-    title: "The optimum is the page's algebra, checked at six volumes.",
-    body: "The engine is run at the case's own cycle and at five other "
-      + "volumes; the optimum itself is not an engine run.  The dots show "
-      + "how close the algebra lies to the engine's own results there.",
+    title: "The optimum as closed form",
+    body: "The engine runs the case at its own cycle, at five other volumes of the figure and at the "
+      + "best volume of the closed form; the maximum itself is the closed form of step 3 on the "
+      + "engine's K_p, B and wash time.  The agreement of the engine's runs with the curve is the "
+      + "check of that closed form.",
   },
   {
     id: "one-press",
-    title: "One press, cycle-averaged streams.",
-    body: "The steady flowsheet represents the press by cycle averages; the "
-      + "page maximises the average rate of one press and says nothing of "
-      + "the filtrate buffer, the feed pump or the downstream units that a "
-      + "stop-start cycle would load differently.",
+    title: "One press with cycle-averaged streams",
+    body: "The steady flowsheet represents the press by cycle averages; the chapter maximises the "
+      + "average rate of one press and treats neither the filtrate buffer, the feed pump nor the "
+      + "downstream units that a stop-start cycle loads differently.",
+  },
+  {
+    id: "book-values",
+    title: "Source of the book values",
+    body: "The book values of K_p, B and the times are those of Geankoplis, Hersel and Lepek "
+      + "(5th ed., Examples 24.2-1 to 24.2-3, pp. 1083-1088) as recorded in the anchor rows of the "
+      + "case's golden file; the equation and example numbers are those of the engine's source.",
   },
 ];
 
 export const PRESS_QUIZ: readonly QuizQuestion[] = [
   {
     id: "ruth-line", steps: [1],
-    q: "In Ruth's constant-pressure law, what does a plot of t/V against V give?",
-    options: [
-      "A line whose slope is half K_p and whose intercept is B",
-      "A line through the origin, because the cloth adds no resistance",
-      "A parabola, because the cake grows",
-      "A horizontal line, because the pressure drop is constant",
-    ],
-    correct: 0,
-    feedback: "Dividing t_f = K_p V^2 / 2 + B V by V leaves a straight line "
-      + "in V: the slope is K_p / 2 and the intercept is B, the cloth's share (step 1).",
+    q: "A constant-pressure test on a press gives the straight line t/V = 16 + 19 V, with t in s and V in m3. "
+      + "What is the filtration time for 3.0 m3?",
+    options: ["171 s", "219 s", "390 s", "73 s"],
+    correct: 1,
+    feedback: "The slope is K_p/2 = 19 s/m6 and the intercept B = 16 s/m3, so t_f = 19 × 3.0² + 16 × 3.0 = "
+      + "171 + 48 = 219 s.  171 s omits the cloth, 390 s takes the slope as K_p instead of K_p/2, and 73 s is "
+      + "t/V, not t (section Constant-pressure cake filtration).",
+    hint: "The line times V gives t_f; the slope of t/V against V is half the cake constant.", hintStep: 1,
   },
   {
     id: "dead-time-meaning", steps: [2],
-    q: "Why is the quantity to maximise the volume over the whole cycle, not the filtration rate while filtering?",
-    options: [
-      "The press produces nothing while it is opened, washed and cleaned, so that time must be paid by the filtrate",
-      "The filtration rate never changes during a cycle",
-      "The wash water has to be counted as filtrate",
-      "The two are always equal",
-    ],
-    correct: 0,
-    feedback: "The filtration rate is highest at the start of every cycle "
-      + "and falls as the cake grows.  Only the average over t_f + t_w + t_d "
-      + "tells how much filtrate a press gives in a day (step 2).",
+    q: "A press collects 3.0 m3 per cycle with t_f = 300 s of filtration, t_w = 200 s of washing and a dead time "
+      + "t_d = 1500 s. What is its average rate over the cycle?",
+    options: ["36.0 m3/h", "21.6 m3/h", "5.4 m3/h", "10.8 m3/h"],
+    correct: 2,
+    feedback: "t_c = 300 + 200 + 1500 = 2000 s, so R = 3.0/2000 = 1.5e-3 m3/s = 5.4 m3/h.  36.0 m3/h is the rate "
+      + "while filtering (3.0/300 s) and 21.6 m3/h the rate over filtration and wash only; neither pays for the "
+      + "dead time (section The press cycle: filtration, washing and dead time).",
+    hint: "The cycle time is the sum of the three times, and the volume is divided by all of it.", hintStep: 2,
   },
   {
     id: "no-wash-optimum", steps: [3],
-    q: "With no wash and a cloth of no resistance (B = 0), when should the press be opened?",
-    options: [
-      "When the filtration time equals the dead time",
-      "When the filtration rate has fallen to zero",
-      "As soon as the cake covers the cloth",
-      "When the cake fills the frame, whatever the time",
-    ],
+    q: "A press with K_p = 40 s/m6, B = 0 and no wash has a dead time of 30 min. At what volume per cycle is "
+      + "its average rate largest?",
+    options: ["9.5 m3", "6.7 m3", "13.4 m3", "19.0 m3"],
     correct: 0,
-    feedback: "With B = 0 and no wash, the cycle is K_p V^2 / 2 + t_d, so a V*^2 "
-      + "= t_d means K_p V*^2 / 2 = t_d: the filtration time is the dead time (step 3).",
+    feedback: "With w/f = 0 and B = 0, a = K_p/2 = 20 s/m6 and a V*² = t_d = 1800 s give V* = √90 = 9.5 m3; the "
+      + "filtration time there is 20 × 90 = 1800 s, equal to the dead time.  6.7 m3 takes a = K_p, 13.4 m3 "
+      + "takes a = K_p/4 and 19.0 m3 is twice the answer (section Average rate and the best volume per cycle).",
+    hint: "The coefficient a of V² in the cycle, with a V*² = t_d, gives the best volume.", hintStep: 3,
   },
   {
     id: "more-dead-time", steps: [3],
-    q: "The dead time of a press doubles. How does the best cake size V* change?",
-    options: [
-      "It grows by the square root of 2, about 1.4 times",
-      "It doubles",
-      "It stays the same",
-      "It halves",
-    ],
-    correct: 0,
-    feedback: "a V*^2 = t_d, so V* goes as the square root of the dead time (step 3).",
+    q: "A press has a best volume of 4.0 m3 per cycle at a dead time of 20 min. What is its best volume at 45 min?",
+    options: ["9.0 m3", "4.5 m3", "3.0 m3", "6.0 m3"],
+    correct: 3,
+    feedback: "V* varies as the square root of t_d: 4.0 × √(45/20) = 4.0 × 1.5 = 6.0 m3.  9.0 m3 takes V* "
+      + "proportional to t_d (section Average rate and the best volume per cycle).",
+    hint: "From a V*² = t_d the best volume goes as the square root of the dead time.", hintStep: 3,
   },
   {
     id: "wash-opens-earlier", steps: [3],
-    q: "A press that washes its cake is compared with one that does not, with the same dead time. Which opens at the smaller cake?",
-    options: [
-      "The one that washes, because the wash adds to the square term",
-      "The one that does not wash",
-      "Neither: the wash does not change the best volume",
-      "They open at the same volume but the washing one is slower",
-    ],
-    correct: 0,
-    feedback: "The wash time has a V^2 term of its own, so a = (1/2 + w/f) K_p is "
-      + "larger and V* = sqrt(t_d / a) is smaller (step 3).",
+    q: "Two presses have the same K_p, B and dead time. One washes with w/f = 0.4, the other does not wash. "
+      + "What is the ratio of their best volumes, washing to not washing?",
+    options: ["1.34", "0.75", "0.56", "0.90"],
+    correct: 1,
+    feedback: "V* = √(t_d/a) with a = (1/2 + w/f) K_p, so the ratio is √((1/2)/(1/2 + 0.4)) = √0.556 = 0.75, "
+      + "whatever K_p, B and t_d are.  1.34 is the inverse and 0.56 the square of the ratio (section "
+      + "Average rate and the best volume per cycle).",
+    hint: "Only a changes with the wash; K_p and t_d cancel in the ratio.", hintStep: 3,
   },
   {
     id: "symmetry", steps: [4],
-    q: "Opening at half the best volume and opening at twice the best volume: which loses more of the average rate?",
-    options: [
-      "They lose exactly the same share",
-      "Opening early loses more",
-      "Opening late loses more",
-      "It depends on the dead time",
-    ],
-    correct: 0,
-    feedback: "R/R* = (2 + beta) x / (x^2 + 1 + beta x) is unchanged by "
-      + "x -> 1/x, so x = 1/2 and x = 2 give the same value, for any dead time (step 4).",
+    q: "For a press with β = 1.0, what share of its largest average rate does it reach at half the best "
+      + "volume per cycle?",
+    options: ["80.0 %", "92.3 %", "85.7 %", "75.0 %"],
+    correct: 2,
+    feedback: "R/R* = (2 + β) x/(x² + 1 + β x) with x = 0.5: 3 × 0.5/(0.25 + 1 + 0.5) = 1.5/1.75 = 0.857.  At "
+      + "x = 2 the value is 6/7, the same.  80.0 % is the value for β = 0 (section Sensitivity of the rate "
+      + "to the volume per cycle).",
+    hint: "The ratio of step 4 at x = 0.5 and β = 1.0 gives the share.", hintStep: 4,
   },
   {
     id: "presses", steps: [5],
-    q: "The best cycle raises the average rate of one press. What does that do to the number of presses the plant needs, for the same feed?",
-    options: [
-      "It lowers it, because n = Q_f / R",
-      "It raises it",
-      "It leaves it unchanged",
-      "It cannot be said without the cake thickness",
-    ],
+    q: "A plant passes Q_f = 5.0e-3 m3/s of filtrate. A press collects 6.0 m3 per cycle in a cycle of 2700 s. "
+      + "How many presses are installed, rounded up to whole presses?",
+    options: ["3", "2", "4", "5"],
     correct: 0,
-    feedback: "The presses are Q_f t_c / V = Q_f / R; the filtrate flow Q_f is "
-      + "fixed by the feed, so a higher R needs fewer presses (step 5).",
+    feedback: "n = Q_f t_c/V = 5.0e-3 × 2700/6.0 = 2.25, rounded up to 3 presses (section Number of presses).",
+    hint: "The number of presses is the filtrate flow times the cycle over the volume of one cycle.", hintStep: 5,
   },
 ];
