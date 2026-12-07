@@ -2529,6 +2529,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     //  the split measures, the failure note) and prints it.  The pseudo-transient fallback runs only
     //  when `allowPT`; `*usedPT` says it ran.  `*uEnd` is the padded end vector, `*evals` the residual
     //  evaluations of the padded system in this call.
+    bool paddedByPolicy = false;      // the phase policy froze the set (its own wording below)
     const auto paddedSolve = [&](std::size_t mvB, sVector& wBase, sVector u2, const solver::NDOptions& obase,
                                  const std::function<sVector(const sVector&, const SplitCtx&)>& resBase,
                                  bool& converged, const std::string& modelName,
@@ -2629,10 +2630,16 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         widen(ob.lower, 0.0);  widen(ob.upper, 1.0);
         widen(ob.maxStep, 0.3);
         widen(ob.typX, 1.0);
-        std::cout << "  [two liquids] liquidPhases two (" << modelName << "): the one-liquid profile is the seed; the"
-                     " tangent-plane test puts " << flagged.size() << " stage(s) in the split set (stage";
+        if (paddedByPolicy)
+            std::cout << "  [two liquids] liquidPhases two (" << modelName << "): Newton at the split set the phase"
+                         " policy froze, " << flagged.size() << " stage(s) (stage";
+        else
+            std::cout << "  [two liquids] liquidPhases two (" << modelName << "): the one-liquid profile is the seed; the"
+                         " tangent-plane test puts " << flagged.size() << " stage(s) in the split set (stage";
         for (std::size_t j : flagged) std::cout << " " << (j + 1) << " tm " << std::setprecision(4) << splitTm[j];
-        std::cout << "), each seeded from the liquid-liquid flash and polished by Newton; blocks padded to "
+        std::cout << (paddedByPolicy ? ", tm when it entered), a stage entering this round from its polished pair, a"
+                                       " stage already in the set from its last state; blocks padded to "
+                                     : "), each seeded from the liquid-liquid flash and polished by Newton; blocks padded to ")
                   << bs << " unknowns (the n equal-activity rows and the lever rule on explicit xII, beta);"
                      " the set is fixed during the solve.\n";
         if (anyExplicitI)
@@ -3039,6 +3046,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                     firstCall = false;
                     sr.converged = first.converged;
                     sr.u = first.x;
+                    sr.residualEvals = work.totalResidualEvals();     // the base ladder's, before the policy
                     if (!first.converged)
                         for (std::size_t j = 0; j < N; ++j)
                         {
@@ -3070,7 +3078,9 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             sVector wb(N * mvB + tail, 0.0);
             bool conv = true, pt = false;
             long ev = 0;
+            paddedByPolicy = true;
             paddedSolve(mvB, wb, start, obase, resBase, conv, modelName, lm, allowPT, &pt, &sr.u, &ev);
+            paddedByPolicy = false;
             sr.converged = conv;  sr.residualEvals = ev;  sr.usedPseudoTransient = pt;
             ptAnyUsed = ptAnyUsed || pt;
             itersTotal += splitIters;
