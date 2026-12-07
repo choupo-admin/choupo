@@ -490,6 +490,7 @@ const SLOT_MODEL_DEST: Record<string, ModelDest> = {
   //  (sec:meshAnalyticJacobianTwoLiquids, one level down, adds the split stages).
   "distillationColumn.jacobian":                                   { guide: "theory", dest: "sec:meshAnalyticJacobian" },
   "distillationColumn.designRules.condenser":                      { guide: "theory", dest: "sec:column-parts" },
+  "distillationColumn.operation.certifyLiquids":                   { guide: "theory", dest: "sec:stability-certificate" },
   "distillationColumn.liquidPhases":                               { guide: "theory", dest: "sec:column-phase-policy" },
   // the sizing block's condenser in zones, and the computed steam film (C539)
   "distillationColumn.designRules.condenser.zones":                { guide: "theory", dest: "sec:condenser-zones" },

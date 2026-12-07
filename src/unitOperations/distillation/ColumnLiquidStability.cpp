@@ -245,6 +245,10 @@ int check(const std::string& unitName, const ThermoPackage& thermo, scalar P_bar
 void certifyStages(const std::string& unitName, const ThermoPackage& thermo, scalar P_bar,
                    UnitProfile& profile, std::map<std::string, scalar>& kpis, int verbosity)
 {
+    //  Printed passes only: a flowsheet that recycles solves the column on every tear iteration at
+    //  verbosity < 2 (measured on column31: 0.65 s per certificate and +111 s of wall time with the key on every pass) and only the
+    //  final pass prints; the certificate, its profile column and its KPIs belong to that pass.
+    if (verbosity < 2) return;
     const auto t0 = std::chrono::steady_clock::now();
     const std::size_t n = thermo.n();
     const auto itT = profile.columns.find("T");
@@ -334,7 +338,6 @@ void certifyStages(const std::string& unitName, const ThermoPackage& thermo, sca
     kpis["stagesCertUnstable"]    = static_cast<scalar>(cU);
     kpis["stagesUndecided"]       = static_cast<scalar>(cD);
     kpis["stagesNotCertifiable"]  = static_cast<scalar>(cN);
-    if (verbosity < 2) return;
     const scalar secs = std::chrono::duration<scalar>(std::chrono::steady_clock::now() - t0).count();
     std::cout << "  [certify] distillationColumn '" << unitName << "': stage liquid stability certificate"
                  " (C550 S2c, `certifyLiquids yes;`; information only: the answer above is unchanged)\n"
