@@ -125,6 +125,11 @@ public:
     static const std::string& hostBinary();
     static bool hostWritesInstants();
 
+    //- Simulator passes that ran in forked children: the parent's own pass
+    //  counter never sees them (the end-of-run caveat quotes the count).
+    static void noteRemotePasses(std::size_t n);
+    static std::size_t remotePasses();
+
 private:
     Options opts_;
     bool    forks_ = false;

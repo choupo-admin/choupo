@@ -1674,8 +1674,11 @@ try
         //  `converged/` and `problemDivergence` at all.
         if (verbosity >= 1)
         {
-            std::cout << "\n  [caveats] this run made " << nPasses
-                      << " simulator pass" << (nPasses == 1 ? "" : "es")
+            //  Passes a forked evaluation pool ran in its children (C587):
+            //  counted by the pool, not by `simulate` in this process.
+            const std::size_t allPasses = nPasses + EvaluationPool::remotePasses();
+            std::cout << "\n  [caveats] this run made " << allPasses
+                      << " simulator pass" << (allPasses == 1 ? "" : "es")
                       << " under the `" << driver->type() << "` outer driver."
                          "  What follows describes "
                       << (haveRepresentative

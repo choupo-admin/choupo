@@ -351,6 +351,7 @@ namespace
 {
 std::string g_hostBinary;
 bool        g_hostWrites = false;
+std::size_t g_remotePasses = 0;
 }
 
 void EvaluationPool::setHost(const std::string& binary, bool writesInstants)
@@ -360,6 +361,8 @@ void EvaluationPool::setHost(const std::string& binary, bool writesInstants)
 }
 const std::string& EvaluationPool::hostBinary() { return g_hostBinary; }
 bool EvaluationPool::hostWritesInstants() { return g_hostWrites; }
+void EvaluationPool::noteRemotePasses(std::size_t n) { g_remotePasses += n; }
+std::size_t EvaluationPool::remotePasses() { return g_remotePasses; }
 
 std::string EvaluationPool::describe() const
 {

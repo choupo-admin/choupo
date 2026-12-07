@@ -354,17 +354,6 @@ OptimizationDriver::OptimizationDriver(const DictPtr& d)
                     " limits a forked evaluation: declare `evaluationBlock` or `threads`"
                     " too (the pool is what forks)");
             madsPool_ = true;
-            if (EvaluationPool::hostBinary() != "choupoSolve")
-                throw std::runtime_error("OptimizationDriver: options.evaluationBlock /"
-                    " threads (the evaluation pool) are refused outside choupoSolve (host"
-                    " here: '" + (EvaluationPool::hostBinary().empty()
-                                    ? std::string("unset") : EvaluationPool::hostBinary())
-                    + "'): the time-integrated binaries write instants by default and have"
-                      " no inventory of the files an evaluation opens yet");
-            if (EvaluationPool::hostWritesInstants())
-                throw std::runtime_error("OptimizationDriver: the evaluation pool with"
-                    " controlDict `solutionControl { write true; }` is refused: every"
-                    " evaluation would write the same instants");
         }
         if (op->found("fdMode"))
         {
@@ -769,6 +758,23 @@ int OptimizationDriver::runNelderMead()
 // ===========================================================================
 int OptimizationDriver::runMads()
 {
+    //  The host is set by main() AFTER the driver is built, so the pool's
+    //  refusals are made here, at the run.
+    if (madsPool_)
+    {
+        if (EvaluationPool::hostBinary() != "choupoSolve")
+            throw std::runtime_error("OptimizationDriver: options.evaluationBlock /"
+                " threads (the evaluation pool) are refused outside choupoSolve (host"
+                " here: '" + (EvaluationPool::hostBinary().empty()
+                                ? std::string("unset") : EvaluationPool::hostBinary())
+                + "'): the time-integrated binaries write instants by default and have"
+                  " no inventory of the files an evaluation opens yet");
+        if (EvaluationPool::hostWritesInstants())
+            throw std::runtime_error("OptimizationDriver: the evaluation pool with"
+                " controlDict `solutionControl { write true; }` is refused: every"
+                " evaluation would write the same instants");
+    }
+
     //  Self-check gate (as the SQP's): two published problems, every run.  A
     //  throw aborts the run -- a loud merge-block, never a silent wrong answer.
     {
@@ -994,6 +1000,7 @@ int OptimizationDriver::runMads()
                 bool unpublished = false;
                 return body(x, &unpublished);
             });
+            if (pool->forks()) EvaluationPool::noteRemotePasses(xs.size());
             for (std::size_t k = 0; k < xs.size(); ++k)
                 out.push_back(account(recs[k], xs[k]));
             return out;
@@ -1005,6 +1012,10 @@ int OptimizationDriver::runMads()
               << "  ----  ------------  -------  -------  ----  ------  ------"
                  "  -------------  ----------  ------------  ----------\n";
     opts.onIter = [&](const solver::MADSTrace& t) {
+        //  Pooled run: the evaluations ran in children (or serially), so the
+        //  alignment flag the in-process simulator leaves on cout is not
+        //  there to rely on; pin the one that run shows (no-key output unchanged).
+        if (madsPool_) std::cout << std::left;
         std::cout << "  " << std::setw(4) << t.iteration << "  " << std::left
                   << std::setw(12) << t.outcome << std::right << std::scientific
                   << std::setprecision(1) << "  " << std::setw(7) << t.pollSize
