@@ -25406,8 +25406,9 @@ equations; both forms have the same roots.  Source:
 The default liquid--liquid flash minimises $G$ by Nelder--Mead from several
 starts and then polishes and verifies the answer.  The word
 \code{model tpdNewton;} (with \code{phaseSet LL;}; refused for VL; with
-\code{phaseSet VLLE;} the same word replaces the polish of the three-phase
-search by a Newton, Section~\ref{sec:vlle-polish-newton}, and the
+\code{phaseSet VLLE;} the same word replaces the three-phase search by the
+stability-driven phase addition of Section~\ref{sec:vlle-phase-addition} and
+its polish by a Newton, Section~\ref{sec:vlle-polish-newton}, and the
 liquid--liquid re-solves that search hands over to take the route below)
 runs Michelsen's own sequence first and falls back to the minimisation only
 when it fails:
@@ -25599,8 +25600,97 @@ and \file{rcm01\_water\_ethanol\_benzene}; $G/RT$ is $2$ to $3\times10^{-15}$
 \emph{below} the default's; the published component flows differ from the
 default's by at most $1.1\times10^{-7}$ of the feed, the uncertainty a simplex
 stopped at $\texttt{tolF}=10^{-14}$ leaves on a flat minimum.  The
-\emph{search} (6414 to 13720 evaluations) is untouched by this word and is now
-all but the whole cost.
+\emph{search} (6414 to 13720 evaluations) was untouched by that step and was
+all but the whole cost; the next paragraph removes it.
+
+\paragraph{The search as a sequence: stability-driven phase addition
+(\code{model tpdNewton;} with \code{phaseSet VLLE;}).}\label{sec:vlle-phase-addition}
+Michelsen and Mollerup (\emph{Thermodynamic Models: Fundamentals and
+Computational Aspects}, 2nd ed., 2007, Ch.~11) separate the two questions the
+multi-start search answers at once.  The split at a \emph{given} number of
+phases is ``essentially a purely technical problem'', a local minimisation by
+a second-order method (sec.~4, pp.~289--290, eqs.~27--30; sec.~5, p.~290);
+the \emph{number} of phases is decided by the stability analysis of the
+converged $F$-phase state, whose phases share one tangent plane
+($\ln\hat f_{i1}=\dots=\ln\hat f_{iF}$, eq.~33, p.~291): a trial composition
+$\mathbf w$ with a negative tangent-plane distance (eq.~34) ``can be utilised
+for generating initial estimates for an $F{+}1$-phase calculation'' (p.~292).
+With the word declared the engine runs that sequence \emph{before} any simplex
+(\file{IsothermalFlash.cpp}, the VLLE entry), by two routes in this order.
+\begin{description}[leftmargin=*,nosep]
+\item[Liquid--liquid first.]  (1) The tangent-plane test of the feed as one
+  liquid, with the second-order finish of Section~\ref{sec:tpd-second-order}.
+  (2) From its negative-$tm$ trial, the liquid--liquid split of
+  Section~\ref{sec:ll-stability-driven} (\code{splitFromIncipientPhase}).
+  (3) The vapour as the trial phase over that pair: the incipient vapour
+  $y_i\propto x^\alpha_i\gamma_i f^{\mathrm{ref}}_i/(\phi_i P)$ has
+  $tm = 1-\sum_i x^\alpha_i\gamma_i f^{\mathrm{ref}}_i/(\phi_i P)$, negative
+  when the sum exceeds one (at equal activities the test reads the same
+  against either liquid).  (4) The three phase fractions at the $K$-values of
+  (2)--(3), $K^V_i=y_i/x^\alpha_i$ and $K^\beta_i=x^\beta_i/x^\alpha_i$, by
+  minimising the convex
+  \[
+    Q(\boldsymbol\beta)=\sum_f\beta_f-\sum_i z_i\ln E_i,\qquad
+    E_i=\beta_\alpha+\beta_V K^V_i+\beta_\beta K^\beta_i,
+  \]
+  with $\partial Q/\partial\beta_f = 1-\sum_i z_iK_{if}/E_i$ and
+  $\partial^2Q/\partial\beta_f\partial\beta_k=\sum_i z_iK_{if}K_{ik}/E_i^2$
+  (the fluid-phase part of the book's eqs.~24--26, p.~288, written with the
+  $\alpha$ liquid as reference; \code{threePhaseFractions}), the Newton step
+  reduced so that every fraction stays positive and $Q$ falls (p.~288, steps
+  iii--iv); $x^\alpha_i=z_i/E_i$ (p.~289).  A fraction ending below $10^{-6}$
+  means that phase is absent at these $K$-values and the route stops.
+\item[Vapour--liquid first] (when the first route does not hold).  (1) The
+  vapour--liquid flash of the feed.  (2) The tangent-plane test of its liquid.
+  (3) That liquid split in two from the negative-$tm$ trial; with the vapour
+  of (1) this is the three-phase estimate.
+\end{description}
+Either estimate goes to the equal-fugacity Newton of
+Section~\ref{sec:vlle-polish-newton}, and the root is \emph{verified}: it lies
+inside the search's box, its $G/RT$ (the search's own objective) is below the
+feed's as one liquid and not above the two-phase state's, and its $\alpha$
+liquid is not unstable to a further liquid by the tangent-plane test (by
+eq.~33 one phase's tangent plane is every phase's).  Then no simplex runs.  A
+route that does not hold names its step; when neither holds the multi-start
+search runs as before (with the Newton polish above) and the run says so, a
+\code{NOTE} and a model-assumption line carrying both reasons.  The
+re-solves of Section~\ref{sec:vlle-drop-phase} and the publication read the
+same point either way.  The book warns that a stability analysis by trial
+phases is not a proof (p.~291): a verified three-phase root is a local
+minimum that no tried trial phase improves, the same standing the default's
+answer has.  Not handled by the first route: a gas-only species (the second
+route takes it).
+
+Measured with the word written into scratch copies (2026-12-07; counts are
+property calls and iterations added as they are, printed apart at
+\code{verbosity 4} on the line \code{[flash] VLLE sequence work:}; the search
+counts are objective evaluations, each two $\ln\gamma$ calls and one vapour
+term):
+
+\begin{center}\small
+\begin{tabular}{lrrl}
+\hline
+case & search $+$ Newton polish & sequence & route \\
+\hline
+\file{vlle03\_audit\_artificial} & $6414+5$ & $360$ & liquid--liquid first \\
+\file{vlle05\_produced\_feed} & $6414+5$ & $360$ & liquid--liquid first \\
+\file{vlle07\_ethanol\_benzene\_water\_azeotrope} & $13312+5$ & $677$ & liquid--liquid first \\
+\file{rcm01\_water\_ethanol\_benzene} & $13720+5$ & $308$ & liquid--liquid first \\
+\file{vlle04\_two\_liquids\_decanter} & $1963+500$ & $522+1963+500$ & falls back \\
+\hline
+\end{tabular}
+\end{center}
+
+Most of the sequence's count is the substitution steps of the two stability
+tests (229 of 360 on \file{vlle03}; 421 of 677 on \file{vlle07}, whose
+liquid split also spends its 100 $K$-steps); the three-phase Newton takes 5 or
+6 iterations from $\max|f|$ of $0.2$--$0.8$ to below $10^{-13}$.
+\file{vlle04} is a binary: its feed splits in two liquids over which no vapour
+is favourable (step 3), and its vapour--liquid flash is not two-phase, so the
+sequence has no three-phase state to offer, the search runs, and the word
+costs 522 counts more than without the sequence; the published
+liquid--liquid state equals the default's to every printed digit.
+GSENTENCE
 
 \paragraph{A phase the search cannot justify is re-solved, not
 renormalised.}\label{sec:vlle-drop-phase}

@@ -467,8 +467,23 @@ that route gives no split below the feed, and the run says so.  Refused with
 `phaseSet VL`.  A case that does not write the word is unchanged.
 Theory: `sec:ll-stability-driven`.
 
-With `phaseSet VLLE;` the same word keeps the multi-start three-phase search
-and replaces its polish (five tight Nelder-Mead restarts of the best start)
+With `phaseSet VLLE;` the same word runs a stability-driven phase addition
+INSTEAD of the multi-start three-phase search: (LL first) tangent-plane test
+of the feed as one liquid -> liquid-liquid split from the negative-tm trial
+-> the vapour as trial phase over the pair -> the three phase fractions at
+those K-values -> the three-phase Newton below -> verification (inside the
+search's box, G below the feed's and not above the two-phase state's, alpha
+liquid not unstable); if that does not hold, (VL first) VL flash of the feed
+-> tangent-plane test of its liquid -> that liquid split in two -> Newton ->
+verification.  When neither route verifies the multi-start search runs as
+before, announced with both reasons (`NOTE: VLLE flash (model tpdNewton): the
+stability-driven phase addition did not verify (...)`); expect that on a
+binary and on a feed whose answer is not three phases.  At `verbosity 4` the
+line `[flash] VLLE sequence work:` itemises the sequence's property calls.
+Theory: `sec:vlle-phase-addition`.
+
+When the search does run, its polish (five tight Nelder-Mead restarts of the
+best start) is replaced
 by an equal-fugacity Newton at the fixed set (V, L_alpha, L_beta): unknowns
 the mole numbers of each condensable in the vapour and the alpha liquid,
 equations mu_V = mu_beta and mu_alpha = mu_beta, Jacobian the Hessian of G/RT

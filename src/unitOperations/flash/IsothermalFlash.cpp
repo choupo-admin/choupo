@@ -2273,6 +2273,10 @@ IsothermalFlash::solveCore(const FlashInput&    in,
                       << (vlleNewton.accepted ? "" : "; NOT accepted, then 5 restarts")
                       << ")\n";
 
+        //  C550 S3v2: the sequence's work enters the published count (0 when
+        //  the word is not declared), after the lines that print the search's.
+        totalEvals += seqWork;
+
         bool   tpdUnstable = false, vapourForms = false;
         bool   tpdMarginal = false;
         scalar tmMinFeed = 0.0, sumK = 0.0;
