@@ -85,7 +85,10 @@ SaturationRange feedSaturationRange(const ThermoPackage& thermo, scalar P, std::
 solver::NDResult kaContinuation(const std::function<void(scalar)>& setS,
                                 const std::function<solver::NDResult(const sVector&)>& solveFrom,
                                 const sVector& uStart, int verbosity,
-                                const std::string& announceHead);
+                                const std::string& announceHead,
+                                const std::function<void(const sVector&)>& onFirstAccepted = nullptr);
+//  `onFirstAccepted(x)` (S9a) is called once, with the iterate of the first accepted step and the
+//  continuation parameter still at that step (the C545 audit reads the closed form there).
 
 //  CATALYST-MASS CONTINUATION (the adaptive one, C233).  The reaction is switched on at a
 //  fraction s of the declared catalyst mass, s raised by growth (x3) while the Newton

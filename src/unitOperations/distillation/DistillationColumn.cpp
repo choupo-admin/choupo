@@ -52,6 +52,7 @@ License
 #include "ColumnLayout.H"
 #include "ColumnState.H"
 #include "ColumnResidual.H"
+#include "ColumnJacobian.H"
 #include "ColumnLadder.H"
 #include "solver/NewtonRaphson.H"
 #include "thermo/electrolyte/ReactiveVLE.H"
@@ -1444,64 +1445,17 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     //  the part's derivative exactly.  A fraction at or below zero keeps its
     //  clamped logarithm in the differenced residual and adds nothing here,
     //  as the finite difference of a clamp gave.
-    auto lnQClosedForm = [&](const sVector& xj, std::size_t row, std::size_t col0,
-                             std::vector<sVector>& J)
-    {
-        const scalar last = (nu[n-1] != 0.0 && xj[n-1] > 0.0) ? nu[n-1] / xj[n-1] : 0.0;
-        for (std::size_t i = 0; i + 1 < n; ++i)
-            J[row][col0 + i] += ((nu[i] != 0.0 && xj[i] > 0.0) ? nu[i] / xj[i] : 0.0) - last;
-    };
-    //  THE CLOSED FORM MEASURED (CHOUPO_COLUMN_LNQ_AUDIT=1, a developer's check,
-    //  silent otherwise): at a converged profile, every entry of each
-    //  equilibrium row against the carried fractions of its own stage, built
-    //  as the Newton builds it (central difference of the residual without
-    //  ln x, plus nu_i/x_i - nu_n/x_n), against a central difference of the
-    //  WHOLE residual with a step on the fraction's own scale (1e-4 of x_i, or
-    //  of the eliminated x_n when that reacts and is the smaller: truncation
-    //  (h/x)^2/3 = 3e-9, round-off 1e-11 of the entry).
+    //  The closed form, its audit and the pair's builder live in ColumnJacobian.{H,cpp}
+    //  (C566 S9a): one builder for the simultaneous MESH and the full MESH.
+    const columnJacobian::LnQProblem lnQProb{n, &nu, &rxStages};
+    //  THE CLOSED FORM MEASURED (CHOUPO_COLUMN_LNQ_AUDIT=1, a developer's check, silent
+    //  otherwise): at the converged profile and, from S9a, at the first accepted step of the
+    //  K_a continuation; see columnJacobian::lnQAudit.
     auto lnQAudit = [&](const std::function<sVector(const sVector&)>& full,
                         const std::function<sVector(const sVector&)>& smooth,
                         const std::function<void(const sVector&, std::vector<sVector>&)>& closed,
-                        const sVector& u, std::size_t row0, std::size_t stride,
-                        const char* tag)
-    {
-        if (!std::getenv("CHOUPO_COLUMN_LNQ_AUDIT")) return;
-        std::vector<sVector> Jc(u.size(), sVector(u.size(), 0.0));
-        closed(u, Jc);
-        scalar worst = 0.0, worstOwn = 0.0, xMin = 1.0;  long entries = 0;
-        for (std::size_t k = 0; k < nRx; ++k)
-        {
-            const std::size_t r = row0 + k;
-            sVector ref(n, 0.0), mix(n, 0.0);
-            scalar rowMax = 0.0;
-            for (std::size_t i = 0; i + 1 < n; ++i)
-            {
-                const std::size_t c = rxStages[k]*stride + i;
-                //  the step on the scale of the smaller of the two fractions it moves
-                scalar xn = 1.0;
-                for (std::size_t m = 0; m + 1 < n; ++m) xn -= u[rxStages[k]*stride + m];
-                const scalar h = 1.0e-4 * ((nu[n-1] != 0.0 && xn > 0.0) ? std::min(u[c], xn) : u[c]);
-                if (!(h > 0.0)) continue;
-                sVector up = u, dn = u;  up[c] += h;  dn[c] -= h;
-                ref[i] = (full(up)[r] - full(dn)[r]) / (2.0*h);
-                mix[i] = (smooth(up)[r] - smooth(dn)[r]) / (2.0*h) + Jc[r][c];
-                rowMax = std::max(rowMax, std::abs(ref[i]));
-                xMin = std::min(xMin, u[c]);  ++entries;
-            }
-            if (!(rowMax > 0.0)) continue;
-            for (std::size_t i = 0; i + 1 < n; ++i)
-            {
-                worst = std::max(worst, std::abs(mix[i] - ref[i]) / rowMax);
-                if (nu[i] != 0.0 && ref[i] != 0.0)       // a reacting species: on its own entry
-                    worstOwn = std::max(worstOwn, std::abs(mix[i] - ref[i]) / std::abs(ref[i]));
-            }
-        }
-        std::cout << "  [audit] " << tag << " equilibrium row, closed-form ln x term + FD of"
-                     " the rest against a central difference of the whole row (h = 1e-4 x): "
-                  << entries << " entries, smallest fraction " << xMin
-                  << ", max difference " << worst << " of the row's largest entry, "
-                  << worstOwn << " of a reacting species' own entry\n";
-    };
+                        const sVector& u, std::size_t row0, std::size_t stride, const char* tag)
+    { columnJacobian::lnQAudit(lnQProb, full, smooth, closed, u, row0, stride, tag); };
     auto residualWith = [&](const sVector& u, const SplitCtx* sctx,
                             bool lnXClosed = false) -> sVector
     { return columnResidual::residualWith(ev, u, sctx, lnXClosed); };
@@ -1513,16 +1467,11 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     const bool lnQClosed = reactive && !kinetic
                         && dict->lookupWordOrDefault("jacobian", "auto") != "fd";
     auto residualSmooth = [&](const sVector& u) -> sVector { return residualWith(u, nullptr, true); };
-    auto lnQJacobian = [&](const sVector& u, std::vector<sVector>& J)
-    {
-        if (!rxnActive) return;                              // phase 1: the row is xi_k
-        sVector xj;  scalar Tj = 0.0;
-        for (std::size_t k = 0; k < nRx; ++k)
-        {
-            unpack(u, rxStages[k], xj, Tj);
-            lnQClosedForm(xj, N*nv + k, rxStages[k]*nv, J);
-        }
-    };
+    const auto lnQPair = columnJacobian::lnQPair(lnQProb, residualSmooth,
+        [&]() { return rxnActive; },                         // phase 1: the row is xi_k
+        [&](const sVector& u, std::size_t j, sVector& xj) { scalar Tj = 0.0; unpack(u, j, xj, Tj); },
+        N*nv, nv);
+    const auto& lnQJacobian = lnQPair.closedFormJacobian;
 
     // Initial guess: linear T, feed composition at every stage; extents ξ_j = 0.
     //  Non-reactive: the primary feed z + a Tf-anchored ramp (unchanged).
@@ -1852,7 +1801,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             " analytic;` was asked and does not apply: " + analyticWhyNot + ".");
     const bool analyticJac = (jacWord != "fd") && analyticWhyNot.empty();
     if (lnQClosed)             // C545: the explicit ln x term of the equilibrium row, exact
-    { opts.fdResidual = residualSmooth;  opts.closedFormJacobian = lnQJacobian; }
+    columnJacobian::install(opts, lnQPair);
     //  A GATE'S SABOTAGE, never a setting: CHOUPO_COLUMN_JACOBIAN_SABOTAGE=1 plants ONE wrong
     //  derivative term (d E_j / d T_j times 1.02) in the analytic Jacobian of a two-liquid or
     //  decanter column, said aloud, so check_column_analytic_jacobian can show that the
@@ -2386,7 +2335,9 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             res = columnLadder::kaContinuation(
                 [&](scalar sc) { homotopyS = sc; },
                 [&](const sVector& uK) { return columnwork::columnNewton(work, "cmo.kaHomotopy", residual, uK, opts); },
-                uDone, verbosity, kaHead);
+                uDone, verbosity, kaHead,
+                [&](const sVector& uAcc)     // S9a: the C545 audit at the first accepted step
+                { if (lnQClosed && rxnActive) lnQAudit(residual, residualSmooth, lnQJacobian, uAcc, N*nv, nv, "CMO MESH (first K_a step)"); });
         }
     }
     return res;
@@ -3051,8 +3002,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             //  at 0.19 instead of 1e-13, on a path to the trivial solution (the two liquids equal).
             u2[j*bs + mvB + n - 1] = !splitIn[j] ? 0.0 : explicitI[j] ? 1.0 - seed[j].beta : seed[j].beta;
         }
-        solver::NDOptions ob = obase;
-        ob.fdResidual = nullptr;  ob.closedFormJacobian = nullptr;   // another residual: all finite-difference
+        solver::NDOptions ob = columnJacobian::clearForPadded(obase);   // S9a: asserts none was carried
         if (obase.blockTri.declared())
         {
             //  the padded blocks; the caller's solve and fallback words are kept
@@ -3402,16 +3352,12 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         //  lnQClosedForm above): the full MESH differences the rest.
         auto residualFSmooth = [&](const sVector& w) -> sVector
         { fullResidualEvals.fetch_add(1, std::memory_order_relaxed); return residualFwith(w, nullptr, true); };
-        auto lnQJacobianF = [&](const sVector& w, std::vector<sVector>& J)
-        {
-            if (!rxnOnF) return;                             // reaction off: the row is xi_k
-            sVector xj;  scalar Tj = 0.0, Vj = 0.0, Lj = 0.0;
-            for (std::size_t k = 0; k < nRx; ++k)
-            {
-                unpackF(w, rxStages[k], xj, Tj, Vj, Lj);
-                lnQClosedForm(xj, iXi + k, rxStages[k]*mv, J);
-            }
-        };
+        const auto lnQPairF = columnJacobian::lnQPair(lnQProb, residualFSmooth,
+            [&]() { return rxnOnF; },                        // reaction off: the row is xi_k
+            [&](const sVector& w, std::size_t j, sVector& xj)
+            { scalar Tj = 0.0, Vj = 0.0, Lj = 0.0; unpackF(w, j, xj, Tj, Vj, Lj); },
+            iXi, mv);
+        const auto& lnQJacobianF = lnQPairF.closedFormJacobian;
         //  AN UNCONVERGED CMO PHASE SEEDS THE MESH ONLY AS AN ANNOUNCED SEED
         //  (DEV.md 4c C184 defect A).  This phase used to start on the model
         //  word alone: a CMO iterate that had NOT met its tolerance seeded the
@@ -3512,7 +3458,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             optsF.blockTri.fallBackDense = true;
         }
         if (lnQClosed)
-        { optsF.fdResidual = residualFSmooth;  optsF.closedFormJacobian = lnQJacobianF; }
+            columnJacobian::install(optsF, lnQPairF);
         optsF.auditLedger = jacobianAuditLedger();
         optsF.auditPhase  = []() { return std::string("full MESH"); };
         if (verbosity >= 3)
@@ -3590,7 +3536,9 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             resF = columnLadder::kaContinuation(
                 [&](scalar sc) { sF = sc; },
                 [&](const sVector& wK) { return newtonF(wK); },
-                wDone, verbosity, kaHeadF);
+                wDone, verbosity, kaHeadF,
+                [&](const sVector& wAcc)     // S9a: the C545 audit at the first accepted step
+                { if (lnQClosed && rxnOnF) lnQAudit(residualF, residualFSmooth, lnQJacobianF, wAcc, iXi, mv, "full MESH (first K_a step)"); });
             }   // equilibrium form
         }
         return resF;

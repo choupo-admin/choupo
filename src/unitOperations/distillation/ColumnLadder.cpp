@@ -82,7 +82,8 @@ SaturationRange feedSaturationRange(const ThermoPackage& thermo, scalar P, std::
 solver::NDResult kaContinuation(const std::function<void(scalar)>& setS,
                                 const std::function<solver::NDResult(const sVector&)>& solveFrom,
                                 const sVector& uStart, int verbosity,
-                                const std::string& announceHead)
+                                const std::string& announceHead,
+                                const std::function<void(const sVector&)>& onFirstAccepted)
 {
     sVector uDone = uStart;
     scalar sDone = 0.0, ds = 1.0;
@@ -100,6 +101,7 @@ solver::NDResult kaContinuation(const std::function<void(scalar)>& setS,
             uDone = r.x;
             sDone = sTry;
             accepted.push_back(sDone);
+            if (accepted.size() == 1 && onFirstAccepted) onFirstAccepted(uDone);
             ds = std::min(2.0 * ds, 1.0 - sDone);
         }
         else
