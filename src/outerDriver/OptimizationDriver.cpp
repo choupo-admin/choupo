@@ -27,6 +27,8 @@ License
 \*---------------------------------------------------------------------------*/
 
 #include "OptimizationDriver.H"
+#include "EvaluationPool.H"
+#include "solver/ParallelFor.H"
 #include "ClosureGuard.H"
 #include "ResponseExtractor.H"
 #include "result/ResultEmitter.H"
@@ -124,7 +126,11 @@ std::string OptimizationDriver::EvaluationLedger::byCause() const
          + ", simulator threw " + std::to_string(threw)
          + ", non-finite " + std::to_string(nonFinite)
          + (closure > 0 ? ", closure violated " + std::to_string(closure)
-                        : std::string());
+                        : std::string())
+         + (crashed > 0 ? ", evaluation crashed " + std::to_string(crashed)
+                        : std::string())
+         + (timedOut > 0 ? ", evaluation past its CPU limit " + std::to_string(timedOut)
+                         : std::string());
 }
 
 void OptimizationDriver::EvaluationLedger::add(const EvaluationLedger& o)
@@ -134,6 +140,8 @@ void OptimizationDriver::EvaluationLedger::add(const EvaluationLedger& o)
     threw        += o.threw;
     nonFinite    += o.nonFinite;
     closure      += o.closure;
+    crashed      += o.crashed;
+    timedOut     += o.timedOut;
 }
 
 std::string OptimizationDriver::describePoint(const std::vector<scalar>& xUser) const
@@ -159,6 +167,8 @@ void OptimizationDriver::noteFailedEvaluation(Fail kind, const std::string& caus
         case Fail::Threw:        ++ledger_.threw;        break;
         case Fail::NonFinite:    ++ledger_.nonFinite;    break;
         case Fail::Closure:      ++ledger_.closure;      break;
+        case Fail::Crashed:      ++ledger_.crashed;      break;
+        case Fail::TimedOut:     ++ledger_.timedOut;     break;
         case Fail::None:         return;
     }
     if (kind == Fail::Closure && !closureKeysSaid_.insert(closureKeyLast_).second)
@@ -167,22 +177,27 @@ void OptimizationDriver::noteFailedEvaluation(Fail kind, const std::string& caus
               << "  (" << describePoint(xUser) << ")\n";
 }
 
-bool OptimizationDriver::closureViolated(const SimulationResult& r, std::string& cause)
+void OptimizationDriver::sayClosureUnpublishedOnce()
+{
+    if (closureNoteDone_) return;
+    closureNoteDone_ = true;
+    //  clog, not cerr: the evaluator has swapped cerr into its sink, and the
+    //  stdout of an existing case must not move.
+    std::clog << "[closure guard] this case's run publishes no mass or"
+                 " element closure at an evaluation (steady reports run"
+                 " after the optimiser): the evaluations are NOT"
+                 " closure-checked here; the replay at the optimum is"
+                 " checked by the balance reports.\n";
+}
+
+bool OptimizationDriver::closureViolated(const SimulationResult& r, std::string& cause,
+                                         bool* unpublished)
 {
     const ClosureReading cr = readClosure(r);
     if (!cr.published)
     {
-        if (!closureNoteDone_)
-        {
-            closureNoteDone_ = true;
-            //  clog, not cerr: the evaluator has swapped cerr into its sink, and the
-            //  stdout of an existing case must not move.
-            std::clog << "[closure guard] this case's run publishes no mass or"
-                         " element closure at an evaluation (steady reports run"
-                         " after the optimiser): the evaluations are NOT"
-                         " closure-checked here; the replay at the optimum is"
-                         " checked by the balance reports.\n";
-        }
+        if (unpublished) *unpublished = true;
+        else sayClosureUnpublishedOnce();
         return false;
     }
     if (cr.worst <= closureBand()) return false;
@@ -301,6 +316,60 @@ OptimizationDriver::OptimizationDriver(const DictPtr& d)
         if (op->found("seed")       ) madsSeed_    = static_cast<int>(op->lookupScalar("seed"));
         if (op->found("initialPollSize")) madsPoll0_ = op->lookupScalar("initialPollSize");
         if (op->found("tau")        ) madsTau_     = op->lookupScalar("tau");
+        //  C587 A.5: the search step; `none` is the default (no number moves).
+        if (op->found("search"))
+        {
+            const std::string w = op->lookupWord("search");
+            if (w != "none" && method_ != Method::Mads)
+                throw std::runtime_error("OptimizationDriver: options.search is built"
+                    " for `method mads` only");
+            if      (w == "none")        madsSearch_ = 0;
+            else if (w == "speculative") madsSearch_ = 1;
+            else if (w == "quadratic")
+                throw std::runtime_error("OptimizationDriver: options.search quadratic"
+                    " is not built yet (C587 S-A4b); use `none` or `speculative`");
+            else throw std::runtime_error("OptimizationDriver: options.search must be"
+                    " `none` or `speculative` (got '" + w + "')");
+        }
+        //  C587 A.6: the pool is active when either key is declared; with
+        //  neither, today's run, bit for bit.
+        if (op->found("evaluationBlock") || op->found("threads")
+            || op->found("evaluationCpuLimit"))
+        {
+            if (method_ != Method::Mads)
+                throw std::runtime_error("OptimizationDriver: options.evaluationBlock,"
+                    " threads and evaluationCpuLimit are built for `method mads` only"
+                    " (the other methods do not evaluate in the pool yet)");
+            if (op->found("evaluationBlock"))
+            {
+                const scalar b = op->lookupScalar("evaluationBlock");
+                if (!(b >= 1.0) || b != std::floor(b))
+                    throw std::runtime_error("OptimizationDriver: options.evaluationBlock"
+                        " must be a whole number >= 1 (got " + std::to_string(b) + ")");
+                madsBlock_ = static_cast<int>(b);
+            }
+            if (op->found("threads"))
+            {
+                const scalar t = op->lookupScalar("threads");
+                if (!(t >= 1.0) || t != std::floor(t))
+                    throw std::runtime_error("OptimizationDriver: options.threads must be"
+                        " a whole number >= 1 (got " + std::to_string(t) + ")");
+                madsThreads_ = static_cast<int>(t);
+            }
+            if (op->found("evaluationCpuLimit"))
+            {
+                madsCpuLimit_ = op->lookupScalar("evaluationCpuLimit");
+                if (!(madsCpuLimit_ >= 0.0))
+                    throw std::runtime_error("OptimizationDriver: options.evaluationCpuLimit"
+                        " is CPU seconds of one evaluation, >= 0 (0 = none)");
+            }
+            if (op->found("evaluationCpuLimit") && !op->found("evaluationBlock")
+                && !op->found("threads"))
+                throw std::runtime_error("OptimizationDriver: options.evaluationCpuLimit"
+                    " limits a forked evaluation: declare `evaluationBlock` or `threads`"
+                    " too (the pool is what forks)");
+            madsPool_ = true;
+        }
         if (op->found("fdMode"))
         {
             const std::string m = op->lookupWord("fdMode");
@@ -704,6 +773,23 @@ int OptimizationDriver::runNelderMead()
 // ===========================================================================
 int OptimizationDriver::runMads()
 {
+    //  The host is set by main() AFTER the driver is built, so the pool's
+    //  refusals are made here, at the run.
+    if (madsPool_)
+    {
+        if (EvaluationPool::hostBinary() != "choupoSolve")
+            throw std::runtime_error("OptimizationDriver: options.evaluationBlock /"
+                " threads (the evaluation pool) are refused outside choupoSolve (host"
+                " here: '" + (EvaluationPool::hostBinary().empty()
+                                ? std::string("unset") : EvaluationPool::hostBinary())
+                + "'): the time-integrated binaries write instants by default and have"
+                  " no inventory of the files an evaluation opens yet");
+        if (EvaluationPool::hostWritesInstants())
+            throw std::runtime_error("OptimizationDriver: the evaluation pool with"
+                " controlDict `solutionControl { write true; }` is refused: every"
+                " evaluation would write the same instants");
+    }
+
     //  Self-check gate (as the SQP's): two published problems, every run.  A
     //  throw aborts the run -- a loud merge-block, never a silent wrong answer.
     {
@@ -728,6 +814,7 @@ int OptimizationDriver::runMads()
         throw std::runtime_error("OptimizationDriver: cannot open '"
             + reportFile_ + "' for writing");
     csv << "iter,outcome,f,h,pollSize,meshSize,nPoll,evaluations";
+    if (madsSearch_ == 1) csv << ",nSearch,foundBy";
     for (const auto& v : vars_) csv << "," << v.path;
     csv << "\n";
 
@@ -756,7 +843,11 @@ int OptimizationDriver::runMads()
     }
     std::cout << "  poll size:     Delta0 " << madsPoll0_ << " (fraction of each range),"
                  "  tau " << madsTau_ << ",  stop below tolX " << tolX_ << "\n"
-              << "  mesh size:     delta = min(Delta, Delta^2);  search step: EMPTY\n"
+              << "  mesh size:     delta = min(Delta, Delta^2);  search step: "
+              << (madsSearch_ == 1 ? "speculative (one point further along the last"
+                                     " dominating step, its own block before the poll)"
+                                   : "EMPTY")
+              << "\n"
               << "  direction seed: " << madsSeed_
               << " (Halton index offset; same seed, same run)\n"
               << "  budget:        maxIter " << maxIter_ << ",  maxEvaluations "
@@ -771,12 +862,14 @@ int OptimizationDriver::runMads()
     std::ostringstream sink;
     std::string lastCause;
 
-    auto evaluate = [&](const sVector& x) -> solver::MADSResponse
+    //  THE EVALUATION BODY: one simulator pass at x, no accounting, no print
+    //  to the parent's streams.  It is what a forked child runs (EvaluationPool
+    //  sends the record back) and what the in-process path runs.  `unpublished`
+    //  non-null: the closure guard's 'publishes none' note is the parent's to
+    //  say once.
+    auto body = [&](const sVector& x, bool* unpublished) -> EvalRecord
     {
-        ++ledger_.total;
-        solver::MADSResponse out;
-        out.ok = false;
-
+        EvalRecord rec;
         auto clone = Dictionary::fromFile(flowsheetDict_->sourceName());
         StreamOverrides ov;
         for (const auto& [fp, fv] : fixedVars_)
@@ -793,12 +886,13 @@ int OptimizationDriver::runMads()
         auto* cerrBuf = std::cerr.rdbuf(sink.rdbuf());
         Fail kind = Fail::None;
         std::string cause;
+        bool ok = false;
         try
         {
             auto result = simulator_(clone, ov);
             cause = simulationFailure(result);
             if (!cause.empty()) kind = Fail::NotConverged;
-            else if (closureViolated(result, cause)) kind = Fail::Closure;
+            else if (closureViolated(result, cause, unpublished)) kind = Fail::Closure;
             else
             {
                 if (needPost)
@@ -807,17 +901,17 @@ int OptimizationDriver::runMads()
                     for (auto& pp : chain) PostProcessor::runOrThrow(*pp, result);
                 }
                 const scalar f = extractObjective(result, objKind_, objPath_);
-                out.f = (objSense_ == Sense::Maximise) ? -f : f;
-                out.ok = std::isfinite(out.f);
+                rec.f = (objSense_ == Sense::Maximise) ? -f : f;
+                ok = std::isfinite(rec.f);
                 for (const auto& c : constraints_)
                 {
                     const ConstraintEval ce = evaluateConstraint(c, result, "mads");
                     if (!ce.evaluated || !std::isfinite(ce.residual))
-                    { out.ok = false; cause = "the constraint response '" + c.path
-                                              + "' is not readable or not finite"; }
-                    out.c.push_back(ce.residual);
+                    { ok = false; cause = "the constraint response '" + c.path
+                                          + "' is not readable or not finite"; }
+                    rec.c.push_back(ce.residual);
                 }
-                if (!out.ok)
+                if (!ok)
                 {
                     kind = Fail::NonFinite;
                     if (cause.empty())
@@ -833,12 +927,40 @@ int OptimizationDriver::runMads()
         std::cout.rdbuf(coutBuf);
         std::cerr.rdbuf(cerrBuf);
         sink.str(""); sink.clear();
+        rec.ok       = (kind == Fail::None);
+        rec.failKind = static_cast<int>(kind);
+        rec.cause    = (kind == Fail::None) ? std::string() : cause;
+        if (kind == Fail::Closure) rec.closureKey = closureKeyLast_;
+        if (unpublished) rec.closureUnpublished = *unpublished;
+        return rec;
+    };
+
+    //  Parent-side accounting of ONE record, always in list order.
+    auto account = [&](const EvalRecord& rec, const sVector& x) -> solver::MADSResponse
+    {
+        ++ledger_.total;
+        solver::MADSResponse out;
+        out.f  = rec.f;
+        out.c  = rec.c;
+        out.ok = rec.ok;
+        if (rec.closureUnpublished) sayClosureUnpublishedOnce();
+        Fail kind = static_cast<Fail>(rec.failKind);
+        if (rec.outcome == PoolOutcome::Crashed)  kind = Fail::Crashed;
+        if (rec.outcome == PoolOutcome::TimedOut) kind = Fail::TimedOut;
         if (kind != Fail::None)
         {
             out.ok = false;
-            noteFailedEvaluation(kind, cause, x);
+            if (kind == Fail::Closure) closureKeyLast_ = rec.closureKey;
+            noteFailedEvaluation(kind, rec.cause, x);
         }
         return out;
+    };
+
+    //  In-process path (no pool key): exactly today's evaluator.
+    auto evaluate = [&](const sVector& x) -> solver::MADSResponse
+    {
+        const EvalRecord rec = body(x, nullptr);
+        return account(rec, x);
     };
 
     sVector x0(n), lo(n), hi(n);
@@ -857,12 +979,64 @@ int OptimizationDriver::runMads()
     opts.maxIter   = maxIter_;
     opts.maxEval   = madsMaxEval_;
     opts.seed      = madsSeed_;
+    if (madsSearch_ == 1) opts.search = solver::MADSOptions::Search::speculative;
+
+    std::unique_ptr<EvaluationPool> pool;
+    if (madsPool_)
+    {
+        opts.block = madsBlock_;
+        //  A.6: threads absent -> min(block, 4, the project's rule) when the
+        //  block is > 1, else 1; a declared count is capped by CHOUPO_THREADS
+        //  inside workerThreads.  The child's cap is cap / threads, at least 1.
+        const std::size_t machine = solver::workerThreads(0, 1024, "mads pool");
+        std::size_t th;
+        if (madsThreads_ > 0)
+            th = solver::workerThreads(static_cast<std::size_t>(madsThreads_),
+                                       static_cast<std::size_t>(madsThreads_), "mads pool");
+        else if (madsBlock_ > 1)
+            th = std::min<std::size_t>({static_cast<std::size_t>(madsBlock_), 4,
+                    solver::workerThreads(0, static_cast<std::size_t>(madsBlock_), "mads pool")});
+        else th = 1;
+        EvaluationPool::Options po;
+        po.threads         = th;
+        po.childThreadCap  = std::max<std::size_t>(1, machine / th);
+        po.cpuLimitSeconds = madsCpuLimit_;
+        po.who             = "mads";
+        pool = std::make_unique<EvaluationPool>(po);
+        EvaluationPool::selfCheck();
+        std::cerr << "[evaluation pool] mads: " << pool->describe() << ", block "
+                  << madsBlock_ << ", per-child thread cap " << po.childThreadCap
+                  << (madsCpuLimit_ > 0.0 ? ""
+                        : "; no evaluationCpuLimit declared: an evaluation that never"
+                          " ends blocks the run, as it does without the pool")
+                  << "\n";
+        std::cout << "  evaluation:    in the pool, block " << madsBlock_
+                  << " (records classified in list order; the history is the same at"
+                     " any thread count)\n";
+        opts.evalBlock = [&](const std::vector<sVector>& xs)
+        {
+            std::vector<solver::MADSResponse> out;
+            const auto recs = pool->run(xs, [&](const sVector& x)
+            {
+                bool unpublished = false;
+                return body(x, &unpublished);
+            });
+            if (pool->forks()) EvaluationPool::noteRemotePasses(xs.size());
+            for (std::size_t k = 0; k < xs.size(); ++k)
+                out.push_back(account(recs[k], xs[k]));
+            return out;
+        };
+    }
 
     std::cout << "\n  iter  outcome        Delta    delta   poll cached   evals"
                  "   best f         h(best)     h(inf.inc.)   hMax\n"
               << "  ----  ------------  -------  -------  ----  ------  ------"
                  "  -------------  ----------  ------------  ----------\n";
     opts.onIter = [&](const solver::MADSTrace& t) {
+        //  Pooled run: the evaluations ran in children (or serially), so the
+        //  alignment flag the in-process simulator leaves on cout is not
+        //  there to rely on; pin the one that run shows (no-key output unchanged).
+        if (madsPool_) std::cout << std::left;
         std::cout << "  " << std::setw(4) << t.iteration << "  " << std::left
                   << std::setw(12) << t.outcome << std::right << std::scientific
                   << std::setprecision(1) << "  " << std::setw(7) << t.pollSize
@@ -873,10 +1047,15 @@ int OptimizationDriver::runMads()
                   << "  " << std::setprecision(6) << std::setw(13) << sensed(t.f)
                   << std::setprecision(2) << "  " << std::setw(10) << t.h
                   << "  " << std::setw(12) << t.hInfeas
-                  << "  " << std::setw(10) << t.hMax << "\n";
+                  << "  " << std::setw(10) << t.hMax;
+        if (madsSearch_ == 1)
+            std::cout << "  " << (t.foundBy.empty() ? "-" : "found by " + t.foundBy)
+                      << (t.nSearch ? "  (search point simulated)" : "");
+        std::cout << "\n";
         csv << t.iteration << "," << t.outcome << "," << sensed(t.f) << ","
             << t.h << "," << t.pollSize << "," << t.meshSize << ","
             << t.nPoll << "," << t.evaluations;
+        if (madsSearch_ == 1) csv << "," << t.nSearch << "," << t.foundBy;
         for (scalar xv : t.x) csv << "," << xv;
         csv << "\n";
     };
@@ -912,6 +1091,11 @@ int OptimizationDriver::runMads()
               << "  iterations:    " << R.iterations
               << "   simulations: " << R.evaluations
               << "   cache hits (not re-simulated): " << R.cacheHits << "\n"
+              << (madsSearch_ == 1
+                    ? "  search step:   speculative; " + std::to_string(R.searchTried)
+                      + " point(s) simulated, " + std::to_string(R.searchWins)
+                      + " iteration(s) improved by the search (the poll skipped)\n"
+                    : std::string())
               << "  final poll size Delta: " << std::scientific
               << std::setprecision(2) << R.pollSize << "\n";
     if (ledger_.failed() > 0)

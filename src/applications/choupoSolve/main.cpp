@@ -76,6 +76,7 @@ Description
 #include "thermo/adsorbent/AdsorbentRegistry.H"
 #include "thermo/utility/UtilityCatalogue.H"
 #include "outerDriver/OuterDriver.H"
+#include "outerDriver/EvaluationPool.H"
 #include "io/DesignSheetWriter.H"
 #include "io/EquipmentListWriter.H"
 #include "postProcessing/layout/PlantLayout.H"
@@ -1549,6 +1550,7 @@ try
                              " sets it)\n";
             }
         }
+        EvaluationPool::setHost("choupoSolve", haveSolutionCtl);   // C587 A.3
         driver->setSimulator     (simulate);
         driver->setFlowsheetDict (flowsheetDict);
         driver->setPostDict      (postDict);   // may be null; drivers that don't need it ignore
@@ -1672,8 +1674,11 @@ try
         //  `converged/` and `problemDivergence` at all.
         if (verbosity >= 1)
         {
-            std::cout << "\n  [caveats] this run made " << nPasses
-                      << " simulator pass" << (nPasses == 1 ? "" : "es")
+            //  Passes a forked evaluation pool ran in its children (C587):
+            //  counted by the pool, not by `simulate` in this process.
+            const std::size_t allPasses = nPasses + EvaluationPool::remotePasses();
+            std::cout << "\n  [caveats] this run made " << allPasses
+                      << " simulator pass" << (allPasses == 1 ? "" : "es")
                       << " under the `" << driver->type() << "` outer driver."
                          "  What follows describes "
                       << (haveRepresentative
