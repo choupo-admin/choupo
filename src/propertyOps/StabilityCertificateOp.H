@@ -79,11 +79,12 @@ public:
     std::map<std::string, scalar> diagnostics() const override
     { return diag_; }
     std::vector<std::string> headline() const override
-    { return { "verdict", "boxes", "tm_lower" }; }
+    { return headline_; }
     std::string diagnosticUnit(const std::string& key) const override;
 
 private:
     std::map<std::string, scalar> diag_;
+    std::vector<std::string>      headline_;   // derived from what the run published
 };
 
 } // namespace Choupo

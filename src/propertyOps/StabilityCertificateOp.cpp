@@ -55,6 +55,7 @@ int StabilityCertificateOp::run(const DictPtr& dict, const ThermoPackage& global
                                 int /*verbosity*/)
 {
     diag_.clear();
+    headline_.clear();
     auto override = thermoForOp(dict);
     const ThermoPackage& thermo = override ? *override : globalThermo;
 
@@ -95,8 +96,8 @@ int StabilityCertificateOp::run(const DictPtr& dict, const ThermoPackage& global
     for (std::size_t i = 0; i < n; ++i)
         std::cout << "  " << thermo.comp(i).name() << " " << z[i];
     std::cout << "\n    declared: eps = " << opt.eps << ", box budget = "
-              << opt.maxBoxes << "\n    " << c.sentence() << "\n    "
-              << solver::StabilityCertificate::assumptions() << "\n";
+              << opt.maxBoxes << "\n    " << c.sentence() << "\n";
+    std::cout << "    " << solver::StabilityCertificate::assumptions() << "\n";
     if (c.verdict == solver::StabilityVerdict::Unstable)
     {
         std::cout << "    exhibited composition:";
@@ -121,6 +122,9 @@ int StabilityCertificateOp::run(const DictPtr& dict, const ThermoPackage& global
         for (std::size_t i = 0; i < n; ++i)
             diag_["y_" + thermo.comp(i).name()] = c.point[i];
     }
+    headline_ = { "verdict", "boxes" };
+    if (c.verdict == solver::StabilityVerdict::Unstable)
+        headline_.push_back("tm_lower");
     return 0;
 }
 

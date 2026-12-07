@@ -290,6 +290,23 @@ Enthalpy-surface identity audit: checks that the assembled package's enthalpy ro
 \file{tutorials/props/thermoTest/h\_surface\_identity}
 \end{tutoriallink}
 
+\paragraph{\code{stabilityCertificate}}\label{op:stabilityCertificate}
+Liquid-stability certificate: PROVES that a declared liquid composition has no trial composition with a tangent-plane distance below -eps (PROVEN STABLE), or exhibits one (UNSTABLE, with the composition and tm), or reports that the box budget ran out (UNDECIDED). It bounds the tangent-plane distance over boxes of the composition simplex with outward-rounded interval arithmetic and the case's NRTL; a search that finds nothing proves nothing, this does. The verdict is for the model and the parameters as stored, at (T, P), under the printed libm assumption; it is not a statement about the real mixture or about a unit that uses the phase. An ideal model, or NRTL with ternary terms, has no interval enclosure and is REFUSED by name.
+
+\begin{tabular}{@{}p{0.30\linewidth}p{0.62\linewidth}@{}}
+\hline
+\code{eps} & Tolerance eps \\
+\code{maxBoxes} & Box budget \\
+\code{state}\textbf{*} & Thermodynamic state \\
+\hline
+\end{tabular}
+
+
+\begin{tutoriallink}
+\file{tutorials/props/thermo/stability01\_ethanol\_water}
+\quad (and 1 more)
+\end{tutoriallink}
+
 \subsection{Electrolytes}
 
 \paragraph{\code{speciate}}\label{op:speciate}

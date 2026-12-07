@@ -25262,8 +25262,26 @@ evidence of inclusion, not a proof of rigour.
 and one ternary; no four-component run.  A feed with a trace component costs
 more boxes because the boxes on the face keep the first-order bound.  Near a
 plait point the quadratic term that the centred bound relies on vanishes and
-the count must grow; that was not measured.  The certifier has no caller in a
-flash or a column yet.
+the count must grow; that was not measured.  The only caller is the props
+operation below; no flash or column reads the certificate yet.
+
+\paragraph{Usage: the \code{stabilityCertificate} operation.}  A
+\code{choupoProps} operation of \code{type stabilityCertificate;} certifies one
+liquid composition at $(T,P)$ with the case's activity model:
+\code{state \{ T 298.15 K; P 1 bar; composition \{ water 0.3; ethanol 0.6;
+benzene 0.1; \} \}}, with \code{eps} (default $10^{-4}$) and \code{maxBoxes}
+(default $200\,000$) optional.  It prints the verdict sentence ---
+\code{PROVEN STABLE} with the box count, \code{UNSTABLE} with the exhibited
+composition and the enclosure of $\mathrm{tm}$, or \code{UNDECIDED} with the boxes
+used --- followed by the two lines of arithmetic assumptions, on every run.  The
+diagnostics are \code{verdict} ($0$ proven stable, $1$ unstable, $2$ undecided),
+\code{boxes}, \code{eps}, \code{boxBudget}, \code{unresolved}, \code{pending} and,
+when unstable, \code{tm\_lower} and \code{y\_<component>}.  A model without an
+interval enclosure (an ideal liquid, NRTL with \code{ternaryTerms}) and a feed
+with a zero component are refused by name with a non-zero exit, never answered
+with a verdict.  Tutorials \file{tutorials/props/thermo/stability01\_ethanol\_water}
+and \file{tutorials/props/thermo/stability02\_water\_ethanol\_benzene} run the
+three feeds of the table above.
 
 \paragraph{Source.}  The tangent-plane criterion: Michelsen, \emph{Fluid Phase
 Equilibria} 9 (1982) 1--19.  The reduction \eqref{eq:cert-D}, the bounds of
