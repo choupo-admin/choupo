@@ -50022,6 +50022,57 @@ the ten-digit print resolution of the whole-solve differences, which were not
 separated from the adapter's own error; a tolerance set on these gradients is
 set from these numbers.
 
+\paragraph{Reflux and feed shares (C587 S-B3b).}  A column that declares
+\code{refluxReturn} (Section~\ref{sec:column-reflux-return}) and/or a feed's
+\code{stages (...)} gains Design columns $c_k$ (every candidate stage
+$k=1..N-1$; the reboiler takes no reflux) and $\phi_{k,s}$ (every stage of
+feed $k$'s split).  The rows are \emph{linear} in every share, so these
+columns are assembled in closed form, each times its row's own scale:
+\begin{align}
+\frac{\partial r^{\text{comp}}_{j,i}}{\partial c_j} &= -R D\,y_{1,i}, &
+\frac{\partial r^{\text{tot}}_{j}}{\partial c_j} &= -R D\ (j\ge 2;\ \text{stage 1: } 0), &
+\frac{\partial r^{\text{en}}_{j}}{\partial c_j} &= +R D\,h_R,\\
+\frac{\partial r^{\text{comp}}_{s,i}}{\partial \phi_{k,s}} &= -F_k z_{k,i}, &
+\frac{\partial r^{\text{tot}}_{s}}{\partial \phi_{k,s}} &= -F_k, &
+\frac{\partial r^{\text{en}}_{s}}{\partial \phi_{k,s}} &= +H_{F,k},
+\end{align}
+with $y_1$ the unnormalised stage-1 vapour the rows read, $h_R$ the reflux
+enthalpy at the bubble point of the normalised $y_1$ and $H_{F,k}$ the
+enthalpy of the whole feed.  The bottoms row of a $(R,D)$ column also reads
+the total feed ($B=\sum F-D-\text{draws}$), so on the last stage
+$\partial r/\partial\phi_{k,N}=-F_k$ there.  The shares are one simplex each
+(they sum to one): the columns are the partials of the independent variables,
+and a feasible direction (a share moved from stage $m$ to stage $s$) is the
+difference of two columns.  The State block of a column with reflux shares is
+dense (the receiving-stage term reads stage~1's vapour, which is non-local),
+so $J_s^{-1}J_d$ is \emph{not} called analytic: the design columns are closed
+form, the State block differenced.  Extra outlets, only with shares:
+$N_{\text{active}}=N-\sum_k (k-1)\,c_k$ (stage $k$ counted from 1; the
+reboiler stage included, the tray count printed beside it is
+$N_{\text{active}}-1$; Kraemer et al.\ 2009, eq.~12), exactly linear in the
+shares, and $y_k$, the normalised vapour of every candidate stage (the
+variable of the tightened purity row, eq.~17).  \code{sensitivities()} adds a
+Hager--Higham estimate of $\mathrm{cond}_1(J_s)$ (a lower bound).  Measured
+(2026-12-07) on a full-MESH twin of \code{column33\_reflux\_return\_cmo}
+(shares 0.5, 0.3, 0.2 on stages 4, 5, 7; stages 1--3 dry), against
+Richardson-extrapolated differences of whole solves along each feasible
+direction (central, steps $h$ and $2h$, where both neighbours are positive;
+one-sided over $h,2h,3h$ where the share is zero), whole-solve values read at
+15 digits: the worst error relative to the largest derivative of the row,
+over all 13 reflux directions, is $1.6\times10^{-4}$ ($h=0.02$),
+$2.9\times10^{-5}$ ($h=0.01$) and $4.2\times10^{-6}$ ($h=0.005$) for the
+product flows, $1.7\times10^{-5}$ for $y_k$ at $h=0.005$ and
+$9\times10^{-14}$ for $N_{\text{active}}$: it falls about sevenfold per halving
+of the step, which is the truncation of the whole-solve difference, not the
+adapter's.  Feed shares (feed split 0.6, 0.4 on stages 8 and 10): $1.2\times
+10^{-8}$ (flows), $4\times10^{-7}$ (duties, the floor set by the differenced
+State block), $6\times10^{-8}$ ($y_k$); both families together: at most
+$3\times10^{-6}$ at $h=0.005$ ($10^{-5}$ at $h=0.02$).  $\mathrm{cond}_1(J_s)\ge 4\times10^{5}$ to
+$7\times10^{5}$ on these twins (60 unknowns).  A column without shares is
+unchanged: the same columns, the same printed table.  The shares apply to a
+total condenser only (the dictionary refuses the others, and a partial
+condenser with shares is refused in the view).
+
 \paragraph{Validity and refusals.}  A view is of one solved regime and lives
 inside the column's solve; its result is a value.  Refused by name: a
 decanter column, a column with \code{liquidPhases two;}, a column that did

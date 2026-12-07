@@ -35,6 +35,7 @@ Description
 #include <algorithm>
 #include <cmath>
 #include <cstddef>
+#include <cstdlib>
 #include <iomanip>
 #include <ostream>
 #include <string>
@@ -199,7 +200,12 @@ void printSensitivities(std::ostream& os, const AnalyticUnit& u,
         os << (c ? ", " : " ") << s.columnNames[c]
            << (u.derivativeOf(nS + c) == Derivative::analytic ? " [a]" : " [fd]");
     os << ")\n";
-    os << std::right << std::setprecision(6);
+    //  CHOUPO_ANALYTIC_DIGITS (diagnostic, default 6): the digits of the table, for differencing
+    //  whole solves against it (S-B3b).
+    int digits = 6;
+    if (const char* e = std::getenv("CHOUPO_ANALYTIC_DIGITS"))
+        digits = std::max(3, std::min(17, std::atoi(e)));
+    os << std::right << std::setprecision(digits);
     const std::vector<std::string> oNames = u.outletNames();
     for (std::size_t o = 0; o < s.nOutlets; ++o)
     {
@@ -207,7 +213,7 @@ void printSensitivities(std::ostream& os, const AnalyticUnit& u,
         if (o < oNames.size()) os << " " << oNames[o];
         os << " = " << std::setw(13) << s.outletValue[o] << " :";
         for (std::size_t c = 0; c < s.columnNames.size(); ++c)
-            os << " " << std::setw(13) << s.dOutlet[o][c];
+            os << " " << std::setw(digits + 7) << s.dOutlet[o][c];
         os << "\n";
     }
     (void) vars;
