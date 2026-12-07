@@ -1670,6 +1670,15 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "what-survives-the-run-and-what-a-reader-months-later-can-check": "record-of-a-fitted-parameter",
     "why-squares-and-what-choosing-them-quietly-assumes": "weighting-and-the-error-model",
   },
+  "electrolyte-models": {
+    // 2026-12-07 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
+    "check-your-understanding": "problems",
+    "every-model-starts-from-the-same-term-an-ion-is-never-ideal-even-dilute": "debye-huckel-limiting-law",
+    "the-choice-as-four-questions": "selection-by-the-composition-of-the-solution",
+    "the-deviation-as-a-design-number-the-osmotic-pressure-a-membrane-must-overcome": "osmotic-pressure",
+    "the-same-salt-under-each-model-against-measurement": "comparison-with-measured-tables",
+    "what-each-model-adds-to-the-limit": "davies-equation",
+  },
 };
 
 /** The renamed keys of one tool (old -> new); empty for a tool that renamed none. */

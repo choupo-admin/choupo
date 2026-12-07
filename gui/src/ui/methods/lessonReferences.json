@@ -2837,6 +2837,15 @@
             "evidence": "api.crossref.org/works/10.1002/aic.690240605: authors, title, container, volume, pages and year matched (electrolyte-models EduTool)",
             "date": "2026-11-12"
           }
+        },
+        {
+          "text": "Pitzer, K. S.; Kim, J. J. (1974). Thermodynamics of electrolytes. IV. Activity and osmotic coefficients for mixed electrolytes. J. Am. Chem. Soc. 96(18), 5701-5707. doi:10.1021/ja00825a004",
+          "note": "The mixing terms the chapter names beside the single-salt Pitzer equations.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ja00825a004: authors, title, journal, volume, issue, pages and year match",
+            "date": "2026-12-07"
+          }
         }
       ]
     },

@@ -567,6 +567,7 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "electrolyte-models": {
     quiz: EM_QUIZ, quizName: "EM_QUIZ", lesson: EM_STEPS, lessonName: "EM_STEPS",
     file: "src/ui/methods/ElectrolyteModelsTool.tsx", tool: ElectrolyteModelsTool,
+    maxQuestions: { n: 8, why: "C535 handbook chapter: the five questions of the earlier page keep their ids, three numerical problems (limiting law, Davies, osmotic pressure) are added with their answers" },
   },
   "element-potential": {
     quiz: EP_QUIZ, quizName: "EP_QUIZ", lesson: EP_STEPS, lessonName: "EP_STEPS",

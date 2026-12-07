@@ -964,21 +964,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  law, phi and Pi from a_w, deviations from the tree's measured tables
   //  (gui/src/case/electrolyteModels.ts).  25 C only, by the scope.
   {
-    id: "electrolyte-models", level: "advanced", blurb: "Compare Davies, Pitzer and eNRTL on one salt against measurement.",
-    label: "Choosing an electrolyte activity model",
+    id: "electrolyte-models", level: "advanced", blurb: "Davies, Pitzer and eNRTL against measured activities, and the model each solution needs.",
+    label: "Activity models for aqueous electrolytes",
     discipline: "Property data & parameters", kind: "selection", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "Which activity model to declare for a solution of salts, and "
-      + "what each alternative loses: the Debye-Hückel limit every model "
-      + "shares, drawn alone against measurement; what Davies (a fixed "
-      + "correction, charge only), Pitzer (short-range ion-pair virial terms) "
-      + "and eNRTL (local composition) add to it; the same salt -- NaCl, KCl, "
-      + "CaCl2 or Na2SO4 -- under each model against its evaluated activity "
-      + "and osmotic coefficients at 25 °C, saying which comparisons are "
-      + "in-sample; the difference as the osmotic pressure a membrane must "
-      + "overcome; the choice as four questions (acid gases, a second "
-      + "solvent, a second salt, the ionic strength); and the engine's "
-      + "refusal, by name, of a pair the catalogue lacks.",
+    teaches: "The Debye-Hückel limiting law, derived, and what Davies (charge-only correction), Pitzer (fitted virial terms) and eNRTL (local composition) add to it; each equation as the engine evaluates it, with Davies and Pitzer also computed by hand beside the engine; NaCl, KCl, CaCl2 or Na2SO4 at 25 °C against evaluated activity and osmotic coefficients, with in-sample comparisons stated; the osmotic pressure a membrane must overcome, derived; the model a solution's composition calls for; and the engine's refusal, by name, of a pair the catalogue lacks.",
     theory: "ch:electrolytes",
   },
   {
