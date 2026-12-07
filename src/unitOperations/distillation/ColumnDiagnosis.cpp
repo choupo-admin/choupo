@@ -29,11 +29,15 @@ License
 #include "ColumnDiagnosis.H"
 
 #include <algorithm>
+#include <cctype>
+#include <cstddef>
 #include <cmath>
 #include <exception>
 #include <iomanip>
 #include <limits>
 #include <sstream>
+#include <string>
+#include <vector>
 
 namespace Choupo::columnDiagnosis {
 
@@ -48,21 +52,6 @@ std::string num(double v, int digits = 4)
     std::ostringstream o;
     o << std::setprecision(digits) << v;
     return o.str();
-}
-
-std::string stageWord(const Layout& L, std::size_t j)
-{
-    std::string s = "stage " + std::to_string(j + 1);
-    if (j == 0)                          s += (L.partialCondenser ? " (the partial condenser)" : " (the top tray)");
-    else if (j + 1 == L.N)               s += " (the reboiler)";
-    else if (static_cast<int>(j) == L.feedStage) s += " (the feed stage)";
-    return s;
-}
-
-const std::string& compName(const Layout& L, std::size_t i)
-{
-    static const std::string unnamed = "a component";
-    return i < L.comp.size() ? L.comp[i] : unnamed;
 }
 
 // ---- a self-contained dense LU that never throws ---------------------------
@@ -134,10 +123,10 @@ std::vector<sVector> transpose(const std::vector<sVector>& A)
 //  The units one unknown is of, for the finite-difference step.
 double typical(const Layout& L, const Facts& f, std::size_t col)
 {
-    const std::size_t main = L.N * L.block;
+    const std::size_t main = L.N * L.blockSize;
     const double flow = std::max(f.totalFeed, 1.0e-12);
     if (col >= main) return flow;
-    const std::size_t i = col % L.block;
+    const std::size_t i = col % L.blockSize;
     if (i + 1 < L.n) return 0.1;                  // a mole fraction
     if (i + 1 == L.n) return 300.0;               // a temperature
     return flow;                                  // V or L
@@ -272,26 +261,26 @@ std::vector<std::size_t> topIndices(const sVector& v, std::size_t k)
 //  What a weak unknown usually means, read from its value at the best iterate.
 std::string physicsOf(const Layout& L, std::size_t col, const sVector& x)
 {
-    const std::size_t main = L.N * L.block;
+    const std::size_t main = L.N * L.blockSize;
     if (col >= main) return "";
-    const std::size_t j = col / L.block, i = col % L.block;
+    const std::size_t j = col / L.blockSize, i = col % L.blockSize;
     if (i + 1 < L.n)
     {
         const double xv = x[col];
         if (xv < 1.0e-6)
-            return compName(L, i) + " is all but absent from " + stageWord(L, j)
+            return L.compName(i) + " is all but absent from " + L.stageWord(j)
                    + " (x = " + num(xv, 3) + "): its balance there has almost no"
                    " sensitivity, the signature of a near-pure stage or a trace component";
         if (xv > 1.0 - 1.0e-6)
-            return stageWord(L, j) + " is all but pure " + compName(L, i)
+            return L.stageWord(j) + " is all but pure " + L.compName(i)
                    + " (x = " + num(xv, 7) + "): the other fractions there barely register";
         return "";
     }
-    if (L.kind == Layout::Kind::fullMESH && i == L.n)
-        return x[col] < 1.0e-9 ? "the vapour leaving " + stageWord(L, j) + " has gone to zero"
+    if (L.kind == Layout::Kind::full && i == L.n)
+        return x[col] < 1.0e-9 ? "the vapour leaving " + L.stageWord(j) + " has gone to zero"
                                : "";
-    if (L.kind == Layout::Kind::fullMESH && i == L.n + 1)
-        return x[col] < 1.0e-9 ? "the liquid leaving " + stageWord(L, j) + " has gone to zero"
+    if (L.kind == Layout::Kind::full && i == L.n + 1)
+        return x[col] < 1.0e-9 ? "the liquid leaving " + L.stageWord(j) + " has gone to zero"
                                : "";
     return "";
 }
@@ -319,54 +308,6 @@ char letter(Cause c)
         case Cause::implementationFault:     return 'D';
         default:                             return '-';
     }
-}
-
-std::string equationName(const Layout& L, std::size_t row)
-{
-    const std::size_t main = L.N * L.block;
-    if (row >= main)
-    {
-        const std::size_t k = row - main;
-        if (L.kind == Layout::Kind::fullMESH && L.distillateUnknown && k == 0)
-            return "the overall material balance that fixes the distillate rate";
-        const std::size_t kr = k - ((L.kind == Layout::Kind::fullMESH && L.distillateUnknown) ? 1 : 0);
-        return "the chemical equilibrium of reaction " + std::to_string(kr + 1) + " (K_a)";
-    }
-    const std::size_t j = row / L.block, i = row % L.block;
-    if (i + 1 < L.n)
-        return "the material balance of " + compName(L, i) + " on " + stageWord(L, j);
-    if (i + 1 == L.n)
-        return "the summation sum(y) = 1 of " + stageWord(L, j) + " (its bubble point, which fixes the stage temperature)";
-    if (L.kind == Layout::Kind::fullMESH && i == L.n)
-        return j == 0 ? std::string("the vapour link of the top stage to the condenser, V1 = (R + 1) D")
-                      : "the total flow balance of " + stageWord(L, j);
-    if (L.kind == Layout::Kind::fullMESH && i == L.n + 1)
-    {
-        if (j == 0)       return L.partialCondenser ? std::string("the reflux (or boil-up) specification")
-                                                    : std::string("the energy balance of the condenser and top tray");
-        if (j + 1 == L.N) return "the bottoms-rate specification of " + stageWord(L, j);
-        return "the energy balance of " + stageWord(L, j);
-    }
-    return "an equation of " + stageWord(L, j);
-}
-
-std::string unknownName(const Layout& L, std::size_t col)
-{
-    const std::size_t main = L.N * L.block;
-    if (col >= main)
-    {
-        const std::size_t k = col - main;
-        if (L.kind == Layout::Kind::fullMESH && L.distillateUnknown && k == 0)
-            return "the distillate rate D";
-        const std::size_t kr = k - ((L.kind == Layout::Kind::fullMESH && L.distillateUnknown) ? 1 : 0);
-        return "the molar extent of reaction " + std::to_string(kr + 1);
-    }
-    const std::size_t j = col / L.block, i = col % L.block;
-    if (i + 1 < L.n) return "the mole fraction of " + compName(L, i) + " on " + stageWord(L, j);
-    if (i + 1 == L.n) return "the temperature of " + stageWord(L, j);
-    if (L.kind == Layout::Kind::fullMESH && i == L.n) return "the vapour flow leaving " + stageWord(L, j);
-    if (L.kind == Layout::Kind::fullMESH && i == L.n + 1) return "the liquid flow leaving " + stageWord(L, j);
-    return "an unknown of " + stageWord(L, j);
 }
 
 Verdict diagnose(const Facts& f, const Layout& L, const ResidualFn& residual, const sVector& x)

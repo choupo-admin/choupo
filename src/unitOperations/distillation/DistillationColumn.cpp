@@ -49,6 +49,7 @@ License
 #include "core/Constants.H"
 #include "ColumnTypedProperties.H"
 #include "ColumnDiagnosis.H"
+#include "ColumnLayout.H"
 #include "solver/NewtonRaphson.H"
 #include "thermo/electrolyte/ReactiveVLE.H"
 #include "solver/NewtonND.H"
@@ -1188,6 +1189,19 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     const std::size_t nDec = decant ? columnDecanter::nUnknowns(n) : 0;   // R, w, x_org, x_aq
     const std::size_t iDec = N * nv + nExtents;
     const std::size_t nU = iDec + nDec;
+    //  THE MAP OF THE UNKNOWNS AND ROWS (C566 S5, ColumnLayout.H): the CMO MESH's, and the
+    //  full MESH's, built once; the stage unpack/pack, the box and the names read them.
+    columnLayout::Layout cmoLay;
+    cmoLay.kind = columnLayout::Layout::Kind::cmo;
+    cmoLay.N = N;  cmoLay.n = n;  cmoLay.blockSize = nv;
+    cmoLay.nExtents = nExtents;  cmoLay.nDecanter = nDec;
+    cmoLay.partialCondenser = partialCond;
+    for (std::size_t j = 0; j < N; ++j) if (Ffeed[j] > 0.0) { cmoLay.feedStage = static_cast<int>(j); break; }
+    for (std::size_t i = 0; i < n; ++i) cmoLay.comp.push_back(thermo.comp(i).name());
+    columnLayout::Layout fullLay = cmoLay;
+    fullLay.kind = columnLayout::Layout::Kind::full;
+    fullLay.blockSize = n + 2;
+    fullLay.distillateUnknown = specBoil;
 
     //  EVERY MESH SOLVES ON DIMENSIONLESS BALANCES (DEV.md §5 A7, 2026-09-27;
     //  taken first for the kinetic column alone, then for every column).  A
@@ -1297,11 +1311,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
 
     // Pack/unpack u = [x_{0,0..n-2}, T_0, x_{1,...}, T_1,...].
     auto unpack = [&](const sVector& u, std::size_t j, sVector& xj, scalar& Tj) {
-        xj.assign(n, 0.0);
-        scalar s = 0.0;
-        for (std::size_t i = 0; i + 1 < n; ++i) { xj[i] = u[j*nv + i]; s += xj[i]; }
-        xj[n-1] = 1.0 - s;
-        Tj = u[j*nv + (n-1)];
+        cmoLay.unpackStage(u, j, xj, Tj);
     };
     //  A STATE WITH A NEGATIVE MOLE FRACTION IS NOT A STATE (C245 slice 2,
     //  kernel audit Rank 1/2).  The box of the Newton (below) keeps every
@@ -1787,10 +1797,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
 
     auto packSeed = [&](const sVector& Tp, const std::vector<sVector>& xp) {
         sVector u(nU, 0.0);
-        for (std::size_t j = 0; j < N; ++j) {
-            for (std::size_t i = 0; i + 1 < n; ++i) u[j*nv + i] = xp[j][i];
-            u[j*nv + (n-1)] = Tp[j];
-        }
+        for (std::size_t j = 0; j < N; ++j) cmoLay.packStage(u, j, xp[j], Tp[j]);
         if (decant) columnDecanter::pack(decSeed.layers, Rseed, u, iDec);
         return u;
     };
@@ -1903,33 +1910,8 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             tsMin = (tsMin > 0.0) ? std::min(tsMin, ts) : ts;
             tsMax = std::max(tsMax, ts);
         }
-        constexpr scalar inf = std::numeric_limits<scalar>::infinity();
-        opts.lower.assign(nU, -inf);
-        opts.upper.assign(nU,  inf);
-        opts.typX.assign(nU, 1.0);
-        for (std::size_t j = 0; j < N; ++j)
-        {
-            for (std::size_t i = 0; i + 1 < n; ++i)
-            {
-                opts.lower[j*nv + i] = 0.0;
-                opts.upper[j*nv + i] = 1.0;
-                opts.typX[j*nv + i]  = 0.1;
-            }
-            opts.typX[j*nv + (n-1)] = 300.0;
-            if (tsMax > 0.0)
-            {
-                opts.lower[j*nv + (n-1)] = std::min(0.5 * tsMin, 0.9 * Tseed[j]);
-                opts.upper[j*nv + (n-1)] = std::max(1.2 * tsMax, 1.1 * Tseed[j]);
-            }
-        }
-        for (std::size_t k = 0; k < nExtents; ++k) opts.typX[N*nv + k] = totFeed;
-        if (decant)
-        {
-            opts.lower[iDec] = 1.0e-6;  opts.typX[iDec] = std::max<scalar>(Rseed, 1.0);
-            opts.lower[iDec + 1] = 0.0; opts.upper[iDec + 1] = 1.0; opts.typX[iDec + 1] = 0.5;
-            for (std::size_t k = 2; k < nDec; ++k)
-            { opts.lower[iDec + k] = 0.0; opts.upper[iDec + k] = 1.0; opts.typX[iDec + k] = 0.1; }
-        }
+        cmoLay.box(opts.lower, opts.upper, tsMin, tsMax, Tseed);
+        cmoLay.typX(opts.typX, totFeed, Rseed);
         opts.globalisation = solver::Globalisation::armijo;
         //  The per-unknown step caps a case may declare (DEV.md 4c C246 (3)):
         //  `maxStepT` (K per stage temperature) and `maxStepX` (mole-fraction
@@ -3030,16 +3012,8 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     auto diagnoseFailure = [&](const std::function<sVector(const sVector&)>& Fn, const solver::NDResult& r,
                                bool full, bool distillateUnknown, bool seedFailed)
     {
-        columnDiagnosis::Layout lay;
-        lay.kind = full ? columnDiagnosis::Layout::Kind::fullMESH
-                        : columnDiagnosis::Layout::Kind::simultaneous;
-        lay.N = N;  lay.n = n;
-        lay.block = full ? n + 2 : n;
-        lay.nExtents = reactive ? nRx : 0;
+        columnDiagnosis::Layout lay = full ? fullLay : cmoLay;
         lay.distillateUnknown = full && distillateUnknown;
-        lay.partialCondenser = partialCond;
-        for (std::size_t j = 0; j < N; ++j) if (Ffeed[j] > 0.0) { lay.feedStage = static_cast<int>(j); break; }
-        for (std::size_t i = 0; i < n; ++i) lay.comp.push_back(thermo.comp(i).name());
         columnDiagnosis::Facts fa;
         fa.unit = dict->name();
         fa.model = full ? "fullMESH" : "simultaneous";
@@ -3472,6 +3446,9 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             try
             {
                 const sVector gF = residual2(r2.x);
+                //  The padded system's own map, read by name (ColumnLayout.H).
+                columnLayout::Layout padLay = (mvB == n) ? cmoLay : fullLay;
+                padLay.padded = true;
                 std::vector<std::size_t> idx(gF.size());
                 for (std::size_t k = 0; k < idx.size(); ++k) idx[k] = k;
                 std::sort(idx.begin(), idx.end(), [&](std::size_t a, std::size_t b) { return std::fabs(gF[a]) > std::fabs(gF[b]); });
@@ -3480,14 +3457,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                 {
                     const std::size_t k = idx[m];
                     std::ostringstream w;
-                    if (k >= N * bs) w << "decanter row " << (k - N * bs);
-                    else
-                    {
-                        const std::size_t jj = k / bs, kk = k % bs;
-                        w << "stage " << (jj + 1) << (kk + 1 < n ? " balance of " + thermo.comp(kk).name()
-                                                      : kk == n - 1 ? std::string(" bubble-point row")
-                                                      : kk < mvB ? std::string(" other row") : std::string(" split row"));
-                    }
+                    w << padLay.rowName(k);
                     std::cout << (m ? "; " : " ") << w.str() << " " << std::scientific << std::setprecision(2) << gF[k];
                 }
                 std::cout << std::defaultfloat << "\n";
@@ -3603,10 +3573,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         for (std::size_t j = 0; j < N; ++j) totDrawF += Udraw[j] + Wdraw[j];
         auto unpackF = [&](const sVector& w, std::size_t j, sVector& xj,
                            scalar& Tj, scalar& Vj, scalar& Lj) {
-            xj.assign(n, 0.0); scalar s = 0.0;
-            for (std::size_t i = 0; i + 1 < n; ++i) { xj[i] = w[j*mv+i]; s += xj[i]; }
-            xj[n-1] = 1.0 - s;
-            Tj = w[j*mv + (n-1)]; Vj = w[j*mv + n]; Lj = w[j*mv + n+1];
+            fullLay.unpackStage(w, j, xj, Tj, Vj, Lj);
         };
         //  EVERY ROW DIMENSIONLESS HERE TOO (DEV.md §5 A7, 2026-09-27).  The
         //  material rows (component, total, the reflux and bottoms specs) are
@@ -3932,29 +3899,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                 tsMin = (tsMin > 0.0) ? std::min(tsMin, ts) : ts;
                 tsMax = std::max(tsMax, ts);
             }
-            constexpr scalar inf = std::numeric_limits<scalar>::infinity();
-            optsF.lower.assign(mU, -inf);
-            optsF.upper.assign(mU,  inf);
-            for (std::size_t j = 0; j < N; ++j)
-            {
-                for (std::size_t i = 0; i + 1 < n; ++i)
-                { optsF.lower[j*mv + i] = 0.0; optsF.upper[j*mv + i] = 1.0; }
-                if (tsMax > 0.0)
-                {
-                    //  never so tight that the seed itself lies outside
-                    optsF.lower[j*mv + (n-1)] = std::min(0.5 * tsMin, 0.9 * T[j]);
-                    optsF.upper[j*mv + (n-1)] = std::max(1.2 * tsMax, 1.1 * T[j]);
-                }
-                optsF.lower[j*mv + n]   = 0.0;               // V_j
-                optsF.lower[j*mv + n+1] = 0.0;               // L_j
-            }
-            if (specBoil) optsF.lower[iD] = 0.0;
-            if (decant)
-            {
-                optsF.lower[iDecF] = 1.0e-6;
-                optsF.lower[iDecF + 1] = 0.0;  optsF.upper[iDecF + 1] = 1.0;
-                for (std::size_t k = 2; k < nDec; ++k) { optsF.lower[iDecF + k] = 0.0; optsF.upper[iDecF + k] = 1.0; }
-            }
+            fullLay.box(optsF.lower, optsF.upper, tsMin, tsMax, T);
             optsF.globalisation = solver::Globalisation::armijo;
             if (verbosity >= 2)
             {

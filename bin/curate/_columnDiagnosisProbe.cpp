@@ -48,8 +48,8 @@ namespace {
 Layout twoStage()
 {
     Layout L;
-    L.kind = Layout::Kind::simultaneous;
-    L.N = 2; L.n = 2; L.block = 2;
+    L.kind = Layout::Kind::cmo;
+    L.N = 2; L.n = 2; L.blockSize = 2;
     L.comp = {"benzene", "toluene"};
     L.feedStage = 0;
     return L;
@@ -160,7 +160,7 @@ int main()
     //  names are words, never rows
     {
         Layout F;
-        F.kind = Layout::Kind::fullMESH;  F.N = 5;  F.n = 3;  F.block = 5;  F.feedStage = 2;
+        F.kind = Layout::Kind::full;  F.N = 5;  F.n = 3;  F.blockSize = 5;  F.feedStage = 2;
         F.comp = {"methanol", "dimethylEther", "water"};
         std::cout << "nameEq " << equationName(F, 2 * 5 + 4) << "\n";
         std::cout << "nameEq " << equationName(F, 0 * 5 + 3) << "\n";

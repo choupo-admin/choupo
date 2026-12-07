@@ -136,7 +136,7 @@ def arm_probe(tmp):
     exe = tmp / "probe"
     r = subprocess.run([cxx, "-std=c++17", "-O1", "-D_GLIBCXX_ASSERTIONS",
                         "-I", str(ROOT / "src"), str(PROBE),
-                        str(SRC / "ColumnDiagnosis.cpp"), "-o", str(exe)],
+                        str(SRC / "ColumnDiagnosis.cpp"), str(SRC / "ColumnLayout.cpp"), "-o", str(exe)],
                        capture_output=True, text=True)
     if r.returncode != 0:
         fails.append("(a) the probe does not compile:\n" + r.stderr[-2000:])
