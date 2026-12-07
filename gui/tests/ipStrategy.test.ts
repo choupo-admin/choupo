@@ -49,8 +49,10 @@ import { MantineProvider } from "@mantine/core";
 import { describe, expect, it } from "vitest";
 
 import {
-  DEADLINES, EXERCISE, EXERCISE_COMPANY, IP_CHOICES, IP_LIMITS, IP_QUIZ,
-  IP_SOURCES, IP_STEPS, MEMBRANE_RECORDS, addMonths,
+  ASSUMED_LIFE_MONTHS, ASSUMED_PENDENCY_MONTHS, DEADLINES, EXERCISE, EXERCISE_COMPANY,
+  IP_CHOICES, IP_LIMITS, IP_OPENING, IP_QUIZ, IP_SOURCES, IP_STEPS, LMD_PER_GFD,
+  MEMBRANE_RECORDS, TERM_MONTHS, addMonths, exclusionMonths, impliedRejectionPercent,
+  permeatePpm, saltPassagePercent,
 } from "../src/ui/methods/ipStrategyLesson.js";
 import { IpStrategyTool } from "../src/ui/methods/IpStrategyTool.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
@@ -148,9 +150,9 @@ describe("ip-strategy: the Unified Patent Court (C260)", () => {
   const upc = IP_STEPS.find((s) => s.n === 12)!;
 
   it("is step 12, between the counter-moves and the armed peace", () => {
-    expect(upc.title).toMatch(/^The Unified Patent Court/);
-    expect(IP_STEPS.find((s) => s.n === 11)!.title).toMatch(/^Counter-moves/);
-    expect(IP_STEPS.find((s) => s.n === 13)!.title).toMatch(/^Armed peace/);
+    expect(upc.title).toBe("The Unified Patent Court");
+    expect(IP_STEPS.find((s) => s.n === 11)!.title).toMatch(/^Freedom to operate/);
+    expect(IP_STEPS.find((s) => s.n === 13)!.title).toMatch(/^Cross-licences, pools/);
     expect(IP_STEPS.map((s) => s.n)).toEqual(Array.from({ length: 22 }, (_, i) => i + 1));
   });
 
@@ -194,7 +196,7 @@ describe("ip-strategy: the Unified Patent Court (C260)", () => {
     expect(sourceRead("EPO UPC")).toContain("central revocation action");
     //  What stays national: prior use (Art. 28), enforcement procedure,
     //  states outside the court (EPC Art. 64(3)).
-    expect(b).toContain("(UPCA Arts. 28 and 32(1)(g); step 8)");
+    expect(b).toContain("(UPCA Arts. 28 and 32(1)(g); see ‘Prior-user rights and dated evidence’)");
     expect(b).toContain("(UPCA Art. 82(3))");
     expect(b).toContain("(EPC Art. 64(3))");
   });
@@ -223,7 +225,7 @@ describe("ip-strategy: the Unified Patent Court (C260)", () => {
     expect(step(2)).toContain("What it costs comes in three parts: the disclosure, the "
       + "money and the enforcement.  The disclosure is permanent");
     expect(step(2)).toContain("The money is the filing");
-    expect(step(2)).toContain("The enforcement is yours to carry");
+    expect(step(2)).toContain("The enforcement is borne by the owner");
     expect(step(2)).not.toContain("The costs are three.");
   });
 
@@ -231,7 +233,7 @@ describe("ip-strategy: the Unified Patent Court (C260)", () => {
     expect(step(8)).toContain("leaves infringement to national law (Art. 64(3)).  In "
       + "the states that take part in the Unified Patent Court, that changed on 1 June 2023");
     expect(step(8)).toContain("(UPCA Art. 32(1)(a))");
-    expect(step(8)).toContain("(UPCA Art. 83(1); step 12)");
+    expect(step(8)).toContain("(UPCA Art. 83(1); see ‘The Unified Patent Court’)");
     expect(step(8)).toMatch(/Rights based on prior use did not move with it/);
     expect(step(8)).toContain("(UPCA Art. 32(1)(g))");
     expect(step(8)).toContain("(UPCA Art. 28)");
@@ -240,7 +242,7 @@ describe("ip-strategy: the Unified Patent Court (C260)", () => {
   it("opens each part of the case study with a plain-language summary", () => {
     const heads: Record<number, string> = { 20: "The first.  On 29 November 1960",
       21: "The contract and the spin-off.  In 1976",
-      22: "Why history remembers the first -- this page's reading" };
+      22: "Why history remembers the first -- this chapter's reading" };
     for (const n of [20, 21, 22]) {
       const b = step(n);
       expect(b.startsWith("In brief.  "), `step ${n}`).toBe(true);
@@ -255,7 +257,7 @@ describe("ip-strategy: the Unified Patent Court (C260)", () => {
     }
     expect(step(20)).toContain("The first.  On 29 November 1960");
     expect(step(21)).toContain("The contract and the spin-off.  In 1976");
-    expect(step(22)).toContain("Why history remembers the first -- this page's reading");
+    expect(step(22)).toContain("Why history remembers the first -- this chapter's reading");
   });
 
 });
@@ -443,6 +445,94 @@ describe("ip-strategy: the reverse-osmosis case study", () => {
     const html = renderToStaticMarkup(createElement(MantineProvider, null,
       createElement(IpStrategyTool)));
     for (const r of MEMBRANE_RECORDS) expect(html).toContain(`data-membrane-record="${r.id}"`);
-    expect(html).toContain("Case study: the reverse-osmosis membrane");
+    expect(html).toContain("Reverse osmosis, part 1: the first membrane and the composite");
+  });
+});
+
+/*  THE HANDBOOK FORM (C535).  The chapter is drawn as a handbook chapter: no
+ *  prediction, no reader addressed, the filing clock first, worked examples
+ *  headed "Example n", problems with answers at the foot.  The simulator
+ *  evaluates no relation of this subject; the arithmetic is the chapter's. */
+describe("ip-strategy: the handbook chapter", () => {
+  const html = renderToStaticMarkup(createElement(MantineProvider, null,
+    createElement(IpStrategyTool)));
+  const text = html.replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'");
+
+  it("draws the filing clock before the first section's text, after the opening", () => {
+    const at = (needle: string): number => html.indexOf(needle);
+    expect(at(IP_OPENING.slice(0, 40))).toBeGreaterThan(-1);
+    expect(at('data-figure="filing-clock"')).toBeGreaterThan(at(IP_OPENING.slice(0, 40)));
+    expect(at('data-figure="filing-clock"')).toBeLessThan(at("Information and the protection of invention"));
+    expect(html).not.toContain("data-waits-for-prediction");
+  });
+
+  it("addresses no reader: no second person in any string of the chapter", () => {
+    const strings = [
+      IP_OPENING, ...prose.split("\n"),
+      ...MEMBRANE_RECORDS.flatMap((r) => Object.values(r)),
+      ...IP_SOURCES.flatMap((x) => [x.cite, x.read, x.note ?? ""]),
+    ].join("\n");
+    expect(strings).not.toMatch(/\b(you|your|yours|yourself)\b/i);
+    expect(text).not.toMatch(/\b(you|your|yours|yourself)\b/i);
+    //  The shared References block heads itself "What this page quotes": not this chapter's string.
+    expect(text.split("What this page quotes")[0]).not.toMatch(/\bthis page\b|\bthe page\b/i);
+  });
+
+  it("heads five worked examples and the problems", () => {
+    for (const n of [1, 2, 3, 4, 5]) expect(html, `Example ${n}`).toContain(`data-example="${n}"`);
+    expect(text).toContain("Problems");
+    expect(IP_QUIZ.length).toBe(12);
+    expect(IP_QUIZ.slice(0, 7).map((q) => q.id)).toEqual(["defensive-publication",
+      "catalyst-or-molecule", "process-not-working", "blocking-patents", "prior-use",
+      "where-the-line-is", "cadotte-title"]);
+  });
+
+  it("keeps the section another chapter links to, and the heading the references name", () => {
+    expect(IP_STEPS.find((s) => s.n === 2)!.title).toBe("What a patent buys, and what it costs");
+    expect(text).toContain("Sources: what was read in each, and where");
+  });
+
+  it("draws the three inventions as a table of routes, the supported route marked", () => {
+    for (const e of EXERCISE) for (const c of IP_CHOICES)
+      expect(html).toContain(`data-exercise-outcome="${e.id}-${c}"`);
+    expect(text).toContain("(supported)");
+  });
+});
+
+describe("ip-strategy: the chapter's arithmetic", () => {
+  it("period of exclusion: the earlier of term and life, less the pendency, never negative", () => {
+    expect(TERM_MONTHS).toBe(240);
+    expect(exclusionMonths(ASSUMED_PENDENCY_MONTHS, ASSUMED_LIFE_MONTHS)).toBe(132);
+    expect(exclusionMonths(48, 400)).toBe(192);
+    expect(exclusionMonths(48, 120)).toBe(72);
+    expect(exclusionMonths(48, 30)).toBe(0);
+  });
+  it("salt passage, permeate and implied rejection", () => {
+    expect(saltPassagePercent(99.5)).toBeCloseTo(0.5, 12);
+    expect(permeatePpm(3.5, 99.5)).toBeCloseTo(175, 9);
+    expect(permeatePpm(3.5, 99.3)).toBeCloseTo(245, 9);
+    //  The patent's own statement: 99 % against 98 % halves the dissolved solids.
+    expect(saltPassagePercent(98) / saltPassagePercent(99)).toBeCloseTo(2, 12);
+    expect(impliedRejectionPercent(5.25, 500)).toBeCloseTo(99.0476, 4);
+    expect(35.4 * LMD_PER_GFD).toBeCloseTo(1444.32, 6);
+  });
+});
+
+describe("ip-strategy: the numerical problems hold the answers they print", () => {
+  const q = (id: string) => IP_QUIZ.find((x) => x.id === id)!;
+  it("filing clock, PCT entry and exclusion period", () => {
+    expect(q("filing-clock").options[q("filing-clock").correct]).toBe(addMonths("2026-03-31", 18));
+    const pct = q("pct-entry").options[q("pct-entry").correct];
+    expect(pct).toBe(`${addMonths("2026-08-31", 30)} and ${addMonths("2026-08-31", 31)}`);
+    expect(q("exclusion-period").options[q("exclusion-period").correct])
+      .toBe(`${exclusionMonths(48, 120) / 12} years`);
+  });
+  it("salt content and the fall of the passage", () => {
+    expect(q("salt-passage").options[q("salt-passage").correct]).toBe(`${permeatePpm(3.5, 99.5).toFixed(0)} ppm`);
+    const fall = Math.round((1 - saltPassagePercent(99.5) / saltPassagePercent(99.3)) * 100);
+    expect(q("passage-ratio").options[q("passage-ratio").correct]).toBe(`${fall} %`);
+  });
+  it("varies the position of the right answer", () => {
+    expect(new Set(IP_QUIZ.slice(7).map((x) => x.correct)).size).toBeGreaterThanOrEqual(3);
   });
 });

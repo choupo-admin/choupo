@@ -31,15 +31,15 @@
   memory: the amount of Whittle's lapsed renewal fee and who declined to pay
   it; the outcome of the AstraZeneca appeal to the Court of Justice (only
   the General Court's 2010 judgment was read); and any statistic on how
-  often decoy filings are made (no source this page could check records
+  often decoy filings are made (no source this chapter could check records
   one).
 
   NO REAL COMPANY IS ACCUSED OF ANYTHING EXCEPT THROUGH A CITED DECISION OR
   OFFICIAL RECORD, and the historical cases are presented as CONTESTED where
   the scholarship contests them (the aircraft pool, Watt's patent).  Every
-  other company on the page is fictitious and says so.
+  other company on the chapter is fictitious and says so.
 
-  NOT LEGAL ADVICE, and the page says so at its top and in its limits.
+  NOT LEGAL ADVICE, and the chapter says so at its top and in its limits.
 
   REVISED 2026-11-09 (DEV.md 4c C260) after a reading by a patent
   professional: step 2 announces its three costs as one list; step 8 says
@@ -54,19 +54,15 @@
 import type { LessonLimit, LessonStep } from "./lessonStep.js";
 import type { QuizQuestion } from "./lessonQuiz.js";
 
-export const IP_NOT_ADVICE = "This page teaches how intellectual property "
-  + "is used in competition so that you can recognise it.  It is not legal "
-  + "advice: the law differs between countries and changes, and a real "
+export const IP_NOT_ADVICE = "This chapter describes how intellectual property is used in competition.  It is not legal advice: the law differs between countries and changes, and a real "
   + "decision about a real invention needs a qualified patent attorney or "
   + "lawyer for the countries that matter.";
 
 export const IP_STEPS: readonly LessonStep[] = [
   {
     n: 1,
-    title: "Competition is fought with information",
-    body: "Students often meet competition as a technical race: the better "
-      + "process wins.  Firms meet it as a contest over information, and "
-      + "intellectual property is one of its weapons.  A large survey of "
+    title: "Information and the protection of invention",
+    body: "Competition is often described as a technical race in which the better process wins.  Firms conduct it as a contest over information, and intellectual property is one of its instruments.  A large survey of "
       + "1,478 US manufacturing R&D labs found that firms protect the "
       + "profits of invention with patents, secrecy, lead time and "
       + "complementary manufacturing and marketing, and that patents were "
@@ -79,16 +75,13 @@ export const IP_STEPS: readonly LessonStep[] = [
       + "Two facts make it a contest of reading.  A European patent "
       + "application is published 18 months after its filing or priority "
       + "date (EPC Art. 93(1)), and an international application likewise "
-      + "(PCT Art. 21(2)(a)): whatever you file, your competitors will read, "
-      + "and what they file, you can read.  Everything on this page follows "
-      + "from that.",
+      + "(PCT Art. 21(2)(a)): whatever a firm files, its competitors can read, and what they file, it can read.  Everything in this chapter follows from that.",
   },
   {
     n: 2,
     title: "What a patent buys, and what it costs",
-    body: "A patent is a bargain with the public.  You disclose the "
-      + "invention fully enough for a skilled person to carry it out (EPC "
-      + "Art. 83), and in exchange you get the right to exclude others for "
+    body: "A patent is an exchange with the public.  The applicant discloses the invention fully enough for a skilled person to carry it out (EPC "
+      + "Art. 83), and in exchange obtains the right to exclude others for "
       + "20 years from the date of filing (EPC Art. 63(1); TRIPS Art. 33 "
       + "sets 20 years from filing as the minimum).  To be granted, an "
       + "invention must be new, involve an inventive step and be "
@@ -99,20 +92,16 @@ export const IP_STEPS: readonly LessonStep[] = [
       + "art (Art. 56).  The rights start when the grant is published "
       + "(Art. 64(1)); for a process patent they extend to the products "
       + "directly obtained by the process (Art. 64(2)); and infringement is "
-      + "decided under each country's national law (Art. 64(3); step 12 says "
-      + "what the Unified Patent Court changed).  That is what the patent "
+      + "decided under each country's national law (Art. 64(3); the section on the Unified Patent Court says what it changed).  That is what the patent "
       + "buys.  What it costs comes in three parts: the disclosure, the "
       + "money and the enforcement.  The disclosure is permanent: when the "
       + "patent ends, or if it is refused after publication, the teaching "
       + "stays public.  The money is the filing, translation and yearly "
-      + "renewal fees in every country you want covered, which this page "
-      + "does not quantify because fees change and differ.  The enforcement "
-      + "is yours to carry: a patent is a right to sue, worth what you can "
-      + "detect and afford to enforce.",
+      + "renewal fees in every country to be covered; this chapter does not quantify them because fees change and differ.  The enforcement is borne by the owner: a patent is a right to sue, worth what the owner can detect and afford to enforce.",
   },
   {
     n: 3,
-    title: "What a trade secret is, in law",
+    title: "Trade secrets",
     body: "In the European Union a trade secret is information that meets "
       + "three conditions together: it is secret, 'not ... generally known "
       + "among or readily accessible to persons within the circles that "
@@ -126,13 +115,10 @@ export const IP_STEPS: readonly LessonStep[] = [
       + "access control are what 'reasonable steps' looks like in practice, "
       + "and without them there is no secret to protect.  The law forbids "
       + "taking a secret by unauthorised access or copying, using it in "
-      + "breach of a confidentiality agreement, or using one you knew or "
-      + "ought to have known was taken unlawfully (Art. 4).  It allows "
+      + "breach of a confidentiality agreement, or using one that the user knew or ought to have known was taken unlawfully (Art. 4).  It allows "
       + "independent discovery and the 'observation, study, disassembly or "
       + "testing of a product' that was made available to the public or is "
-      + "lawfully in your possession, unless you are under a valid duty not "
-      + "to (Art. 3(1)(a)-(b); CPI Art. 315) -- so reverse engineering of a "
-      + "product you sell is lawful for whoever buys it, unless a contract "
+      + "lawfully in the possession of the person who tests it, unless that person is under a valid duty not to (Art. 3(1)(a)-(b); CPI Art. 315) -- so reverse engineering of a product that a firm sells is lawful for whoever buys it, unless a contract "
       + "binds them.  And it does not stop people leaving: nothing in the "
       + "directive restricts employees' use of 'experience and skills "
       + "honestly acquired in the normal course of their employment' (Art. "
@@ -141,14 +127,13 @@ export const IP_STEPS: readonly LessonStep[] = [
   },
   {
     n: 4,
-    title: "Patent or secret: the questions that decide",
+    title: "Criteria for choosing between patent and secret",
     body: "Five questions, asked of each invention.  (1) Can it be reverse-"
-      + "engineered from what you sell?  If the product reveals it, a secret "
+      + "engineered from what the firm sells?  If the product reveals it, a secret "
       + "will not hold, and worse: once a product is on the market it is "
       + "part of the state of the art (G 1/92; G 1/23, 2025, holds that a "
       + "marketed product is not excluded from the state of the art merely "
-      + "because its composition could not be reproduced), so selling first "
-      + "and filing later can destroy your own novelty.  (2) Can "
+      + "because its composition could not be reproduced), so that selling first and filing later can destroy the firm's own novelty.  (2) Can "
       + "infringement be detected?  A product on the market can be bought "
       + "and analysed; a process run inside someone else's plant usually "
       + "cannot be seen.  The law helps only part of the way: for a process "
@@ -160,42 +145,27 @@ export const IP_STEPS: readonly LessonStep[] = [
       + "twenty years of exclusion and loses its secrecy for nothing; one "
       + "that will last decades outlives the patent, after which the "
       + "disclosure hands it to everyone.  (4) What does filing cost across "
-      + "the markets that matter, and in which of them could you enforce?  "
-      + "(5) Can the secret survive staff turnover?  Know-how walks out with "
-      + "the people who carry it (step 3), so a secret held by many is "
+      + "the markets that matter, and in which of them could the owner enforce?  "
+      + "(5) Can the secret survive staff turnover?  Know-how leaves with the people who carry it (see ‘Trade secrets’), so a secret held by many is "
       + "weaker than one held by few.",
   },
   {
     n: 5,
-    title: "A catalyst recipe and a new molecule land on opposite sides",
-    body: "Apply the five questions to two inventions.  A catalyst recipe "
-      + "and its activation procedure, used in your own plant to make a "
-      + "commodity product: the product is the same as everyone else's, so "
+    title: "The criteria applied to two inventions",
+    body: "The five questions applied to two inventions.  A catalyst recipe and its activation procedure, used in the firm's own plant to make a commodity product: the product is the same as everyone else's, so "
       + "it reveals nothing; a competitor using the recipe in its own plant "
-      + "cannot be seen; the product is not new, so no presumption helps "
-      + "you; and a patent would publish the recipe at 18 months to the very "
-      + "people you cannot police.  It lands on secret -- provided you take "
-      + "the reasonable steps, keep dated records (step 8), and accept that "
-      + "a rival may find it independently.  A new molecule you sell: the "
-      + "first customer can analyse it; the moment it is on the market it "
-      + "is prior art, against you too; infringement is visible on any "
-      + "shelf; and its useful life often matches the term.  It lands on "
-      + "patent, filed before the product is shown to anyone.  The point is "
-      + "not the answer but the questions: change one fact -- a catalyst "
-      + "that is sold, as a product, to other plants -- and the catalyst "
-      + "moves toward the patent side, because now it is in a customer's "
-      + "hands to be analysed.",
+      + "cannot be seen; the product is not new, so no presumption helps the owner; and a patent would publish the recipe at 18 months to the very people the owner cannot police.  The criteria point to secrecy, provided the firm takes the reasonable steps, keeps dated records (see ‘Prior-user rights and dated evidence’), and accepts that a rival may find it independently.  A new molecule that the firm sells: the first customer can analyse it; the moment it is on the market it is prior art, against the firm too; infringement is visible on any "
+      + "shelf; and its useful life often matches the term.  The criteria point to a patent, filed before the product is shown to anyone.  What carries over is the set of questions, not the answer: when one fact changes -- the catalyst is sold, as a product, to other plants -- the catalyst moves toward the patent side, because it is then in a customer's hands to be analysed.",
   },
   {
     n: 6,
-    title: "Timing: the clock every filing starts",
+    title: "Filing dates and the term of a patent",
     body: "A first filing starts a clock that every later move is measured "
-      + "against.  For twelve months you may file in other countries and "
-      + "claim the first filing's date as your priority (EPC Art. 87(1); "
+      + "against.  For twelve months an applicant may file in other countries and claim the first filing's date as its priority (EPC Art. 87(1); "
       + "Paris Convention members and WTO members), so the priority year is "
       + "a year to decide where the invention is worth protecting.  At 18 "
       + "months the application is published (EPC Art. 93(1); PCT Art. "
-      + "21(2)(a)) and your competitors read it.  An international (PCT) "
+      + "21(2)(a)) and competitors can read it.  An international (PCT) "
       + "application defers the national filings, with their translations "
       + "and fees, to 30 months from the priority date (PCT Art. 22(1); "
       + "national law may allow longer, Art. 22(3)) -- 31 months for entry "
@@ -205,15 +175,14 @@ export const IP_STEPS: readonly LessonStep[] = [
       + "application is pending, keeps the earlier filing date (EPC Art. "
       + "76(1); Rule 36(1)), and so keeps claims open after competitors have "
       + "shown their hand.  The term runs from the filing date, not the "
-      + "grant: the exclusive period you actually enjoy is the time between "
-      + "grant and expiry, cut short again if the invention's commercial "
+      + "grant: the exclusive period actually enjoyed is the time between grant and expiry, cut short again if the invention's commercial "
       + "life ends first.",
     formula: String.raw`\begin{aligned}
 t_\mathrm{prio} &= t_1 + 12\ \text{months} &&\text{(last day to claim priority)}\\
 t_\mathrm{pub} &= t_1 + 18\ \text{months} &&\text{(publication: competitors read it)}\\
 t_\mathrm{PCT} &= t_1 + 30\ \text{months} &&\text{(national phase; 31 at the EPO)}\\
 t_\mathrm{exp} &= t_\mathrm{f} + 20\ \text{years} &&\text{(end of the term)}\\
-\Delta t_\mathrm{excl} &= \min\left(t_\mathrm{exp},\ t_\mathrm{end}\right) - t_\mathrm{g} &&\text{(exclusion you actually use)}
+\Delta t_\mathrm{excl} &= \max\left(0,\ \min\left(t_\mathrm{exp},\ t_\mathrm{end}\right) - t_\mathrm{g}\right) &&\text{(period of exclusion usable)}
 \end{aligned}`,
     where: [
       { sym: "t_\\mathrm{prio}", means: "the end of the priority year: the "
@@ -229,24 +198,26 @@ t_\mathrm{exp} &= t_\mathrm{f} + 20\ \text{years} &&\text{(end of the term)}\\
       { sym: "t_\\mathrm{exp}", means: "the date the patent expires" },
       { sym: "t_\\mathrm{f}", means: "the filing date of the application "
         + "the patent was granted on (EPC Art. 63(1))" },
-      { sym: "\\Delta t_\\mathrm{excl}", means: "the period of exclusion "
-        + "you can actually use" },
-      { sym: "t_\\mathrm{end}", means: "the end of the invention's "
-        + "commercial life -- your own estimate" },
+      { sym: "\\Delta t_\\mathrm{excl}", means: "the period of exclusion that can be used" },
+      { sym: "t_\\mathrm{end}", means: "the end of the invention's commercial life, an estimate made for the invention in question" },
       { sym: "t_\\mathrm{g}", means: "the date the mention of grant is "
         + "published, from which the rights run (EPC Art. 64(1))" },
     ],
-    note: "The calculator below applies these periods to a date you choose.  "
-      + "It is calendar arithmetic, not a docketing tool: real deadlines "
-      + "have rules for holidays, extensions and lost rights that are not "
-      + "modelled here.",
+    derivation: [
+      { step: "The term is counted from the filing date, not from the grant (EPC Art. 63(1)); the patent expires twenty years after the filing date \\(t_\\mathrm{f}\\).",
+        eq: String.raw`t_\mathrm{exp} = t_\mathrm{f} + 20\ \text{years}` },
+      { step: "The right to exclude exists from the publication of the mention of grant \\(t_\\mathrm{g}\\) (EPC Art. 64(1)) and is of use while the invention has commercial value, which ends at \\(t_\\mathrm{end}\\); the period of exclusion that can be used is bounded by the earlier of the two end dates.",
+        eq: String.raw`\Delta t_\mathrm{excl} = \min\left(t_\mathrm{exp},\ t_\mathrm{end}\right) - t_\mathrm{g}` },
+      { step: "When the patent is granted on the first filing, \\(t_\\mathrm{f} = t_1\\), and a commercial life longer than the term leaves the period of exclusion equal to the term less the pendency \\(t_\\mathrm{g} - t_1\\), the time the application takes to reach grant.",
+        eq: String.raw`\Delta t_\mathrm{excl} = 20\ \text{years} - \left(t_\mathrm{g} - t_1\right)` },
+      { step: "A commercial life that ends before the grant leaves no period of exclusion, so that the result is bounded below by zero, as in the formula above." },
+    ],
+    note: "The calculator above applies these periods to the date of a first filing.  It is calendar arithmetic, not a docketing tool: real deadlines follow rules for holidays, extensions and lost rights that this calculation leaves out.",
   },
   {
     n: 7,
-    title: "Defensive publication: destroying novelty, not proving priority",
-    body: "A common belief is that a firm publishes an idea in an obscure "
-      + "journal 'so that if someone patents it, it can prove it had it "
-      + "first'.  That is not how it works in Europe.  The state of the art "
+    title: "Defensive publication",
+    body: "It is sometimes supposed that a firm publishes an idea in an obscure journal 'so that if someone patents it, it can prove it had it first'.  The European Patent Convention works differently.  The state of the art "
       + "is everything made available to the public, by written or oral "
       + "description, by use or in any other way, before the filing date "
       + "(EPC Art. 54(2)); Portugal's Code says the same, 'dentro ou fora do "
@@ -259,9 +230,9 @@ t_\mathrm{exp} &= t_\mathrm{f} + 20\ \text{years} &&\text{(end of the term)}\\
       + "read it (Case Law of the Boards of Appeal I.C.3.1, citing T 444/88 "
       + "and T 381/87).  Venues exist for this purpose; Research Disclosure "
       + "describes itself as a defensive publication service that "
-      + "establishes an invention as prior art.  The catches: the secret "
+      + "establishes an invention as prior art.  Limitations: the secret "
       + "ends the day it is published, competitors may use the idea freely, "
-      + "and you lose your own right to patent it -- the EPC disregards an "
+      + "and the publisher loses its own right to patent it -- the EPC disregards an "
       + "earlier disclosure only in two narrow cases, an evident abuse in "
       + "relation to the applicant and display at an officially recognised "
       + "international exhibition, within six months before filing (Art. "
@@ -272,22 +243,18 @@ t_\mathrm{exp} &= t_\mathrm{f} + 20\ \text{years} &&\text{(end of the term)}\\
   },
   {
     n: 8,
-    title: "Keeping the secret and staying safe: prior use and dated evidence",
+    title: "Prior-user rights and dated evidence",
     body: "The fear behind keeping a process secret is that a rival "
-      + "discovers it independently, patents it, and then forbids you to "
-      + "use your own process.  Some countries answer that fear with a "
+      + "discovers it independently, patents it, and then forbids the first user to use its own process.  Some countries answer that fear with a "
       + "prior-user right.  In Portugal, a patent cannot be enforced against "
       + "someone who, in good faith and by their own means, already knew the "
       + "invention and was using it, or making 'effective and serious "
       + "preparations' to use it, in the national territory before the "
-      + "patent's filing or priority date (CPI Art. 105(1)).  The catches "
-      + "are in the same article: it does not apply if the knowledge came "
+      + "patent's filing or priority date (CPI Art. 105(1)).  The limitations are in the same article: it does not apply if the knowledge came "
       + "from unlawful acts against the patent owner (105(2)); the burden of "
-      + "proof is on whoever invokes it (105(3)); it lets you continue only "
-      + "to the extent of your earlier knowledge, for your own business, and "
+      + "proof is on whoever invokes it (105(3)); it lets the user continue only to the extent of its earlier knowledge, for its own business, and "
       + "it can be transferred only together with that business (105(5)); "
-      + "and it is national -- it protects your Portuguese plant, not your "
-      + "plant abroad.  Other laws differ: the United States has a prior-"
+      + "and it is national -- it protects a Portuguese plant, not a plant abroad.  Other laws differ: the United States has a prior-"
       + "commercial-use defence that requires commercial use at least one "
       + "year before the patent's effective filing date (35 USC 273(a)).  "
       + "Prior-user rights vary by jurisdiction, and the European Patent "
@@ -298,71 +265,60 @@ t_\mathrm{exp} &= t_\mathrm{f} + 20\ \text{years} &&\text{(end of the term)}\\
       + "(UPCA Art. 32(1)(a)), which applies the rights the Agreement itself "
       + "defines (UPCA Arts. 25 and 26); during a transitional period an "
       + "action on a European patent may still go to a national court (UPCA "
-      + "Art. 83(1); step 12).  Rights based on prior use did not move with "
+      + "Art. 83(1); see ‘The Unified Patent Court’).  Rights based on prior use did not move with "
       + "it.  The court hears actions on them (UPCA Art. 32(1)(g)), but a "
       + "prior user has, in each participating state, the same right that "
       + "state's own law would give against a national patent (UPCA Art. "
       + "28) -- in Portugal the right of CPI Art. 105, and in Portugal "
       + "only.  "
-      + "Because the burden is yours, the evidence is the asset: dated "
+      + "Because the burden is on the prior user, the evidence is the asset: dated "
       + "records made at the time.  France's INPI offers the e-Soleau, a "
       + "deposit that proves a document existed on a date, kept for five "
       + "years and extendable -- evidence of a date, not an intellectual "
       + "property right (INPI); the Benelux office offers a similar "
       + "dated deposit, the i-DEPOT.  Signed and witnessed laboratory "
-      + "notebooks and trusted timestamps serve the same purpose.  The "
-      + "catch: a dated document proves the date of a document, not that "
-      + "you were using the invention, which is what the Portuguese right "
-      + "requires.  A further tactic is to split the know-how: supply a "
+      + "notebooks and trusted timestamps serve the same purpose.  Limitation: a dated document proves the date of a document, not that the invention was in use, which is what the Portuguese right requires.  A further tactic is to split the know-how: supply a "
       + "catalyst as a black box, or divide a process among suppliers so "
       + "that no one sees the whole.  The law fits it: a secret can lie in "
       + "the 'precise configuration and assembly of its components' (Directive "
-      + "Art. 2(1)(a)).  The catch: every partner who holds a piece must "
+      + "Art. 2(1)(a)).  Limitation: every partner who holds a piece must "
       + "itself be bound and must take its own reasonable steps.",
   },
   {
     n: 9,
-    title: "Patents as weapons: blocking, fencing, thickets and decoys",
+    title: "Blocking, fencing, thickets and decoys",
     body: "Once filings are read, a patent is also a move in a game.  "
-      + "Blocking and fencing: patenting not only your chosen route but the "
-      + "nearby alternatives, so a rival cannot design around you -- the "
-      + "survey of step 1 found this is how firms in discrete-product "
+      + "Blocking and fencing: patenting not only the chosen route but the "
+      + "nearby alternatives, so that a rival cannot design around the filer -- the "
+      + "survey cited under ‘Information and the protection of invention’ found this is how firms in discrete-product "
       + "industries such as chemicals use patents, 'to block the development "
-      + "of substitutes'.  The catch: every fence post is paid for in every "
-      + "country, and each one publishes what you know.  Thickets: a dense "
+      + "of substitutes'.  Limitation: every fence post is paid for in every "
+      + "country, and each one publishes what the filer knows.  Thickets: a dense "
       + "web of overlapping rights that anyone must license from several "
-      + "owners before making a product (Shapiro, 2001).  The catch: a "
-      + "thicket also traps its owners, who then need each other's licences "
-      + "(step 13).  Decoys: an application is published at 18 months "
+      + "owners before making a product (Shapiro, 2001).  Limitation: a thicket also constrains its owners, who then need each other's licences (see ‘Cross-licences, pools, standard-essential patents and assertion entities’).  Decoys: an application is published at 18 months "
       + "whether or not its owner pursues it (EPC Art. 93), so a filing on "
       + "a route the filer has already abandoned can send a careful reader "
-      + "the wrong way.  How often this is done is not recorded in any "
-      + "source this page could check; treat it as a possibility every "
-      + "reader of filings must allow for, not as a documented practice of "
-      + "any firm.  The catch: the decoy is published prior art too, and it "
+      + "the wrong way.  No source checked for this chapter records how often this is done; it is a possibility that every reader of filings must allow for, not a documented practice of any firm.  Limitation: the decoy is published prior art too, and it "
       + "can be read for what it reveals about what the filer was "
-      + "exploring.  The counter to all three is the same: read the claims, "
-      + "check their legal status, and ask what the filer would gain if you "
-      + "believed them (step 11).",
+      + "exploring.  The counter to all three is the same: reading the claims, checking their legal status and asking what the filer would gain if the claims were believed (see ‘Freedom to operate, third-party observations and opposition’).",
   },
   {
     n: 10,
-    title: "Keeping a family alive: divisionals, continuations, evergreening, utility models",
+    title: "Divisionals, continuations, evergreening and utility models",
     body: "Divisionals (Europe) and continuations (United States) let an "
       + "applicant file new claims on matter already disclosed, keeping the "
       + "earlier filing date: a European divisional may be filed while the "
       + "earlier application is pending (EPC Art. 76(1); Rule 36(1)), and a "
       + "US continuing application filed before the earlier one is patented "
       + "or abandoned has the earlier date (35 USC 120).  The effect is that "
-      + "claims can still be shaped after competitors have launched.  The "
-      + "catch: nothing new can be added -- a divisional may not extend "
+      + "claims can still be shaped after competitors have launched.  Limitation: nothing new can be added -- a divisional may not extend "
       + "beyond the earlier application as filed (Art. 76(1)), and every "
       + "member costs fees.  Evergreening: later patents on new forms, "
       + "formulations or uses of a product whose first patent is expiring.  "
       + "The law permits some of this on its merits -- for example a known "
       + "substance may be patented for a new medical use (EPC Art. 54(4)-"
       + "(5)), and some countries extend protection for products that "
-      + "needed a marketing authorisation (Art. 63(2)(b)).  The catch: each "
+      + "needed a marketing authorisation (Art. 63(2)(b)).  Limitation: each "
       + "later patent must itself be new and inventive and covers only what "
       + "it claims; the original product falls free when the first patent "
       + "expires.  Utility models: a cheaper, faster right for 'minor' "
@@ -371,15 +327,13 @@ t_\mathrm{exp} &= t_\mathrm{f} + 20\ \text{years} &&\text{(end of the term)}\\
       + "vary from country to country (WIPO).  In Portugal "
       + "a utility model lasts six years, extendable twice by two years to "
       + "at most ten (CPI Art. 142), and it may claim an inventive step on a "
-      + "'practical or technical advantage' alone (Art. 122(2)(b)) -- but a "
-      + "chemical engineer should read the exclusions first: it is not "
-      + "available for chemical substances or compositions as such, chemical "
+      + "'practical or technical advantage' alone (Art. 122(2)(b)) -- but the exclusions matter most to a chemical engineer: it is unavailable for chemical substances or compositions as such, chemical "
       + "processes, pharmaceutical substances and processes, or food products "
       + "and their processes (Art. 121(1)(c)-(e)).",
   },
   {
     n: 11,
-    title: "Counter-moves: reading, observing, opposing",
+    title: "Freedom to operate, third-party observations and opposition",
     body: "Freedom to operate.  Before launching a product or a process, "
       + "search for patents and applications that may cover it and are "
       + "still in force; such a search is country-specific and needs an "
@@ -400,12 +354,11 @@ t_\mathrm{exp} &= t_\mathrm{f} + 20\ \text{years} &&\text{(end of the term)}\\
       + "process (G 3/97 and G 4/97).  After the nine months the attack is "
       + "national, one country at a time (Art. 138), or before the Unified "
       + "Patent Court in the states that take part, Portugal among them "
-      + "(EPO; step 12).  The catch of every counter-move: it tells the patentee you "
-      + "care, and an opposition lets the patentee amend into a narrower "
+      + "(EPO; see ‘The Unified Patent Court’).  Limitation of every counter-move: it tells the patentee that the challenger is interested, and an opposition lets the patentee amend into a narrower "
       + "patent that has now survived a challenge (Art. 101(3)).",
   },
   //  THE UNIFIED PATENT COURT (DEV.md 4c C260, 2026-11-09).  Added after a
-  //  reader who examines patents found the page silent on it -- "an essential
+  //  reader who examines patents found the chapter silent on it -- "an essential
   //  aspect of any piece on patent litigation under the EPC".  Every
   //  statement was read on 2026-11-09 in the Agreement as published in OJ C
   //  175 (the court's own copy), in Regulation (EU) No 1257/2012 (the EPO's
@@ -420,9 +373,8 @@ t_\mathrm{exp} &= t_\mathrm{f} + 20\ \text{years} &&\text{(end of the term)}\\
   //  caseload.
   {
     n: 12,
-    title: "The Unified Patent Court: one action, many countries",
-    body: "Step 11 named this court in passing; it changes the map of every "
-      + "move on this page, so it has a step of its own.  When.  The "
+    title: "The Unified Patent Court",
+    body: "The court changes the map of every move described in this chapter.  When.  The "
       + "Agreement on a Unified Patent Court entered into force on 1 June "
       + "2023, the day the Unitary Patent system was launched (EPO).  "
       + "Eighteen EU states are bound by it, Portugal among them (EPO).  "
@@ -492,7 +444,7 @@ t_\mathrm{exp} &= t_\mathrm{f} + 20\ \text{years} &&\text{(end of the term)}\\
       + "states at once, at any time in its life and without having opposed "
       + "it at the EPO (UPCA Art. 33(8); EPO), on the grounds the EPC allows "
       + "and no others (UPCA Art. 65(2)).  It is a central attack beside the "
-      + "nine-month opposition of step 11, not instead of it: the court may "
+      + "nine-month opposition, not instead of it: the court may "
       + "stay its proceedings when a rapid decision of the EPO may be "
       + "expected (UPCA Art. 33(10)).  So the owner weighs single-action "
       + "enforcement against central revocation risk.  While the "
@@ -502,15 +454,14 @@ t_\mathrm{exp} &= t_\mathrm{f} + 20\ \text{years} &&\text{(end of the term)}\\
       + "Patent has no such choice.  What stays national.  National patents "
       + "and the actions the court does not hold (UPCA Art. 32(2)); the "
       + "prior-user right, which each participating state's own law defines "
-      + "even when the court hears the action (UPCA Arts. 28 and 32(1)(g); "
-      + "step 8); the procedure for enforcing a decision, governed by the "
+      + "even when the court hears the action (UPCA Arts. 28 and 32(1)(g); see ‘Prior-user rights and dated evidence’); the procedure for enforcing a decision, governed by the "
       + "law of the state where it is enforced (UPCA Art. 82(3)); and, for a "
       + "European patent, every EPC state that is not in the court, where "
       + "infringement stays with national law (EPC Art. 64(3)).",
   },
   {
     n: 13,
-    title: "Armed peace: cross-licences, pools, standards and the assertion business",
+    title: "Cross-licences, pools, standard-essential patents and assertion entities",
     body: "Firms that block each other usually settle.  A cross-licence "
       + "lets each use the other's patents; a patent pool gathers many "
       + "owners' patents into one package licence.  Both help firms through "
@@ -528,16 +479,13 @@ t_\mathrm{exp} &= t_\mathrm{f} + 20\ \text{years} &&\text{(end of the term)}\\
       + "acquire patents from others and earn revenue by asserting them "
       + "against makers of products; the US Federal Trade Commission's 2016 "
       + "study distinguished portfolio PAEs, which license broadly, from "
-      + "litigation PAEs, which typically sue first (FTC, 2016).  The "
-      + "catch for a manufacturer: an entity that makes nothing infringes "
-      + "none of your patents, so it cannot be counter-sued and a "
+      + "litigation PAEs, which typically sue first (FTC, 2016).  Limitation for a manufacturer: an entity that makes nothing infringes none of the manufacturer's patents, so it cannot be counter-sued and a "
       + "cross-licence offers it nothing it needs.",
   },
   {
     n: 14,
-    title: "Who owns what an employee invents",
-    body: "Before you choose between patent and secret, know whose choice "
-      + "it is.  The EPC leaves the right to a patent for an employee's "
+    title: "Employee inventions",
+    body: "Before a choice between patent and secret, the question is whose choice it is.  The EPC leaves the right to a patent for an employee's "
       + "invention to the law of the state where the employee is mainly "
       + "employed (Art. 60(1)).  In Portugal, an invention made in executing "
       + "an employment contract that foresees inventive activity belongs to "
@@ -550,14 +498,12 @@ t_\mathrm{exp} &= t_\mathrm{f} + 20\ \text{years} &&\text{(end of the term)}\\
       + "the option (Art. 58(3)).  An invention for which a patent is "
       + "applied in the year after the inventor leaves is deemed made during "
       + "the employment (Art. 58(5)), and the inventor's rights cannot be "
-      + "waived in advance (Art. 58(9)).  Rules differ elsewhere; read your "
-      + "own contract and your country's law.",
+      + "waived in advance (Art. 58(9)).  Rules differ elsewhere, and the employment contract and the law of the employee's country govern.",
   },
   {
     n: 15,
-    title: "The limits: where strategy becomes unlawful",
-    body: "Everything above is lawful when done honestly.  These are the "
-      + "lines, stated so that you can recognise them, not as a manual.  "
+    title: "Unlawful conduct in the use of patents",
+    body: "Everything above is lawful when done honestly.  The limits follow, stated so that they can be recognised, not as a manual.  "
       + "Sham litigation.  In US antitrust law, a lawsuit loses its immunity "
       + "as a 'sham' if it is objectively baseless -- no reasonable litigant "
       + "could realistically expect success on the merits -- and it conceals "
@@ -570,24 +516,22 @@ t_\mathrm{exp} &= t_\mathrm{f} + 20\ \text{years} &&\text{(end of the term)}\\
       + "extended protection it was not entitled to (AstraZeneca v "
       + "Commission, T-321/05, 2010); and seeking an injunction on a "
       + "standard-essential patent without the FRAND procedure can be an "
-      + "abuse (Huawei v ZTE, step 13).  Inequitable conduct.  In the United "
+      + "abuse (Huawei v ZTE, see ‘Cross-licences, pools, standard-essential patents and assertion entities’).  Inequitable conduct.  In the United "
       + "States, a patent can be held unenforceable if the applicant, with "
       + "specific intent to deceive the patent office, withheld information "
       + "that was 'but-for' material to the grant (Therasense v. Becton, "
       + "Dickinson, 649 F.3d 1276, Fed. Cir. 2011, en banc).  "
       + "Misappropriation of trade secrets.  Acquiring a rival's secret by "
       + "unauthorised access or copying, using it in breach of a "
-      + "confidentiality agreement, or using one you knew or ought to have "
-      + "known was taken unlawfully is unlawful (Directive 2016/943 Art. 4; "
+      + "confidentiality agreement, or using one known, or that ought to have been known, to have been taken unlawfully is unlawful (Directive 2016/943 Art. 4; "
       + "CPI Art. 314) -- hiring a rival's engineer is lawful, having them "
       + "bring the rival's files is not.  The tests, sanctions and remedies "
       + "vary by jurisdiction.",
   },
   {
     n: 16,
-    title: "Worked case: the process patent whose recipe does not work",
-    body: "The question: a patent protects a process; you follow its recipe "
-      + "and it does not work.  Can you have the patent invalidated?  "
+    title: "Insufficiency of disclosure: a process patent whose recipe fails",
+    body: "Question: a patent protects a process, and its recipe, followed as written, does not work.  Can the patent be invalidated?  "
       + "The ground is insufficiency of disclosure.  The patent must "
       + "disclose the invention clearly and completely enough for a skilled "
       + "person to carry it out (EPC Art. 83); that is a ground of opposition "
@@ -623,8 +567,7 @@ t_\mathrm{exp} &= t_\mathrm{f} + 20\ \text{years} &&\text{(end of the term)}\\
       + "effect is itself a feature of the claim, whether it is achieved is "
       + "a question of sufficiency: the Enlarged Board said so of a "
       + "therapeutic effect in a medical-use claim (G 2/21, Reasons 74), "
-      + "and a claimed minimum yield or purity is, on this page's reading, "
-      + "the same kind of feature.  Where "
+      + "and a claimed minimum yield or purity is, in this chapter's reading, the same kind of feature.  Where "
       + "the yield is only promised in the description, the process as "
       + "claimed may still be carried out, and the attack moves to "
       + "inventive step: claims covering embodiments that do not achieve "
@@ -635,25 +578,23 @@ t_\mathrm{exp} &= t_\mathrm{f} + 20\ \text{years} &&\text{(end of the term)}\\
       + "technical teaching and embodied by the same invention (G 2/21, "
       + "headnote II).  If only part of the claims fails, the patent is "
       + "limited, not revoked (EPC Art. 101(3), 138(2)-(3); CPI Art. 115).  "
-      + "The practical point, this page's reading rather than a rule: a "
+      + "The practical point, which is this chapter's reading rather than a rule: a "
       + "process patent that does not work rarely stops anyone from "
       + "operating, but it still deters (someone must assess it), it still "
-      + "misleads a reader (step 9), and a challenge costs money.  So it is "
+      + "misleads a reader (see ‘Blocking, fencing, thickets and decoys’), and a challenge costs money.  So it is "
       + "usually attacked when it bites -- in opposition while the nine "
       + "months are open, or when its owner asserts it; how a validity "
       + "challenge joins an infringement case varies by jurisdiction.",
   },
   {
     n: 17,
-    title: "Worked case: the turbine whose blades melt",
-    body: "Imagine a patent on an aircraft gas turbine.  Built as described, "
-      + "its blades melt.  Another firm adds cooled blades and the turbine "
-      + "works.  Does the first patent survive?  "
+    title: "Dependent patents: an improvement on a patented turbine",
+    body: "The case is a patent on an aircraft gas turbine whose blades, built as described, melt, and a second firm that adds cooled blades so that the turbine works.  The question is whether the first patent survives.  "
       + "(1) The office does not build the invention.  It examines on paper "
       + "-- novelty, inventive step, industrial application, disclosure -- "
       + "so a patent that does not work in practice can be granted, and "
       + "once granted it is presumed valid until challenged (T 1076/21).  "
-      + "(2) It is open to revocation for insufficiency (step 16), but the "
+      + "(2) It is open to revocation for insufficiency (see ‘Insufficiency of disclosure: a process patent whose recipe fails’), but the "
       + "test is whether the skilled person could carry it out, and that "
       + "person brings the common general knowledge; the description need "
       + "not give 'well-known ancillary features' (Guidelines F-III 1).  If "
@@ -691,7 +632,7 @@ t_\mathrm{exp} &= t_\mathrm{f} + 20\ \text{years} &&\text{(end of the term)}\\
   },
   {
     n: 18,
-    title: "Worked case: Whittle's turbojet patent",
+    title: "Whittle's turbojet patent",
     body: "The turbine is not only a thought experiment.  Frank Whittle "
       + "applied for his first turbojet patent, British application "
       + "347,206, on 16 January 1930 (Whittle, 1945; Starr, 2019).  The "
@@ -701,14 +642,13 @@ t_\mathrm{exp} &= t_\mathrm{f} + 20\ \text{years} &&\text{(end of the term)}\\
       + "'to lapse "
       + "through failure to pay the renewal fee' by 1935 (Whittle, 1945).  "
       + "(The amount of the fee and who declined to pay it are often told; "
-      + "this page could not verify them in a primary source and leaves "
-      + "them out.)  Had he kept it, could a rival have had it revoked "
+      + "they could not be verified in a primary source for this chapter and are left out.)  Had he kept it, could a rival have had it revoked "
       + "because 'the turbine would melt'?  "
       + "Sufficiency is judged at the filing date: the invention must be "
       + "sufficiently disclosed as from the effective date of filing, to a "
       + "skilled person with that date's common general knowledge (Case Law "
       + "II.C.4.1, stated for the EPC).  So the question is about 1930.  "
-      + "'impossible' is false: Whittle's experimental engine ran under its "
+      + "The charge that it was 'impossible' fails on the record: Whittle's experimental engine ran under its "
       + "own power from 12 April 1937 (Whittle, 1945); the Gloster-Whittle "
       + "E.28/39 made its first official flight on 15 May 1941 (Science "
       + "Museum Group); and the production turbojet NACA modified for its "
@@ -720,18 +660,18 @@ t_\mathrm{exp} &= t_\mathrm{f} + 20\ \text{years} &&\text{(end of the term)}\\
       + "patent must teach how to carry out the invention, not deliver an "
       + "optimised product -- a single example may suffice (Guidelines "
       + "F-III 1).  Where that line falls is the contested question, and "
-      + "this page gives no verdict.  The law then was not today's: the "
+      + "this chapter gives no verdict.  The law then was not today's: the "
       + "Patents and Designs Act 1907 made available as revocation grounds "
       + "those of the old writ of scire facias and those of the Act itself "
       + "(s. 25(2)); the Patents Act 1949 listed inutility -- the invention "
       + "'is not useful' (s. 32(1)(g)) -- beside insufficient description "
       + "(s. 32(1)(h)); the Patents Act 1977 has no inutility ground "
       + "(s. 72(1)).  How a court of the 1930s would have applied the "
-      + "grounds of its day to Whittle's patent, this page has not verified.",
+      + "grounds of its day to Whittle's patent, has not been verified for this chapter.",
   },
   {
     n: 19,
-    title: "History: the Wright brothers, Curtiss and the 1917 pool; Watt and high-pressure steam",
+    title: "The Wright patents and Watt's patent",
     body: "The Wright brothers.  Their US patent 821,393, filed 23 March "
       + "1903 and granted 22 May 1906 (Wright Co. v. Herring-Curtiss Co., "
       + "204 F. 597, W.D.N.Y. 1913), described wing warping for lateral "
@@ -750,15 +690,13 @@ t_\mathrm{exp} &= t_\mathrm{f} + 20\ \text{years} &&\text{(end of the term)}\\
       + "and Howells (2015) argue that manufacturers faced no patent "
       + "barrier in the government-dominated market, that the 'hold-up' was "
       + "a story officials used to win condemnation powers, and that the "
-      + "pool was imposed to depress royalties.  Read both before you cite "
-      + "either.  Watt.  James Watt's 1769 steam-engine patent was extended "
+      + "pool was imposed to depress royalties.  Both accounts need to be read before either is cited.  Watt.  James Watt's 1769 steam-engine patent was extended "
       + "by Act of Parliament in 1775 to 1800; Boldrin and Levine (2008) "
       + "argue that it held back high-pressure steam until it expired.  "
       + "Selgin and Turner (2011) dispute it: high-pressure steam did come "
       + "after 1800, but for other reasons, including the belief that "
       + "high-pressure engines were too dangerous -- and Watt's monopoly may "
-      + "have spurred Trevithick to invent around it.  The lesson is not "
-      + "which side is right, but that 'a patent held back an industry' is "
+      + "have spurred Trevithick to invent around it.  The point is not which side is right but that 'a patent held back an industry' is "
       + "a claim about history that needs evidence like any other.",
   },
   //  THE REVERSE-OSMOSIS MEMBRANE (DEV.md 4c C140, fourth addendum, Vitor
@@ -771,7 +709,7 @@ t_\mathrm{exp} &= t_\mathrm{f} + 20\ \text{years} &&\text{(end of the term)}\\
   //  ones before any is written here (DEV.md 4c C140).
   {
     n: 20,
-    title: "Case study, part 1: the first membrane and the composite that followed",
+    title: "Reverse osmosis, part 1: the first membrane and the composite",
     body: "In brief.  Reverse osmosis makes fresh water by pushing salt water "
       + "under high pressure through a film that lets water pass and holds "
       + "most of the salt back.  This part tells how the first such film was "
@@ -838,7 +776,7 @@ t_\mathrm{exp} &= t_\mathrm{f} + 20\ \text{years} &&\text{(end of the term)}\\
   },
   {
     n: 21,
-    title: "Case study, part 2: FilmTec, Allied-Signal and Hydranautics in the Federal Circuit",
+    title: "Reverse osmosis, part 2: title in the Federal Circuit",
     body: "In brief.  The 1978 film was first made in a laboratory working "
       + "under a US government research contract; its inventor then moved to "
       + "FilmTec, a new company started by staff of that laboratory, which "
@@ -874,7 +812,7 @@ t_\mathrm{exp} &= t_\mathrm{f} + 20\ \text{years} &&\text{(end of the term)}\\
       + "February 1979 and assigned it to FilmTec (US 4,277,344, face; 939 "
       + "F.2d at 1569), and FilmTec filed a European application on 21 "
       + "February 1980 claiming that US date -- one day inside the priority "
-      + "year of step 6 (EP 0 015 149).  "
+      + "year (EP 0 015 149).  "
       + "What each patent protected.  Every claim of Loeb and Sourirajan's "
       + "two patents is a method of preparing the membrane (US 3,133,132, "
       + "claims 1-20; US 3,133,137, claims 1-6).  Cadotte's claims the "
@@ -884,7 +822,7 @@ t_\mathrm{exp} &= t_\mathrm{f} + 20\ \text{years} &&\text{(end of the term)}\\
       + "performance -- as well as its use and its preparation (US "
       + "4,277,344, claims 1, 6, 9 and 10).  A claim drawn on the reactants "
       + "reaches anyone who makes that layer by any route, and a membrane on "
-      + "the market can be bought and analysed (step 4).  FilmTec sued "
+      + "the market can be bought and analysed (see ‘Criteria for choosing between patent and secret’).  FilmTec sued "
       + "Allied-Signal and UOP in April 1988 and Hydranautics in May 1990 "
       + "(67 F.3d at 934); the district court found Allied's TFCL membrane "
       + "a literal infringement of claims 6 and 7 (939 F.2d at 1570), and "
@@ -926,10 +864,10 @@ t_\mathrm{exp} &= t_\mathrm{f} + 20\ \text{years} &&\text{(end of the term)}\\
       + "losses under the injunction (67 F.3d at 935).  In the Federal "
       + "Circuit both failed (a separate antitrust action, dismissed by the "
       + "district court, was then on appeal to the Ninth Circuit, 67 F.3d at "
-      + "935; that court's decision this page has not read).  The "
+      + "935; that court's decision has not been read for this chapter).  The "
       + "suit was not 'objectively baseless' -- 'precisely what Cadotte "
       + "invented, and when' were genuine issues -- so it was not a sham "
-      + "under the test of step 15 (67 F.3d at 936-38); and restitution was "
+      + "under the test described under ‘Unlawful conduct in the use of patents’ (67 F.3d at 936-38); and restitution was "
       + "refused, although the court said that FilmTec 'never possessed any "
       + "rights in the ’344 patent that were enforceable against "
       + "Hydranautics' (67 F.3d at 939-40).  Allied and FilmTec had "
@@ -938,13 +876,12 @@ t_\mathrm{exp} &= t_\mathrm{f} + 20\ \text{years} &&\text{(end of the term)}\\
   },
   {
     n: 22,
-    title: "Case study, part 3: why history remembers the first, and what a strategist learns",
+    title: "Reverse osmosis, part 3: title, claims and the remembered first",
     body: "In brief.  This part asks why history remembers the first film "
       + "rather than the one that followed it, and draws six lessons for "
       + "anyone who owns, buys or values a patent.  The main one: before "
       + "asking whether a patent is valid, ask who owns it.  "
-      + "Why history remembers the first -- this page's reading, offered "
-      + "for discussion, not the finding of any source.  The first membrane "
+      + "Why history remembers the first -- this chapter's reading, offered for discussion, not the finding of any source.  The first membrane "
       + "opened the field, gave it a name, and was published in two patents "
       + "anyone could read from 1964 (US 3,133,132; US 3,133,137); the "
       + "inventor of the composite began his own account from it (Cadotte, "
@@ -958,16 +895,15 @@ t_\mathrm{exp} &= t_\mathrm{f} + 20\ \text{years} &&\text{(end of the term)}\\
       + "court from the inventor's laboratory notebook (982 F.2d at 1549).  A "
       + "first is one event with a date and a name; a best is a "
       + "sequence of improvements, each owned by someone with a reason to "
-      + "fight over it.  Ask the same of any technology you study.  "
-      + "What a strategist takes from it.  (1) Title comes before validity.  "
+      + "fight over it.  The same distinction applies to any technology.  "
+      + "Six consequences for the holder, buyer or valuer of a patent.  (1) Title comes before validity.  "
       + "The Federal Circuit never held the patent invalid; its owner could "
       + "not enforce it, because the invention was conceived under a "
       + "contract whose statute vested title in the Government (982 F.2d at "
-      + "1553-54).  Before you value a patent -- yours, a target's, a "
-      + "licensor's -- read its chain of title: who paid, under which "
+      + "1553-54).  Before a patent is valued -- the firm's own, a target's, a licensor's -- its chain of title is read: who paid, under which "
       + "contract and statute, and what the inventor's employment agreement "
-      + "said (step 14).  (2) Your own records are evidence, both ways.  The "
-      + "dated notebook that step 8 recommends is what placed the conception "
+      + "said (see ‘Employee inventions’).  (2) A firm's own records are evidence, both ways.  The "
+      + "dated notebook recommended under ‘Prior-user rights and dated evidence’ is what placed the conception "
       + "inside the contract, and the company's own proposal called it a "
       + "spin-off (982 F.2d at 1549).  (3) Claim drafting does not move a "
       + "date.  Performance limits written into the claims did not make the "
@@ -1039,21 +975,21 @@ export const MEMBRANE_RECORDS: readonly MembraneRecord[] = [
     source: "US 4,277,344", where: "col. 17" },
 ];
 
-/** The deciding questions of step 4, as data the page tabulates. */
+/** The deciding questions of step 4, as data the chapter tabulates. */
 export interface DecisionQuestion { id: string; q: string; secretIf: string; patentIf: string; }
 
 export const DECISION_QUESTIONS: readonly DecisionQuestion[] = [
-  { id: "reverse", q: "Can it be reverse-engineered from what you sell?",
-    secretIf: "No: nothing you sell reveals it",
+  { id: "reverse", q: "Can it be reverse-engineered from what the firm sells?",
+    secretIf: "No: nothing the firm sells reveals it",
     patentIf: "Yes: the first customer can analyse it, and a marketed "
       + "product is prior art" },
   { id: "detect", q: "Can infringement be detected?",
-    secretIf: "No: it runs inside a plant you cannot see",
+    secretIf: "No: it runs inside a plant the owner cannot see",
     patentIf: "Yes: the product can be bought and analysed" },
   { id: "life", q: "How long is the useful life against the 20-year term?",
     secretIf: "Short, or far longer than the term",
     patentIf: "Comparable to the term" },
-  { id: "cost", q: "Can you afford to file and enforce where it matters?",
+  { id: "cost", q: "Can filing and enforcement be afforded where it matters?",
     secretIf: "No, or the markets are too many",
     patentIf: "Yes, in the few markets that matter" },
   { id: "turnover", q: "Can the secret survive staff turnover?",
@@ -1065,7 +1001,7 @@ export const DECISION_QUESTIONS: readonly DecisionQuestion[] = [
 export const CONTRAST: readonly {
   id: string; name: string; answers: Record<string, string>; lands: "patent" | "secret";
 }[] = [
-  { id: "catalyst", name: "Catalyst recipe used in your own plant",
+  { id: "catalyst", name: "Catalyst recipe used in the firm's own plant",
     lands: "secret",
     answers: {
       reverse: "No -- the product is a commodity, identical to everyone's",
@@ -1074,7 +1010,7 @@ export const CONTRAST: readonly {
       cost: "Filing everywhere a rival might build a plant",
       turnover: "Yes, if few people hold the whole recipe",
     } },
-  { id: "molecule", name: "New molecule you sell",
+  { id: "molecule", name: "New molecule sold by the firm",
     lands: "patent",
     answers: {
       reverse: "Yes -- any customer can analyse it",
@@ -1085,7 +1021,7 @@ export const CONTRAST: readonly {
     } },
 ];
 
-/** The periods of step 6, applied by the page's calculator. */
+/** The periods of step 6, applied by the chapter's calculator. */
 export const DEADLINES: readonly { id: string; label: string; months: number; from: "first" | "filing"; cite: string }[] = [
   { id: "prio", label: "Last day to file abroad claiming priority",
     months: 12, from: "first", cite: "EPC Art. 87(1)" },
@@ -1132,7 +1068,7 @@ export interface ExerciseInvention {
   name: string;
   facts: string;
   outcomes: Record<IpChoice, ExerciseOutcome>;
-  /** The choice the page defends, and why -- one defensible answer, not
+  /** The choice the chapter defends, and why -- one defensible answer, not
    *  the only one. */
   defended: IpChoice;
   why: string;
@@ -1155,29 +1091,22 @@ export const EXERCISE: readonly ExerciseInvention[] = [
         rival: "Rivalis reads the application when it is published at 18 "
           + "months and starts the activation in its own plant -- abroad, "
           + "where Fictitia did not file, and quietly at home.",
-        result: "You cannot see inside Rivalis's reactor, and the product is "
-          + "not new, so no presumption helps you (TRIPS Art. 34; CPI Art. "
-          + "99).  You paid to teach your rival.",
+        result: "Fictitia cannot see inside Rivalis's reactor, and the product is not new, so no presumption helps it (TRIPS Art. 34; CPI Art. 99).  The filing taught the rival at Fictitia's cost.",
       },
       secret: {
         rival: "Rivalis sees nothing in the filings and nothing in the "
           + "product.  It tries to hire one of the six.",
         result: "The secret holds as long as the reasonable steps are real; "
-          + "the engineer may take experience and skill but not your files "
-          + "(Directive Art. 1(3), Art. 4).  If Rivalis finds it "
-          + "independently and patents it, your dated records of use are "
-          + "your Portuguese prior-user right (CPI Art. 105) -- keep them.",
+          + "the engineer may take experience and skill but not Fictitia's files (Directive Art. 1(3), Art. 4).  If Rivalis finds it independently and patents it, Fictitia's dated records of use support its Portuguese prior-user right (CPI Art. 105).",
       },
       publish: {
         rival: "Rivalis reads the paper and adopts the activation.",
-        result: "No one can patent it now, you included; your four points of "
-          + "selectivity are everyone's.  You gave away an advantage you "
-          + "could have kept.",
+        result: "No one can patent it now, Fictitia included; its four points of selectivity are everyone's.  An advantage that could have been kept is given away.",
       },
     },
     defended: "secret",
     why: "Invisible in use, not revealed by the product, and policeable "
-      + "neither at home nor abroad: the catalyst recipe of step 5.",
+      + "neither at home nor abroad: the catalyst recipe of the worked criteria.",
   },
   {
     id: "product", kind: "New product",
@@ -1187,29 +1116,23 @@ export const EXERCISE: readonly ExerciseInvention[] = [
     outcomes: {
       patent: {
         rival: "Rivalis reads the application, files on close analogues to "
-          + "fence you in, and considers an opposition within nine months of "
+          + "fence Fictitia in, and considers an opposition within nine months of "
           + "grant (EPC Art. 99).",
-        result: "Your claims cover the molecule and you can see any copy on "
-          + "the market.  The fence is the risk: claim the family broadly "
-          + "enough, support it with examples (Art. 83), and use the "
-          + "priority year and a divisional to answer Rivalis's filings.",
+        result: "The claims cover the molecule and any copy on the market can be seen.  The fence is the risk: the answer is to claim the family broadly enough, support it with examples (Art. 83), and use the priority year and a divisional against Rivalis's filings.",
       },
       secret: {
         rival: "Rivalis buys a sample, analyses it -- lawfully (Directive "
           + "Art. 3(1)(b)) -- and makes it.",
-        result: "Your product on the market became prior art the day it was "
-          + "sold (EPC Art. 54(2); G 1/92; G 1/23): neither you nor anyone "
-          + "can patent it now.  The 'secret' lasted one delivery.",
+        result: "The product on the market became prior art the day it was sold (EPC Art. 54(2); G 1/92; G 1/23): neither Fictitia nor anyone can patent it now.  The 'secret' lasted one delivery.",
       },
       publish: {
         rival: "Rivalis reads the paper and makes the additive.",
-        result: "No one can patent it; you have no exclusivity in a product "
-          + "you paid to invent.",
+        result: "No one can patent it; Fictitia obtains no exclusivity in a product it paid to invent.",
       },
     },
     defended: "patent",
     why: "Revealed by sale, detectable on the market: the new molecule of "
-      + "step 5.  File before the first sample leaves the building.",
+      + "the worked criteria.  Filing precedes the first sample leaving the building.",
   },
   {
     id: "method", kind: "Analytical method",
@@ -1221,23 +1144,19 @@ export const EXERCISE: readonly ExerciseInvention[] = [
       patent: {
         rival: "Rivalis reads the application and designs a different "
           + "measurement.",
-        result: "You hold a right worth little as a licence, paid for in "
-          + "every country, and you have published the method.  Defensible "
-          + "only if the method itself is a product you can sell.",
+        result: "Fictitia holds a right worth little as a licence, paid for in every country, and has published the method.  Defensible "
+          + "only if the method itself is a product Fictitia can sell.",
       },
       secret: {
         rival: "Rivalis develops a similar method independently and files "
           + "a patent on it.",
-        result: "Its patent may now cover the method your plant relies on.  "
-          + "Your defence is a prior-user right, national and only with "
+        result: "Its patent may now cover the method Fictitia's plant relies on.  The defence is a prior-user right, national and only with "
           + "dated proof of use (CPI Art. 105) -- or an opposition with "
           + "prior art, if any was ever public.",
       },
       publish: {
         rival: "Rivalis can use the method, but cannot patent it.",
-        result: "Your freedom to operate is secured for everyone, you "
-          + "included (EPC Art. 54(2)); you gave away a method that earned "
-          + "you nothing on its own.",
+        result: "Freedom to operate is secured for everyone, Fictitia included (EPC Art. 54(2)); a method that earned nothing on its own is given away.",
       },
     },
     defended: "publish",
@@ -1250,59 +1169,68 @@ export const EXERCISE: readonly ExerciseInvention[] = [
 export const IP_LIMITS: readonly LessonLimit[] = [
   {
     id: "not-advice",
-    title: "This is not legal advice.",
+    title: "Legal advice",
     body: IP_NOT_ADVICE,
   },
   {
     id: "jurisdictions",
-    title: "A few jurisdictions are read, not all of them.",
-    body: "The page reads the European Patent Convention, the Agreement on a "
+    title: "Jurisdictions covered",
+    body: "The chapter reads the European Patent Convention, the Agreement on a "
       + "Unified Patent Court and the Unitary Patent Regulation, the EU "
       + "trade-secrets directive, Portuguese law and, for contrast, a few US "
       + "provisions and the historical UK Acts.  "
-      + "Other countries differ, sometimes completely -- grace periods, "
+      + "Other countries differ, sometimes completely: grace periods, "
       + "prior-user rights, utility models and employee-invention rules most "
       + "of all.",
   },
   {
     id: "dated",
-    title: "The law was read on one date.",
+    title: "Date of reading",
     body: "Every article, rule and decision was read online on 2026-10-26, "
-      + "and those on the Unified Patent Court (step 12) on 2026-11-09.  "
+      + "and those on the Unified Patent Court (see \u2018The Unified Patent Court\u2019) on 2026-11-09.  "
       + "Laws are amended and case law moves (G 1/23 changed how G 1/92 is "
-      + "read in 2025).  Check the current text before relying on any of it.",
+      + "read in 2025).  The current text is the authority on any provision cited.",
   },
   {
     id: "no-numbers",
-    title: "No cost, no statistic.",
-    body: "The page quotes no filing cost and no rate of litigation, decoy "
-      + "filing or settlement, because no source it could check records one "
-      + "that would hold for a reader's case.  The exercise's outcomes are "
-      + "the page's reasoning on fictitious facts, not predictions.",
+    title: "Costs and statistics",
+    body: "The chapter quotes no filing cost and no rate of litigation, decoy "
+      + "filing or settlement, because no source checked records one "
+      + "that would hold for a particular case.  The outcomes tabulated for the "
+      + "fictitious company are the chapter's reasoning on stated facts, not predictions.",
   },
   {
     id: "history-contested",
-    title: "The history is contested.",
+    title: "Historical accounts",
     body: "The Wright and Watt stories are told with the scholarship that "
       + "disputes them.  Whittle's case is a question, not a verdict: no "
       + "court ever ruled on it.  Why history remembers Loeb and Sourirajan "
-      + "rather than Cadotte is the page's reading, offered for discussion; "
+      + "rather than Cadotte is the chapter's reading, offered for discussion; "
       + "the court opinions decide title and nothing about merit.",
   },
   {
     id: "membrane-numbers",
-    title: "The membrane numbers are not like for like.",
+    title: "Membrane figures",
     body: "The case study's table gives each number as its source states it.  "
       + "The rows differ in feed (sodium chloride or synthetic seawater, 3.5 "
       + "or 5.25 %), in pressure (1,000 or 1,500 psi), in test cell and in "
-      + "date, and the opinion does not state every condition of Cadotte's "
-      + "notebook tests, so the page computes no ratio between the two "
+      + "date, and the opinion states only some conditions of Cadotte's "
+      + "notebook tests, so the chapter computes no ratio between the two "
       + "membranes.  A fair comparison needs both measured under one "
-      + "protocol; none of the sources the page read does that.",
+      + "protocol; none of the sources read does that.  The salt-passage and unit "
+      + "arithmetic of the worked examples applies to one row at a time.",
+  },
+  {
+    id: "engine",
+    title: "Simulator coverage",
+    body: "The simulator evaluates no relation of this subject.  The "
+      + "calculations are the chapter's own calendar and unit arithmetic, each "
+      + "marked as the chapter's, on dates and figures taken from the cited sources "
+      + "or on assumptions stated beside them.",
   },
 ];
 
-/** The questions at the foot of the page (DEV.md 4c C158). */
+/** The questions at the foot of the chapter (DEV.md 4c C158). */
 export const IP_QUIZ: readonly QuizQuestion[] = [
   {
     id: "defensive-publication", steps: [7],
@@ -1324,8 +1252,7 @@ export const IP_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "catalyst-or-molecule", steps: [4, 5],
-    q: "Why does a catalyst recipe used in your own plant usually suit "
-      + "secrecy, while a new molecule you sell suits a patent?",
+    q: "Why does a catalyst recipe used in the firm's own plant usually suit secrecy, while a new molecule that the firm sells suits a patent?",
     options: [
       "Because catalysts cannot be patented and molecules can",
       "Because the recipe is invisible in use and its infringement "
@@ -1335,17 +1262,13 @@ export const IP_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 1,
     feedback: "Both can be patented.  What decides is whether the invention "
-      + "can be reverse-engineered from what you sell and whether you could "
-      + "detect a copy: the molecule fails as a secret the day it is sold, "
-      + "and selling it first would also destroy your own novelty (G 1/92, "
-      + "G 1/23); the recipe stays hidden, and patenting it would publish it "
-      + "to rivals you cannot police.",
+      + "can be reverse-engineered from what the firm sells and whether it could detect a copy: the molecule fails as a secret the day it is sold, "
+      + "and selling it first would also destroy the firm's own novelty (G 1/92, G 1/23); the recipe stays hidden, and patenting it would publish it to rivals the firm cannot police.",
   },
   {
     id: "process-not-working", steps: [16],
     q: "A granted European patent claims a process with a stated minimum "
-      + "yield.  You follow its recipe faithfully and never reach that "
-      + "yield.  What is your strongest route?",
+      + "yield.  A reader follows its recipe faithfully and never reaches that yield.  What is the strongest route?",
     options: [
       "None: once granted, a patent cannot be challenged",
       "Oppose within nine months of grant (or seek revocation later) for "
@@ -1358,7 +1281,7 @@ export const IP_QUIZ: readonly QuizQuestion[] = [
     correct: 1,
     feedback: "Insufficiency is a ground of opposition (EPC Art. 100(b)) and "
       + "of revocation (Art. 138(1)(b); in Portugal CPI Art. 114(d)).  A "
-      + "granted patent is presumed valid; you must raise serious doubts "
+      + "granted patent is presumed valid; the challenger must raise serious doubts "
       + "backed by verifiable facts, and a single unexplained repetition "
       + "has been held inadequate (T 406/91).  Because the yield is IN the "
       + "claim, failing to reach it is a sufficiency question (G 2/21, "
@@ -1384,13 +1307,12 @@ export const IP_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "prior-use", steps: [8],
-    q: "You have used a secret process in your Portuguese plant for years.  "
-      + "A rival now patents the same process.  What protects you?",
+    q: "A firm has used a secret process in its Portuguese plant for years.  A rival now patents the same process.  What protects the firm?",
     options: [
-      "A prior-user right, if you can prove good-faith use or serious "
+      "A prior-user right, if the firm can prove good-faith use or serious "
         + "preparations before the rival's filing date -- in Portugal only",
       "Nothing: the patent always wins",
-      "Your e-Soleau deposit, which gives you the patent instead",
+      "An e-Soleau deposit, which gives the firm the patent instead",
     ],
     correct: 0,
     feedback: "CPI Art. 105 lets a good-faith prior user continue, within "
@@ -1404,13 +1326,13 @@ export const IP_QUIZ: readonly QuizQuestion[] = [
     q: "Which of these crosses the line from strategy into conduct a court "
       + "or competition authority can sanction?",
     options: [
-      "Patenting the alternative routes around your own process",
+      "Patenting the alternative routes around the firm's own process",
       "Reverse-engineering a competitor's product bought on the market",
       "Obtaining extended protection by misleading the patent office",
       "Opposing a competitor's patent through an intermediary",
     ],
     correct: 2,
-    feedback: "Fencing your own process is ordinary practice (step 9), "
+    feedback: "Fencing the firm's own process is ordinary practice (see ‘Blocking, fencing, thickets and decoys’), "
       + "reverse engineering a product bought on the market is lawful "
       + "(Directive Art. 3(1)(b)), and an opposition filed by a straw man is "
       + "admissible (G 3/97).  Misleading a patent "
@@ -1445,6 +1367,64 @@ export const IP_QUIZ: readonly QuizQuestion[] = [
       + "Hydranautics' membranes were made from TMC and MPD (982 F.2d at "
       + "1549).",
   },
+  {
+    id: "filing-clock", steps: [6],
+    q: "A first application is filed on 2026-03-31.  On which date is it published, "
+      + "at the 18 months of EPC Art. 93(1), when the day is clamped to the end of a "
+      + "shorter month (the calculator's convention)?",
+    options: ["2027-09-29", "2027-10-01", "2027-09-30", "2027-10-31"],
+    correct: 2,
+    feedback: "March 2026 plus 18 months is September 2027, which has 30 days, so "
+      + "the 31st clamps to 2027-09-30.  The clamp is the calculator's convention, "
+      + "not a rule read in a source.",
+  },
+  {
+    id: "pct-entry", steps: [6],
+    q: "A first application is filed on 2026-08-31.  Under the calculator's "
+      + "convention, on which dates does the national phase of a PCT application "
+      + "fall due, at 30 months (PCT Art. 22(1)) and at 31 months at the "
+      + "European Patent Office (EPC Rule 159(1))?",
+    options: ["2029-03-02 and 2029-03-31", "2029-02-28 and 2029-04-01",
+      "2029-03-01 and 2029-04-01", "2029-02-28 and 2029-03-31"],
+    correct: 3,
+    feedback: "August 2026 plus 30 months is February 2029, which has 28 days, so "
+      + "the date clamps to 2029-02-28; plus 31 months is March 2029, which has 31 "
+      + "days, so 2029-03-31.",
+  },
+  {
+    id: "exclusion-period", steps: [6],
+    q: "An application is filed on 2026-01-15 and granted 48 months later.  The "
+      + "product it protects is expected to be obsolete 10 years after the filing.  "
+      + "What period of exclusion can be used?",
+    options: ["6 years", "16 years", "10 years", "12 years"],
+    correct: 0,
+    feedback: "The term ends 240 months after filing and the commercial life 120 "
+      + "months after filing, so the bound is 120 months; the grant at 48 months "
+      + "leaves 120 - 48 = 72 months, 6 years.  The figure 16 years is the term "
+      + "less the pendency, which holds only when the commercial life is at least as long as the term.",
+  },
+  {
+    id: "salt-passage", steps: [20],
+    q: "A film is stated to reject 99.5 % of the salt of a feed containing 3.5 % "
+      + "sodium chloride by mass.  With rejection taken as one minus the ratio of the permeate to the feed concentration, what is "
+      + "the salt content of the permeate?",
+    options: ["17.5 ppm", "175 ppm", "350 ppm", "1,750 ppm"],
+    correct: 1,
+    feedback: "The passage is 1 − 0.995 = 0.005 of the feed concentration, "
+      + "0.005 × 35,000 ppm = 175 ppm.  The definition of rejection is the one "
+      + "implied by the patent's statement that 99 % against 98 % halves the "
+      + "dissolved solids of the permeate.",
+  },
+  {
+    id: "passage-ratio", steps: [20],
+    q: "On the same feed, the rejection rises from 99.3 % to 99.5 %.  By what "
+      + "fraction does the salt content of the permeate fall?",
+    options: ["0.2 %", "14 %", "50 %", "29 %"],
+    correct: 3,
+    feedback: "The passage falls from 0.7 % to 0.5 % of the feed, a ratio of "
+      + "0.5/0.7 = 0.714, a fall of 28.6 %, about 29 %.  The difference of 0.2 "
+      + "points in rejection is a much larger relative change in the permeate.",
+  },
 ];
 
 // ---- Sources -----------------------------------------------------------------
@@ -1452,7 +1432,7 @@ export const IP_QUIZ: readonly QuizQuestion[] = [
 export interface IpSource {
   short: string;
   cite: string;
-  /** What was read in it, article by article -- the claim the page makes
+  /** What was read in it, article by article -- the claim the chapter makes
    *  from it is only as good as this line. */
   read: string;
   url: string;
@@ -1527,7 +1507,7 @@ export const IP_SOURCES: readonly IpSource[] = [
       + "Agreement as published in 2013.  Its Art. 7(2) names Paris, London "
       + "and Munich for the central division, where the EPO's UPC page "
       + "(August 2024) names Paris and Munich; the act that changed it was "
-      + "not read, so the page names no seat of the central division" },
+      + "not read, so the chapter names no seat of the central division" },
   { short: "Regulation 1257/2012", cite: "Regulation (EU) No 1257/2012 "
       + "implementing enhanced cooperation in the area of the creation of "
       + "unitary patent protection",
@@ -1647,7 +1627,7 @@ export const IP_SOURCES: readonly IpSource[] = [
     read: "A dated deposit offered by the Benelux office",
     url: "https://www.boip.int/en/entrepreneurs/ideas/submit-an-i-depot",
     note: "Read only through a search tool's reading of boip.int; the "
-      + "direct fetch was refused, so the page claims no more than that "
+      + "direct fetch was refused, so the chapter claims no more than that "
       + "the deposit exists" },
   { short: "Wright cases", cite: "Wright Co. v. Herring-Curtiss Co., 204 F. "
       + "597 (W.D.N.Y. 1913); 211 F. 654 (2d Cir. 1914)",
@@ -1772,7 +1752,7 @@ export const IP_SOURCES: readonly IpSource[] = [
     url: "https://static.case.law/f2d/982/html/1546-01.html",
     note: "Read in the Caselaw Access Project's text (Harvard Law School "
       + "Library), with its page markers.  The opinion gives the filing date "
-      + "as 'February 29, 1979', a date that did not exist; the page uses the "
+      + "as 'February 29, 1979', a date that did not exist; the chapter uses the "
       + "patent's own, 22 February 1979, which the 1991 opinion also gives.  "
       + "The certiorari denial is as cited in 67 F.3d 931" },
   { short: "67 F.3d 931", cite: "FilmTec Corp. v. Hydranautics, 67 F.3d 931 "
@@ -1796,3 +1776,65 @@ export const IP_SOURCES: readonly IpSource[] = [
       + "cited for its title and for no number or holding",
     url: "https://doi.org/10.1016/C2020-0-03303-7" },
 ];
+
+// ---- The chapter's own arithmetic (marked as the chapter's wherever drawn) ----
+
+export const IP_TITLE = "Intellectual property as competitive strategy";
+
+/** The chapter's first paragraph: its summary. */
+export const IP_OPENING = "Intellectual property is used in competition as a "
+  + "set of instruments that control what rivals may know and may do.  A "
+  + "patent exchanges the disclosure of an invention for a right to exclude, "
+  + "for a term of twenty years counted from the filing date.  A trade secret "
+  + "withholds the information for as long as it holds, with no term and no "
+  + "protection against independent discovery.  A defensive publication gives "
+  + "up the right to patent so that no one else can acquire it.  Which of the "
+  + "three suits an invention follows from five criteria: reverse engineering "
+  + "from the product sold, detectability of infringement, useful life against "
+  + "the term, cost of filing and enforcement, and staff turnover.  Every move "
+  + "is timed from the date of a first filing, which starts the priority year, "
+  + "the publication of the application at 18 months and the national phase at "
+  + "30 months.  The chapter states these relations with the articles, rules "
+  + "and decisions they rest on (the European Patent Convention, the Agreement "
+  + "on a Unified Patent Court, the trade-secrets directive and Portuguese law, "
+  + "with US provisions for contrast), and then works the cases on record: "
+  + "insufficiency of disclosure, a dependent patent, Whittle's turbojet, the "
+  + "Wright and Watt patents, and the reverse-osmosis membrane from Loeb and "
+  + "Sourirajan to Cadotte.  The calculation drawn below is the calendar of a "
+  + "first filing and the period of exclusion that results from it.";
+
+/** The term of a patent, in months (EPC Art. 63(1): twenty years from filing). */
+export const TERM_MONTHS = 240;
+/** Assumed for Example 1: months from filing to the mention of grant. */
+export const ASSUMED_PENDENCY_MONTHS = 48;
+/** Assumed for Example 1: months from filing to the end of commercial life. */
+export const ASSUMED_LIFE_MONTHS = 180;
+
+/** Months of exclusion that can be used: the earlier of the term and the
+ *  commercial life, less the pendency, and not below zero (step 6). */
+export function exclusionMonths(
+  pendencyMonths: number, lifeMonths: number, termMonths: number = TERM_MONTHS,
+): number {
+  return Math.max(0, Math.min(termMonths, lifeMonths) - pendencyMonths);
+}
+
+/** US gallons per square foot per day to litres per square metre per day, as
+ *  the opinion states it (982 F.2d at 1552 n. 6). */
+export const LMD_PER_GFD = 40.8;
+
+/** Salt passage, in percent of the feed concentration, from a rejection in
+ *  percent taken as 1 - c_p / c_f. */
+export function saltPassagePercent(rejectionPercent: number): number {
+  return 100 - rejectionPercent;
+}
+
+/** Permeate concentration in mass ppm for a feed in mass percent. */
+export function permeatePpm(feedPercent: number, rejectionPercent: number): number {
+  return feedPercent * 1e4 * saltPassagePercent(rejectionPercent) / 100;
+}
+
+/** The rejection, in percent, implied by a product concentration in mass ppm
+ *  from a feed in mass percent. */
+export function impliedRejectionPercent(feedPercent: number, productPpm: number): number {
+  return (1 - productPpm / (feedPercent * 1e4)) * 100;
+}
