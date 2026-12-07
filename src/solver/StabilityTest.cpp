@@ -28,8 +28,14 @@ License
 
 #include "StabilityTest.H"
 
+#include "thermo/activityCoefficient/ActivityModel.H"
+#include "thermo/phase/LiquidPhase.H"
+
 #include <algorithm>
 #include <cmath>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
 #include <limits>
 
 namespace Choupo::solver {
@@ -146,6 +152,218 @@ ProbeOutcome runProbe(const Phase&    phase,
     return ProbeOutcome{ bestY, yBest, bestTm, it, sumY > 0.0 };
 }
 
+// ---------------------------------------------------------------------------
+//  SECOND-ORDER FINISH (C550 S1).  Michelsen & Mollerup (2007), Ch. 10
+//  sec. 9, p. 269, eqs. (53)-(55); see the header of StabilityTest.H.
+// ---------------------------------------------------------------------------
+
+enum class FinishKind { minimum, trivial, saddle, notConverged };
+
+struct FinishOutcome
+{
+    FinishKind kind = FinishKind::notConverged;
+    sVector    W;                 // final unnormalised trial phase
+    sVector    y;                 // W / sum W
+    scalar     tm       = 0.0;
+    scalar     gradient = 0.0;    // max |g_i|
+    int        iterations = 0;
+    int        gammaEvals = 0;
+    int        derivEvals = 0;
+};
+
+//  In-place Cholesky of the symmetric n x n matrix A (row-major, lower
+//  triangle used) and solution of A x = b.  False when A is not positive
+//  definite to working precision: that is the test of a minimum and the
+//  trigger of the diagonal shift.
+bool choleskySolve(std::vector<scalar> A, const sVector& b, sVector& x)
+{
+    const std::size_t n = b.size();
+    for (std::size_t j = 0; j < n; ++j)
+    {
+        scalar d = A[j * n + j];
+        for (std::size_t k = 0; k < j; ++k) d -= A[j * n + k] * A[j * n + k];
+        if (!(d > 1.0e-14)) return false;
+        d = std::sqrt(d);
+        A[j * n + j] = d;
+        for (std::size_t i = j + 1; i < n; ++i)
+        {
+            scalar v = A[i * n + j];
+            for (std::size_t k = 0; k < j; ++k) v -= A[i * n + k] * A[j * n + k];
+            A[i * n + j] = v / d;
+        }
+    }
+    x = b;
+    for (std::size_t i = 0; i < n; ++i)
+    {
+        for (std::size_t k = 0; k < i; ++k) x[i] -= A[i * n + k] * x[k];
+        x[i] /= A[i * n + i];
+    }
+    for (std::size_t ii = n; ii-- > 0;)
+    {
+        for (std::size_t k = ii + 1; k < n; ++k) x[ii] -= A[k * n + ii] * x[k];
+        x[ii] /= A[ii * n + ii];
+    }
+    return true;
+}
+
+//  Restricted-step Newton on tm in alpha_i = 2 sqrt(W_i), started at W0 (a
+//  probe's trajectory minimum).  `activity` is the liquid's own model when
+//  the phase is a LiquidPhase (its lnGammaDerivatives, analytic or its own
+//  announced differences); null for any other Phase, whose M is then taken
+//  here by central differences in mole numbers.
+FinishOutcome newtonFinish(const Phase&         phase,
+    const ActivityModel* activity,
+    scalar               T,
+    const sVector&       h,
+    const sVector&       z,
+    const sVector&       W0)
+{
+    const std::size_t n = W0.size();
+    const int    maxNewton  = 60;
+    const scalar gTol       = 1.0e-10;     // on max |g_i| (dimensionless)
+    const scalar lambdaMax  = 1.0e10;
+
+    FinishOutcome out;
+    sVector W(n), w(n), lnG(n);
+    for (std::size_t i = 0; i < n; ++i) W[i] = std::max(W0[i], 1.0e-30);
+
+    auto lnGammaAt = [&](const sVector& Wv, sVector& wv, sVector& lg) -> bool
+    {
+        scalar s = 0.0;
+        for (auto v : Wv) s += v;
+        if (!(s > 0.0) || !std::isfinite(s)) return false;
+        for (std::size_t i = 0; i < n; ++i) wv[i] = Wv[i] / s;
+        const auto g = phase.activityCoefficients(T, wv);
+        ++out.gammaEvals;
+        for (std::size_t i = 0; i < n; ++i)
+        {
+            lg[i] = (g[i] > 0.0) ? std::log(g[i]) : 0.0;
+            if (!std::isfinite(lg[i])) return false;
+        }
+        return true;
+    };
+    //  M_ik = N d ln gamma_i / d n_k at composition wv.
+    auto derivativesAt = [&](const sVector& wv, sVector& M)
+    {
+        ++out.derivEvals;
+        if (activity)
+        {
+            sVector dT;
+            activity->lnGammaDerivatives(T, wv, M, dT);
+            return;
+        }
+        M.assign(n * n, 0.0);
+        const scalar step = 1.0e-6;
+        sVector np(n), lp(n), lm(n);
+        for (std::size_t k = 0; k < n; ++k)
+        {
+            const bool oneSided = wv[k] < 2.0 * step;
+            auto shifted = [&](scalar d, sVector& lg)
+            {
+                scalar s = 0.0;
+                for (std::size_t i = 0; i < n; ++i) { np[i] = wv[i] + (i == k ? d : 0.0); s += np[i]; }
+                for (auto& v : np) v /= s;
+                const auto g = phase.activityCoefficients(T, np);
+                ++out.gammaEvals;
+                for (std::size_t i = 0; i < n; ++i) lg[i] = (g[i] > 0.0) ? std::log(g[i]) : 0.0;
+            };
+            shifted(step, lp);
+            shifted(oneSided ? 0.0 : -step, lm);
+            const scalar den = oneSided ? step : 2.0 * step;
+            for (std::size_t i = 0; i < n; ++i) M[i * n + k] = (lp[i] - lm[i]) / den;
+        }
+    };
+
+    if (!lnGammaAt(W, w, lnG)) { out.W = W; out.y = w; return out; }
+    scalar tm = evalTm(W, lnG, h);
+    scalar lambda = 0.0;
+    sVector M, g(n), alpha(n), dAlpha(n), Wn(n), wn(n), lnGn(n);
+    std::vector<scalar> H(n * n);
+    bool converged = false, positiveDefinite = false;
+
+    for (int it = 0; it < maxNewton; ++it)
+    {
+        derivativesAt(w, M);
+        scalar gMax = 0.0;
+        for (std::size_t i = 0; i < n; ++i)
+        {
+            alpha[i] = 2.0 * std::sqrt(W[i]);
+            g[i]     = std::sqrt(W[i]) * (std::log(W[i]) + lnG[i] - h[i]);
+            gMax     = std::max(gMax, std::abs(g[i]));
+        }
+        for (std::size_t i = 0; i < n; ++i)
+            for (std::size_t j = 0; j < n; ++j)
+                H[i * n + j] = std::sqrt(w[i] * w[j]) * 0.5 * (M[i * n + j] + M[j * n + i])
+                             + (i == j ? 1.0 + g[i] / alpha[i] : 0.0);
+        out.gradient = gMax;
+        if (gMax < gTol)
+        {
+            converged = true;
+            sVector dummy;
+            sVector zero(n, 0.0);
+            positiveDefinite = choleskySolve(H, zero, dummy);
+            break;
+        }
+
+        //  The restricted step: raise the constant on the diagonal until the
+        //  shifted Hessian is positive definite, alpha stays positive and tm
+        //  falls (sufficient decrease on the model's own slope).
+        bool accepted = false;
+        sVector rhs(n);
+        for (std::size_t i = 0; i < n; ++i) rhs[i] = -g[i];
+        while (lambda <= lambdaMax)
+        {
+            std::vector<scalar> Hs = H;
+            for (std::size_t i = 0; i < n; ++i) Hs[i * n + i] += lambda;
+            bool ok = choleskySolve(Hs, rhs, dAlpha);
+            scalar slope = 0.0;
+            if (ok)
+                for (std::size_t i = 0; i < n; ++i)
+                {
+                    const scalar a = alpha[i] + dAlpha[i];
+                    if (!(a > 0.0)) { ok = false; break; }
+                    Wn[i]  = 0.25 * a * a;
+                    slope += g[i] * dAlpha[i];
+                }
+            if (ok && lnGammaAt(Wn, wn, lnGn))
+            {
+                const scalar tmNew = evalTm(Wn, lnGn, h);
+                if (tmNew <= tm + 1.0e-4 * slope + 1.0e-15)
+                {
+                    W = Wn; w = wn; lnG = lnGn; tm = tmNew;
+                    accepted = true;
+                    break;
+                }
+            }
+            lambda = (lambda > 0.0) ? 10.0 * lambda : 1.0e-3;
+        }
+        ++out.iterations;
+        if (!accepted) break;
+        lambda = (lambda <= 1.0e-3) ? 0.0 : 0.1 * lambda;
+    }
+
+    out.W = W; out.y = w; out.tm = tm;
+    if (!converged) { out.kind = FinishKind::notConverged; return out; }
+    scalar d = 0.0;
+    for (std::size_t i = 0; i < n; ++i) d = std::max(d, std::abs(w[i] - z[i]));
+    if (d <= tmMarginalDistinct)   out.kind = FinishKind::trivial;
+    else if (!positiveDefinite)    out.kind = FinishKind::saddle;
+    else                           out.kind = FinishKind::minimum;
+    return out;
+}
+
+//  CHOUPO_TPD_SECOND_ORDER: 0 unset, 1 set, 2 set to `trace`.  Read once.
+int secondOrderEnv()
+{
+    static const int v = []
+    {
+        const char* e = std::getenv("CHOUPO_TPD_SECOND_ORDER");
+        if (!e) return 0;
+        return std::strcmp(e, "trace") == 0 ? 2 : 1;
+    }();
+    return v;
+}
+
 } // anonymous
 
 StabilityResult michelsenTPD(const Phase&   phase,
@@ -185,8 +403,63 @@ StabilityResult michelsenTPD(const Phase&   phase,
     //  Each probe is one successive-substitution loop on Y; we keep
     //  the trialY with the lowest (most negative) tm.
     // -----------------------------------------------------------------
+    const int  envSecond   = secondOrderEnv();
+    const bool secondOrder = extra.secondOrder || envSecond > 0;
+    const ActivityModel* activity = nullptr;
+    scalar tmFirst = std::numeric_limits<scalar>::infinity();
+    if (secondOrder)
+    {
+        if (const auto* liq = dynamic_cast<const LiquidPhase*>(&phase))
+            activity = &liq->activity();
+        best.secondOrder         = true;
+        best.analyticDerivatives = activity && activity->hasAnalyticDerivatives();
+    }
+
     auto tryProbe = [&](sVector Y0, int probeId) {
         auto out = runProbe(phase, T, h, std::move(Y0), maxIter, ssTol);
+        if (secondOrder)
+        {
+            //  The finish starts at the probe's trajectory minimum (out.Y is
+            //  bestY), never at the substitution's last iterate.
+            tmFirst = std::min(tmFirst, out.tm);
+            ++best.probes;
+            best.firstOrderIterations += out.iters;
+            if (out.ok)
+            {
+                const FinishOutcome f = newtonFinish(phase, activity, T, h, z, out.Y);
+                best.newtonIterations      += f.iterations;
+                best.gammaEvaluations      += f.gammaEvals;
+                best.derivativeEvaluations += f.derivEvals;
+                switch (f.kind)
+                {
+                    case FinishKind::trivial:      ++best.refusedTrivial; break;
+                    case FinishKind::saddle:       ++best.saddles;        break;
+                    case FinishKind::notConverged: ++best.notConverged;   break;
+                    case FinishKind::minimum:
+                    {
+                        bool known = false;
+                        for (const auto& m : best.minima)
+                        {
+                            scalar d = 0.0;
+                            for (std::size_t i = 0; i < n; ++i)
+                                d = std::max(d, std::abs(m.y[i] - f.y[i]));
+                            if (d < 1.0e-6) { known = true; break; }
+                        }
+                        if (!known)
+                        {
+                            TpdMinimum m;
+                            m.y = f.y; m.tm = f.tm; m.gradient = f.gradient;
+                            m.probeIndex = probeId; m.iterations = f.iterations;
+                            best.minima.push_back(std::move(m));
+                        }
+                        //  A minimum replaces the trajectory value only when
+                        //  it is not above it (tm never rose on the way).
+                        if (f.tm <= out.tm) { out.tm = f.tm; out.y = f.y; }
+                        break;
+                    }
+                }
+            }
+        }
         if (out.tm < best.tmMin)
         {
             best.tmMin      = out.tm;
@@ -237,6 +510,13 @@ StabilityResult michelsenTPD(const Phase&   phase,
         tryProbe(std::move(Y0), extraId++);
     }
 
+    if (secondOrder)
+    {
+        best.tmMinFirstOrder = tmFirst;
+        std::stable_sort(best.minima.begin(), best.minima.end(),
+            [](const TpdMinimum& a, const TpdMinimum& b) { return a.tm < b.tm; });
+    }
+
     // Discriminate: tm < tmTol  ⇒  feed is unstable, split exists.
     best.unstable = (best.tmMin < tmTol);
     //  The band between tmTol and the arithmetic floor (C553 a): a weak but
@@ -248,7 +528,36 @@ StabilityResult michelsenTPD(const Phase&   phase,
             d = std::max(d, std::abs(best.trialY[i] - z[i]));
         best.marginal = d > tmMarginalDistinct;
     }
+    if (envSecond == 2)
+        std::fprintf(stderr, "%s\n", secondOrderWorkLine(best).c_str());
     return best;
+}
+
+std::string secondOrderWorkLine(const StabilityResult& r)
+{
+    if (!r.secondOrder) return {};
+    char buf[256];
+    std::string s = "[stability] second-order tm: ";
+    std::snprintf(buf, sizeof buf,
+        "%d probes, %d substitution steps, %d Newton iterations, %d ln-gamma + %d derivative evaluations (%s derivatives); ",
+        r.probes, r.firstOrderIterations, r.newtonIterations, r.gammaEvaluations,
+        r.derivativeEvaluations, r.analyticDerivatives ? "analytic" : "finite-difference");
+    s += buf;
+    std::snprintf(buf, sizeof buf, "%zu minima", r.minima.size());
+    s += buf;
+    for (const auto& m : r.minima)
+    {
+        std::snprintf(buf, sizeof buf, " [tm %.6e at y =", m.tm);
+        s += buf;
+        for (auto v : m.y) { std::snprintf(buf, sizeof buf, " %.6f", v); s += buf; }
+        std::snprintf(buf, sizeof buf, ", |g| %.1e, probe %d, %d it]", m.gradient, m.probeIndex, m.iterations);
+        s += buf;
+    }
+    std::snprintf(buf, sizeof buf,
+        "; refused as y = z: %d; saddles: %d; not converged: %d; tm_min %.6e by substitution, %.6e after the finish",
+        r.refusedTrivial, r.saddles, r.notConverged, r.tmMinFirstOrder, r.tmMin);
+    s += buf;
+    return s;
 }
 
 } // namespace Choupo::solver

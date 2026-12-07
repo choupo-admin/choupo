@@ -67,6 +67,39 @@ Description
 
     For multi-component, runs one probe per pure-component starting
     point and keeps the most stable (lowest tm) one.
+
+    SECOND-ORDER FINISH (C550 S1; opt-in, `StabilityStarts::secondOrder`).
+    Michelsen & Mollerup (2007), Thermodynamic Models, 2nd ed., Ch. 10
+    sec. 9 "Procedures for minimizing tm", p. 269, eqs. (53)-(55): with
+
+        alpha_i = 2 sqrt(W_i)                                          (53)
+        g_i     = sqrt(W_i) ( ln W_i + ln gamma_i(w) - h_i )           (54)
+        H_ij    = delta_ij ( 1 + g_i / alpha_i )
+                  + sqrt(w_i w_j) M_ij                                 (55)
+
+    (w = W / sum W; M_ij = N d ln gamma_i / d n_j, the mole-number form
+    of ActivityModel::lnGammaDerivatives, standing where the book writes
+    Phi_ij; the book writes fugacity coefficients and d_i for this file's
+    h_i.  The second term of (55) is here DERIVED from (54), d g_i/d alpha_j
+    = sqrt(W_i W_j) d ln gamma_i / d W_j, and checked against differences
+    in test/stability_second_order_check.cpp; the book's definition of
+    Phi_ij, in its Ch. 9, was not read).  W is UNNORMALISED, so no simplex constraint enters
+    and M is used as stored.  "A restricted step procedure is recommended,
+    where step length control is accomplished by addition of a constant
+    term to the diagonal of H" (p. 269): here the constant is raised until
+    H + lambda I is positive definite, alpha stays positive and tm falls.
+
+    Each probe's Newton starts from the probe's TRAJECTORY MINIMUM (the
+    lowest tm the substitution visited), never from the substitution's
+    last iterate, which for a symmetric model is the trivial point.  tm
+    never rises along the Newton, so a start below zero cannot end at
+    W = z (tm = 0 there).  Convergence to y = z (every mole fraction
+    within tmMarginalDistinct of the feed) is REFUSED as a result and
+    counted; a stationary point whose Hessian is not positive definite is
+    a saddle, counted and not returned.  What is returned are MINIMA.
+    A finish can only DEEPEN a tm the substitution already found, or add
+    a minimum (possibly positive, the book's case ii) from a start that
+    had none: it never changes the sign of a proven instability.
 \*---------------------------------------------------------------------------*/
 
 #pragma once
@@ -74,7 +107,21 @@ Description
 #include "core/Types.H"
 #include "thermo/phase/Phase.H"
 
+#include <string>
+#include <vector>
+
 namespace Choupo::solver {
+
+//  One converged MINIMUM of tm (second-order finish only).  At a stationary
+//  point tm = 1 - sum W (Michelsen & Mollerup 2007, p. 268, eq. 47).
+struct TpdMinimum
+{
+    sVector   y;                      // composition of the trial phase
+    scalar    tm         = 0.0;       // tm at the minimum
+    scalar    gradient   = 0.0;       // max |g_i| there (eq. 54)
+    int       probeIndex = -1;        // the probe whose trajectory minimum started it
+    int       iterations = 0;         // Newton iterations of that finish
+};
 
 struct StabilityResult
 {
@@ -92,6 +139,24 @@ struct StabilityResult
     //  caller must either CONFIRM the split by solving it or ANNOUNCE the
     //  verdict as marginal; it is never published silently as one liquid.
     bool      marginal   = false;
+
+    //  SECOND-ORDER FINISH (C550 S1).  All of it stays empty / zero unless
+    //  the caller asked (`StabilityStarts::secondOrder`).  `tmMin` and
+    //  `trialY` above are then the deepest of the first-order trajectory
+    //  minima and the converged minima; `tmMinFirstOrder` keeps what the
+    //  substitution alone had found, so the two can be printed side by side.
+    bool      secondOrder          = false;   // the finish ran
+    bool      analyticDerivatives  = false;   // the model's own d ln gamma / d n
+    std::vector<TpdMinimum> minima;           // distinct minima, lowest tm first
+    scalar    tmMinFirstOrder      = 0.0;
+    int       firstOrderIterations = 0;       // substitution steps, all probes
+    int       probes               = 0;
+    int       newtonIterations     = 0;       // all probes
+    int       gammaEvaluations     = 0;       // ln gamma calls of the finish
+    int       derivativeEvaluations = 0;      // d ln gamma / d n calls of the finish
+    int       refusedTrivial       = 0;       // finishes that converged to y = z
+    int       saddles              = 0;       // stationary, Hessian not positive definite
+    int       notConverged         = 0;       // iteration or step budget spent
 };
 
 //  The marginal band's inner edge.  tm is dimensionless (a Gibbs energy per
@@ -113,6 +178,13 @@ struct StabilityStarts
 {
     bool                 binaryMidpoints = false;
     std::vector<sVector> compositions;
+    //  C550 S1: finish every probe by the restricted-step Newton on tm (see
+    //  the file header).  Default false: the first-order path, byte for byte.
+    //  MEASUREMENT SWITCH until the flash's own word lands (C550 S3a): the
+    //  environment variable CHOUPO_TPD_SECOND_ORDER turns it on for every
+    //  call of a run; the value `trace` also prints each call's work line to
+    //  stderr.  Unset, nothing reads it but one getenv.
+    bool                 secondOrder = false;
 };
 
 // Run the Michelsen stability test.
@@ -130,5 +202,11 @@ StabilityResult michelsenTPD(const Phase&    phase,
     int             maxIter   = 100,
     scalar          ssTol     = 1.0e-6,
     const StabilityStarts& extra = StabilityStarts{});
+
+//  The work line of a second-order test (C550 S1): probes, substitution steps,
+//  Newton iterations, evaluations, the minima with their tm and composition,
+//  what was refused (y = z), saddles, and tm_min before and after the finish.
+//  Empty when the finish did not run.
+std::string secondOrderWorkLine(const StabilityResult& r);
 
 } // namespace Choupo::solver
