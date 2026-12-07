@@ -217,16 +217,22 @@ def main() -> int:
     col = strip_comments(COLUMN_SOURCES.read_text())
     need("e", re.search(r"optsF\.globalisation\s*=\s*solver::Globalisation::"
                         r"armijo", col) is not None
-         and re.search(r"optsF\.lower(\.assign\(|\s*=)", col) is not None
-         and re.search(r"optsF\.upper(\.assign\(|\s*=)", col) is not None,
+         and (re.search(r"optsF\.lower(\.assign\(|\s*=)", col) is not None
+              #  C566 S4: the layout fills the box (ColumnLayout `box(lower, upper, ...)`)
+              or re.search(r"\.box\(\s*optsF\.lower\s*,\s*optsF\.upper\b", col) is not None)
+         and (re.search(r"optsF\.upper(\.assign\(|\s*=)", col) is not None
+              or re.search(r"\.box\(\s*optsF\.lower\s*,\s*optsF\.upper\b", col) is not None),
          "the full-MESH column no longer opts in (globalisation armijo with "
          "lower and upper bounds) -- slice 1's proof caller is gone")
     #  slice 2: the simultaneous MESH and the multi-reaction CSTR opt in too
     need("e", re.search(r"\bopts\.globalisation\s*=\s*solver::Globalisation::"
                         r"armijo", col) is not None
-         and re.search(r"\bopts\.lower(\.assign\(|\s*=)", col) is not None
-         and re.search(r"\bopts\.upper(\.assign\(|\s*=)", col) is not None
-         and re.search(r"\bopts\.typX(\.assign\(|\s*=)", col) is not None,
+         and (re.search(r"\bopts\.lower(\.assign\(|\s*=)", col) is not None
+              or re.search(r"\.box\(\s*opts\.lower\s*,\s*opts\.upper\b", col) is not None)
+         and (re.search(r"\bopts\.upper(\.assign\(|\s*=)", col) is not None
+              or re.search(r"\.box\(\s*opts\.lower\s*,\s*opts\.upper\b", col) is not None)
+         and (re.search(r"\bopts\.typX(\.assign\(|\s*=)", col) is not None
+              or re.search(r"\.typX\(\s*opts\.typX\b", col) is not None),
          "the simultaneous MESH no longer opts in (armijo, lower, upper, "
          "typX) -- slice 2's column caller is gone")
     cstr = strip_comments((ROOT / "src/unitOperations/reactor/CSTR.cpp"

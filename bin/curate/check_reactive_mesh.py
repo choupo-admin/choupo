@@ -91,6 +91,7 @@ import case_records  # noqa: E402  (C420: the probe copy has one home)
 ROOT = Path(__file__).resolve().parents[2]
 CASE = ROOT / "tutorials" / "steady" / "distillation" / "column19_mtbe_reactive_mesh"
 from _column_sources import COLUMN_SOURCES as COLUMN   # C566 S3: the column is a file SET now
+from _column_sources import full_mesh_rows   # C566 S6c: the full-MESH rows left the lambda
 R_GAS = 8.314462
 FAILS = []
 
@@ -511,10 +512,13 @@ def main():
         src = strip_comments(COLUMN.read_text())
         if "the full MESH is not implemented with a reaction" in src or "carries no reaction" in src:
             fail("(g) the C169 refusal sentence is still in the source")
-        for needle in ("m -= nu[i] * xij", "sumNuAll*xij", "iXi + k"):
-            if needle not in src:
+        #  C566 S6c/S15: the rows are columnResidual::residualFullWith and the
+        #  helpers it calls (componentBalance holds the generation term).
+        rows = strip_comments(full_mesh_rows())
+        for needle in ("m -= nuI * xi", "nu[i], xij)", "sumNuAll*xij", "iXi + k"):
+            if needle not in rows:
                 fail("(g) the full MESH rows no longer contain %r" % needle)
-        if re.search(r"dH_rxn|reactionHeat|heatOfReaction", src[src.find("auto residualF"):src.find("auto residualF") + 9000]):
+        if re.search(r"dH_rxn|reactionHeat|heatOfReaction", rows):
             fail("(g) a reaction-heat term appears in the full-MESH rows (it is already in the elements datum)")
         print("  (g) source: extents and mole change in the full-MESH rows; no reaction-heat term; C169 sentence gone")
     finally:
