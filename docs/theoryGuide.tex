@@ -24909,6 +24909,25 @@ than the floor and the answer is one liquid.  Source: Michelsen, \emph{Fluid
 Phase Equilibria} 9 (1982) 1--19, for the test; the band is Choupo's own
 decision rule.
 
+\paragraph{A marginal \emph{published} liquid.}
+The same band applies to each liquid of a two-liquid answer.  The
+liquid--liquid flash tests both published liquids with the tangent-plane
+test; a liquid is refused (and the restart attempted) only when its
+$\mathrm{tm}_{\min}<-10^{-3}$, and a liquid whose $\mathrm{tm}_{\min}$ lies
+in $[-10^{-3},-10^{-8})$ at a trial distinct from it is \emph{accepted to
+$\mathrm{tm}>-10^{-3}$}: the answer, its compositions, fractions, $K$ values
+and exit code are unchanged.  What changes is the wording.  The word
+``verified'' (or ``both liquids stable'') is not printed for such an answer;
+the regime line, the \code{NOTE} of the restart and one advisory entry carry
+the sentence ``a published liquid is marginal: a further liquid at
+(composition) has $\mathrm{tm}=\dots$, above the refusal threshold
+$-1.0\times10^{-3}$''.  A negative $\mathrm{tm}$ at a distinct composition is
+a proof that a further liquid lowers $G$, so the announcement is the honest
+statement; the answer stands because the Gibbs energy at stake is far inside
+the activity model's own uncertainty.  Measured by the independent review on
+the witness \code{vlle08\_ll\_local\_minimum\_witness}: $\mathrm{tm}=-1.376\times10^{-4}$, a third liquid of
+fraction $0.0044$ lowering $G/RT$ by $3\times10^{-7}$.
+
 \subsubsection*{Multi-component probing: which starting points}
 
 Equation~\eqref{eq:tpd-ss} only finds \emph{a} stationary point ---
