@@ -1364,7 +1364,11 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                       << " (system/solverDict)\n";
     }
     const bool meshBoxed = (newtonWord != "legacy");
-    //  Switched off for phase 1 of a reactive column (see there).
+    //  The residual reads the contract as the Continuation's two flags (C566 S10): both
+    //  follow the declared word; `refuseFractions` is also switched off while the rung
+    //  "reaction-off seed" runs (see there).
+    cont.refuseFractions = meshBoxed;
+    cont.refuseQuotient  = meshBoxed;
     bool& refuseFractions = cont.refuseFractions;
 
     // Residual: n-1 component balances + bubble-point per stage (+ reaction).
@@ -1405,7 +1409,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     columnState::ColumnEval ev{
         thermo, P, cmoLay, trialRec, traffic, cont,
         N, n, nv, nU, iDec, nDec, nRx,
-        R, Rseed, balanceScale, meshBoxed,
+        R, Rseed, balanceScale,
         Ffeed, zfeed, Udraw, Wdraw,
         murphreeMesh, applyMurphree,
         decant, decSpec,
@@ -1904,7 +1908,8 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     //  full MESH, which failed.  Phase 1 only seeds, so it takes the legacy
     //  search, without the box or the refusals; phase 2 -- where every species
     //  of the quotient is lifted off zero -- takes the bounded contract.
-    //  Announced below.
+    //  Since C566 S10 this is the NAMED rung "reaction-off seed"
+    //  (columnLadder::reactionOffSeed), announced at verbosity >= 1.
     const solver::NDOptions boxedOpts = opts;
     //  THE CMO PHASES AS ONE CALLABLE (C184 slice 2): phase 1 and, for a
     //  reactive simultaneous column, phase 2, from a given start.  The body is
@@ -1913,24 +1918,15 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     //  only if that run returned NOT converged (the retry rung, below).
     auto cmoPhases = [&](const sVector& uStart) -> solver::NDResult
     {
-    if (reactive && meshBoxed)
-    {
-        opts.lower.clear();
-        opts.upper.clear();
-        opts.typX.clear();
-        opts.globalisation = solver::Globalisation::legacy;
-        refuseFractions = false;
-        if (verbosity >= 2)
-            std::cout << "  [solver] reactive column phase 1 (reaction off,"
-                         " products at x = 0): legacy Newton, no box; the"
-                         " bounded Armijo contract is taken from phase 2\n";
-    }
-    auto res = columnwork::columnNewton(work, "cmo.phase1", residual, uStart, opts);   // phase 1: reaction OFF (robust)
-    if (reactive && meshBoxed)
-    {
-        opts = boxedOpts;
-        refuseFractions = true;
-    }
+    //  Phase 1 (reaction OFF).  A column with a `reaction` block under the default
+    //  `newton bounded` runs it as the NAMED rung "reaction-off seed" (C566 S10;
+    //  columnLadder::reactionOffSeed: legacy line search, no box, fraction refusals
+    //  off, announced at verbosity >= 1); every other column runs it on `opts` as
+    //  declared.
+    auto phase1 = [&]() { return columnwork::columnNewton(work, "cmo.phase1", residual, uStart, opts); };
+    auto res = columnLadder::reactionOffSeedApplies(reactive, meshBoxed)
+             ? columnLadder::reactionOffSeed(opts, boxedOpts, refuseFractions, phase1, verbosity)
+             : phase1();
     //  UNDER THE FULL MESH THE CMO IS ONLY THE SEED, and it is the NON-REACTIVE
     //  one: the reaction enters through the full MESH's own homotopy below
     //  (C231, announced).
@@ -2310,7 +2306,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                                  { return thermodynamicSeed(Tr, xr, why); };
         rr.announce            = announceRetry;
         rr.prepare             = [&](const sVector&, const std::vector<sVector>&)
-                                 { rxnActive = false;  mCatScale = 1.0;  homotopyS = 1.0;  refuseFractions = true; };
+                                 { rxnActive = false;  mCatScale = 1.0;  homotopyS = 1.0;  refuseFractions = meshBoxed; };
         rr.run                 = [&](sVector& Tr, std::vector<sVector>& xr)
                                  { decanterTop(Tr, xr); return cmoPhases(packSeed(Tr, xr)); };
         rr.onRescued           = [&](const solver::NDResult& r2) { res = r2;  evidenceFrozen = false; };

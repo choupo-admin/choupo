@@ -168,6 +168,34 @@ solver::NDResult catalystContinuation(const std::function<void(scalar)>& setScal
     return res;
 }
 
+const char* const kReactionOffSeedRung = "reaction-off seed";
+
+bool reactionOffSeedApplies(bool hasReactionBlock, bool newtonBounded)
+{
+    return hasReactionBlock && newtonBounded;
+}
+
+solver::NDResult reactionOffSeed(solver::NDOptions& opts, const solver::NDOptions& boxedOpts,
+                                 bool& refuseFractions,
+                                 const std::function<solver::NDResult()>& phase1, int verbosity)
+{
+    opts.lower.clear();
+    opts.upper.clear();
+    opts.typX.clear();
+    opts.globalisation = solver::Globalisation::legacy;
+    refuseFractions = false;
+    if (verbosity >= 1)
+        std::cout << "  [solver] rung `" << kReactionOffSeedRung << "`: this column carries a"
+                     " `reaction` block, so its constant-molal phase 1 (reaction off, the"
+                     " products nobody feeds at x = 0) runs the legacy Newton (monotone line"
+                     " search, no bounds, no fraction refusals); it only seeds -- phase 2 and"
+                     " the full MESH run the bounded Armijo contract\n";
+    solver::NDResult res = phase1();
+    opts = boxedOpts;
+    refuseFractions = true;
+    return res;
+}
+
 std::string thermodynamicRetry(const ThermoRetry& r)
 {
     using columnInternal::sciStr;

@@ -82,7 +82,15 @@ struct Continuation
     sVector lnOffset;                  // the quotient the seed started at, per extent
     scalar  decHomS = 1.0;             // reflux blend: 0 = total condenser, 1 = the decanter
     columnDecanter::Trial decFrozen;   // the held decanter of the first rung
-    bool    refuseFractions = true;    // switched off for phase 1 of a reactive column
+    //  THE NEWTON CONTRACT THE RESIDUAL SERVES (C566 S10): two flags, set by the solve,
+    //  where a `meshBoxed` word used to be read beside them.
+    //  refuseFractions: a trial with a negative mole fraction is an InfeasibleTrial (the
+    //    bounded contract).  Off under `newton legacy;` and while the rung
+    //    "reaction-off seed" runs (columnLadder::reactionOffSeed).
+    //  refuseQuotient: gamma x <= 0 in a reaction-equilibrium row is an InfeasibleTrial;
+    //    off (the row is clamped at 1e-300) under `newton legacy;`.
+    bool    refuseFractions = true;
+    bool    refuseQuotient  = true;
 };
 
 struct TrialRecorder
@@ -107,7 +115,6 @@ struct ColumnEval
     const scalar&                 R;          // the reflux ratio the body is at
     const scalar&                 Rseed;
     const scalar&                 balanceScale;
-    bool                          meshBoxed = true;
 
     const std::vector<scalar>&    Ffeed;
     const std::vector<sVector>&   zfeed;

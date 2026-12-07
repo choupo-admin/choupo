@@ -130,6 +130,23 @@ struct ThermoRetry
 //  Returns the note of a retry that did not rescue the column ("" when it did).
 std::string thermodynamicRetry(const ThermoRetry& r);
 
+//  THE RUNG "reaction-off seed" (C566 S10, ruling e of the MESH-core design).
+//  SCOPE, exactly: the constant-molal phase 1 (reaction OFF) of a column that carries a
+//  `reaction` block, under the default `newton bounded`.  With the reaction off the
+//  products nobody feeds sit on x = 0, a degenerate face the fraction-to-boundary rule
+//  turns into a wall, so this one solve runs the LEGACY Newton: monotone line search,
+//  no box (lower, upper, typX cleared), fraction refusals off.  It only SEEDS: phase 2,
+//  the full MESH and every column without a `reaction` block run the bounded Armijo
+//  contract, and a case that declares `newton legacy;` is already legacy throughout
+//  (the rung does not apply to it).  Announced at verbosity >= 1, each time it runs.
+//  `opts` is set for the solve and restored to `boxedOpts` after it; `refuseFractions`
+//  is switched off for the solve and back on after it; `phase1` runs the Newton.
+extern const char* const kReactionOffSeedRung;
+bool reactionOffSeedApplies(bool hasReactionBlock, bool newtonBounded);
+solver::NDResult reactionOffSeed(solver::NDOptions& opts, const solver::NDOptions& boxedOpts,
+                                 bool& refuseFractions,
+                                 const std::function<solver::NDResult()>& phase1, int verbosity);
+
 //  THE PSEUDO-TRANSIENT RUNGS (C538 P1, Young): after the seed ladder has failed, the
 //  march (rung 2) and, if its hand-off stalled, the march again to a tight hand-off
 //  (rung 3).  Same equations, same Newton as the finisher; the first attempt's iterate

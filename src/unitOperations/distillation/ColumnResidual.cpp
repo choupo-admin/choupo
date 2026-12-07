@@ -130,9 +130,7 @@ scalar rateOnTrial(const columnState::ColumnEval& ev, const sVector& xj, scalar 
 void requireFractions(const columnState::ColumnEval& ev, const sVector& xj)
 {
     const std::size_t n = ev.n;
-    const bool meshBoxed = ev.meshBoxed;
-    const bool refuseFractions = ev.cont.refuseFractions;
-    if (!meshBoxed || !refuseFractions) return;
+    if (!ev.cont.refuseFractions) return;
     for (std::size_t i = 0; i < n; ++i)
         if (!(xj[i] >= -kFractionRoom))
             throw InfeasibleTrial("DistillationColumn(simultaneous): a MESH"
@@ -219,7 +217,6 @@ sVector residualWith(const columnState::ColumnEval& ev, const sVector& u,
     const scalar& R = ev.R;
     const scalar& Rseed = ev.Rseed;
     const scalar& balanceScale = ev.balanceScale;
-    const bool meshBoxed = ev.meshBoxed;
     const std::vector<scalar>& L = ev.traffic.L;
     const std::vector<scalar>& V = ev.traffic.V;
     const scalar& D = ev.traffic.D;
@@ -298,7 +295,7 @@ sVector residualWith(const columnState::ColumnEval& ev, const sVector& u,
             if (!rxnActive) { g[N*nv + k] = u[N*nv + k]; continue; }   // phase 1: ξ_k -> 0
             const std::size_t j = rxStages[k];
             g[N*nv + k] = reactionEquilibriumRow(ev, T[j], x[j], homotopyS, lnOffset[k],
-                                                 meshBoxed, lnXClosed, "simultaneous");
+                                                 ev.cont.refuseQuotient, lnXClosed, "simultaneous");
         }
     if (decant)
     {
