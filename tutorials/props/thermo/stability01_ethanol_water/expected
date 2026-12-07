@@ -6,3 +6,7 @@ diag    stab                   boxes            61               1e-4
 diag    stab                   eps              0.0001           1e-4
 diag    stab                   boxBudget        200000           1e-4
 diag    stab                   unresolved       0                1e-4
+diag    stab                   infeasible       0                1e-4
+diag    stab                   lowestBound      -4.05536013425e-05 1e-4
+diag    stab                   narrowest        0.0078125        1e-4
+diag    stab                   pending          0                1e-4

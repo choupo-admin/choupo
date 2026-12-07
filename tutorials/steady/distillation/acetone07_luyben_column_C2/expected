@@ -6,25 +6,25 @@ stream  ipaRecycle             F                0.00163333333333 1e-4
 stream  waterProduct           F                0.00963336111111 1e-4
 kpi     C2                     B                0.00963336111111 1e-4
 kpi     C2                     D                0.00163333333333 1e-4
-kpi     C2                     Q_condenser_kW   -121.004235238   1e-4
-kpi     C2                     Q_reboiler_kW    127.723059417    1e-4
+kpi     C2                     Q_condenser_kW   -120.997692216   1e-4
+kpi     C2                     Q_reboiler_kW    127.716252       1e-4
 kpi     C2                     R                0.849            1e-4
-kpi     C2                     T_bottom         366.993811838     1e-4
+kpi     C2                     T_bottom         366.993811837    1e-4
 kpi     C2                     T_top            356.030209984    1e-4
 kpi     C2                     feedStage        16               1e-4
 kpi     C2                     nFeeds           1                1e-4
 kpi     C2                     nSideDraws       0                1e-4
 kpi     C2                     nStages          19               1e-4
-kpi     C2                     x_B_HK           0.988106713122   1e-4
+kpi     C2                     x_B_HK           0.988106713123   1e-4
 kpi     C2                     x_D_LK           0.585852945867   1e-4
-utility C2                     heating.steamLP.duty_kW 127.723059417    1e-4
-utility C2                     heating.steamLP.T 366.993811838     1e-4
-utility C2                     heating.steamLP.kg_s 0.058427749047  1e-4
-utility C2                     heating.steamLP.eur_h 5.51763616681    1e-4
-utility C2                     cooling.coolingWater.duty_kW -121.004235238   1e-4
+utility C2                     heating.steamLP.duty_kW 127.716252       1e-4
+utility C2                     heating.steamLP.T 366.993811837    1e-4
+utility C2                     heating.steamLP.kg_s 0.0584246349498  1e-4
+utility C2                     heating.steamLP.eur_h 5.51734208641    1e-4
+utility C2                     cooling.coolingWater.duty_kW -120.997692216   1e-4
 utility C2                     cooling.coolingWater.T 356.030209984    1e-4
-utility C2                     cooling.coolingWater.kg_s 2.8948381636    1e-4
-utility C2                     cooling.coolingWater.eur_h 0.174246098743   1e-4
+utility C2                     cooling.coolingWater.kg_s 2.89468163195    1e-4
+utility C2                     cooling.coolingWater.eur_h 0.174236676791   1e-4
 #
 # --- THE NUMBERS THIS CASE EXISTS FOR, added by hand -----------------------
 #
@@ -36,16 +36,16 @@ utility C2                     cooling.coolingWater.eur_h 0.174246098743   1e-4
 #
 # The claim is REGRESSION.  0.5797 DISAGREES with Luyben's 0.6500 and is meant
 # to: it sits against the azeotrope acetone01 measured.
-stream  ipaRecycle             isopropanol      0.585852945885   1e-4
-stream  ipaRecycle             water            0.413460608525   1e-4
-stream  waterProduct           isopropanol      0.0118927188274  1e-4
-stream  waterProduct           water            0.988106713126   1e-4
+stream  ipaRecycle             isopropanol      0.585852945867   1e-4
+stream  ipaRecycle             water            0.413460608543   1e-4
+stream  waterProduct           isopropanol      0.0118927188305  1e-4
+stream  waterProduct           water            0.988106713123   1e-4
 stream  B1                     T                357.46           1e-4
 stream  ipaRecycle             T                355.984757788    1e-4
-stream  waterProduct           T                366.993811838     1e-4
-boundary global                 H_feeds_kW       -3191.00835706   1e-4
-boundary global                 Q_boundary_kW    6.71882417836    1e-4
-boundary global                 H_products_kW    -3184.28953288   1e-4
+stream  waterProduct           T                366.993811837    1e-4
+boundary global                 H_feeds_kW       -3190.99131561   1e-4
+boundary global                 Q_boundary_kW    6.71855978456    1e-4
+boundary global                 H_products_kW    -3184.27275583   1e-4
 boundary global                 residual_kW      0                abs:0.002483
 kpi     C2                     Q_reboiler_ownEnvelope_kW 131.883649559    1e-4
 kpi     C2                     feed_B1_T_bubble 357.684244349    1e-4
@@ -57,3 +57,15 @@ kpi     C2                     stagesUnstable   0                1e-4
 kpi     C2                     tpdMin           0                1e-4
 kpi     C2                     tpdMinStage      1                1e-4
 kpi     C2                     tpdTested        1                1e-4
+stream  boilup                 F                0.00302516027115 1e-4
+stream  boilup                 T                366.993811837    1e-4
+stream  condensate             F                0.00302003333333 1e-4
+stream  condensate             T                355.984757788    1e-4
+stream  overhead               F                0.00302003333333 1e-4
+stream  overhead               T                356.030209984    1e-4
+stream  reflux                 F                0.0013867        1e-4
+stream  reflux                 T                355.984757788    1e-4
+stream  sumpLiquid             F                0.0126585213823  1e-4
+stream  sumpLiquid             T                359.044700542    1e-4
+kpi     C2                     V_boilup_kmol_h  10.8905769762    1e-4
+kpi     C2                     boilupRatio      0.314029572468   1e-4
