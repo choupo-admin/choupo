@@ -4819,6 +4819,68 @@
           }
         }
       ]
+    },
+    "property-origins": {
+      "references": [
+        {
+          "text": "Joback, K. G.; Reid, R. C. (1987). Estimation of pure-component properties from group-contributions. Chem. Eng. Commun. 57(1-6), 233-243. doi:10.1080/00986448708960487",
+          "note": "The first-order group-contribution method the chapter and the engine evaluate.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1080/00986448708960487: authors, title, journal, volume, pages and year match",
+            "date": "2026-12-07"
+          }
+        },
+        {
+          "text": "Lee, B. I.; Kesler, M. G. (1975). A generalized thermodynamic correlation based on three-parameter corresponding states. AIChE J. 21(3), 510-527. doi:10.1002/aic.690210313",
+          "note": "The relation the engine uses for the acentric factor from Tb, Tc and Pc.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/aic.690210313: authors, title, journal, volume, pages and year match",
+            "date": "2026-12-07"
+          }
+        },
+        {
+          "text": "Ambrose, D.; Walton, J. (1989). Vapour pressures up to their critical temperatures of normal alkanes and 1-alkanols. Pure Appl. Chem. 61(8), 1395-1403. doi:10.1351/pac198961081395",
+          "note": "The corresponding-states vapour-pressure relation the engine evaluates when a record carries no correlation.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1351/pac198961081395: authors, title, journal, volume, pages and year match",
+            "date": "2026-12-07"
+          }
+        }
+      ]
+    },
+    "property-trust": {
+      "references": [
+        {
+          "text": "Ambrose, D.; Walton, J. (1989). Vapour pressures up to their critical temperatures of normal alkanes and 1-alkanols. Pure Appl. Chem. 61(8), 1395-1403. doi:10.1351/pac198961081395",
+          "note": "The corresponding-states vapour-pressure relation the engine evaluates when a record carries no correlation.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1351/pac198961081395: authors, title, journal, volume, pages and year match",
+            "date": "2026-12-07"
+          }
+        },
+        {
+          "text": "Van Ness, H. C.; Byer, S. M.; Gibbs, R. E. (1973). Vapor-liquid equilibrium: Part I. An appraisal of data reduction methods. AIChE J. 19(2), 238-244. doi:10.1002/aic.690190206",
+          "note": "Data reduction and the consistency of binary equilibrium data.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/aic.690190206: authors, title, journal, volume, pages and year match",
+            "date": "2026-12-07"
+          }
+        },
+        {
+          "text": "Wagner, W.; Pruss, A. (2002). The IAPWS formulation 1995 for the thermodynamic properties of ordinary water substance for general and scientific use. J. Phys. Chem. Ref. Data 31(2), 387-535. doi:10.1063/1.1461829",
+          "note": "The reference for water that the water record cites.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1063/1.1461829: authors, title, journal, volume, pages and year match",
+            "date": "2026-12-07"
+          }
+        }
+      ]
     }
   }
 }
