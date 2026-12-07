@@ -27,6 +27,7 @@ License
 \*---------------------------------------------------------------------------*/
 
 #include "core/InfeasibleTrial.H"
+#include "unitOperations/distillation/ColumnWork.H"
 #include "thermo/PropertyDomainError.H"
 #include "core/PropertySourceLog.H"
 #include "thermo/LiquidPropertyDoor.H"
@@ -383,6 +384,7 @@ struct ColumnEnthalpy
     //  [J/mol] a liquid of composition x at T.
     scalar hL(const sVector& x, scalar T) const
     {
+        columnwork::countH();
         return formation ? thermo->H_stream_formation(T, P, 0.0, x)
                          : thermo->Hliquid(T, x);
     }
@@ -393,6 +395,7 @@ struct ColumnEnthalpy
     //  exactly the published vapour's enthalpy.
     scalar hV(const sVector& y, scalar T) const
     {
+        columnwork::countH();
         if (!formation) return thermo->Hvapour(T, y);
         scalar s = 0.0;
         for (auto v : y) s += v;
@@ -2820,6 +2823,13 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                                           const ThermoPackage& thermo,
                                           int verbosity)
 {
+    //  C566 S1: the books of this column's Newton solves (counters only).
+    columnwork::ColumnWork work;
+    struct WorkPrinter
+    {
+        columnwork::ColumnWork& w; int v;
+        ~WorkPrinter() { if (v >= 2 && !w.rungs.empty()) std::cout << w.line(); }
+    } workPrinter{work, verbosity};
     auto operDict = dict->subDict("operation");
     //  A REACTIVE FULL MESH CARRIES THE REACTION (DEV.md 4c C231, C233).
     //  C169 refused `model fullMESH;` over a `reaction {}` because the stage
@@ -3945,6 +3955,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     std::mutex        trialRefusalLock;
     auto stageKOnTrial = [&](scalar Tj, const sVector& xj) -> sVector
     {
+        columnwork::countK();
         try
         {
             //  C245 3d: the incipient-vapour iteration's verdict is read; a
@@ -5040,7 +5051,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                          " products at x = 0): legacy Newton, no box; the"
                          " bounded Armijo contract is taken from phase 2\n";
     }
-    auto res = solver::newtonND(residual, uStart, opts);   // phase 1: reaction OFF (robust)
+    auto res = columnwork::columnNewton(work, "cmo.phase1", residual, uStart, opts);   // phase 1: reaction OFF (robust)
     if (reactive && meshBoxed)
     {
         opts = boxedOpts;
@@ -5054,7 +5065,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         rxnActive = true;                              // phase 2: reaction ON, seeded from phase 1
         if (kinetic)                                   // ramp the catalyst mass (continuation):
             for (scalar s : {0.01, 0.05, 0.2, 0.5, 1.0})   // a fast rate is stiff if switched on whole
-            { mCatScale = s; res = solver::newtonND(residual, res.x, opts); }
+            { mCatScale = s; res = columnwork::columnNewton(work, "cmo.catalystRamp", residual, res.x, opts); }
         else
         {
             //  THE EQUILIBRIUM PHASE 2: SEED THE QUOTIENT OFF ZERO, THEN RAMP
@@ -5121,7 +5132,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             while (sDone < 1.0 && ds >= 1.0 / 64.0)
             {
                 homotopyS = std::min(1.0, sDone + ds);
-                auto r = solver::newtonND(residual, uDone, opts);
+                auto r = columnwork::columnNewton(work, "cmo.kaHomotopy", residual, uDone, opts);
                 phase2Iters += r.iterations;
                 if (r.converged)
                 {
@@ -5370,7 +5381,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         {
             const scalar sTry = (sGood < 0.0) ? 0.0 : std::min<scalar>(1.0, sGood + step);
             decHomS = sTry;
-            auto r = solver::newtonND(residual, uc, opts);
+            auto r = columnwork::columnNewton(work, "cmo.decanterHomotopy", residual, uc, opts);
             ++rungs;  iters += r.iterations;
             if (verbosity >= 2)
                 std::cout << "    [decanter homotopy] s = " << sTry << (r.converged ? " converged in " : " FAILED after ")
@@ -5980,7 +5991,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                          " (the lever rule always derives the majority liquid); labels and published beta unchanged.\n";
         }
         splitFailNote.clear();
-        solver::NDResult r2 = solver::newtonND(residual2, u2, ob);
+        solver::NDResult r2 = columnwork::columnNewton(work, "twoLiquid.split", residual2, u2, ob);
         splitIters = r2.iterations;
         if (r2.structureFallback && verbosity >= 2)
             std::cout << "  [two liquids] the padded system's block-tridiagonal structure is FALSE here (max |J|"
@@ -6031,7 +6042,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                 if (a1 <= a0) uStart = pr.x;
             }
             catch (const std::exception&) {}
-            const solver::NDResult r3 = solver::newtonND(residual2, uStart, ob);
+            const solver::NDResult r3 = columnwork::columnNewton(work, "twoLiquid.afterMarch", residual2, uStart, ob);
             pm << "; the steady Newton then " << (r3.converged ? "CONVERGED in " : "stopped NOT converged after ")
                << r3.iterations << " iteration(s), |F| = " << r3.residual;
             splitIters += pr.innerIterations + r3.iterations;
@@ -6597,7 +6608,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         //  the thermodynamic profile only if that run returned NOT converged.
         auto newtonF = [&](const sVector& wStart) -> solver::NDResult
         {
-            solver::NDResult r = solver::newtonND(residualF, wStart, optsF);
+            solver::NDResult r = columnwork::columnNewton(work, "full", residualF, wStart, optsF);
             fullJacobianEvals += r.jacobianEvals;  fullNewtonIters += r.iterations;  ++fullNewtons;
             return r;
         };

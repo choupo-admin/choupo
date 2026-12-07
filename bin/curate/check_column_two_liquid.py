@@ -27,9 +27,8 @@ mkdtemp; the engine arms run on private copies of shipped cases).
       stage), and the named energy-closure line is published.
   (c) THE SHIPPED MODEL, `model fullMESH;`: converged, the stage energy rows
       re-read from the published profile close (the named closure is verified).
-  (d) A STABLE-EVERYWHERE COLUMN IS TODAY'S COLUMN: column02, column03 and
-      column07 with and without `liquidPhases two;` publish the same profile
-      and KPIs (only the announced line differs).
+  (d) MOVED (C566 S2a) to bin/curate/check_column_invariants.py as invariant I5
+      (a stable-everywhere column is today's column), one home, not duplicated.
   (e) `liquidPhases two;` on a model that cannot carry it (Wang-Henke) is refused
       by name.
   (f) (C538 P3c) `liquidPhases two;` with `condenser { type decanter; }` is
@@ -52,9 +51,7 @@ SOURCES = ["unitOperations/distillation/ColumnStageSplit.cpp", "solver/NewtonND.
            "solver/BlockTridiagonal.cpp"]
 DECANTER = "tutorials/steady/distillation/column26_butanol_water_decanter"
 C25B = "tutorials/steady/distillation/column29b_two_liquid_stages"
-STABLE = ["tutorials/steady/distillation/column02_simultaneous",
-          "tutorials/steady/distillation/column03_azeotrope_mesh",
-          "tutorials/steady/distillation/column07_naphtaliSandholm"]
+STABLE = ["tutorials/steady/distillation/column02_simultaneous"]   # arm (e) only; arm (d) is I5 of check_column_invariants
 NUM = r"([-+]?\d+\.?\d*(?:[eE][-+]?\d+)?)"
 
 
@@ -140,21 +137,6 @@ def main():
                     failures.append(f"{label}: the two-liquid stage energy rows do not close on the published profile")
                 notes.append(f"{label}: {int(ns)} split stages, iso {iso:.1e}, beta {bmin:.3f}..{bmax:.3f}")
 
-        for case in STABLE:
-            try:
-                with gatekit.probe_copy(case) as c0, gatekit.probe_copy(case) as c1:
-                    with_key(c1, "liquidPhases   two;")
-                    rc0, o0 = gatekit.run(solve, c0)
-                    rc1, o1 = gatekit.run(solve, c1)
-                    if rc0 != rc1:
-                        failures.append(f"(d) {Path(case).name}: exit {rc0} without the key, {rc1} with it")
-                        continue
-                    k0 = re.findall(r'"(?:T|x_\w+|y_\w+)": \[[^\]]*\]', o0)
-                    k1 = re.findall(r'"(?:T|x_\w+|y_\w+)": \[[^\]]*\]', o1)
-                    if k0 != k1 or not k0:
-                        failures.append(f"(d) {Path(case).name}: the profile moved with `liquidPhases two;` on a stable column")
-            except gatekit.GateRefusal as e:
-                failures.append(f"(d) {case}: {e}")
         #  (f) C538 P3c: a decanter COEXISTS with `liquidPhases two;` (before: refused).  column26's stages
         #  are all one liquid (the organic layer is refluxed), so the combination is accepted, announces
         #  that every stage is stable, and moves no number; R stays the decanter's result.
@@ -184,7 +166,7 @@ def main():
     finally:
         shutil.rmtree(work, ignore_errors=True)
     return gatekit.verdict("check_column_two_liquid", failures,
-                           f"{npass} kernel arms PASS; " + "; ".join(notes) + "; stable columns unmoved")
+                           f"{npass} kernel arms PASS; " + "; ".join(notes))
 
 
 if __name__ == "__main__":

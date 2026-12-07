@@ -8990,6 +8990,18 @@ PYEOF
     fi
     rm -f /tmp/tlgate.$$
 
+    # Column invariants (C566 S2a): zero catalyst = no reaction block (I3), E -> 1 (I4), `liquidPhases two` on a
+    # stable column bit for bit (I5, moved here from the two-liquid gate), a companion that copies the set (I6).
+    if gate_exec "$ROOT/bin/curate/check_column_invariants.py" > /tmp/cinvgate.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "column-invariants-gate" "$(head -1 /tmp/cinvgate.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_column_invariants.py)\n" "column-invariants-gate"
+        cat /tmp/cinvgate.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/cinvgate.$$
+
     # The analytic MESH Jacobian of the two-liquid and decanter columns against finite differences
     # (column29b, column26, split stages under a decanter); a planted wrong term must be seen.
     if gate_exec "$ROOT/bin/curate/check_column_analytic_jacobian.py" > /tmp/cajgate.$$ 2>&1; then
