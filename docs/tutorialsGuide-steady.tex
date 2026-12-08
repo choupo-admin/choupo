@@ -1709,7 +1709,7 @@ Table 1's tray geometry (2.900 m diameter, 0.600 m spacing, 4.9 m2 active area, 
 
 2. STAGE COUNT AND FEED STAGE -- and one AMBIGUITY, declared
 
-Choupo's Wang-Henke cascade numbers stage 1 = TOP TRAY and stage N = REBOILER; the total condenser sits outside the stage list (the distillate is y\_1, the vapour leaving the top tray, condensed). So 74 real trays plus the reboiler gives
+Choupo's column cascade numbers stage 1 = TOP TRAY and stage N = REBOILER; the total condenser sits outside the stage list (the distillate is y\_1, the vapour leaving the top tray, condensed). So 74 real trays plus the reboiler gives
 
 nStages 75 (= 74 trays + 1 reboiler) feedStage 37 (Table 2, taken as counted from the TOP)
 
@@ -1775,19 +1775,19 @@ B = F - D is the engine's mole balance: 452.710957 - 142.023556 = 310.687401 kmo
 
 18.5 C is about 26 K below the bubble point of the overhead at 658.6 kPa (the run prints the figure). The plant's condenser therefore SUBCOOLS its reflux, and the case declares it: `refluxTemperature 18.5 degC;`.
 
-What the engine does with it, in one line: the cold reflux is heated to saturation on the top tray by condensing vapour there, so the liquid that runs down the rectifying section is the pumped reflux times (1 + phi), phi = sensible heat of the reflux / latent heat of the overhead. Here phi = 0.219: the internal reflux ratio is 13.94 against the 11.44 the flow meters give. `refluxRatio` stays the EXTERNAL ratio of Table 2. The distillate leaves the same drum, so it is published at 18.5 C too.
+What the engine does with it, in one line: the cold reflux is heated to saturation on the top tray by condensing vapour there, so the liquid that runs down the rectifying section is the pumped reflux times (1 + phi), phi = sensible heat of the reflux / latent heat of the overhead. On the full MESH (10) the subcooling sits INSIDE stage 1's energy row, no phi loop: the run prints L\_1/(R D) = 1.222<!--golden: kpi splitter refluxInternalToExternal-$\to$, i.e. the internal reflux is that much larger than the external 11.44 the flow meters give; the overhead is 26.40<!--golden: kpi splitter refluxSubcooling\_K-$\to$ K below its bubble point. `refluxRatio` stays the EXTERNAL ratio of Table 2. The distillate leaves the same drum, so it is published at 18.5 C too.
 
 Until 2026-11-09 this number was transcribed and NOT USED (the column had no such keyword), and the case ran a column with 18 \% less internal traffic than the plant's. That was the larger part of the boiler-duty gap in (8).
 
 8. BOILER DUTY 10.240 MW -- compared, and NOT claimed as an anchor
 
-The run reports two reboiler duties against the Table-2 10.240 MW:
+The full MESH (10) solves one energy balance per stage, so the run reports ONE reboiler duty, and the reboiler's own envelope on the solved traffic agrees with it (the run prints both, to 1e-9 kW):
 
-Q\_reboiler\_kW 9.76 MW<!--golden: kpi splitter Q\_reboiler\_kW $\ast$1e-3-$\to$ (-4.7 \%) closes the column's overall enthalpy change Q\_reboiler\_ownEnvelope\_kW 10.45 MW<!--golden: kpi splitter Q\_reboiler\_ownEnvelope\_kW $\ast$1e-3-$\to$ (+2.0 \%) the reboiler's own envelope on the CMO traffic
+Q\_reboiler\_kW 9.76 MW<!--golden: kpi splitter Q\_reboiler\_kW $\ast$1e-3-$\to$ against the Table-2 10.240 MW: -4.7 \%
 
-(With saturated reflux, before (7), the first was 8.09 MW, -21 \%.)
+The condenser duty of 10.15 MW<!--golden: kpi splitter Q\_condenser\_kW $\ast$-1e-3-$\to$ is split by the run into the latent heat of the overhead, 8.33 MW<!--golden: kpi splitter Q\_condenserCondensing\_kW $\ast$-1e-3-$\to$, and the sensible heat of taking the reflux down to 18.5 C, 1.82 MW<!--golden: kpi splitter Q\_condenserSubcooling\_kW $\ast$-1e-3-$\to$. (On Wang-Henke, until 2026-12, the same column gave a BRACKET -- one duty from the overall balance and a higher one from the reboiler's envelope on constant-molar-overflow traffic -- because that path solves no stage energy balance. The full MESH replaces the bracket by one number; the price is that it is a prediction that can miss, and it misses.)
 
-The two differ because the Wang-Henke path solves M and E under CONSTANT MOLAR OVERFLOW: the internal traffic is fixed by R, phi, D and q, and NO per-stage energy balance is solved. The first duty is the remainder of the column's overall balance, so the ledger closes on it BY CONSTRUCTION and the run says so; the second prices the boil-up that traffic implies. The measured value lies between them. Neither is an anchor row: a column with no stage energy equation brackets the plant's duty, it does not predict it. Nothing was adjusted to bring either number closer.
+The duty is a COMPARISON, not an anchor, and the budget of the gap is this, each line MEASURED or stated as unknown: the feed state is an assumption (A1: Table 2 prints no feed temperature). Declaring the feed a saturated liquid at the column pressure instead (q = 1, the variant S3 ran) gives 10019 kW, so the feed state alone is worth 257 kW of the 478; that variant is NOT adopted here, it is the measured size of the assumption. the remaining 221 kW to 10240 kW lies inside what the paper leaves unknown: the origin of its duty figure (a steam-meter reading or a reconciled / simulated number is not stated), and A2 (one column pressure; a 74-tray valve column puts the reboiler above the top pressure, which raises the reboiler enthalpy). the 119.1 \% efficiency is a TWO-KEY average (p. 4580, defined on the pseudo-binary key fraction) that this model applies to every component: an extrapolation, stated in (11). Nothing was adjusted to bring the number closer.
 
 9. THERMO -- mirroring the paper, not substituting for it
 
@@ -1795,9 +1795,9 @@ The paper states its own model: liquid activity by UNIFAC, vapour pressure by An
 
 TWO CAVEATS THE RUN ANNOUNCES FOR ITSELF, repeated here so they are read before the numbers and not after: seven of the nine component records carry `reviewStatus interim` (imported from CoolProp 7.2.0, not yet checked against primaries). The thermodynamics under this anchor is not itself anchored. propane's Antoine fit is declared valid to 320.7 K and the stripping section runs to about 329 K, so its Psat is EXTRAPOLATED there. Propane is 1.5 wt \% of the feed and leaves overhead; the extrapolation is announced by the engine on every run and is not corrected here.
 
-10. METHOD -- Wang-Henke, and it is not a preference
+10. METHOD -- the full MESH (C603), and it is not a preference
 
-On the Wang-Henke path the efficiency is folded into an effective K with the vapour from the tray below lagged one outer pass. (`model simultaneous` carries the same relation inside its rows since C538, but its Newton does not converge this 75-stage column from the default start, with or without the efficiency: measured 2026-11-29, exit 2 at E = 1 too.) So this case is Wang-Henke. It costs iterations: the corpus's other columns converge in tens of outer passes, this one in several hundred, because 74 trays of a close-boiling pair is a long cascade. maxOuterIter is raised accordingly.
+`model fullMESH;` solves, per stage, the material and energy balances and the equilibrium together, with the Murphree efficiency inside the vapour rows (y\_j = y\_\{j+1\} + E (K\_j x\_j - y\_\{j+1\})). What it adds over the Wang-Henke path this case ran on until 2026-12: ONE reboiler duty, from the stage energy balances, not a bracket (8); the subcooled reflux inside stage 1's energy row (7), and the condenser duty split by the run into condensing and subcooling (8); traffic that is solved, not constant molar overflow. Its Newton starts from the constant-molar-overflow solution at the internal reflux (announced by the run) and converges in 5 full-MESH iterations after the 31 of that start, with the Jacobian of the Murphree map by the chain rule (announced). Measured on one thread (the browser has no threads): 6.5 s, about half the time of the Wang-Henke run of the same column, which is why the case ships on the full MESH and the home page can run it in the browser. (Earlier, `model simultaneous` did not converge this 75-stage column from the default start, E = 1 included, measured 2026-11-29; the seed is what changed.) The companion column15 stays on Wang-Henke, with the efficiency folded into an effective K; it is the E = 1 control of (15) and the representative of that path.
 
 11. E\_MV = 1.191 IS A MEASURED INPUT, AND IT IS ABOVE 1
 
@@ -1841,19 +1841,19 @@ THE COMPARISON IS DRAWN BY THE RUN, NOT TYPED HERE (C271). `system/postDict` dec
 
 What the views show, in words (the numbers are theirs): the two anchored keys (i-butane overhead, n-butane in the bottoms) agree with Table 2 at the 1 \% level the source itself supports; the two minor keys do not.
 
-TWO OF THE FOUR KEY ROWS AGREE, AT THE 1 \% LEVEL THE SOURCE ITSELF SUPPORTS; TWO DO NOT, AND THEY MISS IN OPPOSITE SENSES: the rectifying section is too clean (n-butane overhead 0.008 wt \% against 0.2) while the stripping section is not clean enough (i-butane in the bottoms 37 \% high). The first WIDENED when the subcooled reflux was declared (7): the internal reflux rose by 22 \% and the overhead got cleaner still (it was 0.11 wt \% on saturated reflux). The traffic is now the plant's and the overhead is cleaner than the plant's, so the open question sits in the separating power itself -- the relative volatility near the top, or the 119 \% efficiency, which the paper back-calculated with its own model. Neither is a rounding effect at the printing-resolution band. They are recorded, not tuned. What can be said without guessing: The efficiency does not explain the pair. Column15 (E\_MV = 1) gives 0.076 wt \% n-butane overhead and 0.444 wt \% i-butane in the bottoms -- the plant's 0.2 lies ABOVE both arms and its 0.3 BELOW both. The paper's own balance cannot resolve either number. Feed i-butane (7712.8 kg/h) less the printed distillate i-butane (7587.5) leaves 125 kg/h for the bottoms, 0.69 wt \% of 18119 kg/h, against the printed 0.3: the printed bottoms value contradicts the printed feed and distillate, and the model (0.41) lies between them. For n-butane the feed minus the printed bottoms is -15 kg/h for the distillate, so the printed 16 kg/h is inside the table's own 30 kg/h closure error. Two of the four measured numbers are therefore not usable as a target below \textasciitilde{}1 \%. Candidate model gaps acting on exactly these minors: the single column pressure (A2: the stripping section runs colder than the plant), the tray-numbering direction (A0), the constant-molar-overflow traffic (8), the absent per-stage energy balance (8), seven interim component records.
+TWO OF THE FOUR KEY ROWS AGREE, AT THE 1 \% LEVEL THE SOURCE ITSELF SUPPORTS; TWO DO NOT, AND THEY MISS IN OPPOSITE SENSES: the rectifying section is too clean (n-butane overhead 0.011 wt \% against 0.2) while the stripping section is not clean enough (i-butane in the bottoms 38 \% high). The first WIDENED when the subcooled reflux was declared (7): the internal reflux rose by 22 \% and the overhead got cleaner still (it was 0.11 wt \% on saturated reflux). The traffic is now the plant's and the overhead is cleaner than the plant's, so the open question sits in the separating power itself -- the relative volatility near the top, or the 119 \% efficiency, which the paper back-calculated with its own model. Neither is a rounding effect at the printing-resolution band. They are recorded, not tuned. What can be said without guessing: The efficiency does not explain the pair. Column15 (E\_MV = 1) gives 0.076 wt \% n-butane overhead and 0.444 wt \% i-butane in the bottoms -- the plant's 0.2 lies ABOVE both arms and its 0.3 BELOW both. The paper's own balance cannot resolve either number. Feed i-butane (7712.8 kg/h) less the printed distillate i-butane (7587.5) leaves 125 kg/h for the bottoms, 0.69 wt \% of 18119 kg/h, against the printed 0.3: the printed bottoms value contradicts the printed feed and distillate, and the model (0.41) lies between them. For n-butane the feed minus the printed bottoms is -15 kg/h for the distillate, so the printed 16 kg/h is inside the table's own 30 kg/h closure error. Two of the four measured numbers are therefore not usable as a target below \textasciitilde{}1 \%. Candidate model gaps acting on exactly these minors: the single column pressure (A2: the stripping section runs colder than the plant), the tray-numbering direction (A0), the single feed-state assumption (A1, 8), seven interim component records.
 
 THE OTHER FIVE COMPONENTS ARE NOT ANCHOR ROWS and are listed only so nobody reads their absence as concealment: propane 4.84 vs 5.3 wt \% overhead and 0.00 vs 0.3 in the bottoms; trans-2-butene 0.001 vs 0.6 overhead; 1-butene / i-butene 0.63 / 0.63 against the printed 0.4 / 0.0. Record section 5.4 already showed these do not close in the SOURCE -- propane +23 \%, i-butene -100 \%, trans-2-butene +155 \% between the feed and the two products as printed -- so a number computed here has nothing to be compared against. Anchoring on them would be measuring the printing.
 
 15. THE TWO ARMS, side by side
 
-column14 (E\_MV = 1.191) against column15 (E\_MV = 1.0), everything else identical (both re-run 2026-11-09, subcooled reflux declared in both):
+column14 (E\_MV = 1.191) against column15 (E\_MV = 1.0), everything else identical but the solution method (10) (column14 on the full MESH, re-run 2026-12-08; column15 on Wang-Henke, run 2026-11-09; subcooled reflux declared in both):
 
 quantity E\_MV 1.191 E\_MV 1.0 measured
 
-distillate i-butane, wt \% 93.904 93.831 93.5 distillate n-butane, wt \% 0.0082 0.0755 0.2 bottoms i-butane, wt \% 0.411 0.444 0.3 bottoms n-butane, wt \% 97.979 97.949 98.1 reboiler temperature, K 335.085 335.081 -- reboiler duty, MW 9.762<!--golden: kpi splitter Q\_reboiler\_kW $\ast$1e-3-$\to$ 9.756<!--golden: @steady/distillation/column15\_klemola\_ideal\_trays kpi splitter Q\_reboiler\_kW $\ast$1e-3-$\to$ 10.24 outer iterations (last pass) 597 711 --
+distillate i-butane, wt \% 93.898 93.831 93.5 distillate n-butane, wt \% 0.0115 0.0755 0.2 bottoms i-butane, wt \% 0.414 0.444 0.3 bottoms n-butane, wt \% 97.977 97.949 98.1 reboiler temperature, K 335.085 335.081 -- reboiler duty, MW 9.762<!--golden: kpi splitter Q\_reboiler\_kW $\ast$1e-3-$\to$ 9.756<!--golden: @steady/distillation/column15\_klemola\_ideal\_trays kpi splitter Q\_reboiler\_kW $\ast$1e-3-$\to$ 10.24 Newton / outer iterations 5 (+31 CMO) 711 outer --
 
-WHAT THE EFFICIENCY BUYS, read off that table: the major components move by less than 0.1 wt \% and the MINOR key overhead by a factor of 9 (n-butane, 0.076 $\to$ 0.008 wt \%); i-butane in the bottoms moves by 8 \%. With the plant's internal reflux BOTH arms are cleaner overhead than the plant (0.2 wt \%). On saturated reflux the two arms bracketed that number, and the case read the bracket as support for the measured efficiency; that reading rested on a column with 18 \% too little traffic and is withdrawn. What stands: the efficiency acts on the impurity, not on the major split.
+WHAT THE EFFICIENCY BUYS, read off that table: the major components move by less than 0.1 wt \% and the MINOR key overhead by a factor of 7 (n-butane, 0.076 $\to$ 0.011 wt \%, a factor of 7 across the two paths); i-butane in the bottoms moves by 7 \%. With the plant's internal reflux BOTH arms are cleaner overhead than the plant (0.2 wt \%). On saturated reflux the two arms bracketed that number, and the case read the bracket as support for the measured efficiency; that reading rested on a column with 18 \% too little traffic and is withdrawn. What stands: the efficiency acts on the impurity, not on the major split.
 
 That shape is worth more than a single number. At 74 trays and R = 11.4 this column is far past the point where separating power limits the major components; extra power goes almost entirely into the impurity that is left, which is exactly where a plant's money is. A student who expects a 19 \% efficiency bonus to show up as a 19 \% anything will not find it, and finding out why is the lesson.
 
@@ -1864,16 +1864,16 @@ That shape is worth more than a single number. At 74 trays and R = 11.4 this col
 \goldrow{stream}{feed}{F}{0.125753043611}
 \goldrow{kpi}{splitter}{B}{0.0863020558333}
 \goldrow{kpi}{splitter}{D}{0.0394509877778}
-\goldrow{kpi}{splitter}{L\_rect}{0.549967472303}
-\goldrow{kpi}{splitter}{L\_strip}{0.661387935774}
-\goldrow{kpi}{splitter}{Q\_condenser\_kW}{-10152.8945108}
-\goldrow{kpi}{splitter}{Q\_reboiler\_kW}{9762.14771652}
+\goldrow{kpi}{splitter}{Q\_condenser\_kW}{-10152.968018}
+\goldrow{kpi}{splitter}{Q\_reboiler\_kW}{9762.21885039}
 \goldrow{kpi}{splitter}{R}{11.440296}
-\goldrow{kpi}{splitter}{T\_bottom}{335.085473659}
-\goldrow{kpi}{splitter}{T\_top}{319.766596166}
-\goldrow{kpi}{splitter}{V\_rect}{0.589418460081}
-\goldrow{kpi}{splitter}{V\_strip}{0.57508587994}
-\goldmore{35}
+\goldrow{kpi}{splitter}{T\_bottom}{335.085238048}
+\goldrow{kpi}{splitter}{T\_top}{319.767242057}
+\goldrow{kpi}{splitter}{feedStage}{37}
+\goldrow{kpi}{splitter}{murphreeEfficiency}{1.191}
+\goldrow{kpi}{splitter}{nStages}{75}
+\goldrow{kpi}{splitter}{x\_B\_HK}{0.982482074068}
+\goldmore{46}
 \end{tutgolden}
 
 \clearpage
@@ -1916,13 +1916,13 @@ WHAT THE TWO ARMS ACTUALLY GAVE
 
 quantity E\_MV 1.191 E\_MV 1.0 measured
 
-distillate i-butane, wt \% 93.904 93.831 93.5 distillate n-butane, wt \% 0.0082 0.0755 0.2 bottoms i-butane, wt \% 0.411 0.444 0.3 bottoms n-butane, wt \% 97.979 97.949 98.1 top temperature, K 319.767<!--golden: @steady/distillation/column14\_klemola\_c4\_splitter kpi splitter T\_top-$\to$ 319.646<!--golden: kpi splitter T\_top-$\to$ -- reboiler temperature, K 335.085<!--golden: @steady/distillation/column14\_klemola\_c4\_splitter kpi splitter T\_bottom-$\to$ 335.081<!--golden: kpi splitter T\_bottom-$\to$ -- reboiler duty, MW 9.762<!--golden: @steady/distillation/column14\_klemola\_c4\_splitter kpi splitter Q\_reboiler\_kW $\ast$1e-3-$\to$ 9.756<!--golden: kpi splitter Q\_reboiler\_kW $\ast$1e-3-$\to$ 10.24 outer iterations (last pass) 597 711 --
+distillate i-butane, wt \% 93.898 93.831 93.5 distillate n-butane, wt \% 0.0115 0.0755 0.2 bottoms i-butane, wt \% 0.414 0.444 0.3 bottoms n-butane, wt \% 97.977 97.949 98.1 top temperature, K 319.767<!--golden: @steady/distillation/column14\_klemola\_c4\_splitter kpi splitter T\_top-$\to$ 319.646<!--golden: kpi splitter T\_top-$\to$ -- reboiler temperature, K 335.085<!--golden: @steady/distillation/column14\_klemola\_c4\_splitter kpi splitter T\_bottom-$\to$ 335.081<!--golden: kpi splitter T\_bottom-$\to$ -- reboiler duty, MW 9.762<!--golden: @steady/distillation/column14\_klemola\_c4\_splitter kpi splitter Q\_reboiler\_kW $\ast$1e-3-$\to$ 9.756<!--golden: kpi splitter Q\_reboiler\_kW $\ast$1e-3-$\to$ 10.24 iterations: Newton (+31 CMO) 5 711 outer --
 
 (Header re-read 2026-11-25 against the engine's own run. The table had been taken before the subcooled reflux was declared and said 94.033 / 93.975 and 0.0015 / 0.0144 wt \%, 0.351 / 0.378 and 97.984 / 97.977, tops at 314.250 / 314.116 K and 349 / 426 iterations. The wt \% are read from the run's distillate and bottoms streams with the catalogue's molar masses, as in column14's own section 15, which carries the same table.)
 
-The efficiency moves the MAJOR components by almost nothing (i-butane overhead by 0.07 wt \%) and the MINOR key in each product by a real factor (n-butane carried overhead rises about 9x when the efficiency is switched off; i-butane lost to the bottoms rises 8 \%). At 74 trays and R = 11.4 the column is far past the point where separating power limits the majors, so extra power goes entirely into the impurity that is left. column14's flowsheetDict section 15 argues that at length; this is the same table so that either case can be read alone.
+The efficiency moves the MAJOR components by almost nothing (i-butane overhead by 0.07 wt \%) and the MINOR key in each product by a real factor (n-butane carried overhead rises about 7x when the efficiency is switched off; i-butane lost to the bottoms rises 8 \%). At 74 trays and R = 11.4 the column is far past the point where separating power limits the majors, so extra power goes entirely into the impurity that is left. column14's flowsheetDict section 15 argues that at length; this is the same table so that either case can be read alone.
 
-WHAT THIS ARM ESTABLISHES, and it belongs here because this is the case that establishes it: at E\_MV = 1 the model already carries 0.0755 wt \% n-butane overhead against the plant's 0.2, so both arms are CLEANER overhead than the plant, and the declared efficiency (0.0082 wt \%) moves the model further from that one number, not closer. Recorded; not explained here and not tuned away.
+WHAT THIS ARM ESTABLISHES, and it belongs here because this is the case that establishes it: at E\_MV = 1 the model already carries 0.0755 wt \% n-butane overhead against the plant's 0.2, so both arms are CLEANER overhead than the plant, and the declared efficiency moves the model further from that one number, not closer. Recorded; not explained here and not tuned away.
 
 ONE MORE OBSERVATION, and it is about the ENGINE rather than the column. This pair used to carry two energy audits that disagreed wildly (column14 at 98.42 \%, this arm at -256.84 \%, a residual of 670.7 kW) although the product enthalpies agreed to 0.8 kW. That is gone: both runs now close their plant energy boundary with a residual of 0.000 kW. What remains is a CMO property, stated in the run: the reboiler's own envelope on the CMO traffic (10.45 MW) does not agree with the plug's duty (9.76 MW), because CMO solves no stage energy balance.
 
@@ -2910,6 +2910,53 @@ Sources: K. Kraemer, S. Kossack, W. Marquardt, "Efficient optimization-based des
 \goldrow{stream}{reflux}{F}{0.0277777777778}
 \goldrow{stream}{reflux}{T}{354.03474662}
 \goldmore{39}
+\end{tutgolden}
+
+\clearpage
+\tutentry{column34\_subcooled\_reflux\_limit}{tutorials/steady/distillation/column34\_subcooled\_reflux\_limit}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (colSat) at (0.0,-0.0) {\textbf{colSat}\\[-1pt]{\tiny distillationColumn}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (colLimit) at (0.0,-1.7) {\textbf{colLimit}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(colSat.west)+(-1.05,0.00)$) -- ($(colSat.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feedA};
+  \draw[->] ($(colLimit.west)+(-1.05,0.00)$) -- ($(colLimit.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feedB};
+  \draw[->] ($(colSat.east)+(0,-0.17)$) -- ($(colSat.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distA};
+  \draw[->] ($(colSat.east)+(0,0.17)$) -- ($(colSat.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {botA};
+  \draw[->] ($(colLimit.east)+(0,-0.17)$) -- ($(colLimit.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distB};
+  \draw[->] ($(colLimit.east)+(0,0.17)$) -- ($(colLimit.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {botB};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Limit of the subcooled reflux: refluxTemperature at the distillate bubble point equals the saturated reflux (two 8-stage benzene/toluene full-MESH columns)}
+\begin{tutnarrative}
+WHAT IT IS. The smallest full-MESH column that can show the LIMIT of the subcooled-reflux branch (C603). Two identical eight-stage benzene/toluene columns (ideal liquid, ideal vapour, total condenser, feed on stage 4, same feed, R = 2, D = 50 kmol/h, 1 atm), differing in ONE line:
+
+colSat no `refluxTemperature`: the reflux is the saturated liquid; colLimit `refluxTemperature` = the distillate's own bubble point T\_bub at the column pressure, written to the digits the engine prints for colSat's distillate.
+
+WHY. A subcooled branch priced at a state different from the one its residual uses would show a subcooling duty at ZERO subcooling, or move the duties off the saturated answer. At T\_R = T\_bub the branch must collapse onto the saturated one: refluxSubcooling\_K = 0, Q\_condenserSubcooling\_kW = 0 and every duty equal to colSat's. (L\_1/(R D) is NOT 1 here: 0.980277, the latent-heat departure of the stages from constant molal overflow, present with or without subcooling.) check\_subcooled\_reflux\_limit READS this case's golden and checks exactly that; it solves nothing. T\_bub = 355.091761674 K is colSat's distillate temperature; the 3e-10 K left below the bubble point is the 12-digit rounding of that number.
+
+HOW T\_bub WAS OBTAINED. By running colSat first (no refluxTemperature) and reading its distillate stream temperature (the bubble point the engine itself solved for the condensate xD at P); nothing is typed from memory. If the thermo package or the spec changes, re-read it and re-record.
+
+TARGET. An identity, not a measurement: colLimit = colSat to the Newton tolerance. Nothing measured stands behind the absolute numbers.
+
+DATA. The case's own constant/ (the public benzene/toluene records, as column27). Theory Guide: the subcooled reflux of the full MESH.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{stream}{botA}{F}{0.0138888888889}
+\goldrow{stream}{botA}{T}{379.744015525}
+\goldrow{stream}{botB}{F}{0.0138888888889}
+\goldrow{stream}{botB}{T}{379.744015525}
+\goldrow{stream}{distA}{F}{0.0138888888889}
+\goldrow{stream}{distA}{T}{355.091761674}
+\goldrow{stream}{distB}{F}{0.0138888888889}
+\goldrow{stream}{distB}{T}{355.091761674}
+\goldrow{stream}{feedA}{F}{0.0277777777778}
+\goldrow{stream}{feedA}{T}{365}
+\goldrow{stream}{feedB}{F}{0.0277777777778}
+\goldrow{stream}{feedB}{T}{365}
+\goldrow{stream}{boilup}{F}{0.0387205614666}
+\goldrow{stream}{boilup}{T}{379.744015525}
+\goldmore{89}
 \end{tutgolden}
 
 \clearpage
@@ -13493,7 +13540,7 @@ maximise water\_recovery varying feed pressure and the (continuous) module count
 
 Recovery and wall saturation pull AGAINST each other: every extra \% recovery concentrates the retentate and drives the WALL composition (bulk x polarisation) further into supersaturation. The optimum therefore sits ON the scaling limit -- at least one of the two constraints is ACTIVE, with a strictly positive Lagrange multiplier (the shadow price: how much more recovery one unit of scaling head-room would buy). That is exactly what the SQP trace prints.
 
-GOLDEN-CHECKED regression: the SQP now converges to a CERTIFIED KKT optimum (||grad L||inf \textasciitilde{} 3e-8, all feasibility 0, complementarity \textasciitilde{}1e-8, calcite-wall constraint ACTIVE with lambda \textasciitilde{} 1.14 > 0). Because this is a certified stationary point -- not a guessed answer -- its KPIs are pinned in `expected`, which ALSO guards against a regression to the singular-QP failure a readiness review caught earlier (a "QP subproblem failed: KKT system singular -- LICQ failure" at iteration 1 that left the design infeasible). The KPIs still inherit the polarisation + Davies model assumptions; the golden locks the answer THIS model gives at the certified optimum, not an independent ground truth. (If the engine ever fails to converge again, the optimum block prints an explicit "NO KKT certificate ... NOT a certified optimum" block -- never the misleading all-zeros certificate it used to forge on the failure path.)
+GOLDEN-CHECKED regression: the SQP now converges to a CERTIFIED KKT optimum (||grad L||inf \textasciitilde{} 3e-8, all feasibility 0, complementarity \textasciitilde{}1e-8, calcite-wall constraint ACTIVE, its multiplier positive). Because this is a certified stationary point -- not a guessed answer -- its KPIs are pinned in `expected`, which ALSO guards against a regression to the singular-QP failure a readiness review caught earlier (a "QP subproblem failed: KKT system singular -- LICQ failure" at iteration 1 that left the design infeasible). The KPIs still inherit the polarisation + Davies model assumptions; the golden locks the answer THIS model gives at the certified optimum, not an independent ground truth. (If the engine ever fails to converge again, the optimum block prints an explicit "NO KKT certificate ... NOT a certified optimum" block -- never the misleading all-zeros certificate it used to forge on the failure path.)
 
 Two design variables, written through \$references so the SQP can drive them and the trace shows their canonical-SI values.
 

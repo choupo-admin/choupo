@@ -52,6 +52,7 @@ License
 #include "ColumnLayout.H"
 #include "ColumnState.H"
 #include "ColumnResidual.H"
+#include "ColumnMurphreeJacobian.H"
 #include "ColumnJacobian.H"
 #include "ColumnLadder.H"
 #include "ColumnPublish.H"
@@ -1452,6 +1453,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         reactive, kinetic, extentOf, rxStages, nu, mCatPerStage,
         lnKaAt, rateAt };
     ev.refluxShare = refluxShare;                  // C587 S-B3a1 (nullptr: stage 1)
+    ev.refluxT = spec.hasRefluxT ? &spec.Treflux : nullptr;   // C603 S1 (nullptr: bubble point)
     auto requireFractions = [&](const sVector& xj) { columnResidual::requireFractions(ev, xj); };
     auto stageKOnTrial = [&](scalar Tj, const sVector& xj) -> sVector
     { return columnResidual::stageKOnTrial(ev, Tj, xj); };
@@ -1876,6 +1878,38 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         throw std::runtime_error("DistillationColumn(simultaneous): solverDict `jacobian"
             " analytic;` was asked and does not apply: " + analyticWhyNot + ".");
     const bool analyticJac = (jacWord != "fd") && analyticWhyNot.empty();
+    //  C603 S3: A MURPHREE COLUMN'S JACOBIAN BY THE CHAIN RULE.  The tray vapour
+    //  reads every stage below (y_j = E y*_j + (1 - E) y_{j+1}), so F's Jacobian
+    //  is dense above the diagonal; its factors are not: dF/du = H_u + H_y M Y*_u
+    //  with Y*_u block-diagonal, H_u block-tridiagonal, H_y banded and M the
+    //  map's closed-form derivative (columnMurphree, ColumnMurphreeJacobian.H).
+    //  About 6 nv + 6 n residual passes and nv + 1 K sweeps (2 probes each) in
+    //  place of 2 N nv residual passes.  The first iteration's dense audit
+    //  measures it (announced); `jacobian fd;` keeps the dense differences.  Not
+    //  with reflux shares or a decanter (rows read y_1 everywhere) or a tail.
+    std::atomic<long> murphreeSweeps[2] = {{0}, {0}};
+    //  Which Jacobian the Murphree Newton ran, for the publication's line (C603 S4): the last
+    //  solve to run (CMO, then the full MESH) overwrites it.
+    std::string murphreeJacobianRan = "the dense finite-difference Jacobian";
+    columnMurphree::ChainProblem murphreeChain;
+    const bool murphreeChainOn = murphreeMesh && !refluxShare && !decant && nU == N*nv
+                              && jacWord != "fd";
+    if (murphreeChainOn)
+    {
+        murphreeJacobianRan = "the chain-rule Jacobian (Murphree map in closed form, C603 S3)";
+        murphreeChain.N = N;  murphreeChain.bs = nv;  murphreeChain.n = n;
+        murphreeChain.E = EmvMesh;  murphreeChain.jTop = murphreeTopIsDevice ? 1 : 0;
+        murphreeChain.yStarStage = [&](const sVector& uu, std::size_t k)
+        { return columnResidual::stageVapourStar(ev, uu, k); };
+        murphreeChain.rowsGivenY = [&](const sVector& uu, const std::vector<sVector>& yy)
+        { return columnResidual::residualWith(ev, uu, nullptr, false, &yy); };
+        opts.denseJacobian = [&](const sVector& uu, std::vector<sVector>& J)
+        {
+            murphreeChain.h0 = opts.fdStep;  murphreeChain.typX = &opts.typX;
+            murphreeChain.lower = &opts.lower;  murphreeChain.upper = &opts.upper;
+            columnMurphree::jacobian(murphreeChain, uu, J, murphreeSweeps);
+        };
+    }
     if (lnQClosed)             // C545: the explicit ln x term of the equilibrium row, exact
     columnJacobian::install(opts, lnQPair);
     //  A GATE'S SABOTAGE, never a setting: CHOUPO_COLUMN_JACOBIAN_SABOTAGE=1 plants ONE wrong
@@ -2429,8 +2463,23 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                   << res.analyticMismatch << std::defaultfloat << " (relative to the row's"
                      " largest entry; " << analyticPackageEvals << " stage gamma-derivative"
                      " evaluations in all)\n";
+    else if (verbosity >= 2 && murphreeChainOn)
+    {
+        std::cout << "  [solver] MESH Jacobian of the Murphree column by the CHAIN RULE (C603 S3: dF/du ="
+                     " H_u + H_y M Y*_u, the Murphree map M in closed form, the three factors by coloured"
+                     " central differences): " << murphreeSweeps[0].load() << " K sweeps and "
+                  << murphreeSweeps[1].load() << " residual passes in all";
+        if (std::isfinite(res.analyticMismatch))
+            std::cout << "; largest departure from the dense finite-difference Jacobian"
+                      << (res.auditReused ? " (this unit's first audit)" : " on the first iteration")
+                      << " = " << std::scientific << std::setprecision(2) << res.analyticMismatch
+                      << std::defaultfloat << " (relative to the row's largest entry)";
+        std::cout << "\n";
+    }
     else if (verbosity >= 2 && jacWord == "auto" && !analyticWhyNot.empty())
-        std::cout << "  [solver] MESH Jacobian by coloured finite differences (" << analyticWhyNot << ")\n";
+        std::cout << "  [solver] MESH Jacobian by "
+                  << (murphreeMesh ? "DENSE finite differences (" : "coloured finite differences (")
+                  << analyticWhyNot << ")\n";
     if (verbosity >= 2 && analyticJac && decant)
         std::cout << "  [solver] the decanter's rows and unknowns are inside the analytic Jacobian (R shifts"
                      " every stage's traffic, the reflux composition, the layers' equal-activity and lever"
@@ -2450,6 +2499,67 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                                   : "; Jacobians built with 3-color finite differences (")
                   << res.jacobianEvals << " residual evaluations total)\n";
 
+    //  C603: THE SUBCOOLED REFLUX'S SEED.  The CMO rows have no energy row and never see T_R:
+    //  solved at the external R they carry about a fifth less rectifying traffic than the
+    //  column the full MESH will find.  So, under `refluxTemperature`, the CMO phase is solved
+    //  AGAIN at the internal reflux R_int = R (1 + phi_0), phi_0 = sensible / latent at the
+    //  first CMO top (the Wang-Henke formula, priced once on this column's surface):
+    //      phi_0 = [hL(y_D, T_bub) - hL(y_D, T_R)] / [hV(y_D, T_1) - hL(y_D, T_bub)].
+    //  CMO + Murphree at R_int is the Wang-Henke system, flows included; the full MESH then
+    //  starts from it and solves the DECLARED R with the reflux at T_R (R is restored below).
+    //  Announced; absent the key nothing here runs.
+    if (spec.hasRefluxT)
+    {
+        std::vector<sVector> xs1(N, sVector(n, 0.0)), ys1(N, sVector(n, 0.0));
+        sVector Ts1(N, 0.0);
+        bool ok = true;
+        scalar phi0 = 0.0, Tbub0 = 0.0;
+        try
+        {
+            for (std::size_t j = 0; j < N; ++j)
+            {
+                unpack(res.x, j, xs1[j], Ts1[j]);
+                const sVector K = stageKOnTrial(Ts1[j], xs1[j]);
+                for (std::size_t i = 0; i < n; ++i) ys1[j][i] = K[i] * xs1[j][i];
+            }
+            if (murphreeMesh) applyMurphree(ys1);
+            sVector yD = ys1[0];
+            { scalar sy0 = 0.0; for (auto v : yD) sy0 += v;
+              if (sy0 > 0.0) for (auto& v : yD) v /= sy0; }
+            Tbub0 = bubbleTWithItsVapour(thermo, yD, P, Ts1[0], 1.0e-12, &ok);
+            if (ok)
+                phi0 = (hs.hL(yD, Tbub0) - hs.hL(yD, spec.Treflux))
+                     / (hs.hV(yD, Ts1[0]) - hs.hL(yD, Tbub0));
+        }
+        catch (const InfeasibleTrial&) { ok = false; }
+        if (ok && std::isfinite(phi0) && phi0 > 0.0)
+        {
+            const scalar Rint = R * (1.0 + phi0);
+            const scalar dRD  = (Rint - R) * D;
+            for (auto& v : L) v += dRD;
+            for (auto& v : V) v += dRD;
+            R = Rint;
+            const std::string note = "column '" + dict->name() + "' (subcooled reflux): the"
+                " constant-molal-overflow phase that seeds the full MESH is solved again at the"
+                " INTERNAL reflux R_int = R (1 + phi_0) = " + std::to_string(spec.R) + " x (1 + "
+                + std::to_string(phi0) + ") = " + std::to_string(Rint) + " (phi_0 = sensible /"
+                " latent at its first top: T_1 " + std::to_string(Ts1[0]) + " K, bubble point "
+                + std::to_string(Tbub0) + " K, reflux " + std::to_string(spec.Treflux) + " K);"
+                " the full MESH then solves the declared R with the reflux at T_R in stage 1's"
+                " energy row.";
+            AdvisoryLog::instance().add("solver", "info", "distillationColumn", note);
+            if (verbosity >= 1) std::cout << "  [subcooled reflux] " << note << "\n";
+            res = cmoPhases(res.x);
+        }
+        else
+        {
+            const std::string note = "column '" + dict->name() + "' (subcooled reflux): phi_0 could"
+                " not be priced at the first CMO top (bubble point or K refused, or the reflux is"
+                " not below its bubble point); the full MESH starts from the CMO at the external R.";
+            AdvisoryLog::instance().add("solver", "warning", "distillationColumn", note);
+            std::cerr << "  [subcooled reflux] " << note << "\n";
+        }
+    }
     const std::vector<scalar> decL0 = L, decV0 = V;     // the seed traffic (C538 P3c: the split solve restarts from it)
     const scalar              decR0 = R;
     if (decant)      //  R is the Newton's result: the CMO traffic moves with it
@@ -3320,6 +3430,8 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     }
     if (fullMeshWord)
     {
+        //  C603: the CMO seed ran at R_int; the full MESH's rows take the DECLARED R.
+        if (spec.hasRefluxT) R = spec.R;
         const std::size_t mv = n + 2;              // x_{0..n-2}, T, V, L per stage
         //  Unknown layout: N stage blocks, then the nRx equilibrium extents
         //  [kmol/s], then (bottomsRate/boilupRatio) the distillate D.
@@ -3570,6 +3682,33 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             optsF.blockTri.nBlocks = N;  optsF.blockTri.blockSize = mv;
             optsF.blockTri.denseSolve = true;
             optsF.blockTri.fallBackDense = true;
+        }
+        //  C603 S3: the Murphree chain rule on the full MESH (see the CMO MESH above).
+        std::atomic<long> murphreeSweepsF[2] = {{0}, {0}};
+        columnMurphree::ChainProblem murphreeChainF;
+        const bool murphreeChainFOn = murphreeMesh && (mU == N * mv) && !reactive && !kinetic
+                                      && !refluxShare && !decant && jacWord != "fd";
+        if (murphreeMesh)
+            murphreeJacobianRan = murphreeChainFOn
+                ? "the chain-rule Jacobian (Murphree map in closed form, C603 S3)"
+                : "the dense finite-difference Jacobian";
+        if (murphreeChainFOn)
+        {
+            murphreeChainF.N = N;  murphreeChainF.bs = mv;  murphreeChainF.n = n;
+            murphreeChainF.E = EmvMesh;  murphreeChainF.jTop = murphreeTopIsDevice ? 1 : 0;
+            murphreeChainF.yStarStage = [&](const sVector& ww, std::size_t k)
+            { return columnResidual::stageVapourStarFull(fullEv, ww, k); };
+            murphreeChainF.rowsGivenY = [&](const sVector& ww, const std::vector<sVector>& yy)
+            { return columnResidual::residualFullWith(fullEv, ww, nullptr, false, &yy); };
+            optsF.denseJacobian = [&](const sVector& ww, std::vector<sVector>& J)
+            {
+                murphreeChainF.h0 = optsF.fdStep;  murphreeChainF.typX = &optsF.typX;
+                murphreeChainF.lower = &optsF.lower;  murphreeChainF.upper = &optsF.upper;
+                columnMurphree::jacobian(murphreeChainF, ww, J, murphreeSweepsF);
+                static std::atomic<int> auditedF{0};
+                if (std::getenv("CHOUPO_MURPHREE_AUDIT") && auditedF.fetch_add(1) == 0)
+                    columnMurphree::auditWorst(murphreeChainF, ww, J, std::cout);
+            };
         }
         if (lnQClosed)
             columnJacobian::install(optsF, lnQPairF);
@@ -3834,7 +3973,39 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             const std::string once = resF.auditReused
                 ? " (measured on this column's first full-MESH solve of the run; the audit is taken"
                   " once per unit per run)" : " on the first iteration";
-            if (!fullBlockTri)
+            if (murphreeChainFOn)
+            {
+                std::cout << "  [solver] full-MESH Jacobian of the Murphree column by the CHAIN RULE (C603 S3:"
+                             " dF/du = H_u + H_y M Y*_u, the Murphree map M in closed form, the three factors"
+                             " by coloured central differences): " << murphreeSweepsF[0].load()
+                          << " K sweeps and " << murphreeSweepsF[1].load() << " residual passes in all";
+                if (std::isfinite(resF.analyticMismatch))
+                    std::cout << "; largest departure from the dense finite-difference Jacobian"
+                              << (resF.auditReused ? " (this unit's first audit)" : " on the first iteration")
+                              << " = " << std::scientific << std::setprecision(2) << resF.analyticMismatch
+                              << std::defaultfloat << " (relative to the row's largest entry)";
+                std::cout << "; " << resF.jacobianEvals << " residual evaluations in the last Newton\n";
+            }
+            if (murphreeMesh && resF.converged && resF.x.size() == N * mv)
+            {
+                //  C603 S3: the smallest tray-vapour fraction of the answer, y = M(y*) -- printed,
+                //  never clamped.  With E > 1 the map's (1 - E) < 0 can carry a trace component
+                //  below zero; the vapour's ideal-gas enthalpy prices y_i <= 0 at zero
+                //  (ThermoPackage.cpp:1912), so a negative entry here is a kink the energy rows sit on.
+                std::vector<sVector> ysol(N);
+                for (std::size_t k = 0; k < N; ++k) ysol[k] = columnResidual::stageVapourStarFull(fullEv, resF.x, k);
+                columnMurphree::applyMap(ysol, EmvMesh, murphreeTopIsDevice ? 1 : 0);
+                scalar ymin = std::numeric_limits<scalar>::infinity();
+                std::size_t jmin = 0, imin = 0;
+                for (std::size_t k = 0; k < N; ++k)
+                    for (std::size_t i = 0; i < ysol[k].size(); ++i)
+                        if (ysol[k][i] < ymin) { ymin = ysol[k][i]; jmin = k; imin = i; }
+                std::cout << "  [solver] Murphree trays: smallest vapour fraction of the answer y = "
+                          << std::scientific << std::setprecision(3) << ymin << std::defaultfloat
+                          << " (" << thermo.comp(imin).name() << ", stage " << jmin + 1
+                          << "; printed, not clamped)\n";
+            }
+            else if (!fullBlockTri)
                 std::cout << "  [solver] full-MESH Jacobian by DENSE finite differences ("
                           << (refluxShare ? "reflux shares: every receiving stage reads stage 1's vapour"
                               : murphreeMesh ? "a Murphree efficiency couples every tray below"
@@ -3988,7 +4159,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         splitIn, splitCtx, feedRecords, extentOf, rxStages, feedQualityPublished,
         decSpec, decSeed, hs, operDict,
         applyMurphree, lnKaAt, rateAt, decanterReflux,
-        res.converged, res.iterations, res.residual};
+        res.converged, res.iterations, res.residual, murphreeJacobianRan};
     const int published = publishSimultaneous(dict, thermo, verbosity, pubIn);
     //  C587 S-B3a2: the active stage count N - sum_k k c_k (k 0-based from stage 1, reboiler
     //  included; Kraemer et al. 2009 eq. 12), published ONLY when reflux shares are declared,

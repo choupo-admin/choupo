@@ -72,14 +72,14 @@
 
       quantity                        E_MV 1.191    E_MV 1.0    measured
       -------------------------------------------------------------------
-      distillate i-butane, wt %          93.904      93.831       93.5
-      distillate n-butane, wt %           0.0082      0.0755       0.2
-      bottoms    i-butane, wt %           0.411       0.444        0.3
-      bottoms    n-butane, wt %          97.979      97.949       98.1
+      distillate i-butane, wt %          93.898      93.831       93.5
+      distillate n-butane, wt %           0.0115      0.0755       0.2
+      bottoms    i-butane, wt %           0.414       0.444        0.3
+      bottoms    n-butane, wt %          97.977      97.949       98.1
       top temperature, K                319.767<!--golden: @steady/distillation/column14_klemola_c4_splitter kpi splitter T_top-->     319.646<!--golden: kpi splitter T_top-->       --
       reboiler temperature, K           335.085<!--golden: @steady/distillation/column14_klemola_c4_splitter kpi splitter T_bottom-->     335.081<!--golden: kpi splitter T_bottom-->       --
       reboiler duty, MW                   9.762<!--golden: @steady/distillation/column14_klemola_c4_splitter kpi splitter Q_reboiler_kW *1e-3-->       9.756<!--golden: kpi splitter Q_reboiler_kW *1e-3-->       10.24
-      outer iterations (last pass)          597         711         --
+      iterations: Newton (+31 CMO)        5           711 outer      --
 
   (Header re-read 2026-11-25 against the engine's own run.  The table had been
   taken before the subcooled reflux was declared and said 94.033 / 93.975 and
@@ -90,7 +90,7 @@
 
   The efficiency moves the MAJOR components by almost nothing (i-butane
   overhead by 0.07 wt %) and the MINOR key in each product by a real factor
-  (n-butane carried overhead rises about 9x when the efficiency is switched
+  (n-butane carried overhead rises about 7x when the efficiency is switched
   off; i-butane lost to the bottoms rises 8 %).  At 74 trays and R = 11.4 the
   column is far past the point where separating power limits the majors, so
   extra power goes entirely into the impurity that is left.  column14's
@@ -100,7 +100,7 @@
   WHAT THIS ARM ESTABLISHES, and it belongs here because this is the case that
   establishes it: at E_MV = 1 the model already carries 0.0755 wt % n-butane
   overhead against the plant's 0.2, so both arms are CLEANER overhead than the
-  plant, and the declared efficiency (0.0082 wt %) moves the model further
+  plant, and the declared efficiency moves the model further
   from that one number, not closer.  Recorded; not explained here and not
   tuned away.
 

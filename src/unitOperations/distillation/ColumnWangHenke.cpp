@@ -342,13 +342,7 @@ int DistillationColumn::solveWangHenke(const DictPtr& dict,
     //  plug-flow limit depends on the point efficiency and on lambda = mV/L,
     //  neither of which a declared E_MV carries.  So this announces rather than
     //  bounds, and says which of the two it is doing.
-    if (Emv > 1.0 && verbosity >= 1)
-        std::cout << "  [column] Murphree vapour efficiency E_MV = " << Emv
-                  << " EXCEEDS 1.  That is physical on a cross-flow tray whose"
-                     " liquid is not well mixed (the vapour meets liquid richer"
-                     " than the outlet), and is measured on industrial columns."
-                     "  NOT CHECKED: the plug-flow ceiling, which needs the point"
-                     " efficiency and mV/L -- neither is declared here.\n";
+    announceMurphreeAboveOne(Emv, verbosity);
     if (Emv < 1.0 && verbosity >= 2)
         std::cout << "  Murphree vapour efficiency E_MV = " << Emv
                   << "  -- the " << (N - 1) << " trays are REAL trays, not ideal stages\n";

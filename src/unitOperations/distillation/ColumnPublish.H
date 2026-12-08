@@ -138,6 +138,7 @@ struct In
     bool   resConverged;
     int    resIterations;
     scalar resResidual;
+    const std::string& murphreeJacobianRan;   // C603 S4: the Jacobian the Murphree Newton used, for the printed line
 };
 
 }   // namespace Choupo::columnPublish

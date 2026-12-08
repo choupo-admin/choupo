@@ -215,8 +215,30 @@ scalar reactionEquilibriumRow(const columnState::ColumnEval& ev, scalar Tj, cons
     return lnQ - ev.lnKaAt(Tj) - (1.0 - s) * lnOffset;
 }
 
+sVector stageVapourStar(const columnState::ColumnEval& ev, const sVector& u, std::size_t j)
+{
+    sVector xj; scalar Tj = 0.0;
+    ev.lay.unpackStage(u, j, xj, Tj);
+    columnResidual::requireFractions(ev, xj);
+    const sVector Kj = columnResidual::stageKOnTrial(ev, Tj, xj);
+    sVector yj(ev.n, 0.0);
+    for (std::size_t i = 0; i < ev.n; ++i) yj[i] = Kj[i] * xj[i];
+    return yj;
+}
+
+sVector stageVapourStarFull(const columnState::FullEval& fe, const sVector& w, std::size_t j)
+{
+    sVector xj; scalar Tj = 0.0, Vj = 0.0, Lj = 0.0;
+    fe.lay.unpackStage(w, j, xj, Tj, Vj, Lj);
+    const sVector Kj = columnResidual::stageKOnTrial(fe.ev, Tj, xj);
+    sVector yj(fe.ev.n, 0.0);
+    for (std::size_t i = 0; i < fe.ev.n; ++i) yj[i] = Kj[i] * xj[i];
+    return yj;
+}
+
 sVector residualWith(const columnState::ColumnEval& ev, const sVector& u,
-                     const SplitCtx* sctx, bool lnXClosed)
+                     const SplitCtx* sctx, bool lnXClosed,
+                     const std::vector<sVector>* yGiven)
 {
     using namespace columnState;
     const ThermoPackage& thermo = ev.thermo;
@@ -257,13 +279,14 @@ sVector residualWith(const columnState::ColumnEval& ev, const sVector& u,
     for (std::size_t j = 0; j < N; ++j) {
         unpack(u, j, x[j], T[j]);
         requireFractions(x[j]);
+        if (yGiven) { y[j] = (*yGiven)[j]; continue; }   // C603 S3: the vapour handed in
         const bool sp = sctx && sctx->in[j];
         const sVector& xe = sp ? sctx->xI[j] : x[j];
         K[j] = stageKOnTrial(T[j], xe);
         y[j].assign(n, 0.0);
         for (std::size_t i = 0; i < n; ++i) y[j][i] = K[j][i] * xe[i];
     }
-    if (murphreeMesh) applyMurphree(y);                // C538: trays at E_MV, see the top
+    if (murphreeMesh && !yGiven) applyMurphree(y);     // C538: trays at E_MV, see the top
     //  THE DECANTER INSIDE THE NEWTON: R is an unknown, the CMO traffic moves with it
     //  (every L_j and V_j shifts by (R - R_seed) D), the layers are unknowns.
     std::vector<scalar> Lc = L, Vc = V;
@@ -316,7 +339,8 @@ sVector residualWith(const columnState::ColumnEval& ev, const sVector& u,
 }
 
 sVector residualFullWith(const columnState::FullEval& fe, const sVector& w,
-                         const SplitCtx* sctx, bool lnXClosed)
+                         const SplitCtx* sctx, bool lnXClosed,
+                         const std::vector<sVector>* yGiven)
 {
     using namespace columnState;
     const ColumnEval& ev = fe.ev;
@@ -360,12 +384,13 @@ sVector residualFullWith(const columnState::FullEval& fe, const sVector& w,
     sVector Ts(N), Vs(N), Ls(N);
     for (std::size_t j = 0; j < N; ++j) {
         unpackF(w, j, xs[j], Ts[j], Vs[j], Ls[j]);
+        if (yGiven) { ys[j] = (*yGiven)[j]; continue; }   // C603 S3: the vapour handed in
         const sVector& xe = (sctx && sctx->in[j]) ? sctx->xI[j] : xs[j];
         const auto Kj = stageKOnTrial(Ts[j], xe);
         ys[j].assign(n, 0.0);
         for (std::size_t i = 0; i < n; ++i) ys[j][i] = Kj[i]*xe[i];
     }
-    if (murphreeMesh) applyMurphree(ys);            // C538: trays at E_MV, see the top
+    if (murphreeMesh && !yGiven) applyMurphree(ys); // C538: trays at E_MV, see the top
     auto hL = [&](const sVector& xx, scalar TT){ return hs.hL(xx, TT); };
     //  The enthalpy of a stage's liquid: ONE liquid, or the lever-weighted enthalpy of the
     //  two (the heat of demixing is inside it) on a stage of the split set.
@@ -489,6 +514,16 @@ sVector residualFullWith(const columnState::FullEval& fe, const sVector& w,
             {
                 g[j*mv + n+1] = energyScale * (
                       (*cShare)[0]*RtF*Dd*hRShare + Vs[1]*hVs(1)
+                    - Ls[0]*hLs(0) - Vs[0]*hVs(0));
+            }
+            else if (ev.refluxT)   //  C603 S1: the declared subcooled reflux, at T_R
+            {
+                //  R D enters at hL(y_D, T_R); L_1 is what this row makes it (L_1 > R D when
+                //  T_R is below the bubble point: the cold reflux condenses vapour on stage 1).
+                //  T_R is a constant: no inner bubble point, no phi loop.  T_R above the
+                //  bubble point is judged on the converged state only (ColumnPublish).
+                g[j*mv + n+1] = energyScale * (
+                      RtF*Dd*columnInternal::refluxEnthalpy(hs, yD, *ev.refluxT) + Vs[1]*hVs(1)
                     - Ls[0]*hLs(0) - Vs[0]*hVs(0));
             }
             else

@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2041,
+  "cases": 2042,
   "witnesses": 16,
   "validationOp": 6,
   "anchored": 41
@@ -27176,7 +27176,7 @@
     "distillationColumn"
    ],
    "unitModels": [
-    "WangHenke"
+    "fullMESH"
    ],
    "thermo": {
     "formulation": "gammaPhi",
@@ -27579,6 +27579,23 @@
    ],
    "unitModels": [
     "simultaneous"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/distillation/column34_subcooled_reflux_limit": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn"
+   ],
+   "unitModels": [
+    "fullMESH"
    ],
    "thermo": {
     "formulation": "gammaPhi",
@@ -35195,6 +35212,7 @@
     "tutorials/steady/distillation/column32_kettle_reboiler_boiling",
     "tutorials/steady/distillation/column32b_thermosiphon_reboiler",
     "tutorials/steady/distillation/column33_reflux_return_cmo",
+    "tutorials/steady/distillation/column34_subcooled_reflux_limit",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -35894,6 +35912,7 @@
     "tutorials/steady/distillation/column32_kettle_reboiler_boiling",
     "tutorials/steady/distillation/column32b_thermosiphon_reboiler",
     "tutorials/steady/distillation/column33_reflux_return_cmo",
+    "tutorials/steady/distillation/column34_subcooled_reflux_limit",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -39078,6 +39097,7 @@
     "tutorials/steady/distillation/column32_kettle_reboiler_boiling",
     "tutorials/steady/distillation/column32b_thermosiphon_reboiler",
     "tutorials/steady/distillation/column33_reflux_return_cmo",
+    "tutorials/steady/distillation/column34_subcooled_reflux_limit",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",

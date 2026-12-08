@@ -25425,7 +25425,15 @@ defect — look for what else went with it.
 
 > **C649. DFP AS A REAL OPTION OF THE SQP, WITH THEORY AND A TUTORIAL (2026-12-08).**  Vítor: for him and his students to learn quasi-Newton by reading and by running.  Status: BACKLOG.tsv.
 
-> **C652. EDUTOOLS: THE JACOBIAN AND THE HESSIAN IN PLAIN WORDS, WITH SCHEMATICS; THE TRICKS NOBODY TELLS YOU (2026-12-08).**  Vítor, relayed by Main (SESSIONS.md on edutools-c652, from "C652 IS URGENT"): ASAP, first in the EduTools queue, together with C641.  One delivery: the Jacobian opens linear-algebra chapter 1, the Hessian opens chapter 6 with the bridge; the fog/bowl/saddle answer to "is forcing positive definite cheating?" with the second-order check named as not yet in Choupo (C653); the standing rule that plain words ARE the chapter and every numerics chapter ends with "The tricks nobody tells you".  Status: BACKLOG.tsv.
+> **C651. DESIGN MINLP ON THE KLEMOLA COLUMN WITH SUBCOOLED REFLUX (2026-12-08).**  Vítor's question in the C603 work.  Status: BACKLOG.tsv.
+
+> **C652. EDUTOOL: JACOBIAN AND HESSIAN, WHY, FOR A FIRST READER (2026-12-08).**  Vítor: "sempre achei um mistério porque se usa jacobiano e Hessiano".  Owner: EduTools session (via SESSIONS.md).  Status: BACKLOG.tsv.
+
+> **C653. SQP SECOND-ORDER CERTIFICATE AT THE FINAL POINT (2026-12-08).**  Vítor: is forcing the matrix positive definite cheating?  Not on the way; but only a second-order check at the end tells a minimum from a saddle.  Status: BACKLOG.tsv.
+
+> **C654. COLUMN RELAXATION MUST CONVERGE ON MT1 (2026-12-08).**  Vítor: "o nosso MINLP é uma porcaria?"  The relaxed NLP stops at its iteration limit (KKT 65-114, cond 1e8): 36 stages vs the paper's 30.  Rank 2, after C603.  Status: BACKLOG.tsv.
+
+> **C650. FULLMESH ANALYTIC JACOBIAN (2026-12-08).**  Vítor's question in the C603 work.  Status: BACKLOG.tsv.
 
 ## 4d. DIAGNOSED AND REVERTED, ready to be redone from this record
 

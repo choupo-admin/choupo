@@ -1497,8 +1497,8 @@ operation
 ```
 
 **Subcooled reflux** (`refluxTemperature 18.5 degC;`, optional, `model
-WangHenke;` with a total condenser only; `simultaneous` and a partial condenser
-refuse it by name).  Without the key the reflux returns at its bubble point.
+WangHenke;` or `model fullMESH;` with a total condenser only; `simultaneous` and a
+partial condenser refuse it by name).  Without the key the reflux returns at its bubble point.
 With it, the cold reflux is heated to saturation on the top tray by condensing
 vapour there, so the liquid running down the rectifying section is
 `refluxRatio x D x (1 + phi)`, `phi = [hL(xD, T_bubble) - hL(xD, T_reflux)] /
@@ -1510,6 +1510,21 @@ duties carry the subcooling.  A temperature above the reflux's bubble point is
 refused.  Witness: `column14_klemola_c4_splitter` (a measured plant: reboiler
 8.09 MW on saturated reflux, 9.77 MW with the plant's 18.5 C, 10.24 MW
 measured).
+
+Under `model fullMESH;` (C603; Theory Guide `sec:fullmesh-subcooled-reflux`) there is
+no phi loop: stage 1's energy row prices the reflux `R D` at `hL(y_D, T_R)` and the
+internal reflux `L_1` is the unknown that row solves (`L_1 > R D`: the cold reflux
+condenses vapour on the top tray).  Refused also with a decanter, `refluxReturn`
+shares, `liquidPhases two;`, and a `T_R` above the converged distillate's bubble
+point.  The CMO phase that seeds the full MESH is re-solved at `R (1 + phi_0)`
+(phi_0 priced once at its first top), announced.  KPIs: `refluxSubcooling_K`,
+`Q_condenserCondensing_kW` (V_1 down to the bubble point), `Q_condenserSubcooling_kW`
+((R+1) D from the bubble point to T_R), `refluxInternalToExternal` (`L_1/(R D)`); the
+run prints their sum against `Q_condenser_kW` (zero difference when V_1 = (R+1) D).
+column14 on fullMESH: L_1/(R D) 1.2222 (Wang-Henke 1 + phi 1.2185), condensing
+-8332.0 + subcooling -1820.9 = -10153.0 kW, Q_reboiler 9762.2 kW against 10240 kW
+measured (-4.7 %, a comparison: the paper does not give the feed temperature, and
+a q = 1 feed moves it by 257 kW).
 
 **A decanter that returns BOTH liquids** (the organic layer whole and part of
 the aqueous one) is not `condenser { type decanter; }`, which sends the whole
@@ -1592,7 +1607,7 @@ units ( { ... inputs ( feed feed2 );  outputs ( distillate bottoms intermediateC
 ```
 (A single feed keeps the legacy `in feed;` + `feedStage`.)
 
-**Murphree tray efficiency** (optional `operation { murphreeEfficiency <0..1>; }`,
+**Murphree tray efficiency** (optional `operation { murphreeEfficiency <E>; }`, E > 0,
 every model: `WangHenke`, `simultaneous`, `fullMESH`).
 `y_j = E·K_j·x_j + (1−E)·y_{j+1}`, folded into an effective K with `y_{j+1}` lagged one
 outer pass (exact at convergence).  Default `1` = the ideal stage, byte-exact.  With
@@ -1602,8 +1617,13 @@ Example: `column11_murphree` (E = 0.70 → distillate 98.12 % → 95.05 %).
 Under `simultaneous` / `fullMESH` (C538) the vapour is eliminated by the recursion
 `y_N = K_N x_N; y_j = y_{j+1} + E (K_j x_j − y_{j+1})` from the reboiler up, on the trays
 only (reboiler and a partial condenser stay equilibrium devices; stage 1 is the top tray
-under a total condenser or a decanter).  The Jacobian is then dense FD (announced), not
-block-tridiagonal.  On a two-liquid stage `y*` is the vapour in equilibrium with both
+under a total condenser or a decanter).  The Jacobian is not block-tridiagonal: since
+C603 it is built by the chain rule `dF/du = H_u + H_y M Y*_u` (`M_lk = E (1-E)^(k-l)`;
+Theory Guide `sec:murphree-chain-jacobian`; audit `CHOUPO_MURPHREE_AUDIT=1` against the
+dense FD; column14 fullMESH 158.5 s -> 6.51 s single thread, same answer), dense FD only
+with a decanter, reflux shares, reaction or `jacobian fd;`.  `E > 1` is accepted
+(measured on industrial trays) and announced; the smallest tray vapour fraction of the
+answer is printed, never clamped.  On a two-liquid stage `y*` is the vapour in equilibrium with both
 liquids (`K^I x^I = K^II x^II`), printed.  The computed `efficiency { model ...; }` stays
 on `WangHenke` / `totalReflux`.  Witness: `column27_murphree_fullMESH`; gate
 `check_murphree_mesh` (simultaneous vs Wang-Henke at E = 0.7, E = 1 bytes, monotone sweep).
