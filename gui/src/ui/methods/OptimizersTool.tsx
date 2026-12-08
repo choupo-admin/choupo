@@ -701,7 +701,10 @@ function RelatedChapters(): JSX.Element {
       Related chapters:{" "}
       <Anchor component="button" type="button" onClick={() => setActiveMethodTool("active-set-qp")}>
         Quadratic programming with constraints
-      </Anchor>{" "}(the inner problem of every SQP step) and{" "}
+      </Anchor>{" "}(the inner problem of every SQP step),{" "}
+      <Anchor component="button" type="button" onClick={() => setActiveMethodTool("quasi-newton")}>
+        Quasi-Newton methods: DFP and BFGS
+      </Anchor>{" "}(how the SQP learns the curvature it never computes) and{" "}
       <Anchor component="button" type="button" onClick={() => setActiveMethodTool("least-squares")}>
         Least squares
       </Anchor>.

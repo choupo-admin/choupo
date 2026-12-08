@@ -84,7 +84,7 @@ export function NewCaseModal({ opened, onClose }: { opened: boolean; onClose: ()
       loadLocalCase(dir, caseFiles);
       notifications.show({
         title: `Case "${name}" created`,
-        message: "Empty, in curation.  Open the 🤖 Assistant to fill the dicts, or edit them in your editor.",
+        message: "Empty, in curation.  Open the 🤖 Assistant to fill the dicts, or edit them in a text editor.",
         color: "teal", autoClose: 5000,
       });
       close();
@@ -101,8 +101,8 @@ export function NewCaseModal({ opened, onClose }: { opened: boolean; onClose: ()
       <Stack gap="sm">
         <Text size="xs" c="dimmed">
           Creates an <strong>empty</strong> case (curation phase) in the folder shown
-          below.  Browse to where you want it; only the structure is scaffolded —
-          you author the physics yourself or via the console.
+          below.  Browse to the target location; only the structure is scaffolded —
+          the physics is authored by hand or via the console.
         </Text>
 
         <Breadcrumb cur={cur} go={go} onSetWorkspace={changeWorkspace} />
@@ -112,7 +112,7 @@ export function NewCaseModal({ opened, onClose }: { opened: boolean; onClose: ()
             <Text size="xs">{navError}</Text>
             <Text size="xs" c="dimmed" mt={4}>
               Creating an empty case needs the workspace bridge (<code>bin/runGui</code> on
-              your PC).  Here you can still open a case:
+              the local computer).  A case can still be opened here:
             </Text>
             <Group gap="xs" mt={6}>
               {([

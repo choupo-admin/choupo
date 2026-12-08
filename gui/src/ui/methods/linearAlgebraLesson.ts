@@ -106,7 +106,10 @@ export const LA_OPENING = "A process simulator reduces each nonlinear problem to
   + "system of the same form. This chapter treats the linear algebra that follows: LU factorisation and its "
   + "reuse, partial pivoting, the condition number that limits the accuracy of any solution, the "
   + "block-tridiagonal structure of a column's Jacobian, the quadratic form and its definiteness, and the "
-  + "conjugate-gradient method for a positive definite table. Each section states its relation with its "
+  + "conjugate-gradient method for a positive definite table. Two words open the chapter: the Jacobian is "
+  + "the slope when there are many equations (it says how each equation reacts to each unknown), and the "
+  + "Hessian is the curvature of a function to be minimised (it says how far to step, and it is the Jacobian "
+  + "of the gradient). Each section states its relation with its "
   + "validity and gives a worked example. The tables of the figures are two or three equations declared by the "
   + "chapter; the engine appears as the source file in which each relation is evaluated.";
 
@@ -623,5 +626,64 @@ export const LA_QUIZ: readonly QuizQuestion[] = [
       + "take about 680 steps. For κ = 10 the factor is 0.818. Conjugate gradient, at the same "
       + "κ, finishes an n-unknown problem in n steps in exact arithmetic.",
     steps: [8],
+  },
+  {
+    id: "newton-1d-next",
+    q: "Newton's method on f(x) = x² − 2 is at x = 1.5. What is the next x?",
+    options: [
+      "1.25",
+      "1.4167",
+      "1.3333",
+      "1.5",
+    ],
+    correct: 1,
+    feedback: "At x = 1.5 the value is f = 0.25 and the slope is f' = 2x = 3. The step is −f/f' = −0.0833, so the "
+      + "next x is 1.4167. Subtracting f alone (1.25) forgets to divide by the slope.",
+    steps: [1],
+  },
+  {
+    id: "step-1d",
+    q: "At x = 2 a function has slope 2. In one valley its curvature is 10 and in another it is 1. What are "
+      + "the two Newton step lengths −g'/g''?",
+    options: [
+      "0.2 in the narrow valley and 2 in the wide one",
+      "2 in the narrow valley and 0.2 in the wide one",
+      "2 in both, because the slope is the same",
+      "20 and 2",
+    ],
+    correct: 0,
+    feedback: "The step is −g'/g'': −2/10 = −0.2 for curvature 10 and −2/1 = −2 for curvature 1. The slope says which "
+      + "way is down; the curvature says how far: the bottom of a narrow valley is near, that of a wide one is far.",
+    steps: [6],
+  },
+  {
+    id: "grad-zero-hessian",
+    q: "At a point the gradient is zero and the Hessian has the eigenvalues 3 and −1. Is the point a minimum?",
+    options: [
+      "Yes, the positive eigenvalue decides",
+      "No, it is a maximum",
+      "No, it is a saddle: along one direction the ground goes down",
+      "Yes, because the gradient is zero",
+    ],
+    correct: 2,
+    feedback: "A minimum needs every eigenvalue positive. One eigenvalue is negative, so along its direction the "
+      + "ground falls away on both sides: a saddle, a pass between two peaks. A zero gradient alone does not "
+      + "separate a minimum, a maximum and a saddle.",
+    steps: [6],
+  },
+  {
+    id: "pretend-bowl",
+    q: "A solver forces its curvature table to be positive definite while it walks. Why is that not cheating?",
+    options: [
+      "The forced table only chooses the next step; the stopping test reads the true gradient",
+      "The forced table equals the true Hessian at the answer",
+      "A forced bowl cannot be wrong",
+      "Saddles do not occur in process models",
+    ],
+    correct: 0,
+    feedback: "The pretended bowl is a walking stick: it makes every step go down. Arrival is judged on the real "
+      + "ground. The danger is that the true gradient is also zero on a saddle, so a final look at the true "
+      + "curvature is needed; Choupo's SQP does not make that check yet (item C653).",
+    steps: [6],
   },
 ];

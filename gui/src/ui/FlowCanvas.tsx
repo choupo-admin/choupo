@@ -213,8 +213,8 @@ export function FlowCanvas({ scrubInstant }: { scrubInstant?: DynamicInstant } =
               <Text c="dimmed" fw={600}>Welcome to Choupo.</Text>
               <Text c="dimmed" size="sm" ta="center">
                 No case is open. Start one from <b>File → New Case</b>, browse the
-                bundled <b>File → Open Tutorial</b>, or open your own case with
-                <b>File → Open Case folder</b> or <b>Open Case from .zip</b>. Your last case is under <b>File → Reopen last</b>.
+                bundled <b>File → Open Tutorial</b>, or open an existing case with
+                <b>File → Open Case folder</b> or <b>Open Case from .zip</b>. The last case is under <b>File → Reopen last</b>.
               </Text>
             </>
           ) : (
@@ -717,11 +717,11 @@ function CanvasInner({ flowsheet, scrubInstant }: {
     if (!legacy || !tutorialName || loadLegacyLayout(tutorialName)?.noticed) return;
     markLegacyNoticed(tutorialName);
     notifications.show({
-      title: "Your earlier arrangement was replaced by the automatic layout",
+      title: "The earlier arrangement was replaced by the automatic layout",
       message: "This browser held an arrangement of this flowsheet saved before 2026-10-11, "
-        + "which mixed your own moves with positions the program had placed (its utility "
+        + "which mixed manual moves with positions the program had placed (its utility "
         + "stubs among them).  It is kept: layout -> Restore my earlier arrangement brings "
-        + "your units back, with every utility stub docked on its unit.",
+        + "the units back, with every utility stub docked on its unit.",
       color: "blue", autoClose: 15000,
     });
   }, [legacy, tutorialName]);
@@ -735,7 +735,7 @@ function CanvasInner({ flowsheet, scrubInstant }: {
       }))
       .catch((e) => notifications.show({
         title: "Layout not saved to the case",
-        message: `${(e as Error).message}. Restart the bridge (bin/runGui)? Your arrangement is still kept in the browser.`,
+        message: `${(e as Error).message}. Restart the bridge (bin/runGui)? The arrangement is still kept in the browser.`,
         color: "red", autoClose: false,
       }));
   }, [markerLoc, markerRel, buildLayout]);
@@ -1743,7 +1743,7 @@ function CanvasInner({ flowsheet, scrubInstant }: {
                   {legacy && (
                     <>
                       <Button size="compact-xs" variant="subtle" onClick={restoreEarlier}
-                        title="Bring back the arrangement this browser held before 2026-10-11 (units and terminals where you had them; every utility stub docked on its unit)">
+                        title="Bring back the arrangement this browser held before 2026-10-11 (units and terminals where they had been placed; every utility stub docked on its unit)">
                         Restore my earlier arrangement
                       </Button>
                       <Button size="compact-xs" variant="subtle" color="gray" onClick={forgetEarlier}

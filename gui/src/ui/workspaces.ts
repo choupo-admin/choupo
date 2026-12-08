@@ -119,7 +119,7 @@ export const MODE_TABS: ModeTab[] = [
     label: "Explore",
     search: "?workspace=explore",
     blurb: "Every substance by role and family, what its record declares and "
-      + "what the curation dossier says about it — then, for the set you pick, "
+      + "what the curation dossier says about it — then, for the selected set, "
       + "the property surfaces: T-x-y, γ(x), a Psat scan, measured data against "
       + "every candidate model.",
   },

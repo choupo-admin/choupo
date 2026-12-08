@@ -568,6 +568,6 @@ export type Reveal =
  *  student's against the page's, in % of the page's. */
 export function revealOf(guess: number | string, computed: number): Reveal {
   const g = typeof guess === "string" ? (guess.trim() === "" ? NaN : Number(guess)) : guess;
-  if (!Number.isFinite(g) || !(g > 0)) return { ok: false, reason: "type the velocity you read off your own points first" };
+  if (!Number.isFinite(g) || !(g > 0)) return { ok: false, reason: "type the velocity read off the own points first" };
   return { ok: true, guess: g, computed, diffPct: (100 * (g - computed)) / computed };
 }

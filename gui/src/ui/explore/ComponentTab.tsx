@@ -83,7 +83,7 @@ export function ComponentTab() {
           <Text size="sm" c="dimmed">
             {name
               ? <>No component named <Code>{name}</Code> is in the shared catalogue
-                  (<Code>data/standards/</Code> or your <Code>data/local/</Code>).
+                  (<Code>data/standards/</Code> or the local <Code>data/local/</Code>).
                   A name resolves to <Code>{name}.dat</Code>, or to the record that
                   declares it in its own <Code>aliases</Code> line (as the engine
                   does); CAS numbers are not resolved here.</>

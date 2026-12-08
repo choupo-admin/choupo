@@ -179,7 +179,7 @@ export function parseAiAnswer(text: string): AiAnswer {
     out.cutOff = last;
   }
   if (out.files.length === 0) {
-    out.refusal = "No `=== FILE: … ===` block in this text.  Ask your assistant to send "
+    out.refusal = "No `=== FILE: … ===` block in this text.  Ask the assistant to send "
       + "the case in the reply format of brief.md section 2.";
     return out;
   }

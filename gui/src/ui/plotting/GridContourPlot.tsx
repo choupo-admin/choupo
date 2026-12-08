@@ -60,8 +60,8 @@ export function GridContourPlot({
       x: [here.a],
       y: [here.b],
       marker: { size: 14, color: "#ffffff", symbol: "circle-open", line: { width: 2.5, color: "#ffffff" } },
-      name: "you are here",
-      hovertemplate: `you are here<br>${grid.aLabel}=%{x:.4g}<br>${grid.bLabel}=%{y:.4g}<extra></extra>`,
+      name: "current point",
+      hovertemplate: `current point<br>${grid.aLabel}=%{x:.4g}<br>${grid.bLabel}=%{y:.4g}<extra></extra>`,
     });
   }
   const layout = {

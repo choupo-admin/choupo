@@ -49,6 +49,6 @@ describe("prompts pop-out", () => {
     const html = promptsHtml();
     expect(html).toContain('id="prompt"');
     expect(html).toContain('data-copy="prompt"');
-    expect(html).toContain("Copy the prompt for your AI");
+    expect(html).toContain("Copy the prompt for an AI");
   });
 });
