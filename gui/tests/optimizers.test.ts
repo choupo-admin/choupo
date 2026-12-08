@@ -454,7 +454,8 @@ describe("optimizers: the chapter", () => {
     for (const r of DECISION_ROWS) expect(html).toContain(`data-opt-decision-row="${r.id}"`);
   });
   it("states its limits, and the quiz has the steps it names, with quantitative problems and varied answers", () => {
-    expect(OPT_LIMITS.map((l) => l.id)).toEqual(["toy", "sqp", "mads", "local", "multiplier"]);
+    expect(OPT_LIMITS.map((l) => l.id)).toEqual(["toy", "sqp", "mads", "local", "multiplier",
+      "parallel-record", "search-four-seeds", "relaxation-local", "mt1-open", "relaxation-scope"]);
     expect(OPT_QUIZ.length).toBeGreaterThanOrEqual(8);
     for (const q of OPT_QUIZ) for (const n of q.steps) expect(OPT_STEPS_ALL.some((s) => s.n === n)).toBe(true);
     expect(new Set(OPT_QUIZ.map((q) => q.correct)).size).toBeGreaterThanOrEqual(3);

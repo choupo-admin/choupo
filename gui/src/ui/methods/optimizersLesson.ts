@@ -39,6 +39,9 @@
 
 import type { LessonLimit, LessonStep } from "./lessonStep.js";
 import type { QuizQuestion } from "./lessonQuiz.js";
+import {
+  SEARCH_EXAMPLE, activeStages, neighbourCounts, pollBlockExample, quadraticThrough,
+} from "./optimizersMath.js";
 
 /** The Choupo side of every claim: file, line, and the fragment the line must
  *  contain.  `says` is what the chapter draws beside the citation. */
@@ -115,6 +118,81 @@ export const CITATIONS: readonly Citation[] = [
     says: "backtracking: the step is halved until the merit falls enough" },
   { id: "damped", file: "src/solver/SQP.cpp", line: 1668, contains: "theta = (sy >= 0.2 * sBs)",
     says: "Powell's damped BFGS keeps the Hessian positive definite" },
+  //  ---- C587: MADS in blocks, its search step, column design by relaxation (read 2026-12-08) ----
+  { id: "blockKeys", file: "src/outerDriver/OptimizationDriver.cpp", line: 403, contains: 'op->found("evaluationBlock")',
+    says: "the pool is active when options declares evaluationBlock or threads; with neither, today's run, bit for bit" },
+  { id: "poolLine", file: "src/outerDriver/OptimizationDriver.cpp", line: 1132, contains: "[evaluation pool] mads: ",
+    says: "the back end and the thread counts go to stderr, never to the results" },
+  { id: "poolAnnounce", file: "src/outerDriver/OptimizationDriver.cpp", line: 1138, contains: "in the pool, block ",
+    says: "the header line: evaluation in the pool, block b, records classified in list order, the history the same at any thread count" },
+  { id: "serialBackend", file: "src/outerDriver/EvaluationPool.H", line: 51, contains: "Serial back end (__EMSCRIPTEN__",
+    says: "in the browser (WebAssembly) and on Windows the same list runs in this process, one point after another" },
+  { id: "runList", file: "src/solver/MADS.cpp", line: 318, contains: "auto runList = ",
+    says: "one ordered list consumed in blocks of consecutive points, the block's results classified in list order" },
+  { id: "firstDom", file: "src/solver/MADS.cpp", line: 285, contains: "the first dominating point, list order",
+    says: "the point kept is the first dominating one in list order" },
+  { id: "cacheHit", file: "src/solver/MADS.cpp", line: 330, contains: "bool hit = cache.count(x) > 0;",
+    says: "a point already simulated is a cache hit, not simulated again" },
+  { id: "cacheLine", file: "src/outerDriver/OptimizationDriver.cpp", line: 1226, contains: "cache hits (not re-simulated): ",
+    says: "the end block prints the cache hits beside the simulations" },
+  { id: "searchWord", file: "src/outerDriver/OptimizationDriver.cpp", line: 397, contains: 'else if (w == "quadratic")',
+    says: "options search: none (the default), speculative or quadratic" },
+  { id: "searchRadius", file: "src/solver/MADS.H", line: 194, contains: "scalar  searchRadius = 2.0;",
+    says: "model points within 2 frames of the centre" },
+  { id: "fewPoints", file: "src/solver/QuadraticModel.cpp", line: 171, contains: '" points < "',
+    says: "fewer than n + 1 points: no model" },
+  { id: "singular", file: "src/solver/QuadraticModel.cpp", line: 199, contains: "MFN system singular",
+    says: "the minimum-Frobenius-norm system singular: no model" },
+  { id: "pivot", file: "src/solver/QuadraticModel.cpp", line: 228, contains: "LS pivot below 1e-10",
+    says: "least squares stops when the smallest pivot falls below 1e-10 of the largest" },
+  { id: "subMads", file: "src/solver/MADS.cpp", line: 502, contains: "io.maxEval = 2000;",
+    says: "the model is minimised by MADS itself, 2000 evaluations of the model, no simulation" },
+  { id: "fallback", file: "src/solver/MADS.cpp", line: 537, contains: "no model point: speculative point instead",
+    says: "when the models give no point, the speculative point stands in, and the line says so" },
+  { id: "searchLine", file: "src/outerDriver/OptimizationDriver.cpp", line: 1181, contains: "search: ",
+    says: "under the quadratic search every iteration prints a search: line" },
+  { id: "searchSummary", file: "src/outerDriver/OptimizationDriver.cpp", line: 1228, contains: "search step:   ",
+    says: "the end block counts the search points simulated and the iterations the search won" },
+  { id: "pollStop", file: "src/solver/MADS.cpp", line: 656, contains: "poll size below tolerance",
+    says: "the run stops when the poll size falls below the tolerance: the status line says so" },
+  { id: "relaxLoose", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 876, contains: "LOOSE: the purity as declared",
+    says: "the first interior-point step, the purity as declared" },
+  { id: "relaxTight", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 885, contains: "TIGHT purity (Kraemer et al. 2009, eq. 17",
+    says: "the second step, from the loose answer, with the vapour of the candidate stages weighted by the shares" },
+  { id: "relaxShares", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 70, contains: "renormalised to sum 1",
+    says: "the shares written into the case are renormalised to sum 1 and the gradients carry that map" },
+  { id: "relaxCumulative", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 685, contains: "cumulative row(s)",
+    says: "the header counts the rows that keep each feed below the reflux" },
+  { id: "relaxTol", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 844, contains: "ipo.par.tol = ipTol_;",
+    says: "the interior-point tolerance is the case's ipTol" },
+  { id: "relaxMaxIter", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 845, contains: "ipo.par.maxIterations",
+    says: "the interior-point iteration limit is the case's maxIter" },
+  { id: "relaxFrac", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 910, contains: "largest fractional share",
+    says: "the relaxed answer reports its largest fractional share" },
+  { id: "relaxLocal", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 921, contains: "The relaxed optimum is a local one; nothing here proves it global.",
+    says: "the run states that the relaxed optimum is local" },
+  { id: "relaxStartA", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 1131, contains: '"stageProfile", seedA',
+    says: "start A hands the relaxed stage profile to the neighbour column" },
+  { id: "relaxSerial", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 1152, contains: "evaluated serially",
+    says: "the neighbours are evaluated serially" },
+  { id: "relaxInadm", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 1230, contains: "INADMISSIBLE, not run: ",
+    says: "a neighbour outside the declared candidates is listed inadmissible, with the reason" },
+  { id: "relaxReplay", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 1318, contains: "REPLAY fingerprint",
+    says: "the best column is replayed and its fingerprint must equal its table row's" },
+  { id: "relaxPool", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 268, contains: "evaluationBlock / threads are not served",
+    says: "the column's relaxation stops on evaluationBlock or threads, and names the reason" },
+  { id: "ipLimit", file: "src/solver/ip/InteriorPoint.cpp", line: 603, contains: "IPStatus::IterationLimit",
+    says: "an interior-point step that reaches its iteration limit is finished with that status and the message \"iteration limit n reached with E_0 = ...\"" },
+  { id: "optim11", file: "tutorials/steady/optimisation/optim11_mads_parallel_recycle/system/outerDict", line: 109, contains: "evaluationBlock  4;",
+    says: "optim11 polls its ammonia loop in blocks of four, on four processes" },
+  { id: "optim12", file: "tutorials/steady/optimisation/optim12_mads_search/system/outerDict", line: 105, contains: "search          quadratic;",
+    says: "optim12 is optim07's problem with the quadratic search switched on" },
+  { id: "optim13", file: "tutorials/steady/optimisation/optim13_column_relaxation_biegler/system/outerDict", line: 23, contains: "method  columnRelaxation;",
+    says: "optim13: the feed tray of a benzene and toluene column by relaxation" },
+  { id: "optim14", file: "tutorials/steady/optimisation/optim14_column_relaxation_mt1/system/outerDict", line: 19, contains: "method  columnRelaxation;",
+    says: "optim14: the MT1 column, 115 continuous variables" },
+  { id: "optim15", file: "tutorials/steady/optimisation/optim15_column_relaxation_optim06_twin/system/outerDict", line: 23, contains: "method  columnRelaxation;",
+    says: "optim15: optim06's question by relaxation, a 14-stage superstructure" },
 ];
 
 /** The optim06 case this chapter reads, and the golden rows its typed numbers equal. */
@@ -201,9 +279,15 @@ export const OPT_OPENING = "Optimising a flowsheet repeats the simulation at tri
   + "that limit.  Mesh adaptive direct search (MADS) polls the points of a mesh, needs no slope, keeps integer "
   + "variables whole and has a convergence theory for functions that are not smooth.  The three are applied to one "
   + "problem of two variables, the stage count and the reflux ratio, in a smooth and a stepped version; the shipped "
-  + "case optim06 then shows the enumeration of an integer variable, and a last section treats Bayesian "
+  + "case optim06 then shows the enumeration of an integer variable, and a closing group reads the engine's MADS in parallel blocks, its search step and column design by relaxation, "
+  + "with the one case the relaxation does not reach; a last group treats Bayesian "
   + "optimisation for the case in which one simulation is the expensive part.";
 
+
+// ---- C587: the numbers of the worked examples, from the arithmetic -----------------------------------
+const PB = pollBlockExample();
+const SQ = quadraticThrough(SEARCH_EXAMPLE.fm, SEARCH_EXAMPLE.f0, SEARCH_EXAMPLE.fp);
+const RC = { half: activeStages(14, [0.5, 0.5]), neigh: neighbourCounts(activeStages(14, [0.5, 0.5])) };
 export const OPT_STEPS: readonly LessonStep[] = [
   {
     n: 1,
@@ -424,6 +508,123 @@ export const OPT_STEPS: readonly LessonStep[] = [
       + "local; Nelder-Mead does well on both, which are two variables with a penalty weight that happens to suit, "
       + "and pays elsewhere (the weight to be guessed, McKinnon's termination, growth with the number of variables).",
   },
+  {
+    n: 20,
+    title: "MADS in parallel: blocks of poll points",
+    body: "A poll of MADS tries 2n points around the best point found, n being the number of variables, and keeps the first "
+      + "that is better.  The poll points do not depend on each other, so their simulations can run together.  The engine "
+      + "writes the poll as one list before any simulation starts: direction 1 plus and minus, direction 2 plus and minus, and so on, "
+      + "then the reduced poll of the second centre.  The list is consumed in blocks of b consecutive points "
+      + "(`evaluationBlock`, 1 by default).  Every point of a block is simulated, on up to p processes (`threads`), and the "
+      + "results are read back in list order, whatever the order in which they finished.  The first dominating point in "
+      + "list order is kept, and the list stops after its block.  The history is therefore a function of b and of the list; "
+      + "the number of processes changes the clock and nothing else.  The worked example is the poll of "
+      + `a two-variable cost from the centre (0.5, 0.5) with poll size 0.25: the four points are (0.75, 0.5), (0.25, 0.5), (0.5, 0.75) and (0.5, 0.25), `
+      + `with costs ${PB.values.map((v) => v.toFixed(4)).join(", ")} against ${PB.fCentre.toFixed(4)} at the centre, so the third point is the first to improve.  `
+      + `With b = 1 the poll simulates ${PB.rows[0]!.simulations} points in ${PB.rows[0]!.rounds} rounds; with b = 2, ${PB.rows[1]!.simulations} points in ${PB.rows[1]!.rounds} rounds; `
+      + `with b = 4, ${PB.rows[2]!.simulations} points in ${PB.rows[2]!.rounds} round.  The point kept is the third in all three, and the 4th point, which `
+      + "b = 2 and b = 4 simulate and b = 1 skips, is the price of waiting for fewer rounds.",
+    formula: String.raw`T_{\mathrm{block}} = \left\lceil \frac{b}{p} \right\rceil t_{\mathrm{sim}},\qquad K = \left\lceil \frac{m}{b} \right\rceil`,
+    where: [
+      { sym: "T_{\\mathrm{block}}", means: "the waiting time of one block of poll points" },
+      { sym: "b", means: "the block size: poll points started together (evaluationBlock)" },
+      { sym: "p", means: "the number of processes running at once (threads)" },
+      { sym: "t_{\\mathrm{sim}}", means: "the time of one simulation of the flowsheet" },
+      { sym: "K", means: "the number of blocks the poll list can need, at most" },
+      { sym: "m", means: "the number of points of the poll list" },
+    ],
+    derivation: [
+      { step: "A block of b independent simulations on p processes needs as many rounds as p goes into b, rounded up; each round lasts one simulation.",
+        eq: String.raw`T_{\mathrm{block}} = \lceil b/p \rceil\, t_{\mathrm{sim}}` },
+      { step: "A list of m points is cut into blocks of b; the poll stops after the block that holds the first improvement, so the number of blocks is at most the quotient rounded up.",
+        eq: String.raw`K \le \lceil m/b \rceil` },
+    ],
+    note: "Theory Guide sec:mads-block, with the self-check that block 1 equals the one-point poll and that block 4 gives the same history on one and on four threads.",
+  },
+  {
+    n: 21,
+    title: "The search step: speculative and quadratic",
+    body: "Before the poll, an iteration may run a search: any rule that names points on the mesh.  A success ends the iteration and "
+      + "skips the poll; a failure has spent the search's own simulations.  The engine has two rules, both opt-in (`search none` is the default, "
+      + "and then no number of the run moves).  The speculative rule simulates one point further along the last successful step.  The "
+      + "quadratic rule fits, around the best point, a quadratic model of the cost and of each limit through the points already simulated "
+      + "within 2 frames, and simulates the model's minimiser, rounded to the mesh.  In one variable the model through three values is "
+      + `m(u) = c + g u + h u^2/2.  With the values ${SEARCH_EXAMPLE.fm}, ${SEARCH_EXAMPLE.f0} and ${SEARCH_EXAMPLE.fp} at u = -1, 0 and 1: `
+      + `c = ${SQ.c}, g = (${SEARCH_EXAMPLE.fp} - ${SEARCH_EXAMPLE.fm})/2 = ${SQ.g.toFixed(2)}, h = ${SEARCH_EXAMPLE.fp} - 2(${SEARCH_EXAMPLE.f0}) + ${SEARCH_EXAMPLE.fm} = ${SQ.h.toFixed(2)}, `
+      + `so the minimiser is u* = ${SQ.u.toFixed(2)} and the model predicts ${SQ.m.toFixed(3)}.  That point lies beyond the three simulated ones: the search steps where the bowl says the bottom is, and one simulation tells whether the bowl was right.`,
+    formula: String.raw`m(u) = c + g\,u + \tfrac12 h\,u^{2},\qquad u^{*} = -\frac{g}{h},\qquad c = f_{0},\; g = \frac{f_{+} - f_{-}}{2},\; h = f_{+} - 2 f_{0} + f_{-}`,
+    where: [
+      { sym: "m", means: "the model: a quadratic through the three simulated values" },
+      { sym: "u", means: "the position along the direction, in frames from the centre" },
+      { sym: "c", means: "the model's value at the centre" },
+      { sym: "g", means: "the slope of the model at the centre" },
+      { sym: "h", means: "the curvature of the model, positive for a bowl" },
+      { sym: "u^{*}", means: "the minimiser of the model" },
+      { sym: "f_{-}", means: "the simulated cost one frame before the centre" },
+      { sym: "f_{0}", means: "the simulated cost at the centre" },
+      { sym: "f_{+}", means: "the simulated cost one frame after the centre" },
+    ],
+    derivation: [
+      { step: "Matching the three values fixes the three coefficients: the centre gives c, the difference of the outer values gives the slope, and their second difference gives the curvature.",
+        eq: String.raw`m(0) = f_{0},\quad \frac{m(1) - m(-1)}{2} = g,\quad m(1) - 2m(0) + m(-1) = h` },
+      { step: "The slope of the model vanishes at its minimiser, which exists as a minimum only where the curvature is positive.",
+        eq: String.raw`m'(u^{*}) = g + h\,u^{*} = 0` },
+    ],
+    note: "Theory Guide sec:mads-search; the engine's models are in several variables (least squares when enough points, minimum Frobenius norm when fewer) and of each limit as well.",
+  },
+  {
+    n: 22,
+    title: "Column design by relaxation: stages as a continuous variable",
+    body: "The number of stages is an integer, and the enumeration of optim06 pays one whole optimisation per value.  Relaxation makes the count "
+      + "a real number.  A column of N stages becomes a superstructure: the liquid returned from the condenser may enter at any of the first few "
+      + "stages by shares c_k, and the stages above the return are dry.  Returned all at stage 1, all N stages work; returned all at stage 2, "
+      + "N - 1 work.  Returned in halves at stages 1 and 2 of a 14-stage superstructure, "
+      + `${RC.half.toFixed(1)} stages work.  A feed is spread the same way over its candidate stages.  The shares are continuous variables, `
+      + "one smooth problem results, and an interior-point method solves it.  Its answer can be fractional: a column that does not exist.  The engine then builds the ordinary columns next to it "
+      + `(for a relaxed count of ${RC.half.toFixed(1)}: ${RC.neigh.join(", ")} stages, and each feed one stage either side), solves each and keeps the best.`,
+    formula: String.raw`N_{\mathrm{active}} = \sum_{k} c_k\,(N - k + 1),\qquad \sum_{k} c_k = 1,\qquad 0 \le c_k \le 1`,
+    where: [
+      { sym: "N_{\\mathrm{active}}", means: "the number of stages that carry liquid: the relaxed stage count" },
+      { sym: "c_k", means: "the share of the reflux returned at candidate stage k" },
+      { sym: "N", means: "the number of stages of the superstructure" },
+      { sym: "k", means: "the candidate stage, counted from the top: stage 1 is directly under the condenser" },
+    ],
+    derivation: [
+      { step: "Liquid returned at stage k reaches stages k to N, so the reflux part c_k feeds N - k + 1 working stages.",
+        eq: String.raw`N_{\mathrm{active}} = \sum_{k} c_k\,\big(N - k + 1\big)` },
+      { step: "The Theory Guide's example, an eight-stage column with shares 0.408, 0.592 and 0 on stages 1 to 3, reproduces its printed count.",
+        eq: String.raw`0.408 \cdot 8 + 0.592 \cdot 7 = 7.408` },
+    ],
+    note: "Kraemer, Kossack and Marquardt (2009), superstructure (a), p. 6752; Theory Guide sec:column-relaxation.  The relaxed value bounds the integer optimum only if the relaxed problem was solved to its global optimum, which nothing in the run proves.",
+  },
+  {
+    n: 23,
+    title: "The engine's runs: optim11, optim12, optim15 and optim13",
+    body: "Four shipped cases carry the group.  optim11 polls an ammonia loop in blocks on a pool of processes; its wall times are quoted from its header, because one run takes tens of seconds on a laptop.  "
+      + "optim12 is optim07's problem with the quadratic search switched on, and is run in the page.  optim15 and optim13 are the two relaxation cases that finish in about a second, and are run in the page too.  "
+      + "optim15 asks optim06's question by relaxation: the least reboiler duty for a benzene purity of 0.98, on a 14-stage superstructure with the reflux returned over stages 1 to 7 and the feed fixed on stage 8.  "
+      + "The loose step begins at 11 active stages, passes through fractional counts while the interior-point iterations cut the objective, and ends with all the reflux on stage 1: 14 stages, shares integral to 8e-8.  "
+      + "The neighbourhood tries 13, 14 and 15 stages; 15 is inadmissible, because no reflux candidate lies above stage 1.  The best column is the 14-stage one, and its fingerprint equals its table row's bit for bit.  "
+      + "optim13 is the book problem of Biegler, Grossmann and Westerberg (Table 17.4): the feed tray of an eight-stage column, six candidates.  The relaxed shares come out integral on one stage and the neighbouring feed stages are worse.  "
+      + "Both runs are comparisons, not checks: the book's pressures and vapour pressures differ from the case's, and the golden pins what the run prints, unchanged and not right.  The engine runs below are executed in the page.",
+    note: "Theory Guide sec:column-relaxation-witnesses; the headers of optim13 and optim15.",
+  },
+  {
+    n: 24,
+    title: "A comparison not reached: optim14 and the MT1 problem",
+    body: "optim14 is the largest witness of the method and the one where the relaxation does not reach the published answer.  It is problem MT1 of Viswanathan and Grossmann (1993): a three-component column with two feeds, at most 40 trays, the objective r plus the number of trays.  "
+      + "The relaxation spreads the reflux over 38 candidate stages and each feed over 37: 115 variables with R and D.  The relaxed steps stop at the interior-point iteration limit with fractional shares, the neighbourhood around that unconverged answer is entirely feasible, "
+      + "and its best column sits on the neighbourhood's lower edge: 36 active stages against the paper's 30, an objective of 36.324 in the paper's form (37.324 as the engine counts, the reboiler included) against 30.646 (31.646).  "
+      + "The relaxed value, 39.058 as counted by the engine, lies above the best column's 37.324, so it bounds nothing here.  The distillate rate equals the paper's 34.97 kmol/h, which the two purities and the feeds force: that consistency check holds.  "
+      + "The case's header says it plainly: the paper's 30-tray column lies outside the neighbourhood the relaxation reaches.  The fix is backlog item C654, open.  The run takes several minutes natively, so the page quotes it as recorded.",
+    note: "Theory Guide sec:column-relaxation-witnesses, the table of optim14 at maxIter 100 and 300; Viswanathan and Grossmann, Ind. Eng. Chem. Res. 32 (1993) 2942-2949, Tables VIII, XV and XVI.",
+  },
+  {
+    n: 25,
+    title: "The tricks nobody mentions: parallel MADS, its search and the relaxation",
+    body: "Every device that the engine adds beyond the textbook formulas of this group is listed here, named, in one plain sentence, with why it is needed, what it can hide and the line of the run that announces it.  "
+      + "A device that no log line announces says so.  The numbers are those of the engine runs of the group above.",
+  },
 ];
 
 export const OPT_LIMITS: readonly LessonLimit[] = [
@@ -451,6 +652,19 @@ export const OPT_LIMITS: readonly LessonLimit[] = [
     body: "The shadow price is the slope of the optimal cost against the limit at the optimum found, for a small "
       + "move: when the limit moves a lot, the active set or the curvature changes and the price with it.  It is "
       + "meaningful only at an answer that converged." },
+  { id: "parallel-record", title: "The parallel timings are one recorded laptop",
+    body: "The wall times of optim11 are the case header's table: one run per cell, on a laptop that other sessions were loading, so the shape is read and not the second digit.  "
+      + "The browser runs the same list in one process, one point after another: the history is the same, the wall time is not shortened." },
+  { id: "search-four-seeds", title: "Four seeds of one problem",
+    body: "The search table of optim12 is four seeds of one problem of two variables, one of them an integer at its bound.  The quadratic search needed fewer simulations at every seed and stopped coarser at one of them; "
+      + "on the two analytic problems of the self-check it needed more.  Both searches stay opt-in, and no rule follows from the table." },
+  { id: "relaxation-local", title: "The relaxed optimum is local",
+    body: "The run states that the relaxed optimum is a local one.  The neighbourhood of ordinary columns reaches stage counts within one of the relaxed count, so an integer optimum farther away is outside what the method looks at." },
+  { id: "mt1-open", title: "optim14 is a comparison the method does not reach",
+    body: "The relaxed steps of MT1 stop at their iteration limit, and the best neighbour has 36 active stages against the paper's 30.  The method is therefore not shown to reproduce Viswanathan and Grossmann's design; "
+      + "the distillate rate agrees because the purities and the feeds force it.  Backlog item C654 is the open fix." },
+  { id: "relaxation-scope", title: "What the relaxation stops on",
+    body: "The method stops by name on more than one unit, a column model other than the full MESH, side draws, a postDict, integer variables and an evaluation pool; the neighbours are evaluated serially." },
 ];
 
 /** Closed-form values of the constructed smooth landscape, for the problems:
@@ -624,4 +838,213 @@ export const OPT_QUIZ: readonly QuizQuestion[] = [
     steps: [4, 8],
     origins: ["page"],
   },
+  {
+    id: "q-block-count",
+    q: "A poll list has four points; the third is the first to improve.  The engine runs it with evaluationBlock 2.  How many simulations does the poll spend, and in how many rounds of waiting on two or more processes?",
+    options: ["3 simulations, 3 rounds", "4 simulations, 2 rounds", "4 simulations, 1 round", "2 simulations, 1 round"],
+    correct: 1,
+    feedback: "The blocks are (1, 2) and (3, 4).  Block (1, 2) holds no improvement, so the list continues; block (3, 4) holds the third point, "
+      + "the first dominating one in list order, and the fourth is simulated with it.  Four simulations in two rounds.  With evaluationBlock 1 the same poll "
+      + "spends 3 simulations in 3 rounds; with 4, four simulations in one round.  The point kept is the third in every case.",
+    steps: [20],
+    origins: ["page"],
+  },
+  {
+    id: "q-search-model",
+    q: "The search step has simulated the cost at u = -1, 0 and 1 (frames from the centre) and found 3.0, 1.0 and 1.0.  Where does the quadratic model through the three values have its minimum?",
+    options: ["u = 0", "u = 0.5", "u = 1", "u = -0.5"],
+    correct: 1,
+    feedback: "c = 1.0, g = (1.0 - 3.0)/2 = -1.0, h = 1.0 - 2(1.0) + 3.0 = 2.0, so u* = -g/h = 0.5 and the model predicts 1 - 0.5 + 0.25 = 0.75.  The minimum lies between the centre and the point at u = 1, "
+      + "where the simulations read the same value: the bowl is symmetric about 0.5.",
+    steps: [21],
+    origins: ["page"],
+  },
+  {
+    id: "q-active-stages",
+    q: "A 14-stage superstructure returns the reflux over stages 1 and 2 with shares 0.25 and 0.75.  How many stages work, and which ordinary columns does the neighbourhood try?",
+    options: ["13.75 stages; 12 to 15", "13.5 stages; 13 and 14", "13.25 stages; 12 to 15", "13.25 stages; 13 and 14 only"],
+    correct: 2,
+    feedback: "N_active = 0.25 (14) + 0.75 (13) = 3.5 + 9.75 = 13.25.  The neighbourhood tries the floor and the ceiling, 13 and 14, and one more each side, 12 and 15; "
+      + "a stage count outside the declared reflux candidates is listed inadmissible and not run.",
+    steps: [22],
+    origins: ["page"],
+  },
+];
+
+// ---- C587: records and plain-words paragraphs (origin: reference) ---------------------------------------
+
+/** optim11's wall-time table, as its outerDict header prints it (laptop, 10 cores, machine not idle, one run per cell).
+ *  Rows: evaluationBlock; columns: wall seconds on 1, 4 and 8 threads; simulations. */
+export const PARALLEL_RECORD = {
+  file: "tutorials/steady/optimisation/optim11_mads_parallel_recycle/system/outerDict",
+  rows: [
+    { block: 1, wall: [27.5, 26.5, 24.4], simulations: 77 },
+    { block: 4, wall: [27.5, 21.5, 18.6], simulations: 106 },
+    { block: 8, wall: [24.5, 18.0, 16.4], simulations: 110 },
+  ],
+  perEvaluation: "one simulation of the ammonia loop takes about 0.3 s, against 4 ms for optim07's column; a forked evaluation costs about 9 ms more than an in-process one",
+} as const;
+
+/** optim12's search table, as its outerDict header prints it: simulations and the final V_strip (kmol/s) by seed. */
+export const SEARCH_RECORD = {
+  file: "tutorials/steady/optimisation/optim12_mads_search/system/outerDict",
+  /** [simulations, final V_strip above optim06's optimum, in 1e-6 kmol/s] as the header prints them */
+  seeds: [
+    { seed: 0, none: [126, 31], speculative: [108, 31], quadratic: [101, 1] },
+    { seed: 1, none: [146, 11], speculative: [119, 31], quadratic: [95, 28] },
+    { seed: 2, none: [149, 4], speculative: [132, 4], quadratic: [107, 11] },
+    { seed: 3, none: [173, 1], speculative: [186, 1], quadratic: [87, 62] },
+  ],
+  mean: { none: 148.5, speculative: 136.3, quadratic: 97.5 },
+  optim06: 0.034790,
+} as const;
+
+/** optim14 (MT1): the Theory Guide's table at maxIter 100 and 300 (docs/theoryGuide.tex, sec:column-relaxation-witnesses). */
+export const MT1_RECORD = {
+  file: "docs/theoryGuide.tex (sec:column-relaxation-witnesses)",
+  rows: [
+    { what: "relaxed NLP, objective", paper: "18.647 (fractional)", at100: "39.058 (iteration limit)", at300: "39.791 (iteration limit)" },
+    { what: "best design, active stages", paper: "30", at100: "36", at300: "36" },
+    { what: "feeds, from the bottom", paper: "12, 19", at100: "13, 19", at300: "13, 20" },
+    { what: "reflux ratio r", paper: "1.646", at100: "1.32", at300: "1.31" },
+    { what: "objective in the paper's form (r + trays)", paper: "30.646", at100: "36.324", at300: "36.314" },
+    { what: "distillate, kmol/h", paper: "34.97", at100: "34.970", at300: "34.970" },
+  ],
+} as const;
+
+/** optim14 as THIS tree ran it on 2026-12-08 (native, maxIter 100, about 5 minutes): the lines of the log the page quotes.
+ *  Not re-read by a test: the run is too long for the witness setup. */
+export const MT1_LOG = {
+  looseLine: "LOOSE: the purity as declared (Kraemer sec. 5.5, p. 6755): iteration limit (iteration limit 100 reached with E_0 = 6.538e+01); 100 iterations, 103 column solves; BFGS 99 updates, 82 damped, 0 skipped",
+  tightLine: "TIGHT: eq. 17: iteration limit (iteration limit 100 reached with E_0 = 1.139e+02); 100 iterations, 129 column solves; BFGS 99 updates, 90 damped, 0 skipped",
+  relaxed: { objective: 39.05768849, nActive: 37.0665, fractional: 0.294, solves: 236 },
+  best: { stages: 36, objective: 37.32449845, gap: 1.733190038, neighbourhoodSolves: 2162, replayIdentical: true },
+} as const;
+
+export const PARALLEL_PARAS: readonly string[] = [
+  "A direct search polls: it tries a few points around the best one found and keeps the first that is better.  Each try is one run of the flowsheet.  The runs of one poll do not depend on each other, so they can be started together, as several cooks can start several dishes at once.",
+  "Starting them together carries one risk: the answer must not depend on which run finishes first.  The rule that removes the risk is a list.  The poll points are written in a fixed order before any run starts, the runs of a block are started together, and the results are read back in list order, whatever the order in which they finished.  The same case on one process and on eight then gives the same history, line for line.",
+  "What does change the history is the size of the block.  A block of one is the ordinary poll, one point at a time.  A block of four starts four runs at once and reads them in order: the search may spend simulations on points that the block of one would have skipped, and waits for fewer rounds.  That is a different search, not the same search made faster.",
+];
+
+export const SEARCH_PARAS: readonly string[] = [
+  "A poll looks around the best point in a fixed pattern: a step forward and a step back along each direction.  A search may look anywhere on the mesh before the poll starts.  If the search finds a better point, the poll is skipped and its simulations are saved; if not, the poll runs as usual and only the search's own simulations were spent.",
+  "The first rule, speculative, is the walker's habit: when the last step was a success, take the same step again.  One point, one simulation.",
+  "The second rule, quadratic, fits a bowl through the points already simulated near the best one, a bowl for the cost and one for each limit, and goes to the bottom of the bowl.  The bowl is drawn from simulations already paid for; its bottom is found by running MADS on the bowl, which costs no simulation.  Only the one point it names is simulated.",
+  "When no bowl can be fitted, because the points are too few or lie on a line, the log says so and the speculative point stands in.",
+];
+
+export const RELAX_PARAS: readonly string[] = [
+  "An integer variable such as the number of stages cannot be handed to a gradient.  The enumeration of optim06 runs the whole optimisation once for each value.  Relaxation takes the other road: it lets the count be a real number, solves one smooth problem, and rounds afterwards.",
+  "A column of 14 stages becomes a superstructure.  The liquid returned from the condenser may enter at stage 1, and then all 14 stages work, or at stage 2, and then stage 1 is dry and 13 work.  Returned half at one and half at the other, 13.5 stages work: the count has become a number that can move smoothly.  The feed is treated the same way, a share on each candidate stage.",
+  "The smooth problem is solved by an interior-point method, and its answer may be a column that does not exist, with fractional shares.  The engine then builds the ordinary columns next to it, one stage more and one fewer, the feed one stage up and down, solves each and keeps the best.  The relaxed answer is a guide to where to look; the design is an ordinary column.",
+];
+
+export const MT1_PARAS: readonly string[] = [
+  "A method that works on two problems and fails on the third is described by all three.  The third, MT1, is the largest the page holds: 115 continuous variables, two feeds, 39 stages.  The relaxed steps do not converge, the answer stays fractional, and the ordinary columns around it are all feasible but all too long.  The best of them is six stages longer than the published design.  The page prints the comparison and does not explain it away.",
+];
+
+/** One device of the engine beyond the textbook formula: named, in one plain sentence, why, what it can hide, and the line that announces it. */
+export interface Trick {
+  n: number; group: "parallel" | "search" | "relaxation";
+  name: string; plain: string; why: string; hides: string; log: string; cites: readonly string[];
+}
+
+export const TRICKS: readonly Trick[] = [
+  { n: 1, group: "parallel", name: "Processes, not threads",
+    plain: "The key threads starts forked child processes, one per simulation; in the browser the same list runs one point after another in the page's process.",
+    why: "A simulation keeps its state in the process that runs it, and a fork gives every trial a private copy.",
+    hides: "A gain in wall time appears only where one simulation is slow: optim11's loop takes about 0.3 s, and on optim07's 4 ms column the pool is slower (13 ms against 4 ms per evaluation).  A thread count above the machine's is capped by CHOUPO_THREADS, so threads 4 is not a promise.",
+    log: "The back end and the thread counts go to stderr (\"[evaluation pool] mads: ...\"), not to the results; in the browser the back end reads serial.",
+    cites: ["blockKeys", "poolLine", "serialBackend"] },
+  { n: 2, group: "parallel", name: "The block belongs to the search",
+    plain: "A block above 1 simulates points that the block of one would have skipped, so a different block is a different algorithm.",
+    why: "Without extra points there is nothing to run together.",
+    hides: "More simulations for fewer rounds of waiting: on optim11, 77 simulations at block 1 and 106 at block 4, with the optimum differing by 0.04 % in the objective across the three blocks.",
+    log: "The header line \"evaluation: in the pool, block b (records classified in list order; the history is the same at any thread count)\".",
+    cites: ["poolAnnounce", "runList"] },
+  { n: 3, group: "parallel", name: "Reading in list order",
+    plain: "The results of a block are classified in the order of the list, and the first dominating point in that order is kept, even where a later point of the block is better.",
+    why: "It makes the history independent of which process finished first.",
+    hides: "A better point later in the block is in the cache and may be used by a later iteration, but it is not the step of this iteration.",
+    log: "Announced in the header line \"evaluation: in the pool, block b (records classified in list order; ...)\"; the iteration table shows only the outcome.",
+    cites: ["firstDom"] },
+  { n: 4, group: "parallel", name: "The cache",
+    plain: "A point simulated before is not simulated again; it is counted as a cache hit.",
+    why: "A mesh is revisited whenever the poll size returns to a value it had.",
+    hides: "The simulations counted exclude the hits: the live run of optim12 reports 101 simulations and 22 cache hits.  A budget counted in simulations is a budget of new points.",
+    log: "The poll and cached columns of the iteration table, and \"cache hits (not re-simulated): n\" in the end block.",
+    cites: ["cacheHit", "cacheLine"] },
+  { n: 5, group: "search", name: "The search is its own block",
+    plain: "The points of the search are always simulated as a block of their own before the poll, whatever evaluationBlock is.",
+    why: "It keeps the history the same at any thread count.",
+    hides: "A search point costs a simulation whether or not it wins: the live run simulated 13 search points and won 7 iterations with them.",
+    log: "Each iteration ends \"found by search (search point simulated)\" or \"found by poll\"; the end block prints \"search step: quadratic; n point(s) simulated, k iteration(s) improved by the search\".",
+    cites: ["searchWord", "searchSummary"] },
+  { n: 6, group: "search", name: "A model fitted to the cache, in frames",
+    plain: "The model uses the simulated points within 2 frames of the centre, in coordinates measured in frames; with too few points it is the minimum-Frobenius-norm model, with enough it is least squares.",
+    why: "Late in a run a continuous frame is a tiny fraction of its range while an integer's is still a whole step; in range coordinates the pivot test would switch the model off exactly when the run closes in.",
+    hides: "A model through four points of two variables is one of many that fit them.  Points on a line, or all integers at the mesh floor, give no model.",
+    log: "The search: line names the model (\"LS 9\", \"MFN 4\") or why none: \"no model (none (2 points < 3))\", \"MFN system singular\", \"LS pivot below 1e-10\".",
+    cites: ["searchRadius", "fewPoints", "singular", "pivot", "searchLine"] },
+  { n: 7, group: "search", name: "A MADS inside the MADS",
+    plain: "The minimiser of the model is found by running MADS on the model, up to 2000 evaluations of the model and no simulation of the flowsheet.",
+    why: "The model can be non-convex, with a limit model beside it, and the same derivative-free routine already handles integers and the progressive barrier.",
+    hides: "The point found is the minimiser of the model, inside the box and the radius, not of the flowsheet.",
+    log: "Announced in no log line today; the line shows only the predicted cost (\"-> predicted f ...\").",
+    cites: ["subMads"] },
+  { n: 8, group: "search", name: "The speculative stand-in",
+    plain: "When the models give no point, the speculative point, one more step along the last success, is simulated instead.",
+    why: "It keeps the search from idling when the models cannot be fitted.",
+    hides: "A run labelled quadratic can be partly speculative: the live run used the stand-in in 7 of its 26 iterations.",
+    log: "\"=> no model point: speculative point instead\" on the iteration, and \"speculative fallback n iteration(s)\" in the end block.",
+    cites: ["fallback", "searchSummary"] },
+  { n: 9, group: "search", name: "What stops the run",
+    plain: "The run stops when the poll size falls below the tolerance, not when the model says the bottom is reached.",
+    why: "It is the termination of MADS, and the search does not change it.",
+    hides: "A shorter run is a coarser one: at seed 3 the quadratic search used 87 simulations and ended 0.18 % above optim06's optimum, the worst answer of the twelve.",
+    log: "\"status: converged (poll size below tolerance)\" in the end block.",
+    cites: ["pollStop"] },
+  { n: 10, group: "relaxation", name: "Loose, then tight",
+    plain: "The relaxed problem is solved twice: first with the purity as declared, then with the purity written on the vapour of the candidate stages weighted by the shares.",
+    why: "On a fractional reflux distribution the declared purity is a weak bound: liquid returned below stage 1 lets the upper stages carry the distillate.  The tight row coincides with the loose one where the shares are integral.",
+    hides: "The tight step starts from the loose answer, so it inherits that answer's region.  On MT1 neither step converged.",
+    log: "The headers \"---- LOOSE: the purity as declared ----\" and \"---- TIGHT: eq. 17 ----\", and for each step a line \"converged (E_0 = ... <= tol ...)\" with the iteration count.",
+    cites: ["relaxLoose", "relaxTight"] },
+  { n: 11, group: "relaxation", name: "Shares renormalised",
+    plain: "The shares written into the column are scaled to sum exactly to 1, and the gradients carry that scaling.",
+    why: "The column stops on a sum that is off by more than 1e-12.",
+    hides: "The optimiser's coordinates are not the printed shares; a share is the coordinate divided by the sum.",
+    log: "Announced in no log line today.",
+    cites: ["relaxShares", "relaxCumulative"] },
+  { n: 12, group: "relaxation", name: "What converged means for the interior point",
+    plain: "A step is converged when its scaled KKT error E_0 is at most ipTol, and it stops after maxIter iterations whether converged or not.",
+    why: "It is the test of Choupo-IP, the interior-point driver, used here unchanged.",
+    hides: "A run that reaches maxIter is not a solution: on MT1 the relaxed steps stop there, with fractional shares.  How the scaling inside E_0 is chosen is not explained simply on this page.",
+    log: "\"converged (E_0 = ... <= tol ...); n iterations\" per step, or \"iteration limit (iteration limit 100 reached with E_0 = ...)\" when the step stopped on maxIter; both with \"BFGS n updates, k damped, s skipped\".",
+    cites: ["relaxTol", "relaxMaxIter", "ipLimit"] },
+  { n: 13, group: "relaxation", name: "Ordinary columns around the answer, from two starts",
+    plain: "Each neighbour is a plain column whose reflux and distillate are optimised again, from the relaxed profile (start A) and from the unit's own seed (start B).",
+    why: "A neighbour solved from one start could sit on another branch of the column's equations unseen.",
+    hides: "The answer is the best of a neighbourhood of one stage either side: an integer optimum beyond it is outside the search.  The neighbours run one after another.",
+    log: "The table of the neighbourhood: every row, both starts, the objective, the status, the fingerprint; \"two steady states\" is printed when the starts disagree.",
+    cites: ["relaxStartA", "relaxSerial", "relaxInadm", "relaxPool"] },
+  { n: 14, group: "relaxation", name: "The replay",
+    plain: "The best ordinary column is run again with its winning start, and its fingerprint must equal the table row's.",
+    why: "It proves that the printed row is the column that was solved.",
+    hides: "It checks the bookkeeping and nothing about whether the column is the best design.",
+    log: "\"REPLAY fingerprint ..., its table row ...: IDENTICAL (bit for bit)\".",
+    cites: ["relaxReplay"] },
+  { n: 15, group: "relaxation", name: "The relaxed value bounds nothing",
+    plain: "The gap between the relaxed objective and the best ordinary column is printed and not attributed.",
+    why: "The relaxed value is a bound only if the relaxed problem was solved to its global optimum, and no run proves that.",
+    hides: "On MT1 the relaxed value, 39.058, lies above the best column's 37.324: a bound that is not one.",
+    log: "\"The relaxed optimum is a local one; nothing here proves it global.\" and the \"GAP:\" line.",
+    cites: ["relaxLocal", "relaxFrac"] },
+  { n: 16, group: "relaxation", name: "The fences and the counting of the case",
+    plain: "The bounds on r and D are the case's own, to keep the search finite, and the engine counts the reboiler as a stage: the objective r + stages is the paper's plus one.",
+    why: "A search needs a box, and the engine's stage count includes the kettle.",
+    hides: "A fence can decide the answer: on MT1 the reflux sits at its bound in the relaxed steps.  A comparison with a paper needs the same counting.",
+    log: "Announced in no log line today; the case headers state them.",
+    cites: ["optim13", "optim14", "optim15"] },
 ];
