@@ -4935,6 +4935,100 @@
           }
         }
       ]
+    },
+    "quasi-newton": {
+      "references": [
+        {
+          "text": "Nocedal, J.; Wright, S. J. (2006). Numerical Optimization, 2nd ed. Springer Series in Operations Research and Financial Engineering. Springer. ISBN 978-0-387-30303-1.",
+          "doi": "10.1007/978-0-387-40065-5",
+          "note": "Chapter 6 'Quasi-Newton Methods', pp. 135-163: the secant equation and curvature condition (eqs. 6.5-6.8, p. 137); the least-change problems and the weighted norm (eqs. 6.9-6.12, p. 138); DFP (eqs. 6.13-6.15, p. 139); BFGS (eqs. 6.16-6.19, pp. 139-140); positive definiteness of the BFGS update (p. 141); self-correction and duality (p. 142); identical iterates of the Broyden class under exact line searches (p. 151); the notes on convergence (p. 161). The pages are those read for Theory Guide sec:sqp-dfp-bfgs.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1007/978-0-387-40065-5: authors, title, container, volume, pages and year matched (C259 numerics audit); chapter 16 'Quadratic Programming', pp. 448-496, doi 10.1007/978-0-387-40065-5_16",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Davidon, W. C. (1991). Variable metric method for minimization. SIAM J. Optim. 1(1), 1-17.",
+          "doi": "10.1137/0801001",
+          "note": "The origin of the first quasi-Newton update, written as an Argonne National Laboratory report in 1959 and published in 1991 with a preface. Read for the title page and preface (pp. 1-2), for the history only.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1137/0801001: title, container, volume, issue, pages, year and author matched (C641)",
+            "date": "2026-12-08"
+          }
+        },
+        {
+          "text": "Fletcher, R.; Powell, M. J. D. (1963). A rapidly convergent descent method for minimization. The Computer Journal 6(2), 163-168.",
+          "doi": "10.1093/comjnl/6.2.163",
+          "note": "The DFP update of the inverse, eq. (7), p. 164; its positive definiteness, Section 4, p. 164; termination in n steps on a quadratic, Section 5, pp. 164-165.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1093/comjnl/6.2.163: title, container, volume, issue, pages, year and authors matched (C641)",
+            "date": "2026-12-08"
+          }
+        },
+        {
+          "text": "Broyden, C. G. (1970). The convergence of a class of double-rank minimization algorithms 1. General considerations. IMA J. Appl. Math. 6(1), 76-90.",
+          "doi": "10.1093/imamat/6.1.76",
+          "note": "One of the four independent origins of BFGS; checked at its title page (p. 76), no equation of it is used.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1093/imamat/6.1.76: title, container, volume, issue, pages, year and author matched (C641)",
+            "date": "2026-12-08"
+          }
+        },
+        {
+          "text": "Fletcher, R. (1970). A new approach to variable metric algorithms. The Computer Journal 13(3), 317-322.",
+          "doi": "10.1093/comjnl/13.3.317",
+          "note": "One of the four independent origins of BFGS; p. 317, where eq. (1) restates the DFP update of the inverse.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1093/comjnl/13.3.317: title, container, volume, issue, pages, year and author matched (C641)",
+            "date": "2026-12-08"
+          }
+        },
+        {
+          "text": "Goldfarb, D. (1970). A family of variable-metric methods derived by variational means. Math. Comp. 24(109), 23-26.",
+          "doi": "10.1090/S0025-5718-1970-0258249-6",
+          "note": "One of the four independent origins of BFGS; a rank-two update derived by a least-change (variational) argument; title page and abstract (p. 23).",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1090/S0025-5718-1970-0258249-6: title, container, volume, issue, pages, year and author matched (C641)",
+            "date": "2026-12-08"
+          }
+        },
+        {
+          "text": "Shanno, D. F. (1970). Conditioning of quasi-Newton methods for function minimization. Math. Comp. 24(111), 647-656.",
+          "doi": "10.1090/S0025-5718-1970-0274029-X",
+          "note": "One of the four independent origins of BFGS; title page and abstract (p. 647).",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1090/S0025-5718-1970-0274029-X: title, container, volume, issue, pages, year and author matched (C641)",
+            "date": "2026-12-08"
+          }
+        },
+        {
+          "text": "Byrd, R. H.; Nocedal, J. (1989). A tool for the analysis of quasi-Newton methods with application to unconstrained minimization. SIAM J. Numer. Anal. 26(3), 727-739.",
+          "doi": "10.1137/0726042",
+          "note": "The BFGS formula, eq. (1.4), p. 727; the measure of a bad matrix, eqs. (2.5)-(2.6), p. 728; Theorem 2.1, pp. 729-730, and its discussion, p. 731.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1137/0726042: title, container, volume, issue, pages, year and authors matched (C641)",
+            "date": "2026-12-08"
+          }
+        },
+        {
+          "text": "Powell, M. J. D. (1978). A fast algorithm for nonlinearly constrained optimization calculations. In: Watson, G. A. (ed.), Numerical Analysis, Lecture Notes in Mathematics 630, Springer, pp. 144-157.",
+          "doi": "10.1007/BFb0067703",
+          "note": "The damping of the BFGS update, eqs. 3.5-3.7, p. 149, with the factor 0.2 'chosen empirically'.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1007/BFb0067703: title, container, pages, year and author matched (C641)",
+            "date": "2026-12-08"
+          }
+        }
+      ]
     }
   }
 }

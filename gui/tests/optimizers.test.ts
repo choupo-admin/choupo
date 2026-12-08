@@ -420,7 +420,9 @@ describe("optimizers: the chapter", () => {
     expect(t.origins).toEqual(expect.arrayContaining(["engine", "page", "reference"]));
     const p = METHOD_PATHS.find((x) => x.id === "linear-solves")!;
     const ids = p.steps.map((s) => s.tool);
-    expect(ids.indexOf("optimizers")).toBe(ids.indexOf("active-set-qp") + 1);
+    //  C641: the quasi-Newton chapter sits between the QP chapter and this one.
+    expect(ids.indexOf("quasi-newton")).toBe(ids.indexOf("active-set-qp") + 1);
+    expect(ids.indexOf("optimizers")).toBe(ids.indexOf("quasi-newton") + 1);
   });
   it("is a handbook chapter: the opening paragraph, no lead, no anchors, Problems and Limits and sources", () => {
     expect(html).toContain("data-handbook-opening");
