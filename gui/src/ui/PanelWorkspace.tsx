@@ -220,7 +220,7 @@ function Facts({ report }: { report: PanelReport }): JSX.Element {
       <Title order={6}>What the engine reports about this panel</Title>
       <Text size="xs" c="dimmed">
         Facts, not a grade: crossings are seen on the written instants, and whether the panel tells a
-        person what the process is doing is for you to judge.
+        person what the process is doing is left to the reader's judgement.
         {s?.locked ? " This panel is locked." : ""}
       </Text>
       {report.facts.length === 0 && <Text size="sm" c="dimmed">The engine reported no fact.</Text>}

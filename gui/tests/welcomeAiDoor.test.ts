@@ -40,7 +40,7 @@ describe("WelcomeScreen AI door", () => {
     expect(src).not.toMatch(/>\s*Create with Assistant\s*</);
   });
   it("dialog route 1 opens the prompts; route 2 only with the bridge", () => {
-    expect(src).toMatch(/Use your own AI assistant/);
+    expect(src).toMatch(/Use an external AI assistant/);
     const i = src.indexOf("{hasBridge ? (");
     expect(i).toBeGreaterThan(0);
     const branch = src.slice(i, src.indexOf(")}", i));

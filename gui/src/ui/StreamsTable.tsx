@@ -346,7 +346,7 @@ export function StreamsTable() {
           {result.streams.length} stream{result.streams.length === 1 ? "" : "s"}
         </Text>
         <Tooltip
-          label="Download as .ods (OpenDocument Spreadsheet) — numeric values in your units, in the current sort order. TIP: to have it OPEN straight in LibreOffice Calc (no save-then-open), set Firefox → Settings → Applications → 'OpenDocument Spreadsheet' → 'Use LibreOffice Calc' once; a browser cannot launch an external app itself."
+          label="Download as .ods (OpenDocument Spreadsheet) — numeric values in the selected units, in the current sort order. TIP: to have it OPEN straight in LibreOffice Calc (no save-then-open), set Firefox → Settings → Applications → 'OpenDocument Spreadsheet' → 'Use LibreOffice Calc' once; a browser cannot launch an external app itself."
           withArrow position="left" multiline w={280}
         >
           <ActionIcon size="sm" variant="subtle" color="teal"
@@ -356,7 +356,7 @@ export function StreamsTable() {
           </ActionIcon>
         </Tooltip>
         <Tooltip
-          label="Open the streams table in a separate browser window — keeps the flowsheet in view while you read the table"
+          label="Open the streams table in a separate browser window — keeps the flowsheet in view while the table is read"
           withArrow position="left" multiline w={280}
         >
           <ActionIcon size="sm" variant="subtle" color="cyan"

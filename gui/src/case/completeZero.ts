@@ -170,9 +170,9 @@ export function completeZeroLogLines(h: Init0Harvest, announcements: string[]): 
 
 /** The badge's tooltip -- what "generated" tells the reader. */
 export const GENERATED_ZERO_HINT =
-  "Written by the engine's own -init0 (Case > Complete 0/), not by you: an initial "
-  + "ESTIMATE propagated from your authored inlets and tear seeds. Edit it freely; "
-  + "the solver overwrites what it computes, and -init0 never overwrites a file you wrote.";
+  "Written by the engine's own -init0 (Case > Complete 0/), not by hand: an initial "
+  + "ESTIMATE propagated from the authored inlets and tear seeds. Edit it freely; "
+  + "the solver overwrites what it computes, and -init0 never overwrites an authored file.";
 
 /** Is this 0/ file still exactly what -init0 wrote?  Editing it (or opening
  *  another case) makes the answer no, so nothing needs resetting. */

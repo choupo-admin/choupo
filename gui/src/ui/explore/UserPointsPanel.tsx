@@ -161,7 +161,7 @@ export function UserPointsPanel({ subject, candidates, claimable, componentFiles
       ? kToDisplay(data.points[p.index]!.T, tUnit) : p.x);
     const ok = pts.filter((p) => !p.outlier), bad = pts.filter((p) => p.outlier);
     const yOf = (p: typeof pts[number]) => (isT ? kToDisplay(p.measured, tUnit) : p.measured / 1000);
-    traces.push({ type: "scatter", mode: "markers", name: "your points", x: ok.map(xOf), y: ok.map(yOf),
+    traces.push({ type: "scatter", mode: "markers", name: "user points", x: ok.map(xOf), y: ok.map(yOf),
       marker: { symbol: "circle-open", size: 9, line: { width: 1.8 } } });
     if (bad.length > 0)
       traces.push({ type: "scatter", mode: "markers", name: `outliers (${bad.length})`, x: bad.map(xOf), y: bad.map(yOf),
@@ -181,9 +181,9 @@ export function UserPointsPanel({ subject, candidates, claimable, componentFiles
 
   return (
     <Stack gap="xs" data-testid="user-points-panel">
-      <Text size="xs" fw={600} c="dimmed" tt="uppercase">Load your measurements</Text>
+      <Text size="xs" fw={600} c="dimmed" tt="uppercase">Load measurements</Text>
       <Text size="xs" c="dimmed">
-        The file is read in this browser and never uploaded. The model curve and every model value at your
+        The file is read in this browser and never uploaded. The model curve and every model value at the
         points are the engine&apos;s (one choupoProps run); nothing is fitted.
       </Text>
       <Box>
@@ -235,7 +235,7 @@ export function UserPointsPanel({ subject, candidates, claimable, componentFiles
         </Text>) : null}
       {data && <Text size="xs" c="dimmed" data-testid="outlier-rule">Outliers: {rule.text}</Text>}
 
-      {busy && <Group gap={8}><Loader size="xs" /><Text size="xs" c="dimmed">asking the engine at your points...</Text></Group>}
+      {busy && <Group gap={8}><Loader size="xs" /><Text size="xs" c="dimmed">asking the engine at the points...</Text></Group>}
       {runError && <EngineRefusal advice={refusalAdvice(runError, { activity: "ideal", eos: "idealGas", comps: [] }, NO_CTX)} />}
       {figure && (
         <Box style={{ height: narrow ? 360 : 380 }}>

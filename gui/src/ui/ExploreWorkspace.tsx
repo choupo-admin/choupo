@@ -1350,7 +1350,7 @@ export function ExploreWorkspace() {
   // a plain-words subtitle of what is being computed (T6)
   const axisLabel = axisVar === "T" ? "T" : "P";
   const subtitle = plotType === "gibbsmap"
-    ? `Equilibrium map — iso-lines of ${gmMetricShown ?? "product"} mole fraction over T × log-P by Gibbs-energy minimisation (the ATOMS you fed, redistributed to minimum G at each cell). Labelled industrial window + a user-declared kinetic band; unconverged cells marked, never interpolated. Click any cell for its full composition + the gibbsReactor dict.${gmDeltaT !== 0 ? ` ΔT approach = ${gmDeltaT} K: reaction equilibrium at T+ΔT, physical state at T (empirical; ghost ΔT=0 contours underneath).` : ""}`
+    ? `Equilibrium map — iso-lines of ${gmMetricShown ?? "product"} mole fraction over T × log-P by Gibbs-energy minimisation (the ATOMS fed, redistributed to minimum G at each cell). Labelled industrial window + a user-declared kinetic band; unconverged cells marked, never interpolated. Click any cell for its full composition + the gibbsReactor dict.${gmDeltaT !== 0 ? ` ΔT approach = ${gmDeltaT} K: reaction equilibrium at T+ΔT, physical state at T (empirical; ghost ΔT=0 contours underneath).` : ""}`
     : plotType === "phase"
     ? `Pure-compound P–T phase diagram — liquid–vapour saturation curve to the critical point (AmbroseWalton corresponding states; marks Tc, Pc, normal b.p.). Solid region omitted — needs triple-point / ΔHfus data.`
     : plotType === "scaling"
@@ -1411,7 +1411,7 @@ export function ExploreWorkspace() {
       + `mole balance, so the solution is NOT neutral by itself — it is neutral because of `
       + `an implicit strong acid or base that no total declares. `
       + `${bjRun && bjRun.charged === bjRun.points && bjRun.points > 0
-          ? "The dashed curve on the right axis IS that titrant: the engine's own charge residual Σz·m / Σ|z|·m over the answer's species (positive ⇒ the acid's anion is missing, negative ⇒ the base's cation is).  Where it CROSSES ZERO no titrant is needed — that pH is the one `pH solve;` would have returned for this feed, so the two closures meet at a point you can read off the picture. "
+          ? "The dashed curve on the right axis IS that titrant: the engine's own charge residual Σz·m / Σ|z|·m over the answer's species (positive ⇒ the acid's anion is missing, negative ⇒ the base's cation is).  Where it CROSSES ZERO no titrant is needed — that pH is the one `pH solve;` would have returned for this feed, so the two closures meet at a point that can be read off the picture. "
           : "The engine's per-point charge residual could not be read from this run, so the titrant is stated but not measured here — see the footer. "}`
       + `Switch to \`pH solve;\` (the Scaling lens, or an authored case) to see the other `
       + `closure, where the pH is the answer instead of the question. `
@@ -1907,7 +1907,7 @@ export function ExploreWorkspace() {
                     </Tooltip>
                     {fam.counter && (
                       <Tooltip multiline w={340} withArrow
-                        label={`A second totals{} entry, nothing more.  A master ion declared alone is a bare charge, so the answer's net charge sits at one whole equivalent at EVERY pH and the titrant curve teaches nothing.  Declare the counter-ion the salt actually brings and the curve CROSSES ZERO — and the pH where it crosses is the pH \`pH solve;\` would have returned for this feed.  The default makes the feed ${fam.counter.salt}; the number is yours to change, and 0 declares the bare ion.`}>
+                        label={`A second totals{} entry, nothing more.  A master ion declared alone is a bare charge, so the answer's net charge sits at one whole equivalent at EVERY pH and the titrant curve teaches nothing.  Declare the counter-ion the salt actually brings and the curve CROSSES ZERO — and the pH where it crosses is the pH \`pH solve;\` would have returned for this feed.  The default makes the feed ${fam.counter.salt}; the number may be changed, and 0 declares the bare ion.`}>
                         <NumberInput
                           label={`counter-ion ${fam.counter.species} (mol/kg) — default = ${fam.counter.salt}`}
                           value={bjCounter} min={0} step={1e-3} decimalScale={6}
@@ -2054,7 +2054,7 @@ export function ExploreWorkspace() {
           )}
           {showTransport && (
             <ToolMenu label="model" value={tModel}
-              tip="transport correlation, chosen WITHIN a family (e.g. Andrade vs Vogel) — a sibling of the EOS, never driven by it; both move the curve, so you SEE which you commit to">
+              tip="transport correlation, chosen WITHIN a family (e.g. Andrade vs Vogel) — a sibling of the EOS, never driven by it; both move the curve, so that the committed choice is SEEN">
               <Select size="xs" label="model" value={tModel}
                 data={tModels.map((m) => {
                   const v = transportVerdict(property, m, selected, applyCtx);
@@ -2418,7 +2418,7 @@ export function ExploreWorkspace() {
               </Alert>);
           }
           if (idealLieWarning) alerts.push(
-            <Alert key="ideal" color="orange" variant="light" title="Assuming ideal mixing — not your real system">
+            <Alert key="ideal" color="orange" variant="light" title="Assuming ideal mixing — not the real system">
               <Text size="xs">{idealLieWarning}</Text>
             </Alert>);
           if (pxyGap) alerts.push(
@@ -2446,7 +2446,7 @@ export function ExploreWorkspace() {
                 title="A Gibbs map needs no reaction — it redistributes atoms">
                 <Text size="xs">
                   Equilibrium finds the composition of minimum Gibbs energy given the
-                  atoms you fed; no reaction is written.  Fed atoms (mol): <b>{balStr || "—"}</b>.
+                  atoms fed; no reaction is written.  Fed atoms (mol): <b>{balStr || "—"}</b>.
                   Each map cell holds those totals fixed and solves for the composition
                   that minimises G at that (T, P); click any cell for its full answer.
                 </Text>

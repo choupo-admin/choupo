@@ -66,14 +66,14 @@ export function ClipboardBridge({ opened, onClose }: { opened: boolean; onClose:
 
   return (
     <Modal opened={opened} onClose={onClose} size="xl" title={
-      <Group gap={6}><IconClipboardCopy size={17} /><Text fw={600}>Copy this case for your assistant</Text></Group>
+      <Group gap={6}><IconClipboardCopy size={17} /><Text fw={600}>Copy this case for an assistant</Text></Group>
     }>
       <Stack gap="xs">
         <Alert color="cyan" variant="light" p="xs">
           <Text size="xs">
-            <strong>One-time setup:</strong> create a Project in your own AI assistant,
+            <strong>One-time setup:</strong> create a Project in an external AI assistant,
             and paste the Choupo guide into its knowledge ONCE.  After that, every
-            request below is just this case + your ask (small).
+            request below is just this case + the request (small).
           </Text>
           <Button mt={6} size="xs" variant="default"
             leftSection={guideCopied ? <IconCheck size={14} /> : <IconClipboardCopy size={14} />}
@@ -83,13 +83,13 @@ export function ClipboardBridge({ opened, onClose }: { opened: boolean; onClose:
         </Alert>
 
         <Text size="sm" c="dimmed">
-          Then: type your request, copy <strong>request + case</strong> (small — just
-          <code> {tutorialName}</code>'s files + your ask), paste it in the Project, and
+          Then: type the request, copy <strong>request + case</strong> (small — just
+          <code> {tutorialName}</code>'s files + the request), paste it in the Project, and
           bring the answer back with <strong>File → Open Case from AI answer…</strong>.
-          You decide; it enacts.
+          The user decides; the assistant enacts.
         </Text>
         <Textarea
-          label="Your request"
+          label="Request"
           placeholder='e.g. "Use NRTL in the flash" · "Promote the order-2 Arrhenius fit (Ea in kJ/mol) into the reactor"'
           autosize minRows={2} maxRows={6}
           value={question} onChange={(e) => setQuestion(e.currentTarget.value)}
@@ -97,13 +97,13 @@ export function ClipboardBridge({ opened, onClose }: { opened: boolean; onClose:
         <Group>
           <Button leftSection={copied ? <IconCheck size={16} /> : <IconClipboardCopy size={16} />}
             color={copied ? "teal" : "accent"} onClick={copyRequest}>
-            {copied ? "Copied — paste into your Project" : "Copy request + case"}
+            {copied ? "Copied — paste into the Project" : "Copy request + case"}
           </Button>
           <Button variant="default"
             onClick={() => { onClose(); window.dispatchEvent(new CustomEvent(EV_OPEN_ANSWER)); }}>
             I have the answer already
           </Button>
-          <Text size="xs" c="dimmed">no install · any OS · uses your own assistant</Text>
+          <Text size="xs" c="dimmed">no install · any OS · uses an external assistant</Text>
         </Group>
       </Stack>
     </Modal>

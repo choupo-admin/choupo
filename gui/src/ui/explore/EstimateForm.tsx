@@ -269,7 +269,7 @@ export function EstimateForm({
     <Text size="xs" c="dimmed">
       Declare the molecular groups; the engine estimates the pure-component
       constants (+ Psat by Ambrose-Walton, Vliq by Rackett). The result is an
-      <b> ESTIMATE</b> you DOWNLOAD as a reviewable proposal — rename it to
+      <b> ESTIMATE</b> DOWNLOADED as a reviewable proposal — rename it to
       <code> constant/components/{name.trim() || "<name>"}.dat</code> on disk to promote.
     </Text>
   ) : mode === "VanKrevelen" ? (
@@ -277,7 +277,7 @@ export function EstimateForm({
       Decompose the polymer's <b>repeat unit</b> into Van Krevelen groups; the
       engine sums M0 = Σn·MW and Vw = Σn·Vw (Bondi 1964) and returns
       <b> ρ = M0 / (k·Vw)</b>. k is the packing factor (≈1.60 amorphous, ≈1.43
-      crystalline) — yours to set, and shown, never hidden.
+      crystalline) — set by the user, and shown, never hidden.
     </Text>
   ) : (
     <Text size="xs" c="dimmed">
@@ -298,8 +298,8 @@ export function EstimateForm({
         {intro}
 
         <TextInput label={isPolymer
-          ? "Polymer name (the filename stem you will type in cases)"
-          : "Component name (the filename stem you will type in cases)"}
+          ? "Polymer name (the filename stem used in cases)"
+          : "Component name (the filename stem used in cases)"}
           placeholder={isPolymer ? "polystyrene" : "pentadiene"}
           value={name} onChange={(e) => setName(e.currentTarget.value)} />
 
@@ -446,7 +446,7 @@ export function EstimateForm({
                 <code> {name.trim()}.dat</code> to promote (the GUI never writes it in place).
               </Text>
               <Tooltip label={proposalText
-                ? "Save the dated .estimate-DATE.dat proposal (Save-As lets you pick the folder)"
+                ? "Save the dated .estimate-DATE.dat proposal (Save-As allows the folder to be chosen)"
                 : "no proposal produced"} withArrow multiline w={240}>
                 <Button leftSection={<IconDownload size={16} />} disabled={!proposalText}
                   onClick={() => proposalText && proposalName && void downloadComponentProposal(proposalName, proposalText)}>

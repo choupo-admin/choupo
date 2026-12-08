@@ -237,7 +237,7 @@ function boot(): void {
   const flowBox = box(EXPORT_IDS.flow);
   if (flowBox && prefersReducedMotion()) {
     flowBox.checked = false;
-    flowBox.title = "Your system asks for reduced motion, so the flow starts off";
+    flowBox.title = "The system requests reduced motion, so the flow starts off";
   }
   const read = (): Toggles => ({
     pipes: box(EXPORT_IDS.pipes)?.checked ?? true,

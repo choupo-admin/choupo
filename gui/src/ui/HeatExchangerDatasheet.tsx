@@ -268,7 +268,7 @@ function buildDatasheetHtml(unit: UnitSpec, kpis: Kpis,
               + `<code>${sheet.assumed.join(", ")}</code>.  Each was announced `
               + `at its site and carries its value in the run's ASSUMPTIONS AND `
               + `CAVEATS block.  Declare it in <code>designRules {}</code> to `
-              + `make it yours.`)
+              + `make it declared.`)
           : "")
       : wide(sizingAbsentRow(unit.name, found.unreadable, found.ambiguous)));
 
@@ -341,7 +341,7 @@ function buildDatasheetHtml(unit: UnitSpec, kpis: Kpis,
     specification.  <b>DECLARED BY THE CASE</b> is the author's own rating
     geometry, an INPUT.  Correlations: Gnielinski (Incropera &amp; DeWitt), Kern
     (Process Heat Transfer, 1950).  U on the outside area; ΔP = friction +
-    turnaround (tube) / f G² D (N_b+1)/(2ρD_e) (shell).  Print → PDF with your
+    turnaround (tube) / f G² D (N_b+1)/(2ρD_e) (shell).  Print → PDF with the
     browser.
   </div>
   <p class="noprint" style="margin-top:14px"><button onclick="window.print()">Print / Save as PDF</button></p>

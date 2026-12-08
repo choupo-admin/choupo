@@ -454,6 +454,9 @@ const ActiveSetQpTool = lazy(() =>
 const OptimizersTool = lazy(() =>
   import("./methods/OptimizersTool.js")
     .then((m) => ({ default: m.OptimizersTool })));
+const QuasiNewtonTool = lazy(() =>
+  import("./methods/QuasiNewtonTool.js")
+    .then((m) => ({ default: m.QuasiNewtonTool })));
 const WhichTowelTool = lazy(() =>
   import("./methods/WhichTowelTool.js")
     .then((m) => ({ default: m.WhichTowelTool })));
@@ -717,6 +720,7 @@ export function MethodsWorkspace() {
               : tool === "wegstein" ? <WegsteinTool />
               : tool === "active-set-qp" ? <ActiveSetQpTool />
               : tool === "optimizers" ? <OptimizersTool />
+              : tool === "quasi-newton" ? <QuasiNewtonTool />
               : tool === "which-towel-dries-first" ? <WhichTowelTool />
               : tool === "why-did-it-not-dry" ? <WhyDidItNotDryTool />
               : tool === "calculated-to-bought" ? <CalculatedToBoughtTool />
