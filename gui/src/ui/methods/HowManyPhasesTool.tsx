@@ -37,6 +37,10 @@ import { DryChart, type ChartGuide, type ChartSeries } from "./DryChart.js";
 import {
   PHASES_LIMITS, PHASES_OPENING, PHASES_QUIZ, PHASES_STEPS, PHASES_T_K,
 } from "./howManyPhasesLesson.js";
+import {
+  CERT_BINARY_CASE, CERT_DECANTER_CASE, CERT_TERNARY_CASE, certificatePieces, flashWhyPieces,
+  parseStabilityRoute, type CertificateRuns,
+} from "./HowManyPhasesCertificateFigures.js";
 import { KnobSlider } from "./knobPanel.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { OriginMark, type EngineRun } from "./origin.js";
@@ -58,6 +62,9 @@ const LINE = "#e8590c";
 const OK = "#2f9e44";
 const BAD = "#c92a2a";
 const FLAG = "#868e96";
+
+/** The shipped flash whose default route the page reads live beside the stored minimisation. */
+export const ROUTE_CASE = "steady/flash/vlle01_waterButanol";
 
 /** The bundled case (its bundled identifier). */
 export const PHASES_WITNESS = "props/scan/binary04_tangent_plane_water_nbutanol";
@@ -103,6 +110,7 @@ function Example({ n, title, children }: { n: number; title: string; children: R
 export function quotedLines(log: string | null | undefined): string[] {
   if (!log) return [];
   const keep = new RegExp("Michelsen TPD stability test|tm_min|LL flash via Gibbs minimisation|evaluations\\s*:"
+    + "|LL model tpdNewton: stability-driven route|^[123] (tangent-plane test|incipient phase|verification)|NOTE: LL flash"
     + "|best start|G\\(LL split\\)|G\\(feed only\\)|G_LL|equal-activity Newton|\\[binaryLLE\\]|\\[tangentPlane\\]");
   return log.split(/\r?\n/).map((l) => l.trim()).filter((l) => keep.test(l));
 }
@@ -148,16 +156,31 @@ export function HowManyPhasesTool(): JSX.Element {
     };
     return phasesFromViews(get, CASE_T_K);
   }, [files]);
+  //  The section "One feed judged three ways": the engine's own runs of three shipped cases.
+  const bin = useMethodRun(CERT_BINARY_CASE, [], "", "choupoProps");
+  const ter = useMethodRun(CERT_TERNARY_CASE, [], "", "choupoProps");
+  const dec = useMethodRun(CERT_DECANTER_CASE, [], "", "choupoSolve");
+  const route = useMethodRun(ROUTE_CASE, [], "", "choupoSolve");
+  const certRuns: CertificateRuns = {
+    binary: bin.log ?? bin.result?.log ?? null, ternary: ter.log ?? ter.result?.log ?? null,
+    decanter: dec.log ?? dec.result?.log ?? null,
+  };
   return (
     <HowManyPhasesView d={d} log={run.log ?? run.result?.log ?? null}
-      busy={run.busy} err={run.err} ran={!!run.result} />
+      busy={run.busy} err={run.err} ran={!!run.result}
+      certRuns={certRuns} routeLog={route.log ?? route.result?.log ?? null} />
   );
 }
 
 /** What the chapter draws from the engine's tables (separate so it can be rendered
  *  from a recorded run without a browser engine). */
-export function HowManyPhasesView({ d, log: rawLog, busy, err, ran, initialFeed = FEED_KNOB.def }: {
+export function HowManyPhasesView({ d, log: rawLog, busy, err, ran, initialFeed = FEED_KNOB.def,
+  certRuns = { binary: null, ternary: null, decanter: null }, routeLog = null }: {
   d: PhasesData | null; log: string | null; busy: boolean; err: string | null; ran: boolean;
+  /** The logs of the three runs of the section "One feed judged three ways". */
+  certRuns?: CertificateRuns;
+  /** The log of the flash run that the part "Why this route" reads. */
+  routeLog?: string | null;
   /** The feed the control starts at (a recorded-run render starts it elsewhere). */
   initialFeed?: number;
 }): JSX.Element {
@@ -521,6 +544,8 @@ export function HowManyPhasesView({ d, log: rawLog, busy, err, ran, initialFeed 
       {d && d.binodal.length === 2 && (
         <Text size="sm" data-summary="engine">
           The lines follow the order of the section: the test of the feed
+          {log.some((l) => /stability-driven route/.test(l))
+            && <>, the split from the incipient phase that the test names (Rachford-Rice, successive substitution, Newton&apos;s method), with no minimisation</>}
           {flash && flash.starts !== null && flash.evaluations !== null
             && <>, the minimisation ({flash.starts} starts, {flash.evaluations} evaluations of G)</>}
           {flash && <>, G/RT of the pair ({g4(flash.gSplit)}) below that of the feed as one liquid ({g4(flash.gFeed)})</>},
@@ -546,6 +571,7 @@ export function HowManyPhasesView({ d, log: rawLog, busy, err, ran, initialFeed 
 
   // ---- the chapter: one section per quantity, titled by it ------------------------
   const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
+  const cert = certificatePieces(certRuns);
   const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
     ({ id, title: PHASES_STEPS.find((s) => s.n === n)!.title, pieces: [{ kind: "step", n }, ...after] });
   const blocks: LessonBlock[] = [
@@ -557,7 +583,12 @@ export function HowManyPhasesView({ d, log: rawLog, busy, err, ran, initialFeed 
     section("spinodal", 4, bench(example4)),
     section("tangent-plane-distance", 5, bench(tpdBench), bench(example5)),
     section("engine-test", 6, bench(example6)),
-    section("ll-flash", 7, bench(example7)),
+    { id: "one-feed-three-ways", title: PHASES_STEPS.find((s) => s.n === 7)!.title, pieces: [
+      ...cert.plain, { kind: "step", n: 7 }, ...cert.byHand,
+      { kind: "check", ids: ["search-vs-proof", "box-split", "exhibit-not-lowest"] },
+      ...cert.engine, ...cert.tricks] },
+    section("ll-flash", 8, bench(example7), ...flashWhyPieces(parseStabilityRoute(routeLog)),
+      { kind: "check", ids: ["why-route"] }),
   ];
 
   const doc: LessonDoc = {

@@ -728,3 +728,165 @@ export function scorecard(): Scorecard {
     ],
   };
 }
+
+// ---- C587: the poll in blocks, the search step, the relaxed stage count ------------------------------
+//
+//  Three small pieces of arithmetic for the section that follows the integer enumeration.  They are the
+//  page's own (origin: page): a list of four poll points consumed in blocks, a quadratic model through
+//  three values, and the number of active stages of a column whose reflux is returned over several
+//  stages by shares.  The engine's own numbers are read from its logs by the parsers below.
+
+/** The poll of the worked example: a centre in normalised coordinates, a poll size and the list of its
+ *  four points in LIST order (direction 1 plus, direction 1 minus, direction 2 plus, direction 2 minus). */
+export const POLL_EXAMPLE = {
+  centre: [0.5, 0.5] as const,
+  pollSize: 0.25,
+  /** the mesh size delta = min(Delta, Delta^2) */
+  mesh: 0.0625,
+} as const;
+
+/** The cost of the worked example: steep in the first variable, a valley at 0.8 in the second. */
+export const pollExampleCost = (u1: number, u2: number): number => 2 * (u1 - 0.5) ** 2 + (u2 - 0.8) ** 2;
+
+/** The four poll points, in list order. */
+export function pollExamplePoints(): [number, number][] {
+  const [c1, c2] = POLL_EXAMPLE.centre, d = POLL_EXAMPLE.pollSize;
+  return [[c1 + d, c2], [c1 - d, c2], [c1, c2 + d], [c1, c2 - d]];
+}
+
+export interface BlockRow {
+  /** the block size b */
+  b: number;
+  /** simulations run before the poll ends */
+  simulations: number;
+  /** rounds of waiting with enough processes for a whole block */
+  rounds: number;
+  /** index (from 1) of the first dominating point in list order, or null */
+  chosen: number | null;
+}
+
+/** A poll list consumed in blocks of b: every point of a block is simulated, the first dominating point in
+ *  LIST order is the one kept, and the list stops after the block that held it (MADS.cpp, runList). */
+export function blockPoll(values: readonly number[], fCentre: number, b: number): BlockRow {
+  let sims = 0, rounds = 0, chosen: number | null = null;
+  for (let pos = 0; pos < values.length && chosen === null; pos += b) {
+    const block = values.slice(pos, pos + b);
+    sims += block.length; rounds += 1;
+    const k = block.findIndex((v) => v < fCentre);
+    if (k >= 0) chosen = pos + k + 1;
+  }
+  return { b, simulations: sims, rounds, chosen };
+}
+
+/** The worked example's three rows: b = 1, 2 and 4. */
+export function pollBlockExample(): { fCentre: number; values: number[]; rows: BlockRow[] } {
+  const [c1, c2] = POLL_EXAMPLE.centre;
+  const values = pollExamplePoints().map(([a, b]) => pollExampleCost(a, b));
+  const fCentre = pollExampleCost(c1, c2);
+  return { fCentre, values, rows: [1, 2, 4].map((b) => blockPoll(values, fCentre, b)) };
+}
+
+/** Wall time, in units of one evaluation, of a block of `n` points on `p` processes: ceil(n / p) rounds. */
+export const roundsOnProcesses = (n: number, p: number): number => Math.ceil(n / p);
+
+/** The quadratic model of the search step in ONE variable, through the values at u = -1, 0, 1:
+ *  m(u) = c + g u + h u^2 / 2; its minimiser u* = -g / h (a minimum only where h > 0). */
+export function quadraticThrough(fm: number, f0: number, fp: number): { c: number; g: number; h: number; u: number; m: number } {
+  const c = f0, g = (fp - fm) / 2, h = fp - 2 * f0 + fm, u = -g / h;
+  return { c, g, h, u, m: c + g * u + 0.5 * h * u * u };
+}
+
+/** The values of the search step's worked example (the same shape as optim12's quadratic search, in one variable). */
+export const SEARCH_EXAMPLE = { fm: 1.4, f0: 1.0, fp: 0.8 } as const;
+
+/** Active stages of a column whose reflux is returned over candidate stages 1, 2, ... by shares c:
+ *  a stage k carries liquid only below the return, so N_active = sum_k c_k (N - k + 1). */
+export function activeStages(nStages: number, shares: readonly number[]): number {
+  return shares.reduce((s, c, i) => s + c * (nStages - i), 0);
+}
+
+/** The stage counts the neighbourhood tries around a relaxed count: floor, ceiling and one more each side
+ *  (OptimizationDriverColumn.cpp prints "floor/ceil and one more each side"). */
+export function neighbourCounts(nStar: number): number[] {
+  const lo = Math.floor(nStar + 1e-9), hi = Math.ceil(nStar - 1e-9);
+  return Array.from(new Set([lo - 1, lo, hi, hi + 1])).sort((a, b) => a - b);
+}
+
+// ---- the engine's own logs, read back ------------------------------------------------------------------
+
+export interface MadsSearchLog {
+  status: string | null; iterations: number | null; simulations: number | null; cacheHits: number | null;
+  searchPoints: number | null; searchWins: number | null;
+  modelsLS: number | null; modelsMFN: number | null; modelsNone: number | null; fallbacks: number | null;
+  best: number | null; nStages: number | null; reflux: number | null;
+  /** the first iteration lines that carry a search: line, as printed */
+  searchLines: string[];
+}
+
+const num = (m: RegExpMatchArray | null, i = 1): number | null => (m ? Number(m[i]) : null);
+
+/** Reads the end block of a `method mads` run with `search quadratic`. */
+export function parseMadsSearchLog(log: string): MadsSearchLog {
+  const it = log.match(/iterations:\s+(\d+)\s+simulations:\s+(\d+)\s+cache hits \(not re-simulated\):\s+(\d+)/);
+  const sw = log.match(/search step:\s+\w+;\s+(\d+) point\(s\) simulated,\s+(\d+) iteration\(s\) improved/);
+  const sm = log.match(/search models: LS (\d+), MFN (\d+), no usable model (\d+) centre\(s\); speculative fallback (\d+)/);
+  return {
+    status: log.match(/status:\s+(\w[\w ]*?)\s{2}\(/)?.[1] ?? null,
+    iterations: num(it), simulations: num(it, 2), cacheHits: num(it, 3),
+    searchPoints: num(sw), searchWins: num(sw, 2),
+    modelsLS: num(sm), modelsMFN: num(sm, 2), modelsNone: num(sm, 3), fallbacks: num(sm, 4),
+    best: num(log.match(/best objective:\s+([-+0-9.eE]+)/)),
+    nStages: num(log.match(/nStages = (\d+)/)),
+    reflux: num(log.match(/refluxRatio = ([-+0-9.eE]+)/)),
+    searchLines: log.split("\n").filter((l) => /^\s+search: /.test(l)).map((l) => l.trim()),
+  };
+}
+
+export interface RelaxationLog {
+  /** the LOOSE step: iteration, objective, E_0, active stages, largest fractional share */
+  loose: { it: number; objective: number; e0: number; nActive: number | null; frac: number }[];
+  tight: { it: number; objective: number; e0: number; nActive: number | null; frac: number }[];
+  looseLine: string | null; tightLine: string | null;
+  solves: number | null; failed: number | null;
+  fractionalAtEnd: number | null;
+  neighbours: { stages: number; feedTop: string; start: string; objective: number | null; R: number | null; note: string }[];
+  best: { stages: number; objective: number } | null;
+  replay: { identical: boolean; fingerprint: string } | null;
+  gap: number | null;
+}
+
+/** Reads the log of a `method columnRelaxation` run: the two interior-point steps, the neighbourhood table, the replay. */
+export function parseRelaxationLog(log: string): RelaxationLog {
+  const lines = log.split("\n");
+  const loose: RelaxationLog["loose"] = [], tight: RelaxationLog["tight"] = [];
+  let into: RelaxationLog["loose"] | null = null;
+  const neighbours: RelaxationLog["neighbours"] = [];
+  let inTable = false;
+  for (const l of lines) {
+    if (l.includes("---- LOOSE")) into = loose;
+    else if (l.includes("---- TIGHT")) into = tight;
+    else if (/^\s*(LOOSE|TIGHT)[: ]/.test(l) && /converged|iteration limit|stopped|not converged|failed/.test(l)) into = null;
+    const r = l.match(/^\s{2}(\d+)\s+([-+0-9.eE]+)\s+([-+0-9.eE]+)\s+([-+0-9.eE]+|-)\s+([-+0-9.eE]+)\s+[-+0-9.eE]+\s+[-+0-9.eE]+/);
+    if (r && into) into.push({ it: Number(r[1]), objective: Number(r[2]), e0: Number(r[3]), nActive: r[4] === "-" ? null : Number(r[4]), frac: Number(r[5]) });
+    if (/^\s+stages\s+feed stage\(s\)/.test(l)) { inTable = true; continue; }
+    if (inTable) {
+      const nb = l.match(/^\s+(\d+)\s+(\d+) \[(\d+)\]\s+(A\*?|B\*?)\s+([-+0-9.eE]+)\s+([-+0-9.eE]+)\s+(\S+)\s+(\w+)/);
+      if (nb) neighbours.push({ stages: Number(nb[1]), feedTop: `${nb[2]} [${nb[3]}]`, start: nb[4]!, objective: Number(nb[5]), R: Number(nb[6]), note: nb[8]! });
+      const ia = l.match(/^\s+(\d+)\s+(\d+) \[(\d+)\]\s+--\s+INADMISSIBLE/);
+      if (ia) neighbours.push({ stages: Number(ia[1]), feedTop: `${ia[2]} [${ia[3]}]`, start: "-", objective: null, R: null, note: "inadmissible" });
+      if (/^\s+\(\* = the start/.test(l)) inTable = false;
+    }
+  }
+  const bm = log.match(/BEST ORDINARY COLUMN: (\d+) stages.*objective ([-+0-9.eE]+)/);
+  const rp = log.match(/REPLAY fingerprint (\w+), its table row (\w+): (IDENTICAL|DIFFERENT)/);
+  return {
+    loose, tight,
+    looseLine: lines.find((l) => /^\s*LOOSE: /.test(l))?.trim() ?? null,
+    tightLine: lines.find((l) => /^\s*TIGHT: /.test(l))?.trim() ?? null,
+    solves: num(log.match(/column solves (\d+), failed (\d+)/)), failed: num(log.match(/column solves (\d+), failed (\d+)/), 2),
+    fractionalAtEnd: num(log.match(/largest fractional share ([-+0-9.eE]+)/)),
+    neighbours, best: bm ? { stages: Number(bm[1]), objective: Number(bm[2]) } : null,
+    replay: rp ? { identical: rp[3] === "IDENTICAL" && rp[1] === rp[2], fingerprint: rp[1]! } : null,
+    gap: num(log.match(/GAP: relaxed \(tight\) objective - best enumerated = ([-+0-9.eE]+)/)),
+  };
+}

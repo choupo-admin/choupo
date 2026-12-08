@@ -40,8 +40,11 @@ import { OriginMark } from "./origin.js";
 import type { EngineRun } from "./origin.js";
 import { setActiveMethodTool } from "./registry.js";
 import {
-  CITATIONS, DECISION_ROWS, OPT_OPENING, OPTIM06, RUN_ROWS, SHADOW_CHECK,
+  CITATIONS, DECISION_ROWS, MT1_PARAS, OPT_OPENING, OPTIM06, PARALLEL_PARAS, RELAX_PARAS, RUN_ROWS, SEARCH_PARAS, SHADOW_CHECK,
 } from "./optimizersLesson.js";
+import {
+  Mt1Card, ParallelCard, PollBlocksFigure, RelaxationCard, RelaxationFigure, SearchCard, SearchFigure, TrickCards,
+} from "./OptimizersRelaxationFigures.js";
 import {
   OPT_LIMITS_ALL, OPT_QUIZ_ALL, OPT_STEPS_ALL,
 } from "./bayesOpt/optimizersWithBayes.js";
@@ -721,6 +724,10 @@ export function OptimizersTool(): JSX.Element {
   const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
     ({ id, title: titleOf(n), pieces: [{ kind: "step", n }, ...after] });
   const b = (k: number): number => BAYES_STEP_OFFSET + k;
+  //  C587: the plain-words paragraphs stand before the step, as in the quasi-Newton chapter.
+  const para = (text: string): Piece => bench(<Text size="sm"><TexText text={text} /></Text>);
+  const group = (title: string, node: React.ReactNode): Piece => bench(
+    <Box p="xs" style={CARD}><Title order={5}>{title}</Title><Stack gap={6} mt={4}>{node}</Stack></Box>);
 
   const blocks: LessonBlock[] = [
     //  The figure stands before its own text: its top is on the first screen.
@@ -737,6 +744,25 @@ export function OptimizersTool(): JSX.Element {
       bench(<Example n={5} title="MADS on the two landscapes"><MadsCard /></Example>)),
     section("integer-enumeration", 6,
       bench(<Example n={6} title="The enumeration of optim06"><RunCard /></Example>)),
+    //  The closing group of C587: plain words and a schematic first, the relation and its worked example, the
+    //  questions, only then the engine's runs, the comparison not reached, and the tricks.
+    { id: "mads-parallel", title: titleOf(14),
+      pieces: [bench(<PollBlocksFigure />), ...PARALLEL_PARAS.map(para), { kind: "step", n: 14 }] },
+    { id: "mads-search", title: titleOf(15),
+      pieces: [bench(<SearchFigure />), ...SEARCH_PARAS.map(para), { kind: "step", n: 15 }] },
+    { id: "column-relaxation", title: titleOf(16),
+      pieces: [bench(<RelaxationFigure />), ...RELAX_PARAS.map(para), { kind: "step", n: 16 }] },
+    { id: "group-questions", title: "Questions on blocks, search and relaxation",
+      pieces: [{ kind: "check", ids: ["q-block-count", "q-search-model", "q-active-stages"] }] },
+    { id: "group-runs", title: titleOf(17),
+      pieces: [{ kind: "step", n: 17 },
+        group("MADS in blocks on an ammonia loop (optim11, recorded)", <ParallelCard />),
+        group("The quadratic search on the integer column (optim12, run in the page)", <SearchCard />),
+        group("Relaxation of two columns (optim15 and optim13, run in the page)", <RelaxationCard />)] },
+    { id: "relaxation-mt1", title: titleOf(18),
+      pieces: [...MT1_PARAS.map(para), { kind: "step", n: 18 }, group("optim14, the comparison the method does not reach", <Mt1Card />)] },
+    { id: "group-tricks", title: titleOf(19),
+      pieces: [{ kind: "step", n: 19 }, bench(<TrickCards />)] },
     section("selection", 7,
       bench(<Example n={7} title="Selection by the shape of the problem"><SelectionExample /></Example>),
       bench(<RelatedChapters />)),
