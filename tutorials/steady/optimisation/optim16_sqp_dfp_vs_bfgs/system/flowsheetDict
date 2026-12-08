@@ -41,7 +41,7 @@
 
   GOLDEN-CHECKED regression: the SQP now converges to a CERTIFIED KKT
   optimum (||grad L||inf ~ 3e-8, all feasibility 0, complementarity ~1e-8,
-  calcite-wall constraint ACTIVE with lambda ~ 1.14 > 0).  Because this is a
+  calcite-wall constraint ACTIVE, its multiplier positive).  Because this is a
   certified stationary point -- not a guessed answer -- its KPIs are pinned
   in `expected`, which ALSO guards against a regression to the singular-QP
   failure a readiness review caught earlier (a "QP subproblem failed: KKT
