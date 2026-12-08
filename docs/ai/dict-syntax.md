@@ -461,11 +461,14 @@ box of the composition simplex, at the flash's own T and P, with the
 liquid phase's own activity model, on the components present, and with the
 flash's own decision threshold (eps = 1e-3) and a budget of 200000 boxes.
 `PROVEN STABLE`: published, one line at verbosity >= 2.  `UNDECIDED` (the
-budget is spent; usual at four or more components): published, a NOTE.
-`NOT CERTIFIABLE` (an activity model with no interval enclosure -- NRTL only
-so far --, an equation-of-state liquid, a reactive package): published, one
-line saying why.  `UNSTABLE`: the run stops, not converged (exit 2), naming
-the composition below the threshold.  Every verdict is "proven for the model
+budget is spent; four- and five-component liquids measured so far are proven
+inside it): published, a NOTE.
+`NOT CERTIFIABLE` (an activity model with no interval enclosure -- NRTL and
+UNIQUAC have one --, an equation-of-state liquid, a reactive package): published, one
+line saying why.  `UNSTABLE`: the search restarts from the certificate's
+composition on the stability-driven route (announced; at most two rounds) and
+the new answer is certified again; still unstable, the run stops, not
+converged (exit 2), naming the composition below the threshold.  Every verdict is "proven for the model
 and parameters as stored, at (T, P)", not about the real mixture.  The
 marginal band of the search (tm between -1e-3 and -1e-8) is announced by the
 search, not proven.  Not run for `phaseSet VL`, nor inside a column, an

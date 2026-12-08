@@ -97,10 +97,15 @@ int main(int argc, char** argv)
     // ---- 1. the S2a table with the engine class
     //  S2a's counts (S2a-MEASURE.md, budget 200 000): -1 = UNDECIDED there.
     struct Case { const NRTL* m; sVector z; const char* label; long s2a[3][2]; };
+    //  The pinned counts are those of C655 slice "budget" (the dependent
+    //  component is the feed's largest; the term y ln y + a y is enclosed whole;
+    //  a box on a face keeps the centred form in its other coordinates).  The
+    //  counts of S2a, before it, were 1423/61, 15505/85, 159803/109, 3235/89,
+    //  30679/141, 201, 1741, 2511, 3283; every verdict is unchanged.
     const std::vector<Case> cases = {
-        {&binEW, {0.5, 0.5},      "ethanol/water .5/.5",            {{1423, 61}, {15505, 85}, {159803, 109}}},
-        {&binEB, {0.5, 0.5},      "ethanol/benzene .5/.5",          {{3235, 89}, {30679, 141}, {-1, 201}}},
-        {&tern,  {0.3, 0.6, 0.1}, "water/ethanol/benzene .3/.6/.1", {{-1, 1741}, {-1, 2511}, {-1, 3283}}}};
+        {&binEW, {0.5, 0.5},      "ethanol/water .5/.5",            {{1411, 57}, {15493, 81}, {159791, 105}}},
+        {&binEB, {0.5, 0.5},      "ethanol/benzene .5/.5",          {{3199, 87}, {30645, 139}, {-1, 199}}},
+        {&tern,  {0.3, 0.6, 0.1}, "water/ethanol/benzene .3/.6/.1", {{-1, 969}, {-1, 1479}, {-1, 2001}}}};
     const double epsList[3] = {1.0e-4, 1.0e-6, 1.0e-8};
     std::printf("1. verdicts (boxes = bounds evaluated; S2a = the count the measurement recorded at budget 200000)\n");
     std::printf("   %-32s %-6s %-11s %-14s %8s %8s %-5s %8s\n",
