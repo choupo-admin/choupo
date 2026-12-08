@@ -18986,8 +18986,10 @@ bit for bit.
 lesson.}
 optim16 runs optim04's reverse-osmosis problem (two variables: feed
 pressure and module count). Both updates take 2 iterations and 25
-simulations to the same optimum; only the second iteration's damping
-factor and gradient norm differ in the fourth digit. The reason is the
+simulations to the same optimum; only the first update differs: the
+damping factor is 0.8750 under BFGS and 0.8698 under DFP, and the
+gradient norm after it $6.77\times10^{-3}$ against $7.23\times10^{-3}$
+(the iteration tables of the two runs). The reason is the
 active set: the pressure sits on its lower bound and the calcite
 saturation limit is active, so the constraints, not the curvature, fix
 both variables. We measured every shipped smooth optimisation tutorial
