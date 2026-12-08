@@ -6,15 +6,11 @@ stream  distillate             F                0.0394509877778  1e-4
 stream  feed                   F                0.125753043611   1e-4
 kpi     splitter               B                0.0863020558333  1e-4
 kpi     splitter               D                0.0394509877778  1e-4
-kpi     splitter               L_rect           0.549967472303   1e-4
-kpi     splitter               L_strip          0.661387935774   1e-4
 kpi     splitter               Q_condenser_kW   -10152.968018    1e-4
 kpi     splitter               Q_reboiler_kW    9762.21885039    1e-4
 kpi     splitter               R                11.440296        1e-4
 kpi     splitter               T_bottom         335.085238048    1e-4
 kpi     splitter               T_top            319.767242057    1e-4
-kpi     splitter               V_rect           0.589418460081   1e-4
-kpi     splitter               V_strip          0.57508587994    1e-4
 kpi     splitter               feedStage        37               1e-4
 kpi     splitter               murphreeEfficiency 1.191            1e-4
 kpi     splitter               nStages          75               1e-4
@@ -90,7 +86,6 @@ stream  distillate             nButane          0.00011286774745 1e-4
 stream  bottoms                isoButane        0.00414787677173 1e-4
 stream  distillate             isoButane        0.924342416452   1e-4
 stream  bottoms                nButane          0.982482074068   1e-4
-kpi     splitter               R_internal       13.9405247696    1e-4
 kpi     splitter               refluxSubcooling_K 26.4026705028    1e-4
 boundary global                 noBoundary       false            exact
 boundary global                 residual_denom_kW 19915.1868684    1e-4

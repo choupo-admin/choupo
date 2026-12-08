@@ -228,7 +228,7 @@
   phi = sensible heat of the reflux / latent heat of the overhead.  On the
   full MESH (10) the subcooling sits INSIDE stage 1's energy row, no phi loop:
   the run prints L_1/(R D) = 1.222<!--golden: kpi splitter refluxInternalToExternal-->,
-  i.e. an internal reflux ratio of 13.9 against the 11.44 the
+  i.e. the internal reflux is that much larger than the external 11.44 the
   flow meters give; the overhead is 26.40<!--golden: kpi splitter refluxSubcooling_K--> K
   below its bubble point.  `refluxRatio` stays the EXTERNAL ratio of Table 2.  The
   distillate leaves the same drum, so it is published at 18.5 C too.
