@@ -451,5 +451,16 @@ std::string sciStr(scalar v)
     return o.str();
 }
 
+void announceMurphreeAboveOne(double Emv, int verbosity)
+{
+    if (Emv > 1.0 && verbosity >= 1)
+        std::cout << "  [column] Murphree vapour efficiency E_MV = " << Emv
+                  << " EXCEEDS 1.  That is physical on a cross-flow tray whose"
+                     " liquid is not well mixed (the vapour meets liquid richer"
+                     " than the outlet), and is measured on industrial columns."
+                     "  NOT CHECKED: the plug-flow ceiling, which needs the point"
+                     " efficiency and mV/L -- neither is declared here.\n";
+}
+
 } // namespace columnInternal
 } // namespace Choupo
