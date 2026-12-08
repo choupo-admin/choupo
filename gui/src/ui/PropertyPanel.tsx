@@ -205,7 +205,7 @@ function WorkflowPanel({ model }: { model: WorkflowModel }) {
           <WorkflowSelection model={model} />
         </Suspense>
         <Text size="xs" c="dimmed" mt="md" data-card-mode="read-only">
-          Read-only.  Edit <code>system/propsDict</code> in your text editor and reload the case.
+          Read-only.  Edit <code>system/propsDict</code> in a text editor and reload the case.
         </Text>
       </Stack>
     </ScrollArea>
@@ -341,10 +341,10 @@ function ProcessPanel() {
           //  scalars are a what-if of the open copy -- never written to disk.
           <Text size="xs" c="dimmed" mt="md" data-card-mode={isProps ? "read-only" : "what-if"}>
             {isProps ? (
-              <>Read-only.  Edit <code>system/propsDict</code> in your text
+              <>Read-only.  Edit <code>system/propsDict</code> in a text
               editor and reload the case.</>
             ) : (
-              <>What-if: a value you change here edits the OPEN COPY of the
+              <>What-if: a value changed here edits the OPEN COPY of the
               case only -- marked ● beside the field with the value on disk,
               used by the next run, and never written to disk.  The case
               itself is edited in <code>system/flowsheetDict</code>;
@@ -1404,7 +1404,7 @@ function SaveToCase({ path, edit }: { path: string; edit: ScratchEdit }) {
       .finally(() => setBusy(false));
   };
   return diff === null ? (
-    <Tooltip label="Write this value into the case folder (you confirm the diff first)" withArrow>
+    <Tooltip label="Write this value into the case folder (the diff is confirmed first)" withArrow>
       <Button size="compact-xs" variant="light" color="teal" loading={busy}
         data-save-to-case="" onClick={ask}>Save to case</Button>
     </Tooltip>

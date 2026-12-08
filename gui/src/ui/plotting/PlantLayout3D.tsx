@@ -245,7 +245,7 @@ export function PlantLayout3D({ scene, height: declaredHeight = 520, extend, too
       {hasPipes && <Checkbox size="xs" label="Pipes" checked={toggles.pipes} onChange={toggle("pipes")} />}
       {hasPipes && (
         <Checkbox size="xs" label="Flow" checked={toggles.flow} onChange={toggle("flow")}
-          title={reduced ? "Your system asks for reduced motion, so the flow starts off" : undefined} />
+          title={reduced ? "The system requests reduced motion, so the flow starts off" : undefined} />
       )}
       {scene.zones.length > 0 && (
         <Checkbox size="xs" label="Zones" checked={toggles.zones} onChange={toggle("zones")} />

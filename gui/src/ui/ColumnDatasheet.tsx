@@ -230,7 +230,7 @@ export function columnDatasheetHtml(
             + `<code>${esc(s.assumed.join(", "))}</code>.  Each was announced at `
             + `its site and carries its value in the run's ASSUMPTIONS AND `
             + `CAVEATS block.  Declare it in <code>designRules {}</code> to make `
-            + `it yours.`)
+            + `it declared.`)
           : "")
       : wide(`The run wrote no <code>${esc(item)}</code> sheet for this column.`));
 
@@ -410,7 +410,7 @@ export function columnDatasheetHtml(
     supports or skirt, no insulation, no weights beyond the shell the sizer
     computed and no code stamp — Choupo computes none of them, so the drawing
     shows every nozzle as a stub with a service label and never with a
-    dimension.  Print → PDF with your browser.
+    dimension.  Print → PDF with the browser.
   </div>
   <p class="noprint" style="margin-top:14px"><button onclick="window.print()">Print / Save as PDF</button></p>
   ${stages ? STAGE_SHEET_SCRIPT : ""}

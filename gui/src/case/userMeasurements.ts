@@ -226,12 +226,12 @@ export interface HashVerdict { state: HashState; text: string }
  *  is that dataset's `provenance.sha256` ("" when it declares none). */
 export function hashVerdict(fileSha: string, declared: string, claimed: boolean): HashVerdict {
   if (!claimed)
-    return { state: "notClaimed", text: "Treated as your own data: no hash is compared (it is not claimed to be the record's dataset)." };
+    return { state: "notClaimed", text: "Treated as the user's own data: no hash is compared (it is not claimed to be the record's dataset)." };
   if (!declared)
     return { state: "noDeclaredHash", text: "The record's dataset declares no sha256, so the claim cannot be checked." };
   return fileSha.toLowerCase() === declared.toLowerCase()
     ? { state: "match", text: `MATCH: the file's sha256 equals the record's declared ${declared.slice(0, 12)}... -- it is byte-identical to the source the dataset was extracted from.` }
-    : { state: "mismatch", text: `MISMATCH: the file's sha256 ${fileSha.slice(0, 12)}... is not the record's declared ${declared.slice(0, 12)}... -- this is not the source file the record's dataset was extracted from (a CSV of your own never matches).` };
+    : { state: "mismatch", text: `MISMATCH: the file's sha256 ${fileSha.slice(0, 12)}... is not the record's declared ${declared.slice(0, 12)}... -- this is not the source file the record's dataset was extracted from (a user's own CSV never matches).` };
 }
 
 // ---- the outlier rule ------------------------------------------------------

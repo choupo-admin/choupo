@@ -82,14 +82,14 @@ describe("lessonAnchors (a) five anchors, question first, limits last", () => {
 });
 
 describe("lessonAnchors (b) the predict gate", () => {
-  it("hides its content until the commit, then shows it with You said / The engine shows", () => {
+  it("hides its content until the commit, then shows it with Prediction / The engine shows", () => {
     const before = draw(anchorDoc);
     expect(before).not.toContain("REVEALED");
     expect(before).not.toContain("data-origin");
     commitPrediction("p1", 0);
     const after = draw(anchorDoc);
     expect(after).toContain("REVEALED");
-    expect(after).toContain("You said");
+    expect(after).toContain("Prediction:");
     expect(after).toContain("The engine shows");
     expect(after).toContain("WHY-TEXT");
   });

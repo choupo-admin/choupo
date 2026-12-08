@@ -374,7 +374,7 @@ export function CaseIntro() {
           <Box style={PANEL}>{sequence}</Box>
           <Box style={{ ...PANEL, color: "light-dark(var(--mantine-color-gray-8), var(--mantine-color-gray-2))" }}>{modelPath}</Box>
           <Text size="sm" c="dimmed">
-            The model is a <b>choice you can see the evidence for</b> — swap one,
+            The model is a <b>choice with visible evidence</b> — swap one,
             re-run, watch the result change. All models are wrong; some are useful.
           </Text>
         </Stack>
@@ -386,7 +386,7 @@ export function CaseIntro() {
           <Text size="xs" c="dimmed">
             {guide
               ? "A real excerpt of this case's log — press Run to watch it stream live."
-              : "This streams live in the Log when you press Run."}
+              : "This streams live in the Log when Run is pressed."}
           </Text>
         </Stack>
 
@@ -398,12 +398,12 @@ export function CaseIntro() {
         }}>
           <Group gap={8} mb={6}>
             <IconRobot size={18} style={{ color: "light-dark(var(--mantine-color-accent-6), var(--mantine-color-accent-4))" }} />
-            <Text fw={700} c="var(--mantine-color-text)" size="sm">AI-assisted authoring — you set the intent and approve</Text>
+            <Text fw={700} c="var(--mantine-color-text)" size="sm">AI-assisted authoring — the user sets the intent and approves</Text>
           </Group>
           <Text size="sm" c="dimmed" mb={8}>
-            You describe the process <b>intent</b>. The assistant drafts the
+            The user describes the process <b>intent</b>. The assistant drafts the
             dictionaries, explains the changes, and can show the <b>exact diff</b>
-            before applying. <b>You</b> approve the assumptions, the model, and the
+            before applying. <b>The user</b> approves the assumptions, the model, and the
             run. It is not a chatbot on a black box — it works on transparent,
             plain-text files, and the dicts remain the source of truth.
           </Text>

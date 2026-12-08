@@ -87,7 +87,7 @@ export function DuplicateCaseModal({ opened, onClose }: { opened: boolean; onClo
       <Stack gap="sm">
         <Text size="xs" c="dimmed">
           Copies <code>{srcName}</code> to a sibling folder under a new name — a design
-          variant you can change independently and switch back and forth.
+          variant that can be changed independently and switch back and forth.
         </Text>
         <TextInput
           label="Variant name" data-autofocus
@@ -97,7 +97,7 @@ export function DuplicateCaseModal({ opened, onClose }: { opened: boolean; onClo
         />
         <Textarea
           label="What's different (optional)"
-          description="Rewrites the variant's controlDict description so you can tell them apart."
+          description="Rewrites the variant's controlDict description so that they can be told apart."
           placeholder='e.g. "with condenser→feed heat integration"'
           autosize minRows={2} maxRows={4}
           value={statement} onChange={(e) => setStatement(e.currentTarget.value)}

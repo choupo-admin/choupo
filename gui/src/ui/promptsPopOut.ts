@@ -27,7 +27,7 @@ License
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  Prompts pop-out (DEV.md 4c C252): Help > "The prompt for your AI assistant...".
+  Prompts pop-out (DEV.md 4c C252): Help > "The prompt for an AI assistant...".
   Opens the student prompt (one, C257) in a SEPARATE browser tab, each with a copy
   button.  The text is NOT written here: it is `help/prompts.generated.ts`,
   which bin/curate/prompts_home.py generates from docs/ai/prompts.md -- the one
@@ -55,11 +55,11 @@ export function promptsHtml(): string {
   const cards = PROMPTS.sections.map((s) =>
     `<h3>${inline(s.heading)}</h3>` +
     `<pre id="prompt">${escText(s.prompt)}</pre>` +
-    `<button type="button" data-copy="prompt">Copy the prompt for your AI</button>` +
+    `<button type="button" data-copy="prompt">Copy the prompt for an AI</button>` +
     s.notes.map((n) => `<p class="note">${inline(n)}</p>`).join("")).join("");
   return `<!doctype html><html lang="en"><head>
 <meta charset="utf-8">
-<title>Choupo — The prompt for your AI assistant</title>
+<title>Choupo — The prompt for an AI assistant</title>
 <style>
   body { margin: 0; padding: 0 24px 32px; background: ${C.bg}; color: ${C.text};
          font-family: system-ui, sans-serif; max-width: 900px; }

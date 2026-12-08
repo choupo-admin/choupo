@@ -114,7 +114,7 @@ export function openedCaseFromAnswer(text: string, name?: string): OpenedCase {
   if (a.refusal) throw new CaseArchiveRefusal(a.refusal);
   if (!answerHasControlDict(a))
     throw new CaseArchiveRefusal(
-      "These are changes to a case (no `system/controlDict`), and no case of yours is open.  "
+      "These are changes to a case (no `system/controlDict`), and no case is open.  "
       + "Open the case first (its .zip, or the assistant's first full answer), then paste this.");
   const entries: { [path: string]: Uint8Array } = {};
   const enc = new TextEncoder();

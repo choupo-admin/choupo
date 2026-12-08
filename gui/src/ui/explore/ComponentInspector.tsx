@@ -312,9 +312,9 @@ export function ComponentInspector({ record, onClose }: {
             )}
           </Section>
 
-          <Section title="YOUR MEASUREMENTS (vapour pressure)">
+          <Section title="MEASUREMENTS (vapour pressure)">
             <Button size="compact-xs" variant="subtle" onClick={() => setOwnOpen((v) => !v)}>
-              {ownOpen ? "hide" : "load your own (T, Psat) points"}
+              {ownOpen ? "hide" : "load own (T, Psat) points"}
             </Button>
             <Collapse in={ownOpen}>
               {ownOpen && (
@@ -356,7 +356,7 @@ export function ComponentInspector({ record, onClose }: {
             re-derives, which is this file's own rule above.  Absent mirror
             is that panel's business -- it answers with a STATUS and the
             install command, and this button must not pretend to know.  */}
-        <Tooltip label="Search your ThermoML mirror for papers measuring this compound"
+        <Tooltip label="Search the ThermoML mirror for papers measuring this compound"
           withArrow position="top">
           <Button size="compact-xs" variant="subtle" color="gray"
             leftSection={<IconFileText size={13} />}

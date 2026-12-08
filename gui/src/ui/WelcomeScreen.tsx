@@ -92,7 +92,7 @@ import { popOutPrompts } from "./promptsPopOut.js";
 // case, so the hand-picked entrance can never point outside the first path.
 export const SUGGESTED: { id: string; title: string; desc: string }[] = [
   { id: "steady/flash/adiabaticFlash01_benzene_toluene",
-    title: "Your first flash (adiabatic)",
+    title: "A first flash (adiabatic)",
     desc: "A real flash drum: no heat added (Q=0) — the outlet T is the answer the energy balance gives." },
   { id: "props/curation/curate02_vle_heldout_ethanol_water",
     title: "Properties: fit a binary pair",
@@ -152,13 +152,13 @@ export function WelcomeScreen() {
           </Group>
           <Stack gap={4} align="center">
             <Text c="var(--mantine-color-text)" size="md" fw={600} ta="center" maw={640}>
-              The industry you'll inherit must get cleaner — and it's yours to redesign.
+              The chemical industry must become cleaner; its processes are redesigned by the engineers who model them.
             </Text>
             <Text c="dimmed" size="sm" ta="center" maw={620}>
               Describe the process — the assistant authors transparent case
               dictionaries; Choupo validates them, calculates, and shows every
               balance and model choice. Free software under the
-              GPL-3.0-or-later, running in your browser.
+              GPL-3.0-or-later, running in the browser.
             </Text>
           </Stack>
         </Stack>
@@ -188,7 +188,7 @@ export function WelcomeScreen() {
             Open a case (.zip)
           </Button>
           <Button leftSection={<IconClipboardCopy size={16} />} variant="default"
-            title="Paste the reply your AI assistant gave you and open it as a case"
+            title="Paste the reply of an AI assistant and open it as a case"
             onClick={() => fire("choupo:welcome:open-answer")}>
             Open from AI answer
           </Button>
@@ -209,7 +209,7 @@ export function WelcomeScreen() {
             </Button>
           ))}
           <Button leftSection={<IconFolderOpen size={16} />} variant="default"
-            title="Open a case folder from your computer"
+            title="Open a case folder from the computer's disk"
             onClick={() => fire("choupo:welcome:open-folder")}>
             Open case folder
           </Button>
@@ -221,7 +221,7 @@ export function WelcomeScreen() {
               }}
               title={reopenTutorial
                 ? `Open ${reopen} in a new tab`
-                : `Reopen ${reopen} here (a case on your disk has no tab address yet)`}>
+                : `Reopen ${reopen} here (a case on the local disk has no tab address yet)`}>
               Reopen recent
               <Text span size="xs" c="dimmed" ml={6}>{reopen}</Text>
             </Button>
@@ -232,9 +232,9 @@ export function WelcomeScreen() {
           <Stack gap="sm">
             <Button leftSection={<IconRobot size={16} />} color="accent" variant="light"
               onClick={() => { setAiOpen(false); popOutPrompts(); }}>
-              Use your own AI assistant
+              Use an external AI assistant
             </Button>
-            <Text size="xs" c="dimmed">Copy the prompt that teaches your assistant how to prepare a Choupo case.</Text>
+            <Text size="xs" c="dimmed">Copy the prompt that teaches an assistant how to prepare a Choupo case.</Text>
             {hasBridge ? (
               <Button leftSection={<IconFilePlus size={16} />} color="accent"
                 onClick={() => { setAiOpen(false); fire("choupo:welcome:new-case"); }}>
@@ -296,7 +296,7 @@ export function WelcomeScreen() {
 
         <Text size="xs" c="dimmed" ta="center" maw={620}>
           Cases are plain-text dicts on disk — the GUI runs and visualises them.
-          Author with your editor or the in-app assistant; the dicts stay the
+          Author with a text editor or the in-app assistant; the dicts stay the
           source of truth.
         </Text>
         <Text size="xs" c="dimmed" ta="center" maw={620}>
