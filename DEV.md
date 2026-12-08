@@ -25433,6 +25433,8 @@ defect — look for what else went with it.
 
 > **C654. COLUMN RELAXATION MUST CONVERGE ON MT1 (2026-12-08).**  Vítor: "o nosso MINLP é uma porcaria?"  The relaxed NLP stops at its iteration limit (KKT 65-114, cond 1e8): 36 stages vs the paper's 30.  Rank 2, after C603.  Status: BACKLOG.tsv.
 
+> **C655. THE LIQUID-LIQUID FLASH PROVES THE GLOBAL MINIMUM BY DEFAULT WHERE A PROOF IS POSSIBLE (2026-12-08).**  Vítor: "Eu quero que o choupo use state of the art fronteira", after asking whether reaching the global minimum is better than converging.  Architect's decision: the interval certificate runs by default in the LL/VLLE flash for certifiable models within a measured component limit; an unstable point it finds seeds a restart; an unproven result is said by name; not certifiable is announced.  Engine: Main.  Status: BACKLOG.tsv.
+
 > **C650. FULLMESH ANALYTIC JACOBIAN (2026-12-08).**  Vítor's question in the C603 work.  Status: BACKLOG.tsv.
 
 ## 4d. DIAGNOSED AND REVERTED, ready to be redone from this record
