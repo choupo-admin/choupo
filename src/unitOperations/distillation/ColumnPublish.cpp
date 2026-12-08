@@ -348,6 +348,28 @@ int DistillationColumn::publishSimultaneous(const DictPtr& dict, const ThermoPac
 
     produced_.clear();
     ProcessStream dStream = makeDistillate(thermo, xD, D, P, T[0], condenser);
+    //  C603 S1: SUBCOOLED REFLUX ON THE FULL MESH.  Stage 1's energy row priced the reflux
+    //  at T_R; the reflux and the distillate leave the same drum, so the distillate is
+    //  published at T_R too, and the condenser duty (Tcond = dStream.T below) removes the
+    //  sensible heat of the whole condensate: one state for the residual, Q_c and H_D.
+    //  Judged on the converged state only, as the Wang-Henke path does.
+    if (fullMeshWord && operDict->found("refluxTemperature"))
+    {
+        const scalar T_reflux = operDict->lookupScalar("refluxTemperature", Dims::temperature);
+        const scalar T_bub = dStream.T;
+        if (!dStream.phasePinned)
+            throw std::runtime_error("DistillationColumn '" + dict->name()
+                + "': `refluxTemperature` needs the distillate's bubble point,"
+                  " and it was not solved for this package (see the"
+                  " [distillate] announcement).  Remove the key.");
+        if (T_reflux > T_bub)
+            throw std::runtime_error("DistillationColumn '" + dict->name()
+                + "': refluxTemperature " + std::to_string(T_reflux)
+                + " K is ABOVE the distillate's bubble point "
+                + std::to_string(T_bub) + " K at the column pressure; a total"
+                  " condenser cannot return a liquid hotter than that.");
+        dStream.T = T_reflux;
+    }
     //  THE DECANTER (C538 B4): the condensate xD is split at the decanter T; the
     //  reflux actually returned is the declared liquid, and the distillate is
     //  what is left of the condensate, a liquid at the decanter temperature.

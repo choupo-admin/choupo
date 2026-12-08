@@ -1452,6 +1452,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         reactive, kinetic, extentOf, rxStages, nu, mCatPerStage,
         lnKaAt, rateAt };
     ev.refluxShare = refluxShare;                  // C587 S-B3a1 (nullptr: stage 1)
+    ev.refluxT = spec.hasRefluxT ? &spec.Treflux : nullptr;   // C603 S1 (nullptr: bubble point)
     auto requireFractions = [&](const sVector& xj) { columnResidual::requireFractions(ev, xj); };
     auto stageKOnTrial = [&](scalar Tj, const sVector& xj) -> sVector
     { return columnResidual::stageKOnTrial(ev, Tj, xj); };

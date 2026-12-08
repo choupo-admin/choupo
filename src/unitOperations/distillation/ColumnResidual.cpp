@@ -491,6 +491,16 @@ sVector residualFullWith(const columnState::FullEval& fe, const sVector& w,
                       (*cShare)[0]*RtF*Dd*hRShare + Vs[1]*hVs(1)
                     - Ls[0]*hLs(0) - Vs[0]*hVs(0));
             }
+            else if (ev.refluxT)   //  C603 S1: the declared subcooled reflux, at T_R
+            {
+                //  R D enters at hL(y_D, T_R); L_1 is what this row makes it (L_1 > R D when
+                //  T_R is below the bubble point: the cold reflux condenses vapour on stage 1).
+                //  T_R is a constant: no inner bubble point, no phi loop.  T_R above the
+                //  bubble point is judged on the converged state only (ColumnPublish).
+                g[j*mv + n+1] = energyScale * (
+                      RtF*Dd*columnInternal::refluxEnthalpy(hs, yD, *ev.refluxT) + Vs[1]*hVs(1)
+                    - Ls[0]*hLs(0) - Vs[0]*hVs(0));
+            }
             else
             {
             //  C245 3c: the reflux temperature is an INNER bubble

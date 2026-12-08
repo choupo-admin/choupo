@@ -147,11 +147,6 @@ ColumnSpec readColumnSpec(const DictPtr& dict, const ThermoPackage& thermo, int 
             + decOwn->variant + "; }` selects a property variant for the condenser, and only"
               " `type decanter` reads one (it decides the liquid-liquid split).");
     if (decant) decSpec = readDecanterFn();
-    if (operDict->found("refluxTemperature"))
-        throw std::runtime_error("DistillationColumn '" + dict->name()
-            + "': `refluxTemperature` (subcooled reflux) is read by `model"
-              " WangHenke;` only.  The simultaneous MESH paths return saturated"
-              " reflux; remove the key or select WangHenke.");
     const bool partialCond = (condenser == CondenserType::partial);
     const bool murphreeTopIsDevice = partialCond;   // a decanter, like a total condenser, sits above tray 1
     //  TWO LIQUIDS ON A STAGE (C538 P3a): `liquidPhases one;` (default, the path every column has)
@@ -161,6 +156,37 @@ ColumnSpec readColumnSpec(const DictPtr& dict, const ThermoPackage& thermo, int 
         throw std::runtime_error("DistillationColumn '" + dict->name() + "': operation"
             " `liquidPhases` must be `one` (default) or `two`, got '" + liqWord + "'.");
     const bool twoLiq = (liqWord == "two");
+    //  SUBCOOLED REFLUX ON THE FULL MESH (C603 S1).  `refluxTemperature` T_R prices the
+    //  reflux R D entering stage 1's energy row at hL(y_D, T_R) instead of at the bubble
+    //  point of y_D; the internal reflux L_1 is the unknown that row solves for, so no phi
+    //  loop.  The constant-molal-overflow MESH has no stage energy row to carry it.  A
+    //  partial condenser (stage 1 is the condenser, its liquid at equilibrium), a decanter
+    //  (its own `T`), reflux shares and two liquids are refused until a case needs them.
+    const bool hasRefluxT = operDict->found("refluxTemperature");
+    scalar Treflux = 0.0;
+    if (hasRefluxT)
+    {
+        const std::string u = "DistillationColumn '" + dict->name()
+            + "': `refluxTemperature` (subcooled reflux)";
+        if (!fullMeshWord)
+            throw std::runtime_error(u + " is read by `model fullMESH;` (the reflux priced"
+                " inside stage 1's energy row) and by `model WangHenke;` (the internal reflux"
+                " 1 + phi times the external).  The constant-molal-overflow MESH (`model"
+                " simultaneous;`) has no stage energy row and returns saturated reflux;"
+                " select one of the two or remove the key.");
+        if (partialCond)
+            throw std::runtime_error(u + " needs a TOTAL condenser: with `condenser { type"
+                " partial; }` stage 1 is the condenser and its liquid leaves at equilibrium.");
+        if (decant)
+            throw std::runtime_error(u + " is not combined with a decanter: the decanter's"
+                " own `T` is the temperature its reflux returns at.");
+        if (twoLiq)
+            throw std::runtime_error(u + " is not combined with `liquidPhases two;` yet:"
+                " a one-liquid enthalpy at T_R could sit inside a liquid-liquid gap.");
+        Treflux = operDict->lookupScalar("refluxTemperature", Dims::temperature);
+        if (!(Treflux > 0.0))
+            throw std::runtime_error(u + " must be a positive absolute temperature.");
+    }
     //  C538 P3c: a decanter COEXISTS with split stages -- its rows ride at the Newton's tail
     //  (ColumnDecanter.H) and the padded stage blocks sit in front of them.
     if (twoLiq && specBoil)
@@ -500,6 +526,10 @@ ColumnSpec readColumnSpec(const DictPtr& dict, const ThermoPackage& thermo, int 
             throw std::runtime_error(u + ": the reflux shares must sum to 1 (within 1e-12);"
                 " they sum to " + shareNum(sum) + ".");
     }
+    if (hasRefluxT && !refluxShare.empty())
+        throw std::runtime_error("DistillationColumn '" + dict->name() + "': `refluxTemperature`"
+            " (subcooled reflux) is not combined with `refluxReturn` shares yet: every receiving"
+            " stage's energy row would read the reflux enthalpy (C603 S1 refuses it).");
     if (!refluxShare.empty() || feedSplit)
     {
         const std::string u = "DistillationColumn '" + dict->name() + "': reflux or feed shares"
@@ -543,6 +573,7 @@ ColumnSpec readColumnSpec(const DictPtr& dict, const ThermoPackage& thermo, int 
     s.hasR = hasR;  s.hasD = hasD;  s.hasBr = hasBr;  s.hasBu = hasBu;  s.specBoil = specBoil;
     s.condenser = condenser;  s.decant = decant;  s.decSpec = decSpec;
     s.partialCond = partialCond;  s.murphreeTopIsDevice = murphreeTopIsDevice;
+    s.hasRefluxT = hasRefluxT;  s.Treflux = Treflux;
     s.twoLiq = twoLiq;  s.R = R;  s.D = D;  s.Bspec = Bspec;  s.boilup = boilup;
     s.Ffeed = Ffeed;  s.feedLiq = feedLiq;  s.feedTmol = feedTmol;
     s.Udraw = Udraw;  s.Wdraw = Wdraw;  s.feedComp = feedComp;
