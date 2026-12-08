@@ -25429,6 +25429,8 @@ defect — look for what else went with it.
 
 > **C652. EDUTOOL: JACOBIAN AND HESSIAN, WHY, FOR A FIRST READER (2026-12-08).**  Vítor: "sempre achei um mistério porque se usa jacobiano e Hessiano".  Owner: EduTools session (via SESSIONS.md).  Status: BACKLOG.tsv.
 
+> **C653. SQP SECOND-ORDER CERTIFICATE AT THE FINAL POINT (2026-12-08).**  Vítor: is forcing the matrix positive definite cheating?  Not on the way; but only a second-order check at the end tells a minimum from a saddle.  Status: BACKLOG.tsv.
+
 > **C650. FULLMESH ANALYTIC JACOBIAN (2026-12-08).**  Vítor's question in the C603 work.  Status: BACKLOG.tsv.
 
 ## 4d. DIAGNOSED AND REVERTED, ready to be redone from this record
