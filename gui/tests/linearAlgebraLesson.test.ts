@@ -47,13 +47,13 @@ import { MantineProvider } from "@mantine/core";
 import { describe, expect, it } from "vitest";
 
 import {
-  CG3_STEPS, CG_STEPS, LA_GLOSSARY, LA_INTRO_DIAGRAMS, LA_STEP_DIAGRAMS, LA_LIMITS, LA_QUIZ, LA_STEPS, PIVOT_BAD, PIVOT_GOOD,
+  CG3_STEPS, CG_STEPS, LA_GLOSSARY, LA_OPENING, LA_INTRO_DIAGRAMS, LA_STEP_DIAGRAMS, LA_LIMITS, LA_QUIZ, LA_STEPS, PIVOT_BAD, PIVOT_GOOD,
   SD_KAPPA, SD_START, SD_STEPS, SD_THETA, STRUCT_BLOCK, STRUCT_DENSE, STRUCT_N, STRUCT_NV,
   W1000, WOBBLE_COND, WOBBLE_T,
 } from "../src/ui/methods/linearAlgebraLesson.js";
-import { A_ALL_POSITIVE, A_NEGATIVE_ENTRIES, bowlTests, rise, EX_A, bowlOf, eigSym, fanMatrix, luFactor, symPivots } from "../src/ui/methods/linearAlgebraMath.js";
+import { A_ALL_POSITIVE, A_NEGATIVE_ENTRIES, minStep1D, newton1D, bowlTests, rise, EX_A, bowlOf, eigSym, fanMatrix, luFactor, symPivots } from "../src/ui/methods/linearAlgebraMath.js";
 import { LA_DIAGRAM_VIEWS } from "../src/ui/methods/LinearAlgebraDiagrams.js";
-import { LinearAlgebraTool } from "../src/ui/methods/LinearAlgebraTool.js";
+import { BOX_CHEATING, BOX_JACOBIAN_HESSIAN, LinearAlgebraTool } from "../src/ui/methods/LinearAlgebraTool.js";
 
 const ROOT = new URL("../../", import.meta.url);
 const tree = (rel: string): string => readFileSync(new URL(rel, ROOT), "utf-8");
@@ -207,11 +207,38 @@ describe("every file:line the lesson cites lands on what it claims", () => {
     "ActiveSetQP.H:39": ["src/solver/ActiveSetQP.H", 39, undefined, "with B symmetric positive definite"],
     "SQP.cpp:896": ["src/solver/SQP.cpp", 896, undefined, "B[i][i] = 1.0;   // B0 = I"],
     "SQP.cpp:1724": ["src/solver/SQP.cpp", 1724, undefined, "skipped -- curvature condition violated"],
+    "NewtonND.cpp:961": ["src/solver/NewtonND.cpp", 961, undefined, "constexpr scalar c1 = 1.0e-4"],
+    "NewtonND.cpp:1146": ["src/solver/NewtonND.cpp", 1146, undefined, "opts.onIter({it, x, Fx, normF, alpha})"],
+    "NewtonND.cpp:1057-1060": ["src/solver/NewtonND.cpp", 1057, 1060, /the Armijo line search exhausted and a Levenberg-[\s\S]*Marquardt step on the same Jacobian was taken in[\s\S]*NDOptions::globalisation = armijo/],
+    "NewtonND.cpp:1125": ["src/solver/NewtonND.cpp", 1125, undefined, "the line search EXHAUSTED without a step that reduces the"],
+    "NewtonND.cpp:739": ["src/solver/NewtonND.cpp", 739, undefined, "r.boundedSteps = bounded"],
+    "NewtonND.cpp:528": ["src/solver/NewtonND.cpp", 528, undefined, "bool shapeStep("],
+    "NewtonND.cpp:153-171": ["src/solver/NewtonND.cpp", 153, 171, /THE FINITE-DIFFERENCE RULE[\s\S]*h0 \* std::max\(std::abs\(xj\), 1\.0\)/],
+    "NewtonND.cpp:748": ["src/solver/NewtonND.cpp", 748, undefined, "normF < opts.tolerance"],
+    "NewtonND.cpp:1157": ["src/solver/NewtonND.cpp", 1157, undefined, "normF < opts.tolerance, offBand"],
+    "NewtonND.cpp:497": ["src/solver/NewtonND.cpp", 497, undefined, "the Newton solve STOPPED NOT converged"],
+    "NewtonND.cpp:758": ["src/solver/NewtonND.cpp", 758, undefined, "STALLED: the best |F| fell only from"],
+    "NewtonND.H:230": ["src/solver/NewtonND.H", 230, undefined, "scalar    tolerance        = 1.0e-8"],
+    "NewtonND.H:232": ["src/solver/NewtonND.H", 232, undefined, "scalar    fdStep           = 1.0e-7"],
+    "NewtonND.H:234": ["src/solver/NewtonND.H", 234, undefined, "scalar    minAlpha         = 1.0e-4"],
+    "NewtonND.H:246": ["src/solver/NewtonND.H", 246, undefined, "int       maxStalledSteps  = 25"],
+    "NewtonND.H:300-304": ["src/solver/NewtonND.H", 300, 304, /typX: the typical magnitude of each unknown[\s\S]*sVector   typX/],
+    "SQP.cpp:30": ["src/solver/SQP.cpp", 30, undefined, "line-search SQP, damped-BFGS, L1 merit"],
+    "SQP.cpp:248-258": ["src/solver/SQP.cpp", 248, 258, /fdStep \* std::max\(std::abs\(x\[j\]\), typX\[j\]\)/],
+    "SQP.cpp:315-316": ["src/solver/SQP.cpp", 315, 316, /typX\.assign\(n, 1\.0\)/],
+    "SQP.cpp:1101-1102": ["src/solver/SQP.cpp", 1101, 1102, /Powell relaxation: the linearised constraints cannot[\s\S]*the QP removes theta = /],
+    "SQP.cpp:1448-1450": ["src/solver/SQP.cpp", 1448, 1450, /exceeds the stationarity tolerance/],
+    "SQP.cpp:1495": ["src/solver/SQP.cpp", 1495, undefined, "KKT conditions satisfied"],
+    "SQP.cpp:1666-1669": ["src/solver/SQP.cpp", 1666, 1669, /sBs > 1\.0e-14[\s\S]*sy >= 0\.2 \* sBs[\s\S]*\(0\.8 \* sBs\) \/ \(sBs - sy\)/],
+    "SQP.cpp:1719": ["src/solver/SQP.cpp", 1719, undefined, "t.theta = theta"],
+    "SQP.cpp:1720": ["src/solver/SQP.cpp", 1720, undefined, "t.alpha = alpha"],
+    "SQP.cpp:1721": ["src/solver/SQP.cpp", 1721, undefined, "t.fdReport = fdReportStr"],
+    "SQP.cpp:1724-1726": ["src/solver/SQP.cpp", 1724, 1726, /skipped -- curvature condition violated,[\s\S]*likely gradient noise/],
     "StabilityTest.H:39-43": ["src/solver/StabilityTest.H", 39, 43, /Is there another composition y at which the chemical potential[\s\S]*lies strictly below the tangent plane[\s\S]*If yes \(TPD < 0\)/],
     "StabilityTest.cpp:71-75": ["src/solver/StabilityTest.cpp", 71, 75, /scalar tm = 1\.0;[\s\S]*tm \+= Yi \* \(std::log\(Yi\) \+ lnGamma\[i\] - h\[i\] - 1\.0\)/],
   };
-  const all = `${prose}\n${readFileSync(new URL("../src/ui/methods/linearAlgebraLesson.ts", import.meta.url), "utf-8")}`;
-  const cited = new Set([...all.matchAll(/\b((?:NewtonND|Rosenbrock23|LU|SQP|StabilityTest)\.cpp|(?:BlockTridiagonal|ActiveSetQP|StabilityTest)\.H):(\d+)(?:-(\d+))?/g)]
+  const all = `${prose}\n${readFileSync(new URL("../src/ui/methods/linearAlgebraLesson.ts", import.meta.url), "utf-8")}\n${readFileSync(new URL("../src/ui/methods/LinearAlgebraTool.tsx", import.meta.url), "utf-8")}`;
+  const cited = new Set([...all.matchAll(/\b((?:NewtonND|Rosenbrock23|LU|SQP|StabilityTest)\.cpp|(?:BlockTridiagonal|ActiveSetQP|StabilityTest|NewtonND)\.H):(\d+)(?:-(\d+))?/g)]
     .map((m) => `${m[1]}:${m[2]}${m[3] ? `-${m[3]}` : ""}`));
   it("no citation is left without a claim, and no claim is left without a citation", () => {
     for (const c of cited) expect(CLAIMS[c], `uncovered citation ${c}`).toBeDefined();
@@ -221,6 +248,42 @@ describe("every file:line the lesson cites lands on what it claims", () => {
     const text = tree(rel).split("\n").slice(a - 1, b ?? a).join("\n");
     if (typeof want === "string") expect(text).toContain(want);
     else expect(text).toMatch(want);
+  });
+});
+
+describe("the plain-words parts (C652)", () => {
+  const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(LinearAlgebraTool)));
+  it("the Newton table by hand and the two valleys are the arithmetic the page prints", () => {
+    const rows = newton1D((x) => x * x - 2, (x) => 2 * x, 2, 3);
+    expect(rows.map((r) => Number(r.next.toPrecision(5)))).toEqual([1.5, 1.4167, 1.4142]);
+    expect([minStep1D(2, 10), minStep1D(2, 1)]).toEqual([-0.2, -2]);
+    expect(html).toContain("1.4167");
+  });
+  it("the four-sentence boxes stand at the top and the end of chapters 1 and 6, the cheating box twice in 6", () => {
+    for (const id of ["jacobian-hessian-top", "jacobian-hessian-end", "jacobian-hessian-top6", "jacobian-hessian-end6", "cheating-top", "cheating-end"])
+      expect(html, id).toContain(`data-four-sentences="${id}"`);
+    for (const l of [...BOX_JACOBIAN_HESSIAN, ...BOX_CHEATING]) expect(html).toContain(l.replace(/&/g, "&amp;"));
+    expect(BOX_CHEATING[3]).toContain("C653");
+  });
+  it("the twelve plain figures are all placed", () => {
+    for (const id of ["newton-tangent-1d", "jacobian-grid-band", "jacobian-grid-murphree", "fog-hillside", "narrow-wide-valley",
+      "bowl-saddle-ridge", "horse-saddle", "pretend-bowl", "mountain-pass", "look-around", "hessian-bridge", "bfgs-learns-bowl"])
+      expect(html, id).toContain(`data-diagram="${id}"`);
+  });
+  it("each of chapters 1 and 6 ends in 'The tricks nobody tells you' and every device row names a log line or says none", () => {
+    expect(html.match(/The tricks nobody tells you/g)?.length).toBe(2);
+    for (const id of ["newton", "hessian"]) expect(html).toContain(`data-tricks="${id}"`);
+    expect(html).toContain("Announced in no log line today");
+    expect(html).toContain("BFGS skipped -- curvature condition violated");
+  });
+  it("the tricks quote the engine's own message strings", () => {
+    const nd = tree("src/solver/NewtonND.cpp").replace(/"\s*\n\s*"/g, "");
+    for (const m of ["the Armijo line search exhausted and a Levenberg-Marquardt step on the same Jacobian was taken in its place",
+      "the line search EXHAUSTED without a step that reduces the residual"]) expect(nd).toContain(m);
+  });
+  it("the opening says in one plain sentence what the Jacobian and the Hessian are", () => {
+    expect(LA_OPENING).toMatch(/Jacobian is the slope when there are many equations/);
+    expect(LA_OPENING).toMatch(/Hessian is the curvature/);
   });
 });
 
@@ -279,10 +342,12 @@ describe("the handbook chapter (C535): form, tone, problems with answers", () =>
     expect(sourceOf("LinearAlgebraTool.tsx")).not.toMatch(/\blead:|gate\(|data-waits-for-prediction/);
   });
   it("no user-visible string addresses the reader (the owner's ruling, 2026-12-06)", () => {
-    const html = rendered().replace(/<[^>]+>/g, " ");
+    //  The one phrase the owner dictated as a heading (ADDENDUM 4, C652) names "you" and is not an address.
+    const OWNER_TITLE = /The tricks nobody tells you/g;
+    const html = rendered().replace(/<[^>]+>/g, " ").replace(OWNER_TITLE, "");
     expect(html).not.toMatch(/\byou(r|rs|rself)?\b/i);
     for (const f of files) {
-      const text = sourceOf(f).replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+      const text = sourceOf(f).replace(OWNER_TITLE, "").replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
       const literals = [...text.matchAll(/"((?:[^"\\\n]|\\.)*)"/g)].map((m) => m[1]!).join("\n");
       expect(literals, f).not.toMatch(/\byou(r|rs|rself)?\b/i);
     }
