@@ -249,7 +249,7 @@ export function WelcomeScreen() {
         {/* Start-here cards */}
         <Stack gap={8} style={{ width: "100%" }}>
           <Text size="xs" tt="uppercase" c="dimmed" fw={700} style={{ letterSpacing: 1 }}>
-            New here? Start with one of these
+            First cases
           </Text>
           <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="sm">
             {SUGGESTED.map((t) => (
@@ -300,8 +300,8 @@ export function WelcomeScreen() {
           source of truth.
         </Text>
         <Text size="xs" c="dimmed" ta="center" maw={620}>
-          Help improve Choupo — report a bug or suggest a model, tutorial,
-          validation dataset, or unit operation (development remains
+          Contributions: bug reports, and proposals of a model, tutorial,
+          validation dataset or unit operation (development remains
           maintainer-led).
         </Text>
         <Text size="xs" c="dimmed" ta="center">
