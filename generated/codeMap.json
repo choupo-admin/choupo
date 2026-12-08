@@ -416,6 +416,9 @@
   "CatalystRegistry": [
    "src/unitOperations/reactor/pellet/CatalystRegistry.H"
   ],
+  "ChainProblem": [
+   "src/unitOperations/distillation/ColumnMurphreeJacobian.H"
+  ],
   "ChainView": [
    "src/unitOperations/analytic/ChainJacobian.H"
   ],
@@ -15662,6 +15665,10 @@
    "src/thermo/transport/WilkeReduction.H",
    "src/unitOperations/distillation/ColumnLiquidStability.H"
   ],
+  "src/unitOperations/distillation/ColumnMurphreeJacobian.cpp": [
+   "src/core/Types.H",
+   "src/unitOperations/distillation/ColumnMurphreeJacobian.H"
+  ],
   "src/unitOperations/distillation/ColumnPhasePolicy.cpp": [
    "src/core/Dictionary.H",
    "src/core/Dimensions.H",
@@ -16151,6 +16158,7 @@
    "src/unitOperations/distillation/ColumnLadder.H",
    "src/unitOperations/distillation/ColumnLayout.H",
    "src/unitOperations/distillation/ColumnLiquidStability.H",
+   "src/unitOperations/distillation/ColumnMurphreeJacobian.H",
    "src/unitOperations/distillation/ColumnPhasePolicy.H",
    "src/unitOperations/distillation/ColumnPublish.H",
    "src/unitOperations/distillation/ColumnResidual.H",
@@ -24907,6 +24915,7 @@
    "src/unitOperations/distillation/ColumnLadder.cpp",
    "src/unitOperations/distillation/ColumnLayout.cpp",
    "src/unitOperations/distillation/ColumnLiquidStability.cpp",
+   "src/unitOperations/distillation/ColumnMurphreeJacobian.cpp",
    "src/unitOperations/distillation/ColumnPhasePolicy.cpp",
    "src/unitOperations/distillation/ColumnPublish.cpp",
    "src/unitOperations/distillation/ColumnResidual.cpp",
@@ -34627,6 +34636,10 @@
    "src/unitOperations/distillation/ColumnSpec.cpp",
    "src/unitOperations/distillation/ColumnTotalReflux.cpp",
    "src/unitOperations/distillation/ColumnWangHenke.cpp",
+   "src/unitOperations/distillation/DistillationColumn.cpp"
+  ],
+  "src/unitOperations/distillation/ColumnMurphreeJacobian.H": [
+   "src/unitOperations/distillation/ColumnMurphreeJacobian.cpp",
    "src/unitOperations/distillation/DistillationColumn.cpp"
   ],
   "src/unitOperations/distillation/ColumnPhasePolicy.H": [

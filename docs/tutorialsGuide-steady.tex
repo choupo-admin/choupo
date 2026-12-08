@@ -1775,7 +1775,7 @@ B = F - D is the engine's mole balance: 452.710957 - 142.023556 = 310.687401 kmo
 
 18.5 C is about 26 K below the bubble point of the overhead at 658.6 kPa (the run prints the figure). The plant's condenser therefore SUBCOOLS its reflux, and the case declares it: `refluxTemperature 18.5 degC;`.
 
-What the engine does with it, in one line: the cold reflux is heated to saturation on the top tray by condensing vapour there, so the liquid that runs down the rectifying section is the pumped reflux times (1 + phi), phi = sensible heat of the reflux / latent heat of the overhead. On the full MESH (10) the subcooling sits INSIDE stage 1's energy row, no phi loop: the run prints L\_1/(R D) = 1.222<!--golden: kpi splitter refluxInternalToExternal-$\to$, i.e. an internal reflux ratio of 13.9 against the 11.44 the flow meters give; the overhead is 26.40<!--golden: kpi splitter refluxSubcooling\_K-$\to$ K below its bubble point. `refluxRatio` stays the EXTERNAL ratio of Table 2. The distillate leaves the same drum, so it is published at 18.5 C too.
+What the engine does with it, in one line: the cold reflux is heated to saturation on the top tray by condensing vapour there, so the liquid that runs down the rectifying section is the pumped reflux times (1 + phi), phi = sensible heat of the reflux / latent heat of the overhead. On the full MESH (10) the subcooling sits INSIDE stage 1's energy row, no phi loop: the run prints L\_1/(R D) = 1.222<!--golden: kpi splitter refluxInternalToExternal-$\to$, i.e. the internal reflux is that much larger than the external 11.44 the flow meters give; the overhead is 26.40<!--golden: kpi splitter refluxSubcooling\_K-$\to$ K below its bubble point. `refluxRatio` stays the EXTERNAL ratio of Table 2. The distillate leaves the same drum, so it is published at 18.5 C too.
 
 Until 2026-11-09 this number was transcribed and NOT USED (the column had no such keyword), and the case ran a column with 18 \% less internal traffic than the plant's. That was the larger part of the boiler-duty gap in (8).
 
@@ -1864,16 +1864,16 @@ That shape is worth more than a single number. At 74 trays and R = 11.4 this col
 \goldrow{stream}{feed}{F}{0.125753043611}
 \goldrow{kpi}{splitter}{B}{0.0863020558333}
 \goldrow{kpi}{splitter}{D}{0.0394509877778}
-\goldrow{kpi}{splitter}{L\_rect}{0.549967472303}
-\goldrow{kpi}{splitter}{L\_strip}{0.661387935774}
 \goldrow{kpi}{splitter}{Q\_condenser\_kW}{-10152.968018}
 \goldrow{kpi}{splitter}{Q\_reboiler\_kW}{9762.21885039}
 \goldrow{kpi}{splitter}{R}{11.440296}
 \goldrow{kpi}{splitter}{T\_bottom}{335.085238048}
 \goldrow{kpi}{splitter}{T\_top}{319.767242057}
-\goldrow{kpi}{splitter}{V\_rect}{0.589418460081}
-\goldrow{kpi}{splitter}{V\_strip}{0.57508587994}
-\goldmore{51}
+\goldrow{kpi}{splitter}{feedStage}{37}
+\goldrow{kpi}{splitter}{murphreeEfficiency}{1.191}
+\goldrow{kpi}{splitter}{nStages}{75}
+\goldrow{kpi}{splitter}{x\_B\_HK}{0.982482074068}
+\goldmore{46}
 \end{tutgolden}
 
 \clearpage
