@@ -88,11 +88,13 @@ LiquidCertificateVerdict certifyPublishedLiquid(const FlashSolution& sol,
     return v;
 }
 
-void applyLiquidCertificate(FlashSolution& sol, const ThermoPackage& thermo,
-                            scalar T_K, scalar P_Pa, int verbosity, bool printed)
+LiquidCertificateVerdict
+applyLiquidCertificate(FlashSolution& sol, const ThermoPackage& thermo,
+                       scalar T_K, scalar P_Pa, int verbosity, bool printed,
+                       bool restartable)
 {
     const LiquidCertificateVerdict v = certifyPublishedLiquid(sol, thermo, T_K, P_Pa);
-    if (!v.ran) return;
+    if (!v.ran) return v;
     using solver::StabilityVerdict;
     const char* where = "isothermalFlash liquid certificate";
     //  `printed`: the older information block of `certifyLiquids yes;` prints
@@ -125,6 +127,7 @@ void applyLiquidCertificate(FlashSolution& sol, const ThermoPackage& thermo,
         }
         case StabilityVerdict::Unstable:
         {
+            if (restartable && !v.cert.point.empty()) break;   // the caller restarts
             std::ostringstream m;
             m << "isothermalFlash liquid stability certificate (C655): the split"
                  " the search found is NOT a stable state of the activity model: "
@@ -139,6 +142,43 @@ void applyLiquidCertificate(FlashSolution& sol, const ThermoPackage& thermo,
             break;
         }
     }
+    return v;
+}
+
+void announceCertificateRestart(const FlashSolution& r, const sVector& pt,
+                                const ThermoPackage& thermo, int verbosity,
+                                int round)
+{
+    auto fmt = [&](const sVector& v)
+    {
+        std::ostringstream o;
+        o.precision(4);
+        for (std::size_t i = 0; i < v.size() && i < thermo.n(); ++i)
+            if (v[i] > 1.0e-6)
+                o << (o.tellp() > 0 ? ", " : "") << thermo.comp(i).name() << " " << v[i];
+        return o.str();
+    };
+    std::ostringstream m;
+    m << "the liquid stability certificate found the search's answer UNSTABLE at ("
+      << fmt(pt) << "); the search was restarted from that point (round "
+      << round << ")";
+    if (r.converged && (r.liquidLiquid || r.threePhase))
+        m << " and published liquid alpha (" << fmt(r.x) << ") + liquid beta ("
+          << fmt(r.y) << ")";
+    else if (r.converged)
+        m << " and published the liquid (" << fmt(r.x) << ")";
+    else
+        m << " and found no answer";
+    std::cerr << "NOTE: isothermalFlash: " << m.str() << ".\n";
+    if (verbosity >= 2)
+        std::cout << "  [flash] liquids " << m.str() << "\n\n";
+}
+
+void noteRestartInRefusal(FlashSolution& sol, int rounds)
+{
+    if (rounds > 0 && !sol.converged)
+        sol.regime += "  (the search was restarted from the certificate's point "
+                      + std::to_string(rounds) + " time(s) and the answer is still unstable)";
 }
 
 } // namespace Choupo

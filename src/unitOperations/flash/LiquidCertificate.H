@@ -88,9 +88,22 @@ LiquidCertificateVerdict certifyPublishedLiquid(const FlashSolution& sol,
 
 //  certifyPublishedLiquid, then the decision above applied to `sol`
 //  (UNSTABLE clears `sol.converged` and rewrites `sol.regime`), the lines
-//  printed (verbosity >= 2) and the advisories raised.
-void applyLiquidCertificate(FlashSolution& sol, const ThermoPackage& thermo,
+//  printed (verbosity >= 2) and the advisories raised.  Returns the verdict.
+//  `restartable` (slice 1b): an UNSTABLE verdict leaves `sol` untouched and
+//  prints nothing, for the caller to restart the search from the point.
+LiquidCertificateVerdict applyLiquidCertificate(FlashSolution& sol,
+                            const ThermoPackage& thermo,
                             scalar T_K, scalar P_Pa, int verbosity,
-                            bool printed);
+                            bool printed, bool restartable = false);
+
+//  The slice 1b restart, announced: one NOTE on stderr and, at verbosity
+//  >= 2, one line, naming the certificate's point and the new pair.
+void announceCertificateRestart(const FlashSolution& restarted,
+                                const sVector& certificatePoint,
+                                const ThermoPackage& thermo, int verbosity,
+                                int round);
+
+//  Appended to a refused answer's message after a restart (round >= 1).
+void noteRestartInRefusal(FlashSolution& sol, int rounds);
 
 } // namespace Choupo
