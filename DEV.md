@@ -25425,6 +25425,10 @@ defect — look for what else went with it.
 
 > **C649. DFP AS A REAL OPTION OF THE SQP, WITH THEORY AND A TUTORIAL (2026-12-08).**  Vítor: for him and his students to learn quasi-Newton by reading and by running.  Status: BACKLOG.tsv.
 
+> **C651. DESIGN MINLP ON THE KLEMOLA COLUMN WITH SUBCOOLED REFLUX (2026-12-08).**  Vítor's question in the C603 work.  Status: BACKLOG.tsv.
+
+> **C650. FULLMESH ANALYTIC JACOBIAN (2026-12-08).**  Vítor's question in the C603 work.  Status: BACKLOG.tsv.
+
 ## 4d. DIAGNOSED AND REVERTED, ready to be redone from this record
 
 > **2026-09-24.**  The change below was written, compiled, RUN, and then
