@@ -356,8 +356,8 @@ export const LA_STEPS: readonly LessonStep[] = [
     },
     note: "In the engine: the active-set QP solver states the requirement that B is symmetric positive "
       + "definite (src/solver/ActiveSetQP.H:39). The SQP driver guarantees it by construction: the "
-      + "approximation starts from the identity (src/solver/SQP.cpp:866) and a damped BFGS update skips "
-      + "the update rather than lose the property (src/solver/SQP.cpp:1678).",
+      + "approximation starts from the identity (src/solver/SQP.cpp:896) and a damped BFGS update skips "
+      + "the update rather than lose the property (src/solver/SQP.cpp:1708).",
   },
   {
     n: 7,
@@ -402,7 +402,7 @@ export const LA_STEPS: readonly LessonStep[] = [
     ],
     note: "In the engine: the stability test states the tangent-plane question "
       + "(src/solver/StabilityTest.H:39-43) and evaluates the tangent-plane distance tm "
-      + "(src/solver/StabilityTest.cpp:65-69). The positive-definiteness of the Hessian of G rules out "
+      + "(src/solver/StabilityTest.cpp:71-75). The positive-definiteness of the Hessian of G rules out "
       + "only an infinitesimal split; the engine's test also asks the finite one.",
   },
   {

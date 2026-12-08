@@ -354,9 +354,9 @@ export const DP_LIMITS: readonly LessonLimit[] = [
 /** Every file the chapter names, with a line of it that says what it is named
  *  for.  The prose names the file only; the test reads each line back. */
 export const CITATIONS: readonly { file: string; line: number; contains: string }[] = [
-  { file: "src/thermo/activityCoefficient/NRTL.cpp", line: 115, contains: "tau_ij = a_ij + b_ij / T" },
-  { file: "src/thermo/activityCoefficient/NRTL.cpp", line: 405, contains: "scalar t = a(i,j) + b(i,j) / T;" },
-  { file: "src/thermo/activityCoefficient/NRTL.cpp", line: 444, contains: "lnGamma[i] = termA + termB;" },
+  { file: "src/thermo/activityCoefficient/NRTL.cpp", line: 116, contains: "tau_ij = a_ij + b_ij / T" },
+  { file: "src/thermo/activityCoefficient/NRTL.cpp", line: 406, contains: "scalar t = a(i,j) + b(i,j) / T;" },
+  { file: "src/thermo/activityCoefficient/NRTL.cpp", line: 445, contains: "lnGamma[i] = termA + termB;" },
   { file: "src/unitOperations/saturation/BubblePoint.H", line: 33, contains: "find T such that" },
   { file: "src/unitOperations/saturation/BubblePoint.H", line: 37, contains: "the activity coefficients are evaluated at the" },
   { file: "src/thermo/ThermoPackage.cpp", line: 1217, contains: "return eos_ && !eos_->isIdeal()" },

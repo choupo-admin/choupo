@@ -81,7 +81,7 @@ export const RELAXATION_STEPS: readonly LessonStep[] = [
       { sym: "k", means: "the pass number" },
     ],
     note: "In the engine: the tear vector, the packing of G(x) and the convergence test "
-      + "|G(x) - x|_2 < recycleTol are in src/unitOperations/flowsheet/Flowsheet.cpp:3879 "
+      + "|G(x) - x|_2 < recycleTol are in src/unitOperations/flowsheet/Flowsheet.cpp:3917 "
       + "(the change of the whole vector, flows and temperature together; see Limits).",
   },
   {
@@ -203,9 +203,9 @@ export const RELAXATION_STEPS: readonly LessonStep[] = [
       + "it only when the residual does not fall enough (the sufficient-decrease condition of Armijo, "
       + "Nocedal and Wright, Numerical Optimization, section 3.1).  The engine's tear Newton takes this "
       + "contract (src/solver/NewtonND.cpp:632, enabled at "
-      + "src/unitOperations/flowsheet/Flowsheet.cpp:4169).  The adjustable quantity is a cap on the "
+      + "src/unitOperations/flowsheet/Flowsheet.cpp:4207).  The adjustable quantity is a cap on the "
       + "step: no tear unknown moves more than a stated multiple of its scale in one step, "
-      + "`recycleMaxStep` (src/unitOperations/flowsheet/Flowsheet.cpp:4171-4189).",
+      + "`recycleMaxStep` (src/unitOperations/flowsheet/Flowsheet.cpp:4209-4227).",
     derivation: [
       { step: "Newton's step for the residual r(x) = G(x) - x, whose slope is a - 1.",
         eq: String.raw`u_{k+1} = u_{k} - \frac{r(u_{k})}{a - 1} = 0`},
@@ -316,11 +316,11 @@ export const RELAXATION_STEPS: readonly LessonStep[] = [
       + "Newton;` takes an optional `recycleMaxStep`.  A declared value is announced in the run log.  "
       + "The engine stops on the key by name when a value lies outside its range, when "
       + "`recycleWegsteinQmin` exceeds `recycleWegsteinQmax` "
-      + "(src/unitOperations/flowsheet/Flowsheet.cpp:3751-3762), or when a relaxation factor is "
+      + "(src/unitOperations/flowsheet/Flowsheet.cpp:3789-3800), or when a relaxation factor is "
       + "declared beside another solver "
       + "(src/unitOperations/flowsheet/Flowsheet.cpp:3591-3609).  The relaxed update is applied to the "
       + "whole tear vector with one factor "
-      + "(src/unitOperations/flowsheet/Flowsheet.cpp:3915-3920).  The tutorial recycle "
+      + "(src/unitOperations/flowsheet/Flowsheet.cpp:3953-3958).  The tutorial recycle "
       + "process03_recycle, run under direct substitution at w = 0.3, 0.6 and 1, gives the same fixed "
       + "point by three paths; the iteration counts and decay ratios below are read from the engine's "
       + "own log.",

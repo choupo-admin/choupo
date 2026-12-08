@@ -193,9 +193,9 @@ export const WEGSTEIN_STEPS: readonly LessonStep[] = [
       { sym: "P", means: "pressure of the torn stream (bar in the Wegstein vector; the Newton vector packs it in pascals)", unit: "bar" },
       { sym: "N_c", means: "number of components in the flowsheet" },
     ],
-    note: "In the engine: src/unitOperations/flowsheet/Flowsheet.cpp:1997-2030 (the Wegstein packing, "
-      + "the pressure in bar at Flowsheet.cpp:2011, the renormalisation at Flowsheet.cpp:2065); Flowsheet.cpp:4017-4026 (the Newton packing, "
-      + "the pressure in pascals at Flowsheet.cpp:4024).  A vector mixes a flow of order 1e-4 kmol/s, fractions "
+    note: "In the engine: src/unitOperations/flowsheet/Flowsheet.cpp:2007-2040 (the Wegstein packing, "
+      + "the pressure in bar at Flowsheet.cpp:2021, the renormalisation at Flowsheet.cpp:2075); Flowsheet.cpp:4055-4064 (the Newton packing, "
+      + "the pressure in pascals at Flowsheet.cpp:4062).  A vector mixes a flow of order 1e-4 kmol/s, fractions "
       + "of order 1, a temperature near 360 K and a pressure of a few bar.",
   },
   {
@@ -308,7 +308,7 @@ x_{i,\mathrm{next}} &= q_i\, x_{i,k} + (1 - q_i)\, g_i(x_k)
       + "moved and keeps q = 0).  The threshold is the one place where the unit enters: a step of "
       + "5e-15 in one unit system is 1.8e-11 in a unit 3600 times larger, and only the second forms a "
       + "secant.  The engine packs the Wegstein tear always in kmol/s, K and bar "
-      + "(Flowsheet.cpp:2007-2012); the unit selector of the figure is a question about the "
+      + "(Flowsheet.cpp:2017-2022); the unit selector of the figure is a question about the "
       + "method, and the comparison below runs the iteration in the selected units as a separate "
       + "computation.",
   },
@@ -345,7 +345,7 @@ q &= \operatorname{clamp}\!\left( \frac{s}{s - 1},\ q_\mathrm{min},\ q_\mathrm{m
       { sym: "q_\\mathrm{max}", means: "the largest coefficient allowed; zero refuses every positive coefficient" },
     ],
     note: "In the engine: the Wegstein class defaults to [-5, 0] (src/solver/Wegstein.H:74-75); the "
-      + "recycle loop constructs it with [-1, 0] (src/unitOperations/flowsheet/Flowsheet.cpp:3760-3761), "
+      + "recycle loop constructs it with [-1, 0] (src/unitOperations/flowsheet/Flowsheet.cpp:3798-3799), "
       + "so a recycle that declares nothing runs at the gentler clamp.  The two guards of the "
       + "degenerate cases are at src/solver/Wegstein.cpp:74-80 and the positivity guard at Wegstein.cpp:88-92.  "
       + "A cut is announced: at verbosity 1 the run prints \"q clamped to [q_min, q_max] in N of M "
@@ -413,10 +413,10 @@ q &= \operatorname{clamp}\!\left( \frac{s}{s - 1},\ q_\mathrm{min},\ q_\mathrm{m
       { sym: "\\mathrm{scale}_i", means: "the characteristic size of variable i, which makes each residual entry dimensionless before the entries are compared" },
       { sym: "r_i", means: "entry i of the tear residual after division by its scale" },
     ],
-    note: "In the engine: Flowsheet.cpp:3914 (the Wegstein test), the norm at Flowsheet.cpp:2101-2110, the pressure "
-      + "in bar at Flowsheet.cpp:2006-2011; the Newton scales at Flowsheet.cpp:4081-4100, applied at Flowsheet.cpp:4157, with the engine's own "
-      + "comment on the latent under-convergence of the unscaled test at Flowsheet.cpp:4083-4084; the physical "
-      + "residuals at Flowsheet.cpp:2117-2122.",
+    note: "In the engine: Flowsheet.cpp:3914 (the Wegstein test), the norm at Flowsheet.cpp:2111-2120, the pressure "
+      + "in bar at Flowsheet.cpp:2016-2021; the Newton scales at Flowsheet.cpp:4119-4138, applied at Flowsheet.cpp:4195, with the engine's own "
+      + "comment on the latent under-convergence of the unscaled test at Flowsheet.cpp:4121-4122; the physical "
+      + "residuals at Flowsheet.cpp:2127-2132.",
   },
   {
     n: 9,
@@ -467,7 +467,7 @@ export const WEGSTEIN_LIMITS: readonly LessonLimit[] = [
     id: "state-not-torn",
     title: "Quantities carried by the tear",
     body: "The packing carries a flow, a composition, a temperature and a pressure and leaves the phase "
-      + "split out (src/unitOperations/flowsheet/Flowsheet.cpp:1997-2030 and src/unitOperations/flowsheet/Flowsheet.cpp:2039-2101).  The pressure "
+      + "split out (src/unitOperations/flowsheet/Flowsheet.cpp:2007-2040 and src/unitOperations/flowsheet/Flowsheet.cpp:2049-2111).  The pressure "
       + "has been a tear variable since DEV.md 4c C186 (5).  The vapour fraction of a torn stream is "
       + "whatever the previous sweep left on it, which the engine's Newton side calls the phase proxy "
       + "(Flowsheet.cpp:4240-4241); only at convergence is the state one the whole plant agrees on.",
