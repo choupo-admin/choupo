@@ -79,6 +79,11 @@ function witnessData(): PhasesData {
 /** What the chapter says of each engine file it names, held to the file's text
  *  (the prose names files and carries no line numbers). */
 const ENGINE_TEXT: Record<string, readonly (string | RegExp)[]> = {
+  "src/solver/StabilityCertificate.cpp": [
+    "const double l = -std::log1p(opt.eps);", "if (Dc.hi < thrDn)", "mv = mv + (g[i] - g[n - 1]) * (b[i] - c[i]);",
+    "if (w < opt.minWidth) { ++r.unresolved; continue; }",
+  ],
+  "src/propertyOps/StabilityCertificateOp.cpp": ["exhibited composition:", "StabilityCertificate::assumptions()"],
   "src/unitOperations/flash/IsothermalFlash.cpp": [
     /LL flash via direct minimisation[\s\S]*Direct minimisation cannot fall into the K=1 saddle/,
     /Decision-only Michelsen TPD[\s\S]*michelsenTPD\(thermo\.phase\(phaseAlpha\), in\.T, in\.P,\s*in\.z,/,
@@ -382,9 +387,9 @@ describe("the page drawn from the witness run (initial state: the engine's own f
     expect(h).toContain("Michelsen TPD stability test");
     expect(h).toContain("data-tpd-check");
   });
-  it("draws the three figures, the seven examples and the four solutions of equal activities", () => {
+  it("draws the three figures, the eight examples and the four solutions of equal activities", () => {
     for (const c of ["gmix", "activity", "tpd"]) expect(h).toContain(`data-chart="${c}"`);
-    for (let n = 1; n <= 7; n++) expect(h).toContain(`data-example="${n}"`);
+    for (let n = 1; n <= 8; n++) expect(h).toContain(`data-example="${n}"`);
     for (const r of ["trivial", "true", "found", "wrong-number"]) expect(h).toContain(`data-iso-row="${r}"`);
   });
   it("Example 1 quotes g_mix of the engine's table at the feed, and Example 4 calls the declared feed unstable", () => {
@@ -428,7 +433,7 @@ describe("the page", () => {
     expect(PHASES_STEPS.map((s) => s.title)).toEqual([
       "Gibbs energy of mixing", "Common tangent and the lever rule", "Equal activities",
       "Local stability and the spinodal", "Tangent-plane distance", "Stability test of the engine",
-      "Liquid-liquid flash from the stability test",
+      "One feed judged three ways", "Liquid-liquid flash from the stability test",
     ]);
     // each section once, in order, under its own title (the step's title is not repeated)
     let at = 0;
@@ -446,6 +451,7 @@ describe("the page", () => {
     expect(PHASES_LIMITS.length).toBeGreaterThanOrEqual(5);
     expect(PHASES_QUIZ.map((q) => q.id)).toEqual([
       "equal-fugacities", "lever-outside", "tangent-intercept", "tm-sign", "tm-zero-at-feed", "why-minimise",
+      "search-vs-proof", "box-split", "exhibit-not-lowest", "why-route",
     ]);
   });
   it("is written as a handbook: no second person, no coaching", () => {
@@ -459,7 +465,7 @@ describe("the page", () => {
   it("every example title is short enough to be its own chapter key", () => {
     const h = html(HowManyPhasesTool);
     const titles = [...h.matchAll(/<h5[^>]*>(Example \d\. [^<]*)<\/h5>/g)].map((m) => m[1]!.replace(/&#x27;/g, "'"));
-    expect(titles.length).toBe(7);
+    expect(titles.length).toBe(8);
     for (const t of titles) expect(chapterSlug(t).length, t).toBeLessThan(80);
   });
 });
