@@ -79,6 +79,8 @@ import { popOutCurrentPlot } from "./plotPopOut.js";
 import { ConvergencePlot } from "./plotting/ConvergencePlot.js";
 import { EnergyBalancePlot } from "./plotting/EnergyBalancePlot.js";
 import { FirstLawPlot } from "./plotting/FirstLawPlot.js";
+import { SecondLawPlot } from "./plotting/SecondLawPlot.js";
+import { secondLawSurface } from "../case/secondLawSurface.js";
 import { MassBalancePlot } from "./plotting/MassBalancePlot.js";
 import { CampaignBalancePlot } from "./plotting/CampaignBalancePlot.js";
 import { DynamicBalancePlot } from "./plotting/DynamicBalancePlot.js";
@@ -118,6 +120,7 @@ type PlotKey =
   | "massBalance"
   | "energyBalance"
   | "firstLaw"
+  | "secondLaw"
   | "txy"
   | "profile"
   | "convergence"
@@ -244,6 +247,8 @@ export function PlotsWorkspace() {
     //  figure to offer -- and the row stays DIMMED with the hint rather than
     //  vanishing, because "the report did not run" is a fact about this run.
     const hasEnergyLedger = result?.globalEnergyBoundary !== undefined;
+    //  C657a: the engine's second-law ledger (reports/balances/*.csv).
+    const hasSecondLaw = secondLawSurface(result?.csvFiles).rows.length > 0;
     //  THE CASE'S OWN VIEWS (C271): the figures and tables the case declares in
     //  system/postDict, drawn from what the engine wrote.  First in the tree --
     //  the case's own question before the generic plots -- and absent entirely
@@ -278,6 +283,9 @@ export function PlotsWorkspace() {
           //  read off the picture.  Different questions, both kept.
           { key: "firstLaw", label: "First law", available: hasEnergyLedger,
             hint: "The first law as the equation a student writes: dH = Q - W.  Left column the enthalpy the streams gained, right column the heat and shaft work that crossed the boundary; the two levels must coincide and the gap between them IS the engine's published residual." },
+          //  C657a (Vítor 2026-12-08: "A exergia ou entropia não surgem aqui?").
+          { key: "secondLaw", label: "Second law", available: hasSecondLaw,
+            hint: "Where the plant destroys exergy, unit by unit (T0 · S_gen), largest first: the top bar is where to start improving.  Every unit must have S_gen >= 0; a violation is drawn red.  The engine's second-law ledger; the same rows are tabulated in Reports." },
         ],
       },
       {
@@ -561,6 +569,7 @@ export function PlotsWorkspace() {
       //  Draws the engine's ledger and computes nothing of its own; when the
       //  block is absent the plot SAYS the report did not run.
       case "firstLaw": return <FirstLawPlot boundary={result.globalEnergyBoundary} duty={prefs.duty} />;
+      case "secondLaw": return <SecondLawPlot surface={secondLawSurface(result.csvFiles)} duty={prefs.duty} />;
       case "energyBalance": return <EnergyBalancePlot streams={result.streams} duty={prefs.duty}
         added={result.globalEnergyBoundary
           ? { qBoundaryKw: result.globalEnergyBoundary.Q_boundary_kW }
