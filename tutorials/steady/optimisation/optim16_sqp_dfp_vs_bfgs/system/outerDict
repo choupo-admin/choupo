@@ -20,13 +20,25 @@
     bfgs    2           25           0.3974514     1.039e-06      0.8750   (optim04)
     dfp     2           25           0.3974514     1.056e-06      0.8698   (this case)
   Same optimum (feed 10 bar on its lower bound, 6.113726 modules, calcite
-  multiplier 1.1808 in both).  WHY no difference: at the optimum the active
-  set (the pressure bound and the calcite wall) fixes BOTH variables, so the
-  QP step is decided by the linearised constraints and the Hessian only
-  shapes the path; one update was made before the end.  The update matters
-  where CURVATURE decides the optimum: the engine's SQP on Rosenbrock from
-  (-1.2, 1) (test/sqp_dfp_bfgs_check.cpp) takes 35 iterations under BFGS and
-  41 under DFP (forward differences), 37 against 62 (central).
+  multiplier 1.1808 in both).
+
+  THE LESSON IS THAT THERE IS NO DIFFERENCE, AND WHY.  At the optimum the
+  active set (the pressure bound and the calcite wall) fixes BOTH variables:
+  the constraints, not the curvature, decide where the answer is, and the
+  Hessian only shapes the path (one update was made before the end).
+  Every shipped smooth optimisation tutorial was measured under both
+  updates (2026-12-08) and NONE differs: optim05 4 iterations / 43
+  simulations both (V_R on its bound); optim01 and optim02 switched to sqp,
+  2 and 6 iterations, identical rows; optim10's problem under sqp = this
+  case.  In optim02 the reactor volume is free and the duty sits on its
+  bound: with ONE free direction both formulas reduce to the one-variable
+  secant B = y1/s1, so the six rows agree to every printed digit.  DFP and
+  BFGS part company only when two or more variables are free together and
+  curvature decides the optimum: the engine's SQP on Rosenbrock from
+  (-1.2, 1) (test/sqp_dfp_bfgs_check.cpp) takes 35 iterations / 194
+  evaluations under BFGS and 41 / 221 under DFP (forward differences),
+  37 / 352 against 62 / 575 (central).  Theory Guide sec:sqp-dfp-bfgs,
+  paragraphs (f) and (h).
 \*---------------------------------------------------------------------------*/
 
 type    optimization;

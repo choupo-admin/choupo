@@ -18648,241 +18648,361 @@ collapses.
 \subsection{Learning quasi-Newton: DFP and BFGS side by side}
 \label{sec:sqp-dfp-bfgs}
 
-Choupo's SQP offers two quasi-Newton updates of the Lagrangian Hessian:
+Choupo's SQP offers two ways of learning the curvature of the problem:
 the damped BFGS of §\ref{sec:sqp-bfgs} (the default) and, opt-in, the
 older Davidon--Fletcher--Powell (DFP) update,
 \begin{verbatim}
 options { hessianUpdate dfp; }      // default: hessianUpdate bfgs;
 \end{verbatim}
-The option exists to be \emph{learned from}: the two updates are
-derived the same way, they coincide on a quadratic with exact line
-searches, and they part company under the inexact line search a real
-optimiser uses. This subsection derives both, works one example by hand,
-and says what the engine does. Tutorial
-\code{tutorials/steady/optimisation/optim16\_sqp\_dfp\_vs\_bfgs} runs the
-same problem under both.
+The option exists to be \emph{learned from}. This subsection is written
+for a reader who has met quasi-Newton methods before and did not see
+what they do; it goes from the idea, to one variable, to many, and ends
+with an example worked on paper and with what the engine prints.
+Tutorial \code{tutorials/steady/optimisation/optim16\_sqp\_dfp\_vs\_bfgs}
+runs a process problem under both updates.
 
-\paragraph{The secant condition.}
-Newton's method for $\min f$ uses the Hessian $\nabla^2 f$; a
-quasi-Newton method builds an approximation from gradients it has
-already paid for. After a step $\mathbf s = \xv_{+} - \xv$ the gradient
-changed by $\mathbf y = \nabla f(\xv_{+}) - \nabla f(\xv)$ (in the SQP,
-the Lagrangian gradient of \eqref{eq:bfgs-sy}). By the mean-value
-theorem $\mathbf y = \bar{\mathbf G}\,\mathbf s$, with
-$\bar{\mathbf G} = \int_0^1 \nabla^2 f(\xv + t\mathbf s)\,dt$ the Hessian
-averaged along the step. The only curvature information the step
-carries is therefore what $\bar{\mathbf G}$ does to $\mathbf s$, and the
-natural requirement on the new approximation is that it reproduce it:
+\paragraph{(a) The problem, without symbols.}
+To find the bottom of a valley quickly you need two things at the point
+where you stand: the slope (which way is down) and the \emph{curvature}
+(how fast the slope changes, which tells you how far away the bottom
+is). Newton's method uses both and gets to the bottom of a bowl in one
+step. A process simulator gives the optimiser neither: it gives a
+number, the objective, for a set of inputs. The slope can be bought by
+running the simulator once more per variable with each variable nudged
+(a finite difference). The curvature, the second derivatives, would
+cost a run per \emph{pair} of variables and is drowned in the noise of
+the converged flowsheet. A quasi-Newton method does not buy the
+curvature: it \emph{learns} it from the steps it has already taken. Each
+step tells it how much the slope changed over the distance walked, and
+that is a measurement of curvature along that direction --- like feeling
+the shape of a valley by walking it. After a few steps in different
+directions it has a fair picture of the whole bowl. DFP and BFGS are two
+rules for adding each new measurement to the picture.
+
+\paragraph{(b) One variable: the secant.}
+Take $f(x) = x^4/4$, so the slope is $f'(x) = x^3$ and the true
+curvature is $f''(x) = 3x^2$. Stand at $x = 1$ (slope $1$), step to
+$x = 2$ (slope $8$). Without knowing $f''$, the best curvature estimate
+is
+\[
+  B = \frac{\text{change in slope}}{\text{change in position}}
+    = \frac{8 - 1}{2 - 1} = 7 .
+\]
+This is the \emph{secant} slope of $f'$. It is not the curvature at
+either end ($3$ at $x=1$, $12$ at $x=2$); it is exactly the
+\emph{average} curvature along the step, $\int_1^2 3x^2\,dx = 7$. A
+Newton step with this estimate from $x=2$ goes to
+$x = 2 - f'(2)/B = 2 - 8/7 = 0.857$; the next secant uses the slopes at
+$2$ and $0.857$, and so on. In one variable there is nothing to choose:
+one measurement, one number to estimate.
+
+\paragraph{(c) Many variables: the secant condition, and why it is not
+enough.}
+With $n$ variables the curvature is an $n\times n$ symmetric matrix
+$\Bv$ (the Hessian approximation; its inverse is written
+$\mathbf H = \Bv^{-1}$). After a step:
+\begin{itemize}
+  \item $\mathbf s = \xv_{+} - \xv$ is the step, the change in position
+        (a vector: how much each variable moved);
+  \item $\mathbf y = \nabla f(\xv_{+}) - \nabla f(\xv)$ is the change in
+        slope (a vector: how much each component of the gradient
+        changed; in the SQP it is the gradient of the Lagrangian,
+        \eqref{eq:bfgs-sy}).
+\end{itemize}
+The one-variable rule ``curvature times change in position equals
+change in slope'' becomes the \emph{secant condition} (Nocedal \& Wright
+\cite{NocedalWright}, eq.~6.6, p.~137):
 \begin{equation}
   \Bv_{+}\,\mathbf s = \mathbf y
   \qquad\Longleftrightarrow\qquad
-  \mathbf H_{+}\,\mathbf y = \mathbf s,
-  \qquad \mathbf H = \Bv^{-1}.
-  \label{eq:secant}
+  \mathbf H_{+}\,\mathbf y = \mathbf s .
+  \label{eq:qn-secant}
 \end{equation}
-This is the \emph{secant condition}: in one dimension it is the secant
-slope $B_{+} = (f'_{+} - f')/(x_{+} - x)$. In $n$ dimensions it fixes $n$
-of the $n(n+1)/2$ free numbers of a symmetric matrix, so a rule is needed
-for the rest. Both DFP and BFGS answer: \emph{change the old matrix as
-little as possible}. Taking the inner product of \eqref{eq:secant} with
-$\mathbf s$ gives $\mathbf s^{\!\top}\Bv_{+}\mathbf s =
-\mathbf s^{\!\top}\mathbf y$: a positive-definite $\Bv_{+}$ exists only if
-$\mathbf s^{\!\top}\mathbf y > 0$ (the \emph{curvature condition}).
+As in one variable, $\mathbf y$ is the true Hessian \emph{averaged along
+the step} applied to $\mathbf s$ (\cite{NocedalWright}, eqs.~6.11--6.12,
+p.~138), so \eqref{eq:qn-secant} asks the new matrix to reproduce what
+the step actually measured. Multiplying it by $\mathbf s$ gives
+$\mathbf s^{\!\top}\Bv_{+}\mathbf s = \mathbf s^{\!\top}\mathbf y$: the
+measured curvature along the step must be positive,
+$\mathbf s^{\!\top}\mathbf y > 0$ (the \emph{curvature condition},
+eq.~6.7, p.~137), or no bowl-shaped $\Bv_{+}$ can fit it.
 
-\paragraph{DFP, derived on the inverse $\mathbf H$.}
-Davidon \cite{Davidon1959} and Fletcher \& Powell \cite{FletcherPowell1963}
-wrote the method for the inverse $\mathbf H$, because the step is then
-a product, $\mathbf p = -\mathbf H\nabla f$, with no linear system. Seek
-the smallest symmetric correction that can satisfy
-$\mathbf H_{+}\mathbf y = \mathbf s$:
-a rank-two sum of two symmetric rank-one terms,
-\[
-  \mathbf H_{+} = \mathbf H + a\,\mathbf u\mathbf u^{\!\top}
-                + b\,\mathbf v\mathbf v^{\!\top}.
-\]
-Step 1, impose the secant condition:
-$\mathbf H\mathbf y + a\,\mathbf u(\mathbf u^{\!\top}\mathbf y)
- + b\,\mathbf v(\mathbf v^{\!\top}\mathbf y) = \mathbf s$.
-Step 2, the two vectors on the right that are not yet balanced are
-$\mathbf s$ and $\mathbf H\mathbf y$; choose $\mathbf u = \mathbf s$ and
-$\mathbf v = \mathbf H\mathbf y$. Step 3, match coefficients:
-$a\,\mathbf s^{\!\top}\mathbf y = 1$ and
-$b\,\mathbf y^{\!\top}\mathbf H\mathbf y = -1$. Hence
+Here is the difficulty. The secant condition is $n$ equations (one per
+component of $\mathbf y$). A symmetric matrix has $n(n+1)/2$ numbers:
+$3$ for $n=2$, $55$ for $n=10$. One step fixes the curvature along the
+one direction walked and says nothing about the others; infinitely many
+matrices obey it (\cite{NocedalWright}, p.~138). A rule must choose
+one. Both DFP and BFGS choose the same way: \emph{keep what was known
+and change it as little as possible to obey the new measurement}. That
+choice \emph{is} the method; the only question left is ``smallest change
+of \emph{what}''.
+
+\paragraph{(d) Two answers: change $\Bv$ least (DFP) or change $\mathbf H$
+least (BFGS).}
+Nocedal \& Wright pose both as a minimisation (\cite{NocedalWright},
+pp.~138--140). The size of a change is measured by a weighted sum of the
+squares of the matrix entries, the weight chosen so that the answer does
+not depend on the units of the variables (eq.~6.10, p.~138).
+\begin{itemize}
+  \item \textbf{DFP} keeps the \emph{curvature matrix} $\Bv$ as close as
+        possible to the old one, subject to $\Bv_{+}\mathbf s = \mathbf y$
+        (eq.~6.9, p.~138); the unique answer is eq.~6.13 (p.~139).
+  \item \textbf{BFGS} keeps the \emph{inverse} $\mathbf H$ as close as
+        possible to the old one, subject to $\mathbf H_{+}\mathbf y = \mathbf s$
+        (eq.~6.16, p.~139); the unique answer is eq.~6.17 (p.~140).
+\end{itemize}
+(It is easy to remember this the wrong way round, because DFP's simplest
+formula is the one for $\mathbf H$ and BFGS's simplest formula is the one
+for $\Bv$. The source is unambiguous: DFP is the least change of $\Bv$,
+BFGS the least change of $\mathbf H$.) The two are \emph{duals}: one
+turns into the other by swapping $\mathbf s\leftrightarrow\mathbf y$ and
+$\Bv\leftrightarrow\mathbf H$ (\cite{NocedalWright}, p.~142).
+
+Each formula is built from pieces of the form
+$\mathbf u\mathbf u^{\!\top}/c$: a matrix that acts only along the one
+direction $\mathbf u$ and leaves every direction at right angles to it
+untouched (a ``rank-one'' piece). Each update adds one such piece and
+removes one, so it changes the matrix in two directions only and keeps
+the rest of the picture. In the form in which each is simplest:
 \begin{equation}
   \mathbf H_{+} = \mathbf H
-     - \frac{\mathbf H\mathbf y\,\mathbf y^{\!\top}\mathbf H}
-            {\mathbf y^{\!\top}\mathbf H\mathbf y}
-     + \frac{\mathbf s\,\mathbf s^{\!\top}}{\mathbf s^{\!\top}\mathbf y}
-  \qquad\text{(DFP)}.
+     \;-\; \underbrace{\frac{\mathbf H\mathbf y\,\mathbf y^{\!\top}\mathbf H}
+            {\mathbf y^{\!\top}\mathbf H\mathbf y}}_{\text{remove: what $\mathbf H$ said about $\mathbf y$}}
+     \;+\; \underbrace{\frac{\mathbf s\,\mathbf s^{\!\top}}{\mathbf s^{\!\top}\mathbf y}}_{\text{add: what the step measured}}
+  \qquad\text{(DFP, on $\mathbf H$)},
   \label{eq:dfp-H}
 \end{equation}
-The second term removes what $\mathbf H$ used to say along $\mathbf y$;
-the third puts in what the step measured. Symmetry is built in.
-Positive definiteness is inherited when $\mathbf s^{\!\top}\mathbf y > 0$:
-for any $\mathbf z \neq \mathbf 0$,
-$\mathbf z^{\!\top}\mathbf H_{+}\mathbf z =
-\bigl[\mathbf z^{\!\top}\mathbf H\mathbf z
- - (\mathbf z^{\!\top}\mathbf H\mathbf y)^2/\mathbf y^{\!\top}\mathbf H\mathbf y\bigr]
- + (\mathbf s^{\!\top}\mathbf z)^2/\mathbf s^{\!\top}\mathbf y$;
-the bracket is $\ge 0$ by the Cauchy--Schwarz inequality in the
-$\mathbf H$ inner product and vanishes only for $\mathbf z \parallel
-\mathbf y$, where the last term is
-$(\mathbf s^{\!\top}\mathbf y)^2/\mathbf s^{\!\top}\mathbf y > 0$.
-
-The \emph{minimum-change} reading: among all symmetric $\Bv_{+}$ with
-$\Bv_{+}\mathbf s = \mathbf y$, the inverse of \eqref{eq:dfp-H} is the
-one closest to $\Bv$ in the weighted Frobenius norm
-$\lVert \mathbf W^{1/2}(\Bv_{+} - \Bv)\mathbf W^{1/2}\rVert_F$, for any
-weight with $\mathbf W\mathbf y = \mathbf s$ (for instance
-$\mathbf W = \bar{\mathbf G}^{-1}$, which makes the norm
-dimensionless, so the answer does not depend on the units of $\xv$)
-\cite{NocedalWright} (not re-read for this section; the claim is
-not used by the code). DFP is the least change of $\Bv$.
-
-\paragraph{BFGS, the dual.}
-Broyden, Fletcher, Goldfarb and Shanno
-\cite{Broyden1970,Fletcher1970,Goldfarb1970,Shanno1970} obtained the
-other update by repeating the same three steps on $\Bv$ instead of
-$\mathbf H$ --- swap $\mathbf H \leftrightarrow \Bv$ and
-$\mathbf s \leftrightarrow \mathbf y$ in \eqref{eq:dfp-H}:
 \begin{equation}
   \Bv_{+} = \Bv
-     - \frac{\Bv\mathbf s\,\mathbf s^{\!\top}\Bv}
-            {\mathbf s^{\!\top}\Bv\mathbf s}
-     + \frac{\mathbf y\,\mathbf y^{\!\top}}{\mathbf s^{\!\top}\mathbf y}
-  \quad\Longleftrightarrow\quad
-  \mathbf H_{+} = (\mathbf I - \rho\,\mathbf s\mathbf y^{\!\top})\,\mathbf H\,
-                  (\mathbf I - \rho\,\mathbf y\mathbf s^{\!\top})
-                + \rho\,\mathbf s\mathbf s^{\!\top},
-  \quad \rho = \frac{1}{\mathbf s^{\!\top}\mathbf y}
-  \qquad\text{(BFGS)},
+     \;-\; \underbrace{\frac{\Bv\mathbf s\,\mathbf s^{\!\top}\Bv}
+            {\mathbf s^{\!\top}\Bv\mathbf s}}_{\text{remove: the old curvature along $\mathbf s$}}
+     \;+\; \underbrace{\frac{\mathbf y\,\mathbf y^{\!\top}}{\mathbf s^{\!\top}\mathbf y}}_{\text{add: the measured curvature}}
+  \qquad\text{(BFGS, on $\Bv$)}.
   \label{eq:bfgs-dual}
 \end{equation}
-the two forms being inverses of each other by the
-Sherman--Morrison--Woodbury formula. By the same duality, BFGS is the
-least change of $\mathbf H$ (weight with $\mathbf W\mathbf s = \mathbf y$),
-and the DFP update written for $\Bv$ is
+\eqref{eq:dfp-H} is Fletcher \& Powell's eq.~(7), p.~164
+\cite{FletcherPowell1963} ($\mathbf H^{i+1} = \mathbf H^i + A^i + B^i$,
+$A^i$ the added and $B^i$ the removed piece) and Nocedal \& Wright's
+eq.~6.15 (p.~139); \eqref{eq:bfgs-dual} is Nocedal \& Wright's
+eq.~6.19 (p.~140) and Byrd \& Nocedal's eq.~(1.4), p.~727
+\cite{ByrdNocedal1989}. Check \eqref{eq:dfp-H} against
+\eqref{eq:qn-secant}: multiply by $\mathbf y$; the removed piece gives
+$-\mathbf H\mathbf y$, which cancels the first $\mathbf H\mathbf y$, and
+the added piece gives $\mathbf s$. The secant condition holds whatever
+$\mathbf H$ was. The same three lines show \eqref{eq:bfgs-dual} gives
+$\Bv_{+}\mathbf s = \mathbf y$.
+
+The same two updates written for the other matrix are the ``sandwich''
+forms, with $\rho = 1/\mathbf s^{\!\top}\mathbf y$:
 \begin{equation}
   \Bv_{+} = (\mathbf I - \rho\,\mathbf y\mathbf s^{\!\top})\,\Bv\,
             (\mathbf I - \rho\,\mathbf s\mathbf y^{\!\top})
           + \rho\,\mathbf y\mathbf y^{\!\top}
-  \qquad\text{(DFP, direct form)}.
+  \qquad\text{(DFP, on $\Bv$; \cite{NocedalWright} eq.~6.13, p.~139)},
   \label{eq:dfp-B}
 \end{equation}
-Each update has a home matrix in which it is a simple rank-two
-correction, and a dual matrix in which it is the sandwich form.
-
-\paragraph{A worked example by hand.}
-Minimise $f(\xv) = \tfrac12\xv^{\!\top}\mathbf A\xv$ with
-$\mathbf A = \bigl[\begin{smallmatrix}4&1\\1&3\end{smallmatrix}\bigr]$,
-from $\xv_0 = (1,1)$, $\mathbf H_0 = \mathbf I$, with the exact line
-search of a quadratic, $\alpha = -\mathbf g^{\!\top}\mathbf p /
-\mathbf p^{\!\top}\mathbf A\mathbf p$. The minimiser is $\xv^\ast = \mathbf 0$
-and $\mathbf A^{-1} = \tfrac1{11}\bigl[\begin{smallmatrix}3&-1\\-1&4\end{smallmatrix}\bigr]$.
-
-\emph{Step 0 (both methods).} $\mathbf g_0 = \mathbf A\xv_0 = (5, 4)$,
-$\mathbf p_0 = -\mathbf g_0 = (-5,-4)$,
-$\mathbf p_0^{\!\top}\mathbf A\mathbf p_0 = 188$,
-$\alpha_0 = 41/188 = 0.21809$;
-$\mathbf s_0 = \alpha_0\mathbf p_0 = (-205/188,\,-41/47)$,
-$\xv_1 = (-17/188,\,6/47) = (-0.09043,\,0.12766)$,
-$\mathbf y_0 = \mathbf A\mathbf s_0 = (-246/47,\,-697/188)$,
-$\mathbf s_0^{\!\top}\mathbf y_0 = 1681/188 = 8.9415 > 0$.
-
-\emph{The two updates.} With $\mathbf H_0 = \mathbf I$,
-$\mathbf y_0^{\!\top}\mathbf H_0\mathbf y_0 = 1454065/35344$ and
-\eqref{eq:dfp-H}, \eqref{eq:bfgs-dual} give
 \[
-  \mathbf H_1^{\mathrm{DFP}} =
-  \begin{bmatrix} \tfrac{75957}{162620} & -\tfrac{14851}{40655}\\[2pt]
-                  -\tfrac{14851}{40655} & \tfrac{30532}{40655}\end{bmatrix}
-  = \begin{bmatrix} 0.46708 & -0.36529\\ -0.36529 & 0.75100\end{bmatrix},
-  \qquad
-  \mathbf H_1^{\mathrm{BFGS}} =
-  \begin{bmatrix} \tfrac{16549}{35344} & -\tfrac{1621}{4418}\\[2pt]
-                  -\tfrac{1621}{4418} & \tfrac{1664}{2209}\end{bmatrix}
-  = \begin{bmatrix} 0.46823 & -0.36691\\ -0.36691 & 0.75328\end{bmatrix}.
+  \mathbf H_{+} = (\mathbf I - \rho\,\mathbf s\mathbf y^{\!\top})\,\mathbf H\,
+                  (\mathbf I - \rho\,\mathbf y\mathbf s^{\!\top})
+                + \rho\,\mathbf s\mathbf s^{\!\top}
+  \qquad\text{(BFGS, on $\mathbf H$; eq.~6.17, p.~140)}.
 \]
-Both satisfy $\mathbf H_1\mathbf y_0 = \mathbf s_0$ (check one row by
-hand); they differ by about $10^{-3}$ --- the free part the secant
-condition leaves open, filled differently. (The BFGS matrix in its home
-form is $\Bv_1 = \bigl[\begin{smallmatrix}6656/1927 & 3242/1927\\
-3242/1927 & 16549/7708\end{smallmatrix}\bigr]$.)
 
-\emph{Step 1.} $\mathbf g_1 = \mathbf A\xv_1 = (-11/47,\,55/188)$; note
-$\mathbf s_0^{\!\top}\mathbf g_1 = 0$, the mark of an exact line search.
-DFP: $\mathbf p_1 = -\mathbf H_1\mathbf g_1 = (187/865,\,-264/865)$,
-$\alpha_1 = 865/2068$. BFGS: $\mathbf p_1 = (7667/35344,\,-1353/4418)$,
-$\alpha_1 = 188/451$. The directions differ in length but not in
-direction, and both steps are the same,
-$\mathbf s_1 = (17/188,\,-6/47)$, so both land on
-$\xv_2 = (0, 0) = \xv^\ast$: \textbf{two steps for a two-variable
-quadratic} (quadratic termination). The steps are $\mathbf A$-conjugate,
-$\mathbf s_0^{\!\top}\mathbf A\mathbf s_1 = 0$, and after the second
-update both methods hold the exact inverse,
-$\mathbf H_2^{\mathrm{DFP}} = \mathbf H_2^{\mathrm{BFGS}} = \mathbf A^{-1}$,
-because each update keeps the old secant pairs (hereditary property:
-$\mathbf H_2\mathbf y_0 = \mathbf s_0$ and $\mathbf H_2\mathbf y_1 = \mathbf s_1$
-with $\mathbf y_j = \mathbf A\mathbf s_j$ determine $\mathbf A^{-1}$).
-That the two methods take the \emph{same} points under an exact line
-search is no accident of this example: it holds for the whole family of
-updates between them (Dixon's theorem; the source was not read for this
-section, and the example only shows it for DFP and BFGS).
-Every number above is reproduced in floating point to $10^{-12}$ by
-\code{test/sqp\_dfp\_bfgs\_check.cpp} (compile line in its header), which
-also checks that the inverse of the engine's direct form
+\emph{Why the picture stays a bowl.} A matrix is \emph{positive
+definite} when $\mathbf z^{\!\top}\Bv\mathbf z > 0$ for every direction
+$\mathbf z$: the model curves upward in every direction, so its minimum
+exists and the step it proposes goes downhill. Both updates keep this
+property whenever $\mathbf s^{\!\top}\mathbf y > 0$. Fletcher \& Powell
+prove it for \eqref{eq:dfp-H} in their Section~4 (p.~164): for any
+$\mathbf z$, $\mathbf z^{\!\top}\mathbf H_{+}\mathbf z$ is a non-negative
+bracket (by the Cauchy--Schwarz inequality) plus
+$(\mathbf s^{\!\top}\mathbf z)^2/\mathbf s^{\!\top}\mathbf y$, and the two
+cannot vanish together. Nocedal \& Wright give the same argument for
+BFGS (p.~141).
+
+\paragraph{(e) A worked example, by hand.}
+Minimise $f(\xv) = \tfrac12\xv^{\!\top}\mathbf A\xv$ with
+$\mathbf A = \bigl[\begin{smallmatrix}4&1\\1&3\end{smallmatrix}\bigr]$
+from $\xv_0 = (1,1)$, starting both methods from the identity,
+$\mathbf H_0 = \Bv_0 = \mathbf I$ (``no knowledge'': the first step is
+steepest descent). The gradient is $\mathbf g = \mathbf A\xv$; on a
+quadratic the best step length along a direction $\mathbf p$ is
+$\alpha = -\mathbf g^{\!\top}\mathbf p/\mathbf p^{\!\top}\mathbf A\mathbf p$
+(the exact line search). The answer is $\xv^\ast = \mathbf 0$, and the
+matrix both methods should learn is
+$\mathbf A^{-1} = \tfrac1{11}\bigl[\begin{smallmatrix}3&-1\\-1&4\end{smallmatrix}\bigr]
+= \bigl[\begin{smallmatrix}0.27273&-0.09091\\-0.09091&0.36364\end{smallmatrix}\bigr]$.
+
+\emph{Step 0 (identical for both).}
+\begin{enumerate}
+  \item $\mathbf g_0 = \mathbf A\xv_0 = (4+1,\;1+3) = (5, 4)$;
+        direction $\mathbf p_0 = -\mathbf H_0\mathbf g_0 = (-5,-4)$.
+  \item $\mathbf A\mathbf p_0 = (-24,-17)$;
+        $\mathbf p_0^{\!\top}\mathbf A\mathbf p_0 = 120 + 68 = 188$;
+        $-\mathbf g_0^{\!\top}\mathbf p_0 = 25 + 16 = 41$;
+        $\alpha_0 = 41/188 = 0.21809$.
+  \item $\mathbf s_0 = \alpha_0\mathbf p_0 = (-1.09043,\,-0.87234)$;
+        $\xv_1 = \xv_0 + \mathbf s_0 = (-0.09043,\,0.12766)$.
+  \item $\mathbf y_0 = \mathbf A\mathbf s_0 = (-5.23404,\,-3.70745)$
+        (on a quadratic the change of gradient is exactly
+        $\mathbf A\mathbf s$).
+  \item $\mathbf s_0^{\!\top}\mathbf y_0 = 5.70733 + 3.23416 = 8.94149 > 0$:
+        the curvature along the step is positive, the update may proceed.
+\end{enumerate}
+
+\emph{The DFP update \eqref{eq:dfp-H}.} With $\mathbf H_0 = \mathbf I$,
+$\mathbf H_0\mathbf y_0 = \mathbf y_0$ and
+$\mathbf y_0^{\!\top}\mathbf y_0 = 27.39520 + 13.74516 = 41.14036$.
+\[
+  \text{remove } \frac{\mathbf y_0\mathbf y_0^{\!\top}}{41.14036}
+   = \begin{bmatrix}0.66590&0.47168\\0.47168&0.33410\end{bmatrix},
+  \qquad
+  \text{add } \frac{\mathbf s_0\mathbf s_0^{\!\top}}{8.94149}
+   = \begin{bmatrix}0.13298&0.10638\\0.10638&0.08511\end{bmatrix},
+\]
+\[
+  \mathbf H_1^{\mathrm{DFP}} = \mathbf I - \text{remove} + \text{add}
+  = \begin{bmatrix} 0.46708 & -0.36529\\ -0.36529 & 0.75100\end{bmatrix}.
+\]
+\emph{The BFGS update} (the sandwich form on $\mathbf H$, $\rho = 1/8.94149$)
+gives
+$\mathbf H_1^{\mathrm{BFGS}} =
+\bigl[\begin{smallmatrix} 0.46823 & -0.36691\\ -0.36691 & 0.75328\end{smallmatrix}\bigr]$;
+in its own home form \eqref{eq:bfgs-dual}, with
+$\mathbf s_0^{\!\top}\Bv_0\mathbf s_0 = \mathbf s_0^{\!\top}\mathbf s_0 = 1.95001$,
+$\Bv_1 = \bigl[\begin{smallmatrix}3.45407 & 1.68241\\ 1.68241 & 2.14699\end{smallmatrix}\bigr]$
+(the true $\mathbf A$ is $\bigl[\begin{smallmatrix}4&1\\1&3\end{smallmatrix}\bigr]$:
+one step already moved the identity most of the way).
+Check by hand that both satisfy $\mathbf H_1\mathbf y_0 = \mathbf s_0$:
+first row of DFP, $0.46708\times(-5.23404) + (-0.36529)\times(-3.70745)
+= -2.44473 + 1.35431 = -1.09043$, the first component of $\mathbf s_0$.
+The two matrices agree along the measured direction and differ by about
+$10^{-3}$ elsewhere: that difference is the freedom the secant condition
+left open, filled by each rule its own way.
+
+\emph{Step 1.} $\mathbf g_1 = \mathbf A\xv_1 = (-0.23404,\,0.29255)$;
+$\mathbf s_0^{\!\top}\mathbf g_1 = 0$ (the new gradient is at right
+angles to the last step: the mark of an exact line search).
+DFP: $\mathbf p_1 = -\mathbf H_1\mathbf g_1 = (0.21618,\,-0.30520)$,
+$\alpha_1 = 865/2068 = 0.41828$. BFGS: $\mathbf p_1 = (0.21693,\,-0.30625)$,
+$\alpha_1 = 188/451 = 0.41685$. The two directions have different lengths
+but the same direction, so the exact line search gives both the same step
+$\mathbf s_1 = (0.09043,\,-0.12766)$ and both land on
+$\xv_2 = (0, 0) = \xv^\ast$: \textbf{two steps for two variables}
+(Fletcher \& Powell prove termination in $n$ steps on any quadratic,
+Section~5, pp.~164--165). After the second update both hold the exact
+$\mathbf A^{-1}$, because each update keeps the earlier secant pairs.
+That the two take the \emph{same points} under an exact line search is
+general: all the updates of the family between them generate the same
+iterates when every line search is exact, on any smooth function
+(\cite{NocedalWright}, p.~151). Every number above is reproduced to
+$10^{-12}$ by \code{test/sqp\_dfp\_bfgs\_check.cpp} (compile line in its
+header), which also checks that the inverse of the engine's form
 \eqref{eq:dfp-B} equals \eqref{eq:dfp-H} at both steps.
 
-\paragraph{Why BFGS, when the line search is not exact.}
-An optimiser never searches exactly: the engine's line search accepts
-the first $\alpha$ in $1, \tfrac12, \tfrac14, \ldots$ that decreases the
-merit function (§\ref{sec:sqp-bfgs} and the next subsection). Then
-$\mathbf s^{\!\top}\mathbf g_{+} \ne 0$, the iterates of the two methods
-separate, and their behaviour differs in one known way: when the matrix
-\emph{underestimates} the curvature ($\Bv$ too small, $\mathbf H$ too
-large) BFGS corrects it within a few steps, DFP can take very many.
-The reason is visible in \eqref{eq:bfgs-dual}: BFGS's subtractive term
-$\Bv\mathbf s\mathbf s^{\!\top}\Bv/\mathbf s^{\!\top}\Bv\mathbf s$
-removes the old curvature along $\mathbf s$ entirely, whatever it was,
-and puts back the measured $\mathbf y\mathbf y^{\!\top}/\mathbf s^{\!\top}\mathbf y$;
-DFP performs this clean replacement on $\mathbf H$ instead, so a too-large
-eigenvalue of $\mathbf H$ is only shrunk along $\mathbf H\mathbf y$, one
-direction per step. Powell \cite{Powell1986} analysed this on quadratics,
-and Byrd \& Nocedal \cite{ByrdNocedal1989} gave the self-correction
-property of BFGS through a function of the trace and determinant of
-$\Bv$ (neither paper read for this section: the claim is quoted, the
-measurement that follows is ours). In the engine, measured with
-\code{test/sqp\_dfp\_bfgs\_check.cpp} on the Rosenbrock function from
-$(-1.2, 1)$, no constraints: BFGS 35 iterations and 194 evaluations, DFP
-41 and 221, with the default forward differences (both stop at
-$(0.99701, 0.99402)$, where the $O(h)$ bias of the forward difference
-makes the differenced gradient vanish); with central differences BFGS
-37 iterations and 352 evaluations, DFP 62 and 575, both within
-$3\times10^{-7}$ of $(1,1)$.
+\paragraph{(f) Why BFGS is preferred.}
+\emph{In words.} An optimiser never searches a line exactly; it takes
+the first step that is good enough. Then the two methods walk different
+paths, and the difference that matters is this: if the picture of the
+curvature has gone wrong --- typically it believes the valley is much
+flatter in some direction than it is --- BFGS repairs it within a few
+steps, while DFP can stay wrong for many. Nocedal \& Wright state it so
+(p.~142): ``the BFGS formula has very effective self-correcting
+properties \ldots\ the Hessian approximation will tend to correct itself
+within a few steps. It is also known that the DFP method is less
+effective in correcting bad Hessian approximations; this property is
+believed to be the reason for its poorer practical performance'', and
+they add that BFGS's self-correction holds only with an adequate line
+search. One can see why in the formulas: BFGS's removed piece in
+\eqref{eq:bfgs-dual} deletes \emph{whatever} the old $\Bv$ said along
+the step and replaces it with the measurement; DFP does that clean
+replacement on $\mathbf H$, so a curvature that $\Bv$ underestimates
+is corrected only along one direction per step.
 
-\paragraph{The engine's DFP.}
-The convex QP \eqref{eq:sqp-qp} consumes $\Bv$, not its inverse, so the
-engine carries $\Bv$ under both options and applies DFP in its direct
-form \eqref{eq:dfp-B}, which is algebraically \eqref{eq:dfp-H} for
-$\mathbf H = \Bv^{-1}$ and needs no inversion. The curvature pair is the
-Lagrangian pair \eqref{eq:bfgs-sy}, and Powell's damping
-\eqref{eq:powell-theta} is applied \emph{unchanged}: $\mathbf y$ is
-replaced by $\mathbf r$, so $\mathbf s^{\!\top}\mathbf r \ge
-0.2\,\mathbf s^{\!\top}\Bv\mathbf s > 0$ and the DFP $\Bv_{+}$ stays
-positive definite by the argument above; the update is skipped under
-the same rule. Powell designed the damping for BFGS \cite{Powell1978};
-applying it to DFP is Choupo's choice, made so that the two options
-differ in the update and in nothing else. In code
-(\code{src/solver/SQP.cpp}, the update after the line search) the
-direct form is expanded with $\Bv$ symmetric as
+\emph{The theorem.} Byrd \& Nocedal \cite{ByrdNocedal1989} measure how
+bad a matrix is by $\psi(\Bv) = \operatorname{trace}(\Bv) -
+\ln\det(\Bv) = \sum_i(\lambda_i - \ln\lambda_i)$ over its eigenvalues
+$\lambda_i$ (eqs.~2.5--2.6, p.~728): each term is smallest at
+$\lambda_i = 1$, and $\psi$ grows when any eigenvalue is too large or
+too small. Their Theorem~2.1 (pp.~729--730) proves that for BFGS, from
+\emph{any} positive definite start, as long as the measured curvatures
+$\mathbf y^{\!\top}\mathbf s/\mathbf s^{\!\top}\mathbf s$ and
+$\mathbf y^{\!\top}\mathbf y/\mathbf y^{\!\top}\mathbf s$ stay bounded
+(conditions 2.10--2.11), any chosen fraction of the iterations (as close
+to all as one likes) are ``good'': their search directions are not
+nearly at right angles to the gradient and the matrix is well scaled
+along them (p.~731). They note that the result does not depend on how
+the steps were chosen and holds for the reduced gradient of the
+Lagrangian in constrained problems (p.~731). The paper states it for
+BFGS only; it does not treat DFP, and Nocedal \& Wright's notes record
+that the global convergence results extend to the family of updates
+between them \emph{except} DFP (p.~161).
+
+\emph{Measured in the engine} with \code{test/sqp\_dfp\_bfgs\_check.cpp},
+the Rosenbrock function from $(-1.2, 1)$, no constraints, the engine's
+backtracking line search:
+\begin{center}
+\begin{tabular}{lrrrr}
+ & \multicolumn{2}{c}{forward differences} & \multicolumn{2}{c}{central differences}\\
+ update & iterations & evaluations & iterations & evaluations\\\hline
+ BFGS & 35 & 194 & 37 & 352\\
+ DFP  & 41 & 221 & 62 & 575\\
+\end{tabular}
+\end{center}
+With forward differences both stop at $(0.99701, 0.99402)$, where the
+$O(h)$ error of the forward difference makes the differenced gradient
+vanish; with central differences both end within $3\times10^{-7}$ of
+$(1,1)$, and DFP needs 68\,\% more iterations to get there.
+
+\paragraph{(g) What the engine does, and how to see it.}
+The QP \eqref{eq:sqp-qp} uses $\Bv$, not its inverse, so the engine
+carries $\Bv$ under both options and applies DFP in the form
+\eqref{eq:dfp-B}, which needs no matrix inversion. The pair is the
+Lagrangian pair \eqref{eq:bfgs-sy}. Powell's damping
+\eqref{eq:powell-theta} is applied \emph{unchanged}: when the measured
+curvature $\mathbf s^{\!\top}\mathbf y$ is less than $0.2$ of what the
+current model predicts, $\mathbf y$ is blended with $\Bv\mathbf s$ until
+it reaches that fraction (Powell \cite{Powell1978}, eqs.~3.5--3.7,
+p.~149: ``the factor 0.2 was chosen empirically''), so the model stays a
+bowl; if even the blended pair has no curvature the update is skipped.
+Powell designed the damping for BFGS; applying it to DFP is Choupo's
+choice, so that the two options differ in the update and in nothing
+else. In code (\code{src/solver/SQP.cpp}, the update after the line
+search) \eqref{eq:dfp-B} is expanded, with $\Bv$ symmetric, as
 $\Bv_{+} = \Bv - \rho\,(\mathbf r\,(\Bv\mathbf s)^{\!\top} + \Bv\mathbf s\,\mathbf r^{\!\top})
  + (\rho^2\,\mathbf s^{\!\top}\Bv\mathbf s + \rho)\,\mathbf r\mathbf r^{\!\top}$,
-$\rho = 1/\mathbf s^{\!\top}\mathbf r$. The run announces the choice
-once (\code{[hessian update] DFP}), the method line reads
-\code{damped-DFP}, the iteration table's header carries
-\code{[B update: DFP]}, and a skipped update is noted as
-\code{DFP skipped}. With \code{hessianUpdate bfgs;} or no word at all
-the run is today's, bit for bit.
+$\rho = 1/\mathbf s^{\!\top}\mathbf r$, $\mathbf r$ the damped
+$\mathbf y$. In the log: the run announces the choice once
+(\code{[hessian update] DFP}), the method line reads \code{damped-DFP},
+the iteration table's header carries \code{[B update: DFP]}, its
+\code{theta} column is the damping factor of each step ($1$ = no
+damping), and a skipped update is noted as \code{DFP skipped}. With
+\code{hessianUpdate bfgs;} or no word at all the run is the default,
+bit for bit.
+
+\paragraph{(h) Why the process cases show no difference --- itself a
+lesson.}
+optim16 runs optim04's reverse-osmosis problem (two variables: feed
+pressure and module count). Both updates take 2 iterations and 25
+simulations to the same optimum; only the second iteration's damping
+factor and gradient norm differ in the fourth digit. The reason is the
+active set: the pressure sits on its lower bound and the calcite
+saturation limit is active, so the constraints, not the curvature, fix
+both variables. We measured every shipped smooth optimisation tutorial
+under both updates (2026-12-08) and found the same everywhere:
+optim05 (4 iterations, 43 simulations, both; the reactor volume on its
+bound), optim01 and optim02 switched to SQP (2 and 6 iterations,
+identical rows), optim10's problem under SQP (as optim16). In optim02
+the reactor volume is free and the heater duty sits on its bound; the
+six rows are identical to the printed digits. That is not luck. With
+only one free direction $\mathbf s = (s_1, 0)$, the curvature that
+matters is the single number $B_{11}$, and both formulas give the
+one-variable secant of (b): BFGS
+$B_{11}^{+} = B_{11} - B_{11}^2 s_1^2/(B_{11}s_1^2) + y_1^2/(s_1y_1) = y_1/s_1$,
+and in DFP \eqref{eq:dfp-B} the factor $(1 - \rho\,y_1 s_1) = 0$ removes
+the old matrix, leaving $\rho\,y_1^2 = y_1/s_1$. The two updates differ
+only when \emph{two or more} variables are free at once and curvature,
+not a bound, decides where the optimum is.
 
 \subsection{The $\ell_1$ merit function and the Armijo line search}
 
@@ -44140,7 +44260,7 @@ line-search SQP (Ch.~18: damped-BFGS, $\ell_1$ merit, merit directional
 derivative eq.~18.29) and for the inner active-set convex-QP solver
 (Sec.~16.5, Algorithm~16.3; the equality-constrained KKT system eq.~16.4).
 The method is implemented from scratch in \code{solver::sqp} and
-\code{solver::activeSetQP}; this is not a port of any code.
+\code{solver::activeSetQP}; this is not a port of any code. For sec:sqp-dfp-bfgs, Chapter~6 (Quasi-Newton Methods, pp.~135--163) was read: the secant equation and curvature condition, eqs.~6.5--6.8, p.~137; the least-change problems and the weighted norm, eqs.~6.9--6.12, p.~138; DFP, eqs.~6.13--6.15, p.~139; BFGS, eqs.~6.16--6.19, pp.~139--140; positive definiteness of the BFGS update, p.~141; self-correction and duality, p.~142; identical iterates of the Broyden class under exact line searches, p.~151; the notes on convergence, p.~161.
 
 \bibitem{Powell1978} Powell, M. J. D., ``A fast algorithm for nonlinearly
 constrained optimization calculations'', in \emph{Numerical Analysis}
@@ -44150,21 +44270,20 @@ $\theta$ blend toward $\Bv\mathbf s$) that keeps the SQP Hessian
 approximation positive definite even when the Lagrangian curvature is
 indefinite.
 
-\bibitem{Davidon1959} Davidon, W. C., ``Variable metric method for minimization'', Argonne National Laboratory report ANL-5990 (1959); reprinted in SIAM J. Optim. 1 (1991) 1--17. Not read for sec:sqp-dfp-bfgs; bibliographic details not checked against the paper.
+\bibitem{Davidon1959} Davidon, W. C., ``Variable metric method for minimization'', SIAM J. Optim. 1 (1991) 1--17; the Argonne National Laboratory Research and Development Report ANL-5990 of May 1959 (revised November 1959), published with a belated preface (p.~1). Read for sec:sqp-dfp-bfgs: title page and preface (pp.~1--2), for the history only.
 
-\bibitem{FletcherPowell1963} Fletcher, R., \& Powell, M. J. D., ``A rapidly convergent descent method for minimization'', Comput. J. 6 (1963) 163--168. Not read for sec:sqp-dfp-bfgs; bibliographic details not checked against the paper.
+\bibitem{FletcherPowell1963} Fletcher, R., \& Powell, M. J. D., ``A rapidly convergent descent method for minimization'', Comput. J. 6 (1963) 163--168. Read for sec:sqp-dfp-bfgs: the iteration and the update of $\mathbf H$, eq.~(7), p.~164; positive definiteness, Section~4, p.~164; termination in $n$ steps on a quadratic, Section~5, pp.~164--165.
 
-\bibitem{Broyden1970} Broyden, C. G., ``The convergence of a class of double-rank minimization algorithms'', J. Inst. Math. Appl. 6 (1970) 76--90. Not read for sec:sqp-dfp-bfgs; bibliographic details not checked against the paper.
+\bibitem{Broyden1970} Broyden, C. G., ``The convergence of a class of double-rank minimization algorithms 1. General considerations'', J. Inst. Maths Applics 6 (1970) 76--90. Checked for sec:sqp-dfp-bfgs: title page (p.~76); cited as one of the four origins of BFGS, no equation of it is used.
 
-\bibitem{Fletcher1970} Fletcher, R., ``A new approach to variable metric algorithms'', Comput. J. 13 (1970) 317--322. Not read for sec:sqp-dfp-bfgs; bibliographic details not checked against the paper.
+\bibitem{Fletcher1970} Fletcher, R., ``A new approach to variable metric algorithms'', Comput. J. 13 (1970) 317--322. Checked for sec:sqp-dfp-bfgs: p.~317 (page image), where eq.~(1) restates the DFP update of $\mathbf H$; cited as one of the four origins of BFGS.
 
-\bibitem{Goldfarb1970} Goldfarb, D., ``A family of variable-metric methods derived by variational means'', Math. Comp. 24 (1970) 23--26. Not read for sec:sqp-dfp-bfgs; bibliographic details not checked against the paper.
+\bibitem{Goldfarb1970} Goldfarb, D., ``A family of variable-metric methods derived by variational means'', Math. Comp. 24 (1970) 23--26. Checked for sec:sqp-dfp-bfgs: title page and abstract (p.~23: a rank-two update derived by a least-change (variational) argument that, like DFP, keeps the matrix positive definite); cited as one of the four origins of BFGS.
 
-\bibitem{Shanno1970} Shanno, D. F., ``Conditioning of quasi-Newton methods for function minimization'', Math. Comp. 24 (1970) 647--656. Not read for sec:sqp-dfp-bfgs; bibliographic details not checked against the paper.
+\bibitem{Shanno1970} Shanno, D. F., ``Conditioning of quasi-Newton methods for function minimization'', Math. Comp. 24 (1970) 647--656. Checked for sec:sqp-dfp-bfgs: title page and abstract (p.~647); cited as one of the four origins of BFGS.
 
-\bibitem{Powell1986} Powell, M. J. D., ``How bad are the BFGS and DFP methods when the objective function is quadratic?'', Math. Program. 34 (1986) 34--47. Not read for sec:sqp-dfp-bfgs; bibliographic details not checked against the paper.
 
-\bibitem{ByrdNocedal1989} Byrd, R. H., \& Nocedal, J., ``A tool for the analysis of quasi-Newton methods with application to unconstrained minimization'', SIAM J. Numer. Anal. 26 (1989) 727--739. Not read for sec:sqp-dfp-bfgs; bibliographic details not checked against the paper.
+\bibitem{ByrdNocedal1989} Byrd, R. H., \& Nocedal, J., ``A tool for the analysis of quasi-Newton methods with application to unconstrained minimization'', SIAM J. Numer. Anal. 26 (1989) 727--739. Read for sec:sqp-dfp-bfgs: the BFGS formula eq.~(1.4), p.~727; the measure $\psi$, eqs.~(2.5)--(2.6), p.~728; Theorem~2.1, pp.~729--730, and its discussion, p.~731.
 
 \bibitem{ShiXuanOztoprakNocedal2021} Shi, H.-J. M., Xuan, M. Q.,
 Oztoprak, F., \& Nocedal, J., ``On the numerical performance of

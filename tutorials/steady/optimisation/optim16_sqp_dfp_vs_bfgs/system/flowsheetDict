@@ -7,6 +7,13 @@
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
 /*---------------------------------------------------------------------------*\
+  optim16_sqp_dfp_vs_bfgs  --  DFP against BFGS on a process problem, and why
+  they agree here.  The flowsheet below is optim04's, unchanged; only
+  system/outerDict changes (`hessianUpdate dfp;`).  Its header carries the
+  measured table and the lesson: the active set fixes both variables, and
+  with at most one free direction both updates reduce to the secant
+  (Theory Guide sec:sqp-dfp-bfgs (h)).  optim04's own description follows.
+
   optim04_membrane_recovery_scaling  --  HOW HARD can we push recovery before
                                           the membrane scales?
 
