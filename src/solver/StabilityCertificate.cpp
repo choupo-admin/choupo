@@ -108,8 +108,10 @@ public:
         model_.lnGammaInterval(T_, c, lgc, ec);
         Dc = natural(c, ec);
         if (!centred_) return true;
+        bool face = false;
         for (std::size_t i = 0; i < n; ++i)
-            if (!(y[i].lo > 0.0)) return true;     // touches a face: first order
+            if (!(y[i].lo > 0.0)) face = true;
+        if (face) return partialCentred(b, y, lg, c, lb);
 
         //  Mean-value form on the simplex about c.
         std::vector<Interval> g(n);
@@ -122,13 +124,79 @@ public:
     }
 
 private:
-    //  Natural extension of D: sum_i ( y_i ln y_i + y_i (e_i - h_i) ).
+    //  A box that touches a face y_i = 0 (the set F, free coordinates only):
+    //  the gradient has ln y_i = -infinity there, so the centred form cannot
+    //  run in those directions.  It runs in the OTHER free coordinates v
+    //  (those with y_j.lo > 0), about their centres c_v, with the F
+    //  coordinates u left as intervals:
+    //      D(u, v) = D(u, c_v) + sum_{j in v} dD/dy_j (u, xi) (v_j - c_j),
+    //      dD/dy_j = g_j - g_n  (enclosed over the whole box, finite because
+    //      y_j and y_n are bounded away from 0),
+    //  the segment from (u, v) to (u, c_v) lies in the box and, since
+    //  y_n.lo > 0 (the box is inside the simplex whatever v), in the simplex.
+    //  D(u, c_v) is a function of u alone (y_n = 1 - sum u - sum c_v), bounded
+    //  by the natural extension, whose width is that of the F edges only.
+    //  Requires y_n.lo > 0; otherwise nothing is added.
+    bool partialCentred(const std::vector<Interval>& b, const std::vector<Interval>& y,
+                        const std::vector<Interval>& lg,
+                        const std::vector<Interval>& /*c*/, double& lb) const
+    {
+        const std::size_t n = n_;
+        if (!(y[n - 1].lo > 0.0)) return true;
+        std::vector<Interval> yp(n);
+        Interval sp(0.0);
+        for (std::size_t i = 0; i + 1 < n; ++i)
+        {
+            if (y[i].lo > 0.0) yp[i] = Interval(0.5 * (b[i].lo + b[i].hi));
+            else               yp[i] = y[i];
+            sp = sp + yp[i];
+        }
+        yp[n - 1] = Interval(1.0) - sp;
+        if (!(yp[n - 1].lo > 0.0)) return true;
+        std::vector<Interval> lgp, ep;
+        model_.lnGammaInterval(T_, yp, lgp, ep);
+        Interval mv = natural(yp, ep);
+        const Interval gn = ilog(y[n - 1]) + lg[n - 1] - h_[n - 1];
+        for (std::size_t i = 0; i + 1 < n; ++i)
+        {
+            if (!(y[i].lo > 0.0)) continue;
+            const Interval gi = ilog(y[i]) + lg[i] - h_[i];
+            mv = mv + (gi - gn) * (b[i] - yp[i]);
+        }
+        if (mv.lo > lb) lb = mv.lo;
+        return true;
+    }
+
+    //  Natural extension of D: sum_i ( y_i ln y_i + y_i a_i ),  a_i = e_i - h_i.
+    //  Each term is enclosed AS ONE function of y_i, not as a sum of the range
+    //  of y ln y and the range of y a: for a >= a_lo and y >= 0 the term is at
+    //  least f(y) = y ln y + a_lo y, convex with its minimum at exp(-1 - a_lo),
+    //  and at most its larger end value with a_hi.  (The sum of two ranges
+    //  charges the 1.2e-2 that y ln y spans on [0, 2e-3] to a bound whose
+    //  true range there is a fraction of that.)
     Interval natural(const std::vector<Interval>& y, const std::vector<Interval>& e) const
     {
         Interval d(0.0);
         for (std::size_t i = 0; i < n_; ++i)
-            d = d + iylny(y[i]) + y[i] * (e[i] - h_[i]);
+            d = d + term(y[i], e[i] - h_[i]);
         return d;
+    }
+
+    static Interval term(const Interval& y, const Interval& a)
+    {
+        const Interval loose = iylny(y) + y * a;
+        if (!(std::isfinite(a.lo) && std::isfinite(a.hi) && y.lo >= 0.0)) return loose;
+        auto f = [](double yv, double av) -> Interval
+        {
+            if (yv <= 0.0) return Interval(0.0);
+            return Interval(yv) * (ilog(Interval(yv)) + Interval(av));
+        };
+        double lo = std::min(f(y.lo, a.lo).lo, f(y.hi, a.lo).lo);
+        const double hi = std::max(f(y.lo, a.hi).hi, f(y.hi, a.hi).hi);
+        const Interval ys = intersect(iexp(Interval(-1.0) - Interval(a.lo)), y);
+        if (ys.lo <= ys.hi)
+            lo = std::min(lo, (iylny(ys) + ys * Interval(a.lo)).lo);
+        return Interval(std::max(lo, loose.lo), std::min(hi, loose.hi));
     }
 
     const ActivityModel& model_;
@@ -137,6 +205,78 @@ private:
     bool centred_;
     std::vector<Interval> h_;
 };
+
+//  The model with its components reordered, so that the certifier's DEPENDENT
+//  component (the last, y_n = 1 - sum of the others) is the feed's largest.
+//  The centred form needs g_n = ln y_n + ln gamma_n - h_n over the box, and
+//  y_n carries the sum of every edge's width: relative to a minor component
+//  that width is what the first-order bound pays for (C655: butanol at 0.008
+//  as the dependent one made rad g_n 1.1; water at 0.97 makes it 0.01).
+//  perm[k] = the model's index of position k.  The model is not copied.
+class PermutedActivityModel : public ActivityModel
+{
+public:
+    PermutedActivityModel(const ActivityModel& full, std::vector<std::size_t> perm)
+    : full_(full), perm_(std::move(perm)), name_(full.modelName()) {}
+
+    std::size_t n() const override { return perm_.size(); }
+
+    sVector gamma(scalar T, const sVector& x) const override
+    {
+        sVector xf(x.size());
+        for (std::size_t k = 0; k < perm_.size(); ++k) xf[perm_[k]] = x[k];
+        const sVector g = full_.gamma(T, xf);
+        sVector r(x.size());
+        for (std::size_t k = 0; k < perm_.size(); ++k) r[k] = g[perm_[k]];
+        return r;
+    }
+
+    const std::string& modelName() const override { return name_; }
+
+    std::string notCertifiableReason() const override
+    {
+        return full_.notCertifiableReason();
+    }
+
+    void lnGammaInterval(scalar T, const std::vector<Interval>& x,
+                         std::vector<Interval>& lnGamma,
+                         std::vector<Interval>& excessPart) const override
+    {
+        std::vector<Interval> xf(x.size());
+        for (std::size_t k = 0; k < perm_.size(); ++k) xf[perm_[k]] = x[k];
+        std::vector<Interval> lg, ex;
+        full_.lnGammaInterval(T, xf, lg, ex);
+        lnGamma.resize(x.size());
+        excessPart.resize(x.size());
+        for (std::size_t k = 0; k < perm_.size(); ++k)
+        {
+            lnGamma[k]    = lg[perm_[k]];
+            excessPart[k] = ex[perm_[k]];
+        }
+    }
+
+private:
+    const ActivityModel& full_;
+    std::vector<std::size_t> perm_;
+    std::string name_;
+};
+
+//  The order of the certifier: the feed's largest component last.
+std::vector<std::size_t> dependentLast(const sVector& z)
+{
+    std::size_t dep = 0;
+    for (std::size_t i = 1; i < z.size(); ++i)
+        if (z[i] > z[dep]) dep = i;
+    //  The model's own last component stays dependent unless it is clearly
+    //  minor (under half the largest): then the order of the boxes, and the
+    //  composition an UNSTABLE answer exhibits, are those of the caller's.
+    if (z.back() >= 0.5 * z[dep]) dep = z.size() - 1;
+    std::vector<std::size_t> perm;
+    for (std::size_t i = 0; i < z.size(); ++i)
+        if (i != dep) perm.push_back(i);
+    perm.push_back(dep);
+    return perm;
+}
 
 //  "" when the feed can be certified; otherwise why not.
 std::string feedRefusal(const ActivityModel& model, const sVector& z)
@@ -245,7 +385,11 @@ StabilityCertificate certifyLiquidStability(
     }
 
     const std::size_t n = z.size();
-    const Bounder B(model, T, z, opt.centredForm);
+    const std::vector<std::size_t> perm = dependentLast(z);
+    const PermutedActivityModel pmodel(model, perm);
+    sVector zp(n);
+    for (std::size_t k = 0; k < n; ++k) zp[k] = z[perm[k]];
+    const Bounder B(pmodel, T, zp, opt.centredForm);
     //  D >= thr proves tm >= -eps: thr is -ln(1 + eps) rounded UP.  D < thrDn
     //  at a point shows tm < -eps there: thrDn is the same number rounded DOWN.
     const double l = -std::log1p(opt.eps);
@@ -269,7 +413,8 @@ StabilityCertificate certifyLiquidStability(
         if (Dc.hi < thrDn)
         {
             r.verdict = StabilityVerdict::Unstable;
-            r.point = mid;
+            r.point.assign(n, 0.0);
+            for (std::size_t k = 0; k < n; ++k) r.point[perm[k]] = mid[k];
             r.DLower = Dc.lo; r.DUpper = Dc.hi;
             //  tm at the best scale s = exp(-D): 1 - exp(-D), enclosed.
             const Interval tm = Interval(1.0) - iexp(-Dc);
@@ -304,10 +449,27 @@ bool stabilityBoxBound(const ActivityModel& model, scalar T, const sVector& z,
 {
     const std::string why = model.notCertifiableReason();
     if (!why.empty()) throw std::runtime_error("stabilityBoxBound: " + why);
-    const Bounder B(model, T, z, centredForm);
+    //  The box is given on the first n-1 components of the MODEL's order;
+    //  the certifier works with the feed's largest component dependent, so
+    //  the box is re-expressed on that order: the component that was the
+    //  dependent one gets the interval 1 - sum of the others (a superset of
+    //  the box-and-simplex, hence a bound that holds on the original set).
+    const std::size_t n = z.size();
+    const std::vector<std::size_t> perm = dependentLast(z);
+    const PermutedActivityModel pmodel(model, perm);
+    sVector zp(n);
+    for (std::size_t k = 0; k < n; ++k) zp[k] = z[perm[k]];
+    std::vector<Interval> full(n);
+    Interval s(0.0);
+    for (std::size_t i = 0; i + 1 < n; ++i) { full[i] = box[i]; s = s + box[i]; }
+    full[n - 1] = Interval(1.0) - s;
+    if (full[n - 1].lo < 0.0) full[n - 1].lo = 0.0;
+    std::vector<Interval> bp(n - 1);
+    for (std::size_t k = 0; k + 1 < n; ++k) bp[k] = full[perm[k]];
+    const Bounder B(pmodel, T, zp, centredForm);
     Interval Dc;
     sVector mid;
-    return B.bound(box, lowerBound, Dc, mid);
+    return B.bound(bp, lowerBound, Dc, mid);
 }
 
 } // namespace Choupo::solver
