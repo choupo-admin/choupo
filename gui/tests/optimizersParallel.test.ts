@@ -110,7 +110,7 @@ describe("the records quoted from the case headers", () => {
     const mean = (k: "none" | "speculative" | "quadratic") => SEARCH_RECORD.seeds.reduce((s, x) => s + x[k][0], 0) / 4;
     //  the header prints the means to one decimal; 136.25 is printed 136.3
     for (const k of ["none", "speculative", "quadratic"] as const) expect(Math.abs(mean(k) - SEARCH_RECORD.mean[k]), k).toBeLessThan(0.06);
-    expect(100 * (SEARCH_RECORD.seeds[3]!.quadratic[1] / SEARCH_RECORD.optim06 - 1)).toBeCloseTo(0.18, 2);
+    expect(100 * (SEARCH_RECORD.seeds[3]!.quadratic[1] * 1e-6 / SEARCH_RECORD.optim06)).toBeCloseTo(0.18, 2);
     for (const s of SEARCH_RECORD.seeds) expect(s.quadratic[0], `seed ${s.seed}`).toBeLessThan(s.none[0]);
   });
   it("optim14's rows: the objective in the engine's counting is the paper's plus one, and the relaxed value lies above the best column", () => {
@@ -127,7 +127,7 @@ describe("the engine's logs", () => {
     const L = parseMadsSearchLog(witnessOutput(CASES + "optim12_mads_search", "log.choupoSolve"));
     expect(L.status).toBe("converged");
     expect(L.simulations).toBe(SEARCH_RECORD.seeds[0]!.quadratic[0]);
-    expect(L.best!).toBeCloseTo(SEARCH_RECORD.seeds[0]!.quadratic[1], 5);
+    expect(L.best!).toBeCloseTo(SEARCH_RECORD.optim06 + SEARCH_RECORD.seeds[0]!.quadratic[1] * 1e-6, 5);
     expect(L.nStages).toBe(14);
     expect(L.searchPoints!).toBeGreaterThan(0);
     expect(L.searchWins!).toBeLessThanOrEqual(L.searchPoints!);

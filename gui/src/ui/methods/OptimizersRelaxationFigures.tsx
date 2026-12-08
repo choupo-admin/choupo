@@ -175,7 +175,7 @@ export function RelaxationFigure(): JSX.Element {
   const nLo = 11.5, nHi = 15.5, cLo = 1050, cHi = 2000;
   const sx = (n: number): number => X0 + ((n - nLo) / (nHi - nLo)) * (X1 - X0);
   const sy = (c: number): number => Y0 - ((c - cLo) / (cHi - cLo)) * (Y0 - Y1);
-  const P: [number, number][] = [[12, 1891.28], [13, 1418.2], [14, 1179.085]];
+  const P: [number, number][] = [[12, 1891.28], [13, 1418.2], [14, 1179]];
   const lag = (n: number): number => P.reduce((s, [ni, ci], i) => s + ci * P.reduce((p, [nj], j) => (i === j ? p : p * (n - nj) / (ni - nj)), 1), 0);
   const path = Array.from({ length: 36 }, (_, i) => 11.7 + (i * (14.3 - 11.7)) / 35).map((n, i) => `${i === 0 ? "M" : "L"}${sx(n).toFixed(1)},${sy(lag(n)).toFixed(1)}`).join(" ");
   const nStar = activeStages(14, [0.5, 0.5]);
@@ -300,22 +300,22 @@ export function SearchCard(): JSX.Element {
           )}
         </Box>
         <Box>
-          <OriginMark of="reference" note="the table of the header of optim12_mads_search, seeds 0 to 3 of the direction offset, same tolerance and budget; V_strip in kmol/s" />
+          <OriginMark of="reference" note="the table of the header of optim12_mads_search, seeds 0 to 3 of the direction offset, same tolerance and budget; final V_strip as a percentage above optim06's enumerated optimum" />
           <Box data-pan-x="" style={{ overflowX: "auto" }}>
             <Table withTableBorder withColumnBorders fz="xs" verticalSpacing={3} data-orf-search-record="">
               <Table.Thead><Table.Tr><Table.Th>seed</Table.Th><Table.Th>no search</Table.Th><Table.Th>speculative</Table.Th><Table.Th>quadratic</Table.Th></Table.Tr></Table.Thead>
               <Table.Tbody>
                 {SEARCH_RECORD.seeds.map((s) => (
                   <Table.Tr key={s.seed}><Table.Td>{s.seed}</Table.Td>
-                    {[s.none, s.speculative, s.quadratic].map((c, i) => <Table.Td key={i}>{c[0]} sims, {c[1].toFixed(6)}</Table.Td>)}</Table.Tr>
+                    {[s.none, s.speculative, s.quadratic].map((c, i) => <Table.Td key={i}>{c[0]} sims, +{(100 * c[1] * 1e-6 / SEARCH_RECORD.optim06).toFixed(2)} %</Table.Td>)}</Table.Tr>
                 ))}
                 <Table.Tr><Table.Td>mean simulations</Table.Td><Table.Td>{SEARCH_RECORD.mean.none}</Table.Td><Table.Td>{SEARCH_RECORD.mean.speculative}</Table.Td><Table.Td>{SEARCH_RECORD.mean.quadratic}</Table.Td></Table.Tr>
               </Table.Tbody>
             </Table>
           </Box>
           <Text size="sm" mt={4}>
-            Read honestly: the quadratic search used fewer simulations at every seed (87 to 107 against 126 to 173), and the price is where it stops.  At seed 3 it ends at 0.034852, 0.18 % above
-            optim06's enumerated optimum of {SEARCH_RECORD.optim06.toFixed(6)}, the worst answer of the twelve.  The poll-size tolerance, not the model, decides where a run stops, so a shorter run is a coarser one.
+            Read honestly: the quadratic search used fewer simulations at every seed (87 to 107 against 126 to 173), and the price is where it stops.  At seed 3 it ends 0.18 % above
+            optim06's enumerated optimum, the worst answer of the twelve.  The poll-size tolerance, not the model, decides where a run stops, so a shorter run is a coarser one.
             On the two analytic problems of the engine's self-check the same search needed more simulations than none (728 against 580, 239 against 145).  Four seeds of one problem are not a rule.
             The one-variable model of the worked example has curvature {q.h.toFixed(1)}, positive, so its minimiser is a minimum.
           </Text>

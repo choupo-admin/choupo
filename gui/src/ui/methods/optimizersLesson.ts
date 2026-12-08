@@ -888,11 +888,12 @@ export const PARALLEL_RECORD = {
 /** optim12's search table, as its outerDict header prints it: simulations and the final V_strip (kmol/s) by seed. */
 export const SEARCH_RECORD = {
   file: "tutorials/steady/optimisation/optim12_mads_search/system/outerDict",
+  /** [simulations, final V_strip above optim06's optimum, in 1e-6 kmol/s] as the header prints them */
   seeds: [
-    { seed: 0, none: [126, 0.034821], speculative: [108, 0.034821], quadratic: [101, 0.034791] },
-    { seed: 1, none: [146, 0.034801], speculative: [119, 0.034821], quadratic: [95, 0.034818] },
-    { seed: 2, none: [149, 0.034794], speculative: [132, 0.034794], quadratic: [107, 0.034801] },
-    { seed: 3, none: [173, 0.034791], speculative: [186, 0.034791], quadratic: [87, 0.034852] },
+    { seed: 0, none: [126, 31], speculative: [108, 31], quadratic: [101, 1] },
+    { seed: 1, none: [146, 11], speculative: [119, 31], quadratic: [95, 28] },
+    { seed: 2, none: [149, 4], speculative: [132, 4], quadratic: [107, 11] },
+    { seed: 3, none: [173, 1], speculative: [186, 1], quadratic: [87, 62] },
   ],
   mean: { none: 148.5, speculative: 136.3, quadratic: 97.5 },
   optim06: 0.034790,
@@ -905,7 +906,7 @@ export const MT1_RECORD = {
     { what: "relaxed NLP, objective", paper: "18.647 (fractional)", at100: "39.058 (iteration limit)", at300: "39.791 (iteration limit)" },
     { what: "best design, active stages", paper: "30", at100: "36", at300: "36" },
     { what: "feeds, from the bottom", paper: "12, 19", at100: "13, 19", at300: "13, 20" },
-    { what: "reflux ratio r", paper: "1.646", at100: "1.3245", at300: "1.3141" },
+    { what: "reflux ratio r", paper: "1.646", at100: "1.32", at300: "1.31" },
     { what: "objective in the paper's form (r + trays)", paper: "30.646", at100: "36.324", at300: "36.314" },
     { what: "distillate, kmol/h", paper: "34.97", at100: "34.970", at300: "34.970" },
   ],
