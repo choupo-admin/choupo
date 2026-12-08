@@ -28706,7 +28706,176 @@ Both duties carry the subcooling: the condenser removes it, the reboiler
 supplies it.  On the industrial C$_4$ splitter of
 \code{column14\_klemola\_c4\_splitter} the reflux returns 26~K cold,
 $\varphi = 0.22$, and the reboiler duty moves from 8.09 to 9.77~MW against
-a measured 10.24~MW.
+a measured 10.24~MW.  Under \code{model fullMESH} the same key needs no
+$\varphi$ loop: the reflux enters stage~1's energy balance at $T_R$ and the
+Newton finds the internal reflux itself
+(Section~\ref{sec:fullmesh-subcooled-reflux}).
+
+\subsection{Subcooled reflux inside the full MESH}\label{sec:fullmesh-subcooled-reflux}
+
+\paragraph{The physical picture first.}  A total condenser turns the whole
+top vapour into liquid and drops it into a drum; a pump sends part of it back
+to the top tray (the \emph{reflux}) and the rest leaves as the distillate.
+Nothing in that hardware stops at the bubble point.  The condenser is sized
+for the hottest day, so on an ordinary day its coolant (cooling water or air)
+takes the condensate below saturation; the drum and its lines lose heat to the
+surroundings; and the reflux pump wants a liquid below its bubble point at its
+suction, because a liquid at saturation flashes into vapour where the pressure
+dips at the impeller's eye (the margin a pump needs against that is its
+\emph{net positive suction head}, NPSH).  The reflux therefore usually comes
+back \emph{subcooled}: colder than the bubble point of its own composition at
+the column pressure.  The measured industrial C$_4$ splitter of Klemola and
+Ilme returned its reflux at 18.5\,$^\circ$C (291.65~K) from a drum at
+658.6~kPa \cite[Table~2, p.~4580]{Klemola1996}; the engine prices that
+distillate's bubble point at 318.05~K, so the reflux is 26.40~K subcooled
+(\file{column14\_klemola\_c4\_splitter}).
+
+\paragraph{What the cold reflux does on the top tray.}  Call $R$ the
+\emph{external} reflux ratio (reflux over distillate, the number the two flow
+meters give), $D$ the distillate flow, $T_R$ the declared reflux temperature
+(\code{refluxTemperature}), $\yv_1$ the vapour leaving stage~1 (the top
+tray), $\yv_D$ the same composition normalised (it is the condensate's and
+the distillate's composition), $T_{\text{bub}}$ the bubble point of $\yv_D$
+at the column pressure, and $h_L$, $h_V$ the molar enthalpies of a liquid and
+a vapour on the column's one enthalpy surface.  A liquid at $T_R <
+T_{\text{bub}}$ arriving on a tray at $T_1 \approx T_{\text{bub}}$ must be
+heated to the tray's temperature, and the only heat on the tray is the
+latent heat of the vapour rising through it.  Some of that vapour condenses.
+So the liquid that leaves stage~1 downwards, the \emph{internal} reflux $L_1$,
+is larger than the external one: $L_1 > R\,D$.  The vapour that reaches the
+condenser is not changed by this: it is still $(R+1)\,D$, because the
+condenser returns $R\,D$ and sends $D$ out.
+
+\paragraph{Stage~1's energy row, as implemented.}  The full MESH carries, on
+every stage, the liquid composition, the temperature and the two flows $V_j$,
+$L_j$ as unknowns, and writes for each stage a component balance per
+component, a summation row, a total balance and an energy balance.  With
+\code{refluxTemperature} declared, stage~1's energy balance reads
+\begin{equation}
+  R\,D\;h_L(\yv_D, T_R) \;+\; V_2\,h_V(\yv_2, T_2)
+  \;-\; L_1\,h_L(\xv_1, T_1) \;-\; V_1\,h_V(\yv_1, T_1) \;=\; 0,
+  \qquad V_1 = (R+1)\,D ,
+  \label{eq:fullmesh-subcooled-stage1}
+\end{equation}
+(\file{ColumnResidual.cpp:519-528} for the energy row, \file{:471} for the
+total-condenser row $V_1 = (R+1)D$; the reflux enthalpy has one home,
+\code{refluxEnthalpy} in \file{ColumnEnthalpy.cpp}).  The first term is the
+cold reflux entering; the second the vapour rising from stage~2; the third and
+fourth what leaves.  Without the key the first term is priced at the bubble
+point of $\yv_D$, recomputed on every residual; with it $T_R$ is a constant,
+so the row is cheaper and has no inner bubble-point solve.  The row is linear
+in $L_1$ with the non-zero coefficient $h_L(\xv_1,T_1)$, so $L_1$ is simply
+the unknown this row determines: the Newton solves it together with every
+other unknown, and there is \emph{no outer loop}.
+
+Compare Wang--Henke (Section~\ref{sec:subcooled-reflux}).  There the stages
+have no energy rows (constant molar overflow), so the internal reflux must be
+\emph{given} to the column as $R\,(1+\varphi)$ with $\varphi$ of
+Eq.~\eqref{eq:subcooled-reflux} read from the converged top; $\varphi$ moves
+the top, so the column is solved again until $\varphi$ settles
+(\file{ColumnWangHenke.cpp:649-685}, at most 12 passes).  On column14 that is
+three column solves: saturated reflux, then $\varphi = 0.21862$, then
+$0.21855$, which settles.  Both routes describe the same physics.  They do not
+give the same number to the last figure, because Wang--Henke's $\varphi$ is
+the ratio of two enthalpy differences of the overhead, while
+Eq.~\eqref{eq:fullmesh-subcooled-stage1} balances the real enthalpies of the
+streams on stage~1: on column14 Wang--Henke's internal-to-external ratio is
+$1.21855$, the full MESH's $L_1/(R\,D) = 1.22222$.
+
+\paragraph{A worked number.}  On column14 $R = 11.440296$ and
+$D = 0.039451$~kmol/s, so $R\,D = 0.45133$~kmol/s comes back from the drum and
+the full MESH returns $L_1 = 1.22222 \times 0.45133 = 0.55163$~kmol/s from
+stage~1: about $0.100$~kmol/s of vapour condenses on the top tray to bring the
+cold reflux to its temperature.
+
+\paragraph{The condenser duty, split into two parts.}  The condenser removes
+two kinds of heat: it condenses the vapour to a saturated liquid, and it cools
+that liquid down to $T_R$.  The run publishes the two separately, each
+computed from its own terms (\file{ColumnPublish.cpp:614-617}):
+\begin{align}
+  Q_{c,\text{cond}} &= -V_1\,\bigl[h_V(\yv_D, T_1) - h_L(\yv_D, T_{\text{bub}})\bigr],\\
+  Q_{c,\text{sub}}  &= -(R+1)\,D\,\bigl[h_L(\yv_D, T_{\text{bub}}) - h_L(\yv_D, T_R)\bigr],
+\end{align}
+with $V_1$ the solver's own top vapour and $(R+1)D$ the specification.  The
+condenser duty $Q_c$ itself is computed by the one function that prices every
+condenser (\code{condenserDuty}, \file{ColumnEnthalpy.cpp}) on the whole
+envelope, and the run prints $Q_{c,\text{cond}} + Q_{c,\text{sub}} - Q_c$.
+That difference is zero only when the solver's $V_1$ equals $(R+1)D$, so it
+is a check, not a sum restated.  Column14:
+$Q_{c,\text{cond}} = -8332.02$~kW, $Q_{c,\text{sub}} = -1820.94$~kW, sum
+$-10152.97$~kW against $Q_c = -10152.97$~kW, difference $0.000000$~kW.  Read
+per kmol: $(R+1)D = 0.49078$~kmol/s, so the condensing part is
+$16977$~kJ/kmol (the overhead's latent heat) and the subcooling part is
+$1820.94/(0.49078 \times 26.40) = 140.5$~kJ/(kmol\,K), the liquid's heat
+capacity.  Subcooling by 26~K adds 22\,\% to the condensing duty, and since the reboiler closes the column's energy balance
+($Q_{\text{reb}} = \Delta H - Q_c$), the reboiler supplies it again.  The
+reboiler duty is then checked by a second route, the reboiler's own envelope
+on the solved stage traffic (gap $2\times10^{-10}$~kW on column14).
+
+The distillate leaves the same drum as the reflux, so it is published at
+$T_R$ (the Wang--Henke precedent): one state for the residual, the condenser
+duty and the distillate's enthalpy.  KPIs: \code{refluxSubcooling\_K}
+($T_{\text{bub}} - T_R$), \code{Q\_condenserCondensing\_kW},
+\code{Q\_condenserSubcooling\_kW}, \code{refluxInternalToExternal}
+($L_1/(R\,D)$), and one announced line with each.
+
+\paragraph{The start: a constant-molal-overflow pre-solve at the internal
+reflux.}  The full MESH starts from the converged constant-molal-overflow
+(CMO) Newton (Section~\ref{sec:column-fullmesh-seed-stall}).  The CMO rows have
+no energy balance and never see $T_R$; left alone they would converge at the
+external $R$, with about 18\,\% less liquid in the rectifying section than the
+answer has.  So, under \code{refluxTemperature}, the CMO is solved a second
+time at $R_{\text{int}} = R\,(1 + \varphi_0)$, with $\varphi_0$ priced once by
+Eq.~\eqref{eq:subcooled-reflux} at the first CMO top, and the full MESH then
+solves the declared $R$ from that start (\file{DistillationColumn.cpp:2498-2558}).
+It is announced: on column14, $T_1 = 319.78$~K, bubble point $318.06$~K,
+$\varphi_0 = 0.218621$, $R_{\text{int}} = 13.941386$.  If $\varphi_0$ cannot
+be priced (a refused bubble point, or a reflux not below it) the run warns and
+starts from the CMO at the external $R$.
+
+\paragraph{What is refused, and why.}  Each by name, with the reason in the
+message (\file{ColumnSpec.cpp:165-189}, \file{:529-532};
+\file{ColumnPublish.cpp:355-371}):
+\begin{itemize}[leftmargin=*,nosep,topsep=2pt]
+  \item \code{model simultaneous;} --- the CMO rows have no stage energy
+        balance to carry $T_R$; the message names \code{fullMESH} and
+        \code{WangHenke}.
+  \item a partial condenser --- stage~1 is then the condenser, and its liquid
+        leaves at equilibrium by definition.
+  \item a decanter --- the decanter's own \code{T} is the temperature its
+        reflux returns at.
+  \item \code{liquidPhases two;} --- a one-liquid enthalpy at $T_R$ could sit
+        inside a liquid--liquid gap.
+  \item \code{refluxReturn} shares --- every receiving stage's energy row
+        would read the reflux enthalpy (not built).
+  \item a non-positive $T_R$; a distillate whose bubble point was not solved;
+        and $T_R$ above the converged distillate's bubble point (a total
+        condenser cannot return a liquid hotter than that).  During the Newton
+        a trial with $T_R$ above that trial's bubble point is \emph{not}
+        refused: $h_L$ is smooth there, and only the converged state is judged.
+\end{itemize}
+
+\paragraph{Against the plant: one duty, honestly.}  With the reflux inside the
+equations, the full MESH gives column14 \emph{one} reboiler duty,
+$9762.2$~kW, where Wang--Henke gave two that bracketed the plant (9.76~MW
+from the overall balance, 10.45~MW from the reboiler's own envelope on CMO
+traffic).  Klemola and Ilme report a boiler duty of $10.240$~MW
+\cite[Table~2, p.~4580]{Klemola1996}: the engine is $-4.7\,\%$.  Three facts
+keep that number in its place.  (1) With $V_1$, $R$ and $D$ specified, the
+overall balance gives $Q_{\text{reb}} = H_B - H_F + V_1 h_V(\yv_1,T_1) -
+R\,D\,h_L(\yv_D,T_R)$: the duty tests the package's latent heat of the
+overhead and the feed's enthalpy, hardly the stage model.  (2) The paper gives
+the feed's pressure (892.67~kPa) and no feed temperature; the case assumes a
+saturated liquid at that pressure let down to the column.  The same column
+fed a saturated liquid at the column pressure ($q = 1$, 329.23~K) needs
+$10019.3$~kW: the feed state alone is worth $257$~kW of the $478$~kW gap.
+(3) The paper says its operating data ``were gathered from the automation
+system including flow rates and temperature and pressure data'' (p.~4579)
+and titles Table~2 ``Performance Data (Product Flow Rates Adjusted)''
+(p.~4580); it does not say whether the boiler duty was metered or
+reconciled.  So the duty is a \emph{comparison}, printed with its difference;
+the \emph{anchors} of column14 are the two key purities, which the measured
+compositions fix.
 
 \subsection{The key purities \texttt{x\_D\_LK} and \texttt{x\_B\_HK}}\label{sec:column-key-kpis}
 
@@ -41368,10 +41537,12 @@ it is the vapour that is not at its dew point.
 \paragraph{The Jacobian.}  $y_j$ now depends on every stage below $j$, with a
 weight $(1 - E_{MV})^{k}$ on the stage $k$ trays down.  The block-tridiagonal
 structure of the equilibrium-stage rows is therefore false, and it is \emph{not
-declared}: the Newton takes the dense finite-difference Jacobian ($N n_v$
-residual evaluations per iteration instead of about $3 n_v$), and the run says
-so.  At $E_{MV} = 1$ none of this code runs and every existing case keeps its
-bytes.
+declared}.  Where the chain rule applies the Newton builds the Jacobian from
+its sparse factors (Section~\ref{sec:murphree-chain-jacobian}); elsewhere (a
+decanter, reflux shares, a reactive full MESH, or \code{jacobian fd;}) it takes
+the dense finite-difference Jacobian ($N n_v$ residual evaluations per
+iteration instead of about $3 n_v$).  At $E_{MV} = 1$ none of this code runs
+and every existing case keeps its bytes.
 
 \paragraph{A stage with two liquids.}  On a stage of the split set
 (\code{liquidPhases two;}) the equilibrium vapour is the vapour in equilibrium
@@ -41400,6 +41571,119 @@ vapour rising from the tray below.  Evidence: at $E_{MV} = 0.7$ the
 simultaneous column agrees with the bubble-point column as closely as the two
 agree at $E_{MV} = 1$ (gate \code{check\_murphree\_mesh});
 \file{column27\_murphree\_fullMESH} is the witness under the full MESH.
+
+\subsubsection{The Murphree Jacobian by the chain rule}\label{sec:murphree-chain-jacobian}
+
+\paragraph{Why a Murphree tray couples the whole column below it.}  Newton's
+method needs the Jacobian, the matrix of how every residual row moves when one
+unknown moves.  On equilibrium stages a stage's rows read only its own
+unknowns and those of its two neighbours, so the Jacobian is
+\emph{block-tridiagonal} (Fig.~\ref{fig:tridiagonal-cascade}), and finite
+differences can perturb stages $j$, $j+3$, $j+6$, \dots{} in one residual
+evaluation (``three colours''), because no row sees two of them.  A Murphree
+tray breaks this.  Write $\yv^*_k = K_k \xv_k$ for the vapour in
+equilibrium with stage $k$'s liquid, and Eq.~\eqref{eq:murphree-mesh} as
+$\yv_j = E\,\yv^*_j + (1-E)\,\yv_{j+1}$ ($E \equiv E_{MV}$).  For two trays
+over a reboiler (stages 1, 2, 3):
+\begin{align*}
+  \yv_3 &= \yv^*_3 \qquad\text{(the reboiler is an equilibrium device)},\\
+  \yv_2 &= E\,\yv^*_2 + (1-E)\,\yv^*_3,\\
+  \yv_1 &= E\,\yv^*_1 + E(1-E)\,\yv^*_2 + (1-E)^2\,\yv^*_3 .
+\end{align*}
+The vapour leaving the top tray reads the liquid and temperature of the
+reboiler.  On a column of $N$ stages every row of stage $j$ reads every stage
+below it, the Jacobian is dense above the diagonal, and no colouring of the
+residual is exact.  Dense finite differences then cost one residual
+evaluation per unknown: on column14, 75 stages of 11 unknowns, 825 per
+Newton iteration.
+
+\paragraph{The chain rule.}  Split the residual as $\mathbf F(\mathbf u) =
+\mathbf H(\mathbf u, \yv(\mathbf u))$: $\mathbf H$ is the residual with the
+vapours handed in, $\yv = \mathbf M\,\yv^*(\mathbf u)$ the Murphree map.  Then
+\begin{equation}
+  \frac{\mathrm d\mathbf F}{\mathrm d\mathbf u}
+  \;=\; \mathbf H_{\mathbf u} \;+\; \mathbf H_{\yv}\,\mathbf M\,\mathbf Y^*_{\mathbf u},
+  \label{eq:murphree-chain}
+\end{equation}
+and each factor is sparse or known in closed form:
+\begin{itemize}[leftmargin=*,nosep,topsep=2pt]
+  \item $\mathbf H_{\mathbf u}$, the residual's derivative with the vapours
+        \emph{held}: stage $j$'s rows read stages $j-1$, $j$, $j+1$, so it is
+        block-tridiagonal, by three-colour differences;
+  \item $\mathbf Y^*_{\mathbf u}$, how each stage's equilibrium vapour moves
+        with that stage's own unknowns: block-diagonal, every stage perturbed
+        in the same evaluation, one $K$-value pricing per probe;
+  \item $\mathbf H_{\yv}$, how the rows move with the vapours: stage $j$'s
+        balances and enthalpies read $\yv_j$ and $\yv_{j+1}$, so it is banded,
+        by coloured probes of the vapours alone (no $K$-value priced);
+  \item $\mathbf M$, the Murphree map's own derivative, linear and exact:
+        $M_{lk} = \partial\yv_l/\partial\yv^*_k = E\,(1-E)^{k-l}$ for a tray
+        $k \ge l$, $(1-E)^{N-l}$ for the reboiler $k = N$, and $0$ for $k < l$
+        (a tray's vapour never reads the trays above it).
+\end{itemize}
+The product is exact in structure: no entry of the dense Jacobian is dropped;
+the two differ by difference error only.  With $E = 1.191$, $1 - E = -0.191$:
+$M_{l,l+1} = 1.191 \times (-0.191) = -0.2275$, and each further tray down
+multiplies by $-0.191$, so ten trays down the weight is $7.7\times10^{-8}$,
+alternating in sign.  Implemented in \file{ColumnMurphreeJacobian.cpp}
+(steps 1--5), used by the CMO and the full MESH when the column has a
+Murphree efficiency and no decanter, reflux shares, reaction or
+\code{jacobian fd;} (\file{DistillationColumn.cpp:1892-1893},
+\file{:3685-3686}); announced.
+
+\paragraph{A kink at $y = 0$, and how it is handled.}  The vapour's ideal-gas
+enthalpy is $\sum_i y_i\,h_i^{\text{ig}}(T)$ summed over $y_i > 0$ only (an
+entry $y_i \le 0$ is skipped, \file{src/thermo/ThermoPackage.cpp:1912}).  As
+a function of one $y_i$ it is a straight line for $y_i > 0$ and flat for
+$y_i \le 0$: a kink at zero.  With $E > 1$ the factor $(1-E) < 0$ makes a
+trace component's vapour on an upper tray move \emph{opposite} to the
+perturbation of a stage below, and a probe can carry it across zero.  A
+central difference straddling the kink averages two slopes and is right for
+neither side.  The chain rule therefore keeps $\mathbf H_{\yv}$ as its two
+one-sided slopes, and prices each contribution by the displacement the dense
+difference itself would give $y_{l,i}$, namely $M_{lk}\,\Delta y^*_{k,i}$:
+the slope of the side it stays on when it does not reach zero, the secant
+across the kink when it does.  This reproduces what the dense difference
+computes, kink included.
+
+\paragraph{Audited against the dense difference.}  With
+\code{CHOUPO\_MURPHREE\_AUDIT=1} the run builds both Jacobians and prints the
+worst entry per row and variable; on column14 the largest difference is
+$1.11\times10^{-7}$ in the CMO phase and $2.24\times10^{-8}$ in the full MESH
+(it was $0.24$ before the kink was treated).  The unit test
+\file{test/murphree\_jacobian\_check.cpp} holds a synthetic column at
+$E = 1.191$ and $E = 0.6$, a kink case among them.
+
+\paragraph{What it buys.}  Column14 under \code{model fullMESH}, single
+thread: $158.5$~s with the dense Jacobian, $6.51$~s with the chain rule; the
+same iterations (CMO 31 in two solves against 30, full MESH 5 and 5) and the
+same answer to the twelve figures printed ($Q_{\text{reb}} =
+9762.21885039$~kW, $x_{D,LK} = 0.924342416452$, $x_{B,HK} = 0.982482074068$).
+The browser build has no threads, so this is the difference between a column
+that opens in seconds and one that does not.
+
+\paragraph{Negative trace vapours are printed, never clamped.}  With $E > 1$
+the map can give a trace component a vapour fraction just below zero:
+$y_{j,i} < 0$ exactly when $y^*_{j,i} < (1 - 1/E)\,y_{j+1,i}$.  The run
+prints the smallest $y_{j,i}$ of the converged answer (\code{[solver] Murphree
+trays: smallest vapour fraction}, \file{DistillationColumn.cpp:3981-3998}).
+Column14: $+9.0\times10^{-25}$ (i-pentane, stage~1); the same column fed a
+saturated liquid at the column pressure: $-7.3\times10^{-17}$ (n-pentane,
+stage~10), round-off below the Newton's tolerance of $10^{-9}$.  A clamp would
+change the equations and open the component balance; printing it keeps the
+answer what the equations say.
+
+\paragraph{What the 119.1\,\% is, and what the engine does with it.}  An
+efficiency above one is physical on a large cross-flow tray: the liquid is not
+mixed along its path, so the vapour meets liquid richer than the outlet's.
+Klemola and Ilme's $E_{MV} = 1.191$ is the \emph{average} of tray-wise
+apparent Murphree efficiencies defined on the pseudo-binary light-key fraction
+$Y_{LK} = y_{LK}/(y_{LK} + y_{HK})$ of i-butane and n-butane, fitted until the
+simulated product compositions matched the measured ones
+\cite[eqs.~1--3 and steps 1--7, p.~4580]{Klemola1996}.  It is not a
+component efficiency.  Applying it to every component on every tray --- the
+pentane traces included --- is the engine's extrapolation, the same on the
+Wang--Henke and MESH paths, and it is why a trace vapour can approach zero.
 
 \subsection{Entrainment flooding: Souders--Brown and Fair}
 
@@ -45322,6 +45606,12 @@ diameter.
 commercial scale 14\,\% hole area sieve tray'', \emph{Ind.\ Eng.\ Chem.\
 Process Des.\ Dev.}\ \textbf{21} (1982) 712--717.  FRI 1.2~m column; Table~III
 tabulated runs, the 8\,\% tray in Figs.~12--13.
+
+\bibitem{Klemola1996} Klemola, K.~T.\ and Ilme, J.~K., ``Distillation
+efficiencies of an industrial-scale i-butane/n-butane fractionator'',
+\emph{Ind.\ Eng.\ Chem.\ Res.}\ \textbf{35} (1996) 4579--4586.  Table~2
+(p.~4580) performance data; the pseudo-binary efficiency definition,
+eqs.~1--3 and steps 1--7 (p.~4580).
 
 \bibitem{ChanFair1984} Chan, H.\ and Fair, J.~R., ``Prediction of point
 efficiencies on sieve trays.\ 1.\ Binary systems'', \emph{Ind.\ Eng.\ Chem.\

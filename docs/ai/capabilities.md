@@ -178,6 +178,7 @@ Section file: https://www.choupo.org/llm/capabilities/separations.md
 - Distillation (column, MESH, shortcut, Fenske-Underwood-Gilliland)
 - Which column stages carry two liquids (stage liquid splitting, outer ...)
 - Reflux returned to a lower stage, reflux distributed over stages ...
+- Subcooled reflux inside the rigorous column (reflux colder than its ...)
 - Absorption, stripping, extraction
 - Gas-solid (cyclone, bag filter, conveying)
 - Particle-size distribution on one grid (sieve classes, PSD, d50, d80 ...)
