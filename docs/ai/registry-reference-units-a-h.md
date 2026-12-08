@@ -206,6 +206,7 @@ distillateRecovery.tolerance n >0 ui=1e-06
 distillateRecovery.maxIter i >=1 ui=40
 P n [Pa] >0
 newton s {bounded|legacy} =bounded
+certifyLiquids s {yes|no} =no
 liquidPhases s {one|two} =one
 seed s {default|thermodynamic} =default
 feedQuality n >=0 <=1 ui=1.0

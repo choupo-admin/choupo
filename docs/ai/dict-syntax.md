@@ -476,6 +476,24 @@ superheated (a = 1), by a semismooth Newton.  Same regime and the same numbers
 as the default to the flash tolerance; refused with a reactive package, with
 `LL`/`VLLE`.  Theory: `sec:flash-nonsmooth`.
 
+## `distillationColumn` `operation { certifyLiquids yes; }` (opt-in, information only)
+
+Column half of the same certificate.  After an accepted solve, on the printed pass, each
+stage's published liquid (the two liquids `xI_`/`xII_` of a split stage under
+`liquidPhases two;`, the stage `x` otherwise) is handed to the stability certifier at that
+stage's own T and the column P, and a table headed `proven (model, T, P)` is printed, one
+line per stage, with the count line (stages proven / unstable / undecided / not
+certifiable), the box count, eps and the certificate's own time.  The profile gains the
+numeric column `proven` (1 proven stable, 0 undecided, -1 unstable, -2 not certifiable;
+the worst of a split stage's two liquids) and the KPIs `stagesProven`,
+`stagesCertUnstable`, `stagesUndecided`, `stagesNotCertifiable`.  A stage whose model has
+no interval enclosure (UNIQUAC, ideal, NRTL with ternary terms), a zero component or a
+reactive package is NOT CERTIFIABLE, by name, never an error.  "Proven" is a statement
+about the model's Gibbs surface as stored, not about the column.  The phase policy never
+reads it; answer and exit code are what they are without the key; absent or `no`: output
+byte-identical.  Cost: seconds on a 40-stage NRTL column (a stage costs ~0.1 s).
+Theory: `sec:stability-certificate`.
+
 ## `isothermalFlash` model slot: `tpdNewton` (liquid-liquid and VLLE, the DEFAULT since C550 S3c)
 
 With `phaseSet LL;` or `VLLE;` the flash's default machine is `model
