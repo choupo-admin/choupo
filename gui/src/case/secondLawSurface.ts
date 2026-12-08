@@ -34,6 +34,9 @@ export interface SecondLawRow {
   toleranceWperK: number;
   /** Exergy destroyed [kW]; null when the exergy row is absent for this unit. */
   exDestroyedKW: number | null;
+  /** The engine's exergetic efficiency (0..1); null where it names no driving
+   *  exergy (exergyBalance_byUnit.csv `efficiency`, written blank then). */
+  efficiency: number | null;
   outcome: SecondLawOutcome;
   /** The engine's reason (entropy row first, exergy row as a fallback). */
   reason: string;
@@ -156,11 +159,13 @@ export function secondLawSurface(
     }
     const ex = exByUnit.get(r.unit);
     const exD = ex ? num(ex.Ex_destroyed_kW) : NaN;
+    const eta = ex ? num(ex.efficiency) : NaN;
     const kind = r.unit === "PLANT" ? "plant" : r.unit.startsWith("SECTOR:") ? "sector" : "unit";
     out.rows.push({
       unit: r.unit, type: r.type ?? "", kind,
       sGenWperK: sGen, toleranceWperK: num(r.tolerance_W_per_K),
       exDestroyedKW: Number.isFinite(exD) ? exD : null,
+      efficiency: Number.isFinite(eta) ? eta : null,
       outcome,
       reason: [r.reason, r.detail].filter((x) => x && x !== "").join(" — ")
         || (ex?.reason ?? ""),
@@ -180,6 +185,15 @@ export function secondLawSurface(
     }
   }
   return out;
+}
+
+/** C657a, Plots > Second law: the units, largest exergy destruction first;
+ *  a unit the engine did not judge (no exergy row) sorts last. */
+export function secondLawBars(surface: SecondLawSurface): SecondLawRow[] {
+  return surface.rows
+    .filter((r) => r.kind === "unit")
+    .slice()
+    .sort((a, b) => (b.exDestroyedKW ?? -Infinity) - (a.exDestroyedKW ?? -Infinity));
 }
 
 /*  C550 S2c: the phase-stability certificate a column publishes (opt-in
