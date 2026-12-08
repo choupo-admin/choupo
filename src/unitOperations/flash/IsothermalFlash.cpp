@@ -4528,8 +4528,13 @@ IsothermalFlash::solveCore(const FlashInput&    in,
         ++round;
         const FlashSolution before = sol;
         o.extraLiquidTrials.push_back(v.cert.point);
+        //  The route that consumes trial compositions is the stability-driven
+        //  one, whatever the case declared (announced below).
+        const bool routeChanged = !o.llTpdFirst;
+        o.llTpdFirst = true;
         sol = solveSearch(in, thermo, o);
-        announceCertificateRestart(sol, v.cert.point, thermo, opts.verbosity, round);
+        announceCertificateRestart(sol, v.cert.point, thermo, opts.verbosity, round,
+                                   routeChanged);
         if (!sol.converged)
         {
             //  the restarted search found nothing: refuse the first answer by name

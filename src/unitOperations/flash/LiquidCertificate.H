@@ -101,7 +101,7 @@ LiquidCertificateVerdict applyLiquidCertificate(FlashSolution& sol,
 void announceCertificateRestart(const FlashSolution& restarted,
                                 const sVector& certificatePoint,
                                 const ThermoPackage& thermo, int verbosity,
-                                int round);
+                                int round, bool routeChanged = false);
 
 //  Appended to a refused answer's message after a restart (round >= 1).
 void noteRestartInRefusal(FlashSolution& sol, int rounds);

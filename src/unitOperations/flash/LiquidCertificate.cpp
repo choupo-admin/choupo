@@ -147,7 +147,7 @@ applyLiquidCertificate(FlashSolution& sol, const ThermoPackage& thermo,
 
 void announceCertificateRestart(const FlashSolution& r, const sVector& pt,
                                 const ThermoPackage& thermo, int verbosity,
-                                int round)
+                                int round, bool routeChanged)
 {
     auto fmt = [&](const sVector& v)
     {
@@ -169,6 +169,9 @@ void announceCertificateRestart(const FlashSolution& r, const sVector& pt,
         m << " and published the liquid (" << fmt(r.x) << ")";
     else
         m << " and found no answer";
+    if (routeChanged)
+        m << "; the restart used the stability-driven route; the case declares"
+             " gibbsMinimisation";
     std::cerr << "NOTE: isothermalFlash: " << m.str() << ".\n";
     if (verbosity >= 2)
         std::cout << "  [flash] liquids " << m.str() << "\n\n";
