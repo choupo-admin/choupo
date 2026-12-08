@@ -22,7 +22,7 @@
   },
   "tutorials": {
     "runnableCases": 772,
-    "regressionChecks": 737,
+    "regressionChecks": 738,
     "byTier": {
       "witness": 686,
       "tutorial": 70,
