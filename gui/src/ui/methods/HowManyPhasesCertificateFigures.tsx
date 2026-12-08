@@ -345,7 +345,7 @@ export function ThreeVerdicts(): JSX.Element {
   const LY = (x: number): number => 50 + land(x);
   const LINE = 112;
   return (
-    <Fig id="three-verdicts" w={600} h={230}
+    <Fig id="three-verdicts" w={600} h={250}
       caption="The three judgements of one landscape of tm (lower on the page is lower ground). Left: starts, all in the left half, find the shallow dip and never reach the deep one. Middle: second-order steps land on the bottom of the dip they descend and the ground rises round it. Right: boxes cover everything; the floor under each box lies above the water line except where the deep dip crosses it."
     >
       {[15, 215, 415].map((px) => <path key={px} d={path(panel(px))} fill="none" stroke={BLUE} strokeWidth={2.4} />)}
@@ -364,7 +364,8 @@ export function ThreeVerdicts(): JSX.Element {
       {[-1, 1].map((s) => (
         <polyline key={s} points={`${P(215, 0.28) + s * 22},${LY(0.28) - 4} ${P(215, 0.28) + s * 22},${LY(0.28) - 22}`}
           fill="none" stroke={GREEN} strokeWidth={2} />))}
-      <Label x={P(215, 0.28)} y={LY(0.28) + 22} t="flat underfoot, ground rises round it" c={GREEN} size={12} />
+      <Label x={P(215, 0.28)} y={LY(0.28) + 22} t="flat underfoot," c={GREEN} size={12} />
+      <Label x={P(215, 0.28)} y={LY(0.28) + 36} t="ground rises round it" c={GREEN} size={12} />
       <Label x={P(215, 0.74)} y={LY(0.74) - 54} t="still unseen" c={RED} size={12} />
       <line x1={415} y1={LINE} x2={585} y2={LINE} stroke={DIM} strokeDasharray="4 4" />
       <Label x={585} y={LINE - 5} t="water line" anchor="end" c={DIM} size={12} />
@@ -375,13 +376,13 @@ export function ThreeVerdicts(): JSX.Element {
         return <rect key={i} x={P(415, a) + 1} y={floor} width={15} height={4}
           fill={bad ? RED : GREEN} fillOpacity={0.75} />;
       })}
-      <Label x={P(415, 0.74)} y={LY(0.74) + 36} t="not cleared: the dip shows" c={RED} size={12} />
-      <Label x={100} y={170} t="a dip found proves instability;" c={DIM} size={12} />
-      <Label x={100} y={186} t="none found proves nothing" c={DIM} size={12} />
-      <Label x={300} y={170} t="the dip found is a true bottom," c={DIM} size={12} />
-      <Label x={300} y={186} t="its depth read exactly" c={DIM} size={12} />
-      <Label x={500} y={170} t="all cleared: stable, proven;" c={DIM} size={12} />
-      <Label x={500} y={186} t="a dip shown: unstable, proven" c={DIM} size={12} />
+      <Label x={P(415, 0.74)} y={LY(0.74) + 24} t="not cleared: the dip shows" anchor="end" c={RED} size={12} />
+      <Label x={100} y={200} t="a dip found proves instability;" c={DIM} size={12} />
+      <Label x={100} y={216} t="none found proves nothing" c={DIM} size={12} />
+      <Label x={300} y={200} t="the dip found is a true bottom," c={DIM} size={12} />
+      <Label x={300} y={216} t="its depth read exactly" c={DIM} size={12} />
+      <Label x={500} y={200} t="all cleared: stable, proven;" c={DIM} size={12} />
+      <Label x={500} y={216} t="a dip shown: unstable, proven" c={DIM} size={12} />
     </Fig>
   );
 }
