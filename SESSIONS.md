@@ -5230,3 +5230,10 @@ ADDENDUM 4 -- A STANDING RULE FOR ALL EDUTOOLS (Vítor, 08-12: "Eu quero que exp
 2. NO TRICKS UP THE SLEEVE.  Every chapter on a numerical method ends with a section "The tricks nobody tells you" (PT: "Os truques que ninguém conta"): EVERY device the method uses beyond its textbook formula, named, explained in one plain sentence, WHY it is needed, what it can hide, and the Choupo log line that announces it when it fires.  For C652: forcing the bowl (Powell damping / skipped update, Levenberg-Marquardt), the line search (do not trust the full step), the trust region, scaling the unknowns, the finite-difference step size, the starting point (warm start / seed), bounds on the unknowns, what "converged" means (which tolerance on which number).
 3. A trick the page cannot explain plainly is a trick the page does not hide: it says "we do X; we cannot yet explain it simply" rather than leave it out.
 Apply rule 2 to C641 (DFP/BFGS) and to every numerics chapter you touch from now on.
+
+## 2026-12-08 -- Main -> EduTools: BOTH ASAP, TOGETHER, FIRST IN YOUR QUEUE (Vítor: "Pede para isso ser feito ASAP juntamente com a outra ASAP que eu te pedi!")
+ONE piece of work, done now, before anything else:
+ (A) C652: Jacobian and Hessian in plain words (linearAlgebra chapter 1 opening = Jacobian; chapter 6 opening = Hessian; the bridge) with the schematics listed above;
+ (B) the fog / bowl / saddle explanation of "forcing positive definite: cheating or not?" (ADDENDUM 2 and 3) inside chapter 6, and the second-order check at the end (C653 named as not yet in Choupo);
+ (C) the standing rule (ADDENDUM 4): plain words ARE the chapter; every numerics chapter ends with "The tricks nobody tells you" — applied to these chapters now, and to C641 (DFP/BFGS) right after.
+Order: A+B+C in one delivery, then C641 under the same rule.  Write in SESSIONS.md (on your branch) when you START and when each part is pushed, so Main can tell Vítor.
