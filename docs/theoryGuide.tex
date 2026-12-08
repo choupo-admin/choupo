@@ -24167,16 +24167,47 @@ advisory naming the stage volume where that happened and stating that
 the volumetric flow and the kinetics stay on the inlet's phase (the pfr
 is not phase-aware).
 
-\subsection{Algorithm: RK4 integration}
+\subsection{Algorithm: the axial march, by the engine's ODE family}\label{sec:pfr-integrator}
 
-The simulator integrates \eqref{eq:pfr-balance} from $V = 0$ to
-$V_R$ with the classical fourth-order Runge-Kutta scheme of
-\S\ref{ch:rk4}. With \code{nSteps} sub-intervals
-(default $100$) the step size is $h = V_R / \texttt{nSteps}$ and the
-local truncation error is $O(h^5)$ --- amply sufficient for any
-pedagogical kinetic. Per-step cost: four evaluations of
-$r(\xv, T)$, which dominates because each evaluation calls the
-kinetics object's \code{rate()} method.
+\paragraph{The picture first.}  Walking down the tube, the reactor
+changes its composition step by step.  If the reaction is slow, big
+steps are fine.  If it is fast, a big step can carry the composition
+\emph{past} the point where the reaction stops --- the chemical
+equilibrium --- and the answer is impossible: more product than the
+thermodynamics allows.  A careful walker takes short steps where the
+ground changes quickly and long steps where it is flat, and checks
+each step before taking it.
+
+\paragraph{What the engine does.}  The simulator integrates
+\eqref{eq:pfr-balance} from $V = 0$ to $V_R$ with a member of the
+engine's ODE family (\code{src/solver/ODE}), chosen by name in the
+operation block exactly as the batch reactor chooses its own:
+\begin{verbatim}
+operation { integrator Rosenbrock23; }   // the default
+            // RK4 | EulerSI | Rosenbrock23 | Rodas4 | seulex
+\end{verbatim}
+This is the run-time-selected \emph{ODE solver} pattern of the
+classical open-source CFD codes: one family, many members, the case
+picks one.  The default, \code{Rosenbrock23}, is \emph{implicit} (it
+stays stable on a fast reaction, where an explicit step explodes or
+overshoots) and \emph{adaptive} (it estimates its own error on every
+step, rejects a step whose error exceeds the tolerance --- relative
+$10^{-8}$ --- and shortens it).  A step that would drive a species
+flow negative is rejected the same way.  The profile is still written
+at \code{nSteps} evenly spaced points (default $100$); between two
+points the integrator takes as many steps as the error asks, and the
+log says how many were accepted and how many rejected.  If it cannot
+finish, the run is refused by name; no outlet is published from an
+unfinished march.
+
+\paragraph{Why it changed (2026-12-08).}  Until then the PFR marched
+with its own fixed-step RK4: $h = V_R/\texttt{nSteps}$ and four rate
+evaluations per step, the scheme of \S\ref{ch:rk4}.  On the reversible
+water--gas shift of \code{pfr02} with the pre-exponential factor raised
+from $10^{6}$ to $10^{8}$, the first coarse step crossed the
+equilibrium and the run published $X_{\mathrm{CO}} = 100\,\%$ at exit
+0 (the equilibrium is about $84\,\%$).  The fixed-step march survives
+as \code{integrator RK4;}, unchanged, to teach exactly that failure.
 
 The reactor outlet $\Fv(V_R)$ feeds whatever is downstream in
 \code{flowsheetDict}, exactly like a CSTR outlet --- the unit-op

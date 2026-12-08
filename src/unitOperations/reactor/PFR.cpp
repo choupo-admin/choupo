@@ -46,6 +46,7 @@ License
 #include "thermo/reaction/Reaction.H"
 #include "thermo/utility/UtilityCatalogue.H"
 #include "unitOperations/flash/StreamEquilibrium.H"
+#include "solver/ODE/ODEIntegrator.H"
 #include <algorithm>
 #include <cmath>
 #include <iomanip>
@@ -147,6 +148,62 @@ scalar localVolumetricFlow(const ThermoPackage& thermo, scalar T, scalar P,
     for (std::size_t i = 0; i < z.size(); ++i) Mbar += z[i] * thermo.comp(i).MW();
     const scalar rhoV = thermo.density(T, P, z, DensityPhase::Vapour);   // kg/m3
     return Ft * (Mbar * 1.0e-3) / rhoV;
+}
+
+//  THE AXIAL MARCH THROUGH THE ENGINE'S ODE FAMILY (C599, Vítor 2026-12-08:
+//  "o RK4 não pode ser substituído diretamente por métodos mais robustos, como
+//  faz o OpenFOAM?").  Until 2026-12-08 the PFR marched with its OWN fixed-step
+//  RK4 (nSteps uniform steps): a second home for what src/solver/ODE already
+//  does, and a coarse explicit step crossed a fast reversible reaction's
+//  equilibrium -- pfr02 with A = 1e8 published X(CO) = 100 % at exit 0 against
+//  an equilibrium of about 84 %.  Now each profile segment [V0, V1] is handed
+//  to solver::ODEIntegrator::New(name) -- the run-time-selected family of the
+//  batch reactor (RK4, EulerSI, Rosenbrock23, Rodas4, seulex), the OpenFOAM
+//  ODESolver pattern -- whose ADAPTIVE members sub-step inside the segment
+//  under an error estimate.  `integrator RK4;` keeps the old fixed-step march
+//  (the PFR's own loop, byte-identical) for teaching.
+const char* const kPfrDefaultIntegrator = "Rosenbrock23";
+
+std::string pfrIntegrator(const DictPtr& operDict)
+{
+    const std::string name = operDict->lookupWordOrDefault("integrator", kPfrDefaultIntegrator);
+    if (name == "RK4") return name;
+    if (!solver::ODEIntegrator::known(name)) solver::ODEIntegrator::registerBuiltins();
+    if (!solver::ODEIntegrator::known(name))
+        throw std::runtime_error("PFR: `integrator " + name + ";` is not an ODE"
+            " integrator of the engine.  Known: RK4 (the fixed-step march, nSteps"
+            " uniform steps), EulerSI, Rosenbrock23 (the default: implicit,"
+            " adaptive), Rodas4, seulex.");
+    return name;
+}
+
+//  One profile segment by an adaptive member of the family.  Species rows
+//  (the first nSpecies) must stay >= 0 (a trial step that drives one negative
+//  is rejected and shrinks); a failure is REFUSED by name, never published.
+solver::ODEStats pfrSegment(const std::string& name, sVector& y, scalar V0, scalar V1,
+                            const solver::DerivFn& f, std::size_t nSpecies,
+                            scalar speciesScale, const std::string& unit)
+{
+    auto ode = solver::ODEIntegrator::New(name);
+    solver::ODEControls c;
+    c.rtol = 1.0e-8;
+    c.atol.assign(y.size(), 0.0);
+    for (std::size_t i = 0; i < y.size(); ++i)
+        c.atol[i] = (i < nSpecies) ? 1.0e-12 * std::max(speciesScale, 1.0e-30)
+                                   : 1.0e-10 * std::max(1.0, std::abs(y[i]));
+    c.positiveRows.assign(nSpecies, true);
+    c.positiveWithinAtol = true;
+    c.verbosity = 0;
+    auto st = ode->integrate(y, V0, V1, f, c);
+    if (!st.ok)
+        throw std::runtime_error("PFR '" + unit + "': the " + name + " integration"
+            " of the axial march stopped at V = " + std::to_string(st.tReached)
+            + " m3 of the segment [" + std::to_string(V0) + ", " + std::to_string(V1)
+            + "] m3: " + st.failure + ".  No outlet is published from an"
+            " unfinished march.");
+    for (std::size_t i = 0; i < nSpecies && i < y.size(); ++i)
+        if (y[i] < 0.0) y[i] = 0.0;                    // within atol: round-off dust
+    return st;
 }
 
 } // namespace
@@ -392,7 +449,9 @@ int PFR::solve(const DictPtr& dict,
               << "Volumetric:  Q = " << std::scientific << std::setprecision(4)
               << Q << " m³/s\n"
               << "k(T) = " << k << "  (units depend on rate-law order)\n"
-              << "Integrator:  RK4,  " << nSteps << " uniform steps,  dV = "
+              << "Integrator:  " << (pfrIntegrator(operDict) == "RK4"
+                     ? std::string("RK4,  ") + std::to_string(nSteps) + " uniform steps,  dV = "
+                     : pfrIntegrator(operDict) + " (adaptive, rtol 1e-8; profile written at " + std::to_string(nSteps) + " points),  dV = ")
               << dV << " m³\n\n";
 
     if (reversible && verbosity >= 3)
@@ -429,8 +488,29 @@ int PFR::solve(const DictPtr& dict,
         return r;
     };
 
+    const std::string integ = pfrIntegrator(operDict);
+    std::size_t odeSteps = 0, odeRejected = 0;
     for (int m = 0; m < nSteps; ++m)
     {
+        if (integ != "RK4")
+        {
+            //  C599: the segment [m dV, (m+1) dV] by the adaptive integrator.
+            const auto st = pfrSegment(integ, F_i, dV * m, dV * (m + 1),
+                [&](scalar, const sVector& y) { return dFdV(y); },
+                n, F_in_mol_s, unitNameOf(dict));
+            odeSteps += st.accepted; odeRejected += st.rejected;
+            const scalar V_here = dV * (m + 1);
+            pushProfile(V_here, F_i);
+            if (showTrace && nWrite > 0 && ((m+1) % nWrite == 0 || m+1 == nSteps))
+            {
+                std::cout << "  " << std::scientific << std::setprecision(5)
+                          << std::setw(12) << V_here;
+                for (std::size_t i = 0; i < n; ++i)
+                    std::cout << "  " << std::setw(12) << F_i[i];
+                std::cout << "\n";
+            }
+            continue;
+        }
         auto k1 = dFdV(F_i);
         auto k2 = dFdV(axpy(F_i, 0.5 * dV, k1));
         auto k3 = dFdV(axpy(F_i, 0.5 * dV, k2));
@@ -469,6 +549,9 @@ int PFR::solve(const DictPtr& dict,
         }
     }
 
+    if (integ != "RK4" && verbosity >= 2)
+        std::cout << "  [pfr] " << integ << ": " << odeSteps << " accepted steps, "
+                  << odeRejected << " rejected, over " << nSteps << " profile segments\n";
     // -- THE INTEGRATION MUST HAVE RESOLVED THE KINETICS ------------------
     //  An explicit RK4 asked to cross a rate transient in one coarse step
     //  overshoots: the limiting reactant lands materially NEGATIVE, the
@@ -1219,6 +1302,10 @@ int PFR::solveMultiReaction(const DictPtr&       dict,
 
     scalar T_max = T, T_min = T, V_hot = 0.0;
     const scalar dV = V_R / nSteps;
+    const std::string integMulti = pfrIntegrator(operDict);
+    std::size_t odeStepsMulti = 0, odeRejectedMulti = 0;
+    scalar F_in_scale = 0.0;
+    for (std::size_t i = 0; i < n; ++i) F_in_scale += std::max(y[i], 0.0);
     //  ONE MARCH from the bed inlet, `y` its initial state.  `record` keeps
     //  the profile and the extremes; a counter-current coolant's shooting
     //  marches (below) record nothing.  Every march starts its temperature
@@ -1231,6 +1318,22 @@ int PFR::solveMultiReaction(const DictPtr&       dict,
                   ergunViscous.clear(); ergunInertial.clear(); push(0.0, y, T); }
     for (int m = 0; m < nSteps; ++m)
     {
+        if (integMulti != "RK4")
+        {
+            //  C599: the segment by the adaptive integrator; the local volume
+            //  reaches the phase lookup through V_phase_now at every call.
+            const auto st = pfrSegment(integMulti, y, dV * m, dV * (m + 1),
+                [&](scalar Vloc, const sVector& yy) { V_phase_now = Vloc; return dydV(yy); },
+                n, F_in_scale, unitNameOf(dict));
+            if (record) { odeStepsMulti += st.accepted; odeRejectedMulti += st.rejected; }
+            V_phase_now = dV * (m + 1);
+            if (!record) continue;
+            const scalar Tnow = T_of(y);
+            if (!isoT) { if (Tnow > T_max) { T_max = Tnow; V_hot = dV * (m + 1); }
+                         if (Tnow < T_min) T_min = Tnow; }
+            push(dV * (m + 1), y, Tnow);
+            continue;
+        }
         V_phase_now = dV * (m + 1);
         auto k1 = dydV(y);
         auto k2 = dydV(axpy(y, 0.5 * dV, k1));
@@ -1353,6 +1456,15 @@ int PFR::solveMultiReaction(const DictPtr&       dict,
     }
     const scalar Tc_start = wx.variable() ? y[iTc] : 0.0;
     y = march(y, true);
+    if (verbosity >= 2)
+    {
+        if (integMulti == "RK4")
+            std::cout << "  [pfr] integrator RK4 (fixed step, `integrator RK4;`): " << nSteps << " uniform steps\n";
+        else
+            std::cout << "  [pfr] integrator " << integMulti << " (adaptive, rtol 1e-8): "
+                      << odeStepsMulti << " accepted steps, " << odeRejectedMulti
+                      << " rejected, profile written at " << nSteps << " points\n";
+    }
     for (std::size_t i = 0; i < n; ++i) F_i[i] = y[i];
     const scalar T_out = T_of(y);
     if (nSeedFallbacks > 0)
