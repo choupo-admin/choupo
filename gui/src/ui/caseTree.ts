@@ -182,7 +182,7 @@ export function isRunOutput(prefix: string): boolean {
  *  always carried; it lives here, beside the predicate that decides which of
  *  the two applies, so the pop-out and the badge can never drift apart.  */
 export const AUTHORED_FILE_HINT =
-  "Edit this file in your text editor and reload the case in the Choupo tab.";
+  "Edit this file in a text editor and reload the case in the Choupo tab.";
 export const RUN_OUTPUT_HINT =
   "Written by the solver on every run and regenerated whole -- edit system/ or 0/ instead.";
 

@@ -405,7 +405,7 @@ export function CompoundBrowser({
           <Group gap={3} wrap="nowrap">
             {m.origin === "dataLocal" && (
               <Tooltip withArrow multiline w={250}
-                label="Your PRIVATE working tier (data/local/, gitignored) — UNVERIFIED, not part of the curated catalogue. The solver announces it '[local] … UNVERIFIED'; the curated data/standards/ entry WINS where one exists (local fills gaps). Review its gaps (esp. Cp / formation), then promote it to data/standards/.">
+                label="The PRIVATE working tier (data/local/, gitignored) — UNVERIFIED, not part of the curated catalogue. The solver announces it '[local] … UNVERIFIED'; the curated data/standards/ entry WINS where one exists (local fills gaps). Review its gaps (esp. Cp / formation), then promote it to data/standards/.">
                 <Badge size="xs" variant="light" color="orange">local</Badge>
               </Tooltip>
             )}
@@ -583,7 +583,7 @@ export function CompoundBrowser({
           {/* data/local/ — YOUR private working tier (gitignored), last + clearly marked. */}
           {dataLocalResults.length > 0 && (
             <Tooltip withArrow multiline w={260}
-              label="data/local/ — your PRIVATE working tier (gitignored, never shipped). Usable for screening, but UNVERIFIED: the solver announces every consumption '[local] … UNVERIFIED', and you should review its gaps (esp. Cp / formation) before relying on it.">
+              label="data/local/ — the PRIVATE working tier (gitignored, never shipped). Usable for screening, but UNVERIFIED: the solver announces every consumption '[local] … UNVERIFIED', and its gaps should be reviewed (esp. Cp / formation) before relying on it.">
               <UnstyledButton mt={8} onClick={() => setShowDataLocal((v) => !v)}
                 aria-expanded={q.trim().length > 0 || showDataLocal}>
                 <Text size="xs" fw={700} c="orange.6">

@@ -583,7 +583,7 @@ export function TopBar({ onMinWidth, menu, siteLinkHere = true }: {
         )}
         {scratchCount > 0 && (
           <Tooltip
-            label="What-if: values you changed on the selection card edit the OPEN COPY of the case only.  The next run uses them; they are never written to disk -- the file is still the source of truth.  Reset (↺) returns to the file."
+            label="What-if: values changed on the selection card edit the OPEN COPY of the case only.  The next run uses them; they are never written to disk -- the file is still the source of truth.  Reset (↺) returns to the file."
             multiline w={320} withArrow
           >
             <Badge size="xs" radius="sm" variant="filled" color="yellow" styles={BADGE_11}
@@ -630,7 +630,7 @@ export function TopBar({ onMinWidth, menu, siteLinkHere = true }: {
                 <IconRestore size={14} />
               </ActionIcon>
             </Tooltip>
-            <Tooltip label="Save: download the modified flowsheetDict.  Copy it back into your case directory." withArrow>
+            <Tooltip label="Save: download the modified flowsheetDict.  Copy it back into the case directory." withArrow>
               <ActionIcon
                 variant="subtle"
                 size="sm"
@@ -646,7 +646,7 @@ export function TopBar({ onMinWidth, menu, siteLinkHere = true }: {
         <UnitsMenu />
         <ColoursMenu />
         <ThemeModeToggle />
-        <Tooltip label="Open Case from AI answer — paste your assistant's reply (any OS, no install)" withArrow>
+        <Tooltip label="Open Case from AI answer — paste the assistant's reply (any OS, no install)" withArrow>
           <ActionIcon
             variant="subtle" size="sm" color="gray"
             onClick={() => window.dispatchEvent(new CustomEvent(EV_OPEN_ANSWER))}

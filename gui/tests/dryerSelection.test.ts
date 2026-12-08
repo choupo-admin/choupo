@@ -1014,7 +1014,7 @@ describe("Selection of dryers: a handbook chapter, the tree first, nothing locke
   });
   it("nothing waits for an answer: no prediction, no lead box, no anchor tag; the tree is the first thing after the opening", () => {
     for (const gone of ["Commit my prediction", "data-waits-for-prediction", "data-lesson-lead", "In ten minutes",
-      "data-lesson-anchor-tag", "data-lesson-anchor=", "You said", "Short of time"])
+      "data-lesson-anchor-tag", "data-lesson-anchor=", "Prediction:", "Short of time"])
       expect(html, gone).not.toContain(gone);
     const at = (needle: string): number => html.indexOf(needle);
     expect(at("data-dryer-tree")).toBeGreaterThan(at("data-handbook-opening"));

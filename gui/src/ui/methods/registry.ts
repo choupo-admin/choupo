@@ -63,7 +63,7 @@ export type MethodToolId =
   | "what-is-temperature" | "flash-operating-line" | "bjerrum" | "salt-mixing"
   | "thermometer-trust" | "property-trust" | "property-data-sources"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
-  | "sentence-to-decision" | "optimizers" | "why-did-it-not-dry" | "which-towel-dries-first"
+  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first"
   | "what-is-entropy"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "unifac-theory"
@@ -292,6 +292,7 @@ export const METHOD_PATHS: MethodPath[] = [
     steps: [
       { tool: "linear-algebra-without-pain", why: "Elimination, LU as a receipt, pivoting, conditioning, structure, the positive-definite bowl, conjugate gradient." },
       { tool: "active-set-qp", why: "The same bowl under constraints: the inner problem of every SQP step." },
+      { tool: "quasi-newton", why: "How the SQP learns the curvature it never computes: DFP and BFGS from the secant, side by side." },
       { tool: "optimizers", why: "The outer loop that uses that inner problem: SQP with shadow prices beside Nelder-Mead and MADS, on a smooth and a stepped landscape." },
       { tool: "least-squares", why: "Gauss-Newton's step is a linear solve too, and its damping is what keeps the table a bowl." },
     ],
@@ -1839,6 +1840,18 @@ export const METHOD_TOOLS: MethodTool[] = [
     teaches: "Optimisation of a flowsheet by three methods and the selection among them. A cost, a purity limit and two variables (stage count, reflux ratio) form one test problem, smooth and stepped. The closed-form optimum and the Lagrange multiplier as a shadow price are derived. Nelder-Mead (with McKinnon's non-stationary termination), SQP and MADS are applied to both landscapes. The shipped integer case optim06 shows the enumeration, with the multiplier checked against the engine. The selection by the shape of the problem and the no free lunch theorem follow. Bayesian optimisation with a Gaussian process and expected improvement closes the chapter, with the engine's measured comparison against sqp.",
     theory: "ch:sqp",
   },
+  //  COMMISSIONED 2026-12-07 (DEV.md 4c C641), the owner: "esse e um algoritmo importante ... Eu quero entender
+  //  tudo so indo la".  The first chapter written to the plain-words rule (C652 addenda 3 and 4): the walker in
+  //  the fog, a picture before each equation, and a last section on every device the engine adds to the formula.
+  //  It runs optim04 (BFGS) beside optim16 (DFP) and draws the page's own DFP and BFGS on two variables.
+  {
+    id: "quasi-newton", level: "advanced", blurb: "How an optimiser learns curvature from its steps: DFP and BFGS.",
+    label: "Quasi-Newton methods: DFP and BFGS",
+    discipline: "Flowsheeting & numerics", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "How an optimiser that is given no curvature learns it from the steps it takes. The chapter goes from a walker in fog, to the secant in one variable, to the secant condition in many, to the two rules that fill in what the condition leaves open: DFP changes the curvature matrix least, BFGS its inverse. A worked example by hand on a quadratic, the learnt bowl after zero, one and two steps, the paths of both rules on Rosenbrock's valley under an exact and an inexact line search, and the engine's own optim04 (BFGS) beside optim16 (DFP) follow. The last section names every device the engine adds to the textbook formula, with the line of the run that announces it.",
+    theory: "sec:sqp-dfp-bfgs",
+  },
   {
     //  HOW AN INTERIOR-POINT METHOD FINDS THE MINIMUM (2026-11-25): the iterations of
     //  Choupo-IP (src/solver/ip/) as pictures for a student with weak algebra: a
@@ -2382,9 +2395,9 @@ export const EDUTOOLS_LABEL = "EduTools";
  *  all of them, and points at the mark that says which is which. */
 export const EDUTOOLS_BLURB =
   "Classical methods and the reasoning behind them, worked on examples.  Most "
-  + "tools run Choupo's C++ engine in your browser and set the method's answer "
+  + "tools run Choupo's C++ engine in the browser and set the method's answer "
   + "beside the engine's; others work a closed form on the page, quote a cited "
-  + "source or a recorded run, or start from assumptions you set -- and every "
+  + "source or a recorded run, or start from declared assumptions -- and every "
   + "result says which.  Property surfaces (T-x-y, γ, Psat) live in Explore; "
   + "the split criterion: method-construction → EduTools, property-surface → "
   + "Explore.";

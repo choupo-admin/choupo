@@ -81,9 +81,9 @@ and every live tool declares, in its registry entry, the named destination
 in that guide where its derivation lives.  A second document carrying the
 same derivations would be a second home for the same statement, and within
 one semester the two would disagree.  So this guide \emph{points}, and the
-Theory Guide \emph{derives}.  When you want to know why
-$\varepsilon = (1-e)/(1-C_r e)$, follow the pointer.  When you want to know
-what a class will get wrong about it, you are in the right document.
+Theory Guide \emph{derives}.  Why
+$\varepsilon = (1-e)/(1-C_r e)$ holds is in the Theory Guide, behind the pointer; what a class
+will get wrong about it is in this document.
 
 \subsection*{The five questions each tool section answers}
 
@@ -94,7 +94,7 @@ same order, because a lesson is more portable than a description:
   \item \textbf{The question} --- in one sentence a student would recognise
         from a problem sheet.
   \item \textbf{What to vary, what to watch} --- the specific knob that
-        makes the lesson visible, and what should happen when you turn it.
+        makes the lesson visible, and what should happen when it is turned.
   \item \textbf{The misconception the construction exposes} --- what
         students actually get wrong, not merely what is true.  This is the
         part worth reading twice.
@@ -124,10 +124,10 @@ same order, because a lesson is more portable than a description:
 \subsection*{The chapter skeleton and its five anchors}
 
 Every chapter is drawn by one renderer.  Its original path is a fixed order of
-sections: the question, try it with the engine, what you see, why it goes
-wrong, check yourself, limits and sources.  A chapter may instead be written
+sections: the question, the engine run, what the run shows, why it goes
+wrong, the check questions, limits and sources.  A chapter may instead be written
 as a sequence of \emph{blocks}, each carrying one of five anchors
-(\emph{question}, \emph{your turn}, \emph{what happened, and why},
+(\emph{question}, \emph{the run}, \emph{what happened, and why},
 \emph{check}, \emph{limits and sources}; \emph{what can go wrong} is added only
 where a failure is worth a section).  The order is free and anchors repeat, so
 a chapter can ask, let the student act, explain, act again and check, while the
@@ -208,10 +208,10 @@ total, and under a query they count the pages that match.  There is no
 \emph{Start from the beginning} link: the student begins where the search or
 the section leads.
 
-\subsection{Classroom, or your own run}
+\subsection{Classroom, or a run of one's own case}
 
 Most tools default to \textbf{Classroom}: the tool clones a bundled
-tutorial --- its \emph{witness} case --- writes your knob values into that
+tutorial --- its \emph{witness} case --- writes the knob values into that
 case's own dictionary files, and solves it in the browser with the
 WebAssembly build of the same solver the command line runs.  Nothing needs
 to be open, and nothing on disk is touched.
@@ -260,8 +260,8 @@ cannot quietly diverge.
 \end{enumerate}
 
 \begin{pitfall}
-A tool that shows nothing is usually telling you something.  ``This run
-publishes no Van~Heerden surface'' means the reactor you solved was
+A tool that shows nothing usually says something.  ``This run
+publishes no Van~Heerden surface'' means the reactor solved was
 isothermal --- there is no generation-versus-removal diagram for it.  The
 honest empty state is a diagnosis; read it before changing the tool.
 \end{pitfall}
@@ -1031,7 +1031,7 @@ $|\delta_i - \delta_j|$, which is what the question actually was.
 \subsection{The column that makes it checkable}
 
 \begin{tryit}
-Look at the \emph{published} column before you look at anything else.
+The \emph{published} column is the first thing to read.
 
 Equation~\ref{eq:hildebrand} has three chances to go quietly wrong: a unit
 slip in $V_m$, the missing $RT$, and reporting $\mathrm{Pa}^{0.5}$ where
@@ -1046,7 +1046,7 @@ to well under a per cent; a deviation of several per cent is therefore a
 
 This is the same device as the $Z_c$ column in a property data bank: a
 redundant determination turns a plausible wrong number into a visible
-disagreement.  A tool that computes something you cannot check is a tool
+disagreement.  A tool that computes something nobody can check is a tool
 that is right until the day it is not.
 \end{tryit}
 
@@ -1512,7 +1512,7 @@ none of it is a thermodynamic \emph{model}, though every page uses one, so
 these pages have a shelf of their own, right after Thermodynamics.  The
 path \emph{From a measurement to a parameter} walks them in order:
 \emph{Where do properties come from?}, \emph{Where to find property data},
-\emph{When a property database lies to you}, the local-composition models,
+\emph{When a property database is wrong}, the local-composition models,
 \emph{least squares}, \emph{From a database to binary parameters},
 \emph{a pair from solubility data} (\code{sle-pair}), \emph{salt mixing}
 (\code{salt-mixing}) and \emph{Four ways to price a mixture}.
@@ -1578,6 +1578,19 @@ length and the blocking row, the multiplier and the release of a constraint, ter
 laboratory analysis as a QP, and its multipliers as corrections in standard deviations, the last two on
 \code{analysis02\_weighted\_least\_squares} run in the browser.  Six worked examples, nine problems with answers, the limits.
 \declaredanchor{ch:active-set-qp}
+
+\subsection*{Quasi-Newton methods: DFP and BFGS \quad(\code{tool=quasi-newton})}\label{sec:edu-quasi-newton}
+A handbook chapter on how an optimiser that is given no curvature learns it from the steps it takes.  It goes from a walker in fog, to
+the secant in one variable, to the secant condition in many, to the two rules that fill in what the condition leaves open (DFP changes
+the curvature matrix least, BFGS its inverse; Theory Guide, \theorydest{sec:sqp-dfp-bfgs}).  A worked example by hand, the learnt bowl after zero,
+one and two steps, and the paths of both rules on Rosenbrock's valley under an exact and an inexact line search precede the questions;
+the interactive part then runs the page's own DFP and BFGS on two variables and, in the browser, the engine's
+\code{optim04\_membrane\_recovery\_scaling} (BFGS) beside \code{optim16\_sqp\_dfp\_vs\_bfgs} (DFP): the same optimum in the same
+iterations, because the active constraints and not the curvature fix the answer there.  The last section, ``The tricks nobody mentions
+'', names ten devices the engine adds to the textbook formula (Powell damping, the skipped update, the identity start, the line
+search, finite-difference slopes, the Lagrangian pair, the announcement, the meaning of converged, scaling, relaxation), each with the
+line of the run that announces it.  Seven problems with answers, placed before the interactive part, the limits and the references.
+\declaredanchor{sec:sqp-dfp-bfgs}
 
 \subsection*{Relaxation: the first rung of recycle numerics \quad(\code{tool=relaxation})}\label{sec:edu-relaxation}
 A recycle is the fixed-point problem $x=G(x)$; direct substitution multiplies the error by the loop gain $a$ and converges only for
@@ -2209,7 +2222,7 @@ habitual tables, each transcribed at its page, pinned cell by cell by the test
 and rendered as a table: Mujumdar's Table~1.1 with its eleven feed columns, his
 Table~1.5 (ha, log-mean temperature difference and inlet gas temperature,
 co-current against counter-current), his Table~1.6 and minimum-information list
-beside van~'t Land's Tables~3.1 and~3.2 as a ``before you choose'' checklist,
+beside van~'t Land's Tables~3.1 and~3.2 as a checklist to read before the choice,
 Towler's Table~10.7 (twenty dryers: feed condition, jacketed, heat-sensitive,
 vacuum, retention time, heat transfer, capacity), and the drum dryer in
 Perry's Table~12-46 and Mujumdar's numbers side by side.  A small
@@ -2231,7 +2244,7 @@ tray in air, not a jacketed vessel under vacuum).
 
 Two types were added when the page was reopened.  The \emph{flash} dryer is a pick
 only where a book makes it one: van~'t Land's continuous tree ends at it when a test
-shows the drying over in about 10~s (a switch you set; his Chapter~7 puts the largest
+shows the drying over in about 10~s (a switch set on the page; his Chapter~7 puts the largest
 particle at 1--2~mm, which the tree does not, and the page says so), and Perry and
 Mujumdar admit it for a paste mixed back with dry product.  The \emph{agitated
 vacuum} dryer is the batch answer for a liquid or a paste (Mujumdar p.~24, van~'t Land

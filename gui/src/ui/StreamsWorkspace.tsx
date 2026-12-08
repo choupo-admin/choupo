@@ -817,7 +817,7 @@ function PSDBlock({
           mass but no size distribution -- switch the unit's{" "}
           <Text span ff="monospace">model</Text> to{" "}
           <Text span ff="monospace">MSMPR</Text> or{" "}
-          <Text span ff="monospace">FVM</Text> if you need one.
+          <Text span ff="monospace">FVM</Text> where one is needed.
         </Text>
       </Stack>
     );

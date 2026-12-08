@@ -364,7 +364,7 @@ export function MenuBar({ availableWidthPx, onRowWidth }: {
   const openConverging = (picked: OpenedCase | null, fromAnswer = false) => {
     if (!picked) return;                       // dialog cancelled
     if (fromAnswer)
-      notifications.show({ title: "Opened from your assistant's answer",
+      notifications.show({ title: "Opened from the assistant's answer",
         message: `${Object.keys(picked.raw).length} files.`, color: "teal", autoClose: 4000 });
     // What a .zip held that is not in the case (a PDF in the folder, a README
     // beside it) is SAID, never dropped in silence (DEV.md 4c C107).
@@ -376,8 +376,8 @@ export function MenuBar({ availableWidthPx, onRowWidth }: {
         loadLocalCase(dir, caseFiles);
         const suffixed = name !== slugifyCaseName(picked.name);
         notifications.show({
-          title: suffixed ? `Opened as “${name}”` : "In your cases",
-          message: suffixed ? "Your work saves here." : undefined,
+          title: suffixed ? `Opened as “${name}”` : "In the cases list",
+          message: suffixed ? "Work is saved here." : undefined,
           color: "teal",
           autoClose: 3500,
         });
@@ -662,7 +662,7 @@ export function MenuBar({ availableWidthPx, onRowWidth }: {
           </Menu.Item>
           <Menu.Item disabled>
             <Text size="xs" c="dimmed" component="span">
-              Your cases stay here in Choupo; tutorials are read-only.
+              Cases stay here in Choupo; tutorials are read-only.
               Edit them with the 🤖 assistant or any text editor.
             </Text>
           </Menu.Item>
@@ -775,7 +775,7 @@ export function MenuBar({ availableWidthPx, onRowWidth }: {
               C252): a viewer in a pop-out tab, text generated from
               docs/ai/prompts.md -- no new panel. */}
           <Menu.Item onClick={() => popOutPrompts()} data-menu-prompts="">
-            The prompt for your AI assistant…
+            The prompt for an AI assistant…
           </Menu.Item>
           <Menu.Divider />
           {/* EVERY manual docs/Makefile publishes, in ITS order.

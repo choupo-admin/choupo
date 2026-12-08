@@ -150,6 +150,8 @@ import { LA_QUIZ, LA_STEPS } from "../src/ui/methods/linearAlgebraLesson.js";
 
 import { QP_QUIZ, QP_STEPS } from "../src/ui/methods/activeSetQpLesson.js";
 import { ActiveSetQpTool } from "../src/ui/methods/ActiveSetQpTool.js";
+import { QN_QUIZ, QN_STEPS } from "../src/ui/methods/quasiNewtonLesson.js";
+import { QuasiNewtonTool } from "../src/ui/methods/QuasiNewtonTool.js";
 
 import { ISO_QUIZ, ISO_STEPS } from "../src/ui/methods/adsorptionIsothermsLesson.js";
 import { AdsorptionIsothermsTool } from "../src/ui/methods/AdsorptionIsothermsTool.js";
@@ -480,6 +482,7 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "linear-algebra-without-pain": {
     quiz: LA_QUIZ, quizName: "LA_QUIZ", lesson: LA_STEPS, lessonName: "LA_STEPS",
     file: "src/ui/methods/LinearAlgebraTool.tsx", tool: LinearAlgebraTool,
+    maxQuestions: { n: 11, why: "C652: the seven problems of the page keep their ids; four are added that test the four sentences (Newton in one unknown, the step length from the curvature, a saddle from the Hessian's eigenvalues, why a forced bowl is not cheating)" },
   },
   //  No `tool`: its figures need Plotly, which does not load under node; the
   //  rendered quiz is checked in stackDispersion.test.ts, with the plot mocked.
@@ -510,6 +513,10 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
     quiz: QP_QUIZ, quizName: "QP_QUIZ", lesson: QP_STEPS, lessonName: "QP_STEPS",
     file: "src/ui/methods/ActiveSetQpTool.tsx", tool: ActiveSetQpTool,
     maxQuestions: { n: 9, why: "C535 handbook chapter: the four questions of the earlier page keep their ids, five numerical problems are added" },
+  },
+  "quasi-newton": {
+    quiz: QN_QUIZ, quizName: "QN_QUIZ", lesson: QN_STEPS, lessonName: "QN_STEPS",
+    file: "src/ui/methods/QuasiNewtonTool.tsx", tool: QuasiNewtonTool,
   },
   "adsorption-isotherms": {
     quiz: ISO_QUIZ, quizName: "ISO_QUIZ", lesson: ISO_STEPS, lessonName: "ISO_STEPS",

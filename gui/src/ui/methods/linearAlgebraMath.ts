@@ -570,3 +570,20 @@ export const A_ALL_POSITIVE: Mat = [[1, 2], [2, 1]];
 export const A_NEGATIVE_ENTRIES: Mat = [[2, -1], [-1, 2]];
 /** The rise x'Ax of the function for a small step x (f(x0 + x) ~ f(x0) + 1/2 x'Ax). */
 export const rise = (A: Mat, x: Vec): number => dot(x, matVec(A, x));
+
+/** Newton in one unknown for f(x) = 0: the iterates x0, x1, ... with the
+ *  value and slope read at each, so the page prints the table by hand. */
+export function newton1D(f: (x: number) => number, df: (x: number) => number, x0: number, n: number):
+  { x: number; f: number; df: number; next: number }[] {
+  const rows: { x: number; f: number; df: number; next: number }[] = [];
+  let x = x0;
+  for (let i = 0; i < n; i++) {
+    const fx = f(x), dfx = df(x), next = x - fx / dfx;
+    rows.push({ x, f: fx, df: dfx, next });
+    x = next;
+  }
+  return rows;
+}
+
+/** The step to the minimum of one unknown's parabola: -g'/g'' (g'' is the curvature). */
+export const minStep1D = (slope: number, curvature: number): number => -slope / curvature;

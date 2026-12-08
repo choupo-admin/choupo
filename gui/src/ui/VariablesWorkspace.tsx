@@ -69,7 +69,7 @@ const ROLE_META: Record<VarRole, { color: string; label: string; help: string }>
   constant: {
     color: "gray",
     label: "constant",
-    help: "A shared named value you own. Edit it on disk in the variables{} block; every $ref to it updates at once.",
+    help: "A shared named value of the case. Edit it on disk in the variables{} block; every $ref to it updates at once.",
   },
   manipulated: {
     color: "grape",

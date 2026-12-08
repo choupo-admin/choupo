@@ -793,7 +793,7 @@ export function WhatIfTab({ stash }: { stash: WhatIfStash }) {
                   </Collapse>
                   {kpiCurrent !== undefined && (
                     <Text size="xs" c="dimmed">
-                      You are here: <b>{knob.key}</b> = {formatSig(knobDisplay(knob))}
+                      Current point: <b>{knob.key}</b> = {formatSig(knobDisplay(knob))}
                       {knobLabel ? ` ${knobLabel}` : ""} →{" "}
                       <b>{kpiKey}</b> = {formatSig(kpiCurrent)}
                     </Text>

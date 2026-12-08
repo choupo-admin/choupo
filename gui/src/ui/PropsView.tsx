@@ -240,8 +240,8 @@ export function ValidationTable({ blocks, inline }: { blocks: ValidationBlock[];
           This is a <b>comparison</b>, not a validation. It says a model agrees
           with these data; it does <b>not</b> say the data were independent of
           the fit that produced the model&rsquo;s parameters. A model fitted to
-          this same series will sit close to it by construction. Which case you
-          are looking at is declared in the case itself — the propsDict header
+          this same series will sit close to it by construction. Which case is
+          shown is declared in the case itself — the propsDict header
           says whether the parameters saw these points.
         </Text>
         {blocks.map((b) => {
@@ -1022,7 +1022,7 @@ function EstimatePanel({
                     {!ref ? (
                       <Badge variant="filled" color="red" size="sm" radius="sm"
                         styles={{ root: { textTransform: "none" } }}
-                        title="No reference{} declared — you cannot see the estimate's error.">
+                        title="No reference{} declared — the estimate's error cannot be seen.">
                         UNVALIDATED
                       </Badge>
                     ) : shadows ? (
@@ -1034,10 +1034,10 @@ function EstimatePanel({
                     ) : null}
                     <Tooltip multiline w={290} withArrow position="bottom"
                       label={!canDownload
-                        ? "Declare a reference{} so you can SEE the error before you trust this estimate."
+                        ? "Declare a reference{} so that the error is SEEN before this estimate is trusted."
                         : SUPPORTS_SAVE_PICKER
-                          ? "Save the dated proposal .dat — a Save-As dialog lets you pick the folder."
-                          : "Downloads the dated .dat to your browser's download folder. To CHOOSE the folder, enable Firefox → Settings → General → “Always ask you where to save files” (or use a Chromium browser)."}>
+                          ? "Save the dated proposal .dat — a Save-As dialog allows the folder to be chosen."
+                          : "Downloads the dated .dat to the browser's download folder. To CHOOSE the folder, enable Firefox → Settings → General → “Always ask you where to save files” (or use a Chromium browser)."}>
                       <Button size="compact-sm"
                         variant={shadows ? "outline" : "light"} color={shadows ? "red" : "teal"}
                         leftSection={<IconDownload size={14} />}
@@ -1062,7 +1062,7 @@ function EstimatePanel({
                       <b>Shadow warning:</b> a component named <code>{comp}</code> already exists in
                       this case. Promoting this file to <code>constant/components/{comp}.dat</code> would
                       OVERRIDE it (the engine logs <code>[overlay]</code> when it does). Rename or remove
-                      the existing one if that is not what you want.
+                      the existing one if that is not intended.
                     </Text>
                   </Group>
                 </Box>

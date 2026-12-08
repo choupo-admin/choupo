@@ -111,7 +111,7 @@ describe("2. the eight refusals, each by name", () => {
   });
   it("changes with no case open", () => {
     expect(refusal(block("system/flowsheetDict", "units ();")))
-      .toContain("no case of yours is open");
+      .toContain("no case is open");
   });
   it("two case roots", () => {
     const m = refusal(block("a/system/controlDict", "x;") + block("b/system/controlDict", "y;"));
@@ -202,7 +202,7 @@ describe("5. the promise and the door cannot drift apart", () => {
     expect(read("docs/ai/brief.md")).not.toMatch(/clipboard bridge/i);
     expect(read("docs/ai/start-here.md")).not.toMatch(/clipboard bridge/i);
     expect(read("gui/src/ui/OpenFromAnswerDialog.tsx"))
-      .toContain("The engine checks the rest when you press Run.");
+      .toContain("The engine checks the rest when Run is pressed.");
   });
   it("the Welcome screen, the top bar and the no-bridge New Case offer the same door", () => {
     expect(read("gui/src/ui/WelcomeScreen.tsx")).toContain("choupo:welcome:open-answer");
