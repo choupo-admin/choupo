@@ -508,8 +508,13 @@ export const OPT_STEPS: readonly LessonStep[] = [
       + "local; Nelder-Mead does well on both, which are two variables with a penalty weight that happens to suit, "
       + "and pays elsewhere (the weight to be guessed, McKinnon's termination, growth with the number of variables).",
   },
+];
+
+/** C587 (2026-12-08): the closing group on MADS in parallel blocks, the search step and column relaxation.
+ *  Numbered after the Bayesian card's steps (8-13), so the chapter's numbers run 1..19 without a gap. */
+export const OPT_MADS_STEPS: readonly LessonStep[] = [
   {
-    n: 20,
+    n: 14,
     title: "MADS in parallel: blocks of poll points",
     body: "A poll of MADS tries 2n points around the best point found, n being the number of variables, and keeps the first "
       + "that is better.  The poll points do not depend on each other, so their simulations can run together.  The engine "
@@ -542,7 +547,7 @@ export const OPT_STEPS: readonly LessonStep[] = [
     note: "Theory Guide sec:mads-block, with the self-check that block 1 equals the one-point poll and that block 4 gives the same history on one and on four threads.",
   },
   {
-    n: 21,
+    n: 15,
     title: "The search step: speculative and quadratic",
     body: "Before the poll, an iteration may run a search: any rule that names points on the mesh.  A success ends the iteration and "
       + "skips the poll; a failure has spent the search's own simulations.  The engine has two rules, both opt-in (`search none` is the default, "
@@ -573,7 +578,7 @@ export const OPT_STEPS: readonly LessonStep[] = [
     note: "Theory Guide sec:mads-search; the engine's models are in several variables (least squares when enough points, minimum Frobenius norm when fewer) and of each limit as well.",
   },
   {
-    n: 22,
+    n: 16,
     title: "Column design by relaxation: stages as a continuous variable",
     body: "The number of stages is an integer, and the enumeration of optim06 pays one whole optimisation per value.  Relaxation makes the count "
       + "a real number.  A column of N stages becomes a superstructure: the liquid returned from the condenser may enter at any of the first few "
@@ -598,7 +603,7 @@ export const OPT_STEPS: readonly LessonStep[] = [
     note: "Kraemer, Kossack and Marquardt (2009), superstructure (a), p. 6752; Theory Guide sec:column-relaxation.  The relaxed value bounds the integer optimum only if the relaxed problem was solved to its global optimum, which nothing in the run proves.",
   },
   {
-    n: 23,
+    n: 17,
     title: "The engine's runs: optim11, optim12, optim15 and optim13",
     body: "Four shipped cases carry the group.  optim11 polls an ammonia loop in blocks on a pool of processes; its wall times are quoted from its header, because one run takes tens of seconds on a laptop.  "
       + "optim12 is optim07's problem with the quadratic search switched on, and is run in the page.  optim15 and optim13 are the two relaxation cases that finish in about a second, and are run in the page too.  "
@@ -610,7 +615,7 @@ export const OPT_STEPS: readonly LessonStep[] = [
     note: "Theory Guide sec:column-relaxation-witnesses; the headers of optim13 and optim15.",
   },
   {
-    n: 24,
+    n: 18,
     title: "A comparison not reached: optim14 and the MT1 problem",
     body: "optim14 is the largest witness of the method and the one where the relaxation does not reach the published answer.  It is problem MT1 of Viswanathan and Grossmann (1993): a three-component column with two feeds, at most 40 trays, the objective r plus the number of trays.  "
       + "The relaxation spreads the reflux over 38 candidate stages and each feed over 37: 115 variables with R and D.  The relaxed steps stop at the interior-point iteration limit with fractional shares, the neighbourhood around that unconverged answer is entirely feasible, "
@@ -620,7 +625,7 @@ export const OPT_STEPS: readonly LessonStep[] = [
     note: "Theory Guide sec:column-relaxation-witnesses, the table of optim14 at maxIter 100 and 300; Viswanathan and Grossmann, Ind. Eng. Chem. Res. 32 (1993) 2942-2949, Tables VIII, XV and XVI.",
   },
   {
-    n: 25,
+    n: 19,
     title: "The tricks nobody mentions: parallel MADS, its search and the relaxation",
     body: "Every device that the engine adds beyond the textbook formulas of this group is listed here, named, in one plain sentence, with why it is needed, what it can hide and the line of the run that announces it.  "
       + "A device that no log line announces says so.  The numbers are those of the engine runs of the group above.",
@@ -846,7 +851,7 @@ export const OPT_QUIZ: readonly QuizQuestion[] = [
     feedback: "The blocks are (1, 2) and (3, 4).  Block (1, 2) holds no improvement, so the list continues; block (3, 4) holds the third point, "
       + "the first dominating one in list order, and the fourth is simulated with it.  Four simulations in two rounds.  With evaluationBlock 1 the same poll "
       + "spends 3 simulations in 3 rounds; with 4, four simulations in one round.  The point kept is the third in every case.",
-    steps: [20],
+    steps: [14],
     origins: ["page"],
   },
   {
@@ -856,7 +861,7 @@ export const OPT_QUIZ: readonly QuizQuestion[] = [
     correct: 1,
     feedback: "c = 1.0, g = (1.0 - 3.0)/2 = -1.0, h = 1.0 - 2(1.0) + 3.0 = 2.0, so u* = -g/h = 0.5 and the model predicts 1 - 0.5 + 0.25 = 0.75.  The minimum lies between the centre and the point at u = 1, "
       + "where the simulations read the same value: the bowl is symmetric about 0.5.",
-    steps: [21],
+    steps: [15],
     origins: ["page"],
   },
   {
@@ -866,7 +871,7 @@ export const OPT_QUIZ: readonly QuizQuestion[] = [
     correct: 2,
     feedback: "N_active = 0.25 (14) + 0.75 (13) = 3.5 + 9.75 = 13.25.  The neighbourhood tries the floor and the ceiling, 13 and 14, and one more each side, 12 and 15; "
       + "a stage count outside the declared reflux candidates is listed inadmissible and not run.",
-    steps: [22],
+    steps: [16],
     origins: ["page"],
   },
 ];

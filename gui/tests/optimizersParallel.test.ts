@@ -53,7 +53,7 @@ import { MantineProvider } from "@mantine/core";
 import { describe, expect, it } from "vitest";
 
 import {
-  CITATIONS, MT1_LOG, MT1_PARAS, MT1_RECORD, OPT_QUIZ, OPT_STEPS, PARALLEL_PARAS, PARALLEL_RECORD, RELAX_PARAS,
+  CITATIONS, MT1_LOG, MT1_PARAS, MT1_RECORD, OPT_MADS_STEPS, OPT_QUIZ, PARALLEL_PARAS, PARALLEL_RECORD, RELAX_PARAS,
   SEARCH_PARAS, SEARCH_RECORD, TRICKS,
 } from "../src/ui/methods/optimizersLesson.js";
 import {
@@ -180,7 +180,7 @@ describe("the tricks and the page", () => {
   });
   it("the page draws the group in reading order, with the tricks last and the right title", () => {
     const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(OptimizersTool)));
-    for (const s of OPT_STEPS.filter((x) => x.n >= 20)) expect(html, s.title).toContain(s.title.replace(/&/g, "&amp;").replace(/'/g, "&#x27;"));
+    for (const s of OPT_MADS_STEPS) expect(html, s.title).toContain(s.title.replace(/&/g, "&amp;").replace(/'/g, "&#x27;"));
     for (const c of ["parallel", "search", "relaxation", "mt1"]) expect(html, c).toContain(`data-orf-card="${c}"`);
     expect(html).toContain("data-orf-tricks");
     expect(html).toContain("The tricks nobody mentions");
