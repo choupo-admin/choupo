@@ -205,17 +205,13 @@ int DistillationColumn::publishSimultaneous(const DictPtr& dict, const ThermoPac
                       << (partialCond ? " and the partial condenser (stage 1) are"
                                         " equilibrium devices" : " is an equilibrium device")
                       << ".  The vapour of a tray depends on every stage below it,"
-                         " so the Newton used the dense finite-difference Jacobian"
-                         " (no block-tridiagonal structure declared).\n";
+                         " so the Newton used " << in.murphreeJacobianRan << ".\n";
             if (splitRan)
                 std::cout << "  [column] Murphree on a stage with two liquids: y* is the"
                              " vapour in equilibrium with BOTH liquids (equal activities,"
                              " K^I x^I = K^II x^II); the overall liquid has no K of its"
                              " own and is not used (a modelling choice).\n";
-            if (EmvMesh > 1.0)
-                std::cout << "  [column] E_MV EXCEEDS 1: physical on a cross-flow tray"
-                             " whose liquid is not well mixed; NOT CHECKED: the plug-flow"
-                             " ceiling (needs the point efficiency and mV/L).\n";
+            announceMurphreeAboveOne(EmvMesh, verbosity);
         }
     }
     sVector xD(n);
@@ -348,6 +344,31 @@ int DistillationColumn::publishSimultaneous(const DictPtr& dict, const ThermoPac
 
     produced_.clear();
     ProcessStream dStream = makeDistillate(thermo, xD, D, P, T[0], condenser);
+    bool   subcooledReflux = false;
+    scalar T_bubReflux = 0.0, T_Reflux = 0.0;
+    //  C603 S1: SUBCOOLED REFLUX ON THE FULL MESH.  Stage 1's energy row priced the reflux
+    //  at T_R; the reflux and the distillate leave the same drum, so the distillate is
+    //  published at T_R too, and the condenser duty (Tcond = dStream.T below) removes the
+    //  sensible heat of the whole condensate: one state for the residual, Q_c and H_D.
+    //  Judged on the converged state only, as the Wang-Henke path does.
+    if (fullMeshWord && operDict->found("refluxTemperature"))
+    {
+        const scalar T_reflux = operDict->lookupScalar("refluxTemperature", Dims::temperature);
+        const scalar T_bub = dStream.T;
+        if (!dStream.phasePinned)
+            throw std::runtime_error("DistillationColumn '" + dict->name()
+                + "': `refluxTemperature` needs the distillate's bubble point,"
+                  " and it was not solved for this package (see the"
+                  " [distillate] announcement).  Remove the key.");
+        if (T_reflux > T_bub)
+            throw std::runtime_error("DistillationColumn '" + dict->name()
+                + "': refluxTemperature " + std::to_string(T_reflux)
+                + " K is ABOVE the distillate's bubble point "
+                + std::to_string(T_bub) + " K at the column pressure; a total"
+                  " condenser cannot return a liquid hotter than that.");
+        dStream.T = T_reflux;
+        subcooledReflux = true;  T_bubReflux = T_bub;  T_Reflux = T_reflux;
+    }
     //  THE DECANTER (C538 B4): the condensate xD is split at the decanter T; the
     //  reflux actually returned is the declared liquid, and the distillate is
     //  what is left of the condensate, a liquid at the decanter temperature.
@@ -584,6 +605,32 @@ int DistillationColumn::publishSimultaneous(const DictPtr& dict, const ThermoPac
             top.x1  = x[0];
         }
         const scalar Q_cond = condenserDuty(hs, condenser, top);
+        //  C603 S2: THE SUBCOOLED REFLUX, SPLIT FROM INDEPENDENT TERMS.  Condensing: the
+        //  solver's own top vapour V_1 down to the condensate's bubble point; subcooling:
+        //  the whole condensate (R+1) D from the bubble point to T_R.  Their sum is
+        //  Q_condenser (the envelope above, V_1 [hV - hL(T_R)]); the difference is
+        //  printed, and is zero exactly when the solver's V_1 equals (R+1) D.
+        if (subcooledReflux)
+        {
+            const scalar Qcnd = -top.Vtop * (hs.hV(xD, T[0]) - hs.hL(xD, T_bubReflux));
+            const scalar Qsub = -(R + 1.0) * D * (hs.hL(xD, T_bubReflux) - hs.hL(xD, T_Reflux));
+            const scalar phi  = (R * D > 0.0) ? L[0] / (R * D) - 1.0 : 0.0;
+            kpis_["refluxSubcooling_K"]        = T_bubReflux - T_Reflux;
+            kpis_["Q_condenserCondensing_kW"]  = Qcnd;
+            kpis_["Q_condenserSubcooling_kW"]  = Qsub;
+            kpis_["refluxInternalToExternal"]  = 1.0 + phi;
+            if (verbosity >= 1)
+                std::cout << std::setprecision(6)
+                          << "  [subcooled reflux] fullMESH: T_R = " << T_Reflux << " K, "
+                          << (T_bubReflux - T_Reflux) << " K below the bubble point "
+                          << T_bubReflux << " K, inside stage 1's energy row (no phi loop);"
+                             " internal/external reflux L_1/(R D) = " << 1.0 + phi
+                          << " (phi = " << phi << ").\n"
+                          << "  [subcooled reflux] condenser duty: condensing " << Qcnd
+                          << " kW + subcooling " << Qsub << " kW = " << Qcnd + Qsub
+                          << " kW against Q_condenser " << Q_cond << " kW; difference "
+                          << Qcnd + Qsub - Q_cond << " kW.\n";
+        }
         auto H = [&](scalar Fx, scalar Tx, scalar vfx, const sVector& zx) {
             return Fx * hs.hQuality(vfx, zx, Tx);
         };

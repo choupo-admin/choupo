@@ -343,6 +343,10 @@ struct CmoFeedQuality
 };
 
 
+//  E_MV above 1: ONE announcement for the Wang-Henke path and the full MESH (C603 S2).
+//  Prints nothing at or below 1 or under verbosity 1.
+void announceMurphreeAboveOne(double Emv, int verbosity);
+
 //  THE TWO KEY PURITIES ARE PUBLISHED FOR THE KEYS, NEVER FOR A POSITION (C504).
 //  `x_D_LK` / `x_B_HK` used to read component 0 of the distillate and the LAST
 //  component of the bottoms: right only for a binary written light to heavy.
