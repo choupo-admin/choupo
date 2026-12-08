@@ -525,7 +525,7 @@ export function LinearAlgebraTool(): JSX.Element {
       </P>),
       bench(<HessianBridge />),
       bench(<FourSentences id="jacobian-hessian-end" title="Four sentences" lines={BOX_JACOBIAN_HESSIAN} />),
-      { kind: "heading", title: "The tricks nobody tells you" },
+      { kind: "heading", title: "The tricks nobody tells you: the Newton step" },
       bench(<P>
         Newton's method as written above is not what runs. The solver adds the devices of the table, each
         named with its reason, what it can hide and the log line that announces it, or the statement that none does.
@@ -666,7 +666,7 @@ export function LinearAlgebraTool(): JSX.Element {
         <FourSentences id="jacobian-hessian-end6" title="Four sentences" lines={BOX_JACOBIAN_HESSIAN} />
         <FourSentences id="cheating-end" title="Four more, about forcing the bowl" lines={BOX_CHEATING} />
       </Stack>),
-      { kind: "heading", title: "The tricks nobody tells you" },
+      { kind: "heading", title: "The tricks nobody tells you: the optimiser" },
       bench(<P>
         Newton's method on the gradient, as written above, is not what runs. The solver adds the devices of the
         table, each named with its reason, what it can hide and the log line that announces it, or the statement that
