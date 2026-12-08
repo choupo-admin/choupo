@@ -183,8 +183,8 @@ function JacobianGrid({ id, caption, pattern, base, notes }: {
             stroke={on ? "none" : DIM} strokeWidth={1} strokeDasharray={on ? undefined : "3 3"} opacity={on ? 0.9 : 0.6} />
         );
       }))}
-      <Label x={GX} y={GY + N_TRAY * CELL + 28} t={notes[0]} anchor="start" size={13} />
-      <Label x={GX} y={GY + N_TRAY * CELL + 48} t={notes[1]} anchor="start" size={13} c={DIM} />
+      <Label x={150} y={GY + N_TRAY * CELL + 28} t={notes[0]} anchor="start" size={13} />
+      <Label x={150} y={GY + N_TRAY * CELL + 48} t={notes[1]} anchor="start" size={13} c={DIM} />
     </Fig>
   );
 }
@@ -203,7 +203,7 @@ export function JacobianGridMurphree(): JSX.Element {
   return (
     <JacobianGrid id="jacobian-grid-murphree" pattern={murphreePattern(N_TRAY)} base={bandPattern(N_TRAY)}
       caption="The same map with Murphree efficiency: the vapour leaving a tray depends on every tray below it, so the upper part of the grid fills in (orange) and the matrix is no longer a band."
-      notes={["orange: new nonzeros, each tray sees every tray below", "blue: the band as before"]} />
+      notes={["orange: new nonzeros, each tray's vapour sees every tray below", "blue: the band as before"]} />
   );
 }
 
@@ -350,7 +350,7 @@ export function BowlSaddleRidgeContours(): JSX.Element {
 // ---------------------------------------------------------------------------
 
 const SAD = 0.8;
-const P3 = (x: number, y: number, z: number): V2 => [280 + 100 * x + 35 * y, 150 - 22 * y - 48 * z];
+const P3 = (x: number, y: number, z: number): V2 => [280 + 100 * x + 90 * y, 150 - 8 * y - 48 * z];
 const saddleZ = (x: number, y: number): number => SAD * (y * y - x * x);
 const range = (a: number, b: number, n: number): number[] => Array.from({ length: n + 1 }, (_, i) => a + ((b - a) * i) / n);
 
@@ -368,28 +368,29 @@ function SaddleMesh(): JSX.Element {
 export function HorseSaddle(): JSX.Element {
   const alongX = pts(range(-1.4, 1.4, 40).map((x) => P3(x, 0, saddleZ(x, 0))));
   const alongY = pts(range(-1.4, 1.4, 40).map((y) => P3(0, y, saddleZ(0, y))));
-  const slide = (x0: number, x1: number): [V2, V2] => [P3(x0, 0, saddleZ(x0, 0)), P3(x1, 0, saddleZ(x1, 0))];
-  const climb = (y0: number, y1: number): [V2, V2] => [P3(0, y0, saddleZ(0, y0)), P3(0, y1, saddleZ(0, y1))];
+  const onX = (x0: number, x1: number): [V2, V2] => [P3(x0, 0, saddleZ(x0, 0)), P3(x1, 0, saddleZ(x1, 0))];
+  const onY = (y0: number, y1: number): [V2, V2] => [P3(0, y0, saddleZ(0, y0)), P3(0, y1, saddleZ(0, y1))];
   const cen = P3(0, 0, 0);
+  const ends = { r: P3(1.4, 0, saddleZ(1.4, 0)), l: P3(-1.4, 0, saddleZ(-1.4, 0)), b: P3(0, 1.4, saddleZ(0, 1.4)), f: P3(0, -1.4, saddleZ(0, -1.4)) };
   return (
     <Fig id="horse-saddle" w={560} h={270}
       caption="A horse saddle: from the centre the ground falls to both sides and rises to the front and the back, so the slope alone does not say whether this is a bottom.">
       <SaddleMesh />
       <path d={alongX} fill="none" stroke={RED} strokeWidth={3.4} />
       <path d={alongY} fill="none" stroke={GREEN} strokeWidth={3.4} />
-      {([[0.75, 1.15], [-0.75, -1.15]] as V2[]).map(([a, b], i) => {
-        const [p, q] = slide(a, b);
-        return <Arrow key={`d${i}`} x1={p[0]} y1={p[1] - 12} x2={q[0]} y2={q[1] - 12} c={RED} w={3} head={11} />;
+      {([[0.7, 1.15], [-0.7, -1.15]] as V2[]).map(([a, b], i) => {
+        const [p, q] = onX(a, b);
+        return <Arrow key={`d${i}`} x1={p[0]} y1={p[1] + 16} x2={q[0]} y2={q[1] + 16} c={RED} w={3} head={11} />;
       })}
-      {([[0.75, 1.15], [-0.75, -1.15]] as V2[]).map(([a, b], i) => {
-        const [p, q] = climb(a, b);
-        return <Arrow key={`u${i}`} x1={p[0] + 12} y1={p[1]} x2={q[0] + 12} y2={q[1]} c={GREEN} w={3} head={11} />;
+      {([[0.7, 1.15], [-0.7, -1.15]] as V2[]).map(([a, b], i) => {
+        const [p, q] = onY(a, b);
+        return <Arrow key={`u${i}`} x1={p[0]} y1={p[1] - 14} x2={q[0]} y2={q[1] - 14} c={GREEN} w={3} head={11} />;
       })}
       <Dot x={cen[0]} y={cen[1]} c={INK} r={6} />
-      <Label x={P3(1.35, 0, saddleZ(1.35, 0))[0] + 4} y={P3(1.35, 0, saddleZ(1.35, 0))[1] + 26} t="down" c={RED} anchor="start" weight={600} />
-      <Label x={P3(-1.35, 0, saddleZ(-1.35, 0))[0] - 4} y={P3(-1.35, 0, saddleZ(-1.35, 0))[1] + 26} t="down" c={RED} anchor="end" weight={600} />
-      <Label x={P3(0, 1.4, saddleZ(0, 1.4))[0] + 8} y={P3(0, 1.4, saddleZ(0, 1.4))[1] - 6} t="up (back)" c={GREEN} anchor="start" weight={600} />
-      <Label x={P3(0, -1.4, saddleZ(0, -1.4))[0] + 8} y={P3(0, -1.4, saddleZ(0, -1.4))[1] + 4} t="up (front)" c={GREEN} anchor="start" weight={600} />
+      <Label x={ends.r[0] + 4} y={ends.r[1] + 30} t="down" c={RED} anchor="start" weight={600} />
+      <Label x={ends.l[0] - 4} y={ends.l[1] + 30} t="down" c={RED} anchor="end" weight={600} />
+      <Label x={ends.b[0] + 6} y={ends.b[1] - 22} t="up (back)" c={GREEN} anchor="start" weight={600} />
+      <Label x={ends.f[0] - 6} y={ends.f[1] - 22} t="up (front)" c={GREEN} anchor="end" weight={600} />
       <Label x={280} y={262} t="a horse saddle" c={DIM} size={13} />
     </Fig>
   );
@@ -398,30 +399,24 @@ export function HorseSaddle(): JSX.Element {
 /** The pretend bowl drawn over a saddle: every step goes down. */
 export function PretendBowlOverSaddle(): JSX.Element {
   const xw = 0.6, zw = saddleZ(xw, 0);
-  const g = -2 * SAD * xw, k = 2 * SAD;
-  const bowlX = (x: number): number => zw + g * (x - xw) + 0.5 * k * (x - xw) ** 2;
-  const bowlY = (y: number): number => zw + 0.5 * k * y * y;
-  const xb = xw - g / k;
   const alongX = pts(range(-1.4, 1.4, 40).map((x) => P3(x, 0, saddleZ(x, 0))));
-  const bx = pts(range(-0.1, 1.6, 30).map((x) => P3(x, 0, bowlX(x))));
-  const by = pts(range(-1, 1, 30).map((y) => P3(xw, y, bowlY(y))));
-  const w = P3(xw, 0, zw), b = P3(xb, 0, bowlX(xb));
-  const walkPath = range(xw, xb, 14).map((x) => P3(x, 0, bowlX(x)));
-  const tip = walkPath[walkPath.length - 1] ?? w, pre = walkPath[walkPath.length - 3] ?? w;
+  const w = P3(xw, 0, zw);
+  const depth = 62, half = 80;
+  const bottom: V2 = [w[0], w[1] + depth];
+  const bowl = pts(range(-half, half, 40).map((d) => [w[0] + d, bottom[1] - depth * 0.9 * (d / half) ** 2] as V2));
   return (
     <Fig id="pretend-bowl" w={560} h={270}
-      caption="The pretend bowl: the walker's slope and the bowl's curvature are used to choose the step, which then goes down the bowl; the real ground may fall further, and is checked at the end.">
+      caption="The pretend bowl: the walker's slope and a bowl-shaped curvature choose the step, which goes down the bowl; the real ground may fall further, and is checked at the end.">
       <SaddleMesh />
       <path d={alongX} fill="none" stroke={RED} strokeWidth={3} opacity={0.9} />
       <path d={pts(range(-1.4, 1.4, 40).map((y) => P3(xw, y, saddleZ(xw, y))))} fill="none" stroke={GREEN} strokeWidth={3} opacity={0.9} />
-      <path d={bx} fill="none" stroke={ORANGE} strokeWidth={2.4} strokeDasharray="6 4" />
-      <path d={by} fill="none" stroke={ORANGE} strokeWidth={2.4} strokeDasharray="6 4" />
-      <path d={pts(walkPath)} fill="none" stroke={ORANGE} strokeWidth={5} strokeLinecap="round" />
-      <Arrow x1={pre[0]} y1={pre[1]} x2={tip[0]} y2={tip[1]} c={ORANGE} w={5} head={13} />
+      <path d={bowl} fill="none" stroke={ORANGE} strokeWidth={3} strokeDasharray="7 5" />
+      <Arrow x1={w[0]} y1={w[1] + 6} x2={bottom[0]} y2={bottom[1] - 2} c={ORANGE} w={5} head={14} />
       <Dot x={w[0]} y={w[1]} c={INK} r={6.5} />
-      <Dot x={b[0]} y={b[1]} c={ORANGE} r={5} />
-      <Label x={w[0] - 30} y={w[1] - 30} t="walker" anchor="end" weight={600} />
-      <Label x={b[0] + 12} y={b[1] - 16} t="bottom of the pretend bowl" c={ORANGE} anchor="start" size={12} />
+      <Dot x={bottom[0]} y={bottom[1]} c={ORANGE} r={5} />
+      <line x1={w[0] - 5} y1={w[1] - 6} x2={w[0] - 50} y2={w[1] - 40} stroke={INK} strokeWidth={1.2} />
+      <Label x={w[0] - 54} y={w[1] - 44} t="walker" anchor="end" weight={600} />
+      <Label x={bottom[0] + 14} y={bottom[1] + 18} t="bottom of the pretend bowl" c={ORANGE} anchor="start" size={12} />
       <Label x={280} y={262} t="the pretend bowl chooses the step" c={ORANGE} weight={700} />
     </Fig>
   );
@@ -435,17 +430,22 @@ export function PretendBowlOverSaddle(): JSX.Element {
 export function MountainPassWalker(): JSX.Element {
   const h = (u: number): number =>
     0.3 + Math.exp(-(((u + 1.3) / 0.7) ** 2)) + Math.exp(-(((u - 1.3) / 0.7) ** 2)) - 0.9 * Math.exp(-(((u - 3.4) / 0.6) ** 2));
-  const X = (u: number): number => 40 + ((u + 3) / 7.5) * 480;
+  const X = (u: number): number => 20 + ((u + 3) / 7.5) * 350;
   const Y = (v: number): number => 196 - v * 92;
   const us = range(-3, 4.5, 150);
   const prof = us.map((u) => [X(u), Y(h(u))] as V2);
   let ub = 2.5;
   for (const u of us) if (u > 2.5 && h(u) < h(ub)) ub = u;
   const walkerY = Y(h(0));
+  // across the pass: the same point is the top of a hump
+  const cx = 470, hump = range(-1.2, 1.2, 40).map((v) => [cx + v * 70, walkerY + 55 * v * v] as V2);
   return (
     <Fig id="mountain-pass" w={560} h={300}
-      caption="A walker stopped on a mountain pass: the ground is flat under the feet, as it is at a bottom, but it rises to the two peaks and falls away to the sides; the true valley bottom lies further on.">
-      <path d={`${pts(prof)} L520 270 L40 270 Z`} fill={DIM} opacity={0.18} />
+      caption="A walker stopped on a mountain pass: along the ridge the ground is flat under the feet and dips between two peaks, across the pass it is a hump falling to both sides; flat as at a bottom, but not a bottom, and the true bottom lies further on.">
+      <Label x={195} y={22} t="along the ridge" weight={700} />
+      <Label x={cx} y={22} t="across the pass" weight={700} />
+      <line x1={392} y1={34} x2={392} y2={270} stroke={DIM} strokeWidth={1} strokeDasharray="3 4" opacity={0.6} />
+      <path d={`${pts(prof)} L${X(4.5)} 270 L${X(-3)} 270 Z`} fill={DIM} opacity={0.18} />
       <path d={pts(prof)} fill="none" stroke={INK} strokeWidth={3} />
       <Label x={X(-1.3)} y={Y(h(-1.3)) - 12} t="peak" c={DIM} size={13} />
       <Label x={X(1.3)} y={Y(h(1.3)) - 12} t="peak" c={DIM} size={13} />
@@ -455,6 +455,13 @@ export function MountainPassWalker(): JSX.Element {
       <Dot x={X(ub)} y={Y(h(ub))} c={GREEN} r={7} />
       <Label x={X(ub)} y={Y(h(ub)) + 30} t="the true bottom" c={GREEN} weight={700} />
       <Arrow x1={X(0.5)} y1={walkerY + 40} x2={X(ub) - 14} y2={Y(h(ub)) + 12} c={DIM} w={2} head={9} />
+      <path d={`M${cx - 84} 270 L${cx - 84} ${hump[0]?.[1] ?? 0} ${pts(hump).replace("M", "L")} L${cx + 84} ${hump[hump.length - 1]?.[1] ?? 0} L${cx + 84} 270 Z`} fill={DIM} opacity={0.18} />
+      <path d={pts(hump)} fill="none" stroke={INK} strokeWidth={3} />
+      <line x1={cx - 50} y1={walkerY} x2={cx + 50} y2={walkerY} stroke={ORANGE} strokeWidth={3} strokeDasharray="7 4" />
+      <Walker x={cx} y={walkerY} />
+      <Arrow x1={cx - 40} y1={walkerY + 30} x2={cx - 70} y2={walkerY + 62} c={RED} w={3.4} head={11} />
+      <Arrow x1={cx + 40} y1={walkerY + 30} x2={cx + 70} y2={walkerY + 62} c={RED} w={3.4} head={11} />
+      <Label x={cx} y={walkerY + 90} t="falls to both sides" c={RED} weight={600} size={13} />
     </Fig>
   );
 }
