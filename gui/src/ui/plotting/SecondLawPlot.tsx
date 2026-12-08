@@ -36,11 +36,10 @@
 
 import { secondLawBars, type SecondLawSurface, type SecondLawRow } from "../../case/secondLawSurface.js";
 import { Plot, PLOT_COLORS, PLOT_CONFIG, darkLayout } from "./plotly.js";
+import { ink } from "../../theme/inks";
 import { dutyLabel, formatSig, kWToDisplay, type DutyUnit } from "../../state/displayUnits.js";
 
 
-const RED = "#ef5350";
-const GREY = "#9e9e9e";
 
 export function SecondLawPlot({ surface, duty }: { surface: SecondLawSurface; duty: DutyUnit }) {
   const U = dutyLabel(duty);
@@ -60,7 +59,7 @@ export function SecondLawPlot({ surface, duty }: { surface: SecondLawSurface; du
   // Plotly draws a horizontal bar chart bottom-up: reverse so the largest is on top.
   const ordered = shown.slice().reverse();
   const colour = (r: SecondLawRow) =>
-    r.outcome === "VIOLATES" ? RED : r.outcome === "NOT_JUDGED" ? GREY : PLOT_COLORS.series[1];
+    r.outcome === "VIOLATES" ? ink("error") : r.outcome === "NOT_JUDGED" ? PLOT_COLORS.axis : ink("heat");
   const total = shown.reduce((a, r) => a + Math.max(r.exDestroyedKW ?? 0, 0), 0);
 
   const data = [{
