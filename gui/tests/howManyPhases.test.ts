@@ -102,7 +102,7 @@ const ENGINE_TEXT: Record<string, readonly (string | RegExp)[]> = {
     "best.unstable = (best.tmMin < tmTol);", "best.marginal = d > tmMarginalDistinct;",
   ],
   "src/solver/StabilityTest.H": [
-    /tmTol\s*=\s*-1\.0e-3,/, /maxIter\s*=\s*100,/, /ssTol\s*=\s*1\.0e-6,/,
+    /tmRefusalThreshold\s*=\s*-1\.0e-3;/, /tmTol\s*=\s*tmRefusalThreshold,/, /maxIter\s*=\s*100,/, /ssTol\s*=\s*1\.0e-6,/,
     /tmMarginalFloor\s*=\s*1\.0e-8;/, /tmMarginalDistinct\s*=\s*1\.0e-3;/,
   ],
   "src/propertyOps/PropertyScanBinary.cpp": [

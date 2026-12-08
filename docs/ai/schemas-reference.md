@@ -712,7 +712,7 @@ Two-phase (or three-phase) equilibrium flash at a declared temperature and press
 | `T` |   | number | K | Override the feed temperature; if omitted, the flash uses the feed T. |
 | `P` |   | number | Pa | Override the feed pressure; if omitted, the flash uses the feed P. |
 | `phaseSet` |   | string | - | Which phases the flash is allowed to find. `auto` makes the phase set a RESULT rather than an input — the engine decides from what it alr… |
-| `certifyLiquids` |   | string | - | Opt-in, information only (C550 S2c). Prints, after the result, a stability verdict for each liquid the flash publishes: PROVEN STABLE, UN… |
+| `certifyLiquids` |   | string | - | Default for phaseSet LL and VLLE (C655): the flash proves its published liquids with the interval certificate on its own decision thresho… |
 | `alphaRich` |   | string | — | Labels which of two liquids is which, for a liquid-liquid split. A label, not a constraint: it names the phases in the report without ste… |
 | `betaRich` |   | string | — | The counterpart of alphaRich. |
 
@@ -906,7 +906,7 @@ Isothermal two-phase flash at fixed T and P. Both are optional overrides of the 
 | `T` |   | number | K | Override the feed temperature; if omitted, the flash uses the feed T. |
 | `P` |   | number | Pa | Override the feed pressure; if omitted, the flash uses the feed P. |
 | `phaseSet` |   | string | - | Which phases the flash is allowed to find. `auto` makes the phase set a RESULT rather than an input — the engine decides from what it alr… |
-| `certifyLiquids` |   | string | - | Opt-in, information only (C550 S2c). Prints, after the result, a stability verdict for each liquid the flash publishes: PROVEN STABLE, UN… |
+| `certifyLiquids` |   | string | - | Default for phaseSet LL and VLLE (C655): the flash proves its published liquids with the interval certificate on its own decision thresho… |
 | `alphaRich` |   | string | — | Labels which of two liquids is which, for a liquid-liquid split. A label, not a constraint: it names the phases in the report without ste… |
 | `betaRich` |   | string | — | The counterpart of alphaRich. |
 
