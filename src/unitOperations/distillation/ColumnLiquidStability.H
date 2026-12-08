@@ -79,6 +79,16 @@ int check(const std::string& unitName, const ThermoPackage& thermo, scalar P_bar
           UnitProfile& profile, std::map<std::string, scalar>& kpis,
           const std::vector<solver::StabilityResult>* policyVerdict = nullptr);
 
+//  C550 S2c, COLUMN HALF: `operation { certifyLiquids yes; }`.  INFORMATION ONLY.  After the
+//  column is accepted, each stage's PUBLISHED liquid (the two liquids xI_/xII_ of a split stage,
+//  the stage x otherwise) is handed to solver::certifyLiquidStability at the stage's own (T, P).
+//  Adds the profile column `proven` (1 proven stable, 0 undecided, -1 unstable, -2 not
+//  certifiable; the worst of a split stage's two liquids), the KPIs `stagesProven`,
+//  `stagesCertUnstable`, `stagesUndecided`, `stagesNotCertifiable`, and prints the table headed
+//  `proven (model, T, P)`.  Never refuses, never read by the phase policy or the solve.
+void certifyStages(const std::string& unitName, const ThermoPackage& thermo, scalar P_bar,
+                   UnitProfile& profile, std::map<std::string, scalar>& kpis, int verbosity);
+
 //  The overhead condensate of a TOTAL condenser (composition y_1 at its bubble
 //  point): refused when it is two liquids, pointing at `condenser { type
 //  decanter; }` (C538 B4).  Returns 0 or 1.

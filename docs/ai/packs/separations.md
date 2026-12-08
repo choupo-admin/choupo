@@ -161,7 +161,8 @@ Decanter (two liquids, no vapour): needs a `gammaGamma` package as in §5 (or a 
 { name DEC; type isothermalFlash; in feed; outputs ( waterRich butanolRich );
   operation { T 320 K; P 1.013 bar; phaseSet LL; alphaRich water; betaRich nButanol; } }
 ```
-`phaseSet`: `VL` (default) · `LL` · `VLLE` (ports vapour, liquidAlpha, liquidBeta) · `auto`; `alphaRich`/`betaRich` route the liquids. LL and VLLE default to `model tpdNewton;` (C550 S3c: stability test, incipient phase, Newton, verification; the Nelder-Mead Gibbs minimisation is the announced fall-back, or first with `model gibbsMinimisation;`); `rachfordRice` with LL is refused (K=1). No split at (T, P): second port F = 0. Both liquids on ONE activity model.
+`phaseSet`: `VL` (default) · `LL` · `VLLE` (ports vapour, liquidAlpha, liquidBeta) · `auto`; `alphaRich`/`betaRich` route the liquids. LL and VLLE default to `model tpdNewton;` (C550 S3c; Nelder-Mead Gibbs minimisation is the announced fall-back, or `model gibbsMinimisation;`); `rachfordRice` with LL is refused (K=1). No split: second port F = 0. One activity model for both liquids.
+VL flash `model nonsmooth;` (opt-in, sec:flash-nonsmooth): one equation for every regime; same numbers.
 
 ## 7. Design guidance (do this by hand BEFORE writing the case)
 
