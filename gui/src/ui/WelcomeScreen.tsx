@@ -300,9 +300,8 @@ export function WelcomeScreen() {
           source of truth.
         </Text>
         <Text size="xs" c="dimmed" ta="center" maw={620}>
-          Contributions: bug reports, and proposals of a model, tutorial,
-          validation dataset or unit operation (development remains
-          maintainer-led).
+          Bug reports and proposals (a model, a tutorial, a validation dataset,
+          a unit operation) are welcome; development remains maintainer-led.
         </Text>
         <Text size="xs" c="dimmed" ta="center">
           Created and maintained by{" "}
