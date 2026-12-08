@@ -1671,13 +1671,28 @@ SQPResult sqp(const SQPEvaluator& eval,
             for (std::size_t j = 0; j < n; ++j)
                 r[j] = theta * y[j] + (1.0 - theta) * Bs[j];
             const scalar sr = dotv(s, r);
-            if (sr > 1.0e-14)
+            if (sr > 1.0e-14 && !opts.dfpUpdate)
             {
                 // B += -(Bs Bs^T)/(s^T B s) + (r r^T)/(s^T r)
                 for (std::size_t i = 0; i < n; ++i)
                     for (std::size_t j = 0; j < n; ++j)
                         B[i][j] += -(Bs[i] * Bs[j]) / sBs
                                  +  (r[i]  * r[j])  / sr;
+            }
+            else if (sr > 1.0e-14)
+            {
+                // C649, DFP in its direct form on B (Theory Guide
+                // sec:sqp-dfp-bfgs), with rho = 1/(s^T r):
+                //   B+ = (I - rho r s^T) B (I - rho s r^T) + rho r r^T
+                //      = B - rho (r Bs^T + Bs r^T) + (rho^2 s^T B s + rho) r r^T
+                // (B symmetric, so s^T B = (Bs)^T).  It is the DFP update of
+                // H = B^-1 written for B; SPD is kept because s^T r > 0.
+                const scalar rho = 1.0 / sr;
+                const scalar crr = rho * rho * sBs + rho;
+                for (std::size_t i = 0; i < n; ++i)
+                    for (std::size_t j = 0; j < n; ++j)
+                        B[i][j] += -rho * (r[i] * Bs[j] + Bs[i] * r[j])
+                                 +  crr * r[i] * r[j];
             }
             else
             {
@@ -1705,8 +1720,9 @@ SQPResult sqp(const SQPEvaluator& eval,
             t.mu = mu; t.alpha = alpha; t.watchdog = watchdog;
             if (opts.adaptiveFd) { t.fdReport = fdReportStr; t.sigmaLamEq = sigEq; t.sigmaLamIneq = sigIneq; }
             if (skipped)
-                t.note = "BFGS skipped -- curvature condition violated,"
-                         " likely gradient noise";
+                t.note = std::string(opts.dfpUpdate ? "DFP" : "BFGS")
+                         + " skipped -- curvature condition violated,"
+                           " likely gradient noise";
             else if (fullRejectedThoughFeasImproved)
                 t.note = "Maratos: full step improved feasibility but the"
                          " merit rejected it (watchdog is the only v1 relief)";
