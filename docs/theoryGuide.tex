@@ -18650,7 +18650,9 @@ collapses.
 
 Choupo's SQP offers two ways of learning the curvature of the problem:
 the damped BFGS of §\ref{sec:sqp-bfgs} (the default) and, opt-in, the
-older Davidon--Fletcher--Powell (DFP) update,
+older Davidon--Fletcher--Powell (DFP) update \cite{Davidon1959,FletcherPowell1963}
+whose successor BFGS was found independently by four authors in 1970
+\cite{Broyden1970,Fletcher1970,Goldfarb1970,Shanno1970},
 \begin{verbatim}
 options { hessianUpdate dfp; }      // default: hessianUpdate bfgs;
 \end{verbatim}
