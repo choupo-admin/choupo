@@ -108,7 +108,9 @@ void applyLiquidCertificate(FlashSolution& sol, const ThermoPackage& thermo,
         case StabilityVerdict::NotCertifiable:
             if (say)
                 std::cout << "  [flash] liquids " << v.sentence << "\n\n";
-            AdvisoryLog::instance().add("solver", "info", where, v.sentence);
+            //  No advisory: NOT CERTIFIABLE is a property of the declared model
+            //  (C655 design record), said once at verbosity >= 2; a run below
+            //  that verbosity prints and publishes exactly what it did before.
             break;
         case StabilityVerdict::Undecided:
         {
