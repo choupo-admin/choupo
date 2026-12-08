@@ -8,7 +8,13 @@
 //  assembly (any of them moves an entry by O(1) of its row, far above the 1e-6 it is held to).
 //   (1) E = 1.191, the map on every tray (jTop 0), no box;
 //   (2) E = 0.6, jTop 1 (stage 1 a device), a box that turns some probes one-sided;
-//   (3) the map applied by applyMap equals the residual's own recursion, entry for entry.
+//   (3) the map applied by applyMap equals the residual's own recursion, entry for entry;
+//   (4) THE KINK: a trace component whose vapour sits at ~1e-16 and a row term priced only for
+//       y > 0 (the vapour's ideal-gas enthalpy skips y_i <= 0, ThermoPackage.cpp:1912).  With
+//       E = 1.191 the map's (1 - E) < 0 alternates the sign of a probe's displacement down the
+//       trays, so the dense differences themselves cross zero; the chain rule must give what
+//       they give (before the two side slopes of C603 S3 it gave one side: 0.24 of a row on
+//       column14's energy rows).
 //  Build: g++ -std=c++17 -I src test/murphree_jacobian_check.cpp
 //             src/unitOperations/distillation/ColumnMurphreeJacobian.cpp
 #include "unitOperations/distillation/ColumnMurphreeJacobian.H"
@@ -29,12 +35,17 @@ static void check(bool ok, const char* what, double v = 0.0)
 
 static const std::size_t N = 9, bs = 4, n = 3;
 
+static bool kinkOn = false;          // case (4)
+static sVector u0kink;               // the point case (4) is taken at
+
 static sVector yStar(const sVector& u, std::size_t k)
 {
     const double* b = &u[k*bs];
     sVector y(n);
     for (std::size_t i = 0; i < n; ++i)
         y[i] = (1.0 + 0.1*i) * std::exp(0.3*b[0] - 0.2*(i+1)*b[2]) * (1.0 + b[1]*b[3]) / (1.0 + i);
+    if (kinkOn)   // the last component a trace: ~1e-16 at u0, an O(1e-2) slope in u
+        y[n-1] = 1.0e-16 * (1.0 + 0.3*k) + 1.0e-2 * (b[0] - u0kink[k*bs]) - 2.0e-2 * (b[3] - u0kink[k*bs + 3]);
     return y;
 }
 
@@ -47,6 +58,12 @@ static sVector rows(const sVector& u, const std::vector<sVector>& y)
             double s = std::sin(u[j*bs + r]) * y[j][r % n] + 0.5 * y[j][(r+1) % n] * y[j][(r+1) % n];
             if (j + 1 < N) s += u[(j+1)*bs + (r+2) % bs] * y[j+1][r % n] + std::exp(0.1*y[j+1][(r+2) % n]);
             if (j > 0)     s += std::cos(u[(j-1)*bs + r]) * (1.0 + 0.2*y[j-1][(r+1) % n]);
+            if (kinkOn)   // the ideal-gas-like term: y_i h_i for y_i > 0, nothing for y_i <= 0
+                for (std::size_t i = 0; i < n; ++i)
+                {
+                    if (y[j][i] > 0.0) s += (2.0 + r + i) * y[j][i];
+                    if (j + 1 < N && y[j+1][i] > 0.0) s -= (1.5 + i) * y[j+1][i];
+                }
             g[j*bs + r] = s;
         }
     return g;
@@ -115,6 +132,12 @@ int main()
         double d = 0.0;
         for (std::size_t j = 0; j < N; ++j) for (std::size_t i = 0; i < n; ++i) d = std::max(d, std::abs(y[j][i] - z[j][i]));
         check(d == 0.0, "applyMap is the residual's recursion, bit for bit", d);
+    }
+    {
+        kinkOn = true;  u0kink = u;
+        const double m4 = compare(1.191, 0, u, nullptr, nullptr);
+        check(m4 < 1.0e-6, "E 1.191, a trace vapour at the y = 0 kink: chain rule equals the dense differences", m4);
+        kinkOn = false;
     }
     std::printf("%s\n", fails ? "FAILED" : "ALL PASS");
     return fails ? 1 : 0;

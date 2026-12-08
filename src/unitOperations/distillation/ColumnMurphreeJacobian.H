@@ -51,11 +51,21 @@ Description
       * M     the Murphree map's own derivative, in closed form (it is linear).
 
     Central differences with the Newton's own step rule (typX, the box's
-    one-sided probes); the y probes are central at fdStep max(|y|, 1).  The
+    one-sided probes); the y probes are central at fdStep max(|y|, 1).
+    H is NOT smooth in y at y_i = 0: the vapour's ideal-gas enthalpy prices an
+    entry y_i <= 0 at nothing (ThermoPackage.cpp:1912), and with E > 1 the
+    map's (1 - E) < 0 drives a trace component's vapour across zero within a
+    single probe.  H_y is therefore kept as its two side slopes (exact for a
+    branch linear in y_i, as the ideal-gas term is), and each contribution is
+    priced by the displacement the composite's own difference gives y_{l,i}
+    (c(l,k) dy*_k/du h_u): the side of y_{l,i} when it does not reach zero,
+    the secant across the kink when it does -- what the dense difference
+    itself computes.  The
     product is exact in STRUCTURE (no entry dropped): it differs from the dense
     finite-difference Jacobian by difference error only, measured by the
-    solver's first-iteration audit (NDResult::analyticMismatch) and by
-    test/unit/test_murphree_jacobian.cpp.  The residual itself is untouched.
+    solver's first-iteration audit (NDResult::analyticMismatch), by
+    CHOUPO_MURPHREE_AUDIT=1 (auditWorst below) and by
+    test/murphree_jacobian_check.cpp (case 4 is the kink).  The residual itself is untouched.
 \*---------------------------------------------------------------------------*/
 
 #ifndef CHOUPO_COLUMN_MURPHREE_JACOBIAN_H
