@@ -449,6 +449,10 @@ ClosureVariable reboilerClosure(scalar Q_plug, std::optional<scalar> Q_own,
 ColumnEnthalpy columnEnthalpySurface(const ThermoPackage& thermo, scalar P,
                                      const std::vector<std::pair<scalar, sVector>>& feeds);
 
+scalar refluxEnthalpy(const ColumnEnthalpy& h, const sVector& xWhole, const sVector& xSplit,
+                      scalar aW, scalar T_whole, scalar T_split);
+scalar refluxEnthalpy(const ColumnEnthalpy& h, const sVector& x, scalar T);
+
 scalar condenserDuty(const ColumnEnthalpy& h, CondenserType condenser,
                      const CondenserTop& t);
 

@@ -303,6 +303,13 @@ export function flowBasis(u: FlowUnit): "molar" | "mass" {
   return FLOW_BASIS[u];
 }
 
+/** The unit a column of a GIVEN basis is drawn in: the Flow preference when it
+ *  is of that basis, else the basis's default (kmol/h, kg/h).  A table that
+ *  shows both a molar and a mass column converts each in its own basis (C640). */
+export function flowUnitForBasis(u: FlowUnit, basis: "molar" | "mass"): FlowUnit {
+  return FLOW_BASIS[u] === basis ? u : basis === "molar" ? "kmol/h" : "kg/h";
+}
+
 // Render an AUTHORED scalar (a value carrying its OWN authored unit, e.g. a
 // unit-op's `P 1.0 bar` / `T 25 degC` / `F 100 kmol/h` operation param) in the
 // user's chosen display prefs -- so node params FOLLOW the units menu exactly

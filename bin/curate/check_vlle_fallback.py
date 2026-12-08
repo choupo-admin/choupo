@@ -160,7 +160,9 @@ WHAT THIS CHECKS:
       (C553 b), on a fresh run of a COPY of the witness
       tutorials/steady/flash/vlle09_ll_organic_binodal_witness (water /
       ethanol / benzene .0054/.02/.9746, phaseSet LL, just inside the organic
-      side of the binodal).  The equal-activity Newton takes one liquid from
+      side of the binodal), the copy pinned to `model gibbsMinimisation;`
+      because the LL default became `tpdNewton` (C550 S3c) and the arm
+      exists for the minimisation machine's incipient-phase route.  The equal-activity Newton takes one liquid from
       the mass balance, and that liquid is divided by its own fraction of the
       feed: with the MINOR liquid eliminated the Jacobian's condition number
       is 8.5e7, the forward-difference Newton stalls at 2e-11 and the run was
@@ -809,6 +811,19 @@ def main() -> int:
         shutil.copytree(ROOT / WITNESS9, case,
                         ignore=shutil.ignore_patterns("converged", "reports",
                                                       "log.*", "iterations"))
+        # The arm exercises the gibbsMinimisation machine's route from the
+        # incipient phase (C553 b).  Since C550 S3c the LL default is
+        # `model tpdNewton;`, which does not take that route, so the copy
+        # names the machine the arm exists for (the witness itself is left
+        # on the default).
+        fsd = case / "system" / "flowsheetDict"
+        txt = fsd.read_text()
+        pinned = re.sub(r"(type\s+isothermalFlash;)",
+                        r"\1\n        model       gibbsMinimisation;", txt, count=1)
+        if pinned == txt:
+            fail.append("(l) could not name `model gibbsMinimisation;` in the "
+                        "vlle09 copy (no `type isothermalFlash;` line)")
+        fsd.write_text(pinned)
         rc, log = run(case)
         res = result_json(log)
         if rc != 0 or res is None:

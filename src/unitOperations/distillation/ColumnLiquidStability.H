@@ -72,8 +72,12 @@ std::vector<solver::StabilityResult> stageStability(const Phase& ph, scalar P_ba
 
 //  Returns 0, or 1 when a stage liquid is unstable beyond the threshold.
 //  Reads T and x_<comp> from `profile`, adds the `tpd` column and the KPIs.
+//  `policyVerdict` (one result per stage), when given, IS the verdict: the phase policy of a
+//  `liquidPhases two;` column took it on the state it accepted (the same searches), and the check
+//  publishes it without deriving it again.
 int check(const std::string& unitName, const ThermoPackage& thermo, scalar P_bar,
-          UnitProfile& profile, std::map<std::string, scalar>& kpis);
+          UnitProfile& profile, std::map<std::string, scalar>& kpis,
+          const std::vector<solver::StabilityResult>* policyVerdict = nullptr);
 
 //  The overhead condensate of a TOTAL condenser (composition y_1 at its bubble
 //  point): refused when it is two liquids, pointing at `condenser { type

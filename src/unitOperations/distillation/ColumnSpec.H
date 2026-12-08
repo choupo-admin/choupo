@@ -58,6 +58,10 @@ struct FeedRecord
     std::optional<FeedThermalState> state; // its resolution, when it is a stream
     std::string           name = "the feed";
     std::optional<scalar> qDeclared;       // operation.feeds.quality, cross-checked
+    //  C587 S-B3a1: `stages ( { stage <s>; share <phi>; } ... )` -- the ONE physical feed
+    //  spread over stages (0-based stage, share); empty = the whole feed on `j`.  The record
+    //  stays one record (its KPIs are published once); only the per-stage sums split it.
+    std::vector<std::pair<std::size_t, scalar>> split;
 };
 
 enum class KaForm { vantHoff, records, formula };
@@ -104,6 +108,10 @@ struct ColumnSpec
     std::size_t NF = 0;
     sVector z;
     std::size_t nDraws = 0;
+    //  C587 S-B3a1: `operation.refluxReturn ( { stage <k>; share <c>; } ... )`, 0-based, size N
+    //  (c_{N-1} = 0, sum 1); empty = the reflux returns to stage 1 (today).
+    std::vector<scalar> refluxShare;
+    bool    feedSplit = false;             // some feed declares `stages (...)`
     ColumnReaction rx;                     // filled by readColumnReaction
 };
 

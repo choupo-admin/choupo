@@ -1,0 +1,88 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  optim13_column_relaxation_biegler  --  WHAT THIS CASE IS: the feed tray of a
+  benzene/toluene column chosen by RELAXATION (`method columnRelaxation`,
+  system/outerDict): the feed is spread over six candidate stages by
+  continuous shares, the shares are optimised with the reflux ratio and the
+  distillate rate as ONE smooth problem (Kraemer, Kossack & Marquardt 2009),
+  then the ordinary columns next to the relaxed answer are re-solved and the
+  best one is replayed.
+
+  SOURCE: Biegler, Grossmann & Westerberg, "Systematic Methods of Chemical
+  Process Design" (Prentice Hall 1997), Example of Table 17.4: problem data
+  p. 589, results p. 590.  Benzene/toluene, ideal liquid and vapour ("Reid et
+  al. (1987)"); 9 trays counting the total condenser and the kettle reboiler;
+  F = 100 kmol/h, z = (0.70, 0.30), at its bubble point at 1.12 bar; tray
+  pressures of the book's Table 17.4 data p_reb 1.20, p_bot 1.12, p_top 1.08, p_con 1.05 bar; r <= 0.95;
+  x_benzene(distillate) >= 0.95; maximise P1 - 50 r (P1 the distillate,
+  kmol/h).
+
+  MAPPING: Choupo's nStages counts the reboiler, not the condenser: nStages 8,
+  stage 8 the reboiler; book tray t (bottom-up, condenser 9) = Choupo stage
+  9 - t.  The book's feed candidates are trays 2..8 = stages 7..1; stage 1
+  (directly under the condenser) is refused as a feed stage
+  (ColumnCommon.cpp:64-73), so the candidates are stages 2..7.  The feed is
+  declared at its bubble point at 1.12 bar by the ENGINE's own vf = 0 flash
+  (363.291129564 K, choupoProps flashSpec PVF): a stream state is T and P,
+  and vf + P alone is refused.
+
+  BOOK vs CHOUPO -- A COMPARISON, NOT A CHECK.  The book runs four pressures
+  and its own vapour-pressure source; this case runs ONE declared pressure
+  (the feed's) on the catalogue's Antoine fits.  Both differences move every
+  number below.  The book's Table 17.4 results give objective 13.144, r 0.925, P1
+  59.396 kmol/h and feed tray 4 (Table 17.4: 59.396 - 50 x 0.925 = 13.146, the
+  book's printed r is rounded).  This case's own values are the golden rows of `expected`
+  (R, feedStage); the same case was also run at the book's lowest and highest
+  tray pressures in a scratch study, and those objectives, r and P1 differ from
+  the book's by an amount larger than the feed tray's margin over the next
+  candidate, so the feed tray is reported as a COMPARISON too (design rule: an
+  integer outcome is a check only when its margin exceeds the band).  The
+  scratch numbers are not rows of `expected` and are not quoted here.  The book
+  says its answer was "found in the first step in the relaxed NLP" (p. 590);
+  here too the relaxed shares come out integral on the feed stage.
+
+  WHAT IS A CHECK (pass/fail, the run throws otherwise): the replay of the
+  best ordinary column equals its table row bit for bit (printed:
+  "REPLAY fingerprint ..., its table row ...: IDENTICAL").  Everything else
+  is pinned by the golden as UNCHANGED, never as right.
+
+  A variant run (not shipped; reflux returned over stages 1..3 by shares and
+  a stage cost in the objective) exercises the tight step (Kraemer eq. 17);
+  its numbers came from a scratch run, are not rows of `expected`, and are not
+  quoted here.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        column01;
+        type        distillationColumn;
+        model       fullMESH;
+        inputs      ( feed );          // a one-entry list: the `feeds` block maps it (with `in feed;` the column reads `feedStage`)
+        outputs     ( distillate  bottoms );
+
+        operation
+        {
+            nStages        8;
+            feeds
+            (
+                {
+                    stream feed;
+                    stages ( { stage 2; share 0.1666666666666667; } { stage 3; share 0.1666666666666667; }
+                             { stage 4; share 0.1666666666666667; } { stage 5; share 0.1666666666666667; }
+                             { stage 6; share 0.1666666666666667; } { stage 7; share 0.1666666666666665; } );
+                }
+            );
+            refluxRatio    0.9;
+            distillateRate 55 kmol/h;
+            P              1.12 bar;
+        }
+    }
+);

@@ -1655,16 +1655,16 @@ WHAT IS NOT CLAIMED. The pair lives in this frame: ideal-gas vapour, the catalog
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{diag}{fit\_binodal}{aad\_heldout\_K}{0.484484275108}
-\goldrow{diag}{fit\_binodal}{aad\_heldout\_pct}{0.132474099067}
-\goldrow{diag}{fit\_binodal}{bubble\_aad\_fit}{0.354084599501}
-\goldrow{diag}{fit\_binodal}{bubble\_aad\_heldout}{0.484484275108}
-\goldrow{diag}{fit\_binodal}{bubble\_max\_fit}{0.492780076242}
-\goldrow{diag}{fit\_binodal}{bubble\_max\_heldout}{0.623579427455}
+\goldrow{diag}{fit\_binodal}{aad\_heldout\_K}{0.484484275825}
+\goldrow{diag}{fit\_binodal}{aad\_heldout\_pct}{0.132474099263}
+\goldrow{diag}{fit\_binodal}{bubble\_aad\_fit}{0.354084600217}
+\goldrow{diag}{fit\_binodal}{bubble\_aad\_heldout}{0.484484275825}
+\goldrow{diag}{fit\_binodal}{bubble\_max\_fit}{0.492780078017}
+\goldrow{diag}{fit\_binodal}{bubble\_max\_heldout}{0.623579429231}
 \goldrow{diag}{fit\_binodal}{chi2}{209.846056152}
 \goldrow{diag}{fit\_binodal}{chi2\_in\_sample}{209.846056152}
-\goldrow{diag}{fit\_binodal}{chi2\_reduced}{8.39384224609}
-\goldrow{diag}{fit\_binodal}{cond\_JtJ}{300.561265659}
+\goldrow{diag}{fit\_binodal}{chi2\_reduced}{8.3938422461}
+\goldrow{diag}{fit\_binodal}{cond\_JtJ}{300.561274085}
 \goldrow{diag}{fit\_binodal}{converged}{1}
 \goldrow{diag}{fit\_binodal}{corr\_computed}{1}
 \goldrow{diag}{fit\_binodal}{dof}{25}
@@ -7018,6 +7018,67 @@ The SAME kernel then carries three more fluids whose records are generated from 
 \goldrow{diag}{liquid300}{T}{300}
 \goldrow{diag}{liquid300}{checkValues}{81}
 \goldmore{166}
+\end{tutgolden}
+
+\clearpage
+\tutentry{stability01\_ethanol\_water}{tutorials/props/thermo/stability01\_ethanol\_water}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{stab}\\[-1pt]{\tiny stabilityCertificate}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Stability certificate of a binary liquid: ethanol/water 50/50 mol\% at 298.15 K on the catalogue NRTL pair, PROVEN STABLE at eps 1e-4 by interval bound-and-bisect}
+\begin{tutnarrative}
+PROVING that a liquid is stable, not failing to find that it is not.
+
+WHAT IT IS. The stabilityCertificate props operation (C550 S2b2; solver::certifyLiquidStability, Theory Guide sec:stability-certificate). For ethanol/water 50/50 mol\% at 298.15 K and 1 bar it asks whether the tangent-plane distance tm(Y) = 1 + sum Y\_i (ln Y\_i + ln gamma\_i(y) - h\_i - 1) is >= -eps for EVERY trial composition, and answers by bounding it over boxes of the composition simplex with outward-rounded interval arithmetic (bisect until each box's lower bound clears -eps). The Michelsen test the flash runs SEARCHES from a few starts and proves nothing when it finds nothing; this proves, or exhibits the trial, or says the budget ran out.
+
+TARGET. The verdict sentence PROVEN STABLE with eps = 1e-4 (a declared choice, printed) and the box count; "proven for the model and parameters as stored, at (T, P), in double precision with outward widening; not for the real mixture". Ethanol/water is fully miscible at 298 K, so a binary proof is the easy case: the answer is known and the run shows the method reach it. SOURCE. NRTL pair data/standards/parameters/NRTL/ethanol-water.dat; the method: Theory Guide sec:stability-certificate (interval extension of ln gamma, mean-value form on the simplex). RECORDED: the expected file is written from the run (C550 S2b2); the architect records it.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{diag}{stab}{verdict}{0}
+\goldrow{diag}{stab}{boxes}{61}
+\goldrow{diag}{stab}{eps}{0.0001}
+\goldrow{diag}{stab}{boxBudget}{200000}
+\goldrow{diag}{stab}{unresolved}{0}
+\goldrow{diag}{stab}{infeasible}{0}
+\goldrow{diag}{stab}{lowestBound}{-4.05536013425e-05}
+\goldrow{diag}{stab}{narrowest}{0.0078125}
+\goldrow{diag}{stab}{pending}{0}
+\end{tutgolden}
+
+\clearpage
+\tutentry{stability02\_water\_ethanol\_benzene}{tutorials/props/thermo/stability02\_water\_ethanol\_benzene}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{stable}\\[-1pt]{\tiny stabilityCertificate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{unstable}\\[-1pt]{\tiny stabilityCertificate}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Stability certificate of a ternary liquid: water/ethanol/benzene on the catalogue NRTL pairs at 298.15 K, one feed proven stable and one shown unstable, by interval bound-and-bisect}
+\begin{tutnarrative}
+two ternary feeds, one PROVEN stable and one shown UNSTABLE, on the same NRTL surface.
+
+WHAT IT IS. Two stabilityCertificate operations (C550 S2b2; solver::certifyLiquidStability, Theory Guide sec:stability-certificate) on water/ethanol/benzene at 298.15 K, 1 bar, with the catalogue NRTL pairs (no ternary terms): stable water .30, ethanol .60, benzene .10 -- the feed a search (Michelsen's test) finds nothing against and therefore proves nothing about; the certificate bounds tm below by -eps over the whole simplex (eps 1e-4, box budget 200000); unstable water .55, ethanol .05, benzene .40 -- inside the miscibility gap of the model: the certificate exhibits a composition y at which tm < -eps, with the enclosure of tm. TARGET. PROVEN STABLE for the first (the box count is printed) and UNSTABLE with the point and tm for the second; each verdict is "proven for the model and parameters as stored, at (T, P)", never for the real mixture or for a unit that uses the phase. The assumption on the C library's exp/log (1 ulp, widened 2) is printed with every verdict. SOURCE. NRTL pairs data/standards/parameters/NRTL/ethanol-water.dat, benzene-ethanol.dat, benzene-water.dat; Theory Guide sec:stability-certificate. RECORDED: the expected file is written from the run (C550 S2b2); the architect records it.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{diag}{stable}{verdict}{0}
+\goldrow{diag}{stable}{boxes}{1741}
+\goldrow{diag}{stable}{unresolved}{0}
+\goldrow{diag}{unstable}{verdict}{1}
+\goldrow{diag}{unstable}{boxes}{104}
+\goldrow{diag}{unstable}{tm\_lower}{-0.01253029845}
+\goldrow{diag}{unstable}{y\_water}{0.90625}
+\goldrow{diag}{unstable}{y\_ethanol}{0.0625}
+\goldrow{diag}{unstable}{y\_benzene}{0.03125}
+\goldrow{diag}{stable}{boxBudget}{200000}
+\goldrow{diag}{stable}{eps}{0.0001}
+\goldrow{diag}{stable}{infeasible}{0}
+\goldrow{diag}{stable}{lowestBound}{-9.92907297812e-05}
+\goldrow{diag}{stable}{narrowest}{0.001953125}
+\goldmore{9}
 \end{tutgolden}
 
 \clearpage

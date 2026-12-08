@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2032,
+  "cases": 2040,
   "witnesses": 16,
   "validationOp": 6,
   "anchored": 41
@@ -26317,6 +26317,34 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/props/thermo/stability01_ethanol_water": {
+   "application": "choupoProps",
+   "ops": [
+    "stabilityCertificate"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/props/thermo/stability02_water_ethanol_benzene": {
+   "application": "choupoProps",
+   "ops": [
+    "stabilityCertificate"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/props/thermo/standardState01_hydrogen_enthalpy_TP": {
    "application": "choupoProps",
    "ops": [
@@ -27534,6 +27562,23 @@
    "application": "choupoSolve",
    "unitTypes": [
     "distillationColumn"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/distillation/column33_reflux_return_cmo": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn"
+   ],
+   "unitModels": [
+    "simultaneous"
    ],
    "thermo": {
     "formulation": "gammaPhi",
@@ -31467,6 +31512,79 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/optimisation/optim11_mads_parallel_recycle": {
+   "application": "choupoSolve",
+   "thermo": {
+    "formulation": "diluteSolution"
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/optimisation/optim12_mads_search": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/optimisation/optim13_column_relaxation_biegler": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn"
+   ],
+   "unitModels": [
+    "fullMESH"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/optimisation/optim14_column_relaxation_mt1": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn"
+   ],
+   "unitModels": [
+    "fullMESH"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/optimisation/optim15_column_relaxation_optim06_twin": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn"
+   ],
+   "unitModels": [
+    "fullMESH"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/optimisation/pareto01_purity_energy": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -34948,6 +35066,8 @@
     "tutorials/props/thermo/phaseSplit01_freeze_water_ethanol",
     "tutorials/props/thermo/purelaws02_water_two_vapour_pressure_laws",
     "tutorials/props/thermo/refEoS01_iapws95_verification",
+    "tutorials/props/thermo/stability01_ethanol_water",
+    "tutorials/props/thermo/stability02_water_ethanol_benzene",
     "tutorials/props/thermo/standardState01_hydrogen_enthalpy_TP",
     "tutorials/props/thermo/temperature01_gas_thermometer",
     "tutorials/props/thermo/temperature02_engineers_ladder",
@@ -35058,6 +35178,7 @@
     "tutorials/steady/distillation/column31_heteroazeo_muller_marquardt",
     "tutorials/steady/distillation/column32_kettle_reboiler_boiling",
     "tutorials/steady/distillation/column32b_thermosiphon_reboiler",
+    "tutorials/steady/distillation/column33_reflux_return_cmo",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -35309,6 +35430,11 @@
     "tutorials/steady/optimisation/optim08_bayesian_membrane",
     "tutorials/steady/optimisation/optim09_sqp_fdmode_auto",
     "tutorials/steady/optimisation/optim10_interior_point_membrane",
+    "tutorials/steady/optimisation/optim11_mads_parallel_recycle",
+    "tutorials/steady/optimisation/optim12_mads_search",
+    "tutorials/steady/optimisation/optim13_column_relaxation_biegler",
+    "tutorials/steady/optimisation/optim14_column_relaxation_mt1",
+    "tutorials/steady/optimisation/optim15_column_relaxation_optim06_twin",
     "tutorials/steady/optimisation/pareto01_purity_energy",
     "tutorials/steady/optimisation/sensitivity01_column_reflux",
     "tutorials/steady/optimisation/sensitivity02_feasibility_map",
@@ -35750,6 +35876,7 @@
     "tutorials/steady/distillation/column31_heteroazeo_muller_marquardt",
     "tutorials/steady/distillation/column32_kettle_reboiler_boiling",
     "tutorials/steady/distillation/column32b_thermosiphon_reboiler",
+    "tutorials/steady/distillation/column33_reflux_return_cmo",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -35778,6 +35905,10 @@
     "tutorials/steady/optimisation/optim01_column_reflux",
     "tutorials/steady/optimisation/optim06_integer_stages",
     "tutorials/steady/optimisation/optim07_mads_mixed_column",
+    "tutorials/steady/optimisation/optim12_mads_search",
+    "tutorials/steady/optimisation/optim13_column_relaxation_biegler",
+    "tutorials/steady/optimisation/optim14_column_relaxation_mt1",
+    "tutorials/steady/optimisation/optim15_column_relaxation_optim06_twin",
     "tutorials/steady/optimisation/pareto01_purity_energy",
     "tutorials/steady/optimisation/sensitivity01_column_reflux",
     "tutorials/steady/optimisation/sensitivity02_feasibility_map",
@@ -37324,6 +37455,8 @@
     "tutorials/props/scan/pxy01_ethanol_water_70C",
     "tutorials/props/scan/ternary01_audit_vlle",
     "tutorials/props/thermo/phaseSplit01_freeze_water_ethanol",
+    "tutorials/props/thermo/stability01_ethanol_water",
+    "tutorials/props/thermo/stability02_water_ethanol_benzene",
     "tutorials/props/transport/liquidDiffusivity02_kooijmanTaylor_ternary",
     "tutorials/steady/absorption/extraction01_waterButanol",
     "tutorials/steady/distillation/column03_azeotrope_mesh",
@@ -38925,6 +39058,7 @@
     "tutorials/steady/distillation/column30_fullmesh_seed_ladder",
     "tutorials/steady/distillation/column32_kettle_reboiler_boiling",
     "tutorials/steady/distillation/column32b_thermosiphon_reboiler",
+    "tutorials/steady/distillation/column33_reflux_return_cmo",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -39111,6 +39245,10 @@
     "tutorials/steady/optimisation/optim08_bayesian_membrane",
     "tutorials/steady/optimisation/optim09_sqp_fdmode_auto",
     "tutorials/steady/optimisation/optim10_interior_point_membrane",
+    "tutorials/steady/optimisation/optim12_mads_search",
+    "tutorials/steady/optimisation/optim13_column_relaxation_biegler",
+    "tutorials/steady/optimisation/optim14_column_relaxation_mt1",
+    "tutorials/steady/optimisation/optim15_column_relaxation_optim06_twin",
     "tutorials/steady/optimisation/pareto01_purity_energy",
     "tutorials/steady/optimisation/sensitivity01_column_reflux",
     "tutorials/steady/optimisation/sensitivity02_feasibility_map",
@@ -41631,6 +41769,10 @@
     "tutorials/props/electrolyte/volatileAcids01_acetic_formic",
     "tutorials/props/electrolyte/wineAcids01_tartaric_malic",
     "tutorials/props/thermoTest/model4_speciation_scaling"
+   ],
+   "stabilityCertificate": [
+    "tutorials/props/thermo/stability01_ethanol_water",
+    "tutorials/props/thermo/stability02_water_ethanol_benzene"
    ],
    "steamTables": [
     "tutorials/props/steam/steam01_if97_verification",

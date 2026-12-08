@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  optim14_column_relaxation_mt1 / system/outerDict -- Viswanathan &
+  Grossmann 1993 MT1 (Table VIII, p. 2946): minimise r + trays, here
+  R + nStagesActive (the paper's objective + 1, nStagesActive counting the
+  reboiler); x_benzene(top) >= 0.999, x_benzene(bottoms) <= 0.001, r <= 2.
+  The D range [30, 40] kmol/h and r >= 0.5 are this case's fences, not the
+  paper's.  Theory Guide sec:column-relaxation-witnesses.
+\*---------------------------------------------------------------------------*/
+
+type    optimization;
+method  columnRelaxation;
+
+variables
+(
+    { path units[0].operation.refluxRatio;    min 0.5;  max 2; }
+    { path units[0].operation.distillateRate; min 30 kmol/h; max 40 kmol/h; }
+);
+
+objective
+{
+    kind   weightedSum;
+    terms  ( { kpi column01.R;             weight 1; }
+             { kpi column01.nStagesActive; weight 1; } );
+    sense  minimise;
+}
+
+constraints ( { kpi distillate.x_benzene; atLeast 0.999; }
+              { kpi bottoms.x_benzene;    atMost  0.001; } );
+
+options
+{
+    maxIter       100;
+    ipTol         1e-5;
+}

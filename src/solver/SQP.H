@@ -96,6 +96,11 @@ struct SQPResponse
 
 using SQPEvaluator = std::function<SQPResponse(const sVector& x)>;
 
+//  C587 S-A5: several points at once, the responses in the ORDER OF THE LIST
+//  (the evaluation pool).  Used only by the fixed-step finite differences.
+using SQPBlockEvaluator =
+    std::function<std::vector<SQPResponse>(const std::vector<sVector>& xs)>;
+
 // Per-iteration trace handed to the optional callback.
 struct SQPTrace
 {
@@ -231,6 +236,12 @@ struct SQPOptions
     //  tolerance is tolCompl max(1, ||lambda||inf).  Off: the absolute tolerances.
     bool    scaledStationarity = true;
 
+    //  C587 S-A5, OPTIONAL (empty = today's run): the perturbed points of one
+    //  fixed-step gradient are handed to this function in one list; the
+    //  differences are then formed exactly as before.  Not read under
+    //  adaptiveFd.
+    SQPBlockEvaluator evalBlock;
+
     // Per-iteration callback (logging / CSV).
     std::function<void(const SQPTrace&)> onIter;
 };
@@ -265,7 +276,8 @@ bool fdResponseGradients(const SQPEvaluator& E, const sVector& x, const SQPRespo
                          scalar fdStep, bool central, const sVector& typX,
                          sVector& gradF, std::vector<sVector>& Jh, std::vector<sVector>& Jg,
                          int& oneSided, std::string& fdNote, std::string& fdFailure,
-                         const sVector* lo = nullptr, const sVector* hi = nullptr);
+                         const sVector* lo = nullptr, const sVector* hi = nullptr,
+                         const SQPBlockEvaluator* block = nullptr);
 
 // Glass-box self-checks: solve the Hock-Schittkowski problems HS35, HS21,
 // HS71 (analytic objectives/constraints, gradients via FD-of-analytic) and

@@ -42,6 +42,10 @@ License
 
 import type { LayoutPipeRack, PlantLayout } from "../adapters/SolverAdapter.js";
 import {
+  flowBasis, flowLabel, flowToDisplay, formatSig, kToDisplay, paToDisplay, pressureLabel,
+  temperatureLabel, type DisplayPrefs,
+} from "../state/displayUnits.js";
+import {
   endName, PHASE_WORDS, phaseOf, pipeId, SPEED_RULE, utilityWord, UTILITY_FAMILY_WORDS,
   type Phase,
 } from "./plantLayout.js";
@@ -99,8 +103,14 @@ export interface PipeRow {
   length: string;
 }
 
+/** The pipe register's column heads: the units its T, P and flow cells are in. */
+export interface PipeRegisterHeads { T: string; P: string; flow: string }
+
 export interface PipeRegisterView {
   rows: PipeRow[];
+  /** Column heads naming the unit of T, P and flow (K, bar, kg/s unless the
+   *  caller passed display preferences -- the layout export never does). */
+  heads: PipeRegisterHeads;
   /** "N pipes, in all" and the sum of the engine's lengths; null with no pipe. */
   total: { label: string; length: string } | null;
   rack: string | null;
@@ -123,7 +133,7 @@ export interface PipeRegisterView {
 
 /** The pipe register: one row per pipe the engine routed, then what it did
  *  not route and why; null when the block carries neither. */
-export function pipeRegister(layout: PlantLayout): PipeRegisterView | null {
+export function pipeRegister(layout: PlantLayout, prefs?: DisplayPrefs): PipeRegisterView | null {
   const pipes = layout.pipes ?? [];
   const notRouted = layout.notRouted ?? [];
   const inside = layout.insideShell ?? [];
@@ -146,15 +156,22 @@ export function pipeRegister(layout: PlantLayout): PipeRegisterView | null {
       ends: `${endName(p.fromKind, p.from)} → ${endName(p.toKind, p.to)}`,
       phase: ph,
       phaseWord: PHASE_WORDS[ph],
-      T: fx(p.T, 1),
-      P: p.P === undefined ? "" : fx(p.P / 1e5, 2),
-      flow: p.F_mass === undefined ? "" : p.F_mass.toPrecision(4),
+      T: prefs ? (p.T === undefined ? "" : fx(kToDisplay(p.T, prefs.temperature), 1)) : fx(p.T, 1),
+      P: prefs ? (p.P === undefined ? "" : prefs.pressure === "bar" ? fx(p.P / 1e5, 2) : formatSig(paToDisplay(p.P, prefs.pressure), 4))
+        : p.P === undefined ? "" : fx(p.P / 1e5, 2),
+      flow: p.F_mass === undefined ? ""
+        : (prefs && flowBasis(prefs.flow) === "mass" ? flowToDisplay(p.F_mass, prefs.flow) : p.F_mass).toPrecision(4),
       length,
     };
   });
   const total = pipes.reduce((a, p) => a + p.length, 0);
+  const heads: PipeRegisterHeads = prefs
+    ? { T: `T (${temperatureLabel(prefs.temperature)})`, P: `P (${pressureLabel(prefs.pressure)})`,
+        flow: `Flow (${flowBasis(prefs.flow) === "mass" ? flowLabel(prefs.flow) : "kg/s"})` }
+    : { T: "T (K)", P: "P (bar)", flow: "Flow (kg/s)" };
   return {
     rows,
+    heads,
     total: pipes.length > 0
       ? { label: `${pipes.length} pipes, in all`, length: total.toFixed(1) } : null,
     rack: layout.pipeRack ? rackSentence(layout.pipeRack) : null,

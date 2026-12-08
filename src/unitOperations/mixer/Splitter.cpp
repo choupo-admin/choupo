@@ -27,10 +27,12 @@ License
 \*---------------------------------------------------------------------------*/
 
 #include "Splitter.H"
+#include "unitOperations/analytic/ChainJacobian.H"
 #include "unitOperations/flash/StreamEquilibrium.H"
 
 #include <cmath>
 #include <iomanip>
+#include <memory>
 #include <iostream>
 #include <stdexcept>
 
@@ -118,6 +120,37 @@ int Splitter::solve(const DictPtr& dict,
         std::cout << "\n  Flows out: ";
         for (auto f : fractions) std::cout << "  " << (f * F * 3600.0);
         std::cout << "  kmol/h\n\n";
+    }
+
+    //  THE VIEW THE RECYCLE LOOP READS (C587 S-C1), IN CLOSED FORM: every
+    //  outlet is the inlet times its fraction, at the inlet's T and P, so
+    //  d F_i,k / d F_i,in = f_k, d T_k / d T_in = d P_k / d P_in = 1, all
+    //  else 0.  Exact; no solve and no residual is spent on it.
+    chainView_.reset();
+    if (analytic::chainRecording())
+    {
+        std::vector<std::string> outs;
+        if (dict->found("outputs")) outs = dict->lookupWordList("outputs");
+        if (outs.size() != fractions.size())
+            chainView_ = analytic::unavailableChainView(
+                "the splitter's outputs do not match its fractions");
+        else
+        {
+            auto v = std::make_shared<analytic::ChainView>();
+            const std::size_t m = n + 2;
+            v->available = true; v->nComp = n;
+            v->regime = "closed form, " + std::to_string(fractions.size()) + " fractions";
+            v->inStreams = {""}; v->outStreams = outs;
+            v->L.assign(outs.size() * m, sVector(m, 0.0));
+            for (std::size_t k = 0; k < outs.size(); ++k)
+            {
+                for (std::size_t i = 0; i < n; ++i) v->L[k * m + i][i] = fractions[k];
+                v->L[k * m + n][n]         = 1.0;
+                v->L[k * m + n + 1][n + 1] = 1.0;
+            }
+            v->derivative = analytic::Derivative::analytic;
+            chainView_ = v;
+        }
     }
 
     produced_.clear();

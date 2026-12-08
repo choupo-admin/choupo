@@ -378,7 +378,7 @@ export const SD_CITATIONS: readonly { file: string; line: number; contains: stri
   { file: "tutorials/props/curation/curate04_nrtl_methanol_water/system/propsDict", line: 82, contains: "name        fit_nrtl;" },
   { file: "tutorials/props/curation/curate04_nrtl_methanol_water/system/propsDict", line: 115, contains: "weighting   uncertainty;" },
   { file: "src/propertyOps/EvidencePartition.cpp", line: 428, contains: "Canonical, order-independent fingerprint" },
-  { file: "src/thermo/activityCoefficient/NRTL.cpp", line: 115, contains: "tau_ij = a_ij + b_ij / T" },
+  { file: "src/thermo/activityCoefficient/NRTL.cpp", line: 116, contains: "tau_ij = a_ij + b_ij / T" },
   { file: "src/propertyOps/EvidencePartition.cpp", line: 386, contains: "the ONE independence" },
   { file: "src/propertyOps/EvidencePartition.cpp", line: 590, contains: "ANNOUNCED, never adjudicated" },
   { file: "src/propertyOps/FitParameters.cpp", line: 1552, contains: "std::fabs(rV[k]) / tVal[k]" },

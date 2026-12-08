@@ -177,11 +177,49 @@
             "type": "number",
             "title": "Feed quality q of this feed",
             "unit": "-"
+          },
+          "stages": {
+            "type": "array",
+            "title": "Feed split by shares",
+            "description": "Splits this feed over several stages, `( { stage <k>; share <c>; } ... )`, shares in [0, 1] summing to 1. Use instead of `stage` (relaxed superstructure, Theory Guide sec:column-relaxation).",
+            "items": {
+              "type": "object",
+              "properties": {
+                "stage": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "title": "Stage",
+                  "unit": "-"
+                },
+                "share": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "title": "Share of the feed",
+                  "unit": "-"
+                }
+              },
+              "required": [
+                "stage",
+                "share"
+              ]
+            }
           }
         },
         "required": [
-          "stream",
-          "stage"
+          "stream"
+        ],
+        "oneOf": [
+          {
+            "required": [
+              "stage"
+            ]
+          },
+          {
+            "required": [
+              "stages"
+            ]
+          }
         ]
       }
     },
@@ -532,6 +570,33 @@
           "type": "number",
           "description": "BilletSchultes only: the packing's gas film constant (Billet & Schultes 1999, Table 2). With a `record` it comes from the record."
         }
+      }
+    },
+    "refluxReturn": {
+      "type": "array",
+      "title": "Reflux returned by shares",
+      "description": "`( { stage <k>; share <c>; } ... )`: the reflux is returned over trays by shares in [0, 1] summing to 1 (never the reboiler); stages above the topmost share are dry. Plain (refluxRatio, distillateRate) total-condenser column, CMO and full MESH (Theory Guide sec:column-relaxation).",
+      "items": {
+        "type": "object",
+        "properties": {
+          "stage": {
+            "type": "integer",
+            "minimum": 1,
+            "title": "Stage",
+            "unit": "-"
+          },
+          "share": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "title": "Share of the reflux",
+            "unit": "-"
+          }
+        },
+        "required": [
+          "stage",
+          "share"
+        ]
       }
     }
   },

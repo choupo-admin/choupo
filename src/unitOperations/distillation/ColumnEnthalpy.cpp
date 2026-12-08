@@ -185,6 +185,25 @@ ColumnEnthalpy columnEnthalpySurface(const ThermoPackage& thermo, scalar P,
     return h;
 }
 
+//  THE REFLUX ENTHALPY, ONE HOME (C566 S15).  Per mole of reflux, priced on the
+//  surface `h`.  The decanter's two returns: the whole phase (fraction aW, at
+//  T_whole) and the split phase (1 - aW, at T_split); the residual calls it with
+//  each liquid's own return temperature, `condenserDuty` with the condenser
+//  temperature.  The single-liquid form is the decanter's one reflux at ITS
+//  temperature.  The total condenser WITHOUT a decanter keeps its own
+//  expression in the residual (the reflux heater: an inner bubble point of the
+//  vapour, `Q_refluxHeater_kW`), named there.
+scalar refluxEnthalpy(const ColumnEnthalpy& h, const sVector& xWhole, const sVector& xSplit,
+                      scalar aW, scalar T_whole, scalar T_split)
+{
+    return aW * h.hL(xWhole, T_whole) + (1.0 - aW) * h.hL(xSplit, T_split);
+}
+
+scalar refluxEnthalpy(const ColumnEnthalpy& h, const sVector& x, scalar T)
+{
+    return h.hL(x, T);
+}
+
 scalar condenserDuty(const ColumnEnthalpy& h, CondenserType condenser,
                      const CondenserTop& t)
 {
@@ -194,11 +213,11 @@ scalar condenserDuty(const ColumnEnthalpy& h, CondenserType condenser,
                 - t.D   * h.hV(t.yD, t.T1));
     if (t.decanter && t.decParts)     //  the two liquids of the reflux priced each as itself
         return -( t.Vtop * h.hV(t.yD, t.T1)
-                - t.Lr * (t.aW * h.hL(t.xW, t.Tcond) + (1.0 - t.aW) * h.hL(t.xS, t.Tcond))
+                - t.Lr * refluxEnthalpy(h, t.xW, t.xS, t.aW, t.Tcond, t.Tcond)
                 - t.D  * h.hL(t.xDist, t.Tcond));
     if (t.decanter)       //  the liquids leave at the decanter T: reflux and distillate
         return -( t.Vtop * h.hV(t.yD, t.T1)
-                - t.Lr * h.hL(t.xR, t.Tcond)
+                - t.Lr * refluxEnthalpy(h, t.xR, t.Tcond)
                 - t.D  * h.hL(t.xDist, t.Tcond));
     if (t.distillateCarried)
         return -( t.Vtop * h.hV(t.yD, t.T1)

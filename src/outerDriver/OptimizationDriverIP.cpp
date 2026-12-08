@@ -70,6 +70,7 @@ Description
 #include "postProcessing/PostProcessor.H"
 #include "result/ResultEmitter.H"
 #include "solver/SQP.H"
+#include "solver/ip/DampedBFGS.H"
 #include "solver/ip/InteriorPoint.H"
 #include "streams/StreamOverrides.H"
 
@@ -78,6 +79,7 @@ Description
 #include <deque>
 #include <fstream>
 #include <functional>
+#include <memory>
 #include <iomanip>
 #include <iostream>
 #include <sstream>
@@ -104,10 +106,8 @@ public:
       : eval_(std::move(eval)), x0_(std::move(x0)), lo_(std::move(lo)), hi_(std::move(hi)),
         nEq_(nEq), nIneq_(nIneq), fdStep_(fdStep), central_(central),
         varNames_(std::move(varNames)), rowNames_(std::move(rowNames)),
-        B_(x0_.size(), sVector(x0_.size(), 0.0))
-    {
-        for (std::size_t i = 0; i < x0_.size(); ++i) B_[i][i] = 1.0;
-    }
+        bfgs_(x0_.size())
+    {}
 
     std::string name() const override { return "process optimisation"; }
     std::size_t numVariables() const override { return x0_.size(); }
@@ -166,60 +166,7 @@ public:
         if (!dp) return false;
         const Derivatives d = *dp;              //- a copy: the cache may move
         iterates_.push_back({xc, at(xc)});
-
-        auto gradL = [&](const Derivatives& D)
-        {
-            sVector g(n);
-            for (std::size_t i = 0; i < n; ++i) g[i] = sigma * D.gradF[i];
-            for (std::size_t j = 0; j < D.J.size() && j < lambda.size(); ++j)
-                for (std::size_t i = 0; i < n; ++i) g[i] += lambda[j] * D.J[j][i];
-            return g;
-        };
-        auto dot = [](const sVector& a, const sVector& b)
-        { scalar v = 0.0; for (std::size_t i = 0; i < a.size(); ++i) v += a[i] * b[i]; return v; };
-        auto times = [&](const sVector& v)
-        {
-            sVector r(n, 0.0);
-            for (std::size_t i = 0; i < n; ++i) r[i] = dot(B_[i], v);
-            return r;
-        };
-
-        if (hasPrev_)
-        {
-            sVector s(n), y(n);
-            const sVector g1 = gradL(d), g0 = gradL(prev_);
-            for (std::size_t i = 0; i < n; ++i) { s[i] = d.x[i] - prev_.x[i]; y[i] = g1[i] - g0[i]; }
-            const scalar ss = dot(s, s);
-            if (ss > 0.0)
-            {
-                scalar sy = dot(s, y);
-                if (!scaled_ && sy > 0.0)       //- N&W eq. 6.20, once, before the first update
-                {
-                    const scalar gamma = dot(y, y) / sy;
-                    for (std::size_t i = 0; i < n; ++i)
-                        for (std::size_t k = 0; k < n; ++k) B_[i][k] = (i == k) ? gamma : 0.0;
-                    scaled_ = true;
-                }
-                const sVector Bs = times(s);
-                const scalar sBs = dot(s, Bs);
-                const scalar theta = (sy >= 0.2 * sBs) ? 1.0 : 0.8 * sBs / (sBs - sy);
-                sVector r(n);
-                for (std::size_t i = 0; i < n; ++i) r[i] = theta * y[i] + (1.0 - theta) * Bs[i];
-                const scalar sr = dot(s, r);
-                if (sBs > 0.0 && sr > 1.0e-12 * std::sqrt(ss * dot(r, r)) && std::isfinite(sr))
-                {
-                    for (std::size_t i = 0; i < n; ++i)
-                        for (std::size_t k = 0; k < n; ++k)
-                            B_[i][k] += r[i] * r[k] / sr - Bs[i] * Bs[k] / sBs;
-                    ++bfgsUpdates_;
-                    if (theta < 1.0) ++bfgsDamped_;
-                }
-                else ++bfgsSkipped_;
-            }
-        }
-        prev_ = d;
-        hasPrev_ = true;
-        W = B_;
+        W = bfgs_.update(d.x, d.gradF, d.J, sigma, lambda);   //- solver/ip/DampedBFGS.H
         return true;
     }
     bool hasExactHessian() const override { return true; }   //- "supplied by the problem"
@@ -235,12 +182,14 @@ public:
     //  What the run announces.
     int gradientPasses() const { return gradientPasses_; }
     int fdOneSided() const { return fdOneSided_; }
-    int bfgsUpdates() const { return bfgsUpdates_; }
-    int bfgsDamped() const { return bfgsDamped_; }
-    int bfgsSkipped() const { return bfgsSkipped_; }
+    int bfgsUpdates() const { return bfgs_.updates(); }
+    int bfgsDamped() const { return bfgs_.damped(); }
+    int bfgsSkipped() const { return bfgs_.skipped(); }
     const std::string& fdFailure() const { return fdFailure_; }
     const std::vector<Iterate>& iterates() const { return iterates_; }
     const solver::SQPResponse& responseAt(const sVector& x) const { return at(clip(x)); }
+    //  C587 S-A5: the perturbed points of one gradient go out as one list.
+    void setBlock(solver::SQPBlockEvaluator b) { block_ = std::move(b); }
 
 private:
     sVector clip(const sVector& x) const
@@ -273,7 +222,8 @@ private:
         ++gradientPasses_;
         const solver::SQPEvaluator E = [this](const sVector& p) { return at(p); };
         if (!solver::fdResponseGradients(E, xc, base, nEq_, nIneq_, fdStep_, central_, typX,
-                                         d.gradF, Jh, Jg, fdOneSided_, note, fdFailure_, &lo_, &hi_))
+                                         d.gradF, Jh, Jg, fdOneSided_, note, fdFailure_, &lo_, &hi_,
+                                         block_ ? &block_ : nullptr))
             return nullptr;
         if (!note.empty()) std::cout << "      -- fd: " << note << "\n";
         d.J = Jh;
@@ -284,6 +234,7 @@ private:
     }
 
     solver::SQPEvaluator eval_;
+    solver::SQPBlockEvaluator block_;
     sVector x0_, lo_, hi_;
     std::size_t nEq_, nIneq_;
     scalar fdStep_;
@@ -293,11 +244,8 @@ private:
     mutable std::deque<std::pair<sVector, solver::SQPResponse>> cache_;
     mutable std::deque<Derivatives> derivs_;
     mutable std::vector<Iterate> iterates_;
-    mutable solver::DenseMatrix B_;
-    mutable Derivatives prev_;
-    mutable bool hasPrev_ = false, scaled_ = false;
+    mutable solver::DampedBFGS bfgs_;
     mutable int gradientPasses_ = 0, fdOneSided_ = 0;
-    mutable int bfgsUpdates_ = 0, bfgsDamped_ = 0, bfgsSkipped_ = 0;
     mutable std::string fdFailure_;
 };
 
@@ -420,9 +368,23 @@ int OptimizationDriver::runInteriorPoint()
     for (std::size_t e : eqIdx)   rowNames.push_back(constraints_[e].path);
     for (std::size_t q : ineqIdx) rowNames.push_back(constraints_[q].path);
 
+    //  C587 S-A5: with `evaluationBlock` / `threads` every simulation of the
+    //  run is a forked child's; a gradient's perturbed points go out as one block.
+    std::unique_ptr<EvaluationPool> pool;
+    if (madsPool_) pool = makeOuterPool("interiorPoint", fdCentral_ ? 2 * n : n);
+
     OuterNLP nlp([&](const sVector& xs)
-                 { return evaluateResponses(xs, s, eqIdx, ineqIdx, needPost, lastCause); },
+                 {
+                     if (pool)
+                         return evaluateResponsesPooled(*pool, {xs}, s, eqIdx, ineqIdx,
+                                                        needPost, lastCause)[0];
+                     return evaluateResponses(xs, s, eqIdx, ineqIdx, needPost, lastCause);
+                 },
                  x0, lo, hi, nEq, nIneq, fdStep_, fdCentral_, varNames, rowNames);
+    if (pool)
+        nlp.setBlock([&](const std::vector<sVector>& pts)
+                     { return evaluateResponsesPooled(*pool, pts, s, eqIdx, ineqIdx,
+                                                      needPost, lastCause); });
 
     //  The start must be evaluable (the SQP back-end's refusal).
     if (!solver::usableResponse(nlp.responseAt(x0), nEq, nIneq))
@@ -563,6 +525,9 @@ int OptimizationDriver::runInteriorPoint()
     lastConverged_ = converged;
     lastFeasible_  = R.constraintViolation <= 1.0e-6;
 
+    if (pool)
+        std::cerr << "[evaluation pool] interiorPoint: largest jacobianThreads seen inside a child "
+                  << childJacobianThreadsMax_ << " (per-child cap " << poolChildCap_ << ")\n";
     replayAtOptimum(lastX_, needPost, "interiorPoint");
     return converged ? 0 : 1;
 }

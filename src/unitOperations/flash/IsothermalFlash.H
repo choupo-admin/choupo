@@ -174,6 +174,21 @@ struct FlashOptions
     // Empty = cold.  It names no phase, so the hints still label the answer.
     sVector          llWarmK;
 
+    // LL and VLLE (C550 S3a; DEFAULT since S3c): `model tpdNewton;`.  The
+    // stability-driven route first: the tangent-plane test finished at second order (S1), the
+    // incipient phase -> Rachford-Rice -> successive substitution ->
+    // equal-activity Newton with the liquids' ANALYTIC Jacobian when they
+    // have one, then the verification every LL answer passes; the
+    // Nelder-Mead Gibbs minimisation runs only when that route fails, and
+    // says so.  Default TRUE since S3c (decided on the S3a..S3v3 tables);
+    // `model gibbsMinimisation;` sets it false: the minimisation first, byte
+    // for byte as before S3a.
+    // VLLE (C550 S3v1): the same word replaces the five Nelder-Mead
+    // restarts that polish the three-phase search by the equal-fugacity
+    // Newton at the fixed set (llSplit::polishEqualFugacityVLLE), with the
+    // restarts as the announced fall-back.
+    bool             llTpdFirst = true;
+
     // Optional sink for the per-iteration composition residual |Δx|.
     // The unit-op layer wires this to UnitOperation::recordResidual so
     // the GUI's convergence plot can show the outer-loop history.
@@ -197,6 +212,11 @@ public:
     std::vector<ProcessStream> producedStreams() const override
     {
         return produced_;
+    }
+
+    std::shared_ptr<const analytic::ChainView> chainView() const override
+    {
+        return chainView_;
     }
 
     std::map<std::string, scalar> kpis() const override
@@ -241,6 +261,7 @@ public:
 private:
     inline static const std::string type_ = "isothermalFlash";
     std::vector<ProcessStream>      produced_;
+    std::shared_ptr<const analytic::ChainView> chainView_;   // S-C1, kept after solve
     std::map<std::string, scalar>   kpis_;
 };
 

@@ -1,0 +1,71 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  column33_reflux_return_cmo
+  ==========================
+
+  WHAT IT IS.  column02's benzene/toluene column (15 stages, feed on stage
+  8, R = 2, D = 50 kmol/h, 1 atm, `model simultaneous;`) with ONE change:
+  the reflux is returned to stage 4 instead of stage 1,
+
+      refluxReturn ( { stage 4; share 1; } );
+
+  Stages 1-3 then receive no liquid.  They are DRY: L = 0 on them, the
+  vapour passes through unchanged (y, T and x equal to stage 4's), and the
+  column works as if it had 15 - 3 = 12 stages.  The run prints the shares,
+  the dry stages and the active stage count N - sum_k k c_k = 12 (k counted
+  from 0 at stage 1; Kraemer et al. 2009, eq. 12).
+
+  THE TARGET IS AN IDENTITY, not a number from a paper.  This column must
+  equal a 12-stage column with its feed on stage 5 (column02 with
+  `nStages 12; feedStage 5;`): the same D, B, both duties, T_top,
+  T_bottom, x_D, x_B and the same wet-stage profile, to the Newton
+  tolerance.  Measured (C587 S-B3a1, this build): KPIs to a relative
+  7.3e-12, Newton 5 iterations here against 4 on the shorter column.
+  The shares exist so that an optimiser can move the reflux return
+  continuously (relaxed column design); a plain run with one share of 1 is
+  the vertex where the relaxed column becomes a real one.
+
+  WHAT TO LOOK AT: the `[shares]` lines under the column header; the
+  profile, where stages 1-3 repeat stage 4; compare with column02 (the
+  same column with the reflux on stage 1: three more stages of
+  rectification, a purer distillate).
+
+  Sources: K. Kraemer, S. Kossack, W. Marquardt, "Efficient
+  optimization-based design of distillation processes for homogeneous
+  azeotropic mixtures", Ind. Eng. Chem. Res. 48 (2009) 6749-6764,
+  eqs. 1, 9, 12 (the reflux distributed over candidate stages; the
+  active stage count).  Theory Guide,
+  sec:column-reflux-return.  Golden `expected` written from this run.
+\*---------------------------------------------------------------------------*/
+
+// stream state lives on disk in 0/ (per-stream files); flowsheetDict is TOPOLOGY only
+
+units
+(
+    {
+        name        column01;
+        type        distillationColumn;
+        model       simultaneous;
+        in          feed;
+        outputs     ( distillate  bottoms );
+
+        operation
+        {
+            nStages        15;
+            feedStage      8;
+            refluxReturn ( { stage 4; share 1; } );   // absent: the whole reflux on stage 1
+            refluxRatio    2.0;
+            distillateRate 50.0 kmol/h;
+            // feedQuality deleted (C169): the CMO q is the stream's, from its
+            // enthalpy -- a declared 1.0 contradicted this subcooled feed.
+            P              1.01325 bar;
+        }
+    }
+);

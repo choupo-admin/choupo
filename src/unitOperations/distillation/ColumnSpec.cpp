@@ -33,11 +33,25 @@ License
 #include "unitOperations/reactor/ReactionHeat.H"
 #include "thermo/reaction/Reaction.H"
 #include "thermo/reaction/ReactionRate.H"
+#include <cmath>
+#include <cstdio>
 #include <functional>
 #include <limits>
 #include <map>
 #include <memory>
 #include <stdexcept>
+
+namespace
+{
+//  C587: a stage or a share in a refusal sentence, as the author typed it (16, 1.5, 0.7),
+//  never std::to_string's six fixed decimals; 15 significant digits, enough to show a sum 1e-12 off 1.
+std::string shareNum(double v)
+{
+    char b[40];
+    std::snprintf(b, sizeof b, "%.15g", v);
+    return b;
+}
+} // namespace
 
 namespace Choupo
 {
@@ -254,13 +268,63 @@ ColumnSpec readColumnSpec(const DictPtr& dict, const ThermoPackage& thermo, int 
     //  its own state, in `stageFeedEnthalpy` below -- through `feedEnthalpy`,
     //  the duty's own home, and on the duty's own surface (C169).
     std::vector<FeedRecord> feedRecords;
+    //  C587 S-B3a1: `split` spreads ONE feed over stages, phi F on each; the record stays one.
+    using Split = std::vector<std::pair<std::size_t, scalar>>;
     auto addFeed = [&](std::size_t j, scalar Ff, scalar qf, scalar Tff, const sVector& zf,
-                       const FeedThermalState* st = nullptr, scalar Pff = 0.0) {
-        Ffeed[j] += Ff; feedLiq[j] += qf * Ff; feedTmol[j] += Ff * Tff;
-        for (std::size_t i = 0; i < n; ++i) feedComp[j][i] += Ff * zf[i];
+                       const FeedThermalState* st = nullptr, scalar Pff = 0.0,
+                       const Split& split = Split{}) {
+        if (split.empty())
+        {
+            Ffeed[j] += Ff; feedLiq[j] += qf * Ff; feedTmol[j] += Ff * Tff;
+            for (std::size_t i = 0; i < n; ++i) feedComp[j][i] += Ff * zf[i];
+        }
+        else
+            for (const auto& [s, phi] : split)
+            {
+                const scalar Fs = phi * Ff;
+                Ffeed[s] += Fs; feedLiq[s] += qf * Fs; feedTmol[s] += Fs * Tff;
+                for (std::size_t i = 0; i < n; ++i) feedComp[s][i] += Fs * zf[i];
+            }
         FeedRecord r; r.j = j; r.F = Ff; r.q = qf; r.T = Tff; r.z = zf; r.P = Pff;
+        r.split = split;
         if (st) r.state = *st;
         feedRecords.push_back(std::move(r));
+    };
+    //  A feed entry's `stages ( { stage <s>; share <phi>; } ... )` (C587 S-B3a1; the short form
+    //  `stage <s>;` is unchanged).  Shares in [0, 1] summing to 1 within 1e-12; each stage in
+    //  range and refused on stage 1 like any feed.  Returns the split (0-based) or empty.
+    bool feedSplit = false;
+    auto readFeedSplit = [&](const DictPtr& fe, const std::string& what) -> Split
+    {
+        Split sp;
+        if (!fe->found("stages")) return sp;
+        if (fe->found("stage"))
+            throw std::runtime_error("DistillationColumn '" + dict->name() + "': " + what
+                + " declares both `stage` and `stages (...)`; keep one.");
+        scalar sum = 0.0;
+        for (const auto& e : fe->lookupDictList("stages"))
+        {
+            const scalar sr = e->lookupScalar("stage");
+            const scalar phi = e->lookupScalar("share");
+            const std::size_t st = static_cast<std::size_t>(sr);
+            if (!(sr >= 1.0) || st > N || static_cast<scalar>(st) != sr)
+                throw std::runtime_error("DistillationColumn '" + dict->name() + "': " + what
+                    + ": a `stages` entry names stage " + shareNum(sr) + ", outside 1.."
+                    + std::to_string(N) + ".");
+            if (st == 1) refuseStageOneTerm(dict->name(), what, kStageOneFeedRemedy);
+            if (!(phi >= 0.0 && phi <= 1.0))
+                throw std::runtime_error("DistillationColumn '" + dict->name() + "': " + what
+                    + ": a feed share must lie in [0, 1]; stage " + std::to_string(st)
+                    + " declares " + shareNum(phi) + ".");
+            sum += phi;
+            sp.emplace_back(st - 1, phi);
+        }
+        if (sp.empty() || !(std::abs(sum - 1.0) <= 1.0e-12))
+            throw std::runtime_error("DistillationColumn '" + dict->name() + "': " + what
+                + ": the feed shares must sum to 1 (within 1e-12); they sum to "
+                + shareNum(sum) + ".");
+        feedSplit = true;
+        return sp;
     };
 
     // Representative primary-feed scalars (initial-guess anchor, profile
@@ -294,7 +358,9 @@ ColumnSpec readColumnSpec(const DictPtr& dict, const ThermoPackage& thermo, int 
         for (const auto& fe : operDict->lookupDictList("feeds"))
         {
             const std::string sName = fe->lookupWord("stream");
-            const std::size_t st = static_cast<std::size_t>(fe->lookupScalar("stage"));
+            const Split split = readFeedSplit(fe, "feed '" + sName + "'");
+            const std::size_t st = split.empty()
+                ? static_cast<std::size_t>(fe->lookupScalar("stage")) : split.front().first + 1;
             if (st < 1 || st > N)
                 throw std::runtime_error("DistillationColumn: a feed `stage` is out of range.");
             if (st == 1)
@@ -321,7 +387,7 @@ ColumnSpec readColumnSpec(const DictPtr& dict, const ThermoPackage& thermo, int 
                 resolveFeedThermalState(sd, Tfe, Pfe, zf, thermo, dict->name());
             //  q is set below, from the feed's enthalpy (C169), and a declared
             //  `quality` is cross-checked against THAT.
-            addFeed(st - 1, Ff, 1.0 - fst.vf, Tfe, zf, &fst, Pfe);
+            addFeed(st - 1, Ff, 1.0 - fst.vf, Tfe, zf, &fst, Pfe, split);
             feedRecords.back().name = sName;
             if (fe->found("quality"))
                 feedRecords.back().qDeclared = fe->lookupScalar("quality");
@@ -356,7 +422,9 @@ ColumnSpec readColumnSpec(const DictPtr& dict, const ThermoPackage& thermo, int 
         if (operDict->found("feeds"))
             for (const auto& fe : operDict->lookupDictList("feeds"))
             {
-                const std::size_t st = static_cast<std::size_t>(fe->lookupScalar("stage"));
+                const Split split = readFeedSplit(fe, "an inline `feeds` entry");
+                const std::size_t st = split.empty()
+                    ? static_cast<std::size_t>(fe->lookupScalar("stage")) : split.front().first + 1;
                 if (st < 1 || st > N)
                     throw std::runtime_error("DistillationColumn: a feed `stage` is out of range.");
                 if (st == 1)
@@ -365,7 +433,8 @@ ColumnSpec readColumnSpec(const DictPtr& dict, const ThermoPackage& thermo, int 
                 const scalar Ff = fe->lookupScalar("F", Dims::molarFlow);
                 const scalar qf = fe->lookupScalarOrDefault("quality", 1.0);
                 const scalar Tfe = fe->lookupScalarOrDefault("T", Tf, Dims::temperature);
-                addFeed(st - 1, Ff, qf, Tfe, readComp(fe->subDict("composition")));
+                addFeed(st - 1, Ff, qf, Tfe, readComp(fe->subDict("composition")),
+                        nullptr, 0.0, split);
                 //  An inline feed is a dict declaration, not a stream: it has
                 //  no state to resolve, so it is priced at its declared q (a
                 //  blend at its own z).  Its q DEFAULTS to 1 when `quality` is
@@ -400,7 +469,74 @@ ColumnSpec readColumnSpec(const DictPtr& dict, const ThermoPackage& thermo, int 
             ++nDraws;
         }
 
+    //  C587 S-B3a1: THE REFLUX RETURNED BY SHARES, `refluxReturn ( { stage <k>; share <c>; } ... )`.
+    //  The stages above the topmost share receive no liquid (dry); the CMO phase only, on the
+    //  plain (refluxRatio, distillateRate) total-condenser column, CMO and full MESH alike
+    //  (S-B3a2), until each combination refused below is built and tested.
+    std::vector<scalar> refluxShare;
+    if (operDict->found("refluxReturn"))
+    {
+        const std::string u = "DistillationColumn '" + dict->name() + "': `refluxReturn`";
+        refluxShare.assign(N, 0.0);
+        scalar sum = 0.0;
+        for (const auto& e : operDict->lookupDictList("refluxReturn"))
+        {
+            const scalar sr = e->lookupScalar("stage");
+            const scalar c = e->lookupScalar("share");
+            const std::size_t st = static_cast<std::size_t>(sr);
+            if (!(sr >= 1.0) || st > N || static_cast<scalar>(st) != sr)
+                throw std::runtime_error(u + " names stage " + shareNum(sr)
+                    + ", outside 1.." + std::to_string(N) + ".");
+            if (st == N)
+                throw std::runtime_error(u + " puts a share on stage " + std::to_string(N)
+                    + ", the reboiler: the reflux is returned to a tray, never to the reboiler.");
+            if (!(c >= 0.0 && c <= 1.0))
+                throw std::runtime_error(u + ": a reflux share must lie in [0, 1]; stage "
+                    + std::to_string(st) + " declares " + shareNum(c) + ".");
+            refluxShare[st - 1] += c;
+            sum += c;
+        }
+        if (!(std::abs(sum - 1.0) <= 1.0e-12))
+            throw std::runtime_error(u + ": the reflux shares must sum to 1 (within 1e-12);"
+                " they sum to " + shareNum(sum) + ".");
+    }
+    if (!refluxShare.empty() || feedSplit)
+    {
+        const std::string u = "DistillationColumn '" + dict->name() + "': reflux or feed shares"
+            " (`refluxReturn`, a feed's `stages`)";
+        auto refuse = [&](bool bad, const std::string& with) {
+            if (bad) throw std::runtime_error(u + " are not combined with " + with
+                + " yet (C587 S-B3: the plain total-condenser column, `model simultaneous;` or"
+                  " `model fullMESH;`, specified by `refluxRatio` and `distillateRate`).");
+        };
+        refuse(partialCond, "a partial condenser");
+        refuse(decant, "a decanter");
+        refuse(specBoil, "`bottomsRate` / `boilupRatio`");
+        refuse(nDraws > 0, "side draws");
+        refuse(dict->found("reaction"), "a reaction");
+        refuse(murphreeMesh, "a Murphree efficiency");
+        refuse(twoLiq, "`liquidPhases two;`");
+        refuse(operDict->found("hydraulics"), "a `hydraulics {}` block or column sizing (the dry"
+               " stages carry no liquid; sizing reads the hydraulics' diameter)");
+        std::size_t kTop = 0;
+        if (!refluxShare.empty())
+            while (kTop < N && !(refluxShare[kTop] > 0.0)) ++kTop;
+        for (const auto& r : feedRecords)
+        {
+            std::vector<std::size_t> at;
+            if (r.split.empty()) at.push_back(r.j);
+            else for (const auto& sp : r.split) if (sp.second > 0.0) at.push_back(sp.first);
+            for (std::size_t j : at)
+                if (j < kTop)
+                    throw std::runtime_error("DistillationColumn '" + dict->name() + "': feed '"
+                        + r.name + "' enters stage " + std::to_string(j + 1) + ", above the"
+                        " topmost reflux share (stage " + std::to_string(kTop + 1) + "): a feed"
+                        " on a dry stage is refused (it would run up a stage with no liquid).");
+        }
+    }
+
     ColumnSpec s;
+    s.refluxShare = refluxShare;  s.feedSplit = feedSplit;
     s.operDict = operDict;  s.fullMeshWord = fullMeshWord;  s.EmvMesh = EmvMesh;
     s.murphreeMesh = murphreeMesh;  s.multiFeed = multiFeed;
     s.feedDict = feedDict;  s.compDict = compDict;  s.P = P;  s.N = N;

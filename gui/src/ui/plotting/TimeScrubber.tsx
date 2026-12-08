@@ -47,6 +47,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import type { DynamicInstants, InstantStream, InstantUnit } from "../../case/dynamicInstants.js";
 import type { TrajectoryData } from "../../adapters/SolverAdapter.js";
 import { useStore } from "../../state/store.js";
+import { kToDisplay, sToDisplay, temperatureLabel, timeLabel } from "../../state/displayUnits.js";
 import { Plot, PLOT_COLORS, PLOT_CONFIG, darkLayout } from "./plotly.js";
 
 const fmt = (n: number): string =>
@@ -179,13 +180,17 @@ function ScrubLine({
   instants: DynamicInstants;
   tNow: number;
 }) {
+  //  both axes follow the display preferences (C640); the engine holds K and s
+  const prefs = useStore((s) => s.displayPrefs);
+  const tU = timeLabel(prefs.time);
+  const TU = temperatureLabel(prefs.temperature);
   // One T(t) trace per unit, from the holdup temperatures.
   const unitNames = instants.instants[0]?.units.map((u) => u.name) ?? [];
-  const ts = instants.instants.map((i) => i.t);
+  const ts = instants.instants.map((i) => sToDisplay(i.t, prefs.time));
 
   const traces = unitNames.map((name, idx) => {
     const ys = instants.instants.map(
-      (i) => i.units.find((u) => u.name === name)?.T ?? NaN,
+      (i) => kToDisplay(i.units.find((u) => u.name === name)?.T ?? NaN, prefs.temperature),
     );
     const color = PLOT_COLORS.series[idx % PLOT_COLORS.series.length]!;
     return {
@@ -195,7 +200,7 @@ function ScrubLine({
       x: ts,
       y: ys,
       line: { color, width: 2 },
-      hovertemplate: `${name}.T<br>t = %{x:.1f} s<br>T = %{y:.3f} K<extra></extra>`,
+      hovertemplate: `${name}.T<br>t = %{x:.1f} ${tU}<br>T = %{y:.3f} ${TU}<extra></extra>`,
     };
   });
 
@@ -208,14 +213,14 @@ function ScrubLine({
       layout={{
         ...darkLayout,
         title: { text: "Holdup T(t) — scrubbed time marked", font: { ...darkLayout.font, size: 13 } },
-        xaxis: { ...darkLayout.xaxis, title: { text: "t [s]" }, range: [tMin, tMax] },
-        yaxis: { ...darkLayout.yaxis, title: { text: "T [K]" } },
+        xaxis: { ...darkLayout.xaxis, title: { text: `t [${tU}]` }, range: [tMin, tMax] },
+        yaxis: { ...darkLayout.yaxis, title: { text: `T [${TU}]` } },
         legend: { ...darkLayout.legend, x: 0.02, y: 0.98 },
         shapes: [
           {
             type: "line",
-            x0: tNow,
-            x1: tNow,
+            x0: sToDisplay(tNow, prefs.time),
+            x1: sToDisplay(tNow, prefs.time),
             y0: 0,
             y1: 1,
             yref: "paper",

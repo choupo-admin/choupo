@@ -17,7 +17,7 @@ person.  For prose, groupings and worked examples instead of an
 alphabetical dump, read [`unit-ops.md`](unit-ops.md) beside it; to be
 taught rather than to look something up, read the User Guide.
 
-*129 of 129 registered operations carry a schema and are documented below.*
+*130 of 130 registered operations carry a schema and are documented below.*
 
 ## `FUG`  (FUG operation)
 
@@ -246,6 +246,7 @@ Multistage distillation column with constant molar overflow. Solved by the seque
 | `totalReflux` |   | object | — | Read only under `model totalReflux;`: no feed, no products. The c open degrees of freedom are closed by the boil-up (exactly one of `boil… |
 | `efficiency` |   | object | — | Computes each tray's Murphree efficiency from the `hydraulics` geometry, the tray traffic and the transport properties (AIChE correlation… |
 | `packing` |   | object | — | Under `model totalReflux;` replaces the trays by a packed bed: Rocha-Bravo-Fair holdup, pressure drop and flooding (IECR 32 (1993) 641, E… |
+| `refluxReturn` |   | array[object] | — | `( { stage <k>; share <c>; } ... )`: the reflux is returned over trays by shares in [0, 1] summing to 1 (never the reboiler); stages abov… |
 
 ## `compactionFit`  (compactionFit operation)
 
@@ -428,6 +429,7 @@ Multistage distillation column with constant molar overflow. Solved by the seque
 | `totalReflux` |   | object | — | Read only under `model totalReflux;`: no feed, no products. The c open degrees of freedom are closed by the boil-up (exactly one of `boil… |
 | `efficiency` |   | object | — | Computes each tray's Murphree efficiency from the `hydraulics` geometry, the tray traffic and the transport properties (AIChE correlation… |
 | `packing` |   | object | — | Under `model totalReflux;` replaces the trays by a packed bed: Rocha-Bravo-Fair holdup, pressure drop and flooding (IECR 32 (1993) 641, E… |
+| `refluxReturn` |   | array[object] | — | `( { stage <k>; share <c>; } ... )`: the reflux is returned over trays by shares in [0, 1] summing to 1 (never the reboiler); stages abov… |
 
 ## `dynamicCSTR`  (dynamicCSTR operation)
 
@@ -708,6 +710,7 @@ Two-phase (or three-phase) equilibrium flash at a declared temperature and press
 | `T` |   | number | K | Override the feed temperature; if omitted, the flash uses the feed T. |
 | `P` |   | number | Pa | Override the feed pressure; if omitted, the flash uses the feed P. |
 | `phaseSet` |   | string | - | Which phases the flash is allowed to find. `auto` makes the phase set a RESULT rather than an input — the engine decides from what it alr… |
+| `certifyLiquids` |   | string | - | Opt-in, information only (C550 S2c). Prints, after the result, a stability verdict for each liquid the flash publishes: PROVEN STABLE, UN… |
 | `alphaRich` |   | string | — | Labels which of two liquids is which, for a liquid-liquid split. A label, not a constraint: it names the phases in the report without ste… |
 | `betaRich` |   | string | — | The counterpart of alphaRich. |
 
@@ -901,6 +904,7 @@ Isothermal two-phase flash at fixed T and P. Both are optional overrides of the 
 | `T` |   | number | K | Override the feed temperature; if omitted, the flash uses the feed T. |
 | `P` |   | number | Pa | Override the feed pressure; if omitted, the flash uses the feed P. |
 | `phaseSet` |   | string | - | Which phases the flash is allowed to find. `auto` makes the phase set a RESULT rather than an input — the engine decides from what it alr… |
+| `certifyLiquids` |   | string | - | Opt-in, information only (C550 S2c). Prints, after the result, a stability verdict for each liquid the flash publishes: PROVEN STABLE, UN… |
 | `alphaRich` |   | string | — | Labels which of two liquids is which, for a liquid-liquid split. A label, not a constraint: it names the phases in the report without ste… |
 | `betaRich` |   | string | — | The counterpart of alphaRich. |
 
@@ -1537,6 +1541,16 @@ Single-stage rotary-atomiser spray dryer producing powder and exhaust air. Compu
 | `flow` |   | string | — | Co-current (v_particle = v_gas + v_terminal) or counter-current (v_particle = v_terminal - v_gas). |
 | `carryOver` |   | object | — | Absent: every particle leaves in the powder (the cyclone behind the dryer is idle). Declared, a share c of the dry solid leaves on the ex… |
 | `atomiser` |   | object | — | Selects HOW the feed is broken into droplets, which sets the droplet size and therefore the drying time. Absent, the rotary-wheel keys ar… |
+
+## `stabilityCertificate`  (stabilityCertificate operation)
+
+Liquid-stability certificate: PROVES that a declared liquid composition has no trial composition with a tangent-plane distance below -eps (PROVEN STABLE), or exhibits one (UNSTABLE, with the composition and tm), or reports that the box budget ran out (UNDECIDED). It bounds the tangent-plane distance over boxes of the composition simplex with outward-rounded interval arithmetic and the case's NRTL; a search that finds nothing proves nothing, this does. The verdict is for the model and the parameters as stored, at (T, P), under the printed libm assumption; it is not a statement about the real mixture or about a unit that uses the phase. An ideal model, or NRTL with ternary terms, has no interval enclosure and is REFUSED by name.
+
+| Field | Required | Type | Unit | Description |
+|---|:-:|---|---|---|
+| `state` | ✓ | object | — | The (T, P, composition) at which the liquid is certified; every component of the case needs a positive mole fraction (normalised). |
+| `eps` |   | number | — | PROVEN STABLE proves tm >= -eps for every trial composition and UNSTABLE exhibits tm < -eps. A declared choice, printed with every verdic… |
+| `maxBoxes` |   | number | — | The most boxes whose bound may be evaluated before the verdict is UNDECIDED; defaults to 200000. |
 
 ## `steamTables`  (steamTables operation)
 

@@ -25397,6 +25397,24 @@ defect — look for what else went with it.
 
 > **C635. RESIDUE CURVE MAPS OF QUATERNARY SYSTEMS (2026-12-07).**  Vítor asked how quaternary residue curves are drawn and which form serves engineering; the map is ternary only today.  Order: unfolded faces, then the structure diagram, then the tetrahedron.  Status: BACKLOG.tsv.
 
+> **C636. THE MINIMAX SECOND STAGE OF THE PAIR FIT IS NOT REPRODUCIBLE (2026-12-07).**  Found diagnosing C550 S3c on curate14_nrtl_butanol_water (fit_twoStage): a 1e-13 push on the tie lines moves the optimum.  Status: BACKLOG.tsv.
+
+> **C637. MULLER & MARQUARDT'S HIGH-PURITY STEADY STATE SS1 IS NOT REACHED BY column31 (2026-12-07).**  Measured in C566 S14 with the phase policy, from the SS1 profile of the paper.  Status: BACKLOG.tsv.
+
+> **C638. SECOND LAW AND EXERGY ON THE APP'S REPORTS PAGE (2026-12-07).**  The engine wrote the ledger every run; the app showed none of it.  Status: BACKLOG.tsv.
+
+> **C639. THE GIBBS PHASE RULE JUDGED IN EVERY RUN (2026-12-07).**  Vítor's idea: a law of every run beside the second law, not a gate.  Status: BACKLOG.tsv.
+
+> **C640. PLOTS THAT IGNORE THE CHOSEN DISPLAY UNITS (2026-12-07).**  Column profile in K with °C chosen; a repeated report.  Status: BACKLOG.tsv.
+
+> **C641. EDUTOOL: DAVIDON-FLETCHER-POWELL AND BFGS SIDE BY SIDE (2026-12-07).**  For Vítor and his students to learn quasi-Newton by reading.  Status: BACKLOG.tsv.
+
+> **C642. COLUMN RELAXATION WITH TWO LIQUIDS AND A DECANTER (2026-12-07).**  Master's thesis topic (Vítor: extending the MINLP to VLLE now violates Pareto).  Status: BACKLOG.tsv (THESIS).
+
+> **C643. PHASE APPEARANCE BY COMPLEMENTARITY AND WHOLE-COLUMN UNIQUENESS (2026-12-07).**  Master's thesis topic; the parts C550 left out with reason.  Status: BACKLOG.tsv (THESIS).
+
+> **C644. A SECTOR OF ANALYTIC UNITS SOLVED SIMULTANEOUSLY (2026-12-07).**  Master's thesis topic; C587 Part C.  Status: BACKLOG.tsv (THESIS).
+
 ## 4d. DIAGNOSED AND REVERTED, ready to be redone from this record
 
 > **2026-09-24.**  The change below was written, compiled, RUN, and then

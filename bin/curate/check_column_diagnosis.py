@@ -136,7 +136,7 @@ def arm_probe(tmp):
     exe = tmp / "probe"
     r = subprocess.run([cxx, "-std=c++17", "-O1", "-D_GLIBCXX_ASSERTIONS",
                         "-I", str(ROOT / "src"), str(PROBE),
-                        str(SRC / "ColumnDiagnosis.cpp"), "-o", str(exe)],
+                        str(SRC / "ColumnDiagnosis.cpp"), str(SRC / "ColumnLayout.cpp"), "-o", str(exe)],
                        capture_output=True, text=True)
     if r.returncode != 0:
         fails.append("(a) the probe does not compile:\n" + r.stderr[-2000:])
@@ -301,7 +301,9 @@ def arm_source():
     # march, so `if (!oneLiquidOk)` IS a not-converged test; the call is still never reached
     # by a converged column (the gate's intent is unchanged: three calls, each guarded).
     if "const bool oneLiquidOk = res.converged;" in dc:
-        guarded += len(re.findall(r"if\s*\(\s*!\s*oneLiquidOk\s*\)\s*diagnoseFailure\s*\(", dc))
+        # C566: under the full MESH's CMO seed phase (`underFull`) the seed's failure is not
+        # diagnosed as the column's (the full MESH diagnoses its own); still a not-converged test.
+        guarded += len(re.findall(r"if\s*\(\s*!\s*oneLiquidOk(?:\s*&&\s*!\s*underFull)?\s*\)\s*diagnoseFailure\s*\(", dc))
     # the definition is `auto diagnoseFailure = [&](...`, not a call
     want = 3 if "const bool oneLiquidOk = res.converged;" in dc else 2
     if guarded != want or len(calls) != want:
@@ -315,7 +317,9 @@ def arm_source():
     # (f6) C557: no rung of the CMO ladder is switched off by the word `fullMESH` alone
     if re.search(r"!\s*res\.converged\s*&&\s*!\s*fullMeshWord\b", dc):
         fails.append("(f) a CMO-phase rung is switched off by `fullMeshWord` again (C557): the full MESH would start from an unconverged iterate")
-    if not re.search(r"if\s*\(\s*!\s*resF\.converged\s*&&\s*retryWithThermoSeed\s*\)", dc):
+    # C566: a hand-padded phase set (`handPadded`, the split stages handed off by the CMO
+    # seed) is not retried from the thermodynamic profile, which carries no split.
+    if not re.search(r"if\s*\(\s*(?:!\s*handPadded\s*&&\s*)?!\s*resF\.converged\s*&&\s*retryWithThermoSeed\s*\)", dc):
         fails.append("(f) the full-MESH retry is not behind `!resF.converged && retryWithThermoSeed`")
     if not re.search(r"retryWithThermoSeed\s*=\s*!\s*seedThermoAsked\s*&&\s*!\s*seedDeclared\s*;", dc):
         fails.append("(f) a retry may override a declared stageProfile or repeat `seed thermodynamic;`")

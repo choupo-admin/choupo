@@ -75,6 +75,8 @@ import {
   campaignLedgerView, energyHover, transferHover, matchTransferRows,
   energyScaleSentence,
 } from "../../case/campaignLedger.js";
+import { useStore } from "../../state/store.js";
+import { sToDisplay, timeLabel } from "../../state/displayUnits.js";
 import { popOutCampaignLedger } from "../campaignLedgerPopOut.js";
 
 const COLOURS: { [action: string]: string } = {
@@ -101,6 +103,10 @@ export function GanttPlot({
   /** The ENERGY ledger -- the second band. */
   energyLedger?: EnergyRecord[];
 }) {
+  //  the time labels follow the display preference (C640); the engine's t is seconds
+  const timeU = useStore((s) => s.displayPrefs.time);
+  const tU = timeLabel(timeU);
+  const formatT = (t: number) => formatTime(sToDisplay(t, timeU));
   const ref = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(760);
   useEffect(() => {
@@ -249,7 +255,7 @@ export function GanttPlot({
         })}
         <text x={PLOT_LEFT + plotWidth / 2}
               y={geom.contentBottom + 26}
-              textAnchor="middle" fontSize={11} fill="currentColor">t [s]</text>
+              textAnchor="middle" fontSize={11} fill="currentColor">t [{tU}]</text>
         {/* marks (after lanes so they sit on top) */}
         {marks.map((m, i) => {
           const colour = m.kind === "status"
@@ -308,8 +314,8 @@ export function GanttPlot({
                    is exactly what it was. */}
               <title>{[
                 m.xEnd !== undefined
-                  ? `[${formatT(m.t)}, ${formatT(m.tEnd!)}] s -- ${m.detail}`
-                  : `t = ${formatT(m.t)} s -- ${m.detail}`,
+                  ? `[${formatT(m.t)}, ${formatT(m.tEnd!)}] ${tU} -- ${m.detail}`
+                  : `t = ${formatT(m.t)} ${tU} -- ${m.detail}`,
                 ...(m.trigger ? [`trigger: ${m.trigger}`] : []),
                 ...matchTransferRows(ledger.transfers, m)
                      .map((r) => `\n${transferHover(r)}`),
@@ -422,7 +428,7 @@ export function GanttPlot({
   );
 }
 
-function formatT(t: number): string {
+function formatTime(t: number): string {
   if (t >= 100) return String(Math.round(t));
   return String(Math.round(t * 100) / 100);
 }

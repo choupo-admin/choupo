@@ -124,6 +124,11 @@ const std::map<std::string, UnitSpec>& table()
         // ----- inverse pressure → 1/Pa (the Heckel slope K, DEV.md 4c C270)
         { "1/MPa",   UnitSpec{ 1.0e-6,      Dimensions{ -1, 1, 2, 0, 0 } } },
 
+        // ----- inverse molar flow → s/kmol (C587 S-B4a: the weight of a
+        //  molar-flow term in a `weightedSum` objective, `weight 1 h/kmol;`)
+        { "s/kmol",  UnitSpec{ 1.0,         Dimensions{ 0, 0, 1, 0, -1 } } },
+        { "h/kmol",  UnitSpec{ 3600.0,      Dimensions{ 0, 0, 1, 0, -1 } } },
+
         // ----- area → m² ------------------------------------------------
         { "m2",      UnitSpec{ 1.0,         Dims::area } },
         { "m^2",     UnitSpec{ 1.0,         Dims::area } },

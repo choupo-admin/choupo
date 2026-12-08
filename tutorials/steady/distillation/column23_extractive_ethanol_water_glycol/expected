@@ -44,7 +44,7 @@ kpi     extractiveColumn       x_B_ethanol      0.00412667198516 1e-4
 kpi     extractiveColumn       x_B_ethyleneGlycol 0.886027430985   1e-4
 kpi     extractiveColumn       x_B_water        0.10984589703    1e-4
 kpi     extractiveColumn       x_D_ethanol      0.999275415503   1e-4
-kpi     extractiveColumn       x_D_ethyleneGlycol 3.15350192102e-06 1e-4
+kpi     extractiveColumn       x_D_ethyleneGlycol 3.15350192097e-06 1e-4
 kpi     extractiveColumn       x_D_water        0.000721430994896 1e-4
 kpi     recoveryColumn         B                0.0333333333333  1e-4
 kpi     recoveryColumn         D                0.00444444444444 1e-4
@@ -121,3 +121,7 @@ kpi     recoveryColumn         stagesUnstable   0                1e-4
 kpi     recoveryColumn         tpdMin           0                1e-4
 kpi     recoveryColumn         tpdMinStage      1                1e-4
 kpi     recoveryColumn         tpdTested        1                1e-4
+stream  boilup                 F                0.0525785513567  1e-4
+stream  boilup                 T                434.338767698    1e-4
+stream  sumpLiquid             F                0.0903563291345  1e-4
+stream  sumpLiquid             T                382.429731742    1e-4

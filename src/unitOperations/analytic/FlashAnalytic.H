@@ -92,7 +92,7 @@ public:
     std::vector<Port> outlets() const override;
 
     //  Residual evaluations spent so far (finite differences).
-    std::size_t residualCalls() const { return calls_; }
+    std::size_t residualCalls() const override { return calls_; }
 
 private:
     const ThermoPackage&  thermo_;

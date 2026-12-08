@@ -1,0 +1,111 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  optim11_mads_parallel_recycle / system/outerDict
+
+  WHAT THIS CASE IS: a MADS optimisation (`method mads;`, as optim07) over a
+  RECYCLE plant -- the 1200 t/day ammonia loop at 50 bar of
+  tutorials/plant/ammoniaPEQ02_feasibility50bar, with its converter, three
+  coolers, chiller, separator, purge and recycle compressor, closed by a
+  Newton on the Recycle tear -- with the evaluations of each poll run in a
+  POOL of forked processes (`evaluationBlock`, `threads`; Theory Guide
+  sec:mads-block).  It is the witness for the case where the pool
+  pays: one simulation of this plant takes about 0.3 s (below), against 4 ms
+  for optim07's column, and a forked evaluation costs about 9 ms more than an
+  in-process one, so the fork is lost in the noise here and a gain in wall
+  time is possible.  On optim07 the pool is slower (13 ms against 4 ms per
+  evaluation: docs/ai/outer-drivers.md).
+
+  THE QUESTION: at what separator pressure, separator temperature and feed
+  preheat temperature does the plant earn the most?
+
+      maximise  economics.grossMargin_RM_UT    (R - C_RM - C_UT, EUR/y)
+      over      P_sep      in [42, 48] bar       (the separator; the converter stays at 50)
+                T_sep      in [243.15, 268.15] K (the chiller outlet = the separator)
+                T_preheat  in [560, 640] K       (the converter feed)
+
+  The three knobs are case variables (`variables.P_sep`, ... in
+  system/flowsheetDict); paths are RAW SI, so the bounds below are in Pa
+  and K.  There is no constraint: the economics pass prices whatever the
+  plant does.  A trial point the plant cannot serve (for instance a
+  separator at 268 K and 48 bar, on which the HP-steam utility cannot
+  take the converter's duty: the run says why) FAILS, is named, and does not
+  enter the search: that is the failed-evaluation path of the pool, exercised
+  on a real plant.
+
+  WHAT A STUDENT SEES: the same table as optim07.  The optimum sits on two
+  bounds (P_sep = 48 bar, T_sep = 243.15 K: a higher separator pressure and
+  a colder separator condense more ammonia and purge less), so the case
+  shows a search that rides the bounds, not an interior optimum; T_preheat
+  is interior.  Read the numbers off the run, not off this header: this text
+  does not carry them; `expected` was written from the run by the architect's
+  record step.
+
+  THE POOL, AND WHAT IT DOES NOT CHANGE.
+    evaluationBlock  how many mesh points the search classifies in list order
+                     before the next poll (default 1 = today's search).  The
+                     SEARCH depends on the block; it never depends on
+                     `threads`.
+    threads          how many processes run at once.  CAPPED by CHOUPO_THREADS
+                     (the machine's rule) and by the jobs of the block.  Absent:
+                     min(block, 4, CHOUPO_THREADS) when the block is above 1,
+                     else 1.
+  For a given block, stdout and optimization_history.csv are byte-identical at
+  any thread count.  `CHOUPO_EVALUATION_POOL=serial` runs the same block
+  in-process.  A forked child writes nothing to the case directory: it works
+  in a private directory of links to the case, so the report passes that run
+  inside every evaluation (pinch, inventory, economics) write into a scratch
+  copy that is removed; the parent writes the history and the reports of the
+  replay at the optimum.
+
+  WALL TIME (this laptop, 10 cores, machine NOT idle: other sessions held a
+  load of 7 to 10; each cell ONE run, so read the shape, not the second
+  digit; wall seconds, measured on the build before the child's private
+  directory, which adds a few symlinks per child):
+
+      evaluationBlock   threads 1   threads 4   threads 8   simulations
+             1            27.5        26.5        24.4          77
+             4            27.5        21.5        18.6         106
+             8            24.5        18.0        16.4         110
+
+  Block 1 is today's search (one point at a time: nothing to run together,
+  the threads change little).  A larger block lets the search classify more
+  points per poll, so it simulates more (the search is a different, not a
+  worse, one: the optimum differs by 0.04 % in the objective across the
+  three blocks) and the pool runs them together.  Block 4 at four threads
+  is 22 % faster than block 4 at one; against block 1 at one thread it is
+  22 % faster, with 29 more simulations.  The history is the same at any
+  thread count for a given block.
+\*---------------------------------------------------------------------------*/
+
+type    optimization;
+method  mads;
+
+variables
+(
+    { path variables.P_sep;     min 4.2e6;   max 4.8e6;    initial 4.7e6; }
+    { path variables.T_sep;     min 243.15;  max 268.15;   initial 253.15; }
+    { path variables.T_preheat; min 560.0;   max 640.0;    initial 593.15; }
+);
+
+objective
+{
+    kind     kpi;
+    path     economics.grossMargin_RM_UT;
+    sense    maximise;
+}
+
+options
+{
+    maxEvaluations   150;   // a safety stop; the run ends on tolX
+    tolX             1e-2;     // stop when the poll size is below 1 % of a range
+    seed             0;
+    evaluationBlock  4;        // four mesh points per poll block
+    threads          4;        // four processes at once (capped by CHOUPO_THREADS)
+}

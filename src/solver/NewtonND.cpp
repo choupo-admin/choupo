@@ -891,7 +891,7 @@ NDResult newtonND(const std::function<sVector(const sVector&)>& F,
                 //  measures it against the dense finite differences
                 J.assign(x.size(), sVector(x.size(), 0.0));
                 opts.denseJacobian(x, J);
-                if (it == 0 && !auditReused)
+                if (it == 0 && !auditReused && opts.denseAudit)
                 {
                     const auto Jd = countedFD();
                     scalar mis = 0.0;
