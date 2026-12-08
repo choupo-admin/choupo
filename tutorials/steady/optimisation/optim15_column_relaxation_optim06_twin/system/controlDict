@@ -13,4 +13,4 @@
 application   choupoSolve;
 description   "optim06's column question (how many stages?) answered by relaxation of the reflux return on the full MESH, with the neighbourhood of ordinary columns";
 
-verbosity     1;
+verbosity     2;      // 2: the replayed full-MESH column announces its dimensionless balances (check_degenerate_limits A7 reads it)
