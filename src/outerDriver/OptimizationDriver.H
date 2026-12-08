@@ -241,6 +241,7 @@ private:
     bool                    madsPool_    = false;   // evaluationBlock or threads declared
     bool                    fdCentral_   = false;
     bool                    fdAuto_      = false;   // fdMode auto (C496)
+    bool                    dfpUpdate_   = false;   // hessianUpdate dfp (C649); default bfgs
 
     // Interior-point options (method interiorPoint; solver/ip/InteriorPoint.H)
     scalar                  ipTol_       = 1.0e-5;  // tolerance on the KKT error E_0

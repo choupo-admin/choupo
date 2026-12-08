@@ -357,7 +357,7 @@ export const LA_STEPS: readonly LessonStep[] = [
     note: "In the engine: the active-set QP solver states the requirement that B is symmetric positive "
       + "definite (src/solver/ActiveSetQP.H:39). The SQP driver guarantees it by construction: the "
       + "approximation starts from the identity (src/solver/SQP.cpp:896) and a damped BFGS update skips "
-      + "the update rather than lose the property (src/solver/SQP.cpp:1708).",
+      + "the update rather than lose the property (src/solver/SQP.cpp:1724).",
   },
   {
     n: 7,
