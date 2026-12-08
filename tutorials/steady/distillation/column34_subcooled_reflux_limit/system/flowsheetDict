@@ -1,0 +1,83 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  column34_subcooled_reflux_limit
+  ===============================
+
+  WHAT IT IS.  The smallest full-MESH column that can show the LIMIT of the
+  subcooled-reflux branch (C603).  Two identical eight-stage benzene/toluene
+  columns (ideal liquid, ideal vapour, total condenser, feed on stage 4, same
+  feed, R = 2, D = 50 kmol/h, 1 atm), differing in ONE line:
+
+      colSat   no `refluxTemperature`: the reflux is the saturated liquid;
+      colLimit `refluxTemperature` = the distillate's own bubble point T_bub
+               at the column pressure, written to the digits the engine
+               prints for colSat's distillate.
+
+  WHY.  A subcooled branch priced at a state different from the one its
+  residual uses would show a subcooling duty at ZERO subcooling, or move the
+  duties off the saturated answer.  At T_R = T_bub the branch must collapse
+  onto the saturated one: refluxSubcooling_K = 0, Q_condenserSubcooling_kW = 0
+  and every duty equal to colSat's.  (L_1/(R D) is NOT 1 here: 0.980277, the
+  latent-heat departure of the stages from constant molal overflow, present
+  with or without subcooling.)  check_subcooled_reflux_limit
+  READS this case's golden and checks exactly that; it solves nothing.
+  T_bub = 355.091761674 K is colSat's distillate temperature; the 3e-10 K
+  left below the bubble point is the 12-digit rounding of that number.
+
+  HOW T_bub WAS OBTAINED.  By running colSat first (no refluxTemperature) and
+  reading its distillate stream temperature (the bubble point the engine
+  itself solved for the condensate xD at P); nothing is typed from memory.
+  If the thermo package or the spec changes, re-read it and re-record.
+
+  TARGET.  An identity, not a measurement: colLimit = colSat to the Newton
+  tolerance.  Nothing measured stands behind the absolute numbers.
+
+  DATA.  The case's own constant/ (the public benzene/toluene records, as
+  column27).  Theory Guide: the subcooled reflux of the full MESH.
+\*---------------------------------------------------------------------------*/
+
+// stream state lives on disk in 0/ (per-stream files); flowsheetDict is TOPOLOGY only
+
+units
+(
+    {
+        name        colSat;
+        type        distillationColumn;
+        model       fullMESH;
+        in          feedA;
+        outputs     ( distA  botA );
+
+        operation
+        {
+            nStages        8;
+            feedStage      4;
+            refluxRatio    2.0;
+            distillateRate 50.0 kmol/h;
+            P              1.01325 bar;
+        }
+    }
+    {
+        name        colLimit;
+        type        distillationColumn;
+        model       fullMESH;
+        in          feedB;
+        outputs     ( distB  botB );
+
+        operation
+        {
+            nStages        8;
+            feedStage      4;
+            refluxRatio    2.0;
+            distillateRate 50.0 kmol/h;
+            P              1.01325 bar;
+            refluxTemperature 355.091761674 K;
+        }
+    }
+);
