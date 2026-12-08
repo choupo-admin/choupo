@@ -144,7 +144,7 @@ Section file: https://www.choupo.org/llm/capabilities/properties.md
 - Relative volatility of the olefin splitters against measured VLE (propylene/propane ...)
 - Hydrocarbon and light-gas mixtures from dilute gas to compressed liquid ...
 - Predicting an activity coefficient from molecular groups (UNIFAC, modified UNIFAC ...)
-- A PROOF that a liquid is stable (certify the liquid ...)
+- A PROOF that a liquid is stable (a column stage ...)
 
 ## Reactors, kinetics and reaction mechanisms
 
@@ -174,7 +174,6 @@ Section file: https://www.choupo.org/llm/capabilities/reactions.md
 Section file: https://www.choupo.org/llm/capabilities/separations.md
 
 - Flash, phase split (VLE, LLE, bubble/dew point)
-- VL flash in nonsmooth form, `model nonsmooth;` (one mid{} equation for all three regimes; C550 S5)
 - Specified flash (PH, PS, TV/F, PV/F; isentropic expansion, throttling, wet ...)
 - Distillation (column, MESH, shortcut, Fenske-Underwood-Gilliland)
 - Which column stages carry two liquids (stage liquid splitting, outer ...)
