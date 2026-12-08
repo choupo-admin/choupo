@@ -29,9 +29,11 @@
       mole numbers, the successive substitution, its starts, the lowest value
       kept over every iterate, the decision threshold and the marginal band;
     * src/unitOperations/flash/IsothermalFlash.cpp (phase set LL): the test of
-      the feed first, the Nelder-Mead minimisation of G from several starts,
-      the equal-activity Newton from the minimiser's point, and the
-      verification of the published pair.
+      the feed first (second order, since C550), the split from the incipient
+      phase the test names (Rachford-Rice, successive substitution, the
+      equal-activity Newton), the verification of the published pair, and the
+      Nelder-Mead minimisation of G from several starts as the announced
+      fall-back (and the whole route under `model gibbsMinimisation;`).
 \*---------------------------------------------------------------------------*/
 
 import type { LessonStep, SymbolGloss } from "./lessonStep.js";
@@ -273,22 +275,28 @@ export const PHASES_STEPS: readonly LessonStep[] = [
   },
   {
     n: 7,
-    title: "Liquid-liquid flash by Gibbs minimisation",
+    title: "Liquid-liquid flash from the stability test",
     body: "The textbook isothermal flash solves the equal-activity equations for the distribution "
       + "ratios together with the material balance, by successive substitution or Newton's method.  "
       + "The engine's liquid-liquid flash (IsothermalFlash.cpp, phase set LL) orders the work "
-      + "differently.  (1) The stability test of the previous section is applied to the feed; a "
-      + "stable feed is returned as one liquid and nothing else is computed.  (2) For an unstable or "
-      + "marginal feed the Gibbs energy of two liquids, per mole of feed and over \\(RT\\), is "
-      + "minimised directly over one phase fraction and the composition of one liquid, the other "
-      + "liquid following from the material balance.  The minimiser is the Nelder-Mead simplex "
-      + "method, run from several starts (at most 400 iterations each, tolerances \\(10^{-5}\\) on "
-      + "the variables and \\(10^{-7}\\) on \\(G/RT\\), every variable "
-      + "held between \\(10^{-4}\\) and \\(1 - 10^{-4}\\)); the lowest result is kept.  A simplex "
-      + "method compares values of \\(G\\) and solves no equation, so the trivial pair, which is "
-      + "not a minimum, does not attract it.  (3) From the minimiser's point the equal-activity "
-      + "equations are solved by Newton's method; the minimisation selects the solution and Newton "
-      + "refines it.  (4) The pair is verified before it is published: the largest difference of "
+      + "differently.  (1) The stability test of the previous section is applied to the feed, with a "
+      + "second-order finish of each trial; a stable feed is returned as one liquid and nothing else "
+      + "is computed.  (2) For an unstable or marginal feed the test has already found a trial "
+      + "composition \\(y\\) at which the tangent-plane distance is negative: the incipient "
+      + "liquid, the composition the second phase starts from.  From that phase and the feed the "
+      + "engine computes a phase fraction by Rachford-Rice, improves the two compositions by "
+      + "successive substitution of the distribution ratios, and finishes with Newton's method on "
+      + "the equal-activity equations.  The start is far from the feed, so the iteration does not "
+      + "fall into the trivial pair \\(x' = x'' = z\\), which also satisfies the equations.  "
+      + "(3) Only if this route gives no pair below the feed's Gibbs energy does the engine fall "
+      + "back, and says so in a NOTE line, to minimising the Gibbs energy of two liquids directly, "
+      + "per mole of feed and over \\(RT\\), over one phase fraction and the composition of one "
+      + "liquid, by the Nelder-Mead simplex method from several starts (at most 400 iterations "
+      + "each, tolerances \\(10^{-5}\\) on the variables and \\(10^{-7}\\) on \\(G/RT\\), every "
+      + "variable held between \\(10^{-4}\\) and \\(1 - 10^{-4}\\)); a simplex method compares "
+      + "values of \\(G\\) and solves no equation, so the trivial pair does not attract it either.  "
+      + "The same minimisation is the whole route when the case declares "
+      + "model gibbsMinimisation;.  (4) The pair is verified before it is published: the largest difference of "
       + "\\(\\ln a_i\\) between the two liquids is at most \\(10^{-6}\\), and each liquid passes the "
       + "stability test.  A pair that fails is recomputed from the trial compositions of the test; "
       + "if no pair is verified the flash reports that it has not converged.  For an unstable feed "
@@ -431,7 +439,7 @@ export const PHASES_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "why-minimise", steps: [3, 7],
-    q: "Why does the engine's liquid-liquid flash minimise the Gibbs energy directly before it solves the equal-activity equations?",
+    q: "Why does the engine's liquid-liquid flash start the equal-activity equations from the incipient phase of the stability test, or from a direct minimisation of G, and never from the feed?",
     options: [
       "An iteration on those equations can converge to the trivial solution, K = 1, with zero residual",
       "Minimisation is always faster",
@@ -440,7 +448,8 @@ export const PHASES_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 0,
     feedback: "The trivial pair satisfies the equations and is a saddle of the Gibbs energy; "
-      + "a minimisation of G selects the pair of lowest G, and Newton's method on the equations "
-      + "then refines it (Equal activities; Liquid-liquid flash by Gibbs minimisation).",
+      + "an iteration started at the feed can stop there.  The incipient phase of the stability test, "
+      + "or the minimum of G in the fall-back, starts the iteration away from it, and Newton's method "
+      + "on the equations then refines the pair (Equal activities; Liquid-liquid flash from the stability test).",
   },
 ];

@@ -103,6 +103,7 @@ function Example({ n, title, children }: { n: number; title: string; children: R
 export function quotedLines(log: string | null | undefined): string[] {
   if (!log) return [];
   const keep = new RegExp("Michelsen TPD stability test|tm_min|LL flash via Gibbs minimisation|evaluations\\s*:"
+    + "|LL model tpdNewton: stability-driven route|^[123] (tangent-plane test|incipient phase|verification)|NOTE: LL flash"
     + "|best start|G\\(LL split\\)|G\\(feed only\\)|G_LL|equal-activity Newton|\\[binaryLLE\\]|\\[tangentPlane\\]");
   return log.split(/\r?\n/).map((l) => l.trim()).filter((l) => keep.test(l));
 }
@@ -521,6 +522,8 @@ export function HowManyPhasesView({ d, log: rawLog, busy, err, ran, initialFeed 
       {d && d.binodal.length === 2 && (
         <Text size="sm" data-summary="engine">
           The lines follow the order of the section: the test of the feed
+          {log.some((l) => /stability-driven route/.test(l))
+            && <>, the split from the incipient phase that the test names (Rachford-Rice, successive substitution, Newton&apos;s method), with no minimisation</>}
           {flash && flash.starts !== null && flash.evaluations !== null
             && <>, the minimisation ({flash.starts} starts, {flash.evaluations} evaluations of G)</>}
           {flash && <>, G/RT of the pair ({g4(flash.gSplit)}) below that of the feed as one liquid ({g4(flash.gFeed)})</>},

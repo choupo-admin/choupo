@@ -702,6 +702,8 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "check-yourself": "problems",
     "equilibrium-is-the-lowest-gibbs-energy-not-the-first-solution": "gibbs-energy-of-mixing",
     "michelsen-s-tangent-plane-distance": "tangent-plane-distance",
+    // 2026-12-08: the engine's default LL route is the stability-driven one (C550 S3c); the section was renamed.
+    "liquid-liquid-flash-by-gibbs-minimisation": "liquid-liquid-flash-from-the-stability-test",
     "one-flash-run-by-the-engine": "example-7-log-of-the-liquid-liquid-flash",
     "the-common-tangent-move-the-feed": "common-tangent-and-the-lever-rule",
     "the-engine-doing-it": "stability-test-of-the-engine",

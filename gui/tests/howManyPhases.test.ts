@@ -428,7 +428,7 @@ describe("the page", () => {
     expect(PHASES_STEPS.map((s) => s.title)).toEqual([
       "Gibbs energy of mixing", "Common tangent and the lever rule", "Equal activities",
       "Local stability and the spinodal", "Tangent-plane distance", "Stability test of the engine",
-      "Liquid-liquid flash by Gibbs minimisation",
+      "Liquid-liquid flash from the stability test",
     ]);
     // each section once, in order, under its own title (the step's title is not repeated)
     let at = 0;
