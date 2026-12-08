@@ -4061,6 +4061,35 @@
             "evidence": "api.crossref.org/works/10.1137/S1052623496303470: authors, title, container, volume 9, issue 1, pages 112-147 and year 1998 matched (C535, 2026-12-06)",
             "date": "2026-12-06"
           }
+        },
+        {
+          "text": "Kraemer, K.; Kossack, S.; Marquardt, W. (2009). Efficient Optimization-Based Design of Distillation Processes for Homogeneous Azeotropic Mixtures. Industrial & Engineering Chemistry Research 48(14), 6749–6764.",
+          "doi": "10.1021/ie900143e",
+          "note": "The relaxation of the stage count and the feed stages by continuous shares (superstructure (a)) and the tight purity step of its equation 17. Cited through the case headers and the Theory Guide; the paper's text was not read for this page.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works?query.bibliographic (Kraemer, Kossack, Marquardt 2009): DOI 10.1021/ie900143e, title, container Industrial & Engineering Chemistry Research, volume 48, issue 14, pages 6749-6764 and year 2009 matched; bibliographic record only",
+            "date": "2026-12-08"
+          }
+        },
+        {
+          "text": "Biegler, L. T.; Grossmann, I. E.; Westerberg, A. W. (1997). Systematic Methods of Chemical Process Design. Prentice Hall PTR. ISBN 0-13-492422-3.",
+          "note": "Table 17.4, the feed-tray problem of optim13 (data p. 589, results p. 590). Cited through the case header and the Theory Guide, which quote it; the book was not read for this page.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 0134924223: Prentice Hall PTR, 1997, 796 pp. (C259 design-and-economics audit; C259 numerics audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Viswanathan, J.; Grossmann, I. E. (1993). Optimal feed locations and number of trays for distillation columns with multiple feeds. Industrial & Engineering Chemistry Research 32(11), 2942–2949.",
+          "doi": "10.1021/ie00023a069",
+          "note": "The MT1 problem of the comparison optim14 does not reach (Tables VIII, XV and XVI). Cited by title and by the numbers its case header and the Theory Guide quote; the paper's text was not read for this page.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie00023a069: title, container, volume 32, issue 11, pages 2942-2949 and year 1993 matched (column-network EduTool, C560); bibliographic record only, the paper's text was not read",
+            "date": "2026-11-30"
+          }
         }
       ]
     },
