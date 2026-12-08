@@ -12,7 +12,8 @@ src/thermo/electrolyte/ReactiveVLE.cpp	6
 src/unitOperations/batch/BatchAdsorber.cpp	1
 src/unitOperations/batch/FixedBedAdsorber.cpp	1
 src/unitOperations/crystallisation/Crystalliser.cpp	1
-src/unitOperations/distillation/DistillationColumn.cpp	2
+src/unitOperations/distillation/ColumnPublish.cpp	1
+src/unitOperations/distillation/DistillationColumn.cpp	1
 src/unitOperations/dynamic/DynamicCSTR.cpp	1
 src/unitOperations/flash/IsothermalFlash.cpp	1
 src/unitOperations/flash/LiquidLiquidSplit.H	2

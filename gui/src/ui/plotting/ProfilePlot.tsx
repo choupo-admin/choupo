@@ -104,9 +104,10 @@ function ProfileBody({ profile: raw }: { profile: UnitProfile }) {
   const unitKpis = useStore((s) => s.runResult?.kpis?.[raw.unit]);
   const active = useMemo(() => withDecanterStage(raw, unitKpis), [raw, unitKpis]);
   const hasDecanter = active !== raw;
+  const tempUnit = useStore((s) => s.displayPrefs.temperature);
   const groups = useMemo(
-    () => groupProfileSeries(active.columns, active.xAxis),
-    [active],
+    () => groupProfileSeries(active.columns, active.xAxis, tempUnit),
+    [active, tempUnit],
   );
   const [shown, setShown] = useState<Set<string>>(
     () => new Set(groups.filter((g) => g.defaultOn).map((g) => g.id)),
@@ -143,7 +144,8 @@ function ProfileBody({ profile: raw }: { profile: UnitProfile }) {
       const common = {
         name: g.label(k),
         x,
-        y: active.columns[k],
+        //  values in the display unit of the group (temperature follows the preference)
+        y: (active.columns[k] ?? []).map(g.convert),
         xaxis: "x",
         yaxis: `y${ax}`,
         legendgroup: g.id === "liquid" && k.startsWith("xII_") ? "liquidII" : g.id,
@@ -151,7 +153,7 @@ function ProfileBody({ profile: raw }: { profile: UnitProfile }) {
           : k.startsWith("xII_") ? (hasDecanter ? "x (L2 aqueous)" : "x (L2)")
           : (hasDecanter ? "x (L1 organic)" : "x (L1)"), font: { size: 11 } },
         visible: drawn.has(k) ? true : ("legendonly" as const),
-        hovertemplate: `${active.xAxis}=%{x:.3g}<br>${k}=%{y:.4g}<extra></extra>`,
+        hovertemplate: `${active.xAxis}=%{x:.3g}<br>${k}=%{y:.4g}${g.unit ? ` ${g.unit}` : ""}<extra></extra>`,
       };
       traceKeys.push(k);
       traces.push(

@@ -30,6 +30,19 @@ COLUMN_FILES = [
     "ColumnWangHenke.cpp",
     "ColumnHydraulicsPass.cpp",
     "ColumnTotalReflux.cpp",
+    # C566 S4a-S10: the bodies that left DistillationColumn.cpp (definitions only;
+    # their headers hold declarations a text regex would count twice)
+    "ColumnSpec.cpp",
+    "ColumnLayout.cpp",
+    "ColumnResidual.cpp",
+    "ColumnLadder.cpp",
+    "ColumnJacobian.cpp",
+    "ColumnPublish.cpp",     # C566 S16: the publication half of solveSimultaneous
+    "ColumnDiagnosis.cpp",
+    "ColumnDecanter.cpp",
+    "ColumnStageSplit.cpp",
+    "ColumnPhasePolicy.cpp",
+    "ColumnLiquidStability.cpp",
 ]
 
 
@@ -56,3 +69,20 @@ def file_holding(regex):
         if re.search(regex, p.read_text()):
             return p
     return None
+
+
+def full_mesh_rows():
+    """The full-MESH residual rows as text (C566 S6c/S15): the body of
+    `columnResidual::residualFullWith` plus the two row helpers it calls,
+    `componentBalance` (the generation term) and `extentOf` (the kinetic rate
+    times the catalyst-mass continuation).  A gate that held the rows by a
+    pattern inside the old `auto residualF` lambda reads this instead."""
+    p = DIR / "ColumnResidual.cpp"
+    if not p.exists():
+        return ""
+    t = p.read_text()
+    a, b = t.find("scalar componentBalance("), t.find("scalar reactionEquilibriumRow(")
+    c = t.find("sVector residualFullWith(")
+    helpers = t[a:b] if 0 <= a < b else ""
+    return helpers + ("\n" + t[c:] if c >= 0 else "")
+

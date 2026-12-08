@@ -268,6 +268,9 @@ struct NDOptions
     //  (NDResult::analyticMismatch, announced by the caller: a number, not a
     //  refusal, as with BlockTri::jacobian).  Unset, nothing changes.
     std::function<void(const sVector&, std::vector<sVector>&)> denseJacobian = nullptr;
+    //- false: the first iteration does NOT measure `denseJacobian` against the
+    //  dense finite differences (the audit costs one of them).  Default true.
+    bool denseAudit = true;
     //- A PART OF THE RESIDUAL DIFFERENTIATED IN CLOSED FORM (C545).  Some
     //  residuals carry one term no finite-difference step resolves: nu ln x
     //  of a chemical-equilibrium row where x is 1e-10 has the slope nu / x,

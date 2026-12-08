@@ -251,6 +251,18 @@ read(const std::string&           viewRoot,
      const std::vector<FlatUnit>& topology,
      int                          verbosity);
 
+//  THE SEED OVERRIDE (C587 S-B4b): an outer driver that runs one case from
+//  SEVERAL declared starts (the column-design neighbourhood: the relaxed
+//  profile, then the unit's own seed) hands the interiors to read as `0/`'s
+//  for the passes it runs next, in memory, so no file of the case's is
+//  written (`0/` is the author's).  While set, `read` of the view "0" returns
+//  this map INSTEAD of the files; `clearSeedOverride` restores the files.
+//  The outer drivers are serial (the column relaxation refuses a pool), so a
+//  process-wide value is the whole contract; the flowsheet announces it.
+void setSeedOverride(std::map<std::string, std::map<std::string, UnitProfile>> seeds);
+void clearSeedOverride();
+const std::map<std::string, std::map<std::string, UnitProfile>>* seedOverride();
+
 
 // ===========================================================================
 //  THE HOLDUP KIND -- the time-integrated class (choupoBatch, choupoCtrl,

@@ -315,6 +315,18 @@ maximumDose ?
 ```
 
 
+### stabilityCertificate
+Liquid-stability certificate: PROVES that a declared liquid composition has no trial composition with a... [`src/propertyOps/StabilityCertificateOp.H`]
+```
+state* o
+state.T* n [K] >0
+state.P* n [Pa] >0
+state.composition* o
+eps n >0
+maxBoxes n >=1
+```
+
+
 ### steamTables
 IAPWS-IF97 industrial water/steam properties [`src/propertyOps/SteamTables.H`]
 ```

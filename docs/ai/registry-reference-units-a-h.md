@@ -212,8 +212,11 @@ feedQuality n >=0 <=1 ui=1.0
 method s {WangHenke|simultaneous}
 feeds a<o>
 feeds[].stream* s
-feeds[].stage* i >=1
+feeds[].stage i >=1
 feeds[].quality n
+feeds[].stages a<o>
+feeds[].stages[].stage* i >=1
+feeds[].stages[].share* n >=0 <=1
 sideDraws a<o>
 sideDraws[].stage* i >=1
 sideDraws[].rate* n [kmol/s] >0
@@ -268,6 +271,9 @@ packing.Ch n
 packing.CP0 n
 packing.CL n
 packing.CV n
+refluxReturn a<o>
+refluxReturn[].stage* i >=1
+refluxReturn[].share* n >=0 <=1
 ```
 
 

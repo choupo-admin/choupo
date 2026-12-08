@@ -24,13 +24,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 SCAN_ROOTS = ("BACKLOG.tsv", "DEV.md")
 HEADER = ["item", "status", "rank", "title_pt", "open_pt", "why_pt", "asked", "size", "commit", "waits_on"]
-STATUSES = {"DONE", "PARTIAL", "OPEN", "DROPPED", "NOT-AN-ITEM", "ROADMAP"}
+STATUSES = {"DONE", "PARTIAL", "OPEN", "DROPPED", "NOT-AN-ITEM", "ROADMAP", "THESIS"}
 
 
 def items_in_register():
     s = (ROOT / "DEV.md").read_text()
     a = s.index("## 4c."); b = s.index("## 4d.")
     return {f"C{m.group(1)}" for m in re.finditer(r"\*\*\(?C(\d{1,3})\b", s[a:b])}
+
+
+THESIS_LISTED = set(re.findall(r"\bC\d{1,3}\b", (ROOT / "docs" / "master-thesis-topics.md").read_text())) if (ROOT / "docs" / "master-thesis-topics.md").exists() else set()
 
 
 def main():
@@ -61,6 +64,10 @@ def main():
             bad.append(f"{c}: {st} carries rank '{rank}'")
         if st == "ROADMAP" and ("ROADMAP" not in r[4] or ("Vitor" not in r[4] and "Vítor" not in r[4])):
             bad.append(f"{c}: ROADMAP without the move to ROADMAP.md and Vitor's words in open_pt")
+        if st == "THESIS" and ("docs/master-thesis-topics.md" not in r[4] or ("Vitor" not in r[4] and "Vítor" not in r[4])):
+            bad.append(f"{c}: THESIS without docs/master-thesis-topics.md and Vitor's words in open_pt")
+        if st == "THESIS" and c not in THESIS_LISTED:
+            bad.append(f"{c}: THESIS but not listed in docs/master-thesis-topics.md")
         if st == "DROPPED" and "Vitor" not in r[4] and "Vítor" not in r[4]:
             bad.append(f"{c}: DROPPED without Vitor's words in open_pt")
     pos = sorted(k for k in ranks if k > 0)
@@ -85,10 +92,10 @@ def main():
         return 1
     n = {s: sum(1 for r in body if r[1] == s) for s in STATUSES}
     print("check_backlog: OK -- %d items, every one headed in DEV.md 4c has its row "
-          "(DONE %d, PARTIAL %d, OPEN %d, ROADMAP %d, DROPPED %d, NOT-AN-ITEM %d); every open or "
+          "(DONE %d, PARTIAL %d, OPEN %d, ROADMAP %d, THESIS %d, DROPPED %d, NOT-AN-ITEM %d); every open or "
           "partial item has a rank and a reason; %d named commits are in history.  NOT checked: "
           "that a status is true (a landing changes its row in the same commit)."
-          % (len(body), n["DONE"], n["PARTIAL"], n["OPEN"], n["ROADMAP"], n["DROPPED"], n["NOT-AN-ITEM"], len(commits)))
+          % (len(body), n["DONE"], n["PARTIAL"], n["OPEN"], n["ROADMAP"], n["THESIS"], n["DROPPED"], n["NOT-AN-ITEM"], len(commits)))
     return 0
 
 

@@ -687,6 +687,10 @@ export interface RunResult {
    *  "the run converged", and "no sizing pass" must stay a different fact
    *  from "did not solve". */
   designFiles?: { [relPath: string]: string };
+  /** The run's reports/ tree (balances/, laws/, pinch/, economics/ ...), case-root
+   *  relative ("reports/<view>/<file>"), shown read-only in the Case tree (C638).
+   *  The CSVs the pages read ALSO stay in `csvFiles`. */
+  reportFiles?: { [relPath: string]: string };
   /** A props run's postProcessing/ tree (each view's CSV + JSON), case-root
    *  relative ("postProcessing/<view>/..."), shown read-only and dimmed in
    *  the Case tree (DEV.md 4c C183).  Its own field, like designFiles: no

@@ -1,0 +1,106 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  optim12_mads_search / system/outerDict
+
+  WHAT THIS CASE IS: optim07's problem, unchanged (minimise V_strip over
+  nStages in {8..14} integer and R in [1.5, 6] subject to x_D_LK >= 0.98,
+  one MADS run), with the SEARCH STEP of C587 A.5 switched on:
+
+      options { search quadratic; }
+
+  Before each poll the search fits a quadratic model of V_strip and of the
+  purity constraint on the simulations already in the cache near the best
+  point, minimises the models on the mesh (no simulation) and simulates that
+  one point; if it dominates, the poll is skipped.  Where no model can be
+  fitted (too few points, a singular system), the log says so and the
+  speculative point (one more step along the last success) stands in.  The
+  default is `search none`, which is optim07 bit for bit; `search
+  speculative` is the second word.  Edit the one line below to run either.
+
+  WHAT A STUDENT SEES: beside each iteration a `search:` line naming, for the
+  feasible and the infeasible centre, the model (`LS 9` least squares on nine
+  points, `MFN 4` minimum-Frobenius-norm through four) or why none (`no model
+  (none (2 points < 3))`, `MFN system singular`, `LS pivot below 1e-10`), and
+  what came of it (`model minimiser is the centre`, `already evaluated`,
+  `speculative point instead`).  The history file gains `nSearch,foundBy,
+  searchInfo` (only when `search` is declared).  The end prints the models
+  built (LS, MFN, no usable model) and the speculative fallbacks.
+
+  MEASURED (this commit's build, laptop, `./choupoSolve`, seeds 0..3 of the
+  Halton direction offset, the same problem, the same tolX 1e-3 and the same
+  300-simulation budget; every run converged on the poll-size tolerance at
+  nStages = 14, the upper bound).  Simulations, and the final V_strip in
+  kmol/s (optim06's enumerated optimum is 0.034790):
+
+      seed     none            speculative      quadratic
+      0        126  0.034821   108  0.034821    101  0.034791
+      1        146  0.034801   119  0.034821     95  0.034818
+      2        149  0.034794   132  0.034794    107  0.034801
+      3        173  0.034791   186  0.034791     87  0.034852
+      mean     148.5           136.3             97.5
+
+  READ HONESTLY: on this problem the quadratic search used fewer
+  simulations at every seed (87-107 against 126-173 with no search); the
+  price is where it stops: at seed 3 it ends at 0.034852, 0.18 % above
+  optim06's optimum and the worst answer of the twelve, and at seed 1 at
+  0.034818.  The poll-size tolerance, not the model, decides where a run
+  stops, so a shorter run is a coarser one.  The speculative search saves
+  simulations at seeds 0..2 and costs 13 more at seed 3.  Four seeds on one
+  two-variable problem, one of them an integer at its bound, are no basis
+  for a rule: on the two analytic test problems of the self-check (HS35 and
+  CB3, Theory Guide sec:mads-search) the quadratic search needed MORE
+  simulations than none (728 against 580, 239 against 145).  Both searches
+  stay opt-in.  The block-4 history at 1 and at 4 threads is identical
+  (same md5) with this key.
+
+  The `expected` file of this case was WRITTEN FROM THE RUN of this
+  dictionary at seed 0 (rows of the result block: streams and KPIs), not by
+  `runTests --record`.
+\*---------------------------------------------------------------------------*/
+
+type    optimization;
+method  mads;
+
+variables
+(
+    {
+        path     units[0].operation.nStages;
+        integer  true;
+        min      8;
+        max      14;
+        initial  11;
+    }
+    {
+        path     units[0].operation.refluxRatio;
+        min      1.5;
+        max      6.0;
+        initial  3.0;
+    }
+);
+
+objective
+{
+    kind     kpi;
+    path     column01.V_strip;
+    sense    minimise;
+}
+
+constraints
+(
+    { kpi column01.x_D_LK;  atLeast 0.98; }
+);
+
+options
+{
+    maxEvaluations  300;
+    tolX            1e-3;     // stop when the poll size is below 0.1 % of a range
+    seed            0;
+    search          quadratic;   // none (default) | speculative | quadratic
+}

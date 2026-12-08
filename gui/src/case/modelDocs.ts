@@ -310,6 +310,7 @@ const OP_DEST: Record<string, { pdf: string; dest?: string }> = {
   poreTransport:      { pdf: "theoryGuide.pdf", dest: "sec:dspmde-model" },   // DSPM-DE pore at imposed J_v (the help index agrees, C166)
   polarisationIndex:  { pdf: "theoryGuide.pdf", dest: "sec:polarisation-multiionic" }, // Geraldes & Afonso 2007
   compactionFit:      { pdf: "theoryGuide.pdf", dest: "ch:powder-compaction" }, // Heckel, Kawakita, Ryshkewitch-Duckworth (C195)
+  stabilityCertificate: { pdf: "theoryGuide.pdf", dest: "sec:stability-certificate" }, // proven liquid stability (C550 S2b2)
   isothermEval:       { pdf: "theoryGuide.pdf", dest: "ch:adsorption" },      // the curated isotherm
   thielePellet:       { pdf: "theoryGuide.pdf", dest: "ch:thiele" },          // Thiele modulus, effectiveness
   reactionCurve:      { pdf: "theoryGuide.pdf", dest: "sec:reactioncurve" },  // open-loop identification
@@ -489,18 +490,26 @@ const SLOT_MODEL_DEST: Record<string, ModelDest> = {
   //  (sec:meshAnalyticJacobianTwoLiquids, one level down, adds the split stages).
   "distillationColumn.jacobian":                                   { guide: "theory", dest: "sec:meshAnalyticJacobian" },
   "distillationColumn.designRules.condenser":                      { guide: "theory", dest: "sec:column-parts" },
-  "distillationColumn.liquidPhases":                               { guide: "theory", dest: "sec:column-two-liquid-stages" },
+  "distillationColumn.liquidPhases":                               { guide: "theory", dest: "sec:column-phase-policy" },
   // the sizing block's condenser in zones, and the computed steam film (C539)
   "distillationColumn.designRules.condenser.zones":                { guide: "theory", dest: "sec:condenser-zones" },
   "shellTubeHX.design.utilitySideFilm":                            { guide: "theory", dest: "sec:utility-condensing-film" },
   //  The feed stage (C560): the chapter that sweeps it and reads the cost of a misplaced feed.
   "distillationColumn.operation.feedStage":                        { guide: "theory", dest: "ch:feed-stage" },
   "distillationColumn.operation.murphreeEfficiency":               { guide: "theory", dest: "sec:murphree-mesh" },
+  //  Reflux and feed shares (C587 S-B3): where the reflux returns, and one feed spread over stages.
+  "distillationColumn.operation.refluxReturn":                     { guide: "theory", dest: "sec:column-reflux-return" },
+  "distillationColumn.operation.feeds.stages":                     { guide: "theory", dest: "sec:column-reflux-return" },
   //  The column's START (C546): `seed thermodynamic;` opens the section that
   //  derives the profile; `seed default;` has no derivation of its own, and what
   //  its reader needs is the seed ladder of the User Guide's practice chapter.
   "distillationColumn.operation.seed:thermodynamic":               { guide: "theory", dest: "sec:column-thermo-seed" },
   "distillationColumn.operation.seed:default":                     { guide: "user",   dest: "sec:column-practice-converge" },
+  //  The column's NEWTON (C566 S10): the paragraph that states the bounded contract,
+  //  the declared legacy word and the one named rung that leaves the contract
+  //  (`reaction-off seed`, phase 1 of a column with a `reaction` block).
+  "distillationColumn.operation.newton:bounded":                   { guide: "theory", dest: "sec:column-reaction-off-seed" },
+  "distillationColumn.operation.newton:legacy":                    { guide: "theory", dest: "sec:column-reaction-off-seed" },
   "column.operation.seed:thermodynamic":                           { guide: "theory", dest: "sec:column-thermo-seed" },
   "column.operation.seed:default":                                 { guide: "user",   dest: "sec:column-practice-converge" },
   "distillationColumn.model:totalReflux":                          { guide: "theory", dest: "sec:total-reflux" },
@@ -514,6 +523,18 @@ const SLOT_MODEL_DEST: Record<string, ModelDest> = {
   "distillationColumn.operation.packing.model:RochaBravoFair":     { guide: "theory", dest: "sec:packing-rbf" },
   "distillationColumn.operation.packing.model:Delft":              { guide: "theory", dest: "sec:packing-delft" },
   "distillationColumn.operation.packing.model:BilletSchultes":     { guide: "theory", dest: "sec:billetSchultes" },
+  //  The liquid-liquid flash's stability-driven route (C550 S3a): `model tpdNewton;`.
+  //  Since C550 S3v1 the word also runs with `phaseSet VLLE;` (the Newton polish,
+  //  sec:vlle-polish-newton) and, since S3v2, the stability-driven phase addition
+  //  (sec:vlle-phase-addition); sec:ll-stability-driven opens with both pointers.
+  "isothermalFlash.model:tpdNewton":                               { guide: "theory", dest: "sec:ll-stability-driven" },
+  //  C550 S2c: the opt-in certificate of the published liquids (information only).
+  "isothermalFlash.operation.certifyLiquids":                      { guide: "theory", dest: "sec:stability-certificate" },
+  "flash.operation.certifyLiquids":                                { guide: "theory", dest: "sec:stability-certificate" },
+  "flash.model:tpdNewton":                                         { guide: "theory", dest: "sec:ll-stability-driven" },
+  //  C550 S3c: the stability-driven route is the default; the teaching word opens the same section.
+  "isothermalFlash.model:gibbsMinimisation":                       { guide: "theory", dest: "sec:ll-stability-driven" },
+  "flash.model:gibbsMinimisation":                                 { guide: "theory", dest: "sec:ll-stability-driven" },
   "column.model:totalReflux":                                      { guide: "theory", dest: "sec:total-reflux" },
   "column.model:rateBased":                                        { guide: "theory", dest: "sec:rateBasedSegment" },
   "column.operation.efficiency.model:AIChE":                       { guide: "theory", dest: "sec:eff-aiche" },
@@ -638,6 +659,20 @@ export function postDictKeyTheoryLink(key: string): string | null {
   return dest ? guideUrl("theoryGuide", dest) : null;
 }
 
+// The solverDict RECYCLE keys whose word chooses a METHOD with a section of
+// its own (C587 S-C1): `recycleJacobian chain;` opens the chain-product tear
+// Jacobian.  A real \label of docs/theoryGuide.tex (recycleKeyTheoryLink test).
+const RECYCLE_KEY_DEST: Record<string, string> = {
+  recycleJacobian: "sec:tear-newton",   // chain product of the units' blocks, the audit, the meter
+};
+
+// The Theory link of a solverDict recycle key, or null for a key with no
+// section of its own.
+export function recycleKeyTheoryLink(key: string): string | null {
+  const dest = RECYCLE_KEY_DEST[key];
+  return dest ? guideUrl("theoryGuide", dest) : null;
+}
+
 // The METHOD an outerDict's optimisation block names (`method sqp;`,
 // `method interiorPoint;`, ...): the Theory Guide section that derives it.
 // Real \labels of docs/theoryGuide.tex.
@@ -647,11 +682,25 @@ const OUTER_METHOD_DEST: Record<string, string> = {
   mads: "ch:mads",
   bayesian: "ch:bayesopt",
   interiorPoint: "sec:outer-interior-point",   // Choupo-IP on the process problem, FD gradients, damped BFGS
+  columnRelaxation: "sec:column-relaxation",   // C587 S-B4a: relaxed column design (Kraemer et al. 2009), loose then tight
 };
 
 // The Theory link of an optimisation method, or null for an unknown word.
 export function outerMethodTheoryLink(method: string): string | null {
   const dest = OUTER_METHOD_DEST[method];
+  return dest ? guideUrl("theoryGuide", dest) : null;
+}
+
+// The Theory link of an `objective { kind weightedSum; terms (...) }` key
+// (C587 S-B4o): `kind` and `terms` open the weighted-sum section.  Real \label
+// of docs/theoryGuide.tex.
+const OUTER_OBJECTIVE_KEY_DEST: Record<string, string> = {
+  terms: "sec:outer-weighted-sum",
+  weightedSum: "sec:outer-weighted-sum",
+};
+
+export function outerObjectiveKeyTheoryLink(key: string): string | null {
+  const dest = OUTER_OBJECTIVE_KEY_DEST[key];
   return dest ? guideUrl("theoryGuide", dest) : null;
 }
 

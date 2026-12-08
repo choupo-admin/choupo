@@ -90,6 +90,7 @@ Description
 
 #pragma once
 
+#include "solver/StabilityTest.H"
 #include "core/Dictionary.H"
 #include "thermo/ThermoPackage.H"
 #include "unitOperations/UnitOperation.H"
@@ -98,10 +99,13 @@ Description
 #include "ColumnDecanter.H"
 
 #include <map>
+#include <memory>
 #include <string>
 #include <vector>
 
 namespace Choupo {
+
+namespace columnPublish { struct In; }
 
 class DistillationColumn : public UnitOperation
 {
@@ -120,6 +124,11 @@ public:
     std::vector<ProcessStream> producedStreams() const override
     {
         return produced_;
+    }
+
+    std::shared_ptr<const analytic::ChainView> chainView() const override
+    {
+        return chainView_;
     }
 
     std::map<std::string, scalar> kpis() const override
@@ -208,6 +217,10 @@ private:
     int solveSimultaneous(const DictPtr& dict,
                           const ThermoPackage& thermo,
                           int verbosity);
+
+    //  C566 S16: the publication half of solveSimultaneous (ColumnPublish.cpp).
+    int publishSimultaneous(const DictPtr& dict, const ThermoPackage& thermo,
+                            int verbosity, const columnPublish::In& in);
 
     //  A DISTILLATE SPECIFIED BY RECOVERY RATHER THAN BY RATE.
     //
@@ -306,6 +319,7 @@ private:
     //  hands it over before solve (UnitOperation::previousPassProfile); the
     //  simultaneous MESH starts from it, announced (solveSimultaneous).
     std::vector<ProcessStream>     produced_;
+    std::shared_ptr<const analytic::ChainView> chainView_;   // S-C1, kept after solve
     std::map<std::string, scalar>  kpis_;
     //  Subcooled reflux (`refluxTemperature`): internal/external reflux - 1,
     //  carried between the passes of `solve` that settle it.
@@ -321,6 +335,9 @@ private:
     sVector                        subcoolWarmT_;
     std::vector<sVector>           subcoolWarmX_;
     UnitProfile                    profile_;
+    //  The phase policy's last verdict per stage on the state it ACCEPTED (liquidPhases two; C566
+    //  S12): the published stage-stability verdict.  Empty when no policy accepted this solve.
+    std::vector<solver::StabilityResult> phaseVerdict_;
     ColumnParts                    parts_;       // C589; reset at the head of solve()
     //  THE REBOILER IS THE REMAINDER OF THE FIRST LAW (DEV.md 4c C174):
     //  `Q_reboiler_kW = dH - Q_condenser`, so the column's closure verifies

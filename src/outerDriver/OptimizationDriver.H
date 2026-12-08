@@ -45,8 +45,12 @@ Description
 
         objective
         {
-            kind        kpi;           // kpi | stream | cost | costTotal
+            kind        kpi;           // kpi | stream | cost | costTotal | weightedSum
             path        column01.V_strip;
+            // or, for any method (C587 S-B4o):
+            //   kind weightedSum;
+            //   terms ( { kpi column01.V_strip; weight 1; }
+            //           { kpi F2.F;  weight [0 0 1 0 -1] 50; } );
             sense       minimise;      // minimise (default) | maximise
         }
 
@@ -86,8 +90,10 @@ Description
 #pragma once
 
 #include "ConstraintSpec.H"
+#include "EvaluationPool.H"
 #include "OuterDriver.H"
 
+#include <memory>
 #include <set>
 #include <string>
 #include <vector>
@@ -125,6 +131,9 @@ public:
     //  first-block parse).  The SQP trace stays visible -- only the JSON
     //  block is suppressed.
     void suppressResultJson() { emitJson_ = false; }
+    //  C587 S-A5: an inner problem of a POOLED integer enumeration already
+    //  runs in a forked child (or is the parent's replay): no nested pool.
+    void disablePool() { madsPool_ = false; }
     //  Fix one declared variable at a value (the integer-enumeration outer
     //  loop, forum #102.6/#103: each integer is a NEW run with the value
     //  BAKED into every clone, never a late parameter mutation).  Removes
@@ -167,7 +176,20 @@ public:
     // Objective specification (public so the free objective-extractor
     // can dispatch on it from the.cpp's anonymous namespace).
     enum class Sense { Minimise, Maximise };
-    enum class Kind  { Kpi, Stream, Cost, CostTotal };
+    enum class Kind  { Kpi, Stream, Cost, CostTotal, WeightedSum };
+
+    //  One term of `objective { kind weightedSum; terms (...); }` (C587 S-B4o):
+    //  a response (the dotted key every driver reads, ResponseExtractor.H) and
+    //  its weight.  `weightDims` is what the dictionary declared on the weight
+    //  (`weight [0 0 1 0 -1] 1;` = s/mol); a term whose response has dimensions needs a
+    //  weight of the inverse dimensions.
+    struct ObjTerm
+    {
+        std::string path;
+        scalar      weight = 1.0;
+        bool        weightHasDims = false;
+        Dimensions  weightDims = Dims::dimensionless;
+    };
 
 private:
     inline static const std::string type_ = "optimization";
@@ -188,13 +210,14 @@ private:
     // feasibility map parses the same block, so the two can never drift.
     using Constraint = ConstraintSpec;
 
-    enum class Method { NelderMead, Sqp, Mads, Bayesian, InteriorPoint };
+    enum class Method { NelderMead, Sqp, Mads, Bayesian, InteriorPoint, ColumnRelaxation };
 
     std::vector<Var>        vars_;
     std::vector<Constraint> constraints_;
     Method                  method_    = Method::NelderMead;
     Kind                    objKind_   = Kind::Kpi;
-    std::string             objPath_;            // "<unit>.<field>" depending on kind
+    std::string             objPath_;            // "<unit>.<field>" depending on kind; for weightedSum the printed sum
+    std::vector<ObjTerm>    objTerms_;           // kind weightedSum only
     Sense                   objSense_  = Sense::Minimise;
 
     // Nelder-Mead options
@@ -214,7 +237,7 @@ private:
     int                     madsBlock_   = 1;       // evaluationBlock (C587 A.4/A.6)
     int                     madsThreads_ = 0;       // 0 = not declared
     scalar                  madsCpuLimit_ = 0.0;    // evaluationCpuLimit, s; 0 = none
-    int                     madsSearch_  = 0;       // options.search: 0 none, 1 speculative (C587 A.5)
+    int                     madsSearch_  = 0;       // options.search: 0 none, 1 speculative, 2 quadratic (C587 A.5)
     bool                    madsPool_    = false;   // evaluationBlock or threads declared
     bool                    fdCentral_   = false;
     bool                    fdAuto_      = false;   // fdMode auto (C496)
@@ -265,6 +288,8 @@ private:
     int runMads();
     int runBayesian();   // method bayesian (src/solver/BayesOpt.H, C499)
     int runInteriorPoint();   // method interiorPoint (OptimizationDriverIP.cpp)
+    int runColumnRelaxation();   // method columnRelaxation (OptimizationDriverColumn.cpp, C587 S-B4a)
+    bool                    relaxAudit_ = false;   // options.gradientAudit (columnRelaxation)
 
     //  One simulator pass -> objective and constraints (SQP sign convention),
     //  shared by runSqp and runInteriorPoint.
@@ -272,6 +297,30 @@ private:
                                           const std::vector<std::size_t>& eqIdx,
                                           const std::vector<std::size_t>& ineqIdx,
                                           bool needPost, std::string& lastCause);
+    //  C587 S-A5: the same evaluation split in the two halves the pool needs.
+    //  responsesBody touches no member that the parent accounts (no ledger, no
+    //  print): it is what a forked child runs.  responsesAccount is the
+    //  parent's half, always called in list order.
+    EvalRecord responsesBody(const sVector& xs, const sVector& s,
+                             const std::vector<std::size_t>& eqIdx,
+                             const std::vector<std::size_t>& ineqIdx, bool needPost);
+    solver::SQPResponse responsesAccount(const EvalRecord& rec, const sVector& xs,
+                                         const sVector& s, std::size_t nEq,
+                                         std::size_t nIneq, std::string& lastCause);
+    //  Every point of the list in the pool; responses in the order of the list.
+    std::vector<solver::SQPResponse> evaluateResponsesPooled(
+        EvaluationPool& pool, const std::vector<sVector>& xss, const sVector& s,
+        const std::vector<std::size_t>& eqIdx, const std::vector<std::size_t>& ineqIdx,
+        bool needPost, std::string& lastCause);
+    //  The pool of a gradient-based run or of the integer enumeration: the
+    //  refusals of A.3 (host binary, instants written), the thread rule of
+    //  A.6 (`naturalBlock` = the points one fan-out carries), the stderr notice.
+    std::unique_ptr<EvaluationPool> makeOuterPool(const std::string& who,
+                                                  std::size_t naturalBlock);
+    //  Largest per-child jacobianThreads seen in a pooled run (cap evidence).
+    void noteChildThreads(const std::vector<EvalRecord>& recs);
+    int  childJacobianThreadsMax_ = 0;
+    std::size_t poolChildCap_ = 0;
     //  Rerun the simulator at xUser (and the post chain), check its closure,
     //  publish it as the final result.
     void replayAtOptimum(const std::vector<scalar>& xUser, bool needPost,

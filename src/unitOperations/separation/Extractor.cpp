@@ -85,6 +85,14 @@ scalar totalOf(const sVector& m)
 // the stage (raffinate-from-above + extract-from-below).  `iSolvent` is
 // the index of the species that defines the extract phase (the phase with
 // the higher mole fraction of it is the extract).
+//  C550 S0: the stage flashes of one solve, counted (printed at verbosity
+//  >= 4 only, so default logs are unchanged).
+struct StageFlashWork
+{
+    long calls = 0, warm = 0, warmIters = 0, coldIters = 0;
+};
+static StageFlashWork g_stageWork;
+
 StageSplit equilibrateStage(const sVector& inMol,
                             std::size_t iSolvent,
                             scalar T, scalar P,
@@ -124,6 +132,11 @@ StageSplit equilibrateStage(const sVector& inMol,
     // READ-ONLY call into the shared LL-flash kernel (Gibbs minimisation).
     const FlashSolution sol =
         IsothermalFlash::solveCore(in, thermo, opts);
+    ++g_stageWork.calls;
+    if (sol.regime.find("from the previous answer") != std::string::npos)
+    { ++g_stageWork.warm; g_stageWork.warmIters += sol.iterations; }
+    else
+        g_stageWork.coldIters += sol.iterations;
 
     // LL convention of solveCore:  beta = V_over_F is the fraction in
     // phase beta; x = phase alpha; y = phase beta;
@@ -463,6 +476,7 @@ int Extractor::solve(const DictPtr& dict,
                      const ThermoPackage& thermo,
                      int verbosity)
 {
+    g_stageWork = StageFlashWork();     // C550 S0
     // ---- Two inputs: feed (stage 1) + fresh solvent (stage N) ----------
     auto ins = dict->lookupDictList("inputStreams");
     if (ins.size() != 2)
@@ -848,6 +862,13 @@ int Extractor::solve(const DictPtr& dict,
     profile_ = renderCascade(Emol, Rmol, xE, xR, thermo);
 
     // ---- Report --------------------------------------------------------
+    if (verbosity >= 4)
+        std::cout << "[extractor] stage LL flashes: " << g_stageWork.calls
+                  << " calls, " << g_stageWork.warm
+                  << " accepted from the previous answer (" << g_stageWork.warmIters
+                  << " iterations), the other " << (g_stageWork.calls - g_stageWork.warm)
+                  << " solved in full (" << g_stageWork.coldIters
+                  << " search evaluations; restart runs are not in this count)\n";
     if (verbosity >= 2)
     {
         std::cout << "\n=============  Liquid-Liquid Extraction (counter-current)  ===========\n"

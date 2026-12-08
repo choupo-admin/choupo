@@ -1,10 +1,10 @@
 # Reference KPIs (golden master, auto-recorded by runTests --record).
 # units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
 # kind   name      key         expected        reltol
-diag    lle                    failures         19               1e-4
+diag    lle                    failures         1                1e-4
 diag    lle                    n_ll             23               1e-4
-diag    lle                    n_nodes          59               1e-4
+diag    lle                    n_nodes          77               1e-4
 diag    lle                    n_onephase       0                1e-4
-diag    lle                    n_tielines       20               1e-4
+diag    lle                    n_tielines       26               1e-4
 diag    lle                    n_vl             0                1e-4
-diag    lle                    n_vlle           36               1e-4
+diag    lle                    n_vlle           54               1e-4

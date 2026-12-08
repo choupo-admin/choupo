@@ -27,6 +27,7 @@ License
 \*---------------------------------------------------------------------------*/
 
 #include "Mixer.H"
+#include "unitOperations/analytic/ChainJacobian.H"
 #include "thermo/PropertyDomainError.H"
 #include "streams/PsdOnGrid.H"
 #include "unitOperations/flash/StreamEquilibrium.H"
@@ -36,6 +37,7 @@ License
 
 #include <cmath>
 #include <iomanip>
+#include <memory>
 #include <sstream>
 #include <iostream>
 #include <limits>
@@ -875,6 +877,127 @@ int Mixer::solve(const DictPtr& dict,
             std::cout << "    " << thermo.comp(i).name() << "  = "
                       << std::fixed << std::setprecision(6) << z_out[i] << "\n";
         std::cout << "==================================================================\n\n";
+    }
+
+    //  THE VIEW THE RECYCLE LOOP READS (C587 S-C1), IN CLOSED FORM.  The
+    //  mixer's equations differentiated, never the mixer re-solved:
+    //    F_out,i = SUM_k F_k,i                 d F_out,i / d F_k,i = 1
+    //    P_out   = min_k P_k                   d P_out / d P_k* = 1 (the first
+    //                                          inlet at the minimum), else 0
+    //    T_out   = T_spec (declared)           no dependence
+    //    H_out(F_out, T_out, P_out) = SUM_k H_k(F_k, T_k, P_k)   (adiabatic)
+    //      d T_out = (d SUM H_k - dH_out/dF_out dF_out - dH_out/dP_out dP_out)
+    //                / (dH_out/dT_out)          (implicit function)
+    //  with every H priced by `priceState`, the surface the balance closes
+    //  on; its slopes are central differences of the PRICE (no (P, H)
+    //  flash).  A mixer outside that regime (crystals riding it, the legacy
+    //  dominant-phase rung, a pinned saturated outlet, no outlet state) says
+    //  why and the loop differences it alone.
+    chainView_.reset();
+    if (analytic::chainRecording())
+    {
+        std::vector<std::string> outs;
+        if (dict->found("outputs")) outs = dict->lookupWordList("outputs");
+        scalar sSum = 0.0;
+        for (auto v : s_out) sSum += v;
+        std::string why;
+        if (outs.size() != 1)                    why = "the mixer does not have one outlet";
+        else if (sSum > 0.0)                     why = "crystals ride the mixed stream";
+        else if (!isothermal && legacyAdiabatic) why = "the adiabatic balance is on the legacy dominant-phase rung";
+        else if (!converged)                     why = "the adiabatic balance found no outlet state";
+        else if (outletPinned)                   why = "the outlet is a pure fluid pinned on its saturation curve";
+        for (const auto& st : inletStates)
+            if (st.name.empty() || st.name == "?") why = "an inlet carries no stream name";
+        if (!why.empty()) chainView_ = analytic::unavailableChainView(why);
+        else
+        {
+            const std::size_t m = n + 2, K = inletStates.size();
+            auto v = std::make_shared<analytic::ChainView>();
+            v->available = true; v->nComp = n;
+            v->outStreams = outs;
+            for (const auto& st : inletStates) v->inStreams.push_back(st.name);
+            v->L.assign(m, sVector(K * m, 0.0));
+            //  P_out = min_k P_k.  At a TIE (inlets at one pressure, the usual
+            //  case of a loop closed through a valve) min has no derivative;
+            //  its two one-sided slopes average to 1 / (number tied) for each
+            //  tied inlet, which is what a central difference of the loop
+            //  sees.  That average is taken, said here, not hidden.
+            std::vector<std::size_t> tied;
+            for (std::size_t k = 0; k < K; ++k)
+                if (std::abs(inletStates[k].P - P_out) <= 1.0e-12 * std::max(std::abs(P_out), 1.0))
+                    tied.push_back(k);
+            std::vector<scalar> wP(K, 0.0);
+            for (auto k : tied) wP[k] = 1.0 / static_cast<scalar>(tied.size());
+            for (std::size_t k = 0; k < K; ++k)
+                for (std::size_t i = 0; i < n; ++i) v->L[i][k * m + i] = 1.0;
+            for (std::size_t k = 0; k < K; ++k) v->L[n + 1][k * m + n + 1] = wP[k];
+            v->derivative = analytic::Derivative::analytic;
+            v->regime = isothermal ? "closed form, declared T" : "closed form, adiabatic";
+            if (!isothermal)
+            {
+                v->derivative = analytic::Derivative::finiteDifference;   // the price's slopes
+                //  H of a stream given by its component flows, T, P
+                auto H = [&](const sVector& Fi, scalar T, scalar P, bool pinned,
+                             scalar vf, const std::string& locus) {
+                    scalar F = 0.0;
+                    for (auto a : Fi) F += a;
+                    sVector zz(n, 0.0);
+                    for (std::size_t i = 0; i < n; ++i) zz[i] = (F > 0.0) ? Fi[i] / F : 0.0;
+                    std::vector<std::string> scratch;
+                    ++v->residualCalls;
+                    return flashState::priceState(T, P, zz, F, pinned, vf, thermo,
+                                                  locus, &scratch);
+                };
+                //  d H / d (Fi.., T, P) of one stream, central (one-sided at a
+                //  zero flow)
+                auto slopes = [&](const sVector& Fi, scalar T, scalar P, bool pinned,
+                                  scalar vf, const std::string& locus) {
+                    sVector g(m, 0.0);
+                    scalar F = 0.0;
+                    for (auto a : Fi) F += a;
+                    for (std::size_t b = 0; b < m; ++b)
+                    {
+                        const scalar x0 = (b < n) ? Fi[b] : (b == n ? T : P);
+                        const scalar h = 1.0e-6 * ((b < n) ? std::max(F, 1.0e-30)
+                                                           : std::max(std::abs(x0), 1.0));
+                        const bool one = (b < n) && (x0 - h < 0.0);
+                        auto at = [&](scalar dx) {
+                            sVector f = Fi; scalar t = T, p = P;
+                            if (b < n) f[b] += dx; else if (b == n) t += dx; else p += dx;
+                            return H(f, t, p, pinned, vf, locus);
+                        };
+                        g[b] = one ? (at(h) - at(0.0)) / h : (at(h) - at(-h)) / (2.0 * h);
+                    }
+                    return g;
+                };
+                sVector Fo(n);
+                for (std::size_t i = 0; i < n; ++i) Fo[i] = F_out * z_out[i];
+                const sVector go = slopes(Fo, T_out, P_out, false, vf_out,
+                                          "mixer '" + unitName + "' outlet");
+                if (!(std::abs(go[n]) > 0.0) || !std::isfinite(go[n]))
+                    chainView_ = analytic::unavailableChainView(
+                        "the outlet enthalpy has no slope in T (a saturation plateau)");
+                else
+                {
+                    for (std::size_t k = 0; k < K; ++k)
+                    {
+                        const auto& st = inletStates[k];
+                        sVector Fi(n);
+                        for (std::size_t i = 0; i < n; ++i) Fi[i] = st.F * st.z[i];
+                        const sVector gk = slopes(Fi, st.T, st.P, st.pinned, st.vf,
+                                                  "mixer '" + unitName + "' inlet '" + st.name + "'");
+                        for (std::size_t b = 0; b < m; ++b)
+                        {
+                            scalar dHout = 0.0;            // H_out moved at fixed T_out
+                            if (b < n) dHout = go[b];
+                            else if (b == n + 1) dHout = wP[k] * go[n + 1];
+                            v->L[n][k * m + b] = (gk[b] - dHout) / go[n];
+                        }
+                    }
+                }
+            }
+            if (!chainView_) chainView_ = v;
+        }
     }
 
     produced_.clear();

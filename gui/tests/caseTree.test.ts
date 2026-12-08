@@ -44,6 +44,7 @@ License
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { mergeInstantTree } from "../src/case/instantTree";
 import { buildTree, INTERIOR_ROOT, isRunOutput, kindOf, nodeKind, rankNode, RUN_OUTPUT_ROOTS, squash, sortedChildren } from "../src/ui/caseTree";
 
 const plant = [
@@ -204,6 +205,19 @@ describe("caseTree.kindOf: one home for what the RUN writes", () => {
     expect(byLabel.get("DRYING/system")).toBe("sector");
     expect(byLabel.get("converged/DRYING")).toBe("output");
     expect(byLabel.get("system")).toBe("declared");
+  });
+  it("C638: reports/ is a run output; the tree lists it from the run's files, with the badge kind", () => {
+    expect(RUN_OUTPUT_ROOTS).toContain("reports");
+    expect(isRunOutput("reports/balances")).toBe(true);
+    expect(kindOf("reports/laws")).toBe("output");
+    const merged = mergeInstantTree({ "system/controlDict": "x" },
+      [undefined, undefined, undefined, {
+        "reports/balances/entropyBalance_byUnit.csv": "unit\n",
+        "reports/laws/summary.csv": "law\n" }], undefined);
+    const tree = buildTree(Object.keys(merged));
+    const reports = tree.children.get("reports");
+    expect(reports).toBeDefined();
+    expect([...reports!.children.keys()].sort()).toEqual(["balances", "laws"]);
   });
   it("the worker harvests a SUBSET of the roots the tree classifies as output", () => {
     const worker = readFileSync(resolve(__dirname, "..", "public/workers/solverWorker.js"), "utf8");

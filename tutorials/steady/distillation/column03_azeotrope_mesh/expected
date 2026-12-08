@@ -41,3 +41,15 @@ kpi     column                 stagesUnstable   0                1e-4
 kpi     column                 tpdMin           0                1e-4
 kpi     column                 tpdMinStage      1                1e-4
 kpi     column                 tpdTested        1                1e-4
+stream  boilup                 F                0.0243337122188  1e-4
+stream  boilup                 T                358.977677947    1e-4
+stream  condensate             F                0.0243055555556  1e-4
+stream  condensate             T                351.371497041    1e-4
+stream  overhead               F                0.0243055555556  1e-4
+stream  overhead               T                351.422304742    1e-4
+stream  reflux                 F                0.0173611111111  1e-4
+stream  reflux                 T                351.371497041    1e-4
+stream  sumpLiquid             F                0.0451670455522  1e-4
+stream  sumpLiquid             T                354.794535103    1e-4
+kpi     column                 V_boilup_kmol_h  87.6013639878    1e-4
+kpi     column                 boilupRatio      1.1680181865     1e-4

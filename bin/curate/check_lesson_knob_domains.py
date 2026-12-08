@@ -218,6 +218,10 @@ DOMAINS = [
      "a cost estimate in M EUR is positive (inputs 1 to 100000; C535)", False),
     (M + "FrontEndLoadingTool.tsx", "rho", 0.0, 1.0,
      "a correlation of two estimate errors; at 1 the difference carries no uncertainty (the slider runs 0 to 0.99; C535)", False),
+    (M + "PatentExpiryTool.tsx", "discountRate", 0.0, None,
+     "an engine appraisal's discount rate is not negative (the slider runs 0.04 to 0.20; C535)", False),
+    (M + "PatentExpiryTool.tsx", "deeper", 0.0, 1.0,
+     "a multiplier on the published price-ratio curve, 1 = the curve itself (the slider runs 0.05 to 1; C535)", False),
     (M + "WhatIsExergyTool.tsx", "tDraft", 250.0, 1500.0,
      "the stream temperature stays inside the 250-1500 K window of the N2 and O2 ideal-gas heat-capacity records "
      "(the slider runs 250 to 600 K; C535 Heat)", False),

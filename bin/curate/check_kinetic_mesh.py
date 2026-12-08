@@ -87,6 +87,7 @@ C19 = DIST / "column19_mtbe_reactive_mesh"
 C20 = DIST / "column20_mtbe_kinetic_mesh"
 USEROP03 = ROOT / "tutorials" / "steady" / "userops" / "userOp03_case_rate_law"
 from _column_sources import COLUMN_SOURCES as COLUMN   # C566 S3: the column is a file SET now
+from _column_sources import full_mesh_rows   # C566 S6c: the full-MESH rows left the lambda
 FAILS = []
 NU = {"methanol": -1.0, "isoButene": -1.0, "methylTertButylEther": 1.0}
 RX_STAGES = [5, 6, 7, 8, 9]
@@ -439,12 +440,15 @@ def main():
         src = strip_comments(COLUMN.read_text())
         if "is not implemented: the full MESH carries equilibrium extents" in src or "KINETIC `reaction { kinetics {} }`" in src:
             fail("(g) the C231 refusal of kinetics under the full MESH is still in the source")
-        i = src.find("auto residualF")
-        seg = src[i:i + 12000]
-        for needle in ("rateOnTrial(xs[jr], Ts[jr])", "mCatScale", "m -= nu[i] * xij", "sumNuAll*xij"):
+        #  C566 S6c/S15: the rows are columnResidual::residualFullWith and the
+        #  two helpers it calls (componentBalance, extentOf); same claims, new home.
+        seg = strip_comments(full_mesh_rows())
+        for needle in ("rateOnTrial(ev, xj, Tj)", "ev.cont.mCatScale",
+                       "extentOf(ev, rxnOnF, extentOfStage[jr], xs[jr], Ts[jr]",
+                       "m -= nuI * xi", "nu[i], xij", "sumNuAll*xij"):
             if needle not in seg:
                 fail("(g) the full-MESH rows no longer contain %r" % needle)
-        if "mCatScale = sTry" not in src:
+        if not re.search(r"catalystContinuation\(\s*\[&\]\(scalar sc\) \{ mCatScale = sc; \}", src):
             fail("(g) the catalyst-mass continuation is gone")
         if re.search(r"dH_rxn|reactionHeat|heatOfReaction", seg):
             fail("(g) a reaction-heat term appears in the full-MESH rows")

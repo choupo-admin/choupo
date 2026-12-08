@@ -395,7 +395,7 @@ describe("the lesson", () => {
       ...COLUMN_DESIGN_LIMITS.map((l) => l.body)].join("\n");
     expect(all, "no line numbers in prose").not.toMatch(/\.(?:cpp|H):\d/);
     const cited = new Set([...all.matchAll(/\b([A-Za-z]+\.(?:cpp|H))\b/g)].map((m) => m[1]!));
-    for (const split of ["ColumnInternal.H", "ColumnSpec.cpp"]) if (cited.has("DistillationColumn.cpp")) cited.add(split);
+    for (const split of ["ColumnInternal.H", "ColumnSpec.cpp", "ColumnPublish.cpp"]) if (cited.has("DistillationColumn.cpp")) cited.add(split);
     const D = "src/unitOperations/distillation/";
     const CLAIMS: Record<string, { file: string; has: (string | RegExp)[] }> = {
       "DesignSpec.cpp": { file: "src/outerDriver/DesignSpec.cpp", has: ["solver::newtonND(residual, x0, opts)"] },
@@ -410,6 +410,8 @@ describe("the lesson", () => {
         // Murphree inside the stage equations, the reboiler left an equilibrium stage, default one
         "y[j][i] = y[j+1][i] + EmvMesh * (y[j][i] - y[j+1][i]);",
         "for (std::size_t j = Ns - 1; j-- > jTop; )",
+      ] },
+      "ColumnPublish.cpp": { file: D + "ColumnPublish.cpp", has: [
         'kpis_["Q_reboiler_kW"]',
       ] },
       "ShortcutColumn.cpp": { file: D + "ShortcutColumn.cpp", has: [

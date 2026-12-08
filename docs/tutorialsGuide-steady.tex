@@ -934,16 +934,16 @@ IT WAS RUN THE OTHER WAY FIRST, and the run is the reason this paragraph exists 
 \goldrow{stream}{acetoneProduct}{F}{0.00895833333333}
 \goldrow{kpi}{C1}{B}{0.0112717083333}
 \goldrow{kpi}{C1}{D}{0.00895833333333}
-\goldrow{kpi}{C1}{Q\_condenser\_kW}{-1008.19449427}
-\goldrow{kpi}{C1}{Q\_reboiler\_kW}{1041.15999682}
+\goldrow{kpi}{C1}{Q\_condenser\_kW}{-1008.10712077}
+\goldrow{kpi}{C1}{Q\_reboiler\_kW}{1041.06402792}
 \goldrow{kpi}{C1}{R}{2.78}
-\goldrow{kpi}{C1}{T\_bottom}{353.827071154}
-\goldrow{kpi}{C1}{T\_top}{329.375698025}
+\goldrow{kpi}{C1}{T\_bottom}{353.827071159}
+\goldrow{kpi}{C1}{T\_top}{329.378246752}
 \goldrow{kpi}{C1}{feedStage}{54}
 \goldrow{kpi}{C1}{nFeeds}{1}
 \goldrow{kpi}{C1}{nSideDraws}{0}
 \goldrow{kpi}{C1}{nStages}{66}
-\goldmore{31}
+\goldmore{43}
 \end{tutgolden}
 
 \clearpage
@@ -981,16 +981,16 @@ THE DISTILLATE RATE IS HIS, 5.88 kmol/h, and that matters here in a way it did n
 \goldrow{stream}{waterProduct}{F}{0.00963336111111}
 \goldrow{kpi}{C2}{B}{0.00963336111111}
 \goldrow{kpi}{C2}{D}{0.00163333333333}
-\goldrow{kpi}{C2}{Q\_condenser\_kW}{-121.004235238}
-\goldrow{kpi}{C2}{Q\_reboiler\_kW}{127.723059417}
+\goldrow{kpi}{C2}{Q\_condenser\_kW}{-120.997692216}
+\goldrow{kpi}{C2}{Q\_reboiler\_kW}{127.716252}
 \goldrow{kpi}{C2}{R}{0.849}
-\goldrow{kpi}{C2}{T\_bottom}{366.993811838}
+\goldrow{kpi}{C2}{T\_bottom}{366.993811837}
 \goldrow{kpi}{C2}{T\_top}{356.030209984}
 \goldrow{kpi}{C2}{feedStage}{16}
 \goldrow{kpi}{C2}{nFeeds}{1}
 \goldrow{kpi}{C2}{nSideDraws}{0}
 \goldrow{kpi}{C2}{nStages}{19}
-\goldmore{31}
+\goldmore{43}
 \end{tutgolden}
 
 \clearpage
@@ -1205,7 +1205,7 @@ NOTE: asking for a distillate ABOVE the azeotrope (x\_eth > 0.894) is physically
 \goldrow{kpi}{column}{x\_D\_LK}{0.821133968363}
 \goldrow{utility}{column}{heating.steamLP.duty\_kW}{1001.51079176}
 \goldrow{utility}{column}{heating.steamLP.T}{358.977677947}
-\goldmore{27}
+\goldmore{39}
 \end{tutgolden}
 
 \clearpage
@@ -2222,7 +2222,7 @@ Feed: 100 kmol/h, 30/70 ethanol/water, 1 atm, saturated liquid -- the stream of 
 \goldrow{kpi}{column}{Q\_reboiler\_ownEnvelope\_kW}{1187.8974541}
 \goldrow{kpi}{column}{R}{1.92046650924}
 \goldrow{kpi}{column}{T\_bottom}{370.607770697}
-\goldmore{101}
+\goldmore{113}
 \end{tutgolden}
 
 \clearpage
@@ -2318,7 +2318,7 @@ WHAT IT DOES NOT CLAIM. The glycol/ethanol and glycol/water pairs are Choupo's a
 \goldrow{stream}{solvent}{T}{359.757297632}
 \goldrow{stream}{solventRecycle}{F}{0.0333333333333}
 \goldrow{stream}{solventRecycle}{T}{360}
-\goldmore{106}
+\goldmore{110}
 \end{tutgolden}
 
 \clearpage
@@ -2378,7 +2378,7 @@ WHAT IT DOES NOT CLAIM. The vapour is IDEAL at 10 bar, where the real one is not
 \goldrow{stream}{f1}{T}{320}
 \goldrow{stream}{feed}{F}{0.0277777777778}
 \goldrow{stream}{feed}{T}{320}
-\goldmore{120}
+\goldmore{142}
 \end{tutgolden}
 
 \clearpage
@@ -2620,9 +2620,9 @@ DESIGN (system/postDict, the `hydraulics \{\}` blocks below): both columns are r
 \goldrow{kpi}{column28}{R}{8.95308575116}
 \goldrow{kpi}{column28}{T\_bottom}{351.400120734}
 \goldrow{kpi}{column28}{T\_top}{339.119154759}
-\goldrow{kpi}{column28}{decanterLLclosure}{3.33066907388e-15}
-\goldrow{kpi}{column28}{decanterLeverResidual}{6.93889390391e-18}
-\goldmore{239}
+\goldrow{kpi}{column28}{decanterLLclosure}{1.05471187339e-15}
+\goldrow{kpi}{column28}{decanterLeverResidual}{1.31838984174e-16}
+\goldmore{249}
 \end{tutgolden}
 
 \clearpage
@@ -2681,7 +2681,7 @@ column29\_refused\_two\_liquids -- water + 1-butanol on a 15-stage column, REFUS
 \goldrow{kpi}{column25}{R}{3}
 \goldrow{kpi}{column25}{T\_bottom}{380.170960133}
 \goldrow{kpi}{column25}{T\_top}{367.746968905}
-\goldmore{33}
+\goldmore{46}
 \end{tutgolden}
 
 \clearpage
@@ -2752,7 +2752,7 @@ Expected: x\_D(toluene) 0.9804, T\_top 438.7 K, T\_bottom 559.7 K, Q\_reboiler 4
 \begin{tutnarrative}
 WHAT IT IS. The laboratory column of Mueller \& Marquardt, "Experimental Verification of Multiple Steady States in Heterogeneous Azeotropic Distillation", Ind. Eng. Chem. Res. 36 (1997) 5410-5418: ethanol / water / cyclohexane, 8 bubble-cap trays (3 rectifying, 5 stripping), a total condenser, the condensate cooled into a decanter at 293.15 K, the organic layer refluxed whole, the aqueous layer partly drawn as distillate (78 mL/h) and the rest returned, the return heated to 323.15 K, an electrical reboiler of 285 W. ONE specification, TWO measured steady states: SS1 (high purity: the condensate splits, bottoms 95.8 \% ethanol) and SS2 (low purity: the condensate is one liquid, bottoms 89.1 \% ethanol).
 
-WHICH STATE THIS CASE IS. SS2. The engine solves SS2 and REFUSES SS1 by name (README, "SS1"): on SS1 the liquid on trays 1 to 3 lies inside the miscibility gap of this model, and the column's two-liquid stage solve does not carry it. The refusal is the finding; nothing was tuned to avoid it.
+WHICH STATE THIS CASE IS. SS2. The column declares `liquidPhases two;` so the OUTER PHASE POLICY of the column (Theory Guide, section "The column phase policy") tests every stage liquid on the converged state: on SS2 no stage is unstable, the set stays empty and the verdict is ACCEPTED, the same numbers as without the line (run, 2026-12-07). SS1 is NOT reached: from a declared start of the measured SS1 profile the one-liquid column is refused by name (stage 2 unstable as one liquid, tm -0.011), and with `liquidPhases two;` the policy splits stage 2, then stages 1 and 2, and the Newton on that set stalls (|F| 2.5e-2), reported as 'not converged' with the last converged set \{\}. The finding is recorded, nothing was tuned.
 
 THE TOPOLOGY, and why the engine's own decanter is not used. (As recorded. The column's decanter has since gained a return policy -- the other layer split by a share, with a return temperature, witness column26b\_butanol\_water\_decanter\_split -- and its own property variant, witness column26c\_butanol\_water\_decanter\_thermo. This external train is kept as it was recorded; rebuilding the case on the column's decanter is a re-record with its own reason, not done at the integration.) `condenser \{ type decanter; \}` returns ONE layer whole and sends the WHOLE other layer out as distillate (src/unitOperations/distillation/ ColumnDecanter.cpp:65-76: a share of each liquid, `reflux ( fOrg fAq );`, "is not built"). This column returns the organic layer AND most of the aqueous one (about nine tenths of the boil-up comes back), so the reflux loop is written out as units:
 
@@ -2763,7 +2763,7 @@ THE STAGE COUNT (10) AND ITS ONE DEVICE. The simultaneous MESH refuses a feed on
 DECLARED CHOICES (the paper does not state them): feed tray the paper's drawing puts the feed between trays 3 and 4: onto tray 4 = stage 5. Feed phase: liquid at 333.15 K (Table 1), below its bubble point. pressure 101.3 kPa on every stage. The paper measured a tray pressure drop and does not print it. efficiency murphreeEfficiency 0.70 on the trays (the paper says "6 theoretical stages" = 0.75 on p. 5413 and 70 \% in Figs 14-15 and the Conclusions; not reconciled there). On SS2 the choice moves no printed digit of the products (0.75: bottoms ethanol 0.8905 against 0.8904). boil-up the paper specifies Q\_reboiler = 285 W; this column takes (refluxRatio, distillateRate), so the overhead rate 6.815e-3 mol/s is the value at which the run's reboiler duty is 285 W (276.0 W at 6.6e-3 and 292.7 W at 7.0e-3, scratch runs). The duty is a RESULT here, pinned in the golden. distillate 78 mL/h (Table 1) of the measured SS2 decanter liquid (0.644 / 0.086 / 0.270) at the catalogue's liquid molar volumes at 298.15 K, ideal mixing: 0.316e-3 mol/s. The splitter takes fractions, so the fraction is 0.316e-3 / 6.815e-3 = 0.04637 of the one liquid. reflux T 323.15 K (Table 1), set by refluxHeater. decanter 293.15 K, the experiment's (the authors simulate at 298.15 K, the temperature of their Table 3 fit). thermo column: Table 4, BINARY part only (the ternary term is not declared here); decanter: Table 3. See constant/thermoPhysPropDict.
 
 \end{tutnarrative}
-\tutreadme{A measured heterogeneous azeotropic column: ethanol / water / cyclohexane, 8 trays, decanter, one specification with two steady states. This case is the low-purity state (SS2); the engine refuses the high-purity one (SS1) by name.}
+\tutreadme{A measured heterogeneous azeotropic column: ethanol / water / cyclohexane, 8 trays, decanter, one specification with two steady states. This case is the low-purity state (SS2); the high-purity one (SS1) is not reached from the start tried.}
 \tutreadme{Source: D. M?ller, W. Marquardt, "Experimental Verification of Multiple Steady States in Heterogeneous Azeotropic Distillation", $\ast$Ind. Eng. Chem. Res.$\ast$ 36 (1997) 5410-5418, doi [10.1021/ie970283c](https://doi.org/10.1021/ie970283c) (DOI checked on Crossref, 2026-11-30). Table 1 (specification), Table 2 (measured profiles), Tables 3 and 4 (NRTL parameters).}
 \tutreadme{A 50 mm glass column with 8 bubble-cap trays (3 rectifying, 5 stripping), an adiabatic jacket and an electrical reboiler of 285 W. The overhead is condensed totally and cooled into a decanter at 293.15 K. The organic layer is refluxed whole; the aqueous layer is partly drawn as distillate (78 mL/h) and the rest returned; the return is heated to 323.15 K. Feed: 217 mL/h (1.049e-3 mol/s) at 333.15 K, 0.823 / 0.107 / 0.070 ethanol / water / cyclohexane; top pressure 101.3 kPa.}
 \tutreadme{With this one specification the authors measured two steady states:}
@@ -2867,6 +2867,49 @@ and two limits are held: Fair's mist-flow mass flux and Palen's critical heat fl
 \goldrow{kpi}{column25}{Q\_reboiler\_kW}{679.407961112}
 \goldrow{kpi}{column25}{Q\_reboiler\_ownEnvelope\_kW}{772.533850417}
 \goldmore{259}
+\end{tutgolden}
+
+\clearpage
+\tutentry{column33\_reflux\_return\_cmo}{tutorials/steady/distillation/column33\_reflux\_return\_cmo}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column01) at (0.0,-0.0) {\textbf{column01}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(column01.west)+(-1.05,0.00)$) -- ($(column01.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column01.east)+(0,-0.17)$) -- ($(column01.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column01.east)+(0,0.17)$) -- ($(column01.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Reflux returned to stage 4 by a share (benzene/toluene; equals the 12-stage column, an identity)}
+\begin{tutnarrative}
+WHAT IT IS. column02's benzene/toluene column (15 stages, feed on stage 8, R = 2, D = 50 kmol/h, 1 atm, `model simultaneous;`) with ONE change: the reflux is returned to stage 4 instead of stage 1,
+
+refluxReturn ( \{ stage 4; share 1; \} );
+
+Stages 1-3 then receive no liquid. They are DRY: L = 0 on them, the vapour passes through unchanged (y, T and x equal to stage 4's), and the column works as if it had 15 - 3 = 12 stages. The run prints the shares, the dry stages and the active stage count N - sum\_k k c\_k = 12 (k counted from 0 at stage 1; Kraemer et al. 2009, eq. 12).
+
+THE TARGET IS AN IDENTITY, not a number from a paper. This column must equal a 12-stage column with its feed on stage 5 (column02 with `nStages 12; feedStage 5;`): the same D, B, both duties, T\_top, T\_bottom, x\_D, x\_B and the same wet-stage profile, to the Newton tolerance. Measured (C587 S-B3a1, this build): KPIs to a relative 7.3e-12, Newton 5 iterations here against 4 on the shorter column. The shares exist so that an optimiser can move the reflux return continuously (relaxed column design); a plain run with one share of 1 is the vertex where the relaxed column becomes a real one.
+
+WHAT TO LOOK AT: the `[shares]` lines under the column header; the profile, where stages 1-3 repeat stage 4; compare with column02 (the same column with the reflux on stage 1: three more stages of rectification, a purer distillate).
+
+Sources: K. Kraemer, S. Kossack, W. Marquardt, "Efficient optimization-based design of distillation processes for homogeneous azeotropic mixtures", Ind. Eng. Chem. Res. 48 (2009) 6749-6764, eqs. 1, 9, 12 (the reflux distributed over candidate stages; the active stage count). Theory Guide, sec:column-reflux-return. Golden `expected` written from this run.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{stream}{bottoms}{F}{0.0138888888889}
+\goldrow{stream}{bottoms}{T}{381.981672933}
+\goldrow{stream}{distillate}{F}{0.0138888888889}
+\goldrow{stream}{distillate}{T}{354.03474662}
+\goldrow{stream}{feed}{F}{0.0277777777778}
+\goldrow{stream}{feed}{T}{365}
+\goldrow{stream}{boilup}{F}{0.0416986731306}
+\goldrow{stream}{boilup}{T}{381.981672933}
+\goldrow{stream}{condensate}{F}{0.0416666666667}
+\goldrow{stream}{condensate}{T}{354.03474662}
+\goldrow{stream}{overhead}{F}{0.0416666666667}
+\goldrow{stream}{overhead}{T}{355.191151513}
+\goldrow{stream}{reflux}{F}{0.0277777777778}
+\goldrow{stream}{reflux}{T}{354.03474662}
+\goldmore{39}
 \end{tutgolden}
 
 \clearpage
@@ -13234,6 +13277,198 @@ Two design variables, written through \$references so the optimiser can drive th
 \goldrow{kpi}{vessel}{Gamma\_Ca\_elem6}{0.277308581819}
 \goldrow{kpi}{vessel}{Gamma\_Ca\_elem7}{0.257055512625}
 \goldmore{156}
+\end{tutgolden}
+
+\clearpage
+\tutentry{optim11\_mads\_parallel\_recycle}{tutorials/steady/optimisation/optim11\_mads\_parallel\_recycle}
+\tutwhat{A MADS optimisation over a RECYCLE plant (ammonia, 1200 t/day, 50 bar loop): three operating knobs searched on the gross margin with the evaluations run in a pool of forked processes (evaluationBlock, threads) -- the case where one simulation costs enough, a third of a second, for the pool to pay}
+\begin{tutnarrative}
+this is tutorials/plant/ammoniaPEQ02\_feasibility50bar with three literals made case variables (see `variables` below); the text that follows is that case's.
+
+AMMONIA, 1200 t/day -- THE FEASIBILITY STAGE AT A LOW LOOP PRESSURE. The SAME study as tutorials/plant/ammoniaPEQ02\_feasibility150bar (FEL-2, duties only, the same feeds, package, utilities and prices), with the synthesis loop moved from 150 to 50 bar -- the speculation the stage allows: what the plant would earn IF a catalyst approached equilibrium at 400 C and 50 bar. An equilibrium model cannot say whether such a catalyst exists; read the README before quoting anything from this case.
+
+WHAT MOVED, and only this: the make-up: hydrogen arrives at 30 bar and nitrogen is boosted to 30 bar, so ONE intercooled stage (MakeupComp1 + Aftercooler) lands the make-up on the loop; the base case's Intercooler and MakeupComp2 are gone; the loop: converter at 50 bar and 400 C (5 K approach, the same source as the 150 bar case), feed preheated to 320 C (80 K below the outlet, as at 150 bar -- AUTHOR-SET), separator at 47 bar (the 150 bar case's 10/150 loop pressure drop, scaled -- AUTHOR-SET), still -20 C; the recycle-tear seed (0/Recycle), moved to 47 bar; the two compressor powers, RE-TUNED by running the case so the make-up discharge lands on 50.4 bar and the recycle on 50.0 bar (compressors are specified by shaft power; read their P\_out, and re-tune if a flow moves). Everything else -- the purge fraction, the let-down, the storage flash -- is the 150 bar case's.
+
+N2Feed -[N2Boost]-[N2Cooler]-+ +-[MakeupMix]-[MakeupComp1]-[Aftercooler]-+ H2Feed ----------------------+ | v Recycle -[RecycleComp]-----------------------------------$\to$[LoopMix] \textasciicircum{} | | [FeedPreheater] 320 C | | | [EffluentCooler] 72 C <----------------------- [Converter] 400 C, 50 bar | | | [WaterCooler] 40 C -- [Chiller] -20 C -- [Separator] 47 bar | | +--[PurgeSplit]-- Purge RawLiquid -[LetdownHP]-[StorageFlash]- ProductNH3
+
+TOPOLOGY ONLY. Stream state lives in 0/, one file per stream.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{stream}{ChilledEffluent}{F}{6.69323348606}
+\goldrow{stream}{ChilledEffluent}{T}{243.15}
+\goldrow{stream}{CompRecycle}{F}{5.8736247665}
+\goldrow{stream}{CompRecycle}{T}{250.201111641}
+\goldrow{stream}{CooledEffluent}{F}{6.69323348606}
+\goldrow{stream}{CooledEffluent}{T}{345.15}
+\goldrow{stream}{FlashGas}{F}{0.00889156128998}
+\goldrow{stream}{FlashGas}{T}{238.15}
+\goldrow{stream}{H2Feed}{F}{1.225}
+\goldrow{stream}{H2Feed}{T}{313.15}
+\goldrow{stream}{HotEffluent}{F}{6.69323348606}
+\goldrow{stream}{HotEffluent}{T}{673.15}
+\goldrow{stream}{LetdownGas}{F}{0.000562294331679}
+\goldrow{stream}{LetdownGas}{T}{253.15}
+\goldmore{613}
+\end{tutgolden}
+
+\clearpage
+\tutentry{optim12\_mads\_search}{tutorials/steady/optimisation/optim12\_mads\_search}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column01) at (0.0,-0.0) {\textbf{column01}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(column01.west)+(-1.05,0.00)$) -- ($(column01.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column01.east)+(0,-0.17)$) -- ($(column01.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column01.east)+(0,0.17)$) -- ($(column01.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{optim07's problem (stages and reflux, purity on the progressive barrier) with the MADS search step ON: search quadratic, beside none and speculative at seeds 0..3, simulations counted}
+\begin{tutnarrative}
+sensitivity01\_column\_reflux -- the column01 benzene/toluene column (classical Raoult textbook problem, no azeotrope), reused UNCHANGED as the inner problem of a sensitivity sweep: system/outerDict varies units[0].operation.refluxRatio over R = 1.5 .. 5.0 (10 points) and reads T\_top, T\_bottom, x\_D\_LK, x\_B\_HK and V\_strip (the reboiler-duty proxy) -- the classic purity-vs-energy trade-off, one CSV row per R.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{stream}{bottoms}{F}{0.0138888888889}
+\goldrow{stream}{bottoms}{T}{382.835821649}
+\goldrow{stream}{distillate}{F}{0.0138888888889}
+\goldrow{stream}{distillate}{T}{353.655257632}
+\goldrow{stream}{feed}{F}{0.0277777777778}
+\goldrow{stream}{feed}{T}{370}
+\goldrow{kpi}{column01}{B}{0.0138888888889}
+\goldrow{kpi}{column01}{D}{0.0138888888889}
+\goldrow{kpi}{column01}{L\_rect}{0.0402701822917}
+\goldrow{kpi}{column01}{L\_strip}{0.0486801296476}
+\goldrow{kpi}{column01}{Q\_condenser\_kW}{-1699.17569038}
+\goldrow{kpi}{column01}{Q\_reboiler\_kW}{1065.48051187}
+\goldrow{kpi}{column01}{Q\_reboiler\_ownEnvelope\_kW}{1206.00096369}
+\goldrow{kpi}{column01}{R}{2.899453125}
+\goldmore{32}
+\end{tutgolden}
+
+\clearpage
+\tutentry{optim13\_column\_relaxation\_biegler}{tutorials/steady/optimisation/optim13\_column\_relaxation\_biegler}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column01) at (0.0,-0.0) {\textbf{column01}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(column01.west)+(-1.05,0.00)$) -- ($(column01.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column01.east)+(0,-0.17)$) -- ($(column01.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column01.east)+(0,0.17)$) -- ($(column01.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{The feed tray of a benzene/toluene column chosen by relaxation (Biegler, Grossmann \& Westerberg 1997, Table 17.4): a comparison}
+\begin{tutnarrative}
+WHAT THIS CASE IS: the feed tray of a benzene/toluene column chosen by RELAXATION (`method columnRelaxation`, system/outerDict): the feed is spread over six candidate stages by continuous shares, the shares are optimised with the reflux ratio and the distillate rate as ONE smooth problem (Kraemer, Kossack \& Marquardt 2009), then the ordinary columns next to the relaxed answer are re-solved and the best one is replayed.
+
+SOURCE: Biegler, Grossmann \& Westerberg, "Systematic Methods of Chemical Process Design" (Prentice Hall 1997), Example of Table 17.4: problem data p. 589, results p. 590. Benzene/toluene, ideal liquid and vapour ("Reid et al. (1987)"); 9 trays counting the total condenser and the kettle reboiler; F = 100 kmol/h, z = (0.70, 0.30), at its bubble point at 1.12 bar; tray pressures of the book's Table 17.4 data p\_reb 1.20, p\_bot 1.12, p\_top 1.08, p\_con 1.05 bar; r <= 0.95; x\_benzene(distillate) >= 0.95; maximise P1 - 50 r (P1 the distillate, kmol/h).
+
+MAPPING: Choupo's nStages counts the reboiler, not the condenser: nStages 8, stage 8 the reboiler; book tray t (bottom-up, condenser 9) = Choupo stage 9 - t. The book's feed candidates are trays 2..8 = stages 7..1; stage 1 (directly under the condenser) is refused as a feed stage (ColumnCommon.cpp:64-73), so the candidates are stages 2..7. The feed is declared at its bubble point at 1.12 bar by the ENGINE's own vf = 0 flash (363.291129564 K, choupoProps flashSpec PVF): a stream state is T and P, and vf + P alone is refused.
+
+BOOK vs CHOUPO -- A COMPARISON, NOT A CHECK. The book runs four pressures and its own vapour-pressure source; this case runs ONE declared pressure (the feed's) on the catalogue's Antoine fits. Both differences move every number below. The book's Table 17.4 results give objective 13.144, r 0.925, P1 59.396 kmol/h and feed tray 4 (Table 17.4: 59.396 - 50 x 0.925 = 13.146, the book's printed r is rounded). This case's own values are the golden rows of `expected` (R, feedStage); the same case was also run at the book's lowest and highest tray pressures in a scratch study, and those objectives, r and P1 differ from the book's by an amount larger than the feed tray's margin over the next candidate, so the feed tray is reported as a COMPARISON too (design rule: an integer outcome is a check only when its margin exceeds the band). The scratch numbers are not rows of `expected` and are not quoted here. The book says its answer was "found in the first step in the relaxed NLP" (p. 590); here too the relaxed shares come out integral on the feed stage.
+
+WHAT IS A CHECK (pass/fail, the run throws otherwise): the replay of the best ordinary column equals its table row bit for bit (printed: "REPLAY fingerprint ..., its table row ...: IDENTICAL"). Everything else is pinned by the golden as UNCHANGED, never as right.
+
+A variant run (not shipped; reflux returned over stages 1..3 by shares and a stage cost in the objective) exercises the tight step (Kraemer eq. 17); its numbers came from a scratch run, are not rows of `expected`, and are not quoted here.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{stream}{bottoms}{F}{0.0112901363145}
+\goldrow{stream}{bottoms}{T}{373.905673977}
+\goldrow{stream}{distillate}{F}{0.0164876414632}
+\goldrow{stream}{distillate}{T}{357.571736078}
+\goldrow{stream}{feed}{F}{0.0277777777778}
+\goldrow{stream}{feed}{T}{363.291129564}
+\goldrow{stream}{boilup}{F}{0.0299928349241}
+\goldrow{stream}{boilup}{T}{373.905673977}
+\goldrow{stream}{condensate}{F}{0.0317997108504}
+\goldrow{stream}{condensate}{T}{357.571736078}
+\goldrow{stream}{overhead}{F}{0.0317997108504}
+\goldrow{stream}{overhead}{T}{359.033319188}
+\goldrow{stream}{reflux}{F}{0.0153120693871}
+\goldrow{stream}{reflux}{T}{357.571736078}
+\goldmore{30}
+\end{tutgolden}
+
+\clearpage
+\tutentry{optim14\_column\_relaxation\_mt1}{tutorials/steady/optimisation/optim14\_column\_relaxation\_mt1}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column01) at (0.0,-0.0) {\textbf{column01}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(column01.west)+(-1.05,-0.17)$) -- ($(column01.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {feed1};
+  \draw[->] ($(column01.west)+(-1.05,0.17)$) -- ($(column01.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {feed2};
+  \draw[->] ($(column01.east)+(0,-0.17)$) -- ($(column01.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column01.east)+(0,0.17)$) -- ($(column01.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Trays, two feed trays and reflux of a benzene/toluene/o-xylene column by relaxation (Viswanathan \& Grossmann 1993, MT1): a comparison the method does not reach}
+\begin{tutnarrative}
+WHAT THIS CASE IS: the number of trays, the two feed trays and the reflux of a benzene/toluene/o-xylene column, all chosen by RELAXATION (`method columnRelaxation`, system/outerDict): the reflux return is spread over 38 candidate stages and each feed over 37 by continuous shares (115 variables with R and D), then the ordinary columns around the relaxed answer are re-solved and the best one is replayed. It is the method's largest witness, and the one where it does NOT reach the published answer: read it as that.
+
+SOURCE: Viswanathan \& Grossmann, Ind. Eng. Chem. Res. 32 (1993) 2942-2949, problem MT1: data Table VIII (p. 2946); paths Table XV (p. 2948); design Table XVI (p. 2949). Ideal liquid and vapour, "Reid et al. (1987)"; total condenser, kettle reboiler; at most 40 trays; feed 1: 50 kmol/h, z (0.15, 0.25, 0.60), vapour fraction 0.1 at 1.2 bar; feed 2: 50 kmol/h, z (0.55, 0.25, 0.20), vapour fraction 0 at 1.2 bar; the paper's Table VIII pressures p\_reb 1.25, p\_bot 1.20, p\_top 1.10, p\_con 1.05 bar; x\_benzene(top) >= 0.999; x\_tol + x\_xyl (bottoms) >= 0.999; r <= 2; minimise r + (number of trays). Candidates: every tray (p. 2946 text). The paper's Table XV gives r 1.646, feeds on trays 12 and 19, reflux on tray 30 (bottom-up, reboiler tray 1), objective 30.646 = 1.646 + 29; the first relaxed NLP 18.647 with fractional binaries (Table XVa-b); products 34.97 / 65.03 kmol/h (Table XVIb).
+
+MAPPING: nStages 39 (the 40 trays less the condenser; stage 39 the reboiler); paper tray t = stage 40 - t. Reflux candidates trays 2..39 = stages 38..1; feed candidates the same less stage 1 (refused as a feed stage, ColumnCommon.cpp:64-73). nStagesActive counts the reboiler, so Choupo's objective R + nStagesActive = the paper's + 1 (the paper's value is 31.646 in Choupo's form). The bottoms purity is written as x\_benzene <= 0.001 (the same row for a three-component bottoms). One pressure, 1.2 bar (the feeds'); the paper's four are not represented. The feeds are declared at their vapour fraction by the ENGINE's own PVF flash at 1.2 bar: 399.497 K (v 0.1) and 372.324 K (v 0); the paper prints 411.459 and 390.387 K, which the catalogue's vapour pressures do not reproduce at those fractions.
+
+WHAT THE RUN GIVES (2026-12-07, maxIter 100): the relaxed LOOSE and TIGHT steps stop at the ITERATION LIMIT with fractional shares; the neighbourhood of the relaxed answer (a few stage counts x 3 x 3 feed positions) is all feasible, none with two steady states, and its best column sits on the neighbourhood's LOWER EDGE, well above the paper's objective (the relaxed value is no bound here). The distillate rate equals the paper's 34.97 kmol/h (Table XVIb): the consistency check (both purities and the feeds force the split) HOLDS. The relaxed and neighbour numbers of the scratch runs (maxIter 100 and 300) are not rows of `expected` and are not quoted. The paper's 30-tray column lies outside the neighbourhood the relaxation reaches; Kraemer's integrality of the tight step is NOT observed here.
+
+WHAT IS A CHECK (pass/fail): the replay equals its table row bit for bit. Everything else is a COMPARISON and the golden pins it UNCHANGED. The run takes several minutes (about 3000 column solves).
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{stream}{bottoms}{F}{0.0180639055016}
+\goldrow{stream}{bottoms}{T}{407.325373758}
+\goldrow{stream}{distillate}{F}{0.00971387227617}
+\goldrow{stream}{distillate}{T}{358.869124488}
+\goldrow{stream}{feed1}{F}{0.0138888888889}
+\goldrow{stream}{feed1}{T}{399.49665391}
+\goldrow{stream}{feed2}{F}{0.0138888888889}
+\goldrow{stream}{feed2}{T}{372.324015164}
+\goldrow{stream}{boilup}{F}{0.0186202500345}
+\goldrow{stream}{boilup}{T}{407.325373758}
+\goldrow{stream}{condensate}{F}{0.0225798810906}
+\goldrow{stream}{condensate}{T}{358.869124488}
+\goldrow{stream}{overhead}{F}{0.0225798810906}
+\goldrow{stream}{overhead}{T}{358.900758443}
+\goldmore{36}
+\end{tutgolden}
+
+\clearpage
+\tutentry{optim15\_column\_relaxation\_optim06\_twin}{tutorials/steady/optimisation/optim15\_column\_relaxation\_optim06\_twin}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column01) at (0.0,-0.0) {\textbf{column01}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(column01.west)+(-1.05,0.00)$) -- ($(column01.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column01.east)+(0,-0.17)$) -- ($(column01.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column01.east)+(0,0.17)$) -- ($(column01.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{optim06's column question (how many stages?) answered by relaxation of the reflux return on the full MESH, with the neighbourhood of ordinary columns}
+\begin{tutnarrative}
+WHAT THIS CASE IS: the column question of optim06\_integer\_stages (how many stages, at which reflux, for x\_benzene(distillate) >= 0.98 at the least boiling?) answered by RELAXATION instead of enumeration (`method columnRelaxation`, system/outerDict). The column is a 14-stage superstructure; the reflux is returned over stages 1..7 by continuous shares, so 14 down to 8 stages are active (stages above the return are dry). The feed stays on stage 8, as in optim06 (a one-stage `feeds` entry: fixed, not a decision). Theory Guide sec:column-relaxation; Kraemer, Kossack \& Marquardt 2009, superstructure (a).
+
+TWO DIFFERENCES FROM optim06, both forced and both declared: (1) the model is the full MESH (`model fullMESH;`): the relaxation runs on it only (OptimizationDriverColumn.cpp:248-258); (2) the objective is the reboiler duty Q\_reboiler\_kW, not V\_strip: the relaxed problem differentiates only R, Q\_condenser\_kW, Q\_reboiler\_kW, nStagesActive and the products' F and x\_ (OptimizationDriverColumn.cpp: 373-375), and the full MESH does not publish V\_strip. The comparison is therefore made against optim06's ENUMERATION run on the same model and objective (a scratch copy of optim06 with `model fullMESH;` and `path column01.Q\_reboiler\_kW;`; run 2026-12-07):
+
+N = 8-11 R <= 6 cannot reach 0.98 (both methods) N = 12, 13 the enumeration's rows and the relaxation's 13-stage neighbour (feed 7 from top) were read in that scratch run; they are not rows of this case's `expected`, so they are not quoted here N = 14 both methods: 1179.085 kW at R 3.160165 BEST relaxed (tight): 1179.085 kW, 14 active stages, shares integral (8e-8); simulator passes: enumeration 132, relaxation 72
+
+The two methods give the same column (N = 14, R 3.160165, Q\_reboiler 1179.085 kW). This is a SAME-MODEL COMPARISON, not an identity: the enumeration's 13-stage row keeps the feed 8 stages from the TOP, the relaxation's neighbour keeps it on the same superstructure stage (7 from the bottom), so those two 13-stage columns are different columns. The optimum rides the top of the stage range: the 15-stage neighbour is listed INADMISSIBLE (no declared reflux candidate above stage 1), as optim06 has no N = 15.
+
+WHAT IS A CHECK (pass/fail, the run throws otherwise): the replay of the best ordinary column equals its table row bit for bit (printed: "REPLAY fingerprint ..., its table row ...: IDENTICAL"). The golden pins the rest as UNCHANGED, not right. Feed and stream states are optim06's (benzene/toluene 50/50, 100 kmol/h, 370 K, 1 atm), so the two cases stay side by side.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{stream}{bottoms}{F}{0.0138888888889}
+\goldrow{stream}{bottoms}{T}{382.83578698}
+\goldrow{stream}{distillate}{F}{0.0138888888889}
+\goldrow{stream}{distillate}{T}{353.655272743}
+\goldrow{stream}{feed}{F}{0.0277777777778}
+\goldrow{stream}{feed}{T}{370}
+\goldrow{stream}{boilup}{F}{0.0340147493321}
+\goldrow{stream}{boilup}{T}{382.83578698}
+\goldrow{stream}{condensate}{F}{0.0577800703677}
+\goldrow{stream}{condensate}{T}{353.655272743}
+\goldrow{stream}{overhead}{F}{0.0577800703677}
+\goldrow{stream}{overhead}{T}{354.273338676}
+\goldrow{stream}{reflux}{F}{0.0438911814788}
+\goldrow{stream}{reflux}{T}{353.655272743}
+\goldmore{30}
 \end{tutgolden}
 
 \clearpage

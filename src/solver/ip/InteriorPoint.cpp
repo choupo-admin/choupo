@@ -592,6 +592,7 @@ IPResult AlgorithmA::run()
         //  A-2: convergence test E_0 <= tol (and the unscaled infeasibility too).
         const KKTError e0 = kktError(0.0);
         res_.kktError = e0.E;
+        res_.kktHistory.push_back(e0.E);
         if (e0.E <= par_.tol && unscaledViolation() <= par_.tol)
         {
             finish(IPStatus::Converged, "E_0 = " + sci(e0.E) + " <= tol " + sci(par_.tol));

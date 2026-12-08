@@ -117,6 +117,10 @@ const TABLE: Record<string, UnitSpec> = {
   // inverse pressure → 1/Pa (the Heckel slope K, DEV.md 4c C270)
   "1/MPa": { factor: 1.0e-6, affine: false },
 
+  // inverse molar flow → s/kmol (C587 S-B4a: a weightedSum term's weight) -- mirrors src/core/Units.cpp
+  "s/kmol": { factor: 1.0, affine: false },
+  "h/kmol": { factor: 3600.0, affine: false },
+
   // length → m
   m: { factor: 1.0, affine: false },
   mm: { factor: 1.0e-3, affine: false },

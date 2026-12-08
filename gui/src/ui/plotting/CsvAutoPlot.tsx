@@ -67,7 +67,7 @@ import { Plot, PLOT_CONFIG, PLOT_COLORS, PLOT_FONT, darkLayout } from "./plotly.
 import { TernaryPlot } from "./TernaryPlot.js";
 import { useStore } from "../../state/store.js";
 import {
-  paToDisplay, kToDisplay, sToDisplay, formatSig,
+  paToDisplay, kToDisplay, sToDisplay, formatSig, temperatureLabel, type TemperatureUnit,
   molalToDisplay, effectiveConcentrationUnit,
   type DisplayPrefs,
 } from "../../state/displayUnits.js";
@@ -1829,9 +1829,10 @@ export function MultiTxyOverlay({ csvs, overlays = [], defaultMode, partner }: {
   );
 
   const comp = models[0]?.comp ?? "";
+  const tempUnit = useStore((s) => s.displayPrefs.temperature);   // C640
   const built = useMemo(
-    () => buildMultiTxyPlot(mode, models, comp, overlays, partner),
-    [mode, models, comp, overlays, partner],
+    () => buildMultiTxyPlot(mode, models, comp, overlays, partner, tempUnit),
+    [mode, models, comp, overlays, partner, tempUnit],
   );
 
   if (models.length === 0) {
@@ -1865,7 +1866,10 @@ function buildMultiTxyPlot(
   comp: string,
   overlays: ExperimentalOverlay[],
   partner?: string,
+  tempUnit: TemperatureUnit = "K",
 ): { data: object[]; layout: object } {
+  const tC = (K: number) => kToDisplay(K, tempUnit);
+  const tL = temperatureLabel(tempUnit);
   const pair = comp + (partner ? ` / ${partner}` : "");
   const color = (i: number) => PLOT_COLORS.series[i % PLOT_COLORS.series.length]!;
   const baseLayout = {
@@ -1927,30 +1931,30 @@ function buildMultiTxyPlot(
     if (mode === "T-x" || mode === "T-x-y")
       data.push({
         type: "scatter", mode: "lines", name: mode === "T-x-y" ? `${m.name} · bubble` : m.name,
-        x: m.rows.map((r) => r.x), y: m.rows.map((r) => r.T),
+        x: m.rows.map((r) => r.x), y: m.rows.map((r) => tC(r.T)),
         line: { color: color(i), width: 2.5 },
-        hovertemplate: `${m.name}<br>x_${comp}: %{x:.4f}<br>T: %{y:.2f} K<extra></extra>`,
+        hovertemplate: `${m.name}<br>x_${comp}: %{x:.4f}<br>T: %{y:.2f} ${tL}<extra></extra>`,
       });
     if (mode === "T-y" || mode === "T-x-y")
       data.push({
         type: "scatter", mode: "lines", name: mode === "T-x-y" ? `${m.name} · dew` : m.name,
-        x: m.rows.map((r) => r.y), y: m.rows.map((r) => r.T),
+        x: m.rows.map((r) => r.y), y: m.rows.map((r) => tC(r.T)),
         line: { color: color(i), width: 2.5, dash: mode === "T-x-y" ? "dot" : "solid" },
-        hovertemplate: `${m.name}<br>y_${comp}: %{x:.4f}<br>T: %{y:.2f} K<extra></extra>`,
+        hovertemplate: `${m.name}<br>y_${comp}: %{x:.4f}<br>T: %{y:.2f} ${tL}<extra></extra>`,
       });
   });
   // Lab data (bubble side has x,T; dew side y,T -- this dataset has only x,T).
   for (const ov of overlays) {
     if (mode === "T-x" || mode === "T-x-y") {
       const b = matchOverlay(ov, comp, "x", "T");
-      if (b) data.push(overlayTrace(b, ink("experimental"), "circle", `exp · ${ov.name}`) as object);
+      if (b) data.push({ ...overlayTrace(b, ink("experimental"), "circle", `exp · ${ov.name}`), y: b.ys.map(tC) } as object);
     }
     if (mode === "T-y" || mode === "T-x-y") {
       const d = matchOverlay(ov, comp, "y", "T");
       // Filled when dew is the only series (T-y); open ONLY in T-x-y, where it
       // must be told apart from the filled bubble points.
-      if (d) data.push(overlayTrace(d, ink("experimental"), mode === "T-x-y" ? "circle-open" : "circle",
-                                    mode === "T-x-y" ? `exp dew · ${ov.name}` : `exp · ${ov.name}`) as object);
+      if (d) data.push({ ...overlayTrace(d, ink("experimental"), mode === "T-x-y" ? "circle-open" : "circle",
+                                    mode === "T-x-y" ? `exp dew · ${ov.name}` : `exp · ${ov.name}`), y: d.ys.map(tC) } as object);
     }
   }
   const horiz = mode === "T-y" ? `vapour mole fraction   y_${comp}` : `liquid mole fraction   x_${comp}`;
@@ -1961,7 +1965,7 @@ function buildMultiTxyPlot(
       title: { text: `${mode}   ·   ${pair}   (models overlaid)`,
         font: {...darkLayout.font, size: 14 } },
       xaxis: compAxis(horiz),
-      yaxis: {...darkLayout.yaxis, title: { text: "temperature   T   [K]" } },
+      yaxis: {...darkLayout.yaxis, title: { text: `temperature   T   [${tL}]` } },
     },
   };
 }

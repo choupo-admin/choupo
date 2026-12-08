@@ -81,7 +81,7 @@ function witnessData(): PhasesData {
 const ENGINE_TEXT: Record<string, readonly (string | RegExp)[]> = {
   "src/unitOperations/flash/IsothermalFlash.cpp": [
     /LL flash via direct minimisation[\s\S]*Direct minimisation cannot fall into the K=1 saddle/,
-    /Decision-only Michelsen TPD[\s\S]*michelsenTPD\(thermo\.phase\(phaseAlpha\), in\.T, in\.P, in\.z\)/,
+    /Decision-only Michelsen TPD[\s\S]*michelsenTPD\(thermo\.phase\(phaseAlpha\), in\.T, in\.P,\s*in\.z,/,
     "single liquid (no LL split detected by TPD)",
     /nmo\.maxIter\s*=\s*400;/, /nmo\.tolX\s*=\s*1\.0e-5;/, /nmo\.tolF\s*=\s*1\.0e-7;/,
     "sVector lo(nA, 1.0e-4), hi(nA, 1.0 - 1.0e-4);",
@@ -302,9 +302,18 @@ describe("the engine's log quoted on the page", () => {
     // the printed value is the minimiser's, before the equal-activity Newton
     expect(Math.abs(f.gSplit - (ct.intercept + ct.slope * ENGINE_FEED))).toBeLessThan(1e-5);
     expect(f.gSplit).toBeLessThan(f.gFeed);
-    expect(f.starts).toBeGreaterThanOrEqual(2);
-    expect(f.evaluations).toBeGreaterThan(0);
-    expect(q.some((l) => l.startsWith("LL flash via Gibbs minimisation"))).toBe(true);
+    // Since C550 S3c the default LL route is the stability-driven one
+    // (`model tpdNewton`): it prints the same two G/RT lines but runs no
+    // Nelder-Mead, so starts and evaluations are printed only by the
+    // minimisation route, and are held only when the log says it ran.
+    if (/LL model tpdNewton: stability-driven route/.test(log)) {
+      expect(f.starts).toBeNull();
+      expect(f.evaluations).toBeNull();
+    } else {
+      expect(f.starts).toBeGreaterThanOrEqual(2);
+      expect(f.evaluations).toBeGreaterThan(0);
+      expect(q.some((l) => l.startsWith("LL flash via Gibbs minimisation"))).toBe(true);
+    }
     expect(q.some((l) => l.startsWith("equal-activity Newton: converged"))).toBe(true);
   });
   it("the flash's tm_min (its own form) is the stationary table's, 4 figures", () => {

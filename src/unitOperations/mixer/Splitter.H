@@ -48,6 +48,7 @@ Description
 #include "thermo/ThermoPackage.H"
 #include "unitOperations/UnitOperation.H"
 
+#include <memory>
 #include <string>
 
 namespace Choupo {
@@ -78,8 +79,16 @@ public:
         return produced_;
     }
 
+    //  The view the recycle loop reads (C587 S-C1): closed form, kept only
+    //  while the flowsheet records its chain-product tear Jacobian.
+    std::shared_ptr<const analytic::ChainView> chainView() const override
+    {
+        return chainView_;
+    }
+
 private:
     inline static const std::string type_ = "splitter";
+    std::shared_ptr<const analytic::ChainView> chainView_;   // S-C1, kept after solve
     std::vector<ProcessStream> produced_;
 };
 

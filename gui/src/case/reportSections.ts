@@ -36,7 +36,7 @@
 \*---------------------------------------------------------------------------*/
 
 export type ReportSectionId =
-  | "equipment" | "sheets" | "utilities" | "mass" | "energy" | "liquidProperties"
+  | "equipment" | "sheets" | "utilities" | "mass" | "energy" | "secondLaw" | "liquidProperties"
   | "layout" | "trains" | "pfd" | "columns" | "exchangers" | "economics" | "sensitivity" | "batchPlan";
 
 export interface ReportSection {
@@ -76,6 +76,10 @@ export interface ReportFacts {
    *  row: where each unit took its liquid properties from.  OPTIONAL, so a
    *  caller that predates it keeps its section list. */
   propertySources?: boolean;
+  /** The run carries (or should carry) the second-law ledger: every steady
+   *  run writes it, so this is true on a converged steady run.  OPTIONAL so
+   *  a caller that predates it keeps its section list. */
+  secondLaw?: boolean;
 }
 
 /** The sections, in page order.  ONE list: the rail lists it, the page
@@ -105,6 +109,9 @@ export function reportSections(f: ReportFacts): ReportSection[] {
     subtitle: "plant boundary — feeds vs products (kg/h)" });
   out.push({ id: "energy", title: "Global energy balance",
     subtitle: "flow enthalpy at the boundary (kW)" });
+  if (f.secondLaw)
+    out.push({ id: "secondLaw", title: "Second law and exergy",
+      subtitle: "entropy generated and exergy destroyed per unit (the engine's ledger)" });
   if (f.propertySources)
     out.push({ id: "liquidProperties", title: "Liquid properties used",
       subtitle: "which liquid density, viscosity and surface tension each unit took, and from where" });

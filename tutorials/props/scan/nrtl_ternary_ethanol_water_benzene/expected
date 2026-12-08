@@ -67,9 +67,9 @@ diag    lle298                 n_tielines       25               1e-4
 diag    lle298                 n_vl             0                1e-4
 diag    lle298                 n_vlle           0                1e-4
 diag    lle335                 failures         0                1e-4
-diag    lle335                 n_ll             130              1e-4
+diag    lle335                 n_ll             131              1e-4
 diag    lle335                 n_nodes          171              1e-4
-diag    lle335                 n_onephase       41               1e-4
+diag    lle335                 n_onephase       40               1e-4
 diag    lle335                 n_tielines       33               1e-4
 diag    lle335                 n_vl             0                1e-4
 diag    lle335                 n_vlle           0                1e-4

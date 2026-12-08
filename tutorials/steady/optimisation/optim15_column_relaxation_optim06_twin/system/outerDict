@@ -1,0 +1,46 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  optim15_column_relaxation_optim06_twin / system/outerDict
+
+  optim06's problem on the relaxed column: minimise the boiling (here the
+  reboiler duty; see the flowsheetDict header for why not V_strip) over the
+  reflux ratio in [1.5, 6] with x_benzene(distillate) >= 0.98; D stays at
+  the case's 50 kmol/h (not a variable, as in optim06).  The stage count is
+  not a variable here: it is the reflux-return shares in
+  system/flowsheetDict.  With a stage count free and no stage cost, more
+  stages always boil less, so the answer rides the top of the range, as
+  optim06's does.
+\*---------------------------------------------------------------------------*/
+
+type    optimization;
+method  columnRelaxation;
+
+variables
+(
+    { path units[0].operation.refluxRatio; min 1.5; max 6.0; }
+);
+
+objective
+{
+    kind     kpi;
+    path     column01.Q_reboiler_kW;
+    sense    minimise;
+}
+
+constraints
+(
+    { kpi distillate.x_benzene;  atLeast 0.98; }
+);
+
+options
+{
+    maxIter  60;
+    ipTol    1e-5;
+}

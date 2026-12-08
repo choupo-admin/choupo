@@ -1,0 +1,84 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  optim14_column_relaxation_mt1  --  WHAT THIS CASE IS: the number of trays,
+  the two feed trays and the reflux of a benzene/toluene/o-xylene column, all
+  chosen by RELAXATION (`method columnRelaxation`, system/outerDict): the
+  reflux return is spread over 38 candidate stages and each feed over 37 by
+  continuous shares (115 variables with R and D), then the ordinary columns
+  around the relaxed answer are re-solved and the best one is replayed.  It
+  is the method's largest witness, and the one where it does NOT reach the
+  published answer: read it as that.
+
+  SOURCE: Viswanathan & Grossmann, Ind. Eng. Chem. Res. 32 (1993) 2942-2949,
+  problem MT1: data Table VIII (p. 2946); paths Table XV (p. 2948); design
+  Table XVI (p. 2949).  Ideal liquid and vapour, "Reid et al. (1987)"; total
+  condenser, kettle reboiler; at most 40 trays; feed 1: 50 kmol/h,
+  z (0.15, 0.25, 0.60), vapour fraction 0.1 at 1.2 bar; feed 2: 50 kmol/h,
+  z (0.55, 0.25, 0.20), vapour fraction 0 at 1.2 bar; the paper's Table VIII pressures p_reb 1.25, p_bot 1.20,
+  p_top 1.10, p_con 1.05 bar; x_benzene(top) >= 0.999; x_tol + x_xyl
+  (bottoms) >= 0.999; r <= 2; minimise r + (number of trays).  Candidates:
+  every tray (p. 2946 text).  The paper's Table XV gives r 1.646, feeds on trays 12 and 19,
+  reflux on tray 30 (bottom-up, reboiler tray 1), objective 30.646 = 1.646 +
+  29; the first relaxed NLP 18.647 with fractional binaries (Table XVa-b);
+  products 34.97 / 65.03 kmol/h (Table XVIb).
+
+  MAPPING: nStages 39 (the 40 trays less the condenser; stage 39 the
+  reboiler); paper tray t = stage 40 - t.  Reflux candidates trays 2..39 =
+  stages 38..1; feed candidates the same less stage 1 (refused as a feed
+  stage, ColumnCommon.cpp:64-73).  nStagesActive counts the reboiler, so
+  Choupo's objective R + nStagesActive = the paper's + 1 (the paper's value is 31.646 in
+  Choupo's form).  The bottoms purity is written as x_benzene <= 0.001 (the
+  same row for a three-component bottoms).  One pressure, 1.2 bar (the
+  feeds'); the paper's four are not represented.  The feeds are declared at
+  their vapour fraction by the ENGINE's own PVF flash at 1.2 bar: 399.497 K
+  (v 0.1) and 372.324 K (v 0); the paper prints 411.459 and 390.387 K, which
+  the catalogue's vapour pressures do not reproduce at those fractions.
+
+  WHAT THE RUN GIVES (2026-12-07, maxIter 100): the relaxed LOOSE and TIGHT
+  steps stop at the ITERATION LIMIT with fractional shares; the neighbourhood
+  of the relaxed answer (a few stage counts x 3 x 3 feed positions) is all
+  feasible, none with two steady states, and its best column sits on the
+  neighbourhood's LOWER EDGE, well above the paper's objective (the relaxed
+  value is no bound here).  The distillate rate equals the paper's 34.97
+  kmol/h (Table XVIb): the consistency check (both purities and the feeds
+  force the split) HOLDS.  The relaxed and neighbour numbers of the scratch
+  runs (maxIter 100 and 300) are not rows of `expected` and are not quoted.
+  The paper's 30-tray column lies outside the neighbourhood the relaxation
+  reaches; Kraemer's integrality of the tight step is NOT observed here.
+
+  WHAT IS A CHECK (pass/fail): the replay equals its table row bit for bit.
+  Everything else is a COMPARISON and the golden pins it UNCHANGED.  The run
+  takes several minutes (about 3000 column solves).
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        column01;
+        type        distillationColumn;
+        model       fullMESH;
+        inputs      ( feed1  feed2 );
+        outputs     ( distillate  bottoms );
+
+        operation
+        {
+            nStages        39;
+            refluxReturn   ( { stage 1; share 0.02631578947368421; } { stage 2; share 0.02631578947368421; } { stage 3; share 0.02631578947368421; } { stage 4; share 0.02631578947368421; } { stage 5; share 0.02631578947368421; } { stage 6; share 0.02631578947368421; } { stage 7; share 0.02631578947368421; } { stage 8; share 0.02631578947368421; } { stage 9; share 0.02631578947368421; } { stage 10; share 0.02631578947368421; } { stage 11; share 0.02631578947368421; } { stage 12; share 0.02631578947368421; } { stage 13; share 0.02631578947368421; } { stage 14; share 0.02631578947368421; } { stage 15; share 0.02631578947368421; } { stage 16; share 0.02631578947368421; } { stage 17; share 0.02631578947368421; } { stage 18; share 0.02631578947368421; } { stage 19; share 0.02631578947368421; } { stage 20; share 0.02631578947368421; } { stage 21; share 0.02631578947368421; } { stage 22; share 0.02631578947368421; } { stage 23; share 0.02631578947368421; } { stage 24; share 0.02631578947368421; } { stage 25; share 0.02631578947368421; } { stage 26; share 0.02631578947368421; } { stage 27; share 0.02631578947368421; } { stage 28; share 0.02631578947368421; } { stage 29; share 0.02631578947368421; } { stage 30; share 0.02631578947368421; } { stage 31; share 0.02631578947368421; } { stage 32; share 0.02631578947368421; } { stage 33; share 0.02631578947368421; } { stage 34; share 0.02631578947368421; } { stage 35; share 0.02631578947368421; } { stage 36; share 0.02631578947368421; } { stage 37; share 0.02631578947368421; } { stage 38; share 0.02631578947368429; } );
+            feeds
+            (
+                { stream feed1; stages ( { stage 2; share 0.02702702702702703; } { stage 3; share 0.02702702702702703; } { stage 4; share 0.02702702702702703; } { stage 5; share 0.02702702702702703; } { stage 6; share 0.02702702702702703; } { stage 7; share 0.02702702702702703; } { stage 8; share 0.02702702702702703; } { stage 9; share 0.02702702702702703; } { stage 10; share 0.02702702702702703; } { stage 11; share 0.02702702702702703; } { stage 12; share 0.02702702702702703; } { stage 13; share 0.02702702702702703; } { stage 14; share 0.02702702702702703; } { stage 15; share 0.02702702702702703; } { stage 16; share 0.02702702702702703; } { stage 17; share 0.02702702702702703; } { stage 18; share 0.02702702702702703; } { stage 19; share 0.02702702702702703; } { stage 20; share 0.02702702702702703; } { stage 21; share 0.02702702702702703; } { stage 22; share 0.02702702702702703; } { stage 23; share 0.02702702702702703; } { stage 24; share 0.02702702702702703; } { stage 25; share 0.02702702702702703; } { stage 26; share 0.02702702702702703; } { stage 27; share 0.02702702702702703; } { stage 28; share 0.02702702702702703; } { stage 29; share 0.02702702702702703; } { stage 30; share 0.02702702702702703; } { stage 31; share 0.02702702702702703; } { stage 32; share 0.02702702702702703; } { stage 33; share 0.02702702702702703; } { stage 34; share 0.02702702702702703; } { stage 35; share 0.02702702702702703; } { stage 36; share 0.02702702702702703; } { stage 37; share 0.02702702702702703; } { stage 38; share 0.02702702702702697; } ); }
+                { stream feed2; stages ( { stage 2; share 0.02702702702702703; } { stage 3; share 0.02702702702702703; } { stage 4; share 0.02702702702702703; } { stage 5; share 0.02702702702702703; } { stage 6; share 0.02702702702702703; } { stage 7; share 0.02702702702702703; } { stage 8; share 0.02702702702702703; } { stage 9; share 0.02702702702702703; } { stage 10; share 0.02702702702702703; } { stage 11; share 0.02702702702702703; } { stage 12; share 0.02702702702702703; } { stage 13; share 0.02702702702702703; } { stage 14; share 0.02702702702702703; } { stage 15; share 0.02702702702702703; } { stage 16; share 0.02702702702702703; } { stage 17; share 0.02702702702702703; } { stage 18; share 0.02702702702702703; } { stage 19; share 0.02702702702702703; } { stage 20; share 0.02702702702702703; } { stage 21; share 0.02702702702702703; } { stage 22; share 0.02702702702702703; } { stage 23; share 0.02702702702702703; } { stage 24; share 0.02702702702702703; } { stage 25; share 0.02702702702702703; } { stage 26; share 0.02702702702702703; } { stage 27; share 0.02702702702702703; } { stage 28; share 0.02702702702702703; } { stage 29; share 0.02702702702702703; } { stage 30; share 0.02702702702702703; } { stage 31; share 0.02702702702702703; } { stage 32; share 0.02702702702702703; } { stage 33; share 0.02702702702702703; } { stage 34; share 0.02702702702702703; } { stage 35; share 0.02702702702702703; } { stage 36; share 0.02702702702702703; } { stage 37; share 0.02702702702702703; } { stage 38; share 0.02702702702702697; } ); }
+            );
+            refluxRatio    1.8;
+            distillateRate 35 kmol/h;
+            P              1.2 bar;
+        }
+    }
+);

@@ -372,8 +372,8 @@ export function buildLayoutExport(input: LayoutExportInput): { fileName: string;
                  ["", true], [esc(reg.total.length), true]]);
     pipesHtml = reg.rows.length > 0
       ? table(`${PIPE_REGISTER_CAPTION}${reg.rack ? ` ${reg.rack}` : ""}`,
-          [["Stream", false], ["From → to", false], ["Phase", false], ["T (K)", true],
-           ["P (bar)", true], ["Flow (kg/s)", true], ["Length (m)", true]], rows, 760)
+          [["Stream", false], ["From → to", false], ["Phase", false], [reg.heads.T, true],
+           [reg.heads.P, true], [reg.heads.flow, true], ["Length (m)", true]], rows, 760)
       : pipesHtml;
     if (reg.notRouted.length > 0)
       notRoutedHtml = `<h3>Not routed (the engine's reasons)</h3><ul>`

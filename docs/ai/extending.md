@@ -100,6 +100,51 @@ property itself.  The call records the use, so the table names your unit
 and the number it took.  Theory Guide: "Where a unit takes its liquid
 properties from".
 
+### The analytic view of a unit (PROVISIONAL): its equations, exposed
+
+A unit made of equations can show them beside its `solve()`, which stays the
+contract.  The interface is `Choupo::analytic::AnalyticUnit`
+(`src/unitOperations/analytic/AnalyticUnit.H`); two units implement it, the
+two-phase isothermal flash (`FlashAnalytic`) and the full-MESH distillation
+column (`ColumnAnalytic`).  A view declares:
+
+- **variables** of three kinds, numbered locally: State (square with the
+  rows), Inlet (one material port per feed: n component flows, T, P), Design
+  (the specification: T and P of the flash; the column's pair,
+  `refluxRatio` + `distillateRate` or `bottomsRate` + `boilupRatio`);
+- **rows** `r(State, Inlet, Design) = 0` with the scales the unit's own
+  Newton computed, and `jacobian(v, blocks, J)` for the blocks asked
+  (`StateBlock | InletBlock | DesignBlock`), each column declaring
+  `analytic` or `finiteDifference`;
+- **outlets as functions** of the variables with their derivative entries
+  (products as n flows, T, P; a column's condenser and reboiler duties as
+  heat ports), never as extra unknowns;
+- a **regime** name, and a three-valued status (`ok`, `cannotPrice`,
+  `leftRegime`): a point outside the solved regime is refused, never
+  smoothed.  A port whose stream (T, P) cannot fix is refused by name
+  (`sensitivitiesAvailable = false`, `whyNot`).
+
+`analytic::sensitivities(view)` returns d outlet / d (Inlet, Design) at the
+solved point: one State Jacobian there, one dense factorisation, one
+back-substitution per column.  To SEE it on a flash or a `model fullMESH;`
+column: `verbosity 3;` in `system/controlDict` AND the environment variable
+`CHOUPO_ANALYTIC_SENSITIVITIES=1` (both, so that no pinned log moves).
+
+With `refluxReturn` and/or a feed's `stages (...)` the column view also
+declares the share columns (`refluxShare[stage k]`, `feedShare[<feed>][stage
+s]`) in CLOSED FORM, plus the outlets `nStagesActive` (tray count one less) and
+`y[stage k][component]` and the 1-norm condition estimate of the State block;
+the State block and the linked sensitivities stay differenced.
+`CHOUPO_ANALYTIC_DIGITS=15` widens the printed table (diagnostic; default 6).
+A column without shares prints exactly as before.
+
+What is provisional: every other derivative of the column is a central finite
+difference today (so its sensitivities are differenced, not exact); a view
+lives inside the unit's solve and only its result (a value) may be kept; no
+flowsheet method reads a view yet.  A decanter column, a column with
+`liquidPhases two;` and a two-phase feed port are refused by name.  Theory
+Guide: "The analytic view of a unit (provisional)".
+
 ## 3. A custom PROPERTY-ESTIMATION method (props bench)
 
 The same mechanism, but derive from `PropertyOperation` and set the case's

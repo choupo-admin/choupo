@@ -52,6 +52,7 @@ License
 #include "solver/Convergence.H"
 #include "solver/NewtonRaphson.H"
 #include "solver/NewtonND.H"
+#include "unitOperations/analytic/ChainJacobian.H"
 #include "solver/Wegstein.H"
 #include "core/InfeasibleTrial.H"
 #include "thermo/PropertyDomainError.H"
@@ -1140,6 +1141,10 @@ std::optional<std::string> outletInadmissible(const ProcessStream& s,
 //  E43: the tear Newton's trial-failure budget is ACTIVE only under an outer
 //  driver (set by choupoSolve); a plain run is byte-identical to before.
 std::size_t g_trialPressureClamps = 0;
+//  THE METER (C587 S-C1): unit solves by unit name since the tear Newton
+//  began.  A count, never a clock.  Printed only when the case DECLARES
+//  `recycleJacobian`, so a run that does not is byte-identical.
+std::map<std::string, std::size_t> g_unitSolves;
 std::string g_trialPressureFirst;
 
 // ---------------------------------------------------------------------------
@@ -1293,6 +1298,11 @@ void runUnit(const DictPtr&                                          udict,
     //  The unit being solved, for the liquid-property sources (C378).
     PropertySourceLog::Scope propertyScope(unit->type(), uname);
     int rc = unit->solve(augmented, thermo, vUsed);
+    ++g_unitSolves[uname];
+    //  The view the unit kept for the chain-product tear Jacobian (S-C1);
+    //  taken only while the loop is recording.
+    if (analytic::chainRecording())
+        analytic::recordChainView(uname, unit->chainView());
     if (rc != 0)
         throw std::runtime_error("Flowsheet: unit '" + uname
             + "' failed to converge");
@@ -2415,7 +2425,7 @@ int Flowsheet::solve(const DictPtr& dict,
             "tearStreams", "recycleSolver", "recycleTol", "optimisationRecycleTol", "recycleMaxIter",
             "recycleWegsteinQmin", "recycleWegsteinQmax",
             "recycleDELambdaMax", "recycleDEMinCosine", "recycleDELambdaTol",
-            "recycleDEDamping", "recycleRelaxation", "recycleMaxStep",
+            "recycleDEDamping", "recycleRelaxation", "recycleMaxStep", "recycleJacobian",
             "reactiveEquilibrium", "modelBoundaryClosure"};
         const auto types = UnitOperation::availableTypes();
         for (const auto& k : solverDict_->keys())
@@ -2929,7 +2939,17 @@ int Flowsheet::solve(const DictPtr& dict,
             }
         }
 
-        declaredInteriors_ = InternalStateIO::read("0", topology_, verbosity);
+        //  C587 S-B4b: an outer driver's in-memory seed replaces 0/'s files for
+        //  this pass (InternalStateIO::setSeedOverride), announced.
+        if (const auto* ov = InternalStateIO::seedOverride())
+        {
+            declaredInteriors_ = *ov;
+            if (verbosity >= 1)
+                std::cout << "  [seed] interiors handed by the outer driver (in memory) replace"
+                             " 0/internalStates for this pass\n";
+        }
+        else
+            declaredInteriors_ = InternalStateIO::read("0", topology_, verbosity);
         for (const auto& [uname, byKind] : declaredInteriors_)
         {
             //  The unit's own declaration of what it will read.  Asked of the
@@ -3587,6 +3607,24 @@ int Flowsheet::solve(const DictPtr& dict,
         //  needs none, so declaring it beside either would be a number the
         //  engine never reads -- refused by name.  Default 1 = plain
         //  substitution, i.e. today's behaviour.
+        //  THE TEAR JACOBIAN (C587 S-C1).  `recycleJacobian` finiteDifference
+        //  (the default: Newton differentiates whole loop sweeps),
+        //  `chain` (the chain product of the units' own sensitivities,
+        //  audited against the finite differences once) or `chainUnaudited`
+        //  (the same, the audit skipped).  Newton's alone: refused beside
+        //  another solver, never a number nobody reads.
+        const bool recJacDeclared = (solverDict_ && solverDict_->found("recycleJacobian"))
+                                 || dict->found("recycleJacobian");
+        const std::string recJac = recWord("recycleJacobian", "finiteDifference");
+        if (recJacDeclared)
+        {
+            if (recJac != "finiteDifference" && recJac != "chain" && recJac != "chainUnaudited")
+                throw std::runtime_error("recycleJacobian '" + recJac + "' is not known."
+                    "  Accepted: finiteDifference, chain, chainUnaudited.");
+            if (recSolver != "Newton")
+                throw std::runtime_error("recycleJacobian is declared but recycleSolver is '"
+                    + recSolver + "': the tear Jacobian belongs to `recycleSolver Newton;` only.");
+        }
         scalar recRelax = 1.0;
         {
             const bool declared = (solverDict_ && solverDict_->found("recycleRelaxation"))
@@ -4198,6 +4236,307 @@ int Flowsheet::solve(const DictPtr& dict,
                                       ? std::min(1.0, 0.5 * x0[kT + 1]) : 0.0;
                 }
             }
+            //  ---- THE CHAIN-PRODUCT TEAR JACOBIAN (C587 S-C1, PROVISIONAL) ----
+            //  `recycleJacobian chain;`.  d G / d x is accumulated FORWARD through
+            //  one sweep: S[stream] = d(stream's F_i.., T, P) / d x, exactly as the
+            //  sweep mutates streams_.  A unit with an analytic view (flash, full-MESH
+            //  column) contributes its block d outlet / d inlet; any other unit is
+            //  differenced ALONE -- one unit solve per perturbed inlet variable that
+            //  moves with x, central -- never the whole loop.  Announced per unit.
+            //  Refused to the whole-loop differences, by name, when the loop carries
+            //  an energy wire or a unit throws.
+            if (recJac != "finiteDifference")
+            {
+                if (recJac == "chainUnaudited") ndo.denseAudit = false;
+                std::set<std::string> chainAnnounced;
+                bool chainAuditPending = (recJac == "chain");
+                ndo.denseJacobian = [&](const sVector& xin, std::vector<sVector>& J)
+                {
+                    const bool auditBlocks = chainAuditPending;
+                    chainAuditPending = false;
+                    const std::size_t m = nc + 2, nx = xin.size();
+                    sVector x = xin;
+                    for (std::size_t i = 0; i < frozen.size(); ++i)
+                        if (frozen[i]) x[i] = 0.0;
+                    std::string refusal;
+                    try
+                    {
+                        unpackFlow(x, false, true);
+                        using Rows = std::vector<sVector>;
+                        std::map<std::string, Rows> S;
+                        for (std::size_t t = 0; t < tears.size(); ++t)
+                        {
+                            Rows r(m, sVector(nx, 0.0));
+                            for (std::size_t k = 0; k < m; ++k) r[k][t * m + k] = 1.0;
+                            S[tears[t]] = r;
+                        }
+                        auto vars = [&](const std::string& nm) {
+                            const auto& s = streams_.at(nm);
+                            sVector v(m);
+                            for (std::size_t i = 0; i < nc; ++i)
+                                v[i] = s.F * (i < s.z.size() ? s.z[i] : 0.0);
+                            v[nc] = s.T; v[nc + 1] = s.P;
+                            return v;
+                        };
+                        auto setVars = [&](const std::string& nm, const sVector& v) {
+                            auto& s = streams_.at(nm);
+                            scalar F = 0.0;
+                            for (std::size_t i = 0; i < nc; ++i) F += v[i];
+                            s.F = F;
+                            for (std::size_t i = 0; i < nc; ++i) s.z[i] = (F > 0.0) ? v[i] / F : 0.0;
+                            s.T = v[nc]; s.P = v[nc + 1];
+                        };
+                        auto nonzero = [&](const sVector& r) {
+                            for (scalar a : r) if (a != 0.0) return true;
+                            return false;
+                        };
+                        energyWires_.clear();
+                        analytic::clearChainViews();
+                        analytic::setChainRecording(true);
+                        int unitIdx = 0;
+                        for (const auto& udict : units)
+                        {
+                            const std::string uname = udict->lookupWord("name");
+                            auto wires = resolveEnergyInputs(udict, units, unitKpis_);
+                            if (!wires.empty())
+                                throw std::runtime_error("unit '" + uname + "' takes an energy wire");
+                            for (auto& w : wires) energyWires_.push_back(std::move(w));
+                            std::vector<std::string> ins, outs;
+                            if (udict->found("inputs")) ins = udict->lookupWordList("inputs");
+                            else if (udict->found("in")) ins.push_back(udict->lookupWord("in"));
+                            if (udict->found("outputs")) outs = udict->lookupWordList("outputs");
+                            auto runOne = [&]() {
+                                runUnit(udict, streams_, unitKpis_, unitKpiUnits_, unitResiduals_, unitProfiles_, unitParts_, unitClosures_, unitJacobianAudits_,
+                                        declaredInteriors_,
+                                        thermoFor(uname, udict, thermo),
+                                        solverDict_, reactionsDict_, dryingKineticsDict_, crystallisationDict_,
+                                        sizeGridDict_, verbosity, unitIdx, /*quiet=*/true,
+                                        companionsOf(uname));
+                            };
+                            analytic::clearChainViews();
+                            runOne();
+                            std::vector<std::string> outsPresent;
+                            for (const auto& o : outs) if (streams_.count(o)) outsPresent.push_back(o);
+                            std::vector<std::string> live;     // inputs that move with x
+                            for (const auto& i : ins)
+                            {
+                                auto it = S.find(i);
+                                if (it == S.end()) continue;
+                                bool any = false;
+                                for (const auto& r : it->second) if (nonzero(r)) any = true;
+                                if (any) live.push_back(i);
+                            }
+                            std::map<std::string, Rows> Snew;
+                            for (const auto& o : outsPresent) Snew[o] = Rows(m, sVector(nx, 0.0));
+                            if (live.empty())
+                            {
+                                for (const auto& o : outsPresent) S[o] = Snew[o];
+                                ++unitIdx; continue;
+                            }
+                            std::shared_ptr<const analytic::ChainView> view;
+                            std::string why = "no analytic view";
+                            {
+                                const auto& cv = analytic::chainViews();
+                                auto it = cv.find(uname);
+                                if (it != cv.end() && it->second)
+                                {
+                                    if (!it->second->available) why = it->second->why;
+                                    else
+                                    {
+                                        const auto& v0 = *it->second;
+                                        auto vb = std::make_shared<analytic::ChainView>(v0);
+                                        if (vb->inStreams.size() == 1 && vb->inStreams[0].empty() && ins.size() == 1)
+                                            vb->inStreams[0] = ins[0];
+                                        const auto& v = *vb;
+                                        bool covers = (v.nComp == nc);
+                                        for (const auto& o : outsPresent)
+                                            if (std::find(v.outStreams.begin(), v.outStreams.end(), o) == v.outStreams.end()) covers = false;
+                                        for (const auto& i : live)
+                                            if (std::find(v.inStreams.begin(), v.inStreams.end(), i) == v.inStreams.end()) covers = false;
+                                        if (covers) view = vb; else why = "the view does not cover this unit's streams";
+                                    }
+                                }
+                            }
+                            //  ONE BLOCK d outlet / d inlet, by name; the
+                            //  accumulation is the same whatever made it.
+                            auto accumulate = [&](const analytic::ChainView& v)
+                            {
+                                for (std::size_t ko = 0; ko < v.outStreams.size(); ++ko)
+                                {
+                                    auto sn = Snew.find(v.outStreams[ko]);
+                                    if (sn == Snew.end()) continue;
+                                    for (std::size_t a = 0; a < m; ++a)
+                                        for (std::size_t ki = 0; ki < v.inStreams.size(); ++ki)
+                                        {
+                                            auto si = S.find(v.inStreams[ki]);
+                                            if (si == S.end()) continue;
+                                            for (std::size_t b = 0; b < m; ++b)
+                                            {
+                                                const scalar l = v.L[ko * m + a][ki * m + b];
+                                                if (l == 0.0) continue;
+                                                for (std::size_t j = 0; j < nx; ++j)
+                                                    sn->second[a][j] += l * si->second[b][j];
+                                            }
+                                        }
+                                }
+                            };
+                            //  DIFFERENCED ALONE: one unit solve per perturbed inlet
+                            //  variable that moves with x (two: central).  The block
+                            //  holds only the perturbed columns (`perturbed`).
+                            std::vector<std::vector<char>> perturbed;
+                            auto differenceAlone = [&]()
+                            {
+                                auto d = std::make_shared<analytic::ChainView>();
+                                d->available = true; d->nComp = nc;
+                                d->regime = "differenced alone";
+                                d->inStreams = live; d->outStreams = outsPresent;
+                                d->L.assign(outsPresent.size() * m, sVector(live.size() * m, 0.0));
+                                perturbed.assign(live.size(), std::vector<char>(m, 0));
+                                const auto base = streams_;
+                                analytic::setChainRecording(false);   // no view is wanted of a probe
+                                for (std::size_t ki = 0; ki < live.size(); ++ki)
+                                {
+                                    const std::string& i = live[ki];
+                                    const sVector v0 = vars(i);
+                                    scalar Ftot = 0.0;
+                                    for (std::size_t q = 0; q < nc; ++q) Ftot += v0[q];
+                                    for (std::size_t b = 0; b < m; ++b)
+                                    {
+                                        if (!nonzero(S[i][b])) continue;
+                                        const scalar typ = (b < nc) ? std::max(Ftot, 1.0e-12)
+                                                                    : std::max(std::abs(v0[b]), 1.0);
+                                        const scalar h = 1.0e-5 * typ;
+                                        const bool oneSided = (b < nc) && (v0[b] - h < 0.0);
+                                        sVector vp = v0, vm = v0;
+                                        vp[b] += h; if (!oneSided) vm[b] -= h;
+                                        setVars(i, vp); runOne();
+                                        std::vector<sVector> op;
+                                        for (const auto& o : outsPresent) op.push_back(vars(o));
+                                        streams_ = base;
+                                        std::vector<sVector> om;
+                                        if (oneSided) { for (const auto& o : outsPresent) om.push_back(vars(o)); }
+                                        else
+                                        {
+                                            setVars(i, vm); runOne();
+                                            for (const auto& o : outsPresent) om.push_back(vars(o));
+                                            streams_ = base;
+                                        }
+                                        const scalar den = oneSided ? h : 2.0 * h;
+                                        for (std::size_t q = 0; q < outsPresent.size(); ++q)
+                                            for (std::size_t a = 0; a < m; ++a)
+                                                d->L[q * m + a][ki * m + b] = (op[q][a] - om[q][a]) / den;
+                                        perturbed[ki][b] = 1;
+                                    }
+                                }
+                                analytic::setChainRecording(true);
+                                return d;
+                            };
+                            if (view)
+                            {
+                                if (chainAnnounced.insert(uname).second)
+                                    std::cout << "  [recycle] chain Jacobian: unit '" << uname
+                                              << "' by its analytic view (" << view->regime << ")\n";
+                                //  THE BLOCK AUDIT (`chain`, first Jacobian only): the
+                                //  view against the same unit differenced alone, the
+                                //  largest |L_view - L_fd| over the perturbed columns,
+                                //  relative to the row's largest |L_fd|.  A number,
+                                //  never a refusal.
+                                if (auditBlocks)
+                                {
+                                    const auto d = differenceAlone();
+                                    scalar mis = 0.0; std::string where;
+                                    for (std::size_t q = 0; q < outsPresent.size(); ++q)
+                                    {
+                                        const auto ko = static_cast<std::size_t>(std::find(view->outStreams.begin(),
+                                            view->outStreams.end(), outsPresent[q]) - view->outStreams.begin());
+                                        for (std::size_t a = 0; a < m; ++a)
+                                        {
+                                            scalar rowMax = 0.0;
+                                            for (std::size_t c = 0; c < d->L[q * m + a].size(); ++c)
+                                                rowMax = std::max(rowMax, std::abs(d->L[q * m + a][c]));
+                                            for (std::size_t ki = 0; ki < live.size(); ++ki)
+                                            {
+                                                const auto kv = static_cast<std::size_t>(std::find(view->inStreams.begin(),
+                                                    view->inStreams.end(), live[ki]) - view->inStreams.begin());
+                                                for (std::size_t b = 0; b < m; ++b)
+                                                {
+                                                    if (!perturbed[ki][b]) continue;
+                                                    const scalar lv = view->L[ko * m + a][kv * m + b];
+                                                    const scalar lf = d->L[q * m + a][ki * m + b];
+                                                    const scalar e = rowMax > 0.0 ? std::abs(lv - lf) / rowMax   // relative to the row's largest entry
+                                                                                  : std::abs(lv - lf);          // an all-zero row has no scale: absolute
+                                                    if (std::abs(lv - lf) > 0.0 && e > mis)
+                                                    {
+                                                        mis = e;
+                                                        where = "d " + outsPresent[q] + "[" + std::to_string(a) + "] / d "
+                                                              + live[ki] + "[" + std::to_string(b) + "]: view "
+                                                              + std::to_string(lv) + ", differenced " + std::to_string(lf);
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                    std::cout << "  [recycle] chain audit: unit '" << uname
+                                              << "' view vs differenced alone, max relative mismatch "
+                                              << std::scientific << std::setprecision(3) << mis
+                                              << std::defaultfloat << (where.empty() ? "" : " (" + where + ")") << "\n";
+                                }
+                                accumulate(*view);
+                            }
+                            else
+                            {
+                                const auto d = differenceAlone();
+                                std::size_t cols = 0;
+                                for (const auto& pk : perturbed) for (char c : pk) cols += c;
+                                accumulate(*d);
+                                if (chainAnnounced.insert(uname).second)
+                                    std::cout << "  [recycle] chain Jacobian: unit '" << uname
+                                              << "' differenced ALONE (" << why << "): "
+                                              << cols << " perturbed inlet variable(s) per Jacobian\n";
+                            }
+                            for (const auto& o : outsPresent) S[o] = Snew[o];
+                            ++unitIdx;
+                        }
+                        analytic::setChainRecording(false);
+                        J.assign(nx, sVector(nx, 0.0));
+                        for (std::size_t t = 0; t < tears.size(); ++t)
+                        {
+                            auto it = S.find(tears[t]);
+                            if (it == S.end()) throw std::runtime_error("tear '" + tears[t] + "' is produced by no unit");
+                            for (std::size_t k = 0; k < m; ++k)
+                            {
+                                const std::size_t r = t * m + k;
+                                for (std::size_t j = 0; j < nx; ++j)
+                                    J[r][j] = (it->second[k][j] - (r == j ? 1.0 : 0.0)) / scale[r];
+                            }
+                        }
+                        for (std::size_t i = 0; i < frozen.size(); ++i)
+                            if (frozen[i])
+                            {
+                                for (std::size_t j = 0; j < nx; ++j) { J[i][j] = 0.0; J[j][i] = 0.0; }
+                                J[i][i] = 1.0 / scale[i];
+                            }
+                        return;
+                    }
+                    catch (const InfeasibleTrial& e) { refusal = e.what(); }
+                    catch (const std::exception& e) { refusal = e.what(); }
+                    analytic::setChainRecording(false);
+                    //  REFUSED: the whole-loop central differences of this step,
+                    //  announced (never a silent switch).
+                    std::cout << "  [recycle] chain Jacobian refused (" << refusal
+                              << "): this step uses whole-loop finite differences\n";
+                    J.assign(nx, sVector(nx, 0.0));
+                    for (std::size_t j = 0; j < nx; ++j)
+                    {
+                        const scalar h = 1.0e-6 * std::max(std::abs(xin[j]), scale[j]);
+                        sVector xp = xin, xm = xin;
+                        xp[j] += h; xm[j] = std::max(xin[j] - h, 0.0);
+                        const sVector rp = residual(xp), rm = residual(xm);
+                        for (std::size_t i = 0; i < nx; ++i)
+                            J[i][j] = (rp[i] - rm[i]) / (xp[j] - xm[j]);
+                    }
+                };
+            }
             ndo.onIter = [&](const solver::NDTrace& tr) {
                 //  alpha = the backtracking factor newtonND applied to the
                 //  step taken FROM this iterate (1 = the full Newton step).
@@ -4255,6 +4594,7 @@ int Flowsheet::solve(const DictPtr& dict,
                                tr.normF, imb.mass, imb.energy,
                                false, streams_, tears, topology_);
             };
+            g_unitSolves.clear();
             solver::NDResult res;
             try { res = solver::newtonND(residual, x0, ndo); }
             catch (const InfeasibleTrial& e0)
@@ -4307,6 +4647,22 @@ int Flowsheet::solve(const DictPtr& dict,
             else
                 std::cout << "WARNING: recycle Newton did NOT converge in " << maxOuter
                           << " iterations (last |r|2 = " << std::scientific << res.residual << ").\n";
+            if (recJacDeclared)
+            {
+                std::size_t tot = 0;
+                for (const auto& kv : g_unitSolves) tot += kv.second;
+                std::cout << "  [recycle] recycleJacobian " << recJac << ": " << tot
+                          << " unit solves in the Newton, " << res.jacobianEvals
+                          << " residual evaluations in its Jacobians; by unit:";
+                for (const auto& kv : g_unitSolves)
+                    std::cout << " " << kv.first << "=" << kv.second;
+                std::cout << "\n";
+                if (recJac == "chain")
+                    std::cout << "  [recycle] chain audit: the whole tear Jacobian against the"
+                                 " whole-loop finite differences at iteration 0, max relative"
+                                 " mismatch " << std::scientific << std::setprecision(3)
+                              << res.analyticMismatch << std::defaultfloat << "\n";
+            }
             if (!res.converged)
             {
                 try

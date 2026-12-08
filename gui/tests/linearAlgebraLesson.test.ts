@@ -205,10 +205,10 @@ describe("every file:line the lesson cites lands on what it claims", () => {
     "BlockTridiagonal.H:46": ["src/solver/BlockTridiagonal.H", 46, undefined, "factors it in O(N nv^3) where dense Gauss is O((N nv)^3)"],
     "BlockTridiagonal.H:49-51": ["src/solver/BlockTridiagonal.H", 49, 51, /Partial pivoting is applied INSIDE each pivot block[\s\S]*no pivoting ACROSS blocks/],
     "ActiveSetQP.H:39": ["src/solver/ActiveSetQP.H", 39, undefined, "with B symmetric positive definite"],
-    "SQP.cpp:866": ["src/solver/SQP.cpp", 866, undefined, "B[i][i] = 1.0;   // B0 = I"],
-    "SQP.cpp:1678": ["src/solver/SQP.cpp", 1678, undefined, "BFGS skipped"],
+    "SQP.cpp:896": ["src/solver/SQP.cpp", 896, undefined, "B[i][i] = 1.0;   // B0 = I"],
+    "SQP.cpp:1708": ["src/solver/SQP.cpp", 1708, undefined, "BFGS skipped"],
     "StabilityTest.H:39-43": ["src/solver/StabilityTest.H", 39, 43, /Is there another composition y at which the chemical potential[\s\S]*lies strictly below the tangent plane[\s\S]*If yes \(TPD < 0\)/],
-    "StabilityTest.cpp:65-69": ["src/solver/StabilityTest.cpp", 65, 69, /scalar tm = 1\.0;[\s\S]*tm \+= Yi \* \(std::log\(Yi\) \+ lnGamma\[i\] - h\[i\] - 1\.0\)/],
+    "StabilityTest.cpp:71-75": ["src/solver/StabilityTest.cpp", 71, 75, /scalar tm = 1\.0;[\s\S]*tm \+= Yi \* \(std::log\(Yi\) \+ lnGamma\[i\] - h\[i\] - 1\.0\)/],
   };
   const all = `${prose}\n${readFileSync(new URL("../src/ui/methods/linearAlgebraLesson.ts", import.meta.url), "utf-8")}`;
   const cited = new Set([...all.matchAll(/\b((?:NewtonND|Rosenbrock23|LU|SQP|StabilityTest)\.cpp|(?:BlockTridiagonal|ActiveSetQP|StabilityTest)\.H):(\d+)(?:-(\d+))?/g)]
