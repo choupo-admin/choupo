@@ -66,6 +66,7 @@ Description
 #include <atomic>
 #include <cstddef>
 #include <functional>
+#include <iosfwd>
 #include <vector>
 
 namespace Choupo::columnMurphree {
@@ -95,6 +96,12 @@ void applyMap(std::vector<sVector>& y, scalar E, std::size_t jTop);
 //  probes: [0] stage-vapour sweeps (all stages' K once), [1] rowsGivenY calls.
 void jacobian(const ChainProblem& p, const sVector& u, std::vector<sVector>& J,
               std::atomic<long>* sweeps = nullptr);
+
+//- A DIAGNOSTIC (CHOUPO_MURPHREE_AUDIT=1): the dense central differences of the composite
+//  F(u) = H(u, M(y*(u))) at u, and the worst departure of J from it for each row variable,
+//  printed with its stage and column.  Costs one dense Jacobian; nothing reads it back.
+void auditWorst(const ChainProblem& p, const sVector& u, const std::vector<sVector>& J,
+                std::ostream& os);
 
 } // namespace Choupo::columnMurphree
 

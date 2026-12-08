@@ -38,6 +38,7 @@ Description
 #include <cmath>
 #include <exception>
 #include <limits>
+#include <ostream>
 #include <stdexcept>
 #include <string>
 
@@ -206,8 +207,14 @@ void jacobian(const ChainProblem& p, const sVector& u, std::vector<sVector>& J,
             sVector den(N, 0.0);
             for (std::size_t l = c; l < N; l += 3)
             {
+                //  a fraction is not probed across zero: the vapour's pricing clamps a negative
+                //  entry (ThermoPackage.cpp, kSimplexFloor), so its slope breaks there (measured
+                //  on column14: a central probe through y = 0 gave the energy row's entry 7.9
+                //  against the dense 48).  A probe that would cross stays on v's own side.
                 const scalar v = y0[l][i], h = p.h0 * std::max(std::abs(v), 1.0);
-                ya[l][i] = v + h;  yb[l][i] = v - h;  den[l] = ya[l][i] - yb[l][i];
+                const bool fwd = v >= 0.0 && v - h < 0.0, bwd = v < 0.0 && v + h >= 0.0;
+                ya[l][i] = bwd ? v : v + h;  yb[l][i] = fwd ? v : v - h;
+                den[l] = ya[l][i] - yb[l][i];
             }
             const sVector Fa = p.rowsGivenY(u, ya);  bump(sweeps, 1);
             const sVector Fb = p.rowsGivenY(u, yb);  bump(sweeps, 1);
@@ -264,6 +271,60 @@ void jacobian(const ChainProblem& p, const sVector& u, std::vector<sVector>& J,
                 }
             }
         }
+}
+
+void auditWorst(const ChainProblem& p, const sVector& u, const std::vector<sVector>& J, std::ostream& os)
+{
+    const std::size_t N = p.N, bs = p.bs, NU = N * bs;
+    auto F = [&](const sVector& w) {
+        std::vector<sVector> y(N);
+        for (std::size_t k = 0; k < N; ++k) y[k] = p.yStarStage(w, k);
+        applyMap(y, p.E, p.jTop);
+        return p.rowsGivenY(w, y);
+    };
+    std::vector<sVector> Jd(NU, sVector(NU, 0.0));
+    sVector w = u;
+    for (std::size_t c = 0; c < NU; ++c)
+    {
+        const scalar v = u[c], h = stepOf(p, c, v);
+        scalar a, b;  sidePair(v, h, sideOf(p, c, v, h), a, b);
+        w[c] = a;  const sVector Fa = F(w);
+        w[c] = b;  const sVector Fb = F(w);
+        w[c] = v;
+        for (std::size_t r = 0; r < NU; ++r) Jd[r][c] = (Fa[r] - Fb[r]) / (a - b);
+    }
+    struct Worst { scalar mis = 0; std::size_t r = 0, c = 0; scalar jc = 0, jd = 0, rowMax = 0; };
+    std::vector<Worst> byRowVar(bs);
+    for (std::size_t r = 0; r < NU; ++r)
+    {
+        scalar rowMax = 0.0;
+        for (std::size_t c = 0; c < NU; ++c) rowMax = std::max(rowMax, std::abs(Jd[r][c]));
+        if (!(rowMax > 0.0)) continue;
+        for (std::size_t c = 0; c < NU; ++c)
+        {
+            const scalar m = std::abs(J[r][c] - Jd[r][c]) / rowMax;
+            Worst& W = byRowVar[r % bs];
+            if (m > W.mis) W = {m, r, c, J[r][c], Jd[r][c], rowMax};
+        }
+    }
+    for (std::size_t q = 0; q < bs; ++q)
+    {
+        const Worst& W = byRowVar[q];
+        for (scalar f : {1.0e-2, 1.0, 1.0e2, 1.0e4})
+        {
+            const std::size_t c = W.c;
+            const scalar v = u[c], h = f * stepOf(p, c, v);
+            scalar a, b;  sidePair(v, h, sideOf(p, c, v, h), a, b);
+            w[c] = a;  const sVector Fa = F(w);
+            w[c] = b;  const sVector Fb = F(w);
+            w[c] = v;
+            os << "  [murphree audit]   step x" << f << " (u " << v << ", h " << h << "): dense "
+               << (Fa[W.r] - Fb[W.r]) / (a - b) << "\n";
+        }
+        os << "  [murphree audit] row var " << q << ": worst " << W.mis << " at row stage " << W.r / bs + 1
+           << " col stage " << W.c / bs + 1 << " var " << W.c % bs << ": chain " << W.jc << " dense " << W.jd
+           << " rowMax " << W.rowMax << "\n";
+    }
 }
 
 } // namespace Choupo::columnMurphree

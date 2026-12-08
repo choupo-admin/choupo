@@ -3697,6 +3697,9 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                 murphreeChainF.h0 = optsF.fdStep;  murphreeChainF.typX = &optsF.typX;
                 murphreeChainF.lower = &optsF.lower;  murphreeChainF.upper = &optsF.upper;
                 columnMurphree::jacobian(murphreeChainF, ww, J, murphreeSweepsF);
+                static std::atomic<int> auditedF{0};
+                if (std::getenv("CHOUPO_MURPHREE_AUDIT") && auditedF.fetch_add(1) == 0)
+                    columnMurphree::auditWorst(murphreeChainF, ww, J, std::cout);
             };
         }
         if (lnQClosed)
