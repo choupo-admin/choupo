@@ -12,7 +12,7 @@
 
 ---
 
-## 1. Why an index, when 277 records already exist
+## 1. Why an index, when 278 records already exist
 
 The decisions were recorded.  What did not exist was any way to ask **"has
 this been decided, and where?"** — and that question is the whole reason the
@@ -27,7 +27,7 @@ Three concrete costs, all observed:
 - `project-philosophy.md` §5 lists eleven CLOSED decisions and, until this
   file, could not point at the argument for any of them (correspondence C5,
   recorded UNVERIFIABLE).
-- Of 277 design records, **197 state a rejected alternative and 80 do not** —
+- Of 278 design records, **198 state a rejected alternative and 80 do not** —
   so for two in five, the reasoning that would prevent re-litigation is
   absent, and nothing said so.
 
@@ -379,6 +379,7 @@ is this index failing its own purpose; they move below with their rulings.
 | [`property-layout-review-plan.md`](../design/property-layout-review-plan.md) | PLAN | no | **OPEN -- PLAN 2026-11-14 (C398), rewritten to the ruling's order of slices; no slice started; water's vapour-pressure flip recorded as a separate campaign.** -- the review of the whole tree against the ruled property layout as an inventory of nine classes with today's counts and the script that takes each (696 component records by block, 74 misplaced provenance entries; pair records with no duplicate spellings and no self pairs; 33 assets; 600 case dictionaries, 5 sector dictionaries, 8 unit fragments; unit blocks holding property values in about 40 cases; 80 ratchet sites and eight literal defaults whose tags appear in up to 32, 26 and 13 cases' goldens; 100 reaction files with 245 stoichiometries; old-layout words in 17 guide, docs and app files; 227 docs examples) (a tenth class added by the third head: the definitions below the case that become named packages) and slices in order, the named-package reader and its migration first, the numbers each moves and the validation each needs (water's vapour pressure and the literal defaults are the two that move goldens) |
 | [`c603-fullmesh-subcooled-reflux.md`](../design/c603-fullmesh-subcooled-reflux.md) | DESIGN | yes | **2026-12-08, C603 BUILT (lote 14)** -- the subcooled reflux inside stage 1's energy row of the full MESH (no phi loop), the condenser split, the CMO seed at R(1+phi0), the Murphree chain-rule Jacobian; revised after the independent review below (ten items, a table at its head). |
 | [`c603-review.md`](../design/c603-review.md) | REVIEW | yes | **2026-12-08, the independent review of C603** -- the reboiler duty cannot test the column model (both models share the overall balance), the feed-state budget recomputed (about 350 kW), the duty a comparison not an anchor, the seed route through the CMO pre-solve; every must-change taken. |
+| [`c655-certificate-by-default.md`](../design/c655-certificate-by-default.md) | DESIGN | yes | **2026-12-08, C655 DECIDED** -- the liquid stability certificate runs by default in the flash core (LL, VLLE) on one band with the flash (eps = -tmTol = 1e-3), on the liquid phase's own model and the present components; PROVEN / UNDECIDED / NOT CERTIFIABLE publish, UNSTABLE refuses (1a) or restarts from the certificate's point (1b); inner loops (column, extractor, scans) left as they are; slice 0 measured at most 6461 boxes, ~0.05 s on 12 shipped cases. Rejected: certifying every LL call (column31 +111 s, a non-smooth outer map); a second band for the proof. |
 
 ### Historical
 
@@ -431,7 +432,7 @@ is not an argument.
 
 ## 5. What this index shows that no individual record could
 
-**80 of 277 records state no rejected alternative.**  For a FORUM or a STUDY
+**80 of 278 records state no rejected alternative.**  For a FORUM or a STUDY
 that is often fine.  For an ADR it means the decision is recorded without the
 argument that would prevent it being reopened — and reopening settled
 questions is the specific failure the constitutional layer exists to stop.
