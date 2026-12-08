@@ -47,6 +47,7 @@ License
 #include <limits>
 #include <map>
 #include <optional>
+#include <stdexcept>
 #include <sstream>
 #include <string>
 #include <vector>
