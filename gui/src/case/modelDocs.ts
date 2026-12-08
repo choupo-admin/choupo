@@ -713,6 +713,9 @@ const OUTER_POOL_KEY_DEST: Record<string, string> = {
   search: "sec:mads-search",
   threads: "sec:outer-evaluation-pool",
   evaluationCpuLimit: "sec:outer-evaluation-pool",
+  // C649: `hessianUpdate bfgs | dfp;` of `method sqp` (an options key read by the
+  // same lookup): the DFP/BFGS subsection.
+  hessianUpdate: "sec:sqp-dfp-bfgs",
 };
 
 export function outerPoolKeyTheoryLink(key: string): string | null {

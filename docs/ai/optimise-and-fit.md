@@ -67,6 +67,12 @@ The order, one stop after each (the user reads and decides):
    far the optimum is from the region the plant data cover, and what was NOT
    validated.  Ask the user whether the change is operable.
 
+`method sqp;` updates its Lagrangian Hessian by damped BFGS; `options {
+hessianUpdate dfp; }` swaps in the DFP update (C649, for teaching: same
+Powell damping, announced; `optim16_sqp_dfp_vs_bfgs`, Theory Guide
+`sec:sqp-dfp-bfgs`).  Keep BFGS for real work: it corrects a bad curvature
+estimate faster under the inexact line search.
+
 ## 2. Fit a model to measured data
 
 Choupo's fitting is `fitParameters` (and `kinetics1D`) under `choupoProps`: the
