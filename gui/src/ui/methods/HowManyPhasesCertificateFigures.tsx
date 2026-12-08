@@ -723,7 +723,7 @@ export function flashWhyPieces(live: ReturnType<typeof parseStabilityRoute>): Pi
     bench(<P>
       What the route can hide: where it finds no pair below the feed&apos;s Gibbs energy, the flash falls back to the
       minimisation and prints a NOTE line, &quot;the route from the incipient phase gave no split (...); falling back
-      to the Gibbs minimisation (Nelder-Mead)&quot; (IsothermalFlash.cpp:1040-1043), so the cheaper route never
+      to the Gibbs minimisation (Nelder-Mead)&quot; (IsothermalFlash.cpp:1099-1102), so the cheaper route never
       replaces the other silently. The line `model gibbsMinimisation;` selects the minimisation first, for teaching
       and for a comparison like the one above.
     </P>),
@@ -741,22 +741,22 @@ export const TRICKS_THREE_WAYS: readonly Trick[] = [
     what: "The substitution starts from each component nearly pure (mole fraction 0.99) and from the feed shifted by 0.05 in mole fraction; a caller may add starts.",
     why: "A search needs places to start from: the pure starts reach the phase rich in each component, the shifted feed a weak instability close to the feed.",
     hides: "A dip whose basin holds none of the starts is not seen, and nothing in the result says that none was looked for there.",
-    log: "The probes are counted in the work line \"[stability] second-order tm: N probes, ...\" (text StabilityTest.cpp:525-528, printed at verbosity 3, IsothermalFlash.cpp:1031); the places of the starts are announced in no log line (StabilityTest.cpp:460-476)." },
+    log: "The probes are counted in the work line \"[stability] second-order tm: N probes, ...\" (text StabilityTest.cpp:525-528, printed at verbosity 3, IsothermalFlash.cpp:1090); the places of the starts are announced in no log line (StabilityTest.cpp:460-476)." },
   { name: "The lowest value over every iterate",
     what: "The test keeps the lowest tm met at any step of any start, not the value where the iteration ends.",
     why: "On a symmetric liquid model the iteration passes near the dip and then drifts to the trivial point y = z, where tm is zero (StabilityTest.cpp:90-100).",
     hides: "The composition returned is where tm was lowest on the way, which need not be a stationary point of tm.",
-    log: "\"tm_min = ...  unstable = YES\" in the header of the test (IsothermalFlash.cpp:725-733); whether the point is stationary is announced only by the second-order finish below." },
+    log: "\"tm_min = ...  unstable = YES\" in the header of the test (IsothermalFlash.cpp:784-792); whether the point is stationary is announced only by the second-order finish below." },
   { name: "A threshold, not zero",
     what: "The feed is called unstable when the lowest tm is below -1e-3; between -1e-3 and -1e-8, at a composition more than 1e-3 away from the feed, the result is marginal.",
     why: "Near a critical solution point tm is as small as the roundoff of the arithmetic, and a split below that scale is no split the solver can resolve.",
     hides: "A feed with tm between -1e-3 and 0 is called one liquid unless the marginal band catches it.",
-    log: "\"unstable = MARGINAL (a split is attempted; it decides)\" (IsothermalFlash.cpp:730-731) and \"a published liquid is marginal: ...\" (IsothermalFlash.cpp:433-440); constants StabilityTest.H:167-168 and the rule StabilityTest.cpp:508-516." },
+    log: "\"unstable = MARGINAL (a split is attempted; it decides)\" (IsothermalFlash.cpp:789-790) and \"a published liquid is marginal: ...\" (IsothermalFlash.cpp:492-499); constants StabilityTest.H:167-168 and the rule StabilityTest.cpp:508-516." },
   { name: "What a substitution counts as converged",
     what: "A start stops after 100 passes or when the sum of the changes of the mole numbers falls below 1e-6.",
     why: "The iteration carries no gradient to test, so the size of the step stands in for it.",
     hides: "A small step is not a flat ground: a slow descent can stop on a slope.",
-    log: "The passes appear as \"substitution steps\" in the work line (StabilityTest.cpp:525-528); the call passes 100 and 1e-6 (IsothermalFlash.cpp:720-721; StabilityTest.cpp:128-142)." },
+    log: "The passes appear as \"substitution steps\" in the work line (StabilityTest.cpp:525-528); the call passes 100 and 1e-6 (IsothermalFlash.cpp:779-780; StabilityTest.cpp:128-142)." },
   { name: "Newton with a shifted Hessian",
     what: "The finish takes Newton steps on tm; when the Hessian is not positive definite, a constant is added to its diagonal (raised tenfold from 1e-3) until the step goes down by a set fraction of the predicted fall (1e-4).",
     why: "A pure Newton step on ground that curves downward in some direction can climb; the shifted table is the pretended bowl of the chapter on definiteness.",
