@@ -847,6 +847,32 @@ export const WITNESS_OUTPUTS: readonly WitnessOutput[] = [
     readBy: ["howManyPhases.test.ts"],
     stdout: true,
   },
+  //  The section "One feed judged three ways" (C550 S4): the certificate's verdicts, the
+  //  decanter's second-order line and the two routes' case, read line by line.
+  {
+    caseDir: "tutorials/props/thermo/stability01_ethanol_water",
+    file: "log.choupoProps",
+    readBy: ["howManyPhasesCertificate.test.ts"],
+    stdout: true,
+  },
+  {
+    caseDir: "tutorials/props/thermo/stability02_water_ethanol_benzene",
+    file: "log.choupoProps",
+    readBy: ["howManyPhasesCertificate.test.ts"],
+    stdout: true,
+  },
+  {
+    caseDir: "tutorials/steady/flash/vlle08_ll_local_minimum_witness",
+    file: "log.choupoSolve",
+    readBy: ["howManyPhasesCertificate.test.ts"],
+    stdout: true,
+  },
+  {
+    caseDir: "tutorials/steady/flash/vlle01_waterButanol",
+    file: "log.choupoSolve",
+    readBy: ["howManyPhasesCertificate.test.ts"],
+    stdout: true,
+  },
 ];
 
 /** What `witnessSetup.ts` found for each declared output, keyed by

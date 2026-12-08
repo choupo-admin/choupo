@@ -33,7 +33,15 @@
       phase the test names (Rachford-Rice, successive substitution, the
       equal-activity Newton), the verification of the published pair, and the
       Nelder-Mead minimisation of G from several starts as the announced
-      fall-back (and the whole route under `model gibbsMinimisation;`).
+      fall-back (and the whole route under `model gibbsMinimisation;`);
+    * src/solver/StabilityCertificate.cpp and .H and src/propertyOps/
+      StabilityCertificateOp.cpp (section "One feed judged three ways"): the
+      reduction of the modified distance to the tangent-plane distance by the
+      best scale, the threshold -ln(1 + eps), the two lower bounds of a box
+      (natural interval extension; mean-value form about the centre), the
+      order of the boxes, the budget and the three verdicts.  The numbers of
+      that section are read by the page from the log of the engine's own run
+      of the cases it names, never typed here.
 \*---------------------------------------------------------------------------*/
 
 import type { LessonStep, SymbolGloss } from "./lessonStep.js";
@@ -275,11 +283,67 @@ export const PHASES_STEPS: readonly LessonStep[] = [
   },
   {
     n: 7,
+    title: "One feed judged three ways",
+    body: "The test of the previous section searches: successive substitution from a few starts, "
+      + "each finished by Newton's method on the tangent-plane distance (the second-order finish), "
+      + "returns the lowest value met, and a negative value is a proof of instability.  A value "
+      + "that is not negative proves nothing about the compositions the starts did not reach.  The "
+      + "props operation stabilityCertificate asks the other question: whether "
+      + "\\(\\mathrm{tm}(y) \\ge -\\ln(1+\\varepsilon)\\) at every composition \\(y\\) of the simplex, "
+      + "with \\(\\varepsilon\\) a tolerance the case declares (the default is \\(10^{-4}\\)).  The "
+      + "simplex of \\((y_1, \\dots, y_{n-1})\\) is covered by boxes.  On each box, cut by the "
+      + "simplex, interval arithmetic gives a lower bound of \\(\\mathrm{tm}\\): the larger of the "
+      + "natural interval extension of its expression and the mean-value form about the centre of "
+      + "the box, whose error is of second order in the width where the reduced gradient vanishes, "
+      + "as it does at the feed.  A box whose bound reaches \\(-\\ln(1+\\varepsilon)\\) is cleared.  "
+      + "A box whose centre shows \\(\\mathrm{tm}\\) below the threshold exhibits an unstable "
+      + "composition, and the verdict is UNSTABLE.  Any other box is cut in two along its widest "
+      + "edge.  When every box is cleared the verdict is PROVEN STABLE; when the budget of boxes "
+      + "ends, or a box narrower than \\(10^{-12}\\) stays undecided, it is UNDECIDED.  Every "
+      + "operation is widened one unit in the last place outward, and the logarithm and exponential "
+      + "of the C library are assumed accurate to one unit and widened by two; the verdict holds for "
+      + "the model and the parameters as stored, at the declared \\(T\\) and \\(P\\), and for no real "
+      + "mixture.",
+    formula: String.raw`\mathrm{tm}_\mathrm{eng}(Y) \ge -\varepsilon \ \text{ for every } Y > 0 \quad\iff\quad \mathrm{tm}(y) \ge -\ln(1+\varepsilon) \ \text{ for every } y \text{ on the simplex}`,
+    where: [
+      { sym: "\\mathrm{tm}_\\mathrm{eng}", means: "The modified distance on mole numbers that the "
+        + "engine's test evaluates (the previous section).", unit: "-" },
+      { sym: "Y", means: "The mole numbers of the trial phase, not normalised; Y = S y.", unit: "-" },
+      { sym: "\\varepsilon", means: "The declared tolerance of the certificate, printed with every "
+        + "verdict; 1e-4 unless the case sets another.", unit: "-" },
+      { sym: "\\mathrm{tm}", means: "The tangent-plane distance of the trial composition y "
+        + "(the section on the tangent-plane distance).", unit: "-" },
+      { sym: "y", means: "A trial composition: a point of the simplex.", unit: "-" },
+      { sym: "S", means: "The sum of the mole numbers Y_i, the scale of the trial phase.", unit: "-" },
+      { sym: "g_i", means: "The derivative of tm along y_i on the simplex, "
+        + "ln y_i + ln gamma_i(y) - h_i.", unit: "-" },
+      { sym: "g_{n}", means: "The same derivative along the last component, y_n = 1 - sum of the others.", unit: "-" },
+      { sym: "c", means: "The centre of the box.", unit: "-" },
+      { sym: "c_{i}", means: "The i-th coordinate of the centre of the box.", unit: "-" },
+      { sym: "h_i", means: "The log-activity of component i at the feed, "
+        + "ln(z_i gamma_i(z)) (the previous section).", unit: "-" },
+      { sym: "\\gamma_i", means: "The activity coefficient of component i from the case's model.", unit: "-" },
+    ],
+    derivation: [
+      { step: "At fixed y the modified distance of the previous section is lowest at the scale S = exp[-tm(y)], where it equals 1 - exp[-tm(y)].",
+        eq: String.raw`\min_{S>0}\,\mathrm{tm}_\mathrm{eng}(S\,y) = 1 - \exp\bigl[-\mathrm{tm}(y)\bigr]` },
+      { step: "Requiring that least value to be at least -epsilon turns the condition on every Y into a condition on every y.",
+        eq: String.raw`1 - \exp[-\mathrm{tm}] \ge -\varepsilon \iff \mathrm{tm} \ge -\ln(1+\varepsilon)` },
+      { step: "On the simplex the derivative of tm along y_i, less that along y_n, is g_i - g_n (the Gibbs-Duhem relation removes the derivative of ln gamma).  The mean-value theorem from the centre c of a box, with [g_i] an enclosure of g_i over the box, then bounds tm from below.",
+        eq: String.raw`\mathrm{tm}(y) \ge \mathrm{tm}(c) + \sum_{i<n}\bigl([g_i]-[g_n]\bigr)(y_i-c_i)` },
+    ],
+    note: "The bound of the second step stays valid while the interval widths shrink with the box; the "
+      + "natural extension alone fails to clear boxes near the feed, where tm is zero with a zero "
+      + "gradient, until their width is of the order of epsilon.  The Theory Guide (stability "
+      + "certificate) gives the derivation of both bounds and the measured box counts.",
+  },
+  {
+    n: 8,
     title: "Liquid-liquid flash from the stability test",
     body: "The textbook isothermal flash solves the equal-activity equations for the distribution "
       + "ratios together with the material balance, by successive substitution or Newton's method.  "
       + "The engine's liquid-liquid flash (IsothermalFlash.cpp, phase set LL) orders the work "
-      + "differently.  (1) The stability test of the previous section is applied to the feed, with a "
+      + "differently.  (1) The stability test of the engine is applied to the feed, with a "
       + "second-order finish of each trial; a stable feed is returned as one liquid and nothing else "
       + "is computed.  (2) For an unstable or marginal feed the test has already found a trial "
       + "composition \\(y\\) at which the tangent-plane distance is negative: the incipient "
@@ -361,6 +425,34 @@ export const PHASES_LIMITS: readonly { id: string; title: string; body: string }
       + "that minimises G, and the page reads them from its table.",
   },
   {
+    id: "certificate-model",
+    title: "What a certificate proves",
+    body: "A verdict of the certificate holds for the activity model and the pair parameters as "
+      + "stored, at the declared temperature, and under the stated assumption on the exponential "
+      + "and logarithm of the C library.  It is no statement about the real mixture, about the "
+      + "engine's double-precision evaluation of the activity coefficients inside a flash, or about "
+      + "a unit that contains the liquid.",
+  },
+  {
+    id: "certificate-epsilon",
+    title: "Tolerance of the certificate",
+    body: "PROVEN STABLE means tm >= -epsilon at every composition, with epsilon declared and "
+      + "printed (1e-4 by default); it excludes a further liquid only when its tangent-plane "
+      + "distance is below -epsilon.  A liquid whose distance lies between -epsilon and zero is "
+      + "certified stable, and the marginal band of the engine's test (the section on the engine's "
+      + "test) is a different, narrower statement.",
+  },
+  {
+    id: "certificate-reach",
+    title: "Models and feeds the certificate handles",
+    body: "The interval enclosure exists today for plain NRTL only; any other model, NRTL with "
+      + "ternary terms, or a feed with a zero mole fraction ends in NOT CERTIFIABLE, which the "
+      + "operation reports as an error and not as a verdict on the liquid.  For the case of the "
+      + "decanter of this section the engine's flash prints the certificate of its published "
+      + "liquids only when the option certifyLiquids yes is set, and the shipped case does not "
+      + "set it.",
+  },
+  {
     id: "citation",
     title: "Source of the criterion",
     body: "Michelsen (1982), as cited in the engine's bibliography; the paper was not consulted "
@@ -438,7 +530,7 @@ export const PHASES_QUIZ: readonly QuizQuestion[] = [
       + "feed, stable or unstable; only a value below zero at another composition decides (Tangent-plane distance).",
   },
   {
-    id: "why-minimise", steps: [3, 7],
+    id: "why-minimise", steps: [3, 8],
     q: "Why does the engine's liquid-liquid flash start the equal-activity equations from the incipient phase of the stability test, or from a direct minimisation of G, and never from the feed?",
     options: [
       "An iteration on those equations can converge to the trivial solution, K = 1, with zero residual",
@@ -451,5 +543,64 @@ export const PHASES_QUIZ: readonly QuizQuestion[] = [
       + "an iteration started at the feed can stop there.  The incipient phase of the stability test, "
       + "or the minimum of G in the fall-back, starts the iteration away from it, and Newton's method "
       + "on the equations then refines the pair (Equal activities; Liquid-liquid flash from the stability test).",
+  },
+  {
+    id: "search-vs-proof", steps: [7],
+    q: "A search from four starts finds no composition with a negative tangent-plane distance. What follows for the feed?",
+    options: [
+      "Nothing is proven: a composition that no start reached may still lie below the tangent plane",
+      "The feed is proven stable, because four starts cover the simplex",
+      "The feed is unstable, because the search did not converge",
+      "The feed is stable if the lowest value found is close to zero",
+    ],
+    correct: 0,
+    feedback: "A negative value is a proof of instability; a search that finds none has looked "
+      + "only where it walked.  Only a bound over every composition, as the certificate gives, "
+      + "proves stability (One feed judged three ways).",
+  },
+  {
+    id: "box-split", steps: [7],
+    q: "On one box of the simplex the interval lower bound of tm is -0.098, and the threshold is -ln(1 + 1e-4), about -1e-4. What does the certificate do with that box?",
+    options: [
+      "It declares the feed unstable, since the bound is negative",
+      "It cuts the box in two along its widest edge and bounds each half",
+      "It discards the box, since the bound is far from zero",
+      "It reports the box as unresolved and stops",
+    ],
+    correct: 1,
+    feedback: "A lower bound is a floor under tm, not a value of tm: -0.098 only says that tm "
+      + "cannot be proven above the threshold on this box.  A box is cleared when its bound reaches "
+      + "the threshold, and otherwise it is cut in two; instability needs tm itself below the "
+      + "threshold at a point (One feed judged three ways, worked by hand).",
+  },
+  {
+    id: "exhibit-not-lowest", steps: [7],
+    q: "For one feed the certificate exhibits a composition with tm below -epsilon, while the second-order test of the engine finds a lower tm at another composition. What does the difference mean?",
+    options: [
+      "The certificate is in error, because it must return the lowest value",
+      "The second-order test is in error, because a proof outranks a search",
+      "Nothing is wrong: the certificate stops at the first box centre that proves instability, and the minimum of tm is another question",
+      "The two used different activity models",
+    ],
+    correct: 2,
+    feedback: "UNSTABLE needs one composition with tm below the threshold, and the certificate returns "
+      + "the centre of the first box that shows it; the converged minimum of the second-order test "
+      + "is a different, deeper point of the same surface (One feed judged three ways).",
+  },
+  {
+    id: "why-route", steps: [8],
+    q: "In the liquid-liquid flash of the engine, the Gibbs minimisation by a simplex and the stability-driven route reach the same two liquids. Which difference between them is shown by the measured logs?",
+    options: [
+      "The simplex needs hundreds of evaluations of G and stops on a tolerance of G, while the stability-driven route reaches round-off in two Newton iterations from the incipient phase of the test",
+      "The stability-driven route can enter the trivial pair, which the simplex cannot",
+      "The simplex returns a lower Gibbs energy than the stability-driven route",
+      "The stability-driven route runs no test of the feed",
+    ],
+    correct: 0,
+    feedback: "Both end at the same G and both start away from the feed.  The difference measured is "
+      + "the work: the simplex compares values of G hundreds of times and leaves the activities of "
+      + "the two liquids a few parts in ten thousand apart for the Newton to remove, whereas the "
+      + "route that reuses the incipient phase of the test needs no evaluation of G in its search "
+      + "(Liquid-liquid flash from the stability test).",
   },
 ];
