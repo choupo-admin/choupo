@@ -23239,6 +23239,44 @@ only the inner loop runs once --- the same code, fewer passes.}
 \label{fig:flash-two-loops}
 \end{figure}
 
+\subsection{The nonsmooth vapour--liquid flash equation (\code{model nonsmooth;})}\label{sec:flash-nonsmooth}
+The Rachford--Rice equation $g(\beta)=\sum_i z_i(K_i-1)/[1+\beta(K_i-1)]=0$
+describes a two-phase answer; a subcooled or superheated feed has no root in
+$[0,1]$ and the flash first decides the regime from $g(0)$ and $g(1)$.
+Watson~\cite{WatsonHA2018} (\S4.4, eq.~4.26, p.~116; the median operator,
+pp.~108--109) replaces the pair by ONE equation,
+\begin{equation}
+  \operatorname{mid}\{\beta,\,-g(\beta),\,\beta-1\}=0,
+  \qquad
+  \operatorname{mid}\{a,b,c\}=\max\{\min\{a,b\},\min\{\max\{a,b\},c\}\},
+\end{equation}
+whose root is $\beta=0$ when $g(0)\le0$ (subcooled), $\beta=1$ when
+$g(1)\ge0$ (superheated) and the Rachford--Rice root otherwise.  The
+function $F(\beta)=\operatorname{mid}\{\ldots\}$ is nondecreasing, negative
+for $\beta<0$ and positive for $\beta>1$ (the median clamps $-g$ into
+$[\beta-1,\beta]$), so the root lies in $[0,1]$, where
+$1+\beta(K_i-1)>0$ and $g$ has no pole.  \emph{As implemented}
+(\code{solveNonsmoothVL}, \code{src/unitOperations/flash/IsothermalFlash.cpp}):
+a semismooth Newton, whose generalised derivative is that of the argument the
+median selects ($1$, $-g'$, $1$), kept inside a sign bracket of $F$ on
+$[0,1]$ with a bisection step when the Newton step leaves it; it stops at
+$|F|\le$ \code{tolerance}.  A root at an end of $[0,1]$ is published as the
+single phase, named as the pre-test names it.
+
+\emph{Validity.}  Vapour--liquid only (\code{phaseSet VL;}); the K-value
+outer loop, the incipient-phase test that overturns a single-phase verdict,
+and the supercritical rule are untouched, and the word is refused with a
+reactive package like every \code{model} word.  \emph{Not new physics}: the
+published numbers agree with the default to the flash tolerance.  Measured on
+every shipped non-reactive VL isothermal flash (50 cases) the largest relative
+difference in any stream or KPI entry above $10^{-6}$ in magnitude is
+$3\times10^{-8}$ (enthalpy and net-present-value entries downstream of the
+flash), except two duty entries of order $10^{-2}$ and $10^{-5}$~kW, the
+closure residuals of balances on $4\times10^{5}$ and $10^{2}$~kW enthalpy
+flows; the regime printed is identical in all 50; across a feed swept
+through its bubble and dew points to $10^{-7}$~K neither form failed.
+Source: Watson, H.~A.~J. (2018), PhD thesis, MIT, \S4.4.
+
 \subsection{A two-phase root above every pure critical temperature}\label{sec:flash-above-tc}
 
 Every pure liquid ceases to exist above its own critical temperature, so a
@@ -44180,6 +44218,10 @@ $\Lambda$                   & Wilson binary parameter \\
 \addcontentsline{toc}{section}{Appendix B --- References}
 
 \begin{thebibliography}{99}
+
+\bibitem{WatsonHA2018} Watson, H. A. J., \emph{Robust Simulation and Optimization
+  Methods for Natural Gas Liquefaction Processes}, PhD thesis, Massachusetts
+  Institute of Technology (2018), \S4.4, eq.~4.26.
 
 \bibitem{Westerberg1979} Westerberg, A. W., Hutchison, H. P.,
 Motard, R. L., \& Winter, P., \emph{Process Flowsheeting},
