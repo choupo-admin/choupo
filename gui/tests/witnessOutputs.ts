@@ -112,6 +112,21 @@ export const WITNESS_OUTPUTS: readonly WitnessOutput[] = [
     readBy: ["optimizers.test.ts"],
     stdout: true,
   },
+  //  The quasi-Newton chapter (C641): the engine's own SQP log of the same problem under the
+  //  default BFGS and under `hessianUpdate dfp;`, read for the update named on the method line, the
+  //  [hessian update] paragraph, the iteration table's damping factors and the optimum block.
+  {
+    caseDir: "tutorials/steady/optimisation/optim04_membrane_recovery_scaling",
+    file: "log.choupoSolve",
+    readBy: ["quasiNewtonEngine.test.ts"],
+    stdout: true,
+  },
+  {
+    caseDir: "tutorials/steady/optimisation/optim16_sqp_dfp_vs_bfgs",
+    file: "log.choupoSolve",
+    readBy: ["quasiNewtonEngine.test.ts"],
+    stdout: true,
+  },
   {
     caseDir: "tutorials/props/scan/ternary03_lle_water_ethanol_benzene",
     file: "ternary.csv",

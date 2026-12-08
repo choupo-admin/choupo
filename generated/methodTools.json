@@ -338,6 +338,12 @@
           "href": "/app/?workspace=methods&tool=active-set-qp&path=linear-solves"
         },
         {
+          "tool": "quasi-newton",
+          "label": "Quasi-Newton methods: DFP and BFGS",
+          "why": "How the SQP learns the curvature it never computes: DFP and BFGS from the secant, side by side.",
+          "href": "/app/?workspace=methods&tool=quasi-newton&path=linear-solves"
+        },
+        {
           "tool": "optimizers",
           "label": "Optimisation of a flowsheet",
           "why": "The outer loop that uses that inner problem: SQP with shadow prices beside Nelder-Mead and MADS, on a smooth and a stepped landscape.",
@@ -714,8 +720,8 @@
       ]
     }
   ],
-  "liveTools": 118,
-  "registryTools": 118,
+  "liveTools": 119,
+  "registryTools": 119,
   "tools": [
     {
       "id": "what-is-temperature",
@@ -1953,6 +1959,21 @@
         "assumption"
       ],
       "href": "/app/?workspace=methods&tool=optimizers"
+    },
+    {
+      "id": "quasi-newton",
+      "label": "Quasi-Newton methods: DFP and BFGS",
+      "blurb": "How an optimiser learns curvature from its steps: DFP and BFGS.",
+      "level": "advanced",
+      "discipline": "Flowsheeting & numerics",
+      "teaches": "How an optimiser that is given no curvature learns it from the steps it takes. The chapter goes from a walker in fog, to the secant in one variable, to the secant condition in many, to the two rules that fill in what the condition leaves open: DFP changes the curvature matrix least, BFGS its inverse. A worked example by hand on a quadratic, the learnt bowl after zero, one and two steps, the paths of both rules on Rosenbrock's valley under an exact and an inexact line search, and the engine's own optim04 (BFGS) beside optim16 (DFP) follow. The last section names every device the engine adds to the textbook formula, with the line of the run that announces it.",
+      "origins": [
+        "engine",
+        "page",
+        "reference",
+        "assumption"
+      ],
+      "href": "/app/?workspace=methods&tool=quasi-newton"
     },
     {
       "id": "interior-point",
