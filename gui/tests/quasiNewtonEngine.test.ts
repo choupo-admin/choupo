@@ -39,7 +39,7 @@ License
   paragraph and the header tag appear under DFP only; both runs take the same
   iterations and simulator runs and end at the same optimum, the objective, the
   active multiplier; the option is read, because the damping factor of the
-  second iteration differs between the runs.
+  first update (iteration 1) differs between the runs.
 \*---------------------------------------------------------------------------*/
 
 import { describe, expect, it } from "vitest";
@@ -66,7 +66,7 @@ describe("optim04 beside optim16: the engine's own logs", () => {
     const la = (L: typeof b): number => L.multipliers.find((m) => m.active)!.lambda;
     expect(Math.abs(la(b) - la(d))).toBeLessThan(1e-3);
   });
-  it("the option is read: the damping factor of the second row differs between the runs, in the fourth digit", () => {
+  it("the option is read: the damping factor at iteration 1 differs between the runs", () => {
     expect(b.rows.length).toBeGreaterThanOrEqual(3);
     const tb = b.rows[1]!.theta, td = d.rows[1]!.theta;
     expect(tb).not.toBe(td);

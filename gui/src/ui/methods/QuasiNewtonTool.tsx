@@ -394,7 +394,7 @@ function EngineCard(): JSX.Element {
           {same
             ? `Both runs take ${lb.iterations} iterations and ${lb.simulatorRuns} simulator runs.`
             : "The two runs differ in iterations or simulator runs."}{" "}
-          The damping factor of the second row is {lb.rows[1]?.theta.toFixed(4) ?? "-"} under BFGS and {ld.rows[1]?.theta.toFixed(4) ?? "-"} under DFP:
+          The damping factor at iteration 1, the first update, is {lb.rows[1]?.theta.toFixed(4) ?? "-"} under BFGS and {ld.rows[1]?.theta.toFixed(4) ?? "-"} under DFP:
           the option is read and the pictures differ, and the answer does not.
         </Text>
       )}

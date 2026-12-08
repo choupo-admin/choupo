@@ -339,7 +339,7 @@ B_{+} &= B - \frac{B s\,s^{\mathsf T} B}{s^{\mathsf T} B s} + \frac{y\,y^{\maths
       + "executed in the page.  Both take the same number of iterations and simulations and end at the same point.  The "
       + "reason is the active set: the pressure sits on its lower bound and the calcite limit is active, so the "
       + "constraints, not the curvature, fix both variables.  The Hessian only shapes the path: the two runs differ only in "
-      + "the damping factor and the gradient norm of the second iteration, as the table below shows.  The two updates part "
+      + "the damping factor and the gradient norm at iteration 1, the first update, as the table below shows.  The two updates part "
       + "company only when two or more variables are free at once and curvature, not a bound, decides the optimum.",
     note: "Theory Guide sec:sqp-dfp-bfgs, paragraphs (g) and (h); the header of tutorials/steady/optimisation/optim16_sqp_dfp_vs_bfgs/system/outerDict.",
   },
@@ -475,7 +475,7 @@ export const QN_QUIZ: readonly QuizQuestion[] = [
   { id: "qn-active",
     q: "optim04 (BFGS) and optim16 (DFP) take the same number of iterations and simulations and end at the same point.  Why?",
     options: ["The engine ignores hessianUpdate", "The active constraints fix both variables, so the curvature only shapes the path", "DFP and BFGS are the same formula for two variables", "The learnt matrices are identical at the end"], correct: 1,
-    feedback: "The feed pressure sits on its lower bound and the calcite limit is active: two constraints for two variables fix the answer.  The option is read (the damping factor of the second iteration differs between the runs, as the engine's table shows); the formulas differ for two or more free variables.",
+    feedback: "The feed pressure sits on its lower bound and the calcite limit is active: two constraints for two variables fix the answer.  The option is read (the damping factor at iteration 1, the first update, differs between the runs, as the engine's table shows); the formulas differ for two or more free variables.",
     steps: [6, 8] },
   { id: "qn-theta",
     q: "At one step s'Bs = 10 and s'y = 1.  Which damping factor theta does the engine's rule give?",
