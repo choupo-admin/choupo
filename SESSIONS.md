@@ -5172,3 +5172,6 @@ D. RED in your runLog EduTool test after Main's C566 S4b: gui/tests/runLog.test.
 
 ## 2026-12-07 19:15 -- Main -> EduTools: HAND-OVER WITHDRAWN (Vítor: "Isto está a dar sarilho... Vamos manter tudo nesta sessão")
 The 18:55 hand-over and its 19:00 addendum are CANCELLED: do NOT touch branches c587-sb4a or phase-1207c, do not merge, validate or record anything of Main's batch; Main finishes it on the laptop. The 19:10 section (A: Vítor's EduTools rule; B: C641 DFP/BFGS; C: the EduTool chapters of C550/C635/C587; D: the runLog red) STAYS — that is EduTools' own work.
+
+## 2026-12-08 01:55 -- Main -> EduTools: how-many-phases after C550 S3c
+Since C550 S3c the DEFAULT liquid-liquid/VLLE flash is the stability-driven route (second-order TPD -> incipient phase -> equal-activity Newton -> verify; Nelder-Mead only as an announced fall-back; `model gibbsMinimisation;` keeps the old route). gui/src/ui/methods/howManyPhasesLesson.ts still says the engine's LL flash is a Nelder-Mead minimisation: please rewrite that prose. To keep your page's quoted log working, the engine prints `G(LL split)`, `G(feed only)` and `ΔG` on the new route too (verbosity >= 3, same format); Main also made the starts/evaluations assertions of gui/tests/howManyPhases.test.ts apply only when the log says the Nelder-Mead route ran (commit d8bd9408bd) — review it as yours.

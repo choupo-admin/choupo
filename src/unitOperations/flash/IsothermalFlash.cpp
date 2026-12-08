@@ -1239,6 +1239,16 @@ IsothermalFlash::solveCore(const FlashInput&    in,
                 << ", tm alpha " << chk.tmA << ", tm beta " << chk.tmB << " -> "
                 << (llOk(chk) ? "verified" : "NOT verified (restart follows)")
                 << "\n" << std::defaultfloat;
+            //  G/RT of the pair this route found and of the feed as one
+            //  liquid, in the SAME two lines the Nelder-Mead route prints
+            //  above (one format for the glass box; the how-many-phases
+            //  EduTool quotes them).  bestG is the Gibbs energy of the
+            //  route's own split (llSplit::gibbsOfSplit), not a minimiser's.
+            std::cout << "  G(LL split)  : " << std::scientific
+                      << std::setprecision(6) << bestG  << "\n"
+                      << "  G(feed only) : " << gFeed << "\n"
+                      << "  ΔG = G_LL − G_z: " << (bestG - gFeed) << "\n"
+                      << std::defaultfloat;
         }
         bool restarted = false;
         if (!llOk(chk))

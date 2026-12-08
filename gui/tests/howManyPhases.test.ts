@@ -302,9 +302,18 @@ describe("the engine's log quoted on the page", () => {
     // the printed value is the minimiser's, before the equal-activity Newton
     expect(Math.abs(f.gSplit - (ct.intercept + ct.slope * ENGINE_FEED))).toBeLessThan(1e-5);
     expect(f.gSplit).toBeLessThan(f.gFeed);
-    expect(f.starts).toBeGreaterThanOrEqual(2);
-    expect(f.evaluations).toBeGreaterThan(0);
-    expect(q.some((l) => l.startsWith("LL flash via Gibbs minimisation"))).toBe(true);
+    // Since C550 S3c the default LL route is the stability-driven one
+    // (`model tpdNewton`): it prints the same two G/RT lines but runs no
+    // Nelder-Mead, so starts and evaluations are printed only by the
+    // minimisation route, and are held only when the log says it ran.
+    if (/LL model tpdNewton: stability-driven route/.test(log)) {
+      expect(f.starts).toBeNull();
+      expect(f.evaluations).toBeNull();
+    } else {
+      expect(f.starts).toBeGreaterThanOrEqual(2);
+      expect(f.evaluations).toBeGreaterThan(0);
+      expect(q.some((l) => l.startsWith("LL flash via Gibbs minimisation"))).toBe(true);
+    }
     expect(q.some((l) => l.startsWith("equal-activity Newton: converged"))).toBe(true);
   });
   it("the flash's tm_min (its own form) is the stationary table's, 4 figures", () => {
