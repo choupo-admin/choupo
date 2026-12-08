@@ -523,6 +523,21 @@ static std::string marginalPublishedSentenceFor(
     return m.str();
 }
 
+//  C655 slice 1b: the stability tests of the search with the restart's extra
+//  trial compositions (FlashOptions::extraLiquidTrials, the certificate's
+//  exhibited point).  With none, `base` is returned untouched: the probes of
+//  every test are what they were.  With some they are appended after the
+//  default probes (StabilityStarts::compositions) and the second-order
+//  finish is asked for, so the probe converges to the true minimum.
+static solver::StabilityStarts
+withExtraTrials(const FlashOptions& opts, solver::StabilityStarts base = {})
+{
+    if (opts.extraLiquidTrials.empty()) return base;
+    for (const auto& c : opts.extraLiquidTrials) base.compositions.push_back(c);
+    base.secondOrder = true;
+    return base;
+}
+
 FlashSolution
 IsothermalFlash::solveSearch(const FlashInput&    in,
                              const ThermoPackage& thermo,
@@ -778,7 +793,8 @@ IsothermalFlash::solveSearch(const FlashInput&    in,
         solver::StabilityStarts tpdStarts;
         tpdStarts.secondOrder = opts.llTpdFirst;
         auto stab = solver::michelsenTPD(thermo.phase(phaseAlpha), in.T, in.P,
-                                         in.z, -1.0e-3, 100, 1.0e-6, tpdStarts);
+                                         in.z, -1.0e-3, 100, 1.0e-6,
+                                         withExtraTrials(opts, tpdStarts));
 
         if (opts.verbosity >= 3)
         {
@@ -965,8 +981,10 @@ IsothermalFlash::solveSearch(const FlashInput&    in,
             solver::StabilityResult wsA, wsB;
             if (warm.accepted)
             {
-                wsA = solver::michelsenTPD(thermo.phase(phaseAlpha), in.T, in.P, warm.xA);
-                wsB = solver::michelsenTPD(thermo.phase(phaseAlpha), in.T, in.P, warm.xB);
+                wsA = solver::michelsenTPD(thermo.phase(phaseAlpha), in.T, in.P, warm.xA,
+                    -1.0e-3, 100, 1.0e-6, withExtraTrials(opts));
+                wsB = solver::michelsenTPD(thermo.phase(phaseAlpha), in.T, in.P, warm.xB,
+                    -1.0e-3, 100, 1.0e-6, withExtraTrials(opts));
             }
             if (warm.accepted && !wsA.unstable && !wsB.unstable)
             {
@@ -1265,8 +1283,10 @@ IsothermalFlash::solveSearch(const FlashInput&    in,
                                   + std::log(std::max<scalar>(gB[i], 1.0e-300)));
                 c.res = std::max(c.res, std::abs(d));
             }
-            const auto sa = solver::michelsenTPD(thermo.phase(phaseAlpha), in.T, in.P, xa);
-            const auto sb = solver::michelsenTPD(thermo.phase(phaseAlpha), in.T, in.P, xb);
+            const auto sa = solver::michelsenTPD(thermo.phase(phaseAlpha), in.T, in.P, xa,
+                -1.0e-3, 100, 1.0e-6, withExtraTrials(opts));
+            const auto sb = solver::michelsenTPD(thermo.phase(phaseAlpha), in.T, in.P, xb,
+                -1.0e-3, 100, 1.0e-6, withExtraTrials(opts));
             c.tmA = sa.tmMin; c.uA = sa.unstable;
             c.tmB = sb.tmMin; c.uB = sb.unstable;
             c.mA = sa.marginal && !sa.unstable;
@@ -1686,7 +1706,9 @@ IsothermalFlash::solveSearch(const FlashInput&    in,
         auto subLiquidStable = [&](const sVector& x) -> bool
         {
             const auto st = solver::michelsenTPD(thermo.phase(pAlpha),
-                                                 in.T, in.P, x);
+                                                 in.T, in.P, x,
+                                                 -1.0e-3, 100, 1.0e-6,
+                                                 withExtraTrials(opts));
             if (!st.unstable && st.marginal)
             {
                 const std::string w = marginalPublishedSentenceFor(
@@ -2039,6 +2061,7 @@ IsothermalFlash::solveSearch(const FlashInput&    in,
         {
             solver::StabilityStarts so;
             so.secondOrder = true;
+            so.compositions = opts.extraLiquidTrials;   // C655 1b (empty: unchanged)
             auto tally = [&](const solver::StabilityResult& r)
             {
                 seqTpdSubst  += r.firstOrderIterations;
@@ -2439,7 +2462,9 @@ IsothermalFlash::solveSearch(const FlashInput&    in,
             //  exists, and the answer is NOT converged -- the LL branch's
             //  posture since C123.
             const auto stab = solver::michelsenTPD(thermo.phase(pAlpha),
-                                                   in.T, in.P, in.z);
+                                                   in.T, in.P, in.z,
+                                                   -1.0e-3, 100, 1.0e-6,
+                                                   withExtraTrials(opts));
             const auto gZ = thermo.phase(pAlpha).activityCoefficients(in.T, in.z);
             sVector yInc(n, 0.0);
             scalar sIdeal = 0.0;
@@ -4481,10 +4506,45 @@ IsothermalFlash::solveCore(const FlashInput&    in,
                            const FlashOptions&  opts)
 {
     FlashSolution sol = solveSearch(in, thermo, opts);
-    if (opts.certifyLiquids && opts.phaseSet != PhaseSet::VL)
-        applyLiquidCertificate(sol, thermo, in.T, in.P, opts.verbosity,
-                               opts.certifyLiquidsAnnounced);
-    return sol;
+    if (!(opts.certifyLiquids && opts.phaseSet != PhaseSet::VL)) return sol;
+    //  C655 slice 1b: an UNSTABLE verdict restarts the search from the
+    //  certificate's point, at most twice, then re-certifies.
+    constexpr int maxRounds = 2;
+    int round = 0;
+    FlashOptions o = opts;
+    for (;;)
+    {
+        const bool restartable = round < maxRounds;
+        const LiquidCertificateVerdict v = applyLiquidCertificate(
+            sol, thermo, in.T, in.P, opts.verbosity,
+            opts.certifyLiquidsAnnounced, restartable);
+        if (!(restartable && sol.converged
+              && v.cert.verdict == solver::StabilityVerdict::Unstable
+              && v.cert.point.size() == thermo.n()))
+        {
+            noteRestartInRefusal(sol, round);
+            return sol;
+        }
+        ++round;
+        const FlashSolution before = sol;
+        o.extraLiquidTrials.push_back(v.cert.point);
+        //  The route that consumes trial compositions is the stability-driven
+        //  one, whatever the case declared (announced below).
+        const bool routeChanged = !o.llTpdFirst;
+        o.llTpdFirst = true;
+        sol = solveSearch(in, thermo, o);
+        announceCertificateRestart(sol, v.cert.point, thermo, opts.verbosity, round,
+                                   routeChanged);
+        if (!sol.converged)
+        {
+            //  the restarted search found nothing: refuse the first answer by name
+            sol = before;
+            applyLiquidCertificate(sol, thermo, in.T, in.P, opts.verbosity,
+                                   opts.certifyLiquidsAnnounced, false);
+            noteRestartInRefusal(sol, round);
+            return sol;
+        }
+    }
 }
 
 } // namespace Choupo

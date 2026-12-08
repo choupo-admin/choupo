@@ -207,6 +207,14 @@ struct FlashOptions
     bool             certifyLiquids          = false;
     bool             certifyLiquidsAnnounced = false;
 
+    // C655 slice 1b: the restart.  When the certificate calls the search's
+    // answer UNSTABLE, `solveCore` runs the search again with the exhibited
+    // point (on the FULL component list) here; every stability test of the
+    // search appends these to its probes (StabilityStarts::compositions) and
+    // finishes them by the second-order Newton.  Empty (the default): the
+    // tests are what they were, byte for byte.
+    std::vector<sVector> extraLiquidTrials;
+
     // Optional sink for the per-iteration composition residual |Δx|.
     // The unit-op layer wires this to UnitOperation::recordResidual so
     // the GUI's convergence plot can show the outer-loop history.

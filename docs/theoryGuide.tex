@@ -26087,29 +26087,30 @@ does not depend on pressure; $P$ only names the state.
 \subsubsection*{Measured}
 
 NRTL with the catalogue's pairs at $298.15$~K, budget $200\,000$ boxes
-(\code{test/c550\_stability\_certificate.cpp}; the counts equal those of the
-measurement program \code{test/c550\_interval\_tm\_measure.cpp}):
+(\code{test/c550\_stability\_certificate.cpp}; counts since the bounds of
+C655, described below; the earlier counts, 61 and 1\,741 boxes for the first and
+seventh rows, are kept in that file's comment):
 
 \begin{center}
 \begin{tabular}{llrr}
 \toprule
 feed & $\varepsilon$ & first order alone & centred \\
 \midrule
-ethanol/water $0.5/0.5$ & $10^{-4}$ & $1\,423$ & $61$ \\
- & $10^{-6}$ & $15\,505$ & $85$ \\
- & $10^{-8}$ & $159\,803$ & $109$ \\
-ethanol/benzene $0.5/0.5$ & $10^{-4}$ & $3\,235$ & $89$ \\
- & $10^{-6}$ & $30\,679$ & $141$ \\
- & $10^{-8}$ & undecided & $201$ \\
-water/ethanol/benzene $0.3/0.6/0.1$ & $10^{-4}$ & undecided & $1\,741$ \\
- & $10^{-6}$ & undecided & $2\,511$ \\
- & $10^{-8}$ & undecided & $3\,283$ \\
+ethanol/water $0.5/0.5$ & $10^{-4}$ & $1\,411$ & $57$ \\
+ & $10^{-6}$ & $15\,493$ & $81$ \\
+ & $10^{-8}$ & $159\,791$ & $105$ \\
+ethanol/benzene $0.5/0.5$ & $10^{-4}$ & $3\,199$ & $87$ \\
+ & $10^{-6}$ & $30\,645$ & $139$ \\
+ & $10^{-8}$ & undecided & $199$ \\
+water/ethanol/benzene $0.3/0.6/0.1$ & $10^{-4}$ & undecided & $969$ \\
+ & $10^{-6}$ & undecided & $1\,479$ \\
+ & $10^{-8}$ & undecided & $2\,001$ \\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \noindent The feed water/ethanol/benzene $0.55/0.05/0.40$ is returned
-\code{UNSTABLE} after $104$ boxes at $\yv=(0.90625,\,0.0625,\,0.03125)$ with
+\code{UNSTABLE} after $100$ boxes (104 before C655's bounds) at $\yv=(0.90625,\,0.0625,\,0.03125)$ with
 $\mathrm{tm}\le-1.2530\times10^{-2}$; the same point evaluated in plain
 doubles through \code{NRTL::gamma} gives $\mathrm{tpd}=-1.24524\times10^{-2}$.
 As a tripwire, $384\,333$ random points in $20\,000$ random boxes were
@@ -26193,8 +26194,14 @@ $\varepsilon=10^{-3}=-\mathrm{tmTol}$, so that the proof and the search
 judge on one number.  PROVEN STABLE publishes the answer; UNDECIDED (the box
 budget, $2\times10^{5}$, is spent) publishes it with a NOTE; NOT CERTIFIABLE
 (a model with no interval enclosure, an equation-of-state liquid, a reactive
-package) publishes it and says why; UNSTABLE stops the run, not converged,
-with the composition below the threshold.  The marginal band of the search
+package) publishes it and says why.  UNSTABLE restarts the search: the
+certificate's composition is handed to the stability test as an extra trial
+phase (the \code{StabilityStarts} door, after the default probes), always on
+the stability-driven route (announced when the case declares
+\code{gibbsMinimisation}), and the new answer is certified again; after two
+rounds still UNSTABLE, the run stops, not converged, with the composition
+below the threshold (a genuine third liquid under \code{phaseSet LL} ends
+here, as vlle10 does).  The marginal band of the search
 ($-10^{-3}<\mathrm{tm}<-10^{-8}$) stays the search's announcement: the proof
 does not claim it empty.  \code{certifyLiquids no;} gives the unproven answer
 byte for byte; \code{yes} adds the older per-liquid block.  The certificate is
@@ -26209,22 +26216,71 @@ slice-1a run, every expected row unchanged):
 \hline
 case & verdict at $\varepsilon=10^{-3}$ & boxes \\
 \hline
-extraction01, vlle06, vlle04 (binaries) & PROVEN STABLE & 71, 65, 107 \\
-vlle01 (UNIQUAC) & NOT CERTIFIABLE & -- \\
-column31 (decanter state), vlle03, vlle05 & PROVEN STABLE & 1929, 2191, 2191 \\
-vlle07, vlle09, rcm01 & PROVEN STABLE & 4471, 4713, 4801 \\
-vlle08 (marginal third liquid) & PROVEN STABLE & 5063 \\
+extraction01, vlle06, vlle04 (binaries) & PROVEN STABLE & 65, 55, 103 \\
+vlle01 (UNIQUAC) & PROVEN STABLE (since the UNIQUAC enclosure) & 193 \\
+column31 (decanter state), vlle03, vlle05 & PROVEN STABLE & 1307, 1559, 1559 \\
+vlle07, vlle09, rcm01 & PROVEN STABLE & 2023, 1447, 1415 \\
+vlle08 (marginal third liquid) & PROVEN STABLE & 1997 \\
 \hline
 \end{tabular}
 \end{center}
 vlle08 is PROVEN at $10^{-3}$ although the props operation finds it UNSTABLE
 at its default $10^{-4}$: its third liquid, $\mathrm{tm}=-1.0134\times10^{-4}$,
 lies inside the marginal band, which the flash announces.  The added wall time
-is at most 0.1\,s per run.  At four and five components the default budget
-ends UNDECIDED: water, ethanol, benzene and 1-butanol needed 416\,223 boxes
-(3.05\,s) to be proven, and a five-component single liquid 1\,295\,093 boxes
-(13\,s), so the budget is kept at $2\times10^{5}$ (at most about 2\,s per
-solve) and such flashes publish with a NOTE.
+is at most 0.1\,s per run.  (Box counts are work counters and are never
+pinned; the table gives them after the bounds below.)
+
+\paragraph{Four and five components inside the budget.}
+With the bounds of the C550 certifier, a four-component liquid (water, ethanol,
+benzene, 1-butanol) needed 416\,223 boxes and a five-component one 1\,295\,093,
+both beyond the default budget of $2\times10^{5}$.  Measured before changing
+anything, the boxes went neither to the tangent point (30 of the 416\,223
+contained the published liquid) nor to bisection order, but to three places,
+and three bounds, each rigorous, were changed:
+(i) \emph{the dependent component}: the simplex is parametrised by $n-1$ free
+fractions and the last takes $1-\sum$ of the others, so its interval carries
+the sum of every edge; when the model's last component is under half of the
+feed's largest, the largest is made the dependent one (a permutation of the
+model's order, the point returned in the original order);
+(ii) \emph{a centred form on the faces}: a box touching a face $y_i=0$ fell
+back to the first-order bound; it now takes the mean-value form in the free
+coordinates away from the face, $D(u,v)=D(u,c_v)+\sum_j\partial_jD(u,\xi)(v_j-c_j)$,
+with the face coordinates $u$ kept as intervals, valid whenever the dependent
+fraction is bounded away from zero;
+(iii) \emph{each term whole}: $y\ln y+a\,y$ is enclosed as one convex function
+(its minimum at $y=e^{-1-a}$) instead of two independent ranges, intersected
+with the old enclosure so it is never looser.
+A random tripwire of $4.56\times10^{6}$ points in $2.4\times10^{5}$ boxes
+(two thirds touching a face) found none below its box's bound.  The two cases
+are now proven in 32\,851 boxes (0.43\,s) and 100\,783 boxes (1.4\,s), inside
+the default budget, which is kept; every shipped verdict is unchanged and every
+count fell (stability02's unstable feed: 100 boxes, the same witness).
+
+\paragraph{The restart, on a witness.}
+\code{tutorials/steady/flash/vlle11\_certificate\_restart\_witness} is the
+artificial system of vlle03 at 333.15\,K and 1\,bar with the feed
+44.023/5.683/50.295\,kmol/h and \code{model gibbsMinimisation;}.  The search
+alone (\code{certifyLiquids no;}) publishes a spurious three-phase state whose
+liquid alpha is $1.09\times10^{-4}$ of the feed, at exit 0.  The certificate
+calls that liquid UNSTABLE at $y=(0.125,0.375,0.5)$, $\mathrm{tm}=-2.36\times10^{-2}$;
+the flash restarts from that point on the stability-driven route and publishes
+$V/F=0.2549$, liquid alpha 0.7009 of the feed at (0.6197, 0.0359, 0.3444) and
+liquid beta 0.0442 at (0.0359, 0.6197, 0.3444), proven stable in 1955 boxes.
+Four water/ethanol/benzene VLLE feeds of a random scan whose certificate said
+UNSTABLE still stop after two rounds: each is a genuine third liquid.
+
+\paragraph{UNIQUAC has an enclosure.}
+The UNIQUAC model (Abrams and Prausnitz 1975, as \code{UNIQUAC.H} cites it)
+now encloses $\ln\gamma_i$ on a box, in the ratio form of its point
+evaluation: $R=\sum r_jx_j$, $Q=\sum q_jx_j$ and $(\sum x_jl_j)/R$ are weighted
+means and are intersected with the range of their summands, so the enclosure
+does not widen by repeated occurrence; every ratio is finite at $x_i=0$, so an
+absent component takes its infinite-dilution value.  Checked by sampling:
+about $7\times10^{5}$ points in 24\,000 random boxes of a binary and a ternary
+from the catalogue, every one inside its box's enclosure, and a degenerate box
+equal to the point value within $1.6\times10^{-13}$.  vlle01 (water and
+1-butanol on UNIQUAC) is now PROVEN STABLE in 193 boxes; a UNIQUAC set with a
+non-positive $r$ or $q$ stays NOT CERTIFIABLE, by name.
 
 \paragraph{In the column: \code{certifyLiquids yes;} (C550 S2c, column half).}
 A \code{distillationColumn} accepts the same key in its \code{operation}
