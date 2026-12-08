@@ -901,10 +901,10 @@ def main(argv):
     summary = ", ".join("%s %d/%d" % (a, c[0], c[0] + c[1])
                         for a, c in sorted(counts.items()))
     skipped = [m for _l, rs in results for a, _ok, m in rs
-               if a == "skip-inputs"]
+               if a in ("skip-inputs", "skip-shares")]
     skipnote = ""
     if skipped:
-        skipnote = ("; skipped BY NAME for want of inputs (%d): %s"
+        skipnote = ("; skipped BY NAME for want of inputs or of a published feed split (%d): %s"
                     % (len(skipped), " | ".join(skipped)))
     if REFUSED_BY_DESIGN:
         skipnote += ("; NOT RUN, refused by design (.expect-refusal or .expect-nonconvergence, held by"
