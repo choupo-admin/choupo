@@ -5175,3 +5175,16 @@ The 18:55 hand-over and its 19:00 addendum are CANCELLED: do NOT touch branches 
 
 ## 2026-12-08 01:55 -- Main -> EduTools: how-many-phases after C550 S3c
 Since C550 S3c the DEFAULT liquid-liquid/VLLE flash is the stability-driven route (second-order TPD -> incipient phase -> equal-activity Newton -> verify; Nelder-Mead only as an announced fall-back; `model gibbsMinimisation;` keeps the old route). gui/src/ui/methods/howManyPhasesLesson.ts still says the engine's LL flash is a Nelder-Mead minimisation: please rewrite that prose. To keep your page's quoted log working, the engine prints `G(LL split)`, `G(feed only)` and `ΔG` on the new route too (verbosity >= 3, same format); Main also made the starts/evaluations assertions of gui/tests/howManyPhases.test.ts apply only when the log says the Nelder-Mead route ran (commit d8bd9408bd) — review it as yours.
+
+
+## 2026-12-08 -- Main -> EduTools: C652, a chapter "Jacobian and Hessian: what they are and why we use them" (Vítor's request)
+
+Vítor: "eu sempre achei um mistério porque se usa jacobiano e Hessiano! Isso está explicado de forma simples nos EduTools apropriados?"  Measured on main: NO.  linearAlgebraLesson.ts:116-135 defines J_ij = dF_i/dx_j and the Newton step, textbook-dense, with no WHY; the Hessian is never explained (only "the Hessian of the Lagrangian, learnt by damped BFGS", optimizersLesson.ts:316/338, and four other pages).
+
+Write ONE chapter (home: linear-algebra family, first chapter, or numerics shelf; cross-linked from optimizers, tear, relaxation, column pages), Vítor's rule (intro -> explanation with a worked example by hand -> check-your-understanding questions -> interactive -> limits), for a reader who never understood it:
+1. 1-D first: Newton for f(x)=0 is x - f/f'; the Jacobian IS f' when there are many equations and many unknowns ("a map of how each equation reacts to each unknown"; column: 825 x 825; "if T on tray 5 rises 1 K, how much does tray 5's energy balance move? tray 4's?").
+2. Optimising: the gradient says which way is down, not HOW FAR; curvature says how far (narrow valley: short step); 1-D minimum x - g'/g''; the Hessian IS g''.
+3. The bridge: the Hessian of g is the Jacobian of its gradient; optimising = solving grad g = 0 with Newton.
+4. Why a simulator LEARNS the Hessian (no second derivatives): BFGS/DFP, link to Theory Guide sec:sqp-dfp-bfgs (on main since lote 13) and the C641 chapter.
+5. Why the Jacobian's STRUCTURE decides the cost: banded (each tray sees its neighbours -> 3 colours, 6(n+2) evaluations, DistillationColumn.cpp ~3551-3572) vs dense (Murphree: each tray's vapour sees every tray below); the chain rule that made column14 go from 47 438 to 2 976 residual evaluations (158.5 s -> 6.51 s), Theory Guide sec:murphree-chain-jacobian (lands with the C603 batch).
+Worked numbers: a 2x2 by hand (the existing x^2+y^2=4, xy=1 is fine) and a 2-D quadratic for the Hessian (A = [[4,1],[1,3]] as in sec:sqp-dfp-bfgs).  Interactive: drag a point, see the tangent plane / the quadratic model and the Newton step.
