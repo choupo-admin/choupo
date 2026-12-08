@@ -25431,6 +25431,8 @@ defect — look for what else went with it.
 
 > **C653. SQP SECOND-ORDER CERTIFICATE AT THE FINAL POINT (2026-12-08).**  Vítor: is forcing the matrix positive definite cheating?  Not on the way; but only a second-order check at the end tells a minimum from a saddle.  Status: BACKLOG.tsv.
 
+> **C654. COLUMN RELAXATION MUST CONVERGE ON MT1 (2026-12-08).**  Vítor: "o nosso MINLP é uma porcaria?"  The relaxed NLP stops at its iteration limit (KKT 65-114, cond 1e8): 36 stages vs the paper's 30.  Rank 2, after C603.  Status: BACKLOG.tsv.
+
 > **C650. FULLMESH ANALYTIC JACOBIAN (2026-12-08).**  Vítor's question in the C603 work.  Status: BACKLOG.tsv.
 
 ## 4d. DIAGNOSED AND REVERTED, ready to be redone from this record
