@@ -365,6 +365,7 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
     quiz: PHASES_QUIZ, quizName: "PHASES_QUIZ",
     lesson: PHASES_STEPS, lessonName: "PHASES_STEPS",
     file: "src/ui/methods/HowManyPhasesTool.tsx", tool: HowManyPhasesTool,
+    maxQuestions: { n: 10, why: "C550 S4: the six questions of the page keep their ids; three on the certificate (search against proof, the floor of a box, the certificate's point against the converged minimum) and one on the two routes of the liquid-liquid flash are added" },
   },
   "two-roots": {
     quiz: TWO_ROOTS_QUIZ, quizName: "TWO_ROOTS_QUIZ",
@@ -375,7 +376,7 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
     quiz: OPT_QUIZ_ALL, quizName: "OPT_QUIZ_ALL",
     lesson: OPT_STEPS_ALL, lessonName: "OPT_STEPS_ALL",
     file: "src/ui/methods/OptimizersTool.tsx", tool: OptimizersTool,
-    maxQuestions: { n: 15, why: "C499, C535: the chapter carries two lessons, the three optimisers with their quantitative problems (10 questions) and the Bayesian sections (5), drawn as one list of problems" },
+    maxQuestions: { n: 18, why: "C499, C535, C587: the chapter carries three lessons, the three optimisers with their quantitative problems (10 questions), the Bayesian sections (5) and the closing group on MADS in blocks, the quadratic search and the relaxed stage count (3)" },
   },
   "stiff-chemistry": {
     quiz: SC_QUIZ, quizName: "SC_QUIZ",

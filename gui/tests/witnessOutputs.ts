@@ -112,6 +112,27 @@ export const WITNESS_OUTPUTS: readonly WitnessOutput[] = [
     readBy: ["optimizers.test.ts"],
     stdout: true,
   },
+  //  The closing group of the optimisers lesson (C587): the engine's own log of the quadratic search (optim12) and of the two
+  //  relaxation cases that finish in about a second (optim13, optim15), read for the search lines and counts, the interior-point
+  //  steps, the neighbourhood table and the replay.  optim11 and optim14 are quoted, not run: tens of seconds and minutes.
+  {
+    caseDir: "tutorials/steady/optimisation/optim12_mads_search",
+    file: "log.choupoSolve",
+    readBy: ["optimizersParallel.test.ts"],
+    stdout: true,
+  },
+  {
+    caseDir: "tutorials/steady/optimisation/optim13_column_relaxation_biegler",
+    file: "log.choupoSolve",
+    readBy: ["optimizersParallel.test.ts"],
+    stdout: true,
+  },
+  {
+    caseDir: "tutorials/steady/optimisation/optim15_column_relaxation_optim06_twin",
+    file: "log.choupoSolve",
+    readBy: ["optimizersParallel.test.ts"],
+    stdout: true,
+  },
   //  The quasi-Newton chapter (C641): the engine's own SQP log of the same problem under the
   //  default BFGS and under `hessianUpdate dfp;`, read for the update named on the method line, the
   //  [hessian update] paragraph, the iteration table's damping factors and the optimum block.
@@ -845,6 +866,32 @@ export const WITNESS_OUTPUTS: readonly WitnessOutput[] = [
     caseDir: "tutorials/props/scan/binary04_tangent_plane_water_nbutanol",
     file: "log.choupoProps",
     readBy: ["howManyPhases.test.ts"],
+    stdout: true,
+  },
+  //  The section "One feed judged three ways" (C550 S4): the certificate's verdicts, the
+  //  decanter's second-order line and the two routes' case, read line by line.
+  {
+    caseDir: "tutorials/props/thermo/stability01_ethanol_water",
+    file: "log.choupoProps",
+    readBy: ["howManyPhasesCertificate.test.ts"],
+    stdout: true,
+  },
+  {
+    caseDir: "tutorials/props/thermo/stability02_water_ethanol_benzene",
+    file: "log.choupoProps",
+    readBy: ["howManyPhasesCertificate.test.ts"],
+    stdout: true,
+  },
+  {
+    caseDir: "tutorials/steady/flash/vlle08_ll_local_minimum_witness",
+    file: "log.choupoSolve",
+    readBy: ["howManyPhasesCertificate.test.ts"],
+    stdout: true,
+  },
+  {
+    caseDir: "tutorials/steady/flash/vlle01_waterButanol",
+    file: "log.choupoSolve",
+    readBy: ["howManyPhasesCertificate.test.ts"],
     stdout: true,
   },
 ];
