@@ -36,7 +36,7 @@ stream  sumpLiquid             T                376.712516948      1e-4
 kpi     colLimit               B                0.0138888888889    1e-4
 kpi     colLimit               D                0.0138888888889    1e-4
 kpi     colLimit               Q_condenserCondensing_kW -1325.54511006     1e-4
-kpi     colLimit               Q_condenserSubcooling_kW -1.7950393764e-09  1e-4
+kpi     colLimit               Q_condenserSubcooling_kW -1.7950393764e-09  abs:1e-06
 kpi     colLimit               Q_condenser_kW   -1325.54511007     1e-4
 kpi     colLimit               Q_reboiler_kW    1338.38152216      1e-4
 kpi     colLimit               Q_reboiler_ownEnvelope_kW 1338.38152216      1e-4
@@ -53,7 +53,7 @@ kpi     colLimit               nFeeds           1                  1e-4
 kpi     colLimit               nSideDraws       0                  1e-4
 kpi     colLimit               nStages          8                  1e-4
 kpi     colLimit               refluxInternalToExternal 0.980276981662     1e-4
-kpi     colLimit               refluxSubcooling_K 3.1337776818e-10   1e-4
+kpi     colLimit               refluxSubcooling_K 3.1337776818e-10   abs:1e-06
 kpi     colLimit               stagesUnstable   0                  1e-4
 kpi     colLimit               tpdMin           0                  1e-4
 kpi     colLimit               tpdMinStage      1                  1e-4

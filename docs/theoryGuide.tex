@@ -28788,6 +28788,37 @@ the full MESH returns $L_1 = 1.22222 \times 0.45133 = 0.55163$~kmol/s from
 stage~1: about $0.100$~kmol/s of vapour condenses on the top tray to bring the
 cold reflux to its temperature.
 
+\paragraph{Not all of column14's 1.22 is subcooling.}  It is tempting to read
+$L_1/(R\,D) = 1.2222$ as the cold reflux alone.  It is not.  The same ratio
+is already $0.980277$ on a column whose reflux returns at its bubble point,
+that is, at \emph{zero} subcooling (\file{column34\_subcooled\_reflux\_limit},
+$T_{\text{bub}} - T_R = 3\times10^{-10}$~K).  The reason is that the latent
+heat of the mixture is not the same on every tray, so the vapour that
+condenses on one tray is not exactly replaced by the vapour that boils on the
+next: the molar flows $L_j$ and $V_j$ drift from stage to stage.  That drift
+is the departure from constant molal overflow, and it is precisely what the
+energy rows of the full MESH resolve and what Wang--Henke, which has no energy
+rows, assumes away (its ratio is $1 + \varphi = 1.21855$ on column14, and
+$\varphi$ carries the subcooling only).  So on column14 the full MESH's
+$1.2222$ is the sum of two effects, the subcooling and this variation of the
+latent heat, and only the first is removed by returning the reflux at its
+bubble point.  Compare the numbers: Wang--Henke $1.21855$, full MESH $1.22222$
+(subcooled by 26.40~K), full MESH $0.980277$ (not subcooled, other column).
+The ratio $1$ would be constant molal overflow with a saturated reflux; the
+distance of the last number from $1$ is the latent-heat effect alone.
+
+\paragraph{The limit check: zero subcooling.}  A new term in an energy row is
+trusted when it vanishes where it should.  \file{column34\_subcooled\_reflux\_limit}
+runs one eight-stage column twice in one flowsheet: \code{colSat} with no
+\code{refluxTemperature}, and \code{colLimit} with \code{refluxTemperature}
+set equal to the distillate's bubble point.  The two must be the same column.
+They agree to $10^{-7}$ relative on every output compared (duties, flows,
+temperatures, compositions), \code{refluxSubcooling\_K} is $3\times10^{-10}$~K
+and \code{Q\_condenserSubcooling\_kW} is $-1.8\times10^{-9}$~kW, both zero on
+the scale of a balance that closes to $10^{-6}$~kW.  The gate
+\file{bin/curate/check\_subcooled\_reflux\_limit.py} reads the case's recorded
+golden and fails if either part of that statement breaks.
+
 \paragraph{The condenser duty, split into two parts.}  The condenser removes
 two kinds of heat: it condenses the vapour to a saturated liquid, and it cools
 that liquid down to $T_R$.  The run publishes the two separately, each
