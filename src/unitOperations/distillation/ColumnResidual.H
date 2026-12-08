@@ -103,12 +103,23 @@ scalar reactionEquilibriumRow(const columnState::ColumnEval& ev, scalar Tj, cons
                               scalar s, scalar lnOffset, bool boxed, bool lnXClosed,
                               const char* who);
 
-//  The residual of the CMO MESH at the unknown vector `u`.
+//  The residual of the CMO MESH at the unknown vector `u`.  `yGiven` (C603 S3): the
+//  stages' vapour handed in (already through the Murphree map); the K-values and the map
+//  are then skipped and every row is priced on it.  nullptr: the residual as always.
 sVector residualWith(const columnState::ColumnEval& ev, const sVector& u,
-                     const SplitCtx* sctx, bool lnXClosed = false);
+                     const SplitCtx* sctx, bool lnXClosed = false,
+                     const std::vector<sVector>* yGiven = nullptr);
 
 //  The residual of the full MESH (Naphtali-Sandholm) at the unknown vector `w` (C566 S6b).
+//  `yGiven` as above.
 sVector residualFullWith(const columnState::FullEval& fe, const sVector& w,
-                         const SplitCtx* sctx, bool lnXClosed = false);
+                         const SplitCtx* sctx, bool lnXClosed = false,
+                         const std::vector<sVector>* yGiven = nullptr);
+
+//  C603 S3: stage j's equilibrium vapour y*_j = K_j(T_j, x_j) x_j on its own block of the
+//  unknowns, the stage-local part of the residual (no split context, no Murphree map).
+//  The same calls, in the same order, as the residual's own loop.
+sVector stageVapourStar(const columnState::ColumnEval& ev, const sVector& u, std::size_t j);
+sVector stageVapourStarFull(const columnState::FullEval& fe, const sVector& w, std::size_t j);
 
 } // namespace Choupo::columnResidual
