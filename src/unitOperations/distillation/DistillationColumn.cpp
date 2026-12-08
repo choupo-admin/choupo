@@ -1452,6 +1452,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         reactive, kinetic, extentOf, rxStages, nu, mCatPerStage,
         lnKaAt, rateAt };
     ev.refluxShare = refluxShare;                  // C587 S-B3a1 (nullptr: stage 1)
+    ev.refluxT = spec.hasRefluxT ? &spec.Treflux : nullptr;   // C603 S1 (nullptr: bubble point)
     auto requireFractions = [&](const sVector& xj) { columnResidual::requireFractions(ev, xj); };
     auto stageKOnTrial = [&](scalar Tj, const sVector& xj) -> sVector
     { return columnResidual::stageKOnTrial(ev, Tj, xj); };
@@ -2450,6 +2451,67 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                                   : "; Jacobians built with 3-color finite differences (")
                   << res.jacobianEvals << " residual evaluations total)\n";
 
+    //  C603: THE SUBCOOLED REFLUX'S SEED.  The CMO rows have no energy row and never see T_R:
+    //  solved at the external R they carry about a fifth less rectifying traffic than the
+    //  column the full MESH will find.  So, under `refluxTemperature`, the CMO phase is solved
+    //  AGAIN at the internal reflux R_int = R (1 + phi_0), phi_0 = sensible / latent at the
+    //  first CMO top (the Wang-Henke formula, priced once on this column's surface):
+    //      phi_0 = [hL(y_D, T_bub) - hL(y_D, T_R)] / [hV(y_D, T_1) - hL(y_D, T_bub)].
+    //  CMO + Murphree at R_int is the Wang-Henke system, flows included; the full MESH then
+    //  starts from it and solves the DECLARED R with the reflux at T_R (R is restored below).
+    //  Announced; absent the key nothing here runs.
+    if (spec.hasRefluxT)
+    {
+        std::vector<sVector> xs1(N, sVector(n, 0.0)), ys1(N, sVector(n, 0.0));
+        sVector Ts1(N, 0.0);
+        bool ok = true;
+        scalar phi0 = 0.0, Tbub0 = 0.0;
+        try
+        {
+            for (std::size_t j = 0; j < N; ++j)
+            {
+                unpack(res.x, j, xs1[j], Ts1[j]);
+                const sVector K = stageKOnTrial(Ts1[j], xs1[j]);
+                for (std::size_t i = 0; i < n; ++i) ys1[j][i] = K[i] * xs1[j][i];
+            }
+            if (murphreeMesh) applyMurphree(ys1);
+            sVector yD = ys1[0];
+            { scalar sy0 = 0.0; for (auto v : yD) sy0 += v;
+              if (sy0 > 0.0) for (auto& v : yD) v /= sy0; }
+            Tbub0 = bubbleTWithItsVapour(thermo, yD, P, Ts1[0], 1.0e-12, &ok);
+            if (ok)
+                phi0 = (hs.hL(yD, Tbub0) - hs.hL(yD, spec.Treflux))
+                     / (hs.hV(yD, Ts1[0]) - hs.hL(yD, Tbub0));
+        }
+        catch (const InfeasibleTrial&) { ok = false; }
+        if (ok && std::isfinite(phi0) && phi0 > 0.0)
+        {
+            const scalar Rint = R * (1.0 + phi0);
+            const scalar dRD  = (Rint - R) * D;
+            for (auto& v : L) v += dRD;
+            for (auto& v : V) v += dRD;
+            R = Rint;
+            const std::string note = "column '" + dict->name() + "' (subcooled reflux): the"
+                " constant-molal-overflow phase that seeds the full MESH is solved again at the"
+                " INTERNAL reflux R_int = R (1 + phi_0) = " + std::to_string(spec.R) + " x (1 + "
+                + std::to_string(phi0) + ") = " + std::to_string(Rint) + " (phi_0 = sensible /"
+                " latent at its first top: T_1 " + std::to_string(Ts1[0]) + " K, bubble point "
+                + std::to_string(Tbub0) + " K, reflux " + std::to_string(spec.Treflux) + " K);"
+                " the full MESH then solves the declared R with the reflux at T_R in stage 1's"
+                " energy row.";
+            AdvisoryLog::instance().add("solver", "info", "distillationColumn", note);
+            if (verbosity >= 1) std::cout << "  [subcooled reflux] " << note << "\n";
+            res = cmoPhases(res.x);
+        }
+        else
+        {
+            const std::string note = "column '" + dict->name() + "' (subcooled reflux): phi_0 could"
+                " not be priced at the first CMO top (bubble point or K refused, or the reflux is"
+                " not below its bubble point); the full MESH starts from the CMO at the external R.";
+            AdvisoryLog::instance().add("solver", "warning", "distillationColumn", note);
+            std::cerr << "  [subcooled reflux] " << note << "\n";
+        }
+    }
     const std::vector<scalar> decL0 = L, decV0 = V;     // the seed traffic (C538 P3c: the split solve restarts from it)
     const scalar              decR0 = R;
     if (decant)      //  R is the Newton's result: the CMO traffic moves with it
@@ -3320,6 +3382,8 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     }
     if (fullMeshWord)
     {
+        //  C603: the CMO seed ran at R_int; the full MESH's rows take the DECLARED R.
+        if (spec.hasRefluxT) R = spec.R;
         const std::size_t mv = n + 2;              // x_{0..n-2}, T, V, L per stage
         //  Unknown layout: N stage blocks, then the nRx equilibrium extents
         //  [kmol/s], then (bottomsRate/boilupRatio) the distillate D.

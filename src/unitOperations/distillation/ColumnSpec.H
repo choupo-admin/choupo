@@ -100,6 +100,10 @@ struct ColumnSpec
     columnDecanter::Spec decSpec;
     bool    partialCond = false, murphreeTopIsDevice = false;
     bool    twoLiq = false;
+    //  C603 S1: `operation.refluxTemperature` on the full MESH (total condenser, one liquid, no
+    //  decanter, no reflux shares): the reflux enters stage 1's energy row at Treflux [K].
+    bool    hasRefluxT = false;
+    scalar  Treflux = 0.0;
     scalar  R = 0.0, D = 0.0, Bspec = 0.0, boilup = 0.0;   // the declared start of R and D
     std::vector<scalar>  Ffeed, feedLiq, feedTmol, Udraw, Wdraw;
     std::vector<sVector> feedComp;

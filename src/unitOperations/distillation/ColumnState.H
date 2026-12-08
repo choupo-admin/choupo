@@ -139,6 +139,11 @@ struct ColumnEval
     //  the whole reflux on stage 1, every site bit for bit as before.  Read by the CMO rows
     //  (S-B3a1) and the full MESH's component, total and energy rows (S-B3a2).
     const std::vector<scalar>*    refluxShare = nullptr;
+
+    //  C603 S1: the declared reflux temperature T_R (`refluxTemperature`, full MESH only;
+    //  ColumnSpec refuses it elsewhere).  nullptr = the reflux at the bubble point of y_D,
+    //  every site bit for bit as before.  Read by the full MESH's stage-1 energy row only.
+    const scalar*                 refluxT = nullptr;
 };
 
 //  The full MESH's own homotopy switches (C566 S6b): reaction on, K_a weight, ln offsets.
