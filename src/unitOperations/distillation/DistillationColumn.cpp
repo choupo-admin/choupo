@@ -1888,11 +1888,15 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     //  measures it (announced); `jacobian fd;` keeps the dense differences.  Not
     //  with reflux shares or a decanter (rows read y_1 everywhere) or a tail.
     std::atomic<long> murphreeSweeps[2] = {{0}, {0}};
+    //  Which Jacobian the Murphree Newton ran, for the publication's line (C603 S4): the last
+    //  solve to run (CMO, then the full MESH) overwrites it.
+    std::string murphreeJacobianRan = "the dense finite-difference Jacobian";
     columnMurphree::ChainProblem murphreeChain;
     const bool murphreeChainOn = murphreeMesh && !refluxShare && !decant && nU == N*nv
                               && jacWord != "fd";
     if (murphreeChainOn)
     {
+        murphreeJacobianRan = "the chain-rule Jacobian (Murphree map in closed form, C603 S3)";
         murphreeChain.N = N;  murphreeChain.bs = nv;  murphreeChain.n = n;
         murphreeChain.E = EmvMesh;  murphreeChain.jTop = murphreeTopIsDevice ? 1 : 0;
         murphreeChain.yStarStage = [&](const sVector& uu, std::size_t k)
@@ -3684,6 +3688,10 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         columnMurphree::ChainProblem murphreeChainF;
         const bool murphreeChainFOn = murphreeMesh && (mU == N * mv) && !reactive && !kinetic
                                       && !refluxShare && !decant && jacWord != "fd";
+        if (murphreeMesh)
+            murphreeJacobianRan = murphreeChainFOn
+                ? "the chain-rule Jacobian (Murphree map in closed form, C603 S3)"
+                : "the dense finite-difference Jacobian";
         if (murphreeChainFOn)
         {
             murphreeChainF.N = N;  murphreeChainF.bs = mv;  murphreeChainF.n = n;
@@ -4151,7 +4159,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         splitIn, splitCtx, feedRecords, extentOf, rxStages, feedQualityPublished,
         decSpec, decSeed, hs, operDict,
         applyMurphree, lnKaAt, rateAt, decanterReflux,
-        res.converged, res.iterations, res.residual};
+        res.converged, res.iterations, res.residual, murphreeJacobianRan};
     const int published = publishSimultaneous(dict, thermo, verbosity, pubIn);
     //  C587 S-B3a2: the active stage count N - sum_k k c_k (k 0-based from stage 1, reboiler
     //  included; Kraemer et al. 2009 eq. 12), published ONLY when reflux shares are declared,

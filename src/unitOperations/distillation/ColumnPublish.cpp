@@ -205,8 +205,7 @@ int DistillationColumn::publishSimultaneous(const DictPtr& dict, const ThermoPac
                       << (partialCond ? " and the partial condenser (stage 1) are"
                                         " equilibrium devices" : " is an equilibrium device")
                       << ".  The vapour of a tray depends on every stage below it,"
-                         " so the Newton used the dense finite-difference Jacobian"
-                         " (no block-tridiagonal structure declared).\n";
+                         " so the Newton used " << in.murphreeJacobianRan << ".\n";
             if (splitRan)
                 std::cout << "  [column] Murphree on a stage with two liquids: y* is the"
                              " vapour in equilibrium with BOTH liquids (equal activities,"

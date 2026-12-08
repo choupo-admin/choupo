@@ -8,34 +8,33 @@ kpi     splitter               B                0.0863020558333  1e-4
 kpi     splitter               D                0.0394509877778  1e-4
 kpi     splitter               L_rect           0.549967472303   1e-4
 kpi     splitter               L_strip          0.661387935774   1e-4
-kpi     splitter               Q_condenser_kW   -10152.8945108   1e-4
-kpi     splitter               Q_reboiler_kW    9762.14771652    1e-4
+kpi     splitter               Q_condenser_kW   -10152.968018    1e-4
+kpi     splitter               Q_reboiler_kW    9762.21885039    1e-4
 kpi     splitter               R                11.440296        1e-4
-kpi     splitter               T_bottom         335.085473659    1e-4
-kpi     splitter               T_top            319.766596166    1e-4
+kpi     splitter               T_bottom         335.085238048    1e-4
+kpi     splitter               T_top            319.767242057    1e-4
 kpi     splitter               V_rect           0.589418460081   1e-4
 kpi     splitter               V_strip          0.57508587994    1e-4
 kpi     splitter               feedStage        37               1e-4
 kpi     splitter               murphreeEfficiency 1.191            1e-4
 kpi     splitter               nStages          75               1e-4
-kpi     splitter               x_B_HK           0.982496509091   1e-4
-kpi     splitter               x_D_LK           0.924399323035   1e-4
-utility splitter               heating.steamLP.duty_kW 9762.14771652    1e-4
-utility splitter               heating.steamLP.T 335.085473659    1e-4
-utility splitter               heating.steamLP.kg_s 4.46575833327    1e-4
-utility splitter               heating.steamLP.eur_h 421.724781354    1e-4
-utility splitter               cooling.coolingWater.duty_kW -10152.8945108   1e-4
-utility splitter               cooling.coolingWater.T 319.766596166    1e-4
-utility splitter               cooling.coolingWater.kg_s 242.892213178    1e-4
-utility splitter               cooling.coolingWater.eur_h 14.6201680956    1e-4
-stream  bottoms                T                335.085473659    1e-4
+kpi     splitter               x_B_HK           0.982482074068   1e-4
+kpi     splitter               x_D_LK           0.924342416452   1e-4
+utility splitter               heating.steamLP.duty_kW 9762.21885039    1e-4
+utility splitter               heating.steamLP.T 335.085238048    1e-4
+utility splitter               heating.steamLP.kg_s 4.46579087392    1e-4
+utility splitter               heating.steamLP.eur_h 421.727854337    1e-4
+utility splitter               cooling.coolingWater.duty_kW -10152.968018    1e-4
+utility splitter               cooling.coolingWater.T 319.767242057    1e-4
+utility splitter               cooling.coolingWater.kg_s 242.893971723    1e-4
+utility splitter               cooling.coolingWater.eur_h 14.6202739459    1e-4
+stream  bottoms                T                335.085238048    1e-4
 stream  distillate             T                291.65           1e-4
 stream  feed                   T                329.5214         1e-4
-boundary global                 H_feeds_kW       -17635.8742611   1e-4
-boundary global                 Q_boundary_kW    -390.746794327   1e-4
-boundary global                 H_products_kW    -18026.6210554   1e-4
+boundary global                 H_feeds_kW       -17635.8745491   1e-4
+boundary global                 Q_boundary_kW    -390.749167616   1e-4
+boundary global                 H_products_kW    -18026.6237167   1e-4
 boundary global                 residual_kW      0                abs:0.1992
-kpi     splitter               Q_reboiler_ownEnvelope_kW 10449.8476391    1e-4
 
 # =============================================================================
 #  THE KLEMOLA ANCHORS (C239, 2026-11-08).  Measured plant: Klemola & Ilme,
@@ -51,7 +50,7 @@ kpi     splitter               Q_reboiler_ownEnvelope_kW 10449.8476391    1e-4
 #  own paper by 0.9 % cannot be held tighter than 0.9 %, so 1e-2 (relative) is
 #  the source's demonstrated uncertainty, not a solver tolerance.  READ THIS
 #  HONESTLY: at the printing-resolution band these two rows would also miss
-#  (model +0.45 % and +0.24 %), and column15 (ideal trays) passes them too --
+#  (model +0.56 % and +0.28 %), and column15 (ideal trays) passes them too --
 #  they pin that the column's major split reproduces the plant, not that the
 #  efficiency is right.
 stream  distillate             isoButane        0.919174         1e-2     anchor
@@ -64,8 +63,8 @@ stream  bottoms                nButane          0.979722         1e-2     anchor
 #  self-recorded row, so drifting is caught and nothing is laundered:
 #
 #      quantity (mole fraction)    measured (Table 2)  model        verdict
-#      distillate n-butane         0.001966  (0.2 wt%)  0.0000813   LOW  by 96 %
-#      bottoms    i-butane         0.002996  (0.3 wt%)  0.004122    HIGH by 38 %
+#      distillate n-butane         0.001966  (0.2 wt%)  0.0001129   LOW  by 94 %
+#      bottoms    i-butane         0.002996  (0.3 wt%)  0.004148    HIGH by 38 %
 #
 #  Rounding band (+/-0.05 wt %) would be 0.001475-0.002456 and 0.002498-0.003494:
 #  both model values lie OUTSIDE it.  Physical reading, none of it tuned:
@@ -87,15 +86,43 @@ stream  bottoms                nButane          0.979722         1e-2     anchor
 #       numbering direction (A0), the subcooled reflux (7), no stage energy
 #       balance (8), seven interim component records.
 #  Candidate next slice: a measured tray profile (Vogelpohl), not this paper.
-stream  distillate             nButane          8.12931773711e-05 1e-4
-stream  bottoms                isoButane        0.00412186190883 1e-4
-stream  distillate             isoButane        0.924399323016   1e-4
-stream  bottoms                nButane          0.982496509086   1e-4
+stream  distillate             nButane          0.00011286774745 1e-4
+stream  bottoms                isoButane        0.00414787677173 1e-4
+stream  distillate             isoButane        0.924342416452   1e-4
+stream  bottoms                nButane          0.982482074068   1e-4
 kpi     splitter               R_internal       13.9405247696    1e-4
-kpi     splitter               refluxSubcooling_K 26.4022648746    1e-4
+kpi     splitter               refluxSubcooling_K 26.4026705028    1e-4
 boundary global                 noBoundary       false            exact
-boundary global                 residual_denom_kW 19915.0422274    1e-4
+boundary global                 residual_denom_kW 19915.1868684    1e-4
 kpi     splitter               stagesUnstable   0                1e-4
 kpi     splitter               tpdMin           0                1e-4
 kpi     splitter               tpdMinStage      1                1e-4
 kpi     splitter               tpdTested        1                1e-4
+stream  boilup                 F                0.53724454662    1e-4
+stream  boilup                 T                335.085238048    1e-4
+stream  condensate             F                0.490781965448   1e-4
+stream  condensate             T                291.65           1e-4
+stream  overhead               F                0.490781965448   1e-4
+stream  overhead               T                319.767242057    1e-4
+stream  reflux                 F                0.45133097767    1e-4
+stream  reflux                 T                291.65           1e-4
+stream  sumpLiquid             F                0.623546602453   1e-4
+stream  sumpLiquid             T                334.938680455    1e-4
+kpi     splitter               Q_condenserCondensing_kW -8332.02398618   1e-4
+kpi     splitter               Q_condenserSubcooling_kW -1820.94403183   1e-4
+kpi     splitter               V_boilup_kmol_h  1934.08036783    1e-4
+kpi     splitter               boilupRatio      6.22516510681    1e-4
+kpi     splitter               nFeeds           1                1e-4
+kpi     splitter               nSideDraws       0                1e-4
+kpi     splitter               refluxInternalToExternal 1.22222115332    1e-4
+
+# =============================================================================
+#  THE BOILER DUTY IS A COMPARISON, NOT AN ANCHOR (C603 S4; header 8, postDict).
+#  Table 2: 10.240 MW, no uncertainty and no stated origin.  Q_reboiler_kW above
+#  (9762.2 kW, -4.7 %) is a self-recorded row: it pins the full MESH's answer,
+#  not the plant's.  The budget of the 478 kW: the feed state, which Table 2 does
+#  not print, is worth 257 kW (feed as a saturated liquid at the column pressure,
+#  q = 1: 10019 kW); the remaining 221 kW lies inside the unknown origin of the
+#  duty and the single-pressure assumption.  The reboiler's own envelope equals
+#  Q_reboiler_kW on the full MESH, so its former row (10449.8 kW on constant
+#  molar overflow) is dropped: it was the second end of a bracket that no longer exists.
