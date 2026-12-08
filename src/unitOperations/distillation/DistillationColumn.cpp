@@ -3978,6 +3978,25 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
                               << std::defaultfloat << " (relative to the row's largest entry)";
                 std::cout << "; " << resF.jacobianEvals << " residual evaluations in the last Newton\n";
             }
+            if (murphreeMesh && resF.converged && resF.x.size() == N * mv)
+            {
+                //  C603 S3: the smallest tray-vapour fraction of the answer, y = M(y*) -- printed,
+                //  never clamped.  With E > 1 the map's (1 - E) < 0 can carry a trace component
+                //  below zero; the vapour's ideal-gas enthalpy prices y_i <= 0 at zero
+                //  (ThermoPackage.cpp:1912), so a negative entry here is a kink the energy rows sit on.
+                std::vector<sVector> ysol(N);
+                for (std::size_t k = 0; k < N; ++k) ysol[k] = columnResidual::stageVapourStarFull(fullEv, resF.x, k);
+                columnMurphree::applyMap(ysol, EmvMesh, murphreeTopIsDevice ? 1 : 0);
+                scalar ymin = std::numeric_limits<scalar>::infinity();
+                std::size_t jmin = 0, imin = 0;
+                for (std::size_t k = 0; k < N; ++k)
+                    for (std::size_t i = 0; i < ysol[k].size(); ++i)
+                        if (ysol[k][i] < ymin) { ymin = ysol[k][i]; jmin = k; imin = i; }
+                std::cout << "  [solver] Murphree trays: smallest vapour fraction of the answer y = "
+                          << std::scientific << std::setprecision(3) << ymin << std::defaultfloat
+                          << " (" << thermo.comp(imin).name() << ", stage " << jmin + 1
+                          << "; printed, not clamped)\n";
+            }
             else if (!fullBlockTri)
                 std::cout << "  [solver] full-MESH Jacobian by DENSE finite differences ("
                           << (refluxShare ? "reflux shares: every receiving stage reads stage 1's vapour"

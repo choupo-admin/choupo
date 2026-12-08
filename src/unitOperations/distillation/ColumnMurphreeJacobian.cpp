@@ -197,34 +197,53 @@ void jacobian(const ChainProblem& p, const sVector& u, std::vector<sVector>& J,
             }
         }
 
-    //  (4) H_y at u: rows of stage j read y_{j-1}, y_j, y_{j+1} (3 colours, central)
-    //  Hy[R][d][i] = dH_R/dy_{j-1+d, i}
-    std::vector<std::vector<sVector>> Hy(NU, std::vector<sVector>(3, sVector(n, 0.0)));
+    //  (4) H_y at u: rows of stage j read y_{j-1}, y_j, y_{j+1} (3 colours).
+    //  THE VAPOUR'S IDEAL-GAS ENTHALPY HAS A KINK AT y_i = 0: H_ig skips an entry y_i <= 0
+    //  (ThermoPackage.cpp:1912, `if (y[i] <= 0.0) continue;`), so the energy row's slope in
+    //  y_i is h_i^ig on the positive side and 0 on the negative side.  With E > 1 the map's
+    //  (1 - E)^{k-l} alternates in sign and a trace component's vapour is driven across zero
+    //  by the dense difference itself (measured on column14: a one-sided H_y gave 14 where the
+    //  dense difference gave -0.95, a central one 7.9 where it gave 48).  So each entry is
+    //  stored as its TWO one-sided slopes, the right one sR (y > 0) and the left one sL
+    //  (y < 0), recovered exactly from the central pair and the base row on the assumption
+    //  that the kink is at zero and the branches are linear over the probe (the H_ig term is
+    //  linear in y_i); away from zero (|y| >= h) the pair is the plain central slope and
+    //  sR = sL.  Step (5) then prices each contribution by the displacement the composite's
+    //  own difference makes (one side, or across the kink).
+    std::vector<std::vector<sVector>> HyR(NU, std::vector<sVector>(3, sVector(n, 0.0)));
+    std::vector<std::vector<sVector>> HyL(NU, std::vector<sVector>(3, sVector(n, 0.0)));
+    const sVector F0 = p.rowsGivenY(u, y0);  bump(sweeps, 1);
     for (std::size_t c = 0; c < 3; ++c)
         for (std::size_t i = 0; i < n; ++i)
         {
             std::vector<sVector> ya = y0, yb = y0;
-            sVector den(N, 0.0);
+            sVector hl(N, 0.0);
             for (std::size_t l = c; l < N; l += 3)
             {
-                //  a fraction is not probed across zero: the vapour's pricing clamps a negative
-                //  entry (ThermoPackage.cpp, kSimplexFloor), so its slope breaks there (measured
-                //  on column14: a central probe through y = 0 gave the energy row's entry 7.9
-                //  against the dense 48).  A probe that would cross stays on v's own side.
-                const scalar v = y0[l][i], h = p.h0 * std::max(std::abs(v), 1.0);
-                const bool fwd = v >= 0.0 && v - h < 0.0, bwd = v < 0.0 && v + h >= 0.0;
-                ya[l][i] = bwd ? v : v + h;  yb[l][i] = fwd ? v : v - h;
-                den[l] = ya[l][i] - yb[l][i];
+                const scalar v = y0[l][i];
+                hl[l] = p.h0 * std::max(std::abs(v), 1.0);
+                //  a probe that crosses zero crosses it by at least h/2, so the side slope
+                //  recovered below is never a difference divided by a vanishing (h - |v|)
+                if (std::abs(v) < hl[l] && std::abs(v) > 0.5 * hl[l]) hl[l] = 2.0 * std::abs(v);
+                ya[l][i] = v + hl[l];  yb[l][i] = v - hl[l];
             }
             const sVector Fa = p.rowsGivenY(u, ya);  bump(sweeps, 1);
             const sVector Fb = p.rowsGivenY(u, yb);  bump(sweeps, 1);
             for (std::size_t l = c; l < N; l += 3)
+            {
+                const scalar v = y0[l][i], h = hl[l];
                 for (std::size_t j = (l == 0 ? 0 : l - 1); j <= std::min(N - 1, l + 1); ++j)
                     for (std::size_t r = 0; r < bs; ++r)
                     {
-                        const std::size_t R = j*bs + r;
-                        Hy[R][l + 1 - j][i] = (Fa[R] - Fb[R]) / den[l];
+                        const std::size_t R = j*bs + r, d = l + 1 - j;
+                        const scalar up = Fa[R] - F0[R], dn = F0[R] - Fb[R];
+                        scalar sR, sL;
+                        if (std::abs(v) >= h)  { sR = sL = (up + dn) / (2.0 * h); }
+                        else if (v >= 0.0)     { sR = up / h;  sL = (dn - sR * v) / (h - v); }
+                        else                   { sL = dn / h;  sR = (up + sL * v) / (h + v); }
+                        HyR[R][d][i] = sR;  HyL[R][d][i] = sL;
                     }
+            }
         }
 
     //  (5) J = H_u + H_y M Y*_u.  dy_l/du_{k,m} = c(l,k) dy*_k/du_{k,m}:
@@ -250,9 +269,14 @@ void jacobian(const ChainProblem& p, const sVector& u, std::vector<sVector>& J,
             {
                 if (j + d < 1 || j + d - 1 >= N) continue;
                 const std::size_t l = j + d - 1;
-                const sVector& hy = Hy[R][d];
-                bool any = false;
-                for (std::size_t i = 0; i < n; ++i) any = any || hy[i] != 0.0;
+                const sVector& sR = HyR[R][d];
+                const sVector& sL = HyL[R][d];
+                bool any = false, kink = false;
+                for (std::size_t i = 0; i < n; ++i)
+                {
+                    any  = any  || sR[i] != 0.0 || sL[i] != 0.0;
+                    kink = kink || sR[i] != sL[i];
+                }
                 if (!any) continue;
                 for (std::size_t k = l; k < N; ++k)
                 {
@@ -265,7 +289,38 @@ void jacobian(const ChainProblem& p, const sVector& u, std::vector<sVector>& J,
                     {
                         const sVector& ysk = Ys[k][m];
                         scalar s = 0.0;
-                        for (std::size_t i = 0; i < n; ++i) s += hy[i] * ysk[i];
+                        if (!kink)
+                            for (std::size_t i = 0; i < n; ++i) s += sR[i] * ysk[i];
+                        else
+                        {
+                            //  the displacement the composite's own difference gives y_{l,i}:
+                            //  dy = c Ys h_u on the u-probe's side (the dense rule, stepOf/sideOf)
+                            const std::size_t idx = k*bs + m;
+                            const scalar hu = stepOf(p, idx, u[idx]);
+                            const int side = sideOf(p, idx, u[idx], hu);
+                            for (std::size_t i = 0; i < n; ++i)
+                            {
+                                if (sR[i] == sL[i]) { s += sR[i] * ysk[i]; continue; }
+                                const scalar v = y0[l][i], dy = c * ysk[i] * hu;
+                                if (dy == 0.0) continue;
+                                //  the probe does not reach zero: the slope of v's own side
+                                //  (and v + dy may round to v: (1 - E)^{k-l} reaches 1e-50)
+                                const bool reaches = side == 0 ? std::abs(dy) >= std::abs(v)
+                                                   : side > 0  ? (v > 0.0) != (v + dy > 0.0)
+                                                               : (v > 0.0) != (v - dy > 0.0);
+                                if (!reaches)
+                                {
+                                    s += (v > 0.0 ? sR[i] : sL[i]) * ysk[i];   // y <= 0 is the left branch (H_ig)
+                                    continue;
+                                }
+                                auto f = [&](scalar y) { return y > 0.0 ? sR[i] * y : sL[i] * y; };
+                                const scalar a = side >= 0 ? v + dy : v;
+                                const scalar b = side <= 0 ? v - dy : v;
+                                //  the effective slope times Ys: (f(a) - f(b)) / (a - b) * ysk,
+                                //  a - b taken as the displacement itself (it dominates v here)
+                                s += (f(a) - f(b)) / ((side == 0 ? 2.0 : 1.0) * dy) * ysk[i];
+                            }
+                        }
                         JR[k*bs + m] += c * s;
                     }
                 }
