@@ -92,7 +92,7 @@ export async function resolveAdapter(preferred: AdapterKind = "wasm",
         kind: "unavailable",
         adapter: new UnavailableAdapter(
           reason + ".  This is the REAL solver, served by the site and run in "
-          + "your browser; it is missing (the host is misconfigured, or you are "
+          + "the browser; it is missing (the host is misconfigured, or the client is "
           + "offline).  No results are shown rather than fake ones — reload when "
           + "back online."),
         fallbackReason: reason,

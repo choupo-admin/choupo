@@ -89,7 +89,7 @@ export function ConvergencePlot({
     if (globals.length > 0) {
       // recycle: the tear loop
       return conv
-        ? `Recycle converged in ${nOuter} outer iteration${nOuter === 1 ? "" : "s"}: the global balance residual fell ${exp(r0)} → ${exp(rN)}. Each iteration re-runs the units with the updated tear stream; convergence is the tear stream no longer changing (the fixed point) — THIS is why the loop closes, not a number of passes you chose.`
+        ? `Recycle converged in ${nOuter} outer iteration${nOuter === 1 ? "" : "s"}: the global balance residual fell ${exp(r0)} → ${exp(rN)}. Each iteration re-runs the units with the updated tear stream; convergence is the tear stream no longer changing (the fixed point) — THIS is why the loop closes, not a chosen number of passes.`
         : `Recycle did NOT reach tolerance in ${nOuter} iterations (residual ${exp(rN)} > ${exp(tolerance)}): the tear loop is still moving. Watch for a residual that rises (a blow-up, marked) vs one that plateaus (a slow but stable march).`;
     }
     // single pass: the inner solve.  A long march is read by its RATE: the

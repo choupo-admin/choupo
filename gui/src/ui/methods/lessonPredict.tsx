@@ -104,13 +104,13 @@ export function LessonPredict({ prediction, children }: { prediction: Prediction
               onClick={() => { if (pick !== null) commitPrediction(prediction.id, Number(pick)); }}>
               Commit my prediction
             </Button>
-            <Text size="xs" c="dimmed" mt={4}>{prediction.answeredBy ? "The answer waits for your prediction." : "The engine's answer waits for your prediction."}</Text>
+            <Text size="xs" c="dimmed" mt={4}>{prediction.answeredBy ? "The answer waits for the prediction." : "The engine's answer waits for the prediction."}</Text>
           </Box>
         )}
         {done && (
           <Box mt="xs" data-lesson-predict-result="">
             <Text size="sm">
-              You said: <b>{prediction.options[committed!]}</b>
+              Prediction: <b>{prediction.options[committed!]}</b>
               {observed !== null
                 ? <> · {prediction.answeredBy ?? "The engine shows"}: <b>{prediction.options[observed]}</b></>
                 : prediction.failed

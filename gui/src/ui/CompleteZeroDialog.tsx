@@ -103,8 +103,8 @@ export function CompleteZeroDialog() {
       notifications.show({
         color: "yellow", autoClose: 12000,
         title: `0/ completed for ${h.generated.length} stream${h.generated.length === 1 ? "" : "s"}`,
-        message: `Initial estimates from your inlets, not results (the engine's -init0): ${h.generated.join(", ")}. `
-          + "No file you wrote was touched. "
+        message: `Initial estimates from the authored inlets, not results (the engine's -init0): ${h.generated.join(", ")}. `
+          + "No authored file was touched. "
           + (runAfter ? "Running now -- the Log lists every file." : "The Log lists every file."),
       });
       if (runAfter) window.dispatchEvent(new CustomEvent("choupo:run"));
@@ -164,8 +164,8 @@ export function CompleteZeroDialog() {
           </Alert>
           <Text size="sm" c="dimmed">
             Runs the engine's own <Code>-init0</Code> (what <Code>bin/choupo-init0</Code> wraps): it
-            propagates an initial estimate from your authored inlets and tear seeds, never overwrites a
-            file you wrote, and refuses a recycle with no seed. Nothing is solved.
+            propagates an initial estimate from the authored inlets and tear seeds, never overwrites a
+            authored file, and refuses a recycle with no seed. Nothing is solved.
           </Text>
           <Group>
             <Button onClick={() => void run()}>Complete 0/</Button>

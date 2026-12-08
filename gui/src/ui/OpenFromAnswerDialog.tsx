@@ -67,7 +67,7 @@ export const OPEN_ANSWER_LABEL = "Open Case from AI answer…";
 export const EV_OPEN_CLIPBOARD = "choupo:open-clipboard-bridge";
 
 const NO_CASE_OPEN =
-  "These are changes to a case (no `system/controlDict`), and no case of yours is open.  "
+  "These are changes to a case (no `system/controlDict`), and no case is open.  "
   + "Open the case first (its .zip, or the assistant's first full answer), then paste this.";
 
 type FileMark = "ok" | "grammar" | "cut";
@@ -154,7 +154,7 @@ export function OpenFromAnswerDialog({ opened, onClose, onOpenCase }: {
     <Modal opened={opened} onClose={close} size="lg" centered
       title={<Text fw={600}>Open Case from AI answer</Text>}>
       <Stack gap="xs">
-        <Text size="sm">Paste your assistant's whole reply.</Text>
+        <Text size="sm">Paste the assistant's whole reply.</Text>
         <Textarea
           placeholder="=== FILE: system/controlDict ===  …  === END FILE ==="
           autosize minRows={6} maxRows={14} data-autofocus
@@ -204,7 +204,7 @@ export function OpenFromAnswerDialog({ opened, onClose, onOpenCase }: {
         )}
         {read && read.grammar.length > 0 && (
           <Button size="xs" variant="default" onClick={copyErrors}>
-            Copy the errors for your assistant
+            Copy the errors for the assistant
           </Button>
         )}
         {error && (
@@ -226,7 +226,7 @@ export function OpenFromAnswerDialog({ opened, onClose, onOpenCase }: {
           <Alert color="yellow" variant="light" icon={<IconAlertTriangle size={16} />} p="xs"
             title="0/ looks incomplete">
             <Text size="xs">
-              No state file in 0/ for: {zeroHint.join(", ")}.  The engine completes it when you press Run.
+              No state file in 0/ for: {zeroHint.join(", ")}.  The engine completes it when Run is pressed.
             </Text>
             <Button mt={6} size="xs" variant="default" data-complete-zero-offer
               onClick={() => window.dispatchEvent(new CustomEvent(EV_OFFER_COMPLETE_ZERO,
@@ -240,7 +240,7 @@ export function OpenFromAnswerDialog({ opened, onClose, onOpenCase }: {
           <TextInput size="xs" label="Case name" value={name} placeholder={read.proposed}
             onChange={(e) => setName(e.currentTarget.value)} />
         )}
-        <Text size="xs" c="dimmed">The engine checks the rest when you press Run.</Text>
+        <Text size="xs" c="dimmed">The engine checks the rest when Run is pressed.</Text>
         <Group justify="flex-end">
           {read?.mode === "changes" ? (
             <Button leftSection={<IconClipboardCheck size={16} />} disabled={!canAct}

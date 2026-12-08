@@ -765,7 +765,7 @@ export function kernDatasheetHtml(unitName: string, d: KernDesign): string {
     <b style="color:${PROVENANCE_INK.unit}">from the unit</b> — the rating unit's own number, which the flowsheet converged on.
     Nothing on this page is recomputed by the browser: every value is the
     specification sheet the run wrote, in the unit its sizer declared.
-    Print → PDF with your browser.</div>
+    Print → PDF with the browser.</div>
   <p class="noprint" style="margin-top:12px"><button onclick="window.print()">Print / Save as PDF</button></p>
 </body></html>`;
 }

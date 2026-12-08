@@ -116,7 +116,7 @@ ${body}
 <div class="foot">Nothing on this page is recomputed by the browser: it is the equipment list the run wrote
   (<code>reports/equipment/equipmentList.csv</code>), every value in the unit its sizer declared. A dash is a
   value the item does not have. The cost columns are the costing pass's own numbers; an item with no cost
-  says why in the last column. Print → PDF with your browser.</div>
+  says why in the last column. Print → PDF with the browser.</div>
 <p class="noprint" style="margin-top:12px"><button onclick="window.print()">Print / Save as PDF</button></p>
 </body></html>`;
 }

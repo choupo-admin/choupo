@@ -133,16 +133,16 @@ export function LiteratureWorkspace() {
         <IconBook2 size={40} stroke={1.2} />
         <Text fw={600}>No local literature mirror</Text>
         <Text size="sm" c="dimmed" ta="center" maw={560}>
-          This workspace searches your private mirror of the NIST/TRC
+          This workspace searches a private mirror of the NIST/TRC
           ThermoML Archive — 11 923 articles from five journals, with the
           citation and measured properties of each. The mirror lives on
-          your machine (thirdParty/thermoml/, gitignored and never
+          the local machine (thirdParty/thermoml/, gitignored and never
           committed) and the runtime never reads it. Install it once with:
         </Text>
         <Code>bin/choupo-thermoml sync</Code>
         <Text size="xs" c="dimmed" ta="center" maw={560}>
           ~190 MB from data.nist.gov, checksum-verified against the NIST
-          record. If you use it in published work, NIST asks that you cite
+          record. Use in published work requires citing
           doi:10.18434/mds2-2422.
         </Text>
       </Stack>
@@ -237,7 +237,7 @@ export function LiteratureWorkspace() {
           <Text size="xs" c="dimmed">
             The article is the source: read it and cite it — never this
             index. The numerical data files sit in thirdParty/thermoml/ on
-            your machine.
+            the local machine.
           </Text>
         </>
       )}

@@ -832,8 +832,8 @@ export function ControlWorkspace() {
               <MetricCard label="ω" value={`${bode.omega.toFixed(4)} rad/s`}
                 formula="Forcing angular frequency ω = 2π/period — the x of the Bode plot." />
               <Text size="9px" c="dimmed" maw={220}>
-                sweep <code>period</code>, re-run, and you trace the closed loop’s
-                frequency response by hand.
+                sweep <code>period</code>, re-run, and the closed loop’s
+                frequency response is traced by hand.
               </Text>
             </>
           ) : (

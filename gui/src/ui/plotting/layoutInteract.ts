@@ -402,7 +402,7 @@ export function mountInteraction(c: InteractionContext): InteractionHandle {
     controlsBox.append(
       button("Orbit", "Orbit camera: drag to turn, right-drag to pan, wheel to zoom", () => setMode("orbit"), mode === "orbit"),
       button("Walk", "Walk at eye height: W A S D or arrows, drag to look, Shift to run", () => setMode("walk"), mode === "walk"),
-      button("Drone", "Fly: W A S D move where you look, E / Q up and down, drag to look", () => setMode("drone"), mode === "drone"),
+      button("Drone", "Fly: W A S D move in the viewing direction, E / Q up and down, drag to look", () => setMode("drone"), mode === "drone"),
       select([{ value: "", label: "Go to..." }, ...goto.map((g: GoTo) => ({
         value: g.id, label: g.kind === "item" ? `  ${g.label}` : g.label }))], "",
         (v) => { const g = goto.find((x) => x.id === v); if (g) flyToBox(g.min, g.max); renderControls(); },

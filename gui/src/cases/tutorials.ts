@@ -463,7 +463,7 @@ function buildIndex(): TutorialEntry[] {
     let unsupportedReason: string | undefined;
     if (UNSUPPORTED_PATHS_IN_BROWSER.has(key)) {
       unsupportedReason =
-        "You can view this case in the GUI, but the browser solver"
+        "This case can be viewed in the GUI, but the browser solver"
         + " cannot run it (it needs subdirectories under constant/"
         + " that are not bundled for the browser yet)."
         + `  To run it from a terminal:./${bin} tutorials/${key}`;
