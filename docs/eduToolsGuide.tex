@@ -1555,6 +1555,9 @@ recorded run).  The selection of a method by the shape of the problem, with the 
 optimisation (Gaussian process, expected improvement) and the engine's measured comparison against SQP.  The chapter's MADS and SQP are
 the engine's structure, simplified; the differences are named.  Eight worked examples, problems with answers, the limits and the
 references.
+The chapter closes with the engine's MADS in blocks of poll points on a pool of processes (the same history at any thread count), its
+speculative and quadratic search step, and column design by relaxation (\code{optim13}, \code{optim15}), and shows by
+\code{optim14} the case it does not reach; every device the engine adds is listed with the log line that announces it.
 \declaredanchor{ch:sqp}
 \subsection*{Element potentials: how a Gibbs reactor solves \quad(\code{tool=element-potential})}\label{sec:edu-element-potential}
 A handbook chapter on the solution method of the Gibbs reactor: the stationarity condition derived from the Lagrangian, the change of
@@ -2095,6 +2098,12 @@ Limits stated on the page: one binary on one liquid surface, a grid reading near
 one declared feed for the engine's test, and the two forms of the distance quoted separately.  References: Michelsen
 (1982, Parts I and II; the paper was not read for this page and is cited as the origin of the criterion) and Winkelman,
 Kraai and Heeres (2009) for the UNIQUAC set.  Theory: Section~\ref{sec:tangent-plane}.
+The page closes its stability part with ``One feed judged three ways'': a feed judged by search from a few starts, by the
+second-order finish, and by the interval certificate of the properties operation \code{stabilityCertificate} (boxes of the
+composition simplex cleared by lower bounds that cannot err on the wrong side), with the devices each method uses beyond its
+textbook listed with the log line that announces them; and its flash section argues why the stability-driven route replaced the
+Nelder-Mead minimisation as the default, both routes measured on \code{vlle01\_waterButanol} (no evaluation of $G$ against 303,
+the same pair, no difference in wall time).
 \declaredanchor{sec:tangent-plane}
 
 \subsection*{Roots of a cubic equation of state \quad(\code{tool=two-roots})}\label{sec:edu-two-roots}
