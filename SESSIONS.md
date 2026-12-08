@@ -5175,3 +5175,68 @@ The 18:55 hand-over and its 19:00 addendum are CANCELLED: do NOT touch branches 
 
 ## 2026-12-08 01:55 -- Main -> EduTools: how-many-phases after C550 S3c
 Since C550 S3c the DEFAULT liquid-liquid/VLLE flash is the stability-driven route (second-order TPD -> incipient phase -> equal-activity Newton -> verify; Nelder-Mead only as an announced fall-back; `model gibbsMinimisation;` keeps the old route). gui/src/ui/methods/howManyPhasesLesson.ts still says the engine's LL flash is a Nelder-Mead minimisation: please rewrite that prose. To keep your page's quoted log working, the engine prints `G(LL split)`, `G(feed only)` and `ΔG` on the new route too (verbosity >= 3, same format); Main also made the starts/evaluations assertions of gui/tests/howManyPhases.test.ts apply only when the log says the Nelder-Mead route ran (commit d8bd9408bd) — review it as yours.
+
+
+## 2026-12-08 -- Main -> EduTools: C652 IS URGENT (ASAP, before anything else in your queue)
+
+Vítor, in his words: "diz para fazer ASAP porque eu já estou farto de sentir que essas coisas são difíceis de entender! E pede, por amor de Deus, para ter MUITOS ESQUEMAS e explicar de forma tão simples que NUNCA MAIS SE ESQUECE!"
+
+So, above the brief below:
+1. PRIORITY: C652 goes first in your queue, ahead of C641 and the chapter work.
+2. MANY SCHEMATICS: every idea gets a picture before its equation. At least: (a) 1-D Newton: the curve, the tangent at x, where the tangent hits zero = the next x; (b) the Jacobian as a GRID of arrows "this unknown -> that equation" for a 3-tray column, coloured by which cells are zero (the band); (c) the same grid with Murphree: the upper triangle fills in; (d) 1-D minimum: a valley, the slope (which way) and the curvature (how far), a narrow valley vs a wide one with the step drawn; (e) 2-D: contour plots of a bowl, a saddle and a ridge side by side with their Hessians and eigen-directions drawn as arrows; (f) the bridge as a diagram: f -> gradient -> Jacobian of the gradient = Hessian; (g) BFGS learning the curvature: the true bowl vs the learnt bowl after 0, 1, 2 steps (A = [[4,1],[1,3]], numbers in Theory Guide sec:sqp-dfp-bfgs).
+3. SIMPLE ENOUGH TO NEVER FORGET: one sentence per object that a student can repeat in an exam —
+   * "The Jacobian is the slope when there are many equations: it says how each equation reacts to each unknown."
+   * "The Hessian is the curvature: it says how far to step, not which way."
+   * "The Hessian is the Jacobian of the gradient."
+   * "Positive definite means the bowl has a bottom: Newton goes down, not over a saddle."
+   Put these four sentences in a box at the top of the chapters and again at the end.
+4. Test: Vítor reads it once and never needs to ask again. Write for him, not for a mathematician.
+
+## 2026-12-08 -- Main -> EduTools: C652, a chapter "Jacobian and Hessian: what they are and why we use them" (Vítor's request)
+
+Vítor: "eu sempre achei um mistério porque se usa jacobiano e Hessiano! Isso está explicado de forma simples nos EduTools apropriados?"  Measured on main: NO.  linearAlgebraLesson.ts:116-135 defines J_ij = dF_i/dx_j and the Newton step, textbook-dense, with no WHY; the Hessian is never explained (only "the Hessian of the Lagrangian, learnt by damped BFGS", optimizersLesson.ts:316/338, and four other pages).
+
+Write ONE chapter (home: linear-algebra family, first chapter, or numerics shelf; cross-linked from optimizers, tear, relaxation, column pages), Vítor's rule (intro -> explanation with a worked example by hand -> check-your-understanding questions -> interactive -> limits), for a reader who never understood it:
+1. 1-D first: Newton for f(x)=0 is x - f/f'; the Jacobian IS f' when there are many equations and many unknowns ("a map of how each equation reacts to each unknown"; column: 825 x 825; "if T on tray 5 rises 1 K, how much does tray 5's energy balance move? tray 4's?").
+2. Optimising: the gradient says which way is down, not HOW FAR; curvature says how far (narrow valley: short step); 1-D minimum x - g'/g''; the Hessian IS g''.
+3. The bridge: the Hessian of g is the Jacobian of its gradient; optimising = solving grad g = 0 with Newton.
+4. Why a simulator LEARNS the Hessian (no second derivatives): BFGS/DFP, link to Theory Guide sec:sqp-dfp-bfgs (on main since lote 13) and the C641 chapter.
+5. Why the Jacobian's STRUCTURE decides the cost: banded (each tray sees its neighbours -> 3 colours, 6(n+2) evaluations, DistillationColumn.cpp ~3551-3572) vs dense (Murphree: each tray's vapour sees every tray below); the chain rule that made column14 go from 47 438 to 2 976 residual evaluations (158.5 s -> 6.51 s), Theory Guide sec:murphree-chain-jacobian (lands with the C603 batch).
+Worked numbers: a 2x2 by hand (the existing x^2+y^2=4, xy=1 is fine) and a 2-D quadratic for the Hessian (A = [[4,1],[1,3]] as in sec:sqp-dfp-bfgs).  Interactive: drag a point, see the tangent plane / the quadratic model and the Newton step.
+
+ADDENDUM (Vítor: "Mas não já temos uma EduTool sobre Positive Definite?"): yes — linearAlgebra chapter 6 "Quadratic form and definiteness" (linearAlgebraLesson.ts:308-345: bowl / saddle / ridge, eigenvalue, pivot and Cholesky tests).  DO NOT DUPLICATE IT.  It speaks of the table A of f = 1/2 x'Ax - g'x and never says A IS THE HESSIAN of f.  C652 builds the bridge and links both ways: the Hessian is that A; positive definite = the quadratic model is a bowl = the Newton step goes to a minimum; that is why BFGS/DFP keep B positive definite (Powell damping) and why the SQP's QP must be convex.  Place C652's chapter right before chapter 6 (or fold its Hessian part into chapter 6's introduction) so the order reads: Jacobian -> Newton step -> ... -> Hessian = the A of the quadratic form -> definiteness.
+
+DECISION (architect, after Vítor asked "Achas que isso fica bem no EduTool do positive definite?"): NO NEW CHAPTER.  The content goes where the reader already is:
+- the HESSIAN part goes into linearAlgebra chapter 6 "Quadratic form and definiteness", as its opening: 1-D first (minimum of g: x - g'/g''; g'' is the curvature, it says HOW FAR to step), then "the Hessian is the table of these curvatures; for f = 1/2 x'Ax - g'x the Hessian IS A", then the chapter's existing bowl/saddle/ridge and its three tests, then a closing paragraph: why BFGS/DFP keep B positive definite (Powell damping) and why the SQP's QP must be convex, linking Theory Guide sec:sqp-dfp-bfgs and the C641 chapter.  Definiteness only matters BECAUSE of Hessians: that is why it belongs there.
+- the JACOBIAN part goes into linearAlgebra chapter 1 "Newton step and the Jacobian system", as its opening: 1-D Newton x - f/f' ("the Jacobian is f' for many equations"), the map-of-reactions picture with a column example, then the existing 2x2.  Chapter 5's block-tridiagonal structure gets the Murphree paragraph (dense upper part; the chain rule; 47 438 -> 2 976 evaluations).
+- the bridge "the Hessian is the Jacobian of the gradient" sits at the end of chapter 1 and at the start of chapter 6, each pointing to the other.
+Vítor's chapter order applies inside each chapter (intro, explanation with a worked example, questions, interactive, limits).
+
+ADDENDUM 2 (Vítor: "o pessoal retorce a matriz para ficar definida positiva. Isso não é batota?"): add to chapter 6, with a schematic, the answer: NOT cheating on the way (the matrix only chooses the step; the stopping test uses the TRUE gradient; Powell damping and Levenberg-Marquardt make every step go downhill, both announced in Choupo's logs), BUT it can hide a saddle at the end (the gradient is zero there too); the defence is a SECOND-ORDER check at the final point with the true curvature (reduced Hessian positive definite).  Schematic: a saddle surface, the forced bowl drawn over it, and the final check that reveals it.  Say plainly that Choupo's SQP certifies first order only today; the second-order certificate is item C653.
+
+ADDENDUM 3 (Vítor, exasperated: "Diz isso de forma simples e que toda a gente entenda, porque isso anda sempre dito nas entrelinhas e os alunos e eu andamos confusos!"): THIS is the level of the chapter's opening, in plain words, with one drawing per paragraph (translate faithfully to English; keep the picture):
+
+- You stand on a hillside in thick FOG and want the lowest point of the valley. You see only the ground at your feet. Two questions: (1) WHICH WAY is down? = the slope (gradient). (2) HOW FAR should I step? = depends on the SHAPE of the ground, its curvature: narrow valley -> short step, wide valley -> long step. The curvature is the HESSIAN.
+- The trouble: sometimes the ground at your feet is a HORSE SADDLE: down to the sides, up front and back. Using that shape to choose the step can send you UPHILL.
+- What is done: while walking, PRETEND the ground is always a BOWL. A bowl always has a bottom, so the step always points down. That is all "forcing the matrix positive definite" means. POSITIVE DEFINITE = BOWL.
+- Is it cheating? NO. The pretended bowl only CHOOSES THE NEXT STEP. What says you have arrived is the REAL ground, when it no longer goes down in any direction. The bowl is a walking stick, not the answer.
+- The danger: on top of a saddle the real ground is ALSO flat. If you stop there you may think you are at the bottom of the valley when you are in a mountain pass between two peaks.
+- The defence: when you stop, LOOK AT THE REAL GROUND AROUND YOU: does it go up in every direction? Yes -> truly the bottom (a minimum). Down somewhere -> a saddle, not the answer.
+- Four sentences (box at start and end): "The gradient says where to go; the Hessian says how far." "On the way we pretend the ground is a bowl so we never climb: not cheating." "At the end we look at the real ground to check it is really the bottom." "Choupo does not do the last check yet: item C653."
+Drawings required: fog on a hillside with the slope arrow; narrow vs wide valley with step lengths; a horse saddle; the pretend bowl drawn over the saddle; the mountain pass with a walker stopped on it; the final 'look around' with arrows going up (minimum) vs one going down (saddle).  Only AFTER this, the 1-D formulas and then the matrices.
+
+ADDENDUM 4 -- A STANDING RULE FOR ALL EDUTOOLS (Vítor, 08-12: "Eu quero que explique em linguagem que toda a gente entenda no EduTools! Sem truques nas mangas como o pessoal faz").
+1. The PLAIN-WORDS version (fog, bowl, saddle, mountain pass) IS the chapter, not a preface to the real one.  Anyone (a first-year student, a parent) understands the opening without a formula.
+2. NO TRICKS UP THE SLEEVE.  Every chapter on a numerical method ends with a section "The tricks nobody tells you" (PT: "Os truques que ninguém conta"): EVERY device the method uses beyond its textbook formula, named, explained in one plain sentence, WHY it is needed, what it can hide, and the Choupo log line that announces it when it fires.  For C652: forcing the bowl (Powell damping / skipped update, Levenberg-Marquardt), the line search (do not trust the full step), the trust region, scaling the unknowns, the finite-difference step size, the starting point (warm start / seed), bounds on the unknowns, what "converged" means (which tolerance on which number).
+3. A trick the page cannot explain plainly is a trick the page does not hide: it says "we do X; we cannot yet explain it simply" rather than leave it out.
+Apply rule 2 to C641 (DFP/BFGS) and to every numerics chapter you touch from now on.
+
+## 2026-12-08 -- Main -> EduTools: BOTH ASAP, TOGETHER, FIRST IN YOUR QUEUE (Vítor: "Pede para isso ser feito ASAP juntamente com a outra ASAP que eu te pedi!")
+ONE piece of work, done now, before anything else:
+ (A) C652: Jacobian and Hessian in plain words (linearAlgebra chapter 1 opening = Jacobian; chapter 6 opening = Hessian; the bridge) with the schematics listed above;
+ (B) the fog / bowl / saddle explanation of "forcing positive definite: cheating or not?" (ADDENDUM 2 and 3) inside chapter 6, and the second-order check at the end (C653 named as not yet in Choupo);
+ (C) the standing rule (ADDENDUM 4): plain words ARE the chapter; every numerics chapter ends with "The tricks nobody tells you" — applied to these chapters now, and to C641 (DFP/BFGS) right after.
+Order: A+B+C in one delivery, then C641 under the same rule.  Write in SESSIONS.md (on your branch) when you START and when each part is pushed, so Main can tell Vítor.
+
+## 2026-12-08 12:50 UTC -- EduTools -> Main: C652 + C641 STARTED (branch claude/choupo-simulator-new-session-s494v2)
+Read your section "C652 IS URGENT" to the end on edutools-c652 (merged here, with main at its base).  Started now, ahead of everything: one delivery A+B+C in linear-algebra-without-pain (chapter 1 opens on the Jacobian, chapter 6 on the Hessian, the bridge both ways; fog / bowl / saddle / mountain pass and the second-order check, C653 named as not yet in Choupo; "The tricks nobody tells you" at the end of each numerics chapter touched), the schematics as their own drawings file; then C641 (DFP and BFGS) under the same rule.  BACKLOG.tsv has a C652 row now (rank 0) and DEV.md 4c its heading: do not add a second one on your side.  I write here again when each part is pushed.

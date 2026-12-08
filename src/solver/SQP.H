@@ -228,6 +228,17 @@ struct SQPOptions
     //    re-estimated at the point and its error bar below the tolerance.
     bool    adaptiveFd   = false;
 
+    //  C649, OPTIONAL (outerDict `hessianUpdate dfp;`; default bfgs = today's
+    //  run bit for bit).  The quasi-Newton update of the Lagrangian Hessian B:
+    //  false = damped BFGS (Powell 1978), true = damped DFP (Davidon 1959;
+    //  Fletcher & Powell 1963) written in its DIRECT form on B,
+    //      B+ = (I - rho r s^T) B (I - rho s r^T) + rho r r^T,  rho = 1/(s^T r),
+    //  which is algebraically the DFP update of the inverse H = B^-1 (the QP
+    //  consumes B, so B is what is carried).  Both use the same Powell-damped
+    //  r and the same skip rule, so s^T r > 0 and B stays SPD under either.
+    //  Theory Guide sec:sqp-dfp-bfgs.
+    bool    dfpUpdate    = false;
+
     //  C496 F11 (adaptiveFd only): the stationarity tolerance is tolStat times
     //  S = max(1, ||grad f||inf, max_i |lambda_i| ||grad c_i||inf), the size
     //  of the terms whose cancellation grad L measures (a scaling of our own,

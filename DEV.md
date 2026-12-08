@@ -25415,6 +25415,18 @@ defect — look for what else went with it.
 
 > **C644. A SECTOR OF ANALYTIC UNITS SOLVED SIMULTANEOUSLY (2026-12-07).**  Master's thesis topic; C587 Part C.  Status: BACKLOG.tsv (THESIS).
 
+> **C645. RELIEF SCENARIO ASSISTANT (2026-12-08).**  Vítor: «Acrescenta isto tudo às tarefas».  Status: BACKLOG.tsv.
+
+> **C646. TWO-PHASE RELIEF BY THE OMEGA METHOD (2026-12-08).**  Vítor: «Acrescenta isto tudo às tarefas».  Status: BACKLOG.tsv.
+
+> **C647. EMERGENCY BLOWDOWN OF A VESSEL IN TIME (2026-12-08).**  Vítor: «Acrescenta isto tudo às tarefas».  Status: BACKLOG.tsv.
+
+> **C648. FLARE HEADER NETWORK AND BACK-PRESSURE (2026-12-08).**  Vítor: «Acrescenta isto tudo às tarefas».  Status: BACKLOG.tsv.
+
+> **C649. DFP AS A REAL OPTION OF THE SQP, WITH THEORY AND A TUTORIAL (2026-12-08).**  Vítor: for him and his students to learn quasi-Newton by reading and by running.  Status: BACKLOG.tsv.
+
+> **C652. EDUTOOLS: THE JACOBIAN AND THE HESSIAN IN PLAIN WORDS, WITH SCHEMATICS; THE TRICKS NOBODY TELLS YOU (2026-12-08).**  Vítor, relayed by Main (SESSIONS.md on edutools-c652, from "C652 IS URGENT"): ASAP, first in the EduTools queue, together with C641.  One delivery: the Jacobian opens linear-algebra chapter 1, the Hessian opens chapter 6 with the bridge; the fog/bowl/saddle answer to "is forcing positive definite cheating?" with the second-order check named as not yet in Choupo (C653); the standing rule that plain words ARE the chapter and every numerics chapter ends with "The tricks nobody tells you".  Status: BACKLOG.tsv.
+
 ## 4d. DIAGNOSED AND REVERTED, ready to be redone from this record
 
 > **2026-09-24.**  The change below was written, compiled, RUN, and then

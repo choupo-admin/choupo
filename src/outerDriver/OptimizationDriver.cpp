@@ -457,6 +457,19 @@ OptimizationDriver::OptimizationDriver(const DictPtr& d)
             else throw std::runtime_error("OptimizationDriver: options.fdMode"
                 " must be 'forward', 'central' or 'auto' (got '" + m + "')");
         }
+        if (op->found("hessianUpdate"))
+        {
+            //  C649: the quasi-Newton update of the SQP's Lagrangian Hessian.
+            //  bfgs (default, today's run) or dfp; both damped by Powell's rule.
+            if (method_ != Method::Sqp)
+                throw std::runtime_error("OptimizationDriver: options.hessianUpdate"
+                    " chooses the quasi-Newton update of `method sqp;` only");
+            const std::string m = op->lookupWord("hessianUpdate");
+            if      (m == "bfgs") dfpUpdate_ = false;
+            else if (m == "dfp")  dfpUpdate_ = true;
+            else throw std::runtime_error("OptimizationDriver: options.hessianUpdate"
+                " must be 'bfgs' or 'dfp' (got '" + m + "')");
+        }
         if (op->found("ipTol")) ipTol_ = op->lookupScalar("ipTol");
         if (op->found("gradientAudit"))
         {
@@ -1562,7 +1575,8 @@ int OptimizationDriver::runSqp()
     csv << ",kktStat,kktFeasEq,kktFeasIneq,kktCompl,mu,alpha\n";
 
     std::cout << "\n=========================  Optimisation (SQP)  =====================\n"
-              << "  method:        sqp  (line-search, damped-BFGS, L1 merit,\n"
+              << "  method:        sqp  (line-search, "
+              << (dfpUpdate_ ? "damped-DFP" : "damped-BFGS") << ", L1 merit,\n"
               << "                       active-set convex QP -- N&W Ch.18 / 16.5)\n"
               << "  variables:     " << n << "\n";
     for (const auto& v : vars_)
@@ -1707,8 +1721,15 @@ int OptimizationDriver::runSqp()
     // ----------------------------------------------------------------------
     auto sensed = [&](scalar f) { return (objSense_ == Sense::Maximise) ? -f : f; };
 
+    if (dfpUpdate_)
+        std::cout << "\n  [hessian update]  DFP (Davidon-Fletcher-Powell; `hessianUpdate dfp;`):"
+                     " the Lagrangian Hessian B is\n"
+                     "      updated by DFP in its direct form on B, with the same Powell"
+                     " damping (theta) and skip\n"
+                     "      rule as the default BFGS.  Theory Guide sec:sqp-dfp-bfgs.\n";
     std::cout << "\n  iter        f         ||gradL||   max|h|     maxg+     "
-                 "alpha    theta   mu        active-set / shadow prices\n"
+                 "alpha    theta   mu        active-set / shadow prices"
+              << (dfpUpdate_ ? "   [B update: DFP]" : "") << "\n"
               << "  ----  ------------  ---------  ---------  ---------  "
                  "-------  ------  --------  --------------------------------\n";
 
@@ -1717,6 +1738,7 @@ int OptimizationDriver::runSqp()
     o.fdStep  = fdStep_;
     o.central = fdCentral_;
     o.adaptiveFd = fdAuto_;
+    o.dfpUpdate  = dfpUpdate_;
     o.typX    = typX;
     o.tolFeasEq = 1.0e-6;     // equality residual is tol-scaled in the evaluator
 
