@@ -785,7 +785,7 @@ Section file: https://www.choupo.org/llm/capabilities/properties.md
 - Relative volatility of the olefin splitters against measured VLE (propylene/propane ...)
 - Hydrocarbon and light-gas mixtures from dilute gas to compressed liquid ...
 - Predicting an activity coefficient from molecular groups (UNIFAC, modified UNIFAC ...)
-- A PROOF that a liquid is stable (certify the liquid ...)
+- A PROOF that a liquid is stable (a column stage ...)
 
 ## Reactors, kinetics and reaction mechanisms
 
