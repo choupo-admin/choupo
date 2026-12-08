@@ -21,9 +21,9 @@
 
 import type { LessonLimit, LessonStep } from "../lessonStep.js";
 import type { QuizQuestion } from "../lessonQuiz.js";
-import { OPT_LIMITS, OPT_QUIZ, OPT_STEPS } from "../optimizersLesson.js";
+import { OPT_LIMITS, OPT_MADS_STEPS, OPT_QUIZ, OPT_STEPS } from "../optimizersLesson.js";
 import { BAYES_LIMITS, BAYES_QUIZ_IN_TOOL, BAYES_STEPS_IN_TOOL } from "./bayesOptLesson.js";
 
-export const OPT_STEPS_ALL: readonly LessonStep[] = [...OPT_STEPS, ...BAYES_STEPS_IN_TOOL];
+export const OPT_STEPS_ALL: readonly LessonStep[] = [...OPT_STEPS, ...BAYES_STEPS_IN_TOOL, ...OPT_MADS_STEPS];
 export const OPT_LIMITS_ALL: readonly LessonLimit[] = [...OPT_LIMITS, ...BAYES_LIMITS];
 export const OPT_QUIZ_ALL: readonly QuizQuestion[] = [...OPT_QUIZ, ...BAYES_QUIZ_IN_TOOL];

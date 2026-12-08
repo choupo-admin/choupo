@@ -87,7 +87,7 @@ export function DuplicateCaseModal({ opened, onClose }: { opened: boolean; onClo
       <Stack gap="sm">
         <Text size="xs" c="dimmed">
           Copies <code>{srcName}</code> to a sibling folder under a new name — a design
-          variant that can be changed independently and switch back and forth.
+          variant that is changed independently; the two cases stay side by side in the cases list.
         </Text>
         <TextInput
           label="Variant name" data-autofocus

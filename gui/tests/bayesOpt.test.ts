@@ -237,7 +237,7 @@ describe("the sections inside the optimizers chapter", () => {
     const { OPT_STEPS_ALL, OPT_QUIZ_ALL, OPT_LIMITS_ALL } = await import("../src/ui/methods/bayesOpt/optimizersWithBayes.js");
     const ns = OPT_STEPS_ALL.map((s) => s.n);
     expect(ns).toEqual(ns.map((_, i) => i + 1));
-    expect(ns.length).toBe(13);
+    expect(ns.length).toBe(19);   // 7 + the Bayesian card (6) + the C587 group (6)
     const have = new Set(ns);
     for (const q of OPT_QUIZ_ALL) for (const n of q.steps) expect(have.has(n)).toBe(true);
     expect(new Set(OPT_QUIZ_ALL.map((q) => q.id)).size).toBe(OPT_QUIZ_ALL.length);

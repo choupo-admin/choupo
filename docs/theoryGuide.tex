@@ -26166,6 +26166,50 @@ and the point, with $\varepsilon=10^{-4}$ declared and printed.  The time the
 key adds is the certifier's alone: 0.003 s (vlle08) to 0.06 s (vlle09) per
 flash on the laptop, measured (wall time with and without the key).
 
+\paragraph{By default since C655: the flash proves its liquids.}
+For \code{phaseSet LL} and \code{VLLE} the isothermal flash now runs the
+certifier by default, and the verdict decides.  It is run after the search,
+on the liquid phase's own activity model, on the components present (an
+absent component is exact to leave out: a trial containing it has
+$\mathrm{tm}=+\infty$), on one liquid of a split (the two share their
+tangent plane), and with the flash's \emph{own} decision threshold,
+$\varepsilon=10^{-3}=-\mathrm{tmTol}$, so that the proof and the search
+judge on one number.  PROVEN STABLE publishes the answer; UNDECIDED (the box
+budget, $2\times10^{5}$, is spent) publishes it with a NOTE; NOT CERTIFIABLE
+(a model with no interval enclosure, an equation-of-state liquid, a reactive
+package) publishes it and says why; UNSTABLE stops the run, not converged,
+with the composition below the threshold.  The marginal band of the search
+($-10^{-3}<\mathrm{tm}<-10^{-8}$) stays the search's announcement: the proof
+does not claim it empty.  \code{certifyLiquids no;} gives the unproven answer
+byte for byte; \code{yes} adds the older per-liquid block.  The certificate is
+not run for \code{phaseSet VL}, nor inside a column, an extractor or a scan,
+where the flash is an inner iteration (column31 would pay 111\,s more) and a
+verdict that changes the answer would make the outer map non-smooth.
+Measured on the shipped cases (docs/reviews/2026-12-08-c655-slice0 and the
+slice-1a run, every expected row unchanged):
+
+\begin{center}
+\begin{tabular}{lll}
+\hline
+case & verdict at $\varepsilon=10^{-3}$ & boxes \\
+\hline
+extraction01, vlle06, vlle04 (binaries) & PROVEN STABLE & 71, 65, 107 \\
+vlle01 (UNIQUAC) & NOT CERTIFIABLE & -- \\
+column31 (decanter state), vlle03, vlle05 & PROVEN STABLE & 1929, 2191, 2191 \\
+vlle07, vlle09, rcm01 & PROVEN STABLE & 4471, 4713, 4801 \\
+vlle08 (marginal third liquid) & PROVEN STABLE & 5063 \\
+\hline
+\end{tabular}
+\end{center}
+vlle08 is PROVEN at $10^{-3}$ although the props operation finds it UNSTABLE
+at its default $10^{-4}$: its third liquid, $\mathrm{tm}=-1.0134\times10^{-4}$,
+lies inside the marginal band, which the flash announces.  The added wall time
+is at most 0.1\,s per run.  At four and five components the default budget
+ends UNDECIDED: water, ethanol, benzene and 1-butanol needed 416\,223 boxes
+(3.05\,s) to be proven, and a five-component single liquid 1\,295\,093 boxes
+(13\,s), so the budget is kept at $2\times10^{5}$ (at most about 2\,s per
+solve) and such flashes publish with a NOTE.
+
 \paragraph{In the column: \code{certifyLiquids yes;} (C550 S2c, column half).}
 A \code{distillationColumn} accepts the same key in its \code{operation}
 dictionary.  After an accepted solve, on the pass that prints, each stage's

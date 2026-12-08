@@ -161,7 +161,7 @@ export function UserPointsPanel({ subject, candidates, claimable, componentFiles
       ? kToDisplay(data.points[p.index]!.T, tUnit) : p.x);
     const ok = pts.filter((p) => !p.outlier), bad = pts.filter((p) => p.outlier);
     const yOf = (p: typeof pts[number]) => (isT ? kToDisplay(p.measured, tUnit) : p.measured / 1000);
-    traces.push({ type: "scatter", mode: "markers", name: "user points", x: ok.map(xOf), y: ok.map(yOf),
+    traces.push({ type: "scatter", mode: "markers", name: "measured points", x: ok.map(xOf), y: ok.map(yOf),
       marker: { symbol: "circle-open", size: 9, line: { width: 1.8 } } });
     if (bad.length > 0)
       traces.push({ type: "scatter", mode: "markers", name: `outliers (${bad.length})`, x: bad.map(xOf), y: bad.map(yOf),
@@ -235,7 +235,7 @@ export function UserPointsPanel({ subject, candidates, claimable, componentFiles
         </Text>) : null}
       {data && <Text size="xs" c="dimmed" data-testid="outlier-rule">Outliers: {rule.text}</Text>}
 
-      {busy && <Group gap={8}><Loader size="xs" /><Text size="xs" c="dimmed">asking the engine at the points...</Text></Group>}
+      {busy && <Group gap={8}><Loader size="xs" /><Text size="xs" c="dimmed">the engine evaluates the model at the measured points...</Text></Group>}
       {runError && <EngineRefusal advice={refusalAdvice(runError, { activity: "ideal", eos: "idealGas", comps: [] }, NO_CTX)} />}
       {figure && (
         <Box style={{ height: narrow ? 360 : 380 }}>

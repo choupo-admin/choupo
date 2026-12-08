@@ -152,7 +152,7 @@ export function WelcomeScreen() {
           </Group>
           <Stack gap={4} align="center">
             <Text c="var(--mantine-color-text)" size="md" fw={600} ta="center" maw={640}>
-              The chemical industry must become cleaner; its processes are redesigned by the engineers who model them.
+              A cleaner chemical industry begins with models an engineer can read.
             </Text>
             <Text c="dimmed" size="sm" ta="center" maw={620}>
               Describe the process — the assistant authors transparent case
@@ -300,9 +300,8 @@ export function WelcomeScreen() {
           source of truth.
         </Text>
         <Text size="xs" c="dimmed" ta="center" maw={620}>
-          Contributions: bug reports, and proposals of a model, tutorial,
-          validation dataset or unit operation (development remains
-          maintainer-led).
+          Bug reports and proposals (a model, a tutorial, a validation dataset,
+          a unit operation) are welcome; development remains maintainer-led.
         </Text>
         <Text size="xs" c="dimmed" ta="center">
           Created and maintained by{" "}
