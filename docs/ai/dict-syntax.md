@@ -453,19 +453,25 @@ Rule of thumb: to know a unit's output order, read its `producedStreams()` in th
 source (glass-box) or the per-op entry in `unit-ops.md`.  Never assume the name you
 wrote selects the stream — position does.
 
-## `isothermalFlash` `operation { certifyLiquids yes; }` (opt-in, information only)
+## `isothermalFlash` `operation { certifyLiquids no; }` (the proof is the default for LL and VLLE, C655)
 
-After the result, each liquid the flash publishes (and the feed when it is one
-single liquid) is handed to the stability certifier at the flash's own T and P
-and one verdict line is printed: `PROVEN STABLE` (tm >= -eps for every trial
-composition, eps and the box count printed), `UNSTABLE` (a composition y with
-tm < -eps), `UNDECIDED` (box budget out) or `NOT CERTIFIABLE` with its reason
-(an activity model with no interval enclosure -- NRTL only so far --, a liquid
-with a component at z <= 0, a reactive package).  Every verdict is "proven for
-the model and parameters as stored, at (T, P)": a statement about the model's
-Gibbs surface, not about the real mixture.  It never refuses, never changes
-the answer, the regime or the exit code; printed at verbosity >= 2.  Absent
-or `no`: output byte-identical.  Theory: `sec:stability-certificate`.
+For `phaseSet LL` and `VLLE` the flash PROVES its published liquids by
+default: the stability certifier bounds the tangent-plane distance on every
+box of the composition simplex, at the flash's own T and P, with the
+liquid phase's own activity model, on the components present, and with the
+flash's own decision threshold (eps = 1e-3) and a budget of 200000 boxes.
+`PROVEN STABLE`: published, one line at verbosity >= 2.  `UNDECIDED` (the
+budget is spent; usual at four or more components): published, a NOTE.
+`NOT CERTIFIABLE` (an activity model with no interval enclosure -- NRTL only
+so far --, an equation-of-state liquid, a reactive package): published, one
+line saying why.  `UNSTABLE`: the run stops, not converged (exit 2), naming
+the composition below the threshold.  Every verdict is "proven for the model
+and parameters as stored, at (T, P)", not about the real mixture.  The
+marginal band of the search (tm between -1e-3 and -1e-8) is announced by the
+search, not proven.  Not run for `phaseSet VL`, nor inside a column, an
+extractor or a scan.  `no`: the unproven answer, output byte-identical to
+before C655.  `yes`: the default plus the older per-liquid block (C550 S2c).
+Any other word is an error.  Theory: `sec:stability-certificate`.
 
 ## `isothermalFlash` model slot: `nonsmooth` (vapour-liquid, opt-in, C550 S5)
 

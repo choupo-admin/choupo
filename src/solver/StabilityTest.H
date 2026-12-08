@@ -165,6 +165,12 @@ struct StabilityResult
 //  and of any activity model's own iteration, and a trial closer to the feed
 //  than 1e-3 in every mole fraction is the trivial point, not a phase.
 constexpr scalar tmMarginalFloor    = 1.0e-8;
+
+//  The flash's own refusal threshold: a trial phase with tm below this makes
+//  the test say `unstable` (the default of `michelsenTPD`'s `tmTol`).  The
+//  stability certificate of the flash (C655) proves on the SAME number, so
+//  the proof and the search judge on one band.
+constexpr scalar tmRefusalThreshold = -1.0e-3;
 constexpr scalar tmMarginalDistinct = 1.0e-3;
 
 //  EXTRA TRIAL STARTS (C538 slice A).  The default is the flash's own set
@@ -195,7 +201,7 @@ StabilityResult michelsenTPD(const Phase&    phase,
     scalar          T,
     scalar          P,
     const sVector&  z,
-    scalar          tmTol     = -1.0e-3,
+    scalar          tmTol     = tmRefusalThreshold,
     int             maxIter   = 100,
     scalar          ssTol     = 1.0e-6,
     const StabilityStarts& extra = StabilityStarts{});

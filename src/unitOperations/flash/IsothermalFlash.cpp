@@ -38,6 +38,7 @@ License
 #include "solver/NewtonRaphson.H"
 #include "solver/StabilityTest.H"
 #include "solver/StabilityCertificate.H"
+#include "unitOperations/flash/LiquidCertificate.H"
 #include "unitOperations/flash/LiquidLiquidSplit.H"
 #include "unitOperations/flash/IncipientPhase.H"
 #include "solver/Wegstein.H"
@@ -523,9 +524,9 @@ static std::string marginalPublishedSentenceFor(
 }
 
 FlashSolution
-IsothermalFlash::solveCore(const FlashInput&    in,
-                           const ThermoPackage& thermo,
-                           const FlashOptions&  opts)
+IsothermalFlash::solveSearch(const FlashInput&    in,
+                             const ThermoPackage& thermo,
+                             const FlashOptions&  opts)
 {
     FlashSolution sol;
     const std::size_t n = in.z.size();
@@ -2161,7 +2162,7 @@ IsothermalFlash::solveCore(const FlashInput&    in,
             //  ---- VL first ----
             if (!seqDone) do
             {
-                FlashOptions sub = opts;
+                FlashOptions sub = opts; sub.certifyLiquids = false;
                 sub.phaseSet   = PhaseSet::VL;
                 sub.verbosity  = 0;
                 sub.llTpdFirst = false;
@@ -2487,7 +2488,7 @@ IsothermalFlash::solveCore(const FlashInput&    in,
             //  below refuses.
             if (tpdUnstable != vapourForms)
             {
-                FlashOptions sub = opts;
+                FlashOptions sub = opts; sub.certifyLiquids = false;
                 sub.phaseSet  = tpdUnstable ? PhaseSet::LL : PhaseSet::VL;
                 sub.verbosity = 0;
                 FlashSolution s2 = solveCore(in, thermo, sub);
@@ -2619,7 +2620,7 @@ IsothermalFlash::solveCore(const FlashInput&    in,
             //  A present gas-only species lives in the vapour this demotion would
             //  discard (it would vanish from the outlets): the vapour-liquid flash
             //  answers instead, announced (review of 8b0a2df85, S2-d).
-            FlashOptions sub = opts;
+            FlashOptions sub = opts; sub.certifyLiquids = false;
             sub.phaseSet  = PhaseSet::VL;
             sub.verbosity = 0;
             FlashSolution s2 = solveCore(in, thermo, sub);
@@ -2722,7 +2723,7 @@ IsothermalFlash::solveCore(const FlashInput&    in,
                 return true;
             };
 
-            FlashOptions sub = opts;
+            FlashOptions sub = opts; sub.certifyLiquids = false;
             sub.phaseSet  = dropVapour ? PhaseSet::LL : PhaseSet::VL;
             sub.verbosity = 0;
             FlashSolution s2 = solveCore(in, thermo, sub);
@@ -2764,7 +2765,7 @@ IsothermalFlash::solveCore(const FlashInput&    in,
                         }
                         else
                         {
-                            FlashOptions sv = opts;
+                            FlashOptions sv = opts; sv.certifyLiquids = false;
                             sv.phaseSet  = PhaseSet::VL;
                             sv.verbosity = 0;
                             FlashSolution s3 = solveCore(in, thermo, sv);
@@ -3527,6 +3528,16 @@ FlashOptions IsothermalFlash::readOptions(const DictPtr&       dict,
     if (dict->lookupWordOrDefault("model", "") == "gibbsMinimisation"
         && opts.phaseSet != PhaseSet::VL)
         opts.llTpdFirst = false;
+    //  C655: the liquid stability certificate is the DEFAULT of LL and VLLE.
+    const std::string certWord = operDict->lookupWordOrDefault("certifyLiquids", "");
+    if (!certWord.empty() && certWord != "yes" && certWord != "no")
+        throw std::runtime_error("isothermalFlash"
+            + (dict->found("name") ? " '" + dict->lookupWord("name") + "'"
+                                   : std::string())
+            + ": `certifyLiquids " + certWord
+            + ";` is not a word (expected 'yes' or 'no')");
+    opts.certifyLiquids = opts.phaseSet != PhaseSet::VL && certWord != "no";
+    opts.certifyLiquidsAnnounced = certWord == "yes";
     return opts;
 }
 
@@ -3721,10 +3732,11 @@ int IsothermalFlash::solve(const DictPtr& dict,
     //  the flowsheet turns a non-zero return into "failed to converge" and
     //  a recycle's quiet passes print nothing, so the reason would be lost
     //  exactly where it is needed (the Mixer's posture).
-    if (opts.phaseSet == PhaseSet::LL && !sol.converged)
+    if ((opts.phaseSet == PhaseSet::LL || sol.certificateRefused) && !sol.converged)
     {
         std::ostringstream m;
-        m << "isothermalFlash (phaseSet LL) at T = " << in.T << " K: "
+        m << "isothermalFlash (phaseSet "
+          << (opts.phaseSet == PhaseSet::LL ? "LL" : "VLLE") << ") at T = " << in.T << " K: "
           << sol.regime << ".\n  Feed:";
         for (std::size_t i = 0; i < thermo.n(); ++i)
             m << "  " << thermo.comp(i).name() << " " << std::setprecision(6)
@@ -4461,5 +4473,18 @@ UnitAcceptance IsothermalFlash::acceptance() const
 }
 
 
-} // namespace Choupo
+//  C655: the search, then the liquid stability certificate (see
+//  LiquidCertificate.H).  Sub-solves of the search clear the flag.
+FlashSolution
+IsothermalFlash::solveCore(const FlashInput&    in,
+                           const ThermoPackage& thermo,
+                           const FlashOptions&  opts)
+{
+    FlashSolution sol = solveSearch(in, thermo, opts);
+    if (opts.certifyLiquids && opts.phaseSet != PhaseSet::VL)
+        applyLiquidCertificate(sol, thermo, in.T, in.P, opts.verbosity,
+                               opts.certifyLiquidsAnnounced);
+    return sol;
+}
 
+} // namespace Choupo

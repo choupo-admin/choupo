@@ -448,9 +448,10 @@ export const PHASES_LIMITS: readonly { id: string; title: string; body: string }
     body: "The interval enclosure exists today for plain NRTL only; any other model, NRTL with "
       + "ternary terms, or a feed with a zero mole fraction ends in NOT CERTIFIABLE, which the "
       + "operation reports as an error and not as a verdict on the liquid.  For the case of the "
-      + "decanter of this section the engine's flash prints the certificate of its published "
-      + "liquids only when the option certifyLiquids yes is set, and the shipped case does not "
-      + "set it.",
+      + "decanter of this section the engine's flash proves its published liquids by default, on "
+      + "its own decision threshold of the tangent-plane distance (minus one thousandth, against the "
+      + "operation's default of minus one ten-thousandth); the marginal band between that threshold "
+      + "and the floor stays the search's announcement, and certifyLiquids no turns the proof off.",
   },
   {
     id: "citation",

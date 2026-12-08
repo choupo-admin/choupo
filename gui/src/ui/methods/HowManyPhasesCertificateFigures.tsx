@@ -210,6 +210,13 @@ export function parseSecondOrder(log: string | null | undefined): SecondOrderRea
 export interface MarginalRead { point: string; tm: string; sentence: string }
 
 /** The marginal liquid the flash announced: the composition of the further liquid and its tm. */
+/** The flash's own proof of its published liquids (C655: on by default for LL and VLLE, on the flash's refusal threshold). */
+export function parseFlashProof(log: string | null | undefined): { verdict: string; eps: string; boxes: string } | null {
+  if (!log) return null;
+  const m = /\[flash\] liquids (PROVEN STABLE|UNSTABLE|UNDECIDED|NOT CERTIFIABLE): tm [>=<]+ ?(-?[0-9.e+-]+)[^\n]*?\((\d+) boxes/.exec(log);
+  return m ? { verdict: m[1]!, eps: m[2]!, boxes: m[3]! } : null;
+}
+
 export function parseMarginal(log: string | null | undefined): MarginalRead | null {
   if (!log) return null;
   const m = /a published liquid is marginal: in liquid alpha a further liquid at \(([^)]*)\) has tm = ([-0-9.e+]+)/.exec(log);
@@ -503,6 +510,7 @@ export function CertificateEngineExample({ runs }: { runs: CertificateRuns }): J
   const so = parseSecondOrder(runs.decanter);
   const tmMin = parseTmMin(runs.decanter);
   const marg = parseMarginal(runs.decanter);
+  const proof = parseFlashProof(runs.decanter);
   const have = certs.length > 0;
   const quoted = [
     ...certs.map((x) => x.c.sentence),
@@ -583,10 +591,13 @@ export function CertificateEngineExample({ runs }: { runs: CertificateRuns }): J
         {marg && (
           <Box data-marginal=""><P>
             The two liquids the flash then published are marginal: a further liquid at ({marg.point}) has
-            tm = {marg.tm}, above the threshold of the engine's test, so the answer stands and is announced. The certificate of
-            those two liquids is an option of the flash (certifyLiquids yes), which the shipped case does not
-            set, so no shipped case prints it; the third column of this row stays empty for that reason and no number
-            stands in its place.
+            tm = {marg.tm}, above the threshold of the engine's test, so the answer stands and is announced.
+            {proof
+              ? <> The flash then proves those two liquids by itself, as every liquid-liquid flash does by default: {proof.verdict} at
+                  tm &ge; {proof.eps} in {proof.boxes} boxes. The proof uses the flash&apos;s own decision threshold: every
+                  composition of the simplex lies above it. The marginal band between that threshold and the floor, where the
+                  further liquid lies, stays the search&apos;s announcement.</>
+              : <> This log carries the search&apos;s verdict alone.</>}
           </P></Box>
         )}
         {quoted.length > 0 && (
@@ -741,7 +752,7 @@ export const TRICKS_THREE_WAYS: readonly Trick[] = [
     what: "The substitution starts from each component nearly pure (mole fraction 0.99) and from the feed shifted by 0.05 in mole fraction; a caller may add starts.",
     why: "A search needs places to start from: the pure starts reach the phase rich in each component, the shifted feed a weak instability close to the feed.",
     hides: "A dip whose basin holds none of the starts is not seen, and nothing in the result says that none was looked for there.",
-    log: "The probes are counted in the work line \"[stability] second-order tm: N probes, ...\" (text StabilityTest.cpp:525-528, printed at verbosity 3, IsothermalFlash.cpp:1090); the places of the starts are announced in no log line (StabilityTest.cpp:460-476)." },
+    log: "The probes are counted in the work line \"[stability] second-order tm: N probes, ...\" (text StabilityTest.cpp:525-528, printed at verbosity 3, IsothermalFlash.cpp:1091); the places of the starts are announced in no log line (StabilityTest.cpp:460-476)." },
   { name: "The lowest value over every iterate",
     what: "The test keeps the lowest tm met at any step of any start, not the value where the iteration ends.",
     why: "On a symmetric liquid model the iteration passes near the dip and then drifts to the trivial point y = z, where tm is zero (StabilityTest.cpp:90-100).",
@@ -751,12 +762,12 @@ export const TRICKS_THREE_WAYS: readonly Trick[] = [
     what: "The feed is called unstable when the lowest tm is below -1e-3; between -1e-3 and -1e-8, at a composition more than 1e-3 away from the feed, the result is marginal.",
     why: "Near a critical solution point tm is as small as the roundoff of the arithmetic, and a split below that scale is no split the solver can resolve.",
     hides: "A feed with tm between -1e-3 and 0 is called one liquid unless the marginal band catches it.",
-    log: "\"unstable = MARGINAL (a split is attempted; it decides)\" (IsothermalFlash.cpp:789-790) and \"a published liquid is marginal: ...\" (IsothermalFlash.cpp:492-499); constants StabilityTest.H:167-168 and the rule StabilityTest.cpp:508-516." },
+    log: "\"unstable = MARGINAL (a split is attempted; it decides)\" (IsothermalFlash.cpp:790-791) and \"a published liquid is marginal: ...\" (IsothermalFlash.cpp:493-500); constants StabilityTest.H:167-174 and the rule StabilityTest.cpp:508-516." },
   { name: "What a substitution counts as converged",
     what: "A start stops after 100 passes or when the sum of the changes of the mole numbers falls below 1e-6.",
     why: "The iteration carries no gradient to test, so the size of the step stands in for it.",
     hides: "A small step is not a flat ground: a slow descent can stop on a slope.",
-    log: "The passes appear as \"substitution steps\" in the work line (StabilityTest.cpp:525-528); the call passes 100 and 1e-6 (IsothermalFlash.cpp:779-780; StabilityTest.cpp:128-142)." },
+    log: "The passes appear as \"substitution steps\" in the work line (StabilityTest.cpp:525-528); the call passes 100 and 1e-6 (IsothermalFlash.cpp:780-781; StabilityTest.cpp:128-142)." },
   { name: "Newton with a shifted Hessian",
     what: "The finish takes Newton steps on tm; when the Hessian is not positive definite, a constant is added to its diagonal (raised tenfold from 1e-3) until the step goes down by a set fraction of the predicted fall (1e-4).",
     why: "A pure Newton step on ground that curves downward in some direction can climb; the shifted table is the pretended bowl of the chapter on definiteness.",

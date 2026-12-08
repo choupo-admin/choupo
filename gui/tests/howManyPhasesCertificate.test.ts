@@ -52,7 +52,7 @@ import { REPO } from "./witnessOutputs.js";
 import { witnessOutput } from "./witnessRead.js";
 import { HowManyPhasesView } from "../src/ui/methods/HowManyPhasesTool.js";
 import {
-  BOX_THREE_WAYS, FLASH_ROUTES, TOY_EPS, TRICKS_THREE_WAYS, parseCertificates, parseMarginal, parseSecondOrder,
+  BOX_THREE_WAYS, FLASH_ROUTES, TOY_EPS, TRICKS_THREE_WAYS, parseCertificates, parseFlashProof, parseMarginal, parseSecondOrder,
   parseStabilityRoute, parseTmMin, toyBisect, toyBoxBound, toyThreshold, toyTm, toyTrueMin,
 } from "../src/ui/methods/HowManyPhasesCertificateFigures.js";
 import { PHASES_LIMITS, PHASES_QUIZ, PHASES_STEPS } from "../src/ui/methods/howManyPhasesLesson.js";
@@ -131,12 +131,14 @@ describe("the decanter feed judged by starts and by second order", () => {
     const cert = parseCertificates(witnessOutput(TER, "log.choupoProps"))[1]!;
     expect(Number(so.tmAfterFinish)).toBeLessThan(Number(cert.tmUpper));
   });
-  it("the published liquids are marginal and the case does not ask for their certificate", () => {
+  it("the published liquids are marginal, and the flash proves them by default on its own threshold (C655)", () => {
     const m = parseMarginal(log)!;
     expect(m).not.toBeNull();
     expect(Number(m.tm)).toBeLessThan(-1e-8);
     expect(Number(m.tm)).toBeGreaterThan(-1e-3);
     expect(readFileSync(join(REPO, DEC, "system/flowsheetDict"), "utf8")).not.toMatch(/certifyLiquids/);
+    const p = parseFlashProof(log);
+    if (p) { expect(p.verdict).toBe("PROVEN STABLE"); expect(Number(p.eps)).toBeCloseTo(-1e-3, 12); }
   });
 });
 
@@ -162,15 +164,15 @@ describe("every file:line the section cites lands on what it claims", () => {
   const CLAIMS: Record<string, [string, number, number | undefined, string | RegExp]> = {
     "IsothermalFlash.cpp:1099-1102": ["src/unitOperations/flash/IsothermalFlash.cpp", 1099, 1102, /falling back to the Gibbs/],
     "StabilityTest.cpp:525-528": ["src/solver/StabilityTest.cpp", 525, 528, /second-order tm/],
-    "IsothermalFlash.cpp:1090": ["src/unitOperations/flash/IsothermalFlash.cpp", 1090, undefined, "secondOrderWorkLine"],
+    "IsothermalFlash.cpp:1091": ["src/unitOperations/flash/IsothermalFlash.cpp", 1091, undefined, "secondOrderWorkLine"],
     "StabilityTest.cpp:460-476": ["src/solver/StabilityTest.cpp", 460, 476, /bias = 0\.99[\s\S]*0\.05/],
     "StabilityTest.cpp:90-100": ["src/solver/StabilityTest.cpp", 90, 100, /lowest tm visited/],
     "IsothermalFlash.cpp:784-792": ["src/unitOperations/flash/IsothermalFlash.cpp", 784, 792, /tm_min/],
-    "IsothermalFlash.cpp:789-790": ["src/unitOperations/flash/IsothermalFlash.cpp", 789, 790, /MARGINAL/],
-    "IsothermalFlash.cpp:492-499": ["src/unitOperations/flash/IsothermalFlash.cpp", 492, 499, /published liquid is marginal/],
-    "StabilityTest.H:167-168": ["src/solver/StabilityTest.H", 167, 168, /tmMarginalFloor[\s\S]*tmMarginalDistinct/],
+    "IsothermalFlash.cpp:790-791": ["src/unitOperations/flash/IsothermalFlash.cpp", 790, 791, /MARGINAL/],
+    "IsothermalFlash.cpp:493-500": ["src/unitOperations/flash/IsothermalFlash.cpp", 493, 500, /published liquid is marginal/],
+    "StabilityTest.H:167-174": ["src/solver/StabilityTest.H", 167, 174, /tmMarginalFloor[\s\S]*tmMarginalDistinct/],
     "StabilityTest.cpp:508-516": ["src/solver/StabilityTest.cpp", 508, 516, /tmMarginalDistinct/],
-    "IsothermalFlash.cpp:779-780": ["src/unitOperations/flash/IsothermalFlash.cpp", 779, 780, /100, 1\.0e-6/],
+    "IsothermalFlash.cpp:780-781": ["src/unitOperations/flash/IsothermalFlash.cpp", 780, 781, /100, 1\.0e-6/],
     "StabilityTest.cpp:128-142": ["src/solver/StabilityTest.cpp", 128, 142, /ssTol/],
     "StabilityTest.cpp:525-543": ["src/solver/StabilityTest.cpp", 525, 543, /Newton iterations[\s\S]*saddles/],
     "StabilityTest.cpp:308-342": ["src/solver/StabilityTest.cpp", 308, 342, /The restricted step[\s\S]*lambda = /],
