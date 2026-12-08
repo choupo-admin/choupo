@@ -254,7 +254,7 @@ export function FogHillside(): JSX.Element {
 export function NarrowWideValley(): JSX.Element {
   const slope = 2;
   const panels = [
-    { k: 8, title: "narrow valley", cx: 140 },
+    { k: 10, title: "narrow valley", cx: 140 },
     { k: 1, title: "wide valley", cx: 420 },
   ].map((p) => ({ ...p, x0: slope / p.k, ...parabolaStep(p.k, 0, slope / p.k) }));
   const SX = 42, SY = 24, BASE = 214;

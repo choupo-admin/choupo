@@ -230,15 +230,17 @@ describe("every file:line the lesson cites lands on what it claims", () => {
     "SQP.cpp:1448-1450": ["src/solver/SQP.cpp", 1448, 1450, /exceeds the stationarity tolerance/],
     "SQP.cpp:1495": ["src/solver/SQP.cpp", 1495, undefined, "KKT conditions satisfied"],
     "SQP.cpp:1666-1669": ["src/solver/SQP.cpp", 1666, 1669, /sBs > 1\.0e-14[\s\S]*sy >= 0\.2 \* sBs[\s\S]*\(0\.8 \* sBs\) \/ \(sBs - sy\)/],
-    "SQP.cpp:1719": ["src/solver/SQP.cpp", 1719, undefined, "t.theta = theta"],
-    "SQP.cpp:1720": ["src/solver/SQP.cpp", 1720, undefined, "t.alpha = alpha"],
+    "SQP.cpp:1727": ["src/solver/SQP.cpp", 1727, undefined, "Maratos: full step improved feasibility"],
+    "OptimizationDriver.cpp:1731": ["src/outerDriver/OptimizationDriver.cpp", 1731, undefined, "alpha    theta   mu"],
+    "OptimizationDriver.cpp:1775": ["src/outerDriver/OptimizationDriver.cpp", 1775, undefined, "t.alpha"],
+    "OptimizationDriver.cpp:1776": ["src/outerDriver/OptimizationDriver.cpp", 1776, undefined, "t.theta"],
     "SQP.cpp:1721": ["src/solver/SQP.cpp", 1721, undefined, "t.fdReport = fdReportStr"],
     "SQP.cpp:1724-1726": ["src/solver/SQP.cpp", 1724, 1726, /skipped -- curvature condition violated,[\s\S]*likely gradient noise/],
     "StabilityTest.H:39-43": ["src/solver/StabilityTest.H", 39, 43, /Is there another composition y at which the chemical potential[\s\S]*lies strictly below the tangent plane[\s\S]*If yes \(TPD < 0\)/],
     "StabilityTest.cpp:71-75": ["src/solver/StabilityTest.cpp", 71, 75, /scalar tm = 1\.0;[\s\S]*tm \+= Yi \* \(std::log\(Yi\) \+ lnGamma\[i\] - h\[i\] - 1\.0\)/],
   };
   const all = `${prose}\n${readFileSync(new URL("../src/ui/methods/linearAlgebraLesson.ts", import.meta.url), "utf-8")}\n${readFileSync(new URL("../src/ui/methods/LinearAlgebraTool.tsx", import.meta.url), "utf-8")}`;
-  const cited = new Set([...all.matchAll(/\b((?:NewtonND|Rosenbrock23|LU|SQP|StabilityTest)\.cpp|(?:BlockTridiagonal|ActiveSetQP|StabilityTest|NewtonND)\.H):(\d+)(?:-(\d+))?/g)]
+  const cited = new Set([...all.matchAll(/\b((?:NewtonND|Rosenbrock23|LU|SQP|StabilityTest|OptimizationDriver)\.cpp|(?:BlockTridiagonal|ActiveSetQP|StabilityTest|NewtonND)\.H):(\d+)(?:-(\d+))?/g)]
     .map((m) => `${m[1]}:${m[2]}${m[3] ? `-${m[3]}` : ""}`));
   it("no citation is left without a claim, and no claim is left without a citation", () => {
     for (const c of cited) expect(CLAIMS[c], `uncovered citation ${c}`).toBeDefined();

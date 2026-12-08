@@ -190,7 +190,7 @@ function Example6(): JSX.Element {
   return (
     <Example n={6} title="Two tables: the signs of the entries and the sign of x'Ax"
       arithmetic="x'Ax at x = (1, −1); eigenvalues by Jacobi rotations">
-      <Tex mode="display" src={`A_1 = ${bmat(A_ALL_POSITIVE)},\; x'A_1x = ${rise(A_ALL_POSITIVE, [1, -1])}; \\qquad A_2 = ${bmat(A_NEGATIVE_ENTRIES)},\; x'A_2x = ${rise(A_NEGATIVE_ENTRIES, [1, -1])}`} />
+      <Tex mode="display" src={`A_1 = ${bmat(A_ALL_POSITIVE)},\\; x'A_1x = ${rise(A_ALL_POSITIVE, [1, -1])}; \\qquad A_2 = ${bmat(A_NEGATIVE_ENTRIES)},\\; x'A_2x = ${rise(A_NEGATIVE_ENTRIES, [1, -1])}`} />
       <Text size="sm">
         The eigenvalues of A₁ are {e1v.map(g4).join(" and ")} (indefinite: a saddle); those of A₂ are
         {" "}{e2v.map(g4).join(" and ")} (positive definite: a bowl). The entries of A₁ are all positive and
@@ -402,7 +402,7 @@ const TRICKS_HESSIAN: readonly Trick[] = [
     what: "When the measured curvature s′y along the last step is less than a fifth of what the table B says (s′Bs), y is replaced by a mixture of y and Bs, with θ = 0.8 s′Bs/(s′Bs − s′y).",
     why: "The update keeps B positive definite only if the measured curvature is positive; the mixture makes it so.",
     hides: "B no longer equals the measured curvature: a direction in which the true ground curves downward is smoothed away.",
-    log: "Announced in no log line today: θ is recorded for every iteration of the SQP trace (SQP.cpp:1719); the rule is SQP.cpp:1666-1669." },
+    log: "The column theta of the optimiser's iteration table: 1.0000 when the update is undamped, below 1 when it is damped (header OptimizationDriver.cpp:1731, value OptimizationDriver.cpp:1776; the rule SQP.cpp:1666-1669)." },
   { name: "Skipped update",
     what: "When even the damped pair is unusable (the products s′r or s′Bs are not above 1e-14), B is left unchanged for that step.",
     why: "An update with a non-positive s′r would destroy the positive definiteness of B.",
@@ -427,7 +427,7 @@ const TRICKS_HESSIAN: readonly Trick[] = [
     what: "A step is shortened until a merit function, the objective plus the constraint violation, decreases (header SQP.cpp:30).",
     why: "The objective and the constraints pull in different directions, and one number is needed to judge a step.",
     hides: "A step that improves feasibility but is rejected by the merit function is the Maratos effect; progress stalls.",
-    log: "Announced in no log line today as a line search: the step length α is recorded for every iteration (SQP.cpp:1720); the Maratos case writes a note to the iteration." },
+    log: "The column alpha of the optimiser's iteration table: 1 for the full step, less when the step was shortened (header OptimizationDriver.cpp:1731, value OptimizationDriver.cpp:1775); the Maratos case writes a note to the iteration (SQP.cpp:1727)." },
   { name: "Convex QP",
     what: "Every SQP step solves a quadratic programme whose matrix B must be symmetric positive definite.",
     why: "A positive definite B makes the QP a bowl in a box: it has one solution that the active-set method finds.",
@@ -495,8 +495,8 @@ export function LinearAlgebraTool(): JSX.Element {
       bench(<Stack gap="xs">
         <P>
           This table is the Jacobian: it is f′ for many equations at once, a map of how each equation reacts to each
-          unknown. In a distillation column, if the temperature on tray 5 rises by 1 K, the energy balance of tray 5
-          moves a great deal, those of trays 4 and 6 a little, and that of tray 1 not at all, because a tray is
+          unknown. In a distillation column, if the temperature on tray 3 rises by 1 K, the energy balance of tray 3
+          moves a great deal, those of trays 2 and 4 a little, and those of trays 1 and 5 not at all, because a tray is
           connected only to its neighbours and the entry is zero. The zeros leave a band along the diagonal, which
           is why the structure of the table decides the cost of the solve (section 5). The Newton step then
           reads

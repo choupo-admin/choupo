@@ -83,11 +83,11 @@ describe("the numbers behind the figures", () => {
     expect(newtonStep1D((x) => x * x - 2, (x) => 2 * x, 2)).toBeCloseTo(1.5, 12);
   });
   it("same slope, the narrow valley steps short and the wide valley far", () => {
-    const narrow = parabolaStep(8, 0, 0.25), wide = parabolaStep(1, 0, 2);
+    const narrow = parabolaStep(10, 0, 0.2), wide = parabolaStep(1, 0, 2);
     expect(narrow.slope).toBeCloseTo(wide.slope, 12);
-    expect(narrow.step).toBeCloseTo(-0.25, 12);
+    expect(narrow.step).toBeCloseTo(-0.2, 12);
     expect(wide.step).toBeCloseTo(-2, 12);
-    expect(Math.abs(wide.step) / Math.abs(narrow.step)).toBeCloseTo(8, 12);
+    expect(Math.abs(wide.step) / Math.abs(narrow.step)).toBeCloseTo(10, 12);
   });
   it("the band has 3n-2 cells, Murphree adds the upper part", () => {
     const n = 5, count = (m: boolean[][]): number => m.flat().filter(Boolean).length;
