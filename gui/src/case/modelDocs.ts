@@ -490,6 +490,7 @@ const SLOT_MODEL_DEST: Record<string, ModelDest> = {
   //  (sec:meshAnalyticJacobianTwoLiquids, one level down, adds the split stages).
   "distillationColumn.jacobian":                                   { guide: "theory", dest: "sec:meshAnalyticJacobian" },
   "distillationColumn.designRules.condenser":                      { guide: "theory", dest: "sec:column-parts" },
+  "distillationColumn.operation.certifyLiquids":                   { guide: "theory", dest: "sec:stability-certificate" },
   "distillationColumn.liquidPhases":                               { guide: "theory", dest: "sec:column-phase-policy" },
   // the sizing block's condenser in zones, and the computed steam film (C539)
   "distillationColumn.designRules.condenser.zones":                { guide: "theory", dest: "sec:condenser-zones" },
@@ -536,6 +537,9 @@ const SLOT_MODEL_DEST: Record<string, ModelDest> = {
   "flash.operation.certifyLiquids":                                { guide: "theory", dest: "sec:stability-certificate" },
   "flash.model:tpdNewton":                                         { guide: "theory", dest: "sec:ll-stability-driven" },
   //  C550 S3c: the stability-driven route is the default; the teaching word opens the same section.
+  //  C550 S5: the nonsmooth VL equation (Watson 2018 eq. 4.26), opt-in.
+  "isothermalFlash.model:nonsmooth":                               { guide: "theory", dest: "sec:flash-nonsmooth" },
+  "flash.model:nonsmooth":                                         { guide: "theory", dest: "sec:flash-nonsmooth" },
   "isothermalFlash.model:gibbsMinimisation":                       { guide: "theory", dest: "sec:ll-stability-driven" },
   "flash.model:gibbsMinimisation":                                 { guide: "theory", dest: "sec:ll-stability-driven" },
   "column.model:totalReflux":                                      { guide: "theory", dest: "sec:total-reflux" },

@@ -11,8 +11,9 @@ Registered names: 62 steady units, 9 batch vessels, 4 time-integrated units, 60 
 
 ## Parts: the file that holds each steady unit and each props operation
 
-- [`registry-reference-units-a-h.md`](registry-reference-units-a-h.md): Steady units, 27 entries, `absorber` to `hydrocyclone`
-- [`registry-reference-units-i-v.md`](registry-reference-units-i-v.md): Steady units, 26 entries, `ionExchanger` to `valve`
+- [`registry-reference-units-a-d.md`](registry-reference-units-a-d.md): Steady units, 16 entries, `absorber` to `dewT`
+- [`registry-reference-units-d-m.md`](registry-reference-units-d-m.md): Steady units, 16 entries, `distillationColumn` to `mixer`
+- [`registry-reference-units-m-v.md`](registry-reference-units-m-v.md): Steady units, 22 entries, `multiStreamHX` to `valve`
 - [`registry-reference-props-a-f.md`](registry-reference-props-a-f.md): Property operations, 18 entries, `activityCoefficients` to `fitParameters`
 - [`registry-reference-props-f-p.md`](registry-reference-props-f-p.md): Property operations, 20 entries, `flashSpec` to `polarisationIndex`
 - [`registry-reference-props-p-v.md`](registry-reference-props-p-v.md): Property operations, 22 entries, `poreTransport` to `vleConsistency`
@@ -225,6 +226,6 @@ eta* n >=0 <=1
 - Registered with no schema: `batchAdsorber`, `batchCrystalliser`, `batchReactor`, `batchStill`, `fixedBedAdsorber`.
 - Schema with no registered type: none.
 - Registries whose names the scanner cannot read: none (they register by another form; read the class).
-- Word keys: 131 of the 409 string keys carry their complete list of words in braces; for the others the words are in the key's description in `schemas-reference.md` or in the unit's source.
+- Word keys: 133 of the 411 string keys carry their complete list of words in braces; for the others the words are in the key's description in `schemas-reference.md` or in the unit's source.
 - Which unit reads which sub-model registry above, and `model` words a unit tests by string comparison, are in no registry or schema: read `unit-ops.md` or the unit's source.
 - Refusals and degrees of freedom: the generated acceptance regions of `unit-ops.md` and the packs.

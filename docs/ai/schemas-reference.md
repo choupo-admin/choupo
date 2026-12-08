@@ -247,6 +247,7 @@ Multistage distillation column with constant molar overflow. Solved by the seque
 | `efficiency` |   | object | — | Computes each tray's Murphree efficiency from the `hydraulics` geometry, the tray traffic and the transport properties (AIChE correlation… |
 | `packing` |   | object | — | Under `model totalReflux;` replaces the trays by a packed bed: Rocha-Bravo-Fair holdup, pressure drop and flooding (IECR 32 (1993) 641, E… |
 | `refluxReturn` |   | array[object] | — | `( { stage <k>; share <c>; } ... )`: the reflux is returned over trays by shares in [0, 1] summing to 1 (never the reboiler); stages abov… |
+| `certifyLiquids` |   | string | — | Opt-in, information only (C550 S2c). After an accepted solve (printed pass), each stage's published liquid (the two liquids of a split st… |
 
 ## `compactionFit`  (compactionFit operation)
 
@@ -417,6 +418,7 @@ Multistage distillation column with constant molar overflow. Solved by the seque
 | `distillateRecovery` |   | object | — | Send this fraction of the named component's FEED overhead, instead of a fixed rate. Solved as an announced outer secant on the rate, so i… |
 | `P` |   | number | Pa | Column pressure, constant across all stages. Falls back to the feed-stream pressure if omitted. |
 | `newton` |   | string | — | Which Newton the simultaneous MESH runs: `bounded` (default; Armijo line search, bounds on x and T, infeasible trials refused -- DEV.md 4… |
+| `certifyLiquids` |   | string | — | Opt-in, information only (C550 S2c). After an accepted solve (printed pass), each stage's published liquid (the two liquids of a split st… |
 | `liquidPhases` |   | string | — | `one` (default): every stage holds one liquid. `two`: a stage liquid that splits into two liquids is solved as two (simultaneous or fullM… |
 | `seed` |   | string | — | Starting profile of the simultaneous / full MESH Newton: `default` (the feed-temperature ramp and the feed composition on every stage) or… |
 | `feedQuality` |   | number | — | Feed thermal condition: q = 1 saturated liquid, q = 0 saturated vapour. |

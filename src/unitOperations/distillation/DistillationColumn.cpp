@@ -4277,6 +4277,9 @@ int DistillationColumn::solve(const DictPtr& dict,
     if (columnLiquidStability::check(dict->name(), thermo, P / 1.0e5, profile_, kpis_,
                                      phaseVerdict_.empty() ? nullptr : &phaseVerdict_) != 0)
         return 1;
+    //  C550 S2c, COLUMN HALF: the opt-in certificate of the published stage liquids (information only).
+    if (operDict->lookupWordOrDefault("certifyLiquids", "no") == "yes")
+        columnLiquidStability::certifyStages(dict->name(), thermo, P / 1.0e5, profile_, kpis_, verbosity);
     if (!produced_.empty() && readCondenserType(operDict, dict->name(), 0) == CondenserType::decanter
         && columnDecanter::checkDistillate(dict->name(), thermo,
                readDecanter(operDict, dict->name(), thermo),   // the Spec the solve read

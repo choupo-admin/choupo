@@ -119,6 +119,16 @@
       "description": "Which Newton the simultaneous MESH runs: `bounded` (default; Armijo line search, bounds on x and T, infeasible trials refused -- DEV.md 4c C245) or `legacy` (monotone search, no bounds, clamped residual), declared only where the bounded one is known to stall (stripper02, a heel case). The same choice as `distillationColumn { lineSearch armijo|none; }` in system/solverDict (armijo = bounded, none = legacy): declare it once, both at once is refused. Announced when declared.",
       "default": "bounded"
     },
+    "certifyLiquids": {
+      "type": "string",
+      "enum": [
+        "yes",
+        "no"
+      ],
+      "title": "Certify the published stage liquids",
+      "description": "Opt-in, information only (C550 S2c). After an accepted solve (printed pass), each stage's published liquid (the two liquids of a split stage) is handed to the stability certifier at the stage's own T and P; the log prints a table headed `proven (model, T, P)`, the profile gains a `proven` column (1 proven stable, 0 undecided, -1 unstable, -2 not certifiable) and the KPIs stagesProven, stagesCertUnstable, stagesUndecided, stagesNotCertifiable. Never a refusal, never read by the phase policy; the answer is unchanged. Default no. Theory Guide, stability certificate.",
+      "default": "no"
+    },
     "liquidPhases": {
       "type": "string",
       "enum": [
