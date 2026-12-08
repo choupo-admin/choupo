@@ -321,7 +321,7 @@ describe("the lesson", () => {
     expect(sc).toContain("const scalar N = (Y + Nmin) / (1.0 - Y);");
     expect(sc).toMatch(/std::pow\(std::max\(inside, 1\.0e-12\), 0\.206\)/);
     expect(sc).toContain("const scalar q = 1.0 - vf;");
-    const dc = read("src/unitOperations/distillation/DistillationColumn.cpp");
+    const dc = read("src/unitOperations/distillation/ColumnPublish.cpp");
     expect(dc).toContain("top.Vtop  = fullMesh ? V[0] : (R + 1.0) * D;");
     expect(dc).toContain('kpis_["Q_reboiler_ownEnvelope_kW"]');
     const formula = COLUMN_NETWORK_STEPS.find((s) => s.title === "Shortcut sizing")!.formula!;

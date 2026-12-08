@@ -304,7 +304,7 @@ export const RELAXATION_STEPS: readonly LessonStep[] = [
     note: "In the engine: RateBasedSegment.cpp:701 (factor 1e-3), RateBasedSegment.cpp:702 (cap 1e-6), "
       + "RateBasedSegment.cpp:776 (the tolerance), RateBasedSegment.cpp:777 (the full-tolerance flag), "
       + "RateBasedSegment.cpp:828 (the loop ends on such a pass); NewtonND.cpp:169 (the step h), "
-      + "called at NewtonND.cpp:688, for the tear at Flowsheet.cpp:4259.  The toy of the example "
+      + "called at NewtonND.cpp:688, for the tear at Flowsheet.cpp:4599.  The toy of the example "
       + "gains one decade of inner accuracy per inner iteration, an assumption of the toy.",
   },
   {
@@ -318,7 +318,7 @@ export const RELAXATION_STEPS: readonly LessonStep[] = [
       + "`recycleWegsteinQmin` exceeds `recycleWegsteinQmax` "
       + "(src/unitOperations/flowsheet/Flowsheet.cpp:3789-3800), or when a relaxation factor is "
       + "declared beside another solver "
-      + "(src/unitOperations/flowsheet/Flowsheet.cpp:3591-3609).  The relaxed update is applied to the "
+      + "(src/unitOperations/flowsheet/Flowsheet.cpp:3629-3647).  The relaxed update is applied to the "
       + "whole tear vector with one factor "
       + "(src/unitOperations/flowsheet/Flowsheet.cpp:3953-3958).  The tutorial recycle "
       + "process03_recycle, run under direct substitution at w = 0.3, 0.6 and 1, gives the same fixed "

@@ -470,7 +470,7 @@ export const WEGSTEIN_LIMITS: readonly LessonLimit[] = [
       + "split out (src/unitOperations/flowsheet/Flowsheet.cpp:2007-2040 and src/unitOperations/flowsheet/Flowsheet.cpp:2049-2111).  The pressure "
       + "has been a tear variable since DEV.md 4c C186 (5).  The vapour fraction of a torn stream is "
       + "whatever the previous sweep left on it, which the engine's Newton side calls the phase proxy "
-      + "(Flowsheet.cpp:4240-4241); only at convergence is the state one the whole plant agrees on.",
+      + "(Flowsheet.cpp:4579-4580); only at convergence is the state one the whole plant agrees on.",
   },
   {
     id: "not-selection",

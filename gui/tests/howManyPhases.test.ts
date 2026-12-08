@@ -81,7 +81,7 @@ function witnessData(): PhasesData {
 const ENGINE_TEXT: Record<string, readonly (string | RegExp)[]> = {
   "src/unitOperations/flash/IsothermalFlash.cpp": [
     /LL flash via direct minimisation[\s\S]*Direct minimisation cannot fall into the K=1 saddle/,
-    /Decision-only Michelsen TPD[\s\S]*michelsenTPD\(thermo\.phase\(phaseAlpha\), in\.T, in\.P, in\.z\)/,
+    /Decision-only Michelsen TPD[\s\S]*michelsenTPD\(thermo\.phase\(phaseAlpha\), in\.T, in\.P,\s*in\.z,/,
     "single liquid (no LL split detected by TPD)",
     /nmo\.maxIter\s*=\s*400;/, /nmo\.tolX\s*=\s*1\.0e-5;/, /nmo\.tolF\s*=\s*1\.0e-7;/,
     "sVector lo(nA, 1.0e-4), hi(nA, 1.0 - 1.0e-4);",

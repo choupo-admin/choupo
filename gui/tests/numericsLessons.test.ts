@@ -394,7 +394,7 @@ describe("every file:line these pages cite into the engine resolves", () => {
     // --- Wegstein: how the flowsheet drives it
     ["src/unitOperations/flowsheet/Flowsheet.cpp", 3790, "Wegstein"],
     //  the relaxation lesson (C246): the knob, the update, the Newton contract
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 3592, "recycleRelaxation"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 3630, "recycleRelaxation"],
     ["src/unitOperations/flowsheet/Flowsheet.cpp", 3958, "recRelax"],
     ["src/unitOperations/flowsheet/Flowsheet.cpp", 4207, "Globalisation::armijo"],
     ["src/unitOperations/flowsheet/Flowsheet.cpp", 4209, "recycleMaxStep"],
@@ -420,7 +420,7 @@ describe("every file:line these pages cite into the engine resolves", () => {
     ["src/unitOperations/flowsheet/Flowsheet.cpp", 2112, "scalar normL2("],
     ["src/unitOperations/flowsheet/Flowsheet.cpp", 4062, "pressure is a tear variable"],
     ["src/unitOperations/flowsheet/Flowsheet.cpp", 4136, "// P"],
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 4241, "the phase proxy"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 4580, "the phase proxy"],
     ["src/unitOperations/flowsheet/Flowsheet.cpp", 3796, "γ-info"],
     ["src/unitOperations/flowsheet/Flowsheet.cpp", 3943, "|dQ/Q|"],
     ["src/unitOperations/flowsheet/Flowsheet.cpp", 3511, "FAILED solve"],
@@ -433,15 +433,15 @@ describe("every file:line these pages cite into the engine resolves", () => {
     ["src/applications/choupoSolve/main.cpp", 337, "Mass balance (global)"],
     ["src/streams/ProcessStream.H", 96, "kmol/s"],
     // --- tear streams: the plan contract
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 5433, "Flowsheet::validateSequentialPlan"],
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 5524, "MISSING TEAR"],
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 5532, "INVALID ORDER"],
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 5560, "INLET TEAR"],
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 5567, "UNCONSUMED TEAR"],
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 5578, "FORWARD TEAR"],
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 5634, "OFF-CYCLE TEAR"],
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 5691, "[plan] material recycle"],
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 5575, "c <= p->second"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 5789, "Flowsheet::validateSequentialPlan"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 5880, "MISSING TEAR"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 5888, "INVALID ORDER"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 5916, "INLET TEAR"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 5923, "UNCONSUMED TEAR"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 5934, "FORWARD TEAR"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 5990, "OFF-CYCLE TEAR"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 6047, "[plan] material recycle"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 5931, "c <= p->second"],
     //  C259: the plan is validated AFTER 0/ is read and seeded and before any
     //  unit solves (tearLesson step 7, caseAssemblyLesson step 3).
     ["src/unitOperations/flowsheet/Flowsheet.cpp", 2853, "validateSequentialPlan(tears"],
@@ -455,7 +455,7 @@ describe("every file:line these pages cite into the engine resolves", () => {
     ["src/solver/ActiveSetQP.H", 120, "struct QPProblem"],
     ["src/solver/ActiveSetQP.H", 128, "Aineq"],
     ["src/solver/SQP.cpp", 996, "activeSetQP(qp)"],
-    ["src/outerDriver/OptimizationDriver.cpp", 1283, "verifyActiveSetQP"],
+    ["src/outerDriver/OptimizationDriver.cpp", 1515, "verifyActiveSetQP"],
     ["src/streams/AnalysisReconciler.cpp", 192, "solver::activeSetQP(qp)"],
     //  the normalised law rows the multipliers belong to (C22 slice 2)
     ["src/streams/AnalysisReconciler.cpp", 129, "c.coeff[r] * req.rows[r].sigma"],

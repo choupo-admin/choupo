@@ -439,6 +439,7 @@ describe("the lesson", () => {
       //  The column was split by concern; the prose still names DistillationColumn.cpp for all of them.
       "ColumnInternal.H": "src/unitOperations/distillation/ColumnInternal.H",
       "ColumnFeed.cpp": "src/unitOperations/distillation/ColumnFeed.cpp",
+      "ColumnPublish.cpp": "src/unitOperations/distillation/ColumnPublish.cpp",
       "ColumnWangHenke.cpp": "src/unitOperations/distillation/ColumnWangHenke.cpp",
       "ColumnCommon.cpp": "src/unitOperations/distillation/ColumnCommon.cpp",
       "ShortcutColumn.cpp": "src/unitOperations/distillation/ShortcutColumn.cpp",
@@ -447,7 +448,7 @@ describe("the lesson", () => {
     const CLAIMS: readonly [file: string, claim: string, text: string | RegExp][] = [
       ["DesignSpec.cpp", "a Newton iteration around the whole column", "solver::newtonND(residual, x0, opts)"],
       ["ColumnInternal.H", "the published key purities", /kpis\["x_D_LK"\]\s*= xD\[lk\];\s*kpis\["x_B_HK"\]\s*= xB\[1 - lk\];/],
-      ["DistillationColumn.cpp", "the energy balance closed on the reboiler", "decSpec.hasReturnT ? dH - Q_cond - Q_refluxHeater : dH - Q_cond;"],
+      ["ColumnPublish.cpp", "the energy balance closed on the reboiler", "decSpec.hasReturnT ? dH - Q_cond - Q_refluxHeater : dH - Q_cond;"],
       ["ColumnCommon.cpp", "constant molar overflow, with fullMESH as the model with stage energy balances",
         "constant molar overflow -- no stage energy balance;"],
       ["DistillationColumn.cpp", "the liquid part of the feed, qF, joins the liquid of the feed stage", "feedLiq[r.j] += r.q * r.F;"],
@@ -456,7 +457,7 @@ describe("the lesson", () => {
       ["ColumnFeed.cpp", "a two-phase feed keeps its molar liquid fraction", /fq\.q = 1\.0 - st\.vf;\s*if \(st\.split\) return fq;/],
       ["ColumnFeed.cpp", "the feed enthalpy at the feed's own pressure", "const scalar HF = feedEnthalpy(st, 1.0, T, Pfeed, z, thermo, h);"],
       ["DistillationColumn.cpp", "a declared feedQuality that contradicts the stream stops the run", "refuseContradictoryFeedQuality(operDict, feedDict, *r.state, fq,"],
-      ["DistillationColumn.cpp", "the boil-up the page reads", "V_boilup_kmol_h"],
+      ["ColumnPublish.cpp", "the boil-up the page reads", "V_boilup_kmol_h"],
       ["ShortcutColumn.cpp", "Gilliland in Molokanov's form", "Gilliland (Molokanov)"],
       ["ShortcutColumn.cpp", "Kirkbride's equation", "N_R/N_S = [ (z_HK/z_LK)"],
       ["ShortcutColumn.cpp", "the exponent", "std::pow(std::max(inside, 1.0e-12), 0.206)"],
