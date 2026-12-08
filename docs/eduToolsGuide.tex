@@ -1579,6 +1579,19 @@ laboratory analysis as a QP, and its multipliers as corrections in standard devi
 \code{analysis02\_weighted\_least\_squares} run in the browser.  Six worked examples, nine problems with answers, the limits.
 \declaredanchor{ch:active-set-qp}
 
+\subsection*{Quasi-Newton methods: DFP and BFGS \quad(\code{tool=quasi-newton})}\label{sec:edu-quasi-newton}
+A handbook chapter on how an optimiser that is given no curvature learns it from the steps it takes.  It goes from a walker in fog, to
+the secant in one variable, to the secant condition in many, to the two rules that fill in what the condition leaves open (DFP changes
+the curvature matrix least, BFGS its inverse; Theory Guide, \theorydest{sec:sqp-dfp-bfgs}).  A worked example by hand, the learnt bowl after zero,
+one and two steps, and the paths of both rules on Rosenbrock's valley under an exact and an inexact line search precede the questions;
+the interactive part then runs the page's own DFP and BFGS on two variables and, in the browser, the engine's
+\code{optim04\_membrane\_recovery\_scaling} (BFGS) beside \code{optim16\_sqp\_dfp\_vs\_bfgs} (DFP): the same optimum in the same
+iterations, because the active constraints and not the curvature fix the answer there.  The last section, ``The tricks nobody tells
+you'', names ten devices the engine adds to the textbook formula (Powell damping, the skipped update, the identity start, the line
+search, finite-difference slopes, the Lagrangian pair, the announcement, the meaning of converged, scaling, relaxation), each with the
+line of the run that announces it.  Seven problems with answers, placed before the interactive part, the limits and the references.
+\declaredanchor{sec:sqp-dfp-bfgs}
+
 \subsection*{Relaxation: the first rung of recycle numerics \quad(\code{tool=relaxation})}\label{sec:edu-relaxation}
 A recycle is the fixed-point problem $x=G(x)$; direct substitution multiplies the error by the loop gain $a$ and converges only for
 $|a|<1$.  This handbook chapter derives the effective slope $a_\mathrm{eff}=1-w+wa$ of a relaxed iteration, the range $0<w<2/(1-a)$ of

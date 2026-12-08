@@ -2,7 +2,7 @@
 
 GENERATED from `generated/methodTools.json` (the registry the app renders) by `bin/curate/gen_ai_edutools.py`; do not edit by hand.  Use this page when a student wants to LEARN a method (McCabe-Thiele, psychrometrics, an isotherm, a fit...).  For "can the engine compute X?" read `capabilities.md` instead.
 
-An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  The student opens a tool in the app's EduTools tab, or from `https://www.choupo.org/app/?workspace=methods&tool=<id>` (replace `<id>` with the id below); the browsable list is https://www.choupo.org/edutools/.  There are 118 live tools.
+An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  The student opens a tool in the app's EduTools tab, or from `https://www.choupo.org/app/?workspace=methods&tool=<id>` (replace `<id>` with the id below); the browsable list is https://www.choupo.org/edutools/.  There are 119 live tools.
 
 ## Tools by subject
 
@@ -154,6 +154,7 @@ An EduTool explains one method on worked examples and sets the method's answer b
 - **Wegstein acceleration (closing a recycle)** (`wegstein`, core): Wegstein acceleration of a recycle: secant, coefficient and clamp per tear variable.
 - **Quadratic programming with constraints (active set)** (`active-set-qp`, advanced): The working set of a constrained quadratic programme, and its multipliers.
 - **Optimisation of a flowsheet** (`optimizers`, advanced): Nelder-Mead, SQP, MADS and Bayesian optimisation, with shadow prices.
+- **Quasi-Newton methods: DFP and BFGS** (`quasi-newton`, advanced): How an optimiser learns curvature from its steps: DFP and BFGS.
 - **Interior-point method: barrier, filter and restoration** (`interior-point`, advanced): Interior-point optimizer: barrier, filter, restoration and inertia, from recorded runs.
 - **Element potentials: how a Gibbs reactor solves** (`element-potential`, advanced): Newton on element potentials, with live engine logs.
 
