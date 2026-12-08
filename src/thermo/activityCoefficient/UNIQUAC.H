@@ -100,6 +100,17 @@ public:
     void lnGammaDerivatives(scalar T_K, const sVector& x,
                             sVector& dlng_dn, sVector& dlng_dT) const override;
 
+    //  Interval enclosure of ln gamma over a box (C655; Theory Guide
+    //  sec:stability-certificate), so the liquid stability certificate can
+    //  prove UNIQUAC liquids.  Equations enclosed: the combinatorial and the
+    //  residual part above (Abrams & Prausnitz 1975), in the exact ratio form
+    //  of UNIQUAC.cpp.  notCertifiableReason() is "" unless an r or q is not
+    //  positive (the point formula then returns gamma = 1 for that component).
+    std::string notCertifiableReason() const override;
+    void lnGammaInterval(scalar T_K, const std::vector<Interval>& x,
+                         std::vector<Interval>& lnGamma,
+                         std::vector<Interval>& excessPart) const override;
+
     const std::string& modelName() const override { return name_; }
 
     //  THE UNIT OF EACH PAIR PARAMETER THIS MODEL READS (DEV.md 4c C172),
