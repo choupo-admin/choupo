@@ -7974,6 +7974,26 @@ liquid-liquid flash of water + ethanol + benzene at 298.15 K, feed 60 / 8 / 32 k
 \tutreadme{The Gibbs minimisation's first split does not verify (equal-activity residual 4.4e-16, TPD tm -8.361e-03), the restart finds a two-liquid split with equal activities (6.7e-16) whose liquids are still TPD-unstable (tm -8.361e-03, trial water 0.00509, ethanol 0.0223, benzene 0.973). That is below the refusal threshold -1e-3, so the run says "LL flash did not reach equilibrium ... a third liquid is favoured and phaseSet LL cannot represent three liquids" instead of publishing it. At the vlle08 feed (55 / 5 / 40) the same test gives tm -1.4e-4 and the split is accepted with an announcement.}
 \tutreadme{Found by six trial feeds of this ternary (50/10/40, 45/12/43, 40/15/45, 30/20/50 and 35/10/55 answer at exit 0 with a verified two-liquid split; 60/8/32 refuses). No independent three-liquid computation was run for this feed: the refusal rests on the engine's own tangent-plane test, whose negative tm proves a further liquid lowers G. The golden is the refusal text, not numbers.}
 
+\clearpage
+\tutentry{vlle11\_certificate\_restart\_witness}{tutorials/steady/flash/vlle11\_certificate\_restart\_witness}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (decanter01) at (0.0,-0.0) {\textbf{decanter01}\\[-1pt]{\tiny isothermalFlash}};
+  \draw[->] ($(decanter01.west)+(-1.05,0.00)$) -- ($(decanter01.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(decanter01.east)+(0,-0.34)$) -- ($(decanter01.east)+(1.05,-0.34)$) node[at end, below, font=\tiny, anchor=north east] {vapor};
+  \draw[->] ($(decanter01.east)+(0,0.00)$) -- ($(decanter01.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {liquidA};
+  \draw[->] ($(decanter01.east)+(0,0.34)$) -- ($(decanter01.east)+(1.05,0.34)$) node[at end, above, font=\tiny, anchor=south east] {liquidB};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{VLLE flash whose Gibbs-minimisation answer the liquid certificate calls UNSTABLE: the restart on the stability-driven route publishes the proven state. See README.}
+\begin{tutnarrative}
+the three synthetic components of vlle03 (identical Antoine, NRTL tau\_AB = tau\_AC = 5, tau\_BC = 0) at 333.15 K, feed 44.023/5.683/50.295, with `model gibbsMinimisation;`. The Nelder-Mead search alone publishes a spurious three-phase state (liquid alpha 1.1e-4 of the feed); the liquid stability certificate (C655) calls it UNSTABLE and the flash restarts on the stability-driven route. See README.md.
+
+\end{tutnarrative}
+\tutreadme{Three synthetic components (as vlle03\_audit\_artificial) at 333.15 K, 1 bar, feed 44.023 / 5.683 / 50.295 kmol/h, model gibbsMinimisation;.}
+\tutreadme{$\ast$ certifyLiquids no; (the search alone): a spurious three-phase answer, liquid alpha 0.000109 of the feed, published at exit 0. $\ast$ Default (C655 slice 1b): the certificate calls that liquid UNSTABLE at y = (0.125, 0.375, 0.5), tm -2.36e-2; the flash restarts from that point on the stability-driven route (announced: the case declares gibbsMinimisation) and publishes V/F 0.2549, alpha 0.7009 (0.6197, 0.0359, 0.3444), beta 0.0442 (0.0359, 0.6197, 0.3444), proven stable (1955 boxes).}
+\tutreadme{Without the restart (slice 1a) this feed was refused. No expected file yet.}
+
 \subsection{flowsheets}
 \grouptheory{flowsheets}
 \clearpage

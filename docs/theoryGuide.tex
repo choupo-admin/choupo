@@ -26177,8 +26177,14 @@ $\varepsilon=10^{-3}=-\mathrm{tmTol}$, so that the proof and the search
 judge on one number.  PROVEN STABLE publishes the answer; UNDECIDED (the box
 budget, $2\times10^{5}$, is spent) publishes it with a NOTE; NOT CERTIFIABLE
 (a model with no interval enclosure, an equation-of-state liquid, a reactive
-package) publishes it and says why; UNSTABLE stops the run, not converged,
-with the composition below the threshold.  The marginal band of the search
+package) publishes it and says why.  UNSTABLE restarts the search: the
+certificate's composition is handed to the stability test as an extra trial
+phase (the \code{StabilityStarts} door, after the default probes), always on
+the stability-driven route (announced when the case declares
+\code{gibbsMinimisation}), and the new answer is certified again; after two
+rounds still UNSTABLE, the run stops, not converged, with the composition
+below the threshold (a genuine third liquid under \code{phaseSet LL} ends
+here, as vlle10 does).  The marginal band of the search
 ($-10^{-3}<\mathrm{tm}<-10^{-8}$) stays the search's announcement: the proof
 does not claim it empty.  \code{certifyLiquids no;} gives the unproven answer
 byte for byte; \code{yes} adds the older per-liquid block.  The certificate is
@@ -26194,7 +26200,7 @@ slice-1a run, every expected row unchanged):
 case & verdict at $\varepsilon=10^{-3}$ & boxes \\
 \hline
 extraction01, vlle06, vlle04 (binaries) & PROVEN STABLE & 71, 65, 107 \\
-vlle01 (UNIQUAC) & NOT CERTIFIABLE & -- \\
+vlle01 (UNIQUAC) & PROVEN STABLE (since the UNIQUAC enclosure) & 193 \\
 column31 (decanter state), vlle03, vlle05 & PROVEN STABLE & 1929, 2191, 2191 \\
 vlle07, vlle09, rcm01 & PROVEN STABLE & 4471, 4713, 4801 \\
 vlle08 (marginal third liquid) & PROVEN STABLE & 5063 \\
@@ -26209,6 +26215,32 @@ ends UNDECIDED: water, ethanol, benzene and 1-butanol needed 416\,223 boxes
 (3.05\,s) to be proven, and a five-component single liquid 1\,295\,093 boxes
 (13\,s), so the budget is kept at $2\times10^{5}$ (at most about 2\,s per
 solve) and such flashes publish with a NOTE.
+
+\paragraph{The restart, on a witness.}
+\code{tutorials/steady/flash/vlle11\_certificate\_restart\_witness} is the
+artificial system of vlle03 at 333.15\,K and 1\,bar with the feed
+44.023/5.683/50.295\,kmol/h and \code{model gibbsMinimisation;}.  The search
+alone (\code{certifyLiquids no;}) publishes a spurious three-phase state whose
+liquid alpha is $1.09\times10^{-4}$ of the feed, at exit 0.  The certificate
+calls that liquid UNSTABLE at $y=(0.125,0.375,0.5)$, $\mathrm{tm}=-2.36\times10^{-2}$;
+the flash restarts from that point on the stability-driven route and publishes
+$V/F=0.2549$, liquid alpha 0.7009 of the feed at (0.6197, 0.0359, 0.3444) and
+liquid beta 0.0442 at (0.0359, 0.6197, 0.3444), proven stable in 1955 boxes.
+Four water/ethanol/benzene VLLE feeds of a random scan whose certificate said
+UNSTABLE still stop after two rounds: each is a genuine third liquid.
+
+\paragraph{UNIQUAC has an enclosure.}
+The UNIQUAC model (Abrams and Prausnitz 1975, as \code{UNIQUAC.H} cites it)
+now encloses $\ln\gamma_i$ on a box, in the ratio form of its point
+evaluation: $R=\sum r_jx_j$, $Q=\sum q_jx_j$ and $(\sum x_jl_j)/R$ are weighted
+means and are intersected with the range of their summands, so the enclosure
+does not widen by repeated occurrence; every ratio is finite at $x_i=0$, so an
+absent component takes its infinite-dilution value.  Checked by sampling:
+about $7\times10^{5}$ points in 24\,000 random boxes of a binary and a ternary
+from the catalogue, every one inside its box's enclosure, and a degenerate box
+equal to the point value within $1.6\times10^{-13}$.  vlle01 (water and
+1-butanol on UNIQUAC) is now PROVEN STABLE in 193 boxes; a UNIQUAC set with a
+non-positive $r$ or $q$ stays NOT CERTIFIABLE, by name.
 
 \paragraph{In the column: \code{certifyLiquids yes;} (C550 S2c, column half).}
 A \code{distillationColumn} accepts the same key in its \code{operation}

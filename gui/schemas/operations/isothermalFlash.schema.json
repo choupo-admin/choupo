@@ -38,7 +38,7 @@
         "no"
       ],
       "title": "Prove the published liquids",
-      "description": "Default for phaseSet LL and VLLE (C655): the flash proves its published liquids with the interval certificate on its own decision threshold (eps 1e-3, box budget 200000): PROVEN STABLE publishes; UNDECIDED (budget spent, usual at four or more components) publishes with a NOTE; NOT CERTIFIABLE (a model with no interval enclosure, e.g. UNIQUAC; an equation-of-state liquid; a reactive package) publishes and says why; UNSTABLE stops the run (not converged, exit 2) with the composition. Not run for phaseSet VL nor inside a column, an extractor or a scan. 'no' restores the unproven answer; 'yes' also prints the older per-liquid block (C550 S2c). Any other word is an error.",
+      "description": "Default for phaseSet LL and VLLE (C655): the flash proves its published liquids with the interval certificate on its own decision threshold (eps 1e-3, box budget 200000): PROVEN STABLE publishes; UNDECIDED (budget spent, usual at four or more components) publishes with a NOTE; NOT CERTIFIABLE (a model with no interval enclosure (NRTL and UNIQUAC have one); an equation-of-state liquid; a reactive package) publishes and says why; UNSTABLE restarts the search from the certificate's composition on the stability-driven route (at most two rounds) and stops the run (not converged, exit 2) if it is still unstable. Not run for phaseSet VL nor inside a column, an extractor or a scan. 'no' restores the unproven answer; 'yes' also prints the older per-liquid block (C550 S2c). Any other word is an error.",
       "unit": "-"
     },
     "alphaRich": {
