@@ -2395,9 +2395,9 @@ export const EDUTOOLS_LABEL = "EduTools";
  *  all of them, and points at the mark that says which is which. */
 export const EDUTOOLS_BLURB =
   "Classical methods and the reasoning behind them, worked on examples.  Most "
-  + "tools run Choupo's C++ engine in your browser and set the method's answer "
+  + "tools run Choupo's C++ engine in the browser and set the method's answer "
   + "beside the engine's; others work a closed form on the page, quote a cited "
-  + "source or a recorded run, or start from assumptions you set -- and every "
+  + "source or a recorded run, or start from declared assumptions -- and every "
   + "result says which.  Property surfaces (T-x-y, γ, Psat) live in Explore; "
   + "the split criterion: method-construction → EduTools, property-surface → "
   + "Explore.";

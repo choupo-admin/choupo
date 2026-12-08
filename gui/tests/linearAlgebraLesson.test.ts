@@ -272,8 +272,8 @@ describe("the plain-words parts (C652)", () => {
       "bowl-saddle-ridge", "horse-saddle", "pretend-bowl", "mountain-pass", "look-around", "hessian-bridge", "bfgs-learns-bowl"])
       expect(html, id).toContain(`data-diagram="${id}"`);
   });
-  it("each of chapters 1 and 6 ends in 'The tricks nobody tells you' and every device row names a log line or says none", () => {
-    expect(html.match(/The tricks nobody tells you/g)?.length).toBe(2);
+  it("each of chapters 1 and 6 ends in 'The tricks nobody mentions' and every device row names a log line or says none", () => {
+    expect(html.match(/The tricks nobody mentions/g)?.length).toBe(2);
     for (const id of ["newton", "hessian"]) expect(html).toContain(`data-tricks="${id}"`);
     expect(html).toContain("Announced in no log line today");
     expect(html).toContain("BFGS skipped -- curvature condition violated");
@@ -344,12 +344,11 @@ describe("the handbook chapter (C535): form, tone, problems with answers", () =>
     expect(sourceOf("LinearAlgebraTool.tsx")).not.toMatch(/\blead:|gate\(|data-waits-for-prediction/);
   });
   it("no user-visible string addresses the reader (the owner's ruling, 2026-12-06)", () => {
-    //  The one phrase the owner dictated as a heading (ADDENDUM 4, C652) names "you" and is not an address.
-    const OWNER_TITLE = /The tricks nobody tells you/g;
-    const html = rendered().replace(/<[^>]+>/g, " ").replace(OWNER_TITLE, "");
+    //  No exemption: the owner's heading is "Os truques que ninguém conta", in English "The tricks nobody mentions".
+    const html = rendered().replace(/<[^>]+>/g, " ");
     expect(html).not.toMatch(/\byou(r|rs|rself)?\b/i);
     for (const f of files) {
-      const text = sourceOf(f).replace(OWNER_TITLE, "").replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+      const text = sourceOf(f).replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
       const literals = [...text.matchAll(/"((?:[^"\\\n]|\\.)*)"/g)].map((m) => m[1]!).join("\n");
       expect(literals, f).not.toMatch(/\byou(r|rs|rself)?\b/i);
     }

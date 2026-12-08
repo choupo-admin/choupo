@@ -333,7 +333,7 @@ function Minimum1DExample(): JSX.Element {
   );
 }
 
-/** "The tricks nobody tells you": one row per device. */
+/** "The tricks nobody mentions": one row per device. */
 interface Trick { name: string; what: string; why: string; hides: string; log: string }
 
 function TricksTable({ rows, id }: { rows: readonly Trick[]; id: string }): JSX.Element {
@@ -525,7 +525,7 @@ export function LinearAlgebraTool(): JSX.Element {
       </P>),
       bench(<HessianBridge />),
       bench(<FourSentences id="jacobian-hessian-end" title="Four sentences" lines={BOX_JACOBIAN_HESSIAN} />),
-      { kind: "heading", title: "The tricks nobody tells you: the Newton step" },
+      { kind: "heading", title: "The tricks nobody mentions: the Newton step" },
       bench(<P>
         Newton's method as written above is not what runs. The solver adds the devices of the table, each
         named with its reason, what it can hide and the log line that announces it, or the statement that none does.
@@ -666,7 +666,7 @@ export function LinearAlgebraTool(): JSX.Element {
         <FourSentences id="jacobian-hessian-end6" title="Four sentences" lines={BOX_JACOBIAN_HESSIAN} />
         <FourSentences id="cheating-end" title="Four more, about forcing the bowl" lines={BOX_CHEATING} />
       </Stack>),
-      { kind: "heading", title: "The tricks nobody tells you: the optimiser" },
+      { kind: "heading", title: "The tricks nobody mentions: the optimiser" },
       bench(<P>
         Newton's method on the gradient, as written above, is not what runs. The solver adds the devices of the
         table, each named with its reason, what it can hide and the log line that announces it, or the statement that

@@ -359,7 +359,7 @@ B_{+} &= B - \frac{B s\,s^{\mathsf T} B}{s^{\mathsf T} B s} + \frac{y\,y^{\maths
   },
   {
     n: 10,
-    title: "The tricks nobody tells you",
+    title: "The tricks nobody mentions",
     body: "The formulas of the textbook are not all that runs.  Every device the engine adds is listed here, named, "
       + "in one plain sentence, with why it is needed, what it can hide and the line of the run that announces it, "
       + "when there is one.  The numbers are those of the loop drawn below.  A device that the page cannot yet explain "

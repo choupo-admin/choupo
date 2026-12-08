@@ -2,7 +2,7 @@
   "note": "DERIVED by transpiling and importing gui/src/ui/methods/registry.ts -- the array this file lists is the array the application itself renders.  DO NOT EDIT BY HAND: regenerate with bin/curate/method_tools.mjs.  Only `live` tools appear.",
   "generatedFrom": "gui/src/ui/methods/registry.ts",
   "label": "EduTools",
-  "blurb": "Classical methods and the reasoning behind them, worked on examples.  Most tools run Choupo's C++ engine in your browser and set the method's answer beside the engine's; others work a closed form on the page, quote a cited source or a recorded run, or start from assumptions you set -- and every result says which.  Property surfaces (T-x-y, γ, Psat) live in Explore; the split criterion: method-construction → EduTools, property-surface → Explore.",
+  "blurb": "Classical methods and the reasoning behind them, worked on examples.  Most tools run Choupo's C++ engine in the browser and set the method's answer beside the engine's; others work a closed form on the page, quote a cited source or a recorded run, or start from declared assumptions -- and every result says which.  Property surfaces (T-x-y, γ, Psat) live in Explore; the split criterion: method-construction → EduTools, property-surface → Explore.",
   "disciplines": [
     "How Choupo works",
     "Modelling & scale-up",

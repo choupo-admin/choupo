@@ -37,7 +37,7 @@ License
   it fails, the questions with the answers hidden, and only then the
   interactive part: the page's own DFP and BFGS on two variables, and the
   engine's own optim04 (BFGS) beside optim16 (DFP).  Beyond the textbook and,
-  last, "The tricks nobody tells you": every device the engine adds to the
+  last, "The tricks nobody mentions": every device the engine adds to the
   formula, with the log line that announces it.
 
   Every fact is in quasiNewtonLesson.ts; the page's arithmetic is

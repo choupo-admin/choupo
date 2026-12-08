@@ -256,7 +256,7 @@ describe("the chapter", () => {
     const order = ["lesson-block-fog", "lesson-block-secant\"", "lesson-block-secant-condition", "lesson-block-two-rules", "lesson-block-worked",
       "lesson-block-works-fails", "lesson-block-questions", "lesson-block-try", "lesson-block-engine", "lesson-block-beyond", "lesson-block-tricks"].map(at);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
-    expect(html).toContain("The tricks nobody tells you");
+    expect(html).toContain("The tricks nobody mentions");
     expect(at("data-qn-four=\"end\"")).toBeGreaterThan(at("data-qn-trick=\"10\""));
   });
   it("draws all seven questions before the interactive section, and no problems at the foot", () => {
