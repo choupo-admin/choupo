@@ -85,6 +85,10 @@ struct FlashSolution
     // on the vapour port with vf = 1.
     bool    liquidLiquid = false;
 
+    // C655: the liquid stability certificate found the search's answer
+    // UNSTABLE and cleared `converged`; the unit refuses by name (LL or VLLE).
+    bool    certificateRefused = false;
+
     // VLLE extension: when threePhase == true, x / y still
     // carry the two liquid compositions (α, β) and V_over_F carries
     // β_α; the vapour phase appears in `xVapor` with fraction
@@ -193,6 +197,16 @@ struct FlashOptions
     // form of Watson (2018) eq. 4.26.  Default false: Rachford-Rice Newton.
     bool             vlNonsmooth = false;
 
+    // LL and VLLE (C655): after the search, `solveCore` certifies the
+    // published liquid (LiquidCertificate.H) and refuses an unstable answer.
+    // false in the struct, so every solve that builds its own options (the
+    // extractor stages, the column and its decanter, the scans) is what it was;
+    // `readOptions` sets it true for LL and VLLE unless the unit says
+    // `certifyLiquids no;`.  `Announced` = the unit said `yes`, whose older
+    // information block prints the verdicts.
+    bool             certifyLiquids          = false;
+    bool             certifyLiquidsAnnounced = false;
+
     // Optional sink for the per-iteration composition residual |Δx|.
     // The unit-op layer wires this to UnitOperation::recordResidual so
     // the GUI's convergence plot can show the outer-loop history.
@@ -232,6 +246,12 @@ public:
     static FlashSolution solveCore(const FlashInput& in,
                                    const ThermoPackage& thermo,
                                    const FlashOptions& opts);
+
+    // The search alone (C655: `solveCore` is the search followed by the
+    // liquid certificate of LL and VLLE).
+    static FlashSolution solveSearch(const FlashInput& in,
+                                     const ThermoPackage& thermo,
+                                     const FlashOptions& opts);
 
     //  THE OPTIONS A UNIT DICT DECLARES, read in ONE place (2026-10-05,
     //  DEV.md C35 item 4).  `solve()` reads them here, and so does
