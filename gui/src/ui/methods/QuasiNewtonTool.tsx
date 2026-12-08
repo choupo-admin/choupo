@@ -452,7 +452,7 @@ export function QuasiNewtonTool(): JSX.Element {
     { id: "two-rules", title: titleOf(4), pieces: [bench(<Fig><UpdateAnatomy /></Fig>), step(4)] },
     { id: "worked", title: titleOf(5), pieces: [bench(<Fig><LearntBowls /></Fig>), step(5), bench(<WorkedTables />)] },
     { id: "works-fails", title: titleOf(6), pieces: [step(6), bench(<ExactAgainstInexact />)] },
-    { id: "questions", title: "Check your understanding", pieces: [{ kind: "check", ids: QN_QUIZ.map((q) => q.id) }] },
+    { id: "questions", title: "Questions", pieces: [{ kind: "check", ids: QN_QUIZ.map((q) => q.id) }] },
     { id: "try", title: titleOf(7), pieces: [step(7), bench(<TryCard />)] },
     { id: "engine", title: titleOf(8), pieces: [bench(<Fig><ConstraintsDecide /></Fig>), step(8), bench(<EngineCard />)] },
     { id: "beyond", title: titleOf(9), pieces: [step(9), bench(<RelatedChapters />)] },
