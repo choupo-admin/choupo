@@ -136,9 +136,11 @@ def main() -> int:
             print("  " + f)
         return 1
 
-    print(f"check_debt_registry: OK -- {ngates} gate script(s) scanned; "
-          f"{nwaivers} waiver table(s) all resolve to debt_registry.py, and "
-          f"all {len(used)} registry entr(ies) are read by a gate.  "
+    print(f"  scanned: {ngates} gate script(s), {nwaivers} waiver table(s), "
+          f"{len(used)} registry entr(ies)")      # not in the claim (C660)
+    print(f"check_debt_registry: OK -- every gate script scanned; "
+          f"every waiver table resolves to debt_registry.py, and "
+          f"every registry entry is read by a gate.  "
           "THIS GATE DOES NOT CHECK WHETHER A WAIVER IS STILL TRUE -- that is "
           "each owning gate's stale-pin arm, and duplicating it here would "
           "recreate the second home this registry exists to remove.  Green "

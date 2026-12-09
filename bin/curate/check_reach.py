@@ -41,6 +41,16 @@ Pins
   P5  path_literals keeps `ROOT / "DEV.md"` and `f"{r}/DEV.md"` and drops
       "see DEV.md 4c".  Defect: a gate that OPENS a text file losing its reach
       with the messages that only cite it.
+  P6  an EDIT of flash01's thermoPhysPropDict does not reach check_empty_dirs
+      (it declares tutorials/**/* in SCAN_LISTS) and an ADDED file there
+      does.  Defect (C660): a gate that lists a tree by name ran on every
+      case edit; the opposite defect, a new or deleted file not reaching it,
+      is what the second half holds.
+  P7  that edit does not reach check_thermo_tables (it imports two names of
+      nasa_tp2002_to_choupo.py, whose uncalled cmd_verify walks tutorials/),
+      and a diff of data/standards/components/benzene.dat does (it reads
+      components/*.dat itself).  Defect (C660): every helper walk counted,
+      called or not; the opposite, pruning a walk the gate does run.
 """
 import json
 import re
@@ -53,9 +63,9 @@ sys.path.insert(0, str(HERE))
 import reach as reach_mod                                  # noqa: E402
 
 
-def plan(files):
+def plan(files, existence=None):
     """The reach of a synthetic diff of today's tree (base HEAD)."""
-    return reach_mod.reach(ROOT, "HEAD", list(files))
+    return reach_mod.reach(ROOT, "HEAD", list(files), existence=existence)
 
 
 FAILS = []
@@ -94,6 +104,21 @@ def pins():
     expect(lits.split("\n") == ["DEV.md", "/DEV.md"] or
            sorted(lits.split("\n")) == ["/DEV.md", "DEV.md"],
            f"P5: path_literals must keep the two paths only (got {lits!r})")
+
+    f = c + "/constant/thermoPhysPropDict"
+    r = plan([f], existence=set())
+    expect("check_empty_dirs" not in r["gates"],
+           "P6: an edited case file must not reach check_empty_dirs "
+           "(SCAN_LISTS)")
+    expect("check_thermo_tables" not in r["gates"],
+           "P7: an edited case file must not reach check_thermo_tables "
+           "(an uncalled helper walk)")
+    r = plan([f], existence={f})
+    expect("check_empty_dirs" in r["gates"],
+           "P6: an ADDED case file must reach check_empty_dirs")
+    r = plan(["data/standards/components/benzene.dat"], existence=set())
+    expect("check_thermo_tables" in r["gates"],
+           "P7: a components record must reach check_thermo_tables")
 
     r = plan(["src/unitOperations/reactor/GibbsReactor.cpp"])
     expect("tutorials/plant/ammonia02_full_plant" in r["cases"],
@@ -136,7 +161,7 @@ def main():
         for f in FAILS:
             print("  " + f)
         return 1
-    print(f"check_reach: OK -- 5 pin(s) held on synthetic diffs; I1 held over {n} case(s)")
+    print(f"check_reach: OK -- 7 pin(s) held on synthetic diffs; I1 held over {n} case(s)")
     return 0
 
 

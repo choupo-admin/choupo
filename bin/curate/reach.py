@@ -255,8 +255,12 @@ class CaseTexts:
 
 
 def reach(root: Path, base: str, files, git=None, curate_module=None,
-          max_cases=MAX_CASES, head="HEAD"):
+          max_cases=MAX_CASES, head="HEAD", existence=None):
     """-> dict(cases, gates, scoped_gates, gui, fast, full, why).
+
+    `existence`: the files of the diff ADDED, DELETED or RENAMED (None: all,
+    generous); an edited file does not reach a walk a gate only lists
+    (gate_scan_roots SCAN_LISTS).
 
     `git` and `curate_module` are bin/integrate's own (the merged tree's
     module when it has one); the defaults serve a caller with no merge
@@ -443,7 +447,7 @@ def reach(root: Path, base: str, files, git=None, curate_module=None,
     for t in (git(root, "ls-files") or "").split("\n"):
         n = t.rsplit("/", 1)[-1]
         names[n] = names.get(n, 0) + 1
-    tokens, path_only = {}, {}
+    tokens, path_only, case_only = {}, {}, {}
     for f in files:
         p = Path(f)
         t = {f}
@@ -476,6 +480,12 @@ def reach(root: Path, base: str, files, git=None, curate_module=None,
             if c:
                 t.add(Path(c).name)
         tokens[f] = t
+        #  A CASE is named by a gate that OPENS it: its directory name as a
+        #  path literal, alone or as a path segment (`"flash01_x"`,
+        #  `ROOT / "tutorials/steady/flash/flash01_x"`); a message or a
+        #  docstring that cites it runs nothing (C660).
+        if f.startswith("tutorials/") and case_of(root, f):
+            case_only[f] = {Path(case_of(root, f)).name}
         #  A text file (TEXT_SUFFIXES) and bin/runTests are named by their
         #  path and file name only where a gate OPENS them: a path literal
         #  that IS the token or ends in `/<token>` (path_literals).
@@ -504,6 +514,8 @@ def reach(root: Path, base: str, files, git=None, curate_module=None,
             for ts in tokens.values() for t in ts}
     lpats = {t: re.compile(r"(?:^|/)" + re.escape(t) + r"$", re.M)
              for ts in path_only.values() for t in ts}
+    lpats.update({t: re.compile(r"(?:^|/)" + re.escape(t) + r"(?:/|$)", re.M)
+                  for ts in case_only.values() for t in ts})
     gates, scoped = {}, {}
     for g in sorted((root / "bin" / "curate").glob("check_*.py")):
         #  CODE only (code_text): a file named in a comment or a docstring is
@@ -512,11 +524,12 @@ def reach(root: Path, base: str, files, git=None, curate_module=None,
         #  helper's literal path is not seen (it never was).
         raw = g.read_text(errors="ignore")
         src = code_text(raw)
-        lits = path_literals(raw) if path_only else ""
+        lits = path_literals(raw) if (path_only or case_only) else ""
         #  Whole-token matches only: `integrate` must not reach a gate that
         #  says "integrates" (measured on this slice's own branch).
         hit = [f for f, ts in tokens.items()
-               if any((lpats[t].search(lits) if t in path_only.get(f, ())
+               if any((lpats[t].search(lits)
+                       if t in path_only.get(f, ()) or t in case_only.get(f, ())
                        else pats[t].search(src)) for t in ts)]
         rel = g.relative_to(root).as_posix()
         if g.stem in rt_gates and "bin/runTests" not in hit:
@@ -541,7 +554,10 @@ def reach(root: Path, base: str, files, git=None, curate_module=None,
     #  by bin/curate/gate_scan_roots.py, the one home of that fact; a tutorial
     #  file reaches a root-walker only through its case's files, as above.
     gsr = curate_module(root, "gate_scan_roots")
-    by_root = gsr.reached(files, root)
+    try:
+        by_root = gsr.reached(files, root, existence)
+    except TypeError:                 # a base tree's module without it
+        by_root = gsr.reached(files, root)
     for stem, hits in sorted(by_root.items()):
         if stem in gates or stem in scoped:
             continue

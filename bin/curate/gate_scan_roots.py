@@ -62,6 +62,16 @@ root): the gate says those are membership sets or registries, not reads
 module existed (check_doctrine, check_glossary_bans, check_retired_names) and
 are read the same way.
 
+AN IMPORTED HELPER COUNTS BY WHAT IS CALLED (C660, 2026-12-09).  A walk in a
+module the gate IMPORTS counts only when it sits at the module's level (it
+runs on import) or inside a function or class reachable from the names the
+importer uses (`mod.f`, `from mod import f`), closed over the module's own
+references; a module used any other way (`from mod import *`, `mod` passed
+as a value) counts whole, and so does a script the gate RUNS.  Measured on
+one tutorial file: check_thermo_tables imports `not_a_gas_home` from
+nasa_tp2002_to_choupo.py, whose `audit` walks every tutorial; the gate never
+calls it and was reached by every case edit.
+
 WHAT IT DOES NOT SEE, stated: a walk whose base is a function parameter or a
 value computed at run time (a temporary directory, a case copied to /tmp) is
 listed by `--unresolved`; most of those are walks over the gate's OWN
@@ -545,19 +555,117 @@ def _module(path: Path, root: Path, strict=False):
     return _CACHE[k]
 
 
+def _used_names(importer, name):
+    """The names `importer` uses from bin/curate module `name`: a set, or
+    None for ALL (a star import, or the module used as a bare value)."""
+    aliases, used = set(), set()
+    for node in ast.walk(importer.tree):
+        if isinstance(node, ast.Import):
+            for a in node.names:
+                if a.name.split(".")[0] == name:
+                    aliases.add((a.asname or a.name).split(".")[0])
+        elif isinstance(node, ast.ImportFrom) and node.module and \
+                not node.level and node.module.split(".")[0] == name:
+            for a in node.names:
+                if a.name == "*":
+                    return None
+                used.add(a.name)
+    if not aliases:
+        return used
+    attr_values = set()
+    for node in ast.walk(importer.tree):
+        if isinstance(node, ast.Attribute) and \
+                isinstance(node.value, ast.Name) and node.value.id in aliases:
+            used.add(node.attr)
+            attr_values.add(id(node.value))
+    for node in ast.walk(importer.tree):
+        if isinstance(node, ast.Name) and node.id in aliases and \
+                isinstance(node.ctx, ast.Load) and id(node) not in attr_values:
+            return None                      # the module itself as a value
+    return used
+
+
+def _reachable_lines(mod, used):
+    """-> a predicate on line numbers of `mod`: True where code runs for an
+    importer that uses `used` (None: every line).  Module-level statements
+    run on import (an `if __name__ == "__main__":` block does not); a def or
+    class runs when a used name or reachable code refers to it."""
+    if used is None:
+        return lambda ln: True
+    defs = {}
+    level = []
+    for node in mod.tree.body:
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef,
+                             ast.ClassDef)):
+            defs[node.name] = node
+        elif isinstance(node, ast.If) and isinstance(node.test, ast.Compare) \
+                and isinstance(node.test.left, ast.Name) and \
+                node.test.left.id == "__name__":
+            continue
+        else:
+            level.append(node)
+
+    def refs(nodes):
+        out = set()
+        for n in nodes:
+            for x in ast.walk(n):
+                if isinstance(x, ast.Name):
+                    out.add(x.id)
+                elif isinstance(x, ast.Attribute):
+                    out.add(x.attr)
+        return out
+    todo = list((set(used) | refs(level)) & set(defs))
+    live = set()
+    while todo:
+        d = todo.pop()
+        if d in live:
+            continue
+        live.add(d)
+        todo += [r for r in refs([defs[d]]) & set(defs) if r not in live]
+    dead = [(n.lineno, n.end_lineno) for k, n in defs.items()
+            if k not in live]
+    #  a decorator line belongs to its def
+    dead += [(min(dd.lineno for dd in n.decorator_list), n.lineno)
+             for k, n in defs.items() if k not in live and n.decorator_list]
+    main_blocks = [(n.lineno, n.end_lineno) for n in mod.tree.body
+                   if isinstance(n, ast.If) and n not in level]
+    dead += main_blocks
+    return lambda ln: not any(a <= ln <= b for a, b in dead)
+
+
 def scan_roots(gate: Path, root: Path = ROOT):
     """-> (roots, unresolved) for one gate, its bin/curate imports included.
     roots = sorted {(root, pattern)}; unresolved = [(file, line, text)]."""
-    seen, todo = set(), [gate]
-    seen_gates = [gate]
-    roots, unres = {}, []
+    #  The closure first: every module, with the names its importers use
+    #  (None = all; the gate itself and a script it RUNS count whole).
+    used, todo = {gate: None}, [gate]
     while todo:
         p = todo.pop()
-        if p in seen:
-            continue
-        seen.add(p)
+        m = _module(p, root)
+        for n in m.imports():
+            q = root / "bin" / "curate" / (n + ".py")
+            u = _used_names(m, n)
+            if q in used:
+                old = used[q]
+                new = None if old is None or u is None else old | u
+                if new == old:
+                    continue
+            else:
+                new = u
+            used[q] = new
+            todo.append(q)
+        for q in sorted(m.scripts()):        # what it runs, it reads
+            if q not in used or used[q] is not None:
+                used[q] = None
+                todo.append(q)
+    seen_gates = [gate]
+    roots, unres = {}, []
+    for p in sorted(used, key=lambda q: (q != gate, str(q))):
         m = _module(p, root)
         r, u = m.walks()
+        live = _reachable_lines(m, used[p])
+        r = [w for w in r if live(w[2])]
+        u = [w for w in u if live(w[0])]
         #  tracked_tree.py's `git ls-files` is the ENUMERATION every importer
         #  filters afterwards (by prefix, suffix or as a membership set); read
         #  as a walk it made 6 gates "scan everything" and a one-line change
@@ -587,8 +695,6 @@ def scan_roots(gate: Path, root: Path = ROOT):
                 continue
             roots.setdefault((base, pat), (m.rel, line))
         unres += [(m.rel, ln, t) for ln, t in u]
-        todo += [root / "bin" / "curate" / (n + ".py") for n in m.imports()]
-        todo += sorted(m.scripts())          # what it runs, it reads
     return roots, unres
 
 
@@ -618,12 +724,35 @@ def gate_table(root: Path = ROOT):
     return out
 
 
-def reached(files, root: Path = ROOT):
-    """{gate stem: [(file, 'root/pattern')]} for the touched files."""
+def scan_lists(gate: Path, root: Path = ROOT):
+    """The walks a gate declares it only LISTS (`SCAN_LISTS = ("tutorials/**/*",
+    ...)`, each spelled as `--gate` prints the walk): it uses the names it
+    finds (a membership set, a directory count, an empty-directory test),
+    never their content.  A file EDITED in place cannot move such a walk; one
+    added, deleted or renamed can (C660, 2026-12-09)."""
+    m = _module(gate, root)
+    for node in m.tree.body:
+        if isinstance(node, ast.Assign) and any(
+                isinstance(t, ast.Name) and t.id == "SCAN_LISTS"
+                for t in node.targets):
+            return {v for v in (m.ev(node.value) or ()) if isinstance(v, str)}
+    return set()
+
+
+def reached(files, root: Path = ROOT, existence=None):
+    """{gate stem: [(file, 'root/pattern')]} for the touched files.
+    `existence`: the files of the diff that were ADDED, DELETED or RENAMED
+    (None: all of them, the generous default); the others reach a walk a
+    gate declares in SCAN_LISTS no more."""
     out = {}
+    cur = root / "bin" / "curate"
     for stem, rs in gate_table(root).items():
+        lists = scan_lists(cur / f"{stem}.py", root)
         for f in files:
             for (r, p) in rs:
+                if existence is not None and f not in existence and \
+                        ((r + "/" if r else "") + p) in lists:
+                    continue
                 if matches(f, r, p):
                     out.setdefault(stem, []).append(
                         (f, (r + "/" if r else "") + p))

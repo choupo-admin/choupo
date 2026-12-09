@@ -288,15 +288,20 @@ def main() -> int:
                   "possible which kind of species.")
         return 1
 
-    print(f"check_glossary_bans: OK -- {nfiles} TRACKED file(s) scanned (data/local/ "
+    #  The counts of tracked files move with every file added: they are
+    #  printed on their own line, never in the claim (C660: a claim that
+    #  moves with bookkeeping makes every landing re-observe the manifest).
+    print(f"  scanned: {nfiles} tracked file(s); sector pass {s_nfiles} "
+          "tracked text file(s)")
+    print("check_glossary_bans: OK -- every TRACKED file scanned (data/local/ "
           "and untracked files are NOT judged); no deprecated "
           f"glossary wording in live text.  {len(NAMED_EXEMPT)} file(s) are "
           "exempt BY NAME because they state, teach or record the ban (a "
           "document that defines a ban must be able to quote it); superseded "
           "documents and dated deliberations are exempt as a class -- a forum "
           "keeps its own words, as git history does.  And the retired name of "
-          f"the plant-and-sectors layout is absent from {s_nfiles} tracked "
-          "text file(s) outside the dated records, save a line explaining the "
+          "the plant-and-sectors layout is absent from every tracked "
+          "text file outside the dated records, save a line explaining the "
           f"old name; {len(SECTOR_NAMED_EXEMPT)} file(s) are exempt by name, "
           f"{sum(1 for v in SECTOR_NAMED_EXEMPT.values() if v.startswith('PENDING'))}"
           " of them PENDING a sweep that fails as stale once done.")

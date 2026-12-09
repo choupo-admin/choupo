@@ -34,6 +34,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+#  LISTED, never read (gate_scan_roots SCAN_LISTS, C660): main() takes only
+#  the NAMES of the tutorial directories; an edited case file moves none.
+SCAN_LISTS = ("tutorials/*/*", "tutorials/*/*/*")
 
 DOCS = sorted((ROOT / "docs" / "ai").glob("*.md")) + [ROOT / "CLAUDE.md",
                                                       ROOT / "DEV.md"]

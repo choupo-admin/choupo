@@ -36,7 +36,8 @@ def main() -> int:
         for p in bad:
             print(f"  tracked symlink under data/: {p}")
         return 1
-    print(f"check_no_symlinks: OK -- {n} tracked entries under data/, none is "
+    print(f"  scanned: {n} tracked entries under data/")   # not in the claim (C660)
+    print(f"check_no_symlinks: OK -- no tracked entry under data/ is "
           f"a symlink (mode 120000).  NOT CHECKED: untracked links, links "
           f"outside data/, the gitignored data/local tier.")
     return 0

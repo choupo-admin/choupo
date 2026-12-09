@@ -108,9 +108,11 @@ def main():
         for b in bad:
             print("  - " + b)
         return 1
-    print(f"check_pins_fresh: OK -- {nPins} pin(s) in {nCases} referencing"
-          f" case(s) each equal the computational hash of their data/standards/"
-          f" record, and {nHeld} held cop(ies) equal their own claims; no"
+    print(f"  counted: {nPins} pin(s) in {nCases} referencing case(s), "
+          f"{nHeld} held cop(ies)")              # not in the claim (C660)
+    print(f"check_pins_fresh: OK -- every pin of every referencing"
+          f" case equals the computational hash of its data/standards/"
+          f" record, and every held copy equals its own claims; no"
           f" manifest holds pins together with a sealed `records`.  NOT CHECKED: the `relevant:` set lines (a relevant pair that arrived needs the case's components: the run's end check holds that, and flash01 is in FASTSET),"
           f" that a case reads nothing it does not pin (the run's end check and"
           f" check_shadow_identity hold that), the sealed cases (check_seal_drift),"
