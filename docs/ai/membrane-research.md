@@ -211,3 +211,17 @@ quoted without them is not comparable with another.
 Choupo is GPL-3.0-or-later: free to use, also commercially; the name is a
 trademark.  Your data and your fitted records are yours; a case you
 publish carries whatever licence you give it.
+
+## Osmotic pressure from the package, and the scaling audit (C661 M)
+
+- `osmotic { model package; }` in a `spiralWoundModule` `operation {}` prices
+  pi = -R T ln a_w / v_w from the case's declared
+  `equilibrium { aqueous { activityModel { model pitzerHMW; } } }`, at the wall
+  and at the permeate. Every solute needs an `aqueousMapping` (a salt: its
+  `dissociatesTo`). Default stays van't Hoff. The run prints the source and the
+  feed pressure beside van't Hoff's. Theory: `sec:osmotic-package`.
+- `scaling { ... }` is a SIBLING of `operation {}`; written inside it the unit
+  refuses by name (it used to be ignored silently).
+- The scaling audit admits components with no ions.dat row under their own name
+  when their declared mapping reaches master species that have one (neutral
+  species, titrants); the run announces them.

@@ -86,6 +86,23 @@ public:
     // Osmotic pressure [Pa] of a solution at concentration c.
     virtual scalar osmoticPressure(const OsmoticContext& ctx) const = 0;
 
+    // Osmotic pressure difference wall minus permeate [Pa] for a whole
+    // solution: cm and cp hold one concentration per solute, nu the van't
+    // Hoff factor of each.  The default is the per-solute sum every law used
+    // to write inline (same operations, same order: byte-identical); a model
+    // whose pressure is a property of the MIXTURE (`package`) overrides it.
+    virtual scalar pressureDifference(const std::vector<scalar>& cm,
+                                      const std::vector<scalar>& cp,
+                                      const std::vector<scalar>& nu,
+                                      scalar T) const
+    {
+        scalar dpi = 0.0;
+        for (std::size_t s = 0; s < cm.size(); ++s)
+            dpi += osmoticPressure({cm[s], nu[s], T})
+                 - osmoticPressure({cp[s], nu[s], T});
+        return dpi;
+    }
+
     // ---- Factory ----
     static void registerType(const std::string& name, Factory f);
     static std::unique_ptr<OsmoticModel> New(const std::string& name);
