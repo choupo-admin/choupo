@@ -10,6 +10,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+#  LISTED, never read (gate_scan_roots SCAN_LISTS, C660): the walk asks only
+#  whether a directory is empty; a file edited in place cannot change that.
+SCAN_LISTS = ("tutorials/**/*", "data/standards/**/*")
 empties = []
 scanned = 0
 for base in ("tutorials", "data/standards"):

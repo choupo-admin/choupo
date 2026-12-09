@@ -52,6 +52,10 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+#  LISTED, never read (gate_scan_roots SCAN_LISTS, C660): find_case() looks a
+#  case up by NAME; the cases it copies are named here by path literal, which
+#  is how reach finds an edit to them.
+SCAN_LISTS = ("tutorials/**/*",)
 SOLVE = ROOT / "build" / "linux64Gcc" / "choupoSolve"
 
 ECON = "tutorials/steady/economics/economics01_esterification_dcf"

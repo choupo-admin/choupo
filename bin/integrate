@@ -38,11 +38,15 @@ USAGE
 
 OPTIONS
     --base REF        what to integrate INTO (default origin/main).
-    --worktree DIR    the integration worktree (default
-                      <repo>/.claude/worktrees/integ-<slug>).  REUSED when it
-                      exists, so the C++ build is incremental: it is reset to
-                      the base first, and refused if it holds anything the
-                      tool did not put there.
+    --worktree DIR    the integration worktree (default ONE persistent
+                      <repo>/.claude/worktrees/integ for every branch and
+                      batch, C660).  REUSED when it exists, so the C++ build
+                      is incremental: it is reset to the base first (make
+                      then rebuilds what the reset moved, and
+                      check_build_fresh still judges the result), and refused
+                      if it holds anything the tool did not put there.  The
+                      logs of each branch stay apart, in the worktree's git
+                      directory under integrate/<slug>/.
     --jobs N          make -jN (default 2 -- the machine is shared).
     --no-validate     stop after merge, regeneration, PDFs and the build.
     --discard         allow the reset of a reused worktree that holds
@@ -469,9 +473,11 @@ def merge(wt: Path, label: str, br_sha: str, slug: str, reg):
            f"Merge {label} ({br_sha[:10]}) into integ/{slug}")
     msg += f"\n\n{TRAILER}\n"
     say(f"[{stamp()}] merge {label} ({br_sha[:10]})")
+    pre = git(wt, "rev-parse", "HEAD")
     rc, out = run(["git", "-C", str(wt), "merge", "--no-ff", "--no-edit",
                    "-m", msg, br_sha], wt, env=git_env())
     if rc == 0:
+        note_merge(wt, pre)
         return []
     conflicts = (git(wt, "diff", "--name-only", "--diff-filter=U") or
                  "").split()
@@ -520,6 +526,7 @@ def merge(wt: Path, label: str, br_sha: str, slug: str, reg):
         say(f"    conflict in {p}: took main's side; `{e['name']}` will "
             "regenerate it")
     git(wt, "commit", "--no-edit", "--quiet", env=git_env())
+    note_merge(wt, pre)
     return [(p, e["name"]) for p, e in gen]
 
 
@@ -787,8 +794,19 @@ def reach(root: Path, base: str, files, head="HEAD"):
     `base` is read line by line (bin/runTests hunks): the merge in a
     validation, the branch itself under --plan."""
     r = load("integ_reach", TOOL_ROOT / "bin" / "curate" / "reach.py")
+    #  The files whose EXISTENCE the diff changes (added, deleted, either
+    #  side of a rename), committed or still in the work tree: only they
+    #  reach a walk a gate declares it merely lists (SCAN_LISTS, C660).
+    #  Generous: a file not on disk counts too.
+    existence = set((git(root, "diff", "--name-only", "--no-renames",
+                         "--diff-filter=AD", base, head) or "").split())
+    existence |= set((git(root, "diff", "--name-only", "--no-renames",
+                          "--diff-filter=AD", "HEAD") or "").split())
+    existence |= set((git(root, "ls-files", "--others", "--exclude-standard")
+                      or "").split())
+    existence |= {f for f in files if not (root / f).exists()}
     return r.reach(root, base, files, git=git, curate_module=curate_module,
-                   max_cases=MAX_CASES, head=head)
+                   max_cases=MAX_CASES, head=head, existence=existence)
 
 
 
@@ -884,6 +902,31 @@ def make_all(wt, o, logdir, verdict, why):
         raise Stop("the BUILD failed:\n" + tail(out, 30))
     verdict["notes"].append(f"build: make -j{o['jobs']} all, "
                             f"{time.monotonic() - t:.0f}s ({why})")
+
+
+def hide_stale_binaries(wt):
+    """When the build is SKIPPED in the one reused worktree (C660), the
+    binaries in it may be another branch's: if `make -q all` says the build
+    is not up to date with this tree, delete the linked executables and the
+    root links (the objects stay, so the next make only relinks), so that a
+    binary use the plan did not foresee FAILS instead of running a stale
+    engine.  -> a note, or None when the build is current or absent."""
+    rc, _ = run(["make", "-q", "all"], wt, env=tree_env(wt))
+    if rc == 0:
+        return None
+    gone = []
+    for p in sorted(wt.glob("build/*/choupo*")):
+        if p.is_file() and os.access(p, os.X_OK):
+            p.unlink()
+            gone.append(p.relative_to(wt).as_posix())
+    for k in KEEP:
+        q = wt / k.strip("/")
+        if k.startswith("/choupo") and q.is_symlink():
+            q.unlink()
+            gone.append(k.strip("/"))
+    return (f"build skipped and not current for this tree: {len(gone)} stale "
+            "binar(ies)/link(s) removed so nothing can run them"
+            if gone else None)
 
 
 def print_plan(plan):
@@ -1367,6 +1410,25 @@ def refresh_manifest(wt, base_sha, br_sha, observed, logdir, results,
 #  main
 # --------------------------------------------------------------------------
 
+#  THE INTEGRATION IS ONE COMMIT (C660, 2026-12-09).  What bin/integrate
+#  regenerates after the merge (generated artefacts, guide PDFs, re-pointed
+#  lesson citations, re-observed gate-manifest claims, BRAIN FACTS) is
+#  FOLDED into the merge commit it made (amended, the merge's parents kept,
+#  one line per step appended to its message), never a separate
+#  "integrate ...: re-observed" commit a human or a session has to read or
+#  trigger.  Folded only into a merge THIS run made: when the merge created
+#  no commit (already up to date) nothing is amended, and a new commit is
+#  made as before.
+FOLD = {"sha": None, "steps": []}
+
+
+def note_merge(wt, pre):
+    head = git(wt, "rev-parse", "HEAD")
+    two = git(wt, "rev-parse", "-q", "--verify", "HEAD^2", check=False)
+    FOLD["sha"] = head if head != pre and two else None
+    FOLD["steps"] = []
+
+
 def commit(wt, paths, message):
     paths = [p for p in paths if p]
     if not paths:
@@ -1374,6 +1436,14 @@ def commit(wt, paths, message):
     git(wt, "add", "--", *paths)
     if not git(wt, "diff", "--cached", "--name-only"):
         return None
+    if FOLD["sha"] and git(wt, "rev-parse", "HEAD") == FOLD["sha"]:
+        body = (git(wt, "log", "-1", "--format=%B") or "").replace(
+            TRAILER, "").rstrip()
+        git(wt, "commit", "--amend", "--quiet", "-m",
+            f"{body}\n\nfolded: {message}\n\n{TRAILER}\n", env=git_env())
+        FOLD["sha"] = git(wt, "rev-parse", "HEAD")
+        FOLD["steps"].append(message)
+        return git(wt, "rev-parse", "--short", "HEAD") + " (folded into the merge)"
     git(wt, "commit", "--quiet", "-m", f"{message}\n\n{TRAILER}\n",
         env=git_env())
     return git(wt, "rev-parse", "--short", "HEAD")
@@ -1468,8 +1538,17 @@ def main(argv):
             "nothing to integrate.")
         return 0
 
+    #  ONE integration worktree for every branch (C660, 2026-12-09): a fresh
+    #  `integ-<slug>` per branch paid a full `make -j2 all` each time (465-690
+    #  s measured on four text-only landings).  Reset to the base, the kept
+    #  build/ is incremental: make's dependency files rebuild every object
+    #  whose source or header the reset changed (git sets the mtime of every
+    #  file it rewrites to now), and check_build_fresh, unchanged, refuses a
+    #  binary older than a source.  Integrations into main are one at a time
+    #  (CLAUDE.md rule 4), so one folder is enough; the per-branch logs stay
+    #  apart below.
     wt = Path(o["worktree"]) if o["worktree"] else \
-        repo / ".claude" / "worktrees" / f"integ-{slug}"
+        repo / ".claude" / "worktrees" / "integ"
     #  The logs live in the worktree's GIT directory, never under build/:
     #  check_build_fresh reads every directory of build/ as a platform build,
     #  and the second proof run's `build/integrate/` made it ABORT the suite
@@ -1483,7 +1562,8 @@ def main(argv):
         prepare_worktree(repo, wt, slug, base_sha, o["discard"])
         if o["validate"]:
             check_free_space(wt)
-        logdir = Path(git(wt, "rev-parse", "--absolute-git-dir")) / "integrate"
+        logdir = Path(git(wt, "rev-parse", "--absolute-git-dir")) / \
+            "integrate" / slug
         if logdir.exists():
             shutil.rmtree(logdir)
         logdir.mkdir(parents=True)
@@ -1523,6 +1603,9 @@ def main(argv):
                 wt, reg, ("build", "engine"), conflicted, touched, logdir,
                 verdict["notes"], verdict["movedEngine"])
         else:
+            stale = hide_stale_binaries(wt)
+            if stale:
+                verdict["notes"].append(stale)
             skip = ("make all SKIPPED: no touched file is an input of the "
                     "build or the engine, the plan reaches no case, --gui, "
                     "--fast or sweep, and every planned gate is a PAR gate "
@@ -1662,8 +1745,13 @@ def print_verdict(o, label, br_sha, base_sha, wt, v, code):
         lines.append("  " + f)
     for n in v["notes"]:
         lines.append("note       " + n)
-    if v["commits"]:
-        lines.append("commits    " + " ".join(v["commits"])
+    folded = [c for c in v["commits"] if c.endswith("(folded into the merge)")]
+    apart = [c for c in v["commits"] if c not in folded]
+    if folded:
+        lines.append("merge      " + folded[-1].split()[0] + "  (one commit: "
+                     + "; ".join(FOLD["steps"]) + ")")
+    if apart:
+        lines.append("commits    " + " ".join(apart)
                      + "  (on top of the merge)")
     if v["results"]:
         lines.append("checks:")

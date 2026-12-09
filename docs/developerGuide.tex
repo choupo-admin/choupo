@@ -2284,6 +2284,41 @@ counts) and with comments removed where the engine's tokenizer sees one, names
 it.  A key the index does not carry is still matched on the raw text, as
 before.  The change only adds reach.
 
+\paragraph{What reaches a gate, and what an integration commits (C660).}
+A gate is reached by a touched file only where it can READ it.  (1) A code
+file is named by the gate's CODE: comments and docstrings are removed first
+(\code{reach.code\_text}).  A text file (\code{.md}, \code{.tsv},
+\code{.tex}, \code{.json}, \ldots), \code{bin/runTests} and a tutorial CASE
+are named only by a PATH LITERAL, a string with no space that is the name or
+ends in \code{/<name>} (\code{reach.path\_literals}); a message that cites
+them runs nothing.  (2) \code{bin/runTests} is read by block: a hunk inside a
+per-gate block reaches that gate alone; a hunk in a shared part reaches every
+gate that opens the file.  (3) A gate whose whole-tree enumerations are only
+listings declares \code{SCAN\_ROOTS\_COMPLETE = True} beside a
+\code{SCAN\_ROOTS} naming what it reads, and the declaration replaces them.
+(4) A gate that only LISTS a tree by name declares the walk in
+\code{SCAN\_LISTS}; a file edited in place no longer reaches it, a file
+added, deleted or renamed still does (\code{bin/integrate} passes the
+diff's existence changes).  (5) A walk inside an IMPORTED helper counts only
+at the helper's module level or inside a function reachable from the names
+the gate uses; a helper used as a value, a star import and a script the gate
+runs count whole.  Measured on one edit of
+\code{flash01\_benzene\_toluene/constant/thermoPhysPropDict}: 50 gates before,
+45 after; on \code{components/benzene.dat}: 55 before, 54 after;
+\code{check\_reach} pins P6 and P7 hold both directions.
+
+The integration is ONE commit: what \code{bin/integrate} regenerates after
+the merge (artefacts, PDFs, re-pointed citations, re-observed gate-manifest
+claims, BRAIN FACTS) is folded into the merge commit it made, never a
+separate bookkeeping commit.  A gate claim carries no count of tracked files,
+lines or gates (those move with every landing and would force a
+re-observation); such counts are printed on their own line, outside the
+claim.  Every branch is integrated in one persistent worktree,
+\code{.claude/worktrees/integ}, reset to the base each time with
+\code{build/} kept: make rebuilds what the reset moved, and when the build is
+skipped and \code{make -q all} says it is not current, the stale binaries are
+removed so nothing can run them; \code{check\_build\_fresh} is unchanged.
+
 \paragraph{\code{bin/integrate} runs no check twice on one tree.}
 Three repeats were measured in the 2612 integration (C607).  (1)~The manifest
 step sent every wanted gate to \code{gate\_manifest.py --only} (an hour and a half) because a \code{--gui} tier had run, although every one of them had
