@@ -51,6 +51,7 @@ units
         {
             V_R           0.005;        // m^3  (same volume as pfr01)
             nSteps        100;
+            integrator    RK4;      // C599: the refusal needs the FIXED-STEP march; the adaptive default (seulex) marches this bed to an answer
             thermalMode   adiabatic;    // <-- T is a RESULT (a few K here)
         }
         reactions   ( esterification_etac );   // one-element list -> the general path

@@ -1,0 +1,46 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  pfr07_fast_wgs_adaptive  --  pfr02 with a reaction one hundred times
+                               faster: the axial march must stop at the
+                               equilibrium, not jump over it (C599).
+
+  The same reversible water-gas shift as pfr02 (equimolar CO + H2O at
+  600 K, 10 bar) with the pre-exponential factor raised from 1e6 to 1e8 in
+  constant/reactions.  Faster kinetics cannot change WHERE the reaction
+  stops -- only how soon: the outlet must sit at the same equilibrium
+  conversion as pfr02.
+
+  Why it is a case: until 2026-12-08 the PFR marched with its own
+  fixed-step RK4, and here the first coarse step crossed the equilibrium
+  and the run published complete conversion at exit 0.  The march now runs on
+  the engine's ODE family (Theory Guide sec:pfr-integrator); its default,
+  seulex, is implicit and adaptive and lands on the equilibrium.  Write
+  `integrator RK4;` in the operation block to see the old failure.
+\*---------------------------------------------------------------------------*/
+
+// stream state lives on disk in 0/ (per-stream files); flowsheetDict is TOPOLOGY only
+
+units
+(
+    {
+        name        wgs;
+        type        pfr;
+        in          feed;
+        outputs     ( products );
+
+        operation
+        {
+            V_R           1.0e-2;   // m³ --- large enough to reach X_eq (the gas basis; the CSTR sibling's volume)
+            nSteps        200;
+            writeInterval 20;       // axial profile every 20 steps
+        }
+        reaction    wgs_reversible;
+    }
+);

@@ -15814,6 +15814,42 @@ The feed is declared at 15 bar, a leftover of the old design (a much hotter prod
 \tutreadme{Set the feed back to 350 K (pfr04) and the bed runs: T is a result, 6.6 K of warming.}
 
 \clearpage
+\tutentry{pfr07\_fast\_wgs\_adaptive}{tutorials/steady/reactors/pfr07\_fast\_wgs\_adaptive}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (wgs) at (0.0,-0.0) {\textbf{wgs}\\[-1pt]{\tiny pfr}};
+  \draw[->] ($(wgs.west)+(-1.05,0.00)$) -- ($(wgs.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(wgs.east)+(0,0.00)$) -- ($(wgs.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {products};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Fast reversible water-gas shift in a PFR (pfr02 with A = 1e8): the adaptive axial march stops at the equilibrium conversion}
+\begin{tutnarrative}
+pfr02 with a reaction one hundred times faster: the axial march must stop at the equilibrium, not jump over it (C599).
+
+The same reversible water-gas shift as pfr02 (equimolar CO + H2O at 600 K, 10 bar) with the pre-exponential factor raised from 1e6 to 1e8 in constant/reactions. Faster kinetics cannot change WHERE the reaction stops -- only how soon: the outlet must sit at the same equilibrium conversion as pfr02.
+
+Why it is a case: until 2026-12-08 the PFR marched with its own fixed-step RK4, and here the first coarse step crossed the equilibrium and the run published complete conversion at exit 0. The march now runs on the engine's ODE family (Theory Guide sec:pfr-integrator); its default, seulex, is implicit and adaptive and lands on the equilibrium. Write `integrator RK4;` in the operation block to see the old failure.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{stream}{feed}{F}{0.000277777777778}
+\goldrow{stream}{feed}{T}{600}
+\goldrow{stream}{products}{F}{0.000277777777778}
+\goldrow{stream}{products}{T}{600}
+\goldrow{kpi}{wgs}{Da\_kTau}{78.3130940019}
+\goldrow{kpi}{wgs}{F\_out\_kmol\_h}{1}
+\goldrow{kpi}{wgs}{Q\_kW}{-4.55087405799}
+\goldrow{kpi}{wgs}{T}{600}
+\goldrow{kpi}{wgs}{V\_R}{0.01}
+\goldrow{kpi}{wgs}{X\_limiting}{0.841432775225}
+\goldrow{kpi}{wgs}{dHrxn\_kJ\_per\_mol}{-38.9410707335}
+\goldrow{kpi}{wgs}{tau\_s}{7.2163413027}
+\goldrow{boundary}{global}{H\_feeds\_kW}{-46.229778536}
+\goldrow{boundary}{global}{Q\_boundary\_kW}{-4.55087405799}
+\goldmore{8}
+\end{tutgolden}
+
+\clearpage
 \tutentry{pfr\_polyesterification}{tutorials/steady/reactors/pfr\_polyesterification}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

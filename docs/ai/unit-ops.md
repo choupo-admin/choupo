@@ -331,11 +331,14 @@ entries that are each other's reverse) k_f/k_r against K_c(T) in `batchReactor`.
 `nox01_zeldovich_postflame` (two sets); `kinetics01_oh_decay` keeps its reactions inline.  Gate `check_kinetics_library`.
 
 ### `pfr`
-Plug-flow reactor.  Manual RK4 along the axial coordinate; supports reversible
+Plug-flow reactor.  The axial march runs on the engine's ODE family (C599): `integrator seulex;`
+(default, implicit and adaptive) | `Rosenbrock23` | `Rodas4` | `EulerSI` | `RK4` (the old fixed-step
+march of `nSteps` steps, kept to teach its failure: `pfr07_fast_wgs_adaptive` jumps the equilibrium on RK4);
+`nSteps` is the number of profile points.  A march that cannot finish is refused by name.  Supports reversible
 reactions.  **One or many reactions** — with many it marches
 `dF_i/dV = Σ_j ν_ij r_j(F)` (an IVP, no Newton).
 ```
-operation { V_R  <m^3>; nSteps  100; }
+operation { V_R  <m^3>; nSteps  100; integrator seulex; }
 reaction  <name>;              // single
 reactions ( r1 r2 ... );       // MULTI
 ```

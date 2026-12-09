@@ -18,7 +18,7 @@
       "type": "integer",
       "minimum": 1,
       "title": "Integration steps",
-      "description": "Axial steps along the tube; defaults to 100.",
+      "description": "Points where the axial profile is written (default 100); with integrator RK4, the uniform steps of the march.",
       "unit": "-"
     },
     "writeInterval": {
@@ -265,6 +265,18 @@
         }
       },
       "additionalProperties": false
+    },
+    "integrator": {
+      "type": "string",
+      "enum": [
+        "seulex",
+        "Rosenbrock23",
+        "Rodas4",
+        "EulerSI",
+        "RK4"
+      ],
+      "default": "seulex",
+      "description": "The axial march (C599): a member of the engine's ODE family. seulex (default) is implicit and adaptive; Rosenbrock23 and Rodas4 too; RK4 is the old fixed-step march of nSteps uniform steps, kept for teaching."
     }
   },
   "additionalProperties": false

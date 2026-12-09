@@ -32417,6 +32417,20 @@
    "roles": [],
    "hasGolden": false
   },
+  "tutorials/steady/reactors/pfr07_fast_wgs_adaptive": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "pfr"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/reactors/pfr_polyesterification": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -35541,6 +35555,7 @@
     "tutorials/steady/reactors/pfr04_adiabatic",
     "tutorials/steady/reactors/pfr05_cooled_multitubular",
     "tutorials/steady/reactors/pfr06_refusal_unreachable_enthalpy",
+    "tutorials/steady/reactors/pfr07_fast_wgs_adaptive",
     "tutorials/steady/reactors/pfr_polyesterification",
     "tutorials/steady/reactors/plog01_onePressure",
     "tutorials/steady/reactors/plog02_atTabulated",
@@ -36338,6 +36353,7 @@
     "tutorials/steady/reactors/pfr04_adiabatic",
     "tutorials/steady/reactors/pfr05_cooled_multitubular",
     "tutorials/steady/reactors/pfr06_refusal_unreachable_enthalpy",
+    "tutorials/steady/reactors/pfr07_fast_wgs_adaptive",
     "tutorials/steady/reactors/pfr_polyesterification",
     "tutorials/steady/reactors/plog01_onePressure",
     "tutorials/steady/reactors/plog02_atTabulated",
@@ -39356,6 +39372,7 @@
     "tutorials/steady/reactors/pfr04_adiabatic",
     "tutorials/steady/reactors/pfr05_cooled_multitubular",
     "tutorials/steady/reactors/pfr06_refusal_unreachable_enthalpy",
+    "tutorials/steady/reactors/pfr07_fast_wgs_adaptive",
     "tutorials/steady/reactors/pfr_polyesterification",
     "tutorials/steady/reactors/plog01_onePressure",
     "tutorials/steady/reactors/plog02_atTabulated",
