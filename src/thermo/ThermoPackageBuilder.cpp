@@ -1728,7 +1728,8 @@ static ThermoPackage buildReactiveElectrolyte(const DictPtr& v2,
         std::map<std::string, std::size_t> rowIdx;
         for (const auto& m : masters)
             if (!rowIdx.count(m)) { rowIdx[m] = rowIdx.size(); rowOf.push_back(0); }
-        const std::size_t nr = rowIdx.size(), nc = cfg.families.size();
+        std::size_t nr = rowIdx.size();
+        const std::size_t nc = cfg.families.size();
         std::vector<std::vector<double>> A(nr, std::vector<double>(nc, 0.0));
         for (std::size_t c = 0; c < nc; ++c)
             for (const auto& [master, nu] : cfg.families[c].mapping)
@@ -1736,6 +1737,43 @@ static ThermoPackage buildReactiveElectrolyte(const DictPtr& v2,
                 auto it = rowIdx.find(master.key);
                 if (it != rowIdx.end()) A[it->second][c] += double(nu);
             }
+        //  C661 R (2026-12-09): THE CHARGE ROW.  The master rows drop H and
+        //  OH, and that is right for the totals (the kernel closes the
+        //  proton by electroneutrality).  But it hides one invariant the
+        //  read-back DOES have: a physical stream is electroneutral, so its
+        //  component vector satisfies sum_c z_c n_c = 0, with z_c the net
+        //  charge of component c's WHOLE declared bridge (mediators
+        //  included).  A titrant beside its own ion -- NaOH (Na + OH, z 0)
+        //  next to the master ion Na (z +1) -- shares the Na row, and only
+        //  this row tells them apart: n_NaOH is the stream's master-charge
+        //  excess.  For a basis of neutral components (every salt and
+        //  molecular case in the corpus) the row is all zeros and the rank,
+        //  hence every verdict, is unchanged: the (c-1)(a-1) theorem of the
+        //  salt basis stands (flash15).
+        {
+            std::vector<double> zrow(nc, 0.0);
+            bool any = false;
+            for (std::size_t c = 0; c < nc; ++c)
+            {
+                const Component& cc = comps[cfg.families[c].apparentIdx];
+                if (!cc.hasAqueousMapping()) continue;
+                double z = 0.0;
+                for (const auto& ms : cc.aqueousMapping())
+                    if (auto rec = electrolyte::findAqueousSpecies(ms.species.key))
+                        z += double(ms.nu) * rec->lookupScalarOrDefault("z", 0.0);
+                zrow[c] = z;
+                if (std::fabs(z) > 1.0e-9) any = true;
+            }
+            if (any)
+            {
+                A.push_back(std::move(zrow));
+                ++nr;
+                if (thermoAnnounce())
+                    std::cout << "[basis] charged components present: the"
+                                 " electroneutrality of the component vector"
+                                 " is a row of the read-back map\n";
+            }
+        }
 
         //  Rank by Gaussian elimination with partial pivoting -- the same
         //  hand-rolled arithmetic NewtonND uses, on a matrix whose dimensions
@@ -2280,7 +2318,7 @@ bool ThermoPackageBuilder::v2NativeFormulation(const DictPtr& v2)
     if (v2->found("pureFluids"))
         return false;
     if (v2->found("transport") && form != "diluteSolution"
-        && form != "gammaGamma")
+        && form != "gammaGamma" && form != "electrolyteGammaPhi")   // C661 R
         return false;
     if (form == "phiPhi") return true;
     if (form == "gammaGamma") return true;   // both pair forms wired natively
@@ -2886,6 +2924,13 @@ static ThermoPackage buildV2Dispatch(const DictPtr& v2, const Database& db,
         // dispatched to its own assembly below, same formulation family
         // (never a sixth formulation).
         auto aq = eq->subDict("aqueous");
+        //  C661 R: transport rides the same mapping as gammaPhi's (C48) and
+        //  diluteSolution's; null when the system declares none, so every
+        //  case without the block builds exactly as before.
+        const DictPtr transportDict = v2TransportDict(v2);
+        if (transportDict && thermoAnnounce())
+            std::cout << "[v2 native] electrolyteGammaPhi: per-property"
+                         " transport (T13) read on the apparent components\n";
 
         //  THE REACTIVE SHAPE IS DERIVED FROM A FACT (2026-07-27), not
         //  selected by the presence of a block.  A system is reactive when a
@@ -2909,16 +2954,51 @@ static ThermoPackage buildV2Dispatch(const DictPtr& v2, const Database& db,
                 " -- writing them here gives one fact two homes.  Remove the"
                 " block; the run announces what it derived.");
 
+        //  C661 R (2026-12-09): a SECOND fact derives the same shape -- a
+        //  component that IS an ion.  A component whose declared bridge
+        //  carries a net charge (Na -> Na+, HCO3 -> HCO3-) is a master
+        //  species of the aqueous network by its own identity; the
+        //  single-salt adapter represents a neutral salt and can never
+        //  carry it (measured: a seawater analysis as ions on
+        //  `ionic pitzerHMW` fell to the adapter and was refused).  Still a
+        //  fact on the substances, never the presence of a block; no
+        //  electrolyteGammaPhi case in the corpus carried a charged
+        //  component before (checked 2026-12-09), so nothing moves.
         bool reactiveShape = false;
+        std::string ionComponent;
         for (const auto& cn : v2->lookupWordList("components"))
         {
             const Component c = db.loadComponent(cn);
             if (c.aqueousSpeciationDeclared() && c.aqueousSpeciation() != "none")
             { reactiveShape = true; break; }
+            if (ionComponent.empty() && c.hasAqueousMapping())
+            {
+                scalar z = 0.0;
+                bool known = true;
+                for (const auto& ms : c.aqueousMapping())
+                {
+                    auto rec = electrolyte::findAqueousSpecies(ms.species.key);
+                    if (!rec) { known = false; break; }
+                    z += scalar(ms.nu) * rec->lookupScalarOrDefault("z", 0.0);
+                }
+                if (known && std::fabs(z) > 1.0e-9) ionComponent = cn;
+            }
+        }
+        if (!reactiveShape && !ionComponent.empty())
+        {
+            reactiveShape = true;
+            if (thermoAnnounce())
+                std::cout << "[resolver] component '" << ionComponent
+                          << "' is a charged ion (its bridge carries a net"
+                             " charge): the system is the REACTIVE"
+                             " speciation shape (an ion is a master species;"
+                             " the single-salt adapter cannot carry it)\n";
         }
         if (reactiveShape)
         {
-            return std::move(buildReactiveElectrolyte(v2, db, eq, aq, chem).stampAqueousSolvent(aq));
+            ThermoPackage pk = buildReactiveElectrolyte(v2, db, eq, aq, chem);
+            pk.applyDeclaredTransport(transportDict);
+            return std::move(pk.stampAqueousSolvent(aq));
         }
         //  ONE reader of the slot.  The single-salt Pitzer/eNRTL adapter has
         //  no molecular backbone -- the composite `molecular <w>;` is served
@@ -2964,9 +3044,11 @@ static ThermoPackage buildV2Dispatch(const DictPtr& v2, const Database& db,
                          " inf-dilution ion datum + L_phi), vapour idealGasCp"
                          " (elements datum).  Assembled NATIVELY from the v2"
                          " grammar (no translated intermediate).\n";
-        return std::move(buildElectrolyte(v2->lookupWordList("components"), db, /*isENRTL=*/model == "eNRTL",
+        ThermoPackage pk = buildElectrolyte(v2->lookupWordList("components"), db, /*isENRTL=*/model == "eNRTL",
                                 chem, ThermoPackage::declaredAqueousSolventIn(aq),
-                                /*isOlsson=*/model == "OlssonNaOH").stampAqueousSolvent(aq));
+                                /*isOlsson=*/model == "OlssonNaOH");
+        pk.applyDeclaredTransport(transportDict);
+        return std::move(pk.stampAqueousSolvent(aq));
     }
 
     if (form == "diluteSolution")

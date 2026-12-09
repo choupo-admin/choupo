@@ -866,6 +866,11 @@ public:
     // in the thermo package.  `viscosityGas` mixes the pure-component gas
     // viscosities by Wilke's rule.  Throws if no transport block was set.
     bool   hasTransport() const { return transport_ != nullptr; }
+    // C661 R: the electrolyte assemblies are built by the builder, not by
+    // assembleTwoPhase, so the canonical transport hierarchy is handed to
+    // the SAME reader afterwards (the components are loaded by then).
+    // Null = no block declared = nothing happens.
+    void applyDeclaredTransport(const DictPtr& td) { if (td) readTransportBlock(td); }
     // The declared gas-viscosity model object itself (null when none).  Read
     // by the transportBench so a conductivity model can be fed the mu the
     // CASE declared, not one the bench chose.

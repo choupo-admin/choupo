@@ -645,6 +645,25 @@ partly independent.  Evidence: `data/curation/batches/boron_c198/readings.tsv`; 
 the records with `bin/curate/boron_c198.py`.  Theory Guide, section "Borate in
 the HMW model".
 
+**A water analysis as ION components on the reactive package (C661 R, 2026-12-09).**
+A stream may carry the ions themselves (`Na`, `K`, `Mg`, `Ca`, `Sr`, `Cl`,
+`SO4`, `F`, `HCO3`, each a case component bridged onto its master species by
+`aqueousMapping ( { species Na; nu 1; } );`), plus a neutral master (`H3BO3`)
+and a titrant (`NaOH`, `KOH`, `HCl`), on `formulation electrolyteGammaPhi;
+aqueous { activityModel { ionic pitzerHMW; } }` (or `ionic davies;`).  Three
+rules make it build: (1) a component whose bridge carries a NET CHARGE is a
+master species, so the system takes the REACTIVE shape without any
+`aqueousSpeciation` component (the single-salt adapter carries neutral salts
+only; the run prints `[resolver] component 'Na' is a charged ion`); (2) a
+component bridged onto one NEUTRAL MASTER (H3BO3) is its own reference form
+(no formation reaction forms a master); (3) a titrant beside its own ion
+(NaOH beside Na) is told apart by the ELECTRONEUTRALITY row of the read-back
+map (`[basis] charged components present`): n_Na is fixed by the other
+ions' charge and n_NaOH is the rest of the sodium total.  The component vector must be electroneutral (close the analysis on
+Cl); the kernel solves the pH.  Do NOT write `aqueousSpeciation` on an ion or
+on H3BO3 to force the shape.  Theory Guide `sec:c661-ion-component-basis`
+(fragment `docs/design/c661-r-theory.tex` until slice D merges it).
+
 **Caustic soda to 50 wt %: `model OlssonNaOH;` (C377 b, 2026-11-12).**  The
 Na-OH Pitzer pair is fitted to Parker's heats of dilution up to 6 mol/kg
 (19 wt %) at 25 C.  For concentrated caustic (an evaporator to 50 wt %, 25
@@ -898,9 +917,10 @@ Pick by need:
 When a unit op needs a transport property the system doesn't supply, the
 solver throws a clear error naming the missing slot.
 
-**Which formulations read `transport {}`:** `gammaPhi`, `diluteSolution` and
-`gammaGamma` (C574).  `phiPhi` and `electrolyteGammaPhi` refuse the block by
-name ("not wired natively").  On `gammaGamma` a consumer prices EACH liquid
+**Which formulations read `transport {}`:** `gammaPhi`, `diluteSolution`,
+`gammaGamma` (C574) and `electrolyteGammaPhi` (C661 R, both shapes: the same
+reader, on the apparent components).  `phiPhi` refuses the block by name
+("not wired natively").  On `gammaGamma` a consumer prices EACH liquid
 layer at its own composition: the sieve-tray rating of a `fullMESH` column
 with `liquidPhases two` reads, on a stage that holds two liquids, the layers'
 total mass over total volume as the density and the LOWER of the two surface
