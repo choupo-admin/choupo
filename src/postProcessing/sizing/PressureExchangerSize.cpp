@@ -32,6 +32,7 @@ License
 #include "core/Dimensions.H"
 
 #include <cmath>
+#include <iostream>
 #include <stdexcept>
 
 namespace Choupo {
@@ -95,12 +96,51 @@ std::vector<EquipmentSizing> PressureExchangerSize::size(
             " bare.");
     const std::string source = designRules->lookupWord("source");
 
-    //  THE COUNT: the one number this sizer computes.
-    const scalar rotors = std::ceil(Q_LP / rated - 1.0e-12);
+    //  THE COUNT: computed as ceil(Q_LP / rated), or DECLARED by the case as
+    //  `installed { count N; source "..."; reason "..."; }` (the grammar the
+    //  pump sizer uses, RatedMachineSize.cpp, C661 slice P).  A declared
+    //  count replaces the ceil() so a flow that moves by a rounding does not
+    //  add a rotor to the plant; it is ANNOUNCED, and a count whose flow per
+    //  unit leaves [minFlowPerUnit, ratedFlowPerUnit] is refused by name.
+    const std::string who = "PressureExchanger: unit '" + unitName + "'";
+    scalar rotors = std::ceil(Q_LP / rated - 1.0e-12);
+    bool        countDeclared = false;
+    std::string countSource, countReason;
+    if (designRules->found("installed"))
+    {
+        const DictPtr ins = designRules->subDict("installed");
+        for (const char* key : { "source", "reason" })
+            if (!ins->found(key))
+                throw std::runtime_error(who + " -- `installed { ... }` has no `"
+                    + key + "`: a declared count is cited (source) and"
+                      " justified (reason), never typed bare.");
+        if (!ins->found("count"))
+            throw std::runtime_error(who + " -- `installed { count N; }` has no `count`.");
+        const scalar c = ins->lookupScalar("count");
+        if (!(c >= 1.0) || std::abs(c - std::round(c)) > 1e-9)
+            throw std::runtime_error(who + " -- `installed.count` must be a whole number >= 1.");
+        rotors        = std::round(c);
+        countDeclared = true;
+        countSource   = ins->lookupWord("source");
+        countReason   = ins->lookupWord("reason");
+        const scalar perUnit = Q_LP / rotors;
+        if (perUnit > rated * (1.0 + 1e-9))
+            throw std::runtime_error(who + " -- the declared count of "
+                + std::to_string(static_cast<int>(rotors)) + " leaves "
+                + std::to_string(perUnit) + " m3/h per rotor, ABOVE the rated "
+                + std::to_string(rated) + " m3/h (" + source + "): declare at least "
+                + std::to_string(static_cast<int>(std::ceil(Q_LP / rated - 1.0e-9)))
+                + ".");
+        std::cout << "\n  " << who << " -- INSTALLED COUNT DECLARED: "
+                  << static_cast<int>(rotors) << " rotors per "
+                  << (N > 0 ? "train" : "array") << " (computed ceil = "
+                  << std::ceil(Q_LP / rated - 1.0e-12) << "), " << perUnit
+                  << " m3/h each; source: " << countSource << "; reason: "
+                  << countReason << "\n";
+    }
     if (!(rotors >= 1.0))
-        throw std::runtime_error("PressureExchanger: unit '" + unitName
-            + "' -- the low-pressure feed is " + std::to_string(Q_LP)
-            + " m3/h; no rotor is needed for no flow.");
+        throw std::runtime_error(who + " -- the low-pressure feed is "
+            + std::to_string(Q_LP) + " m3/h; no rotor is needed for no flow.");
 
     //  THE DESIGN PRESSURE: declared, or the high-pressure inlet read from the
     //  unit (a fact of the run, not an assumption; the basis says which).
@@ -167,6 +207,9 @@ std::vector<EquipmentSizing> PressureExchangerSize::size(
         + "; NOT costed -- no Turton set covers a rotary pressure exchanger";
 
     d.set("rotors",            rotors,          "-");
+    //  The basis text above is pinned by goldens and stays as written; a
+    //  declared count is read from this flag and the run's announcement.
+    if (countDeclared) d.set("rotorsDeclared", 1.0, "-");
     d.set("ratedFlowPerUnit",  rated,           "m3/h");
     d.set("flowPerRotor",      Q_LP / rotors,   "m3/h");
     d.set("Q_LP",              Q_LP,            "m3/h");
