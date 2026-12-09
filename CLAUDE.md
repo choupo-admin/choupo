@@ -232,7 +232,7 @@ standards.  Detail: [`docs/engine-capabilities.md`](docs/engine-capabilities.md)
 
 ## 10. How to work
 
-* **A request from Vítor is written in `BACKLOG.tsv` (and DEV.md 4c) in the
+* **A request from Vítor is written in `BACKLOG.tsv`, its one home, in the
   turn it is made.**  A request repeated is a request that was dropped.
   The session transcript is on disk; read it before saying you do not
   remember.

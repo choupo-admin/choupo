@@ -10,16 +10,50 @@ the defaults here read the tree they are given.  The rules are described in
 docs/developerGuide.tex (section on bin/integrate) and
 docs/design/integrating-a-branch-is-mechanical.md.
 """
+import ast
 import importlib.util
+import io
 import json
 import re
 import subprocess
 import sys
+import tokenize
+import warnings
 from pathlib import Path
 
 #  Past this many cases a "targeted" run is the sweep in all but name, and the
 #  sweep needs a written reason and Vítor's authorisation (CLAUDE.md 0.4).
 MAX_CASES = 150
+
+
+def code_text(src: str) -> str:
+    """A Python source with its COMMENTS and its DOCSTRINGS (and every other
+    bare string-expression statement) removed: the text that can read a file.
+    String literals used in code -- a path, an argv, a message -- stay.
+    Measured 2026-12-09 (audit of reach): a two-line DEV.md + BACKLOG.tsv diff
+    reached 213 gates, 187 of them only because a comment or docstring cites
+    "DEV.md 4c"; six read it.  A source that does not parse or tokenize is
+    returned WHOLE (generous: a missed reader costs more than a spare gate)."""
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")      # a gate's `"\s"`, not ours
+            tree = ast.parse(src)
+    except (SyntaxError, ValueError):
+        return src
+    bare = {(n.lineno, n.col_offset) for n in ast.walk(tree)
+            if isinstance(n, ast.Expr) and isinstance(n.value, ast.Constant)
+            and isinstance(n.value.value, str)}
+    out = []
+    try:
+        for t in tokenize.generate_tokens(io.StringIO(src).readline):
+            if t.type == tokenize.COMMENT:
+                continue
+            if t.type == tokenize.STRING and t.start in bare:
+                continue
+            out.append(t.string)
+    except (tokenize.TokenError, SyntaxError):
+        return src
+    return " ".join(out)
 
 
 def _git(cwd, *args, env=None, check=True):
@@ -293,8 +327,9 @@ def reach(root: Path, base: str, files, git=None, curate_module=None,
     cases = sorted(c for c in cases if (root / c / "system" /
                                        "controlDict").is_file())
 
-    #  GATES: every gate whose source names a touched file -- by path, file
-    #  name, or (src/ and bin/curate modules) stem.  Deliberately generous:
+    #  GATES: every gate whose CODE (comments and docstrings stripped, see
+    #  code_text) names a touched file -- by path, file name, or stem (a C++
+    #  unit of src/, a .py module of bin/curate).  Deliberately generous:
     #  a wrongly included gate costs seconds, a wrongly excluded one a
     #  regression nobody sees (the bin/runTests --gui reasoning).
     #  A FILE NAME names a file only when no other tracked file shares it:
@@ -316,9 +351,23 @@ def reach(root: Path, base: str, files, git=None, curate_module=None,
         if names.get(p.name, 0) <= 1 and not f.startswith("tutorials/") \
                 and not plainword:
             t.add(p.name)
-        if (f.startswith("src/") or f.startswith("bin/curate/")) and \
+        #  A STEM names a C++ unit of src/ (a class: `DistillationColumn`)
+        #  or a bin/curate MODULE (an import: `gate_scan_roots`) -- never a
+        #  data or doc file under bin/curate/ (`nanofiltran/reference.tsv`
+        #  reached 104 gates through the word "reference", 2026-12-09).
+        if ((f.startswith("src/") and p.suffix in (".H", ".cpp", ".C",
+                                                   ".h", ".hpp")) or
+                (f.startswith("bin/curate/") and p.suffix == ".py")) and \
                 len(p.stem) >= 6:
             t.add(p.stem)
+        #  A file in a bin/curate SUBDIRECTORY (`nanofiltran/reference.tsv`)
+        #  is read by that directory's scripts, which a gate runs by a path
+        #  through the directory (check_postprocessing runs
+        #  nanofiltran/export_case.py, which reads reference.tsv and is named
+        #  in no scan root): the directory's name stands for the file.
+        parts = f.split("/")
+        if f.startswith("bin/curate/") and len(parts) > 3:
+            t.add(parts[2])
         if f.startswith("tutorials/"):
             c = case_of(root, f)
             if c:
@@ -333,7 +382,11 @@ def reach(root: Path, base: str, files, git=None, curate_module=None,
             for ts in tokens.values() for t in ts}
     gates, scoped = {}, {}
     for g in sorted((root / "bin" / "curate").glob("check_*.py")):
-        src = g.read_text(errors="ignore")
+        #  CODE only (code_text): a file named in a comment or a docstring is
+        #  cited, not read.  As before, only the gate's OWN text is searched
+        #  here; a helper's walk is seen by the scan roots below, and a
+        #  helper's literal path is not seen (it never was).
+        src = code_text(g.read_text(errors="ignore"))
         #  Whole-token matches only: `integrate` must not reach a gate that
         #  says "integrates" (measured on this slice's own branch).
         hit = [f for f, ts in tokens.items()

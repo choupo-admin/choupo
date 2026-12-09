@@ -1878,8 +1878,21 @@ if [ "${1:-}" = "--gui" ]; then
     #  So the "generous matching" this path claims was generous about which
     #  gates COUNT and blind to how they SPELL a path -- the same defect class
     #  the derivation exists to avoid, in the derivation itself.
-    gates=$(grep -rlE '"gui/|/gui/|gui/(src|tests|public|tools)|/ "gui"|"gui" /' \
-              "$ROOT"/bin/curate/check_*.py 2>/dev/null | sort)
+    #  CODE only (2026-12-09 audit, F8): five gates matched only because a
+    #  comment or docstring cites the GUI test that covers them; the same
+    #  reach.code_text that sizes bin/integrate drops comments and docstrings.
+    gates=$(python3 - "$ROOT" <<'PYEOF'
+import re, sys
+from pathlib import Path
+root = Path(sys.argv[1])
+sys.path.insert(0, str(root / "bin" / "curate"))
+from reach import code_text
+pat = re.compile(r'"gui/|/gui/|gui/(src|tests|public|tools)|/ "gui"|"gui" /')
+for g in sorted((root / "bin" / "curate").glob("check_*.py")):
+    if pat.search(code_text(g.read_text(errors="ignore"))):
+        print(g)
+PYEOF
+)
     ngates=$(printf '%s\n' "$gates" | grep -c . || true)
     [ "$ngates" -gt 0 ] || { echo "ERROR: derived ZERO gui-reading gates -- the derivation is broken, and an empty list would pass vacuously"; exit 1; }
     echo

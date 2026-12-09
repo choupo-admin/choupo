@@ -144,9 +144,9 @@ def main():
         for s in stale:
             print("  " + s)
         return 1
-    print("check_future_dates: OK -- %d files, no date after %s outside the %d declared; the rule caught "
-          "its probe lines.  NOT CHECKED: a wrong date that is not in the future, and a date not in ISO form."
-          % (len(files), ref, len(allow)))
+    print("check_future_dates: OK -- no tracked file carries a date after today outside the declared "
+          "allowlist; the rule caught its probe lines.  NOT CHECKED: a wrong date that is not in the "
+          "future, and a date not in ISO form.")
     return 0
 
 

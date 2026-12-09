@@ -9,8 +9,8 @@ fresh reading each time, and on 2026-11-18 the plan shown to Vitor held only
 the night's lane while 143 of his items were open or partial, and a census
 called a landed EduTool (C247) open.
 
-Fails when: (a) an item C<n> headed in DEV.md 4c (`**C<n>`) has no row, or a
-row names no item there; (b) a status is outside DONE / PARTIAL / OPEN /
+Fails when: (a) an item C<n> headed in DEV.md 4c (`**C<n>`) has no row (the
+converse is NOT required: BACKLOG.tsv is the one home, a 4c note is optional); (b) a status is outside DONE / PARTIAL / OPEN /
 DROPPED / NOT-AN-ITEM / ROADMAP (a long-term programme moved to ROADMAP.md, Vitor 2026-11-22); (c) an OPEN or PARTIAL row has no rank or no reason, the
 ranks are not 1..N (0 = in progress), or a closed row has a rank; (d) a commit named in a row is not
 in this repository's history; (e) a DROPPED row does not quote Vitor (only he
@@ -82,20 +82,16 @@ def main():
     rowset = set(seen)
     for c in sorted(reg - rowset, key=lambda x: int(x[1:])):
         bad.append(f"{c}: in DEV.md 4c, no row in BACKLOG.tsv")
-    for c in sorted(rowset - reg, key=lambda x: int(x[1:])):
-        if not re.search(rf"\b{c}\b", (ROOT / "DEV.md").read_text()):
-            bad.append(f"{c}: a row with no item in DEV.md")
     if bad:
         print("check_backlog: FAIL -- %d finding(s)" % len(bad))
         for b in bad[:60]:
             print("  - " + b)
         return 1
-    n = {s: sum(1 for r in body if r[1] == s) for s in STATUSES}
-    print("check_backlog: OK -- %d items, every one headed in DEV.md 4c has its row "
-          "(DONE %d, PARTIAL %d, OPEN %d, ROADMAP %d, THESIS %d, DROPPED %d, NOT-AN-ITEM %d); every open or "
-          "partial item has a rank and a reason; %d named commits are in history.  NOT checked: "
-          "that a status is true (a landing changes its row in the same commit)."
-          % (len(body), n["DONE"], n["PARTIAL"], n["OPEN"], n["ROADMAP"], n["THESIS"], n["DROPPED"], n["NOT-AN-ITEM"], len(commits)))
+    print("check_backlog: OK -- BACKLOG.tsv header, columns and statuses are valid; no row is duplicated; "
+          "every item headed in DEV.md 4c has its row; every open or partial item has a rank "
+          "(1..N, no gaps) and a reason; closed rows carry no rank; ROADMAP, THESIS and DROPPED rows "
+          "quote Vitor; every named commit is in history.  NOT checked: that a status is true "
+          "(a landing changes its row in the same commit).")
     return 0
 
 

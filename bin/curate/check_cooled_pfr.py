@@ -288,13 +288,25 @@ def main() -> int:
     for arr in ("coCurrent", "counterCurrent"):
         with tempfile.TemporaryDirectory() as td:
             case = copy(CASE, td)
+            #  The probe is a DIFFERENT case (a pure N2 feed): a single-component
+            #  fluid with a reference equation is priced on it (Span2000, and
+            #  IAPWS95 through the listed water), records the witness's own
+            #  manifest rightly does not pin.  The copy runs from the catalogue
+            #  (the precedent of case_records.copy_constant, check_density_pilot).
+            (case / "constant" / "propertyManifest").unlink(missing_ok=True)
             with_operation(case, op(
                 extra="            U 10;\n            coolant { arrangement %s;"
                       " T_in 600 K; flow 2 kg/s; cp 1300; }\n" % arr, shape=""))
+            #  The 1e-8 kmol/h of O2 and o-xylene (3e-14 of the feed) keep every
+            #  element the case's species carry present on the INLET side, so the
+            #  plant's element ledger judges a real closure: an element in the
+            #  package that the feed lacks closes as 0 in / roundoff out, which
+            #  the ledger reads as 100 % off (BalanceMath.H closurePct returns 0
+            #  for in = 0; queued as its own item).  Their heat is ~1e-6 K.
             f0 = case / "0/feed"
             t = f0.read_text()
             t = re.sub(r"componentMolarFlows\s*\{.*?\}\n",
-                       "componentMolarFlows\n{\n    N2  230 kmol/h;\n}\n", t, flags=re.S)
+                       "componentMolarFlows\n{\n    N2  230 kmol/h;\n    O2  1e-8 kmol/h;\n    oXylene  1e-8 kmol/h;\n}\n", t, flags=re.S)
             t = re.sub(r"\nT\s+625 K;", "\nT               700 K;", t)
             f0.write_text(t)
             rc, out, js = run(case)

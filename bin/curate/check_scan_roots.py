@@ -262,8 +262,8 @@ def main() -> int:
         for b in bad:
             print("  " + b)
         return 1
-    print(f"check_scan_roots: OK -- {len(now)} of {total} gates carry a walk the "
-          "plan cannot see, each pinned by name in "
+    print("check_scan_roots: OK -- every gate that carries a walk the "
+          "plan cannot see is pinned by name in "
           "debt_registry.SCAN_ROOTS_UNRESOLVED, and none was added.  NOT "
           "checked: whether a declared SCAN_ROOTS is complete, or walks inside "
           "an imported helper.")
