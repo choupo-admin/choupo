@@ -446,8 +446,11 @@ void UNIQUAC::lnGammaInterval(scalar T, const std::vector<Interval>& x,
             const Interval isec = intersect(W / Q, M[i]);
             if (isec.lo <= isec.hi) M[i] = isec;
         }
-        double lo = 0.0, hi = 1.0 / std::max(tau[i*n + i].lo, 1e-300);
         const Interval& tii = tau[i*n + i];
+        //  t_i <= 1/tau_ii: an upper bound only when tau_ii is bounded away
+        //  from zero (outward through Interval's division); otherwise none.
+        double lo = 0.0;
+        double hi = (tii.lo > 0.0) ? (Interval(1.0) / Interval(tii.lo)).hi : inf;
         if (u[i].lo > 0.0)
             lo = std::max(0.0, (Interval(u[i].lo) / (tii * Interval(u[i].lo) + Interval(S.hi))).lo);
         if (u[i].hi > 0.0)
