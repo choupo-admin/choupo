@@ -25439,6 +25439,8 @@ defect — look for what else went with it.
 
 > **C657. PLOTS: THE CHECKS PANEL AND EXERGY DESTROYED PER UNIT (2026-12-08).**  Vítor, on the acetonePlant first-law plot.  After the common verdict contract.  Status: BACKLOG.tsv.
 
+> **C658. ONE HOME FOR TIME AND SPACE INTEGRATION, ADAPTIVE BY DEFAULT (2026-12-09).**  After C599 (the PFR jumped the equilibrium on its own fixed-step RK4), Vítor asked where else; ten hand-written RK4 marches and fixed-step defaults in choupoBatch/choupoCtrl.  Rank 1.  Status: BACKLOG.tsv.
+
 > **C650. FULLMESH ANALYTIC JACOBIAN (2026-12-08).**  Vítor's question in the C603 work.  Status: BACKLOG.tsv.
 > **C652. EDUTOOLS: THE JACOBIAN AND THE HESSIAN IN PLAIN WORDS, WITH SCHEMATICS; THE TRICKS NOBODY TELLS YOU (2026-12-08).**  Vítor, relayed by Main (SESSIONS.md on edutools-c652, from "C652 IS URGENT"): ASAP, first in the EduTools queue, together with C641.  One delivery: the Jacobian opens linear-algebra chapter 1, the Hessian opens chapter 6 with the bridge; the fog/bowl/saddle answer to "is forcing positive definite cheating?" with the second-order check named as not yet in Choupo (C653); the standing rule that plain words ARE the chapter and every numerics chapter ends with "The tricks nobody tells you".  Status: BACKLOG.tsv.
 
