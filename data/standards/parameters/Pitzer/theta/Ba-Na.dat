@@ -1,0 +1,13 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Pitzer binary mixing parameter theta(Ba,Na) --- ZERO at 25 C by the model's
+  declaration: Monnin (1999) p. 198 (barite in NaCl solutions at high T) states that
+  the model uses theta(Na,Ba) = 0 with psi(Na,Ba,Cl) = 0.0128 (Table 4, p.
+  206).  Explicit so the zero is a cited choice, not a silent default.
+\*-----------------------------------------------------------------------------*/
+recordType electrolyteMixingParameter;
+schemaVersion 1;
+kind theta;
+a Ba;
+b Na;
+value 0.0;
+source "Monnin, Chem. Geol. 153 (1999) 187-209, theta(Na,Ba) = 0 with psi(Na,Ba,Cl) = 0.0128 (Table 4, p. 206)";
