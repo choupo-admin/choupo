@@ -1,0 +1,51 @@
+% C661 slice B1 -- Theory Guide fragment.  Slice D folds it into
+% docs/theoryGuide.tex (the one owner of that file).  Equations as implemented
+% in src/reporting/SecondLawLedger.cpp (exergyBalance_byUnit.csv, SECTOR and
+% PLANT rows).
+
+\subsection{The least work of separation and the exergy ledger}
+\label{sec:least-work-separation}
+
+\paragraph{Three numbers, not one.}
+For a sector or the plant, with the boundary streams the ones that enter or
+leave the group, and $T_0$ the reference temperature of the report,
+\begin{align}
+  \dot{E}x_{\mathrm{boundary}} &= \dot{E}x_{\mathrm{out}} - \dot{E}x_{\mathrm{in}}
+      - \dot{E}x_{\mathrm{heat}}, &
+  \dot{E}x_k &= \dot H_k - T_0 \dot S_k, \label{eq:ex-boundary}\\
+  \dot W_{\mathrm{sep,min}} &= \sum_{\mathrm{out}} \dot G_k(T_0,P_0)
+      - \sum_{\mathrm{in}} \dot G_k(T_0,P_0), &
+  \dot G_k &= F_k\,(h - T_0 s)_{x_k,\,T_0,\,P_0}, \label{eq:w-sep-min}\\
+  \dot{E}x_{\mathrm{residual}} &= \dot{E}x_{\mathrm{boundary}} - \dot W_{\mathrm{sep,min}},
+  &\eta_{II} &= \dot W_{\mathrm{sep,min}} / \dot W. \label{eq:eta-ii}
+\end{align}
+$\dot{E}x_{\mathrm{boundary}}$ is the exergy delivered to the outlets.  It is
+\emph{not} the least work of separation: it includes the brine's residual
+pressure and any heat it carries away.  $\dot W_{\mathrm{sep,min}}$ prices
+every boundary stream again at its own composition but at $(T_0,P_0)$, with
+$P_0 = 101\,325$ Pa, as a liquid.  The difference is then the work that a
+reversible, isothermal, isobaric separation of the feeds into the outlet
+compositions needs, and nothing else.  The remainder
+$\dot{E}x_{\mathrm{residual}}$ is the residual pressure and heat leaving with
+the outlets.
+
+\paragraph{Where it comes from.}
+$h$ and $s$ are the package's (\texttt{H\_stream\_formation},
+\texttt{S\_stream\_formation}).  For an aqueous electrolyte liquid the entropy
+is the aqueous caloric door's (\S\ref{sec:aqueous-caloric}),
+$S=(H-G)/T$, so $h - T_0 s$ is the door's Gibbs energy on the aqueous species.
+Elements and charge are conserved across the boundary, so the datum constants
+of $G$ cancel in the difference.  Where the door refuses (Davies, a charged
+aqueous-species basis, a molecular package with a lumped salt, below the solvent bound)
+the column is blank and \texttt{W\_sep\_min\_reason} carries the refusal by
+name.  A boundary stream with a precipitated solid is refused too.  Utility
+media are left out: their composition does not change across the group.
+
+\paragraph{Reading it.}
+$\eta_{II}$ is printed only where a net shaft work $\dot W>0$ is supplied; it
+is the share of the work that the thermodynamics requires, whatever the pumps
+and the recovery device waste.  For desalination of a feed to a product and a
+brine, $\dot W_{\mathrm{sep,min}}$ is the integral $\int \pi\,\mathrm dV$ along
+the recovery path, plus the terms from the salt left in the product.
+\emph{Limits}: the ledger is on the package's elements datum, so only
+differences are meaningful; $\dot W$ counts shaft work items only.
