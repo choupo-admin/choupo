@@ -971,7 +971,8 @@ scalar h_ch = 0.7e-3, eps = 0.9, mu_feed = 0.0;
             for (std::size_t i = 0; i < Ncomp; ++i)
                 if (i != iWater && thermo.comp(i).isNonvolatile())
                     bulkPairs.emplace_back(i, bulkIn.c[i]);
-            splitRun.st = membrane::splitAt(thermo, sp, bulkPairs, rho, T_in, sp.pH, 0);
+            splitRun.st = membrane::splitAt(thermo, sp, bulkPairs, rho, T_in, sp.pH, 0, sp.pHSolve);
+            if (sp.pHSolve) sp.pH = splitRun.st.pH;     // the SOLVED pH, for the KPI and the line
 
             //  alpha AT A RATED TEST: that test's pH and T, the component
             //  alone in water at the test's mass fraction (the probe's feed).
@@ -1043,15 +1044,17 @@ scalar h_ch = 0.7e-3, eps = 0.9, mu_feed = 0.0;
             char b[1400];
             std::snprintf(b, sizeof(b),
                 "%s split into %s (acid) and %s (base), FROZEN at the module inlet:"
-                " pH %.3f DECLARED (%s; %s) at %.2f K, I = %.4f mol/kg, activity model"
+                " pH %.3f %s (%s; %s) at %.2f K, I = %.4f mol/kg, activity model"
                 " '%s' (gamma_acid %.4f, gamma_base %.4f), the curated constant"
                 " pKa(T) = %.4f (log K %.4f) -> alpha = %.5f (apparent pKa %.4f);"
                 " %s; R_acid = %.6f, R_base = %.6f -> R_eff = %.6f for the component."
-                "  Stage 1: pH is a DECLARED label of the module, not a stream"
+                "  Stage 1: pH is a %s of the module, not a stream"
                 " property; the split is not re-resolved along the channel; both"
                 " forms share one film coefficient.",
                 s.c_str(), sp.acid.c_str(), sp.base.c_str(),
-                static_cast<double>(sp.pH), sp.pHSource.c_str(),
+                static_cast<double>(sp.pH), sp.pHSolve ? "SOLVED" : "DECLARED",
+                sp.pHSolve ? "the package's electroneutrality at the module inlet"
+                           : sp.pHSource.c_str(),
                 splitRun.st.pHScale.c_str(), static_cast<double>(T_in),
                 static_cast<double>(splitRun.st.I),
                 thermo.aqueousChemistry().activityModel.c_str(),
@@ -1062,7 +1065,8 @@ scalar h_ch = 0.7e-3, eps = 0.9, mu_feed = 0.0;
                 static_cast<double>(splitRun.st.alpha),
                 static_cast<double>(splitRun.st.pKa_apparent), how.c_str(),
                 static_cast<double>(splitRun.R_acid), static_cast<double>(splitRun.R_base),
-                static_cast<double>(splitRun.R_eff));
+                static_cast<double>(splitRun.R_eff),
+                sp.pHSolve ? "SOLVED value" : "DECLARED label");
             std::cout << "  [split] " << b << "\n";
             std::cerr << "[split] spiralWoundModule '" << unitLabel << "': " << b << "\n";
             AdvisoryLog::instance().add("approximation", "warning",

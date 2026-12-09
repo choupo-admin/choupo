@@ -90,7 +90,11 @@ struct AqueousSplitSpec
     std::string acid;               // species (H3BO3)
     std::string base;               // species (BOH4)
     scalar      pH       = 0.0;     // declared, free-scale activity pH
-    std::string pHSource;           // where the pH comes from (REQUIRED)
+    std::string pHSource;           // where the pH comes from (REQUIRED for a number)
+    //  `pH solve;` (C661 S): the pH is the one the package's speciation SOLVES
+    //  for the module inlet (electroneutrality), not a label; `pH` above is
+    //  then filled by the unit with the solved value, and `pHSource` is absent.
+    bool        pHSolve  = false;
 
     //  mode (a): TWO rated tests of the component at two pH -> both forms.
     std::vector<std::string> testIds;
@@ -119,6 +123,7 @@ struct SplitState
     scalar alpha        = 0.0;   // m_base / (m_acid + m_base)
     scalar logK_T       = 0.0;   // the record's formation log K at T (van't Hoff)
     scalar pKa_thermo   = 0.0;   // = -logK_T, the thermodynamic constant
+    scalar pH           = 0.0;   // the pH the split was read at (given, or SOLVED)
     scalar pKa_apparent = 0.0;   // pH + log10(m_acid / m_base), concentration-based
     scalar gamma_acid   = 1.0;
     scalar gamma_base   = 1.0;
@@ -136,11 +141,13 @@ struct SplitState
 //  rho - sum c_i MW_i).  Every component with a declared `aqueousMapping`
 //  (or `dissociatesTo`) is converted to its species totals through that
 //  bridge; one without a bridge is REFUSED by name.  The component must map
-//  to the declared acid, one-to-one.
+//  to the declared acid, one-to-one.  `solvePH` true: `pH` is ignored and the
+//  speciation solves electroneutrality for it (`SplitState::pH` returns it).
 SplitState splitAt(const ThermoPackage& thermo,
                    const AqueousSplitSpec& spec,
                    const std::vector<std::pair<std::size_t, scalar>>& bulk,
-                   scalar rho, scalar T, scalar pH, int verbosity = 0);
+                   scalar rho, scalar T, scalar pH, int verbosity = 0,
+                   bool solvePH = false);
 
 //- 1 - R_eff = (1 - alpha)(1 - R_acid) + alpha (1 - R_base).
 scalar effectiveRejection(scalar alpha, scalar R_acid, scalar R_base);
