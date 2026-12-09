@@ -2302,10 +2302,8 @@ added, deleted or renamed still does (\code{bin/integrate} passes the
 diff's existence changes).  (5) A walk inside an IMPORTED helper counts only
 at the helper's module level or inside a function reachable from the names
 the gate uses; a helper used as a value, a star import and a script the gate
-runs count whole.  Measured on one edit of
-\code{flash01\_benzene\_toluene/constant/thermoPhysPropDict}: 50 gates before,
-45 after; on \code{components/benzene.dat}: 55 before, 54 after;
-\code{check\_reach} pins P6 and P7 hold both directions.
+runs count whole.  \code{check\_reach} pins P6 and P7 hold both
+directions; the measured counts are in the slice's commit message.
 
 The integration is ONE commit: what \code{bin/integrate} regenerates after
 the merge (artefacts, PDFs, re-pointed citations, re-observed gate-manifest
