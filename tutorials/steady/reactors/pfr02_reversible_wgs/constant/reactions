@@ -47,9 +47,10 @@ wgs_reversible
     kinetics
     {
         type   Arrhenius;
-        A      1.0e6;         // ILLUSTRATIVE rate: mol/(m^3.s) * (m^3/mol)^2.  Ten times below the CSTR sibling's 1.0e7 because the PFR is
-                       // marched by an EXPLICIT RK4: r dV / F must stay below about 2.8 per step, and at 1.0e7 it is 4 (ladder01's
+        A      1.0e6;         // ILLUSTRATIVE rate: mol/(m^3.s) * (m^3/mol)^2.  Ten times below the CSTR sibling's 1.0e7 because the PFR was
+                       // marched (until C599, 2026-12-08) by an EXPLICIT RK4: r dV / F must stay below about 2.8 per step, and at 1.0e7 it is 4 (ladder01's
                        // fifth of the feed: 10), the profile then sticks at zero conversion.
+                       // Since C599 the default march is adaptive (seulex) and a faster rate is safe: pfr07_fast_wgs_adaptive.
                        // The forward A only sets HOW FAST equilibrium is
                        // reached; K_eq -- hence X_eq ~ 0.841, identical to
                        // the CSTR -- is thermodynamic and A-independent.

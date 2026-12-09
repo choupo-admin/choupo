@@ -501,7 +501,7 @@ const SLOT_MODEL_DEST: Record<string, ModelDest> = {
   //  The subcooled reflux (C603): under fullMESH inside stage 1's energy row; the section links
   //  back to the Wang-Henke phi loop (sec:subcooled-reflux) it replaces there.
   "distillationColumn.operation.refluxTemperature":                { guide: "theory", dest: "sec:fullmesh-subcooled-reflux" },
-  // C599: the PFR's axial march by the engine's ODE family (`integrator Rosenbrock23;` default).
+  // C599: the PFR's axial march by the engine's ODE family (`integrator seulex;` default).
   "pfr.operation.integrator":                                       { guide: "theory", dest: "sec:pfr-integrator" },
   //  Reflux and feed shares (C587 S-B3): where the reflux returns, and one feed spread over stages.
   "distillationColumn.operation.refluxReturn":                     { guide: "theory", dest: "sec:column-reflux-return" },

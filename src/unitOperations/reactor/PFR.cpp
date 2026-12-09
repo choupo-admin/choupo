@@ -49,6 +49,7 @@ License
 #include "solver/ODE/ODEIntegrator.H"
 #include <algorithm>
 #include <cmath>
+#include <exception>
 #include <iomanip>
 #include <iostream>
 #include <map>
@@ -160,9 +161,11 @@ scalar localVolumetricFlow(const ThermoPackage& thermo, scalar T, scalar P,
 //  to solver::ODEIntegrator::New(name) -- the run-time-selected family of the
 //  batch reactor (RK4, EulerSI, Rosenbrock23, Rodas4, seulex), the OpenFOAM
 //  ODESolver pattern -- whose ADAPTIVE members sub-step inside the segment
-//  under an error estimate.  `integrator RK4;` keeps the old fixed-step march
+//  under an error estimate.  The default is seulex (measured: Rosenbrock23 and
+//  Rodas4 stall on pfr06's noisy enthalpy inversion; seulex marches it).
+//  `integrator RK4;` keeps the old fixed-step march
 //  (the PFR's own loop, byte-identical) for teaching.
-const char* const kPfrDefaultIntegrator = "Rosenbrock23";
+const char* const kPfrDefaultIntegrator = "seulex";
 
 std::string pfrIntegrator(const DictPtr& operDict)
 {
@@ -172,8 +175,8 @@ std::string pfrIntegrator(const DictPtr& operDict)
     if (!solver::ODEIntegrator::known(name))
         throw std::runtime_error("PFR: `integrator " + name + ";` is not an ODE"
             " integrator of the engine.  Known: RK4 (the fixed-step march, nSteps"
-            " uniform steps), EulerSI, Rosenbrock23 (the default: implicit,"
-            " adaptive), Rodas4, seulex.");
+            " uniform steps), EulerSI, Rosenbrock23 (implicit,"
+            " adaptive), Rodas4, seulex (the default: implicit extrapolation, adaptive).");
     return name;
 }
 
@@ -194,7 +197,20 @@ solver::ODEStats pfrSegment(const std::string& name, sVector& y, scalar V0, scal
     c.positiveRows.assign(nSpecies, true);
     c.positiveWithinAtol = true;
     c.verbosity = 0;
-    auto st = ode->integrate(y, V0, V1, f, c);
+    //  A derivative evaluation that THROWS (the shared enthalpy home refusing
+    //  an outlet-temperature inversion, a property outside its domain) is the
+    //  real reason; the integrator only sees a failed trial.  Keep the first
+    //  such message and refuse with it, not with the step-size symptom.
+    std::exception_ptr firstThrow;
+    const solver::DerivFn guarded = [&](scalar V, const sVector& yy) -> sVector
+    {
+        try { return f(V, yy); }
+        catch (...) { if (!firstThrow) firstThrow = std::current_exception(); throw; }
+    };
+    solver::ODEStats st;
+    try { st = ode->integrate(y, V0, V1, guarded, c); }
+    catch (...) { if (firstThrow) std::rethrow_exception(firstThrow); throw; }
+    if (!st.ok && firstThrow) std::rethrow_exception(firstThrow);
     if (!st.ok)
         throw std::runtime_error("PFR '" + unit + "': the " + name + " integration"
             " of the axial march stopped at V = " + std::to_string(st.tReached)
