@@ -6339,6 +6339,22 @@ statement of the law is the standard open-system form (Smith, Van Ness
 ch.~5; Kotas, \emph{The Exergy Method of Thermal Plant Analysis},
 1985).
 
+\paragraph{Where to read it in the application.}  The Reports page
+tabulates the ledger (\emph{Second law and exergy}: $\dot S_{\mathrm{gen}}$,
+its tolerance, the exergy destroyed and the outcome of every unit).
+The Plots page draws the question an engineer asks of it
+(\emph{Balance} $\rightarrow$ \emph{Second law}): one bar per unit,
+the exergy destroyed $T_0\,\dot S_{\mathrm{gen}}$, largest first, so
+the top bar names where the plant spends the quality of its energy
+and where improvement starts (heat integration, smaller driving
+forces, a turbine in place of a valve).  On \code{acetonePlant} the
+reactor, the separator and the first column destroy about a third
+each; the absorber is not drawn and is named, because it prices in
+its own thermodynamic world and the report's package cannot judge
+it.  A unit that violates the law is drawn red.  The plot computes
+nothing but the order: every number is this ledger's
+(\code{gui/src/ui/plotting/SecondLawPlot.tsx}).
+
 \section{What is fittable, what is not}\label{ch:fittable}
 
 Every model in this Part has parameters that ultimately come from

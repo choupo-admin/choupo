@@ -25435,6 +25435,10 @@ defect — look for what else went with it.
 
 > **C655. THE LIQUID-LIQUID FLASH PROVES THE GLOBAL MINIMUM BY DEFAULT WHERE A PROOF IS POSSIBLE (2026-12-08).**  Vítor: "Eu quero que o choupo use state of the art fronteira", after asking whether reaching the global minimum is better than converging.  Architect's decision: the interval certificate runs by default in the LL/VLLE flash for certifiable models within a measured component limit; an unstable point it finds seeds a restart; an unproven result is said by name; not certifiable is announced.  Engine: Main.  Status: BACKLOG.tsv.
 
+> **C656. EDUTOOL: WHERE LOGIC REACHES, NO HAMMER IS NEEDED (2026-12-08).**  Vítor, relayed by Gates 16:31: an introductory page on how far logic (balances, second law, phase rule, the proofs of nine) plus an assumed efficiency and correlations take a prediction (about +/-20 %) and where the band breaks.  Owner: EduTools.  Status: BACKLOG.tsv.
+
+> **C657. PLOTS: THE CHECKS PANEL AND EXERGY DESTROYED PER UNIT (2026-12-08).**  Vítor, on the acetonePlant first-law plot.  After the common verdict contract.  Status: BACKLOG.tsv.
+
 > **C650. FULLMESH ANALYTIC JACOBIAN (2026-12-08).**  Vítor's question in the C603 work.  Status: BACKLOG.tsv.
 > **C652. EDUTOOLS: THE JACOBIAN AND THE HESSIAN IN PLAIN WORDS, WITH SCHEMATICS; THE TRICKS NOBODY TELLS YOU (2026-12-08).**  Vítor, relayed by Main (SESSIONS.md on edutools-c652, from "C652 IS URGENT"): ASAP, first in the EduTools queue, together with C641.  One delivery: the Jacobian opens linear-algebra chapter 1, the Hessian opens chapter 6 with the bridge; the fog/bowl/saddle answer to "is forcing positive definite cheating?" with the second-order check named as not yet in Choupo (C653); the standing rule that plain words ARE the chapter and every numerics chapter ends with "The tricks nobody tells you".  Status: BACKLOG.tsv.
 
