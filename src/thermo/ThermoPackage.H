@@ -82,6 +82,8 @@ Description
 #include <string>
 #include <vector>
 
+#include "thermo/AqueousCaloric.H"   // C661 A1: S_liquid_formation's aqueous door
+
 namespace Choupo {
 
 // The model families this interface holds by POINTER are forward-declared

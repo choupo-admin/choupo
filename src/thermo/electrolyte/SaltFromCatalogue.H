@@ -719,6 +719,24 @@ inline bool ionAqReference(const std::string& cation, const std::string& anion,
                           hfAqSum, cpAqSum);
 }
 
+// C661 A1: the entropy partner of ionAqReference -- Sum nu_i * sAq_i
+// [J/(mol K) salt], the conventional partial molar entropies at infinite
+// dilution (S(H+,aq) = 0; the convention cancels for a neutral salt).  False
+// when an ion has no record or no `sAq` (the aqueous caloric door then
+// refuses the liquid's entropy by name).
+inline bool ionAqEntropy(const std::string& cation, const std::string& anion,
+                         double nu_c, double nu_a, double& sAqSum)
+{
+    sAqSum = 0.0;
+    for (const auto& [sp, nu] : { std::make_pair(cation, nu_c), std::make_pair(anion, nu_a) })
+    {
+        auto r = findIon(sp);
+        if (!r || !r->found("sAq")) return false;
+        sAqSum += nu * r->lookupScalar("sAq");
+    }
+    return true;
+}
+
 // Criss-Cobble 1964 (JACS 86, 5390, Table II): the salt's T-AVERAGED ionic
 // heat capacity Sum nu*Cp-bar]_25^T at the published nodes 25/60/100/150/200 C,
 // converted cal -> J.  Single-ion values sit on the CC "absolute" scale

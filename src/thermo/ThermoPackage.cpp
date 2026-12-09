@@ -2667,13 +2667,18 @@ scalar ThermoPackage::S_liquid_formation(scalar T, const sVector& x) const
             return m.s_molar(T, m.p_sat(T));     // the saturated liquid, as h
         }
 
+    //  C661 A1: an ELECTROLYTE liquid is priced by the aqueous caloric door,
+    //  S = (H - G)/T with H the enthalpy H_liquid_formation prices and G from
+    //  the activity model the flash used (sec:aqueous-caloric), or refused
+    //  there by name.  A salt-free liquid of this package takes the
+    //  molecular loop below, the exact partner of H's molecular loop.
     if (hasElectrolyte())
-        throw std::runtime_error("S_liquid_formation: an ELECTROLYTE liquid"
-            " has no entropy on the surface the energy report prices -- its"
-            " enthalpy reads the aqueous ion reference and L_phi, and neither"
-            " has an entropy partner in this tree.  A (P, S) specification on"
-            " this package is refused rather than priced on a neighbouring"
-            " rung.");
+    {
+        const aqueousCaloric::AqueousState st =
+            aqueousCaloric::evaluate(*this, T, constant::Pref, x);
+        if (st.priced) return st.S;
+        if (!st.saltFree) aqueousCaloric::refuse(st, "S_liquid_formation");
+    }
 
     scalar s = 0.0;
     for (std::size_t i = 0; i < n(); ++i)
@@ -2681,11 +2686,14 @@ scalar ThermoPackage::S_liquid_formation(scalar T, const sVector& x) const
         if (x[i] <= 0.0) continue;
         const Component& c = components_[i];
         if (dHsolnForSolute(i))
+        {
+            aqueousCaloric::refuseIfNamed(*this, x, "S_liquid_formation");
             throw std::runtime_error("S_liquid_formation: component '"
                 + c.name() + "' is a DISSOLVED solute priced on the"
                 " crystalline rung (Hf_crystal + dHsoln); the solution record"
                 " carries no entropy of solution, so its liquid entropy is not"
                 " defined on this surface.");
+        }
         if (c.hasCpLiquid())
             s += x[i] * c.s_formation(T, "liquid");
         else if (c.gasOnlyLiquidLeg("formation-datum entropy"))   // C458
@@ -2693,7 +2701,11 @@ scalar ThermoPackage::S_liquid_formation(scalar T, const sVector& x) const
         else
         {
             //  The partner of the Watson-slope enthalpy fallback: the same
-            //  refusal decides whether that leg may be taken at all.
+            //  refusal decides whether that leg may be taken at all.  For a
+            //  nonvolatile (refused there) the door names the cause first
+            //  when it is R2-R6 (C661 A1).
+            if (c.isNonvolatile())
+                aqueousCaloric::refuseIfNamed(*this, x, "S_liquid_formation");
             c.requireWatsonSlopeLiquidFallback("formation-datum entropy");
             const scalar Ps = Psat(i, T);
             if (!(Ps > 0.0))

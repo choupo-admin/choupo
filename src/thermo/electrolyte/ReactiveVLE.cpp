@@ -76,7 +76,7 @@ constexpr scalar kgwFloor       = 1.0e-12;      // kg water
 //  and an enthalpy passes MOLE FRACTIONS: x_water = 1e-9 would be speciated
 //  at an absurd molality.  0.5 = water is the majority of what it is the
 //  declared solvent of.  The cost is stated: H steps at the bound.
-constexpr scalar reactionHeatSolventBound = 0.5;
+constexpr scalar reactionHeatSolventBound = ReactiveVLE::reactionHeatSolventBound;
 
 //  The ORGANIC split -- an inner Newton on the equality of ACTIVITY
 //  ln(gamma_org x_org) = ln(gamma_aq x_aq), solved to machine precision

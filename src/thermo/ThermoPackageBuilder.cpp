@@ -912,6 +912,8 @@ static ThermoPackage buildElectrolyte(const std::vector<std::string>& compNames,
         assembly.hasAqRef = electrolyte::ionAqReference(catName, anName, nuC, nuA, hf, cp);
         assembly.hfAqSum = hf;
         assembly.cpAqSum = cp;
+        assembly.hasAqEntropy = assembly.hasAqRef            // C661 A1
+            && electrolyte::ionAqEntropy(catName, anName, nuC, nuA, assembly.sAqSum);
         // Criss-Cobble 1964 T-averaged ionic Cp (JACS 86, 5390 Table II):
         // preloaded HERE (build time, never the hot path); the kernel
         // interpolates the five nodes in T.  Falls back to the constant
