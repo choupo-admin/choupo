@@ -33,6 +33,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 NAME = "check_suite_cache_one_home"
+#  What it READS (for `bin/integrate --plan`): arm 1's two directories and the
+#  cache module arm 2 imports.  COMPLETE: the root listing it inherits through
+#  check_gate_selftest (named in ALLOWED, so read as a script it runs) looks
+#  for `choupo*` symlinks only (audit of reach F2, 2026-12-09).
+SCAN_ROOTS = ("bin", "bin/curate")
+SCAN_ROOTS_COMPLETE = True
 ALLOWED = {"bin/curate/suite_cache.py", "bin/runTests", "bin/integrate",
            "bin/curate/check_gate_selftest.py", "bin/curate/suite_lanes.txt",
            f"bin/curate/{NAME}.py"}

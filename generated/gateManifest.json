@@ -2118,7 +2118,7 @@
     },
     "check_reach": {
       "exit": 0,
-      "claim": "check_reach: OK -- 3 pin(s) held on synthetic diffs; I1 held over 2044 case(s)",
+      "claim": "check_reach: OK -- 5 pin(s) held on synthetic diffs; I1 held over 2044 case(s)",
       "seconds": 54.6
     },
     "check_ai_manual_sizes": {

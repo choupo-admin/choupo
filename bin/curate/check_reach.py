@@ -34,6 +34,13 @@ Pins
       did not run the plant.
   P2  a diff of one case's controlDict reaches exactly that case and no gate-free
       FULL.  Defect: case_of() losing the tutorials/ branch.
+  P4  bin/runTests' block that runs check_cooling_tower is a per-gate block
+      naming that gate alone, and the paragraph that opens `within_tol()` is
+      SHARED.  Defect (2026-12-09): a hunk in the comparator read as one
+      gate's block would reach that gate instead of every runTests reader.
+  P5  path_literals keeps `ROOT / "DEV.md"` and `f"{r}/DEV.md"` and drops
+      "see DEV.md 4c".  Defect: a gate that OPENS a text file losing its reach
+      with the messages that only cite it.
 """
 import json
 import re
@@ -70,6 +77,23 @@ def pins():
            f"P2: {c}/system/controlDict must reach exactly that case "
            f"(got {r['cases']}, full {r['full']})")
 
+
+    blocks = reach_mod.runtests_blocks(
+        (ROOT / "bin" / "runTests").read_text(errors="ignore"))
+    own = [b for b in blocks if b[2] and "check_cooling_tower" in b[2]]
+    expect(len(own) == 1 and own[0][2] == {"check_cooling_tower"},
+           f"P4: check_cooling_tower's runTests block must be its own (got {own})")
+    cmp_ = [b for b in blocks if any(
+        ln.startswith("within_tol()") for ln in
+        (ROOT / "bin" / "runTests").read_text(errors="ignore")
+        .split("\n")[b[0] - 1:b[1]])]
+    expect(cmp_ and all(b[2] is None for b in cmp_),
+           f"P4: the paragraph opening within_tol() must be SHARED (got {cmp_})")
+    lits = reach_mod.path_literals(
+        'a = ROOT / "DEV.md"\nb = f"{r}/DEV.md"\nprint("see DEV.md 4c")\n')
+    expect(lits.split("\n") == ["DEV.md", "/DEV.md"] or
+           sorted(lits.split("\n")) == ["/DEV.md", "DEV.md"],
+           f"P5: path_literals must keep the two paths only (got {lits!r})")
 
     r = plan(["src/unitOperations/reactor/GibbsReactor.cpp"])
     expect("tutorials/plant/ammonia02_full_plant" in r["cases"],
@@ -112,7 +136,7 @@ def main():
         for f in FAILS:
             print("  " + f)
         return 1
-    print(f"check_reach: OK -- 3 pin(s) held on synthetic diffs; I1 held over {n} case(s)")
+    print(f"check_reach: OK -- 5 pin(s) held on synthetic diffs; I1 held over {n} case(s)")
     return 0
 
 
