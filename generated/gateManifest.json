@@ -94,7 +94,7 @@
     "check_backlog": {
       "exit": 0,
       "claim": "check_backlog: OK -- BACKLOG.tsv header, columns and statuses are valid; no row is duplicated; every item headed in DEV.md 4c has its row; every open or partial item has a rank (1..N, no gaps) and a reason; closed rows carry no rank; ROADMAP, THESIS and DROPPED rows quote Vitor; every named commit is in history.  NOT checked: that a status is true (a landing changes its row in the same commit).",
-      "seconds": 13.1
+      "seconds": 14.0
     },
     "check_bashrc_path": {
       "exit": 0,
@@ -308,8 +308,8 @@
     },
     "check_cooled_pfr": {
       "exit": 0,
-      "claim": "check_cooled_pfr: OK -- (a) Li-Finlayson U_w 64.2158 and overall U 60.4130 W/m2/K recomputed at 1e-10; (b) coolant balance closes (639.083 kW); hot spot 665.00 K at z = 0.700 m, 3871.18 tubes solved; (d) 3872 tubes, A 688.496 m2, shell ID 2.2949 m, catalyst 4941.7 kg recomputed; (c) coCurrent: gas 643.74021 K, coolant out 642.28775 K = independent RK4 (max |diff| 1.1e-09 K); (c) counterCurrent: gas 623.07641 K, coolant out 657.69278 K = independent RK4 (max |diff| 6.2e-11 K) + bisection shooting; (e) 13 refusals fired by name; (f) the legacy form publishes no C69 KPI",
-      "seconds": 41.3
+      "claim": "check_cooled_pfr: OK -- (a) Li-Finlayson U_w 64.2158 and overall U 60.4130 W/m2/K recomputed at 1e-10; (b) coolant balance closes (639.083 kW); hot spot 665.00 K at z = 0.700 m, 3871.18 tubes solved; (d) 3872 tubes, A 688.496 m2, shell ID 2.2949 m, catalyst 4941.7 kg recomputed; (c) coCurrent: gas 643.74021 K, coolant out 642.28775 K = independent RK4 (max |diff| 1.8e-07 K); (c) counterCurrent: gas 623.07641 K, coolant out 657.69278 K = independent RK4 (max |diff| 2.0e-08 K) + bisection shooting; (e) 13 refusals fired by name; (f) the legacy form publishes no C69 KPI",
+      "seconds": 6.2
     },
     "check_cooling_tower": {
       "exit": 0,
@@ -378,8 +378,8 @@
     },
     "check_debt_registry": {
       "exit": 0,
-      "claim": "check_debt_registry: OK -- 423 gate script(s) scanned; 13 waiver table(s) all resolve to debt_registry.py, and all 37 registry entr(ies) are read by a gate.  THIS GATE DOES NOT CHECK WHETHER A WAIVER IS STILL TRUE -- that is each owning gate's stale-pin arm, and duplicating it here would recreate the second home this registry exists to remove.  Green here means the waivers are in one place and consulted, never that they are justified.",
-      "seconds": 1.6
+      "claim": "check_debt_registry: OK -- 425 gate script(s) scanned; 13 waiver table(s) all resolve to debt_registry.py, and all 37 registry entr(ies) are read by a gate.  THIS GATE DOES NOT CHECK WHETHER A WAIVER IS STILL TRUE -- that is each owning gate's stale-pin arm, and duplicating it here would recreate the second home this registry exists to remove.  Green here means the waivers are in one place and consulted, never that they are justified.",
+      "seconds": 2.0
     },
     "check_decision_index": {
       "exit": 0,
@@ -744,7 +744,7 @@
     "check_future_dates": {
       "exit": 0,
       "claim": "check_future_dates: OK -- no tracked file carries a date after today outside the declared allowlist; the rule caught its probe lines.  NOT CHECKED: a wrong date that is not in the future, and a date not in ISO form.",
-      "seconds": 1.6
+      "seconds": 1.1
     },
     "check_gas_only": {
       "exit": 0,
@@ -808,8 +808,8 @@
     },
     "check_golden_bands": {
       "exit": 0,
-      "claim": "check_golden_bands: OK -- all 199362 golden row(s) have a class (condition 4115, count 8337, direct 140667, objective 42877, parameter 756, residual_boundary 89, residual_charge 149, residual_closure 544, residual_energy_closure 34, residual_hx 20, residual_identity 89, residual_identity_books 30, residual_ledger 34, residual_mass_abs 109, residual_newton 31, residual_pore 215, residual_saturation 471, zero_balance 36, zero_dH 27, zero_duty 722, zero_pressure_drop 10); the 1815 closure-residual row(s) carry the absolute form on disk (89 boundary row(s) on FORM alone, no cached output carried the term); the cross-platform transformation gives a count 2.0, a condition number 2.0, an objective 1e-2 and a parameter 5e-2 and leaves direct, exact and anchor rows alone; the comparator failed a wrong value and passed a right one in the relative, abs: and exact forms, strict and cross, and a count and an objective off by a factor failed strict, passed cross and failed cross at ten times (19 runs).  NOT CHECKED: that a band is physically right, that direct rows are tight, anchor and exact rows.",
-      "seconds": 202.4
+      "claim": "check_golden_bands: OK -- all 199362 golden row(s) have a class (condition 4115, count 8337, direct 140667, objective 42877, parameter 756, residual_boundary 89, residual_charge 149, residual_closure 544, residual_energy_closure 34, residual_hx 20, residual_identity 89, residual_identity_books 30, residual_ledger 34, residual_mass_abs 109, residual_newton 31, residual_pore 215, residual_saturation 471, zero_balance 36, zero_dH 27, zero_duty 722, zero_pressure_drop 10); the 1815 closure-residual row(s) carry the absolute form on disk (21 boundary row(s) on FORM alone, no cached output carried the term); the cross-platform transformation gives a count 2.0, a condition number 2.0, an objective 1e-2 and a parameter 5e-2 and leaves direct, exact and anchor rows alone; the comparator failed a wrong value and passed a right one in the relative, abs: and exact forms, strict and cross, and a count and an objective off by a factor failed strict, passed cross and failed cross at ten times (19 runs).  NOT CHECKED: that a band is physically right, that direct rows are tight, anchor and exact rows.",
+      "seconds": 393.5
     },
     "check_golden_comparator": {
       "exit": 0,
@@ -1564,7 +1564,7 @@
     "check_scan_roots": {
       "exit": 0,
       "claim": "check_scan_roots: OK -- every gate that carries a walk the plan cannot see is pinned by name in debt_registry.SCAN_ROOTS_UNRESOLVED, and none was added.  NOT checked: whether a declared SCAN_ROOTS is complete, or walks inside an imported helper.",
-      "seconds": 98.1
+      "seconds": 102.4
     },
     "check_schema_coverage": {
       "exit": 0,
