@@ -363,3 +363,7 @@ kpi     ED3                    drawsPower       1                1e-4
 kpi     ED4                    drawsPower       1                1e-4
 kpi     ED5                    drawsPower       1                1e-4
 kpi     ED6                    drawsPower       1                1e-4
+boundary global                 H_feeds_kW       -9732.68116574   1e-4
+boundary global                 Q_boundary_kW    0                1e-4
+boundary global                 H_products_kW    -9732.68116574   1e-4
+boundary global                 noBoundary       false            exact

@@ -2122,7 +2122,39 @@ bool ThermoPackage::hasEnthalpyDatum(std::size_t i) const
     // REACTIVE package.  Gated by the same fact as the rung in
     // speciesPhaseEnthalpy; a bridge species without hfAq refused the build.
     if (onIonDerivedLeg(i)) return true;
+    // Route 4 (C661 A2): a component that IS an aqueous species (master ion).
+    if (onAqueousSpeciesLeg(i)) return true;
     return false;
+}
+
+bool ThermoPackage::onAqueousSpeciesLeg(std::size_t i) const
+{
+    if (i >= n()) return false;
+    if (speciesLegs_.size() != n()) speciesLegs_.assign(n(), SpeciesLeg{});
+    SpeciesLeg& L = speciesLegs_[i];
+    if (L.resolved) return L.on;
+    L.resolved = true;
+    const Component& c = components_[i];
+    if (!c.isNonvolatile() || c.hasCpLiquid() || c.hasGibbsData()
+     || !c.hasAqueousMapping() || c.aqueousSpeciationDeclared()
+     || onIonDerivedLeg(i))
+        return false;
+    if (c.aqueousMapping().size() != 1) return false;
+    const auto& st = c.aqueousMapping().front();
+    if (st.nu != 1.0 || st.species.key == "H") return false;
+    if (hasElectrolyte() && i == electrolyte().solventIndex()) return false;
+    double hf = 0.0, cp = 0.0;
+    if (!electrolyte::ionAqReference({ { st.species.key, 1.0 } }, hf, cp))
+        return false;
+    L.on = true; L.hf = hf; L.cp = cp; L.species = st.species.key;
+    return true;
+}
+
+scalar ThermoPackage::aqueousSpeciesLeg(std::size_t i, scalar T) const
+{
+    onAqueousSpeciesLeg(i);
+    const SpeciesLeg& L = speciesLegs_.at(i);
+    return L.hf + L.cp * (T - 298.15);
 }
 
 scalar ThermoPackage::H_liquid_formation(scalar T, const sVector& x) const
@@ -2292,6 +2324,8 @@ scalar ThermoPackage::speciesPhaseEnthalpy(std::size_t i, scalar T,
     //  comes BEFORE a component liquid Cp on purpose: a nonvolatile's
     //  "liquid Cp" is a solid-datum proxy (KOH), never the dissolved state.
     if (onIonDerivedLeg(i)) return ionDerivedLeg(i, T);
+    //  AQUEOUS-SPECIES rung (C661 A2): a master ion used as a component.
+    if (onAqueousSpeciesLeg(i)) return aqueousSpeciesLeg(i, T);
     //  Refusal 11: a nonvolatile on the reactive package with no bridge and
     //  no liquid leg.  The generic text below offers a liquid Cp, which does
     //  not get a run here (the next stop is the missing liquid datum); the
@@ -2418,6 +2452,12 @@ ThermoPackage::EnthalpyRung ThermoPackage::enthalpyRung(std::size_t i) const
         r.rung = "ion-derived leg, sum nu (hfAq + cpAq (T - 298.15 K))";
         r.referenceForm = "dissociated ions: " + bridgeTxt;
         r.form = bridge;
+        return r;
+    }
+    if (onAqueousSpeciesLeg(i))
+    {
+        r.rung = "aqueous-species leg, hfAq + cpAq (T - 298.15 K)";
+        r.referenceForm = "itself, aqueous species " + speciesLegs_.at(i).species;
         return r;
     }
     if (c.hasCpLiquid())

@@ -1321,6 +1321,25 @@ private:
     };
     std::vector<IonLeg> ionLegs_;
     void resolveIonDerivedLegs();                          // .cpp
+    //  C661 A2.  A component that IS an aqueous species (a charged master
+    //  ion, or a neutral aqueous master such as H3BO3) cannot be a crystal:
+    //  priced h = hfAq + cpAq (T - 298.15 K) of its own species record.
+    //  Resolved lazily, once per component.  See speciesMasterLeg.
+    struct SpeciesLeg { bool resolved = false, on = false;
+                        scalar hf = 0.0, cp = 0.0; std::string species; };
+    mutable std::vector<SpeciesLeg> speciesLegs_;
+public:
+    //- C661 A2.  Is component i priced on the aqueous-SPECIES rung?  True for
+    //  a nonvolatile component with NO liquid Cp and NO formation datum whose
+    //  record bridges (aqueousMapping) to exactly ONE aqueous species with
+    //  nu = 1 and an hfAq: the master ion or neutral aqueous master used AS a
+    //  flowsheet component.  A bridged neutral SALT (two or more species),
+    //  a component with a liquid Cp, a Gibbs datum, a dissolved/crystalline
+    //  rung or the ion-derived leg is NEVER taken by this rung: it refuses
+    //  H today only where nothing else prices it, and only that refusal moves.
+    bool onAqueousSpeciesLeg(std::size_t i) const;
+    scalar aqueousSpeciesLeg(std::size_t i, scalar T) const;
+private:
     AqueousChemistry                         aqueous_;
     // Built on first use from the DECLARED model; mutable so a const
     // query can materialise it without the case pre-paying for a

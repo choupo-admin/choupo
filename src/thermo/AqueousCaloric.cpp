@@ -338,14 +338,20 @@ Refusal classify(const ThermoPackage& pkg, const sVector& x, std::string* why)
                 " (C631: H steps there; S would inherit the step)", why);
     }
 
-    //  What is left: a solute with no ion-priced enthalpy.  The ion masters
-    //  gain their enthalpy rung in C661 A2; until then no G is priced here.
+    //  What is left: a solute with no ion-priced enthalpy, or a liquid whose
+    //  solutes are all ion-priced.  The ion masters have their enthalpy rung
+    //  since C661 A2 (onAqueousSpeciesLeg); the G of a multi-species true basis
+    //  under a Gibbs-Duhem partner model is built with the pitzerHMW species
+    //  basis (C661 C1: swro01 is the first case; no tutorial carries ion
+    //  components under Pitzer today, A0).
     for (std::size_t i = 0; i < comps.size() && i < x.size(); ++i)
-        if (x[i] > xFloor && i != iw && !pkg.onIonDerivedLeg(i))
+        if (x[i] > xFloor && i != iw && !pkg.onIonDerivedLeg(i)
+         && !pkg.onAqueousSpeciesLeg(i))
             return refuseWith(Refusal::notIonPriced, "component '" + comps[i].name()
                 + "' is not ion-priced (no aqueous ion rung for its enthalpy)", why);
     return refuseWith(Refusal::notIonPriced, "the multi-species true basis is priced"
-        " from C661 A2 on (the ion-species enthalpy rung)", why);
+        " with the pitzerHMW species basis (C661 C1); its ion enthalpies exist"
+        " since C661 A2", why);
 }
 
 AqueousState evaluate(const ThermoPackage& pkg, scalar T, scalar P, const sVector& x,

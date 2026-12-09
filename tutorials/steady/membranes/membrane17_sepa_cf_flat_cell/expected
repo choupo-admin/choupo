@@ -32,3 +32,9 @@ kpi     cell                   hydraulicDiameter 0.0014166        1e-4
 kpi     cell                   solute_closure_rel 1.92227883818e-16 abs:1e-09
 kpi     cell                   mu_feed          0.001002         1e-4
 kpi     cell                   rho_feed         998.955054712    1e-4
+kpi     cell                   Q_kW             -0.000125171602264 1e-4
+boundary global                 H_feeds_kW       -214.952199476   1e-4
+boundary global                 Q_boundary_kW    -0.000125171602264 1e-4
+boundary global                 H_products_kW    -214.952324651   1e-4
+boundary global                 noBoundary       false            exact
+boundary global                 residual_denom_kW 0.000125171602264 1e-4
