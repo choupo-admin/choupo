@@ -12685,8 +12685,9 @@ The temperature dependence lives entirely in Soave's $\alpha$:
    \alpha_i(T) = \bigl[\,1 + m_i\,(1 - \sqrt{T/T_{c,i}})\,\bigr]^2,
    \label{eq:srk-alpha}
 \end{equation}
-with the Soave slope a quadratic in the acentric factor
-\cite{Soave1972}:
+with the Soave slope a quadratic in the acentric factor, in the
+generalised form of Graboski and Daubert \cite{GraboskiDaubert1978}
+that Choupo uses:
 \begin{equation}
    m_i \;=\; 0.48508 + 1.55171\,\omega_i - 0.15613\,\omega_i^2 .
    \label{eq:srk-m}
@@ -12694,10 +12695,11 @@ with the Soave slope a quadratic in the acentric factor
 Note $\alpha_i(T_{c,i}) = 1$ exactly (the curve is anchored at the
 critical point), and $\alpha$ rises as $T$ falls below $T_c$,
 strengthening attraction in the subcritical region where the vapour
-pressure must be matched.\footnote{Choupo uses the original Soave
-slope of Eq.~\eqref{eq:srk-m}; some texts quote the rounded
-$0.480 + 1.574\,\omega - 0.176\,\omega^2$.  The difference is within
-the model's own accuracy.}
+pressure must be matched.\footnote{Soave's own 1972 slope
+\cite{Soave1972} is $0.480 + 1.574\,\omega - 0.176\,\omega^2$;
+Eq.~\eqref{eq:srk-m} is the Graboski--Daubert refit of the same
+quadratic, which Choupo uses (\file{src/thermo/equationOfState/SRK.cpp}).
+The difference is within the model's own accuracy.}
 
 The temperature derivative $\mathrm{d}a_i/\mathrm{d}T$ --- needed
 for the departure functions below --- follows by the chain rule on
@@ -14421,11 +14423,15 @@ splitting it silently produces a model nobody ever validated.
 ethanol/water feed at 358~K, 1~atm through two thermodynamic worlds
 side by side: predictive PC-SAFT (association on, $k_{ij}=0$, nothing
 fitted to the pair) and the data-fitted NRTL $\gamma$--$\varphi$ route.
-The predictive route lands $K_{\mathrm{ethanol}}$ within ${\sim}2\%$
-of the fit and $K_{\mathrm{water}}$ within ${\sim}11\%$ --- from pure
-parameters alone, a genuinely strong showing for a hydrogen-bonded
-pair --- and that residual water error still moves $V/F$ from $0.51$
-to $0.65$.  Predictive means \emph{no mixture data used}; it does not
+The two routes do NOT agree on this pair.  The predictive route
+vaporises $V/F = 0.649$ of the feed where the fitted route vaporises
+$0.446$, and strips its liquid to $x_{\mathrm{ethanol}} = 0.038$
+against the fit's $0.147$ (vapours $0.441$ and $0.490$).  At their own
+converged phases the water $K$ agrees within 3\,\% ($0.581$ against
+$0.598$) while the ethanol $K$ is $11.5$ against $3.3$: from pure
+parameters alone, association predicts the water side of a
+hydrogen-bonded pair but not the ethanol in a water-rich liquid.
+(Numbers from the case's golden rows, read 2026-12-09.)  Predictive means \emph{no mixture data used}; it does not
 mean \emph{as accurate as a fit}.  The fitted route remains the design
 tool where data exist; the molecular EoS is the screen for systems
 with nothing to fit.
@@ -44669,8 +44675,8 @@ $(\rho_w/\rho_w^{25})^{1/2}$ part of the Debye--H\"uckel factor
 \bibitem{Soave1972} Soave, G., ``Equilibrium Constants from a Modified
 Redlich--Kwong Equation of State'', \emph{Chem.\ Eng.\ Sci.}, 27(6),
 1197--1203 (1972). Introduces the $\alpha(T;\omega)$ temperature
-function and the $m(\omega)$ correlation
-(eqs.~\ref{eq:srk-alpha}--\ref{eq:srk-m}) used by \code{SRK}.
+function and the $m(\omega)$ correlation (Eq.~\ref{eq:srk-alpha});
+its rounded slope is quoted beside Eq.~\ref{eq:srk-m}.
 
 \bibitem{PengRobinson1976} Peng, D.-Y., \& Robinson, D. B., ``A New
 Two-Constant Equation of State'', \emph{Ind.\ Eng.\ Chem.\ Fundam.},
@@ -44683,6 +44689,13 @@ hydrogen in water at high pressures'', \emph{J.\ Am.\ Chem.\ Soc.},
 \textbf{57}(11), 2168--2171 (1935), DOI \texttt{10.1021/ja01314a036}.
 The Poynting correction of the Henry fugacity
 (Eq.~\ref{eq:henry-K-highP}).
+
+\bibitem{GraboskiDaubert1978} Graboski, M. S., \& Daubert, T. E., ``A
+Modified Soave Equation of State for Phase Equilibrium Calculations.
+1. Hydrocarbon Systems'', \emph{Ind.\ Eng.\ Chem.\ Process Des.\
+Dev.}, 17(4), 443--448 (1978).  The refitted slope
+$0.48508 + 1.55171\,\omega - 0.15613\,\omega^2$
+(Eq.~\ref{eq:srk-m}) used by \code{SRK}.
 
 \bibitem{Sandler} Sandler, S. I.,
 \emph{Chemical, Biochemical, and Engineering Thermodynamics}, 5th ed.,
