@@ -50,8 +50,8 @@ def main():
         print("\n".join(bad))
         return 1
     print("check_brain_fresh: OK -- FACTS block equals a fresh render from the tracked tree; "
-          "BRAIN.md %d/%d lines; STATE BY AREA has a `judged` column.  Does NOT judge "
-          "whether a dated judgement is still true." % (n, MAXLINES))
+          "BRAIN.md within %d lines; STATE BY AREA has a `judged` column.  Does NOT judge "
+          "whether a dated judgement is still true." % MAXLINES)
     return 0
 
 
