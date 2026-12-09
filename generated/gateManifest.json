@@ -1258,8 +1258,8 @@
     },
     "check_pins_fresh": {
       "exit": 0,
-      "claim": "check_pins_fresh: OK -- 7796 pin(s) in 653 referencing case(s) each equal the computational hash of their data/standards/ record, and 0 held cop(ies) equal their own claims; no manifest holds pins together with a sealed `records`.  NOT CHECKED: the `relevant:` set lines (a relevant pair that arrived needs the case's components: the run's end check holds that, and flash01 is in FASTSET), that a case reads nothing it does not pin (the run's end check and check_shadow_identity hold that), the sealed cases (check_seal_drift), or that any pinned value is right.",
-      "seconds": 8.7
+      "claim": "check_pins_fresh: OK -- 7893 pin(s) in 664 referencing case(s) each equal the computational hash of their data/standards/ record, and 0 held cop(ies) equal their own claims; no manifest holds pins together with a sealed `records`.  NOT CHECKED: the `relevant:` set lines (a relevant pair that arrived needs the case's components: the run's end check holds that, and flash01 is in FASTSET), that a case reads nothing it does not pin (the run's end check and check_shadow_identity hold that), the sealed cases (check_seal_drift), or that any pinned value is right.",
+      "seconds": 6.8
     },
     "check_pipe_ports": {
       "exit": 0,
@@ -2119,7 +2119,7 @@
     "check_reach": {
       "exit": 0,
       "claim": "check_reach: OK -- 5 pin(s) held on synthetic diffs; I1 held over 2044 case(s)",
-      "seconds": 54.6
+      "seconds": 64.5
     },
     "check_ai_manual_sizes": {
       "exit": 0,
