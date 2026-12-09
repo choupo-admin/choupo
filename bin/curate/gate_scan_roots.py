@@ -54,7 +54,11 @@ A DECLARED LIST WINS NOTHING AND LOSES NOTHING: a gate may state
 glob is allowed; `SCAN_ROOTS = ()` says, with a comment, that a walk reaches
 only the gate's own scratch copy) for a walk this reader
 cannot evaluate (a root computed at run time, a list built in a function);
-those roots are ADDED to what is read.  Three gates declared one before this
+those roots are ADDED to what is read.  With `SCAN_ROOTS_COMPLETE = True`
+beside it, the declaration also REPLACES every whole-tree enumeration in the
+gate's closure (`git ls-files` with no pathspec, a listing of the repository
+root): the gate says those are membership sets or registries, not reads
+(audit of reach F2, 2026-12-09).  Three gates declared one before this
 module existed (check_doctrine, check_glossary_bans, check_retired_names) and
 are read the same way.
 
@@ -344,6 +348,9 @@ class _Module:
         """-> (resolved, unresolved): resolved = [(root, pattern, line)],
         unresolved = [(line, text)]."""
         res, unres = [], []
+        #  Lines that only ENUMERATE the whole tree: `git ls-files` with no
+        #  pathspec, or a listing of the repository root (scan_roots below).
+        self.listings = set()
         for node in ast.walk(self.tree):
             if not isinstance(node, ast.Call):
                 continue
@@ -387,6 +394,8 @@ class _Module:
             else:
                 lst = _git_list(node)
                 if lst is not None:
+                    if not lst and _git_ls_files(node):
+                        self.listings.add(node.lineno)
                     for spec in lst or [""]:
                         root, p = _split_glob(spec)
                         res.append((root, p if spec else "**", node.lineno))
@@ -408,6 +417,8 @@ class _Module:
                         v = _Path(v)
                 if v.rel.startswith("build") or v.rel.startswith(".."):
                     continue
+                if kind in ("iterdir", "list") and v.rel == "":
+                    self.listings.add(node.lineno)
                 res.append((v.rel, pat, node.lineno))
         #  A declared SCAN_ROOTS (module level) adds its roots.
         for node in self.tree.body:
@@ -454,6 +465,14 @@ class _Module:
                     out.add(cur / m.group(1))
         return out
 
+    def declares_complete_scan_roots(self):
+        """`SCAN_ROOTS_COMPLETE = True` at module level, with a SCAN_ROOTS."""
+        return self.declares_scan_roots() and any(
+            isinstance(n, ast.Assign) and any(
+                isinstance(t, ast.Name) and t.id == "SCAN_ROOTS_COMPLETE"
+                for t in n.targets) and isinstance(n.value, ast.Constant)
+            and n.value.value is True for n in self.tree.body)
+
     def declares_scan_roots(self):
         return any(isinstance(n, ast.Assign) and any(
             isinstance(t, ast.Name) and t.id == "SCAN_ROOTS" for t in n.targets)
@@ -492,6 +511,14 @@ def _git_list(call):
                     tail = tail[tail.index("--") + 1:]
                 return [w for w in tail if w and not w.startswith("-")]
     return None
+
+
+def _git_ls_files(call):
+    """True for a `git ls-files` argument list (not `git grep`, which READS
+    every file it is given)."""
+    a = call.args[0] if call.args else None
+    return isinstance(a, (ast.List, ast.Tuple)) and any(
+        isinstance(x, ast.Constant) and x.value == "ls-files" for x in a.elts)
 
 
 def _split_glob(spec):
@@ -540,7 +567,24 @@ def scan_roots(gate: Path, root: Path = ROOT):
         if p.name == "tracked_tree.py" and p != gate and any(
                 _module(q, root).declares_scan_roots() for q in seen_gates):
             continue
+        #  The same rule for any WHOLE-TREE ENUMERATION in the closure (audit
+        #  of reach F2, 2026-12-09): `git ls-files` with no pathspec, or a
+        #  listing of the repository root, used as a membership set or a
+        #  registry (check_case_records.py `tracked`, generated_artefacts
+        #  `_tracked`, source_headers_kinds `tracked`, check_gate_selftest's
+        #  root symlinks) made five gates -- one of them running choupoProps --
+        #  reach every top-level text file, and so the build.  A gate whose
+        #  enumerations are only listings says so with `SCAN_ROOTS_COMPLETE =
+        #  True` beside a SCAN_ROOTS that names what it READS; the
+        #  declaration then replaces the enumeration.  Opt-in, never inferred:
+        #  check_doctrine, check_future_dates and check_glossary_bans read
+        #  every file `git ls-files` lists, and a bare SCAN_ROOTS (an ADDED
+        #  root, the old contract) must not cost them the whole tree.
+        declared = _module(gate, root).declares_complete_scan_roots()
         for base, pat, line in r:
+            if declared and line in m.listings and base == "" and \
+                    pat in ("**", "*"):
+                continue
             roots.setdefault((base, pat), (m.rel, line))
         unres += [(m.rel, ln, t) for ln, t in u]
         todo += [root / "bin" / "curate" / (n + ".py") for n in m.imports()]

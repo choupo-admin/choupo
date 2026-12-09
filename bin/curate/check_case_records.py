@@ -43,8 +43,13 @@ import case_records  # noqa: E402
 
 #  The number of `held` copies the tree may carry.  LOWER IT when a held copy is
 #  re-pointed; never raise it (a held copy is debt with a number, not a feature).
-#  The tree it reads (for `bin/integrate --plan`, DEV.md 4c C394): every case's constant/ records and dicts.
-SCAN_ROOTS = ("tutorials", "data/curation")
+#  The tree it reads (for `bin/integrate --plan`, DEV.md 4c C394): every case's constant/ records and dicts,
+#  the catalogue homonyms they are compared with (data/standards), and the engine that canonicalises both
+#  (choupoProps --canonical-hash, built from src).  COMPLETE: `tracked()`'s `git ls-files` is a membership
+#  set (is this record shipped?), not a read -- it made every top-level text file reach this gate and,
+#  through choupoProps, the build (audit of reach F2, 2026-12-09).
+SCAN_ROOTS = ("tutorials", "data/curation", "data/standards", "src")
+SCAN_ROOTS_COMPLETE = True
 
 HELD_CEILING = 0          # C421 (2026-11-18): every held copy retired -- a reference or a declared variation; only ever LOWER it
 

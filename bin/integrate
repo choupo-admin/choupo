@@ -780,13 +780,15 @@ def added_cases(wt: Path, base: str):
 #  6. reach
 # --------------------------------------------------------------------------
 
-def reach(root: Path, base: str, files):
+def reach(root: Path, base: str, files, head="HEAD"):
     """-> dict(cases, gates, scoped_gates, gui, fast, full, why): the work
     lives in bin/curate/reach.py (C609 slice 1); this passes the merged
-    tree's own git and curate_module."""
+    tree's own git and curate_module.  `head` is the commit whose diff from
+    `base` is read line by line (bin/runTests hunks): the merge in a
+    validation, the branch itself under --plan."""
     r = load("integ_reach", TOOL_ROOT / "bin" / "curate" / "reach.py")
     return r.reach(root, base, files, git=git, curate_module=curate_module,
-                   max_cases=MAX_CASES)
+                   max_cases=MAX_CASES, head=head)
 
 
 
@@ -1437,7 +1439,18 @@ def main(argv):
         say(f"PLAN for {label} ({br_sha[:10]}) onto {o['base']} "
             f"({base_sha[:10]}): {len(files)} file(s) the branch changes.")
         say(f"  (maps read from {TOOL_ROOT}; the merged tree may differ)")
-        print_plan(reach(TOOL_ROOT, mb, files))
+        plan = reach(TOOL_ROOT, mb, files, head=br_sha)
+        print_plan(plan)
+        #  THE BUILD, as a validation run would decide it (no conflict known
+        #  before the merge; the tool's tree stands in for the merged one).
+        try:
+            bw = build_reason(TOOL_ROOT, files, plan, set(),
+                              curate_module(TOOL_ROOT, "generated_artefacts"))
+        except Exception as e:                       # never hide the plan
+            bw = f"undecided ({e})"
+        say("  build:  " + ("SKIPPED (no touched file is a build input and "
+                            "every planned gate is a text reader)"
+                            if bw is None else f"make all -- {bw}"))
         #  EXECUTABLE BITS (C394): a script under bin/ with a shebang committed
         #  as 100644 fails only where it is run directly, which for most gates
         #  is the full sweep; the plan reads the branch's own modes and says so

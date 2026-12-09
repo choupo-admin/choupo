@@ -80,6 +80,19 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import source_headers_kinds as K  # noqa: E402
 
 ROOT = K.ROOT
+#  What it READS (for `bin/integrate --plan`): every tracked file outside
+#  K.SCOPED_OUT whose kind carries a header -- the code roots and the root
+#  files that are not prose (*.md) or comment-less data (*.tsv, *.json), whose
+#  kind is decided by the name alone (source_headers_kinds "not-a-code-kind-
+#  prose", "no-comment-data") -- and AUTHORS.  COMPLETE: K.tracked()'s
+#  `git ls-files` lists the tree to classify it; an edit of BACKLOG.tsv or
+#  DEV.md cannot change a verdict (audit of reach F2, 2026-12-09).  A new
+#  ROOT-level file of another kind must be added here.
+SCAN_ROOTS = ("bin", "src", "gui", "site", "test", "etc", "make", ".github",
+              ".claude", "AUTHORS", "Makefile", "CITATION.cff", "LICENSE",
+              "NOTICE", ".gitignore", ".gitmodules", "HOWTO-rebuild.txt",
+              "README-windows.txt", "REUSE.toml")
+SCAN_ROOTS_COMPLETE = True
 # The head of origin/main the branch of this slice started from (full hash).
 PIN = "2d4d75936d086086ae61fc53f58324bee4ca6a4a"
 

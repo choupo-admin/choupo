@@ -62,8 +62,12 @@ CAT_BENZENE = ROOT / "data" / "standards" / "components" / "benzene.dat"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import case_records  # noqa: E402
 
-#  Its walks (`glob('*.dat')` over the catalogue copy) read the gate's OWN scratch copy, never the tree.
-SCAN_ROOTS = ()
+#  Its walks (`glob('*.dat')` over the catalogue copy) read the gate's OWN scratch copy; what it copies
+#  and runs comes from the tree: the catalogue (copytree of data/standards), the witness case, and the
+#  engine (choupoSolve, choupoProps).  COMPLETE: the `git ls-files` of case_records/check_case_records is a
+#  membership set, not a read (audit of reach F2, 2026-12-09).
+SCAN_ROOTS = ("data/standards", "tutorials/steady/flash/flash01_benzene_toluene", "src")
+SCAN_ROOTS_COMPLETE = True
 
 failures = []
 

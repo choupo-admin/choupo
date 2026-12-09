@@ -80,7 +80,12 @@ def reach_defects():
 
 #  incomplete_declarations() walks a gates directory it is handed (a self-test
 #  passes a scratch one); the real one is bin/curate.
-SCAN_ROOTS = ("bin/curate",)
+#  COMPLETE (audit of reach F2, 2026-12-09): reach_defects() runs bin/integrate's
+#  reach(), which reads bin/integrate, bin/runTests (its --scope gate loop) and
+#  generated/ (codeMap, caseManifest); generated_artefacts' `git ls-files`
+#  (imported through gate_scan_roots) is a registry comparison it never runs.
+SCAN_ROOTS = ("bin/curate", "bin/integrate", "bin/runTests", "generated")
+SCAN_ROOTS_COMPLETE = True
 TOP_TREES = ("src", "gui", "tutorials", "data", "docs", "bin", "thirdParty")
 #  A literal that IS a tree root ("src", "src/", "gui/tests", "tutorials/"):
 #  a read of one named file is matched by name elsewhere in the plan.
@@ -181,7 +186,6 @@ def incomplete_declarations(gates_dir=None, text_of=None, binaries=False):
 BINARY_WITHOUT_SRC_PINNED = frozenset({
     "check_adiabatic_restart",
     "check_batch_dense_output",
-    "check_case_records",
     "check_cost_provenance",
     "check_datum_flip_refused",
     "check_design_sheet",
@@ -197,7 +201,6 @@ BINARY_WITHOUT_SRC_PINNED = frozenset({
     "check_proofs",
     "check_regressed_pairs",
     "check_seal_schema",
-    "check_shadow_identity",
 })
 
 
