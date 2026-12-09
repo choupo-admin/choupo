@@ -2,7 +2,7 @@
 # kind   name      key         expected        reltol
 # verdict: 0 PROVEN STABLE, 1 UNSTABLE, 2 UNDECIDED (stabilityCertificate diagnostics)
 diag    stab                   verdict          0                1e-4
-diag    stab                   boxes            61               1e-4
+diag    stab                   boxes            57               1e-4
 diag    stab                   eps              0.0001           1e-4
 diag    stab                   boxBudget        200000           1e-4
 diag    stab                   unresolved       0                1e-4

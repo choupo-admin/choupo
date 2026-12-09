@@ -1062,7 +1062,7 @@ Plug-flow reactor. The volume is integrated by RK4; nSteps controls the spatial 
 | Field | Required | Type | Unit | Description |
 |---|:-:|---|---|---|
 | `V_R` |   | number | m3 | Total reactor volume; RK4 integrates over the residence-time interval [0, V_R / Q_feed]. Required unless `tubes.length` is declared (then… |
-| `nSteps` |   | integer | - | Axial steps along the tube; defaults to 100. |
+| `nSteps` |   | integer | - | Points where the axial profile is written (default 100); with integrator RK4, the uniform steps of the march. |
 | `writeInterval` |   | integer | - | Write every Nth step to the axial profile; 0 (default) writes none. |
 | `thermalMode` |   | string | - | isothermal (default), adiabatic, or heatExchange — the last removing U·(a/V)·(T − T_coolant) along the tube. Any other word is REFUSED. |
 | `U` |   | number | W/m2/K | The OVERALL wall coefficient, declared. With `thermalMode heatExchange`, required unless `wallHeatTransfer` computes it (the two are excl… |
@@ -1076,6 +1076,7 @@ Plug-flow reactor. The volume is integrated by RK4; nSteps controls the spatial 
 | `tubes` |   | object | — | Multi-reaction path only (DEV.md 4c C69). The bed is N parallel tubes: area per volume 4/d_i, the cross-section N pi d_i^2/4 (Ergun runs … |
 | `wallHeatTransfer` |   | object | — | `thermalMode heatExchange` only. The bed side of U from a packed-tube correlation object at the LOCAL gas (needs `tubes`, `catalyst { par… |
 | `coolant` |   | object | — | `thermalMode heatExchange` only (DEV.md 4c C69). boiling: one temperature T_in. coCurrent / counterCurrent: a sensible coolant marched wi… |
+| `integrator` |   | string | — | The axial march (C599): a member of the engine's ODE family. seulex (default) is implicit and adaptive; Rosenbrock23 and Rodas4 too; RK4 … |
 
 ## `phaseChanger`  (phaseChanger operation)
 

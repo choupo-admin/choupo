@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2042,
+  "cases": 2044,
   "witnesses": 16,
   "validationOp": 6,
   "anchored": 41
@@ -29498,6 +29498,23 @@
    "roles": [],
    "hasGolden": false
   },
+  "tutorials/steady/flash/vlle11_certificate_restart_witness": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "isothermalFlash"
+   ],
+   "unitModels": [
+    "gibbsMinimisation"
+   ],
+   "thermo": {
+    "formulation": "gammaGamma",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [],
+   "hasGolden": false
+  },
   "tutorials/steady/flowsheets/acetone03_luyben_reaction_section": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -32399,6 +32416,20 @@
    },
    "roles": [],
    "hasGolden": false
+  },
+  "tutorials/steady/reactors/pfr07_fast_wgs_adaptive": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "pfr"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
   },
   "tutorials/steady/reactors/pfr_polyesterification": {
    "application": "choupoSolve",
@@ -35334,6 +35365,7 @@
     "tutorials/steady/flash/vlle08_ll_local_minimum_witness",
     "tutorials/steady/flash/vlle09_ll_organic_binodal_witness",
     "tutorials/steady/flash/vlle10_ll_third_liquid_refusal",
+    "tutorials/steady/flash/vlle11_certificate_restart_witness",
     "tutorials/steady/flowsheets/acetone03_luyben_reaction_section",
     "tutorials/steady/flowsheets/ammonia01_synthesis_loop",
     "tutorials/steady/flowsheets/cavett01_recycle_train",
@@ -35523,6 +35555,7 @@
     "tutorials/steady/reactors/pfr04_adiabatic",
     "tutorials/steady/reactors/pfr05_cooled_multitubular",
     "tutorials/steady/reactors/pfr06_refusal_unreachable_enthalpy",
+    "tutorials/steady/reactors/pfr07_fast_wgs_adaptive",
     "tutorials/steady/reactors/pfr_polyesterification",
     "tutorials/steady/reactors/plog01_onePressure",
     "tutorials/steady/reactors/plog02_atTabulated",
@@ -36214,6 +36247,7 @@
     "tutorials/steady/flash/vlle08_ll_local_minimum_witness",
     "tutorials/steady/flash/vlle09_ll_organic_binodal_witness",
     "tutorials/steady/flash/vlle10_ll_third_liquid_refusal",
+    "tutorials/steady/flash/vlle11_certificate_restart_witness",
     "tutorials/steady/flowsheets/acetone03_luyben_reaction_section",
     "tutorials/steady/flowsheets/ammonia01_synthesis_loop",
     "tutorials/steady/flowsheets/cavett01_recycle_train",
@@ -36319,6 +36353,7 @@
     "tutorials/steady/reactors/pfr04_adiabatic",
     "tutorials/steady/reactors/pfr05_cooled_multitubular",
     "tutorials/steady/reactors/pfr06_refusal_unreachable_enthalpy",
+    "tutorials/steady/reactors/pfr07_fast_wgs_adaptive",
     "tutorials/steady/reactors/pfr_polyesterification",
     "tutorials/steady/reactors/plog01_onePressure",
     "tutorials/steady/reactors/plog02_atTabulated",
@@ -37518,6 +37553,7 @@
     "tutorials/steady/flash/vlle08_ll_local_minimum_witness",
     "tutorials/steady/flash/vlle09_ll_organic_binodal_witness",
     "tutorials/steady/flash/vlle10_ll_third_liquid_refusal",
+    "tutorials/steady/flash/vlle11_certificate_restart_witness",
     "tutorials/steady/flowsheets/process04_research_workflow",
     "tutorials/steady/flowsheets/twoSectorDemo",
     "tutorials/steady/optimisation/fitNRTL01_ethanol_water",
@@ -39336,6 +39372,7 @@
     "tutorials/steady/reactors/pfr04_adiabatic",
     "tutorials/steady/reactors/pfr05_cooled_multitubular",
     "tutorials/steady/reactors/pfr06_refusal_unreachable_enthalpy",
+    "tutorials/steady/reactors/pfr07_fast_wgs_adaptive",
     "tutorials/steady/reactors/pfr_polyesterification",
     "tutorials/steady/reactors/plog01_onePressure",
     "tutorials/steady/reactors/plog02_atTabulated",

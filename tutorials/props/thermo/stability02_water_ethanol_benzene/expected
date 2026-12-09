@@ -2,10 +2,10 @@
 # kind   name      key         expected        reltol
 # verdict: 0 PROVEN STABLE, 1 UNSTABLE, 2 UNDECIDED (stabilityCertificate diagnostics)
 diag    stable                 verdict          0                1e-4
-diag    stable                 boxes            1741             1e-4
+diag    stable                 boxes            969             1e-4
 diag    stable                 unresolved       0                1e-4
 diag    unstable               verdict          1                1e-4
-diag    unstable               boxes            104              1e-4
+diag    unstable               boxes            100              1e-4
 diag    unstable               tm_lower         -0.01253029845   1e-6
 diag    unstable               y_water          0.90625          1e-6
 diag    unstable               y_ethanol        0.0625           1e-6
@@ -13,14 +13,14 @@ diag    unstable               y_benzene        0.03125          1e-6
 diag    stable                 boxBudget        200000           1e-4
 diag    stable                 eps              0.0001           1e-4
 diag    stable                 infeasible       0                1e-4
-diag    stable                 lowestBound      -9.92907297812e-05 1e-4
-diag    stable                 narrowest        0.001953125      1e-4
+diag    stable                 lowestBound      -9.99097707807e-05 1e-4
+diag    stable                 narrowest        0.00390625      1e-4
 diag    stable                 pending          0                1e-4
 diag    unstable               boxBudget        200000           1e-4
 diag    unstable               eps              0.0001           1e-4
 diag    unstable               infeasible       0                1e-4
 diag    unstable               lowestBound      0.000567692614265 1e-4
 diag    unstable               narrowest        0.125            1e-4
-diag    unstable               pending          71               1e-4
+diag    unstable               pending          65               1e-4
 diag    unstable               tm_upper         -0.01253029845   1e-4
 diag    unstable               unresolved       0                1e-4

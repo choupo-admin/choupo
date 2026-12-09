@@ -1,21 +1,21 @@
 # Reference KPIs (golden master, auto-recorded by runTests --record).
 # units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
 # kind   name      key         expected        reltol
-diag    purge                  Cp_ig            28.9460956756    1e-4
-diag    purge                  H_R              -145.398475686   1e-4
-diag    purge                  H_ig             -2484.38706905   1e-4
-diag    purge                  H_real           -2629.78554473   1e-4
+diag    purge                  Cp_ig            28.9460956755    1e-4
+diag    purge                  H_R              -145.398475586   1e-4
+diag    purge                  H_ig             -2484.38706895   1e-4
+diag    purge                  H_real           -2629.78554454   1e-4
 diag    purge                  P                14000000         1e-4
-diag    purge                  S_R              -1.03161919512   1e-4
-diag    purge                  S_ig             103.922301767    1e-4
-diag    purge                  S_real           102.890682572    1e-4
+diag    purge                  S_R              -1.03161919482   1e-4
+diag    purge                  S_ig             103.922301759    1e-4
+diag    purge                  S_real           102.890682564    1e-4
 diag    purge                  T                253.15           1e-4
 diag    purge                  Z                1.06685523652    1e-4
-diag    purge                  gamma            1.40299585567    1e-4
-diag    purge                  v_molar          0.000160394537775 1e-4
+diag    purge                  gamma            1.40299585568    1e-4
+diag    purge                  v_molar          0.000160394537776 1e-4
 diag    liquidLP               Cp_ig            34.2971995115    1e-4
 diag    liquidLP               H_R              -2107.87749369   1e-4
-diag    liquidLP               H_ig             -47415.2644338   1e-4
+diag    liquidLP               H_ig             -47415.2644339   1e-4
 diag    liquidLP               H_real           -49523.1419275   1e-4
 diag    liquidLP               P                2000000          1e-4
 diag    liquidLP               Psat_NH3         206616.655525    1e-4

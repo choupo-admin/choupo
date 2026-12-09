@@ -63,8 +63,17 @@ Description
                    the derivative of ln gamma).  Its error is second order in
                    the box width where the reduced gradient vanishes -- at the
                    feed itself, where the first-order form stalls.  A box that
-                   touches a face y_i = 0, or whose centre is not inside the
-                   simplex, keeps the first-order bound alone.
+                   touches a face y_i = 0 (where ln y_i is -infinity) runs the
+                   same form in its other coordinates, about their centres,
+                   with the face coordinates left as intervals (C655); a box
+                   whose centre is not inside the simplex, or whose dependent
+                   component touches 0, keeps the first-order bound alone.
+    Two choices of the certifier change no bound's soundness and cut the
+    boxes of a liquid with minor components (C655): the dependent component
+    y_n is the feed's largest when the model's last is under half of it (the
+    width of y_n is the sum of every edge's, relative to y_n), and each term
+    y_i ln y_i + y_i a_i of the natural extension is enclosed whole (convex in
+    y_i for the lower end: its minimum at exp(-1 - a_lo)), not as two ranges.
     A box whose bound is at or above the threshold is discarded; otherwise it
     is bisected along its widest edge.  Order: breadth first for the first
     `breadthFirst` boxes (coarse centres find an instability early), then

@@ -35,9 +35,11 @@ License
 #include "thermo/PairAudit.H"
 #include "thermo/PairSets.H"
 
+#include <algorithm>
 #include <cmath>
 #include <filesystem>
 #include <iostream>
+#include <limits>
 #include <map>
 #include <memory>
 #include <stdexcept>
@@ -326,6 +328,156 @@ sVector UNIQUAC::gamma(scalar T, const sVector& x) const
         gam[i] = std::exp(lnGammaC + lnGammaR);
     }
     return gam;
+}
+
+// ---------------------------------------------------------------------------
+//  Interval enclosure of ln gamma over a box (C655; Theory Guide
+//  sec:stability-certificate).  The formula of gamma() above, split as
+//      ln gamma_i = e_i + f_i,
+//      e_i = ln(r_i/R) + (z/2) q_i [ln(q_i/r_i) + ln(R/Q)] - q_i ln M_i,
+//      f_i = l_i - r_i (Sum_j x_j l_j)/R + q_i [1 - Sum_j t_j tau_ij],
+//  with R = Sum r_j x_j, Q = Sum q_j x_j, W_i = Sum_k q_k x_k tau_ki,
+//  M_i = W_i/Q (= Sum_j theta_j tau_ji) and t_j = q_j x_j / W_j
+//  (= theta_j / Sum_k theta_k tau_kj).  e_i is the part with
+//  g^E/RT = Sum_i x_i e_i: the l terms cancel (Sum x_i l_i - Sum phi_i
+//  Sum x l = 0) and so do the two residual sums (Sum_i x_i q_i
+//  Sum_j theta_j tau_ij / D_j = Q).  Facts that keep the box from blowing up:
+//    * R, Q are weighted means of r_j, q_j on the simplex; R/Q a weighted
+//      mean of r_j/q_j (weights q_j x_j); (Sum x l)/R one of l_j/r_j (weights
+//      r_j x_j); M_i one of tau_ji (weights q_j x_j): each is intersected
+//      with the range of its summands;
+//    * t_j = u_j/(tau_jj u_j + S_j), u_j = q_j x_j, S_j = Sum_{k!=j} u_k tau_kj,
+//      rises with u_j and falls with S_j, so its range is taken at corners.
+//  Every ratio is the form UNIQUAC.cpp uses, finite at x_i = 0, so an absent
+//  component (exact zero interval, as PresentComponentsCertificate pads it)
+//  gets its infinite-dilution ln gamma.  tau_ij = exp(-A_ij/T), A_ij =
+//  a + b T + c T^2, is enclosed from the stored parameters (exp widened as
+//  core/Interval.H states).
+// ---------------------------------------------------------------------------
+std::string UNIQUAC::notCertifiableReason() const
+{
+    for (std::size_t i = 0; i < n_; ++i)
+        if (!(r_[i] > 0.0) || !(q_[i] > 0.0))
+            return "activity model 'UNIQUAC' with a non-positive r or q has no"
+                   " interval enclosure of ln gamma";
+    return "";
+}
+
+void UNIQUAC::lnGammaInterval(scalar T, const std::vector<Interval>& x,
+                              std::vector<Interval>& lnGamma,
+                              std::vector<Interval>& excessPart) const
+{
+    const std::string why = notCertifiableReason();
+    if (!why.empty()) throw std::runtime_error("UNIQUAC::lnGammaInterval: " + why);
+    if (x.size() != n_)
+        throw std::runtime_error("UNIQUAC::lnGammaInterval: x.size() != n_components");
+    const std::size_t n = n_;
+    const double inf = std::numeric_limits<double>::infinity();
+    const Interval iT(T);
+    const Interval zh(z_coord_ / 2.0);
+
+    std::vector<Interval> tau(n*n);
+    for (std::size_t i = 0; i < n; ++i)
+        for (std::size_t j = 0; j < n; ++j)
+        {
+            const Interval A = Interval(a(i,j)) + Interval(b(i,j)) * iT
+                             + Interval(c(i,j)) * iT * iT;
+            tau[i*n + j] = iexp(-(A / iT));
+        }
+
+    //  Ranges of the summands (weighted-mean bounds).
+    double rMin = inf, rMax = -inf, rqMin = inf, rqMax = -inf, lrMin = inf, lrMax = -inf;
+    std::vector<Interval> l(n);
+    for (std::size_t i = 0; i < n; ++i)
+    {
+        l[i] = zh * (Interval(r_[i]) - Interval(q_[i])) - (Interval(r_[i]) - Interval(1.0));
+        const Interval rq = Interval(r_[i]) / Interval(q_[i]);
+        const Interval lr = l[i] / Interval(r_[i]);
+        rMin = std::min(rMin, r_[i]);  rMax = std::max(rMax, r_[i]);
+        rqMin = std::min(rqMin, rq.lo); rqMax = std::max(rqMax, rq.hi);
+        lrMin = std::min(lrMin, lr.lo); lrMax = std::max(lrMax, lr.hi);
+    }
+
+    Interval R(0.0), Q(0.0), Sxl(0.0);
+    std::vector<Interval> u(n);
+    for (std::size_t j = 0; j < n; ++j)
+    {
+        R   = R + Interval(r_[j]) * x[j];
+        u[j] = Interval(q_[j]) * x[j];
+        Q   = Q + u[j];
+        Sxl = Sxl + x[j] * l[j];
+    }
+    //  A box with no point of the simplex may make R or Q vanish: any answer
+    //  is then true, the range of the summands is the cheapest.
+    const Interval Rr = (R.hi > 0.0) ? intersect(R, Interval(rMin, rMax)) : Interval(rMin, rMax);
+    Interval Rf = Rr;
+    if (!(Rf.lo <= Rf.hi)) Rf = Interval(rMin, rMax);
+    Interval RQ = Interval(rqMin, rqMax);
+    if (Q.lo > 0.0 && Rf.lo > 0.0)
+    {
+        const Interval nat = Rf / Q;
+        const Interval isec = intersect(nat, RQ);
+        if (isec.lo <= isec.hi) RQ = isec;
+    }
+    Interval xlOverR = Interval(lrMin, lrMax);          // (Sum x l)/R
+    if (Rf.lo > 0.0)
+    {
+        const Interval isec = intersect(Sxl / Rf, xlOverR);
+        if (isec.lo <= isec.hi) xlOverR = isec;
+    }
+
+    //  W_i, M_i, t_j.
+    std::vector<Interval> M(n), t(n);
+    for (std::size_t i = 0; i < n; ++i)
+    {
+        Interval W(0.0), S(0.0);
+        double tLo = inf, tHi = -inf;
+        for (std::size_t k = 0; k < n; ++k)
+        {
+            const Interval w = u[k] * tau[k*n + i];
+            W = W + w;
+            if (k != i) S = S + w;
+            tLo = std::min(tLo, tau[k*n + i].lo);
+            tHi = std::max(tHi, tau[k*n + i].hi);
+        }
+        M[i] = Interval(tLo, tHi);
+        if (Q.lo > 0.0)
+        {
+            const Interval isec = intersect(W / Q, M[i]);
+            if (isec.lo <= isec.hi) M[i] = isec;
+        }
+        const Interval& tii = tau[i*n + i];
+        //  t_i <= 1/tau_ii: an upper bound only when tau_ii is bounded away
+        //  from zero (outward through Interval's division); otherwise none.
+        double lo = 0.0;
+        double hi = (tii.lo > 0.0) ? (Interval(1.0) / Interval(tii.lo)).hi : inf;
+        if (u[i].lo > 0.0)
+            lo = std::max(0.0, (Interval(u[i].lo) / (tii * Interval(u[i].lo) + Interval(S.hi))).lo);
+        if (u[i].hi > 0.0)
+            hi = std::min(hi, (Interval(u[i].hi) / (tii * Interval(u[i].hi) + Interval(S.lo))).hi);
+        else
+            hi = 0.0;
+        t[i] = Interval(lo, std::max(lo, hi));
+    }
+
+    lnGamma.assign(n, Interval(0.0));
+    excessPart.assign(n, Interval(0.0));
+    for (std::size_t i = 0; i < n; ++i)
+    {
+        const Interval ri(r_[i]), qi(q_[i]);
+        const Interval e = ilog(ri / Rf)
+                         + zh * qi * (ilog(qi / ri) + ilog(RQ))
+                         - qi * ilog(M[i]);
+        Interval sumT(0.0);
+        for (std::size_t j = 0; j < n; ++j) sumT = sumT + t[j] * tau[i*n + j];
+        const Interval f = l[i] - ri * xlOverR + qi * (Interval(1.0) - sumT);
+        Interval lg = e + f;
+        Interval ee = e;
+        if (!(lg.lo == lg.lo) || !(lg.hi == lg.hi)) lg = Interval::entire();
+        if (!(ee.lo == ee.lo) || !(ee.hi == ee.hi)) ee = Interval::entire();
+        lnGamma[i] = lg;
+        excessPart[i] = ee;
+    }
 }
 
 void UNIQUAC::lnGammaDerivatives(scalar T, const sVector& x,
