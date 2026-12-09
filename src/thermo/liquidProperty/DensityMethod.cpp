@@ -15,6 +15,7 @@
 #include "DensityMethod.H"
 
 #include "IdealMixing.H"
+#include "IonVolume.H"
 #include "MassWithoutVolume.H"
 #include "Measured.H"
 #include "SolutionLaw.H"
@@ -75,6 +76,8 @@ void DensityMethod::registerBuiltins()
         { return std::make_unique<PureFluidLeaf>(b, PureFluidLeaf::Kind::referenceEquation); });
     registerType("massWithoutVolume", [](const Binding& b)
         { return std::make_unique<MassWithoutVolume>(b); });
+    registerType("ionVolume", [](const Binding& b)
+        { return std::make_unique<IonVolume>(b); });
     registerType("idealMixing", [](const Binding& b)
         { return std::make_unique<IdealMixing>(b); });
     registerType("solutionLaw", [](const Binding& b)

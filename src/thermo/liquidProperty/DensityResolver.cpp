@@ -15,6 +15,7 @@
 #include "DensityResolver.H"
 
 #include "DensityLeaf.H"
+#include "IonVolume.H"
 #include "Measured.H"
 #include "SolutionLaw.H"
 #include "core/Advisory.H"
@@ -258,6 +259,13 @@ std::string leafFor(const ThermoPackage& thermo, std::size_t i,
     if (route == ThermoPackage::LiquidVolumeRoute::none)
     {
         passed.push_back("recordVolume (" + c + "): neither `Vliq` nor Tc, Pc in its record");
+        //  C661 slice V: an aqueous species with a cited standard-state volume V0
+        //  (ion or neutral).  Last resort, so a component priced before keeps its leaf.
+        std::string ionWhy;
+        if (IonVolume::available(c, ionWhy)) return "ionVolume";
+        //  only a species that HAS a record joins the refusal's words (no record: unchanged text)
+        if (ionWhy.find("no aqueous species record") == std::string::npos)
+            passed.push_back("ionVolume (" + c + "): " + ionWhy);
         why = "'" + c + "' has no liquid volume: its record carries neither `Vliq`"
               " nor the critical constants Tc and Pc, and no `massWithoutVolume`"
               " covers it";
