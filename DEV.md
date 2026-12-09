@@ -25435,6 +25435,8 @@ defect — look for what else went with it.
 
 > **C655. THE LIQUID-LIQUID FLASH PROVES THE GLOBAL MINIMUM BY DEFAULT WHERE A PROOF IS POSSIBLE (2026-12-08).**  Vítor: "Eu quero que o choupo use state of the art fronteira", after asking whether reaching the global minimum is better than converging.  Architect's decision: the interval certificate runs by default in the LL/VLLE flash for certifiable models within a measured component limit; an unstable point it finds seeds a restart; an unproven result is said by name; not certifiable is announced.  Engine: Main.  Status: BACKLOG.tsv.
 
+> **C662. EDUTOOL: COMPRESSIBLE FLOW, THE LAVAL NOZZLE AND THE STEAM EJECTOR (2026-12-09).**  Vítor, after the conversation on M > 1: a chapter in the Pressure-and-flow family, in his order (plain words and schematics first, derivation without jumps, a hand example, questions, then the interactive part: back pressure and the normal shock, V and a crossing at the throat, the steam ejector of a vacuum column and its break point, ejector against a dry screw pump), ending with the tricks nobody mentions.  The engine has no ejector: page arithmetic, said so.  Status: BACKLOG.tsv.
+
 > **C656. EDUTOOL: WHERE LOGIC REACHES, NO HAMMER IS NEEDED (2026-12-08).**  Vítor, relayed by Gates 16:31: an introductory page on how far logic (balances, second law, phase rule, the proofs of nine) plus an assumed efficiency and correlations take a prediction (about +/-20 %) and where the band breaks.  Owner: EduTools.  Status: BACKLOG.tsv.
 
 > **C657. PLOTS: THE CHECKS PANEL AND EXERGY DESTROYED PER UNIT (2026-12-08).**  Vítor, on the acetonePlant first-law plot.  After the common verdict contract.  Status: BACKLOG.tsv.
