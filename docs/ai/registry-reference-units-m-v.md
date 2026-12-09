@@ -54,6 +54,7 @@ coolant.flow n [kg/s] >0
 coolant.cp n [J/kg/K] >0
 coolant.utility s
 coolant.film n [W/m2/K] >0
+integrator s {seulex|Rosenbrock23|Rodas4|EulerSI|RK4} =seulex
 ```
 
 

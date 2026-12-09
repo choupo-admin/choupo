@@ -226,6 +226,6 @@ eta* n >=0 <=1
 - Registered with no schema: `batchAdsorber`, `batchCrystalliser`, `batchReactor`, `batchStill`, `fixedBedAdsorber`.
 - Schema with no registered type: none.
 - Registries whose names the scanner cannot read: none (they register by another form; read the class).
-- Word keys: 133 of the 411 string keys carry their complete list of words in braces; for the others the words are in the key's description in `schemas-reference.md` or in the unit's source.
+- Word keys: 134 of the 412 string keys carry their complete list of words in braces; for the others the words are in the key's description in `schemas-reference.md` or in the unit's source.
 - Which unit reads which sub-model registry above, and `model` words a unit tests by string comparison, are in no registry or schema: read `unit-ops.md` or the unit's source.
 - Refusals and degrees of freedom: the generated acceptance regions of `unit-ops.md` and the packs.
