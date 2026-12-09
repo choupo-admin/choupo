@@ -790,6 +790,100 @@ def reach(root: Path, base: str, files):
 
 
 
+#  THE BUILD IS SKIPPED ONLY WHEN NOTHING CAN NEED IT (2026-12-09 audit of
+#  integrate, F5): four text-only landings (CHANGELOG.md, two CI workflows,
+#  DEV.md + BACKLOG.tsv) each paid a fresh `make all` of 465-544 s, 83-86 % of
+#  the wall clock of the three small ones.  A fresh worktree has no binary, so
+#  the build is skipped only when (1) no touched file is one the build or the
+#  engine reads, (2) no build- or engine-phase artefact conflicted, (3) the
+#  plan reaches no case, no --gui, no --fast and no sweep, and (4) the code of
+#  EVERY gate it runs (its bin/curate imports and the scripts it runs
+#  included; comments and docstrings excluded) names no binary, no build tree,
+#  no `make` and no runTests -- or is one of TEXT_GATES, read by hand.
+#  Anything unsure keeps the build.  The skip is announced in the log and the verdict, never silent.
+BUILD_INPUTS = ("src/", "make/", "Makefile", "data/", "tutorials/",
+                "thirdParty/", "etc/", "gui/", "generated/gateManifest.json")
+BINARY_MARKERS = re.compile(
+    r"choupo(?:Solve|Batch|SemiContinuous|Ctrl|Props)|runCase|runTests|"
+    r"choupo-init0|choupo-lint|linux64|wasm|[\"']make[\"']|suite_cache|"
+    r"[\"']build[\"']|build/")
+#  Gates whose code-closure trips a marker only as TEXT, each read by hand
+#  (2026-12-09): the marker names a directory, a message or a file parsed as
+#  text, never a program run.  A gate not here, whose closure trips a marker,
+#  keeps the build (unsure -> build).
+TEXT_GATES = {
+    "check_brain_fresh": "gen_brain_facts.py:27 ast-parses "
+                         "check_energy_closure.py; it runs nothing",
+    "check_doc_references": "\"make\" is a path prefix (:41), wasm a "
+                            "message (:165)",
+    "check_glossary_bans": "imports check_doc_references (above)",
+    "check_origin_vocabulary": "\"build\" is a SKIP_DIRS entry; "
+                               "check_thiele_pellet.py is a table key (:173)",
+    "check_scan_roots": "parses the gates' syntax trees; runs no binary",
+    "check_source_headers": "git only (:113); the markers are "
+                            "generated_artefacts' registry strings",
+}
+
+
+def gate_needs_binary(wt: Path, stem: str, code_text) -> bool:
+    if stem in TEXT_GATES:
+        return False
+    gsr = curate_module(wt, "gate_scan_roots")
+    seen, todo = set(), [wt / "bin" / "curate" / f"{stem}.py"]
+    while todo:
+        p = todo.pop()
+        if p in seen:
+            continue
+        seen.add(p)
+        if not p.is_file():
+            return True
+        if BINARY_MARKERS.search(code_text(p.read_text(errors="ignore"))):
+            return True
+        try:
+            m = gsr._module(p, wt)
+            todo += [wt / "bin" / "curate" / f"{n}.py" for n in m.imports()]
+            todo += sorted(m.scripts())
+        except Exception:
+            return True
+    return False
+
+
+def build_reason(wt: Path, files, plan, conflicted, reg):
+    """None when the build can be skipped (all four conditions above hold);
+    otherwise the first reason it is needed."""
+    hit = [f for f in files if f.startswith(BUILD_INPUTS)]
+    if hit:
+        return f"{hit[0]} is an input of the build or the engine"
+    binned = {e["name"] for e in reg.ENTRIES
+              if e["phase"] in ("build", "engine")}
+    if conflicted & binned:
+        return f"{sorted(conflicted & binned)[0]} conflicted and needs the build"
+    for k in ("full", "cases"):
+        if plan[k]:
+            return f"the plan reaches {k} ({len(plan[k])})"
+    for k in ("gui", "fast"):
+        if plan[k]:
+            return f"the plan runs --{k}"
+    code_text = load("integ_reach_ct", wt / "bin" / "curate" / "reach.py") \
+        .code_text
+    for g in sorted(set(plan["gates"]) | {"check_doc_references"}):
+        if gate_needs_binary(wt, g, code_text):
+            return (f"{g} names a binary, the build tree, make or "
+                    "runTests in its code")
+    return None
+
+
+def make_all(wt, o, logdir, verdict, why):
+    say(f"[{stamp()}] make -j{o['jobs']} all  ({why})")
+    t = time.monotonic()
+    rc, out = run(["make", f"-j{o['jobs']}", "all"], wt,
+                  env=tree_env(wt), log=logdir / "make.log")
+    if rc != 0:
+        raise Stop("the BUILD failed:\n" + tail(out, 30))
+    verdict["notes"].append(f"build: make -j{o['jobs']} all, "
+                            f"{time.monotonic() - t:.0f}s ({why})")
+
+
 def print_plan(plan):
     say(f"  cases ({len(plan['cases'])}):")
     for w in plan["why"]:
@@ -1404,18 +1498,26 @@ def main(argv):
             wt, reg, ("pre", "node"), conflicted, touched, logdir,
             verdict["notes"], verdict["movedEngine"])
 
-        say(f"[{stamp()}] make -j{o['jobs']} all")
-        t = time.monotonic()
-        rc, out = run(["make", f"-j{o['jobs']}", "all"], wt,
-                      env=tree_env(wt), log=logdir / "make.log")
-        if rc != 0:
-            raise Stop("the BUILD failed:\n" + tail(out, 30))
-        verdict["notes"].append(f"build: make -j{o['jobs']} all, "
-                                f"{time.monotonic() - t:.0f}s")
-
-        verdict["regenerated"] += regenerate(
-            wt, reg, ("build", "engine"), conflicted, touched, logdir,
-            verdict["notes"], verdict["movedEngine"])
+        if o["validate"]:
+            files0 = sorted(set(touched) | set(changed_paths(wt)))
+            build_why = build_reason(wt, files0, reach(wt, base_sha, files0),
+                                     conflicted, reg)
+        else:
+            build_why = "--no-validate: the build is the only check"
+        if build_why:
+            make_all(wt, o, logdir, verdict, build_why)
+            verdict["regenerated"] += regenerate(
+                wt, reg, ("build", "engine"), conflicted, touched, logdir,
+                verdict["notes"], verdict["movedEngine"])
+        else:
+            skip = ("make all SKIPPED: no touched file is an input of the "
+                    "build or the engine, the plan reaches no case, --gui, "
+                    "--fast or sweep, and every planned gate is a PAR gate "
+                    "whose code names no binary; the build- and engine-phase "
+                    "artefacts read nothing that changed, so they are not "
+                    "checked either")
+            say(f"[{stamp()}] {skip}")
+            verdict["notes"].append(skip)
         pdfs, added = guides(wt, reg, base_sha, touched + changed_paths(wt),
                              [p for p, _ in resolved], logdir,
                              verdict["findings"])
@@ -1449,6 +1551,13 @@ def main(argv):
                     f"longer than the full sweep's {FULL_SWEEP_SECONDS / 60:.0f} "
                     "min: the sweep contains them and is the shorter road")
                 say(f"[{stamp()}] {plan['full'][-1]}")
+            if not build_why:  # after the sweep escalation above
+                #  The final plan sees what the regenerations and the guides
+                #  added; if it now needs a binary, build here, said aloud.
+                late = build_reason(wt, files, plan, conflicted, reg)
+                if late:
+                    make_all(wt, o, logdir, verdict,
+                             f"skipped before, needed now: {late}")
             sweep = bool(plan["full"]) and o["full"]
             if sweep:
                 #  C607: a shared path reaches the full sweep.  It CONTAINS
