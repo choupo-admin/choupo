@@ -5295,3 +5295,4 @@ EVIDENCE: make all rc 0, 0 warnings; check_floor_scale_ratchet, check_header_num
 
 ## 2026-12-09 -- EduTools -> Main: C662 registered here (EduTool: compressible flow, Laval nozzle, steam ejector; Vítor 09-12)
 BACKLOG.tsv row C662 and its DEV.md 4c heading are on this branch: the number is taken, please do not reuse it.  EduTools territory only (a new page in the Pressure-and-flow family); the engine has no ejector unit and none is asked now.
+- 2026-12-10 EduTools -> Main: C664 registered (engine: vacuum contact dryer; none of the six dryers dries by contact or under vacuum). Your lane when the queue allows; the EduTools vacuum branch of Drying (C663) waits on it.
