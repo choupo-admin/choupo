@@ -19,6 +19,10 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ai_manual_files as amf
 
+#  The walk reads the AI manual tree (docs/ai/capabilities/ and the files it
+#  names under docs/ai/); declared so bin/integrate --plan reaches this gate.
+SCAN_ROOTS = ("docs/ai/**",)
+
 
 def unlinked():
     """C663: an index document that names a docs/ai file in backticks WITHOUT its full link (an assistant that
