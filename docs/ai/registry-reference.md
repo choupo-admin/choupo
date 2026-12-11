@@ -5,18 +5,18 @@
      here: change the source and re-run.  `bin/regen-llm-docs --check` fails
      when this file differs from a fresh generation. -->
 
-LOOK UP, never read end to end, and open only the part that holds the name.  Prose, reasons and worked examples: [`unit-ops.md`](unit-ops.md); every description: [`schemas-reference.md`](schemas-reference.md); components: [`components.md`](components.md).  The key-line legend is at the head of each part.
+LOOK UP, never read end to end, and open only the part that holds the name.  Prose, reasons and worked examples: [`unit-ops.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/unit-ops.md); every description: [`schemas-reference.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/schemas-reference.md); components: [`components.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/components.md).  The key-line legend is at the head of each part.
 
 Registered names: 62 steady units, 9 batch vessels, 4 time-integrated units, 60 property operations.
 
 ## Parts: the file that holds each steady unit and each props operation
 
-- [`registry-reference-units-a-d.md`](registry-reference-units-a-d.md): Steady units, 16 entries, `absorber` to `dewT`
-- [`registry-reference-units-d-m.md`](registry-reference-units-d-m.md): Steady units, 16 entries, `distillationColumn` to `mixer`
-- [`registry-reference-units-m-v.md`](registry-reference-units-m-v.md): Steady units, 22 entries, `multiStreamHX` to `valve`
-- [`registry-reference-props-a-f.md`](registry-reference-props-a-f.md): Property operations, 18 entries, `activityCoefficients` to `fitParameters`
-- [`registry-reference-props-f-p.md`](registry-reference-props-f-p.md): Property operations, 20 entries, `flashSpec` to `polarisationIndex`
-- [`registry-reference-props-p-v.md`](registry-reference-props-p-v.md): Property operations, 22 entries, `poreTransport` to `vleConsistency`
+- [`registry-reference-units-a-d.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/registry-reference-units-a-d.md): Steady units, 16 entries, `absorber` to `dewT`
+- [`registry-reference-units-d-m.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/registry-reference-units-d-m.md): Steady units, 16 entries, `distillationColumn` to `mixer`
+- [`registry-reference-units-m-v.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/registry-reference-units-m-v.md): Steady units, 22 entries, `multiStreamHX` to `valve`
+- [`registry-reference-props-a-f.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/registry-reference-props-a-f.md): Property operations, 18 entries, `activityCoefficients` to `fitParameters`
+- [`registry-reference-props-f-p.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/registry-reference-props-f-p.md): Property operations, 20 entries, `flashSpec` to `polarisationIndex`
+- [`registry-reference-props-p-v.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/registry-reference-props-p-v.md): Property operations, 22 entries, `poreTransport` to `vleConsistency`
 
 ## Registries (the `model` / `type` words each factory accepts)
 

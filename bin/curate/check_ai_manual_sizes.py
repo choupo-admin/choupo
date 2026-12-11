@@ -20,7 +20,31 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ai_manual_files as amf
 
 
+def unlinked():
+    """C663: an index document that names a docs/ai file in backticks WITHOUT its full link (an assistant that
+    opens only addresses it has read cannot follow a name).  bin/curate/ai_links.py rewrites them."""
+    import ai_links
+    names = ["start-here.md", "brief.md", "capabilities.md", "prompts.md"]
+    names += ["capabilities/" + n for n in sorted(os.listdir(os.path.join(ai_links.AI, "capabilities")))]
+    bad = []
+    for n in names:
+        p = os.path.join(ai_links.AI, n)
+        t = open(p, encoding="utf-8").read()
+        #  a file may be named again by its bare name once its full address stands in the same document
+        lost = sorted({m.group(1) for m in ai_links.TOKEN.finditer(t)
+                       if os.path.isfile(os.path.join(ai_links.AI, m.group(1).replace("docs/ai/", "")))
+                       and ai_links.url(m.group(1).replace("docs/ai/", "")) not in t})
+        if lost:
+            bad.append("docs/ai/%s names %s without its full address in the document (run bin/curate/ai_links.py)"
+                       % (n, ", ".join(lost)))
+    return bad
+
+
 def main():
+    bad_links = unlinked()
+    if bad_links:
+        print("check_ai_manual_sizes: FAIL: " + "; ".join(bad_links))
+        return 1
     rows = amf.sizes()
     if not any(rel == amf.START_HERE for _g, rel, _r, _s in rows):
         print("check_ai_manual_sizes: FAIL: no start-here.md in the student-path list")

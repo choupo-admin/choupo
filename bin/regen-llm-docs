@@ -59,6 +59,8 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent / "curate"))
+from ai_links import GITHUB_AI  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 COMP_DIR = REPO / "data" / "standards" / "components"
@@ -909,7 +911,7 @@ def render_reference_files() -> dict:
             names = [h for h, _ in part]
             body = [f"# Registry reference: {_OP_LABEL[cls]}, {names[0]} to {names[-1]}", ""] + gen
             body += [f"Part of the registry reference (index and legend of every part: "
-                     f"[`{_REF_PREFIX}.md`]({_REF_PREFIX}.md)).  LOOK UP by `### name`, "
+                     f"[`{_REF_PREFIX}.md`]({GITHUB_AI}{_REF_PREFIX}.md)).  LOOK UP by `### name`, "
                      "never read end to end.", "", _REF_LEGEND, ""]
             body += [f"## {_OP_LABEL[cls]}: {names[0]} to {names[-1]}", ""]
             body += [t for _, t in part]
@@ -920,9 +922,9 @@ def render_reference_files() -> dict:
     out: list = ["# Registry reference -- every unit type, operation, key and model, one line each", ""]
     out += gen
     out += ["LOOK UP, never read end to end, and open only the part that holds the name.  Prose, reasons and "
-            "worked examples: [`unit-ops.md`](unit-ops.md); every description: "
-            "[`schemas-reference.md`](schemas-reference.md); components: "
-            "[`components.md`](components.md).  The key-line legend is at the head of each part.", ""]
+            f"worked examples: [`unit-ops.md`]({GITHUB_AI}unit-ops.md); every description: "
+            f"[`schemas-reference.md`]({GITHUB_AI}schemas-reference.md); components: "
+            f"[`components.md`]({GITHUB_AI}components.md).  The key-line legend is at the head of each part.", ""]
     counts = ", ".join(f"{len(regs[c]['calls'])} {n}" for c, n in (
         ("UnitOperation", "steady units"), ("BatchUnitOperation", "batch vessels"),
         ("DynamicUnitOperation", "time-integrated units"),
@@ -930,7 +932,7 @@ def render_reference_files() -> dict:
     out += [f"Registered names: {counts}.", "",
             "## Parts: the file that holds each steady unit and each props operation", ""]
     for label, fname, a, b, n in parts_listing:
-        out.append(f"- [`{fname}`]({fname}): {label}, {n} entries, `{a}` to `{b}`")
+        out.append(f"- [`{fname}`]({GITHUB_AI}{fname}): {label}, {n} entries, `{a}` to `{b}`")
     out.append("")
 
     # --- sub-model and other registries (names only) -------------------------

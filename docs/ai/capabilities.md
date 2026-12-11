@@ -5,8 +5,8 @@ the section file that answers it.  Find the concept's line, then read ONLY
 that section file (search it for the concept).  This page is also the door
 BEFORE you say a concept is missing or write a block from memory: a concept
 with no line here is not in Choupo, say so.  To DESIGN a process read the
-brief (https://www.choupo.org/llm/brief.md).  Components and pairs:
-https://www.choupo.org/llm/catalogue.md.
+brief (https://github.com/choupo-admin/choupo/blob/main/docs/ai/brief.md).  Components and pairs:
+https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue.md.
 
 A section file answers four things, kept apart: **Computes** (the engine
 solves and publishes it), **Balances only** (mass and enthalpy move, no
@@ -30,7 +30,7 @@ https://github.com/choupo-admin/choupo; it opens in the app under that name.
 
 ## Heat transfer, fluid flow, machines and bought sizes
 
-Section file: https://www.choupo.org/llm/capabilities/heat-pressure.md
+Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilities/heat-pressure.md
 
 - Kettle reboiler boiling side (nucleate pool boiling without a surface ...)
 - Vertical thermosiphon reboiler (thermosyphon, flow boiling in tubes, in-tube boiling ...)
@@ -48,7 +48,7 @@ Section file: https://www.choupo.org/llm/capabilities/heat-pressure.md
 
 ## Solvers, optimisation, dynamics, control and diagnosis
 
-Section file: https://www.choupo.org/llm/capabilities/numerics-control.md
+Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilities/numerics-control.md
 
 - The figure a control engineer looks at first (a loop's ...)
 - Analytic derivatives of an activity model, an analytic MESH Jacobian ...
@@ -77,7 +77,7 @@ Section file: https://www.choupo.org/llm/capabilities/numerics-control.md
 
 ## Pharmaceutical (oral solid dose) plant and batch manufacture
 
-Section file: https://www.choupo.org/llm/capabilities/pharma-plant.md
+Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilities/pharma-plant.md
 
 - Batch plan, lots, campaigns, Gantt chart (scheduling, cycle time, number ...)
 - Machine utilisation (does one machine carry the lot? equipment rating ...)
@@ -93,7 +93,7 @@ Section file: https://www.choupo.org/llm/capabilities/pharma-plant.md
 
 ## Plot plan, drawings, equipment list, cost and economics
 
-Section file: https://www.choupo.org/llm/capabilities/plant-design.md
+Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilities/plant-design.md
 
 - Plot plan and site layout (plant layout, equipment spacing, pipe ...)
 - Equipment list and tags (equipment register, tag numbers)
@@ -107,7 +107,7 @@ Section file: https://www.choupo.org/llm/capabilities/plant-design.md
 
 ## Phase diagrams (ternary maps, envelopes), mixture models and fits (the `props` bench)
 
-Section file: https://www.choupo.org/llm/capabilities/properties-models.md
+Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilities/properties-models.md
 
 - What does Choupo have for this pair or compound? (binary ...)
 - One pair, two parametrisations (a partially miscible pair fitted to ...)
@@ -128,7 +128,7 @@ Section file: https://www.choupo.org/llm/capabilities/properties-models.md
 
 ## Property sources, measured data and case views (residue curves, petroleum cuts, estimates)
 
-Section file: https://www.choupo.org/llm/capabilities/properties.md
+Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilities/properties.md
 
 - Where a unit's liquid properties come from (liquid density source ...)
 - A case that references the catalogue instead of carrying copies ...
@@ -148,7 +148,7 @@ Section file: https://www.choupo.org/llm/capabilities/properties.md
 
 ## Reactors, kinetics and reaction mechanisms
 
-Section file: https://www.choupo.org/llm/capabilities/reactions.md
+Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilities/reactions.md
 
 - Where a product comes from and when a vessel ignites ...
 - A fed-batch fermentation or a yeast culture from a published ...
@@ -171,7 +171,7 @@ Section file: https://www.choupo.org/llm/capabilities/reactions.md
 
 ## Flash, distillation, absorption, membranes, adsorption and solids
 
-Section file: https://www.choupo.org/llm/capabilities/separations.md
+Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilities/separations.md
 
 - Flash, phase split (VLE, LLE, bubble/dew point)
 - Specified flash (PH, PS, TV/F, PV/F; isentropic expansion, throttling, wet ...)
@@ -200,7 +200,7 @@ Section file: https://www.choupo.org/llm/capabilities/separations.md
 
 ## Beyond the index
 
-Unit keys: `docs/ai/unit-ops.md`; models: https://www.choupo.org/llm/models.md
-(the stable release, not the development line: check `docs/ai/thermo.md`).
+Unit keys: [`docs/ai/unit-ops.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/unit-ops.md); models: https://www.choupo.org/llm/models.md
+(the stable release, not the development line: check [`docs/ai/thermo.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/thermo.md)).
 Opening an assistant's answer in the app: File, Open Case from AI answer; the
-format is `docs/ai/brief.md` section 2.
+format is [`docs/ai/brief.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/brief.md) section 2.

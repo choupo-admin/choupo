@@ -29,6 +29,8 @@ Pure standard library.  Exit 0 = written / fresh; 1 = stale or over budget."""
 import re
 import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from ai_links import GITHUB_AI  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 INDEX = ROOT / "docs" / "ai" / "capabilities.md"
@@ -76,7 +78,7 @@ def region():
         m = re.match(r"#\s+(?:Capabilities:\s*)?(.+)", text)
         title = m.group(1).strip() if m else f.stem
         out += ["", "## %s" % title, "",
-                "Section file: https://www.choupo.org/llm/capabilities/%s" % f.name, ""]
+                "Section file: " + GITHUB_AI + "capabilities/%s" % f.name, ""]
         out += ["- " + short(c) for c in concepts(text)]
     return "\n".join(out) + "\n"
 

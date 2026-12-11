@@ -14,7 +14,7 @@ plant (tablets, lots, campaigns) is the same kind of case plus
 
 ## 1. The protocol — interview, propose, then stages
 
-**You conduct; the student decides** (script: `start-here.md`).  Before any
+**You conduct; the student decides** (script: [`start-here.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/start-here.md)).  Before any
 file, ask what the student wants to simulate; then, ONE question at a time,
 whatever is still missing of: product and route, rate, purity/specification,
 where the feed comes from (composition, T, P), which MEASURED data the student
@@ -43,9 +43,9 @@ kind of plant (DESIGN.md still first, every changed number sourced).  It
 contains, with numbers:
 
 1. **Goal** — product, rate, purity/specification.
-2. **Components** — each name found in `catalogue.md` (§6).
+2. **Components** — each name found in [`catalogue.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue.md) (§6).
 3. **Thermodynamics** — the model and WHY (§5); each pair found, or named
-   missing, in `catalogue.md`.
+   missing, in [`catalogue.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue.md).
 4. **Topology** — units in solve order; every stream with its role
    (inlet · intermediate · product · tear).
 5. **Specification per unit** — what you fix, what the engine computes,
@@ -199,7 +199,7 @@ these points, and it does not solve (P, q) or (T, q): the props operation
 The announced workaround for such a feed: declare it slightly subcooled or
 superheated (about 1 K) and say so in `DESIGN.md`.
 
-Ions enter in one of three forms (reference `docs/ai/stream-state.md`): salts
+Ions enter in one of three forms (reference [`docs/ai/stream-state.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/stream-state.md)): salts
 as components; `speciesMolarFlows {}` (charge balance is a contract, refused
 if violated); `aqueousAnalysis {}` (a measurement, reconciled to
 electroneutrality by a declared rule, never rewritten).
@@ -241,7 +241,7 @@ Activity model: replace the `liquid` block with
     }
 ```
 
-Every pair Choupo holds, by model, is listed in the `catalogue-<family>.md` files that `docs/ai/catalogue.md` indexes (https://www.choupo.org/llm/catalogue.md): search the model's file for BOTH names before choosing a model; a record is no validity certificate for your range.
+Every pair Choupo holds, by model, is listed in the [`catalogue-components.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue-components.md), [`catalogue-electrolytes.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue-electrolytes.md), [`catalogue-eos.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue-eos.md), [`catalogue-henry.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue-henry.md), [`catalogue-nrtl.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue-nrtl.md), [`catalogue-uniquac.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue-uniquac.md), [`catalogue-wilson.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue-wilson.md) files that [`docs/ai/catalogue.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue.md) indexes (https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue.md): search the model's file for BOTH names before choosing a model; a record is no validity certificate for your range.
 For a pair NOT in the catalogue, in this order (pack `properties` has the fit grammar):
 
 1. UNIFAC (`activityModel { model UNIFAC; }`), and SAY to the student that it
@@ -315,7 +315,7 @@ by formula (`N2` `O2` `H2` `CO` `CO2` `CH4` `NH3` `H2S` `Ar` `NaCl`),
 organics in camelCase (`water` `methanol` `ethanol` `acetone` `benzene`
 `toluene` `nHexane` `nHeptane` `cyclohexane` `aceticAcid` `styrene`;
 `air` exists as a pseudo-component).  Check every name in
-`docs/ai/catalogue-components.md` (index: https://www.choupo.org/llm/catalogue.md); a name that is not there makes the case refuse.
+[`docs/ai/catalogue-components.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue-components.md) (index: https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue.md); a name that is not there makes the case refuse.
 If a compound is missing, say so in `DESIGN.md` and propose the closest
 catalogued substitute, labelled an approximation.  A solute an absorber transfers needs
 `role solute;` in a case-local component overlay (pack *separations* §4).
@@ -362,7 +362,7 @@ pressures unless stated.
   `distillateRecovery { component …; fraction …; }`, `P`.  Non-ideal or
   azeotropic, or any duty you will quote: `model fullMESH;` from stage 1
   (`simultaneous` is constant molar overflow: a seed, its duties not
-  rigorous).  Order and grammar: `docs/ai/column-design.md`.  Pack *separations*.
+  rigorous).  Order and grammar: [`docs/ai/column-design.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/column-design.md).  Pack *separations*.
 * `absorber` — inputs (gas first, then solvent), outputs (cleanGas
   richLiquid); `stages`.  `stripper` — inputs (liquid, then stripping gas),
   outputs (strippedLiquid richGas).  Pack *separations*.
@@ -372,9 +372,9 @@ pressures unless stated.
   dryers, cyclones: packs *heat* and *solids*; pipes and tanks: pack *pressure* and
   *transient*; adsorption: `fixedBedAdsorber` and `batchAdsorber` are batch vessels (pack
   *transient*), `psa` and `tsaTwinBed` (cycle-averaged pairs) and `ionExchanger` are steady
-  units whose keys are in `registry-reference.md` (witnesses `steady/separation/psa01_h2_psa`,
+  units whose keys are in [`registry-reference.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/registry-reference.md) (witnesses `steady/separation/psa01_h2_psa`,
   `tsa01_co2_twin_bed`, `steady/membranes/membrane08_softened_scaling`).
-  Also steady units with no pack, keys in `registry-reference.md`: `coolingTower` (Merkel,
+  Also steady units with no pack, keys in [`registry-reference.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/registry-reference.md): `coolingTower` (Merkel,
   `steady/heat/coolingTower01_merkel`), `electricLoad` (shaft sink or generator on a turbine:
   `steady/power/`), `agitatedVessel` (stirred-vessel power, `steady/hydraulics/agitation*`).
   Solid-dose placeholders (blender, press, packaging line) are `mixer` /
@@ -407,33 +407,33 @@ Each pack: keys, degrees of freedom, refusals and one minimal example.
 
 | Pack | When |
 |---|---|
-| `docs/ai/packs/recycles.md` | any loop, tear choice, convergence |
-| `docs/ai/packs/reactors.md` | reactions, kinetics, equilibrium, Gibbs |
-| `docs/ai/packs/separations.md` | columns, absorbers, strippers, extraction |
-| `docs/ai/packs/pressure.md` | pumps, compressors, valves, pipes, hydraulics |
-| `docs/ai/packs/batch-plant.md` | a plant that runs in lots (tablets): batch plan, machine ratings, clean utilities, quotes, crew |
-| `docs/ai/packs/batch-plant-example.md` | part 2 of `batch-plant`: the minimal tablet-plant case that RUNS (read it before writing the first file of a batch plant) |
-| `docs/ai/packs/pharmaceutical.md` | a tablet plant for the student's own drug and dose |
-| `docs/ai/packs/properties.md` | a component or pair the catalogue lacks: labelled estimate, a fit from the student's measured data |
-| `docs/ai/packs/layout.md` | plot plan (rack, roads, fence, zones), the GMP building |
-| `docs/ai/packs/design-cost.md` | stage 3: the options Choupo computes, equipment sizing, costing, economics |
-| `docs/ai/packs/heat.md` | heaters, exchangers, boilers and condensers, utilities, pinch targets |
-| `docs/ai/packs/electrolytes.md` | salts in water: Pitzer and eNRTL, brines, speciation, precipitation |
-| `docs/ai/packs/membranes.md` | NF/RO modules and plants of stages, transport laws, energy recovery, electrodialysis |
-| `docs/ai/packs/solids.md` | cyclones and filters, size grid and milling, slurry separation, drying, crystallisation |
-| `docs/ai/packs/drivers.md` | `system/outerDict`: sweep, grid sweep, design spec, optimisation, Pareto front |
-| `docs/ai/packs/transient.md` | batch vessels and recipes, start-up and disturbance, controllers |
-| `docs/ai/packs/props.md` | `choupoProps`: evaluate, scan and verify properties and diagrams without a flowsheet |
+| [`docs/ai/packs/recycles.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/packs/recycles.md) | any loop, tear choice, convergence |
+| [`docs/ai/packs/reactors.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/packs/reactors.md) | reactions, kinetics, equilibrium, Gibbs |
+| [`docs/ai/packs/separations.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/packs/separations.md) | columns, absorbers, strippers, extraction |
+| [`docs/ai/packs/pressure.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/packs/pressure.md) | pumps, compressors, valves, pipes, hydraulics |
+| [`docs/ai/packs/batch-plant.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/packs/batch-plant.md) | a plant that runs in lots (tablets): batch plan, machine ratings, clean utilities, quotes, crew |
+| [`docs/ai/packs/batch-plant-example.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/packs/batch-plant-example.md) | part 2 of `batch-plant`: the minimal tablet-plant case that RUNS (read it before writing the first file of a batch plant) |
+| [`docs/ai/packs/pharmaceutical.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/packs/pharmaceutical.md) | a tablet plant for the student's own drug and dose |
+| [`docs/ai/packs/properties.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/packs/properties.md) | a component or pair the catalogue lacks: labelled estimate, a fit from the student's measured data |
+| [`docs/ai/packs/layout.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/packs/layout.md) | plot plan (rack, roads, fence, zones), the GMP building |
+| [`docs/ai/packs/design-cost.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/packs/design-cost.md) | stage 3: the options Choupo computes, equipment sizing, costing, economics |
+| [`docs/ai/packs/heat.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/packs/heat.md) | heaters, exchangers, boilers and condensers, utilities, pinch targets |
+| [`docs/ai/packs/electrolytes.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/packs/electrolytes.md) | salts in water: Pitzer and eNRTL, brines, speciation, precipitation |
+| [`docs/ai/packs/membranes.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/packs/membranes.md) | NF/RO modules and plants of stages, transport laws, energy recovery, electrodialysis |
+| [`docs/ai/packs/solids.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/packs/solids.md) | cyclones and filters, size grid and milling, slurry separation, drying, crystallisation |
+| [`docs/ai/packs/drivers.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/packs/drivers.md) | `system/outerDict`: sweep, grid sweep, design spec, optimisation, Pareto front |
+| [`docs/ai/packs/transient.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/packs/transient.md) | batch vessels and recipes, start-up and disturbance, controllers |
+| [`docs/ai/packs/props.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/packs/props.md) | `choupoProps`: evaluate, scan and verify properties and diagrams without a flowsheet |
 
 The same files are served at `https://www.choupo.org/llm/packs/<name>.md`
-(this brief: `https://www.choupo.org/llm/brief.md`; index:
+(this brief: `https://github.com/choupo-admin/choupo/blob/main/docs/ai/brief.md`; index:
 `https://www.choupo.org/llms.txt`).
 
-Reference lookups (do not read end to end): `docs/ai/catalogue.md`
-(component names, pairs); `docs/ai/registry-reference.md` (generated index; its parts list every unit type, props
+Reference lookups (do not read end to end): [`docs/ai/catalogue.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue.md)
+(component names, pairs); [`docs/ai/registry-reference.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/registry-reference.md) (generated index; its parts list every unit type, props
 operation, key with its unit and the complete `{word|word}` list of a word key, and
 it lists the `model` words each factory accepts; served at
-`https://www.choupo.org/llm/reference/registry-reference.md`, parts beside it).
+`https://github.com/choupo-admin/choupo/blob/main/docs/ai/registry-reference.md`, parts beside it).
 Name no unit type or key that is not there.
 
 ## 10. Revising a case from feedback (round 2 and later)

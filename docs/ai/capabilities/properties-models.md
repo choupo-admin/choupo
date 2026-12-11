@@ -1,7 +1,7 @@
 # Capabilities: Phase diagrams (ternary maps, envelopes), mixture models and fits (the `props` bench)
 
-A section of the capability index (`docs/ai/capabilities.md`, served at
-https://www.choupo.org/llm/capabilities.md), which explains the four answers
+A section of the capability index ([`docs/ai/capabilities.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilities.md), served at
+https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilities.md), which explains the four answers
 (Computes, Balances only, Checks, Missing) and the typed names (`unit:`, `op:`,
 `pass:`, `key:`, `pack:` ...).  Look a concept up; do not read end to end.
 
