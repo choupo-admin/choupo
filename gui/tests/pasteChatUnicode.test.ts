@@ -48,6 +48,15 @@ describe("pasted chat text", () => {
     expect(a.normalisedChars).toBe(4);
     expect(a.files[0]!.content).toContain("    equilibrium");
   });
+  it("drops a fence line in the middle of a dictionary block, keeps fences in a .md file", () => {
+    const answer = "=== FILE: constant/thermoPhysPropDict ===\ncomponents (water NaCl);\n```\n\n```cpp\nequilibrium { formulation gammaPhi; }\n=== END FILE ===\n"
+      + "=== FILE: DESIGN.md ===\n# Design\n```text\nkeep me\n```\nend\n=== END FILE ===\n";
+    const a = parseAiAnswer(answer);
+    expect(a.refusal).toBeNull();
+    expect(a.files[0]!.content).not.toContain("```");
+    expect(a.files[0]!.content).toContain("equilibrium");
+    expect(a.files[1]!.content).toContain("```text");
+  });
   it("names an unreadable character by its code point", () => {
     expect(() => { const t = new Tokenizer("a \u00A0b;", "x"); for (let i = 0; i < 5; i++) t.next(); }).toThrow(/U\+00A0/);
   });
