@@ -2,7 +2,7 @@
 
 budget: 1200 words (~1920 tokens)
 
-Read after the brief (`docs/ai/brief.md`). Binary: `choupoSolve`. Units: `spiralWoundModule` (alias `membraneSW`) · `pressureExchanger` · `pump` (booster) · `electrodialysisStack`. Batch diafiltration is a `choupoBatch` unit (`batchDiafilter`, `docs/ai/unit-ops.md`). Fuller keys: `docs/ai/unit-ops.md` section "Membrane (NF/RO)". Research-grade model theory: `docs/ai/membrane-research.md`.
+Companion to the brief (`docs/ai/brief.md`). Binary: `choupoSolve`. Units: `spiralWoundModule` (alias `membraneSW`) · `pressureExchanger` · `pump` (booster) · `electrodialysisStack`. Batch diafiltration is a `choupoBatch` unit (`batchDiafilter`, `docs/ai/unit-ops.md`). Fuller keys: `docs/ai/unit-ops.md` section "Membrane (NF/RO)". Research-grade model theory: `docs/ai/membrane-research.md`.
 
 ## 1. The shape of a membrane case
 
@@ -28,7 +28,7 @@ Verbatim from `tutorials/steady/membranes/membrane01_RO_NaCl_seawater`:
     dP_feed_total 2.0 bar;
     nNodes 100; } }
 ```
-Membrane records shipped (`data/standards/assets/`): `SW30HR`, `SWRO`, `NF270`, `NF270_dspmde`, `NF_OPEN`, `NF_TIGHT`, `NF_DIVALENT_SELECTIVE`, `BWRO_HIGH_FLUX`, `BWRO_HIGH_REJECTION`. A name not in the folder is refused with the registered list; never invent a membrane or its permeability: if the student's membrane is not there, say so and use the fit route (section 6).
+Membrane records shipped (`data/standards/assets/`): `SW30HR`, `SWRO`, `NF270`, `NF270_dspmde`, `NF_OPEN`, `NF_TIGHT`, `NF_DIVALENT_SELECTIVE`, `BWRO_HIGH_FLUX`, `BWRO_HIGH_REJECTION`. A name not in the folder is refused with the registered list; a membrane or its permeability is not invented: if the student's membrane is not there, that is stated and the closest is used with the fit route (section 6).
 
 ## 3. Hardware as a record: module, elements, vessels
 
@@ -71,7 +71,7 @@ When the membrane is not in the catalogue, the order is: shortlist a class (`op:
 
 ## 7. Electrodialysis
 
-Name the stack: it is a record, not typed hardware. From `tutorials/steady/electrodialysis/ed03_stack_record`:
+The stack is named: it is a record, not typed hardware. From `tutorials/steady/electrodialysis/ed03_stack_record`:
 ```
 { name edStack; type electrodialysisStack;
   inputs ( diluateFeed concentrateFeed );  outputs ( diluate concentrate );

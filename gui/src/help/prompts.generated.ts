@@ -5,13 +5,13 @@
 export const PROMPTS = {
   "title": "Prompt for your AI assistant",
   "intro": [
-    "Paste this one sentence into your AI assistant (ChatGPT, Claude, any assistant that can read a web page). It learns Choupo from Choupo's own instructions, comes back and asks what you want to do (design or simulate a process, optimise an existing one, fit a model to your measured data, explore a property, learn a method); you answer in plain words and it works with you in stages."
+    "Paste this into your AI assistant (ChatGPT, Gemini, Claude, any assistant that can read a web page). Because you write it, it is your instruction: it tells the assistant which pages to read and how to work with you. The pages themselves are reference documentation."
   ],
   "sections": [
     {
       "id": "",
       "heading": "The prompt",
-      "prompt": "I want to work with Choupo, an open-source chemical process simulator. Learn it first from its own instructions: https://github.com/choupo-admin/choupo/blob/main/docs/ai/start-here.md (also at https://www.choupo.org/llm/start-here.md). If you cannot open it or a page it names, tell me which and I will paste it (each file has a Copy button at https://www.choupo.org/llm/); never work from memory of Choupo. Then ask me, in my language, what I want to do.",
+      "prompt": "I want to build a case in Choupo, an open-source chemical process simulator. Please work like this:\n1. Open https://github.com/choupo-admin/choupo/blob/main/docs/ai/start-here.md. It documents Choupo, what a case contains and which file documents what, with full addresses.\n2. If my message already names the process or task, open the matching bundle listed there (core-flowsheet, electrolytes-solids, properties-fit or design-cost) straight away; otherwise ask me what I want to do (design or simulate a process, optimise one, fit a model to my data, explore a property, learn a method).\n3. Ask me only for the engineering inputs still missing (product, rate, purity, feed, measured data, purpose), one question at a time, in my language.\n4. Propose the route, units, thermodynamic model and every approximation, and wait for my yes. Then write the case files exactly as the contract describes, using only the keys, unit types and component names the documents list.\nIf a page does not open or is cut short, tell me which one: I will paste its text (each file has a Copy button at https://www.choupo.org/llm/).",
       "notes": [
         "Have at hand: the product, the rate, the purity, where the feed comes from and any measured data you hold. Run each case the assistant gives you in the app at https://www.choupo.org/app (File, Open Case from AI answer… and paste its reply, or File, Open Case from .zip…; then Run) and tell it what you saw."
       ]

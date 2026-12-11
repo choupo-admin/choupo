@@ -1,8 +1,7 @@
 # Pack: drivers (sweeps, design specs, optimisation, Pareto fronts: `system/outerDict`)
 
-budget: 1430 words (~2288 tokens)
-
-Read after the brief (`docs/ai/brief.md`). A driver wraps `choupoSolve`: drop a `system/outerDict` into a steady case and the binary loops the simulator with modified inputs, one driver per case, selected by `type`. Full reference: `docs/ai/outer-drivers.md`; "I need P_out = X" is section 3. The CSV is plotted by one click in the app: tell the student to run and click the chip. A transient case (`choupoBatch`, `choupoCtrl`) is varied by editing its dicts, not by a driver of this kind. Fitting measured data is NOT a driver (`fitParameters` under `choupoProps`, pack `properties`). Optimising a process that EXISTS, with plant data: first `optimise-and-fit.md` section 1 (what to ask, calibrate before optimising, how to report).
+budget: 1440 words (~2304 tokens)
+Companion to the brief (`docs/ai/brief.md`). A driver wraps `choupoSolve`: drop a `system/outerDict` into a steady case and the binary loops the simulator with modified inputs, one driver per case, selected by `type`. Full reference: `docs/ai/outer-drivers.md`; "I need P_out = X" is section 3. The CSV is plotted by one click in the app: tell the student to run and click the chip. A transient case (`choupoBatch`, `choupoCtrl`) is varied by editing its dicts, not by a driver of this kind. Fitting measured data is NOT a driver (`fitParameters` under `choupoProps`, pack `properties`). Optimising a process that EXISTS, with plant data: first `optimise-and-fit.md` section 1 (what to ask, calibrate before optimising, how to report).
 
 ## 1. Which driver
 
@@ -47,7 +46,7 @@ options    { maxIter 30; tolF 1.0; fdStep 1.0e-3; }
 - A target is a value (`path`, `value`, `tol`), an equality (`lhs`, `rhs`, `tol`: equal areas, equal duties; `tutorials/steady/optimisation/designSpec01_triple_equal_areas`) or `largestOf ( a b ... ); value; tol;` (the smallest knob at which every named quantity is within the bound).
 - A stream can be the knob: `{ variable streams.utilitySteam.F; initial 400 kmol/h; min ..; max ..; }` (here `initial` is required).
 - After convergence the simulator is replayed once at the design point, so the case ends with its full output and its `reports {}`.
-- A recycle inside the loop is fine; the driver converges the recycle in every pass. Give it a feasible box: an evaluation that fails is an infinite penalty (announced).
+- A recycle inside the loop is fine; the driver converges the recycle in every pass. A feasible box is needed: an evaluation that fails is an infinite penalty (announced).
 
 ## 4. sweep and gridSweep
 
@@ -98,7 +97,7 @@ constraints ( { kpi vessel.maxSI_gypsum_wall; atMost 0.0; } );        // atMost 
 
 - A `sweep` range with a unit suffix (`360 K`): not accepted; write the SI number.
 - A sweep over a `$variable` target, a stream target and a unit target all work; a path that does not exist is refused by name: check the index (`units[0]` is the FIRST unit of `flowsheetDict`).
-- `designSpec` with more knobs than targets (or fewer): refused. Pick one knob per spec.
+- `designSpec` with more knobs than targets (or fewer): refused. One knob per spec is the rule.
 - A composition response is a stream field `<stream>.x_<component>` (also `w_`, `m_`, `wpct_`); a component the stream does not publish is refused by name.
 - `fitBinaryPair` is retired and refused: use `fitParameters` in `choupoProps`.
 

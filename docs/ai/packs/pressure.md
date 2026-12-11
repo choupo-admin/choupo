@@ -1,11 +1,11 @@
 # Pack: pressure changers (pump, compressor, turbine, valve, pipe)
 
-> Cut short (about 13 KB)? Ask the student to paste it (Copy button, https://www.choupo.org/llm/); never continue on the unread part.
+> A page that arrives cut short (about 13 KB) is available whole through the Copy button at https://www.choupo.org/llm/; the unread part is not inferred.
 
 budget: 1980 words (~3168 tokens)
 
-Read this pack when the design raises, lowers or loses pressure.  Binary:
-`choupoSolve`.  Pressure is NOT a free knob on a machine: you choose the
+This pack applies when the design raises, lowers or loses pressure.  Binary:
+`choupoSolve`.  Pressure is NOT a free knob on a machine: the case chooses the
 hardware (efficiency, and either the power or the discharge pressure), the
 engine computes the rest.
 
@@ -73,7 +73,7 @@ operation { eta 0.8;  W_shaft -100 kW; }  // W_shaft NEGATIVE = work extracted
   To hit a target outlet pressure, put a design specification on `W_shaft`
   (see the outer-driver documentation).
 * Refusals: `Turbine: W_shaft must be NEGATIVE (work is extracted from the
-  gas). Use a compressor block for compression`; vapour inlet required.
+  gas). A compressor block is the unit for compression`; vapour inlet required.
 * Computed: `P_out`, `T_out`, `T_out_isen`, `ratio` (P_in/P_out), `W_gen_kW`.
 
 ### `valve`
@@ -139,7 +139,7 @@ between stages returns it to a low inlet T and cuts the total work.  Pattern:
   `Q` is a result.  Check the intercooler outlet stays above the mixture's dew
   point (else it condenses; add a flash to remove liquid before the next
   stage).
-* The duty is sized to a utility by the utility report; you do not wire it.
+* The duty is sized to a utility by the utility report; it is not wired by hand.
 * Efficiencies: centrifugal compressor 0.72-0.85, reciprocating 0.75-0.9,
   pump 0.55-0.80 (small pumps lower).
 * Hand estimate (ideal gas): `T_isen = T_in r^((k-1)/k)`, `W = F Cp
@@ -167,7 +167,7 @@ A turbine can drive a compressor.  The consumer declares what it reads:
   then computes `P_out`.  Several `energyInputs` to the same target are
   SUMMED (a shaft node: turbine `+`, a compressor load `-`).  A `work` wire
   cannot join a `heat` input (refused).
-* Note the `;` after the closing `)` of `energyOutputs`/`energyInputs`
+* The `;` after the closing `)` of `energyOutputs`/`energyInputs`
   (omitting it is a parse error: `expected ';' after dict-list`).
 * Run check: T1 20 bar, 500 K, 100 kW out -> `P_out` 5.99 bar; C1 gets 100 kW
   -> `P_out` 2.65 bar; plant energy residual -0.0002 kW.

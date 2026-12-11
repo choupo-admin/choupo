@@ -5,7 +5,7 @@
      here: change the source and re-run.  `bin/regen-llm-docs --check` fails
      when this file differs from a fresh generation. -->
 
-Part of the registry reference (index and legend of every part: [`registry-reference.md`](registry-reference.md)).  LOOK UP by `### name`, never read end to end.
+Part of the registry reference (index and legend of every part: [`registry-reference.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/registry-reference.md)).  LOOK UP by `### name`, never read end to end.
 
 Key line: `name[*] type [unit] bounds {enum} =default`; `*` required; `=x` the key's description says the engine defaults to x, `ui=x` only the GUI editor starts at x (the engine may still REQUIRE the key); type n number, i integer, s string, b boolean, o object, a<t> array; bounds `>=` `>` `<=` `<`; `{a|b}` is the COMPLETE list of words the key takes (a string key with no braces takes a name or free text); `a.b` is a key inside object `a`, `a[].b` inside its list items.  Keys are the unit's `operation { }` block (a props operation: its own keys).  `x = y` heading: the same unit under two registered names, identical keys.  A key with no unit is dimensionless or not a quantity.  The bracketed path after a description is the implementing class; in the registries block `Class <source under src/>: words`.
 
