@@ -189,7 +189,8 @@ export class Tokenizer {
 
     tok.text = this.readToken();
     if (tok.text === "") {
-      throw new Error(`${this.loc()}: unexpected character '${c}'`);
+      const code = "U+" + c.codePointAt(0)!.toString(16).toUpperCase().padStart(4, "0");
+      throw new Error(`${this.loc()}: unexpected character '${c}' (${code})`);
     }
     tok.kind = "word";
     return tok;
