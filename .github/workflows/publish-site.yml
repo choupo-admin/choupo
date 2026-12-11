@@ -300,7 +300,16 @@ jobs:
             "${GITHUB_SHA}" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "${GITHUB_REF_NAME}" \
             > "$SITE_DIR"/buildinfo.json
           git add buildinfo.json
-          git commit -q -m "site: dev refresh — ${GITHUB_SHA:0:8}" \
-                        -m "Built from choupo-admin/choupo@${GITHUB_SHA}."
-          git push origin HEAD:main
+          #  ONE COMMIT, NO HISTORY (Vítor, 2026-12-11).  The site repo holds
+          #  generated output only; its history had grown to 3.4 GB (every
+          #  publish added a 40 MB app over the last) for nothing anyone reads
+          #  -- the source is choupo-admin/choupo.  Each publish replaces the
+          #  site repo's main with a single parentless commit of the current
+          #  tree, which still holds CNAME and the frozen release apps (v*/,
+          #  proved present above).  This repo's own main is never touched.
+          tree=$(git write-tree)
+          c=$(git commit-tree "$tree" \
+                -m "site: dev refresh — ${GITHUB_SHA:0:8}" \
+                -m "Built from choupo-admin/choupo@${GITHUB_SHA}.  The site repo keeps no history (one commit per publish).")
+          git push --force origin "$c:refs/heads/main"
           echo "::notice::published ${GITHUB_SHA:0:8} -- the top-bar badge must now read it."
