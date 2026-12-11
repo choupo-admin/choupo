@@ -185,6 +185,14 @@ export function parseAiAnswer(raw: string): AiAnswer {
     if (k > 0 && /^\s*```\s*$/.test(lines[k - 1]!)) {
       lines = lines.slice(0, k - 1); fenced = true;
     }
+    // A dictionary never holds a line that is only a markdown fence; a chat
+    // window puts one in the MIDDLE of a block when it splits a file into
+    // several code boxes (Vítor 11-12: thermoPhysPropDict:10:1 '`').  Drop
+    // every such line in a non-markdown file; a .md file keeps its own fences.
+    if (!/\.md$/i.test(cur.path)) {
+      const kept = lines.filter((l) => !/^\s*```[\w+-]*\s*$/.test(l));
+      if (kept.length !== lines.length) { lines = kept; fenced = true; }
+    }
     if (fenced) out.fenceFiles++;
     out.files.push({ path: cur.path, content: lines.join("\n"), closed });
     cur = null;
