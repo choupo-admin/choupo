@@ -125,6 +125,8 @@ export function openedCaseFromAnswer(text: string, name?: string): OpenedCase {
   const notices = [...c.notices];
   if (a.fenceFiles > 0)
     notices.push(`Removed code-fence lines from ${a.fenceFiles} file(s).`);
+  if (a.normalisedChars > 0)
+    notices.push(`Turned ${a.normalisedChars} invisible or curly character(s) the chat window added (no-break spaces, zero-width characters, curly quotes) into plain ones.`);
   let files: CaseFiles;
   try { files = filesToCaseFiles(display, c.files); }
   catch (e) {
