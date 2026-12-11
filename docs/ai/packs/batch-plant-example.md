@@ -1,6 +1,6 @@
 # Pack: a batch plant, the minimal example (RUN; copy, then change)
 
-> Cut short (about 13 KB)? Ask the student to paste it (Copy button, https://www.choupo.org/llm/); never continue on the unread part.
+> A page that arrives cut short (about 13 KB) is available whole through the Copy button at https://www.choupo.org/llm/; the unread part is not inferred.
 
 budget: 2200 words (~3520 tokens)
 
@@ -290,7 +290,7 @@ building
 }
 ```
 
-Run: `bin/choupo-init0 <case>; choupoSolve <case>`.  Result as run: exit 0;
+Command: `bin/choupo-init0 <case>; choupoSolve <case>`.  Result as run: exit 0;
 mass closure 100.000 %; lot B = 49.5 kg of product, N = 405 lots a year, 51
 campaigns, T_L = 3 h set by `binderPreparation`, train occupancy 69.5 %;
 binder tank 0.0066 m3; utilisation blender 0.833, press 0.823 (66 667

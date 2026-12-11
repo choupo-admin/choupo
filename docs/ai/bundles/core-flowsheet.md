@@ -17,7 +17,7 @@ Conventions of every Choupo case: the case states choices and the engine compute
 
 ## 2. The reply format
 
-A reply that carries files starts with `DESIGN.md`.  Every file as:
+A reply that carries files starts with `DESIGN.md`.  Every file is a block:
 
 ```
 === FILE: DESIGN.md ===
@@ -28,11 +28,11 @@ A reply that carries files starts with `DESIGN.md`.  Every file as:
 
 Paths relative to the case folder.  The student pastes the reply into the
 app (File, Open Case from AI answer…) or saves them as a `.zip` (File,
-Open Case from .zip…).  **Close every block with `=== END FILE ===`**: the
-app refuses an unclosed last block as cut off.  Do not wrap a block in a
+Open Case from .zip…).  In the file-block format **a block ends with the line `=== END FILE ===`**: the
+app refuses an unclosed last block as cut off.  A block is not wrapped in a
 markdown code fence.
-No prose between files; explanations go in `DESIGN.md` or in `//` comments.
-Asked for a `.zip`: `DESIGN.md` goes inside it; your message carries the
+There is no prose between files; explanations go in `DESIGN.md` or in `//` comments.
+When a `.zip` is asked for, `DESIGN.md` goes inside it and the accompanying message carries the
 decisions and the student's next step.
 
 ## 3. The case
@@ -40,7 +40,7 @@ decisions and the student's next step.
 ```
 <caseName>/
 ├── <caseName>.cho            empty marker (the app opens this)
-├── DESIGN.md                 your design (§1)
+├── DESIGN.md                 the design (§1)
 ├── system/controlDict        which binary + run label
 ├── system/flowsheetDict      TOPOLOGY ONLY: units, ports, operation keys
 ├── system/solverDict         only when there is a recycle (tear streams)
@@ -55,14 +55,14 @@ economics, clean utilities), `system/layoutDict` (plot plan, building) and
 Three rules the engine enforces (it refuses, naming the remedy):
 
 * `flowsheetDict` holds **no stream values**.  T, P, flows live in `0/`.
-* **Every stream in the graph has one file in `0/`.**  You write the
+* **Every stream in the graph has one file in `0/`.**  The files written by hand are the
   authored **inlets** and the **tear seeds**; `bin/choupo-init0 <case>`
   generates the rest by propagating from the inlets.  In the browser app,
   **File > Complete 0/** does the same (it writes only the missing files,
-  never overwrites one you wrote, and refuses a recycle with no tear seed);
-  if 0/ lacks only outlets, Run does it itself, announced: write feeds and
-  tear seeds only; a missing one is refused by name.
-  Do not invent intermediate states.
+  never overwrites a file already written, and refuses a recycle with no tear seed);
+  if 0/ lacks only outlets, Run does it itself, announced: only feeds and
+  tear seeds are written by hand; a missing one is refused by name.
+  Intermediate states are generated, not authored.
 * Units run **in declared order**.  Every unit input must be an inlet, an
   output of an EARLIER unit, or a declared tear.  A loop without a declared
   tear is refused (the message prints the cycle and a valid order).
@@ -81,11 +81,11 @@ units ( { ... } { ... } );  // list of dictionaries
 
 **Values carry units**: `P 3 bar;` `T 380 K;` `T 25 degC;`
 `benzene 40 kmol/h;` `Q -250 kW;` `area 50 m2;`.  A bare number is raw SI
-(Pa, K, kmol/s, W) — legal but hard to review; always write the unit.
+(Pa, K, kmol/s, W) — legal but hard to review; the unit is always written.
 
 ## 5. Thermodynamics — `constant/thermoPhysPropDict`
 
-Decision rule (write the reason in `DESIGN.md`):
+Decision rule (its reason is recorded in `DESIGN.md`):
 
 | System | Formulation |
 |---|---|
@@ -120,26 +120,26 @@ Activity model: replace the `liquid` block with
     }
 ```
 
-Every pair Choupo holds, by model, is listed in the [`catalogue-components.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue-components.md), [`catalogue-electrolytes.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue-electrolytes.md), [`catalogue-eos.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue-eos.md), [`catalogue-henry.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue-henry.md), [`catalogue-nrtl.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue-nrtl.md), [`catalogue-uniquac.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue-uniquac.md), [`catalogue-wilson.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue-wilson.md) files that [`docs/ai/catalogue.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue.md) indexes (https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue.md): search the model's file for BOTH names before choosing a model; a record is no validity certificate for your range.
-For a pair NOT in the catalogue, in this order (pack `properties` has the fit grammar):
+Every pair Choupo holds, by model, is listed in the [`catalogue-components.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue-components.md), [`catalogue-electrolytes.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue-electrolytes.md), [`catalogue-eos.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue-eos.md), [`catalogue-henry.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue-henry.md), [`catalogue-nrtl.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue-nrtl.md), [`catalogue-uniquac.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue-uniquac.md), [`catalogue-wilson.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue-wilson.md) files that [`docs/ai/catalogue.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue.md) indexes (https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue.md): the model's file is searched for BOTH names before a model is chosen; a record is no validity certificate for a given range.
+For a pair NOT in the catalogue, the order of routes is (pack `properties` has the fit grammar):
 
-1. UNIFAC (`activityModel { model UNIFAC; }`), and SAY to the student that it
-   is an ESTIMATE from group contributions, not a measured pair.  UNIFAC REFUSES a
+1. UNIFAC (`activityModel { model UNIFAC; }`), stated to the student as an
+   ESTIMATE from group contributions, not a measured pair.  UNIFAC REFUSES a
    groupless component (N2, O2): pack *separations* §4b.
-2. Where UNIFAC is weak (azeotropes, partial miscibility), ASK the student for
-   MEASURED data from a paper he has read, write a `fitParameters` case on it
-   and let Choupo fit and validate on held-out points.
-3. NEVER write a parameter you have no data for: say "I do not know it".
+2. Where UNIFAC is weak (azeotropes, partial miscibility), the route is
+   MEASURED data from a paper the student has read, a `fitParameters` case on it,
+   and a fit validated by Choupo on held-out points.
+3. A parameter without data is not written; the answer is "not known".
    Numbers recalled from memory with a plausible citation are the failure this
    rule exists to stop.
-4. NEVER take a value from a database without a redistribution licence.
+4. A value from a database without a redistribution licence is not taken.
 
 A pair is FOUND BY NAME: the entry is `ethanol-water { }`,
 resolved through the case's own `constant/parameters/NRTL/`, then the catalogue,
-then `data/local`.  Numbers the student hands you from a paper are a RECORD IN
+then `data/local`.  Numbers the student takes from a paper are a RECORD IN
 THE CASE'S OWN FOLDER (`constant/parameters/NRTL/<i>-<j>.dat`: a `parameters`
 block, a `provenance` block naming the paper, and `variationOf <name>;
-variationReason "...";` when the catalogue holds that name), never typed into the
+variationReason "...";` when the catalogue holds that name), not typed into the
 dictionary.  Typed numbers are still read but ANNOUNCED `[unreviewed] pair`.
 
 ```
@@ -184,8 +184,8 @@ announces `kij = 0` for every pair.  A catalogued pair:
 ```
 
 Enthalpy has ONE datum (the elements at 298.15 K), so heats of reaction come
-from the components' formation data — never write a `dH_rxn` unless a pack
-tells you to.
+from the components' formation data; a `dH_rxn` is written only where a pack
+documents it.
 
 ## 6. Components
 
@@ -193,23 +193,23 @@ Names are EXACT catalogue file names: small molecules
 by formula (`N2` `O2` `H2` `CO` `CO2` `CH4` `NH3` `H2S` `Ar` `NaCl`),
 organics in camelCase (`water` `methanol` `ethanol` `acetone` `benzene`
 `toluene` `nHexane` `nHeptane` `cyclohexane` `aceticAcid` `styrene`;
-`air` exists as a pseudo-component).  Check every name in
+`air` exists as a pseudo-component).  Every name is checked in
 [`docs/ai/catalogue-components.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue-components.md) (index: https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue.md); a name that is not there makes the case refuse.
-If a compound is missing, say so in `DESIGN.md` and propose the closest
+When a compound is missing, `DESIGN.md` states it and proposes the closest
 catalogued substitute, labelled an approximation.  A solute an absorber transfers needs
 `role solute;` in a case-local component overlay (pack *separations* §4).
 
 ## 8. Running and reading the answer
 
-In the app: open the case, *Run*, read **Streams** first, then **Log**.
+In the app: open the case, *Run*; the **Streams** tab is read first, then the **Log**.
 Command line: `bin/runCase <case>`; `bin/choupo-lint <case>` validates
 without solving; `choupoSolve --restart-tears <case>` reruns a recycle case
 from its converged tears.  Every converged steady run prints and writes mass,
-element and energy balances in the LOG and under `reports/` — check they close
-before trusting a number,
-and compare each key result with the estimate in `DESIGN.md` §6.  The
-solution is written to `converged/`; never edit it — change `0/` or the
-operation block and run again.  The app's **Reports -> PFD (PDF)** prints the
+element and energy balances in the LOG and under `reports/`; the balances are
+checked to close before a number is trusted,
+and each key result is compared with the estimate in `DESIGN.md` §6.  The
+solution is written to `converged/`, which is an output and is not edited: a change goes into `0/` or the
+operation block, followed by a new run.  The app's **Reports -> PFD (PDF)** prints the
 flow diagram with its stream table; `reports { streamTable {} }` in
 `controlDict` also writes `reports/streams/streamTable.csv`.
 
@@ -310,7 +310,7 @@ Full pack: https://github.com/choupo-admin/choupo/blob/main/docs/ai/packs/heat.m
 
 ### 1. Which unit
 
-| You have | Use |
+| Given | Unit or route |
 |---|---|
 | a duty is given (kW), T_out unknown | `heater` (`Q` signed: + heats, - cools) |
 | a target T_out, vapour fraction, superheat or subcool, duty unknown | `phaseChanger` (one target; Q is the result) |
@@ -340,8 +340,8 @@ Verbatim from `tutorials/steady/heat/heatExchanger01_water_water`:
 ```
 Streams in `0/` (hot: `componentMolarFlows { water 100 kmol/h; }  T 360 K;  P 200000 Pa;`; cold likewise; the outlets `0/hotOut`, `0/coldOut` are materialised by `bin/choupo-init0`). Results: `Q`, both outlet T, effectiveness, NTU, LMTD cross-check.
 - Every component of both streams needs a liquid or gas heat capacity; a component that has none is REFUSED (a silent Cp = 0 once hid half a duty: header of `tutorials/steady/utilities/utility01_dowtherm_preheat`).
-- A side that changes phase is announced; the DUTY stays the sensible eps-NTU one, so a condenser duty from this unit is not a latent one. Use `phaseChanger` for that (witness `tutorials/steady/heat/hx02_condensing_steam`, `tutorials/steady/heat/heatExchanger03_pure_water_plateau`).
-- Declare `phase gas;` on a saturated steam supply, or the last digits of P decide which side of the curve it is on.
+- A side that changes phase is announced; the DUTY stays the sensible eps-NTU one, so a condenser duty from this unit is not a latent one. `phaseChanger` is the unit for that (witness `tutorials/steady/heat/hx02_condensing_steam`, `tutorials/steady/heat/heatExchanger03_pure_water_plateau`).
+- A saturated steam supply carries `phase gas;`; without it the last digits of P decide which side of the curve it is on.
 - Models: `model geometry;` rates a declared bundle (`operation.geometry { tubeID tubeOD tubeLength nTubes passes shellID baffleSpacing tubePitch tubePattern wallMaterial }`, optional `foulingTubeSide`, `foulingShellSide` in m2.K/W): witnesses `tutorials/steady/heat/heatExchanger02_geometry_U`, `tutorials/steady/heat/hxWorkflow1_design_from_duty` (`model design;`), `tutorials/steady/heat/hxWorkflow2_rate_designed`. `model BellDelaware;` needs `tubeStream` and a `bellDelaware { baffleCutPercent bundleShellClearance tubeBaffleClearance shellBaffleClearance sealingStripRatio baffleThickness idealBank JL JB }`; each of JL, JB (RL, RB) is a chart number or the word `auto`, never defaulted: `tutorials/steady/heat/heatExchanger04_bell_delaware_rating`, `tutorials/steady/heat/heatExchanger05_bell_delaware_auto`.
 
 ---

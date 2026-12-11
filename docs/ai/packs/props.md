@@ -2,7 +2,7 @@
 
 budget: 1600 words (~2560 tokens)
 
-Read after the brief (`docs/ai/brief.md`). Use it when the student asks for a property, a curve, a diagram or a check, not a process: "what is Z of CO2 at 100 bar", "draw the T-x-y of ethanol-water", "steam properties", "is this correlation right". Binary: `choupoProps`. Pack `properties` is the sister pack for a component or pair the catalogue LACKS (lookup, estimate, fit). Fuller keys: `docs/ai/unit-ops.md` section "choupoProps", `docs/ai/patterns.md`, `docs/ai/thermophysical-properties.md`; every operation, with its keys and the words a key takes, is in `registry-reference.md` (the props-operations files it indexes).
+Companion to the brief (`docs/ai/brief.md`). It applies when the student asks for a property, a curve, a diagram or a check, not a process: "what is Z of CO2 at 100 bar", "draw the T-x-y of ethanol-water", "steam properties", "is this correlation right". Binary: `choupoProps`. Pack `properties` is the sister pack for a component or pair the catalogue LACKS (lookup, estimate, fit). Fuller keys: `docs/ai/unit-ops.md` section "choupoProps", `docs/ai/patterns.md`, `docs/ai/thermophysical-properties.md`; every operation, with its keys and the words a key takes, is in `registry-reference.md` (the props-operations files it indexes).
 
 ## 1. The shape of a props case
 
@@ -39,7 +39,7 @@ A 1-D scan (`propertyScan1D`), a P-x-y from `tutorials/props/scan/pxy01_ethanol_
   state { composition { CO2 1.0; } }
   properties ( Z v_molar );  output { file Z_co2_grid.csv; } }
 ```
-Its `constant/thermoPhysPropDict`: `components ( CO2 ); equilibrium { formulation phiPhi; equationOfState { model PengRobinson; } }`. The property words: `T P Psat_<comp> T_bubble P_bubble y_eq_<comp> y_eqT_<comp> gamma_<comp> Cp_liquid_<comp> Hvap_<comp> Cp_ig H_ig S_ig Z v_molar H_R S_R H_real S_real viscosity thermal_conductivity diffusivity` (and the liquid forms `mu_L k_L D_L`). `Psat_`, `gamma_`, `y_eq_`, `Cp_liquid_`, `Hvap_` are per component; the rest are mixture scalars at `state.composition`. A word the package cannot compute is refused by name (a liquid Cp for a component with no `liquidHeatCapacity` record). Never answer a property from memory: run the op or say Choupo does not have it.
+Its `constant/thermoPhysPropDict`: `components ( CO2 ); equilibrium { formulation phiPhi; equationOfState { model PengRobinson; } }`. The property words: `T P Psat_<comp> T_bubble P_bubble y_eq_<comp> y_eqT_<comp> gamma_<comp> Cp_liquid_<comp> Hvap_<comp> Cp_ig H_ig S_ig Z v_molar H_R S_R H_real S_real viscosity thermal_conductivity diffusivity` (and the liquid forms `mu_L k_L D_L`). `Psat_`, `gamma_`, `y_eq_`, `Cp_liquid_`, `Hvap_` are per component; the rest are mixture scalars at `state.composition`. A word the package cannot compute is refused by name (a liquid Cp for a component with no `liquidHeatCapacity` record). A property is not answered from memory: the op is run, or Choupo does not have it.
 
 ## 3. Which operation
 
@@ -104,8 +104,8 @@ vapour, the boiling envelope and tie lines published).  Grammar and how to read 
 A CURVE FOR A VIEW IS A PUBLISHED TABLE, never a file read back. `phaseSplitScan` publishes table `scan`
 (the swept variable, `nPhases`, each phase amount, `x_<phase>_<component>`); `lleTieLines` publishes table
 `tieLines` (mass AND mole fractions of solute, carrier and extractant in raffinate and extract, and the solute's
-partition ratio `D_mass`, `D_mole`); a view names them (`op <name>; table scan; x T; y x_L1_water;`). Do not
-write an operation's CSV under `constant/reference/` to read it as a reference: references load BEFORE the
+partition ratio `D_mass`, `D_mole`); a view names them (`op <name>; table scan; x T; y x_L1_water;`). An operation's CSV is not
+written under `constant/reference/` to read it as a reference: references load BEFORE the
 operations run, so the figure would show the previous run. A `fitParameters` draws its own points and curves
 (pack `properties`, section 3).
 
@@ -125,7 +125,7 @@ The same rule as a flowsheet (brief section 5): `gammaPhi` with `NRTL` for a pol
 - Units in `from`/`to` of a `vary` carry their suffix (`250 K`, `1 bar`); a `composition` in a `vary` is `x[<comp>]`.
 - `n` is the number of nodes, not intervals; `n 21` over 0 to 1 is steps of 0.05.
 - A scan CSV has no golden of its own: pin a number with a `propertyPoint` as the case does for the P-x-y peak.
-- A property the record lacks (a viscosity of a component with no transport entry) is refused by name, naming the block to add; never fill it from memory.
+- A property the record lacks (a viscosity of a component with no transport entry) is refused by name, naming the block to add; it is never filled from memory.
 - `propertyScanTernary` needs exactly three components; `mode lle` (default) a package with two `liquidPhases`, `mode vlle` a VLLE-capable one, `mode bubbleT` neither.
 - Output files are CSV in long form; the GUI turns one into a one-click plot chip.
 - Guides: `docs/propsGuide.tex` and `docs/propsGuide-operations.tex` (one section per operation), `docs/tutorialsGuide-props.tex`; Theory Guide sections of the package chosen.

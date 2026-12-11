@@ -2,11 +2,11 @@
 
 budget: 1400 words (~2240 tokens)
 
-Read after the brief (`docs/ai/brief.md`). Binary: `choupoSolve`. Fuller keys, per unit: `docs/ai/unit-ops.md` sections "Solids separators", "Size distribution and size reduction", "Drying", "Crystallisation". A tutorial is a check, not a template; a missing key is refused by name, and the refusal usually names what to write.
+Companion to the brief (`docs/ai/brief.md`). Binary: `choupoSolve`. Fuller keys, per unit: `docs/ai/unit-ops.md` sections "Solids separators", "Size distribution and size reduction", "Drying", "Crystallisation". A tutorial is a check, not a template; a missing key is refused by name, and the refusal usually names what to write.
 
 ## 1. Which unit
 
-| You have | Use |
+| Given | Unit or route |
 |---|---|
 | dust in a gas | `cyclone` (model word), `bagFilter`, ideal split: `gasSolidSplitter` |
 | solids conveyed in a gas line | `pneumaticConveyor` |
@@ -93,7 +93,7 @@ operation { operatingTemperature 293.15 K;  volume 5.0 m3; }
 - A key typed twice (for example a density beside a record that owns it) is refused, not merged; delete the key.
 - A mill takes exactly ONE of `W_shaft` and `specificEnergy`.
 - A dryer outlet T, a cut size, a pressure drop, a crystal mean size are RESULTS; "which area for a 5 percent moisture" is a `designSpec`.
-- Measured sample data are the CASE's: copy the structure of the witness record, never take a number from memory.
+- Measured sample data are the CASE's: the structure follows the witness record, and no number is taken from memory.
 - Guides: Theory Guide `ch:crystalliser`, `ch:crystalliser-fvm`, `sec:size-grid`; the solids and drying chapters in `docs/theoryGuide.tex` and `docs/tutorialsGuide-steady.tex`.
 
 <!-- RUN: the cases named above are golden-checked by bin/runTests.

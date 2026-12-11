@@ -1,10 +1,10 @@
 # Pack: equipment sizing, costing and economics (CAPEX, OPEX, NPV)
 
-> Cut short (about 13 KB)? Ask the student to paste it (Copy button, https://www.choupo.org/llm/); never continue on the unread part.
+> A page that arrives cut short (about 13 KB) is available whole through the Copy button at https://www.choupo.org/llm/; the unread part is not inferred.
 
 budget: 3600 words (~5800 tokens)
 
-Read this pack when the design must say how BIG the equipment is, what it
+This pack applies when the design must say how BIG the equipment is, what it
 COSTS and whether the plant pays: vessels, exchangers, columns, machines;
 capital (FCI, TCI), operating cost, revenue, NPV, IRR, payback, sensitivity.
 Binary: `choupoSolve` (steady) or any case with a converged balance.  All of
@@ -41,9 +41,9 @@ Equipment design comes AFTER the balances case has run and the student has
 reported it (brief §1), in dialogue and ONE item at a time: name the options
 Choupo computes for that item, wait for the student's choice, write the choice
 with its reason (`reason "...";` or a `//` comment naming the source), let the
-run produce the size, stop.  You NEVER type the middle column:
+run produce the size.  The middle column is never typed:
 
-| Item | Choupo COMPUTES (never type) | from these CHOICES | engine route |
+| Item | Choupo COMPUTES (never typed) | from these CHOICES | engine route |
 |---|---|---|---|
 | tray column | diameter (the widest tray sets it), approach to flood and pressure drop per tray | `hydraulics { trayType sieve; traySpacing; floodFraction; }` in the unit's `operation {}`, with `diameter` LEFT OUT | design mode of the tray hydraulics; a column with no hydraulics has no diameter and its shell is refused; if a tray prints `downcomer FLOODS` (`downcomerFloodStages`), offer the student `traySpacing` up, `downcomerAreaFraction` up or `weirHeight` down as a CHOICE (separations-detail §9) |
 | column condenser, reboiler | U, LMTD, area, tube count; the film of steam condensing OUTSIDE the tubes (a thermosiphon: no `utilitySideFilm`) | `condenser { design { ... } utility <name>; pressureDesign; }` (same for `reboiler`) in the column sizer's `designRules` | the detailed design, process side read off the column; grammar in `case-layout.md` ("THE CONDENSER AND THE REBOILER CAN BE DESIGNED"); thermosiphon on a MIXTURE: warning, no correction |
@@ -60,7 +60,7 @@ Utility and material names: `catalogue.md`, last section.
 Utility levels, selection and the case-local override: `heat.md` section 6.
   A duty is always a
 result of the run.  If the student insists on a number of their own (a vendor's
-U), it is THEIR declared value with THEIR source, never yours.
+U), it is THEIR declared value with THEIR source, not a value supplied by the assistant.
 
 ## 2. `sizing { units ( ... ) }`
 
@@ -90,7 +90,7 @@ SIZER, not always the unit type.
 
 * Not sized: pumps (except `volumeRate`), valves, mixers, splitters, solid
   handling placeholders.  Say so in DESIGN.md; they are not in the capital
-  unless you quote them (§3).
+  unless the case quotes them (§3).
 * Hand estimate first: exchanger A = Q / (U x LMTD); vessel V = flow x
   residence time (+ 20-50 % margin); compare with the table printed.
 * Output: the Sizing table (size, wall, weight), `design/<unit>/<item>` (one
@@ -115,21 +115,21 @@ costing
 * Method `Turton` (the only one; `Guthrie` is refused by name): C_p from the
   size by a log-quadratic of Turton et al. Appendix A (2001 USD) x CEPCI
   ratio x EUR/USD; C_BM = C_p (B1 + B2 F_M F_P); C_TM = 1.18 C_BM.  Every
-  coefficient is printed under the table.  Prices of YOUR year: set `cepci`
+  coefficient is printed under the table.  Prices of the case's own year: `cepci` is set
   (target-year CEPCI index) yourself and cite it.
 * A size OUTSIDE the correlation's range is costed anyway and ANNOUNCED
   `[validity] ... OUTSIDE the correlation range [10, 1000] -- cost
-  EXTRAPOLATED` (a 2.9 m2 exchanger is).  Do not hide it: scale the case or
-  quote the item.
+  EXTRAPOLATED` (a 2.9 m2 exchanger is).  It is not hidden: the case is scaled or
+  the item is quoted.
 * Items with no correlation (rated machines, a building, a catalyst, trays
   without `trayMaterial`) are listed under `NOT COSTED` and the total says
   `-- INCOMPLETE` if one that SHOULD have cost failed.  A `quotes` entry
   prices them: `basis installed` is the final price (no factor), `purchased`
-  needs your `bareModuleFactor`; `kind facility` (a building) skips the
+  needs the case's `bareModuleFactor`; `kind facility` (a building) skips the
   `siteFactor` term; a `scaling { referenceSize; exponent; exponentSource; }`
   block rescales a quote (six-tenths rule).  A quote on a unit whose sizer
   REFUSED stops the run: `That refusal is the finding; a quote would hide it`.
-* Pressure vessel banks (`gasStorage`) are priced by steel mass x your
+* Pressure vessel banks (`gasStorage`) are priced by steel mass x the case's
   `steelPrice`; no price = the cost refuses by name.
 
 ## 4. `economics`
@@ -173,7 +173,7 @@ economics
   the loss -- the owner is assumed to have other taxable profit (a group);
   the run announces the credit's total and its share of the NPV whenever a
   year is a loss.  `taxOnLoss none;` is the stand-alone reading: no tax, no
-  credit, no carry-forward (not modelled).  Say which reading your NPV is.
+  credit, no carry-forward (not modelled).  The NPV states which reading it is.
 * Honest reading: only COSTED items are in the capital, so a plant with two
   items has a tiny FCI and an absurd IRR.  Warnings are checks:
   `IRR = 757 % is EXTREME ... verify the project SCALE`; `(no sign change of
@@ -332,7 +332,7 @@ economics
 }
 ```
 
-Run: `bin/choupo-init0 <case>; choupoSolve <case>` (the `ethanol`, `water`
+The run is `bin/choupo-init0 <case>; choupoSolve <case>` (the `ethanol`, `water`
 records and `steamLP`/`SS316` come from the catalogue).  Result as run: exit 0; hotFeed 363.3 K at 1.5 bar, liquid 439 and vapour 561
 kmol/h after the flash at 1.013 bar; heater A = 29.2 m2 (LMTD 64.1 K against
 steamLP at 400.3 K, U 800), 894 kg, C_p 32 394 EUR, C_BM 216 812; drum V = 5
@@ -343,7 +343,7 @@ EXTREME (>200%) ... verify the project SCALE` (the capital is two items),
 discounted payback 0.48 yr; `design/heater/shellTubeHX` and
 `design/flashDrum/vessel` written; the sensitivity table ranks
 `price.vapourProduct`, `FCI` and `labourRate` by NPV swing.
-Do not swap the drum for an `adiabaticFlash` here: on this feed (363.3 K,
+The drum is not swapped for an `adiabaticFlash` here: on this feed (363.3 K,
 1.5 bar, liquid, let down to 1.013 bar) it stalls at V/F 0.015 with an energy
 residual of 0.64 J/mol and the run stops with `ERROR: Flowsheet: unit
 'flashDrum' failed to converge` (measured; an engine limit near the bubble

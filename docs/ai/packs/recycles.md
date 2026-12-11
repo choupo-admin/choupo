@@ -2,27 +2,27 @@
 
 budget: 1850 words (~2960 tokens)
 
-Read this pack when a stream returns upstream: unconverted feed recycled, a
+This pack applies when a stream returns upstream: unconverted feed recycled, a
 vapour or liquid returned to a mixer, a purge loop.  Binary: `choupoSolve`.
 A flowsheet with NO loop needs no `solverDict`, no tear, no seed.
 
 ## 1. The rule: declared order, plus one cut per loop
 
-* Units run **in the order you declare them in `units ( ... )`**.  The engine
+* Units run **in the order declared in `units ( ... )`**.  The engine
   never re-sorts.
 * Every material input of a unit is exactly one of:
-  1. a **domain inlet** (no unit produces it; you author its `0/` file);
+  1. a **domain inlet** (no unit produces it; its `0/` file is authored);
   2. the output of an **EARLIER** unit in the list;
   3. a **declared tear**.
 * A **tear** is the one stream per loop that is read before it is produced.
   You choose it, name it in `system/solverDict`, and seed it in `0/`.
-* Which stream to tear: the one whose value you can estimate best, usually
+* Which stream to tear: the one whose value is easiest to estimate, usually
   the recycle stream entering the mixer that closes the loop.  One tear per
   independent loop.
 * Every stream has exactly ONE producer.
 * Decision: a loop exists -> `solverDict` + tear + seed.  No loop but a unit
   declared before its producer -> that is an ORDER mistake: reorder the units,
-  do not declare a tear.
+  no tear is declared.
 
 ## 2. `system/solverDict` keys
 
@@ -67,7 +67,7 @@ recycleJacobian      chain;       // Newton only; finiteDifference (default) | c
   recycleSolver word that is none of the three REFUSES, naming them.
 * The tolerance is RELATIVE (flows scaled by the tear's total flow, T and P
   by their own value).  `1e-5` is loose; `1e-8` is a good report value.
-* These keys live in `solverDict`; do not scatter them elsewhere.
+* These keys live in `solverDict`; they are not scattered elsewhere.
 
 ## 3. The tear seed: `0/<tearStream>`
 
@@ -92,7 +92,7 @@ P  8 bar;
   solvent + Henry solutes, gas = the rest) and announces it.
 * A graph stream with no `0/` file is refused before any unit runs:
   `0/ COMPLETENESS violated BEFORE the solve ... MISSING  0/recycle`.
-* Never put `vaporFraction` beside T and P on a mixture (refused).
+* `vaporFraction` beside T and P on a mixture is refused.
 
 ## 4. Refusals a newcomer meets
 
@@ -120,13 +120,13 @@ inert such as N2 or Ar, or a light impurity) can leave only through a purge.
 **Without a purge its concentration in the loop is unbounded**: each pass adds
 more, and the tear does not converge.
 
-Build the purge as a `splitter` on the recycle stream:
+The purge is built as a `splitter` on the recycle stream:
 `fractions ( 0.95 0.05 ); outputs ( recycle purge );`
 * Steady inert balance: inert fed fresh = inert leaving by purge + product.
 * A smaller purge fraction raises the inert level in the loop (larger
   equipment, lower driving force) but loses less useful material; choose it
   so the inert level stays below what the units tolerate (hand-estimate it).
-* Take the purge where the inert is most concentrated (vapour from a flash,
+* The purge is taken where the inert is most concentrated (vapour from a flash,
   not the liquid).
 
 ## 6. Non-convergence

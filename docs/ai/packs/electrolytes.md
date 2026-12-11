@@ -2,7 +2,7 @@
 
 budget: 1280 words (~2050 tokens)
 
-Read after the brief (`docs/ai/brief.md`). Two ways to meet an electrolyte: a property question (`choupoProps`, section 3) and a salt carried through a flowsheet (`choupoSolve`, section 2). Fuller grammar: `docs/ai/thermo.md` section `electrolyteGammaPhi`, `docs/ai/dict-syntax.md` (the `speciate` operation, around the HMW note). Never invent a Pitzer, eNRTL or Ksp number: pairs and constants come from the catalogue (`data/standards/parameters/Pitzer`, `data/standards/chemistry`, `data/standards/species`) or the student's cited data; "the catalogue has no pair for it" is an answer.
+Companion to the brief (`docs/ai/brief.md`). Two ways to meet an electrolyte: a property question (`choupoProps`, section 3) and a salt carried through a flowsheet (`choupoSolve`, section 2). Fuller grammar: `docs/ai/thermo.md` section `electrolyteGammaPhi`, `docs/ai/dict-syntax.md` (the `speciate` operation, around the HMW note). A Pitzer, eNRTL or Ksp number is not invented: pairs and constants come from the catalogue (`data/standards/parameters/Pitzer`, `data/standards/chemistry`, `data/standards/species`) or the student's cited data; "the catalogue has no pair for it" is an answer.
 
 ## 1. Which engine
 
@@ -14,7 +14,7 @@ Read after the brief (`docs/ai/brief.md`). Two ways to meet an electrolyte: a pr
 | salt in a mixed solvent (ethanol-water) | eNRTL mixed solvent (`enrtlMixedSolvent`, `enrtlMultiSalt`) | `tutorials/props/electrolyte/enrtl_mixed_nacl_ethanol_esteso`, `enrtl_multisalt_nacl_kcl` |
 | sour water, acid gas over an aqueous phase | Edwards-Pitzer: `tutorials/props/electrolyte/edwards02_table7_vle` | |
 
-Each Pitzer pair record has a temperature window; outside it EVERY route prints one advisory: obey it, do not quote the number as measured.
+Each Pitzer pair record has a temperature window; outside it EVERY route prints one advisory: the number is not quoted as measured.
 
 ## 2. A salt in a flowsheet: the thermo dictionary
 
@@ -66,13 +66,13 @@ aqueousProperties { activityCoefficients { model Davies; referenceBasis aqueousM
 ```
 (`model PitzerHMW;` for brines, as in `tutorials/props/electrolyte/pitzer_seawater_verify`.) The case also carries the species it uses: `constant/chemistry/<species>-formation.dat`, `constant/species`, `constant/parameters`, `constant/components` (each case is self-contained). Notes:
 - Totals can be written stoichiometrically: `analyticalTotals { Cl 0.005 mol/kg; HCO3 $C_T; } totalsBasis stoichiometric; pH solve;` (carbonate titration: `tutorials/props/electrolyte/bjerrum01_carbonate_pH`).
-- Dose to a target pH: add `titrant { Na 1; }` to a `speciate` op that has `totalsBasis stoichiometric;` and a numeric `pH` (the target). Each key is a master total one mole of titrant adds (`{ Na 1; }` caustic, `{ Cl 1; }` hydrochloric acid, `{ Na 2; HCO3 1; }` sodium carbonate). Diagnostics `dose` (mol/kg water), `eq_per_mol`, `pH` (solved on the dosed material), `pH_residual`. Optional `maximumDose 0.5 mol/kg;`. Refused: `pH solve`, `equilibrate {}`, a titrant acting the wrong way, a target not reached within the bound, a titrant with no equivalents at the target. Case: `tutorials/props/electrolyte/titrate01_acetic_to_pH`.
+- Dose to a target pH: a `titrant { Na 1; }` is added to a `speciate` op that has `totalsBasis stoichiometric;` and a numeric `pH` (the target). Each key is a master total one mole of titrant adds (`{ Na 1; }` caustic, `{ Cl 1; }` hydrochloric acid, `{ Na 2; HCO3 1; }` sodium carbonate). Diagnostics `dose` (mol/kg water), `eq_per_mol`, `pH` (solved on the dosed material), `pH_residual`. Optional `maximumDose 0.5 mol/kg;`. Refused: `pH solve`, `equilibrate {}`, a titrant acting the wrong way, a target not reached within the bound, a titrant with no equivalents at the target. Case: `tutorials/props/electrolyte/titrate01_acetic_to_pH`.
 - Dose a STREAM to a target pH (flowsheet, `choupoSolve`): `{ name dose01; type reagentDoser; in acidFeed; outputs ( adjusted ammoniaDose ); supplies ( ammoniaDose ); operation { pH 6.0; titrant { massComposition { NH3 0.005; water 0.995; } T 298.15 K; } maximumDose 0.05 kg/kg; } }`. The second outlet is the titrant stream the unit COMPUTES (it needs a `0/` seed file like any produced stream; `supplies` makes the plant balances count it as a feed). Needs a reactive package (`formulation electrolyteGammaPhi;` with an aqueous network); every titrant component other than water must carry `aqueousMapping`/`dissociatesTo`. `maximumDose` is mandatory (kg titrant solution per kg inlet). KPIs `dose_kg_h`, `dose_eq_h`, `dose_per_kg_inlet`, `eq_per_mol`, `pH_in`, `pH_out`, `pH_residual`. `T_out` INCLUDES the heat of the aqueous reactions (it is in this package's liquid enthalpy, C631) and is a KPI; the block prints the reaction term's change across the unit in kW. Refused: `pH solve;` (use a `mixer` and read `<outlet>.pH`), a non-liquid inlet, an answer that flashes, a wrong-way titrant, a bound not reached. Case: `tutorials/steady/flowsheets/doser01_acetic_ammonia_pH`.
 - Strong titrants (reactive package): `NaOH`, `KOH`, `HCl` dose through a `reagentDoser` `titrant { massComposition { KOH 0.10; water 0.90; } T 298.15 K; }` or meet an acid in a `mixer`; priced on their ions. Case: `tutorials/steady/flowsheets/doser02_acetic_koh`.
 - Heat of neutralisation: the reactive package's liquid H carries `dH_r = R T^2 dlnK/dT` (printed as `[reaction heats]`), so `T_out` rises; energy report column `aqueousReactions_kW`. Held to Parker 1965 (water, +0.94 %): `tutorials/steady/flowsheets/neutralisation01_hcl_naoh_heat`. LIMIT: the package is reactive only when a weak acid or base is listed (that case lists `aceticAcid` at zero flow).
 - The precipitation result is a CEILING (SI = 0, infinite time, no nucleation barrier), not a deposit forecast.
 - Scaling over a recovery range: `type scalingScan;` (same case); softener: `tutorials/props/electrolyte/softener_brackish`; RO scaling SI only: `scaling_ro_brackish`.
-- Weak and amphoteric families exist as records (acetic, formic, tartaric, citric, malic, lactic, carbonate, phosphate, borate, amines, laboratory buffers): `tutorials/props/electrolyte/citricAcid01_speciation`, `volatileAcids01_acetic_formic`, `goodsBuffers01_hepes_mes`, `aminoBuffers01_tris_glycine`, `borate01_felmyWeare`. Look at which species names exist in `data/standards/species/` before writing one: a name not there is refused.
+- Weak and amphoteric families exist as records (acetic, formic, tartaric, citric, malic, lactic, carbonate, phosphate, borate, amines, laboratory buffers): `tutorials/props/electrolyte/citricAcid01_speciation`, `volatileAcids01_acetic_formic`, `goodsBuffers01_hepes_mes`, `aminoBuffers01_tris_glycine`, `borate01_felmyWeare`. The species names that exist are those in `data/standards/species/`; a name not there is refused.
 - Freezing-point depression: `type freezingPoint;` (`tutorials/props/electrolyte/fpd01_nacl_freezing`); the Pitzer fit to the student's own data: `electrolyteFit` (`tutorials/props/electrolyte/electrolyteFit01_nacl`).
 - A hand-written Ksp or species record in `data/standards/` is a curation act; in a case it goes under `constant/` and is announced as an overlay (`tutorials/props/electrolyte/overlay01_nacl_ksp`).
 
@@ -82,7 +82,7 @@ aqueousProperties { activityCoefficients { model Davies; referenceBasis aqueousM
 - Writing the ions as flowsheet components in a steady case: carry the SALT, let the package dissociate it (an ion-by-ion feed to a membrane couples nothing and charges the permeate).
 - Expecting an NaCl enthalpy from the default report when the salt has no enthalpy datum: the run refuses and names it.
 - Treating `electrolyteActivity` output as VLE: it is activity only; the VLE adapter is the `electrolyteGammaPhi` package.
-- Anything above a record's temperature or molality window is an extrapolation: say so to the student.
+- Anything above a record's temperature or molality window is an extrapolation, and is reported as one.
 - Guides: Theory Guide `ch:electrolytes`, `ch:pitzer-hmw`, `ch:enrtl`, `sec:enrtl-mixed`, `sec:enrtl-multisalt`, `ch:speciation`, `ch:phase-changer` (evaporator).
 
 <!-- RUN: the cases named above are golden-checked by bin/runTests.

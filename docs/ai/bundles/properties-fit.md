@@ -17,7 +17,7 @@ Conventions of every Choupo case: the case states choices and the engine compute
 
 ## 2. The reply format
 
-A reply that carries files starts with `DESIGN.md`.  Every file as:
+A reply that carries files starts with `DESIGN.md`.  Every file is a block:
 
 ```
 === FILE: DESIGN.md ===
@@ -28,11 +28,11 @@ A reply that carries files starts with `DESIGN.md`.  Every file as:
 
 Paths relative to the case folder.  The student pastes the reply into the
 app (File, Open Case from AI answer…) or saves them as a `.zip` (File,
-Open Case from .zip…).  **Close every block with `=== END FILE ===`**: the
-app refuses an unclosed last block as cut off.  Do not wrap a block in a
+Open Case from .zip…).  In the file-block format **a block ends with the line `=== END FILE ===`**: the
+app refuses an unclosed last block as cut off.  A block is not wrapped in a
 markdown code fence.
-No prose between files; explanations go in `DESIGN.md` or in `//` comments.
-Asked for a `.zip`: `DESIGN.md` goes inside it; your message carries the
+There is no prose between files; explanations go in `DESIGN.md` or in `//` comments.
+When a `.zip` is asked for, `DESIGN.md` goes inside it and the accompanying message carries the
 decisions and the student's next step.
 
 ## 3. The case
@@ -40,7 +40,7 @@ decisions and the student's next step.
 ```
 <caseName>/
 ├── <caseName>.cho            empty marker (the app opens this)
-├── DESIGN.md                 your design (§1)
+├── DESIGN.md                 the design (§1)
 ├── system/controlDict        which binary + run label
 ├── system/flowsheetDict      TOPOLOGY ONLY: units, ports, operation keys
 ├── system/solverDict         only when there is a recycle (tear streams)
@@ -55,14 +55,14 @@ economics, clean utilities), `system/layoutDict` (plot plan, building) and
 Three rules the engine enforces (it refuses, naming the remedy):
 
 * `flowsheetDict` holds **no stream values**.  T, P, flows live in `0/`.
-* **Every stream in the graph has one file in `0/`.**  You write the
+* **Every stream in the graph has one file in `0/`.**  The files written by hand are the
   authored **inlets** and the **tear seeds**; `bin/choupo-init0 <case>`
   generates the rest by propagating from the inlets.  In the browser app,
   **File > Complete 0/** does the same (it writes only the missing files,
-  never overwrites one you wrote, and refuses a recycle with no tear seed);
-  if 0/ lacks only outlets, Run does it itself, announced: write feeds and
-  tear seeds only; a missing one is refused by name.
-  Do not invent intermediate states.
+  never overwrites a file already written, and refuses a recycle with no tear seed);
+  if 0/ lacks only outlets, Run does it itself, announced: only feeds and
+  tear seeds are written by hand; a missing one is refused by name.
+  Intermediate states are generated, not authored.
 * Units run **in declared order**.  Every unit input must be an inlet, an
   output of an EARLIER unit, or a declared tear.  A loop without a declared
   tear is refused (the message prints the cycle and a valid order).
@@ -81,11 +81,11 @@ units ( { ... } { ... } );  // list of dictionaries
 
 **Values carry units**: `P 3 bar;` `T 380 K;` `T 25 degC;`
 `benzene 40 kmol/h;` `Q -250 kW;` `area 50 m2;`.  A bare number is raw SI
-(Pa, K, kmol/s, W) — legal but hard to review; always write the unit.
+(Pa, K, kmol/s, W) — legal but hard to review; the unit is always written.
 
 ## 5. Thermodynamics — `constant/thermoPhysPropDict`
 
-Decision rule (write the reason in `DESIGN.md`):
+Decision rule (its reason is recorded in `DESIGN.md`):
 
 | System | Formulation |
 |---|---|
@@ -120,26 +120,26 @@ Activity model: replace the `liquid` block with
     }
 ```
 
-Every pair Choupo holds, by model, is listed in the [`catalogue-components.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue-components.md), [`catalogue-electrolytes.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue-electrolytes.md), [`catalogue-eos.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue-eos.md), [`catalogue-henry.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue-henry.md), [`catalogue-nrtl.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue-nrtl.md), [`catalogue-uniquac.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue-uniquac.md), [`catalogue-wilson.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue-wilson.md) files that [`docs/ai/catalogue.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue.md) indexes (https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue.md): search the model's file for BOTH names before choosing a model; a record is no validity certificate for your range.
-For a pair NOT in the catalogue, in this order (pack `properties` has the fit grammar):
+Every pair Choupo holds, by model, is listed in the [`catalogue-components.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue-components.md), [`catalogue-electrolytes.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue-electrolytes.md), [`catalogue-eos.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue-eos.md), [`catalogue-henry.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue-henry.md), [`catalogue-nrtl.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue-nrtl.md), [`catalogue-uniquac.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue-uniquac.md), [`catalogue-wilson.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue-wilson.md) files that [`docs/ai/catalogue.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue.md) indexes (https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue.md): the model's file is searched for BOTH names before a model is chosen; a record is no validity certificate for a given range.
+For a pair NOT in the catalogue, the order of routes is (pack `properties` has the fit grammar):
 
-1. UNIFAC (`activityModel { model UNIFAC; }`), and SAY to the student that it
-   is an ESTIMATE from group contributions, not a measured pair.  UNIFAC REFUSES a
+1. UNIFAC (`activityModel { model UNIFAC; }`), stated to the student as an
+   ESTIMATE from group contributions, not a measured pair.  UNIFAC REFUSES a
    groupless component (N2, O2): pack *separations* §4b.
-2. Where UNIFAC is weak (azeotropes, partial miscibility), ASK the student for
-   MEASURED data from a paper he has read, write a `fitParameters` case on it
-   and let Choupo fit and validate on held-out points.
-3. NEVER write a parameter you have no data for: say "I do not know it".
+2. Where UNIFAC is weak (azeotropes, partial miscibility), the route is
+   MEASURED data from a paper the student has read, a `fitParameters` case on it,
+   and a fit validated by Choupo on held-out points.
+3. A parameter without data is not written; the answer is "not known".
    Numbers recalled from memory with a plausible citation are the failure this
    rule exists to stop.
-4. NEVER take a value from a database without a redistribution licence.
+4. A value from a database without a redistribution licence is not taken.
 
 A pair is FOUND BY NAME: the entry is `ethanol-water { }`,
 resolved through the case's own `constant/parameters/NRTL/`, then the catalogue,
-then `data/local`.  Numbers the student hands you from a paper are a RECORD IN
+then `data/local`.  Numbers the student takes from a paper are a RECORD IN
 THE CASE'S OWN FOLDER (`constant/parameters/NRTL/<i>-<j>.dat`: a `parameters`
 block, a `provenance` block naming the paper, and `variationOf <name>;
-variationReason "...";` when the catalogue holds that name), never typed into the
+variationReason "...";` when the catalogue holds that name), not typed into the
 dictionary.  Typed numbers are still read but ANNOUNCED `[unreviewed] pair`.
 
 ```
@@ -184,8 +184,8 @@ announces `kij = 0` for every pair.  A catalogued pair:
 ```
 
 Enthalpy has ONE datum (the elements at 298.15 K), so heats of reaction come
-from the components' formation data — never write a `dH_rxn` unless a pack
-tells you to.
+from the components' formation data; a `dH_rxn` is written only where a pack
+documents it.
 
 ## 6. Components
 
@@ -193,9 +193,9 @@ Names are EXACT catalogue file names: small molecules
 by formula (`N2` `O2` `H2` `CO` `CO2` `CH4` `NH3` `H2S` `Ar` `NaCl`),
 organics in camelCase (`water` `methanol` `ethanol` `acetone` `benzene`
 `toluene` `nHexane` `nHeptane` `cyclohexane` `aceticAcid` `styrene`;
-`air` exists as a pseudo-component).  Check every name in
+`air` exists as a pseudo-component).  Every name is checked in
 [`docs/ai/catalogue-components.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue-components.md) (index: https://github.com/choupo-admin/choupo/blob/main/docs/ai/catalogue.md); a name that is not there makes the case refuse.
-If a compound is missing, say so in `DESIGN.md` and propose the closest
+When a compound is missing, `DESIGN.md` states it and proposes the closest
 catalogued substitute, labelled an approximation.  A solute an absorber transfers needs
 `role solute;` in a case-local component overlay (pack *separations* §4).
 
@@ -319,12 +319,12 @@ Full pack: https://github.com/choupo-admin/choupo/blob/main/docs/ai/packs/proper
    { name c1; type componentLookup; component ethanol; }
    ```
 2. If the student gave measured data (a table, a paper), FIT it (section 3). If the
-   data are already in the conversation, do NOT ask for them again.
+   data are already in the conversation, they are not asked for again.
 3. No data: a labelled ESTIMATE. A pair: `activityModel { model UNIFAC; }`, and say
    to the student it is an estimate from group contributions. A component:
    `estimateComponent` from its groups (patterns.md section 13), flagged an estimate.
-4. Never a number from memory, never a database value without a licence. "I do not
-   know it" is an answer.
+4. No number comes from memory and no database value is taken without a licence. "Not
+   known" is an answer.
 
 ### 2. What the student must bring
 
@@ -399,17 +399,17 @@ operations
 * Two parameters (`b_ij`, `b_ji`, with `a_ij = a_ji = 0`) are what bubble
   temperatures over a modest range identify. Freeing four makes the engine say
   `NOT individually identifiable`: read that line to the student.
-* The `acceptance` band is chosen BEFORE running, with its reason; do not tune it
-  after the verdict. Ask the student, or state your rule. Bands: `maxAAD <x> percent;`
+* The `acceptance` band is chosen BEFORE running, with its reason; it is not tuned
+  after the verdict. The student is asked, or the rule is stated. Bands: `maxAAD <x> percent;`
   (bubble points), `maxLLE <mole fraction>;` (tie lines); composite: also `maxLnD`, `maxHE`.
 
 * CHECK THE VAPOUR PRESSURES FIRST: the pair absorbs their error. The run's
   `vapour-pressure laws` lines name each source (`origin literature` = a record;
-  `predictive` = an estimate, and the VERDICT then prints CAUTION). Fix an estimate
-  (`vaporPressureFit`) before fitting.
+  `predictive` = an estimate, and the VERDICT then prints CAUTION). An estimate
+  is fixed (`vaporPressureFit`) before fitting.
 * The fit judges the bubble temperature only, never a vapour y in the data (the verdict
   says so); compare y against the fitted y-x curve.
-* Compare with the catalogue pair (`pairLookup` gives its values): a second
+* A comparison with the catalogue pair (`pairLookup` gives its values): a second
   `fitParameters` pinned there scores it on the SAME data: `initial` = the pair's value,
   `min`/`max` = it +-1e-7 for each `b_ij`, `b_ji`, with the equilibrium block carrying the same
   values. (diisopropylEther-isopropanol: held-out AAD 0.152 % catalogue, 0.070 % refitted.)
@@ -418,10 +418,10 @@ ONE CASE IS A NOTEBOOK: several operations in one `operations ( ... )` over ONE 
 the datasets; never one case per fit. A FIT SHOWS ITSELF: after Run, with no `views`
 declared, the app draws the measured points and the fitted curve per dataset (T-x-y and
 y-x for a bubble-T fit, binodal, tie lines and partition D), the residuals and the verdict.
-Open the props case in the app (File, Open Case) to see them; the CLI writes the same
-figure data under `postProcessing/<op>/` (`txy.csv`, `yx.csv`, `parity.csv`). Show them and ASK
-the student whether the fit is reasonable for its use: that decision is theirs, not
-yours. Composite fits (`judgeOnly` evidence, verdict words, proposal): patterns.md
+The props case opens in the app (File, Open Case) to show them; the CLI writes the same
+figure data under `postProcessing/<op>/` (`txy.csv`, `yx.csv`, `parity.csv`). The figures are shown and the
+student is asked whether the fit is reasonable for its use: that decision is the student's, not
+the assistant's. Composite fits (`judgeOnly` evidence, verdict words, proposal): patterns.md
 section 4.
 
 RESULT: the run prints the fitted values and a VERDICT; the fitted pair is written as a
@@ -431,7 +431,7 @@ into the project's own `binaryParameters` (the flash then announces
 `[unreviewed] pair`: that is correct, a human has not reviewed it) and keep the
 dataset citation in DESIGN.md. The engine refuses to write under `data/standards/`.
 
-The student opens the case in the app (File, Open Case from .zip) and runs it. If you could not run it, say what you expect to see.
+The student opens the case in the app (File, Open Case from .zip) and runs it. When it could not be run, the expected result is stated.
 
 ### 4. What the verdict means (one line each)
 

@@ -16,7 +16,7 @@ Conventions of every Choupo case: the case states choices and the engine compute
 
 ## 2. The reply format
 
-A reply that carries files starts with `DESIGN.md`.  Every file as:
+A reply that carries files starts with `DESIGN.md`.  Every file is a block:
 
 ```
 === FILE: DESIGN.md ===
@@ -27,11 +27,11 @@ A reply that carries files starts with `DESIGN.md`.  Every file as:
 
 Paths relative to the case folder.  The student pastes the reply into the
 app (File, Open Case from AI answer…) or saves them as a `.zip` (File,
-Open Case from .zip…).  **Close every block with `=== END FILE ===`**: the
-app refuses an unclosed last block as cut off.  Do not wrap a block in a
+Open Case from .zip…).  In the file-block format **a block ends with the line `=== END FILE ===`**: the
+app refuses an unclosed last block as cut off.  A block is not wrapped in a
 markdown code fence.
-No prose between files; explanations go in `DESIGN.md` or in `//` comments.
-Asked for a `.zip`: `DESIGN.md` goes inside it; your message carries the
+There is no prose between files; explanations go in `DESIGN.md` or in `//` comments.
+When a `.zip` is asked for, `DESIGN.md` goes inside it and the accompanying message carries the
 decisions and the student's next step.
 
 ## 3. The case
@@ -39,7 +39,7 @@ decisions and the student's next step.
 ```
 <caseName>/
 ├── <caseName>.cho            empty marker (the app opens this)
-├── DESIGN.md                 your design (§1)
+├── DESIGN.md                 the design (§1)
 ├── system/controlDict        which binary + run label
 ├── system/flowsheetDict      TOPOLOGY ONLY: units, ports, operation keys
 ├── system/solverDict         only when there is a recycle (tear streams)
@@ -54,14 +54,14 @@ economics, clean utilities), `system/layoutDict` (plot plan, building) and
 Three rules the engine enforces (it refuses, naming the remedy):
 
 * `flowsheetDict` holds **no stream values**.  T, P, flows live in `0/`.
-* **Every stream in the graph has one file in `0/`.**  You write the
+* **Every stream in the graph has one file in `0/`.**  The files written by hand are the
   authored **inlets** and the **tear seeds**; `bin/choupo-init0 <case>`
   generates the rest by propagating from the inlets.  In the browser app,
   **File > Complete 0/** does the same (it writes only the missing files,
-  never overwrites one you wrote, and refuses a recycle with no tear seed);
-  if 0/ lacks only outlets, Run does it itself, announced: write feeds and
-  tear seeds only; a missing one is refused by name.
-  Do not invent intermediate states.
+  never overwrites a file already written, and refuses a recycle with no tear seed);
+  if 0/ lacks only outlets, Run does it itself, announced: only feeds and
+  tear seeds are written by hand; a missing one is refused by name.
+  Intermediate states are generated, not authored.
 * Units run **in declared order**.  Every unit input must be an inlet, an
   output of an EARLIER unit, or a declared tear.  A loop without a declared
   tear is refused (the message prints the cycle and a valid order).
@@ -334,9 +334,9 @@ Equipment design comes AFTER the balances case has run and the student has
 reported it (brief §1), in dialogue and ONE item at a time: name the options
 Choupo computes for that item, wait for the student's choice, write the choice
 with its reason (`reason "...";` or a `//` comment naming the source), let the
-run produce the size, stop.  You NEVER type the middle column:
+run produce the size.  The middle column is never typed:
 
-| Item | Choupo COMPUTES (never type) | from these CHOICES | engine route |
+| Item | Choupo COMPUTES (never typed) | from these CHOICES | engine route |
 |---|---|---|---|
 | tray column | diameter (the widest tray sets it), approach to flood and pressure drop per tray | `hydraulics { trayType sieve; traySpacing; floodFraction; }` in the unit's `operation {}`, with `diameter` LEFT OUT | design mode of the tray hydraulics; a column with no hydraulics has no diameter and its shell is refused; if a tray prints `downcomer FLOODS` (`downcomerFloodStages`), offer the student `traySpacing` up, `downcomerAreaFraction` up or `weirHeight` down as a CHOICE (separations-detail §9) |
 | column condenser, reboiler | U, LMTD, area, tube count; the film of steam condensing OUTSIDE the tubes (a thermosiphon: no `utilitySideFilm`) | `condenser { design { ... } utility <name>; pressureDesign; }` (same for `reboiler`) in the column sizer's `designRules` | the detailed design, process side read off the column; grammar in [`case-layout.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/case-layout.md) ("THE CONDENSER AND THE REBOILER CAN BE DESIGNED"); thermosiphon on a MIXTURE: warning, no correction |
@@ -353,7 +353,7 @@ Utility and material names: [`catalogue.md`](https://github.com/choupo-admin/cho
 Utility levels, selection and the case-local override: `heat.md` section 6.
   A duty is always a
 result of the run.  If the student insists on a number of their own (a vendor's
-U), it is THEIR declared value with THEIR source, never yours.
+U), it is THEIR declared value with THEIR source, not a value supplied by the assistant.
 
 ### 2. `sizing { units ( ... ) }`
 
@@ -383,7 +383,7 @@ SIZER, not always the unit type.
 
 * Not sized: pumps (except `volumeRate`), valves, mixers, splitters, solid
   handling placeholders.  Say so in DESIGN.md; they are not in the capital
-  unless you quote them (§3).
+  unless the case quotes them (§3).
 * Hand estimate first: exchanger A = Q / (U x LMTD); vessel V = flow x
   residence time (+ 20-50 % margin); compare with the table printed.
 * Output: the Sizing table (size, wall, weight), `design/<unit>/<item>` (one
@@ -408,21 +408,21 @@ costing
 * Method `Turton` (the only one; `Guthrie` is refused by name): C_p from the
   size by a log-quadratic of Turton et al. Appendix A (2001 USD) x CEPCI
   ratio x EUR/USD; C_BM = C_p (B1 + B2 F_M F_P); C_TM = 1.18 C_BM.  Every
-  coefficient is printed under the table.  Prices of YOUR year: set `cepci`
+  coefficient is printed under the table.  Prices of the case's own year: `cepci` is set
   (target-year CEPCI index) yourself and cite it.
 * A size OUTSIDE the correlation's range is costed anyway and ANNOUNCED
   `[validity] ... OUTSIDE the correlation range [10, 1000] -- cost
-  EXTRAPOLATED` (a 2.9 m2 exchanger is).  Do not hide it: scale the case or
-  quote the item.
+  EXTRAPOLATED` (a 2.9 m2 exchanger is).  It is not hidden: the case is scaled or
+  the item is quoted.
 * Items with no correlation (rated machines, a building, a catalyst, trays
   without `trayMaterial`) are listed under `NOT COSTED` and the total says
   `-- INCOMPLETE` if one that SHOULD have cost failed.  A `quotes` entry
   prices them: `basis installed` is the final price (no factor), `purchased`
-  needs your `bareModuleFactor`; `kind facility` (a building) skips the
+  needs the case's `bareModuleFactor`; `kind facility` (a building) skips the
   `siteFactor` term; a `scaling { referenceSize; exponent; exponentSource; }`
   block rescales a quote (six-tenths rule).  A quote on a unit whose sizer
   REFUSED stops the run: `That refusal is the finding; a quote would hide it`.
-* Pressure vessel banks (`gasStorage`) are priced by steel mass x your
+* Pressure vessel banks (`gasStorage`) are priced by steel mass x the case's
   `steelPrice`; no price = the cost refuses by name.
 
 ### 4. `economics`
@@ -466,7 +466,7 @@ economics
   the loss -- the owner is assumed to have other taxable profit (a group);
   the run announces the credit's total and its share of the NPV whenever a
   year is a loss.  `taxOnLoss none;` is the stand-alone reading: no tax, no
-  credit, no carry-forward (not modelled).  Say which reading your NPV is.
+  credit, no carry-forward (not modelled).  The NPV states which reading it is.
 * Honest reading: only COSTED items are in the capital, so a plant with two
   items has a tiny FCI and an absurd IRR.  Warnings are checks:
   `IRR = 757 % is EXTREME ... verify the project SCALE`; `(no sign change of

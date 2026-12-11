@@ -1,14 +1,13 @@
 # Pack: properties -- a component or a binary pair Choupo does not have
 
-budget: 1700 words (~2700 tokens)
-
-Read this pack when the design needs a component, a binary pair or a vapour
-pressure that the catalogue lacks, or when the student gives you measured
+budget: 1720 words (~2752 tokens)
+This pack applies when the design needs a component, a binary pair or a vapour
+pressure that the catalogue lacks, or when the student supplies measured
 data. Choupo's catalogue is SMALL ON PURPOSE: each record is a number somebody
 measured and checked, with its source. Most pairs are missing and that is
 normal. Binary: `choupoProps` (a case with `application choupoProps;` and
-`system/propsDict`). The regression is done by Choupo's engine, never by you:
-you only PREPARE the case. Grammar sources: `docs/ai/patterns.md` section 4 (fit)
+`system/propsDict`). The regression is done by Choupo's engine, not by the assistant,
+which only PREPARES the case. Grammar sources: `docs/ai/patterns.md` section 4 (fit)
 and section 13 (estimate); worked case `tutorials/props/curation/curate04_nrtl_methanol_water`.
 
 ## 1. The order, always
@@ -22,12 +21,12 @@ and section 13 (estimate); worked case `tutorials/props/curation/curate04_nrtl_m
    { name c1; type componentLookup; component ethanol; }
    ```
 2. If the student gave measured data (a table, a paper), FIT it (section 3). If the
-   data are already in the conversation, do NOT ask for them again.
+   data are already in the conversation, they are not asked for again.
 3. No data: a labelled ESTIMATE. A pair: `activityModel { model UNIFAC; }`, and say
    to the student it is an estimate from group contributions. A component:
    `estimateComponent` from its groups (patterns.md section 13), flagged an estimate.
-4. Never a number from memory, never a database value without a licence. "I do not
-   know it" is an answer.
+4. No number comes from memory and no database value is taken without a licence. "Not
+   known" is an answer.
 
 ## 2. What the student must bring
 
@@ -102,17 +101,17 @@ operations
 * Two parameters (`b_ij`, `b_ji`, with `a_ij = a_ji = 0`) are what bubble
   temperatures over a modest range identify. Freeing four makes the engine say
   `NOT individually identifiable`: read that line to the student.
-* The `acceptance` band is chosen BEFORE running, with its reason; do not tune it
-  after the verdict. Ask the student, or state your rule. Bands: `maxAAD <x> percent;`
+* The `acceptance` band is chosen BEFORE running, with its reason; it is not tuned
+  after the verdict. The student is asked, or the rule is stated. Bands: `maxAAD <x> percent;`
   (bubble points), `maxLLE <mole fraction>;` (tie lines); composite: also `maxLnD`, `maxHE`.
 
 * CHECK THE VAPOUR PRESSURES FIRST: the pair absorbs their error. The run's
   `vapour-pressure laws` lines name each source (`origin literature` = a record;
-  `predictive` = an estimate, and the VERDICT then prints CAUTION). Fix an estimate
-  (`vaporPressureFit`) before fitting.
+  `predictive` = an estimate, and the VERDICT then prints CAUTION). An estimate
+  is fixed (`vaporPressureFit`) before fitting.
 * The fit judges the bubble temperature only, never a vapour y in the data (the verdict
   says so); compare y against the fitted y-x curve.
-* Compare with the catalogue pair (`pairLookup` gives its values): a second
+* A comparison with the catalogue pair (`pairLookup` gives its values): a second
   `fitParameters` pinned there scores it on the SAME data: `initial` = the pair's value,
   `min`/`max` = it +-1e-7 for each `b_ij`, `b_ji`, with the equilibrium block carrying the same
   values. (diisopropylEther-isopropanol: held-out AAD 0.152 % catalogue, 0.070 % refitted.)
@@ -121,10 +120,10 @@ ONE CASE IS A NOTEBOOK: several operations in one `operations ( ... )` over ONE 
 the datasets; never one case per fit. A FIT SHOWS ITSELF: after Run, with no `views`
 declared, the app draws the measured points and the fitted curve per dataset (T-x-y and
 y-x for a bubble-T fit, binodal, tie lines and partition D), the residuals and the verdict.
-Open the props case in the app (File, Open Case) to see them; the CLI writes the same
-figure data under `postProcessing/<op>/` (`txy.csv`, `yx.csv`, `parity.csv`). Show them and ASK
-the student whether the fit is reasonable for its use: that decision is theirs, not
-yours. Composite fits (`judgeOnly` evidence, verdict words, proposal): patterns.md
+The props case opens in the app (File, Open Case) to show them; the CLI writes the same
+figure data under `postProcessing/<op>/` (`txy.csv`, `yx.csv`, `parity.csv`). The figures are shown and the
+student is asked whether the fit is reasonable for its use: that decision is the student's, not
+the assistant's. Composite fits (`judgeOnly` evidence, verdict words, proposal): patterns.md
 section 4.
 
 RESULT: the run prints the fitted values and a VERDICT; the fitted pair is written as a
@@ -134,7 +133,7 @@ into the project's own `binaryParameters` (the flash then announces
 `[unreviewed] pair`: that is correct, a human has not reviewed it) and keep the
 dataset citation in DESIGN.md. The engine refuses to write under `data/standards/`.
 
-The student opens the case in the app (File, Open Case from .zip) and runs it. If you could not run it, say what you expect to see.
+The student opens the case in the app (File, Open Case from .zip) and runs it. When it could not be run, the expected result is stated.
 
 ## 4. What the verdict means (one line each)
 
@@ -159,11 +158,11 @@ The student opens the case in the app (File, Open Case from .zip) and runs it. I
   (`tutorials/props/thermo/stability02_water_ethanol_benzene`).
 * THE PHASE-SPLIT WARNING. A pair can validate on bubble temperatures and still
   predict TWO liquids. Then a VLE flash REFUSES. That is the model telling the truth
-  about the pair, not a failure: say so to the student. Check stability with a
+  about the pair, not a failure, and it is reported to the student. Stability is checked with a
   phase-split scan (`type phaseSplitScan;`, example
   `tutorials/props/thermo/phaseSplit01_freeze_water_ethanol`) or an LLE flash, and
   if the system is partially miscible, ask for LLE data (tie lines) and fit with
-  `kind T_bubble+LLE` (the fit frees only the keys listed under `parameters ( { path ...; } )`: `alpha` stays at its typed value unless you list `...alpha` too, so say which you freed; patterns.md section 4; witness
+  `kind T_bubble+LLE` (the fit frees only the keys listed under `parameters ( { path ...; } )`: `alpha` stays at its typed value unless `...alpha` is listed too, and the freed keys are stated; patterns.md section 4; witness
   `tutorials/props/curation/curate13_synthetic_lle_butanol_water`).
   When the temperature dependence of an NRTL pair matters (heat duties, H^E), the bubble
   temperatures leave it non-identifiable: add measured heats of mixing with
