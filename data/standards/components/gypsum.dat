@@ -9,6 +9,25 @@ formula "CaSO4:2H2O";
 
 solidPhases
 {
+    // Appelo (2015) set: use WITH pairs/Pitzer Ca-SO4 (beta0 0, beta1 3.546,
+    // beta2 -59.3, Cphi 0.114, alpha 1.4 / 12; complete dissociation, no CaSO4aq).
+    // A solubility constant is only valid with the activity coefficients it was
+    // fitted with: `gypsum` below (-4.55) is the constant of an ION-PAIRING
+    // database, where part of the dissolved calcium sulfate is the neutral pair,
+    // and on the Pitzer set it overstates the solubility (0.0165 against
+    // 0.0153 mol/kg in pure water at 25 C, as computed by this engine).
+    // Appl. Geochem. 55 (2015) 62-71, Table 2: log K = 82.381 - 3804.5/T
+    // - 29.9952 log10 T, which is -4.6006 at 298.15 K; dH = ln10 R (3804.5
+    // - 29.9952 T / ln10) = -1.52 kJ/mol at 298.15 K.  For comparison, the
+    // standard chemical potentials of Harvie, Moller & Weare, Geochim.
+    // Cosmochim. Acta 48 (1984) 723, Table 4 (gypsum -725.56, Ca -223.30,
+    // SO4 -300.386, H2O -95.6635, in RT) give -4.581 with THEIR Ca-SO4
+    // coefficients, which are not the ones this catalogue carries.
+    gypsumAppelo2015
+    {
+        dissolutionReaction { masters ( { ion Ca; nu 1; } { ion SO4; nu 1; } ); nuWater 2; }
+        equilibrium { logK25 -4.6006; dH -1520; analytic ( 82.381 0 -3804.5 -29.9952 ); source "Appelo, Appl. Geochem. 55 (2015) 62-71, Table 2 (Pitzer database; fitted to Block & Waters 1968, Marshall & Slusher 1966 and others listed there)"; }
+    }
     gypsum
     {
         dissolutionReaction { masters ( { ion Ca; nu 1; } { ion SO4; nu 1; } ); nuWater 2; }

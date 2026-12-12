@@ -21,7 +21,7 @@ propertyManifest
     sealed             true;
     sealSchema         computational;
     catalogueRelease   Choupo-2608;
-    importedAt         "2026-11-16";
+    importedAt         "2026-12-12";
     importerVersion    "3";
     records
     {
@@ -204,10 +204,10 @@ propertyManifest
         "components/gypsum.dat"
         {
             type          imported;
-            sha256        "6452537e8c435a758d1d5ae7913fe869eef64527b71826eef0dbf69189d193f5";
-            computationalSha256 "0ab689d0a5f870db378bc3285dca2215b977019d9f8237635ad812e124d4b408";
+            sha256        "ddfc897dfc06da3af8cc315f7964d15cf55a31897e2fcdffe388923cb1351057";
+            computationalSha256 "799ab85c25aef86c1c8b2d4221680c8e2ef5856278c92ac8df94689fdd9d4e4b";
             origin        "data/standards/components/gypsum.dat";
-            originSha256  "dc147bb715542de7fb79e2eaa97cd9cc7ac9c437412fe3e11331d4240e480f2f";
+            originSha256  "e517985ffe3be9ecb18c12516b394ae33e6d738e4926a354caef6a6346ac3289";
             release       Choupo-2608;
         }
         "components/hexahydrite.dat"
@@ -330,10 +330,10 @@ propertyManifest
         "components/water.dat"
         {
             type          imported;
-            sha256        "56220bafede894a8649462007f5e25f4e149de154bc9aedbe309e1ecb992f9ea";
-            computationalSha256 "0c14ffa6a273bc846da0fddef026a0fe60b7f15d98ba4ed709ea372ff9f00328";
+            sha256        "25bf69009cfd888ce942836e328576a99992e2b610d0aac6a57f9a9f0ed46b5f";
+            computationalSha256 "fd30a5f6ea814eca35b2371056809686673359b371cb9bc428755012f1d18dea";
             origin        "data/standards/components/water.dat";
-            originSha256  "56220bafede894a8649462007f5e25f4e149de154bc9aedbe309e1ecb992f9ea";
+            originSha256  "9f6221937f57e9f2846297c2594d81343cf9c438cb94eb17358642b2cdc0add9";
             release       Choupo-2608;
         }
         "parameters/Helmholtz/IAPWS95.dat"
@@ -402,10 +402,10 @@ propertyManifest
         "parameters/Pitzer/pairs/Ca-HSO4.dat"
         {
             type          imported;
-            sha256        "1bb28e8284ca5561cce886792a5852208dc5410bd61ff2dd5ab7294adb96c737";
-            computationalSha256 "1829cd741be8305ab1797616aaa79e7736e44943b18d771eb492cb33bf17464e";
+            sha256        "6b6a8d46b2c990468d025aa12f797c3b5a0a44460917a88ff24c9cd42cd3946a";
+            computationalSha256 "d1bb85d9a9cc3af11b8caa856a19dbc63ec4d3985faed62773285983b9b01a3d";
             origin        "data/standards/parameters/Pitzer/pairs/Ca-HSO4.dat";
-            originSha256  "cacb1e9b6dc2921a9f1b119746646078b22884ab0b2365cf0ff34cd35df271aa";
+            originSha256  "76cd1ed45ef740d40b119d0542c477232d72dff30afbca3cb0d37031e65560d5";
             release       Choupo-2608;
         }
         "parameters/Pitzer/pairs/Ca-OH.dat"
@@ -420,10 +420,10 @@ propertyManifest
         "parameters/Pitzer/pairs/Ca-SO4.dat"
         {
             type          imported;
-            sha256        "3b97712eb60c1878c161a73706cffe252d73b7dfffee76df81160cce5899ded9";
-            computationalSha256 "615320e7bdd8b15a4c0aa5a9b4b327a3bbe26053e01806c48023820b02aff438";
+            sha256        "eb7abce3c39c860eda71112fbee54d497d73f85f7908751a4675b0804cb7c806";
+            computationalSha256 "27913fc816a5fc7e296f06ed2679826bdc67b495ba05955ff75d1a6c0e3a5168";
             origin        "data/standards/parameters/Pitzer/pairs/Ca-SO4.dat";
-            originSha256  "c8d1f146cb83fc662de81a2da0cafa2122f3ba51a94d60753afa2af8119353d2";
+            originSha256  "8f6bc1ea18afb55e584903ad1c252eece0783aa38086a8da3d73e965b239b410";
             release       Choupo-2608;
         }
         "parameters/Pitzer/pairs/CaBOH4-Cl.dat"
@@ -438,10 +438,10 @@ propertyManifest
         "parameters/Pitzer/pairs/H-Cl.dat"
         {
             type          imported;
-            sha256        "d78a3507c0c79be25f0449a8f6beafc49cb37b064cc0bfe0ea26d37a0c89f16e";
-            computationalSha256 "0ffb7b1f76cd201d5e1fa56dee83074e259939f6826ce1e3362f1b2d23d94c1a";
+            sha256        "1d815776b7033ec3af403ac65e690c0afcb24790807d46576288fb32847aab29";
+            computationalSha256 "55039d36e5770424a555cef5e88092d502116f6a4798d183bc51ffc2888fd6c8";
             origin        "data/standards/parameters/Pitzer/pairs/H-Cl.dat";
-            originSha256  "7efd2ad158164cc37e426409e5bd24e65787f2434e8a491edb91133c150e0e4d";
+            originSha256  "1832da9d9e97be2d7b32967dc64fa99bced823537514d2929453480ae29942fa";
             release       Choupo-2608;
         }
         "parameters/Pitzer/pairs/H-HSO4.dat"
@@ -456,10 +456,10 @@ propertyManifest
         "parameters/Pitzer/pairs/H-SO4.dat"
         {
             type          imported;
-            sha256        "53e28aaaa8117f39d2053016bc2e0988bd48b91cf2d5c99ac028695c1aa2979c";
-            computationalSha256 "f3c0bbc0e3ccd8a2a2f775bdaa544a1106b7aa15914b9b5e99fe371f300628e7";
+            sha256        "d38efe8908e63afcdc60dacc429185f00aa70e7fd3276abdd6df120c6ca5fe13";
+            computationalSha256 "31b980ca4e4996192eb3de8cbd3ed84030872e4c0bf51dce5b6a69b162027deb";
             origin        "data/standards/parameters/Pitzer/pairs/H-SO4.dat";
-            originSha256  "fc0a60d07bb033f604d2ea3920feb2d56f4f8e8b226b1e5ff1577d25864236da";
+            originSha256  "3711b31235dc9529928808fdf4c8c4845436de1ef6a992dd61b76ed4b3765f06";
             release       Choupo-2608;
         }
         "parameters/Pitzer/pairs/K-B3O3OH4.dat"
@@ -519,10 +519,10 @@ propertyManifest
         "parameters/Pitzer/pairs/K-SO4.dat"
         {
             type          imported;
-            sha256        "f0b628fa098ddc88911b9c2ce127196e3611dac23337cdc1bda2ee2333738206";
-            computationalSha256 "77bcd361ee07793ddb47d5bf21660ec708f735c0b7d9628bff0a34f1e03695af";
+            sha256        "3f6598f38f131cde458649bcbba02dde85d349852e2f14ea59d5290d00a07ceb";
+            computationalSha256 "596370f4b46199d314f58a9a54297154e9288b2c62b7235f00692c4a97f4fa74";
             origin        "data/standards/parameters/Pitzer/pairs/K-SO4.dat";
-            originSha256  "80aa51b63b980edc00a008cddb3e84e60d836352e181ca9d4b25f8ec30821289";
+            originSha256  "1b1fe05c59ea67217351a42be5b99c190711b7ee66837206d48bfffb1efa72af";
             release       Choupo-2608;
         }
         "parameters/Pitzer/pairs/Mg-Cl.dat"
@@ -546,10 +546,10 @@ propertyManifest
         "parameters/Pitzer/pairs/Mg-SO4.dat"
         {
             type          imported;
-            sha256        "465006a0c54fbef43f486949eb60c9f07104f43b1362b0321b1591e26bd3f7d3";
-            computationalSha256 "6eaeec180e9eb77de8b3e7daecef13d47ba25c1326a3fc3125920055f0858f6e";
+            sha256        "7e83676365adbe799e680502cd160222be30f68bf3771d2229dfc736f3728bb3";
+            computationalSha256 "54e8a691ee4935dd565e3a3a7732132cf355c7afdb0274f564a2886e5075b0b4";
             origin        "data/standards/parameters/Pitzer/pairs/Mg-SO4.dat";
-            originSha256  "1a09635de07c6414825d9e9695f1897804262678a9a47904b2952c5f1162bd84";
+            originSha256  "2e08861a9b70ff088a6714e2974ae9a8d0bd1cc65b8c36e42beb9b3bbcc6a6eb";
             release       Choupo-2608;
         }
         "parameters/Pitzer/pairs/MgBOH4-Cl.dat"
@@ -618,10 +618,10 @@ propertyManifest
         "parameters/Pitzer/pairs/Na-SO4.dat"
         {
             type          imported;
-            sha256        "dbbffb1933b3c7da32e189bdb402a1989c6b694c85128b9f67973a70656174f3";
-            computationalSha256 "aa87a2972ce0107e650750382e7a50b9a50839efdc01613e40dab9fd034f322e";
+            sha256        "4606ef164af4de3359e02312a1bf56db4686213035dd243d0ff3a615f3858380";
+            computationalSha256 "063c4ccbd4880f0e525c6e69f6df216d0f21f81bf4039779ff580255b20d42a9";
             origin        "data/standards/parameters/Pitzer/pairs/Na-SO4.dat";
-            originSha256  "be19c5f45539bd4a4244b5d5b661810ae53df7d8af780110caeb8925b1f0390a";
+            originSha256  "44928a2fa32185d0fe352365f09e940c324a3dd6a39964084373534b8ffb3bf8";
             release       Choupo-2608;
         }
         "parameters/Pitzer/psi/B3O3OH4-Cl-Na.dat"
