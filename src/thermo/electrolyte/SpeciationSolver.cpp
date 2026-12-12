@@ -1805,9 +1805,28 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
         //  undamped.
         double Ipp     = std::numeric_limits<double>::quiet_NaN();
         double lambdaI = 1.0;
+        //  ANDERSON MIXING OF THE FREEZE STATE (C667 S0; see the tail of the
+        //  loop).  The pass is a map u -> G(u) on the state the activity
+        //  freeze reads, u = (ln m of the unknowns, n_p, the complexes'
+        //  molalities, m_H, I, a_w).  The history below is kept from the
+        //  first pass and READ only once the acceleration engages, so a
+        //  sequence that plain substitution carries to the tolerance is
+        //  untouched, bit for bit.
+        constexpr std::size_t aaDepth = 3;
+        bool   aaOn  = false;
+        double resPrev = std::numeric_limits<double>::quiet_NaN();
+        std::vector<std::vector<double>> aaG, aaR;      // G(u_k), r_k = G(u_k) - u_k
+        auto packState = [&](double Ix, double awx)
+        {
+            std::vector<double> u(xa);
+            for (const auto& a : act) u.push_back(a.m);
+            u.push_back(m_H); u.push_back(Ix); u.push_back(awx);
+            return u;
+        };
         for (int g = 0; g < maxGamma && !converged; ++g)
         {
             out.gammaIters = g + 1;
+            const std::vector<double> uIn = packState(I, aw);
             // aqueous gammas (and the phi = 1 water activity) frozen for this pass
             // -- ONE evaluate() over the whole pass composition (current xa).
             const ActivityResult ar =
@@ -2128,7 +2147,13 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
             //  is ANNOUNCED, per the no-silent-crutch doctrine, and the
             //  converged answer is the same fixed point the undamped map
             //  defines -- at convergence Inew == I and the damping is inert.
-            if (!converged && g >= 2
+            //  (This guard damps I and a_w only, which is the whole freeze
+            //  state of a charge-only model and a small part of a per-ion
+            //  one: on Pitzer the gammas follow the COMPOSITION, so the guard
+            //  is left to the charge-only models and the per-ion ones take
+            //  the Anderson mixing below.  C667 S0.)
+            const bool perIon = bool(ar.gammaNamed);
+            if (!converged && !perIon && g >= 2
                 && std::fabs(Inew - Ipp) < 0.1 * std::fabs(Inew - I))
             {
                 lambdaI = std::max(0.5 * lambdaI, 1.0 / 64.0);
@@ -2140,9 +2165,150 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
                                  " substitution engaged (lambda = "
                               << lambdaI << ")\n";
             }
-            Ipp = I;
-            I  += lambdaI * (Inew - I);
-            aw += lambdaI * (awNew - aw);
+            //  ANDERSON MIXING (C667 S0).  With a solid on its SI = 0 row the
+            //  pass map is steep: the row fixes the ion ACTIVITY product, so
+            //  the molalities answer the frozen gammas one for one, and the
+            //  map's slope is -(d ln gamma+- / d ln m) corrected by the water
+            //  term.  Measured at 25 C on Pitzer: halite -0.80 (the sequence
+            //  alternates and CONTRACTS, 6.0844 mol/kg, but needs ~100 passes
+            //  for 1e-9 and the loop has 60); bischofite about -4 (it leaves
+            //  for infinity in five passes).  Sylvite, -0.5, converged.  The
+            //  period-2 guard above sees neither: it waits for an amplitude
+            //  that no longer changes.
+            //
+            //  The remedy keeps the map and changes only the NEXT POINT at
+            //  which it is evaluated: Anderson's mixing over the last few
+            //  passes (Anderson 1965; Walker & Ni 2011), u+ = G_k - dG gamma
+            //  with gamma the least-squares solution of dR gamma = r_k.  On a
+            //  one-mode sequence depth 1 is the secant (Wegstein) step and is
+            //  exact for a linear map of any slope but 1.  It ENGAGES only
+            //  when plain substitution is measured not to reach the tolerance
+            //  in the passes left (the residual grows, or its contraction
+            //  factor projects past the pass limit), so a state that
+            //  converged before is solved as before.  EXACT: the test above is
+            //  the undamped |G(u) - u| on I and a_w, so what is accepted is a
+            //  fixed point of the unmodified map to the same tolerance; the
+            //  mixing chooses where to look, never what counts as an answer.
+            //  Announced (no silent crutch).
+            const double resNow = std::fabs(Inew - I);
+            std::vector<double> gOut = packState(Inew, awNew);
+            {
+                std::vector<double> r(gOut.size());
+                for (std::size_t i = 0; i < r.size(); ++i) r[i] = gOut[i] - uIn[i];
+                aaG.push_back(std::move(gOut)); aaR.push_back(std::move(r));
+                if (aaG.size() > aaDepth + 1)
+                { aaG.erase(aaG.begin()); aaR.erase(aaR.begin()); }
+            }
+            //  Only while the residual stands three decades above the
+            //  tolerance: a residual at round-off level has no contraction
+            //  factor to measure, and a sequence that is arriving is left to
+            //  arrive as it always did.
+            if (!converged && perIon && !aaOn && g >= 1
+                && resNow > 1.0e-6 * std::max(1.0, std::fabs(Inew))
+                && std::isfinite(resNow) && std::isfinite(resPrev) && resPrev > 0.0)
+            {
+                const double rho = resNow / resPrev;
+                const double tolI = 1.0e-12 + 1.0e-9 * std::fabs(Inew);
+                double need = 0.0;                    // passes plain substitution still needs
+                if (rho >= 1.0) need = std::numeric_limits<double>::infinity();
+                else if (rho > 0.0)
+                {
+                    //  both tests of the loop must be reached: I to 1e-9
+                    //  relative and a_w to 1e-12 (the tighter one in brine)
+                    const double resAw = std::fabs(awNew - aw);
+                    if (resNow > tolI)
+                        need = std::log(tolI / resNow) / std::log(rho);
+                    if (resAw > 1.0e-12)
+                        need = std::max(need, std::log(1.0e-12 / resAw) / std::log(rho));
+                }
+                if (need > double(maxGamma - 1 - g))
+                {
+                    aaOn = true;
+                    if (verbosity >= 2)
+                        std::cout << "    [accel] ionic-strength fixed point: plain"
+                                     " substitution " << (rho >= 1.0
+                                        ? "grows" : "contracts") << " by a factor "
+                                  << std::setprecision(3) << rho << " per pass"
+                                     " and cannot reach the tolerance in the "
+                                  << maxGamma << " passes allowed: Anderson mixing"
+                                     " (depth " << aaDepth << ") engaged.  The"
+                                     " accepted state passes the same undamped"
+                                     " test.\n";
+                }
+            }
+            resPrev = resNow;
+            bool mixed = false;
+            if (!converged && aaOn && aaG.size() >= 2)
+            {
+                //  least squares  min | r_k - dR gamma |  by the normal
+                //  equations (at most aaDepth unknowns), deepest history
+                //  first; a singular or non-finite system drops one column.
+                const std::size_t k = aaG.size() - 1, nu = aaG[k].size();
+                for (std::size_t m = k; m >= 1 && !mixed; --m)
+                {
+                    std::vector<double> A(m * m, 0.0), rhs(m, 0.0);
+                    for (std::size_t a = 0; a < m; ++a)
+                        for (std::size_t i = 0; i < nu; ++i)
+                        {
+                            const double da = aaR[k - a][i] - aaR[k - a - 1][i];
+                            rhs[a] += da * aaR[k][i];
+                            for (std::size_t b = 0; b < m; ++b)
+                                A[a * m + b] += da * (aaR[k - b][i] - aaR[k - b - 1][i]);
+                        }
+                    std::vector<double> gam(rhs);
+                    bool ok = true;
+                    for (std::size_t c = 0; c < m && ok; ++c)      // Gauss, partial pivot
+                    {
+                        std::size_t piv = c;
+                        for (std::size_t q = c + 1; q < m; ++q)
+                            if (std::fabs(A[q * m + c]) > std::fabs(A[piv * m + c])) piv = q;
+                        if (!(std::fabs(A[piv * m + c]) > 1.0e-14 * std::fabs(A[0]))) { ok = false; break; }
+                        if (piv != c)
+                        {
+                            for (std::size_t q = 0; q < m; ++q) std::swap(A[c * m + q], A[piv * m + q]);
+                            std::swap(gam[c], gam[piv]);
+                        }
+                        for (std::size_t q = c + 1; q < m; ++q)
+                        {
+                            const double f = A[q * m + c] / A[c * m + c];
+                            for (std::size_t w = c; w < m; ++w) A[q * m + w] -= f * A[c * m + w];
+                            gam[q] -= f * gam[c];
+                        }
+                    }
+                    for (std::size_t c = m; ok && c-- > 0; )
+                    {
+                        for (std::size_t w = c + 1; w < m; ++w) gam[c] -= A[c * m + w] * gam[w];
+                        gam[c] /= A[c * m + c];
+                    }
+                    if (!ok) continue;
+                    std::vector<double> un(aaG[k]);
+                    for (std::size_t a = 0; a < m; ++a)
+                        for (std::size_t i = 0; i < nu; ++i)
+                            un[i] -= gam[a] * (aaG[k - a][i] - aaG[k - a - 1][i]);
+                    //  the mixed point must be a state: finite, I > 0,
+                    //  0 < a_w <= 1, m_H > 0.  A complex whose molality the
+                    //  linear mixing takes below zero (a trace species beside
+                    //  molal ones) keeps the value the pass just computed.
+                    bool sane = un[nu - 2] > 0.0 && un[nu - 1] > 0.0
+                             && un[nu - 1] <= 1.0 && un[nu - 3] > 0.0;
+                    for (std::size_t i = 0; i < nu && sane; ++i)
+                        if (!std::isfinite(un[i])) sane = false;
+                    if (!sane) continue;
+                    for (std::size_t i = 0; i < act.size(); ++i)
+                        if (un[nA + i] < 0.0) un[nA + i] = aaG[k][nA + i];
+                    for (std::size_t i = 0; i < nA; ++i) xa[i] = un[i];
+                    for (std::size_t i = 0; i < act.size(); ++i) act[i].m = un[nA + i];
+                    m_H = solveH ? std::exp(xa[iH]) : un[nu - 3];
+                    Ipp = I; I = un[nu - 2]; aw = un[nu - 1];
+                    mixed = true;
+                }
+            }
+            if (!mixed)
+            {
+                Ipp = I;
+                I  += lambdaI * (Inew - I);
+                aw += lambdaI * (awNew - aw);
+            }
         }
         // write the iterate back to the shared state
         for (std::size_t j = 0; j < nUnk; ++j) x[j] = xa[j];

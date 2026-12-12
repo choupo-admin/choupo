@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  evaporite01_major_salts --- the salt sequence of an evaporating seawater-type
+  brine (Na-K-Mg-Ca-Cl-SO4-H2O, 25 C), with the major salts EQUILIBRATED.
+
+  WHAT IT IS.  One `scalingScan` removes water from a brine (totals scale as
+  feed/(1-r), r the fraction of the water removed) and, at each of 197 points,
+  equilibrates the liquor with every solid of the admitted set: a solid that is
+  present sits at SI = 0, a solid that is absent has SI <= 0.  The answer is
+  the ORDER in which the salts appear and the amount of each along the path.
+
+  THE FEED: the major ions of standard surface seawater (S = 35), mol/kg water
+      Na 0.4861   Mg 0.0547   Ca 0.01065   K 0.01058   SO4 0.02926   Cl 0.56886
+  The same totals as `pitzer_vs_davies_ro_concentrate`, without the carbonate
+  (0.0024 mol/kg, a trace beside the evaporite salts): chloride is raised from
+  0.5658 to 0.56886 so that the six ions are electrically neutral by
+  themselves.  pH is held at 7; with no carbonate nothing here reads it.
+
+  THE MODEL AND ITS SOURCE.  `activityModel pitzerHMW;` with the virial
+  coefficients and the solids' constants of
+      Harvie, Moller & Weare, Geochim. Cosmochim. Acta 48 (1984) 723-751,
+      doi:10.1016/0016-7037(84)90098-X  (Tables 1-4: beta, C_phi, theta, psi
+      and the mu0/RT of each mineral).
+  Checked by hand against that paper's Table 4: halite ln K = 154.99 - 105.651
+  - 52.955 = 3.616 (log K 1.570, the record's 1.57); bischofite ln K = 853.1
+  - 183.468 - 2 x 52.955 - 6 x 95.6635 = 10.26 (log K 4.455, the record's).
+  That model has NO CaSO4, MgSO4, NaSO4- or KSO4- ion pair: the association
+  is inside the virial coefficients (beta2 of Ca-SO4 and Mg-SO4).  This case
+  therefore carries no formation record for those pairs in constant/chemistry
+  (the sibling case does, and its gypsum appears at r = 0.907 instead of 0.721:
+  the association counted twice).  Only water, HSO4-, MgOH+ and CaOH+ remain.
+
+  THE ADMITTED SET (the 25 C minerals of the paper's Na-K-Mg-Ca-Cl-SO4
+  system that have a record here): gypsum, anhydrite, halite, sylvite,
+  glauberite, thenardite, mirabilite, arcanite, bloedite, epsomite,
+  hexahydrite, kieserite, kainite, carnallite, bischofite, polyhalite,
+  schoenite (picromerite), leonite, syngenite, glaserite (aphthitalite),
+  labile salt.  A solid outside the list cannot form, whatever its SI column
+  says (goergeyite, whose record is not from that paper, is left out by name).
+
+  WHAT THE RUN SHOWS (water removed at first appearance; concentration factor)
+      gypsum      0.722   ( 3.6 x)
+      glauberite  0.904   (10.4 x)
+      halite      0.906   (10.6 x)
+      anhydrite   0.970   replaces gypsum
+      polyhalite  0.974
+      kieserite   0.980   glauberite leaves at 0.982
+      sylvite     0.990
+      carnallite  0.992   replaces polyhalite
+  At every point each solid present has |SI| < 1e-9 and no admitted solid is
+  supersaturated.  The order is the MODEL's answer: no measured evaporation
+  path is anchored here (the field sequence of seawater is in papers that are
+  not in the project's literature folder), so the golden pins "unchanged",
+  not "right".
+
+  WHY THIS CASE EXISTS (C667 S0).  With halite or bischofite on its SI = 0
+  row the ionic-strength fixed point of the speciation solver did not reach
+  its tolerance (halite: contraction 0.80 per pass, about 100 passes needed,
+  60 allowed) or left for infinity (bischofite: slope about -4).  The solver
+  now mixes the last passes (Anderson) when plain substitution is measured
+  not to converge; Theory Guide, "The ionic-strength fixed point with a solid
+  present".  Without it this scan stops where halite appears.
+
+  LIMITS, announced.
+    * EQUILIBRIUM evaporation: every point is the liquor in equilibrium with
+      ALL the solid formed so far (a salt may redissolve: gypsum, glauberite
+      and polyhalite do).  A pond that leaves its crop behind is a different
+      path (fractional crystallisation).
+    * The amounts are the precipitation CEILING (SI -> 0, no kinetics).
+    * Water of crystallisation is not taken from the solvent: the hydrates
+      (gypsum 2, polyhalite 2, kieserite 1, carnallite 6 H2O) enter SI through
+      a_w only.  At r = 0.992 carnallite holds about 5 % of the water left.
+    * The scan stops at r = 0.992, before bischofite: each point starts from
+      the liquor with NO solid, and at r = 0.994 that fictitious state
+      (I above 100 mol/kg) has no solution.  Starting each point from the
+      previous point's liquor is a later slice.
+    * 25 C only.
+
+  DATA SCOPE: sealed (constant/propertyManifest); every record is in constant/.
+\*---------------------------------------------------------------------------*/
+
+operations
+(
+    {
+        name          evaporation;
+        type          scalingScan;
+        activityModel pitzerHMW;
+        analyticalTotals { Na 0.4861 mol/kg; Mg 0.0547 mol/kg; Ca 0.01065 mol/kg;
+                           K 0.01058 mol/kg; Cl 0.56886 mol/kg; SO4 0.02926 mol/kg; }
+        pH            7;
+        equilibrate
+        {
+            minerals ( gypsum anhydrite halite sylvite glauberite thenardite
+                       mirabilite arcanite bloedite epsomite hexahydrite
+                       kieserite kainite carnallite bischofite polyhalite
+                       schoenite leonite syngenite glaserite labile_S );
+        }
+        recovery      { from 0.60; to 0.992; n 197; }
+        output        { file evaporation.csv; }
+    }
+);
