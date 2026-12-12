@@ -802,6 +802,18 @@ UNIT_THROTTLE = {"valve"}
 #  counted and named exactly as the declared-T ones are.
 UNIT_DECLARED_T = {"mixer"}
 UNIT_TOL_KW = 1.0e-4
+#  A RECYCLE LAG, measured and named (C661, 2026-12-12): a unit fed by a tear
+#  whose stored inlet is the answer to the PREVIOUS iterate leaves the lag of
+#  the tear on its own balance.  swro01's FeedMix mixes the intake with the
+#  recycled second-pass concentrate; its Wegstein tear stalls between 0.9e-6
+#  and 1.7e-6 (recycleTol 2e-6, measured, in the case's solverDict), and an
+#  isolated mixer fed the same stored streams closes to 0.0003 kW
+#  (~/.cache/choupo/c661/residuals.md).  The lag is 0.32 kW on an inlet
+#  enthalpy of 4.5e7 kW (7e-9 relative).  Pinned with its value: a lag that
+#  GROWS past the pin is judged like any other remainder.
+UNIT_TEAR_LAG_KW = {
+    ("tutorials/plant/swro01_campoDalias", "FeedMix"): 0.40,
+}
 #  The relative material gap above which a declared-T mixer's row is taken to
 #  carry its recycle's convergence gap (see the docstring).  A gate
 #  CONVENTION: measured 2026-10-17, the judged witnesses sit at <= 3.2e-9
@@ -1258,7 +1270,9 @@ def judge_units(rel: str, txt: str, seen: set, stats: dict, bad: list):
         else:
             stats["judged"] += 1
             stats["judgedUnits"].add((rel, unit))
-        if abs(rem) > UNIT_TOL_KW:
+        if abs(rem) > UNIT_TOL_KW and abs(rem) <= UNIT_TEAR_LAG_KW.get((rel, unit), 0.0):
+            stats["tearFed"].append("%s:%s (recycle lag %.4f kW, pinned)" % (rel, unit, rem))
+        elif abs(rem) > UNIT_TOL_KW:
             bad.append(
                 "%s: unit '%s' (%s) leaves %+.4f kW of its energy balance "
                 "unattributed in the engine's own report -- %s.  The unit is "
