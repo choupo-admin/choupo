@@ -35,6 +35,7 @@ propertyManifest
         "chemistry/BaCO3aq-formation.dat"  "44172a03d23d5235fec4762e5dbab82769bab3bb583519868937c8763e347108";
         "chemistry/BaHCO3-formation.dat"  "d2683d814897dd8c108f955f45375013293e479cede8655a08874f5d0ece1654";
         "chemistry/BaOH-formation.dat"  "8a7ad6a11e03bdfebcaf667cccb59c1b27ca6237c955aa3a191957a0a142d481";
+        "chemistry/BaSO4aq-formation.dat"  "9f77636dd207af86ae1fbd84fd49a130d0dec51f7b293880df48c0e4d17f7c39";
         "chemistry/Barb-formation.dat"  "3a7c90f9e289b44f86d6cdcbb2540ca57b3455156facae7c1e1c88d2e70a5e58";
         "chemistry/Benz-formation.dat"  "2b798f22f2cc416308e3897d4cf3c0633a79cf2a0337fa0ec4b51e44584a127d";
         "chemistry/Bicine-formation.dat"  "53613fd0d466c5cb3ca19be27c98f1b6782b1398fdf1192d9427db026b231de6";
@@ -511,7 +512,7 @@ propertyManifest
         "components/anthophyllite.dat"  "89e06b33588416f86ca50dfdd0cc2724400faf478e4cb0a2f555568e87f1fef9";
         "components/artinite.dat"  "7081391146e189189caba17595c1a840396beea3dbdcefc7219186552a14e593";
         "components/asparticAcid.dat"  "f6ab6817018299a3b45ff12c4c935296116ceebf875d4a73509a5fa79c8bfdb0";
-        "components/barite.dat"  "cbc57b5630afb903c89a1e4af0a454ac0123c9764449d297463254dab7cd86f5";
+        "components/barite.dat"  "eb8a41f42f6229b0a922a11526dcd3ab9d0fa1041bf8b56865245cd63644a8e2";
         "components/benzene.dat"  "4867cea9c30ce24e49103b01b75373a551f9161410b53b7a0bedd4947cfcd124";
         "components/benzoBThiophene.dat"  "34f57109b8db02f67b6aa22a6839775aeebcf62cbece0caa56d4ec432585fb42";
         "components/benzoicAcid.dat"  "fd11a1d9e1b10218fa43b5a1ec069f1b8b4505427267539cf9fe0572a23a1ffc";
@@ -912,9 +913,10 @@ propertyManifest
         "parameters/Helmholtz/IAPWS95.dat"  "90905732d2876811da5bbd679749aca5880bd07fc05af9d08178149330efdfe1";
         "parameters/Henry/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
         "parameters/Pitzer/pairs/Ba-Br.dat"  "65dd21bc2299efe3f448b9e6c70e600c53aa61af6c15d848274f84e0d27928c5";
-        "parameters/Pitzer/pairs/Ba-Cl.dat"  "3955ca1e4be9a8566c489d1fd9491ef9b1cd95885b56fd26ac191663a2616e47";
+        "parameters/Pitzer/pairs/Ba-Cl.dat"  "3e05f2e2b96e2aad7ddb470c23e07bedd6020125d45038148ad60255966d7242";
         "parameters/Pitzer/pairs/Ba-I.dat"  "b527d133a479d63ee82d5f29be7606cfac9931f2de2188f3d9e035bee17e7669";
         "parameters/Pitzer/pairs/Ba-OH.dat"  "355dcaa559baff351c21ef06f89a8e3a1b88644c0bc9262a6aada4d9c283c8a8";
+        "parameters/Pitzer/pairs/Ba-SO4.dat"  "5c250b041a0fce5a3b0d79b8a83a53fea1458d6248cbfcf3e110a31bcb0b23e5";
         "parameters/Pitzer/pairs/Ca-Br.dat"  "9d2e2460dddc8d240f4f97c955e116e9dfeafc572f575d4e451231cb56222b1c";
         "parameters/Pitzer/pairs/Ca-Cl.dat"  "1c3095c13c78eac63a9f3a6ca617f65c0fc202a3952a6976f0a86ea8b5e1cb7f";
         "parameters/Pitzer/pairs/Ca-HCO3.dat"  "01812ac6e459cc3a17371e11459f3666eea462444aefe8ac241b9cfd65ef5837";
