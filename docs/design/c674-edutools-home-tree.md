@@ -988,3 +988,17 @@ change list in 7.2 names only `:278-295`.  Name them, with R-B2's definition.
   lands.
 
 Verdict: build, after R-B1 and R-B2 are written into sections 3.1 and 8.
+
+## The architect's decisions after the independent review (2026-12-12)
+
+Taken on the review's evidence; the builders follow these where they differ from the sections above.
+
+* **R-B1, adopted.** Every node that is shown as a family carries a mandatory `intro` (one or two sentences); the eleven hand-written intros move onto their nodes unchanged; `gen_ai_edutools.py`, `method_tools.mjs`, `bin/buildSite` and the registry read it from the node.  A family node without `intro` fails the S1 test.
+* **R-B2, adopted.** A node is shown as a FAMILY only when it has two or more published chapters; a node with one published chapter shows that chapter under its parent, with no family card and no chapter bar.  S1, S2 and S3 land in ONE integration (the site publishes itself on push), and S1 regenerates `docs/ai/edutools.md` so the generated-artefact check never sees a stale file.
+* **`?family=`** accepts any node id; an unknown id falls back to the home with no error.
+* **No chapter bar** on the reference shelf or on single-chapter nodes: the rule lives in `familyOf` (S1), not in the page.
+* **The six pages whose caption or origin marks change** (rayleigh, residue-curves, cosmo-sac-theory, solvent-mixture, sle-pair, pcsaft-theory) are listed in the S1 commit message with the before and after of each.
+* **C535 D1 is kept**: the home carries no "Start:" door.  A family's entry chapter is simply its first card; `eduToolsHome.test.ts:143` keeps holding the decision.
+* **Placements corrected**: `fluidised-beds` moves to Unit operations (fluid-particle mechanics), not catalysis; `pcsaft-theory` sits with the equations of state under Thermodynamics, mixtures and phase equilibrium.  All twelve tools that change node are listed in the S1 commit.
+* **Discipline stays a filter**, as the synthesis asks ("a ordem por disciplinas continua útil"): the home's arrangement is the tree; the search box can narrow by discipline.
+* **Tests**: the missing tests of the review's list are part of S1/S2's acceptance; `phoneChrome.test.ts:41` is updated to the new order with the reason in its comment.
