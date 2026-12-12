@@ -40552,11 +40552,52 @@ height of the correlation is not the froth depth of a real tray.  (iv) The
 engine's weep check exists only when the case declares the weep constant.
 (v) Everything is steady state.
 
+\subsection*{The pilot glass column, and the range of its rating}\label{sec:column-pilot-rating}
+
+\file{column36\_glass\_pilot} is the same benzene/toluene full-MESH column scaled
+to a teaching-laboratory pilot: $F=1.2346$\,kmol/h, ten stages (nine sieve plates
+and the reboiler), feed on stage~5, $R=2$, rated at a declared bore of
+0.18\,m, plate spacing 0.30\,m, weir 25\,mm, 5\,mm holes at 10\,\% of the active
+area.  The run prints a flood approach of 59.1 to 66.8\,\%, a weir crest of 2.9 to
+4.8\,mm, a downcomer backup of 85.8 to 91.6\,mm against a limit of 162.5\,mm, a
+vapour velocity of 0.66 to 0.67\,m/s, and no weeping tray.
+
+The flooding velocity is Souders--Brown's form with Fair's capacity parameter
+read through the algebraic fit of Lygeros and Magoulas,
+$C_{SB}=0.0105+8.127\cdot10^{-4}\,TS^{0.755}\exp(-1.463\,F_{LV}^{0.842})$ with
+$TS$ in mm (\file{src/unitOperations/distillation/TrayHydraulics.H:59-64},
+\file{TrayHydraulics.cpp:53-57}).  What the code states about its validity:
+the fit is announced as unreliable for $F_{LV}<0.03$
+(\file{TrayHydraulics.cpp:355} sets the flag, \file{TrayHydraulics.cpp:717}
+prints the note); the correlation holds for a hole-to-active-area ratio of at
+least 0.10, is corrected by Perry's table between 0.10 and 0.06, and the pass
+refuses below 0.06 (\file{TrayHydraulics.cpp:160-175}).  The range of plate
+spacing and hole diameter covered by Fair's chart is NOT STATED in the code or
+in a source read for this guide, and the engine checks neither.  The pilot case
+sits at $F_{LV}=0.038$ to 0.083, at 10\,\% open area, and the rating has no lower
+bound on the weir crest: a crest of 3 to 5\,mm is small for an even liquid
+distribution on a real plate.
+
+\textbf{Stage traffic from the published profile.}  The full MESH publishes $x$,
+$y$, $D$, $B$ and the condensate, not $L_j$ and $V_j$ of each stage.  For one feed
+and two products the balance on the envelope between the top and the cut below
+stage $j$ gives, for the component $c$ with the largest $|y_{j+1,c}-x_{j,c}|$
+(\code{deriveTraffic} in \file{gui/src/case/glassColumn.ts}):
+\begin{align}
+  j<j_F:&\quad L_j=D\,\frac{x_{D,c}-y_{j+1,c}}{y_{j+1,c}-x_{j,c}},\quad V_{j+1}=L_j+D,\label{eq:colsys-traffic-top}\\
+  j\ge j_F:&\quad V_{j+1}=B\,\frac{x_{j,c}-x_{B,c}}{y_{j+1,c}-x_{j,c}},\quad L_j=V_{j+1}+B,\label{eq:colsys-traffic-bottom}
+\end{align}
+with $V_1=D(R+1)$ and $L_N=B$ the engine's own ends.  They are identities of the
+converged solution, not constant molar overflow.  A cut with
+$|y_{j+1}-x_j|$ below the pinch tolerance has no traffic and draws none; several
+feeds, a side draw or a partial condenser are refused, not guessed.  On the pilot
+case the derived $V_N$ equals the published boil-up to $10^{-9}$ relative.
+
 \begin{tutoriallink}
 \file{tutorials/steady/distillation/column35\_glass\_column} --- the benzene/toluene
 full-MESH column of \file{column06\_fullMESH}, rated at a declared diameter with the
 property dictionary of \file{column09\_tray\_hydraulics}; every number of the glass
-figure is one that case publishes.
+figure is one that case publishes.  \file{tutorials/steady/distillation/column36\_glass\_pilot} is its laboratory-pilot size (0.18\,m bore), the case of the 3D glass column.
 \end{tutoriallink}
 
 \section{Designing a network of columns}\label{ch:column-network}
