@@ -241,3 +241,7 @@ publish carries whatever licence you give it.
 - The scaling audit admits components with no ions.dat row under their own name
   when their declared mapping reaches master species that have one (neutral
   species, titrants); the run announces them.
+
+## A seawater plant on an ion basis (C661 swro01)
+
+`tutorials/plant/swro01_campoDalias` runs the plant's water analysis as ion components (eleven ions, boric and silicic acid) on Pitzer-HMW: the pH is solved (`pH solve;` in the split, section `sec:aqueous-split-ph`), boron is split at each module's solved pH, a `reagentDoser` takes the first-pass permeate to pH 10, the module flux reads `osmotic { model package; }` (`sec:osmotic-package`), `constantRejection ( sameAs <solute> )` ties ions to one rejection (`sec:constant-rejection-sameas`), and the pressure exchanger carries a declared installed rotor count and an adiabatic energy balance (`sec:px-energy`).  Numbers (README of the case): 2.646 kWh/m3 of product, W_sep_min 1.025 kWh/m3, eta_II 0.387, product boron 0.445 mg/L.  The modules are isothermal by hypothesis; a flowsheet pass costs about 47 s.

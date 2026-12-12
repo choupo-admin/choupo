@@ -6355,6 +6355,53 @@ it.  A unit that violates the law is drawn red.  The plot computes
 nothing but the order: every number is this ledger's
 (\code{gui/src/ui/plotting/SecondLawPlot.tsx}).
 
+\subsection{The least work of separation and the exergy ledger}
+\label{sec:least-work-separation}
+
+\paragraph{Three numbers, not one.}
+For a sector or the plant, with the boundary streams the ones that enter or
+leave the group, and $T_0$ the reference temperature of the report,
+\begin{align}
+  \dot{E}x_{\mathrm{boundary}} &= \dot{E}x_{\mathrm{out}} - \dot{E}x_{\mathrm{in}}
+      - \dot{E}x_{\mathrm{heat}}, &
+  \dot{E}x_k &= \dot H_k - T_0 \dot S_k, \label{eq:ex-boundary}\\
+  \dot W_{\mathrm{sep,min}} &= \sum_{\mathrm{out}} \dot G_k(T_0,P_0)
+      - \sum_{\mathrm{in}} \dot G_k(T_0,P_0), &
+  \dot G_k &= F_k\,(h - T_0 s)_{x_k,\,T_0,\,P_0}, \label{eq:w-sep-min}\\
+  \dot{E}x_{\mathrm{residual}} &= \dot{E}x_{\mathrm{boundary}} - \dot W_{\mathrm{sep,min}},
+  &\eta_{II} &= \dot W_{\mathrm{sep,min}} / \dot W. \label{eq:eta-ii}
+\end{align}
+$\dot{E}x_{\mathrm{boundary}}$ is the exergy delivered to the outlets.  It is
+\emph{not} the least work of separation: it includes the brine's residual
+pressure and any heat it carries away.  $\dot W_{\mathrm{sep,min}}$ prices
+every boundary stream again at its own composition but at $(T_0,P_0)$, with
+$P_0 = 101\,325$ Pa, as a liquid.  The difference is then the work that a
+reversible, isothermal, isobaric separation of the feeds into the outlet
+compositions needs, and nothing else.  The remainder
+$\dot{E}x_{\mathrm{residual}}$ is the residual pressure and heat leaving with
+the outlets.
+
+\paragraph{Where it comes from.}
+$h$ and $s$ are the package's (\texttt{H\_stream\_formation},
+\texttt{S\_stream\_formation}).  For an aqueous electrolyte liquid the entropy
+is the aqueous caloric door's (\S\ref{sec:aqueous-caloric}),
+$S=(H-G)/T$, so $h - T_0 s$ is the door's Gibbs energy on the aqueous species.
+Elements and charge are conserved across the boundary, so the datum constants
+of $G$ cancel in the difference.  Where the door refuses (Davies, a charged
+aqueous-species basis, a molecular package with a lumped salt, below the solvent bound)
+the column is blank and \texttt{W\_sep\_min\_reason} carries the refusal by
+name.  A boundary stream with a precipitated solid is refused too.  Utility
+media are left out: their composition does not change across the group.
+
+\paragraph{Reading it.}
+$\eta_{II}$ is printed only where a net shaft work $\dot W>0$ is supplied; it
+is the share of the work that the thermodynamics requires, whatever the pumps
+and the recovery device waste.  For desalination of a feed to a product and a
+brine, $\dot W_{\mathrm{sep,min}}$ is the integral $\int \pi\,\mathrm dV$ along
+the recovery path, plus the terms from the salt left in the product.
+\emph{Limits}: the ledger is on the package's elements datum, so only
+differences are meaningful; $\dot W$ counts shaft work items only.
+
 \section{What is fittable, what is not}\label{ch:fittable}
 
 Every model in this Part has parameters that ultimately come from
@@ -8780,6 +8827,454 @@ Hoff baseline for comparison; \file{membrane03} sweeps $k_{\text{film}}$
 to expose the concentration-polarisation curve where the osmotic model
 matters most.
 \end{tutoriallink}
+
+
+\subsection{The caloric state of an aqueous electrolyte solution}
+\label{sec:aqueous-caloric}
+
+\paragraph{One door.}
+The entropy of an aqueous electrolyte liquid is computed in one place,
+\texttt{aqueousCaloric::evaluate} (\texttt{src/thermo/AqueousCaloric.H}).
+It does not build an entropy model of its own.  It reads the enthalpy the
+package already prices, $H$ (\texttt{H\_liquid\_formation}: the ion reference
+plus $L_\phi$, \S\ref{ch:electrolytes}).  It builds the Gibbs energy
+$G$ from the activity model the phase equilibrium used.  Then
+\begin{equation}
+  S = \frac{H - G}{T}.
+  \label{eq:aqueous-caloric-S}
+\end{equation}
+Since $S$ is built from the same $G$ as the phase equilibrium, it is the
+partner of the state the flash solved.  A $(P,S)$ specification and the
+second-law ledger therefore read one surface.
+
+\paragraph{Gibbs energy on the aqueous species.}
+Per mole of liquid, with $n_w$ the solvent water and $n_j$ the dissolved
+species $j$ at molality $m_j = n_j/(n_w M_w)$:
+\begin{equation}
+  G = n_w\left[g^*_w(T) + RT\ln a_w\right]
+    + \sum_j n_j\left[g^\circ_j(T) + RT\ln(m_j\gamma_j)\right].
+  \label{eq:aqueous-caloric-G}
+\end{equation}
+The standard state is the hypothetical ideal 1~mol/kg solution at 1~bar, with
+$H^+(\mathrm{aq}) = 0$.  The convention cancels on an electroneutral basis: a
+shift $g^\circ_j \to g^\circ_j + c\,z_j$ changes $G$ by $c\sum_j z_j n_j = 0$.
+\begin{itemize}
+\item $g^*_w = h^*_w - T s^*_w$ is pure liquid water on its own record's
+  liquid leg.  Its enthalpy is the term $H$ already holds, so it cancels in
+  \eqref{eq:aqueous-caloric-S}, and water contributes exactly
+  $n_w(s^*_w - R\ln a_w)$.
+\item $\ln a_w$ and $\ln\gamma_j$ come from the case's activity model.  For a
+  single salt $\mathrm{M}_{\nu_c}\mathrm{X}_{\nu_a}$ (Pitzer or eNRTL) these
+  are \texttt{waterActivity} and \texttt{gammaPM}.  Each ion carries
+  $\ln\gamma_\pm$, because only $\nu_c\ln\gamma_c + \nu_a\ln\gamma_a =
+  \nu\ln\gamma_\pm$ is defined for a neutral salt.
+\item For a multi-ion model (pitzerHMW), $\gamma_j$ and the osmotic coefficient
+  $\phi$ are read from the model's one \texttt{evaluate} (the same virial
+  set), with $\ln a_w = -M_w\phi\sum_j m_j$ (\texttt{aqueousCaloric::lnGammaAndPhi}).
+\end{itemize}
+
+\paragraph{The standard part, Gibbs--Helmholtz exact.}
+The package prices the salt's standard enthalpy as
+$h^\circ(T) = \sum\nu\,h_{f,\mathrm{aq}} + \bar c_p(T)\,(T-298.15)$, where
+$\bar c_p$ is the Criss--Cobble mean, interpolated linearly between the nodes
+25/60/100/150/200~$^\circ$C, or the constant \texttt{cpAq} tier.  The standard
+entropy is built from the heat capacity that $h^\circ$ implies,
+$c_{p,\mathrm{eff}} = \mathrm{d}h^\circ/\mathrm{d}T$, integrated by parts so
+that no derivative of the piecewise-linear mean is taken:
+\begin{equation}
+  s^\circ(T) = \sum\nu\,s_{\mathrm{aq}}
+     + \frac{\Delta h(T)}{T} + \int_{298.15}^{T}\frac{\Delta h(T')}{T'^2}\,\mathrm{d}T',
+  \qquad \Delta h = \bar c_p(T)(T - 298.15).
+  \label{eq:aqueous-caloric-s0}
+\end{equation}
+The integral is evaluated by 8-point Gauss--Legendre on four panels per
+Criss--Cobble interval.  On each panel the integrand is smooth, so
+$-T^2\,\mathrm{d}(g^\circ/T)/\mathrm{d}T = h^\circ$ holds to round-off.
+
+\paragraph{The heat of dilution $L$ is not added.}
+Where $H$ carries $L_\phi$ (a calorimetrically fitted Pitzer pair), $H$ and
+$G$ are one surface, and $S$ is exact.  The measured Gibbs--Helmholtz
+residual is $\le 0.02$~J per mole of liquid for NaCl and NaOH from 25 to
+128~$^\circ$C and 0.1 to 5~mol/kg.  Where $H$ omits $L_\phi$ (eNRTL, unfitted),
+the residual
+$L = -T^2\partial(G/T)/\partial T - H$ is printed
+(\texttt{terms.omittedL}) and not added.  It cannot fake a second-law result:
+\begin{itemize}
+\item at $T = T_0$, $Ex = H - T_0S = G$ exactly;
+\item in a thermostatted isothermal unit, $T_0S_\mathrm{gen} = -(T_0/T)\,\Delta G$
+  and $L$ cancels;
+\item in an adiabatic mixer, $H$ is additive at fixed $T$, so
+  $S_\mathrm{gen} = -\Delta G/T \ge 0$ if and only if $G$ is convex, as it is
+  for one virial set;
+\item it enters only as $\mathrm{d}L\,(1/T_b - 1/T) + L\,\mathrm{d}T/T^2$
+  where heat crosses at $T_b \neq T$ or where $T$ moves.  That is about
+  $10^{-4}$ of an evaporator's $S_\mathrm{gen}$ and $10^{-4}$ of a pump's
+  destruction (C661 review, finding (a)).
+\end{itemize}
+
+\paragraph{Where it prices, and where it refuses by name.}
+The door prices only where every condition holds.  Otherwise it prices
+nothing and answers one of these refusals:
+\begin{description}
+\item[R1] not a water-solvent electrolyte solution, or a solute that is not
+  ion-priced.  Examples: a molecular co-solute (ethanol, sucrose) on a
+  pure-liquid datum that the salt's activity ignores; an ion with no
+  $s_\mathrm{aq}$; ion masters before their enthalpy rung exists (C661 A2).
+\item[R2] a molecular package with a lumped salt.  The flash counts NaCl as
+  one particle ($a_w = x_w$), and the salt has no enthalpy datum.
+\item[R3] Davies.  The speciation solver sets $a_w$ with $\phi = 1$, which is
+  not the Gibbs--Duhem partner of $\ln\gamma_\mathrm{Davies}$, so its
+  equilibrium is not a minimum of any $G$.
+\item[R4] $x_w$ below the reaction-heat bound of the reactive package (0.5,
+  \texttt{ReactiveVLE::reactionHeatSolventBound}).  $H$ steps there, and $S$
+  would inherit the step.
+\item[R5] a charged aqueous-species basis, $|\sum z_jn_j|/\sum|z_j|n_j > 10^{-6}$.  $H$
+  and $S$ would then depend on the $H^+$ convention.
+\item[R6] OlssonNaOH.  Its water activity and its enthalpy are separate
+  fitted correlations, with no $\ln\gamma$ on one excess-Gibbs surface.
+\end{description}
+A liquid of an electrolyte package that carries no salt takes the molecular
+entropy loop.  That loop is the exact partner of the molecular enthalpy loop
+that $H$ takes for it.  Where $S$ was priced before C661, the door is not
+consulted (the reactive Davies cases of C631 keep their entropy bit for bit).
+
+\paragraph{Identities held (test/aqueous\_caloric\_check.cpp; 65 named checks).}
+\begin{itemize}
+\item \emph{Gibbs--Duhem}: $n_w\,\mathrm{d}\ln a_w + \sum n_j\,\mathrm{d}\ln(m_j\gamma_j) = 0$.
+  Relative residual $\le 1.1\times10^{-9}$ on Pitzer NaCl and NaOH and on eNRTL
+  NaCl (0.1--5~mol/kg, 25--128~$^\circ$C), and $4.5\times10^{-11}$ on
+  pitzerHMW at a solved seawater composition ($\phi = 0.909$).
+\item \emph{Zero affinity}: for every network reaction at a solved pitzerHMW
+  seawater speciation, the door's own $\ln a$ gives
+  $|A/RT| \le 8.4\times10^{-7}$ (25 reactions, 25 and 45~$^\circ$C).
+\item \emph{Convention}: $g^\circ_j \mathrel{+}= c\,z_j$ leaves $G$ of a neutral
+  set unchanged to round-off and moves a charged set by $c\sum z_jn_j$.
+\item \emph{Gibbs--Helmholtz on the standard part}: relative $\le
+  1.4\times10^{-9}$, including at the 100~$^\circ$C Criss--Cobble node.
+\end{itemize}
+
+\paragraph{Validity and sources.}
+The validity is the activity model's own.  Pitzer pair spans are announced by
+the model (\texttt{[pair-span]}); eNRTL holds its anchored $\tau(T)$.  The
+standard entropies $s_\mathrm{aq}$ are the conventional partial molar
+entropies of the species records (\texttt{data/standards/species/*.dat}: NBS
+tables, $S(H^+,\mathrm{aq}) = 0$).  The heat capacities are Criss and Cobble,
+J.~Am.\ Chem.\ Soc.\ 86 (1964) 5390.  A datum finding is printed beside the
+result, not hidden.  The pure-water record's liquid $h^*_w$ and $s^*_w$ are
+not an exact Gibbs--Helmholtz pair away from 25~$^\circ$C
+($\texttt{terms.solventGH}$: $-166$~J/mol at 100~$^\circ$C, $-489$ at
+128~$^\circ$C).  That gap belongs to the water record and every molecular
+water liquid; it is not the door's.
+
+\subsubsection{The enthalpy of a component that is an aqueous species}
+\label{sec:aqueous-caloric-species}
+A membrane or electrodialysis case may carry a water analysis as flowsheet
+\emph{components}: a charged master ion (Na$^+$, Cl$^-$, Ca$^{2+}$,
+HCO$_3^-$) or a neutral aqueous master (H$_3$BO$_3$), each declared on its
+record by an identity bridge to one aqueous species.  Such a component cannot
+be a crystal and has neither a pure-liquid datum nor a formation datum; the
+engine used to refuse its enthalpy by name.  It is priced on the same
+standard state as the ion reference of a salt,
+\begin{equation}
+  h^\circ_j(T) = h_{f,\mathrm{aq},j} + c_{p,\mathrm{aq},j}\,(T - 298.15\ \mathrm{K}),
+  \label{eq:aq-species-h}
+\end{equation}
+the conventional enthalpy of formation at infinite dilution
+($h_f(\mathrm{H^+,aq}) = 0$) and the constant-tier heat capacity of the
+species record; without $c_{p,\mathrm{aq}}$ the leg is flat in $T$ and is
+announced.  The rung is taken only by a nonvolatile component with no liquid
+heat capacity, no formation datum, no dissolved/crystalline rung and no
+ion-derived leg, whose bridge is exactly one species with $\nu = 1$ and an
+$h_{f,\mathrm{aq}}$.  A bridged neutral salt (NaCl as $\mathrm{Na}+\mathrm{Cl}$,
+CaCO$_3$ as $\mathrm{Ca}+\mathrm{HCO_3}$) is \emph{not} taken: it may be a
+crystal, an infinite-dilution price would be wrong for it, and its refusal
+stands.  Hence only an enthalpy that was refused can appear; no priced
+enthalpy moves.
+
+\paragraph{Validity.}
+Infinite dilution at the species' standard state; the activity coefficients'
+own enthalpy (the heat of dilution) is not included, as for the ion-derived
+leg.  Charged components make $H$ depend on the H$^+$(aq) $= 0$ convention
+unless the stream is electroneutral; the caloric door therefore refuses a
+charged basis by name (R5).  \emph{Source:} the species records
+(\texttt{data/standards/species/*.dat}), NBS tables and Criss and Cobble,
+J.~Am.\ Chem.\ Soc.\ 86 (1964) 5390.  The entropy of such a liquid is priced
+by the door only under an activity model that is a Gibbs--Duhem partner
+(Pitzer); under Davies ($\phi = 1$ in the solver) it stays refused (R3).
+
+\subsection{The entropy of a speciated electrolyte liquid}
+\label{sec:aqueous-caloric-speciated}
+
+\paragraph{What is priced.}
+A liquid written on ion components (Na, Cl, SO4, \dots), neutral masters
+(H3BO3, H4SiO4) and strong titrants (NaOH), on a reactive package whose
+aqueous activity model carries its own osmotic coefficient
+(\texttt{ionic pitzerHMW}).  Its aqueous species $j$ are the species of the
+package's own speciation: the masters, H$^+$, OH$^-$ and every ion pair and
+complex of the network (MgSO4$^0$, CaHCO3$^+$, B(OH)4$^-$, \dots).  The door
+of \S\ref{sec:aqueous-caloric} is the same; only the list $j$ and the source
+of each $g^\circ_j$ change.
+
+\paragraph{The state $G$ is built on.}
+The door asks the reactive engine for the plain speciation of the liquid as
+given (\texttt{ReactiveVLE::speciatePlain}: pH solved by electroneutrality,
+no mineral route).  This is the very solve on which the heat of the aqueous
+reactions in $H$ is priced (\S\ref{sec:reactive-reaction-heat}), so $H$ and
+$G$ describe one state.  $\ln\gamma_j$ and $\phi$ are one evaluation of the
+solver's own activity object at the solved molalities, and
+\begin{equation}
+  \ln a_w = -M_w\,\phi\sum_j m_j ,
+  \label{eq:aqueous-caloric-aw}
+\end{equation}
+with $M_w$ the molar mass that turned the solvent's moles into the kilograms
+the molalities are counted on.  Because $\phi$ and $\ln\gamma_j$ come from one
+virial set, $n_w\,\mathrm{d}\ln a_w + \sum_j n_j\,\mathrm{d}\ln(m_j\gamma_j)=0$
+(Gibbs--Duhem), which is what makes $G$ a function of state.
+
+\paragraph{Standard states.}
+Hypothetical ideal 1~mol/kg, H$^+$(aq) $=0$, $T_r = 298.15$~K.
+\begin{align}
+  \text{master:}\quad
+  h^\circ_j &= h^{aq}_{f,j} + c^{aq}_{p,j}(T-T_r), &
+  s^\circ_j &= s^{aq}_j + c^{aq}_{p,j}\ln\frac{T}{T_r}, &
+  g^\circ_j &= h^\circ_j - T s^\circ_j ,
+  \label{eq:aqueous-caloric-master}\\
+  \text{derived:}\quad
+  g^\circ_d &= \sum_m \nu_{dm}\, g^\circ_m + \nu_{dw}\, g^*_w - RT\ln K_d(T), &
+  h^\circ_d &= \sum_m \nu_{dm}\, h^\circ_m + \nu_{dw}\, h^*_w + \Delta H_d(T),
+  \label{eq:aqueous-caloric-derived}
+\end{align}
+for the formation $\sum_m \nu_{dm}\,\mathrm{master}_m + \nu_{dw}\,\mathrm{H_2O}
+\rightarrow d$ as the chemistry record writes it, with $K_d(T)$ the constant
+the speciation solved with and $\Delta H_d = RT^2\,\mathrm{d}\ln K_d/\mathrm{d}T$
+of that same $K_d(T)$.  A master without $c^{aq}_p$ is flat in $T$, exactly as
+its enthalpy rung reads it.  A derived species takes nothing from a record of
+its own: a second source for its $g^\circ$ would give the door an equilibrium
+the solver did not find.
+
+\paragraph{The Gibbs energy.}
+\begin{equation}
+  G = n^{\mathrm{free}}_w\left[g^*_w + RT\ln a_w\right]
+    + \sum_j n_j\left[g^\circ_j + RT\ln(m_j\gamma_j)\right],
+  \qquad
+  n^{\mathrm{free}}_w = n_w + \sum_i n_i\, w_i - \sum_j n_j\, w_j ,
+  \label{eq:aqueous-caloric-G-speciated}
+\end{equation}
+where $w_j$ is the water consumed in forming species $j$ from the masters and
+$w_i$ the same count over the bridge of component $i$ (NaOH $=$ Na$^+$ $+$
+OH$^-$ and OH$^-$ $=$ H$_2$O $-$ H$^+$, so $w_{\mathrm{NaOH}}=1$).
+$n^{\mathrm{free}}_w$ is the free water that conserves hydrogen and oxygen; it
+differs from the solvent component by the reaction progress, $2\times10^{-6}$
+of the water in seawater and $4\times10^{-6}$ in its brine.  The speciation
+counts molality on the solvent component, not on the free water, so
+$\partial G/\partial n_i$ differs from $\mu_i$ by
+$RT\,(n^{\mathrm{free}}_w-n_w)\,\partial\ln a_w/\partial n_i$: $-4\times10^{-6}RT$
+($0.01$~J/mol) for NaCl in seawater.  The difference is predicted, printed by
+the test and far inside the uncertainty of any $s^{aq}$; it is the price of
+holding $H$ and $G$ on the amounts that conserve the elements.  The enthalpy the package prices
+is, term for term, $H = n^{\mathrm{free}}_w h^*_w + \sum_j n_j h^\circ_j$ on
+these same amounts (the door prints the difference, which reads zero to
+rounding).  Then $S = (H-G)/T$, equation~\eqref{eq:aqueous-caloric-S}.
+
+\paragraph{Why this $G$ is the one the speciation solved on.}
+With equation~\eqref{eq:aqueous-caloric-derived}, the affinity of formation
+$d$ in the door's $G$ is
+\begin{equation}
+  \frac{A_d}{RT} = -\frac{\mu_d - \sum_m\nu_{dm}\mu_m - \nu_{dw}\mu_w}{RT}
+  = \ln K_d(T) - \Bigl[\ln a_d - \sum_m \nu_{dm}\ln a_m - \nu_{dw}\ln a_w\Bigr],
+  \label{eq:aqueous-caloric-affinity}
+\end{equation}
+which is the residual of the solver's own mass-action law.  At the solved
+state it is zero, so $G$ is stationary against every reaction of the network
+and equals the Gibbs energy of the apparent components,
+$G = n_w\mu_w + \sum_i n_i\sum_s \nu_{is}\mu_s$.  A unit that shifts the
+speciation (a mixer that moves the pH, the caustic doser) therefore books no
+entropy for the shift itself: only the mixing and the excess terms change.
+The door prints $\max_d |A_d/RT|$ and warns by name above $10^{-6}$.
+
+\paragraph{The heat of dilution is still not added.}
+The package's $H$ of this liquid carries the standard states and the heat of
+the aqueous reactions; it has no $L$ (the temperature derivative of the Pitzer
+virials).  As in \S\ref{sec:aqueous-caloric}, $S$ then lacks $L/T$ and the
+exergy at $T_0$ is exact, because $H - T_0 S = G$ there.  The door prints the
+omitted $L$ as the Gibbs--Helmholtz residual $-T^2\,\partial(G/T)/\partial T
+- H$.
+
+\paragraph{Refusals (in addition to R1--R6).}
+A component that is neither an aqueous species nor a strong titrant (a
+molecular co-solute, a bridged neutral salt): R1.  A master species with no
+$h^{aq}_f$ or no $s^{aq}$ in its record: R1, naming the species.  A package
+that declares a second (organic) liquid: R1 (its reaction heat is not priced).
+An activity model without an osmotic coefficient: R3.  A net charge on the
+components, or on the solved species, above $10^{-6}$ relative: R5.
+
+\paragraph{Identities held (test/aqueous\_caloric\_check.cpp; swro01's
+package at seawater, brine at 48~\% recovery, a caustic-dosed permeate, the
+4~wt~\% titrant; 25 and 18~$^\circ$C).}
+\begin{itemize}
+\item I2, zero affinity: $\max|A/RT| = 2.5\times10^{-11}$ over the 41
+      formations present in seawater and brine (tolerance $10^{-6}$).
+\item I4, charge of the solved species: below $2\times10^{-16}$ relative; a
+      charged component set is refused (R5) before any speciation.
+\item I1 on every species: the formal single-species residual
+      $\frac{1}{M_w}\partial\ln a_w/\partial m_k + 1 + \sum_j m_j\,
+      \partial\ln\gamma_j/\partial m_k$ is below $4\times10^{-8}$ (central
+      difference) for each of the 31--33 species above $10^{-6}$~mol/kg, ion
+      pairs and neutral species included: $\phi$ and every $\ln\gamma_j$ of
+      the network are one surface.
+\item I1 at the door: $\partial G/\partial n$ of the neutral pair Na$+$Cl and
+      of water, by central difference through a re-solved speciation, against
+      $\mu_{\mathrm{Na}}+\mu_{\mathrm{Cl}}$ and $\mu_w$ from the activities:
+      $-3.97\times10^{-6}RT$ measured against $-3.58\times10^{-6}RT$ predicted
+      by the free-water term (seawater; the rest is the difference's own
+      truncation), $4\times10^{-8}RT$ for water.  One test holds Gibbs--Duhem,
+      the zero affinity and the water bookkeeping together.
+\item $H$ partner: $H - n^{\mathrm{free}}_w h^*_w - \sum_j n_j h^\circ_j$ reads
+      $10^{-10}$~J/mol on $H=-285\,273$~J/mol.
+\item Single-salt consistency: NaCl alone (0.1, 0.6, 1.2~mol/kg, 25~$^\circ$C)
+      on this door against the single-salt door of
+      \S\ref{sec:aqueous-caloric} (Pitzer NaCl): $G$ agrees to
+      $4\times10^{-11}$ relative.  $S$ agrees to $8\times10^{-9}$ once the
+      fitted heat of dilution $L_\phi/T$, which only the single-salt $H$
+      carries, is taken off; with it the two differ by $1\times10^{-4}$
+      relative ($-0.44$~J/K per kg of water at 0.6~mol/kg), which is the
+      omitted $L$ of the paragraph above and nothing else.
+\item Omitted $L$ (Gibbs--Helmholtz residual): 7.2~J/mol of liquid in
+      seawater, 10.2 in the brine, 0.005 in the permeate, at 25~$^\circ$C.
+\end{itemize}
+
+\paragraph{Validity and sources.}
+Valid where the speciation is: one aqueous liquid, water above the
+reaction-heat solvent bound, the activity model inside its declared domain.
+Standard-state data: the species records' \texttt{aqueousThermo}
+(\texttt{hfAq}, \texttt{sAq}, \texttt{cpAq}) with their own sources; formation
+constants and their temperature laws: the chemistry records the case admits.
+The construction $S=(H-G)/T$ on the solver's own $G$ follows the independent
+review of the design (\texttt{docs/design}, C661, finding (a)).
+
+\paragraph{The pressure term of the dissolved solutes.}
+\label{sec:aqueous-caloric-pressure}
+
+The liquid enthalpy of the generic surface is a base function at one fixed pressure,
+$P_{\mathrm{ref}}=p^{\mathrm{sat}}_w(298.15~\mathrm{K})$, plus, for every component that has a
+saturation line, its own pressure term $\int_{P_{\mathrm{ref}}}^{P} v_i\,(1-\alpha_i T)\,dP$.
+A dissolved ion or salt has no saturation line and so no such term; yet it occupies volume.  A pump
+puts $v_{\mathrm{solution}}\,\Delta P/\eta$ into a brine, and an enthalpy that carries only the
+water's $v_w\,dP$ turns the difference, $(v_{\mathrm{solution}}-x_w v_w)\,\Delta P$, into a
+temperature rise that no dissipation caused: heat and destroyed exergy that are not there.
+
+\emph{Law as implemented}
+(\texttt{ThermoPackage::aqueousSolutePressureLeg}).  The water's term is unchanged (its reference
+equation, between the same fixed limits).  Per mole of liquid of composition $x$, with $X_s$ the
+mole fraction of the solutes and $v_{\mathrm{door}}$ the molar volume from the one liquid-density
+door, the apparent volume of the solutes is
+\begin{equation}
+  V_{\mathrm{app}}(T,P) \;=\; v_{\mathrm{door}}(T,P,x)\;-\;(1-X_s)\,
+      v_{\mathrm{door}}\!\left(T,P,x^{\mathrm{solvent}}\right),
+  \label{eq:aq-vapp}
+\end{equation}
+$x^{\mathrm{solvent}}$ being $x$ with the solutes removed and renormalised (pure water in a
+water--salt liquid), and the term added to the liquid's enthalpy and entropy is
+\begin{equation}
+  \Delta h_P \;=\; \Bigl[V_{\mathrm{app}} - T\,\Bigl(\frac{\partial V_{\mathrm{app}}}{\partial T}\Bigr)_{P}\Bigr]
+                   (P-P_{\mathrm{ref}}),
+  \qquad
+  \Delta s_P \;=\; -\Bigl(\frac{\partial V_{\mathrm{app}}}{\partial T}\Bigr)_{P}(P-P_{\mathrm{ref}}),
+  \label{eq:aq-pressure-leg}
+\end{equation}
+that is $V_{\mathrm{app}}(1-\alpha_{\mathrm{app}}T)\,\Delta P$ with
+$\alpha_{\mathrm{app}}=\partial\ln V_{\mathrm{app}}/\partial T$.  $V_{\mathrm{app}}$ and its slope
+are taken at the mid pressure $\tfrac12(P+P_{\mathrm{ref}})$ (exact for a $V_{\mathrm{app}}$ linear
+in $P$; held at $1.01\,p^{\mathrm{sat}}_w(T)$ where that is higher, since below it the solvent
+alone is not a liquid); the slope is a central difference of $0.5$~K, one-sided at the edge of the door's
+temperature domain.  Where the water's own term is held at $p^{\mathrm{sat}}_w(T)$ (a pressure below
+it), so is this one.  Both limits are fixed, so $(\partial h/\partial T)_P=T(\partial s/\partial T)_P$
+and $\Delta h_P-T\,\Delta s_P=\int V_{\mathrm{app}}\,dP$: the Gibbs energy gains exactly the
+solutes' $\int v\,dP$.
+
+\emph{What the sum is.}  Water's term plus Eq.~\eqref{eq:aq-pressure-leg} is the pressure term of
+the volume the door prices, $v_{\mathrm{door}}$: the volume a pump, a pressure exchanger and a
+membrane module already read.  A density law with no pressure term (a solution law in $T$ and
+composition) therefore gives an incompressible liquid in the enthalpy too: the compression of the
+water in its reference equation is returned by $V_{\mathrm{app}}$.
+
+\emph{Which solutes.}  Every component other than water that is priced on an aqueous-ion enthalpy
+rung (the solute of a single-salt electrolyte package, a component on the ion-derived leg, an
+aqueous-species master, Sec.~\ref{sec:aqueous-caloric-species}) and has no pressure term of its
+own.  A molecular cosolute keeps its own term.  A liquid with no such solute, pure water
+included, is priced exactly as before.
+
+\emph{Where there is no term.}  (i) A case that declares the hypothesis
+\texttt{massWithoutVolume} for all its solutes has $V_{\mathrm{app}}=0$ by its own declaration: no
+term.  (ii) Where the door refuses the volume (no density route for the set, a state outside a
+record's temperature range) the term is not priced, and the run says so once, by name; the
+enthalpy is then discontinuous across that limit by $V_{\mathrm{app}}\,\Delta P$ (about
+$0.1$~kJ per mole of NaCl at 60~bar).  (iii) A lumped molecular salt with no enthalpy datum has no
+liquid enthalpy at all; nothing is added to a refusal.
+
+\emph{Validity.}  That of the density route the door takes: the solution law's fitted window, or
+the standard-state volumes of Sec.~\ref{sec:aqueous-density-ions} (25~$^\circ$C, no concentration
+term, $\alpha_{\mathrm{app}}=0$).  No partial molar compressibility of the solutes is carried
+unless the door's method carries pressure.
+
+\emph{Check (the pump identity).}  An adiabatic pump with $w_{\mathrm{useful}}=\eta\,w$ destroys
+$\dot{Ex}_d=(T_0/T_{lm})(1-\eta)\,\dot W$ when the enthalpy's volume is the pump's.  A
+$0.62$~mol/kg NaCl brine (single-salt Pitzer package, solution-law density
+$1021.7$~kg\,m$^{-3}$), $2\to62$~bar at $\eta=0.80$, $\dot W=376.49$~kW: the identity gives
+$75.236$~kW; the run's exergy ledger read $79.024$~kW before this term ($+5.0\,\%$, $3.8$~kW of
+destruction that is not there, $1.0\,\%$ of the shaft work) and reads $75.215$~kW with it
+($-2.9\times10^{-4}$).  A second pump, $62\to65$~bar at $\eta=0.60$: $+2.1\,\%$ before,
+$-2.2\times10^{-5}$ after.  The remainder on the first pump is the pump's own law: its useful work
+is $v(T_{\mathrm{in}})\,\Delta P$, while the liquid warms by $0.49$~K along the path and expands by
+$\alpha\,\Delta T/2=6.4\times10^{-5}$, so $\int v\,dP$ exceeds $\eta\,w$ by $0.019$~kW.
+
+\subsection{Liquid density of an aqueous solution of ions in the unit door}
+\label{sec:aqueous-density-ions}
+
+\paragraph{Law.}
+A component that is an aqueous ion, or a neutral aqueous species, and has a species record with
+a standard-state partial molar volume $\bar V_i^{\circ}$ is priced by the leaf \texttt{ionVolume}:
+its molar volume in the mixture is $v_i=\bar V_i^{\circ}$ (independent of $T$ inside the record's
+\texttt{Trange}, and of $P$).  \texttt{idealMixing} then gives, for water $w$ and solutes $i$,
+\begin{equation}
+  \rho \;=\; \frac{m_w + \sum_i n_i M_i}{V_w(T,P) + \sum_i n_i \bar V_i^{\circ}},
+  \label{eq:ionvolume-rho}
+\end{equation}
+with $V_w(T,P)$ the volume of the water from its reference equation.  This is the dilute-reference
+law ($V^E=0$ on the infinite-dilution standard state) of the stream-level rung
+\texttt{standardStateVolumes}, now reachable from a unit's density request.
+
+\paragraph{Convention.}
+The $\bar V_i^{\circ}$ are single-ion values on Millero's conventional scale
+($\bar V^{\circ}(\mathrm{H^+})=0$)~\cite{millero1971}; only electroneutral sums are physical.
+Eq.~\eqref{eq:ionvolume-rho} is invariant under a shift $\bar V_i^{\circ}\to\bar V_i^{\circ}+z_i\delta$
+exactly when the solution is electroneutral on the component basis; a charge-imbalanced component
+list therefore gives a convention-dependent density, and the stream's imbalance is the caller's to
+close.
+
+\paragraph{Validity.}
+25~$^\circ$C ($T\in(293,303)$~K, the record's \texttt{Trange}: outside it the leaf is a typed
+domain error), ionic strength to about $1$~mol/kg.  There is no Masson concentration term
+($\bar V_\phi=\bar V^{\circ}+S_v\sqrt{c}$): the records carry no slope $S_v$, so none is planted.
+A species with a record but no $\bar V^{\circ}$ is refused by name.  The strong acids and bases the
+reactive package prices on its ion-derived leg and that have no volume route of their own (NaOH, KOH,
+HCl) are priced by the same leaf as the electroneutral sum of their bridge species' $\bar V^{\circ}$ (NaOH:
+Na$^+$ plus OH$^-$, about $-1.21-4.04$~cm$^3$/mol), announced in the route's words.  Weak point: $\bar V^{\circ}$ is the
+infinite-dilution value, and at a titrant's 4~wt\,\% (1.04~mol/kg) the apparent molar volume of NaOH is less
+negative, so the titrant's density is over-read by a few tenths of a percent (about $10^{-5}$ of the plant's flow in
+\texttt{swro01\_campoDalias}); no measured NaOH-solution density is on record to anchor it.  The leaf is the last rung for a
+component (after a pure fluid, a reference equation, a record \texttt{Vliq}, and the declared
+\texttt{massWithoutVolume}), so a case priced before is priced the same.
+
+\paragraph{Check.}
+Seawater major-ion subset of \texttt{membrane09} (Na, Mg, Ca, K, Cl, SO$_4$, HCO$_3$;
+$S=35.09$~g/kg) against standard seawater, $S=35$, 25~$^\circ$C, 1~atm: $1023.34$~kg/m$^3$
+(UNESCO 1981; the primary is not in the project's literature folder and is not cited here).
+The rung gives $1024.41$~kg/m$^3$ at $1.01$~bar for that composition ($S=35.09$~g/kg), i.e.\ $+1.07$~kg/m$^3$
+($+0.10$\,\%); reduced to $S=35.00$ with the seawater slope of about $0.78$~kg\,m$^{-3}$ per g/kg
+(an estimate, not a cited value) the deviation is about $+1.0$~kg/m$^3$.  The declared
+\texttt{massWithoutVolume} workaround gave $1038.7$ on the same family at seawater strength.  The
+minor ions (Sr, F, Br, borate) have no $\bar V^{\circ}$ in the records and are refused by name.
 
 % ---------------------------------------------------------------------
 \section{Electrolyte-NRTL: the activity coefficient of the
@@ -30965,6 +31460,175 @@ $7.55645\times10^{-5}$ m/s: a ratio of $1.005349$.
 %  diafilter02_fouling_decline/expected (self-recorded goldens, no
 %  measured diafiltration behind them).  Added 2026-09-03 by the coverage
 %  sweep: the unit had shipped on 2026-08-25 with no manual entry.
+\subsection{A water analysis as ion components on the reactive package}
+\label{sec:c661-ion-component-basis}
+
+A seawater analysis is a list of ions.  The reactive \texttt{electrolyteGammaPhi}
+package accepts it as such: each ion is a flowsheet component $c$ whose declared
+bridge maps one mole of $c$ onto $\nu_{mc}$ moles of master species $m$
+(\texttt{aqueousMapping}).  The master totals fed to the speciation kernel are
+\begin{equation}
+  T_m = \frac{1}{W}\sum_c A_{mc}\, n_c ,
+  \label{eq:c661-forward-map}
+\end{equation}
+with $W$ the kilograms of water and $A_{mc}=\nu_{mc}$ for every master
+($\mathrm{H}^+$ and $\mathrm{OH}^-$ are mediators shared by all families and are
+not rows of $A$: the kernel closes the proton balance by electroneutrality and
+solves the pH).
+
+\paragraph{Which shape.}  The shape is derived from facts on the components.  A
+component that declares \texttt{aqueousSpeciation} \emph{set} (a molecular
+reactive solute) makes the system reactive; so does, since C661, a component
+whose bridge carries a net charge,
+$z_c=\sum_s \nu_{sc} z_s \neq 0$ (sum over the whole bridge, mediators
+included).  Such a component is a master species by identity; the single-salt
+Pitzer/eNRTL adapter represents a neutral salt and cannot carry it.
+
+\paragraph{A neutral master.}  Boron enters as $\mathrm{H_3BO_3}$, the master
+from which the catalogue forms $\mathrm{B(OH)_4^-}$.  A component bridged onto
+exactly one neutral master with $\nu=1$ has that master as its reference form:
+its reaction progress is counted from it and its formation heat is zero by the
+definition of a master.
+
+\paragraph{The read-back map and the titrant.}  Reading the converged state back
+as components is $n=A^{-1}T$, unique only if $A$ has full column rank.  A
+titrant beside its own ion -- $\mathrm{NaOH}$ ($\mathrm{Na}+\mathrm{OH}$,
+$z=0$) next to $\mathrm{Na}$ ($z=+1$) -- shares the $\mathrm{Na}$ row.  The
+physical stream supplies one more equation, its electroneutrality
+\begin{equation}
+  \sum_c z_c\, n_c = 0 ,
+  \label{eq:c661-charge-row}
+\end{equation}
+which is appended to $A$ as a row whenever some $z_c\neq 0$.  With it
+the ion $\mathrm{Na}$ is fixed by the charge of the other ions,
+$n_{\mathrm{Na}} = -\sum_{c\neq\mathrm{Na},\,\mathrm{NaOH}} z_c n_c$, and
+the titrant is the rest of the sodium total,
+$n_{\mathrm{NaOH}} = W T_{\mathrm{Na}} - n_{\mathrm{Na}}$: the basis is
+identifiable.  For a basis of neutral
+components the row is zero and the rank is unchanged: $c$ cations and $a$
+anions as neutral salts still leave $(c-1)(a-1)$ degrees of freedom and are
+refused.
+
+\paragraph{Validity.}  The ion components must be closed on charge (the
+analysis' imbalance is put on chloride by the case).  The activity model is the
+one the case declares (\texttt{ionic pitzerHMW} or \texttt{davies}); the
+\texttt{transport \{\}} block is read by the same reader as for
+\texttt{gammaPhi}.  Source: the engine (\texttt{ThermoPackageBuilder.cpp},
+reactive shape and basis rank; \texttt{ReactiveVLE.cpp},
+\texttt{neutralSpeciesForBridge}).
+
+\subsection{Module osmotic pressure from the aqueous package}
+\label{sec:osmotic-package}
+The default osmotic pressure of the spiral-wound module is van't Hoff's,
+$\pi=\nu RTc$ per solute, and \texttt{osmotic \{ model Pitzer; \}} is a
+fixed NaCl osmotic-coefficient law applied to each solute alone.  Neither
+reads the case's own aqueous model.  With \texttt{osmotic \{ model package; \}}
+the pressure is that of the solution as the package prices it,
+\begin{equation}
+  \pi \;=\; -\,\frac{R\,T\,\ln a_w}{\bar v_w},
+\end{equation}
+where $a_w$ is the water activity of the declared
+\texttt{equilibrium \{ aqueous \{ activityModel \{ \dots \} \} \}} (Pitzer-HMW:
+the osmotic sum on the same virial parameters as the ion activity
+coefficients; Davies keeps $\phi=1$) and $\bar v_w=M_w/\rho_w$ is the molar
+volume of pure water from the liquid-property door.  The solution is built
+from the solute concentrations $c_s$ through each component's declared
+aqueous mapping (a salt to its ions, an ion to itself), with molality
+$m_i=\nu_{i,s}c_s/(\rho-\sum_s c_sM_s)$ per kg of water.  The module's flux
+closure uses $\Delta\pi=\pi(c_m)-\pi(c_p)$, wall minus permeate, each from the
+mixture; the second-law ledger reads the same $\ln a_w$, so its
+reversible work and the module's osmotic back-pressure are one number.
+
+Validity: the pressure equals the textbook one at the reference state and
+is as good as the declared activity model at the wall concentration.  A
+solute with no aqueous mapping, or a case with no declared aqueous chemistry,
+is refused by name.  Source: Pitzer's ion-interaction theory (Pitzer 1973;
+Pitzer and Mayorga 1973) for $\phi$; the $\pi$--$a_w$ relation is the
+definition of osmotic pressure.  On seawater-strength NaCl (0.6 kmol/m$^3$,
+25 $^\circ$C) it gives 26.7 bar against 28.5 bar for van't Hoff and 27.4 bar
+for the single-law NaCl formula, whose $I\approx m\approx c$ approximation
+accounts for the 0.7 bar difference.
+
+\subsection{The pH of the boron split: declared, or solved}
+\label{sec:aqueous-split-ph}
+A module that carries boron as boric acid and borate
+(\texttt{aqueousSplit}) needs the base fraction
+\begin{equation}
+\alpha=\frac{m_{\mathrm{B(OH)_4^-}}}{m_{\mathrm{H_3BO_3}}+m_{\mathrm{B(OH)_4^-}}}
+\label{eq:aqueous-split-alpha}
+\end{equation}
+of the inlet bulk, and the recombined rejection is
+$1-R_{\mathrm{eff}}=(1-\alpha)(1-R_{\mathrm{acid}})+\alpha(1-R_{\mathrm{base}})$.
+The fraction is the package's: the curated formation constant, the case's
+activity model and a pH.  With \texttt{pH 8.2;} the pH is a declared label
+(with its \texttt{pHSource}), as before.  With \texttt{pH solve;} the pH is the
+one the package's speciation solves for the module inlet bulk, closing
+electroneutrality over the masters of the analysis (the lab analysis' charge
+imbalance is absorbed by H$^+$/OH$^-$, as in any speciation with a solved pH);
+$\alpha$ is then the one at that pH, the run prints \texttt{SOLVED}, and the
+KPI \texttt{split\_pH} reports it.  No stream carries a pH; one pH per module,
+frozen at the inlet.  The two rated-test inversions keep their own tests' pH.
+Validity: the activity model's band (Pitzer at seawater strength; Davies is
+announced beyond $I\approx0.5$).  Source: the C198 reduction; the solved pH is
+the speciation solver's, not a new model.
+
+\paragraph{The pH printed for a stream.}  A stream that carries no solid is speciated for the report by the same
+route the membrane module uses (plain speciation: no admitted mineral may form), so the pH of the stream table
+is the pH the module solved.  Before, the report equilibrated the admitted solids, and on a supersaturated stream
+printed the pH \emph{after} a precipitation that the stream does not carry (7.43 against 7.85 on the intake of
+\texttt{swro01\_campoDalias}).  A stream that does carry a solid keeps the coupled route.
+
+\subsection{Ions tied to one rejection}
+\label{sec:constant-rejection-sameas}
+In \texttt{constantRejection}, \texttt{Na ( sameAs Cl );} sets
+$R_{\mathrm{int,Na}}=R_{\mathrm{int,Cl}}$, the reference being a number or a
+value derived from a rated test.  Equal rejections of the charged masters keep
+the permeate electroneutral (checked at every station); chains and unknown
+references are refused by name.
+
+% Tutorials: swro01_campoDalias (slice C1) uses \texttt{pH solve;} on the
+% seawater feed; the declared-number form stays in the data-sheet reading.
+
+\subsection{Barite and amorphous silica in seawater on Pitzer-HMW}
+\label{sec:c661-barite-silica}
+
+\paragraph{Barite (Monnin 1999 model).}
+The saturation index is $\mathrm{SI}=\log_{10}(a_{\mathrm{Ba}^{2+}}a_{\mathrm{SO_4}^{2-}}/K_{sp})$ with the
+\emph{free-ion} activities of the speciation.  The solubility product is Monnin's
+(Chem.\ Geol.\ 153 (1999) 187, Eq.~13, p.~192; fit to Blount's pure-water solubilities)
+\begin{equation}
+ \ln K_{sp}=275.053-43.014\ln T-\frac{15806.30}{T},\qquad \log_{10}K_{sp}(298.15)=-10.005,
+\end{equation}
+carried as the solid phase \texttt{bariteMonnin1999}.  It is valid \emph{only} with the activity
+coefficients it was derived with (Monnin 1988, Chem.\ Geol.\ 71, p.~290): no Ba--SO$_4$ virial
+coefficient ($\beta^{(0)}=\beta^{(1)}=\beta^{(2)}=C^\phi=0$, \texttt{Ba-SO4.dat}), the neutral ion pair
+$\mathrm{Ba^{2+}+SO_4^{2-}\rightleftharpoons BaSO_4^0}$ with $\ln K_{\mathrm{assoc}}=6.5032-383.677/T$
+($\log K_{\mathrm{assoc}}(298.15)=2.2654$, $\Delta H=+3.190$~kJ/mol; Eq.~15, p.~194) and activity
+coefficient of the neutral equal to one, the BaCl$_2$ binary set evaluated from Table~3 (p.~205) with
+Eq.~A1 at 298.15~K ($\beta^{(0)}=0.29075$, $\beta^{(1)}=1.25002$, $C^\phi=-0.030467$,
+$\alpha_1=2$), $\theta_{\mathrm{Na,Ba}}=0$ and $\psi_{\mathrm{Na,Ba,Cl}}=0.0128$ (Table~4, p.~206).  All
+other Ba mixing terms are zero by his statement (p.~191).  The PHREEQC barite
+($\log K_{sp}=-9.88$) stays in the record for the Davies cases; Monnin 1988's
+$-10.008$ agrees with the 1999 value to 0.003.  Validity: 25~$^\circ$C here (the engine's pair
+records carry the 25~$^\circ$C value; Monnin's constants run to 200~$^\circ$C and 1~kbar); moderate
+ionic strength, no Ba mixing with Mg, Ca, K (seawater is within his stated reach, p.~191; brines
+above $I\approx 3$ are not).
+
+\paragraph{Aqueous silica.}
+Neutral $\mathrm{H_4SiO_4}$ ($\equiv$ SiO$_2$(aq)) takes $\ln\gamma=2\sum_i\lambda_i m_i$ with the
+25~$^\circ$C values of Azaroual, Fouillac \& Matray (Chem.\ Geol.\ 140 (1997) 155, Table~1, p.~157):
+$\lambda_{\mathrm{Na}}=0.0925$, $\lambda_{\mathrm K}=0.03224$, $\lambda_{\mathrm{Ca}}=\lambda_{\mathrm{Mg}}=0.2925$,
+$\lambda_{\mathrm{SO_4}}=-0.13963$, $\lambda_{\mathrm{Cl}}=0$ (reference ion), $\lambda_{\mathrm{HCO_3}}=0.0016$
+(estimated from their Eq.~7, not measured).  Their temperature function (Eq.~9, p.~159, constants of
+Table~2) is $\lambda(T)=a_1+a_2T+a_3/T+a_4\ln T+a_5/(T-263)+a_6T^2+a_7/(680-T)+a_8/(T-227)$; evaluated
+at 298.15~K it returns Table~1 for Na, K, SO$_4$ and Mg/Ca (checked), but the engine records hold
+only the 25~$^\circ$C value.  The paper prints \emph{no} amorphous-silica $K_{sp}$: its $\lambda$ are
+relative to the measured pure-water solubility of Marshall \& Chen.  The shipped
+\texttt{SiO2a} $\log K=-2.71$ (PHREEQC, public domain; $\approx 117$~mg\,SiO$_2$/kg) is kept; its
+agreement with Marshall \& Chen's pure-water value is NOT verified here (their paper is not in the
+literature folder).  $\mathrm{H_3SiO_4^-}$ (4\,\% of dissolved silica at pH 8.2) has no Pitzer
+parameter and is omitted from the scratch case.
+
 \subsection{Batch diafiltration: the same flux law, once per instant}\label{sec:batch-diafiltration}
 
 Everything above serves a steady module marching down a channel.  At
@@ -34906,6 +35570,44 @@ membrane01's seawater: the specific energy with and without the device,
 beside the thermodynamic minimum, and the exchanger's specification sheet
 (an array of rotors from a declared rated flow, not costed).
 \end{tutoriallink}
+
+\paragraph{A declared rotor count (C661, slice P).}
+The array of a pressure exchanger is sized as
+$n=\lceil Q_{LP}/Q_{\mathrm{rated}}\rceil$ rotors in parallel per train, with
+$Q_{\mathrm{rated}}$ the maker's declared flow.  A ceiling is discontinuous: a
+change of a few parts in a thousand in the low-pressure flow (a density, a
+recovery) can add a rotor to the plant and with it a piping run and a layout
+item.  A case may therefore \emph{declare} the installed count,
+\begin{verbatim}
+designRules { ... installed { count 7; source "..."; reason "..."; } }
+\end{verbatim}
+in the grammar the pump sizer already uses.  The declared $n$ replaces the
+ceiling and the run announces it, with the computed ceiling beside it.  The
+flow per rotor $Q_{LP}/n$ must stay inside the maker's window
+$[Q_{\min},Q_{\mathrm{rated}}]$: above the rated flow, or below
+\texttt{minFlowPerUnit} when that is declared, the sizer refuses by name.
+\texttt{source} and \texttt{reason} are required.  The sizing item carries
+\texttt{rotorsDeclared~=~1}.  In \texttt{swro01\_campoDalias} the count is
+declared as 7 per train (42 for the plant), the value the ceiling gives today,
+so no row moves.
+
+\paragraph{Energy balance of the pressure exchanger.}\label{sec:px-energy}
+The pressure exchanger moves pressure between two liquid streams and does no shaft work.
+The hydraulic model fixes the high-pressure outlet pressure by the pressure-transfer efficiency,
+$E_\mathrm{out}=\eta E_\mathrm{in}$ with $E=\sum_k Q_k P_k$, so a power
+$W_\mathrm{lost}=(1-\eta)E_\mathrm{in}$ is dissipated in the duct.  That power is not lost:
+the device is adiabatic ($Q=0$), hence
+\begin{equation}
+  \sum_{\mathrm{out}} F_j\,h_j(T_\mathrm{out},P_j,\mathbf z_j)=\sum_{\mathrm{in}} F_j\,h_j(T_j,P_j,\mathbf z_j),
+\end{equation}
+and one common outlet temperature $T_\mathrm{out}$ is the root of this scalar equation (secant
+iteration), every $h$ priced by the surface the energy report uses.  For a liquid the pressure leg of
+$h$ is $v(1-\alpha T)\,\mathrm{d}P$, so $T_\mathrm{out}$ rises by roughly
+$W_\mathrm{lost}/\sum F c_p$ (about $0.03$~K for a seawater RO exchanger at $\eta=0.95$).
+One common temperature is used because the two outlets leave the same rotor and the inlets are
+required to lie within $0.5$~K; a split by heat capacity would move the result far inside the
+uncertainty of $\eta$.  If a component cannot be priced on the formation surface the outlets stay
+isothermal and the run says so.  Source: first law for a steady open system, no work, no heat.
 
 % ---------------------------------------------------------------------
 \section{Compressor design: machine, stages, intercooling, driver}\label{sec:compressor-design}
@@ -44416,6 +45118,7 @@ $\Lambda$                   & Wilson binary parameter \\
 
 \begin{thebibliography}{99}
 
+\bibitem{millero1971} Millero, F. J. (1971).  The molal volumes of electrolytes.  \emph{Chem. Rev.} 71(2), 147--176.
 \bibitem{Westerberg1979} Westerberg, A. W., Hutchison, H. P.,
 Motard, R. L., \& Winter, P., \emph{Process Flowsheeting},
 Cambridge University Press, 1979.  The first textbook on

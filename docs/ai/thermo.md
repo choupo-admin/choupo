@@ -662,7 +662,7 @@ map (`[basis] charged components present`): n_Na is fixed by the other
 ions' charge and n_NaOH is the rest of the sodium total.  The component vector must be electroneutral (close the analysis on
 Cl); the kernel solves the pH.  Do NOT write `aqueousSpeciation` on an ion or
 on H3BO3 to force the shape.  Theory Guide `sec:c661-ion-component-basis`
-(fragment `docs/design/c661-r-theory.tex` until slice D merges it).
+(Theory Guide).
 
 **Caustic soda to 50 wt %: `model OlssonNaOH;` (C377 b, 2026-11-12).**  The
 Na-OH Pitzer pair is fitted to Parker's heats of dilution up to 6 mol/kg

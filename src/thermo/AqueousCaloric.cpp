@@ -73,7 +73,7 @@ scalar componentCharge(const ThermoPackage& pkg, std::size_t i)
 }
 
 //  R5 over the APPARENT components: charge is conserved by every speciation,
-//  so the true basis carries the components' net charge.
+//  so the aqueous-species basis carries the components' net charge.
 scalar componentRelativeCharge(const ThermoPackage& pkg, const sVector& x)
 {
     scalar net = 0.0, gross = 0.0;
@@ -141,7 +141,7 @@ SaltPieces saltPieces(const ThermoPackage& pkg, scalar T, const sVector& x)
     p.s0 = el.standardSaltEntropy(T);
     p.sol.standardG = x[is] * (p.h0 - T * p.s0);
     const scalar lnG = std::log(el.gammaPM(m, T));
-    //  The true species: nu_c cations and nu_a anions per formula unit.  Only
+    //  The aqueous species: nu_c cations and nu_a anions per formula unit.  Only
     //  nu_c ln gamma_c + nu_a ln gamma_a = nu ln gamma_pm is defined for a
     //  neutral salt, so each ion carries ln gamma_pm.
     p.sol.species = { { "cation", nuC * x[is],  zC, lnG },
@@ -149,9 +149,9 @@ SaltPieces saltPieces(const ThermoPackage& pkg, scalar T, const sVector& x)
     return p;
 }
 
-//  ---- THE MULTI-SPECIES TRUE BASIS (C661 A1b) -------------------------------
+//  ---- THE MULTI-SPECIES AQUEOUS-SPECIES BASIS (C661 A1b) -------------------------------
 //
-//  The standard state of one true species at T on the hypothetical ideal
+//  The standard state of one aqueous species at T on the hypothetical ideal
 //  1 mol/kg, H+(aq) = 0:
 //    master      h = hfAq + cpAq (T - Tr),  s = sAq + cpAq ln(T/Tr)  (its record;
 //                no cpAq: flat, the same reading the enthalpy rung makes);
@@ -232,7 +232,7 @@ struct TruePieces
     std::string affinityAt;
     scalar      affinityG = 0.0;     // sum n_j A_j [J]: G(species) - G(components)
     std::size_t nReactions = 0;
-    scalar      charge = 0.0;        // |sum z m| / sum |z| m on the true species
+    scalar      charge = 0.0;        // |sum z m| / sum |z| m on the aqueous species
     scalar      phi = 1.0, pH = 7.0, I = 0.0;
     std::string refusal;             // non-empty: why it cannot be priced
     Refusal     refusalCode = Refusal::none;
@@ -313,7 +313,7 @@ TruePieces truePieces(const ThermoPackage& pkg, scalar T, const sVector& x)
     if (p.charge > chargeTolerance)
     {
         std::ostringstream o;
-        o << "the solved true species carry a net charge (|sum z m| / sum |z| m = "
+        o << "the solved aqueous species carry a net charge (|sum z m| / sum |z| m = "
           << p.charge << " > " << chargeTolerance << ")";
         p.refusalCode = Refusal::chargedBasis;
         p.refusal = o.str();
@@ -437,7 +437,7 @@ AqueousState evaluateMultiSpecies(const ThermoPackage& pkg, scalar T, const sVec
     }
     if (first)
         std::cerr << "[thermo] S_liquid (speciated electrolyte): S = (H - G)/T, G on"
-                     " the " << p.sol.species.size() << " true species of the solved"
+                     " the " << p.sol.species.size() << " aqueous species of the solved"
                      " speciation (" << model << "; first liquid: pH " << p.pH
                   << ", I " << p.I << " mol/kg, phi " << p.phi << ", "
                   << p.nReactions << " formations, max |A/RT| " << p.maxAffinity
@@ -619,7 +619,7 @@ Refusal classify(const ThermoPackage& pkg, const sVector& x, std::string* why)
     if (q > chargeTolerance)
     {
         std::ostringstream o;
-        o << "the liquid's true basis carries a net charge (|sum z n| / sum |z| n = "
+        o << "the liquid's aqueous-species basis carries a net charge (|sum z n| / sum |z| n = "
           << q << " > " << chargeTolerance << "): H and S would depend on the"
              " H+(aq) = 0 convention";
         return refuseWith(Refusal::chargedBasis, o.str(), why);
@@ -650,7 +650,7 @@ Refusal classify(const ThermoPackage& pkg, const sVector& x, std::string* why)
     //  What is left: a solute with no ion-priced enthalpy, or a liquid whose
     //  solutes are all ion-priced (C661 A2: onAqueousSpeciesLeg for a master
     //  ion or a neutral master; C631: onIonDerivedLeg for a strong titrant).
-    //  The second is the MULTI-SPECIES TRUE BASIS (C661 A1b): priced on the
+    //  The second is the MULTI-SPECIES AQUEOUS-SPECIES BASIS (C661 A1b): priced on the
     //  reactive engine's own speciation, under an activity model that carries
     //  its osmotic coefficient (pitzerHMW).
     for (std::size_t i = 0; i < comps.size() && i < x.size(); ++i)
@@ -660,7 +660,7 @@ Refusal classify(const ThermoPackage& pkg, const sVector& x, std::string* why)
                 + "' is not ion-priced (no aqueous ion rung for its enthalpy)", why);
     if (!reactive || !pkg.reactiveEngine())
         return refuseWith(Refusal::notIonPriced, "the package has no reactive"
-            " speciation engine: the true species of this liquid are not solved"
+            " speciation engine: the aqueous species of this liquid are not solved"
             " on it, so there is no speciation to build G on", why);
     if (!pkg.reactiveConfig()->organic.members.empty())
         return refuseWith(Refusal::notIonPriced, "the package declares a second"

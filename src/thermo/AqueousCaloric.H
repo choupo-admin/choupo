@@ -20,7 +20,7 @@
   (LiquidPropertyDoor.H): one door, a result that names its terms and its
   sources, and a refusal by name where the surface is not defined.
 
-  What it prices, on the TRUE species j of the liquid (the solvent water w
+  What it prices, on the aqueous species j of the liquid (the solvent water w
   and the dissolved ions), on the hypothetical ideal 1 mol/kg, 1 bar standard
   state with H+(aq) = 0 (the convention cancels on an electroneutral basis):
 
@@ -45,7 +45,7 @@
         partner of ln gamma_Davies: its equilibrium is no minimum of any G).
     R4  x_solvent below the C631 reaction-heat bound (H steps there; S would
         inherit a step).
-    R5  a charged true basis, |sum z n| / sum |z| n > 1e-6 (H and S would then
+    R5  a charged aqueous-species basis, |sum z n| / sum |z| n > 1e-6 (H and S would then
         depend on the H+ convention).
     R6  OlssonNaOH: no ln-gamma accessor on ONE excess-Gibbs surface (its
         water activity and its enthalpy are separate fitted correlations;
@@ -53,7 +53,7 @@
   Today (A1) the door is called only where S_liquid_formation refused before;
   where S was priced it is not consulted, so those values do not move.
 
-  THE MULTI-SPECIES TRUE BASIS (C661 A1b; sec:aqueous-caloric-speciated).  On
+  THE MULTI-SPECIES AQUEOUS-SPECIES BASIS (C661 A1b; sec:aqueous-caloric-speciated).  On
   a REACTIVE package whose solutes are all ion-priced (ion components, neutral
   masters, strong titrants) and whose activity model carries its own osmotic
   coefficient (pitzerHMW), j runs over the species of the package's OWN plain
@@ -128,13 +128,13 @@ struct Terms
     scalar solventGH = 0.0;   // n_w [-T^2 d(g*_w/T)/dT - h*_w]: the pure-water
                               // record's h and s are not an exact
                               // Gibbs-Helmholtz pair (a datum finding, printed)
-    //  The multi-species true basis only (C661 A1b); 0 on the single-salt path.
+    //  The multi-species aqueous-species basis only (C661 A1b); 0 on the single-salt path.
     scalar maxAffinity = 0.0; // I2: max |A/RT| over the formations present
     scalar affinityG   = 0.0; // sum n_j A_j [J/mol liquid]: G(species) - G(equilibrium)
     scalar trueCharge  = 0.0; // I4: |sum z m| / sum |z| m on the solved species
     scalar freeWater   = 0.0; // n_w^free: the solvent less the water bound by reaction progress
     std::size_t reactions = 0;// formations judged by I2
-    std::size_t species   = 0;// true species priced
+    std::size_t species   = 0;// aqueous species priced
 };
 
 struct AqueousState

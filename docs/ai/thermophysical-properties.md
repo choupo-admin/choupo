@@ -306,5 +306,5 @@ Refusals: a species with a record but no V0 is named in the "Passed over" list (
 planted; add `volumetric { V0 }` with its source, or declare `massWithoutVolume`); T outside the
 record's `Trange` (293-303 K for the Millero 25 C table) is a typed hard-domain error. No Masson
 concentration term (no slope in the records): the dilute-reference law, seawater strength about
-+0.1 % on rho. Theory: `docs/design/c661-v-theory.tex`, label `sec:aqueous-density-ions`.
++0.1 % on rho. Theory: Theory Guide, label `sec:aqueous-density-ions`.
 

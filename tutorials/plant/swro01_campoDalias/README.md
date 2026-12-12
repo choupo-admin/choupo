@@ -140,6 +140,26 @@ their second route); every element 100.0000 %; energy at the boundary
 -0.18 kW of 21 490 kW exchanged; two unit residuals, both named: FeedMix
 0.32 kW of 235 kW (recycle lag, see `system/solverDict`) and PX -0.14 kW.
 
+## Four plots to read the plant by
+
+1. **The profile along a pressure vessel** (Plots, unit RO1, RO2a or RO2b; `reports/unitOperations/<unit>/profile.csv`):
+   feed and transmembrane pressure, the osmotic pressure difference at the wall, the net driving pressure
+   `NDP = J_w / A_w` (the flux law read backwards), the permeate flux, the polarisation factor and the bulk
+   solute.  The driving pressure falls along the vessel because the brine concentrates and the wall's osmotic
+   pressure climbs toward the applied pressure; the flux falls with it and the polarisation rises where the
+   crossflow slows.  The last element works hardest against the osmotic pressure.
+2. **Boron against pH** (Explore, species distribution, family boron, master BOH4, with a marker at each pass's
+   solved pH, kpi `split_pH`): boric acid passes a seawater membrane, borate does not.  At the first pass's pH
+   (about 8) boron is almost all boric acid and goes through; the second pass runs at pH 10 where it is borate and
+   is rejected.  The pH is the lever, not a membrane property.
+3. **Saturation indices** (`reports/unitOperations/<unit>/scaling.csv`, the generic CSV plot with the SI = 0
+   line): station 0 is the feed, station k the exit of module k, bulk and wall.  The wall reaches saturation first,
+   and a mineral above zero at the wall of the last module is the one an antiscalant or a lower recovery must
+   defend against.
+4. **The second law** (Plots, Second law): exergy destroyed by unit, and the plant's work against the least work of
+   separating its boundary streams, `W_sep_min`.  It shows how far desalination as built sits from its
+   thermodynamic minimum and which unit wastes the difference.
+
 ## Open, said plainly
 
 1. A RESTART FROM THE CONVERGED STATE FAILS ITS BARIUM BALANCE.  Seeded from
