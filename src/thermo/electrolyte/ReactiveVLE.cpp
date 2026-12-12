@@ -513,6 +513,28 @@ std::string ReactiveVLE::neutralSpeciesForBridge(
         }
         if (same) out += (out.empty() ? "" : "|") + r.species;
     }
+    //  C661 R (2026-12-09): a NEUTRAL MASTER is its own neutral species.
+    //  A component that bridges onto exactly one master, nu 1, of charge 0
+    //  (boron as H3BO3: the catalogue writes borate FROM boric acid, so
+    //  H3BO3 is the master and no reaction FORMS it) asks for a species
+    //  that no formation list can contain -- the search above, which reads
+    //  formed species only, came back empty and the package refused a
+    //  component whose reference form is the master itself.  Its reactions
+    //  are counted from that master (formation heat 0 by definition, as
+    //  speciesFormationHeat already prices a master).  Only reached when
+    //  the search found nothing, so no bridge that matched before moves.
+    if (out.empty() && want.size() == 1
+        && std::abs(want.begin()->second - 1.0) < 1.0e-12
+        && want.begin()->first != "H")
+    {
+        const std::string& m = want.begin()->first;
+        bool formed = false;
+        for (const auto& r : spec_->reactions())
+            if (r.species == m) { formed = true; break; }
+        scalar z = 1.0;
+        try { z = spec_->chargeOf(m); } catch (const std::exception&) {}
+        if (!formed && std::abs(z) < 1.0e-12) out = m;
+    }
     return out;
 }
 
