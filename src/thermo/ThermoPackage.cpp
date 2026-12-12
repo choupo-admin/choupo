@@ -68,6 +68,7 @@ License
 #include "core/Advisory.H"
 #include "thermo/pureFluid/SaturationCurve.H"
 #include "thermo/liquidProperty/DensityResolver.H"   // C390: the pure-component liquid volume
+#include "thermo/LiquidPropertyDoor.H"                // C661 A3: the solution's density, for the solutes' apparent volume
 #include "thermo/liquidProperty/PureFluidLeaf.H"       // C390: a reference equation's own h(T, P)
 #include "thermo/RecordResolver.H"   // case-local mirrored constant/mixtures/ (sealing)
 
@@ -5073,6 +5074,149 @@ void announcePressureLeg(const std::string& comp,
 }
 } // namespace
 
+//  C661 A3: the contract is in the header.
+ThermoPackage::SolutePressureLeg
+ThermoPackage::aqueousSolutePressureLeg(scalar T, scalar P, const sVector& x) const
+{
+    SolutePressureLeg leg;
+    const std::size_t N = std::min(n(), x.size());
+    std::size_t iw = N;
+    for (std::size_t i = 0; i < N; ++i)
+        if (components_[i].name() == "water") { iw = i; break; }
+    if (iw >= N || !(x[iw] > 0.0)) return leg;
+
+    const std::size_t iSalt = hasElectrolyte() ? electrolyte().soluteIndex() : n();
+    std::vector<std::size_t> sol;
+    for (std::size_t i = 0; i < N; ++i)
+    {
+        if (i == iw || !(x[i] > 0.0)) continue;
+        if (i != iSalt && !onIonDerivedLeg(i) && !onAqueousSpeciesLeg(i)) continue;
+        if (liquidPressureLeg(i, T, P).priced) continue;      // it has its own v (1 - alpha T) dP
+        sol.push_back(i);
+    }
+    if (sol.empty()) return leg;
+
+    //  One answer per state: H and S ask in turn, and a temperature solve
+    //  asks each state twice.
+    struct Memo { const ThermoPackage* pkg = nullptr; scalar T = 0.0, P = 0.0; sVector x; SolutePressureLeg leg; };
+    thread_local Memo memo;
+    if (memo.pkg == this && memo.T == T && memo.P == P && memo.x == x) return memo.leg;
+    auto keep = [&](const SolutePressureLeg& l)
+    { memo.pkg = this; memo.T = T; memo.P = P; memo.x = x; memo.leg = l; return l; };
+
+    for (std::size_t i : sol)
+        leg.solutes += (leg.solutes.empty() ? "" : " ") + components_[i].name();
+
+    const LiquidPressureLeg lw = liquidPressureLeg(iw, T, P);
+    if (!lw.priced)
+    {
+        leg.unpricedWhy = "the water's own pressure term is not priced, so there is no"
+                          " reference pressure to integrate from";
+        return keep(leg);
+    }
+    leg.Pref = lw.Pref;
+    scalar Peff = P;
+    if (lw.clamped) Peff = Psat(iw, T);          // held where the water's leg is held
+    //  The volume is read at the mid pressure, held just above psat_w(T) where
+    //  that lies higher (a hot brine: the door refuses pure water as a liquid
+    //  below its own saturation line; the water's leg holds its integrand at
+    //  the liquid's lower limit in the same way).
+    scalar Pmid = 0.5 * (Peff + leg.Pref);
+    {
+        scalar ps = 0.0;
+        try { ps = Psat(iw, T); } catch (const std::exception&) { ps = 0.0; }
+        if (std::isfinite(ps) && Pmid < 1.01 * ps) Pmid = 1.01 * ps;
+    }
+
+    scalar zAll = 0.0, zSolv = 0.0, mAll = 0.0, mSolv = 0.0;
+    sVector xa(n(), 0.0), x0(n(), 0.0);
+    for (std::size_t i = 0; i < N; ++i)
+    {
+        if (!(x[i] > 0.0)) continue;
+        const bool isSol = std::find(sol.begin(), sol.end(), i) != sol.end();
+        xa[i] = x[i]; zAll += x[i]; mAll += x[i] * components_[i].MW() * 1.0e-3;
+        if (!isSol) { x0[i] = x[i]; zSolv += x[i]; mSolv += x[i] * components_[i].MW() * 1.0e-3; }
+    }
+    for (auto& v : xa) v /= zAll;
+    for (auto& v : x0) v /= zSolv;
+
+    bool allWithoutVolume = true;
+    auto Vapp = [&](scalar Tq)
+    {
+        liquidProperty::Request q;
+        q.thermo = this; q.T = Tq; q.P = Pmid; q.record = false;
+        q.x = xa;
+        const liquidProperty::Result all = liquidProperty::density(q);
+        if (leg.source.empty())
+        {
+            leg.source = all.methodId;
+            for (std::size_t i : sol)
+            {
+                bool without = false;
+                for (const auto& lf : all.leaves)
+                    if (lf.component == components_[i].name() && lf.methodId == "massWithoutVolume")
+                        without = true;
+                if (!without) allWithoutVolume = false;
+            }
+        }
+        if (allWithoutVolume) return scalar(0.0);
+        q.x = x0;
+        const liquidProperty::Result solv = liquidProperty::density(q);
+        return mAll / all.value - mSolv / solv.value;       // m3 per mole of x
+    };
+    try
+    {
+        const scalar V = Vapp(T);
+        if (allWithoutVolume) return keep(leg);             // V_app = 0 by the case's declaration
+        const scalar d = 0.5;
+        bool up = true, down = true;
+        scalar Vp = V, Vm = V;
+        try { Vp = Vapp(T + d); } catch (const std::exception&) { up = false; }
+        try { Vm = Vapp(T - d); } catch (const std::exception&) { down = false; }
+        if (!up && !down)
+            throw std::runtime_error("the apparent volume has no temperature slope: the door"
+                                     " answers at T and at neither T + 0.5 K nor T - 0.5 K");
+        const scalar dVdT = (Vp - Vm) / ((up ? d : 0.0) + (down ? d : 0.0));
+        if (!std::isfinite(V) || !std::isfinite(dVdT))
+            throw std::runtime_error("the apparent volume is not finite");
+        leg.Vapp = V; leg.dVappdT = dVdT;
+        leg.h = (V - T * dVdT) * (Peff - leg.Pref);
+        leg.s = -dVdT * (Peff - leg.Pref);
+        leg.priced = true;
+    }
+    catch (const std::exception& ex)
+    {
+        leg.priced = false; leg.h = 0.0; leg.s = 0.0;
+        leg.unpricedWhy = std::string("the density door gave no apparent volume: ") + ex.what();
+    }
+    return keep(leg);
+}
+
+namespace {
+void announceSolutePressureLeg(const ThermoPackage::SolutePressureLeg& l)
+{
+    if (l.solutes.empty()) return;
+    static std::mutex m;
+    static std::set<std::string> said;
+    std::lock_guard<std::mutex> lock(m);
+    if (!l.priced)
+    {
+        if (!l.unpricedWhy.empty() && said.insert("not|" + l.solutes).second)
+            std::cerr << "[thermo] liquid pressure term (aqueous solutes " << l.solutes
+                      << "): NOT PRICED, so the liquid enthalpy carries the water's v dP only"
+                         " and a pump's work on the solutes' volume appears as heat -- "
+                      << l.unpricedWhy.substr(0, 300) << "\n";
+        return;
+    }
+    if (said.insert(l.solutes + "|" + l.source).second)
+        std::cerr << "[thermo] liquid pressure term (aqueous solutes " << l.solutes
+                  << "): V_app (1 - alpha_app T) dP from the water's reference pressure "
+                  << l.Pref * 1.0e-3 << " kPa to P, added to the water's own term; V_app ="
+                     " v(solution) - v(solvent alone) and its temperature slope from the"
+                     " liquid-density door (" << l.source << ")\n";
+}
+} // namespace
+
 scalar ThermoPackage::liquidPressureEnthalpy(scalar T, scalar P, const sVector& x) const
 {
     scalar h = 0.0;
@@ -5083,6 +5227,9 @@ scalar ThermoPackage::liquidPressureEnthalpy(scalar T, scalar P, const sVector& 
         announcePressureLeg(components_[i].name(), l);
         h += x[i] * l.h;
     }
+    const SolutePressureLeg sl = aqueousSolutePressureLeg(T, P, x);
+    announceSolutePressureLeg(sl);
+    if (sl.priced) h += sl.h;
     return h;
 }
 
@@ -5094,6 +5241,8 @@ scalar ThermoPackage::liquidPressureEntropy(scalar T, scalar P, const sVector& x
         if (x[i] <= 0.0) continue;
         s += x[i] * liquidPressureLeg(i, T, P).s;
     }
+    const SolutePressureLeg sl = aqueousSolutePressureLeg(T, P, x);     // C661 A3
+    if (sl.priced) s += sl.s;
     return s;
 }
 

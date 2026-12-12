@@ -479,7 +479,42 @@ public:
     //  The exact leg; `metastable` follows the liquid root below psat(T) instead of
     //  holding the leg at psat(T) (the grid's nodes above the bubble point).
     LiquidPressureLeg liquidPressureLegAt(std::size_t i, scalar T_K, scalar P_Pa, bool metastable) const;
-    //  sum_i x_i leg_i: the liquid leg's correction [J/mol] and [J/mol/K].
+    //  THE SOLUTES' SHARE OF THE PRESSURE LEG IN AN AQUEOUS ELECTROLYTE LIQUID
+    //  (C661 A3).  A dissolved ion or salt has no saturation line, so it has
+    //  no leg of its own above; yet it occupies volume, a pump's work on the
+    //  brine is v_solution dP, and an enthalpy that carries only the water's
+    //  v_w dP turns the difference into heat that was never dissipated.  The
+    //  water keeps its leg UNCHANGED; added, per mole of `x`, between the
+    //  water's fixed P_ref and P (held at psat_w(T) where the water's is):
+    //
+    //      V_app(T, P) = v_door(x) - (1 - X_s) v_door(x with the solutes removed)
+    //      h = [V_app - T (dV_app/dT)] (P - P_ref),   s = -(dV_app/dT) (P - P_ref)
+    //
+    //  v_door the ONE liquid-density door (liquidProperty::density, no use
+    //  recorded), V_app and its slope taken at the mid pressure (exact for a
+    //  V_app linear in P; held at 1.01 psat_w(T) where that is higher, the
+    //  liquid's lower limit), the slope a central difference of 0.5 K (one-sided
+    //  at the edge of the door's temperature domain).  Solutes: every
+    //  component other than water that is priced on an aqueous-ion enthalpy
+    //  rung (the single-salt electrolyte solute, the ion-derived leg, an
+    //  aqueous-species master) and has no leg of its own.  A liquid whose
+    //  solutes are ALL under the case's `massWithoutVolume` hypothesis has
+    //  V_app = 0 by declaration: no term, nothing said.  Where the door
+    //  refuses the volume the term is NOT priced and the run says so once.
+    struct SolutePressureLeg
+    {
+        bool        priced = false;
+        scalar      h = 0.0;            // J per mole of x
+        scalar      s = 0.0;            // J/K per mole of x
+        scalar      Vapp = 0.0;         // m3 per mole of x, at (T, mid pressure)
+        scalar      dVappdT = 0.0;      // m3/K per mole of x
+        scalar      Pref = 0.0;         // Pa, the water's reference pressure
+        std::string solutes;            // the components the term stands for
+        std::string source;             // the door's method
+        std::string unpricedWhy;        // set when the term COULD NOT be priced
+    };
+    SolutePressureLeg aqueousSolutePressureLeg(scalar T_K, scalar P_Pa, const sVector& x) const;
+    //  sum_i x_i leg_i + the solutes' share: the liquid leg's correction [J/mol] and [J/mol/K].
     scalar liquidPressureEnthalpy(scalar T_K, scalar P_Pa, const sVector& x) const;
     scalar liquidPressureEntropy(scalar T_K, scalar P_Pa, const sVector& x) const;
 

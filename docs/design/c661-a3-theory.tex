@@ -1,0 +1,76 @@
+% Theory Guide fragment, C661 slice A3 (to be placed by slice D, the owner of theoryGuide.tex).
+\paragraph{The pressure term of the dissolved solutes.}
+\label{sec:aqueous-caloric-pressure}
+
+The liquid enthalpy of the generic surface is a base function at one fixed pressure,
+$P_{\mathrm{ref}}=p^{\mathrm{sat}}_w(298.15~\mathrm{K})$, plus, for every component that has a
+saturation line, its own pressure term $\int_{P_{\mathrm{ref}}}^{P} v_i\,(1-\alpha_i T)\,dP$.
+A dissolved ion or salt has no saturation line and so no such term; yet it occupies volume.  A pump
+puts $v_{\mathrm{solution}}\,\Delta P/\eta$ into a brine, and an enthalpy that carries only the
+water's $v_w\,dP$ turns the difference, $(v_{\mathrm{solution}}-x_w v_w)\,\Delta P$, into a
+temperature rise that no dissipation caused: heat and destroyed exergy that are not there.
+
+\emph{Law as implemented}
+(\texttt{ThermoPackage::aqueousSolutePressureLeg}).  The water's term is unchanged (its reference
+equation, between the same fixed limits).  Per mole of liquid of composition $x$, with $X_s$ the
+mole fraction of the solutes and $v_{\mathrm{door}}$ the molar volume from the one liquid-density
+door, the apparent volume of the solutes is
+\begin{equation}
+  V_{\mathrm{app}}(T,P) \;=\; v_{\mathrm{door}}(T,P,x)\;-\;(1-X_s)\,
+      v_{\mathrm{door}}\!\left(T,P,x^{\mathrm{solvent}}\right),
+  \label{eq:aq-vapp}
+\end{equation}
+$x^{\mathrm{solvent}}$ being $x$ with the solutes removed and renormalised (pure water in a
+water--salt liquid), and the term added to the liquid's enthalpy and entropy is
+\begin{equation}
+  \Delta h_P \;=\; \Bigl[V_{\mathrm{app}} - T\,\Bigl(\frac{\partial V_{\mathrm{app}}}{\partial T}\Bigr)_{P}\Bigr]
+                   (P-P_{\mathrm{ref}}),
+  \qquad
+  \Delta s_P \;=\; -\Bigl(\frac{\partial V_{\mathrm{app}}}{\partial T}\Bigr)_{P}(P-P_{\mathrm{ref}}),
+  \label{eq:aq-pressure-leg}
+\end{equation}
+that is $V_{\mathrm{app}}(1-\alpha_{\mathrm{app}}T)\,\Delta P$ with
+$\alpha_{\mathrm{app}}=\partial\ln V_{\mathrm{app}}/\partial T$.  $V_{\mathrm{app}}$ and its slope
+are taken at the mid pressure $\tfrac12(P+P_{\mathrm{ref}})$ (exact for a $V_{\mathrm{app}}$ linear
+in $P$; held at $1.01\,p^{\mathrm{sat}}_w(T)$ where that is higher, since below it the solvent
+alone is not a liquid); the slope is a central difference of $0.5$~K, one-sided at the edge of the door's
+temperature domain.  Where the water's own term is held at $p^{\mathrm{sat}}_w(T)$ (a pressure below
+it), so is this one.  Both limits are fixed, so $(\partial h/\partial T)_P=T(\partial s/\partial T)_P$
+and $\Delta h_P-T\,\Delta s_P=\int V_{\mathrm{app}}\,dP$: the Gibbs energy gains exactly the
+solutes' $\int v\,dP$.
+
+\emph{What the sum is.}  Water's term plus Eq.~\eqref{eq:aq-pressure-leg} is the pressure term of
+the volume the door prices, $v_{\mathrm{door}}$: the volume a pump, a pressure exchanger and a
+membrane module already read.  A density law with no pressure term (a solution law in $T$ and
+composition) therefore gives an incompressible liquid in the enthalpy too: the compression of the
+water in its reference equation is returned by $V_{\mathrm{app}}$.
+
+\emph{Which solutes.}  Every component other than water that is priced on an aqueous-ion enthalpy
+rung (the solute of a single-salt electrolyte package, a component on the ion-derived leg, an
+aqueous-species master, Sec.~\ref{sec:aqueous-caloric-species}) and has no pressure term of its
+own.  A molecular cosolute keeps its own term.  A liquid with no such solute, pure water
+included, is priced exactly as before.
+
+\emph{Where there is no term.}  (i) A case that declares the hypothesis
+\texttt{massWithoutVolume} for all its solutes has $V_{\mathrm{app}}=0$ by its own declaration: no
+term.  (ii) Where the door refuses the volume (no density route for the set, a state outside a
+record's temperature range) the term is not priced, and the run says so once, by name; the
+enthalpy is then discontinuous across that limit by $V_{\mathrm{app}}\,\Delta P$ (about
+$0.1$~kJ per mole of NaCl at 60~bar).  (iii) A lumped molecular salt with no enthalpy datum has no
+liquid enthalpy at all; nothing is added to a refusal.
+
+\emph{Validity.}  That of the density route the door takes: the solution law's fitted window, or
+the standard-state volumes of Sec.~\ref{sec:aqueous-density-ions} (25~$^\circ$C, no concentration
+term, $\alpha_{\mathrm{app}}=0$).  No partial molar compressibility of the solutes is carried
+unless the door's method carries pressure.
+
+\emph{Check (the pump identity).}  An adiabatic pump with $w_{\mathrm{useful}}=\eta\,w$ destroys
+$\dot{Ex}_d=(T_0/T_{lm})(1-\eta)\,\dot W$ when the enthalpy's volume is the pump's.  A
+$0.62$~mol/kg NaCl brine (single-salt Pitzer package, solution-law density
+$1021.7$~kg\,m$^{-3}$), $2\to62$~bar at $\eta=0.80$, $\dot W=376.49$~kW: the identity gives
+$75.236$~kW; the run's exergy ledger read $79.024$~kW before this term ($+5.0\,\%$, $3.8$~kW of
+destruction that is not there, $1.0\,\%$ of the shaft work) and reads $75.215$~kW with it
+($-2.9\times10^{-4}$).  A second pump, $62\to65$~bar at $\eta=0.60$: $+2.1\,\%$ before,
+$-2.2\times10^{-5}$ after.  The remainder on the first pump is the pump's own law: its useful work
+is $v(T_{\mathrm{in}})\,\Delta P$, while the liquid warms by $0.49$~K along the path and expands by
+$\alpha\,\Delta T/2=6.4\times10^{-5}$, so $\int v\,dP$ exceeds $\eta\,w$ by $0.019$~kW.
