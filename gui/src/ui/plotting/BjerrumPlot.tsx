@@ -69,7 +69,11 @@ function speciesLabel(name: string): string {
     : name;
 }
 
-export function BjerrumPlot({ csv, family, T, master, open }: {
+export function BjerrumPlot({ csv, family, T, master, open, markers }: {
+  /** Vertical lines at pH values the ENGINE solved elsewhere (e.g. the pH
+   *  each membrane pass's aqueousSplit solved: kpi `split_pH`).  Drawn as
+   *  given; nothing here computes a pH. */
+  markers?: { pH: number; label: string }[];
   /** The merged sweep: `pH,<species>…[,netCharge]`. */
   csv: string;
   /** Family label for the title (from BJERRUM_FAMILIES). */
@@ -179,6 +183,16 @@ export function BjerrumPlot({ csv, family, T, master, open }: {
         },
         margin: { ...darkLayout.margin, r: hasCharge ? 76 : 24, b: 62 },
         xaxis: { ...darkLayout.xaxis, title: { text: xTitle } },
+        ...(markers && markers.length > 0 ? {
+          shapes: markers.map((m) => ({
+            type: "line", xref: "x", yref: "paper", x0: m.pH, x1: m.pH, y0: 0, y1: 1,
+            line: { color: PLOT_COLORS.warm2, width: 1.5, dash: "dot" },
+          })),
+          annotations: markers.map((m, i) => ({
+            xref: "x", yref: "paper", x: m.pH, y: 1 - 0.06 * (i % 4), text: m.label,
+            showarrow: false, xanchor: "left", font: { ...darkLayout.font, size: 10 },
+          })),
+        } : {}),
         yaxis: {
           ...darkLayout.yaxis,
           title: { text: "molality  (mol/kg water)   (log)" },

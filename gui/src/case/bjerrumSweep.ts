@@ -142,6 +142,12 @@ export const BJERRUM_FAMILIES: BjerrumFamily[] = [
     total: 2.0e-3, gas: "H2S",
     counter: { species: "Na", perMaster: 1, salt: "NaHS" },
     note: "the other sour-water family" },
+  //  C661 G: the seawater plant's boron.  H3BO3 is the master the curated
+  //  chemistry (data/standards/chemistry/BOH4-formation.dat, masters H3BO3 and H) declares; the
+  //  default total is the seawater's 5.3 mg/L as B (0.49 mmol/kg).
+  { id: "boron", label: "boron (H₃BO₃ / B(OH)₄⁻)", master: "H3BO3",
+    total: 4.9e-4,
+    note: "boric acid passes a seawater membrane, borate does not: the pH of each pass sets the split" },
   { id: "acetate", label: "acetate (CH₃COOH / CH₃COO⁻)", master: "Acetate",
     total: 2.0e-3,
     counter: { species: "Na", perMaster: 1, salt: "CH₃COONa" },
@@ -394,6 +400,20 @@ export function collapseChargeAdvisories(notes: string[]): string[] {
   for (const n of notes) {
     if (!CHARGE_ADVISORY.test(n)) { out.push(n); continue; }
     if (!placed) { out.push(one); placed = true; }   // keep its place in the order
+  }
+  return out;
+}
+
+/** The pH each membrane pass SOLVED, read from the engine's kpis (`split_pH`
+ *  of every unit that publishes one: spiralWoundModule with an aqueousSplit
+ *  block), as vertical markers for the Bjerrum plot.  Reads, never computes. */
+export function splitPhMarkers(
+  kpis: { [unit: string]: { [key: string]: number } } | undefined,
+): { pH: number; label: string }[] {
+  const out: { pH: number; label: string }[] = [];
+  for (const [unit, k] of Object.entries(kpis ?? {})) {
+    const v = k?.["split_pH"];
+    if (typeof v === "number" && Number.isFinite(v)) out.push({ pH: v, label: `${unit} pH ${v.toFixed(2)}` });
   }
   return out;
 }
