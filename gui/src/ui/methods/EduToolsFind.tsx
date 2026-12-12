@@ -37,7 +37,7 @@ import { IconSearch } from "@tabler/icons-react";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 
 import type { EduDoc, EduHit } from "./eduToolsIndex.js";
-import { openMethodToolAt } from "./registry.js";
+import { openMethodToolAt, treePathOf } from "./registry.js";
 
 // ---- open / close, one home for both entry points --------------------------
 
@@ -179,7 +179,7 @@ export function EduHitRow(props: {
       <Group gap={6} wrap="wrap">
         <Text size="sm" fw={600}>{d.toolLabel}</Text>
         <Badge size="xs" variant="light" color="gray">{KIND_LABEL[d.kind]}</Badge>
-        <Text size="xs" c="dimmed">{d.discipline}</Text>
+        <Text size="xs" c="dimmed" data-find-path="">{treePathOf(d.tool).map((n) => n.title).join(" > ") || d.discipline}</Text>
       </Group>
       {d.chapter && (
         <Text size="xs" mt={2}>→ {d.chapter}</Text>
