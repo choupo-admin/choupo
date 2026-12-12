@@ -25451,6 +25451,8 @@ defect — look for what else went with it.
 
 > **C670. DATA: THE IDEAL-GAS CP OF N2 (AND O2) FALLS INSIDE ITS OWN 250-1500 K WINDOW (2026-12-12).**  Found while building C667.  data/standards/components/N2.dat:48-55, a cubic with 'primary re-citation pending': 33.28 J/(mol K) at 1200 K, 31.68 at 1500 K, falling where the real Cp rises.  Re-read the primary, correct or close the window, check the cases above 1200 K.  Main's lane (data).  Status: BACKLOG.tsv.
 
+> **C671. EDUTOOLS: THERMODYNAMICS VIRTUAL LABS, PARETO (2026-12-12).**  Vítor: a set of virtual laboratories that makes thermodynamics intuitive without a bench, e.g. an adiabatic piston, few and well chosen.  Starting proposal: adiabatic piston (reversible against sudden), throttling (ideal against real gas), rigid tank of water against the critical density, mixing and entropy generation, a binary heated at constant pressure.  Each one idea, predict-move-read, states from the engine.  Design first (docs/design/c671-thermo-virtual-labs.md), measuring what the engine can feed today.  Status: BACKLOG.tsv.
+
 > **C656. EDUTOOL: WHERE LOGIC REACHES, NO HAMMER IS NEEDED (2026-12-08).**  Vítor, relayed by Gates 16:31: an introductory page on how far logic (balances, second law, phase rule, the proofs of nine) plus an assumed efficiency and correlations take a prediction (about +/-20 %) and where the band breaks.  Owner: EduTools.  Status: BACKLOG.tsv.
 
 > **C657. PLOTS: THE CHECKS PANEL AND EXERGY DESTROYED PER UNIT (2026-12-08).**  Vítor, on the acetonePlant first-law plot.  After the common verdict contract.  Status: BACKLOG.tsv.

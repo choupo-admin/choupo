@@ -454,6 +454,68 @@
       ]
     },
     {
+      "id": "reactors",
+      "title": "Reactors",
+      "intro": "The mole balance of a species on a reacting volume and the energy balance beside it; the batch reactor, the stirred tank and the plug-flow tube; then the rate constant, the sizing of a reactor, the reactor models by the data available, the equilibrium limit, the feed ratio of a recycle loop, the thermal stability of a stirred tank, the catalyst pellet and the fluidised bed.",
+      "href": "/app/?workspace=methods&family=reactors",
+      "steps": [
+        {
+          "tool": "reactor-balances",
+          "label": "Balances",
+          "why": "In, out, generation and accumulation of a species; the design equations of the batch reactor, the stirred tank and the tube; the adiabatic temperature rise.",
+          "href": "/app/?workspace=methods&tool=reactor-balances"
+        },
+        {
+          "tool": "how-do-we-know-k",
+          "label": "Rate constants",
+          "why": "The rate constant of the generation term, from a transient decay, an Arrhenius plot and fall-off.",
+          "href": "/app/?workspace=methods&tool=how-do-we-know-k"
+        },
+        {
+          "tool": "levenspiel",
+          "label": "Sizing",
+          "why": "Reactor volume as an area: the plug-flow integral against the stirred-tank rectangle.",
+          "href": "/app/?workspace=methods&tool=levenspiel"
+        },
+        {
+          "tool": "reactor-ladder",
+          "label": "Models",
+          "why": "Conversion, equilibrium and kinetic reactor models, ordered by the data each requires.",
+          "href": "/app/?workspace=methods&tool=reactor-ladder"
+        },
+        {
+          "tool": "approach-to-equilibrium",
+          "label": "Equilibrium limit",
+          "why": "The composition no reactor exceeds, and the temperature approach of a converter in service.",
+          "href": "/app/?workspace=methods&tool=approach-to-equilibrium"
+        },
+        {
+          "tool": "limiting-reactant",
+          "label": "Feed ratio",
+          "why": "Fresh-feed and reactor-inlet ratios of a recycle loop, and which reactant to limit.",
+          "href": "/app/?workspace=methods&tool=limiting-reactant"
+        },
+        {
+          "tool": "vanheerden",
+          "label": "Stability",
+          "why": "Heat generated against heat removed in a stirred tank: steady states, ignition and extinction.",
+          "href": "/app/?workspace=methods&tool=vanheerden"
+        },
+        {
+          "tool": "thiele",
+          "label": "Pellet",
+          "why": "Diffusion and reaction in a catalyst pellet: Thiele modulus and effectiveness factor.",
+          "href": "/app/?workspace=methods&tool=thiele"
+        },
+        {
+          "tool": "fluidised-beds",
+          "label": "Fluidised bed",
+          "why": "Minimum fluidisation, regimes, bubbles and gas bypass of a fluidised bed.",
+          "href": "/app/?workspace=methods&tool=fluidised-beds"
+        }
+      ]
+    },
+    {
       "id": "adsorption",
       "title": "Adsorption",
       "intro": "Adsorption equilibrium, batch contact in a stirred tank, the fixed bed and its breakthrough curve, scale-up by the length of unused bed, elution chromatography and the selection of an adsorbent.",
@@ -554,6 +616,32 @@
       ]
     },
     {
+      "id": "thermodynamics",
+      "title": "Thermodynamics",
+      "intro": "A system and its boundary, the balances of mass, energy and entropy that hold for every system, and the variables that fix a state; then temperature, the variable that fixes the direction of heat, and entropy, its datum and its value for a gas.",
+      "href": "/app/?workspace=methods&family=thermodynamics",
+      "steps": [
+        {
+          "tool": "thermodynamic-system",
+          "label": "Balances",
+          "why": "A system and its boundary; the mass, energy and entropy balances; the two variables that fix a state; a turbine and a condenser on engine runs.",
+          "href": "/app/?workspace=methods&tool=thermodynamic-system"
+        },
+        {
+          "tool": "what-is-temperature",
+          "label": "Temperature",
+          "why": "The property that fixes the direction of heat, its scale and its measurement.",
+          "href": "/app/?workspace=methods&tool=what-is-temperature"
+        },
+        {
+          "tool": "what-is-entropy",
+          "label": "Entropy",
+          "why": "The entropy balance on two blocks, the third-law datum, and the entropy of a gas line by line.",
+          "href": "/app/?workspace=methods&tool=what-is-entropy"
+        }
+      ]
+    },
+    {
       "id": "mixtures",
       "title": "Mixtures",
       "intro": "Five chapters in a handbook's order: liquid-mixture models by the information each requires, the local-composition equations, UNIFAC, the regression of a pair on measured data, and the validity of a fitted model.",
@@ -614,12 +702,18 @@
     {
       "id": "heat",
       "title": "Heat",
-      "intro": "The rating of a heat exchanger, the cooling tower, the exergy of heat and of streams, the utilities that supply heat and cold, and the pinch that targets the utilities of a network.",
+      "intro": "Heat transfer between two streams through a wall, the rating of a heat exchanger, the cooling tower, the exergy of heat and of streams, the utilities that supply heat and cold, and the pinch that targets the utilities of a network.",
       "href": "/app/?workspace=methods&family=heat",
       "steps": [
         {
+          "tool": "heat-between-two-streams",
+          "label": "Two streams",
+          "why": "The energy balance of each stream, the local rate equation, and the overall coefficient as film, fouling and wall resistances in series.",
+          "href": "/app/?workspace=methods&tool=heat-between-two-streams"
+        },
+        {
           "tool": "entu",
-          "label": "Exchanger",
+          "label": "Rating",
           "why": "Duty and outlet temperatures of one exchanger from its inlets, U and A; effectiveness, NTU and LMTD.",
           "href": "/app/?workspace=methods&tool=entu"
         },
@@ -652,9 +746,15 @@
     {
       "id": "pressure-and-flow",
       "title": "Pressure and flow",
-      "intro": "The pump in its system, compressible flow in a gas line, the nozzle and the steam ejector, the control valve in its line, the letdown of a large pressure, the compression of a gas and the selection of a compressor.",
+      "intro": "The mechanical-energy balance of a fluid between two points of a line and its friction loss; then the pump in its system, compressible flow in a gas line, the nozzle and the steam ejector, the control valve in its line, the letdown of a large pressure, the compression of a gas and the selection of a compressor.",
       "href": "/app/?workspace=methods&family=pressure-and-flow",
       "steps": [
+        {
+          "tool": "flow-in-a-line",
+          "label": "Line",
+          "why": "Mechanical-energy balance between two points of a line, friction factor, fittings, and gravity flow between two reservoirs.",
+          "href": "/app/?workspace=methods&tool=flow-in-a-line"
+        },
         {
           "tool": "pump-system",
           "label": "Pump",
@@ -732,9 +832,23 @@
       ]
     }
   ],
-  "liveTools": 120,
-  "registryTools": 120,
+  "liveTools": 125,
+  "registryTools": 125,
   "tools": [
+    {
+      "id": "thermodynamic-system",
+      "label": "System, state and balances",
+      "blurb": "System and boundary; mass, energy and entropy balances; state variables.",
+      "level": "intro",
+      "discipline": "Thermodynamics",
+      "teaches": "A system and its boundary with the three switches closed, steady and adiabatic; the balance of an extensive quantity written for mass in kg, for energy and for entropy, with heat and work positive into the system; the phase rule and the two variables that fix the state of a stream, with the pairs the flashSpec operation takes; the energy balance of a steady flow device and the enthalpy; the entropy generated, the isentropic reference and the efficiency of a turbine, and the temperature at which the engine prices a heat; a steam turbine and its condenser on engine runs; three open problems (turbine, valve, gas heater) with worked solutions on engine states.",
+      "origins": [
+        "engine",
+        "page",
+        "assumption"
+      ],
+      "href": "/app/?workspace=methods&tool=thermodynamic-system"
+    },
     {
       "id": "what-is-temperature",
       "label": "Temperature",
@@ -1263,6 +1377,20 @@
       "href": "/app/?workspace=methods&tool=pinch-composite"
     },
     {
+      "id": "heat-between-two-streams",
+      "label": "Heat transfer between two streams",
+      "blurb": "Energy balance of each stream, local rate equation, U from series resistances.",
+      "level": "core",
+      "discipline": "Heat transfer & energy",
+      "teaches": "Heat transfer between two fluids separated by a wall: the energy balance of each stream on its enthalpy flow, with the sensible and the condensing or boiling forms; the local rate equation dQ = U (T_h - T_c) dA; the overall coefficient as film, fouling and wall resistances in series for a plane wall and for a tube wall referred to its outer surface, the controlling film and the wall temperature; the temperature profiles of co-current and counter-current flow and of a condensing stream; the log-mean difference with its correction factor and the effectiveness named as the two integrated forms; the industrial variants (sensible, condensing, boiling, plate, air-cooled, jacketed vessel, fired heater, direct contact) with the ones the engine and the family treat; a shell-and-tube exchanger on an engine run with both balances closed and U rebuilt from its resistances; four open problems with worked solutions.",
+      "origins": [
+        "engine",
+        "page",
+        "assumption"
+      ],
+      "href": "/app/?workspace=methods&tool=heat-between-two-streams"
+    },
+    {
       "id": "entu",
       "label": "Heat exchanger rating (ε-NTU)",
       "blurb": "Rate a heat exchanger: effectiveness, NTU and the link to LMTD.",
@@ -1536,6 +1664,21 @@
         "reference"
       ],
       "href": "/app/?workspace=methods&tool=column-network"
+    },
+    {
+      "id": "reactor-balances",
+      "label": "Mole and energy balances of a chemical reactor",
+      "blurb": "Mole balance of a reacting volume; batch, tank and tube design equations.",
+      "level": "core",
+      "discipline": "Reaction engineering",
+      "teaches": "The mole balance of a species on a reacting volume, in less out plus generation equal to accumulation, with the rate of reaction as the generation term; stoichiometry, extent and conversion; the design equations of the batch reactor, the continuous stirred tank and the plug-flow reactor and their closed forms for one first-order reaction; the energy balance, the duty of an isothermal reactor and the adiabatic temperature rise; the industrial reactors by phases, flow pattern and thermal mode with the chapter that treats each; one reaction through a stirred tank, a tube and an adiabatic tube on three engine runs with the species balance closed; four open problems with worked solutions.",
+      "origins": [
+        "engine",
+        "page",
+        "reference",
+        "assumption"
+      ],
+      "href": "/app/?workspace=methods&tool=reactor-balances"
     },
     {
       "id": "levenspiel",
@@ -2420,6 +2563,20 @@
         "assumption"
       ],
       "href": "/app/?workspace=methods&tool=gas-line"
+    },
+    {
+      "id": "flow-in-a-line",
+      "label": "Flow of a fluid in a line",
+      "blurb": "Mechanical-energy balance of a line, friction factor, fittings, gravity flow.",
+      "level": "core",
+      "discipline": "Hydraulics & control",
+      "teaches": "The mechanical-energy balance of a fluid between two sections of a line (pressure, elevation, velocity, friction loss, shaft work), for a liquid and for a gas; the Darcy-Weisbach friction loss, the Reynolds number, the laminar friction factor 64/Re and the Churchill expression the engine's pipe evaluates, with the transition band between Reynolds numbers of 2300 and 4000; fittings and valves as loss coefficients; the flow between two open reservoirs by gravity, found by iteration; the pump, the gas line, the nozzle, the valve, the letdown and the compressor as particular cases of the balance; a shipped water line run by the engine with the balance closed term by term; three open problems (laminar, turbulent, a line that requires a pump) with worked solutions.",
+      "origins": [
+        "engine",
+        "page",
+        "assumption"
+      ],
+      "href": "/app/?workspace=methods&tool=flow-in-a-line"
     },
     {
       "id": "laval-nozzle",
