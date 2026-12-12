@@ -72,7 +72,7 @@ export type MethodToolId =
   | "sour-water" | "rules-of-thumb" | "bode"
   | "tear-streams" | "relaxation" | "wegstein" | "active-set-qp" | "lub-scaleup"
   | "linear-algebra-without-pain"
-  | "batch-membrane" | "approach-to-equilibrium" | "equilibrium-landscapes"
+  | "membrane-separation" | "batch-membrane" | "approach-to-equilibrium" | "equilibrium-landscapes"
   | "declared-pathways" | "reactor-ladder" | "route-screening"
   | "least-squares" | "element-potential" | "limiting-reactant"
   | "reaction-enthalpy" | "standard-state" | "case-assembly" | "run-log"
@@ -484,6 +484,15 @@ export const METHOD_FAMILIES: readonly MethodPath[] = [
       { tool: "transfer-unit", label: "Height", why: "Height of a packed column: Z = H_OG N_OG, film heights, HETP." },
       { tool: "one-flux-many-units", label: "Coefficients", why: "Film and overall coefficients, Henry's-law forms and the enhancement factor behind H_OG." },
       { tool: "hunter-nash", label: "Extraction", why: "Three components on a triangular diagram: tie lines, the difference point and the minimum solvent ratio." },
+    ],
+  },
+  {
+    id: "membranes",
+    title: "Membranes",
+    intro: "The membrane as a separator: the balances every membrane process obeys, recovery and rejection, the driving force and flux law of each variant, and the wall concentration; then the batch filtration of a UF or NF solution by concentration and diafiltration.",
+    steps: [
+      { tool: "membrane-separation", label: "Separator", why: "One feed split in two by a selective barrier: balances, recovery, rejection, driving force and flux of every variant, and concentration polarisation." },
+      { tool: "batch-membrane", label: "Batch filtration", why: "Concentration and diafiltration of a UF or NF batch: the solute balance under two volume balances." },
     ],
   },
 ];
@@ -1770,6 +1779,19 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  measurement that shows it is not: `R_obs_<s>` at every instant, and
   //  `washoutIdeal_<s>` built from THIS run's own initial R, so the gap
   //  cannot have been arranged.
+  //  C674 (2026-12-12, step-0 verdict S1): the family's DOOR.  The chapter starts at the system, a feed
+  //  split in two by a selective barrier, with the balances every variant obeys; its worked example is
+  //  a live run of steady/membranes/membrane01_RO_NaCl_seawater.  The engine has no gas-separation or
+  //  pervaporation unit; Problem 3 is the page's.
+  {
+    id: "membrane-separation", level: "core",
+    blurb: "Balances, recovery, rejection, flux and wall concentration of any membrane process.",
+    label: "The membrane as a separator",
+    discipline: "Separations & phase equilibria", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "A feed split into permeate and retentate by a selective barrier: the overall and component balances that hold for every membrane process (reverse osmosis, nanofiltration, ultrafiltration, microfiltration, gas separation, pervaporation, electrodialysis), recovery, stage cut, observed and intrinsic rejection; the driving force and flux law of each variant; concentration polarisation as the difference between the wall and the bulk; one spiral-wound reverse-osmosis element read live from the engine, its balances closed and its flux law tested on the wall concentration; four open problems with worked solutions.",
+    theory: "sec:membrane-separation",
+  },
   {
     id: "batch-membrane", level: "core", blurb: "Concentration and diafiltration of a UF/NF batch: closed forms and engine.", label: "Batch membrane filtration (UF/NF)",
     discipline: "Separations & phase equilibria", kind: "construction",

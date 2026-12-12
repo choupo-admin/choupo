@@ -103,6 +103,17 @@ CLAIMS = [
      "a contact (indirect) dryer or a vacuum dryer among the engine's unit operations",
      [("absent", "src/unitOperations/**/*.H", r"class \w*(Vacuum|Contact|Indirect)\w*Dryer"),
       ("absent", "src/unitOperations/UnitOperation.cpp", r"(?i)\"(vacuum|contact|indirect)\w*dryer\"")]),
+    #  C674 (2026-12-12): the entry chapter of Membranes lists seven variants and says the engine has
+    #  no gas-separation or pervaporation unit.  When one lands, a probe fails and the Limits entry,
+    #  the table of variants (MembraneSeparationTool.VARIANTS) and Problem 3 are rewritten to run it.
+    (M + "membraneSeparationLesson.ts", "Gas separation and pervaporation have no",
+     "a gas-separation or pervaporation unit among the engine's unit operations",
+     [("absent", "src/unitOperations/**/*.H", r"class \w*(GasSeparat|GasPermeat|Pervaporat)\w*"),
+      ("absent", "src/unitOperations/UnitOperation.cpp", r"(?i)reg\(\"\w*(gasseparat|gaspermeat|pervaporat)\w*\"")]),
+    (M + "membraneSeparationLesson.ts", "It has no gas-separation or pervaporation unit",
+     "a gas-separation or pervaporation unit among the engine's unit operations",
+     [("absent", "src/unitOperations/**/*.H", r"class \w*(GasSeparat|GasPermeat|Pervaporat)\w*"),
+      ("absent", "src/unitOperations/UnitOperation.cpp", r"(?i)reg\(\"\w*(gasseparat|gaspermeat|pervaporat)\w*\"")]),
     #  C674 (2026-12-12): the entry chapter of Heat lists the industrial variants and says which are
     #  not engine units.  When a plate, air-cooled or fired unit lands, a probe fails and the Limits
     #  entry and the table of variants (HeatBetweenTwoStreamsTool.HEAT_VARIANTS) are rewritten.
