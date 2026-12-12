@@ -25455,6 +25455,8 @@ defect — look for what else went with it.
 
 > **C672. EDUTOOL: THE DISTILLATION COLUMN SEEN INSIDE, IN GLASS, IN 3D (2026-12-12).**  Vítor: a distillation shown as equipment, in 3D glass, to see everything inside.  The engine's column drawn transparent from its stage profile (T, x, y, L, V per stage, condenser and reboiler duties); the student picks a tray and reads the engine's numbers.  Design first: what the engine publishes per stage and what the GUI's 3D viewer does today; its place is the Distillation family's missing 'column as a system' entry (C674 step 0, S2).  Status: BACKLOG.tsv.
 
+> **C677. ENGINE: RIGOROUS RATE-BASED COLUMNS WITH CHEMICAL REACTION (2026-12-12).**  Vítor: the rigorous rate-based columns with chemical reaction must be there too.  Measured: model rateBased is a packed bed at total reflux with no feed and no products, and refuses `reaction` by name (RateBasedSegment.cpp:118-126, slice B3 of C329 part 2 pending).  Needed: feeds and products on the segments, reaction in the bulk and the film, heat of reaction, a measured anchor; then the EduTools page that reads it.  Architecture item, Main's lane, waits on C329 B3.  Status: BACKLOG.tsv.
+
 > **C656. EDUTOOL: WHERE LOGIC REACHES, NO HAMMER IS NEEDED (2026-12-08).**  Vítor, relayed by Gates 16:31: an introductory page on how far logic (balances, second law, phase rule, the proofs of nine) plus an assumed efficiency and correlations take a prediction (about +/-20 %) and where the band breaks.  Owner: EduTools.  Status: BACKLOG.tsv.
 
 > **C657. PLOTS: THE CHECKS PANEL AND EXERGY DESTROYED PER UNIT (2026-12-08).**  Vítor, on the acetonePlant first-law plot.  After the common verdict contract.  Status: BACKLOG.tsv.
