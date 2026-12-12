@@ -40357,6 +40357,81 @@ point of a design curve, a \code{designSpec} on a rigorous column; change
 feed} --- the four cards on recorded sweeps of the feed stage.
 \end{tutoriallink}
 
+\section{The column as a system: balances, profiles and the glass column}\label{sec:column-as-a-system}
+
+(The balances are the textbook ones \cite{SeaderHR2016}; what is specific to the
+engine is which numbers it publishes, stage by stage, and what they do not
+mean.)
+
+\begin{whatyoulllearn}
+How a column's two products, its two duties and its internal flows are tied by
+the overall material and energy balances before any stage is solved; what the
+engine publishes for every stage of a rigorous column (temperature, liquid and
+vapour composition, the feed marker) and for the column (duties, boil-up,
+reflux); how the tray rating that follows the solution reads those profiles;
+and what the glass-column figure draws from them and what it merely decorates.
+\end{whatyoulllearn}
+
+\subsection*{The balances that close the system}
+
+A column of $N$ equilibrium stages (stage~1 at the top, the reboiler the last, a
+total condenser outside the count) takes a feed $F$ of composition $z_i$ and
+returns a distillate $D$ and bottoms $B$.  Whatever happens inside,
+\begin{equation}\label{eq:colsys-overall}
+F=D+B,\qquad F\,z_i=D\,x_{D,i}+B\,x_{B,i}.
+\end{equation}
+The condenser (total) returns the reflux $L_0=R\,D$ and the vapour leaving stage~1 is
+\begin{equation}\label{eq:colsys-condenser}
+V_1=(R+1)\,D,\qquad Q_C=V_1\,(h_{V,1}-h_{L,D}),
+\end{equation}
+negative in the engine (\code{Q\_condenser\_kW}: heat leaves).  At the foot, the
+liquid leaving stage $N-1$ is the boil-up plus the bottoms,
+\begin{equation}\label{eq:colsys-reboiler}
+L_{N-1}=V_N+B,
+\end{equation}
+and the whole first law, with $h_F$ the molar enthalpy of the feed,
+\begin{equation}\label{eq:colsys-energy}
+F\,h_F+Q_R=D\,h_D+B\,h_B+\lvert Q_C\rvert.
+\end{equation}
+The feed's thermal state decides how the two duties differ: a partly vaporised
+feed brings part of the vapour with it and the reboiler supplies less than the
+condenser removes; a liquid below its bubble point does the opposite.  The
+engine closes Eq.~\eqref{eq:colsys-energy} on the reboiler (\code{Q\_reboiler\_kW})
+and checks it against the reboiler's own envelope on the solver's stage traffic
+(\code{Q\_reboiler\_ownEnvelope\_kW}).
+
+\subsection*{What the engine publishes for each stage}
+
+The profile of a rigorous column (\file{src/unitOperations/distillation/ColumnPublish.cpp})
+carries, stage by stage, the temperature $T_j$, the liquid and vapour mole
+fractions $x_{j,i}$, $y_{j,i}$ and the feed marker.  The temperature profile is
+the bubble point of each stage's liquid; it is steepest where the composition
+changes fastest, in the middle of each section, and flat across the feed.  With
+a \code{hydraulics} block the rating pass adds, for each tray, the approach to
+flooding, the pressure drop, the downcomer backup and the surface tension it
+used.  The stage flows $L_j$, $V_j$ of the full MESH are not in the profile;
+only the two section values of constant molar overflow are, for the Wang--Henke
+model.  A page that needs them says so and draws nothing in their place; it does
+not reconstruct them from Eq.~\eqref{eq:colsys-condenser} and the profile.
+
+\subsection*{Validity and what the picture does not say}
+
+(i) A drawn tray is an equilibrium stage; a real tray separates less, and no
+efficiency is declared in the case.  (ii) The rating runs after the solution and
+never feeds back: the column is solved at one pressure, the rated pressure drop
+is reported and not applied to the stage temperatures, and a tray rated at 98\,\%
+of flood still separates as an ideal stage in the model.  (iii) The clear-liquid
+height of the correlation is not the froth depth of a real tray.  (iv) The
+engine's weep check exists only when the case declares the weep constant.
+(v) Everything is steady state.
+
+\begin{tutoriallink}
+\file{tutorials/steady/distillation/column35\_glass\_column} --- the benzene/toluene
+full-MESH column of \file{column06\_fullMESH}, rated at a declared diameter with the
+property dictionary of \file{column09\_tray\_hydraulics}; every number of the glass
+figure is one that case publishes.
+\end{tutoriallink}
+
 \section{Designing a network of columns}\label{ch:column-network}
 
 \begin{whatyoulllearn}
