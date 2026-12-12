@@ -836,10 +836,30 @@
           "href": "/app/?workspace=methods&tool=hunter-nash"
         }
       ]
+    },
+    {
+      "id": "membranes",
+      "title": "Membranes",
+      "intro": "The membrane as a separator: the balances every membrane process obeys, recovery and rejection, the driving force and flux law of each variant, and the wall concentration; then the batch filtration of a UF or NF solution by concentration and diafiltration.",
+      "href": "/app/?workspace=methods&family=membranes",
+      "steps": [
+        {
+          "tool": "membrane-separation",
+          "label": "Separator",
+          "why": "One feed split in two by a selective barrier: balances, recovery, rejection, driving force and flux of every variant, and concentration polarisation.",
+          "href": "/app/?workspace=methods&tool=membrane-separation"
+        },
+        {
+          "tool": "batch-membrane",
+          "label": "Batch filtration",
+          "why": "Concentration and diafiltration of a UF or NF batch: the solute balance under two volume balances.",
+          "href": "/app/?workspace=methods&tool=batch-membrane"
+        }
+      ]
     }
   ],
-  "liveTools": 126,
-  "registryTools": 126,
+  "liveTools": 127,
+  "registryTools": 127,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -1966,6 +1986,21 @@
         "assumption"
       ],
       "href": "/app/?workspace=methods&tool=fluidised-beds"
+    },
+    {
+      "id": "membrane-separation",
+      "label": "The membrane as a separator",
+      "blurb": "Balances, recovery, rejection, flux and wall concentration of any membrane process.",
+      "level": "core",
+      "discipline": "Separations & phase equilibria",
+      "teaches": "A feed split into permeate and retentate by a selective barrier: the overall and component balances that hold for every membrane process (reverse osmosis, nanofiltration, ultrafiltration, microfiltration, gas separation, pervaporation, electrodialysis), recovery, stage cut, observed and intrinsic rejection; the driving force and flux law of each variant; concentration polarisation as the difference between the wall and the bulk; one spiral-wound reverse-osmosis element read live from the engine, its balances closed and its flux law tested on the wall concentration; four open problems with worked solutions.",
+      "origins": [
+        "engine",
+        "page",
+        "reference",
+        "assumption"
+      ],
+      "href": "/app/?workspace=methods&tool=membrane-separation"
     },
     {
       "id": "batch-membrane",

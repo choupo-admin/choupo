@@ -2,7 +2,7 @@
 
 GENERATED from `generated/methodTools.json` (the registry the app renders) by `bin/curate/gen_ai_edutools.py`; do not edit by hand.  Use this page when a student wants to LEARN a method (McCabe-Thiele, psychrometrics, an isotherm, a fit...).  For "can the engine compute X?" read `capabilities.md` instead.
 
-An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  The student opens a tool in the app's EduTools tab, or from `https://www.choupo.org/app/?workspace=methods&tool=<id>` (replace `<id>` with the id below); the browsable list is https://www.choupo.org/edutools/.  There are 126 live tools.
+An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  The student opens a tool in the app's EduTools tab, or from `https://www.choupo.org/app/?workspace=methods&tool=<id>` (replace `<id>` with the id below); the browsable list is https://www.choupo.org/edutools/.  There are 127 live tools.
 
 ## Tools by subject
 
@@ -72,6 +72,7 @@ An EduTool explains one method on worked examples and sets the method's answer b
 - **Scale-up of a fixed-bed adsorber (length of unused bed)** (`lub-scaleup`, core): Plant bed length and diameter from a laboratory breakthrough curve.
 - **Elution chromatography** (`chromatography`, core): Retention, plate height, resolution and overload of an elution column.
 - **Fluidised beds: minimum fluidisation, regimes and bubbles** (`fluidised-beds`, core): Minimum fluidisation, Geldart groups, regimes, bubbles and gas bypass.
+- **The membrane as a separator** (`membrane-separation`, core): Balances, recovery, rejection, flux and wall concentration of any membrane process.
 - **Batch membrane filtration (UF/NF)** (`batch-membrane`, core): Concentration and diafiltration of a UF/NF batch: closed forms and engine.
 - **Liquid-liquid extraction (Hunter-Nash)** (`hunter-nash`, core): Ternary diagram, tie lines and the difference point of an extraction cascade.
 - **Cake filtration: the filter-press cycle** (`filter-press-cycle`, core): Best volume per cycle of a filter press and its flat maximum.
@@ -177,3 +178,4 @@ An EduTool explains one method on worked examples and sets the method's answer b
 - **Heat** (`heat`): Heat transfer between two streams through a wall, the rating of a heat exchanger, the cooling tower, the exergy of heat and of streams, the utilities that supply heat and cold, and the pinch that targets the utilities of a network.  Steps: Two streams (`heat-between-two-streams`); Rating (`entu`); Tower (`merkel`); Exergy (`what-is-exergy`); Utilities (`utilities-heat-quality`); Pinch (`pinch-composite`).
 - **Pressure and flow** (`pressure-and-flow`): The mechanical-energy balance of a fluid between two points of a line and its friction loss; then the pump in its system, compressible flow in a gas line, the nozzle and the steam ejector, the control valve in its line, the letdown of a large pressure, the compression of a gas and the selection of a compressor.  Steps: Line (`flow-in-a-line`); Pump (`pump-system`); Gas line (`gas-line`); Nozzle and ejector (`laval-nozzle`); Valve (`control-valve`); Letdown (`letdown`); Compression (`compression`); Selection (`compressor-choice`).
 - **Absorption and extraction** (`absorption-extraction`): Stagewise absorption and stripping, the height of a packed column, mass-transfer coefficients, and liquid-liquid extraction on the triangular diagram.  Steps: Stages (`kremser`); Height (`transfer-unit`); Coefficients (`one-flux-many-units`); Extraction (`hunter-nash`).
+- **Membranes** (`membranes`): The membrane as a separator: the balances every membrane process obeys, recovery and rejection, the driving force and flux law of each variant, and the wall concentration; then the batch filtration of a UF or NF solution by concentration and diafiltration.  Steps: Separator (`membrane-separation`); Batch filtration (`batch-membrane`).

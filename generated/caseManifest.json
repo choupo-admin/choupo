@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2046,
+  "cases": 2047,
   "witnesses": 16,
   "validationOp": 6,
   "anchored": 41
@@ -27635,6 +27635,23 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/distillation/column36_glass_pilot": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn"
+   ],
+   "unitModels": [
+    "fullMESH"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/distillation/packing01_schulz_0p10bar": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -35275,6 +35292,7 @@
     "tutorials/steady/distillation/column33_reflux_return_cmo",
     "tutorials/steady/distillation/column34_subcooled_reflux_limit",
     "tutorials/steady/distillation/column35_glass_column",
+    "tutorials/steady/distillation/column36_glass_pilot",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -35978,6 +35996,7 @@
     "tutorials/steady/distillation/column33_reflux_return_cmo",
     "tutorials/steady/distillation/column34_subcooled_reflux_limit",
     "tutorials/steady/distillation/column35_glass_column",
+    "tutorials/steady/distillation/column36_glass_pilot",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -39167,6 +39186,7 @@
     "tutorials/steady/distillation/column33_reflux_return_cmo",
     "tutorials/steady/distillation/column34_subcooled_reflux_limit",
     "tutorials/steady/distillation/column35_glass_column",
+    "tutorials/steady/distillation/column36_glass_pilot",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",

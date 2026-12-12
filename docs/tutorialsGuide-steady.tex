@@ -3007,6 +3007,53 @@ Honesty limits (the figure prints them too). A drawn tray is an equilibrium stag
 \end{tutgolden}
 
 \clearpage
+\tutentry{column36\_glass\_pilot}{tutorials/steady/distillation/column36\_glass\_pilot}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column36) at (0.0,-0.0) {\textbf{column36}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(column36.west)+(-1.05,0.00)$) -- ($(column36.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column36.east)+(0,-0.17)$) -- ($(column36.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column36.east)+(0,0.17)$) -- ($(column36.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{The glass column: a rated full-MESH benzene/toluene column, profile and parts published}
+\begin{tutnarrative}
+the pilot glass sieve-plate column (C672 G2)
+
+column35\_glass\_column scaled to a teaching-laboratory pilot: 1.2346 kmol/h of an equimolar benzene / toluene feed (a LIQUID 1 K below its bubble point at 1 atm, 364.2 K), 10 stages (the 10th is the spherical reboiler, 9 sieve plates), feed on stage 5, R = 2, D = 0.6173 kmol/h, 1 atm, FULL MESH, rated at a DECLARED 0.18 m bore with a 0.30 m plate spacing, a 25 mm weir and 5 mm holes (the pilot of docs/design/c672-glass-column-3d.md section 1). The rating runs after the solution, its pressure drop is not fed back.
+
+CONTROL RANGES, measured 2026-12-12 (one run per state, every state below exits 0 and the full MESH converges; the other scalars are the base state's; D = 0.6173 kmol/h and the 0.18 m shell are fixed):
+
+refluxRatio 1.0 .. 5 x\_D 0.875 .. 0.974; flood approach 0.39 .. 1.32. All 9 trays weep at R = 1.0 and 1.5, none from R = 2. The flood approach passes 1.0 between R = 3 (0.79 .. 0.88) and R = 4 (0.99 .. 1.10); the downcomer-backup flag stays 0 up to R = 5. feedStage 2 .. 9 x\_D 0.892 (stage 2), 0.937 (stage 4, best), 0.844 (stage 9); flood approach 0.59 .. 0.67, no weeping, no flooding. nStages 6 .. 20 feed on N/2: x\_D 0.868 .. 0.993; flood approach 0.58 .. 0.68, no weeping, no flooding. P, diameter, spacing: NOT swept. The tray rating's own validity range is in the Theory Guide, sec:column-as-a-system.
+
+The rating runs AFTER the solution and its pressure drop is not fed back.
+
+\end{tutnarrative}
+\tutreadme{column35\_glass\_column scaled to the size of a teaching-laboratory pilot column: 1.2346 kmol/h of an equimolar benzene / toluene feed (liquid, 364.2 K, 1 atm), 10 stages (the tenth is the spherical reboiler, so 9 sieve plates), feed on stage 5, R = 2, D = 0.6173 kmol/h, full MESH, rated at a DECLARED 0.18 m bore, 0.30 m plate spacing, 25 mm weir, 5 mm holes. It is the case behind the 3D glass column (design docs/design/c672-glass-column-3d.md, section 1). Theory Guide: sec:column-as-a-system.}
+\tutreadme{Run: choupoSolve tutorials/steady/distillation/column36\_glass\_pilot.}
+\tutreadme{Closures printed by the run: global mass closure 100.000 \%; worst element closure off by 0.0000 \%; global energy residual 0.0000 kW (0.000 \%); the reboiler duty verified by its own envelope on the solver's stage traffic, gap -1.4e-13 kW against a tolerance of 1.0e-05 kW.}
+\tutreadme{Note: the Products block of the log prints the distillate at 356.22 K (the vapour leaving stage 1, its dew point), the stream table prints 354.48 K (the condensate, subcooled by the reflux temperature of the full MESH). Both are the engine's; they are two different streams of the condenser.}
+\tutreadme{See the header of system/flowsheetDict: reflux 1.0 to 5 (all trays weep at R <= 1.5; flood approach crosses 1 between R = 3 and 4), feed stage 2 to 9, stages 6 to 20 with the feed on N/2. Each state exits 0.}
+\tutreadme{A weir crest of 3 to 5 mm is small for an even liquid distribution on a real plate; the engine's correlation has no lower bound for it. The rating runs after the solution and is not fed back; the plates are the engine's equilibrium stages.}
+\begin{tutgolden}
+\goldrow{stream}{bottoms}{F}{0.000171472222222}
+\goldrow{stream}{bottoms}{T}{381.010153615}
+\goldrow{stream}{distillate}{F}{0.000171472222222}
+\goldrow{stream}{distillate}{T}{354.482082313}
+\goldrow{stream}{feed}{F}{0.000342944444444}
+\goldrow{stream}{feed}{T}{364.2}
+\goldrow{stream}{boilup}{F}{0.000476340458894}
+\goldrow{stream}{boilup}{T}{381.010153615}
+\goldrow{stream}{condensate}{F}{0.000514416666667}
+\goldrow{stream}{condensate}{T}{354.482082313}
+\goldrow{stream}{overhead}{F}{0.000514416666667}
+\goldrow{stream}{overhead}{T}{356.222484264}
+\goldrow{stream}{reflux}{F}{0.000342944444444}
+\goldrow{stream}{reflux}{T}{354.482082313}
+\goldmore{52}
+\end{tutgolden}
+
+\clearpage
 \tutentry{packing01\_schulz\_0p10bar}{tutorials/steady/distillation/packing01\_schulz\_0p10bar}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
