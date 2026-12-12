@@ -502,6 +502,9 @@ const TwoRootsTool = lazy(() =>
 const LubScaleupTool = lazy(() =>
   import("./methods/LubScaleupTool.js")
     .then((m) => ({ default: m.LubScaleupTool })));
+const MembraneSeparationTool = lazy(() =>
+  import("./methods/MembraneSeparationTool.js")
+    .then((m) => ({ default: m.MembraneSeparationTool })));
 const BatchMembraneTool = lazy(() =>
   import("./methods/BatchMembraneTool.js")
     .then((m) => ({ default: m.BatchMembraneTool })));
@@ -757,6 +760,7 @@ export function MethodsWorkspace() {
               : tool === "how-many-phases" ? <HowManyPhasesTool />
               : tool === "two-roots" ? <TwoRootsTool />
               : tool === "lub-scaleup" ? <LubScaleupTool />
+              : tool === "membrane-separation" ? <MembraneSeparationTool />
               : tool === "batch-membrane" ? <BatchMembraneTool />
               : tool === "least-squares" ? <LeastSquaresTool />
               : <UnmountedTool tool={active} />}
