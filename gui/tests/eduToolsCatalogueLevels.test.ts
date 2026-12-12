@@ -32,7 +32,7 @@ import { describe, expect, it } from "vitest";
 
 import { SECTION_ACCENTS } from "../src/ui/methods/sectionAccents.js";
 import {
-  METHOD_DISCIPLINES, METHOD_LEVELS, METHOD_LEVEL_LABEL, METHOD_TOOLS,
+  METHOD_DISCIPLINES, METHOD_LEVELS, METHOD_LEVEL_LABEL, METHOD_TOOLS, treeIndex,
 } from "../src/ui/methods/registry.js";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -50,7 +50,20 @@ const el = (): FakeEl => ({
 });
 
 const live = METHOD_TOOLS.filter((t) => t.status === "live");
+// C674 S3: the catalogue's shelves are the curricular tree's branches (the
+// artefact's `shelves`, as bin/curate/method_tools.mjs writes them), no longer
+// the disciplines; the colour pair is the branch's accent.
+const root = treeIndex().nodes[0]!.node;
+const treeShelves = root.children
+  .flatMap((n) => ("children" in n && treeIndex().published(n) ? [n] : []))
+  .map((n) => {
+    // "How Choupo works" names no discipline colour: its shelf wears none.
+    const a = n.accent ? (SECTION_ACCENTS as Record<string, { light: string; dark: string } | undefined>)[n.accent] : undefined;
+    return { id: n.id, title: n.title, line: n.line ?? null, light: a?.light ?? null, dark: a?.dark ?? null,
+      tools: treeIndex().chaptersUnder(n).map((c) => c.tool as string) };
+  });
 const artefact = {
+  shelves: treeShelves,
   disciplines: METHOD_DISCIPLINES,
   levels: METHOD_LEVELS.map((id) => ({ id, label: METHOD_LEVEL_LABEL[id] })),
   origins: [],
@@ -94,16 +107,16 @@ describe("the site's EduTools catalogue and the level of each tool (C548)", () =
     }
   });
 
-  it("within a shelf the cards run introductory, core, advanced", async () => {
+  it("within a shelf the cards run in the tree's teaching order, never re-sorted by level (C674 S3; was: by level)", async () => {
     const grid = (await draw(artefact)).edutoolsGrid!.innerHTML;
-    const shelves = grid.split('<details class="edutool-box"').slice(1);
-    expect(shelves.length).toBeGreaterThan(1);
-    for (const sh of shelves) {
-      const seen = [...sh.matchAll(/<a class="edutool"[^>]* data-level="([^"]*)"/g)]
-        .map((m) => METHOD_LEVELS.indexOf(m[1] as never));
+    const parts = grid.split('<details class="edutool-box"').slice(1);
+    expect(parts.length).toBeGreaterThan(1);
+    expect(parts.length).toBe(treeShelves.length);
+    parts.forEach((sh, i) => {
+      const seen = [...sh.matchAll(/<a class="edutool"[^>]* href="[^"]*tool=([^"]*)"/g)].map((m) => m[1]);
       expect(seen.length).toBeGreaterThan(0);
-      expect(seen, sh.slice(0, 120)).toEqual([...seen].sort((a, b) => a - b));
-    }
+      expect(seen, sh.slice(0, 120)).toEqual(treeShelves[i]!.tools);
+    });
   });
 
   it("draws the filter All plus one button per level, from the artefact's words", async () => {
@@ -128,25 +141,27 @@ describe("the site's EduTools catalogue and the level of each tool (C548)", () =
     expect(els.edutoolsLevels?.hidden ?? true).toBe(true);
   });
 
-  it("every shelf carries its discipline's colour pair from the artefact, in the script and in the static page", async () => {
+  it("every shelf carries its branch's colour pair from the artefact, in the script and in the static page", async () => {
     const grid = (await draw(artefact)).edutoolsGrid!.innerHTML;
     const shelves = grid.split('<details class="edutool-box"').slice(1);
     expect(shelves.length).toBeGreaterThan(1);
     for (const sh of shelves) {
       const name = /<summary class="edutool-shelf">([^<]*)</.exec(sh)![1]!
         .replace(/&amp;/g, "&");
-      const a = SECTION_ACCENTS[name as keyof typeof SECTION_ACCENTS];
-      expect(a, name).toBeDefined();
-      expect(sh.slice(0, sh.indexOf(">")), name).toContain(
-        `style="--sec-light:${a.light};--sec-dark:${a.dark}"`);
+      const shelf = treeShelves.find((x) => x.title === name);
+      expect(shelf, name).toBeDefined();
+      if (shelf!.light === null) expect(sh.slice(0, sh.indexOf(">")), name).not.toContain("--sec-light");
+      else expect(sh.slice(0, sh.indexOf(">")), name).toContain(
+        `style="--sec-light:${shelf!.light};--sec-dark:${shelf!.dark}"`);
     }
     // bin/buildSite prints the same shelves: the same attribute from the same field.
     const build = readFileSync(resolve(ROOT, "bin", "buildSite"), "utf8");
-    expect(build).toContain('doc.get("sections")');
+    expect(build).toContain('doc.get("shelves")');
     expect(build).toContain('style="--sec-light:%s;--sec-dark:%s"');
     // The artefact on disk publishes every discipline's pair, equal to the one home.
     const disk = JSON.parse(readFileSync(resolve(ROOT, "generated", "methodTools.json"), "utf8"));
     expect(disk.sections).toEqual(artefact.sections);
+    expect(disk.shelves).toEqual(artefact.shelves);
   });
 
   it("the card grid paints no background, and the page holds no hex colour", () => {
