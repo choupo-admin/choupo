@@ -40,6 +40,14 @@ else
   echo "     are READ from by people, never by a gate."
 fi
 
+# 3b. what the runner's clone does not hold (2026-12-12)
+echo "NASA TP-2002-211556 PDF (thirdParty/, gitignored): ABSENT."
+echo "  -> NOT CHECKED ON CI: check_thermo_tables arm (b) (the NASA transcription) and"
+echo "     check_rrho_thermo's H2O row run with CHOUPO_ALLOW_NO_NASA_PDF=1 and SAY SKIPPED."
+echo "Pre-integration commit hashes cited by BACKLOG.tsv: only those reachable from origin exist here."
+echo "  -> NOT CHECKED ON CI: check_backlog's 'every named commit is in history' rule"
+echo "     (it prints the count); enforced on the maintainer's clone at every suite run."
+
 # 4. the WASM / browser side
 echo "WASM engines and the in-browser EduTool smoke: NOT built by ci.yml."
 echo "  -> checked by publish-site.yml / site-smoke.yml on their own triggers."
