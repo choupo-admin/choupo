@@ -171,7 +171,7 @@ const EnergyFigure = (): JSX.Element => (
       <T x={130} y={100}>p_0, T_0</T>
       <T x={130} y={120}>h_0 = h(T_0)</T>
       <path d="M230 60 L330 78 L330 92 L230 110" fill="none" stroke={INK} strokeWidth={2} />
-      <T x={282} y={52} size={11} fill={DIM}>nozzle: no heat, no work</T>
+      <T x={300} y={20} size={11} fill={DIM}>nozzle: no heat, no work</T>
       <Arrow x1={335} y1={85} x2={470} y2={85} color={BLUE} />
       <T x={400} y={72} fill={BLUE} weight={700}>jet: velocity V</T>
       <T x={540} y={62} anchor="middle">p &lt; p_0, T &lt; T_0</T>
