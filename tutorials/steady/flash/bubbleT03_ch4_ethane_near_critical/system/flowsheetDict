@@ -52,8 +52,9 @@
   the engine: it certifies the ALGORITHM, not Peng-Robinson against nature.
 
   Beyond the envelope (not in this case, it is a refusal): the same liquid at
-  75 bar has no bubble point, and the run says "no saturation point at
-  75.000 bar: the envelope of this mixture ends at its cricondenbar,
+  75 bar, for example, has no bubble point (a scratch run of this case at
+  P 75 bar, not a golden row) and it says "no saturation point at 75.000 bar"
+  and that the envelope of this mixture "ends at its cricondenbar,
   69.804 bar at 248.31 K".
 \*---------------------------------------------------------------------------*/
 

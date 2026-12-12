@@ -34,18 +34,18 @@
   exits 0 and the full MESH converges; the other scalars are the base state's;
   D = 50 kmol/h and the 1.35 m shell are fixed):
 
-    refluxRatio   1.0 .. 5      x_D 0.900 .. 0.995; flood approach 0.47 .. 1.37.
+    refluxRatio   1.0 .. 5      example runs, x_D 0.900 to 0.995, flood approach 0.47 to 1.37.
                                 The trays weep at R = 1.0 (7 of 14) and the
                                 downcomers flood from R = 4 (3 of 14, then all
                                 14 at R = 5): the rating, not the stage model,
                                 draws the limit of the column.
-    feedStage     2 .. 14       x_D 0.897 (stage 2) .. 0.978 (stage 8) .. 0.845
+    feedStage     2 .. 14       example runs, x_D 0.896 (stage 2) to 0.978 (stage 8) to 0.845
                                 (stage 14); no tray weeps or floods.
-    nStages       6 .. 30       feed on N/2 (rounded down): x_D 0.868 .. 0.9995;
+    nStages       6 .. 30       feed on N/2 (rounded down), example runs, x_D 0.868 to 0.9995;
                                 flood approach 0.69 .. 0.71, no weeping.
     P             0.5 .. 5 bar  with the feed's P moved with it.  The feed
                                 temperature is a number of the file and does NOT
-                                follow: its quality q is 1.005 at 1 atm, 1.12 at
+                                follow: its quality q is, in the example runs, 1.005 at 1 atm, 1.11 at
                                 2 bar, 1.30 at 5 bar, and -0.05 (a vapour) at
                                 0.5 bar.  A page that moves P moves the feed T to
                                 T_bubble(P) - 1 K, or says q moved.  Weeping
