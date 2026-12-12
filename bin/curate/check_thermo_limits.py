@@ -20,10 +20,19 @@ through the real binary; nothing in the tree is written.
   (b) AN EXHAUSTED FLASH OUTER LOOP.  The VL flash fell out of its
       composition loop at `maxOuterIter` with the inner Rachford-Rice verdict
       standing: flash02 with `maxOuterIter 1;` published V/F 0.890 (the
-      converged answer is 0.798), "Converged: yes", exit 0.  The arm requires
-      the capped probe to exit non-zero naming the exhausted loop, AND the
-      same case uncapped to exit 0 converged (so the refusal is not a refusal
-      of every flash).
+      converged answer is 0.798), "Converged: yes", exit 0.
+      Since C669 the verdict is the equilibrium residual max|d ln f| of the
+      PUBLISHED state against `fugacityTol`, and a loop at its last pass is
+      finished by Newton on ln K.  So the capped probe may now exit 0, but
+      only as the equilibrium: its printed residual under fugacityTol and
+      its V/F equal to the uncapped run's (measured 2026-12-12: residual
+      5.6e-16, V/F 0.710438 in both).  The refusal itself is witnessed by
+      the same cap with a tolerance no arithmetic reaches
+      (`fugacityTol 1e-30;`): exit non-zero naming the exhausted loop, or,
+      should round-off land on exactly zero, a printed residual under that
+      tolerance.  One rule holds both probes: exit 0 only with the printed
+      residual under the declared tolerance.  The same case uncapped must
+      exit 0 converged (so the refusal is not a refusal of every flash).
 
   (c) A TRIVIAL BUBBLE ROOT and (d) A TRIVIAL DEW ROOT.  On a phi-phi cubic a
       saturation search whose trial phase equals the given phase prices both
@@ -181,12 +190,41 @@ with tempfile.TemporaryDirectory() as td:
         if rc0 != 0 or not re.search(r"Converged:\s+yes", out0):
             fails.append(f"(b) negative: uncapped flash02 did not converge"
                          f" (exit {rc0}) -- the refusal is firing on a good flash")
-        if rc1 == 0:
-            fails.append("(b) the capped flash02 exited 0 -- an exhausted outer"
-                         " loop is being published as converged")
-        elif not re.search(r"composition outer loop did NOT converge", out1):
-            fails.append("(b) the capped flash02 failed, but not naming the"
-                         " exhausted outer loop")
+
+        def vf(out):
+            m = re.search(r"^\s*V/F:\s+([0-9.eE+-]+)", out, re.M)
+            return float(m.group(1)) if m else None
+
+        def judged(label, rc, out, tol):
+            """exit 0 only at the equilibrium; a failure names the loop"""
+            if rc != 0:
+                if not re.search(r"composition outer loop did NOT converge",
+                                 out):
+                    fails.append(f"(b) {label} failed, but not naming the"
+                                 " exhausted outer loop")
+                return False
+            m = re.search(r"equilibrium residual at the published state:"
+                          r".*?=\s*([0-9.eE+-]+)", out)
+            if not m or not (float(m.group(1)) < tol):
+                fails.append(f"(b) {label} exited 0 with"
+                             f" {'residual ' + m.group(1) if m else 'no printed equilibrium residual'}"
+                             f" against fugacityTol {tol:g} -- an exhausted"
+                             " outer loop is being published as converged")
+            return True
+
+        #  cap alone: the default fugacityTol 1e-8
+        if judged("the capped flash02", rc1, out1, 1e-8):
+            v0, v1 = vf(out0), vf(out1)
+            if v0 is None or v1 is None or abs(v1 - v0) > 1e-6:
+                fails.append(f"(b) the capped flash02 exited 0 at V/F = {v1},"
+                             f" the uncapped run's is {v0}: the published"
+                             " state is not the equilibrium")
+        #  cap + a tolerance out of reach: the refusal path
+        fd.write_text(probe.replace("        maxOuterIter 1;",
+                                    "        maxOuterIter 1;\n"
+                                    "        fugacityTol 1e-30;", 1))
+        rc2, out2 = run(solve, case)
+        judged("the capped flash02 at fugacityTol 1e-30", rc2, out2, 1e-30)
 
 # ---- (c), (d) trivial bubble / dew roots on phi-phi SRK ------------------
 def satProbe(unitType, flows, label, word, P="2061600", genuine=None):
@@ -322,8 +360,10 @@ if fails:
         print("  -", x)
     sys.exit(1)
 print("thermo-limits: OK -- (a) " + claimA + ", continuous to 1e-6;"
-      " (b) flash02 capped at maxOuterIter 1 refuses naming the exhausted"
-      " loop, uncapped converges; (c-genuine)/(d-genuine) flash09's own"
+      " (b) flash02 capped at maxOuterIter 1 exits 0 only at the uncapped"
+      " V/F with its printed residual under fugacityTol, and with fugacityTol"
+      " 1e-30 refuses naming the exhausted loop; uncapped converges;"
+      " (c-genuine)/(d-genuine) flash09's own"
       " saturated liquid and vapour give their GENUINE bubble/dew point (149.82"
       " K, the flash's own); (c)/(d) the same compositions at 50 bar (above the"
       " mixture's critical pressure) give a TRIVIAL root reported NOT"

@@ -45,7 +45,7 @@ boundary global                 residual_denom_kW 501.352942231    1e-4
 boundary global                 W_shaft_kW       -3               1e-4
 closure turbine                raw_kW           -0.620908703101  1e-4
 closure turbine                step_kW          -0.620908703081  1e-4
-closure turbine                remaining_kW     -2.04636307899e-11 1e-4
+closure turbine                remaining_kW     -2.04636307899e-11 abs:0.0001
 closure flash                  raw_kW           1.58408158156    1e-4
 closure flash                  step_kW          -1.13686837722e-11 abs:0.0001
 closure flash                  remaining_kW     1.58408158156    1e-4

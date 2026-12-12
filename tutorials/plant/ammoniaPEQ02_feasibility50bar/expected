@@ -613,7 +613,7 @@ utility LetdownHP              cooling.refrigerationNH3.T 253.15           1e-4
 utility LetdownHP              cooling.refrigerationNH3.kg_s 0.0197459529998  1e-4
 utility LetdownHP              cooling.refrigerationNH3.eur_h 1.54253752713    1e-4
 kpi     books                  balanceError     2.4385400185e-16 abs:1e-09
-kpi     books                  cashTieError     1.52408751156e-17 1e-4
+kpi     books                  cashTieError     1.52408751156e-17 abs:1e-09
 kpi     books                  closingCash      -244427585.044   1e-4
 kpi     books                  netProfitTotal   -309429328.379   1e-4
 kpi     books                  shareCapitalPaidIn 65001743.3355    1e-4

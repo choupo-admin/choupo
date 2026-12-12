@@ -842,14 +842,20 @@ def main() -> int:
                          " engine's plateau at 234.03 K was once published as"
                          " converged) and must be reported NOT converged with"
                          f" the physics named (Converged = {cw}, T = {got})")
-        #  And one where ONLY the unsettled incipient vapour refuses (84 bar:
-        #  its K is not at a plateau of x = y, so the coincident-root clause is
-        #  silent): the incipient iteration's own `converged` flag is honoured.
-        rc, got, cw, out = unit_point(td, "bub_mix84", "bubbleT", 84, LEAN)
-        if cw != "NO" or "did not settle" not in out:
-            fails.append("(l) bub_mix84: an incipient vapour that does not"
-                         " settle must be reported NOT converged, naming the"
-                         f" critical point (Converged = {cw}, T = {got})")
+        #  84 bar: the successive substitution of the incipient vapour does
+        #  not settle inside its pass budget (K is not at a plateau of x = y,
+        #  so the coincident-root clause is silent) and the point used to be
+        #  refused "did not settle".  Since C669 the verdict is the fugacity
+        #  residual and an unsettled substitution is finished by Newton on
+        #  ln K and T: the unit publishes T = 237.5184 K with max|d ln f| =
+        #  1.9e-14 and y = (0.847393, 0.084382, 0.050036, 0.018189).  That IS
+        #  the bubble point: an independent Peng-Robinson solve (own cubic,
+        #  own Newton on T and ln y, records' Tc/Pc/omega, kij = 0; measured
+        #  2026-12-12) gives 237.5184 K and the same y to six decimals, and
+        #  the same script returns this arm's 205.652 K at 50 bar and the
+        #  235.255 K quoted above at 82 bar.  So the point is held to its
+        #  value; a refusal here would now be the defect.
+        want("bub_mix84", "bubbleT", 84, LEAN, 237.5184, True)
         # the same point where it IS resolved
         want("bub_mix50", "bubbleT", 50, LEAN, 205.652, True, tol=0.05)
         # DP-03: ONE lower bracket, the unit included: both below 200 K.
@@ -863,7 +869,8 @@ def main() -> int:
         notes.append("the units' phi-phi points: pure propane/butane dew and"
                      " the CO2/ethane azeotrope converge at their independent"
                      " values, pure CH4 at 20 bar and the 82-bar bubble point"
-                     " are refused naming the physics, and both brackets"
+                     " are refused naming the physics, the 84-bar one converges"
+                     " at its independent 237.518 K, and both brackets"
                      " reach below 200 K")
 
 
