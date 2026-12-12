@@ -2,7 +2,7 @@
 
 GENERATED from `generated/methodTools.json` (the registry the app renders) by `bin/curate/gen_ai_edutools.py`; do not edit by hand.  Use this page when a student wants to LEARN a method (McCabe-Thiele, psychrometrics, an isotherm, a fit...).  For "can the engine compute X?" read `capabilities.md` instead.
 
-An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  The student opens a tool in the app's EduTools tab, or from `https://www.choupo.org/app/?workspace=methods&tool=<id>` (replace `<id>` with the id below); the browsable list is https://www.choupo.org/edutools/.  There are 119 live tools.
+An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  The student opens a tool in the app's EduTools tab, or from `https://www.choupo.org/app/?workspace=methods&tool=<id>` (replace `<id>` with the id below); the browsable list is https://www.choupo.org/edutools/.  There are 120 live tools.
 
 ## Tools by subject
 
@@ -117,6 +117,7 @@ An EduTool explains one method on worked examples and sets the method's answer b
 - **Operator panels and alarms** (`operator-panels`, core): Panel elements, display forms and alarm limits on an engine-run batch rig.
 - **Data reconciliation, and how Bayes helps** (`data-reconciliation`, advanced): Reconciled plant flows, gross-error tests and priors, from the engine.
 - **Compressible flow of a gas in a pipe** (`gas-line`, core): Pressure drop, choking and the longest line of a gas pipe.
+- **Compressible flow in a nozzle and the steam ejector** (`laval-nozzle`, core): Area-velocity relation, the Laval nozzle at a back pressure, the steam ejector.
 
 ### Process design & economics
 
@@ -166,5 +167,5 @@ An EduTool explains one method on worked examples and sets the method's answer b
 - **Mixtures** (`mixtures`): Five chapters in a handbook's order: liquid-mixture models by the information each requires, the local-composition equations, UNIFAC, the regression of a pair on measured data, and the validity of a fitted model.  Steps: Models (`four-ways-mixture`); Local composition (`local-composition`); UNIFAC (`unifac-theory`); Regression (`database-to-parameters`); Validity (`fitted-model-limits`).
 - **Phase equilibrium** (`phase-equilibrium`): Two chapters: the roots of a cubic equation of state for one pure fluid, and the stability of a liquid mixture by the tangent plane.  Steps: Cubic roots (`two-roots`); Stability (`how-many-phases`).
 - **Heat** (`heat`): The rating of a heat exchanger, the cooling tower, the exergy of heat and of streams, the utilities that supply heat and cold, and the pinch that targets the utilities of a network.  Steps: Exchanger (`entu`); Tower (`merkel`); Exergy (`what-is-exergy`); Utilities (`utilities-heat-quality`); Pinch (`pinch-composite`).
-- **Pressure and flow** (`pressure-and-flow`): The pump in its system, compressible flow in a gas line, the control valve in its line, the letdown of a large pressure, the compression of a gas and the selection of a compressor.  Steps: Pump (`pump-system`); Gas line (`gas-line`); Valve (`control-valve`); Letdown (`letdown`); Compression (`compression`); Selection (`compressor-choice`).
+- **Pressure and flow** (`pressure-and-flow`): The pump in its system, compressible flow in a gas line, the nozzle and the steam ejector, the control valve in its line, the letdown of a large pressure, the compression of a gas and the selection of a compressor.  Steps: Pump (`pump-system`); Gas line (`gas-line`); Nozzle and ejector (`laval-nozzle`); Valve (`control-valve`); Letdown (`letdown`); Compression (`compression`); Selection (`compressor-choice`).
 - **Absorption and extraction** (`absorption-extraction`): Stagewise absorption and stripping, the height of a packed column, mass-transfer coefficients, and liquid-liquid extraction on the triangular diagram.  Steps: Stages (`kremser`); Height (`transfer-unit`); Coefficients (`one-flux-many-units`); Extraction (`hunter-nash`).

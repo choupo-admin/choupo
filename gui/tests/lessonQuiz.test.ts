@@ -138,6 +138,8 @@ import { TwoRootsTool } from "../src/ui/methods/TwoRootsTool.js";
 import { TWO_ROOTS_QUIZ, TWO_ROOTS_STEPS } from "../src/ui/methods/twoRootsLesson.js";
 import { GAS_QUIZ, GAS_STEPS } from "../src/ui/methods/gasLineLesson.js";
 import { GasLineTool } from "../src/ui/methods/GasLineTool.js";
+import { LAVAL_QUIZ, LAVAL_STEPS } from "../src/ui/methods/lavalNozzleLesson.js";
+import { LavalNozzleTool } from "../src/ui/methods/LavalNozzleTool.js";
 import { OPT_QUIZ_ALL, OPT_STEPS_ALL } from "../src/ui/methods/bayesOpt/optimizersWithBayes.js";
 import { StiffChemistryTool } from "../src/ui/methods/StiffChemistryTool.js";
 import { IPM_QUIZ, IPM_STEPS } from "../src/ui/methods/interiorPointLesson.js";
@@ -360,6 +362,11 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
     quiz: GAS_QUIZ, quizName: "GAS_QUIZ",
     lesson: GAS_STEPS, lessonName: "GAS_STEPS",
     file: "src/ui/methods/GasLineTool.tsx", tool: GasLineTool,
+  },
+  "laval-nozzle": {
+    quiz: LAVAL_QUIZ, quizName: "LAVAL_QUIZ",
+    lesson: LAVAL_STEPS, lessonName: "LAVAL_STEPS",
+    file: "src/ui/methods/LavalNozzleTool.tsx", tool: LavalNozzleTool,
   },
   "how-many-phases": {
     quiz: PHASES_QUIZ, quizName: "PHASES_QUIZ",
