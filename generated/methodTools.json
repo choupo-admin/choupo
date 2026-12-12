@@ -408,6 +408,226 @@
       ]
     }
   ],
+  "shelves": [
+    {
+      "id": "how-choupo-works",
+      "title": "How Choupo works",
+      "line": "The case a run reads and the log it writes: the two pages to open before any other.",
+      "light": "#7a6a58",
+      "dark": "#c9b8a3",
+      "tools": [
+        "case-assembly",
+        "run-log"
+      ]
+    },
+    {
+      "id": "thermo",
+      "title": "2. Thermodynamics",
+      "line": "State, laws and properties; the equations of state, phase and chemical equilibrium; electrolytes; exergy.",
+      "light": "#4a43d0",
+      "dark": "#a6a3ff",
+      "tools": [
+        "thermodynamic-system",
+        "what-is-temperature",
+        "thermometer-trust",
+        "what-is-entropy",
+        "thermo-experiments",
+        "two-roots",
+        "pcsaft-theory",
+        "how-many-phases",
+        "sle-pair",
+        "four-ways-mixture",
+        "local-composition",
+        "unifac-theory",
+        "cosmo-sac-theory",
+        "solvent-mixture",
+        "database-to-parameters",
+        "fitted-model-limits",
+        "standard-state",
+        "reaction-enthalpy",
+        "equilibrium-landscapes",
+        "declared-pathways",
+        "element-potential",
+        "claus-gibbs",
+        "syngas",
+        "bjerrum",
+        "electrolyte-models",
+        "salt-mixing",
+        "sour-water",
+        "what-is-exergy"
+      ]
+    },
+    {
+      "id": "transport",
+      "title": "3. Transport phenomena",
+      "line": "Local balances and the fluxes of momentum, heat and mass; dimensional analysis carries the lab to the plant.",
+      "light": "#c2570c",
+      "dark": "#ff9d5c",
+      "tools": [
+        "correlation-simplicity",
+        "fast-and-slow"
+      ]
+    },
+    {
+      "id": "reactors",
+      "title": "4. Reaction engineering",
+      "line": "The mole balance on a reacting volume, rate constants, ideal reactors, catalysts and mechanisms.",
+      "light": "#b02aa8",
+      "dark": "#f08be8",
+      "tools": [
+        "reactor-balances",
+        "how-do-we-know-k",
+        "levenspiel",
+        "reactor-ladder",
+        "approach-to-equilibrium",
+        "limiting-reactant",
+        "vanheerden",
+        "thiele",
+        "methane-assembly"
+      ]
+    },
+    {
+      "id": "unit-operations",
+      "title": "5. Unit operations",
+      "line": "Moving fluids, heating and cooling, the separations, and the operations with solids.",
+      "light": "#0b78a8",
+      "dark": "#5ec2ee",
+      "tools": [
+        "flow-in-a-line",
+        "pump-system",
+        "gas-line",
+        "laval-nozzle",
+        "control-valve",
+        "letdown",
+        "compression",
+        "compressor-choice",
+        "heat-between-two-streams",
+        "entu",
+        "merkel",
+        "flash-operating-line",
+        "glass-column",
+        "mccabe",
+        "ponchon-savarit",
+        "fug",
+        "column-design",
+        "feed-stage",
+        "rayleigh",
+        "equilibrium-or-rate-based",
+        "residue-curves",
+        "column-network",
+        "kremser",
+        "transfer-unit",
+        "one-flux-many-units",
+        "hunter-nash",
+        "adsorption-isotherms",
+        "batch-adsorption",
+        "breakthrough",
+        "lub-scaleup",
+        "chromatography",
+        "adsorbent-selection",
+        "drying-balance",
+        "psychro",
+        "which-towel-dries-first",
+        "drying",
+        "dryer-selection",
+        "why-did-it-not-dry",
+        "membrane-separation",
+        "batch-membrane",
+        "fluidised-beds",
+        "filter-press-cycle"
+      ]
+    },
+    {
+      "id": "design-economics",
+      "title": "6. Synthesis, design and economics of processes",
+      "line": "From the product and the capacity to the route, the integration and the investment decision.",
+      "light": "#8a6410",
+      "dark": "#e0b84f",
+      "tools": [
+        "route-screening",
+        "utilities-heat-quality",
+        "pinch-composite",
+        "calculated-to-bought",
+        "materials",
+        "plant-layout",
+        "gmp-layout",
+        "campaign-plan",
+        "front-end-loading",
+        "plant-cost",
+        "plant-running-cost",
+        "economics-errors",
+        "site-process-price",
+        "demand-forecast",
+        "patent-expiry",
+        "ip-strategy",
+        "sines-pta"
+      ]
+    },
+    {
+      "id": "control",
+      "title": "7. Dynamics, instrumentation and control",
+      "line": "Response to a disturbance, loops and their stability, alarms and the diagnosis of a fault.",
+      "light": "#4f6b85",
+      "dark": "#a4bdd6",
+      "tools": [
+        "loop-placement",
+        "column-control",
+        "bode",
+        "operator-panels",
+        "fault-diagnosis",
+        "data-reconciliation"
+      ]
+    },
+    {
+      "id": "safety",
+      "title": "8. Process safety",
+      "line": "Inherent safety, overpressure, the radiation and dispersion of a release, and containment.",
+      "light": "#8a3a22",
+      "dark": "#e07a60",
+      "tools": [
+        "process-safety",
+        "overpressure",
+        "pool-fire",
+        "stack-dispersion",
+        "bund"
+      ]
+    },
+    {
+      "id": "computation-data",
+      "title": "9. Computational methods and data",
+      "line": "From equations and measurements to a verifiable result: property data, regression, solvers and optimisation.",
+      "light": "#6b7a0c",
+      "dark": "#c3d16a",
+      "tools": [
+        "property-origins",
+        "property-data-sources",
+        "property-trust",
+        "least-squares",
+        "sentence-to-decision",
+        "linear-algebra-without-pain",
+        "stiff-chemistry",
+        "relaxation",
+        "wegstein",
+        "tear-streams",
+        "active-set-qp",
+        "quasi-newton",
+        "optimizers",
+        "interior-point"
+      ]
+    },
+    {
+      "id": "reference",
+      "title": "Reference shelf",
+      "line": "Look-up pages only: the heuristics index, the tree of chemistry, the open molecular tools.",
+      "light": "#0b7a75",
+      "dark": "#4fd1c5",
+      "tools": [
+        "rules-of-thumb",
+        "tree-of-chemistry",
+        "open-molecular-tools"
+      ]
+    }
+  ],
   "families": [
     {
       "id": "how-choupo-works",
