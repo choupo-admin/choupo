@@ -28,6 +28,7 @@ License
 
 #include "OsmoticModel.H"
 #include "Pitzer.H"
+#include "Package.H"
 #include "VanHoff.H"
 
 #include "core/RegistryRefusal.H"
@@ -71,6 +72,7 @@ void OsmoticModel::registerBuiltins()
 {
     registerType("vanHoff", []{ return std::make_unique<VanHoff>(); });
     registerType("Pitzer",  []{ return std::make_unique<Pitzer>();  });
+    registerType("package", []{ return std::make_unique<PackageOsmotic>(); });
 }
 
 } // namespace Choupo

@@ -106,16 +106,13 @@ TransportSolution waterFluxNewton(const TransportContext& ctx,
         lastWall = wallAt(Jw, cp);
         if (!lastWall.ok) requireOk(lastWall, site);
         cm = lastWall.c_m;
-        dpi = 0.0;
+        // Osmotic pressure difference across the membrane [Pa], from the
+        // selected model (van't Hoff: nu R T c; Pitzer: phi(I) nu R T c;
+        // package: -R T ln a_w / v_w of the case's aqueous model).
+        std::vector<scalar> nuv(Ns);
         for (std::size_t s = 0; s < Ns; ++s)
-        {
-            const std::size_t i = soluteIdx[s];
-            const scalar nu = thermo.comp(i).dissociation();
-            // Osmotic pressure difference across the membrane [Pa], from the
-            // selected model (van't Hoff: nu R T c; Pitzer: phi(I) nu R T c).
-            dpi += osm.osmoticPressure({cm[s], nu, T_K})
-                 - osm.osmoticPressure({cp[s], nu, T_K});
-        }
+            nuv[s] = thermo.comp(soluteIdx[s]).dissociation();
+        dpi = osm.pressureDifference(cm, cp, nuv, T_K);
     };
 
     // Newton-1D in J_w.
