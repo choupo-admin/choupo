@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2047,
+  "cases": 2048,
   "witnesses": 16,
   "validationOp": 6,
   "anchored": 41
@@ -31412,6 +31412,20 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/membranes/membrane29_labstak_m20_peg_nacl": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "spiralWoundModule"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/optimisation/designSpec01_triple_equal_areas": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -35535,6 +35549,7 @@
     "tutorials/steady/membranes/membrane26_class_sulphate_removal",
     "tutorials/steady/membranes/membrane27_swro_energy_recovery",
     "tutorials/steady/membranes/membrane28_water_permeance_from_sheets",
+    "tutorials/steady/membranes/membrane29_labstak_m20_peg_nacl",
     "tutorials/steady/optimisation/designSpec01_triple_equal_areas",
     "tutorials/steady/optimisation/optim01_column_reflux",
     "tutorials/steady/optimisation/optim02_process_cost",
@@ -36547,6 +36562,7 @@
     "tutorials/steady/membranes/membrane26_class_sulphate_removal",
     "tutorials/steady/membranes/membrane27_swro_energy_recovery",
     "tutorials/steady/membranes/membrane28_water_permeance_from_sheets",
+    "tutorials/steady/membranes/membrane29_labstak_m20_peg_nacl",
     "tutorials/steady/optimisation/optim04_membrane_recovery_scaling",
     "tutorials/steady/optimisation/optim08_bayesian_membrane",
     "tutorials/steady/optimisation/optim10_interior_point_membrane",
@@ -39363,6 +39379,7 @@
     "tutorials/steady/membranes/membrane26_class_sulphate_removal",
     "tutorials/steady/membranes/membrane27_swro_energy_recovery",
     "tutorials/steady/membranes/membrane28_water_permeance_from_sheets",
+    "tutorials/steady/membranes/membrane29_labstak_m20_peg_nacl",
     "tutorials/steady/optimisation/designSpec01_triple_equal_areas",
     "tutorials/steady/optimisation/optim01_column_reflux",
     "tutorials/steady/optimisation/optim02_process_cost",
