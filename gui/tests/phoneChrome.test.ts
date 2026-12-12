@@ -51,7 +51,7 @@ describe("phone chrome (narrow viewport)", () => {
     expect(bar).toMatch(/flex-wrap:\s*nowrap/);
     expect(bar).toMatch(/overflow-x:\s*auto/);
     expect(bar).toContain("min-height:40px");
-    expect(line()).not.toContain("Humid-gas properties");
+    expect(line()).not.toContain("Water to remove, the heat it takes");
     const lg = legend();
     expect(lg).toContain("what the origins mean");
     expect(lg).not.toContain("aria-label=\"origin: engine\"");
@@ -61,7 +61,7 @@ describe("phone chrome (narrow viewport)", () => {
     const bar = render(createElement(PathBar));
     expect(bar).not.toContain("data-strip-scroll");
     expect(bar).toMatch(/flex-wrap:\s*wrap/);
-    expect(line()).toContain("Humid-gas properties");
+    expect(line()).toContain("Water to remove, the heat it takes");
     expect(legend()).toContain("aria-label=\"origin: engine\"");
   });
 });

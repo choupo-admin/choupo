@@ -412,13 +412,19 @@
     {
       "id": "drying",
       "title": "Drying",
-      "intro": "Humid gas and its chart, the moisture a solid holds in equilibrium with it, the drying curve of a batch, the selection of a dryer, and the diagnosis of one that underperforms.",
+      "intro": "The water a wet solid gives up and the heat that takes; the two choices that fix a dryer, how the heat reaches the solid and where the vapour goes; then, for drying into a gas, the chart of the humid gas, the moisture a solid holds in equilibrium with it, the drying curve of a batch, the selection of a dryer, and the diagnosis of one that underperforms.",
       "href": "/app/?workspace=methods&family=drying",
       "steps": [
         {
+          "tool": "drying-balance",
+          "label": "Balances",
+          "why": "Water to remove, the heat it takes, and the two choices that fix a dryer: heat supply and vapour destination.",
+          "href": "/app/?workspace=methods&tool=drying-balance"
+        },
+        {
           "tool": "psychro",
-          "label": "Chart",
-          "why": "Humid-gas properties and the psychrometric chart.",
+          "label": "Gas-side chart",
+          "why": "For drying into a carrier gas: humid-gas properties and the psychrometric chart.",
           "href": "/app/?workspace=methods&tool=psychro"
         },
         {
@@ -720,8 +726,8 @@
       ]
     }
   ],
-  "liveTools": 119,
-  "registryTools": 119,
+  "liveTools": 120,
+  "registryTools": 120,
   "tools": [
     {
       "id": "what-is-temperature",
@@ -1136,6 +1142,21 @@
         "assumption"
       ],
       "href": "/app/?workspace=methods&tool=equilibrium-or-rate-based"
+    },
+    {
+      "id": "drying-balance",
+      "label": "Moisture and heat balances of a dryer",
+      "blurb": "Water to remove, heat required, heat supply and vapour destination of dryers.",
+      "level": "core",
+      "discipline": "Heat transfer & energy",
+      "teaches": "Moisture content on the dry and wet bases, the water to remove from a conserved flow of dry solid, and the least heat the evaporation takes; the classification of dryers by two independent choices, heat supply (hot gas, heated wall, radiation) and vapour destination (carrier gas, condenser under vacuum, superheated steam), with the water balance of each destination; one solid carried through a direct dryer on an engine run and through a contact dryer under vacuum on a balance of the page; four open problems with worked solutions.",
+      "origins": [
+        "engine",
+        "page",
+        "reference",
+        "assumption"
+      ],
+      "href": "/app/?workspace=methods&tool=drying-balance"
     },
     {
       "id": "which-towel-dries-first",

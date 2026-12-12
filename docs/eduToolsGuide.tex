@@ -1991,17 +1991,38 @@ simulated value.  The figure is the index of the Process Design Heuristics guide
 chapter.  The engine computes nothing of this subject; the worked examples are arithmetic on counts and cost ratios.
 
 \subsection*{The Drying family \quad(\code{family=drying})}
-Drying is read as one family of five chapters, in a handbook's order, each using the quantities of the ones before it:
-\emph{Chart} (\code{psychro}), \emph{Equilibrium} (\code{which-towel-dries-first}), \emph{Curve} (\code{drying}),
-\emph{Selection} (\code{dryer-selection}) and \emph{Diagnosis} (\code{why-did-it-not-dry}); the order is a suggestion, not a lock.
-Since 2026-12-06 all five are handbook chapters with a live engine (\file{docs/design/c535-handbook-chapter.md}): the opening
+Drying is read as one family of six chapters, in a handbook's order, each using the quantities of the ones before it:
+\emph{Balances} (\code{drying-balance}), \emph{Gas-side chart} (\code{psychro}), \emph{Equilibrium}
+(\code{which-towel-dries-first}), \emph{Curve} (\code{drying}), \emph{Selection} (\code{dryer-selection}) and \emph{Diagnosis}
+(\code{why-did-it-not-dry}); the order is a suggestion, not a lock.  The family opens on the wet solid and its balances (C668,
+2026-12-10): the chart serves drying into a carrier gas, one of three vapour destinations, and a dryer under vacuum needs none.
+Since 2026-12-06 all are handbook chapters with a live engine (\file{docs/design/c535-handbook-chapter.md}): the opening
 paragraph is the summary, the figure and its controls follow at once, one section per quantity or method titled by it, worked
 examples with the engine's numbers where the quantity is defined, optional problems last, and nothing waits for an answer.  The
 earlier release of the pages stays reachable at \file{/v2612/app/}.  The entries below describe each chapter in turn.
 
+\subsection*{Moisture and heat balances of a dryer \quad(\code{tool=drying-balance})}\label{sec:edu-drying-balance}
+The first chapter of the Drying family, written as a handbook chapter.  It starts at the wet solid, before any gas.  Sections, each titled
+by its quantity: moisture content on the dry and wet bases and the water to remove from a conserved flow of dry solid,
+$m_w = m_s (X_\mathrm{in} - X_\mathrm{out})$; the heat requirement, the latent heat of that water at the temperature at which it
+evaporates plus the sensible heat of the wet feed (the energy floor of any dryer); heat supply and vapour destination, the two independent
+choices that classify a dryer, with a figure that sets three heat supplies (hot gas, heated wall, radiation or dielectric field) against
+three vapour destinations (carrier gas, condenser under vacuum, superheated steam), each column head with its pressure, the temperature of
+the wet solid and its water balance, and the dryer types of industry in the cells; then the balance of each destination: into a carrier
+gas, $m_s (X_\mathrm{in} - X_\mathrm{out}) = G (Y_\mathrm{out} - Y_\mathrm{in})$ with the heater duty and the enthalpy balance, and a
+pointer to the chart chapter; into a condenser under vacuum, where the chamber pressure fixes the temperature of the solid and the
+condensate equals the water removed; into superheated steam, where the steam purged equals the water removed.  The worked example carries
+one solid through two routes.  The direct dryer is a live run of \code{steady/drying/solidDryer01\_sugar}: the engine's moisture contents,
+water removed, temperatures and enthalpy flows, with the humidity ratios and both sides of the water balance as page arithmetic on the
+engine's streams, and the heater duty as the page's balance.  The contact dryer under vacuum is a balance of the page on declared
+constants, marked as such; the page states that the engine has no contact or vacuum dryer.  Four open problems on a new state (a filter
+cake through all three destinations) close the chapter, each with its worked solution folded apart from the statement and the error most
+often made; the chapter has no multiple-choice questions.  Theory: Section~\ref{sec:drying-balance}.
+\declaredanchor{sec:drying-balance}
+
 \subsection*{Psychrometrics \quad(\code{tool=psychro})}
 The properties of a gas-vapour mixture and its psychrometric chart, written as a handbook chapter with a live engine, over any carrier
-gas and condensable pair the catalogue can serve.  The page is the \emph{Chart} chapter of the Drying family and the pilot of the handbook
+gas and condensable pair the catalogue can serve.  The page is the \emph{Gas-side chart} chapter of the Drying family and the pilot of the handbook
 form.  Its opening paragraph is the chapter's summary: what fixes a state (the total pressure and two properties), the governing relation
 $Y = (M_v/M_c)\,p_v/(P-p_v)$, and one engine number.  The chart and its controls come next, drawn by the engine at once, with the total
 pressure, the two axes and their units stated, and a read-out of what the engine reports for the state point: humidity ratio, relative

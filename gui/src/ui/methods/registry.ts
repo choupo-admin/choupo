@@ -63,7 +63,7 @@ export type MethodToolId =
   | "what-is-temperature" | "flash-operating-line" | "bjerrum" | "salt-mixing"
   | "thermometer-trust" | "property-trust" | "property-data-sources"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
-  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first"
+  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance"
   | "what-is-entropy"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "unifac-theory"
@@ -328,10 +328,13 @@ export const METHOD_FAMILIES: readonly MethodPath[] = [
   {
     id: "drying",
     title: "Drying",
-    intro: "Humid gas and its chart, the moisture a solid holds in equilibrium with it, the drying curve of a batch, the selection of a dryer, and the diagnosis of one that underperforms.",
+    intro: "The water a wet solid gives up and the heat that takes; the two choices that fix a dryer, how the heat reaches the solid and where the vapour goes; then, for drying into a gas, the chart of the humid gas, the moisture a solid holds in equilibrium with it, the drying curve of a batch, the selection of a dryer, and the diagnosis of one that underperforms.",
     // A handbook's order (C535 rollout, 2026-12-06): each chapter uses the quantities of the ones before it.
+    // C668 (2026-12-10): the door is the SOLID and its balances; the chart is the gas-side branch of one
+    // of the three vapour destinations (a dryer under vacuum needs no chart).
     steps: [
-      { tool: "psychro", label: "Chart", why: "Humid-gas properties and the psychrometric chart." },
+      { tool: "drying-balance", label: "Balances", why: "Water to remove, the heat it takes, and the two choices that fix a dryer: heat supply and vapour destination." },
+      { tool: "psychro", label: "Gas-side chart", why: "For drying into a carrier gas: humid-gas properties and the psychrometric chart." },
       { tool: "which-towel-dries-first", label: "Equilibrium", why: "The moisture content a solid dries toward in a given gas, and what sets it." },
       { tool: "drying", label: "Curve", why: "The drying curve of a batch: two periods, and the drying time." },
       { tool: "dryer-selection", label: "Selection", why: "Dryer types for a feed, by the handbooks' rules." },
@@ -1012,6 +1015,21 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  humidity ratio Y is named for a purpose, and the floor (water activity)
   //  is taught here, first.  Discipline is psychro's, so the family card
   //  stays on the same shelf.
+  //  C668 (2026-12-10, the owner's correction): the family's DOOR.  The chapter starts at the wet
+  //  solid (water to remove, heat it takes), classifies a dryer by heat supply and vapour
+  //  destination, and writes the balance of each destination; the convective route of its worked
+  //  example is a live run of steady/drying/solidDryer01_sugar, the contact route under vacuum a
+  //  balance of the page (the engine has neither unit; C664).  Discipline is psychro's, so the
+  //  family card stays on the same shelf.
+  {
+    id: "drying-balance", level: "core",
+    blurb: "Water to remove, heat required, heat supply and vapour destination of dryers.",
+    label: "Moisture and heat balances of a dryer",
+    discipline: "Heat transfer & energy", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "Moisture content on the dry and wet bases, the water to remove from a conserved flow of dry solid, and the least heat the evaporation takes; the classification of dryers by two independent choices, heat supply (hot gas, heated wall, radiation) and vapour destination (carrier gas, condenser under vacuum, superheated steam), with the water balance of each destination; one solid carried through a direct dryer on an engine run and through a contact dryer under vacuum on a balance of the page; four open problems with worked solutions.",
+    theory: "sec:drying-balance",
+  },
   {
     id: "which-towel-dries-first", level: "core",
     blurb: "The moisture a solid dries toward in a gas of given state.",
