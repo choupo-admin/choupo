@@ -562,7 +562,7 @@
     {
       "id": "distillation",
       "title": "Distillation",
-      "intro": "Eight chapters in a handbook's order: one equilibrium stage, the binary column by McCabe-Thiele and by Ponchon-Savarit, the shortcut, the design of a column, the feed stage, the stage models, and networks of columns.",
+      "intro": "Nine chapters in a handbook's order: one equilibrium stage, the column seen from inside, the binary column by McCabe-Thiele and by Ponchon-Savarit, the shortcut, the design of a column, the feed stage, the stage models, and networks of columns.",
       "href": "/app/?workspace=methods&family=distillation",
       "steps": [
         {
@@ -570,6 +570,12 @@
           "label": "Flash",
           "why": "One equilibrium stage: balance line, K-values, Rachford-Rice, bubble and dew points.",
           "href": "/app/?workspace=methods&tool=flash-operating-line"
+        },
+        {
+          "tool": "glass-column",
+          "label": "Glass column",
+          "why": "The column seen from inside: plates, flows and temperatures from the engine's solution, in three modes.",
+          "href": "/app/?workspace=methods&tool=glass-column"
         },
         {
           "tool": "mccabe",
@@ -858,8 +864,8 @@
       ]
     }
   ],
-  "liveTools": 127,
-  "registryTools": 127,
+  "liveTools": 128,
+  "registryTools": 128,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -1185,6 +1191,19 @@
         "assumption"
       ],
       "href": "/app/?workspace=methods&tool=flash-operating-line"
+    },
+    {
+      "id": "glass-column",
+      "label": "The glass column: a distillation column seen from inside",
+      "blurb": "Plates, flows and temperatures of a distillation column, drawn in 3D.",
+      "level": "core",
+      "discipline": "Separations & phase equilibria",
+      "teaches": "A distillation column as a stack of plates, drawn in three dimensions from the engine's full MESH solution of a pilot glass column of benzene and toluene (or the industrial column of the same mixture): the temperature, liquid and vapour composition and the flows of every stage, the condenser, reflux, boil-up and reboiler; what the engine computed (profiles, flows, duties, tray rating), what the page derives from engine numbers (stage flows where unpublished) and what is drawn for the eye (froth, bubbles, motion, the timbre of the sound); the motion as the animation of a steady state.",
+      "origins": [
+        "engine",
+        "page"
+      ],
+      "href": "/app/?workspace=methods&tool=glass-column"
     },
     {
       "id": "fitted-model-limits",

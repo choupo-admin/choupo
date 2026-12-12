@@ -466,6 +466,9 @@ const FlowInALineTool = lazy(() =>
 const ReactorBalancesTool = lazy(() =>
   import("./methods/ReactorBalancesTool.js")
     .then((m) => ({ default: m.ReactorBalancesTool })));
+const GlassColumnTool = lazy(() =>
+  import("./methods/GlassColumnTool.js")
+    .then((m) => ({ default: m.GlassColumnTool })));
 const DryingBalanceTool = lazy(() =>
   import("./methods/DryingBalanceTool.js")
     .then((m) => ({ default: m.DryingBalanceTool })));
@@ -745,6 +748,7 @@ export function MethodsWorkspace() {
               : tool === "active-set-qp" ? <ActiveSetQpTool />
               : tool === "optimizers" ? <OptimizersTool />
               : tool === "quasi-newton" ? <QuasiNewtonTool />
+              : tool === "glass-column" ? <GlassColumnTool />
               : tool === "drying-balance" ? <DryingBalanceTool />
               : tool === "heat-between-two-streams" ? <HeatBetweenTwoStreamsTool />
               : tool === "flow-in-a-line" ? <FlowInALineTool />

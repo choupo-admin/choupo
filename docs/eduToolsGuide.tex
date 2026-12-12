@@ -293,8 +293,8 @@ has to cover, two constructions each, and to prefer the tools whose
 
 % ---------------------------------------------------------------------
 \subsection*{The Distillation family \quad(\code{family=distillation})}
-Distillation is read as one family of eight chapters, in a handbook's order: \emph{Flash} (\code{flash-operating-line}),
-\emph{McCabe-Thiele} (\code{mccabe}), \emph{Ponchon-Savarit} (\code{ponchon-savarit}), \emph{Shortcut} (\code{fug}), \emph{Design}
+Distillation is read as one family of nine chapters, in a handbook's order: \emph{Flash} (\code{flash-operating-line}),
+\emph{Glass column} (\code{glass-column}), \emph{McCabe-Thiele} (\code{mccabe}), \emph{Ponchon-Savarit} (\code{ponchon-savarit}), \emph{Shortcut} (\code{fug}), \emph{Design}
 (\code{column-design}), \emph{Feed} (\code{feed-stage}), \emph{Models} (\code{equilibrium-or-rate-based}) and \emph{Network}
 (\code{column-network}); the order is a suggestion, not a lock.  Since 2026-12-06 they are handbook chapters
 (\file{docs/design/c535-handbook-chapter.md}): the opening paragraph is the summary, the figure and its controls follow at once, one
@@ -320,6 +320,26 @@ relative volatility at the flash, the Rachford--Rice closed form for a binary be
 \code{flash01\_benzene\_toluene}, and the bubble and dew points of the feed.  Five optional problems come last, before the limits and the
 references.  Nothing waits for an answer, and every number carries its origin mark.
 \declaredanchor{ch:flash}
+
+\subsection*{The glass column: a distillation column seen from inside \quad(\code{tool=glass-column})}\label{sec:glass-lab}\label{sec:edu-glass-column}
+The second chapter of the Distillation family, written as a handbook chapter, and the first page built on the glass-lab kit
+(\file{gui/src/ui/glassLab/}), a small three-dimensional room with a camera, three view modes, a quality tier, optional sound and a
+fallback.  The page runs the engine's full MESH solution of a pilot glass sieve-plate column of benzene and toluene (case
+\code{steady/distillation/column36\_glass\_pilot}, ten stages, a declared 0.18~m bore) live in the browser, or the industrial column of the
+same mixture (\code{column35\_glass\_column}, fifteen stages), chosen by a selector, and draws it: each plate coloured by the mole fraction
+of the more volatile component in its liquid, arrow widths proportional to the molar flows, a click on a plate opening its card with $T$, $x$,
+$y$, $L$ and $V$.  The three modes (\emph{Real glass}, \emph{Augmented}, \emph{Schematic}) change the drawing and not the numbers.  Without
+WebGL2 the page draws the two-and-a-half-dimensional figure of the same model.
+\emph{What is the engine's:} the temperature and liquid and vapour compositions of every stage, the product and reflux flows, the duties, and
+the tray rating (flood approach, weir crest, downcomer backup).  \emph{What is the page's arithmetic on engine numbers:} the stage flows $L$
+and $V$ where the engine does not publish them, marked on the card.  \emph{What is illustrative:} the froth, the size and rise of the
+bubbles, the motion of the liquid and the timbre of the sound.  The motion animates a steady state; it is not a start-up or a response.
+\emph{Sound} is off until the reader turns it on.  Its rates and levels follow engine numbers through the mappings of
+\file{gui/src/ui/glassLab/soundMap.ts}: the bubbling of plate $j$ follows $V_j/V_\mathrm{max}$ (rate up to 40 events per second, level the
+square of that ratio), a flooded plate sounds at full level and an octave lower, boiling follows the reboiler duty $Q_R$ against a reference
+of 1000~kW, and the drip follows the reflux $L_0$ against a reference of 100~kmol/h; the band, pitch and envelope of each sound are
+choices of the page.  Theory: Section~\ref{sec:column-as-a-system}.
+\declaredanchor{sec:column-as-a-system}
 
 \subsection*{Binary distillation: the McCabe-Thiele method \quad(\code{tool=mccabe})}\label{sec:edu-mccabe}
 The number of equilibrium stages of a binary column by the McCabe-Thiele construction, written as a handbook chapter with a live

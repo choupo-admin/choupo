@@ -5317,6 +5317,19 @@
           }
         }
       ]
+    },
+    "glass-column": {
+      "references": [
+        {
+          "text": "Seader, J. D.; Henley, E. J.; Roper, D. K. (2016). Separation Process Principles with Applications Using Process Simulators, 4th ed. Wiley. ISBN 978-1-119-23959-8.",
+          "note": "Chapter 4, Single Equilibrium Stages and Flash Calculations: the equilibrium stage that each plate of the drawn column performs.  The envelope balance of the page is the component balance over a cut between two stages; not re-read for this page.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "~/Choupo-Literature/Books/seader-separation-process-principles-4ed.pdf read: front matter (Fourth edition, Wiley 2016, ISBN 978-1-119-23959-8), chapter 4 title 'Single Equilibrium Stages and Flash Calculations' and the text 'relative volatility, KA/KB, (4-10)' (C535 distillation, Flash) (record carried to glass-column, C672 G6, 2026-12-12: chapter 4 is the one the note names; not re-read)",
+            "date": "2026-11-28"
+          }
+        }
+      ]
     }
   }
 }

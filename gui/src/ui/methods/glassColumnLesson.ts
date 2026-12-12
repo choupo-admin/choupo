@@ -1,0 +1,125 @@
+/*---------------------------------------------------------------------------*\
+       \|/       C hemicals     | Open-source, glass-box chemical process simulator
+      \\|//      H eat-transfer | https://choupo.org
+     \\\|///     O perations    |
+      \\|//      U nits         | Copyright (C) 2026 Vítor Geraldes
+       \|/       P roperties    | Licence: GPL-3.0-or-later
+        |        O ptimization  |
+       /|\                      |
+-------------------------------------------------------------------------------
+    SPDX-License-Identifier: GPL-3.0-or-later
+    Credit and attribution: see AUTHORS
+    Required legal notices:  see NOTICE
+\*---------------------------------------------------------------------------*/
+
+/*---------------------------------------------------------------------------*\
+  The chapter "The glass column: a distillation column seen from inside", as
+  DATA (tool id `glass-column`; BACKLOG C672 G6).  Short by design: the view
+  carries the chapter, the text says what it shows, how to read a plate, and
+  which of its parts the engine computed and which are drawn for the eye.
+
+  NO RESULT NUMBER IS TYPED HERE.  Every temperature, composition and flow on
+  the page is read from the engine's run of steady/distillation/column36_glass_pilot
+  (or column35_glass_column), by case/glassColumn.ts.  The sound mappings are
+  those of ui/glassLab/soundMap.ts.
+\*---------------------------------------------------------------------------*/
+
+import type { LessonLimit, LessonStep } from "./lessonStep.js";
+
+export const GLASS_OPENING = "A distillation column is a stack of equilibrium stages.  On each plate a vapour rising "
+  + "from the plate below bubbles through a liquid that flows across the plate and down a downcomer to the plate "
+  + "beneath; the liquid leaving a plate and the vapour leaving it are in equilibrium at the plate's temperature "
+  + "and pressure.  The view below draws a laboratory glass column from the engine's solution of such a column "
+  + "(a full MESH model, rated for tray hydraulics): the colour, the temperature and the flows of each plate are "
+  + "the engine's, the froth, the bubbles and the motion are drawn for the eye.  The pilot column is the case "
+  + "shown first; the industrial column of the same mixture is selectable.";
+
+export const GLASS_STEPS: readonly LessonStep[] = [
+  {
+    n: 1,
+    title: "What the view shows",
+    body: "A feed enters at the feed stage of a vertical column of sieve plates.  The vapour rises from the "
+      + "reboiler, a heated flask at the foot, through the holes of each plate; the liquid falls from plate to "
+      + "plate through the downcomers.  At the top a total condenser turns the vapour to liquid; part of it leaves "
+      + "as distillate and the rest, the reflux, returns to the top plate.  The liquid at the foot leaves as "
+      + "bottoms.  Each plate is coloured by the mole fraction of the more volatile component in its liquid, on "
+      + "the ramp of the legend.  Arrow widths are proportional to the molar flows the engine solves for.  The "
+      + "mouse wheel zooms, a drag turns the view, and a click on a plate opens its card.",
+  },
+  {
+    n: 2,
+    title: "Reading a plate",
+    body: "The card of a plate gives the temperature \\(T\\) of the stage, the mole fractions \\(x\\) of its liquid "
+      + "and \\(y\\) of its vapour for the more volatile component, and the molar flows of liquid \\(L\\) and "
+      + "vapour \\(V\\) leaving it.  \\(T\\), \\(x\\) and \\(y\\) are the engine's profile.  \\(L\\) and \\(V\\) "
+      + "are the engine's where it publishes them; otherwise they are the page's balance on the engine's "
+      + "compositions and product flows, and the card names which.  Down the column \\(T\\) rises and \\(x\\) "
+      + "falls, since the liquid grows richer in the less volatile component as it descends.  The rating of the "
+      + "plates (flood approach, weir crest, downcomer backup) is not on the card; it sets the height of the "
+      + "froth and the liquid in the downcomer that are drawn.  Where the page derives the flows, it cuts the "
+      + "column between plate \\(j\\) and plate \\(j+1\\) above the feed and balances the more volatile "
+      + "component over the part above the cut, which gives the liquid leaving plate \\(j\\); the vapour "
+      + "from plate \\(j+1\\) is that liquid plus the distillate.",
+    formula: String.raw`L_j = D\,\frac{x_D - y_{j+1}}{y_{j+1} - x_j}`,
+    where: [
+      { sym: "L_j", means: "molar flow of liquid leaving plate j", unit: "kmol/h" },
+      { sym: "D", means: "molar flow of distillate", unit: "kmol/h" },
+      { sym: "x_D", means: "mole fraction of the more volatile component in the distillate", unit: "mol/mol" },
+      { sym: "y_{j+1}", means: "mole fraction of the more volatile component in the vapour leaving plate j+1", unit: "mol/mol" },
+      { sym: "x_j", means: "mole fraction of the more volatile component in the liquid leaving plate j", unit: "mol/mol" },
+    ],
+  },
+  {
+    n: 3,
+    title: "The three modes",
+    body: "Real glass draws the column as laboratory glassware, with the bubbling and the film of liquid in the "
+      + "downcomers.  Augmented keeps the glass and adds the quantities the engine computed: the arrows of the "
+      + "flows and the colour of the plates.  Schematic draws the same column as a process diagram, in flat "
+      + "shapes.  The three show one set of numbers; only the drawing changes.  A button on the toolbar "
+      + "turns the sound on; it is off until pressed.",
+  },
+  {
+    n: 4,
+    title: "What the engine computed and what is illustrative",
+    body: "Computed by the engine: the temperature, liquid and vapour composition of every stage, the product and "
+      + "reflux flows, the condenser and reboiler duties, the flood approach, the weir crest and the downcomer "
+      + "backup of the rated plates (they set the drawn froth and downcomer liquid).  Computed by the page from engine numbers, and marked so on the card: the "
+      + "stage flows \\(L\\) and \\(V\\) where the engine does not publish them (the card says page).  Illustrative, drawn for the eye "
+      + "and carrying no measurement: the froth and its height, the size and rise of the bubbles, the motion "
+      + "of the liquid, and the timbre of the sound.  The sound follows engine numbers in its rate and loudness: "
+      + "bubbling follows the vapour flow of each plate, relative to the largest; a flooded plate sounds lower "
+      + "and at full level; boiling follows the reboiler duty; dripping follows the reflux flow.  Which sound is "
+      + "made, its pitch and its envelope, are choices of the page.",
+  },
+  {
+    n: 5,
+    title: "A steady state, animated",
+    body: "The engine solves the column at steady state: every flow and temperature is constant in time.  The "
+      + "motion in the view animates that state; it shows where the flows go and how large they are relative "
+      + "to one another.  It is not a start-up, a disturbance or a response in time, and no time scale of the "
+      + "animation is a time scale of the column.  A dynamic column is a different model, not drawn here.",
+  },
+];
+
+export const GLASS_LIMITS: readonly LessonLimit[] = [
+  {
+    id: "steady-state-only",
+    title: "Steady state only",
+    body: "The motion is an animation of a steady solution.  Hold-up, start-up and the response to a change of "
+      + "reflux or feed are not computed by this page.",
+  },
+  {
+    id: "drawn-for-the-eye",
+    title: "Drawn for the eye",
+    body: "Froth height, bubble size and the motion of the liquid are drawn from the flood approach and the vapour "
+      + "flow in a way that looks right; they are not predictions of the froth of a real plate.  The weir height, "
+      + "plate spacing and diameter are those the case declares in its hydraulics block, drawn to the scale of "
+      + "the pilot glass column.",
+  },
+  {
+    id: "one-mixture",
+    title: "One mixture and a rating",
+    body: "Both cases are benzene and toluene on the full MESH model.  The tray rating runs after the solution "
+      + "and its pressure drop is not fed back; its range of validity is in the Theory Guide.",
+  },
+];
