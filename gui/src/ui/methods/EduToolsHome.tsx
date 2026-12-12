@@ -51,7 +51,7 @@ import { IconSearch } from "@tabler/icons-react";
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { useCoarsePointer } from "./methodsChrome.js";
 import { accentCss } from "./sectionAccents.js";
-import { groupHits, type HomeMatch } from "./homeFilter.js";
+import { groupHits, rankByScore, type HomeMatch } from "./homeFilter.js";
 import {
   METHOD_DISCIPLINES, METHOD_LEVEL_LABEL, METHOD_TOOLS, type MethodDiscipline, type MethodToolId,
   familyOf, openMethodToolAt, openToolFromHome,
@@ -100,9 +100,13 @@ export function EduToolsHome(): JSX.Element {
   const keptTool = (id: string) =>
     !filtering || (match.tools !== null && match.tools.has(id as never));
   const nKept = live.filter((m) => keptTool(m.id)).length;
-  const sections = METHOD_DISCIPLINES.map((d) => ({
-    d, tools: live.filter((m) => m.discipline === d && keptTool(m.id)),
-  })).filter((s) => s.tools.length > 0);
+  const byScore = (m: { id: string }) => match.score.get(m.id as MethodToolId) ?? 0;
+  const sections = METHOD_DISCIPLINES.map((d, i) => {
+    const tools = live.filter((m) => m.discipline === d && keptTool(m.id));
+    return { d, i, tools: rankByScore(tools, (m) => m.id as MethodToolId, match.score),
+      best: Math.max(0, ...tools.map(byScore)) };
+  }).filter((s) => s.tools.length > 0)
+    .sort((x, y) => (filtering ? y.best - x.best : 0) || x.i - y.i);
   // One tile per section that has live tools; under a query its count is the
   // number of MATCHES and a section with none is dimmed (its shelf is hidden).
   const tiles = homeTiles(live, keptTool);

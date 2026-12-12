@@ -275,7 +275,7 @@ export function PsychroTool({ catalogue, componentFiles, recorded }: {
             <NumberInput size="xs" value={stTC} style={{ flex: 1, minWidth: 0 }}
               aria-label="state point dry bulb (°C)"
               onChange={(v) => setStTC(num(v, stTC))} />
-            <NumberInput size="xs" value={stRH} min={1} max={99} style={{ flex: 1, minWidth: 0 }}
+            <NumberInput size="xs" value={stRH} min={1} max={100} style={{ flex: 1, minWidth: 0 }}
               aria-label="state point relative humidity (%)"
               onChange={(v) => setStRH(num(v, stRH))} />
           </Group>
@@ -301,7 +301,7 @@ export function PsychroTool({ catalogue, componentFiles, recorded }: {
           <Group gap={4} wrap="nowrap">
             <NumberInput size="xs" value={rhFrom} min={0} max={99} style={{ flex: 1, minWidth: 0 }}
               onChange={(v) => setRhFrom(num(v, rhFrom))} />
-            <NumberInput size="xs" value={rhTo} min={1} max={99} style={{ flex: 1, minWidth: 0 }}
+            <NumberInput size="xs" value={rhTo} min={1} max={100} style={{ flex: 1, minWidth: 0 }}
               onChange={(v) => setRhTo(num(v, rhTo))} />
             <NumberInput size="xs" value={rhStep} min={1} max={50} style={{ flex: 1, minWidth: 0 }}
               onChange={(v) => setRhStep(num(v, rhStep))} />

@@ -33,7 +33,9 @@
   happen to bring together.
 \*---------------------------------------------------------------------------*/
 
-import { readFileSync } from "node:fs";
+import { cpSync, existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createElement } from "react";
@@ -439,5 +441,29 @@ describe("the page: a handbook chapter with the chart first and nothing locked",
     expect(mccabe, "the psychrometric chapter leaked into McCabe-Thiele")
       .not.toContain("PSYCHRO_");
     expect(mccabe).toContain("MCCABE_");
+  });
+});
+
+describe("the state point accepts 100 % relative humidity (C663 point 5)", () => {
+  it("does not cap the state's RH field below 100 (typing 100 stayed 99 until 2026-12-12)", () => {
+    expect(PSY).toMatch(/value=\{stRH\} min=\{1\} max=\{100\}/);
+    expect(PSY).not.toMatch(/value=\{stRH\}[^>]*max=\{99\}/);
+  });
+
+  // The engine's own state block, run on a native build when one is present:
+  // at phi = 100 % the dew point, the adiabatic-saturation and the wet-bulb
+  // temperatures all equal the dry bulb (measured 2026-12-12: 30, 30, 30 for
+  // air-water at 30 C, 101.325 kPa; nothing divides by 1 - phi).
+  const bin = join(REPO, "build", "linux64Gcc", "choupoProps");
+  it.skipIf(!existsSync(bin))("at 100 % the dew point, wet bulb and adiabatic saturation equal the dry bulb", () => {
+    const dir = mkdtempSync(join(tmpdir(), "psy100-"));
+    cpSync(join(REPO, "tutorials/props/heat/psychro02_air_water"), dir, { recursive: true });
+    const dict = join(dir, "system/propsDict");
+    writeFileSync(dict, readFileSync(dict, "utf-8").replace("RH 50;", "RH 100;"));
+    const out = execFileSync(bin, [dir], { encoding: "utf-8", maxBuffer: 1 << 26 });
+    const diag = JSON.parse(out.match(/"diagnostics": (\{[^}]*\})/)![1]!) as Record<string, number>;
+    expect(diag["state_RH_pct"]).toBeCloseTo(100, 9);
+    for (const k of ["state_dewPoint_C", "state_wetBulb_C", "state_adiabaticSat_C"])
+      expect(Math.abs(diag[k]! - diag["state_T_C"]!), k).toBeLessThan(1e-6);
   });
 });
