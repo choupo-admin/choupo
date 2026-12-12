@@ -4,149 +4,152 @@ GENERATED from `generated/methodTools.json` (the registry the app renders) by `b
 
 An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  The student opens a tool in the app's EduTools tab, or from `https://www.choupo.org/app/?workspace=methods&tool=<id>` (replace `<id>` with the id below); the browsable list is https://www.choupo.org/edutools/.  There are 128 live tools.
 
-## Tools by subject
+## Tools by branch of the curriculum (teaching order)
 
 ### How Choupo works
+
+The case a run reads and the log it writes: the two pages to open before any other.
 
 - **Assembly of a case from its dictionaries** (`case-assembly`, introductory): Folders, grammar, order of reading and record precedence of a case.
 - **The run log** (`run-log`, introductory): Header, unit traces, verdicts and exit codes of an engine run.
 
-### Modelling & scale-up
+### 2. Thermodynamics
+
+State, laws and properties; the equations of state, phase and chemical equilibrium; electrolytes; exergy.
+
+- **System, state and balances** (`thermodynamic-system`, introductory): System and boundary; mass, energy and entropy balances; state variables.
+- **Temperature** (`what-is-temperature`, introductory): Heat direction, units and scales, thermometer measurement, reported value.
+- **Thermometer validation** (`thermometer-trust`, core): Gas thermometer, ITS-90 and the limits of agreement as validation.
+- **Entropy** (`what-is-entropy`, introductory): Entropy balance, third-law datum, the ledger of a gas, generation.
+- **Experiments in thermodynamics** (`thermo-experiments`, introductory): Predict, then read the engine: the adiabatic piston, reversible against sudden.
+- **Roots of a cubic equation of state** (`two-roots`, core): Roots of a cubic equation of state: spinodals, saturation, the engine's root.
+- **PC-SAFT equation of state** (`pcsaft-theory`, advanced): Residual Helmholtz energy: chains, dispersion, association, roots.
+- **Phase stability and the tangent plane** (`how-many-phases`, advanced): Gibbs energy, common tangent and tangent-plane distance of a binary liquid.
+- **Pair parameters from the solubility of a solid** (`sle-pair`, advanced): NRTL pair fitted to the solubility of a solid.
+- **Mixture models by the information they require (NRTL · UNIFAC · COSMO-SAC · PC-SAFT)** (`four-ways-mixture`, advanced): Liquid-mixture models, ordered by the information each requires about a pair.
+- **Local-composition models (Wilson · NRTL · UNIQUAC)** (`local-composition`, advanced): Wilson, NRTL and UNIQUAC: the equations as the engine evaluates them.
+- **UNIFAC (activity coefficients from groups)** (`unifac-theory`, advanced): Activity coefficients of a liquid mixture from its structural groups.
+- **COSMO-SAC** (`cosmo-sac-theory`, advanced): Activity coefficients from sigma-profiles, with the engine.
+- **Choosing a solvent, or a solvent mixture** (`solvent-mixture`, core): Hansen distance of solvents and blends from a solute.
+- **Binary parameters from measured data** (`database-to-parameters`, advanced): Regress an NRTL pair on measured bubble points, and grade it.
+- **Validity of fitted activity-coefficient models** (`fitted-model-limits`, core): Tests and limits for the use of a fitted activity-coefficient model.
+- **Enthalpy, standard state and equilibrium** (`standard-state`, core): Enthalpy, standard state, zero of enthalpy and equilibrium constant.
+- **Reaction enthalpy and temperature** (`reaction-enthalpy`, core): Standard reaction enthalpy at any temperature: Kirchhoff and the engine.
+- **Equilibrium composition maps and the temperature approach** (`equilibrium-landscapes`, core): Equilibrium composition against T and P, and the approach temperature.
+- **Equilibrium over declared reactions** (`declared-pathways`, advanced): Equilibrium along the declared reactions against every pathway the species permit.
+- **Element potentials: how a Gibbs reactor solves** (`element-potential`, advanced): Newton on element potentials, with live engine logs.
+- **Gibbs equilibrium: the Claus thermal stage** (`claus-gibbs`, advanced): Gibbs minimisation of a Claus furnace and boiler, run live.
+- **Synthesis gas: one gas, many products** (`syngas`, core): Synthesis gas: H2/CO ratio, module, reforming, shift and cleaning.
+- **Carbonate speciation against pH (Bjerrum)** (`bjerrum`, core): Carbonate speciation against pH from 44 engine equilibrium calculations.
+- **Activity models for aqueous electrolytes** (`electrolyte-models`, advanced): Davies, Pitzer and eNRTL against measured activities; the model a solution needs.
+- **Salt mixtures: Pitzer mixing parameters from ternary solubility** (`salt-mixing`, advanced): Pitzer mixing parameters θ and ψ from measured NaCl-KCl solubility.
+- **Sour-water stripping: speciation and the reactive column** (`sour-water`, core): Speciation of H2S, CO2 and NH3 on each stage of a stripper.
+- **Exergy** (`what-is-exergy`, core): Exergy of heat and of a stream, its destruction, second-law efficiency.
+
+### 3. Transport phenomena
+
+Local balances and the fluxes of momentum, heat and mass; dimensional analysis carries the lab to the plant.
 
 - **Dimensional analysis and the form of correlations** (`correlation-simplicity`, introductory): Why dimensional analysis leaves correlations arbitrary, and what makes them simple.
 - **Separation of time scales** (`fast-and-slow`, advanced): Reduced models from fast and slow variables, with error and window.
 
-### Thermodynamics
+### 4. Reaction engineering
 
-- **System, state and balances** (`thermodynamic-system`, introductory): System and boundary; mass, energy and entropy balances; state variables.
-- **Experiments in thermodynamics** (`thermo-experiments`, introductory): Predict, then read the engine: the adiabatic piston, reversible against sudden.
-- **Temperature** (`what-is-temperature`, introductory): Heat direction, units and scales, thermometer measurement, reported value.
-- **Entropy** (`what-is-entropy`, introductory): Entropy balance, third-law datum, the ledger of a gas, generation.
-- **Exergy** (`what-is-exergy`, core): Exergy of heat and of a stream, its destruction, second-law efficiency.
-- **Thermometer validation** (`thermometer-trust`, core): Gas thermometer, ITS-90 and the limits of agreement as validation.
-- **Mixture models by the information they require (NRTL · UNIFAC · COSMO-SAC · PC-SAFT)** (`four-ways-mixture`, advanced): Liquid-mixture models, ordered by the information each requires about a pair.
-- **COSMO-SAC** (`cosmo-sac-theory`, advanced): Activity coefficients from sigma-profiles, with the engine.
-- **Local-composition models (Wilson · NRTL · UNIQUAC)** (`local-composition`, advanced): Wilson, NRTL and UNIQUAC: the equations as the engine evaluates them.
-- **UNIFAC (activity coefficients from groups)** (`unifac-theory`, advanced): Activity coefficients of a liquid mixture from its structural groups.
-- **PC-SAFT equation of state** (`pcsaft-theory`, advanced): Residual Helmholtz energy: chains, dispersion, association, roots.
-- **Validity of fitted activity-coefficient models** (`fitted-model-limits`, core): Tests and limits for the use of a fitted activity-coefficient model.
-- **Carbonate speciation against pH (Bjerrum)** (`bjerrum`, core): Carbonate speciation against pH from 44 engine equilibrium calculations.
-- **Enthalpy, standard state and equilibrium** (`standard-state`, core): Enthalpy, standard state, zero of enthalpy and equilibrium constant.
-- **Choosing a solvent, or a solvent mixture** (`solvent-mixture`, core): Hansen distance of solvents and blends from a solute.
+The mole balance on a reacting volume, rate constants, ideal reactors, catalysts and mechanisms.
 
-### Property data & parameters
-
-- **Origin of property data (measurement, correlation, Joback)** (`property-origins`, core): Measured, correlated and estimated property values; Joback group contribution.
-- **Sources of property data (selection, licence, provenance)** (`property-data-sources`, introductory): Where property data come from, their licences, and a held-out fit.
-- **From molecular structure to properties: the open tools** (`open-molecular-tools`, advanced): Open programs that compute properties from molecular structure, with licences.
-- **Consistency of property data** (`property-trust`, core): Consistency tests of property records and measured equilibrium data.
-- **Binary parameters from measured data** (`database-to-parameters`, advanced): Regress an NRTL pair on measured bubble points, and grade it.
-- **Fitting and testing a binary pair: from a request to a decision** (`sentence-to-decision`, advanced): Fit, held-out test and verdict of a binary pair, run live.
-- **Pair parameters from the solubility of a solid** (`sle-pair`, advanced): NRTL pair fitted to the solubility of a solid.
-- **Salt mixtures: Pitzer mixing parameters from ternary solubility** (`salt-mixing`, advanced): Pitzer mixing parameters θ and ψ from measured NaCl-KCl solubility.
-- **Activity models for aqueous electrolytes** (`electrolyte-models`, advanced): Davies, Pitzer and eNRTL against measured activities; the model a solution needs.
-- **Least squares: what a fitted parameter is worth** (`least-squares`, core): Fitted parameters: Levenberg-Marquardt, covariance, intervals, held-out verdict.
-
-### Separations & phase equilibria
-
-- **Ponchon-Savarit method** (`ponchon-savarit`, core): Enthalpy-concentration diagram, difference points, stages and minimum reflux.
-- **Sour-water stripping: speciation and the reactive column** (`sour-water`, core): Speciation of H2S, CO2 and NH3 on each stage of a stripper.
-- **Equilibrium flash** (`flash-operating-line`, core): Flash balance, operating line, K-values, Rachford-Rice, bubble and dew points.
-- **The glass column: a distillation column seen from inside** (`glass-column`, core): Plates, flows and temperatures of a distillation column, drawn in 3D.
-- **Distillation (McCabe-Thiele)** (`mccabe`, core): Equilibrium stages of a binary column by the McCabe-Thiele construction.
-- **Shortcut column design (FUG)** (`fug`, core): Fenske, Underwood, Gilliland and Kirkbride against the engine's shortcut column.
-- **Equilibrium-stage and rate-based column models** (`equilibrium-or-rate-based`, advanced): Tray efficiency, HETP and the rate-based model of a column.
-- **Stagewise absorption and stripping** (`kremser`, core): Absorption factor and Kremser equation against the engine's stagewise absorber.
-- **Height of a packed column: transfer units** (`transfer-unit`, core): Packed height as transfer units: N_OG, H_OG, film heights and HETP.
-- **Mass-transfer coefficients** (`one-flux-many-units`, core): Film coefficients, Henry constants, overall coefficients and reaction in the film.
-- **Selection of dryers** (`dryer-selection`, core): Dryer types by feed form, heat sensitivity, scale, mode and heat supply.
-- **Batch distillation (Rayleigh)** (`rayleigh`, core): Rayleigh equation for a batch still, graphical and rectified.
-- **Residue curve maps (azeotropic and extractive distillation)** (`residue-curves`, advanced): Map where a boiling ternary goes and which products a column reaches.
-- **Column design** (`column-design`, core): Reflux against stages, diameter, height, installed cost and the optimum reflux.
-- **Feed-stage location** (`feed-stage`, core): Optimum feed stage, and the penalty of a misplaced feed.
-- **A network of columns** (`column-network`, advanced): Column sequences and plants with a recycle, on two recorded plants.
-- **Dryer diagnosis** (`why-did-it-not-dry`, core): Find whether air, residence time or equilibrium limits a dryer.
-- **Adsorption isotherms from laboratory data** (`adsorption-isotherms`, core): Linear, Langmuir and Freundlich isotherms regressed on laboratory equilibrium points.
-- **Batch adsorption in a stirred tank** (`batch-adsorption`, core): Adsorbent dose, cross-current and countercurrent stages, and uptake time.
-- **Selection of an adsorbent** (`adsorbent-selection`, core): Classes, selectivity, working capacity and regeneration of eight industrial adsorbents.
-- **Fixed-bed adsorption: the breakthrough curve** (`breakthrough`, core): Breakthrough curve, stoichiometric front and mass-transfer zone of a fixed bed.
-- **Scale-up of a fixed-bed adsorber (length of unused bed)** (`lub-scaleup`, core): Plant bed length and diameter from a laboratory breakthrough curve.
-- **Elution chromatography** (`chromatography`, core): Retention, plate height, resolution and overload of an elution column.
-- **Fluidised beds: minimum fluidisation, regimes and bubbles** (`fluidised-beds`, core): Minimum fluidisation, Geldart groups, regimes, bubbles and gas bypass.
-- **The membrane as a separator** (`membrane-separation`, core): Balances, recovery, rejection, flux and wall concentration of any membrane process.
-- **Batch membrane filtration (UF/NF)** (`batch-membrane`, core): Concentration and diafiltration of a UF/NF batch: closed forms and engine.
-- **Liquid-liquid extraction (Hunter-Nash)** (`hunter-nash`, core): Ternary diagram, tie lines and the difference point of an extraction cascade.
-- **Cake filtration: the filter-press cycle** (`filter-press-cycle`, core): Best volume per cycle of a filter press and its flat maximum.
-- **Phase stability and the tangent plane** (`how-many-phases`, advanced): Gibbs energy, common tangent and tangent-plane distance of a binary liquid.
-- **Roots of a cubic equation of state** (`two-roots`, core): Roots of a cubic equation of state: spinodals, saturation, the engine's root.
-
-### Heat transfer & energy
-
-- **Design heuristics (choosing equipment before simulating)** (`rules-of-thumb`, introductory): Design heuristics and the index of the Process Design Heuristics guide.
-- **Moisture and heat balances of a dryer** (`drying-balance`, core): Water to remove, heat required, heat supply and vapour destination of dryers.
-- **Equilibrium moisture content** (`which-towel-dries-first`, core): The moisture a solid dries toward in a gas of given state.
-- **Psychrometrics** (`psychro`, core): Humid-gas properties and the psychrometric chart, computed at the pressure set.
-- **Heating and cooling utilities** (`utilities-heat-quality`, core): Utility levels, the level each duty takes, and the work of cold.
-- **Pinch analysis** (`pinch-composite`, core): Composite curves, the problem table and the minimum hot and cold utility.
-- **Heat transfer between two streams** (`heat-between-two-streams`, core): Energy balance of each stream, local rate equation, U from series resistances.
-- **Heat exchanger rating (ε-NTU)** (`entu`, core): Rate a heat exchanger: effectiveness, NTU and the link to LMTD.
-- **Cooling towers (Merkel)** (`merkel`, core): Range, approach, wet bulb and the Merkel number of a cooling tower.
-- **Drying curve (batch dryer)** (`drying`, core): Batch drying: the drying curve, its two periods and the drying time.
-
-### Reaction engineering
-
-- **Gibbs equilibrium: the Claus thermal stage** (`claus-gibbs`, advanced): Gibbs minimisation of a Claus furnace and boiler, run live.
-- **Measurement of rate constants** (`how-do-we-know-k`, core): Rate constants from decays: pseudo-first order, Arrhenius, fall-off.
-- **Assembly of a methane combustion mechanism** (`methane-assembly`, advanced): Methane mechanism assembled from library reactions, checked against a shock tube.
 - **Mole and energy balances of a chemical reactor** (`reactor-balances`, core): Mole balance of a reacting volume; batch, tank and tube design equations.
+- **Measurement of rate constants** (`how-do-we-know-k`, core): Rate constants from decays: pseudo-first order, Arrhenius, fall-off.
 - **Reactor sizing: the Levenspiel plot** (`levenspiel`, core): Reactor volume as an area: plug-flow integral against CSTR rectangle.
 - **Reactor models by the data available** (`reactor-ladder`, introductory): Conversion, equilibrium and kinetic reactor models, chosen by the data at hand.
 - **Gibbs reactor and approach to equilibrium** (`approach-to-equilibrium`, core): The Gibbs reactor, the temperature approach and its sign.
-- **Reaction enthalpy and temperature** (`reaction-enthalpy`, core): Standard reaction enthalpy at any temperature: Kirchhoff and the engine.
 - **Limiting reactant and feed ratio in a recycle loop** (`limiting-reactant`, introductory): Fresh-feed and reactor-inlet ratios of a recycle loop; the limiting reactant.
-- **Equilibrium composition maps and the temperature approach** (`equilibrium-landscapes`, core): Equilibrium composition against T and P, and the approach temperature.
-- **Equilibrium over declared reactions** (`declared-pathways`, advanced): Equilibrium along the declared reactions against every pathway the species permit.
-- **Synthesis gas: one gas, many products** (`syngas`, core): Synthesis gas: H2/CO ratio, module, reforming, shift and cleaning.
 - **Multiple steady states of an adiabatic CSTR (Van Heerden)** (`vanheerden`, core): Heat generated against heat removed: steady states, ignition, extinction.
 - **Catalyst pellet (Thiele modulus)** (`thiele`, core): Catalyst pellet: Thiele modulus, concentration profile and effectiveness factor.
+- **Assembly of a methane combustion mechanism** (`methane-assembly`, advanced): Methane mechanism assembled from library reactions, checked against a shock tube.
 
-### Hydraulics & control
+### 5. Unit operations
 
+Moving fluids, heating and cooling, the separations, and the operations with solids.
+
+- **Flow of a fluid in a line** (`flow-in-a-line`, core): Mechanical-energy balance of a line, friction factor, fittings, gravity flow.
 - **Centrifugal pump in its system** (`pump-system`, core): System curve, pump curve, operating point, NPSH and flow control.
-- **Gas compression: work, head, efficiency and staging** (`compression`, core): Gas compression: head, efficiencies, discharge temperature, real gas, staging.
-- **Fault detection and diagnosis** (`fault-diagnosis`, core): Limits, residuals, redundancy, reconciliation and control charts for plant faults.
-- **Where to put a control loop** (`loop-placement`, core): Valve count, inventory first, loop pairing by relative gain.
-- **Compressor selection** (`compressor-choice`, core): Type from inlet volume flow and pressure ratio; sections, limits, datasheet.
+- **Compressible flow of a gas in a pipe** (`gas-line`, core): Pressure drop, choking and the longest line of a gas pipe.
+- **Compressible flow in a nozzle and the steam ejector** (`laval-nozzle`, core): Area-velocity relation, the Laval nozzle at a back pressure, the steam ejector.
 - **Control valves: installed characteristic and gain** (`control-valve`, core): Flow coefficient, authority, installed characteristic, gain and choking of a valve.
 - **Large pressure letdown: throttling, flashing, choked flow and cavitation** (`letdown`, advanced): Pressure letdown across a valve: flashing, choked flow, cavitation, energy recovery.
+- **Gas compression: work, head, efficiency and staging** (`compression`, core): Gas compression: head, efficiencies, discharge temperature, real gas, staging.
+- **Compressor selection** (`compressor-choice`, core): Type from inlet volume flow and pressure ratio; sections, limits, datasheet.
+- **Heat transfer between two streams** (`heat-between-two-streams`, core): Energy balance of each stream, local rate equation, U from series resistances.
+- **Heat exchanger rating (ε-NTU)** (`entu`, core): Rate a heat exchanger: effectiveness, NTU and the link to LMTD.
+- **Cooling towers (Merkel)** (`merkel`, core): Range, approach, wet bulb and the Merkel number of a cooling tower.
+- **Equilibrium flash** (`flash-operating-line`, core): Flash balance, operating line, K-values, Rachford-Rice, bubble and dew points.
+- **The glass column: a distillation column seen from inside** (`glass-column`, core): Plates, flows and temperatures of a distillation column, drawn in 3D.
+- **Distillation (McCabe-Thiele)** (`mccabe`, core): Equilibrium stages of a binary column by the McCabe-Thiele construction.
+- **Ponchon-Savarit method** (`ponchon-savarit`, core): Enthalpy-concentration diagram, difference points, stages and minimum reflux.
+- **Shortcut column design (FUG)** (`fug`, core): Fenske, Underwood, Gilliland and Kirkbride against the engine's shortcut column.
+- **Column design** (`column-design`, core): Reflux against stages, diameter, height, installed cost and the optimum reflux.
+- **Feed-stage location** (`feed-stage`, core): Optimum feed stage, and the penalty of a misplaced feed.
+- **Batch distillation (Rayleigh)** (`rayleigh`, core): Rayleigh equation for a batch still, graphical and rectified.
+- **Equilibrium-stage and rate-based column models** (`equilibrium-or-rate-based`, advanced): Tray efficiency, HETP and the rate-based model of a column.
+- **Residue curve maps (azeotropic and extractive distillation)** (`residue-curves`, advanced): Map where a boiling ternary goes and which products a column reaches.
+- **A network of columns** (`column-network`, advanced): Column sequences and plants with a recycle, on two recorded plants.
+- **Stagewise absorption and stripping** (`kremser`, core): Absorption factor and Kremser equation against the engine's stagewise absorber.
+- **Height of a packed column: transfer units** (`transfer-unit`, core): Packed height as transfer units: N_OG, H_OG, film heights and HETP.
+- **Mass-transfer coefficients** (`one-flux-many-units`, core): Film coefficients, Henry constants, overall coefficients and reaction in the film.
+- **Liquid-liquid extraction (Hunter-Nash)** (`hunter-nash`, core): Ternary diagram, tie lines and the difference point of an extraction cascade.
+- **Adsorption isotherms from laboratory data** (`adsorption-isotherms`, core): Linear, Langmuir and Freundlich isotherms regressed on laboratory equilibrium points.
+- **Batch adsorption in a stirred tank** (`batch-adsorption`, core): Adsorbent dose, cross-current and countercurrent stages, and uptake time.
+- **Fixed-bed adsorption: the breakthrough curve** (`breakthrough`, core): Breakthrough curve, stoichiometric front and mass-transfer zone of a fixed bed.
+- **Scale-up of a fixed-bed adsorber (length of unused bed)** (`lub-scaleup`, core): Plant bed length and diameter from a laboratory breakthrough curve.
+- **Elution chromatography** (`chromatography`, core): Retention, plate height, resolution and overload of an elution column.
+- **Selection of an adsorbent** (`adsorbent-selection`, core): Classes, selectivity, working capacity and regeneration of eight industrial adsorbents.
+- **Moisture and heat balances of a dryer** (`drying-balance`, core): Water to remove, heat required, heat supply and vapour destination of dryers.
+- **Psychrometrics** (`psychro`, core): Humid-gas properties and the psychrometric chart, computed at the pressure set.
+- **Equilibrium moisture content** (`which-towel-dries-first`, core): The moisture a solid dries toward in a gas of given state.
+- **Drying curve (batch dryer)** (`drying`, core): Batch drying: the drying curve, its two periods and the drying time.
+- **Selection of dryers** (`dryer-selection`, core): Dryer types by feed form, heat sensitivity, scale, mode and heat supply.
+- **Dryer diagnosis** (`why-did-it-not-dry`, core): Find whether air, residence time or equilibrium limits a dryer.
+- **The membrane as a separator** (`membrane-separation`, core): Balances, recovery, rejection, flux and wall concentration of any membrane process.
+- **Batch membrane filtration (UF/NF)** (`batch-membrane`, core): Concentration and diafiltration of a UF/NF batch: closed forms and engine.
+- **Fluidised beds: minimum fluidisation, regimes and bubbles** (`fluidised-beds`, core): Minimum fluidisation, Geldart groups, regimes, bubbles and gas bypass.
+- **Cake filtration: the filter-press cycle** (`filter-press-cycle`, core): Best volume per cycle of a filter press and its flat maximum.
+
+### 6. Synthesis, design and economics of processes
+
+From the product and the capacity to the route, the integration and the investment decision.
+
+- **Screening routes to a product (methanol)** (`route-screening`, core): Screening routes to a product, cheapest filter first.
+- **Heating and cooling utilities** (`utilities-heat-quality`, core): Utility levels, the level each duty takes, and the work of cold.
+- **Pinch analysis** (`pinch-composite`, core): Composite curves, the problem table and the minimum hot and cold utility.
+- **From the calculated to the bought** (`calculated-to-bought`, core): Margin and stock between a calculated size and a bought one.
+- **Materials of construction, seals and gaskets** (`materials`, core): Materials of construction, seals and gaskets: wall and cost in each material.
+- **Plant layout: where each item stands, and why** (`plant-layout`, core): Separation, wind and zone checks and pipe lengths of a plot plan.
+- **The GMP interior of a tablet plant: rooms, air and the ways through them** (`gmp-layout`, core): Rooms, cleanliness grades, pressures and routes of a tablet plant building.
+- **Batch plant organisation: lots, campaigns and the Gantt chart** (`campaign-plan`, core): Lots, limiting cycle time, campaigns and yearly hours of a batch plant.
+- **Front-end loading and estimate classes** (`front-end-loading`, introductory): Estimate classes, stage gates and when two cost bands separate options.
+- **Capital cost of a plant** (`plant-cost`, core): Fixed capital from purchased cost: size, index, bare-module, Lang, loan.
+- **Operating cost, cash flow and break-even of a plant** (`plant-running-cost`, core): Cost of manufacture, cash flow, NPV, payback and break-even of a plant.
+- **Errors in the economics of a plant** (`economics-errors`, core): Eight recurring economics errors against the engine's cash flow of a plant.
+- **Where to build it, what to make, and what it sells for** (`site-process-price`, core): Site ranking, patent mass basis and the margin chain to shelf price.
+- **Demand forecast for a drug product** (`demand-forecast`, core): Three demand forecasts on one history, set beside two engine runs.
+- **Patent expiry and generic entry** (`patent-expiry`, introductory): Price erosion, generic volume and the economics of an expiring patent.
+- **Intellectual property as competitive strategy** (`ip-strategy`, introductory): Patent, trade secret and filing timing: criteria, cases and legal limits.
+- **Economic appraisal and project risk: lessons from the Sines PTA plant** (`sines-pta`, core): Appraisal of a commodity plant: spread, offtake, NPV and break-even.
+
+### 7. Dynamics, instrumentation and control
+
+Response to a disturbance, loops and their stability, alarms and the diagnosis of a fault.
+
+- **Where to put a control loop** (`loop-placement`, core): Valve count, inventory first, loop pairing by relative gain.
 - **Distillation column control** (`column-control`, core): Control structures of a two-product column and its temperature-sensing tray.
 - **Frequency response (Bode diagram)** (`bode`, core): Frequency response of loops: Bode diagram, crossover frequencies, stability margins.
 - **Operator panels and alarms** (`operator-panels`, core): Panel elements, display forms and alarm limits on an engine-run batch rig.
+- **Fault detection and diagnosis** (`fault-diagnosis`, core): Limits, residuals, redundancy, reconciliation and control charts for plant faults.
 - **Data reconciliation, and how Bayes helps** (`data-reconciliation`, advanced): Reconciled plant flows, gross-error tests and priors, from the engine.
-- **Compressible flow of a gas in a pipe** (`gas-line`, core): Pressure drop, choking and the longest line of a gas pipe.
-- **Flow of a fluid in a line** (`flow-in-a-line`, core): Mechanical-energy balance of a line, friction factor, fittings, gravity flow.
-- **Compressible flow in a nozzle and the steam ejector** (`laval-nozzle`, core): Area-velocity relation, the Laval nozzle at a back pressure, the steam ejector.
 
-### Process design & economics
+### 8. Process safety
 
-- **Front-end loading and estimate classes** (`front-end-loading`, introductory): Estimate classes, stage gates and when two cost bands separate options.
-- **Plant layout: where each item stands, and why** (`plant-layout`, core): Separation, wind and zone checks and pipe lengths of a plot plan.
-- **The GMP interior of a tablet plant: rooms, air and the ways through them** (`gmp-layout`, core): Rooms, cleanliness grades, pressures and routes of a tablet plant building.
-- **Materials of construction, seals and gaskets** (`materials`, core): Materials of construction, seals and gaskets: wall and cost in each material.
-- **Screening routes to a product (methanol)** (`route-screening`, core): Screening routes to a product, cheapest filter first.
-- **Economic appraisal and project risk: lessons from the Sines PTA plant** (`sines-pta`, core): Appraisal of a commodity plant: spread, offtake, NPV and break-even.
-- **Intellectual property as competitive strategy** (`ip-strategy`, introductory): Patent, trade secret and filing timing: criteria, cases and legal limits.
-- **The tree of chemistry: a hundred products, eleven roots** (`tree-of-chemistry`, introductory): Commodity chemicals as one graph of routes from eleven roots.
-- **Patent expiry and generic entry** (`patent-expiry`, introductory): Price erosion, generic volume and the economics of an expiring patent.
-- **Errors in the economics of a plant** (`economics-errors`, core): Eight recurring economics errors against the engine's cash flow of a plant.
-- **Demand forecast for a drug product** (`demand-forecast`, core): Three demand forecasts on one history, set beside two engine runs.
-- **Capital cost of a plant** (`plant-cost`, core): Fixed capital from purchased cost: size, index, bare-module, Lang, loan.
-- **Operating cost, cash flow and break-even of a plant** (`plant-running-cost`, core): Cost of manufacture, cash flow, NPV, payback and break-even of a plant.
-- **Where to build it, what to make, and what it sells for** (`site-process-price`, core): Site ranking, patent mass basis and the margin chain to shelf price.
-- **Batch plant organisation: lots, campaigns and the Gantt chart** (`campaign-plan`, core): Lots, limiting cycle time, campaigns and yearly hours of a batch plant.
-- **From the calculated to the bought** (`calculated-to-bought`, core): Margin and stock between a calculated size and a bought one.
-
-### Process safety
+Inherent safety, overpressure, the radiation and dispersion of a release, and containment.
 
 - **Process safety: inherent safety and layers of protection** (`process-safety`, introductory): Removal of the hazard before protective layers are added.
 - **Designing for overpressure: scenarios, devices and relief sizing** (`overpressure`, core): Relief scenarios, pressure levels and sizing of gas, liquid and fire devices.
@@ -154,18 +157,32 @@ An EduTool explains one method on worked examples and sets the method's answer b
 - **Stack height: Gaussian plume dispersion** (`stack-dispersion`, core): Least stack height that keeps the ground concentration under a limit.
 - **Secondary containment: designing a bund** (`bund`, core): Geometric, net and useful capacity of a bund, and four failure scenarios.
 
-### Flowsheeting & numerics
+### 9. Computational methods and data
 
-- **Stiff chemical kinetics and stiff integrators** (`stiff-chemistry`, advanced): Stability limits, Jacobians and the cost of stiff integrators in kinetics.
-- **Tear streams (where to cut a recycle)** (`tear-streams`, core): Where to cut a recycle: tears, declared order and the engine's refusals.
+From equations and measurements to a verifiable result: property data, regression, solvers and optimisation.
+
+- **Origin of property data (measurement, correlation, Joback)** (`property-origins`, core): Measured, correlated and estimated property values; Joback group contribution.
+- **Sources of property data (selection, licence, provenance)** (`property-data-sources`, introductory): Where property data come from, their licences, and a held-out fit.
+- **Consistency of property data** (`property-trust`, core): Consistency tests of property records and measured equilibrium data.
+- **Least squares: what a fitted parameter is worth** (`least-squares`, core): Fitted parameters: Levenberg-Marquardt, covariance, intervals, held-out verdict.
+- **Fitting and testing a binary pair: from a request to a decision** (`sentence-to-decision`, advanced): Fit, held-out test and verdict of a binary pair, run live.
 - **Linear algebra of the Newton step** (`linear-algebra-without-pain`, core): LU factorisation, pivoting, conditioning, block structure and definiteness.
+- **Stiff chemical kinetics and stiff integrators** (`stiff-chemistry`, advanced): Stability limits, Jacobians and the cost of stiff integrators in kinetics.
 - **Relaxation (the first rung of recycle numerics)** (`relaxation`, core): Relaxation factor and loop gain of a recycle, with measured engine runs.
 - **Wegstein acceleration (closing a recycle)** (`wegstein`, core): Wegstein acceleration of a recycle: secant, coefficient and clamp per tear variable.
+- **Tear streams (where to cut a recycle)** (`tear-streams`, core): Where to cut a recycle: tears, declared order and the engine's refusals.
 - **Quadratic programming with constraints (active set)** (`active-set-qp`, advanced): The working set of a constrained quadratic programme, and its multipliers.
-- **Optimisation of a flowsheet** (`optimizers`, advanced): Nelder-Mead, SQP, MADS and Bayesian optimisation, with shadow prices.
 - **Quasi-Newton methods: DFP and BFGS** (`quasi-newton`, advanced): How an optimiser learns curvature from its steps: DFP and BFGS.
+- **Optimisation of a flowsheet** (`optimizers`, advanced): Nelder-Mead, SQP, MADS and Bayesian optimisation, with shadow prices.
 - **Interior-point method: barrier, filter and restoration** (`interior-point`, advanced): Interior-point optimizer: barrier, filter, restoration and inertia, from recorded runs.
-- **Element potentials: how a Gibbs reactor solves** (`element-potential`, advanced): Newton on element potentials, with live engine logs.
+
+### Reference shelf
+
+Look-up pages only: the heuristics index, the tree of chemistry, the open molecular tools.
+
+- **Design heuristics (choosing equipment before simulating)** (`rules-of-thumb`, introductory): Design heuristics and the index of the Process Design Heuristics guide.
+- **The tree of chemistry: a hundred products, eleven roots** (`tree-of-chemistry`, introductory): Commodity chemicals as one graph of routes from eleven roots.
+- **From molecular structure to properties: the open tools** (`open-molecular-tools`, advanced): Open programs that compute properties from molecular structure, with licences.
 
 ## Guided sequences (one subject, several tools in order)
 
