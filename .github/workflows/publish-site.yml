@@ -234,30 +234,31 @@ jobs:
           #           had just removed: 404, blank app.  `P` PROTECTS the
           #           receiver's chunks from deletion while the new ones are
           #           still copied in; stale NON-asset files are still deleted.
+          #  The PREVIOUS build's entry pages, kept aside before the rsync:
+          #  they name the chunks a reload inside index.html's ~10 min cache
+          #  can still ask for (bin/curate/site_prune_assets.py follows them).
+          PREV_ENTRY="$RUNNER_TEMP/prev-entry"
+          mkdir -p "$PREV_ENTRY"
+          (cd "$SITE_DIR" && find . -path ./.git -prune -o -path './v[0-9]*' -prune \
+              -o -path ./assets -prune -o -type f \( -name '*.html' -o -name '*.js' -o -name '*.webmanifest' \) -print \
+            | while read -r f; do mkdir -p "$PREV_ENTRY/$(dirname "$f")"; cp "$f" "$PREV_ENTRY/$f"; done)
           rsync -a --delete --exclude='.git' --exclude='CNAME' --exclude='v*/' \
                 --filter='P assets/**' \
                 site/_dist/ "$SITE_DIR"/
-          #  ... and the protection has a HORIZON (2026-11-09).  Protecting every
-          #  past build's chunks forever grew assets/ to 28 874 files and the
-          #  Pages artifact to 2.2 GB, above the 1 GB limit: every deploy from
-          #  2026-11-08 on timed out ("Page build failed").  A chunk a reload
-          #  can still ask for is one from the last two days; older ones are
-          #  pruned here, EXCEPT any chunk the build being published still
-          #  ships (a stable hash reused across builds).
-          (
-            cd "$SITE_DIR"
-            now=$(date +%s)
-            git log --diff-filter=A --name-only --format='DATE %ct' -- assets \
-              | awk -v now="$now" '/^DATE/{t=$2;next} NF && !($0 in seen){seen[$0]=1; if (now-t>172800) print}' \
-              | sort > /tmp/old-chunks.txt
-            (cd "$GITHUB_WORKSPACE/site/_dist" && find assets -type f | sort) > /tmp/current-chunks.txt
-            comm -23 /tmp/old-chunks.txt /tmp/current-chunks.txt > /tmp/prune-chunks.txt
-            n=$(wc -l < /tmp/prune-chunks.txt)
-            if [ "$n" -gt 0 ]; then
-              xargs -a /tmp/prune-chunks.txt -d '\n' git rm -q --ignore-unmatch -- || true
-              echo "[site] pruned $n hashed chunk(s) older than two days and not in this build"
-            fi
-          )
+          #  ... and the protection has a HORIZON: the chunks this build ships
+          #  plus the ones the PREVIOUS build's entry pages reach, nothing else
+          #  (2026-12-11).  The old horizon ("added less than two days ago",
+          #  read from git log) never fired: the clone is --depth 1, so every
+          #  chunk looked added by the last commit; assets/ reached 1.75 GB
+          #  and GitHub Pages refused every build ("Page build failed").
+          python3 "$GITHUB_WORKSPACE/bin/curate/site_prune_assets.py" \
+              "$SITE_DIR" "$GITHUB_WORKSPACE/site/_dist" "$PREV_ENTRY" > "$RUNNER_TEMP/prune-chunks.txt"
+          n=$(wc -l < "$RUNNER_TEMP/prune-chunks.txt")
+          if [ "$n" -gt 0 ]; then
+            (cd "$SITE_DIR" && xargs -a "$RUNNER_TEMP/prune-chunks.txt" -d '\n' rm -f --)
+            echo "[site] pruned $n hashed chunk(s) neither in this build nor reachable from the previous one"
+          fi
+          du -sh "$SITE_DIR/assets" | sed 's/^/[site] assets now /'
 
           #  Prove all three survived before committing, not after pushing.
           grep -q 'www.choupo.org' "$SITE_DIR"/CNAME \
@@ -299,7 +300,16 @@ jobs:
             "${GITHUB_SHA}" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "${GITHUB_REF_NAME}" \
             > "$SITE_DIR"/buildinfo.json
           git add buildinfo.json
-          git commit -q -m "site: dev refresh — ${GITHUB_SHA:0:8}" \
-                        -m "Built from choupo-admin/choupo@${GITHUB_SHA}."
-          git push origin HEAD:main
+          #  ONE COMMIT, NO HISTORY (Vítor, 2026-12-11).  The site repo holds
+          #  generated output only; its history had grown to 3.4 GB (every
+          #  publish added a 40 MB app over the last) for nothing anyone reads
+          #  -- the source is choupo-admin/choupo.  Each publish replaces the
+          #  site repo's main with a single parentless commit of the current
+          #  tree, which still holds CNAME and the frozen release apps (v*/,
+          #  proved present above).  This repo's own main is never touched.
+          tree=$(git write-tree)
+          c=$(git commit-tree "$tree" \
+                -m "site: dev refresh — ${GITHUB_SHA:0:8}" \
+                -m "Built from choupo-admin/choupo@${GITHUB_SHA}.  The site repo keeps no history (one commit per publish).")
+          git push --force origin "$c:refs/heads/main"
           echo "::notice::published ${GITHUB_SHA:0:8} -- the top-bar badge must now read it."

@@ -1,16 +1,16 @@
 # Pack: a batch plant (tablets): batch plan, machines, clean utilities, quotes, crew
 
-> Cut short (about 13 KB)? Ask the student to paste it (Copy button, https://www.choupo.org/llm/); never continue on the unread part.
+> A page that arrives cut short (about 13 KB) is available whole through the Copy button at https://www.choupo.org/llm/; the unread part is not inferred.
 
 budget: 3700 words (~5920 tokens)
 
-Read this pack when the plant runs in LOTS (tablets, capsules, fine
+This pack applies when the plant runs in LOTS (tablets, capsules, fine
 chemicals): how many lots a year, which step paces the plant, whether a
 machine of a given rating takes the lot, the air and purified water of the
 building, the money.  Binary: `choupoSolve`.  A batch plant adds
 `system/postDict` (and `system/layoutDict` for the building) to the §3 case.
-Read `layout` for the building grammar and `design-cost` for costing and
-economics in general.
+The building grammar is in `layout` and costing and
+economics in general are in `design-cost`.
 
 
 The minimal RUN example (section 6) is a second file, `batch-plant-example.md`
@@ -19,7 +19,7 @@ The minimal RUN example (section 6) is a second file, `batch-plant-example.md`
 ## 1. The idea: a steady balance per kg of product, plus a plan on top
 
 * `flowsheetDict` is the MATERIAL BALANCE PER UNIT OF PRODUCT at a basis
-  rate you choose (kg/h).  The rate is a basis, not a capacity.  Solids
+  rate chosen by the case (kg/h).  The rate is a basis, not a capacity.  Solids
   (powders, granules, tablets) are `mixer` / `splitter` units: they move
   mass, they model NO machine.  Nothing in the balance knows a lot.
 * `batchPlan` (postDict) turns that balance into lots: lot size B, lots a
@@ -29,7 +29,7 @@ The minimal RUN example (section 6) is a second file, `batch-plant-example.md`
 * `sizing` (postDict) sizes the vessels FROM the plan (`volume
   fromBatchPlan;`) and checks every machine against its vendor rating
   (`ratedMachine`).
-* `costing { quotes }` prices machines Choupo has no correlation for: YOUR
+* `costing { quotes }` prices machines Choupo has no correlation for: the case's own
   quote, with its source.  `economics` prices the year's production
   (`streamFactor fromBatchPlan;`).
 * `cleanUtilities` sizes the HVAC and the purified water from the building
@@ -74,7 +74,7 @@ batchPlan
   stream) or `rule largestEquipment` (every batch stage then needs
   `maxVolume`; the smallest stage sets the lot).  `maxVolume` under `declared`
   is refused.
-* Stages are listed in RECIPE order; a stage feeds the next unless you write
+* Stages are listed in RECIPE order; a stage feeds the next unless the case writes
   `feeds <stage>|none;`.  A stage feeding an earlier one is refused.
 * `holds` = the stream whose mass the stage handles per lot (read from the
   balance; it must carry mass).  `units` = flowsheet units that realise it;
@@ -112,7 +112,7 @@ batchPlan
   (oversized), an idle train.
 * `cleaning` (optional, DEV.md 4c C210): one entry per WET-cleaned machine
   (`unit` must be in a stage; once each; dry-cleaned machines are left out).
-  YOU declare the purified water of ONE clean of ONE instance -- after a lot
+  The case declares the purified water of ONE clean of ONE instance -- after a lot
   (`waterPerLotClean`) and at a campaign changeover (`waterPerChangeover`),
   both volumes WITH a unit (0 m3 allowed) -- and `effluentFraction` (0..1) of
   it that leaves as effluent.  THE PLAN counts the cleans: a clean after
@@ -130,7 +130,7 @@ batchPlan
   `train_<t>_effluent_m3_campaign`; totals `cleans_year`, `water_m3_year`,
   `effluent_m3_year`.  The effluent is a VOLUME (its load is not computed,
   announced).  `cleanUtilities { purifiedWater }` reads these cleans (section
-  5): do NOT also declare them as a `uses` lump.  Absent: the water of
+  5): they are not also declared as a `uses` lump.  Absent: the water of
   cleaning is not counted by the plan, announced once.
 * Published: `reports/batchPlan/gantt.csv`, the table in the log, the
   result JSON `batchPlan`.
@@ -162,8 +162,8 @@ batchPlan
 * Utilisation = load / capacity, printed in the Sizing table and the design
   sheet.  ABOVE 1 it REFUSES (shown as `FAILED`): `the machine does NOT fit
   the lot -- utilisation 1.02881 ... 2 machine(s) of this rating would carry
-  it: declare installed { count 2; ...}` (a second machine is a decision you
-  state), or a bigger machine, or a longer stage.  Above `announceAbove`: an
+  it: declare installed { count 2; ...}` (a second machine is a decision the case
+  states), or a bigger machine, or a longer stage.  Above `announceAbove`: an
   announcement.  `installed.count` differing from the plan's units: announced.
 * Several products: the fit is checked for EACH product (its lot, its stage
   override); the refusal names the product; `utilisation` is the binding
@@ -178,7 +178,7 @@ batchPlan
   Heckel and Ryshkewitch-Duckworth curves); grammar in pack `pharmaceutical`
   section 10.  Absent: announced as not checked.
 * Pumps: `kind volumeRate` (no batch plan): see `design-cost`.
-* Hand estimate before you run: load = lot mass / itemMass / hours; capacity
+* Hand estimate before the run: load = lot mass / itemMass / hours; capacity
   = stations x rpm x 60.  A 55-station press at 60 rpm makes 198 000 tablets/h.
 
 ## 4. `costing { quotes }`, `economics` for a batch plant
@@ -236,7 +236,7 @@ cleanUtilities
   outdoor design T to the supply T (heating in winter, cooling in summer).
   EVERY grade present (A B C D CNC) needs a declared rate or the run REFUSES
   by name.  Rates are YOURS: no standard table is shipped; choose them from
-  your contamination argument and cite it.  NOT in it (announced): humidity,
+  the case's own contamination argument, cited.  NOT in it (announced): humidity,
   latent load, room heat gain, filter pressure drop beyond `fan`.
 * Purified water: demand per lot from the declared streams (kg per lot from
   the balance / density) + `volumePerLot`; each use is drawn over `drawTime`
@@ -263,8 +263,8 @@ cleanUtilities
   capital total reads INCOMPLETE; nothing is defaulted.  The `hvac/total`
   item is the sum and is not priced twice.  Published: `kpis.hvac`
   (`C_BM_grade<G>`, `Q_supply_grade<G>`, `C_BM_total`, `C_TM_total`,
-  `Q_supply_total`).  Do NOT also leave the HVAC inside your building quote.
-* Declare at least `hvac` or `purifiedWater`.  The batch plan must exist and
+  `Q_supply_total`).  The HVAC is not also left inside the building quote.
+* At least `hvac` or `purifiedWater` is declared.  The batch plan must exist and
   be single-product.
 * A `layoutDict` (hence the building, hence `cleanUtilities`) needs at least
   ONE SIZED item in the run, or the run stops: `ERROR: layoutDict: the case
@@ -277,7 +277,7 @@ cleanUtilities
 
 * Lot size, campaign length, changeover and clean times (they dominate the
   busy hours); ratings from a vendor data sheet; the shift pattern.
-* ACH per grade from your own risk argument (an OSD plant borrows A/B/C/D
+* ACH per grade from the case's own risk argument (an OSD plant borrows A/B/C/D
   from EU GMP Annex 1, written for sterile products: say so).
 * Left out: granulation, blending, compression and coating physics (no force,
   uniformity or granule size), dust zones, containment, the water plant's cost.
@@ -336,7 +336,7 @@ lot (the full route is `docs/pif-student-path.md`).  In the order they bite:
   `uses` in `postDict`, their `items` and room `equipment` listings in
   `layoutDict`, their inlet prices in `constant/economics`; then init0.  It
   ran at the first attempt; the rooms of the removed train stay in the
-  building (and in the HVAC) until you remove them.
+  building (and in the HVAC) until they are removed.
 * **No unit models a capsule filler, a filling line, a lyophiliser or a
   sterilising filter**: a group with such a product declares `splitter`
   placeholders rated as `massRate` machines, quotes them, and says in its

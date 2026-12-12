@@ -1,10 +1,9 @@
 # Pack: plant layout (plot plan) and the GMP building interior
 
-> Cut short (about 13 KB)? Ask the student to paste it (Copy button, https://www.choupo.org/llm/); never continue on the unread part.
+> A page that arrives cut short (about 13 KB) is available whole through the Copy button at https://www.choupo.org/llm/; the unread part is not inferred.
 
-budget: 3220 words (~5152 tokens)
-
-Read this pack when the design must say WHERE things stand: a plot plan with
+budget: 3240 words (~5184 tokens)
+This pack applies when the design must say WHERE things stand: a plot plan with
 the sized equipment, a pipe rack, roads, a fence, hazardous-area zones; or,
 for a pharmaceutical plant, the rooms of the building (grades, pressures,
 airlocks, flows).  Binary: `choupoSolve`; the layout is one more file,
@@ -14,16 +13,16 @@ SIZED items, so the case needs a `sizing` pass (pack `design-cost`) first.
 ## 1. The rule that decides everything
 
 * An OVERLAP is not a layout: it REFUSES (exit 2).  A SHORT DISTANCE is a
-  layout you must defend: it is ANNOUNCED (log, caveat block, result JSON,
-  the 3D view).  Read the announcements and say in DESIGN.md why each is safe.
+  layout that has to be defended is ANNOUNCED (log, caveat block, result JSON,
+  the 3D view).  Each announcement is read, and DESIGN.md states why it is safe.
 * Nothing is a shipped number.  Every separation, wind, zone extent, road
   width, height and spacing is YOURS, with `source "...";` and `reason "...";`.
   The usual tables (CCPS, IEC 60079-10-1, API RP 505, ISPE) are not
-  redistributed; say "assumed" or cite the standard your client specifies.
+  redistributed; a value is labelled "assumed" or cites the standard the client specifies.
 * The footprint is the item's OWN: where its sizer published a diameter and
   a length (vessel `D`/`H`, shell-and-tube with a design `shellID`/
   `tubeLength`) the item is a cylinder of that size.  Where it published only
-  an area or a power (exchanger sized by `A`, compressor), YOU declare a box
+  an area or a power (exchanger sized by `A`, compressor), the case declares a box
   `footprint { length m; width m; height m; }`.  A box on an item that
   publishes its own size is refused (two homes for one size).
 * Item ids are the sizing ids: the unit name (`flashDrum`), or
@@ -83,7 +82,7 @@ building { ... }                                           // §4
 * `nonProcess` kinds: any word (`building`, `warehouse`, `controlRoom`); two
   words mean something: `gate` (an entrance) and `weighbridge` (drivable).
   Separation tables match by KIND: equipment kinds are the sizing types
-  (`vessel`, `shellTubeHX`, `storageTank`, ...), non-process kinds are your
+  (`vessel`, `shellTubeHX`, `storageTank`, ...), non-process kinds are the case's
   word.  A rule naming a kind no item carries is announced `deadRule`.
 * Every pipe end lands on a PORT of its item (a drafting CONVENTION, said
   once per run, NOT a vendor's nozzle schedule), from the item's kind, its
@@ -133,7 +132,7 @@ building { ... }                                           // §4
   reason; } }` prices that area.
 * A road's pavement reaches HALF ITS WIDTH past its first and last waypoint
   and to each side.  Keep every road end at least width/2 (+ the item's
-  half-length) clear of a footprint, and do not start a road ON a gate: a
+  half-length) clear of a footprint, and a road does not start ON a gate: a
   6 m road ending 1 m short of a control room still REFUSES (`road site runs
   THROUGH controlRoom: its paved surface (6 m wide) and the item's footprint
   interpenetrate by 2 m on the plan, below the 5 m headroom`).  A road
@@ -149,16 +148,16 @@ building { ... }                                           // §4
   source; a site with ONE gate; a gate, building or item with no road within
   `access`; a road in a closed zone; an unlabelled fence crossing; a liquid
   item no bund encloses (`unbundedLiquid`).  Also: a shell-and-tube bundle that cannot be pulled (`serviceClearance`: clear
-  length at the declared channel end under the sheet's `tubeLength` plus your
+  length at the declared channel end under the sheet's `tubeLength` plus the case's
   `clearance`; declare `serviceClearance { clearance <m>; source; reason; items (
   { item "X"; channelEnd west; reason; } ); }`; none shipped; undeclared = NOT checked).
 * A draft: `bin/choupo-layout --draft <case>` solves the case and writes a
   PROPOSAL `system/layoutDict`: the sized items in flow order along one line
   with a drafting gap, one area per sector, each separation you already
-  declared kept.  It lists items it cannot size for you (declare their box),
+  declared kept.  It lists items it cannot size (their box is declared),
   checks its own draft, and never overwrites a layoutDict without `--force`.
-  It invents no distance, wind or zone.  Move every item to where you can
-  defend it.
+  It invents no distance, wind or zone.  Every item is moved to where it can
+  be defended.
 * In the app: Reports -> "Plant layout (3D)".  The viewer offers a guided TOUR
   generated from the case's sectors and units (each sentence carries the result
   field it was read from), orbit / walk / drone cameras, a "Go to..." list, a
@@ -250,7 +249,7 @@ fence
 }
 ```
 
-Run as in `design-cost`.  Result as run: exit 0; `4 item(s) placed, 0 sized
+The run is as in `design-cost`.  Result as run: exit 0; `4 item(s) placed, 0 sized
 item(s) unplaced`; `pipes: 4 routed (111.185 m in all), 0 not routed`; roads
 2, 55 m, 414 m2 paved; `plot: 57 m x 53 m = 3021 m2`; `fence: 204 m round, 1
 gate opening, 3 pipe crossing(s)`; one announcement: the site has ONE entrance.
@@ -260,7 +259,7 @@ interpenetrate by 1.14252 m on the plan ...`, exit 2; a road through the control
 room -> `road site runs THROUGH controlRoom ... below the 5 m headroom`, exit 2;
 control room at x 26 m, y -2 m -> exit 0 with `flashDrum (vessel) and
 controlRoom (building) stand 10.3575 m apart (edge to edge), closer than the
-15 m the case declares`.  Hand estimate before you run: edge-to-edge
+15 m the case declares`.  Hand estimate before the run: edge-to-edge
 separations from the table, the rack above the tallest item's nozzle.
 
 ## 4. The GMP building: `building {}` in the same file

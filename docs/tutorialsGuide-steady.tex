@@ -7019,11 +7019,11 @@ flashPCSAFT the GLOBAL world: phi-phi PC-SAFT with the ASSOCIATION term active o
 
 flashNRTL a per-unit variant (`thermo nrtlEthanolWater;`): the classic gamma-phi route on the curated NRTL pair (fitted TO ethanol/water VLE data) + Antoine. This is the case's experimental anchor: the fitted route reproduces the measured azeotropic system, so the DIFFERENCE between the two units' K-values and splits is an honest measurement of what pure-component association physics alone can and cannot predict for a strongly hydrogen-bonded pair.
 
-What the student compares, measured at the feed composition z (illustrative -- what is goldened are the CONVERGED K's: PC-SAFT 11.47 / 0.581 vs NRTL 3.896 / 0.602 for ethanol / water):
+What the student compares (the CONVERGED values, goldened; read 2026-12-09):
 
-predictive PC-SAFT fitted NRTL (gamma-phi) K\_ethanol (at z) 2.185 2.238 K\_water (at z) 0.769 0.695 V/F 0.649 0.512 x\_ethanol / y\_ethanol 0.038 / 0.441 0.121 / 0.471
+predictive PC-SAFT fitted NRTL (gamma-phi) K\_ethanol 11.47 3.328 K\_water 0.581 0.598 V/F 0.649 0.446 x\_ethanol / y\_ethanol 0.038 / 0.441 0.147 / 0.490
 
-The predictive route lands the K's within \textasciitilde{}2 \% (ethanol) and \textasciitilde{}11 \% (water) of the data-fitted route -- from PURE-component parameters alone, a genuinely strong showing for a hydrogen-bonded pair -- and the residual K\_water error still moves V/F from 0.51 to 0.65: the pedagogical point, stated up front rather than hidden. Predictive means "no mixture data used", not "as accurate as a fit"; the fitted gamma-phi route stays the design tool, the predictive EoS is the screen for systems with NO data to fit.
+The two routes do NOT agree on this pair: the water K agrees within 3 \%, the ethanol K is 3.4 times the fit's, and the predictive route vaporises 0.65 of the feed against the fit's 0.45. From PURE parameters alone, association predicts the water side of a hydrogen-bonded pair but not the ethanol in a water-rich liquid. Predictive means "no mixture data used", not "as accurate as a fit"; the fitted gamma-phi route stays the design tool, the predictive EoS is the screen for systems with NO data to fit.
 
 This case is ALSO the witness that catches a curation error the pure witnesses cannot: with water mis-curated as 4C (the same eps/kappa, the wrong scheme) the pure density read +0.6 \% -- fine -- while THIS flash collapsed to K\_water = 0.0044. The scheme is part of the fit.
 
@@ -11005,17 +11005,17 @@ Package: the plant's own (Henry for the dissolved gases in ammonia, SRK for the 
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{stream}{FlashGas}{F}{0.047433379192}
-\goldrow{stream}{FlashGas}{T}{239.215407436}
-\goldrow{stream}{FuelGas}{F}{0.00342766783438}
-\goldrow{stream}{FuelGas}{T}{248.248658143}
-\goldrow{stream}{LetdownGas}{F}{0.00354497484426}
+\goldrow{stream}{FlashGas}{F}{0.0474333792665}
+\goldrow{stream}{FlashGas}{T}{239.215407433}
+\goldrow{stream}{FuelGas}{F}{0.00342766781408}
+\goldrow{stream}{FuelGas}{T}{248.248658147}
+\goldrow{stream}{LetdownGas}{F}{0.00354497484401}
 \goldrow{stream}{LetdownGas}{T}{255.029704744}
 \goldrow{stream}{LetdownLiquid}{F}{0.813214726485}
 \goldrow{stream}{LetdownLiquid}{T}{255.029704744}
-\goldrow{stream}{ProductNH3}{F}{0.765781347293}
-\goldrow{stream}{ProductNH3}{T}{239.215407436}
-\goldrow{stream}{Purge}{F}{0.00342766783438}
+\goldrow{stream}{ProductNH3}{F}{0.765781347218}
+\goldrow{stream}{ProductNH3}{T}{239.215407433}
+\goldrow{stream}{Purge}{F}{0.00342766781408}
 \goldrow{stream}{Purge}{T}{253.15}
 \goldrow{stream}{RawLiquid}{F}{0.816759701329}
 \goldrow{stream}{RawLiquid}{T}{253.15}
@@ -15812,6 +15812,42 @@ The feed is declared at 15 bar, a leftover of the old design (a much hotter prod
 \tutreadme{Converged: NO The outlet-temperature inversion (flashState::specifiedFlash, PH) was refused: ...}
 \tutreadme{then the flowsheet stops by name (unit 'reactor' failed to converge). Before, the exception left the unit and could end a recycle.}
 \tutreadme{Set the feed back to 350 K (pfr04) and the bed runs: T is a result, 6.6 K of warming.}
+
+\clearpage
+\tutentry{pfr07\_fast\_wgs\_adaptive}{tutorials/steady/reactors/pfr07\_fast\_wgs\_adaptive}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (wgs) at (0.0,-0.0) {\textbf{wgs}\\[-1pt]{\tiny pfr}};
+  \draw[->] ($(wgs.west)+(-1.05,0.00)$) -- ($(wgs.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(wgs.east)+(0,0.00)$) -- ($(wgs.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {products};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Fast reversible water-gas shift in a PFR (pfr02 with A = 1e8): the adaptive axial march stops at the equilibrium conversion}
+\begin{tutnarrative}
+pfr02 with a reaction one hundred times faster: the axial march must stop at the equilibrium, not jump over it (C599).
+
+The same reversible water-gas shift as pfr02 (equimolar CO + H2O at 600 K, 10 bar) with the pre-exponential factor raised from 1e6 to 1e8 in constant/reactions. Faster kinetics cannot change WHERE the reaction stops -- only how soon: the outlet must sit at the same equilibrium conversion as pfr02.
+
+Why it is a case: until 2026-12-08 the PFR marched with its own fixed-step RK4, and here the first coarse step crossed the equilibrium and the run published complete conversion at exit 0. The march now runs on the engine's ODE family (Theory Guide sec:pfr-integrator); its default, seulex, is implicit and adaptive and lands on the equilibrium. Write `integrator RK4;` in the operation block to see the old failure.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{stream}{feed}{F}{0.000277777777778}
+\goldrow{stream}{feed}{T}{600}
+\goldrow{stream}{products}{F}{0.000277777777778}
+\goldrow{stream}{products}{T}{600}
+\goldrow{kpi}{wgs}{Da\_kTau}{78.3130940019}
+\goldrow{kpi}{wgs}{F\_out\_kmol\_h}{1}
+\goldrow{kpi}{wgs}{Q\_kW}{-4.55087405799}
+\goldrow{kpi}{wgs}{T}{600}
+\goldrow{kpi}{wgs}{V\_R}{0.01}
+\goldrow{kpi}{wgs}{X\_limiting}{0.841432775225}
+\goldrow{kpi}{wgs}{dHrxn\_kJ\_per\_mol}{-38.9410707335}
+\goldrow{kpi}{wgs}{tau\_s}{7.2163413027}
+\goldrow{boundary}{global}{H\_feeds\_kW}{-46.229778536}
+\goldrow{boundary}{global}{Q\_boundary\_kW}{-4.55087405799}
+\goldmore{8}
+\end{tutgolden}
 
 \clearpage
 \tutentry{pfr\_polyesterification}{tutorials/steady/reactors/pfr\_polyesterification}

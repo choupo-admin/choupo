@@ -18512,6 +18512,7 @@
    "src/result/UnitProfile.H",
    "src/solver/Convergence.H",
    "src/solver/NewtonRaphson.H",
+   "src/solver/ODE/ODEIntegrator.H",
    "src/streams/Carried.H",
    "src/streams/ProcessStream.H",
    "src/thermo/Component.H",
@@ -27656,7 +27657,8 @@
    "src/unitOperations/batch/BatchReactor.cpp",
    "src/unitOperations/batch/BatchStill.cpp",
    "src/unitOperations/batch/BatchUnitOperation.cpp",
-   "src/unitOperations/batch/FixedBedAdsorber.cpp"
+   "src/unitOperations/batch/FixedBedAdsorber.cpp",
+   "src/unitOperations/reactor/PFR.cpp"
   ],
   "src/solver/ODE/ODEJacobianAudit.H": [
    "src/solver/ODE/Rosenbrock23.cpp",

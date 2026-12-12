@@ -252,10 +252,15 @@ def main():
 
     top_words = ", ".join(f"{w} {c}" for w, c in
                           sorted(per_value.items(), key=lambda kv: -kv[1])[:4])
-    print("check_origin_census: OK -- recounted at BOTH depths over %d file(s) "
-          "carrying a `provenance {}`: %d origin declaration(s) as direct "
-          "children and %d nested one level deeper in per-value blocks (%d "
-          "total; the largest are %s), and the five-axes record states exactly "
+    #  The numbers move with every record added: printed on their own line,
+    #  never in the claim (C660).
+    print("  counted: %d file(s) carrying a `provenance {}`; %d direct, %d "
+          "nested, %d total origin declaration(s); the largest are %s"
+          % (files, D, P, T, top_words))
+    print("check_origin_census: OK -- recounted at BOTH depths over every file "
+          "carrying a `provenance {}`: the origin declarations as direct "
+          "children and those nested one level deeper in per-value blocks, "
+          "and the five-axes record states exactly "
           "those numbers.  The record had this size wrong twice, each time by "
           "counting at one depth, and its own lesson is that praising a form "
           "and never reading its values is how a census misses the population "
@@ -263,8 +268,7 @@ def main():
           "whether `predictive` and `estimated` may collapse into one word is a "
           "scientific classification the contract and `core/Origin.H` disagree "
           "about, and is reserved; nor is any individual mark judged RIGHT for "
-          "its value; nor is data/local/ or the groupEstimative lake read."
-          % (files, D, P, T, top_words))
+          "its value; nor is data/local/ or the groupEstimative lake read.")
     return 0
 
 

@@ -1,15 +1,14 @@
 # Pack: a tablet plant from a drug and a dose
 
-> Cut short (about 13 KB)? Ask the student to paste it (Copy button, https://www.choupo.org/llm/); never continue on the unread part.
+> A page that arrives cut short (about 13 KB) is available whole through the Copy button at https://www.choupo.org/llm/; the unread part is not inferred.
 
-budget: 2100 words (~3360 tokens)
-
-Read this pack when the student wants a pharmaceutical solid-dose plant (tablets) for THEIR drug.
+budget: 2130 words (~3408 tokens)
+This pack applies when the student wants a pharmaceutical solid-dose plant (tablets) for THEIR drug.
 A recipe: take the scaffold this pack names, change the listed keys, run, read.
 Grammar of the plan, machines, utilities and money is in the pack `batch-plant`; the building in `layout`.
-Without a shell: hand the case over, say it was not run, and tell the student to use File > Complete 0/ and then Run, pasting back every FAILED, WARNING, ERROR or INCOMPLETE line.  With a shell and an engine, run it yourself and say so.
+Without a shell, the case is handed over as not run, and the student uses File > Complete 0/ and then Run, pasting back every FAILED, WARNING, ERROR or INCOMPLETE line.  With a shell and an engine, the case is run and reported as run.
 
-## 1. Ask the student first (nothing else is needed)
+## 1. What the student supplies first (nothing else is needed)
 
 1. Drug name and molar mass (g/mol) of the form in the tablet (salt, if a salt).
 2. Strength per tablet (mg), core mass (mg), coat percent.
@@ -17,7 +16,7 @@ Without a shell: hand the case over, say it was not run, and tell the student to
 4. One or two strengths.
 5. A new strength of a shipped product: the same blend at another weight (the 5 mg is the 10 mg tablet halved), or the same core with API replacing lactose?  If the student did not say, ask once.
 
-Never invent a molar mass, a price or a rating: ask, or write the number as "ASSUMED" with a `source`.
+A molar mass, a price or a rating is never invented: it is asked for, or the number is written as "ASSUMED" with a `source`.
 
 ## 2. The scaffold for this kind of plant
 
@@ -34,7 +33,7 @@ If the student pastes files, edit those; else ask for `system/postDict`, `0/apiF
 
 ## 3. The files and what each one carries
 
-| File (inside the case) | What you change |
+| File (inside the case) | What changes |
 |---|---|
 | `constant/components/<drug>.dat` | NEW record: copy `donepezilHydrochloride.dat`; change `name`, `formula`, `MW` (g/mol, from the formula), density, heat capacity; keep `role nonvolatile;` and the `provenance` block |
 | `constant/thermoPhysPropDict` | the drug name in `components ( ... )` |
@@ -51,15 +50,15 @@ Every number set carries `source "..."; reason "...";` or the engine refuses it;
 
 ## 4. The order of work
 
-1. Copy, clean, rename (section 2).
-2. New drug record; component name in `thermoPhysPropDict`; delete the old record.
-3. Rewrite the feeds. Basis rate B tablets/h . For a SOLID feed: kmol/h = mg per tablet x 1e-6 x B / MW, written twice (overall and inside `phases { solid { componentMolarFlows ... } }`). A water feed: `componentMassFlows { water X kg/h; }` with `phase liquid;`. Binder water = binder kg/h x (1-w)/w. Air feeds: leave, check the dryers (section 6).
-4. `postDict`: `perYear`, lot `mass`, then the machine ratings.
-5. Prices: price per kg of `packagedTablets` = EUR per tablet x tablets per hour / kg per hour of `packagedTablets` (read kg/h in the first stream table, then redo).
-6. Delete the estimate files and complete `0/`: `bin/choupo-init0 <case>`. Lint: `bin/choupo-lint <case>`.
-7. Run: `runCase -f <case>`. Paste back every line containing FAILED, WARNING, ERROR or INCOMPLETE.
-8. Fix what the refusals say (section 6), run again, until exit 0.
-9. Read the deliverables (section 7); write `DESIGN.md` with every ASSUMED number and what the plant does not model (section 9).
+1. The shipped case is copied, cleaned and renamed (section 2).
+2. A new drug record; the component name in `thermoPhysPropDict`; the old record deleted.
+3. The feeds are rewritten. Basis rate B tablets/h . For a SOLID feed: kmol/h = mg per tablet x 1e-6 x B / MW, written twice (overall and inside `phases { solid { componentMolarFlows ... } }`). A water feed: `componentMassFlows { water X kg/h; }` with `phase liquid;`. Binder water = binder kg/h x (1-w)/w. Air feeds stay, and the dryers are checked (section 6).
+4. `postDict`: `perYear`, lot `mass`, then the machine ratings are set.
+5. Prices: price per kg of `packagedTablets` = EUR per tablet x tablets per hour / kg per hour of `packagedTablets` (kg/h is read in the first stream table, then the price is redone).
+6. The estimate files are deleted and `0/` completed: `bin/choupo-init0 <case>`. Lint is `bin/choupo-lint <case>`.
+7. The run is `runCase -f <case>`; every line containing FAILED, WARNING, ERROR or INCOMPLETE is pasted back.
+8. What the refusals say is fixed (section 6) and the run repeated until exit 0.
+9. The deliverables are read (section 7) and `DESIGN.md` is written with every ASSUMED number and what the plant does not model (section 9).
 
 ## 5. One worked change (measured): metformin HCl 500 mg, 600 kg lots, 100 M tablets a year
 
@@ -78,7 +77,7 @@ phases { solid { componentMolarFlows { metforminHydrochloride 2.01264 kmol/h; } 
 * Machines then refuse (utilisation 1.87): raise the ratings to granulator 2.5 m3, fluid bed 3.0 m3, blender 2.0 m3, pan 1.5 m3 (a vendor's data sheet in a real project; say ASSUMED).
 * Dryers: scale `0/fbdAirIn` to 700 kmol/h and `0/coatingAirIn` to 500 kmol/h.
 * Price: 0.03 EUR/tablet x 660 000 / 413.6 kg/h = 47.87 EUR/kg for `packagedTablets`.
-* Result: lot 592 kg, 105 lots a year, limiting step the fluid bed (4.25 h) and the packaging line (11 h), FCI 24.1 M EUR, NPV about -80 M EUR: a dedicated GMP line does not pay on a 0.03 EUR generic. Say that in the report.
+* Result: lot 592 kg, 105 lots a year, limiting step the fluid bed (4.25 h) and the packaging line (11 h), FCI 24.1 M EUR, NPV about -80 M EUR: a dedicated GMP line does not pay on a 0.03 EUR generic, which the report states.
 * Direct compression: delete `binderPrep`, `granulator`, `fbdAirHeater`, `fluidBedDryer`, `mill` from `system/flowsheetDict` and feed the powders to `finalBlender`; delete their `0/` files, their stages, cleaning, sizing and quote entries in `postDict`, their items and room `equipment` entries in `layoutDict`, their prices in `constant/economics`; then init0. It ran at the first attempt.
 
 ## 6. The refusals the student will meet
@@ -112,7 +111,7 @@ Grep the log for `FAILED`, `INCOMPLETE`, `WARNING`, `ERROR` before quoting any n
 
 ## 8. Two strengths on one line (multi-product), in ten lines
 
-Copy `tutorials/batch/plant/donepezil02_two_strengths`; its `system/postDict` is the model. In `batchPlan` replace `production` by:
+The model is `tutorials/batch/plant/donepezil02_two_strengths` (copied); its `system/postDict` is the reference. In `batchPlan`, `production` is replaced by:
 
 ```
 products ( { product strength10; perYear 26121 kg;  stages ( { stage coating; changeoverTo { strength5 36 h; } source "..."; reason "..."; } ); source "..."; reason "..."; }
@@ -122,7 +121,7 @@ campaignOrder ( strength10 strength5 );
 
 A product's `stages` entry overrides a stage's time for that product; `changeoverTo { <next> <hours> h; }` is the clean after it, which depends on the DIRECTION (yellow then white is longer). Every product clean (`productChangeover`, `changeoverTo`) is the train's campaign `changeover` PLUS the product's own part, never less (24 h + 12 h above); one below it is announced (`productCleanShort`). A lighter tablet needs `itemMassByProduct { strength5 0.14 g; }` inside the press and packaging `rating`. The plan reads ONE balance per kg of product, so both strengths must be the same blend at different weights. With two products the order of campaigns does not change the year; it matters from three.
 
-## 9. Do it by hand, and say so in DESIGN.md
+## 9. Done by hand, as stated in DESIGN.md
 
 No model of granulation end point, blend or content uniformity, hardness, dissolution or coating. Machines are mass boxes checked for FIT only; the press is also checked for dwell time and compaction force when the case declares the data (section 10). No capsule filler, filling line, lyophiliser or sterilising filtration (declare `splitter` placeholders as `massRate` machines, quote them, say nothing is modelled). Crew is a table you declare. HVAC is sensible heat only. One price per product for the whole life. Every kept number from the base case is an ASSUMED placeholder: replace it with a cited figure or defend it.
 
@@ -140,8 +139,8 @@ compaction { material "..."; targetTensileStrength 2 MPa; punchTipArea 99.93 mm2
              source "..."; reason "..."; }
 ```
 
-* The four curve constants come from `op:compactionFit` on the student's own dataset (`tutorials/props/powder/compaction01_mcc`); ONE material, no mixture rule.  Never invent them; absent, the run says the press was NOT checked.
+* The four curve constants come from `op:compactionFit` on the student's own dataset (`tutorials/props/powder/compaction01_mcc`); ONE material, no mixture rule.  They are not invented; absent, the run says the press was NOT checked.
 * `quality` below 1 while the flowsheet's splitter already rejects tablets: announced, the rejects counted twice.
 * Refused: a target at or above `sigma0`; a solid fraction below the line's zero-pressure density.  Announced: a pressure outside `Pmin`-`Pmax`, `inDie` against `outOfDie`, a force above `announceAbove` of the maximum.
-* Exercise, predict before you run (measured on the witness, utilisation 0.76): `minimumDwellTime 15 ms` refuses (1.14, two presses); OEE 0.55 refuses (1.18); demand +17 % leaves the press at 0.76 (the check is per lot) and raises the lots from 102 to 119.
+* Exercise, predict before the run (measured on the witness, utilisation 0.76): `minimumDwellTime 15 ms` refuses (1.14, two presses); OEE 0.55 refuses (1.18); demand +17 % leaves the press at 0.76 (the check is per lot) and raises the lots from 102 to 119.
 * The minimum dwell is the formulation's, measured (a compaction simulator), not the press maker's: for pure MCC, Wuensch et al. 2020 (Pharmaceutics 12, 310) found the same tensile strength from 10 to 130 ms.

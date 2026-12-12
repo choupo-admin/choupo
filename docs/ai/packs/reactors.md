@@ -1,27 +1,26 @@
 # Pack: reactors and kinetics
 
-> Cut short (about 13 KB)? Ask the student to paste it (Copy button, https://www.choupo.org/llm/); never continue on the unread part.
+> A page that arrives cut short (about 13 KB) is available whole through the Copy button at https://www.choupo.org/llm/; the unread part is not inferred.
 
-budget: 2800 words (~4480 tokens)
-
-Read this when the design has a reaction.  Read the brief (`docs/ai/brief.md`) first.
+budget: 2820 words (~4512 tokens)
+This pack applies when the design has a reaction; it follows the brief (`docs/ai/brief.md`).
 
 ## 1. Which reactor
 
-| You know | Use | Engine computes |
+| Known | Route | Engine computes |
 |---|---|---|
 | per-pass conversion (catalyst data, a plant spec, a recycle design) | `conversionReactor` | outlet by stoichiometry, duty |
 | which reactions occur, and T, P are high/long enough for equilibrium | `equilibriumReactor` (`REquil`) | extents, Kp, duty |
 | only the atoms and the species list | `gibbsReactor` | equilibrium composition (every pathway the species list allows) |
 | a rate law and a volume | `pfr` (tube) or `cstr` (stirred) | conversion, T(V) if non-isothermal |
 
-First design: start with `conversionReactor` (conversion = your spec), then check
+First design: start with `conversionReactor` (conversion = the case's spec), then check
 with `equilibriumReactor` that the conversion is BELOW equilibrium.  Equilibrium is a
 ceiling: no catalyst or volume exceeds it for a reversible reaction.  Use `pfr`/`cstr`
-only when you have a rate law you can defend (a source, or declared "illustrative").
+only when a rate law can be defended (a source, or declared "illustrative").
 Rule: every reacting species needs `standardThermochemistry` in its component record
 (all the catalogue's small molecules do; check).  The heat of reaction is computed
-from it.  NEVER write `dH_rxn`: the steady reactors ignore it.
+from it.  `dH_rxn` is not written: the steady reactors ignore it.
 
 Ports (all four types): `in feed;` `outputs ( product );` (gibbsReactor may need a
 second output for a condensate, see §2.4).  Reactor outlet is its own equilibrium
@@ -45,8 +44,8 @@ is not carried to the product.
     // temperatureApproach 20 K;  // equilibriumReactor only, per reaction (§2.2)
 }
 ```
-Name every reaction; units select it with `reaction <name>;` (one) or
-`reactions ( r1 r2 );` (many).  Balance the equation (atoms) before you write it;
+Every reaction is named; units select it with `reaction <name>;` (one) or
+`reactions ( r1 r2 );` (many).  The equation is balanced (atoms) before it is written;
 the mass and element balance reports will show a bad one.
 Kinetic `order` on a reactant is REQUIRED for Arrhenius/LHHW laws; if missing:
 `reactant 'X' has nu = -1 but declares no `order`` (thermo/reaction/Reaction.cpp:464).
@@ -62,10 +61,10 @@ Kinetic `order` on a reactant is REQUIRED for Arrhenius/LHHW laws; if missing:
   ConversionReactor.cpp:215-218).  `T` optional: outlet T, default = feed T.
 - MANY reactions: `operation { T ..; conversions ( { reaction r1; conversion 0.6; }
   { reaction r2; extent 0.04; } ); }` plus `reactions ( r1 r2 );`.  `extent` is kmol/s.
-  Each conversion is of the FEED's limiting reactant (parallel network); selectivity is your spec.
+  Each conversion is of the FEED's limiting reactant (parallel network); selectivity is the case's spec.
 - Computed: outlet flows `n_out = n_in + nu*extent`; KPIs `extent_kmol_h`,
   `dHrxn_kJ_per_mol`, `Q_kW` (= H_out - H_in), `Q_reaction_kW`, `Q_sensible_kW`.
-- DOF: 1 per reaction (you fix the conversion).  The outlet T is yours.
+- DOF: 1 per reaction (the conversion is fixed).  The outlet T is a spec.
 - Refusals: limiting reactant with nu >= 0 ("has non-negative nu -- it must be a
   reactant (nu < 0)", :213); more conversion than the other reactants allow
   ("outlet moles of 'X' went negative", :232).
@@ -78,7 +77,7 @@ Kinetic `order` on a reactant is REQUIRED for Arrhenius/LHHW laws; if missing:
   operation { T 1100 K; temperatureApproach 25 K; } }   // both optional
 ```
 - You declare WHICH reactions equilibrate (stoichiometry only; no kinetics).
-  A reaction left out is one you say is too slow.  A complete independent set
+  A reaction left out is one declared too slow.  A complete independent set
   reproduces `gibbsReactor`.
 - `T` optional (default feed T), isothermal.  `P` is the feed's.  Ideal gas phase
   unless the package is a cubic EoS (then fugacity coefficients enter).
@@ -86,7 +85,7 @@ Kinetic `order` on a reactant is REQUIRED for Arrhenius/LHHW laws; if missing:
 - `temperatureApproach` (K, a MAGNITUDE >= 0, global or per reaction):
   evaluates Kp at T +/- dT while the reactor stays at T; the engine picks the sign
   (exothermic: T+dT, endothermic: T-dT) and announces it.  Negative: refused
-  ("must be a MAGNITUDE (>= 0 K)", EquilibriumReactor.cpp:148).  Empirical; do not
+  ("must be a MAGNITUDE (>= 0 K)", EquilibriumReactor.cpp:148).  Empirical; not
   use it to repair a missing fugacity correction.
 - KPIs: `Kp_<name>`, `extent_<name>_kmol_h`, `conversion_<name>`, `Q_kW`,
   `newtonResidual`.  No adiabatic mode and no liquid phase: a condensing outlet is
@@ -128,7 +127,7 @@ Kinetic `order` on a reactant is REQUIRED for Arrhenius/LHHW laws; if missing:
     gamma_i x_i instead of c_i.
   - `LHHW`: Arrhenius plus an `adsorption { exponent n; vacantSite v; species ( {
     component X; K0 ..; B ..; } ); }` denominator; needs the block.
-  - `expression`: you write the law (§2.3.1).  Use it for any GAS-phase bed.
+  - `expression`: the case writes the law (§2.3.1); it is the route for any GAS-phase bed.
   Law not one of the three: refused with the list of accepted words.
 - THE GAS TRAP: `Arrhenius`/`LHHW` concentrations come from the LIQUID molar volume, not
   from P, T and the ideal-gas law, and ignore the change in moles.  For a gas
@@ -186,7 +185,7 @@ kinetics
   among the species run (a methanation not wanted? omit CH4 from `species`).
 - Refusals: `need more species than elements`; species without
   `standardThermochemistry`; a liquid forms and only one output is declared
-  ("a LIQUID formed ... Declare `outputs ( <gas> <condensate> );`").
+  ("a LIQUID formed ... The unit declares `outputs ( <gas> <condensate> );`").
   `approachTemperature` is retired: use `temperatureApproach`.
 
 ## 3. Design guidance (do this by hand before running)
@@ -208,7 +207,7 @@ kinetics
    (or `MillerBowman1989_AppA`, `Glarborg2018`, `reactionSets ( ... )`) in `constant/reactions`, or
    `reactionRecords ( { record "H+O2=O+OH"; source MillerBowman1989; name myR1; } );` -- the source is required when two carry the equation.
    Each record keeps the equation as the paper prints it (`printedEquation`).  Theory Guide `sec:kinetics-library`.
-4. Choose conversion/kinetics/equilibrium by data: have a rate law -> pfr/cstr;
+4. Conversion/kinetics/equilibrium are chosen by data: have a rate law -> pfr/cstr;
    have catalyst per-pass data -> conversionReactor; neither and fast reaction at
    high T -> equilibriumReactor (maybe with `temperatureApproach` 10-50 K, labelled
    as an assumption).
@@ -217,7 +216,7 @@ kinetics
    positive-order laws and for series networks (intermediate product).
 6. Gas reactors: typical per-pass conversions 20-80 %; recycle the rest (see recycles pack).
    Put inerts and the heat carrier in the feed deliberately.
-7. State in DESIGN.md which Ea/A are illustrative; a rate with no source is an
+7. DESIGN.md states which Ea/A are illustrative; a rate with no source is an
    assumption, not a datum.
 
 ## 4. Worked example (written for this pack; run before inclusion)

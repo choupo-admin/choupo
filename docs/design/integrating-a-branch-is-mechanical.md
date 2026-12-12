@@ -92,8 +92,9 @@ it alone, touching nothing).
   own types plus every includer of its header that registers one; a `.H`
   through every TU that includes it.  A data record is reached through the
   cases that name it.
-* **Gates.**  Every `bin/curate/check_*.py` whose source names a touched file
-  by path, file name, or (for `src/` and `bin/curate` modules) stem -- the
+* **Gates.**  Every `bin/curate/check_*.py` whose CODE (comments and
+  docstrings stripped, `reach.code_text`) names a touched file
+  by path, file name, or (for `src/` C++ units and `bin/curate` .py modules) stem -- the
   derivation `bin/runTests --gui` uses for its own list, widened from `gui/`
   to every path.  A gate that reads the suite cache judges cases, so it runs
   inside `--scope`, unless its own source moved.

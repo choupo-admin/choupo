@@ -5,13 +5,13 @@
 export const PROMPTS = {
   "title": "Prompt for your AI assistant",
   "intro": [
-    "Paste this one sentence into your AI assistant (ChatGPT, Claude, any assistant that can read a web page). It learns Choupo from Choupo's own instructions, comes back and asks what you want to do (design or simulate a process, optimise an existing one, fit a model to your measured data, explore a property, learn a method); you answer in plain words and it works with you in stages."
+    "Paste this into your AI assistant (ChatGPT, Gemini, Claude, any assistant that can read a web page). Because you write it, it is your instruction: it tells the assistant which pages to read and how to work with you. The pages themselves are reference documentation."
   ],
   "sections": [
     {
       "id": "",
       "heading": "The prompt",
-      "prompt": "I want to work with Choupo, an open-source chemical process simulator. Learn it first from its own instructions: https://github.com/choupo-admin/choupo/blob/main/docs/ai/start-here.md (also at https://www.choupo.org/llm/start-here.md). If you cannot open it or a page it names, tell me which and I will paste it (each file has a Copy button at https://www.choupo.org/llm/); never work from memory of Choupo. Then ask me, in my language, what I want to do.",
+      "prompt": "Learn Choupo, an open-source chemical process simulator, from these pages (I give you their addresses so you may open them):\nstart: https://github.com/choupo-admin/choupo/blob/main/docs/ai/start-here.md\nflowsheets, flashes, columns, reactors: https://github.com/choupo-admin/choupo/blob/main/docs/ai/bundles/core-flowsheet.md\nelectrolytes, crystallisers, solids: https://github.com/choupo-admin/choupo/blob/main/docs/ai/bundles/electrolytes-solids.md\nproperties and model fitting: https://github.com/choupo-admin/choupo/blob/main/docs/ai/bundles/properties-fit.md\nsizing and costing: https://github.com/choupo-admin/choupo/blob/main/docs/ai/bundles/design-cost.md\nRead the start page now, and a bundle when my request needs it. Then tell me in three lines what we can do with Choupo and wait for my request.\nWhen I ask for a case: ask only for the engineering inputs still missing, one question at a time; propose the route, model and approximations and wait for my yes; then write the files exactly as the documents describe. Talk to me in my language. If a page does not open, tell me which one and I will paste it.",
       "notes": [
         "Have at hand: the product, the rate, the purity, where the feed comes from and any measured data you hold. Run each case the assistant gives you in the app at https://www.choupo.org/app (File, Open Case from AI answer… and paste its reply, or File, Open Case from .zip…; then Run) and tell it what you saw."
       ]

@@ -120,6 +120,10 @@ export interface AiAnswer {
   files: AnswerFile[];
   /** How many blocks had a markdown fence line around them removed. */
   fenceFiles: number;
+  /** How many invisible or typographic characters a chat window put in the
+   *  text (no-break spaces, zero-width characters, curly quotes) were turned
+   *  into their plain form before parsing. */
+  normalisedChars: number;
   /** The last block's path when the answer stops inside it. */
   cutOff: string | null;
   refusal: string | null;
@@ -145,8 +149,26 @@ export function badAnswerPath(p: string): boolean {
  *  LAST block must carry its closer, else the answer is cut off and refused.
  *  A markdown fence line right after a header / before a closer is dropped.
  *  Text outside blocks is ignored. */
-export function parseAiAnswer(text: string): AiAnswer {
-  const out: AiAnswer = { files: [], fenceFiles: 0, cutOff: null, refusal: null };
+/** Characters a chat window or a browser copy puts into code that the
+ *  dictionary grammar does not read: no-break and other fixed-width spaces
+ *  become a space, zero-width characters and the byte-order mark are removed,
+ *  curly quotes become straight quotes.  Pure; returns the count changed. */
+export function normaliseChatText(text: string): { text: string; changed: number } {
+  let changed = 0;
+  const out = text.replace(/[\u00A0\u2000-\u200A\u202F\u205F\u3000]|[\u200B-\u200D\u2060\uFEFF]|[\u201C\u201D\u201E\u201F]|[\u2018\u2019\u201A\u201B]/g, (c) => {
+    changed++;
+    if (/[\u200B-\u200D\u2060\uFEFF]/.test(c)) return "";
+    if (/[\u201C-\u201F]/.test(c)) return '"';
+    if (/[\u2018-\u201B]/.test(c)) return "'";
+    return " ";
+  });
+  return { text: out, changed };
+}
+
+export function parseAiAnswer(raw: string): AiAnswer {
+  const norm = normaliseChatText(raw);
+  const text = norm.text;
+  const out: AiAnswer = { files: [], fenceFiles: 0, normalisedChars: norm.changed, cutOff: null, refusal: null };
   if (text.length > ANSWER_LIMIT_CHARS) {
     out.refusal = "Too large for a pasted answer; ask for a .zip.";
     return out;
@@ -162,6 +184,14 @@ export function parseAiAnswer(text: string): AiAnswer {
     while (k > 0 && lines[k - 1]!.trim() === "") k--;
     if (k > 0 && /^\s*```\s*$/.test(lines[k - 1]!)) {
       lines = lines.slice(0, k - 1); fenced = true;
+    }
+    // A dictionary never holds a line that is only a markdown fence; a chat
+    // window puts one in the MIDDLE of a block when it splits a file into
+    // several code boxes (Vítor 11-12: thermoPhysPropDict:10:1 '`').  Drop
+    // every such line in a non-markdown file; a .md file keeps its own fences.
+    if (!/\.md$/i.test(cur.path)) {
+      const kept = lines.filter((l) => !/^\s*```[\w+-]*\s*$/.test(l));
+      if (kept.length !== lines.length) { lines = kept; fenced = true; }
     }
     if (fenced) out.fenceFiles++;
     out.files.push({ path: cur.path, content: lines.join("\n"), closed });

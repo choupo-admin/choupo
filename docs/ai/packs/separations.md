@@ -1,14 +1,13 @@
 # Pack: separations (columns, absorbers, strippers, extraction, drums)
 
-> Cut short (about 13 KB)? Ask the student to paste it (Copy button, https://www.choupo.org/llm/); never continue on the unread part.
+> A page that arrives cut short (about 13 KB) is available whole through the Copy button at https://www.choupo.org/llm/; the unread part is not inferred.
 
-budget: 2800 words (~4480 tokens)
-
-Read after the brief (`docs/ai/brief.md`). Units here: `shortcutColumn` (FUG) · `distillationColumn` · `absorber` · `stripper` · `extractor` · `isothermalFlash` as drum or decanter.
+budget: 2830 words (~4528 tokens)
+Companion to the brief (`docs/ai/brief.md`). Units here: `shortcutColumn` (FUG) · `distillationColumn` · `absorber` · `stripper` · `extractor` · `isothermalFlash` as drum or decanter.
 
 ## 1. Which unit
 
-| You have | Use |
+| Given | Unit or route |
 |---|---|
 | a VL split needing stages, ideal or mildly non-ideal | `shortcutColumn` first (N, R, feed stage), then `distillationColumn` |
 | azeotrope, strongly non-ideal, side draws, several feeds | `distillationColumn` `model simultaneous;` (stable through an azeotrope); `fullMESH` to quote a duty (no FUG: §7b) |
@@ -38,7 +37,7 @@ Every alpha is taken at the feed bubble point (constant alpha). Recorded on each
 
 DOF: feed + P fixed; 2 recoveries + 1 reflux = fully specified.
 
-Refusals you will meet:
+Refusals the engine raises:
 - `ShortcutColumn: no operating reflux declared` — give `refluxFactor` or `refluxRatio` (ShortcutColumn.cpp:291).
 - `operating reflux R = … <= R_min` — raise it (:303).
 - `Underwood's equation does not change sign …` — a non-key component has alpha between the keys; FUG cannot do it; go to `simultaneous` (:235).
@@ -94,7 +93,7 @@ Published (KPIs, kW): `Q_condenser_kW` (negative), `Q_reboiler_kW`, `V_boilup_km
 
 Feed state: read from the stream (q>1 subcooled, q = 1−vf two-phase, q<0 vapour), announced; a disagreeing `feedQuality` is refused.
 
-Refusals you will meet:
+Refusals the engine raises:
 - `feedStage (n) must lie in 1..N-1 (strictly above the bottom stage …)` (ColumnWangHenke.cpp:143); simultaneous: stage 1 refused by name.
 - `multiple feeds (inputs/feeds), side draws, or reactive distillation require model simultaneous;` (ColumnWangHenke.cpp:85).
 - `a reaction with Sum nu != 0 ... changes the internal molar flows, which model simultaneous; holds constant` -- declare `model fullMESH;`. Pair `bottomsRate` + `boilupRatio`, or `refluxRatio` + `distillateRate`. Witness `column19_mtbe_reactive_mesh`. A RATE-limited reaction is `kinetics { model expression; catalystMass <kg>; basis catalystMass; rateOf extent; parameters {..} rate "..."; }`: `column20_mtbe_kinetic_mesh`
@@ -133,7 +132,7 @@ Other gases (N2) are inert carriers; the solvent never evaporates. `role solute;
 Guidance: absorption factor `A = L/(K·V)`, want 1.2–2 for the key solute (K = H/P); lower T and higher P raise absorption.
 
 ### 4b. Permanent gas + condensable solute, then a column (acetone from air)
-UNIFAC refuses N2/O2 (no groups). Give the absorber its own Henry variant (`thermo henryAbs;` on that unit, `variants { henryAbs { equilibrium { formulation diluteSolution; ... } } }`), keep the column on the global UNIFAC package, and declare N2/O2 under `approximations { componentOutsideActivityModel { ... } }`. Two worlds make a model boundary: an energy residual (-62 kW, 0.29 % there) is ANNOUNCED; state its size in `DESIGN.md` §7, never tune it away. Full route and the one-package case: `docs/ai/separations-detail.md` §9.
+UNIFAC refuses N2/O2 (no groups). The absorber takes its own Henry variant (`thermo henryAbs;` on that unit, `variants { henryAbs { equilibrium { formulation diluteSolution; ... } } }`), the column stays on the global UNIFAC package, and N2/O2 are declared under `approximations { componentOutsideActivityModel { ... } }`. Two worlds make a model boundary: an energy residual (-62 kW, 0.29 % there) is ANNOUNCED; its size is stated in `DESIGN.md` §7 and not tuned away. Full route and the one-package case: `docs/ai/separations-detail.md` §9.
 
 ## 5. extractor  (liquid-liquid, counter-current)
 
@@ -151,11 +150,11 @@ equilibrium { formulation gammaGamma;
   liquidPhases ( { name raffinate; activityModel { model UNIFAC; } }
                  { name extract;   activityModel { model UNIFAC; } } ); }
 ```
-Fewer than 2 liquid phases → refused. Choose solvent/feed ratio so the extraction factor `E = D·S/F` (D = distribution of the solute) is ≥ 1.5; the solvent must be nearly immiscible with the carrier or the two phases merge on stages.
+Fewer than 2 liquid phases → refused. The solvent/feed ratio is chosen so that the extraction factor `E = D·S/F` (D = distribution of the solute) is ≥ 1.5, and the solvent must be nearly immiscible with the carrier or the two phases merge on stages.
 
 ## 6. Drums: isothermalFlash as separator or decanter
 
-VL drum: `{ name D1; type isothermalFlash; in feed; outputs ( liquid vapour ); operation { T 330 K; P 2 bar; } }` — T and P each default to the feed's; `Q` is a RESULT (heat to hold T). Never also give a heat duty: put a `heater` before it.
+VL drum: `{ name D1; type isothermalFlash; in feed; outputs ( liquid vapour ); operation { T 330 K; P 2 bar; } }` — T and P each default to the feed's; `Q` is a RESULT (heat to hold T). A heat duty is not also given: a `heater` goes before the drum.
 Decanter (two liquids, no vapour): needs a `gammaGamma` package as in §5 (or a `liquid { activityModel … }` block plus two `liquidPhases`), then
 ```
 { name DEC; type isothermalFlash; in feed; outputs ( waterRich butanolRich );
@@ -166,21 +165,21 @@ VL flash `model nonsmooth;` (opt-in, sec:flash-nonsmooth): one equation for ever
 
 ## 7. Design guidance (do this by hand BEFORE writing the case)
 
-1. Set P from the condenser: distillate bubble point at P ≥ ~320 K lets cooling water (30 → 40 °C) work; if not, raise P (cheaper than refrigeration) until the REBOILER T stays below heating-medium limits (LP steam ~ 400 K, MP ~ 450 K) and below decomposition. Vacuum only for heat-sensitive or high-boiling feeds.
-2. Keys: LK and HK are the adjacent components whose split you are specifying. Recoveries 0.99/0.01 are a normal start; ask for purities only after seeing what the recovery gives.
+1. P is set from the condenser: distillate bubble point at P ≥ ~320 K lets cooling water (30 → 40 °C) work; if not, raise P (cheaper than refrigeration) until the REBOILER T stays below heating-medium limits (LP steam ~ 400 K, MP ~ 450 K) and below decomposition. Vacuum only for heat-sensitive or high-boiling feeds.
+2. Keys: LK and HK are the adjacent components whose split you are specified. Recoveries 0.99/0.01 are a normal start; purities are asked for only after the recovery is seen.
 3. Fenske by hand: `N_min = ln[(xD,LK/xD,HK)(xB,HK/xB,LK)] / ln α`, α at the feed bubble point. Real N ≈ 2·N_min for R/R_min ≈ 1.3.
-4. R/R_min 1.2–1.5 (economic optimum is flat); below 1.1 stages explode, above 2 energy is wasted. Never run R below R_min.
+4. R/R_min 1.2–1.5 (economic optimum is flat); below 1.1 stages explode, above 2 energy is wasted. R below R_min is infeasible.
 5. Feed stage ≈ Kirkbride's, rounded; an off-optimum feed stage costs purity, not feasibility.
 5b. **Feed condition (q).** A cold liquid feed (q >> 1) makes the stripping vapour negative: preheat with a `phaseChanger { outletState saturatedLiquid; }` and read q.
-5c. **Dilute feed, sharp spec** (order, wt % spec, full snippet: `docs/ai/column-design.md`). Run `minimumReflux` (props, `docs/ai/azeotropic-column.md` §3) on the feed and products BEFORE the column: `r_min`. Acetone/water (UNIFAC, estimate), 0.56 mol% feed: `r_min` 4.31 for 97 % distillate (equals the closed form); at 98-99.5 % "INFEASIBLE" is the MODEL's verdict (UNIFAC has an azeotrope near x 0.978; measured data show none): say so and ask the student, never call the spec impossible in reality (`tutorials/props/compare/minReflux04_acetone_water_unifac`). Then give the column `distillateRate` from the balance and R above `r_min`; `distillateRecovery` can fail on a dilute feed (R well above `r_min`). A recycle moves D.
+5c. **Dilute feed, sharp spec** (order, wt % spec, full snippet: `docs/ai/column-design.md`). `minimumReflux` (props, `docs/ai/azeotropic-column.md` §3) on the feed and products BEFORE the column: `r_min`. Acetone/water (UNIFAC, estimate), 0.56 mol% feed: `r_min` 4.31 for 97 % distillate (equals the closed form); at 98-99.5 % "INFEASIBLE" is the MODEL's verdict (UNIFAC has an azeotrope near x 0.978; measured data show none): the verdict is stated as the model's and put to the student; it is not called impossible in reality (`tutorials/props/compare/minReflux04_acetone_water_unifac`). Then give the column `distillateRate` from the balance and R above `r_min`; `distillateRecovery` can fail on a dilute feed (R well above `r_min`). A recycle moves D.
 6. FUG → rigorous: take `nStages = ceil(N_theoretical)`, `feedStage = round(feed_stage)`, `refluxRatio = R`, `distillateRate = recoveryLK·F·z_LK + recoveryHK·F·z_HK`. The rigorous purity differs slightly (FUG is approximate); iterate on `refluxRatio` or `nStages` until the specification is met.
-7. Sanity: `Q_condenser ≈ (R+1)·D·λ`; distillate T ≈ pure-LK boiling point at P; bottoms T ≈ HK's. Check `massBalance` closes (it does; the energy plug in the reboiler is not a check).
+7. Sanity: `Q_condenser ≈ (R+1)·D·λ`; distillate T ≈ pure-LK boiling point at P; bottoms T ≈ HK's. The `massBalance` closes (the energy plug in the reboiler is not a check).
 8. Real trays: ideal stages / overall efficiency (50–80 %); or declare `murphreeEfficiency` (any model; reboiler and partial condenser stay equilibrium) and `nStages` counts real trays.
 9. To predict efficiency, pressure drop and flooding from the internals of a test column (binary, total reflux): `model totalReflux;` with `efficiency { model AIChE|ChanFair|SyedaChuang; }` on trays or `packing { model RochaBravoFair|Delft; }` for a packed bed (a RANDOM packing: `model rateBased;` with `packing { record PallRing-metal-25; model BilletSchultes; }`) -- `docs/ai/unit-ops.md`, witnesses `trayEfficiency01_yanagi14`, `packing03_schulz_delft_0p10bar`, `ratebased05_billetSchultes_pall25_c6c7`.
 
 ## 7b. Designing an azeotropic column
 
-FUG does not apply (an azeotrope is alpha = 1). Homogeneous binary or ternary: props op `minimumReflux` gives feasibility, `r_min`, stages and feed stage before any column runs; never invent stages, reflux or draw (a decanter column: `docs/ai/azeotropic-column.md`, and `separations-detail.md` "FUG does not apply").
+FUG does not apply (an azeotrope is alpha = 1). Homogeneous binary or ternary: props op `minimumReflux` gives feasibility, `r_min`, stages and feed stage before any column runs; stages, reflux and draw are not invented (a decanter column: `docs/ai/azeotropic-column.md`, and `separations-detail.md` "FUG does not apply").
 
 ## 8. Example: benzene/toluene, shortcut then rigorous
 

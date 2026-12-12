@@ -12685,8 +12685,9 @@ The temperature dependence lives entirely in Soave's $\alpha$:
    \alpha_i(T) = \bigl[\,1 + m_i\,(1 - \sqrt{T/T_{c,i}})\,\bigr]^2,
    \label{eq:srk-alpha}
 \end{equation}
-with the Soave slope a quadratic in the acentric factor
-\cite{Soave1972}:
+with the Soave slope a quadratic in the acentric factor, in the
+generalised form of Graboski and Daubert \cite{GraboskiDaubert1978}
+that Choupo uses:
 \begin{equation}
    m_i \;=\; 0.48508 + 1.55171\,\omega_i - 0.15613\,\omega_i^2 .
    \label{eq:srk-m}
@@ -12694,10 +12695,11 @@ with the Soave slope a quadratic in the acentric factor
 Note $\alpha_i(T_{c,i}) = 1$ exactly (the curve is anchored at the
 critical point), and $\alpha$ rises as $T$ falls below $T_c$,
 strengthening attraction in the subcritical region where the vapour
-pressure must be matched.\footnote{Choupo uses the original Soave
-slope of Eq.~\eqref{eq:srk-m}; some texts quote the rounded
-$0.480 + 1.574\,\omega - 0.176\,\omega^2$.  The difference is within
-the model's own accuracy.}
+pressure must be matched.\footnote{Soave's own 1972 slope
+\cite{Soave1972} is $0.480 + 1.574\,\omega - 0.176\,\omega^2$;
+Eq.~\eqref{eq:srk-m} is the Graboski--Daubert refit of the same
+quadratic, which Choupo uses (\file{src/thermo/equationOfState/SRK.cpp}).
+The difference is within the model's own accuracy.}
 
 The temperature derivative $\mathrm{d}a_i/\mathrm{d}T$ --- needed
 for the departure functions below --- follows by the chain rule on
@@ -14421,11 +14423,15 @@ splitting it silently produces a model nobody ever validated.
 ethanol/water feed at 358~K, 1~atm through two thermodynamic worlds
 side by side: predictive PC-SAFT (association on, $k_{ij}=0$, nothing
 fitted to the pair) and the data-fitted NRTL $\gamma$--$\varphi$ route.
-The predictive route lands $K_{\mathrm{ethanol}}$ within ${\sim}2\%$
-of the fit and $K_{\mathrm{water}}$ within ${\sim}11\%$ --- from pure
-parameters alone, a genuinely strong showing for a hydrogen-bonded
-pair --- and that residual water error still moves $V/F$ from $0.51$
-to $0.65$.  Predictive means \emph{no mixture data used}; it does not
+The two routes do NOT agree on this pair.  The predictive route
+vaporises $V/F = 0.649$ of the feed where the fitted route vaporises
+$0.446$, and strips its liquid to $x_{\mathrm{ethanol}} = 0.038$
+against the fit's $0.147$ (vapours $0.441$ and $0.490$).  At their own
+converged phases the water $K$ agrees within 3\,\% ($0.581$ against
+$0.598$) while the ethanol $K$ is $11.5$ against $3.3$: from pure
+parameters alone, association predicts the water side of a
+hydrogen-bonded pair but not the ethanol in a water-rich liquid.
+(Numbers from the case's golden rows, read 2026-12-09.)  Predictive means \emph{no mixture data used}; it does not
 mean \emph{as accurate as a fit}.  The fitted route remains the design
 tool where data exist; the molecular EoS is the screen for systems
 with nothing to fit.
@@ -24167,16 +24173,69 @@ advisory naming the stage volume where that happened and stating that
 the volumetric flow and the kinetics stay on the inlet's phase (the pfr
 is not phase-aware).
 
-\subsection{Algorithm: RK4 integration}
+\subsection{Algorithm: the axial march, by the engine's ODE family}\label{sec:pfr-integrator}
 
-The simulator integrates \eqref{eq:pfr-balance} from $V = 0$ to
-$V_R$ with the classical fourth-order Runge-Kutta scheme of
-\S\ref{ch:rk4}. With \code{nSteps} sub-intervals
-(default $100$) the step size is $h = V_R / \texttt{nSteps}$ and the
-local truncation error is $O(h^5)$ --- amply sufficient for any
-pedagogical kinetic. Per-step cost: four evaluations of
-$r(\xv, T)$, which dominates because each evaluation calls the
-kinetics object's \code{rate()} method.
+\paragraph{The picture first.}  Walking down the tube, the reactor
+changes its composition step by step.  If the reaction is slow, big
+steps are fine.  If it is fast, a big step can carry the composition
+\emph{past} the point where the reaction stops --- the chemical
+equilibrium --- and the answer is impossible: more product than the
+thermodynamics allows.  A careful walker takes short steps where the
+ground changes quickly and long steps where it is flat, and checks
+each step before taking it.
+
+\paragraph{What the engine does.}  The simulator integrates
+\eqref{eq:pfr-balance} from $V = 0$ to $V_R$ with a member of the
+engine's ODE family (\code{src/solver/ODE}), chosen by name in the
+operation block exactly as the batch reactor chooses its own:
+\begin{verbatim}
+operation { integrator seulex; }         // the default
+            // RK4 | EulerSI | Rosenbrock23 | Rodas4 | seulex
+\end{verbatim}
+This is the run-time-selected \emph{ODE solver} pattern of the
+classical open-source CFD codes: one family, many members, the case
+picks one.  The default, \code{seulex} (\S\ref{sec:seulex}), is \emph{implicit} (it
+stays stable on a fast reaction, where an explicit step explodes or
+overshoots) and \emph{adaptive} (it estimates its own error on every
+step, rejects a step whose error exceeds the tolerance --- relative
+$10^{-8}$ --- and shortens it).  A step that would drive a species
+flow negative is rejected the same way.  The profile is still written
+at \code{nSteps} evenly spaced points (default $100$); between two
+points the integrator takes as many steps as the error asks, and the
+log says how many were accepted and how many rejected.  If it cannot
+finish, the run is refused by name; no outlet is published from an
+unfinished march.
+
+\paragraph{Why it changed (2026-12-08).}  Until then the PFR marched
+with its own fixed-step RK4: $h = V_R/\texttt{nSteps}$ and four rate
+evaluations per step, the scheme of \S\ref{ch:rk4}.  On the reversible
+water--gas shift of \code{pfr02} with the pre-exponential factor raised
+from $10^{6}$ to $10^{8}$, the first coarse step crossed the
+equilibrium and the run published $X_{\mathrm{CO}} = 100\,\%$ at exit
+0, while the equilibrium --- reached already at $A = 10^{6}$ --- is
+$X_{\mathrm{CO}} = 84.14\,\%$.  With the adaptive default the same case
+returns $84.14\,\%$ in 226 accepted steps and no rejected one.  The
+fixed-step march survives as \code{integrator RK4;}, unchanged, to
+teach exactly that failure.
+
+\paragraph{Why \code{seulex} and not \code{Rosenbrock23}.}  Both are
+implicit and adaptive.  Measured on every shipped case with a PFR
+(2026-12-09): \code{seulex} reproduces every recorded answer within
+its golden tolerance; \code{Rosenbrock23} moves two ammonia-plant
+equipment margins by a few parts in a thousand of numbers of order
+$10^{-4}$, and stalls on one case.  That case, the adiabatic witness
+\code{pfr06} (a liquid fed close to its bubble point) separates them:
+the temperature is recovered from the marched enthalpy by an iterative
+inversion at every call, so the right-hand side carries a little noise
+and a kink where a vapour fraction would appear.  \code{Rosenbrock23}
+and \code{Rodas4} difference that right-hand side for their Jacobian,
+find no step whose error estimate passes, and stop at $V = 0$;
+\code{seulex}, whose error estimate comes from extrapolating a
+sequence of linearly implicit Euler sweeps, marches the bed to its
+outlet.  The choice was measured, not assumed.  \code{pfr06} itself
+now declares \code{integrator RK4;}: its purpose is to witness the
+refusal of an unreachable enthalpy, and only the fixed-step march
+reaches one.
 
 The reactor outlet $\Fv(V_R)$ feeds whatever is downstream in
 \code{flowsheetDict}, exactly like a CSTR outlet --- the unit-op
@@ -44616,8 +44675,8 @@ $(\rho_w/\rho_w^{25})^{1/2}$ part of the Debye--H\"uckel factor
 \bibitem{Soave1972} Soave, G., ``Equilibrium Constants from a Modified
 Redlich--Kwong Equation of State'', \emph{Chem.\ Eng.\ Sci.}, 27(6),
 1197--1203 (1972). Introduces the $\alpha(T;\omega)$ temperature
-function and the $m(\omega)$ correlation
-(eqs.~\ref{eq:srk-alpha}--\ref{eq:srk-m}) used by \code{SRK}.
+function and the $m(\omega)$ correlation (Eq.~\ref{eq:srk-alpha});
+its rounded slope is quoted beside Eq.~\ref{eq:srk-m}.
 
 \bibitem{PengRobinson1976} Peng, D.-Y., \& Robinson, D. B., ``A New
 Two-Constant Equation of State'', \emph{Ind.\ Eng.\ Chem.\ Fundam.},
@@ -44630,6 +44689,13 @@ hydrogen in water at high pressures'', \emph{J.\ Am.\ Chem.\ Soc.},
 \textbf{57}(11), 2168--2171 (1935), DOI \texttt{10.1021/ja01314a036}.
 The Poynting correction of the Henry fugacity
 (Eq.~\ref{eq:henry-K-highP}).
+
+\bibitem{GraboskiDaubert1978} Graboski, M. S., \& Daubert, T. E., ``A
+Modified Soave Equation of State for Phase Equilibrium Calculations.
+1. Hydrocarbon Systems'', \emph{Ind.\ Eng.\ Chem.\ Process Des.\
+Dev.}, 17(4), 443--448 (1978).  The refitted slope
+$0.48508 + 1.55171\,\omega - 0.15613\,\omega^2$
+(Eq.~\ref{eq:srk-m}) used by \code{SRK}.
 
 \bibitem{Sandler} Sandler, S. I.,
 \emph{Chemical, Biochemical, and Engineering Thermodynamics}, 5th ed.,

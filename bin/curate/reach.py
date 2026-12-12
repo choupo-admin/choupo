@@ -10,16 +10,152 @@ the defaults here read the tree they are given.  The rules are described in
 docs/developerGuide.tex (section on bin/integrate) and
 docs/design/integrating-a-branch-is-mechanical.md.
 """
+import ast
 import importlib.util
+import io
 import json
 import re
 import subprocess
 import sys
+import tokenize
+import warnings
 from pathlib import Path
 
 #  Past this many cases a "targeted" run is the sweep in all but name, and the
 #  sweep needs a written reason and Vítor's authorisation (CLAUDE.md 0.4).
 MAX_CASES = 150
+
+
+def code_text(src: str) -> str:
+    """A Python source with its COMMENTS and its DOCSTRINGS (and every other
+    bare string-expression statement) removed: the text that can read a file.
+    String literals used in code -- a path, an argv, a message -- stay.
+    Measured 2026-12-09 (audit of reach): a two-line DEV.md + BACKLOG.tsv diff
+    reached 213 gates, 187 of them only because a comment or docstring cites
+    "DEV.md 4c"; six read it.  A source that does not parse or tokenize is
+    returned WHOLE (generous: a missed reader costs more than a spare gate)."""
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")      # a gate's `"\s"`, not ours
+            tree = ast.parse(src)
+    except (SyntaxError, ValueError):
+        return src
+    bare = {(n.lineno, n.col_offset) for n in ast.walk(tree)
+            if isinstance(n, ast.Expr) and isinstance(n.value, ast.Constant)
+            and isinstance(n.value.value, str)}
+    out = []
+    try:
+        for t in tokenize.generate_tokens(io.StringIO(src).readline):
+            if t.type == tokenize.COMMENT:
+                continue
+            if t.type == tokenize.STRING and t.start in bare:
+                continue
+            out.append(t.string)
+    except (tokenize.TokenError, SyntaxError):
+        return src
+    return " ".join(out)
+
+
+def path_literals(src: str) -> str:
+    """The string literals of a Python source that can NAME A PATH: every
+    non-docstring str constant (an f-string's literal parts included) with no
+    whitespace in it, one per line.  `ROOT / "DEV.md"`, `open("BACKLOG.tsv")`,
+    `f"{root}/DEV.md"` and `("DEV.md", "CLAUDE.md")` keep theirs; a message
+    ("... see DEV.md 4c C123") does not (2026-12-09: after code_text, DEV.md
+    still reached 24 gates, about 18 of them through such messages).  A source
+    that does not parse is returned WHOLE (generous)."""
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            tree = ast.parse(src)
+    except (SyntaxError, ValueError):
+        return src
+    bare = {id(n.value) for n in ast.walk(tree)
+            if isinstance(n, ast.Expr) and isinstance(n.value, ast.Constant)}
+    return "\n".join(n.value for n in ast.walk(tree)
+                     if isinstance(n, ast.Constant) and isinstance(n.value, str)
+                     and id(n) not in bare and n.value
+                     and not re.search(r"\s", n.value))
+
+
+#  Files a gate reads only by OPENING a path: their name counts in a gate's
+#  source only as a path literal (path_literals), never in a message.  Code
+#  (.py, C++) keeps the code_text rule: it is imported, included or run.
+TEXT_SUFFIXES = {".md", ".tsv", ".txt", ".tex", ".json", ".cff", ".yml",
+                 ".yaml", ".toml", ".csv", ".bib"}
+
+_GATE_EXEC = re.compile(r'gate_exec "\$ROOT/bin/curate/(check_\w+)\.py"|'
+                        r'nightly_defer (check_\w+)')
+_OPENS = re.compile(r"^\s*(if|for|while|until|case)\b|\{\s*$")
+_CLOSES = re.compile(r"^\s*(fi|done|esac)\b|^\s*\}")
+
+
+def runtests_blocks(text: str):
+    """bin/runTests cut into PARAGRAPHS (runs of non-blank lines) -> a list of
+    (first, last, gates): `gates` is the set of gate stems a paragraph RUNS
+    when it is a self-contained per-gate block -- its first code line names
+    the gate (`if gate_exec "$ROOT/bin/curate/check_X.py"` or `if
+    nightly_defer check_X`) and its if/for/case/{ open and close inside it --
+    else None (SHARED: a function, the comparator, a loop over gates, a mode
+    switch, a block whose first line opens a wrapper).  Measured 2026-12-09:
+    358 of 384 paragraphs that run a named gate are per-gate blocks; the 26
+    others are SHARED, which is the generous side."""
+    lines = text.split("\n")
+    out, start = [], None
+    for i, ln in enumerate(lines + [""], 1):
+        if ln.strip() and start is None:
+            start = i
+        elif not ln.strip() and start is not None:
+            body = lines[start - 1:i - 1]
+            code = [b for b in body if not b.lstrip().startswith("#")]
+            gates = {g for b in body for m in _GATE_EXEC.finditer(b)
+                     for g in m.groups() if g}
+            bal = sum(len(_OPENS.findall(b)) - len(_CLOSES.findall(b))
+                      for b in code)
+            own = bool(gates) and bal == 0 and code and \
+                re.match(r"\s*if\s", code[0]) and \
+                any(g in code[0] for g in gates)
+            out.append((start, i - 1, gates if own else None))
+            start = None
+    return out
+
+
+def runtests_reach(root: Path, base: str, head: str, git):
+    """-> (gates, shared) for a diff of bin/runTests, from `git diff -U0`:
+    `gates` the stems of the per-gate blocks its changed lines fall in;
+    `shared` True when a changed line falls OUTSIDE every per-gate block (or
+    on a blank line between two blocks, or the diff cannot be read: the
+    generous answer).  Hunk ranges are in the NEW file; a pure deletion
+    (`+n,0`) touches lines n and n+1."""
+    out = git(root, "diff", "-U0", base, head, "--", "bin/runTests",
+              check=False)
+    hunks = [(int(m.group(1)), int(m.group(2) or 1)) for m in
+             re.finditer(r"^@@ -\S+ \+(\d+)(?:,(\d+))? @@", out or "", re.M)]
+    if not hunks:
+        return set(), True
+    try:
+        text = git(root, "show", f"{head}:bin/runTests", check=False)
+    except Exception:
+        text = None
+    if not text:
+        return set(), True
+    blocks = runtests_blocks(text)
+    touched = set()
+    for a, n in hunks:
+        touched |= set(range(a, a + n)) if n else {a, a + 1}
+    gates, shared = set(), False
+    for ln in sorted(touched):
+        hit = [b for b in blocks if b[0] <= ln <= b[1]]
+        if not hit:                       # a blank line: both neighbours
+            hit = [b for b in blocks if b[1] == ln - 1 or b[0] == ln + 1]
+            if not hit:
+                shared = True
+        for b in hit:
+            if b[2] is None:
+                shared = True
+            else:
+                gates |= b[2]
+    return gates, shared
 
 
 def _git(cwd, *args, env=None, check=True):
@@ -49,10 +185,11 @@ def case_of(root: Path, rel: str):
     return None
 
 
-def changed_lines_move(root: Path, base: str, rel: str, git=_git) -> bool:
+def changed_lines_move(root: Path, base: str, rel: str, git=_git,
+                       head: str = "HEAD") -> bool:
     """True when a hunk of `rel` adds and removes a different number of
     lines -- every line after it then answers to a different number."""
-    out = git(root, "diff", "-U0", base, "HEAD", "--", rel, check=False) or ""
+    out = git(root, "diff", "-U0", base, head, "--", rel, check=False) or ""
     for m in re.finditer(r"^@@ -\d+(?:,(\d+))? \+\d+(?:,(\d+))? @@", out, re.M):
         if int(m.group(1) or 1) != int(m.group(2) or 1):
             return True
@@ -118,8 +255,12 @@ class CaseTexts:
 
 
 def reach(root: Path, base: str, files, git=None, curate_module=None,
-          max_cases=MAX_CASES):
+          max_cases=MAX_CASES, head="HEAD", existence=None):
     """-> dict(cases, gates, scoped_gates, gui, fast, full, why).
+
+    `existence`: the files of the diff ADDED, DELETED or RENAMED (None: all,
+    generous); an edited file does not reach a walk a gate only lists
+    (gate_scan_roots SCAN_LISTS).
 
     `git` and `curate_module` are bin/integrate's own (the merged tree's
     module when it has one); the defaults serve a caller with no merge
@@ -252,7 +393,7 @@ def reach(root: Path, base: str, files, git=None, curate_module=None,
                     for d in ("gui/src", "gui/tests")
                     for q in (root / d).rglob("*.ts*") if q.is_file())
             if re.search(re.escape(p.name) + r":\d", lesson_text) and \
-                    changed_lines_move(root, base, f, git):
+                    changed_lines_move(root, base, f, git, head):
                 gui.append(f"{f} (cited by file:line in gui/, and lines "
                            "moved)")
         elif f.startswith("data/standards/") and f.endswith(".dat"):
@@ -293,8 +434,9 @@ def reach(root: Path, base: str, files, git=None, curate_module=None,
     cases = sorted(c for c in cases if (root / c / "system" /
                                        "controlDict").is_file())
 
-    #  GATES: every gate whose source names a touched file -- by path, file
-    #  name, or (src/ and bin/curate modules) stem.  Deliberately generous:
+    #  GATES: every gate whose CODE (comments and docstrings stripped, see
+    #  code_text) names a touched file -- by path, file name, or stem (a C++
+    #  unit of src/, a .py module of bin/curate).  Deliberately generous:
     #  a wrongly included gate costs seconds, a wrongly excluded one a
     #  regression nobody sees (the bin/runTests --gui reasoning).
     #  A FILE NAME names a file only when no other tracked file shares it:
@@ -305,7 +447,7 @@ def reach(root: Path, base: str, files, git=None, curate_module=None,
     for t in (git(root, "ls-files") or "").split("\n"):
         n = t.rsplit("/", 1)[-1]
         names[n] = names.get(n, 0) + 1
-    tokens = {}
+    tokens, path_only, case_only = {}, {}, {}
     for f in files:
         p = Path(f)
         t = {f}
@@ -316,14 +458,53 @@ def reach(root: Path, base: str, files, git=None, curate_module=None,
         if names.get(p.name, 0) <= 1 and not f.startswith("tutorials/") \
                 and not plainword:
             t.add(p.name)
-        if (f.startswith("src/") or f.startswith("bin/curate/")) and \
+        #  A STEM names a C++ unit of src/ (a class: `DistillationColumn`)
+        #  or a bin/curate MODULE (an import: `gate_scan_roots`) -- never a
+        #  data or doc file under bin/curate/ (`nanofiltran/reference.tsv`
+        #  reached 104 gates through the word "reference", 2026-12-09).
+        if ((f.startswith("src/") and p.suffix in (".H", ".cpp", ".C",
+                                                   ".h", ".hpp")) or
+                (f.startswith("bin/curate/") and p.suffix == ".py")) and \
                 len(p.stem) >= 6:
             t.add(p.stem)
+        #  A file in a bin/curate SUBDIRECTORY (`nanofiltran/reference.tsv`)
+        #  is read by that directory's scripts, which a gate runs by a path
+        #  through the directory (check_postprocessing runs
+        #  nanofiltran/export_case.py, which reads reference.tsv and is named
+        #  in no scan root): the directory's name stands for the file.
+        parts = f.split("/")
+        if f.startswith("bin/curate/") and len(parts) > 3:
+            t.add(parts[2])
         if f.startswith("tutorials/"):
             c = case_of(root, f)
             if c:
                 t.add(Path(c).name)
         tokens[f] = t
+        #  A CASE is named by a gate that OPENS it: its directory name as a
+        #  path literal, alone or as a path segment (`"flash01_x"`,
+        #  `ROOT / "tutorials/steady/flash/flash01_x"`); a message or a
+        #  docstring that cites it runs nothing (C660).
+        if f.startswith("tutorials/") and case_of(root, f):
+            case_only[f] = {Path(case_of(root, f)).name}
+        #  A text file (TEXT_SUFFIXES) and bin/runTests are named by their
+        #  path and file name only where a gate OPENS them: a path literal
+        #  that IS the token or ends in `/<token>` (path_literals).
+        if p.suffix in TEXT_SUFFIXES or f == "bin/runTests":
+            path_only[f] = {f, p.name} & t
+    #  bin/runTests (11k lines) is read by most gates only through their OWN
+    #  block: the per-gate block a hunk falls in reaches that gate; a hunk in
+    #  a SHARED part (runtests_blocks) keeps the old rule, every gate whose
+    #  code names runTests.  Measured 2026-12-09: any runTests edit reached 30
+    #  gates (19 by name alone: check_batch_dryer, check_cooling_tower ...).
+    rt_gates, rt_shared = set(), True
+    if "bin/runTests" in files:
+        rt_gates, rt_shared = runtests_reach(root, base, head, git)
+        if rt_shared:
+            path_only.pop("bin/runTests", None)
+        else:
+            why.append("bin/runTests: every changed line is inside a per-gate "
+                       f"block ({', '.join(sorted(rt_gates))}); its other "
+                       "readers are the gates that open it by path")
     #  Which gates `runTests --scope` itself runs is read from runTests (its
     #  `for fg in ...` loop), never listed here: a second list would drift.
     rt = (root / "bin" / "runTests").read_text(errors="ignore")
@@ -331,14 +512,28 @@ def reach(root: Path, base: str, files, git=None, curate_module=None,
     in_scope_run = set(re.findall(r"check_\w+", m.group(1))) if m else set()
     pats = {t: re.compile(r"(?<![\w])" + re.escape(t) + r"(?![\w])")
             for ts in tokens.values() for t in ts}
+    lpats = {t: re.compile(r"(?:^|/)" + re.escape(t) + r"$", re.M)
+             for ts in path_only.values() for t in ts}
+    lpats.update({t: re.compile(r"(?:^|/)" + re.escape(t) + r"(?:/|$)", re.M)
+                  for ts in case_only.values() for t in ts})
     gates, scoped = {}, {}
     for g in sorted((root / "bin" / "curate").glob("check_*.py")):
-        src = g.read_text(errors="ignore")
+        #  CODE only (code_text): a file named in a comment or a docstring is
+        #  cited, not read.  As before, only the gate's OWN text is searched
+        #  here; a helper's walk is seen by the scan roots below, and a
+        #  helper's literal path is not seen (it never was).
+        raw = g.read_text(errors="ignore")
+        src = code_text(raw)
+        lits = path_literals(raw) if (path_only or case_only) else ""
         #  Whole-token matches only: `integrate` must not reach a gate that
         #  says "integrates" (measured on this slice's own branch).
         hit = [f for f, ts in tokens.items()
-               if any(pats[t].search(src) for t in ts)]
+               if any((lpats[t].search(lits)
+                       if t in path_only.get(f, ()) or t in case_only.get(f, ())
+                       else pats[t].search(src)) for t in ts)]
         rel = g.relative_to(root).as_posix()
+        if g.stem in rt_gates and "bin/runTests" not in hit:
+            hit.append("bin/runTests (its own block)")
         if rel in files:
             hit.insert(0, rel)
         if not hit:
@@ -359,7 +554,10 @@ def reach(root: Path, base: str, files, git=None, curate_module=None,
     #  by bin/curate/gate_scan_roots.py, the one home of that fact; a tutorial
     #  file reaches a root-walker only through its case's files, as above.
     gsr = curate_module(root, "gate_scan_roots")
-    by_root = gsr.reached(files, root)
+    try:
+        by_root = gsr.reached(files, root, existence)
+    except TypeError:                 # a base tree's module without it
+        by_root = gsr.reached(files, root)
     for stem, hits in sorted(by_root.items()):
         if stem in gates or stem in scoped:
             continue

@@ -31,24 +31,23 @@
                  what pure-component association physics alone can and
                  cannot predict for a strongly hydrogen-bonded pair.
 
-  What the student compares, measured at the feed composition z
-  (illustrative -- what is goldened are the CONVERGED K's: PC-SAFT
-  11.47 / 0.581 vs NRTL 3.896 / 0.602 for ethanol / water):
+  What the student compares (the CONVERGED values, goldened; read
+  2026-12-09):
 
                        predictive PC-SAFT     fitted NRTL (gamma-phi)
-    K_ethanol (at z)        2.185                  2.238
-    K_water   (at z)        0.769                  0.695
-    V/F                     0.649                  0.512
-    x_ethanol / y_ethanol   0.038 / 0.441          0.121 / 0.471
+    K_ethanol               11.47                  3.328
+    K_water                 0.581                  0.598
+    V/F                     0.649                  0.446
+    x_ethanol / y_ethanol   0.038 / 0.441          0.147 / 0.490
 
-  The predictive route lands the K's within ~2 % (ethanol) and ~11 %
-  (water) of the data-fitted route -- from PURE-component parameters
-  alone, a genuinely strong showing for a hydrogen-bonded pair -- and
-  the residual K_water error still moves V/F from 0.51 to 0.65: the
-  pedagogical point, stated up front rather than hidden.  Predictive
-  means "no mixture data used", not "as accurate as a fit"; the fitted
-  gamma-phi route stays the design tool, the predictive EoS is the
-  screen for systems with NO data to fit.
+  The two routes do NOT agree on this pair: the water K agrees within
+  3 %, the ethanol K is 3.4 times the fit's, and the predictive route
+  vaporises 0.65 of the feed against the fit's 0.45.  From PURE
+  parameters alone, association predicts the water side of a
+  hydrogen-bonded pair but not the ethanol in a water-rich liquid.
+  Predictive means "no mixture data used", not "as accurate as a fit";
+  the fitted gamma-phi route stays the design tool, the predictive EoS
+  is the screen for systems with NO data to fit.
 
   This case is ALSO the witness that catches a curation error the pure
   witnesses cannot: with water mis-curated as 4C (the same eps/kappa,

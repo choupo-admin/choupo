@@ -1,7 +1,7 @@
 # Capabilities: Pharmaceutical (oral solid dose) plant and batch manufacture
 
-A section of the capability index (`docs/ai/capabilities.md`, served at
-https://www.choupo.org/llm/capabilities.md), which explains the four answers
+A section of the capability index ([`docs/ai/capabilities.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilities.md), served at
+https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilities.md), which explains the four answers
 (Computes, Balances only, Checks, Missing) and the typed names (`unit:`, `op:`,
 `pass:`, `key:`, `pack:` ...).  Look a concept up; do not read end to end.
 
@@ -201,7 +201,7 @@ batch plan, sizing, clean utilities, costing and economics on top
   speciated; }`: ONE product salt crystallised from a liquor of several
   salts (common ion and the multi-ion Pitzer mixing terms), the saturation
   index of every other admitted solid published, a second solid past its
-  saturation refused by name (`docs/ai/unit-ops.md`, Theory Guide
+  saturation refused by name ([`docs/ai/unit-ops.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/unit-ops.md), Theory Guide
   `sec:cryst-speciated`).  Missing there: two salts crystallising in one
   unit, a population balance on this route, a mixed solvent, a hydrate
   product.

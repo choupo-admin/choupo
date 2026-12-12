@@ -2,11 +2,11 @@
 
 budget: 1400 words (~2240 tokens)
 
-Read after the brief (`docs/ai/brief.md`). Three binaries, chosen by `application` in `system/controlDict`, each its own problem class; the brief's steady `units (...)` grammar still applies but the unit TYPES differ. Fuller keys: `docs/ai/unit-ops.md` sections "batchReactor", "Recipe events", "choupoCtrl / choupoSemiContinuous", "Controllers".
+Companion to the brief (`docs/ai/brief.md`). Three binaries, chosen by `application` in `system/controlDict`, each its own problem class; the brief's steady `units (...)` grammar still applies but the unit TYPES differ. Fuller keys: `docs/ai/unit-ops.md` sections "batchReactor", "Recipe events", "choupoCtrl / choupoSemiContinuous", "Controllers".
 
 ## 1. Which binary
 
-| You have | `application` | Units |
+| Given | `application` | Units |
 |---|---|---|
 | a closed vessel or a campaign: react, then distil, crystallise, dry, adsorb, diafilter | `choupoBatch` | `batchReactor`, `batchStill`, `batchAccumulator`, `batchCrystalliser`, `batchAdsorber`, `fixedBedAdsorber`, `batchDiafilter`, `batchDryer`, `batchElectrodialysis`; a timed `recipe` |
 | a continuous plant watched through a start-up, a step, feed-and-bleed: NO controller | `choupoSemiContinuous` | `dynamicCSTR`, `dynamicTank`, `quasiSteady` (wraps any steady unit) |
@@ -104,7 +104,7 @@ Controller types: `PID` (clamping anti-windup), `Schedule` (piecewise constant),
 - Direct-acting PID with `error = setpoint - measurement`: a level-to-outflow loop needs NEGATIVE gains.
 - The holdup file must exist for every dynamic or batch unit, with `equipment` equal to the type.
 - `endTime` should span about 5 to 9 time constants; `deltaT` small enough for RK4 on the fastest one (a stiff mechanism needs a stiff integrator, not a smaller `deltaT`).
-- Do not put a `recipe` under `choupoCtrl`, nor `controllers` under `choupoSemiContinuous`.
+- A `recipe` under `choupoCtrl`, or `controllers` under `choupoSemiContinuous`, is refused.
 - The first law across a `quasiSteady` unit is not claimed (the ledger says so); `dynamicTank`, `dynamicCSTR` and `batchReactor` claim mass and energy.
 - Guides: Theory Guide `ch:batch-adiabatic`, `sec:batch-gas-constp`, `sec:batch-analytic-jacobian`; Tutorials Guide `docs/tutorialsGuide-batch.tex`, `docs/tutorialsGuide-ctrl.tex`, `docs/tutorialsGuide-unsteady.tex`.
 

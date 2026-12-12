@@ -34,6 +34,8 @@ def _md(sub):
 def student_files():
     """-> [(group, docs/ai-relative source, one-line role)], in the order to read them."""
     out = [("Start (read first, enough to talk)", START_HERE, "the route, the five steps, the rules")]
+    out += [("Task already named? One file per domain (contract, pack, keys, a case that runs)", "bundles/" + n,
+             "bundle") for n in _md("bundles")]
     out.append(("Design a process (read whole before writing the first file)", "brief.md",
                 "the contract of a case and the index of packs"))
     out.append(("Does Choupo do X? (the index, then one section file)", "capabilities.md",
