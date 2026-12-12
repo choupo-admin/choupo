@@ -1503,6 +1503,28 @@ def main(argv):
                     "--git-common-dir")).parent
     label, br_sha, base_sha, slug = resolve_refs(repo, o["branch"], o["base"])
 
+    #  ONE INTEGRATION AT A TIME (2026-12-12): every branch is integrated in
+    #  the one shared worktree (.claude/worktrees/integ), so a second run
+    #  resets the first one's tree mid-validation -- it happened, and the
+    #  first run's verdict was about a tree that no longer existed.  A real
+    #  run takes an exclusive lock and a second one refuses, naming the
+    #  holder; --plan only reads and needs no lock.
+    if not o["plan"]:
+        import fcntl
+        lock_path = repo / ".git" / "integrate.lock"
+        lock_fh = open(lock_path, "a+")
+        try:
+            fcntl.flock(lock_fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            lock_fh.seek(0)
+            holder = lock_fh.read().strip() or "another bin/integrate"
+            say(f"REFUSED: an integration is already running ({holder}); "
+                "integrations into main run one at a time.  Wait for it to finish.")
+            return 4
+        lock_fh.seek(0); lock_fh.truncate()
+        lock_fh.write(f"pid {os.getpid()}, {o['branch']}\n"); lock_fh.flush()
+        globals()["_INTEGRATE_LOCK"] = lock_fh   # held until the process exits
+
     if o["plan"]:
         mb = git(repo, "merge-base", base_sha, br_sha)
         files = (git(repo, "diff", "--name-only", mb, br_sha) or "").split()
