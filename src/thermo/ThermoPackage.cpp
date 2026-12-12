@@ -2147,6 +2147,13 @@ bool ThermoPackage::onAqueousSpeciesLeg(std::size_t i) const
     if (!electrolyte::ionAqReference({ { st.species.key, 1.0 } }, hf, cp))
         return false;
     L.on = true; L.hf = hf; L.cp = cp; L.species = st.species.key;
+    //  A species record with hfAq and NO cpAq (Mg, Ca, SO4, HCO3 in the
+    //  catalogue today) is read by ionAqReference as cpAq = 0: h = hfAq at
+    //  every T.  Kept (the datum and the balance still close), never silent:
+    //  aqueousSpeciesLeg announces it the first time it prices away from
+    //  298.15 K, where the missing term would have acted (C661 A2b).
+    const DictPtr rec = electrolyte::findIon(L.species);
+    L.cpMissing = !(rec && rec->found("cpAq"));
     return true;
 }
 
@@ -2154,6 +2161,18 @@ scalar ThermoPackage::aqueousSpeciesLeg(std::size_t i, scalar T) const
 {
     onAqueousSpeciesLeg(i);
     const SpeciesLeg& L = speciesLegs_.at(i);
+    if (L.cpMissing && std::abs(T - 298.15) > 1.0e-9)
+    {
+        const std::string locus = "component '" + components_[i].name() + "'";
+        const std::string msg = "aqueous species '" + L.species + "' has hfAq"
+            " but no cpAq: its enthalpy is priced h = hfAq at every T (cpAq"
+            " taken as 0), so its own sensible heat is missing from the"
+            " stream's; curate cpAq in species/" + L.species + ".dat";
+        if (AdvisoryLog::instance().addAnnouncedOnce(
+                "aqueousSpeciesNoCp:" + L.species, "thermo", "warning",
+                locus, msg))
+            std::cerr << "[thermo] " << locus << ": " << msg << "\n";
+    }
     return L.hf + L.cp * (T - 298.15);
 }
 

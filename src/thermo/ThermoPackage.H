@@ -1325,7 +1325,7 @@ private:
     //  ion, or a neutral aqueous master such as H3BO3) cannot be a crystal:
     //  priced h = hfAq + cpAq (T - 298.15 K) of its own species record.
     //  Resolved lazily, once per component.  See speciesMasterLeg.
-    struct SpeciesLeg { bool resolved = false, on = false;
+    struct SpeciesLeg { bool resolved = false, on = false, cpMissing = false;
                         scalar hf = 0.0, cp = 0.0; std::string species; };
     mutable std::vector<SpeciesLeg> speciesLegs_;
 public:
