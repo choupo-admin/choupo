@@ -4384,6 +4384,57 @@
         }
       ]
     },
+    "laval-nozzle": {
+      "references": [
+        {
+          "text": "Anderson, J. D. (2002). Modern Compressible Flow: With Historical Perspective, 3rd ed. McGraw-Hill. ISBN 978-0-07-242443-0.",
+          "note": "A standard text for one-dimensional isentropic flow, the area-velocity relation, the normal shock and the converging-diverging nozzle at a back pressure.  No chapter or page was read for this page: its relations are derived on the page and its numbers are checked against the closed forms of the perfect gas, not against the book.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 9780072424430 (openlibrary.org/isbn/9780072424430.json, fetched 2026-12-12, C667): title \"Modern Compressible Flow\", subtitle \"With Historical Perspective\", publisher McGraw-Hill Science/Engineering/Math, July 19, 2002, 776 pages.  The record is of the work; no chapter or page is claimed",
+            "date": "2026-12-12"
+          }
+        },
+        {
+          "text": "Shapiro, A. H. (1953). The Dynamics and Thermodynamics of Compressible Fluid Flow, Volume 1. Ronald Press (the catalogue record is of the Wiley issue, ISBN 978-0-471-06691-0).",
+          "note": "The classical treatise on one-dimensional compressible flow.  Not read for this page; named as where the subject is treated in full.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 9780471066910 (openlibrary.org/isbn/9780471066910.json, fetched 2026-12-12, C667): title \"Volume 1, The Dynamics and Thermodynamics of Compressible Fluid Flow\", publisher Wiley, May 1, 1953, 672 pages.  The record is of the work; no chapter or page is claimed",
+            "date": "2026-12-12"
+          }
+        },
+        {
+          "text": "Keenan, J. H.; Neumann, E. P.; Lustwerk, F. (1950). An Investigation of Ejector Design by Analysis and Experiment. Journal of Applied Mechanics 17(3), 299–309.",
+          "doi": "10.1115/1.4010131",
+          "note": "The origin of the one-dimensional ejector analyses with constant-pressure and constant-area mixing.  The paper was not read: the page's model is its own statement of constant-pressure mixing with three assumed efficiencies, and no number of the paper is reproduced.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1115/1.4010131 (fetched 2026-12-12, C667): title, the three authors, Journal of Applied Mechanics, volume 17, issue 3, pages 299-309 and year 1950 matched",
+            "date": "2026-12-12"
+          }
+        },
+        {
+          "text": "Huang, B. J.; Chang, J. M.; Wang, C. P.; Petrenko, V. A. (1999). A 1-D analysis of ejector performance. International Journal of Refrigeration 22(5), 354–364.",
+          "doi": "10.1016/S0140-7007(99)00004-3",
+          "note": "A one-dimensional analysis of the ejector at its critical (double-choking) mode, the regime in which the entrainment does not depend on the discharge pressure.  The paper was not read and its model is not the page's; it is named as the place where the plateau and the critical discharge pressure are analysed.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/S0140-7007(99)00004-3 (fetched 2026-12-12, C667): title, the four authors, International Journal of Refrigeration, volume 22, issue 5, pages 354-364 and year 1999 matched",
+            "date": "2026-12-12"
+          }
+        },
+        {
+          "text": "Power, R. B. (1994). Steam Jet Ejectors for the Process Industries. McGraw-Hill. ISBN 978-0-07-050618-3.",
+          "note": "The practitioner's book on specifying, operating and troubleshooting steam ejectors.  Not read for this page: the practical notes are stated from the physics of the chapter (the choked motive nozzle, the critical discharge pressure, the vapour pressure of the cooling water) and carry no number of the book.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 9780070506183 (openlibrary.org/isbn/9780070506183.json, fetched 2026-12-12, C667): title \"Steam jet ejectors for the process industries\", by-statement \"Robert B. Power.\", publisher McGraw-Hill, 1994, 498 pages.  The record is of the work; no chapter or page is claimed",
+            "date": "2026-12-12"
+          }
+        }
+      ]
+    },
     "flash-operating-line": {
       "references": [
         {

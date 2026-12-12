@@ -35629,6 +35629,140 @@ outlet pressures, the isothermal Mach numbers and $L_{\max}$ are on the screen;
 lengthen the line toward $L_{\max}$ and watch the shortcut fail.
 \end{tutoriallink}
 
+\subsection{Compressible flow in a nozzle and the steam ejector}\label{sec:laval-nozzle}
+
+\paragraph{What computes this.}
+The engine has \emph{no} nozzle unit and \emph{no} ejector.  The relations of this
+section are evaluated by the EduTool page ``Compressible flow in a nozzle and the
+steam ejector'' (\code{tool=laval-nozzle}, \file{gui/src/ui/methods/lavalNozzle.ts}),
+which marks them as the page's arithmetic.  The engine's part is one property: the
+ideal-gas heat capacity $C_p^{\mathrm{ig}}(T)$ of the gas from the catalogue records
+(\code{propertyPoint} and \code{propertyScan1D}), from which the heat-capacity ratio
+is taken with the engine's own definition
+\begin{equation}
+k = \frac{C_p^{\mathrm{ig}}}{C_p^{\mathrm{ig}} - R}. \label{eq:laval-k}
+\end{equation}
+The page holds $k$ constant along the flow at its value at the stagnation
+temperature (a perfect gas).  The section is written with $k$ and $\mathrm{Ma}$, as
+\S\ref{sec:pipe-gasline}; friction in a pipe of constant area, the other way a gas
+reaches the speed of sound, is treated there.
+
+\paragraph{Three balances.}
+For steady, one-dimensional flow with no heat and no shaft work the stagnation
+enthalpy is conserved; the mass flow is the same at every section; and a weak
+pressure disturbance travels at the speed of sound:
+\begin{equation}
+h_0 = h + \frac{V^2}{2}, \qquad \dot m = \rho\,V\,A, \qquad
+a^2 = \left(\frac{\partial p}{\partial\rho}\right)_{s} = \frac{k\,R\,T}{M}, \qquad
+\mathrm{Ma} = \frac{V}{a}. \label{eq:laval-three}
+\end{equation}
+The last equality is for a perfect gas of molar mass $M$.
+
+\paragraph{The area--velocity relation.}
+Differentiate the logarithm of the mass flow,
+$\mathrm{d}\rho/\rho + \mathrm{d}V/V + \mathrm{d}A/A = 0$, and the energy balance,
+$\mathrm{d}h + V\,\mathrm{d}V = 0$.  Without friction or heat the entropy is constant,
+so $T\,\mathrm{d}s = \mathrm{d}h - \mathrm{d}p/\rho = 0$ and
+$\mathrm{d}p/\rho = -V\,\mathrm{d}V$.  At constant entropy
+$\mathrm{d}p = a^2\,\mathrm{d}\rho$, hence
+$\mathrm{d}\rho/\rho = -V\,\mathrm{d}V/a^2 = -\mathrm{Ma}^2\,\mathrm{d}V/V$, and the
+mass balance becomes
+\begin{equation}
+\frac{\mathrm{d}A}{A} = \left(\mathrm{Ma}^2 - 1\right)\frac{\mathrm{d}V}{V}. \label{eq:laval-area-velocity}
+\end{equation}
+Below $\mathrm{Ma}=1$ a gas accelerates where the area falls; above it, where the
+area rises; $\mathrm{Ma}=1$ is reached only where $\mathrm{d}A=0$, at a throat.
+No property of the perfect gas was used: (\ref{eq:laval-area-velocity}) holds for
+any fluid with its own speed of sound.
+
+\paragraph{Isentropic flow of a perfect gas and the choked throat.}
+With $h = c_p T$ and $c_p = kR/[(k-1)M]$,
+\begin{equation}
+\frac{T_0}{T} = 1 + \frac{k-1}{2}\,\mathrm{Ma}^2, \qquad
+\frac{p_0}{p} = \left(\frac{T_0}{T}\right)^{k/(k-1)}, \qquad
+\frac{A}{A^{*}} = \frac{1}{\mathrm{Ma}}\left[\frac{2}{k+1}\left(1 + \frac{k-1}{2}\,\mathrm{Ma}^2\right)\right]^{\frac{k+1}{2(k-1)}},
+\label{eq:laval-isentropic}
+\end{equation}
+where $A^{*}$ is the area at which $\mathrm{Ma}=1$.  A sonic throat is at the
+critical pressure and passes the choked mass flow
+\begin{equation}
+\frac{p^{*}}{p_0} = \left(\frac{2}{k+1}\right)^{k/(k-1)}, \qquad
+\dot m = A^{*}\,p_0\,\sqrt{\frac{k\,M}{R\,T_0}}\left(\frac{2}{k+1}\right)^{\frac{k+1}{2(k-1)}},
+\label{eq:laval-choked}
+\end{equation}
+which depends on the upstream state and the throat alone.  Check values for
+$k=1.4$ at $\mathrm{Ma}=2$: $T_0/T = 1.8$, $p_0/p = 7.824$, $A/A^{*} = 1.6875$;
+$p^{*}/p_0 = 0.5283$.
+
+\paragraph{Normal shock.}
+Mass, momentum and energy across a normal shock in a perfect gas give
+\begin{equation}
+\mathrm{Ma}_2^2 = \frac{1 + \frac{k-1}{2}\mathrm{Ma}_1^2}{k\,\mathrm{Ma}_1^2 - \frac{k-1}{2}}, \qquad
+\frac{p_2}{p_1} = 1 + \frac{2k}{k+1}\left(\mathrm{Ma}_1^2 - 1\right), \qquad
+\frac{\rho_2}{\rho_1} = \frac{(k+1)\,\mathrm{Ma}_1^2}{(k-1)\,\mathrm{Ma}_1^2 + 2},
+\label{eq:laval-shock}
+\end{equation}
+with $T_0$ unchanged and
+$p_{02}/p_{01} = (\rho_2/\rho_1)^{k/(k-1)}\,(p_1/p_2)^{1/(k-1)} < 1$.
+Check values for $k=1.4$, $\mathrm{Ma}_1=2$: $\mathrm{Ma}_2 = 0.5774$,
+$p_2/p_1 = 4.5$, $p_{02}/p_{01} = 0.7209$.
+
+\paragraph{The converging--diverging nozzle at a back pressure.}
+Let $\mathrm{Ma}_e^{-}$ and $\mathrm{Ma}_e^{+}$ be the subsonic and supersonic roots of
+(\ref{eq:laval-isentropic}) at the exit area ratio $A_e/A^{*}$.  Three back
+pressures follow: $p_{b1} = p(\mathrm{Ma}_e^{-})$, at which the throat becomes sonic;
+$p_{b3} = p(\mathrm{Ma}_e^{+})$, the design condition; and
+$p_{b2} = p_{b3}\,(p_2/p_1)(\mathrm{Ma}_e^{+})$, which holds a normal shock at the exit
+plane.  For $p_b > p_{b1}$ the flow is subsonic throughout and the mass flow is
+$\dot m_{\mathrm{choked}}\,(A_e/A^{*})/(A/A^{*})(\mathrm{Ma}_e)$ with $\mathrm{Ma}_e$
+from $p_b/p_0$.  For $p_{b2} < p_b < p_{b1}$ a normal shock stands in the diverging
+part at the area $A_s$ for which the exit pressure equals $p_b$: behind it the
+sonic area is $A^{*}\,p_{01}/p_{02}$, and the page finds $A_s$ by bisection.  For
+$p_{b3} < p_b < p_{b2}$ the nozzle flows full and the jet is over-expanded; for
+$p_b < p_{b3}$ it is under-expanded.  The jets outside the nozzle and the
+separation of a real diverging section are not computed.
+
+\paragraph{The ejector: a one-dimensional model.}
+The page's model takes one perfect gas on both sides, the suction gas at rest and
+mixing at the suction pressure $P_s$, with efficiencies $\eta_n$ (motive nozzle),
+$\eta_x$ (mixing, on the momentum) and $\eta_d$ (diffuser), all assumed.  With
+$\omega$ the entrainment ratio (suction mass flow over motive mass flow),
+\begin{equation}
+V_m = \sqrt{2\,\eta_n\,c_p\,T_m\left[1 - \left(\frac{P_s}{P_m}\right)^{(k-1)/k}\right]}, \quad
+V_x = \frac{\sqrt{\eta_x}\,V_m}{1+\omega}, \quad
+T_x = \frac{T_m + \omega\,T_s}{1+\omega} - \frac{V_x^2}{2\,c_p}, \quad
+\frac{P_d}{P_s} = \left(1 + \frac{\eta_d\,V_x^2}{2\,c_p\,T_x}\right)^{k/(k-1)}.
+\label{eq:laval-ejector}
+\end{equation}
+The compression ratio $P_d/P_s$ falls as $\omega$ rises; the page solves
+(\ref{eq:laval-ejector}) for $\omega$ by bisection.  A stage built for a design
+compression ratio is drawn with a constant $\omega$ up to that discharge pressure
+(the critical discharge pressure: both streams are choked and the discharge is not
+felt at the suction) and, beyond it, with the $\omega$ of (\ref{eq:laval-ejector})
+down to zero.  For $N$ stages in series the motive steam of a stage is its load over
+its $\omega$; with a condenser after each stage every stage draws the original
+(non-condensable) load, and without it a stage also draws the steam of the stages
+before it.  The dry vacuum pump it is compared with is charged the adiabatic work
+$\dot m_s\,c_p\,T_s\,[(P_d/P_s)^{(k-1)/k} - 1]/\eta_p$.
+
+\paragraph{Validity, and what this is checked against.}
+A perfect gas with one $k$; frictionless, adiabatic, one-dimensional flow; a shock
+of no thickness.  Steam is treated as an ideal gas and its condensation in the
+motive nozzle is not computed.  The ejector model has three assumed efficiencies and
+no air-equivalent correction for the molar mass and temperature of the load: it gives
+directions, and a real ejector is specified on its maker's tested curve.  The evidence
+is internal (\file{gui/tests/lavalNozzle.test.ts}): the check values above, which are
+exact consequences of (\ref{eq:laval-isentropic}) and (\ref{eq:laval-shock}) and are
+the values of the standard tables; conservation of mass and of stagnation temperature
+along every nozzle profile, through the shock; and the energy and round-trip
+identities of the ejector model.  \emph{No measurement and no primary source page was
+read}: the texts the page lists (a compressible-flow textbook, the classical treatise,
+two papers on one-dimensional ejector analysis and a practitioner's book on steam
+ejectors) are bibliographic records, verified as records only.  Found while
+recording the engine's heat capacities: the catalogue's ideal-gas polynomial of
+nitrogen and oxygen turns down between 1200 and 1500\,K (air: 33.48 then
+31.52\,J\,mol$^{-1}$\,K$^{-1}$), which is not physical; the page stops at 1200\,K.
+
 \subsection{A valve in its line: authority, the installed flow and the gain}\label{sec:control-valve}
 
 \emph{Why does a correctly sized control valve still control badly?}  Because

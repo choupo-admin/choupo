@@ -91,6 +91,7 @@ export type MethodToolId =
   | "control-valve" | "compressor-choice" | "calculated-to-bought"
   | "filter-press-cycle"
   | "gas-line"
+  | "laval-nozzle"
   | "how-many-phases"
   | "two-roots";
 
@@ -417,11 +418,12 @@ export const METHOD_FAMILIES: readonly MethodPath[] = [
     //  characteristic and the authority has been read (its lesson cites none).
     id: "pressure-and-flow",
     title: "Pressure and flow",
-    intro: "The pump in its system, compressible flow in a gas line, the control valve in its line, the letdown of a large pressure, the compression of a gas and the selection of a compressor.",
+    intro: "The pump in its system, compressible flow in a gas line, the nozzle and the steam ejector, the control valve in its line, the letdown of a large pressure, the compression of a gas and the selection of a compressor.",
     // A handbook's order (C535 rollout, 2026-12-06): liquid flow, gas flow, the valve in the line, the letdown, then the machines.
     steps: [
       { tool: "pump-system", label: "Pump", why: "System curve, pump characteristic, operating point, NPSH, and control by throttling or speed." },
       { tool: "gas-line", label: "Gas line", why: "Pressure drop of a gas line when the density changes along it, and the choking limit." },
+      { tool: "laval-nozzle", label: "Nozzle and ejector", why: "The area-velocity relation, the Laval nozzle at a back pressure, and the steam ejector of a vacuum column." },
       { tool: "control-valve", label: "Valve", why: "The valve shares the pump's pressure rise with the line: authority, installed characteristic, gain, choking." },
       { tool: "letdown", label: "Letdown", why: "Isenthalpic expansion across a valve: flashing, Joule-Thomson cooling, choked flow, cavitation, energy recovery." },
       { tool: "compression", label: "Compression", why: "Work, head and discharge temperature of a gas compressor; sections and intercooling." },
@@ -2363,6 +2365,20 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "assumption"],
     teaches: "Compressible flow of a gas in a pipe of constant area: the isothermal equation as the engine's pipe evaluates it, the Darcy friction factor at a Reynolds number that is the same at every section, the mean-density (incompressible) formula and its error, the isothermal Mach number, the choking pressure and the longest line a flow can use, and the adiabatic line of a perfect gas beside it (the page's arithmetic; the engine's line is isothermal).  Two controls (flow and length); numbers equal to the recorded run of pipe09_isothermal_gas_line at the case's own flow and length.",
     theory: "sec:pipe-gasline",
+  },
+  //  COMMISSIONED 2026-12-09 (BACKLOG C667, Vítor: "nunca percebi nada disso"): the
+  //  nozzle and the ejector, in the order he set (three ideas, the derivation, worked
+  //  examples, problems on paper, then the interactive part and the practical notes).
+  //  The engine has no nozzle unit and no ejector: it supplies the ideal-gas heat
+  //  capacity of the gas (a live propertyScan1D, a recorded propertyPoint as fallback),
+  //  and every flow relation is the page's arithmetic (lavalNozzle.ts).
+  {
+    id: "laval-nozzle", level: "core", blurb: "Area-velocity relation, the Laval nozzle at a back pressure, the steam ejector.",
+    label: "Compressible flow in a nozzle and the steam ejector",
+    discipline: "Hydraulics & control", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "Compressible flow of a gas through a passage of varying area: the stagnation enthalpy, the continuity equation and the speed of sound, the area-velocity relation derived line by line, isentropic flow of a perfect gas and the choked throat, the normal shock, the converging-diverging nozzle at a varying back pressure (subsonic throughout, choked, a normal shock inside the diverging part, over- and under-expanded jets), the steam ejector on a one-dimensional model with constant-pressure mixing (entrainment ratio, critical discharge pressure), staged ejectors with and without condensers against a dry vacuum pump, and practical notes.  The heat-capacity ratio of air, steam and a flue gas is the engine's (its ideal-gas heat capacity); every flow relation is the page's arithmetic, since neither a nozzle nor an ejector is a unit of the engine.",
+    theory: "sec:laval-nozzle",
   },
   //  COMMISSIONED 2026-11-25 (SESSIONS.md, the how-many-phases EduTool): at
   //  fixed T and P equilibrium is the GLOBAL minimum of G; equal fugacities are

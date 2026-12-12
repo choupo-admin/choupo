@@ -2453,8 +2453,8 @@ A handbook chapter with a live engine on the batch still.  The opening paragraph
 Weak-electrolyte equilibria and the reactive stage of a stripper, written as a handbook chapter with a live engine on the eight-stage column \code{steady/distillation/stripper02\_sour\_water\_h2s} (ammonia, carbon dioxide and hydrogen sulfide in water, Davies activity coefficients, ideal-gas vapour). The opening paragraph is the summary; the figure, the pH of every stage, and its control, the reflux ratio (0.3 to 1.0), come next, each change re-running the engine. Sections, each titled by its quantity: the dissociation of $\mathrm{H_2S(aq)}$ with $K_1(T)$ from the record by van't Hoff's relation; the speciation equations (mass action, master balances, electroneutrality) solved by Newton inside every stage; the effective K-value of a reactive stage, $K_i = y_i/x_i$ or $p_i^{\mathrm{eq}}/(P x_i)$; the pH profile, $\mathrm{pH} = -\log_{10}(\gamma_\mathrm{H} m_\mathrm{H})$; and the anchors of the numbers (the chemistry reproduces Edwards et al., AIChE J. 24(6):966--976, 1978, Tables 7 and 8, as verification of a transcription and not validation against measurements). Five worked examples: the apparent dissociation exponent against the record's, the charge balance, the effective ratios, the profile with the stored result of the case beside it, and the reflux sweep. The limits state the declared volatile list (H2S is not volatile in the case), the equilibrium stages and the declared feed state. Every number carries its origin mark.
 
 \subsection*{The Pressure and flow family \quad(\code{family=pressure-and-flow})}
-Pressure and flow is read as one family of six chapters, in a handbook's order: \emph{Pump} (\code{pump-system}), \emph{Gas line}
-(\code{gas-line}), \emph{Valve} (\code{control-valve}), \emph{Letdown} (\code{letdown}), \emph{Compression} (\code{compression}) and
+Pressure and flow is read as one family of seven chapters, in a handbook's order: \emph{Pump} (\code{pump-system}), \emph{Gas line}
+(\code{gas-line}), \emph{Nozzle and ejector} (\code{laval-nozzle}), \emph{Valve} (\code{control-valve}), \emph{Letdown} (\code{letdown}), \emph{Compression} (\code{compression}) and
 \emph{Selection} (\code{compressor-choice}); the order is a suggestion, not a lock.  Since 2026-12-06 they are handbook chapters with a
 live engine (\file{docs/design/c535-handbook-chapter.md}): the opening paragraph is the summary, the figure and its controls follow at
 once, one section per quantity or method titled by it, worked examples where the quantity is defined, optional problems last, and nothing
@@ -2593,6 +2593,32 @@ equation and to the mass and energy balances.  The page does not run the engine 
 chapter of Coulson and Richardson, Vol.~1 (catalogue record only; the chapter was not read for the page).
 Theory: Section~\ref{sec:pipe-gasline}.
 \declaredanchor{sec:pipe-gasline}
+
+\subsection*{Compressible flow in a nozzle and the steam ejector \quad(\code{tool=laval-nozzle})}\label{sec:edu-laval-nozzle}
+Compressible flow through a passage of varying area, for a reader who has never followed it (C667), in a fixed order.  First the
+three ideas, each with a labelled schematic: energy ($h_0 = h + V^2/2$), mass ($\dot m = \rho V A$) and sound ($\mathrm{Ma} = V/a$,
+with the speed of sound derived from a weak pressure pulse).  Then the area--velocity relation
+$\mathrm{d}A/A = (\mathrm{Ma}^2 - 1)\,\mathrm{d}V/V$, derived in seven lines with none left out; isentropic flow of a perfect gas
+and the choked throat; the normal shock.  Then three examples worked by hand (air expanded to Mach 2, the flue gas of methane with
+its own heat-capacity ratio, a normal shock), and five problems on new states to be solved on paper, each with its worked solution
+behind a fold and the usual place where it goes wrong.  Only then the interactive part: the converging-diverging nozzle with its
+back pressure varied (subsonic throughout, choked, a normal shock inside the diverging part, the over- and under-expanded jets),
+with the pressure along the nozzle between its two isentropic limits, the velocity and the speed of sound crossing at the throat,
+and the Mach number; the steam ejector of a vacuum column on a one-dimensional model with constant-pressure mixing (entrainment
+ratio, the plateau and the critical discharge pressure of a built stage, the design entrainment against the compression ratio);
+staged ejectors with and without condensers against a dry vacuum pump (steam, electricity, yearly cost, condensate); and the
+practical notes (the choked orifice as a meter, an ejector's constant steam consumption, the break and its hysteresis, wet steam,
+the cooling-water limit of a condenser, control by bleed, barometric legs).  \emph{What is the engine's:} the ideal-gas heat
+capacity of air, steam and the flue gas against temperature, a live \code{propertyScan1D} in the browser with a recorded
+\code{propertyPoint} run as the fallback, from which the heat-capacity ratio $k = C_p^{\mathrm{ig}}/(C_p^{\mathrm{ig}} - R)$ is
+taken at the stagnation temperature.  \emph{What is the page's:} every flow relation; the engine has neither a nozzle unit nor an
+ejector, and the page says so on each card.  The ejector's three efficiencies, the prices and the pump's efficiency are inputs.
+The test holds the relations to the tabulated values of $k = 1.4$ ($A/A^{*} = 1.6875$ and $p_0/p = 7.824$ at Mach 2; behind a
+normal shock at Mach 2, $\mathrm{Ma}_2 = 0.5774$ and $p_2/p_1 = 4.5$), and mass and stagnation temperature to conservation along
+every profile, through the shock.  A four-question check closes the page because the suite requires one of every live tool; the
+problems on paper are the chapter's exercises.  References: catalogue and Crossref records only; no source page was read.
+Theory: Section~\ref{sec:laval-nozzle}.
+\declaredanchor{sec:laval-nozzle}
 
 \subsection*{Gas compression \quad(\code{tool=compression})}\label{sec:edu-compression}
 The work, head and discharge temperature of a gas compressor and the division of a pressure ratio into intercooled sections, written

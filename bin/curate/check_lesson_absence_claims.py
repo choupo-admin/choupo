@@ -152,6 +152,14 @@ CLAIMS = [
      "adiabatic and Joule-Thomson effects in the engine's gas line (a quotation of the engine's own result block)",
      [("present", "src/unitOperations/hydraulics/Pipe.cpp",
        r"adiabatic and Joule-Thomson effects are not modelled; Z held at its inlet value")]),
+    (M + "LavalNozzleTool.tsx", "the engine has no nozzle unit",
+     "a converging-diverging (Laval) nozzle unit in the engine (C667: the page's nozzle is its own arithmetic)",
+     [("absent", "src/**/*.cpp", r"[Ll]aval|[Cc]onverging-diverging"),
+      ("absent", "src/**/*.H", r"[Ll]aval|[Cc]onverging-diverging")]),
+    (M + "LavalNozzleTool.tsx", "The engine has no ejector",
+     "an ejector unit in the engine (C667: the page's ejector is a one-dimensional model of its own)",
+     [("absent", "src/**/*.cpp", r"[Ee]jector"),
+      ("absent", "src/**/*.H", r"[Ee]jector")]),
 ]
 
 #  file, needle, why it is false today (the work list of the lesson's fixer)
