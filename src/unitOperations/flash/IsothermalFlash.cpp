@@ -3682,6 +3682,12 @@ IsothermalFlash::solveSearch(const FlashInput&    in,
         if (opts.verbosity >= 1)
             std::cout << "\n  [flash] " << msg.str() << ".\n";
     }
+    else if (!phaseTrivial && opts.verbosity >= 3 && newtonIters > 0)
+        std::cout << "\nComposition outer loop (gamma/K refresh) converged by the Newton finish on ln K after "
+                  << (outerIt + 1) << " substitution pass"
+                  << ((outerIt + 1 == 1) ? "" : "es")
+                  << " (last |Δx|2 = " << std::scientific << std::setprecision(3)
+                  << compDelta << "); equilibrium residual " << eqResidual << ".\n";
     else if (!phaseTrivial && opts.verbosity >= 3)
         std::cout << "\nComposition outer loop (gamma/K refresh) converged after " << (outerIt + 1)
                   << " composition iteration"

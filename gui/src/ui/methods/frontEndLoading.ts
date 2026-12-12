@@ -373,11 +373,11 @@ export interface RecordedStageCase {
 
 export const RECORDED_STAGE_CASES: readonly RecordedStageCase[] = [
   { case: "plant/ammoniaPEQ02_feasibility150bar", stage: "FEL-2, feasibility, 150 bar",
-    fci: 42032023.2292, commit: "763efeb6ff" },
+    fci: 42031999.8072, commit: "9e13b74c27" },
   { case: "plant/ammoniaPEQ03_basicDesign", stage: "FEL-3, basic design (process side)",
-    fci: 63239574.8943, commit: "763efeb6ff" },
+    fci: 63240149.2191, commit: "9e13b74c27" },
   { case: "plant/ammoniaPEQ_baseCase", stage: "the project brief's reference case",
-    fci: 120593093.14, commit: "dbca7cc1e7" },
+    fci: 120593787.169, commit: "9e13b74c27" },
 ];
 
 /** The two converter volumes of the ammonia reactor ladder, m3

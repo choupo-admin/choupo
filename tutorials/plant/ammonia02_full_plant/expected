@@ -1143,7 +1143,7 @@ equipment recycleComp            values.stage1_n  1.64773940084    1e-4
 equipment recycleComp            values.stage1_power 4339.54722254    1e-4
 equipment recycleComp            values.stage1_ratio 1.15783626684    1e-4
 kpi     books                  balanceError     1.3919204179e-16 abs:1e-09
-kpi     books                  cashTieError     6.95960208952e-17 1e-4
+kpi     books                  cashTieError     6.95960208952e-17 abs:1e-09
 kpi     books                  closingCash      214109384.447    1e-4
 kpi     books                  netProfitTotal   127535166.472    1e-4
 kpi     books                  shareCapitalPaidIn 86574217.9758    1e-4

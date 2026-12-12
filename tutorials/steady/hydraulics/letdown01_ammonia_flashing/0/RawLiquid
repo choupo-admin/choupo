@@ -18,10 +18,10 @@
 
 componentMolarFlows
 {
-    N2    3.731311315 kmol/h;
-    H2    9.48650125 kmol/h;
-    NH3    2927.009 kmol/h;
-    Ar    0.1081122194 kmol/h;
+    N2    3.731421861 kmol/h;
+    H2    9.486505485 kmol/h;
+    NH3    2927.009032 kmol/h;
+    Ar    0.108115674 kmol/h;
 }
 
 T               253.15 K;

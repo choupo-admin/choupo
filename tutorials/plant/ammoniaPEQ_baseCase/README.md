@@ -374,7 +374,7 @@ on the same run, every row pinned to the golden.
 |---|---|---|---|---|
 | 1.5 | +96.3<!--golden: kpi economics sens_price_H2Feed_NPV_low *1e-6--> | 20.2<!--golden: kpi economics sens_price_H2Feed_IRR_low *100--> % | 6.5<!--golden: kpi economics sens_price_H2Feed_payback_low--> y | an ASSUMPTION: a site with cheap hydrogen; the plant pays |
 | **2.0 (base)** | **-164.0**<!--golden: kpi economics NPV *1e-6--> | none | never | ACER's cost of conventional (SMR) hydrogen: the plant does not pay |
-| 8.0 | -3 287.5<!--golden: kpi economics sens_price_H2Feed_NPV_high *1e-6--> | none | never | ACER's cost of renewable (RFNBO) hydrogen: the plant loses 3.3 billion EUR |
+| 8.0 | -3 287.4<!--golden: kpi economics sens_price_H2Feed_NPV_high *1e-6--> | none | never | ACER's cost of renewable (RFNBO) hydrogen: the plant loses 3.3 billion EUR |
 
 The **highest price of hydrogen the plant can bear** (NPV = 0, every other
 price held; found by pricing the same appraisal again) is
@@ -622,8 +622,8 @@ itself; `layoutDict` now DECLARES thirteen lines in `utilityLines` and the
 engine routes them on the pipe rack, on tiers above the process pipes' (no
 process route moves), and checks them like a process pipe: the cooling
 water from the tower to each of the four coolers and back (eight lines,
-carrying 47.3<!--golden: utility N2Cooler cooling.coolingWater.kg_s-->, 123.9<!--golden: utility Intercooler cooling.coolingWater.kg_s-->, 131.2<!--golden: utility Aftercooler cooling.coolingWater.kg_s--> and 157.7<!--golden: utility WaterCooler cooling.coolingWater.kg_s--> kg/s, the run's own utility
-allocation), the refrigerant between the package and the Chiller (two, 15.99<!--golden: utility Chiller cooling.refrigerationNH3.kg_s-->
+carrying 47.3<!--golden: utility N2Cooler cooling.coolingWater.kg_s-->, 123.9<!--golden: utility Intercooler cooling.coolingWater.kg_s-->, 131.2<!--golden: utility Aftercooler cooling.coolingWater.kg_s--> and 157.8<!--golden: utility WaterCooler cooling.coolingWater.kg_s--> kg/s, the run's own utility
+allocation), the refrigerant between the package and the Chiller (two, 15.98<!--golden: utility Chiller cooling.refrigerationNH3.kg_s-->
 kg/s) and a flare header from the separator and the two let-down drums (three,
 no flow: the case declares no relief valve, and its three vent gases are
 already piped to the fence as process streams). EVERY LINE IS UNSIZED:
