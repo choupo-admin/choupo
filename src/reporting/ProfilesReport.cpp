@@ -94,6 +94,38 @@ void ProfilesReport::run(const DictPtr& dict, const ReportContext& ctx)
         }
         f.close();
 
+        // Side tables the unit publishes beside its profile (the spiral-wound
+        // module's `scaling.csv`): same layout, one file each.
+        for (const auto& st : prof.sideTables)
+        {
+            std::vector<std::string> sc;
+            if (st.columns.count(st.xAxis)) sc.push_back(st.xAxis);
+            for (const auto& [name, vec] : st.columns)
+            {
+                (void)vec;
+                if (name != st.xAxis) sc.push_back(name);
+            }
+            std::size_t sn = 0;
+            for (const auto& c : sc) sn = std::max(sn, st.columns.at(c).size());
+            std::ofstream sf(dir / (st.name + ".csv"));
+            if (!sf.is_open())
+                throw std::runtime_error(
+                    "profiles: cannot open " + (dir / (st.name + ".csv")).string());
+            for (std::size_t k = 0; k < sc.size(); ++k)
+                sf << (k ? "," : "") << sc[k];
+            sf << "\n";
+            for (std::size_t r = 0; r < sn; ++r)
+            {
+                for (std::size_t k = 0; k < sc.size(); ++k)
+                {
+                    const auto& v = st.columns.at(sc[k]);
+                    sf << (k ? "," : "");
+                    if (r < v.size()) sf << std::setprecision(8) << v[r];
+                }
+                sf << "\n";
+            }
+        }
+
         // Markers (e.g. the column's feed stage), if any.
         if (!prof.markers.empty())
         {

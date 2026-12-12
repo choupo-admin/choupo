@@ -1511,6 +1511,19 @@ scalar h_ch = 0.7e-3, eps = 0.9, mu_feed = 0.0;
     cols["J_w"] = {};
     cols["Q_b"] = {};
     cols["P_b"] = {};
+    //  C661 G: the student's profile along the pressure vessel.  Every column
+    //  is the model's own number at the station, none is a new model:
+    //    NDP_Pa      = J_w / A_w   (the flux law of every transport law, J_w = A_w (dP - dpi))
+    //    dP_trans_Pa = P_b - P_permeate
+    //    dpi_wall_Pa = dP_trans - NDP  (the osmotic pressure difference the wall
+    //                  state sets, wall minus permeate side: what the law solved)
+    //    CP_factor   = sum c_m / sum c_b  (the polarisation of the whole salt)
+    //    TDS_bulk_kg_m3 = sum c_b MW  (the bulk's dissolved solute)
+    cols["dP_trans_Pa"] = {};
+    cols["dpi_wall_Pa"] = {};
+    cols["NDP_Pa"] = {};
+    cols["CP_factor"] = {};
+    cols["TDS_bulk_kg_m3"] = {};
     //  k_film: ONE column when every solute sees the same coefficient (a
     //  constant, or a correlation on one diffusivity -- every case recorded
     //  before 2026-09-15); one column PER SOLUTE when the correlation prices
@@ -1585,6 +1598,22 @@ scalar h_ch = 0.7e-3, eps = 0.9, mu_feed = 0.0;
         cols["Q_b"].push_back(Q_b);
         cols["P_b"].push_back(P_b);
         {
+            const scalar dPt = P_b - P_perm;
+            const scalar ndp = (A_w_eff > 0.0) ? Jw / A_w_eff : 0.0;
+            scalar sumB = 0.0, sumM = 0.0, tds = 0.0;
+            for (std::size_t s = 0; s < Ns; ++s)
+            {
+                sumB += c_b[s];
+                if (st.c_m.size() == Ns) sumM += st.c_m[s];
+                tds  += c_b[s] * MW[soluteIdx[s]];
+            }
+            cols["dP_trans_Pa"].push_back(dPt);
+            cols["NDP_Pa"].push_back(ndp);
+            cols["dpi_wall_Pa"].push_back(dPt - ndp);
+            cols["CP_factor"].push_back(sumB > 0.0 ? sumM / sumB : 1.0);
+            cols["TDS_bulk_kg_m3"].push_back(tds);
+        }
+        {
             const MassTransferContext hyd = hydraulicsAt(Q_b);
             if (perSoluteK)
                 for (std::size_t s = 0; s < Ns; ++s)
@@ -1644,6 +1673,49 @@ scalar h_ch = 0.7e-3, eps = 0.9, mu_feed = 0.0;
     };
     auto sol = transportModel->localFluxes(makeCtx(Q_b));
     recordNode(0, 0.0, sol);
+
+    auto speciateAt = [&](const std::vector<scalar>& conc)
+    {
+        electrolyte::SpeciationInput in;
+        in.solvePH = scalePHsolve;
+        in.pH      = scalePH;
+        in.T       = T_in;
+        for (std::size_t s = 0; s < Ns; ++s)
+            if (conc[s] > 1.0e-30)
+                for (const auto& st : masterOfSolute[s])
+                    //  H and OH: the proton mediators, never a conserved total (C661 C1).
+                    if (st.species.key != "H" && st.species.key != "OH")
+                        in.totals[st.species]
+                        += st.nu * (conc[s] * 1.0e3 / rho);  // kmol/m3 -> mol/kg w
+        return specSolver->solve(in, 0);        // advisories still log
+    };
+
+    //  The feed's own scaling state (row 0 of the `scaling` table): the feed
+    //  bulk, and the wall at the first station.  Diagnostic, as the audit is.
+    struct FeedAudit { scalar I = 0, pH = 0; std::map<std::string, scalar> SIb, SIw;
+                       scalar LSIb = 0, LSIw = 0, SDb = 0, SDw = 0, RSIb = 0, RSIw = 0; };
+    FeedAudit feedAud;
+    if (doScaling && specSolver)
+    {
+        const auto fb = speciateAt(c_b);
+        const auto fw = speciateAt(sol.c_m);
+        feedAud.I = fb.I; feedAud.pH = fb.pH;
+        for (const auto& m : scaleMinerals)
+        {
+            feedAud.SIb[m] = fb.SI.at(m);
+            feedAud.SIw[m] = fw.SI.at(m);
+        }
+        if (doIndices)
+        {
+            const auto ixB = electrolyte::ScalingIndices::compute(
+                fb.pH, c_b[idxCa], c_b[idxHCO3], fb.I, T_in, logK_calcite_T);
+            const auto ixW = electrolyte::ScalingIndices::compute(
+                fw.pH, sol.c_m[idxCa], sol.c_m[idxHCO3], fw.I, T_in, logK_calcite_T);
+            feedAud.LSIb = ixB.LSI; feedAud.LSIw = ixW.LSI;
+            feedAud.SDb = ixB.stiffDavis; feedAud.SDw = ixW.stiffDavis;
+            feedAud.RSIb = ixB.RSI; feedAud.RSIw = ixW.RSI;
+        }
+    }
 
     const scalar Q_feed = Q_b;          // for per-element recovery
     int   globalNode = 0;
@@ -1734,21 +1806,6 @@ scalar h_ch = 0.7e-3, eps = 0.9, mu_feed = 0.0;
         // Diagnostic only -- never feeds back into the march.
         if (doScaling && !dry)
         {
-            auto speciateAt = [&](const std::vector<scalar>& conc)
-            {
-                electrolyte::SpeciationInput in;
-                in.solvePH = scalePHsolve;
-                in.pH      = scalePH;
-                in.T       = T_in;
-                for (std::size_t s = 0; s < Ns; ++s)
-                    if (conc[s] > 1.0e-30)
-                        for (const auto& st : masterOfSolute[s])
-                            //  H and OH: the proton mediators, never a conserved total (C661 C1).
-                            if (st.species.key != "H" && st.species.key != "OH")
-                                in.totals[st.species]
-                                += st.nu * (conc[s] * 1.0e3 / rho);  // kmol/m3 -> mol/kg w
-                return specSolver->solve(in, 0);        // advisories still log
-            };
             const auto rb = speciateAt(c_b);            // bulk concentrate
             const auto rw = speciateAt(sol.c_m);        // membrane wall
             audRecovery.push_back(elemRecovery.back());
@@ -1822,12 +1879,34 @@ scalar h_ch = 0.7e-3, eps = 0.9, mu_feed = 0.0;
     {
         // The unit profile becomes the per-module scaling table (one profile
         // per unit -- this replaces the per-node z-profile, announced).
-        UnitProfile p;
-        p.xAxis = "module";
+        UnitSideTable p;
+        p.name  = "scaling";
+        p.xAxis = "station";
         auto& pc = p.columns;
+        //  station 0 = the feed; station e = the exit of module e (bulk
+        //  concentrate and membrane wall).  C661 G: the table is a SIDE
+        //  table (`scaling.csv`); `profile.csv` stays the axial profile.
+        pc["station"].push_back(0.0);
+        pc["recovery_cum"].push_back(0.0);
+        pc["I_bulk"].push_back(feedAud.I);
+        pc["pH_bulk"].push_back(feedAud.pH);
+        for (const auto& m : scaleMinerals)
+        {
+            pc["SI_" + m + "_bulk"].push_back(feedAud.SIb[m]);
+            pc["SI_" + m + "_wall"].push_back(feedAud.SIw[m]);
+        }
+        if (doIndices)
+        {
+            pc["LSI_bulk"].push_back(feedAud.LSIb);
+            pc["LSI_wall"].push_back(feedAud.LSIw);
+            pc["StiffDavis_bulk"].push_back(feedAud.SDb);
+            pc["StiffDavis_wall"].push_back(feedAud.SDw);
+            pc["RSI_bulk"].push_back(feedAud.RSIb);
+            pc["RSI_wall"].push_back(feedAud.RSIw);
+        }
         for (int e = 0; e < nAudited; ++e)
         {
-            pc["module"].push_back(static_cast<scalar>(e + 1));
+            pc["station"].push_back(static_cast<scalar>(e + 1));
             pc["recovery_cum"].push_back(audRecovery[e]);
             pc["I_bulk"].push_back(audI[e]);
             pc["pH_bulk"].push_back(audPH[e]);
@@ -1846,10 +1925,10 @@ scalar h_ch = 0.7e-3, eps = 0.9, mu_feed = 0.0;
                 pc["RSI_wall"].push_back(audRSIwall[e]);
             }
         }
-        profile_ = std::move(p);
+        profile_->sideTables.push_back(std::move(p));
         if (verbosity >= 2)
-            std::cout << "  [scaling] unit profile = per-module scaling table"
-                         " (replaces the per-node z-profile)\n";
+            std::cout << "  [scaling] per-module scaling table -> scaling.csv"
+                         " (beside the axial profile.csv)\n";
 
         for (const auto& m : scaleMinerals)
         {
