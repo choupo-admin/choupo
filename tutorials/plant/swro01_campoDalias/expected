@@ -28,7 +28,7 @@ stream  perm2b                 T                298.208274686    1e-4
 stream  product                F                63.188311927     1e-4
 stream  product                T                298.15           1e-4
 stream  pxHPout                F                81.1042942618    1e-4
-stream  pxHPout                T                298.15           1e-4
+stream  pxHPout                T                298.184           1e-4
 stream  remin                  F                63.188311927     1e-4
 stream  remin                  T                298.15           1e-4
 stream  roFeed                 F                154.924673022    1e-4
@@ -44,7 +44,7 @@ stream  s3                     T                298.156051258    1e-4
 stream  seawater               F                145.889845199    1e-4
 stream  seawater               T                298.15           1e-4
 stream  spentBrine             F                82.701532543     1e-4
-stream  spentBrine             T                298.15           1e-4
+stream  spentBrine             T                298.184           1e-4
 stream  toHPpump               F                73.8203787605    1e-4
 stream  toHPpump               T                298.15           1e-4
 stream  toPX                   F                81.9244027201    1e-4
