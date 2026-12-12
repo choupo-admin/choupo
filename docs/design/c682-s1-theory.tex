@@ -1,0 +1,182 @@
+% C682 S1 -- theory fragment for the Theory Guide (to be placed by slice S8 as
+% \section{...}\label{sec:saturation-continuation}, after
+% sec:saturation-equation-residual).  Equations AS IMPLEMENTED in
+% src/unitOperations/saturation/SaturationLine.{H,cpp}.
+% Source: M. L. Michelsen and J. M. Mollerup, Thermodynamic Models: Fundamentals
+% & Computational Aspects, 2nd ed., Tie-Line Publications, 2007, Chapter 12
+% (pages and equation numbers below are the book's, read on the page images;
+% the chapter numbers its equations (1), (2), ...).
+
+\subsection{The phase boundary of a mixture by continuation}
+\label{sec:saturation-continuation}
+
+\paragraph{Why not one point at a time.}
+A bubble or dew point asked at an arbitrary pressure near the critical region
+is not a well-posed blind search.  The number of solutions is not known in
+advance: there is none above the maximum pressure of the envelope, and two of
+the same kind between the critical pressure and that maximum.  The
+\emph{trivial solution}, in which the two phases are the same phase and every
+$K_i = 1$, satisfies the equations over a wide range of the missing variable
+(Michelsen \& Mollerup, p.~297), so a one-variable search walks on a function
+that is identically zero outside the two-phase window.  The book's conclusion
+(p.~298) is the method of this section: ``the most reliable procedure for
+locating all solutions to a given set of specifications seems to be
+construction of the entire phase boundary''.  The kernel traces the line of a
+fixed composition $z$ from a safe low-pressure point and reads the requested
+saturation point \emph{off the line}.
+
+\paragraph{Equations.}
+The unknowns are $X = (\ln K_1,\dots,\ln K_C,\ \ln T,\ \ln P)$, with the vapour
+fraction $\beta$ fixed ($\beta = 0$: $z$ is the $x$ phase, the line starts as
+the bubble line; $\beta = 1$: $z$ is the $y$ phase).  The mole fractions follow
+from (p.~303, eq.~(13))
+\begin{equation}
+  x_i = \frac{z_i}{1 - \beta + \beta K_i}, \qquad
+  y_i = \frac{K_i z_i}{1 - \beta + \beta K_i},
+  \label{eq:satline-xy}
+\end{equation}
+and the $C + 2$ equations are (p.~303, eqs.~(12) and (14))
+\begin{align}
+  f_i &= \ln K_i + \ln\varphi_i(T, P, y) - \ln\varphi_i(T, P, x) = 0,
+        \qquad i = 1,\dots,C, \label{eq:satline-fug}\\
+  f_{C+1} &= \sum_{i=1}^{C} (y_i - x_i) = 0, \label{eq:satline-sum}\\
+  f_{C+2} &= X_s - S = 0, \label{eq:satline-spec}
+\end{align}
+where $s$ is the index of the \emph{specified} variable and $S$ its value.
+Only the components present in $z$ are unknowns.  On a package with one
+equation of state for both phases each phase is priced on the root with the
+lower Gibbs energy at its own composition (the smaller $\sum_i w_i
+\ln\varphi_i$; p.~232), never on a pseudo-root: the line passes the critical
+point in one sequence, after which ``the $x$-phase now becomes the lighter
+phase and the $y$-phase the heavier'' (p.~305), so a root labelled by the name
+of the phase would be the wrong one on the far side.  On any other package
+eq.~\eqref{eq:satline-fug} is written through the package's $K$,
+$f_i = \ln K_i - \ln K_i^{\mathrm{model}}(T, P, x, y)$; such a package has no
+critical point between its two models and its line ends.
+
+\paragraph{Jacobian.}
+With $M_{ij} = N\,\partial\ln\varphi_i/\partial n_j$ (the mole-number form the
+equation of state supplies, section~\ref{sec:cubicPhiDerivatives}) evaluated
+for each phase, $S_x = \sum x_i$, $S_y = \sum y_i$, and, from
+eq.~\eqref{eq:satline-xy},
+$\partial y_j/\partial\ln K_j = (1-\beta)\,x_j y_j/z_j$ and
+$\partial x_j/\partial\ln K_j = -\beta\,x_j y_j/z_j$,
+\begin{align}
+  \frac{\partial f_i}{\partial \ln K_j} &= \delta_{ij}
+     + \left[(1-\beta)\frac{M^{y}_{ij}}{S_y} + \beta\frac{M^{x}_{ij}}{S_x}\right]
+       \frac{x_j y_j}{z_j}, &
+  \frac{\partial f_{C+1}}{\partial \ln K_j} &= \frac{x_j y_j}{z_j},\\
+  \frac{\partial f_i}{\partial \ln T} &= T\left[
+       \frac{\partial\ln\varphi_i(y)}{\partial T}
+     - \frac{\partial\ln\varphi_i(x)}{\partial T}\right], &
+  \frac{\partial f_i}{\partial \ln P} &= P\left[
+       \frac{\partial\ln\varphi_i(y)}{\partial P}
+     - \frac{\partial\ln\varphi_i(x)}{\partial P}\right],
+\end{align}
+and the last row is the unit row of $X_s$.  Where the model has no analytic
+$\ln\varphi$ derivatives the Jacobian is differenced.  The corrector is the
+engine's damped Newton (\texttt{solver::newtonND}); no second solver exists.
+
+\paragraph{Sensitivities and predictor.}
+Differentiating $f(X) = 0$ with respect to $S$ (p.~303, eq.~(16)),
+\begin{equation}
+  \frac{\partial f}{\partial X}\,\frac{\partial X}{\partial S}
+  = (0,\dots,0,1)^{\mathsf T},
+  \label{eq:satline-sens}
+\end{equation}
+one more linear solve on the Jacobian of the converged point.  The second
+point is predicted by $X(S + \Delta S) \approx X(S) +
+(\partial X/\partial S)\,\Delta S$ (p.~304, eq.~(17)); afterwards by the
+third-degree polynomial in $S$ through the last two points and their
+sensitivities (p.~304, the display after eq.~(17)), which is also the
+interpolant between points.
+
+\paragraph{Which variable is specified.}
+After every point the specified variable becomes the one with the largest
+$|\partial X_k/\partial S|$ (p.~304): every sensitivity is then at most 1 in
+magnitude, and the pressure and temperature maxima, where the sensitivities
+with respect to $\ln P$ or $\ln T$ are infinite, are ordinary points.  Near
+the critical point the rule lands on $\ln K$ of the least or most volatile
+component, and ``specifying the (non-zero) value of $\ln K$ for a component
+has the advantage that we eliminate the risk of arriving at the trivial
+solution'' (p.~304).
+
+\paragraph{Step.}
+The step $\Delta S$ is set by the Newton iterations of the last point
+(p.~304--305): at most 2, it grows by 1.5; 5 or more, it halves; never above
+0.15.  A corrector that fails, ends farther than 0.5 (in any logarithmic
+variable) from its prediction, or lands with every $|\ln K_i| < 10^{-6}$ (the
+trivial solution) is abandoned and the step halved; a step below $10^{-7}$
+ends the line with the reason stated.
+
+\paragraph{The critical point.}
+At the critical point every $\ln K_i$ changes sign.  It is not a solvable
+point of eqs.~\eqref{eq:satline-fug}--\eqref{eq:satline-spec} (the two phases
+are one), so the line steps over it: it approaches to $|\ln K_s| = 0.01$ and
+jumps to the mirror value.  The critical temperature and pressure are read
+on the cubic at $\ln K_r = 0$, where $r$ is the component farthest from
+$K = 1$ at the start (the $\ln K$ of one component alone crosses zero
+elsewhere on the line of a multicomponent gas, which is not a critical
+point).  A step that would carry $\ln K_r$ more than $0.03$ across zero is
+abandoned and retaken with $\ln K_r$ specified.
+
+\paragraph{Cricondenbar and cricondentherm.}
+The maximum pressure (temperature) of the line is the point where
+$\partial\ln P/\partial S$ ($\partial\ln T/\partial S$) of
+eq.~\eqref{eq:satline-sens} vanishes.  It is \emph{solved}: a secant on the
+value of the $\ln K$ that moves most across the bracketing segment, with the
+Newton corrector at every trial, and the point is placed on the line.  The
+critical point is not the limit of existence of a saturation point; these
+two maxima are.
+
+\paragraph{A saturation point at a requested pressure or temperature.}
+Every segment of the line that the target crosses is solved the same way
+(secant on the line, the function being $\ln P - \ln P^{*}$ or $\ln T - \ln
+T^{*}$), then finished by Newton with the target itself specified, from an
+estimate that is by then an excellent one; the finish is kept only if
+$\max_i|\ln K_i|$ stayed within a factor 2 (it did not collapse towards the
+trivial solution).  All crossings are returned, each with its kind read from
+the two molar volumes (bubble: the incipient phase is the lighter), never
+from the name of the routine.  No crossing is an answer with the measured
+maximum in it: ``no saturation point at 75 bar: the envelope of this mixture
+ends at its cricondenbar, 69.804 bar at 248.31 K''.
+
+\paragraph{Start.}
+A bubble point at 5~bar (the book starts at 0.5~MPa, p.~303): the temperature
+from Wilson's $K$ ($\sum z_i K_i = 1$), eight substitutions, then Newton with
+$\ln P$ specified; the pressure is halved down to the floor on failure, and a
+mixture with no low-pressure bubble point starts from a dew point
+($\beta = 1$, $\sum z_i/K_i = 1$).
+
+\paragraph{Validity and what was measured.}
+Peng--Robinson, $k_{ij} = 0$, the engine's critical constants
+(\texttt{test/saturation\_line\_check.cpp}, against an independent prototype
+that shares the equation of state and the constants: it certifies the
+algorithm, not the model).
+\begin{center}
+\begin{tabular}{lccc}
+\hline
+mixture & critical point & cricondenbar & cricondentherm\\
+\hline
+CH$_4$ 0.65 / ethane & 247.982 K, 69.796 bar & 69.8044 bar at 248.31 K & 253.2805 K at 62.69 bar\\
+CH$_4$ 0.50 / ethane & 265.718 K, 68.281 bar & 68.3984 bar at 264.55 K & 268.9489 K at 62.92 bar\\
+7-component natural gas & 203.040 K, 58.817 bar & 80.3498 bar at 231.53 K & 258.5920 K at 37.01 bar\\
+\hline
+\end{tabular}
+\end{center}
+The natural gas is the mixture of the book's Fig.~12.1 and Table~1
+(p.~302, 305), for which the book reports 203.1~K, 5.89~MPa and a maximum of
+8.22~MPa at 233~K with its own equation of state and constants: a
+comparison, not an anchor.  For the 0.65 mixture: bubble point at 64~bar
+236.0738~K ($y_{\mathrm{CH_4}} = 0.775503$), upper dew point 253.2290~K; at
+69.8~bar, between the critical pressure and the maximum, two dew points
+(248.067 and 248.539~K) and no bubble point; at 75~bar none.  The lines take
+63 (binary) and 194 (gas) points, at most 3 or 4 Newton iterations each, no
+step abandoned.
+
+Not covered: a liquid that splits on its bubble line and three-phase regions
+(the line is traced as computed; the tangent-plane certificate of
+section~\ref{sec:eos-tangent-plane} is what refuses such a point); PC-SAFT,
+whose density root carries noise above the corrector's $10^{-9}$ (measured:
+the line is not traced at that tolerance, and at $10^{-6}$ it is traced with
+maxima that are not to be trusted).
