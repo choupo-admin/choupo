@@ -49,10 +49,10 @@ export interface Arrow { tris: number[]; shaftWidth: number }
 
 /** A vertical arrow at x from yTail to yHead.  The SHAFT width is `width` (proportional to the flow by the
  *  caller); the head is wider than the shaft and as long as 1.4 head widths, capped at the length. */
-export function verticalArrow(x: number, yTail: number, yHead: number, width: number): Arrow {
+export function verticalArrow(x: number, yTail: number, yHead: number, width: number, maxHead = Infinity): Arrow {
   if (!(width > 0)) return { tris: [], shaftWidth: 0 };
   const dir = Math.sign(yHead - yTail) || 1, len = Math.abs(yHead - yTail);
-  const headW = Math.max(width * 2, width + 0.012), headL = Math.min(len * 0.6, headW * 1.2);
+  const headW = Math.min(Math.max(width * 2, width + 0.012), Math.max(width, maxHead)), headL = Math.min(len * 0.6, headW * 1.2);
   const yb = yHead - dir * headL, h = width / 2;
   const tris = [...rect(x - h, Math.min(yTail, yb), x + h, Math.max(yTail, yb)),
     x - headW / 2, yb, 0, x + headW / 2, yb, 0, x, yHead, 0];

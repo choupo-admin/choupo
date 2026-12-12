@@ -31,6 +31,10 @@ export interface GlassLabViewProps<S extends NumRecord> {
   frozenTime?: number;
   onPick?(id: string): void;
   onMode?(mode: ViewMode): void;
+  /** the mounted scene's handle, for the consumer's camera buttons */
+  handleRef?: { current: GlassLabHandle<S> | null };
+  /** extra buttons beside Pause / Snapshot */
+  toolbarExtra?: ReactNode;
 }
 
 export function GlassLabView<S extends NumRecord>(p: GlassLabViewProps<S>) {
@@ -57,11 +61,12 @@ export function GlassLabView<S extends NumRecord>(p: GlassLabViewProps<S>) {
           tier: p.tier, mode: modeRef.current, reducedMotion: reduceRef.current, frozenTime: p.frozenTime,
           onPick: p.onPick, onOfferFallback: () => setTooSlow(false),
         });
+        if (p.handleRef) p.handleRef.current = api.current;
       } catch {
         setStartError(true);
       }
     }).catch(() => setStartError(true));
-    return () => { gone = true; api.current?.dispose(); api.current = null; };
+    return () => { gone = true; api.current?.dispose(); api.current = null; if (p.handleRef) p.handleRef.current = null; };
     // the scene is rebuilt only when its recipe changes; state and mode go through the handle
   }, [choice, p.build, p.room, p.camera, p.light, p.tier, p.frozenTime]);
 
@@ -91,6 +96,7 @@ export function GlassLabView<S extends NumRecord>(p: GlassLabViewProps<S>) {
           onChange={(v) => { const m = v as ViewMode; setMode(m); p.onMode?.(m); }} />
         <Button size="compact-xs" variant="default" onClick={() => setPaused((x) => !x)}>{paused ? "Play" : "Pause"}</Button>
         <Button size="compact-xs" variant="default" onClick={snapshot} title="Save the picture as a PNG for slides">Snapshot</Button>
+        {p.toolbarExtra}
       </Group>
       {p.banner}
       <div style={{ position: "relative" }}>

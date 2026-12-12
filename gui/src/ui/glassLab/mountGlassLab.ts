@@ -72,6 +72,8 @@ export interface GlassLabHandle<S extends NumRecord> {
   setMode(mode: ViewMode): void;
   setPaused(p: boolean): void;
   setReducedMotion(r: boolean): void;
+  /** ease the camera to a new position and target (0.9 s; a cut when motion is reduced or frozen) */
+  flyTo(cam: { position: [number, number, number]; target: [number, number, number] }): void;
   snapshot(): string;
   tier(): TierName;
   renderOnce(t?: number): void;
@@ -119,7 +121,7 @@ export function mountGlassLab<S extends NumRecord>(o: MountOptions<S>): GlassLab
 
   // schematic backdrop: a plain light quad in front of the room (and the stand), faded in by the schematic weight
   const backdropMat = new THREE.MeshBasicMaterial({ color: 0xf1f0ec, transparent: true, opacity: 0, depthTest: false, depthWrite: false });
-  backdropMat.color.setRGB(1.15, 1.15, 1.12);  // HDR white: the output tone mapping brings it to a light grey-white
+  backdropMat.color.setRGB(3.2, 3.2, 3.15);  // HDR white: after the output tone mapping it reads as near-white paper
   const backdrop = new THREE.Mesh(new THREE.PlaneGeometry(4, 4), backdropMat);
   backdrop.position.set(0, 0, -0.5); backdrop.layers.set(1); backdrop.renderOrder = -1; backdrop.frustumCulled = false;
   camera.add(backdrop);
@@ -219,12 +221,25 @@ export function mountGlassLab<S extends NumRecord>(o: MountOptions<S>): GlassLab
     width = Math.max(1, o.host.clientWidth); height = Math.max(1, o.host.clientHeight);
     camera.aspect = width / height;
     // a narrow view stands back so the apparatus and its stand still fit
+    placeCamera();
+    buildPipeline();
+  }
+  function placeCamera(): void {
     const f = Math.max(1, 0.85 / camera.aspect);
     camera.position.copy(target).addScaledVector(basePos.clone().sub(target), f);
     camera.lookAt(target);
     camera.updateProjectionMatrix();
+    controls.target.copy(target);
     controls.update();
-    buildPipeline();
+  }
+  let flight: { p0: T.Vector3; t0: T.Vector3; p1: T.Vector3; t1: T.Vector3; k: number } | null = null;
+  function stepFlight(dt: number): void {
+    if (!flight) return;
+    flight.k = Math.min(1, flight.k + (reduced || o.frozenTime !== undefined ? 1 : dt / 0.9));
+    const e = flight.k * flight.k * (3 - 2 * flight.k);
+    basePos.lerpVectors(flight.p0, flight.p1, e); target.lerpVectors(flight.t0, flight.t1, e);
+    placeCamera();
+    if (flight.k >= 1) flight = null;
   }
 
   // ---------------------------------------------------------------- frame loop
@@ -234,6 +249,7 @@ export function mountGlassLab<S extends NumRecord>(o: MountOptions<S>): GlassLab
     modeElapsed += dt;
     const w = modeWeights(mode, modeProgress(modeElapsed, reduced), modeFrom);
     if (w.augmented !== weights.augmented || w.schematic !== weights.schematic) { weights = w; applyWeights(); }
+    stepFlight(dt);
     const s = tween.step(dt) as S;
     built?.update(s, dt, t);
     aoCamera.projectionMatrix.copy(camera.projectionMatrix); aoCamera.projectionMatrixInverse.copy(camera.projectionMatrixInverse);
@@ -269,7 +285,13 @@ export function mountGlassLab<S extends NumRecord>(o: MountOptions<S>): GlassLab
   }
   const onVis = () => { hidden = document.hidden; startLoop(); };
   document.addEventListener("visibilitychange", onVis);
-  controls.addEventListener("change", requestOne);
+  controls.addEventListener("change", () => {
+    if (flight) { requestOne(); return; }
+    // keep the flight's start where the user left the camera (undo the narrow-view standing back)
+    const f = Math.max(1, 0.85 / camera.aspect);
+    target.copy(controls.target); basePos.copy(target).addScaledVector(camera.position.clone().sub(target), 1 / f);
+    requestOne();
+  });
   const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(() => { resize(); requestOne(); }) : null;
   ro?.observe(o.host);
 
@@ -296,6 +318,11 @@ export function mountGlassLab<S extends NumRecord>(o: MountOptions<S>): GlassLab
       modeFrom = mode; mode = m; modeElapsed = 0;
       if (reduced) { weights = modeWeights(mode, 1); applyWeights(); }
       requestOne();
+    },
+    flyTo(cam) {
+      // the user may have orbited: start from where the camera is now, expressed at the unscaled distance
+      flight = { p0: basePos.clone(), t0: target.clone(), p1: new THREE.Vector3(...cam.position), t1: new THREE.Vector3(...cam.target), k: 0 };
+      if (paused || reduced || o.frozenTime !== undefined) { stepFlight(1); renderOnce(); } else requestOne();
     },
     setPaused(p) { paused = p; startLoop(); },
     setReducedMotion(r) { reduced = r; startLoop(); },

@@ -6,14 +6,15 @@
  *  standing banner.  Not wired into the tool (slice G6).
  */
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { Paper, Text } from "@mantine/core";
+import { Button, Paper, Text } from "@mantine/core";
 import type { ColumnScene3d } from "../../../case/glassColumn.js";
 import { rampRgb } from "../../glassLab/colourRamp.js";
+import type { GlassLabHandle } from "../../glassLab/mountGlassLab.js";
 import { GlassLabView } from "../../glassLab/GlassLabView.js";
 import type { ViewMode } from "../../glassLab/modes.js";
 import type { TierName } from "../../glassLab/quality.js";
 import { COLUMN_LIGHT, columnCamera, columnRoom, makeBuildColumn } from "./buildColumn.js";
-import { columnLayout, layoutKey, pickCard, stateFromScene } from "./sceneParams.js";
+import { columnLayout, layoutKey, pickCard, stateFromScene, type ColumnState } from "./sceneParams.js";
 
 export const BANNER = "Animation of a steady state computed by the engine: the motion shows its flows; it is not a start-up or a response.";
 
@@ -25,7 +26,7 @@ export interface GlassColumn3DProps {
   mode?: ViewMode;
   tier?: TierName;
   frozenTime?: number;
-  view?: "whole" | "plate" | "head" | "flask";
+  view?: "whole" | "upper" | "plate" | "head" | "flask";
   plate?: number;
   /** initially picked stage */
   picked?: number | null;
@@ -61,7 +62,11 @@ export default function GlassColumn3D(p: GlassColumn3DProps) {
   const build = useMemo(() => makeBuildColumn(p.scene), [key]);
   const room = useMemo(() => columnRoom(layout), [layout]);
   const light = useMemo(() => COLUMN_LIGHT(layout), [layout]);
-  const camera = useMemo(() => columnCamera(layout, p.view ?? "whole", p.plate), [layout, p.view, p.plate]);
+  const handle = useRef<GlassLabHandle<ColumnState> | null>(null);
+  const startMode = useRef(p.mode ?? "augmented").current;
+  // default: the upper half at a readable size (the schematic starts on the whole column)
+  const camera = useMemo(() => columnCamera(layout, p.view ?? (startMode === "schematic" ? "whole" : "upper"), p.plate), [layout, p.view, p.plate, startMode]);
+  const go = (v: "whole" | "upper" | "plate", plate?: number) => { const c = columnCamera(layout, v, plate); handle.current?.flyTo({ position: c.position, target: c.target }); };
   const state = useMemo(() => stateFromScene(p.scene), [p.scene]);
   const card = picked !== null ? pickCard(p.scene, picked) : null;
   const legend = (
@@ -81,7 +86,14 @@ export default function GlassColumn3D(p: GlassColumn3DProps) {
       build={build} state={state} room={room} camera={camera} light={light}
       fallback={p.fallback} height={p.height ?? 640} mode={p.mode} tier={p.tier} frozenTime={p.frozenTime}
       legend={legend}
-      banner={<Text size="xs" c="dimmed">{BANNER}</Text>}
+      handleRef={handle}
+      toolbarExtra={<>
+        <Button size="compact-xs" variant="default" onClick={() => go("whole")}>Whole column</Button>
+        <Button size="compact-xs" variant="default" onClick={() => go("upper")}>Head and top plates</Button>
+        {picked !== null && picked <= layout.nPlates && <Button size="compact-xs" variant="default" onClick={() => go("plate", picked)}>Go to plate {picked}</Button>}
+      </>}
+      onMode={(m) => go(m === "schematic" ? "whole" : "upper")}
+      banner={<><Text size="xs" c="dimmed">{BANNER}</Text><Text size="xs" c="dimmed">Mouse wheel zooms and drag turns the view; the lower plates and the reboiler are below this view (Whole column shows everything). Click a plate to read it.</Text></>}
       onPick={(id) => { const m = /^stage:(\d+)$/.exec(id); if (m) setPicked(Number(m[1])); }}
     />
   );

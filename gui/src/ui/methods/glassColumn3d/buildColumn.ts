@@ -20,16 +20,16 @@ import type { RoomOptions } from "../../glassLab/room.js";
 import type { ColumnScene3d } from "../../../case/glassColumn.js";
 import { rampPosition } from "../../../case/glassColumn.js";
 import {
-  arrowWidth, at, clamp01, columnLayout, DRAW, K, plateLabel,
+  at, clamp01, columnLayout, DRAW, K, plateLabel,
   type ColumnLayout, type ColumnState,
 } from "./sceneParams.js";
-import { arc, fan, rect, stroke, verticalArrow, type Pt } from "./schematicShapes.js";
+import { arc, fan, rect, stroke, type Pt } from "./schematicShapes.js";
+import { flowArrows, type FlowArrow } from "./arrows.js";
 
 const RO = DRAW.ri + DRAW.wall;
 const RC_I = 0.046, RC_O = 0.05;          // condenser tube, inner and outer radius
 const FLASK = { cy: 0.185, r: 0.115, wall: 0.004 };
 const SCHEM_Z = 0.25;                       // the schematic's plane, in front of everything
-const ARROW_MAX = 0.09;                     // shaft width at the largest flow, m
 
 const css = (T3: typeof import("three"), n: number) => new T3.Color(n).getStyle();
 
@@ -40,7 +40,7 @@ export function columnRoom(layout: ColumnLayout): RoomOptions {
   return { benchY: 0, height: 6.4, stand: { outerRadius: RO, clampYs: pick, rodTop: ys[0]! + 0.3 } };
 }
 
-export function columnCamera(layout: ColumnLayout, view: "whole" | "plate" | "head" | "flask", plate = 4) {
+export function columnCamera(layout: ColumnLayout, view: "whole" | "upper" | "plate" | "head" | "flask", plate = 4) {
   const top = layout.y[0]! + 0.85;
   if (view === "plate") {
     const y = layout.y[Math.min(plate, layout.nPlates) - 1]!;
@@ -48,6 +48,11 @@ export function columnCamera(layout: ColumnLayout, view: "whole" | "plate" | "he
   }
   if (view === "head") return { position: [0.5, top - 0.3, 1.6] as [number, number, number], target: [-0.05, top - 0.45, 0] as [number, number, number], fov: 30, far: 30 };
   if (view === "flask") return { position: [0.5, 0.45, 1.5] as [number, number, number], target: [0, 0.3, 0] as [number, number, number], fov: 30, far: 30 };
+  if (view === "upper") {
+    // head, condenser and about the top three plates, at a size a 4:3 frame can read
+    const span = Math.min(top + 0.15, 1.7), yc = top + 0.1 - span / 2;
+    return { position: [0.7, yc + 0.2, span / (2 * Math.tan((28 / 2) * Math.PI / 180)) * 1.02] as [number, number, number], target: [0, yc, 0] as [number, number, number], fov: 28, far: 40 };
+  }
   const h = top + 0.15, cy = h / 2 - 0.05;
   return { position: [0.7, cy + 0.25, h / (2 * Math.tan((28 / 2) * Math.PI / 180)) * 1.02] as [number, number, number], target: [0, cy, 0] as [number, number, number], fov: 28, far: 40 };
 }
@@ -113,8 +118,11 @@ function buildColumn(kit: Kit, scene0: ColumnScene3d, layout: ColumnLayout, onFi
 
   const plateSkin = M.glassSkin("plate"), tubeSkin = M.glassSkin("tube");
   const liqMats: T.MeshPhysicalMaterial[] = [];
+  const surfMeshes: T.Mesh[] = [], menisci: T.Mesh[] = [], dcSurf: T.Mesh[] = [];
   const liqMeshes: T.Mesh[] = [], dcMeshes: T.Mesh[] = [], filmMeshes: T.Mesh[] = [], bands: T.Mesh[] = [];
-  const bandGeo = keep(new T3.TorusGeometry(RO + 0.0085, 0.002, 10, 96));
+  const menGeo = keep(new T3.TorusGeometry(DRAW.ri - 0.0016, 0.0022, 8, 72, Math.PI * 2 - 2 * a0));
+  menGeo.rotateZ(a0); menGeo.rotateX(-Math.PI / 2); menGeo.scale(1, 0.5, 1);
+  const bandGeo = keep(new T3.TorusGeometry(RO + 0.0078, 0.0012, 10, 96));
   const bandMats: T.MeshBasicMaterial[] = [];
   for (let j = 1; j <= n; j++) {
     const s = side[j - 1]!;
@@ -130,9 +138,13 @@ function buildColumn(kit: Kit, scene0: ColumnScene3d, layout: ColumnLayout, onFi
     liqMeshes.push(liq);
     const dc = new T3.Mesh(dcGeo, lm); dc.scale.set(s, 1e-4, 1); dc.position.y = lowY; kit.see(dc, 3); kit.pickable(dc, `stage:${j}`);
     dcMeshes.push(dc);
+    // a thin disc on the clear liquid with a meniscus ring along the wall; the same on the downcomer liquid
+    const surf = new T3.Mesh(deckGeo, lm); surf.scale.set(s, 1e-4, 1); kit.see(surf, 3); surfMeshes.push(surf);
+    const men = new T3.Mesh(menGeo, lm); men.scale.set(s, 1, 1); kit.see(men, 3); menisci.push(men);
+    const dsf = new T3.Mesh(dcGeo, lm); dsf.scale.set(s, 1e-4, 1); kit.see(dsf, 3); dcSurf.push(dsf);
     const film = new T3.Mesh(unitBox, lm); film.scale.set(1e-4, 1e-4, apronLen * 0.96); kit.see(film, 3);
     filmMeshes.push(film);
-    const bm = M.legendBand(tint0.clone()); bandMats.push(bm);
+    const bm = M.legendBand(tint0.clone()); bm.transparent = true; bm.opacity = 0.5; bandMats.push(bm);
     const band = new T3.Mesh(bandGeo, bm); band.rotation.x = Math.PI / 2; band.position.y = yP[j - 1]! - 0.004; kit.scene.add(band); sceneObjs.push(band);
     band.layers.set(1); band.renderOrder = 20;
     bands.push(band);
@@ -263,14 +275,18 @@ function buildColumn(kit: Kit, scene0: ColumnScene3d, layout: ColumnLayout, onFi
         const i = j - 1, sd = side[i]!;
         const x = at(s, K.x(j)) ?? 0;
         const tint = liqMats[i]!.userData.tint as T.Color; tint.copy(kit.ramp(rampPosition(x, 0, 1)));
-        (bandMats[i]!.color as T.Color).copy(at(s, K.flood(j)) > 0.5 ? kit.ramp(1).setRGB(0.84, 0.15, 0.16, T3.SRGBColorSpace) : kit.ramp(rampPosition(x, 0, 1)));
+        // a coloured band of the liquid, not a light tube: dimmed and half transparent
+        (bandMats[i]!.color as T.Color).copy(at(s, K.flood(j)) > 0.5 ? kit.ramp(1).setRGB(0.84, 0.15, 0.16, T3.SRGBColorSpace) : kit.ramp(rampPosition(x, 0, 1)).multiplyScalar(0.7));
         bands[i]!.visible = bandOn;
-        liqMeshes[i]!.scale.set(sd, Math.max(1e-4, lq), 1);
+        liqMeshes[i]!.scale.set(sd, Math.max(1e-4, lq - 0.0015), 1);
+        surfMeshes[i]!.position.y = yP[i]! + lq - 0.0015; surfMeshes[i]!.scale.set(sd, 0.0015, 1); surfMeshes[i]!.visible = lq > 0;
+        menisci[i]!.position.y = yP[i]! + lq; menisci[i]!.scale.set(sd, 1, 1); menisci[i]!.visible = lq > 0;
         // downcomer: backup above the plate below (the engine's, as a fraction of the spacing)
         const lowY = j < n ? yP[j]! + DRAW.clearance : yBot - 0.02;
         const topY = yP[i]! + lq;
         const level = Math.min(topY - 0.002, Math.max(lowY + 0.004, (j < n ? yP[j]! : lowY) + at(s, K.backup(j)) * layout.spacing));
-        dcMeshes[i]!.position.y = lowY; dcMeshes[i]!.scale.set(sd, level - lowY, 1);
+        dcMeshes[i]!.position.y = lowY; dcMeshes[i]!.scale.set(sd, Math.max(1e-4, level - lowY - 0.0015), 1);
+        dcSurf[i]!.position.y = level - 0.0015; dcSurf[i]!.scale.set(sd, 0.0015, 1);
         // film over the weir lip: thickness follows L_j (ILLUSTRATIVE scale)
         const th = 0.0015 + 0.004 * clamp01(at(s, K.L(j)) / Math.max(1e-9, s.Lmax));
         const f = filmMeshes[i]!; f.visible = at(s, K.L(j)) > 0;
@@ -346,7 +362,7 @@ function buildSchematic(kit: Kit, scene: ColumnScene3d, layout: ColumnLayout, di
   const objs: T.Object3D[] = [];
   const INK = 0.007;
   const paper = M.schematicFill(0xe8eef2, 1), liquidFill = M.schematicFill(0xb4d3ea, 1), ink = M.schematicFill(0x1b2430, 1);
-  const liqArrow = M.schematicFill(0x1f6fb5, 1), vapArrow = M.schematicFill(0xd9822b, 1);
+  const feedArrow = M.schematicFill(0x2f8f5b, 1), liqArrow = M.schematicFill(0x1f6fb5, 1), vapArrow = M.schematicFill(0xd9822b, 1);
 
   // outline of the glassware as one smooth closed path (silhouette only): flask + neck + column + cone + condenser
   const aa = Math.asin(ri / R0);
@@ -381,10 +397,11 @@ function buildSchematic(kit: Kit, scene: ColumnScene3d, layout: ColumnLayout, di
   // mantle
   flat(stroke(arc(0, cy, R0 + 0.02, Math.PI * 1.05, Math.PI * 1.95, 48), INK * 1.8), ink, 24);
 
-  // arrows (liquid down on the downcomer side, vapour up on the other), one pair per gap, plus the ends
-  const mk = () => { const m = flat(new Array(27).fill(0), liqArrow, 26); return m; };
-  const liqA: T.Mesh[] = [], vapA: T.Mesh[] = [];
-  for (let j = 0; j <= n; j++) { const a = mk(); a.material = liqArrow; liqA.push(a); const b = mk(); b.material = vapArrow; vapA.push(b); }
+  // arrows: vapour up the centre line, liquid down each plate's own downcomer, the feed from the right (arrows.ts)
+  const mk = (m: T.Material) => flat(new Array(27).fill(0), m, 26);
+  const arrowMeshes: T.Mesh[] = [];
+  for (let i = 0; i < 2 * n + 2; i++) arrowMeshes.push(mk(i < n ? liqArrow : vapArrow));
+  const arrowMat = (k: FlowArrow["kind"]) => (k === "liquid" ? liqArrow : k === "feed" ? feedArrow : vapArrow);
   const setTris = (m: T.Mesh, tris: number[]) => {
     const arr = new Float32Array(27); arr.set(tris.slice(0, 27));
     const g = m.geometry; g.setAttribute("position", new T3.Float32BufferAttribute(arr, 3)); g.computeBoundingSphere();
@@ -417,12 +434,10 @@ function buildSchematic(kit: Kit, scene: ColumnScene3d, layout: ColumnLayout, di
   });
   const lC = label("", 0.12, yCond + 0.09, 0.11, "left"), lR = label("", 0.34, cy + 0.07, 0.11, "left");
   const lRef = label("", -0.27, (yRef + yCone + 0.04) / 2, 0.11, "right"), lD = label("", 0.33, yCone + 0.08, 0.11, "left"), lB = label("", 0.33, cy - 0.1, 0.11, "left");
-  const lFeed = label("", 0.3, yP[Math.max(0, scene.plates.findIndex((p) => p.isFeed))]! - 0.05, 0.11, "left");
+  const lFeed = label("", 0.3, yP[Math.max(0, scene.plates.findIndex((p) => p.isFeed))]! + 0.12, 0.11, "left");
 
-  const maxW = ARROW_MAX;
   return {
     update(s: ColumnState) {
-      const mf = Math.max(1e-9, s.Lmax, s.Vmax);
       // plate liquid and downcomer backup fills
       const tris: number[] = [];
       for (let j = 1; j <= n; j++) {
@@ -433,18 +448,9 @@ function buildSchematic(kit: Kit, scene: ColumnScene3d, layout: ColumnLayout, di
       }
       const g = liqMesh.geometry; const arr = new Float32Array(n * 36); arr.set(tris.slice(0, n * 36));
       g.setAttribute("position", new T3.Float32BufferAttribute(arr, 3));
-      // arrows: width proportional to the flow
-      for (let j = 1; j <= n; j++) {
-        const sd = side[j - 1]!, y = yP[j - 1]!, yb = j < n ? yP[j]! : cy + 0.1;
-        const wl = arrowWidth(at(s, K.L(j)), mf, maxW), xl = sd * (ri + 0.11);
-        setTris(liqA[j - 1]!, verticalArrow(xl, y - 0.03, yb + 0.05, wl).tris);
-        if (j < n) {
-          const wv = arrowWidth(at(s, K.V(j + 1)), mf, maxW), xv = -sd * (ri + 0.11);
-          setTris(vapA[j - 1]!, verticalArrow(xv, yb + 0.03, y - 0.05, wv).tris);
-        }
-      }
-      setTris(vapA[n - 1]!, verticalArrow(-side[n - 1]! * (ri + 0.11), cy + 0.1, yP[n - 1]! - 0.05, arrowWidth(at(s, K.V(n + 1)) ?? s.boilup, mf, maxW)).tris);
-      setTris(vapA[n]!, verticalArrow(0, yP[0]! + 0.06, yCone + 0.02, arrowWidth(at(s, K.V(1)), mf, maxW * 0.8)).tris);
+      // arrows: width proportional to the flow, one scale
+      const fi = Math.max(0, scene.plates.findIndex((p) => p.isFeed));
+      flowArrows(layout, s, fi + 1, s.D + s.B, yCone).forEach((a, i) => { const m = arrowMeshes[i]!; m.material = arrowMat(a.kind); setTris(m, a.tris); });
       stageLabels.forEach((set, i) => {
         const p = scene.plates[i]!; set(`${p.stage}   ${(at(s, K.T(p.stage)) ?? p.T).toFixed(1)} K   x ${(at(s, K.x(p.stage)) ?? p.xLight).toFixed(3)}`);
       });

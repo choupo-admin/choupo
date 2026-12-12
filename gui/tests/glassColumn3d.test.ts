@@ -11,6 +11,7 @@ import { describe, expect, it } from "vitest";
 import type { RunResult } from "../src/adapters/SolverAdapter.js";
 import { columnScene3d, deriveTraffic, readGlassColumn } from "../src/case/glassColumn.js";
 import { arrowWidth, chordForAreaFraction, columnLayout, DRAW, K, layoutKey, pickCard, plateLabel, stateFromScene } from "../src/ui/methods/glassColumn3d/sceneParams.js";
+import { flowArrows } from "../src/ui/methods/glassColumn3d/arrows.js";
 import { arc, rect, stroke, verticalArrow } from "../src/ui/methods/glassColumn3d/schematicShapes.js";
 
 const fx = JSON.parse(readFileSync(new URL("./fixtures/c672_column35_glass_column.json", import.meta.url), "utf-8"));
@@ -134,5 +135,40 @@ describe("pick card", () => {
   });
   it("a plate label carries stage, T and x", () => {
     expect(plateLabel(scene.plates[0]!)).toBe(`1   354.4 K   x 0.944`);
+  });
+});
+
+describe("schematic arrows, as a classroom diagram (C672 G4b)", () => {
+  const layout = columnLayout(scene), s = stateFromScene(scene);
+  const arrows = flowArrows(layout, s, 8, s.D + s.B, 5);
+  const xs = (a: { tris: number[] }) => a.tris.filter((_, i) => i % 3 === 0);
+  it("every vapour arrow is on the centre line, every liquid arrow inside its own downcomer, the same on every plate", () => {
+    for (const a of arrows.filter((q) => q.kind === "vapour")) expect(a.x).toBe(0);
+    for (const a of arrows.filter((q) => q.kind === "liquid")) {
+      const sd = layout.side[a.stage - 1]!, ri = DRAW.ri;
+      expect(Math.sign(a.x)).toBe(sd);
+      for (const x of xs(a)) { expect(Math.abs(x)).toBeGreaterThan(layout.chord - 1e-9); expect(Math.abs(x)).toBeLessThan(ri + 1e-9); }
+    }
+  });
+  it("one scale: width / flow is the same for every vapour, liquid and feed arrow", () => {
+    const k = arrows.filter((a) => a.flow > 0).map((a) => a.width / a.flow);
+    for (const v of k) expect(v).toBeCloseTo(k[0]!, 12);
+  });
+  it("the reboiler's boil-up arrow is drawn at its own flow (V_boilup 138 against stage vapours of about 142), not tiny", () => {
+    const bottom = arrows.find((a) => a.kind === "vapour" && a.stage === layout.nPlates + 1)!;
+    expect(bottom.flow).toBeCloseTo(scene.boilup_kmolh, 9);
+    const upper = arrows.find((a) => a.kind === "vapour" && a.stage === layout.nPlates)!;
+    expect(bottom.width / upper.width).toBeGreaterThan(0.9);
+    expect(bottom.width / upper.width).toBeLessThan(1.1);
+    // the defect seen on the first render: the arrow was drawn about half as long as its neighbours (mostly head)
+    const ys = (a: { tris: number[] }) => a.tris.filter((_, i) => i % 3 === 1);
+    const len = (a: { tris: number[] }) => Math.max(...ys(a)) - Math.min(...ys(a));
+    expect(len(bottom)).toBeGreaterThan(0.6 * len(upper));
+  });
+  it("the feed arrow stands at the feed plate and carries F", () => {
+    const f = arrows.find((a) => a.kind === "feed")!;
+    expect(f.stage).toBe(8);
+    expect(f.flow).toBeCloseTo(s.D + s.B, 9);
+    expect(f.width).toBeGreaterThan(0);
   });
 });
