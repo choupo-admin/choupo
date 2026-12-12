@@ -64,7 +64,7 @@ export type MethodToolId =
   | "thermometer-trust" | "property-trust" | "property-data-sources"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
   | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "heat-between-two-streams" | "reactor-balances"
-  | "what-is-entropy" | "thermodynamic-system"
+  | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "unifac-theory"
   | "pcsaft-theory" | "ponchon-savarit" | "claus-gibbs"
@@ -406,6 +406,7 @@ export const METHOD_FAMILIES: readonly MethodPath[] = [
       { tool: "thermodynamic-system", label: "Balances", why: "A system and its boundary; the mass, energy and entropy balances; the two variables that fix a state; a turbine and a condenser on engine runs." },
       { tool: "what-is-temperature", label: "Temperature", why: "The property that fixes the direction of heat, its scale and its measurement." },
       { tool: "what-is-entropy", label: "Entropy", why: "The entropy balance on two blocks, the third-law datum, and the entropy of a gas line by line." },
+      { tool: "thermo-experiments", label: "Experiments", why: "A prediction typed first, then the engine's reading: the adiabatic piston, reversible against sudden." },
     ],
   },
   {
@@ -614,6 +615,18 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "assumption"],
     teaches: "A system and its boundary with the three switches closed, steady and adiabatic; the balance of an extensive quantity written for mass in kg, for energy and for entropy, with heat and work positive into the system; the phase rule and the two variables that fix the state of a stream, with the pairs the flashSpec operation takes; the energy balance of a steady flow device and the enthalpy; the entropy generated, the isentropic reference and the efficiency of a turbine, and the temperature at which the engine prices a heat; a steam turbine and its condenser on engine runs; three open problems (turbine, valve, gas heater) with worked solutions on engine states.",
     theory: "sec:thermo-system-balances",
+  },
+  {
+    //  C671 (2026-12-12, slice L1; docs/design/c671-thermo-virtual-labs.md): the experiments of the
+    //  Thermodynamics family.  One page; each experiment is the same six parts (apparatus, predict,
+    //  move, read, the line of the balance, problems).  L1 builds the shared pieces and the piston.
+    id: "thermo-experiments", level: "intro",
+    blurb: "Predict, then read the engine: the adiabatic piston, reversible against sudden.",
+    label: "Experiments in thermodynamics",
+    discipline: "Thermodynamics", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "An adiabatic change of a closed gas is isentropic only when it is reversible: the same gas compressed to the same pressure in one sudden step against a constant external pressure, in 2, 4 or 8 lots of equal pressure ratio, or reversibly, ends at different temperatures with different work and entropy generated; the enthalpy target of a sudden step, h2 = h1 + (P2 - P1) v1, taken from the first law of the closed system and run on the engine's flash by pressure and enthalpy; free expansion into a vacuum; a typed prediction before every reading, the state read from the engine and the balance line that explains the difference; two open problems on new states with their worked solutions.",
+    theory: "sec:thermo-experiments",
   },
   {
     //  REARCHITECTED 2026-08-29 on the owner's pedagogical ruling: one page,

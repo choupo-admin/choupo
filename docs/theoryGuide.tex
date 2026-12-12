@@ -6290,6 +6290,63 @@ examples read the cases \code{steady/power/rankine03\_wet\_exhaust} (turbine) an
 are the textbook ones (Smith, Van Ness and Abbott, \emph{Introduction to Chemical Engineering Thermodynamics}, 7th ed., 2005; cited
 from its catalogue record, the text not read for this section); the implementation facts are the source lines named above.
 
+\subsection{Experiments in thermodynamics: a prediction, then the engine's reading}\label{sec:thermo-experiments}
+The EduTool \emph{Experiments in thermodynamics} (C671) is the last chapter of the Thermodynamics family.  Each experiment is one
+apparatus with the same six parts: the apparatus drawn from the numbers of a run, a prediction typed by the reader (one number,
+never graded and never stored), one control, the state read from the engine, the line of each balance of
+Section~\ref{sec:thermo-system-balances} with the vanishing terms struck out and the surviving line evaluated, and open problems on
+new states.  Its first experiment is the adiabatic piston; it asks the engine for states it already returns (\code{propertyPoint},
+and \code{flashSpec} for the pairs \code{PS} and \code{PH}, \file{src/unitOperations/flash/SpecifiedFlash.cpp}:56--69) and adds no
+unit and no model.  What is the engine's and what the page's is marked beside each number: pressures, temperatures, enthalpies,
+entropies and molar volumes of every state are the engine's; the enthalpy target of a sudden step, the work, the entropy generated and
+the constant-heat-capacity hand values are arithmetic of the page.  The case read is \code{props/thermo/piston01\_adiabatic\_n2}
+(nitrogen on the Soave--Redlich--Kwong equation of state with the ideal-gas heat capacity of the catalogue).
+
+\subsubsection{The closed adiabatic step: constant external pressure, $N$ lots and the reversible limit}\label{sec:closed-adiabatic-step}
+One mole of gas is in a cylinder whose wall and piston are insulated; the weights on the piston act on the boundary.  With $q=0$ the
+first and second laws for the gas (Eq.~\eqref{eq:cv-energy} and \eqref{eq:cv-entropy} for a closed, unsteady system, written per
+mole) are
+\begin{equation}
+  u_2 - u_1 = w, \qquad s_2 - s_1 = s_\mathrm{gen} \ge 0 ,
+  \label{eq:piston-balances}
+\end{equation}
+where $u$ (J/mol) and $s$ (J/(mol\,K)) are the molar internal energy and entropy, $w$ the work received by the gas (positive on
+compression) and $s_\mathrm{gen}$ the entropy generated.  An adiabatic change is therefore isentropic only if it is reversible.
+
+\emph{One sudden step.}  All the weights for the final pressure $P_2$ are put on at once.  The external pressure is $P_2$ throughout,
+the work received is $-P_2 (v_2 - v_1)$ whatever the gas does between the end states, and so $u_2 - u_1 = -P_2 (v_2 - v_1)$.  With
+$h = u + P v$ and $u_1 = h_1 - P_1 v_1$,
+\begin{equation}
+  h_2 = h_1 + (P_2 - P_1)\, v_1 ,
+  \label{eq:piston-enthalpy}
+\end{equation}
+exact for any fluid, with $h$ (J/mol) the molar enthalpy, $P$ (Pa) the pressure and $v$ (m$^3$/mol) the molar volume.  The end state is
+the state of pressure $P_2$ and enthalpy $h_2$: the \code{flashSpec} pair \code{PH} with \code{H} typed, in J/mol
+(\file{src/propertyOps/FlashSpec.cpp}:122--126).  $h_1$ and $v_1$ come from \code{propertyPoint} (\code{H\_real}, \code{v\_molar},
+\file{src/propertyOps/PropertyPoint.cpp}:181--183).  The work is $w = u_2 - u_1$ with $u = h - Pv$ taken from engine numbers, and
+$s_\mathrm{gen} = s_2 - s_1$.  For a gas of constant $c_p$ and the ideal-gas volume, Eq.~\eqref{eq:piston-enthalpy} gives
+$T_2 = T_1\,[\,1 + (R/c_p)(P_2/P_1 - 1)\,]$, against $T_2 = T_1 (P_2/P_1)^{R/c_p}$ for the reversible change.
+
+\emph{$N$ lots and the limit.}  The weights are put on in $N$ lots of equal pressure ratio, $P_k = P_1 (P_2/P_1)^{k/N}$, the gas
+settling after each lot, so Eq.~\eqref{eq:piston-enthalpy} is applied $N$ times, $h_k = h_{k-1} + (P_k - P_{k-1})\, v_{k-1}$, each
+time with the enthalpy and the molar volume the engine returned for the state before.  The end temperature, the work received and
+$s_\mathrm{gen}$ fall as $N$ grows and tend to the values of the reversible change, the state of pressure $P_2$ and the entropy of the
+start (pair \code{PS}); every finite $N$ generates entropy.  The reversible work is the least work between the two states.  Removing the
+weights is the same chain with $P_2 < P_1$.
+
+\emph{Free expansion.}  With no external pressure the gas expands into an evacuated space to a volume $V_2$, does no work and takes in
+no heat, so $u_2 = u_1$; an ideal gas keeps its temperature and generates $R\ln(V_2/V_1)$.  The engine takes no pair (internal
+energy, volume), so the page seeks the state with $h_2 = u_1 + P_2 V_2$ and the molar volume $V_2$ by two passes of the pressure on engine
+states, and prints the residual of the volume.
+
+\paragraph{Validity and omissions.}  The gas is in internal equilibrium only at the end states; the path between them is not a sequence
+of states and is drawn dashed.  No friction, no mass of the piston beyond the weights, no heat capacity of the wall and no heat leak.
+The ideal-gas heat capacity of the nitrogen record is fitted over 250 to 1500~K (above 1200~K it is open, BACKLOG C670); the pressure
+slider keeps the sudden path below 1200~K, and the reversible search that visits lower temperatures is announced by the run as a trial
+advisory.  Source: the first and second laws of a closed system are the textbook ones (Smith, Van Ness and Abbott, \emph{Introduction to
+Chemical Engineering Thermodynamics}, 7th ed., 2005; cited from its catalogue record, the text not read for this section); the
+implementation facts are the source lines named above.
+
 \subsection{The entropy and exergy balances of a steady run}
 \label{sec:second-law-ledger}
 

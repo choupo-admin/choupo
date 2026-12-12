@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  thermoPhysPropDict -- nitrogen on SRK, vapour root.  A pure gas: no mixing
+  rule, no binary parameter.  Both end states of the piston are gas at
+  pressures up to 10 bar, far from the critical point of nitrogen (126.2 K).
+  The ideal-gas heat capacity of the record is fitted over 250 to 1500 K; the
+  sudden compression ends at 1030 K, inside it.
+\*---------------------------------------------------------------------------*/
+
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components    ( N2 );
+
+equilibrium
+{
+    formulation phiPhi;
+
+    equationOfState
+    {
+        model      SRK;
+        mixingRule vanDerWaalsOneFluid;
+    }
+
+    liquid { fugacityRoute equationOfState; root liquid; }
+    vapour { fugacityRoute equationOfState; root vapour; }
+}
+
+caloric
+{
+    energyBasis elementsDatum;
+    liquid { departureRoute equilibriumEquationOfState; root liquid; }
+    vapour { departureRoute equilibriumEquationOfState; root vapour; }
+}

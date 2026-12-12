@@ -1,0 +1,176 @@
+/*---------------------------------------------------------------------------*\
+       \|/       C hemicals     | Open-source, glass-box chemical process simulator
+      \\|//      H eat-transfer | https://choupo.org
+     \\\|///     O perations    |
+      \\|//      U nits         | Copyright (C) 2026 Vítor Geraldes
+       \|/       P roperties    | Licence: GPL-3.0-or-later
+        |        O ptimization  |
+       /|\                      |
+-------------------------------------------------------------------------------
+    SPDX-License-Identifier: GPL-3.0-or-later
+    Credit and attribution: see AUTHORS
+    Required legal notices:  see NOTICE
+\*---------------------------------------------------------------------------*/
+
+/*---------------------------------------------------------------------------*\
+  ThermoExperimentsTool -- the chapter "Experiments in thermodynamics", the
+  last chapter of the Thermodynamics family (tool id `thermo-experiments`;
+  BACKLOG C671; design docs/design/c671-thermo-virtual-labs.md), in the
+  handbook form (lessonDocument.tsx).
+
+  THE TASK, in one sentence: before computing anything, the student states
+  what a simple apparatus will do (a number, typed), moves one variable,
+  reads what the engine computes for that state, and finds the line of the
+  balance that explains the difference.
+
+  SLICE L1: the shared pieces (experiments/ExperimentFrame.tsx) and
+  Experiment 1, the adiabatic piston (experiments/PistonBench.tsx,
+  pistonModel.ts).  The two problems are open, on new states, each with its
+  worked solution apart and folded; the states in them are live engine runs
+  of the same witness, props/thermo/piston01_adiabatic_n2.  The chapter has
+  no multiple-choice quiz.
+\*---------------------------------------------------------------------------*/
+
+import { Box, Group, Loader, Stack, Text, Title } from "@mantine/core";
+
+import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
+import { OriginMark } from "./origin.js";
+import { PistonBench, g4, g5 } from "./experiments/PistonBench.js";
+import {
+  PISTON_WITNESS, R_GAS, pistonCycle, pistonRun, stepPressures, type CycleResult, type PistonResult,
+} from "./experiments/pistonModel.js";
+import { usePistonTask } from "./experiments/usePistonRun.js";
+import {
+  EXPERIMENTS_LIMITS, EXPERIMENTS_OPENING, EXPERIMENTS_STEPS, PISTON_PROBLEM, PISTON_PROBLEMS,
+} from "./thermoExperimentsLesson.js";
+
+export const EXPERIMENTS_THEORY_LABEL = "sec:thermo-experiments";
+
+const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 4 } as const;
+const bar = (Pa: number): string => g4(Pa / 1e5);
+
+// ---- the problems: statement, then the worked solution, apart and folded ----------
+
+export interface ProblemRuns { lots: PistonResult | null; once: PistonResult | null; cycle: CycleResult | null }
+
+/** The worked solution of each problem, as lines; exported so a test reads the numbers. */
+export function problemSolutions(runs: ProblemRuns): Readonly<Record<number, { lines: string[]; error: string }>> {
+  const L = PISTON_PROBLEM.lots, C = PISTON_PROBLEM.cycle;
+  const ratio = Math.pow(L.P2 / L.P1, 1 / L.N);
+  const Tstep1 = L.T1 * (1 + (R_GAS / L.cp) * (ratio - 1));
+  const Tstep2 = Tstep1 * (1 + (R_GAS / L.cp) * (ratio - 1));
+  const lots = runs.lots, once = runs.once, cyc = runs.cycle;
+  const lines1: string[] = [
+    `Equal pressure ratio: each lot multiplies the pressure by (${L.P2} / ${L.P1})^(1/${L.N}) = ${g4(ratio)}, so the pressures are ${stepPressures(L.P1 * 1e5, L.P2 * 1e5, L.N).map((p) => bar(p)).join(" and ")} bar.`,
+    `Paper, constant c_p = ${L.cp} J/(mol K): T after a lot = T before × [1 + (R / c_p)(P_k / P_{k-1} − 1)], so ${g5(Tstep1)} K after the first lot and ${g5(Tstep2)} K after the second.`,
+    `Paper, work received = c_v (T_final − T_1) with c_v = c_p − R: ${g5((L.cp - R_GAS) * (Tstep2 - L.T1))} J/mol; entropy generated = c_p ln (T_final / T_1) − R ln (P_2 / P_1) = ${g5(L.cp * Math.log(Tstep2 / L.T1) - R_GAS * Math.log(L.P2 / L.P1))} J/(mol K).`,
+  ];
+  if (lots && once) {
+    lines1.push(
+      `Engine, two lots: ${lots.path.slice(1).map((s) => g5(s.T)).join(" K and ")} K; work received ${g5(lots.work)} J/mol; entropy generated ${g5(lots.Sgen)} J/(mol K).`,
+      `Engine, one lot: ${g5(once.path[1]!.T)} K; work received ${g5(once.work)} J/mol; entropy generated ${g5(once.Sgen)} J/(mol K).  Reversible: ${g5(lots.reversible?.T)} K, work received ${g5(lots.workReversible)} J/mol.`,
+      "Two lots end cooler than one, take less work and generate less entropy; both stay above the reversible values.",
+    );
+  }
+  const lines2: string[] = [
+    `Stroke up, against ${C.Phigh} bar, from ${C.T1} K and ${C.P1} bar: h_2 = h_1 + (P_2 − P_1) v_1, then the engine's state at (P_2, h_2).`,
+    `Stroke down, against ${C.P1} bar, from the state just reached: h_3 = h_2 + (P_3 − P_2) v_2.`,
+  ];
+  if (cyc) {
+    lines2.push(
+      `Engine: after the stroke up ${g5(cyc.up.path[1]!.T)} K; after the stroke down ${g5(cyc.Tafter)} K at ${C.P1} bar, hotter than the start because the work received on the way up exceeded the work given back.`,
+      `Net work received = ${g5(cyc.up.work)} + (${g5(cyc.down.work)}) = ${g5(cyc.netWork)} J/mol; entropy generated in the two strokes = ${g5(cyc.up.Sgen)} + ${g5(cyc.down.Sgen)} = ${g5(cyc.SgenStrokes)} J/(mol K).`,
+      `Cooling at ${C.P1} bar from ${g5(cyc.Tafter)} K to ${C.T1} K: heat removed = h(${g5(cyc.Tafter)} K) − h(${C.T1} K) = ${g5(cyc.heatRemoved)} J/mol.  It exceeds the net work by the work the surroundings do on the gas as it contracts at constant pressure.`,
+      `Entropy leaving with that heat to surroundings at ${C.T1} K = Q / T = ${g5(cyc.entropyWithHeat)} J/(mol K).  The gas is back at its start state, so this equals the entropy generated in the strokes plus the entropy generated in the cooling across the temperature difference to the surroundings, ${g5(cyc.SgenStrokes)} + ${g5(cyc.SgenCooling)} J/(mol K).`,
+    );
+  }
+  return {
+    1: {
+      lines: lines1,
+      error: "Using the isentropic relation T P^(−R/c_p) = constant for the lots: it holds for the reversible limit "
+        + "only, and gives the same end temperature for every number of lots.  A second slip: taking the volume of "
+        + "the end of the lot, not of the start, in the work against the constant pressure.",
+    },
+    2: {
+      lines: lines2,
+      error: "Taking the way down as the reverse of the way up: sudden down from the sudden-up state does not return "
+        + "to the start state, because each stroke generates entropy.  The gas returns to its pressure with more "
+        + "energy than it began with, and the difference is the heat to be removed.",
+    },
+  };
+}
+
+function Problems({ runs, busy, err }: { runs: ProblemRuns; busy: boolean; err: string | null }): JSX.Element {
+  const sol = problemSolutions(runs);
+  return (
+    <Stack gap="sm" data-problems="">
+      {busy && <Group gap={6}><Loader size="xs" /><Text size="xs" c="dimmed">computing the states of the problems</Text></Group>}
+      {err && <Text size="xs" c="red" ff="monospace">{err}</Text>}
+      <OriginMark of="engine" run={{ mode: "live", case: PISTON_WITNESS, busy, runKey: `p:${runs.lots ? 1 : 0}${runs.cycle ? 1 : 0}` }}
+        note="every state of the worked solutions is the engine's: propertyPoint, flashSpec by pressure and enthalpy for each sudden step, by pressure and entropy for the reversible end" />
+      <OriginMark of={["page", "assumption"]}
+        assumed={<>a constant molar heat capacity of {PISTON_PROBLEM.lots.cp} J/(mol K) in the paper solution of problem 1; surroundings at {PISTON_PROBLEM.cycle.T1} K in problem 2</>}
+        arithmetic="enthalpy target h_k = h_(k−1) + (P_k − P_(k−1)) v_(k−1); w = u2 − u1; s_gen = s2 − s1; Q = h(T_start) − h(T_after) for the isobaric cooling"
+        note="the paper solution, the differences and the cooling are the page's arithmetic on engine numbers" />
+      {PISTON_PROBLEMS.map((p) => (
+        <Box key={p.n} p="xs" style={CARD} data-problem={p.n}>
+          <Title order={5}>Problem {p.n}. {p.title}</Title>
+          <Text size="sm" mt={4} data-problem-statement="">{p.statement}</Text>
+          <details data-problem-solution="" style={{ marginTop: 6 }}>
+            <summary style={{ cursor: "pointer", fontSize: "var(--mantine-font-size-sm)" }}>Worked solution</summary>
+            <Stack gap={2} mt={4}>
+              {sol[p.n]!.lines.map((l) => <Text key={l} size="sm">{l}</Text>)}
+              <Text size="sm" c="dimmed">Frequent error. {sol[p.n]!.error}</Text>
+            </Stack>
+          </details>
+        </Box>
+      ))}
+    </Stack>
+  );
+}
+
+// ---- the chapter --------------------------------------------------------------------
+
+/** The sections of the chapter, as data; exported so a test reads the table of contents. */
+export function experimentsBlocks(parts: { piston: React.ReactNode; problems: React.ReactNode }): LessonBlock[] {
+  const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
+  const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
+    ({ id, title: EXPERIMENTS_STEPS.find((s) => s.n === n)!.title, pieces: [{ kind: "step", n }, ...after] });
+  return [
+    section("balances", 1),
+    section("sudden-step", 2),
+    { id: "experiment-piston", title: "Experiment 1. The adiabatic piston", pieces: [bench(parts.piston)] },
+    section("lots", 3),
+    section("free-expansion", 4),
+    { id: "problems", title: "Problems", pieces: [bench(parts.problems)] },
+  ];
+}
+
+/** The runs a test hands in place of the live ones. */
+export interface ExperimentRuns extends ProblemRuns { piston: PistonResult | null }
+
+export function ThermoExperimentsTool({ runs }: { runs?: ExperimentRuns } = {}): JSX.Element {
+  const live = runs === undefined;
+  const L = PISTON_PROBLEM.lots, C = PISTON_PROBLEM.cycle;
+  const lotsTask = usePistonTask("lots", live ? (e) => pistonRun(e, { T1: L.T1, P1: L.P1 * 1e5, Pext: L.P2 * 1e5, steps: L.N, volumeRatio: 1 }) : null);
+  const onceTask = usePistonTask("once", live ? (e) => pistonRun(e, { T1: L.T1, P1: L.P1 * 1e5, Pext: L.P2 * 1e5, steps: 1, volumeRatio: 1 }) : null);
+  const cycleTask = usePistonTask("cycle", live ? (e) => pistonCycle(e, C.T1, C.P1 * 1e5, C.Phigh * 1e5) : null);
+  const problemRuns: ProblemRuns = live
+    ? { lots: lotsTask.result, once: onceTask.result, cycle: cycleTask.result }
+    : { lots: runs.lots, once: runs.once, cycle: runs.cycle };
+  const doc: LessonDoc = {
+    form: "handbook",
+    title: "Experiments in thermodynamics",
+    question: EXPERIMENTS_OPENING,
+    steps: EXPERIMENTS_STEPS,
+    quiz: [],
+    limits: EXPERIMENTS_LIMITS,
+    blocks: experimentsBlocks({
+      piston: <PistonBench {...(live ? {} : { preset: runs.piston ?? undefined })} />,
+      problems: <Problems runs={problemRuns}
+        busy={live && (lotsTask.busy || onceTask.busy || cycleTask.busy)}
+        err={live ? lotsTask.err ?? onceTask.err ?? cycleTask.err : null} />,
+    }),
+  };
+  return <LessonDocument tool="thermo-experiments" doc={doc} />;
+}
