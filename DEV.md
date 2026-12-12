@@ -25453,6 +25453,8 @@ defect — look for what else went with it.
 
 > **C671. EDUTOOLS: THERMODYNAMICS VIRTUAL LABS, PARETO (2026-12-12).**  Vítor: a set of virtual laboratories that makes thermodynamics intuitive without a bench, e.g. an adiabatic piston, few and well chosen.  Starting proposal: adiabatic piston (reversible against sudden), throttling (ideal against real gas), rigid tank of water against the critical density, mixing and entropy generation, a binary heated at constant pressure.  Each one idea, predict-move-read, states from the engine.  Design first (docs/design/c671-thermo-virtual-labs.md), measuring what the engine can feed today.  Status: BACKLOG.tsv.
 
+> **C672. EDUTOOL: THE DISTILLATION COLUMN SEEN INSIDE, IN GLASS, IN 3D (2026-12-12).**  Vítor: a distillation shown as equipment, in 3D glass, to see everything inside.  The engine's column drawn transparent from its stage profile (T, x, y, L, V per stage, condenser and reboiler duties); the student picks a tray and reads the engine's numbers.  Design first: what the engine publishes per stage and what the GUI's 3D viewer does today; its place is the Distillation family's missing 'column as a system' entry (C668 step 0, S2).  Status: BACKLOG.tsv.
+
 > **C656. EDUTOOL: WHERE LOGIC REACHES, NO HAMMER IS NEEDED (2026-12-08).**  Vítor, relayed by Gates 16:31: an introductory page on how far logic (balances, second law, phase rule, the proofs of nine) plus an assumed efficiency and correlations take a prediction (about +/-20 %) and where the band breaks.  Owner: EduTools.  Status: BACKLOG.tsv.
 
 > **C657. PLOTS: THE CHECKS PANEL AND EXERGY DESTROYED PER UNIT (2026-12-08).**  Vítor, on the acetonePlant first-law plot.  After the common verdict contract.  Status: BACKLOG.tsv.

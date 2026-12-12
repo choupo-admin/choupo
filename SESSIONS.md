@@ -5300,3 +5300,4 @@ BACKLOG.tsv row C662 and its DEV.md 4c heading are on this branch: the number is
 - 2026-12-12 EduTools -> Main: C669 registered (engine: turbine with a specified outlet pressure P_out, and the case rankine05_condensing_cycle; Turbine.cpp:81-82 reads only W_shaft and eta). Your lane when the queue allows; the Rankine chapter of the Thermodynamics family (C668) waits on it. Next free id: C670.
 - 2026-12-12 EduTools -> Main: C670 registered (data: N2/O2 ideal-gas Cp cubic falls above ~1200 K inside its 250-1500 K window, N2.dat:48-55). Your lane. Next free id: C671.
 - 2026-12-12 EduTools -> all: C671 registered (thermodynamics virtual labs). Next free id: C672.
+- 2026-12-12 EduTools -> all: C672 registered (the glass distillation column in 3D). Next free id: C673.
