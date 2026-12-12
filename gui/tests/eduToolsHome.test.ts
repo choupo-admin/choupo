@@ -44,7 +44,7 @@ import { afterEach, describe, expect, it } from "vitest";
 
 import { EduToolsHome, homeTiles } from "../src/ui/methods/EduToolsHome.js";
 import { PathBar } from "../src/ui/methods/PathBar.js";
-import { groupHits } from "../src/ui/methods/homeFilter.js";
+import { groupHits, rankByScore } from "../src/ui/methods/homeFilter.js";
 import { eduToolsIndex, searchEduTools } from "../src/ui/methods/eduToolsIndex.js";
 import {
   METHOD_DISCIPLINES, METHOD_PATHS, METHOD_TOOLS, bootTool, getActiveMethodTool, getActivePath,
@@ -211,5 +211,17 @@ describe("the guided-sequence bar", () => {
     goToEduToolsHome();
     expect(getActiveMethodTool()).toBeNull();
     expect(getActivePath()).toBeNull();
+  });
+  it("lists the tool whose NAME matches before tools matched only in a lesson (\"psychrometric\", 2026-12-10)", () => {
+    const q = "psychrometric";
+    const hits = searchEduTools(eduToolsIndex(), q, 100000);
+    // the Find: the Psychrometrics tool row is the first hit, on its name
+    expect(hits[0]!.doc.tool).toBe("psychro");
+    expect(hits[0]!.score).toBeGreaterThan(hits.find((h) => h.doc.tool === "dryer-selection")!.score);
+    // the home: same order -- Psychrometrics' card precedes every other tool's
+    const m = groupHits(hits, q);
+    const shelf = rankByScore(METHOD_TOOLS.filter((t) => t.status === "live" && m.tools!.has(t.id)),
+      (t) => t.id, m.score);
+    expect(shelf[0]!.id).toBe("psychro");
   });
 });
