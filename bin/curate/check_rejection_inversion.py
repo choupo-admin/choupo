@@ -103,7 +103,7 @@ ROOT = Path(__file__).resolve().parents[2]
 WITNESS = ROOT / "tutorials/steady/membranes/membrane25_rated_test_inversion_nf270_4040"
 CLASS_WITNESS = "tutorials/steady/membranes/membrane26_class_sulphate_removal"
 SHEET_WITNESS = "tutorials/steady/membranes/membrane28_water_permeance_from_sheets"   # C189 slice 5b
-PLANT_WITNESS = "tutorials/plant/swro01_campoDalias"   # C194: a plant reading two rated tests, held by check_swro_plant
+PLANT_WITNESS = "tutorials/plant/swro01_campoDalias"   # C194; since C661 it states its rejections as data (ion basis), so it is no longer a fromRatedTest witness
 M21 = ROOT / "tutorials/steady/membranes/membrane21_two_stage_nf_array"
 DIA = ROOT / "tutorials/batch/membrane/diafilter01_nf_desalting"
 SHEET_R = 0.97
@@ -412,9 +412,14 @@ def main():
                 users.append(p.parent.parent.relative_to(ROOT).as_posix())
         #  The functional-class witness (C189 slice 3) derives its class's
         #  rejections the same way and is held by check_membrane_classes.
-        allowed = {WITNESS.relative_to(ROOT).as_posix(), CLASS_WITNESS, SHEET_WITNESS, PLANT_WITNESS}
+        #  C661 (2026-12-12): swro01 left the list -- on its ion basis the plant
+        #  carries no NaCl component for the rated test to name, so its rejections
+        #  are stated numbers with their source (the values this inversion gave on
+        #  the lumped basis, 0.997828 and 0.993798; Vitor 12-12: membrane rejections
+        #  are data).  The inversion itself stays held by the three witnesses.
+        allowed = {WITNESS.relative_to(ROOT).as_posix(), CLASS_WITNESS, SHEET_WITNESS}
         if sorted(users) != sorted(allowed):
-            fail("(d) the cases declaring `fromRatedTest` are %s, expected the four witnesses %s"
+            fail("(d) the cases declaring `fromRatedTest` are %s, expected the three witnesses %s"
                  % (sorted(users), sorted(allowed)))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
