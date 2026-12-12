@@ -6,10 +6,10 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2045,
+  "cases": 2048,
   "witnesses": 16,
   "validationOp": 6,
-  "anchored": 42
+  "anchored": 43
  },
  "cases": {
   "data/curation/batches/henry_sander": {
@@ -23710,18 +23710,19 @@
     "mixer",
     "pressureExchanger",
     "pump",
+    "reagentDoser",
     "spiralWoundModule",
     "splitter",
     "storageTank"
    ],
    "unitModels": [
-    "SchockMiquel"
+    "SchockMiquel",
+    "package"
    ],
    "thermo": {
-    "formulation": "gammaPhi",
+    "formulation": "electrolyteGammaPhi",
     "activityModels": [
-     "davies",
-     "ideal"
+     "pitzerHMW"
     ],
     "aqueousChemistry": true
    },
@@ -26289,6 +26290,18 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/props/thermo/piston01_adiabatic_n2": {
+   "application": "choupoProps",
+   "ops": [
+    "flashSpec",
+    "propertyPoint"
+   ],
+   "thermo": {
+    "formulation": "phiPhi"
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/props/thermo/purelaws02_water_two_vapour_pressure_laws": {
    "application": "choupoProps",
    "ops": [
@@ -27606,6 +27619,23 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/distillation/column35_glass_column": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn"
+   ],
+   "unitModels": [
+    "fullMESH"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/distillation/packing01_schulz_0p10bar": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -28795,6 +28825,20 @@
     ]
    },
    "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/flash/bubbleT03_ch4_ethane_near_critical": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "bubbleT",
+    "dewT"
+   ],
+   "thermo": {
+    "formulation": "phiPhi"
+   },
+   "roles": [
+    "anchored"
+   ],
    "hasGolden": true
   },
   "tutorials/steady/flash/dewT01_ethanol_water": {
@@ -35144,6 +35188,7 @@
     "tutorials/props/thermo/flashSpec03_vapour_fraction_edges",
     "tutorials/props/thermo/heavyWater01_isotope_effect",
     "tutorials/props/thermo/phaseSplit01_freeze_water_ethanol",
+    "tutorials/props/thermo/piston01_adiabatic_n2",
     "tutorials/props/thermo/purelaws02_water_two_vapour_pressure_laws",
     "tutorials/props/thermo/refEoS01_iapws95_verification",
     "tutorials/props/thermo/stability01_ethanol_water",
@@ -35260,6 +35305,7 @@
     "tutorials/steady/distillation/column32b_thermosiphon_reboiler",
     "tutorials/steady/distillation/column33_reflux_return_cmo",
     "tutorials/steady/distillation/column34_subcooled_reflux_limit",
+    "tutorials/steady/distillation/column35_glass_column",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -35334,6 +35380,7 @@
     "tutorials/steady/flash/analysis02_weighted_least_squares",
     "tutorials/steady/flash/bubbleT01_ethanol_water",
     "tutorials/steady/flash/bubbleT02_uniquac_ethanol_water",
+    "tutorials/steady/flash/bubbleT03_ch4_ethane_near_critical",
     "tutorials/steady/flash/dewT01_ethanol_water",
     "tutorials/steady/flash/flash01_benzene_toluene",
     "tutorials/steady/flash/flash02_ethanol_water",
@@ -35797,7 +35844,8 @@
    ],
    "bubbleT": [
     "tutorials/steady/flash/bubbleT01_ethanol_water",
-    "tutorials/steady/flash/bubbleT02_uniquac_ethanol_water"
+    "tutorials/steady/flash/bubbleT02_uniquac_ethanol_water",
+    "tutorials/steady/flash/bubbleT03_ch4_ethane_near_critical"
    ],
    "cakeFilter": [
     "tutorials/steady/solids/filter01_caco3_rotaryDrum",
@@ -35915,6 +35963,7 @@
     "tutorials/steady/distillation/column28_young_benzene_dehydration"
    ],
    "dewT": [
+    "tutorials/steady/flash/bubbleT03_ch4_ethane_near_critical",
     "tutorials/steady/flash/dewT01_ethanol_water"
    ],
    "distillationColumn": [
@@ -35963,6 +36012,7 @@
     "tutorials/steady/distillation/column32b_thermosiphon_reboiler",
     "tutorials/steady/distillation/column33_reflux_return_cmo",
     "tutorials/steady/distillation/column34_subcooled_reflux_limit",
+    "tutorials/steady/distillation/column35_glass_column",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -36452,6 +36502,7 @@
     "tutorials/ctrl/ctrl17_signal_shapes"
    ],
    "reagentDoser": [
+    "tutorials/plant/swro01_campoDalias",
     "tutorials/steady/flowsheets/doser01_acetic_ammonia_pH",
     "tutorials/steady/flowsheets/doser02_acetic_koh"
    ],
@@ -37666,7 +37717,6 @@
     "tutorials/batch/electrodialysis/edbatch01_constant_current",
     "tutorials/batch/electrodialysis/edbatch02_constant_voltage",
     "tutorials/batch/electrodialysis/edbatch03_multiionic_split",
-    "tutorials/plant/swro01_campoDalias",
     "tutorials/props/electrolyte/aminoBuffers01_tris_glycine",
     "tutorials/props/electrolyte/citricAcid01_speciation",
     "tutorials/props/electrolyte/davies01_band_edge",
@@ -39013,7 +39063,6 @@
     "tutorials/plant/lithiumBrinePlant",
     "tutorials/plant/polycaprolactonePlant",
     "tutorials/plant/polycaprolactonePlant/properties",
-    "tutorials/plant/swro01_campoDalias",
     "tutorials/plant/tartaricAcid",
     "tutorials/props/adsorption/isotherm01_eval_13x_co2",
     "tutorials/props/adsorption/isotherm02_fit_jaschik",
@@ -39152,6 +39201,7 @@
     "tutorials/steady/distillation/column32b_thermosiphon_reboiler",
     "tutorials/steady/distillation/column33_reflux_return_cmo",
     "tutorials/steady/distillation/column34_subcooled_reflux_limit",
+    "tutorials/steady/distillation/column35_glass_column",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -39455,6 +39505,7 @@
     "tutorials/unsteady/unsteady08_fast_tank_reduced"
    ],
    "pitzerHMW": [
+    "tutorials/plant/swro01_campoDalias",
     "tutorials/props/electrolyte/davies01_band_edge",
     "tutorials/props/electrolyte/pitzer_calcite_brine",
     "tutorials/props/electrolyte/pitzer_vs_davies_ro_concentrate",
@@ -40495,7 +40546,8 @@
     "tutorials/props/heat/table03_trial_state_refused",
     "tutorials/props/thermo/flashSpec01_wet_steam_expansion",
     "tutorials/props/thermo/flashSpec02_window_edges",
-    "tutorials/props/thermo/flashSpec03_vapour_fraction_edges"
+    "tutorials/props/thermo/flashSpec03_vapour_fraction_edges",
+    "tutorials/props/thermo/piston01_adiabatic_n2"
    ],
    "freezingPoint": [
     "tutorials/props/electrolyte/fpd01_nacl_freezing"
@@ -40866,6 +40918,7 @@
     "tutorials/props/scan/pxy01_ethanol_water_70C",
     "tutorials/props/steam/steam02_water_transport",
     "tutorials/props/thermo/bubble01_reaction_mass_boiling_point",
+    "tutorials/props/thermo/piston01_adiabatic_n2",
     "tutorials/props/thermo/purelaws02_water_two_vapour_pressure_laws",
     "tutorials/props/thermo/standardState01_hydrogen_enthalpy_TP",
     "tutorials/props/thermo/temperature01_gas_thermometer",

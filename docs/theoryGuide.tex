@@ -6235,6 +6235,118 @@ $T_{\mathrm{out}}$ and watch how $Q$ scales linearly with
 $\Delta T$ --- a direct consequence of constant $c_p$.
 \end{tutoriallink}
 
+\subsection{System, state and balances: the three balances of a control volume}\label{sec:thermo-system-balances}
+The EduTool \emph{System, state and balances} is the first chapter of the Thermodynamics family (C674).  It starts from a system and
+its boundary, with no fluid named, and writes the balance of an extensive quantity, accumulation $=$ in $-$ out $+$ generation, for
+mass, energy and entropy.  Symbols: $m$ mass (kg), $U$ internal energy (kJ) and $S$ entropy (kJ/K) inside the boundary; $\dot m_j$
+mass flow (kg/s), $h_j$ specific enthalpy (kJ/kg) and $s_j$ specific entropy (kJ/(kg\,K)) of stream $j$; $\dot Q_k$ a heat flow (kW)
+crossing where the boundary is at the absolute temperature $T_{b,k}$ (K), $\dot Q=\sum_k \dot Q_k$; $\dot W$ work flow (kW);
+$\dot S_\mathrm{gen}$ entropy generated (kW/K).  Heat and work are positive into the system.
+\begin{align}
+  \frac{dm}{dt} &= \sum_\mathrm{in} \dot m_j - \sum_\mathrm{out} \dot m_j , \label{eq:cv-mass}\\
+  \frac{dU}{dt} &= \dot Q + \dot W + \sum_\mathrm{in} \dot m_j h_j - \sum_\mathrm{out} \dot m_j h_j , \label{eq:cv-energy}\\
+  \frac{dS}{dt} &= \sum_k \frac{\dot Q_k}{T_{b,k}} + \sum_\mathrm{in} \dot m_j s_j - \sum_\mathrm{out} \dot m_j s_j
+                   + \dot S_\mathrm{gen}, \qquad \dot S_\mathrm{gen} \ge 0 . \label{eq:cv-entropy}
+\end{align}
+The mass balance is written in kg: a reaction changes the number of moles, so a species balance in moles has a generation term, and
+the total mass and the mass of each element have none.  A closed system drops the stream sums, a steady system sets the left sides to
+zero, an adiabatic system drops the heat terms.  For a steady device with one inlet and one outlet,
+\begin{equation}
+  0 = \dot Q + \dot W + \dot m\,(h_\mathrm{in} - h_\mathrm{out}), \qquad
+  \dot S_\mathrm{gen} = \dot m\,(s_\mathrm{out} - s_\mathrm{in}) - \sum_k \frac{\dot Q_k}{T_{b,k}}, \qquad
+  \eta_s = \frac{h_\mathrm{in} - h_\mathrm{out}}{h_\mathrm{in} - h_{\mathrm{out},s}} ,
+  \label{eq:cv-steady-device}
+\end{equation}
+with $h = u + Pv$ (the flow work $Pv$ is the work of pushing the stream across the boundary) and $h_{\mathrm{out},s}$ the enthalpy of
+the isentropic outlet state, at the outlet pressure and the inlet entropy; $\eta_s$ is written for a turbine.  The state of a stream
+of known component amounts is fixed by two independent variables; the phase rule $F = C - \pi + 2$ counts the intensive ones.
+
+\paragraph{As implemented.}  These are the lines a steady run reports.  The energy boundary of the plant
+(\code{reports/balances/globalEnergyBoundary.csv}, written at \file{src/reporting/EnergyBalanceReport.cpp}:1058) is
+Eq.~\eqref{eq:cv-energy} at steady state on the enthalpy flows of the feeds and products, the duties and the shaft work.  The entropy
+balance of each unit (\code{reports/balances/entropyBalance\_byUnit.csv}; the header with \code{S\_in\_W\_per\_K},
+\code{S\_out\_W\_per\_K}, \code{sum\_Q\_over\_T\_W\_per\_K} and \code{S\_gen\_W\_per\_K} is written at
+\file{src/reporting/SecondLawLedger.cpp}:336--337) is Eq.~\eqref{eq:cv-entropy} at steady state, Section~\ref{sec:second-law-ledger}.
+Sign convention: a duty added is printed positive and a duty removed negative (\file{src/unitOperations/heatTransfer/PhaseChanger.cpp}:804);
+a turbine declares and prints its shaft work negative, as extracted (\file{src/unitOperations/rotating/Turbine.cpp}:81, 130).  The
+turbine finds its discharge by two calls of the state inversion, the isentropic state by $(P, S)$ and the real one by $(P, H)$
+(\file{src/unitOperations/rotating/IsentropicCore.H}:76); the \code{flashSpec} operation exposes the same inversion for the pairs
+\code{PH}, \code{PS}, \code{TVF} and \code{PVF} (\file{src/unitOperations/flash/SpecifiedFlash.cpp}:56--69).
+
+\paragraph{The entropy generation of a unit with heat is a convention.}  $T_{b,k}$ is the temperature of the boundary where the heat
+crosses, and a case declares a duty, not the temperature of its source or sink.  The engine prices a heat received at the hottest
+stream of the unit and a heat rejected at the coldest (\file{src/reporting/SecondLawLedger.cpp}:213--215; the statement written with the
+file, 375--377), which is the boundary drawn at the stream; the printed $\dot S_\mathrm{gen}$ is then a lower bound.  A condenser
+that takes wet steam to saturated liquid at one temperature therefore prints zero within its tolerance, and the same streams with the
+boundary at cooling water at a lower $T_b$ give $\dot S_\mathrm{gen} = \dot m (s_\mathrm{out} - s_\mathrm{in}) - \dot Q / T_b > 0$.
+The chapter prints both, the second as arithmetic of the page on the engine's stream entropies.
+
+\paragraph{Validity and omissions.}  Kinetic and potential energy of the streams are omitted in
+Eqs.~\eqref{eq:cv-energy}--\eqref{eq:cv-steady-device} and in the reported energy boundary, which is written on enthalpy flows
+($\tfrac12 c^2 = 5$~kJ/kg at 100~m/s).  Every stream is an equilibrium state.  The phase rule is written without reaction.  The worked
+examples read the cases \code{steady/power/rankine03\_wet\_exhaust} (turbine) and \code{steady/power/rankine04\_wet\_condenser}
+(condenser) as shipped, pure water on IAPWS-IF97 regions 1 to 4; the problems read the \code{flashSpec} operation on the package of
+\code{props/thermo/flashSpec01\_wet\_steam\_expansion} and the case \code{steady/thermo/air01\_heater\_expand}.  Source: the balances
+are the textbook ones (Smith, Van Ness and Abbott, \emph{Introduction to Chemical Engineering Thermodynamics}, 7th ed., 2005; cited
+from its catalogue record, the text not read for this section); the implementation facts are the source lines named above.
+
+\subsection{Experiments in thermodynamics: a prediction, then the engine's reading}\label{sec:thermo-experiments}
+The EduTool \emph{Experiments in thermodynamics} (C679) is the last chapter of the Thermodynamics family.  Each experiment is one
+apparatus with the same six parts: the apparatus drawn from the numbers of a run, a prediction typed by the reader (one number,
+never graded and never stored), one control, the state read from the engine, the line of each balance of
+Section~\ref{sec:thermo-system-balances} with the vanishing terms struck out and the surviving line evaluated, and open problems on
+new states.  Its first experiment is the adiabatic piston; it asks the engine for states it already returns (\code{propertyPoint},
+and \code{flashSpec} for the pairs \code{PS} and \code{PH}, \file{src/unitOperations/flash/SpecifiedFlash.cpp}:56--69) and adds no
+unit and no model.  What is the engine's and what the page's is marked beside each number: pressures, temperatures, enthalpies,
+entropies and molar volumes of every state are the engine's; the enthalpy target of a sudden step, the work, the entropy generated and
+the constant-heat-capacity hand values are arithmetic of the page.  The case read is \code{props/thermo/piston01\_adiabatic\_n2}
+(nitrogen on the Soave--Redlich--Kwong equation of state with the ideal-gas heat capacity of the catalogue).
+
+\subsubsection{The closed adiabatic step: constant external pressure, $N$ lots and the reversible limit}\label{sec:closed-adiabatic-step}
+One mole of gas is in a cylinder whose wall and piston are insulated; the weights on the piston act on the boundary.  With $q=0$ the
+first and second laws for the gas (Eq.~\eqref{eq:cv-energy} and \eqref{eq:cv-entropy} for a closed, unsteady system, written per
+mole) are
+\begin{equation}
+  u_2 - u_1 = w, \qquad s_2 - s_1 = s_\mathrm{gen} \ge 0 ,
+  \label{eq:piston-balances}
+\end{equation}
+where $u$ (J/mol) and $s$ (J/(mol\,K)) are the molar internal energy and entropy, $w$ the work received by the gas (positive on
+compression) and $s_\mathrm{gen}$ the entropy generated.  An adiabatic change is therefore isentropic only if it is reversible.
+
+\emph{One sudden step.}  All the weights for the final pressure $P_2$ are put on at once.  The external pressure is $P_2$ throughout,
+the work received is $-P_2 (v_2 - v_1)$ whatever the gas does between the end states, and so $u_2 - u_1 = -P_2 (v_2 - v_1)$.  With
+$h = u + P v$ and $u_1 = h_1 - P_1 v_1$,
+\begin{equation}
+  h_2 = h_1 + (P_2 - P_1)\, v_1 ,
+  \label{eq:piston-enthalpy}
+\end{equation}
+exact for any fluid, with $h$ (J/mol) the molar enthalpy, $P$ (Pa) the pressure and $v$ (m$^3$/mol) the molar volume.  The end state is
+the state of pressure $P_2$ and enthalpy $h_2$: the \code{flashSpec} pair \code{PH} with \code{H} typed, in J/mol
+(\file{src/propertyOps/FlashSpec.cpp}:122--126).  $h_1$ and $v_1$ come from \code{propertyPoint} (\code{H\_real}, \code{v\_molar},
+\file{src/propertyOps/PropertyPoint.cpp}:181--183).  The work is $w = u_2 - u_1$ with $u = h - Pv$ taken from engine numbers, and
+$s_\mathrm{gen} = s_2 - s_1$.  For a gas of constant $c_p$ and the ideal-gas volume, Eq.~\eqref{eq:piston-enthalpy} gives
+$T_2 = T_1\,[\,1 + (R/c_p)(P_2/P_1 - 1)\,]$, against $T_2 = T_1 (P_2/P_1)^{R/c_p}$ for the reversible change.
+
+\emph{$N$ lots and the limit.}  The weights are put on in $N$ lots of equal pressure ratio, $P_k = P_1 (P_2/P_1)^{k/N}$, the gas
+settling after each lot, so Eq.~\eqref{eq:piston-enthalpy} is applied $N$ times, $h_k = h_{k-1} + (P_k - P_{k-1})\, v_{k-1}$, each
+time with the enthalpy and the molar volume the engine returned for the state before.  The end temperature, the work received and
+$s_\mathrm{gen}$ fall as $N$ grows and tend to the values of the reversible change, the state of pressure $P_2$ and the entropy of the
+start (pair \code{PS}); every finite $N$ generates entropy.  The reversible work is the least work between the two states.  Removing the
+weights is the same chain with $P_2 < P_1$.
+
+\emph{Free expansion.}  With no external pressure the gas expands into an evacuated space to a volume $V_2$, does no work and takes in
+no heat, so $u_2 = u_1$; an ideal gas keeps its temperature and generates $R\ln(V_2/V_1)$.  The engine takes no pair (internal
+energy, volume), so the page seeks the state with $h_2 = u_1 + P_2 V_2$ and the molar volume $V_2$ by two passes of the pressure on engine
+states, and prints the residual of the volume.
+
+\paragraph{Validity and omissions.}  The gas is in internal equilibrium only at the end states; the path between them is not a sequence
+of states and is drawn dashed.  No friction, no mass of the piston beyond the weights, no heat capacity of the wall and no heat leak.
+The ideal-gas heat capacity of the nitrogen record is fitted over 250 to 1500~K (above 1200~K it is open, BACKLOG C678); the pressure
+slider keeps the sudden path below 1200~K, and the reversible search that visits lower temperatures is announced by the run as a trial
+advisory.  Source: the first and second laws of a closed system are the textbook ones (Smith, Van Ness and Abbott, \emph{Introduction to
+Chemical Engineering Thermodynamics}, 7th ed., 2005; cited from its catalogue record, the text not read for this section); the
+implementation facts are the source lines named above.
+
 \subsection{The entropy and exergy balances of a steady run}
 \label{sec:second-law-ledger}
 
@@ -24919,6 +25031,75 @@ are published so that \code{check\_utility\_limits} can test the outlet against 
 independently of the unit.
 
 % ---------------------------------------------------------------------
+\section{Mole and energy balances of a chemical reactor}\label{sec:reactor-balances}
+The EduTool \emph{Mole and energy balances of a chemical reactor} is the first chapter of the Reactors family (C674).  It starts at the
+reacting volume, before any reactor model or graphical method: the mole balance of a species with the rate of reaction as its generation
+term, its three ideal forms, and the energy balance on the same volume.  The sections on the stirred tank (Section~\ref{ch:cstr}) and on
+the plug-flow reactor (Section~\ref{ch:pfr}) give the equations as the engine solves them; this section gives the balances from which both
+follow.  Symbols: $F_{j0}$, $F_j$ molar flow of species $j$ entering and leaving (mol\,s$^{-1}$); $N_j$ amount of $j$ in the volume (mol);
+$r_j$ rate of formation of $j$ per unit volume (mol\,m$^{-3}$\,s$^{-1}$), negative for a reactant; $V$ reacting volume (m$^3$); $\nu_j$
+stoichiometric coefficient; $r$ rate of reaction; $\xi$ extent (mol\,s$^{-1}$ in a steady reactor); A the limiting reactant and $X$ its
+conversion; $k$ first-order rate constant (s$^{-1}$); $C_A$ concentration (mol\,m$^{-3}$); $v_0$ volumetric flow of the feed
+(m$^3$\,s$^{-1}$); $\tau = V/v_0$ space time (s); $\mathrm{Da} = k\tau$; $W$ catalyst mass (kg) and $r'_j$ rate per unit catalyst mass;
+$Q$ heat added through the wall (W); $H_j$ molar enthalpy counted from the elements; $\Delta H_r$ enthalpy of reaction per mole of A
+reacted; $y_{A0}$ mole fraction of A in the feed; $\bar c_p$ mean molar heat capacity of the mixture per mole of feed.
+
+\paragraph{Equations as on the page.}  For any reactor and any flow pattern, the balance of species $j$ on the volume is
+\begin{equation}
+  F_{j0} - F_j + \int_V r_j\,\mathrm{d}V = \frac{\mathrm{d}N_j}{\mathrm{d}t},
+\end{equation}
+in words: in, less out, plus generation, equals accumulation.  For one reaction $r_j = \nu_j r$, and at steady state
+\begin{equation}
+  F_j = F_{j0} + \nu_j\,\xi,\qquad \xi = \int_V r\,\mathrm{d}V,\qquad X = \frac{F_{A0}-F_A}{F_{A0}},\qquad F_{A0}X = -\nu_A\,\xi .
+\end{equation}
+The three ideal forms state how the rate varies over the volume.  Batch reactor (no flow, uniform contents):
+\begin{equation}
+  \frac{\mathrm{d}N_A}{\mathrm{d}t} = r_A V,\qquad t = N_{A0}\int_0^X\frac{\mathrm{d}X}{(-r_A)\,V},\qquad
+  t = \frac{1}{k}\ln\frac{1}{1-X}\ \ \text{(first order, constant volume)}.
+\end{equation}
+Continuous stirred tank (steady, contents uniform and at the outlet state):
+\begin{equation}
+  F_{A0} - F_A + r_A V = 0,\qquad V = \frac{F_{A0}X}{(-r_A)_{\text{out}}},\qquad X = \frac{\mathrm{Da}}{1+\mathrm{Da}}\ \ \text{(first order, liquid)}.
+\end{equation}
+Plug-flow reactor (steady, no mixing along the flow), and the fixed bed of catalyst on its mass:
+\begin{equation}
+  \frac{\mathrm{d}F_j}{\mathrm{d}V} = r_j,\qquad V = F_{A0}\int_0^X\frac{\mathrm{d}X}{-r_A},\qquad X = 1-e^{-\mathrm{Da}}\ \ \text{(first order, constant density)},
+  \qquad W = F_{A0}\int_0^X\frac{\mathrm{d}X}{-r'_A}.
+\end{equation}
+$N$ equal tanks in series, each of space time $\tau$, give $1-X=(1+k\tau)^{-N}$ for a first-order reaction.  The steady energy balance
+of the volume, with no shaft work, and its two limits are
+\begin{equation}
+  Q = \sum_j F_j H_j(T) - \sum_j F_{j0} H_j(T_0),\qquad Q = \xi\,\Delta H_r(T)\ \ \text{(isothermal)},\qquad
+  T = T_0 + \Delta T_{\text{ad}}\,X,\quad \Delta T_{\text{ad}} = \frac{(-\Delta H_r)\,y_{A0}}{\bar c_p}\ \ \text{(adiabatic)},
+\end{equation}
+and for a liquid $\Delta T_{\text{ad}} = (-\Delta H_r)\,C_{A0}/(\rho c_p)$ with $\rho$ in kg\,m$^{-3}$ and $c_p$ in J\,kg$^{-1}$\,K$^{-1}$.
+
+\paragraph{The worked example and what is the engine's.}  Three shipped cases on one reaction (acetic acid + ethanol $\to$ ethyl acetate
++ water, pseudo-first order in ethanol, an illustrative Arrhenius constant) are run in the browser as shipped:
+\code{steady/reactors/cstr01\_first\_order}, \code{pfr01\_first\_order} (the same volume, feed and temperature) and
+\code{pfr04\_adiabatic}.  From the engine: the molar flow of each species in the feed and outlet streams, the conversion, the space time,
+the Damk\"ohler number, the duty; for the tank also the extent, the rate at the outlet state and the rate constant; for the isothermal
+tube the heat of reaction; for the adiabatic tube the temperature rise.  The page's arithmetic on those numbers: the residual
+$F_{j0}-F_j+\nu_j\xi$ of each of the four species (for the tube, which publishes no extent, $\xi$ is taken from ethanol and the other three
+species are the check), the conversion recomputed from the streams, the closed forms $\mathrm{Da}/(1+\mathrm{Da})$ and
+$1-e^{-\mathrm{Da}}$ beside the engine's conversions, $(-r_A)V$ beside the extent, $\xi\,\Delta H_r$ beside the duty, the batch time
+$\ln[1/(1-X)]/k$ beside the space time of the tube, and for the adiabatic tube the rise per unit conversion $\Delta T/X$ and the mean molar
+heat capacity it implies.  Four open problems on a new state (batch time, tank volume and two tanks in series, tube volume and number of
+tubes, adiabatic temperature rise and isothermal duty) are the page's, each with its worked solution.
+
+\paragraph{Validity.}  The general balance holds for every reactor.  The stirred tank and the plug-flow tube are the two limits of mixing
+along the flow; a real vessel lies between them and is described by a measured residence-time distribution, which the chapter does not
+treat.  The closed forms in $\mathrm{Da}$ hold for one irreversible first-order reaction at constant temperature and constant volumetric
+flow; otherwise the design equation is integrated numerically, as the engine does.  The linear adiabatic line takes a constant heat of
+reaction and heat capacity; the engine's adiabatic tube evaluates both along the reactor.  The rate law of the example is a test
+reaction, irreversible and without an equilibrium limit, and predicts no esterification reactor.  The table of industrial reactors
+(batch and semibatch vessels, stirred tanks, tubes, adiabatic and multitubular fixed beds, fluidised beds, gas-liquid and three-phase
+reactors) is the page's classification; semibatch and gas-liquid reactors are named and not treated by a chapter of the family.
+
+\paragraph{Source.}  The balances of the batch, mixed-flow and plug-flow reactors are those of Levenspiel, Chapter~5 (ideal reactors for a
+single reaction)~\cite{Levenspiel1999}; the chapter's title was read, its text was not re-read for this section.  Engine: \file{src/unitOperations/reactor/CSTR.cpp} and \file{src/unitOperations/reactor/PFR.cpp}, whose kpis the page reads.
+
+% ---------------------------------------------------------------------
 \section{Continuous stirred-tank reactor (CSTR)}\label{ch:cstr}
 
 \begin{whatyoulllearn}
@@ -36770,6 +36951,71 @@ Churchill} for \code{Haaland} / \code{Colebrook} and watch $f$ barely
 move).
 \end{tutoriallink}
 
+\subsection{Flow of a fluid in a line: the balance before any machine}\label{sec:flow-in-a-line}
+The EduTool \emph{Flow of a fluid in a line} is the first chapter of the family Pressure and flow (C674).  It starts at the line and
+not at a pump: the mechanical-energy balance of a fluid between two sections, the friction loss of the pipe and of its fittings, and the
+flow that gravity alone produces between two reservoirs.  The pump, the gas line, the nozzle, the valve, the letdown and the compressor
+are then particular cases of the balance.  Symbols: $P$ absolute pressure (Pa), $\rho$ density (kg\,m$^{-3}$), $g$ the acceleration of
+gravity (9.80665\,m\,s$^{-2}$), $z$ elevation above a datum (m), $v$ mean velocity (m\,s$^{-1}$), $e_f$ friction loss (J\,kg$^{-1}$),
+$w_s$ shaft work done on the fluid (J\,kg$^{-1}$), $\dot m$ mass flow (kg\,s$^{-1}$), $A$ flow area (m$^2$), $D$ internal diameter (m),
+$L$ length (m), $\varepsilon$ wall roughness (m), $\mu$ viscosity (Pa\,s), $f$ the Darcy friction factor, $K$ the loss coefficient of a
+fitting, $H$ the difference of level between two free surfaces (m).
+
+\paragraph{Equations as on the page.}  Between section~1 (upstream) and section~2 (downstream) of a line in steady flow, per unit mass:
+\begin{equation}
+  \int_{1}^{2}\frac{\mathrm{d}P}{\rho} + g\,(z_2-z_1) + \frac{v_2^2-v_1^2}{2} + e_f = w_s,
+  \qquad \dot m = \rho_1 v_1 A_1 = \rho_2 v_2 A_2 .
+\end{equation}
+The friction loss $e_f$ is never negative; $w_s$ is positive for a pump, a fan or a compressor, negative for a turbine and zero in a
+line without a machine.  For a liquid of constant density,
+\begin{equation}
+  P_1 - P_2 = \rho\,g\,(z_2-z_1) + \rho\,\frac{v_2^2-v_1^2}{2} + \rho\,e_f - \rho\,w_s ,
+\end{equation}
+and each term divided by $\rho g$ is a head in metres of the flowing fluid.  The friction loss of a pipe of constant diameter with
+fittings is the Darcy--Weisbach term and the sum of the loss coefficients,
+\begin{equation}
+  e_f = \Bigl(f\,\frac{L}{D} + \sum K\Bigr)\frac{v^2}{2}, \qquad \mathrm{Re} = \frac{\rho\,v\,D}{\mu},
+\end{equation}
+with $f = 64/\mathrm{Re}$ in laminar flow (from the Hagen--Poiseuille relation $\Delta P_f = 32\,\mu L v/D^2$) and, as the default of
+the engine's pipe, the Churchill expression for every Reynolds number,
+\begin{equation}
+  f = 8\Bigl[\Bigl(\frac{8}{\mathrm{Re}}\Bigr)^{12} + \frac{1}{(A+B)^{3/2}}\Bigr]^{1/12},\quad
+  A = \Bigl[-2.457\,\ln\Bigl(\Bigl(\frac{7}{\mathrm{Re}}\Bigr)^{0.9} + 0.27\,\frac{\varepsilon}{D}\Bigr)\Bigr]^{16},\quad
+  B = \Bigl(\frac{37530}{\mathrm{Re}}\Bigr)^{16}.
+\end{equation}
+The Colebrook--White equation, $1/\sqrt{f} = -2\log_{10}\bigl(\varepsilon/(3.7D) + 2.51/(\mathrm{Re}\sqrt{f})\bigr)$, is stated
+beside it.  Between two reservoirs open to the atmosphere, with $P_1=P_2$, $v_1=v_2=0$ and $w_s=0$, the balance is $gH = e_f$ and
+\begin{equation}
+  v = \sqrt{\frac{2\,g\,H}{f\,L/D + \sum K}},
+\end{equation}
+solved by successive substitution on $f$; in laminar flow with negligible fittings $v = \rho g H D^2/(32\,\mu L)$.  The work a line
+requires of a pump is $w_s = g(z_2-z_1) + (P_2-P_1)/\rho + e_f$, the system curve of Section~\ref{sec:pump-selection}.
+
+\paragraph{As implemented.}  The pipe unit evaluates the liquid balance in \code{src/unitOperations/hydraulics/Pipe.cpp}: the velocity
+head $\rho v^2/2$, the friction term $f\,(L/D)$ times it, the fittings term $\sum K$ times it, and the elevation term $\rho g\,\Delta z$;
+the regime limits are Reynolds numbers of 2300 and 4000, and a pipe between them is announced.  The friction-factor family (laminar law,
+Blasius, Colebrook, Haaland, Churchill) is \code{src/unitOperations/hydraulics/friction/FrictionFactorCorrelation.cpp}; the default is
+Churchill.  The outlet temperature is set equal to the inlet temperature.
+
+\paragraph{What the page reads from the engine.}  The worked example is a live run of
+\file{tutorials/steady/hydraulics/pipe01\_water\_line} as shipped.  The page reads the kpis \code{P\_in}, \code{P\_out}, \code{deltaP},
+\code{dP\_friction}, \code{dP\_fittings}, \code{dP\_elevation}, \code{density}, \code{viscosity}, \code{velocity}, \code{reynolds},
+\code{frictionFactor}, \code{regime} and \code{head\_loss\_m} of the unit \code{P1} and the temperatures and enthalpy flows of its two
+streams.  The page's own arithmetic on them is the mass flow $\rho v \pi D^2/4$, the Reynolds number and the Churchill factor recomputed,
+each term in J\,kg$^{-1}$ and in metres, and the closure of the pressure term against the sum of the three others.  The gravity flow
+between two reservoirs and the three problems (a laminar oil line, a turbulent rising water line, a line between two tanks that requires a
+pump) are computed by the page on declared numbers, with the same Churchill expression.
+
+\paragraph{Validity.}  The first equation holds for any fluid in steady flow between two sections.  The relations after it are for a
+Newtonian fluid of constant density in a full circular pipe.  The kinetic-energy term written with the mean velocity is that of a flat
+profile; in laminar flow in a circular pipe it is $v^2$ and not $v^2/2$.  Between Reynolds numbers of 2300 and 4000 the friction factor
+is not a function of the Reynolds number, and the Churchill value there is an interpolation.  Loss coefficients are measured in turbulent
+flow and vary with the size and make of the fitting; the page's values are declared, not sourced.
+
+\paragraph{Sources.}  The Darcy--Weisbach equation~\cite{Weisbach1845} and the friction-factor correlations are those of the sections
+above, each cited in the engine's friction-factor family.  The page lists Colebrook (1939), \emph{J.\ Inst.\ Civ.\ Eng.}\ 11(4),
+133--156, verified by its DOI record, and a textbook whose chapters were not read for the page.
+
 \subsection{Non-Newtonian laminar flow: the wall stress from the flow curve}\label{sec:pipe-nonnewtonian}
 
 When the liquid declares a flow curve (\S\ref{sec:flow-curve}), the pipe does not
@@ -37037,6 +37283,140 @@ nitrogen at 8\,bar in 300\,m of 50\,mm steel pipe: the exact and mean-density
 outlet pressures, the isothermal Mach numbers and $L_{\max}$ are on the screen;
 lengthen the line toward $L_{\max}$ and watch the shortcut fail.
 \end{tutoriallink}
+
+\subsection{Compressible flow in a nozzle and the steam ejector}\label{sec:laval-nozzle}
+
+\paragraph{What computes this.}
+The engine has \emph{no} nozzle unit and \emph{no} ejector.  The relations of this
+section are evaluated by the EduTool page ``Compressible flow in a nozzle and the
+steam ejector'' (\code{tool=laval-nozzle}, \file{gui/src/ui/methods/lavalNozzle.ts}),
+which marks them as the page's arithmetic.  The engine's part is one property: the
+ideal-gas heat capacity $C_p^{\mathrm{ig}}(T)$ of the gas from the catalogue records
+(\code{propertyPoint} and \code{propertyScan1D}), from which the heat-capacity ratio
+is taken with the engine's own definition
+\begin{equation}
+k = \frac{C_p^{\mathrm{ig}}}{C_p^{\mathrm{ig}} - R}. \label{eq:laval-k}
+\end{equation}
+The page holds $k$ constant along the flow at its value at the stagnation
+temperature (a perfect gas).  The section is written with $k$ and $\mathrm{Ma}$, as
+\S\ref{sec:pipe-gasline}; friction in a pipe of constant area, the other way a gas
+reaches the speed of sound, is treated there.
+
+\paragraph{Three balances.}
+For steady, one-dimensional flow with no heat and no shaft work the stagnation
+enthalpy is conserved; the mass flow is the same at every section; and a weak
+pressure disturbance travels at the speed of sound:
+\begin{equation}
+h_0 = h + \frac{V^2}{2}, \qquad \dot m = \rho\,V\,A, \qquad
+a^2 = \left(\frac{\partial p}{\partial\rho}\right)_{s} = \frac{k\,R\,T}{M}, \qquad
+\mathrm{Ma} = \frac{V}{a}. \label{eq:laval-three}
+\end{equation}
+The last equality is for a perfect gas of molar mass $M$.
+
+\paragraph{The area--velocity relation.}
+Differentiate the logarithm of the mass flow,
+$\mathrm{d}\rho/\rho + \mathrm{d}V/V + \mathrm{d}A/A = 0$, and the energy balance,
+$\mathrm{d}h + V\,\mathrm{d}V = 0$.  Without friction or heat the entropy is constant,
+so $T\,\mathrm{d}s = \mathrm{d}h - \mathrm{d}p/\rho = 0$ and
+$\mathrm{d}p/\rho = -V\,\mathrm{d}V$.  At constant entropy
+$\mathrm{d}p = a^2\,\mathrm{d}\rho$, hence
+$\mathrm{d}\rho/\rho = -V\,\mathrm{d}V/a^2 = -\mathrm{Ma}^2\,\mathrm{d}V/V$, and the
+mass balance becomes
+\begin{equation}
+\frac{\mathrm{d}A}{A} = \left(\mathrm{Ma}^2 - 1\right)\frac{\mathrm{d}V}{V}. \label{eq:laval-area-velocity}
+\end{equation}
+Below $\mathrm{Ma}=1$ a gas accelerates where the area falls; above it, where the
+area rises; $\mathrm{Ma}=1$ is reached only where $\mathrm{d}A=0$, at a throat.
+No property of the perfect gas was used: (\ref{eq:laval-area-velocity}) holds for
+any fluid with its own speed of sound.
+
+\paragraph{Isentropic flow of a perfect gas and the choked throat.}
+With $h = c_p T$ and $c_p = kR/[(k-1)M]$,
+\begin{equation}
+\frac{T_0}{T} = 1 + \frac{k-1}{2}\,\mathrm{Ma}^2, \qquad
+\frac{p_0}{p} = \left(\frac{T_0}{T}\right)^{k/(k-1)}, \qquad
+\frac{A}{A^{*}} = \frac{1}{\mathrm{Ma}}\left[\frac{2}{k+1}\left(1 + \frac{k-1}{2}\,\mathrm{Ma}^2\right)\right]^{\frac{k+1}{2(k-1)}},
+\label{eq:laval-isentropic}
+\end{equation}
+where $A^{*}$ is the area at which $\mathrm{Ma}=1$.  A sonic throat is at the
+critical pressure and passes the choked mass flow
+\begin{equation}
+\frac{p^{*}}{p_0} = \left(\frac{2}{k+1}\right)^{k/(k-1)}, \qquad
+\dot m = A^{*}\,p_0\,\sqrt{\frac{k\,M}{R\,T_0}}\left(\frac{2}{k+1}\right)^{\frac{k+1}{2(k-1)}},
+\label{eq:laval-choked}
+\end{equation}
+which depends on the upstream state and the throat alone.  Check values for
+$k=1.4$ at $\mathrm{Ma}=2$: $T_0/T = 1.8$, $p_0/p = 7.824$, $A/A^{*} = 1.6875$;
+$p^{*}/p_0 = 0.5283$.
+
+\paragraph{Normal shock.}
+Mass, momentum and energy across a normal shock in a perfect gas give
+\begin{equation}
+\mathrm{Ma}_2^2 = \frac{1 + \frac{k-1}{2}\mathrm{Ma}_1^2}{k\,\mathrm{Ma}_1^2 - \frac{k-1}{2}}, \qquad
+\frac{p_2}{p_1} = 1 + \frac{2k}{k+1}\left(\mathrm{Ma}_1^2 - 1\right), \qquad
+\frac{\rho_2}{\rho_1} = \frac{(k+1)\,\mathrm{Ma}_1^2}{(k-1)\,\mathrm{Ma}_1^2 + 2},
+\label{eq:laval-shock}
+\end{equation}
+with $T_0$ unchanged and
+$p_{02}/p_{01} = (\rho_2/\rho_1)^{k/(k-1)}\,(p_1/p_2)^{1/(k-1)} < 1$.
+Check values for $k=1.4$, $\mathrm{Ma}_1=2$: $\mathrm{Ma}_2 = 0.5774$,
+$p_2/p_1 = 4.5$, $p_{02}/p_{01} = 0.7209$.
+
+\paragraph{The converging--diverging nozzle at a back pressure.}
+Let $\mathrm{Ma}_e^{-}$ and $\mathrm{Ma}_e^{+}$ be the subsonic and supersonic roots of
+(\ref{eq:laval-isentropic}) at the exit area ratio $A_e/A^{*}$.  Three back
+pressures follow: $p_{b1} = p(\mathrm{Ma}_e^{-})$, at which the throat becomes sonic;
+$p_{b3} = p(\mathrm{Ma}_e^{+})$, the design condition; and
+$p_{b2} = p_{b3}\,(p_2/p_1)(\mathrm{Ma}_e^{+})$, which holds a normal shock at the exit
+plane.  For $p_b > p_{b1}$ the flow is subsonic throughout and the mass flow is
+$\dot m_{\mathrm{choked}}\,(A_e/A^{*})/(A/A^{*})(\mathrm{Ma}_e)$ with $\mathrm{Ma}_e$
+from $p_b/p_0$.  For $p_{b2} < p_b < p_{b1}$ a normal shock stands in the diverging
+part at the area $A_s$ for which the exit pressure equals $p_b$: behind it the
+sonic area is $A^{*}\,p_{01}/p_{02}$, and the page finds $A_s$ by bisection.  For
+$p_{b3} < p_b < p_{b2}$ the nozzle flows full and the jet is over-expanded; for
+$p_b < p_{b3}$ it is under-expanded.  The jets outside the nozzle and the
+separation of a real diverging section are not computed.
+
+\paragraph{The ejector: a one-dimensional model.}
+The page's model takes one perfect gas on both sides, the suction gas at rest and
+mixing at the suction pressure $P_s$, with efficiencies $\eta_n$ (motive nozzle),
+$\eta_x$ (mixing, on the momentum) and $\eta_d$ (diffuser), all assumed.  With
+$\omega$ the entrainment ratio (suction mass flow over motive mass flow),
+\begin{equation}
+V_m = \sqrt{2\,\eta_n\,c_p\,T_m\left[1 - \left(\frac{P_s}{P_m}\right)^{(k-1)/k}\right]}, \quad
+V_x = \frac{\sqrt{\eta_x}\,V_m}{1+\omega}, \quad
+T_x = \frac{T_m + \omega\,T_s}{1+\omega} - \frac{V_x^2}{2\,c_p}, \quad
+\frac{P_d}{P_s} = \left(1 + \frac{\eta_d\,V_x^2}{2\,c_p\,T_x}\right)^{k/(k-1)}.
+\label{eq:laval-ejector}
+\end{equation}
+The compression ratio $P_d/P_s$ falls as $\omega$ rises; the page solves
+(\ref{eq:laval-ejector}) for $\omega$ by bisection.  A stage built for a design
+compression ratio is drawn with a constant $\omega$ up to that discharge pressure
+(the critical discharge pressure: both streams are choked and the discharge is not
+felt at the suction) and, beyond it, with the $\omega$ of (\ref{eq:laval-ejector})
+down to zero.  For $N$ stages in series the motive steam of a stage is its load over
+its $\omega$; with a condenser after each stage every stage draws the original
+(non-condensable) load, and without it a stage also draws the steam of the stages
+before it.  The dry vacuum pump it is compared with is charged the adiabatic work
+$\dot m_s\,c_p\,T_s\,[(P_d/P_s)^{(k-1)/k} - 1]/\eta_p$.
+
+\paragraph{Validity, and what this is checked against.}
+A perfect gas with one $k$; frictionless, adiabatic, one-dimensional flow; a shock
+of no thickness.  Steam is treated as an ideal gas and its condensation in the
+motive nozzle is not computed.  The ejector model has three assumed efficiencies and
+no air-equivalent correction for the molar mass and temperature of the load: it gives
+directions, and a real ejector is specified on its maker's tested curve.  The evidence
+is internal (\file{gui/tests/lavalNozzle.test.ts}): the check values above, which are
+exact consequences of (\ref{eq:laval-isentropic}) and (\ref{eq:laval-shock}) and are
+the values of the standard tables; conservation of mass and of stagnation temperature
+along every nozzle profile, through the shock; and the energy and round-trip
+identities of the ejector model.  \emph{No measurement and no primary source page was
+read}: the texts the page lists (a compressible-flow textbook, the classical treatise,
+two papers on one-dimensional ejector analysis and a practitioner's book on steam
+ejectors) are bibliographic records, verified as records only.  Found while
+recording the engine's heat capacities: the catalogue's ideal-gas polynomial of
+nitrogen and oxygen turns down between 1200 and 1500\,K (air: 33.48 then
+31.52\,J\,mol$^{-1}$\,K$^{-1}$), which is not physical; the page stops at 1200\,K.
 
 \subsection{A valve in its line: authority, the installed flow and the gain}\label{sec:control-valve}
 
@@ -39409,6 +39789,86 @@ wetter.
 \end{tutoriallink}
 
 % ---------------------------------------------------------------------
+\section{Heat transfer between two streams: balances, rate equation and the overall
+coefficient}\label{sec:heat-between-two-streams}
+
+The EduTool \emph{Heat transfer between two streams} is the first chapter of the Heat family (C674).  It starts at
+the wall that separates a hot from a cold fluid, before any integrated method: the energy balance of each stream, the
+local rate equation, and the overall coefficient as resistances in series.  The log-mean difference and the
+effectiveness of Section~\ref{ch:hx-entu} are two integrated forms of these relations.  Symbols: $Q$ duty (kW); $H$
+enthalpy flow of a stream (kW); $C = m\,c_p$ heat capacity rate (kW/K); $\lambda$ latent heat (kJ/kg); $T_h$, $T_c$
+bulk temperatures of the hot and the cold fluid at an element of wall (K); $U$ overall coefficient (W\,m$^{-2}$\,K$^{-1}$);
+$h$ film coefficient (W\,m$^{-2}$\,K$^{-1}$); $R_f$ fouling resistance (m$^2$\,K\,W$^{-1}$); $\delta$, $k$ thickness (m)
+and thermal conductivity (W\,m$^{-1}$\,K$^{-1}$) of the wall; $r_i$, $r_o$ inner and outer radius of a tube (m); $A$
+area measured from the end at which the hot stream enters (m$^2$).
+
+\paragraph{Energy balance of each stream.}  At steady state, with no shaft work and no loss to the surroundings,
+\begin{equation}
+  Q = H_{h,\mathrm{in}} - H_{h,\mathrm{out}} = H_{c,\mathrm{out}} - H_{c,\mathrm{in}} .
+  \label{eq:h2s-balance}
+\end{equation}
+For a stream that only changes temperature, with constant $c_p$, $Q = C_h (T_{h,\mathrm{in}} - T_{h,\mathrm{out}})
+= C_c (T_{c,\mathrm{out}} - T_{c,\mathrm{in}})$; for a saturated pure fluid condensed or boiled at constant
+pressure, $Q = m\lambda$ at one temperature, and its heat capacity rate is infinite.
+
+\paragraph{Local rate equation.}  Through an element of wall of area $dA$,
+\begin{equation}
+  dQ = U\,(T_h - T_c)\,dA ,
+  \label{eq:h2s-rate}
+\end{equation}
+which defines $U$ on the area it is referred to.
+
+\paragraph{Overall coefficient.}  The same flux crosses every layer, so the resistances add.  For a plane wall
+\begin{equation}
+  \frac{1}{U} = \frac{1}{h_h} + R_{f,h} + \frac{\delta}{k} + R_{f,c} + \frac{1}{h_c} ,
+  \label{eq:h2s-plane}
+\end{equation}
+and for a tube, with $U$ referred to the outer surface,
+\begin{equation}
+  \frac{1}{U_o} = \frac{1}{h_o} + R_{f,o} + \frac{r_o \ln(r_o/r_i)}{k}
+      + \frac{r_o}{r_i}\left(R_{f,i} + \frac{1}{h_i}\right) , \qquad U_o A_o = U_i A_i .
+  \label{eq:h2s-tube}
+\end{equation}
+Equation~\eqref{eq:h2s-tube} is what the \code{heatExchanger} unit evaluates in \code{model geometry;}
+(\code{HeatExchanger.cpp}, through \code{shellTubeDesign::overall}); it publishes the three clean terms as the kpis
+\code{R\_outer}, \code{R\_wall} and \code{R\_inner}, the film coefficients as \code{h\_outer} and \code{h\_inner}, and
+the fouling terms only when the case declares \code{foulingTubeSide} or \code{foulingShellSide}.  $U$ is lower than the
+lowest film coefficient, and the largest resistance controls.  The wall temperature on the hot face follows from
+$U (T_h - T_c) = h_h (T_h - T_{w,h})$.
+
+\paragraph{Temperature profiles.}  The balances of the two streams on the element, $C_h\,dT_h = -dQ$ and
+$C_c\,dT_c = \pm dQ$ (upper sign co-current, lower sign counter-current), with Eq.~\eqref{eq:h2s-rate} give, for
+$\Delta T = T_h - T_c$,
+\begin{equation}
+  \frac{d\,\Delta T}{dA} = -U\,\Delta T \left(\frac{1}{C_h} \pm \frac{1}{C_c}\right) , \qquad
+  \Delta T(A) = \Delta T_1 \exp\!\left[-U A \left(\frac{1}{C_h} \pm \frac{1}{C_c}\right)\right]
+  \label{eq:h2s-profile}
+\end{equation}
+for constant $U$ and heat capacity rates.  Integrated over the area, $Q = U A F\,\Delta T_\mathrm{lm}$ with
+$\Delta T_\mathrm{lm} = (\Delta T_1 - \Delta T_2)/\ln(\Delta T_1/\Delta T_2)$ and $F = 1$ for co-current and
+counter-current flow; written without the outlet temperatures, the same integral is the effectiveness
+relation~\cite{SerthLestina2014} of Section~\ref{ch:hx-entu}.  With one stream at constant temperature $C_r = 0$ and $\varepsilon = 1 - \exp(-\mathrm{NTU})$
+for every arrangement.
+
+\paragraph{Worked example and what the page computes.}  The page runs
+\file{tutorials/steady/heat/heatExchanger02\_geometry\_U} as shipped (water on both sides, one shell pass and two tube
+passes, Gnielinski~\cite{Gnielinski1976} on the tube side and the Kern method~\cite{Kern1950} on the shell side, no fouling declared) and reads the kpis and
+the enthalpy flows of the four streams.  Its own arithmetic is limited to the two differences of enthalpy flows, the
+products $C\,\Delta T$, the sum of the three resistances with its reciprocal and shares, the logarithmic mean of the
+terminal differences and the ratio $Q/(U A\,\Delta T_\mathrm{lm})$, which is the correction factor of the two tube
+passes.  The four problems of the page (a plane wall with fouling, a tube wall with a controlling gas film, an oil
+cooler in both flow directions, condensing steam at $C_r = 0$) are computed by the page on the numbers of their
+statements.
+
+\paragraph{Validity.}  Equations~\eqref{eq:h2s-balance} and \eqref{eq:h2s-rate} hold for every exchanger in which a
+wall separates the two fluids; Eq.~\eqref{eq:h2s-profile} and the integrated forms need constant $U$ and heat capacity
+rates, so an exchanger in which a stream changes phase over part of the area is treated by zones.  The radiant section
+of a fired heater obeys Eq.~\eqref{eq:h2s-balance} but not Eq.~\eqref{eq:h2s-rate}.  The film coefficients are taken as
+given; the table of industrial variants on the page is the page's classification.  Source: the unit source
+\code{src/unitOperations/heatTransfer/HeatExchanger.cpp} and the case named above; Bowman, Mueller and Nagle,
+\emph{Trans.\ ASME} 62 (1940) 283--293, for the correction factor $F$, cited by its bibliographic record only.
+
+% ---------------------------------------------------------------------
 \section{Two-stream heat exchanger: the $\varepsilon$-NTU rating
 method}\label{ch:hx-entu}
 
@@ -41361,6 +41821,81 @@ is fitted to the recorded numbers; Kirkbride's exponent is the literature's.
 point of a design curve, a \code{designSpec} on a rigorous column; change
 \code{feedStage} to reproduce any row of a sweep.  EduTools $\to$ \emph{Where to
 feed} --- the four cards on recorded sweeps of the feed stage.
+\end{tutoriallink}
+
+\section{The column as a system: balances, profiles and the glass column}\label{sec:column-as-a-system}
+
+(The balances are the textbook ones \cite{SeaderHR2016}; what is specific to the
+engine is which numbers it publishes, stage by stage, and what they do not
+mean.)
+
+\begin{whatyoulllearn}
+How a column's two products, its two duties and its internal flows are tied by
+the overall material and energy balances before any stage is solved; what the
+engine publishes for every stage of a rigorous column (temperature, liquid and
+vapour composition, the feed marker) and for the column (duties, boil-up,
+reflux); how the tray rating that follows the solution reads those profiles;
+and what the glass-column figure draws from them and what it merely decorates.
+\end{whatyoulllearn}
+
+\subsection*{The balances that close the system}
+
+A column of $N$ equilibrium stages (stage~1 at the top, the reboiler the last, a
+total condenser outside the count) takes a feed $F$ of composition $z_i$ and
+returns a distillate $D$ and bottoms $B$.  Whatever happens inside,
+\begin{equation}\label{eq:colsys-overall}
+F=D+B,\qquad F\,z_i=D\,x_{D,i}+B\,x_{B,i}.
+\end{equation}
+The condenser (total) returns the reflux $L_0=R\,D$ and the vapour leaving stage~1 is
+\begin{equation}\label{eq:colsys-condenser}
+V_1=(R+1)\,D,\qquad Q_C=V_1\,(h_{V,1}-h_{L,D}),
+\end{equation}
+negative in the engine (\code{Q\_condenser\_kW}: heat leaves).  At the foot, the
+liquid leaving stage $N-1$ is the boil-up plus the bottoms,
+\begin{equation}\label{eq:colsys-reboiler}
+L_{N-1}=V_N+B,
+\end{equation}
+and the whole first law, with $h_F$ the molar enthalpy of the feed,
+\begin{equation}\label{eq:colsys-energy}
+F\,h_F+Q_R=D\,h_D+B\,h_B+\lvert Q_C\rvert.
+\end{equation}
+The feed's thermal state decides how the two duties differ: a partly vaporised
+feed brings part of the vapour with it and the reboiler supplies less than the
+condenser removes; a liquid below its bubble point does the opposite.  The
+engine closes Eq.~\eqref{eq:colsys-energy} on the reboiler (\code{Q\_reboiler\_kW})
+and checks it against the reboiler's own envelope on the solver's stage traffic
+(\code{Q\_reboiler\_ownEnvelope\_kW}).
+
+\subsection*{What the engine publishes for each stage}
+
+The profile of a rigorous column (\file{src/unitOperations/distillation/ColumnPublish.cpp})
+carries, stage by stage, the temperature $T_j$, the liquid and vapour mole
+fractions $x_{j,i}$, $y_{j,i}$ and the feed marker.  The temperature profile is
+the bubble point of each stage's liquid; it is steepest where the composition
+changes fastest, in the middle of each section, and flat across the feed.  With
+a \code{hydraulics} block the rating pass adds, for each tray, the approach to
+flooding, the pressure drop, the downcomer backup and the surface tension it
+used.  The stage flows $L_j$, $V_j$ of the full MESH are not in the profile;
+only the two section values of constant molar overflow are, for the Wang--Henke
+model.  A page that needs them says so and draws nothing in their place; it does
+not reconstruct them from Eq.~\eqref{eq:colsys-condenser} and the profile.
+
+\subsection*{Validity and what the picture does not say}
+
+(i) A drawn tray is an equilibrium stage; a real tray separates less, and no
+efficiency is declared in the case.  (ii) The rating runs after the solution and
+never feeds back: the column is solved at one pressure, the rated pressure drop
+is reported and not applied to the stage temperatures, and a tray rated at 98\,\%
+of flood still separates as an ideal stage in the model.  (iii) The clear-liquid
+height of the correlation is not the froth depth of a real tray.  (iv) The
+engine's weep check exists only when the case declares the weep constant.
+(v) Everything is steady state.
+
+\begin{tutoriallink}
+\file{tutorials/steady/distillation/column35\_glass\_column} --- the benzene/toluene
+full-MESH column of \file{column06\_fullMESH}, rated at a declared diameter with the
+property dictionary of \file{column09\_tray\_hydraulics}; every number of the glass
+figure is one that case publishes.
 \end{tutoriallink}
 
 \section{Designing a network of columns}\label{ch:column-network}
@@ -44630,6 +45165,62 @@ activities it was fitted over.  Every case on the page is a hypothetical teachin
 numbers, not a diagnosis of a plant.  Source: the unit sources named above; the cases \code{solidDryer01\_sugar},
 \code{solidDryer02\_starved\_air}, \code{evapDryer02\_energy\_limited}, \code{sprayDryer06\_rea} and \code{dryer01\_sucrose\_tray}.
 
+\subsection{Moisture and heat balances of a dryer; heat supply and vapour destination}\label{sec:drying-balance}
+The EduTool \emph{Moisture and heat balances of a dryer} is the first chapter of the Drying family (C674).  It starts at the wet solid,
+before any gas: the water to remove, the heat that takes, and the two independent choices by which the handbooks classify a dryer, how the
+heat reaches the solid and where the vapour goes.  Psychrometry serves one of the three vapour destinations and is not needed by the other
+two.  Symbols: $w$ moisture on the wet basis (kg water/kg wet solid), $X$ moisture on the dry basis (kg water/kg dry solid), $F$ wet feed
+(kg\,s$^{-1}$), $m_s$ dry solid (kg\,s$^{-1}$), $m_w$ water evaporated (kg\,s$^{-1}$), $\lambda$ latent heat of water (kJ\,kg$^{-1}$),
+$T_e$ the temperature at which the water evaporates, $T_f$ the feed temperature, $c_s$, $c_w$, $c_g$, $c_v$ the specific heat capacities of
+dry solid, liquid water, dry gas and vapour (kJ\,kg$^{-1}$\,K$^{-1}$), $G$ dry carrier gas (kg\,s$^{-1}$), $Y$ humidity ratio (kg vapour/kg
+dry gas), $P$ the chamber pressure, $S$ the steam circulated (kg\,s$^{-1}$).
+
+\paragraph{Equations as on the page.}  The dry solid is conserved, so the water balance is written on the dry basis:
+\begin{equation}
+  X=\frac{w}{1-w},\qquad m_s = F\,(1-w_{\text{in}}),\qquad m_w = m_s\,(X_{\text{in}}-X_{\text{out}}).
+\end{equation}
+The least heat delivered to the solid (the energy floor of any dryer), for free water and a product leaving at $T_e$, is
+\begin{equation}
+  Q_{\min} = m_w\,\lambda(T_e) + m_s\,(c_s + X_{\text{in}}\,c_w)\,(T_e - T_f).
+\end{equation}
+The vapour destination fixes $T_e$ and the form of the vapour balance.  \emph{Into a carrier gas} ($T_e$ the wet-bulb temperature of the
+gas while the surface is wet):
+\begin{equation}
+  m_s\,(X_{\text{in}}-X_{\text{out}}) = G\,(Y_{\text{out}}-Y_{\text{in}}),\qquad
+  Q_h = G\,(c_g + Y_{\text{in}}\,c_v)\,(T_{\text{in}}-T_0),\qquad
+  G\,(h_{\text{in}}-h_{\text{out}}) = m_s\,(i_{\text{out}}-i_{\text{in}}),
+\end{equation}
+with $Q_h$ the duty of a gas heater from the ambient temperature $T_0$, $h$ the enthalpy of humid gas per kg of dry gas and $i$ that of the
+wet solid per kg of dry solid, the last relation for an adiabatic casing.  \emph{Into a condenser under vacuum} (contact heating):
+\begin{equation}
+  m_c = m_s\,(X_{\text{in}}-X_{\text{out}}),\qquad Q_c = m_c\,\lambda(T_e),\qquad T_e = T^{\text{sat}}(P),
+\end{equation}
+with $m_c$ the condensate and $Q_c$ the condenser duty for saturated vapour condensed to saturated liquid; the heat through the wall is
+$Q_{\min}$ plus the casing losses.  \emph{Into superheated steam} (the steam recirculated through a reheater, the excess purged):
+\begin{equation}
+  m_p = m_s\,(X_{\text{in}}-X_{\text{out}}),\qquad
+  S\,c_v\,(T_{S,\text{in}}-T_{S,\text{out}}) = Q_{\min} + m_w\,c_v\,(T_{S,\text{out}}-T_e),
+\end{equation}
+with $m_p$ the steam purged and $T_e$ the saturation temperature at the loop pressure.
+
+\paragraph{What is the engine's and what is the page's.}  The convective route of the chapter's worked example is a run of
+\code{steady/drying/solidDryer01\_sugar} as shipped (\code{solidDryer}, \file{SolidDryer.cpp}): the page reads the kpis \code{X\_initial},
+\code{X\_final}, \code{X\_equilibrium}, \code{water\_removed}, \code{drySolid\_flow}, \code{T\_out} and \code{T\_wetbulb} and the molar flow,
+composition, temperature and enthalpy flow of the four streams.  Page arithmetic on those: $m_s$ as the product flow over $1+X_{\text{out}}$;
+$G$ and $Y$ of a gas stream from its molar flow, its mole fractions and the molar masses of water, N$_2$, O$_2$ and Ar; the two sides of the
+water balance; the sum of the four enthalpy flows.  The heater duty $Q_h$ is the page's balance on the engine's air stream with declared
+constants ($T_0=293.15$~K, $c_g=1.005$, $c_v=1.88$~kJ\,kg$^{-1}$\,K$^{-1}$), because the case declares hot air and no heater.  The contact
+route under vacuum is wholly the page's balance, on declared round values (chamber at 20~kPa, water saturated there at 333.21~K with
+$\lambda=2357.5$~kJ\,kg$^{-1}$, $c_w=4.18$ and $c_s=1.25$~kJ\,kg$^{-1}$\,K$^{-1}$): the engine has no contact dryer and no vacuum dryer
+(C664), and the page says so.  The four problems are the same balances on new states, with the worked solution apart from the statement.
+
+\paragraph{Validity.}  Free water (no heat of sorption, no boiling-point rise of bound moisture); the product leaves at $T_e$; no casing
+loss; constant heat capacities; the humid heat taken at the inlet humidity.  The relations are balances: they size no dryer, since they
+contain neither a drying rate nor a wall heat-transfer coefficient.  Source: the classification into direct and indirect dryers follows
+Perry's Chemical Engineers' Handbook (9th ed., Section~12, p.~12-35) and the Handbook of Industrial Drying (Mujumdar, 3rd ed., Chapter~1,
+sections 1.5.1--1.5.2); the balances are conservation of dry solid, of water and of energy; no source was verified for the placing of
+dryer types in the superheated-steam column of the page's figure.
+
 \subsection{Equilibrium moisture content in two gas states}\label{sec:drying-two-rooms}
 The EduTool \emph{Which towel dries first?} (the first chapter of the Drying family) dries two equal trays in two airs of different
 humidity and asks which dries first and whether the humid one ever gets as dry.  The page's witness is \code{batchDryer}
@@ -46545,6 +47136,8 @@ Transfer'', AECU-4439, U.S. Atomic Energy Commission, 1959.  The
 critical-heat-flux analysis behind \code{ZuberCHF} --- the ceiling the
 boiling dispatch refuses to design above.
 
+\bibitem{Levenspiel1999} Levenspiel, O., \emph{Chemical Reaction Engineering}, 3rd ed., Wiley, 1999, ISBN 047125424X.
+
 \bibitem{Langmuir1918} Langmuir, I., ``The adsorption of gases on plane
 surfaces of glass, mica and platinum'', \emph{J.\ Am.\ Chem.\ Soc.} \textbf{40}
 (1918) 1361.  The isotherm Eq.~\eqref{eq:langmuir} rests on.
@@ -47118,6 +47711,16 @@ Chemical Engineering Progress Monograph Series No.\ 2, AIChE, 1954.
 The rotary-wheel and nozzle atomiser correlations behind the spray-dryer
 droplet size.
 
+\bibitem{SerthLestina2014} Serth, R. W. \& Lestina, T. G., \emph{Process
+Heat Transfer: Principles, Applications and Rules of Thumb}, 2nd ed.,
+Academic Press, 2014.  Secs.~9.2--9.3 (nucleate boiling correlations, mixture
+and bundle effects, critical heat flux) and 10.3.5 (kettle shell diameter)
+are the equations of Sec.~\ref{sec:kettle-boiling} as implemented; Example~9.1
+is the \code{verify()} anchor of \code{Mostinski} and \code{Cooper}.
+Secs.~9.5.2 (Chen's correlation and the fits of its two figures), 9.5.6
+(Eq.~9.84) and 10.5 (vertical thermosiphon design), with Examples~9.7 and
+10.4, are Sec.~\ref{sec:thermosiphon-reboiler}.
+
 \bibitem{Gnielinski1976} Gnielinski, V., 1976.  The lower-scatter
 turbulent in-tube correlation on Petukhov's smooth-tube friction factor;
 Choupo's \code{Gnielinski} model and the default tube-side film.  As
@@ -47140,16 +47743,6 @@ heat-exchanger design chapter.
 corresponding states for calculation of heat transfer and critical heat
 flux'', \emph{Teploenergetika} \textbf{4} (1963) 66.  Not read; used as
 printed in \cite{SerthLestina2014}.
-
-\bibitem{SerthLestina2014} Serth, R. W. \& Lestina, T. G., \emph{Process
-Heat Transfer: Principles, Applications and Rules of Thumb}, 2nd ed.,
-Academic Press, 2014.  Secs.~9.2--9.3 (nucleate boiling correlations, mixture
-and bundle effects, critical heat flux) and 10.3.5 (kettle shell diameter)
-are the equations of Sec.~\ref{sec:kettle-boiling} as implemented; Example~9.1
-is the \code{verify()} anchor of \code{Mostinski} and \code{Cooper}.
-Secs.~9.5.2 (Chen's correlation and the fits of its two figures), 9.5.6
-(Eq.~9.84) and 10.5 (vertical thermosiphon design), with Examples~9.7 and
-10.4, are Sec.~\ref{sec:thermosiphon-reboiler}.
 
 \bibitem{Palen1988} Palen, J. W., ``Shell-and-tube reboilers'', in
 \emph{Heat Exchanger Design Handbook}, vol.~3, Hemisphere, 1988.  The design

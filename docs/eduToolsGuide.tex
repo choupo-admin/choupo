@@ -612,6 +612,29 @@ curves, the candidate matches, the violation identity, and an explicit
 \emph{What this pass does not do}.}
 
 % ---------------------------------------------------------------------
+\subsection*{Mole and energy balances of a chemical reactor \quad(\code{tool=reactor-balances})}\label{sec:edu-reactor-balances}
+The first chapter of the Reactors family (C674, 2026-12-12), written as a handbook chapter.  The family's chapters, in order, are
+\emph{Balances} (\code{reactor-balances}), \emph{Rate constants} (\code{how-do-we-know-k}), \emph{Sizing} (\code{levenspiel}),
+\emph{Models} (\code{reactor-ladder}), \emph{Equilibrium limit} (\code{approach-to-equilibrium}), \emph{Feed ratio}
+(\code{limiting-reactant}), \emph{Stability} (\code{vanheerden}), \emph{Pellet} (\code{thiele}) and \emph{Fluidised bed}
+(\code{fluidised-beds}); the order is a suggestion, not a lock.  The chapter starts at the reacting volume, before any reactor model or
+graphical method.  Sections, each titled by its quantity: the mole balance of a species on a reacting volume,
+$F_{j0} - F_j + \int_V r_j\,\mathrm{d}V = \mathrm{d}N_j/\mathrm{d}t$, with a figure of the volume and its three ideal forms;
+stoichiometry, extent and conversion; the batch reactor; the continuous stirred tank; the plug-flow reactor and the fixed bed on its
+catalyst mass; the energy balance, the duty of an isothermal reactor and the adiabatic temperature rise; a table of the industrial reactors
+(batch and semibatch vessels, stirred tanks, tubes, adiabatic and multitubular fixed beds, fluidised beds, gas-liquid and three-phase
+reactors) by phases, flow pattern and thermal mode, with the chapter of the family that treats each and the two it does not treat.  The
+worked example runs three shipped cases of one reaction live: \code{steady/reactors/cstr01\_first\_order},
+\code{steady/reactors/pfr01\_first\_order} and \code{steady/reactors/pfr04\_adiabatic}.  The engine gives the stream flows, the
+conversions, the extent and rate of the tank, the space time, the duties, the heat of reaction and the adiabatic temperature rise; the page
+closes the balance of each of the four species on screen (in, out, generation, residual), sets the closed forms
+$\mathrm{Da}/(1+\mathrm{Da})$ and $1-\exp(-\mathrm{Da})$ beside the engine's conversions and the extent times the heat of reaction beside
+the duty, and marks each number engine or page.  Four open problems on a new state (batch time, tank volume, tube volume, adiabatic
+temperature rise) close the chapter, each with its worked solution folded apart from the statement and the error most often made; the
+chapter has no multiple-choice questions.  Theory: Section~\ref{sec:reactor-balances}.
+\declaredanchor{sec:reactor-balances}
+
+% ---------------------------------------------------------------------
 \subsection*{Reactor sizing: the Levenspiel plot \quad(\code{tool=levenspiel})}\label{sec:edu-levenspiel}
 The volume of a continuous reactor from the reciprocal rate, written as a handbook chapter with a live engine.  The opening paragraph is the
 summary: on a plot of $1/(-r_A)$ against conversion $X$ the plug-flow design $V = F_{A0}\int_0^X \mathrm{d}X/(-r_A)$ is the area under the curve
@@ -741,6 +764,48 @@ states between two limit volumes, the case's own volume inside); the removal lin
 criterion $B > 4\gamma/(\gamma - 4)$ for one first-order reaction.  The engine finds the roots by scanning a temperature grid and
 bisecting each sign change, so two roots closer than one cell are not resolved, which a limit states.  Five worked examples, four
 optional problems, the limits and the references.
+
+\subsection*{The Thermodynamics family \quad(\code{family=thermodynamics})}
+Thermodynamics is read as a family whose first chapter is \emph{Balances} (\code{thermodynamic-system}), followed by
+\emph{Temperature} (\code{what-is-temperature}), \emph{Entropy} (\code{what-is-entropy}) and \emph{Experiments}
+(\code{thermo-experiments}); the order is a suggestion, not a lock
+(C674, 2026-12-12; \file{docs/design/c674-thermodynamics-family.md}).  The family is flat.  The reading path of the same name
+(\code{path=thermodynamics}) is a separate list and is unchanged.
+
+\subsection*{System, state and balances \quad(\code{tool=thermodynamic-system})}\label{sec:edu-thermodynamic-system}
+The first chapter of the Thermodynamics family, written as a handbook chapter.  It starts from a system and its boundary, with no fluid
+named.  Sections, each titled by its quantity: system and boundary, with a figure of one control volume (streams, heat and work positive
+into the system, entropy generated inside) and the three switches closed, steady and adiabatic; the mass, energy and entropy balances,
+accumulation $=$ in $-$ out $+$ generation, with mass in kg; state and its variables, the phase rule and the two variables that fix a
+stream, with the pairs of the \code{flashSpec} operation; the energy balance of a steady flow device and the enthalpy; the entropy
+balance of a steady flow device, the isentropic reference, the efficiency, and the temperature at which a heat is priced; where the
+subject divides.  Two worked examples are live runs: the steam turbine of \code{steady/power/rankine03\_wet\_exhaust} (energy balance
+closed on the engine's enthalpy flows and shaft work; entropy generated read from the unit's row of the entropy balance and recomputed
+from the two entropy flows) and the condenser of \code{steady/power/rankine04\_wet\_condenser} (duty against the enthalpy change; the
+entropy generated at the engine's boundary, the condensing temperature, and, as arithmetic of the page, at a cooling-water boundary).
+Three open problems on new states close the chapter, each with its worked solution folded apart from the statement and the error most
+often made: a turbine and a throttling valve, whose states are returned live by the \code{flashSpec} operation, and a heater on air
+solved with a constant heat capacity beside a live run of \code{steady/thermo/air01\_heater\_expand}.  The chapter has no
+multiple-choice questions.  Theory: Section~\ref{sec:thermo-system-balances}.
+\declaredanchor{sec:thermo-system-balances}
+
+\subsection*{Experiments in thermodynamics \quad(\code{tool=thermo-experiments})}\label{sec:edu-thermo-experiments}
+The last chapter of the Thermodynamics family (C679), written as a handbook chapter.  Each experiment is one apparatus with the same six
+parts: the apparatus drawn from the numbers of a run, a prediction typed first (one number; never locked, never graded, never stored; the
+page prints the typed number, the engine's number and their difference, and nothing else), one control, the reading from the engine, the
+line of each balance with the vanishing terms struck out and the surviving line evaluated, and open problems on new states.  The first
+experiment is the adiabatic piston: one mole of nitrogen in an insulated cylinder, the same pressure change applied reversibly (the
+\code{flashSpec} pair \code{PS}), or suddenly against a constant external pressure (the pair \code{PH}, with the enthalpy target
+$h_2 = h_1 + (P_2 - P_1)v_1$ formed by the page from two engine numbers), in 1, 2, 4 or 8 lots of equal pressure ratio, and, at the
+end of the pressure slider, free expansion into an evacuated space.  The reading is the final temperature, the work received and the
+entropy generated of the chosen path beside those of the reversible path, with the cylinders drawn at their heights and a
+temperature--entropy sketch.  Every state is a live run of \code{props/thermo/piston01\_adiabatic\_n2}; each number is marked engine or
+page.  Two open problems on new states close the chapter, with the worked solution folded apart from the statement: two lots of
+weights with a constant-heat-capacity solution beside the engine's, and a sudden compression followed by a sudden release, with the heat
+to be removed afterwards and the entropy that leaves with it.  The chapter has no multiple-choice questions.  Later experiments of the
+same layout are added to the same page.  Theory: Section~\ref{sec:thermo-experiments}.
+\declaredanchor{sec:thermo-experiments}
+
 \subsection*{Temperature \quad(\code{tool=what-is-temperature})}\label{sec:edu-what-is-temperature}
 Temperature as the property of a system that fixes the direction of heat exchange with another system and is equal in two systems in
 thermal equilibrium, written as a handbook chapter.  The figure comes first: two bodies of water in thermal contact, $T$ against
@@ -1991,17 +2056,38 @@ simulated value.  The figure is the index of the Process Design Heuristics guide
 chapter.  The engine computes nothing of this subject; the worked examples are arithmetic on counts and cost ratios.
 
 \subsection*{The Drying family \quad(\code{family=drying})}
-Drying is read as one family of five chapters, in a handbook's order, each using the quantities of the ones before it:
-\emph{Chart} (\code{psychro}), \emph{Equilibrium} (\code{which-towel-dries-first}), \emph{Curve} (\code{drying}),
-\emph{Selection} (\code{dryer-selection}) and \emph{Diagnosis} (\code{why-did-it-not-dry}); the order is a suggestion, not a lock.
-Since 2026-12-06 all five are handbook chapters with a live engine (\file{docs/design/c535-handbook-chapter.md}): the opening
+Drying is read as one family of six chapters, in a handbook's order, each using the quantities of the ones before it:
+\emph{Balances} (\code{drying-balance}), \emph{Gas-side chart} (\code{psychro}), \emph{Equilibrium}
+(\code{which-towel-dries-first}), \emph{Curve} (\code{drying}), \emph{Selection} (\code{dryer-selection}) and \emph{Diagnosis}
+(\code{why-did-it-not-dry}); the order is a suggestion, not a lock.  The family opens on the wet solid and its balances (C674,
+2026-12-10): the chart serves drying into a carrier gas, one of three vapour destinations, and a dryer under vacuum needs none.
+Since 2026-12-06 all are handbook chapters with a live engine (\file{docs/design/c535-handbook-chapter.md}): the opening
 paragraph is the summary, the figure and its controls follow at once, one section per quantity or method titled by it, worked
 examples with the engine's numbers where the quantity is defined, optional problems last, and nothing waits for an answer.  The
 earlier release of the pages stays reachable at \file{/v2612/app/}.  The entries below describe each chapter in turn.
 
+\subsection*{Moisture and heat balances of a dryer \quad(\code{tool=drying-balance})}\label{sec:edu-drying-balance}
+The first chapter of the Drying family, written as a handbook chapter.  It starts at the wet solid, before any gas.  Sections, each titled
+by its quantity: moisture content on the dry and wet bases and the water to remove from a conserved flow of dry solid,
+$m_w = m_s (X_\mathrm{in} - X_\mathrm{out})$; the heat requirement, the latent heat of that water at the temperature at which it
+evaporates plus the sensible heat of the wet feed (the energy floor of any dryer); heat supply and vapour destination, the two independent
+choices that classify a dryer, with a figure that sets three heat supplies (hot gas, heated wall, radiation or dielectric field) against
+three vapour destinations (carrier gas, condenser under vacuum, superheated steam), each column head with its pressure, the temperature of
+the wet solid and its water balance, and the dryer types of industry in the cells; then the balance of each destination: into a carrier
+gas, $m_s (X_\mathrm{in} - X_\mathrm{out}) = G (Y_\mathrm{out} - Y_\mathrm{in})$ with the heater duty and the enthalpy balance, and a
+pointer to the chart chapter; into a condenser under vacuum, where the chamber pressure fixes the temperature of the solid and the
+condensate equals the water removed; into superheated steam, where the steam purged equals the water removed.  The worked example carries
+one solid through two routes.  The direct dryer is a live run of \code{steady/drying/solidDryer01\_sugar}: the engine's moisture contents,
+water removed, temperatures and enthalpy flows, with the humidity ratios and both sides of the water balance as page arithmetic on the
+engine's streams, and the heater duty as the page's balance.  The contact dryer under vacuum is a balance of the page on declared
+constants, marked as such; the page states that the engine has no contact or vacuum dryer.  Four open problems on a new state (a filter
+cake through all three destinations) close the chapter, each with its worked solution folded apart from the statement and the error most
+often made; the chapter has no multiple-choice questions.  Theory: Section~\ref{sec:drying-balance}.
+\declaredanchor{sec:drying-balance}
+
 \subsection*{Psychrometrics \quad(\code{tool=psychro})}
 The properties of a gas-vapour mixture and its psychrometric chart, written as a handbook chapter with a live engine, over any carrier
-gas and condensable pair the catalogue can serve.  The page is the \emph{Chart} chapter of the Drying family and the pilot of the handbook
+gas and condensable pair the catalogue can serve.  The page is the \emph{Gas-side chart} chapter of the Drying family and the pilot of the handbook
 form.  Its opening paragraph is the chapter's summary: what fixes a state (the total pressure and two properties), the governing relation
 $Y = (M_v/M_c)\,p_v/(P-p_v)$, and one engine number.  The chart and its controls come next, drawn by the engine at once, with the total
 pressure, the two axes and their units stated, and a read-out of what the engine reports for the state point: humidity ratio, relative
@@ -2432,8 +2518,8 @@ A handbook chapter with a live engine on the batch still.  The opening paragraph
 Weak-electrolyte equilibria and the reactive stage of a stripper, written as a handbook chapter with a live engine on the eight-stage column \code{steady/distillation/stripper02\_sour\_water\_h2s} (ammonia, carbon dioxide and hydrogen sulfide in water, Davies activity coefficients, ideal-gas vapour). The opening paragraph is the summary; the figure, the pH of every stage, and its control, the reflux ratio (0.3 to 1.0), come next, each change re-running the engine. Sections, each titled by its quantity: the dissociation of $\mathrm{H_2S(aq)}$ with $K_1(T)$ from the record by van't Hoff's relation; the speciation equations (mass action, master balances, electroneutrality) solved by Newton inside every stage; the effective K-value of a reactive stage, $K_i = y_i/x_i$ or $p_i^{\mathrm{eq}}/(P x_i)$; the pH profile, $\mathrm{pH} = -\log_{10}(\gamma_\mathrm{H} m_\mathrm{H})$; and the anchors of the numbers (the chemistry reproduces Edwards et al., AIChE J. 24(6):966--976, 1978, Tables 7 and 8, as verification of a transcription and not validation against measurements). Five worked examples: the apparent dissociation exponent against the record's, the charge balance, the effective ratios, the profile with the stored result of the case beside it, and the reflux sweep. The limits state the declared volatile list (H2S is not volatile in the case), the equilibrium stages and the declared feed state. Every number carries its origin mark.
 
 \subsection*{The Pressure and flow family \quad(\code{family=pressure-and-flow})}
-Pressure and flow is read as one family of six chapters, in a handbook's order: \emph{Pump} (\code{pump-system}), \emph{Gas line}
-(\code{gas-line}), \emph{Valve} (\code{control-valve}), \emph{Letdown} (\code{letdown}), \emph{Compression} (\code{compression}) and
+Pressure and flow is read as one family of seven chapters, in a handbook's order: \emph{Pump} (\code{pump-system}), \emph{Gas line}
+(\code{gas-line}), \emph{Nozzle and ejector} (\code{laval-nozzle}), \emph{Valve} (\code{control-valve}), \emph{Letdown} (\code{letdown}), \emph{Compression} (\code{compression}) and
 \emph{Selection} (\code{compressor-choice}); the order is a suggestion, not a lock.  Since 2026-12-06 they are handbook chapters with a
 live engine (\file{docs/design/c535-handbook-chapter.md}): the opening paragraph is the summary, the figure and its controls follow at
 once, one section per quantity or method titled by it, worked examples where the quantity is defined, optional problems last, and nothing
@@ -2572,6 +2658,32 @@ equation and to the mass and energy balances.  The page does not run the engine 
 chapter of Coulson and Richardson, Vol.~1 (catalogue record only; the chapter was not read for the page).
 Theory: Section~\ref{sec:pipe-gasline}.
 \declaredanchor{sec:pipe-gasline}
+
+\subsection*{Compressible flow in a nozzle and the steam ejector \quad(\code{tool=laval-nozzle})}\label{sec:edu-laval-nozzle}
+Compressible flow through a passage of varying area, for a reader who has never followed it (C673), in a fixed order.  First the
+three ideas, each with a labelled schematic: energy ($h_0 = h + V^2/2$), mass ($\dot m = \rho V A$) and sound ($\mathrm{Ma} = V/a$,
+with the speed of sound derived from a weak pressure pulse).  Then the area--velocity relation
+$\mathrm{d}A/A = (\mathrm{Ma}^2 - 1)\,\mathrm{d}V/V$, derived in seven lines with none left out; isentropic flow of a perfect gas
+and the choked throat; the normal shock.  Then three examples worked by hand (air expanded to Mach 2, the flue gas of methane with
+its own heat-capacity ratio, a normal shock), and five problems on new states to be solved on paper, each with its worked solution
+behind a fold and the usual place where it goes wrong.  Only then the interactive part: the converging-diverging nozzle with its
+back pressure varied (subsonic throughout, choked, a normal shock inside the diverging part, the over- and under-expanded jets),
+with the pressure along the nozzle between its two isentropic limits, the velocity and the speed of sound crossing at the throat,
+and the Mach number; the steam ejector of a vacuum column on a one-dimensional model with constant-pressure mixing (entrainment
+ratio, the plateau and the critical discharge pressure of a built stage, the design entrainment against the compression ratio);
+staged ejectors with and without condensers against a dry vacuum pump (steam, electricity, yearly cost, condensate); and the
+practical notes (the choked orifice as a meter, an ejector's constant steam consumption, the break and its hysteresis, wet steam,
+the cooling-water limit of a condenser, control by bleed, barometric legs).  \emph{What is the engine's:} the ideal-gas heat
+capacity of air, steam and the flue gas against temperature, a live \code{propertyScan1D} in the browser with a recorded
+\code{propertyPoint} run as the fallback, from which the heat-capacity ratio $k = C_p^{\mathrm{ig}}/(C_p^{\mathrm{ig}} - R)$ is
+taken at the stagnation temperature.  \emph{What is the page's:} every flow relation; the engine has neither a nozzle unit nor an
+ejector, and the page says so on each card.  The ejector's three efficiencies, the prices and the pump's efficiency are inputs.
+The test holds the relations to the tabulated values of $k = 1.4$ ($A/A^{*} = 1.6875$ and $p_0/p = 7.824$ at Mach 2; behind a
+normal shock at Mach 2, $\mathrm{Ma}_2 = 0.5774$ and $p_2/p_1 = 4.5$), and mass and stagnation temperature to conservation along
+every profile, through the shock.  A four-question check closes the page because the suite requires one of every live tool; the
+problems on paper are the chapter's exercises.  References: catalogue and Crossref records only; no source page was read.
+Theory: Section~\ref{sec:laval-nozzle}.
+\declaredanchor{sec:laval-nozzle}
 
 \subsection*{Gas compression \quad(\code{tool=compression})}\label{sec:edu-compression}
 The work, head and discharge temperature of a gas compressor and the division of a pressure ratio into intercooled sections, written

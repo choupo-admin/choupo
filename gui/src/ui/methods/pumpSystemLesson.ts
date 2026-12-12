@@ -127,7 +127,7 @@ v &= \frac{Q}{A}
       + "includes the change of velocity head between the two ends; the pipe has one diameter and the term "
       + "is zero.  (3) Friction dissipates mechanical energy as heat in the liquid; the pipe unit holds the "
       + "temperature.  The head loss the pipe reports (head_loss_m) is the friction and fittings terms "
-      + "divided by \\(\\rho g\\), without the elevation.",
+      + "divided by \\(\\rho g\\), without the elevation.  The balance of a line without a pump is the subject of the chapter Line.",
   },
   {
     n: 3,
