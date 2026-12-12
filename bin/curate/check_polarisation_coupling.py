@@ -275,7 +275,11 @@ def add_film_records(dst, ions):
     tp = dst / "constant" / "thermoPhysPropDict"
     tt = tp.read_text()
     for n in names:
-        entry = '%s { use method; reason "probe: the witness film numbers for this probe set"; }' % n
+        #  C661: Na and Cl now carry ion volumes, so the catalogue's idealMixing
+        #  applies to {Cl, Na, water}; the probe's measured density displaces it
+        #  only by the explicit act the engine requires (`replaces`).
+        rep = " replaces { method idealMixing; }" if "Density" in n else ""
+        entry = '%s { use method;%s reason "probe: the witness film numbers for this probe set"; }' % (n, rep)
         key = "liquidViscosity" if "Viscosity" in n else "liquidDensity"
         tt = re.sub(r"(geraldesAfonsoTable1_dyeCl_%s\s*\{[^}]*\})" % key, lambda m: m.group(1) + "\n                " + entry, tt, count=1)
     tp.write_text(tt)
