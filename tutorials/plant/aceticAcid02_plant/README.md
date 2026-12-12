@@ -265,7 +265,7 @@ Now:
 | tank | holds | stored state | liquid | tank volume | mass |
 |---|---|---|---|---|---|
 | `methanolTank` | 14 days of `freshMethanol` | 300 K, 1 atm, 785 kg/m³<!--golden: kpi methanolTank density_kg_m3--> | 1371 m³<!--golden: kpi methanolTank holdupVolume_m3--> | 1524 m³<!--golden: kpi methanolTank vesselVolume_m3--> | **1077 t**<!--golden: kpi methanolTank holdupMass_kg *0.001--> of methanol |
-| `acidTank` | 7 days of `coldAcid` | 313.15 K, 1.5 bar, 1026 kg/m³<!--golden: kpi acidTank density_kg_m3--> | 964 m³<!--golden: kpi acidTank holdupVolume_m3--> | 1071 m³<!--golden: kpi acidTank vesselVolume_m3--> | **989 t**<!--golden: kpi acidTank holdupMass_kg *0.001--> (988.8 t<!--golden: kpi acidTank holdupMass_aceticAcid_kg *0.001--> acetic acid, 0.7 t methyl acetate, 0.2 t water) |
+| `acidTank` | 7 days of `coldAcid` | 313.15 K, 1.5 bar, 1026 kg/m³<!--golden: kpi acidTank density_kg_m3--> | 964 m³<!--golden: kpi acidTank holdupVolume_m3--> | 1071 m³<!--golden: kpi acidTank vesselVolume_m3--> | **989 t**<!--golden: kpi acidTank holdupMass_kg *0.001--> (988.8 t<!--golden: kpi acidTank holdupMass_aceticAcid_kg *0.001--> acetic acid, 0.4 t<!--golden: kpi acidTank holdupMass_methylAcetate_kg *0.001--> methyl acetate, 0.1 t<!--golden: kpi acidTank holdupMass_water_kg *0.001--> water) |
 
 The numbers are the run's own: each `storageTank` unit publishes its holdup
 (KPIs `holdupVolume_m3`, `holdupMass_kg` and the mass per component), and the
