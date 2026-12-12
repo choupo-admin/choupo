@@ -8938,7 +8938,7 @@ entropy loop.  That loop is the exact partner of the molecular enthalpy loop
 that $H$ takes for it.  Where $S$ was priced before C661, the door is not
 consulted (the reactive Davies cases of C631 keep their entropy bit for bit).
 
-\paragraph{Identities held (test/aqueous\_caloric\_check.cpp; 65 named checks).}
+\paragraph{Identities held (test/aqueous\_caloric\_check.cpp).}
 \begin{itemize}
 \item \emph{Gibbs--Duhem}: $n_w\,\mathrm{d}\ln a_w + \sum n_j\,\mathrm{d}\ln(m_j\gamma_j) = 0$.
   Relative residual $\le 1.1\times10^{-9}$ on Pitzer NaCl and NaOH and on eNRTL
@@ -9119,7 +9119,7 @@ package at seawater, brine at 48~\% recovery, a caustic-dosed permeate, the
 \item I1 on every species: the formal single-species residual
       $\frac{1}{M_w}\partial\ln a_w/\partial m_k + 1 + \sum_j m_j\,
       \partial\ln\gamma_j/\partial m_k$ is below $4\times10^{-8}$ (central
-      difference) for each of the 31--33 species above $10^{-6}$~mol/kg, ion
+      difference) for every species above $10^{-6}$~mol/kg, ion
       pairs and neutral species included: $\phi$ and every $\ln\gamma_j$ of
       the network are one surface.
 \item I1 at the door: $\partial G/\partial n$ of the neutral pair Na$+$Cl and

@@ -9,7 +9,7 @@
     "wilsonPairs": 790,
     "uniquacPairs": 374,
     "henryPairs": 486,
-    "pitzerPairs": 99,
+    "pitzerPairs": 100,
     "enrtlPairs": 48,
     "materials": 4,
     "membranes": 4,
@@ -21,10 +21,10 @@
     "engines": 5
   },
   "tutorials": {
-    "runnableCases": 776,
-    "regressionChecks": 741,
+    "runnableCases": 778,
+    "regressionChecks": 743,
     "byTier": {
-      "witness": 690,
+      "witness": 692,
       "tutorial": 70,
       "showcase": 16
     }
@@ -41,6 +41,6 @@
     }
   },
   "totals": {
-    "mixtureParameterRecords": 2591
+    "mixtureParameterRecords": 2592
   }
 }
