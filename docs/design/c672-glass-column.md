@@ -10,11 +10,18 @@ of that chapter.
 Every engine fact below was read in the tree or measured on a run of the
 primary binary on 2026-12-12; what was not measured says so.
 
+**Changed the same day, on Vítor's order after he saw the 2.5D figure** ("Na
+coluna eu disse de vidro! ... uma coluna foto-realista dinâmica aumentada com
+cores e som como se estivessem no laboratório"): the WebGL view is the
+PRODUCT, designed in [`c672-glass-column-3d.md`](c672-glass-column-3d.md).
+Section 3 and slice S6 below are rewritten accordingly; sections 1, 2 and 4
+to 6 stand.
+
 ## 0. Decisions in short
 
 | question | decision |
 |---|---|
-| 3D or 2.5D | **2.5D, an SVG cut-away** of a glass shell (elliptical tray rims, a see-through wall).  WebGL 3D is a last, optional slice, built only after Vítor has seen the 2.5D page. |
+| 3D or 2.5D | **3D, WebGL** (Vítor's order, 2026-12-12): a laboratory glass column that moves, is coloured and sounds, `c672-glass-column-3d.md`.  The 2.5D SVG cut-away, built first, STAYS as the figure for slides and the fallback without WebGL. |
 | which column | benzene + toluene, 15 equilibrium stages, `model fullMESH`, sieve trays RATED at a declared diameter: a new case `column35_glass_column` made of `column06_fullMESH` (the column) and `column09_tray_hydraulics` (the property dictionary and the `hydraulics {}` block). |
 | live or recorded | LIVE: one engine run per knob state (the full MESH with hydraulics took 0.03 s native on the scratch case). |
 | where it lives | new tool `column-system`, "The column as a system", the FIRST step of the `distillation` family, ahead of `flash-operating-line`. |
@@ -142,24 +149,35 @@ controls and the glass `shell` material rule (`layoutRenderer.ts:303-310`), not
 the scene builder.  A 3D column is therefore a new renderer of a few hundred
 lines, not a reuse.
 
-**2.5D SVG is chosen**, for five reasons:
+**First decision (morning of 2026-12-12): 2.5D SVG**, for five reasons: every
+engine number varies along one axis, the height; an SVG goes into slides; a
+click on an SVG element is testable without a browser; phones and machines
+without WebGL get the same page; no new chunk.  The figure was built on them
+(`gui/src/ui/methods/GlassColumn.tsx`).
 
-1. Every engine number in the figure varies along ONE axis, the height.  A
-   third dimension carries no number; a rotating camera adds a control that
-   teaches nothing.
-2. Vítor prepares slides (C674 criterion).  An SVG is a figure he can export
-   and project; a WebGL canvas is a screenshot.
-3. Picking a tray is a click on an SVG element, testable in vitest without a
-   browser.  No one in the session can see a WebGL screen (BRAIN, EduTools
-   row: "no screen has been seen by the architect").
-4. Phones and machines without WebGL get the same page.
-5. No new chunk; the page costs what any lesson page costs.
+**Overridden by Vítor the same day, having seen it.**  The order is a
+photorealistic, dynamic glass column, augmented with colour and sound, "as if
+in the laboratory".  The architect's reading of what the first decision got
+wrong: it judged the figure as a chart (which axis carries a number) when the
+request was for an APPARATUS the student recognises from the laboratory;
+recognition, motion and sound are what make a profile something that happens
+in a vessel.  The decision now:
 
-The "glass" Vítor asked for is the cut-away: a shell drawn as two vertical
-lines and elliptical rims with a pale highlight, trays as ellipses in
-perspective, everything inside visible.  If, after seeing it, he still wants
-to orbit it, S6 builds the WebGL view on the SAME model object (section 5.2),
-so nothing is thrown away.
+* **The 3D glass column is the product**, on a shared module, the glass lab
+  kit, that the adiabatic piston of C671 also uses.  Design, the measured
+  spike and the slices: [`c672-glass-column-3d.md`](c672-glass-column-3d.md).
+* **Its apparatus is a pilot glass plate column and a new lab-scale case**
+  (`column36_glass_pilot`), because the tray rating is inside its
+  correlations there and is not at bench (Oldershaw) size; `column35` remains
+  the industrial rating case of this document.
+* **The SVG stays**, for the reasons that were true of it: slides (a vector
+  figure Vítor can project), phones on a weak connection, machines without
+  WebGL (the 3D view falls back to it), print, and tests without a browser.
+  Reasons 1 and 5 no longer decide: a third dimension carries no number, but
+  it carries the apparatus; and the `three` chunk is one the layout view
+  already ships (size in the 3D design, section 10).
+* Both views read the ONE model object of section 5.2, so no number can
+  differ between them.
 
 ## 4. The chapter: "The column as a system"
 
@@ -447,12 +465,17 @@ that slice owes of them; C672 is not done until all four are whole (S5).
   four section 3 criteria checked whole; BRAIN row and BACKLOG by the
   architect.
 
-### S6 -- optional, only on Vítor's word after he has seen S3-S4: WebGL view
+### S6 -- replaced: the 3D glass column (slices G1 to G7)
 
-* A "3D" toggle that mounts a three.js view of the same model object, the
-  loader and orbit controls of `PlantLayout3D.tsx:96-105`, glass shell
-  material; lazy chunk; falls back to the SVG when WebGL does not start.
-  First act: measure the chunk in a production build and report it.
+Vítor gave the word on 2026-12-12.  S6 is no longer one optional slice: it is
+the product, cut into G1 (the glass lab kit), G2 (the pilot-scale case), G3
+(the model: stage traffic derived from the published profile, true-scale
+geometry), G4 (the column renderer), G5 (sound), G6 (interaction and the
+transition between steady states), G7 (closing), with P1 (the piston on the
+kit) in the C671 lane.  Files, acceptance and the four documentation items of
+each: [`c672-glass-column-3d.md`](c672-glass-column-3d.md), section 11.  S1
+keeps its content and loses its urgency: the traffic is derivable today
+(section 3.1 there); S1 still owns the weir crest and the per-tray weep flag.
 
 ## 8. Risks
 
@@ -464,7 +487,7 @@ that slice owes of them; C672 is not done until all four are whole (S5).
 | the figure reads as hydraulics | a student believes the stage model knows about flooding | section 6 items 3-5 on the page; decoration grey; the flood gauge labelled "rating" |
 | colour carries the lesson alone | lost on a projector or to a colour-blind reader | numbers on pick, end values on the legend, the profile plot beside it |
 | phones | 30 trays in 600 px | portrait `viewBox`, bubbles dropped above a tray count, exchangers stacked |
-| WebGL absent | none in S1-S5 (SVG) | S6 falls back to the SVG |
-| bundle size | none in S1-S5; unknown for S6 | S6 measures before it builds |
-| "3D" expected, 2.5D delivered | Vítor asked for glass "tipo 3D" | he is shown the S3 screenshot first; S6 is ready on the same model |
+| WebGL absent | the 3D view cannot start | it falls back to the SVG of S3 (3D design, section 9) |
+| bundle size | the 3D view downloads `three` | the chunk the layout view already ships; proxy measurement 528 kB, 133 kB gzip (3D design, section 10); G1 reports the real build |
+| "3D" expected, 2.5D delivered | HAPPENED 2026-12-12: Vítor asked for glass and was shown a drawing | the 3D design; a request for an apparatus is judged as an apparatus, not as a chart |
 | no screen seen by the architect | a page that passes tests and reads badly | S3 screenshot to Vítor; S5 reviewer works from the rendered page |

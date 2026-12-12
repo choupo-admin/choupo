@@ -12,7 +12,7 @@
 
 ---
 
-## 1. Why an index, when 281 records already exist
+## 1. Why an index, when 282 records already exist
 
 The decisions were recorded.  What did not exist was any way to ask **"has
 this been decided, and where?"** — and that question is the whole reason the
@@ -27,7 +27,7 @@ Three concrete costs, all observed:
 - `project-philosophy.md` §5 lists eleven CLOSED decisions and, until this
   file, could not point at the argument for any of them (correspondence C5,
   recorded UNVERIFIABLE).
-- Of 281 design records, **201 state a rejected alternative and 80 do not** —
+- Of 282 design records, **202 state a rejected alternative and 80 do not** —
   so for two in five, the reasoning that would prevent re-litigation is
   absent, and nothing said so.
 
@@ -381,7 +381,8 @@ is this index failing its own purpose; they move below with their rulings.
 | [`c603-review.md`](../design/c603-review.md) | REVIEW | yes | **2026-12-08, the independent review of C603** -- the reboiler duty cannot test the column model (both models share the overall balance), the feed-state budget recomputed (about 350 kW), the duty a comparison not an anchor, the seed route through the CMO pre-solve; every must-change taken. |
 | [`c655-certificate-by-default.md`](../design/c655-certificate-by-default.md) | DESIGN | yes | **2026-12-08, C655 DECIDED** -- the liquid stability certificate runs by default in the flash core (LL, VLLE) on one band with the flash (eps = -tmTol = 1e-3), on the liquid phase's own model and the present components; PROVEN / UNDECIDED / NOT CERTIFIABLE publish, UNSTABLE refuses (1a) or restarts from the certificate's point (1b); inner loops (column, extractor, scans) left as they are; slice 0 measured at most 6461 boxes, ~0.05 s on 12 shipped cases. Rejected: certifying every LL call (column31 +111 s, a non-smooth outer map); a second band for the proof. |
 | [`c671-thermo-virtual-labs.md`](../design/c671-thermo-virtual-labs.md) | DESIGN | yes | **2026-12-12, C671 DECIDED; L1 BUILT** -- five thermodynamics virtual labs chosen by Pareto, each one engine run the student can repeat on paper: adiabatic piston (built, `piston01_adiabatic_n2`), throttling valve, sealed tank heated, a binary under a piston, a heat pump; no engine change needed. Rejected: a mixing lab (`what-is-entropy` already carries the mixing line; one worked problem instead); Carnot engine and isothermal-against-adiabatic compression (Rankine, `compression` and `what-is-entropy` hold them). |
-| [`c672-glass-column.md`](../design/c672-glass-column.md) | DESIGN | yes | **2026-12-12, C672 DECIDED; case and figure BUILT** -- the glass distillation column is a 2.5D SVG cut-away fed by the engine's own run (`column35_glass_column`), standalone, not yet wired to a page; the chapter "The column as a system" is planned. Open: the full MESH publishes no per-stage L and V (engine slice S1). Deferred, not rejected: a WebGL view on the same model, only after Vítor has seen the 2.5D page. Rejected: drawing anything the engine did not publish. |
+| [`c672-glass-column.md`](../design/c672-glass-column.md) | DESIGN | yes | **2026-12-12, C672 DECIDED, then CHANGED the same day; case and SVG figure BUILT** -- the glass distillation column fed by the engine's own run (`column35_glass_column`); the chapter "The column as a system" is planned. First decision: a 2.5D SVG cut-away. Overridden by Vítor on seeing it: the 3D view is the product (`c672-glass-column-3d.md`); the SVG stays for slides and as the fallback without WebGL. Open: the engine publishes no weir crest or per-tray weep flag (slice S1). Rejected: drawing anything the engine did not publish. |
+| [`c672-glass-column-3d.md`](../design/c672-glass-column-3d.md) | DESIGN | yes | **2026-12-12, C672 DESIGNED, spike rendered, not built** -- a laboratory glass column in WebGL (three r170) that moves, is coloured and sounds, every motion mapped to an engine number or marked illustrative; a pilot glass plate column and a new lab-scale case `column36_glass_pilot`; one shared module, the glass lab kit, with the adiabatic piston of C671 as second consumer. The stage traffic follows from the published x, y, D, B by the envelope balance (boil-up reproduced to six figures). Rejected: an Oldershaw column (the tray rating flags every tray as both flooding and weeping at that size: outside its correlations); a transmissive shell (three renders only opaque objects into the transmission buffer: the contents vanish, seen in the spike); ACES tone mapping (it shifts the hue of colours that stand for numbers); audio or HDR files. |
 | [`c674-thermodynamics-family.md`](../design/c674-thermodynamics-family.md) | DESIGN | yes | **2026-12-12, C674 DECIDED (independent review taken)** -- a Thermodynamics family of EduTools in four shelves (Balances, Temperature, Entropy, Experiments), entry chapter `thermodynamic-system` built; families stay flat (no parent field); first equation written in kg; Gibbs and the chemical potential as the trunk chapter; S_gen with heat priced at the stream temperature; Rankine waits on C675. Rejected: a nested family tree; opening on molar quantities. |
 
 ### Historical
@@ -435,7 +436,7 @@ is not an argument.
 
 ## 5. What this index shows that no individual record could
 
-**80 of 281 records state no rejected alternative.**  For a FORUM or a STUDY
+**80 of 282 records state no rejected alternative.**  For a FORUM or a STUDY
 that is often fine.  For an ADR it means the decision is recorded without the
 argument that would prevent it being reopened — and reopening settled
 questions is the specific failure the constitutional layer exists to stop.
