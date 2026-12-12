@@ -35,6 +35,15 @@ Named tests (one line each, PASS/FAIL):
   I2_affinity_pitzerHMW_seawater_T<K>        A/RT = 0 per network reaction at the solved state
   I4_convention_shift                        g°_j += c z_j leaves G of a neutral set unchanged
   I5_standard_gibbs_helmholtz_<case>_T<K>    -T^2 d(g°/T)/dT = h° on the single-salt standard part
+
+C661 A1b, the multi-species true basis (swro01's reactive pitzerHMW package):
+  PRICED_speciated_<liquid>                  S = (H - G)/T on the solved species; terms add up
+  I2_affinity_speciated_<liquid>             max |A/RT| over the formations present < 1e-6
+  I4_charge_speciated_<liquid>               solved species electroneutral; R5_charged_speciated
+  H_partner_speciated_<liquid>               H - n_w^free h_w - sum n_j h_j = 0
+  I1_gibbs_duhem_every_species_<liquid>      formal single-species Gibbs-Duhem residual
+  I1_gibbs_duhem_door_speciated_<liquid>     dG/dn(Na+Cl), dG/dn_w through a re-solved speciation
+  NaCl_multi_vs_single_m<molal>              NaCl alone on this door vs A1's single-salt door
 */
 
 #include "core/Constants.H"
@@ -54,6 +63,8 @@ Named tests (one line each, PASS/FAIL):
 #include "thermo/electrolyte/AqueousActivity.H"
 #include "thermo/electrolyte/AqueousVolumetric.H"
 #include "thermo/electrolyte/ElectrolyteModel.H"
+#include "thermo/electrolyte/ReactiveVLE.H"
+#include "thermo/electrolyte/SaltFromCatalogue.H"
 #include "thermo/electrolyte/SpeciationSolver.H"
 #include "thermo/pureFluid/PureFluidModel.H"
 #include "thermo/SurfaceTensionModel.H"
@@ -305,6 +316,194 @@ void multiIon()
             "lnGammaAndPhi(davies) = nullopt");
 }
 
+
+//  ---- C661 A1b: the multi-species true basis on a reactive pitzerHMW package
+//  (ion components + neutral masters + a strong titrant; swro01's package).
+scalar total(const sVector& v) { scalar s = 0.0; for (scalar q : v) s += q; return s; }
+
+void speciatedLiquid(const ThermoPackage& p, const std::string& name, scalar T,
+                     const std::map<std::string, scalar>& amounts)
+{
+    const sVector x = comp(p, amounts);
+    const ac::AqueousState st = ac::evaluate(p, T, constant::Pref, x, /*gibbsHelmholtz*/ true);
+    char d[600];
+    if (!st.priced)
+    {
+        verdict("PRICED_speciated_" + name, false, std::string(ac::code(st.refusal)) + ": " + st.reason);
+        return;
+    }
+    scalar Sdirect = std::nan("");
+    try { Sdirect = p.S_liquid_formation(T, x); } catch (...) {}
+    const ac::Terms& t = st.terms;
+    const scalar Gterms = (t.standardH - T * t.standardS)
+        + (st.H - t.relativeH - t.standardH) - T * t.solventS - T * t.mixingS + t.excessG;
+    std::snprintf(d, sizeof d, "T=%.2f S=%.6f J/(mol K) H=%.3f G=%.3f (J/mol liquid), %zu species,"
+                  " S_liquid_formation=%.6f terms-G=%.2e omittedL=%.4f solventGH=%.4f",
+                  T, st.S, st.H, st.G, t.species, Sdirect, Gterms - st.G, t.omittedL, t.solventGH);
+    verdict("PRICED_speciated_" + name, std::isfinite(st.S) && Sdirect == st.S
+            && std::abs(Gterms - st.G) <= 1e-9 * std::abs(st.G), d);
+    std::snprintf(d, sizeof d, "%zu formations, max |A/RT| = %.3e (tol 1e-6); sum n A = %.3e J/mol liquid",
+                  t.reactions, t.maxAffinity, t.affinityG);
+    verdict("I2_affinity_speciated_" + name, t.reactions > 0 && t.maxAffinity < ac::affinityTolerance, d);
+    std::snprintf(d, sizeof d, "true-basis |sum z m|/sum|z|m = %.2e (tol 1e-6)", t.trueCharge);
+    verdict("I4_charge_speciated_" + name, t.trueCharge < ac::chargeTolerance, d);
+    //  H is priced on the amounts G is built on: H - n_w h*_w - sum n_j h_j = 0.
+    std::snprintf(d, sizeof d, "H - n_w h_w - sum n_j h_j = %.3e J/mol liquid (H = %.3f)", t.relativeH, st.H);
+    verdict("H_partner_speciated_" + name, std::abs(t.relativeH) <= 1e-9 * std::abs(st.H), d);
+
+    //  I1 at the DOOR (Gibbs-Duhem + zero affinity + the water bookkeeping, all
+    //  through a re-solved speciation): dG/dn of the neutral pair Na + Cl and
+    //  of water, central difference on the amounts, against mu from the
+    //  activities at the base state.
+    const electrolyte::ReactiveVLE& eng = *p.reactiveEngine();
+    const electrolyte::SpeciationResult res = eng.speciatePlain(T, x);
+    electrolyte::IonState is;
+    is.I = res.I; is.T = T;
+    for (const auto& r : res.rows)
+        if (r.molality > 0.0)
+        { is.name.push_back(r.name); is.molality.push_back(r.molality); is.charge.push_back(r.z); }
+    const scalar Mw = eng.config().solventMW;
+    const auto lg = ac::lnGammaAndPhi(eng.speciation().activity(), is, T, Mw);
+    const scalar RT = constant::R * T;
+    const std::size_t iw = idx(p, "water");
+    const scalar hW = p.speciesPhaseEnthalpy(iw, T, constant::Pref, "liquid",
+                          ThermoPackage::ReferenceContext::StandardPhase);
+    const scalar muW = hW - T * p.components()[iw].s_formation(T, "liquid") + RT * lg->lnAw;
+    scalar muSalt = 0.0;
+    for (const char* ion : { "Na", "Cl" })
+    {
+        const DictPtr rec = electrolyte::findAqueousSpecies(ion);
+        const scalar cp = rec->lookupScalarOrDefault("cpAq", 0.0);
+        const scalar h = rec->lookupScalar("hfAq") + cp * (T - 298.15);
+        const scalar s0 = rec->lookupScalar("sAq") + cp * std::log(T / 298.15);
+        for (std::size_t j = 0; j < is.name.size(); ++j)
+            if (is.name[j] == ion)
+                muSalt += h - T * s0 + RT * (std::log(is.molality[j]) + lg->lnGamma[j]);
+    }
+    //  I1 on EVERY species of the solved state (formal single-species
+    //  derivative, the others held, I recomputed):
+    //      R_k = (1/M_w) d ln a_w/dm_k + 1 + sum_j m_j d ln gamma_j/dm_k = 0.
+    //  This is what makes phi and the ln gamma of the whole network one surface.
+    {
+        auto at = [&](std::size_t k, scalar dm)
+        {
+            electrolyte::IonState s2 = is;
+            s2.molality[k] += dm;
+            scalar I = 0.0;
+            for (std::size_t j = 0; j < s2.name.size(); ++j)
+                I += 0.5 * s2.molality[j] * s2.charge[j] * s2.charge[j];
+            s2.I = I;
+            return *ac::lnGammaAndPhi(eng.speciation().activity(), s2, T, Mw);
+        };
+        //  An absolute step, so a trace species (1e-20 mol/kg) is judged on the
+        //  same footing as sodium; central where the species allows it.
+        //  Central difference, step max(1e-3 m_k, 1e-6 mol/kg); a species
+        //  below the step is a trace whose weight in G is nil and whose
+        //  one-sided difference is only first order: reported, not judged.
+        scalar worst = 0.0, worstTrace = 0.0;
+        std::string who, whoTrace;
+        std::size_t judged = 0;
+        for (std::size_t k = 0; k < is.name.size(); ++k)
+        {
+            const scalar step = std::max(1.0e-3 * is.molality[k], 1.0e-6);
+            const bool trace = !(is.molality[k] > step);
+            const scalar lo = trace ? 0.0 : -step, hi = lo + 2.0 * step;
+            const ac::LnGammaPhi a = at(k, hi), b = at(k, lo);
+            scalar r = (a.lnAw - b.lnAw) / (Mw * 2.0 * step) + 1.0;
+            for (std::size_t j = 0; j < is.name.size(); ++j)
+                r += is.molality[j] * (a.lnGamma[j] - b.lnGamma[j]) / (2.0 * step);
+            if (trace) { if (std::abs(r) > worstTrace) { worstTrace = std::abs(r); whoTrace = is.name[k]; } }
+            else { ++judged; if (std::abs(r) > worst) { worst = std::abs(r); who = is.name[k]; } }
+        }
+        std::snprintf(d, sizeof d, "%zu of %zu species judged (central FD), max |R_k| = %.3e at %s (tol 1e-7);"
+                      " traces (one-sided, not judged): %.1e at %s", judged, is.name.size(), worst,
+                      who.c_str(), worstTrace, whoTrace.c_str());
+        verdict("I1_gibbs_duhem_every_species_" + name, worst < 1.0e-7, d);
+    }
+    auto G = [&](const std::string& c, scalar dn)
+    {
+        sVector y = x;
+        if (c == "NaCl") { y[idx(p, "Na")] += dn; y[idx(p, "Cl")] += dn; }
+        else y[idx(p, c)] += dn;
+        return ac::evaluate(p, T, constant::Pref, y).G;
+    };
+    const scalar hs = 1.0e-3 * x[idx(p, "Na")], hw = 1.0e-4 * x[iw];
+    const scalar dGs = (G("NaCl", hs) - G("NaCl", -hs)) / (2.0 * hs);
+    const scalar dGw = (G("water", hw) - G("water", -hw)) / (2.0 * hw);
+    //  The solver counts molality on the SOLVENT COMPONENT; the door multiplies
+    //  mu_w by the FREE water (the solvent less the water bound by reaction
+    //  progress).  The two differ by `dw`, and dG/dn then differs from mu by
+    //  RT (n_free - n_w) dln a_w/dn, about -2 phi dw for the salt: predicted,
+    //  printed, and the test's tolerance (1e-6 beyond it).
+    const scalar dw = (st.terms.freeWater - x[iw]) / x[iw];
+    const scalar predicted = -2.0 * lg->phi * dw;
+    std::snprintf(d, sizeof d, "dG/dn(Na+Cl) = %.4f vs mu_Na + mu_Cl = %.4f J/mol (diff/RT %.2e, predicted"
+                  " %.2e from (n_free - n_w)/n_w = %.2e); dG/dn_w = %.4f vs mu_w = %.4f (diff/RT %.2e);"
+                  " tol 1e-6; phi %.5f pH %.4f I %.4f",
+                  dGs, muSalt, (dGs - muSalt) / RT, predicted, dw, dGw, muW, (dGw - muW) / RT,
+                  lg->phi, res.pH, res.I);
+    verdict("I1_gibbs_duhem_door_speciated_" + name,
+            std::abs((dGs - muSalt) / RT - predicted) < 1e-6 && std::abs(dGw - muW) < 1e-6 * RT, d);
+}
+
+void speciated()
+{
+    const ThermoPackage p = buildCase("plant/swro01_campoDalias");
+    const std::map<std::string, scalar> sea = {
+        { "water", 519870.301 }, { "Na", 4956.72188 }, { "K", 99.4057113 }, { "Mg", 530.56662 },
+        { "Ca", 103.416331 }, { "Sr", 0.530768089 }, { "Ba", 0.000437985922 }, { "Cl", 5721.62914 },
+        { "SO4", 287.87193 }, { "F", 0.749368355 }, { "NO3", 0.15307077 }, { "HCO3", 26.8804624 },
+        { "H3BO3", 4.65288132 }, { "H4SiO4", 0.0473886559 }, { "NaOH", 1.13873021 } };
+    auto brine = sea;  brine["water"] *= 0.52;                 // recovery 48 %
+    std::map<std::string, scalar> perm = { { "water", 55508.0 }, { "Na", 2.6 }, { "Cl", 2.6 },
+        { "H3BO3", 0.05 }, { "NaOH", 0.12 } };                 // dosed first-pass permeate, pH ~ 10
+    std::map<std::string, scalar> titrant = { { "water", 96.0 / 18.01528 }, { "NaOH", 4.0 / 39.997 } };
+    for (const scalar T : { 298.15, 291.15 })
+    {
+        const std::string tt = T == 298.15 ? "" : "_18C";
+        speciatedLiquid(p, "seawater" + tt, T, sea);
+        speciatedLiquid(p, "brine" + tt, T, brine);
+        speciatedLiquid(p, "permeate_pH10" + tt, T, perm);
+    }
+    {   //  The titrant alone (no Cl): priced, affinity and charge only.
+        const sVector x = comp(p, titrant);
+        const ac::AqueousState st = ac::evaluate(p, 298.15, constant::Pref, x);
+        char d[300];
+        std::snprintf(d, sizeof d, "%s S=%.6f H=%.3f max|A/RT|=%.2e charge=%.1e relH=%.2e %s",
+                      ac::code(st.refusal), st.S, st.H, st.terms.maxAffinity, st.terms.trueCharge,
+                      st.terms.relativeH, st.reason.c_str());
+        verdict("PRICED_speciated_titrant_NaOH_4wt", st.priced && st.terms.maxAffinity < 1e-6
+                && st.terms.trueCharge < 1e-6, d); }
+    {   //  A charged set of components is refused (R5) before any speciation.
+        expectRefusal("R5_charged_speciated", p, comp(p, { { "water", 0.98 }, { "Na", 0.02 } }),
+                      ac::Refusal::chargedBasis); }
+
+    //  G(apparent components) consistency: a single-salt NaCl solution on the
+    //  multi-species door against A1's single-salt door (evaporator06, Pitzer
+    //  NaCl), per kg of water, 25 C.
+    const ThermoPackage q = buildCase("steady/evaporation/evaporator06_nacl_pitzer");
+    const scalar Mw = p.components()[idx(p, "water")].MW() * 1.0e-3;
+    for (const scalar m : { 0.1, 0.6, 1.2 })
+    {
+        const sVector xm = comp(p, { { "water", 1.0 / Mw }, { "Na", m }, { "Cl", m } });
+        const sVector xs = comp(q, { { "water", 1.0 / Mw }, { "NaCl", m } });
+        const scalar Nm = 1.0 / Mw + 2.0 * m, Ns = 1.0 / Mw + m;
+        const ac::AqueousState a = ac::evaluate(p, 298.15, constant::Pref, xm);
+        const ac::AqueousState b = ac::evaluate(q, 298.15, constant::Pref, xs);
+        const scalar Sa = a.S * Nm, Sb = b.S * Ns, Ha = a.H * Nm, Hb = b.H * Ns, Ga = a.G * Nm, Gb = b.G * Ns;
+        //  The single-salt H carries the fitted heat of dilution L_phi; the
+        //  multi-species H does not.  S - relativeH/T removes it on both.
+        const scalar Sa0 = Sa - a.terms.relativeH * Nm / 298.15, Sb0 = Sb - b.terms.relativeH * Ns / 298.15;
+        char d[500], tag[64];
+        std::snprintf(d, sizeof d, "per kg water: S %.6f vs %.6f J/K (rel %.2e); G %.3f vs %.3f J (rel %.2e);"
+                      " H %.3f vs %.3f J (L_phi in the single-salt H: %.3f J); S without L/T: rel %.2e",
+                      Sa, Sb, (Sa - Sb) / Sb, Ga, Gb, (Ga - Gb) / Gb, Ha, Hb, b.terms.relativeH * Ns,
+                      (Sa0 - Sb0) / Sb0);
+        std::snprintf(tag, sizeof tag, "NaCl_multi_vs_single_m%.1f", m);
+        verdict(tag, a.priced && b.priced && std::abs(Sa0 - Sb0) <= 1e-6 * std::abs(Sb0), d);
+    }
+}
+
 } // namespace
 
 int main()
@@ -380,6 +579,7 @@ try
         pricedCase("steady/evaporation/evaporator08_naoh_dilution_heat", "NaOH", T, 2.0);
 
     multiIon();
+    speciated();
 
     fs::current_path(repo);
     std::cout << "RESULT pass=" << nPass << " fail=" << nFail << "\n";

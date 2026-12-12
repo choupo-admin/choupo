@@ -2741,6 +2741,18 @@ scalar ThermoPackage::S_liquid_formation(scalar T, const sVector& x) const
         if (st.priced) return st.S;
         if (!st.saltFree) aqueousCaloric::refuse(st, "S_liquid_formation");
     }
+    //  C661 A1b: a REACTIVE package whose liquid is a multi-species true
+    //  basis (ion components, neutral masters, strong titrants) under an
+    //  activity model with its own osmotic coefficient is priced by the same
+    //  door, on the speciation H was priced at.  Such a liquid threw below
+    //  before (an ion component has no liquid heat capacity); every other
+    //  reactive liquid keeps the loop below, unchanged.
+    else if (hasReactiveEquilibrium())
+    {
+        const aqueousCaloric::AqueousState st =
+            aqueousCaloric::evaluate(*this, T, constant::Pref, x);
+        if (st.priced) return st.S;
+    }
 
     scalar s = 0.0;
     for (std::size_t i = 0; i < n(); ++i)

@@ -248,6 +248,19 @@ ReactiveVLE::speciateAsLiquid(scalar T_K, const sVector& nApp) const
         /*narrate*/ false).aqueous;
 }
 
+SpeciationResult
+ReactiveVLE::speciatePlain(scalar T_K, const sVector& nApp) const
+{
+    const scalar nW = (cfg_.solventIdx < nApp.size())
+                    ? nApp[cfg_.solventIdx] : 0.0;
+    const scalar kgw = nW * cfg_.solventMW;
+    if (kgw <= num::kgwFloor)
+        throw std::runtime_error("ReactiveVLE::speciatePlain: the material"
+            " carries no solvent water -- there is no aqueous phase to"
+            " speciate.");
+    return spec_->solve(liquidInput(T_K, nApp, kgw), 0);
+}
+
 SpeciationInput
 ReactiveVLE::liquidInput(scalar T_K, const sVector& nApp, scalar kgw) const
 {

@@ -1,0 +1,156 @@
+% C661 slice A1b -- Theory Guide fragment, the continuation of
+% docs/design/c661-a1-theory.tex (sec:aqueous-caloric).  Slice D folds both
+% into docs/theoryGuide.tex (the one owner of that file).  Equations as
+% implemented in src/thermo/AqueousCaloric.cpp (truePieces,
+% evaluateMultiSpecies).  The numbers in the last paragraph are filled from
+% test/aqueous_caloric_check.cpp and the swro01 run of this slice.
+
+\subsection{The entropy of a speciated electrolyte liquid}
+\label{sec:aqueous-caloric-speciated}
+
+\paragraph{What is priced.}
+A liquid written on ion components (Na, Cl, SO4, \dots), neutral masters
+(H3BO3, H4SiO4) and strong titrants (NaOH), on a reactive package whose
+aqueous activity model carries its own osmotic coefficient
+(\texttt{ionic pitzerHMW}).  Its true species $j$ are the species of the
+package's own speciation: the masters, H$^+$, OH$^-$ and every ion pair and
+complex of the network (MgSO4$^0$, CaHCO3$^+$, B(OH)4$^-$, \dots).  The door
+of \S\ref{sec:aqueous-caloric} is the same; only the list $j$ and the source
+of each $g^\circ_j$ change.
+
+\paragraph{The state $G$ is built on.}
+The door asks the reactive engine for the plain speciation of the liquid as
+given (\texttt{ReactiveVLE::speciatePlain}: pH solved by electroneutrality,
+no mineral route).  This is the very solve on which the heat of the aqueous
+reactions in $H$ is priced (\S\ref{sec:reactive-reaction-heat}), so $H$ and
+$G$ describe one state.  $\ln\gamma_j$ and $\phi$ are one evaluation of the
+solver's own activity object at the solved molalities, and
+\begin{equation}
+  \ln a_w = -M_w\,\phi\sum_j m_j ,
+  \label{eq:aqueous-caloric-aw}
+\end{equation}
+with $M_w$ the molar mass that turned the solvent's moles into the kilograms
+the molalities are counted on.  Because $\phi$ and $\ln\gamma_j$ come from one
+virial set, $n_w\,\mathrm{d}\ln a_w + \sum_j n_j\,\mathrm{d}\ln(m_j\gamma_j)=0$
+(Gibbs--Duhem), which is what makes $G$ a function of state.
+
+\paragraph{Standard states.}
+Hypothetical ideal 1~mol/kg, H$^+$(aq) $=0$, $T_r = 298.15$~K.
+\begin{align}
+  \text{master:}\quad
+  h^\circ_j &= h^{aq}_{f,j} + c^{aq}_{p,j}(T-T_r), &
+  s^\circ_j &= s^{aq}_j + c^{aq}_{p,j}\ln\frac{T}{T_r}, &
+  g^\circ_j &= h^\circ_j - T s^\circ_j ,
+  \label{eq:aqueous-caloric-master}\\
+  \text{derived:}\quad
+  g^\circ_d &= \sum_m \nu_{dm}\, g^\circ_m + \nu_{dw}\, g^*_w - RT\ln K_d(T), &
+  h^\circ_d &= \sum_m \nu_{dm}\, h^\circ_m + \nu_{dw}\, h^*_w + \Delta H_d(T),
+  \label{eq:aqueous-caloric-derived}
+\end{align}
+for the formation $\sum_m \nu_{dm}\,\mathrm{master}_m + \nu_{dw}\,\mathrm{H_2O}
+\rightarrow d$ as the chemistry record writes it, with $K_d(T)$ the constant
+the speciation solved with and $\Delta H_d = RT^2\,\mathrm{d}\ln K_d/\mathrm{d}T$
+of that same $K_d(T)$.  A master without $c^{aq}_p$ is flat in $T$, exactly as
+its enthalpy rung reads it.  A derived species takes nothing from a record of
+its own: a second source for its $g^\circ$ would give the door an equilibrium
+the solver did not find.
+
+\paragraph{The Gibbs energy.}
+\begin{equation}
+  G = n^{\mathrm{free}}_w\left[g^*_w + RT\ln a_w\right]
+    + \sum_j n_j\left[g^\circ_j + RT\ln(m_j\gamma_j)\right],
+  \qquad
+  n^{\mathrm{free}}_w = n_w + \sum_i n_i\, w_i - \sum_j n_j\, w_j ,
+  \label{eq:aqueous-caloric-G-speciated}
+\end{equation}
+where $w_j$ is the water consumed in forming species $j$ from the masters and
+$w_i$ the same count over the bridge of component $i$ (NaOH $=$ Na$^+$ $+$
+OH$^-$ and OH$^-$ $=$ H$_2$O $-$ H$^+$, so $w_{\mathrm{NaOH}}=1$).
+$n^{\mathrm{free}}_w$ is the free water that conserves hydrogen and oxygen; it
+differs from the solvent component by the reaction progress, $2\times10^{-6}$
+of the water in seawater and $4\times10^{-6}$ in its brine.  The speciation
+counts molality on the solvent component, not on the free water, so
+$\partial G/\partial n_i$ differs from $\mu_i$ by
+$RT\,(n^{\mathrm{free}}_w-n_w)\,\partial\ln a_w/\partial n_i$: $-4\times10^{-6}RT$
+($0.01$~J/mol) for NaCl in seawater.  The difference is predicted, printed by
+the test and far inside the uncertainty of any $s^{aq}$; it is the price of
+holding $H$ and $G$ on the amounts that conserve the elements.  The enthalpy the package prices
+is, term for term, $H = n^{\mathrm{free}}_w h^*_w + \sum_j n_j h^\circ_j$ on
+these same amounts (the door prints the difference, which reads zero to
+rounding).  Then $S = (H-G)/T$, equation~\eqref{eq:aqueous-caloric-S}.
+
+\paragraph{Why this $G$ is the one the speciation solved on.}
+With equation~\eqref{eq:aqueous-caloric-derived}, the affinity of formation
+$d$ in the door's $G$ is
+\begin{equation}
+  \frac{A_d}{RT} = -\frac{\mu_d - \sum_m\nu_{dm}\mu_m - \nu_{dw}\mu_w}{RT}
+  = \ln K_d(T) - \Bigl[\ln a_d - \sum_m \nu_{dm}\ln a_m - \nu_{dw}\ln a_w\Bigr],
+  \label{eq:aqueous-caloric-affinity}
+\end{equation}
+which is the residual of the solver's own mass-action law.  At the solved
+state it is zero, so $G$ is stationary against every reaction of the network
+and equals the Gibbs energy of the apparent components,
+$G = n_w\mu_w + \sum_i n_i\sum_s \nu_{is}\mu_s$.  A unit that shifts the
+speciation (a mixer that moves the pH, the caustic doser) therefore books no
+entropy for the shift itself: only the mixing and the excess terms change.
+The door prints $\max_d |A_d/RT|$ and warns by name above $10^{-6}$.
+
+\paragraph{The heat of dilution is still not added.}
+The package's $H$ of this liquid carries the standard states and the heat of
+the aqueous reactions; it has no $L$ (the temperature derivative of the Pitzer
+virials).  As in \S\ref{sec:aqueous-caloric}, $S$ then lacks $L/T$ and the
+exergy at $T_0$ is exact, because $H - T_0 S = G$ there.  The door prints the
+omitted $L$ as the Gibbs--Helmholtz residual $-T^2\,\partial(G/T)/\partial T
+- H$.
+
+\paragraph{Refusals (in addition to R1--R6).}
+A component that is neither an aqueous species nor a strong titrant (a
+molecular co-solute, a bridged neutral salt): R1.  A master species with no
+$h^{aq}_f$ or no $s^{aq}$ in its record: R1, naming the species.  A package
+that declares a second (organic) liquid: R1 (its reaction heat is not priced).
+An activity model without an osmotic coefficient: R3.  A net charge on the
+components, or on the solved species, above $10^{-6}$ relative: R5.
+
+\paragraph{Identities held (test/aqueous\_caloric\_check.cpp; swro01's
+package at seawater, brine at 48~\% recovery, a caustic-dosed permeate, the
+4~wt~\% titrant; 25 and 18~$^\circ$C).}
+\begin{itemize}
+\item I2, zero affinity: $\max|A/RT| = 2.5\times10^{-11}$ over the 41
+      formations present in seawater and brine (tolerance $10^{-6}$).
+\item I4, charge of the solved species: below $2\times10^{-16}$ relative; a
+      charged component set is refused (R5) before any speciation.
+\item I1 on every species: the formal single-species residual
+      $\frac{1}{M_w}\partial\ln a_w/\partial m_k + 1 + \sum_j m_j\,
+      \partial\ln\gamma_j/\partial m_k$ is below $4\times10^{-8}$ (central
+      difference) for each of the 31--33 species above $10^{-6}$~mol/kg, ion
+      pairs and neutral species included: $\phi$ and every $\ln\gamma_j$ of
+      the network are one surface.
+\item I1 at the door: $\partial G/\partial n$ of the neutral pair Na$+$Cl and
+      of water, by central difference through a re-solved speciation, against
+      $\mu_{\mathrm{Na}}+\mu_{\mathrm{Cl}}$ and $\mu_w$ from the activities:
+      $-3.97\times10^{-6}RT$ measured against $-3.58\times10^{-6}RT$ predicted
+      by the free-water term (seawater; the rest is the difference's own
+      truncation), $4\times10^{-8}RT$ for water.  One test holds Gibbs--Duhem,
+      the zero affinity and the water bookkeeping together.
+\item $H$ partner: $H - n^{\mathrm{free}}_w h^*_w - \sum_j n_j h^\circ_j$ reads
+      $10^{-10}$~J/mol on $H=-285\,273$~J/mol.
+\item Single-salt consistency: NaCl alone (0.1, 0.6, 1.2~mol/kg, 25~$^\circ$C)
+      on this door against the single-salt door of
+      \S\ref{sec:aqueous-caloric} (Pitzer NaCl): $G$ agrees to
+      $4\times10^{-11}$ relative.  $S$ agrees to $8\times10^{-9}$ once the
+      fitted heat of dilution $L_\phi/T$, which only the single-salt $H$
+      carries, is taken off; with it the two differ by $1\times10^{-4}$
+      relative ($-0.44$~J/K per kg of water at 0.6~mol/kg), which is the
+      omitted $L$ of the paragraph above and nothing else.
+\item Omitted $L$ (Gibbs--Helmholtz residual): 7.2~J/mol of liquid in
+      seawater, 10.2 in the brine, 0.005 in the permeate, at 25~$^\circ$C.
+\end{itemize}
+
+\paragraph{Validity and sources.}
+Valid where the speciation is: one aqueous liquid, water above the
+reaction-heat solvent bound, the activity model inside its declared domain.
+Standard-state data: the species records' \texttt{aqueousThermo}
+(\texttt{hfAq}, \texttt{sAq}, \texttt{cpAq}) with their own sources; formation
+constants and their temperature laws: the chemistry records the case admits.
+The construction $S=(H-G)/T$ on the solver's own $G$ follows the independent
+review of the design (\texttt{docs/design}, C661, finding (a)).

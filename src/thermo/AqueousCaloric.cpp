@@ -20,6 +20,7 @@
 
 #include "thermo/AqueousCaloric.H"
 
+#include "core/Advisory.H"
 #include "core/Constants.H"
 #include "thermo/Component.H"
 #include "thermo/ThermoPackage.H"
@@ -146,6 +147,314 @@ SaltPieces saltPieces(const ThermoPackage& pkg, scalar T, const sVector& x)
     p.sol.species = { { "cation", nuC * x[is],  zC, lnG },
                       { "anion",  nuA * x[is], -zA, lnG } };
     return p;
+}
+
+//  ---- THE MULTI-SPECIES TRUE BASIS (C661 A1b) -------------------------------
+//
+//  The standard state of one true species at T on the hypothetical ideal
+//  1 mol/kg, H+(aq) = 0:
+//    master      h = hfAq + cpAq (T - Tr),  s = sAq + cpAq ln(T/Tr)  (its record;
+//                no cpAq: flat, the same reading the enthalpy rung makes);
+//    H+          0;
+//    derived     from its formation  sum nu master + nu_w H2O = species  and the
+//                K(T) THE SOLVER USES:  g = sum nu g_m + nu_w g*_w - RT ln K,
+//                h = sum nu h_m + nu_w h*_w + dH_r(T),  dH_r = R T^2 dlnK/dT.
+//  `w` is the water the formation consumes, chained to the masters.
+struct StdState { scalar h = 0.0, g = 0.0, w = 0.0; };
+
+class StandardStates
+{
+public:
+    StandardStates(const electrolyte::SpeciationSolver& solver, scalar T,
+                   scalar hWater, scalar gWater)
+        : solver_(solver), T_(T), hW_(hWater), gW_(gWater) {}
+
+    //  Empty `missing` on success; else the species with no hfAq or sAq.
+    const StdState& of(const std::string& sp, std::string& missing)
+    {
+        const auto it = memo_.find(sp);
+        if (it != memo_.end()) return it->second;
+        StdState st;
+        if (sp != "H")
+        {
+            const electrolyte::SpeciationReaction* rx = nullptr;
+            for (const auto& r : solver_.reactions())
+                if (r.species == sp) { rx = &r; break; }
+            if (rx)
+            {
+                const scalar lnK = std::log(10.0)
+                    * electrolyte::SpeciationSolver::logK_T(rx->logK25, rx->hasDH,
+                                                            rx->dH, rx->kt, T_);
+                st.h = rx->nuWater * hW_ + electrolyte::SpeciationSolver::dH_T(
+                           rx->hasDH, rx->dH, rx->kt, T_);
+                st.g = rx->nuWater * gW_ - constant::R * T_ * lnK;
+                st.w = rx->nuWater;
+                for (const auto& [m, nu] : rx->masters)
+                {
+                    if (m == sp) continue;
+                    const StdState& ms = of(m, missing);
+                    st.h += nu * ms.h; st.g += nu * ms.g; st.w += nu * ms.w;
+                }
+            }
+            else
+            {
+                const DictPtr rec = electrolyte::findAqueousSpecies(sp);
+                if (!rec || !rec->found("hfAq") || !rec->found("sAq"))
+                {
+                    if (missing.empty()) missing = sp;
+                }
+                else
+                {
+                    const scalar Tr = 298.15;
+                    const scalar cp = rec->lookupScalarOrDefault("cpAq", 0.0);
+                    st.h = rec->lookupScalar("hfAq") + cp * (T_ - Tr);
+                    st.g = st.h - T_ * (rec->lookupScalar("sAq") + cp * std::log(T_ / Tr));
+                }
+            }
+        }
+        return memo_.emplace(sp, st).first->second;
+    }
+
+private:
+    const electrolyte::SpeciationSolver& solver_;
+    scalar T_, hW_, gW_;
+    std::map<std::string, StdState> memo_;
+};
+
+struct TruePieces
+{
+    Solution    sol;                 // nWater = the solver's solvent (its kgw)
+    scalar      nWaterTrue = 0.0;    // element-true free water
+    scalar      hWater = 0.0, sWater = 0.0;
+    scalar      standardH = 0.0;     // sum n_j h_j
+    scalar      G = 0.0;
+    scalar      maxAffinity = 0.0;   // max |A/RT| over the formations present
+    std::string affinityAt;
+    scalar      affinityG = 0.0;     // sum n_j A_j [J]: G(species) - G(components)
+    std::size_t nReactions = 0;
+    scalar      charge = 0.0;        // |sum z m| / sum |z| m on the true species
+    scalar      phi = 1.0, pH = 7.0, I = 0.0;
+    std::string refusal;             // non-empty: why it cannot be priced
+    Refusal     refusalCode = Refusal::none;
+};
+
+TruePieces truePieces(const ThermoPackage& pkg, scalar T, const sVector& x)
+{
+    TruePieces p;
+    const electrolyte::ReactiveVLE& eng = *pkg.reactiveEngine();
+    const electrolyte::ReactiveVLEConfig& cfg = eng.config();
+    const electrolyte::SpeciationSolver& solver = eng.speciation();
+    const std::size_t iw = cfg.solventIdx;
+    const Component& w = pkg.components()[iw];
+
+    //  THE SAME SOLVE reactionEnthalpy prices H on (plain, electroneutral).
+    const electrolyte::SpeciationResult res = eng.speciatePlain(T, x);
+    electrolyte::IonState st;
+    st.I = res.I;
+    st.T = T;
+    for (const auto& r : res.rows)
+    {
+        if (!(r.molality > 0.0)) continue;
+        st.name.push_back(r.name);
+        st.molality.push_back(r.molality);
+        st.charge.push_back(r.z);
+    }
+    //  ln gamma_j and phi from the solver's OWN activity object, one evaluate
+    //  at the solved state.  M_w is the package's (the kgw the molalities
+    //  were formed on), so n_w ln a_w is the Gibbs-Duhem partner.
+    const auto lg = lnGammaAndPhi(solver.activity(), st, T, cfg.solventMW);
+    if (!lg)
+    {
+        p.refusalCode = Refusal::davies;
+        p.refusal = "the aqueous activity model '" + cfg.activityModel + "' supplies"
+            " no osmotic coefficient: the solver then sets a_w with phi = 1, which"
+            " is not the Gibbs-Duhem partner of its ln gamma";
+        return p;
+    }
+
+    p.sol.nWater = x[iw];
+    p.sol.MwKg   = cfg.solventMW;
+    p.sol.lnAw   = lg->lnAw;
+    p.hWater = pkg.speciesPhaseEnthalpy(iw, T, constant::Pref, "liquid",
+                   ThermoPackage::ReferenceContext::StandardPhase);
+    p.sWater = w.s_formation(T, "liquid");
+    p.sol.gWaterStar = p.hWater - T * p.sWater;
+    p.phi = lg->phi;
+    p.pH  = res.pH;
+    p.I   = res.I;
+
+    StandardStates stds(solver, T, p.hWater, p.sol.gWaterStar);
+    std::string missing;
+    const scalar kgw = x[iw] * cfg.solventMW;
+    const scalar RT = constant::R * T;
+    scalar waterInSpecies = 0.0, net = 0.0, gross = 0.0;
+    std::map<std::string, scalar> lnA;
+    for (std::size_t j = 0; j < st.name.size(); ++j)
+    {
+        const StdState& s0 = stds.of(st.name[j], missing);
+        const scalar n = kgw * st.molality[j];
+        p.sol.species.push_back({ st.name[j], n, st.charge[j], lg->lnGamma[j] });
+        p.sol.standardG += n * s0.g;
+        p.standardH     += n * s0.h;
+        waterInSpecies  += n * s0.w;
+        net   += st.charge[j] * st.molality[j];
+        gross += std::abs(st.charge[j]) * st.molality[j];
+        lnA[st.name[j]] = std::log(st.molality[j]) + lg->lnGamma[j];
+    }
+    if (!missing.empty())
+    {
+        p.refusalCode = Refusal::notIonPriced;
+        p.refusal = "aqueous species '" + missing + "' has no hfAq or no sAq in its"
+            " record: no standard Gibbs energy for it (curate aqueousThermo in"
+            " species/" + missing + ".dat)";
+        return p;
+    }
+    p.charge = gross > 0.0 ? std::abs(net) / gross : 0.0;
+    if (p.charge > chargeTolerance)
+    {
+        std::ostringstream o;
+        o << "the solved true species carry a net charge (|sum z m| / sum |z| m = "
+          << p.charge << " > " << chargeTolerance << ")";
+        p.refusalCode = Refusal::chargedBasis;
+        p.refusal = o.str();
+        return p;
+    }
+
+    //  The free water that conserves the elements: the solvent component, plus
+    //  the water each component's reference form carries (NaOH = Na + OH,
+    //  OH = H2O - H), minus the water bound in the solved species.  H is
+    //  priced on exactly these amounts (terms.relativeH reads 0).
+    scalar waterInComponents = 0.0;
+    for (std::size_t i = 0; i < pkg.components().size() && i < x.size(); ++i)
+    {
+        if (i == iw || !(x[i] > 0.0)) continue;
+        for (const auto& b : pkg.components()[i].aqueousMapping())
+            waterInComponents += x[i] * b.nu * stds.of(b.species.key, missing).w;
+    }
+    p.nWaterTrue = x[iw] + waterInComponents - waterInSpecies;
+
+    //  I2: the affinity of every formation present, A/RT = ln K - ln Q, on
+    //  the door's own activities.  With g_derived built from K this is
+    //  exactly  -(mu_species - sum nu mu_master - nu_w mu_w)/RT.
+    for (const auto& rx : solver.reactions())
+    {
+        const auto sp = lnA.find(rx.species);
+        if (sp == lnA.end()) continue;
+        scalar lnQ = sp->second - rx.nuWater * lg->lnAw;
+        bool complete = true;
+        for (const auto& [m, nu] : rx.masters)
+        {
+            const auto it = lnA.find(m);
+            if (it == lnA.end()) { complete = false; break; }
+            lnQ -= nu * it->second;
+        }
+        if (!complete) continue;
+        const scalar a = std::log(10.0) * electrolyte::SpeciationSolver::logK_T(
+            rx.logK25, rx.hasDH, rx.dH, rx.kt, T) - lnQ;
+        ++p.nReactions;
+        if (std::abs(a) > p.maxAffinity) { p.maxAffinity = std::abs(a); p.affinityAt = rx.species; }
+        for (const Species& j : p.sol.species)
+            if (j.name == rx.species) p.affinityG -= j.n * a * RT;
+    }
+
+    p.G = gibbs(p.sol, T)
+        + (p.nWaterTrue - x[iw]) * (p.sol.gWaterStar + RT * p.sol.lnAw);
+    return p;
+}
+
+AqueousState evaluateMultiSpecies(const ThermoPackage& pkg, scalar T, const sVector& x,
+                                  bool gibbsHelmholtz)
+{
+    AqueousState st;
+    const TruePieces p = truePieces(pkg, T, x);
+    if (!p.refusal.empty())
+    {
+        st.refusal = p.refusalCode;
+        st.reason  = p.refusal;
+        return st;
+    }
+    st.H = pkg.H_liquid_formation(T, x);                   // READ, never recomputed
+    st.G = p.G;
+    st.S = (st.H - st.G) / T;
+    st.priced = true;
+
+    const scalar RT = constant::R * T;
+    const scalar kgw = p.sol.nWater * p.sol.MwKg;
+    scalar sumN_lnm = 0.0, sumN_lng = 0.0, sumM = 0.0;
+    for (const Species& j : p.sol.species)
+    {
+        sumN_lnm += j.n * std::log(j.n / kgw);
+        sumN_lng += j.n * j.lnGamma;
+        sumM     += j.n / kgw;
+    }
+    st.terms.standardH = p.standardH;
+    st.terms.standardS = (p.standardH - p.sol.standardG) / T;
+    st.terms.solventS  = p.nWaterTrue * p.sWater;
+    st.terms.mixingS   = -constant::R * (sumN_lnm - kgw * sumM);
+    st.terms.excessG   = RT * (sumN_lng + p.nWaterTrue * p.sol.lnAw + kgw * sumM);
+    st.terms.relativeH = st.H - p.nWaterTrue * p.hWater - p.standardH;
+    st.terms.maxAffinity = p.maxAffinity;
+    st.terms.affinityG   = p.affinityG;
+    st.terms.trueCharge  = p.charge;
+    st.terms.freeWater   = p.nWaterTrue;
+    st.terms.reactions   = p.nReactions;
+    st.terms.species     = p.sol.species.size();
+    if (gibbsHelmholtz)
+    {
+        const scalar dT = 0.05;
+        const TruePieces pp = truePieces(pkg, T + dT, x), pm = truePieces(pkg, T - dT, x);
+        if (pp.refusal.empty() && pm.refusal.empty())
+        {
+            const scalar wp = pp.sol.gWaterStar / (T + dT), wm = pm.sol.gWaterStar / (T - dT);
+            st.terms.solventGH = p.nWaterTrue
+                * (-T * T * (wp - wm) / (2.0 * dT) - p.hWater);
+            st.terms.omittedL = -T * T * (pp.G / (T + dT) - pm.G / (T - dT)) / (2.0 * dT)
+                              - st.H - st.terms.solventGH;
+        }
+    }
+    const std::string model = pkg.reactiveConfig()->activityModel;
+    st.sources = {
+        "water: pure-liquid leg of its record (h and s on the elements datum)",
+        "master species: h = hfAq + cpAq (T - 298.15), s = sAq + cpAq ln(T/298.15)"
+            " from their species records (no cpAq: flat, as the enthalpy rung"
+            " reads it); H+(aq) = 0",
+        "derived species: g = sum nu g_master + nu_w g*_w - RT ln K(T), the K(T)"
+            " the speciation solved with",
+        "a_w and gamma_j: " + model + " at the solved speciation (the solver's"
+            " own activity object)",
+        "H: the package's (ion rungs + heat of the aqueous reactions); no heat of"
+            " dilution in it (printed as omittedL, not added)" };
+
+    //  Announced once per run, and again whenever a liquid's worst affinity
+    //  is above the tolerance: G is then not at the minimum the solver claims.
+    static std::mutex announceMutex;
+    static bool announced = false;
+    bool first = false;
+    {
+        std::lock_guard<std::mutex> lock(announceMutex);
+        first = !announced;
+        announced = true;
+    }
+    if (first)
+        std::cerr << "[thermo] S_liquid (speciated electrolyte): S = (H - G)/T, G on"
+                     " the " << p.sol.species.size() << " true species of the solved"
+                     " speciation (" << model << "; first liquid: pH " << p.pH
+                  << ", I " << p.I << " mol/kg, phi " << p.phi << ", "
+                  << p.nReactions << " formations, max |A/RT| " << p.maxAffinity
+                  << ", true-basis charge " << p.charge
+                  << ") (docs: sec:aqueous-caloric-speciated)\n";
+    if (p.maxAffinity > affinityTolerance)
+    {
+        std::ostringstream o;
+        o << "the speciation leaves an affinity |A/RT| = " << p.maxAffinity
+          << " on the formation of '" << p.affinityAt << "' (tolerance "
+          << affinityTolerance << "): G is priced " << std::abs(p.affinityG)
+          << " J/mol of liquid away from its equilibrium value at T = " << T << " K";
+        if (AdvisoryLog::instance().addAnnouncedOnce("aqueousCaloricAffinity:" + p.affinityAt,
+                "thermo", "warning", "aqueous caloric door", o.str()))
+            std::cerr << "[thermo] aqueous caloric door: " << o.str() << "\n";
+    }
+    return st;
 }
 
 } // namespace
@@ -339,19 +648,25 @@ Refusal classify(const ThermoPackage& pkg, const sVector& x, std::string* why)
     }
 
     //  What is left: a solute with no ion-priced enthalpy, or a liquid whose
-    //  solutes are all ion-priced.  The ion masters have their enthalpy rung
-    //  since C661 A2 (onAqueousSpeciesLeg); the G of a multi-species true basis
-    //  under a Gibbs-Duhem partner model is built with the pitzerHMW species
-    //  basis (C661 C1: swro01 is the first case; no tutorial carries ion
-    //  components under Pitzer today, A0).
+    //  solutes are all ion-priced (C661 A2: onAqueousSpeciesLeg for a master
+    //  ion or a neutral master; C631: onIonDerivedLeg for a strong titrant).
+    //  The second is the MULTI-SPECIES TRUE BASIS (C661 A1b): priced on the
+    //  reactive engine's own speciation, under an activity model that carries
+    //  its osmotic coefficient (pitzerHMW).
     for (std::size_t i = 0; i < comps.size() && i < x.size(); ++i)
         if (x[i] > xFloor && i != iw && !pkg.onIonDerivedLeg(i)
          && !pkg.onAqueousSpeciesLeg(i))
             return refuseWith(Refusal::notIonPriced, "component '" + comps[i].name()
                 + "' is not ion-priced (no aqueous ion rung for its enthalpy)", why);
-    return refuseWith(Refusal::notIonPriced, "the multi-species true basis is priced"
-        " with the pitzerHMW species basis (C661 C1); its ion enthalpies exist"
-        " since C661 A2", why);
+    if (!reactive || !pkg.reactiveEngine())
+        return refuseWith(Refusal::notIonPriced, "the package has no reactive"
+            " speciation engine: the true species of this liquid are not solved"
+            " on it, so there is no speciation to build G on", why);
+    if (!pkg.reactiveConfig()->organic.members.empty())
+        return refuseWith(Refusal::notIonPriced, "the package declares a second"
+            " (organic) liquid: its heat of aqueous reactions is not priced"
+            " (C631), so H has no partner G here", why);
+    return Refusal::none;
 }
 
 AqueousState evaluate(const ThermoPackage& pkg, scalar T, scalar P, const sVector& x,
@@ -371,6 +686,7 @@ AqueousState evaluate(const ThermoPackage& pkg, scalar T, scalar P, const sVecto
     }
     st.refusal = classify(pkg, x, &st.reason);
     if (st.refusal != Refusal::none) return st;
+    if (!pkg.hasElectrolyte()) return evaluateMultiSpecies(pkg, T, x, gibbsHelmholtz);
 
     const ElectrolyteModel& el = pkg.electrolyte();
     const std::size_t is = el.soluteIndex(), iw = el.solventIndex();

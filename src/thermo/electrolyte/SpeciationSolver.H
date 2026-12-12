@@ -476,6 +476,10 @@ public:
     SpeciationResult solve(const SpeciationInput& in, int verbosity) const;
 
     const std::vector<SpeciationReaction>& reactions() const { return reactions_; }
+    //  The aqueous activity model this solver equilibrates with (C661 A1b): the
+    //  aqueous caloric door reads ln gamma and phi from the SAME object, so
+    //  its G is the G whose equilibrium the solver found.  Read only.
+    const AqueousActivity& activity() const { return *activity_; }
     const std::vector<MineralEntry>&       minerals()  const { return minerals_;  }
     const std::vector<GasEntry>&           gases()     const { return gases_;     }
 

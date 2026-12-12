@@ -529,6 +529,17 @@ public:
     // `nApp` is apparent amounts in the package's component order.
     SpeciationResult speciateAsLiquid(scalar T_K, const sVector& nApp) const;
 
+    //  C661 A1b (reads only).  The liquid AS GIVEN by the PLAIN speciation --
+    //  the very solve reactionEnthalpy prices its heat on (no mineral route,
+    //  rule 1 of C631) -- so the aqueous caloric door builds G on the state H
+    //  was priced at.  Throws when the material carries no solvent water.
+    SpeciationResult speciatePlain(scalar T_K, const sVector& nApp) const;
+
+    //  The speciation engine, for its network (reactions(), K(T)) and its
+    //  activity model (activity()).  Read only: nothing is solved through it
+    //  here that this class does not solve itself.
+    const SpeciationSolver& speciation() const { return *spec_; }
+
     //  The dose-to-pH law on the flowsheet side (C629; the law itself is
     //  electrolyte::doseToPH, DoseToPH.H, shared with the props bench).
     //  `nApp` is the material to dose and `nTitrant` ONE UNIT of titrant,

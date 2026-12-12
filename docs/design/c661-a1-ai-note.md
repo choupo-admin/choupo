@@ -24,3 +24,17 @@ Where it is refused, `entropyBalance_byUnit.csv` names the code in the
 A salt-free liquid of an electrolyte package, such as the pure-ethanol
 antisolvent, takes the molecular entropy loop.  Where S was already priced
 (the reactive Davies cases of C631), nothing changed.
+
+**Speciated liquids (since C661 A1b).**  A reactive package
+(`formulation electrolyteGammaPhi;` with a declared aqueous chemistry) whose
+solutes are all ion components, neutral aqueous masters (H3BO3, H4SiO4) or
+strong titrants (NaOH), under `ionic pitzerHMW`, prices its liquid entropy
+through the same door.  G is summed over the species of the package's own
+plain speciation; a derived species' standard state comes from its masters
+and the K(T) the solver used, so every formation has zero affinity in that G.
+Theory: `sec:aqueous-caloric-speciated`.  The run announces once the number
+of species, pH, ionic strength, phi and the worst |A/RT|; a liquid whose
+worst affinity is above 1e-6 raises a named warning.  Refused: a molecular
+co-solute or a bridged neutral salt beside the ions (R1), a master with no
+`hfAq`/`sAq` (R1, naming it), a declared organic liquid (R1), Davies (R3),
+a net charge (R5).  First case: `plant/swro01_campoDalias`.

@@ -873,6 +873,10 @@ public:
     //  layer from re-deriving one (aqueous-stream-basis, 2026-07-27).
     //  Null when the package is not reactive.
     const electrolyte::ReactiveVLEConfig* reactiveConfig() const;   // .cpp
+    //  The reactive engine itself, read-only (C661 A1b: the aqueous caloric
+    //  door reads the solved speciation, the network and the activity model
+    //  through it).  Null when the package is not reactive.
+    const electrolyte::ReactiveVLE* reactiveEngine() const { return reactive_.get(); }
 
     //  A species' composition in MASTERS, from the reactive engine's network
     //  (see ReactiveVLE::masterComposition).  Empty when not reactive or the
