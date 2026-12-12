@@ -46,8 +46,9 @@ through the real binary; nothing in the tree is written.
       root: the arms are in two halves.  (c-genuine)/(d-genuine): at the
       flash's own state both solvers converge to the flash's own temperature
       (149.82 K, within 0.01 K) -- the saturation the flash found by another
-      route.  (c)/(d): above the mixture's critical pressure (50 bar, the same
-      two compositions) there is no saturation point, the cubic has one root,
+      route.  (c)/(d): above the mixture's cricondenbar (the bubble probe at 50 bar, the
+      dew probe at 100 bar since C682 found the dew probe's genuine dew point
+      at 50 bar; the same two compositions) there is no saturation point, the cubic has one root,
       and both solvers must report NOT converged naming the trivial root.  A
       genuine bubble point (bubbleT01, ideal gas vapour) must stay converged.
 
@@ -269,8 +270,16 @@ for f in (satProbe("bubbleT", ("0.150634977322", "0.849365022678"),
                    "(d-genuine) dew", "dew", genuine=149.82),
           satProbe("bubbleT", ("0.150634977322", "0.849365022678"),
                    "(c) bubble", "bubble", P="5000000"),
+          #  (d) at 100 bar, not 50: the z_N2 = 0.466 vapour HAS a genuine
+          #  dew point at 50 bar (SRK, kij 0.02725) -- C682's traced envelope
+          #  crosses 50 bar twice (161.91 K and 165.64 K), and an independent
+          #  isothermal flash at 50 bar splits (V/F 0.198 at 162.5 K, 0.733 at
+          #  164.5 K, 1 at 167 K).  The old probe pinned a REFUSAL of a real
+          #  point; at 100 bar the envelope has no crossing and the cubic one
+          #  root, so the trivial root is the only answer and must be refused
+          #  (measured 2026-12-12: exit 2, "the root found is TRIVIAL").
           satProbe("dewT", ("0.466423667811", "0.533576332189"),
-                   "(d) dew", "dew", P="5000000")):
+                   "(d) dew", "dew", P="10000000")):
     if f:
         fails.append(f)
 
