@@ -38,6 +38,8 @@ export interface GlassLabViewProps<S extends NumRecord> {
   toolbarExtra?: ReactNode;
   /** when given, a Sound toggle appears (off by default); maps the numeric state to voices */
   soundMap?: (state: S) => Partial<Record<VoiceName, VoiceSet>>;
+  /** the live sound (null until the reader turns it on), for one-off events such as a weight landing */
+  soundRef?: { current: LabSound | null };
 }
 
 export function GlassLabView<S extends NumRecord>(p: GlassLabViewProps<S>) {
@@ -62,7 +64,8 @@ export function GlassLabView<S extends NumRecord>(p: GlassLabViewProps<S>) {
     sound.current.setMuted(false);
     if (await sound.current.enable()) { setSoundOn(true); applySound(p.state); }
   };
-  useEffect(() => () => { sound.current?.dispose(); sound.current = null; }, []);
+  if (p.soundRef) p.soundRef.current = soundOn ? sound.current : null;
+  useEffect(() => () => { sound.current?.dispose(); sound.current = null; if (p.soundRef) p.soundRef.current = null; }, []);
   const modeRef = useRef(mode); modeRef.current = mode;
   const reduceRef = useRef(reduceMotion); reduceRef.current = reduceMotion;
   const choice = chooseView({ webgl2, startError, tooSlowAccepted: tooSlow });

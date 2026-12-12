@@ -11,6 +11,10 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Button, Paper, Text } from "@mantine/core";
 import { rampRgb } from "../../../glassLab/colourRamp.js";
 import { GlassLabView } from "../../../glassLab/GlassLabView.js";
+import type { LabSound } from "../../../glassLab/labSound.js";
+
+/** No continuous voice: the piston's only sound is a weight landing (a one-off thud). */
+const SILENT = (): Record<string, never> => ({});
 import type { ViewMode } from "../../../glassLab/modes.js";
 import type { TierName } from "../../../glassLab/quality.js";
 import type { PistonResult } from "../pistonModel.js";
@@ -32,7 +36,7 @@ export interface Piston3DProps {
   frozenTime?: number;
   /** show this resting state first and stay there (headless pictures) */
   initialFrame?: number;
-  /** TODO hook for the sound module: a lot has landed on the platform */
+  /** a lot has landed on the platform (the view also plays the thud when sound is on) */
   onWeightLanded?: (lot: number) => void;
 }
 
@@ -64,7 +68,12 @@ export default function Piston3D(p: Piston3DProps) {
   const reversible = !!p.reversible && p.result.reversible !== null;
   const plan = useMemo(() => makePlan(p.result, reversible), [p.result, reversible]);
   const hook = useRef(p.onWeightLanded); hook.current = p.onWeightLanded;
-  const build = useMemo(() => makeBuildPiston(plan, { onWeightLanded: (k) => hook.current?.(k) }), [plan]);
+  const soundRef = useRef<LabSound | null>(null);
+  //  A lot landing: a thud (loudness and timbre ILLUSTRATIVE; it marks the instant only).
+  const build = useMemo(() => makeBuildPiston(plan, { onWeightLanded: (k) => {
+    soundRef.current?.thud(0.8);
+    hook.current?.(k);
+  } }), [plan]);
   const room = useMemo(() => pistonRoom(), []);
   const still = p.frozenTime !== undefined || p.initialFrame !== undefined;
   const last = plan.frames.length - 1;
@@ -92,7 +101,7 @@ export default function Piston3D(p: Piston3DProps) {
   );
   return (
     <GlassLabView
-      build={build} state={state} room={room} camera={startMode === "schematic" ? SCHEM_CAMERA : PISTON_CAMERA} handleRef={handle}
+      build={build} state={state} room={room} soundRef={soundRef} soundMap={SILENT} camera={startMode === "schematic" ? SCHEM_CAMERA : PISTON_CAMERA} handleRef={handle}
       onMode={(m) => handle.current?.flyTo(m === "schematic" ? SCHEM_CAMERA : PISTON_CAMERA)} light={PISTON_LIGHT}
       fallback={p.fallback} height={p.height ?? 560} mode={p.mode} tier={p.tier} frozenTime={p.frozenTime}
       legend={card}

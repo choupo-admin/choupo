@@ -10,7 +10,7 @@
  *  ENGINE (sceneParams.ts): T, P, v of each resting state.  ILLUSTRATIVE: the
  *  motion between two rests, the fall of a lot, the sand, the drawing scale.
  *  The kit tweens between the engine's states; nothing is simulated.
- *  TODO(onWeightLanded): `opts.onWeightLanded(lot)` fires when a lot lands on
+ *  `opts.onWeightLanded(lot)` fires when a lot lands on
  *  the platform, the hook for the thud of the sound module.
  */
 import type * as T from "three";
