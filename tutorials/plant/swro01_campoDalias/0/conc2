@@ -4,9 +4,21 @@
 //  TEAR.
 componentMolarFlows
 {
-    water  34073.831008 kmol/h;
-    NaCl   8.732614 kmol/h;
-    boron  0.193614 kmol/h;
+    water   34107.8036 kmol/h;
+    Na      7.40383616 kmol/h;
+    K       0.148481924 kmol/h;
+    Mg      0.792505294 kmol/h;
+    Ca      0.15447257 kmol/h;
+    Sr      0.000792806228 kmol/h;
+    Ba      6.54217866e-07 kmol/h;
+    Cl      8.54637516 kmol/h;
+    SO4     0.429993181 kmol/h;
+    F       0.00111932859 kmol/h;
+    NO3     0.000228641212 kmol/h;
+    HCO3    0.040151242 kmol/h;
+    H3BO3   0.194203568 kmol/h;
+    H4SiO4  7.07842507e-05 kmol/h;
+    NaOH    0.00170091688 kmol/h;
 }
 T               298.15 K;
 P               7.0999 bar;

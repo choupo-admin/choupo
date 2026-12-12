@@ -2153,7 +2153,9 @@ bool ThermoPackage::onAqueousSpeciesLeg(std::size_t i) const
     //  every T.  Kept (the datum and the balance still close), never silent:
     //  aqueousSpeciesLeg announces it the first time it prices away from
     //  298.15 K, where the missing term would have acted (C661 A2b).
-    const DictPtr rec = electrolyte::findIon(L.species);
+    //  findAqueousSpecies, not findIon: a NEUTRAL master (H3BO3, H4SiO4) is on
+    //  this rung too, and findIon refuses a charge-0 species (C661 C1).
+    const DictPtr rec = electrolyte::findAqueousSpecies(L.species);
     L.cpMissing = !(rec && rec->found("cpAq"));
     return true;
 }

@@ -685,7 +685,7 @@ inline bool ionAqReference(
     for (const auto& [sp, nu] : bridge)
     {
         (void)nu;
-        auto r = findIon(sp);
+        auto r = findAqueousSpecies(sp);   // charged OR neutral (C661 C1): a neutral master (H3BO3, H4SiO4) carries hfAq on the same datum; findIon would refuse it
         if (!r || !r->found("hfAq"))
         {
             if (missing) *missing = sp;

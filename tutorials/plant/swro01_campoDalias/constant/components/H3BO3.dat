@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component (CASE-LOCAL): boric acid, B(OH)3 -- the boron of the analysis (Table 2: 5.3 mg/L as B)
+
+  A NEUTRAL master species of the aqueous catalogue used AS a flowsheet
+  component (C661): one mole of this component is one mole of the master
+  species H3BO3 (constant/species/H3BO3.dat), from which the package
+  forms borate B(OH)4- and its Ca and Mg pairs at the stream's pH.
+  The streams carry TOTAL boron as this component; the split into acid and
+  borate is the package's speciation, never a second component.
+  nonvolatile: at the plant's temperature it does not leave with a vapour.
+  No liquid volume is declared: its contribution to the liquid density is the
+  case's declared `massWithoutVolume` hypothesis (thermoPhysPropDict).
+\*---------------------------------------------------------------------------*/
+
+name           H3BO3;
+formula        "H3BO3";
+
+MW             61.831;          // g/mol, the species record's value (constant/species/H3BO3.dat)
+role        nonvolatile;
+dissociation   1;              // one osmotically active particle per mole
+
+// Bridge to the aqueous master species of the same spelling -- two
+// identity spaces, one DECLARED crossing.
+aqueousMapping ( { species H3BO3; nu 1; } );

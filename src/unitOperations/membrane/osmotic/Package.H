@@ -134,7 +134,11 @@ public:
             if (c[s] > 1.0e-30)
                 for (const auto& st : mapping_[s])
                 {
-                    in.totals[st.species] += st.nu * c[s] * 1.0e3 / kgWater;
+                    //  H and OH are the proton MEDIATORS of every family, never a
+                    //  conserved total (a titrant NaOH bridges onto Na + OH): the
+                    //  speciation closes them by electroneutrality (C661 C1).
+                    if (st.species.key != "H" && st.species.key != "OH")
+                        in.totals[st.species] += st.nu * c[s] * 1.0e3 / kgWater;
                     any = true;
                 }
         if (!any) return 0.0;

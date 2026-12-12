@@ -208,7 +208,11 @@ SplitState splitAt(const ThermoPackage& thermo,
                 " `dissociatesTo`) -- the package cannot speciate what it cannot"
                 " map to species, and no name-identity fallback is applied.");
         for (const auto& st : it->second)
-            in.totals[st.species] += st.nu * b.second * 1.0e3 / water;
+            //  H and OH are the proton MEDIATORS of every family, never a
+            //  conserved total (a titrant NaOH bridges onto Na + OH): the
+            //  speciation closes them by electroneutrality (C661 C1).
+            if (st.species.key != "H" && st.species.key != "OH")
+                in.totals[st.species] += st.nu * b.second * 1.0e3 / water;
         if (nm == spec.component)
         {
             sawComponent = true;

@@ -274,15 +274,14 @@ units
             nNodes           10;
             aqueousSplit
             {
-                component   boron;
+                component   H3BO3;
                 acid        H3BO3;
                 base        BOH4;
-                pH          8.2;
-                pHSource    "Toray case study MC-CS-CAMPODEDALIAS-1910, Table 2 (the seawater analysis: pH 8.2); the pH of the feed is a DECLARED label of this module (Stage 1: no stream carries a pH)";
+                pH          solve;                // the pH the package solves for this module's inlet bulk
                 rejection
                 {
-                    acid  ( fromRatedTest boronRef );    // the acid from the sheet's 91 % at pH 8 (Table 1)
-                    base  ( sameAs NaCl );              // ASSUMED: borate is an anion and is rejected like the salt (the module's own NaCl intrinsic rejection); the data sheet states one boron test per element, which cannot identify two permeances
+                    acid  0.5;                    // HYPOTHESIS (the owner's, C661): molecular boric acid, intrinsic
+                    base  1.0;                    // HYPOTHESIS: borate, an anion, fully retained
                 }
             }
             transport        constantRejection;
@@ -290,10 +289,22 @@ units
             {
                 rejection
                 {
-                    NaCl  ( fromRatedTest naclRef );
-                    boron ( fromAqueousSplit );
+                    Cl     0.997827571;
+                    Na     ( sameAs Cl );
+                    K      ( sameAs Cl );
+                    Mg     ( sameAs Cl );
+                    Ca     ( sameAs Cl );
+                    Sr     ( sameAs Cl );
+                    Ba     ( sameAs Cl );
+                    SO4    ( sameAs Cl );
+                    F      ( sameAs Cl );
+                    NO3    ( sameAs Cl );
+                    HCO3   ( sameAs Cl );
+                    NaOH   ( sameAs Cl );            // Na+ and OH-: an electrolyte, rejected like the salt
+                    H4SiO4 ( sameAs Cl );            // ASSUMED: silicic acid is rejected like the salt (a seawater membrane passes little silica; the document states no silica rejection)
+                    H3BO3  ( fromAqueousSplit );
                 }
-                source  "DERIVED from the Toray case study's observed rejections (NaCl 99.75 %, boron 91 % at pH 8; MC-CS-CAMPODEDALIAS-1910, Table 1) by inverting two ASSUMED standard tests with the module's own film; boron is the apparent total of boric acid and borate, split by the pH of the aqueousSplit block (see header)";
+                source  "Cl: the intrinsic rejection the module's own film derives from the Toray case study's NaCl test (99.75 %, MC-CS-CAMPODEDALIAS-1910, Table 1; the assumed standard test `naclRef` of constant/assets/TM820E-400.dat), 0.997827571 as inverted by this engine on the lumped NaCl basis (DEV.md 4c C194; the rated-test inversion needs the salt as a component, which an ion basis does not carry); every charged solute takes the SAME value, which keeps the permeate electroneutral; boron by the aqueousSplit block";
             }
             massTransfer
             {
@@ -306,19 +317,47 @@ units
             polarisation
             {
                 suctionCorrection  GeraldesAfonso2006;
-                ionCoupling        none;        // lumped solutes: nothing to couple
+                ionCoupling        electroneutral;   // ions: the film keeps each station electroneutral
             }
+            osmotic
+            {
+                model   package;                // pi = -R T ln a_w / v_w from this case's Pitzer-HMW package, at the wall and in the permeate
+            }
+        }
+        scaling
+        {
+            pH              solve;              // the audit speciates each element's bulk and wall at the pH it solves
+            reportMinerals  ( calcite  aragonite  gypsum  anhydrite  celestite  fluorite  brucite  bariteMonnin1999  SiO2aMarshallChen1982 );
         }
     }
 
-    //  ---- the second pass: pH raised, two stages, 84-90 % recovery --------
-    //  The caustic dosing that lifts the first pass's permeate to pH 10 is a
-    //  DECLARED PLACEHOLDER, not a unit: no stream carries a pH here, and the
-    //  second pass's boron rejection is read from the pH 10 rated test.
+    //  ---- the second pass: caustic to pH 10, two stages, 84-90 % recovery --
+    //  THE CAUSTIC IS A UNIT (C661; reagentDoser, DEV.md 4c C629).  The first
+    //  pass's permeate is dosed with sodium hydroxide until the package's
+    //  speciation of the dosed stream reads pH 10 (the case study: "95 % at
+    //  pH 10"); the dose is the ANSWER.  The second pass then works at the pH
+    //  its modules solve for their own inlet, and nothing in it is a label.
+    {
+        name        CausticDoser;
+        type        reagentDoser;
+        in          perm1;
+        outputs     ( dosed  causticDose );
+        supplies    ( causticDose );            // computed here, enters the plant
+        operation
+        {
+            pH            10.0;                 // the case study, Table 1: the second pass's boron figure is "at pH 10"
+            titrant
+            {
+                massComposition { NaOH 0.04;  water 0.96; }   // ASSUMED: a 4 % (about 1 mol/L) day-tank solution; the document states no dosing
+                T             298.15 K;
+            }
+            maximumDose   0.01 kg/kg;           // titrant solution per kg of permeate
+        }
+    }
     {
         name        Pass2Pump;
         type        pump;
-        in          perm1;
+        in          dosed;
         outputs     ( feed2 );
         operation
         {
@@ -340,15 +379,14 @@ units
             nNodes           10;
             aqueousSplit
             {
-                component   boron;
+                component   H3BO3;
                 acid        H3BO3;
                 base        BOH4;
-                pH          10;
-                pHSource    "DECLARED: the case study states the second pass at pH 10 (Table 1, boron rejection 95 % at pH 10) and no dosing; the caustic that sets this pH is Stage 2 and is NOT modelled -- the pH is a label of this module";
+                pH          solve;                // the pH the package solves for this module's inlet bulk
                 rejection
                 {
-                    acid  ( fromRatedTest boronRef );    // the acid from the sheet's 95 % at pH 10 (Table 1)
-                    base  ( sameAs NaCl );              // ASSUMED: borate is an anion and is rejected like the salt (the module's own NaCl intrinsic rejection); the data sheet states one boron test per element, which cannot identify two permeances
+                    acid  0.5;                    // HYPOTHESIS (the owner's, C661): molecular boric acid, intrinsic
+                    base  1.0;                    // HYPOTHESIS: borate, an anion, fully retained
                 }
             }
             transport        constantRejection;
@@ -356,10 +394,22 @@ units
             {
                 rejection
                 {
-                    NaCl  ( fromRatedTest naclRef );
-                    boron ( fromAqueousSplit );
+                    Cl     0.993797600;
+                    Na     ( sameAs Cl );
+                    K      ( sameAs Cl );
+                    Mg     ( sameAs Cl );
+                    Ca     ( sameAs Cl );
+                    Sr     ( sameAs Cl );
+                    Ba     ( sameAs Cl );
+                    SO4    ( sameAs Cl );
+                    F      ( sameAs Cl );
+                    NO3    ( sameAs Cl );
+                    HCO3   ( sameAs Cl );
+                    NaOH   ( sameAs Cl );            // Na+ and OH-: an electrolyte, rejected like the salt
+                    H4SiO4 ( sameAs Cl );            // ASSUMED: silicic acid is rejected like the salt (a seawater membrane passes little silica; the document states no silica rejection)
+                    H3BO3  ( fromAqueousSplit );
                 }
-                source  "DERIVED from the Toray case study's observed rejections (NaCl 99.2 %, boron 95 % at pH 10; MC-CS-CAMPODEDALIAS-1910, Table 1) by inverting two ASSUMED standard tests; boron the apparent total of boric acid and borate, split by the pH of the aqueousSplit block (see header)";
+                source  "Cl: the intrinsic rejection derived from the Toray case study's NaCl test of the second-pass element (99.2 %, Table 1; `naclRef` of constant/assets/TM720C-430.dat), 0.993797600 as inverted by this engine on the lumped NaCl basis (DEV.md 4c C194); every charged solute takes the same value; boron by the aqueousSplit block";
             }
             massTransfer
             {
@@ -369,8 +419,17 @@ units
             polarisation
             {
                 suctionCorrection  GeraldesAfonso2006;
-                ionCoupling        none;
+                ionCoupling        electroneutral;   // ions: the film keeps each station electroneutral
             }
+            osmotic
+            {
+                model   package;                // pi = -R T ln a_w / v_w from this case's Pitzer-HMW package, at the wall and in the permeate
+            }
+        }
+        scaling
+        {
+            pH              solve;              // the audit speciates each element's bulk and wall at the pH it solves
+            reportMinerals  ( calcite  aragonite  gypsum  anhydrite  celestite  fluorite  brucite  bariteMonnin1999  SiO2aMarshallChen1982 );
         }
     }
     {
@@ -387,15 +446,14 @@ units
             nNodes           10;
             aqueousSplit
             {
-                component   boron;
+                component   H3BO3;
                 acid        H3BO3;
                 base        BOH4;
-                pH          10;
-                pHSource    "DECLARED: the case study states the second pass at pH 10 (Table 1, boron rejection 95 % at pH 10) and no dosing; the caustic that sets this pH is Stage 2 and is NOT modelled -- the pH is a label of this module";
+                pH          solve;                // the pH the package solves for this module's inlet bulk
                 rejection
                 {
-                    acid  ( fromRatedTest boronRef );    // the acid from the sheet's 95 % at pH 10 (Table 1)
-                    base  ( sameAs NaCl );              // ASSUMED: borate is an anion and is rejected like the salt (the module's own NaCl intrinsic rejection); the data sheet states one boron test per element, which cannot identify two permeances
+                    acid  0.5;                    // HYPOTHESIS (the owner's, C661): molecular boric acid, intrinsic
+                    base  1.0;                    // HYPOTHESIS: borate, an anion, fully retained
                 }
             }
             transport        constantRejection;
@@ -403,10 +461,22 @@ units
             {
                 rejection
                 {
-                    NaCl  ( fromRatedTest naclRef );
-                    boron ( fromAqueousSplit );
+                    Cl     0.993797600;
+                    Na     ( sameAs Cl );
+                    K      ( sameAs Cl );
+                    Mg     ( sameAs Cl );
+                    Ca     ( sameAs Cl );
+                    Sr     ( sameAs Cl );
+                    Ba     ( sameAs Cl );
+                    SO4    ( sameAs Cl );
+                    F      ( sameAs Cl );
+                    NO3    ( sameAs Cl );
+                    HCO3   ( sameAs Cl );
+                    NaOH   ( sameAs Cl );            // Na+ and OH-: an electrolyte, rejected like the salt
+                    H4SiO4 ( sameAs Cl );            // ASSUMED: silicic acid is rejected like the salt (a seawater membrane passes little silica; the document states no silica rejection)
+                    H3BO3  ( fromAqueousSplit );
                 }
-                source  "as RO2a";
+                source  "Cl: the intrinsic rejection derived from the Toray case study's NaCl test of the second-pass element (99.2 %, Table 1; `naclRef` of constant/assets/TM720C-430.dat), 0.993797600 as inverted by this engine on the lumped NaCl basis (DEV.md 4c C194); every charged solute takes the same value; boron by the aqueousSplit block";
             }
             massTransfer
             {
@@ -416,8 +486,17 @@ units
             polarisation
             {
                 suctionCorrection  GeraldesAfonso2006;
-                ionCoupling        none;
+                ionCoupling        electroneutral;   // ions: the film keeps each station electroneutral
             }
+            osmotic
+            {
+                model   package;                // pi = -R T ln a_w / v_w from this case's Pitzer-HMW package, at the wall and in the permeate
+            }
+        }
+        scaling
+        {
+            pH              solve;              // the audit speciates each element's bulk and wall at the pH it solves
+            reportMinerals  ( calcite  aragonite  gypsum  anhydrite  celestite  fluorite  brucite  bariteMonnin1999  SiO2aMarshallChen1982 );
         }
     }
     {
