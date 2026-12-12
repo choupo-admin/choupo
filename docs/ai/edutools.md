@@ -2,7 +2,7 @@
 
 GENERATED from `generated/methodTools.json` (the registry the app renders) by `bin/curate/gen_ai_edutools.py`; do not edit by hand.  Use this page when a student wants to LEARN a method (McCabe-Thiele, psychrometrics, an isotherm, a fit...).  For "can the engine compute X?" read `capabilities.md` instead.
 
-An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  The student opens a tool in the app's EduTools tab, or from `https://www.choupo.org/app/?workspace=methods&tool=<id>` (replace `<id>` with the id below); the browsable list is https://www.choupo.org/edutools/.  There are 119 live tools.
+An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  The student opens a tool in the app's EduTools tab, or from `https://www.choupo.org/app/?workspace=methods&tool=<id>` (replace `<id>` with the id below); the browsable list is https://www.choupo.org/edutools/.  There are 120 live tools.
 
 ## Tools by subject
 
@@ -79,6 +79,7 @@ An EduTool explains one method on worked examples and sets the method's answer b
 ### Heat transfer & energy
 
 - **Design heuristics (choosing equipment before simulating)** (`rules-of-thumb`, introductory): Design heuristics and the index of the Process Design Heuristics guide.
+- **Moisture and heat balances of a dryer** (`drying-balance`, core): Water to remove, heat required, heat supply and vapour destination of dryers.
 - **Equilibrium moisture content** (`which-towel-dries-first`, core): The moisture a solid dries toward in a gas of given state.
 - **Psychrometrics** (`psychro`, core): Humid-gas properties and the psychrometric chart, computed at the pressure set.
 - **Heating and cooling utilities** (`utilities-heat-quality`, core): Utility levels, the level each duty takes, and the work of cold.
@@ -160,7 +161,7 @@ An EduTool explains one method on worked examples and sets the method's answer b
 
 ## Guided sequences (one subject, several tools in order)
 
-- **Drying** (`drying`): Humid gas and its chart, the moisture a solid holds in equilibrium with it, the drying curve of a batch, the selection of a dryer, and the diagnosis of one that underperforms.  Steps: Chart (`psychro`); Equilibrium (`which-towel-dries-first`); Curve (`drying`); Selection (`dryer-selection`); Diagnosis (`why-did-it-not-dry`).
+- **Drying** (`drying`): The water a wet solid gives up and the heat that takes; the two choices that fix a dryer, how the heat reaches the solid and where the vapour goes; then, for drying into a gas, the chart of the humid gas, the moisture a solid holds in equilibrium with it, the drying curve of a batch, the selection of a dryer, and the diagnosis of one that underperforms.  Steps: Balances (`drying-balance`); Gas-side chart (`psychro`); Equilibrium (`which-towel-dries-first`); Curve (`drying`); Selection (`dryer-selection`); Diagnosis (`why-did-it-not-dry`).
 - **Adsorption** (`adsorption`): Adsorption equilibrium, batch contact in a stirred tank, the fixed bed and its breakthrough curve, scale-up by the length of unused bed, elution chromatography and the selection of an adsorbent.  Steps: Isotherm (`adsorption-isotherms`); Batch (`batch-adsorption`); Bed (`breakthrough`); Scale-up (`lub-scaleup`); Chromatography (`chromatography`); Selection (`adsorbent-selection`).
 - **Distillation** (`distillation`): Eight chapters in a handbook's order: one equilibrium stage, the binary column by McCabe-Thiele and by Ponchon-Savarit, the shortcut, the design of a column, the feed stage, the stage models, and networks of columns.  Steps: Flash (`flash-operating-line`); McCabe-Thiele (`mccabe`); Ponchon-Savarit (`ponchon-savarit`); Shortcut (`fug`); Design (`column-design`); Feed (`feed-stage`); Models (`equilibrium-or-rate-based`); Network (`column-network`).
 - **Mixtures** (`mixtures`): Five chapters in a handbook's order: liquid-mixture models by the information each requires, the local-composition equations, UNIFAC, the regression of a pair on measured data, and the validity of a fitted model.  Steps: Models (`four-ways-mixture`); Local composition (`local-composition`); UNIFAC (`unifac-theory`); Regression (`database-to-parameters`); Validity (`fitted-model-limits`).

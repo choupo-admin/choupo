@@ -4189,7 +4189,14 @@ name otherwise).  Adds the KPIs `T_solid_final`, `h_conv`,
 `solidEnergy_closure_rel` (the unit's heat balance closes: heat in − heat out
 with the vapour = sensible storage) and the trajectory column `dryer.T_solid_K`.
 
-The EduTool `which-towel-dries-first` (the Drying family's first chapter, Theory Guide
+The EduTool `drying-balance` (the Drying family's first chapter since C668, Theory Guide
+`sec:drying-balance`) starts at the wet solid: water to remove `m_s (X_in − X_out)`, the heat it takes,
+and a dryer classified by heat supply and vapour destination. Its convective route is a live run of
+`steady/drying/solidDryer01_sugar` (kpis `X_initial`, `X_final`, `water_removed`, `drySolid_flow`,
+`T_out`, `T_wetbulb`); its contact route under vacuum is a balance of the page, because the engine
+has no contact or vacuum dryer (C664).
+
+The EduTool `which-towel-dries-first` (the Drying family's Equilibrium chapter, Theory Guide
 `sec:drying-two-rooms`) runs this unit twice, the air's `Y` moved, and reads `R_constant`
 (`R_c = k_Y (Y_sat(T_wb) − Y)`), `X_equilibrium` (the floor at the air's water activity) and
 `t_critical`.

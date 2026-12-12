@@ -457,6 +457,9 @@ const OptimizersTool = lazy(() =>
 const QuasiNewtonTool = lazy(() =>
   import("./methods/QuasiNewtonTool.js")
     .then((m) => ({ default: m.QuasiNewtonTool })));
+const DryingBalanceTool = lazy(() =>
+  import("./methods/DryingBalanceTool.js")
+    .then((m) => ({ default: m.DryingBalanceTool })));
 const WhichTowelTool = lazy(() =>
   import("./methods/WhichTowelTool.js")
     .then((m) => ({ default: m.WhichTowelTool })));
@@ -721,6 +724,7 @@ export function MethodsWorkspace() {
               : tool === "active-set-qp" ? <ActiveSetQpTool />
               : tool === "optimizers" ? <OptimizersTool />
               : tool === "quasi-newton" ? <QuasiNewtonTool />
+              : tool === "drying-balance" ? <DryingBalanceTool />
               : tool === "which-towel-dries-first" ? <WhichTowelTool />
               : tool === "why-did-it-not-dry" ? <WhyDidItNotDryTool />
               : tool === "calculated-to-bought" ? <CalculatedToBoughtTool />

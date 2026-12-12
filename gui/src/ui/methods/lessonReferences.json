@@ -4208,6 +4208,37 @@
         }
       ]
     },
+    "drying-balance": {
+      "references": [
+        {
+          "text": "Green, D. W.; Southard, M. Z. (eds.) (2019). Perry's Chemical Engineers' Handbook, 9th ed. McGraw-Hill Education.",
+          "note": "Section 12, Solids drying: direct and indirect dryers (p. 12-35) and the classification of commercial dryers by the feed materials handled (Table 12-11, pp. 12-33 and 12-34).",
+          "verified": {
+            "method": "pdf",
+            "evidence": "Library copy Handbooks-DataCompilations/perry-chemical-engineers-handbook-9ed.pdf: copyright 2019 McGraw-Hill Education and the ISBNs printed there read in the text layer of PDF p. 5; PDF pp. 1076-1083, 1105-1106, 1114-1118 and 1124 read in the text layer, Tables 12-11 and 12-46 read as page images (printed page 12-n = PDF page - 1043) (dryer-selection, expert review 2026-11-21) (record carried to drying-balance, C668, 2026-12-12: the pages named in this note lie inside the pages that record read; not re-read)",
+            "date": "2026-11-21"
+          }
+        },
+        {
+          "text": "Mujumdar, A. S. (ed.) (2006). Handbook of Industrial Drying, 3rd ed. Taylor & Francis / CRC Press, Boca Raton.",
+          "note": "Chapter 1 (Principles, classification and selection of dryers): heating methods and the remarks on vacuum and freeze drying (sections 1.5.1-1.5.2, pp. 21-22), and typical evaporation capacity and energy consumption of dryers (Table 1.4, p. 26).",
+          "verified": {
+            "method": "pdf",
+            "evidence": "Library copy Handbooks-DataCompilations/mujumdar-handbook-industrial-drying-3ed.pdf: title and the 2006 Taylor & Francis footer read in the text layer; PDF pp. 47-54 read in the text layer, Tables 1.1, 1.2, 1.4, 1.5 and 1.6 read as page images (Table 1.1 at 220 dpi, cell by cell) (printed page = PDF page - 26; the contents list puts section 1.8 on p. 26, PDF p. 52); PDF pp. 177-179 (Chapter 7, Fig. 7.1 viewed), 210 (Fig. 8.8 viewed), 229-234 (Chapter 9), 241-262 (Chapter 10, Figs. 10.1 and 10.8 viewed), 285 (Chapter 11) and 437-439 (Chapter 17, Figs. 17.1-17.3 viewed) read (dryer-selection, expert review 2026-11-21) (record carried to drying-balance, C668, 2026-12-12: the pages named in this note lie inside the pages that record read; not re-read)",
+            "date": "2026-11-21"
+          }
+        },
+        {
+          "text": "Treybal, R. E. (1980). Mass-Transfer Operations, 3rd ed. McGraw-Hill. ISBN 0-07-065176-0.",
+          "note": "Chapter 12 'Drying': the moisture bases (printed pp. 655–670).",
+          "verified": {
+            "method": "pdf",
+            "evidence": "~/Choupo-Literature/treybal-mass-transfer-operations-3ed.pdf, PDF pp. 670-697 read (printed page = PDF page - 15) (C259 separations/heat/control audit, heat references) (record carried to drying-balance, C668, 2026-12-12: the pages named in this note lie inside the pages that record read; not re-read)",
+            "date": "2026-11-09"
+          }
+        }
+      ]
+    },
     "which-towel-dries-first": {
       "references": [
         {

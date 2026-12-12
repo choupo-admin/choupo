@@ -424,13 +424,13 @@ describe("the page: a handbook chapter with the chart first and nothing locked",
     expect(html).toContain('data-chapter-anchor="check-your-understanding"');
   });
 
-  it("is registered as Psychrometrics, the Chart chapter of the Drying family", () => {
+  it("is registered as Psychrometrics, the gas-side chart chapter of the Drying family (C668: after the balances)", () => {
     const t = METHOD_TOOLS.find((m) => m.id === "psychro")!;
     expect(t.label).toBe("Psychrometrics");
     expect(t.status).toBe("live");
     expect(t.theory).toBe("ch:drying");
     const fam = METHOD_FAMILIES.find((f) => f.id === "drying")!;
-    expect(fam.steps.find((s) => s.tool === "psychro")!.label).toBe("Chart");
+    expect(fam.steps.find((s) => s.tool === "psychro")!.label).toBe("Gas-side chart");
   });
 
   it("did not leak the neighbouring lesson into this one", () => {

@@ -92,6 +92,17 @@ M = "gui/src/ui/methods/"
 
 #  file, needle, what is claimed absent, probes
 CLAIMS = [
+    #  C668 (2026-12-12): the entry chapter of Drying computes its contact route under vacuum on the
+    #  page and says the engine has neither unit.  C664 registers the unit; when it lands these two
+    #  probes fail and the sentences (and the page's Route 2) are rewritten to run it.
+    (M + "dryingBalanceLesson.ts", "Choupo has no contact dryer and no vacuum dryer",
+     "a contact (indirect) dryer or a vacuum dryer among the engine's unit operations",
+     [("absent", "src/unitOperations/**/*.H", r"class \w*(Vacuum|Contact|Indirect)\w*Dryer"),
+      ("absent", "src/unitOperations/UnitOperation.cpp", r"(?i)\"(vacuum|contact|indirect)\w*dryer\"")]),
+    (M + "DryingBalanceTool.tsx", "Choupo has no contact dryer and no vacuum dryer",
+     "a contact (indirect) dryer or a vacuum dryer among the engine's unit operations",
+     [("absent", "src/unitOperations/**/*.H", r"class \w*(Vacuum|Contact|Indirect)\w*Dryer"),
+      ("absent", "src/unitOperations/UnitOperation.cpp", r"(?i)\"(vacuum|contact|indirect)\w*dryer\"")]),
     (M + "epsilonNtuLesson.ts", "is not implemented, and neither is any multi-shell",
      "crossflow in the heat exchanger unit",
      [("present", "src/unitOperations/heatTransfer/HeatExchanger.cpp", r"a real arrangement, not implemented")]),

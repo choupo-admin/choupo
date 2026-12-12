@@ -43221,6 +43221,62 @@ activities it was fitted over.  Every case on the page is a hypothetical teachin
 numbers, not a diagnosis of a plant.  Source: the unit sources named above; the cases \code{solidDryer01\_sugar},
 \code{solidDryer02\_starved\_air}, \code{evapDryer02\_energy\_limited}, \code{sprayDryer06\_rea} and \code{dryer01\_sucrose\_tray}.
 
+\subsection{Moisture and heat balances of a dryer; heat supply and vapour destination}\label{sec:drying-balance}
+The EduTool \emph{Moisture and heat balances of a dryer} is the first chapter of the Drying family (C668).  It starts at the wet solid,
+before any gas: the water to remove, the heat that takes, and the two independent choices by which the handbooks classify a dryer, how the
+heat reaches the solid and where the vapour goes.  Psychrometry serves one of the three vapour destinations and is not needed by the other
+two.  Symbols: $w$ moisture on the wet basis (kg water/kg wet solid), $X$ moisture on the dry basis (kg water/kg dry solid), $F$ wet feed
+(kg\,s$^{-1}$), $m_s$ dry solid (kg\,s$^{-1}$), $m_w$ water evaporated (kg\,s$^{-1}$), $\lambda$ latent heat of water (kJ\,kg$^{-1}$),
+$T_e$ the temperature at which the water evaporates, $T_f$ the feed temperature, $c_s$, $c_w$, $c_g$, $c_v$ the specific heat capacities of
+dry solid, liquid water, dry gas and vapour (kJ\,kg$^{-1}$\,K$^{-1}$), $G$ dry carrier gas (kg\,s$^{-1}$), $Y$ humidity ratio (kg vapour/kg
+dry gas), $P$ the chamber pressure, $S$ the steam circulated (kg\,s$^{-1}$).
+
+\paragraph{Equations as on the page.}  The dry solid is conserved, so the water balance is written on the dry basis:
+\begin{equation}
+  X=\frac{w}{1-w},\qquad m_s = F\,(1-w_{\text{in}}),\qquad m_w = m_s\,(X_{\text{in}}-X_{\text{out}}).
+\end{equation}
+The least heat delivered to the solid (the energy floor of any dryer), for free water and a product leaving at $T_e$, is
+\begin{equation}
+  Q_{\min} = m_w\,\lambda(T_e) + m_s\,(c_s + X_{\text{in}}\,c_w)\,(T_e - T_f).
+\end{equation}
+The vapour destination fixes $T_e$ and the form of the vapour balance.  \emph{Into a carrier gas} ($T_e$ the wet-bulb temperature of the
+gas while the surface is wet):
+\begin{equation}
+  m_s\,(X_{\text{in}}-X_{\text{out}}) = G\,(Y_{\text{out}}-Y_{\text{in}}),\qquad
+  Q_h = G\,(c_g + Y_{\text{in}}\,c_v)\,(T_{\text{in}}-T_0),\qquad
+  G\,(h_{\text{in}}-h_{\text{out}}) = m_s\,(i_{\text{out}}-i_{\text{in}}),
+\end{equation}
+with $Q_h$ the duty of a gas heater from the ambient temperature $T_0$, $h$ the enthalpy of humid gas per kg of dry gas and $i$ that of the
+wet solid per kg of dry solid, the last relation for an adiabatic casing.  \emph{Into a condenser under vacuum} (contact heating):
+\begin{equation}
+  m_c = m_s\,(X_{\text{in}}-X_{\text{out}}),\qquad Q_c = m_c\,\lambda(T_e),\qquad T_e = T^{\text{sat}}(P),
+\end{equation}
+with $m_c$ the condensate and $Q_c$ the condenser duty for saturated vapour condensed to saturated liquid; the heat through the wall is
+$Q_{\min}$ plus the casing losses.  \emph{Into superheated steam} (the steam recirculated through a reheater, the excess purged):
+\begin{equation}
+  m_p = m_s\,(X_{\text{in}}-X_{\text{out}}),\qquad
+  S\,c_v\,(T_{S,\text{in}}-T_{S,\text{out}}) = Q_{\min} + m_w\,c_v\,(T_{S,\text{out}}-T_e),
+\end{equation}
+with $m_p$ the steam purged and $T_e$ the saturation temperature at the loop pressure.
+
+\paragraph{What is the engine's and what is the page's.}  The convective route of the chapter's worked example is a run of
+\code{steady/drying/solidDryer01\_sugar} as shipped (\code{solidDryer}, \file{SolidDryer.cpp}): the page reads the kpis \code{X\_initial},
+\code{X\_final}, \code{X\_equilibrium}, \code{water\_removed}, \code{drySolid\_flow}, \code{T\_out} and \code{T\_wetbulb} and the molar flow,
+composition, temperature and enthalpy flow of the four streams.  Page arithmetic on those: $m_s$ as the product flow over $1+X_{\text{out}}$;
+$G$ and $Y$ of a gas stream from its molar flow, its mole fractions and the molar masses of water, N$_2$, O$_2$ and Ar; the two sides of the
+water balance; the sum of the four enthalpy flows.  The heater duty $Q_h$ is the page's balance on the engine's air stream with declared
+constants ($T_0=293.15$~K, $c_g=1.005$, $c_v=1.88$~kJ\,kg$^{-1}$\,K$^{-1}$), because the case declares hot air and no heater.  The contact
+route under vacuum is wholly the page's balance, on declared round values (chamber at 20~kPa, water saturated there at 333.21~K with
+$\lambda=2357.5$~kJ\,kg$^{-1}$, $c_w=4.18$ and $c_s=1.25$~kJ\,kg$^{-1}$\,K$^{-1}$): the engine has no contact dryer and no vacuum dryer
+(C664), and the page says so.  The four problems are the same balances on new states, with the worked solution apart from the statement.
+
+\paragraph{Validity.}  Free water (no heat of sorption, no boiling-point rise of bound moisture); the product leaves at $T_e$; no casing
+loss; constant heat capacities; the humid heat taken at the inlet humidity.  The relations are balances: they size no dryer, since they
+contain neither a drying rate nor a wall heat-transfer coefficient.  Source: the classification into direct and indirect dryers follows
+Perry's Chemical Engineers' Handbook (9th ed., Section~12, p.~12-35) and the Handbook of Industrial Drying (Mujumdar, 3rd ed., Chapter~1,
+sections 1.5.1--1.5.2); the balances are conservation of dry solid, of water and of energy; no source was verified for the placing of
+dryer types in the superheated-steam column of the page's figure.
+
 \subsection{Equilibrium moisture content in two gas states}\label{sec:drying-two-rooms}
 The EduTool \emph{Which towel dries first?} (the first chapter of the Drying family) dries two equal trays in two airs of different
 humidity and asks which dries first and whether the humid one ever gets as dry.  The page's witness is \code{batchDryer}
