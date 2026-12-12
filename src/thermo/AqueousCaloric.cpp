@@ -90,10 +90,9 @@ scalar componentRelativeCharge(const ThermoPackage& pkg, const sVector& x)
 
 std::size_t waterIndex(const ThermoPackage& pkg)
 {
-    const auto& comps = pkg.components();
-    for (std::size_t i = 0; i < comps.size(); ++i)
-        if (comps[i].name() == "water") return i;
-    return comps.size();
+    //  The package's declared aqueous solvent (default water): one home.
+    const std::size_t i = pkg.findAqueousSolvent();
+    return i < pkg.components().size() ? i : pkg.components().size();
 }
 
 //  A nonvolatile with no enthalpy rung of its own: no liquid Cp, no dissolved
