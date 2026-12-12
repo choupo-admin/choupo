@@ -1,0 +1,21 @@
+% C661 slice P fragment -- slice D integrates it into the Theory Guide
+% (pressure-exchanger array sizing) and the Tutorials Guide (swro01_campoDalias).
+\paragraph{A declared rotor count (C661, slice P).}
+The array of a pressure exchanger is sized as
+$n=\lceil Q_{LP}/Q_{\mathrm{rated}}\rceil$ rotors in parallel per train, with
+$Q_{\mathrm{rated}}$ the maker's declared flow.  A ceiling is discontinuous: a
+change of a few parts in a thousand in the low-pressure flow (a density, a
+recovery) can add a rotor to the plant and with it a piping run and a layout
+item.  A case may therefore \emph{declare} the installed count,
+\begin{verbatim}
+designRules { ... installed { count 7; source "..."; reason "..."; } }
+\end{verbatim}
+in the grammar the pump sizer already uses.  The declared $n$ replaces the
+ceiling and the run announces it, with the computed ceiling beside it.  The
+flow per rotor $Q_{LP}/n$ must stay inside the maker's window
+$[Q_{\min},Q_{\mathrm{rated}}]$: above the rated flow, or below
+\texttt{minFlowPerUnit} when that is declared, the sizer refuses by name.
+\texttt{source} and \texttt{reason} are required.  The sizing item carries
+\texttt{rotorsDeclared~=~1}.  In \texttt{swro01\_campoDalias} the count is
+declared as 7 per train (42 for the plant), the value the ceiling gives today,
+so no row moves.
