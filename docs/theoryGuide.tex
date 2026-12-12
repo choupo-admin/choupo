@@ -24075,7 +24075,7 @@ not sufficient: it also holds between two roots of a cubic at almost one
 composition inside the two-phase region, where the given phase is unstable.
 Choupo therefore accepts a saturation point of a $\varphi$--$\varphi$ package
 only when the given phase passes the tangent-plane test of
-Michelsen~\cite{michelsen1982stability} at the state that would be published.
+Michelsen~\cite{Michelsen} at the state that would be published.
 
 \paragraph{Tangent-plane distance.}
 For a trial phase of unnormalised mole numbers $W$ (composition
@@ -45830,7 +45830,6 @@ $\Lambda$                   & Wilson binary parameter \\
 
 \begin{thebibliography}{99}
 
-\bibitem{millero1971} Millero, F. J. (1971).  The molal volumes of electrolytes.  \emph{Chem. Rev.} 71(2), 147--176.
 \bibitem{Westerberg1979} Westerberg, A. W., Hutchison, H. P.,
 Motard, R. L., \& Winter, P., \emph{Process Flowsheeting},
 Cambridge University Press, 1979.  The first textbook on
@@ -45954,6 +45953,8 @@ I.\ Theoretical Basis and General Equations'', \emph{J.\ Phys.\ Chem.},
 coefficient (Eq.~\ref{eq:pitzer-phi}) the simulator uses for the
 membrane osmotic pressure, via the Debye--H\"uckel limiting law plus
 short-range virial corrections.
+
+\bibitem{millero1971} Millero, F. J. (1971).  The molal volumes of electrolytes.  \emph{Chem. Rev.} 71(2), 147--176.
 
 \bibitem{ChenSongEvans1982} Chen, C.-C., Britt, H. I., Boston, J. F.,
 \& Evans, L. B., ``Local Composition Model for Excess Gibbs Energy of
@@ -46509,15 +46510,23 @@ operator can change in real time) and \emph{design constraints}
 that live on a higher control layer.  Same conceptual split as
 Choupo's unit-op vs DesignSpec layering.
 
-\bibitem{WatsonHA2018} Watson, H. A. J., \emph{Robust Simulation and Optimization
-  Methods for Natural Gas Liquefaction Processes}, PhD thesis, Massachusetts
-  Institute of Technology (2018), \S4.4, eq.~4.26.
-
 \bibitem{Michelsen} Michelsen, M. L., ``The Isothermal Flash Problem.
 Part I --- Stability'' and ``Part II --- Phase-Split Calculation'',
 \emph{Fluid Phase Equilibria}, 9, 1--19, 21--40 (1982). The
 tangent-plane-distance criterion and the second-order Newton method
 on the roadmap.
+
+\bibitem{michelsenMollerup2007} Michelsen, M. L., \& Mollerup, J. M.,
+\emph{Thermodynamic Models: Fundamentals and Computational Aspects}, 2nd
+ed., Tie-Line Publications, Holte (2007). Ch.~12: phase envelopes traced
+by continuation in $(\ln K, \ln T, \ln P)$ with the specified variable
+switched to the largest sensitivity; pp.~297--298: an isolated saturation
+point near the critical region is obtained from the constructed phase
+boundary, not by a blind search.
+
+\bibitem{WatsonHA2018} Watson, H. A. J., \emph{Robust Simulation and Optimization
+  Methods for Natural Gas Liquefaction Processes}, PhD thesis, Massachusetts
+  Institute of Technology (2018), \S4.4, eq.~4.26.
 
 \bibitem{Nusselt1916} Nusselt, W., ``Die Oberfl\"achenkondensation des
 Wasserdampfes'', \emph{Z. Ver. Dt. Ing.}\ \textbf{60}, 541--575, 1916.
