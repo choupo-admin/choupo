@@ -456,7 +456,7 @@ export const ENTU_LIMITS: readonly { id: string; title: string; body: string }[]
       + "re-evaluated at its own mean temperature (two passes), so the "
       + "capacity rates are mean-temperature values; U gets no such "
       + "treatment. The unit's separate geometry mode computes one U from a "
-      + "tube bundle and its correlations, but it is still one U.",
+      + "tube bundle and its correlations, but it is still one U. The chapter Heat transfer between two streams builds U from its film, fouling and wall resistances.",
   },
   {
     id: "no-fouling",

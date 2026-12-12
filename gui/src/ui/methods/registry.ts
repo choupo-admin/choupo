@@ -63,7 +63,7 @@ export type MethodToolId =
   | "what-is-temperature" | "flash-operating-line" | "bjerrum" | "salt-mixing"
   | "thermometer-trust" | "property-trust" | "property-data-sources"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
-  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance"
+  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "heat-between-two-streams"
   | "what-is-entropy"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "unifac-theory"
@@ -402,10 +402,13 @@ export const METHOD_FAMILIES: readonly MethodPath[] = [
     //  (lessonDocument.tsx); the other three are pages that existed.
     id: "heat",
     title: "Heat",
-    intro: "The rating of a heat exchanger, the cooling tower, the exergy of heat and of streams, the utilities that supply heat and cold, and the pinch that targets the utilities of a network.",
+    intro: "Heat transfer between two streams through a wall, the rating of a heat exchanger, the cooling tower, the exergy of heat and of streams, the utilities that supply heat and cold, and the pinch that targets the utilities of a network.",
     // A handbook's order (C535 rollout, 2026-12-06): equipment first, then the exergy the utilities and the pinch are judged by.
     steps: [
-      { tool: "entu", label: "Exchanger", why: "Duty and outlet temperatures of one exchanger from its inlets, U and A; effectiveness, NTU and LMTD." },
+      //  C668 (2026-12-12): the family's door is the wall between two streams (balances, local rate
+      //  equation, U as resistances in series), before the rating method; `entu` is relabelled Rating.
+      { tool: "heat-between-two-streams", label: "Two streams", why: "The energy balance of each stream, the local rate equation, and the overall coefficient as film, fouling and wall resistances in series." },
+      { tool: "entu", label: "Rating", why: "Duty and outlet temperatures of one exchanger from its inlets, U and A; effectiveness, NTU and LMTD." },
       { tool: "merkel", label: "Tower", why: "Heat rejected by evaporation: range, approach, the wet-bulb limit and the tower characteristic KaV/L." },
       { tool: "what-is-exergy", label: "Exergy", why: "The work a stream or a heat is worth against the environment, and what an irreversibility destroys." },
       { tool: "utilities-heat-quality", label: "Utilities", why: "The heating and cooling levels, the one a duty takes, and the work each costs." },
@@ -1099,6 +1102,21 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "assumption"],
     teaches: "Heat integration as a handbook chapter: stream data, hot and cold composite curves, the minimum approach, the problem table and heat cascade, the minimum utility targets, the pinch and its three rules, feasible matches, the grand composite curve; each relation as the engine's pinch pass evaluates it, with worked examples on the engine's run.",
     theory: "ch:pinch",
+  },
+  //  C668 (2026-12-12): the DOOR of the Heat family.  The chapter starts at the wall between two
+  //  fluids (energy balance of each stream, local rate equation, U as film, fouling and wall
+  //  resistances in series, temperature profiles), names the log-mean difference and the
+  //  effectiveness as the two integrated forms `entu` teaches, and lists the industrial variants
+  //  with the ones the engine and the family treat.  Its worked example is a live run of
+  //  steady/heat/heatExchanger02_geometry_U (U from the films, both balances closed).
+  {
+    id: "heat-between-two-streams", level: "core",
+    blurb: "Energy balance of each stream, local rate equation, U from series resistances.",
+    label: "Heat transfer between two streams",
+    discipline: "Heat transfer & energy", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "Heat transfer between two fluids separated by a wall: the energy balance of each stream on its enthalpy flow, with the sensible and the condensing or boiling forms; the local rate equation dQ = U (T_h - T_c) dA; the overall coefficient as film, fouling and wall resistances in series for a plane wall and for a tube wall referred to its outer surface, the controlling film and the wall temperature; the temperature profiles of co-current and counter-current flow and of a condensing stream; the log-mean difference with its correction factor and the effectiveness named as the two integrated forms; the industrial variants (sensible, condensing, boiling, plate, air-cooled, jacketed vessel, fired heater, direct contact) with the ones the engine and the family treat; a shell-and-tube exchanger on an engine run with both balances closed and U rebuilt from its resistances; four open problems with worked solutions.",
+    theory: "sec:heat-between-two-streams",
   },
   {
     id: "entu", level: "core", blurb: "Rate a heat exchanger: effectiveness, NTU and the link to LMTD.", label: "Heat exchanger rating (ε-NTU)",

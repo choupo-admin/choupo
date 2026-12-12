@@ -103,6 +103,13 @@ CLAIMS = [
      "a contact (indirect) dryer or a vacuum dryer among the engine's unit operations",
      [("absent", "src/unitOperations/**/*.H", r"class \w*(Vacuum|Contact|Indirect)\w*Dryer"),
       ("absent", "src/unitOperations/UnitOperation.cpp", r"(?i)\"(vacuum|contact|indirect)\w*dryer\"")]),
+    #  C668 (2026-12-12): the entry chapter of Heat lists the industrial variants and says which are
+    #  not engine units.  When a plate, air-cooled or fired unit lands, a probe fails and the Limits
+    #  entry and the table of variants (HeatBetweenTwoStreamsTool.HEAT_VARIANTS) are rewritten.
+    (M + "heatBetweenTwoStreamsLesson.ts", "Choupo has no plate",
+     "a plate exchanger, an air-cooled exchanger or a fired heater among the engine's unit operations",
+     [("absent", "src/unitOperations/**/*.H", r"class \w*(Plate|AirCool|Fired|Furnace)\w*"),
+      ("absent", "src/unitOperations/UnitOperation.cpp", r"(?i)reg\(\"\w*(plate|aircool|fired|furnace)\w*\"")]),
     (M + "epsilonNtuLesson.ts", "is not implemented, and neither is any multi-shell",
      "crossflow in the heat exchanger unit",
      [("present", "src/unitOperations/heatTransfer/HeatExchanger.cpp", r"a real arrangement, not implemented")]),

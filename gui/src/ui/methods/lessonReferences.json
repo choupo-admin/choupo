@@ -4239,6 +4239,48 @@
         }
       ]
     },
+    "heat-between-two-streams": {
+      "references": [
+        {
+          "text": "Serth, R. W.; Lestina, T. G. (2014). Process Heat Transfer: Principles, Applications and Rules of Thumb, 2nd ed. Academic Press/Elsevier. ISBN 978-0-12-397195-1.",
+          "note": "Section 3.10 'Heat-Exchanger Effectiveness', printed pp. 92–94: the effectiveness and the number of transfer units named in the section Integrated forms.  The sections of the same chapter on the overall coefficient and the log-mean difference were not read for this page.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "~/Choupo-Literature/serth-process-heat-transfer-2ed.pdf, sec. 3.10, printed pp. 92-94 read (C259 separations/heat/control audit) (record carried to heat-between-two-streams, C668, 2026-12-12: the pages named in this note are the pages that record read; not re-read, the literature folder was absent from the session)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Bowman, R. A.; Mueller, A. C.; Nagle, W. M. (1940). Mean Temperature Difference in Design. Transactions of the ASME 62(4), 283–293.",
+          "doi": "10.1115/1.4021450",
+          "note": "The paper to which the correction factor F of the log-mean difference for multipass and cross-flow exchangers is attributed.  Bibliographic record only: the paper was not read for this page.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works?query.bibliographic (2026-12-12, C668): DOI 10.1115/1.4021450, title 'Mean Temperature Difference in Design', authors Bowman, Mueller, Nagle, volume 62, pages 283-293, issued 1940-05; Crossref lists the container under the journal's present name, Journal of Fluids Engineering",
+            "date": "2026-12-12"
+          }
+        },
+        {
+          "text": "Shah, R. K.; Sekulić, D. P. (2003). Fundamentals of Heat Exchanger Design. Wiley. ISBN 978-0-471-32171-2.",
+          "doi": "10.1002/9780470172605",
+          "note": "A design text on the subject of this chapter (classification of exchangers, thermal resistances, overall coefficient).  Bibliographic record only: no chapter, page or equation of it was read for this page, and the table of variants is not taken from it.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/9780470172605 (2026-12-12, C668): type monograph, title 'Fundamentals of Heat Exchanger Design', authors Ramesh K. Shah and Dušan P. Sekulić, publisher Wiley, issued 2003-07-25, ISBNs 9780471321712 and 9780470172605",
+            "date": "2026-12-12"
+          }
+        },
+        {
+          "text": "Kern, D. Q. (1950). Process Heat Transfer. McGraw-Hill.",
+          "note": "The shell-side method the engine names in the run of the example (Kern).  The pages read are those of the shell- and tube-side pressure drops; the film-coefficient correlation was not re-read for this page.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "~/Choupo-Literature/kern-process-heat-transfer.pdf, ch. 7 printed pp. 147-148 read; Open Library lists the 1950 first publication (C259 separations/heat/control audit) (record carried to heat-between-two-streams, C668, 2026-12-12: not re-read, the literature folder was absent from the session)",
+            "date": "2026-11-09"
+          }
+        }
+      ]
+    },
     "which-towel-dries-first": {
       "references": [
         {

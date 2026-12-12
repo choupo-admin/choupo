@@ -38134,6 +38134,86 @@ wetter.
 \end{tutoriallink}
 
 % ---------------------------------------------------------------------
+\section{Heat transfer between two streams: balances, rate equation and the overall
+coefficient}\label{sec:heat-between-two-streams}
+
+The EduTool \emph{Heat transfer between two streams} is the first chapter of the Heat family (C668).  It starts at
+the wall that separates a hot from a cold fluid, before any integrated method: the energy balance of each stream, the
+local rate equation, and the overall coefficient as resistances in series.  The log-mean difference and the
+effectiveness of Section~\ref{ch:hx-entu} are two integrated forms of these relations.  Symbols: $Q$ duty (kW); $H$
+enthalpy flow of a stream (kW); $C = m\,c_p$ heat capacity rate (kW/K); $\lambda$ latent heat (kJ/kg); $T_h$, $T_c$
+bulk temperatures of the hot and the cold fluid at an element of wall (K); $U$ overall coefficient (W\,m$^{-2}$\,K$^{-1}$);
+$h$ film coefficient (W\,m$^{-2}$\,K$^{-1}$); $R_f$ fouling resistance (m$^2$\,K\,W$^{-1}$); $\delta$, $k$ thickness (m)
+and thermal conductivity (W\,m$^{-1}$\,K$^{-1}$) of the wall; $r_i$, $r_o$ inner and outer radius of a tube (m); $A$
+area measured from the end at which the hot stream enters (m$^2$).
+
+\paragraph{Energy balance of each stream.}  At steady state, with no shaft work and no loss to the surroundings,
+\begin{equation}
+  Q = H_{h,\mathrm{in}} - H_{h,\mathrm{out}} = H_{c,\mathrm{out}} - H_{c,\mathrm{in}} .
+  \label{eq:h2s-balance}
+\end{equation}
+For a stream that only changes temperature, with constant $c_p$, $Q = C_h (T_{h,\mathrm{in}} - T_{h,\mathrm{out}})
+= C_c (T_{c,\mathrm{out}} - T_{c,\mathrm{in}})$; for a saturated pure fluid condensed or boiled at constant
+pressure, $Q = m\lambda$ at one temperature, and its heat capacity rate is infinite.
+
+\paragraph{Local rate equation.}  Through an element of wall of area $dA$,
+\begin{equation}
+  dQ = U\,(T_h - T_c)\,dA ,
+  \label{eq:h2s-rate}
+\end{equation}
+which defines $U$ on the area it is referred to.
+
+\paragraph{Overall coefficient.}  The same flux crosses every layer, so the resistances add.  For a plane wall
+\begin{equation}
+  \frac{1}{U} = \frac{1}{h_h} + R_{f,h} + \frac{\delta}{k} + R_{f,c} + \frac{1}{h_c} ,
+  \label{eq:h2s-plane}
+\end{equation}
+and for a tube, with $U$ referred to the outer surface,
+\begin{equation}
+  \frac{1}{U_o} = \frac{1}{h_o} + R_{f,o} + \frac{r_o \ln(r_o/r_i)}{k}
+      + \frac{r_o}{r_i}\left(R_{f,i} + \frac{1}{h_i}\right) , \qquad U_o A_o = U_i A_i .
+  \label{eq:h2s-tube}
+\end{equation}
+Equation~\eqref{eq:h2s-tube} is what the \code{heatExchanger} unit evaluates in \code{model geometry;}
+(\code{HeatExchanger.cpp}, through \code{shellTubeDesign::overall}); it publishes the three clean terms as the kpis
+\code{R\_outer}, \code{R\_wall} and \code{R\_inner}, the film coefficients as \code{h\_outer} and \code{h\_inner}, and
+the fouling terms only when the case declares \code{foulingTubeSide} or \code{foulingShellSide}.  $U$ is lower than the
+lowest film coefficient, and the largest resistance controls.  The wall temperature on the hot face follows from
+$U (T_h - T_c) = h_h (T_h - T_{w,h})$.
+
+\paragraph{Temperature profiles.}  The balances of the two streams on the element, $C_h\,dT_h = -dQ$ and
+$C_c\,dT_c = \pm dQ$ (upper sign co-current, lower sign counter-current), with Eq.~\eqref{eq:h2s-rate} give, for
+$\Delta T = T_h - T_c$,
+\begin{equation}
+  \frac{d\,\Delta T}{dA} = -U\,\Delta T \left(\frac{1}{C_h} \pm \frac{1}{C_c}\right) , \qquad
+  \Delta T(A) = \Delta T_1 \exp\!\left[-U A \left(\frac{1}{C_h} \pm \frac{1}{C_c}\right)\right]
+  \label{eq:h2s-profile}
+\end{equation}
+for constant $U$ and heat capacity rates.  Integrated over the area, $Q = U A F\,\Delta T_\mathrm{lm}$ with
+$\Delta T_\mathrm{lm} = (\Delta T_1 - \Delta T_2)/\ln(\Delta T_1/\Delta T_2)$ and $F = 1$ for co-current and
+counter-current flow; written without the outlet temperatures, the same integral is the effectiveness
+relation~\cite{SerthLestina2014} of Section~\ref{ch:hx-entu}.  With one stream at constant temperature $C_r = 0$ and $\varepsilon = 1 - \exp(-\mathrm{NTU})$
+for every arrangement.
+
+\paragraph{Worked example and what the page computes.}  The page runs
+\file{tutorials/steady/heat/heatExchanger02\_geometry\_U} as shipped (water on both sides, one shell pass and two tube
+passes, Gnielinski~\cite{Gnielinski1976} on the tube side and the Kern method~\cite{Kern1950} on the shell side, no fouling declared) and reads the kpis and
+the enthalpy flows of the four streams.  Its own arithmetic is limited to the two differences of enthalpy flows, the
+products $C\,\Delta T$, the sum of the three resistances with its reciprocal and shares, the logarithmic mean of the
+terminal differences and the ratio $Q/(U A\,\Delta T_\mathrm{lm})$, which is the correction factor of the two tube
+passes.  The four problems of the page (a plane wall with fouling, a tube wall with a controlling gas film, an oil
+cooler in both flow directions, condensing steam at $C_r = 0$) are computed by the page on the numbers of their
+statements.
+
+\paragraph{Validity.}  Equations~\eqref{eq:h2s-balance} and \eqref{eq:h2s-rate} hold for every exchanger in which a
+wall separates the two fluids; Eq.~\eqref{eq:h2s-profile} and the integrated forms need constant $U$ and heat capacity
+rates, so an exchanger in which a stream changes phase over part of the area is treated by zones.  The radiant section
+of a fired heater obeys Eq.~\eqref{eq:h2s-balance} but not Eq.~\eqref{eq:h2s-rate}.  The film coefficients are taken as
+given; the table of industrial variants on the page is the page's classification.  Source: the unit source
+\code{src/unitOperations/heatTransfer/HeatExchanger.cpp} and the case named above; Bowman, Mueller and Nagle,
+\emph{Trans.\ ASME} 62 (1940) 283--293, for the correction factor $F$, cited by its bibliographic record only.
+
+% ---------------------------------------------------------------------
 \section{Two-stream heat exchanger: the $\varepsilon$-NTU rating
 method}\label{ch:hx-entu}
 
