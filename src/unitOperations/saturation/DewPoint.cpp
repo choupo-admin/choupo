@@ -30,13 +30,31 @@ License
 #include "solver/NewtonRaphson.H"
 #include "thermo/SaturationCurves.H"
 #include "unitOperations/flash/IncipientPhase.H"
+#include "unitOperations/flash/SaturationVerdict.H"
 
 #include <cmath>
 #include <iomanip>
 #include <iostream>
+#include <sstream>
 #include "thermo/activityCoefficient/ActivityModel.H"
 
 namespace Choupo {
+
+namespace {
+//  What a dew point finished by Newton says of itself (C669).
+std::string saturationNote(const saturationVerdict::Verdict& v,
+                           const std::string& how)
+{
+    std::ostringstream m;
+    m << how << " (max|d ln f| = "
+      << std::scientific << std::setprecision(2) << v.residualAsked
+      << " there): finished by Newton on ln K and T, "
+      << v.newtonIterations << " iteration(s), residual " << v.residual
+      << (v.resolutionLimited ? ", ABOVE fugacityTol: the K-function's"
+                                " resolution, announced" : "");
+    return m.str();
+}
+} // namespace
 
 //  ---- THE SOLVER, EXTRACTED --------------------------------------------
 //
@@ -114,12 +132,30 @@ DewPoint::Result DewPoint::compute(const ThermoPackage& thermo,
         out.outerIterations  = 1;
         f(out.T);                                 // leaves xLast at the answer
         out.x = xLast;
+        out.converged = r.converged;
+        //  C669: THE VERDICT IS THE RESIDUAL OF THE DEW EQUATIONS at the
+        //  state that would be published (unitOperations/flash/
+        //  SaturationVerdict.H), not the incipient liquid's last step.  The
+        //  search above only asks; an unmet residual is finished by Newton on
+        //  (ln K, ln T), and a point it cannot certify is refused by name.
+        saturationVerdict::Verdict verdict;
+        scalar Pw = P;
+        std::string how;
+        if (out.converged)
+        {
+            verdict = saturationVerdict::certify(
+                thermo, saturationVerdict::Incipient::liquid,
+                saturationVerdict::Unknown::temperature, y, out.T, Pw, out.x);
+            out.newtonIterations += verdict.newtonIterations;
+            if (verdict.newtonIterations > 0 && verdict.accepted())
+                how = "the small step was NOT the solution";
+        }
+        (void)settled;      // the step's own flag is no longer the verdict
         scalar d2 = 0.0;
         for (std::size_t i = 0; i < n; ++i)
             d2 += (out.x[i] - y[i]) * (out.x[i] - y[i]);
         out.compDelta = std::sqrt(d2);
         const sVector K = thermo.Kvec(out.T, P, out.x, y);
-        out.converged = r.converged;
         //  x = y is a dew point only where the cubic has TWO roots at that
         //  composition (a pure fluid below its critical point, an azeotrope);
         //  where the roots coincide the liquid IS the vapour and K = 1 is the
@@ -138,14 +174,13 @@ DewPoint::Result DewPoint::compute(const ThermoPackage& thermo,
             out.note = "every K = 1 on one cubic root: the trivial root, not a"
                        " dew point";
         }
-        else if (out.converged && !settled)
+        else if (out.converged && !verdict.accepted())
         {
             out.converged = false;
-            out.note = "the incipient liquid did not settle (successive"
-                       " substitution still moving after its pass budget): the"
-                       " feed is near the critical point of the mixture, where"
-                       " the dew temperature is not resolved";
+            out.note = verdict.refusal();
         }
+        else if (out.converged && !how.empty())
+            out.note = saturationNote(verdict, how);
         if (onOuter) onOuter(0, out.T, out.compDelta);
         return out;
     }
@@ -271,8 +306,28 @@ DewPoint::Result DewPoint::compute(const ThermoPackage& thermo,
     //  the last Newton's verdict says nothing about that (the flash's rule,
     //  DEV.md 4c C131).  And a trivial root (every present K = 1) is not a
     //  dew point at all (thermo/SaturationCurves.H, trivialSaturationRoot).
-    if (maxOuter > 1 && !(out.compDelta < compTol))
-        out.converged = false;
+    //  C669: "the incipient liquid" is judged by the residual of the dew
+    //  equations at (Tdew, x), not by the step |dx|2 < compTol, which only
+    //  ends the substitution (SaturationVerdict.H).  A slow substitution
+    //  (rate lambda: distance to the fixed point |dx| lambda/(1 - lambda))
+    //  or a spent budget is finished by Newton on (ln K, ln T).
+    if (out.converged)
+    {
+        scalar Pw = P;
+        const auto verdict = saturationVerdict::certify(
+            thermo, saturationVerdict::Incipient::liquid,
+            saturationVerdict::Unknown::temperature, y, out.T, Pw, out.x);
+        out.newtonIterations += verdict.newtonIterations;
+        Tdew = out.T;  x = out.x;
+        if (!verdict.accepted())
+        {
+            out.converged = false;
+            out.note = verdict.refusal();
+        }
+        else if (verdict.newtonIterations > 0)
+            out.note = (out.note.empty() ? "" : out.note + "; ")
+                     + saturationNote(verdict, "the small step was NOT the solution");
+    }
     if (out.converged
         && trivialSaturationRoot(thermo, Tdew, P, y, thermo.Kvec(Tdew, P, x, y)))
         out.converged = false;

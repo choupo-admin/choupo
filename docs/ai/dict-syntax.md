@@ -1229,6 +1229,14 @@ package's K-values carry numerical noise is published with the warning
 `flash equilibrium at the K-function's resolution`; above that the flash is
 UNCONVERGED (`flash outer loop exhausted`).
 
+The saturation routines (`bubbleT`, `dewT`, the bubble pressure every column
+and sizer reads) are judged the same way, with the same 1e-8 and no keyword
+of their own: the verdict is `max_i |ln(K_i x_i / w_i)|` at the published T
+(or P) and incipient phase `w`, finished by Newton on (ln K, ln T) when the
+search's own stop does not meet it; warning `saturation point at the
+K-function's resolution` inside the band, NOT converged with the residual
+printed otherwise.  Witness of the defect: `flash26_ch4_ethane_near_critical`.
+
 `maxStepT` / `maxStepX` cap the bounded Newton; with `lineSearch none` they
 are refused (the legacy Newton never reads a cap).  Defaults are today's
 behaviour exactly: no knob declared, no change.  A fixed relaxation factor is

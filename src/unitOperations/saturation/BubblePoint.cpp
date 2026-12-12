@@ -28,14 +28,17 @@ License
 
 #include "BubblePoint.H"
 #include "unitOperations/flash/IncipientPhase.H"
+#include "unitOperations/flash/SaturationVerdict.H"
 #include "solver/NewtonRaphson.H"
 #include "core/Advisory.H"
 #include "thermo/SaturationCurves.H"
 
 #include <algorithm>
 #include <cmath>
+#include <functional>
 #include <iomanip>
 #include <iostream>
+#include <sstream>
 
 namespace Choupo {
 
@@ -105,7 +108,8 @@ sVector bubbleK(const ThermoPackage& thermo, scalar T, scalar P,
 //  that did not settle in its pass budget is a liquid near the mixture's
 //  critical point, where the bubble temperature is not resolved.
 void phiPhiBubbleRefusals(const ThermoPackage& thermo, scalar Tbub, scalar P,
-                          const sVector& x, const sVector& y, bool settled,
+                          const sVector& x, const sVector& y,
+                          const saturationVerdict::Verdict& verdict,
                           bool& converged, std::string& note)
 {
     if (!converged) return;
@@ -119,27 +123,23 @@ void phiPhiBubbleRefusals(const ThermoPackage& thermo, scalar Tbub, scalar P,
                " roots coincide: the trivial root, not a bubble point (a"
                " supercritical or one-root state)";
     }
-    else if (!settled)
+    else if (!verdict.accepted())
     {
         converged = false;
-        note = "the incipient vapour did not settle (successive substitution"
-               " still moving after its pass budget): the liquid is near the"
-               " critical point of the mixture, where the bubble temperature"
-               " is not resolved";
+        note = verdict.refusal();
     }
 }
 
-//  The same `settled` refusal on a GAMMA-PHI package whose cubic vapour
-//  depends on composition (CL-02): an incipient vapour that did not settle,
-//  or that could not be iterated at all, publishes no bubble temperature.
-void gammaPhiBubbleRefusals(bool settled, bool& converged, std::string& note)
+//  The same refusal on a GAMMA-PHI package (CL-02; C669: on the residual of
+//  the bubble equations, not on the incipient vapour's last step): a state
+//  the equations do not hold at publishes no bubble temperature, and the
+//  y = x vapour is not used in its place.
+void gammaPhiBubbleRefusals(const saturationVerdict::Verdict& verdict,
+                            bool& converged, std::string& note)
 {
-    if (!converged || settled) return;
+    if (!converged || verdict.accepted()) return;
     converged = false;
-    note = "the incipient vapour did not settle or could not be iterated"
-           " (successive substitution still moving after its pass budget, or"
-           " the cubic returned no vapour K): the bubble temperature is not"
-           " resolved, and the y = x vapour is not used in its place";
+    note = verdict.refusal();
 }
 
 //  THE T SEED IS THE WEIGHTED BOILING POINT AT THE PRESSURE (C235).  The
@@ -182,11 +182,12 @@ scalar weightedBoilingGuess(const ThermoPackage& thermo, const sVector& x,
 //  T faster than activities change for any non-pathological γ-model),
 //  so a 1-D Newton with bracket [200, 700] K is robust.
 // -----------------------------------------------------------------------
-BubblePoint::Result BubblePoint::compute(const ThermoPackage& thermo,
-                                         const sVector&       xIn,
-                                         scalar               P,
-                                         scalar               T_init)
+namespace {
+BubblePoint::Result bubbleTemperature(const ThermoPackage& thermo,
+        const sVector& xIn, scalar P, scalar T_init,
+        const std::function<void(const solver::NRTrace&)>& onIter)
 {
+    using Result = BubblePoint::Result;
     const std::size_t n = thermo.n();
     const sVector x = thermo.saturatedLiquidBasis(xIn, "a saturated liquid (a"
         " bubble point: the liquid that holds the whole feed)");   // C458
@@ -236,27 +237,71 @@ BubblePoint::Result BubblePoint::compute(const ThermoPackage& thermo,
     nro.bracket            = true;
     nro.monotoneIncreasing = true;
     nro.maxStep            = 25.0;
+    if (onIter) nro.onIter = onIter;
 
     auto r = solver::newton1D(f, df, T0, nro);
     walk.close();                       // the search is over; what follows is the answer
 
-    const scalar Tbub = r.x;
+    scalar Tbub = r.x;
     auto K = K_at(Tbub);
     Result out;
-    out.T          = Tbub;
     out.y.assign(n, 0.0);
     for (std::size_t i = 0; i < n; ++i) out.y[i] = K[i] * x[i];
     out.iterations = r.iterations;
+    out.residual   = r.residual;
+    (void)settled;          // the step's own flag is no longer the verdict
+
+    //  C669: THE VERDICT IS THE RESIDUAL OF THE BUBBLE EQUATIONS at the state
+    //  that would be published (unitOperations/flash/SaturationVerdict.H):
+    //  K_i(T, P, x, y) x_i = y_i for every component, which carries
+    //  sum(K x) = 1.  The search above only asks.  The incipient vapour's
+    //  step (1e-13 inside a pass budget) was the old verdict: near a
+    //  mixture's critical point the substitution contracts at a rate near
+    //  one, the budget ends first, and the point was refused although it
+    //  exists.  An unmet residual is finished by Newton on (ln K, ln T).
+    saturationVerdict::Verdict verdict;
+    scalar Pw = P;
+    std::string how;
+    if (r.converged)
+    {
+        verdict = saturationVerdict::certify(
+            thermo, saturationVerdict::Incipient::vapour,
+            saturationVerdict::Unknown::temperature, x, Tbub, Pw, out.y);
+        if (verdict.newtonIterations > 0 && verdict.accepted())
+            how = "the small step was NOT the solution";
+    }
+    if (!how.empty())
+    {
+        K = thermo.Kvec(Tbub, P, x, out.y);
+        std::ostringstream m;
+        m << how << " (max|d ln f| = " << std::scientific
+          << std::setprecision(2) << verdict.residualAsked
+          << " there): finished by Newton on ln K and T, "
+          << verdict.newtonIterations << " iteration(s), residual "
+          << verdict.residual
+          << (verdict.resolutionLimited ? ", ABOVE fugacityTol: the"
+                " K-function's resolution, announced" : "");
+        out.note = m.str();
+    }
+    out.T = Tbub;
     //  A trivial root (every present K = 1) is not a bubble point
     //  (thermo/SaturationCurves.H, trivialSaturationRoot).
     out.converged  = r.converged && !trivialSaturationRoot(thermo, Tbub, P, x, K);
     if (phiPhi)
-        phiPhiBubbleRefusals(thermo, Tbub, P, x, out.y, settled,
+        phiPhiBubbleRefusals(thermo, Tbub, P, x, out.y, verdict,
                              out.converged, out.note);
     else
-        gammaPhiBubbleRefusals(settled, out.converged, out.note);
-    out.residual   = r.residual;
+        gammaPhiBubbleRefusals(verdict, out.converged, out.note);
     return out;
+}
+} // namespace
+
+BubblePoint::Result BubblePoint::compute(const ThermoPackage& thermo,
+                                         const sVector&       xIn,
+                                         scalar               P,
+                                         scalar               T_init)
+{
+    return bubbleTemperature(thermo, xIn, P, T_init, nullptr);
 }
 
 // -----------------------------------------------------------------------
@@ -354,7 +399,17 @@ BubblePoint::PressureResult BubblePoint::pressure(const ThermoPackage& thermo,
     out.P = std::sqrt(Plo * Phi);
     sumKx(out.P);
     out.y = y;
-    out.converged = true;
+    //  C669: the bisection brackets S(P) = 1 with the incipient vapour where
+    //  its substitution stood; the verdict is the residual of the bubble
+    //  equations at the published P (SaturationVerdict.H), finished by Newton
+    //  on (ln K, ln P) when it is not met.  A trivial bracket (one cubic
+    //  root) is left to the callers' own tests, as before.
+    if (trivial) { out.converged = true; return out; }
+    scalar Tw = T;
+    const auto verdict = saturationVerdict::certify(
+        thermo, saturationVerdict::Incipient::vapour,
+        saturationVerdict::Unknown::pressure, x, Tw, out.P, out.y);
+    out.converged = verdict.accepted();
     return out;
 }
 
@@ -405,66 +460,24 @@ int BubblePoint::solve(const DictPtr& dict,
     BubblePoint::Result r;
     if (verbosity >= 3)
     {
-        // Re-implement the Newton with trace echoing.  Same options as
-        // compute() --- keep them in sync if compute() changes.
-        AdvisoryFrame walk("bubble-point temperature search");   // PO-02: see compute()
-        scalar T0 = (Tinit > 0.0) ? Tinit : 0.0;
-        if (T0 <= 0.0) T0 = weightedBoilingGuess(thermo, x, P);
-
-        const bool phiPhi = thermo.hasEos() && thermo.vleWorld() == "phiPhi";
-        bool settled = true;
-        auto K_at = [&](scalar T) { return bubbleK(thermo, T, P, x, &settled); };
-        auto f = [&](scalar T)
-        {
-            auto K = K_at(T);
-            scalar s = 0.0;
-            for (std::size_t i = 0; i < n; ++i) s += K[i] * x[i];
-            return s - 1.0;
-        };
-        auto df = [&](scalar T)
-        {
-            const scalar dT = 1.0e-3;
-            return (f(T + dT) - f(T - dT)) / (2.0 * dT);
-        };
-
-        solver::NROptions nro;
-        nro.tolerance          = 1.0e-8;
-        nro.maxIter            = 60;
-        nro.lower              = phiPhi ? 100.0 : 200.0;   // as compute()
-        nro.upper              = 700.0;
-        nro.bracket            = true;
-        nro.monotoneIncreasing = true;
-        nro.maxStep            = 25.0;
-
+        //  ONE HOME FOR THE ARITHMETIC (C669): the traced path is the same
+        //  function with a trace hook, so the search, the verdict and the
+        //  refusals cannot differ between a quiet and a verbose run.
         std::cout << "Bubble-T Newton-Raphson:\n"
                   << "   it       T [K]        f(T)         df/dT          ΔT\n"
                   << "  ----  -----------  -------------  -------------  -------------\n";
-        nro.onIter = [this](const solver::NRTrace& tr)
-        {
-            recordResidual(std::abs(tr.f));
-            std::cout << "  " << std::setw(4) << tr.iteration
-                      << "  " << std::fixed << std::setprecision(4)
-                      << std::setw(11) << tr.x
-                      << "  " << std::scientific << std::setprecision(5)
-                      << std::setw(13) << tr.f
-                      << "  " << std::setw(13) << tr.dfdx
-                      << "  " << std::setw(13) << tr.dx << "\n";
-        };
-        auto raw = solver::newton1D(f, df, T0, nro);
-        walk.close();
-        const scalar Tbub = raw.x;
-        auto K = K_at(Tbub);
-        r.T = Tbub;
-        r.y.assign(n, 0.0);
-        for (std::size_t i = 0; i < n; ++i) r.y[i] = K[i] * x[i];
-        r.iterations = raw.iterations;
-        r.converged  = raw.converged && !trivialSaturationRoot(thermo, Tbub, P, x, K);
-        r.residual   = raw.residual;
-        if (phiPhi)
-            phiPhiBubbleRefusals(thermo, Tbub, P, x, r.y, settled,
-                                 r.converged, r.note);
-        else
-            gammaPhiBubbleRefusals(settled, r.converged, r.note);
+        r = bubbleTemperature(thermo, x, P, Tinit,
+            [this](const solver::NRTrace& tr)
+            {
+                recordResidual(std::abs(tr.f));
+                std::cout << "  " << std::setw(4) << tr.iteration
+                          << "  " << std::fixed << std::setprecision(4)
+                          << std::setw(11) << tr.x
+                          << "  " << std::scientific << std::setprecision(5)
+                          << std::setw(13) << tr.f
+                          << "  " << std::setw(13) << tr.dfdx
+                          << "  " << std::setw(13) << tr.dx << "\n";
+            });
     }
     else
     {
@@ -473,6 +486,8 @@ int BubblePoint::solve(const DictPtr& dict,
 
     if (!r.converged && !r.note.empty())
         std::cout << "  [bubbleT] NOT converged: " << r.note << ".\n";
+    else if (r.converged && !r.note.empty())
+        std::cout << "  [bubbleT] " << r.note << ".\n";
     if (!r.converged)
     {
         const auto Kt = bubbleK(thermo, r.T, P, x);
@@ -500,7 +515,10 @@ int BubblePoint::solve(const DictPtr& dict,
               << "  Final |f|:     " << std::scientific << std::setprecision(3)
               << r.residual << "\n\n";
 
-    auto K_final = bubbleK(thermo, r.T, P, x);
+    //  The K of the published state (C669): K(T, P, x, y) at the vapour the
+    //  verdict was read on, not a second substitution from its seed.
+    auto K_final = r.converged ? thermo.Kvec(r.T, P, x, r.y)
+                               : bubbleK(thermo, r.T, P, x);
     std::cout << "  Component         x          y          K\n"
               << "  -------------------------------------------------\n";
     for (std::size_t i = 0; i < n; ++i)

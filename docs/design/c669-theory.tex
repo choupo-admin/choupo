@@ -94,3 +94,64 @@ Stability is the tangent-plane test's question
 ed.\ (2007), ch.~10 (successive substitution, its rate near the critical
 point, second-order finish); Whitson \& Michelsen, \emph{Fluid Phase
 Equilib.}\ 53 (1989) 51 (the negative flash).
+
+\subsection{The verdict of a bubble or dew point}
+\label{sec:saturation-equation-residual}
+
+The same rule holds for the saturation routines (\texttt{BubblePoint},
+\texttt{DewPoint}; one home,
+\texttt{src/unitOperations/flash/SaturationVerdict.H}).  A bubble point of a
+liquid $x$ (a dew point of a vapour $y$) is a state with an incipient phase
+$w$, $\sum_i w_i = 1$, such that for every component present
+\begin{equation}
+  K_i(T,P,x,w)\,x_i = w_i
+  \qquad\Bigl(\text{dew: } y_i / K_i(T,P,w,y) = w_i\Bigr),
+\end{equation}
+which is the equality of fugacities and, summed, $\sum_i K_i x_i = 1$
+($\sum_i y_i/K_i = 1$).  One number carries both:
+\begin{equation}
+  r = \max_i \bigl|\ln\bigl(K_i x_i / w_i\bigr)\bigr|
+  \qquad\Bigl(\text{dew: } \max_i \bigl|\ln\bigl(y_i/(K_i w_i)\bigr)\bigr|\Bigr)
+  \label{eq:saturation-residual}
+\end{equation}
+evaluated at the normalised $w$ and at the temperature (or pressure) that
+would be published.
+
+\paragraph{As implemented.}
+\begin{enumerate}
+\item The routine's own search runs as before: a bracketed one-dimensional
+  Newton on $S(T) - 1$ (bubble pressure: bisection on $S(P) - 1$), with the
+  incipient phase iterated by substitution at each trial, and for the
+  $\gamma$--$\varphi$ dew temperature an outer substitution on $x$ with the
+  dominant-eigenvalue step.  Their step tests (\,$|\Delta x|_2 < 10^{-6}$,
+  $\max|\Delta w| < 10^{-13}$ within 200 passes) only end the search.
+\item $r$ of Eq.~\eqref{eq:saturation-residual} is read at the state found.
+  $r < \texttt{fugacityTol}$ ($10^{-8}$, the flash's value): published.
+\item Otherwise Newton (\texttt{solver::newtonND}, differenced Jacobian) on
+  $u = (\ln K_i, \ln T)$ or $(\ln K_i, \ln P)$:
+  $F_i = u_i - \ln K_i$, $F_{n+1} = \sum_i w_i(u) - 1$, from that state.
+  Its state is published when $r < \texttt{fugacityTol}$ there; inside
+  $100\times\texttt{fugacityTol}$ with the warning \emph{saturation point at
+  the K-function's resolution}; otherwise the point is \emph{not converged}
+  and the routine prints $r$ and why.
+\item A Newton whose $\max_i|\ln K_i|$ ends below a tenth of its starting
+  value is not accepted (it left for the trivial root).  The routines' own
+  refusals of the trivial root run after the verdict, unchanged.
+\end{enumerate}
+
+\paragraph{Validity, and what it does not cure.}  As for the flash, $r$
+certifies the equations, not stability.  Near a mixture's critical point the
+one-dimensional search itself can be lost before any verdict is asked (the
+incipient phase has not arrived at the trial temperature, the differenced
+slope of $S$ has the wrong sign, the next iterate falls in the one-root
+region): methane + ethane, Peng--Robinson, $k_{ij}=0$, $x_{\mathrm{CH_4}} =
+0.65$, 64~bar is refused although its bubble point is 236.07~K.  Newton from
+the search's best state was measured and rejected as a cure: in 9 of 13 such
+points it reached a solution of the same equations with $K_i \approx 1.0002$
+inside the two-phase region, the equal fugacities of an unstable phase.  A
+lost search needs a stability certificate or a continuation along the
+envelope (Michelsen \& Mollerup 2007, ch.~12).  Where the search converges
+the published temperatures equal an independent Peng--Robinson calculation
+to the printed digit (bubble, $x_{\mathrm{CH_4}} = 0.15$, 52.6~bar:
+289.8436~K against 289.843619~K; $0.65$, 65~bar: 237.4869 against 237.486874;
+dew, $y_{\mathrm{CH_4}} = 0.15$, 45~bar: 289.8699 against 289.869909).

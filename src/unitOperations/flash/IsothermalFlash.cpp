@@ -2918,7 +2918,7 @@ IsothermalFlash::solveSearch(const FlashInput&    in,
     //  but inside `resolutionBand` times it, its best state is published as
     //  converged WITH a named warning carrying the residual reached; above
     //  the band the flash is unconverged.  Never silent.
-    constexpr scalar resolutionBand = 100.0;
+    constexpr scalar resolutionBand = saturationVerdict::resolutionBand;   // one home
     bool   newtonStateValid  = false;
     bool   resolutionLimited = false;
 

@@ -40,6 +40,7 @@ Description
 
 #pragma once
 
+#include "unitOperations/flash/SaturationVerdict.H"
 #include "core/Dictionary.H"
 #include "core/Types.H"
 #include "thermo/ThermoPackage.H"
@@ -169,7 +170,7 @@ struct FlashOptions
     //  `compositionTol` on the step |dx| is only the TRIGGER that asks the
     //  question; a small step is not an equilibrium (Theory Guide,
     //  sec:flash-equilibrium-residual).
-    scalar           fugacityTol    = 1.0e-8;
+    scalar           fugacityTol    = saturationVerdict::fugacityTolDefault;
     int              maxOuterIter   = 100;
     PhaseSet         phaseSet       = PhaseSet::VL;
 

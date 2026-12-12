@@ -181,7 +181,7 @@ tutorials/steady/flash/flash11_acetic_T_sweep	1
 tutorials/steady/flash/flash12_nh3_acetic_ethanol_reactive	1
 tutorials/steady/flash/flash13_acetic_ethanol_vacuum_flash	7
 tutorials/steady/flash/flash17_two_liquids_reactive	5
-tutorials/steady/flash/flash20_ethanol_water_pcsaft	10
+tutorials/steady/flash/flash20_ethanol_water_pcsaft	2
 tutorials/steady/flash/flash21_brine_co2_pitzer	1
 tutorials/steady/flash/flash24_methanol_water_calibration	1
 tutorials/steady/flash/flash_polymer_devolatilisation	1

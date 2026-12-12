@@ -6,10 +6,10 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2044,
+  "cases": 2045,
   "witnesses": 16,
   "validationOp": 6,
-  "anchored": 41
+  "anchored": 42
  },
  "cases": {
   "data/curation/batches/henry_sander": {
@@ -29228,6 +29228,22 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/flash/flash26_ch4_ethane_near_critical": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "isothermalFlash"
+   ],
+   "unitModels": [
+    "rachfordRice"
+   ],
+   "thermo": {
+    "formulation": "phiPhi"
+   },
+   "roles": [
+    "anchored"
+   ],
+   "hasGolden": true
+  },
   "tutorials/steady/flash/flash_if97_nonvolatile_trace": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -35347,6 +35363,7 @@
     "tutorials/steady/flash/flash23_gas_only_oh_quench",
     "tutorials/steady/flash/flash24_methanol_water_calibration",
     "tutorials/steady/flash/flash25_ph_by_nh3_dose_sweep",
+    "tutorials/steady/flash/flash26_ch4_ethane_near_critical",
     "tutorials/steady/flash/flash_if97_nonvolatile_trace",
     "tutorials/steady/flash/flash_polymer_devolatilisation",
     "tutorials/steady/flash/flash_pseudoComponent_petCut",
@@ -36231,6 +36248,7 @@
     "tutorials/steady/flash/flash22_drum_sizing_benzene_toluene",
     "tutorials/steady/flash/flash23_gas_only_oh_quench",
     "tutorials/steady/flash/flash24_methanol_water_calibration",
+    "tutorials/steady/flash/flash26_ch4_ethane_near_critical",
     "tutorials/steady/flash/flash_if97_nonvolatile_trace",
     "tutorials/steady/flash/flash_polymer_devolatilisation",
     "tutorials/steady/flash/flash_pseudoComponent_petCut",
