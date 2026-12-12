@@ -47,7 +47,7 @@ import { TOOL_HEADINGS, TOOL_LESSONS } from "virtual:edutool-lessons";
 
 import { excerptAround, fold, parseQuery, termMatches, type Term } from "../../search/textSearch.js";
 import { chapterSlug, isSourcesHeading } from "./chapters.js";
-import { METHOD_TOOLS, familyOf, type MethodToolId } from "./registry.js";
+import { METHOD_TOOLS, familyOf, treePathOf, type MethodToolId } from "./registry.js";
 
 export type EduDocKind = "tool" | "step" | "limit" | "source" | "heading";
 
@@ -146,7 +146,9 @@ function makeDoc(
       glossary: fold(glossary),
       text: fold(text),
       toolName: fold(`${tool.label} ${tool.id}`),
-      shelf: fold(`${tool.discipline} ${tool.teaches} ${tool.blurb}`),
+      // C674 S2: the titles on the tool's path in the tree ("Unit operations",
+      // "Separations") are searchable beside the discipline it still folds.
+      shelf: fold(`${tool.discipline} ${treePathOf(tool.id).map((n) => n.title).join(" ")} ${tool.teaches} ${tool.blurb}`),
     },
   };
 }
