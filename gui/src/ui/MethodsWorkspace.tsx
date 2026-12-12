@@ -139,7 +139,7 @@ import {
 import { buildLocalUnifac } from "../case/unifacGroups.js";
 import { useCoarsePointer, useNarrowViewport } from "./methods/methodsChrome.js";
 import {
-  METHOD_DISCIPLINES, METHOD_TOOLS, familyOf, setActiveMethodTool, theoryUrl,
+  METHOD_DISCIPLINES, METHOD_TOOLS, familyOf, setActiveMethodTool, theoryUrl, wordsFamilyId,
   useActiveMethodTool,
   type MethodTool, type MethodToolId,
 } from "./methods/registry.js";
@@ -578,7 +578,7 @@ export function MethodsWorkspace() {
     //   The active tool gets the WHOLE WIDTH of the workspace: the chooser is
     // one row above it, never a band beside it.  One column, no rail, no
     // reopen strip.
-    <OriginWordsProvider value={originWordsMode(familyOf(tool)?.id)}>
+    <OriginWordsProvider value={originWordsMode(wordsFamilyId(tool))}>
       <Box style={{ position: "absolute", inset: 0, display: "flex",
         flexDirection: "column", minWidth: 0, minHeight: 0, overflow: "hidden" }}>
         {/* THE GUIDED SEQUENCE BAR (DEV.md 4c C221, C251): one compact row, only while a sequence is walked, on

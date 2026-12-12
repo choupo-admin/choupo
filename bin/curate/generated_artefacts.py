@@ -114,7 +114,7 @@ ENTRIES = [
        [PY, "bin/curate/code_map.py"],
        [PY, "bin/curate/code_map.py", "--check"], "build",
        note="reads the compiler's -MMD .d files: only after `make all`"),
-    _e("methodTools", ["generated/methodTools.json"],
+    _e("methodTools", ["generated/methodTools.json", "generated/eduToolsTree.json"],
        ["node", "bin/curate/method_tools.mjs"],
        [PY, "bin/curate/check_method_tools.py"], "node",
        note="its check re-derives the registry through gui/node_modules, so "

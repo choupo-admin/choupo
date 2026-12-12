@@ -88,6 +88,7 @@ const GUI = path.join(ROOT, "gui");
 const REGISTRY = path.join(GUI, "src", "ui", "methods", "registry.ts");
 const TSLIB = path.join(GUI, "node_modules", "typescript", "lib", "typescript.js");
 const OUT = path.join(ROOT, "generated", "methodTools.json");
+const OUT_TREE = path.join(ROOT, "generated", "eduToolsTree.json");
 const ACCENTS = path.join(GUI, "src", "ui", "methods", "sectionAccents.ts");
 
 /** The discipline colours, READ from their one home (sectionAccents.ts) by
@@ -244,6 +245,16 @@ async function main()
     //  from the artefact and keeps no list of its own.  A family's own link is
     //  the app's `&family=<id>` contract (registry.ts bootTool), which opens
     //  its first chapter.
+    //  The `intro` of each family is the intro of the tree node that holds it
+    //  (curriculumTree.ts, the one home; C674): a family with none is a refusal,
+    //  because the landing and docs/ai/edutools.md print it.
+    for (const f of mod.METHOD_FAMILIES ?? [])
+        if (typeof f.intro !== "string" || f.intro.trim() === "")
+        {
+            console.error(`method_tools: FAILED -- the family node "${f.id}" has no intro `
+                + "in curriculumTree.ts (a node shown as a family needs one).");
+            return 1;
+        }
     const families = (mod.METHOD_FAMILIES ?? []).map((f) => ({
         id: f.id,
         title: f.title,
@@ -288,6 +299,46 @@ async function main()
 
     const text = JSON.stringify(doc, null, 2) + "\n";
 
+    //  THE TREE (C674 S1): every node with its path, its published flag, its
+    //  chapter count and its resolved chapters; every tool with its home node
+    //  and the nodes that refer to it.  Derived from the one tree, any depth.
+    const idx = mod.treeIndex();
+    const isLiveTool = (t) => tools.some((x) => x.id === t);
+    const nodesOut = idx.nodes.map(({ node, path: p }) => ({
+        id: node.id,
+        title: node.title,
+        path: p.map((n) => n.id),
+        line: node.line ?? null,
+        intro: node.intro ?? null,
+        entry: node.entry ?? null,
+        sequence: node.sequence === true,
+        lookup: node.lookup === true,
+        published: idx.published(node),
+        chapterCount: idx.chaptersUnder(node).length,
+        chapters: idx.chaptersUnder(node).map((c) => ({
+            tool: c.tool, label: c.label, why: c.why, href: hrefFor(c.tool) })),
+        toWrite: node.children.filter((c) => "toWrite" in c)
+            .map((c) => ({ id: c.toWrite, title: c.title, backlog: c.backlog ?? null })),
+        seeAlso: (node.seeAlso ?? []).filter((s) => isLiveTool(s.tool))
+            .map((s) => ({ tool: s.tool, why: s.why })),
+    }));
+    const treeDoc = {
+        note: "DERIVED from gui/src/ui/methods/curriculumTree.ts and the registry by "
+            + "bin/curate/method_tools.mjs.  DO NOT EDIT BY HAND.  A node is published "
+            + "when a live tool is a chapter below it; to-write entries are listed per "
+            + "node and drawn nowhere.",
+        generatedFrom: "gui/src/ui/methods/curriculumTree.ts",
+        nodes: nodesOut,
+        tools: tools.map((t) => ({
+            id: t.id,
+            home: idx.homeOf.get(t.id)?.id ?? null,
+            family: mod.familyOf(t.id)?.id ?? null,
+            referencedFrom: idx.nodes.filter(({ node }) =>
+                (node.seeAlso ?? []).some((s) => s.tool === t.id)).map(({ node }) => node.id),
+        })),
+    };
+    const treeText = JSON.stringify(treeDoc, null, 2) + "\n";
+
     if (process.argv.includes("--emit"))
     {
         //  writeSync, not process.stdout.write: on a PIPE the latter is
@@ -300,6 +351,7 @@ async function main()
 
     fs.mkdirSync(path.dirname(OUT), { recursive: true });
     fs.writeFileSync(OUT, text);
+    fs.writeFileSync(OUT_TREE, treeText);
     console.log(`method_tools: wrote ${path.relative(ROOT, OUT)} -- `
         + `${tools.length} live tool(s) of ${all.length} in the registry`);
     return 0;

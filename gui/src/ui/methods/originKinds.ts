@@ -106,7 +106,11 @@ export const ORIGIN_WORDS: Readonly<Record<OriginKind, string>> = {
  *  chapter wears the same top (C535 rollout, 2026-12-06, delegated by the
  *  owner after he saw Drying: Heat).  Every other family renders the kind
  *  names exactly as before. */
-export const STUDENT_WORDS_FAMILIES: readonly string[] = ["drying", "heat", "pressure-and-flow", "absorption-extraction", "adsorption", "distillation", "mixtures", "phase-equilibrium"];
+export const STUDENT_WORDS_FAMILIES: readonly string[] = ["drying", "heat", "pressure-and-flow", "absorption-extraction", "adsorption", "distillation", "mixtures", "phase-equilibrium",
+  //  C674 (2026-12-12): the nodes that took pages of the pilot families with them, or that were
+  //  carved from them: the equations of state (two-roots left phase-equilibrium), the exergy
+  //  chapter and the energy integration (both left heat).
+  "equations-of-state", "exergy", "energy-integration"];
 
 export type OriginWordsMode = "kinds" | "words";
 
