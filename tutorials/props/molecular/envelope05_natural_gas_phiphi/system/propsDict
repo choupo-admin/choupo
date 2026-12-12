@@ -1,7 +1,14 @@
 operations
 (
-    //  The whole envelope, 1 to 60 bar in 1 bar steps: the gate
-    //  check_phase_envelope reads its CSV against the independent values.
+    //  The whole envelope.  ONE equation of state prices both phases, so the
+    //  engine TRACES the boundary as one line (C682): up the bubble side from
+    //  1 bar, over the critical point, down the dew side back to 1 bar, and
+    //  publishes the critical point, the cricondenbar and the cricondentherm.
+    //  On a traced line `from` is where the drawing begins and ends; `to` and
+    //  `n` do not limit it, and the temperatures AT `from` and `to` are read
+    //  off the line (bubble_first_K, bubble_last_K, dew_first_K, dew_last_K).
+    //  The gate check_phase_envelope holds those numbers to an independent
+    //  Peng-Robinson calculation.
     {
         name        envelope;
         type        phaseEnvelope;
@@ -11,12 +18,28 @@ operations
     }
 
     //  The dew points at exactly 5 and 10 bar (EX-05's two numbers):
-    //  dew_first_K and dew_last_K are the temperatures at the two ends.
+    //  dew_first_K and dew_last_K are the temperatures at the two pressures.
     {
         name        dew5and10;
         type        phaseEnvelope;
         composition { CH4 0.80;  ethane 0.10;  propane 0.07;  nButane 0.03; }
         pressure    { from 5 bar;  to 10 bar;  n 2; }
+    }
+
+    //  The dew points at exactly 20 and 40 bar.
+    {
+        name        dew20and40;
+        type        phaseEnvelope;
+        composition { CH4 0.80;  ethane 0.10;  propane 0.07;  nButane 0.03; }
+        pressure    { from 20 bar;  to 40 bar;  n 2; }
+    }
+
+    //  The bubble points at exactly 2 and 30 bar.
+    {
+        name        bubble2and30;
+        type        phaseEnvelope;
+        composition { CH4 0.80;  ethane 0.10;  propane 0.07;  nButane 0.03; }
+        pressure    { from 2 bar;  to 30 bar;  n 2; }
     }
 
     //  The bubble points at exactly 50 and 60 bar.
@@ -25,5 +48,17 @@ operations
         type        phaseEnvelope;
         composition { CH4 0.80;  ethane 0.10;  propane 0.07;  nButane 0.03; }
         pressure    { from 50 bar;  to 60 bar;  n 2; }
+    }
+
+    //  92 bar lies between the critical pressure (89.73 bar) and the
+    //  cricondenbar (94.48 bar): there is NO bubble point there and there are
+    //  TWO dew points, dew_last_K (267.497 K) and dew_last_second_K
+    //  (249.289 K).  Between them, on the way down in pressure, a gas
+    //  condenses: the retrograde region.
+    {
+        name        retrograde92;
+        type        phaseEnvelope;
+        composition { CH4 0.80;  ethane 0.10;  propane 0.07;  nButane 0.03; }
+        pressure    { from 50 bar;  to 92 bar;  n 2; }
     }
 );
