@@ -28,7 +28,9 @@ License
 
 #include "StabilityTest.H"
 
+#include "thermo/PropertyDomainError.H"
 #include "thermo/activityCoefficient/ActivityModel.H"
+#include "thermo/equationOfState/EquationOfState.H"
 #include "thermo/phase/LiquidPhase.H"
 
 #include <algorithm>
@@ -37,6 +39,7 @@ License
 #include <cstdlib>
 #include <cstring>
 #include <limits>
+#include <stdexcept>
 
 namespace Choupo::solver {
 
@@ -50,7 +53,66 @@ struct ProbeOutcome
     scalar   tm;           // tangent-plane-distance value at convergence
     int      iters;
     bool     ok;
+    //  C682 S4 (StabilityTest.H, "TERMINATION IS THE STATIONARITY RESIDUAL").
+    bool     stepExitContinued = false;   // step under ssTol with the residual open
+    bool     trivialApproach   = false;   // Michelsen's r_t test ended the substitution
+    scalar   residual = std::numeric_limits<scalar>::infinity();  // last one read
 };
+
+//  The activity-model liquid as a trial phase: the arithmetic the test has
+//  always done (gamma <= 0 reads ln gamma = 0), behind the one interface.
+class ActivityTrialPhase : public TrialPhase
+{
+public:
+    ActivityTrialPhase(const Phase& phase, scalar T, const ActivityModel* activity)
+        : phase_(phase), T_(T), activity_(activity) {}
+    bool lnCoefficient(const sVector& w, sVector& lnC) const override
+    {
+        const auto g = phase_.activityCoefficients(T_, w);
+        lnC.resize(w.size());
+        for (std::size_t i = 0; i < w.size(); ++i)
+            lnC[i] = (g[i] > 0.0) ? std::log(g[i]) : 0.0;
+        return true;
+    }
+    bool derivatives(const sVector& w, sVector& M) const override
+    {
+        if (!activity_) return false;
+        sVector dT;
+        activity_->lnGammaDerivatives(T_, w, M, dT);
+        return true;
+    }
+private:
+    const Phase&         phase_;
+    scalar               T_;
+    const ActivityModel* activity_;
+};
+
+//  M_ik = N d ln c_i / d n_k at composition wv by central differences in mole
+//  numbers (one-sided where w_k is at or near zero); `evals` counts the
+//  coefficient calls.
+void differencedM(const TrialPhase& trial, const sVector& wv, sVector& M, int& evals)
+{
+    const std::size_t n = wv.size();
+    M.assign(n * n, 0.0);
+    const scalar step = 1.0e-6;
+    sVector np(n), lp(n), lm(n);
+    for (std::size_t k = 0; k < n; ++k)
+    {
+        const bool oneSided = wv[k] < 2.0 * step;
+        auto shifted = [&](scalar d, sVector& lg)
+        {
+            scalar s = 0.0;
+            for (std::size_t i = 0; i < n; ++i) { np[i] = wv[i] + (i == k ? d : 0.0); s += np[i]; }
+            for (auto& v : np) v /= s;
+            trial.lnCoefficient(np, lg);
+            ++evals;
+        };
+        shifted(step, lp);
+        shifted(oneSided ? 0.0 : -step, lm);
+        const scalar den = oneSided ? step : 2.0 * step;
+        for (std::size_t i = 0; i < n; ++i) M[i * n + k] = (lp[i] - lm[i]) / den;
+    }
+}
 
 // The modified tangent-plane distance at a raw mole-number vector Y, with
 // lnGamma = ln gamma_i(y) at its composition y = Y / sum Y:
@@ -77,12 +139,14 @@ scalar evalTm(const sVector& Y, const sVector& lnGamma, const sVector& h)
     return tm;
 }
 
-ProbeOutcome runProbe(const Phase&    phase,
-    scalar          T,
-    const sVector&  h,            // h_i = ln(z_i γ_i(z))
+ProbeOutcome runProbe(const TrialPhase& trial,
+    const sVector&  h,            // h_i = ln(z_i c_i(z))
+    const sVector&  z,
     sVector         Y0,           // initial Y (will be normalised)
     int             maxIter,
-    scalar          ssTol)
+    scalar          ssTol,
+    bool            residualExit, // the equation-of-state path's exits
+    scalar          residualTol)
 {
     const std::size_t n = Y0.size();
     sVector Y = Y0;
@@ -112,22 +176,50 @@ ProbeOutcome runProbe(const Phase&    phase,
         for (auto v : Yv) sumY += v;
         if (!(sumY > 0.0)) return false;
         for (std::size_t i = 0; i < n; ++i) y[i] = Yv[i] / sumY;
-        const auto gamma_y = phase.activityCoefficients(T, y);
-        for (std::size_t i = 0; i < n; ++i)
-            lnG[i] = (gamma_y[i] > 0.0) ? std::log(gamma_y[i]) : 0.0;
-        return true;
+        return trial.lnCoefficient(y, lnG);
     };
-    auto visit = [&](const sVector& Yv)
+    auto visit = [&](const sVector& Yv) -> scalar
     {
         const scalar tm = evalTm(Yv, lnG, h);
         if (tm < bestTm) { bestTm = tm; bestY = Yv; }
+        return tm;
     };
+    //  The stationarity residual max_i |ln Y_i + ln c_i(Y) - h_i| at a Y whose
+    //  ln c is in lnG.  A NaN makes it NaN (never "small").
+    auto residualAt = [&](const sVector& Yv) -> scalar
+    {
+        scalar r = 0.0;
+        for (std::size_t i = 0; i < n; ++i)
+        {
+            if (!(Yv[i] > 1.0e-30)) continue;     // an absent component (z_i floored)
+            const scalar v = std::abs(std::log(Yv[i]) + lnG[i] - h[i]);
+            if (!(v <= r)) r = v;
+        }
+        return r;
+    };
+
+    bool stepExitContinued = false, trivialApproach = false;
+    scalar lastResidual = std::numeric_limits<scalar>::infinity();
 
     int it = 0;
     bool haveGamma = lnGammaAt(Y);
     for (; haveGamma && it < maxIter; ++it)
     {
-        visit(Y);
+        const scalar tmHere = visit(Y);
+
+        if (residualExit)
+        {
+            lastResidual = residualAt(Y);
+            if (lastResidual < residualTol) break;          // stationary
+            //  Michelsen (1982) Part I: approach to the trivial solution.
+            scalar beta = 0.0;
+            for (std::size_t i = 0; i < n; ++i)
+                beta += (Y[i] - z[i])
+                      * (std::log(std::max(Y[i], 1.0e-30)) + lnG[i] - h[i]);
+            if (tmHere > 1.0e-7 && tmHere < 1.0e-3 && beta > 0.0
+                && std::abs(2.0 * tmHere / beta - 1.0) < 0.2)
+            { trivialApproach = true; break; }
+        }
 
         sVector Y_new(n);
         scalar delta = 0.0;
@@ -139,7 +231,16 @@ ProbeOutcome runProbe(const Phase&    phase,
 
         Y = Y_new;
         haveGamma = lnGammaAt(Y);
-        if (delta < ssTol) { ++it; break; }
+        //  The activity path's exit (was: the step alone).  The step must be
+        //  small AND the iterate that is returned must be stationary to
+        //  tmStationarityTol; otherwise the substitution goes on, counted.
+        if (!residualExit && delta < ssTol)
+        {
+            if (!haveGamma) { ++it; break; }
+            lastResidual = residualAt(Y);
+            if (lastResidual < std::max(ssTol, tmStationarityTol)) { ++it; break; }
+            stepExitContinued = true;
+        }
     }
     if (haveGamma) visit(Y);       // the last iterate, with its own ln gamma
 
@@ -149,7 +250,8 @@ ProbeOutcome runProbe(const Phase&    phase,
     sVector yBest(n);
     for (std::size_t i = 0; i < n; ++i) yBest[i] = bestY[i] / sumY;
 
-    return ProbeOutcome{ bestY, yBest, bestTm, it, sumY > 0.0 };
+    return ProbeOutcome{ bestY, yBest, bestTm, it, sumY > 0.0,
+                         stepExitContinued, trivialApproach, lastResidual };
 }
 
 // ---------------------------------------------------------------------------
@@ -211,9 +313,7 @@ bool choleskySolve(std::vector<scalar> A, const sVector& b, sVector& x)
 //  the phase is a LiquidPhase (its lnGammaDerivatives, analytic or its own
 //  announced differences); null for any other Phase, whose M is then taken
 //  here by central differences in mole numbers.
-FinishOutcome newtonFinish(const Phase&         phase,
-    const ActivityModel* activity,
-    scalar               T,
+FinishOutcome newtonFinish(const TrialPhase&    trial,
     const sVector&       h,
     const sVector&       z,
     const sVector&       W0)
@@ -233,45 +333,19 @@ FinishOutcome newtonFinish(const Phase&         phase,
         for (auto v : Wv) s += v;
         if (!(s > 0.0) || !std::isfinite(s)) return false;
         for (std::size_t i = 0; i < n; ++i) wv[i] = Wv[i] / s;
-        const auto g = phase.activityCoefficients(T, wv);
+        const bool have = trial.lnCoefficient(wv, lg);
         ++out.gammaEvals;
+        if (!have) return false;
         for (std::size_t i = 0; i < n; ++i)
-        {
-            lg[i] = (g[i] > 0.0) ? std::log(g[i]) : 0.0;
             if (!std::isfinite(lg[i])) return false;
-        }
         return true;
     };
     //  M_ik = N d ln gamma_i / d n_k at composition wv.
     auto derivativesAt = [&](const sVector& wv, sVector& M)
     {
         ++out.derivEvals;
-        if (activity)
-        {
-            sVector dT;
-            activity->lnGammaDerivatives(T, wv, M, dT);
-            return;
-        }
-        M.assign(n * n, 0.0);
-        const scalar step = 1.0e-6;
-        sVector np(n), lp(n), lm(n);
-        for (std::size_t k = 0; k < n; ++k)
-        {
-            const bool oneSided = wv[k] < 2.0 * step;
-            auto shifted = [&](scalar d, sVector& lg)
-            {
-                scalar s = 0.0;
-                for (std::size_t i = 0; i < n; ++i) { np[i] = wv[i] + (i == k ? d : 0.0); s += np[i]; }
-                for (auto& v : np) v /= s;
-                const auto g = phase.activityCoefficients(T, np);
-                ++out.gammaEvals;
-                for (std::size_t i = 0; i < n; ++i) lg[i] = (g[i] > 0.0) ? std::log(g[i]) : 0.0;
-            };
-            shifted(step, lp);
-            shifted(oneSided ? 0.0 : -step, lm);
-            const scalar den = oneSided ? step : 2.0 * step;
-            for (std::size_t i = 0; i < n; ++i) M[i * n + k] = (lp[i] - lm[i]) / den;
-        }
+        if (trial.derivatives(wv, M)) return;
+        differencedM(trial, wv, M, out.gammaEvals);
     };
 
     if (!lnGammaAt(W, w, lnG)) { out.W = W; out.y = w; return out; }
@@ -352,28 +426,20 @@ FinishOutcome newtonFinish(const Phase&         phase,
     return out;
 }
 
-} // anonymous
-
-StabilityResult michelsenTPD(const Phase&   phase,
-    scalar         T,
-    scalar         /*P*/,
+//  THE ONE ENGINE: the starts, the substitution, the trajectory minimum, the
+//  second-order finish and the verdict, for any trial phase.
+StabilityResult runTest(const TrialPhase& trial,
+    const sVector& h,
     const sVector& z,
     scalar         tmTol,
     int            maxIter,
     scalar         ssTol,
-    const StabilityStarts& extra)
+    const StabilityStarts& extra,
+    bool           secondOrder,
+    bool           residualExit,
+    scalar         residualTol)
 {
     const std::size_t n = z.size();
-
-    // Reference h_i at the feed.
-    auto gamma_z = phase.activityCoefficients(T, z);
-    sVector h(n);
-    for (std::size_t i = 0; i < n; ++i)
-    {
-        const scalar zi = std::max(z[i], 1.0e-30);
-        const scalar gi = std::max(gamma_z[i], 1.0e-30);
-        h[i] = std::log(zi) + std::log(gi);
-    }
 
     StabilityResult best;
     best.tmMin = std::numeric_limits<scalar>::infinity();
@@ -391,19 +457,21 @@ StabilityResult michelsenTPD(const Phase&   phase,
     //  Each probe is one successive-substitution loop on Y; we keep
     //  the trialY with the lowest (most negative) tm.
     // -----------------------------------------------------------------
-    const bool secondOrder = extra.secondOrder;
-    const ActivityModel* activity = nullptr;
     scalar tmFirst = std::numeric_limits<scalar>::infinity();
     if (secondOrder)
     {
-        if (const auto* liq = dynamic_cast<const LiquidPhase*>(&phase))
-            activity = &liq->activity();
         best.secondOrder         = true;
-        best.analyticDerivatives = activity && activity->hasAnalyticDerivatives();
+        best.analyticDerivatives = trial.analyticDerivatives();
     }
 
     auto tryProbe = [&](sVector Y0, int probeId) {
-        auto out = runProbe(phase, T, h, std::move(Y0), maxIter, ssTol);
+        auto out = runProbe(trial, h, z, std::move(Y0), maxIter, ssTol,
+                            residualExit, residualTol);
+        ++best.starts;
+        if (out.stepExitContinued) ++best.stepExitsContinued;
+        if (out.trivialApproach)   ++best.trivialApproach;
+        if (std::isfinite(out.residual))
+            best.residualMax = std::max(best.residualMax, out.residual);
         if (secondOrder)
         {
             //  The finish starts at the probe's trajectory minimum (out.Y is
@@ -411,9 +479,11 @@ StabilityResult michelsenTPD(const Phase&   phase,
             tmFirst = std::min(tmFirst, out.tm);
             ++best.probes;
             best.firstOrderIterations += out.iters;
-            if (out.ok)
+            //  A trial phase caught falling into the feed's own bowl is not
+            //  finished: its minimum is the trivial one (tm = 0 at W = z).
+            if (out.ok && !out.trivialApproach)
             {
-                const FinishOutcome f = newtonFinish(phase, activity, T, h, z, out.Y);
+                const FinishOutcome f = newtonFinish(trial, h, z, out.Y);
                 best.newtonIterations      += f.iterations;
                 best.gammaEvaluations      += f.gammaEvals;
                 best.derivativeEvaluations += f.derivEvals;
@@ -516,6 +586,210 @@ StabilityResult michelsenTPD(const Phase&   phase,
         best.marginal = d > tmMarginalDistinct;
     }
     return best;
+}
+
+//  Smallest eigenvalue of the symmetric n x n matrix A (cyclic Jacobi).
+scalar symmetricLambdaMin(std::vector<scalar> A, std::size_t n)
+{
+    for (int sweep = 0; sweep < 60; ++sweep)
+    {
+        scalar off = 0.0;
+        for (std::size_t p = 0; p < n; ++p)
+            for (std::size_t q = p + 1; q < n; ++q) off += A[p * n + q] * A[p * n + q];
+        if (off < 1.0e-30) break;
+        for (std::size_t p = 0; p < n; ++p)
+            for (std::size_t q = p + 1; q < n; ++q)
+            {
+                const scalar apq = A[p * n + q];
+                if (apq == 0.0) continue;
+                const scalar theta = 0.5 * (A[q * n + q] - A[p * n + p]) / apq;
+                const scalar t = (theta >= 0.0 ? 1.0 : -1.0)
+                               / (std::abs(theta) + std::sqrt(theta * theta + 1.0));
+                const scalar c = 1.0 / std::sqrt(t * t + 1.0), sn = t * c;
+                for (std::size_t k = 0; k < n; ++k)
+                {
+                    const scalar akp = A[k * n + p], akq = A[k * n + q];
+                    A[k * n + p] = c * akp - sn * akq;
+                    A[k * n + q] = sn * akp + c * akq;
+                }
+                for (std::size_t k = 0; k < n; ++k)
+                {
+                    const scalar apk = A[p * n + k], aqk = A[q * n + k];
+                    A[p * n + k] = c * apk - sn * aqk;
+                    A[q * n + k] = sn * apk + c * aqk;
+                }
+            }
+    }
+    scalar lmin = std::numeric_limits<scalar>::infinity();
+    for (std::size_t i = 0; i < n; ++i) lmin = std::min(lmin, A[i * n + i]);
+    return lmin;
+}
+
+} // anonymous
+
+// ---------------------------------------------------------------------------
+//  The equation-of-state trial phase (C682 S4).
+// ---------------------------------------------------------------------------
+
+bool EosTrialPhase::onLiquidRoot(const sVector& w) const
+{
+    if (!eos_.hasLiquidRoot()) return false;
+    const bool pseudoV = eos_.vapourRootIsPseudo(T_, P_, w);
+    const bool pseudoL = eos_.liquidRootIsPseudo(T_, P_, w);
+    if (pseudoL && !pseudoV) return false;
+    if (pseudoV && !pseudoL) return true;
+    if (root_ == EosRoot::vapour) return false;
+    if (root_ == EosRoot::liquid) return true;
+    const sVector pv = eos_.phi(T_, P_, w), pl = eos_.phiLiquid(T_, P_, w);
+    scalar gv = 0.0, gl = 0.0;
+    for (std::size_t i = 0; i < w.size(); ++i)
+    {
+        if (!(w[i] > 0.0)) continue;
+        gv += w[i] * std::log(pv[i]);
+        gl += w[i] * std::log(pl[i]);
+    }
+    return gl < gv;
+}
+
+bool EosTrialPhase::lnCoefficient(const sVector& w, sVector& lnC) const
+{
+    try
+    {
+        const sVector p = onLiquidRoot(w) ? eos_.phiLiquid(T_, P_, w)
+                                          : eos_.phi(T_, P_, w);
+        lnC.resize(w.size());
+        for (std::size_t i = 0; i < w.size(); ++i)
+        {
+            if (!(p[i] > 0.0) || !std::isfinite(p[i])) return false;
+            lnC[i] = std::log(p[i]);
+        }
+        return true;
+    }
+    catch (const std::exception&)
+    {
+        rethrowHardRefusal();
+        return false;
+    }
+}
+
+bool EosTrialPhase::derivatives(const sVector& w, sVector& M) const
+{
+    try
+    {
+        sVector dT, dP;
+        eos_.lnPhiDerivatives(T_, P_, w, onLiquidRoot(w), M, dT, dP);
+        for (auto v : M) if (!std::isfinite(v)) return false;
+        return M.size() == w.size() * w.size();
+    }
+    catch (const std::exception&)
+    {
+        rethrowHardRefusal();
+        return false;
+    }
+}
+
+bool EosTrialPhase::analyticDerivatives() const
+{
+    return eos_.hasAnalyticPhiDerivatives();
+}
+
+// ---------------------------------------------------------------------------
+//  The two public doors.
+// ---------------------------------------------------------------------------
+
+StabilityResult michelsenTPD(const Phase&   phase,
+    scalar         T,
+    scalar         /*P*/,
+    const sVector& z,
+    scalar         tmTol,
+    int            maxIter,
+    scalar         ssTol,
+    const StabilityStarts& extra)
+{
+    const std::size_t n = z.size();
+
+    // Reference h_i at the feed.
+    auto gamma_z = phase.activityCoefficients(T, z);
+    sVector h(n);
+    for (std::size_t i = 0; i < n; ++i)
+    {
+        const scalar zi = std::max(z[i], 1.0e-30);
+        const scalar gi = std::max(gamma_z[i], 1.0e-30);
+        h[i] = std::log(zi) + std::log(gi);
+    }
+
+    const ActivityModel* activity = nullptr;
+    if (extra.secondOrder)
+        if (const auto* liq = dynamic_cast<const LiquidPhase*>(&phase))
+            activity = &liq->activity();
+
+    //  The adapter says "analytic" exactly as the test always did.
+    struct Adapter : ActivityTrialPhase
+    {
+        using ActivityTrialPhase::ActivityTrialPhase;
+        bool analytic = false;
+        bool analyticDerivatives() const override { return analytic; }
+    } trial(phase, T, activity);
+    trial.analytic = activity && activity->hasAnalyticDerivatives();
+
+    StabilityResult r = runTest(trial, h, z, tmTol, maxIter, ssTol, extra,
+                                extra.secondOrder, false, 0.0);
+    if (r.stepExitsContinued > 0)
+    {
+        static const bool audit = std::getenv("CHOUPO_TPD_AUDIT") != nullptr;
+        if (audit)
+            std::fprintf(stderr,
+                "[tpd-audit] %d of %d substitutions had a step under %.1e with the"
+                " stationarity residual above %.1e and went on (tm_min %.6e)\n",
+                r.stepExitsContinued, r.starts, ssTol,
+                std::max(ssTol, tmStationarityTol), r.tmMin);
+    }
+    return r;
+}
+
+StabilityResult michelsenTPD(const TrialPhase& reference,
+    const TrialPhase& trial,
+    const sVector&    z,
+    const StabilityStarts& extra,
+    scalar            tmTol,
+    int               maxIter,
+    scalar            residualTol)
+{
+    const std::size_t n = z.size();
+    sVector lnC;
+    if (!reference.lnCoefficient(z, lnC) || lnC.size() != n)
+        throw std::runtime_error("tangent-plane test: the given phase has no"
+            " fugacity coefficient at the state asked");
+    sVector h(n);
+    for (std::size_t i = 0; i < n; ++i)
+        h[i] = std::log(std::max(z[i], 1.0e-30)) + lnC[i];
+    return runTest(trial, h, z, tmTol, maxIter, residualTol, extra,
+                   true, true, residualTol);
+}
+
+scalar tangentPlaneHessianLambdaMin(const TrialPhase& reference, const sVector& z)
+{
+    const std::size_t n = z.size();
+    sVector M;
+    if (!reference.derivatives(z, M) || M.size() != n * n)
+    {
+        int evals = 0;
+        sVector probe;
+        if (!reference.lnCoefficient(z, probe))
+            return std::numeric_limits<scalar>::quiet_NaN();
+        differencedM(reference, z, M, evals);
+    }
+    std::vector<scalar> H(n * n);
+    for (std::size_t i = 0; i < n; ++i)
+        for (std::size_t j = 0; j < n; ++j)
+        {
+            const scalar v = std::sqrt(std::max(z[i], 0.0) * std::max(z[j], 0.0))
+                           * 0.5 * (M[i * n + j] + M[j * n + i])
+                           + (i == j ? 1.0 : 0.0);
+            if (!std::isfinite(v)) return std::numeric_limits<scalar>::quiet_NaN();
+            H[i * n + j] = v;
+        }
+    return symmetricLambdaMin(std::move(H), n);
 }
 
 std::string secondOrderWorkLine(const StabilityResult& r)

@@ -72,6 +72,31 @@ Description
     design of its own.  Hence `collapsed` below: a Newton that ends with its
     K-values a tenth as far from 1 as it began has left the point it was
     asked to finish, and is not accepted.
+
+    THE STABILITY CERTIFICATE (C682 S4).  Equal fugacities are necessary, not
+    sufficient (Michelsen & Mollerup 2007, Ch. 9; Michelsen 1982 Part I).  On
+    a phi-phi package an accepted residual is therefore followed by the
+    tangent-plane test of the GIVEN phase at the state to be published:
+
+      (a) the Hessian of its tangent-plane distance at the phase itself,
+          H_ij = delta_ij + sqrt(z_i z_j) N d ln phi_i / d n_j, must be
+          positive definite (smallest eigenvalue > 0): otherwise the phase is
+          on or inside its spinodal;
+      (b) tm(W) = 1 + sum W_i (ln W_i + ln phi_i(W) - d_i - 1), d_i = ln z_i +
+          ln phi_i(z) on the given phase's own root, minimised from the two
+          Wilson trials z K_W and z / K_W, the incipient phase, one start per
+          pure component and the perturbed feed (solver/StabilityTest.H:
+          substitution, then the restricted-step Newton, both ended on the
+          stationarity residual), must find no minimum below -eps, eps =
+          max(tmMarginalFloor, 10 x the equations' residual): at a true
+          saturation point the incipient phase is a minimum with tm = 0 to
+          the residual, and nothing lies under the plane.
+
+    A point that fails is REFUSED BY NAME with the tm value.  A point that
+    passes says "no negative tangent-plane distance found from N starts": a
+    search over a finite set of starts, not a proof of stability.  A gamma-phi
+    package and a pure component are not asked (the test has no meaning for
+    one component, and a gamma-phi liquid is judged by its own LL test).
 \*---------------------------------------------------------------------------*/
 
 #pragma once
@@ -79,7 +104,9 @@ Description
 #include "core/Advisory.H"
 #include "core/Types.H"
 #include "solver/NewtonND.H"
+#include "solver/StabilityTest.H"
 #include "thermo/PropertyDomainError.H"
+#include "thermo/SaturationCurves.H"
 #include "thermo/ThermoPackage.H"
 
 #include <cmath>
@@ -101,6 +128,75 @@ inline constexpr scalar resolutionBand     = 100.0;
 enum class Incipient { vapour, liquid };       // bubble point | dew point
 enum class Unknown   { temperature, pressure };
 
+//  How far `certify` goes: the residual alone (a hot inner loop), or the
+//  residual and the stability certificate of the header (the default).
+enum class Stability { certified, residualOnly };
+
+struct StabilityCertificate
+{
+    bool    asked     = false;   // the test ran (phi-phi, two or more components)
+    bool    refused   = false;   // the given phase is unstable at this state
+    scalar  lambdaMin = std::numeric_limits<scalar>::quiet_NaN();  // of H at the given phase
+    scalar  tmMin     = 0.0;     // lowest tangent-plane distance found
+    sVector at;                  // composition of that trial phase
+    int     starts    = 0;
+    int     minima    = 0;       // distinct converged minima
+    int     notConverged = 0;    // finishes that spent their budget
+    scalar  threshold = 0.0;     // eps of the header
+    std::string note;            // why the test did not run, when it did not
+
+    static std::string composition(const sVector& y)
+    {
+        std::ostringstream m;
+        m << "(";
+        for (std::size_t i = 0; i < y.size(); ++i)
+            m << (i ? ", " : "") << std::fixed << std::setprecision(6) << y[i];
+        m << ")";
+        return m.str();
+    }
+    //  The line a caller prints beside an accepted point.
+    std::string line() const
+    {
+        std::ostringstream m;
+        if (!asked)
+        {
+            m << "tangent-plane test: not run" << (note.empty() ? "" : " (" + note + ")");
+            return m.str();
+        }
+        m << "tangent-plane test: " << starts << " starts, lowest tm "
+          << std::scientific << std::setprecision(2) << tmMin;
+        if (!at.empty()) m << " at " << composition(at);
+        m << ", smallest Hessian eigenvalue of the given phase "
+          << std::scientific << std::setprecision(2) << lambdaMin;
+        if (!refused)
+            m << "; no negative distance found from " << starts
+              << " starts (a search, not a proof)";
+        if (notConverged > 0) m << "; " << notConverged << " start(s) not converged";
+        return m.str();
+    }
+    //  The sentence of a refused point.
+    std::string refusal() const
+    {
+        std::ostringstream m;
+        m << "the saturation equations are satisfied by an UNSTABLE phase: ";
+        if (tmMin < -threshold)
+            m << "a phase of composition " << composition(at)
+              << " lowers the Gibbs energy of the given phase (tangent-plane"
+                 " distance tm = " << std::scientific << std::setprecision(4)
+              << tmMin << " < 0, found from " << starts << " starts)";
+        if (!(lambdaMin > 0.0) && std::isfinite(lambdaMin))
+            m << (tmMin < -threshold ? "; " : "")
+              << "the given phase is intrinsically unstable here (smallest"
+                 " eigenvalue of its tangent-plane Hessian "
+              << std::scientific << std::setprecision(2) << lambdaMin
+              << ": on or inside the spinodal; lowest tm found "
+              << std::setprecision(4) << tmMin << ")";
+        m << ".  Equal fugacities do not make a phase boundary: this is not"
+             " the saturation point";
+        return m.str();
+    }
+};
+
 struct Verdict
 {
     scalar residual      = std::numeric_limits<scalar>::infinity();  // at the published state
@@ -109,11 +205,17 @@ struct Verdict
     bool   resolutionLimited = false;   // published inside the band, announced
     int    newtonIterations  = 0;       // 0: the routine's own search met it
     std::string why;                    // why the Newton was not accepted
+    StabilityCertificate stability;     // of the state the residual accepted
 
-    bool accepted() const { return met || resolutionLimited; }
+    //  `met` and `resolutionLimited` speak of the equations' residual alone;
+    //  a point is ACCEPTED when the residual holds and the given phase was
+    //  not found unstable there.
+    bool accepted() const { return (met || resolutionLimited) && !stability.refused; }
     //  The sentence a caller prints when the point is refused.
     std::string refusal(scalar tol = fugacityTolDefault) const
     {
+        if ((met || resolutionLimited) && stability.refused)
+            return stability.refusal();
         std::ostringstream m;
         m << "the saturation equations are not satisfied at the state found:"
              " max|d ln f| = " << std::scientific << std::setprecision(2)
@@ -159,16 +261,82 @@ inline scalar residual(const ThermoPackage& thermo, Incipient inc, scalar T,
     return r;
 }
 
-//  Steps 2-4 of the header.  On an accepted Newton, T (or P) and w are
-//  replaced by its state; otherwise they are left as given.
+//  THE STABILITY CERTIFICATE of the header at (T, P [Pa], given, w), for a
+//  state whose equation residual is `res`.  Never throws on a model failure:
+//  a test that could not be evaluated is reported as not run, with the reason.
+inline StabilityCertificate certifyStability(const ThermoPackage& thermo,
+    Incipient inc, scalar T, scalar P, const sVector& given, const sVector& w,
+    scalar res = 0.0)
+{
+    StabilityCertificate c;
+    const std::size_t n = given.size();
+    std::size_t present = 0;
+    for (std::size_t i = 0; i < n; ++i) if (given[i] > 0.0) ++present;
+    if (thermo.vleWorld() != "phiPhi" || !thermo.hasEos())
+    { c.note = "not a phi-phi package"; return c; }
+    if (present < 2) { c.note = "one component"; return c; }
+    try
+    {
+        const EquationOfState& eos = thermo.eos();
+        const solver::EosTrialPhase reference(eos, T, P,
+            inc == Incipient::vapour ? solver::EosRoot::liquid
+                                     : solver::EosRoot::vapour);
+        const solver::EosTrialPhase trial(eos, T, P, solver::EosRoot::lowerGibbs);
+
+        solver::StabilityStarts starts;
+        const sVector Kw = wilsonK(thermo, T, P);
+        sVector up(n, 0.0), down(n, 0.0);
+        bool wilson = Kw.size() == n;
+        for (std::size_t i = 0; wilson && i < n; ++i)
+        {
+            if (!(Kw[i] > 0.0) || !std::isfinite(Kw[i])) { wilson = false; break; }
+            up[i]   = given[i] * Kw[i];
+            down[i] = given[i] / Kw[i];
+        }
+        if (wilson) { starts.compositions.push_back(up); starts.compositions.push_back(down); }
+        if (w.size() == n) starts.compositions.push_back(w);
+
+        c.threshold = std::max(solver::tmMarginalFloor,
+                               std::isfinite(res) ? 10.0 * res : 0.0);
+        const solver::StabilityResult r =
+            solver::michelsenTPD(reference, trial, given, starts, -c.threshold);
+        c.asked        = true;
+        c.lambdaMin    = solver::tangentPlaneHessianLambdaMin(reference, given);
+        c.tmMin        = r.tmMin;
+        c.at           = r.trialY;
+        c.starts       = r.starts;
+        c.minima       = static_cast<int>(r.minima.size());
+        c.notConverged = r.notConverged;
+        c.refused      = r.unstable
+                      || (std::isfinite(c.lambdaMin) && !(c.lambdaMin > 0.0));
+    }
+    catch (const std::exception& e)
+    {
+        rethrowHardRefusal();
+        c.asked = false;
+        c.note  = e.what();
+    }
+    return c;
+}
+
+//  Steps 2-4 of the header, then the stability certificate.  On an accepted
+//  Newton, T (or P) and w are replaced by its state; otherwise they are left
+//  as given.
 inline Verdict certify(const ThermoPackage& thermo, Incipient inc, Unknown unk,
                        const sVector& given, scalar& T, scalar& P, sVector& w,
-                       scalar tol = fugacityTolDefault)
+                       scalar tol = fugacityTolDefault,
+                       Stability stability = Stability::certified)
 {
     Verdict v;
     const std::size_t n = given.size();
     v.residualAsked = v.residual = residual(thermo, inc, T, P, given, w);
-    if (v.residual < tol) { v.met = true; return v; }
+    if (v.residual < tol)
+    {
+        v.met = true;
+        if (stability == Stability::certified)
+            v.stability = certifyStability(thermo, inc, T, P, given, w, v.residual);
+        return v;
+    }
     if (!std::isfinite(v.residual)) { v.why = "the state has no finite residual"; return v; }
 
     scalar s = 0.0;
@@ -277,6 +445,11 @@ inline Verdict certify(const ThermoPackage& thermo, Incipient inc, Unknown unk,
         }
     }
     v.residual = rn;
+    if (stability == Stability::certified)
+    {
+        v.stability = certifyStability(thermo, inc, Tn, Pn, given, wn, rn);
+        if (v.stability.refused) return v;      // T, P, w left as given
+    }
     T = Tn;  P = Pn;  w = wn;
     if (v.resolutionLimited)
         AdvisoryLog::instance().add(
