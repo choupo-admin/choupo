@@ -42,6 +42,9 @@ License
 #include "thermo/electrolyte/SaltFromCatalogue.H"
 #include "thermo/electrolyte/SolventProperties.H"
 
+#include <chrono>
+#include <cstdio>
+#include <cstdlib>
 #include <algorithm>
 #include <cctype>
 #include <cmath>
@@ -771,8 +774,42 @@ double SpeciationSolver::dH_T(bool hasDH, double dH_Jmol,
 
 // ---- solve -------------------------------------------------------------------
 
+// ---------------------------------------------------------------------------
+//  Work counters of solve() (C695), printed once at exit when the environment
+//  carries CHOUPO_SPEC_STATS: calls, how many were seeded, gamma passes,
+//  Newton steps, and where the wall time went (set-up of the network, the
+//  fixed point, the activity model inside it, the report tail).  Counters
+//  only: they read the clock and never touch a number of the solve.
+// ---------------------------------------------------------------------------
+namespace {
+struct SpecStats
+{
+    bool   on = std::getenv("CHOUPO_SPEC_STATS") != nullptr;
+    long   calls = 0, seeded = 0, gamma = 0, newton = 0, evals = 0;
+    double tSetup = 0, tSolve = 0, tTail = 0, tActivity = 0;
+    static double now()
+    {
+        return std::chrono::duration<double>(
+            std::chrono::steady_clock::now().time_since_epoch()).count();
+    }
+    ~SpecStats()
+    {
+        if (!on || calls == 0) return;
+        std::fprintf(stderr,
+            "[specStats] calls %ld  seeded %ld  gammaPasses %ld (%.2f/call)"
+            "  newtonSteps %ld (%.2f/call)  activityEvals %ld\n"
+            "[specStats] seconds: setup %.3f  fixedPoint %.3f  tail %.3f"
+            "  (activity model inside all three: %.3f)\n",
+            calls, seeded, gamma, double(gamma) / calls, newton,
+            double(newton) / calls, evals, tSetup, tSolve, tTail, tActivity);
+    }
+};
+SpecStats specStats;
+} // namespace
+
 SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosity) const
 {
+    const double tStat0 = specStats.on ? SpecStats::now() : 0.0;
     // Manipulator hygiene: this function prints with setprecision/fixed --
     // restore the caller's stream state on every exit path (the structured
     // JSON emitter downstream must not inherit our formatting).
@@ -1187,7 +1224,15 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
     stateIons.insert("H"); stateIons.insert("OH");
     for (const auto& a : act)
         stateIons.insert(a.isExch ? a.exchName : a.rxn->species);
-    if (activityName_ == "pitzerHMW")
+    //  ONCE per solver AND per ion set (C695): the check is a pure function of
+    //  the set (it runs at 298.15 K on the records' parameters, prints nothing
+    //  at verbosity 0), so a set that passed is remembered.  Before, every
+    //  call repeated it: two thirds of the time of a membrane march that
+    //  speciates at each node (swro01: 8.5 ms of 13 ms per call).  A fit's
+    //  trial theta / psi cannot move it: a single-salt solution has no pair of
+    //  like-sign ions for a mixing term to act on.
+    if (activityName_ == "pitzerHMW"
+        && pitzerVerified_.find(stateIons) == pitzerVerified_.end())
     {
         const double dev = PitzerHMW::verify(0, &stateIons);
         if (!(dev < 1.0e-9))
@@ -1196,6 +1241,7 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
                 " of gamma_pm and phi, "
                 + std::to_string(dev) + " > 1e-9) -- the multi-ion summation has "
                 "a bug; fix the index/sum, do not loosen the tolerance");
+        pitzerVerified_.insert(stateIons);
     }
 
     // -- OPEN-system gas pins: per listed gas, resolve the GasEntry, the pinned
@@ -1562,6 +1608,7 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
     }
 
     // -- log-space Newton inside an ionic-strength fixed point -------------------
+    const double tStat1 = specStats.on ? SpecStats::now() : 0.0;
     constexpr double ln10 = 2.302585092994046;
     std::vector<double> x(nUnk);               // x_j = ln m_j (positivity built in)
     //  THE SEED IS NUMERICS, NOT MATTER (Vítor's ruling 2, 2026-08-09).
@@ -1609,8 +1656,53 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
     for (std::size_t j = 0; j < n; ++j) I += 0.5 * mz[j] * mz[j] * mtot[j];
 
     double m_H = solveH ? 1.0e-7 : a_H;        // refreshed each gamma pass
+
+    //  THE WARM START (C695).  A caller that solves a chain of neighbouring
+    //  states (a membrane march, node after node; the trial fluxes of one
+    //  node) hands the previous answer in `in.seed`, and the iterate starts
+    //  there instead of at "every master free, neutral water, I of the
+    //  totals": the free masters' ln m, the free H+, I, a_w, and the
+    //  complexes' molalities the first activity freeze reads.  A START, as the
+    //  empty-master seed above is one: the equations, the tolerances and the
+    //  fixed point are untouched, so the answer is the same to the solver's
+    //  own tolerance (1e-9 in I, 1e-12 in a_w), not bit for bit.  Taken only
+    //  on the plain closed path (no solids, no exchanger, no atmosphere) and
+    //  only when the seed carries every master of this state; refused
+    //  otherwise, and a seeded pass that does not converge is repeated cold.
+    const std::vector<double> xCold = x;
+    const double              ICold = I, mHCold = m_H;
+    bool seeded = false;
+    if (in.seed && !doExchange && in.equilibrate.empty() && in.atmosphere.empty()
+        && std::isfinite(in.seed->I) && in.seed->I > 0.0
+        && std::isfinite(in.seed->aw) && in.seed->aw > 0.0)
+    {
+        std::vector<double> xs = x;
+        bool whole = true;
+        for (std::size_t j = 0; j < n && whole; ++j)
+        {
+            if (!(mtot[j] > 0.0)) continue;            // empty master: its own seed
+            const SpeciesRow* r = in.seed->find(mast[j]);
+            if (r && r->isMaster && std::isfinite(r->molality) && r->molality > 0.0)
+                xs[j] = std::log(r->molality);
+            else whole = false;
+        }
+        const SpeciesRow* rH = in.seed->find("H");
+        if (solveH && !(rH && std::isfinite(rH->molality) && rH->molality > 0.0))
+            whole = false;
+        if (whole)
+        {
+            x = xs;
+            if (solveH) { x[iH] = std::log(rH->molality); m_H = rH->molality; }
+            I = in.seed->I;
+            for (auto& a : act)
+                if (const SpeciesRow* r = in.seed->find(a.species()))
+                    if (!r->isMaster && std::isfinite(r->molality)) a.m = r->molality;
+            seeded = true;
+        }
+    }
     double mSpeciesSum = 0.0;
     double aw = 1.0;                            // a_w iterated with I (phi = 1)
+    if (seeded) aw = in.seed->aw;
     const int maxGamma = 60, maxNewton = 50;
 
     // ---- the aqueous activity FREEZE (one evaluate() per gamma pass) ----------
@@ -1645,7 +1737,12 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
                 st.molality.push_back(a.m);
                 st.charge.push_back(a.z());
             }
-        return activity_->evaluate(st, T);
+        if (!specStats.on) return activity_->evaluate(st, T);
+        const double t = SpecStats::now();
+        ActivityResult r = activity_->evaluate(st, T);
+        specStats.tActivity += SpecStats::now() - t;
+        ++specStats.evals;
+        return r;
     };
     // gamma of a NAMED species from a frozen result: prefer the per-ion accessor
     // (Pitzer); fall back to the charge-only one (Davies leaves gammaNamed null,
@@ -2066,7 +2163,24 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
     //  numerics had struggled.  They did not: there is nothing to solve, and
     //  saying so is the honest diagnosis.  This does NOT invent a solvent
     //  floor: no seed, no material, nothing added to any balance.
-    if (!solvePass({}))
+    bool freeWaterOk = false;
+    if (seeded)
+    {
+        try { freeWaterOk = solvePass({}); }
+        catch (const std::exception&) { freeWaterOk = false; }
+        if (!freeWaterOk || !std::isfinite(I))
+        {
+            //  the seed led nowhere: start again as an unseeded call does
+            x = xCold; I = ICold; m_H = mHCold; aw = 1.0; mSpeciesSum = 0.0;
+            for (auto& a : act) { a.m = 0.0; a.gamma = 1.0; }
+            out.newtonIters = 0;
+            seeded = false;
+            freeWaterOk = solvePass({});
+        }
+    }
+    else freeWaterOk = solvePass({});
+    const double tStat2 = specStats.on ? SpecStats::now() : 0.0;
+    if (!freeWaterOk)
     {
         if (!std::isfinite(I))
             throw std::runtime_error("speciation: this stream has no aqueous "
@@ -2598,6 +2712,16 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
                 && verbosity >= 1)
                 std::cout << "  [advisory] " << msg << "\n";
         }
+    }
+    if (specStats.on)
+    {
+        ++specStats.calls;
+        if (seeded) ++specStats.seeded;
+        specStats.gamma  += out.gammaIters;
+        specStats.newton += out.newtonIters;
+        specStats.tSetup += tStat1 - tStat0;
+        specStats.tSolve += tStat2 - tStat1;
+        specStats.tTail  += SpecStats::now() - tStat2;
     }
     return out;
 }

@@ -97,6 +97,8 @@ public:
         rho_ = rho;
         v_w_ = v_w;
         bound_ = true;
+        last_[0] = Last{};      // a new binding: nothing remembered
+        last_[1] = Last{};
     }
     const std::string& activityModelName() const { return model_; }
     scalar waterMolarVolume() const { return v_w_; }
@@ -113,11 +115,20 @@ public:
                               const std::vector<scalar>& cp,
                               const std::vector<scalar>&, scalar T) const override
     {
-        return pressure(cm, T) - pressure(cp, T);
+        return pressure(cm, T, 0) - pressure(cp, T, 1);
     }
 
     //  pi of the solution whose solute concentrations are c [kmol/m3].
-    scalar pressure(const std::vector<scalar>& c, scalar T) const
+    //
+    //  `slot` names WHICH solution of the caller this is (0 the wall, 1 the
+    //  permeate): each keeps its last speciation (C695).  The same
+    //  composition asked again is answered from it (the flux Newton
+    //  re-evaluates its converged point); a different one is solved with the
+    //  last answer as the solver's warm start, because a march moves the
+    //  wall a little from one node to the next and the Newton's trial fluxes
+    //  less still.  The speciation is the same equations to the same
+    //  tolerance either way (SpeciationInput::seed).
+    scalar pressure(const std::vector<scalar>& c, scalar T, int slot = 0) const
     {
         if (!bound_)
             throw std::runtime_error("osmotic model package: not bound to a unit");
@@ -142,8 +153,16 @@ public:
                     any = true;
                 }
         if (!any) return 0.0;
-        const auto res = spec_->solve(in, 0);
-        return -8.314462618 * T * std::log(res.aw) / v_w_;   // Pa
+        Last& last = last_[slot == 1 ? 1 : 0];
+        if (last.has && last.T == T && last.c == c) return last.pi;
+        if (last.has) in.seed = &last.res;
+        auto res = spec_->solve(in, 0);
+        last.pi  = -8.314462618 * T * std::log(res.aw) / v_w_;   // Pa
+        last.res = std::move(res);
+        last.c   = c;
+        last.T   = T;
+        last.has = true;
+        return last.pi;
     }
 
 private:
@@ -154,6 +173,15 @@ private:
     std::string model_;
     scalar rho_ = 1000.0, v_w_ = 1.8e-5;
     bool bound_ = false;
+    //  the last speciation of each slot: the next call's memo and warm start
+    struct Last
+    {
+        bool has = false;
+        scalar T = 0.0, pi = 0.0;
+        std::vector<scalar> c;
+        electrolyte::SpeciationResult res;
+    };
+    mutable Last last_[2];
 };
 
 } // namespace Choupo

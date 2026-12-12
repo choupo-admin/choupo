@@ -144,6 +144,7 @@ Description
 #include <array>
 #include <map>
 #include <memory>
+#include <set>
 #include <string>
 #include <vector>
 
@@ -289,6 +290,8 @@ struct ExchangeSpec
 
 // ---- problem / result -------------------------------------------------------
 
+struct SpeciationResult;
+
 struct SpeciationInput
 {
     std::map<SpeciesId, double> totals;     // master species -> total molality [mol/kg w]
@@ -348,6 +351,16 @@ struct SpeciationInput
     // !exchange.empty().  The result is the LIMITING (fully-equilibrated)
     // effluent, NOT a bed in service (see the honesty banner in Exchange.cpp).
     ExchangeSpec exchange;
+
+    //  WARM START (C695): a previous answer of a NEIGHBOURING state (the last
+    //  node of a march, the last trial at the same node), or null.  The
+    //  iterate starts from its free molalities, I and a_w instead of from the
+    //  totals; equations and tolerances are the same, so the answer agrees
+    //  with the unseeded one to the solver's tolerance, not bit for bit.
+    //  Null (the default) = the unseeded path, byte-identical.  Not owned;
+    //  must outlive the call.  Ignored with solids, an exchanger or an
+    //  atmosphere, and when it does not carry every master of this state.
+    const SpeciationResult* seed = nullptr;
 };
 
 struct SpeciesRow
@@ -567,6 +580,8 @@ private:
     bool                            restricted_ = false;   // D-R1 declared scope
     std::string                     restrictionReason_;    // the declared why
     mutable std::map<std::string, double> masterCharge_;  // ions.dat cache (lazy)
+    //  ion sets whose PitzerHMW single-salt self-check already passed (C695)
+    mutable std::set<std::set<std::string>> pitzerVerified_;
     std::shared_ptr<AqueousActivity> activity_;  // per-ion aqueous gamma model
     std::string                     activityName_;  // its registered name (announce)
 };
