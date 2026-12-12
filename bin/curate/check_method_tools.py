@@ -284,6 +284,14 @@ def main():
     if len(set(shelves)) != len(shelves):
         fails.append("METHOD_DISCIPLINES repeats a shelf -- the home would "
                      "list its tools twice")
+    #  C674 S3: the catalogue's shelves are the tree's branches: every live tool
+    #  on exactly one shelf of the artefact, none on two.
+    on_shelf = [i for sh in (live.get("shelves") or []) for i in sh.get("tools", [])]
+    for tid in sorted(live_tools):
+        n = on_shelf.count(tid)
+        if n != 1:
+            fails.append(f"live tool '{tid}' is on {n} shelves of the curricular tree "
+                         "(`shelves` in the artefact) -- the catalogue lists each tool once")
     home = ROOT / "gui" / "src" / "ui" / "methods" / "EduToolsHome.tsx"
     if not home.exists():
         fails.append("gui/src/ui/methods/EduToolsHome.tsx is missing -- the "
@@ -291,8 +299,9 @@ def main():
     else:
         h = home.read_text()
         for needle, why in (
-                ("METHOD_DISCIPLINES.map(", "draw its shelves from METHOD_DISCIPLINES"),
-                ('m.discipline === d', "put each tool on the shelf of its discipline"),
+                #  C674 S2: the home is arranged by the curricular tree, not by discipline.
+                ("treeIndex()", "draw its branches from the curricular tree"),
+                ("nodeView(", "draw a node's children from the tree's one-level view"),
                 ('m.status === "live"', "list live tools only"),
                 ("data-method-home-search", "carry the search field (the Find, first on the page)"),
                 ("searchEduTools(", "filter through the Find's own matcher (one index, not two)"),
