@@ -25449,6 +25449,8 @@ defect — look for what else went with it.
 
 > **C669. ENGINE: A TURBINE WITH A SPECIFIED OUTLET PRESSURE, AND A CONDENSING RANKINE CASE (2026-12-12).**  Found by the independent review of the Thermodynamics family design (C668): Turbine.cpp:81-82 reads only W_shaft and eta, so a condenser pressure cannot be typed.  P_out as the alternative spec, refused by name when both are given; rankine05_condensing_cycle shipped with a steam-table hand anchor.  Main's lane.  Status: BACKLOG.tsv.
 
+> **C670. DATA: THE IDEAL-GAS CP OF N2 (AND O2) FALLS INSIDE ITS OWN 250-1500 K WINDOW (2026-12-12).**  Found while building C667.  data/standards/components/N2.dat:48-55, a cubic with 'primary re-citation pending': 33.28 J/(mol K) at 1200 K, 31.68 at 1500 K, falling where the real Cp rises.  Re-read the primary, correct or close the window, check the cases above 1200 K.  Main's lane (data).  Status: BACKLOG.tsv.
+
 > **C656. EDUTOOL: WHERE LOGIC REACHES, NO HAMMER IS NEEDED (2026-12-08).**  Vítor, relayed by Gates 16:31: an introductory page on how far logic (balances, second law, phase rule, the proofs of nine) plus an assumed efficiency and correlations take a prediction (about +/-20 %) and where the band breaks.  Owner: EduTools.  Status: BACKLOG.tsv.
 
 > **C657. PLOTS: THE CHECKS PANEL AND EXERGY DESTROYED PER UNIT (2026-12-08).**  Vítor, on the acetonePlant first-law plot.  After the common verdict contract.  Status: BACKLOG.tsv.
