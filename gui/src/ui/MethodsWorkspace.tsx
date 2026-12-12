@@ -469,6 +469,9 @@ const ReactorBalancesTool = lazy(() =>
 const DryingBalanceTool = lazy(() =>
   import("./methods/DryingBalanceTool.js")
     .then((m) => ({ default: m.DryingBalanceTool })));
+const ThermodynamicSystemTool = lazy(() =>
+  import("./methods/ThermodynamicSystemTool.js")
+    .then((m) => ({ default: m.ThermodynamicSystemTool })));
 const WhichTowelTool = lazy(() =>
   import("./methods/WhichTowelTool.js")
     .then((m) => ({ default: m.WhichTowelTool })));
@@ -740,6 +743,7 @@ export function MethodsWorkspace() {
               : tool === "heat-between-two-streams" ? <HeatBetweenTwoStreamsTool />
               : tool === "flow-in-a-line" ? <FlowInALineTool />
               : tool === "reactor-balances" ? <ReactorBalancesTool />
+              : tool === "thermodynamic-system" ? <ThermodynamicSystemTool />
               : tool === "which-towel-dries-first" ? <WhichTowelTool />
               : tool === "why-did-it-not-dry" ? <WhyDidItNotDryTool />
               : tool === "calculated-to-bought" ? <CalculatedToBoughtTool />
