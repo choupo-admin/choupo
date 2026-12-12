@@ -381,6 +381,93 @@ SpeciationSolver::SpeciationSolver(const std::string& activityModel)
                                        r.species, r.masters, r.z, reactions_);
             reactions_.push_back(std::move(r));
         }
+        //  ONE ASSOCIATION, ONE HOME (C697).  A virial parameter set fitted
+        //  on complete dissociation holds a cation-anion pair's association in
+        //  its coefficients (Harvie, Moller & Weare 1984 treat CaSO4, MgSO4,
+        //  Na2SO4, K2SO4 so; their only complexes are HSO4-, MgOH+, CaCO3(aq)
+        //  and MgCO3(aq)).  The curated network also holds CaSO4(aq), NaSO4-,
+        //  ... from an ion-pairing database, and activating both counts the
+        //  association twice: gypsum on a seawater evaporation path appeared
+        //  at 0.907 of the water removed instead of 0.721.  So a complex made
+        //  of exactly the two members of a pair the set has a record for is
+        //  activated only when that record names it (`complexes ( ... );`).
+        //  A member may itself be a network species (Ca + HSO4 -> CaHSO4+ is
+        //  written on the masters Ca, H, SO4).  A model with no pair records
+        //  (Davies) answers "no record" to every question: nothing changes.
+        {
+            auto positiveSet = [](const SpeciationReaction& r,
+                                  std::set<std::string>& out)
+            {
+                for (const auto& [ion, nu] : r.masters)
+                {
+                    if (nu <= 0.0) return false;
+                    out.insert(ion);
+                }
+                return !out.empty();
+            };
+            //  The units a pair's member can be: a master, or a network
+            //  species written on positive masters only.
+            std::map<std::string, std::set<std::string>> unitOf;
+            for (const auto& r : reactions_)
+            {
+                std::set<std::string> s;
+                if (positiveSet(r, s)) unitOf[r.species] = s;
+            }
+            std::vector<SpeciationReaction> kept;
+            std::set<std::string> undeclared;
+            for (auto& r : reactions_)
+            {
+                std::set<std::string> S;
+                if (!positiveSet(r, S)) { kept.push_back(std::move(r)); continue; }
+                std::vector<std::pair<std::string, std::set<std::string>>> units;
+                for (const auto& m : S) units.push_back({m, {m}});
+                for (const auto& [name, set] : unitOf)
+                    if (name != r.species && set.size() < S.size()
+                        && std::includes(S.begin(), S.end(),
+                                         set.begin(), set.end()))
+                        units.push_back({name, set});
+                bool met = false, named = false, legacy = false;
+                std::string by;
+                for (const auto& u : units)
+                    for (const auto& v : units)
+                    {
+                        if (u.first == v.first) continue;
+                        std::set<std::string> uni = u.second;
+                        uni.insert(v.second.begin(), v.second.end());
+                        if (uni != S
+                            || uni.size() != u.second.size() + v.second.size())
+                            continue;
+                        const auto pc =
+                            activity_->pairComplexes(u.first, v.first);
+                        if (!pc.hasRecord) continue;
+                        const std::string pairName = u.first + "-" + v.first;
+                        if (!pc.declared)
+                        {
+                            legacy = true;
+                            undeclared.insert(pairName);
+                            continue;
+                        }
+                        met = true;
+                        if (by.empty()) by = pairName;
+                        if (std::find(pc.complexes.begin(), pc.complexes.end(),
+                                      r.species) != pc.complexes.end())
+                            named = true;
+                    }
+                if (met && !named && !legacy)
+                {
+                    VirialCarried vc;
+                    vc.record  = r.record;
+                    vc.species = r.species;
+                    vc.pair    = by;
+                    vc.masters.assign(S.begin(), S.end());
+                    virialCarried_.push_back(std::move(vc));
+                    continue;
+                }
+                kept.push_back(std::move(r));
+            }
+            reactions_ = std::move(kept);
+            undeclaredPairs_.assign(undeclared.begin(), undeclared.end());
+        }
         // Gas dissolution (Henry) constants for the OPEN-system option
         // (absence-tolerant -- a closed-only catalogue is complete without
         // it).  The retired sidecar's `gases` section died with it; the
@@ -1158,6 +1245,33 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
                   << " admitted record(s), the reachable curated closure is"
                      " deliberately NOT used.\n  [chemistry]   reason: "
                   << restrictionReason_ << "\n";
+    //  C697: say which reachable complexes stay off because the parameter
+    //  set already holds their association, and which pair records could not
+    //  answer the question.
+    if (verbosity >= 2 && in.announceClosure)
+    {
+        std::string off;
+        for (const auto& vc : virialCarried_)
+        {
+            bool here = true;
+            for (const auto& m : vc.masters)
+                if (m != "H" && masterIndex(m) < 0) { here = false; break; }
+            if (here)
+                off += (off.empty() ? "" : ", ") + vc.species
+                     + " (" + vc.pair + ")";
+        }
+        if (!off.empty())
+            std::cout << "  [chemistry] not activated, the association is"
+                         " in the " << activityName_ << " pair coefficients"
+                         " (the pair record names the complexes its fit"
+                         " assumed): " << off << "\n";
+        for (const auto& p : undeclaredPairs_)
+            std::cout << "  [chemistry] pair record " << p << " declares no"
+                         " `complexes ( ... );` -- the network's complexes of"
+                         " this pair stay active beside its coefficients"
+                         " (the association may be counted twice); add the"
+                         " declaration or re-import the record.\n";
+    }
     if (verbosity >= 2 && in.announceClosure && !trace.empty())
     {
         std::size_t on = 0;
@@ -2945,6 +3059,18 @@ void SpeciationSolver::applyNetworkScope(const DictPtr& speciationBlock)
                 found = true;
                 break;
             }
+        if (!found)
+            for (const auto& vc : virialCarried_)
+                if (vc.record == name)
+                    throw std::runtime_error("speciation: networkScope"
+                        " restricted admits '" + name + "' but the "
+                        + activityName_ + " parameter set carries that"
+                        " association in the coefficients of its " + vc.pair
+                        + " pair record, which does not name " + vc.species
+                        + " among the complexes it was fitted with.  Admitting"
+                        " it would count the association twice -- drop it"
+                        " from `network ( ... )`, or use a pair record whose"
+                        " `complexes ( ... );` names it.");
         if (!found)
         {
             std::string have;

@@ -357,6 +357,15 @@ inline DictPtr bridgePitzerPair(const DictPtr& r)
     // for every standards record.
     if (r->found("tCorrelationForm"))
         os << "tCorrelationForm " << r->lookupWord("tCorrelationForm") << "; ";
+    //  C697: the complexes this pair's coefficients were fitted WITH (top
+    //  level of the record, beside `model`).  Carried across so the
+    //  speciation network can read the declaration; absent = undeclared.
+    if (r->found("complexes"))
+    {
+        os << "complexes ( ";
+        for (const auto& c : r->lookupWordList("complexes")) os << c << " ";
+        os << "); ";
+    }
     appendDeclaredTemperatureSpan(os, r);
     return Dictionary::fromString(os.str());
 }

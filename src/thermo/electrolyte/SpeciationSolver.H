@@ -577,6 +577,18 @@ private:
     std::vector<SpeciationReaction> reactions_;
     std::vector<MineralEntry>       minerals_;
     std::vector<GasEntry>           gases_;     // optional `gases` section
+    //  C697: network records NOT activated because the activity model's
+    //  parameter set carries that association in its virial coefficients
+    //  (record stem, species, masters, the pair record that says so).
+    struct VirialCarried
+    {
+        std::string record, species, pair;
+        std::vector<std::string> masters;
+    };
+    std::vector<VirialCarried>      virialCarried_;
+    //  Pair records with no `complexes` declaration that a network complex
+    //  meets (legacy copies): left active, announced.
+    std::vector<std::string>        undeclaredPairs_;
     bool                            restricted_ = false;   // D-R1 declared scope
     std::string                     restrictionReason_;    // the declared why
     mutable std::map<std::string, double> masterCharge_;  // ions.dat cache (lazy)

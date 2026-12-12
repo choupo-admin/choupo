@@ -16,6 +16,13 @@ model pitzer;
 
 pair { cation H; anion SO4; }
 
+//  The complexes these coefficients were fitted WITH.  HSO4- is a species of
+//  the model (Harvie, Moller & Weare 1984, section III and Table 4: "the
+//  observed solution behavior cannot be conveniently represented ... unless ion
+//  complex species are assumed in the model (e.g., HSO4-...)"); the H-SO4
+//  coefficients describe the free ions beside it.
+complexes ( HSO4 );
+
 parameters
 {
     beta0 0.0298;

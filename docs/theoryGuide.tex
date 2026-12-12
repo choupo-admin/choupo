@@ -10654,6 +10654,71 @@ $a_w=0.981$ against the measured $0.980$--$0.981$.  Before this, Choupo
 of the Davies model only, never a silent default under Pitzer.
 \end{keyidea}
 
+\subsection{Which complexes a parameter set carries}\label{sec:pitzer-set-complexes}
+
+A strong attraction between two ions can be written in two ways, and a model
+must choose one.  The ion-pairing way adds a species, $\text{CaSO}_4(\text{aq})$
+with a formation constant, and gives the free ions a simple activity
+coefficient.  The virial way keeps the salt fully dissociated and lets the
+second virial coefficient take the attraction: for a 2--2 sulfate that is the
+large negative $\beta^{(2)}$ inside the $B_{ca}$ of Eq.~\eqref{eq:hmw-cation}.  Harvie, M\o ller and
+Weare~\cite{HMW1984} chose the virial way for every pair of their system
+except where the data refused it: their only complexes are
+$\text{HSO}_4^-$, $\text{MgOH}^+$, $\text{CaCO}_3(\text{aq})$ and
+$\text{MgCO}_3(\text{aq})$ (their Table~4); they tested
+$\text{CaHCO}_3^+$ and $\text{CaOH}^+$ and left both out.  Their coefficients
+for Ca--SO$_4$, Mg--SO$_4$, Na--SO$_4$ and K--SO$_4$ are therefore the
+coefficients of a model \emph{without} those ion pairs, and using them beside
+the ion pairs counts the same attraction twice.
+
+The speciation network of Section~\ref{ch:speciation} comes from an
+ion-pairing database and holds those pairs.  So each Pitzer pair record
+declares the complexes its fit assumed,
+\begin{verbatim}
+    pair { cation Ca; anion SO4; }    complexes ( );          // none
+    pair { cation H;  anion SO4; }    complexes ( HSO4 );
+    pair { cation Ba; anion SO4; }    complexes ( BaSO4aq );
+\end{verbatim}
+and on \texttt{pitzerHMW} a complex made of exactly the two members of a pair
+that has a record is activated only if that record names it.  A member may be
+a species of the network ($\text{Ca}^{2+}+\text{HSO}_4^-$ makes
+$\text{CaHSO}_4^+$).  The run prints the complexes left out and the pair
+record that decided it.  A complex of two ions with no pair record
+($\text{MgOH}^+$, $\text{CaCO}_3(\text{aq})$, a metal with an organic ligand)
+is not touched, and neither is the Davies model, which has no pair records
+and needs every ion pair of the network.  A pair record written before the
+key existed is left as it was, and the run says so.
+
+Barium is the one sulfate that keeps its ion pair.  Monnin's model for
+barite (Chem.\ Geol.\ 153 (1999) 187--209) sets the Ba--SO$_4$ coefficients
+to zero and puts all of the association in $\text{BaSO}_4(\text{aq})$
+(his Eq.~15); the barite constant of that paper is fitted with it, so the
+record names the pair.  For strontium the same paper carries neither
+coefficients nor a pair and recommends no value of the constant; the
+catalogue's Sr--SO$_4$ coefficients are the Ca--SO$_4$ ones of a complete
+dissociation model, so $\text{SrSO}_4(\text{aq})$ is not activated.
+
+What it is worth, on gypsum at 25\,\textdegree C (\texttt{pitzerHMW},
+mol of CaSO$_4$ per kg of water):
+\begin{center}
+\begin{tabular}{lccccccc}
+\toprule
+NaCl, mol/kg & 0 & 0.5 & 1 & 2 & 3 & 4 & 6\\
+\midrule
+pair and coefficients together & 0.0204 & 0.0520 & 0.0701 & 0.0921 & 0.1029 & 0.1074 & 0.1084\\
+coefficients alone             & 0.0165 & 0.0381 & 0.0483 & 0.0585 & 0.0609 & 0.0589 & 0.0495\\
+\bottomrule
+\end{tabular}
+\end{center}
+The measured solubility in pure water is about $0.015$\,mol/kg and the
+measured curve in NaCl passes through a maximum near 3\,mol/kg and falls
+again (the points plotted in Figs.~A9 and A10 of Appelo, Appl.\ Geochem.\ 55
+(2015) 62--71, the source of the Ca--SO$_4$ coefficients); with the pair
+counted twice the curve never turns.  The $8\,\%$ left in pure water has a
+known cause that is not yet removed: the catalogue's gypsum constant
+($\log K=-4.55$) belongs to the ion-pairing database, while the constant
+fitted together with these coefficients is $-4.60$ (Table~2 of the same paper).
+
 \subsection{Borate in the HMW model: Felmy and Weare (1986)}\label{sec:hmw-borate}
 
 Boron is the reason a seawater desalination plant has a pH problem: boric

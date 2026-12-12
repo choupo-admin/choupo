@@ -22,7 +22,7 @@ propertyManifest
     {
         "components/water.dat"  "fd30a5f6ea814eca35b2371056809686673359b371cb9bc428755012f1d18dea";
         "parameters/Henry/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
-        "parameters/Pitzer/pairs/H-Cl.dat"  "0ffb7b1f76cd201d5e1fa56dee83074e259939f6826ce1e3362f1b2d23d94c1a";
+        "parameters/Pitzer/pairs/H-Cl.dat"  "55039d36e5770424a555cef5e88092d502116f6a4798d183bc51ffc2888fd6c8";
         "parameters/Pitzer/pairs/K-Br.dat"  "d7cb63528a0d46bfdcbdc12a2998e6f7a8e6f14d3a947a585a0a1e21e48ef299";
         "parameters/Pitzer/pairs/K-Cl.dat"  "4696a746786cc92ad3e17f73dbaa15cd449fda231647eba68c3123f560408018";
         "parameters/Pitzer/pairs/Li-Cl.dat"  "739e823967f104ac1f0c38a7ba430148b8e95ebe8eefac3321ab3c3b34be4940";

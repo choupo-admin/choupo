@@ -16,6 +16,8 @@ Companion to the brief (`docs/ai/brief.md`). Two ways to meet an electrolyte: a 
 
 Each Pitzer pair record has a temperature window; outside it EVERY route prints one advisory: the number is not quoted as measured.
 
+Complexes on `PitzerHMW` (Theory Guide `sec:pitzer-set-complexes`): each Pitzer pair record declares the complexes its coefficients were fitted with (`complexes ( );` = complete dissociation, `complexes ( HSO4 );`, `complexes ( BaSO4aq );`). A network complex made of exactly the two members of a pair that has a record is activated only if the record names it, so `CaSO4aq`, `MgSO4aq`, `NaSO4`, `KSO4`, `SrSO4aq`, `CaHCO3`, `MgHCO3`, `NaHCO3aq` are NOT species on `PitzerHMW` (their association is in the coefficients; the run prints the list) and remain species on `davies`. Do not ask for them in `diagSpecies` or in a restricted `network ( ... )` on `PitzerHMW`: both are refused by name. A pair record without the key is left as before and announced.
+
 ## 2. A salt in a flowsheet: the thermo dictionary
 
 Verbatim from `tutorials/steady/evaporation/evaporator06_nacl_pitzer`, `constant/thermoPhysPropDict`:

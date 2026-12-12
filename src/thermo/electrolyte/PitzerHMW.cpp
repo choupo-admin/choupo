@@ -1025,6 +1025,18 @@ bool PitzerHMW::ScopedMixingOverride::active()
 // present ion set.  Printed ONCE per solve at verbosity >= 3.  Pure read of the
 // SAME catalogue the gammas use (case-local overlay honoured), so what is printed
 // is exactly what is in play -- nothing is recomputed or approximated.
+AqueousActivity::PairComplexes PitzerHMW::pairComplexes(
+    const std::string& cation, const std::string& anion) const
+{
+    PairComplexes pc;
+    DictPtr d = findPitzerPair(cation, anion);
+    if (!d) return pc;
+    pc.hasRecord = true;
+    pc.declared  = d->found("complexes");
+    if (pc.declared) pc.complexes = d->lookupWordList("complexes");
+    return pc;
+}
+
 void PitzerHMW::announceParameters(const IonState& st, std::ostream& os) const
 {
     std::vector<std::string> cats, ans, neus;

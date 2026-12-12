@@ -19,6 +19,10 @@ model pitzer;
 
 pair { cation Ba; anion SO4; }
 
+//  The complexes these (zero) coefficients go WITH: the neutral ion pair
+//  BaSO4(aq) of Monnin (1999), Eq. (15) -- chemistry/BaSO4aq-formation.dat.
+complexes ( BaSO4aq );
+
 parameters
 {
     beta0 0.0;

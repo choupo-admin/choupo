@@ -229,6 +229,27 @@ public:
     virtual void announceParameters(const IonState& /*st*/,
                                     std::ostream& /*os*/) const {}
 
+    // WHICH COMPLEXES A PAIR'S PARAMETERS WERE FITTED WITH (C697).  A virial
+    // set regressed on complete dissociation carries a cation-anion pair's
+    // association INSIDE its coefficients (the beta2 of a 2-2 sulfate is that
+    // association); activating the network's ion pair for the same two ions
+    // beside it counts the association twice.  The pair's own record says
+    // which complexes its fit assumed (`complexes ( HSO4 );`, or the empty
+    // list for complete dissociation), and the speciation network activates
+    // only those.  `hasRecord` false: the set holds nothing for this pair, so
+    // nothing can be counted twice.  `declared` false: a record written
+    // before the key existed -- the network is left as it was and the solver
+    // says so.  Default: a charge-only model (Davies) has no pair records.
+    struct PairComplexes
+    {
+        bool hasRecord = false;
+        bool declared  = false;
+        std::vector<std::string> complexes;
+    };
+    virtual PairComplexes pairComplexes(const std::string& /*cation*/,
+                                        const std::string& /*anion*/) const
+    { return {}; }
+
     // ---- explicit factory (the settled Choupo pattern; NO auto-registration) -
     using Factory = std::function<std::unique_ptr<AqueousActivity>()>;
 
