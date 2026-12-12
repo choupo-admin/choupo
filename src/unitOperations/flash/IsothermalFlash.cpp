@@ -2879,6 +2879,193 @@ IsothermalFlash::solveSearch(const FlashInput&    in,
     int    outerIt      = 0;
     scalar compDelta    = 0.0;
 
+    //  C669: THE VERDICT IS THE EQUILIBRIUM RESIDUAL, NOT THE STEP.
+    //
+    //  The loop below is a fixed-point iteration x -> g(x) (K refresh, then
+    //  Rachford-Rice).  It used to stop on |x_next - x|2 < compositionTol.
+    //  A step is the residual of the ITERATION, not of the equations: with
+    //  a contraction rate lambda the distance to the fixed point is
+    //  |dx| * lambda/(1 - lambda), and near a critical point lambda -> 1;
+    //  Wegstein's bounded q shortens the step further.  Measured 2026-12-12
+    //  (methane + ethane, Peng-Robinson, kij = 0, 295 K, 53 bar, z_CH4 =
+    //  0.15): V/F 0.730568 published "converged after 6 composition
+    //  iterations (|dx|2 = 6.2e-07)" against 0.794556 where the fugacities
+    //  are equal.
+    //
+    //  So the small step (or a spent share of the budget) only ASKS the
+    //  question.  The answer is read at the state that would be published
+    //  -- (x_subst, y_new, V): it closes the material balance and has
+    //  y_i/x_i = K_i by construction -- as
+    //      r = max_i | ln K_i(x, y) - ln(y_i/x_i) |  =  max_i |d ln f_i|,
+    //  and the loop is converged when r < fugacityTol.  When r is not met,
+    //  the loop is finished by NEWTON ON ln K (solver::newtonND on
+    //  F(u) = u - ln K(x(u), y(u)), x(u), y(u) from Rachford-Rice at
+    //  K = exp u; differenced Jacobian), tried once; when that is not
+    //  accepted the substitution goes on, and an exhausted budget is an
+    //  UNCONVERGED flash, by name.
+    bool   eqMet        = false;
+    bool   newtonTried  = false;
+    scalar eqResidual   = std::numeric_limits<scalar>::infinity();
+    scalar eqResidualAtFirstAsk = -1.0;
+    int    newtonIters  = 0;
+    std::string newtonWhy;
+    constexpr int stallPass = 30;   // passes before Newton is asked anyway
+    //  THE RESOLUTION OF THE K FUNCTION (CLAUDE.md rule 4g: a number is
+    //  judged against its own uncertainty).  A package whose K carries
+    //  numerical noise (a density root or a differenced ln phi resolved to
+    //  ~1e-7: PC-SAFT on flash20) cannot show a residual below that noise,
+    //  by substitution or by Newton.  When the Newton stops ABOVE fugacityTol
+    //  but inside `resolutionBand` times it, its best state is published as
+    //  converged WITH a named warning carrying the residual reached; above
+    //  the band the flash is unconverged.  Never silent.
+    constexpr scalar resolutionBand = 100.0;
+    bool   newtonStateValid  = false;
+    bool   resolutionLimited = false;
+
+    //  ---- C669: the equilibrium residual and the root of g(V) to round-off ---
+    //
+    //  lnKResidual: max_i |ln Kmodel_i - ln Kstate_i| over the components the
+    //  feed carries.  With Kstate_i = y_i/x_i of a state and Kmodel = K(x, y)
+    //  the package's own K at that state, this is max_i |ln f_i^L - ln f_i^V|:
+    //  the equations the flash claims to solve, read through the ONE door every
+    //  K goes through (phi-phi and gamma-phi alike).  A component nonvolatile in
+    //  both (K = 0, 0) contributes nothing; one that is nonvolatile in only one
+    //  of them is an infinite residual.
+    auto lnKResidual = [](const sVector& z, const sVector& Kstate,
+                              const sVector& Kmodel) -> scalar
+    {
+        scalar r = 0.0;
+        for (std::size_t i = 0; i < z.size(); ++i)
+        {
+            if (z[i] == 0.0) continue;
+            const scalar a = Kstate[i], b = Kmodel[i];
+            if (a == 0.0 && b == 0.0) continue;
+            if (!(a > 0.0) || !(b > 0.0) || !std::isfinite(a) || !std::isfinite(b))
+                return std::numeric_limits<scalar>::infinity();
+            r = std::max(r, std::abs(std::log(b) - std::log(a)));
+        }
+        return r;
+    };
+
+    //  rrRoot: the root of the Rachford-Rice g(V), bracketed Newton to round-off,
+    //  on the NEGATIVE-FLASH window (Whitson & Michelsen 1989)
+    //      1/(1 - Kmax) < V < 1/(1 - Kmin),
+    //  where every x_i = z_i/(1 + V (K_i - 1)) is positive and g falls
+    //  monotonically from +inf to -inf.  The Newton on ln K differences its
+    //  residual, so the inner root must be a SMOOTH function of K: the outer
+    //  loop's `tolerance` on |g| is not, and neither is a root confined to
+    //  [0,1] at a feed that sits on its bubble or dew point (cavett01's
+    //  saturated recycle liquids: a differenced probe moved g(0) from +3e-9 to
+    //  -3e-9 and the residual had no value).  The caller accepts a final state
+    //  only with 0 < V < 1.  false when no window exists (all K on one side of
+    //  1) or g is not finite.
+    auto rrRoot = [](const sVector& z, const sVector& K, scalar& V) -> bool
+    {
+        scalar Kmax = 0.0, Kmin = std::numeric_limits<scalar>::infinity();
+        for (std::size_t i = 0; i < z.size(); ++i)
+        {
+            if (z[i] == 0.0) continue;
+            Kmax = std::max(Kmax, K[i]);
+            Kmin = std::min(Kmin, K[i]);
+        }
+        if (!(Kmax > 1.0) || !(Kmin < 1.0) || !std::isfinite(Kmax)) return false;
+        const scalar a = 1.0 / (1.0 - Kmax), b = 1.0 / (1.0 - Kmin);
+        scalar lo = a + 1.0e-12 * (b - a), hi = b - 1.0e-12 * (b - a);
+        if (!(RR(z, K, lo) > 0.0) || !(RR(z, K, hi) < 0.0)) return false;
+        if (!(V > lo && V < hi)) V = 0.5 * (std::max(lo, 0.0) + std::min(hi, 1.0));
+        for (int it = 0; it < 200; ++it)
+        {
+            const scalar g = RR(z, K, V);
+            if (!std::isfinite(g)) return false;
+            (g > 0.0 ? lo : hi) = V;
+            const scalar dg = dRR_dV(z, K, V);
+            scalar Vn = (dg < 0.0) ? V - g / dg : 0.5 * (lo + hi);
+            if (!(Vn > lo && Vn < hi)) Vn = 0.5 * (lo + hi);
+            const bool done = std::abs(Vn - V) <= 4.0e-16 * std::max(1.0, std::abs(V));
+            V = Vn;
+            if (done) break;
+        }
+        return std::isfinite(V);
+    };
+
+    auto newtonOnLnK = [&](const sVector& Kstart, scalar Vstart,
+                           sVector& Kout, scalar& Vout,
+                           sVector& xo, sVector& yo, scalar& resOut) -> bool
+    {
+        std::vector<std::size_t> act;
+        for (std::size_t i = 0; i < n; ++i)
+            if (in.z[i] > 0.0 && Kstart[i] > 0.0 && std::isfinite(Kstart[i]))
+                act.push_back(i);
+        if (act.empty()) { newtonWhy = "no volatile component"; return false; }
+        sVector Kw = Kstart;
+        scalar  Vw = Vstart;
+        auto state = [&](const sVector& u, scalar& V, sVector& xs, sVector& ys) -> bool
+        {
+            for (std::size_t k = 0; k < act.size(); ++k)
+            {
+                Kw[act[k]] = std::exp(u[k]);
+                if (!std::isfinite(Kw[act[k]])) return false;
+            }
+            V = Vw;
+            if (!rrRoot(in.z, Kw, V)) return false;
+            xs.assign(n, 0.0); ys.assign(n, 0.0);
+            for (std::size_t i = 0; i < n; ++i)
+            {
+                if (in.z[i] == 0.0) continue;
+                xs[i] = in.z[i] / (1.0 + V * (Kw[i] - 1.0));
+                ys[i] = Kw[i] * xs[i];
+            }
+            return true;
+        };
+        const scalar nan = std::numeric_limits<scalar>::quiet_NaN();
+        auto F = [&](const sVector& u) -> sVector
+        {
+            sVector f(u.size(), nan), xs, ys;
+            scalar  V = 0.5;
+            if (!state(u, V, xs, ys)) return f;
+            const sVector Km = computeK(xs, ys);
+            for (std::size_t k = 0; k < act.size(); ++k)
+            {
+                const scalar km = Km[act[k]];
+                if (km > 0.0 && std::isfinite(km)) f[k] = u[k] - std::log(km);
+            }
+            return f;
+        };
+        sVector u0(act.size());
+        for (std::size_t k = 0; k < act.size(); ++k) u0[k] = std::log(Kstart[act[k]]);
+        solver::NDOptions no;
+        no.tolerance = 0.1 * opts.fugacityTol;
+        no.maxIter   = 40;
+        solver::NDResult nr;
+        try { nr = solver::newtonND(F, u0, no); }
+        catch (const std::exception& e)
+        {
+            rethrowHardRefusal();
+            newtonWhy = e.what();
+            return false;
+        }
+        newtonIters += nr.iterations;
+        if (nr.x.size() != act.size())
+        { newtonWhy = "no iterate returned"; return false; }
+        scalar V = 0.5;
+        if (!state(nr.x, V, xo, yo) || !(V > 0.0 && V < 1.0))
+        { newtonWhy = "its last iterate has no Rachford-Rice root inside 0 < V/F < 1"; return false; }
+        Vw = V;
+        resOut = lnKResidual(in.z, Kw, computeK(xo, yo));
+        Kout = Kw; Vout = V;
+        newtonStateValid = true;
+        if (!(resOut < opts.fugacityTol))
+        {
+            std::ostringstream m;
+            m << "it stopped at max|d ln f| = " << std::scientific
+              << std::setprecision(2) << resOut
+              << (nr.stopReason.empty() ? "" : " (" + nr.stopReason + ")");
+            newtonWhy = m.str();
+            return false;
+        }
+        return true;
+    };
+
     // The outer-loop table header prints LAZILY, right before its first row:
     // the K-value block, the phase test and the outer-0 Rachford-Rice table
     // all print between here and that row, so an up-front header would sit
@@ -3348,12 +3535,91 @@ IsothermalFlash::solveSearch(const FlashInput&    in,
             std::cout << "\n";
         }
 
+        const bool smallStep = compDelta < opts.compositionTol;
+        if (isIdeal)
+        {
+            //  K does not depend on composition: the Rachford-Rice state IS
+            //  the equilibrium at these K, residual 0 by construction.
+            x = x_next; y = y_new;
+            sol.x = x;  sol.y = y;
+            if (smallStep) { eqMet = true; eqResidual = 0.0; break; }
+            continue;
+        }
+
+        const bool lastPass = (outerIt + 1 == opts.maxOuterIter);
+        const bool stalled  = (outerIt + 1 >= stallPass) && !newtonTried;
+        if (smallStep || lastPass || stalled)
+        {
+            //  The question, at the state that would be published.
+            const sVector Kchk = computeK(x_subst, y_new);
+            eqResidual = lnKResidual(in.z, sol.K, Kchk);
+            if (eqResidualAtFirstAsk < 0.0) eqResidualAtFirstAsk = eqResidual;
+            if (eqResidual < opts.fugacityTol && sol.converged)
+            {
+                x = x_subst; y = y_new;
+                sol.x = x;   sol.y = y;
+                eqMet = true;
+                break;
+            }
+            if (!newtonTried && sol.converged && std::isfinite(eqResidual))
+            {
+                newtonTried = true;
+                sVector Kn, xn, yn;
+                scalar  Vn = sol.V_over_F, rn = eqResidual;
+                //  One substitution step is already paid for: start at Kchk.
+                newtonStateValid = false;
+                const bool met = newtonOnLnK(Kchk, sol.V_over_F, Kn, Vn, xn, yn, rn);
+                if (!met && newtonStateValid
+                    && rn < resolutionBand * opts.fugacityTol && rn < eqResidual)
+                    resolutionLimited = true;
+                if (met || resolutionLimited)
+                {
+                    sol.K = Kn; sol.V_over_F = Vn;
+                    x = xn; y = yn;
+                    sol.x = x; sol.y = y;
+                    sol.residual  = std::abs(RR(in.z, sol.K, Vn));
+                    sol.converged = true;
+                    illConditioned = false;    // V is the root to round-off
+                    eqResidual = rn;
+                    eqMet = true;
+                    break;
+                }
+                if (opts.verbosity >= 3)
+                    std::cout << "  Newton on ln K was not accepted ("
+                              << newtonWhy << "); the substitution goes on.\n";
+            }
+            //  Go on by plain substitution from the consistent state.
+            x = x_subst; y = y_new;
+            sol.x = x;   sol.y = y;
+            continue;
+        }
+
         x = x_next; y = y_new;
         sol.x = x;
         sol.y = y;
-
-        if (compDelta < opts.compositionTol) break;
     }
+    sol.equilibriumResidual = phaseTrivial ? 0.0 : eqResidual;
+    if (resolutionLimited)
+    {
+        const std::string general =
+            "flash: the equilibrium residual max|d ln f| could not be brought"
+            " under fugacityTol by substitution or by Newton on ln K; it"
+            " stopped inside the declared band above it, which is the"
+            " numerical resolution of this package's K-values.  The state is"
+            " published as converged at the residual reached (printed in the"
+            " unit's log)";
+        const bool isNew = AdvisoryLog::instance().add(
+            "solver", "warning", "flash equilibrium at the K-function's resolution",
+            general);
+        if (isNew && opts.verbosity >= 1)
+            std::cout << "\n  [flash] " << general << ": first at T = " << in.T
+                      << " K, P = " << in.P << " Pa, max|d ln f| = "
+                      << std::scientific << std::setprecision(2) << eqResidual
+                      << " against fugacityTol " << opts.fugacityTol
+                      << " (band " << std::fixed << std::setprecision(0)
+                      << resolutionBand << "x; " << newtonWhy << ").\n";
+    }
+    sol.newtonLnKIterations = newtonIters;
 
     //  AN EXHAUSTED OUTER LOOP IS NOT A CONVERGED FLASH (DEV.md 4c C131,
     //  family a).  `sol.converged` above is the INNER Rachford-Rice verdict on
@@ -3363,6 +3629,9 @@ IsothermalFlash::solveSearch(const FlashInput&    in,
     //  inner verdict standing and print "converged after N iterations": on
     //  flash02 with `maxOuterIter 1;` it published V/F 0.890 against the
     //  converged 0.798, "Converged: yes", exit 0.
+    //  C669: and "reached" is read on the equilibrium residual of the
+    //  published state (fugacityTol), never on the step |dx| (see the note
+    //  at the loop's head).
     if (illConditioned && !phaseTrivial)
     {
         //  The recorded advisory carries NO per-call number (T, P, V/F, |g'|
@@ -3392,16 +3661,21 @@ IsothermalFlash::solveSearch(const FlashInput&    in,
         }
     }
 
-    const bool outerExhausted = !phaseTrivial && !(compDelta < opts.compositionTol);
+    const bool outerExhausted = !phaseTrivial && !eqMet;
     if (outerExhausted)
     {
         sol.converged = false;
         std::ostringstream msg;
         msg << "flash: the composition outer loop did NOT converge in "
             << opts.maxOuterIter << " iteration(s) at T = " << in.T
-            << " K, P = " << in.P << " Pa (last |dx|2 = " << std::scientific
-            << std::setprecision(3) << compDelta << " against compositionTol "
-            << opts.compositionTol << "); the phase split published is the"
+            << " K, P = " << in.P << " Pa (equilibrium residual max|d ln f| = "
+            << std::scientific << std::setprecision(3) << eqResidual
+            << " against fugacityTol " << opts.fugacityTol
+            << "; last |dx|2 = " << compDelta << " against compositionTol "
+            << opts.compositionTol
+            << (newtonTried ? "; Newton on ln K was tried and not accepted: " + newtonWhy
+                            : std::string())
+            << "); the phase split published is the"
                " last iterate, not an equilibrium";
         AdvisoryLog::instance().add("solver", "warning",
                                     "flash outer loop exhausted", msg.str());
@@ -3414,6 +3688,21 @@ IsothermalFlash::solveSearch(const FlashInput&    in,
                   << ((outerIt + 1 == 1) ? "" : "s")
                   << "  (|Δx|2 = " << std::scientific << std::setprecision(3)
                   << compDelta << ").\n";
+    if (!outerExhausted && !phaseTrivial && !isIdeal && opts.verbosity >= 3)
+    {
+        std::cout << "  equilibrium residual at the published state:"
+                     " max_i |ln f_i^L - ln f_i^V| = "
+                  << std::scientific << std::setprecision(3) << eqResidual
+                  << "  (fugacityTol " << opts.fugacityTol << ")"
+                  << (resolutionLimited ? "  ABOVE it: the K-function's resolution, announced" : "");
+        if (newtonIters > 0)
+            std::cout << ";\n  the small step was NOT the solution (residual "
+                      << eqResidualAtFirstAsk << " when |Δx|2 fell under"
+                         " compositionTol or the pass budget asked): finished by"
+                         " Newton on ln K, " << newtonIters << " iteration"
+                      << (newtonIters == 1 ? "" : "s");
+        std::cout << ".\n";
+    }
 
     return sol;
 }
@@ -3436,6 +3725,12 @@ FlashOptions IsothermalFlash::readOptions(const DictPtr&       dict,
     }
     if (dict->found("compositionTol"))
         opts.compositionTol = dict->lookupScalar("compositionTol");
+    if (dict->found("fugacityTol"))
+    {
+        opts.fugacityTol = dict->lookupScalar("fugacityTol");
+        if (!(opts.fugacityTol > 0.0))
+            throw std::runtime_error("flash fugacityTol must be positive");
+    }
     if (dict->found("maxOuterIter"))
         opts.maxOuterIter   = solver::requireIterationBudget(
             dict->lookupScalar("maxOuterIter"), "flash maxOuterIter");

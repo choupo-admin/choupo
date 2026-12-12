@@ -16,14 +16,14 @@ kpi     turbine                W_gen_kW         4.2              1e-4
 kpi     turbine                W_generated      4200             1e-4
 kpi     turbine                W_shaft          -4200            1e-4
 kpi     turbine                W_shaft_kW       -4.2             1e-4
-kpi     turbine                dS_gen           1.18744480915e-08 1e-4
+kpi     turbine                dS_gen           1.25055521494e-12 1e-4
 kpi     turbine                dT               -71.2616448357   1e-4
 kpi     turbine                dT_isen          -71.2616448357   1e-4
 kpi     turbine                eta_isen         1                1e-4
 kpi     turbine                ratio            3.35092367661    1e-4
 boundary global                 H_feeds_kW       -232.088444723   1e-4
 boundary global                 Q_boundary_kW    -4.2             1e-4
-boundary global                 H_products_kW    -236.288444719   1e-4
+boundary global                 H_products_kW    -236.288444723   1e-4
 boundary global                 noBoundary       false            exact
 boundary global                 residual_denom_kW 4.2              1e-4
 boundary global                 W_shaft_kW       -4.2             1e-4

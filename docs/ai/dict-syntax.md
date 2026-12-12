@@ -1214,8 +1214,20 @@ cstr                          // the multi-reaction CSTR
     maxStepExtent 0.5;        // an extent moves at most 0.5 x the feed flow per step
 }
 isothermalFlash { tolerance 1e-9; maxIter 100; maxOuterIter 50;
-                  outerAccelerator wegstein; compositionTol 1e-8; }
+                  outerAccelerator wegstein; compositionTol 1e-8;
+                  fugacityTol 1e-8; }
 ```
+
+`fugacityTol` (default 1e-8) is the VL flash's VERDICT: the outer loop is
+converged when `max_i |ln f_i^L - ln f_i^V|` at the published state is below
+it (phi-phi: `ln(x phi^L) - ln(y phi^V)`; gamma-phi: the same through
+`K(x, y)`).  `compositionTol` on the step `|dx|` only TRIGGERS that test: a
+small step is not an equilibrium (near a critical point the substitution
+contracts slowly).  When the residual is not met the loop is finished by
+Newton on ln K; a residual left inside 100 x `fugacityTol` because the
+package's K-values carry numerical noise is published with the warning
+`flash equilibrium at the K-function's resolution`; above that the flash is
+UNCONVERGED (`flash outer loop exhausted`).
 
 `maxStepT` / `maxStepX` cap the bounded Newton; with `lineSearch none` they
 are refused (the legacy Newton never reads a cap).  Defaults are today's
