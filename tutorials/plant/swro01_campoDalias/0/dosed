@@ -3,21 +3,20 @@
      start from a rough guess falls into a spurious fixed point (see the header of flowsheetDict). ---*/
 componentMolarFlows
 {
-    water   262535.288 kmol/h;
-    Na      7.51559808 kmol/h;
-    K       0.150723279 kmol/h;
-    Mg      0.804468269 kmol/h;
-    Ca      0.156804355 kmol/h;
-    Sr      0.000804773746 kmol/h;
-    Ba      6.64093374e-07 kmol/h;
-    Cl      8.67538386 kmol/h;
-    SO4     0.436483986 kmol/h;
-    F       0.00113622501 kmol/h;
-    NO3     0.000232092583 kmol/h;
-    HCO3    0.0407573305 kmol/h;
-    H3BO3   0.211888255 kmol/h;
-    H4SiO4  7.18527486e-05 kmol/h;
-    NaOH    0.00172659245 kmol/h;
+    water   262923.6723 kmol/h;
+    Na      7.458332979 kmol/h;
+    K       0.1441971991 kmol/h;
+    Mg      0.8548129152 kmol/h;
+    Ca      0.1634300053 kmol/h;
+    Sr      0.0008386123601 kmol/h;
+    Cl      8.65363403 kmol/h;
+    SO4     0.4715002574 kmol/h;
+    F       0.001164158886 kmol/h;
+    NO3     0.0002326315543 kmol/h;
+    HCO3    0.04266327758 kmol/h;
+    H3BO3   1.446922681 kmol/h;
+    H4SiO4  7.130746201e-05 kmol/h;
+    NaOH    1.787592226 kmol/h;
 }
-T               298.15 K;
-P               1.0000 bar;
+T               298.1527063 K;
+P               1 bar;

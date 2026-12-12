@@ -1,7 +1,7 @@
 /*--- Choupo stream state.  A SEED where the unit computes it (the run overwrites it in converged/):
      this case is a recycle loop with a knife-edge, so 0/ is the CONVERGED state of a previous run -- a cold
      start from a rough guess falls into a spurious fixed point (see the header of flowsheetDict). ---*/
-//  The open intake after the 1.6 km subsea line, at the case's design flow (9491.0 m3/h at 1025.5 kg/m3).
+//  The open intake after the 1.6 km subsea line, at the case's design flow (9448.3 m3/h at 1026.5 kg/m3).
 //  COMPOSITION: the case study's Table 2 (Toray MC-CS-CAMPODEDALIAS-1910), mg/L -> kmol/h, ion by ion:
 //  Ca 436.7, Mg 1358.7, Na 12009.4, K 409.5, Sr 4.9, CO3 7.2, HCO3 165.5, SO4 2913.6, Cl 21373.7,
 //  F 1.5, NO3 1.0, SiO2 0.3 (as H4SiO4), B 5.3 (as H3BO3).  THREE THINGS ARE NOT THE TABLE'S:
@@ -15,21 +15,21 @@
 //      measurement of this plant's feed -- so that barite has a saturation index.
 componentMolarFlows
 {
-    water   519870.301 kmol/h;
-    Na      4956.72188 kmol/h;
-    K       99.4057113 kmol/h;
-    Mg      530.56662 kmol/h;
-    Ca      103.416331 kmol/h;
-    Sr      0.530768089 kmol/h;
-    Ba      0.000437985922 kmol/h;
-    Cl      5721.62914 kmol/h;
-    SO4     287.87193 kmol/h;
-    F       0.749368355 kmol/h;
-    NO3     0.15307077 kmol/h;
-    HCO3    26.8804624 kmol/h;
-    H3BO3   4.65288132 kmol/h;
-    H4SiO4  0.0473886559 kmol/h;
-    NaOH    1.13873021 kmol/h;
+    water   518055.866 kmol/h;
+    Na      4934.42159 kmol/h;
+    K       98.9584851 kmol/h;
+    Mg      528.179601 kmol/h;
+    Ca      102.951061 kmol/h;
+    Sr      0.528380164 kmol/h;
+    Ba      0.000436440598 kmol/h;
+    Cl      5695.88754 kmol/h;
+    SO4     286.576795 kmol/h;
+    F       0.745996947 kmol/h;
+    NO3     0.152382104 kmol/h;
+    HCO3    26.7595273 kmol/h;
+    H3BO3   4.63194802 kmol/h;
+    H4SiO4  0.0471754544 kmol/h;
+    NaOH    1.13360707 kmol/h;
 }
 T               298.15 K;
 P               1.0000 bar;

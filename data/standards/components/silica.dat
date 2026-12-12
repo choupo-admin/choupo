@@ -54,22 +54,6 @@ solidHeatCapacity
 // Solid phase(s) of this component (roadmap Phase D fold-in):
 solidPhases
 {
-    // Marshall & Chen (1982) amorphous silica: use WITH the H4SiO4 lambdas of
-    // parameters/Pitzer/lambda/H4SiO4-*.dat (Azaroual, Fouillac & Matray, Chem. Geol. 140
-    // (1997) 155), which are defined RELATIVE to this pure-water solubility.  Geochim.
-    // Cosmochim. Acta 46 (1982) 279-287, Eq. (2) p. 281, molal solubility in pure water,
-    // 25 to 300 C:  log s0 = -0.1185 - 1.1260e3/T + 2.3305e5/T^2 - 3.6784e7/T^3, which
-    // gives log s0(298.15 K) = -2.661 (131 mg SiO2 per kg of water).  With a_w = 1 and
-    // gamma = 1 in pure water, s0 is the Ksp of SiO2(am) + 2 H2O = H4SiO4.  dH is the
-    // slope of Eq. (2) at 298.15 K (d log s0 / d(1/T) = -804.1 K -> +15.39 kJ/mol); the
-    // record carries the 25 C value and that slope only (the engine's analytic form
-    // has no 1/T^3 term), so it is the equation's tangent, good within a few kelvin of
-    // 25 C.  Differs from `SiO2a` below (PHREEQC, -2.71) by 0.049 in log.
-    SiO2aMarshallChen1982
-    {
-        dissolutionReaction { masters ( { ion H4SiO4; nu 1; } ); nuWater -2; }
-        equilibrium { logK25 -2.661; dH 15394; source "Marshall and Chen, Geochim. Cosmochim. Acta 46 (1982) 279-287, Eq. (2) p. 281 (value and slope at 298.15 K)"; }
-    }
     SiO2a
     {
         dissolutionReaction { masters ( { ion H4SiO4; nu 1; } ); nuWater -2; }

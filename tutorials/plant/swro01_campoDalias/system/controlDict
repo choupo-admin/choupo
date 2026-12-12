@@ -25,7 +25,12 @@ citations
 //  only when asked), and the PFD sheet of the app draws its stream table
 //  from the run's streams; the line is declared HERE, in the witness, and not
 //  made a default for every plant (the plant document set, section 8, Q9).
+//  The MODULE PROFILES are opt-in too: with `profiles {}` each spiral-wound
+//  module writes reports/unitOperations/<unit>/profile.csv (its scaling table
+//  along the vessel: bulk and wall saturation index of each audited mineral,
+//  the solved pH, the cumulative recovery); the app's vessel plots read it.
 reports
 {
     streamTable {}
+    profiles    {}
 }
