@@ -15,7 +15,7 @@
 /*---------------------------------------------------------------------------*\
   Experiments in thermodynamics, the chapter, as DATA (tool id
   `thermo-experiments`, the last chapter of the Thermodynamics family; BACKLOG
-  C671, design docs/design/c671-thermo-virtual-labs.md).  Slice L1 builds the
+  C679, design docs/design/c679-thermo-virtual-labs.md).  Slice L1 builds the
   shared pieces and Experiment 1, the adiabatic piston; later slices add the
   other experiments of the design to the same page.
 

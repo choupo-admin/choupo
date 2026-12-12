@@ -14,7 +14,7 @@
 
 /*---------------------------------------------------------------------------*\
   thermoExperiments -- the chapter "Experiments in thermodynamics" (tool id
-  `thermo-experiments`, Thermodynamics family; BACKLOG C671, slice L1: the
+  `thermo-experiments`, Thermodynamics family; BACKLOG C679, slice L1: the
   shared pieces and Experiment 1, the adiabatic piston).
 
   WHAT IS HELD.

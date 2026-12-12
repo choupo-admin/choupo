@@ -14,7 +14,7 @@
 
 /*---------------------------------------------------------------------------*\
   ExperimentFrame -- the pieces every experiment of the page
-  `thermo-experiments` shares (docs/design/c671-thermo-virtual-labs.md
+  `thermo-experiments` shares (docs/design/c679-thermo-virtual-labs.md
   sections 3 and 4): the apparatus frame, the predict field and the strip of
   balance lines.  An experiment is these three around its own figure and its
   own controls.

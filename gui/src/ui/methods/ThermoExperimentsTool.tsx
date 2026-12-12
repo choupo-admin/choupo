@@ -15,7 +15,7 @@
 /*---------------------------------------------------------------------------*\
   ThermoExperimentsTool -- the chapter "Experiments in thermodynamics", the
   last chapter of the Thermodynamics family (tool id `thermo-experiments`;
-  BACKLOG C671; design docs/design/c671-thermo-virtual-labs.md), in the
+  BACKLOG C679; design docs/design/c679-thermo-virtual-labs.md), in the
   handbook form (lessonDocument.tsx).
 
   THE TASK, in one sentence: before computing anything, the student states

@@ -164,7 +164,7 @@ recognition, motion and sound are what make a profile something that happens
 in a vessel.  The decision now:
 
 * **The 3D glass column is the product**, on a shared module, the glass lab
-  kit, that the adiabatic piston of C671 also uses.  Design, the measured
+  kit, that the adiabatic piston of C679 also uses.  Design, the measured
   spike and the slices: [`c672-glass-column-3d.md`](c672-glass-column-3d.md).
 * **Its apparatus is a pilot glass plate column and a new lab-scale case**
   (`column36_glass_pilot`), because the tray rating is inside its
@@ -472,7 +472,7 @@ the product, cut into G1 (the glass lab kit), G2 (the pilot-scale case), G3
 (the model: stage traffic derived from the published profile, true-scale
 geometry), G4 (the column renderer), G5 (sound), G6 (interaction and the
 transition between steady states), G7 (closing), with P1 (the piston on the
-kit) in the C671 lane.  Files, acceptance and the four documentation items of
+kit) in the C679 lane.  Files, acceptance and the four documentation items of
 each: [`c672-glass-column-3d.md`](c672-glass-column-3d.md), section 11.  S1
 keeps its content and loses its urgency: the traffic is derivable today
 (section 3.1 there); S1 still owns the weir crest and the per-tray weep flag.

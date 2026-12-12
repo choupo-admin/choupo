@@ -26,7 +26,7 @@ measured says NOT MEASURED.  The spike of section 10 was rendered and looked at.
 | sound | Web Audio API, synthesised, no files; off until one click; rate and loudness from engine numbers, timbre declared illustrative. |
 | stage traffic | drawn TODAY: `L_j`, `V_j` follow exactly from the published `x`, `y`, `D`, `B` by the envelope balance (measured: boil-up reproduced to six figures, section 3.1).  S1 is no longer a blocker for motion; it still owns the weir crest and the per-tray weep flag. |
 | honesty | a banner on the canvas: "Steady state.  The engine solved one operating point; the motion shows its flows, not a start-up." |
-| shared code | ONE module, the **glass lab kit** `gui/src/ui/glassLab/` (section 7); the column is its first consumer, the adiabatic piston of C671 its second (section 8). |
+| shared code | ONE module, the **glass lab kit** `gui/src/ui/glassLab/` (section 7); the column is its first consumer, the adiabatic piston of C679 its second (section 8). |
 | fallback | no WebGL2, a software rasteriser, or a failed mount: the existing SVG `GlassColumn.tsx`. |
 
 ## 1. The apparatus, and why not an Oldershaw column
@@ -293,7 +293,7 @@ It gets back, as the `kit` argument and the `GlassLabView` props:
 | sound | `labSound.ts`, `soundMap.ts` | `enable()`, `mute()`, voices `bed`, `blip`, `boil`, `trickle`, `drop`, `thud`, `hiss`, each with `set({ rate, level, pitch })` |
 | view | `GlassLabView.tsx` | the canvas, the toolbar (Real glass / Augmented, Sound, Pause, snapshot), the WebGL2 probe and fallback, `useReducedMotion` (as `PlotsWorkspace.tsx:58`) |
 
-## 8. Second consumer: the adiabatic piston (C671 L1), a sketch
+## 8. Second consumer: the adiabatic piston (C679 L1), a sketch
 
 Built today as SVG (`gui/src/ui/methods/experiments/PistonBench.tsx`,
 `pistonModel.ts`, `usePistonRun.ts`; case `props/thermo/piston01_adiabatic_n2`).
@@ -315,7 +315,7 @@ between.  The piston moves by interpolation and does NOT bounce: an
 oscillation would be invented dynamics.  The banner says "each rest position
 is an engine state; the motion between them is drawn".  Free expansion
 (`volumeRatio`) removes a pin instead of adding weights.  The piston is one
-slice (P1) after G1 and G5, owned by the C671 lane.
+slice (P1) after G1 and G5, owned by the C679 lane.
 
 ## 9. Fallbacks, and why the SVG stays
 
@@ -377,7 +377,7 @@ One general each, about 60 tool calls, Sonnet unless said.  G-slices are the
 | **G5 sound** | `glassLab/labSound.ts`, `soundMap.ts`, tests | vitest on the mappings and on the node graph with a stub `AudioContext`; no context exists before the click; Vítor listens (only he can) |
 | **G6 interaction** | `GlassColumn3D.tsx`, the tool's wiring (after base S4) | knobs re-run the engine; transition and both banners present; reduced motion gives a still; keyboard pick; lesson gates; `--gui` |
 | **G7 closing** (Fable reviewer) | guides, `docs/ai`, WASM | the four items below whole; the reviewer reads every ILLUSTRATIVE mark against section 3.2 |
-| **P1 piston** (C671 lane) | `gui/src/ui/methods/experiments/` | section 8; after G1 and G5 |
+| **P1 piston** (C679 lane) | `gui/src/ui/methods/experiments/` | section 8; after G1 and G5 |
 | **S1 engine** (base design, unchanged in content) | `ColumnPublish.cpp`, `ColumnWangHenke.cpp`, `ColumnHydraulicsPass.cpp` | now also the test that the engine's `L_kmol_h`, `V_kmol_h` equal G3's derivation |
 
 CLAUDE.md section 3, per slice:

@@ -14,7 +14,7 @@
 
 /*---------------------------------------------------------------------------*\
   pistonModel -- Experiment 1 of the page `thermo-experiments`: the adiabatic
-  piston (docs/design/c671-thermo-virtual-labs.md section 5.1; BACKLOG C671).
+  piston (docs/design/c679-thermo-virtual-labs.md section 5.1; BACKLOG C679).
 
   ONE MOLE of gas in an insulated cylinder under a piston.  The external
   pressure is changed from the gas's own pressure P1 to P_ext, in N sudden

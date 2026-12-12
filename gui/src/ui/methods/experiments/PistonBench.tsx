@@ -14,7 +14,7 @@
 
 /*---------------------------------------------------------------------------*\
   PistonBench -- Experiment 1 of the page `thermo-experiments`: the adiabatic
-  piston (design docs/design/c671-thermo-virtual-labs.md section 5.1).  The
+  piston (design docs/design/c679-thermo-virtual-labs.md section 5.1).  The
   six parts of an experiment, in order: apparatus, predict, move, read, the
   line of the balance that explains it (then the problems, in the tool file).
 

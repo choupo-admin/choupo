@@ -617,7 +617,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     theory: "sec:thermo-system-balances",
   },
   {
-    //  C671 (2026-12-12, slice L1; docs/design/c671-thermo-virtual-labs.md): the experiments of the
+    //  C679 (2026-12-12, slice L1; docs/design/c679-thermo-virtual-labs.md): the experiments of the
     //  Thermodynamics family.  One page; each experiment is the same six parts (apparatus, predict,
     //  move, read, the line of the balance, problems).  L1 builds the shared pieces and the piston.
     id: "thermo-experiments", level: "intro",
