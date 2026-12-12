@@ -1525,3 +1525,22 @@ does; `densityPricedFraction` is 1 there.  A component no method of the set
 covers (a gas above its critical temperature dissolved in the liquid) is still
 left out and named in the liquid-properties table.  Theory Guide
 `sec:liquid-density-methods`; gate `check_density_pilot` arm T.
+
+## Saturation points near the critical point (C682, 2026-12-12)
+
+On a `formulation phiPhi` package a bubble or dew point is accepted only if the
+equal-fugacity residual closes AND the tangent-plane certificate passes (the given
+phase's Hessian positive definite, no negative distance from the Wilson pair, the
+incipient phase, the pure components and the perturbed feed; a search from a finite
+set of starts, announced as such).  When the one-variable search is refused, the
+routine traces the phase boundary of the composition (`saturationLine`, Michelsen's
+continuation) and returns the crossing at the requested P or T, every crossing with
+its kind, or a refusal quoting the cricondenbar or cricondentherm; the run prints
+`fast path refused (...); the point was located on the traced phase envelope`.
+`dewT` with `operation { T ...; }` returns the dew pressure (both roots in the
+retrograde window).  `phaseEnvelope` on such a package traces one closed line and
+publishes the critical point, cricondenbar and cricondentherm.  Packages with two
+models (gamma-phi) keep the search and the announced march: no critical point exists
+between them.  Theory: `sec:saturation-continuation`, `sec:saturation-on-envelope`,
+`sec:saturationStabilityCertificate`, `sec:mixture-envelope-traced`.  Witnesses:
+`bubbleT03_ch4_ethane_near_critical`, `envelope05_natural_gas_phiphi`.

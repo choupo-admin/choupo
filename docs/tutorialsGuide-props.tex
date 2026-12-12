@@ -5056,26 +5056,29 @@ envelope phaseEnvelope of the equimolar feed (single-liquid bubble and dew curve
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
   \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{envelope}\\[-1pt]{\tiny phaseEnvelope}};
   \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{dew5and10}\\[-1pt]{\tiny phaseEnvelope}};
-  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{bubble50and60}\\[-1pt]{\tiny phaseEnvelope}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{dew20and40}\\[-1pt]{\tiny phaseEnvelope}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{bubble2and30}\\[-1pt]{\tiny phaseEnvelope}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{bubble50and60}\\[-1pt]{\tiny phaseEnvelope}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{retrograde92}\\[-1pt]{\tiny phaseEnvelope}};
 \end{tikzpicture}
 \end{tutscheme}
-\tutwhat{P-T phase envelope of a lean natural gas on one Peng-Robinson cubic for both phases: dew and bubble points with the incipient phase iterated, held to an independent calculation}
+\tutwhat{P-T phase envelope of a lean natural gas on one Peng-Robinson cubic for both phases: traced as one line through its critical point, with the cricondenbar and the cricondentherm, held to an independent calculation}
 \begin{tutgolden}
 \goldrow{diag}{envelope}{bubble\_first\_K}{113.782006175}
-\goldrow{diag}{envelope}{bubble\_last\_K}{214.567714564}
-\goldrow{diag}{envelope}{bubble\_points}{60}
-\goldrow{diag}{envelope}{dew\_first\_K}{208.560808171}
+\goldrow{diag}{envelope}{bubble\_last\_K}{214.567714584}
+\goldrow{diag}{envelope}{bubble\_points}{106}
+\goldrow{diag}{envelope}{dew\_first\_K}{208.560808188}
 \goldrow{diag}{envelope}{dew\_last\_K}{279.601396062}
-\goldrow{diag}{envelope}{dew\_points}{60}
-\goldrow{diag}{dew5and10}{bubble\_points}{2}
-\goldrow{diag}{dew5and10}{dew\_first\_K}{235.817660513}
-\goldrow{diag}{dew5and10}{dew\_last\_K}{249.472256813}
-\goldrow{diag}{dew5and10}{dew\_points}{2}
+\goldrow{diag}{envelope}{dew\_points}{45}
+\goldrow{diag}{dew5and10}{bubble\_points}{78}
+\goldrow{diag}{dew5and10}{dew\_first\_K}{235.817660658}
+\goldrow{diag}{dew5and10}{dew\_last\_K}{249.472257006}
+\goldrow{diag}{dew5and10}{dew\_points}{34}
 \goldrow{diag}{bubble50and60}{bubble\_first\_K}{205.652363943}
-\goldrow{diag}{bubble50and60}{bubble\_last\_K}{214.567714583}
-\goldrow{diag}{bubble50and60}{bubble\_points}{2}
-\goldrow{diag}{bubble50and60}{dew\_points}{0}
-\goldmore{2}
+\goldrow{diag}{bubble50and60}{bubble\_last\_K}{214.567714584}
+\goldrow{diag}{bubble50and60}{bubble\_points}{25}
+\goldrow{diag}{bubble50and60}{dew\_points}{19}
+\goldmore{70}
 \end{tutgolden}
 
 \clearpage

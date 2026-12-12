@@ -11,9 +11,8 @@ Registered names: 62 steady units, 9 batch vessels, 4 time-integrated units, 60 
 
 ## Parts: the file that holds each steady unit and each props operation
 
-- [`registry-reference-units-a-d.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/registry-reference-units-a-d.md): Steady units, 16 entries, `absorber` to `dewT`
-- [`registry-reference-units-d-m.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/registry-reference-units-d-m.md): Steady units, 16 entries, `distillationColumn` to `mixer`
-- [`registry-reference-units-m-v.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/registry-reference-units-m-v.md): Steady units, 22 entries, `multiStreamHX` to `valve`
+- [`registry-reference-units-a-h.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/registry-reference-units-a-h.md): Steady units, 26 entries, `absorber` to `heater`
+- [`registry-reference-units-h-v.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/registry-reference-units-h-v.md): Steady units, 28 entries, `heatExchanger` to `valve`
 - [`registry-reference-props-a-f.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/registry-reference-props-a-f.md): Property operations, 18 entries, `activityCoefficients` to `fitParameters`
 - [`registry-reference-props-f-p.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/registry-reference-props-f-p.md): Property operations, 20 entries, `flashSpec` to `polarisationIndex`
 - [`registry-reference-props-p-v.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/registry-reference-props-p-v.md): Property operations, 22 entries, `poreTransport` to `vleConsistency`

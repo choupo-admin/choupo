@@ -150,7 +150,13 @@ not a `Q` key here (the key was removed on purpose: "heat is a stream").
 
 ### `bubbleT`
 Newton-1D in T on `Σᵢ Kᵢ(T) xᵢ = 1` at fixed P.  On a `phiPhi` package the
-incipient vapour is iterated at every T (Wilson-seeded; EX-05).
+incipient vapour is iterated at every T (Wilson-seeded; EX-05).  On a `phiPhi`
+package a point the verdict refuses (the K-function's search lost near the
+mixture's critical point, or the stability certificate failing it) is read on the
+traced phase envelope of the liquid's composition and the run says so: `fast path
+refused (...); the point was located on the traced phase envelope` (C682 S2);
+above the cricondenbar it is refused quoting the cricondenbar (Theory
+`sec:saturation-on-envelope`; witness `bubbleT03_ch4_ethane_near_critical`).
 ```
 operation { P <Pa>; }
 ```
@@ -162,8 +168,14 @@ a root whose liquid equals the vapour on COINCIDENT cubic roots (the trivial
 root, pure components included) or an incipient liquid that does not settle is
 reported NOT converged with the physics named; a pure fluid below its critical
 point and an azeotrope (two roots) are genuine; the T bracket is 100-700 K (EX-05).
+A refused point is read on the traced phase envelope as for `bubbleT` (both dew
+temperatures between the critical pressure and the cricondenbar are returned).
+`operation { T <K>; }` in place of `P` returns the dew PRESSURE of the vapour at
+that T, always read on the envelope: between the critical temperature and the
+cricondentherm there are two roots, the ordinary dew point and the retrograde one
+above it (C682 S2; phi-phi package only, refused by name otherwise).
 ```
-operation { P <Pa>; }
+operation { P <Pa>; }   // or { T <K>; }
 ```
 
 ## Reactors

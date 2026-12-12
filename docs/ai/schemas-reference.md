@@ -394,11 +394,12 @@ Steady-state data reconciliation of a flow network. Mass-flow readings, each wit
 
 ## `dewT`  (dewT operation)
 
-Dew-point temperature at fixed pressure: the T at which the first liquid droplet condenses from a saturated vapour. Solved by Newton-1D in T on Sum_i y_i / K_i(T) = 1.
+Dew point of a vapour. With P given: the dew temperature, solved by Newton-1D in T on Sum_i y_i / K_i(T) = 1. With T given instead (phi-phi package only): the dew pressure, read on the traced phase envelope, with both roots between the critical temperature and the cricondentherm.
 
 | Field | Required | Type | Unit | Description |
 |---|:-:|---|---|---|
-| `P` | ✓ | number | Pa | System pressure at which the dew point is evaluated. |
+| `P` |   | number | Pa | System pressure at which the dew temperature is evaluated. Give P or T, not both. |
+| `T` |   | number | K | Temperature at which the dew pressure is read on the traced phase envelope (one equation of state for both phases). Give P or T, not both. |
 
 ## `distillationColumn`  (distillationColumn operation)
 

@@ -6243,6 +6243,55 @@ Same conditions as bubbleT01 (NRTL): a strongly non-ideal binary whose bubble te
 \end{tutgolden}
 
 \clearpage
+\tutentry{bubbleT03\_ch4\_ethane\_near\_critical}{tutorials/steady/flash/bubbleT03\_ch4\_ethane\_near\_critical}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (bubble) at (0.0,-0.0) {\textbf{bubble}\\[-1pt]{\tiny bubbleT}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (dew) at (0.0,-1.7) {\textbf{dew}\\[-1pt]{\tiny dewT}};
+  \draw[->] ($(bubble.west)+(-1.05,0.00)$) -- ($(bubble.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {liquid};
+  \draw[->] ($(dew.west)+(-1.05,0.00)$) -- ($(dew.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {vapour};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{WITNESS (C682): near the critical point the answer is found on the phase envelope, not by a blind search. A bubble temperature (liquid x\_CH4 0.65 at 64 bar) and a dew temperature (vapour y\_CH4 0.50 at 40 bar) of methane + ethane on Peng-Robinson (kij = 0) that the one-variable search could not certify; both are read on the traced phase envelope of the composition, 236.0738 K and 259.1819 K (an independent continuation on the same critical constants gives the same).}
+\begin{tutnarrative}
+NEAR THE CRITICAL POINT THE ANSWER IS FOUND ON THE PHASE ENVELOPE, NOT BY A BLIND SEARCH (C682, witness)
+
+What this case witnesses, in plain words. A bubble temperature is usually found by a search in one variable: try a temperature, ask "does the liquid just start to boil here?", move, repeat. That works wherever there is exactly one answer and the two phases are clearly different fluids. Close to the critical point of a mixture neither is true:
+
+the liquid and its first bubble are nearly the same fluid, and "both phases are the same phase" (every K = 1) satisfies the equations over a wide range of temperature -- a false answer the search is drawn to; the number of answers is not known in advance: none above the highest pressure of the envelope (the cricondenbar), and between the critical pressure and that maximum two dew points and no bubble point.
+
+The reliable way is to draw the whole boundary of the two-phase region for the given composition -- the phase envelope -- starting at low pressure, where the problem is easy, and following the line point by point through the critical point (Michelsen \& Mollerup, Thermodynamic Models, 2nd ed., 2007, Ch. 12). The answer is then READ on the line where it crosses the requested pressure.
+
+Until C682 both units of this case were REFUSED (methane + ethane, Peng-Robinson, kij = 0):
+
+unit asked answer on the envelope bubble liquid x\_CH4 0.65, 64 bar T = 236.0738 K, y\_CH4 0.775503 dew vapour y\_CH4 0.50, 40 bar T = 259.1819 K, x\_CH4 0.219176
+
+The fast search is still tried first and still answers every ordinary case, unchanged. When its answer is refused the log says so: "fast path refused (...); the point was located on the traced phase envelope (N points, critical point ..., cricondenbar ..., cricondentherm ...)", and lists every crossing of the pressure with its kind.
+
+INDEPENDENT CHECK (not the engine's code): an envelope continuation written separately (Python, differenced derivatives, its own cubic solver) on the critical temperature, critical pressure and acentric factor of the two component records gives 236.0738 K and 259.1819 K. They are the two `anchor` rows of `expected`: compared on every run, never refreshed by `--record`. The check shares the equation of state and the constants with the engine: it certifies the ALGORITHM, not Peng-Robinson against nature.
+
+Beyond the envelope (not in this case, it is a refusal): the same liquid at 75 bar has no bubble point, and the run says "no saturation point at 75.000 bar: the envelope of this mixture ends at its cricondenbar, 69.804 bar at 248.31 K".
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{stream}{liquid}{F}{0.000277777777778}
+\goldrow{stream}{liquid}{T}{250}
+\goldrow{stream}{vapour}{F}{0.000277777777778}
+\goldrow{stream}{vapour}{T}{320}
+\goldrow{kpi}{bubble}{P}{6400000}
+\goldrow{kpi}{bubble}{T\_bubble}{236.0738}
+\goldrow{kpi}{bubble}{converged}{1}
+\goldrow{kpi}{bubble}{envelopeCrossings}{2}
+\goldrow{kpi}{bubble}{onEnvelope}{1}
+\goldrow{kpi}{bubble}{y\_CH4}{0.775502842561}
+\goldrow{kpi}{bubble}{y\_ethane}{0.224497157439}
+\goldrow{kpi}{dew}{P}{4000000}
+\goldrow{kpi}{dew}{T\_dew}{259.1819}
+\goldrow{kpi}{dew}{converged}{1}
+\goldmore{8}
+\end{tutgolden}
+
+\clearpage
 \tutentry{dewT01\_ethanol\_water}{tutorials/steady/flash/dewT01\_ethanol\_water}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

@@ -148,8 +148,11 @@ const THEORY_DEST: Record<string, string> = {
   //  makes every \label a PDF named destination, so this resolves without
   //  touching the guide.
   adiabaticFlash: "fig:adiabatic-flash-loops",
-  bubbleT: "ch:bubble-dew-ref",
-  dewT: "ch:bubble-dew-ref",
+  //  C682: a refused saturation point near the critical point is read on the
+  //  traced phase envelope, and `dewT` reads a dew PRESSURE from `T`; that
+  //  section states the verdict they share and the fallback.
+  bubbleT: "sec:saturation-on-envelope",
+  dewT: "sec:saturation-on-envelope",
   // membrane
   spiralWoundModule: "ch:membrane",
   membraneSW: "ch:membrane",

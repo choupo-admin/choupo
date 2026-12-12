@@ -979,22 +979,24 @@ def main() -> int:
         want("pure_ch4_20", "dewT", 20, [("CH4", 100)], 165.6442, True)
         want("pure_ch4_60_supercritical", "dewT", 60, [("CH4", 100)], 0.0,
              False)
-        # DP-02: a near-critical bubble point is NOT converged, named.
-        rc, got, cw, out = unit_point(td, "bub_mix82", "bubbleT", 82, LEAN)
-        if cw != "NO" or "[bubbleT] NOT converged:" not in out:
-            fails.append("(l) bub_mix82: the feed's bubble point at 82 bar is"
-                         " near-critical (independent value 235.255 K; the"
-                         " engine's plateau at 234.03 K was once published as"
-                         " converged) and must be reported NOT converged with"
-                         f" the physics named (Converged = {cw}, T = {got})")
-        #  And one where ONLY the unsettled incipient vapour refuses (84 bar:
-        #  its K is not at a plateau of x = y, so the coincident-root clause is
-        #  silent): the incipient iteration's own `converged` flag is honoured.
-        rc, got, cw, out = unit_point(td, "bub_mix84", "bubbleT", 84, LEAN)
-        if cw != "NO" or "did not settle" not in out:
-            fails.append("(l) bub_mix84: an incipient vapour that does not"
-                         " settle must be reported NOT converged, naming the"
-                         f" critical point (Converged = {cw}, T = {got})")
+        # DP-02 (C682 S2): a near-critical bubble point the search loses is
+        #  no longer left unconverged: it is located on the traced phase
+        #  envelope of the feed.  The engine's plateau at 234.03 K (82 bar)
+        #  was once published as converged; the independent Peng-Robinson
+        #  values are 235.2549 K at 82 bar and 237.5184 K at 84 bar (same
+        #  incipient vapour to six decimals), both within the tolerance now.
+        want("bub_mix82", "bubbleT", 82, LEAN, 235.2549, True)
+        want("bub_mix84", "bubbleT", 84, LEAN, 237.5184, True)
+        #  A genuine refusal stays a refusal, named: 95 bar is above this
+        #  feed's cricondenbar (94.481 bar), where no saturation point exists
+        #  at any temperature; the envelope is traced and quoted.
+        rc, got, cw, out = unit_point(td, "bub_mix95", "bubbleT", 95, LEAN)
+        if cw != "NO" or "[bubbleT] NOT converged:" not in out \
+                or "cricondenbar" not in out:
+            fails.append("(l) bub_mix95: a pressure above the feed's"
+                         " cricondenbar (94.481 bar) has no bubble point and"
+                         " must be reported NOT converged, quoting the"
+                         f" cricondenbar (Converged = {cw}, T = {got})")
         # the same point where it IS resolved
         want("bub_mix50", "bubbleT", 50, LEAN, 205.652, True, tol=0.05)
         # DP-03: ONE lower bracket, the unit included: both below 200 K.
@@ -1007,8 +1009,10 @@ def main() -> int:
     if not any(f.startswith("(l)") for f in fails):
         notes.append("the units' phi-phi points: pure propane/butane dew and"
                      " the CO2/ethane azeotrope converge at their independent"
-                     " values, pure CH4 at 20 bar and the 82-bar bubble point"
-                     " are refused naming the physics, and both brackets"
+                     " values, pure CH4 at 20 bar and the 95-bar bubble point"
+                     " (above the cricondenbar) are refused naming the physics,"
+                     " 82 and 84 bar are located on the traced envelope, and"
+                     " both brackets"
                      " reach below 200 K")
 
 

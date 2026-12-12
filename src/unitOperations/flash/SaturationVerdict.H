@@ -284,7 +284,10 @@ inline StabilityCertificate certifyStability(const ThermoPackage& thermo,
         const solver::EosTrialPhase trial(eos, T, P, solver::EosRoot::lowerGibbs);
 
         solver::StabilityStarts starts;
-        const sVector Kw = wilsonK(thermo, T, P);
+        //  wilsonK divides Component::Pc(), in BAR, by its pressure argument;
+        //  P here is in pascal, so the seed is handed its pressure in bar.
+        constexpr scalar pascalPerBar = 1.0e5;
+        const sVector Kw = wilsonK(thermo, T, P / pascalPerBar);
         sVector up(n, 0.0), down(n, 0.0);
         bool wilson = Kw.size() == n;
         for (std::size_t i = 0; wilson && i < n; ++i)
