@@ -132,6 +132,7 @@ import { EngineCaveats } from "./methods/EngineCaveats.js";
 import { EduToolsFind, openEduToolsFind } from "./methods/EduToolsFind.js";
 import { PathBar } from "./methods/PathBar.js";
 import { EduToolsHome } from "./methods/EduToolsHome.js";
+import { isChapterRef, type ChapterRef } from "./methods/curriculumTree.js";
 
 import {
   caseComponentFiles, mergeCatalogue,
@@ -139,7 +140,7 @@ import {
 import { buildLocalUnifac } from "../case/unifacGroups.js";
 import { useCoarsePointer, useNarrowViewport } from "./methods/methodsChrome.js";
 import {
-  METHOD_DISCIPLINES, METHOD_TOOLS, familyOf, setActiveMethodTool, theoryUrl, wordsFamilyId,
+  METHOD_TOOLS, familyOf, treeIndex, setActiveMethodTool, theoryUrl, wordsFamilyId,
   useActiveMethodTool,
   type MethodTool, type MethodToolId,
 } from "./methods/registry.js";
@@ -826,20 +827,28 @@ function ToolChooser({ tool }: { tool: MethodToolId | null }) {
   // fit question and the pointer question are separate).  One Mantine size
   // step up under a finger; the lineup is identical either way.
   const coarse = useCoarsePointer();
-  //  GROUPED BY DISCIPLINE (owner, 2026-08-30: 23 tools had outgrown a flat
-  //  list).  The shelf labels and their order have ONE home,
-  //  METHOD_DISCIPLINES in the registry; this map cannot drift from it, and
-  //  a discipline with no tools simply does not render.
-  const data = useMemo(
-    () => METHOD_DISCIPLINES.map((d) => ({
-      group: d,
-      items: METHOD_TOOLS.filter((m) => m.discipline === d).map((m) => ({
-        value: m.id,
-        label: m.status === "live" ? m.label : `${m.label} (planned)`,
-        disabled: m.status !== "live",
-      })),
-    })).filter((g) => g.items.length > 0),
-    []);
+  //  GROUPED BY THE TREE (C674 S2, 2026-12-12; before: by discipline, owner
+  //  2026-08-30).  One group per node that holds chapters, titled with its
+  //  path ("Unit operations > Separations > Distillation"), in tree order: the
+  //  tree (curriculumTree.ts) is the one home of the arrangement.  A tool
+  //  planned and not live keeps its place in its old discipline group.
+  const data = useMemo(() => {
+    const ix = treeIndex();
+    const groups: { group: string; items: { value: string; label: string; disabled: boolean }[] }[] = [];
+    for (const { node, path } of ix.nodes) {
+      const items = node.children
+        .filter((c): c is ChapterRef => isChapterRef(c) && ix.homeOf.get(c.tool) === node)
+        .map((c) => METHOD_TOOLS.find((m) => m.id === c.tool))
+        .filter((m): m is NonNullable<typeof m> => !!m)
+        .map((m) => ({ value: m.id as string, label: m.label, disabled: false }));
+      if (items.length > 0)
+        groups.push({ group: path.slice(1).map((n) => n.title).join(" > ") || node.title, items });
+    }
+    const planned = METHOD_TOOLS.filter((m) => m.status !== "live")
+      .map((m) => ({ value: m.id as string, label: `${m.label} (planned)`, disabled: true }));
+    if (planned.length > 0) groups.push({ group: "Planned", items: planned });
+    return groups;
+  }, []);
   return (
     <Box style={{
       flexShrink: 0, display: "flex", alignItems: "center", gap: 8,
