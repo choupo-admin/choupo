@@ -16,3 +16,12 @@
 
 tearStreams           ( Recycle );
 recycleSolver          Newton;
+
+//  THE TEAR IS CLOSED TO ITS FIXED POINT (C661 A2b).  At the default 1e-5
+//  the Newton stops one step short: the published Recycle and the stream the
+//  mixer last read differ by a few parts in 1e7 of flow, and the mixer's
+//  first law shows that gap as -0.0006 kW unattributed once the dissolved
+//  ions carry an enthalpy (C661 A2).  At 1e-9 the gap is 2.5e-8 kW and the
+//  answer is the fixed point (1e-9 and 1e-11 agree to twelve digits;
+//  C_ion 18.6128 at 1e-5 -> 18.6046 here, the 1e-5 stop's own error).
+recycleTol             1e-9;

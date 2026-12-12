@@ -546,81 +546,126 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
     for (std::size_t i = 0; i < nsp; ++i)
         Z += std::fabs(st.charge[i]) * st.molality[i];
 
-    // Cache the pair virials needed this pass: one Pair per (cation,anion).
-    // Keyed by "cation|anion"; read once.
-    std::map<std::string, Pair> pairCache;
-    auto pairOf = [&](const std::string& c, const std::string& a) -> const Pair&
+    // THE PARAMETER TABLE OF THIS ION SET (C661 slice C1).  Every virial the
+    // sums below read -- the (cation, anion) pair at T, theta, psi, lambda,
+    // zeta -- is a function of the species NAMES and of T only, so it is kept
+    // in dense arrays indexed by the species' positions and REUSED across
+    // calls while the name list and T are the same.  Before, each call built
+    // five string-keyed maps (a key concatenated and compared per term): on a
+    // 14-ion seawater that was most of a speciation's time, and a membrane
+    // module asks for one speciation per wall state.  The values are the ones
+    // the same readers return, so no number moves.  A fit's trial mixing
+    // value (activeMixingOverride) is never kept: such a call fills a table of
+    // its own, as before.
+    struct ParamTable
     {
-        const std::string key = c + "|" + a;
-        auto it = pairCache.find(key);
-        if (it != pairCache.end()) return it->second;
-        Pair p = readPair(c, a);
-        p.applyT(T);   // virials at THIS T (deviation form; exact 0 at 25 C)
-        return pairCache.emplace(key, std::move(p)).first->second;
+        std::vector<std::string> names;
+        double T = -1.0;
+        std::size_t n = 0;
+        std::vector<Pair>   pair;    std::vector<char> pairSet;     // n*n   [c*n + a]
+        std::vector<double> theta;   std::vector<char> thetaSet;    // n*n   [lo*n + hi]
+        std::vector<double> psi;     std::vector<char> psiSet;      // n^3   [(lo*n + hi)*n + opp]
+        std::vector<double> lambda;  std::vector<char> lambdaSet;   // n*n   [neutral*n + ion]
+        std::vector<double> zeta;    std::vector<char> zetaSet;     // n^3   [(neutral*n + c)*n + a]
+        void reset(const std::vector<std::string>& nm, double T_)
+        {
+            names = nm;  T = T_;  n = nm.size();
+            pair.assign(n * n, Pair());        pairSet.assign(n * n, 0);
+            theta.assign(n * n, 0.0);          thetaSet.assign(n * n, 0);
+            psi.assign(n * n * n, 0.0);        psiSet.assign(n * n * n, 0);
+            lambda.assign(n * n, 0.0);         lambdaSet.assign(n * n, 0);
+            zeta.assign(n * n * n, 0.0);       zetaSet.assign(n * n * n, 0);
+        }
+    };
+    static thread_local ParamTable keptTable;
+    ParamTable ownTable;
+    ParamTable& tab = activeMixingOverride ? ownTable : keptTable;
+    if (activeMixingOverride || tab.T != T || tab.names != st.name)
+        tab.reset(st.name, T);
+    const std::size_t nT = tab.n;
+
+    // One Pair per (cation, anion), virials at THIS T (deviation form; exact 0
+    // at 25 C); read once per ion set and T.
+    auto pairOf = [&](std::size_t c, std::size_t a) -> const Pair&
+    {
+        const std::size_t k = c * nT + a;
+        if (!tab.pairSet[k])
+        {
+            Pair p = readPair(st.name[c], st.name[a]);
+            p.applyT(T);
+            tab.pair[k] = std::move(p);
+            tab.pairSet[k] = 1;
+        }
+        return tab.pair[k];
     };
 
-    // Cache the ternary mixing parameters needed this pass (slice S3): theta_ij
-    // (like-sign pair) keyed "i|j", psi_ijk keyed "like1|like2|opp".  Read once.
-    // For a SINGLE salt there is at most one cation and one anion, so EVERY
-    // theta/psi sum below is empty -- the model collapses to the S2 binaries-only
-    // path EXACTLY (the single-salt oracle stays at 1.57e-14).
-    std::map<std::string, double> thetaCache;
-    auto thetaOf = [&](const std::string& i, const std::string& j) -> double
+    // The ternary mixing parameters (slice S3): theta_ij (like-sign pair),
+    // psi_ijk (two like-sign ions and one of the opposite sign).  For a SINGLE
+    // salt there is at most one cation and one anion, so EVERY theta/psi sum
+    // below is empty -- the model collapses to the S2 binaries-only path
+    // EXACTLY (the single-salt oracle stays at 1.57e-14).
+    auto thetaOf = [&](std::size_t i, std::size_t j) -> double
     {
-        const std::string key = (i < j ? i + "|" + j : j + "|" + i);
-        auto it = thetaCache.find(key);
-        if (it != thetaCache.end()) return it->second;
-        return thetaCache.emplace(key, readTheta(i, j)).first->second;
+        const std::size_t k = (i < j ? i * nT + j : j * nT + i);
+        if (!tab.thetaSet[k])
+        {
+            tab.theta[k] = readTheta(st.name[i], st.name[j]);
+            tab.thetaSet[k] = 1;
+        }
+        return tab.theta[k];
     };
-    std::map<std::string, double> psiCache;
-    auto psiOf = [&](const std::string& l1, const std::string& l2,
-                     const std::string& opp) -> double
+    auto psiOf = [&](std::size_t l1, std::size_t l2, std::size_t opp) -> double
     {
-        const std::string key = (l1 < l2 ? l1 + "|" + l2 : l2 + "|" + l1)
-                              + "|" + opp;
-        auto it = psiCache.find(key);
-        if (it != psiCache.end()) return it->second;
-        return psiCache.emplace(key, readPsi(l1, l2, opp)).first->second;
+        const std::size_t k = (l1 < l2 ? l1 * nT + l2 : l2 * nT + l1) * nT + opp;
+        if (!tab.psiSet[k])
+        {
+            tab.psi[k] = readPsi(st.name[l1], st.name[l2], st.name[opp]);
+            tab.psiSet[k] = 1;
+        }
+        return tab.psi[k];
     };
 
-    // Neutral interaction caches (S4): lambda_n,ion keyed "n|ion", zeta_n,c,a
-    // keyed "n|c|a".  Read once.  With NO neutral present (the S2/S3 path) these
-    // are never queried, so the single-salt oracle is untouched (1.57e-14).
-    std::map<std::string, double> lambdaCache;
-    auto lambdaOf = [&](const std::string& n, const std::string& ion) -> double
+    // Neutral interactions (S4): lambda_n,ion and zeta_n,c,a.  With NO neutral
+    // present (the S2/S3 path) these are never queried, so the single-salt
+    // oracle is untouched (1.57e-14).
+    auto lambdaOf = [&](std::size_t nu, std::size_t ion) -> double
     {
-        const std::string key = n + "|" + ion;
-        auto it = lambdaCache.find(key);
-        if (it != lambdaCache.end()) return it->second;
-        return lambdaCache.emplace(key, readLambda(n, ion)).first->second;
+        const std::size_t k = nu * nT + ion;
+        if (!tab.lambdaSet[k])
+        {
+            tab.lambda[k] = readLambda(st.name[nu], st.name[ion]);
+            tab.lambdaSet[k] = 1;
+        }
+        return tab.lambda[k];
     };
-    std::map<std::string, double> zetaCache;
-    auto zetaOf = [&](const std::string& n, const std::string& c,
-                      const std::string& a) -> double
+    auto zetaOf = [&](std::size_t nu, std::size_t c, std::size_t a) -> double
     {
-        const std::string key = n + "|" + c + "|" + a;
-        auto it = zetaCache.find(key);
-        if (it != zetaCache.end()) return it->second;
-        return zetaCache.emplace(key, readZeta(n, c, a)).first->second;
+        const std::size_t k = (nu * nT + c) * nT + a;
+        if (!tab.zetaSet[k])
+        {
+            tab.zeta[k] = readZeta(st.name[nu], st.name[c], st.name[a]);
+            tab.zetaSet[k] = 1;
+        }
+        return tab.zeta[k];
     };
 
     // E_theta(I) higher-order electrostatic mixing (Pitzer 1975) for like-sign
-    // pairs of DIFFERENT charge.  Cached per like-sign index pair this pass (I is
-    // fixed within a pass).  Returns {Phi_extra = E_theta, Phi' = E_theta'};
-    // for same-charge pairs (and single salts) both are 0 -- the oracle is
-    // untouched.  Phi_ij = theta_ij + E_theta_ij; Phi'_ij = E_theta'_ij.
-    std::map<std::string, std::pair<double, double>> ethetaCache;
+    // pairs of DIFFERENT charge.  Kept per like-sign index pair this pass (I is
+    // fixed within a pass, not across passes).  Returns {Phi_extra = E_theta,
+    // Phi' = E_theta'}; for same-charge pairs (and single salts) both are 0 --
+    // the oracle is untouched.  Phi_ij = theta_ij + E_theta_ij; Phi'_ij = E_theta'_ij.
+    std::vector<std::pair<double, double>> ethetaVal(nT * nT);
+    std::vector<char> ethetaSet(nT * nT, 0);
     auto ethetaOf = [&](std::size_t i, std::size_t j)
         -> const std::pair<double, double>&
     {
-        const std::string& ni = st.name[i];
-        const std::string& nj = st.name[j];
-        const std::string key = (ni < nj ? ni + "|" + nj : nj + "|" + ni);
-        auto it = ethetaCache.find(key);
-        if (it != ethetaCache.end()) return it->second;
-        return ethetaCache.emplace(
-            key, PitzerForm::Etheta(st.charge[i], st.charge[j], I, A))
-            .first->second;
+        const std::size_t k = (i < j ? i * nT + j : j * nT + i);
+        if (!ethetaSet[k])
+        {
+            ethetaVal[k] = PitzerForm::Etheta(st.charge[i], st.charge[j], I, A);
+            ethetaSet[k] = 1;
+        }
+        return ethetaVal[k];
     };
 
     // F = -A_phi[...] + sum_c sum_a m_c m_a B'_ca
@@ -631,7 +676,7 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
     for (std::size_t ci : cats)
         for (std::size_t ai : ans)
         {
-            const Pair& p = pairOf(st.name[ci], st.name[ai]);
+            const Pair& p = pairOf(ci, ai);
             F += st.molality[ci] * st.molality[ai]
                * PitzerForm::Bprime(I, p.beta1, p.beta2, p.alpha1, p.alpha2);
         }
@@ -650,7 +695,7 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
     for (std::size_t ci : cats)
         for (std::size_t ai : ans)
         {
-            const Pair& p = pairOf(st.name[ci], st.name[ai]);
+            const Pair& p = pairOf(ci, ai);
             sumMMC += st.molality[ci] * st.molality[ai]
                     * PitzerForm::Cgamma(p.Cphi, st.charge[ci], st.charge[ai]);
         }
@@ -671,7 +716,7 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
         double s = zc * zc * F;
         for (std::size_t ai : ans)
         {
-            const Pair& p = pairOf(st.name[ci], st.name[ai]);
+            const Pair& p = pairOf(ci, ai);
             const double B = PitzerForm::Bgamma(I, p.beta0, p.beta1, p.beta2,
                                                 p.alpha1, p.alpha2);
             const double C = PitzerForm::Cgamma(p.Cphi, zc, st.charge[ai]);
@@ -684,25 +729,25 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
         for (std::size_t cj : cats)
         {
             if (cj == ci) continue;
-            const double Phi = thetaOf(st.name[ci], st.name[cj])
+            const double Phi = thetaOf(ci, cj)
                              + ethetaOf(ci, cj).first;
             double t = 2.0 * Phi;
             for (std::size_t ai : ans)
-                t += st.molality[ai] * psiOf(st.name[ci], st.name[cj], st.name[ai]);
+                t += st.molality[ai] * psiOf(ci, cj, ai);
             s += st.molality[cj] * t;
         }
         // anion-anion triplets seen by this cation: sum_{a<a'} m_a m_a' psi_Maa'
         for (std::size_t p = 0; p < ans.size(); ++p)
             for (std::size_t q = p + 1; q < ans.size(); ++q)
                 s += st.molality[ans[p]] * st.molality[ans[q]]
-                   * psiOf(st.name[ans[p]], st.name[ans[q]], st.name[ci]);
+                   * psiOf(ans[p], ans[q], ci);
         // NEUTRAL legs (S4): + 2 sum_n m_n lambda_n,c + sum_n sum_a m_n m_a zeta_n,c,a
         for (std::size_t ni : neus)
         {
-            s += 2.0 * st.molality[ni] * lambdaOf(st.name[ni], st.name[ci]);
+            s += 2.0 * st.molality[ni] * lambdaOf(ni, ci);
             for (std::size_t ai : ans)
                 s += st.molality[ni] * st.molality[ai]
-                   * zetaOf(st.name[ni], st.name[ci], st.name[ai]);
+                   * zetaOf(ni, ci, ai);
         }
         lnG[st.name[ci]] = s;
     }
@@ -716,7 +761,7 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
         double s = za * za * F;
         for (std::size_t ci : cats)
         {
-            const Pair& p = pairOf(st.name[ci], st.name[ai]);
+            const Pair& p = pairOf(ci, ai);
             const double B = PitzerForm::Bgamma(I, p.beta0, p.beta1, p.beta2,
                                                 p.alpha1, p.alpha2);
             const double C = PitzerForm::Cgamma(p.Cphi, st.charge[ci], za);
@@ -729,25 +774,25 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
         for (std::size_t aj : ans)
         {
             if (aj == ai) continue;
-            const double Phi = thetaOf(st.name[ai], st.name[aj])
+            const double Phi = thetaOf(ai, aj)
                              + ethetaOf(ai, aj).first;
             double t = 2.0 * Phi;
             for (std::size_t ci : cats)
-                t += st.molality[ci] * psiOf(st.name[ai], st.name[aj], st.name[ci]);
+                t += st.molality[ci] * psiOf(ai, aj, ci);
             s += st.molality[aj] * t;
         }
         // cation-cation triplets seen by this anion: sum_{c<c'} m_c m_c' psi_Xcc'
         for (std::size_t p = 0; p < cats.size(); ++p)
             for (std::size_t q = p + 1; q < cats.size(); ++q)
                 s += st.molality[cats[p]] * st.molality[cats[q]]
-                   * psiOf(st.name[cats[p]], st.name[cats[q]], st.name[ai]);
+                   * psiOf(cats[p], cats[q], ai);
         // NEUTRAL legs (S4): + 2 sum_n m_n lambda_n,a + sum_n sum_c m_n m_c zeta_n,c,a
         for (std::size_t ni : neus)
         {
-            s += 2.0 * st.molality[ni] * lambdaOf(st.name[ni], st.name[ai]);
+            s += 2.0 * st.molality[ni] * lambdaOf(ni, ai);
             for (std::size_t ci : cats)
                 s += st.molality[ni] * st.molality[ci]
-                   * zetaOf(st.name[ni], st.name[ci], st.name[ai]);
+                   * zetaOf(ni, ci, ai);
         }
         lnG[st.name[ai]] = s;
     }
@@ -760,13 +805,13 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
     {
         double s = 0.0;
         for (std::size_t ci : cats)
-            s += 2.0 * st.molality[ci] * lambdaOf(st.name[ni], st.name[ci]);
+            s += 2.0 * st.molality[ci] * lambdaOf(ni, ci);
         for (std::size_t ai : ans)
-            s += 2.0 * st.molality[ai] * lambdaOf(st.name[ni], st.name[ai]);
+            s += 2.0 * st.molality[ai] * lambdaOf(ni, ai);
         for (std::size_t ci : cats)
             for (std::size_t ai : ans)
                 s += st.molality[ci] * st.molality[ai]
-                   * zetaOf(st.name[ni], st.name[ci], st.name[ai]);
+                   * zetaOf(ni, ci, ai);
         if (s != 0.0) lnG[st.name[ni]] = s;   // keep gamma=1 fallback when empty
     }
 
@@ -800,7 +845,7 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
         for (std::size_t ci : cats)
             for (std::size_t ai : ans)
             {
-                const Pair& p = pairOf(st.name[ci], st.name[ai]);
+                const Pair& p = pairOf(ci, ai);
                 const double Bp = PitzerForm::Bphi(I, p.beta0, p.beta1, p.beta2,
                                                    p.alpha1, p.alpha2);
                 const double C  = PitzerForm::Cgamma(p.Cphi, st.charge[ci],
@@ -812,12 +857,12 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
             for (std::size_t q = p + 1; q < cats.size(); ++q)
             {
                 const auto& et = ethetaOf(cats[p], cats[q]);   // {E_theta, E_theta'}
-                const double phiPhi = thetaOf(st.name[cats[p]], st.name[cats[q]])
+                const double phiPhi = thetaOf(cats[p], cats[q])
                                     + et.first + I * et.second;
                 double t = phiPhi;
                 for (std::size_t ai : ans)
                     t += st.molality[ai]
-                       * psiOf(st.name[cats[p]], st.name[cats[q]], st.name[ai]);
+                       * psiOf(cats[p], cats[q], ai);
                 osm += st.molality[cats[p]] * st.molality[cats[q]] * t;
             }
         // anion-anion mixing (strict a<a'): Phi^phi_aa' + sum_c m_c psi_aa'c
@@ -825,12 +870,12 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
             for (std::size_t q = p + 1; q < ans.size(); ++q)
             {
                 const auto& et = ethetaOf(ans[p], ans[q]);
-                const double phiPhi = thetaOf(st.name[ans[p]], st.name[ans[q]])
+                const double phiPhi = thetaOf(ans[p], ans[q])
                                     + et.first + I * et.second;
                 double t = phiPhi;
                 for (std::size_t ci : cats)
                     t += st.molality[ci]
-                       * psiOf(st.name[ans[p]], st.name[ans[q]], st.name[ci]);
+                       * psiOf(ans[p], ans[q], ci);
                 osm += st.molality[ans[p]] * st.molality[ans[q]] * t;
             }
         // neutral legs: lambda_n,ion (n with every ion) + zeta_n,c,a triplets
@@ -838,14 +883,14 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
         {
             for (std::size_t ci : cats)
                 osm += st.molality[ni] * st.molality[ci]
-                     * lambdaOf(st.name[ni], st.name[ci]);
+                     * lambdaOf(ni, ci);
             for (std::size_t ai : ans)
                 osm += st.molality[ni] * st.molality[ai]
-                     * lambdaOf(st.name[ni], st.name[ai]);
+                     * lambdaOf(ni, ai);
             for (std::size_t ci : cats)
                 for (std::size_t ai : ans)
                     osm += st.molality[ni] * st.molality[ci] * st.molality[ai]
-                         * zetaOf(st.name[ni], st.name[ci], st.name[ai]);
+                         * zetaOf(ni, ci, ai);
         }
 
         const double phi = (sumM > 0.0) ? 1.0 + 2.0 * osm / sumM : 1.0;

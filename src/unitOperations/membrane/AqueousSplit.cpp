@@ -66,20 +66,37 @@ AqueousSplitSpec readAqueousSplit(const DictPtr& split, const std::string& who0)
             throw std::runtime_error(who + " declares `" + k + "`, which it"
                 " does not read.  It reads `component`, `acid`, `base`, `pH`,"
                 " `pHSource` and `rejection {}`.");
+    const bool solveWord = split->found("pH") && isWord(split, "pH")
+                        && split->lookupWord("pH") == "solve";
     for (const char* k : {"component", "acid", "base", "pH", "pHSource", "rejection"})
-        if (!split->found(k))
+        if (!split->found(k) && !(solveWord && std::string(k) == "pHSource"))
             throw std::runtime_error(who + " declares no `" + std::string(k)
                 + "` -- every key is required (the pH is DECLARED in Stage 1,"
                   " and the case must say where it comes from).");
     s.component = split->lookupWord("component");
     s.acid      = split->lookupWord("acid");
     s.base      = split->lookupWord("base");
-    s.pH        = split->lookupScalar("pH");
-    s.pHSource  = split->lookupWord("pHSource");
-    if (!(s.pH >= 0.0 && s.pH <= 14.0))
-        throw std::runtime_error(who + ": pH " + fmt(s.pH) + " is outside [0, 14].");
-    if (s.pHSource.empty())
-        throw std::runtime_error(who + ": `pHSource` is empty.");
+    if (solveWord)
+    {
+        if (split->found("pHSource"))
+            throw std::runtime_error(who + ": `pH solve;` and `pHSource` together"
+                " -- a SOLVED pH has no source to declare (the package's"
+                " electroneutrality gives it); a declared number takes a"
+                " `pHSource`.");
+        s.pHSolve = true;
+    }
+    else
+    {
+        if (isWord(split, "pH"))
+            throw std::runtime_error(who + ": `pH` is the word `" + split->lookupWord("pH")
+                + "`; write a number in [0, 14] or `solve`.");
+        s.pH        = split->lookupScalar("pH");
+        s.pHSource  = split->lookupWord("pHSource");
+        if (!(s.pH >= 0.0 && s.pH <= 14.0))
+            throw std::runtime_error(who + ": pH " + fmt(s.pH) + " is outside [0, 14].");
+        if (s.pHSource.empty())
+            throw std::runtime_error(who + ": `pHSource` is empty.");
+    }
 
     auto r = split->subDict("rejection");
     const auto keys = r->keys();
@@ -157,7 +174,8 @@ AqueousSplitSpec readAqueousSplit(const DictPtr& split, const std::string& who0)
 SplitState splitAt(const ThermoPackage& thermo,
                    const AqueousSplitSpec& spec,
                    const std::vector<std::pair<std::size_t, scalar>>& bulk,
-                   scalar rho, scalar T, scalar pH, int verbosity)
+                   scalar rho, scalar T, scalar pH, int verbosity,
+                   bool solvePH)
 {
     const auto& chem = thermo.aqueousChemistry();
     if (!chem.declared || chem.activityModel.empty())
@@ -175,7 +193,7 @@ SplitState splitAt(const ThermoPackage& thermo,
             + " kg/m3, not less than the solution density " + fmt(rho) + ".");
 
     electrolyte::SpeciationInput in;
-    in.solvePH = false;
+    in.solvePH = solvePH;
     in.pH      = pH;
     in.T       = T;
     bool sawComponent = false;
@@ -190,7 +208,11 @@ SplitState splitAt(const ThermoPackage& thermo,
                 " `dissociatesTo`) -- the package cannot speciate what it cannot"
                 " map to species, and no name-identity fallback is applied.");
         for (const auto& st : it->second)
-            in.totals[st.species] += st.nu * b.second * 1.0e3 / water;
+            //  H and OH are the proton MEDIATORS of every family, never a
+            //  conserved total (a titrant NaOH bridges onto Na + OH): the
+            //  speciation closes them by electroneutrality (C661 C1).
+            if (st.species.key != "H" && st.species.key != "OH")
+                in.totals[st.species] += st.nu * b.second * 1.0e3 / water;
         if (nm == spec.component)
         {
             sawComponent = true;
@@ -209,6 +231,7 @@ SplitState splitAt(const ThermoPackage& thermo,
     const electrolyte::SpeciationResult res = thermo.speciateAqueous(in, verbosity);
     SplitState st;
     st.I = res.I;
+    st.pH = solvePH ? res.pH : pH;
     st.beyondDomain = res.activityBeyondDomain;
     st.domainNote   = res.activityDomainNote;
     st.pHScale      = res.pHScale;
@@ -230,7 +253,7 @@ SplitState splitAt(const ThermoPackage& thermo,
         throw std::runtime_error("aqueousSplit: neither form is present in the"
             " speciated bulk.");
     st.alpha = st.m_base / tot;
-    st.pKa_apparent = pH + std::log10(st.m_acid / st.m_base);
+    st.pKa_apparent = st.pH + std::log10(st.m_acid / st.m_base);
 
     bool found = false;
     for (const auto& r : thermo.speciator().reactions())

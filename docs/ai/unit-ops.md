@@ -1368,7 +1368,9 @@ is published, never corrected; a feed that cannot fill the duct is
 ANNOUNCED as under-flushed, with the effective mixing).  Its design sheet
 (`type pressureExchanger` in the postDict's `sizing { units ( ... ) }`,
 `designRules { ratedFlowPerUnit 60 m3/h; source "..."; }`) is an array of
-rotors, `ceil(Q_LP / ratedFlowPerUnit)`, NOT costed (no Turton set covers
+rotors, `ceil(Q_LP / ratedFlowPerUnit)` or, declared, `installed { count N;
+source "..."; reason "..."; }` (announced; refused when Q_LP/N leaves
+[minFlowPerUnit, ratedFlowPerUnit]), NOT costed (no Turton set covers
 it).  Witness `membrane27_swro_energy_recovery`: HP pump + exchanger +
 booster + one SW30HR-380 stage, the specific energy decomposed.  Record:
 `docs/design/a-pressure-exchanger-is-three-balances.md`.

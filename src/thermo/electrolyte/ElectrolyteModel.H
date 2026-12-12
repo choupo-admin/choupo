@@ -171,6 +171,28 @@ public:
     virtual scalar lphiConsistencyGap(scalar molality, scalar T) const
     { (void)molality; (void)T; return 0.0; }
     virtual scalar lphiConsistencyTolerance() const { return 0.0; }
+
+    // ---- C661 A1, 2026-12-09: the entropy partner of the aqueous reference,
+    //      read by the aqueous caloric door (thermo/AqueousCaloric.H).  Added
+    //      at the END of the class so no line a lesson cites above moved. ----
+
+    // Does ln gamma_pm come from the SAME excess-Gibbs surface as the water
+    // activity (Pitzer, eNRTL: yes)?  A model whose a_w and L_phi are separate
+    // fitted correlations answers false, and the door refuses its entropy (R6).
+    virtual bool hasLnGammaAccessor() const { return false; }
+    // The salt's formula: nu_c cations of charge z_c, nu_a anions of charge
+    // magnitude z_a.
+    virtual void saltStoichiometry(scalar& nu_c, scalar& nu_a,
+                                   scalar& z_c, scalar& z_a) const
+    { nu_c = nu_a = z_c = z_a = 1.0; }
+    // Do both ions carry sAq (the conventional partial molar entropy at
+    // infinite dilution, S(H+,aq) = 0)?
+    virtual bool hasAqueousEntropy() const { return false; }
+    // s°_salt(T) = sum nu sAq + INT_298.15^T cp_eff/T' dT' [J/(mol K) salt],
+    // with cp_eff the heat capacity the standard enthalpy
+    // aqueousSaltEnthalpy(0, T) IMPLIES (cp_eff = d h°/dT), so h° and s° are
+    // Gibbs-Helmholtz consistent by construction.
+    virtual scalar standardSaltEntropy(scalar T) const { (void)T; return 0.0; }
 };
 
 } // namespace Choupo

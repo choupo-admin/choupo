@@ -76,7 +76,7 @@ constexpr scalar kgwFloor       = 1.0e-12;      // kg water
 //  and an enthalpy passes MOLE FRACTIONS: x_water = 1e-9 would be speciated
 //  at an absurd molality.  0.5 = water is the majority of what it is the
 //  declared solvent of.  The cost is stated: H steps at the bound.
-constexpr scalar reactionHeatSolventBound = 0.5;
+constexpr scalar reactionHeatSolventBound = ReactiveVLE::reactionHeatSolventBound;
 
 //  The ORGANIC split -- an inner Newton on the equality of ACTIVITY
 //  ln(gamma_org x_org) = ln(gamma_aq x_aq), solved to machine precision
@@ -246,6 +246,19 @@ ReactiveVLE::speciateAsLiquid(scalar T_K, const sVector& nApp) const
         *spec_, in, cfg_.admittedSolids, 0,
         solidEq::SolidEquilibriumService::Route::coupled,
         /*narrate*/ false).aqueous;
+}
+
+SpeciationResult
+ReactiveVLE::speciatePlain(scalar T_K, const sVector& nApp) const
+{
+    const scalar nW = (cfg_.solventIdx < nApp.size())
+                    ? nApp[cfg_.solventIdx] : 0.0;
+    const scalar kgw = nW * cfg_.solventMW;
+    if (kgw <= num::kgwFloor)
+        throw std::runtime_error("ReactiveVLE::speciatePlain: the material"
+            " carries no solvent water -- there is no aqueous phase to"
+            " speciate.");
+    return spec_->solve(liquidInput(T_K, nApp, kgw), 0);
 }
 
 SpeciationInput
@@ -512,6 +525,28 @@ std::string ReactiveVLE::neutralSpeciesForBridge(
             { same = false; break; }
         }
         if (same) out += (out.empty() ? "" : "|") + r.species;
+    }
+    //  C661 R (2026-12-09): a NEUTRAL MASTER is its own neutral species.
+    //  A component that bridges onto exactly one master, nu 1, of charge 0
+    //  (boron as H3BO3: the catalogue writes borate FROM boric acid, so
+    //  H3BO3 is the master and no reaction FORMS it) asks for a species
+    //  that no formation list can contain -- the search above, which reads
+    //  formed species only, came back empty and the package refused a
+    //  component whose reference form is the master itself.  Its reactions
+    //  are counted from that master (formation heat 0 by definition, as
+    //  speciesFormationHeat already prices a master).  Only reached when
+    //  the search found nothing, so no bridge that matched before moves.
+    if (out.empty() && want.size() == 1
+        && std::abs(want.begin()->second - 1.0) < 1.0e-12
+        && want.begin()->first != "H")
+    {
+        const std::string& m = want.begin()->first;
+        bool formed = false;
+        for (const auto& r : spec_->reactions())
+            if (r.species == m) { formed = true; break; }
+        scalar z = 1.0;
+        try { z = spec_->chargeOf(m); } catch (const std::exception&) {}
+        if (!formed && std::abs(z) < 1.0e-12) out = m;
     }
     return out;
 }

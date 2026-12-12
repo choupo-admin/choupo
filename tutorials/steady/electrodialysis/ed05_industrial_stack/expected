@@ -56,3 +56,7 @@ utility rectifier              power.electricity.eur_h 0.0404583153515  1e-4
 kpi     edStack                drawsPower       1                1e-4
 kpi     rectifier              drawsPower       1                1e-4
 kpi     rectifier              eta_rectifier    1                1e-4
+boundary global                 H_feeds_kW       -26597.5832423   1e-4
+boundary global                 Q_boundary_kW    0                1e-4
+boundary global                 H_products_kW    -26597.5832423   1e-4
+boundary global                 noBoundary       false            exact

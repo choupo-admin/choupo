@@ -11,10 +11,22 @@
   (the second pass's concentrate, back to the first pass's feed).  Wegstein
   with its full secant step, as membrane27: the exchanger loop's gain is
   1 - leakage, so a Newton step on it overshoots (see that case's solverDict).
+
+  recycleTol 2e-6, MEASURED, not chosen (2026-12-12).  The exchanger loop
+  amplifies whatever the units inside it leave unconverged by 1/(1 - gain),
+  about 100, so the tear cannot be closed below the units' own noise: from
+  a seed 8e-4 away this Wegstein reaches |dtear| = 1.7e-6 at iteration 18
+  and then stays between 0.9e-6 and 1.7e-6 (iterations 18 to 22 read:
+  1.68e-6, 0.85e-6, 1.15e-6, 1.61e-6, 1.38e-6); 1e-8 was asked for and is
+  not reachable with this solver.  WHY IT MATTERS: the first-pass feed
+  mixer is fed by the tear `conc2`, and the report prices its outlet as the
+  mixer left it at the LAST BUT ONE iterate, so the mixer shows a first-law
+  residual that is recycle lag, not physics: 1.6 kW of 238 kW at 4.6e-6
+  (the mixer alone, on the converged streams, closes to 0.0003 kW).
 \*---------------------------------------------------------------------------*/
 
 recycleSolver          Wegstein;
 recycleWegsteinQmin    -5;
 recycleWegsteinQmax    0;
 recycleMaxIter         800;
-recycleTol             1.0e-5;
+recycleTol             2.0e-6;

@@ -97,6 +97,15 @@ void ConstantRejection::readParameters(const DictPtr& params)
                 ratedIds_[k] = "fromAqueousSplit";
                 continue;
             }
+            //  `<solute> ( sameAs <other> );` (C661 S): the intrinsic rejection of
+            //  another solute of this block, resolved when the law resolves
+            //  (after any `fromRatedTest` derivation).  A charged species
+            //  rejected like the reference ion keeps the permeate neutral.
+            if (ws.size() == 2 && ws[0] == "sameAs")
+            {
+                sameAs_[k] = ws[1];
+                continue;
+            }
             if (ws.size() != 2 || ws[0] != "fromRatedTest")
                 throw std::runtime_error("transport constantRejection: the"
                     " intrinsic rejection of '" + k + "' is a word list -- the"
@@ -131,7 +140,7 @@ void ConstantRejection::readParameters(const DictPtr& params)
                   " ions' permeances.");
         R_[k] = R;
     }
-    if (R_.empty() && pendingRated_.empty())
+    if (R_.empty() && pendingRated_.empty() && sameAs_.empty())
         throw std::runtime_error(ctx + ": `rejection {}` is empty -- declare"
             " R_int for every solute of the feed.");
     read_ = true;
@@ -167,6 +176,27 @@ void ConstantRejection::resolveOnce(const TransportContext& ctx) const
               " no module record to derive it from (only a spiralWoundModule"
               " with `module <name>;` does).  Declare the intrinsic rejection"
               " as a number, with its `source`.");
+
+    //  `( sameAs <other> )`: copy the reference's R_int, which must be a
+    //  number or a derived value, never itself a `sameAs` (no chains, no
+    //  cycles).  Announced below as "(same as <other>)".
+    for (const auto& kv : sameAs_)
+    {
+        if (sameAs_.count(kv.second))
+            throw std::runtime_error("transport constantRejection: `rejection { "
+                + kv.first + " ( sameAs " + kv.second + " ); }` -- '" + kv.second
+                + "' is itself a `sameAs`; tie both to ONE reference with a"
+                  " number or a rated test.");
+        const auto ref = R_.find(kv.second);
+        if (ref == R_.end())
+            throw std::runtime_error("transport constantRejection: `rejection { "
+                + kv.first + " ( sameAs " + kv.second + " ); }` -- '" + kv.second
+                + "' has no intrinsic rejection in this block to be tied to.");
+        if (R_.count(kv.first))
+            throw std::runtime_error("transport constantRejection: '" + kv.first
+                + "' is declared twice (`sameAs` and a value).");
+        R_[kv.first] = ref->second;
+    }
 
     const ThermoPackage& thermo = ctx.thermo;
     const std::size_t Ns = ctx.soluteIdx.size();
@@ -229,6 +259,8 @@ void ConstantRejection::resolveOnce(const TransportContext& ctx) const
         if (std::find(derivedRated_.begin(), derivedRated_.end(), nm)
             != derivedRated_.end())
             std::cout << " (derived from the rated test)";
+        else if (sameAs_.count(nm))
+            std::cout << " (same as " << sameAs_.at(nm) << ")";
     }
     std::cout << "   (source: " << source_ << ")\n";
     if (perIon_)

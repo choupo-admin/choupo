@@ -209,3 +209,7 @@ kpi     ST1                    drawsPower       1                1e-4
 kpi     ST2                    drawsPower       1                1e-4
 kpi     ST3                    drawsPower       1                1e-4
 kpi     ST4                    drawsPower       1                1e-4
+boundary global                 H_feeds_kW       -26597.5832423   1e-4
+boundary global                 Q_boundary_kW    0                1e-4
+boundary global                 H_products_kW    -26597.5832423   1e-4
+boundary global                 noBoundary       false            exact

@@ -1,0 +1,97 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  EQUIPMENT SPECIFICATION SHEET -- WRITTEN BY THE RUN.
+
+  This file is REGENERATED WHOLE on every run: the `design/`
+  tree is removed and rebuilt, exactly as `converged/` is.  Do
+  not edit it -- an edit is destroyed by the next run without a
+  word.  The inputs that produced it are `system/postDict`'s
+  `sizing {}` block and the case's converged state.
+
+  It is a Choupo dictionary: every value carries the unit it is
+  in, named as the dict grammar names it.  The units are the
+  ones the SIZER declared where it computed the value; they are
+  not all canonical SI, which is why each one is written down.
+\*---------------------------------------------------------------------------*/
+
+recordType  designSheet;
+
+unit        "RO1";
+tag         MB-101B;
+equipment   membraneBank;
+item        train2;
+material    SS316;
+basis       "vessel length = elements x element length + end allowance; racks = ceil(vessels per train / vessels per rack), tiers x vessels-per-tier per rack; rack envelope from the declared pitch, base height and end margin; a free loading clearance of 1.000000 vessel length(s) at the +x end of the bank; element size read from the module record (1.016000 m x 0.203200 m); the vessel and rack numbers are the CASE's (vessel: assumed, end allowance: a 28.4 ft (8.66 m) 8-inch vessel (CompositesWorld, Santa Barbara plant) less eight 40-inch elements = 0.53 m, assumed to hold for this plant's vessel; outside diameter: ASSUMED for an 8-inch class vessel with its end closures, none read; rack: assumed, author-set round numbers; no open source gave a vessel pitch, rack size or aisle (DEV.md 4c C199 searched); clearance: assumed, ASSUMED: the elements are pushed into a vessel from one end, so a free length of one vessel is kept at that end (the practice the C199 brief states); the Hydranautics and LG Chem loading bulletins were found as search results only and state no clearance); per TRAIN of the 6 declared identical trains (Toray case study MC-CS-CAMPODEDALIAS-1910: six skids of 16 442 m3/d each (6 x 16 442 = 98 652 against the 98 664 m3/d it states))";
+
+//  THE PORTS BELOW ARE THE UNIT'S, NOT THIS ITEM'S.  `RO1` realises several
+//  physical items and the flowsheet wires only the unit; the streams between the
+//  items are internal to it and this engine does not model them.
+inlets
+{
+    port0
+    {
+        global      "roFeed";
+        bc          interior;
+        T           298.15 K;
+        P           5806090 Pa;
+        F           154.92467 kmol/s;
+        mdot        2856.98 kg/s;
+        vapourFraction 0;
+    }
+}
+
+outlets
+{
+    port0
+    {
+        global      "brine";
+        bc          tear;
+        T           298.15 K;
+        P           5736688.1 Pa;
+        F           81.881423 kmol/s;
+        mdot        1541.007 kg/s;
+        vapourFraction 0;
+    }
+    port1
+    {
+        global      "perm1";
+        bc          interior;
+        T           298.15 K;
+        P           100000 Pa;
+        F           73.04325 kmol/s;
+        mdot        1315.973 kg/s;
+        vapourFraction 0;
+    }
+}
+
+sizing
+{
+    baseHeight            0.3 m;
+    elementDiameter       0.2032 m;
+    elementLength         1.016 m;
+    elementsPerBank       [0 0 0 0 0] 1631;
+    elementsPerVessel     [0 0 0 0 0] 7;
+    endMargin             0.25 m;
+    envelopeHeight        1.9 m;
+    envelopeLength        15.784 m;
+    envelopeWidth         30 m;
+    loadingClearance      7.642 m;
+    membraneArea          60347 m2;
+    pitch                 0.4 m;
+    rackAisle             1.5 m;
+    rackHeight            1.9 m;
+    rackLength            8.142 m;
+    rackWidth             4.8 m;
+    racks                 [0 0 0 0 0] 5;
+    tierPitch             0.4 m;
+    tiers                 [0 0 0 0 0] 4;
+    trainIndex            [0 0 0 0 0] 2;
+    trains                [0 0 0 0 0] 6;
+    vesselEndAllowance    0.53 m;
+    vesselLength          7.642 m;
+    vesselOutsideDiameter 0.25 m;
+    vessels               [0 0 0 0 0] 233;
+    vesselsLastRack       [0 0 0 0 0] 41;
+    vesselsPerRack        [0 0 0 0 0] 48;
+    vesselsPerTier        [0 0 0 0 0] 12;
+    vesselsPlant          [0 0 0 0 0] 1398;
+}

@@ -1,7 +1,6 @@
 # check_feature_documented debt (DEV.md 4c C338): family, name, missing.  May only shrink: delete a row when the name is documented.
 ActivityModel	cosmoSAC	guide
 AqueousVolumetric	diluteVolume	guide
-AqueousVolumetric	standardStateVolumes	guide
 Atomizer	pressureNozzle	catalogue
 BedWallHeatTransfer	LiFinlayson	guide
 ConstantEstimator	RiaziDaubert	guide
@@ -23,4 +22,3 @@ Report	energyStreams	catalogue
 Report	profiles	catalogue
 Signal	prbs	catalogue
 SizeDistribution	tabular	guide+catalogue
-TransportModel	constantRejection	guide

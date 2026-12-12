@@ -34,7 +34,7 @@
   rows are tabulated in Reports > Second law and exergy.
 \*---------------------------------------------------------------------------*/
 
-import { secondLawBars, type SecondLawSurface, type SecondLawRow } from "../../case/secondLawSurface.js";
+import { secondLawBars, leastWorkBar, type SecondLawSurface, type SecondLawRow } from "../../case/secondLawSurface.js";
 import { Plot, PLOT_COLORS, PLOT_CONFIG, darkLayout } from "./plotly.js";
 import { ink } from "../../theme/inks";
 import { dutyLabel, formatSig, kWToDisplay, type DutyUnit } from "../../state/displayUnits.js";
@@ -85,6 +85,32 @@ export function SecondLawPlot({ surface, duty }: { surface: SecondLawSurface; du
     showlegend: false,
   }];
 
+  //  C661 B1: the plant's work against the thermodynamic minimum, beside the
+  //  destruction bars (bottom of the chart; the engine's PLANT row).
+  const lw = leastWorkBar(surface);
+  const lwData = lw === null ? [] : [{
+    type: "bar" as const,
+    orientation: "h" as const,
+    y: ["PLANT  work supplied", "PLANT  least work W_sep_min"],
+    x: [conv(lw.actualKW), conv(lw.leastKW)],
+    marker: { color: [ink("work"), ink("success")] },
+    text: [`${fmt(lw.actualKW)} ${U}`,
+           `${fmt(lw.leastKW)} ${U}` + (lw.etaII !== null ? ` · η_II ${(100 * lw.etaII).toFixed(1)} %` : "")],
+    textposition: "outside" as const,
+    cliponaxis: false,
+    hovertext: [
+      "net shaft work the plant is given",
+      `least work of separating the boundary streams at (T0, P0): W_sep_min = Σ G(out) − Σ G(in)`
+      + (plant?.exBoundaryKW != null ? `<br>boundary exergy ${fmt(plant.exBoundaryKW)} ${U}; residual (pressure and heat leaving) ${fmt(plant.exResidualKW ?? 0)} ${U}` : ""),
+    ],
+    hoverinfo: "text" as const,
+    showlegend: false,
+  }];
+  const lwNote = lw !== null
+    ? "<br>Bottom pair: W_sep_min is the least work any process needs to turn the feeds into these outlets at (T0, P0); "
+      + "the gap to the work supplied is how far the plant is from the thermodynamic minimum (η_II = W_sep_min / W)."
+    : plant?.wSepMinReason
+      ? `<br>Least work of separation not drawn (engine): ${plant.wSepMinReason}.` : "";
   const verdict = surface.violates > 0
     ? `✗ ${surface.violates} unit(s) VIOLATE the second law (S_gen < 0)`
     : `second law holds in ${surface.holds} unit(s)`
@@ -104,18 +130,18 @@ export function SecondLawPlot({ surface, duty }: { surface: SecondLawSurface; du
   const note = "The top bar is where the plant wastes the most useful energy: start there.  "
     + "S_gen = Σ(F s)out − Σ(F s)in − Σ Q/T is a LOWER bound (each heat at the temperature that favours the unit), "
     + "so a negative S_gen is a definite violation.  Shares are of the drawn units' total.  Same rows: Reports > Second law and exergy."
-    + unjudgedNote;
+    + unjudgedNote + lwNote;
 
   return (
     <Plot
-      data={data}
+      data={[...lwData, ...data]}
       layout={{
         ...darkLayout,
         title: { text: title, font: { ...darkLayout.font, size: 12 } },
-        margin: { l: 220, r: 140, t: 48, b: unjudged.length > 0 ? 92 : 70 },
+        margin: { l: 220, r: 140, t: 48, b: unjudged.length > 0 || lwNote ? 112 : 70 },
         bargap: 0.25,
         annotations: [{
-          xref: "paper", yref: "paper", x: 0, y: unjudged.length > 0 ? -0.18 : -0.14, xanchor: "left",
+          xref: "paper", yref: "paper", x: 0, y: unjudged.length > 0 || lwNote ? -0.2 : -0.14, xanchor: "left",
           text: note, showarrow: false, align: "left",
           font: { ...darkLayout.font, size: 10 },
         }],

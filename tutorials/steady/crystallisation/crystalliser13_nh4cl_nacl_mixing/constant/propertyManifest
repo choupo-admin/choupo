@@ -35,6 +35,7 @@ propertyManifest
         "chemistry/BaCO3aq-formation.dat"  "44172a03d23d5235fec4762e5dbab82769bab3bb583519868937c8763e347108";
         "chemistry/BaHCO3-formation.dat"  "d2683d814897dd8c108f955f45375013293e479cede8655a08874f5d0ece1654";
         "chemistry/BaOH-formation.dat"  "8a7ad6a11e03bdfebcaf667cccb59c1b27ca6237c955aa3a191957a0a142d481";
+        "chemistry/BaSO4aq-formation.dat"  "9f77636dd207af86ae1fbd84fd49a130d0dec51f7b293880df48c0e4d17f7c39";
         "chemistry/Barb-formation.dat"  "3a7c90f9e289b44f86d6cdcbb2540ca57b3455156facae7c1e1c88d2e70a5e58";
         "chemistry/Benz-formation.dat"  "2b798f22f2cc416308e3897d4cf3c0633a79cf2a0337fa0ec4b51e44584a127d";
         "chemistry/Bicine-formation.dat"  "53613fd0d466c5cb3ca19be27c98f1b6782b1398fdf1192d9427db026b231de6";
@@ -511,7 +512,7 @@ propertyManifest
         "components/anthophyllite.dat"  "89e06b33588416f86ca50dfdd0cc2724400faf478e4cb0a2f555568e87f1fef9";
         "components/artinite.dat"  "7081391146e189189caba17595c1a840396beea3dbdcefc7219186552a14e593";
         "components/asparticAcid.dat"  "f6ab6817018299a3b45ff12c4c935296116ceebf875d4a73509a5fa79c8bfdb0";
-        "components/barite.dat"  "cbc57b5630afb903c89a1e4af0a454ac0123c9764449d297463254dab7cd86f5";
+        "components/barite.dat"  "eb8a41f42f6229b0a922a11526dcd3ab9d0fa1041bf8b56865245cd63644a8e2";
         "components/benzene.dat"  "4867cea9c30ce24e49103b01b75373a551f9161410b53b7a0bedd4947cfcd124";
         "components/benzoBThiophene.dat"  "34f57109b8db02f67b6aa22a6839775aeebcf62cbece0caa56d4ec432585fb42";
         "components/benzoicAcid.dat"  "fd11a1d9e1b10218fa43b5a1ec069f1b8b4505427267539cf9fe0572a23a1ffc";
@@ -912,9 +913,10 @@ propertyManifest
         "parameters/Helmholtz/IAPWS95.dat"  "90905732d2876811da5bbd679749aca5880bd07fc05af9d08178149330efdfe1";
         "parameters/Henry/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
         "parameters/Pitzer/pairs/Ba-Br.dat"  "65dd21bc2299efe3f448b9e6c70e600c53aa61af6c15d848274f84e0d27928c5";
-        "parameters/Pitzer/pairs/Ba-Cl.dat"  "3955ca1e4be9a8566c489d1fd9491ef9b1cd95885b56fd26ac191663a2616e47";
+        "parameters/Pitzer/pairs/Ba-Cl.dat"  "3e05f2e2b96e2aad7ddb470c23e07bedd6020125d45038148ad60255966d7242";
         "parameters/Pitzer/pairs/Ba-I.dat"  "b527d133a479d63ee82d5f29be7606cfac9931f2de2188f3d9e035bee17e7669";
         "parameters/Pitzer/pairs/Ba-OH.dat"  "355dcaa559baff351c21ef06f89a8e3a1b88644c0bc9262a6aada4d9c283c8a8";
+        "parameters/Pitzer/pairs/Ba-SO4.dat"  "5c250b041a0fce5a3b0d79b8a83a53fea1458d6248cbfcf3e110a31bcb0b23e5";
         "parameters/Pitzer/pairs/Ca-Br.dat"  "9d2e2460dddc8d240f4f97c955e116e9dfeafc572f575d4e451231cb56222b1c";
         "parameters/Pitzer/pairs/Ca-Cl.dat"  "1c3095c13c78eac63a9f3a6ca617f65c0fc202a3952a6976f0a86ea8b5e1cb7f";
         "parameters/Pitzer/pairs/Ca-HCO3.dat"  "01812ac6e459cc3a17371e11459f3666eea462444aefe8ac241b9cfd65ef5837";
@@ -1031,7 +1033,7 @@ propertyManifest
         "species/BES.dat"  "cd70ff8ba0c1dea2fdec8ca64b723af310acfee2afb5f183383948877031daee";
         "species/BOH4.dat"  "7dcb473bb33b803cf7424689f069c5baed85dc831e3377391b5797f3831b7a61";
         "species/BTP.dat"  "10f6b7cb8a4a4495b088b69f5b367f58183f06ca7726a3f6824e091d7b403f33";
-        "species/Ba.dat"  "717f0c854850f7298094d96cc5b44234b43936fd5151968f31647573603906b6";
+        "species/Ba.dat"  "f6810576f7337677d4877f716db547a02ddb0a211834212e4bc48db5bab4b3ae";
         "species/Barb.dat"  "b93e5501f4f3364b5fc372eb199164a1f8741dd36e50049e5f63218f7be705cf";
         "species/Benz.dat"  "32f386bcfb0348a76c1047eca43e60013db90120dccd63a5a2eca87cf7c93a78";
         "species/Bicine.dat"  "4f41e5c082e536df9a254a6150f3207bc9d352b9f27c3af773bf8404ed4e8489";
@@ -1053,7 +1055,7 @@ propertyManifest
         "species/DIPSO.dat"  "fadb4d2b95dadc9e3a0d7a5f56b7b565001eee20cdc38e881e51b00337ed1939";
         "species/DMG.dat"  "f5d895ee55812996e58698e14f5209226ca485beb4cd3b9f11a3a471297da932";
         "species/Dglyc.dat"  "19c5b511a2ec21d8d0cd0f85391658a3507818e81c3e6a98ac05fd943312724a";
-        "species/F.dat"  "7b2951f961ea8cccca1c27ee305f7c819e1cc8563022a5256461637f56977626";
+        "species/F.dat"  "7c11d25cae853933085b3a8b0792674e88b2f8b03b2fd7b1e754d45c11f1f158";
         "species/FeII.dat"  "2ad7baa7441808385fffdcb9d9d134f2101d03ebc3d32b4fa0ade58b53456f15";
         "species/Formate.dat"  "8dd1fe39226ed3b674ab0cd5c28a6310a2779570a0cfec5af8df0d2484359592";
         "species/Fumar.dat"  "3e91e0ed4771d30c23db8a59edf882635194144839103a0644d14edff307cc6b";
@@ -1221,7 +1223,7 @@ propertyManifest
         "species/Piz.dat"  "99b82c583a3bdaf0b2a2f4b2f3ad639e430fcba760c63dc9078ffb2aca131808";
         "species/Propn.dat"  "a0850784bc198920b4ce7f7d851da33d3c99b00911315ed443df5113953b7eba";
         "species/SO4.dat"  "352fd2de8769dede4cacfd3f2535b652f73e8028630fd08fa5541f3e778ffcf4";
-        "species/Sr.dat"  "d3258f4a05032b4ce14274b5593facde2022d602ad7ecc3dc97741387c6c5439";
+        "species/Sr.dat"  "4e0ef557267108275d41b0d405f99a780224df1bd1afd5fa6d699f5d850adc3a";
         "species/Succ.dat"  "0100f5938234dd8b6d2e3f623c9cc3095d5a48896b7805321dfa50bb2a37062a";
         "species/Sulfite.dat"  "c6e261c3ef3e454f1e8316c2165c7ab544c64d932b6183c4f9e7c4022125009b";
         "species/TAPS.dat"  "72c326dc463391a3eb8e8de76559641af860812a30879315c200931f7ab925b1";

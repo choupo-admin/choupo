@@ -494,7 +494,11 @@ inline DictPtr findPitzerPair(const std::string& cation, const std::string& anio
         auditRegressedSaltRecord(parsedOnce(tp), "Pitzer " + cation + "-" + anion);
         return memo(bridgePitzerPair(parsedOnce(tp)));
     }
-    return nullptr;
+    //  C661 C1: the ABSENCE is memoised too.  Most (cation, anion) combinations
+    //  of a multi-ion brine have no record, and an unmemoised miss walked the
+    //  file system (getcwd + stat) on every activity evaluation: 6 minutes per
+    //  flowsheet pass on a 14-ion seawater with three membrane modules.
+    return memo(nullptr);
 }
 
 inline int ionCharge(const SpeciesId& id)
@@ -685,7 +689,7 @@ inline bool ionAqReference(
     for (const auto& [sp, nu] : bridge)
     {
         (void)nu;
-        auto r = findIon(sp);
+        auto r = findAqueousSpecies(sp);   // charged OR neutral (C661 C1): a neutral master (H3BO3, H4SiO4) carries hfAq on the same datum; findIon would refuse it
         if (!r || !r->found("hfAq"))
         {
             if (missing) *missing = sp;
@@ -717,6 +721,24 @@ inline bool ionAqReference(const std::string& cation, const std::string& anion,
 {
     return ionAqReference({ { cation, nu_c }, { anion, nu_a } },
                           hfAqSum, cpAqSum);
+}
+
+// C661 A1: the entropy partner of ionAqReference -- Sum nu_i * sAq_i
+// [J/(mol K) salt], the conventional partial molar entropies at infinite
+// dilution (S(H+,aq) = 0; the convention cancels for a neutral salt).  False
+// when an ion has no record or no `sAq` (the aqueous caloric door then
+// refuses the liquid's entropy by name).
+inline bool ionAqEntropy(const std::string& cation, const std::string& anion,
+                         double nu_c, double nu_a, double& sAqSum)
+{
+    sAqSum = 0.0;
+    for (const auto& [sp, nu] : { std::make_pair(cation, nu_c), std::make_pair(anion, nu_a) })
+    {
+        auto r = findIon(sp);
+        if (!r || !r->found("sAq")) return false;
+        sAqSum += nu * r->lookupScalar("sAq");
+    }
+    return true;
 }
 
 // Criss-Cobble 1964 (JACS 86, 5390, Table II): the salt's T-AVERAGED ionic

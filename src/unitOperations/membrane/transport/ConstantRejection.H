@@ -134,9 +134,10 @@ private:
     void resolveOnce(const TransportContext& ctx) const;
 
     bool                          read_ = false;
-    std::map<std::string, scalar> R_;          // component name -> R_int
+    mutable std::map<std::string, scalar> R_;  // component name -> R_int (sameAs filled at resolve)
     std::string                   source_;
     std::vector<std::string>      pendingRated_;   // fromRatedTest, not yet derived
+    std::map<std::string, std::string> sameAs_;    // solute -> reference solute (C661 S)
     std::vector<std::string>      derivedRated_;   // fromRatedTest, derived
     std::map<std::string, std::string> ratedIds_;  // solute -> the named test's id
 

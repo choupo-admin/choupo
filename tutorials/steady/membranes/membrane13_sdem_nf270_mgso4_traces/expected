@@ -27,3 +27,10 @@ kpi     NF                     Gamma_Na_avg     0.00165735737818 1e-4
 kpi     NF                     Gamma_SO4_avg    0.00246762687245 1e-4
 kpi     NF                     solute_closure_rel 4.76456032831e-16 abs:1e-09
 kpi     NF                     rho_feed         999.573263964    1e-4
+kpi     NF                     Q_kW             -0.00199601635086 1e-4
+boundary global                 H_feeds_kW       -4425.57526821   1e-4
+boundary global                 Q_boundary_kW    -0.00199601635086 1e-4
+boundary global                 H_products_kW    -4425.5772643    1e-4
+boundary global                 noBoundary       false            exact
+boundary global                 residual_denom_kW 0.00199601635086 1e-4
+utility NF                     cooling.-.unserved 1                1e-4

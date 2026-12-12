@@ -40,6 +40,7 @@ License
 #include "massTransfer/MassTransferModel.H"
 #include "massTransfer/Polarisation.H"
 #include "osmotic/OsmoticModel.H"
+#include "osmotic/Package.H"
 #include "pressureDrop/PressureDropModel.H"
 #include "thermo/electrolyte/SaltFromCatalogue.H"
 #include "thermo/electrolyte/ScalingIndices.H"
@@ -779,6 +780,50 @@ scalar h_ch = 0.7e-3, eps = 0.9, mu_feed = 0.0;
     }
     const std::size_t Ns = soluteIdx.size();
 
+    //  `osmotic { model package; }`: the pressure is the case's own aqueous
+    //  model's, pi = -R T ln a_w / v_w.  It needs the solutes and the water's
+    //  molar volume, which exist only here, so it is bound now.
+    if (auto* pkgOsm = dynamic_cast<PackageOsmotic*>(osmModel.get()))
+    {
+        std::vector<scalar> zW(Ncomp, 0.0);
+        zW[iWater] = 1.0;
+        const liquidProperty::Consumer whoVw{ type(), unitLabel };
+        liquidProperty::Request askVw;
+        askVw.thermo = &thermo; askVw.T = T_in; askVw.P = P_in; askVw.x = zW;
+        askVw.who = &whoVw;
+        const scalar rhoW = liquidProperty::density(askVw).value;   // kg/m3
+        pkgOsm->bind(thermo, soluteIdx, rho, MW_water / rhoW * 1.0e-3);
+        //  The feed's pressure by this law and by the ideal one, printed so
+        //  the reader sees what the water activity moves.
+        scalar mTot = 0.0;
+        for (std::size_t i = 0; i < Ncomp; ++i) mTot += z_in[i] * thermo.comp(i).MW();
+        std::vector<scalar> cFeed(Ns);
+        scalar piVH = 0.0;
+        for (std::size_t s = 0; s < Ns; ++s)
+        {
+            const std::size_t i = soluteIdx[s];
+            cFeed[s] = rho * z_in[i] * thermo.comp(i).MW() / mTot / thermo.comp(i).MW();
+            piVH += thermo.comp(i).dissociation() * 8314.462618 * T_in * cFeed[s];
+        }
+        const scalar piFeed = pkgOsm->pressure(cFeed, T_in);
+        char pb[160];
+        std::snprintf(pb, sizeof(pb), "; at the feed pi = %.4g bar (van't Hoff"
+            " nu R T c: %.4g bar)", static_cast<double>(piFeed * 1e-5),
+            static_cast<double>(piVH * 1e-5));
+        const std::string msg =
+            "osmotic pressure pi = -R T ln a_w / v_w from the case's aqueous"
+            " activity model '" + pkgOsm->activityModelName()
+            + "' at the wall and at the permeate (v_w = "
+            + std::to_string(pkgOsm->waterMolarVolume() * 1.0e6)
+            + " cm3/mol, pure water through the density door); the module and"
+              " the second-law ledger read the same water activity"
+            + std::string(pb);
+        if (verbosity >= 1)
+            std::cout << "  [osmotic] " << msg << "\n";
+        AdvisoryLog::instance().add("model", "info",
+            "membrane '" + unitLabel + "'", msg);
+    }
+
     //  AN ION-DECLARED FEED UNDER THE UNCOUPLED LAW IS SAID SO, WHATEVER ELSE
     //  THE CASE DECLARES.  This sentence used to live inside the scaling{}
     //  audit, so an ionic case with no audit block ran silent -- an
@@ -971,7 +1016,8 @@ scalar h_ch = 0.7e-3, eps = 0.9, mu_feed = 0.0;
             for (std::size_t i = 0; i < Ncomp; ++i)
                 if (i != iWater && thermo.comp(i).isNonvolatile())
                     bulkPairs.emplace_back(i, bulkIn.c[i]);
-            splitRun.st = membrane::splitAt(thermo, sp, bulkPairs, rho, T_in, sp.pH, 0);
+            splitRun.st = membrane::splitAt(thermo, sp, bulkPairs, rho, T_in, sp.pH, 0, sp.pHSolve);
+            if (sp.pHSolve) sp.pH = splitRun.st.pH;     // the SOLVED pH, for the KPI and the line
 
             //  alpha AT A RATED TEST: that test's pH and T, the component
             //  alone in water at the test's mass fraction (the probe's feed).
@@ -1043,15 +1089,17 @@ scalar h_ch = 0.7e-3, eps = 0.9, mu_feed = 0.0;
             char b[1400];
             std::snprintf(b, sizeof(b),
                 "%s split into %s (acid) and %s (base), FROZEN at the module inlet:"
-                " pH %.3f DECLARED (%s; %s) at %.2f K, I = %.4f mol/kg, activity model"
+                " pH %.3f %s (%s; %s) at %.2f K, I = %.4f mol/kg, activity model"
                 " '%s' (gamma_acid %.4f, gamma_base %.4f), the curated constant"
                 " pKa(T) = %.4f (log K %.4f) -> alpha = %.5f (apparent pKa %.4f);"
                 " %s; R_acid = %.6f, R_base = %.6f -> R_eff = %.6f for the component."
-                "  Stage 1: pH is a DECLARED label of the module, not a stream"
+                "  Stage 1: pH is a %s of the module, not a stream"
                 " property; the split is not re-resolved along the channel; both"
                 " forms share one film coefficient.",
                 s.c_str(), sp.acid.c_str(), sp.base.c_str(),
-                static_cast<double>(sp.pH), sp.pHSource.c_str(),
+                static_cast<double>(sp.pH), sp.pHSolve ? "SOLVED" : "DECLARED",
+                sp.pHSolve ? "the package's electroneutrality at the module inlet"
+                           : sp.pHSource.c_str(),
                 splitRun.st.pHScale.c_str(), static_cast<double>(T_in),
                 static_cast<double>(splitRun.st.I),
                 thermo.aqueousChemistry().activityModel.c_str(),
@@ -1062,7 +1110,8 @@ scalar h_ch = 0.7e-3, eps = 0.9, mu_feed = 0.0;
                 static_cast<double>(splitRun.st.alpha),
                 static_cast<double>(splitRun.st.pKa_apparent), how.c_str(),
                 static_cast<double>(splitRun.R_acid), static_cast<double>(splitRun.R_base),
-                static_cast<double>(splitRun.R_eff));
+                static_cast<double>(splitRun.R_eff),
+                sp.pHSolve ? "SOLVED value" : "DECLARED label");
             std::cout << "  [split] " << b << "\n";
             std::cerr << "[split] spiralWoundModule '" << unitLabel << "': " << b << "\n";
             AdvisoryLog::instance().add("approximation", "warning",
@@ -1142,12 +1191,19 @@ scalar h_ch = 0.7e-3, eps = 0.9, mu_feed = 0.0;
     // electroneutrality) and the saturation index of each requested mineral
     // is recorded.  The audit is READ-ONLY on the march: it never feeds back
     // into the transport, so the legacy numerics are untouched.
+    if (opDict->found("scaling"))
+        throw std::runtime_error("spiralWoundModule '" + unitLabel + "': a"
+            " `scaling { ... }` block inside `operation { }` is not read (it"
+            " would be ignored silently).  The scaling audit is a SIBLING of"
+            " `operation`, at the unit's own level:\n"
+            "    { name ...; type spiralWoundModule; operation { ... }"
+            " scaling { pH 8.2; ... } }");
     const bool doScaling = dict->found("scaling");
     std::vector<std::string> scaleMinerals;
     bool   scalePHsolve = false;
     scalar scalePH      = 7.0;
     const electrolyte::SpeciationSolver* specSolver = nullptr;
-    std::vector<SpeciesId> masterOfSolute;   // the declared bridge, per solute
+    std::vector<std::vector<SpeciesStoich>> masterOfSolute;   // the declared bridge, per solute
     std::vector<scalar> audRecovery, audI, audPH;            // per-module rows
     std::map<std::string, std::vector<scalar>> audSIbulk, audSIwall;
     // Industry calcite indices (LSI / Stiff-Davis / Ryznar), bulk + wall -- the
@@ -1227,9 +1283,26 @@ scalar h_ch = 0.7e-3, eps = 0.9, mu_feed = 0.0;
                 "K, Cl, SO4, HCO3, ... + water, with the electrolyte catalogue "
                 "in constant/electrolyte/).  A non-ionic / volatile solute is "
                 "in the feed.");
+        //  A solute enters the speciation by its DECLARED mapping: a neutral
+        //  species (H3BO3, CO2aq) or a titrant (NaOH -> Na + OH) has no
+        //  ions.dat row under its own name, and is admitted when every species
+        //  it maps to has one.  With no mapping the name must be a row, as
+        //  before.
+        std::vector<std::string> byMapping;
         for (std::size_t s = 0; s < Ns; ++s)
         {
             const std::string nm = thermo.comp(soluteIdx[s]).name();
+            if (!electrolyte::findAqueousSpecies(nm))
+            {
+                const auto& amap = thermo.aqueousChemistry().aqueousMapping;
+                auto it = amap.find(ComponentId(nm));
+                bool ok = it != amap.end() && !it->second.empty();
+                if (ok)
+                    for (const auto& st : it->second)
+                        if (!electrolyte::findAqueousSpecies(st.species.key))
+                            ok = false;
+                if (ok) { byMapping.push_back(nm); continue; }
+            }
             if (!electrolyte::findAqueousSpecies(nm))
                 throw std::runtime_error("spiralWoundModule scaling{}: "
                     "component '" + nm + "' has no row in ions.dat -- the "
@@ -1238,6 +1311,19 @@ scalar h_ch = 0.7e-3, eps = 0.9, mu_feed = 0.0;
                     "+ water, and the catalogue in constant/electrolyte/.");
         }
 
+        if (!byMapping.empty())
+        {
+            std::string l;
+            for (const auto& n : byMapping) l += " " + n;
+            const std::string msg = "scaling audit: component(s)" + l
+                + " have no ions.dat row under their own name and enter the"
+                  " speciation by their declared aqueous mapping (neutral"
+                  " species or titrants mapped to masters)";
+            if (verbosity >= 1)
+                std::cout << "  [scaling] " << msg << "\n";
+            AdvisoryLog::instance().add("model", "info",
+                "membrane '" + unitLabel + "'", msg);
+        }
         if (verbosity >= 1)
             std::cout << "  [scaling] molalities from kmol/m3 at rho = " << rho
                       << " kg/m3 (dilute aqueous closure)\n";
@@ -1296,8 +1382,14 @@ scalar h_ch = 0.7e-3, eps = 0.9, mu_feed = 0.0;
         // here by name, before any physics runs.
         masterOfSolute.resize(Ns);
         for (std::size_t s = 0; s < Ns; ++s)
-            masterOfSolute[s] = thermo.aqueousChemistry().singleMaster(
-                ComponentId(thermo.comp(soluteIdx[s]).name()));
+        {
+            const ComponentId cid(thermo.comp(soluteIdx[s]).name());
+            const auto& amap = thermo.aqueousChemistry().aqueousMapping;
+            auto it = amap.find(cid);
+            if (it == amap.end() || it->second.empty())
+                (void) thermo.aqueousChemistry().singleMaster(cid); // refuses by name
+            masterOfSolute[s] = it->second;
+        }
 
         electrolyte::SpeciationInput in;
         in.solvePH = scalePHsolve;
@@ -1305,8 +1397,12 @@ scalar h_ch = 0.7e-3, eps = 0.9, mu_feed = 0.0;
         in.T       = T_in;
         for (std::size_t s = 0; s < Ns; ++s)
             if (c_b[s] > 1.0e-30)
-                in.totals[masterOfSolute[s]]
-                    = c_b[s] * 1.0e3 / rho;        // kmol/m3 -> mol/kg water
+                for (const auto& st : masterOfSolute[s])
+                    //  H and OH are the proton MEDIATORS of every family, never a
+                    //  conserved total (a titrant NaOH bridges onto Na + OH): the
+                    //  speciation closes them by electroneutrality (C661 C1).
+                    if (st.species.key != "H" && st.species.key != "OH")
+                        in.totals[st.species] += st.nu * (c_b[s] * 1.0e3 / rho);  // kmol/m3 -> mol/kg water
         const auto feedRes = specSolver->solve(in, verbosity);
 
         // THE CHAIN BEHIND THE INDEX.  A saturation index is a five-step
@@ -1322,10 +1418,11 @@ scalar h_ch = 0.7e-3, eps = 0.9, mu_feed = 0.0;
                          "  [chain] 1. analytical totals -- what the water"
                          " analysis measures, and what the stream conserves\n";
             for (std::size_t s = 0; s < Ns; ++s)
-                if (in.totals.count(masterOfSolute[s]))
-                    std::printf("  [chain]      %-8s %12.6e mol/kg water\n",
-                        masterOfSolute[s].key.c_str(),
-                        in.totals.at(masterOfSolute[s]));
+                for (const auto& st : masterOfSolute[s])
+                    if (in.totals.count(st.species))
+                        std::printf("  [chain]      %-8s %12.6e mol/kg water\n",
+                            st.species.key.c_str(),
+                            in.totals.at(st.species));
 
             std::cout << "  [chain] 2. speciation -- each total distributes"
                          " over free ions and complexes\n"
@@ -1414,6 +1511,19 @@ scalar h_ch = 0.7e-3, eps = 0.9, mu_feed = 0.0;
     cols["J_w"] = {};
     cols["Q_b"] = {};
     cols["P_b"] = {};
+    //  C661 G: the student's profile along the pressure vessel.  Every column
+    //  is the model's own number at the station, none is a new model:
+    //    NDP_Pa      = J_w / A_w   (the flux law of every transport law, J_w = A_w (dP - dpi))
+    //    dP_trans_Pa = P_b - P_permeate
+    //    dpi_wall_Pa = dP_trans - NDP  (the osmotic pressure difference the wall
+    //                  state sets, wall minus permeate side: what the law solved)
+    //    CP_factor   = sum c_m / sum c_b  (the polarisation of the whole salt)
+    //    TDS_bulk_kg_m3 = sum c_b MW  (the bulk's dissolved solute)
+    cols["dP_trans_Pa"] = {};
+    cols["dpi_wall_Pa"] = {};
+    cols["NDP_Pa"] = {};
+    cols["CP_factor"] = {};
+    cols["TDS_bulk_kg_m3"] = {};
     //  k_film: ONE column when every solute sees the same coefficient (a
     //  constant, or a correlation on one diffusivity -- every case recorded
     //  before 2026-09-15); one column PER SOLUTE when the correlation prices
@@ -1488,6 +1598,22 @@ scalar h_ch = 0.7e-3, eps = 0.9, mu_feed = 0.0;
         cols["Q_b"].push_back(Q_b);
         cols["P_b"].push_back(P_b);
         {
+            const scalar dPt = P_b - P_perm;
+            const scalar ndp = (A_w_eff > 0.0) ? Jw / A_w_eff : 0.0;
+            scalar sumB = 0.0, sumM = 0.0, tds = 0.0;
+            for (std::size_t s = 0; s < Ns; ++s)
+            {
+                sumB += c_b[s];
+                if (st.c_m.size() == Ns) sumM += st.c_m[s];
+                tds  += c_b[s] * MW[soluteIdx[s]];
+            }
+            cols["dP_trans_Pa"].push_back(dPt);
+            cols["NDP_Pa"].push_back(ndp);
+            cols["dpi_wall_Pa"].push_back(dPt - ndp);
+            cols["CP_factor"].push_back(sumB > 0.0 ? sumM / sumB : 1.0);
+            cols["TDS_bulk_kg_m3"].push_back(tds);
+        }
+        {
             const MassTransferContext hyd = hydraulicsAt(Q_b);
             if (perSoluteK)
                 for (std::size_t s = 0; s < Ns; ++s)
@@ -1547,6 +1673,49 @@ scalar h_ch = 0.7e-3, eps = 0.9, mu_feed = 0.0;
     };
     auto sol = transportModel->localFluxes(makeCtx(Q_b));
     recordNode(0, 0.0, sol);
+
+    auto speciateAt = [&](const std::vector<scalar>& conc)
+    {
+        electrolyte::SpeciationInput in;
+        in.solvePH = scalePHsolve;
+        in.pH      = scalePH;
+        in.T       = T_in;
+        for (std::size_t s = 0; s < Ns; ++s)
+            if (conc[s] > 1.0e-30)
+                for (const auto& st : masterOfSolute[s])
+                    //  H and OH: the proton mediators, never a conserved total (C661 C1).
+                    if (st.species.key != "H" && st.species.key != "OH")
+                        in.totals[st.species]
+                        += st.nu * (conc[s] * 1.0e3 / rho);  // kmol/m3 -> mol/kg w
+        return specSolver->solve(in, 0);        // advisories still log
+    };
+
+    //  The feed's own scaling state (row 0 of the `scaling` table): the feed
+    //  bulk, and the wall at the first station.  Diagnostic, as the audit is.
+    struct FeedAudit { scalar I = 0, pH = 0; std::map<std::string, scalar> SIb, SIw;
+                       scalar LSIb = 0, LSIw = 0, SDb = 0, SDw = 0, RSIb = 0, RSIw = 0; };
+    FeedAudit feedAud;
+    if (doScaling && specSolver)
+    {
+        const auto fb = speciateAt(c_b);
+        const auto fw = speciateAt(sol.c_m);
+        feedAud.I = fb.I; feedAud.pH = fb.pH;
+        for (const auto& m : scaleMinerals)
+        {
+            feedAud.SIb[m] = fb.SI.at(m);
+            feedAud.SIw[m] = fw.SI.at(m);
+        }
+        if (doIndices)
+        {
+            const auto ixB = electrolyte::ScalingIndices::compute(
+                fb.pH, c_b[idxCa], c_b[idxHCO3], fb.I, T_in, logK_calcite_T);
+            const auto ixW = electrolyte::ScalingIndices::compute(
+                fw.pH, sol.c_m[idxCa], sol.c_m[idxHCO3], fw.I, T_in, logK_calcite_T);
+            feedAud.LSIb = ixB.LSI; feedAud.LSIw = ixW.LSI;
+            feedAud.SDb = ixB.stiffDavis; feedAud.SDw = ixW.stiffDavis;
+            feedAud.RSIb = ixB.RSI; feedAud.RSIw = ixW.RSI;
+        }
+    }
 
     const scalar Q_feed = Q_b;          // for per-element recovery
     int   globalNode = 0;
@@ -1637,18 +1806,6 @@ scalar h_ch = 0.7e-3, eps = 0.9, mu_feed = 0.0;
         // Diagnostic only -- never feeds back into the march.
         if (doScaling && !dry)
         {
-            auto speciateAt = [&](const std::vector<scalar>& conc)
-            {
-                electrolyte::SpeciationInput in;
-                in.solvePH = scalePHsolve;
-                in.pH      = scalePH;
-                in.T       = T_in;
-                for (std::size_t s = 0; s < Ns; ++s)
-                    if (conc[s] > 1.0e-30)
-                        in.totals[masterOfSolute[s]]
-                            = conc[s] * 1.0e3 / rho;    // kmol/m3 -> mol/kg w
-                return specSolver->solve(in, 0);        // advisories still log
-            };
             const auto rb = speciateAt(c_b);            // bulk concentrate
             const auto rw = speciateAt(sol.c_m);        // membrane wall
             audRecovery.push_back(elemRecovery.back());
@@ -1722,12 +1879,34 @@ scalar h_ch = 0.7e-3, eps = 0.9, mu_feed = 0.0;
     {
         // The unit profile becomes the per-module scaling table (one profile
         // per unit -- this replaces the per-node z-profile, announced).
-        UnitProfile p;
-        p.xAxis = "module";
+        UnitSideTable p;
+        p.name  = "scaling";
+        p.xAxis = "station";
         auto& pc = p.columns;
+        //  station 0 = the feed; station e = the exit of module e (bulk
+        //  concentrate and membrane wall).  C661 G: the table is a SIDE
+        //  table (`scaling.csv`); `profile.csv` stays the axial profile.
+        pc["station"].push_back(0.0);
+        pc["recovery_cum"].push_back(0.0);
+        pc["I_bulk"].push_back(feedAud.I);
+        pc["pH_bulk"].push_back(feedAud.pH);
+        for (const auto& m : scaleMinerals)
+        {
+            pc["SI_" + m + "_bulk"].push_back(feedAud.SIb[m]);
+            pc["SI_" + m + "_wall"].push_back(feedAud.SIw[m]);
+        }
+        if (doIndices)
+        {
+            pc["LSI_bulk"].push_back(feedAud.LSIb);
+            pc["LSI_wall"].push_back(feedAud.LSIw);
+            pc["StiffDavis_bulk"].push_back(feedAud.SDb);
+            pc["StiffDavis_wall"].push_back(feedAud.SDw);
+            pc["RSI_bulk"].push_back(feedAud.RSIb);
+            pc["RSI_wall"].push_back(feedAud.RSIw);
+        }
         for (int e = 0; e < nAudited; ++e)
         {
-            pc["module"].push_back(static_cast<scalar>(e + 1));
+            pc["station"].push_back(static_cast<scalar>(e + 1));
             pc["recovery_cum"].push_back(audRecovery[e]);
             pc["I_bulk"].push_back(audI[e]);
             pc["pH_bulk"].push_back(audPH[e]);
@@ -1746,10 +1925,10 @@ scalar h_ch = 0.7e-3, eps = 0.9, mu_feed = 0.0;
                 pc["RSI_wall"].push_back(audRSIwall[e]);
             }
         }
-        profile_ = std::move(p);
+        profile_->sideTables.push_back(std::move(p));
         if (verbosity >= 2)
-            std::cout << "  [scaling] unit profile = per-module scaling table"
-                         " (replaces the per-node z-profile)\n";
+            std::cout << "  [scaling] per-module scaling table -> scaling.csv"
+                         " (beside the axial profile.csv)\n";
 
         for (const auto& m : scaleMinerals)
         {

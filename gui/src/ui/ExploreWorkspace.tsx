@@ -117,7 +117,7 @@ import { mergeTernaryCsvs, workerCount } from "../case/ternaryParallel.js";
 import {
   BJERRUM_FAMILIES, bjerrumChunks, bjerrumEngineNotes, bjerrumOutput, bjerrumPhGrid,
   collapseChargeAdvisories, familyById, mergeBjerrumCsvs, parseChargeResiduals,
-  parseRefusalPoint,
+  parseRefusalPoint, splitPhMarkers,
 } from "../case/bjerrumSweep.js";
 import { BjerrumPlot } from "./plotting/BjerrumPlot.js";
 import { familyForProperty, mergeMethodCsvs, methodSpread, specForModel } from "../case/methodCompare.js";
@@ -461,6 +461,8 @@ export function ExploreWorkspace() {
   // With no case open, all three are empty → behaviour identical to the
   // standalone Explorer (mergeCatalogue returns the same CATALOGUE reference).
   const caseRaw = useStore((s) => s.caseFiles.rawFiles);
+  //  the pH each membrane pass of the OPEN case solved (kpi split_pH): drawn as markers on the Bjerrum plot
+  const runKpisForBjerrum = useStore((s) => s.runResult?.kpis);
   // catalogue (merged) = the flat NAME-LOOKUP pool (gating, metaByName);
   // caseList = the SEPARATE case-component list the browser shows apart from
   // the standard catalogue; localComponentFiles = those bodies flattened to the
@@ -2224,7 +2226,8 @@ export function ExploreWorkspace() {
                   T={spec.bjerrum.T} master={spec.bjerrum.master}
                   open={spec.bjerrum.atmosphere
                     ? { gas: spec.bjerrum.atmosphere.gas, pAtm: spec.bjerrum.atmosphere.pAtm }
-                    : null} />
+                    : null}
+                  markers={splitPhMarkers(runKpisForBjerrum as never)} />
               ) : plotType === "gibbsmap" && spec.gibbsmap ? (
                 <GibbsMapPanel
                   op={{

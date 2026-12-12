@@ -68,6 +68,7 @@ License
 #include "core/Advisory.H"
 #include "thermo/pureFluid/SaturationCurve.H"
 #include "thermo/liquidProperty/DensityResolver.H"   // C390: the pure-component liquid volume
+#include "thermo/LiquidPropertyDoor.H"                // C661 A3: the solution's density, for the solutes' apparent volume
 #include "thermo/liquidProperty/PureFluidLeaf.H"       // C390: a reference equation's own h(T, P)
 #include "thermo/RecordResolver.H"   // case-local mirrored constant/mixtures/ (sealing)
 
@@ -552,6 +553,15 @@ ThermoPackage::speciateReactiveAsLiquid(scalar T_K, const sVector& nApp) const
         throw std::runtime_error("ThermoPackage::speciateReactiveAsLiquid:"
             " the package declares no reactive chemistry.");
     return reactive_->speciateAsLiquid(T_K, nApp);
+}
+
+electrolyte::SpeciationResult
+ThermoPackage::speciateReactivePlain(scalar T_K, const sVector& nApp) const
+{
+    if (!reactive_)
+        throw std::runtime_error("ThermoPackage::speciateReactivePlain:"
+            " the package declares no reactive chemistry.");
+    return reactive_->speciatePlain(T_K, nApp);
 }
 
 electrolyte::DoseToPHResult
@@ -2122,7 +2132,60 @@ bool ThermoPackage::hasEnthalpyDatum(std::size_t i) const
     // REACTIVE package.  Gated by the same fact as the rung in
     // speciesPhaseEnthalpy; a bridge species without hfAq refused the build.
     if (onIonDerivedLeg(i)) return true;
+    // Route 4 (C661 A2): a component that IS an aqueous species (master ion).
+    if (onAqueousSpeciesLeg(i)) return true;
     return false;
+}
+
+bool ThermoPackage::onAqueousSpeciesLeg(std::size_t i) const
+{
+    if (i >= n()) return false;
+    if (speciesLegs_.size() != n()) speciesLegs_.assign(n(), SpeciesLeg{});
+    SpeciesLeg& L = speciesLegs_[i];
+    if (L.resolved) return L.on;
+    L.resolved = true;
+    const Component& c = components_[i];
+    if (!c.isNonvolatile() || c.hasCpLiquid() || c.hasGibbsData()
+     || !c.hasAqueousMapping() || c.aqueousSpeciationDeclared()
+     || onIonDerivedLeg(i))
+        return false;
+    if (c.aqueousMapping().size() != 1) return false;
+    const auto& st = c.aqueousMapping().front();
+    if (st.nu != 1.0 || st.species.key == "H") return false;
+    if (hasElectrolyte() && i == electrolyte().solventIndex()) return false;
+    double hf = 0.0, cp = 0.0;
+    if (!electrolyte::ionAqReference({ { st.species.key, 1.0 } }, hf, cp))
+        return false;
+    L.on = true; L.hf = hf; L.cp = cp; L.species = st.species.key;
+    //  A species record with hfAq and NO cpAq (Mg, Ca, SO4, HCO3 in the
+    //  catalogue today) is read by ionAqReference as cpAq = 0: h = hfAq at
+    //  every T.  Kept (the datum and the balance still close), never silent:
+    //  aqueousSpeciesLeg announces it the first time it prices away from
+    //  298.15 K, where the missing term would have acted (C661 A2b).
+    //  findAqueousSpecies, not findIon: a NEUTRAL master (H3BO3, H4SiO4) is on
+    //  this rung too, and findIon refuses a charge-0 species (C661 C1).
+    const DictPtr rec = electrolyte::findAqueousSpecies(L.species);
+    L.cpMissing = !(rec && rec->found("cpAq"));
+    return true;
+}
+
+scalar ThermoPackage::aqueousSpeciesLeg(std::size_t i, scalar T) const
+{
+    onAqueousSpeciesLeg(i);
+    const SpeciesLeg& L = speciesLegs_.at(i);
+    if (L.cpMissing && std::abs(T - 298.15) > 1.0e-9)
+    {
+        const std::string locus = "component '" + components_[i].name() + "'";
+        const std::string msg = "aqueous species '" + L.species + "' has hfAq"
+            " but no cpAq: its enthalpy is priced h = hfAq at every T (cpAq"
+            " taken as 0), so its own sensible heat is missing from the"
+            " stream's; curate cpAq in species/" + L.species + ".dat";
+        if (AdvisoryLog::instance().addAnnouncedOnce(
+                "aqueousSpeciesNoCp:" + L.species, "thermo", "warning",
+                locus, msg))
+            std::cerr << "[thermo] " << locus << ": " << msg << "\n";
+    }
+    return L.hf + L.cp * (T - 298.15);
 }
 
 scalar ThermoPackage::H_liquid_formation(scalar T, const sVector& x) const
@@ -2292,6 +2355,8 @@ scalar ThermoPackage::speciesPhaseEnthalpy(std::size_t i, scalar T,
     //  comes BEFORE a component liquid Cp on purpose: a nonvolatile's
     //  "liquid Cp" is a solid-datum proxy (KOH), never the dissolved state.
     if (onIonDerivedLeg(i)) return ionDerivedLeg(i, T);
+    //  AQUEOUS-SPECIES rung (C661 A2): a master ion used as a component.
+    if (onAqueousSpeciesLeg(i)) return aqueousSpeciesLeg(i, T);
     //  Refusal 11: a nonvolatile on the reactive package with no bridge and
     //  no liquid leg.  The generic text below offers a liquid Cp, which does
     //  not get a run here (the next stop is the missing liquid datum); the
@@ -2418,6 +2483,12 @@ ThermoPackage::EnthalpyRung ThermoPackage::enthalpyRung(std::size_t i) const
         r.rung = "ion-derived leg, sum nu (hfAq + cpAq (T - 298.15 K))";
         r.referenceForm = "dissociated ions: " + bridgeTxt;
         r.form = bridge;
+        return r;
+    }
+    if (onAqueousSpeciesLeg(i))
+    {
+        r.rung = "aqueous-species leg, hfAq + cpAq (T - 298.15 K)";
+        r.referenceForm = "itself, aqueous species " + speciesLegs_.at(i).species;
         return r;
     }
     if (c.hasCpLiquid())
@@ -2667,13 +2738,30 @@ scalar ThermoPackage::S_liquid_formation(scalar T, const sVector& x) const
             return m.s_molar(T, m.p_sat(T));     // the saturated liquid, as h
         }
 
+    //  C661 A1: an ELECTROLYTE liquid is priced by the aqueous caloric door,
+    //  S = (H - G)/T with H the enthalpy H_liquid_formation prices and G from
+    //  the activity model the flash used (sec:aqueous-caloric), or refused
+    //  there by name.  A salt-free liquid of this package takes the
+    //  molecular loop below, the exact partner of H's molecular loop.
     if (hasElectrolyte())
-        throw std::runtime_error("S_liquid_formation: an ELECTROLYTE liquid"
-            " has no entropy on the surface the energy report prices -- its"
-            " enthalpy reads the aqueous ion reference and L_phi, and neither"
-            " has an entropy partner in this tree.  A (P, S) specification on"
-            " this package is refused rather than priced on a neighbouring"
-            " rung.");
+    {
+        const aqueousCaloric::AqueousState st =
+            aqueousCaloric::evaluate(*this, T, constant::Pref, x);
+        if (st.priced) return st.S;
+        if (!st.saltFree) aqueousCaloric::refuse(st, "S_liquid_formation");
+    }
+    //  C661 A1b: a REACTIVE package whose liquid is a multi-species true
+    //  basis (ion components, neutral masters, strong titrants) under an
+    //  activity model with its own osmotic coefficient is priced by the same
+    //  door, on the speciation H was priced at.  Such a liquid threw below
+    //  before (an ion component has no liquid heat capacity); every other
+    //  reactive liquid keeps the loop below, unchanged.
+    else if (hasReactiveEquilibrium())
+    {
+        const aqueousCaloric::AqueousState st =
+            aqueousCaloric::evaluate(*this, T, constant::Pref, x);
+        if (st.priced) return st.S;
+    }
 
     scalar s = 0.0;
     for (std::size_t i = 0; i < n(); ++i)
@@ -2681,11 +2769,14 @@ scalar ThermoPackage::S_liquid_formation(scalar T, const sVector& x) const
         if (x[i] <= 0.0) continue;
         const Component& c = components_[i];
         if (dHsolnForSolute(i))
+        {
+            aqueousCaloric::refuseIfNamed(*this, x, "S_liquid_formation");
             throw std::runtime_error("S_liquid_formation: component '"
                 + c.name() + "' is a DISSOLVED solute priced on the"
                 " crystalline rung (Hf_crystal + dHsoln); the solution record"
                 " carries no entropy of solution, so its liquid entropy is not"
                 " defined on this surface.");
+        }
         if (c.hasCpLiquid())
             s += x[i] * c.s_formation(T, "liquid");
         else if (c.gasOnlyLiquidLeg("formation-datum entropy"))   // C458
@@ -2693,7 +2784,11 @@ scalar ThermoPackage::S_liquid_formation(scalar T, const sVector& x) const
         else
         {
             //  The partner of the Watson-slope enthalpy fallback: the same
-            //  refusal decides whether that leg may be taken at all.
+            //  refusal decides whether that leg may be taken at all.  For a
+            //  nonvolatile (refused there) the door names the cause first
+            //  when it is R2-R6 (C661 A1).
+            if (c.isNonvolatile())
+                aqueousCaloric::refuseIfNamed(*this, x, "S_liquid_formation");
             c.requireWatsonSlopeLiquidFallback("formation-datum entropy");
             const scalar Ps = Psat(i, T);
             if (!(Ps > 0.0))
@@ -5002,6 +5097,149 @@ void announcePressureLeg(const std::string& comp,
 }
 } // namespace
 
+//  C661 A3: the contract is in the header.
+ThermoPackage::SolutePressureLeg
+ThermoPackage::aqueousSolutePressureLeg(scalar T, scalar P, const sVector& x) const
+{
+    SolutePressureLeg leg;
+    const std::size_t N = std::min(n(), x.size());
+    std::size_t iw = N;
+    for (std::size_t i = 0; i < N; ++i)
+        if (components_[i].name() == "water") { iw = i; break; }
+    if (iw >= N || !(x[iw] > 0.0)) return leg;
+
+    const std::size_t iSalt = hasElectrolyte() ? electrolyte().soluteIndex() : n();
+    std::vector<std::size_t> sol;
+    for (std::size_t i = 0; i < N; ++i)
+    {
+        if (i == iw || !(x[i] > 0.0)) continue;
+        if (i != iSalt && !onIonDerivedLeg(i) && !onAqueousSpeciesLeg(i)) continue;
+        if (liquidPressureLeg(i, T, P).priced) continue;      // it has its own v (1 - alpha T) dP
+        sol.push_back(i);
+    }
+    if (sol.empty()) return leg;
+
+    //  One answer per state: H and S ask in turn, and a temperature solve
+    //  asks each state twice.
+    struct Memo { const ThermoPackage* pkg = nullptr; scalar T = 0.0, P = 0.0; sVector x; SolutePressureLeg leg; };
+    thread_local Memo memo;
+    if (memo.pkg == this && memo.T == T && memo.P == P && memo.x == x) return memo.leg;
+    auto keep = [&](const SolutePressureLeg& l)
+    { memo.pkg = this; memo.T = T; memo.P = P; memo.x = x; memo.leg = l; return l; };
+
+    for (std::size_t i : sol)
+        leg.solutes += (leg.solutes.empty() ? "" : " ") + components_[i].name();
+
+    const LiquidPressureLeg lw = liquidPressureLeg(iw, T, P);
+    if (!lw.priced)
+    {
+        leg.unpricedWhy = "the water's own pressure term is not priced, so there is no"
+                          " reference pressure to integrate from";
+        return keep(leg);
+    }
+    leg.Pref = lw.Pref;
+    scalar Peff = P;
+    if (lw.clamped) Peff = Psat(iw, T);          // held where the water's leg is held
+    //  The volume is read at the mid pressure, held just above psat_w(T) where
+    //  that lies higher (a hot brine: the door refuses pure water as a liquid
+    //  below its own saturation line; the water's leg holds its integrand at
+    //  the liquid's lower limit in the same way).
+    scalar Pmid = 0.5 * (Peff + leg.Pref);
+    {
+        scalar ps = 0.0;
+        try { ps = Psat(iw, T); } catch (const std::exception&) { ps = 0.0; }
+        if (std::isfinite(ps) && Pmid < 1.01 * ps) Pmid = 1.01 * ps;
+    }
+
+    scalar zAll = 0.0, zSolv = 0.0, mAll = 0.0, mSolv = 0.0;
+    sVector xa(n(), 0.0), x0(n(), 0.0);
+    for (std::size_t i = 0; i < N; ++i)
+    {
+        if (!(x[i] > 0.0)) continue;
+        const bool isSol = std::find(sol.begin(), sol.end(), i) != sol.end();
+        xa[i] = x[i]; zAll += x[i]; mAll += x[i] * components_[i].MW() * 1.0e-3;
+        if (!isSol) { x0[i] = x[i]; zSolv += x[i]; mSolv += x[i] * components_[i].MW() * 1.0e-3; }
+    }
+    for (auto& v : xa) v /= zAll;
+    for (auto& v : x0) v /= zSolv;
+
+    bool allWithoutVolume = true;
+    auto Vapp = [&](scalar Tq)
+    {
+        liquidProperty::Request q;
+        q.thermo = this; q.T = Tq; q.P = Pmid; q.record = false;
+        q.x = xa;
+        const liquidProperty::Result all = liquidProperty::density(q);
+        if (leg.source.empty())
+        {
+            leg.source = all.methodId;
+            for (std::size_t i : sol)
+            {
+                bool without = false;
+                for (const auto& lf : all.leaves)
+                    if (lf.component == components_[i].name() && lf.methodId == "massWithoutVolume")
+                        without = true;
+                if (!without) allWithoutVolume = false;
+            }
+        }
+        if (allWithoutVolume) return scalar(0.0);
+        q.x = x0;
+        const liquidProperty::Result solv = liquidProperty::density(q);
+        return mAll / all.value - mSolv / solv.value;       // m3 per mole of x
+    };
+    try
+    {
+        const scalar V = Vapp(T);
+        if (allWithoutVolume) return keep(leg);             // V_app = 0 by the case's declaration
+        const scalar d = 0.5;
+        bool up = true, down = true;
+        scalar Vp = V, Vm = V;
+        try { Vp = Vapp(T + d); } catch (const std::exception&) { up = false; }
+        try { Vm = Vapp(T - d); } catch (const std::exception&) { down = false; }
+        if (!up && !down)
+            throw std::runtime_error("the apparent volume has no temperature slope: the door"
+                                     " answers at T and at neither T + 0.5 K nor T - 0.5 K");
+        const scalar dVdT = (Vp - Vm) / ((up ? d : 0.0) + (down ? d : 0.0));
+        if (!std::isfinite(V) || !std::isfinite(dVdT))
+            throw std::runtime_error("the apparent volume is not finite");
+        leg.Vapp = V; leg.dVappdT = dVdT;
+        leg.h = (V - T * dVdT) * (Peff - leg.Pref);
+        leg.s = -dVdT * (Peff - leg.Pref);
+        leg.priced = true;
+    }
+    catch (const std::exception& ex)
+    {
+        leg.priced = false; leg.h = 0.0; leg.s = 0.0;
+        leg.unpricedWhy = std::string("the density door gave no apparent volume: ") + ex.what();
+    }
+    return keep(leg);
+}
+
+namespace {
+void announceSolutePressureLeg(const ThermoPackage::SolutePressureLeg& l)
+{
+    if (l.solutes.empty()) return;
+    static std::mutex m;
+    static std::set<std::string> said;
+    std::lock_guard<std::mutex> lock(m);
+    if (!l.priced)
+    {
+        if (!l.unpricedWhy.empty() && said.insert("not|" + l.solutes).second)
+            std::cerr << "[thermo] liquid pressure term (aqueous solutes " << l.solutes
+                      << "): NOT PRICED, so the liquid enthalpy carries the water's v dP only"
+                         " and a pump's work on the solutes' volume appears as heat -- "
+                      << l.unpricedWhy.substr(0, 300) << "\n";
+        return;
+    }
+    if (said.insert(l.solutes + "|" + l.source).second)
+        std::cerr << "[thermo] liquid pressure term (aqueous solutes " << l.solutes
+                  << "): V_app (1 - alpha_app T) dP from the water's reference pressure "
+                  << l.Pref * 1.0e-3 << " kPa to P, added to the water's own term; V_app ="
+                     " v(solution) - v(solvent alone) and its temperature slope from the"
+                     " liquid-density door (" << l.source << ")\n";
+}
+} // namespace
+
 scalar ThermoPackage::liquidPressureEnthalpy(scalar T, scalar P, const sVector& x) const
 {
     scalar h = 0.0;
@@ -5012,6 +5250,9 @@ scalar ThermoPackage::liquidPressureEnthalpy(scalar T, scalar P, const sVector& 
         announcePressureLeg(components_[i].name(), l);
         h += x[i] * l.h;
     }
+    const SolutePressureLeg sl = aqueousSolutePressureLeg(T, P, x);
+    announceSolutePressureLeg(sl);
+    if (sl.priced) h += sl.h;
     return h;
 }
 
@@ -5023,6 +5264,8 @@ scalar ThermoPackage::liquidPressureEntropy(scalar T, scalar P, const sVector& x
         if (x[i] <= 0.0) continue;
         s += x[i] * liquidPressureLeg(i, T, P).s;
     }
+    const SolutePressureLeg sl = aqueousSolutePressureLeg(T, P, x);     // C661 A3
+    if (sl.priced) s += sl.s;
     return s;
 }
 

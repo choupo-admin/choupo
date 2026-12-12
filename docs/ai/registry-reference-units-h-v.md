@@ -410,8 +410,8 @@ aqueousSplit o
 aqueousSplit.component* s
 aqueousSplit.acid* s
 aqueousSplit.base* s
-aqueousSplit.pH* n >=0 <=14
-aqueousSplit.pHSource* s
+aqueousSplit.pH* n|s >=0 <=14
+aqueousSplit.pHSource s
 aqueousSplit.rejection* o
 aqueousSplit.rejection.acid a<?>
 aqueousSplit.rejection.base a<?>

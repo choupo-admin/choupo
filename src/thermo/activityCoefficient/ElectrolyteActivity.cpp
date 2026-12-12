@@ -63,7 +63,8 @@ ElectrolyteActivity::ElectrolyteActivity(std::vector<std::string> names,
     //  (`lphiValidityMax_` is declared AFTER `ccAvail_`, so it is initialised
     //  after it whatever this list says.)
     hfAqSum_(a.hfAqSum), cpAqSum_(a.cpAqSum),
-    ccAvail_(a.ccAvail), lphiValidityMax_(a.lphiValidityMax),
+    ccAvail_(a.ccAvail), hasAqEntropy_(a.hasAqEntropy), sAqSum_(a.sAqSum),
+    lphiValidityMax_(a.lphiValidityMax),
     dHsolution_(a.dHsolution), soluteName_(std::move(a.soluteName))
 {
     for (int k = 0; k < 5; ++k) ccNodes_[k] = a.ccNodes[k];
@@ -71,6 +72,54 @@ ElectrolyteActivity::ElectrolyteActivity(std::vector<std::string> names,
     isOlsson_ = a.isOlsson;
     olsson_   = std::move(a.olsson);
     configured_ = true;
+}
+
+//  C661 A1.  s°(T) = sum nu sAq + INT_298.15^T (d dh/dT') / T' dT', with
+//  dh(T) = cpAvg25T_(T) (T - 298.15) the SAME standard enthalpy rise
+//  aqueousSaltEnthalpy carries.  Integrated by parts so no derivative of the
+//  piecewise-linear Criss-Cobble mean is taken:
+//      INT dh'/T' dT' = dh(T)/T + INT dh(T')/T'^2 dT'
+//  The second integral by 8-point Gauss-Legendre on panels split at the
+//  Criss-Cobble nodes (dh is a quadratic on each panel, so the integrand is
+//  smooth there and the rule is exact to round-off).
+scalar ElectrolyteActivity::standardSaltEntropy(scalar T) const
+{
+    auto dh = [&](scalar TT) { return cpAvg25T_(TT) * (TT - 298.15); };
+    static const scalar xg[8] = { -0.9602898564975363, -0.7966664774136267,
+        -0.5255324099163290, -0.1834346424956498, 0.1834346424956498,
+         0.5255324099163290,  0.7966664774136267,  0.9602898564975363 };
+    static const scalar wg[8] = { 0.1012285362903763, 0.2223810344533745,
+         0.3137066458778873, 0.3626837833783620, 0.3626837833783620,
+         0.3137066458778873, 0.2223810344533745, 0.1012285362903763 };
+    auto gauss = [&](scalar a, scalar b)
+    {
+        const scalar c = 0.5 * (a + b), h = 0.5 * (b - a);
+        scalar s = 0.0;
+        for (int k = 0; k < 8; ++k)
+        {
+            const scalar t = c + h * xg[k];
+            s += wg[k] * dh(t) / (t * t);
+        }
+        return s * h;
+    };
+    const scalar T0 = 298.15;
+    if (T == T0) return sAqSum_;
+    const scalar lo = std::min(T, T0), hi = std::max(T, T0);
+    std::vector<scalar> cuts{ lo };
+    if (ccAvail_)
+        for (const scalar node : { 333.15, 373.15, 423.15, 473.15 })
+            if (node > lo && node < hi) cuts.push_back(node);
+    cuts.push_back(hi);
+    scalar integral = 0.0;
+    for (std::size_t k = 0; k + 1 < cuts.size(); ++k)
+    {
+        const int panels = 4;
+        const scalar step = (cuts[k + 1] - cuts[k]) / panels;
+        for (int p = 0; p < panels; ++p)
+            integral += gauss(cuts[k] + p * step, cuts[k] + (p + 1) * step);
+    }
+    if (T < T0) integral = -integral;
+    return sAqSum_ + dh(T) / T + integral;
 }
 
 sVector ElectrolyteActivity::gamma(scalar T_K, const sVector& x) const

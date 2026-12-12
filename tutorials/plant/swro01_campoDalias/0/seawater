@@ -1,12 +1,35 @@
 /*--- Choupo stream state.  A SEED where the unit computes it (the run overwrites it in converged/):
      this case is a recycle loop with a knife-edge, so 0/ is the CONVERGED state of a previous run -- a cold
      start from a rough guess falls into a spurious fixed point (see the header of flowsheetDict). ---*/
-//  The open intake after the 1.6 km subsea line (Toray case study MC-CS-CAMPODEDALIAS-1910, Table 1), at the case's design flow; composition: Table 2 with the salts in osmotic equivalence (see flowsheetDict).
+//  The open intake after the 1.6 km subsea line, at the case's design flow (9448.3 m3/h at 1026.5 kg/m3).
+//  COMPOSITION: the case study's Table 2 (Toray MC-CS-CAMPODEDALIAS-1910), mg/L -> kmol/h, ion by ion:
+//  Ca 436.7, Mg 1358.7, Na 12009.4, K 409.5, Sr 4.9, CO3 7.2, HCO3 165.5, SO4 2913.6, Cl 21373.7,
+//  F 1.5, NO3 1.0, SiO2 0.3 (as H4SiO4), B 5.3 (as H3BO3).  THREE THINGS ARE NOT THE TABLE'S:
+//  (1) CARBONATE.  HCO3 is the carbon master, so the table's CO3 (0.120 mmol/L) enters as the same
+//      moles of HCO3 plus the same moles of NaOH (CO3-2 + H2O = HCO3- + OH-), taken off the Na ion:
+//      the same atoms, the same charge, the same alkalinity.  The pH is then SOLVED, not typed.
+//  (2) CHARGE.  The analysis is -0.0264 meq/L off neutral (-4.0e-05 of the cations); chloride closes it
+//      (602.874 -> 602.848 mmol/L).
+//  (3) BARIUM.  The table reports none.  Ba is 45 nmol/kg, the Atlantic inflow to the Mediterranean of
+//      Roy-Barman et al., Chem. Geol. 511 (2019) 431-440 -- a published regional value, NOT a
+//      measurement of this plant's feed -- so that barite has a saturation index.
 componentMolarFlows
 {
-    water  519352.491601 kmol/h;
-    NaCl   5846.312360 kmol/h;
-    boron  4.638756 kmol/h;
+    water   518055.866 kmol/h;
+    Na      4934.42159 kmol/h;
+    K       98.9584851 kmol/h;
+    Mg      528.179601 kmol/h;
+    Ca      102.951061 kmol/h;
+    Sr      0.528380164 kmol/h;
+    Ba      0.000436440598 kmol/h;
+    Cl      5695.88754 kmol/h;
+    SO4     286.576795 kmol/h;
+    F       0.745996947 kmol/h;
+    NO3     0.152382104 kmol/h;
+    HCO3    26.7595273 kmol/h;
+    H3BO3   4.63194802 kmol/h;
+    H4SiO4  0.0471754544 kmol/h;
+    NaOH    1.13360707 kmol/h;
 }
 T               298.15 K;
 P               1.0000 bar;

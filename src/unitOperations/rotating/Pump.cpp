@@ -132,8 +132,9 @@ int Pump::solve(const DictPtr& dict,
     const scalar M_mix = MW_mix * 1.0e-3;               // kg/mol
     const scalar v_mix = M_mix / rho;                   // m^3/mol
     //  THE HEAT CAPACITY IS NOT A VOLUME QUESTION (C378 pilot review, PA-04).
-    //  A dissolved ion carries no liquid enthalpy datum, so the liquid heat
-    //  capacity below is the solvent's, per mole of solution -- the C146
+    //  A dissolved ion has no pure-liquid enthalpy datum of its own (its
+    //  enthalpy is the aqueous species leg's, which the stream solve uses), so
+    //  the liquid heat capacity below, a seed only, is the solvent's, per mole of solution -- the C146
     //  dilute-solution reading, decided as it was before the pilot: by the
     //  component being a dissolved ion without a liquid volume of its own
     //  (an aqueous bridge and no liquid-volume route in its record: no
@@ -151,10 +152,11 @@ int Pump::solve(const DictPtr& dict,
         }
     if (x_ions > 0.0)
     {
-        char b[240];
-        std::snprintf(b, sizeof(b), "dissolved ion(s) (%s) carry no liquid enthalpy"
-            " datum: the liquid heat capacity is the solvent's, per mole of solution"
-            " (dilute-solution reading; ion mole fraction %.3g neglected)",
+        char b[480];
+        std::snprintf(b, sizeof(b), "dissolved ion(s) (%s): the pump's own heat capacity"
+            " is the solvent's, per mole of solution (dilute-solution reading; ion mole fraction"
+            " %.3g neglected); it only seeds the stream solve, which prices the outlet enthalpy"
+            " of the ions on their aqueous species leg",
             ions.c_str(), static_cast<double>(x_ions));
         AdvisoryLog::instance().add("approximation", "info",
             "pump '" + (dict->name().empty() ? type() : dict->name()) + "'", b);
@@ -418,8 +420,8 @@ int Pump::solve(const DictPtr& dict,
         // Liquid Cp from a finite difference of the liquid enthalpy.
         const scalar dT = 0.5;
         //  The dilute-solution reading of the volume above holds for the
-        //  heat capacity too: dissolved ions carry no liquid enthalpy datum,
-        //  so Cp is the solvent's, per mole of solution (C146, announced
+        //  heat capacity too: dissolved ions have no pure-liquid enthalpy datum of their own
+        //  (the stream solve prices them on the aqueous species leg), so Cp is the solvent's, per mole of solution (C146, announced
         //  with the volume).  Without ions xCp IS x -- byte-identical.
         sVector xCp = x;
         scalar  solventShare = 1.0;
