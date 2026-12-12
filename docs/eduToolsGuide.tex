@@ -193,20 +193,30 @@ carries both, so a teacher can send a student the third step of a path as
 one link.  Each tool also has a one-line blurb of at most twelve words,
 which is what the public landing page prints large on its cards (the longer
 description sits below it).  The landing page also has a text filter
-over the tools, and its discipline shelves fold; without JavaScript it is
+over the tools, and its shelves (one per branch of the curriculum) fold; without JavaScript it is
 simply the full list.
 
-The app's entry page follows the same rule: one search field, a grid of
-section tiles, and then every page as \emph{one} card in its own
-discipline's section, under its own label, with its level and its blurb.  A
-page that belongs to a family of chapters (the drying pages, the heat pages)
-says so on its card, \emph{Part of} the family's name, and that name opens
-the family's first chapter; the family is a second way in, never a card in
-place of its pages.  Every number counts pages: each tile, each section
-heading and the line \emph{N tools} under the search field add up to the same
-total, and under a query they count the pages that match.  There is no
-\emph{Start from the beginning} link: the student begins where the search or
-the section leads.
+The app's entry page is the curricular tree (C674, 2026-12-12;
+\file{docs/design/c674-edutools-home-tree.md}), one level at a time.  One search
+field comes first and stays the main way in: it filters while one types, groups the
+hits by the node that holds them with the path printed once above each group, and
+can be narrowed to one discipline (the discipline no longer arranges anything; it
+is a filter of the search).  Below it are the branches of the curriculum, in the
+order of the synthesis, each a card with its number and title, one line, the
+count of its chapters and the families inside it; \emph{How Choupo works} (the
+case and the run log) sits beside them and the \emph{Reference shelf} (the heuristics, the
+tree of chemistry, the open molecular tools: look-up pages with no teaching order and no chapter bar) is last.
+Opening a branch shows a breadcrumb (\emph{EduTools} $>$ the branch $>$ \dots, every step a link) and its
+children, one level: a \emph{family} with its title, its introduction and its chapters in teaching
+order, a chapter on its own, or a node to open.  A family is drawn only when it holds two or
+more chapters; a node with a single chapter shows that chapter under its parent, with no
+family card and no chapter bar.  Each chapter is one card with its label, its blurb and its
+level (introductory, core or advanced), whichever branch it is reached through; the
+chapters are never re-sorted by level.  Every count adds up to the same total of
+chapters.  There is no \emph{Start from the beginning} link: a family's first chapter is simply its first card.  The EduTools menu lists the
+branches, the two chapters of \emph{How Choupo works} and the reference shelf, and the tool picker and the Find print each
+chapter's path in the tree.  The same arrangement is the public catalogue's: its shelves are the branches, and the
+AI page \file{docs/ai/edutools.md} is generated from it.
 
 \subsection{Classroom, or a case of one's own}
 
@@ -293,10 +303,7 @@ has to cover, two constructions each, and to prefer the tools whose
 
 % ---------------------------------------------------------------------
 \subsection*{The Distillation family \quad(\code{family=distillation})}
-Distillation is read as one family of nine chapters, in a handbook's order: \emph{Flash} (\code{flash-operating-line}),
-\emph{Glass column} (\code{glass-column}), \emph{McCabe-Thiele} (\code{mccabe}), \emph{Ponchon-Savarit} (\code{ponchon-savarit}), \emph{Shortcut} (\code{fug}), \emph{Design}
-(\code{column-design}), \emph{Feed} (\code{feed-stage}), \emph{Models} (\code{equilibrium-or-rate-based}) and \emph{Network}
-(\code{column-network}); the order is a suggestion, not a lock.  Since 2026-12-06 they are handbook chapters
+Distillation is read as one family of eleven chapters, in the order of the curricular tree (\file{docs/design/c674-edutools-home-tree.md}; branch path: 5. Unit operations $>$ Separations $>$ Distillation): \emph{Equilibrium flash} (\code{flash-operating-line}), \emph{The glass column: a distillation column seen from inside} (\code{glass-column}), \emph{Distillation (McCabe-Thiele)} (\code{mccabe}), \emph{Ponchon-Savarit method} (\code{ponchon-savarit}), \emph{Shortcut column design (FUG)} (\code{fug}), \emph{Column design} (\code{column-design}), \emph{Feed-stage location} (\code{feed-stage}), \emph{Batch distillation (Rayleigh)} (\code{rayleigh}), \emph{Equilibrium-stage and rate-based column models} (\code{equilibrium-or-rate-based}), \emph{Residue curve maps (azeotropic and extractive distillation)} (\code{residue-curves}) and \emph{A network of columns} (\code{column-network}); the order is a suggestion, not a lock.  Since 2026-12-06 they are handbook chapters
 (\file{docs/design/c535-handbook-chapter.md}): the opening paragraph is the summary, the figure and its controls follow at once, one
 section per quantity or method titled by it, worked examples where the quantity is defined, optional problems last, and nothing waits
 for an answer.  Each chapter states where the engine's relation is not the textbook's and gives both.
@@ -425,9 +432,7 @@ bubble-point} (\theorydest{ch:distillation}) for the column and its declared Mur
 
 % ---------------------------------------------------------------------
 \subsection*{The Absorption and extraction family \quad(\code{family=absorption-extraction})}
-Absorption and extraction is read as one family of four chapters, in a handbook's order: \emph{Stages} (\code{kremser}),
-\emph{Height} (\code{transfer-unit}), \emph{Coefficients} (\code{one-flux-many-units}) and \emph{Extraction} (\code{hunter-nash}); the
-order is a suggestion, not a lock.  Since 2026-12-06 they are handbook chapters (\file{docs/design/c535-handbook-chapter.md}): the
+Absorption and extraction is read as one family of four chapters, in the order of the curricular tree (\file{docs/design/c674-edutools-home-tree.md}; branch path: 5. Unit operations $>$ Separations $>$ Absorption and extraction): \emph{Stagewise absorption and stripping} (\code{kremser}), \emph{Height of a packed column: transfer units} (\code{transfer-unit}), \emph{Mass-transfer coefficients} (\code{one-flux-many-units}) and \emph{Liquid-liquid extraction (Hunter-Nash)} (\code{hunter-nash}); the order is a suggestion, not a lock.  Since 2026-12-06 they are handbook chapters (\file{docs/design/c535-handbook-chapter.md}): the
 opening paragraph is the summary, the figure and its controls follow at once, one section per quantity or method titled by it, worked
 examples where the quantity is defined, optional problems last, and nothing waits for an answer.
 
@@ -786,10 +791,7 @@ bisecting each sign change, so two roots closer than one cell are not resolved, 
 optional problems, the limits and the references.
 
 \subsection*{The Thermodynamics family \quad(\code{family=thermodynamics})}
-Thermodynamics is read as a family whose first chapter is \emph{Balances} (\code{thermodynamic-system}), followed by
-\emph{Temperature} (\code{what-is-temperature}), \emph{Entropy} (\code{what-is-entropy}) and \emph{Experiments}
-(\code{thermo-experiments}); the order is a suggestion, not a lock
-(C674, 2026-12-12; \file{docs/design/c674-thermodynamics-family.md}).  The family is flat.  The reading path of the same name
+State, laws and properties is read as one family of five chapters, in the order of the curricular tree (\file{docs/design/c674-edutools-home-tree.md}; branch path: 2. Thermodynamics $>$ State, laws and properties): \emph{System, state and balances} (\code{thermodynamic-system}), \emph{Temperature} (\code{what-is-temperature}), \emph{Thermometer validation} (\code{thermometer-trust}), \emph{Entropy} (\code{what-is-entropy}) and \emph{Experiments in thermodynamics} (\code{thermo-experiments}); the order is a suggestion, not a lock.  The reading path of the same name
 (\code{path=thermodynamics}) is a separate list and is unchanged.
 
 \subsection*{System, state and balances \quad(\code{tool=thermodynamic-system})}\label{sec:edu-thermodynamic-system}
@@ -1172,9 +1174,7 @@ nothing about \emph{what kind}.
 
 % ---------------------------------------------------------------------
 \subsection*{The Adsorption family \quad(\code{family=adsorption})}
-Adsorption is read as one family of six chapters, in a handbook's order: \emph{Isotherm} (\code{adsorption-isotherms}),
-\emph{Batch} (\code{batch-adsorption}), \emph{Bed} (\code{breakthrough}), \emph{Scale-up} (\code{lub-scaleup}),
-\emph{Chromatography} (\code{chromatography}) and \emph{Selection} (\code{adsorbent-selection}); the order is a suggestion, not a lock.
+Adsorption is read as one family of six chapters, in the order of the curricular tree (\file{docs/design/c674-edutools-home-tree.md}; branch path: 5. Unit operations $>$ Separations $>$ Adsorption): \emph{Adsorption isotherms from laboratory data} (\code{adsorption-isotherms}), \emph{Batch adsorption in a stirred tank} (\code{batch-adsorption}), \emph{Fixed-bed adsorption: the breakthrough curve} (\code{breakthrough}), \emph{Scale-up of a fixed-bed adsorber (length of unused bed)} (\code{lub-scaleup}), \emph{Elution chromatography} (\code{chromatography}) and \emph{Selection of an adsorbent} (\code{adsorbent-selection}); the order is a suggestion, not a lock.
 Since 2026-12-06 they are handbook chapters (\file{docs/design/c535-handbook-chapter.md}): the opening paragraph is the summary, the
 figure and its controls follow at once, one section per quantity or method titled by it, worked examples where the quantity is
 defined, optional problems last, and nothing waits for an answer.
@@ -1956,9 +1956,7 @@ Section~\ref{ch:column-network}.
 \declaredanchor{ch:column-network}
 
 \subsection*{The Mixtures family \quad(\code{family=mixtures})}
-Mixtures is read as one family of five chapters, in a handbook's order: \emph{Models} (\code{four-ways-mixture}), \emph{Local
-composition} (\code{local-composition}), \emph{UNIFAC} (\code{unifac-theory}), \emph{Regression} (\code{database-to-parameters}) and
-\emph{Validity} (\code{fitted-model-limits}); the order is a suggestion, not a lock.  Since 2026-12-06 they are handbook chapters
+Liquid-mixture models is read as one family of seven chapters, in the order of the curricular tree (\file{docs/design/c674-edutools-home-tree.md}; branch path: 2. Thermodynamics $>$ Mixtures and phase equilibrium $>$ Liquid-mixture models): \emph{Mixture models by the information they require (NRTL · UNIFAC · COSMO-SAC · PC-SAFT)} (\code{four-ways-mixture}), \emph{Local-composition models (Wilson · NRTL · UNIQUAC)} (\code{local-composition}), \emph{UNIFAC (activity coefficients from groups)} (\code{unifac-theory}), \emph{COSMO-SAC} (\code{cosmo-sac-theory}), \emph{Choosing a solvent, or a solvent mixture} (\code{solvent-mixture}), \emph{Binary parameters from measured data} (\code{database-to-parameters}) and \emph{Validity of fitted activity-coefficient models} (\code{fitted-model-limits}); the order is a suggestion, not a lock.  Since 2026-12-06 they are handbook chapters
 (\file{docs/design/c535-handbook-chapter.md}): the opening paragraph is the summary, the figure and its controls follow at once, one
 section per quantity or model titled by it, worked examples where the quantity is defined, optional problems last, and nothing waits for
 an answer.  Each chapter states the engine's relation with its file and gives the textbook form beside it where they differ.
@@ -2076,10 +2074,7 @@ simulated value.  The figure is the index of the Process Design Heuristics guide
 chapter.  The engine computes nothing of this subject; the worked examples are arithmetic on counts and cost ratios.
 
 \subsection*{The Drying family \quad(\code{family=drying})}
-Drying is read as one family of six chapters, in a handbook's order, each using the quantities of the ones before it:
-\emph{Balances} (\code{drying-balance}), \emph{Gas-side chart} (\code{psychro}), \emph{Equilibrium}
-(\code{which-towel-dries-first}), \emph{Curve} (\code{drying}), \emph{Selection} (\code{dryer-selection}) and \emph{Diagnosis}
-(\code{why-did-it-not-dry}); the order is a suggestion, not a lock.  The family opens on the wet solid and its balances (C674,
+Drying is read as one family of six chapters, in the order of the curricular tree (\file{docs/design/c674-edutools-home-tree.md}; branch path: 5. Unit operations $>$ Separations $>$ Drying): \emph{Moisture and heat balances of a dryer} (\code{drying-balance}), \emph{Psychrometrics} (\code{psychro}), \emph{Equilibrium moisture content} (\code{which-towel-dries-first}), \emph{Drying curve (batch dryer)} (\code{drying}), \emph{Selection of dryers} (\code{dryer-selection}) and \emph{Dryer diagnosis} (\code{why-did-it-not-dry}); the order is a suggestion, not a lock.  The family opens on the wet solid and its balances (C674,
 2026-12-10): the chart serves drying into a carrier gas, one of three vapour destinations, and a dryer under vacuum needs none.
 Since 2026-12-06 all are handbook chapters with a live engine (\file{docs/design/c535-handbook-chapter.md}): the opening
 paragraph is the summary, the figure and its controls follow at once, one section per quantity or method titled by it, worked
@@ -2176,9 +2171,7 @@ example recorded in the case's anchor rows, the loss of rate by opening early or
 \declaredanchor{sec:cakeFilter-batchPress}
 
 \subsection*{The Phase equilibrium family \quad(\code{family=phase-equilibrium})}
-Phase equilibrium is read as one family of two chapters: \emph{Cubic roots} (\code{two-roots}), one pure fluid on a cubic equation of
-state, and \emph{Stability} (\code{how-many-phases}), a liquid mixture and the tangent plane.  Since 2026-12-06 both are handbook
-chapters in the form of the other families.
+Phase equilibrium is read as one family of two chapters, in the order of the curricular tree (\file{docs/design/c674-edutools-home-tree.md}; branch path: 2. Thermodynamics $>$ Mixtures and phase equilibrium $>$ Phase equilibrium): \emph{Phase stability and the tangent plane} (\code{how-many-phases}) and \emph{Pair parameters from the solubility of a solid} (\code{sle-pair}); the order is a suggestion, not a lock.
 
 \subsection*{Phase stability and the tangent plane \quad(\code{tool=how-many-phases})}\label{sec:edu-how-many-phases}
 The stability of a liquid mixture at fixed $T$ and $P$, written as a handbook chapter with a live engine, on water and
@@ -2473,12 +2466,10 @@ snapshot, independent Gaussian errors, one gross error at a time.
 \declaredanchor{ch:active-set-qp}
 
 \subsection*{The Heat family \quad(\code{family=heat})}
-Heat is read as one family of five chapters, in a handbook's order: \emph{Exchanger} (\code{entu}), \emph{Tower}
-(\code{merkel}), \emph{Exergy} (\code{what-is-exergy}), \emph{Utilities} (\code{utilities-heat-quality}) and \emph{Pinch}
-(\code{pinch-composite}); the order is a suggestion, not a lock.  Since 2026-12-06 they are handbook chapters with a live engine
+Heating and cooling is read as one family of three chapters, in the order of the curricular tree (\file{docs/design/c674-edutools-home-tree.md}; branch path: 5. Unit operations $>$ Heating and cooling): \emph{Heat transfer between two streams} (\code{heat-between-two-streams}), \emph{Heat exchanger rating ($\varepsilon$-NTU)} (\code{entu}) and \emph{Cooling towers (Merkel)} (\code{merkel}); the order is a suggestion, not a lock.  Since 2026-12-06 they are handbook chapters with a live engine
 (\file{docs/design/c535-handbook-chapter.md}): the opening paragraph is the summary, the figure and its controls follow at once, one
 section per quantity or method titled by it, worked examples where the quantity is defined, optional problems last, and nothing waits
-for an answer.  The exchanger and the utilities have their entries earlier in this guide; the tower and exergy follow.
+for an answer.  The exchanger and the utilities have their entries earlier in this guide; the tower follows.  The exergy chapter (\code{what-is-exergy}) and the utilities and pinch chapters moved with the tree: exergy is a node of its own under Thermodynamics, and the utilities and the pinch are in Energy integration, under Synthesis, design and economics.
 
 \subsection*{Cooling towers \quad(\code{tool=merkel})}\label{sec:edu-merkel}
 The evaporative water cooling tower by Merkel's method, written as a handbook chapter with a live engine.  Its opening paragraph is the
@@ -2538,9 +2529,7 @@ A handbook chapter with a live engine on the batch still.  The opening paragraph
 Weak-electrolyte equilibria and the reactive stage of a stripper, written as a handbook chapter with a live engine on the eight-stage column \code{steady/distillation/stripper02\_sour\_water\_h2s} (ammonia, carbon dioxide and hydrogen sulfide in water, Davies activity coefficients, ideal-gas vapour). The opening paragraph is the summary; the figure, the pH of every stage, and its control, the reflux ratio (0.3 to 1.0), come next, each change re-running the engine. Sections, each titled by its quantity: the dissociation of $\mathrm{H_2S(aq)}$ with $K_1(T)$ from the record by van't Hoff's relation; the speciation equations (mass action, master balances, electroneutrality) solved by Newton inside every stage; the effective K-value of a reactive stage, $K_i = y_i/x_i$ or $p_i^{\mathrm{eq}}/(P x_i)$; the pH profile, $\mathrm{pH} = -\log_{10}(\gamma_\mathrm{H} m_\mathrm{H})$; and the anchors of the numbers (the chemistry reproduces Edwards et al., AIChE J. 24(6):966--976, 1978, Tables 7 and 8, as verification of a transcription and not validation against measurements). Five worked examples: the apparent dissociation exponent against the record's, the charge balance, the effective ratios, the profile with the stored result of the case beside it, and the reflux sweep. The limits state the declared volatile list (H2S is not volatile in the case), the equilibrium stages and the declared feed state. Every number carries its origin mark.
 
 \subsection*{The Pressure and flow family \quad(\code{family=pressure-and-flow})}
-Pressure and flow is read as one family of seven chapters, in a handbook's order: \emph{Pump} (\code{pump-system}), \emph{Gas line}
-(\code{gas-line}), \emph{Nozzle and ejector} (\code{laval-nozzle}), \emph{Valve} (\code{control-valve}), \emph{Letdown} (\code{letdown}), \emph{Compression} (\code{compression}) and
-\emph{Selection} (\code{compressor-choice}); the order is a suggestion, not a lock.  Since 2026-12-06 they are handbook chapters with a
+Fluid movement is read as one family of eight chapters, in the order of the curricular tree (\file{docs/design/c674-edutools-home-tree.md}; branch path: 5. Unit operations $>$ Fluid movement): \emph{Flow of a fluid in a line} (\code{flow-in-a-line}), \emph{Centrifugal pump in its system} (\code{pump-system}), \emph{Compressible flow of a gas in a pipe} (\code{gas-line}), \emph{Compressible flow in a nozzle and the steam ejector} (\code{laval-nozzle}), \emph{Control valves: installed characteristic and gain} (\code{control-valve}), \emph{Large pressure letdown: throttling, flashing, choked flow and cavitation} (\code{letdown}), \emph{Gas compression: work, head, efficiency and staging} (\code{compression}) and \emph{Compressor selection} (\code{compressor-choice}); the order is a suggestion, not a lock.  Since 2026-12-06 they are handbook chapters with a
 live engine (\file{docs/design/c535-handbook-chapter.md}): the opening paragraph is the summary, the figure and its controls follow at
 once, one section per quantity or method titled by it, worked examples where the quantity is defined, optional problems last, and nothing
 waits for an answer.  The control valve joined the family when its source, the Control Valve Handbook (6th ed., 2023), had been read.
