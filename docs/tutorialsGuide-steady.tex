@@ -4521,19 +4521,19 @@ Prices (product/raw-material/labour) live in constant/economics, each dated and 
 \begin{tutgolden}
 \goldrow{stream}{feed}{F}{0.138888888889}
 \goldrow{stream}{hotStream}{F}{0.138888888889}
-\goldrow{stream}{liqProd}{F}{0.12839760842}
+\goldrow{stream}{liqProd}{F}{0.128397972787}
 \goldrow{stream}{reactorOut}{F}{0.138888888889}
-\goldrow{stream}{vapProd}{F}{0.0104912804687}
-\goldrow{kpi}{economics}{COM\_d}{221234483.115}
+\goldrow{stream}{vapProd}{F}{0.0104909161016}
+\goldrow{kpi}{economics}{COM\_d}{221234476.095}
 \goldrow{kpi}{economics}{FCI}{448083.733462}
-\goldrow{kpi}{economics}{NPV}{-976025332.608}
+\goldrow{kpi}{economics}{NPV}{-976028661.736}
 \goldrow{kpi}{economics}{TCI}{515296.293481}
 \goldrow{kpi}{economics}{WC}{67212.5600193}
-\goldrow{kpi}{economics}{revenue}{20255011.4482}
+\goldrow{kpi}{economics}{revenue}{20254318.6051}
 \goldrow{kpi}{heater}{F}{0.138888888889}
 \goldrow{kpi}{heater}{P}{101325}
 \goldrow{kpi}{heater}{Q}{300000}
-\goldmore{82}
+\goldmore{121}
 \end{tutgolden}
 
 \clearpage
@@ -4591,21 +4591,21 @@ HONEST SIMPLIFICATIONS. (1) The converter is a SINGLE adiabatic bed, so it runs 
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{stream}{chilledEffluent}{F}{10.5340929293}
-\goldrow{stream}{chilledEffluent}{T}{312.680836875}
+\goldrow{stream}{chilledEffluent}{F}{10.5340814593}
+\goldrow{stream}{chilledEffluent}{T}{312.680720784}
 \goldrow{stream}{compMakeup}{F}{2.22222222222}
 \goldrow{stream}{compMakeup}{T}{656.394258382}
-\goldrow{stream}{compRecycle}{F}{9.27949202849}
-\goldrow{stream}{compRecycle}{T}{263.736029627}
-\goldrow{stream}{cooledEffluent}{F}{10.5340929293}
-\goldrow{stream}{cooledEffluent}{T}{482.13321183}
+\goldrow{stream}{compRecycle}{F}{9.27948037409}
+\goldrow{stream}{compRecycle}{T}{263.736043119}
+\goldrow{stream}{cooledEffluent}{F}{10.5340814593}
+\goldrow{stream}{cooledEffluent}{T}{482.133731555}
 \goldrow{stream}{cw}{F}{138.888888889}
 \goldrow{stream}{cw}{T}{298.15}
 \goldrow{stream}{cwOut}{F}{138.888888889}
-\goldrow{stream}{cwOut}{T}{303.625058492}
-\goldrow{stream}{hotEffluent}{F}{10.5340929393}
-\goldrow{stream}{hotEffluent}{T}{824.893402181}
-\goldmore{371}
+\goldrow{stream}{cwOut}{T}{303.625064725}
+\goldrow{stream}{hotEffluent}{F}{10.5340814673}
+\goldrow{stream}{hotEffluent}{T}{824.89578666}
+\goldmore{379}
 \end{tutgolden}
 
 \clearpage
@@ -7287,6 +7287,57 @@ Package and chemistry: those of flash12\_nh3\_acetic\_ethanol\_reactive (Davies 
 \end{tutgolden}
 
 \clearpage
+\tutentry{flash26\_ch4\_ethane\_near\_critical}{tutorials/steady/flash/flash26\_ch4\_ethane\_near\_critical}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (A) at (0.0,-0.0) {\textbf{A}\\[-1pt]{\tiny isothermalFlash}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (B) at (0.0,-1.7) {\textbf{B}\\[-1pt]{\tiny isothermalFlash}};
+  \draw[->] ($(A.west)+(-1.05,0.00)$) -- ($(A.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feedA};
+  \draw[->] ($(B.west)+(-1.05,0.00)$) -- ($(B.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feedB};
+  \draw[->] ($(A.east)+(0,-0.17)$) -- ($(A.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {liquidA};
+  \draw[->] ($(A.east)+(0,0.17)$) -- ($(A.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {vapourA};
+  \draw[->] ($(B.east)+(0,-0.17)$) -- ($(B.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {liquidB};
+  \draw[->] ($(B.east)+(0,0.17)$) -- ($(B.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {vapourB};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{WITNESS (C669): a small step is not a solution. Two isothermal flashes of methane + ethane on Peng-Robinson (kij = 0) close to the mixture's critical line, where successive substitution on the phase compositions crawls. A flash that stopped when the compositions stopped moving published V/F 0.7306 and 0.5059 here; the fugacities are equal at V/F 0.794659 and 0.521885 (an independent Peng-Robinson flash on the same critical constants gives 0.79465861 and 0.52188543).}
+\begin{tutnarrative}
+A SMALL STEP IS NOT A SOLUTION
+
+What this case witnesses, in plain words. A flash is solved by repeating one move: price the K-values at the current liquid and vapour, split the feed with them (Rachford-Rice), look at the new liquid and vapour, repeat. Far from a critical point each pass removes most of the error, so "the compositions stopped moving" and "the equations are satisfied" are the same thing. Close to a critical point they are not: the two phases are nearly the same fluid, each pass removes only a few per cent of the error, and the compositions move by less than any reasonable tolerance while the answer is still far away. A solver that stops on the size of its own step then prints "converged" on a state where liquid and vapour do NOT have equal fugacities.
+
+Until 2026-12-12 Choupo's flash did exactly that on these two feeds (methane + ethane, Peng-Robinson, kij = 0; C669):
+
+unit T / K P / bar z\_CH4 V/F published V/F at equal fugacity A 295 53 0.15 0.730568 0.794659 B 245 65 0.65 0.505909 0.521885
+
+with max\_i |ln f\_i\textasciicircum{}L - ln f\_i\textasciicircum{}V| = 7.3e-3 and 4.9e-3 at the state it published, after 6 "converged" passes. The verdict is now the equation itself: the flash is converged when max\_i |ln f\_i\textasciicircum{}L - ln f\_i\textasciicircum{}V| is below `fugacityTol` (1e-8) at the state it publishes; the small step only asks the question, and when the answer is no the loop is finished by Newton on ln K (Theory Guide, sec:flash-equilibrium-residual). The log of each unit prints the residual and says "the small step was NOT the solution".
+
+INDEPENDENT CHECK (not the engine's code): a Peng-Robinson flash written separately, on the critical temperature, critical pressure and acentric factor of the two component records, substitution carried to 1e-13: V/F = 0.79465861 (A) and 0.52188543 (B). They are the two `anchor` rows of `expected`: compared on every run, never refreshed by `--record`.
+
+The golden rows of this case fail on the old stop (checked 2026-12-12 by building the flash with the step test restored: it prints the "published" column of the table above).
+
+The mixture is the predictive Peng-Robinson one (kij = 0, announced by the run): this case tests the SOLVER against its own equations, not the model against a measurement.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{stream}{feedA}{F}{0.000277777777778}
+\goldrow{stream}{feedA}{T}{295}
+\goldrow{stream}{feedB}{F}{0.000277777777778}
+\goldrow{stream}{feedB}{T}{245}
+\goldrow{stream}{liquidA}{F}{5.70392759518e-05}
+\goldrow{stream}{liquidA}{T}{295}
+\goldrow{stream}{liquidB}{F}{0.000132809602071}
+\goldrow{stream}{liquidB}{T}{245}
+\goldrow{stream}{vapourA}{F}{0.000220738501826}
+\goldrow{stream}{vapourA}{T}{295}
+\goldrow{stream}{vapourB}{F}{0.000144968175707}
+\goldrow{stream}{vapourB}{T}{245}
+\goldrow{kpi}{A}{F\_alpha}{5.70392759518e-05}
+\goldrow{kpi}{A}{F\_beta}{0.000220738501826}
+\goldmore{24}
+\end{tutgolden}
+
+\clearpage
 \tutentry{flash\_if97\_nonvolatile\_trace}{tutorials/steady/flash/flash\_if97\_nonvolatile\_trace}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -8144,21 +8195,21 @@ TWO tears still close all three loops: cut the two mixer outlets and every strea
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{stream}{L1}{F}{23.663452776}
-\goldrow{stream}{L2}{F}{11.4525598041}
-\goldrow{stream}{L3}{F}{5.71821815965}
-\goldrow{stream}{P1}{F}{3.68430363786}
-\goldrow{stream}{P2}{F}{3.91030744687}
-\goldrow{stream}{V2}{F}{27.3477700757}
-\goldrow{stream}{V3}{F}{7.54226600465}
-\goldrow{stream}{V4}{F}{1.80791071278}
+\goldrow{stream}{L1}{F}{23.6763833963}
+\goldrow{stream}{L2}{F}{11.4532662956}
+\goldrow{stream}{L3}{F}{5.71812235382}
+\goldrow{stream}{P1}{F}{3.68431077409}
+\goldrow{stream}{P2}{F}{3.91029958477}
+\goldrow{stream}{V2}{F}{27.3606941704}
+\goldrow{stream}{V3}{F}{7.54296675219}
+\goldrow{stream}{V4}{F}{1.80782276905}
 \goldrow{stream}{feed}{F}{7.59461111111}
-\goldrow{stream}{mixed2}{F}{38.8003298917}
-\goldrow{stream}{mixed3}{F}{13.2603216115}
-\goldrow{kpi}{FL1}{F\_alpha}{23.663452776}
-\goldrow{kpi}{FL1}{F\_beta}{3.68430363786}
-\goldrow{kpi}{FL1}{F\_in}{27.3477700757}
-\goldmore{138}
+\goldrow{stream}{mixed2}{F}{38.8139612596}
+\goldrow{stream}{mixed3}{F}{13.2610890647}
+\goldrow{kpi}{FL1}{F\_alpha}{23.6763833963}
+\goldrow{kpi}{FL1}{F\_beta}{3.68431077409}
+\goldrow{kpi}{FL1}{F\_in}{27.3606941704}
+\goldmore{140}
 \end{tutgolden}
 
 \clearpage
@@ -12968,18 +13019,18 @@ Initial guesses are placeholders -- overwritten by Nelder-Mead.
 \begin{tutgolden}
 \goldrow{stream}{feed}{F}{0.000277777777778}
 \goldrow{stream}{hotStream}{F}{0.000277777777778}
-\goldrow{stream}{liqProd}{F}{0.000262610994919}
+\goldrow{stream}{liqProd}{F}{0.000262610839352}
 \goldrow{stream}{reactorOut}{F}{0.000277777777778}
-\goldrow{stream}{vapProd}{F}{1.51667828588e-05}
+\goldrow{stream}{vapProd}{F}{1.51669384254e-05}
 \goldrow{kpi}{heater}{F}{0.000277777777778}
 \goldrow{kpi}{heater}{P}{101325}
 \goldrow{kpi}{heater}{Q}{500}
 \goldrow{kpi}{heater}{Q\_kW}{0.5}
 \goldrow{kpi}{heater}{Q\_per\_mol}{1800}
 \goldrow{kpi}{heater}{T\_in}{350}
-\goldrow{kpi}{heater}{T\_out}{362.79417286}
-\goldrow{kpi}{heater}{dT}{12.7941728598}
-\goldrow{kpi}{heater}{vf\_out}{0.00683917019478}
+\goldrow{kpi}{heater}{T\_out}{362.794164805}
+\goldrow{kpi}{heater}{dT}{12.7941648048}
+\goldrow{kpi}{heater}{vf\_out}{0.00683923982925}
 \goldmore{65}
 \end{tutgolden}
 
@@ -13362,19 +13413,19 @@ TOPOLOGY ONLY. Stream state lives in 0/, one file per stream.
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{stream}{ChilledEffluent}{F}{6.69323348606}
+\goldrow{stream}{ChilledEffluent}{F}{6.6930813565}
 \goldrow{stream}{ChilledEffluent}{T}{243.15}
-\goldrow{stream}{CompRecycle}{F}{5.8736247665}
-\goldrow{stream}{CompRecycle}{T}{250.201111641}
-\goldrow{stream}{CooledEffluent}{F}{6.69323348606}
+\goldrow{stream}{CompRecycle}{F}{5.87347269056}
+\goldrow{stream}{CompRecycle}{T}{250.201293741}
+\goldrow{stream}{CooledEffluent}{F}{6.6930813565}
 \goldrow{stream}{CooledEffluent}{T}{345.15}
-\goldrow{stream}{FlashGas}{F}{0.00889156128998}
+\goldrow{stream}{FlashGas}{F}{0.00889154396991}
 \goldrow{stream}{FlashGas}{T}{238.15}
 \goldrow{stream}{H2Feed}{F}{1.225}
 \goldrow{stream}{H2Feed}{T}{313.15}
-\goldrow{stream}{HotEffluent}{F}{6.69323348606}
+\goldrow{stream}{HotEffluent}{F}{6.6930813565}
 \goldrow{stream}{HotEffluent}{T}{673.15}
-\goldrow{stream}{LetdownGas}{F}{0.000562294331679}
+\goldrow{stream}{LetdownGas}{F}{0.000562288126086}
 \goldrow{stream}{LetdownGas}{T}{253.15}
 \goldmore{613}
 \end{tutgolden}
@@ -16618,8 +16669,8 @@ Pedagogical caveat: the stream that crosses from the turbine (SRK) into the flas
 \goldrow{kpi}{flash}{F\_alpha}{0.0107767235545}
 \goldrow{kpi}{flash}{F\_beta}{0.0031121653344}
 \goldrow{kpi}{flash}{F\_in}{0.0138888888889}
-\goldrow{kpi}{flash}{K\_ethanol}{1.41953774527}
-\goldrow{kpi}{flash}{K\_water}{0.646858684119}
+\goldrow{kpi}{flash}{K\_ethanol}{1.41953774485}
+\goldrow{kpi}{flash}{K\_water}{0.64685868428}
 \goldrow{kpi}{flash}{P}{100000}
 \goldmore{37}
 \end{tutgolden}

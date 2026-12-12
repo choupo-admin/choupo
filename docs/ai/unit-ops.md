@@ -32,7 +32,9 @@ top of each entry and elided in per-op examples.
 
 ### `isothermalFlash`  (alias: `flash`)
 Vapour-liquid (or LL, or VLLE) flash at fixed (T, P).  Newton in V/F
-(`Kvec` + Rachford-Rice) with `Wegstein` outer loop on γᵢ.
+(`Kvec` + Rachford-Rice) with `Wegstein` outer loop on γᵢ.  The VL outer loop
+ends on the EQUILIBRIUM RESIDUAL, not on the step: see "A SMALL STEP IS NOT A
+SOLUTION" below.
 
 `operation` — all optional (a flash is a KNOB-LESS separator):
 ```
@@ -79,6 +81,23 @@ warning "the Rachford-Rice function g(V) is nearly flat" only when the V the
 residual test had accepted moved by more than 1e-6.  A close boiler Newton
 solved well (alpha 1.02, |dg/dV| ~ 1e-4) prints nothing.  Theory Guide
 `sec:rr-ill-conditioned`.
+
+**A SMALL STEP IS NOT A SOLUTION** (C669).  The VL outer loop is converged when
+`max_i |ln f_i^L - ln f_i^V|` at the PUBLISHED state is below `fugacityTol`
+(default 1e-8; `operation { fugacityTol ...; }`, see `dict-syntax.md`); the step
+`|dx| < compositionTol` (1e-6) only triggers the test.  Not met: Newton on
+ln K finishes the root; inside 100 x `fugacityTol` the state is published with
+the warning "flash equilibrium at the K-function's resolution" (PC-SAFT density
+roots, differenced ln phi); above that the flash is UNCONVERGED ("flash outer
+loop exhausted", non-zero exit), never a published equilibrium.  Near a critical
+point the substitution contracts slowly and a 1e-6 step stood 7e-3 (in ln f)
+from the answer: methane + ethane, Peng-Robinson, 295 K, 53 bar, z_CH4 0.15,
+V/F 0.7306 before, 0.794659 now (witness
+`tutorials/steady/flash/flash26_ch4_ethane_near_critical`).  The same verdict
+holds for `bubbleT`/`dewT` and the column's bubble and dew points.  A column
+distillate with no bubble point carries the vapour fraction of its own
+equilibrium at the published (T, P, z), so a dew-point stream is not priced on
+the flash's last digit.  Theory Guide `sec:flash-equilibrium-residual`.
 
 **When the answer is SINGLE-PHASE** (the (T, P) sits outside the two-phase
 band), the flash does not refuse: it reports the regime (`Regime:

@@ -23203,7 +23203,7 @@ condenser sized for a target recovery is $\beta,P$.
   \item Compute $\boldsymbol{\gamma}^{(k+1)} = \gamma(\xv, T)$.
   \item Update $K_i = \gamma_i \, \Psat_i(T) / P$.
   \item Wegstein-accelerate $\Kv$ (component-wise; \eqref{eq:wegstein}).
-  \item If $\|\Kv^{(k+1)} - \Kv^{(k)}\|_\infty < \varepsilon$, exit; else goto 2.
+  \item If $\|\Kv^{(k+1)} - \Kv^{(k)}\|_\infty < \varepsilon$, the \emph{question} of convergence is asked, not answered: the verdict is the fugacity residual of Section~\ref{sec:flash-equilibrium-residual} (\code{fugacityTol}); else goto 2.
 \end{enumerate}
 
 % --- Figure: the two-loop isothermal flash ---------------------------
@@ -23255,13 +23255,187 @@ $K$-values --- a clean monotone root.  The \textbf{outer} loop (orange)
 updates the $K$-values: from the trial split it re-evaluates the
 activity coefficients $\gamma_i(\xv,T)$, rebuilds $K_i=\gamma_i\Psat_i/P$
 through modified Raoult, and Wegstein-accelerates them.  When the
-$K$-values stop moving the two loops are mutually consistent and the
-flash is converged; the final $\beta$ also classifies the regime
+$K$-values stop moving the loop asks whether the state is an equilibrium; the
+answer is the fugacity residual (Section~\ref{sec:flash-equilibrium-residual}),
+not the step.  The final $\beta$ also classifies the regime
 (subcooled $\beta<0$, two-phase $0\le\beta\le1$, superheated
 $\beta>1$).  For an \emph{ideal} system the activity step is a no-op and
 only the inner loop runs once --- the same code, fewer passes.}
 \label{fig:flash-two-loops}
 \end{figure}
+
+\subsection{When is a flash converged? The equilibrium residual, not the step}
+\label{sec:flash-equilibrium-residual}
+
+The two-phase isothermal flash is the fixed point of a map.  Given
+$K$-values, the Rachford--Rice equation
+\[
+  g(V) \;=\; \sum_i \frac{z_i\,(K_i-1)}{1+V\,(K_i-1)} \;=\; 0
+\]
+gives the vapour fraction $V$ and the phases
+$x_i = z_i/[1+V(K_i-1)]$, $y_i = K_i x_i$; the package then prices new
+$K$-values at those phases, $K_i(x,y)$, and the loop repeats
+(successive substitution, Wegstein-accelerated on $x$ by default).
+
+\paragraph{The equations.}  What the flash claims is equal fugacities,
+$f_i^L = f_i^V$ for every component.  In a $\varphi$--$\varphi$ package
+$f_i^L = x_i\varphi_i^L P$ and $f_i^V = y_i\varphi_i^V P$; in a
+$\gamma$--$\varphi$ package $f_i^L = x_i\gamma_i f_i^{0L}$.  Both are read
+through the one function every $K$ goes through,
+$K_i(x,y) = (f_i^L/x_i)/(f_i^V/y_i)$, so that at any state
+\begin{equation}
+  r \;=\; \max_i \bigl|\ln f_i^L - \ln f_i^V\bigr|
+    \;=\; \max_i \bigl|\ln K_i(x,y) - \ln (y_i/x_i)\bigr| .
+  \label{eq:flash-eq-residual}
+\end{equation}
+The state the flash publishes is the Rachford--Rice state: it closes the
+component balances $z_i = (1-V)x_i + V y_i$ and has $y_i/x_i = K_i$ by
+construction, so $r$ costs one evaluation of $K(x,y)$.
+
+\paragraph{Why a small step is not a solution.}  A loop that contracts with
+rate $\lambda$ per pass ($e_{k+1} \approx \lambda e_k$) takes steps
+$\Delta_k = e_k - e_{k+1} \approx (1-\lambda)\,e_k$, so the distance still to
+go is
+\[
+  e_{k+1} \;\approx\; \frac{\lambda}{1-\lambda}\,\Delta_k .
+\]
+Far from a critical point $\lambda$ is small and the step bounds the error.
+Near one the two phases become alike, $\lambda \to 1$, and a step of
+$10^{-6}$ can stand a thousand times further from the answer; a bounded
+acceleration factor can also produce one short step by accident.  Measured
+(methane + ethane, Peng--Robinson, $k_{ij}=0$, records \texttt{CH4}
+$T_c = 190.56$~K, $P_c = 45.99$~bar, $\omega = 0.011$ and \texttt{ethane}
+$305.32$~K, $48.72$~bar, $0.099$):
+
+\begin{center}
+\begin{tabular}{lcccc}
+\hline
+$T$, $P$, $z_{\mathrm{CH_4}}$ & step at stop & $r$ at that stop & $V/F$ published before & $V/F$ at $r<10^{-8}$ \\
+\hline
+295 K, 53 bar, 0.15 & $6.2\times10^{-7}$ & $7.3\times10^{-3}$ & 0.730568 & 0.794659 \\
+245 K, 65 bar, 0.65 & $4.6\times10^{-7}$ & $4.9\times10^{-3}$ & 0.505909 & 0.521885 \\
+\hline
+\end{tabular}
+\end{center}
+An independent Peng--Robinson flash on the same records (plain substitution
+to $r < 10^{-13}$) gives 0.794659 and 0.521885.
+
+\paragraph{The rule implemented.}  (\texttt{IsothermalFlash.cpp}, the VL
+outer loop.)
+\begin{enumerate}
+\item The step $|\Delta x|_2 < \texttt{compositionTol}$ (default $10^{-6}$),
+  the 30th pass, or the last pass of \texttt{maxOuterIter} only \emph{asks}
+  the question: $r$ of eq.~\eqref{eq:flash-eq-residual} is evaluated at the
+  Rachford--Rice state.
+\item $r < \texttt{fugacityTol}$ (default $10^{-8}$): converged; that state
+  is published and the log prints $r$.
+\item Otherwise the loop is finished by Newton's method on $u = \ln K$:
+  $F(u) = u - \ln K\bigl(x(u),y(u)\bigr) = 0$, with $x(u), y(u)$ from
+  Rachford--Rice at $K = e^{u}$ and a differenced Jacobian
+  (\texttt{solver::newtonND}).  The inner root is taken on the negative-flash
+  window $1/(1-K_{\max}) < V < 1/(1-K_{\min})$, where $g$ is monotone and
+  every $x_i$ positive, so that $F$ stays smooth at a feed that sits on its
+  bubble or dew point; a final state is accepted only with $0 < V < 1$.
+\item If Newton stops above \texttt{fugacityTol} but inside
+  $100\times\texttt{fugacityTol}$, the residual is at the numerical
+  resolution of the package's $K$ (a density root of PC-SAFT or a differenced
+  $\ln\varphi$): the state is published as converged with the warning
+  \emph{flash equilibrium at the K-function's resolution} and the residual
+  reached.  A number is judged against its own uncertainty.
+\item Otherwise substitution goes on, asking at each small step; a spent
+  budget is an \emph{unconverged} flash (\emph{flash outer loop exhausted},
+  non-zero exit), never a published equilibrium.
+\end{enumerate}
+In an ideal package ($K$ independent of composition) $r = 0$ by
+construction and nothing is evaluated.  Witness: the case
+\texttt{tutorials/steady/flash/flash26\_ch4\_ethane\_near\_critical} (the
+two rows of the table above; its two $V/F$ are \texttt{anchor} rows held to
+the independent flash).
+
+\paragraph{A distillate with no bubble point.}  A column whose condensed
+distillate has no bubble point at the top tray's temperature (the
+distillate's $\sum_i K_i x_i > 1$ there, as in the lights column of
+\texttt{aceticAcid02\_plant}: $\sum_i K_i x_i = 9.2$) publishes it at that
+temperature, which is its dew point, \emph{unpinned}.  Priced on its own
+flash, a state at a dew point has $V/F = 1$ to within the flash's own
+error, and a verdict that is exact moves that error across the
+threshold that separates ``a split'' from ``a vapour'' (a duty of $-32.27$
+against $-38.72$~kW, the second a liquid that cannot exist at its dew
+temperature).  The stream therefore carries the vapour fraction its own
+equilibrium has at the published $(T,P,z)$
+(\texttt{flashState::equilibriumAt}), printed in the warning, and both
+sides of the threshold price the same state (condenser duty $-32.2669$~kW).
+
+\paragraph{Validity.}  $r$ certifies that the published pair of phases
+satisfies the equal-fugacity equations; it does not certify that the pair is
+the \emph{stable} one (a trivial or metastable root also has $r = 0$).
+Stability is the tangent-plane test's question
+(Section~\ref{sec:stability-certificate}).  Source: Michelsen \& Mollerup,
+\emph{Thermodynamic Models: Fundamentals and Computational Aspects}, 2nd
+ed.\ (2007), ch.~10 (successive substitution, its rate near the critical
+point, second-order finish); Whitson \& Michelsen, \emph{Fluid Phase
+Equilib.}\ 53 (1989) 51 (the negative flash).
+
+\subsection{The verdict of a bubble or dew point}
+\label{sec:saturation-equation-residual}
+
+The same rule holds for the saturation routines (\texttt{BubblePoint},
+\texttt{DewPoint}; one home,
+\texttt{src/unitOperations/flash/SaturationVerdict.H}).  A bubble point of a
+liquid $x$ (a dew point of a vapour $y$) is a state with an incipient phase
+$w$, $\sum_i w_i = 1$, such that for every component present
+\begin{equation}
+  K_i(T,P,x,w)\,x_i = w_i
+  \qquad\Bigl(\text{dew: } y_i / K_i(T,P,w,y) = w_i\Bigr),
+\end{equation}
+which is the equality of fugacities and, summed, $\sum_i K_i x_i = 1$
+($\sum_i y_i/K_i = 1$).  One number carries both:
+\begin{equation}
+  r = \max_i \bigl|\ln\bigl(K_i x_i / w_i\bigr)\bigr|
+  \qquad\Bigl(\text{dew: } \max_i \bigl|\ln\bigl(y_i/(K_i w_i)\bigr)\bigr|\Bigr)
+  \label{eq:saturation-residual}
+\end{equation}
+evaluated at the normalised $w$ and at the temperature (or pressure) that
+would be published.
+
+\paragraph{As implemented.}
+\begin{enumerate}
+\item The routine's own search runs as before: a bracketed one-dimensional
+  Newton on $S(T) - 1$ (bubble pressure: bisection on $S(P) - 1$), with the
+  incipient phase iterated by substitution at each trial, and for the
+  $\gamma$--$\varphi$ dew temperature an outer substitution on $x$ with the
+  dominant-eigenvalue step.  Their step tests (\,$|\Delta x|_2 < 10^{-6}$,
+  $\max|\Delta w| < 10^{-13}$ within 200 passes) only end the search.
+\item $r$ of Eq.~\eqref{eq:saturation-residual} is read at the state found.
+  $r < \texttt{fugacityTol}$ ($10^{-8}$, the flash's value): published.
+\item Otherwise Newton (\texttt{solver::newtonND}, differenced Jacobian) on
+  $u = (\ln K_i, \ln T)$ or $(\ln K_i, \ln P)$:
+  $F_i = u_i - \ln K_i$, $F_{n+1} = \sum_i w_i(u) - 1$, from that state.
+  Its state is published when $r < \texttt{fugacityTol}$ there; inside
+  $100\times\texttt{fugacityTol}$ with the warning \emph{saturation point at
+  the K-function's resolution}; otherwise the point is \emph{not converged}
+  and the routine prints $r$ and why.
+\item A Newton whose $\max_i|\ln K_i|$ ends below a tenth of its starting
+  value is not accepted (it left for the trivial root).  The routines' own
+  refusals of the trivial root run after the verdict, unchanged.
+\end{enumerate}
+
+\paragraph{Validity, and what it does not cure.}  As for the flash, $r$
+certifies the equations, not stability.  Near a mixture's critical point the
+one-dimensional search itself can be lost before any verdict is asked (the
+incipient phase has not arrived at the trial temperature, the differenced
+slope of $S$ has the wrong sign, the next iterate falls in the one-root
+region): methane + ethane, Peng--Robinson, $k_{ij}=0$, $x_{\mathrm{CH_4}} =
+0.65$, 64~bar is refused although its bubble point is 236.07~K.  Newton from
+the search's best state was measured and rejected as a cure: in 9 of 13 such
+points it reached a solution of the same equations with $K_i \approx 1.0002$
+inside the two-phase region, the equal fugacities of an unstable phase.  A
+lost search needs a stability certificate or a continuation along the
+envelope (Michelsen \& Mollerup 2007, ch.~12).  Where the search converges
+the published temperatures equal an independent Peng--Robinson calculation
+to the printed digit (bubble, $x_{\mathrm{CH_4}} = 0.15$, 52.6~bar:
+289.8436~K against 289.843619~K; $0.65$, 65~bar: 237.4869 against 237.486874;
+dew, $y_{\mathrm{CH_4}} = 0.15$, 45~bar: 289.8699 against 289.869909).
 
 \subsection{The nonsmooth vapour--liquid flash equation (\code{model nonsmooth;})}\label{sec:flash-nonsmooth}
 The Rachford--Rice equation $g(\beta)=\sum_i z_i(K_i-1)/[1+\beta(K_i-1)]=0$
