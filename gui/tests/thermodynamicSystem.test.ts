@@ -359,8 +359,8 @@ describe("(f) the wiring", () => {
     expect(t.theory).toBe(SYSTEM_THEORY_LABEL);
     expect(t.discipline).toBe(METHOD_TOOLS.find((m) => m.id === "what-is-entropy")!.discipline);
     const fam = METHOD_FAMILIES.find((x) => x.id === "thermodynamics")!;
-    expect(fam.steps.map((s) => s.tool)).toEqual(["thermodynamic-system", "what-is-temperature", "what-is-entropy"]);
-    expect(fam.steps.map((s) => s.label)).toEqual(["Balances", "Temperature", "Entropy"]);
+    expect(fam.steps.map((s) => s.tool)).toEqual(["thermodynamic-system", "what-is-temperature", "what-is-entropy", "thermo-experiments"]);
+    expect(fam.steps.map((s) => s.label)).toEqual(["Balances", "Temperature", "Entropy", "Experiments"]);
     expect("parent" in fam).toBe(false);
     for (const s of fam.steps) expect(familyOf(s.tool)?.id).toBe("thermodynamics");
   });

@@ -1,0 +1,98 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  piston01_adiabatic_n2 -- AN ADIABATIC PIECE OF GAS IS NOT AN ISENTROPIC ONE.
+
+  One mole of nitrogen at 300 K and 1 bar in an insulated cylinder, under a
+  piston loaded with weights.  The weights for 10 bar are put on.  No heat
+  crosses the wall in either way of doing it, and the two end states differ:
+
+    reversibly (grain by grain)   the entropy is kept: flashSpec PS
+    suddenly (all at once)        the gas is pushed against a CONSTANT external
+                                  pressure P2 = 10 bar until it settles
+
+  THE BALANCE.  Closed system, Q = 0, the work is the weights' pressure times
+  the volume change:  u2 - u1 = -P2 (v2 - v1).  With h = u + P v and
+  u1 = h1 - P1 v1 this is an ENTHALPY target at the final pressure,
+
+        h2 = h1 + (P2 - P1) v1                                   exact for any fluid,
+
+  which is flashSpec pair PH with H typed (the header below derives it:
+  900000 Pa x v1 added to h1).  The work received is w = u2 - u1; the entropy
+  generated is s2 - s1, because no heat crosses.
+
+  WHAT THE STUDENT WATCHES.  The reversible end state is 575.6 K and costs
+  the least work; the sudden one is about 1030 K, costs 2.8 times the work and
+  carries 18.3 J/(mol K) of generated entropy.  The way back down from the
+  reversible end state shows the same asymmetry: reversibly it returns to
+  300 K exactly (the round trip closes); suddenly it ends at 429.8 K, and the
+  cycle "up reversibly, down suddenly" does not return to the start.
+
+  HAND CHECK (constant heat capacity, c_p = 29.176 J/(mol K), R = 8.3145):
+    reversible   T2 = T1 (P2/P1)^(R/c_p)           = 578.2 K
+    sudden       T2 = T1 [1 + (R/c_p)(P2/P1 - 1)]  = 1069.4 K
+  The engine differs by 2.6 K and 39 K: its ideal-gas heat capacity of N2
+  rises with temperature (29.18 at 300 K, about 33 at 1000 K).
+
+  NOT MODELLED, said plainly: the path between the end states (the gas is in
+  internal equilibrium only at the ends), friction, the mass of the piston,
+  the heat capacity of the wall.  The ideal-gas heat capacity of the record
+  is fitted over 250 to 1500 K; the reversible search visits lower
+  temperatures and the run announces that as a trial advisory.
+\*---------------------------------------------------------------------------*/
+operations
+(
+    // The gas at the start: 1 mol, 300 K, 1 bar.
+    {
+        name   start;
+        type   propertyPoint;
+        state  { T 300 K;  P 1 bar;  composition { N2 1; } }
+    }
+    // REVERSIBLE compression to 10 bar: the entropy of an adiabatic reversible change is kept.
+    {
+        name          revUp;
+        type          flashSpec;
+        composition   { N2 1; }
+        spec          { pair PS;  P 10 bar;  targetFrom { T 300 K;  P 1 bar; } }
+    }
+    // The volume and the energy of that end state (the work is u2 - u1, u = H - P v).
+    {
+        name   revUpEnd;
+        type   propertyPoint;
+        state  { T 575.58584868 K;  P 10 bar;  composition { N2 1; } }
+    }
+    // SUDDEN compression: all the weights for 10 bar at once.  The first law of the closed
+    // system, u2 - u1 = -P2 (v2 - v1), is an ENTHALPY target at the final pressure:
+    //     h2 = h1 + (P2 - P1) v1 = 47.8587 + 900000 Pa x 0.0249426388 m3/mol = 22496.2336 J/mol.
+    {
+        name          suddenUp;
+        type          flashSpec;
+        composition   { N2 1; }
+        spec          { pair PH;  P 10 bar;  H 22496.2336 J/mol; }
+    }
+    {
+        name   suddenUpEnd;
+        type   propertyPoint;
+        state  { T 1030.1700209 K;  P 10 bar;  composition { N2 1; } }
+    }
+    // BACK DOWN from the reversible end state (575.586 K, 10 bar) to 1 bar: reversibly ...
+    {
+        name          revDown;
+        type          flashSpec;
+        composition   { N2 1; }
+        spec          { pair PS;  P 1 bar;  targetFrom { T 575.58584868 K;  P 10 bar; } }
+    }
+    // ... and suddenly (all the weights removed at once): h2 = h1 + (1 - 10) bar x v1 = 3844.9688 J/mol.
+    {
+        name          suddenDown;
+        type          flashSpec;
+        composition   { N2 1; }
+        spec          { pair PH;  P 1 bar;  H 3844.9688 J/mol; }
+    }
+);

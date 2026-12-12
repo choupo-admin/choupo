@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+application   choupoProps;
+tier          witness;
+description   "An adiabatic piston: one mole of nitrogen at 300 K and 1 bar compressed to 10 bar in an insulated cylinder, reversibly (entropy kept, flashSpec pair PS) and by dropping all the weights at once (constant external pressure, flashSpec pair PH with H = h1 + (P2 - P1) v1); and the way back down.  The temperatures, the work and the entropy generated differ although the heat is zero in both";
+verbosity     2;

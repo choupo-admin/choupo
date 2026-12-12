@@ -767,7 +767,8 @@ optional problems, the limits and the references.
 
 \subsection*{The Thermodynamics family \quad(\code{family=thermodynamics})}
 Thermodynamics is read as a family whose first chapter is \emph{Balances} (\code{thermodynamic-system}), followed by
-\emph{Temperature} (\code{what-is-temperature}) and \emph{Entropy} (\code{what-is-entropy}); the order is a suggestion, not a lock
+\emph{Temperature} (\code{what-is-temperature}), \emph{Entropy} (\code{what-is-entropy}) and \emph{Experiments}
+(\code{thermo-experiments}); the order is a suggestion, not a lock
 (C668, 2026-12-12; \file{docs/design/c668-thermodynamics-family.md}).  The family is flat.  The reading path of the same name
 (\code{path=thermodynamics}) is a separate list and is unchanged.
 
@@ -787,6 +788,23 @@ often made: a turbine and a throttling valve, whose states are returned live by 
 solved with a constant heat capacity beside a live run of \code{steady/thermo/air01\_heater\_expand}.  The chapter has no
 multiple-choice questions.  Theory: Section~\ref{sec:thermo-system-balances}.
 \declaredanchor{sec:thermo-system-balances}
+
+\subsection*{Experiments in thermodynamics \quad(\code{tool=thermo-experiments})}\label{sec:edu-thermo-experiments}
+The last chapter of the Thermodynamics family (C671), written as a handbook chapter.  Each experiment is one apparatus with the same six
+parts: the apparatus drawn from the numbers of a run, a prediction typed first (one number; never locked, never graded, never stored; the
+page prints the typed number, the engine's number and their difference, and nothing else), one control, the reading from the engine, the
+line of each balance with the vanishing terms struck out and the surviving line evaluated, and open problems on new states.  The first
+experiment is the adiabatic piston: one mole of nitrogen in an insulated cylinder, the same pressure change applied reversibly (the
+\code{flashSpec} pair \code{PS}), or suddenly against a constant external pressure (the pair \code{PH}, with the enthalpy target
+$h_2 = h_1 + (P_2 - P_1)v_1$ formed by the page from two engine numbers), in 1, 2, 4 or 8 lots of equal pressure ratio, and, at the
+end of the pressure slider, free expansion into an evacuated space.  The reading is the final temperature, the work received and the
+entropy generated of the chosen path beside those of the reversible path, with the cylinders drawn at their heights and a
+temperature--entropy sketch.  Every state is a live run of \code{props/thermo/piston01\_adiabatic\_n2}; each number is marked engine or
+page.  Two open problems on new states close the chapter, with the worked solution folded apart from the statement: two lots of
+weights with a constant-heat-capacity solution beside the engine's, and a sudden compression followed by a sudden release, with the heat
+to be removed afterwards and the entropy that leaves with it.  The chapter has no multiple-choice questions.  Later experiments of the
+same layout are added to the same page.  Theory: Section~\ref{sec:thermo-experiments}.
+\declaredanchor{sec:thermo-experiments}
 
 \subsection*{Temperature \quad(\code{tool=what-is-temperature})}\label{sec:edu-what-is-temperature}
 Temperature as the property of a system that fixes the direction of heat exchange with another system and is equal in two systems in
