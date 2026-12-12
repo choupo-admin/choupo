@@ -24,7 +24,7 @@
   `usePistonRun` or the page's arithmetic on its numbers (pistonModel.ts).
 \*---------------------------------------------------------------------------*/
 
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { Box, Group, Loader, SegmentedControl, Slider, Stack, Table, Text } from "@mantine/core";
 
 import { OriginMark } from "../origin.js";
@@ -39,6 +39,8 @@ const sig = (n: number) => (v: number | null | undefined): string =>
 export const g4 = sig(4), g5 = sig(5);
 const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 4 } as const;
 const SCROLL = { overflowX: "auto", maxWidth: "100%" } as const;
+
+const Piston3D = lazy(() => import("./piston3d/Piston3D.js"));
 
 export type StepChoice = "1" | "2" | "4" | "8" | "reversible";
 
@@ -189,6 +191,11 @@ export function PistonBench({ initialPext = PISTON_KNOBS.PextDefault_bar, initia
         loaded with weights.  The external pressure is changed to the value of the slider, in the number of lots
         chosen, or reversibly.
       </Text>
+      {r && c && (
+        <Suspense fallback={null}>
+          <Piston3D result={r} reversible={c.reversible} fallback={null} />
+        </Suspense>
+      )}
       {r && c && <PistonFigure r={r} c={c} choice={free ? "1" : choice} />}
       {!r && <Box p="xs" style={CARD}><Text size="sm" c="dimmed">The engine is computing the states of the cylinder.</Text></Box>}
 
