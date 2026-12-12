@@ -59,9 +59,23 @@ WHAT THIS GATE CHECKS.
       because a detector that only ever fires is as useless as one that never
       does.
 
-  (f) THE UNCLOSED NOSE IS NAMED, with the algorithm that would close it
-      (Michelsen 1980) and the statement that it is a different algorithm and
-      not a tolerance.
+  (f) THE UNCLOSED NOSE OF A MARCHED ENVELOPE IS NAMED, with the algorithm
+      that closes an envelope (Michelsen 1980), the statement that it is a
+      different algorithm and not a tolerance, and WHERE it runs: on a
+      phi-phi package (C682 S3).  A gamma-phi package has no critical point
+      between its two models, so envelope01-03 stay marched and say so.
+
+  (o) A PHI-PHI ENVELOPE IS TRACED AND CLOSES THROUGH ITS CRITICAL POINT
+      (C682 S3).  envelope05's line is followed by continuation
+      (saturationLine); its critical point, cricondenbar and cricondentherm
+      are held to an independent Peng-Robinson calculation (the C682 study's
+      prototype, central differences and its own cubic solver: critical point
+      245.192 K, 89.734 bar; Newton-polished dew point 279.6117 K at
+      61.146 bar, lower on both sides; 94.4813 bar at 259.083 K, lower on
+      both sides; the retrograde pair at 92 bar, 267.497 K and 249.289 K),
+      and the CSV is checked against them: no drawn point above the
+      cricondenbar or hotter than the cricondentherm, one critical row
+      between the two branches, every drawn point certified.
 
   (g) ONE HOME FOR THE DEW RESIDUAL.  `DewPoint::compute` is the only place
       sum(y_i/K_i) = 1 is solved; the op must not carry a second copy.
@@ -125,7 +139,8 @@ Peng-Robinson over an ideal liquid, envelope05 puts BOTH phases on the cubic
 and holds it to an independent Peng-Robinson calculation (arms k, l), which is
 a calculation, not a measurement.  Envelope01-03 are STRUCTURAL witnesses: they pin what the
 op reports and refuses to report, never that the curve is right.  The gate
-says nothing about the nose itself (it is not drawn), about the critical
+says nothing about the nose of a MARCHED envelope (it is not drawn; a traced
+one is held by arm o to a calculation, not a measurement), about the critical
 point (not located), or about whether the continuity thresholds would catch a
 SMALL root jump -- they are sized to catch the discontinuous kind, and a jump
 inside the noise of the branch's own steps would pass.
@@ -170,7 +185,18 @@ vector and the run dies of a signal:
 
 S6 -- the unclosed-nose statement softened in the header:
 
-    - the unclosed nose is not named with the algorithm that would close it and the statement that it is a different algorithm -- otherwise a reader tries to tune it
+    - the unclosed nose of the marched envelope is not named with the algorithm that would close it and the statement that it is a different algorithm -- otherwise a reader tries to tune it -- and with where that algorithm runs (a phi-phi package)
+
+S7 (C682 S3, run 2026-12-12) -- the traced route switched off (the
+`thermo.vleWorld() == "phiPhi"` test replaced by false), so envelope05 is
+marched again.  The nine grid temperatures of arm (k) still pass (the march
+answers them); arm (o) fails:
+
+    - envelope05 (phi-phi) is not traced to a CLOSED envelope (diagnostic `closed` is not 1): on one equation of state the line must pass the critical point and come back to the starting pressure
+    - envelope05 does not publish critical_T_K   (and the five other marked numbers, and the two dew points at 92 bar)
+    - envelope05 reports a BUBBLE point at 92 bar, above the critical pressure of a feed whose critical point lies on the cold side of its cricondenbar: both points there are dew points
+    - envelope05's CSV does not carry exactly one row each for `critical`, `cricondenbar` and `cricondentherm`
+    - envelope05: None of 120 drawn points carry the stability certificate; every drawn point must
 """
 
 import math
@@ -200,6 +226,46 @@ JUMP = ROOT / "tutorials" / "props" / "molecular" / "envelope02_c3c4c5_branch_st
 PHIPHI = ROOT / "tutorials" / "props" / "molecular" / "envelope05_natural_gas_phiphi"
 PHIPHI_DEW_K = {1: 208.56, 5: 235.82, 10: 249.47, 20: 263.61, 40: 276.03}
 PHIPHI_BUBBLE_K = {2: 123.38, 30: 185.43, 50: 205.65, 60: 214.57}
+#  Since C682 S3 the phi-phi envelope is TRACED, so its CSV no longer sits on
+#  the pressure grid; the temperature AT a pressure is read off the line and
+#  published per op as <curve>_first_K (at `from`) and <curve>_last_K (at
+#  `to`).  (op, key) for each pressure of the two tables above: the SAME
+#  independent values, the same 0.02 K.
+PHIPHI_AT = {
+    ("dew", 1): ("envelope", "dew_first_K"),
+    ("dew", 5): ("dew5and10", "dew_first_K"),
+    ("dew", 10): ("dew5and10", "dew_last_K"),
+    ("dew", 20): ("dew20and40", "dew_first_K"),
+    ("dew", 40): ("dew20and40", "dew_last_K"),
+    ("bubble", 2): ("bubble2and30", "bubble_first_K"),
+    ("bubble", 30): ("bubble2and30", "bubble_last_K"),
+    ("bubble", 50): ("bubble50and60", "bubble_first_K"),
+    ("bubble", 60): ("bubble50and60", "bubble_last_K"),
+}
+#  The closed envelope (arm o).  Independent Peng-Robinson (kij = 0), the
+#  C682 study's prototype pr_reference.py on this feed, 2026-12-12:
+#    critical point 245.192 K, 89.734 bar (ln K = 0 on its own line);
+#    dew point at 61.146 bar, Newton-polished: 279.6117 K (279.6014 at 60,
+#      279.5972 at 62.5 bar: a maximum between them);
+#    pressure at 259.083 K: 94.4813 bar (94.4470 at 258 K, 94.4559 at 260 K);
+#    at 92 bar no bubble point and two dew points, 267.497 K and 249.289 K.
+#  Tolerances: the critical point is READ on the line by interpolation (three
+#  ops of the case agree to 6e-4 K and 4e-4 bar), held to 0.02; the maxima
+#  are solved, held to 0.005; the temperature of the pressure maximum and
+#  the pressure of the temperature maximum sit on a flat top (0.1 K, 0.1 bar).
+PHIPHI_CRITICAL = (245.192, 89.734)
+PHIPHI_CRICONDENBAR = (94.4813, 259.083)
+PHIPHI_CRICONDENTHERM = (279.6117, 61.146)
+PHIPHI_RETROGRADE_92 = (267.497, 249.289)
+
+
+def diagnostics(out: str, op: str):
+    """The diagnostics of one phaseEnvelope op, from the run's own report."""
+    m = re.search(r'"name": "%s", "type": "phaseEnvelope", "diagnostics": \{([^}]*)\}'
+                  % re.escape(op), out)
+    if not m:
+        return {}
+    return {k: float(v) for k, v in re.findall(r'"([A-Za-z0-9_]+)": ([-+0-9.eE]+)', m.group(1))}
 OP = ROOT / "src" / "propertyOps" / "PhaseEnvelope.cpp"
 
 
@@ -698,12 +764,19 @@ def main() -> int:
     else:
         notes.append("envelope02 claims no cricondentherm from a branch endpoint")
 
-    if "Michelsen" not in gas or "not a tolerance" not in gas:
-        fails.append("the unclosed nose is not named with the algorithm that"
+    if "Michelsen" not in gas or "not a tolerance" not in gas \
+            or "phi-phi" not in gas or "does NOT close the nose" not in gas:
+        fails.append("the unclosed nose of the marched envelope is not named with the algorithm that"
                      " would close it and the statement that it is a different"
-                     " algorithm -- otherwise a reader tries to tune it")
+                     " algorithm -- otherwise a reader tries to tune it -- and"
+                     " with where that algorithm runs (a phi-phi package)")
+    elif "TRACED BY CONTINUATION" in gas or '"closed"' in gas:
+        fails.append("envelope01 (gamma-phi: two models, no critical point"
+                     " between them) is reported as TRACED; only a phi-phi"
+                     " package has an envelope that closes")
     else:
-        notes.append("the unclosed nose names Michelsen (1980)")
+        notes.append("the marched envelope's unclosed nose names Michelsen"
+                     " (1980) and the phi-phi package on which it runs")
 
     # ---- (h) the PR slope is PR78's, recomputed from the printed omega --
     #  The K-values both witnesses draw come from Choupo's PR, and since
@@ -780,23 +853,95 @@ def main() -> int:
     if rc5 != 0:
         fails.append(f"envelope05 (phi-phi) did not run (exit {rc5})")
     else:
-        c5 = curves(PHIPHI)
-        for curve, table in (("dew", PHIPHI_DEW_K), ("bubble", PHIPHI_BUBBLE_K)):
-            got = {round(P / 1e5): T for P, T in c5.get(curve, [])}
-            for bar, want in table.items():
-                if bar not in got:
-                    fails.append(f"envelope05: no {curve} point at {bar} bar"
-                                 " (the phi-phi solve failed there; EX-05)")
-                elif abs(got[bar] - want) > 0.02:
-                    fails.append(
-                        f"envelope05: {curve} point at {bar} bar is"
-                        f" {got[bar]:.3f} K, the independent Peng-Robinson"
-                        f" value is {want:.2f} K (> 0.02 K): a phi-phi"
-                        " incipient phase is not being iterated (EX-05)")
-        if not fails:
+        for (curve, bar), (op, key) in PHIPHI_AT.items():
+            want = (PHIPHI_DEW_K if curve == "dew" else PHIPHI_BUBBLE_K)[bar]
+            got = diagnostics(out5, op).get(key)
+            if got is None:
+                fails.append(f"envelope05: no {curve} point at {bar} bar"
+                             f" (op {op} publishes no {key}; EX-05)")
+            elif abs(got - want) > 0.02:
+                fails.append(
+                    f"envelope05: {curve} point at {bar} bar is"
+                    f" {got:.3f} K, the independent Peng-Robinson"
+                    f" value is {want:.2f} K (> 0.02 K): a phi-phi"
+                    " incipient phase is not being iterated (EX-05)")
+        if not any(f.startswith("envelope05") for f in fails):
             notes.append("phi-phi dew points at 1/5/10/20/40 bar and bubble"
-                         " points at 50/60 bar agree with an independent"
-                         " Peng-Robinson calculation to 0.1 K")
+                         " points at 2/30/50/60 bar, read off the traced line,"
+                         " agree with an independent Peng-Robinson calculation"
+                         " to 0.02 K")
+
+        # ---- (o) the traced envelope closes through its critical point ----
+        d5 = diagnostics(out5, "envelope")
+        c5 = curves(PHIPHI)
+        o_fails = []
+        if d5.get("closed") != 1.0 or "TRACED BY CONTINUATION" not in out5:
+            o_fails.append("envelope05 (phi-phi) is not traced to a CLOSED"
+                           " envelope (diagnostic `closed` is not 1): on one"
+                           " equation of state the line must pass the critical"
+                           " point and come back to the starting pressure")
+        def held(name, got, want, tol, unit):
+            if got is None:
+                o_fails.append(f"envelope05 does not publish {name}")
+            elif abs(got - want) > tol:
+                o_fails.append(f"envelope05: {name} is {got:.4f} {unit}; the"
+                               f" independent Peng-Robinson value is {want:.4f}"
+                               f" {unit} (tolerance {tol})")
+        held("critical_T_K", d5.get("critical_T_K"), PHIPHI_CRITICAL[0], 0.02, "K")
+        held("critical_P_bar", d5.get("critical_P_bar"), PHIPHI_CRITICAL[1], 0.02, "bar")
+        held("cricondenbar_bar", d5.get("cricondenbar_bar"), PHIPHI_CRICONDENBAR[0], 0.005, "bar")
+        held("cricondenbar_T_K", d5.get("cricondenbar_T_K"), PHIPHI_CRICONDENBAR[1], 0.1, "K")
+        held("cricondentherm_K", d5.get("cricondentherm_K"), PHIPHI_CRICONDENTHERM[0], 0.005, "K")
+        held("cricondentherm_P_bar", d5.get("cricondentherm_P_bar"), PHIPHI_CRICONDENTHERM[1], 0.1, "bar")
+        r92 = diagnostics(out5, "retrograde92")
+        held("the upper dew point at 92 bar", r92.get("dew_last_K"), PHIPHI_RETROGRADE_92[0], 0.02, "K")
+        held("the retrograde dew point at 92 bar", r92.get("dew_last_second_K"), PHIPHI_RETROGRADE_92[1], 0.02, "K")
+        if "bubble_last_K" in r92:
+            o_fails.append("envelope05 reports a BUBBLE point at 92 bar, above"
+                           " the critical pressure of a feed whose critical"
+                           " point lies on the cold side of its cricondenbar:"
+                           " both points there are dew points")
+        #  the drawing against the published maxima, recomputed from the CSV
+        drawn = c5.get("bubble", []) + c5.get("dew", [])
+        if len(c5.get("critical", [])) != 1 or len(c5.get("cricondenbar", [])) != 1 \
+                or len(c5.get("cricondentherm", [])) != 1:
+            o_fails.append("envelope05's CSV does not carry exactly one row each"
+                           " for `critical`, `cricondenbar` and `cricondentherm`")
+        elif drawn and "cricondenbar_bar" in d5 and "cricondentherm_K" in d5:
+            Pmax = max(P for P, _ in drawn) / 1e5
+            Tmax = max(T for _, T in drawn)
+            if Pmax > d5["cricondenbar_bar"] + 1e-3:
+                o_fails.append(f"envelope05 draws a point at {Pmax:.3f} bar, above"
+                               f" its own cricondenbar {d5['cricondenbar_bar']:.3f} bar")
+            if Tmax > d5["cricondentherm_K"] + 1e-3:
+                o_fails.append(f"envelope05 draws a point at {Tmax:.3f} K, hotter"
+                               f" than its own cricondentherm {d5['cricondentherm_K']:.3f} K")
+            if Pmax < d5["critical_P_bar"]:
+                o_fails.append("envelope05's drawn points stop below the critical"
+                               " pressure: the line is not drawn through it")
+            #  the two branches meet AT the critical row: the last bubble
+            #  point and the first dew point straddle it
+            Tc5 = c5["critical"][0][1]
+            Tb, Td = c5["bubble"][-1][1], c5["dew"][0][1]
+            if not (min(Tb, Td) - 1e-6 <= Tc5 <= max(Tb, Td) + 1e-6) or abs(Tb - Td) > 2.0:
+                o_fails.append(f"envelope05: the critical row ({Tc5:.3f} K) does"
+                               f" not lie between the end of the bubble branch"
+                               f" ({Tb:.3f} K) and the start of the dew branch"
+                               f" ({Td:.3f} K), within 2 K of each other")
+        n_drawn = d5.get("bubble_points", 0) + d5.get("dew_points", 0)
+        if d5.get("certified_points") != n_drawn or "refused_points" in d5:
+            o_fails.append(f"envelope05: {d5.get('certified_points')} of"
+                           f" {n_drawn:.0f} drawn points carry the stability"
+                           " certificate; every drawn point must")
+        fails.extend(o_fails)
+        if not o_fails:
+            notes.append("envelope05 is traced closed through its critical"
+                         " point (%.3f K, %.3f bar), cricondenbar %.3f bar,"
+                         " cricondentherm %.3f K and the retrograde pair at 92"
+                         " bar, each at its independent Peng-Robinson value;"
+                         " %d drawn points, all certified"
+                         % (d5["critical_T_K"], d5["critical_P_bar"],
+                            d5["cricondenbar_bar"], d5["cricondentherm_K"], n_drawn))
 
 
     # ---- (l) the units' phi-phi points: pure fluids, an azeotrope, the
@@ -956,8 +1101,8 @@ def main() -> int:
           " envelope05 is held to an independent calculation, not a"
           " measurement) -- envelope01-03 are"
           " STRUCTURAL witnesses for what the op reports and refuses to"
-          " report.  The nose itself is not drawn and the critical point is"
-          " not located.  The continuity thresholds are sized for the"
+          " report.  On a marched (gamma-phi) envelope the nose is not drawn"
+          " and no critical point exists to locate.  The continuity thresholds are sized for the"
           " discontinuous kind of root jump; one inside the noise of the"
           " branch's own steps would pass unseen.  THE ROOT-JUMP REPORT IS"
           " UNWITNESSED AGAIN since C245: envelope02's dew branch, which it"

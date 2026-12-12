@@ -7,27 +7,91 @@
 # 50 bar and 214.57 K at 60 bar (bubble50and60); the one-pass shape gave
 # 209.609 and 220.057 K.
 diag    envelope               bubble_first_K   113.782006175    1e-4
-diag    envelope               bubble_last_K    214.567714564    1e-4
-diag    envelope               bubble_points    60               1e-4
-diag    envelope               dew_first_K      208.560808171    1e-4
+diag    envelope               bubble_last_K    214.567714584    1e-4
+diag    envelope               bubble_points    106              1e-4
+diag    envelope               dew_first_K      208.560808188    1e-4
 diag    envelope               dew_last_K       279.601396062    1e-4
-diag    envelope               dew_points       60               1e-4
-diag    dew5and10              bubble_points    2                1e-4
-diag    dew5and10              dew_first_K      235.817660513    1e-4
-diag    dew5and10              dew_last_K       249.472256813    1e-4
-diag    dew5and10              dew_points       2                1e-4
+diag    envelope               dew_points       45               1e-4
+diag    dew5and10              bubble_points    78               1e-4
+diag    dew5and10              dew_first_K      235.817660658    1e-4
+diag    dew5and10              dew_last_K       249.472257006    1e-4
+diag    dew5and10              dew_points       34               1e-4
 diag    bubble50and60          bubble_first_K   205.652363943    1e-4
-diag    bubble50and60          bubble_last_K    214.567714583    1e-4
-diag    bubble50and60          bubble_points    2                1e-4
-# C682 S2 (2026-12-12): started cold at 50 and 60 bar the dew search was
-# refused (trivial root); the dew temperature is now read on the traced phase
-# envelope, 278.6415 K and 279.6014 K -- the 60-bar value equals the full
-# march's dew_last_K above to 2e-9.  dew_points 0 -> 2.
-diag    bubble50and60          dew_points       2                1e-4
-diag    dew5and10              bubble_first_K   139.033028949    1e-4
+diag    bubble50and60          bubble_last_K    214.567714584    1e-4
+diag    bubble50and60          bubble_points    25               1e-4
+diag    bubble50and60          dew_points       19               1e-4
+diag    dew5and10              bubble_first_K   139.03302895     1e-4
 diag    dew5and10              bubble_last_K    153.880815705    1e-4
 # DP-03 (2026-11-15): the bubble branch is bracketed 100-700 K like the dew
 # one, so it now starts at 1 bar (113.782 K, independent 113.78) instead of at
 # 44 bar: bubble_points 17 -> 60, bubble_first_K 200.06 -> 113.78; the rows
 # bubble_failed_before 43 and bubble_first_bar 44 are removed (no failed
 # pressure); dew5and10 bubble_points 0 -> 2; bubble50and60 unchanged.
+diag    envelope               certified_points 151              1e-4
+diag    envelope               closed           1                1e-4
+diag    envelope               cricondenbar_T_K 259.082910103    1e-4
+diag    envelope               cricondenbar_bar 94.4812590413    1e-4
+diag    envelope               cricondentherm_K 279.611730876    1e-4
+diag    envelope               cricondentherm_P_bar 61.1459600677    1e-4
+diag    envelope               critical_P_bar   89.7334598964    1e-4
+diag    envelope               critical_T_K     245.190707655    1e-4
+diag    dew5and10              certified_points 112              1e-4
+diag    dew5and10              closed           1                1e-4
+diag    dew5and10              cricondenbar_T_K 259.082910103    1e-4
+diag    dew5and10              cricondenbar_bar 94.4812590413    1e-4
+diag    dew5and10              cricondentherm_K 279.611730876    1e-4
+diag    dew5and10              cricondentherm_P_bar 61.1459600677    1e-4
+diag    dew5and10              critical_P_bar   89.7331130004    1e-4
+diag    dew5and10              critical_T_K     245.190160785    1e-4
+diag    dew20and40             bubble_first_K   172.336824712    1e-4
+diag    dew20and40             bubble_last_K    196.156513236    1e-4
+diag    dew20and40             bubble_points    50               1e-4
+diag    dew20and40             certified_points 75               1e-4
+diag    dew20and40             closed           1                1e-4
+diag    dew20and40             cricondenbar_T_K 259.082910103    1e-4
+diag    dew20and40             cricondenbar_bar 94.4812590413    1e-4
+diag    dew20and40             cricondentherm_K 279.611730876    1e-4
+diag    dew20and40             cricondentherm_P_bar 61.1459600677    1e-4
+diag    dew20and40             critical_P_bar   89.7331130004    1e-4
+diag    dew20and40             critical_T_K     245.190160785    1e-4
+diag    dew20and40             dew_first_K      263.613969764    1e-4
+diag    dew20and40             dew_last_K       276.033651308    1e-4
+diag    dew20and40             dew_points       25               1e-4
+diag    bubble2and30           bubble_first_K   123.383764014    1e-4
+diag    bubble2and30           bubble_last_K    185.4271538      1e-4
+diag    bubble2and30           bubble_points    94               1e-4
+diag    bubble2and30           certified_points 135              1e-4
+diag    bubble2and30           closed           1                1e-4
+diag    bubble2and30           cricondenbar_T_K 259.082910103    1e-4
+diag    bubble2and30           cricondenbar_bar 94.4812590413    1e-4
+diag    bubble2and30           cricondentherm_K 279.611730876    1e-4
+diag    bubble2and30           cricondentherm_P_bar 61.1459600677    1e-4
+diag    bubble2and30           critical_P_bar   89.7381843064    1e-4
+diag    bubble2and30           critical_T_K     245.198224162    1e-4
+diag    bubble2and30           dew_first_K      219.49841124     1e-4
+diag    bubble2and30           dew_last_K       271.375998603    1e-4
+diag    bubble2and30           dew_points       41               1e-4
+diag    bubble50and60          certified_points 44               1e-4
+diag    bubble50and60          closed           1                1e-4
+diag    bubble50and60          cricondenbar_T_K 259.082910103    1e-4
+diag    bubble50and60          cricondenbar_bar 94.4812590413    1e-4
+diag    bubble50and60          cricondentherm_K 279.611730876    1e-4
+diag    bubble50and60          cricondentherm_P_bar 61.1459600677    1e-4
+diag    bubble50and60          critical_P_bar   89.7331130004    1e-4
+diag    bubble50and60          critical_T_K     245.190160785    1e-4
+diag    bubble50and60          dew_first_K      278.641535821    1e-4
+diag    bubble50and60          dew_last_K       279.601396062    1e-4
+diag    retrograde92           bubble_first_K   205.652363943    1e-4
+diag    retrograde92           bubble_points    25               1e-4
+diag    retrograde92           certified_points 44               1e-4
+diag    retrograde92           closed           1                1e-4
+diag    retrograde92           cricondenbar_T_K 259.082910103    1e-4
+diag    retrograde92           cricondenbar_bar 94.4812590413    1e-4
+diag    retrograde92           cricondentherm_K 279.611730876    1e-4
+diag    retrograde92           cricondentherm_P_bar 61.1459600677    1e-4
+diag    retrograde92           critical_P_bar   89.7331130004    1e-4
+diag    retrograde92           critical_T_K     245.190160785    1e-4
+diag    retrograde92           dew_first_K      278.641535821    1e-4
+diag    retrograde92           dew_last_K       267.497244739    1e-4
+diag    retrograde92           dew_last_second_K 249.288582297    1e-4
+diag    retrograde92           dew_points       19               1e-4

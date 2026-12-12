@@ -1,0 +1,149 @@
+% C682 S3 -- theory fragment for the Theory Guide (to be placed by slice S8 as
+% the rewrite of \subsection{The P-T envelope of a mixture}
+% \label{sec:mixture-envelope}; the marched route's text that is there today
+% stays as the paragraph "The marched route").  Equations AS IMPLEMENTED in
+% src/propertyOps/PhaseEnvelope.{H,cpp} (PhaseEnvelope::traceByContinuation)
+% on top of src/unitOperations/saturation/SaturationLine.{H,cpp}
+% (\ref{sec:saturation-continuation}, fragment c682-s1-theory.tex) and the
+% certificate of src/unitOperations/flash/SaturationVerdict.H
+% (\ref{sec:saturationStabilityCertificate}, fragment c682-s4-theory.tex).
+% Sources: M. L. Michelsen, Fluid Phase Equilib. 4 (1980) 1; M. L. Michelsen
+% and J. M. Mollerup, Thermodynamic Models: Fundamentals & Computational
+% Aspects, 2nd ed., 2007, Ch. 12 (the line) and p. 270 (hybrid models).
+% Numbers: run of tutorials/props/molecular/envelope05_natural_gas_phiphi,
+% 2026-12-12, and the independent Peng-Robinson prototype of the C682 study.
+
+\subsection{The \texorpdfstring{$P$--$T$}{P-T} envelope of a mixture as one line}
+\label{sec:mixture-envelope-traced}
+
+\paragraph{Two routes, chosen by the package and announced.}
+The operation \code{phaseEnvelope} draws the boundary of the two-phase region
+of one feed $z$ in the $(T, P)$ plane.  Which algorithm draws it depends on a
+property of the thermodynamic package, not on a tolerance:
+\begin{itemize}
+  \item \emph{One equation of state for both phases} (a phi--phi package).
+        The liquid and the vapour are two roots of one Gibbs surface, the
+        boundary is \emph{one continuous line}, and on it there is a point
+        where the two phases become identical: the critical point of the
+        mixture.  The operation \emph{traces} the line
+        (\ref{sec:saturation-continuation}).
+  \item \emph{Two models} (gamma--phi: an activity model for the liquid, an
+        equation of state for the vapour).  The two phases can never become
+        identical, so there is no critical point between them for a line to
+        close through (Michelsen \& Mollerup, p.~270); the bubble and dew
+        curves simply end.  The operation \emph{marches} pressure and solves
+        a bubble and a dew temperature at each one, as described below under
+        ``The marched route'', and reports where each branch stopped.
+\end{itemize}
+The run prints which route it took.  The march is also the announced
+fallback when the continuation finds no starting point.
+
+\paragraph{The traced line.}
+With $X = (\ln K_1,\dots,\ln K_C,\ \ln T,\ \ln P)$ the line of the feed is
+the solution set of the $C+1$ equations
+(\ref{eq:satline-fug})--(\ref{eq:satline-sum}),
+\begin{align}
+  \ln K_i + \ln\varphi_i(T, P, y) - \ln\varphi_i(T, P, x) &= 0,
+     \qquad i = 1,\dots,C, \\
+  \sum_{i=1}^{C} (y_i - x_i) &= 0,
+\end{align}
+with $x = z$, $y_i = K_i z_i$ on a line started at a bubble point ($\beta =
+0$).  It is followed from a safe low-pressure point --- the lower of the
+requested \code{from} and $5$~bar --- with the specified variable switched,
+after every point, to the component of $X$ that changes fastest, so that the
+pressure maximum and the temperature maximum are ordinary points.  Nothing is
+solved in the operation itself: the points are the kernel's.
+
+\paragraph{Three computed points.}
+\begin{description}
+  \item[Critical point $(T_c, P_c)$.]  Where every $\ln K_i$ changes sign:
+        the incipient phase equals the feed, bubble and dew branches meet.
+        The system is singular there, so the line steps over it and $T_c$,
+        $P_c$ are \emph{read} on the cubic interpolant of the line at
+        $\ln K = 0$.  Being read and not solved, the value carries the
+        interpolation error of the two neighbouring points: on the witness,
+        the six traces of the witness case (same feed, different starting pressures) give
+        $245.190$ to $245.198$~K and $89.733$ to $89.738$~bar.
+  \item[Cricondenbar $(T, P_{\max})$.]  The point of the line where
+        $\mathrm{d}\ln P/\mathrm{d}S = 0$, solved on the line.  Above
+        $P_{\max}$ the feed has no saturation point at any temperature.
+  \item[Cricondentherm $(T_{\max}, P)$.]  The point where
+        $\mathrm{d}\ln T/\mathrm{d}S = 0$, solved on the line.  Above
+        $T_{\max}$ no liquid forms at any pressure.
+\end{description}
+Between $P_c$ and $P_{\max}$ a pressure has \emph{two points of one kind and
+none of the other}.  When the critical point lies on the cold side of the
+cricondenbar (a lean natural gas) both are dew points, and on lowering the
+pressure between them at constant temperature a gas \emph{condenses}: the
+retrograde region, bounded in temperature by $T_c$ and $T_{\max}$.
+
+\paragraph{What the dictionary's pressure range means on a traced line.}
+\code{pressure \{ from; to; n; \}} was written for the march.  On a traced
+line \code{from} is the pressure at which the drawing begins and ends (the
+line itself is started lower and the points at \code{from} are located on
+it); \code{to} and \code{n} do not limit the line.  The temperatures at
+\code{from} and \code{to} are read off the line by
+\code{saturationLine::locate} and published as \code{bubble\_first\_K},
+\code{dew\_first\_K}, \code{bubble\_last\_K}, \code{dew\_last\_K}; a second
+point of the same kind at \code{to} is published as
+\code{dew\_last\_second\_K} (or \code{bubble\_last\_second\_K}), and a
+pressure with no point is answered with the sentence naming the cricondenbar.
+
+\paragraph{Every drawn point is certified.}
+Equal fugacities do not make a phase boundary: a point of the line where the
+feed's own phase is unstable satisfies the same equations.  Before a point
+is drawn it is handed to the stability certificate of the saturation units
+(\ref{sec:saturationStabilityCertificate}): the Hessian of the feed's phase
+positive definite and no negative tangent-plane distance from the Wilson
+pair, the incipient phase, the pure components and the perturbed feed.  A
+refused point is left out of the drawing and counted in
+\code{refused\_points}, with the first one named; \code{certified\_points}
+counts the rest.  The certificate is a search from a finite set of starts,
+not a proof.
+
+\paragraph{What is published.}
+Diagnostics \code{critical\_T\_K}, \code{critical\_P\_bar},
+\code{cricondenbar\_bar}, \code{cricondenbar\_T\_K}, \code{cricondentherm\_K},
+\code{cricondentherm\_P\_bar}, \code{closed} ($1$ when the line passed the
+critical point and came back to the starting pressure), the two point counts
+and the certificate's count.  The CSV keeps its columns
+\code{P\_Pa,T\_K,curve}; the rows are in the order travelled, with one row
+\code{critical} where the branches meet and one row each
+\code{cricondenbar} and \code{cricondentherm} at the end.  A line that did
+not close says so, with the reason the kernel gave, and claims no point
+beyond those it printed.
+
+\paragraph{Witness and its independent check.}
+\file{envelope05\_natural\_gas\_phiphi} (CH$_4$ $0.80$, ethane $0.10$,
+propane $0.07$, n-butane $0.03$; Peng--Robinson on both phases, $k_{ij} = 0$).
+The engine against an independent Peng--Robinson calculation (the C682
+study's prototype: its own cubic solver, central differences):
+\begin{center}
+\begin{tabular}{lll}
+\hline
+quantity & engine & independent \\
+\hline
+critical point & $245.191$~K, $89.733$~bar & $245.192$~K, $89.734$~bar \\
+cricondenbar & $94.4813$~bar at $259.083$~K &
+   $94.4813$~bar at $259.083$~K ($94.447$ at $258$~K, $94.456$ at $260$~K) \\
+cricondentherm & $279.6117$~K at $61.146$~bar &
+   $279.6117$~K at $61.146$~bar ($279.601$ at $60$, $279.597$ at $62.5$~bar) \\
+dew points at $92$~bar & $267.497$~K and $249.289$~K &
+   $267.497$~K and $249.289$~K; no bubble point \\
+\hline
+\end{tabular}
+\end{center}
+The nine temperatures the marched version of this case was held to
+($1$, $5$, $10$, $20$, $40$~bar dew; $2$, $30$, $50$, $60$~bar bubble) are
+unchanged to $10^{-9}$ relative, now read off the line.  $151$ points are
+drawn, all certified.  The comparison certifies the \emph{algorithm} against
+a second implementation of the same equation of state and constants; it is
+not a measurement of the gas.
+
+\paragraph{Validity.}
+The traced route needs one model for both phases; it describes a
+\emph{two-phase} boundary and does not look for a second liquid (a point
+where one exists is refused by the certificate, not replaced).  The critical
+point is that of the line (where $K \to 1$), read by interpolation to about
+$10^{-2}$~K; it is not solved as a critical-point problem
+(Heidemann--Khalil), which is a separate item.
