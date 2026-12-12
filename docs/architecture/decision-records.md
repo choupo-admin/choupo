@@ -12,7 +12,7 @@
 
 ---
 
-## 1. Why an index, when 283 records already exist
+## 1. Why an index, when 284 records already exist
 
 The decisions were recorded.  What did not exist was any way to ask **"has
 this been decided, and where?"** — and that question is the whole reason the
@@ -27,7 +27,7 @@ Three concrete costs, all observed:
 - `project-philosophy.md` §5 lists eleven CLOSED decisions and, until this
   file, could not point at the argument for any of them (correspondence C5,
   recorded UNVERIFIABLE).
-- Of 283 design records, **203 state a rejected alternative and 80 do not** —
+- Of 284 design records, **204 state a rejected alternative and 80 do not** —
   so for two in five, the reasoning that would prevent re-litigation is
   absent, and nothing said so.
 
@@ -385,6 +385,7 @@ is this index failing its own purpose; they move below with their rulings.
 | [`c672-glass-column.md`](../design/c672-glass-column.md) | DESIGN | yes | **2026-12-12, C672 DECIDED, then CHANGED the same day; case and SVG figure BUILT** -- the glass distillation column fed by the engine's own run (`column35_glass_column`); the chapter "The column as a system" is planned. First decision: a 2.5D SVG cut-away. Overridden by Vítor on seeing it: the 3D view is the product (`c672-glass-column-3d.md`); the SVG stays for slides and as the fallback without WebGL. Open: the engine publishes no weir crest or per-tray weep flag (slice S1). Rejected: drawing anything the engine did not publish. |
 | [`c672-glass-column-3d.md`](../design/c672-glass-column-3d.md) | DESIGN | yes | **2026-12-12, C672 DESIGNED, spike rendered, not built** -- a laboratory glass column in WebGL (three r170) that moves, is coloured and sounds, every motion mapped to an engine number or marked illustrative; a pilot glass plate column and a new lab-scale case `column36_glass_pilot`; one shared module, the glass lab kit, with the adiabatic piston of C679 as second consumer. The stage traffic follows from the published x, y, D, B by the envelope balance (boil-up reproduced to six figures). Rejected: an Oldershaw column (the tray rating flags every tray as both flooding and weeping at that size: outside its correlations); a transmissive shell (three renders only opaque objects into the transmission buffer: the contents vanish, seen in the spike); ACES tone mapping (it shifts the hue of colours that stand for numbers); audio or HDR files. |
 | [`c674-thermodynamics-family.md`](../design/c674-thermodynamics-family.md) | DESIGN | yes | **2026-12-12, C674 DECIDED (independent review taken)** -- a Thermodynamics family of EduTools in four shelves (Balances, Temperature, Entropy, Experiments), entry chapter `thermodynamic-system` built; families stay flat (no parent field); first equation written in kg; Gibbs and the chemical potential as the trunk chapter; S_gen with heat priced at the stream temperature; Rankine waits on C675. Rejected: a nested family tree; opening on molar quantities. |
+| [`c674-edutools-home-tree.md`](../design/c674-edutools-home-tree.md) | DESIGN | yes | **DESIGNED 2026-12-12 (C674), not built** -- the EduTools home becomes the curricular tree: 21 flat families in teaching order under nine part headings (ten families new), every one of the 128 live tools with ONE home (124 in a family, 4 on a named reference shelf) and `seeAlso` references from other families; the 67 tools that had no family are placed (one, cake filtration, only on the shelf); five entry chapters are missing and become BACKLOG items, never empty branches; `discipline` stops being shown and stays as a search word until an optional last slice. Rejected: a `parent` field, a discipline filter or toggle, sorting chapters by level, empty families shown as coming. |
 
 ### Historical
 
@@ -437,7 +438,7 @@ is not an argument.
 
 ## 5. What this index shows that no individual record could
 
-**80 of 283 records state no rejected alternative.**  For a FORUM or a STUDY
+**80 of 284 records state no rejected alternative.**  For a FORUM or a STUDY
 that is often fine.  For an ADR it means the decision is recorded without the
 argument that would prevent it being reopened — and reopening settled
 questions is the specific failure the constitutional layer exists to stop.
