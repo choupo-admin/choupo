@@ -63,7 +63,7 @@ export type MethodToolId =
   | "what-is-temperature" | "flash-operating-line" | "bjerrum" | "salt-mixing"
   | "thermometer-trust" | "property-trust" | "property-data-sources"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
-  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "heat-between-two-streams" | "reactor-balances"
+  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "glass-column" | "heat-between-two-streams" | "reactor-balances"
   | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "unifac-theory"
@@ -382,9 +382,10 @@ export const METHOD_FAMILIES: readonly MethodPath[] = [
   {
     id: "distillation",
     title: "Distillation",
-    intro: "Eight chapters in a handbook's order: one equilibrium stage, the binary column by McCabe-Thiele and by Ponchon-Savarit, the shortcut, the design of a column, the feed stage, the stage models, and networks of columns.",
+    intro: "Nine chapters in a handbook's order: one equilibrium stage, the column seen from inside, the binary column by McCabe-Thiele and by Ponchon-Savarit, the shortcut, the design of a column, the feed stage, the stage models, and networks of columns.",
     steps: [
       { tool: "flash-operating-line", label: "Flash", why: "One equilibrium stage: balance line, K-values, Rachford-Rice, bubble and dew points." },
+      { tool: "glass-column", label: "Glass column", why: "The column seen from inside: plates, flows and temperatures from the engine's solution, in three modes." },
       { tool: "mccabe", label: "McCabe-Thiele", why: "Stages of a binary column from the equilibrium curve and two operating lines." },
       { tool: "ponchon-savarit", label: "Ponchon-Savarit", why: "The column with its energy balance: difference points, stages, minimum reflux, against constant molar overflow." },
       { tool: "fug", label: "Shortcut", why: "Minimum stages, minimum reflux, stage count and feed stage before a stage-by-stage column." },
@@ -962,6 +963,15 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "assumption"],
     teaches: "The equilibrium flash as one stage: the component balance as an operating line of slope -L/V through (z, z) on the x-y diagram, the vapour fraction by the lever rule, K-values as the engine's thermodynamics gives them, the Rachford-Rice equation with the engine's phase test and solver, and the bubble and dew points as its two limits.",
     theory: "ch:flash",
+  },
+  {
+    id: "glass-column", level: "core",
+    blurb: "Plates, flows and temperatures of a distillation column, drawn in 3D.",
+    label: "The glass column: a distillation column seen from inside",
+    discipline: "Separations & phase equilibria", kind: "construction", status: "live",
+    origins: ["engine", "page"],
+    teaches: "A distillation column as a stack of plates, drawn in three dimensions from the engine's full MESH solution of a pilot glass column of benzene and toluene (or the industrial column of the same mixture): the temperature, liquid and vapour composition and the flows of every stage, the condenser, reflux, boil-up and reboiler; what the engine computed (profiles, flows, duties, tray rating), what the page derives from engine numbers (stage flows where unpublished) and what is drawn for the eye (froth, bubbles, motion, the timbre of the sound); the motion as the animation of a steady state.",
+    theory: "sec:column-as-a-system",
   },
   //  C551 (2026-11-30): the LIMITS of a fitted activity model, chapter Limits of
   //  the Mixtures family.  Since 2026-12-06 a handbook chapter:
