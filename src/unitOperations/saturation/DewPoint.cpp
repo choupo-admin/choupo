@@ -101,7 +101,7 @@ DewPoint::Result DewPoint::compute(const ThermoPackage& thermo,
         auto f = [&](scalar T)
         {
             const auto r = incipientPhase::liquid(thermo, T, P, y,
-                                                  wilsonK(thermo, T, P));
+                                                  saturationOnEnvelope::wilsonSeed(thermo, T, P));
             if (!r.trial.empty()) xLast = r.trial;
             settled = r.converged;
             if (!std::isfinite(r.S)) return 1.0e6;
@@ -181,6 +181,45 @@ DewPoint::Result DewPoint::compute(const ThermoPackage& thermo,
         }
         else if (out.converged && !how.empty())
             out.note = saturationNote(verdict, how);
+
+        //  C682 S2: THE FAST PATH WAS REFUSED; THE POINT IS READ ON THE PHASE
+        //  ENVELOPE of the vapour's composition (saturationOnEnvelope,
+        //  BubblePoint.H).  Between the critical pressure and the
+        //  cricondenbar a vapour has TWO dew temperatures: both are returned,
+        //  the higher one published as the dew temperature.
+        int present = 0;
+        for (scalar v : y) if (v > 0.0) ++present;
+        if (!out.converged && present >= 2)
+        {
+            const std::string fast = out.note.empty()
+                ? "the temperature search did not converge" : out.note;
+            const auto found = saturationOnEnvelope::locate(thermo, y,
+                saturationLine::Kind::dew, saturationLine::Target::pressure, P);
+            out.roots = found.roots;
+            if (!found.asked.empty())
+            {
+                const auto& root = found.roots[saturationOnEnvelope::primary(
+                    found, saturationLine::Target::pressure, 0.0)];
+                out.T = root.T;
+                out.x = root.incipient;
+                d2 = 0.0;
+                for (std::size_t i = 0; i < n; ++i)
+                    d2 += (out.x[i] - y[i]) * (out.x[i] - y[i]);
+                out.compDelta  = std::sqrt(d2);
+                out.converged  = true;
+                out.onEnvelope = true;
+                out.note = "fast path refused (" + fast + "); the point was"
+                           " located on the traced phase envelope ("
+                         + found.envelope + "): "
+                         + saturationOnEnvelope::describe(found,
+                               saturationLine::Target::pressure);
+            }
+            else
+                out.note = "fast path refused (" + fast + "); "
+                         + (found.envelope.empty() ? std::string()
+                                : "the phase envelope was traced (" + found.envelope + "): ")
+                         + found.refusal;
+        }
         if (onOuter) onOuter(0, out.T, out.compDelta);
         return out;
     }
@@ -334,12 +373,118 @@ DewPoint::Result DewPoint::compute(const ThermoPackage& thermo,
     return out;
 }
 
+//  ---- THE DEW PRESSURE (C682 S2) ----------------------------------------
+//  Read on the traced phase envelope of y.  No blind search in P exists for
+//  it, on purpose: between the critical temperature and the cricondentherm a
+//  vapour has two dew pressures (retrograde condensation between them), and
+//  only the line knows how many there are.
+DewPoint::PressureResult DewPoint::pressure(const ThermoPackage& thermo,
+                                            const sVector&       y,
+                                            scalar               T,
+                                            scalar               P_hint)
+{
+    PressureResult out;
+    out.x.assign(thermo.n(), 0.0);
+    if (!(thermo.hasEos() && thermo.vleWorld() == "phiPhi"))
+    {
+        out.note = "the dew pressure is read on the traced phase envelope, which"
+                   " needs one equation of state for both phases (formulation"
+                   " phiPhi); this package is not one";
+        return out;
+    }
+    const auto found = saturationOnEnvelope::locate(thermo, y,
+        saturationLine::Kind::dew, saturationLine::Target::temperature, T);
+    out.roots = found.roots;
+    if (found.asked.empty())
+    {
+        out.note = (found.envelope.empty() ? std::string()
+                        : "the phase envelope was traced (" + found.envelope + "): ")
+                 + found.refusal;
+        return out;
+    }
+    const auto& root = found.roots[saturationOnEnvelope::primary(
+        found, saturationLine::Target::temperature, P_hint)];
+    out.P = root.P;
+    out.x = root.incipient;
+    out.converged = true;
+    out.note = "the point was located on the traced phase envelope ("
+             + found.envelope + "): "
+             + saturationOnEnvelope::describe(found,
+                   saturationLine::Target::temperature);
+    return out;
+}
+
 int DewPoint::solve(const DictPtr& dict,
                     const ThermoPackage& thermo,
                     int verbosity)
 {
     auto operDict = dict->subDict("operation");
     auto compDict = dict->subDict("composition");
+
+    //  `operation { T ...; }` in place of `P`: the DEW PRESSURE at that
+    //  temperature (C682 S2), read on the phase envelope.
+    if (!operDict->found("P") && operDict->found("T"))
+    {
+        const scalar T = operDict->lookupScalar("T", Dims::temperature);
+        const std::size_t n = thermo.n();
+        sVector y(n, 0.0);
+        scalar ysum = 0.0;
+        for (const auto& key : compDict->keys())
+        {
+            y[thermo.indexOf(key)] = compDict->lookupScalar(key);
+            ysum += compDict->lookupScalar(key);
+        }
+        if (std::abs(ysum - 1.0) > 1.0e-6)
+        {
+            std::cerr << "Warning: vapour composition sums to " << ysum
+                      << "; normalising.\n";
+            for (auto& v : y) v /= ysum;
+        }
+        std::cout << "Vapour composition (y):\n";
+        for (std::size_t i = 0; i < n; ++i)
+            std::cout << "  " << thermo.comp(i).name() << "  = " << y[i] << "\n";
+        std::cout << "Temperature: " << T << " K  (dew PRESSURE asked)\n\n";
+        const auto res = pressure(thermo, y, T);
+        std::cout << "  [dewT] " << (res.converged ? "" : "NO dew pressure: ")
+                  << res.note << ".\n";
+        if (!res.roots.empty())
+        {
+            std::cout << "  [dewT] crossings of " << std::defaultfloat << T
+                      << " K on the traced phase envelope:\n";
+            for (const auto& root : res.roots)
+            {
+                std::cout << "      " << std::left << std::setw(7)
+                          << saturationOnEnvelope::kindName(root.kind) << std::right
+                          << std::fixed << std::setprecision(4) << root.P * 1.0e-5
+                          << " bar   incipient:";
+                for (std::size_t i = 0; i < n; ++i)
+                    std::cout << "  " << thermo.comp(i).name() << " "
+                              << std::setprecision(6) << root.incipient[i];
+                std::cout << "\n";
+            }
+        }
+        kpis_.clear();
+        kpis_["T"]         = T;
+        kpis_["converged"] = res.converged ? 1.0 : 0.0;
+        kpis_["P_dew"]     = res.P;
+        kpis_["envelopeCrossings"] = static_cast<scalar>(res.roots.size());
+        //  two dew pressures (retrograde): each is published, in line order
+        int nDew = 0, k = 0;
+        for (const auto& root : res.roots)
+            if (root.kind == saturationLine::Kind::dew) ++nDew;
+        for (const auto& root : res.roots)
+            if (nDew > 1 && root.kind == saturationLine::Kind::dew)
+                kpis_["P_dew_" + std::to_string(++k)] = root.P;
+        for (std::size_t i = 0; i < n; ++i)
+            kpis_["x_" + thermo.comp(i).name()] = res.x[i];
+        std::cout << "\n=========================  Dew-P Result  ===========================\n"
+                  << "  P_dew:         " << std::fixed << std::setprecision(4)
+                  << res.P * 1.0e-5 << "  bar\n"
+                  << "  Converged:     " << (res.converged ? "yes" : "NO") << "\n"
+                  << "===================================================================\n\n"
+                  << std::defaultfloat << std::setprecision(6);
+        return res.converged ? 0 : 1;
+    }
 
     const scalar P     = operDict->lookupScalar("P", Dims::pressure);
     const scalar Tinit = operDict->lookupScalarOrDefault("Tinit", 0.0,
@@ -457,6 +602,41 @@ int DewPoint::solve(const DictPtr& dict,
         std::cout << "  [dewT] NOT converged: " << res.note << ".\n";
     else if (converged && !res.note.empty())
         std::cout << "  [dewT] " << res.note << ".\n";
+    if (res.onEnvelope || !res.roots.empty())
+    {
+        std::cout << "  [dewT] crossings of " << std::defaultfloat << (P * 1.0e-5)
+                  << " bar on the traced phase envelope:\n";
+        for (const auto& root : res.roots)
+        {
+            std::cout << "      " << std::left << std::setw(7)
+                      << saturationOnEnvelope::kindName(root.kind) << std::right
+                      << std::fixed << std::setprecision(4) << root.T << " K   incipient:";
+            for (std::size_t i = 0; i < n; ++i)
+                std::cout << "  " << thermo.comp(i).name() << " "
+                          << std::setprecision(6) << root.incipient[i];
+            std::cout << "\n";
+        }
+        std::cout << std::defaultfloat << std::setprecision(6);
+    }
+    //  KPIs (C682 S2): the dew unit publishes its answer like the bubble unit.
+    kpis_.clear();
+    kpis_["T_dew"]     = Tdew;
+    kpis_["P"]         = P;
+    kpis_["converged"] = converged ? 1.0 : 0.0;
+    if (res.onEnvelope)
+    {
+        kpis_["onEnvelope"] = 1.0;
+        kpis_["envelopeCrossings"] = static_cast<scalar>(res.roots.size());
+        //  two dew temperatures (above the critical pressure): each is published
+        int nDew = 0, k = 0;
+        for (const auto& root : res.roots)
+            if (root.kind == saturationLine::Kind::dew) ++nDew;
+        for (const auto& root : res.roots)
+            if (nDew > 1 && root.kind == saturationLine::Kind::dew)
+                kpis_["T_dew_" + std::to_string(++k)] = root.T;
+    }
+    for (std::size_t i = 0; i < n; ++i)
+        kpis_["x_" + thermo.comp(i).name()] = x[i];
     std::cout << "\n=========================  Dew-T Result  ===========================\n"
               << "  T_dew:         " << std::fixed << std::setprecision(4) << Tdew
               << "  K  ( " << (Tdew - 273.15) << " °C )\n"

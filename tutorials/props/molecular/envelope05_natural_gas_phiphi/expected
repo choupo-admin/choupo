@@ -19,7 +19,11 @@ diag    dew5and10              dew_points       2                1e-4
 diag    bubble50and60          bubble_first_K   205.652363943    1e-4
 diag    bubble50and60          bubble_last_K    214.567714583    1e-4
 diag    bubble50and60          bubble_points    2                1e-4
-diag    bubble50and60          dew_points       0                1e-4
+# C682 S2 (2026-12-12): started cold at 50 and 60 bar the dew search was
+# refused (trivial root); the dew temperature is now read on the traced phase
+# envelope, 278.6415 K and 279.6014 K -- the 60-bar value equals the full
+# march's dew_last_K above to 2e-9.  dew_points 0 -> 2.
+diag    bubble50and60          dew_points       2                1e-4
 diag    dew5and10              bubble_first_K   139.033028949    1e-4
 diag    dew5and10              bubble_last_K    153.880815705    1e-4
 # DP-03 (2026-11-15): the bubble branch is bracketed 100-700 K like the dew

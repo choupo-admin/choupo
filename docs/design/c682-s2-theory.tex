@@ -1,0 +1,137 @@
+% C682 S2 -- theory fragment for the Theory Guide (to be placed by slice S8
+% directly after sec:saturation-continuation, the kernel's section).
+% What is described is AS IMPLEMENTED in
+% src/unitOperations/saturation/BubblePoint.{H,cpp} and DewPoint.{H,cpp}
+% (namespace saturationOnEnvelope is the one home of the fallback).
+% Source of the method: M. L. Michelsen and J. M. Mollerup, Thermodynamic
+% Models: Fundamentals & Computational Aspects, 2nd ed., Tie-Line
+% Publications, 2007, Chapter 12 (p. 297-298 for the argument, p. 303-305
+% for the line).  The numbers are runs of 2026-12-12 on Peng--Robinson with
+% k_ij = 0 and the critical constants of the component records.
+
+\subsection{A saturation point near the critical point is read on the phase envelope}
+\label{sec:saturation-on-envelope}
+
+\paragraph{The fast path, unchanged.}
+The bubble temperature, the bubble pressure and the dew temperature are each
+found by a search in one variable (Sections~\ref{sec:saturation-equation-residual}
+and before): the temperature (or pressure) is moved until
+$\sum_i K_i x_i = 1$ (bubble) or $\sum_i y_i / K_i = 1$ (dew), the incipient
+phase being iterated to its own composition at every trial.  The answer is
+then held to the \emph{verdict}: the residual of the saturation equations at
+the published state and, on a package with one equation of state for both
+phases, the tangent-plane certificate of
+Section~\ref{sec:saturationStabilityCertificate}.  Wherever that verdict
+accepts, the routine returns the search's answer and nothing below runs.
+
+\paragraph{Why the search cannot be trusted near the critical point.}
+Close to the critical point of the mixture the two phases are nearly the same
+fluid.  The \emph{trivial solution}, every $K_i = 1$, satisfies both sums
+identically over a wide range of temperature, so the search walks on a
+function that is flat and equal to zero outside the two-phase window and is
+drawn to it.  And the number of answers is not known in advance.  For a fixed
+composition, at a given pressure $P$:
+\begin{center}
+\begin{tabular}{ll}
+$P < P_c$                         & one bubble point and one dew point \\
+$P_c < P < P_{\max}$              & two points of ONE kind (two dew points when the critical point lies \\
+                                  & on the low-temperature side of the pressure maximum), none of the other \\
+$P > P_{\max}$ (the cricondenbar) & no saturation point \\
+\end{tabular}
+\end{center}
+and likewise in temperature, with two dew pressures between $T_c$ and the
+cricondentherm $T_{\max}$ (retrograde condensation between them).  A
+one-variable search has no means of telling these cases apart.
+
+\paragraph{The fallback.}
+When the verdict refuses the fast path's answer and the package is phi--phi
+with at least two components present, the routine traces the phase boundary
+of the given composition $z$ with the kernel of
+Section~\ref{sec:saturation-continuation} (unknowns
+$X = (\ln K_1,\dots,\ln K_C, \ln T, \ln P)$, from a safe low-pressure point,
+through the critical point, back to low pressure) and \emph{reads} the line
+where it crosses the request:
+\begin{enumerate}
+\item every segment of the line that crosses the requested $\ln P$ (or
+      $\ln T$) is solved for the crossing, and the crossing is finished by
+      Newton with the requested variable specified, Eq.~\eqref{eq:satline-spec};
+\item each crossing carries its \emph{kind}, read from the two molar volumes
+      and never from the name of the routine: \emph{bubble} when the incipient
+      phase is the lighter one, \emph{dew} when it is the denser;
+\item a crossing of the requested kind is held to the same verdict as a point
+      the fast path finds (residual of the saturation equations below
+      $10^{-8}$ in $\ln f$; tangent-plane certificate);
+\item the routine returns the certified crossing of the requested kind and
+      lists \emph{every} crossing with its kind.  When two crossings of the
+      requested kind exist the published one is the ordinary branch (the
+      higher temperature at a given pressure, the lower pressure at a given
+      temperature); the other is the retrograde root, and both are printed
+      and published as numbered values;
+\item when the line never reaches the request, the answer is a named refusal
+      that quotes the measured maximum: ``no saturation point at 75.000 bar:
+      the envelope of this mixture ends at its cricondenbar, 69.804 bar at
+      248.31 K''; when it crosses the request only as the other kind, the
+      refusal names those crossings and the critical point at which the
+      requested line ended.
+\end{enumerate}
+The run announces the path taken: ``fast path refused (\emph{reason}); the
+point was located on the traced phase envelope ($N$ points, critical point,
+cricondenbar, cricondentherm)''.
+
+A gamma--phi package has no critical point between its two models (the
+liquid and the vapour are different functions), so its line simply ends; the
+fallback is not offered there and the present refusals stand.
+
+\paragraph{The dew pressure.}
+No blind search in pressure is provided for the dew pressure at a given
+temperature, on purpose: the routine (\texttt{DewPoint::pressure}; the
+\texttt{dewT} unit with \texttt{operation \{ T ...; \}} in place of
+\texttt{P}) reads it on the traced envelope directly, by the five steps
+above with the temperature as the request.  It is available on phi--phi
+packages only and refuses by name elsewhere.
+
+\paragraph{Wilson's seed carries its unit.}
+The incipient-phase iteration of the fast path is started from Wilson's
+estimate
+\begin{equation}
+  K_i^{\mathrm W} = \frac{P_{c,i}}{P}\,
+      \exp\!\Bigl[5.373\,(1 + \omega_i)\Bigl(1 - \frac{T_{c,i}}{T}\Bigr)\Bigr],
+  \label{eq:wilson-seed}
+\end{equation}
+with $P_{c,i}$ and $P$ in the same unit.  The component records hold
+$P_c$ in bar and the routines hold $P$ in pascal; the conversion is made in
+one named place (\texttt{saturationOnEnvelope::wilsonSeed}).  Before C682 the
+pascal value was handed over, the seed was $10^{-5}$ of
+Eq.~\eqref{eq:wilson-seed}, and the error was invisible because the seed is
+only used through a normalised composition.
+
+\paragraph{Validity.}
+The fallback answers for the composition \emph{as given}: it assumes the
+given phase is one phase.  The certificate of step~3 is what detects a given
+phase that itself splits.  The line is traced between 1~bar and the
+envelope's own maxima from a start at 5~bar; a request below the start of
+the traced line is refused by name.  The numbers are those of the equation of
+state and its constants, not of a measurement.
+
+\paragraph{Check values} (methane + ethane, Peng--Robinson, $k_{ij} = 0$;
+the independent values are a continuation written separately, with
+differenced derivatives and its own cubic solver, on the same critical
+constants):
+\begin{center}
+\begin{tabular}{llll}
+asked & before C682 & engine & independent \\ \hline
+bubble $T$, $x_{\mathrm{CH_4}} = 0.65$, 64 bar & refused & 236.0738 K, $y_{\mathrm{CH_4}} = 0.775503$ & 236.0738 K \\
+dew $T$, $y_{\mathrm{CH_4}} = 0.50$, 40 bar    & refused & 259.1819 K, $x_{\mathrm{CH_4}} = 0.219176$ & 259.1819 K \\
+bubble $T$, $x_{\mathrm{CH_4}} = 0.65$, 75 bar & refused, unnamed & refused: cricondenbar 69.804 bar at 248.31 K & 69.8044 bar \\
+bubble $T$, $x_{\mathrm{CH_4}} = 0.65$, 69.8 bar & refused, unnamed & refused: two dew points, 248.0671 K and 248.5391 K & \\
+dew $P$, $y_{\mathrm{CH_4}} = 0.65$, 251 K     & (no routine) & 51.5887 bar and 69.0134 bar (retrograde) & \\
+dew $P$, $y_{\mathrm{CH_4}} = 0.65$, 260 K     & (no routine) & refused: cricondentherm 253.281 K at 62.69 bar & 253.2805 K \\
+\end{tabular}
+\end{center}
+and, on the four-component lean gas (methane 0.80, ethane 0.10, propane
+0.07, n-butane 0.03): bubble $T$ at 82 bar, refused before, 235.2549 K
+(independent solve 235.2549 K); at 90 bar, above the critical pressure
+(89.73 bar) and below the cricondenbar (94.481 bar), no bubble point and two
+dew points, 245.6208 K and 270.0235 K.  The first two rows are the
+\texttt{anchor} rows of the witness case
+\texttt{bubbleT03\_ch4\_ethane\_near\_critical}.

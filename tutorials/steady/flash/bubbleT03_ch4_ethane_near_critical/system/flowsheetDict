@@ -1,0 +1,78 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  bubbleT03_ch4_ethane_near_critical -- NEAR THE CRITICAL POINT THE ANSWER IS FOUND
+  ON THE PHASE ENVELOPE, NOT BY A BLIND SEARCH (C682, witness)
+  ===========================================================================
+  What this case witnesses, in plain words.  A bubble temperature is usually
+  found by a search in one variable: try a temperature, ask "does the liquid
+  just start to boil here?", move, repeat.  That works wherever there is
+  exactly one answer and the two phases are clearly different fluids.  Close
+  to the critical point of a mixture neither is true:
+
+    * the liquid and its first bubble are nearly the same fluid, and "both
+      phases are the same phase" (every K = 1) satisfies the equations over a
+      wide range of temperature -- a false answer the search is drawn to;
+    * the number of answers is not known in advance: none above the highest
+      pressure of the envelope (the cricondenbar), and between the critical
+      pressure and that maximum two dew points and no bubble point.
+
+  The reliable way is to draw the whole boundary of the two-phase region for
+  the given composition -- the phase envelope -- starting at low pressure,
+  where the problem is easy, and following the line point by point through
+  the critical point (Michelsen & Mollerup, Thermodynamic Models, 2nd ed.,
+  2007, Ch. 12).  The answer is then READ on the line where it crosses the
+  requested pressure.
+
+  Until C682 both units of this case were REFUSED (methane + ethane,
+  Peng-Robinson, kij = 0):
+
+      unit     asked                         answer on the envelope
+      bubble   liquid x_CH4 0.65, 64 bar     T = 236.0738 K, y_CH4 0.775503
+      dew      vapour y_CH4 0.50, 40 bar     T = 259.1819 K, x_CH4 0.219176
+
+  The fast search is still tried first and still answers every ordinary
+  case, unchanged.  When its answer is refused the log says so:
+  "fast path refused (...); the point was located on the traced phase
+  envelope (N points, critical point ..., cricondenbar ..., cricondentherm
+  ...)", and lists every crossing of the pressure with its kind.
+
+  INDEPENDENT CHECK (not the engine's code): an envelope continuation written
+  separately (Python, differenced derivatives, its own cubic solver) on the
+  critical temperature, critical pressure and acentric factor of the two
+  component records gives 236.0738 K and 259.1819 K.  They are the two
+  `anchor` rows of `expected`: compared on every run, never refreshed by
+  `--record`.  The check shares the equation of state and the constants with
+  the engine: it certifies the ALGORITHM, not Peng-Robinson against nature.
+
+  Beyond the envelope (not in this case, it is a refusal): the same liquid at
+  75 bar has no bubble point, and the run says "no saturation point at
+  75.000 bar: the envelope of this mixture ends at its cricondenbar,
+  69.804 bar at 248.31 K".
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        bubble;
+        type        bubbleT;
+        in          liquid;
+        outputs     ( );               // saturation calc -- no stream output
+
+        operation   { P 64.0 bar; }
+    }
+    {
+        name        dew;
+        type        dewT;
+        in          vapour;
+        outputs     ( );               // saturation calc -- no stream output
+
+        operation   { P 40.0 bar; }
+    }
+);

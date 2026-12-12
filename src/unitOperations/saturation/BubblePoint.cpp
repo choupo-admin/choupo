@@ -42,7 +42,164 @@ License
 
 namespace Choupo {
 
+// -----------------------------------------------------------------------
+//  THE FALLBACK: THE POINT IS READ ON THE TRACED PHASE ENVELOPE (C682 S2).
+//  One home for bubble and dew, temperature and pressure (BubblePoint.H).
+// -----------------------------------------------------------------------
+namespace saturationOnEnvelope {
+
 namespace {
+std::string fixedText(scalar v, int digits)
+{
+    std::ostringstream o;
+    o << std::fixed << std::setprecision(digits) << v;
+    return o.str();
+}
+std::string rootText(const Root& r, saturationLine::Target target)
+{
+    return std::string(kindName(r.kind)) + " point at "
+         + (target == saturationLine::Target::pressure
+                ? fixedText(r.T, 4) + " K"
+                : fixedText(r.P / 1.0e5, 4) + " bar");
+}
+} // namespace
+
+const char* kindName(saturationLine::Kind k)
+{
+    return k == saturationLine::Kind::bubble ? "bubble" : "dew";
+}
+
+sVector wilsonSeed(const ThermoPackage& thermo, scalar T, scalar P_Pa)
+{
+    constexpr scalar pascalPerBar = 1.0e5;
+    return wilsonK(thermo, T, P_Pa / pascalPerBar);
+}
+
+std::string describe(const Located& l, saturationLine::Target target)
+{
+    std::string s;
+    for (const Root& r : l.roots)
+        s += (s.empty() ? "" : "; ") + rootText(r, target);
+    return s;
+}
+
+std::size_t primary(const Located& l, saturationLine::Target target, scalar hint)
+{
+    std::size_t best = l.asked.front();
+    for (std::size_t k : l.asked)
+    {
+        const Root& r = l.roots[k];
+        const Root& b = l.roots[best];
+        const bool isP = target == saturationLine::Target::pressure;
+        const scalar v = isP ? r.T : r.P, vb = isP ? b.T : b.P;
+        if (hint > 0.0) { if (std::abs(v - hint) < std::abs(vb - hint)) best = k; }
+        else if (isP ? v > vb : v < vb) best = k;
+    }
+    return best;
+}
+
+Located locate(const ThermoPackage& thermo, const sVector& z,
+               saturationLine::Kind kind, saturationLine::Target target,
+               scalar value)
+{
+    Located out;
+    const bool isP = target == saturationLine::Target::pressure;
+    const std::string asked = isP ? fixedText(value / 1.0e5, 3) + " bar"
+                                  : fixedText(value, 3) + " K";
+    saturationLine::Line   line;
+    saturationLine::Answer answer;
+    try
+    {
+        answer = saturationLine::at(thermo, z, target, value,
+                                    saturationLine::Options(), &line);
+    }
+    catch (const std::exception& e)
+    {
+        out.refusal = std::string("the phase envelope of this composition could"
+                                  " not be traced: ") + e.what();
+        return out;
+    }
+    {
+        std::ostringstream o;
+        o << line.points.size() << " points";
+        if (line.critical)
+            o << ", critical point " << fixedText(line.critical->T, 2) << " K / "
+              << fixedText(line.critical->P / 1.0e5, 2) << " bar";
+        if (line.maxP)
+            o << ", cricondenbar " << fixedText(line.maxP->P / 1.0e5, 3) << " bar";
+        if (line.maxT)
+            o << ", cricondentherm " << fixedText(line.maxT->T, 3) << " K";
+        out.envelope = o.str();
+    }
+    if (answer.crossings.empty())
+    {
+        out.refusal = answer.none;
+        return out;
+    }
+    std::string refusedByVerdict;
+    for (const auto& c : answer.crossings)
+    {
+        Root r;
+        r.T = c.p.T;  r.P = c.p.P;  r.incipient = c.p.incipient;
+        r.kind = c.p.kind;  r.residual = c.p.residual;
+        r.newtonIterations = c.p.newtonIterations;
+        if (r.kind == kind)
+        {
+            //  ONE VERDICT (SaturationVerdict.H): the point read on the line
+            //  is held to the residual of the saturation equations and to the
+            //  tangent-plane certificate, like a point the fast path found.
+            scalar Tw = r.T, Pw = r.P;
+            sVector w = r.incipient;
+            const auto v = saturationVerdict::certify(thermo,
+                kind == saturationLine::Kind::bubble
+                    ? saturationVerdict::Incipient::vapour
+                    : saturationVerdict::Incipient::liquid,
+                isP ? saturationVerdict::Unknown::temperature
+                    : saturationVerdict::Unknown::pressure,
+                z, Tw, Pw, w);
+            if (v.accepted())
+            {
+                r.T = Tw;  r.P = Pw;  r.incipient = w;
+                r.residual = v.residual;
+                out.asked.push_back(out.roots.size());
+            }
+            else
+                refusedByVerdict = "the envelope's " + rootText(r, target)
+                                 + " was refused by the saturation verdict: "
+                                 + v.refusal();
+        }
+        out.roots.push_back(r);
+    }
+    if (out.asked.empty())
+    {
+        if (!refusedByVerdict.empty())
+            out.refusal = refusedByVerdict;
+        else
+        {
+            out.refusal = std::string("no ") + kindName(kind) + " point at " + asked
+                        + ": the phase envelope of this composition crosses it only as "
+                        + describe(out, target);
+            if (line.critical)
+                out.refusal += " (the " + std::string(kindName(kind))
+                             + " line ends at the critical point, "
+                             + fixedText(line.critical->T, 2) + " K / "
+                             + fixedText(line.critical->P / 1.0e5, 2) + " bar)";
+        }
+    }
+    return out;
+}
+
+} // namespace saturationOnEnvelope
+
+namespace {
+//  Two or more components present: a pure fluid has no envelope to trace.
+bool mixture(const sVector& z)
+{
+    int present = 0;
+    for (scalar v : z) if (v > 0.0) ++present;
+    return present >= 2;
+}
+
 //  The K-values a bubble point of liquid x reads at T.  On a vapour whose
 //  fugacity does not depend on its own composition this is K(T, P, x, x),
 //  unchanged.  On an ASSOCIATED ideal-gas vapour (DEV.md 4c C201 item 1) the
@@ -67,7 +224,7 @@ sVector bubbleK(const ThermoPackage& thermo, scalar T, scalar P,
     if (thermo.hasEos() && thermo.vleWorld() == "phiPhi")
     {
         const auto r = incipientPhase::vapour(thermo, T, P, x,
-                                              wilsonK(thermo, T, P));
+                                              saturationOnEnvelope::wilsonSeed(thermo, T, P));
         if (!r.K.empty())
         {
             if (settled) *settled = r.converged;
@@ -292,6 +449,39 @@ BubblePoint::Result bubbleTemperature(const ThermoPackage& thermo,
                              out.converged, out.note);
     else
         gammaPhiBubbleRefusals(verdict, out.converged, out.note);
+
+    //  C682 S2: THE FAST PATH WAS REFUSED; THE POINT IS READ ON THE PHASE
+    //  ENVELOPE.  A blind search in T cannot know how many bubble points the
+    //  pressure has (none above the cricondenbar or past the critical point,
+    //  where the line turns into the dew line), and near the critical point
+    //  it is drawn to the trivial root.  The traced line knows.
+    if (phiPhi && !out.converged && mixture(x))
+    {
+        const std::string fast = out.note.empty()
+            ? "the temperature search did not converge" : out.note;
+        const auto found = saturationOnEnvelope::locate(thermo, x,
+            saturationLine::Kind::bubble, saturationLine::Target::pressure, P);
+        out.roots = found.roots;
+        if (!found.asked.empty())
+        {
+            const auto& root = found.roots[saturationOnEnvelope::primary(
+                found, saturationLine::Target::pressure, 0.0)];
+            out.T = root.T;
+            out.y = root.incipient;
+            out.residual   = root.residual;
+            out.converged  = true;
+            out.onEnvelope = true;
+            out.note = "fast path refused (" + fast + "); the point was located"
+                       " on the traced phase envelope (" + found.envelope + "): "
+                     + saturationOnEnvelope::describe(found,
+                           saturationLine::Target::pressure);
+        }
+        else
+            out.note = "fast path refused (" + fast + "); "
+                     + (found.envelope.empty() ? std::string()
+                            : "the phase envelope was traced (" + found.envelope + "): ")
+                     + found.refusal;
+    }
     return out;
 }
 } // namespace
@@ -343,11 +533,47 @@ BubblePoint::PressureResult BubblePoint::pressure(const ThermoPackage& thermo,
         return r.S;
     };
 
+    //  C682 S2: a bisection the verdict refuses (or that found no bracket) on
+    //  a phi-phi mixture is answered on the traced phase envelope: the bubble
+    //  pressure at T, every crossing with its kind, or the named refusal.
+    const bool envelopeFallback = thermo.hasEos() && thermo.vleWorld() == "phiPhi"
+                               && mixture(x);
+    auto onEnvelope = [&](const std::string& fast)
+    {
+        if (!envelopeFallback) return;
+        const auto found = saturationOnEnvelope::locate(thermo, x,
+            saturationLine::Kind::bubble, saturationLine::Target::temperature, T);
+        out.roots = found.roots;
+        if (!found.asked.empty())
+        {
+            const auto& root = found.roots[saturationOnEnvelope::primary(
+                found, saturationLine::Target::temperature, 0.0)];
+            out.P = root.P;
+            out.y = root.incipient;
+            out.converged  = true;
+            out.onEnvelope = true;
+            out.note = "fast path refused (" + fast + "); the point was located"
+                       " on the traced phase envelope (" + found.envelope + "): "
+                     + saturationOnEnvelope::describe(found,
+                           saturationLine::Target::temperature);
+        }
+        else
+            out.note = "fast path refused (" + fast + "); "
+                     + (found.envelope.empty() ? std::string()
+                            : "the phase envelope was traced (" + found.envelope + "): ")
+                     + found.refusal;
+    };
+
     constexpr scalar Pfloor = 1.0e3, Pceil = 1.0e9;      // 0.01 bar, 10 kbar
     scalar Phi = (P_start > Pfloor) ? P_start : Pfloor;
     while (sumKx(Phi) > 1.0)
     {
-        if (Phi >= Pceil) { out.P = Phi; return out; }   // not converged
+        if (Phi >= Pceil)                                // not converged
+        {
+            out.P = Phi;
+            onEnvelope("no pressure up to 10 kbar brings sum(K x) below one");
+            return out;
+        }
         Phi *= 2.0;
     }
     scalar Plo = Pfloor;
@@ -381,6 +607,7 @@ BubblePoint::PressureResult BubblePoint::pressure(const ThermoPackage& thermo,
             if (!found)
             {
                 out.P = Plo;  out.converged = false;
+                onEnvelope("the search met only the one-root (trivial) answer");
                 return out;
             }
         }
@@ -410,6 +637,7 @@ BubblePoint::PressureResult BubblePoint::pressure(const ThermoPackage& thermo,
         thermo, saturationVerdict::Incipient::vapour,
         saturationVerdict::Unknown::pressure, x, Tw, out.P, out.y);
     out.converged = verdict.accepted();
+    if (!out.converged) onEnvelope(verdict.refusal());
     return out;
 }
 
@@ -499,7 +727,29 @@ int BubblePoint::solve(const DictPtr& dict,
                          " bubble point and is reported as NOT converged.\n";
     }
 
+    if (r.onEnvelope || !r.roots.empty())
+    {
+        std::cout << "  [bubbleT] crossings of " << std::defaultfloat << (P * 1.0e-5)
+                  << " bar on the traced phase envelope:\n";
+        for (const auto& root : r.roots)
+        {
+            std::cout << "      " << std::left << std::setw(7)
+                      << saturationOnEnvelope::kindName(root.kind) << std::right
+                      << std::fixed << std::setprecision(4) << root.T << " K   incipient:";
+            for (std::size_t i = 0; i < n; ++i)
+                std::cout << "  " << thermo.comp(i).name() << " "
+                          << std::setprecision(6) << root.incipient[i];
+            std::cout << "\n";
+        }
+        std::cout << std::defaultfloat << std::setprecision(6);
+    }
+
     kpis_.clear();
+    if (r.onEnvelope)
+    {
+        kpis_["onEnvelope"] = 1.0;
+        kpis_["envelopeCrossings"] = static_cast<scalar>(r.roots.size());
+    }
     kpis_["T_bubble"]   = r.T;
     kpis_["P"]          = P;
     kpis_["converged"]  = r.converged ? 1.0 : 0.0;
