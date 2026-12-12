@@ -49,6 +49,15 @@ Old rule numbers cited elsewhere map here: 0/00/4f = §1; 4b, 4c, 4e, 4g =
 * **A gate names the real defect it would have caught** and READS output a run
   already produced.  A gate that tests gates runs nightly.
 * A golden pins what a run PRINTS: "unchanged", not "right".
+* **One quantity, one value, wherever it is shown** (Vítor, 2026-12-12:
+  "tenho de ser sempre eu a ver estas merdas").  A number the user can see
+  in two places (stream table, unit report, plot, README, GUI card) is
+  computed in ONE home and must be equal everywhere; a physical constant
+  standing in for a property (water at 1000 kg/m3, cp 4.18) is a defect.
+  Before a case or a capability is called done, the architect lists what
+  the user SEES and checks each repeated number agrees, the gate
+  `check_one_number` reads the published outputs for it, and a case that
+  shows the same quantity twice with two values is not done.
 * Physics is validated MinMax: logic proves what it can (closures,
   identities); one experimental anchor per model family; never plant data.
 
