@@ -1,0 +1,101 @@
+// Copyright (C) 2026 Vítor Geraldes
+// SPDX-License-Identifier: GPL-3.0-or-later
+/*  GlassLabView: the canvas, the toolbar (Real glass / Augmented / Schematic,
+ *  Pause, snapshot), the WebGL2 probe and the fallback, reduced motion
+ *  (C672 design 7 and 9).  It knows nothing of columns: the consumer passes
+ *  `build`, a numeric `state` and a `fallback` node.
+ */
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Button, Group, SegmentedControl, Text } from "@mantine/core";
+import { useReducedMotion } from "@mantine/hooks";
+import { loadGlassLabModules } from "./modules.js";
+import { mountGlassLab, type GlassLabHandle, type Kit, type KitScene } from "./mountGlassLab.js";
+import { chooseView, FALLBACK_LINE, probeWebGL2 } from "./webglProbe.js";
+import { MODE_LABEL, VIEW_MODES, type ViewMode } from "./modes.js";
+import type { NumRecord } from "./tween.js";
+import type { RoomOptions } from "./room.js";
+import type { TierName } from "./quality.js";
+
+export interface GlassLabViewProps<S extends NumRecord> {
+  build(kit: Kit): KitScene<S>;
+  state: S;
+  room: RoomOptions;
+  camera?: { position: [number, number, number]; target: [number, number, number]; fov: number };
+  fallback: ReactNode;
+  legend?: ReactNode;
+  banner?: ReactNode;
+  height?: number;
+  mode?: ViewMode;
+  tier?: TierName;
+  frozenTime?: number;
+  onPick?(id: string): void;
+  onMode?(mode: ViewMode): void;
+}
+
+export function GlassLabView<S extends NumRecord>(p: GlassLabViewProps<S>) {
+  const host = useRef<HTMLDivElement | null>(null);
+  const api = useRef<GlassLabHandle<S> | null>(null);
+  const reduceMotion = useReducedMotion();
+  const [webgl2] = useState(() => probeWebGL2(() => document.createElement("canvas")));
+  const [startError, setStartError] = useState(false);
+  const [tooSlow, setTooSlow] = useState(false);
+  const [mode, setMode] = useState<ViewMode>(p.mode ?? "augmented");
+  const [paused, setPaused] = useState(false);
+  const modeRef = useRef(mode); modeRef.current = mode;
+  const reduceRef = useRef(reduceMotion); reduceRef.current = reduceMotion;
+  const choice = chooseView({ webgl2, startError, tooSlowAccepted: tooSlow });
+
+  useEffect(() => {
+    if (choice !== "3d" || !host.current) return;
+    let gone = false;
+    loadGlassLabModules().then((modules) => {
+      if (gone || !host.current) return;
+      try {
+        api.current = mountGlassLab<S>({
+          modules, host: host.current, build: p.build, state: p.state, room: p.room, camera: p.camera,
+          tier: p.tier, mode: modeRef.current, reducedMotion: reduceRef.current, frozenTime: p.frozenTime,
+          onPick: p.onPick, onOfferFallback: () => setTooSlow(false),
+        });
+      } catch {
+        setStartError(true);
+      }
+    }).catch(() => setStartError(true));
+    return () => { gone = true; api.current?.dispose(); api.current = null; };
+    // the scene is rebuilt only when its recipe changes; state and mode go through the handle
+  }, [choice, p.build, p.room, p.camera, p.tier, p.frozenTime]);
+
+  useEffect(() => { api.current?.setState(p.state); }, [p.state]);
+  useEffect(() => { api.current?.setMode(mode); }, [mode]);
+  useEffect(() => { api.current?.setReducedMotion(!!reduceMotion); }, [reduceMotion]);
+  useEffect(() => { api.current?.setPaused(paused); }, [paused]);
+
+  if (choice === "fallback")
+    return (
+      <div>
+        <Text size="sm" c="dimmed" mb={4}>{FALLBACK_LINE}</Text>
+        {p.fallback}
+      </div>
+    );
+
+  const snapshot = () => {
+    const url = api.current?.snapshot();
+    if (!url) return;
+    const a = document.createElement("a");
+    a.href = url; a.download = "glass-lab.png"; a.click();
+  };
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+      <Group gap="xs" wrap="wrap">
+        <SegmentedControl size="xs" value={mode} data={VIEW_MODES.map((m) => ({ value: m, label: MODE_LABEL[m] }))}
+          onChange={(v) => { const m = v as ViewMode; setMode(m); p.onMode?.(m); }} />
+        <Button size="compact-xs" variant="default" onClick={() => setPaused((x) => !x)}>{paused ? "Play" : "Pause"}</Button>
+        <Button size="compact-xs" variant="default" onClick={snapshot} title="Save the picture as a PNG for slides">Snapshot</Button>
+      </Group>
+      {p.banner}
+      <div style={{ position: "relative" }}>
+        <div ref={host} style={{ width: "100%", height: p.height ?? 520, background: "var(--mantine-color-body)" }} />
+        {p.legend && <div style={{ position: "absolute", right: 8, top: 8 }}>{p.legend}</div>}
+      </div>
+    </div>
+  );
+}
