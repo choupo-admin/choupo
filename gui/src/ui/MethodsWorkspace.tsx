@@ -460,6 +460,9 @@ const QuasiNewtonTool = lazy(() =>
 const HeatBetweenTwoStreamsTool = lazy(() =>
   import("./methods/HeatBetweenTwoStreamsTool.js")
     .then((m) => ({ default: m.HeatBetweenTwoStreamsTool })));
+const FlowInALineTool = lazy(() =>
+  import("./methods/FlowInALineTool.js")
+    .then((m) => ({ default: m.FlowInALineTool })));
 const DryingBalanceTool = lazy(() =>
   import("./methods/DryingBalanceTool.js")
     .then((m) => ({ default: m.DryingBalanceTool })));
@@ -732,6 +735,7 @@ export function MethodsWorkspace() {
               : tool === "quasi-newton" ? <QuasiNewtonTool />
               : tool === "drying-balance" ? <DryingBalanceTool />
               : tool === "heat-between-two-streams" ? <HeatBetweenTwoStreamsTool />
+              : tool === "flow-in-a-line" ? <FlowInALineTool />
               : tool === "which-towel-dries-first" ? <WhichTowelTool />
               : tool === "why-did-it-not-dry" ? <WhyDidItNotDryTool />
               : tool === "calculated-to-bought" ? <CalculatedToBoughtTool />
