@@ -110,7 +110,7 @@ function TrayShape({ t, picked, onPick, onKey, showRating, label }: {
         <g data-part="flood-gauge">
           <rect x={gaugeX} y={t.cy - gaugeH + 6} width={5} height={gaugeH} fill="none" stroke="currentColor" strokeOpacity={0.5} />
           <rect x={gaugeX} y={t.cy + 6 - gaugeH * t.flood.fill} width={5} height={gaugeH * t.flood.fill}
-            fill={t.flood.over ? "#c0392b" : "currentColor"} fillOpacity={t.flood.over ? 0.9 : 0.55} />
+            fill={t.flood.over ? "var(--mantine-color-red-8)" : "currentColor"} fillOpacity={t.flood.over ? 0.9 : 0.55} />
         </g>
       )}
       {t.backupFraction !== undefined && (
@@ -120,7 +120,7 @@ function TrayShape({ t, picked, onPick, onKey, showRating, label }: {
       {t.isFeed && (
         <text x={right + 24} y={t.cy + 4} fontSize={13} fill="currentColor" data-part="feed-label">feed tray {t.stage}</text>
       )}
-      <text x={left + 6} y={t.cy + 3.5} fontSize={10} fill="#fff" stroke="#000" strokeWidth={0.4} paintOrder="stroke" data-part="stage-number">
+      <text x={left + 6} y={t.cy + 3.5} fontSize={10} fill="var(--mantine-color-white)" stroke="var(--mantine-color-black)" strokeWidth={0.4} paintOrder="stroke" data-part="stage-number">
         {t.stage}
       </text>
     </g>
@@ -165,16 +165,16 @@ export default function GlassColumn({ model, mode: mode0 = "composition", pick: 
         style={{ maxWidth: 680, display: "block", color: "var(--mantine-color-text)" }}>
         <defs>
           <linearGradient id="glassWall" x1="0" x2="1">
-            <stop offset="0" stopColor="#fff" stopOpacity={0.22} />
-            <stop offset="0.12" stopColor="#fff" stopOpacity={0.05} />
-            <stop offset="1" stopColor="#fff" stopOpacity={0.0} />
+            <stop offset="0" stopColor="var(--mantine-color-white)" stopOpacity={0.22} />
+            <stop offset="0.12" stopColor="var(--mantine-color-white)" stopOpacity={0.05} />
+            <stop offset="1" stopColor="var(--mantine-color-white)" stopOpacity={0.0} />
           </linearGradient>
         </defs>
         {/* shell: two walls, a top rim, a glass highlight (decoration) */}
         <g data-part="shell">
           <rect x={sh.x} y={sh.y} width={sh.w} height={sh.h} fill="url(#glassWall)" stroke="currentColor" strokeOpacity={0.5} strokeWidth={1.5} rx={4} />
           <ellipse cx={sh.x + sh.w / 2} cy={sh.y} rx={sh.w / 2} ry={9} fill="none" stroke="currentColor" strokeOpacity={0.5} strokeWidth={1.5} />
-          <rect x={sh.x + 7} y={sh.y + 6} width={5} height={sh.h - 16} fill="#fff" fillOpacity={0.14} rx={2.5} data-decoration="highlight" />
+          <rect x={sh.x + 7} y={sh.y + 6} width={5} height={sh.h - 16} fill="var(--mantine-color-white)" fillOpacity={0.14} rx={2.5} data-decoration="highlight" />
         </g>
         {geo.trays.map((t) => (
           <TrayShape key={t.stage} t={t} picked={picked === t.stage} showRating={showRating}
@@ -184,7 +184,7 @@ export default function GlassColumn({ model, mode: mode0 = "composition", pick: 
         {!geo.compressed && geo.trays.filter((t) => !t.isReboiler).slice(0, 12).map((t) => (
           <g key={`b${t.stage}`} data-decoration="bubbles" aria-hidden="true">
             {[0.3, 0.55, 0.75].map((f, i) => (
-              <circle key={i} cx={t.cx - t.rx + 2 * t.rx * f} cy={t.cy - 3 - i * 2} r={1.6} fill="none" stroke="#fff" strokeOpacity={0.55} />
+              <circle key={i} cx={t.cx - t.rx + 2 * t.rx * f} cy={t.cy - 3 - i * 2} r={1.6} fill="none" stroke="var(--mantine-color-white)" strokeOpacity={0.55} />
             ))}
           </g>
         ))}

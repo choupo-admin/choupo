@@ -57,9 +57,10 @@ const g3 = (v: number | null | undefined): string =>
   typeof v === "number" && Number.isFinite(v) ? String(Number(v.toPrecision(3))) : "—";
 const BOX = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 4 } as const;
 const SCROLL = { overflowX: "auto", maxWidth: "100%" } as const;
-const INK = "var(--mantine-color-text)";
 const DIM = "var(--mantine-color-dimmed)";
-const BLUE = "#1c7ed6", ORANGE = "#e8590c", RED = "#c92a2a", GREY = "#868e96", GREEN = "#2f9e44";
+const BLUE = "var(--mantine-color-blue-7)", ORANGE = "var(--mantine-color-orange-8)", RED = "var(--mantine-color-red-8)",
+  GREY = "var(--mantine-color-gray-6)", GREEN = "var(--mantine-color-green-8)";
+const INK = "var(--mantine-color-text)";
 const BAR = 1e5;
 
 export const LAVAL_GASES: readonly GasId[] = ["air", "steam", "flue"];
@@ -383,7 +384,7 @@ export function LavalNozzleTool(): JSX.Element {
         note="Cp_ig is the engine's (the catalogue records, through the case's property package); k = Cp_ig / (Cp_ig - R) is the engine's own definition of its `gamma`, evaluated by the page on the engine's Cp_ig and interpolated linearly between the scan's temperatures.  The speed of sound is the page's arithmetic on it." />
       <Group gap="md" mt={6} align="flex-start" wrap="wrap">
         <Box style={{ flex: "2 1 360px", minWidth: 280 }} data-chart="gamma">
-          <DryChart series={gammaSeries} guides={[{ dir: "v", at: T0, label: "T_0", color: "#212529", dash: "2 3" }]}
+          <DryChart series={gammaSeries} guides={[{ dir: "v", at: T0, label: "T_0", color: INK, dash: "2 3" }]}
             xLabel="temperature T, K" yLabel="heat-capacity ratio k = c_p/c_v, -"
             aria="Heat-capacity ratio of air, steam and a flue gas against temperature, from the engine's ideal-gas heat capacity" />
           <Text size="xs" c="dimmed">
@@ -530,7 +531,7 @@ export function LavalNozzleTool(): JSX.Element {
                 { id: "sub", label: "isentropic, subsonic after the throat (p_b1)", color: GREY, dash: "6 4", pts: iso("sub") },
                 { id: "sup", label: "isentropic, supersonic after the throat (p_b3)", color: ORANGE, dash: "6 4", pts: iso("sup") },
               ]}
-              guides={[throat, { dir: "h", at: back, label: "p_b/p_0", color: "#212529", dash: "2 3" },
+              guides={[throat, { dir: "h", at: back, label: "p_b/p_0", color: INK, dash: "2 3" },
                 { dir: "h", at: criticalPressureRatio(k), label: "p*/p_0", color: RED }]}
               xLabel="position along the nozzle x (throat at 0, exit at 1), -" yLabel="pressure over vessel pressure p/p_0, -"
               yDomain={[0, 1.05]} aria="Pressure along the nozzle at the chosen back pressure, between the two isentropic solutions" />
@@ -616,7 +617,7 @@ export function LavalNozzleTool(): JSX.Element {
           </Text>
           <Box data-chart="ejector-design" mt={8}>
             <DryChart series={[{ id: "wd", label: "entrainment ratio at the design point", color: GREEN, pts: design }]}
-              guides={[{ dir: "v", at: cr, label: "design", color: "#212529", dash: "2 3" }]}
+              guides={[{ dir: "v", at: cr, label: "design", color: INK, dash: "2 3" }]}
               xLabel="compression ratio of the stage P_d/P_s, -" yLabel="entrainment ratio, kg/kg" yZero
               aria="Design entrainment ratio of one ejector stage against its compression ratio" />
           </Box>

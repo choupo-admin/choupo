@@ -302,8 +302,9 @@ def mix_check(f, catalogue):
                      + (p.stderr.strip().splitlines() or ["?"])[-1]); return False
     fresh = list(dst.glob(f"{kind.group(1)}.*.proposal.dat"))
     a = re.search(r"^a\s+(\w+)\s*;", txt, re.M); b = re.search(r"^b\s+(\w+)\s*;", txt, re.M)
+    c = re.search(r"^c\s+(\w+)", txt, re.M)   # outside the f-string: Python < 3.12 refuses a backslash there
     name = f"{kind.group(1)}.{a.group(1)}-{b.group(1)}" if kind.group(1) == "theta" else \
-        f"psi.{a.group(1)}-{b.group(1)}-{re.search(r'^c\s+(\w+)', txt, re.M).group(1)}"
+        f"psi.{a.group(1)}-{b.group(1)}-{c.group(1)}"
     pf = dst / f"{name}.proposal.dat"
     if not pf.is_file():
         fails.append(f"{who}: its case wrote no {pf.name} (wrote: {[x.name for x in fresh]})"); return False
