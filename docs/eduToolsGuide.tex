@@ -741,6 +741,30 @@ states between two limit volumes, the case's own volume inside); the removal lin
 criterion $B > 4\gamma/(\gamma - 4)$ for one first-order reaction.  The engine finds the roots by scanning a temperature grid and
 bisecting each sign change, so two roots closer than one cell are not resolved, which a limit states.  Five worked examples, four
 optional problems, the limits and the references.
+
+\subsection*{The Thermodynamics family \quad(\code{family=thermodynamics})}
+Thermodynamics is read as a family whose first chapter is \emph{Balances} (\code{thermodynamic-system}), followed by
+\emph{Temperature} (\code{what-is-temperature}) and \emph{Entropy} (\code{what-is-entropy}); the order is a suggestion, not a lock
+(C668, 2026-12-12; \file{docs/design/c668-thermodynamics-family.md}).  The family is flat.  The reading path of the same name
+(\code{path=thermodynamics}) is a separate list and is unchanged.
+
+\subsection*{System, state and balances \quad(\code{tool=thermodynamic-system})}\label{sec:edu-thermodynamic-system}
+The first chapter of the Thermodynamics family, written as a handbook chapter.  It starts from a system and its boundary, with no fluid
+named.  Sections, each titled by its quantity: system and boundary, with a figure of one control volume (streams, heat and work positive
+into the system, entropy generated inside) and the three switches closed, steady and adiabatic; the mass, energy and entropy balances,
+accumulation $=$ in $-$ out $+$ generation, with mass in kg; state and its variables, the phase rule and the two variables that fix a
+stream, with the pairs of the \code{flashSpec} operation; the energy balance of a steady flow device and the enthalpy; the entropy
+balance of a steady flow device, the isentropic reference, the efficiency, and the temperature at which a heat is priced; where the
+subject divides.  Two worked examples are live runs: the steam turbine of \code{steady/power/rankine03\_wet\_exhaust} (energy balance
+closed on the engine's enthalpy flows and shaft work; entropy generated read from the unit's row of the entropy balance and recomputed
+from the two entropy flows) and the condenser of \code{steady/power/rankine04\_wet\_condenser} (duty against the enthalpy change; the
+entropy generated at the engine's boundary, the condensing temperature, and, as arithmetic of the page, at a cooling-water boundary).
+Three open problems on new states close the chapter, each with its worked solution folded apart from the statement and the error most
+often made: a turbine and a throttling valve, whose states are returned live by the \code{flashSpec} operation, and a heater on air
+solved with a constant heat capacity beside a live run of \code{steady/thermo/air01\_heater\_expand}.  The chapter has no
+multiple-choice questions.  Theory: Section~\ref{sec:thermo-system-balances}.
+\declaredanchor{sec:thermo-system-balances}
+
 \subsection*{Temperature \quad(\code{tool=what-is-temperature})}\label{sec:edu-what-is-temperature}
 Temperature as the property of a system that fixes the direction of heat exchange with another system and is equal in two systems in
 thermal equilibrium, written as a handbook chapter.  The figure comes first: two bodies of water in thermal contact, $T$ against

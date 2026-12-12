@@ -64,7 +64,7 @@ export type MethodToolId =
   | "thermometer-trust" | "property-trust" | "property-data-sources"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
   | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance"
-  | "what-is-entropy"
+  | "what-is-entropy" | "thermodynamic-system"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "unifac-theory"
   | "pcsaft-theory" | "ponchon-savarit" | "claus-gibbs"
@@ -371,6 +371,20 @@ export const METHOD_FAMILIES: readonly MethodPath[] = [
     ],
   },
   {
+    //  C668 point 4 (2026-12-12; docs/design/c668-thermodynamics-family.md as amended by its review):
+    //  the trunk of thermodynamics.  The door is a control volume with no fluid named and the three
+    //  balances; Temperature and Entropy follow.  Flat: no `parent` field.  The reading PATH with the
+    //  same id (METHOD_PATHS above) is a separate namespace (`?path=` against `?family=`) and stays.
+    id: "thermodynamics",
+    title: "Thermodynamics",
+    intro: "A system and its boundary, the balances of mass, energy and entropy that hold for every system, and the variables that fix a state; then temperature, the variable that fixes the direction of heat, and entropy, its datum and its value for a gas.",
+    steps: [
+      { tool: "thermodynamic-system", label: "Balances", why: "A system and its boundary; the mass, energy and entropy balances; the two variables that fix a state; a turbine and a condenser on engine runs." },
+      { tool: "what-is-temperature", label: "Temperature", why: "The property that fixes the direction of heat, its scale and its measurement." },
+      { tool: "what-is-entropy", label: "Entropy", why: "The entropy balance on two blocks, the third-law datum, and the entropy of a gas line by line." },
+    ],
+  },
+  {
     //  C551 (2026-11-30): the student's path through an activity model, from
     //  what kinds exist to where a fitted one may be trusted.  The first four
     //  chapters are pages that existed; they are not yet on the family skeleton
@@ -558,6 +572,20 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  works.  A third plane would have been a bigger system before the small
   //  one had been shown to teach anybody anything -- which is the wrong order,
   //  and the owner named the rule: Gall's law, simple first.
+  //  C668 point 4 (2026-12-12): the DOOR of the Thermodynamics family.  One control volume with no
+  //  fluid named, the balance of an extensive quantity written for mass (kg), energy and entropy,
+  //  the two variables that fix a state; the turbine and the condenser of the worked examples are
+  //  live runs of steady/power/rankine03_wet_exhaust and rankine04_wet_condenser, and the three
+  //  problems read the flashSpec operation and steady/thermo/air01_heater_expand.
+  {
+    id: "thermodynamic-system", level: "intro",
+    blurb: "System and boundary; mass, energy and entropy balances; state variables.",
+    label: "System, state and balances",
+    discipline: "Thermodynamics", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "A system and its boundary with the three switches closed, steady and adiabatic; the balance of an extensive quantity written for mass in kg, for energy and for entropy, with heat and work positive into the system; the phase rule and the two variables that fix the state of a stream, with the pairs the flashSpec operation takes; the energy balance of a steady flow device and the enthalpy; the entropy generated, the isentropic reference and the efficiency of a turbine, and the temperature at which the engine prices a heat; a steam turbine and its condenser on engine runs; three open problems (turbine, valve, gas heater) with worked solutions on engine states.",
+    theory: "sec:thermo-system-balances",
+  },
   {
     //  REARCHITECTED 2026-08-29 on the owner's pedagogical ruling: one page,
     //  one durable mental model, 10-15 minutes.  The boiling-point ladder

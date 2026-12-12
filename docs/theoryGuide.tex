@@ -6235,6 +6235,61 @@ $T_{\mathrm{out}}$ and watch how $Q$ scales linearly with
 $\Delta T$ --- a direct consequence of constant $c_p$.
 \end{tutoriallink}
 
+\subsection{System, state and balances: the three balances of a control volume}\label{sec:thermo-system-balances}
+The EduTool \emph{System, state and balances} is the first chapter of the Thermodynamics family (C668).  It starts from a system and
+its boundary, with no fluid named, and writes the balance of an extensive quantity, accumulation $=$ in $-$ out $+$ generation, for
+mass, energy and entropy.  Symbols: $m$ mass (kg), $U$ internal energy (kJ) and $S$ entropy (kJ/K) inside the boundary; $\dot m_j$
+mass flow (kg/s), $h_j$ specific enthalpy (kJ/kg) and $s_j$ specific entropy (kJ/(kg\,K)) of stream $j$; $\dot Q_k$ a heat flow (kW)
+crossing where the boundary is at the absolute temperature $T_{b,k}$ (K), $\dot Q=\sum_k \dot Q_k$; $\dot W$ work flow (kW);
+$\dot S_\mathrm{gen}$ entropy generated (kW/K).  Heat and work are positive into the system.
+\begin{align}
+  \frac{dm}{dt} &= \sum_\mathrm{in} \dot m_j - \sum_\mathrm{out} \dot m_j , \label{eq:cv-mass}\\
+  \frac{dU}{dt} &= \dot Q + \dot W + \sum_\mathrm{in} \dot m_j h_j - \sum_\mathrm{out} \dot m_j h_j , \label{eq:cv-energy}\\
+  \frac{dS}{dt} &= \sum_k \frac{\dot Q_k}{T_{b,k}} + \sum_\mathrm{in} \dot m_j s_j - \sum_\mathrm{out} \dot m_j s_j
+                   + \dot S_\mathrm{gen}, \qquad \dot S_\mathrm{gen} \ge 0 . \label{eq:cv-entropy}
+\end{align}
+The mass balance is written in kg: a reaction changes the number of moles, so a species balance in moles has a generation term, and
+the total mass and the mass of each element have none.  A closed system drops the stream sums, a steady system sets the left sides to
+zero, an adiabatic system drops the heat terms.  For a steady device with one inlet and one outlet,
+\begin{equation}
+  0 = \dot Q + \dot W + \dot m\,(h_\mathrm{in} - h_\mathrm{out}), \qquad
+  \dot S_\mathrm{gen} = \dot m\,(s_\mathrm{out} - s_\mathrm{in}) - \sum_k \frac{\dot Q_k}{T_{b,k}}, \qquad
+  \eta_s = \frac{h_\mathrm{in} - h_\mathrm{out}}{h_\mathrm{in} - h_{\mathrm{out},s}} ,
+  \label{eq:cv-steady-device}
+\end{equation}
+with $h = u + Pv$ (the flow work $Pv$ is the work of pushing the stream across the boundary) and $h_{\mathrm{out},s}$ the enthalpy of
+the isentropic outlet state, at the outlet pressure and the inlet entropy; $\eta_s$ is written for a turbine.  The state of a stream
+of known component amounts is fixed by two independent variables; the phase rule $F = C - \pi + 2$ counts the intensive ones.
+
+\paragraph{As implemented.}  These are the lines a steady run reports.  The energy boundary of the plant
+(\code{reports/balances/globalEnergyBoundary.csv}, written at \file{src/reporting/EnergyBalanceReport.cpp}:1058) is
+Eq.~\eqref{eq:cv-energy} at steady state on the enthalpy flows of the feeds and products, the duties and the shaft work.  The entropy
+balance of each unit (\code{reports/balances/entropyBalance\_byUnit.csv}; the header with \code{S\_in\_W\_per\_K},
+\code{S\_out\_W\_per\_K}, \code{sum\_Q\_over\_T\_W\_per\_K} and \code{S\_gen\_W\_per\_K} is written at
+\file{src/reporting/SecondLawLedger.cpp}:336--337) is Eq.~\eqref{eq:cv-entropy} at steady state, Section~\ref{sec:second-law-ledger}.
+Sign convention: a duty added is printed positive and a duty removed negative (\file{src/unitOperations/heatTransfer/PhaseChanger.cpp}:804);
+a turbine declares and prints its shaft work negative, as extracted (\file{src/unitOperations/rotating/Turbine.cpp}:81, 130).  The
+turbine finds its discharge by two calls of the state inversion, the isentropic state by $(P, S)$ and the real one by $(P, H)$
+(\file{src/unitOperations/rotating/IsentropicCore.H}:76); the \code{flashSpec} operation exposes the same inversion for the pairs
+\code{PH}, \code{PS}, \code{TVF} and \code{PVF} (\file{src/unitOperations/flash/SpecifiedFlash.cpp}:56--69).
+
+\paragraph{The entropy generation of a unit with heat is a convention.}  $T_{b,k}$ is the temperature of the boundary where the heat
+crosses, and a case declares a duty, not the temperature of its source or sink.  The engine prices a heat received at the hottest
+stream of the unit and a heat rejected at the coldest (\file{src/reporting/SecondLawLedger.cpp}:213--215; the statement written with the
+file, 375--377), which is the boundary drawn at the stream; the printed $\dot S_\mathrm{gen}$ is then a lower bound.  A condenser
+that takes wet steam to saturated liquid at one temperature therefore prints zero within its tolerance, and the same streams with the
+boundary at cooling water at a lower $T_b$ give $\dot S_\mathrm{gen} = \dot m (s_\mathrm{out} - s_\mathrm{in}) - \dot Q / T_b > 0$.
+The chapter prints both, the second as arithmetic of the page on the engine's stream entropies.
+
+\paragraph{Validity and omissions.}  Kinetic and potential energy of the streams are omitted in
+Eqs.~\eqref{eq:cv-energy}--\eqref{eq:cv-steady-device} and in the reported energy boundary, which is written on enthalpy flows
+($\tfrac12 c^2 = 5$~kJ/kg at 100~m/s).  Every stream is an equilibrium state.  The phase rule is written without reaction.  The worked
+examples read the cases \code{steady/power/rankine03\_wet\_exhaust} (turbine) and \code{steady/power/rankine04\_wet\_condenser}
+(condenser) as shipped, pure water on IAPWS-IF97 regions 1 to 4; the problems read the \code{flashSpec} operation on the package of
+\code{props/thermo/flashSpec01\_wet\_steam\_expansion} and the case \code{steady/thermo/air01\_heater\_expand}.  Source: the balances
+are the textbook ones (Smith, Van Ness and Abbott, \emph{Introduction to Chemical Engineering Thermodynamics}, 7th ed., 2005; cited
+from its catalogue record, the text not read for this section); the implementation facts are the source lines named above.
+
 \subsection{The entropy and exergy balances of a steady run}
 \label{sec:second-law-ledger}
 
