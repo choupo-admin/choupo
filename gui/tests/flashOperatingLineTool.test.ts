@@ -143,7 +143,10 @@ describe("the lesson and its placement", () => {
   it("comes FIRST among the constructions", () => {
     //  THE POINT OF THE WHOLE SLICE.  A student who meets McCabe-Thiele
     //  before a single flash meets the staircase before the step.
-    const ids = METHOD_TOOLS.filter((m) => m.kind === "construction")
+    //  Among the SEPARATION constructions: the Thermodynamics family
+    //  (C674) has constructions of its own that come before any stage.
+    const ids = METHOD_TOOLS.filter((m) => m.kind === "construction"
+      && m.discipline === "Separations & phase equilibria")
       .map((m) => m.id);
     expect(ids[0]).toBe("flash-operating-line");
     expect(ids.indexOf("flash-operating-line"))

@@ -63,8 +63,8 @@ export type MethodToolId =
   | "what-is-temperature" | "flash-operating-line" | "bjerrum" | "salt-mixing"
   | "thermometer-trust" | "property-trust" | "property-data-sources"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
-  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first"
-  | "what-is-entropy"
+  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "heat-between-two-streams" | "reactor-balances"
+  | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "unifac-theory"
   | "pcsaft-theory" | "ponchon-savarit" | "claus-gibbs"
@@ -91,6 +91,8 @@ export type MethodToolId =
   | "control-valve" | "compressor-choice" | "calculated-to-bought"
   | "filter-press-cycle"
   | "gas-line"
+  | "laval-nozzle"
+  | "flow-in-a-line"
   | "how-many-phases"
   | "two-roots";
 
@@ -328,14 +330,40 @@ export const METHOD_FAMILIES: readonly MethodPath[] = [
   {
     id: "drying",
     title: "Drying",
-    intro: "Humid gas and its chart, the moisture a solid holds in equilibrium with it, the drying curve of a batch, the selection of a dryer, and the diagnosis of one that underperforms.",
+    intro: "The water a wet solid gives up and the heat that takes; the two choices that fix a dryer, how the heat reaches the solid and where the vapour goes; then, for drying into a gas, the chart of the humid gas, the moisture a solid holds in equilibrium with it, the drying curve of a batch, the selection of a dryer, and the diagnosis of one that underperforms.",
     // A handbook's order (C535 rollout, 2026-12-06): each chapter uses the quantities of the ones before it.
+    // C674 (2026-12-10): the door is the SOLID and its balances; the chart is the gas-side branch of one
+    // of the three vapour destinations (a dryer under vacuum needs no chart).
     steps: [
-      { tool: "psychro", label: "Chart", why: "Humid-gas properties and the psychrometric chart." },
+      { tool: "drying-balance", label: "Balances", why: "Water to remove, the heat it takes, and the two choices that fix a dryer: heat supply and vapour destination." },
+      { tool: "psychro", label: "Gas-side chart", why: "For drying into a carrier gas: humid-gas properties and the psychrometric chart." },
       { tool: "which-towel-dries-first", label: "Equilibrium", why: "The moisture content a solid dries toward in a given gas, and what sets it." },
       { tool: "drying", label: "Curve", why: "The drying curve of a batch: two periods, and the drying time." },
       { tool: "dryer-selection", label: "Selection", why: "Dryer types for a feed, by the handbooks' rules." },
       { tool: "why-did-it-not-dry", label: "Diagnosis", why: "Which limit holds a dryer above its specification." },
+    ],
+  },
+  {
+    //  C674 (2026-12-12): reactors had no family.  The door is the mole balance of a species on a
+    //  reacting volume (`reactor-balances`); the pages that existed follow in a handbook's order:
+    //  the rate constant, the sizing of the ideal reactors, the reactor models by the data at hand,
+    //  the equilibrium limit, the feed ratio of a loop, thermal stability, the catalyst pellet and
+    //  the fluidised bed.  Left to thermodynamics and to the process pages: reaction-enthalpy,
+    //  standard-state, equilibrium-landscapes, declared-pathways, claus-gibbs, element-potentials,
+    //  methane-assembly, syngas, route-screening.
+    id: "reactors",
+    title: "Reactors",
+    intro: "The mole balance of a species on a reacting volume and the energy balance beside it; the batch reactor, the stirred tank and the plug-flow tube; then the rate constant, the sizing of a reactor, the reactor models by the data available, the equilibrium limit, the feed ratio of a recycle loop, the thermal stability of a stirred tank, the catalyst pellet and the fluidised bed.",
+    steps: [
+      { tool: "reactor-balances", label: "Balances", why: "In, out, generation and accumulation of a species; the design equations of the batch reactor, the stirred tank and the tube; the adiabatic temperature rise." },
+      { tool: "how-do-we-know-k", label: "Rate constants", why: "The rate constant of the generation term, from a transient decay, an Arrhenius plot and fall-off." },
+      { tool: "levenspiel", label: "Sizing", why: "Reactor volume as an area: the plug-flow integral against the stirred-tank rectangle." },
+      { tool: "reactor-ladder", label: "Models", why: "Conversion, equilibrium and kinetic reactor models, ordered by the data each requires." },
+      { tool: "approach-to-equilibrium", label: "Equilibrium limit", why: "The composition no reactor exceeds, and the temperature approach of a converter in service." },
+      { tool: "limiting-reactant", label: "Feed ratio", why: "Fresh-feed and reactor-inlet ratios of a recycle loop, and which reactant to limit." },
+      { tool: "vanheerden", label: "Stability", why: "Heat generated against heat removed in a stirred tank: steady states, ignition and extinction." },
+      { tool: "thiele", label: "Pellet", why: "Diffusion and reaction in a catalyst pellet: Thiele modulus and effectiveness factor." },
+      { tool: "fluidised-beds", label: "Fluidised bed", why: "Minimum fluidisation, regimes, bubbles and gas bypass of a fluidised bed." },
     ],
   },
   {
@@ -364,6 +392,21 @@ export const METHOD_FAMILIES: readonly MethodPath[] = [
       { tool: "feed-stage", label: "Feed", why: "Optimum feed stage, and the penalty of a misplaced feed." },
       { tool: "equilibrium-or-rate-based", label: "Models", why: "Tray efficiency, HETP and the rate-based model: when each describes a column." },
       { tool: "column-network", label: "Network", why: "Column sequences, and plants of columns with a recycle." },
+    ],
+  },
+  {
+    //  C674 point 4 (2026-12-12; docs/design/c674-thermodynamics-family.md as amended by its review):
+    //  the trunk of thermodynamics.  The door is a control volume with no fluid named and the three
+    //  balances; Temperature and Entropy follow.  Flat: no `parent` field.  The reading PATH with the
+    //  same id (METHOD_PATHS above) is a separate namespace (`?path=` against `?family=`) and stays.
+    id: "thermodynamics",
+    title: "Thermodynamics",
+    intro: "A system and its boundary, the balances of mass, energy and entropy that hold for every system, and the variables that fix a state; then temperature, the variable that fixes the direction of heat, and entropy, its datum and its value for a gas.",
+    steps: [
+      { tool: "thermodynamic-system", label: "Balances", why: "A system and its boundary; the mass, energy and entropy balances; the two variables that fix a state; a turbine and a condenser on engine runs." },
+      { tool: "what-is-temperature", label: "Temperature", why: "The property that fixes the direction of heat, its scale and its measurement." },
+      { tool: "what-is-entropy", label: "Entropy", why: "The entropy balance on two blocks, the third-law datum, and the entropy of a gas line by line." },
+      { tool: "thermo-experiments", label: "Experiments", why: "A prediction typed first, then the engine's reading: the adiabatic piston, reversible against sudden." },
     ],
   },
   {
@@ -398,10 +441,13 @@ export const METHOD_FAMILIES: readonly MethodPath[] = [
     //  (lessonDocument.tsx); the other three are pages that existed.
     id: "heat",
     title: "Heat",
-    intro: "The rating of a heat exchanger, the cooling tower, the exergy of heat and of streams, the utilities that supply heat and cold, and the pinch that targets the utilities of a network.",
+    intro: "Heat transfer between two streams through a wall, the rating of a heat exchanger, the cooling tower, the exergy of heat and of streams, the utilities that supply heat and cold, and the pinch that targets the utilities of a network.",
     // A handbook's order (C535 rollout, 2026-12-06): equipment first, then the exergy the utilities and the pinch are judged by.
     steps: [
-      { tool: "entu", label: "Exchanger", why: "Duty and outlet temperatures of one exchanger from its inlets, U and A; effectiveness, NTU and LMTD." },
+      //  C674 (2026-12-12): the family's door is the wall between two streams (balances, local rate
+      //  equation, U as resistances in series), before the rating method; `entu` is relabelled Rating.
+      { tool: "heat-between-two-streams", label: "Two streams", why: "The energy balance of each stream, the local rate equation, and the overall coefficient as film, fouling and wall resistances in series." },
+      { tool: "entu", label: "Rating", why: "Duty and outlet temperatures of one exchanger from its inlets, U and A; effectiveness, NTU and LMTD." },
       { tool: "merkel", label: "Tower", why: "Heat rejected by evaporation: range, approach, the wet-bulb limit and the tower characteristic KaV/L." },
       { tool: "what-is-exergy", label: "Exergy", why: "The work a stream or a heat is worth against the environment, and what an irreversibility destroys." },
       { tool: "utilities-heat-quality", label: "Utilities", why: "The heating and cooling levels, the one a duty takes, and the work each costs." },
@@ -414,11 +460,14 @@ export const METHOD_FAMILIES: readonly MethodPath[] = [
     //  characteristic and the authority has been read (its lesson cites none).
     id: "pressure-and-flow",
     title: "Pressure and flow",
-    intro: "The pump in its system, compressible flow in a gas line, the control valve in its line, the letdown of a large pressure, the compression of a gas and the selection of a compressor.",
+    intro: "The mechanical-energy balance of a fluid between two points of a line and its friction loss; then the pump in its system, compressible flow in a gas line, the nozzle and the steam ejector, the control valve in its line, the letdown of a large pressure, the compression of a gas and the selection of a compressor.",
     // A handbook's order (C535 rollout, 2026-12-06): liquid flow, gas flow, the valve in the line, the letdown, then the machines.
+    // C674 (2026-12-12): the family's DOOR is the line itself (the balance, the friction loss, gravity flow), before any machine.
     steps: [
+      { tool: "flow-in-a-line", label: "Line", why: "Mechanical-energy balance between two points of a line, friction factor, fittings, and gravity flow between two reservoirs." },
       { tool: "pump-system", label: "Pump", why: "System curve, pump characteristic, operating point, NPSH, and control by throttling or speed." },
       { tool: "gas-line", label: "Gas line", why: "Pressure drop of a gas line when the density changes along it, and the choking limit." },
+      { tool: "laval-nozzle", label: "Nozzle and ejector", why: "The area-velocity relation, the Laval nozzle at a back pressure, and the steam ejector of a vacuum column." },
       { tool: "control-valve", label: "Valve", why: "The valve shares the pump's pressure rise with the line: authority, installed characteristic, gain, choking." },
       { tool: "letdown", label: "Letdown", why: "Isenthalpic expansion across a valve: flashing, Joule-Thomson cooling, choked flow, cavitation, energy recovery." },
       { tool: "compression", label: "Compression", why: "Work, head and discharge temperature of a gas compressor; sections and intercooling." },
@@ -553,6 +602,32 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  works.  A third plane would have been a bigger system before the small
   //  one had been shown to teach anybody anything -- which is the wrong order,
   //  and the owner named the rule: Gall's law, simple first.
+  //  C674 point 4 (2026-12-12): the DOOR of the Thermodynamics family.  One control volume with no
+  //  fluid named, the balance of an extensive quantity written for mass (kg), energy and entropy,
+  //  the two variables that fix a state; the turbine and the condenser of the worked examples are
+  //  live runs of steady/power/rankine03_wet_exhaust and rankine04_wet_condenser, and the three
+  //  problems read the flashSpec operation and steady/thermo/air01_heater_expand.
+  {
+    id: "thermodynamic-system", level: "intro",
+    blurb: "System and boundary; mass, energy and entropy balances; state variables.",
+    label: "System, state and balances",
+    discipline: "Thermodynamics", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "A system and its boundary with the three switches closed, steady and adiabatic; the balance of an extensive quantity written for mass in kg, for energy and for entropy, with heat and work positive into the system; the phase rule and the two variables that fix the state of a stream, with the pairs the flashSpec operation takes; the energy balance of a steady flow device and the enthalpy; the entropy generated, the isentropic reference and the efficiency of a turbine, and the temperature at which the engine prices a heat; a steam turbine and its condenser on engine runs; three open problems (turbine, valve, gas heater) with worked solutions on engine states.",
+    theory: "sec:thermo-system-balances",
+  },
+  {
+    //  C679 (2026-12-12, slice L1; docs/design/c679-thermo-virtual-labs.md): the experiments of the
+    //  Thermodynamics family.  One page; each experiment is the same six parts (apparatus, predict,
+    //  move, read, the line of the balance, problems).  L1 builds the shared pieces and the piston.
+    id: "thermo-experiments", level: "intro",
+    blurb: "Predict, then read the engine: the adiabatic piston, reversible against sudden.",
+    label: "Experiments in thermodynamics",
+    discipline: "Thermodynamics", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "An adiabatic change of a closed gas is isentropic only when it is reversible: the same gas compressed to the same pressure in one sudden step against a constant external pressure, in 2, 4 or 8 lots of equal pressure ratio, or reversibly, ends at different temperatures with different work and entropy generated; the enthalpy target of a sudden step, h2 = h1 + (P2 - P1) v1, taken from the first law of the closed system and run on the engine's flash by pressure and enthalpy; free expansion into a vacuum; a typed prediction before every reading, the state read from the engine and the balance line that explains the difference; two open problems on new states with their worked solutions.",
+    theory: "sec:thermo-experiments",
+  },
   {
     //  REARCHITECTED 2026-08-29 on the owner's pedagogical ruling: one page,
     //  one durable mental model, 10-15 minutes.  The boiling-point ladder
@@ -1012,6 +1087,21 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  humidity ratio Y is named for a purpose, and the floor (water activity)
   //  is taught here, first.  Discipline is psychro's, so the family card
   //  stays on the same shelf.
+  //  C674 (2026-12-10, the owner's correction): the family's DOOR.  The chapter starts at the wet
+  //  solid (water to remove, heat it takes), classifies a dryer by heat supply and vapour
+  //  destination, and writes the balance of each destination; the convective route of its worked
+  //  example is a live run of steady/drying/solidDryer01_sugar, the contact route under vacuum a
+  //  balance of the page (the engine has neither unit; C664).  Discipline is psychro's, so the
+  //  family card stays on the same shelf.
+  {
+    id: "drying-balance", level: "core",
+    blurb: "Water to remove, heat required, heat supply and vapour destination of dryers.",
+    label: "Moisture and heat balances of a dryer",
+    discipline: "Heat transfer & energy", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "Moisture content on the dry and wet bases, the water to remove from a conserved flow of dry solid, and the least heat the evaporation takes; the classification of dryers by two independent choices, heat supply (hot gas, heated wall, radiation) and vapour destination (carrier gas, condenser under vacuum, superheated steam), with the water balance of each destination; one solid carried through a direct dryer on an engine run and through a contact dryer under vacuum on a balance of the page; four open problems with worked solutions.",
+    theory: "sec:drying-balance",
+  },
   {
     id: "which-towel-dries-first", level: "core",
     blurb: "The moisture a solid dries toward in a gas of given state.",
@@ -1079,6 +1169,21 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "assumption"],
     teaches: "Heat integration as a handbook chapter: stream data, hot and cold composite curves, the minimum approach, the problem table and heat cascade, the minimum utility targets, the pinch and its three rules, feasible matches, the grand composite curve; each relation as the engine's pinch pass evaluates it, with worked examples on the engine's run.",
     theory: "ch:pinch",
+  },
+  //  C674 (2026-12-12): the DOOR of the Heat family.  The chapter starts at the wall between two
+  //  fluids (energy balance of each stream, local rate equation, U as film, fouling and wall
+  //  resistances in series, temperature profiles), names the log-mean difference and the
+  //  effectiveness as the two integrated forms `entu` teaches, and lists the industrial variants
+  //  with the ones the engine and the family treat.  Its worked example is a live run of
+  //  steady/heat/heatExchanger02_geometry_U (U from the films, both balances closed).
+  {
+    id: "heat-between-two-streams", level: "core",
+    blurb: "Energy balance of each stream, local rate equation, U from series resistances.",
+    label: "Heat transfer between two streams",
+    discipline: "Heat transfer & energy", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "Heat transfer between two fluids separated by a wall: the energy balance of each stream on its enthalpy flow, with the sensible and the condensing or boiling forms; the local rate equation dQ = U (T_h - T_c) dA; the overall coefficient as film, fouling and wall resistances in series for a plane wall and for a tube wall referred to its outer surface, the controlling film and the wall temperature; the temperature profiles of co-current and counter-current flow and of a condensing stream; the log-mean difference with its correction factor and the effectiveness named as the two integrated forms; the industrial variants (sensible, condensing, boiling, plate, air-cooled, jacketed vessel, fired heater, direct contact) with the ones the engine and the family treat; a shell-and-tube exchanger on an engine run with both balances closed and U rebuilt from its resistances; four open problems with worked solutions.",
+    theory: "sec:heat-between-two-streams",
   },
   {
     id: "entu", level: "core", blurb: "Rate a heat exchanger: effectiveness, NTU and the link to LMTD.", label: "Heat exchanger rating (ε-NTU)",
@@ -1360,6 +1465,21 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "reference"],
     theory: "ch:column-network",
     teaches: "The number of sequences of simple columns for N products, direct and indirect; the sequencing heuristics; the vapour load of a sequence against the reboiler duty the engine publishes; the network balance that fixes every column's job and every recycle; azeotropes and boundaries; the shortcut as the engine evaluates it and where it holds; feed stages by sweep; the solvent circulation and the pressure as network variables; closing the recycle; two shipped plants against the procedure.",
+  },
+  //  C674 (2026-12-12): the DOOR of the Reactors family.  The chapter starts at the reacting
+  //  volume (in - out + generation = accumulation, the rate as generation), specialises the
+  //  balance to the batch reactor, the stirred tank and the tube, writes the energy balance
+  //  beside it, and names the industrial variants with the chapter that treats each.  Its worked
+  //  example is three live runs on one reaction: steady/reactors/cstr01_first_order,
+  //  pfr01_first_order and pfr04_adiabatic, with the species balance closed on screen.
+  {
+    id: "reactor-balances", level: "core",
+    blurb: "Mole balance of a reacting volume; batch, tank and tube design equations.",
+    label: "Mole and energy balances of a chemical reactor",
+    discipline: "Reaction engineering", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "The mole balance of a species on a reacting volume, in less out plus generation equal to accumulation, with the rate of reaction as the generation term; stoichiometry, extent and conversion; the design equations of the batch reactor, the continuous stirred tank and the plug-flow reactor and their closed forms for one first-order reaction; the energy balance, the duty of an isothermal reactor and the adiabatic temperature rise; the industrial reactors by phases, flow pattern and thermal mode with the chapter that treats each; one reaction through a stirred tank, a tube and an adiabatic tube on three engine runs with the species balance closed; four open problems with worked solutions.",
+    theory: "sec:reactor-balances",
   },
   {
     id: "levenspiel", level: "core", blurb: "Reactor volume as an area: plug-flow integral against CSTR rectangle.", label: "Reactor sizing: the Levenspiel plot",
@@ -2345,6 +2465,34 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "assumption"],
     teaches: "Compressible flow of a gas in a pipe of constant area: the isothermal equation as the engine's pipe evaluates it, the Darcy friction factor at a Reynolds number that is the same at every section, the mean-density (incompressible) formula and its error, the isothermal Mach number, the choking pressure and the longest line a flow can use, and the adiabatic line of a perfect gas beside it (the page's arithmetic; the engine's line is isothermal).  Two controls (flow and length); numbers equal to the recorded run of pipe09_isothermal_gas_line at the case's own flow and length.",
     theory: "sec:pipe-gasline",
+  },
+  //  COMMISSIONED 2026-12-09 (BACKLOG C673, Vítor: "nunca percebi nada disso"): the
+  //  nozzle and the ejector, in the order he set (three ideas, the derivation, worked
+  //  examples, problems on paper, then the interactive part and the practical notes).
+  //  The engine has no nozzle unit and no ejector: it supplies the ideal-gas heat
+  //  capacity of the gas (a live propertyScan1D, a recorded propertyPoint as fallback),
+  //  and every flow relation is the page's arithmetic (lavalNozzle.ts).
+  //  C674 (2026-12-12): the DOOR of Pressure and flow.  The family opened on the centrifugal pump
+  //  (a machine and a graphical intersection); this chapter starts at the line: the
+  //  mechanical-energy balance between two sections, Darcy-Weisbach, the friction factor the
+  //  engine's pipe evaluates, fittings, gravity flow between two reservoirs, and the later
+  //  chapters as particular cases.  Its worked example is a live run of
+  //  steady/hydraulics/pipe01_water_line; the gravity flow and the problems are the page's.
+  {
+    id: "flow-in-a-line", level: "core", blurb: "Mechanical-energy balance of a line, friction factor, fittings, gravity flow.",
+    label: "Flow of a fluid in a line",
+    discipline: "Hydraulics & control", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "The mechanical-energy balance of a fluid between two sections of a line (pressure, elevation, velocity, friction loss, shaft work), for a liquid and for a gas; the Darcy-Weisbach friction loss, the Reynolds number, the laminar friction factor 64/Re and the Churchill expression the engine's pipe evaluates, with the transition band between Reynolds numbers of 2300 and 4000; fittings and valves as loss coefficients; the flow between two open reservoirs by gravity, found by iteration; the pump, the gas line, the nozzle, the valve, the letdown and the compressor as particular cases of the balance; a shipped water line run by the engine with the balance closed term by term; three open problems (laminar, turbulent, a line that requires a pump) with worked solutions.",
+    theory: "sec:flow-in-a-line",
+  },
+  {
+    id: "laval-nozzle", level: "core", blurb: "Area-velocity relation, the Laval nozzle at a back pressure, the steam ejector.",
+    label: "Compressible flow in a nozzle and the steam ejector",
+    discipline: "Hydraulics & control", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "Compressible flow of a gas through a passage of varying area: the stagnation enthalpy, the continuity equation and the speed of sound, the area-velocity relation derived line by line, isentropic flow of a perfect gas and the choked throat, the normal shock, the converging-diverging nozzle at a varying back pressure (subsonic throughout, choked, a normal shock inside the diverging part, over- and under-expanded jets), the steam ejector on a one-dimensional model with constant-pressure mixing (entrainment ratio, critical discharge pressure), staged ejectors with and without condensers against a dry vacuum pump, and practical notes.  The heat-capacity ratio of air, steam and a flue gas is the engine's (its ideal-gas heat capacity); every flow relation is the page's arithmetic, since neither a nozzle nor an ejector is a unit of the engine.",
+    theory: "sec:laval-nozzle",
   },
   //  COMMISSIONED 2026-11-25 (SESSIONS.md, the how-many-phases EduTool): at
   //  fixed T and P equilibrium is the GLOBAL minimum of G; equal fugacities are

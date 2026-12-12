@@ -35,6 +35,7 @@ Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilit
 - Kettle reboiler boiling side (nucleate pool boiling without a surface ...)
 - Vertical thermosiphon reboiler (thermosyphon, flow boiling in tubes, in-tube boiling ...)
 - A gas in a pipe (compressible gas line, natural gas ...)
+- A nozzle or an ejector (converging-diverging / Laval nozzle, supersonic ...)
 - A non-Newtonian liquid in a pipe (laminar pressure drop of ...)
 - Agitation power of a stirred vessel (impeller power, power number ...)
 - Heat exchange (heater, cooler, exchanger, condenser, pinch)

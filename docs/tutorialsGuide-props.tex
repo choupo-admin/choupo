@@ -6933,6 +6933,61 @@ NOT MODELLED, said plainly (the run says it too): nucleation and supercooling --
 \end{tutgolden}
 
 \clearpage
+\tutentry{piston01\_adiabatic\_n2}{tutorials/props/thermo/piston01\_adiabatic\_n2}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{start}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{revUp}\\[-1pt]{\tiny flashSpec}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{revUpEnd}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{suddenUp}\\[-1pt]{\tiny flashSpec}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{suddenUpEnd}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{revDown}\\[-1pt]{\tiny flashSpec}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-2.6) {\textbf{suddenDown}\\[-1pt]{\tiny flashSpec}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{An adiabatic piston: one mole of nitrogen at 300 K and 1 bar compressed to 10 bar in an insulated cylinder, reversibly (entropy kept, flashSpec pair PS) and by dropping all the weights at once (constant external pressure, flashSpec pair PH with H = h1 + (P2 - P1) v1); and the way back down. The temperatures, the work and the entropy generated differ although the heat is zero in both}
+\begin{tutnarrative}
+AN ADIABATIC PIECE OF GAS IS NOT AN ISENTROPIC ONE.
+
+One mole of nitrogen at 300 K and 1 bar in an insulated cylinder, under a piston loaded with weights. The weights for 10 bar are put on. No heat crosses the wall in either way of doing it, and the two end states differ:
+
+reversibly (grain by grain) the entropy is kept: flashSpec PS suddenly (all at once) the gas is pushed against a CONSTANT external pressure P2 = 10 bar until it settles
+
+THE BALANCE. Closed system, Q = 0, the work is the weights' pressure times the volume change: u2 - u1 = -P2 (v2 - v1). With h = u + P v and u1 = h1 - P1 v1 this is an ENTHALPY target at the final pressure,
+
+h2 = h1 + (P2 - P1) v1 exact for any fluid,
+
+which is flashSpec pair PH with H typed (the header below derives it: 900000 Pa x v1 added to h1). The work received is w = u2 - u1; the entropy generated is s2 - s1, because no heat crosses.
+
+WHAT THE STUDENT WATCHES. The reversible end state is 575.6 K and costs the least work; the sudden one is about 1030 K, costs 2.8 times the work and carries 18.3 J/(mol K) of generated entropy. The way back down from the reversible end state shows the same asymmetry: reversibly it returns to 300 K exactly (the round trip closes); suddenly it ends at 429.8 K, and the cycle "up reversibly, down suddenly" does not return to the start.
+
+HAND CHECK (constant heat capacity, c\_p = 29.176 J/(mol K), R = 8.3145): reversible T2 = T1 (P2/P1)\textasciicircum{}(R/c\_p) = 578.2 K sudden T2 = T1 [1 + (R/c\_p)(P2/P1 - 1)] = 1069.4 K The engine differs by 2.6 K and 39 K: its ideal-gas heat capacity of N2 rises with temperature (29.18 at 300 K, about 33 at 1000 K).
+
+NOT MODELLED, said plainly: the path between the end states (the gas is in internal equilibrium only at the ends), friction, the mass of the piston, the heat capacity of the wall. The ideal-gas heat capacity of the record is fitted over 250 to 1500 K; the reversible search visits lower temperatures and the run announces that as a trial advisory.
+
+\end{tutnarrative}
+\tutreadme{choupoProps on nitrogen (SRK, vapour root). One mole at 300 K and 1 bar in an insulated cylinder, compressed to 10 bar two ways with no heat crossing the wall: reversibly (flashSpec pair PS, the entropy kept) and suddenly, all the weights at once (pair PH with H = h1 + (P2 - P1) v1, the first law of the closed system against a constant external pressure). Then back down to 1 bar the same two ways.}
+\tutreadme{1. The two end states differ in temperature, in the work received and in the entropy: the reversible one keeps s, the sudden one generates entropy. 2. A step against a constant external pressure is an ENTHALPY target at the final pressure; the page forms H from two engine numbers (H\_real, v\_molar of start). 3. The way back down from the reversible end returns to the start only reversibly.}
+\tutreadme{Read the rows of expected: T of revUp, suddenUp, revDown, suddenDown, and S of each against S\_real of start. The EduTool thermo-experiments runs this case live, with the number of lots of weights as a knob.}
+\begin{tutgolden}
+\goldrow{diag}{start}{Cp\_ig}{29.17564}
+\goldrow{diag}{start}{H\_R}{-6.11739543263}
+\goldrow{diag}{start}{H\_ig}{53.9760697712}
+\goldrow{diag}{start}{H\_real}{47.8586743386}
+\goldrow{diag}{start}{P}{100000}
+\goldrow{diag}{start}{S\_R}{-0.0201319360825}
+\goldrow{diag}{start}{S\_ig}{191.790477282}
+\goldrow{diag}{start}{S\_real}{191.770345346}
+\goldrow{diag}{start}{T}{300}
+\goldrow{diag}{start}{Z}{0.999969970912}
+\goldrow{diag}{start}{gamma}{1.39856152248}
+\goldrow{diag}{start}{v\_molar}{0.0249426388268}
+\goldrow{diag}{revUp}{H}{8172.45042277}
+\goldrow{diag}{revUp}{H\_per\_mass}{291.737779701}
+\goldmore{90}
+\end{tutgolden}
+
+\clearpage
 \tutentry{purelaws02\_water\_two\_vapour\_pressure\_laws}{tutorials/props/thermo/purelaws02\_water\_two\_vapour\_pressure\_laws}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

@@ -4208,6 +4208,112 @@
         }
       ]
     },
+    "flow-in-a-line": {
+      "references": [
+        {
+          "text": "Colebrook, C. F. (1939). Turbulent flow in pipes, with particular reference to the transition region between the smooth and rough pipe laws. Journal of the Institution of Civil Engineers 11(4), 133–156.",
+          "doi": "10.1680/ijoti.1939.13150",
+          "note": "The implicit friction-factor equation for commercial pipes in turbulent flow (the Colebrook-White equation of the section Friction factor). The article was not read; the equation on the page is the one the engine evaluates.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1680/ijoti.1939.13150 fetched 2026-12-12: author C. F. Colebrook, title, Journal of the Institution of Civil Engineers, volume 11, issue 4, pages 133-156 and year 1939 matched (C674, flow-in-a-line)",
+            "date": "2026-12-12"
+          }
+        },
+        {
+          "text": "Haaland, S. E. (1983). Simple and explicit formulas for the friction factor in turbulent pipe flow. Journal of Fluids Engineering 105(1), 89–90.",
+          "doi": "10.1115/1.3240948",
+          "note": "The explicit turbulent friction-factor formula the engine's pipe accepts in place of its default. The article was not read.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1115/1.3240948 fetched 2026-12-12: author S. E. Haaland, title, Journal of Fluids Engineering, volume 105, issue 1, pages 89-90 and year 1983 matched (C674, flow-in-a-line)",
+            "date": "2026-12-12"
+          }
+        },
+        {
+          "text": "McCabe, W. L.; Smith, J. C.; Harriott, P. (2005). Unit Operations of Chemical Engineering, 7th ed. McGraw-Hill. ISBN 978-0-07-284823-6.",
+          "note": "Textbook treatment of the mechanical-energy balance, of friction in pipes and of the losses of fittings (the fluid-mechanics chapters; sections and pages not read for this page).",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 0072848235: title, '7th ed. / Warren L. McCabe, Julian C. Smith, Peter Harriott', McGraw-Hill, 2005 (re-read 2026-11-25, C511) (record carried to flow-in-a-line, C674, 2026-12-12; not re-fetched); the chapter's content is not read from the book here",
+            "date": "2026-11-25"
+          }
+        }
+      ]
+    },
+    "drying-balance": {
+      "references": [
+        {
+          "text": "Green, D. W.; Southard, M. Z. (eds.) (2019). Perry's Chemical Engineers' Handbook, 9th ed. McGraw-Hill Education.",
+          "note": "Section 12, Solids drying: direct and indirect dryers (p. 12-35) and the classification of commercial dryers by the feed materials handled (Table 12-11, pp. 12-33 and 12-34).",
+          "verified": {
+            "method": "pdf",
+            "evidence": "Library copy Handbooks-DataCompilations/perry-chemical-engineers-handbook-9ed.pdf: copyright 2019 McGraw-Hill Education and the ISBNs printed there read in the text layer of PDF p. 5; PDF pp. 1076-1083, 1105-1106, 1114-1118 and 1124 read in the text layer, Tables 12-11 and 12-46 read as page images (printed page 12-n = PDF page - 1043) (dryer-selection, expert review 2026-11-21) (record carried to drying-balance, C674, 2026-12-12: the pages named in this note lie inside the pages that record read; not re-read)",
+            "date": "2026-11-21"
+          }
+        },
+        {
+          "text": "Mujumdar, A. S. (ed.) (2006). Handbook of Industrial Drying, 3rd ed. Taylor & Francis / CRC Press, Boca Raton.",
+          "note": "Chapter 1 (Principles, classification and selection of dryers): heating methods and the remarks on vacuum and freeze drying (sections 1.5.1-1.5.2, pp. 21-22), and typical evaporation capacity and energy consumption of dryers (Table 1.4, p. 26).",
+          "verified": {
+            "method": "pdf",
+            "evidence": "Library copy Handbooks-DataCompilations/mujumdar-handbook-industrial-drying-3ed.pdf: title and the 2006 Taylor & Francis footer read in the text layer; PDF pp. 47-54 read in the text layer, Tables 1.1, 1.2, 1.4, 1.5 and 1.6 read as page images (Table 1.1 at 220 dpi, cell by cell) (printed page = PDF page - 26; the contents list puts section 1.8 on p. 26, PDF p. 52); PDF pp. 177-179 (Chapter 7, Fig. 7.1 viewed), 210 (Fig. 8.8 viewed), 229-234 (Chapter 9), 241-262 (Chapter 10, Figs. 10.1 and 10.8 viewed), 285 (Chapter 11) and 437-439 (Chapter 17, Figs. 17.1-17.3 viewed) read (dryer-selection, expert review 2026-11-21) (record carried to drying-balance, C674, 2026-12-12: the pages named in this note lie inside the pages that record read; not re-read)",
+            "date": "2026-11-21"
+          }
+        },
+        {
+          "text": "Treybal, R. E. (1980). Mass-Transfer Operations, 3rd ed. McGraw-Hill. ISBN 0-07-065176-0.",
+          "note": "Chapter 12 'Drying': the moisture bases (printed pp. 655–670).",
+          "verified": {
+            "method": "pdf",
+            "evidence": "~/Choupo-Literature/treybal-mass-transfer-operations-3ed.pdf, PDF pp. 670-697 read (printed page = PDF page - 15) (C259 separations/heat/control audit, heat references) (record carried to drying-balance, C674, 2026-12-12: the pages named in this note lie inside the pages that record read; not re-read)",
+            "date": "2026-11-09"
+          }
+        }
+      ]
+    },
+    "heat-between-two-streams": {
+      "references": [
+        {
+          "text": "Serth, R. W.; Lestina, T. G. (2014). Process Heat Transfer: Principles, Applications and Rules of Thumb, 2nd ed. Academic Press/Elsevier. ISBN 978-0-12-397195-1.",
+          "note": "Section 3.10 'Heat-Exchanger Effectiveness', printed pp. 92–94: the effectiveness and the number of transfer units named in the section Integrated forms.  The sections of the same chapter on the overall coefficient and the log-mean difference were not read for this page.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "~/Choupo-Literature/serth-process-heat-transfer-2ed.pdf, sec. 3.10, printed pp. 92-94 read (C259 separations/heat/control audit) (record carried to heat-between-two-streams, C674, 2026-12-12: the pages named in this note are the pages that record read; not re-read, the literature folder was absent from the session)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Bowman, R. A.; Mueller, A. C.; Nagle, W. M. (1940). Mean Temperature Difference in Design. Transactions of the ASME 62(4), 283–293.",
+          "doi": "10.1115/1.4021450",
+          "note": "The paper to which the correction factor F of the log-mean difference for multipass and cross-flow exchangers is attributed.  Bibliographic record only: the paper was not read for this page.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works?query.bibliographic (2026-12-12, C674): DOI 10.1115/1.4021450, title 'Mean Temperature Difference in Design', authors Bowman, Mueller, Nagle, volume 62, pages 283-293, issued 1940-05; Crossref lists the container under the journal's present name, Journal of Fluids Engineering",
+            "date": "2026-12-12"
+          }
+        },
+        {
+          "text": "Shah, R. K.; Sekulić, D. P. (2003). Fundamentals of Heat Exchanger Design. Wiley. ISBN 978-0-471-32171-2.",
+          "doi": "10.1002/9780470172605",
+          "note": "A design text on the subject of this chapter (classification of exchangers, thermal resistances, overall coefficient).  Bibliographic record only: no chapter, page or equation of it was read for this page, and the table of variants is not taken from it.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/9780470172605 (2026-12-12, C674): type monograph, title 'Fundamentals of Heat Exchanger Design', authors Ramesh K. Shah and Dušan P. Sekulić, publisher Wiley, issued 2003-07-25, ISBNs 9780471321712 and 9780470172605",
+            "date": "2026-12-12"
+          }
+        },
+        {
+          "text": "Kern, D. Q. (1950). Process Heat Transfer. McGraw-Hill.",
+          "note": "The shell-side method the engine names in the run of the example (Kern).  The pages read are those of the shell- and tube-side pressure drops; the film-coefficient correlation was not re-read for this page.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "~/Choupo-Literature/kern-process-heat-transfer.pdf, ch. 7 printed pp. 147-148 read; Open Library lists the 1950 first publication (C259 separations/heat/control audit) (record carried to heat-between-two-streams, C674, 2026-12-12: not re-read, the literature folder was absent from the session)",
+            "date": "2026-11-09"
+          }
+        }
+      ]
+    },
     "which-towel-dries-first": {
       "references": [
         {
@@ -4349,6 +4455,57 @@
             "method": "catalogue",
             "evidence": "Open Library ISBN 9780750644440 (openlibrary.org/isbn/9780750644440.json, fetched 2026-11-25, C506): title \"Coulson & Richardson's chemical engineering\", by-statement \"J.M. Coulson and J.F. Richardson ; with J.R. Backhurst and J.H. Harker\", publisher Butterworth-Heinemann, 1996, 1045 pages; its contents list names \"v. 1. Fluid flow, heat transfer, and mass transfer\" (5th ed. 1996, 6th ed. 1999).  The record is of the work; no chapter or page is claimed",
             "date": "2026-11-25"
+          }
+        }
+      ]
+    },
+    "laval-nozzle": {
+      "references": [
+        {
+          "text": "Anderson, J. D. (2002). Modern Compressible Flow: With Historical Perspective, 3rd ed. McGraw-Hill. ISBN 978-0-07-242443-0.",
+          "note": "A standard text for one-dimensional isentropic flow, the area-velocity relation, the normal shock and the converging-diverging nozzle at a back pressure.  No chapter or page was read for this page: its relations are derived on the page and its numbers are checked against the closed forms of the perfect gas, not against the book.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 9780072424430 (openlibrary.org/isbn/9780072424430.json, fetched 2026-12-12, C673): title \"Modern Compressible Flow\", subtitle \"With Historical Perspective\", publisher McGraw-Hill Science/Engineering/Math, July 19, 2002, 776 pages.  The record is of the work; no chapter or page is claimed",
+            "date": "2026-12-12"
+          }
+        },
+        {
+          "text": "Shapiro, A. H. (1953). The Dynamics and Thermodynamics of Compressible Fluid Flow, Volume 1. Ronald Press (the catalogue record is of the Wiley issue, ISBN 978-0-471-06691-0).",
+          "note": "The classical treatise on one-dimensional compressible flow.  Not read for this page; named as where the subject is treated in full.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 9780471066910 (openlibrary.org/isbn/9780471066910.json, fetched 2026-12-12, C673): title \"Volume 1, The Dynamics and Thermodynamics of Compressible Fluid Flow\", publisher Wiley, May 1, 1953, 672 pages.  The record is of the work; no chapter or page is claimed",
+            "date": "2026-12-12"
+          }
+        },
+        {
+          "text": "Keenan, J. H.; Neumann, E. P.; Lustwerk, F. (1950). An Investigation of Ejector Design by Analysis and Experiment. Journal of Applied Mechanics 17(3), 299–309.",
+          "doi": "10.1115/1.4010131",
+          "note": "The origin of the one-dimensional ejector analyses with constant-pressure and constant-area mixing.  The paper was not read: the page's model is its own statement of constant-pressure mixing with three assumed efficiencies, and no number of the paper is reproduced.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1115/1.4010131 (fetched 2026-12-12, C673): title, the three authors, Journal of Applied Mechanics, volume 17, issue 3, pages 299-309 and year 1950 matched",
+            "date": "2026-12-12"
+          }
+        },
+        {
+          "text": "Huang, B. J.; Chang, J. M.; Wang, C. P.; Petrenko, V. A. (1999). A 1-D analysis of ejector performance. International Journal of Refrigeration 22(5), 354–364.",
+          "doi": "10.1016/S0140-7007(99)00004-3",
+          "note": "A one-dimensional analysis of the ejector at its critical (double-choking) mode, the regime in which the entrainment does not depend on the discharge pressure.  The paper was not read and its model is not the page's; it is named as the place where the plateau and the critical discharge pressure are analysed.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/S0140-7007(99)00004-3 (fetched 2026-12-12, C673): title, the four authors, International Journal of Refrigeration, volume 22, issue 5, pages 354-364 and year 1999 matched",
+            "date": "2026-12-12"
+          }
+        },
+        {
+          "text": "Power, R. B. (1994). Steam Jet Ejectors for the Process Industries. McGraw-Hill. ISBN 978-0-07-050618-3.",
+          "note": "The practitioner's book on specifying, operating and troubleshooting steam ejectors.  Not read for this page: the practical notes are stated from the physics of the chapter (the choked motive nozzle, the critical discharge pressure, the vapour pressure of the cooling water) and carry no number of the book.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 9780070506183 (openlibrary.org/isbn/9780070506183.json, fetched 2026-12-12, C673): title \"Steam jet ejectors for the process industries\", by-statement \"Robert B. Power.\", publisher McGraw-Hill, 1994, 498 pages.  The record is of the work; no chapter or page is claimed",
+            "date": "2026-12-12"
           }
         }
       ]
@@ -5055,6 +5212,64 @@
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1007/BFb0067703: title, container, pages, year and author matched (C641)",
             "date": "2026-12-08"
+          }
+        }
+      ]
+    },
+    "reactor-balances": {
+      "references": [
+        {
+          "text": "Levenspiel, O. (1999). Chemical Reaction Engineering, 3rd ed. Wiley. ISBN 047125424X.",
+          "note": "Chapter 5 'Ideal Reactors for a Single Reaction': the balances of the batch, mixed-flow and plug-flow reactors.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "Open Library ISBN 047125424X (3rd edition, Wiley); chapter and section titles read in ~/Choupo-Literature/levenspiel-chemical-reaction-engineering-3ed.epub (Wiley India reprint) (C259 thermodynamics-and-reaction audit) (record carried to reactor-balances, C674, 2026-12-12: the chapter title named in this note is one that record read; the text of the chapter was not re-read)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Fogler, H. S. (2016). Elements of Chemical Reaction Engineering. Pearson. ISBN 9780133887518.",
+          "note": "General textbook of reaction engineering: mole balances, conversion and reactor sizing.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 9780133887518: title, Pearson, 2016; the edition statement is not in the record and is not stated (C259 thermodynamics-and-reaction audit) (record carried to reactor-balances, C674, 2026-12-12: a catalogue record; the book was not read)",
+            "date": "2026-11-09"
+          }
+        }
+      ]
+    },
+    "thermodynamic-system": {
+      "references": [
+        {
+          "text": "Smith, J. M.; Van Ness, H. C.; Abbott, M. M. (2005). Introduction to Chemical Engineering Thermodynamics, 7th ed. McGraw-Hill. ISBN 0-07-310445-0.",
+          "note": "Textbook treatment of the first law for closed systems and for steady flow, the phase rule and the entropy balance of open systems; cited as the place to read further.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 0073104450: title, '7th ed. / J.M. Smith, H.C. Van Ness, M.M. Abbott', McGraw-Hill, 2005 (C259 thermodynamics-and-reaction audit) (record carried to thermodynamic-system, C674, 2026-12-12: catalogue record only; text not read)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Bejan, A. (2016). Advanced Engineering Thermodynamics. Wiley. ISBN 978-1-119-05209-8.",
+          "doi": "10.1002/9781119245964",
+          "note": "A graduate textbook on the balances of open systems and on entropy generation; cited as the place to read further.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/9781119245964: author, title, publisher, year and ISBN matched; text not read (record carried to thermodynamic-system, C674, 2026-12-12)",
+            "date": "2026-12-05"
+          }
+        }
+      ]
+    },
+    "thermo-experiments": {
+      "references": [
+        {
+          "text": "Smith, J. M.; Van Ness, H. C.; Abbott, M. M. (2005). Introduction to Chemical Engineering Thermodynamics, 7th ed. McGraw-Hill. ISBN 0-07-310445-0.",
+          "note": "Textbook treatment of the first and second laws for closed systems, the work of a gas against a constant external pressure and the entropy generated by an irreversible step; cited as the place to read further.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 0073104450: title, '7th ed. / J.M. Smith, H.C. Van Ness, M.M. Abbott', McGraw-Hill, 2005 (C259 thermodynamics-and-reaction audit) (record carried to thermo-experiments, C679, 2026-12-12: catalogue record only; text not read)",
+            "date": "2026-11-09"
           }
         }
       ]

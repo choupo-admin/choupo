@@ -45,8 +45,10 @@
   guides do).  `formula`, every `derivation[].eq` and every `where[].sym` carry
   LaTeX and are drawn by KaTeX; `body`, `note`, `where[].means` and
   `where[].unit` are prose and are drawn as prose; inside `body`, `note`, a
-  `leadsTo.body` and a limit's `body` a symbol may be written \\( ... \\) and is
-  drawn by KaTeX inline (C277), so prose never shows an underscore.
+  `leadsTo.body`, a limit's `body`, a `derivation[].step` and a
+  `where[].means` a symbol may be written \\( ... \\) and is drawn by KaTeX
+  inline (C277; the last two since 2026-12-12, when thirty lesson files were
+  found printing raw LaTeX there), so prose never shows an underscore.
 
   THREE DECLARATIONS INSIDE AN EQUATION, and check_lesson_symbols reads the
   same three, which is why it no longer guesses:
@@ -205,7 +207,7 @@ function glosses(where: readonly SymbolGloss[]): JSX.Element[] {
   return where.map((g) => (
     <Text key={g.sym} size="xs" c="dimmed" style={{ lineHeight: 1.6 }}>
       <Tex src={g.sym} mode="inline" />
-      {"  "}{g.means}
+      {"  "}<TexText text={g.means} />
       {g.unit ? <Text span c="dimmed"> [{g.unit}]</Text> : null}
     </Text>
   ));
@@ -239,7 +241,7 @@ export function LessonStepView(
             <Box key={i} mb={6}>
               <Text size="sm">
                 <Text span c="dimmed" ff="monospace" size="xs">{i + 1}.</Text>
-                {"  "}{d.step}
+                {"  "}<TexText text={d.step} />
               </Text>
               {d.eq && (
                 <Box mt={2} ml={16}><Tex src={d.eq} mode="display" /></Box>

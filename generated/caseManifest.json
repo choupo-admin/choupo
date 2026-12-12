@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2044,
+  "cases": 2046,
   "witnesses": 16,
   "validationOp": 6,
   "anchored": 41
@@ -26289,6 +26289,18 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/props/thermo/piston01_adiabatic_n2": {
+   "application": "choupoProps",
+   "ops": [
+    "flashSpec",
+    "propertyPoint"
+   ],
+   "thermo": {
+    "formulation": "phiPhi"
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/props/thermo/purelaws02_water_two_vapour_pressure_laws": {
    "application": "choupoProps",
    "ops": [
@@ -27590,6 +27602,23 @@
    "hasGolden": true
   },
   "tutorials/steady/distillation/column34_subcooled_reflux_limit": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn"
+   ],
+   "unitModels": [
+    "fullMESH"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/distillation/column35_glass_column": {
    "application": "choupoSolve",
    "unitTypes": [
     "distillationColumn"
@@ -35128,6 +35157,7 @@
     "tutorials/props/thermo/flashSpec03_vapour_fraction_edges",
     "tutorials/props/thermo/heavyWater01_isotope_effect",
     "tutorials/props/thermo/phaseSplit01_freeze_water_ethanol",
+    "tutorials/props/thermo/piston01_adiabatic_n2",
     "tutorials/props/thermo/purelaws02_water_two_vapour_pressure_laws",
     "tutorials/props/thermo/refEoS01_iapws95_verification",
     "tutorials/props/thermo/stability01_ethanol_water",
@@ -35244,6 +35274,7 @@
     "tutorials/steady/distillation/column32b_thermosiphon_reboiler",
     "tutorials/steady/distillation/column33_reflux_return_cmo",
     "tutorials/steady/distillation/column34_subcooled_reflux_limit",
+    "tutorials/steady/distillation/column35_glass_column",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -35946,6 +35977,7 @@
     "tutorials/steady/distillation/column32b_thermosiphon_reboiler",
     "tutorials/steady/distillation/column33_reflux_return_cmo",
     "tutorials/steady/distillation/column34_subcooled_reflux_limit",
+    "tutorials/steady/distillation/column35_glass_column",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -39134,6 +39166,7 @@
     "tutorials/steady/distillation/column32b_thermosiphon_reboiler",
     "tutorials/steady/distillation/column33_reflux_return_cmo",
     "tutorials/steady/distillation/column34_subcooled_reflux_limit",
+    "tutorials/steady/distillation/column35_glass_column",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -40477,7 +40510,8 @@
     "tutorials/props/heat/table03_trial_state_refused",
     "tutorials/props/thermo/flashSpec01_wet_steam_expansion",
     "tutorials/props/thermo/flashSpec02_window_edges",
-    "tutorials/props/thermo/flashSpec03_vapour_fraction_edges"
+    "tutorials/props/thermo/flashSpec03_vapour_fraction_edges",
+    "tutorials/props/thermo/piston01_adiabatic_n2"
    ],
    "freezingPoint": [
     "tutorials/props/electrolyte/fpd01_nacl_freezing"
@@ -40848,6 +40882,7 @@
     "tutorials/props/scan/pxy01_ethanol_water_70C",
     "tutorials/props/steam/steam02_water_transport",
     "tutorials/props/thermo/bubble01_reaction_mass_boiling_point",
+    "tutorials/props/thermo/piston01_adiabatic_n2",
     "tutorials/props/thermo/purelaws02_water_two_vapour_pressure_laws",
     "tutorials/props/thermo/standardState01_hydrogen_enthalpy_TP",
     "tutorials/props/thermo/temperature01_gas_thermometer",

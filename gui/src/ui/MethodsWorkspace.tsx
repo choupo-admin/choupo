@@ -457,6 +457,24 @@ const OptimizersTool = lazy(() =>
 const QuasiNewtonTool = lazy(() =>
   import("./methods/QuasiNewtonTool.js")
     .then((m) => ({ default: m.QuasiNewtonTool })));
+const HeatBetweenTwoStreamsTool = lazy(() =>
+  import("./methods/HeatBetweenTwoStreamsTool.js")
+    .then((m) => ({ default: m.HeatBetweenTwoStreamsTool })));
+const FlowInALineTool = lazy(() =>
+  import("./methods/FlowInALineTool.js")
+    .then((m) => ({ default: m.FlowInALineTool })));
+const ReactorBalancesTool = lazy(() =>
+  import("./methods/ReactorBalancesTool.js")
+    .then((m) => ({ default: m.ReactorBalancesTool })));
+const DryingBalanceTool = lazy(() =>
+  import("./methods/DryingBalanceTool.js")
+    .then((m) => ({ default: m.DryingBalanceTool })));
+const ThermoExperimentsTool = lazy(() =>
+  import("./methods/ThermoExperimentsTool.js")
+    .then((m) => ({ default: m.ThermoExperimentsTool })));
+const ThermodynamicSystemTool = lazy(() =>
+  import("./methods/ThermodynamicSystemTool.js")
+    .then((m) => ({ default: m.ThermodynamicSystemTool })));
 const WhichTowelTool = lazy(() =>
   import("./methods/WhichTowelTool.js")
     .then((m) => ({ default: m.WhichTowelTool })));
@@ -472,6 +490,9 @@ const FilterPressTool = lazy(() =>
 const GasLineTool = lazy(() =>
   import("./methods/GasLineTool.js")
     .then((m) => ({ default: m.GasLineTool })));
+const LavalNozzleTool = lazy(() =>
+  import("./methods/LavalNozzleTool.js")
+    .then((m) => ({ default: m.LavalNozzleTool })));
 const HowManyPhasesTool = lazy(() =>
   import("./methods/HowManyPhasesTool.js")
     .then((m) => ({ default: m.HowManyPhasesTool })));
@@ -721,11 +742,18 @@ export function MethodsWorkspace() {
               : tool === "active-set-qp" ? <ActiveSetQpTool />
               : tool === "optimizers" ? <OptimizersTool />
               : tool === "quasi-newton" ? <QuasiNewtonTool />
+              : tool === "drying-balance" ? <DryingBalanceTool />
+              : tool === "heat-between-two-streams" ? <HeatBetweenTwoStreamsTool />
+              : tool === "flow-in-a-line" ? <FlowInALineTool />
+              : tool === "reactor-balances" ? <ReactorBalancesTool />
+              : tool === "thermodynamic-system" ? <ThermodynamicSystemTool />
+              : tool === "thermo-experiments" ? <ThermoExperimentsTool />
               : tool === "which-towel-dries-first" ? <WhichTowelTool />
               : tool === "why-did-it-not-dry" ? <WhyDidItNotDryTool />
               : tool === "calculated-to-bought" ? <CalculatedToBoughtTool />
               : tool === "filter-press-cycle" ? <FilterPressTool />
               : tool === "gas-line" ? <GasLineTool />
+              : tool === "laval-nozzle" ? <LavalNozzleTool />
               : tool === "how-many-phases" ? <HowManyPhasesTool />
               : tool === "two-roots" ? <TwoRootsTool />
               : tool === "lub-scaleup" ? <LubScaleupTool />
