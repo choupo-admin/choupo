@@ -52,7 +52,7 @@ export function predictionLine(typed: number | null, actual: number | null, unit
   if (actual === null || !Number.isFinite(actual)) return null;
   const p = (x: number): string => String(Number(x.toPrecision(digits)));
   if (typed === null || !Number.isFinite(typed)) return `Engine: ${p(actual)} ${unit}.`;
-  return `You typed ${p(typed)} ${unit}; the engine gives ${p(actual)} ${unit}; the difference is ${p(actual - typed)} ${unit}.`;
+  return `Prediction ${p(typed)} ${unit}; the engine gives ${p(actual)} ${unit}; the difference is ${p(actual - typed)} ${unit}.`;
 }
 
 /** One question, one number field, one button.  `actual` is what the page reveals. */
@@ -69,7 +69,7 @@ export function PredictField({ id, question, unit, actual, digits = 4 }: {
       <Group gap="xs" align="flex-end" wrap="wrap">
         <NumberInput size="xs" w={140} value={typed} onChange={setTyped} decimalScale={2} hideControls
           rightSection={<Text size="xs" c="dimmed" pr={4}>{unit}</Text>} rightSectionWidth={36}
-          aria-label={`Your prediction, ${unit}`} data-predict-input="" />
+          aria-label={`Prediction, ${unit}`} data-predict-input="" />
         <Button size="xs" variant="default" onClick={() => setShown(true)} data-predict-show="">
           Show the engine's value
         </Button>

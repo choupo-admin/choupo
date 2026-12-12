@@ -222,7 +222,7 @@ describe("(c) the golden rows of the witness hold the identities of the page", (
 describe("(d) the predict field", () => {
   it("prints both numbers and their difference, and only that", () => {
     const l = predictionLine(578, 1030.17, "K")!;
-    expect(l).toContain("You typed 578 K");
+    expect(l).toContain("Prediction 578 K");
     expect(l).toContain("the engine gives 1030 K");
     expect(l).toContain("the difference is 452.2 K");
     expect(l).not.toMatch(/correct|wrong|well done|score|close|right/i);
