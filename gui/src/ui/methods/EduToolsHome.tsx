@@ -28,51 +28,278 @@ License
 
 /*---------------------------------------------------------------------------*\
   EduToolsHome -- what the EduTools workspace shows when no tool is open
-  (DEV.md 4c C251).
+  (DEV.md 4c C251; C674 S2, 2026-12-12: the home is the curricular tree).
 
-  Reshaped 2026-11-09 (Vítor: the guided sequences "não fazem sentido nenhum";
-  "tudo por secções e com o Find logo muito destacado em cima").  Top to
-  bottom: title and one sentence, a WIDE search field (focused on arrival), a
-  count line, a grid of section tiles (C374), then every live tool by
-  section (METHOD_DISCIPLINES order).  Typing filters the page live with the
-  SAME index and matcher as the Find dialog (eduToolsIndex.ts); a tool matched
-  only inside a lesson shows that chapter as its reason.  No sequence is
-  offered here (the registry keeps its path data for `&path=` links).  HOME_START
-  is null (C535 D1 slice A): no door, no "Start from the beginning".
+  The ARRANGEMENT is the tree (curriculumTree.ts, the one home), one level at
+  a time: the INDEX shows the branches of the synthesis in order (a card each:
+  number and title, its line, the count of chapters, the families inside),
+  "How Choupo works" beside them and the reference shelf last; opening a
+  branch shows a NODE: the breadcrumb, its title and line, then its children
+  -- a family (title, intro, its chapters in teaching order, the entry chapter
+  first and WITHOUT a "Start:" door: C535 D1 stands, HOME_START is null), a
+  single chapter, or a node to open.  Each chapter card carries its level.
+  A node with one published chapter shows that chapter under its parent (no
+  family card); a node with one published child node and no chapter of its own
+  is skipped in navigation.
 
-  Every live page is ONE card, in its own discipline's section; a page that
-  belongs to a family carries the line "Part of <family>" that opens the
-  family's first chapter.  Every count (tiles, headings, the N tools line)
-  counts pages.
+  SEARCH is the main access and stays what it was (the Find's own index and
+  matcher, filtering as you type): typing replaces the page by the hits,
+  grouped by the node that holds them with the path printed once above each
+  group, best-first.  The discipline (an older cut of the same chapters) no
+  longer arranges anything; it is a FILTER of the search, offered only while
+  a query is typed.
 \*---------------------------------------------------------------------------*/
 
-import { Box, SimpleGrid, Stack, Text, TextInput, UnstyledButton } from "@mantine/core";
+import { Box, Select, SimpleGrid, Stack, Text, TextInput, UnstyledButton } from "@mantine/core";
 import { IconSearch } from "@tabler/icons-react";
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { useCoarsePointer } from "./methodsChrome.js";
 import { accentCss } from "./sectionAccents.js";
 import { groupHits, rankByScore, type HomeMatch } from "./homeFilter.js";
+import { isChapterRef, isTreeNode, type ChapterRef, type TreeNode } from "./curriculumTree.js";
 import {
   METHOD_DISCIPLINES, METHOD_LEVEL_LABEL, METHOD_TOOLS, type MethodDiscipline, type MethodToolId,
-  familyOf, openMethodToolAt, openToolFromHome,
+  goToEduToolsNode, openMethodToolAt, openToolFromHome, treeIndex, useEduToolsHomeNode,
 } from "./registry.js";
 
 type IndexModule = typeof import("./eduToolsIndex.js");
 
-/** One tile per section that has live tools, with the number of tools that
- *  survive the filter (the matches under a query, all of them otherwise). */
-export function homeTiles(
-  live: readonly { id: string; discipline: string }[],
-  kept: (id: string) => boolean,
-): { d: MethodDiscipline; n: number }[] {
-  return METHOD_DISCIPLINES
-    .filter((d) => live.some((m) => m.discipline === d))
-    .map((d) => ({ d, n: live.filter((m) => m.discipline === d && kept(m.id)).length }));
+/** One card of a node's view: exactly one level below the node (the two
+ *  compression rules aside). */
+export type NodeItem =
+  | { kind: "chapter"; chapter: ChapterRef; under?: string }
+  | { kind: "family"; node: TreeNode; chapters: ChapterRef[] }
+  | { kind: "node"; node: TreeNode; count: number; titles: string[] };
+
+export interface NodeView { node: TreeNode; path: TreeNode[]; items: NodeItem[] }
+
+/** Where opening a node really goes: a node with one published child node and
+ *  no chapter of its own is skipped (Operations with solids shows the filter
+ *  press's node's content). */
+export function descend(node: TreeNode): TreeNode {
+  const ix = treeIndex();
+  let n = node;
+  for (;;) {
+    const kids = n.children.filter((c): c is TreeNode => isTreeNode(c) && ix.published(c));
+    const own = n.children.some((c) => isChapterRef(c) && ix.homeOf.get(c.tool) === n);
+    if (kids.length === 1 && !own) n = kids[0]!; else return n;
+  }
 }
 
-export function EduToolsHome(): JSX.Element {
+/** Published children titles of a node (plain text on an index card). */
+const publishedKids = (node: TreeNode): TreeNode[] =>
+  node.children.filter((c): c is TreeNode => isTreeNode(c) && treeIndex().published(c));
+
+/** The pure function the page draws from: the path (root excluded) and the
+ *  children of the node, one level, after compression.  Null for an unknown
+ *  or unpublished id. */
+export function nodeView(id: string): NodeView | null {
+  const ix = treeIndex();
+  const rec = ix.byId.get(id);
+  if (!rec || !ix.published(rec.node)) return null;
+  const items: NodeItem[] = [];
+  for (const c of rec.node.children) {
+    if (isChapterRef(c)) {
+      if (ix.homeOf.get(c.tool) === rec.node) items.push({ kind: "chapter", chapter: c });
+    } else if (isTreeNode(c) && ix.published(c)) {
+      const chs = ix.chaptersUnder(c);
+      if (ix.families.some((f) => f.id === c.id)) items.push({ kind: "family", node: c, chapters: chs });
+      else if (chs.length === 1) items.push({ kind: "chapter", chapter: chs[0]!, under: c.title });
+      else items.push({ kind: "node", node: c, count: chs.length, titles: publishedKids(c).map((k) => k.title) });
+    }
+  }
+  return { node: rec.node, path: rec.path.slice(1), items };
+}
+
+/** The branches of the index: the root's published children, the aside and
+ *  the shelf apart. */
+export function indexBranches(): { branches: TreeNode[]; aside: TreeNode | null; shelf: TreeNode | null } {
+  const kids = publishedKids(treeIndex().nodes[0]!.node);
+  return {
+    branches: kids.filter((k) => !k.lookup && k.id !== "how-choupo-works"),
+    aside: kids.find((k) => k.id === "how-choupo-works") ?? null,
+    shelf: kids.find((k) => k.lookup) ?? null,
+  };
+}
+
+const TOOL = new Map(METHOD_TOOLS.map((m) => [m.id as string, m]));
+const accentOf = (path: TreeNode[]): MethodDiscipline | undefined => path.find((n) => n.accent)?.accent;
+
+function ChapterCard({ chapter, number, under, match, coarse }: {
+  chapter: ChapterRef; number?: number; under?: string; match: HomeMatch; coarse: boolean;
+}): JSX.Element | null {
+  const m = TOOL.get(chapter.tool);
+  if (!m) return null;
+  const ch = match.chapter.get(m.id as MethodToolId);
+  return (
+    <Box data-method-home-tool={m.id} className="choupo-edu-card" style={{ borderRadius: 4, minWidth: 0 }}>
+      <UnstyledButton onClick={() => openToolFromHome(m.id as MethodToolId)}
+        style={{ display: "block", width: "100%", textAlign: "left", padding: coarse ? "10px 12px" : "6px 10px" }}>
+        {under && <Text size="xs" c="dimmed">{under}</Text>}
+        <Box style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
+          <Text size="sm" fw={600} style={{ flex: 1, minWidth: 0 }}>
+            {number !== undefined && <Text span c="dimmed" fw={400} data-method-home-number="">{number}. </Text>}
+            {m.label}
+          </Text>
+          {/* The registry's level (C548), the same field the site's catalogue
+              labels and filters by: seen on every card. */}
+          <Text span c="dimmed" fw={600} tt="uppercase" data-method-home-level={m.level}
+            style={{ flex: "none", fontSize: 10, letterSpacing: "0.04em" }}>
+            {METHOD_LEVEL_LABEL[m.level]}
+          </Text>
+        </Box>
+        <Text size="xs" c="dimmed">{m.blurb}</Text>
+      </UnstyledButton>
+      {ch && (
+        <UnstyledButton data-method-home-chapter={m.id}
+          onClick={() => openMethodToolAt(m.id as MethodToolId, ch.key)}
+          style={{ display: "block", width: "100%", textAlign: "left", padding: coarse ? "4px 12px 10px" : "0 10px 6px" }}>
+          <Text size="xs">→ {ch.title}</Text>
+        </UnstyledButton>
+      )}
+    </Box>
+  );
+}
+
+const GRID = { base: 1, sm: 2, lg: 3 } as const;
+
+function Breadcrumb({ path }: { path: TreeNode[] }): JSX.Element {
+  return (
+    <nav aria-label="position in the EduTools tree" data-method-breadcrumb=""
+      style={{ display: "flex", flexWrap: "nowrap", alignItems: "baseline", gap: 6, overflowX: "auto",
+        whiteSpace: "nowrap", maxWidth: "100%" }}>
+      <UnstyledButton data-method-crumb="" onClick={() => goToEduToolsNode(null)}>
+        <Text size="sm" td="underline">EduTools</Text>
+      </UnstyledButton>
+      {path.map((n, i) => (
+        <Fragment key={n.id}>
+          <Text size="sm" c="dimmed" aria-hidden>&gt;</Text>
+          {i < path.length - 1
+            ? (
+              <UnstyledButton data-method-crumb={n.id} onClick={() => goToEduToolsNode(n.id)}>
+                <Text size="sm" td="underline">{n.title}</Text>
+              </UnstyledButton>
+            )
+            : <Text size="sm" fw={600} data-method-crumb-here={n.id}>{n.title}</Text>}
+        </Fragment>
+      ))}
+    </nav>
+  );
+}
+
+function NodePage({ view, coarse }: { view: NodeView; coarse: boolean }): JSX.Element {
+  const none: HomeMatch = useMemo(() => groupHits([], ""), []);
+  const { node, path, items } = view;
+  const accent = accentOf(path);
+  // A node that IS a family is read in teaching order: its chapters are numbered.
+  const ordered = treeIndex().families.some((f) => f.id === node.id);
+  let k = 0;
+  return (
+    <Stack gap="md" data-method-node={node.id}
+      style={{ "--sec": accent ? accentCss(accent) : undefined } as CSSProperties}>
+      <Breadcrumb path={path} />
+      <Box>
+        <Text fw={600} size="lg" className="choupo-edu-heading">{node.title}</Text>
+        {node.line && <Text size="sm" c="dimmed">{node.line}</Text>}
+      </Box>
+      {items.map((it) => {
+        if (it.kind === "chapter")
+          return (
+            <SimpleGrid key={it.chapter.tool} cols={GRID} spacing="xs">
+              <ChapterCard chapter={it.chapter} under={it.under} number={ordered ? ++k : undefined}
+                match={none} coarse={coarse} />
+            </SimpleGrid>
+          );
+        if (it.kind === "family")
+          return (
+            <Box key={it.node.id} component="section" data-method-family={it.node.id}>
+              <Text fw={600} size="md">{it.node.title}</Text>
+              {it.node.intro && <Text size="sm" c="dimmed" mb={8}>{it.node.intro}</Text>}
+              <SimpleGrid cols={GRID} spacing="xs">
+                {it.chapters.map((c, i) => (
+                  <ChapterCard key={c.tool} chapter={c} number={i + 1} match={none} coarse={coarse} />
+                ))}
+              </SimpleGrid>
+            </Box>
+          );
+        const target = descend(it.node);
+        return (
+          <Box key={it.node.id} className="choupo-edu-card" data-method-subnode={it.node.id}
+            style={{ borderRadius: 4, minWidth: 0 }}>
+            <UnstyledButton onClick={() => goToEduToolsNode(target.id)}
+              style={{ display: "block", width: "100%", textAlign: "left", padding: coarse ? "10px 12px" : "8px 10px" }}>
+              <Text size="sm" fw={600}>{it.node.title}</Text>
+              {it.node.line && <Text size="xs" c="dimmed">{it.node.line}</Text>}
+              <Text size="xs" c="dimmed">
+                {it.count} chapters{it.titles.length > 0 ? `: ${it.titles.join(", ")}` : ""}
+              </Text>
+            </UnstyledButton>
+          </Box>
+        );
+      })}
+    </Stack>
+  );
+}
+
+function BranchCard({ node, coarse }: { node: TreeNode; coarse: boolean }): JSX.Element {
+  const n = treeIndex().chaptersUnder(node).length;
+  const kids = publishedKids(node).map((k) => k.title);
+  return (
+    <Box className="choupo-edu-card" data-method-branch={node.id}
+      style={{ borderRadius: 4, minWidth: 0, "--sec": node.accent ? accentCss(node.accent) : undefined } as CSSProperties}>
+      <UnstyledButton onClick={() => goToEduToolsNode(descend(node).id)}
+        style={{ display: "block", width: "100%", textAlign: "left", padding: coarse ? "12px 14px" : "10px 12px" }}>
+        <Text size="sm" fw={600}>{node.title}</Text>
+        {node.line && <Text size="xs" c="dimmed">{node.line}</Text>}
+        <Text size="xs" mt={4} data-method-branch-count="">{n} chapter{n === 1 ? "" : "s"}</Text>
+        {kids.length > 0 && <Text size="xs" c="dimmed">{kids.join(", ")}</Text>}
+      </UnstyledButton>
+    </Box>
+  );
+}
+
+function Index({ coarse }: { coarse: boolean }): JSX.Element {
+  const { branches, aside, shelf } = indexBranches();
+  const none: HomeMatch = useMemo(() => groupHits([], ""), []);
+  return (
+    <Stack gap="md" data-method-index="">
+      <SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }} spacing="xs" data-method-branches="">
+        {branches.map((b) => <BranchCard key={b.id} node={b} coarse={coarse} />)}
+      </SimpleGrid>
+      {aside && (
+        <Box component="section" data-method-aside={aside.id}>
+          <Text fw={600} size="md">{aside.title}</Text>
+          {aside.line && <Text size="sm" c="dimmed" mb={8}>{aside.line}</Text>}
+          <SimpleGrid cols={GRID} spacing="xs">
+            {treeIndex().chaptersUnder(aside).map((c) => (
+              <ChapterCard key={c.tool} chapter={c} match={none} coarse={coarse} />
+            ))}
+          </SimpleGrid>
+        </Box>
+      )}
+      {shelf && (
+        <Box component="section" data-method-shelf={shelf.id}>
+          <Text fw={600} size="md">{shelf.title}</Text>
+          {shelf.line && <Text size="sm" c="dimmed" mb={8}>{shelf.line}</Text>}
+          {/* Look-up only: no teaching order, so no numbers and no chapter bar. */}
+          <SimpleGrid cols={GRID} spacing="xs">
+            {treeIndex().chaptersUnder(shelf).map((c) => (
+              <ChapterCard key={c.tool} chapter={c} match={none} coarse={coarse} />
+            ))}
+          </SimpleGrid>
+        </Box>
+      )}
+    </Stack>
+  );
+}
+
+export interface EduToolsHomeProps { initialNode?: string | null }
+export function EduToolsHome({ initialNode }: EduToolsHomeProps): JSX.Element {
   const coarse = useCoarsePointer();
+  const stored = useEduToolsHomeNode();
+  const nodeId = initialNode !== undefined ? initialNode : stored;
   const [query, setQuery] = useState("");
+  const [section, setSection] = useState<string | null>(null);
   const [mod, setMod] = useState<IndexModule | null>(null);
   const field = useRef<HTMLInputElement>(null);
 
@@ -95,25 +322,33 @@ export function EduToolsHome(): JSX.Element {
 
   const live = METHOD_TOOLS.filter((m) => m.status === "live");
   const searching = query.trim() !== "";
-  // Until the index has loaded, a typed query cannot filter: show everything.
+  // Until the index has loaded, a typed query cannot filter.
   const filtering = searching && mod !== null;
-  const keptTool = (id: string) =>
-    !filtering || (match.tools !== null && match.tools.has(id as never));
-  const nKept = live.filter((m) => keptTool(m.id)).length;
-  const byScore = (m: { id: string }) => match.score.get(m.id as MethodToolId) ?? 0;
-  const sections = METHOD_DISCIPLINES.map((d, i) => {
-    const tools = live.filter((m) => m.discipline === d && keptTool(m.id));
-    return { d, i, tools: rankByScore(tools, (m) => m.id as MethodToolId, match.score),
-      best: Math.max(0, ...tools.map(byScore)) };
-  }).filter((s) => s.tools.length > 0)
-    .sort((x, y) => (filtering ? y.best - x.best : 0) || x.i - y.i);
-  // One tile per section that has live tools; under a query its count is the
-  // number of MATCHES and a section with none is dimmed (its shelf is hidden).
-  const tiles = homeTiles(live, keptTool);
+  const keptTool = (m: { id: string; discipline: string }) =>
+    (!filtering || (match.tools !== null && match.tools.has(m.id as never)))
+    && (!searching || section === null || m.discipline === section);
+  const kept = live.filter(keptTool);
+  const groups = useMemo(() => {
+    if (!filtering) return [];
+    const ix = treeIndex();
+    const by = new Map<string, typeof kept>();
+    for (const m of kept) {
+      const h = ix.homeOf.get(m.id)?.id ?? "";
+      by.set(h, [...(by.get(h) ?? []), m]);
+    }
+    return [...by.entries()].map(([h, tools]) => {
+      const ranked = rankByScore(tools, (m) => m.id as MethodToolId, match.score);
+      const best = Math.max(0, ...tools.map((m) => match.score.get(m.id as MethodToolId) ?? 0));
+      return { h, ranked, best, path: (ix.byId.get(h)?.path ?? []).slice(1) };
+    }).sort((a, b) => b.best - a.best);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filtering, match, section, query]);
+
+  const view = !searching && nodeId ? nodeView(nodeId) : null;
 
   return (
     <Box data-method-home="" style={{ flex: 1, minHeight: 0, minWidth: 0,
-      overflowY: "auto", padding: "12px 16px 24px" }}>
+      overflowY: "auto", overflowX: "hidden", padding: "12px 16px 24px" }}>
       <Stack gap="md" maw={1200} mx="auto">
         <Box>
           <Text fw={600} size="lg">EduTools</Text>
@@ -130,89 +365,41 @@ export function EduToolsHome(): JSX.Element {
           aria-label="find in EduTools: every tool and chapter"
           leftSection={<IconSearch size={18} />} />
 
-        <Text size="xs" c="dimmed" aria-live="polite" data-method-home-count="">
-          {filtering ? `${nKept} of ${live.length} tools`
-            : searching ? "Reading the lessons…" : `${live.length} tools`}
-        </Text>
+        <Box style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12 }}>
+          <Text size="xs" c="dimmed" aria-live="polite" data-method-home-count="">
+            {filtering ? `${kept.length} of ${live.length} chapters`
+              : searching ? "Reading the lessons…" : `${live.length} chapters`}
+          </Text>
+          {/* The discipline no longer arranges the page; it narrows a search. */}
+          {searching && (
+            <Select data-method-home-discipline="" size="xs" clearable aria-label="narrow the search to one discipline"
+              placeholder="Any discipline" data={[...METHOD_DISCIPLINES]} value={section}
+              onChange={setSection} comboboxProps={{ withinPortal: true }} style={{ minWidth: 0, flex: "0 1 260px" }} />
+          )}
+        </Box>
 
-        <SimpleGrid cols={{ base: 2, md: 3, lg: 4 }} spacing="xs"
-          data-method-home-tiles="" role="navigation" aria-label="EduTools sections">
-          {tiles.map((t) => {
-            const on = t.n > 0;
-            return (
-              <UnstyledButton key={t.d} component="a" className="choupo-edu-tile"
-                data-method-tile={t.d} data-dim={on ? undefined : ""}
-                aria-disabled={on ? undefined : true}
-                tabIndex={on ? 0 : -1}
-                href={`#method-section-${encodeURIComponent(t.d)}`}
-                style={{ "--sec": accentCss(t.d) } as CSSProperties}
-                onClick={(e) => {
-                  e.preventDefault();
-                  if (on) document.getElementById(`method-section-${t.d}`)
-                    ?.scrollIntoView?.({ block: "start" });
-                }}>
-                <Text size="sm" fw={600} style={{ minWidth: 0 }}>{t.d}</Text>
-                <Text size="sm" data-method-tile-count="" style={{ flex: "none" }}>{t.n}</Text>
-              </UnstyledButton>
-            );
-          })}
-        </SimpleGrid>
-
-        {filtering && nKept === 0 && (
+        {filtering && kept.length === 0 && (
           <Text size="sm">Nothing matches every word. Try fewer words, or a method, a model or a quantity.</Text>
         )}
 
-        <Stack gap="md" data-method-home-shelves="">
-          {sections.map((s) => (
-            <Box key={s.d} component="section" id={`method-section-${s.d}`} data-method-shelf={s.d}
-              style={{ marginTop: 14, "--sec": accentCss(s.d) } as CSSProperties}>
-              <Text size="lg" fw={600} mb={8} className="choupo-edu-heading">
-                {s.d} <Text span size="sm" c="dimmed" fw={400}>({s.tools.length})</Text>
-              </Text>
-              <SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }} spacing="xs">
-                {s.tools.map((m) => {
-                  const ch = match.chapter.get(m.id);
-                  const fam = familyOf(m.id as MethodToolId);
-                  return (
-                    <Box key={m.id} data-method-home-tool={m.id} className="choupo-edu-card"
-                      style={{ borderRadius: 4, minWidth: 0 }}>
-                      <UnstyledButton onClick={() => openToolFromHome(m.id)}
-                        style={{ display: "block", width: "100%", textAlign: "left",
-                          padding: coarse ? "10px 12px" : "6px 10px" }}>
-                        <Box style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
-                          <Text size="sm" fw={600} style={{ flex: 1, minWidth: 0 }}>{m.label}</Text>
-                          {/* The registry's level (C548), the same field the
-                              site's catalogue labels and filters by. */}
-                          <Text span c="dimmed" fw={600} tt="uppercase" data-method-home-level={m.level}
-                            style={{ flex: "none", fontSize: 10, letterSpacing: "0.04em" }}>
-                            {METHOD_LEVEL_LABEL[m.level]}
-                          </Text>
-                        </Box>
-                        <Text size="xs" c="dimmed">{m.blurb}</Text>
-                      </UnstyledButton>
-                      {fam && (
-                        <UnstyledButton data-method-home-family-of={fam.id}
-                          onClick={() => openToolFromHome(fam.steps[0]!.tool)}
-                          style={{ display: "block", width: "100%", textAlign: "left",
-                            padding: coarse ? "4px 12px 6px" : "0 10px 4px" }}>
-                          <Text size="xs" c="dimmed">Part of <Text span td="underline">{fam.title}</Text></Text>
-                        </UnstyledButton>
-                      )}
-                      {ch && (
-                        <UnstyledButton data-method-home-chapter={m.id}
-                          onClick={() => openMethodToolAt(m.id, ch.key)}
-                          style={{ display: "block", width: "100%", textAlign: "left",
-                            padding: coarse ? "4px 12px 10px" : "0 10px 6px" }}>
-                          <Text size="xs">→ {ch.title}</Text>
-                        </UnstyledButton>
-                      )}
-                    </Box>
-                  );
-                })}
-              </SimpleGrid>
-            </Box>
-          ))}
-        </Stack>
+        {filtering ? (
+          <Stack gap="md" data-method-home-results="">
+            {groups.map((g) => (
+              <Box key={g.h} component="section" data-method-result-group={g.h}
+                style={{ "--sec": accentOf(g.path) ? accentCss(accentOf(g.path)!) : undefined } as CSSProperties}>
+                <Text size="sm" fw={600} mb={6} className="choupo-edu-heading" data-method-result-path="">
+                  {g.path.map((n) => n.title).join(" > ")}
+                </Text>
+                <SimpleGrid cols={GRID} spacing="xs">
+                  {g.ranked.map((m) => (
+                    <ChapterCard key={m.id} chapter={{ tool: m.id as MethodToolId, label: m.label, why: "" }}
+                      match={match} coarse={coarse} />
+                  ))}
+                </SimpleGrid>
+              </Box>
+            ))}
+          </Stack>
+        ) : view ? <NodePage view={view} coarse={coarse} /> : <Index coarse={coarse} />}
       </Stack>
     </Box>
   );
