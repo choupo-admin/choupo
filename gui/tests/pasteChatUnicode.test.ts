@@ -57,6 +57,13 @@ describe("pasted chat text", () => {
     expect(a.files[0]!.content).toContain("equilibrium");
     expect(a.files[1]!.content).toContain("```text");
   });
+  it("splits file markers a chat window put on one line", () => {
+    const answer = "=== FILE: DESIGN.md === # Goal === END FILE === === FILE: system/controlDict === application choupoSolve; === END FILE === === FILE: 0/feed === T 298.15 K; === END FILE ===";
+    const a = parseAiAnswer(answer);
+    expect(a.refusal).toBeNull();
+    expect(a.files.map((f) => f.path)).toEqual(["DESIGN.md", "system/controlDict", "0/feed"]);
+    expect(a.files[1]!.content.trim()).toBe("application choupoSolve;");
+  });
   it("names an unreadable character by its code point", () => {
     expect(() => { const t = new Tokenizer("a \u00A0b;", "x"); for (let i = 0; i < 5; i++) t.next(); }).toThrow(/U\+00A0/);
   });
