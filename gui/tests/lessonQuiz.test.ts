@@ -875,7 +875,7 @@ describe("the quiz coverage (C158)", () => {
     //  `drying-balance` ends with OPEN problems on new states, the worked solution apart from the
     //  statement, and no multiple choice.  tests/dryingBalance.test.ts holds that they are drawn
     //  and that their numbers close; a tool is added here only with a test that does the same.
-    const WORKED_PROBLEMS: readonly MethodToolId[] = ["drying-balance", "laval-nozzle"];
+    const WORKED_PROBLEMS: readonly MethodToolId[] = ["drying-balance", "laval-nozzle", "flow-in-a-line"];
     const missing = live.filter((t) => QUIZZES[t.id] === undefined && !WORKED_PROBLEMS.includes(t.id)).map((t) => t.id);
     expect(missing, `live tool(s) with no quiz: ${missing.join(", ")}`).toEqual([]);
   });

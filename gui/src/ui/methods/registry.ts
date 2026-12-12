@@ -92,6 +92,7 @@ export type MethodToolId =
   | "filter-press-cycle"
   | "gas-line"
   | "laval-nozzle"
+  | "flow-in-a-line"
   | "how-many-phases"
   | "two-roots";
 
@@ -418,9 +419,11 @@ export const METHOD_FAMILIES: readonly MethodPath[] = [
     //  characteristic and the authority has been read (its lesson cites none).
     id: "pressure-and-flow",
     title: "Pressure and flow",
-    intro: "The pump in its system, compressible flow in a gas line, the nozzle and the steam ejector, the control valve in its line, the letdown of a large pressure, the compression of a gas and the selection of a compressor.",
+    intro: "The mechanical-energy balance of a fluid between two points of a line and its friction loss; then the pump in its system, compressible flow in a gas line, the nozzle and the steam ejector, the control valve in its line, the letdown of a large pressure, the compression of a gas and the selection of a compressor.",
     // A handbook's order (C535 rollout, 2026-12-06): liquid flow, gas flow, the valve in the line, the letdown, then the machines.
+    // C668 (2026-12-12): the family's DOOR is the line itself (the balance, the friction loss, gravity flow), before any machine.
     steps: [
+      { tool: "flow-in-a-line", label: "Line", why: "Mechanical-energy balance between two points of a line, friction factor, fittings, and gravity flow between two reservoirs." },
       { tool: "pump-system", label: "Pump", why: "System curve, pump characteristic, operating point, NPSH, and control by throttling or speed." },
       { tool: "gas-line", label: "Gas line", why: "Pressure drop of a gas line when the density changes along it, and the choking limit." },
       { tool: "laval-nozzle", label: "Nozzle and ejector", why: "The area-velocity relation, the Laval nozzle at a back pressure, and the steam ejector of a vacuum column." },
@@ -2372,6 +2375,20 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  The engine has no nozzle unit and no ejector: it supplies the ideal-gas heat
   //  capacity of the gas (a live propertyScan1D, a recorded propertyPoint as fallback),
   //  and every flow relation is the page's arithmetic (lavalNozzle.ts).
+  //  C668 (2026-12-12): the DOOR of Pressure and flow.  The family opened on the centrifugal pump
+  //  (a machine and a graphical intersection); this chapter starts at the line: the
+  //  mechanical-energy balance between two sections, Darcy-Weisbach, the friction factor the
+  //  engine's pipe evaluates, fittings, gravity flow between two reservoirs, and the later
+  //  chapters as particular cases.  Its worked example is a live run of
+  //  steady/hydraulics/pipe01_water_line; the gravity flow and the problems are the page's.
+  {
+    id: "flow-in-a-line", level: "core", blurb: "Mechanical-energy balance of a line, friction factor, fittings, gravity flow.",
+    label: "Flow of a fluid in a line",
+    discipline: "Hydraulics & control", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "The mechanical-energy balance of a fluid between two sections of a line (pressure, elevation, velocity, friction loss, shaft work), for a liquid and for a gas; the Darcy-Weisbach friction loss, the Reynolds number, the laminar friction factor 64/Re and the Churchill expression the engine's pipe evaluates, with the transition band between Reynolds numbers of 2300 and 4000; fittings and valves as loss coefficients; the flow between two open reservoirs by gravity, found by iteration; the pump, the gas line, the nozzle, the valve, the letdown and the compressor as particular cases of the balance; a shipped water line run by the engine with the balance closed term by term; three open problems (laminar, turbulent, a line that requires a pump) with worked solutions.",
+    theory: "sec:flow-in-a-line",
+  },
   {
     id: "laval-nozzle", level: "core", blurb: "Area-velocity relation, the Laval nozzle at a back pressure, the steam ejector.",
     label: "Compressible flow in a nozzle and the steam ejector",

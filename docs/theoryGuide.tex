@@ -35361,6 +35361,71 @@ Churchill} for \code{Haaland} / \code{Colebrook} and watch $f$ barely
 move).
 \end{tutoriallink}
 
+\subsection{Flow of a fluid in a line: the balance before any machine}\label{sec:flow-in-a-line}
+The EduTool \emph{Flow of a fluid in a line} is the first chapter of the family Pressure and flow (C668).  It starts at the line and
+not at a pump: the mechanical-energy balance of a fluid between two sections, the friction loss of the pipe and of its fittings, and the
+flow that gravity alone produces between two reservoirs.  The pump, the gas line, the nozzle, the valve, the letdown and the compressor
+are then particular cases of the balance.  Symbols: $P$ absolute pressure (Pa), $\rho$ density (kg\,m$^{-3}$), $g$ the acceleration of
+gravity (9.80665\,m\,s$^{-2}$), $z$ elevation above a datum (m), $v$ mean velocity (m\,s$^{-1}$), $e_f$ friction loss (J\,kg$^{-1}$),
+$w_s$ shaft work done on the fluid (J\,kg$^{-1}$), $\dot m$ mass flow (kg\,s$^{-1}$), $A$ flow area (m$^2$), $D$ internal diameter (m),
+$L$ length (m), $\varepsilon$ wall roughness (m), $\mu$ viscosity (Pa\,s), $f$ the Darcy friction factor, $K$ the loss coefficient of a
+fitting, $H$ the difference of level between two free surfaces (m).
+
+\paragraph{Equations as on the page.}  Between section~1 (upstream) and section~2 (downstream) of a line in steady flow, per unit mass:
+\begin{equation}
+  \int_{1}^{2}\frac{\mathrm{d}P}{\rho} + g\,(z_2-z_1) + \frac{v_2^2-v_1^2}{2} + e_f = w_s,
+  \qquad \dot m = \rho_1 v_1 A_1 = \rho_2 v_2 A_2 .
+\end{equation}
+The friction loss $e_f$ is never negative; $w_s$ is positive for a pump, a fan or a compressor, negative for a turbine and zero in a
+line without a machine.  For a liquid of constant density,
+\begin{equation}
+  P_1 - P_2 = \rho\,g\,(z_2-z_1) + \rho\,\frac{v_2^2-v_1^2}{2} + \rho\,e_f - \rho\,w_s ,
+\end{equation}
+and each term divided by $\rho g$ is a head in metres of the flowing fluid.  The friction loss of a pipe of constant diameter with
+fittings is the Darcy--Weisbach term and the sum of the loss coefficients,
+\begin{equation}
+  e_f = \Bigl(f\,\frac{L}{D} + \sum K\Bigr)\frac{v^2}{2}, \qquad \mathrm{Re} = \frac{\rho\,v\,D}{\mu},
+\end{equation}
+with $f = 64/\mathrm{Re}$ in laminar flow (from the Hagen--Poiseuille relation $\Delta P_f = 32\,\mu L v/D^2$) and, as the default of
+the engine's pipe, the Churchill expression for every Reynolds number,
+\begin{equation}
+  f = 8\Bigl[\Bigl(\frac{8}{\mathrm{Re}}\Bigr)^{12} + \frac{1}{(A+B)^{3/2}}\Bigr]^{1/12},\quad
+  A = \Bigl[-2.457\,\ln\Bigl(\Bigl(\frac{7}{\mathrm{Re}}\Bigr)^{0.9} + 0.27\,\frac{\varepsilon}{D}\Bigr)\Bigr]^{16},\quad
+  B = \Bigl(\frac{37530}{\mathrm{Re}}\Bigr)^{16}.
+\end{equation}
+The Colebrook--White equation, $1/\sqrt{f} = -2\log_{10}\bigl(\varepsilon/(3.7D) + 2.51/(\mathrm{Re}\sqrt{f})\bigr)$, is stated
+beside it.  Between two reservoirs open to the atmosphere, with $P_1=P_2$, $v_1=v_2=0$ and $w_s=0$, the balance is $gH = e_f$ and
+\begin{equation}
+  v = \sqrt{\frac{2\,g\,H}{f\,L/D + \sum K}},
+\end{equation}
+solved by successive substitution on $f$; in laminar flow with negligible fittings $v = \rho g H D^2/(32\,\mu L)$.  The work a line
+requires of a pump is $w_s = g(z_2-z_1) + (P_2-P_1)/\rho + e_f$, the system curve of Section~\ref{sec:pump-selection}.
+
+\paragraph{As implemented.}  The pipe unit evaluates the liquid balance in \code{src/unitOperations/hydraulics/Pipe.cpp}: the velocity
+head $\rho v^2/2$, the friction term $f\,(L/D)$ times it, the fittings term $\sum K$ times it, and the elevation term $\rho g\,\Delta z$;
+the regime limits are Reynolds numbers of 2300 and 4000, and a pipe between them is announced.  The friction-factor family (laminar law,
+Blasius, Colebrook, Haaland, Churchill) is \code{src/unitOperations/hydraulics/friction/FrictionFactorCorrelation.cpp}; the default is
+Churchill.  The outlet temperature is set equal to the inlet temperature.
+
+\paragraph{What the page reads from the engine.}  The worked example is a live run of
+\file{tutorials/steady/hydraulics/pipe01\_water\_line} as shipped.  The page reads the kpis \code{P\_in}, \code{P\_out}, \code{deltaP},
+\code{dP\_friction}, \code{dP\_fittings}, \code{dP\_elevation}, \code{density}, \code{viscosity}, \code{velocity}, \code{reynolds},
+\code{frictionFactor}, \code{regime} and \code{head\_loss\_m} of the unit \code{P1} and the temperatures and enthalpy flows of its two
+streams.  The page's own arithmetic on them is the mass flow $\rho v \pi D^2/4$, the Reynolds number and the Churchill factor recomputed,
+each term in J\,kg$^{-1}$ and in metres, and the closure of the pressure term against the sum of the three others.  The gravity flow
+between two reservoirs and the three problems (a laminar oil line, a turbulent rising water line, a line between two tanks that requires a
+pump) are computed by the page on declared numbers, with the same Churchill expression.
+
+\paragraph{Validity.}  The first equation holds for any fluid in steady flow between two sections.  The relations after it are for a
+Newtonian fluid of constant density in a full circular pipe.  The kinetic-energy term written with the mean velocity is that of a flat
+profile; in laminar flow in a circular pipe it is $v^2$ and not $v^2/2$.  Between Reynolds numbers of 2300 and 4000 the friction factor
+is not a function of the Reynolds number, and the Churchill value there is an interpolation.  Loss coefficients are measured in turbulent
+flow and vary with the size and make of the fitting; the page's values are declared, not sourced.
+
+\paragraph{Sources.}  The Darcy--Weisbach equation~\cite{Weisbach1845} and the friction-factor correlations are those of the sections
+above, each cited in the engine's friction-factor family.  The page lists Colebrook (1939), \emph{J.\ Inst.\ Civ.\ Eng.}\ 11(4),
+133--156, verified by its DOI record, and a textbook whose chapters were not read for the page.
+
 \subsection{Non-Newtonian laminar flow: the wall stress from the flow curve}\label{sec:pipe-nonnewtonian}
 
 When the liquid declares a flow curve (\S\ref{sec:flow-curve}), the pipe does not

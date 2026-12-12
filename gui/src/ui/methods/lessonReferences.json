@@ -4208,6 +4208,39 @@
         }
       ]
     },
+    "flow-in-a-line": {
+      "references": [
+        {
+          "text": "Colebrook, C. F. (1939). Turbulent flow in pipes, with particular reference to the transition region between the smooth and rough pipe laws. Journal of the Institution of Civil Engineers 11(4), 133–156.",
+          "doi": "10.1680/ijoti.1939.13150",
+          "note": "The implicit friction-factor equation for commercial pipes in turbulent flow (the Colebrook-White equation of the section Friction factor). The article was not read; the equation on the page is the one the engine evaluates.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1680/ijoti.1939.13150 fetched 2026-12-12: author C. F. Colebrook, title, Journal of the Institution of Civil Engineers, volume 11, issue 4, pages 133-156 and year 1939 matched (C668, flow-in-a-line)",
+            "date": "2026-12-12"
+          }
+        },
+        {
+          "text": "Haaland, S. E. (1983). Simple and explicit formulas for the friction factor in turbulent pipe flow. Journal of Fluids Engineering 105(1), 89–90.",
+          "doi": "10.1115/1.3240948",
+          "note": "The explicit turbulent friction-factor formula the engine's pipe accepts in place of its default. The article was not read.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1115/1.3240948 fetched 2026-12-12: author S. E. Haaland, title, Journal of Fluids Engineering, volume 105, issue 1, pages 89-90 and year 1983 matched (C668, flow-in-a-line)",
+            "date": "2026-12-12"
+          }
+        },
+        {
+          "text": "McCabe, W. L.; Smith, J. C.; Harriott, P. (2005). Unit Operations of Chemical Engineering, 7th ed. McGraw-Hill. ISBN 978-0-07-284823-6.",
+          "note": "Textbook treatment of the mechanical-energy balance, of friction in pipes and of the losses of fittings (the fluid-mechanics chapters; sections and pages not read for this page).",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 0072848235: title, '7th ed. / Warren L. McCabe, Julian C. Smith, Peter Harriott', McGraw-Hill, 2005 (re-read 2026-11-25, C511) (record carried to flow-in-a-line, C668, 2026-12-12; not re-fetched); the chapter's content is not read from the book here",
+            "date": "2026-11-25"
+          }
+        }
+      ]
+    },
     "drying-balance": {
       "references": [
         {
