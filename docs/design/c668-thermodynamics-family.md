@@ -653,3 +653,44 @@ kW; second law 4 hold).  One WASM rebuild after S4 (a new case only, no
 engine change in any slice).
 
 No slice changes engine code.
+
+## Independent review and the architect's decisions (2026-12-12)
+
+An independent reviewer (shown the design, not the architect's judgement) re-ran the Rankine numbers
+(all reproduced: shipped 47.8374 / -39.0172 kW at 8.586 bar, 18.4 %; condensing variant 57.6065 /
+-38.3482 kW at 0.0997 bar, V/F 0.8898, 33.4 %) and challenged the rest.  Re-read by the architect at
+the cited lines; these decisions SUPERSEDE the sections above where they differ:
+
+1. **No `parent` field, no retirement of the path `thermodynamics`, no word-list test.**  Families stay
+   flat (`?path=` and `?family=` are separate namespaces, registry.ts:2450-2453, so there is no id clash);
+   a `parent` would reach bin/buildSite:407-428, PathBar.tsx:76, method_tools.mjs and
+   check_method_tools.py for no reader gain.  The proposed test that an entry's first caption names no
+   component would fail the good Drying entry (DryingBalanceTool.tsx:198-203 names water, rightly).
+   The 2026-12-12 defect stays a REVIEW criterion (C668 step 0), not a word list.
+2. **The first equation is written in kg (or per element)**, not moles: with reaction a molar balance
+   has a generation term, which is the branch-iii trap.
+3. **A trunk chapter on Gibbs energy and chemical potential is added** between the pure fluid and the
+   equilibria: three branches start from equal mu_i (f_i is a definition on top, awkward for ions and
+   solids).  The phase-equilibrium entry starts from equal mu_i, then f_i.
+4. **Branch order i, ii, iii, iv is stated** (electrolytes need K; sour water needs ii and iii).
+   `two-roots` and `pcsaft-theory` go to branch i (pure-fluid equation of state), not to mixtures.
+5. **Entropy generation of a unit with heat is printed as a convention**: the ledger prices Q at the
+   unit's stream temperature (hottest received, coldest rejected), so the boiler's 34.87 W/K and the
+   condenser's 0.000 depend on that boundary.  The figure and section 6.2 say so; a student who puts
+   the furnace at 1500 K must be shown why their number differs.
+6. **`standard-state` does not enter the trunk as written**: it opens on hydrogen on SRK
+   (standardStateLesson.ts:52-55) and holds half of branch iii; it is placed in branch iii and its
+   opening is revised there.
+7. **Example A** (Q = h2 - h1) moves after enthalpy is introduced.  Entry problem 5 (F of a binary VLLE)
+   is dropped from the entry.
+8. **The Rankine chapter waits on an engine slice**: the turbine reads only `W_shaft` and `eta`
+   (Turbine.cpp:81-82), so a student cannot type a condenser pressure.  Queued as its own engine item
+   (Main's lane); `rankine05_condensing_cycle` ships with it.
+9. **Corrections**: flashSpec pairs are PH, PS, TVF, PVF (SpecifiedFlash.cpp:56-69); the column header
+   of the per-unit ledger is SecondLawLedger.cpp:336-337; rankine03 pins three golden rows and its hand
+   check is at 0.1 bar against the engine's 0.0980 bar; registry lines in 2.1-2.2 are stale by +3 after
+   `drying-balance`; `equilibrium-landscapes` opens on the gibbsMap operation, so `reaction-equilibrium`
+   must be written.
+10. **First slice (S1), smaller**: `thermodynamic-system` with examples B (turbine, rankine03) and C
+    (condenser, rankine04) and problems 2-4 through flashSpec and air01; flat registry; nothing else.
+    It waits until Vítor has read the Drying entry, whose form it repeats.
