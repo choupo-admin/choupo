@@ -2960,6 +2960,53 @@ DATA. The case's own constant/ (the public benzene/toluene records, as column27)
 \end{tutgolden}
 
 \clearpage
+\tutentry{column35\_glass\_column}{tutorials/steady/distillation/column35\_glass\_column}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column35) at (0.0,-0.0) {\textbf{column35}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(column35.west)+(-1.05,0.00)$) -- ($(column35.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column35.east)+(0,-0.17)$) -- ($(column35.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column35.east)+(0,0.17)$) -- ($(column35.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{The glass column: a rated full-MESH benzene/toluene column, profile and parts published}
+\begin{tutnarrative}
+the column seen from inside (C672)
+
+The benzene / toluene column of column06\_fullMESH (15 stages, feed on stage 8, R = 2, D = 50 kmol/h, 1 atm) solved by the FULL MESH, with the sieve-tray RATING of column09\_tray\_hydraulics at a DECLARED diameter. It is the case behind the figure of the chapter "the column as a system": every number the figure draws is a number this run publishes, stage by stage:
+
+T, x\_i, y\_i of every stage and the feed marker (profile), floodApproach, dP\_Pa, h\_backup\_mm, sigma of every tray (rating), the duties Q\_condenser\_kW, Q\_reboiler\_kW and the boil-up (KPIs), the reflux, boil-up, overhead and sump streams (columnParts).
+
+Why a new case. column06\_fullMESH has no surface-tension model, so it refuses a `hydraulics \{\}` block; column09 designs a diameter and is not a full MESH. This one takes column09's property dictionary (BrockBird sigma) and column06's model, and RATES: the diameter is declared, so a control that moves the reflux or the pressure moves the flood approach, not the shell.
+
+The feed is a LIQUID 1 K below its bubble point at 1 atm (the grammar has no (P, vapour fraction) pin for a mixture, docs/ai/dict-syntax.md): benzene 50 / toluene 50 kmol/h at 364.2 K.
+
+CONTROL RANGES, measured 2026-12-12 (one run per state, every state below exits 0 and the full MESH converges; the other scalars are the base state's; D = 50 kmol/h and the 1.35 m shell are fixed):
+
+refluxRatio 1.0 .. 5 x\_D 0.900 .. 0.995; flood approach 0.47 .. 1.37. The trays weep at R = 1.0 (7 of 14) and the downcomers flood from R = 4 (3 of 14, then all 14 at R = 5): the rating, not the stage model, draws the limit of the column. feedStage 2 .. 14 x\_D 0.897 (stage 2) .. 0.978 (stage 8) .. 0.845 (stage 14); no tray weeps or floods. nStages 6 .. 30 feed on N/2 (rounded down): x\_D 0.868 .. 0.9995; flood approach 0.69 .. 0.71, no weeping. P 0.5 .. 5 bar with the feed's P moved with it. The feed temperature is a number of the file and does NOT follow: its quality q is 1.005 at 1 atm, 1.12 at 2 bar, 1.30 at 5 bar, and -0.05 (a vapour) at 0.5 bar. A page that moves P moves the feed T to T\_bubble(P) - 1 K, or says q moved. Weeping trays: 6 of 14 at 0.5 bar, none at 1 to 2 bar, 8 at 3 bar, 14 at 5 bar; flood approach 0.82 at 0.5 bar, 0.53 at 5 bar.
+
+Honesty limits (the figure prints them too). A drawn tray is an equilibrium stage; the rating runs AFTER the solution and its pressure drop is not fed back (the column is solved at one pressure); the weep check exists because K2 is declared; the full MESH publishes no per-stage L\_j, V\_j yet (C672 S1).
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{stream}{bottoms}{F}{0.0138888888889}
+\goldrow{stream}{bottoms}{T}{382.727527439}
+\goldrow{stream}{distillate}{F}{0.0138888888889}
+\goldrow{stream}{distillate}{T}{353.702680367}
+\goldrow{stream}{feed}{F}{0.0277777777778}
+\goldrow{stream}{feed}{T}{364.2}
+\goldrow{stream}{boilup}{F}{0.0383205966806}
+\goldrow{stream}{boilup}{T}{382.727527439}
+\goldrow{stream}{condensate}{F}{0.0416666666667}
+\goldrow{stream}{condensate}{T}{353.702680367}
+\goldrow{stream}{overhead}{F}{0.0416666666667}
+\goldrow{stream}{overhead}{T}{354.390283917}
+\goldrow{stream}{reflux}{F}{0.0277777777778}
+\goldrow{stream}{reflux}{T}{353.702680367}
+\goldmore{52}
+\end{tutgolden}
+
+\clearpage
 \tutentry{packing01\_schulz\_0p10bar}{tutorials/steady/distillation/packing01\_schulz\_0p10bar}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

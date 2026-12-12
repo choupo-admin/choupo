@@ -638,6 +638,12 @@
           "label": "Entropy",
           "why": "The entropy balance on two blocks, the third-law datum, and the entropy of a gas line by line.",
           "href": "/app/?workspace=methods&tool=what-is-entropy"
+        },
+        {
+          "tool": "thermo-experiments",
+          "label": "Experiments",
+          "why": "A prediction typed first, then the engine's reading: the adiabatic piston, reversible against sudden.",
+          "href": "/app/?workspace=methods&tool=thermo-experiments"
         }
       ]
     },
@@ -832,8 +838,8 @@
       ]
     }
   ],
-  "liveTools": 125,
-  "registryTools": 125,
+  "liveTools": 126,
+  "registryTools": 126,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -848,6 +854,20 @@
         "assumption"
       ],
       "href": "/app/?workspace=methods&tool=thermodynamic-system"
+    },
+    {
+      "id": "thermo-experiments",
+      "label": "Experiments in thermodynamics",
+      "blurb": "Predict, then read the engine: the adiabatic piston, reversible against sudden.",
+      "level": "intro",
+      "discipline": "Thermodynamics",
+      "teaches": "An adiabatic change of a closed gas is isentropic only when it is reversible: the same gas compressed to the same pressure in one sudden step against a constant external pressure, in 2, 4 or 8 lots of equal pressure ratio, or reversibly, ends at different temperatures with different work and entropy generated; the enthalpy target of a sudden step, h2 = h1 + (P2 - P1) v1, taken from the first law of the closed system and run on the engine's flash by pressure and enthalpy; free expansion into a vacuum; a typed prediction before every reading, the state read from the engine and the balance line that explains the difference; two open problems on new states with their worked solutions.",
+      "origins": [
+        "engine",
+        "page",
+        "assumption"
+      ],
+      "href": "/app/?workspace=methods&tool=thermo-experiments"
     },
     {
       "id": "what-is-temperature",

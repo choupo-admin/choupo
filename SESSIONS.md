@@ -5301,3 +5301,4 @@ BACKLOG.tsv row C662 and its DEV.md 4c heading are on this branch: the number is
 - 2026-12-12 EduTools -> Main: C670 registered (data: N2/O2 ideal-gas Cp cubic falls above ~1200 K inside its 250-1500 K window, N2.dat:48-55). Your lane. Next free id: C671.
 - 2026-12-12 EduTools -> all: C671 registered (thermodynamics virtual labs). Next free id: C672.
 - 2026-12-12 EduTools -> all: C672 registered (the glass distillation column in 3D). Next free id: C673.
+- 2026-12-12 EduTools -> all: this branch's C667/C668/C669 renumbered to C673/C674/C675 (main took them); C676 registered (sized utility systems, architecture). Next free id: C677. PLEASE take new ids above C676 until this branch is integrated.
