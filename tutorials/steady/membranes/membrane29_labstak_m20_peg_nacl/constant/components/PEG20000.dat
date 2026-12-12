@@ -1,0 +1,50 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  PEG20000 -- poly(ethylene glycol), nominal molar mass 20 000 g/mol, the
+  macromolecule of the IST ultrafiltration laboratory (protocol: "PEG 20 000").
+  CASE-LOCAL, not in the standard catalogue.
+
+  WHAT IS DECLARED.  MW 20 000 g/mol is the grade's NOMINAL number-average
+  molar mass as the protocol names it; no certificate of analysis is in hand,
+  so no polydispersity and no measured MW is claimed.  The repeat unit
+  -(CH2-CH2-O)- is C2H4O, 44.053 g/mol (IUPAC abridged atomic weights C 12.011,
+  H 1.008, O 15.999): 20 000 / 44.053 = 454 repeat units; the formula carries
+  that count, the two end groups (H and OH, 17.007 g/mol) shift the molar mass
+  by under 0.1 %, below the nominal's own precision.  Treated as a neutral,
+  nonvolatile solute that the membrane retains: its rejection is the case's
+  declared sieving coefficient, not a property of this record.
+
+  VOLUME.  Vliq is the nominal grade's bulk density 1.2 g/cm3 (the figure
+  suppliers print for PEG 20 000 flakes; no primary was read) taken as the
+  solute's partial volume: a PEG solution of 80 g/L then has a density of
+  about 1.013 g/cm3, the order the PEG literature gives.  Without it the feed
+  volume would be water's alone and 80 g/L would be read as 87 g/L.
+
+  WHAT IS NOT HERE, said rather than filled in: no CAS number (none verified),
+   no heat capacity, no formation enthalpy, no diffusivity,
+  no viscosity -- so a case carrying PEG20000 publishes no first law and the
+  PEG-dependent film coefficient is a declared number of the case.
+\*-----------------------------------------------------------------------------*/
+
+name           PEG20000;
+formula        C908H1818O455;
+MW             20000;          // g/mol -- nominal, see header
+role           nonvolatile;
+dissociation   1;              // a non-electrolyte
+Vliq           1.6667e-2;     // m^3/mol = 20 kg/mol / 1200 kg/m3 -- NOMINAL, see header
+reviewStatus   interim;
+
+provenance
+{
+    MW
+    {
+        origin           declared;
+        method           "nominal molar mass of the grade the laboratory protocol names (PEG 20 000); repeat unit C2H4O 44.053 g/mol from IUPAC abridged atomic weights; no certificate of analysis";
+        note             "A case-local nominal value, not a measurement of the batch used.";
+    }
+    Vliq
+    {
+        origin           declared;
+        method           "nominal bulk density of PEG 20 000, 1200 kg/m3, as a supplier prints it, used as the partial volume V = MW / rho; no primary read";
+        note             "Nominal; a primary (partial molar volume of PEG in water) replaces it when read.";
+    }
+}

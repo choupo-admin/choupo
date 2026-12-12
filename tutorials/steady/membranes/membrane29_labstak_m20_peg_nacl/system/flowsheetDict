@@ -1,0 +1,161 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  membrane29_labstak_m20_peg_nacl -- the steady ultrafiltration bench of the
+  IST laboratory ("Ultrafiltracao de macromoleculas por fluxo tangencial"):
+  one Alfa Laval LabStak M20 stack, a 10 kDa flat-sheet membrane pair of
+  0.036 m2, PEG 20 000 (retained) with NaCl 1 g/L (passes), recirculation at
+  5 L/min.
+
+  FOUR MODULES, ONE PER SOLUTION of the protocol: distilled water (Test A), and
+  PEG 5, 20 and 80 g/L each with 1 g/L NaCl (Tests B1-B3).  The tank is
+  recirculated in total, the permeate going back to it, so the module sees the
+  TANK composition at every pass (the per-pass recovery is far below 1 %:
+  50 L/(m2 h) on 0.036 m2 is 0.03 L/min against 5 L/min).
+
+  THE PRESSURE SWEEP.  The protocol sets TMP = 2, 4 and 6 bar by the retentate
+  valve with the permeate at atmospheric pressure.  Here the feed is at
+  1.01325 + 6 bar absolute and the sweep (system/outerDict) moves the
+  PERMEATE-side pressure of the four modules together to 1.01325, 3.01325
+  and 5.01325 bar: the module's driving pressure is feed minus permeate,
+  so TMP = 6, 4, 2 bar exactly, with no pressure drop along the channel
+  (`dP_feed_total 0`, declared: the channel drop is not measured by the
+  sources).  The 12 points of the protocol are the 4 modules x 3 pressures.
+
+  THE LAW (`transport gelPolarisation`, see membrane19): J = A_w TMP until the
+  wall reaches c_g, then J = k ln(c_g/C) whatever the pressure.
+
+  WHAT IS DECLARED, where it comes from (README for the arithmetic):
+    * A_w = 25.0 L/(m2 h bar): through-origin slope of one group's pure-water
+      points (assets/UF10_labstak.dat);
+    * k_film = 12.2 L/(m2 h) and c_gel = 300 g/L: the values of the
+      professor's solution report, adopted because the two student groups'
+      own fits disagree with each other beyond their scatter (k 17.5 and
+      14.1 L/(m2 h), c_g 249 and 396 g/L);
+    * sieving of PEG 20 000 = 0 (retained: the protocol's R_PEG = 1 assumption)
+      and of NaCl = 0.99 (passes; the unit requires S below 1; the students'
+      observed R_s spans +6 % to -22 %, mean near zero);
+    * the area 0.036 m2 is the pair of membranes of the protocol and of
+      report A and B; the number of discs and the 30 parallel channels per
+      disc of the M20 (owner's answer, C702) would enter the channel
+      velocity through the mass-transfer correlation of Morao et al. (2008),
+      which this case does not use: k_film is DECLARED, not predicted.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        modWater;
+        type        spiralWoundModule;
+        in          feedWater;
+        outputs     ( retentate_water  permeate_water );
+        operation
+        {
+            membrane         UF10_labstak;
+            transport        gelPolarisation;
+            area             0.036;               // m2, the membrane pair of the M20 stack
+            length           0.30;                // m, nominal flow path of the stack; read by no law here (k_film declared)
+            P_permeate       1.01325 bar;
+            k_film           3.3889e-6;           // m/s = 12.2 L/(m2 h), professor's solution report
+            dP_feed_total    0.0 bar;
+            nNodes           50;
+            transportParameters
+            {
+                gel
+                {
+                    solute    PEG20000;
+                    c_gel     300;                // kg/m3 = 300 g/L, professor's solution report
+                    sieving   { PEG20000 0.0; NaCl 0.99; }
+                    source    "k_film 12.2 L/(m2 h) and c_gel 300 g/L: the professor's solution report (fit to the 5/20/80 g/L points); the two student groups' own fits disagree with each other, see README";
+                }
+            }
+        }
+    }
+    {
+        name        modPEG5;
+        type        spiralWoundModule;
+        in          feedPEG5;
+        outputs     ( retentate_PEG5  permeate_PEG5 );
+        operation
+        {
+            membrane         UF10_labstak;
+            transport        gelPolarisation;
+            area             0.036;               // m2, the membrane pair of the M20 stack
+            length           0.30;                // m, nominal flow path of the stack; read by no law here (k_film declared)
+            P_permeate       1.01325 bar;
+            k_film           3.3889e-6;           // m/s = 12.2 L/(m2 h), professor's solution report
+            dP_feed_total    0.0 bar;
+            nNodes           50;
+            transportParameters
+            {
+                gel
+                {
+                    solute    PEG20000;
+                    c_gel     300;                // kg/m3 = 300 g/L, professor's solution report
+                    sieving   { PEG20000 0.0; NaCl 0.99; }
+                    source    "k_film 12.2 L/(m2 h) and c_gel 300 g/L: the professor's solution report (fit to the 5/20/80 g/L points); the two student groups' own fits disagree with each other, see README";
+                }
+            }
+        }
+    }
+    {
+        name        modPEG20;
+        type        spiralWoundModule;
+        in          feedPEG20;
+        outputs     ( retentate_PEG20  permeate_PEG20 );
+        operation
+        {
+            membrane         UF10_labstak;
+            transport        gelPolarisation;
+            area             0.036;               // m2, the membrane pair of the M20 stack
+            length           0.30;                // m, nominal flow path of the stack; read by no law here (k_film declared)
+            P_permeate       1.01325 bar;
+            k_film           3.3889e-6;           // m/s = 12.2 L/(m2 h), professor's solution report
+            dP_feed_total    0.0 bar;
+            nNodes           50;
+            transportParameters
+            {
+                gel
+                {
+                    solute    PEG20000;
+                    c_gel     300;                // kg/m3 = 300 g/L, professor's solution report
+                    sieving   { PEG20000 0.0; NaCl 0.99; }
+                    source    "k_film 12.2 L/(m2 h) and c_gel 300 g/L: the professor's solution report (fit to the 5/20/80 g/L points); the two student groups' own fits disagree with each other, see README";
+                }
+            }
+        }
+    }
+    {
+        name        modPEG80;
+        type        spiralWoundModule;
+        in          feedPEG80;
+        outputs     ( retentate_PEG80  permeate_PEG80 );
+        operation
+        {
+            membrane         UF10_labstak;
+            transport        gelPolarisation;
+            area             0.036;               // m2, the membrane pair of the M20 stack
+            length           0.30;                // m, nominal flow path of the stack; read by no law here (k_film declared)
+            P_permeate       1.01325 bar;
+            k_film           3.3889e-6;           // m/s = 12.2 L/(m2 h), professor's solution report
+            dP_feed_total    0.0 bar;
+            nNodes           50;
+            transportParameters
+            {
+                gel
+                {
+                    solute    PEG20000;
+                    c_gel     300;                // kg/m3 = 300 g/L, professor's solution report
+                    sieving   { PEG20000 0.0; NaCl 0.99; }
+                    source    "k_film 12.2 L/(m2 h) and c_gel 300 g/L: the professor's solution report (fit to the 5/20/80 g/L points); the two student groups' own fits disagree with each other, see README";
+                }
+            }
+        }
+    }
+);
