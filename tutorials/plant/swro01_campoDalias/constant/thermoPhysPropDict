@@ -47,9 +47,9 @@ approximations
 {
     massWithoutVolume
     {
-        components      ( H3BO3  H4SiO4  NaOH );
+        components      ( H3BO3  H4SiO4 );
         maxMassFraction 0.001;
-        reason          "boric acid (about 30 mg/kg in the intake, 60 mg/kg in the brine), silicic acid (about 0.5 mg/kg) and the caustic (a few mg/kg) keep their mass and add no volume to the liquid density: none of the three has a partial molar volume in its record, and at a mass fraction of at most 0.001 the reading moves the density by at most 0.1 %";
+        reason          "boric acid (about 30 mg/kg in the intake, 60 mg/kg in the brine) and silicic acid (about 0.5 mg/kg) keep their mass and add no volume to the liquid density: neither has a partial molar volume in its record, and at a mass fraction of at most 0.001 the reading moves the density by at most 0.1 %.  The caustic is NOT in this list: it is priced through its ions (Na + OH, the standard-state volumes of their species records), in the 4 wt % titrant as in the process streams";
     }
 }
 

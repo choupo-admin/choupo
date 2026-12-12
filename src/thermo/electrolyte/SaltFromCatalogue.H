@@ -494,7 +494,11 @@ inline DictPtr findPitzerPair(const std::string& cation, const std::string& anio
         auditRegressedSaltRecord(parsedOnce(tp), "Pitzer " + cation + "-" + anion);
         return memo(bridgePitzerPair(parsedOnce(tp)));
     }
-    return nullptr;
+    //  C661 C1: the ABSENCE is memoised too.  Most (cation, anion) combinations
+    //  of a multi-ion brine have no record, and an unmemoised miss walked the
+    //  file system (getcwd + stat) on every activity evaluation: 6 minutes per
+    //  flowsheet pass on a 14-ion seawater with three membrane modules.
+    return memo(nullptr);
 }
 
 inline int ionCharge(const SpeciesId& id)

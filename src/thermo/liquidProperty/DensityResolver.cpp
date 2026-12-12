@@ -225,6 +225,24 @@ std::string leafFor(const ThermoPackage& thermo, std::size_t i,
     //  declaration says, and `maxMassFraction` bounds it.  Before, a listed
     //  component with a volume took its volume and the list was read only by
     //  the pump's heat capacity, which is not a volume question at all.
+    //  C661 slice C1: a strong acid or base the reactive package prices on its
+    //  ion-derived leg (NaOH -> Na + OH) and that has NO volume route of its own
+    //  is, in the liquid, its ions: the ions' volumes price it, at any
+    //  concentration (a 4 wt % titrant), and a `massWithoutVolume` listing is
+    //  not needed for it.  A component the case lists as massless stays so.
+    if (!declaredMassless && thermo.onIonDerivedLeg(i) && !thermo.hasPureFluid(i)
+        && thermo.liquidVolumeRouteOf(i) == ThermoPackage::LiquidVolumeRoute::none
+        && referenceRecordFor(thermo, i).empty())
+    {
+        std::string bridgeWhy;
+        if (IonVolume::availableByBridge(thermo.comp(i), bridgeWhy))
+        {
+            passed.push_back("recordVolume (" + c + "): neither `Vliq` nor Tc, Pc in its"
+                " record; the package prices it on its ion-derived leg, so its ions'"
+                " volumes stand for it");
+            return "ionVolume";
+        }
+    }
     if (declaredMassless)
     {
         passed.push_back("its own volume (" + c + "): the case lists it under"

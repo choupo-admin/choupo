@@ -57,6 +57,12 @@ public:
     //  convention; otherwise false and `why` names what is missing.
     static bool available(const std::string& name, std::string& why);
 
+    //  C661 slice C1: a dissociating strong electrolyte with no species record
+    //  of its own (NaOH -> Na + OH), priced as the electroneutral sum of its
+    //  bridge species' V0.  The resolver offers it only to a component the
+    //  reactive package prices on its ion-derived leg.
+    static bool availableByBridge(const Component& c, std::string& why);
+
     std::string id() const override { return "ionVolume"; }
     scalar      molarVolume(scalar T_K, scalar P_Pa) const override;
     std::string routeKey() const override { return "ionVolume"; }

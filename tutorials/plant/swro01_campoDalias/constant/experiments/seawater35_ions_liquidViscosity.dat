@@ -11,7 +11,7 @@
 
 provenance
 {
-    sha256       "0000000000000000000000000000000000000000000000000000000000000000";
+    sha256       "0af24bef50aaeefdbdfbf11f588b77262ff6ff2d83094d2c11f975a5b7269588";
     origin       assumed;
     kind         adopted;
     basis        "ASSUMED: a representative viscosity of seawater of salinity 35 at 25 C, the figure a handbook compilation tabulates; its primary is not attributed (see the citation), so the case states it as its own assumption, over the ion analysis of its feed";
