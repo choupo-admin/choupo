@@ -15,6 +15,8 @@ type Three = typeof import("three");
 
 export interface RoomOptions {
   benchY: number;
+  /** wall height above the bench, m (default 2.6); a tall apparatus raises the room */
+  height?: number;
   /** the apparatus the stand holds; omit for no stand */
   stand?: { outerRadius: number; clampYs: number[]; rodTop?: number };
 }
@@ -75,7 +77,7 @@ export function buildRoom(THREE: Three, opt: RoomOptions): Room {
     const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = cast; m.receiveShadow = recv; group.add(m); return m;
   };
   const std = (color: number, roughness: number, metalness = 0) => new THREE.MeshStandardMaterial({ color, roughness, metalness });
-  const TILE = 0.4, wallW = 5, wallH = 2.6;
+  const TILE = 0.4, wallW = 5, wallH = opt.height ?? 2.6, hs = wallH / 2.6;
   const tiles = tileCanvas(), bump = bumpCanvas();
   tiles.repeat.set(wallW / TILE, wallH / TILE); bump.repeat.copy(tiles.repeat);
   add(new THREE.PlaneGeometry(wallW, wallH), new THREE.MeshStandardMaterial({ map: tiles, bumpMap: bump, bumpScale: 1.2, roughness: 0.16 }),
@@ -89,11 +91,11 @@ export function buildRoom(THREE: Three, opt: RoomOptions): Room {
   add(new THREE.BoxGeometry(3.2, 0.04, 1.25), new THREE.MeshStandardMaterial({ map: benchCanvas(), roughness: 0.32 }), 0, benchY - 0.02, 0.2, false, true);
 
   const lum = (r: number, g: number, b: number) => { const m = new THREE.MeshBasicMaterial({ toneMapped: false }); m.color.setRGB(r, g, b); return m; };
-  add(new THREE.PlaneGeometry(1.1, 1.5), lum(11, 12, 13.5), -2.19, 0.55, 0.75, false, false).rotation.y = Math.PI / 2;
+  add(new THREE.PlaneGeometry(1.1, 1.5 * hs), lum(11, 12, 13.5), -2.19, benchY + 0.825 * hs, 0.75, false, false).rotation.y = Math.PI / 2;
   const mull = std(0x555555, 0.6);
-  add(new THREE.BoxGeometry(0.03, 1.5, 0.04), mull, -2.17, 0.55, 0.75);
-  add(new THREE.BoxGeometry(0.03, 0.04, 1.1), mull, -2.17, 0.55, 0.75);
-  add(new THREE.PlaneGeometry(0.45, 1.3), lum(7, 6.6, 6), 1.5, 0.45, 2.2, false, false).lookAt(0, 0, 0);
+  add(new THREE.BoxGeometry(0.03, 1.5 * hs, 0.04), mull, -2.17, benchY + 0.825 * hs, 0.75);
+  add(new THREE.BoxGeometry(0.03, 0.04, 1.1), mull, -2.17, benchY + 0.825 * hs, 0.75);
+  add(new THREE.PlaneGeometry(0.45, 1.3 * hs), lum(7, 6.6, 6), 1.5, benchY + 0.725 * hs, 2.2, false, false).lookAt(0, benchY + 0.725 * hs, 0);
   for (const x of [-0.7, 0.9]) add(new THREE.PlaneGeometry(0.16, 1.5), lum(9, 9, 8.6), x, benchY + wallH - 0.01, 0.9, false, false).rotation.x = Math.PI / 2;
 
   if (opt.stand) {
@@ -101,7 +103,8 @@ export function buildRoom(THREE: Three, opt: RoomOptions): Room {
     const steel = std(0xc9ccd0, 0.22, 1), iron = std(0x1d2a3a, 0.45, 0.2), cork = std(0x9a6b3f, 0.85);
     const rx = 0.105, rz = -0.085;
     add(new THREE.BoxGeometry(0.30, 0.014, 0.20), iron, 0.03, benchY + 0.007, -0.03, true);
-    add(new THREE.CylinderGeometry(0.006, 0.006, 0.66, 24), steel, rx, benchY + 0.33, rz, true);
+    const rodH = (opt.stand.rodTop ?? benchY + 0.66) - benchY;
+    add(new THREE.CylinderGeometry(0.006, 0.006, rodH, 24), steel, rx, benchY + rodH / 2, rz, true);
     for (const y of opt.stand.clampYs) {
       add(new THREE.BoxGeometry(0.026, 0.026, 0.026), steel, rx, y, rz, true);
       add(new THREE.CylinderGeometry(0.007, 0.007, 0.03, 16), steel, rx + 0.026, y, rz, true).rotation.z = Math.PI / 2;

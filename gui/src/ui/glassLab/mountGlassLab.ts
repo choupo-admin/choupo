@@ -32,7 +32,7 @@ export interface Kit {
   see<M extends T.Object3D>(obj: M, order: number): M;
   pool(geometry: T.BufferGeometry, material: T.Material, capacity: number): Pool;
   /** Schematic twin of a mesh: a flat fill and dark outline edges, faded in by the schematic weight. */
-  schematicTwin(mesh: T.Mesh, opts?: { fill?: number; alpha?: number; order?: number; edgeAngle?: number; geometry?: T.BufferGeometry }): void;
+  schematicTwin(mesh: T.Mesh, opts?: { fill?: number; alpha?: number; order?: number; edgeAngle?: number; geometry?: T.BufferGeometry; edges?: boolean }): void;
   /** Hook for schematic-only objects (arrows, labels): visible while the schematic weight is above 0;
    *  `onWeight` receives the weight each frame (set an opacity, a scale ...). */
   schematicOnly(obj: T.Object3D, onWeight?: (w: number) => void): void;
@@ -51,7 +51,9 @@ export interface MountOptions<S extends NumRecord> {
   build(kit: Kit): KitScene<S>;
   state: S;
   room: RoomOptions;
-  camera?: { position: [number, number, number]; target: [number, number, number]; fov: number };
+  /** key light and its shadow box; default is the one-plate demo's */
+  light?: { position: [number, number, number]; target: [number, number, number]; extent: number };
+  camera?: { position: [number, number, number]; target: [number, number, number]; fov: number; far?: number };
   tier?: TierName;
   mode?: ViewMode;
   reducedMotion?: boolean;
@@ -94,7 +96,7 @@ export function mountGlassLab<S extends NumRecord>(o: MountOptions<S>): GlassLab
 
   const scene = new THREE.Scene();
   const cam = o.camera ?? { position: [0.36, 0.09, 1.1] as [number, number, number], target: [0.02, -0.035, 0] as [number, number, number], fov: 21 };
-  const camera = new THREE.PerspectiveCamera(cam.fov, 1, 0.05, 20);
+  const camera = new THREE.PerspectiveCamera(cam.fov, 1, 0.05, cam.far ?? 20);
   const target = new THREE.Vector3(...cam.target);
   const basePos = new THREE.Vector3(...cam.position);
   camera.layers.enable(1);
@@ -108,10 +110,11 @@ export function mountGlassLab<S extends NumRecord>(o: MountOptions<S>): GlassLab
   scene.background = new THREE.Color(0x101214);
 
   const sun = new THREE.DirectionalLight(0xfff4e6, 2.3);
-  sun.position.set(-1.25, 1.05, 1.15);
+  const lt = o.light ?? { position: [-1.25, 1.05, 1.15] as [number, number, number], target: [0, 0, 0] as [number, number, number], extent: 0.6 };
+  sun.position.set(...lt.position); sun.target.position.set(...lt.target); scene.add(sun.target);
   sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 5; sun.shadow.blurSamples = 16;
   sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.002;
-  Object.assign(sun.shadow.camera, { left: -0.6, right: 0.6, top: 0.6, bottom: -0.6, near: 0.3, far: 4 });
+  Object.assign(sun.shadow.camera, { left: -lt.extent, right: lt.extent, top: lt.extent, bottom: -lt.extent, near: 0.3, far: Math.max(4, 2.2 * Math.hypot(...lt.position)) });
   scene.add(sun);
 
   // schematic backdrop: a plain light quad in front of the room (and the stand), faded in by the schematic weight
@@ -148,6 +151,7 @@ export function mountGlassLab<S extends NumRecord>(o: MountOptions<S>): GlassLab
         const tg = opts.geometry ?? mesh.geometry;
         const fill = new THREE.Mesh(tg, mats.schematicFill(opts.fill ?? 0xdbe4ea, opts.alpha ?? 0.85));
         fill.layers.set(1); fill.renderOrder = opts.order ?? 15; mesh.add(fill);
+        if (opts.edges === false) { schematicObjs.push({ obj: fill }); return; }
         const edges = new THREE.EdgesGeometry(tg, opts.edgeAngle ?? 35);
         twinGeos.push(edges);
         const lines = new THREE.LineSegments(edges, mats.schematicLine());

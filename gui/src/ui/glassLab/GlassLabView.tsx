@@ -20,7 +20,8 @@ export interface GlassLabViewProps<S extends NumRecord> {
   build(kit: Kit): KitScene<S>;
   state: S;
   room: RoomOptions;
-  camera?: { position: [number, number, number]; target: [number, number, number]; fov: number };
+  camera?: { position: [number, number, number]; target: [number, number, number]; fov: number; far?: number };
+  light?: { position: [number, number, number]; target: [number, number, number]; extent: number };
   fallback: ReactNode;
   legend?: ReactNode;
   banner?: ReactNode;
@@ -52,7 +53,7 @@ export function GlassLabView<S extends NumRecord>(p: GlassLabViewProps<S>) {
       if (gone || !host.current) return;
       try {
         api.current = mountGlassLab<S>({
-          modules, host: host.current, build: p.build, state: p.state, room: p.room, camera: p.camera,
+          modules, host: host.current, build: p.build, state: p.state, room: p.room, camera: p.camera, light: p.light,
           tier: p.tier, mode: modeRef.current, reducedMotion: reduceRef.current, frozenTime: p.frozenTime,
           onPick: p.onPick, onOfferFallback: () => setTooSlow(false),
         });
@@ -62,7 +63,7 @@ export function GlassLabView<S extends NumRecord>(p: GlassLabViewProps<S>) {
     }).catch(() => setStartError(true));
     return () => { gone = true; api.current?.dispose(); api.current = null; };
     // the scene is rebuilt only when its recipe changes; state and mode go through the handle
-  }, [choice, p.build, p.room, p.camera, p.tier, p.frozenTime]);
+  }, [choice, p.build, p.room, p.camera, p.light, p.tier, p.frozenTime]);
 
   useEffect(() => { api.current?.setState(p.state); }, [p.state]);
   useEffect(() => { api.current?.setMode(mode); }, [mode]);

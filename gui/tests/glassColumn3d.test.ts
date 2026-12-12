@@ -1,0 +1,138 @@
+// Copyright (C) 2026 Vítor Geraldes
+// SPDX-License-Identifier: GPL-3.0-or-later
+// C672 G4: the pure parts of the 3D column.  Defects each would have caught: an arrow whose width is not
+// its flow (the diagram misreads the traffic), a pick card that shows a number the model does not carry,
+// a downcomer whose area is not the declared fraction, a pinch drawn as a flow, a drawing scale that moves
+// the engine's fractions of the spacing.
+//   HAND: stage 1 vapour = D + reflux = 50 + 100 = 150 kmol/h; the segment test evaluates A(d) = r^2 acos(d/r) - d sqrt(r^2 - d^2)
+//   at the returned chord and compares it with 0.12 pi r^2; a ribbon of width w and length 1 (each end extended by w/2) has area w (1 + w).
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import type { RunResult } from "../src/adapters/SolverAdapter.js";
+import { columnScene3d, deriveTraffic, readGlassColumn } from "../src/case/glassColumn.js";
+import { arrowWidth, chordForAreaFraction, columnLayout, DRAW, K, layoutKey, pickCard, plateLabel, stateFromScene } from "../src/ui/methods/glassColumn3d/sceneParams.js";
+import { arc, rect, stroke, verticalArrow } from "../src/ui/methods/glassColumn3d/schematicShapes.js";
+
+const fx = JSON.parse(readFileSync(new URL("./fixtures/c672_column35_glass_column.json", import.meta.url), "utf-8"));
+const U = "column35";
+const run = {
+  status: "done", log: "", convergence: [], kpis: { [U]: fx.kpis },
+  profiles: [{ unit: U, xAxis: fx.profile.xAxis, columns: fx.profile.columns, markers: fx.profile.markers }],
+  columnParts: { [U]: fx.columnParts },
+  streams: Object.entries(fx.streams).map(([name, s]) => ({ name, role: name === "feed" ? "feed" : "product", ...(s as object) })),
+} as unknown as RunResult;
+const col = readGlassColumn(run)!;
+const hyd = { traySpacing_m: 0.5, weirHeight_m: 0.05, diameter_m: 1.35, downcomerAreaFraction: 0.12 };
+const scene = columnScene3d(col, hyd);
+
+const area = (tris: number[]): number => {
+  let a = 0;
+  for (let i = 0; i < tris.length; i += 9) {
+    a += Math.abs((tris[i + 3]! - tris[i]!) * (tris[i + 7]! - tris[i + 1]!) - (tris[i + 6]! - tris[i]!) * (tris[i + 4]! - tris[i + 1]!)) / 2;
+  }
+  return a;
+};
+
+describe("downcomer geometry", () => {
+  it("the chord cuts a segment of the declared area fraction", () => {
+    const r = DRAW.ri, d = chordForAreaFraction(r, 0.12);
+    const seg = r * r * Math.acos(d / r) - d * Math.sqrt(r * r - d * d);
+    expect(seg / (Math.PI * r * r)).toBeCloseTo(0.12, 8);
+    expect(d).toBeGreaterThan(0);
+    expect(d).toBeLessThan(r);
+  });
+});
+
+describe("layout from the model", () => {
+  const l = columnLayout(scene);
+  it("14 trays of a 15-stage column, true spacing, bottom deck at y0, downcomers alternate from the right", () => {
+    expect(l.nPlates).toBe(14);
+    expect(l.y[13]).toBeCloseTo(DRAW.y0, 12);
+    expect(l.y[0]! - l.y[1]!).toBeCloseTo(DRAW.spacing, 12);
+    expect(l.side.slice(0, 4)).toEqual([1, -1, 1, -1]);
+  });
+  it("lengths of the declared case keep their FRACTION of the spacing (scale 0.3 / 0.5): weir 50 mm -> 30 mm", () => {
+    expect(l.scale).toBeCloseTo(0.6, 12);
+    expect(l.weir).toBeCloseTo(0.03, 12);
+    expect(l.weir! / l.spacing).toBeCloseTo(0.05 / 0.5, 12);
+  });
+  it("no declared hydraulics: no weir, so no liquid is drawn", () => {
+    const bare = columnLayout(columnScene3d(col));
+    expect(bare.weir).toBeNull();
+  });
+  it("the key changes with the structure, not with a number", () => {
+    expect(layoutKey(scene)).toBe(layoutKey(columnScene3d(col, hyd)));
+    expect(layoutKey(scene)).not.toBe(layoutKey(columnScene3d(col)));
+  });
+});
+
+describe("arrows: width proportional to the flow", () => {
+  const t = deriveTraffic(col);
+  if (t.refused !== undefined) throw new Error("fixture has a derivable traffic");
+  const Lmax = Math.max(...t.L.filter((v): v is number => v !== null));
+  it("width(2 f) = 2 width(f), the largest flow gets the maximum, null (a pinch) gets none", () => {
+    expect(arrowWidth(40, 100, 0.09)).toBeCloseTo(0.036, 12);
+    expect(arrowWidth(80, 100, 0.09)).toBeCloseTo(2 * arrowWidth(40, 100, 0.09), 12);
+    expect(arrowWidth(100, 100, 0.09)).toBeCloseTo(0.09, 12);
+    expect(arrowWidth(null, 100, 0.09)).toBe(0);
+    expect(arrowWidth(5, 0, 0.09)).toBe(0);
+  });
+  it("on the fixture, the widths of two stages are in the ratio of their L_j", () => {
+    const a = t.L[0]!, b = t.L[9]!;
+    expect(arrowWidth(b, Lmax, 0.09) / arrowWidth(a, Lmax, 0.09)).toBeCloseTo(b / a, 12);
+  });
+  it("the drawn shaft is that wide, the head wider, and a zero width draws nothing", () => {
+    const w = 0.03, a = verticalArrow(0, 0, 0.3, w);
+    expect(a.shaftWidth).toBe(w);
+    const xs = a.tris.filter((_, i) => i % 3 === 0);
+    expect(Math.max(...xs) - Math.min(...xs)).toBeGreaterThan(w);
+    expect(verticalArrow(0, 0, 0.3, 0).tris).toHaveLength(0);
+  });
+  it("a stroke covers length x width", () => {
+    expect(area(stroke([[0, 0], [1, 0]], 0.01))).toBeCloseTo(0.01 * (1 + 0.01), 9);  // extended by half a width at each end
+    expect(area(rect(0, 0, 2, 3))).toBeCloseTo(6, 12);
+    expect(arc(0, 0, 1, 0, Math.PI, 10)).toHaveLength(11);
+  });
+});
+
+describe("the flat state is the model's", () => {
+  const s = stateFromScene(scene);
+  it("stage values equal the model's, key by key", () => {
+    for (const p of scene.plates) {
+      expect(s[K.x(p.stage)]).toBe(p.xLight);
+      expect(s[K.T(p.stage)]).toBe(p.T);
+      expect(s[K.L(p.stage)]).toBe(p.downcomerFlow_kmolh ?? 0);
+      expect(s[K.V(p.stage)]).toBe(p.vapourFlow_kmolh ?? 0);
+    }
+    expect(s.QR).toBeCloseTo(1328.325, 2);
+    expect(s.QC).toBeCloseTo(-1307.886, 2);
+    expect(s.D).toBeCloseTo(50, 9);
+  });
+  it("the top vapour is D + reflux = 150 kmol/h (hand) and Lmax/Vmax are the largest stage flows", () => {
+    expect(s[K.V(1)]).toBeCloseTo(150, 6);
+    expect(s.Vmax).toBe(Math.max(...Object.keys(s).filter((k) => /^V\d+$/.test(k)).map((k) => s[k]!)));
+  });
+});
+
+describe("pick card", () => {
+  it("shows T, x, y, L and V of the clicked stage exactly as the fixture and the model give them", () => {
+    const card = pickCard(scene, 5)!;
+    const profile = fx.profile.columns;
+    const get = (l: string) => card.rows.find((r) => r.label.startsWith(l))!.value;
+    expect(get("T")).toBe(`${profile["T"][4].toFixed(2)} K`);
+    expect(get("x ")).toBe(profile["x_benzene"][4].toFixed(4));
+    expect(get("y ")).toBe(profile["y_benzene"][4].toFixed(4));
+    const t = deriveTraffic(col);
+    if (t.refused !== undefined) throw new Error("derivable");
+    expect(get("L leaving")).toBe(`${t.L[4]!.toFixed(2)} kmol/h`);
+    expect(get("V leaving")).toBe(`${t.V[4]!.toFixed(2)} kmol/h`);
+    expect(card.note).toMatch(/page/);
+  });
+  it("a stage that does not exist has no card; the reboiler's card says so", () => {
+    expect(pickCard(scene, 99)).toBeNull();
+    expect(pickCard(scene, 15)!.title).toMatch(/reboiler/);
+  });
+  it("a plate label carries stage, T and x", () => {
+    expect(plateLabel(scene.plates[0]!)).toBe(`1   354.4 K   x 0.944`);
+  });
+});
