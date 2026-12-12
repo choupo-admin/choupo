@@ -37,6 +37,15 @@ export interface SecondLawRow {
   /** The engine's exergetic efficiency (0..1); null where it names no driving
    *  exergy (exergyBalance_byUnit.csv `efficiency`, written blank then). */
   efficiency: number | null;
+  /** C661 B1, SECTOR and PLANT rows only: the boundary exergy, the least work
+   *  of separation at (T0, P0), their difference and eta_II = W_sep_min / W.
+   *  null where the engine wrote the column blank or the file predates it. */
+  exBoundaryKW: number | null;
+  wSepMinKW: number | null;
+  exResidualKW: number | null;
+  etaII: number | null;
+  /** The engine's reason for a blank W_sep_min (a door refusal, by name). */
+  wSepMinReason: string;
   outcome: SecondLawOutcome;
   /** The engine's reason (entropy row first, exergy row as a fallback). */
   reason: string;
@@ -161,8 +170,15 @@ export function secondLawSurface(
     const exD = ex ? num(ex.Ex_destroyed_kW) : NaN;
     const eta = ex ? num(ex.efficiency) : NaN;
     const kind = r.unit === "PLANT" ? "plant" : r.unit.startsWith("SECTOR:") ? "sector" : "unit";
+    const fin = (k: string): number | null => {
+      const v = ex ? num(ex[k]) : NaN;
+      return Number.isFinite(v) ? v : null;
+    };
     out.rows.push({
       unit: r.unit, type: r.type ?? "", kind,
+      exBoundaryKW: fin("Ex_boundary_kW"), wSepMinKW: fin("W_sep_min_kW"),
+      exResidualKW: fin("Ex_residual_kW"), etaII: fin("eta_II"),
+      wSepMinReason: ex?.W_sep_min_reason ?? "",
       sGenWperK: sGen, toleranceWperK: num(r.tolerance_W_per_K),
       exDestroyedKW: Number.isFinite(exD) ? exD : null,
       efficiency: Number.isFinite(eta) ? eta : null,
@@ -219,4 +235,20 @@ export function stabilityCertificateRows(
       out.push({ unit, proven: p!, certUnstable: u!, undecided: d!, notCertifiable: n! });
   }
   return out;
+}
+
+/** C661 B1, Plots > Second law: the work the plant is given against the least
+ *  work of separation, on the PLANT row (null when the engine gave no
+ *  W_sep_min; the reason is then the engine's own). */
+export interface LeastWorkBar {
+  actualKW: number;
+  leastKW: number;
+  etaII: number | null;
+}
+export function leastWorkBar(surface: SecondLawSurface): LeastWorkBar | null {
+  const p = surface.rows.find((r) => r.kind === "plant");
+  if (!p || p.wSepMinKW === null) return null;
+  const W = p.wSepMinKW !== null && p.etaII !== null && p.etaII > 0 ? p.wSepMinKW / p.etaII : NaN;
+  if (!Number.isFinite(W)) return null;
+  return { actualKW: W, leastKW: p.wSepMinKW, etaII: p.etaII };
 }

@@ -338,3 +338,15 @@ of the worst element and the verdict -- a floor never decides).  Dynamic
 is not the derivative of a canonical U/H); a dynamic run whose mass or element closure exceeds the conservation band (1e-3, `reporting::massBandPct`) raises the balance alarm, is NOT CONVERGED and exits non-zero (C495).  All three ride ONE formula
 parser (`elementalComposition` props op is its glass-box surface); an
 unparseable formula withholds only the elemental claim, naming itself.
+
+## Least work of separation (C661 B1)
+
+`reports/balances/exergyBalance_byUnit.csv` carries, on the SECTOR and PLANT
+rows only, `Ex_boundary_kW` (exergy delivered to the outlets, not the least
+work), `W_sep_min_kW` (sum of G of the outlets minus the inlets, each boundary
+composition re-priced as a liquid at T0 and 101325 Pa through the package; an
+aqueous electrolyte goes through the aqueous caloric door), `Ex_residual_kW`
+(the difference: residual pressure and heat leaving), `eta_II = W_sep_min / W`
+and `W_sep_min_reason` (the named refusal where the door refuses; the number
+columns are then blank).  Plots > Balance > Second law draws the work supplied
+against W_sep_min at the foot of the chart.  Theory: `sec:least-work-separation`.
