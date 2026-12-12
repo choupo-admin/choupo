@@ -48,6 +48,7 @@ Description
 
 #pragma once
 
+#include <limits>
 #include "OsmoticModel.H"
 #include "thermo/ThermoPackage.H"
 #include "thermo/electrolyte/SpeciationSolver.H"
@@ -152,7 +153,10 @@ private:
     std::vector<scalar> MW_;
     const electrolyte::SpeciationSolver* spec_ = nullptr;
     std::string model_;
-    scalar rho_ = 1000.0, v_w_ = 1.8e-5;
+    //  No value until bind(): the unit gives both from the liquid-property door
+    //  (pressure() refuses an unbound law), so no water constant stands in.
+    scalar rho_ = std::numeric_limits<scalar>::quiet_NaN();
+    scalar v_w_ = std::numeric_limits<scalar>::quiet_NaN();
     bool bound_ = false;
 };
 

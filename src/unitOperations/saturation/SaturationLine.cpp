@@ -909,7 +909,10 @@ scalar jacobianMismatch(const ThermoPackage& thermo, const Line& line, const Poi
         scalar big = 0.0;
         for (scalar v : Ja[r]) big = std::max(big, std::abs(v));
         for (std::size_t c = 0; c < Ja[r].size(); ++c)
-            worst = std::max(worst, std::abs(Ja[r][c] - Jd[r][c]) / std::max(big, 1.0e-300));
+            //  Relative to the row's largest analytic entry; a row that is
+            //  identically zero has no scale, so its residual stays absolute.
+            worst = std::max(worst, big > 0.0 ? std::abs(Ja[r][c] - Jd[r][c]) / big
+                                              : std::abs(Ja[r][c] - Jd[r][c]));
     }
     return worst;
 }
