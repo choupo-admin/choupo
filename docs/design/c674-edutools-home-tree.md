@@ -1,12 +1,15 @@
 # C674: the EduTools home as the curricular tree
 
-Kind: DESIGN.  Status: DESIGNED 2026-12-12, nothing built.  Written on the tree
+Kind: DESIGN.  Status: DESIGNED 2026-12-12, nothing built; REVISED twice the same day: to the
+nine branches of the owner's synthesis, and to a recursive tree drawn before
+the inventory (the architect's three amendments: sections 3.1, 3.2, 3.3 and 9).  Written on the tree
 at `ab9c2cb307` (worktree branch, after merging
 `claude/choupo-simulator-new-session-s494v2`).  Decision it serves: BACKLOG row
 C674, last paragraph (Vítor 12-12, on the live home: "Is it well organised? Is
 this how it will stay?"; the architect: no).  Companion:
-`docs/design/c674-thermodynamics-family.md` (flat families, no `parent` field;
-its branch families are adopted here by id).
+`docs/design/c674-thermodynamics-family.md`; its decision "flat families, no
+`parent` field" is superseded here for the index as a whole (section 3.1); its
+branch families are adopted by id.
 
 ## 1. The reader's task
 
@@ -57,473 +60,599 @@ orderings the page is using.
   (`bin/buildSite:368-381`) and of `docs/ai/edutools.md`
   (`bin/curate/gen_ai_edutools.py:44-45`).
 
-**Not found in the repository:** the "nine branches" named in the title of row
-C674.  The row says the synthesis file is not in the repository and lists six
-proposed entries plus "How to use Choupo"; it does not list the nine.  The nine
-PARTS of section 3 are this design's reading of the brief's teaching order.
-The architect compares them with the synthesis before S1 starts; a difference
-changes one array (`METHOD_PARTS`), nothing else.
-
 ## 3. The tree
 
-### 3.1 Structure (three small things, no `parent` field)
+### 3.1 The data model: recursive, one mechanism at every depth
 
-* **Family**: an entry of `METHOD_FAMILIES`, as today, flat.  The array's order
-  IS the teaching order.  Two optional fields are added to a family:
-  `line` (one sentence of at most 110 characters, printed in the home's family
-  header; `intro` stays the long text the site prints) and
-  `seeAlso?: { tool: MethodToolId; why: string }[]` (chapters whose home is
-  another family and which are also taught here).
-* **Part**: `METHOD_PARTS: { title: string; accent: MethodDiscipline; families:
-  string[] }[]`, nine headings that group the 21 families on the home, in the
-  menu and in the site's catalogue.  It is a second ordered list beside the
-  families, not a field on them: `?family=`, `PathBar`, `bootTool` and the
-  landing's family cards do not read it (the reason the `parent` field was
-  refused in the companion design, decision 1).  A family id appears in
-  exactly one part.
-* **Reference shelf**: `REFERENCE_SHELF: { tool: MethodToolId; label: string;
-  why: string }[]`, drawn last under the title "Reference shelf".  A tool on it
-  has no family (`familyOf` answers null; no chapter row is drawn).
+One hand-written home, `gui/src/ui/methods/curriculumTree.ts`:
 
-The rule the registry test holds: every live tool is a step of exactly one
-family or an entry of the shelf, never both, never neither.
+```ts
+export interface TreeNode {
+  id: string;            // stable key: the URL (?node=<id>, ?family=<id>), never shown
+  title: string;
+  line?: string;         // one sentence, at most 110 characters, shown under the title
+  entry?: MethodToolId;  // the chapter that opens this node (must be a descendant)
+  sequence?: true;       // the descendants are read as ONE sequence (one chapter strip)
+  children: (TreeNode | ChapterRef | ToWrite)[];   // ordered: this IS the teaching order
+  seeAlso?: { tool: MethodToolId; why: string }[]; // chapters whose home is elsewhere
+}
+export interface ChapterRef { tool: MethodToolId; label: string; why: string }
+export interface ToWrite   { toWrite: string; title: string; backlog?: string } // a chapter not written
+```
 
-### 3.2 The families in teaching order
+* The depth is arbitrary: branch, development, family, chapter today (four
+  levels at most, measured); a chapter's own sections are the next level when
+  a slice wants them in the tree.  **Nothing in the code assumes a number of
+  levels**: every reader walks `children`.
+* **One home per tool**: a live tool is a `ChapterRef` of exactly one node.
+  `seeAlso` carries the references.
+* **Published** is derived, never declared: a node is published when at least
+  one descendant is a `ChapterRef` of a live tool.  A node with none, and every
+  `ToWrite`, stays in the file and in the generated artefact and is drawn
+  NOWHERE in the published interface.
+* The artefact `generated/eduToolsTree.json` is generated from this file and
+  the registry by `bin/curate/method_tools.mjs` (each node with its path, its
+  published flag, its chapter count, its resolved chapters; each tool with its
+  home node id and its references).  The site, `docs/ai/edutools.md`, the
+  gates and the BACKLOG check read the artefact; the app imports the module,
+  as it imports the registry.
 
-| # | part | family id | title | chapters | of them orphans placed |
-|---|---|---|---|---|---|
-| 1 | Using Choupo | `how-choupo-works` | How Choupo works | 2 | 2 |
-| 2 | Thermodynamics | `thermodynamics` | Thermodynamics | 5 | 1 |
-| 3 | Thermodynamics | `phase-equilibrium` | Phase equilibrium | 4 | 2 |
-| 4 | Thermodynamics | `mixtures` | Liquid-mixture models | 7 | 2 |
-| 5 | Thermodynamics | `chemical-equilibrium` | Chemical equilibrium | 7 | 7 |
-| 6 | Thermodynamics | `electrolyte-solutions` | Electrolyte solutions | 4 | 4 |
-| 7 | Thermodynamics | `property-data` | Property data and regression | 5 | 5 |
-| 8 | Transport | `modelling` | Modelling and scale-up | 2 | 2 |
-| 9 | Transport | `pressure-and-flow` | Pressure and flow | 8 | 0 |
-| 10 | Transport | `heat` | Heat | 6 | 0 |
-| 11 | Separations | `distillation` | Distillation | 11 | 2 |
-| 12 | Separations | `absorption-extraction` | Absorption and extraction | 4 | 0 |
-| 13 | Separations | `adsorption` | Adsorption | 6 | 0 |
-| 14 | Separations | `drying` | Drying | 6 | 0 |
-| 15 | Separations | `membranes` | Membranes | 2 | 0 |
-| 16 | Reactors | `reactors` | Reactors | 10 | 1 |
-| 17 | Design and economics | `process-design` | Process design | 7 | 7 |
-| 18 | Design and economics | `economics` | Economics | 8 | 8 |
-| 19 | Control | `control` | Control and dynamics | 6 | 6 |
-| 20 | Safety | `safety` | Process safety | 5 | 5 |
-| 21 | Numerics | `numerics` | Numerics and flowsheeting | 9 | 9 |
-| - | Reference shelf | `(shelf)` | Reference shelf | 4 | 4 |
-| | | | total | 128 | 67 |
+**How this differs from "flat families, no `parent` field"**
+(`c674-thermodynamics-family.md`, decision 1, same day) and why now.  That
+decision was taken for ONE family that bifurcates, with eleven families in the
+registry: a `parent` field would have reached `bin/buildSite`, `PathBar`,
+`method_tools.mjs` and `check_method_tools.py` to indent four names.  The
+question here is another: the whole index.  Measured for this design, the
+synthesis's nine branches with their developments are 63 nodes over 128
+chapters, and the owner's target is every course of a department (section 9:
+a thousand chapters).  Two fixed levels (part, family) would be re-cut at each
+growth, and the first version of this document already needed a third ("solids
+operations > solid-liquid separation").  The cost the earlier decision refused
+is avoided, not paid: the flat view is DERIVED from the tree, so its readers
+do not change:
 
-Ten families are new (`how-choupo-works`, `chemical-equilibrium`,
-`electrolyte-solutions`, `property-data`, `modelling`, `process-design`,
-`economics`, `control`, `safety`, `numerics`); five existing ones gain
-chapters (thermodynamics +1, phase-equilibrium +2, mixtures +2, distillation
-+2, reactors +1); six are untouched.  `chemical-equilibrium` and
-`electrolyte-solutions` are branches (iii) and (iv) of the companion design
-with the same ids.  `mixtures` keeps its id and is retitled "Liquid-mixture
-models" (companion design, section 3.4: the title was wider than the chapters).
+* `familyOf(tool)`: the tool's nearest ancestor marked `sequence`, else the
+  node that holds it.  It returns the same `MethodPath` shape (`id`, `title`,
+  `intro`, `steps` = that node's descendant chapters in tree order).
+* `METHOD_FAMILIES`: every published node that `familyOf` can answer, in tree
+  order.  `?family=<id>` and `bootTool` keep working for every node id.
+* `METHOD_PATHS` (the reading paths) are untouched.
 
-Why these and no fewer:
+The earlier decision's other parts stand (first equation in kg, the Gibbs
+chapter, the branch order, Rankine waiting on C675).
 
-* **Process design** and **Economics** are two families, not one of fifteen: a
-  design-project course teaches the plant (stages, route, equipment as bought,
-  materials, layout, batch organisation) and then its money (capital,
-  operating cost and cash flow, the errors, the market side); fifteen chapters
-  under one door has no entry chapter that holds for all of them.
-* **Property data and regression** is separate from the mixture models: its
-  five chapters are about a NUMBER (where it comes from, whether it is
-  consistent, how a parameter is fitted and judged), for any model.
-* **Modelling and scale-up** has two chapters and stays a family: dimensional
-  analysis is what the friction factor and every Nusselt correlation after it
-  assume, so it stands before Pressure and flow and Heat.  Two-chapter
-  families exist already (membranes, phase-equilibrium).
-* **How Choupo works** is first and is the only family that is not chemical
-  engineering (row C674, (ii): "its own entry beside the scientific index").
+### 3.2 The tree first (from the synthesis, before any tool is placed)
 
-Families that the curriculum needs and that have NO page today are not in the
-app (row C674: no empty branches); they are BACKLOG items (section 5):
-Material and energy balances; Solid-liquid separation; Pure fluids and cycles.
+The owner's synthesis of 2026-12-10 (section 3, table "Ramo principal";
+adopted that day; the file is not in the repository) gives nine branches, each
+with an entry chapter and its developments.  The tree below is those nine in
+that order, each development a node, with the existing families as nodes
+under the development they belong to.  It was drawn without the inventory;
+section 4 maps the 128 tools onto it afterwards.  "How to use Choupo" stands
+beside the index, as the synthesis says, and the reference shelf after it.
 
-### 3.3 The reference shelf
+Numbers in brackets are published chapters under the node.  `[to write,
+hidden]` nodes and `[chapter to write]` entries are in the file and are not
+drawn in the published interface; each is a BACKLOG item (section 5).
 
-| tool | why it is on the shelf | referenced from |
+- **How Choupo works** (`how-choupo-works`, 2) -- entry `case-assembly`; beside the index, not a branch
+- **1. Process formulation and balances** (`balances`)  **[to write, hidden]**
+  - _entry: boundary, streams, basis, unknowns, specifications, degrees of freedom (a tank with two feeds and one outlet)_ (`process-formulation`)  **[chapter to write]**
+  - **Mass, species, element and energy balances** (`balance-equations`)  **[to write, hidden]**
+  - **Accumulation** (`accumulation`)  **[to write, hidden]**
+  - **Recycle, purge and bypass** (`recycle-purge-bypass`)  **[to write, hidden]**
+- **2. Thermodynamics** (`thermo`, 28) -- entry `thermodynamic-system`
+  - **State, laws and properties** (`thermodynamics`, 5) -- entry `thermodynamic-system`
+    - _Gibbs energy and chemical potential_ (`gibbs-chemical-potential`)  **[chapter to write]**
+  - **Pure substances and cycles** (`pure-fluids-cycles`, 2)
+    - _entry: the P-v-T surface, saturation, quality_ (`pure-fluid-states`)  **[chapter to write]**
+    - _Rankine cycle (waits on C675)_ (`rankine-cycle`)  **[chapter to write]**
+  - **Mixtures and phase equilibrium** (`mixtures-phase-equilibrium`, 9)
+    - **Phase equilibrium** (`phase-equilibrium`, 2)
+      - _entry: equal chemical potential, the first bubble of an ideal binary_ (`phases-in-contact`)  **[chapter to write]**
+    - **Liquid-mixture models** (`mixtures`, 7) -- entry `four-ways-mixture`
+  - **Chemical equilibrium** (`chemical-equilibrium`, 7)
+    - _entry: extent of reaction and Gibbs energy_ (`reaction-equilibrium`)  **[chapter to write]**
+  - **Electrolyte solutions** (`electrolyte-solutions`, 4)
+    - _entry: a simple speciation with balances, electroneutrality and activities_ (`ionic-solutions`)  **[chapter to write]**
+  - **Exergy** (`exergy`, 1) -- entry `what-is-exergy`
+- **3. Transport phenomena** (`transport`, 2)
+  - _entry: local balance, convection, molecular transport, fluxes, gradients, boundary conditions_ (`local-balance`)  **[chapter to write]**
+  - **Dimensional analysis and scales** (`modelling`, 2) -- entry `correlation-simplicity`; not a development named by the synthesis
+  - **Momentum** (`momentum-transport`)  **[to write, hidden]**
+  - **Heat transfer** (`heat-transfer`)  **[to write, hidden]**
+  - **Mass transfer** (`mass-transfer`)  **[to write, hidden]**
+  - **Simultaneous transport** (`simultaneous-transport`)  **[to write, hidden]**
+- **4. Reaction engineering** (`reactors`, 10) -- entry `reactor-balances`; read as one sequence
+  - **Measurement of parameters** (`rate-parameters`, 1)
+  - **Ideal and non-isothermal reactors** (`ideal-reactors`, 5)
+  - **Catalysis** (`catalysis`, 2)
+  - **Mechanisms and networks** (`reaction-mechanisms`, 1)
+- **5. Unit operations** (`unit-operations`, 41)
+  - _entry: feed, product specifications, the transformation wanted, the physical principle (a feed, a purity and a recovery)_ (`unit-operation-principle`)  **[chapter to write]**
+  - **Fluid movement** (`pressure-and-flow`, 8) -- entry `flow-in-a-line`
+  - **Heating and cooling** (`heat`, 3) -- entry `heat-between-two-streams`
+  - **Separations** (`separations`, 29)
+    - **Distillation** (`distillation`, 11) -- entry `flash-operating-line`
+      - _the column as a system: feed, products, reflux, duties, overall balances_ (`column-as-a-system`)  **[chapter to write]**
+    - **Absorption and extraction** (`absorption-extraction`, 4) -- entry `kremser`
+    - **Adsorption** (`adsorption`, 6) -- entry `adsorption-isotherms`
+    - **Drying** (`drying`, 6) -- entry `drying-balance`
+    - **Membranes** (`membranes`, 2) -- entry `membrane-separation`
+  - **Phase contacting** (`phase-contacting`)  **[to write, hidden]**
+  - **Operations with solids** (`solids-operations`, 1)
+    - **Solid-liquid separation** (`solid-liquid-separation`, 1)
+- **6. Synthesis, design and economics of processes** (`design-economics`, 17)
+  - _entry: from the product and the capacity to the route, the integration and the investment decision_ (`product-to-investment`)  **[chapter to write]**
+  - **Synthesis** (`process-synthesis`, 1)
+  - **Energy integration** (`energy-integration`, 2)
+  - **Sizing and commercial selection** (`sizing-selection`, 1)
+  - **Layout and materials** (`layout-materials`, 3)
+  - **Batches** (`batch-plants`, 1)
+  - **Costs and risk** (`economics`, 9)
+- **7. Dynamics, instrumentation and control** (`control`, 6)
+  - _entry: response to a disturbance, measurement, effect of the manipulated variable (the tank of the balances)_ (`tank-response`)  **[chapter to write]**
+  - **Identification** (`identification`)  **[to write, hidden]**
+  - **Instrumentation** (`instrumentation`)  **[to write, hidden]**
+  - **Loops** (`control-loops`, 2)
+  - **Interaction and stability** (`interaction-stability`, 1)
+  - **Alarms and diagnosis** (`alarms-diagnosis`, 3)
+- **8. Process safety** (`safety`, 5) -- entry `process-safety`
+  - **Inherent safety** (`inherent-safety`, 1) -- entry `process-safety`
+  - **Scenarios and layers of protection** (`scenarios-layers`)  **[to write, hidden]**
+  - **Overpressure** (`overpressure-relief`, 1)
+  - **Fire and dispersion** (`fire-dispersion`, 2)
+  - **Containment** (`containment`, 1)
+- **9. Computational methods and data** (`computation-data`, 14)
+  - _entry: from equations and measurements to a verifiable result; F(x) = 0, residual, error, convergence_ (`equations-to-result`)  **[chapter to write]**
+  - **Properties and estimation** (`property-estimation`, 3)
+  - **Regression and validation** (`regression-validation`, 2)
+  - **Algebraic and differential equations** (`equations`, 2)
+  - **Flowsheets** (`flowsheets`, 3)
+  - **Optimisation** (`optimisation`, 4)
+- **Reference shelf** (`reference`, 3) -- look-up pages only
+
+Measured on this tree: 63 nodes under the root, 51 published, 12 to write;
+13 chapters to write; a chapter is at depth 4 at most (Unit operations >
+Separations > Drying > chapter).  Published chapters per branch: balances 0,
+thermodynamics 28, transport 2, reaction engineering 10, unit operations 41,
+design and economics 17, control 6, safety 5, computation and data 14; beside
+the index 2; reference shelf 3.  Total 128.
+
+What following the synthesis costs, said before it is seen on a screen:
+
+* **Branch 1 is not drawn.**  It has no chapter.  It is the synthesis's first
+  priority (its step 5) and the first BACKLOG item of section 5.
+  `limiting-reactant` (the ratios of a recycle loop) is the nearest page; it
+  stays in Reaction engineering, where its entry chapter links it by name
+  (`gui/tests/reactorBalances.test.ts:207-213`), and is the first reference
+  `recycle-purge-bypass` gets when it has a chapter.
+* **Branch 3 has two chapters**, in a node the synthesis does not name
+  (dimensional analysis and scales).  The equipment is in branch 5, as the
+  synthesis rules.  Two pages are on the border and are NOT moved:
+  `heat-between-two-streams` (the wall between two fluids, U before UA, which
+  the synthesis's section 5 lists under heat transfer) is the entry of Heating
+  and cooling, built on 12-12 to cure that family's S1 defect; moving it would
+  put the defect back.  `one-flux-many-units` (film and overall coefficients)
+  is chapter 3 of Absorption and extraction.  Both are referenced from branch
+  3 and are the first candidates when `heat-transfer` and `mass-transfer` get
+  their entries.
+* **Branch 5 holds 41 of 128.**  The interface shows one level at a time
+  (section 6), so the reader sees five developments, then five separations,
+  then the chapters.
+* **Single-chapter nodes exist** (Exergy, Synthesis, Batches, Containment,
+  Solid-liquid separation and others): the tree says where the next chapter
+  goes.  The interface draws such a node as its one chapter (section 6).
+* **Four memberships move** from where the registry has them today (tests in
+  section 7.1): `two-roots` from `phase-equilibrium` to `pure-fluids-cycles`
+  (companion design, decision 4, now possible because a node needs no
+  entry to exist); `what-is-exergy` from `heat` to `exergy` (a development of
+  branch 2 in the synthesis); `pinch-composite` and `utilities-heat-quality`
+  from `heat` to `energy-integration` (branch 6 in the synthesis).  Heating and
+  cooling keeps three chapters and references the three that left.
+  `STUDENT_WORDS_FAMILIES` (`originKinds.ts`) gains `pure-fluids-cycles`,
+  `exergy` and `energy-integration` so those four pages keep their origin
+  words and caption.
+
+### 3.3 The reference shelf: look-up only
+
+| tool | why it is looked up, not taught in sequence | referenced from |
 |---|---|---|
-| `rules-of-thumb` | an index of the Process Design Heuristics guide: looked up, not taught in sequence | Process design |
-| `tree-of-chemistry` | a graph of a hundred products: looked up by product | Process design |
-| `open-molecular-tools` | a catalogue of open programs with their licences | Property data and regression, Liquid-mixture models |
-| `filter-press-cycle` | NOT PLACED: a teaching chapter (cake filtration) whose family, Solid-liquid separation, does not exist and would have one chapter | Drying (the cake is the dryer's feed) |
+| `rules-of-thumb` | the index of the Process Design Heuristics guide | Sizing and commercial selection |
+| `tree-of-chemistry` | a graph of a hundred products, entered by product | Synthesis |
+| `open-molecular-tools` | a catalogue of open programs with their licences | Properties and estimation, Liquid-mixture models |
 
-`filter-press-cycle` is the one tool of the 128 this design cannot give a
-family.  It leaves the shelf the day a second solid-liquid chapter exists
-(sedimentation, centrifugation); the first three stay.
+A tool that fits no node is not shelved: it shows a node the tree lacks.
+`filter-press-cycle` is the case: its home is Unit operations > Operations
+with solids > Solid-liquid separation, the only published chapter of that
+node.
 
-## 4. Every live tool and its one home
+## 4. The inventory mapped onto the tree
 
-Columns: level I/C/A (introductory, core, advanced); "discipline" and "family
-today" as in the registry on `ab9c2cb307`; "home" is the family (by title) or
-the shelf; "position" is the chapter number and its short label in the family
-row (existing labels kept; new ones proposed); "also taught in" are the
-families whose `seeAlso` names the tool.  The table is generated by a script
-that asserts the 128 ids are each placed once and that no existing membership
-moves.
+All 128 live tools, in tree order.  Columns: level I/C/A; "discipline" and
+"family today" as in the registry on `ab9c2cb307`; "home" is the path of the
+node and its id; "position" is the chapter's number in that node and its
+short label (existing labels kept, new ones proposed); "also in" are the
+nodes whose `seeAlso` names the tool.  Generated by a script that asserts
+every id is placed exactly once, every reference points to a published node
+other than the home, and lists the memberships that move (the four of 3.2).
+Every one of the 67 tools that had no family has a node; none is unplaced.
 
-| id | label | lv | discipline today | family today | home | position | also taught in |
+| id | label | lv | discipline today | family today | home (node id) | position | also in |
 |---|---|---|---|---|---|---|---|
-| `case-assembly` | Assembly of a case from its dictionaries | I | How Choupo works | none | How Choupo works | 1. Case | - |
-| `run-log` | The run log | I | How Choupo works | none | How Choupo works | 2. Run log | - |
-| `thermodynamic-system` | System, state and balances | I | Thermodynamics | thermodynamics | Thermodynamics | 1. Balances | - |
-| `what-is-temperature` | Temperature | I | Thermodynamics | thermodynamics | Thermodynamics | 2. Temperature | - |
-| `thermometer-trust` | Thermometer validation | C | Thermodynamics | none | Thermodynamics | 3. Thermometry | - |
-| `what-is-entropy` | Entropy | I | Thermodynamics | thermodynamics | Thermodynamics | 4. Entropy | - |
-| `thermo-experiments` | Experiments in thermodynamics | I | Thermodynamics | thermodynamics | Thermodynamics | 5. Experiments | - |
-| `two-roots` | Roots of a cubic equation of state | C | Separations & phase equilibria | phase-equilibrium | Phase equilibrium | 1. Cubic roots | - |
-| `how-many-phases` | Phase stability and the tangent plane | A | Separations & phase equilibria | phase-equilibrium | Phase equilibrium | 2. Stability | - |
-| `sle-pair` | Pair parameters from the solubility of a solid | A | Property data & parameters | none | Phase equilibrium | 3. Solid-liquid | Property data and regression, Liquid-mixture models |
-| `pcsaft-theory` | PC-SAFT equation of state | A | Thermodynamics | none | Phase equilibrium | 4. PC-SAFT | - |
-| `four-ways-mixture` | Mixture models by the information they require (NRTL · UNIFAC · COSMO-SAC · PC-SAFT) | A | Thermodynamics | mixtures | Liquid-mixture models | 1. Models | Phase equilibrium |
-| `local-composition` | Local-composition models (Wilson · NRTL · UNIQUAC) | A | Thermodynamics | mixtures | Liquid-mixture models | 2. Local composition | - |
-| `unifac-theory` | UNIFAC (activity coefficients from groups) | A | Thermodynamics | mixtures | Liquid-mixture models | 3. UNIFAC | - |
-| `cosmo-sac-theory` | COSMO-SAC | A | Thermodynamics | none | Liquid-mixture models | 4. COSMO-SAC | - |
-| `solvent-mixture` | Choosing a solvent, or a solvent mixture | C | Thermodynamics | none | Liquid-mixture models | 5. Solvent choice | - |
-| `database-to-parameters` | Binary parameters from measured data | A | Property data & parameters | mixtures | Liquid-mixture models | 6. Regression | Property data and regression |
-| `fitted-model-limits` | Validity of fitted activity-coefficient models | C | Thermodynamics | mixtures | Liquid-mixture models | 7. Validity | - |
-| `standard-state` | Enthalpy, standard state and equilibrium | C | Thermodynamics | none | Chemical equilibrium | 1. Standard state | - |
-| `reaction-enthalpy` | Reaction enthalpy and temperature | C | Reaction engineering | none | Chemical equilibrium | 2. Reaction enthalpy | Reactors |
-| `equilibrium-landscapes` | Equilibrium composition maps and the temperature approach | C | Reaction engineering | none | Chemical equilibrium | 3. Maps | Reactors |
-| `declared-pathways` | Equilibrium over declared reactions | A | Reaction engineering | none | Chemical equilibrium | 4. Declared reactions | - |
-| `element-potential` | Element potentials: how a Gibbs reactor solves | A | Flowsheeting & numerics | none | Chemical equilibrium | 5. Element potentials | Numerics and flowsheeting |
-| `claus-gibbs` | Gibbs equilibrium: the Claus thermal stage | A | Reaction engineering | none | Chemical equilibrium | 6. Claus furnace | - |
-| `syngas` | Synthesis gas: one gas, many products | C | Reaction engineering | none | Chemical equilibrium | 7. Synthesis gas | - |
-| `bjerrum` | Carbonate speciation against pH (Bjerrum) | C | Thermodynamics | none | Electrolyte solutions | 1. Speciation | - |
-| `electrolyte-models` | Activity models for aqueous electrolytes | A | Property data & parameters | none | Electrolyte solutions | 2. Activity models | - |
-| `salt-mixing` | Salt mixtures: Pitzer mixing parameters from ternary solubility | A | Property data & parameters | none | Electrolyte solutions | 3. Salt solubility | Property data and regression |
-| `sour-water` | Sour-water stripping: speciation and the reactive column | C | Separations & phase equilibria | none | Electrolyte solutions | 4. Volatile weak electrolytes | Distillation, Absorption and extraction |
-| `property-origins` | Origin of property data (measurement, correlation, Joback) | C | Property data & parameters | none | Property data and regression | 1. Origins | - |
-| `property-data-sources` | Sources of property data (selection, licence, provenance) | I | Property data & parameters | none | Property data and regression | 2. Sources | - |
-| `property-trust` | Consistency of property data | C | Property data & parameters | none | Property data and regression | 3. Consistency | - |
-| `least-squares` | Least squares: what a fitted parameter is worth | C | Property data & parameters | none | Property data and regression | 4. Least squares | Numerics and flowsheeting |
-| `sentence-to-decision` | Fitting and testing a binary pair: from a request to a decision | A | Property data & parameters | none | Property data and regression | 5. Fit and verdict | - |
-| `correlation-simplicity` | Dimensional analysis and the form of correlations | I | Modelling & scale-up | none | Modelling and scale-up | 1. Dimensional analysis | - |
-| `fast-and-slow` | Separation of time scales | A | Modelling & scale-up | none | Modelling and scale-up | 2. Time scales | Control and dynamics |
-| `flow-in-a-line` | Flow of a fluid in a line | C | Hydraulics & control | pressure-and-flow | Pressure and flow | 1. Line | - |
-| `pump-system` | Centrifugal pump in its system | C | Hydraulics & control | pressure-and-flow | Pressure and flow | 2. Pump | - |
-| `gas-line` | Compressible flow of a gas in a pipe | C | Hydraulics & control | pressure-and-flow | Pressure and flow | 3. Gas line | - |
-| `laval-nozzle` | Compressible flow in a nozzle and the steam ejector | C | Hydraulics & control | pressure-and-flow | Pressure and flow | 4. Nozzle and ejector | Distillation |
-| `control-valve` | Control valves: installed characteristic and gain | C | Hydraulics & control | pressure-and-flow | Pressure and flow | 5. Valve | Control and dynamics |
-| `letdown` | Large pressure letdown: throttling, flashing, choked flow and cavitation | A | Hydraulics & control | pressure-and-flow | Pressure and flow | 6. Letdown | Thermodynamics, Process safety |
-| `compression` | Gas compression: work, head, efficiency and staging | C | Hydraulics & control | pressure-and-flow | Pressure and flow | 7. Compression | Thermodynamics |
-| `compressor-choice` | Compressor selection | C | Hydraulics & control | pressure-and-flow | Pressure and flow | 8. Selection | Process design |
-| `heat-between-two-streams` | Heat transfer between two streams | C | Heat transfer & energy | heat | Heat | 1. Two streams | - |
-| `entu` | Heat exchanger rating (ε-NTU) | C | Heat transfer & energy | heat | Heat | 2. Rating | - |
-| `merkel` | Cooling towers (Merkel) | C | Heat transfer & energy | heat | Heat | 3. Tower | Drying |
-| `what-is-exergy` | Exergy | C | Thermodynamics | heat | Heat | 4. Exergy | Thermodynamics |
-| `utilities-heat-quality` | Heating and cooling utilities | C | Heat transfer & energy | heat | Heat | 5. Utilities | Process design |
-| `pinch-composite` | Pinch analysis | C | Heat transfer & energy | heat | Heat | 6. Pinch | Process design |
-| `flash-operating-line` | Equilibrium flash | C | Separations & phase equilibria | distillation | Distillation | 1. Flash | Phase equilibrium |
-| `glass-column` | The glass column: a distillation column seen from inside | C | Separations & phase equilibria | distillation | Distillation | 2. Glass column | - |
-| `mccabe` | Distillation (McCabe-Thiele) | C | Separations & phase equilibria | distillation | Distillation | 3. McCabe-Thiele | - |
-| `ponchon-savarit` | Ponchon-Savarit method | C | Separations & phase equilibria | distillation | Distillation | 4. Ponchon-Savarit | - |
-| `fug` | Shortcut column design (FUG) | C | Separations & phase equilibria | distillation | Distillation | 5. Shortcut | - |
-| `column-design` | Column design | C | Separations & phase equilibria | distillation | Distillation | 6. Design | Process design |
-| `feed-stage` | Feed-stage location | C | Separations & phase equilibria | distillation | Distillation | 7. Feed | - |
-| `rayleigh` | Batch distillation (Rayleigh) | C | Separations & phase equilibria | none | Distillation | 8. Batch | - |
-| `equilibrium-or-rate-based` | Equilibrium-stage and rate-based column models | A | Separations & phase equilibria | distillation | Distillation | 9. Models | - |
-| `residue-curves` | Residue curve maps (azeotropic and extractive distillation) | A | Separations & phase equilibria | none | Distillation | 10. Azeotropic | - |
-| `column-network` | A network of columns | A | Separations & phase equilibria | distillation | Distillation | 11. Network | - |
-| `kremser` | Stagewise absorption and stripping | C | Separations & phase equilibria | absorption-extraction | Absorption and extraction | 1. Stages | - |
-| `transfer-unit` | Height of a packed column: transfer units | C | Separations & phase equilibria | absorption-extraction | Absorption and extraction | 2. Height | - |
-| `one-flux-many-units` | Mass-transfer coefficients | C | Separations & phase equilibria | absorption-extraction | Absorption and extraction | 3. Coefficients | Modelling and scale-up, Membranes |
-| `hunter-nash` | Liquid-liquid extraction (Hunter-Nash) | C | Separations & phase equilibria | absorption-extraction | Absorption and extraction | 4. Extraction | Phase equilibrium |
-| `adsorption-isotherms` | Adsorption isotherms from laboratory data | C | Separations & phase equilibria | adsorption | Adsorption | 1. Isotherm | - |
-| `batch-adsorption` | Batch adsorption in a stirred tank | C | Separations & phase equilibria | adsorption | Adsorption | 2. Batch | - |
-| `breakthrough` | Fixed-bed adsorption: the breakthrough curve | C | Separations & phase equilibria | adsorption | Adsorption | 3. Bed | - |
-| `lub-scaleup` | Scale-up of a fixed-bed adsorber (length of unused bed) | C | Separations & phase equilibria | adsorption | Adsorption | 4. Scale-up | - |
-| `chromatography` | Elution chromatography | C | Separations & phase equilibria | adsorption | Adsorption | 5. Chromatography | - |
-| `adsorbent-selection` | Selection of an adsorbent | C | Separations & phase equilibria | adsorption | Adsorption | 6. Selection | Process design |
-| `drying-balance` | Moisture and heat balances of a dryer | C | Heat transfer & energy | drying | Drying | 1. Balances | - |
-| `psychro` | Psychrometrics | C | Heat transfer & energy | drying | Drying | 2. Gas-side chart | - |
-| `which-towel-dries-first` | Equilibrium moisture content | C | Heat transfer & energy | drying | Drying | 3. Equilibrium | - |
-| `drying` | Drying curve (batch dryer) | C | Heat transfer & energy | drying | Drying | 4. Curve | - |
-| `dryer-selection` | Selection of dryers | C | Separations & phase equilibria | drying | Drying | 5. Selection | Process design |
-| `why-did-it-not-dry` | Dryer diagnosis | C | Separations & phase equilibria | drying | Drying | 6. Diagnosis | - |
-| `membrane-separation` | The membrane as a separator | C | Separations & phase equilibria | membranes | Membranes | 1. Separator | - |
-| `batch-membrane` | Batch membrane filtration (UF/NF) | C | Separations & phase equilibria | membranes | Membranes | 2. Batch filtration | - |
-| `reactor-balances` | Mole and energy balances of a chemical reactor | C | Reaction engineering | reactors | Reactors | 1. Balances | - |
-| `how-do-we-know-k` | Measurement of rate constants | C | Reaction engineering | reactors | Reactors | 2. Rate constants | - |
-| `methane-assembly` | Assembly of a methane combustion mechanism | A | Reaction engineering | none | Reactors | 3. Mechanism | - |
-| `levenspiel` | Reactor sizing: the Levenspiel plot | C | Reaction engineering | reactors | Reactors | 4. Sizing | - |
-| `reactor-ladder` | Reactor models by the data available | I | Reaction engineering | reactors | Reactors | 5. Models | - |
-| `approach-to-equilibrium` | Gibbs reactor and approach to equilibrium | C | Reaction engineering | reactors | Reactors | 6. Equilibrium limit | Chemical equilibrium |
-| `limiting-reactant` | Limiting reactant and feed ratio in a recycle loop | I | Reaction engineering | reactors | Reactors | 7. Feed ratio | Numerics and flowsheeting |
-| `vanheerden` | Multiple steady states of an adiabatic CSTR (Van Heerden) | C | Reaction engineering | reactors | Reactors | 8. Stability | Control and dynamics, Process safety |
-| `thiele` | Catalyst pellet (Thiele modulus) | C | Reaction engineering | reactors | Reactors | 9. Pellet | Modelling and scale-up |
-| `fluidised-beds` | Fluidised beds: minimum fluidisation, regimes and bubbles | C | Separations & phase equilibria | reactors | Reactors | 10. Fluidised bed | - |
-| `front-end-loading` | Front-end loading and estimate classes | I | Process design & economics | none | Process design | 1. Stages | - |
-| `route-screening` | Screening routes to a product (methanol) | C | Process design & economics | none | Process design | 2. Route | Chemical equilibrium |
-| `calculated-to-bought` | From the calculated to the bought | C | Process design & economics | none | Process design | 3. Bought size | Heat |
-| `materials` | Materials of construction, seals and gaskets | C | Process design & economics | none | Process design | 4. Materials | - |
-| `plant-layout` | Plant layout: where each item stands, and why | C | Process design & economics | none | Process design | 5. Layout | Process safety |
-| `gmp-layout` | The GMP interior of a tablet plant: rooms, air and the ways through them | C | Process design & economics | none | Process design | 6. GMP building | - |
-| `campaign-plan` | Batch plant organisation: lots, campaigns and the Gantt chart | C | Process design & economics | none | Process design | 7. Batch plant | Economics |
-| `plant-cost` | Capital cost of a plant | C | Process design & economics | none | Economics | 1. Capital cost | Process design |
-| `plant-running-cost` | Operating cost, cash flow and break-even of a plant | C | Process design & economics | none | Economics | 2. Operating cost and cash flow | - |
-| `economics-errors` | Errors in the economics of a plant | C | Process design & economics | none | Economics | 3. Errors | - |
-| `site-process-price` | Where to build it, what to make, and what it sells for | C | Process design & economics | none | Economics | 4. Site and price | - |
-| `demand-forecast` | Demand forecast for a drug product | C | Process design & economics | none | Economics | 5. Demand | - |
-| `patent-expiry` | Patent expiry and generic entry | I | Process design & economics | none | Economics | 6. Patent expiry | - |
-| `ip-strategy` | Intellectual property as competitive strategy | I | Process design & economics | none | Economics | 7. Intellectual property | - |
-| `sines-pta` | Economic appraisal and project risk: lessons from the Sines PTA plant | C | Process design & economics | none | Economics | 8. Case study | - |
-| `loop-placement` | Where to put a control loop | C | Hydraulics & control | none | Control and dynamics | 1. Loops | - |
-| `bode` | Frequency response (Bode diagram) | C | Hydraulics & control | none | Control and dynamics | 2. Frequency response | - |
-| `column-control` | Distillation column control | C | Hydraulics & control | none | Control and dynamics | 3. Column | Distillation |
-| `operator-panels` | Operator panels and alarms | C | Hydraulics & control | none | Control and dynamics | 4. Panels and alarms | - |
-| `fault-diagnosis` | Fault detection and diagnosis | C | Hydraulics & control | none | Control and dynamics | 5. Faults | - |
-| `data-reconciliation` | Data reconciliation, and how Bayes helps | A | Hydraulics & control | none | Control and dynamics | 6. Reconciliation | Property data and regression |
-| `process-safety` | Process safety: inherent safety and layers of protection | I | Process safety | none | Process safety | 1. Inherent safety | Reactors |
-| `overpressure` | Designing for overpressure: scenarios, devices and relief sizing | C | Process safety | none | Process safety | 2. Relief | - |
-| `bund` | Secondary containment: designing a bund | C | Process safety | none | Process safety | 3. Containment | - |
-| `pool-fire` | Pool-fire radiation and the distance it sets | C | Process safety | none | Process safety | 4. Fire | - |
-| `stack-dispersion` | Stack height: Gaussian plume dispersion | C | Process safety | none | Process safety | 5. Dispersion | - |
-| `relaxation` | Relaxation (the first rung of recycle numerics) | C | Flowsheeting & numerics | none | Numerics and flowsheeting | 1. Relaxation | - |
-| `wegstein` | Wegstein acceleration (closing a recycle) | C | Flowsheeting & numerics | none | Numerics and flowsheeting | 2. Wegstein | - |
-| `tear-streams` | Tear streams (where to cut a recycle) | C | Flowsheeting & numerics | none | Numerics and flowsheeting | 3. Tears | - |
-| `linear-algebra-without-pain` | Linear algebra of the Newton step | C | Flowsheeting & numerics | none | Numerics and flowsheeting | 4. Linear algebra | - |
-| `stiff-chemistry` | Stiff chemical kinetics and stiff integrators | A | Flowsheeting & numerics | none | Numerics and flowsheeting | 5. Stiff integration | Reactors |
-| `active-set-qp` | Quadratic programming with constraints (active set) | A | Flowsheeting & numerics | none | Numerics and flowsheeting | 6. Quadratic programme | - |
-| `quasi-newton` | Quasi-Newton methods: DFP and BFGS | A | Flowsheeting & numerics | none | Numerics and flowsheeting | 7. Quasi-Newton | - |
-| `optimizers` | Optimisation of a flowsheet | A | Flowsheeting & numerics | none | Numerics and flowsheeting | 8. Optimisation | - |
-| `interior-point` | Interior-point method: barrier, filter and restoration | A | Flowsheeting & numerics | none | Numerics and flowsheeting | 9. Interior point | - |
-| `rules-of-thumb` | Design heuristics (choosing equipment before simulating) | I | Heat transfer & energy | none | Reference shelf | 1. Design heuristics | Process design |
-| `tree-of-chemistry` | The tree of chemistry: a hundred products, eleven roots | I | Process design & economics | none | Reference shelf | 2. Tree of chemistry | Process design |
-| `open-molecular-tools` | From molecular structure to properties: the open tools | A | Property data & parameters | none | Reference shelf | 3. Open molecular tools | Property data and regression, Liquid-mixture models |
-| `filter-press-cycle` | Cake filtration: the filter-press cycle | C | Separations & phase equilibria | none | Reference shelf | 4. Cake filtration | Drying |
+| `case-assembly` | Assembly of a case from its dictionaries | I | How Choupo works | none | How Choupo works (`how-choupo-works`) | 1. Case | - |
+| `run-log` | The run log | I | How Choupo works | none | How Choupo works (`how-choupo-works`) | 2. Run log | - |
+| `thermodynamic-system` | System, state and balances | I | Thermodynamics | thermodynamics | Thermodynamics > State, laws and properties (`thermodynamics`) | 1. Balances | - |
+| `what-is-temperature` | Temperature | I | Thermodynamics | thermodynamics | Thermodynamics > State, laws and properties (`thermodynamics`) | 2. Temperature | - |
+| `thermometer-trust` | Thermometer validation | C | Thermodynamics | none | Thermodynamics > State, laws and properties (`thermodynamics`) | 3. Thermometry | - |
+| `what-is-entropy` | Entropy | I | Thermodynamics | thermodynamics | Thermodynamics > State, laws and properties (`thermodynamics`) | 4. Entropy | - |
+| `thermo-experiments` | Experiments in thermodynamics | I | Thermodynamics | thermodynamics | Thermodynamics > State, laws and properties (`thermodynamics`) | 5. Experiments | - |
+| `two-roots` | Roots of a cubic equation of state | C | Separations & phase equilibria | phase-equilibrium | Thermodynamics > Pure substances and cycles (`pure-fluids-cycles`) | 1. Cubic roots | `phase-equilibrium` |
+| `pcsaft-theory` | PC-SAFT equation of state | A | Thermodynamics | none | Thermodynamics > Pure substances and cycles (`pure-fluids-cycles`) | 2. PC-SAFT | - |
+| `how-many-phases` | Phase stability and the tangent plane | A | Separations & phase equilibria | phase-equilibrium | Thermodynamics > Mixtures and phase equilibrium > Phase equilibrium (`phase-equilibrium`) | 1. Stability | - |
+| `sle-pair` | Pair parameters from the solubility of a solid | A | Property data & parameters | none | Thermodynamics > Mixtures and phase equilibrium > Phase equilibrium (`phase-equilibrium`) | 2. Solid-liquid | `regression-validation` |
+| `four-ways-mixture` | Mixture models by the information they require (NRTL · UNIFAC · COSMO-SAC · PC-SAFT) | A | Thermodynamics | mixtures | Thermodynamics > Mixtures and phase equilibrium > Liquid-mixture models (`mixtures`) | 1. Models | - |
+| `local-composition` | Local-composition models (Wilson · NRTL · UNIQUAC) | A | Thermodynamics | mixtures | Thermodynamics > Mixtures and phase equilibrium > Liquid-mixture models (`mixtures`) | 2. Local composition | - |
+| `unifac-theory` | UNIFAC (activity coefficients from groups) | A | Thermodynamics | mixtures | Thermodynamics > Mixtures and phase equilibrium > Liquid-mixture models (`mixtures`) | 3. UNIFAC | - |
+| `cosmo-sac-theory` | COSMO-SAC | A | Thermodynamics | none | Thermodynamics > Mixtures and phase equilibrium > Liquid-mixture models (`mixtures`) | 4. COSMO-SAC | - |
+| `solvent-mixture` | Choosing a solvent, or a solvent mixture | C | Thermodynamics | none | Thermodynamics > Mixtures and phase equilibrium > Liquid-mixture models (`mixtures`) | 5. Solvent choice | - |
+| `database-to-parameters` | Binary parameters from measured data | A | Property data & parameters | mixtures | Thermodynamics > Mixtures and phase equilibrium > Liquid-mixture models (`mixtures`) | 6. Regression | `regression-validation` |
+| `fitted-model-limits` | Validity of fitted activity-coefficient models | C | Thermodynamics | mixtures | Thermodynamics > Mixtures and phase equilibrium > Liquid-mixture models (`mixtures`) | 7. Validity | - |
+| `standard-state` | Enthalpy, standard state and equilibrium | C | Thermodynamics | none | Thermodynamics > Chemical equilibrium (`chemical-equilibrium`) | 1. Standard state | - |
+| `reaction-enthalpy` | Reaction enthalpy and temperature | C | Reaction engineering | none | Thermodynamics > Chemical equilibrium (`chemical-equilibrium`) | 2. Reaction enthalpy | `ideal-reactors` |
+| `equilibrium-landscapes` | Equilibrium composition maps and the temperature approach | C | Reaction engineering | none | Thermodynamics > Chemical equilibrium (`chemical-equilibrium`) | 3. Maps | `ideal-reactors` |
+| `declared-pathways` | Equilibrium over declared reactions | A | Reaction engineering | none | Thermodynamics > Chemical equilibrium (`chemical-equilibrium`) | 4. Declared reactions | - |
+| `element-potential` | Element potentials: how a Gibbs reactor solves | A | Flowsheeting & numerics | none | Thermodynamics > Chemical equilibrium (`chemical-equilibrium`) | 5. Element potentials | `equations` |
+| `claus-gibbs` | Gibbs equilibrium: the Claus thermal stage | A | Reaction engineering | none | Thermodynamics > Chemical equilibrium (`chemical-equilibrium`) | 6. Claus furnace | - |
+| `syngas` | Synthesis gas: one gas, many products | C | Reaction engineering | none | Thermodynamics > Chemical equilibrium (`chemical-equilibrium`) | 7. Synthesis gas | - |
+| `bjerrum` | Carbonate speciation against pH (Bjerrum) | C | Thermodynamics | none | Thermodynamics > Electrolyte solutions (`electrolyte-solutions`) | 1. Speciation | - |
+| `electrolyte-models` | Activity models for aqueous electrolytes | A | Property data & parameters | none | Thermodynamics > Electrolyte solutions (`electrolyte-solutions`) | 2. Activity models | - |
+| `salt-mixing` | Salt mixtures: Pitzer mixing parameters from ternary solubility | A | Property data & parameters | none | Thermodynamics > Electrolyte solutions (`electrolyte-solutions`) | 3. Salt solubility | `regression-validation` |
+| `sour-water` | Sour-water stripping: speciation and the reactive column | C | Separations & phase equilibria | none | Thermodynamics > Electrolyte solutions (`electrolyte-solutions`) | 4. Volatile weak electrolytes | `distillation`, `absorption-extraction` |
+| `what-is-exergy` | Exergy | C | Thermodynamics | heat | Thermodynamics > Exergy (`exergy`) | 1. Exergy | `heat`, `energy-integration` |
+| `correlation-simplicity` | Dimensional analysis and the form of correlations | I | Modelling & scale-up | none | Transport phenomena > Dimensional analysis and scales (`modelling`) | 1. Dimensional analysis | - |
+| `fast-and-slow` | Separation of time scales | A | Modelling & scale-up | none | Transport phenomena > Dimensional analysis and scales (`modelling`) | 2. Time scales | `interaction-stability` |
+| `reactor-balances` | Mole and energy balances of a chemical reactor | C | Reaction engineering | reactors | Reaction engineering (`reactors`) | 1. Balances | - |
+| `how-do-we-know-k` | Measurement of rate constants | C | Reaction engineering | reactors | Reaction engineering > Measurement of parameters (`rate-parameters`) | 1. Rate constants | - |
+| `levenspiel` | Reactor sizing: the Levenspiel plot | C | Reaction engineering | reactors | Reaction engineering > Ideal and non-isothermal reactors (`ideal-reactors`) | 1. Sizing | - |
+| `reactor-ladder` | Reactor models by the data available | I | Reaction engineering | reactors | Reaction engineering > Ideal and non-isothermal reactors (`ideal-reactors`) | 2. Models | - |
+| `approach-to-equilibrium` | Gibbs reactor and approach to equilibrium | C | Reaction engineering | reactors | Reaction engineering > Ideal and non-isothermal reactors (`ideal-reactors`) | 3. Equilibrium limit | `chemical-equilibrium` |
+| `limiting-reactant` | Limiting reactant and feed ratio in a recycle loop | I | Reaction engineering | reactors | Reaction engineering > Ideal and non-isothermal reactors (`ideal-reactors`) | 4. Feed ratio | `flowsheets` |
+| `vanheerden` | Multiple steady states of an adiabatic CSTR (Van Heerden) | C | Reaction engineering | reactors | Reaction engineering > Ideal and non-isothermal reactors (`ideal-reactors`) | 5. Stability | `interaction-stability`, `inherent-safety` |
+| `thiele` | Catalyst pellet (Thiele modulus) | C | Reaction engineering | reactors | Reaction engineering > Catalysis (`catalysis`) | 1. Pellet | `modelling` |
+| `fluidised-beds` | Fluidised beds: minimum fluidisation, regimes and bubbles | C | Separations & phase equilibria | reactors | Reaction engineering > Catalysis (`catalysis`) | 2. Fluidised bed | `solid-liquid-separation` |
+| `methane-assembly` | Assembly of a methane combustion mechanism | A | Reaction engineering | none | Reaction engineering > Mechanisms and networks (`reaction-mechanisms`) | 1. Mechanism | - |
+| `flow-in-a-line` | Flow of a fluid in a line | C | Hydraulics & control | pressure-and-flow | Unit operations > Fluid movement (`pressure-and-flow`) | 1. Line | `modelling` |
+| `pump-system` | Centrifugal pump in its system | C | Hydraulics & control | pressure-and-flow | Unit operations > Fluid movement (`pressure-and-flow`) | 2. Pump | - |
+| `gas-line` | Compressible flow of a gas in a pipe | C | Hydraulics & control | pressure-and-flow | Unit operations > Fluid movement (`pressure-and-flow`) | 3. Gas line | - |
+| `laval-nozzle` | Compressible flow in a nozzle and the steam ejector | C | Hydraulics & control | pressure-and-flow | Unit operations > Fluid movement (`pressure-and-flow`) | 4. Nozzle and ejector | `distillation` |
+| `control-valve` | Control valves: installed characteristic and gain | C | Hydraulics & control | pressure-and-flow | Unit operations > Fluid movement (`pressure-and-flow`) | 5. Valve | `control-loops` |
+| `letdown` | Large pressure letdown: throttling, flashing, choked flow and cavitation | A | Hydraulics & control | pressure-and-flow | Unit operations > Fluid movement (`pressure-and-flow`) | 6. Letdown | `pure-fluids-cycles`, `overpressure-relief` |
+| `compression` | Gas compression: work, head, efficiency and staging | C | Hydraulics & control | pressure-and-flow | Unit operations > Fluid movement (`pressure-and-flow`) | 7. Compression | `pure-fluids-cycles` |
+| `compressor-choice` | Compressor selection | C | Hydraulics & control | pressure-and-flow | Unit operations > Fluid movement (`pressure-and-flow`) | 8. Selection | `sizing-selection` |
+| `heat-between-two-streams` | Heat transfer between two streams | C | Heat transfer & energy | heat | Unit operations > Heating and cooling (`heat`) | 1. Two streams | `modelling` |
+| `entu` | Heat exchanger rating (ε-NTU) | C | Heat transfer & energy | heat | Unit operations > Heating and cooling (`heat`) | 2. Rating | - |
+| `merkel` | Cooling towers (Merkel) | C | Heat transfer & energy | heat | Unit operations > Heating and cooling (`heat`) | 3. Tower | - |
+| `flash-operating-line` | Equilibrium flash | C | Separations & phase equilibria | distillation | Unit operations > Separations > Distillation (`distillation`) | 1. Flash | `phase-equilibrium` |
+| `glass-column` | The glass column: a distillation column seen from inside | C | Separations & phase equilibria | distillation | Unit operations > Separations > Distillation (`distillation`) | 2. Glass column | - |
+| `mccabe` | Distillation (McCabe-Thiele) | C | Separations & phase equilibria | distillation | Unit operations > Separations > Distillation (`distillation`) | 3. McCabe-Thiele | - |
+| `ponchon-savarit` | Ponchon-Savarit method | C | Separations & phase equilibria | distillation | Unit operations > Separations > Distillation (`distillation`) | 4. Ponchon-Savarit | - |
+| `fug` | Shortcut column design (FUG) | C | Separations & phase equilibria | distillation | Unit operations > Separations > Distillation (`distillation`) | 5. Shortcut | - |
+| `column-design` | Column design | C | Separations & phase equilibria | distillation | Unit operations > Separations > Distillation (`distillation`) | 6. Design | `sizing-selection` |
+| `feed-stage` | Feed-stage location | C | Separations & phase equilibria | distillation | Unit operations > Separations > Distillation (`distillation`) | 7. Feed | - |
+| `rayleigh` | Batch distillation (Rayleigh) | C | Separations & phase equilibria | none | Unit operations > Separations > Distillation (`distillation`) | 8. Batch | - |
+| `equilibrium-or-rate-based` | Equilibrium-stage and rate-based column models | A | Separations & phase equilibria | distillation | Unit operations > Separations > Distillation (`distillation`) | 9. Models | - |
+| `residue-curves` | Residue curve maps (azeotropic and extractive distillation) | A | Separations & phase equilibria | none | Unit operations > Separations > Distillation (`distillation`) | 10. Azeotropic | - |
+| `column-network` | A network of columns | A | Separations & phase equilibria | distillation | Unit operations > Separations > Distillation (`distillation`) | 11. Network | - |
+| `kremser` | Stagewise absorption and stripping | C | Separations & phase equilibria | absorption-extraction | Unit operations > Separations > Absorption and extraction (`absorption-extraction`) | 1. Stages | - |
+| `transfer-unit` | Height of a packed column: transfer units | C | Separations & phase equilibria | absorption-extraction | Unit operations > Separations > Absorption and extraction (`absorption-extraction`) | 2. Height | - |
+| `one-flux-many-units` | Mass-transfer coefficients | C | Separations & phase equilibria | absorption-extraction | Unit operations > Separations > Absorption and extraction (`absorption-extraction`) | 3. Coefficients | `modelling`, `membranes` |
+| `hunter-nash` | Liquid-liquid extraction (Hunter-Nash) | C | Separations & phase equilibria | absorption-extraction | Unit operations > Separations > Absorption and extraction (`absorption-extraction`) | 4. Extraction | `phase-equilibrium` |
+| `adsorption-isotherms` | Adsorption isotherms from laboratory data | C | Separations & phase equilibria | adsorption | Unit operations > Separations > Adsorption (`adsorption`) | 1. Isotherm | - |
+| `batch-adsorption` | Batch adsorption in a stirred tank | C | Separations & phase equilibria | adsorption | Unit operations > Separations > Adsorption (`adsorption`) | 2. Batch | - |
+| `breakthrough` | Fixed-bed adsorption: the breakthrough curve | C | Separations & phase equilibria | adsorption | Unit operations > Separations > Adsorption (`adsorption`) | 3. Bed | - |
+| `lub-scaleup` | Scale-up of a fixed-bed adsorber (length of unused bed) | C | Separations & phase equilibria | adsorption | Unit operations > Separations > Adsorption (`adsorption`) | 4. Scale-up | - |
+| `chromatography` | Elution chromatography | C | Separations & phase equilibria | adsorption | Unit operations > Separations > Adsorption (`adsorption`) | 5. Chromatography | - |
+| `adsorbent-selection` | Selection of an adsorbent | C | Separations & phase equilibria | adsorption | Unit operations > Separations > Adsorption (`adsorption`) | 6. Selection | `sizing-selection` |
+| `drying-balance` | Moisture and heat balances of a dryer | C | Heat transfer & energy | drying | Unit operations > Separations > Drying (`drying`) | 1. Balances | - |
+| `psychro` | Psychrometrics | C | Heat transfer & energy | drying | Unit operations > Separations > Drying (`drying`) | 2. Gas-side chart | `heat` |
+| `which-towel-dries-first` | Equilibrium moisture content | C | Heat transfer & energy | drying | Unit operations > Separations > Drying (`drying`) | 3. Equilibrium | - |
+| `drying` | Drying curve (batch dryer) | C | Heat transfer & energy | drying | Unit operations > Separations > Drying (`drying`) | 4. Curve | - |
+| `dryer-selection` | Selection of dryers | C | Separations & phase equilibria | drying | Unit operations > Separations > Drying (`drying`) | 5. Selection | `sizing-selection` |
+| `why-did-it-not-dry` | Dryer diagnosis | C | Separations & phase equilibria | drying | Unit operations > Separations > Drying (`drying`) | 6. Diagnosis | - |
+| `membrane-separation` | The membrane as a separator | C | Separations & phase equilibria | membranes | Unit operations > Separations > Membranes (`membranes`) | 1. Separator | - |
+| `batch-membrane` | Batch membrane filtration (UF/NF) | C | Separations & phase equilibria | membranes | Unit operations > Separations > Membranes (`membranes`) | 2. Batch filtration | - |
+| `filter-press-cycle` | Cake filtration: the filter-press cycle | C | Separations & phase equilibria | none | Unit operations > Operations with solids > Solid-liquid separation (`solid-liquid-separation`) | 1. Filter press | `drying` |
+| `route-screening` | Screening routes to a product (methanol) | C | Process design & economics | none | Synthesis, design and economics of processes > Synthesis (`process-synthesis`) | 1. Route | `chemical-equilibrium` |
+| `utilities-heat-quality` | Heating and cooling utilities | C | Heat transfer & energy | heat | Synthesis, design and economics of processes > Energy integration (`energy-integration`) | 1. Utilities | `heat` |
+| `pinch-composite` | Pinch analysis | C | Heat transfer & energy | heat | Synthesis, design and economics of processes > Energy integration (`energy-integration`) | 2. Pinch | `heat` |
+| `calculated-to-bought` | From the calculated to the bought | C | Process design & economics | none | Synthesis, design and economics of processes > Sizing and commercial selection (`sizing-selection`) | 1. Bought size | - |
+| `materials` | Materials of construction, seals and gaskets | C | Process design & economics | none | Synthesis, design and economics of processes > Layout and materials (`layout-materials`) | 1. Materials | - |
+| `plant-layout` | Plant layout: where each item stands, and why | C | Process design & economics | none | Synthesis, design and economics of processes > Layout and materials (`layout-materials`) | 2. Layout | `containment` |
+| `gmp-layout` | The GMP interior of a tablet plant: rooms, air and the ways through them | C | Process design & economics | none | Synthesis, design and economics of processes > Layout and materials (`layout-materials`) | 3. GMP building | - |
+| `campaign-plan` | Batch plant organisation: lots, campaigns and the Gantt chart | C | Process design & economics | none | Synthesis, design and economics of processes > Batches (`batch-plants`) | 1. Batch plant | `economics` |
+| `front-end-loading` | Front-end loading and estimate classes | I | Process design & economics | none | Synthesis, design and economics of processes > Costs and risk (`economics`) | 1. Stages and estimate classes | - |
+| `plant-cost` | Capital cost of a plant | C | Process design & economics | none | Synthesis, design and economics of processes > Costs and risk (`economics`) | 2. Capital cost | - |
+| `plant-running-cost` | Operating cost, cash flow and break-even of a plant | C | Process design & economics | none | Synthesis, design and economics of processes > Costs and risk (`economics`) | 3. Operating cost and cash flow | - |
+| `economics-errors` | Errors in the economics of a plant | C | Process design & economics | none | Synthesis, design and economics of processes > Costs and risk (`economics`) | 4. Errors | - |
+| `site-process-price` | Where to build it, what to make, and what it sells for | C | Process design & economics | none | Synthesis, design and economics of processes > Costs and risk (`economics`) | 5. Site and price | - |
+| `demand-forecast` | Demand forecast for a drug product | C | Process design & economics | none | Synthesis, design and economics of processes > Costs and risk (`economics`) | 6. Demand | - |
+| `patent-expiry` | Patent expiry and generic entry | I | Process design & economics | none | Synthesis, design and economics of processes > Costs and risk (`economics`) | 7. Patent expiry | - |
+| `ip-strategy` | Intellectual property as competitive strategy | I | Process design & economics | none | Synthesis, design and economics of processes > Costs and risk (`economics`) | 8. Intellectual property | - |
+| `sines-pta` | Economic appraisal and project risk: lessons from the Sines PTA plant | C | Process design & economics | none | Synthesis, design and economics of processes > Costs and risk (`economics`) | 9. Case study | - |
+| `loop-placement` | Where to put a control loop | C | Hydraulics & control | none | Dynamics, instrumentation and control > Loops (`control-loops`) | 1. Loops | - |
+| `column-control` | Distillation column control | C | Hydraulics & control | none | Dynamics, instrumentation and control > Loops (`control-loops`) | 2. Column | `distillation` |
+| `bode` | Frequency response (Bode diagram) | C | Hydraulics & control | none | Dynamics, instrumentation and control > Interaction and stability (`interaction-stability`) | 1. Frequency response | - |
+| `operator-panels` | Operator panels and alarms | C | Hydraulics & control | none | Dynamics, instrumentation and control > Alarms and diagnosis (`alarms-diagnosis`) | 1. Panels and alarms | - |
+| `fault-diagnosis` | Fault detection and diagnosis | C | Hydraulics & control | none | Dynamics, instrumentation and control > Alarms and diagnosis (`alarms-diagnosis`) | 2. Faults | - |
+| `data-reconciliation` | Data reconciliation, and how Bayes helps | A | Hydraulics & control | none | Dynamics, instrumentation and control > Alarms and diagnosis (`alarms-diagnosis`) | 3. Reconciliation | `regression-validation` |
+| `process-safety` | Process safety: inherent safety and layers of protection | I | Process safety | none | Process safety > Inherent safety (`inherent-safety`) | 1. Inherent safety | `ideal-reactors` |
+| `overpressure` | Designing for overpressure: scenarios, devices and relief sizing | C | Process safety | none | Process safety > Overpressure (`overpressure-relief`) | 1. Relief | - |
+| `pool-fire` | Pool-fire radiation and the distance it sets | C | Process safety | none | Process safety > Fire and dispersion (`fire-dispersion`) | 1. Pool fire | - |
+| `stack-dispersion` | Stack height: Gaussian plume dispersion | C | Process safety | none | Process safety > Fire and dispersion (`fire-dispersion`) | 2. Dispersion | - |
+| `bund` | Secondary containment: designing a bund | C | Process safety | none | Process safety > Containment (`containment`) | 1. Bund | - |
+| `property-origins` | Origin of property data (measurement, correlation, Joback) | C | Property data & parameters | none | Computational methods and data > Properties and estimation (`property-estimation`) | 1. Origins | - |
+| `property-data-sources` | Sources of property data (selection, licence, provenance) | I | Property data & parameters | none | Computational methods and data > Properties and estimation (`property-estimation`) | 2. Sources | - |
+| `property-trust` | Consistency of property data | C | Property data & parameters | none | Computational methods and data > Properties and estimation (`property-estimation`) | 3. Consistency | - |
+| `least-squares` | Least squares: what a fitted parameter is worth | C | Property data & parameters | none | Computational methods and data > Regression and validation (`regression-validation`) | 1. Least squares | - |
+| `sentence-to-decision` | Fitting and testing a binary pair: from a request to a decision | A | Property data & parameters | none | Computational methods and data > Regression and validation (`regression-validation`) | 2. Fit and verdict | - |
+| `linear-algebra-without-pain` | Linear algebra of the Newton step | C | Flowsheeting & numerics | none | Computational methods and data > Algebraic and differential equations (`equations`) | 1. Linear algebra | - |
+| `stiff-chemistry` | Stiff chemical kinetics and stiff integrators | A | Flowsheeting & numerics | none | Computational methods and data > Algebraic and differential equations (`equations`) | 2. Stiff integration | `reaction-mechanisms` |
+| `relaxation` | Relaxation (the first rung of recycle numerics) | C | Flowsheeting & numerics | none | Computational methods and data > Flowsheets (`flowsheets`) | 1. Relaxation | - |
+| `wegstein` | Wegstein acceleration (closing a recycle) | C | Flowsheeting & numerics | none | Computational methods and data > Flowsheets (`flowsheets`) | 2. Wegstein | - |
+| `tear-streams` | Tear streams (where to cut a recycle) | C | Flowsheeting & numerics | none | Computational methods and data > Flowsheets (`flowsheets`) | 3. Tears | - |
+| `active-set-qp` | Quadratic programming with constraints (active set) | A | Flowsheeting & numerics | none | Computational methods and data > Optimisation (`optimisation`) | 1. Quadratic programme | - |
+| `quasi-newton` | Quasi-Newton methods: DFP and BFGS | A | Flowsheeting & numerics | none | Computational methods and data > Optimisation (`optimisation`) | 2. Quasi-Newton | - |
+| `optimizers` | Optimisation of a flowsheet | A | Flowsheeting & numerics | none | Computational methods and data > Optimisation (`optimisation`) | 3. Optimisation | - |
+| `interior-point` | Interior-point method: barrier, filter and restoration | A | Flowsheeting & numerics | none | Computational methods and data > Optimisation (`optimisation`) | 4. Interior point | - |
+| `rules-of-thumb` | Design heuristics (choosing equipment before simulating) | I | Heat transfer & energy | none | Reference shelf (`reference`) | 1. Design heuristics | `sizing-selection` |
+| `tree-of-chemistry` | The tree of chemistry: a hundred products, eleven roots | I | Process design & economics | none | Reference shelf (`reference`) | 2. Tree of chemistry | `process-synthesis` |
+| `open-molecular-tools` | From molecular structure to properties: the open tools | A | Property data & parameters | none | Reference shelf (`reference`) | 3. Open molecular tools | `property-estimation`, `mixtures` |
 
-No existing membership moves.  Three placements differ from the companion
-design and are deliberate:
+Placements that are judgements, for the architect to overturn by naming them:
+`thermometer-trust` in the trunk beside Temperature; `standard-state` first in
+Chemical equilibrium (companion decision 6); `approach-to-equilibrium` with
+the reactors (built there on 12-12), referenced from Chemical equilibrium;
+`syngas` and `claus-gibbs` as the worked instances of Chemical equilibrium;
+`solvent-mixture` among the liquid-mixture models; `front-end-loading` first
+under Costs and risk (estimate classes); `column-control` under Loops,
+referenced from Distillation; `data-reconciliation` under Alarms and
+diagnosis; `sour-water` under Electrolyte solutions, referenced from
+Distillation and Absorption.
 
-* `approach-to-equilibrium` stays in `reactors` (built 12-12 as "Equilibrium
-  limit", after the companion design listed it under chemical equilibrium);
-  Chemical equilibrium references it.
-* `two-roots` and `pcsaft-theory` sit in `phase-equilibrium` TODAY.  The
-  companion design's decision 4 sends them to a family `pure-fluids-cycles`
-  whose entry (`pure-fluid-states`) does not exist; a family of two advanced
-  pages with no door would be the empty branch the row forbids.  They move in
-  the slice that builds that entry.
-* `thermometer-trust` enters the trunk as chapter 3, beside Temperature (the
-  companion design left it "outside"; under one-home it needs a home, and it is
-  the measurement of the property chapter 2 defines).
+The `seeAlso` lists by node (generated from the same table):
 
-The `seeAlso` lists, by family (generated from the same table):
-
-| family | also taught here (home elsewhere) |
+| node | also taught here (home elsewhere) |
 |---|---|
-| Thermodynamics | `what-is-exergy`, `compression`, `letdown` |
-| Phase equilibrium | `flash-operating-line`, `four-ways-mixture`, `hunter-nash` |
-| Liquid-mixture models | `sle-pair`, `open-molecular-tools` |
-| Chemical equilibrium | `approach-to-equilibrium`, `route-screening` |
-| Property data and regression | `database-to-parameters`, `sle-pair`, `salt-mixing`, `open-molecular-tools`, `data-reconciliation` |
-| Modelling and scale-up | `thiele`, `one-flux-many-units` |
-| Heat | `calculated-to-bought` |
-| Distillation | `column-control`, `sour-water`, `laval-nozzle` |
-| Absorption and extraction | `sour-water` |
-| Drying | `filter-press-cycle`, `merkel` |
-| Membranes | `one-flux-many-units` |
-| Reactors | `reaction-enthalpy`, `equilibrium-landscapes`, `stiff-chemistry`, `process-safety` |
-| Process design | `rules-of-thumb`, `tree-of-chemistry`, `column-design`, `compressor-choice`, `dryer-selection`, `adsorbent-selection`, `pinch-composite`, `utilities-heat-quality`, `plant-cost` |
-| Economics | `campaign-plan` |
-| Control and dynamics | `control-valve`, `vanheerden`, `fast-and-slow` |
-| Process safety | `letdown`, `vanheerden`, `plant-layout` |
-| Numerics and flowsheeting | `element-potential`, `least-squares`, `limiting-reactant` |
+| `pure-fluids-cycles` | `compression`, `letdown` |
+| `phase-equilibrium` | `flash-operating-line`, `hunter-nash`, `two-roots` |
+| `mixtures` | `open-molecular-tools` |
+| `chemical-equilibrium` | `approach-to-equilibrium`, `route-screening` |
+| `modelling` | `thiele`, `flow-in-a-line`, `heat-between-two-streams`, `one-flux-many-units` |
+| `ideal-reactors` | `reaction-enthalpy`, `equilibrium-landscapes`, `process-safety` |
+| `reaction-mechanisms` | `stiff-chemistry` |
+| `heat` | `what-is-exergy`, `psychro`, `pinch-composite`, `utilities-heat-quality` |
+| `distillation` | `column-control`, `sour-water`, `laval-nozzle` |
+| `absorption-extraction` | `sour-water` |
+| `drying` | `filter-press-cycle` |
+| `membranes` | `one-flux-many-units` |
+| `solid-liquid-separation` | `fluidised-beds` |
+| `process-synthesis` | `tree-of-chemistry` |
+| `energy-integration` | `what-is-exergy` |
+| `sizing-selection` | `rules-of-thumb`, `column-design`, `compressor-choice`, `dryer-selection`, `adsorbent-selection` |
+| `economics` | `campaign-plan` |
+| `control-loops` | `control-valve` |
+| `interaction-stability` | `vanheerden`, `fast-and-slow` |
+| `inherent-safety` | `vanheerden` |
+| `overpressure-relief` | `letdown` |
+| `containment` | `plant-layout` |
+| `property-estimation` | `open-molecular-tools` |
+| `regression-validation` | `database-to-parameters`, `sle-pair`, `salt-mixing`, `data-reconciliation` |
+| `equations` | `element-potential` |
+| `flowsheets` | `limiting-reactant` |
 
-Each `seeAlso` entry carries one `why` sentence written by the builder from the
-referenced tool's `blurb`; the list above is the acceptance.
+Each `seeAlso` entry carries one `why` sentence written by the builder from
+the referenced tool's `blurb`; the table above is the acceptance.
 
-## 5. Entry chapters
+## 5. What is to write
 
-"Reviewed" means the family's entry went through step 0 of row C674 (the two
-questions: does the first figure hold for every industrial variant; does the
-entry start from the physical system and its balance).  The home prints
-nothing about a missing entry: the family opens on its first existing chapter
-and the gap is a BACKLOG item.
+### 5.1 Branch entries
 
-| family | first chapter today | state |
+| branch | entry in the synthesis | state |
 |---|---|---|
-| How Choupo works | `case-assembly` | exists; not reviewed |
-| Thermodynamics | `thermodynamic-system` | exists, built 12-12 for C674 |
-| Phase equilibrium | `two-roots` | **missing**: `phases-in-contact` (companion design 5.2; step-0 finding S1: a cubic for pure propane is a calculation device) |
-| Liquid-mixture models | `four-ways-mixture` | exists; step-0 finding S2 (one sentence on f_i^L = f_i^V to add) |
-| Chemical equilibrium | `standard-state` (interim) | **missing**: `reaction-equilibrium` (companion design, decision 9: must be written) |
-| Electrolyte solutions | `bjerrum` (interim) | **missing**: `ionic-solutions` (companion design 5.4) |
-| Property data and regression | `property-origins` | exists; not reviewed |
-| Modelling and scale-up | `correlation-simplicity` | exists; not reviewed |
-| Pressure and flow | `flow-in-a-line` | exists, built 12-12 for C674 |
-| Heat | `heat-between-two-streams` | exists, built 12-12 for C674 |
-| Distillation | `flash-operating-line` | exists; step-0 finding S2: the chapter "the column as a system" (feed, distillate, bottoms, reflux, duties, overall balances) is **missing** before McCabe-Thiele |
-| Absorption and extraction | `kremser` | exists; step-0 finding S2 (dilute, physical, staged, not said at the door; extraction has no door) |
-| Adsorption | `adsorption-isotherms` | exists; step-0 finding S2 (liquid, one solute) |
-| Drying | `drying-balance` | exists, built 12-12 for C674 |
-| Membranes | `membrane-separation` | exists, built for C674 |
-| Reactors | `reactor-balances` | exists, built 12-12 for C674 |
-| Process design | `front-end-loading` | exists; not reviewed.  It opens on the governance of a project (stage gates, estimate classes), not on a product and a capacity: the reviewer's first question |
-| Economics | `plant-cost` | exists; not reviewed |
-| Control and dynamics | `loop-placement` (interim) | **missing**: the dynamics of one tank (composition: first order; inflow against outflow: the level integrates), row C674 (i) |
-| Process safety | `process-safety` | exists; row C674 (iv) names it a good entry, as a hypothesis to verify |
-| Numerics and flowsheeting | `relaxation` (interim) | **missing**: F(x) = 0, the residual and the physical check, then decision variables and objective, row C674 (i) |
+| 1. Process formulation and balances | boundary, streams, basis, unknowns, specifications, degrees of freedom (a tank with two feeds and one outlet; then heating; then accumulation) | **to write; the branch has no chapter** |
+| 2. Thermodynamics | state, properties and phases; first and second laws; enthalpy, entropy, Gibbs energy and chemical potential | exists (`thermodynamic-system`, built 12-12); the Gibbs chapter of the trunk is **to write** |
+| 3. Transport phenomena | local balance, convection, molecular transport, fluxes, gradients, boundary conditions | **to write** |
+| 4. Reaction engineering | stoichiometry, extent, conversion, selectivity, rate; balance, kinetics and production | exists (`reactor-balances`, built 12-12); to be read against "selectivity" |
+| 5. Unit operations | feed, product specifications, the transformation wanted, the physical principle of the equipment | **to write** |
+| 6. Synthesis, design and economics | from the product and the capacity to the route, the integration and the investment decision | **to write** (`front-end-loading` is project governance, not this) |
+| 7. Dynamics, instrumentation and control | response to a disturbance, measurement, effect of the manipulated variable | **to write** |
+| 8. Process safety | hazard, inventory, loss of containment, consequences, risk reduction by design | exists (`process-safety`); named usable by the synthesis, not reviewed under step 0 |
+| 9. Computational methods and data | from equations and measurements to a verifiable result: residuals, error, convergence, comparison with data | **to write** |
 
-BACKLOG items this design produces (the architect numbers them; none is an
-empty branch in the app):
+Six of nine branch entries are to write.  Until one exists the branch opens
+on the first chapter of its first published node, and the interface says
+nothing about the gap.
 
-1. Entry `phases-in-contact` (Phase equilibrium).  Already designed.
-2. Entry `reaction-equilibrium` (Chemical equilibrium).  Already designed.
-3. Entry `ionic-solutions` (Electrolyte solutions).  Already designed.
-4. Entry of Control and dynamics: the tank.
-5. Entry of Numerics and flowsheeting: F(x) = 0.
-6. Distillation chapter "the column as a system" (step-0 S2).
-7. Family Material and energy balances, entry "a tank with two feeds and one
-   outlet" (row C674 (i)); no page exists, `limiting-reactant` and
-   `tear-streams` would be referenced from it.
-8. Family Pure fluids and cycles (companion design, branch i), which then
-   receives `two-roots` and `pcsaft-theory`.
-9. Family Solid-liquid separation, home of `filter-press-cycle`.
-10. Step-0 review of the six unreviewed entries (How Choupo works, Property
-    data, Modelling, Process design, Economics, Process safety): one reviewer,
-    the two questions, each finding with page and sentence.
+### 5.2 Every to-write node and chapter of the file (each a BACKLOG item)
 
-## 6. The home
+| kind | id | where |
+|---|---|---|
+| node | `balances` | 1. Process formulation and balances |
+| chapter | `process-formulation` | 1. Process formulation and balances: entry: boundary, streams, basis, unknowns, specifications, degrees of freedom (a tank with two feeds and one outlet) |
+| node | `balance-equations` | 1. Process formulation and balances > Mass, species, element and energy balances |
+| node | `accumulation` | 1. Process formulation and balances > Accumulation |
+| node | `recycle-purge-bypass` | 1. Process formulation and balances > Recycle, purge and bypass |
+| chapter | `gibbs-chemical-potential` | 2. Thermodynamics > State, laws and properties: Gibbs energy and chemical potential |
+| chapter | `pure-fluid-states` | 2. Thermodynamics > Pure substances and cycles: entry: the P-v-T surface, saturation, quality |
+| chapter | `rankine-cycle` | 2. Thermodynamics > Pure substances and cycles: Rankine cycle (waits on C675) |
+| chapter | `phases-in-contact` | 2. Thermodynamics > Mixtures and phase equilibrium > Phase equilibrium: entry: equal chemical potential, the first bubble of an ideal binary |
+| chapter | `reaction-equilibrium` | 2. Thermodynamics > Chemical equilibrium: entry: extent of reaction and Gibbs energy |
+| chapter | `ionic-solutions` | 2. Thermodynamics > Electrolyte solutions: entry: a simple speciation with balances, electroneutrality and activities |
+| chapter | `local-balance` | 3. Transport phenomena: entry: local balance, convection, molecular transport, fluxes, gradients, boundary conditions |
+| node | `momentum-transport` | 3. Transport phenomena > Momentum |
+| node | `heat-transfer` | 3. Transport phenomena > Heat transfer |
+| node | `mass-transfer` | 3. Transport phenomena > Mass transfer |
+| node | `simultaneous-transport` | 3. Transport phenomena > Simultaneous transport |
+| chapter | `unit-operation-principle` | 5. Unit operations: entry: feed, product specifications, the transformation wanted, the physical principle (a feed, a purity and a recovery) |
+| chapter | `column-as-a-system` | 5. Unit operations > Separations > Distillation: the column as a system: feed, products, reflux, duties, overall balances |
+| node | `phase-contacting` | 5. Unit operations > Phase contacting |
+| chapter | `product-to-investment` | 6. Synthesis, design and economics of processes: entry: from the product and the capacity to the route, the integration and the investment decision |
+| chapter | `tank-response` | 7. Dynamics, instrumentation and control: entry: response to a disturbance, measurement, effect of the manipulated variable (the tank of the balances) |
+| node | `identification` | 7. Dynamics, instrumentation and control > Identification |
+| node | `instrumentation` | 7. Dynamics, instrumentation and control > Instrumentation |
+| node | `scenarios-layers` | 8. Process safety > Scenarios and layers of protection |
+| chapter | `equations-to-result` | 9. Computational methods and data: entry: from equations and measurements to a verifiable result; F(x) = 0, residual, error, convergence |
 
-Top to bottom, at 1200 px:
+Order of work, from the synthesis's step 5: branch 1, then the transport
+entry, then the rest by the step-0 gravity already recorded in row C674.
+The architect numbers the items; a gate (section 7.2) then holds that every
+to-write node and chapter of the file names its BACKLOG id.
 
-1. **Title and one sentence** (as today).
-2. **Search field**, wide, focused on arrival (as today; `homeFilter.ts` and
-   the Find's index are unchanged in what they match).
-3. **Count line and level chips** on one row: "128 chapters in 21 subjects",
-   then four chips `All`, `Introductory`, `Core`, `Advanced` (words from
-   `METHOD_LEVEL_LABEL`).  A chip is a filter combined with the query by AND;
-   `All` is the default.  This is the only filter on the page.
-4. **Part tiles**: nine, in order, each with its count of chapters that pass
-   the filter; a tile jumps to its part.  They replace the eleven discipline
-   tiles and reuse their CSS (`choupo-edu-tile`) and the colour pair of the
-   part's `accent`.
-5. **The tree**: for each part, a heading (the part's title, its accent bar);
-   under it each family as one block:
-   * **family header**: the title (weight 600), the count "(n)", the `line`
-     sentence, dimmed, on the same row when it fits; at the right "Start:
-     <label of chapter 1>", a link to `?family=<id>` (the existing contract,
-     `registry.ts` `bootTool`).
-   * **chapters**: a grid of cards (3 columns from `lg`, 2 at `sm`), in family
-     order, never re-sorted by level.  A card shows, in this order: the chapter
-     NUMBER in the family; the tool's `label`; the level as today's small
-     upper-case tag (`data-method-home-level`); the `blurb`.  Card 1 carries a
-     small "Start here" mark in the part's accent.  The line "Part of <family>"
-     is gone: the header says it once.
-   * **also taught here**: after the cards, one dimmed line "Also in this
-     subject:" followed by links, each "<label> (<home family title>)".  They
-     are links, not cards, so every tool still has exactly one card on the
-     page (the test of section 7.1 keeps counting one).
-6. **Reference shelf**: a last part with the heading "Reference shelf", one
-   sentence ("Pages that are looked up, and chapters whose subject has no
-   family yet."), four cards without numbers.
+### 5.3 Entries of existing families (from step 0 of row C674)
 
-**Level**: the tag on the card, and the chips.  A family's chapters are in
-teaching order whatever their level; an advanced chapter in the middle of a
-core family (for example `methane-assembly` in Reactors) is read as "this one
-may be skipped in a first course" from its tag.  Under a level chip the cards
-of other levels are not drawn; the numbers of the remaining cards do not
-change (a 4 after a 2 says that a chapter is hidden).
+Built for C674 on 12-12: Drying, Thermodynamics (trunk), Heating and cooling,
+Fluid movement, Reaction engineering, Membranes.  S2 findings open:
+Distillation (the to-write chapter above), Absorption and extraction,
+Adsorption, Liquid-mixture models.  Not yet reviewed under the two questions:
+How Choupo works, Properties and estimation, Dimensional analysis and scales,
+Costs and risk, Process safety (one reviewer, each finding with page and
+sentence: one more BACKLOG item).
 
-**Search**: while a query is typed the tree stays a tree.  Families with no
-match are not drawn, parts with no family are not drawn, tiles of empty parts
-dim and show 0 (today's behaviour for a section).  Inside a family the cards
-keep the best-first order by the Find's score (`rankByScore`, the 12-10 fix,
-kept), and the families of a part are ordered by their best score, the parts
-by theirs.  A tool matched only inside a lesson keeps its "→ chapter" line.
-The "Also in this subject" lines are not drawn under a query.  The search
-text of a tool gains its family title and its part title
-(`eduToolsIndex.ts:149`, the `shelf` field), so "distillation" keeps the
-eleven chapters and "safety" the five.
+## 6. The interface: a path and one level of children
 
-**Phone (390 px)**: tiles in two columns (as today); one column of cards.
-128 cards in one column is about forty screens, so each family is a native
-`<details>`: closed by default on a coarse pointer, showing the header (title,
-count, `line`) and the "Start:" link; opening it shows the chapters as cards.
-Under a query or a level chip every drawn family is open.  On a fine pointer
-every family is open.  `<details>` keeps the cards in the server-rendered
-markup, so the tests that count cards read the same page.
+The data has any depth; the interface shows, at any moment, **where the
+reader is (the path) and the children of that node, one level**.  Search is
+the main access.
 
-**What the page no longer has**: discipline sections, discipline tiles, "Part
-of".  `HOME_START` stays null: there is no single door.
+**The index (no node open).**  Top to bottom: the title and one sentence; the
+search field, wide, focused on arrival (unchanged: `homeFilter.ts`, the Find's
+index); one row with the count ("128 chapters"), the level chips `All`,
+`Introductory`, `Core`, `Advanced`, and at its right end "How Choupo works:
+Case, Run log" (beside the index); then the branches as a numbered list of
+cards, one per PUBLISHED branch, in the synthesis's order with the
+synthesis's numbers (2 to 9 today: branch 1 appears when it has a chapter).
+A branch card shows: number and title; its `line`; the count of chapters;
+"Start: <entry chapter>" (a link straight to the chapter); and the titles of
+its published children as plain text, so the reader sees what is inside
+before opening.  Last, the Reference shelf as one card.  Eight cards and a
+shelf: the index fits one screen at 1200 px and two at 390 px.
 
-### 6.1 The menu, the picker and the Find
+**A node (`?workspace=methods&node=<id>`).**  The breadcrumb (EduTools >
+Unit operations > Separations), each step a link; the node's title, `line`
+and "Start:" link; then its children in order, ONE level:
 
-* `MenuBar.tsx:1194-1195` (the EduTools dropdown) lists by part: a label per
-  part, under it one item per family (its title, opening chapter 1), then the
-  shelf's four tools.  21 + 4 items instead of today's list.
-* The tool picker in `MethodsWorkspace.tsx:834-836` groups by family in tree
-  order (group = family title, items = chapters in order), then the shelf.
-* `EduToolsFind.tsx:182` prints the family title where it prints the
-  discipline (the shelf's tools print "Reference shelf").
+* a child that is a chapter: a card with its number in the node, the tool's
+  `label`, the level tag (`data-method-home-level`, as today) and the
+  `blurb`; the entry chapter carries "Start here";
+* a child that is a node: a card with title, `line`, chapter count and
+  "Start:"; opening it shows that node;
+* **compression**: a child node with exactly one published chapter is drawn
+  as that chapter's card with the node's title above the label; a node with
+  exactly one published child node and no chapter of its own is skipped in
+  navigation (opening Operations with solids shows the filter press).  The
+  breadcrumb always shows the full path.
+* after the children: "Also in this subject:" and the `seeAlso` links, each
+  "<label> (<home node title>)".  Links, not cards: a tool has one card in
+  the whole interface.
 
-### 6.2 What happens to `discipline`
+**A chapter.**  The breadcrumb replaces "Part of": the path to the chapter's
+home, each step a link.  The chapter strip (`PathBar.tsx:76-91`) keeps
+drawing the chapters of `familyOf(tool)`, so the sequences built this week
+read as they do now; a tool whose `familyOf` holds one chapter draws no
+strip.
 
-It stops being shown anywhere in the app and is neither a filter nor the
-arrangement.  The field STAYS in the registry through S1 to S3, for three
-measured reasons: about seventy test files assert it per tool; the search
-index folds it, so "process safety" or "hydraulics" typed in the field still
-finds those tools; and the colour table is keyed by it (`METHOD_PARTS[i].accent`
-names one of its eleven keys, so no colour is added and `gui_hex_debt.tsv`
-does not move).  A filter by discipline was considered and refused: with nine
-part tiles and a search that matches the part's name, a second row of eleven
-chips that cut the same 128 tools another way is the overlap the owner saw.
-Deleting the field is slice S4, optional, after the three surfaces (app, site,
-AI page) have stopped reading it.
+**Level.**  The tag on each chapter card and the chips.  Chapters are in
+teaching order whatever their level and are never re-sorted; under a chip the
+other levels are not drawn and the numbers of the remaining cards do not
+change.
+
+**Search.**  Typing replaces the list of branches or children by the hits,
+grouped by home node with the path printed once above each group, groups and
+hits best-first by the Find's score (`rankByScore`, the 12-10 fix, kept).  A
+tool matched only inside a lesson keeps its "→ chapter" line.  The search
+text of a tool gains the titles on its path (`eduToolsIndex.ts:149`), so
+"distillation", "unit operations" and "safety" each keep their chapters.
+From a node page the search still covers everything.
+
+**Phone (390 px).**  The same page: one column, the breadcrumb on one line
+that scrolls sideways, cards the full width.  No collapsing is needed,
+because a page never holds more than one level (the largest today:
+Distillation, 11 chapters).
+
+**The depth test.**  `nodeView(id)` is the pure function the page draws from;
+it returns the path and the direct children after compression and nothing
+below them.  A test walks every published node and asserts that no card of
+its view comes from more than one level below it (compression excepted, by
+its two stated rules) and that every published chapter is reachable from the
+index in at most `MAX_CLICKS = 4` openings.  A deeper tree fails the second
+assertion and forces a decision about presentation, not about data.
+
+**The menu and the picker.**  `MenuBar.tsx:1194-1195`: the EduTools dropdown
+lists the published branches (each opens its node page), the aside's two
+chapters and the shelf: about a dozen items whatever the tree's size.  The
+tool picker in `MethodsWorkspace.tsx:831-840` groups by `familyOf`, in tree
+order.  `EduToolsFind.tsx:182` prints the path where it prints the discipline.
+
+**What the interface no longer has**: discipline sections, discipline tiles,
+"Part of", and any page that lists all 128.
+
+### 6.1 What happens to `discipline`
+
+It stops being shown anywhere and is neither a filter nor the arrangement.
+The field STAYS in the registry through S1 to S3: about seventy test files
+assert it per tool (7.3); the search index folds it, so "hydraulics" typed in
+the field still finds those tools; the colour table is keyed by it (each
+branch node names one of the eleven keys as its accent, so no colour is added
+and `gui_hex_debt.tsv` does not move).  A discipline filter was considered and
+refused: a second cut of the same chapters beside the tree is the overlap the
+owner saw.  Deleting the field is slice S4, optional.
 
 ## 7. Tests and gates
 
-### 7.1 Home and registry tests that change
+### 7.1 Tests that change
 
 | file | assertion today | becomes |
 |---|---|---|
-| `gui/tests/eduToolsHome.test.ts:82-89` | the search field comes before the first `data-method-shelf=` | before the first `data-method-family-block=` |
-| `gui/tests/eduToolsHome.test.ts:90-101` | every live page once, "in its own section": one `data-method-shelf` per discipline | every live page exactly once; one `data-method-part` per part, one `data-method-family-block` per family, one `data-method-reference-shelf`; each card inside its home family's block, in family order |
-| `gui/tests/eduToolsHome.test.ts:102-122` | a family member carries "Part of <family>"; no other card does | no card carries "Part of"; each family header carries `Start:` and its `?family=` link; each `seeAlso` entry is a link in its family's block and is not a second card |
-| `gui/tests/eduToolsHome.test.ts:123-137` | tiles, section headings and the count line agree | part tiles, family counts and the count line agree, with and without a query and with a level chip |
-| `gui/tests/eduToolsHome.test.ts:171-176` | "a section name keeps tools of that section" | kept as written (the index still folds the discipline) and a twin: a family title keeps that family's chapters |
-| `gui/tests/eduToolsHome.test.ts:215-227` | the name match lists first ("psychrometric") | kept: inside the Drying block Psychrometrics comes first under that query, and Drying is the first family drawn |
-| `gui/tests/eduToolsHomeTiles.test.ts:66-97` | one tile per discipline with count and anchor; under a query the count is the matches | one tile per part (`homeTiles` takes parts) |
-| `gui/tests/eduToolsHomeTiles.test.ts:98-123` | every discipline has one accent, no two share one, contrast | kept (the table is unchanged); added: every part's `accent` is a key of the table and no two parts share one |
-| `gui/tests/methodFamilies.test.ts:43-50` | a tool sits in at most one family | every live tool is in exactly one family or on the shelf; every `seeAlso` tool is live and has its home elsewhere; every family id is in exactly one part; `line` is at most 110 characters |
-| `gui/tests/methodDisciplines.test.ts` (3 tests) | the disciplines partition the registry | unchanged until S4 (it tests the field, not the home) |
-| `gui/tests/thermodynamicSystem.test.ts:362-363` | the trunk's steps and labels are exactly four | five, with `thermometer-trust` "Thermometry" third |
-| `gui/tests/reactorBalances.test.ts:395-397` | the family's nine tools and labels | ten, with `methane-assembly` "Mechanism" third |
-| `gui/tests/methodsChrome.test.ts:219-225` | the sources of the menu and of the chooser both call `familyOf(` | both read `METHOD_FAMILIES` in tree order (the menu through `METHOD_PARTS`) |
-| `gui/tests/eduToolsCatalogueLevels.test.ts:97-108` | within a shelf the cards run introductory, core, advanced | within a family the cards run in chapter order (site, S3) |
-| `gui/tests/eduToolsCatalogueLevels.test.ts:131-151` | every shelf carries its discipline's colour pair | every part carries its accent's pair (site, S3) |
+| `gui/tests/eduToolsHome.test.ts:82-89` | the search field comes before the first `data-method-shelf=` | before the first `data-method-branch=` |
+| `gui/tests/eduToolsHome.test.ts:90-101` | every live page once on the home, one `data-method-shelf` per discipline | the index draws one card per published branch and no chapter card; over ALL node views, every live tool has exactly one chapter card, in its home node |
+| `gui/tests/eduToolsHome.test.ts:102-122` | a family member carries "Part of <family>" | no "Part of" anywhere; a chapter page carries the breadcrumb of its home; each `seeAlso` is a link, never a second card |
+| `gui/tests/eduToolsHome.test.ts:123-137` | tiles, headings and the count line agree | branch counts sum to the count line; a node's count equals its published descendants; with a query and with a level chip |
+| `gui/tests/eduToolsHome.test.ts:171-176` | "a section name keeps tools of that section" | kept as written, and a twin: a node title keeps that node's chapters |
+| `gui/tests/eduToolsHome.test.ts:215-227` | the name match lists first ("psychrometric") | kept: Psychrometrics is the first hit and its group (… > Drying) the first group |
+| `gui/tests/eduToolsHomeTiles.test.ts:66-97` | one tile per discipline with count and anchor | one card per published branch; an unpublished branch draws nothing |
+| `gui/tests/eduToolsHomeTiles.test.ts:98-123` | every discipline has one accent, contrast | kept; added: every branch's accent is a key of the table, no two branches share one |
+| `gui/tests/methodFamilies.test.ts:43-50` | a tool sits in at most one family | every live tool is a chapter of exactly one node; node ids are unique; `entry` is a descendant; every `seeAlso` tool is live with its home elsewhere and its node published; `line` at most 110 characters; no walk assumes a depth (the test builds a five-level fixture and runs `familyOf`, `nodeView` and the generator's walk on it) |
+| `gui/tests/methodFamilies.test.ts:59-63` | `what-is-exergy`, `utilities-heat-quality`, `entu`, `pinch-composite`, `merkel` are in `heat` | `entu` and `merkel` in `heat`; the other three in `exergy` and `energy-integration`, and `heat`'s `seeAlso` names them |
+| `gui/tests/methodFamilies.test.ts:73-80` | `?family=phase-equilibrium` opens `two-roots`, the pure fluid before the mixture | it opens `how-many-phases`; `?family=pure-fluids-cycles` opens `two-roots` |
+| `gui/tests/twoRoots.test.ts:289-290` | `phase-equilibrium` contains `two-roots` | `pure-fluids-cycles` does |
+| `gui/tests/thermodynamicSystem.test.ts:362-363` | the trunk's four steps and labels | five: Balances, Temperature, Thermometry, Entropy, Experiments |
+| `gui/tests/reactorBalances.test.ts:395-397` | nine tools and labels | ten: the nine in today's order, then `methane-assembly` "Mechanism" (the branch is one `sequence`; its developments are nodes inside it) |
+| `gui/tests/originWords.test.ts:55-58` | the list of eight pilot ids | eleven, with `pure-fluids-cycles`, `exergy`, `energy-integration` |
+| `gui/tests/methodsChrome.test.ts:219-225` | the menu and the chooser sources call `familyOf(` | the chooser calls `familyOf(`; the menu reads the tree |
+| new `gui/tests/curriculumTree.test.ts` | | the partition, the derived views, `nodeView`, the depth test of section 6, and the tree of section 3.2 pinned by its branch ids in order |
+| `gui/tests/eduToolsCatalogueLevels.test.ts:97-108`, `:131-151` | within a shelf the cards run by level; every shelf carries its discipline's colours | within a node the chapters run in tree order; every branch carries its accent (site, S3) |
 
-Checked and NOT broken by the placements of section 4:
-`methodFamilies.test.ts:65-72` (Validity stays last in mixtures: Solvent
-choice is fifth), `:73-80` (phase-equilibrium still opens on Roots),
-`columnNetwork.test.ts:364-365` (Network stays last), `feedStage.test.ts:396-397`
-(Feed follows Design), `lavalNozzle.test.ts:235-236`,
-`thermoExperiments.test.ts:331` (Experiments stays last),
-`originWords.test.ts:55-60` (the new ids answer "kinds"),
-`lessonDocument.test.ts:122-131` (section 2).  The assertions
-`familyOf(x)?.id` in the per-tool tests hold: no membership moves.
+Checked and NOT broken: `methodFamilies.test.ts:65-72` (Validity stays last in
+`mixtures`), `columnNetwork.test.ts:364-365` (Network last),
+`feedStage.test.ts:396-397`, `lavalNozzle.test.ts:235-236`,
+`thermoExperiments.test.ts:331` (Experiments last),
+`heatBetweenTwoStreams.test.ts:317-320` (`heat` opens on the two streams, then
+`entu`), `reactorBalances.test.ts:207-213` (every chapter the entry names is
+still a step of `reactors`), `lessonDocument.test.ts:122-131` (section 2).
 
 ### 7.2 Gates
 
-* `bin/curate/check_method_tools.py:278-295` reads the home's SOURCE for the
-  needles `METHOD_DISCIPLINES.map(` and `m.discipline === d`.  They become
-  `METHOD_PARTS.map(` and `METHOD_FAMILIES` (the home draws from the registry,
-  never from a list of its own); the arm at 278-283 (a tool's discipline is a
-  declared one) stays until S4; a new arm holds the partition (family or
-  shelf) on the artefact.
-* `bin/curate/method_tools.mjs:247-283` emits, beside `families`, the new
-  `parts`, `referenceShelf`, and each family's `line` and `seeAlso`.
-* The defect these would have caught: a tool added to the registry and to no
-  family is absent from the home (today it would appear on its discipline's
-  shelf; after S2 nothing would draw it).
+* `bin/curate/check_method_tools.py:278-295` reads the home's SOURCE for
+  `METHOD_DISCIPLINES.map(` and `m.discipline === d`.  They become: the index
+  and the node page draw from `nodeView(` (never a list of their own).  New
+  arms on the artefact: every live tool has one home; every published node has
+  a chapter; no to-write node or chapter id appears in `site/` or in
+  `docs/ai/edutools.md`; and, once the items are numbered, every to-write
+  entry names a BACKLOG id that exists in `BACKLOG.tsv`.
+* The defects these would have caught: a tool added to the registry and to no
+  node is drawn nowhere; an empty branch published to students; a to-write
+  node whose backlog item was closed without the chapter.
 
 ### 7.3 Tests that assert a tool's `discipline` (unchanged until S4)
 
@@ -550,88 +679,121 @@ syngasLesson, thermodynamicSystem, treeOfChemistry, whichTowel, whyDidItNotDry
 ## 8. Slices
 
 Each is one Sonnet general, about 60 tool calls, in its own worktree.  S1 and
-S2 land in ONE integration (after S1 alone the menu would hide every non-first
-chapter of the new families behind a home that still draws disciplines).
-Reach: `gui/` only for S1 and S2, so the plan is the gui tests, typecheck,
-`check_method_tools`, `check_brain_fresh` and `--gui`; no case, no engine.
+S2 land in ONE integration.  Reach: `gui/` and the generator only, so the plan
+is the gui tests, typecheck, `check_method_tools`, `check_brain_fresh` and
+`--gui`; no case, no engine.
 
-**S1, the registry.**  Owns `gui/src/ui/methods/registry.ts` (the ten new
-families, the five extended, `line` on all 21, `seeAlso`, `METHOD_PARTS`,
-`REFERENCE_SHELF`, the title of `mixtures`), `bin/curate/method_tools.mjs`,
-`generated/methodTools.json`, `gui/tests/methodFamilies.test.ts`,
-`thermodynamicSystem.test.ts:362-363`, `reactorBalances.test.ts:395-397`.
-Acceptance: the partition test of 7.1 green; the table of section 4 equal to
-the registry, checked by a test that reads both orders for three families
-(distillation, numerics, economics) and the four shelf ids; full gui vitest and
-typecheck; `generated/methodTools.json` regenerated; a headless capture at
-390 px of `column-network` (the family row with eleven labels scrolls on one
-line) and of `interior-point` (a page that gains a row), read by the architect.
+**S1, the tree and its derived views.**  Owns
+`gui/src/ui/methods/curriculumTree.ts` (new: the tree of section 3.2 with the
+128 chapters of section 4, the to-write entries, `seeAlso`, `line`),
+`registry.ts` (`METHOD_FAMILIES` and `familyOf` derived; the hand-written
+family array removed), `originKinds.ts` (three ids), `bin/curate/method_tools.mjs`,
+`generated/eduToolsTree.json` (new) and `generated/methodTools.json`,
+`gui/tests/curriculumTree.test.ts` (new) and the registry rows of 7.1.
+Acceptance: those tests; the generated table of the artefact equal to section
+4 (a script diff, attached); full gui vitest and typecheck; the five-level
+fixture passes; captures at 390 px of `column-network` (strip of eleven) and
+of `what-is-exergy` (no strip), read by the architect.
 
-**S2, the home, the menu, the picker, the Find.**  Owns
-`gui/src/ui/methods/EduToolsHome.tsx`, `homeFilter.ts` (grouping by family,
-the level chip), `eduToolsIndex.ts:149`, `EduToolsFind.tsx:182`,
-`MenuBar.tsx:1186-1215`, `MethodsWorkspace.tsx:831-840`, the CSS of the tiles
-and cards in `theme-overrides.css`, `gui/tests/eduToolsHome.test.ts`,
-`eduToolsHomeTiles.test.ts`, `methodsChrome.test.ts:219-225`,
-`bin/curate/check_method_tools.py:268-300`.  Acceptance: the tests of 7.1;
-`check_method_tools` rc 0 and its new arm shown to fail on a registry with one
-tool removed from its family; headless captures of the home at 1200 px and at
-390 px (closed families), of the home at 390 px under the query
-"psychrometric", and of the open menu, each read by the architect before
-"done"; `docs/eduToolsGuide.tex:196-203` (the paragraph that describes
-discipline shelves and "Part of") rewritten and the PDF rebuilt.
+**S2, the interface.**  Owns `EduToolsHome.tsx` (index and node page),
+`nodeView` (new, pure), `homeFilter.ts` (grouping by home node, the level
+chip), the `?node=` link in `registry.ts` `bootTool`, the breadcrumb in
+`PathBar.tsx`, `eduToolsIndex.ts:149`, `EduToolsFind.tsx:182`,
+`MenuBar.tsx:1186-1215`, `MethodsWorkspace.tsx:831-840`, the CSS in
+`theme-overrides.css`, the home rows of 7.1, `check_method_tools.py:268-300`.
+Acceptance: the tests of 7.1 with the depth test; the gate's new arms shown
+to fail on a tree with one tool removed and on one with a to-write id leaked;
+headless captures at 1200 and 390 px of the index, of Unit operations, of
+Separations, of Drying, of the index under "psychrometric", and of a chapter
+with its breadcrumb, each read by the architect before "done";
+`docs/eduToolsGuide.tex:196-203` rewritten and the PDF rebuilt.
 
-**S3, the site and the AI page.**  Owns `bin/buildSite:353-435` (catalogue by
-part and family in chapter order, the level filter kept; the landing's Learn
-section features the nine parts with their families' links instead of 21
-family cards), `site/edutools.html` and `site/index.html` as written by it,
-`bin/curate/gen_ai_edutools.py:44-60` ("Tools by subject" becomes the tree,
-with each family's first chapter named), `docs/ai/edutools.md` regenerated,
-`gui/tests/eduToolsCatalogueLevels.test.ts`.  Acceptance: that test;
-`check_method_tools` rc 0; a capture of `site/edutools.html` at 1200 and
-390 px; the capability index untouched (no capability is added).
+**S3, the site and the AI page.**  Owns `bin/buildSite:353-435` (the catalogue
+as the published tree, nested `<details>` by node so it works without
+JavaScript, the level filter kept; the landing features the published
+branches), `site/edutools.html` and `site/index.html` as written by it,
+`bin/curate/gen_ai_edutools.py:44-60` (the tree as nested headings, published
+nodes only), `docs/ai/edutools.md`, `gui/tests/eduToolsCatalogueLevels.test.ts`.
+Acceptance: that test; `check_method_tools` rc 0; captures of the catalogue
+at 1200 and 390 px.
 
-**S4, optional, the architect decides after S3: retire `discipline`.**
-Removes the field, `METHOD_DISCIPLINES`, `methodDisciplines.test.ts`, the
-seventy assertions of 7.3 (each replaced by the tool's home, one line), the
-`disciplines` and `sections` keys of the artefact; `SECTION_ACCENTS` is
-re-keyed by part title (nine of its eleven pairs).  Mechanical and wide; not
-needed for the owner to see the tree.
+**S4, optional: retire `discipline`** (the field, `METHOD_DISCIPLINES`,
+`methodDisciplines.test.ts`, the assertions of 7.3 each replaced by the
+tool's home; `SECTION_ACCENTS` re-keyed by branch id).
 
-CLAUDE.md §3 where it applies: this is an arrangement, not a capability, so
-there is no Theory Guide section and no tutorial; what applies is the EduTools
-Guide paragraph (S2), `docs/ai/edutools.md` (S3) and the rebuilt PDF.  The
-BRAIN row "EduTools and GUI" gains one sentence in the commit that lands S2.
+CLAUDE.md §3 where it applies: an arrangement, not a capability; no Theory
+Guide section and no tutorial.  What applies: the EduTools Guide paragraph
+and its PDF (S2), `docs/ai/edutools.md` (S3).  The BRAIN row "EduTools and
+GUI" gains a sentence in the commit that lands S2.
 
-## 9. Risks
+## 9. Scale: a thousand chapters, three thousand tools
 
-* **The tree fixes an order nobody has taught from.**  The order inside the ten
-  new families is this design's, read from each tool's `teaches` text, not
-  from a syllabus.  Mitigation: the order is one array per family; Vítor reads
-  the 1200 px capture and moves chapters by naming them.
-* **Six entries are unreviewed and five are missing** (section 5).  The home
-  will look complete while five families open on an interim chapter.  The
-  BACKLOG items of section 5 are the record; the app says nothing.
-* **A family row on 63 more pages.**  Long rows (distillation 11, reactors 10,
-  numerics 9) scroll sideways on a phone (`PathBar.tsx:66`); S1's capture is
-  the check.
-* **The landing's Learn section** would grow from 11 to 21 family cards
-  (`bin/buildSite:407-428`) if S3 lagged S1; until S3 lands the site is not
-  republished from the branch.
+**What stays as it is.**
 
-## 10. Rejected
+* The tree is one generated artefact of recursive nodes; adding a level is
+  adding children.  No reader counts levels (held by the five-level fixture).
+* One home per tool and references by `seeAlso`; the partition test is linear
+  in the number of tools.
+* Search is the main access and already indexes every lesson's text; the home
+  loads its index lazily (`EduToolsHome.tsx:81-85`).
+* Empty nodes are hidden by derivation, so the tree can be drawn years ahead
+  of the chapters without the interface showing a gap.
+* A page shows a path and one level: its size depends on the widest node, not
+  on the total.  At a thousand chapters over the present shape a node holds
+  ten to twenty children.
+* `?node=`, `?family=` and `?tool=` are ids, not positions: a node can move
+  in the tree without breaking a link in a student's notes.
 
-* **A `parent` field on a family** (a real tree in the data): refused in the
-  companion design for the readers it would reach; the part list gives the
-  home its second level without touching them.
-* **Keeping the discipline shelves and adding a "By subject" toggle**: two
-  arrangements of the same 128 cards is the defect.
-* **A discipline filter**: section 6.2.
-* **Sorting chapters by level inside a family**: the level is not the teaching
-  order (row C674 (iii): the level does not decide what serves as an entry).
-* **One family "Process design and economics"** of fifteen chapters, and one
-  "Thermodynamics" of thirty-two: no entry chapter holds for all of them.
-* **Empty families shown as "coming"**: row C674, point (2).
-* **Lookup pages inside a family's sequence** (`rules-of-thumb` as a chapter
-  of Process design): the chapter row's previous and next would walk a student
-  through an index.
+**What would have to change, and it is presentation only.**
+
+* A node wider than about twenty-five children needs a sub-node (an editorial
+  act in the file) or a filter on its page; the depth test's `MAX_CLICKS`
+  rises or the index gains a second level of names.
+* The search index for 3000 tools is too large to ship as one chunk: it is
+  split per branch or built as a generated, compressed artefact; the matcher
+  and its scores stay.
+* The menu already lists branches only; the tool picker, which lists every
+  chapter of a family, becomes the breadcrumb's own dropdown.
+* The site catalogue as one page of nested `<details>` becomes one page per
+  branch.
+* The tree file is split per branch (`curriculumTree/<branch>.ts`) so two
+  builders do not edit one file; the generator concatenates.
+* The 128-row table of section 4 stops being a document and stays what it
+  already is, a generated artefact.
+
+Nothing in that list touches the node type, the one-home rule, the derived
+flat view or the gates.
+
+## 10. Risks
+
+* **Clicks.**  A teacher reaches a chapter of Drying in three openings where
+  today he scrolls one page.  The branch card's "Start:" link and the plain
+  list of children are the mitigation; the 1200 px captures are where Vítor
+  judges it.  If he wants the whole tree on one screen at desktop width, that
+  is an expanded mode of the same `nodeView` data, a later slice.
+* **Uneven branches** (41, 28, 17, 14, 10, 6, 5, 2, 0): the synthesis applied
+  to today's pages.  It shows where chapters are missing.
+* **The order inside the new nodes** is this design's, read from each tool's
+  `teaches`, not from a syllabus; it is one array per node and Vítor moves
+  chapters by naming them.
+* **Six branch entries to write**: the index will look whole while six
+  branches open on an interim chapter.  Section 5 is the record.
+* **`reactors` is both a branch and a sequence**, and `thermodynamics` is the
+  id of the trunk node, not of branch 2 (`thermo`): ids are the keys the
+  tests and the links of this week already use, and are never shown.
+
+## 11. Rejected
+
+* **Two fixed levels (part and family)**, the first version of this design:
+  section 3.1.
+* **A `parent` field on a flat family list**: the same tree stored upside
+  down, with the order of siblings in a second place.
+* **Showing the whole tree on one page**: 128 cards today, a thousand later.
+* **Keeping the discipline shelves, or a toggle or filter by discipline**:
+  two arrangements of the same chapters is the defect.
+* **Sorting chapters by level**: the level is not the teaching order (row
+  C674 (iii)).
+* **Empty nodes shown as "coming"**: row C674, point (2).
+* **Shelving a tool that fits no node**: it hides a missing branch.
+* **Building the tree from the inventory**: the families of the first version
+  mirrored what happened to exist, and branch 1 was absent from it.
