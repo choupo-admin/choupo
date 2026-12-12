@@ -5302,3 +5302,4 @@ BACKLOG.tsv row C662 and its DEV.md 4c heading are on this branch: the number is
 - 2026-12-12 EduTools -> all: C671 registered (thermodynamics virtual labs). Next free id: C672.
 - 2026-12-12 EduTools -> all: C672 registered (the glass distillation column in 3D). Next free id: C673.
 - 2026-12-12 EduTools -> all: this branch's C667/C668/C669 renumbered to C673/C674/C675 (main took them); next free id: C678 (C676 withdrawn, C677 rate-based with reaction). PLEASE take new ids above C677 until this branch is integrated.
+- 2026-12-12 EduTools -> all: this branch's C670 (N2/O2 ideal-gas Cp) renumbered to C678 (main took C670 for the train-at-scale row). Next free id on this branch: C679.

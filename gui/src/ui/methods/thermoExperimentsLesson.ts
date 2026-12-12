@@ -164,7 +164,7 @@ export const EXPERIMENTS_LIMITS: readonly { id: string; title: string; body: str
     id: "heat-capacity-range",
     title: "Temperature range of the gas data",
     body: "The ideal-gas heat capacity of nitrogen in the catalogue is fitted over 250 K to 1500 K, and its "
-      + "behaviour above 1200 K is open (BACKLOG C670).  The pressure slider stops where the sudden path "
+      + "behaviour above 1200 K is open (BACKLOG C678).  The pressure slider stops where the sudden path "
       + "from 300 K stays below 1200 K, and the expansion side stops at 0.5 bar so that the reversible end "
       + "stays inside the fitted range.  The reversible search visits lower temperatures on its way, and the run "
       + "announces that as a trial advisory.",

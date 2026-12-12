@@ -214,7 +214,7 @@ final T, net work, total S_gen; what must be removed as heat to return to
 **Limits.**  The gas is in internal equilibrium only at the end states; the
 path between them is not a sequence of states and is drawn dashed.  No
 friction, no piston mass, no heat capacity of the wall.  Keep T below 1200 K
-(the pressure slider stops at ratio 10 from 300 K): C670 records that the N2
+(the pressure slider stops at ratio 10 from 300 K): C678 records that the N2
 ideal-gas heat capacity falls above 1200 K, and the component's fit range is
 250-1500 K (announced by the run as a trial advisory).
 
@@ -638,7 +638,7 @@ no engine change).
    declared limit of the page, with the component record's 194.65 K cited.
 6. **Two water formulations in experiment 3.**  State it and print the join;
    or build the optional isochore mode (section 7).
-7. **C670.**  N2's ideal-gas cp above 1200 K: experiment 1's range is held
+7. **C678.**  N2's ideal-gas cp above 1200 K: experiment 1's range is held
    below it by the slider and by a test.
 8. **The heat-pump case's two advisories** (5.5): the saturated-liquid
    stream judged above its bubble point, and two vapour-pressure surfaces
