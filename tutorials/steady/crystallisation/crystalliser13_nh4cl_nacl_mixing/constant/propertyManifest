@@ -1031,7 +1031,7 @@ propertyManifest
         "species/BES.dat"  "cd70ff8ba0c1dea2fdec8ca64b723af310acfee2afb5f183383948877031daee";
         "species/BOH4.dat"  "7dcb473bb33b803cf7424689f069c5baed85dc831e3377391b5797f3831b7a61";
         "species/BTP.dat"  "10f6b7cb8a4a4495b088b69f5b367f58183f06ca7726a3f6824e091d7b403f33";
-        "species/Ba.dat"  "717f0c854850f7298094d96cc5b44234b43936fd5151968f31647573603906b6";
+        "species/Ba.dat"  "f6810576f7337677d4877f716db547a02ddb0a211834212e4bc48db5bab4b3ae";
         "species/Barb.dat"  "b93e5501f4f3364b5fc372eb199164a1f8741dd36e50049e5f63218f7be705cf";
         "species/Benz.dat"  "32f386bcfb0348a76c1047eca43e60013db90120dccd63a5a2eca87cf7c93a78";
         "species/Bicine.dat"  "4f41e5c082e536df9a254a6150f3207bc9d352b9f27c3af773bf8404ed4e8489";
@@ -1053,7 +1053,7 @@ propertyManifest
         "species/DIPSO.dat"  "fadb4d2b95dadc9e3a0d7a5f56b7b565001eee20cdc38e881e51b00337ed1939";
         "species/DMG.dat"  "f5d895ee55812996e58698e14f5209226ca485beb4cd3b9f11a3a471297da932";
         "species/Dglyc.dat"  "19c5b511a2ec21d8d0cd0f85391658a3507818e81c3e6a98ac05fd943312724a";
-        "species/F.dat"  "7b2951f961ea8cccca1c27ee305f7c819e1cc8563022a5256461637f56977626";
+        "species/F.dat"  "7c11d25cae853933085b3a8b0792674e88b2f8b03b2fd7b1e754d45c11f1f158";
         "species/FeII.dat"  "2ad7baa7441808385fffdcb9d9d134f2101d03ebc3d32b4fa0ade58b53456f15";
         "species/Formate.dat"  "8dd1fe39226ed3b674ab0cd5c28a6310a2779570a0cfec5af8df0d2484359592";
         "species/Fumar.dat"  "3e91e0ed4771d30c23db8a59edf882635194144839103a0644d14edff307cc6b";
@@ -1221,7 +1221,7 @@ propertyManifest
         "species/Piz.dat"  "99b82c583a3bdaf0b2a2f4b2f3ad639e430fcba760c63dc9078ffb2aca131808";
         "species/Propn.dat"  "a0850784bc198920b4ce7f7d851da33d3c99b00911315ed443df5113953b7eba";
         "species/SO4.dat"  "352fd2de8769dede4cacfd3f2535b652f73e8028630fd08fa5541f3e778ffcf4";
-        "species/Sr.dat"  "d3258f4a05032b4ce14274b5593facde2022d602ad7ecc3dc97741387c6c5439";
+        "species/Sr.dat"  "4e0ef557267108275d41b0d405f99a780224df1bd1afd5fa6d699f5d850adc3a";
         "species/Succ.dat"  "0100f5938234dd8b6d2e3f623c9cc3095d5a48896b7805321dfa50bb2a37062a";
         "species/Sulfite.dat"  "c6e261c3ef3e454f1e8316c2165c7ab544c64d932b6183c4f9e7c4022125009b";
         "species/TAPS.dat"  "72c326dc463391a3eb8e8de76559641af860812a30879315c200931f7ab925b1";
