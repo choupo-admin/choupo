@@ -23717,6 +23717,75 @@ are published so that \code{check\_utility\_limits} can test the outlet against 
 independently of the unit.
 
 % ---------------------------------------------------------------------
+\section{Mole and energy balances of a chemical reactor}\label{sec:reactor-balances}
+The EduTool \emph{Mole and energy balances of a chemical reactor} is the first chapter of the Reactors family (C668).  It starts at the
+reacting volume, before any reactor model or graphical method: the mole balance of a species with the rate of reaction as its generation
+term, its three ideal forms, and the energy balance on the same volume.  The sections on the stirred tank (Section~\ref{ch:cstr}) and on
+the plug-flow reactor (Section~\ref{ch:pfr}) give the equations as the engine solves them; this section gives the balances from which both
+follow.  Symbols: $F_{j0}$, $F_j$ molar flow of species $j$ entering and leaving (mol\,s$^{-1}$); $N_j$ amount of $j$ in the volume (mol);
+$r_j$ rate of formation of $j$ per unit volume (mol\,m$^{-3}$\,s$^{-1}$), negative for a reactant; $V$ reacting volume (m$^3$); $\nu_j$
+stoichiometric coefficient; $r$ rate of reaction; $\xi$ extent (mol\,s$^{-1}$ in a steady reactor); A the limiting reactant and $X$ its
+conversion; $k$ first-order rate constant (s$^{-1}$); $C_A$ concentration (mol\,m$^{-3}$); $v_0$ volumetric flow of the feed
+(m$^3$\,s$^{-1}$); $\tau = V/v_0$ space time (s); $\mathrm{Da} = k\tau$; $W$ catalyst mass (kg) and $r'_j$ rate per unit catalyst mass;
+$Q$ heat added through the wall (W); $H_j$ molar enthalpy counted from the elements; $\Delta H_r$ enthalpy of reaction per mole of A
+reacted; $y_{A0}$ mole fraction of A in the feed; $\bar c_p$ mean molar heat capacity of the mixture per mole of feed.
+
+\paragraph{Equations as on the page.}  For any reactor and any flow pattern, the balance of species $j$ on the volume is
+\begin{equation}
+  F_{j0} - F_j + \int_V r_j\,\mathrm{d}V = \frac{\mathrm{d}N_j}{\mathrm{d}t},
+\end{equation}
+in words: in, less out, plus generation, equals accumulation.  For one reaction $r_j = \nu_j r$, and at steady state
+\begin{equation}
+  F_j = F_{j0} + \nu_j\,\xi,\qquad \xi = \int_V r\,\mathrm{d}V,\qquad X = \frac{F_{A0}-F_A}{F_{A0}},\qquad F_{A0}X = -\nu_A\,\xi .
+\end{equation}
+The three ideal forms state how the rate varies over the volume.  Batch reactor (no flow, uniform contents):
+\begin{equation}
+  \frac{\mathrm{d}N_A}{\mathrm{d}t} = r_A V,\qquad t = N_{A0}\int_0^X\frac{\mathrm{d}X}{(-r_A)\,V},\qquad
+  t = \frac{1}{k}\ln\frac{1}{1-X}\ \ \text{(first order, constant volume)}.
+\end{equation}
+Continuous stirred tank (steady, contents uniform and at the outlet state):
+\begin{equation}
+  F_{A0} - F_A + r_A V = 0,\qquad V = \frac{F_{A0}X}{(-r_A)_{\text{out}}},\qquad X = \frac{\mathrm{Da}}{1+\mathrm{Da}}\ \ \text{(first order, liquid)}.
+\end{equation}
+Plug-flow reactor (steady, no mixing along the flow), and the fixed bed of catalyst on its mass:
+\begin{equation}
+  \frac{\mathrm{d}F_j}{\mathrm{d}V} = r_j,\qquad V = F_{A0}\int_0^X\frac{\mathrm{d}X}{-r_A},\qquad X = 1-e^{-\mathrm{Da}}\ \ \text{(first order, constant density)},
+  \qquad W = F_{A0}\int_0^X\frac{\mathrm{d}X}{-r'_A}.
+\end{equation}
+$N$ equal tanks in series, each of space time $\tau$, give $1-X=(1+k\tau)^{-N}$ for a first-order reaction.  The steady energy balance
+of the volume, with no shaft work, and its two limits are
+\begin{equation}
+  Q = \sum_j F_j H_j(T) - \sum_j F_{j0} H_j(T_0),\qquad Q = \xi\,\Delta H_r(T)\ \ \text{(isothermal)},\qquad
+  T = T_0 + \Delta T_{\text{ad}}\,X,\quad \Delta T_{\text{ad}} = \frac{(-\Delta H_r)\,y_{A0}}{\bar c_p}\ \ \text{(adiabatic)},
+\end{equation}
+and for a liquid $\Delta T_{\text{ad}} = (-\Delta H_r)\,C_{A0}/(\rho c_p)$ with $\rho$ in kg\,m$^{-3}$ and $c_p$ in J\,kg$^{-1}$\,K$^{-1}$.
+
+\paragraph{The worked example and what is the engine's.}  Three shipped cases on one reaction (acetic acid + ethanol $\to$ ethyl acetate
++ water, pseudo-first order in ethanol, an illustrative Arrhenius constant) are run in the browser as shipped:
+\code{steady/reactors/cstr01\_first\_order}, \code{pfr01\_first\_order} (the same volume, feed and temperature) and
+\code{pfr04\_adiabatic}.  From the engine: the molar flow of each species in the feed and outlet streams, the conversion, the space time,
+the Damk\"ohler number, the duty; for the tank also the extent, the rate at the outlet state and the rate constant; for the isothermal
+tube the heat of reaction; for the adiabatic tube the temperature rise.  The page's arithmetic on those numbers: the residual
+$F_{j0}-F_j+\nu_j\xi$ of each of the four species (for the tube, which publishes no extent, $\xi$ is taken from ethanol and the other three
+species are the check), the conversion recomputed from the streams, the closed forms $\mathrm{Da}/(1+\mathrm{Da})$ and
+$1-e^{-\mathrm{Da}}$ beside the engine's conversions, $(-r_A)V$ beside the extent, $\xi\,\Delta H_r$ beside the duty, the batch time
+$\ln[1/(1-X)]/k$ beside the space time of the tube, and for the adiabatic tube the rise per unit conversion $\Delta T/X$ and the mean molar
+heat capacity it implies.  Four open problems on a new state (batch time, tank volume and two tanks in series, tube volume and number of
+tubes, adiabatic temperature rise and isothermal duty) are the page's, each with its worked solution.
+
+\paragraph{Validity.}  The general balance holds for every reactor.  The stirred tank and the plug-flow tube are the two limits of mixing
+along the flow; a real vessel lies between them and is described by a measured residence-time distribution, which the chapter does not
+treat.  The closed forms in $\mathrm{Da}$ hold for one irreversible first-order reaction at constant temperature and constant volumetric
+flow; otherwise the design equation is integrated numerically, as the engine does.  The linear adiabatic line takes a constant heat of
+reaction and heat capacity; the engine's adiabatic tube evaluates both along the reactor.  The rate law of the example is a test
+reaction, irreversible and without an equilibrium limit, and predicts no esterification reactor.  The table of industrial reactors
+(batch and semibatch vessels, stirred tanks, tubes, adiabatic and multitubular fixed beds, fluidised beds, gas-liquid and three-phase
+reactors) is the page's classification; semibatch and gas-liquid reactors are named and not treated by a chapter of the family.
+
+\paragraph{Source.}  The balances of the batch, mixed-flow and plug-flow reactors are those of Levenspiel, Chapter~5 (ideal reactors for a
+single reaction)~\cite{Levenspiel1999}; the chapter's title was read, its text was not re-read for this section.  Engine: \file{src/unitOperations/reactor/CSTR.cpp} and \file{src/unitOperations/reactor/PFR.cpp}, whose kpis the page reads.
+
+% ---------------------------------------------------------------------
 \section{Continuous stirred-tank reactor (CSTR)}\label{ch:cstr}
 
 \begin{whatyoulllearn}
@@ -45740,6 +45809,8 @@ examples 10.5--10.6).
 Engineering}, 2nd ed., Butterworth-Heinemann, 1991, ISBN 978-0-409-90233-4.
 The regime sequence and the bubble, cloud and emulsion picture of
 Section~\ref{sec:fluidised-bed}; not yet checked against the book.
+
+\bibitem{Levenspiel1999} Levenspiel, O., \emph{Chemical Reaction Engineering}, 3rd ed., Wiley, 1999, ISBN 047125424X.
 
 \bibitem{Yang1974} Yang, W.-C., \emph{AIChE J.}\ \textbf{20}(3), 605,
 1974.  The modified solids-friction correlation for dilute-phase

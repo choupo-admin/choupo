@@ -63,7 +63,7 @@ export type MethodToolId =
   | "what-is-temperature" | "flash-operating-line" | "bjerrum" | "salt-mixing"
   | "thermometer-trust" | "property-trust" | "property-data-sources"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
-  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance"
+  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "reactor-balances"
   | "what-is-entropy"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "unifac-theory"
@@ -340,6 +340,29 @@ export const METHOD_FAMILIES: readonly MethodPath[] = [
       { tool: "drying", label: "Curve", why: "The drying curve of a batch: two periods, and the drying time." },
       { tool: "dryer-selection", label: "Selection", why: "Dryer types for a feed, by the handbooks' rules." },
       { tool: "why-did-it-not-dry", label: "Diagnosis", why: "Which limit holds a dryer above its specification." },
+    ],
+  },
+  {
+    //  C668 (2026-12-12): reactors had no family.  The door is the mole balance of a species on a
+    //  reacting volume (`reactor-balances`); the pages that existed follow in a handbook's order:
+    //  the rate constant, the sizing of the ideal reactors, the reactor models by the data at hand,
+    //  the equilibrium limit, the feed ratio of a loop, thermal stability, the catalyst pellet and
+    //  the fluidised bed.  Left to thermodynamics and to the process pages: reaction-enthalpy,
+    //  standard-state, equilibrium-landscapes, declared-pathways, claus-gibbs, element-potentials,
+    //  methane-assembly, syngas, route-screening.
+    id: "reactors",
+    title: "Reactors",
+    intro: "The mole balance of a species on a reacting volume and the energy balance beside it; the batch reactor, the stirred tank and the plug-flow tube; then the rate constant, the sizing of a reactor, the reactor models by the data available, the equilibrium limit, the feed ratio of a recycle loop, the thermal stability of a stirred tank, the catalyst pellet and the fluidised bed.",
+    steps: [
+      { tool: "reactor-balances", label: "Balances", why: "In, out, generation and accumulation of a species; the design equations of the batch reactor, the stirred tank and the tube; the adiabatic temperature rise." },
+      { tool: "how-do-we-know-k", label: "Rate constants", why: "The rate constant of the generation term, from a transient decay, an Arrhenius plot and fall-off." },
+      { tool: "levenspiel", label: "Sizing", why: "Reactor volume as an area: the plug-flow integral against the stirred-tank rectangle." },
+      { tool: "reactor-ladder", label: "Models", why: "Conversion, equilibrium and kinetic reactor models, ordered by the data each requires." },
+      { tool: "approach-to-equilibrium", label: "Equilibrium limit", why: "The composition no reactor exceeds, and the temperature approach of a converter in service." },
+      { tool: "limiting-reactant", label: "Feed ratio", why: "Fresh-feed and reactor-inlet ratios of a recycle loop, and which reactant to limit." },
+      { tool: "vanheerden", label: "Stability", why: "Heat generated against heat removed in a stirred tank: steady states, ignition and extinction." },
+      { tool: "thiele", label: "Pellet", why: "Diffusion and reaction in a catalyst pellet: Thiele modulus and effectiveness factor." },
+      { tool: "fluidised-beds", label: "Fluidised bed", why: "Minimum fluidisation, regimes, bubbles and gas bypass of a fluidised bed." },
     ],
   },
   {
@@ -1380,6 +1403,21 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "reference"],
     theory: "ch:column-network",
     teaches: "The number of sequences of simple columns for N products, direct and indirect; the sequencing heuristics; the vapour load of a sequence against the reboiler duty the engine publishes; the network balance that fixes every column's job and every recycle; azeotropes and boundaries; the shortcut as the engine evaluates it and where it holds; feed stages by sweep; the solvent circulation and the pressure as network variables; closing the recycle; two shipped plants against the procedure.",
+  },
+  //  C668 (2026-12-12): the DOOR of the Reactors family.  The chapter starts at the reacting
+  //  volume (in - out + generation = accumulation, the rate as generation), specialises the
+  //  balance to the batch reactor, the stirred tank and the tube, writes the energy balance
+  //  beside it, and names the industrial variants with the chapter that treats each.  Its worked
+  //  example is three live runs on one reaction: steady/reactors/cstr01_first_order,
+  //  pfr01_first_order and pfr04_adiabatic, with the species balance closed on screen.
+  {
+    id: "reactor-balances", level: "core",
+    blurb: "Mole balance of a reacting volume; batch, tank and tube design equations.",
+    label: "Mole and energy balances of a chemical reactor",
+    discipline: "Reaction engineering", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "The mole balance of a species on a reacting volume, in less out plus generation equal to accumulation, with the rate of reaction as the generation term; stoichiometry, extent and conversion; the design equations of the batch reactor, the continuous stirred tank and the plug-flow reactor and their closed forms for one first-order reaction; the energy balance, the duty of an isothermal reactor and the adiabatic temperature rise; the industrial reactors by phases, flow pattern and thermal mode with the chapter that treats each; one reaction through a stirred tank, a tube and an adiabatic tube on three engine runs with the species balance closed; four open problems with worked solutions.",
+    theory: "sec:reactor-balances",
   },
   {
     id: "levenspiel", level: "core", blurb: "Reactor volume as an area: plug-flow integral against CSTR rectangle.", label: "Reactor sizing: the Levenspiel plot",

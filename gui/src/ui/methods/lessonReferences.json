@@ -4239,6 +4239,28 @@
         }
       ]
     },
+    "reactor-balances": {
+      "references": [
+        {
+          "text": "Levenspiel, O. (1999). Chemical Reaction Engineering, 3rd ed. Wiley. ISBN 047125424X.",
+          "note": "Chapter 5 'Ideal Reactors for a Single Reaction': the balances of the batch, mixed-flow and plug-flow reactors.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "Open Library ISBN 047125424X (3rd edition, Wiley); chapter and section titles read in ~/Choupo-Literature/levenspiel-chemical-reaction-engineering-3ed.epub (Wiley India reprint) (C259 thermodynamics-and-reaction audit) (record carried to reactor-balances, C668, 2026-12-12: the chapter title named in this note is one that record read; the text of the chapter was not re-read)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Fogler, H. S. (2016). Elements of Chemical Reaction Engineering. Pearson. ISBN 9780133887518.",
+          "note": "General textbook of reaction engineering: mole balances, conversion and reactor sizing.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 9780133887518: title, Pearson, 2016; the edition statement is not in the record and is not stated (C259 thermodynamics-and-reaction audit) (record carried to reactor-balances, C668, 2026-12-12: a catalogue record; the book was not read)",
+            "date": "2026-11-09"
+          }
+        }
+      ]
+    },
     "which-towel-dries-first": {
       "references": [
         {

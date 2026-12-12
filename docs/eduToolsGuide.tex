@@ -612,6 +612,29 @@ curves, the candidate matches, the violation identity, and an explicit
 \emph{What this pass does not do}.}
 
 % ---------------------------------------------------------------------
+\subsection*{Mole and energy balances of a chemical reactor \quad(\code{tool=reactor-balances})}\label{sec:edu-reactor-balances}
+The first chapter of the Reactors family (C668, 2026-12-12), written as a handbook chapter.  The family's chapters, in order, are
+\emph{Balances} (\code{reactor-balances}), \emph{Rate constants} (\code{how-do-we-know-k}), \emph{Sizing} (\code{levenspiel}),
+\emph{Models} (\code{reactor-ladder}), \emph{Equilibrium limit} (\code{approach-to-equilibrium}), \emph{Feed ratio}
+(\code{limiting-reactant}), \emph{Stability} (\code{vanheerden}), \emph{Pellet} (\code{thiele}) and \emph{Fluidised bed}
+(\code{fluidised-beds}); the order is a suggestion, not a lock.  The chapter starts at the reacting volume, before any reactor model or
+graphical method.  Sections, each titled by its quantity: the mole balance of a species on a reacting volume,
+$F_{j0} - F_j + \int_V r_j\,\mathrm{d}V = \mathrm{d}N_j/\mathrm{d}t$, with a figure of the volume and its three ideal forms;
+stoichiometry, extent and conversion; the batch reactor; the continuous stirred tank; the plug-flow reactor and the fixed bed on its
+catalyst mass; the energy balance, the duty of an isothermal reactor and the adiabatic temperature rise; a table of the industrial reactors
+(batch and semibatch vessels, stirred tanks, tubes, adiabatic and multitubular fixed beds, fluidised beds, gas-liquid and three-phase
+reactors) by phases, flow pattern and thermal mode, with the chapter of the family that treats each and the two it does not treat.  The
+worked example runs three shipped cases of one reaction live: \code{steady/reactors/cstr01\_first\_order},
+\code{steady/reactors/pfr01\_first\_order} and \code{steady/reactors/pfr04\_adiabatic}.  The engine gives the stream flows, the
+conversions, the extent and rate of the tank, the space time, the duties, the heat of reaction and the adiabatic temperature rise; the page
+closes the balance of each of the four species on screen (in, out, generation, residual), sets the closed forms
+$\mathrm{Da}/(1+\mathrm{Da})$ and $1-\exp(-\mathrm{Da})$ beside the engine's conversions and the extent times the heat of reaction beside
+the duty, and marks each number engine or page.  Four open problems on a new state (batch time, tank volume, tube volume, adiabatic
+temperature rise) close the chapter, each with its worked solution folded apart from the statement and the error most often made; the
+chapter has no multiple-choice questions.  Theory: Section~\ref{sec:reactor-balances}.
+\declaredanchor{sec:reactor-balances}
+
+% ---------------------------------------------------------------------
 \subsection*{Reactor sizing: the Levenspiel plot \quad(\code{tool=levenspiel})}\label{sec:edu-levenspiel}
 The volume of a continuous reactor from the reciprocal rate, written as a handbook chapter with a live engine.  The opening paragraph is the
 summary: on a plot of $1/(-r_A)$ against conversion $X$ the plug-flow design $V = F_{A0}\int_0^X \mathrm{d}X/(-r_A)$ is the area under the curve
