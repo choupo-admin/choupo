@@ -39,7 +39,7 @@ import { describe, expect, it } from "vitest";
 
 import type { RunResult, UnitProfile } from "../src/adapters/SolverAdapter.js";
 import {
-  componentBalance, glassGeometry, kValue, legendOf, rampPosition, readGlassColumn, stageBalance,
+  columnScene3d, componentBalance, deriveTraffic, envelopeResidual, glassGeometry, kValue, legendOf, rampPosition, readGlassColumn, stageBalance,
 } from "../src/case/glassColumn.js";
 import GlassColumn from "../src/ui/methods/GlassColumn.js";
 
@@ -262,5 +262,153 @@ describe("the rendered figure", () => {
     const h = html({ model: col });
     expect(h).toContain("decoration");
     expect(h).toContain("not the clear-liquid head");
+  });
+});
+
+// ---- G3: the traffic from the envelope balances and the 3D scene's numbers ---------------------
+//
+// Tolerances are stated against what the fixture prints: the profile and the streams carry 12
+// significant digits, so identities of the converged solution close to ~1e-10 relative; the
+// acceptance bounds (1e-6 on V_N and L_(N-1), 1e-9 on component envelopes) sit above that.
+// HAND: V_1 = D (R + 1) = 50 x 3 = 150 kmol/h; L_N = B = 50; V_N = 137.954 (engine KPI);
+// L_(N-1) = V_N + B = 187.954 = the sumpLiquid stream (0.0522094856 kmol/s x 3600).
+describe("deriveTraffic on the real run (page derivation)", () => {
+  const col = readGlassColumn(run())!;
+  const t = deriveTraffic(col);
+  if (t.refused !== undefined) throw new Error(t.refused);
+  const N = col.N;
+  const rel = (a: number, b: number) => Math.abs(a - b) / Math.abs(b);
+  it("is a page derivation (the fixture publishes no L_kmol_h)", () => {
+    expect(t.origin).toBe("page");
+    expect(t.L).toHaveLength(N);
+    expect(t.V).toHaveLength(N);
+  });
+  it("V at the bottom stage equals the engine's boil-up, 1e-6 relative", () => {
+    expect(rel(t.V[N - 1]!, col.V_boilup_kmolh)).toBeLessThan(1e-6);
+  });
+  it("the liquid leaving the last tray equals the sumpLiquid stream, 1e-6 relative", () => {
+    expect(rel(t.L[N - 2]!, col.parts["sumpLiquid"]!.F_kmolh)).toBeLessThan(1e-6);
+    expect(t.L[N - 1]).toBeCloseTo(col.B, 9);
+  });
+  it("the top vapour is D (R + 1)", () => {
+    expect(rel(t.V[0]!, col.D * (col.R + 1))).toBeLessThan(1e-6);
+    expect(t.V[0]!).toBeCloseTo(150, 6);
+  });
+  it("every envelope closes for every component to 1e-9 relative to the top vapour", () => {
+    let worst = 0;
+    for (let j = 1; j <= N - 1; ++j)
+      for (const c of col.components) {
+        const r = envelopeResidual(col, t, j, c);
+        expect(r).not.toBeNull();
+        worst = Math.max(worst, Math.abs(r!) / t.V[0]!);
+      }
+    expect(worst).toBeLessThan(1e-9);
+  });
+  it("the overall balance of every cut: L_j - V_(j+1) = -D above the feed, +B at and below it", () => {
+    for (let j = 1; j <= N - 1; ++j) {
+      const d = t.L[j - 1]! - t.V[j]!;
+      expect(Math.abs(d - (j < col.feedStage ? -col.D : col.B))).toBeLessThan(1e-9 * 200);
+    }
+  });
+  it("is not constant molar overflow: the liquid falls down the rectifying section", () => {
+    expect(t.L[0]!).toBeGreaterThan(t.L[col.feedStage - 2]!);
+  });
+  it("an engine-published traffic is returned as is, origin engine", () => {
+    const e = deriveTraffic(readGlassColumn(run({ traffic: true }))!);
+    expect(e.refused).toBeUndefined();
+    expect((e as { origin: string }).origin).toBe("engine");
+  });
+});
+
+describe("deriveTraffic refuses and degrades honestly", () => {
+  it("a pinch (two equal adjacent compositions) gives null for that cut, a number elsewhere", () => {
+    const col = readGlassColumn(run())!;
+    // make the vapour of stage 4 equal the liquid of stage 3: cut j = 3 is a pinch
+    for (const c of col.components) col.stages[3]!.y[c] = col.stages[2]!.x[c]!;
+    const t = deriveTraffic(col);
+    if (t.refused !== undefined) throw new Error(t.refused);
+    expect(t.L[2]).toBeNull();
+    expect(t.V[3]).toBeNull();
+    expect(typeof t.L[3]).toBe("number");
+    expect(typeof t.V[4]).toBe("number");
+  });
+  it("two feeds, a side draw, an unknown feed count, a partial condenser: refused with a reason", () => {
+    const base = () => readGlassColumn(run())!;
+    const two = base(); two.nFeeds = 2;
+    expect(typeof deriveTraffic(two).refused).toBe("string");
+    const side = base(); side.nSideDraws = 1;
+    expect(typeof deriveTraffic(side).refused).toBe("string");
+    const unk = base(); delete unk.nFeeds;
+    expect(typeof deriveTraffic(unk).refused).toBe("string");
+    const part = base(); part.condenserVariant = "partial";
+    expect(typeof deriveTraffic(part).refused).toBe("string");
+  });
+});
+
+describe("columnScene3d", () => {
+  const hyd = { traySpacing_m: 0.5, weirHeight_m: 0.05, diameter_m: 1.35, downcomerAreaFraction: 0.12 };
+  const col = readGlassColumn(run())!;
+  const sc = columnScene3d(col, hyd);
+  it("one plate per stage, with the engine's colour inputs and flags", () => {
+    expect(sc.plates).toHaveLength(15);
+    expect(sc.plates[0]!.xLight).toBeCloseTo(0.94414, 4);
+    expect(sc.plates[0]!.T).toBeCloseTo(354.39, 2);
+    expect(sc.plates.filter((p) => p.isFeed).map((p) => p.stage)).toEqual([8]);
+    expect(sc.plates[14]!.isReboiler).toBe(true);
+    expect(sc.trafficOrigin).toBe("page");
+  });
+  it("true-scale geometry from the declared hydraulics: 13 spacings of 0.5 m, bottom tray at z = 0", () => {
+    expect(sc.geometry.height_m).toBeCloseTo(6.5, 9);
+    expect(sc.plates[13]!.z_m).toBe(0);
+    expect(sc.plates[0]!.z_m).toBeCloseTo(6.5, 9);
+    expect(sc.plates[14]!.z_m).toBeNull();
+  });
+  it("the clear liquid stands at the weir (50 mm) and says the crest is not published", () => {
+    expect(sc.plates[3]!.clearLiquid_mm).toBeCloseTo(50, 9);
+    expect(sc.plates[3]!.crestPublished).toBe(false);
+    expect(sc.plates[14]!.clearLiquid_mm).toBeNull();
+  });
+  it("the downcomer backup is the engine's, at true scale (hand: 173.87 mm / 500 mm)", () => {
+    expect(sc.plates[0]!.downcomerBackup_mm!).toBeCloseTo(173.872, 2);
+    expect(sc.plates[0]!.downcomerBackupFraction!).toBeCloseTo(0.34774, 4);
+  });
+  it("vapour velocity by hand: V_1 = 150 kmol/h at 354.39 K, 101325 Pa, A_net = pi/4 1.35^2 0.88", () => {
+    // 41.667 mol/s x 8.31446 x 354.390 / 101325 = 1.2116 m3/s; A_net = 1.4314 x 0.88 = 1.2596 m2
+    expect(sc.plates[0]!.vapourVelocity_ms!).toBeCloseTo(0.9619, 3);
+    expect(sc.plates[0]!.frothIntensity!).toBeGreaterThan(0);
+    expect(sc.plates[0]!.frothIntensity!).toBeLessThanOrEqual(1);
+  });
+  it("froth height is ILLUSTRATIVE: floodApproach clamped; no flood at 0.70, no weeping flag published", () => {
+    expect(sc.plates[0]!.frothHeightFraction!).toBeCloseTo(0.60489, 4);
+    expect(sc.plates.slice(0, 14).every((p) => p.flooded === false)).toBe(true);
+    expect(sc.plates[14]!.flooded).toBeNull();
+    expect(sc.plates[0]!.weeps).toBeNull();
+  });
+  it("duties, reflux, boil-up and products are the engine's", () => {
+    expect(sc.condenser.duty_kW).toBeCloseTo(-1307.886, 2);
+    expect(sc.reboiler.duty_kW).toBeCloseTo(1328.325, 2);
+    expect(sc.reflux_kmolh).toBeCloseTo(100, 6);
+    expect(sc.boilup_kmolh).toBeCloseTo(137.954, 2);
+    expect(sc.P_Pa).toBe(101325);
+  });
+  it("no hydraulics in the run: no levels, no froth, no z, null fields not invented numbers", () => {
+    const bare = columnScene3d(readGlassColumn(run({ dropRating: true }))!);
+    expect(bare.geometry.height_m).toBeNull();
+    for (const p of bare.plates) {
+      expect(p.clearLiquid_mm).toBeNull();
+      expect(p.frothIntensity).toBeNull();
+      expect(p.frothHeightFraction).toBeNull();
+      expect(p.vapourVelocity_ms).toBeNull();
+      expect(p.downcomerBackup_mm).toBeNull();
+      expect(p.flooded).toBeNull();
+      expect(p.z_m).toBeNull();
+    }
+    expect(bare.plates[3]!.downcomerFlow_kmolh).not.toBeNull();
+  });
+  it("a refused traffic gives null flows and carries the reason", () => {
+    const c2 = readGlassColumn(run())!; c2.nFeeds = 2;
+    const s2 = columnScene3d(c2, hyd);
+    expect(s2.trafficRefused).toMatch(/feeds/);
+    expect(s2.plates.every((p) => p.downcomerFlow_kmolh === null && p.vapourFlow_kmolh === null && p.frothIntensity === null)).toBe(true);
   });
 });

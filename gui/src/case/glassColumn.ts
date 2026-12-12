@@ -107,6 +107,9 @@ export interface GlassColumn {
   };
   /** True when the engine published the stage traffic (S1) in the profile. */
   hasTraffic: boolean;
+  /** Engine KPIs `nFeeds`, `nSideDraws` (undefined when the run publishes none). */
+  nFeeds?: number;
+  nSideDraws?: number;
 }
 
 const stream = (s: ColumnPartStream): GlassStream => ({
@@ -173,6 +176,8 @@ export function readGlassColumn(r: RunResult | null | undefined): GlassColumn | 
       V_boilup_kmolh: k["V_boilup_kmol_h"]!,
       T_top: k["T_top"]!, T_bottom: k["T_bottom"]!, parts, hasTraffic,
     };
+    if (typeof k["nFeeds"] === "number") col.nFeeds = k["nFeeds"];
+    if (typeof k["nSideDraws"] === "number") col.nSideDraws = k["nSideDraws"];
     if (typeof k["boilupRatio"] === "number") col.boilupRatio = k["boilupRatio"];
     const cond = cp?.parts.find((p) => p.kind === "condenser");
     if (cond) col.condenserVariant = cond.variant;
@@ -230,6 +235,200 @@ export function componentBalance(col: GlassColumn): ComponentBalanceRow[] | null
     const out = col.D * (d.composition[c] ?? 0) + col.B * (b[c] ?? 0);
     return { component: c, in_kmolh: inn, out_kmolh: out, residual_kmolh: inn - out };
   });
+}
+
+// ---- the stage traffic from the envelope balances (C672 3D design, section 3.1) -----
+
+/** Below this |y_(j+1) - x_j| of the best component a cut is a pinch: no traffic is drawn. */
+export const PINCH_TOLERANCE = 1e-3;
+
+/** The traffic of a column: flows LEAVING each stage [kmol/h] (index j-1 = stage j), or null where
+ *  the cut is a pinch.  `origin` is "engine" when the profile publishes L_kmol_h, V_kmol_h,
+ *  "page" when they are derived here from the engine's x, y, D, B. */
+export interface StageTraffic {
+  refused?: undefined;
+  origin: "engine" | "page";
+  L: (number | null)[];
+  V: (number | null)[];
+  /** Page derivation only: the component whose |y_(j+1) - x_j| was largest at cut j (index j-1, j = 1..N-1). */
+  cutComponent: (string | null)[];
+}
+export interface TrafficRefused { refused: string }
+
+/**
+ * L_j, V_j on every stage from the balances on the envelopes cut between stages j and j+1
+ * (identities of the engine's converged solution, not constant molar overflow):
+ *   above the feed (j < feedStage):  L_j = D (x_D - y_(j+1)) / (y_(j+1) - x_j),  V_(j+1) = L_j + D
+ *   feed and below (j >= feedStage): V_(j+1) = B (x_j - x_B) / (y_(j+1) - x_j),  L_j = V_(j+1) + B
+ * with x_D the condensate's composition (total condenser), x_B the liquid of stage N.  The ends are
+ * the engine's own: V_1 = D + reflux (= D (R + 1)), L_N = B.  The component with the largest
+ * |y_(j+1) - x_j| is used; a cut below PINCH_TOLERANCE gives null for L_j and V_(j+1) (a stage
+ * flow whose two cuts are both pinches is null).  Refused (never guessed) for several feeds, a
+ * side draw, a partial condenser, or a run without the condensate stream.  Where the engine
+ * publishes the traffic (S1) the engine's columns are returned.
+ */
+export function deriveTraffic(col: GlassColumn): StageTraffic | TrafficRefused {
+  const N = col.N;
+  if (col.hasTraffic)
+    return { origin: "engine", L: col.stages.map((s) => s.L ?? null), V: col.stages.map((s) => s.V ?? null), cutComponent: [] };
+  if (col.nFeeds !== 1) return { refused: `${col.nFeeds ?? "an unknown number of"} feeds: the envelope balance is derived for one feed only` };
+  if ((col.nSideDraws ?? 0) > 0) return { refused: "a side draw: the envelope balance is derived for two products only" };
+  if (col.condenserVariant !== undefined && col.condenserVariant !== "total")
+    return { refused: `condenser variant "${col.condenserVariant}": x_D is the condensate of a total condenser` };
+  const xD = col.parts["condensate"]?.composition;
+  if (!xD) return { refused: "the run publishes no condensate stream (x_D)" };
+  const xB = col.stages[N - 1]!.x;
+  const reflux = col.parts["reflux"]?.F_kmolh ?? col.R * col.D;
+  const L: (number | null)[] = new Array(N).fill(null);
+  const V: (number | null)[] = new Array(N).fill(null);
+  const cutComponent: (string | null)[] = new Array(N - 1).fill(null);
+  V[0] = col.D + reflux;
+  L[N - 1] = col.B;
+  for (let j = 1; j <= N - 1; ++j) {
+    const xj = col.stages[j - 1]!.x, yn = col.stages[j]!.y;
+    let c = col.components[0]!, d = 0;
+    for (const k of col.components) { const dk = yn[k]! - xj[k]!; if (Math.abs(dk) > Math.abs(d)) { d = dk; c = k; } }
+    if (Math.abs(d) < PINCH_TOLERANCE) continue;
+    cutComponent[j - 1] = c;
+    if (j < col.feedStage) {
+      const Lj = col.D * ((xD[c] ?? 0) - yn[c]!) / d;
+      L[j - 1] = Lj; V[j] = Lj + col.D;
+    } else {
+      const Vn = col.B * (xj[c]! - xB[c]!) / d;
+      V[j] = Vn; L[j - 1] = Vn + col.B;
+    }
+  }
+  return { origin: "page", L, V, cutComponent };
+}
+
+/** The residual of the component balance over the envelope of the cut after stage j [kmol/h of
+ *  component c]: above the feed V_(j+1) y_(j+1) - L_j x_j - D x_D, at and below it
+ *  L_j x_j - V_(j+1) y_(j+1) - B x_B.  Null where the cut has no traffic. */
+export function envelopeResidual(col: GlassColumn, t: StageTraffic, j: number, c: string): number | null {
+  const Lj = t.L[j - 1], Vn = t.V[j];
+  const xD = col.parts["condensate"]?.composition[c];
+  if (Lj === null || Lj === undefined || Vn === null || Vn === undefined || xD === undefined || j < 1 || j > col.N - 1) return null;
+  const yn = col.stages[j]!.y[c]!, xj = col.stages[j - 1]!.x[c]!;
+  return j < col.feedStage ? Vn * yn - Lj * xj - col.D * xD
+    : Lj * xj - Vn * yn - col.B * col.stages[col.N - 1]!.x[c]!;
+}
+
+// ---- the 3D scene's numbers (C672 3D design, sections 3.2 and 11) -------------------
+
+/** What the case declares in `hydraulics {}`, in SI (m, fractions): the caller reads it from the
+ *  case; without it the scene has no levels and no froth. */
+export interface DeclaredHydraulics {
+  traySpacing_m?: number;
+  weirHeight_m?: number;
+  diameter_m?: number;
+  downcomerAreaFraction?: number;
+}
+
+export interface Plate3d {
+  stage: number;
+  /** Colour inputs (engine: the profile's x, y, T of the stage). */
+  xLight: number; yLight: number; T: number;
+  isFeed: boolean; isReboiler: boolean;
+  /** Liquid leaving the stage L_j [kmol/h] (page, from deriveTraffic; null at a pinch or when refused):
+   *  drives the downcomer film. */
+  downcomerFlow_kmolh: number | null;
+  /** Vapour leaving the stage V_j [kmol/h] (page); null likewise. */
+  vapourFlow_kmolh: number | null;
+  /** Height of the plate above the lowest plate [m], true scale; null without a declared spacing. */
+  z_m: number | null;
+  /** Clear-liquid depth [mm] = weirHeight (+ crest h_ow_mm when the engine publishes it, S1).  Null without
+   *  `hydraulics {}` (no weir) or on the reboiler.  `crestPublished` false: "crest not published". */
+  clearLiquid_mm: number | null;
+  crestPublished: boolean;
+  /** Superficial vapour velocity u_j = V_j R T_j / (P A_net) [m/s] (page; ideal gas, A_net = pi/4 D^2 (1 - downcomer fraction)). */
+  vapourVelocity_ms: number | null;
+  /** Bubbling intensity 0..1 = V_j / max V (page), only with the rating present. */
+  frothIntensity: number | null;
+  /** ILLUSTRATIVE: froth height / spacing = floodApproach clamped to 0..1 (the engine computes no froth height). */
+  frothHeightFraction: number | null;
+  /** Engine: floodApproach of the plate (null without a rating). */
+  floodApproach: number | null;
+  /** Engine: downcomer backup h_backup_mm; as a fraction of the spacing (true scale) when the spacing is declared. */
+  downcomerBackup_mm: number | null;
+  downcomerBackupFraction: number | null;
+  /** Flags: flooded = floodApproach >= 1; downcomerFlooded = backup above 0.5 (spacing + weir); weeps = the
+   *  engine's flag, null while not published (S1). */
+  flooded: boolean | null;
+  downcomerFlooded: boolean | null;
+  weeps: boolean | null;
+}
+
+export interface ColumnScene3d {
+  unit: string;
+  lightKey: string;
+  /** Traffic origin: "page" (balance on the engine's x, y, D, B) or "engine"; undefined when refused. */
+  trafficOrigin?: "page" | "engine";
+  trafficRefused?: string;
+  plates: Plate3d[];
+  /** True-scale geometry [m]; null where `hydraulics {}` is not declared (diameter: or the run's `diameter`). */
+  geometry: { diameter_m: number | null; traySpacing_m: number | null; weirHeight_m: number | null; height_m: number | null };
+  /** Engine: duties [kW], flows [kmol/h], temperatures [K]. */
+  condenser: { duty_kW: number; T_top: number };
+  reboiler: { duty_kW: number; T_bottom: number };
+  reflux_kmolh: number; boilup_kmolh: number; distillate_kmolh: number; bottoms_kmolh: number;
+  /** Column pressure [Pa] (engine overhead stream); null if not published. */
+  P_Pa: number | null;
+}
+
+const R_GAS = 8.314462618;
+
+export function columnScene3d(col: GlassColumn, hyd?: DeclaredHydraulics): ColumnScene3d {
+  const traffic = deriveTraffic(col);
+  const L = traffic.refused === undefined ? traffic.L : null;
+  const V = traffic.refused === undefined ? traffic.V : null;
+  const spacing = hyd?.traySpacing_m ?? null, weir = hyd?.weirHeight_m ?? null;
+  const diameter = hyd?.diameter_m ?? col.rating?.diameter_m ?? null;
+  const Ad = hyd?.downcomerAreaFraction ?? null;
+  const P = col.parts["overhead"]?.P ?? col.parts["condensate"]?.P ?? null;
+  const nTray = col.N - 1;
+  const Vmax = V ? Math.max(...V.filter((v): v is number => v !== null), 0) : 0;
+  const lk = col.lightKey;
+  const plates: Plate3d[] = col.stages.map((s, i) => {
+    const r = s.rating;
+    const hasHyd = !!r && !s.isReboiler;
+    const Vj = V ? V[i] ?? null : null;
+    const u = Vj !== null && hasHyd && P !== null && diameter !== null && Ad !== null
+      ? (Vj / SECONDS_PER_HOUR * 1000) * R_GAS * s.T / (P * (Math.PI / 4) * diameter * diameter * (1 - Ad))
+      : null;
+    const flooded = r ? r.floodApproach >= 1 : null;
+    const dcLimit_mm = spacing !== null && weir !== null ? 0.5 * (spacing + weir) * 1000 : null;
+    return {
+      stage: s.stage, xLight: s.x[lk]!, yLight: s.y[lk]!, T: s.T, isFeed: s.isFeed, isReboiler: s.isReboiler,
+      downcomerFlow_kmolh: L ? L[i] ?? null : null,
+      vapourFlow_kmolh: Vj,
+      z_m: spacing !== null && !s.isReboiler ? (nTray - s.stage) * spacing : null,
+      clearLiquid_mm: hasHyd && weir !== null ? weir * 1000 + (r!.h_ow_mm ?? 0) : null,
+      crestPublished: hasHyd && r!.h_ow_mm !== undefined,
+      vapourVelocity_ms: u,
+      frothIntensity: hasHyd && Vj !== null && Vmax > 0 ? Vj / Vmax : null,
+      frothHeightFraction: hasHyd ? clamp01(r!.floodApproach) : null,
+      floodApproach: r ? r.floodApproach : null,
+      downcomerBackup_mm: r ? r.h_backup_mm : null,
+      downcomerBackupFraction: r && spacing !== null ? clamp01(r.h_backup_mm / (spacing * 1000)) : null,
+      flooded,
+      downcomerFlooded: r && dcLimit_mm !== null ? r.h_backup_mm > dcLimit_mm : null,
+      weeps: r && r.weeps !== undefined ? r.weeps : null,
+    };
+  });
+  return {
+    unit: col.unit, lightKey: lk,
+    ...(traffic.refused === undefined ? { trafficOrigin: traffic.origin } : { trafficRefused: traffic.refused }),
+    plates,
+    geometry: {
+      diameter_m: diameter, traySpacing_m: spacing, weirHeight_m: weir,
+      height_m: spacing !== null ? (nTray - 1) * spacing : null,
+    },
+    condenser: { duty_kW: col.Q_condenser_kW, T_top: col.T_top },
+    reboiler: { duty_kW: col.Q_reboiler_kW, T_bottom: col.T_bottom },
+    reflux_kmolh: col.parts["reflux"]?.F_kmolh ?? col.R * col.D,
+    boilup_kmolh: col.parts["boilup"]?.F_kmolh ?? col.V_boilup_kmolh,
+    distillate_kmolh: col.D, bottoms_kmolh: col.B, P_Pa: P,
+  };
 }
 
 // ---- the drawing geometry -----------------------------------------------------------
