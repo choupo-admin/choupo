@@ -1213,12 +1213,16 @@ function ToolMenu({ tool, px }: { tool: MethodToolId | null; px: number }) {
             {aside && (
               <>
                 <Menu.Label>{aside.title}</Menu.Label>
-                {treeIndex().chaptersUnder(aside).map((c) => (
-                  <Menu.Item key={c.tool} title={c.why} leftSection={mark(c.tool === tool)}
-                    onClick={() => setActiveMethodTool(c.tool)}>
-                    {c.label}
-                  </Menu.Item>
-                ))}
+                {treeIndex().chaptersUnder(aside).map((c) => {
+                  // A live item carries what it teaches (owner, 2026-08-31).
+                  const m = METHOD_TOOLS.find((x) => x.id === c.tool)!;
+                  return (
+                    <Menu.Item key={c.tool} title={m.teaches} leftSection={mark(c.tool === tool)}
+                      onClick={() => setActiveMethodTool(c.tool)}>
+                      {c.label}
+                    </Menu.Item>
+                  );
+                })}
               </>
             )}
             {shelf && (
