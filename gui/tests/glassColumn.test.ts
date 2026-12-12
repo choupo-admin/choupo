@@ -412,3 +412,35 @@ describe("columnScene3d", () => {
     expect(s2.plates.every((p) => p.downcomerFlow_kmolh === null && p.vapourFlow_kmolh === null && p.frothIntensity === null)).toBe(true);
   });
 });
+
+// ---- C672 G2: the pilot glass column (column36_glass_pilot), a SECOND real engine fixture ----
+// HAND: spacing 0.30 m, 9 trays -> height 8 x 0.30 = 2.4 m above the bottom tray; weir 25 mm;
+// the rating prints weir crest 2.9..4.8 mm, so a clear liquid of 25 mm is the weir, not the crest.
+describe("column36_glass_pilot fixture (pilot, 0.18 m bore)", () => {
+  const f2 = JSON.parse(readFileSync(new URL("./fixtures/c672_column36_glass_pilot.json", import.meta.url), "utf-8")) as Fx;
+  const U2 = "column36";
+  const r2 = {
+    status: "done", log: "", convergence: [], kpis: { [U2]: f2.kpis },
+    profiles: [{ unit: U2, xAxis: f2.profile.xAxis, columns: f2.profile.columns, markers: f2.profile.markers }],
+    columnParts: { [U2]: f2.columnParts },
+    streams: Object.entries(f2.streams).map(([name, s]) => ({ name, role: name === "feed" ? "feed" : "product", F: s.F, T: s.T, P: s.P, vf: s.vf, composition: s.composition })),
+  } as unknown as RunResult;
+  it("deriveTraffic: V_N equals the published boil-up within 1e-9 relative", () => {
+    const col = readGlassColumn(r2)!;
+    expect(col.N).toBe(10);
+    const t = deriveTraffic(col);
+    if (t.refused !== undefined) throw new Error(t.refused);
+    expect(Math.abs(t.V[col.N - 1]! - col.V_boilup_kmolh) / col.V_boilup_kmolh).toBeLessThan(1e-9);
+  });
+  it("columnScene3d: non-null clear-liquid heights and backup from the declared hydraulics", () => {
+    const col = readGlassColumn(r2)!;
+    const sc = columnScene3d(col, { traySpacing_m: 0.3, weirHeight_m: 0.025, diameter_m: 0.18, downcomerAreaFraction: 0.12 });
+    expect(sc.geometry.height_m).toBeCloseTo(2.4, 9);
+    for (const p of sc.plates.slice(0, 9)) {
+      expect(p.clearLiquid_mm).not.toBeNull();
+      expect(p.downcomerBackup_mm).not.toBeNull();
+      expect(p.flooded).toBe(false);
+    }
+    expect(sc.plates[0]!.downcomerBackup_mm!).toBeCloseTo(85.775, 2);
+  });
+});
