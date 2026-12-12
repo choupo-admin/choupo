@@ -888,6 +888,12 @@ public:
     //  needs, so the decomposition describes the material the stream carries.
     electrolyte::SpeciationResult
     speciateReactiveAsLiquid(scalar T_K, const sVector& nApp) const;  // .cpp
+    //  The same material speciated with NO mineral allowed to form: the
+    //  metastable solution as it stands (a supersaturated seawater is one).
+    //  It is the speciation the membrane module and a properties run solve,
+    //  and the one the report pass uses on a stream that carries no solid.
+    electrolyte::SpeciationResult
+    speciateReactivePlain(scalar T_K, const sVector& nApp) const;     // .cpp
 
     //  The dose-to-pH law on a material of this package (C629): the
     //  multiple of `nTitrant` that brings the liquid `nApp` to `pHtarget`

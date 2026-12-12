@@ -5224,7 +5224,23 @@ int Flowsheet::solve(const DictPtr& dict,
                 sVector nApp(thermo.n(), 0.0);
                 for (std::size_t i = 0; i < thermo.n() && i < s.z.size(); ++i)
                     nApp[i] = s.F * s.z[i] + (i < s.s.size() ? s.s[i] : 0.0);
-                const auto sr = thermo.speciateReactiveAsLiquid(s.T, nApp);
+                //  ONE pH PER STREAM (C661 C1).  A stream that carries NO
+                //  solid is the solution as it stands, supersaturated or
+                //  not: it is speciated with no mineral allowed to form,
+                //  which is what the membrane module and a properties run
+                //  solve for the same totals.  Letting the admitted minerals
+                //  precipitate here described the liquid that WOULD FORM:
+                //  on the Campo Dalias intake (calcite index +0.45) the
+                //  table printed pH 7.43 beside the module's 7.85 and listed
+                //  a calcite the stream does not carry.  A stream that DOES
+                //  carry a solid keeps the coupled route: its solver
+                //  re-decides what is precipitated.
+                bool carriesSolid = false;
+                for (const auto v : s.s)
+                    if (v > 0.0) { carriesSolid = true; break; }
+                const auto sr = carriesSolid
+                    ? thermo.speciateReactiveAsLiquid(s.T, nApp)
+                    : thermo.speciateReactivePlain(s.T, nApp);
                 const std::size_t wi = cfg->solventIdx;
                 const scalar kgw = (wi < nApp.size())
                     ? nApp[wi] * thermo.comp(wi).MW() : 0.0;

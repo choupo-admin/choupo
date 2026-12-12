@@ -1,0 +1,96 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  thermoPhysPropDict (v2) -- T1 ideal gamma-phi mixture, the salts as ONE
+  lumped nonvolatile solute (NaCl, in OSMOTIC equivalence to the seawater of
+  the case study's Table 2) and boron as a second solute that the modules split
+  into boric acid and borate by the pH (constant/components/boron.dat; the
+  declared aqueous chemistry below).  membrane01's form with one more solute.
+\*---------------------------------------------------------------------------*/
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components       ( water  NaCl  boron );
+
+equilibrium
+{
+    formulation gammaPhi;
+    liquid
+    {
+        activityModel ideal;
+        standardState pureLiquid;
+    }
+    //  THE AQUEOUS CHEMISTRY THE BORON SPLIT READS (DEV.md 4c C198).  The liquid
+    //  IS seawater: the module asks the package for the base fraction of the
+    //  boron (H3BO3 + H2O = BOH4 + H, chemistry/BOH4-formation.dat) at its
+    //  inlet bulk, and the activity model is the CASE'S.  Davies is the
+    //  model the tree has that carries every ion here; at seawater strength
+    //  (I ~ 0.6 mol/kg) it is beyond its own ~0.5 mol/kg band and the run says
+    //  so -- the alpha at pass 1 is indicative, not quantitative.
+    aqueous
+    {
+        activityModel { model davies; }
+    }
+    vapour
+    {
+        fugacityModel idealGas;
+    }
+}
+
+// THE LIQUID DENSITY'S HYPOTHESIS (DEV.md 4c C378 pilot): the pump and the
+// CSTR take their liquid density from the property kernel, which refuses a
+// component with no liquid volume.  This case declares, with its bound set
+// from its own feed, that the listed components keep their mass and add no
+// volume -- what the pump did unannounced before the pilot.
+approximations
+{
+    massWithoutVolume
+    {
+        components      ( boron );
+        maxMassFraction 0.001;
+        reason          "boron, a label solute at about 5 mg/L, keeps its mass and adds no volume to the feed's liquid density (its mass fraction is at most 0.001); the NaCl is priced by its own solution law (parameters/solution/NaCl-water.dat, Laliberte and Cooper 2004), to which the hypothesis adds the listed constituent as rho / (1 - w_listed) (C402, MB-02)";
+    }
+}
+
+transport
+{
+    liquid
+    {
+        viscosity
+        {
+            //  The Stokes-Einstein correction of an ion's D0 (and of nothing else here) reads WATER's
+            //  viscosity law at the film temperature; the record holds two laws and marks none preferred.
+            pin ( { component water; law vogel; reason "the temperature scaling of an ion's D0 reads water's viscosity; the Vogel fit is the one the membrane cases that declared a viscosity model used"; } );
+            measured
+            {
+                seawater35_NaClboron_liquidViscosity { use method; reason "the case stands the stated value over every feed of this liquid in its box, as it did when the value was typed in the unit block; seawater of salinity 35 at 25 C, an ASSUMED value (no primary read; the CRC table p. 14-12 only cross-checks it), stood over a brine as a hypothesis, the status in the file's basis"; }
+                seawater35_NaCl_liquidViscosity { use method; reason "the case stands the stated value over every feed of this liquid in its box, as it did when the value was typed in the unit block; seawater of salinity 35 at 25 C, an ASSUMED value (no primary read; the CRC table p. 14-12 only cross-checks it), stood over a brine as a hypothesis, the status in the file's basis"; }
+                seawater35_boron_liquidViscosity { use method; reason "the case stands the stated value over every feed of this liquid in its box, as it did when the value was typed in the unit block; seawater of salinity 35 at 25 C, an ASSUMED value (no primary read; the CRC table p. 14-12 only cross-checks it), stood over a brine as a hypothesis, the status in the file's basis"; }
+            }
+        }
+        diffusivity
+        {
+            returns infiniteDilution;
+            infiniteDilution
+            {
+                entries
+                (
+                    { solute NaCl; solvent water; kind infiniteDilution;
+                      value 1.611e-09 m2/s;  T 298.15 K;  box { T (297.65 298.65); }
+                      reason "the datum is at 25 C; the module runs within a few tenths of a kelvin of it (pump heating), and D moves about 2 to 3 % per K on that page, so the box stands it over +-0.5 K, about 1 % of D, as a hypothesis";
+                      source "Lide (ed.), CRC Handbook of Chemistry and Physics, 82nd ed. (2001), table 'Ionic conductivity and diffusion at infinite dilution' (Vanysek; PDF page 304 of Handbooks-DataCompilations/lide-crc-handbook-chemistry-physics-82ed.pdf): Na+ 1.334, Cl- 2.032 x 1e-5 cm2/s, combined by the page's salt relation D = (z+ + z-) D+ D- / (z+ D+ + z- D-)"; }
+                    { solute boron; solvent water; kind infiniteDilution;
+                      value 1.6405e-9 m2/s;  T 298.15 K;  box { T (297.65 298.65); }
+                      reason "the value is the c -> 0 end of Park and Lee's fit, EXTRAPOLATED below their lowest measurement (0.01 mol/dm3; the seawater's boron is about 0.5 mmol/dm3); the datum is at 25 C and the module runs within a few tenths of a kelvin of it, so the box stands it over +-0.5 K (about 1 % of D) as a hypothesis; the transport is of the neutral acid, the form that holds at the module's pH 8.2";
+                      source "Park and Lee, J. Chem. Eng. Data 39 (1994) 891-894, Eq. (8) p. 894 and Table 2 p. 893 (model 6, no pH control, P0 = 1.640516): 1e5 D / (cm2/s) = 1.640516 - 0.678597 c^0.5 for c in 0-0.65 mol/dm3, 25 C, at c = 0 (Articles/Electrolytes/park1994-diffusion-coefficients-aqueous-boric-acid.pdf)"; }
+                );
+            }
+        }
+    }
+}

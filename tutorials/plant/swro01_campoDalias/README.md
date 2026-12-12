@@ -16,10 +16,8 @@ reads pH 10; the modules run on the package's osmotic pressure; nine minerals
 are audited at the membrane wall; every unit has a second-law verdict.
 `system/flowsheetDict` carries the units and the source of every number.
 
-> STATE OF THIS FILE (2026-12-12): the numbers below are READ from the
-> converged run of that day (20 recycle iterations, exit 0).  The golden
-> (`expected`) is NOT yet re-recorded, the case is NOT yet re-sealed, and the
-> long header of `system/flowsheetDict` still describes the lumped case.
+The numbers below are read from the run of 2026-12-12 (20 recycle
+iterations, about seventeen minutes); `expected` is the authority.
 
 ## The answer
 
@@ -52,7 +50,11 @@ The intake does not solve to 8.2 and nothing was tuned to make it: Table 2's
 carbonate to bicarbonate ratio (0.044 molar) with 0.49 mmol/L of boron is not
 the composition of a pH 8.2 seawater on Pitzer constants, and the scale of the
 plant's probe is unknown.  The first pass sees 8.16 because the recycle
-returns almost all the caustic.  Dose: 1783 kg/h of 4 wt % NaOH (0.377 g per
+returns almost all the caustic.  The stream table prints the same pH: a
+stream that carries no solid is speciated as the solution it is,
+supersaturated or not, with no mineral allowed to form (before C661 the table
+let calcite precipitate in its own speciation and printed 7.43 for this
+intake).  Dose: 1783 kg/h of 4 wt % NaOH (0.377 g per
 kg of permeate; ASSUMED strength).
 
 ## Boron (the owner's hypothesis: boric acid retained 50 %, borate 100 %)
@@ -100,7 +102,11 @@ seawater (`tutorials/props/electrolyte/pitzer_calcite_brine`).
 second stage's bulk reads +0.41 at its inlet and +1.13 at its end (+1.23 at
 the wall), and calcite reaches +0.06 at the last wall.  The magnesium that
 leaks through the first pass meets the caustic.  The document does not
-mention it; the run shows it.
+mention it; the run shows it.  This is the practical reason a boron-removal
+pass is watched for magnesium hydroxide scaling: the pH that turns boric acid
+into borate is the pH at which Mg(OH)2 leaves solution, so the pass's pH is
+held as low as the boron target allows, and the last elements of the last
+stage are the ones inspected.
 
 ## Energy, first and second law
 
@@ -138,17 +144,18 @@ their second route); every element 100.0000 %; energy at the boundary
 
 1. A RESTART FROM THE CONVERGED STATE FAILS ITS BARIUM BALANCE.  Seeded from
    `converged/`, the recycle is accepted at iteration 0 (1.07e-6) and the run
-   then exits 1: barium at the plant boundary off by 0.149 % (the stored
-   `spentBrine` does not belong to the stored `brine`).  From the seeds in
+   then exits 1: barium at the plant boundary off by 0.149 %, which is
+   6.5e-7 kmol/h (the stored `spentBrine` does not belong to the stored
+   `brine`: the two were written from different iterates).  From the seeds in
    `0/` (20 iterations) every element closes to 0.0000 %.  `0/` therefore
-   holds the SEEDS of the 20-iteration run, not its converged state.
-2. The recycle cannot be closed below about 1e-6 (`system/solverDict`).
-3. The pH printed in the stream table (7.43 for the intake, 7.50 for the
-   first-pass feed) is NOT the pH the modules and the properties run solve
-   (7.85, 8.16) for the same streams.  Not explained yet.
-4. Barium is not a Dalias measurement (45 nmol/kg, Roy-Barman et al. 2019);
+   holds the SEEDS of the 20-iteration run, not its converged state, and the
+   run costs seventeen minutes.  An engine defect, on the backlog; not this
+   case's to fix.
+2. The recycle cannot be closed below about 1e-6 (`system/solverDict`:
+   recycleTol 2e-6, measured).
+3. Barium is not a Dalias measurement (45 nmol/kg, Roy-Barman et al. 2019);
    silica is 0.3 mg/L as silicic acid, rejected like the salt (ASSUMED).
-5. The membranes' intrinsic chloride rejections (0.997828; 0.993798) are DATA
+4. The membranes' intrinsic chloride rejections (0.997828; 0.993798) are DATA
    typed with their source in the flowsheet.
 
 **Six trains, one building (DEV.md 4c C199).**  The case study says six skids of
@@ -161,19 +168,24 @@ exchanger arrays and the vessel banks yield items `train1` .. `train6` with
 their per-train numbers beside the plant's.  A pump is rated by the largest
 machine one make builds (Sulzer MSD-RO, 1600 m3/h: one per train at 50 % load,
 plus a declared spare), the exchanger array is 7 devices of the Energy Recovery
-PX Q650 window per train under its 83 bar limit (a RESULT of the sizing
-rule ceil(Q_LP / 147.6 m3/h) = ceil(6.02): it was 6 while the exchanger priced
-a dissolved salt with no volume, 5.84 devices of flow; with the seawater's true
-density, DEV.md 4c C421, the low-pressure flow is 888 m3/h per train), and each pass's vessels stand
+PX Q650 window per train under its 83 bar limit (a DECLARED installed count,
+`installed { count 7; }` in `system/postDict`: on the ion basis the
+low-pressure flow is 879 m3/h per train, 5.95 devices of flow, and the sizing
+rule ceil(Q_LP / 147.6 m3/h) alone would give 6; it gave 7 at the lumped
+case's 888 m3/h, and a flow that moves by 1 % does not remove a device from a
+plant), and each pass's vessels stand
 in racks (233 vessels of 7.64 m in 5 racks of four tiers, the loading clearance
 of one vessel length at the east end of each bank).  The 42 items stand in the
 four rooms of one reverse-osmosis building in `system/layoutDict`.  What the
 open sources did not give -- the rack pitch, the aisle, the loading clearance --
 is declared `assumed` and says so.
 
-> The train and rack figures above were written for the lumped case and have
-> not been re-read against the ion-basis run.
+Backlog item C670 will make the flowsheet ONE train at its physical scale and
+the plant six of it; until then the flowsheet carries the six trains' sum.
 
 Record: `docs/design/a-desalination-plant-is-trains-and-racks.md`.  Gates:
-`bin/curate/check_swro_plant.py`, `bin/curate/check_boron_split.py` (both
-still written for the lumped case).
+`bin/curate/check_swro_plant.py` (this case's numbers, recomputed from its
+streams; its refusal fixtures run on the lumped plant kept as the gate's host,
+`bin/curate/fixtures/swroLumpedHost`), `bin/curate/check_boron_split.py` (the
+rated-test boron split with a declared pH, a feature this case no longer
+uses, on the same host).
