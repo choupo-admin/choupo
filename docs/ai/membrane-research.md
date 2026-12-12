@@ -206,6 +206,22 @@ quoted without them is not comparable with another.
   writes does not yet reach the opened case (DEV.md 4c C157): run the two
   modes with a local build to simulate the process on your own fit.
 
+## 6b. A weak acid split by the pH, and ions tied to one rejection (C661 S)
+
+`aqueousSplit { component boron; acid H3BO3; base BOH4; pH <number|solve>; ... }`
+carries one apparent component as an acid and its base, each with its own
+intrinsic rejection (`transport constantRejection;` only).  `pH 8.2;` is a
+DECLARED label and needs `pHSource "..."`; `pH solve;` takes the pH the case's
+aqueous package solves for the module inlet (electroneutrality, the analysis'
+charge imbalance included) and takes no `pHSource`.  The run line says
+`SOLVED` or `DECLARED`; `split_pH` is the pH used either way.  One pH per
+module: it is frozen at the inlet.
+
+In `transportParameters { rejection { ... } }` a solute may be written
+`Na ( sameAs Cl );`: it takes the intrinsic rejection of `Cl` (a number or a
+`fromRatedTest` value; no chains).  Charged ions tied to one reference keep the
+permeate electroneutral, which constantRejection checks at every station.
+
 ## 7. Licence
 
 Choupo is GPL-3.0-or-later: free to use, also commercially; the name is a
