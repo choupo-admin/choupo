@@ -13,6 +13,7 @@ import type { GlassLabHandle } from "../../glassLab/mountGlassLab.js";
 import { GlassLabView } from "../../glassLab/GlassLabView.js";
 import type { ViewMode } from "../../glassLab/modes.js";
 import type { TierName } from "../../glassLab/quality.js";
+import { soundMix } from "../../glassLab/soundMap.js";
 import { COLUMN_LIGHT, columnCamera, columnRoom, makeBuildColumn } from "./buildColumn.js";
 import { columnLayout, layoutKey, pickCard, stateFromScene, type ColumnState } from "./sceneParams.js";
 
@@ -68,6 +69,8 @@ export default function GlassColumn3D(p: GlassColumn3DProps) {
   const camera = useMemo(() => columnCamera(layout, p.view ?? (startMode === "schematic" ? "whole" : "upper"), p.plate), [layout, p.view, p.plate, startMode]);
   const go = (v: "whole" | "upper" | "plate", plate?: number) => { const c = columnCamera(layout, v, plate); handle.current?.flyTo({ position: c.position, target: c.target }); };
   const state = useMemo(() => stateFromScene(p.scene), [p.scene]);
+  const plateIds = useMemo(() => p.scene.plates.map((q) => q.stage), [p.scene]);
+  const soundMap = useMemo(() => (st: ColumnState) => { const m = soundMix(st, plateIds); return { bed: m.bed, blip: m.blip, boil: m.boil, drop: m.drop, trickle: m.drop }; }, [plateIds]);
   const card = picked !== null ? pickCard(p.scene, picked) : null;
   const legend = (
     <Paper p="xs" withBorder shadow="xs" style={{ maxWidth: 260 }}>
@@ -86,6 +89,7 @@ export default function GlassColumn3D(p: GlassColumn3DProps) {
       build={build} state={state} room={room} camera={camera} light={light}
       fallback={p.fallback} height={p.height ?? 640} mode={p.mode} tier={p.tier} frozenTime={p.frozenTime}
       legend={legend}
+      soundMap={soundMap}
       handleRef={handle}
       toolbarExtra={<>
         <Button size="compact-xs" variant="default" onClick={() => go("whole")}>Whole column</Button>
