@@ -268,6 +268,26 @@ async function main()
         })),
     }));
 
+    //  THE SHELVES (C674 S3): the catalogue's arrangement is the curricular tree
+    //  (curriculumTree.ts, the one home), not the discipline.  One shelf per
+    //  published child of the root, in the synthesis's order ("How Choupo
+    //  works" first as written, the reference shelf last); its tools are the
+    //  chapters under it in TEACHING order, never re-sorted.  The colour pair is
+    //  the branch's accent, read from sectionAccents.ts through readSections.
+    const sectionsByName = new Map(readSections(mod.METHOD_DISCIPLINES).map((a) => [a.name, a]));
+    const tix = mod.treeIndex();
+    const shelves = tix.nodes[0].node.children
+        .filter((n) => n && Array.isArray(n.children) && tix.published(n))
+        .map((n) =>
+        {
+            const a = n.accent ? sectionsByName.get(n.accent) : null;
+            return {
+                id: n.id, title: n.title, line: n.line ?? null,
+                light: a ? a.light : null, dark: a ? a.dark : null,
+                tools: tix.chaptersUnder(n).map((c) => c.tool),
+            };
+        });
+
     const doc = {
         note: "DERIVED by transpiling and importing gui/src/ui/methods/"
             + "registry.ts -- the array this file lists is the array the "
@@ -291,6 +311,7 @@ async function main()
         origins: (mod.ORIGIN_KINDS ?? []).map((k) => ({
             word: k, meaning: mod.ORIGIN_MEANING?.[k] ?? null })),
         paths,
+        shelves,
         families,
         liveTools: tools.length,
         registryTools: all.length,
