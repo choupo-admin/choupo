@@ -4189,7 +4189,7 @@ name otherwise).  Adds the KPIs `T_solid_final`, `h_conv`,
 `solidEnergy_closure_rel` (the unit's heat balance closes: heat in − heat out
 with the vapour = sensible storage) and the trajectory column `dryer.T_solid_K`.
 
-The EduTool `drying-balance` (the Drying family's first chapter since C668, Theory Guide
+The EduTool `drying-balance` (the Drying family's first chapter since C674, Theory Guide
 `sec:drying-balance`) starts at the wet solid: water to remove `m_s (X_in − X_out)`, the heat it takes,
 and a dryer classified by heat supply and vapour destination. Its convective route is a live run of
 `steady/drying/solidDryer01_sugar` (kpis `X_initial`, `X_final`, `water_removed`, `drySolid_flow`,

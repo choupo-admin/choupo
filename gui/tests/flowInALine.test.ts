@@ -14,7 +14,7 @@
 
 /*---------------------------------------------------------------------------*\
   flowInALine.test -- the chapter "Flow of a fluid in a line" (tool id
-  `flow-in-a-line`, the first chapter of Pressure and flow; BACKLOG C668).
+  `flow-in-a-line`, the first chapter of Pressure and flow; BACKLOG C674).
 
   WHAT IS HELD.
     (a) the chapter as data: seven sections in order, the balance first, no

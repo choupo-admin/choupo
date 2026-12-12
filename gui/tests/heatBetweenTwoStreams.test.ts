@@ -15,7 +15,7 @@
 /*---------------------------------------------------------------------------*\
   heatBetweenTwoStreams -- the chapter "Heat transfer between two streams",
   the first chapter of the Heat family (tool id `heat-between-two-streams`;
-  BACKLOG C668).
+  BACKLOG C674).
 
   WHAT IS HELD.
     (a) the chapter as data: seven sections in a handbook's order, the balance

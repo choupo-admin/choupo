@@ -37,7 +37,7 @@ commonly get wrong and that a static figure does not correct.
 | 5 | binary mixture boiled in a piston at constant pressure | **KEEP, fourth**, as the bridge to phase equilibrium | "a mixture boils at one temperature" is the error; `flash-operating-line` (`registry.ts:880`) starts at the balance and never shows the boiling RANGE of one closed charge |
 | 6 | (coordinator, 2026-12-12) refrigeration / heat-pump cycle | **KEEP, fifth laboratory, built second.**  The engine runs an ammonia vapour-compression cycle TODAY (measured, section 5.5) | the only one of the set that schools were found to run on a bench (section 2.1); the idea "a heat pump delivers more heat than the work it takes, and less the higher it lifts" is wrong in most first answers |
 | - | (considered) filling an evacuated tank from a line | RESERVE, not specified | the best illustration of why h appears (the tank ends hotter than the line); belongs to the unbuilt entry chapter; revisit after labs 1-4 are read by the owner |
-| - | (considered) Carnot engine, isothermal against adiabatic compression, two blocks | REJECT | Rankine (C668 section 6), `compression` (`registry.ts:1125`) and `what-is-entropy` hold them |
+| - | (considered) Carnot engine, isothermal against adiabatic compression, two blocks | REJECT | Rankine (C674 section 6), `compression` (`registry.ts:1125`) and `what-is-entropy` hold them |
 
 Five laboratories (the ceiling; a sixth is added only by removing one).  No
 engine change is REQUIRED by any of them.  One optional engine slice is named
@@ -70,7 +70,7 @@ source and it passes `check_lesson_references`:
 **One page, five sections**: tool id `thermo-experiments`, label
 "Experiments", title "Five experiments in thermodynamics", level `intro`,
 form `handbook`, shelf "Thermodynamics".  It is the LAST chapter of the trunk
-family `thermodynamics` once C668 S1 creates that family; until then it is
+family `thermodynamics` once C674 S1 creates that family; until then it is
 registered without a family (today `thermodynamics` is a reading path,
 `registry.ts:242`, not a family; a tool sits in at most one family).
 
@@ -78,7 +78,7 @@ Why one page and not five, and not sections of existing chapters:
 
 * the owner asked for a SET; a teacher gets one address and five anchors;
 * three of the four owning chapters do not exist (`thermodynamic-system`,
-  `pure-fluid-states`, `phases-in-contact`: C668 section 3.7).  Sections of
+  `pure-fluid-states`, `phases-in-contact`: C674 section 3.7).  Sections of
   unbuilt chapters would make this item wait on four others;
 * the family grows by one page, not five (Pareto, the owner's word);
 * each laboratory is a self-contained component with its own model file and
@@ -88,7 +88,7 @@ Why one page and not five, and not sections of existing chapters:
   (generation) and `compression` link the piston; `letdown` step 6 links
   the valve; `pure-fluid-states` links the sealed tank when it exists;
   `phases-in-contact` and `flash-operating-line` link the binary; the
-  Rankine chapter (C668 section 6) links the heat pump as the cycle run
+  Rankine chapter (C674 section 6) links the heat pump as the cycle run
   backwards.
   Page order of the sections: piston, valve, heat pump, sealed tank, binary
   (the heat pump after the two devices it is made of); the numbering 5.1 to
@@ -120,7 +120,7 @@ order:
    `OriginMark` (`engine` with the run, `page` with the arithmetic,
    `assumption` with what is assumed).
 5. **The line of the balance that explains it**: the three balances of the
-   trunk (C668 section 4.4, in kg per review decision 2) with the terms that
+   trunk (C674 section 4.4, in kg per review decision 2) with the terms that
    vanish struck and the surviving line evaluated with the numbers just read.
 6. **Problems**: two per laboratory, each a NEW state, with the worked
    solution apart as a ledger whose lines the engine recomputes; plus the
@@ -196,7 +196,7 @@ Start state: H_real 47.8587 J/mol, v_molar 0.0249426 m3/mol, S_real 191.7703
 J/(mol K), Cp_ig 29.1756.  The sudden compression costs 2.81 times the
 reversible work and the gas ends 455 K hotter.  The 39 K between the engine
 and the constant-cp hand value is the temperature dependence of cp, and the
-page says so (it is the same lesson as C668 entry problem 4).
+page says so (it is the same lesson as C674 entry problem 4).
 
 Back down, from 575.586 K and 10 bar to 1 bar: reversible returns to
 300.000 K (round trip closed, engine); one sudden step (PH, H = 3 844.9688
@@ -440,13 +440,13 @@ second-law ledger (where the gap to the reversible limit is lost).
 registered units with the compressor suction as the tear:
 `compressor` with `P_out` and `eta` (`src/unitOperations/UnitOperation.cpp:204`;
 it reads `W_shaft` OR `P_out`, `src/unitOperations/rotating/Compressor.cpp:100-101`,
-`:142`, unlike the turbine of C668 review decision 8), `condenser` with
+`:142`, unlike the turbine of C674 review decision 8), `condenser` with
 `outletState saturatedLiquid` (`UnitOperation.cpp:197`,
 `src/unitOperations/heatTransfer/PhaseChanger.cpp:462-464`), `valve` with
 `P` (`UnitOperation.cpp:214`, `src/unitOperations/valve/Valve.cpp:55`),
 `boiler` as the evaporator with `superheat` (`UnitOperation.cpp:196`,
 `PhaseChanger.cpp:437`).  No shipped case does this (searched by name under
-`tutorials/`; C668 section 3.3 found none either); the scratch case below
+`tutorials/`; C674 section 3.3 found none either); the scratch case below
 is `rankine02_water` with the units and the fluid replaced.
 
 **Measured (ammonia, SRK, 3.6 kmol/h, evaporate at 2 bar, condense at
@@ -460,7 +460,7 @@ is `rankine02_water` with the units and the fluid replaced.
 | valve | 304.346 K to 254.454 K, vapour fraction 0.1827 | engine |
 | evaporator | +19.2631 kW; outlet 259.273 K | engine |
 | energy boundary residual | 0.0000 kW (W 6.22018, Q -6.22018) | engine |
-| second-law ledger | 4 hold, 0 violate; S_gen compressor 3.757, condenser 2.672, valve 1.605, evaporator 1.401, plant 9.434 W/K | engine (heat priced at the unit's stream temperature, C668 review decision 5) |
+| second-law ledger | 4 hold, 0 violate; S_gen compressor 3.757, condenser 2.672, valve 1.605, evaporator 1.401, plant 9.434 W/K | engine (heat priced at the unit's stream temperature, C674 review decision 5) |
 | COP, cooling: 19.2631 / 6.220 | 3.10 | page |
 | COP, heating: 25.4833 / 6.220 | 4.10 | page |
 | reversible limit, cooling: 254.454 / (304.346 - 254.454) | 5.10 | page |
@@ -468,7 +468,7 @@ is `rankine02_water` with the units and the fluid replaced.
 So 1 kW of work delivers 4.1 kW of heat, and the answer to the prediction is
 on the first screen.
 
-**Three things the run prints that the page must explain** (as C668 section
+**Three things the run prints that the page must explain** (as C674 section
 6.3 does for Rankine):
 
 * a seeded stream with only T and P is taken as liquid (the first runs were
@@ -578,7 +578,7 @@ to a scratch directory and their `propsDict` replaced.
 
 Every run listed ended "PROBLEM SOLVED == PROBLEM POSED" (the three refused
 first attempts of the cycle are described in 5.5).  The builder re-runs each
-on its own build before a number reaches a page (C668 risk 7).
+on its own build before a number reaches a page (C674 risk 7).
 
 ## 10. Slices
 
@@ -603,12 +603,12 @@ first (the owner's example, and it builds the shared pieces); L2 second
 because it is the one experiment with outside evidence of use and the one
 that shows a whole first-law and second-law account closing; L3 before L4
 because the tank has no other home in the tree and the valve already has
-`letdown`; L5 last, ideally after C668 S2 (`phases-in-contact`) so its
+`letdown`; L5 last, ideally after C674 S2 (`phases-in-contact`) so its
 hand-over link exists; it does not depend on it.  L2 to L5 touch disjoint
 files except the lesson's step list and
 `registry.ts` (`teaches` text), so they run one after another, not in
 parallel.  L1 is shown to Vítor (headless render and the live page) before
-L2 starts: the form is decided on one experiment.  The sentence of C668
+L2 starts: the form is decided on one experiment.  The sentence of C674
 section 3.3 "No refrigeration chapter ... a chapter the engine cannot feed"
 is superseded by the measurement of 5.5: the engine feeds it; whether a full
 chapter follows the experiment is a later decision, not proposed here.
@@ -643,7 +643,7 @@ no engine change).
 8. **The heat-pump case's two advisories** (5.5): the saturated-liquid
    stream judged above its bubble point, and two vapour-pressure surfaces
    0.6 % apart.  L2 resolves or states each before recording a golden; a
-   live recycle solve in the browser is measured first (C668 risk 6).
+   live recycle solve in the browser is measured first (C674 risk 6).
 9. **The outside evidence is second-hand** (section 2.1).  Nothing from it
    is printed on a page before a builder has read the source.
 10. **Not read for this design** and therefore assumptions: the bodies of

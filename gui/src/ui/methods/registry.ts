@@ -332,7 +332,7 @@ export const METHOD_FAMILIES: readonly MethodPath[] = [
     title: "Drying",
     intro: "The water a wet solid gives up and the heat that takes; the two choices that fix a dryer, how the heat reaches the solid and where the vapour goes; then, for drying into a gas, the chart of the humid gas, the moisture a solid holds in equilibrium with it, the drying curve of a batch, the selection of a dryer, and the diagnosis of one that underperforms.",
     // A handbook's order (C535 rollout, 2026-12-06): each chapter uses the quantities of the ones before it.
-    // C668 (2026-12-10): the door is the SOLID and its balances; the chart is the gas-side branch of one
+    // C674 (2026-12-10): the door is the SOLID and its balances; the chart is the gas-side branch of one
     // of the three vapour destinations (a dryer under vacuum needs no chart).
     steps: [
       { tool: "drying-balance", label: "Balances", why: "Water to remove, the heat it takes, and the two choices that fix a dryer: heat supply and vapour destination." },
@@ -344,7 +344,7 @@ export const METHOD_FAMILIES: readonly MethodPath[] = [
     ],
   },
   {
-    //  C668 (2026-12-12): reactors had no family.  The door is the mole balance of a species on a
+    //  C674 (2026-12-12): reactors had no family.  The door is the mole balance of a species on a
     //  reacting volume (`reactor-balances`); the pages that existed follow in a handbook's order:
     //  the rate constant, the sizing of the ideal reactors, the reactor models by the data at hand,
     //  the equilibrium limit, the feed ratio of a loop, thermal stability, the catalyst pellet and
@@ -395,7 +395,7 @@ export const METHOD_FAMILIES: readonly MethodPath[] = [
     ],
   },
   {
-    //  C668 point 4 (2026-12-12; docs/design/c668-thermodynamics-family.md as amended by its review):
+    //  C674 point 4 (2026-12-12; docs/design/c674-thermodynamics-family.md as amended by its review):
     //  the trunk of thermodynamics.  The door is a control volume with no fluid named and the three
     //  balances; Temperature and Entropy follow.  Flat: no `parent` field.  The reading PATH with the
     //  same id (METHOD_PATHS above) is a separate namespace (`?path=` against `?family=`) and stays.
@@ -443,7 +443,7 @@ export const METHOD_FAMILIES: readonly MethodPath[] = [
     intro: "Heat transfer between two streams through a wall, the rating of a heat exchanger, the cooling tower, the exergy of heat and of streams, the utilities that supply heat and cold, and the pinch that targets the utilities of a network.",
     // A handbook's order (C535 rollout, 2026-12-06): equipment first, then the exergy the utilities and the pinch are judged by.
     steps: [
-      //  C668 (2026-12-12): the family's door is the wall between two streams (balances, local rate
+      //  C674 (2026-12-12): the family's door is the wall between two streams (balances, local rate
       //  equation, U as resistances in series), before the rating method; `entu` is relabelled Rating.
       { tool: "heat-between-two-streams", label: "Two streams", why: "The energy balance of each stream, the local rate equation, and the overall coefficient as film, fouling and wall resistances in series." },
       { tool: "entu", label: "Rating", why: "Duty and outlet temperatures of one exchanger from its inlets, U and A; effectiveness, NTU and LMTD." },
@@ -461,7 +461,7 @@ export const METHOD_FAMILIES: readonly MethodPath[] = [
     title: "Pressure and flow",
     intro: "The mechanical-energy balance of a fluid between two points of a line and its friction loss; then the pump in its system, compressible flow in a gas line, the nozzle and the steam ejector, the control valve in its line, the letdown of a large pressure, the compression of a gas and the selection of a compressor.",
     // A handbook's order (C535 rollout, 2026-12-06): liquid flow, gas flow, the valve in the line, the letdown, then the machines.
-    // C668 (2026-12-12): the family's DOOR is the line itself (the balance, the friction loss, gravity flow), before any machine.
+    // C674 (2026-12-12): the family's DOOR is the line itself (the balance, the friction loss, gravity flow), before any machine.
     steps: [
       { tool: "flow-in-a-line", label: "Line", why: "Mechanical-energy balance between two points of a line, friction factor, fittings, and gravity flow between two reservoirs." },
       { tool: "pump-system", label: "Pump", why: "System curve, pump characteristic, operating point, NPSH, and control by throttling or speed." },
@@ -601,7 +601,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  works.  A third plane would have been a bigger system before the small
   //  one had been shown to teach anybody anything -- which is the wrong order,
   //  and the owner named the rule: Gall's law, simple first.
-  //  C668 point 4 (2026-12-12): the DOOR of the Thermodynamics family.  One control volume with no
+  //  C674 point 4 (2026-12-12): the DOOR of the Thermodynamics family.  One control volume with no
   //  fluid named, the balance of an extensive quantity written for mass (kg), energy and entropy,
   //  the two variables that fix a state; the turbine and the condenser of the worked examples are
   //  live runs of steady/power/rankine03_wet_exhaust and rankine04_wet_condenser, and the three
@@ -1074,7 +1074,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  humidity ratio Y is named for a purpose, and the floor (water activity)
   //  is taught here, first.  Discipline is psychro's, so the family card
   //  stays on the same shelf.
-  //  C668 (2026-12-10, the owner's correction): the family's DOOR.  The chapter starts at the wet
+  //  C674 (2026-12-10, the owner's correction): the family's DOOR.  The chapter starts at the wet
   //  solid (water to remove, heat it takes), classifies a dryer by heat supply and vapour
   //  destination, and writes the balance of each destination; the convective route of its worked
   //  example is a live run of steady/drying/solidDryer01_sugar, the contact route under vacuum a
@@ -1157,7 +1157,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     teaches: "Heat integration as a handbook chapter: stream data, hot and cold composite curves, the minimum approach, the problem table and heat cascade, the minimum utility targets, the pinch and its three rules, feasible matches, the grand composite curve; each relation as the engine's pinch pass evaluates it, with worked examples on the engine's run.",
     theory: "ch:pinch",
   },
-  //  C668 (2026-12-12): the DOOR of the Heat family.  The chapter starts at the wall between two
+  //  C674 (2026-12-12): the DOOR of the Heat family.  The chapter starts at the wall between two
   //  fluids (energy balance of each stream, local rate equation, U as film, fouling and wall
   //  resistances in series, temperature profiles), names the log-mean difference and the
   //  effectiveness as the two integrated forms `entu` teaches, and lists the industrial variants
@@ -1453,7 +1453,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     theory: "ch:column-network",
     teaches: "The number of sequences of simple columns for N products, direct and indirect; the sequencing heuristics; the vapour load of a sequence against the reboiler duty the engine publishes; the network balance that fixes every column's job and every recycle; azeotropes and boundaries; the shortcut as the engine evaluates it and where it holds; feed stages by sweep; the solvent circulation and the pressure as network variables; closing the recycle; two shipped plants against the procedure.",
   },
-  //  C668 (2026-12-12): the DOOR of the Reactors family.  The chapter starts at the reacting
+  //  C674 (2026-12-12): the DOOR of the Reactors family.  The chapter starts at the reacting
   //  volume (in - out + generation = accumulation, the rate as generation), specialises the
   //  balance to the batch reactor, the stirred tank and the tube, writes the energy balance
   //  beside it, and names the industrial variants with the chapter that treats each.  Its worked
@@ -2453,13 +2453,13 @@ export const METHOD_TOOLS: MethodTool[] = [
     teaches: "Compressible flow of a gas in a pipe of constant area: the isothermal equation as the engine's pipe evaluates it, the Darcy friction factor at a Reynolds number that is the same at every section, the mean-density (incompressible) formula and its error, the isothermal Mach number, the choking pressure and the longest line a flow can use, and the adiabatic line of a perfect gas beside it (the page's arithmetic; the engine's line is isothermal).  Two controls (flow and length); numbers equal to the recorded run of pipe09_isothermal_gas_line at the case's own flow and length.",
     theory: "sec:pipe-gasline",
   },
-  //  COMMISSIONED 2026-12-09 (BACKLOG C667, Vítor: "nunca percebi nada disso"): the
+  //  COMMISSIONED 2026-12-09 (BACKLOG C673, Vítor: "nunca percebi nada disso"): the
   //  nozzle and the ejector, in the order he set (three ideas, the derivation, worked
   //  examples, problems on paper, then the interactive part and the practical notes).
   //  The engine has no nozzle unit and no ejector: it supplies the ideal-gas heat
   //  capacity of the gas (a live propertyScan1D, a recorded propertyPoint as fallback),
   //  and every flow relation is the page's arithmetic (lavalNozzle.ts).
-  //  C668 (2026-12-12): the DOOR of Pressure and flow.  The family opened on the centrifugal pump
+  //  C674 (2026-12-12): the DOOR of Pressure and flow.  The family opened on the centrifugal pump
   //  (a machine and a graphical intersection); this chapter starts at the line: the
   //  mechanical-energy balance between two sections, Darcy-Weisbach, the friction factor the
   //  engine's pipe evaluates, fittings, gravity flow between two reservoirs, and the later

@@ -18,7 +18,7 @@ drops an item); (f) a row is duplicated or the header is not the agreed one.
 It does NOT check that a status is TRUE -- that is a reading, kept by the rule
 that a landing changes its item's row in the same commit.
 """
-import csv, re, subprocess, sys
+import csv, os, re, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -74,10 +74,24 @@ def main():
     if pos and pos != list(range(1, len(pos) + 1)):
         bad.append("ranks are not 1..N without gaps or repeats (rank 0 = in progress)")
     commits = sorted({r[8] for r in body if len(r) == len(HEADER) and r[8]})
+    #  A fresh clone (GitHub's runner) holds only the commits REACHABLE from the branches pushed to
+    #  origin.  The backlog cites the hash a commit had when it was made on a laptop branch; the
+    #  integration rebases and merges it, and the original hash lives only in that laptop's object
+    #  store (measured 2026-12-12 on the nightly full clone, which is NOT shallow: 269 of 398 cited
+    #  hashes absent there, 129 present; every one of the 269 exists on the maintainer's clone).  On
+    #  such a clone the rule cannot hold, and it must not pass in silence: the missing hashes are
+    #  COUNTED and printed as NOT CHECKED, and the rule stays enforced on the maintainer's clone,
+    #  where every suite run reads it.
+    on_runner = os.environ.get("GITHUB_ACTIONS") == "true"
+    not_checked = []
     for h in commits:
         if subprocess.run(["git", "-C", str(ROOT), "cat-file", "-e", h + "^{commit}"],
                           capture_output=True).returncode:
-            bad.append(f"commit {h} is not in this repository")
+            (not_checked if on_runner else bad).append(f"commit {h} is not in this repository")
+    if not_checked:
+        print("check_backlog: NOT CHECKED on the CI runner -- %d of %d cited commit(s) are not in this "
+              "clone (pre-integration hashes kept only on the maintainer's clone); the rule is enforced there"
+              % (len(not_checked), len(commits)))
     reg = items_in_register()
     rowset = set(seen)
     for c in sorted(reg - rowset, key=lambda x: int(x[1:])):

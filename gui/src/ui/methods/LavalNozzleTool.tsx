@@ -14,7 +14,7 @@
 
 /*---------------------------------------------------------------------------*\
   LavalNozzleTool -- the chapter "Compressible flow in a nozzle and the steam
-  ejector" (C667; handbook form), in the family Pressure and flow, after the
+  ejector" (C673; handbook form), in the family Pressure and flow, after the
   Gas line.
 
   THE TASK, in one sentence: a reader who has never followed compressible

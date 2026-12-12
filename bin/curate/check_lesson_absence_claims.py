@@ -92,7 +92,7 @@ M = "gui/src/ui/methods/"
 
 #  file, needle, what is claimed absent, probes
 CLAIMS = [
-    #  C668 (2026-12-12): the entry chapter of Drying computes its contact route under vacuum on the
+    #  C674 (2026-12-12): the entry chapter of Drying computes its contact route under vacuum on the
     #  page and says the engine has neither unit.  C664 registers the unit; when it lands these two
     #  probes fail and the sentences (and the page's Route 2) are rewritten to run it.
     (M + "dryingBalanceLesson.ts", "Choupo has no contact dryer and no vacuum dryer",
@@ -103,7 +103,7 @@ CLAIMS = [
      "a contact (indirect) dryer or a vacuum dryer among the engine's unit operations",
      [("absent", "src/unitOperations/**/*.H", r"class \w*(Vacuum|Contact|Indirect)\w*Dryer"),
       ("absent", "src/unitOperations/UnitOperation.cpp", r"(?i)\"(vacuum|contact|indirect)\w*dryer\"")]),
-    #  C668 (2026-12-12): the entry chapter of Heat lists the industrial variants and says which are
+    #  C674 (2026-12-12): the entry chapter of Heat lists the industrial variants and says which are
     #  not engine units.  When a plate, air-cooled or fired unit lands, a probe fails and the Limits
     #  entry and the table of variants (HeatBetweenTwoStreamsTool.HEAT_VARIANTS) are rewritten.
     (M + "heatBetweenTwoStreamsLesson.ts", "Choupo has no plate",
@@ -160,11 +160,11 @@ CLAIMS = [
      [("present", "src/unitOperations/hydraulics/Pipe.cpp",
        r"adiabatic and Joule-Thomson effects are not modelled; Z held at its inlet value")]),
     (M + "LavalNozzleTool.tsx", "the engine has no nozzle unit",
-     "a converging-diverging (Laval) nozzle unit in the engine (C667: the page's nozzle is its own arithmetic)",
+     "a converging-diverging (Laval) nozzle unit in the engine (C673: the page's nozzle is its own arithmetic)",
      [("absent", "src/**/*.cpp", r"[Ll]aval|[Cc]onverging-diverging"),
       ("absent", "src/**/*.H", r"[Ll]aval|[Cc]onverging-diverging")]),
     (M + "LavalNozzleTool.tsx", "The engine has no ejector",
-     "an ejector unit in the engine (C667: the page's ejector is a one-dimensional model of its own)",
+     "an ejector unit in the engine (C673: the page's ejector is a one-dimensional model of its own)",
      [("absent", "src/**/*.cpp", r"[Ee]jector"),
       ("absent", "src/**/*.H", r"[Ee]jector")]),
 ]

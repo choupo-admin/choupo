@@ -424,7 +424,7 @@ describe("the page: a handbook chapter with the chart first and nothing locked",
     expect(html).toContain('data-chapter-anchor="check-your-understanding"');
   });
 
-  it("is registered as Psychrometrics, the gas-side chart chapter of the Drying family (C668: after the balances)", () => {
+  it("is registered as Psychrometrics, the gas-side chart chapter of the Drying family (C674: after the balances)", () => {
     const t = METHOD_TOOLS.find((m) => m.id === "psychro")!;
     expect(t.label).toBe("Psychrometrics");
     expect(t.status).toBe("live");

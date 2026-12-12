@@ -13,7 +13,7 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  The chapter "Compressible flow in a nozzle and the steam ejector" (C667,
+  The chapter "Compressible flow in a nozzle and the steam ejector" (C673,
   handbook form), in the order Vítor set on 2026-12-09: the three ideas
   (energy, mass, sound), the area-velocity relation derived with no step
   left out, worked examples, problems on paper, and only then the nozzle at

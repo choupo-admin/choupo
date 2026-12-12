@@ -29,7 +29,7 @@ License
 /*---------------------------------------------------------------------------*\
   reactorBalances -- the chapter "Mole and energy balances of a chemical
   reactor", the first chapter of the Reactors family (tool id
-  `reactor-balances`; BACKLOG C668).
+  `reactor-balances`; BACKLOG C674).
 
   WHAT IS HELD.
     (a) the chapter as data: eight sections in a handbook's order, the balance

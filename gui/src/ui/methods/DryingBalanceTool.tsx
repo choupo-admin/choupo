@@ -15,7 +15,7 @@
 /*---------------------------------------------------------------------------*\
   DryingBalanceTool -- the chapter "Moisture and heat balances of a dryer",
   the FIRST chapter of the Drying family (tool id `drying-balance`; BACKLOG
-  C668, the owner's correction of 2026-12-10), in the handbook form
+  C674, the owner's correction of 2026-12-10), in the handbook form
   (lessonDocument.tsx).
 
   THE TASK, in one sentence: given a wet solid and the dryness wanted, the

@@ -15,7 +15,7 @@
 /*---------------------------------------------------------------------------*\
   thermodynamicSystem -- the chapter "System, state and balances", the first
   chapter of the Thermodynamics family (tool id `thermodynamic-system`;
-  BACKLOG C668 point 4).
+  BACKLOG C674 point 4).
 
   WHAT IS HELD.
     (a) the chapter as data: six sections in a handbook's order, the system

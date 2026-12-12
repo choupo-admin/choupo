@@ -14,7 +14,7 @@
 
 /*---------------------------------------------------------------------------*\
   dryingBalanceFacts -- what the chapter "Moisture and heat balances of a
-  dryer" (tool id `drying-balance`, Drying family; BACKLOG C668) reads from
+  dryer" (tool id `drying-balance`, Drying family; BACKLOG C674) reads from
   its engine run, and the balances the page computes itself, as pure
   functions so a test holds them without a browser.
 

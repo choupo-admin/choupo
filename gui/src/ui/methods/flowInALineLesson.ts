@@ -14,7 +14,7 @@
 
 /*---------------------------------------------------------------------------*\
   Flow of a fluid in a line, the chapter, as DATA (tool id `flow-in-a-line`,
-  the FIRST chapter of the family Pressure and flow; BACKLOG C668).
+  the FIRST chapter of the family Pressure and flow; BACKLOG C674).
 
   THE TASK, in one sentence: write the mechanical-energy balance of a fluid
   between two points of a line, evaluate its friction term, and find either

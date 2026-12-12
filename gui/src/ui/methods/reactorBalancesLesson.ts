@@ -15,7 +15,7 @@
 /*---------------------------------------------------------------------------*\
   Mole and energy balances of a chemical reactor, the chapter, as DATA (tool
   id `reactor-balances`, the FIRST chapter of the Reactors family; BACKLOG
-  C668, the owner's criterion of 2026-12-12: every family teachable).
+  C674, the owner's criterion of 2026-12-12: every family teachable).
 
   THE TASK, in one sentence: write the mole balance of a species on a
   reacting volume, with the rate as the generation term, and specialise it to

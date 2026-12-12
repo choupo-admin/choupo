@@ -15,7 +15,7 @@
 /*---------------------------------------------------------------------------*\
   reactorBalancesFacts -- what the chapter "Mole and energy balances of a
   chemical reactor" (tool id `reactor-balances`, Reactors family; BACKLOG
-  C668) reads from its engine runs, and the arithmetic the page does itself,
+  C674) reads from its engine runs, and the arithmetic the page does itself,
   as pure functions so a test holds them without a browser.
 
   TWO POPULATIONS, kept apart and marked apart on the page.

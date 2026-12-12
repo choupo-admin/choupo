@@ -15,7 +15,7 @@
 /*---------------------------------------------------------------------------*\
   HeatBetweenTwoStreamsTool -- the chapter "Heat transfer between two
   streams", the FIRST chapter of the Heat family (tool id
-  `heat-between-two-streams`; BACKLOG C668, the entry chapters), in the
+  `heat-between-two-streams`; BACKLOG C674, the entry chapters), in the
   handbook form (lessonDocument.tsx).
 
   THE TASK, in one sentence: two fluids separated by a wall -- the student

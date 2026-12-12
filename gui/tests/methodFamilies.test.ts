@@ -78,7 +78,7 @@ describe("method families", () => {
     const ids = METHOD_FAMILIES.find((f) => f.id === "phase-equilibrium")!.steps.map((x) => x.tool);
     expect(ids.indexOf("how-many-phases")).toBe(ids.indexOf("two-roots") + 1);
   });
-  it("the drying family URL opens its first chapter, the balances of a dryer (C668)", () => {
+  it("the drying family URL opens its first chapter, the balances of a dryer (C674)", () => {
     const g = globalThis as { window?: unknown };
     const saved = g.window;
     g.window = { location: { search: "?workspace=methods&family=drying" } };
@@ -100,12 +100,12 @@ describe("method families", () => {
     const ids = METHOD_FAMILIES.find((f) => f.id === "adsorption")!.steps.map((x) => x.tool);
     expect(ids.indexOf("lub-scaleup")).toBe(ids.indexOf("breakthrough") + 1);
   });
-  it("Drying opens on the solid and its balances; the chart is the gas-side branch (C535 rollout, C668)", () => {
+  it("Drying opens on the solid and its balances; the chart is the gas-side branch (C535 rollout, C674)", () => {
     const fam = METHOD_FAMILIES.find((f) => f.id === "drying")!;
     const ids = fam.steps;
     expect(ids.map((x) => x.tool)).toEqual(["drying-balance", "psychro", "which-towel-dries-first", "drying", "dryer-selection", "why-did-it-not-dry"]);
     expect(ids.map((x) => x.label)).toEqual(["Balances", "Gas-side chart", "Equilibrium", "Curve", "Selection", "Diagnosis"]);
-    // C668: the family does not open on humid gas (a dryer under vacuum needs no chart).
+    // C674: the family does not open on humid gas (a dryer under vacuum needs no chart).
     expect(fam.intro.startsWith("The water a wet solid gives up")).toBe(true);
     expect(/^Humid gas/.test(fam.intro)).toBe(false);
   });

@@ -14,7 +14,7 @@
 
 /*---------------------------------------------------------------------------*\
   thermodynamicSystemFacts -- what the chapter "System, state and balances"
-  (tool id `thermodynamic-system`, Thermodynamics family; BACKLOG C668) reads
+  (tool id `thermodynamic-system`, Thermodynamics family; BACKLOG C674) reads
   from its engine runs, and the arithmetic the page does on them, as pure
   functions so a test holds them without a browser.
 

@@ -2,7 +2,7 @@
 
 Design, 2026-12-12.  Request (Vítor, 2026-12-12): "Uma destilação visualizada
 num tipo de equipamento era mesmo fixe!  Até podia ficar feito tipo 3D em vidro
-a ver tudo lá dentro!"  Companion of C668 (the curriculum tree and the entry
+a ver tudo lá dentro!"  Companion of C674 (the curriculum tree and the entry
 chapters): the step-0 review found that the Distillation family has no chapter
 on THE COLUMN AS A SYSTEM before McCabe-Thiele.  The glass column is the figure
 of that chapter.
@@ -147,7 +147,7 @@ lines, not a reuse.
 1. Every engine number in the figure varies along ONE axis, the height.  A
    third dimension carries no number; a rotating camera adds a control that
    teaches nothing.
-2. Vítor prepares slides (C668 criterion).  An SVG is a figure he can export
+2. Vítor prepares slides (C674 criterion).  An SVG is a figure he can export
    and project; a WebGL canvas is a screenshot.
 3. Picking a tray is a click on an SVG element, testable in vitest without a
    browser.  No one in the session can see a WebGL screen (BRAIN, EduTools
@@ -167,7 +167,7 @@ Tool id `column-system`, registry `kind: "construction"`, `status: "live"`,
 origins `engine`, `page`, `reference`, `assumption`; `theory:
 "sec:column-as-a-system"`.  First step of `METHOD_FAMILIES` `distillation`
 (`gui/src/ui/methods/registry.ts:383-396`); the family intro's chapter count
-follows.  It is built on the C668 mold as `drying-balance` realises it
+follows.  It is built on the C674 mold as `drying-balance` realises it
 (`dryingBalanceLesson.ts`: opening, steps titled by their quantity, limits,
 open problems on new states with the worked solution apart from the statement;
 `DryingBalanceTool.tsx`; `dryingBalanceFacts.ts`).
@@ -442,7 +442,7 @@ that slice owes of them; C672 is not done until all four are whole (S5).
 
 * A reviewer (Fable) who has not seen this design solves the five problems on
   paper from the page alone and recomputes every number of the worked example
-  (the C668 criterion), then reads the Limits against section 6.  Findings
+  (the C674 criterion), then reads the Limits against section 6.  Findings
   fixed in the slice.  `make wasm-gui`; the page run in the WASM build; all
   four section 3 criteria checked whole; BRAIN row and BACKLOG by the
   architect.

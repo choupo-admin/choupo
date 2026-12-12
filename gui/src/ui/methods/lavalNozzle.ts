@@ -14,7 +14,7 @@
 
 /*---------------------------------------------------------------------------*\
   lavalNozzle -- the arithmetic of the chapter "Compressible flow in a nozzle
-  and the steam ejector" (C667).
+  and the steam ejector" (C673).
 
   WHAT IS THE ENGINE'S AND WHAT IS THE PAGE'S.  The engine has no nozzle unit
   and no ejector.  What it does supply is the ideal-gas heat capacity of the

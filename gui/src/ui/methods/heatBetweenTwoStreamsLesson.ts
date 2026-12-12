@@ -15,7 +15,7 @@
 /*---------------------------------------------------------------------------*\
   Heat transfer between two streams, the chapter, as DATA (tool id
   `heat-between-two-streams`, the FIRST chapter of the Heat family; BACKLOG
-  C668, the entry chapters).
+  C674, the entry chapters).
 
   THE TASK, in one sentence: two fluids separated by a wall -- state the
   energy balance of each stream, the local rate equation, and the overall

@@ -1,4 +1,4 @@
-# C668 (point 4): the Thermodynamics family of the EduTools and its entry chapter
+# C674 (point 4): the Thermodynamics family of the EduTools and its entry chapter
 
 Status: DESIGN, nothing built.  Written 2026-12-12 on the tree at `ee5d918b92`.
 Every engine fact carries the `file:line` it was read at; every run number
@@ -666,7 +666,7 @@ the cited lines; these decisions SUPERSEDE the sections above where they differ:
    a `parent` would reach bin/buildSite:407-428, PathBar.tsx:76, method_tools.mjs and
    check_method_tools.py for no reader gain.  The proposed test that an entry's first caption names no
    component would fail the good Drying entry (DryingBalanceTool.tsx:198-203 names water, rightly).
-   The 2026-12-12 defect stays a REVIEW criterion (C668 step 0), not a word list.
+   The 2026-12-12 defect stays a REVIEW criterion (C674 step 0), not a word list.
 2. **The first equation is written in kg (or per element)**, not moles: with reaction a molar balance
    has a generation term, which is the branch-iii trap.
 3. **A trunk chapter on Gibbs energy and chemical potential is added** between the pure fluid and the

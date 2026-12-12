@@ -15,7 +15,7 @@
 /*---------------------------------------------------------------------------*\
   ThermodynamicSystemTool -- the chapter "System, state and balances", the
   FIRST chapter of the Thermodynamics family (tool id `thermodynamic-system`;
-  BACKLOG C668 point 4), in the handbook form (lessonDocument.tsx).
+  BACKLOG C674 point 4), in the handbook form (lessonDocument.tsx).
 
   THE TASK, in one sentence: given a physical system, the student draws its
   boundary, writes its mass, energy and entropy balances, fixes each state

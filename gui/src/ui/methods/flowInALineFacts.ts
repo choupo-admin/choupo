@@ -14,7 +14,7 @@
 
 /*---------------------------------------------------------------------------*\
   flowInALineFacts -- what the chapter "Flow of a fluid in a line" (tool id
-  `flow-in-a-line`, family Pressure and flow; BACKLOG C668) reads from its
+  `flow-in-a-line`, family Pressure and flow; BACKLOG C674) reads from its
   engine run, and the balances the page computes itself, as pure functions so
   a test holds them without a browser.
 

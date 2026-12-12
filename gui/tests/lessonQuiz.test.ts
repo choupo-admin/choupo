@@ -871,7 +871,7 @@ describe("the quiz coverage (C158)", () => {
     expect(quizzed.length).toBeGreaterThanOrEqual(7);
   });
   it("(e) every live tool has a quiz", () => {
-    //  ONE NAMED EXCEPTION (C668, the owner's ruling of 2026-12-10 for the entry chapter of Drying):
+    //  ONE NAMED EXCEPTION (C674, the owner's ruling of 2026-12-10 for the entry chapter of Drying):
     //  `drying-balance` ends with OPEN problems on new states, the worked solution apart from the
     //  statement, and no multiple choice.  tests/dryingBalance.test.ts holds that they are drawn
     //  and that their numbers close; a tool is added here only with a test that does the same.

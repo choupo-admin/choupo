@@ -13,7 +13,7 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  The chapter "Compressible flow in a nozzle and the steam ejector" (C667).
+  The chapter "Compressible flow in a nozzle and the steam ejector" (C673).
 
   WHAT IS HELD, and the defect each arm would catch:
     (a) the isentropic and normal-shock relations equal the values every

@@ -14,7 +14,7 @@
 
 /*---------------------------------------------------------------------------*\
   Moisture and heat balances of a dryer, the chapter, as DATA (tool id
-  `drying-balance`, the FIRST chapter of the Drying family; BACKLOG C668
+  `drying-balance`, the FIRST chapter of the Drying family; BACKLOG C674
   point 3, the owner's correction of 2026-12-10).
 
   THE TASK, in one sentence: given a wet solid and the dryness wanted, state

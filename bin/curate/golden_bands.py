@@ -169,8 +169,10 @@ def classes():
     return _TABLE
 
 
-def classify(kind, name, key):
+def classify(kind, name, key, group=None):
     for c in classes():
+        if group is not None and c.group != group:
+            continue
         if (kind in c.kinds or "*" in c.kinds) and c.name_re.fullmatch(name) and c.key_re.fullmatch(key):
             return c
     return None
@@ -333,6 +335,10 @@ def apply_text(text, block=None, groups=("residual",), only=None):
         if claim == "anchor" or tol == "exact":
             continue
         cls = classify(kind, name, key)
+        if "platform" in groups and (cls is None or cls.group != "platform"):
+            #  A platform class (cross mode) may sit BEHIND an on-disk residual/zero class
+            #  that matched the row first and does not apply to its value (C384 2026-12-12).
+            cls = classify(kind, name, key, "platform") or cls
         if cls is None or cls.rule == "none" or ("all" not in groups and cls.group not in groups):
             continue
         if only is not None and cls.name not in only:
@@ -343,9 +349,11 @@ def apply_text(text, block=None, groups=("residual",), only=None):
                 continue
             skipped.append((kind, name, key, why))
             continue
-        if cls.group == "platform":
+        if cls.group == "platform" and not (want.startswith("abs:") and not tol.startswith("abs:")):
+            #  (a relative band is never "tighter" than an absolute one on a round-off value:
+            #  there the absolute band is the claim, whatever the relative one says)
             try:
-                if float(tol) >= float(want):
+                if float(tol.replace("abs:", "")) >= float(want.replace("abs:", "")):
                     continue
             except ValueError:
                 pass

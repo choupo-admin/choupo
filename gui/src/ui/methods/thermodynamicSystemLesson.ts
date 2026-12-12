@@ -15,7 +15,7 @@
 /*---------------------------------------------------------------------------*\
   System, state and balances, the chapter, as DATA (tool id
   `thermodynamic-system`, the FIRST chapter of the Thermodynamics family;
-  BACKLOG C668 point 4, design docs/design/c668-thermodynamics-family.md as
+  BACKLOG C674 point 4, design docs/design/c674-thermodynamics-family.md as
   amended by its section "Independent review and the architect's decisions").
 
   THE TASK, in one sentence: given a physical system, the student draws its

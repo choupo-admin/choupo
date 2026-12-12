@@ -171,8 +171,10 @@ SAMPLES = [
     ("zero_pressure_drop", "kpi", "t", "deltaP_first_to_out_Pa", "1e-9", []),
     ("zero_duty", "kpi", "t", "Q_kW", "1e-7", []),
     ("zero_dH", "kpi", "t", "energy_dH_vessels_kJ", "4e-7", []),
+    ("noise_roundoff", "kpi", "t", "Q", "1.4e-7", []),
     # the abs_if_tiny classes leave a row of real size on the band it carries
     ("zero_duty", "kpi", "t", "Q_kW", "5", []),
+    ("noise_roundoff", "kpi", "t", "Q", "5", []),
 ]
 
 

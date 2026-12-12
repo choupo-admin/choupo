@@ -15,7 +15,7 @@
 /*---------------------------------------------------------------------------*\
   ReactorBalancesTool -- the chapter "Mole and energy balances of a chemical
   reactor", the FIRST chapter of the Reactors family (tool id
-  `reactor-balances`; BACKLOG C668), in the handbook form (lessonDocument.tsx).
+  `reactor-balances`; BACKLOG C674), in the handbook form (lessonDocument.tsx).
 
   THE TASK, in one sentence: the student writes the mole balance of a species
   on a reacting volume, specialises it to the batch reactor, the stirred tank

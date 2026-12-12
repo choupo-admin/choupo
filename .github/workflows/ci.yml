@@ -190,6 +190,12 @@ jobs:
           bin/runTests --fast 2>&1 | tee "$RUNNER_TEMP/ci-out/runTests-fast.log"
 
       - name: bin/runTests --nightly (full sweep + nightly tier)
+        env:
+          #  The NASA TP-2002-211556 PDF (thirdParty/, gitignored) is absent on a fresh clone:
+          #  check_thermo_tables arm (b) and check_rrho_thermo's H2O row SKIP it and SAY SO in
+          #  their claim line (named in "What this run does NOT check" above), instead of failing
+          #  on a file that cannot be there.
+          CHOUPO_ALLOW_NO_NASA_PDF: '1'
         run: |
           mkdir -p "$RUNNER_TEMP/ci-out"
           bin/runTests --nightly 2>&1 | tee "$RUNNER_TEMP/ci-out/runTests-full.log"

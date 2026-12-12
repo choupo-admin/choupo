@@ -167,7 +167,13 @@ export function normaliseChatText(text: string): { text: string; changed: number
 
 export function parseAiAnswer(raw: string): AiAnswer {
   const norm = normaliseChatText(raw);
-  const text = norm.text;
+  //  A chat window can render the file markers inline ("... === END FILE ===
+  //  === FILE: system/controlDict === application ...", Vítor 12-12): put
+  //  every marker on its own line before the line-by-line parse.
+  const MARK = "(=== (?:END FILE|FILE: [^\\n=]+?) ===)";
+  const text = norm.text
+    .replace(new RegExp("([^\\r\\n])[ \\t]*" + MARK, "g"), "$1\n$2")
+    .replace(new RegExp(MARK + "[ \\t]*([^\\r\\n])", "g"), "$1\n$2");
   const out: AiAnswer = { files: [], fenceFiles: 0, normalisedChars: norm.changed, cutOff: null, refusal: null };
   if (text.length > ANSWER_LIMIT_CHARS) {
     out.refusal = "Too large for a pasted answer; ask for a .zip.";

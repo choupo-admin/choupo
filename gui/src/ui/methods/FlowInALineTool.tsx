@@ -15,7 +15,7 @@
 /*---------------------------------------------------------------------------*\
   FlowInALineTool -- the chapter "Flow of a fluid in a line", the FIRST
   chapter of the family Pressure and flow (tool id `flow-in-a-line`; BACKLOG
-  C668), in the handbook form (lessonDocument.tsx).
+  C674), in the handbook form (lessonDocument.tsx).
 
   THE TASK, in one sentence: the student writes the mechanical-energy balance
   between two points of a line, evaluates the friction term, and finds the

@@ -14,7 +14,7 @@
 
 /*---------------------------------------------------------------------------*\
   heatBetweenTwoStreamsFacts -- what the chapter "Heat transfer between two
-  streams" (tool id `heat-between-two-streams`, Heat family; BACKLOG C668)
+  streams" (tool id `heat-between-two-streams`, Heat family; BACKLOG C674)
   reads from its engine run, and the arithmetic the page does itself, as pure
   functions so a test holds them without a browser.
 

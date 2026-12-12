@@ -14,7 +14,7 @@
 
 /*---------------------------------------------------------------------------*\
   dryingBalance -- the chapter "Moisture and heat balances of a dryer", the
-  first chapter of the Drying family (tool id `drying-balance`; BACKLOG C668).
+  first chapter of the Drying family (tool id `drying-balance`; BACKLOG C674).
 
   WHAT IS HELD.
     (a) the chapter as data: seven sections in a handbook's order, the solid
