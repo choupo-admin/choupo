@@ -2628,9 +2628,40 @@ export function useActivePath(): string | null {
   return useSyncExternalStore(subscribe, getActivePath, getActivePath);
 }
 
+/** The tree node the HOME shows (C674 S2): null is the index (the branches).
+ *  Module state like the tool, because the menu, the home and the chapter
+ *  breadcrumb are siblings.  Not written to the address: `?node=<id>` already
+ *  means "open that node's entry chapter". */
+let homeNode: string | null = null;
+export function getEduToolsHomeNode(): string | null {
+  return homeNode;
+}
+/** The home node as React state. */
+export function useEduToolsHomeNode(): string | null {
+  return useSyncExternalStore(subscribe, getEduToolsHomeNode, getEduToolsHomeNode);
+}
+/** Open the home AT a node (a menu item, a breadcrumb step); an unknown or
+ *  unpublished id opens the index. */
+export function goToEduToolsNode(id: string | null): void {
+  const rec = id ? treeIndex().byId.get(id) : undefined;
+  homeNode = rec && treeIndex().published(rec.node) ? rec.node.id : null;
+  setActivePath(null);
+  setActiveMethodTool(null);
+  for (const fn of listeners) fn();
+}
+
+/** The titles from the first branch down to the node that holds a tool
+ *  ("Unit operations", "Separations"): the root is not part of the path. */
+export function treePathOf(tool: MethodToolId): { id: string; title: string }[] {
+  const home = treeIndex().homeOf.get(tool);
+  const rec = home ? treeIndex().byId.get(home.id) : undefined;
+  return rec ? rec.path.slice(1).map((n) => ({ id: n.id, title: n.title })) : [];
+}
+
 /** Return to the EduTools HOME (DEV.md 4c C251): leave any guided sequence and
- *  close the open tool, so the workspace shows its home again. */
+ *  close the open tool, so the workspace shows its home again (the index). */
 export function goToEduToolsHome(): void {
+  homeNode = null;
   setActivePath(null);
   setActiveMethodTool(null);
 }
