@@ -797,3 +797,194 @@ flat view or the gates.
 * **Shelving a tool that fits no node**: it hides a missing branch.
 * **Building the tree from the inventory**: the families of the first version
   mirrored what happened to exist, and branch 1 was absent from it.
+
+## Independent review (2026-12-12)
+
+Reviewer: one Opus general, alone, on this worktree after merging
+`claude/choupo-simulator-new-session-s494v2` (design commit `80f68b7a38`).
+Every claim below was read in the code or produced by a script
+(`c674_review.py` in the session scratchpad: it parses the 128-row table of
+section 4 and the `seeAlso` table, and the registry's `METHOD_TOOLS` and
+`METHOD_FAMILIES`).  Nothing was built.
+
+### What holds (checked, no finding)
+
+* **The inventory.**  Script output: `registry ids 128 dups []`, `table rows
+  128 dups []`, `in table not registry []`, `in registry not table []`,
+  `mismatches []` (level, discipline and "family today" of every row equal the
+  registry), the `seeAlso` table equals the "also in" column node by node, and
+  every reference points at a node that is some tool's home.  41 home nodes.
+* **`lessonDocument.test.ts:122-131`.**  Re-run as a script on all 128 live
+  tools: every component found in `MethodsWorkspace.tsx` declares a lead or is
+  `form: "handbook"`; 0 failures.  Section 2's claim stands.
+* **The chapter-order test** (`chapterOrder.test.ts:89`) checks the order of
+  sections INSIDE a page and reads no family: the moves cannot break it.
+  "Next chapter" prose: `heatBetweenTwoStreamsLesson.ts:31,56` names `entu`
+  and `membraneSeparationLesson.ts:248` names Batch filtration; both stay next
+  in tree order.  No `family=heat` or `family=phase-equilibrium` link exists in
+  code outside `methodFamilies.test.ts:76` and the EduTools Guide (R-S6).
+* **Branch and development order** equal the synthesis's table (section 3,
+  lines 28-36 of the owner's file) row by row.
+
+### Blocks
+
+**R-B1. The tree has no `intro`, and four readers need one.**  `MethodPath`
+requires `intro` (`registry.ts:220-225`); the artefact copies it
+(`bin/curate/method_tools.mjs:247-251`); the site landing prints it
+(`bin/buildSite:418`, `e(f["intro"])`); the AI page joins it
+(`bin/curate/gen_ai_edutools.py:58`, `" ".join(f["intro"].split())`, which
+raises on `None`); `reactorBalances.test.ts:399` pins its first words.
+`TreeNode` (section 3.1) has `line` (at most 110 characters) and no `intro`,
+so the eleven hand-written intros (Drying's is about 400 characters) are
+either lost or the generators crash.  **Fix:** `intro?: string` on
+`TreeNode`, required (test) on every node `familyOf` can return, the eleven
+existing intros carried verbatim; `line` stays the card sentence.
+
+**R-B2. S1 changes what is published, and S3 is not in the same
+integration.**  Derived as written, `METHOD_FAMILIES` grows from 11 to 37
+(41 home nodes less the four sub-nodes absorbed by `reactors`'s `sequence`),
+nine of them single-chapter (`exergy`, `process-synthesis`,
+`sizing-selection`, `batch-plants`, `interaction-stability`,
+`inherent-safety`, `overpressure-relief`, `containment`,
+`solid-liquid-separation`), plus `reference` and `how-choupo-works`.  Then:
+`docs/ai/edutools.md` is a checked "pre" artefact of `methodTools.json`
+(`bin/curate/generated_artefacts.py:179-182`), so S1 cannot pass without
+regenerating a file S3 owns, and it would list 37 "guided sequences"
+(`gen_ai_edutools.py:54-58`); the site landing writes one "Open the family"
+card per family (`bin/buildSite:407-428`) and the site publishes itself on
+push, so 37 cards reach the public between S2 and S3.  **Fix:** (a) define
+`METHOD_FAMILIES` as the nodes `familyOf` answers that hold at least two
+chapters and are not look-up (R-S2); (b) land S3 in the same integration as
+S1 and S2, or move the regeneration of `docs/ai/edutools.md` into S1 and
+freeze the landing's featured families to an explicit list until S3.
+
+### Should fix
+
+**R-S1. `?family=<any node id>` does not follow from the definition.**
+`bootTool` resolves `&family=` through `familyById` over `METHOD_FAMILIES`
+(`registry.ts:2614-2616`); `thermo`, `separations`, `unit-operations`,
+`ideal-reactors` are not families under section 3.1, so those links fall to
+the home, contrary to "keep working for every node id".  **Fix:** resolve
+`&family=` and `&node=` through the tree (a node opens its `entry`, else its
+first published chapter); a test over every published node id.
+
+**R-S2. The look-up shelf and one-chapter nodes become strips.**  Under
+`familyOf` as written, `rules-of-thumb`, `tree-of-chemistry` and
+`open-molecular-tools` get a three-button chapter strip (`PathBar.tsx:76-97`
+draws any family), contradicting section 3.3; a one-chapter node draws a
+one-button strip.  Section 6 says such a tool "draws no strip", and S1's
+acceptance asks for a capture of `what-is-exergy` with no strip, but
+`PathBar` belongs to S2.  **Fix:** put both rules in `familyOf` itself (S1):
+`null` for a node with one chapter and for a node marked `lookup: true` (new
+optional field, set on `reference`); the strip, the menu and Find then
+follow without code of their own.
+
+**R-S3. Six pages silently change caption and origin marks.**
+`originWordsMode(familyOf(tool)?.id)` (`MethodsWorkspace.tsx:581`,
+`:922-925`) switches a page to the student's words and replaces its
+`teaches` caption by "<family>: <why>" when its family is on
+`STUDENT_WORDS_FAMILIES` (`originKinds.ts:109`).  Pages that today have no
+family and join a listed one: `rayleigh`, `residue-curves` (distillation),
+`cosmo-sac-theory`, `solvent-mixture` (mixtures), `sle-pair`
+(phase-equilibrium), and `pcsaft-theory` (pure-fluids-cycles, which this
+design adds to the list).  Section 2's sentence "those pages keep today's
+caption and marks" is false for these six.  **Fix:** name them in 3.2;
+either decide that they join (and each gets its `why`, a words-mode render
+test and a capture) or key the pilot by tool for them until each is read as
+a handbook chapter.
+
+**R-S4. "Start:" reverses C535 D1 without saying so.**  C535 removed the
+home's door because "a handbook has no start chapter"
+(`docs/design/c535-the-door.md:12-13`; `HOME_START = null`,
+`registry.ts:501-504`), and `eduToolsHome.test.ts:143-147` asserts no
+`data-method-home-start` and no "Start from the beginning".  Section 6 adds
+"Start: <entry>" on every branch and node card and "Start here" on entry
+chapters.  The synthesis justifies it ("Cada tronco abre com uma aula que se
+pode efetivamente dar"), but the design must name the reversal, keep
+`HOME_START` null (no global door), use a new attribute
+(`data-method-node-entry`), and list the test in 7.1.
+
+**R-S5. Tests missing from 7.1.**  `phoneChrome.test.ts:30,41,64` takes
+`METHOD_FAMILIES[0].steps[0]` and expects Drying's `why` ("Water to remove,
+the heat it takes"); in tree order the first family is `how-choupo-works`
+and the test fails.  Fix: `familyById("drying")`.
+`thermodynamicSystem.test.ts:364` asserts `"parent" in fam` is false: the
+derived object must not carry a parent link (state it).  For S4: also
+`frontEndLoading.test.ts:424-428` (the order of `METHOD_DISCIPLINES`),
+`numericsLessons.test.ts:282`, `overpressure.test.ts:115`,
+`processSafety.test.ts:168`, `methodDisciplines.test.ts`.  The 7.3 list names
+`flashOperatingLineTool` and `reactionEnthalpy`, which the stated grep does
+not return (`flashOperatingLineTool.test.ts:149` filters by
+`m.discipline ===`); say which grep produced the list.
+
+**R-S6. The EduTools Guide states membership in nine places, not one.**
+Subsections "The <X> family" at `docs/eduToolsGuide.tex:295, 427, 788, 1174,
+1958, 2078, 2178, 2475, 2540` list each family's chapters.  At least five go
+stale: Distillation (gains `rayleigh`, `residue-curves`), Thermodynamics
+(gains `thermometer-trust`), Mixtures (gains `cosmo-sac-theory`,
+`solvent-mixture`), Phase equilibrium (loses `two-roots`, gains `sle-pair`),
+Heat (loses three; `:2475-2482` is already stale, it lists five chapters
+without `heat-between-two-streams`).  S2 owns only `:196-203`.  **Fix:** S2
+owns these subsections and rewrites them from the tree (or one generated
+table), PDF rebuilt.  Stale comments: `TwoRootsTool.tsx:17`,
+`registry.ts:2544`.
+
+**R-S7. Two placements read wrong against their lessons.**
+`fluidised-beds` teaches Ergun against bed weight, Wen and Yu, Geldart's
+groups, terminal velocity and bubbles: fluid-particle mechanics, no
+catalysis; its home should be Unit operations > Operations with solids (a
+"Fluid-particle systems" node), referenced from Catalysis (costs
+`reactorBalances.test.ts:157-158,395-397`: nine chapters, not ten).
+`pcsaft-theory` teaches association, combining rules and `k_ij`: a mixture
+equation of state, better under Mixtures and phase equilibrium (or
+Properties and estimation) than Pure substances and cycles.  Architect's
+call; each is one line of the tree.
+
+### Minor
+
+**R-M1.** Twelve memberships move, not four: the eight non-entry `reactors`
+chapters move into sub-nodes; `familyOf` keeps them in `reactors` through
+`sequence`, so no reader sees it.  Say so in 3.2.
+
+**R-M2.** Pedagogy, 19 lessons read by their `teaches` (`site-process-price`,
+`correlation-simplicity`, `control-valve`, `fast-and-slow`,
+`front-end-loading`, `overpressure`, `property-origins`, `column-network`,
+`how-do-we-know-k`, `rules-of-thumb`, `route-screening`,
+`which-towel-dries-first`, `fluidised-beds`, `data-reconciliation`,
+`utilities-heat-quality`, `pcsaft-theory`, `sour-water`, `reaction-enthalpy`,
+`transfer-unit`): 15 sit well; R-S7's two do not; two are arguable:
+`data-reconciliation` (a measurement problem: the to-write Instrumentation
+node is its natural home, or Regression and validation) and
+`site-process-price` (route from patents, PMI, E-factor: Synthesis rather
+than Costs and risk).  The synthesis (section 3) says psychrometrics serves
+Thermodynamics, Drying and cooling towers: add `psychro` to the `seeAlso` of
+`mixtures-phase-equilibrium`.  `transfer-unit` and `one-flux-many-units`
+are the first candidates for the to-write Phase contacting node.
+
+**R-M3.** The synthesis, section 6, says "A ordem por disciplinas continua
+útil na consulta do índice"; section 6.1 and 11 remove the discipline view.
+Quote that sentence in section 11 so the owner sees his own sentence
+overturned, with the reason.
+
+**R-M4.** Phone: the tree module is eager and small (63 nodes, 128 refs);
+no cost worth measuring.  But a chapter page at 390 px gains a breadcrumb
+row above the 40 px strip (`phoneChrome.test.ts`).  State that on a narrow
+viewport the breadcrumb takes the place of the strip's family title in the
+same scrolling row, so the fixed top does not grow.
+
+**R-M5.** `check_method_tools.py:330-375` and `:423` read
+`live["families"]` (site intros and links, families non-empty); the gate's
+change list in 7.2 names only `:278-295`.  Name them, with R-B2's definition.
+
+### What changes in the slices
+
+* S1: `TreeNode.intro` and `lookup`; `familyOf` returns null for one-chapter
+  and look-up nodes; `METHOD_FAMILIES` = families with two or more chapters;
+  bootTool's `&family=`/`&node=` through the tree; regenerate
+  `docs/ai/edutools.md`; R-S3 decided and listed; `phoneChrome.test.ts`.
+* S2: the nine guide subsections; `eduToolsHome.test.ts:143-147` and the
+  C535 reversal named; the phone breadcrumb in the strip row.
+* S3: in the same integration as S1 and S2, or the landing frozen until it
+  lands.
+
+Verdict: build, after R-B1 and R-B2 are written into sections 3.1 and 8.
