@@ -1,6 +1,6 @@
 # Pack: electrolytes (salts in water: activity, speciation, precipitation, evaporation and crystallisation of brines)
 
-budget: 1280 words (~2050 tokens)
+budget: 1340 words (~2150 tokens)
 
 Companion to the brief (`docs/ai/brief.md`). Two ways to meet an electrolyte: a property question (`choupoProps`, section 3) and a salt carried through a flowsheet (`choupoSolve`, section 2). Grammar: `docs/ai/thermo.md` section `electrolyteGammaPhi`, `docs/ai/dict-syntax.md` (`speciate`). A Pitzer, eNRTL or Ksp number is not invented: pairs and constants come from the catalogue (`data/standards/parameters/Pitzer`, `data/standards/chemistry`, `data/standards/species`) or the student's cited data; "the catalogue has no pair for it" is an answer.
 
@@ -15,6 +15,8 @@ Companion to the brief (`docs/ai/brief.md`). Two ways to meet an electrolyte: a 
 | sour water, acid gas over an aqueous phase | Edwards-Pitzer: `tutorials/props/electrolyte/edwards02_table7_vle` | |
 
 Outside a Pitzer pair record's temperature window EVERY route prints one advisory: not a measured number.
+
+Ten brine pairs carry Silvester & Pitzer 1978 linear slopes (`dbeta0_dT`, `dbeta1_dT`, `dCphi_dT`; `dbeta2_dT` on Mg-SO4), span 278.15-318.15 K.  No apparent heat capacity: L_phi holds for MgCl2 at 40 C (1.4 %) and misses for KCl (55 %) and Na2SO4 (365 %); stay within a few degrees of 25 C (`pitzer_lphi_silvester1978`).
 
 On `PitzerHMW` sulfate and bicarbonate ion pairs (`CaSO4aq`, ...) are NOT species and `SI_gypsum`, `SI_barite` use the set's constant: `sec:pitzer-set-complexes`.
 

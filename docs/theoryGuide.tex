@@ -31160,6 +31160,70 @@ with $T_{\!0}=298.15$~K, so the $25^\circ$C $\gamma_\pm$/$\phi$ anchor is
 slope is already in $A_\phi(T)$ (the Born--Bjerrum factor,
 \S\ref{ch:electrolytes}); the three slots add the short-range correction.
 
+\paragraph{Calorimetric slopes of ten brine pairs (Silvester \& Pitzer
+1978).}\label{par:pitzer-linear-slopes-1978}
+Record form \code{tCorrelationForm linearSlopes;} evaluates
+\eqref{eq:silvester-slots} and, for the 2--2 sulfates, one more slot,
+\code{dbeta2\_dT},
+\begin{equation}
+   \beta^{(2)}(T)=\beta^{(2)}+\beta^{(2)}_T\,(T-T_{\!0}),
+   \label{eq:silvester-beta2-slot}
+\end{equation}
+applied wherever $\beta^{(2)}$ enters ($B^\gamma$ and $B^\phi$; \code{PitzerHMW.cpp}
+\code{readPair}/\code{applyT}, \code{PitzerSingleSalt.H} \code{beta2T}).  It
+defaults to zero, so every record without it is bit-identical, and it is
+zeroed at the $T_{\!0}$ anchor like the other three.  Ten catalogue pairs now
+carry the slopes of Silvester \& Pitzer~\cite{SilvesterPitzer1978}:
+Table~I (p.~332; $\beta^{(0)}_T$,
+$\beta^{(1)}_T$, $C^\phi_T$ printed directly) for H--Cl, Li--Cl, Na--NO$_3$ and
+K--NO$_3$; Table~II (p.~333) for Ca--Cl, Mg--Cl, Li--SO$_4$, Na--SO$_4$ and
+K--SO$_4$; Table~III (p.~334) for Mg--SO$_4$, the only pair with a
+$\beta^{(2)}_T$.  Table~II prints \emph{scaled} columns, $\tfrac43\,\partial
+\beta^{(0)}/\partial T$, $\tfrac43\,\partial\beta^{(1)}/\partial T$ and
+$(2^{5/2}/3)\,\partial C^\phi/\partial T$; the records store the printed number
+\emph{divided} by these factors, and the record's \code{provenance} block
+states the division.  For Ca--Cl and K--SO$_4$ the paper gives no
+$C^\phi_T$ (and its data stop at 0.1~mol/kg), so $C^\phi$ stays at its
+25\,\textdegree C value and the record says the slopes are an extrapolation in
+molality above 0.1~mol/kg.
+
+\emph{Declared span and what the run says.}  Each record declares
+\code{validity \{ temperature \{ min 278.15 K; max 318.15 K; \} \}}, the
+paper's window of ten to twenty degrees about 25\,\textdegree C.  Outside it the
+pair is announced once per run by the span reader above, as extrapolated in
+$T$.  A record that declares its span \emph{and} carries $T$-functions used to
+be announced as ``without temperature dependence''; \code{pitzerSpan} now sets
+the $T$-function flag before the declared-span return.  No number moves.
+Ca--SO$_4$ is deliberately left out: its catalogue set is a constant-virial
+set tied to its gypsum solubility constant over 50--160\,\textdegree C, and the
+paper's data are at 0.02~mol/kg there; a slope put on it would contradict the
+set it was tied to.
+
+\emph{The measured limit.}  Two tests are held by the case
+\code{tutorials/props/electrolyte/pitzer\_lphi\_silvester1978}.  (i)~The
+engine's $L_\phi$ against the paper's own eq.~9 for eight salts: relative AAD
+0.36--0.62\,\% (LiCl 0.45, HCl 0.38, NaNO$_3$ 0.49, KNO$_3$ 0.36, MgCl$_2$ 0.49,
+Li$_2$SO$_4$ 0.61, MgSO$_4$ 0.62) except Na$_2$SO$_4$ 1.40\,\%; the residual
+is a constant absolute offset of 5.1, 21.9 or 31.9~J/mol, the engine's
+$\partial A_\phi/\partial T$ against the paper's $A_H/RT$, not an error in the
+$\tfrac43$ or $2^{5/2}/3$ factors.  This is agreement with the source of the
+slopes, not validation.  (ii)~Against a calorimetric source the slopes never
+saw, Snipes, Manly \& Ensor~\cite{Snipes1975}, at 40\,\textdegree C:
+\textbf{MgCl$_2$ is within 1.4\,\%} (80~J/mol absolute AAD, against 11.7\,\%
+before the slopes; the measurement's own extrapolation sd is 22.6~J/mol) and is
+held as the family's anchor.  \textbf{KCl misses by 55\,\% (94\,\% at
+60\,\textdegree C) and Na$_2$SO$_4$ by 365\,\%}, and these are not anchored, on
+purpose.  The cause is physical: a \emph{linear} $\beta(T)$ has
+$\partial^2\beta/\partial T^2=0$ and therefore carries no apparent heat
+capacity $\phi_{C_p}$, while the K--Cl and Na--SO$_4$ records were fitted to
+$\Phi_L$ at 25\,\textdegree C only; the slope is right at $T_{\!0}$ and wrong
+fifteen degrees away (KCl, 1~mol/kg: measured $\mathrm{d}L/\mathrm{d}T=31.6$
+J/(mol\,K) between 25 and 40\,\textdegree C, engine 12.9).  Do not read a brine
+enthalpy off these slopes more than a few degrees from 25\,\textdegree C.  The
+remedy is a temperature series with a curvature term, slice C696 S2a (the
+temperature forms of the Pitzer parameters); until it lands the KCl and
+Na$_2$SO$_4$ rows stay plain pinned rows that show the miss.
+
 \paragraph{Temperature validity of a Pitzer pair: one reading, three
 routes.}\label{par:pitzer-temperature-validity}
 Three routes read the same pair records --- the \code{pitzerActivity} bench
@@ -46710,6 +46774,17 @@ the relative apparent molar enthalpy $L_\phi$ is obtained by
 Gibbs--Helmholtz; carried per pair in the
 \file{parameters/Pitzer/pairs/} records and fitted by
 \code{bin/curate/fit\_lphi\_pitzer.py}.
+
+\bibitem{SilvesterPitzer1978} Silvester, L. F., \& Pitzer, K. S.,
+``Thermodynamics of Electrolytes X'', \emph{J.\ Solution Chem.}, 7(5),
+327--337 (1978). Temperature slopes of $\beta^{(0)}$, $\beta^{(1)}$,
+$\beta^{(2)}$ and $C^\phi$ from calorimetry near 25\,\textdegree C, Tables~I--III
+(\S\ref{par:pitzer-linear-slopes-1978}).
+
+\bibitem{Snipes1975} Snipes, H. P., Manly, C., \& Ensor, D. D., \emph{J.\ Chem.\
+Eng.\ Data}, 20, 287--291 (1975), DOI 10.1021/je60066a027. Apparent relative molal enthalpies of KCl,
+MgCl$_2$ and Na$_2$SO$_4$ at 40 and 60\,\textdegree C, the independent
+calorimetric check of \S\ref{par:pitzer-linear-slopes-1978}.
 
 \bibitem{HamerWu1972} Hamer, W. J., \& Wu, Y.-C., ``Osmotic
 Coefficients and Mean Activity Coefficients of Uni-univalent
