@@ -445,6 +445,7 @@ export const CURRICULUM_TREE: TreeNode =
               entry: "membrane-separation",
               children: [
                 { tool: "membrane-separation", label: "Separator", why: "One feed split in two by a selective barrier: balances, recovery, rejection, driving force and flux of every variant, and concentration polarisation." },
+                { tool: "uf-virtual-lab", label: "Ultrafiltration bench", why: "The IST session on a plate-and-frame module: PEG and salt, the protocol's tables and figures, and the concentration to stop at before washing." },
                 { tool: "batch-membrane", label: "Batch filtration", why: "Concentration and diafiltration of a UF or NF batch: the solute balance under two volume balances." },
               ],
               seeAlso: [

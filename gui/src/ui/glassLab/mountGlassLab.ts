@@ -128,6 +128,18 @@ export function mountGlassLab<S extends NumRecord>(o: MountOptions<S>): GlassLab
 
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.target.copy(target);
+  //  The page must scroll past the canvas (Vítor 12-13: "não faz scroll para
+  //  baixo").  The plain wheel scrolls the page; Ctrl (or Cmd) + wheel zooms.
+  //  OrbitControls calls preventDefault on the wheel only when enableZoom is
+  //  true, so the flag is set per event, in the capture phase on the parent,
+  //  before the controls' own listener on the canvas runs.  On a touch screen
+  //  one finger scrolls the page and two fingers turn and zoom the view.
+  controls.enableZoom = false;
+  const zoomGate = (e: WheelEvent) => { controls.enableZoom = e.ctrlKey || e.metaKey; };
+  const wheelHost = renderer.domElement.parentElement ?? renderer.domElement;
+  wheelHost.addEventListener("wheel", zoomGate, { capture: true, passive: true });
+  controls.touches = { ONE: null as unknown as number, TWO: THREE.TOUCH.DOLLY_ROTATE };
+  renderer.domElement.style.touchAction = "pan-y";
 
   // ---------------------------------------------------------------- the built scene
   const schematicObjs: Array<{ obj: T.Object3D; fn?: (w: number) => void }> = [];
@@ -335,6 +347,7 @@ export function mountGlassLab<S extends NumRecord>(o: MountOptions<S>): GlassLab
       document.removeEventListener("visibilitychange", onVis);
       ro?.disconnect();
       renderer.domElement.removeEventListener("click", onClick);
+      wheelHost.removeEventListener("wheel", zoomGate, { capture: true });
       controls.dispose();
       disposeScene();
       room.dispose();

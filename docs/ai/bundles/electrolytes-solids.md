@@ -362,7 +362,7 @@ Full pack: https://github.com/choupo-admin/choupo/blob/main/docs/ai/packs/electr
 | salt in a mixed solvent (ethanol-water) | eNRTL mixed solvent (`enrtlMixedSolvent`, `enrtlMultiSalt`) | `tutorials/props/electrolyte/enrtl_mixed_nacl_ethanol_esteso`, `enrtl_multisalt_nacl_kcl` |
 | sour water, acid gas over an aqueous phase | Edwards-Pitzer: `tutorials/props/electrolyte/edwards02_table7_vle` | |
 
-Outside a Pitzer pair record's temperature window EVERY route prints one advisory: not a measured number.
+Outside a Pitzer pair record's temperature window every route prints one advisory.
 
 Ten pairs carry linear slopes (278.15-318.15 K): L_phi holds for MgCl2 at 40 C (1.4 %), misses for KCl (55 %) and Na2SO4 (365 %); stay near 25 C .
 

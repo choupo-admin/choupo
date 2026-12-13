@@ -532,6 +532,7 @@
         "dryer-selection",
         "why-did-it-not-dry",
         "membrane-separation",
+        "uf-virtual-lab",
         "batch-membrane",
         "fluidised-beds",
         "filter-press-cycle"
@@ -1230,6 +1231,12 @@
           "href": "/app/?workspace=methods&tool=membrane-separation"
         },
         {
+          "tool": "uf-virtual-lab",
+          "label": "Ultrafiltration bench",
+          "why": "The IST session on a plate-and-frame module: PEG and salt, the protocol's tables and figures, and the concentration to stop at before washing.",
+          "href": "/app/?workspace=methods&tool=uf-virtual-lab"
+        },
+        {
           "tool": "batch-membrane",
           "label": "Batch filtration",
           "why": "Concentration and diafiltration of a UF or NF batch: the solute balance under two volume balances.",
@@ -1536,8 +1543,8 @@
       ]
     }
   ],
-  "liveTools": 128,
-  "registryTools": 128,
+  "liveTools": 129,
+  "registryTools": 129,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -2692,6 +2699,21 @@
         "assumption"
       ],
       "href": "/app/?workspace=methods&tool=membrane-separation"
+    },
+    {
+      "id": "uf-virtual-lab",
+      "label": "Ultrafiltration bench: PEG and salt on a plate-and-frame module",
+      "blurb": "Ultrafiltration bench: tables, plateau and optimum concentration.",
+      "level": "core",
+      "discipline": "Separations & phase equilibria",
+      "teaches": "The gel-polarisation flux of an ultrafiltration module against pressure and concentration, as the laboratory protocol records it (two tables and three figures) on a recorded run of the engine's bench case; the salt rejection; and the concentration to stop at before washing, by three readings: the parabola of the protocol, c_g/e, and the minimum of the total time, C* = c_g exp(-N/(N-1)).",
+      "origins": [
+        "engine",
+        "page",
+        "reference",
+        "assumption"
+      ],
+      "href": "/app/?workspace=methods&tool=uf-virtual-lab"
     },
     {
       "id": "batch-membrane",
