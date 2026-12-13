@@ -364,7 +364,9 @@ Full pack: https://github.com/choupo-admin/choupo/blob/main/docs/ai/packs/electr
 
 Outside a Pitzer pair record's temperature window EVERY route prints one advisory: not a measured number.
 
-Ten brine pairs carry Silvester & Pitzer 1978 linear slopes (`dbeta0_dT`, `dbeta1_dT`, `dCphi_dT`; `dbeta2_dT` on Mg-SO4), span 278.15-318.15 K.  No apparent heat capacity: L_phi holds for MgCl2 at 40 C (1.4 %) and misses for KCl (55 %) and Na2SO4 (365 %); stay within a few degrees of 25 C (`pitzer_lphi_silvester1978`).
+Ten pairs carry linear slopes (278.15-318.15 K): L_phi holds for MgCl2 at 40 C (1.4 %), misses for KCl (55 %) and Na2SO4 (365 %); stay near 25 C .
+
+A pair may declare `tCorrelationForm temperatureSeries;`: basis words `T T2 T3 invT lnT invTminusT0 invT0minusT lnTminusT0` (pole words take `T0`), a REQUIRED `provenance.validity.temperature` and `provenance.printed`. The 25 C value is the printed form at 298.15 K, never "the constant term"; `use deviation;` marks a hybrid. Refused: a bad or repeated word, `sp_q*` or `dbeta*_dT` beside it, no span, a pole within 5 K. `pitzer_tseries_nacl_equivalence`; `sec:pitzer-temperature-forms`.
 
 On `PitzerHMW` sulfate and bicarbonate ion pairs (`CaSO4aq`, ...) are NOT species and `SI_gypsum`, `SI_barite` use the set's constant: `sec:pitzer-set-complexes`.
 
@@ -389,9 +391,9 @@ The stream carries the SALT (`componentMolarFlows { water ...; NaCl ...; }`); th
   outputs ( concentrated vapour condensate );
   operation { area 20.0 m2; U 2000.0 W/m2/K; } }
 ```
-- The boiling-point rise and the dilution heat come out of the package (a calorimetrically fitted salt prints `heat of dilution`); beyond a record's `lphiValidityMax` the run announces `EXTRAPOLATED`. NaOH: `tutorials/steady/evaporation/evaporator10_naoh_triple_effect`, `evaporator11_naoh_olsson_50wt`. Same salt with eNRTL: `evaporator07_nacl_enrtl`; sucrose in brine: `evaporator09_nacl_sucrose_brine`.
+- The boiling-point rise and the dilution heat come out of the package (a calorimetrically fitted salt prints `heat of dilution`); beyond a record's `lphiValidityMax` the run announces `EXTRAPOLATED`. NaOH: `evaporator10_naoh_triple_effect`, `evaporator11_naoh_olsson_50wt`. Same salt with eNRTL: `evaporator07_nacl_enrtl`; sucrose in brine: `evaporator09_nacl_sucrose_brine`.
 - `pureFluids { water { method IF97; } }` cannot be combined with a dissolved salt.
-- Crystallisers on the same package: `tutorials/steady/crystallisation/crystalliser05_nacl_pitzer` (cooling/evaporative), antisolvent: `crystalliser06_nacl_antisolvent`, `crystalliser12_nacl_pitzer_antisolvent` (more: pack `solids`).
+- Crystallisers on the same package: `crystalliser05_nacl_pitzer` (cooling/evaporative), `crystalliser06_nacl_antisolvent`, `crystalliser12_nacl_pitzer_antisolvent` (more: pack `solids`).
 - Membranes on a brine: `osmotic { model Pitzer; }` (pack `membranes`).
 
 ### 4. Pitfalls
