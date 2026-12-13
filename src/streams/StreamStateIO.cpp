@@ -42,6 +42,7 @@ License
 #include "thermo/electrolyte/ElectrolyteModel.H"   // solventIndex() on the molality path
 #include "core/Dictionary.H"
 #include "core/Types.H"
+#include "core/Constants.H"
 
 #include <algorithm>
 #include <cmath>
@@ -378,14 +379,28 @@ void writeStreamState(const ProcessStream&  s,
         return s.F * (i < s.z.size() ? s.z[i] : 0.0)
              + (i < s.s.size() ? s.s[i] : 0.0);
     };
-    // A NEGLIGIBILITY floor relative to the stream total: a Gibbs/flash solver
-    // leaves numerical underflow (1e-45, 1e-11 kmol/h) on absent species -- those
-    // are physically zero and it is not natural to write them.  Drop any species
-    // below 1e-10 of the total; a real trace (ppm and up) is far above it.
+    // WHAT IS NOT WRITTEN: only a flow below ONE MOLECULE PER HOUR
+    // (1 / N_A mol/h = 1.66e-27 kmol/h), the arithmetic underflow a Gibbs or
+    // flash solver leaves on an absent species (1e-45).  Nothing else: the file
+    // is the state a restart is seeded from and the state the balances are
+    // judged on, so the writer must not remove matter (CLAUDE.md rule 4b).
+    //
+    // Until C684 the floor was 1e-10 OF THE STREAM TOTAL, reasoned as "a real
+    // trace (ppm and up) is far above it".  A real trace is not: barium in
+    // seawater is 1.5e-9 of the brine and 1.8e-11 of the second-pass
+    // concentrate (swro01_campoDalias, 6.5e-7 kmol/h in 35 287).  That stream
+    // is a tear, so a run seeded from converged/ entered the loop with NO
+    // barium in it, the tear test (absolute, on mole fractions) could not see
+    // the difference, and the plant lost 0.149 % of its barium at the boundary:
+    // an element balance broken by the writer, not by a unit.
+    const scalar matterFloor = 1.0e-3 / (constant::Na * 3600.0);   // kmol/s
+    auto significant = [&](scalar v){ return std::abs(v) > matterFloor; };
+    // The PHASE-PIN decision below ("is this a one-component stream?") is not
+    // a statement about matter and keeps the relative reading it always had.
     scalar tot = 0.0;
     for (std::size_t i = 0; i < thermo.n(); ++i) tot += std::abs(overall(i));
-    const scalar floor = 1e-10 * tot;
-    auto significant = [&](scalar v){ return std::abs(v) > floor; };
+    const scalar presenceFloor = 1e-10 * tot;
+    auto countsAsPresent = [&](scalar v){ return std::abs(v) > presenceFloor; };
 
     out << "componentMolarFlows\n{\n";
     for (std::size_t i = 0; i < thermo.n(); ++i)
@@ -424,7 +439,7 @@ void writeStreamState(const ProcessStream&  s,
     // nothing.
     std::size_t nPresent = 0;
     for (std::size_t i = 0; i < thermo.n() && i < s.z.size(); ++i)
-        if (s.z[i] > 0.0 && significant(s.F * s.z[i])) ++nPresent;
+        if (s.z[i] > 0.0 && countsAsPresent(s.F * s.z[i])) ++nPresent;
     if (s.vf > 1e-6 && s.vf < 1.0 - 1e-6)
     {
         if (nPresent == 1)
