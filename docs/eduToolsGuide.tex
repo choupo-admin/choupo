@@ -436,6 +436,23 @@ Absorption and extraction is read as one family of four chapters, in the order o
 opening paragraph is the summary, the figure and its controls follow at once, one section per quantity or method titled by it, worked
 examples where the quantity is defined, optional problems last, and nothing waits for an answer.
 
+\subsection*{Two phases in counter-current contact \quad(\code{tool=phase-contact})}\label{sec:edu-phase-contact}
+The first chapter of the Absorption and extraction family, written as a handbook chapter.  It starts at the system, before any method: two
+phases that do not mix flow in opposite directions and a solute passes from the feed phase to the solvent phase, as in an absorber, a stripper
+or a liquid-liquid extractor.  Its first figure is the column with the four streams and the boundary of the balance, with the solute-free
+flows $F_s$ and $S_s$ and the solute ratios $Y$ and $X$ on every stream.  Sections, each titled by its quantity: the solute balance of the
+whole equipment, $F_s (Y_\mathrm{in} - Y_\mathrm{out}) = S_s (X_\mathrm{out} - X_\mathrm{in})$; the operating line as the balance on a section;
+the equilibrium line and its change with temperature; the minimum solvent ratio; the driving force at the two ends; and the variants (physical
+and chemical absorption, stripping, dilute and partly miscible extraction; plates, packing and mixer-settlers) in a figure that names, for each,
+what changes and the chapter of the family that treats it.  The worked example is a live run of
+\code{steady/absorption/absorber01\_NH3\_water}: the engine's flows and compositions, the two solute-free flows, the ratios and both sides of
+the solute balance as page arithmetic; the engine's six stages checked against the operating line plane by plane; and the equilibrium ratio of
+each stage, the driving forces and the minimum solvent, which show how the heat of dissolution closes the driving force at the bottom.  Four
+open problems on new states (a scrubber balance, the minimum solvent, a stripper, a dilute extraction) close the chapter, each with its worked
+solution folded apart from the statement and the error most often made; the chapter has no multiple-choice questions.  Theory:
+Section~\ref{sec:phase-contact}.
+\declaredanchor{sec:phase-contact}
+
 \subsection{Stagewise absorption and stripping \quad(\code{tool=kremser})}\label{sec:edu-kremser}
 Counter-current gas absorption and stripping on ideal stages, written as a handbook chapter with a live engine.  The page is the
 \emph{Stages} chapter of the \emph{Absorption and extraction} family (\code{family=absorption-extraction}).  Its opening paragraph is the

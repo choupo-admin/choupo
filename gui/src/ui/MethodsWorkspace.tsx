@@ -473,6 +473,9 @@ const GlassColumnTool = lazy(() =>
 const DryingBalanceTool = lazy(() =>
   import("./methods/DryingBalanceTool.js")
     .then((m) => ({ default: m.DryingBalanceTool })));
+const PhaseContactTool = lazy(() =>
+  import("./methods/PhaseContactTool.js")
+    .then((m) => ({ default: m.PhaseContactTool })));
 const ThermoExperimentsTool = lazy(() =>
   import("./methods/ThermoExperimentsTool.js")
     .then((m) => ({ default: m.ThermoExperimentsTool })));
@@ -754,6 +757,7 @@ export function MethodsWorkspace() {
               : tool === "quasi-newton" ? <QuasiNewtonTool />
               : tool === "glass-column" ? <GlassColumnTool />
               : tool === "drying-balance" ? <DryingBalanceTool />
+              : tool === "phase-contact" ? <PhaseContactTool />
               : tool === "heat-between-two-streams" ? <HeatBetweenTwoStreamsTool />
               : tool === "flow-in-a-line" ? <FlowInALineTool />
               : tool === "reactor-balances" ? <ReactorBalancesTool />
