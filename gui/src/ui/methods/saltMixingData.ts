@@ -50,7 +50,10 @@
 
 import { parse, toJson, type JsonDict, type JsonValue } from "../../dict/index.js";
 import { rawRecordFor } from "../../case/catalogue.js";
-import { MOLAR_MASS, type PitzerSaltRecord, type SaturatedRow } from "./saltMixingMath.js";
+import {
+  MOLAR_MASS, SERIES_BASIS_WORDS, seriesBasisHasPole, type PitzerSaltRecord, type SaturatedRow,
+  type SeriesBasisWord, type SeriesTerm,
+} from "./saltMixingMath.js";
 
 // ---- (1) the catalogue -----------------------------------------------------
 
@@ -84,28 +87,80 @@ function rawOf(table: Record<string, string>, stem: string): { key: string; raw:
   return { key, raw: table[key]! };
 }
 
-/** One single-salt record, parsed the way PitzerHMW.cpp readPair() reads it. */
-export function readPitzerSalt(cation: string, anion: string): PitzerSaltRecord {
-  const { key, raw } = rawOf(PAIRS_RAW, `${cation}-${anion}`);
+const KNOWN_FORMS = ["silvesterPitzer1977", "linearSlopes", "temperatureSeries"];
+
+/** The `temperatureSeries { q ( { basis w; coefficient c; [T0 t;] } ... ); }`
+ *  block, read as the engine reads it (one term per word, T0 on the pole
+ *  words only); a beta2 series throws by name (this tool is 1:1 salts). */
+function readSeriesBlock(block: JsonDict | null, where: string): NonNullable<PitzerSaltRecord["series"]> {
+  if (!block) throw new Error(`saltMixingData: ${where} declares tCorrelationForm temperatureSeries but has no temperatureSeries block`);
+  const out: NonNullable<PitzerSaltRecord["series"]> = {};
+  for (const q of Object.keys(block)) {
+    if (q === "beta2") {
+      throw new Error(`saltMixingData: ${where} carries a beta2 temperature series; this page's sums omit beta2`);
+    }
+    if (q !== "beta0" && q !== "beta1" && q !== "Cphi") {
+      throw new Error(`saltMixingData: ${where}: temperatureSeries quantity '${q}' is not one of beta0 beta1 Cphi`);
+    }
+    const list = block[q];
+    if (!Array.isArray(list)) {
+      throw new Error(`saltMixingData: ${where}: temperatureSeries ${q} is not a list of terms`);
+    }
+    const terms: SeriesTerm[] = [];
+    for (const item of list) {
+      const t = obj(item as JsonValue);
+      const word = t?.basis;
+      if (typeof word !== "string" || !(SERIES_BASIS_WORDS as readonly string[]).includes(word)) {
+        throw new Error(`saltMixingData: ${where}: unknown temperature basis '${String(word)}' (legal: ${SERIES_BASIS_WORDS.join(" | ")})`);
+      }
+      if (terms.some((x) => x.basis === word)) {
+        throw new Error(`saltMixingData: ${where}: basis '${word}' appears twice in ${q}`);
+      }
+      const c = num(t, "coefficient", `${where} (${q} ${word})`);
+      const hasT0 = t !== null && t.T0 !== undefined;
+      if (seriesBasisHasPole(word) && !hasT0) {
+        throw new Error(`saltMixingData: ${where}: basis '${word}' needs its pole T0`);
+      }
+      if (!seriesBasisHasPole(word) && hasT0) {
+        throw new Error(`saltMixingData: ${where}: basis '${word}' has no pole; remove T0`);
+      }
+      terms.push(hasT0 ? { basis: word as SeriesBasisWord, c, T0: num(t, "T0", where) }
+        : { basis: word as SeriesBasisWord, c });
+    }
+    out[q] = terms;
+  }
+  return out;
+}
+
+/** One single-salt record from its text, parsed the way PitzerHMW.cpp
+ *  readPair() reads it.  `where` is the file named in every refusal. */
+export function parsePitzerSalt(raw: string, cation: string, anion: string, where: string): PitzerSaltRecord {
   const j = toJson(parse(raw));
   const p = obj(j.parameters);
-  const where = repoPath(key);
   const form = typeof j.tCorrelationForm === "string" ? j.tCorrelationForm : "";
+  if (form !== "" && !KNOWN_FORMS.includes(form)) {
+    throw new Error(`saltMixingData: ${where}: unknown tCorrelationForm '${form}' (legal: ${KNOWN_FORMS.join(" | ")})`);
+  }
   const hasSlopes = p !== null && typeof p.dbeta0_dT === "number";
   const rec: PitzerSaltRecord = {
     salt: `${cation}${anion}`, cation, anion,
     beta0: num(p, "beta0", where), beta1: num(p, "beta1", where),
     Cphi: num(p, "Cphi", where), alpha1: numOr(p, "alpha1", 2.0),
     tForm: form === "silvesterPitzer1977" ? "silvesterPitzer1977"
+      : form === "temperatureSeries" ? "temperatureSeries"
       : (hasSlopes ? "linearSlopes" : "none"),
     dbeta0_dT: numOr(p, "dbeta0_dT", 0), dbeta1_dT: numOr(p, "dbeta1_dT", 0),
     dCphi_dT: numOr(p, "dCphi_dT", 0),
     TvalidLo: numOr(p, "TvalidLo", 273.15), TvalidHi: numOr(p, "TvalidHi", 573.15),
     file: where,
-    source: typeof j.source === "string" ? j.source : "",
+    source: typeof j.source === "string" ? j.source
+      : (typeof obj(j.provenance)?.source === "string" ? (obj(j.provenance)!.source as string) : ""),
   };
   if (numOr(p, "beta2", 0) !== 0) {
     throw new Error(`saltMixingData: ${where} carries a beta2; this page's sums omit it`);
+  }
+  if (numOr(p, "dbeta2_dT", 0) !== 0) {
+    throw new Error(`saltMixingData: ${where} carries dbeta2_dT; this page's sums omit beta2`);
   }
   if (rec.tForm === "silvesterPitzer1977") {
     const q = (i: number) => num(p, `sp_q${i}`, where);
@@ -113,7 +168,22 @@ export function readPitzerSalt(cation: string, anion: string): PitzerSaltRecord 
     rec.spB1 = [q(6), q(9), q(10)];
     rec.spCp = [q(11), q(12), q(13), q(14)];
   }
+  if (rec.tForm === "temperatureSeries") {
+    rec.series = readSeriesBlock(obj(j.temperatureSeries), where);
+    const v = obj(obj(obj(j.provenance)?.validity)?.temperature);
+    if (v) {
+      const lo = v.min, hi = v.max;
+      if (typeof lo === "number") rec.TvalidLo = lo;
+      if (typeof hi === "number") rec.TvalidHi = hi;
+    }
+  }
   return rec;
+}
+
+/** One single-salt record of the bundled catalogue. */
+export function readPitzerSalt(cation: string, anion: string): PitzerSaltRecord {
+  const { key, raw } = rawOf(PAIRS_RAW, `${cation}-${anion}`);
+  return parsePitzerSalt(raw, cation, anion, repoPath(key));
 }
 
 /** A theta or psi record: its value, file and source. */
