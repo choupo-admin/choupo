@@ -1,0 +1,111 @@
+# ANCHOR rows (seven): m_Li at 20, 30, 40, 50, 60, 70, 80 C against the
+# solubility of Li2CO3 in water MEASURED by Wang, Du & Wang, J. Chem. Eng.
+# Data 63 (2018), doi:10.1021/acs.jced.7b01012, Table 2 (100 w = 1.342 1.223
+# 1.135 1.087 1.015 0.959 0.864): expected = 2 w / ((1 - w) 0.0738914 kg/mol).
+# NOT fitted: the Li-CO3 pair was regressed on Cheng, Li & Cheng (2013) alone.
+# Tolerance 5 %: the two laboratories differ from each other by up to 4.0 %
+# (70 C); the model is within 3.9 % of every Wang point (AAD 1.95 %).
+# The m_Li rows at 25 and 90 C and every other row are self-recorded
+# (regression): Cheng's nine points are the FIT's data and carry no anchor.
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+diag    water_20C              I                0.527457788336   1e-4
+diag    water_20C              SI_zabuyelite    7.7671646892e-11 abs:1e-09
+diag    water_20C              T_K              293.15           1e-4
+diag    water_20C              aw               0.993098664759   1e-4
+diag    water_20C              chargeImposed    1                1e-4
+diag    water_20C              chargeResidual   1.11730968249e-15 abs:1e-12
+diag    water_20C              mass_zabuyelite  9095.99303593    1e-4
+diag    water_20C              n_zabuyelite     0.123101813993   1e-4
+diag    water_20C              pH               11.4469795443    1e-4
+diag    water_25C              I                0.515743007492   1e-4
+diag    water_25C              SI_zabuyelite    5.0971227239e-11 abs:1e-09
+diag    water_25C              T_K              298.15           1e-4
+diag    water_25C              aw               0.993298105796   1e-4
+diag    water_25C              chargeImposed    1                1e-4
+diag    water_25C              chargeResidual   6.06212618482e-16 abs:1e-12
+diag    water_25C              mass_zabuyelite  9374.76806586    1e-4
+diag    water_25C              n_zabuyelite     0.1268746524     1e-4
+diag    water_25C              pH               11.3275868551    1e-4
+diag    water_30C              I                0.502746543378   1e-4
+diag    water_30C              SI_zabuyelite    9.16147158136e-11 abs:1e-09
+diag    water_30C              T_K              303.15           1e-4
+diag    water_30C              aw               0.993507536244   1e-4
+diag    water_30C              chargeImposed    1                1e-4
+diag    water_30C              chargeResidual   -1.16804462799e-15 abs:1e-12
+diag    water_30C              mass_zabuyelite  9684.31844682    1e-4
+diag    water_30C              n_zabuyelite     0.131063993055   1e-4
+diag    water_30C              pH               11.2148959182    1e-4
+diag    water_40C              I                0.473582996237   1e-4
+diag    water_40C              SI_zabuyelite    1.10671027898e-10 abs:1e-09
+diag    water_40C              T_K              313.15           1e-4
+diag    water_40C              aw               0.993946344041   1e-4
+diag    water_40C              chargeImposed    1                1e-4
+diag    water_40C              chargeResidual   4.26792498853e-16 abs:1e-12
+diag    water_40C              mass_zabuyelite  10379.0358708    1e-4
+diag    water_40C              n_zabuyelite     0.140466042371   1e-4
+diag    water_40C              pH               11.0080333019    1e-4
+diag    water_50C              I                0.441235417461   1e-4
+diag    water_50C              SI_zabuyelite    1.35366828857e-10 abs:1e-09
+diag    water_50C              T_K              323.15           1e-4
+diag    water_50C              aw               0.994396961392   1e-4
+diag    water_50C              chargeImposed    1                1e-4
+diag    water_50C              chargeResidual   3.48999039804e-17 abs:1e-12
+diag    water_50C              mass_zabuyelite  11148.7418093    1e-4
+diag    water_50C              n_zabuyelite     0.150882958578   1e-4
+diag    water_50C              pH               10.8235325178    1e-4
+diag    water_60C              I                0.40683848254    1e-4
+diag    water_60C              SI_zabuyelite    1.64872560049e-10 abs:1e-09
+diag    water_60C              T_K              333.15           1e-4
+diag    water_60C              aw               0.994844340647   1e-4
+diag    water_60C              chargeImposed    1                1e-4
+diag    water_60C              chargeResidual   2.39197713071e-15 abs:1e-12
+diag    water_60C              mass_zabuyelite  11965.3876793    1e-4
+diag    water_60C              n_zabuyelite     0.1619351425     1e-4
+diag    water_60C              pH               10.6589634831    1e-4
+diag    water_70C              I                0.371400532191   1e-4
+diag    water_70C              SI_zabuyelite    1.95621741028e-10 abs:1e-09
+diag    water_70C              T_K              343.15           1e-4
+diag    water_70C              aw               0.995276393987   1e-4
+diag    water_70C              chargeImposed    1                1e-4
+diag    water_70C              chargeResidual   -5.71562093946e-16 abs:1e-12
+diag    water_70C              mass_zabuyelite  12804.1302138    1e-4
+diag    water_70C              n_zabuyelite     0.173286374527   1e-4
+diag    water_70C              pH               10.5122337444    1e-4
+diag    water_80C              I                0.335820240789   1e-4
+diag    water_80C              SI_zabuyelite    2.2006885203e-10 abs:1e-09
+diag    water_80C              T_K              353.15           1e-4
+diag    water_80C              aw               0.995683775177   1e-4
+diag    water_80C              chargeImposed    1                1e-4
+diag    water_80C              chargeResidual   -9.43591795092e-16 abs:1e-12
+diag    water_80C              mass_zabuyelite  13642.9596562    1e-4
+diag    water_80C              n_zabuyelite     0.184638782733   1e-4
+diag    water_80C              pH               10.381508368     1e-4
+diag    water_90C              I                0.300902874958   1e-4
+diag    water_90C              SI_zabuyelite    2.27327046076e-10 abs:1e-09
+diag    water_90C              T_K              363.15           1e-4
+diag    water_90C              aw               0.996059640019   1e-4
+diag    water_90C              chargeImposed    1                1e-4
+diag    water_90C              chargeResidual   -6.52983955825e-16 abs:1e-12
+diag    water_90C              mass_zabuyelite  14462.3471976    1e-4
+diag    water_90C              n_zabuyelite     0.195728071425   1e-4
+diag    water_90C              pH               10.2651393178    1e-4
+diag    water_20C              gamma_Li         0.596959111843   1e-4
+diag    water_20C              m_Li             0.36818            5e-2    anchor
+diag    water_25C              gamma_Li         0.588629713664   1e-4
+diag    water_25C              m_Li             0.346250695199   1e-4
+diag    water_30C              gamma_Li         0.580862397933   1e-4
+diag    water_30C              m_Li             0.33512            5e-2    anchor
+diag    water_40C              gamma_Li         0.567043791958   1e-4
+diag    water_40C              m_Li             0.31073            5e-2    anchor
+diag    water_50C              gamma_Li         0.555574964663   1e-4
+diag    water_50C              m_Li             0.29745            5e-2    anchor
+diag    water_60C              gamma_Li         0.546546056842   1e-4
+diag    water_60C              m_Li             0.27754            5e-2    anchor
+diag    water_70C              gamma_Li         0.540059676856   1e-4
+diag    water_70C              m_Li             0.26208            5e-2    anchor
+diag    water_80C              gamma_Li         0.536218068342   1e-4
+diag    water_80C              m_Li             0.23589            5e-2    anchor
+diag    water_90C              gamma_Li         0.535102249356   1e-4
+diag    water_90C              m_Li             0.20854385715    1e-4

@@ -1,0 +1,42 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Li-CO3: the solubility of lithium carbonate (Li2CO3, zabuyelite) in water
+  from 20 to 90 C at atmospheric pressure -- MEASURED values of
+    W. Cheng, Z. Li and F. Cheng, Solubility of Li2CO3 in Na-K-Li-Cl brines
+    from 20 to 90 C, J. Chem. Thermodynamics 67 (2013) 74-82,
+    doi:10.1016/j.jct.2013.07.024, Table 5 (p. 78), column m1 (mol per kg of
+    water).  Equilibration 6 h; the solid identified as Li2CO3 by XRD.
+  TRANSCRIBED 2026-12-13 from the page (the nine rows of the molality column;
+  the table also prints g/L and mol/L, not kept).  Noted on the page: the
+  g/L column RISES from 80 to 90 C (8.294 to 8.356) while the molality column
+  falls (0.11542 to 0.10622); the 90 C row is kept as printed and carries the
+  largest residual of the fit.
+  Every row is FITTED by this case (nine points, two parameters).  The check
+  is another laboratory (Wang, Du & Wang 2018, Table 2), held by the tutorial
+  lithium03_li2co3_solubility_T, never by this file.
+\*-----------------------------------------------------------------------------*/
+provenance
+{
+    source        "W. Cheng, Z. Li and F. Cheng, Solubility of Li2CO3 in Na-K-Li-Cl brines from 20 to 90 C, J. Chem. Thermodynamics 67 (2013) 74-82";
+    doi           "10.1016/j.jct.2013.07.024";
+    location      "Table 5, p. 78, column m1 (mol/kg water)";
+    reviewStatus  transcribed;
+}
+
+columns
+(
+    { name T;         unit K; }
+    { name m_Li2CO3;  unit mol/kg; }   // saturation molality of Li2CO3
+);
+
+data
+(
+    293.15   0.18041
+    298.15   0.17353
+    303.15   0.16893
+    313.15   0.15648
+    323.15   0.14819
+    333.15   0.13706
+    343.15   0.12596
+    353.15   0.11542
+    363.15   0.10622
+);

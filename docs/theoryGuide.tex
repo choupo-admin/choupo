@@ -10743,6 +10743,85 @@ known cause that is not yet removed: the catalogue's gypsum constant
 ($\log K=-4.55$) belongs to the ion-pairing database, while the constant
 fitted together with these coefficients is $-4.60$ (Table~2 of the same paper).
 
+\subsection{The lithium-brine Pitzer set: lithium carbonate}\label{sec:lithium-brine-pitzer-set}
+
+Lithium carbonate is the product of a lithium brine plant, and it is
+precipitated hot because its solubility is retrograde: $0.180$ mol/kg of
+water at $20\,^\circ$C and $0.106$ at $90\,^\circ$C (Cheng, Li \& Cheng,
+J.\ Chem.\ Thermodynamics 67 (2013) 74--82, Table~5).  Two records carry it:
+the solubility constant of the solid (\texttt{components/zabuyelite.dat},
+phase \texttt{zabuyelite}) and the pair \texttt{Pitzer/pairs/Li-CO3.dat}.
+
+\paragraph{The constant is the standard-state one.}
+For $\mathrm{Li_2CO_3(cr)} \rightleftharpoons 2\,\mathrm{Li^+} + \mathrm{CO_3^{2-}}$
+the formation data of the solid (Wagman et al., J.\ Phys.\ Chem.\ Ref.\ Data
+11, Suppl.~2 (1982), Table~98, p.~2-296: $\Delta_fH^\circ=-1215.9$ kJ/mol,
+$S^\circ=90.37$ and $C_p=99.12$ J\,mol$^{-1}$K$^{-1}$) and of the two ions
+give $\Delta_rH^\circ=-18.22$ kJ/mol, $\Delta_rS^\circ=-120.47$
+J\,mol$^{-1}$K$^{-1}$ and $\log K=-3.1006$ at $298.15$ K.  With a constant
+heat capacity of reaction $\Delta_rC_p=-290$ J\,mol$^{-1}$K$^{-1}$ (the ions'
+mean partial molal heat capacities of Criss \& Cobble 1964, less the solid's),
+\begin{equation}
+\ln K(T)=\ln K_{298}-\frac{\Delta_rH^\circ_{298}}{R}\Bigl(\frac1T-\frac1{T_0}\Bigr)
++\frac{\Delta_rC_p}{R}\Bigl(\ln\frac{T}{T_0}+\frac{T_0}{T}-1\Bigr),
+\qquad T_0=298.15\ \mathrm{K},
+\end{equation}
+which the record stores as $\log K = 95.160935 - 3564.6051/T - 34.878983\,\log_{10}T$
+($-3.0483$ at $20\,^\circ$C, $-3.9481$ at $90\,^\circ$C).  The uncertainty of
+$\Delta_rC_p$, about $40$ J\,mol$^{-1}$K$^{-1}$, is $0.04$ in $\log K$ at
+$90\,^\circ$C.  The constant holds no solubility, so the pair fitted with it
+cannot trade against it.
+
+\paragraph{Why the published set is not entered.}
+The same paper prints a Li--CO$_3$ set (its Table~3) and a solubility constant
+(its Table~2).  Transcribed digit for digit they do not reproduce the paper's
+own Table~5: the computed solubility \emph{rises} with temperature ($0.164$
+mol/kg at $20\,^\circ$C, $0.427$ at $40\,^\circ$C, no saturation above
+$50\,^\circ$C) and $\beta^{(1)}$ runs from $-0.78$ to $-13.5$.  That constant
+falls fourteen times from $25$ to $90\,^\circ$C (the standard-state one,
+seven) and asks the mean activity coefficient at saturation to fall from
+$0.382$ to $0.259$ while the ionic strength falls from $0.52$ to $0.32$
+mol/kg; the standard-state constant asks for $0.336$ and $0.287$, beside
+$0.327$ and $0.341$ from the Debye--H\"uckel term alone.
+
+\paragraph{The pair is a fit of two numbers.}
+The data are one molality per temperature, so they fix one number per
+temperature (the second virial coefficient at that ionic strength) and its
+trend; $\beta^{(0)}$, $\beta^{(1)}$ and $C^\phi$ are not separable on them.
+The record holds $\beta^{(0)}=C^\phi=0$ (held, not measured as zero) and
+\begin{equation}
+\beta^{(1)}(T)=0.218036-0.0224225\,(T-298.15\ \mathrm{K}),
+\end{equation}
+regressed on the nine points of Table~5 with the constant above held and the
+carbonate hydrolysed by the speciation ($2\,\%$ of it at $25\,^\circ$C,
+$11\,\%$ at $90\,^\circ$C).  The trend is carried by $\beta^{(1)}$ because its
+weight $g(2\sqrt I)$ dies with ionic strength ($0.43$ at $I=0.45$, $0.11$ at
+$I=4$): the fit says least where it has no data.  The fall of $\beta^{(1)}$
+is the association of Li$^+$ with CO$_3^{2-}$ growing with temperature, which
+this set (complete dissociation, \texttt{complexes ( );}) folds into the
+coefficient.  The fit case is \texttt{data/curation/electrolytes/Li-CO3}.
+
+\begin{center}
+\begin{tabular}{ll}
+\hline
+temperature & $293.15$--$363.15$ K \\
+molality of carbonate & up to $0.2$ mol/kg (ionic strength $0.32$--$0.54$) \\
+$\beta^{(1)}$ over the span & $0.330$ ($20\,^\circ$C) to $-1.239$ ($90\,^\circ$C) \\
+standard errors & $0.029$ on $\beta^{(1)}_{298}$, $0.00088$ K$^{-1}$ on the slope; correlation $-0.73$ \\
+fitted (Cheng et al.\ 2013, 9 points) & AAD $0.89\,\%$, largest $1.95\,\%$ \\
+check, not fitted (Wang, Du \& Wang 2018, 7 points) & AAD $1.95\,\%$, largest $3.91\,\%$ \\
+the two laboratories against each other & $1.6\,\%$ on average, $4.0\,\%$ at $70\,^\circ$C \\
+valid only with & the constant of the phase \texttt{zabuyelite} \\
+not valid for & concentrated Li--CO$_3$; Li$_2$CO$_3$ in a brine without the lithium mixing terms; enthalpy \\
+\hline
+\end{tabular}
+\end{center}
+The slope in temperature is a solubility representation, never a heat
+(\texttt{calorimetricFit false}).  A carbonate total must be declared on the
+family's master, \texttt{HCO3}; a total written \texttt{CO3} is taken as an
+inert ion and the solution is computed without bicarbonate.  Tutorial:
+\texttt{lithium03\_li2co3\_solubility\_T}.
+
 \subsection{Borate in the HMW model: Felmy and Weare (1986)}\label{sec:hmw-borate}
 
 Boron is the reason a seawater desalination plant has a pH problem: boric
