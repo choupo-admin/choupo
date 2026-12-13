@@ -509,6 +509,9 @@ const LubScaleupTool = lazy(() =>
 const MembraneSeparationTool = lazy(() =>
   import("./methods/MembraneSeparationTool.js")
     .then((m) => ({ default: m.MembraneSeparationTool })));
+const UfBenchTool = lazy(() =>
+  import("./methods/UfBenchTool.js")
+    .then((m) => ({ default: m.UfBenchTool })));
 const BatchMembraneTool = lazy(() =>
   import("./methods/BatchMembraneTool.js")
     .then((m) => ({ default: m.BatchMembraneTool })));
@@ -767,6 +770,7 @@ export function MethodsWorkspace() {
               : tool === "lub-scaleup" ? <LubScaleupTool />
               : tool === "membrane-separation" ? <MembraneSeparationTool />
               : tool === "batch-membrane" ? <BatchMembraneTool />
+              : tool === "uf-virtual-lab" ? <UfBenchTool />
               : tool === "least-squares" ? <LeastSquaresTool />
               : <UnmountedTool tool={active} />}
           </Suspense>

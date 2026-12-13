@@ -74,7 +74,7 @@ export type MethodToolId =
   | "sour-water" | "rules-of-thumb" | "bode"
   | "tear-streams" | "relaxation" | "wegstein" | "active-set-qp" | "lub-scaleup"
   | "linear-algebra-without-pain"
-  | "membrane-separation" | "batch-membrane" | "approach-to-equilibrium" | "equilibrium-landscapes"
+  | "membrane-separation" | "batch-membrane" | "uf-virtual-lab" | "approach-to-equilibrium" | "equilibrium-landscapes"
   | "declared-pathways" | "reactor-ladder" | "route-screening"
   | "least-squares" | "element-potential" | "limiting-reactant"
   | "reaction-enthalpy" | "standard-state" | "case-assembly" | "run-log"
@@ -1657,6 +1657,13 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "reference", "assumption"],
     teaches: "A feed split into permeate and retentate by a selective barrier: the overall and component balances that hold for every membrane process (reverse osmosis, nanofiltration, ultrafiltration, microfiltration, gas separation, pervaporation, electrodialysis), recovery, stage cut, observed and intrinsic rejection; the driving force and flux law of each variant; concentration polarisation as the difference between the wall and the bulk; one spiral-wound reverse-osmosis element read live from the engine, its balances closed and its flux law tested on the wall concentration; four open problems with worked solutions.",
     theory: "sec:membrane-separation",
+  },
+  {
+    id: "uf-virtual-lab", level: "core", blurb: "Ultrafiltration bench: tables, plateau and optimum concentration.", label: "Ultrafiltration bench: PEG and salt on a plate-and-frame module",
+    discipline: "Separations & phase equilibria", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "The gel-polarisation flux of an ultrafiltration module against pressure and concentration, as the laboratory protocol records it (two tables and three figures) on a recorded run of the engine's bench case; the salt rejection; and the concentration to stop at before washing, by three readings: the parabola of the protocol, c_g/e, and the minimum of the total time, C* = c_g exp(-N/(N-1)).",
+    theory: "sec:uf-gel-plateau",
   },
   {
     id: "batch-membrane", level: "core", blurb: "Concentration and diafiltration of a UF/NF batch: closed forms and engine.", label: "Batch membrane filtration (UF/NF)",

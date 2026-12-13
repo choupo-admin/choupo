@@ -2,7 +2,7 @@
 
 GENERATED from `generated/methodTools.json` (the registry the app renders) by `bin/curate/gen_ai_edutools.py`; do not edit by hand.  Use this page when a student wants to LEARN a method (McCabe-Thiele, psychrometrics, an isotherm, a fit...).  For "can the engine compute X?" read `capabilities.md` instead.
 
-An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  The student opens a tool in the app's EduTools tab, or from `https://www.choupo.org/app/?workspace=methods&tool=<id>` (replace `<id>` with the id below); the browsable list is https://www.choupo.org/edutools/.  There are 128 live tools.
+An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  The student opens a tool in the app's EduTools tab, or from `https://www.choupo.org/app/?workspace=methods&tool=<id>` (replace `<id>` with the id below); the browsable list is https://www.choupo.org/edutools/.  There are 129 live tools.
 
 ## Tools by branch of the curriculum (teaching order)
 
@@ -110,6 +110,7 @@ Moving fluids, heating and cooling, the separations, and the operations with sol
 - Selection of dryers (`dryer-selection`, core): Dryer types by feed form, heat sensitivity, scale, mode and heat supply.
 - Dryer diagnosis (`why-did-it-not-dry`, core): Find whether air, residence time or equilibrium limits a dryer.
 - The membrane as a separator (`membrane-separation`, core): Balances, recovery, rejection, flux and wall concentration of any membrane process.
+- Ultrafiltration bench: PEG and salt on a plate-and-frame module (`uf-virtual-lab`, core): Ultrafiltration bench: tables, plateau and optimum concentration.
 - Batch membrane filtration (UF/NF) (`batch-membrane`, core): Concentration and diafiltration of a UF/NF batch: closed forms and engine.
 - Fluidised beds: minimum fluidisation, regimes and bubbles (`fluidised-beds`, core): Minimum fluidisation, Geldart groups, regimes, bubbles and gas bypass.
 - Cake filtration: the filter-press cycle (`filter-press-cycle`, core): Best volume per cycle of a filter press and its flat maximum.
@@ -201,7 +202,7 @@ Look-up pages only: the heuristics index, the tree of chemistry, the open molecu
 - **Absorption and extraction** (`absorption-extraction`): Stagewise absorption and stripping, the height of a packed column, mass-transfer coefficients, and liquid-liquid extraction on the triangular diagram.  Steps: `kremser`, `transfer-unit`, `one-flux-many-units`, `hunter-nash`.
 - **Adsorption** (`adsorption`): Adsorption equilibrium, batch contact in a stirred tank, the fixed bed and its breakthrough curve, scale-up by the length of unused bed, elution chromatography and the selection of an adsorbent.  Steps: `adsorption-isotherms`, `batch-adsorption`, `breakthrough`, `lub-scaleup`, `chromatography`, `adsorbent-selection`.
 - **Drying** (`drying`): The water a wet solid gives up and the heat that takes; the two choices that fix a dryer, how the heat reaches the solid and where the vapour goes; then, for drying into a gas, the chart of the humid gas, the moisture a solid holds in equilibrium with it, the drying curve of a batch, the selection of a dryer, and the diagnosis of one that underperforms.  Steps: `drying-balance`, `psychro`, `which-towel-dries-first`, `drying`, `dryer-selection`, `why-did-it-not-dry`.
-- **Membranes** (`membranes`): The membrane as a separator: the balances every membrane process obeys, recovery and rejection, the driving force and flux law of each variant, and the wall concentration; then the batch filtration of a UF or NF solution by concentration and diafiltration.  Steps: `membrane-separation`, `batch-membrane`.
+- **Membranes** (`membranes`): The membrane as a separator: the balances every membrane process obeys, recovery and rejection, the driving force and flux law of each variant, and the wall concentration; then the batch filtration of a UF or NF solution by concentration and diafiltration.  Steps: `membrane-separation`, `uf-virtual-lab`, `batch-membrane`.
 - **Energy integration** (`energy-integration`): The heating and cooling utilities of a plant and what each costs in work, and the pinch that targets the least hot and cold utility a network can use.  Steps: `utilities-heat-quality`, `pinch-composite`.
 - **Layout and materials** (`layout-materials`): Where each item of a plant stands and why, the materials, seals and gaskets of its equipment, and the rooms and air of a GMP interior.  Steps: `materials`, `plant-layout`, `gmp-layout`.
 - **Costs and risk** (`economics`): Nine chapters from the stages and estimate classes of a project to its capital and running cost, the errors an estimate hides, the site and price, the demand and patent life of a drug product, intellectual property, and the appraisal of a built plant.  Steps: `front-end-loading`, `plant-cost`, `plant-running-cost`, `economics-errors`, `site-process-price`, `demand-forecast`, `patent-expiry`, `ip-strategy`, `sines-pta`.
