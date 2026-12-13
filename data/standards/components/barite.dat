@@ -19,6 +19,7 @@ solidPhases
     // same within 0.003.  Differs from `barite` below (PHREEQC, -9.88) by 0.125 in log.
     bariteMonnin1999
     {
+        sameSolidAs barite;
         dissolutionReaction { masters ( { ion Ba; nu 1; } { ion SO4; nu 1; } ); }
         equilibrium { logK25 -10.005; dH 24755; analytic ( 119.4540 0 -6864.59 -43.014 ); source "Monnin, Chem. Geol. 153 (1999) 187-209, Eq. (13) p. 192"; }
     }

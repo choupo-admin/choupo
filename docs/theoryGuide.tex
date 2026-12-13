@@ -10698,6 +10698,24 @@ coefficients nor a pair and recommends no value of the constant; the
 catalogue's Sr--SO$_4$ coefficients are the Ca--SO$_4$ ones of a complete
 dissociation model, so $\text{SrSO}_4(\text{aq})$ is not activated.
 
+\paragraph{One solid, one saturation index.}  A solubility constant is fitted
+with a set of activity coefficients and is valid only with them, so the
+catalogue can hold two constants of one solid: gypsum at $\log K=-4.55$ from
+an ion-pairing database and at $-4.6006$ from Appelo's Pitzer fit; barite at
+$-9.88$ and at Monnin's $-10.005$.  A run must not print both.  The second
+constant is a solid phase that declares which solid it is, and the pair
+record of the set names the phases fitted with it:
+\begin{verbatim}
+    gypsumAppelo2015 { sameSolidAs gypsum; ... }      // components/gypsum.dat
+    pair { cation Ca; anion SO4; }  solidPhases ( gypsumAppelo2015 );
+    pair { cation Ba; anion SO4; }  solidPhases ( bariteMonnin1999 );
+\end{verbatim}
+On \texttt{pitzerHMW} the solid takes the named constant (its $K$, its
+$\Delta H$ and its $K(T)$); on Davies, which has no pair records, it keeps the
+catalogue's.  Either way the run prints one row, \texttt{SI\_gypsum} or
+\texttt{SI\_barite}, and one line saying which constant it is on.  A phase
+that declares \texttt{sameSolidAs} is never a row of its own.
+
 What it is worth, on gypsum at 25\,\textdegree C (\texttt{pitzerHMW},
 mol of CaSO$_4$ per kg of water):
 \begin{center}
@@ -32552,7 +32570,8 @@ The saturation index is $\mathrm{SI}=\log_{10}(a_{\mathrm{Ba}^{2+}}a_{\mathrm{SO
 \begin{equation}
  \ln K_{sp}=275.053-43.014\ln T-\frac{15806.30}{T},\qquad \log_{10}K_{sp}(298.15)=-10.005,
 \end{equation}
-carried as the solid phase \texttt{bariteMonnin1999}.  It is valid \emph{only} with the activity
+carried as the solid phase \texttt{bariteMonnin1999}, which the Ba--SO$_4$ pair record names, so on
+\texttt{pitzerHMW} it is the constant of \texttt{SI\_barite} (Section~\ref{sec:pitzer-set-complexes}).  It is valid \emph{only} with the activity
 coefficients it was derived with (Monnin 1988, Chem.\ Geol.\ 71, p.~290): no Ba--SO$_4$ virial
 coefficient ($\beta^{(0)}=\beta^{(1)}=\beta^{(2)}=C^\phi=0$, \texttt{Ba-SO4.dat}), the neutral ion pair
 $\mathrm{Ba^{2+}+SO_4^{2-}\rightleftharpoons BaSO_4^0}$ with $\ln K_{\mathrm{assoc}}=6.5032-383.677/T$

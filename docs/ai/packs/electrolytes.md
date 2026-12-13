@@ -2,7 +2,7 @@
 
 budget: 1280 words (~2050 tokens)
 
-Companion to the brief (`docs/ai/brief.md`). Two ways to meet an electrolyte: a property question (`choupoProps`, section 3) and a salt carried through a flowsheet (`choupoSolve`, section 2). Fuller grammar: `docs/ai/thermo.md` section `electrolyteGammaPhi`, `docs/ai/dict-syntax.md` (the `speciate` operation, around the HMW note). A Pitzer, eNRTL or Ksp number is not invented: pairs and constants come from the catalogue (`data/standards/parameters/Pitzer`, `data/standards/chemistry`, `data/standards/species`) or the student's cited data; "the catalogue has no pair for it" is an answer.
+Companion to the brief (`docs/ai/brief.md`). Two ways to meet an electrolyte: a property question (`choupoProps`, section 3) and a salt carried through a flowsheet (`choupoSolve`, section 2). Grammar: `docs/ai/thermo.md` section `electrolyteGammaPhi`, `docs/ai/dict-syntax.md` (`speciate`). A Pitzer, eNRTL or Ksp number is not invented: pairs and constants come from the catalogue (`data/standards/parameters/Pitzer`, `data/standards/chemistry`, `data/standards/species`) or the student's cited data; "the catalogue has no pair for it" is an answer.
 
 ## 1. Which engine
 
@@ -14,13 +14,13 @@ Companion to the brief (`docs/ai/brief.md`). Two ways to meet an electrolyte: a 
 | salt in a mixed solvent (ethanol-water) | eNRTL mixed solvent (`enrtlMixedSolvent`, `enrtlMultiSalt`) | `tutorials/props/electrolyte/enrtl_mixed_nacl_ethanol_esteso`, `enrtl_multisalt_nacl_kcl` |
 | sour water, acid gas over an aqueous phase | Edwards-Pitzer: `tutorials/props/electrolyte/edwards02_table7_vle` | |
 
-Each Pitzer pair record has a temperature window; outside it EVERY route prints one advisory: the number is not quoted as measured.
+Outside a Pitzer pair record's temperature window EVERY route prints one advisory: not a measured number.
 
-On `PitzerHMW` the sulfate and bicarbonate ion pairs (`CaSO4aq`, ...) are NOT species: Theory Guide `sec:pitzer-set-complexes`.
+On `PitzerHMW` sulfate and bicarbonate ion pairs (`CaSO4aq`, ...) are NOT species and `SI_gypsum`, `SI_barite` use the set's constant: `sec:pitzer-set-complexes`.
 
 ## 2. A salt in a flowsheet: the thermo dictionary
 
-Verbatim from `tutorials/steady/evaporation/evaporator06_nacl_pitzer`, `constant/thermoPhysPropDict`:
+From `tutorials/steady/evaporation/evaporator06_nacl_pitzer`, `constant/thermoPhysPropDict`:
 ```
 recordType thermophysicalPropertySystem;  schemaVersion 1;
 components ( water NaCl );
@@ -74,7 +74,7 @@ aqueousProperties { activityCoefficients { model Davies; referenceBasis aqueousM
 - Heat of neutralisation: the reactive package's liquid H carries `dH_r = R T^2 dlnK/dT` (printed as `[reaction heats]`), so `T_out` rises; energy report column `aqueousReactions_kW`. Held to Parker 1965 (water, +0.94 %): `tutorials/steady/flowsheets/neutralisation01_hcl_naoh_heat`. LIMIT: the package is reactive only when a weak acid or base is listed (that case lists `aceticAcid` at zero flow).
 - The precipitation result is a CEILING (SI = 0, infinite time, no nucleation barrier), not a deposit forecast.
 - Scaling over a recovery range: `type scalingScan;` (same case); softener: `tutorials/props/electrolyte/softener_brackish`; RO scaling SI only: `scaling_ro_brackish`.
-- Weak and amphoteric families exist as records (acetic, formic, tartaric, citric, malic, lactic, carbonate, phosphate, borate, amines, laboratory buffers): `tutorials/props/electrolyte/citricAcid01_speciation`, `volatileAcids01_acetic_formic`, `goodsBuffers01_hepes_mes`, `aminoBuffers01_tris_glycine`, `borate01_felmyWeare`. The species names that exist are those in `data/standards/species/`; a name not there is refused.
+- Weak and amphoteric families exist as records (acetic, formic, tartaric, citric, malic, lactic, carbonate, phosphate, borate, amines, laboratory buffers): `tutorials/props/electrolyte/citricAcid01_speciation`, `volatileAcids01_acetic_formic`, `goodsBuffers01_hepes_mes`, `aminoBuffers01_tris_glycine`, `borate01_felmyWeare`. Species names are those in `data/standards/species/`; a name not there is refused.
 - Freezing-point depression: `type freezingPoint;` (`tutorials/props/electrolyte/fpd01_nacl_freezing`); the Pitzer fit to the student's own data: `electrolyteFit` (`tutorials/props/electrolyte/electrolyteFit01_nacl`).
 - A hand-written Ksp or species record in `data/standards/` is a curation act; in a case it goes under `constant/` and is announced as an overlay (`tutorials/props/electrolyte/overlay01_nacl_ksp`).
 

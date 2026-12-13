@@ -24,6 +24,11 @@ pair { cation Ba; anion SO4; }
 //  BaSO4(aq) of Monnin (1999), Eq. (15) -- chemistry/BaSO4aq-formation.dat.
 complexes ( BaSO4aq );
 
+//  The solid phase whose solubility constant was fitted WITH this set:
+//  on it SI_barite is judged on bariteMonnin1999 (components/barite.dat,
+//  log Ksp -10.005), not on the catalogue's -9.88.
+solidPhases ( bariteMonnin1999 );
+
 parameters
 {
     beta0 0.0;

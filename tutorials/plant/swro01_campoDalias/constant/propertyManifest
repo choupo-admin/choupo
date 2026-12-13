@@ -516,7 +516,7 @@ propertyManifest
         "components/anthophyllite.dat"  "89e06b33588416f86ca50dfdd0cc2724400faf478e4cb0a2f555568e87f1fef9";
         "components/artinite.dat"  "7081391146e189189caba17595c1a840396beea3dbdcefc7219186552a14e593";
         "components/asparticAcid.dat"  "f6ab6817018299a3b45ff12c4c935296116ceebf875d4a73509a5fa79c8bfdb0";
-        "components/barite.dat"  "eb8a41f42f6229b0a922a11526dcd3ab9d0fa1041bf8b56865245cd63644a8e2";
+        "components/barite.dat"  "0593f13b76d312889cb2da0fe8b76c3d77ee7c34832fc41f800efd5615e78866";
         "components/benzene.dat"  "4867cea9c30ce24e49103b01b75373a551f9161410b53b7a0bedd4947cfcd124";
         "components/benzoBThiophene.dat"  "34f57109b8db02f67b6aa22a6839775aeebcf62cbece0caa56d4ec432585fb42";
         "components/benzoicAcid.dat"  "fd11a1d9e1b10218fa43b5a1ec069f1b8b4505427267539cf9fe0572a23a1ffc";
@@ -652,7 +652,7 @@ propertyManifest
         "components/glycine.dat"  "091c99ecc2e8856abd945686fe3b5d92b4291a3317e7bd210c8deae6cf227446";
         "components/goergeyite.dat"  "eb61c0858ef2bdd43c9dfa43a0ad660f5ded5af4e7b1254a382130ef59dd173a";
         "components/graphite.dat"  "537e884478437411116aa259f26c9046b6922936c24a424a4c4e9c56ea13d44d";
-        "components/gypsum.dat"  "799ab85c25aef86c1c8b2d4221680c8e2ef5856278c92ac8df94689fdd9d4e4b";
+        "components/gypsum.dat"  "ce041e451f4d8394821912f9584d67cf197bd98d7e1da5a20efea68e17377811";
         "components/heavyWater.dat"  "a1fcffb5423e576c2ab4b2bafc16545ba9c116a3d336f5f4c5867bfc3624b8d2";
         "components/heptanal.dat"  "b8f64c173f278c6e7bb45d9c38cefeda1fa9317c7271bba47026b901f887de43";
         "components/hexafluorobenzene.dat"  "85da25abcfb1b12c7a2a0f6178b981f459ab0fd0352ad676990acb1044f2f22b";
@@ -938,14 +938,14 @@ propertyManifest
         "parameters/Pitzer/pairs/Ba-Cl.dat"  "3e05f2e2b96e2aad7ddb470c23e07bedd6020125d45038148ad60255966d7242";
         "parameters/Pitzer/pairs/Ba-I.dat"  "b527d133a479d63ee82d5f29be7606cfac9931f2de2188f3d9e035bee17e7669";
         "parameters/Pitzer/pairs/Ba-OH.dat"  "355dcaa559baff351c21ef06f89a8e3a1b88644c0bc9262a6aada4d9c283c8a8";
-        "parameters/Pitzer/pairs/Ba-SO4.dat"  "8346e6c7c5c1b6007cb52c8c6cf66f22bffc383a25d27a4d26a2d0ca71028f34";
+        "parameters/Pitzer/pairs/Ba-SO4.dat"  "5352ed7f0039eff2d3b8ce3e1bc34a211a8140dbe5109d618aeab20ac29daba8";
         "parameters/Pitzer/pairs/Ca-Br.dat"  "9d2e2460dddc8d240f4f97c955e116e9dfeafc572f575d4e451231cb56222b1c";
         "parameters/Pitzer/pairs/Ca-Cl.dat"  "1c3095c13c78eac63a9f3a6ca617f65c0fc202a3952a6976f0a86ea8b5e1cb7f";
         "parameters/Pitzer/pairs/Ca-HCO3.dat"  "033f614479b3e68ac58aa29c9fc4e0e2006f3641a3be5af310bd7de48b600d57";
         "parameters/Pitzer/pairs/Ca-HSO4.dat"  "d1bb85d9a9cc3af11b8caa856a19dbc63ec4d3985faed62773285983b9b01a3d";
         "parameters/Pitzer/pairs/Ca-I.dat"  "c7d545cae07732f55ed056d9d7b8f05590957498f8cf4256b645395a3f030d72";
         "parameters/Pitzer/pairs/Ca-OH.dat"  "3b6107fadd2f621c2fc3fbc10879ce72727a5c307293c372abb71dc3a8b83433";
-        "parameters/Pitzer/pairs/Ca-SO4.dat"  "27913fc816a5fc7e296f06ed2679826bdc67b495ba05955ff75d1a6c0e3a5168";
+        "parameters/Pitzer/pairs/Ca-SO4.dat"  "db0f9b0dd3c6157766e5c5ad99a71aa6f0dcec284cb947d7d207bfca384e1699";
         "parameters/Pitzer/pairs/CaBOH4-Cl.dat"  "888368c16edbd4c24f41008cb793e2ec8d6bf1e2b0ee70c0d5dd2e150c016e09";
         "parameters/Pitzer/pairs/Cd-NO2.dat"  "edcfa7ae7866d60e7d4d127e3b2eb1e80fc4651269e14e4fe036fc5823971c0c";
         "parameters/Pitzer/pairs/Cd-NO3.dat"  "b990462c021dea8233f2658cceef672f3e16804c3ac70e6e3fb9acea264b6286";

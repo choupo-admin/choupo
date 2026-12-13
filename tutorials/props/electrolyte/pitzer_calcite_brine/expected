@@ -4,7 +4,7 @@ diag    seawater_pitzer        I                0.721392605725   1e-4
 diag    seawater_pitzer        SI_anhydrite     -0.971459698852  abs:0.0001248
 diag    seawater_pitzer        SI_aragonite     0.62692023805    abs:5.407e-05
 diag    seawater_pitzer        SI_calcite       0.77092023805    abs:6.847e-05
-diag    seawater_pitzer        SI_gypsum        -0.687852833041  abs:9.643e-05
+diag    seawater_pitzer        SI_gypsum        -0.637252833041  abs:9.643e-05
 diag    seawater_pitzer        SI_halite        -2.48578585803   abs:0.0002489
 diag    seawater_pitzer        SI_sylvite       -3.51336474955   abs:0.000352
 diag    seawater_pitzer        aw               0.981303692211   1e-4
@@ -108,7 +108,5 @@ diag    seawater_davies        SI_thenardite    -4.15620448029   abs:0.0004156
 diag    seawater_davies        SI_trona         -8.28584872269   abs:0.0008286
 diag    seawater_davies        chargeImposed    0                1e-4
 diag    seawater_davies        chargeResidual   0.000482282527826 abs:4.823e-08
-diag    seawater_pitzer        SI_gypsumAppelo2015 -0.637252833041  abs:6.373e-05
 diag    seawater_pitzer        T_K              298.15           1e-4
-diag    seawater_davies        SI_gypsumAppelo2015 -0.554023215913  abs:5.54e-05
 diag    seawater_davies        T_K              298.15           1e-4

@@ -232,6 +232,14 @@ struct MineralEntry
     DatumMark   dHmark;                               // its provenance (ES-01)
     KTcorrection kt;                                  // analytic K(T) (optional)
     std::string source;
+    //  ONE SOLID, ONE SATURATION INDEX (C697).  A phase that declares
+    //  `sameSolidAs gypsum;` is another solubility constant of the SAME solid,
+    //  fitted with a named parameter set.  It is never a row of its own: when
+    //  the activity model's pair record names it (`solidPhases ( ... );`) its
+    //  constant becomes the constant of the solid it names, and `constantOf`
+    //  on that solid's entry records whose constant is in use.
+    std::string sameSolidAs;
+    std::string constantOf;
 };
 
 //  The resolved TRANSFER STOICHIOMETRY of one mineral (migration S2a, ruled
@@ -589,6 +597,16 @@ private:
     //  Pair records with no `complexes` declaration that a network complex
     //  meets (legacy copies): left active, announced.
     std::vector<std::string>        undeclaredPairs_;
+    //  Solids judged on the constant of the parameter set in use (solid,
+    //  the phase whose constant it is, log K at 25 C, the catalogue's own
+    //  log K it replaces, the pair record that names it, masters).
+    struct SetConstant
+    {
+        std::string solid, phase, pair;
+        double logK = 0.0, logKcatalogue = 0.0;
+        std::vector<std::string> masters;
+    };
+    std::vector<SetConstant>        setConstants_;
     bool                            restricted_ = false;   // D-R1 declared scope
     std::string                     restrictionReason_;    // the declared why
     mutable std::map<std::string, double> masterCharge_;  // ions.dat cache (lazy)

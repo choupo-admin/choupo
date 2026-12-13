@@ -245,6 +245,11 @@ public:
         bool hasRecord = false;
         bool declared  = false;
         std::vector<std::string> complexes;
+        //  The solid phases whose solubility constant was fitted WITH these
+        //  coefficients (record key `solidPhases`): a constant is valid only
+        //  with the activity coefficients it was regressed with, so on this
+        //  set the solid is judged on that constant and on no other.
+        std::vector<std::string> solidPhases;
     };
     virtual PairComplexes pairComplexes(const std::string& /*cation*/,
                                         const std::string& /*anion*/) const

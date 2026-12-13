@@ -1034,6 +1034,8 @@ AqueousActivity::PairComplexes PitzerHMW::pairComplexes(
     pc.hasRecord = true;
     pc.declared  = d->found("complexes");
     if (pc.declared) pc.complexes = d->lookupWordList("complexes");
+    if (d->found("solidPhases"))
+        pc.solidPhases = d->lookupWordList("solidPhases");
     return pc;
 }
 

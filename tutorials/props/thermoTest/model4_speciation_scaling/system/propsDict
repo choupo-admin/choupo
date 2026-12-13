@@ -27,22 +27,25 @@
   `activityModel` is declared explicitly (no silent default) -- with Davies the
   saturation indices at this I are quantitatively meaningless.
 
-  The brine is NaCl-dominated (3 mol/kg) with CaSO4 at 0.10 mol/kg, which is
-  ABOVE gypsum saturation: SI_gypsum = +0.39 (gypsum dissolves to about
-  0.06 mol/kg in 3 mol/kg NaCl at 25 C on this set).  Charge balances exactly
+  The brine is NaCl-dominated (3 mol/kg) with CaSO4 at 0.055 mol/kg, which is
+  just BELOW gypsum saturation: SI_gypsum = -0.03 (gypsum dissolves to about
+  0.057 mol/kg in 3 mol/kg NaCl at 25 C on this set).  Charge balances exactly
   (Na + 2 Ca = Cl + 2 SO4), so pH is pinned at 7.  The scan concentrates the
-  brine (evaporation; r = fraction of water removed): gypsum and anhydrite are
-  supersaturated from r = 0, glauberite follows at r ~ 0.26, halite only near
-  r ~ 0.50.  (Until C697 this case activated the ion-pairing database's
-  CaSO4aq beside the Pitzer coefficients, which counted the association twice
-  and printed SI_gypsum = -0.02 for the same brine.)
+  brine (evaporation; r = fraction of water removed) and the solids appear in
+  order: gypsum at r = 0.036, anhydrite at 0.24, glauberite at 0.42, halite
+  only at r = 0.50.  (Until C697 this case carried 0.10 mol/kg of CaSO4 and
+  activated the ion-pairing database's CaSO4aq beside the Pitzer
+  coefficients, which counted the association twice and printed SI_gypsum =
+  -0.02 for a brine that is in fact 0.39 above saturation; the brine was
+  lowered to 0.055 mol/kg so that the case still starts at saturation and
+  the scan still shows the crossing.)
 
-  WHICH GYPSUM ROW TO READ.  A solubility constant belongs to the parameter
-  set it was fitted with.  `SI_gypsum` uses log K = -4.55, the constant of an
-  ion-pairing database; the phase gypsumAppelo2015 (row `SI_gypsumAppelo2015`)
-  uses -4.6006, fitted with these
-  Ca-SO4 Pitzer coefficients (Appelo 2015, Table 2), and is 0.05 higher.  On
-  this model the second is the consistent one.
+  WHICH GYPSUM CONSTANT.  A solubility constant belongs to the parameter set
+  it was fitted with.  The run prints ONE row, `SI_gypsum`, and on this model
+  it is on log K = -4.6006, the constant fitted with these Ca-SO4 Pitzer
+  coefficients (Appelo 2015, Table 2; the Ca-SO4 pair record names the phase
+  in `solidPhases`), not on the -4.55 of the ion-pairing database, which is
+  what a Davies run of the same brine would use.  The run says which.
 \*---------------------------------------------------------------------------*/
 
 operations
@@ -51,7 +54,7 @@ operations
     {
         name        brine;
         type        speciate;            // MANDATORY at I ~ 3 mol/kg -- Davies is invalid above ~0.5 m
-        analyticalTotals      { Na 3.0 mol/kg; Cl 3.0 mol/kg; Ca 0.10 mol/kg; SO4 0.10 mol/kg; }
+        analyticalTotals      { Na 3.0 mol/kg; Cl 3.0 mol/kg; Ca 0.055 mol/kg; SO4 0.055 mol/kg; }
         pH          7.0;                    // charge already balances -> neutral
         output      { file speciation_brine.csv; }
     }
@@ -60,7 +63,7 @@ operations
     {
         name        concentrate;
         type        scalingScan;            // MANDATORY at high I (Davies dies above ~0.5 m)
-        analyticalTotals      { Na 3.0 mol/kg; Cl 3.0 mol/kg; Ca 0.10 mol/kg; SO4 0.10 mol/kg; }
+        analyticalTotals      { Na 3.0 mol/kg; Cl 3.0 mol/kg; Ca 0.055 mol/kg; SO4 0.055 mol/kg; }
         pH          7.0;
         recovery    { from 0; to 0.8; n 16; }
         output      { file scaling_scan.csv; }

@@ -15,21 +15,21 @@
 //      measurement of this plant's feed -- so that barite has a saturation index.
 componentMolarFlows
 {
-    water   518055.866 kmol/h;
-    Na      4934.42159 kmol/h;
-    K       98.9584851 kmol/h;
-    Mg      528.179601 kmol/h;
-    Ca      102.951061 kmol/h;
-    Sr      0.528380164 kmol/h;
-    Ba      0.000436440598 kmol/h;
-    Cl      5695.88754 kmol/h;
-    SO4     286.576795 kmol/h;
-    F       0.745996947 kmol/h;
-    NO3     0.152382104 kmol/h;
-    HCO3    26.7595273 kmol/h;
-    H3BO3   4.63194802 kmol/h;
-    H4SiO4  0.0471754544 kmol/h;
-    NaOH    1.13360707 kmol/h;
+    water   518054.769 kmol/h;
+    Na      4934.41115 kmol/h;
+    K       98.9582756 kmol/h;
+    Mg      528.178483 kmol/h;
+    Ca      102.950843 kmol/h;
+    Sr      0.528379046 kmol/h;
+    Ba      0.000436439674 kmol/h;
+    Cl      5695.87548 kmol/h;
+    SO4     286.576188 kmol/h;
+    F       0.745995368 kmol/h;
+    NO3     0.152381782 kmol/h;
+    HCO3    26.7594706 kmol/h;
+    H3BO3   4.63193821 kmol/h;
+    H4SiO4  0.0471753545 kmol/h;
+    NaOH    1.13360467 kmol/h;
 }
 T               298.15 K;
 P               1.0000 bar;

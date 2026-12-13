@@ -366,6 +366,14 @@ inline DictPtr bridgePitzerPair(const DictPtr& r)
         for (const auto& c : r->lookupWordList("complexes")) os << c << " ";
         os << "); ";
     }
+    //  C697: the solid phases whose solubility constant was fitted with
+    //  these coefficients (top level, beside `complexes`).
+    if (r->found("solidPhases"))
+    {
+        os << "solidPhases ( ";
+        for (const auto& c : r->lookupWordList("solidPhases")) os << c << " ";
+        os << "); ";
+    }
     appendDeclaredTemperatureSpan(os, r);
     return Dictionary::fromString(os.str());
 }

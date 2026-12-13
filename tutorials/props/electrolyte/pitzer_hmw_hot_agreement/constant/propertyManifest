@@ -21,7 +21,7 @@ propertyManifest
     sealed             true;
     sealSchema         computational;
     catalogueRelease   Choupo-2608;
-    importedAt         "2026-12-12";
+    importedAt         "2026-12-13";
     importerVersion    "3";
     records
     {
@@ -271,10 +271,10 @@ propertyManifest
         "parameters/Pitzer/pairs/Ba-SO4.dat"
         {
             type          imported;
-            sha256        "b2ab7053a9604b91587166ac42de8bd61b55b6065e64c5555951fa7e96b49541";
-            computationalSha256 "8346e6c7c5c1b6007cb52c8c6cf66f22bffc383a25d27a4d26a2d0ca71028f34";
+            sha256        "13ca43991ae016baf0a20302fe0c0764e7f04766f3c9a86847acaaaa71ff4e96";
+            computationalSha256 "5352ed7f0039eff2d3b8ce3e1bc34a211a8140dbe5109d618aeab20ac29daba8";
             origin        "data/standards/parameters/Pitzer/pairs/Ba-SO4.dat";
-            originSha256  "b7d80fdac0e6bda7020bba2a6c02fda1718f1ded70b2a7b81f44506f338fff11";
+            originSha256  "c36cc5cc8cbc96200558394076694fd5adc554a541af83e366eb4b5040c5c09d";
             release       Choupo-2608;
         }
         "parameters/Pitzer/pairs/Ca-Br.dat"
@@ -334,10 +334,10 @@ propertyManifest
         "parameters/Pitzer/pairs/Ca-SO4.dat"
         {
             type          imported;
-            sha256        "eb7abce3c39c860eda71112fbee54d497d73f85f7908751a4675b0804cb7c806";
-            computationalSha256 "27913fc816a5fc7e296f06ed2679826bdc67b495ba05955ff75d1a6c0e3a5168";
+            sha256        "b2788aa3ff01412c1a096cefc7cdfeecfbb3728a720e261946ebd0ba5b892e6a";
+            computationalSha256 "db0f9b0dd3c6157766e5c5ad99a71aa6f0dcec284cb947d7d207bfca384e1699";
             origin        "data/standards/parameters/Pitzer/pairs/Ca-SO4.dat";
-            originSha256  "8f6bc1ea18afb55e584903ad1c252eece0783aa38086a8da3d73e965b239b410";
+            originSha256  "3b3993514bc0239213e9f41251e8c2054c716741feb5e2e74825c8dbc3747559";
             release       Choupo-2608;
         }
         "parameters/Pitzer/pairs/CaBOH4-Cl.dat"

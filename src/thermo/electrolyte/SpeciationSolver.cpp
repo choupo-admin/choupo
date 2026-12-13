@@ -656,6 +656,8 @@ SpeciationSolver::SpeciationSolver(const std::string& activityModel)
                         if (m.hasDH) m.dH = eq->lookupScalar("dH");
                         m.kt      = readKT(eq);
                         m.source  = eq->lookupWordOrDefault("source", "undeclared");
+                        m.sameSolidAs =
+                            ph->lookupWordOrDefault("sameSolidAs", "");
                         refuseUnlessChargeBalanced(
                             "speciation: mineral dissolution",
                             m.mineral, m.masters, 0.0, reactions_);
@@ -663,6 +665,51 @@ SpeciationSolver::SpeciationSolver(const std::string& activityModel)
                     }
                 }
             }
+        }
+        //  ONE SOLID, ONE CONSTANT PER RUN (C697).  A phase declaring
+        //  `sameSolidAs <solid>;` is a second solubility constant of the same
+        //  solid, valid only with the parameter set it was fitted with.  The
+        //  set says which it owns: the pair record of the phase's two ions
+        //  names it in `solidPhases ( ... );`.  Named -> the solid takes that
+        //  constant (K, dH, K(T), source); not named (Davies has no pair
+        //  records) -> the solid keeps the catalogue's.  Either way the run
+        //  prints ONE saturation index for the solid, under the solid's name.
+        for (const auto& v : minerals_)
+        {
+            if (v.sameSolidAs.empty() || v.masters.size() != 2) continue;
+            const std::string& a = v.masters[0].first;
+            const std::string& b = v.masters[1].first;
+            std::string pair;
+            for (int pass = 0; pass < 2 && pair.empty(); ++pass)
+            {
+                const auto pc = pass == 0 ? activity_->pairComplexes(a, b)
+                                          : activity_->pairComplexes(b, a);
+                if (std::find(pc.solidPhases.begin(), pc.solidPhases.end(),
+                              v.mineral) != pc.solidPhases.end())
+                    pair = pass == 0 ? a + "-" + b : b + "-" + a;
+            }
+            if (pair.empty()) continue;
+            MineralEntry* base = nullptr;
+            for (auto& m : minerals_)
+                if (m.mineral == v.sameSolidAs) { base = &m; break; }
+            if (!base)
+                throw std::runtime_error("speciation: solid phase '" + v.mineral
+                    + "' declares sameSolidAs " + v.sameSolidAs
+                    + " but no solid phase of that name is in the catalogue.");
+            if (base->masters != v.masters || base->nuWater != v.nuWater)
+                throw std::runtime_error("speciation: solid phase '" + v.mineral
+                    + "' declares sameSolidAs " + v.sameSolidAs
+                    + " but its dissolution reaction differs -- it is not"
+                      " the same solid.");
+            SetConstant sc;
+            sc.solid = base->mineral;  sc.phase = v.mineral;  sc.pair = pair;
+            sc.logK = v.logK25;        sc.logKcatalogue = base->logK25;
+            sc.masters = { a, b };
+            setConstants_.push_back(std::move(sc));
+            base->logK25 = v.logK25;   base->hasDH  = v.hasDH;
+            base->dH     = v.dH;       base->dHmark = v.dHmark;
+            base->kt     = v.kt;       base->source = v.source;
+            base->constantOf = v.mineral;
         }
         if (caseLocal && thermoAnnounce())
             std::cerr << "[overlay] minerals: case-local " << cl.string()
@@ -1265,6 +1312,21 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
                          " in the " << activityName_ << " pair coefficients"
                          " (the pair record names the complexes its fit"
                          " assumed): " << off << "\n";
+        for (const auto& sc : setConstants_)
+        {
+            bool here = true;
+            for (const auto& m : sc.masters)
+                if (masterIndex(m) < 0) { here = false; break; }
+            if (!here) continue;
+            std::ostringstream os;
+            os << std::fixed << std::setprecision(4)
+               << "  [chemistry] SI_" << sc.solid << " is on the constant"
+                  " fitted with the " << activityName_ << " " << sc.pair
+               << " coefficients: log K(25 C) " << sc.logK << " (phase "
+               << sc.phase << "), not the catalogue's " << sc.logKcatalogue
+               << " (the pair record names the solid phases of its set).\n";
+            std::cout << os.str();
+        }
         for (const auto& p : undeclaredPairs_)
             std::cout << "  [chemistry] pair record " << p << " declares no"
                          " `complexes ( ... );` -- the network's complexes of"
@@ -2779,6 +2841,7 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
     // -- saturation indices: every mineral whose ions are all in the table ------
     for (const auto& m : minerals_)
     {
+        if (!m.sameSolidAs.empty()) continue;   // a constant, not a solid
         double logIAP = m.nuWater * std::log10(out.aw);
         bool ok = true;
         for (const auto& [ion, nu] : m.masters)

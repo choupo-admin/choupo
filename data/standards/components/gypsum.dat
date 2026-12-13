@@ -25,6 +25,7 @@ solidPhases
     // coefficients, which are not the ones this catalogue carries.
     gypsumAppelo2015
     {
+        sameSolidAs gypsum;
         dissolutionReaction { masters ( { ion Ca; nu 1; } { ion SO4; nu 1; } ); nuWater 2; }
         equilibrium { logK25 -4.6006; dH -1520; analytic ( 82.381 0 -3804.5 -29.9952 ); source "Appelo, Appl. Geochem. 55 (2015) 62-71, Table 2 (Pitzer database; fitted to Block & Waters 1968, Marshall & Slusher 1966 and others listed there)"; }
     }
