@@ -1,10 +1,10 @@
 # Reference KPIs (golden master, auto-recorded by runTests --record).
 # kind   name      key         expected        reltol
 diag    acidulation_pitzer     I                2.09484302935    1e-4
-diag    acidulation_pitzer     SI_anhydrite     1.18042656824    abs:0.0001075
-diag    acidulation_pitzer     SI_arcanite      -2.48956714949   abs:0.0002803
-diag    acidulation_pitzer     SI_gypsum        1.51813046651    abs:0.0001364
-diag    acidulation_pitzer     SI_sylvite       -3.40104091704   abs:0.0003524
+diag    acidulation_pitzer     SI_anhydrite     1.18042656824    abs:0.000118
+diag    acidulation_pitzer     SI_arcanite      -2.48956714949   abs:0.000249
+diag    acidulation_pitzer     SI_gypsum        1.51813046651    abs:0.0001518
+diag    acidulation_pitzer     SI_sylvite       -3.40104091704   abs:0.0003401
 diag    acidulation_pitzer     aw               0.986738217237   1e-4
 diag    acidulation_pitzer     gamma_Ca         0.0622351157118  1e-4
 diag    acidulation_pitzer     gamma_H2Tart     1                1e-4
@@ -35,8 +35,8 @@ diag    acidulation_davies     m_SO4            0.123683357272   1e-4
 diag    acidulation_davies     m_Tart           0.000945861993947 1e-4
 diag    acidulation_davies     pH               2.5182439402     1e-4
 diag    gypsum_ceiling         I                0.211379358548   1e-4
-diag    gypsum_ceiling         SI_anhydrite     -0.344220322732  abs:2.948e-05
-diag    gypsum_ceiling         SI_arcanite      -2.90793447542   abs:0.0002994
+diag    gypsum_ceiling         SI_anhydrite     -0.344220322732  abs:3.442e-05
+diag    gypsum_ceiling         SI_arcanite      -2.90793447542   abs:0.0002908
 diag    gypsum_ceiling         SI_gypsum        4.01030320063e-10 abs:1e-09
 diag    gypsum_ceiling         SI_sylvite       -3.18901810868   abs:0.000322
 diag    gypsum_ceiling         aw               0.994168873284   1e-4
@@ -66,10 +66,10 @@ diag    pKa2_pitzer            m_H2Tart         0.000106308735628 1e-4
 diag    pKa2_pitzer            m_HTart          0.0054280589389  1e-4
 diag    pKa2_pitzer            m_Tart           0.0944656323255  1e-4
 diag    pKa2_pitzer            pH               4.366            1e-4
-diag    acidulation_pitzer     SI_goergeyite    9.87426764085    abs:0.0009042
-diag    acidulation_pitzer     SI_misenite      -24.2953836846   abs:0.002617
+diag    acidulation_pitzer     SI_goergeyite    9.87426764085    abs:0.0009874
+diag    acidulation_pitzer     SI_misenite      -24.2953836846   abs:0.00243
 diag    acidulation_pitzer     SI_portlandite   -19.8794311713   abs:0.001978
-diag    acidulation_pitzer     SI_syngenite     -0.912238632111  abs:0.0001329
+diag    acidulation_pitzer     SI_syngenite     -0.912238632111  abs:9.122e-05
 diag    acidulation_pitzer     chargeImposed    1                1e-4
 diag    acidulation_pitzer     chargeResidual   6.54305680192e-17 abs:1e-12
 diag    acidulation_davies     SI_goergeyite    12.210820245     abs:0.001221
@@ -78,10 +78,10 @@ diag    acidulation_davies     SI_portlandite   -19.033204935    abs:0.001903
 diag    acidulation_davies     SI_syngenite     -0.278508150891  abs:2.785e-05
 diag    acidulation_davies     chargeImposed    1                1e-4
 diag    acidulation_davies     chargeResidual   -4.30980449582e-17 abs:1e-12
-diag    gypsum_ceiling         SI_goergeyite    1.83592407249    abs:0.0002003
-diag    gypsum_ceiling         SI_misenite      -27.6565215687   abs:0.00281
+diag    gypsum_ceiling         SI_goergeyite    1.83592407249    abs:0.0001836
+diag    gypsum_ceiling         SI_misenite      -27.6565215687   abs:0.002766
 diag    gypsum_ceiling         SI_portlandite   -20.8350054439   abs:0.002075
-diag    gypsum_ceiling         SI_syngenite     -2.85199463659   abs:0.0002887
+diag    gypsum_ceiling         SI_syngenite     -2.85199463659   abs:0.0002852
 diag    gypsum_ceiling         chargeImposed    1                1e-4
 diag    gypsum_ceiling         chargeResidual   2.24596946301e-18 abs:1e-12
 diag    pKa2_davies            chargeImposed    0                1e-4

@@ -1029,7 +1029,9 @@ AqueousActivity::PairComplexes PitzerHMW::pairComplexes(
     const std::string& cation, const std::string& anion) const
 {
     PairComplexes pc;
-    DictPtr d = findPitzerPair(cation, anion);
+    //  A declaration is read, no coefficient is used: not "in play", so the
+    //  record's provenance is not announced for ions the system may lack.
+    DictPtr d = findPitzerPair(cation, anion, /*inPlay=*/false);
     if (!d) return pc;
     pc.hasRecord = true;
     pc.declared  = d->found("complexes");

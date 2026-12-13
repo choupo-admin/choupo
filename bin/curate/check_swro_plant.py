@@ -578,8 +578,10 @@ def arm_f(res):
                 fails.append("(f) %s: %d elements per vessel, the PDF's '7M' is 7" % (u, v0["elementsPerVessel"]))
     shaft = sum(K[u]["W_shaft_kW"] for u in ("IntakePump", "HPpump", "Booster", "Pass2Pump"))
     spec = shaft / (S["perm2"]["F_mass"] / K["RO2a"]["rho_feed"] * 3600.0)
-    if abs(spec - 2.65) > 0.01:      # 2.646 on the ion basis (C661: the package's osmotic pressure, HP pump eta 0.85); 2.80 lumped
-        fails.append("(f) the plant's specific shaft energy is %.4f kWh/m3, the case's 2.65" % spec)
+    #  2.663 on the ion basis since C697 (the sulfate ion pairs no longer counted twice:
+    #  first-pass pressure 56.14 -> 56.56 bar); 2.646 under C661; 2.80 lumped.
+    if abs(spec - 2.663) > 0.01:
+        fails.append("(f) the plant's specific shaft energy is %.4f kWh/m3, the case's 2.663" % spec)
     return spec
 
 

@@ -11,7 +11,7 @@ diag    reduction_nacl         m_Na             1                1e-4
 diag    reduction_nacl         pH               7                1e-4
 diag    seawater               I                0.720461078277   1e-4
 diag    seawater               SI_anhydrite     -0.969381605879  abs:9.707e-05
-diag    seawater               SI_gypsum        -0.636446884688  abs:6.87e-05
+diag    seawater               SI_gypsum        -0.636446884688  abs:6.364e-05
 diag    seawater               SI_halite        -2.48552112819   abs:0.0002486
 diag    seawater               SI_sylvite       -3.51313416527   abs:0.0003513
 diag    seawater               aw               0.981335162823   1e-4
