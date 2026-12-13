@@ -77,7 +77,7 @@ tutorials/ctrl/ctrl21_tank_level_control	4
 tutorials/ctrl/ctrl22_reactor_level_and_temperature	1
 tutorials/plant/acetonePlant	8
 tutorials/plant/ammonia02_full_plant	7
-tutorials/plant/swro01_campoDalias	23
+tutorials/plant/swro01_campoDalias	6
 tutorials/props/adsorption/isotherm01_eval_13x_co2	1
 tutorials/props/curation/curate01_water_evidence_partition	1
 tutorials/props/electrolyte/pitzer02_nacl_package	1
@@ -154,7 +154,6 @@ tutorials/steady/electrodialysis/ed03_stack_record	9
 tutorials/steady/electrodialysis/ed04_limiting_current_multiionic	2
 tutorials/steady/electrodialysis/ed05_industrial_stack	7
 tutorials/steady/electrodialysis/ed06_stages_in_series	10
-tutorials/steady/electrodialysis/ed07_feed_and_bleed	10
 tutorials/steady/electrodialysis/ed08_wine_kht_model_solution	13
 tutorials/steady/electrodialysis/ed09_wine_multiionic	12
 tutorials/steady/electrodialysis/ed10_passthrough_benzene	1

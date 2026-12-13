@@ -4222,20 +4222,20 @@ Compositions are the component flows in kmol/h exactly as letdown01's converged 
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{diag}{purge}{Cp\_ig}{28.9460956755}
-\goldrow{diag}{purge}{H\_R}{-145.398475586}
-\goldrow{diag}{purge}{H\_ig}{-2484.38706895}
-\goldrow{diag}{purge}{H\_real}{-2629.78554454}
+\goldrow{diag}{purge}{Cp\_ig}{28.9460811732}
+\goldrow{diag}{purge}{H\_R}{-145.38854555}
+\goldrow{diag}{purge}{H\_ig}{-2484.27233852}
+\goldrow{diag}{purge}{H\_real}{-2629.66088407}
 \goldrow{diag}{purge}{P}{14000000}
-\goldrow{diag}{purge}{S\_R}{-1.03161919482}
-\goldrow{diag}{purge}{S\_ig}{103.922301759}
-\goldrow{diag}{purge}{S\_real}{102.890682564}
+\goldrow{diag}{purge}{S\_R}{-1.0315934295}
+\goldrow{diag}{purge}{S\_ig}{103.921922823}
+\goldrow{diag}{purge}{S\_real}{102.890329394}
 \goldrow{diag}{purge}{T}{253.15}
-\goldrow{diag}{purge}{Z}{1.06685523652}
-\goldrow{diag}{purge}{gamma}{1.40299585568}
-\goldrow{diag}{purge}{v\_molar}{0.000160394537776}
-\goldrow{diag}{liquidLP}{Cp\_ig}{34.2971995115}
-\goldrow{diag}{liquidLP}{H\_R}{-2107.87749369}
+\goldrow{diag}{purge}{Z}{1.06685658189}
+\goldrow{diag}{purge}{gamma}{1.40299613895}
+\goldrow{diag}{purge}{v\_molar}{0.000160394740043}
+\goldrow{diag}{liquidLP}{Cp\_ig}{34.2971994804}
+\goldrow{diag}{liquidLP}{H\_R}{-2107.87750973}
 \goldmore{13}
 \end{tutgolden}
 
@@ -5056,26 +5056,29 @@ envelope phaseEnvelope of the equimolar feed (single-liquid bubble and dew curve
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
   \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{envelope}\\[-1pt]{\tiny phaseEnvelope}};
   \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{dew5and10}\\[-1pt]{\tiny phaseEnvelope}};
-  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{bubble50and60}\\[-1pt]{\tiny phaseEnvelope}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{dew20and40}\\[-1pt]{\tiny phaseEnvelope}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{bubble2and30}\\[-1pt]{\tiny phaseEnvelope}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{bubble50and60}\\[-1pt]{\tiny phaseEnvelope}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{retrograde92}\\[-1pt]{\tiny phaseEnvelope}};
 \end{tikzpicture}
 \end{tutscheme}
-\tutwhat{P-T phase envelope of a lean natural gas on one Peng-Robinson cubic for both phases: dew and bubble points with the incipient phase iterated, held to an independent calculation}
+\tutwhat{P-T phase envelope of a lean natural gas on one Peng-Robinson cubic for both phases: traced as one line through its critical point, with the cricondenbar and the cricondentherm, held to an independent calculation}
 \begin{tutgolden}
 \goldrow{diag}{envelope}{bubble\_first\_K}{113.782006175}
-\goldrow{diag}{envelope}{bubble\_last\_K}{214.567714564}
-\goldrow{diag}{envelope}{bubble\_points}{60}
-\goldrow{diag}{envelope}{dew\_first\_K}{208.560808171}
+\goldrow{diag}{envelope}{bubble\_last\_K}{214.567714584}
+\goldrow{diag}{envelope}{bubble\_points}{106}
+\goldrow{diag}{envelope}{dew\_first\_K}{208.560808188}
 \goldrow{diag}{envelope}{dew\_last\_K}{279.601396062}
-\goldrow{diag}{envelope}{dew\_points}{60}
-\goldrow{diag}{dew5and10}{bubble\_points}{2}
-\goldrow{diag}{dew5and10}{dew\_first\_K}{235.817660513}
-\goldrow{diag}{dew5and10}{dew\_last\_K}{249.472256813}
-\goldrow{diag}{dew5and10}{dew\_points}{2}
+\goldrow{diag}{envelope}{dew\_points}{45}
+\goldrow{diag}{dew5and10}{bubble\_points}{78}
+\goldrow{diag}{dew5and10}{dew\_first\_K}{235.817660658}
+\goldrow{diag}{dew5and10}{dew\_last\_K}{249.472257006}
+\goldrow{diag}{dew5and10}{dew\_points}{34}
 \goldrow{diag}{bubble50and60}{bubble\_first\_K}{205.652363943}
-\goldrow{diag}{bubble50and60}{bubble\_last\_K}{214.567714583}
-\goldrow{diag}{bubble50and60}{bubble\_points}{2}
-\goldrow{diag}{bubble50and60}{dew\_points}{0}
-\goldmore{2}
+\goldrow{diag}{bubble50and60}{bubble\_last\_K}{214.567714584}
+\goldrow{diag}{bubble50and60}{bubble\_points}{25}
+\goldrow{diag}{bubble50and60}{dew\_points}{19}
+\goldmore{70}
 \end{tutgolden}
 
 \clearpage
@@ -6002,20 +6005,20 @@ WHAT IS COMPUTED. propertyPoint's base set: Z on the SRK vapour root, and gamma 
 \tutreadme{What the run gives the relief equation is Z (SRK vapour root, kij = 0, announced) and k = Cp/Cv (the ideal-gas ratio). The sizing itself is the EduTool's arithmetic: $\ast$Designing for overpressure$\ast$ (DEV.md 4c C61), where the 50 bar loop turns out to need a relief valve about four and a half times larger than the 150 bar one in the sizing arithmetic, on the same declared blocked-outlet flow hypothesis --- not a comparison of two real relief systems.}
 \tutreadme{Nothing here is a design pressure or a relief load for a real loop.}
 \begin{tutgolden}
-\goldrow{diag}{loop150}{Cp\_ig}{29.9490408447}
-\goldrow{diag}{loop150}{H\_R}{256.195849673}
-\goldrow{diag}{loop150}{H\_ig}{9648.19388128}
-\goldrow{diag}{loop150}{H\_real}{9904.38973095}
-\goldrow{diag}{loop150}{P}{18212635.5767}
-\goldrow{diag}{loop150}{S\_R}{-0.125628673981}
-\goldrow{diag}{loop150}{S\_ig}{129.838207825}
-\goldrow{diag}{loop150}{S\_real}{129.712579151}
+\goldrow{diag}{loop150}{Cp\_ig}{29.9490388323}
+\goldrow{diag}{loop150}{H\_R}{256.195949813}
+\goldrow{diag}{loop150}{H\_ig}{9648.19854841}
+\goldrow{diag}{loop150}{H\_real}{9904.39449823}
+\goldrow{diag}{loop150}{P}{18212636.5447}
+\goldrow{diag}{loop150}{S\_R}{-0.125628550568}
+\goldrow{diag}{loop150}{S\_ig}{129.838190028}
+\goldrow{diag}{loop150}{S\_real}{129.712561478}
 \goldrow{diag}{loop150}{T}{653.15}
-\goldrow{diag}{loop150}{Z}{1.06276955538}
-\goldrow{diag}{loop150}{gamma}{1.38431359885}
-\goldrow{diag}{loop150}{v\_molar}{0.000316893567294}
-\goldrow{diag}{loop50}{Cp\_ig}{30.1586032444}
-\goldrow{diag}{loop50}{H\_R}{63.9594872595}
+\goldrow{diag}{loop150}{Z}{1.06276955851}
+\goldrow{diag}{loop150}{gamma}{1.3843136346}
+\goldrow{diag}{loop150}{v\_molar}{0.000316893551385}
+\goldrow{diag}{loop50}{Cp\_ig}{30.1585120692}
+\goldrow{diag}{loop50}{H\_R}{63.961971611}
 \goldmore{10}
 \end{tutgolden}
 

@@ -133,29 +133,41 @@ std::vector<Publication> publicationsOfRun(const SimulationResult& r)
         if (pr != r.profiles.end() && !pr->second.columns.empty())
         {
             const UnitProfile& up = pr->second;
-            PublishedTable t;
-            t.name = "profile";
-            t.description = "the unit's own profile along " + up.xAxis + ", one row per point";
-            std::vector<const std::vector<scalar>*> cols;
-            //  the x axis first, then the other columns in the map's order
-            if (up.columns.count(up.xAxis))
+            auto tableOf = [](const std::string& tname, const std::string& desc,
+                              const std::string& xAxis,
+                              const std::map<std::string, std::vector<scalar>>& columns)
             {
-                t.columns.push_back({ up.xAxis, profileColumnUnit(up.xAxis) });
-                cols.push_back(&up.columns.at(up.xAxis));
-            }
-            for (const auto& [cn, cv] : up.columns)
-            {
-                if (cn == up.xAxis) continue;
-                t.columns.push_back({ cn, profileColumnUnit(cn) });
-                cols.push_back(&cv);
-            }
-            const std::size_t nrows = cols.empty() ? 0 : cols.front()->size();
-            for (std::size_t i = 0; i < nrows; ++i)
-            {
-                std::vector<scalar> row;
-                for (const auto* c : cols) row.push_back(i < c->size() ? (*c)[i] : 0.0);
-                t.rows.push_back(std::move(row));
-            }
+                PublishedTable t;
+                t.name = tname;
+                t.description = desc;
+                std::vector<const std::vector<scalar>*> cols;
+                //  the x axis first, then the other columns in the map's order
+                if (columns.count(xAxis))
+                {
+                    t.columns.push_back({ xAxis, profileColumnUnit(xAxis) });
+                    cols.push_back(&columns.at(xAxis));
+                }
+                for (const auto& [cn, cv] : columns)
+                {
+                    if (cn == xAxis) continue;
+                    t.columns.push_back({ cn, profileColumnUnit(cn) });
+                    cols.push_back(&cv);
+                }
+                const std::size_t nrows = cols.empty() ? 0 : cols.front()->size();
+                for (std::size_t i = 0; i < nrows; ++i)
+                {
+                    std::vector<scalar> row;
+                    for (const auto* c : cols) row.push_back(i < c->size() ? (*c)[i] : 0.0);
+                    t.rows.push_back(std::move(row));
+                }
+                return t;
+            };
+            PublishedTable t = tableOf("profile",
+                "the unit's own profile along " + up.xAxis + ", one row per point",
+                up.xAxis, up.columns);
+            for (const auto& st : up.sideTables)
+                pub.tables.push_back(tableOf(st.name, "the unit's " + st.name
+                    + " table along " + st.xAxis + ", one row per point", st.xAxis, st.columns));
             pub.tables.push_back(std::move(t));
             //  where the unit marks a position on its axis (the feed stage)
             for (const auto& m : up.markers)

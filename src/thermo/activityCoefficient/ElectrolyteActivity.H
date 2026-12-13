@@ -105,6 +105,10 @@ struct ElectrolyteAssembly
     // kernel.  ccAvail false -> the constant cpAqSum is the (announced) fallback.
     bool             ccAvail = false;
     scalar           ccNodes[5] = {0, 0, 0, 0, 0};
+    // C661 A1: Sum nu*sAq [J/(mol K) salt]; hasAqEntropy false when an ion
+    // lacks sAq (the door then refuses the liquid's entropy, R1).
+    bool             hasAqEntropy = false;
+    scalar           sAqSum = 0.0;
     // C377 (b): the OlssonNaOH route -- the Olsson-Jernqvist-Aly correlations
     // above the handover molality, the Na-OH Pitzer pair (`pitzer`, loaded
     // too) below it.  Only for NaOH in water; the builder refuses the rest.
@@ -169,6 +173,17 @@ public:
     std::string lphiSource() const override
     { return isOlsson_ ? std::string("Olsson-Jernqvist-Aly 1997") : std::string("Parker"); }
 
+    // C661 A1 -- the entropy partner (ElectrolyteModel.H states the contract).
+    bool hasLnGammaAccessor() const override { return !isOlsson_; }
+    void saltStoichiometry(scalar& nu_c, scalar& nu_a,
+                           scalar& z_c, scalar& z_a) const override
+    {
+        if (isENRTL_) { nu_c = enrtl_.nu_c; nu_a = enrtl_.nu_a; z_c = enrtl_.z_c; z_a = enrtl_.z_a; }
+        else          { nu_c = salt_.nu_c;  nu_a = salt_.nu_a;  z_c = salt_.z_c;  z_a = salt_.z_a; }
+    }
+    bool hasAqueousEntropy() const override { return hasAqRef_ && hasAqEntropy_; }
+    scalar standardSaltEntropy(scalar T) const override;   // .cpp
+
     // h_ions_aq(T) + L_phi(m,T) [J/mol salt] -- the salt's enthalpy on the
     // aqueous infinite-dilution reference (elements datum; the H+(aq)=0
     // convention cancels for a neutral salt).  Slice 4 consumer:
@@ -223,6 +238,8 @@ private:
     scalar      hfAqSum_ = 0.0;             // Sum nu*hfAq   [J/mol salt]
     scalar      cpAqSum_ = 0.0;             // Sum nu*cpAq   [J/(mol K) salt]
     bool        ccAvail_ = false;           // Criss-Cobble nodes preloaded?
+    bool        hasAqEntropy_ = false;      // both ions carry sAq (C661 A1)
+    scalar      sAqSum_ = 0.0;              // Sum nu*sAq    [J/(mol K) salt]
     scalar      ccNodes_[5] = {0, 0, 0, 0, 0};
 
     // The salt's AVERAGE heat capacity over [298.15, T]: Criss-Cobble node

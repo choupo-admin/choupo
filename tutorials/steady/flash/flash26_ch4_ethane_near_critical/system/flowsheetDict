@@ -1,0 +1,75 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  flash26_ch4_ethane_near_critical -- A SMALL STEP IS NOT A SOLUTION
+  ====================================================================
+  What this case witnesses, in plain words.  A flash is solved by repeating
+  one move: price the K-values at the current liquid and vapour, split the
+  feed with them (Rachford-Rice), look at the new liquid and vapour, repeat.
+  Far from a critical point each pass removes most of the error, so "the
+  compositions stopped moving" and "the equations are satisfied" are the
+  same thing.  Close to a critical point they are not: the two phases are
+  nearly the same fluid, each pass removes only a few per cent of the error,
+  and the compositions move by less than any reasonable tolerance while the
+  answer is still far away.  A solver that stops on the size of its own step
+  then prints "converged" on a state where liquid and vapour do NOT have
+  equal fugacities.
+
+  Until 2026-12-12 Choupo's flash did exactly that on these two feeds
+  (methane + ethane, Peng-Robinson, kij = 0; C669):
+
+      unit   T / K   P / bar   z_CH4    V/F published    V/F at equal fugacity
+      A      295     53        0.15     0.730568         0.794659
+      B      245     65        0.65     0.505909         0.521885
+
+  with max_i |ln f_i^L - ln f_i^V| = 7.3e-3 and 4.9e-3 at the state it
+  published, after 6 "converged" passes.  The verdict is now the equation
+  itself: the flash is converged when max_i |ln f_i^L - ln f_i^V| is below
+  `fugacityTol` (1e-8) at the state it publishes; the small step only asks
+  the question, and when the answer is no the loop is finished by Newton on
+  ln K (Theory Guide, sec:flash-equilibrium-residual).  The log of each unit
+  prints the residual and says "the small step was NOT the solution".
+
+  INDEPENDENT CHECK (not the engine's code): a Peng-Robinson flash written
+  separately, on the critical temperature, critical pressure and acentric
+  factor of the two component records, substitution carried to 1e-13:
+  V/F = 0.79465861 (A) and 0.52188543 (B).
+  They are the two `anchor` rows of `expected`: compared on every run, never
+  refreshed by `--record`.
+
+  The golden rows of this case fail on the old stop (checked 2026-12-12 by
+  building the flash with the step test restored: it prints the "published"
+  column of the table above).
+
+  The mixture is the predictive Peng-Robinson one (kij = 0, announced by the
+  run): this case tests the SOLVER against its own equations, not the model
+  against a measurement.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        A;
+        type        isothermalFlash;
+        model       rachfordRice;
+        in          feedA;
+        outputs     ( liquidA  vapourA );
+
+        operation   { T 295.0 K;  P 53.0 bar; }
+    }
+    {
+        name        B;
+        type        isothermalFlash;
+        model       rachfordRice;
+        in          feedB;
+        outputs     ( liquidB  vapourB );
+
+        operation   { T 245.0 K;  P 65.0 bar; }
+    }
+);

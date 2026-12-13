@@ -1,0 +1,20 @@
+unit,type,S_in_W_per_K,S_out_W_per_K,sum_Q_over_T_W_per_K,S_gen_W_per_K,tolerance_W_per_K,Q_heat_kW,T_heat_received_K,T_heat_rejected_K,S_gen_without_implied_heat_W_per_K,outcome,reason,detail,heat_basis
+IntakeChamber,mixer,,,,,,,,,,NOT_JUDGED,NO_ELEMENTS_DATUM_ENTHALPY,a species of this unit has no elements-datum enthalpy (curation gap),none
+IntakePump,pump,,,,,,,,,,NOT_JUDGED,NO_ELEMENTS_DATUM_ENTHALPY,a species of this unit has no elements-datum enthalpy (curation gap),none
+MediaFilters,storageTank,,,,,,,,,,NOT_JUDGED,NO_ELEMENTS_DATUM_ENTHALPY,a species of this unit has no elements-datum enthalpy (curation gap),none
+CartridgeFilters,storageTank,,,,,,,,,,NOT_JUDGED,NO_ELEMENTS_DATUM_ENTHALPY,a species of this unit has no elements-datum enthalpy (curation gap),none
+FeedMix,mixer,,,,,,,,,,NOT_JUDGED,NO_ELEMENTS_DATUM_ENTHALPY,a species of this unit has no elements-datum enthalpy (curation gap),none
+Split,splitter,,,,,,,,,,NOT_JUDGED,NO_ELEMENTS_DATUM_ENTHALPY,a species of this unit has no elements-datum enthalpy (curation gap),none
+HPpump,pump,,,,,,,,,,NOT_JUDGED,NO_ELEMENTS_DATUM_ENTHALPY,a species of this unit has no elements-datum enthalpy (curation gap),none
+PX,pressureExchanger,,,,,,,,,,NOT_JUDGED,NO_ELEMENTS_DATUM_ENTHALPY,a species of this unit has no elements-datum enthalpy (curation gap),none
+Booster,pump,,,,,,,,,,NOT_JUDGED,NO_ELEMENTS_DATUM_ENTHALPY,a species of this unit has no elements-datum enthalpy (curation gap),none
+Join,mixer,,,,,,,,,,NOT_JUDGED,NO_ELEMENTS_DATUM_ENTHALPY,a species of this unit has no elements-datum enthalpy (curation gap),none
+RO1,spiralWoundModule,,,,,,,,,,NOT_JUDGED,NO_ELEMENTS_DATUM_ENTHALPY,a species of this unit has no elements-datum enthalpy (curation gap),none
+Pass2Pump,pump,,,,,,,,,,NOT_JUDGED,NO_ELEMENTS_DATUM_ENTHALPY,a species of this unit has no elements-datum enthalpy (curation gap),none
+RO2a,spiralWoundModule,,,,,,,,,,NOT_JUDGED,NO_ELEMENTS_DATUM_ENTHALPY,a species of this unit has no elements-datum enthalpy (curation gap),none
+RO2b,spiralWoundModule,,,,,,,,,,NOT_JUDGED,NO_ELEMENTS_DATUM_ENTHALPY,a species of this unit has no elements-datum enthalpy (curation gap),none
+ProductMix,mixer,,,,,,,,,,NOT_JUDGED,NO_ELEMENTS_DATUM_ENTHALPY,a species of this unit has no elements-datum enthalpy (curation gap),none
+Remineralisation,storageTank,,,,,,,,,,NOT_JUDGED,NO_ELEMENTS_DATUM_ENTHALPY,a species of this unit has no elements-datum enthalpy (curation gap),none
+Disinfection,storageTank,,,,,,,,,,NOT_JUDGED,NO_ELEMENTS_DATUM_ENTHALPY,a species of this unit has no elements-datum enthalpy (curation gap),none
+ProductTank,storageTank,,,,,,,,,,NOT_JUDGED,NO_ELEMENTS_DATUM_ENTHALPY,a species of this unit has no elements-datum enthalpy (curation gap),none
+PLANT,,,,,,,,,,,NOT_JUDGED,MEMBERS_NOT_JUDGED,18 of 18 units not judged; S_gen is the sum over the judged ones,sum of unit rows

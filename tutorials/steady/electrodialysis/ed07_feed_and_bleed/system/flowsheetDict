@@ -29,28 +29,29 @@
 
   WHAT THE RUN MEASURES (printed by this run; nothing here is a target):
 
+      (molalities from the stream Table's Na mole fractions, M_w 18.015)
       fresh feed              0.050000 mol/kg at 0.6 m3/h
-      what the STACK sees     0.018667 mol/kg at 3.0 m3/h  (the mixed loop)
-      product (the bleed)     0.010831 mol/kg at 0.6 m3/h
-      OVERALL demineralisation   78.34 %
-      PER PASS demineralisation  41.98 %
+      what the STACK sees     0.018658 mol/kg at 3.0 m3/h  (the mixed loop)
+      product (the bleed)     0.010823 mol/kg at 0.6 m3/h
+      OVERALL demineralisation   78.35 %
+      PER PASS demineralisation  41.99 %<!--golden: kpi ED demin_ratio *100-->
       i                        14.00 A/m2      (7.0 A over 0.5 m2)
-      i_lim                   126.52 A/m2      at the LOOP concentration
-      i_lim was               338.88 A/m2      at the FEED concentration (ed05,
+      i_lim                   126.22<!--golden: kpi ED i_lim--> A/m2      at the LOOP concentration
+      i_lim was               338.23 A/m2      at the FEED concentration (published by ed05,
                                                 the same stack and flow)
-      i/i_lim                   0.1107
-      stack power               0.1379 kW
+      i/i_lim                   0.1109<!--golden: kpi ED i_over_ilim-->
+      stack power               0.1380<!--golden: kpi ED W_electric_kW--> kW
 
-  So the limiting current in this loop is 338.88 / 126.52 = 2.68 times LOWER
-  than the feed analysis suggests, and the per-pass duty is 41.98 % rather
-  than the 78.34 % the plant delivers.  Both errors point the same way --
+  So the limiting current in this loop is, from the values published above, 338.23 / 126.22 = 2.68 times LOWER
+  than the feed analysis suggests, and the per-pass duty is 41.99 % rather
+  than the 78.35 % the plant delivers (the OVERALL figure published above).  Both errors point the same way --
   towards an under-designed stack run too hard -- which is why they are worth
   meeting before a design sheet is written.
 
   A THIRD READING OF THE SAME TRAP, and it is on the printed sheet.  The
-  stack's `specific_energy_kWh_per_m3` is 0.0460: the run's own kW divided by
+  stack's `specific_energy_kWh_per_m3` is 0.0459<!--golden: kpi ED specific_energy_kWh_per_m3-->: the run's own kW divided by
   what passes THROUGH the stack, 3.0 m3/h.  The plant makes 0.6 m3/h of
-  product, so its specific energy is 0.1379 kW / 0.6 m3/h = 0.230 kWh/m3 --
+  product, so its specific energy is 0.1380<!--golden: kpi ED W_electric_kW--> kW / 0.6 m3/h = 0.230 kWh/m3 --
   five times the number on the unit's own line, because four fifths of what
   the stack treats it has treated before.  A per-pass figure of merit is not
   a plant figure of merit whenever there is a recycle.

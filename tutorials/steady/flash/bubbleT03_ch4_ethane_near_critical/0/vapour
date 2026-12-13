@@ -1,0 +1,18 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*--- Choupo stream state.  The vapour whose dew temperature is asked (bubbleT03_ch4_ethane_near_critical: 1 kmol/h, y_CH4 = 0.50; the state carries only the composition to the unit). ---*/
+
+componentMolarFlows
+{
+    CH4       0.50 kmol/h;
+    ethane    0.50 kmol/h;
+}
+
+T               320 K;
+P               4000000 Pa;

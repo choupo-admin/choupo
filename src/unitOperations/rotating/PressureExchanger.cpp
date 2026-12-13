@@ -31,6 +31,7 @@ License
 #include "thermo/LiquidPropertyDoor.H"
 #include "unitOperations/UnitTypedProperties.H"
 #include "core/Advisory.H"
+#include "unitOperations/flash/StreamEquilibrium.H"
 
 #include <cmath>
 #include <cstdio>
@@ -359,6 +360,84 @@ int PressureExchanger::solve(const DictPtr& dict,
     const scalar boosterDuty_W = Q_HPout * std::max(0.0, P_target - P_HPout);
     const scalar recovered_W   = Q_HPout * (P_HPout - lp.P);
 
+    // ---- (4) ENERGY: ADIABATIC, NO SHAFT WORK (C661 slice PX) -------------
+    //  The device does no work on the fluid and exchanges no heat, so
+    //  SUM H(out) = SUM H(in): the dissipation (1 - eta) E_in the pressure
+    //  solve computes is not lost, it warms the fluid.  ONE common outlet
+    //  temperature T_out (both outlets leave the same rotor at the same
+    //  temperature to within the 0.5 K inlet spread; a split by heat capacity
+    //  would move rows far inside the efficiency's own uncertainty) is the
+    //  root of  H(HPout,T) + H(LPout,T) = H(HPin) + H(LPin),  every H priced
+    //  by `flashState::priceState` -- the surface the energy report uses
+    //  (liquid H carries v(1 - alpha T) dP and the solution's enthalpy).
+    //  A package that cannot price a component on the formation surface (a
+    //  lumped salt with no enthalpy datum) keeps the isothermal outlets, said.
+    scalar T_HPout = lp.T, T_LPout = hp.T;
+    scalar dT_adiabatic = 0.0;
+    bool   adiabatic = false;
+    {
+        //  No pre-check: the package refuses a state it cannot price (a
+        //  component with no datum on any rung) and the refusal is the reason.
+        std::string why;
+        {
+            try
+            {
+                std::vector<std::string> notes;
+                auto H = [&](scalar T, scalar P, const sVector& z, scalar F, const char* w) -> scalar
+                {
+                    return flashState::priceState(T, P, z, F, false, 0.0, thermo,
+                               locus + " " + w, &notes);
+                };
+                const scalar H_in = H(hp.T, hp.P, hp.z, hp.F, "brine inlet")
+                                  + H(lp.T, lp.P, lp.z, lp.F, "seawater inlet");
+                const scalar Fhp = F_HPout / 1000.0, Flp = F_LPout / 1000.0;
+                auto resid = [&](scalar T) -> scalar
+                {
+                    return H(T, P_HPout, z_HP, Fhp, "high-pressure outlet")
+                         + H(T, P_LPout, z_LP, Flp, "low-pressure outlet") - H_in;
+                };
+                const scalar T0 = 0.5 * (hp.T + lp.T);
+                scalar Ta = T0, fa = resid(Ta);
+                scalar Tb = T0 + 0.05, fb = resid(Tb);
+                bool ok = std::isfinite(fa) && std::isfinite(fb);
+                for (int it = 0; ok && it < 40 && std::fabs(Tb - Ta) > 1.0e-10; ++it)
+                {
+                    if (fb == fa) { ok = false; break; }
+                    const scalar Tn = Tb - fb * (Tb - Ta) / (fb - fa);
+                    Ta = Tb; fa = fb; Tb = Tn; fb = resid(Tb);
+                    if (!std::isfinite(fb) || std::fabs(Tb - T0) > 20.0) ok = false;
+                }
+                if (ok && std::fabs(Tb - Ta) <= 1.0e-8 && std::fabs(Tb - T0) <= 20.0)
+                {
+                    T_HPout = T_LPout = Tb;
+                    adiabatic = true;
+                    dT_adiabatic = Tb - T0;
+                }
+                else why = "the enthalpy balance has no root within 20 K of the inlets";
+            }
+            catch (const std::exception& ex)
+            {
+                why = std::string("the package could not price a state (") + ex.what() + ")";
+            }
+        }
+        char b[520];
+        if (adiabatic)
+            std::snprintf(b, sizeof(b), "the device is ADIABATIC with no shaft work:"
+                " its dissipation (%.3f kW) heats the outlets, both leaving at"
+                " %.4f K (%+.4f K against the mean inlet temperature); Q = 0."
+                "  One common outlet temperature from H(out) = H(in) on the"
+                " energy report's own enthalpy surface",
+                static_cast<double>(W_lost / 1000.0), static_cast<double>(T_HPout),
+                static_cast<double>(dT_adiabatic));
+        else
+            std::snprintf(b, sizeof(b), "the outlets stay ISOTHERMAL (each at the"
+                " other inlet's temperature) and the dissipation (%.3f kW) heats"
+                " nothing, because %s", static_cast<double>(W_lost / 1000.0),
+                why.c_str());
+        AdvisoryLog::instance().add("approximation", "info", locus, b);
+        if (verbosity >= 2) std::cout << "  [pressureExchanger] " << b << "\n";
+    }
+
     if (verbosity >= 2)
     {
         std::cout << "\n======================  Pressure Exchanger Result  ==================\n"
@@ -389,8 +468,9 @@ int PressureExchanger::solve(const DictPtr& dict,
                   << "   brine " << w_brine << "   HP out " << w_out
                   << "  (+" << std::setprecision(3) << 100.0 * salinityIncrease
                   << " % on the feed: the mixing's penalty)\n"
-                  << "  T:               unchanged (HP out " << std::setprecision(2) << lp.T
-                  << " K, LP out " << hp.T << " K)\n"
+                  << "  T:               " << (adiabatic ? "adiabatic, dissipation heats the outlets" : "isothermal")
+                  << " (HP out " << std::setprecision(4) << T_HPout
+                  << " K, LP out " << T_LPout << " K)\n"
                   << "=====================================================================\n\n";
     }
 
@@ -399,7 +479,7 @@ int PressureExchanger::solve(const DictPtr& dict,
     ProcessStream o0;
     o0.name = "highPressureOut";
     o0.F    = F_HPout / 1000.0;
-    o0.T    = lp.T;
+    o0.T    = T_HPout;
     o0.P    = P_HPout;
     o0.z    = z_HP;
     o0.vf   = 0.0;
@@ -407,7 +487,7 @@ int PressureExchanger::solve(const DictPtr& dict,
     ProcessStream o1;
     o1.name = "lowPressureOut";
     o1.F    = F_LPout / 1000.0;
-    o1.T    = hp.T;
+    o1.T    = T_LPout;
     o1.P    = P_LPout;
     o1.z    = z_LP;
     o1.vf   = 0.0;
@@ -442,6 +522,9 @@ int PressureExchanger::solve(const DictPtr& dict,
     kpis_["recoveredPower_kW"]      = recovered_W / 1000.0;      // hydraulic
     kpis_["dissipation_kW"]         = W_lost / 1000.0;
     kpis_["specificEnergy_kWh_m3"]  = W_lost / Q_HPout / 3.6e6;  // per m3 pressurised seawater
+    kpis_["T_HPout"]                = T_HPout;
+    kpis_["T_LPout"]                = T_LPout;
+    kpis_["dissipationHeating_K"]   = adiabatic ? dT_adiabatic : 0.0;
     kpis_["Q_kW"]                   = 0.0;                       // no heat, no work on the fluid
     kpis_["F_HPout"]                = o0.F;
     kpis_["F_LPout"]                = o1.F;

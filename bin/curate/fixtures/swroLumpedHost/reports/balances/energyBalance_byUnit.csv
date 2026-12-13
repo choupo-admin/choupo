@@ -1,0 +1,27 @@
+unit,H_in_kW,H_out_kW,dH_kW,energy_items_kW,energy_closure_pct,reference,raw_imbalance_kW,boundary_step_kW,remaining_kW,adjusted_closure_pct,boundary,byConstruction
+IntakeChamber,n/a,n/a,n/a,n/a,n/a,gap,n/a,n/a,n/a,n/a,n/a,
+IntakePump,n/a,n/a,n/a,n/a,n/a,gap,n/a,n/a,n/a,n/a,n/a,
+MediaFilters,n/a,n/a,n/a,n/a,n/a,gap,n/a,n/a,n/a,n/a,n/a,
+CartridgeFilters,n/a,n/a,n/a,n/a,n/a,gap,n/a,n/a,n/a,n/a,n/a,
+FeedMix,n/a,n/a,n/a,n/a,n/a,gap,n/a,n/a,n/a,n/a,n/a,
+Split,n/a,n/a,n/a,n/a,n/a,gap,n/a,n/a,n/a,n/a,n/a,
+HPpump,n/a,n/a,n/a,n/a,n/a,gap,n/a,n/a,n/a,n/a,n/a,
+PX,n/a,n/a,n/a,n/a,n/a,gap,n/a,n/a,n/a,n/a,n/a,
+Booster,n/a,n/a,n/a,n/a,n/a,gap,n/a,n/a,n/a,n/a,n/a,
+Join,n/a,n/a,n/a,n/a,n/a,gap,n/a,n/a,n/a,n/a,n/a,
+RO1,n/a,n/a,n/a,n/a,n/a,gap,n/a,n/a,n/a,n/a,n/a,
+Pass2Pump,n/a,n/a,n/a,n/a,n/a,gap,n/a,n/a,n/a,n/a,n/a,
+RO2a,n/a,n/a,n/a,n/a,n/a,gap,n/a,n/a,n/a,n/a,n/a,
+RO2b,n/a,n/a,n/a,n/a,n/a,gap,n/a,n/a,n/a,n/a,n/a,
+ProductMix,n/a,n/a,n/a,n/a,n/a,gap,n/a,n/a,n/a,n/a,n/a,
+Remineralisation,n/a,n/a,n/a,n/a,n/a,gap,n/a,n/a,n/a,n/a,n/a,
+Disinfection,n/a,n/a,n/a,n/a,n/a,gap,n/a,n/a,n/a,n/a,n/a,
+ProductTank,n/a,n/a,n/a,n/a,n/a,gap,n/a,n/a,n/a,n/a,n/a,
+
+# declared energy items (kW)
+unit,item,value
+IntakePump,W_shaft_kW,329.5547
+HPpump,W_shaft_kW,9120.1979
+PX,Q_kW,0.0000
+Booster,W_shaft_kW,443.1637
+Pass2Pump,W_shaft_kW,1606.8025

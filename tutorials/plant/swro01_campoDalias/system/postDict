@@ -169,6 +169,12 @@ sizing
                 pressureRating    83 bar;           // the PX Q-series maximum
                 source            "Energy Recovery PX Q-series page (4.5-147.6 m3/h, 20-650 gpm; up to 83 bar) and the PX Q650 press release of 9 March 2026 (250-650 gpm); a manufacturer's figures; the case study's own device is a piston-type work exchanger, so the count is a stand-in, not the plant's";
                 pressureDesign    75 bar;           // author-set: the high-pressure inlet is 58 bar
+                installed
+                {
+                    count   7;
+                    source  "ceil(Q_LP per train / 147.6 m3/h) = 7 at the density of the run that recorded this case (C661 slice P)";
+                    reason  "the array is DECLARED so that a density or recovery change of a few parts in a thousand cannot add a rotor, and with it a vessel-bank, a pipe and a layout item, to a plant; the flow per rotor is checked against the Q650 window";
+                }
             }
         }
 

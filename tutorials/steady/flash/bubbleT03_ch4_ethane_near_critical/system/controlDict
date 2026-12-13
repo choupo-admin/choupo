@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+application  choupoSolve;
+description  "WITNESS (C682): near the critical point the answer is found on the phase envelope, not by a blind search. A bubble temperature (liquid x_CH4 0.65 at 64 bar) and a dew temperature (vapour y_CH4 0.50 at 40 bar) of methane + ethane on Peng-Robinson (kij = 0) that the one-variable search could not certify; both are read on the traced phase envelope of the composition, 236.0738 K and 259.1819 K (an independent continuation on the same critical constants gives the same).";
+verbosity    3;

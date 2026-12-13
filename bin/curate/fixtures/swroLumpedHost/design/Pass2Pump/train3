@@ -1,0 +1,76 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  EQUIPMENT SPECIFICATION SHEET -- WRITTEN BY THE RUN.
+
+  This file is REGENERATED WHOLE on every run: the `design/`
+  tree is removed and rebuilt, exactly as `converged/` is.  Do
+  not edit it -- an edit is destroyed by the next run without a
+  word.  The inputs that produced it are `system/postDict`'s
+  `sizing {}` block and the case's converged state.
+
+  It is a Choupo dictionary: every value carries the unit it is
+  in, named as the dict grammar names it.  The units are the
+  ones the SIZER declared where it computed the value; they are
+  not all canonical SI, which is why each one is written down.
+\*---------------------------------------------------------------------------*/
+
+recordType  designSheet;
+
+unit        "Pass2Pump";
+tag         P-104C;
+equipment   ratedMachine;
+item        train3;
+material    SS316;
+basis       "pumps per train = ceil(Q_train / the largest pump's flow); Q = the pump's own published F x v_molar_liq; the largest pump is the CASE's (assumed: the Sulzer MSD-RO ceiling (1600 m3/h) taken for a second-pass feed pump at 10.7 bar; no open source read states a maximum for a pump of this duty); shaft power is the unit's own W_shaft shared by the trains; 1 stand-by pump(s) for the plant (declared); per TRAIN of the 6 declared identical trains (Toray case study MC-CS-CAMPODEDALIAS-1910: six skids of 16 442 m3/d each (6 x 16 442 = 98 652 against the 98 664 m3/d it states))";
+
+//  THE PORTS BELOW ARE THE UNIT'S, NOT THIS ITEM'S.  `Pass2Pump` realises several
+//  physical items and the flowsheet wires only the unit; the streams between the
+//  items are internal to it and this engine does not model them.
+inlets
+{
+    port0
+    {
+        global      "perm1";
+        bc          interior;
+        T           298.15 K;
+        P           100000 Pa;
+        F           73.04325 kmol/s;
+        mdot        1315.973 kg/s;
+        vapourFraction 0;
+    }
+}
+
+outlets
+{
+    port0
+    {
+        global      "feed2";
+        bc          interior;
+        T           298.20827 K;
+        P           1073930 Pa;
+        F           73.04325 kmol/s;
+        mdot        1315.973 kg/s;
+        vapourFraction 0;
+    }
+}
+
+sizing
+{
+    P_out                 10.7393 bar;
+    Q_plant               4751.4617 m3/h;
+    Q_train               791.91029 m3/h;
+    flowPerPump           791.91029 m3/h;
+    head                  99.605845 m;
+    maxFlowPerUnit        1600 m3/h;
+    pressureRating        90 bar;
+    pumpsInstalledPlant   [0 0 0 0 0] 7;
+    pumpsNeeded           [0 0 0 0 0] 1;
+    pumpsPerTrain         [0 0 0 0 0] 1;
+    pumpsRunningPlant     [0 0 0 0 0] 6;
+    pumpsSparePlant       [0 0 0 0 0] 1;
+    shaftPowerPerPump     267.80041 kW;
+    shaftPowerPlant       1606.8025 kW;
+    shaftPowerTrain       267.80041 kW;
+    trainIndex            [0 0 0 0 0] 3;
+    trains                [0 0 0 0 0] 6;
+    utilisation           [0 0 0 0 0] 0.49494393;
+}

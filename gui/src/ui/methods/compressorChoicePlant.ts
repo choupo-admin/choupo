@@ -52,7 +52,7 @@ export const PLANT_COMPRESSORS: readonly PlantCompressor[] = [
   { name: "N2Boost", cfm: 2680.4048, ratio: 3.77536, machine: "centrifugal", powerShaftKW: 2374.4509 },
   { name: "MakeupComp1", cfm: 3040.9143, ratio: 2.2237342, machine: "centrifugal", powerShaftKW: 5465.3978 },
   { name: "MakeupComp2", cfm: 1395.4287, ratio: 2.2674662, machine: "centrifugal", powerShaftKW: 5796.8272 },
-  { name: "RecycleComp", cfm: 1369.3247, ratio: 1.0770158, machine: "centrifugal", powerShaftKW: 920.39195 },
+  { name: "RecycleComp", cfm: 1369.3247, ratio: 1.0770173, machine: "centrifugal", powerShaftKW: 920.39195 },
 ];
 
 /** The recorded run, as the origin mark names it: the bundled case, the commit

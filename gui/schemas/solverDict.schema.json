@@ -95,6 +95,7 @@
       "properties": {
         "tolerance":        { "type": "number", "exclusiveMinimum": 0 },
         "compositionTol":   { "type": "number", "exclusiveMinimum": 0 },
+        "fugacityTol":      { "type": "number", "exclusiveMinimum": 0, "description": "isothermalFlash (VL): the outer loop's verdict, max_i |ln f_i^L - ln f_i^V| at the published state (default 1e-8). compositionTol on the step only triggers the test." },
         "maxIter":          { "type": "integer", "minimum": 1 },
         "maxOuterIter":     { "type": "integer", "minimum": 1 },
         "outerAccelerator": {

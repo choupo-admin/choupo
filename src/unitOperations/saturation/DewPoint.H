@@ -36,6 +36,16 @@ Description
     We therefore wrap an outer composition loop (initial x = y) around
     the temperature search.  For ideal solution this collapses to one
     pass.
+
+    NEAR THE CRITICAL POINT THE ANSWER IS READ ON THE PHASE ENVELOPE (C682
+    S2).  On a phi-phi package a dew temperature the verdict refuses is
+    located on the traced phase boundary of the vapour's composition
+    (saturationOnEnvelope, BubblePoint.H): between the critical pressure and
+    the cricondenbar a vapour has TWO dew temperatures, and both are
+    returned.  The DEW PRESSURE at a given temperature (`pressure`; the unit
+    reads `operation { T ...; }` in place of `P`) is always read on the
+    envelope: between the critical temperature and the cricondentherm it has
+    two roots, the ordinary dew point and the retrograde one above it.
 \*---------------------------------------------------------------------------*/
 
 #pragma once
@@ -44,9 +54,12 @@ Description
 #include "solver/NewtonRaphson.H"
 #include "thermo/ThermoPackage.H"
 #include "unitOperations/UnitOperation.H"
+#include "unitOperations/saturation/BubblePoint.H"
 
 #include <functional>
+#include <map>
 #include <string>
+#include <vector>
 
 namespace Choupo {
 
@@ -60,6 +73,8 @@ public:
     int solve(const DictPtr& dict,
               const ThermoPackage& thermo,
               int verbosity) override;
+
+    std::map<std::string, scalar> kpis() const override { return kpis_; }
 
     //  THE SOLVER, REACHABLE WITHOUT THE UNIT.  Mirrors
     //  `BubblePoint::compute`, and exists for the same reason: a caller that
@@ -82,6 +97,12 @@ public:
         //  knows ("" otherwise): a trivial one-root point, or an incipient
         //  liquid that did not settle (near the critical point).
         std::string note;
+        //  C682 S2: the fast path was refused and the point was read on the
+        //  traced phase envelope; `roots` holds EVERY crossing of the
+        //  pressure with its kind, T and x above are the published dew root
+        //  (saturationOnEnvelope::primary).
+        bool onEnvelope = false;
+        std::vector<saturationOnEnvelope::Root> roots;
     };
 
     //  `onOuter(iteration, T, |dx|_2)` lets the UNIT keep its console trace
@@ -97,8 +118,28 @@ public:
                           const OuterTrace&    onOuter = nullptr,
                           const solver::NROptions* nroOverride = nullptr);
 
+    //  THE DEW PRESSURE of a vapour y at T (C682 S2), read on the traced
+    //  phase envelope of y.  Phi-phi packages only (a gamma-phi package has
+    //  no dew-pressure routine yet and is refused by name).  `P` is the
+    //  published root (the lowest pressure unless `P_hint` > 0 names the
+    //  neighbourhood); `roots` holds every crossing with its kind.
+    struct PressureResult
+    {
+        scalar  P = 0.0;            // dew pressure       [Pa]
+        sVector x;                  // incipient liquid   [-]
+        bool    converged = false;
+        std::vector<saturationOnEnvelope::Root> roots;
+        std::string note;           // the envelope traced, or the named refusal
+    };
+
+    static PressureResult pressure(const ThermoPackage& thermo,
+                                   const sVector&       y,
+                                   scalar               T,
+                                   scalar               P_hint = 0.0);
+
 private:
     inline static const std::string type_ = "dewT";
+    std::map<std::string, scalar>   kpis_;
 };
 
 } // namespace Choupo

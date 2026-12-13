@@ -1,0 +1,14 @@
+recordType aqueousSpeciation;
+schemaVersion 1;
+
+// Neutral ion pair Ba2+ + SO4-- = BaSO4(aq), ASSOCIATION form.  Monnin, Chem.
+// Geol. 153 (1999) 187-209, Eq. (15) p. 194: ln K(dissociation) = -6.5032 +
+// 383.677/T (fit to Jiang 1996 barite solubility in Na2SO4, 0-80 C), i.e. log K
+// (dissociation) = -2.2654 at 25 C, dH(dissociation) = -3.190 kJ/mol, dS =
+// -54.07 J/mol/K.  Here logK = association = the reciprocal: log K25 = +2.2654,
+// dH = +3190 J/mol, analytic (2.82430 0 -166.629) = (6.5032, -383.677)/ln 10.
+// Use WITH parameters/Pitzer/pairs/Ba-SO4.dat (zero) and the solid phase
+// bariteMonnin1999 (components/barite.dat).  The neutral's activity coefficient
+// is unity in the model (Monnin p. 189, Eq. (6) discussion): no lambda record.
+species BaSO4aq; ion "BaSO4"; z 0; masters ( { ion Ba; nu 1; } { ion SO4; nu 1; } );
+      logK25 2.2654; dH 3190; analytic ( 2.82430 0 -166.629 ); source "Monnin, Chem. Geol. 153 (1999) 187-209, Eq. (15), p. 194";

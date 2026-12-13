@@ -1,0 +1,101 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  EQUIPMENT SPECIFICATION SHEET -- WRITTEN BY THE RUN.
+
+  This file is REGENERATED WHOLE on every run: the `design/`
+  tree is removed and rebuilt, exactly as `converged/` is.  Do
+  not edit it -- an edit is destroyed by the next run without a
+  word.  The inputs that produced it are `system/postDict`'s
+  `sizing {}` block and the case's converged state.
+
+  It is a Choupo dictionary: every value carries the unit it is
+  in, named as the dict grammar names it.  The units are the
+  ones the SIZER declared where it computed the value; they are
+  not all canonical SI, which is why each one is written down.
+\*---------------------------------------------------------------------------*/
+
+recordType  designSheet;
+
+unit        "PX";
+tag         PX-101F;
+equipment   pressureExchanger;
+item        train6;
+material    SS316;
+basis       "rotors = ceil(Q_LP / ratedFlowPerUnit) in parallel, each seeing 1/rotors of every flow at the same pressures; the rated flow per unit is a DECLARED maker's datum (Energy Recovery PX Q-series page (4.5-147.6 m3/h, 20-650 gpm; up to 83 bar) and the PX Q650 press release of 9 March 2026 (250-650 gpm); a manufacturer's figures; the case study's own device is a piston-type work exchanger, so the count is a stand-in, not the plant's); the HP and LP pressure drops, the recovered pressure and the HYDRAULIC booster duty (eta_pump = 1) are read from the unit; pressureDesign declared; NOT costed -- no Turton set covers a rotary pressure exchanger; per TRAIN: the plant's flows divided by the 6 declared identical trains (Toray case study MC-CS-CAMPODEDALIAS-1910: six skids of 16 442 m3/d each (6 x 16 442 = 98 652 against the 98 664 m3/d it states))";
+
+//  THE PORTS BELOW ARE THE UNIT'S, NOT THIS ITEM'S.  `PX` realises several
+//  physical items and the flowsheet wires only the unit; the streams between the
+//  items are internal to it and this engine does not model them.
+inlets
+{
+    port0
+    {
+        global      "brine";
+        bc          tear;
+        T           298.15 K;
+        P           5736688.1 Pa;
+        F           81.881423 kmol/s;
+        mdot        1541.007 kg/s;
+        vapourFraction 0;
+    }
+    port1
+    {
+        global      "toPX";
+        bc          interior;
+        T           298.15 K;
+        P           200000 Pa;
+        F           81.924403 kmol/s;
+        mdot        1510.4471 kg/s;
+        vapourFraction 0;
+    }
+}
+
+outlets
+{
+    port0
+    {
+        global      "pxHPout";
+        bc          interior;
+        T           298.15 K;
+        P           5564195.6 Pa;
+        F           81.104294 kmol/s;
+        mdot        1495.9475 kg/s;
+        vapourFraction 0;
+    }
+    port1
+    {
+        global      "spentBrine";
+        bc          computed;
+        T           298.15 K;
+        P           130000 Pa;
+        F           82.701533 kmol/s;
+        mdot        1555.5066 kg/s;
+        vapourFraction 0;
+    }
+}
+
+sizing
+{
+    P_HPin                57.366881 bar;
+    P_HPout               55.641956 bar;
+    P_recovered           53.641956 bar;
+    Q_HP                  888.27255 m3/h;
+    Q_HPout               879.38982 m3/h;
+    Q_LP                  888.2727 m3/h;
+    Q_LPout               897.15542 m3/h;
+    boosterPower          59.088733 kW;
+    dP_HP                 1.7249244 bar;
+    dP_LP                 0.7 bar;
+    efficiency            [0 0 0 0 0] 0.95;
+    flowPerRotor          126.8961 m3/h;
+    leakage               [0 0 0 0 0] 0.01;
+    minFlowPerUnit        56.8 m3/h;
+    mixing                [0 0 0 0 0] 0.02;
+    pressureDesign        75 bar;
+    pressureRating        83 bar;
+    ratedFlowPerUnit      147.6 m3/h;
+    rotors                [0 0 0 0 0] 7;
+    rotorsPlant           [0 0 0 0 0] 42;
+    salinityIncrease      [0 0 0 0 0] 0.01771097;
+    trainIndex            [0 0 0 0 0] 6;
+    trains                [0 0 0 0 0] 6;
+}

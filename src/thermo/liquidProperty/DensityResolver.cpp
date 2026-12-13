@@ -15,6 +15,7 @@
 #include "DensityResolver.H"
 
 #include "DensityLeaf.H"
+#include "IonVolume.H"
 #include "Measured.H"
 #include "SolutionLaw.H"
 #include "core/Advisory.H"
@@ -224,6 +225,24 @@ std::string leafFor(const ThermoPackage& thermo, std::size_t i,
     //  declaration says, and `maxMassFraction` bounds it.  Before, a listed
     //  component with a volume took its volume and the list was read only by
     //  the pump's heat capacity, which is not a volume question at all.
+    //  C661 slice C1: a strong acid or base the reactive package prices on its
+    //  ion-derived leg (NaOH -> Na + OH) and that has NO volume route of its own
+    //  is, in the liquid, its ions: the ions' volumes price it, at any
+    //  concentration (a 4 wt % titrant), and a `massWithoutVolume` listing is
+    //  not needed for it.  A component the case lists as massless stays so.
+    if (!declaredMassless && thermo.onIonDerivedLeg(i) && !thermo.hasPureFluid(i)
+        && thermo.liquidVolumeRouteOf(i) == ThermoPackage::LiquidVolumeRoute::none
+        && referenceRecordFor(thermo, i).empty())
+    {
+        std::string bridgeWhy;
+        if (IonVolume::availableByBridge(thermo.comp(i), bridgeWhy))
+        {
+            passed.push_back("recordVolume (" + c + "): neither `Vliq` nor Tc, Pc in its"
+                " record; the package prices it on its ion-derived leg, so its ions'"
+                " volumes stand for it");
+            return "ionVolume";
+        }
+    }
     if (declaredMassless)
     {
         passed.push_back("its own volume (" + c + "): the case lists it under"
@@ -258,6 +277,13 @@ std::string leafFor(const ThermoPackage& thermo, std::size_t i,
     if (route == ThermoPackage::LiquidVolumeRoute::none)
     {
         passed.push_back("recordVolume (" + c + "): neither `Vliq` nor Tc, Pc in its record");
+        //  C661 slice V: an aqueous species with a cited standard-state volume V0
+        //  (ion or neutral).  Last resort, so a component priced before keeps its leaf.
+        std::string ionWhy;
+        if (IonVolume::available(c, ionWhy)) return "ionVolume";
+        //  only a species that HAS a record joins the refusal's words (no record: unchanged text)
+        if (ionWhy.find("no aqueous species record") == std::string::npos)
+            passed.push_back("ionVolume (" + c + "): " + ionWhy);
         why = "'" + c + "' has no liquid volume: its record carries neither `Vliq`"
               " nor the critical constants Tc and Pc, and no `massWithoutVolume`"
               " covers it";

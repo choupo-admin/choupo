@@ -21,5 +21,5 @@
 \*---------------------------------------------------------------------------*/
 
 application   choupoProps;
-description   "P-T phase envelope of a lean natural gas on one Peng-Robinson cubic for both phases: dew and bubble points with the incipient phase iterated, held to an independent calculation";
+description   "P-T phase envelope of a lean natural gas on one Peng-Robinson cubic for both phases: traced as one line through its critical point, with the cricondenbar and the cricondentherm, held to an independent calculation";
 verbosity     3;

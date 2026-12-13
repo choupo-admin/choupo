@@ -51,6 +51,10 @@ HISTORICAL_OPAQUE = {
     "H2Saq", "H3PO4aq", "HClaq", "HFaq", "KFaq", "KHCO3aq", "MgCO3aq", "MgSO4aq",
     "MnCO3aq", "MnCl2aq", "MnSO4aq", "NH3aq", "Na2SO4aq", "NaFaq", "NaHCO3aq",
     "SrCO3aq", "SrSO4aq",
+    # C661 DATA (2026-12-12): the BaSO4(aq) ion pair of Monnin 1999, named
+    # uniformly with its siblings CaSO4aq and SrSO4aq (check_aq_disambiguation
+    # counts it among the uniform applications of the interim rule).
+    "BaSO4aq",
     # complexes named after their formula (no phase/charge mangle)
     "CaBOH4", "MgBOH4", "B3O3OH4", "B4O5OH4", "BOH4", "HTart",
 }

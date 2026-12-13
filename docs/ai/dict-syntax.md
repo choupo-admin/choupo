@@ -1214,8 +1214,34 @@ cstr                          // the multi-reaction CSTR
     maxStepExtent 0.5;        // an extent moves at most 0.5 x the feed flow per step
 }
 isothermalFlash { tolerance 1e-9; maxIter 100; maxOuterIter 50;
-                  outerAccelerator wegstein; compositionTol 1e-8; }
+                  outerAccelerator wegstein; compositionTol 1e-8;
+                  fugacityTol 1e-8; }
 ```
+
+`fugacityTol` (default 1e-8) is the VL flash's VERDICT: the outer loop is
+converged when `max_i |ln f_i^L - ln f_i^V|` at the published state is below
+it (phi-phi: `ln(x phi^L) - ln(y phi^V)`; gamma-phi: the same through
+`K(x, y)`).  `compositionTol` on the step `|dx|` only TRIGGERS that test: a
+small step is not an equilibrium (near a critical point the substitution
+contracts slowly).  When the residual is not met the loop is finished by
+Newton on ln K; a residual left inside 100 x `fugacityTol` because the
+package's K-values carry numerical noise is published with the warning
+`flash equilibrium at the K-function's resolution`; above that the flash is
+UNCONVERGED (`flash outer loop exhausted`).
+
+The saturation routines (`bubbleT`, `dewT`, the bubble pressure every column
+and sizer reads) are judged the same way, with the same 1e-8 and no keyword
+of their own: the verdict is `max_i |ln(K_i x_i / w_i)|` at the published T
+(or P) and incipient phase `w`, finished by Newton on (ln K, ln T) when the
+search's own stop does not meet it; warning `saturation point at the
+K-function's resolution` inside the band, NOT converged with the residual
+printed otherwise.  Witness of the defect: `flash26_ch4_ethane_near_critical`.  On a `phiPhi`
+package the point is then also held to the tangent-plane certificate (Hessian of
+the given phase positive definite, no negative distance from the Wilson pair, the
+incipient phase, the pure components and the perturbed feed: a search from N
+starts, not a proof), and a refused point is read on the traced phase envelope
+instead of left NOT converged (witness `bubbleT03_ch4_ethane_near_critical`,
+Theory `sec:saturationStabilityCertificate`, `sec:saturation-on-envelope`).
 
 `maxStepT` / `maxStepX` cap the bounded Newton; with `lineSearch none` they
 are refused (the legacy Newton never reads a cap).  Defaults are today's

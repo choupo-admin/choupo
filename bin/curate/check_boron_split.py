@@ -72,7 +72,14 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-CASE = ROOT / "tutorials" / "plant" / "swro01_campoDalias"
+#  THE HOST (C661 C1).  The shipped plant moved to the ion basis (solved pH,
+#  rejections typed as numbers, Pitzer-HMW) and no longer carries the feature
+#  this gate holds: a DECLARED pH, Davies, permeances from rated tests.  No
+#  small membrane case carries an `aqueousSplit` either (measured 2026-12-12:
+#  swro01 was the only one).  The engine still has the feature, so the gate
+#  keeps every arm and runs them on the lumped plant as it shipped before,
+#  kept as this gate's host; one run of it costs under a second.
+CASE = ROOT / "bin" / "curate" / "fixtures" / "swroLumpedHost"
 ENV = dict(os.environ, CHOUPO_HOME=str(ROOT))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import suite_cache  # noqa: E402  (the ONE home of the cache lookup and its STAMP)

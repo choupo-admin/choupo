@@ -148,8 +148,11 @@ const THEORY_DEST: Record<string, string> = {
   //  makes every \label a PDF named destination, so this resolves without
   //  touching the guide.
   adiabaticFlash: "fig:adiabatic-flash-loops",
-  bubbleT: "ch:bubble-dew-ref",
-  dewT: "ch:bubble-dew-ref",
+  //  C682: a refused saturation point near the critical point is read on the
+  //  traced phase envelope, and `dewT` reads a dew PRESSURE from `T`; that
+  //  section states the verdict they share and the fallback.
+  bubbleT: "sec:saturation-on-envelope",
+  dewT: "sec:saturation-on-envelope",
   // membrane
   spiralWoundModule: "ch:membrane",
   membraneSW: "ch:membrane",
@@ -427,6 +430,13 @@ const PROPS_MODEL_DEST: Record<string, ModelDest> = {
   SDEM:              { guide: "theory", dest: "ch:sdem" },     // solution-diffusion-electromigration
   // -- the choices INSIDE a pore law and its film (the calculation map's
   //    model rows, DEV.md 4c C151): each the equation that states it.
+  // -- C661: the plant's water analysis as ions ----------------------------
+  package:            { guide: "theory", dest: "sec:osmotic-package" },       // osmotic { model package; }: the module's flux on ln a_w of the aqueous package
+  pHSolve:            { guide: "theory", dest: "sec:aqueous-split-ph" },      // `pH solve;` of the boron split: the stream's solved pH
+  sameAs:             { guide: "theory", dest: "sec:constant-rejection-sameas" }, // ( sameAs <solute> ): ions tied to one rejection
+  ionVolume:          { guide: "theory", dest: "sec:aqueous-density-ions" },  // liquid density of ions from V0 in the unit door
+  installedCount:     { guide: "theory", dest: "sec:px-energy" },             // declared installed rotor count (installed { count; })
+  pxAdiabatic:        { guide: "theory", dest: "sec:px-energy" },             // the exchanger's adiabatic energy balance
   DechadilokDeen2006: { guide: "theory", dest: "eq:dspmde-H" },  // hindrance polynomials
   finiteDifference:   { guide: "theory", dest: "eq:dspmde-sg" }, // the pore solved at every node at once
   bulkOverPoreDavies: { guide: "theory", dest: "sec:davies" },
@@ -540,6 +550,9 @@ const SLOT_MODEL_DEST: Record<string, ModelDest> = {
   "flash.model:tpdNewton":                                         { guide: "theory", dest: "sec:ll-stability-driven" },
   //  C550 S3c: the stability-driven route is the default; the teaching word opens the same section.
   //  C550 S5: the nonsmooth VL equation (Watson 2018 eq. 4.26), opt-in.
+  //  C669: the VL flash's verdict is the fugacity residual, not the step (fugacityTol).
+  "isothermalFlash.operation.fugacityTol":                         { guide: "theory", dest: "sec:flash-equilibrium-residual" },
+  "flash.operation.fugacityTol":                                   { guide: "theory", dest: "sec:flash-equilibrium-residual" },
   "isothermalFlash.model:nonsmooth":                               { guide: "theory", dest: "sec:flash-nonsmooth" },
   "flash.model:nonsmooth":                                         { guide: "theory", dest: "sec:flash-nonsmooth" },
   "isothermalFlash.model:gibbsMinimisation":                       { guide: "theory", dest: "sec:ll-stability-driven" },

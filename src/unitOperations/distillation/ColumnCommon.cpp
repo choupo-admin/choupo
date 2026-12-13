@@ -427,12 +427,34 @@ ProcessStream makeDistillate(const ThermoPackage& thermo,
     //  NEVER silently fall back on the temperature we have just called wrong.
     //  Report the old value so the run completes, and say which number this is.
     d.T = T_topTray;
+    //  C669 slice 4: THE STREAM CARRIES THE PHASE ITS OWN EQUILIBRIUM NAMES.
+    //  It is published unpinned at its DEW point, where the flash answers
+    //  V/F = 1 to within its own error, and every reader (the column's
+    //  `distillateEnthalpy`, the energy report) prices a state that is not a
+    //  split on the vapour fraction it CARRIES.  That was left at the total
+    //  condenser's 0, so the price hung on which side of the 1 - 1e-9 split
+    //  threshold the flash's error fell: a flash stopped on its step answered
+    //  1 - 2.7e-7 (a split, priced as the vapour it is) and one converged on
+    //  its fugacities 1 - 1e-12 (no split, priced as a LIQUID at its dew
+    //  temperature: aceticAcid02_plant's lightsColumn, Q_condenser -32.27 ->
+    //  -38.72 kW, the distillate's whole latent heat, for a distillate with
+    //  6.5 % CO whose bubble-point sum K x is 9.2 -- no liquid exists).  With
+    //  the resolved fraction carried, both sides of the threshold price the
+    //  same state.  A package that cannot resolve it keeps the 0.
+    {
+        std::string deferred;
+        const auto fs = flashState::equilibriumAt(d.T, P, xD, false, d.vf, thermo,
+                                                  "distillationColumn distillate",
+                                                  "numerics", &deferred);
+        if (fs) d.vf = flashState::vapourFractionOf(*fs);
+    }
     std::cout << "  [distillate] WARNING: the bubble point of the distillate"
                  " did not converge (residual " << bub.residual << " after "
               << bub.iterations << " iterations), so its temperature is"
                  " reported as the TOP TRAY's " << T_topTray << " K.  With a"
                  " total condenser that is this composition's DEW point, so"
-                 " the stream is published WARM.\n";
+                 " the stream is published WARM, carrying the vapour fraction"
+                 " its own equilibrium has there (" << d.vf << ").\n";
     AdvisoryLog::instance().add("numerics", "warning",
         "distillationColumn distillate",
         "the distillate's bubble point did not converge, so the top tray's"

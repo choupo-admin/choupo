@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component (CASE-LOCAL): silicic acid, H4SiO4 -- the silica of the analysis (Table 2: 0.3 mg/L as SiO2)
+
+  A NEUTRAL master species of the aqueous catalogue used AS a flowsheet
+  component (C661): one mole of this component is one mole of the master
+  species H4SiO4 (constant/species/H4SiO4.dat), from which the package
+  forms nothing in this case (the silicate anion H3SiO4-, about 4 % of the silica at pH 8, has no Pitzer parameter and is left out, announced in the README).
+  1 mol SiO2 = 1 mol H4SiO4.
+  nonvolatile: at the plant's temperature it does not leave with a vapour.
+  No liquid volume is declared: its contribution to the liquid density is the
+  case's declared `massWithoutVolume` hypothesis (thermoPhysPropDict).
+\*---------------------------------------------------------------------------*/
+
+name           H4SiO4;
+formula        "H4SiO4";
+
+MW             96.113;          // g/mol, the species record's value (constant/species/H4SiO4.dat)
+role        nonvolatile;
+dissociation   1;              // one osmotically active particle per mole
+
+// Bridge to the aqueous master species of the same spelling -- two
+// identity spaces, one DECLARED crossing.
+aqueousMapping ( { species H4SiO4; nu 1; } );

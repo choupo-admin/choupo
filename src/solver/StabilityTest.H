@@ -100,6 +100,54 @@ Description
     A finish can only DEEPEN a tm the substitution already found, or add
     a minimum (possibly positive, the book's case ii) from a start that
     had none: it never changes the sign of a proven instability.
+
+    ONE ENGINE, TWO KINDS OF PHASE (C682 S4).  The test needs one thing of
+    the trial phase: ln c_i(w), the logarithm of the coefficient that
+    multiplies w_i in its fugacity -- ln gamma_i for an activity model,
+    ln phi_i for an equation of state (Michelsen 1982 Part I, eq. 16 as
+    restated by Michelsen & Mollerup 2007, Ch. 9-10:
+
+        tm(W) = 1 + sum_i W_i ( ln W_i + ln phi_i(W) - d_i - 1 ),
+        d_i   = ln z_i + ln phi_i(z)      at the given phase's T, P and root).
+
+    `TrialPhase` is that one thing (and, when the model has it, M_ik = N d ln
+    c_i / d n_k).  The substitution, the trajectory minimum and the
+    second-order finish are ONE implementation over it; `michelsenTPD(const
+    Phase&, ...)` wraps the activity model and `michelsenTPD(reference,
+    trial, ...)` takes any pair, the equation-of-state phase included
+    (`EosTrialPhase`: the trial composition is priced on the root with the
+    lower Gibbs energy, never on a pseudo-root; the GIVEN phase on its own
+    labelled root).
+
+    TERMINATION IS THE STATIONARITY RESIDUAL, NEVER A STEP (C682 S4):
+
+        r(W) = max_i | ln W_i + ln c_i(W) - h_i |     (= max_i |g_i| / sqrt(W_i))
+
+    * the equation-of-state path stops its substitution on r < residualTol
+      or on Michelsen's approach to the trivial solution (Part I, the test
+      beside eq. 30: r_t = 2 tm / beta, beta = sum (W_i - z_i)(ln W_i + ln
+      c_i(W) - h_i); tm < 1e-3 with |r_t - 1| < 0.2 is a trial phase falling
+      into the feed's own quadratic bowl), and ALWAYS runs the second-order
+      finish from the trajectory minimum otherwise: near a critical point
+      the substitution contracts at a rate close to one, so a small step
+      there says nothing.
+    * the activity path used to stop on the step alone, sum |Y_new - Y| <
+      ssTol.  It now stops there ONLY IF r of the iterate it returns is
+      under `tmStationarityTol` (1e-4: tm is stationary at a solution, so a
+      residual r leaves tm wrong by O(r^2), the floor 1e-8 on which tm is
+      judged); when it is not, the substitution goes on.  Where the residual
+      already held at the old exit the iterates, the trajectory minimum and
+      every published number are the same, bit for bit.  MEASURED 2026-12-12
+      on the 34 LL / VLLE / two-liquid-column tutorials: 66 666 step exits,
+      largest residual there 4.7e-5, none continued.  The probes where it
+      does not hold are COUNTED (`stepExitsContinued`), and
+      `CHOUPO_TPD_AUDIT=1` prints one line per test that had any.
+      WHAT A RESIDUAL OF THE SUBSTITUTION CANNOT SAY: its step is the
+      residual of the iterate before it, so near a consolute point (rate of
+      contraction rho -> 1) both are small while the distance to the minimum
+      is r / (1 - rho).  Only the second-order finish, whose Newton ends on
+      the gradient, closes that; `secondOrder` stays the caller's choice on
+      this path.
 \*---------------------------------------------------------------------------*/
 
 #pragma once
@@ -110,7 +158,50 @@ Description
 #include <string>
 #include <vector>
 
+namespace Choupo { class EquationOfState; }
+
 namespace Choupo::solver {
+
+//  THE TRIAL PHASE OF THE TANGENT-PLANE TEST (C682 S4; file header).
+class TrialPhase
+{
+public:
+    virtual ~TrialPhase() = default;
+    //  ln c_i at the NORMALISED composition w (ln gamma_i or ln phi_i).
+    //  False: the model has no value there (the probe ends where it is).
+    virtual bool lnCoefficient(const sVector& w, sVector& lnC) const = 0;
+    //  M_ik = N d ln c_i / d n_k (row-major n x n, mole-number form).  False:
+    //  the model has none; the engine then differences lnCoefficient.
+    virtual bool derivatives(const sVector& /*w*/, sVector& /*M*/) const { return false; }
+    virtual bool analyticDerivatives() const { return false; }
+};
+
+//  Which root of the equation of state a composition is priced on.
+enum class EosRoot { vapour, liquid, lowerGibbs };
+
+//  An equation-of-state phase at fixed T [K] and P [Pa].
+//    vapour / liquid : the labelled root (the GIVEN phase of a saturation
+//                      point).  Where that label is a pseudo-root (the phase
+//                      has no root of its kind here) the real root is taken:
+//                      a tangent plane is drawn at a state, not an extrapolation.
+//    lowerGibbs      : the root with the lower sum w_i ln phi_i, never a
+//                      pseudo-root (Michelsen 1982 Part I p. 12; M&M 2007
+//                      p. 232).  The TRIAL phase.
+class EosTrialPhase : public TrialPhase
+{
+public:
+    EosTrialPhase(const EquationOfState& eos, scalar T_K, scalar P_Pa, EosRoot root)
+        : eos_(eos), T_(T_K), P_(P_Pa), root_(root) {}
+    bool lnCoefficient(const sVector& w, sVector& lnC) const override;
+    bool derivatives(const sVector& w, sVector& M) const override;
+    bool analyticDerivatives() const override;
+    //  True when w is priced on the liquid root under this object's policy.
+    bool onLiquidRoot(const sVector& w) const;
+private:
+    const EquationOfState& eos_;
+    scalar  T_, P_;
+    EosRoot root_;
+};
 
 //  One converged MINIMUM of tm (second-order finish only).  At a stationary
 //  point tm = 1 - sum W (Michelsen & Mollerup 2007, p. 268, eq. 47).
@@ -157,6 +248,12 @@ struct StabilityResult
     int       refusedTrivial       = 0;       // finishes that converged to y = z
     int       saddles              = 0;       // stationary, Hessian not positive definite
     int       notConverged         = 0;       // iteration or step budget spent
+
+    //  TERMINATION ON THE RESIDUAL (C682 S4; file header).
+    int       starts               = 0;       // trial starts run, every path
+    int       stepExitsContinued   = 0;       // activity path: step under ssTol, residual not: went on
+    int       trivialApproach      = 0;       // EoS path: Michelsen's r_t test ended the substitution
+    scalar    residualMax          = 0.0;     // largest stationarity residual a substitution ended on
 };
 
 //  The marginal band's inner edge.  tm is dimensionless (a Gibbs energy per
@@ -165,6 +262,10 @@ struct StabilityResult
 //  and of any activity model's own iteration, and a trial closer to the feed
 //  than 1e-3 in every mole fraction is the trivial point, not a phase.
 constexpr scalar tmMarginalFloor    = 1.0e-8;
+
+//  The stationarity residual under which the activity path's substitution
+//  may stop (file header): sqrt(tmMarginalFloor).
+constexpr scalar tmStationarityTol  = 1.0e-4;
 
 //  The flash's own refusal threshold: a trial phase with tm below this makes
 //  the test say `unstable` (the default of `michelsenTPD`'s `tmTol`).  The
@@ -205,6 +306,32 @@ StabilityResult michelsenTPD(const Phase&    phase,
     int             maxIter   = 100,
     scalar          ssTol     = 1.0e-6,
     const StabilityStarts& extra = StabilityStarts{});
+
+//  THE SAME TEST FOR ANY PAIR OF PHASES (C682 S4): the tangent plane is drawn
+//  at z on `reference` (h_i = ln z_i + ln c_i(z)), the trial phases are priced
+//  on `trial`.  For an equation of state: reference = EosTrialPhase on the
+//  given phase's root, trial = EosTrialPhase(lowerGibbs).  Starts: one per
+//  pure component, the perturbed feed, and `extra.compositions` (the caller's
+//  Wilson pair z K_W and z / K_W and the incipient phase: Part I eqs. 29a-b).
+//  The substitution ends on the stationarity residual `residualTol` or on the
+//  trivial approach, and every start is finished by the restricted-step
+//  Newton (gradient 1e-10): `extra.secondOrder` is implied.  `unstable` =
+//  tmMin < tmTol.  What a clean result says is "no negative distance found
+//  from `starts` starts", never "stable": a search, not a proof.
+StabilityResult michelsenTPD(const TrialPhase& reference,
+    const TrialPhase& trial,
+    const sVector&    z,
+    const StabilityStarts& extra = StabilityStarts{},
+    scalar            tmTol       = -tmMarginalFloor,
+    int               maxIter     = 100,
+    scalar            residualTol = 1.0e-9);
+
+//  The smallest eigenvalue of the tangent-plane Hessian AT THE GIVEN PHASE,
+//  H_ij = delta_ij + sqrt(z_i z_j) M_ij(z) (eq. 55 at W = z, where g = 0).
+//  Positive: z is a local minimum of its own tm (stable or metastable).
+//  Zero or negative: z is intrinsically unstable (on or inside the spinodal).
+//  NaN when the model has no value at z.
+scalar tangentPlaneHessianLambdaMin(const TrialPhase& reference, const sVector& z);
 
 //  The work line of a second-order test (C550 S1): probes, substitution steps,
 //  Newton iterations, evaluations, the minima with their tm and composition,

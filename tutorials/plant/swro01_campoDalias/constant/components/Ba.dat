@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: barium ion (Ba+2)  -- CASE-LOCAL ionic component
+
+  A master ion of the electrolyte catalogue used AS a flowsheet
+  component, so a process stream can carry a water ANALYSIS (the
+  membrane scaling audit speciates the stream per module).  Name
+  matches the `species` key in the model-species catalogue (constant/species/); MW is
+  the same row (USGS PHREEQC, public domain).
+
+  nonvolatile: an ion never enters the vapour; the membrane unit op
+  treats it as a rejected solute (per-ion solution-diffusion).
+  dissociation 1: one osmotically active particle per mole of ion
+  (the analysis already lists ions, not salts).
+
+  NOT A DALIAS MEASUREMENT.  The case study's Table 2 reports no barium; the
+  feed carries 45 nmol/kg, a published Mediterranean inflow value (Roy-Barman
+  et al., Chem. Geol. 511 (2019) 431-440), so that barite has a saturation
+  index to report.  See 0/seawater and the README.
+\*---------------------------------------------------------------------------*/
+
+name           Ba;
+formula        "Ba+2";
+
+MW             137.327;          // g/mol, the species record's value (constant/species/Ba.dat)
+role        nonvolatile;
+dissociation   1;              // already an ion: 1 particle/mol
+
+// Bridge to the aqueous master species of the same spelling -- two
+// identity spaces, one DECLARED crossing (identifier typing, 2026-07-25).
+aqueousMapping ( { species Ba; nu 1; } );

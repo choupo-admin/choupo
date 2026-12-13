@@ -206,8 +206,42 @@ quoted without them is not comparable with another.
   writes does not yet reach the opened case (DEV.md 4c C157): run the two
   modes with a local build to simulate the process on your own fit.
 
+## 6b. A weak acid split by the pH, and ions tied to one rejection (C661 S)
+
+`aqueousSplit { component boron; acid H3BO3; base BOH4; pH <number|solve>; ... }`
+carries one apparent component as an acid and its base, each with its own
+intrinsic rejection (`transport constantRejection;` only).  `pH 8.2;` is a
+DECLARED label and needs `pHSource "..."`; `pH solve;` takes the pH the case's
+aqueous package solves for the module inlet (electroneutrality, the analysis'
+charge imbalance included) and takes no `pHSource`.  The run line says
+`SOLVED` or `DECLARED`; `split_pH` is the pH used either way.  One pH per
+module: it is frozen at the inlet.
+
+In `transportParameters { rejection { ... } }` a solute may be written
+`Na ( sameAs Cl );`: it takes the intrinsic rejection of `Cl` (a number or a
+`fromRatedTest` value; no chains).  Charged ions tied to one reference keep the
+permeate electroneutral, which constantRejection checks at every station.
+
 ## 7. Licence
 
 Choupo is GPL-3.0-or-later: free to use, also commercially; the name is a
 trademark.  Your data and your fitted records are yours; a case you
 publish carries whatever licence you give it.
+
+## Osmotic pressure from the package, and the scaling audit (C661 M)
+
+- `osmotic { model package; }` in a `spiralWoundModule` `operation {}` prices
+  pi = -R T ln a_w / v_w from the case's declared
+  `equilibrium { aqueous { activityModel { model pitzerHMW; } } }`, at the wall
+  and at the permeate. Every solute needs an `aqueousMapping` (a salt: its
+  `dissociatesTo`). Default stays van't Hoff. The run prints the source and the
+  feed pressure beside van't Hoff's. Theory: `sec:osmotic-package`.
+- `scaling { ... }` is a SIBLING of `operation {}`; written inside it the unit
+  refuses by name (it used to be ignored silently).
+- The scaling audit admits components with no ions.dat row under their own name
+  when their declared mapping reaches master species that have one (neutral
+  species, titrants); the run announces them.
+
+## A seawater plant on an ion basis (C661 swro01)
+
+`tutorials/plant/swro01_campoDalias` runs the plant's water analysis as ion components (eleven ions, boric and silicic acid) on Pitzer-HMW: the pH is solved (`pH solve;` in the split, section `sec:aqueous-split-ph`), boron is split at each module's solved pH, a `reagentDoser` takes the first-pass permeate to pH 10, the module flux reads `osmotic { model package; }` (`sec:osmotic-package`), `constantRejection ( sameAs <solute> )` ties ions to one rejection (`sec:constant-rejection-sameas`), and the pressure exchanger carries a declared installed rotor count and an adiabatic energy balance (`sec:px-energy`).  Numbers (README of the case): 2.646 kWh/m3 of product, W_sep_min 1.025 kWh/m3, eta_II 0.387, product boron 0.445 mg/L.  The modules are isothermal by hypothesis; a flowsheet pass costs about 47 s.

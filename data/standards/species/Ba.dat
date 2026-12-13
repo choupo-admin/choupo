@@ -68,3 +68,14 @@ transport
         }
     }
 }
+
+volumetric
+{
+    //  STANDARD-STATE (infinite-dilution) partial molar volume,
+    //  CONVENTIONAL scale V0(H+) = 0 (see the convention profile:
+    //  only electroneutral sums are physical).
+    V0          { value -12.47; unit cm3/mol; }
+    convention  MilleroConventional-v1;
+    Trange      ( 293 303 );   // 25 C table; +-5 K working band, extrapolation announced by the consumer's domain refusals
+    source      "Millero, Chem. Rev. 71 (1971) 147, Table III (Conventional Partial Molal Volumes of Ions in Water at 0, 25 and 50 degC), 25 degC block, p. 162, row Ba2+ -- PRIMARY PAGE READ 2026-12-09 (text layer of the scan, C661 V2).  Millero states the table is itself taken from the compilation of his ref 81";
+}

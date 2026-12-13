@@ -52,11 +52,22 @@ struct ProfileMarker
     std::string    label;
 };
 
+//  A further table the unit publishes beside its profile (C661 G: the
+//  spiral-wound module's `scaling` table, one row per station).  Same shape as
+//  the profile: the xAxis column first, then the others in the map's order.
+struct UnitSideTable
+{
+    std::string                                  name;
+    std::string                                  xAxis;
+    std::map<std::string, std::vector<scalar>>   columns;
+};
+
 struct UnitProfile
 {
     std::string                                  xAxis;       // e.g. "V" or "stage"
     std::map<std::string, std::vector<scalar>>   columns;
     std::vector<ProfileMarker>                   markers;
+    std::vector<UnitSideTable>                   sideTables;
 };
 
 } // namespace Choupo

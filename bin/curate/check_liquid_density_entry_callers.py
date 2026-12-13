@@ -44,7 +44,8 @@ NAME = "check_liquid_density_entry_callers"
 ALLOWED = {
     "src/unitOperations/rotating/Pump.cpp": 1,
     "src/unitOperations/reactor/CSTR.cpp": 1,
-    "src/unitOperations/membrane/SpiralWoundModule.cpp": 1,    # the module's feed density (C402)
+    "src/unitOperations/membrane/SpiralWoundModule.cpp": 2,    # the module's feed density (C402); pure water's molar volume for the package osmotic law, pi = -RT ln a_w / v_w (C661)
+    "src/thermo/ThermoPackage.cpp": 2,                         # the solute pressure leg: apparent molar volume from the solution and the solvent densities, V = m/rho_all - m0/rho_solv (C661)
     "src/unitOperations/membrane/RatedTestInversion.cpp": 1,   # the rated-test probe's feed density (C402)
     "src/unitOperations/electrochem/EDCell.cpp": 1,            # the electrodialysis channel's solution density (C421)
     "src/unitOperations/batch/BatchDiafilter.cpp": 1,          # the holdup's density, the make-up's too (C402)

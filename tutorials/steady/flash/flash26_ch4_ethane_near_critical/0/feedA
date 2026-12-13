@@ -1,0 +1,19 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*--- Choupo stream state.  Feed of flash A (flash26: 1 kmol/h of methane + ethane,
+     z_CH4 = 0.15, at the flash's own T and P). ---*/
+
+componentMolarFlows
+{
+    CH4       0.15 kmol/h;
+    ethane    0.85 kmol/h;
+}
+
+T               295 K;
+P               5300000 Pa;
