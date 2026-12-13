@@ -108,6 +108,11 @@ COVERED_BY_NOTHING = [
       "bin/curate/fixtures/thermoml/*", "bin/curate/rrho_species.json"],
      "published coefficient tables and data files of other authors: their "
      "licence is per record, as for data/"),
+    (["bin/curate/fixtures/swroLumpedHost/**"],
+     "case dictionaries of a curation fixture (swro01's lumped-basis host kept for the"
+     " gates that probe a lumped salt, C661; data records, they are not code)"),
+    (["gui/tests/fixtures/swro01/**"],
+     "a recorded run of swro01 the GUI tests read (C661 plots): engine output, not code"),
     (["bin/curate/fixtures/neutralMasterMineral/*"],
      "case dictionaries of a curation fixture (data records, out of this slice; "
      "they take comments but are not code)"),

@@ -5103,9 +5103,7 @@ ThermoPackage::aqueousSolutePressureLeg(scalar T, scalar P, const sVector& x) co
 {
     SolutePressureLeg leg;
     const std::size_t N = std::min(n(), x.size());
-    std::size_t iw = N;
-    for (std::size_t i = 0; i < N; ++i)
-        if (components_[i].name() == "water") { iw = i; break; }
+    std::size_t iw = findAqueousSolvent();               // the declared solvent (default water)
     if (iw >= N || !(x[iw] > 0.0)) return leg;
 
     const std::size_t iSalt = hasElectrolyte() ? electrolyte().soluteIndex() : n();

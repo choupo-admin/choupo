@@ -1342,7 +1342,7 @@
         "key": "chemistry",
         "name": "Equilibrium reaction records (dissolution, association, gas-liquid)",
         "source": "data/standards/chemistry/",
-        "count": 233,
+        "count": 234,
         "since": "Choupo-2612"
       },
       {
@@ -1391,7 +1391,7 @@
         "key": "parameters.Pitzer",
         "name": "Pitzer (Harvie-Moller-Weare) ion-interaction pairs",
         "source": "data/standards/parameters/Pitzer/",
-        "count": 182,
+        "count": 192,
         "since": "Choupo-2612"
       },
       {

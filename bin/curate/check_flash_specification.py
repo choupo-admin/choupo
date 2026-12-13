@@ -44,8 +44,13 @@ The gate holds, from runs it performs itself:
       point; the specified value given twice; the pair's UNKNOWN declared;
       a vapour fraction outside [0, 1]; a search starved of iterations (the
       verdict refuses -- the unconverged state is NOT published); an entropy
-      asked of an electrolyte package (evaporator07's eNRTL brine) -- while a (P, H)
-      specification on that same package answers, its S withheld and said.
+      asked of an electrolyte package with no ln-gamma accessor (evaporator11's
+      Olsson NaOH; until C661 this arm used evaporator07's eNRTL brine, which
+      the aqueous caloric door now prices) -- while a (P, H) specification on
+      that same package answers, its S withheld and said.  AND the eNRTL brine
+      now ANSWERS a (P, S) specification: the round trip from (350 K, 1 atm)
+      recovers T, and S(350) - S(330) equals the integral of dH/T between them
+      (trapezoid on the two states, to 1 %).
   (e) THE VERDICT IS CONVERGENCE.H'S: every run announces its controls
       (`[convergence] flashSpec.<pair>: DEFAULT controls`) and names the
       criterion that decided (the degenerate one-equation case, raw).
@@ -320,6 +325,7 @@ def arm_d(tmp):
     bt = "benzene 0.4; toluene 0.6;"
     w = WITNESS / "constant"
     br = ROOT / "tutorials/steady/evaporation/evaporator07_nacl_enrtl/constant"
+    ol = ROOT / "tutorials/steady/evaporation/evaporator11_naoh_olsson_50wt/constant"
     probes = [
         ("pair", b, op("x", bt, "pair PT; P 1e5; H 0;"),
          "not a specification this engine solves"),
@@ -336,9 +342,9 @@ def arm_d(tmp):
         ("starved", b, op("x", bt, "pair PH; P 1e5; targetFrom { T 370; P 1e5; }",
                           "convergence { tolerance 1e-12; relTol 0; maxIter 1; }"),
          "did not meet its tolerance"),
-        ("electrolyte", br, op("x", "NaCl 0.03; water 0.97;",
+        ("electrolyte", ol, op("x", "NaOH 0.1; water 0.9;",
                                "pair PS; P 1 atm; S 0;"),
-         "an ELECTROLYTE liquid has no entropy"),
+         "its liquid entropy is not defined here"),
     ]
     n = 0
     for tag, cst, o, needle in probes:
@@ -352,8 +358,8 @@ def arm_d(tmp):
     #  ...and on the SAME package an enthalpy specification still answers:
     #  the entropy is then not published, and the run says why (a by-product
     #  that cannot be priced is withheld, never priced on a neighbouring rung).
-    d = props_case(tmp, "d_electrolytePH", br, [op(
-        "x", "NaCl 0.03; water 0.97;",
+    d = props_case(tmp, "d_electrolytePH", ol, [op(
+        "x", "NaOH 0.1; water 0.9;",
         "pair PH; P 1 atm; targetFrom { T 350 K; P 1 atm; }")])
     rc, out, err = run(d)
     dd = diags(result_json(out)).get("x", {})
@@ -362,6 +368,28 @@ def arm_d(tmp):
              f" said (exit {rc}; S published: {'S' in dd})")
     elif not rel(dd.get("T", math.nan), 350.0) <= 1e-8:
         fail(f"(d) electrolyte PH: recovered T = {dd.get('T')} against 350 K")
+    #  C661: the eNRTL brine's entropy is priced (S = (H - G)/T on one surface);
+    #  a PS round trip recovers T and dS matches the integral of dH/T.
+    st = {}
+    for T0 in (330.0, 350.0):
+        d = props_case(tmp, "d_enrtlPS_%d" % T0, br, [op(
+            "x", "NaCl 0.03; water 0.97;",
+            "pair PS; P 1 atm; targetFrom { T %r K; P 1 atm; }" % T0)])
+        rc, out, err = run(d)
+        dd = diags(result_json(out)).get("x", {})
+        if rc != 0 or "S" not in dd or "H" not in dd:
+            fail(f"(d) electrolyte PS (eNRTL, {T0} K): wanted a converged state with"
+                 f" S published (exit {rc})")
+            return n
+        if not rel(dd.get("T", math.nan), T0) <= 1e-8:
+            fail(f"(d) electrolyte PS: recovered T = {dd.get('T')} against {T0} K")
+        st[T0] = dd
+    dS = st[350.0]["S"] - st[330.0]["S"]
+    dH = st[350.0]["H"] - st[330.0]["H"]
+    integ = dH * 0.5 * (1.0 / 330.0 + 1.0 / 350.0)
+    if not rel(dS, integ) <= 1e-2:
+        fail(f"(d) electrolyte PS: S(350) - S(330) = {dS:.6g} J/(mol K) against"
+             f" the integral of dH/T {integ:.6g}")
     return n
 
 

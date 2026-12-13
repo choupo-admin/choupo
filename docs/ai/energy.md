@@ -347,8 +347,10 @@ work), `W_sep_min_kW` (sum of G of the outlets minus the inlets, each boundary
 composition re-priced as a liquid at T0 and 101325 Pa through the package; an
 aqueous electrolyte goes through the aqueous caloric door), `Ex_residual_kW`
 (the difference: residual pressure and heat leaving), `eta_II = W_sep_min / W`
-and `W_sep_min_reason` (the named refusal where the door refuses; the number
-columns are then blank).  Plots > Balance > Second law draws the work supplied
+and `W_sep_min_reason` (the named refusal where the door refuses, or where a
+boundary stream carries a component above its critical temperature at T0 -- a
+permanent gas has no liquid to be priced as, so gas-phase plants print no
+W_sep_min; the number columns are then blank).  Plots > Balance > Second law draws the work supplied
 against W_sep_min at the foot of the chart.  Theory: `sec:least-work-separation`.
 
 ## Entropy of an aqueous electrolyte liquid (C661 A1, A1b)

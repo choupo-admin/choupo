@@ -422,8 +422,29 @@ SecondLawCounts writeSecondLaw(const ReportContext& ctx,
                     throw std::runtime_error("non-finite G for stream '" + s.name + "'");
                 return G;
             };
+            //  A component above its critical temperature at T0 has no liquid
+            //  there: its liquid leg is a continued numerical surface, not a
+            //  state, so the re-pricing "as a liquid" has no meaning for a
+            //  stream that carries it (a permanent gas: H2, CO, N2, O2, CH4).
+            //  Refused BY NAME and BEFORE any stream is priced, so a gas-phase
+            //  plant reads no liquid record for a number it does not print.
+            const auto liquidAtT0 = [&](const ProcessStream& s)
+            {
+                for (std::size_t i = 0; i < s.z.size(); ++i)
+                {
+                    if (!(s.z[i] > 0.0)) continue;
+                    const scalar Tc = ctx.thermo.comp(i).Tc();
+                    if (std::isfinite(Tc) && Tc > 0.0 && Tc <= T0)
+                        throw std::runtime_error("stream '" + s.name + "' carries "
+                            + ctx.thermo.comp(i).name() + " above its critical temperature"
+                              " at T0 (no liquid to price it as; no gas-phase least-work rung)");
+                }
+            };
             try
             {
+                for (int side = 0; side < 2; ++side)
+                    for (const ProcessStream* sp : (side ? g.bOut : g.bIn))
+                        if (sp->category.empty()) liquidAtT0(*sp);
                 for (int side = 0; side < 2; ++side)
                     for (const ProcessStream* sp : (side ? g.bOut : g.bIn))
                     {

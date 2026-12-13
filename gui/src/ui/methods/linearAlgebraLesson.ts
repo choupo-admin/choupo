@@ -405,7 +405,7 @@ export const LA_STEPS: readonly LessonStep[] = [
     ],
     note: "In the engine: the stability test states the tangent-plane question "
       + "(src/solver/StabilityTest.H:39-43) and evaluates the tangent-plane distance tm "
-      + "(src/solver/StabilityTest.cpp:71-75). The positive-definiteness of the Hessian of G rules out "
+      + "(src/solver/StabilityTest.cpp:133-137). The positive-definiteness of the Hessian of G rules out "
       + "only an infinitesimal split; the engine's test also asks the finite one.",
   },
   {
