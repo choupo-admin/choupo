@@ -342,6 +342,11 @@ inline void appendTemperatureSeries(std::ostringstream& os, const DictPtr& r)
 {
     if (!r->found("temperatureSeries")) return;
     const std::string who = "pitzer pair record temperatureSeries";
+    if (!r->found("tCorrelationForm") || r->lookupWord("tCorrelationForm") != "temperatureSeries")
+        throw std::runtime_error(who + ": the record carries a temperatureSeries block but does"
+            " not declare `tCorrelationForm temperatureSeries;` -- dead data is a lie; declare"
+            " the form or remove the block");
+    os << "tSeries 1; ";
     auto blk = r->subDict("temperatureSeries");
     for (const auto& k : blk->keys())
     {
@@ -434,15 +439,9 @@ inline std::string resolveTCorrelationForm(const DictPtr& p,
                        || p->found("dCphi_dT") || p->found("dbeta2_dT");
     const std::string declared =
         p->found("tCorrelationForm") ? p->lookupWord("tCorrelationForm") : "";
-    const bool hasSeries = electrolyte::flatHasAnySeries(p);
-    if (hasSeries && declared != "temperatureSeries")
-        throw std::runtime_error("pitzer pair " + pairName
-            + ": the record carries a temperatureSeries block but does not declare"
-              " `tCorrelationForm temperatureSeries;` -- dead data is a lie; declare"
-              " the form or remove the block");
     if (declared == "temperatureSeries")
     {
-        if (!hasSeries)
+        if (!electrolyte::flatHasAnySeries(p))
             throw std::runtime_error("pitzer pair " + pairName
                 + ": tCorrelationForm temperatureSeries declared but the record carries"
                   " no temperatureSeries block");
@@ -592,7 +591,7 @@ inline DictPtr findPitzerPair(const std::string& cation, const std::string& anio
             if (p->lookupWord("cation") == cation && p->lookupWord("anion") == anion)
             {
                 for (const auto& k : p->keys())
-                    if (k.rfind("tSeries_", 0) == 0 || k == "alternativeSets")
+                    if (k.rfind("tSeries", 0) == 0 || k == "alternativeSets")
                         throw std::runtime_error("pitzer pair " + cation + "-" + anion
                             + ": '" + k + "' in the flat list " + cl.string()
                             + " -- write the record in the mirrored per-file home"

@@ -31,6 +31,7 @@
 
 #include "thermo/PairAudit.H"
 #include "core/Dictionary.H"
+#include "thermo/electrolyte/PitzerTemperatureSeries.H"
 
 #include <cmath>
 #include <string>
@@ -104,8 +105,7 @@ inline TemperatureSpan pitzerSpan(const DictPtr& flat, const std::string& pair)
     const bool hasT = flat && (flat->found("sp_q1") || flat->found("dbeta0_dT")
                             || flat->found("dbeta1_dT") || flat->found("dCphi_dT")
                             || flat->found("dbeta2_dT")
-                            || flat->found("tSeries_beta0") || flat->found("tSeries_beta1")
-                            || flat->found("tSeries_beta2") || flat->found("tSeries_Cphi"));
+                            || flatHasAnySeries(flat));
     if (hasT)
     {
         s.lo = flat->lookupScalarOrDefault("TvalidLo", 273.15);

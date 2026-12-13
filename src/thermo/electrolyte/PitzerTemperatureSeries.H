@@ -209,12 +209,11 @@ inline const char* const* seriesQuantities()
     return q;
 }
 
+// The bridge writes the single presence key `tSeries` beside the per-quantity keys: ONE
+// probe (a missing key is the common case on a hot path, and each probe costs).
 inline bool flatHasAnySeries(const DictPtr& flat)
 {
-    if (!flat) return false;
-    for (const char* const* q = seriesQuantities(); *q; ++q)
-        if (flat->found(std::string("tSeries_") + *q)) return true;
-    return false;
+    return flat && flat->found("tSeries");
 }
 
 // Read the series of quantity `q` from the FLAT keys the bridge writes.
