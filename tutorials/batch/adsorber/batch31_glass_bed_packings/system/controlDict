@@ -1,0 +1,20 @@
+/*---------------------------------------------------------------------------*\
+  batch31_glass_bed_packings / system/controlDict
+
+  Time control of the glass-column bed: 4260 s is 1.4 t_st of the slowest
+  packing (13X), written in 120 equal intervals of 35.5 s so
+  that the page replays 121 engine instants.  The faster beds (5A, carbon)
+  saturate earlier and keep their plateau.  timeStepping adaptive: the
+  L-stable Rosenbrock23 (the LDF is stiff), as batch13.
+\*---------------------------------------------------------------------------*/
+
+application   choupoBatch;
+description   "A laboratory glass column of CO2/N2 on seven packings: the particle diameter, shape, voidage and material move the pressure drop and the breakthrough front, all from the engine";
+
+verbosity     3;
+
+startTime       0;        // s
+endTime         4260;     // s   (1.4 t_st of 13X)
+deltaT          0.05;     // s   (only relevant in timeStepping fixed)
+writeInterval   35.5;     // s   (120 intervals)
+timeStepping    adaptive; // Rosenbrock23

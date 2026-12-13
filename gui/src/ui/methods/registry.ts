@@ -65,9 +65,9 @@ export type MethodToolId =
   | "what-is-temperature" | "flash-operating-line" | "bjerrum" | "salt-mixing"
   | "thermometer-trust" | "property-trust" | "property-data-sources"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
-  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "glass-column" | "heat-between-two-streams" | "reactor-balances"
+  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "column-system" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation"
   | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments"
-  | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "four-ways-mixture"
+  | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "mixture-equilibrium" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "unifac-theory"
   | "pcsaft-theory" | "ponchon-savarit" | "claus-gibbs"
   | "sle-pair"
@@ -654,6 +654,21 @@ export const METHOD_TOOLS: MethodTool[] = [
     teaches: "The specification of a fit request, the weighted least-squares fit of an NRTL pair and the weights the engine uses, the held-out error and its measurement floor, the independence of the test, the acceptance band declared before the fit, the coverage of the verdict over the requested range, and the statement of a decision, on the shipped methanol-water case.",
     theory: "ch:fittable",
   },
+  //  C674 (2026-12-13), review finding S2 of 2026-12-12: the DOOR of the Liquid-mixture models family.  The
+  //  chapter starts at the system, a liquid mixture in contact with its vapour, writes the equality of
+  //  fugacities, the gamma-phi and phi-phi routes, modified Raoult as the low-pressure case, the activity
+  //  coefficient as the derivative of the excess Gibbs energy (Gibbs-Duhem as a check), deviations, the
+  //  azeotrope and the split into two liquids, and the map of the family; its worked example is a live run
+  //  of two composition scans of choupoProps on ethanol + water at 343.15 K.
+  {
+    id: "mixture-equilibrium", level: "core",
+    blurb: "Fugacity, gamma-phi and phi-phi, activity, and the map of the models.",
+    label: "A liquid mixture and its vapour: fugacity, activity and the models",
+    discipline: "Thermodynamics", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "The system of every liquid-mixture model: a liquid in contact with its vapour at fixed temperature and pressure and the criterion of equal fugacities; the two ways to write the fugacity of the liquid (gamma-phi with the saturated-vapour coefficient and the Poynting factor in the reference, and phi-phi with one equation of state); modified Raoult's law as the low-pressure case and Raoult's law as gamma = 1; the activity coefficient as the derivative of the excess Gibbs energy and the Gibbs-Duhem equation as a check; positive and negative deviations, the azeotrope and the condition for a liquid to split in two; the map of the family (which model asks for which information, and what lies outside it: electrolytes and dissolved gases). One live engine run, ethanol and water at 343.15 K with the ideal solution and NRTL, with the modified Raoult reconstruction, the Gibbs-Duhem residual and the azeotrope read on its rows, and four problems on new states.",
+    theory: "sec:mixture-equilibrium",
+  },
   {
     //  THE MODELS LESSON the owner asked for by name (2026-08-31: "o COSMO,
     //  PC-SAFT etc tem de ser bem apresentados aos alunos").  One ladder --
@@ -820,6 +835,22 @@ export const METHOD_TOOLS: MethodTool[] = [
     teaches: "The equilibrium flash as one stage: the component balance as an operating line of slope -L/V through (z, z) on the x-y diagram, the vapour fraction by the lever rule, K-values as the engine's thermodynamics gives them, the Rachford-Rice equation with the engine's phase test and solver, and the bubble and dew points as its two limits.",
     theory: "ch:flash",
   },
+  //  C674 (2026-12-13): the DOOR of the Distillation family.  The chapter starts at the column as
+  //  a system (feed, two products, reflux, two duties), writes the balances that hold for every
+  //  variant of it, and says which chapter of the family treats which variant.  Its example is a
+  //  live run of steady/distillation/column36_glass_pilot.  KIND "construction" like its
+  //  neighbours; it is registered AFTER the flash, so the rule "the flash comes first among the
+  //  constructions" (flashOperatingLineTool.test.ts) is read on registry order, while the family
+  //  order of the chapters is the curriculum tree's.
+  {
+    id: "column-system", level: "core",
+    blurb: "Balances of feed, products, reflux and duties that hold for every column.",
+    label: "The column as a system",
+    discipline: "Separations & phase equilibria", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "A distillation column as a system with one boundary: the overall and component balances of feed, distillate and bottoms, the reflux and the condenser, the boil-up and the reboiler, the energy balance with the two duties and the state of the feed, the balance on a section as the operating line, the degrees of freedom and the independence of specifications; the variants of industry (packing, batch, reactive, azeotropic, vacuum, several feeds) and the chapter that treats each; the pilot column of the engine run live with every balance closing, and five open problems on new states with worked solutions.",
+    theory: "sec:column-system",
+  },
   {
     id: "glass-column", level: "core",
     blurb: "Plates, flows and temperatures of a distillation column, drawn in 3D.",
@@ -828,6 +859,19 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page"],
     teaches: "A distillation column as a stack of plates, drawn in three dimensions from the engine's full MESH solution of a pilot glass column of benzene and toluene (or the industrial column of the same mixture): the temperature, liquid and vapour composition and the flows of every stage, the condenser, reflux, boil-up and reboiler; what the engine computed (profiles, flows, duties, tray rating), what the page derives from engine numbers (stage flows where unpublished) and what is drawn for the eye (froth, bubbles, motion, the timbre of the sound); the motion as the animation of a steady state.",
     theory: "sec:column-as-a-system",
+  },
+  //  C705 A2 (2026-12-13): the glass adsorption column, real mode.  The page runs
+  //  batch/adsorber/batch31_glass_bed_packings LIVE with one of seven packings
+  //  written as dictionary overrides and draws the bed at true scale on the
+  //  glass lab kit; the time cursor and the comparison are slice A3.
+  {
+    id: "glass-adsorber", level: "core",
+    blurb: "A glass adsorption column with seven packings, drawn at true scale.",
+    label: "The glass adsorption column",
+    discipline: "Separations & phase equilibria", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "A fixed bed of adsorbent in a 50 mm glass column at true scale, from the engine's run of the bed in time with one of seven packings (13X beads of 1, 2 and 4 mm, extrudates, powder, 5A beads, activated-carbon granules): the pressure drop of the Ergun equation read on a differential gauge, the breakthrough time and the stoichiometric time, the capacity used and the length of unused bed; what each packing changes (pressure drop, width of the front, capacity) and what it does not; what the engine computed, what the page divides, what is assumed sample data and what is drawn for the eye.",
+    theory: "sec:packing-of-a-fixed-bed",
   },
   //  C551 (2026-11-30): the LIMITS of a fitted activity model, chapter Limits of
   //  the Mixtures family.  Since 2026-12-06 a handbook chapter:
@@ -992,6 +1036,32 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "reference", "assumption"],
     teaches: "Humidity ratio, saturation and relative humidity, dew point, adiabatic-saturation and wet-bulb temperatures and the enthalpy of humid gas: each defined with its relation as the engine evaluates it and its validity, on the chart of any carrier gas and condensable at a set total pressure; heating, cooling below the dew point, adiabatic humidification and mixing as paths on the chart.",
     theory: "ch:drying",
+  },
+  //  C674 (2026-12-13): the Absorption and extraction family's DOOR.  The chapter starts at the
+  //  system, two immiscible phases in counter-current contact and one solute passing between them,
+  //  and writes the balances that hold for absorption, stripping and liquid-liquid extraction (the
+  //  solute balance, the operating line, the equilibrium line, the minimum solvent, the driving
+  //  force); its worked example is a live run of steady/absorption/absorber01_NH3_water.
+  {
+    id: "phase-contact", level: "core",
+    blurb: "Absorption, stripping and extraction: one solute balance, two lines, least solvent.",
+    label: "Two phases in counter-current contact",
+    discipline: "Separations & phase equilibria", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "The system common to absorption, stripping and liquid-liquid extraction: two immiscible phases in counter-current flow and a solute passing from the feed phase to the solvent phase; composition as a ratio to the solute-free phase, the solute balance of the whole equipment and of a section (the operating line), the equilibrium line and its dependence on temperature, the minimum solvent ratio, the driving force at the two ends, and the variants (physical and chemical absorption, stripping, dilute and ternary extraction, plates, packing and mixer-settlers) with the chapter of the family that treats each; one column carried through the engine's absorber on a live run, with the operating line checked stage by stage, and four problems on new states.",
+    theory: "sec:phase-contact",
+  },
+  //  COMMISSIONED 2026-12-12 (C674, the review finding S2): the FIRST chapter of the Adsorption family, at
+  //  the system (a fluid, a solid and a capacity) before the isotherm regression; two live runs of
+  //  choupoBatch (the closed vessel batch11_adsorber_henry and the bed batch31_glass_bed_packings).
+  {
+    id: "adsorption-operation", level: "core",
+    blurb: "Adsorption as a system: capacity, tank, bed and regeneration cycle.",
+    label: "Adsorption as an operation: a fluid, a solid and a capacity",
+    discipline: "Separations & phase equilibria", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "The system common to every adsorption equipment: a fluid with a solute, a porous solid and the solute balance between them; capacity as the isotherm and the kinds of it (Henry, Langmuir, Freundlich, BET, Sips, Toth, Dubinin-Radushkevich and Astakhov) with when each is used; several solutes, the extended Langmuir form, selectivity and displacement; the stirred tank as an operating line that meets the isotherm; the fixed bed as a front with a stoichiometric time t_st = L (eps + rho_b q / c) / u, a breakthrough and a length of unused bed; the resistances in series that set the rate; gas and liquid as the fluid; regeneration and why a bed works in cycles (temperature swing, pressure swing, elution); the map of the family. Two live engine runs, a closed vessel and the glass bed, and four problems on new states.",
+    theory: "sec:adsorption-operation",
   },
   {
     id: "kremser", level: "core", blurb: "Absorption factor and Kremser equation against the engine's stagewise absorber.", label: "Stagewise absorption and stripping",

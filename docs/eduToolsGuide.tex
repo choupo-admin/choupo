@@ -348,6 +348,30 @@ of 1000~kW, and the drip follows the reflux $L_0$ against a reference of 100~kmo
 choices of the page.  Theory: Section~\ref{sec:column-as-a-system}.
 \declaredanchor{sec:column-as-a-system}
 
+\subsection*{The glass adsorption column \quad(\code{tool=glass-adsorber})}\label{sec:edu-glass-adsorber}
+The second page built on the glass-lab kit, and the laboratory form of the breakthrough experiment.  The page runs the engine's fixed
+bed (case \code{batch/adsorber/batch31\_glass\_bed\_packings}, 15~\% CO$_2$ in N$_2$ at 298~K and 1~bar, $u = 0.05$~m/s, gas in downflow,
+Ergun closure, 30 cells) live in the browser with one of seven packings chosen by a selector, each written as dictionary overrides of the
+one case (13X beads of 1, 2 and 4~mm, 13X extrudates, 13X powder, 5A beads, activated-carbon granules; the card lists the keys each one
+writes).  It draws a 50~mm glass column at true scale with 0.50~m of packed bed: only the layer of particles against the glass is drawn,
+the camera-facing half of it, each particle at its true size (about $\pi D L / (0.866\,d^2)$ over the bore); above the tier's cap of
+instances (12\,000 on the highest tier) and always for the powder, whose grains are below the resolution of the picture, that layer is an
+opaque surface of discs at the true pitch.  Beside the column stand the instruments: a rotameter on the feed, a digital differential
+pressure across the bed in pascals, the pressures at the inlet cell and at the outlet, a CO$_2$ analyser on the outlet and a chart
+recorder drawing the breakthrough curve with the engine's marks at 5, 50 and 95~\% and the stoichiometric time.  No bubbles (a dry gas bed
+does not bubble), no U-tube manometer (water at a typed density would be a constant standing in for a property), no Bourdon gauge (100~Pa
+does not move one) and no thermometer (the bed is isothermal by declaration) are drawn.
+\emph{What is the engine's:} the breakthrough and stoichiometric times, the pressure drop of the Ergun equation (measured from the centre of
+the first cell, half a cell short of the inlet face, and the gauge says so), the pressures and the outlet fraction against time.
+\emph{What is the page's arithmetic on those:} the capacity used $t_5/t_{st}$ and the length of unused bed $L(1 - t_5/t_{st})$.
+\emph{What is assumed:} the particle diameters, the voidage of the extrudates and the three isotherms (quality \code{teachingOnly}), printed
+as assumed sample data.  \emph{What is illustrative:} the colour of the adsorbent, the arrangement of the particles, the float of the
+rotameter and the room; the extrudate is drawn as a cylinder 1.6 by 3.2~mm while the engine integrates its volume-equivalent sphere.  The
+adsorbent does not change colour as it loads, so the real-glass view shows only the instruments moving; the augmented and schematic views,
+the time cursor and the comparison of two beds are later slices of the same item.  Without WebGL2 the instruments are printed as a table.
+Theory: Section~\ref{sec:packing-of-a-fixed-bed}.
+\declaredanchor{sec:packing-of-a-fixed-bed}
+
 \subsection*{Binary distillation: the McCabe-Thiele method \quad(\code{tool=mccabe})}\label{sec:edu-mccabe}
 The number of equilibrium stages of a binary column by the McCabe-Thiele construction, written as a handbook chapter with a live
 engine, over any pair the catalogue can serve with vapour-liquid equilibrium data.  Its opening paragraph is the chapter's summary:
@@ -435,6 +459,23 @@ bubble-point} (\theorydest{ch:distillation}) for the column and its declared Mur
 Absorption and extraction is read as one family of four chapters, in the order of the curricular tree (\file{docs/design/c674-edutools-home-tree.md}; branch path: 5. Unit operations $>$ Separations $>$ Absorption and extraction): \emph{Stagewise absorption and stripping} (\code{kremser}), \emph{Height of a packed column: transfer units} (\code{transfer-unit}), \emph{Mass-transfer coefficients} (\code{one-flux-many-units}) and \emph{Liquid-liquid extraction (Hunter-Nash)} (\code{hunter-nash}); the order is a suggestion, not a lock.  Since 2026-12-06 they are handbook chapters (\file{docs/design/c535-handbook-chapter.md}): the
 opening paragraph is the summary, the figure and its controls follow at once, one section per quantity or method titled by it, worked
 examples where the quantity is defined, optional problems last, and nothing waits for an answer.
+
+\subsection*{Two phases in counter-current contact \quad(\code{tool=phase-contact})}\label{sec:edu-phase-contact}
+The first chapter of the Absorption and extraction family, written as a handbook chapter.  It starts at the system, before any method: two
+phases that do not mix flow in opposite directions and a solute passes from the feed phase to the solvent phase, as in an absorber, a stripper
+or a liquid-liquid extractor.  Its first figure is the column with the four streams and the boundary of the balance, with the solute-free
+flows $F_s$ and $S_s$ and the solute ratios $Y$ and $X$ on every stream.  Sections, each titled by its quantity: the solute balance of the
+whole equipment, $F_s (Y_\mathrm{in} - Y_\mathrm{out}) = S_s (X_\mathrm{out} - X_\mathrm{in})$; the operating line as the balance on a section;
+the equilibrium line and its change with temperature; the minimum solvent ratio; the driving force at the two ends; and the variants (physical
+and chemical absorption, stripping, dilute and partly miscible extraction; plates, packing and mixer-settlers) in a figure that names, for each,
+what changes and the chapter of the family that treats it.  The worked example is a live run of
+\code{steady/absorption/absorber01\_NH3\_water}: the engine's flows and compositions, the two solute-free flows, the ratios and both sides of
+the solute balance as page arithmetic; the engine's six stages checked against the operating line plane by plane; and the equilibrium ratio of
+each stage, the driving forces and the minimum solvent, which show how the heat of dissolution closes the driving force at the bottom.  Four
+open problems on new states (a scrubber balance, the minimum solvent, a stripper, a dilute extraction) close the chapter, each with its worked
+solution folded apart from the statement and the error most often made; the chapter has no multiple-choice questions.  Theory:
+Section~\ref{sec:phase-contact}.
+\declaredanchor{sec:phase-contact}
 
 \subsection{Stagewise absorption and stripping \quad(\code{tool=kremser})}\label{sec:edu-kremser}
 Counter-current gas absorption and stripping on ideal stages, written as a handbook chapter with a live engine.  The page is the
@@ -1178,6 +1219,20 @@ Adsorption is read as one family of six chapters, in the order of the curricular
 Since 2026-12-06 they are handbook chapters (\file{docs/design/c535-handbook-chapter.md}): the opening paragraph is the summary, the
 figure and its controls follow at once, one section per quantity or method titled by it, worked examples where the quantity is
 defined, optional problems last, and nothing waits for an answer.
+
+\subsection{Adsorption as an operation \quad(\code{tool=adsorption-operation})}\label{sec:edu-adsorption-operation}
+The first chapter of the Adsorption family, written as a handbook chapter.  It starts at the system, before any method: a fluid with a solute, a porous solid and the
+boundary of the balance, drawn in its first figure.  Sections, each titled by its quantity: the solute balance $m(q-q_0)=V(c_0-c)$; capacity as the isotherm; the kinds
+of isotherm (Henry, Langmuir, Freundlich, BET, Sips, Toth, Dubinin and Astakhov) in a figure that gives each its form, its use and its source, and says which the engine
+reads; several solutes, the extended Langmuir form, selectivity and displacement; the stirred tank as an operating line that meets the isotherm; the fixed bed as a front,
+with the stoichiometric time $t_{\mathrm{st}}=(L/u)(\varepsilon+\rho_{\mathrm b}q^{*}/c_{\mathrm f})$ and the length of unused bed; the resistances in series that set
+the rate; gas and liquid side by side; regeneration (temperature swing, pressure swing, elution) and the working capacity of a cycle; and the map of the chapters of the
+family.  Two live engine runs: the closed vessel \code{batch11\_adsorber\_henry}, whose balance line the page draws through the engine's rows to meet the isotherm, and the
+glass bed \code{batch31\_glass\_bed\_packings}, whose breakthrough curve the page draws with $t_{\mathrm b}$ and $t_{\mathrm{st}}$ marked, checks the stoichiometric time on the
+engine's own numbers and reads the shares of the film, the macropores and the micropores.  Four open problems on new states (the dose for a liquid, the stoichiometric time,
+the unused bed, the working capacity) close the chapter, each with its worked solution folded apart and the error most often made; there are no multiple-choice
+questions.  Theory: Section~\ref{sec:adsorption-operation}.
+\declaredanchor{sec:adsorption-operation}
 
 \subsection{Adsorption isotherms from laboratory data \quad(\code{tool=adsorption-isotherms})}\label{sec:edu-adsorption-isotherms}
 \declaredanchor{sec:adsorption-isotherm-fitting}
@@ -1969,10 +2024,29 @@ Section~\ref{ch:column-network}.
 \declaredanchor{ch:column-network}
 
 \subsection*{The Mixtures family \quad(\code{family=mixtures})}
-Liquid-mixture models is read as one family of seven chapters, in the order of the curricular tree (\file{docs/design/c674-edutools-home-tree.md}; branch path: 2. Thermodynamics $>$ Mixtures and phase equilibrium $>$ Liquid-mixture models): \emph{Mixture models by the information they require (NRTL · UNIFAC · COSMO-SAC · PC-SAFT)} (\code{four-ways-mixture}), \emph{Local-composition models (Wilson · NRTL · UNIQUAC)} (\code{local-composition}), \emph{UNIFAC (activity coefficients from groups)} (\code{unifac-theory}), \emph{COSMO-SAC} (\code{cosmo-sac-theory}), \emph{Choosing a solvent, or a solvent mixture} (\code{solvent-mixture}), \emph{Binary parameters from measured data} (\code{database-to-parameters}) and \emph{Validity of fitted activity-coefficient models} (\code{fitted-model-limits}); the order is a suggestion, not a lock.  Since 2026-12-06 they are handbook chapters
+Liquid-mixture models is read as one family of eight chapters, in the order of the curricular tree (\file{docs/design/c674-edutools-home-tree.md}; branch path: 2. Thermodynamics $>$ Mixtures and phase equilibrium $>$ Liquid-mixture models): \emph{A liquid mixture and its vapour: fugacity, activity and the models} (\code{mixture-equilibrium}), \emph{Mixture models by the information they require (NRTL · UNIFAC · COSMO-SAC · PC-SAFT)} (\code{four-ways-mixture}), \emph{Local-composition models (Wilson · NRTL · UNIQUAC)} (\code{local-composition}), \emph{UNIFAC (activity coefficients from groups)} (\code{unifac-theory}), \emph{COSMO-SAC} (\code{cosmo-sac-theory}), \emph{Choosing a solvent, or a solvent mixture} (\code{solvent-mixture}), \emph{Binary parameters from measured data} (\code{database-to-parameters}) and \emph{Validity of fitted activity-coefficient models} (\code{fitted-model-limits}); the order is a suggestion, not a lock.  Since 2026-12-06 they are handbook chapters
 (\file{docs/design/c535-handbook-chapter.md}): the opening paragraph is the summary, the figure and its controls follow at once, one
 section per quantity or model titled by it, worked examples where the quantity is defined, optional problems last, and nothing waits for
 an answer.  Each chapter states the engine's relation with its file and gives the textbook form beside it where they differ.
+
+\subsection*{A liquid mixture and its vapour \quad(\code{tool=mixture-equilibrium})}\label{sec:edu-mixture-equilibrium}
+The first chapter of the Liquid-mixture models family, written as a handbook chapter.  It starts at the system, before any model: a liquid
+mixture in contact with its vapour at fixed temperature and pressure, and the criterion that each component has one fugacity in the two phases,
+$f_i^{\mathrm{L}}=f_i^{\mathrm{V}}$.  The first figure is the closed vessel with the two phases and the equality at the interface.  Sections, each
+titled by its quantity: the criterion of equilibrium; the two ways to write the fugacity of the liquid, gamma-phi (the activity coefficient, with
+the saturated-vapour coefficient and the Poynting factor in the reference) and phi-phi (one equation of state), in a figure that sets the routes
+from the general form to Raoult's law; modified Raoult's law as the low-pressure case and Raoult's law as $\gamma_i=1$; the activity coefficient as
+the derivative of the excess Gibbs energy, with the Gibbs--Duhem equation as a check; positive and negative deviations, the azeotrope and the
+condition for a liquid to split in two (taken further in \emph{How many phases}); and the map of the family, which model asks for which
+information (data of the pair for Wilson, NRTL and UNIQUAC, the groups for UNIFAC, the screening charge for COSMO-SAC, an equation of state for
+PC-SAFT) and what lies outside it (electrolytes, dissolved gases).  The worked example is a live run of \code{choupoProps} on ethanol and water at
+343.15\,K, the ideal solution and NRTL: the engine's bubble and dew pressures and activity coefficients along the composition, and, as page
+arithmetic on the engine's rows, the excess Gibbs energy, the reconstruction of the bubble pressure and vapour composition by modified Raoult's law,
+the Gibbs--Duhem residual by finite differences (a truncation error, shown against the terms it balances), the azeotrope between two rows and the
+curvature of the Gibbs energy of mixing.  Four open problems on new states (a Margules binary with its azeotrope, the coefficients from an excess
+Gibbs energy, the corrections of gamma-phi, a symmetric mixture that splits) close the chapter, each with its worked solution folded apart from the
+statement and the error most often made; the chapter has no multiple-choice questions.  Theory: Section~\ref{sec:mixture-equilibrium}.
+\declaredanchor{sec:mixture-equilibrium}
 
 \subsection*{Liquid-mixture models and the information each requires \quad(\code{tool=four-ways-mixture})}\label{sec:edu-four-ways-mixture}
 The models of a liquid mixture ordered by the information each requires about the pair, written as a handbook chapter with a live
