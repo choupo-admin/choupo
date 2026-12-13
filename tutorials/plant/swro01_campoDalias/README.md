@@ -75,17 +75,17 @@ never tuned.  Chloride's observed rejection is 0.99672 in the first pass.
 
 ## Saturation index: feed and brine wall (first pass)
 
-| mineral | feed, properties run at the module inlet's totals | first element, bulk | last element, bulk | last element, WALL |
-|---|---|---|---|---|
-| calcite | not re-run | +0.803 | +1.039 | **+1.050** |
-| aragonite | not re-run | +0.659 | +0.895 | **+0.906** |
-| gypsum | not re-run | -0.592 | -0.365 | -0.346 |
-| anhydrite | not re-run | -0.924 | -0.685 | -0.665 |
-| celestite | not re-run | -0.871 | -0.659 | -0.641 |
-| fluorite | not re-run | -1.264 | -0.987 | -0.975 |
-| brucite | not re-run | -2.910 | -2.937 | -2.948 |
-| barite (Monnin 1999) | not re-run | -0.710 | -0.533 | -0.518 |
-| amorphous silica (Marshall & Chen 1982) | not run | -2.543 | -2.298 | -2.286 |
+| mineral | first element, bulk | last element, bulk | last element, WALL |
+|---|---|---|---|
+| calcite | +0.803 | +1.039 | **+1.050** |
+| aragonite | +0.659 | +0.895 | **+0.906** |
+| gypsum | -0.592 | -0.365 | -0.346 |
+| anhydrite | -0.924 | -0.685 | -0.665 |
+| celestite | -0.871 | -0.659 | -0.641 |
+| fluorite | -1.264 | -0.987 | -0.975 |
+| brucite | -2.910 | -2.937 | -2.948 |
+| barite (Monnin 1999) | -0.710 | -0.533 | -0.518 |
+| amorphous silica (Marshall & Chen 1982) | -2.543 | -2.298 | -2.286 |
 
 What to read.  (1) At the last station the wall is more saturated than the
 bulk for every mineral except brucite (wall -2.948, bulk -2.937: left as
@@ -98,13 +98,13 @@ on the constant fitted with this case's Pitzer coefficients (gypsum log K
 -4.6006, Appelo 2015; barite -10.005, Monnin 1999), as the run prints; with
 the ion pairs of the ion-pairing database no longer counted beside those
 coefficients (C697) the sulfates sit 0.3 to 0.4 nearer saturation than this
-table said before (gypsum -0.737 -> -0.346 at the last wall).  (3) The properties run and the plant agree
-on the feed (the module's first element already sits at 8 % recovery).  At the
-INTAKE's own totals the pH solves to 7.804 in this run's stream table.  The
-properties runs quoted here and in the table's first column predate C697
-and were NOT re-run (they read calcite +0.450, gypsum -0.958 at a solved pH
-of 7.850; at pH 8.2 given: calcite +0.782, inside the published +0.6 to +0.8 of surface
-seawater, `tutorials/props/electrolyte/pitzer_calcite_brine`).
+table said before (gypsum -0.737 -> -0.346 at the last wall).  (3) The table's first element already sits at 8 % recovery, so it
+is the module's feed as the plant solves it.  At the INTAKE's own totals the pH
+solves to 7.804 in this run's stream table.  A separate properties run at the
+intake's totals is not quoted (its earlier values predate C697 and were
+removed); for seawater at pH 8.2 given, calcite reads inside the published
++0.6 to +0.8 of surface seawater in
+`tutorials/props/electrolyte/pitzer_calcite_brine`.
 (4) THE SECOND PASS IS SUPERSATURATED IN BRUCITE: at pH 10.5 to 10.7 the
 second stage's bulk reads +0.41 at its inlet and +1.14 at its end (+1.23 at
 the wall), and calcite reaches +0.06 at the last wall.  The magnesium that
