@@ -5340,6 +5340,20 @@
         }
       ]
     },
+    "glass-adsorber": {
+      "references": [
+        {
+          "text": "Glueckauf, E. (1955). Theory of chromatography. Part 10. Formulae for diffusion into spheres and their application to chromatography. Trans. Faraday Soc. 51, 1540–1551.",
+          "doi": "10.1039/tf9555101540",
+          "note": "The linear-driving-force approximation behind the series estimate of the bed's uptake rate that the engine integrates for each packing.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1039/tf9555101540: authors, title, container, volume, pages and year matched (C259 separations/heat/control audit; record carried to glass-adsorber, C705 A2, 2026-12-13)",
+            "date": "2026-11-09"
+          }
+        }
+      ]
+    },
     "glass-column": {
       "references": [
         {

@@ -348,6 +348,30 @@ of 1000~kW, and the drip follows the reflux $L_0$ against a reference of 100~kmo
 choices of the page.  Theory: Section~\ref{sec:column-as-a-system}.
 \declaredanchor{sec:column-as-a-system}
 
+\subsection*{The glass adsorption column \quad(\code{tool=glass-adsorber})}\label{sec:edu-glass-adsorber}
+The second page built on the glass-lab kit, and the laboratory form of the breakthrough experiment.  The page runs the engine's fixed
+bed (case \code{batch/adsorber/batch31\_glass\_bed\_packings}, 15~\% CO$_2$ in N$_2$ at 298~K and 1~bar, $u = 0.05$~m/s, gas in downflow,
+Ergun closure, 30 cells) live in the browser with one of seven packings chosen by a selector, each written as dictionary overrides of the
+one case (13X beads of 1, 2 and 4~mm, 13X extrudates, 13X powder, 5A beads, activated-carbon granules; the card lists the keys each one
+writes).  It draws a 50~mm glass column at true scale with 0.50~m of packed bed: only the layer of particles against the glass is drawn,
+the camera-facing half of it, each particle at its true size (about $\pi D L / (0.866\,d^2)$ over the bore); above the tier's cap of
+instances (12\,000 on the highest tier) and always for the powder, whose grains are below the resolution of the picture, that layer is an
+opaque surface of discs at the true pitch.  Beside the column stand the instruments: a rotameter on the feed, a digital differential
+pressure across the bed in pascals, the pressures at the inlet cell and at the outlet, a CO$_2$ analyser on the outlet and a chart
+recorder drawing the breakthrough curve with the engine's marks at 5, 50 and 95~\% and the stoichiometric time.  No bubbles (a dry gas bed
+does not bubble), no U-tube manometer (water at a typed density would be a constant standing in for a property), no Bourdon gauge (100~Pa
+does not move one) and no thermometer (the bed is isothermal by declaration) are drawn.
+\emph{What is the engine's:} the breakthrough and stoichiometric times, the pressure drop of the Ergun equation (measured from the centre of
+the first cell, half a cell short of the inlet face, and the gauge says so), the pressures and the outlet fraction against time.
+\emph{What is the page's arithmetic on those:} the capacity used $t_5/t_{st}$ and the length of unused bed $L(1 - t_5/t_{st})$.
+\emph{What is assumed:} the particle diameters, the voidage of the extrudates and the three isotherms (quality \code{teachingOnly}), printed
+as assumed sample data.  \emph{What is illustrative:} the colour of the adsorbent, the arrangement of the particles, the float of the
+rotameter and the room; the extrudate is drawn as a cylinder 1.6 by 3.2~mm while the engine integrates its volume-equivalent sphere.  The
+adsorbent does not change colour as it loads, so the real-glass view shows only the instruments moving; the augmented and schematic views,
+the time cursor and the comparison of two beds are later slices of the same item.  Without WebGL2 the instruments are printed as a table.
+Theory: Section~\ref{sec:packing-of-a-fixed-bed}.
+\declaredanchor{sec:packing-of-a-fixed-bed}
+
 \subsection*{Binary distillation: the McCabe-Thiele method \quad(\code{tool=mccabe})}\label{sec:edu-mccabe}
 The number of equilibrium stages of a binary column by the McCabe-Thiele construction, written as a handbook chapter with a live
 engine, over any pair the catalogue can serve with vapour-liquid equilibrium data.  Its opening paragraph is the chapter's summary:
