@@ -21,16 +21,15 @@
   exits 0 and the full MESH converges; the other scalars are the base state's;
   D = 0.6173 kmol/h and the 0.18 m shell are fixed):
 
-    refluxRatio   1.0 .. 5      x_D 0.875 .. 0.974; flood approach 0.39 .. 1.32.
+    refluxRatio   1.0 .. 5      x_D rises with R; the flood approach passes 1.
                                 All 9 trays weep at R = 1.0 and 1.5, none from
                                 R = 2.  The flood approach passes 1.0 between
-                                R = 3 (0.79 .. 0.88) and R = 4 (0.99 .. 1.10);
+                                R = 3 and R = 4;
                                 the downcomer-backup flag stays 0 up to R = 5.
-    feedStage     2 .. 9        x_D 0.892 (stage 2), 0.937 (stage 4, best),
-                                0.844 (stage 9); flood approach 0.59 .. 0.67,
-                                no weeping, no flooding.
-    nStages       6 .. 20       feed on N/2: x_D 0.868 .. 0.993; flood approach
-                                0.58 .. 0.68, no weeping, no flooding.
+    feedStage     2 .. 9        x_D is best with the feed on stage 4 and falls
+                                towards either end; no weeping, no flooding.
+    nStages       6 .. 20       feed on N/2: x_D rises with N; the flood
+                                approach barely moves; no weeping, no flooding.
     P, diameter, spacing: NOT swept.  The tray rating's own validity range is
                                 in the Theory Guide, sec:column-as-a-system.
 

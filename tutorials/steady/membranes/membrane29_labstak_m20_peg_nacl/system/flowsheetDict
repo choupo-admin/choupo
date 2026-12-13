@@ -22,8 +22,8 @@
   THE PRESSURE SWEEP.  The protocol sets TMP = 2, 4 and 6 bar by the retentate
   valve with the permeate at atmospheric pressure.  Here the feed is at
   1.01325 + 6 bar absolute and the sweep (system/outerDict) moves the
-  PERMEATE-side pressure of the four modules together to 1.01325, 3.01325
-  and 5.01325 bar: the module's driving pressure is feed minus permeate,
+  PERMEATE-side pressure of the four modules together to atmospheric plus
+  0, 2 and 4 bar: the module's driving pressure is feed minus permeate,
   so TMP = 6, 4, 2 bar exactly, with no pressure drop along the channel
   (`dP_feed_total 0`, declared: the channel drop is not measured by the
   sources).  The 12 points of the protocol are the 4 modules x 3 pressures.
@@ -36,8 +36,8 @@
       points (assets/UF10_labstak.dat);
     * k_film = 12.2 L/(m2 h) and c_gel = 300 g/L: the values of the
       professor's solution report, adopted because the two student groups'
-      own fits disagree with each other beyond their scatter (k 17.5 and
-      14.1 L/(m2 h), c_g 249 and 396 g/L);
+      own fits disagree with each other beyond their scatter (the fits are
+      in the README, from the tables in constant/experimental/);
     * sieving of PEG 20 000 = 0 (retained: the protocol's R_PEG = 1 assumption)
       and of NaCl = 0.99 (passes; the unit requires S below 1; the students'
       observed R_s spans +6 % to -22 %, mean near zero);
