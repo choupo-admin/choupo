@@ -26,26 +26,17 @@ provenance
     reviewStatus  transcribed;
 }
 
-component KOH;
-
-temperature 383.25;   // K, every row
-
-columns
+// T in K: see the propsDict operation; phi molal osmotic coefficient; series reader of PitzerActivity (m, phi)
+koh_383K
 (
-    { name m;   unit mol/kg; }
-    { name phi; unit -; }       // molal osmotic coefficient
-);
-
-data
-(
-    0.5614   0.9005
-    0.9831   0.9231
-    1.419    0.9427
-    2.0333   0.9904
-    2.4568   1.0205
-    3.1424   1.0691
-    4.2154   1.1507
-    4.8468   1.1943
-    5.4777   1.2363
-    5.954    1.2634
+    { m 0.5614; phi 0.9005; }
+    { m 0.9831; phi 0.9231; }
+    { m 1.419; phi 0.9427; }
+    { m 2.0333; phi 0.9904; }
+    { m 2.4568; phi 1.0205; }
+    { m 3.1424; phi 1.0691; }
+    { m 4.2154; phi 1.1507; }
+    { m 4.8468; phi 1.1943; }
+    { m 5.4777; phi 1.2363; }
+    { m 5.954; phi 1.2634; }
 );
