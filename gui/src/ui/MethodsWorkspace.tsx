@@ -467,6 +467,9 @@ const FlowInALineTool = lazy(() =>
 const ReactorBalancesTool = lazy(() =>
   import("./methods/ReactorBalancesTool.js")
     .then((m) => ({ default: m.ReactorBalancesTool })));
+const GlassAdsorberTool = lazy(() =>
+  import("./methods/GlassAdsorberTool.js")
+    .then((m) => ({ default: m.GlassAdsorberTool })));
 const GlassColumnTool = lazy(() =>
   import("./methods/GlassColumnTool.js")
     .then((m) => ({ default: m.GlassColumnTool })));
@@ -763,6 +766,7 @@ export function MethodsWorkspace() {
               : tool === "quasi-newton" ? <QuasiNewtonTool />
               : tool === "column-system" ? <ColumnSystemTool />
               : tool === "glass-column" ? <GlassColumnTool />
+              : tool === "glass-adsorber" ? <GlassAdsorberTool />
               : tool === "drying-balance" ? <DryingBalanceTool />
               : tool === "phase-contact" ? <PhaseContactTool />
               : tool === "adsorption-operation" ? <AdsorptionOperationTool />

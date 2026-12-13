@@ -2,7 +2,7 @@
 
 GENERATED from `generated/methodTools.json` (the registry the app renders) by `bin/curate/gen_ai_edutools.py`; do not edit by hand.  Use this page when a student wants to LEARN a method (McCabe-Thiele, psychrometrics, an isotherm, a fit...).  For "can the engine compute X?" read `capabilities.md` instead.
 
-An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  The student opens a tool in the app's EduTools tab, or from `https://www.choupo.org/app/?workspace=methods&tool=<id>` (replace `<id>` with the id below); the browsable list is https://www.choupo.org/edutools/.  There are 132 live tools.
+An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  The student opens a tool in the app's EduTools tab, or from `https://www.choupo.org/app/?workspace=methods&tool=<id>` (replace `<id>` with the id below); the browsable list is https://www.choupo.org/edutools/.  There are 133 live tools.
 
 ## Tools by branch of the curriculum (teaching order)
 
@@ -105,6 +105,7 @@ Moving fluids, heating and cooling, the separations, and the operations with sol
 - Adsorption isotherms from laboratory data (`adsorption-isotherms`, C): Linear, Langmuir and Freundlich isotherms regressed on laboratory equilibrium points.
 - Batch adsorption in a stirred tank (`batch-adsorption`, C): Adsorbent dose, cross-current and countercurrent stages, and uptake time.
 - Fixed-bed adsorption: the breakthrough curve (`breakthrough`, C): Breakthrough curve, stoichiometric front and mass-transfer zone of a fixed bed.
+- The glass adsorption column (`glass-adsorber`, C): A glass adsorption column with seven packings, drawn at true scale.
 - Scale-up of a fixed-bed adsorber (length of unused bed) (`lub-scaleup`, C): Plant bed length and diameter from a laboratory breakthrough curve.
 - Elution chromatography (`chromatography`, C): Retention, plate height, resolution and overload of an elution column.
 - Selection of an adsorbent (`adsorbent-selection`, C): Classes, selectivity, working capacity and regeneration of eight industrial adsorbents.
@@ -205,7 +206,7 @@ Look-up pages only: the heuristics index, the tree of chemistry, the open molecu
 - Heating and cooling (`heat`): `heat-between-two-streams`, `entu`, `merkel`.
 - Distillation (`distillation`): `column-system`, `flash-operating-line`, `glass-column`, `mccabe`, `ponchon-savarit`, `fug`, `column-design`, `feed-stage`, `rayleigh`, `equilibrium-or-rate-based`, `residue-curves`, `column-network`.
 - Absorption and extraction (`absorption-extraction`): `phase-contact`, `kremser`, `transfer-unit`, `one-flux-many-units`, `hunter-nash`.
-- Adsorption (`adsorption`): `adsorption-operation`, `adsorption-isotherms`, `batch-adsorption`, `breakthrough`, `lub-scaleup`, `chromatography`, `adsorbent-selection`.
+- Adsorption (`adsorption`): `adsorption-operation`, `adsorption-isotherms`, `batch-adsorption`, `breakthrough`, `glass-adsorber`, `lub-scaleup`, `chromatography`, `adsorbent-selection`.
 - Drying (`drying`): `drying-balance`, `psychro`, `which-towel-dries-first`, `drying`, `dryer-selection`, `why-did-it-not-dry`.
 - Membranes (`membranes`): `membrane-separation`, `uf-virtual-lab`, `batch-membrane`.
 - Energy integration (`energy-integration`): `utilities-heat-quality`, `pinch-composite`.

@@ -420,6 +420,7 @@ export const CURRICULUM_TREE: TreeNode =
                 { tool: "adsorption-isotherms", label: "Isotherm", why: "Equilibrium loading against concentration, and its regression on laboratory points." },
                 { tool: "batch-adsorption", label: "Batch", why: "Dose, stages and uptake time of a stirred tank." },
                 { tool: "breakthrough", label: "Bed", why: "Breakthrough curve, front and mass-transfer zone of a fixed bed." },
+                { tool: "glass-adsorber", label: "Glass column", why: "The bed in a glass column at true scale: seven packings, the pressure drop and the breakthrough read on instruments." },
                 { tool: "lub-scaleup", label: "Scale-up", why: "Plant bed length and diameter from a laboratory breakthrough curve." },
                 { tool: "chromatography", label: "Chromatography", why: "Retention, plate height and resolution of an elution column." },
                 { tool: "adsorbent-selection", label: "Selection", why: "Classes of adsorbent, selectivity, working capacity and regeneration." },

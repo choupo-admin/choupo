@@ -1,8 +1,8 @@
 # batch31_glass_bed_packings -- the glass adsorption column, seven packings (C705)
 
-A laboratory glass column, 50 mm bore (A = 0.01 m2 as batch13), 0.50 m of packed
+A laboratory glass column, 50 mm bore (A = pi 0.025^2 = 0.0019635 m2), 0.50 m of packed
 bed, gas in downflow: 15 % CO2 in N2 at 298 K and 1 bar, u = 0.05 m/s
-(5.9 L/min), isothermal by declaration.  `flowModel ergun` (the outlet at
+(5.89 L/min), isothermal by declaration.  `flowModel ergun` (the outlet at
 1 bar), 30 cells, `Dax` and `k_LDF` NOT declared: the bed integrates the
 Edwards-Richardson dispersion and the Ruthven series estimate of k_LDF, so the
 packing's own numbers decide the front.  Run:

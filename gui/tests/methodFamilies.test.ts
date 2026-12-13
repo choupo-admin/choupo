@@ -110,9 +110,10 @@ describe("method families", () => {
     g.window = { location: { search: "?workspace=methods&family=distillation" } };
     try { expect(bootTool()).toBe("column-system"); } finally { g.window = saved; }
   });
-  it("Scale-up follows Bed in the adsorption family", () => {
+  it("the glass column follows Bed, and Scale-up follows it, in the adsorption family (C705)", () => {
     const ids = METHOD_FAMILIES.find((f) => f.id === "adsorption")!.steps.map((x) => x.tool);
-    expect(ids.indexOf("lub-scaleup")).toBe(ids.indexOf("breakthrough") + 1);
+    expect(ids.indexOf("glass-adsorber")).toBe(ids.indexOf("breakthrough") + 1);
+    expect(ids.indexOf("lub-scaleup")).toBe(ids.indexOf("glass-adsorber") + 1);
   });
   it("Drying opens on the solid and its balances; the chart is the gas-side branch (C535 rollout, C674)", () => {
     const fam = METHOD_FAMILIES.find((f) => f.id === "drying")!;

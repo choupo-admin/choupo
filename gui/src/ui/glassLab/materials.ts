@@ -52,6 +52,7 @@ export const MATERIAL_REGISTRY: ReadonlyArray<{ name: string; transmissive: bool
   { name: "steel", transmissive: false },
   { name: "ptfe", transmissive: false },
   { name: "legendBand", transmissive: false },
+  { name: "packingSkin", transmissive: false },
   { name: "schematicFill", transmissive: false },
   { name: "schematicLine", transmissive: false },
 ];
@@ -125,6 +126,12 @@ export function createMaterialKit(THREE: Three, tier: Tier) {
     },
     steel: () => track(new THREE.MeshStandardMaterial({ color: 0xc9ccd0, roughness: 0.22, metalness: 1 })),
     ptfe: () => track(new THREE.MeshStandardMaterial({ color: 0xf3f1ec, roughness: 0.55 })),
+    /** The PACKING SKIN (C705): an OPAQUE material that draws jittered discs at the
+     *  true particle pitch on a bed's cylinder; used above the instance cap and
+     *  always for a powder.  `map` comes from `packingSkinTexture` (pure layout,
+     *  instances.ts).  Not transmissive: the one-layer rule holds. */
+    packingSkin: (map: T.Texture, colour: number) => track(new THREE.MeshStandardMaterial({
+      color: colour, map, roughness: 0.8, metalness: 0, bumpMap: map, bumpScale: 1.5 })),
     /** A legend swatch: unlit, so it shows the exact ramp colour. */
     legendBand: (colour: T.Color) => track(new THREE.MeshBasicMaterial({ color: colour })),
     /** Flat unlit fill of a schematic twin; opacity follows the schematic weight. */

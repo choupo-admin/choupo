@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 132,
+      "chapterCount": 133,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -453,6 +453,12 @@
           "label": "Bed",
           "why": "Breakthrough curve, front and mass-transfer zone of a fixed bed.",
           "href": "/app/?workspace=methods&tool=breakthrough"
+        },
+        {
+          "tool": "glass-adsorber",
+          "label": "Glass column",
+          "why": "The bed in a glass column at true scale: seven packings, the pressure drop and the breakthrough read on instruments.",
+          "href": "/app/?workspace=methods&tool=glass-adsorber"
         },
         {
           "tool": "lub-scaleup",
@@ -1993,7 +1999,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 46,
+      "chapterCount": 47,
       "chapters": [
         {
           "tool": "flow-in-a-line",
@@ -2186,6 +2192,12 @@
           "label": "Bed",
           "why": "Breakthrough curve, front and mass-transfer zone of a fixed bed.",
           "href": "/app/?workspace=methods&tool=breakthrough"
+        },
+        {
+          "tool": "glass-adsorber",
+          "label": "Glass column",
+          "why": "The bed in a glass column at true scale: seven packings, the pressure drop and the breakthrough read on instruments.",
+          "href": "/app/?workspace=methods&tool=glass-adsorber"
         },
         {
           "tool": "lub-scaleup",
@@ -2418,7 +2430,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 33,
+      "chapterCount": 34,
       "chapters": [
         {
           "tool": "column-system",
@@ -2545,6 +2557,12 @@
           "label": "Bed",
           "why": "Breakthrough curve, front and mass-transfer zone of a fixed bed.",
           "href": "/app/?workspace=methods&tool=breakthrough"
+        },
+        {
+          "tool": "glass-adsorber",
+          "label": "Glass column",
+          "why": "The bed in a glass column at true scale: seven packings, the pressure drop and the breakthrough read on instruments.",
+          "href": "/app/?workspace=methods&tool=glass-adsorber"
         },
         {
           "tool": "lub-scaleup",
@@ -2799,7 +2817,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 7,
+      "chapterCount": 8,
       "chapters": [
         {
           "tool": "adsorption-operation",
@@ -2824,6 +2842,12 @@
           "label": "Bed",
           "why": "Breakthrough curve, front and mass-transfer zone of a fixed bed.",
           "href": "/app/?workspace=methods&tool=breakthrough"
+        },
+        {
+          "tool": "glass-adsorber",
+          "label": "Glass column",
+          "why": "The bed in a glass column at true scale: seven packings, the pressure drop and the breakthrough read on instruments.",
+          "href": "/app/?workspace=methods&tool=glass-adsorber"
         },
         {
           "tool": "lub-scaleup",
@@ -4374,6 +4398,12 @@
       "id": "glass-column",
       "home": "distillation",
       "family": "distillation",
+      "referencedFrom": []
+    },
+    {
+      "id": "glass-adsorber",
+      "home": "adsorption",
+      "family": "adsorption",
       "referencedFrom": []
     },
     {

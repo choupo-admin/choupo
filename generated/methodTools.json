@@ -525,6 +525,7 @@
         "adsorption-isotherms",
         "batch-adsorption",
         "breakthrough",
+        "glass-adsorber",
         "lub-scaleup",
         "chromatography",
         "adsorbent-selection",
@@ -1176,6 +1177,12 @@
           "href": "/app/?workspace=methods&tool=breakthrough"
         },
         {
+          "tool": "glass-adsorber",
+          "label": "Glass column",
+          "why": "The bed in a glass column at true scale: seven packings, the pressure drop and the breakthrough read on instruments.",
+          "href": "/app/?workspace=methods&tool=glass-adsorber"
+        },
+        {
           "tool": "lub-scaleup",
           "label": "Scale-up",
           "why": "Plant bed length and diameter from a laboratory breakthrough curve.",
@@ -1564,8 +1571,8 @@
       ]
     }
   ],
-  "liveTools": 132,
-  "registryTools": 132,
+  "liveTools": 133,
+  "registryTools": 133,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -1918,6 +1925,20 @@
         "page"
       ],
       "href": "/app/?workspace=methods&tool=glass-column"
+    },
+    {
+      "id": "glass-adsorber",
+      "label": "The glass adsorption column",
+      "blurb": "A glass adsorption column with seven packings, drawn at true scale.",
+      "level": "core",
+      "discipline": "Separations & phase equilibria",
+      "teaches": "A fixed bed of adsorbent in a 50 mm glass column at true scale, from the engine's run of the bed in time with one of seven packings (13X beads of 1, 2 and 4 mm, extrudates, powder, 5A beads, activated-carbon granules): the pressure drop of the Ergun equation read on a differential gauge, the breakthrough time and the stoichiometric time, the capacity used and the length of unused bed; what each packing changes (pressure drop, width of the front, capacity) and what it does not; what the engine computed, what the page divides, what is assumed sample data and what is drawn for the eye.",
+      "origins": [
+        "engine",
+        "page",
+        "assumption"
+      ],
+      "href": "/app/?workspace=methods&tool=glass-adsorber"
     },
     {
       "id": "fitted-model-limits",
