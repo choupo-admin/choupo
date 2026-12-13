@@ -37,7 +37,7 @@ what it moves.
 | property | key | read at | enters |
 |---|---|---|---|
 | adsorbent material | `operation.adsorbent <name>;` | `FixedBedAdsorber.cpp:275-276` | the bulk density and the isotherm records of the pair |
-| packed bulk density | `adsorbent { rho_bulk }` (identity record) | `:277`; record `data/standards/assets/zeolite13X.dat` (640), `zeolite5A.dat` (700), `activatedCarbon.dat` (480 kg/m3) | solid inventory, retention factor `eps + rho_b q*/c_in` (`:3724-3725`), stoichiometric time |
+| packed bulk density | `adsorbent { rho_bulk }` (identity record) | `:277`; record `data/standards/assets/zeolite13X.dat` (640), `zeolite5A.dat` (700), `activatedCarbon.dat` (480 kg/m3) | solid inventory, retention factor `eps + rho_b q*/c_in` (`:3729-3730`), stoichiometric time |
 | isotherm | pair record `parameters/adsorption/equilibria/<adsorbent>/<species>.dat` (Langmuir, van't Hoff) | `ads_->has`, `ads_->isotherm` (`:578-587`) | capacity, front speed, self-sharpening |
 | particle diameter | `adsorbent { dParticle }` (case-local identity: sample data) | `Adsorbent.cpp:46-47`, `FixedBedAdsorber.cpp:284` | Ergun; Re, the film coefficient, the dispersion correlation (`:1010`); the particle radius of the series k_LDF |
 | sphericity | `adsorbent { sphericity }`, default 1 | `Adsorbent.cpp:49`, `FixedBedAdsorber.cpp:285` | Ergun ONLY, as `d_e = sphericity * dParticle` (`:1886`).  The correlations take `dParticle` unchanged (`:1010`) |
@@ -178,8 +178,8 @@ one-layer rule holds: nothing here is transmissive but nothing needs to be.
 | rotameter float on the feed | `u * area` at the feed state | `:215` | case input; float position ILLUSTRATIVE scale |
 | analyser display, outlet CO2 | `bed.y_out_CO2` at the cursor's instant | `:3581-3582` | today |
 | chart recorder: the breakthrough curve drawn up to the cursor | `bed.y_out_CO2` against t | trajectory | today |
-| marks on the chart at 5 %, 50 %, 95 % and the stoichiometric step | the four KPIs | `:3727-3735` | today |
-| counter "bed loaded" | `bed.qbar_CO2` over the feed-equilibrium loading recovered from `retention_factor_` | `:3594-3599`, `:3724-3725` | today; the ratio is page arithmetic |
+| marks on the chart at 5 %, 50 %, 95 % and the stoichiometric step | the four KPIs | `:3732-3735` | today |
+| counter "bed loaded" | `bed.qbar_CO2` over the feed-equilibrium loading recovered from `retention_factor_` | `:3594-3599`, `:3729-3730` | today; the ratio is page arithmetic |
 | AUGMENTED: particle colour by q/q* of its cell | `q_<i>` per cell | profile, `:2738-2739` | E1 |
 | AUGMENTED: a legend strip beside the bed, gas c/c_in per cell | `c_<i>` per cell | profile, `:2731-2733` | E1 |
 | AUGMENTED: two rings and a bracket, the mass-transfer zone | z where c/c_in crosses 0.95 and 0.05, by linear interpolation on the engine's profile | page, on E1's profile | E1 |
