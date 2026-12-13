@@ -229,6 +229,10 @@ describe("Portuguese bridge (C616): destilação finds what distillation finds",
       for (const t of en) expect(pt.has(t)).toBe(true);
     }
   });
+  it("within the display limit too: a tool row comes before chapters of the same score", () => {
+    const shown = new Set(searchEduTools(idx, "destilação").filter((h) => h.doc.kind === "tool").map((h) => h.doc.tool));
+    for (const t of tools("distillation")) expect(shown.has(t), t).toBe(true);
+  });
   it("the other families answer in Portuguese too", () => {
     for (const q of ["adsorção", "secagem", "membranas", "reatores", "permutador", "cristalização"])
       expect(searchEduTools(idx, q).length, q).toBeGreaterThan(0);

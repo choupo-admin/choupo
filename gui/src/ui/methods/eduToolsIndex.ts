@@ -41,6 +41,10 @@
   10, the chapter text 5 -- and the record's score is the sum.  A chapter
   must match at least one term in its OWN fields, or every chapter of a tool
   whose name matches would be listed: the tool's own row answers that.
+  On the same score a tool's own row comes before any chapter: a Portuguese
+  stem reaches more words than its English one ("destil" also finds
+  "distillate"), and the chapters it adds must not push a whole tool past
+  the display limit.
 \*---------------------------------------------------------------------------*/
 
 import { TOOL_HEADINGS, TOOL_LESSONS } from "virtual:edutool-lessons";
@@ -212,6 +216,7 @@ export function searchEduTools(docs: readonly EduDoc[], query: string, limit = 8
     if (s !== null) scored.push({ doc, score: s });
   }
   scored.sort((a, b) => b.score - a.score
+    || (a.doc.kind === "tool" ? 0 : 1) - (b.doc.kind === "tool" ? 0 : 1)
     || a.doc.toolLabel.localeCompare(b.doc.toolLabel)
     || (a.doc.chapter ?? "").localeCompare(b.doc.chapter ?? ""));
   return scored.slice(0, limit).map(({ doc, score }) => ({
