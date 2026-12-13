@@ -15,12 +15,14 @@ import { MODE_LABEL, VIEW_MODES, type ViewMode } from "./modes.js";
 import type { NumRecord } from "./tween.js";
 import type { RoomOptions } from "./room.js";
 import type { TierName } from "./quality.js";
+import { createLabSound, type LabSound, type VoiceName, type VoiceSet } from "./labSound.js";
 
 export interface GlassLabViewProps<S extends NumRecord> {
   build(kit: Kit): KitScene<S>;
   state: S;
   room: RoomOptions;
-  camera?: { position: [number, number, number]; target: [number, number, number]; fov: number };
+  camera?: { position: [number, number, number]; target: [number, number, number]; fov: number; far?: number };
+  light?: { position: [number, number, number]; target: [number, number, number]; extent: number };
   fallback: ReactNode;
   legend?: ReactNode;
   banner?: ReactNode;
@@ -30,6 +32,14 @@ export interface GlassLabViewProps<S extends NumRecord> {
   frozenTime?: number;
   onPick?(id: string): void;
   onMode?(mode: ViewMode): void;
+  /** the mounted scene's handle, for the consumer's camera buttons */
+  handleRef?: { current: GlassLabHandle<S> | null };
+  /** extra buttons beside Pause / Snapshot */
+  toolbarExtra?: ReactNode;
+  /** when given, a Sound toggle appears (off by default); maps the numeric state to voices */
+  soundMap?: (state: S) => Partial<Record<VoiceName, VoiceSet>>;
+  /** the live sound (null until the reader turns it on), for one-off events such as a weight landing */
+  soundRef?: { current: LabSound | null };
 }
 
 export function GlassLabView<S extends NumRecord>(p: GlassLabViewProps<S>) {
@@ -41,6 +51,21 @@ export function GlassLabView<S extends NumRecord>(p: GlassLabViewProps<S>) {
   const [tooSlow, setTooSlow] = useState(false);
   const [mode, setMode] = useState<ViewMode>(p.mode ?? "augmented");
   const [paused, setPaused] = useState(false);
+  const sound = useRef<LabSound | null>(null);
+  const [soundOn, setSoundOn] = useState(false);
+  const applySound = (st: S) => {
+    const m = p.soundMap?.(st);
+    if (!m || !sound.current) return;
+    for (const k of Object.keys(m) as VoiceName[]) sound.current.voice(k).set(m[k]!);
+  };
+  const toggleSound = async () => {
+    if (soundOn) { sound.current?.setMuted(true); setSoundOn(false); return; }
+    sound.current ??= createLabSound();
+    sound.current.setMuted(false);
+    if (await sound.current.enable()) { setSoundOn(true); applySound(p.state); }
+  };
+  if (p.soundRef) p.soundRef.current = soundOn ? sound.current : null;
+  useEffect(() => () => { sound.current?.dispose(); sound.current = null; if (p.soundRef) p.soundRef.current = null; }, []);
   const modeRef = useRef(mode); modeRef.current = mode;
   const reduceRef = useRef(reduceMotion); reduceRef.current = reduceMotion;
   const choice = chooseView({ webgl2, startError, tooSlowAccepted: tooSlow });
@@ -52,19 +77,20 @@ export function GlassLabView<S extends NumRecord>(p: GlassLabViewProps<S>) {
       if (gone || !host.current) return;
       try {
         api.current = mountGlassLab<S>({
-          modules, host: host.current, build: p.build, state: p.state, room: p.room, camera: p.camera,
+          modules, host: host.current, build: p.build, state: p.state, room: p.room, camera: p.camera, light: p.light,
           tier: p.tier, mode: modeRef.current, reducedMotion: reduceRef.current, frozenTime: p.frozenTime,
           onPick: p.onPick, onOfferFallback: () => setTooSlow(false),
         });
+        if (p.handleRef) p.handleRef.current = api.current;
       } catch {
         setStartError(true);
       }
     }).catch(() => setStartError(true));
-    return () => { gone = true; api.current?.dispose(); api.current = null; };
+    return () => { gone = true; api.current?.dispose(); api.current = null; if (p.handleRef) p.handleRef.current = null; };
     // the scene is rebuilt only when its recipe changes; state and mode go through the handle
-  }, [choice, p.build, p.room, p.camera, p.tier, p.frozenTime]);
+  }, [choice, p.build, p.room, p.camera, p.light, p.tier, p.frozenTime]);
 
-  useEffect(() => { api.current?.setState(p.state); }, [p.state]);
+  useEffect(() => { api.current?.setState(p.state); if (soundOn) applySound(p.state); }, [p.state, soundOn]);
   useEffect(() => { api.current?.setMode(mode); }, [mode]);
   useEffect(() => { api.current?.setReducedMotion(!!reduceMotion); }, [reduceMotion]);
   useEffect(() => { api.current?.setPaused(paused); }, [paused]);
@@ -90,6 +116,8 @@ export function GlassLabView<S extends NumRecord>(p: GlassLabViewProps<S>) {
           onChange={(v) => { const m = v as ViewMode; setMode(m); p.onMode?.(m); }} />
         <Button size="compact-xs" variant="default" onClick={() => setPaused((x) => !x)}>{paused ? "Play" : "Pause"}</Button>
         <Button size="compact-xs" variant="default" onClick={snapshot} title="Save the picture as a PNG for slides">Snapshot</Button>
+        {p.soundMap && <Button size="compact-xs" variant={soundOn ? "filled" : "default"} onClick={() => void toggleSound()} title="Synthesised sound: rate and loudness follow the engine's flows; timbre is illustrative">{soundOn ? "Sound on" : "Sound off"}</Button>}
+        {p.toolbarExtra}
       </Group>
       {p.banner}
       <div style={{ position: "relative" }}>

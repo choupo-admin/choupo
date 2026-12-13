@@ -3,7 +3,7 @@
   solution, 20-90 C.
   Role: the beta0 / beta1 / Cphi set (alpha1 2.0) behind the solubility of
   lithium carbonate, consumed by the pitzer and pitzerHMW activity engines.
-  Source: A FIT OF THIS PROJECT (origin fit): the case
+  Source: A FIT OF THIS PROJECT (origin fitted): the case
   data/curation/electrolytes/Li-CO3 regresses beta1 and its slope in T on the
   nine solubilities of Li2CO3 in water of Cheng, Li & Cheng, J. Chem.
   Thermodynamics 67 (2013) 74-82, Table 5, with the solubility constant held
@@ -71,7 +71,7 @@ temperatureSeries
 
 provenance
 {
-    origin        fit;
+    origin        fitted;
     source        "fit case data/curation/electrolytes/Li-CO3 (driver bin/curate/fit_pair_series_solubility.py) on Cheng, Li & Cheng, J. Chem. Thermodynamics 67 (2013) 74-82, doi:10.1016/j.jct.2013.07.024, Table 5 (p. 78), the nine molalities of Li2CO3 in water, 20-90 C";
     method        "Gauss-Newton on ln(m_model/m_measured), each m_model a saturation solved by the engine's speciation on pitzerHMW (pH solved, carbonate hydrolysed, Li-OH from the catalogue) with K(T) of the phase zabuyelite held fixed; free: beta1 at 298.15 K and its slope in T; beta0, Cphi held at zero";
     fitBasis      inSample;

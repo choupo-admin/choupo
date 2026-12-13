@@ -962,7 +962,7 @@ propertyManifest
         "parameters/Pitzer/pairs/K-SO4.dat"  "047ff4242b740cd13184d632b32597d27ab96cf80f6e522a4bf6cb7a269423ec";
         "parameters/Pitzer/pairs/Li-Acetate.dat"  "e3bbd6e77e6775d83639bef287aea11fdfba9e4b4ebeabf9c165dc3ba0721ca4";
         "parameters/Pitzer/pairs/Li-Br.dat"  "7a55bee2bea960797c2092e65a96e2f14b16dcd6f5d40e5f8ca023383030d71a";
-        "parameters/Pitzer/pairs/Li-CO3.dat"  "1347da176eae59bb768f0b37e5d1f31ceb6f05927562fc4e9eada8593538ca82";
+        "parameters/Pitzer/pairs/Li-CO3.dat"  "c31fc003eec7f8f138b67b477037607334328365901a259c0c4cfb993b071ad4";
         "parameters/Pitzer/pairs/Li-Cl.dat"  "932b7e9559c13cec8f51ca65e0179b8349be6a249a6eef1d53631b221957aa87";
         "parameters/Pitzer/pairs/Li-I.dat"  "7c19942502c2bb12ef2e84d053c3ba801ea8ae7555b3b2380833dd2e278866be";
         "parameters/Pitzer/pairs/Li-NO3.dat"  "856d9a0cfddfe8c7ca3c5ad7f1ac351c3b5855e7b1e0e5f906b8668a7217151a";

@@ -83,8 +83,11 @@ def live(case: Path):
     with tempfile.TemporaryDirectory() as tmp:
         dst = Path(tmp) / case.name
         case_records.copytree(case, dst)
+        #  2400 s, not 900: swro01_campoDalias (in the --fast set) took 1269 s
+        #  ALONE on the cloud integration machine on 2026-12-13 after lote 26
+        #  (C661), so 900 s failed the gate on machine speed, not on a pin.
         p = subprocess.run([str(ROOT / app), "."], cwd=dst, env=env,
-                           capture_output=True, text=True, timeout=900)
+                           capture_output=True, text=True, timeout=2400)
     return p.stdout
 
 

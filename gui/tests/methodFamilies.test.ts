@@ -55,12 +55,23 @@ describe("method families", () => {
     for (const id of ["flash-operating-line", "mccabe", "ponchon-savarit", "fug", "column-design", "feed-stage", "equilibrium-or-rate-based", "column-network"] as const)
       expect(familyOf(id)?.id).toBe("distillation");
     expect(familyOf("psychro")?.id).toBe("drying");
-    for (const id of ["two-roots", "how-many-phases"] as const)
+    // C674 S1: two-roots moved to the Equations of state node (with pcsaft-theory); the
+    // stability of a mixture and the solubility pair stay in Phase equilibrium.
+    for (const id of ["how-many-phases", "sle-pair"] as const)
       expect(familyOf(id)?.id).toBe("phase-equilibrium");
-    for (const id of ["four-ways-mixture", "local-composition", "unifac-theory", "database-to-parameters", "fitted-model-limits"] as const)
+    for (const id of ["two-roots", "pcsaft-theory"] as const)
+      expect(familyOf(id)?.id).toBe("equations-of-state");
+    for (const id of ["four-ways-mixture", "local-composition", "unifac-theory", "cosmo-sac-theory", "solvent-mixture", "database-to-parameters", "fitted-model-limits"] as const)
       expect(familyOf(id)?.id).toBe("mixtures");
-    for (const id of ["what-is-exergy", "utilities-heat-quality", "entu", "pinch-composite", "merkel"] as const)
+    // C674 S1: Heat keeps entu and merkel (and the two streams); the exergy of a stream and the
+    // utilities and the pinch are in other nodes (the exergy node has ONE chapter: no family).
+    for (const id of ["heat-between-two-streams", "entu", "merkel"] as const)
       expect(familyOf(id)?.id).toBe("heat");
+    for (const id of ["utilities-heat-quality", "pinch-composite"] as const)
+      expect(familyOf(id)?.id).toBe("energy-integration");
+    expect(familyOf("what-is-exergy")).toBeNull();
+    for (const id of ["rayleigh", "residue-curves"] as const)
+      expect(familyOf(id)?.id).toBe("distillation");
   });
   it("the mixtures family URL opens the Models chapter, and Limits is its last", () => {
     const g = globalThis as { window?: unknown };
@@ -70,13 +81,16 @@ describe("method families", () => {
     const ids = METHOD_FAMILIES.find((f) => f.id === "mixtures")!.steps.map((x) => x.tool);
     expect(ids[ids.length - 1]).toBe("fitted-model-limits");
   });
-  it("the phase-equilibrium family URL opens the Roots chapter, the pure fluid before the mixture", () => {
+  it("the phase-equilibrium family URL opens the stability chapter; the equations-of-state URL opens the roots", () => {
     const g = globalThis as { window?: unknown };
     const saved = g.window;
+    // C674 S1: the pure fluid on a cubic lives in the Equations of state node, read BEFORE the mixture.
     g.window = { location: { search: "?workspace=methods&family=phase-equilibrium" } };
+    try { expect(bootTool()).toBe("how-many-phases"); } finally { g.window = saved; }
+    g.window = { location: { search: "?workspace=methods&family=equations-of-state" } };
     try { expect(bootTool()).toBe("two-roots"); } finally { g.window = saved; }
-    const ids = METHOD_FAMILIES.find((f) => f.id === "phase-equilibrium")!.steps.map((x) => x.tool);
-    expect(ids.indexOf("how-many-phases")).toBe(ids.indexOf("two-roots") + 1);
+    const eos = METHOD_FAMILIES.find((f) => f.id === "equations-of-state")!.steps.map((x) => x.tool);
+    expect(eos).toEqual(["two-roots", "pcsaft-theory"]);
   });
   it("the drying family URL opens its first chapter, the balances of a dryer (C674)", () => {
     const g = globalThis as { window?: unknown };

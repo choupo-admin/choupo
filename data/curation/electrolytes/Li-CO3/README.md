@@ -2,7 +2,7 @@
 
 Curation case (DEV.md 4c C696, slice S2b-1R).  Runs under `choupoProps`.
 It is the trace of `data/standards/parameters/Pitzer/pairs/Li-CO3.dat`
-(`origin fit`).
+(`origin fitted`).
 
 ## Why a fit
 

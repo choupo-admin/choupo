@@ -5273,6 +5273,87 @@
           }
         }
       ]
+    },
+    "membrane-separation": {
+      "references": [
+        {
+          "text": "Wijmans, J. G.; Baker, R. W. (1995). The solution-diffusion model: a review. Journal of Membrane Science 107(1-2), 1–21.",
+          "doi": "10.1016/0376-7388(95)00102-I",
+          "note": "The solution-diffusion model: every variant's flux as a gradient of chemical potential; the reason the common law of the chapter holds.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/0376-7388(95)00102-I: authors, title, container, volume, pages and year matched (C259 separations/heat/control audit) (record carried to membrane-separation, C674, 2026-12-12)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Baker, R. W. (2012). Membrane Technology and Applications, 3rd ed. John Wiley & Sons, Chichester.",
+          "doi": "10.1002/9781118359686",
+          "note": "The textbook treatment of the membrane processes of the chapter as variants of one separation: reverse osmosis, ultrafiltration and microfiltration, gas separation, pervaporation and electrodialysis.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/9781118359686: authors, title, container, year (and volume and pages where the record has them) matched; the Crossref record carries no text of the work, so no page of it is claimed as read (membrane-separation, C674, 2026-12-12)",
+            "date": "2026-12-12"
+          }
+        },
+        {
+          "text": "Mulder, M. (1996). Basic Principles of Membrane Technology, 2nd ed. Kluwer Academic Publishers, Dordrecht.",
+          "doi": "10.1007/978-94-009-1766-8",
+          "note": "The classification of membrane processes by driving force and the transport equations of each.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1007/978-94-009-1766-8: authors, title, container, year (and volume and pages where the record has them) matched; the Crossref record carries no text of the work, so no page of it is claimed as read (membrane-separation, C674, 2026-12-12)",
+            "date": "2026-12-12"
+          }
+        },
+        {
+          "text": "Strathmann, H. (2010). Electrodialysis, a mature technology with a multitude of new applications. Desalination 264(3), 268–288.",
+          "doi": "10.1016/j.desal.2010.04.069",
+          "note": "Electrodialysis: ion-exchange membranes, current efficiency and the limiting current density.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/j.desal.2010.04.069: authors, title, container, year (and volume and pages where the record has them) matched; the Crossref record carries no text of the work, so no page of it is claimed as read (membrane-separation, C674, 2026-12-12)",
+            "date": "2026-12-12"
+          }
+        }
+      ]
+    },
+    "glass-column": {
+      "references": [
+        {
+          "text": "Seader, J. D.; Henley, E. J.; Roper, D. K. (2016). Separation Process Principles with Applications Using Process Simulators, 4th ed. Wiley. ISBN 978-1-119-23959-8.",
+          "note": "Chapter 4, Single Equilibrium Stages and Flash Calculations: the equilibrium stage that each plate of the drawn column performs.  The envelope balance of the page is the component balance over a cut between two stages; not re-read for this page.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "~/Choupo-Literature/Books/seader-separation-process-principles-4ed.pdf read: front matter (Fourth edition, Wiley 2016, ISBN 978-1-119-23959-8), chapter 4 title 'Single Equilibrium Stages and Flash Calculations' and the text 'relative volatility, KA/KB, (4-10)' (C535 distillation, Flash) (record carried to glass-column, C672 G6, 2026-12-12: chapter 4 is the one the note names; not re-read)",
+            "date": "2026-11-28"
+          }
+        }
+      ]
+    },
+    "uf-virtual-lab": {
+      "references": [
+        {
+          "text": "Cavaco Morão, A. I.; Brites Alves, A. M.; Geraldes, V. (2008). Concentration polarization in a reverse osmosis/nanofiltration plate-and-frame membrane module. Journal of Membrane Science 325(2), 580–591.",
+          "doi": "10.1016/j.memsci.2008.08.030",
+          "note": "The M20 plate-and-frame channel and its mass-transfer correlation; the film theory and its range.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "the paper's PDF read in full by the C702 design (docs/design/c702-uf-virtual-lab.md, section 2.3): authors, title, journal, volume and pages as printed",
+            "date": "2026-12-12"
+          }
+        },
+        {
+          "text": "Ng, P.; Lundblad, J.; Mitra, G. (1976). Optimization of Solute Separation by Diafiltration. Separation Science 11(5), 499–502.",
+          "doi": "10.1080/01496397608085339",
+          "note": "The diafiltration optimum.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1080/01496397608085339: authors, title, container, volume, pages and year matched (C259 separations/heat/control audit)",
+            "date": "2026-11-09"
+          }
+        }
+      ]
     }
   }
 }

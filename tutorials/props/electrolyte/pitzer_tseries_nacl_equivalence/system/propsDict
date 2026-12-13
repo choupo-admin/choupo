@@ -18,6 +18,12 @@
   30-32 as basis terms, on the standards record's 25 C values.  The expected rows are
   the numbers the STANDARDS record (the sp_q* form) prints on the same grid, not a
   record of this run: the two forms are one function.
+
+  The standards record is a hybrid (25 C values from Appelo 2015, temperature
+  deviation from Silvester & Pitzer 1977, whose own 25 C beta0 is 0.0765, not
+  0.07534), so the case-local record declares each printed form `use deviation`:
+  the record gate then compares deviations and skips the 25 C row.  Theory Guide:
+  sec:pitzer-temperature-forms.
 \*---------------------------------------------------------------------------*/
 
 operations

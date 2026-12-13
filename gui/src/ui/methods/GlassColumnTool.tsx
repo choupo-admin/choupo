@@ -1,0 +1,141 @@
+/*---------------------------------------------------------------------------*\
+       \|/       C hemicals     | Open-source, glass-box chemical process simulator
+      \\|//      H eat-transfer | https://choupo.org
+     \\\|///     O perations    |
+      \\|//      U nits         | Copyright (C) 2026 Vítor Geraldes
+       \|/       P roperties    | Licence: GPL-3.0-or-later
+        |        O ptimization  |
+       /|\                      |
+-------------------------------------------------------------------------------
+    SPDX-License-Identifier: GPL-3.0-or-later
+    Credit and attribution: see AUTHORS
+    Required legal notices:  see NOTICE
+\*---------------------------------------------------------------------------*/
+
+/*---------------------------------------------------------------------------*\
+  GlassColumnTool -- the chapter "The glass column: a distillation column seen
+  from inside" (tool id `glass-column`; BACKLOG C672 G6), in the handbook form
+  (lessonDocument.tsx).  The 3D view is ui/methods/glassColumn3d/GlassColumn3D;
+  without WebGL2 the 2.5D SVG figure (GlassColumn.tsx) is drawn instead.
+
+  DATA.  The page runs steady/distillation/column36_glass_pilot (the pilot)
+  or column35_glass_column (industrial) LIVE in the browser engine; the
+  declared tray geometry of each (spacing, weir, bore, downcomer area) is the
+  case's own hydraulics block, repeated in HYDRAULICS below and held equal to
+  the case by tests/glassColumnTool.test.ts.
+\*---------------------------------------------------------------------------*/
+
+import { useMemo, useState } from "react";
+import { Group, Loader, SegmentedControl, Stack, Text } from "@mantine/core";
+
+import { useMethodRun, type DictOverride } from "../../case/methodRun.js";
+import type { RunResult } from "../../adapters/SolverAdapter.js";
+import {
+  columnScene3d, readGlassColumn, type DeclaredHydraulics, type GlassColumn as GlassModel,
+} from "../../case/glassColumn.js";
+import GlassColumn from "./GlassColumn.js";
+import GlassColumn3D from "./glassColumn3d/GlassColumn3D.js";
+import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
+import { OriginMark } from "./origin.js";
+import type { EngineRun } from "./originKinds.js";
+import { GLASS_LIMITS, GLASS_OPENING, GLASS_STEPS } from "./glassColumnLesson.js";
+
+export const GLASS_THEORY_LABEL = "sec:column-as-a-system";
+
+export type GlassCase = "pilot" | "industrial";
+
+export const GLASS_CASES: Readonly<Record<GlassCase, {
+  label: string; witness: string; hyd: DeclaredHydraulics;
+}>> = {
+  pilot: {
+    label: "Pilot glass column", witness: "steady/distillation/column36_glass_pilot",
+    hyd: { traySpacing_m: 0.30, weirHeight_m: 0.025, diameter_m: 0.18, downcomerAreaFraction: 0.12 },
+  },
+  industrial: {
+    label: "Industrial column (15 stages)", witness: "steady/distillation/column35_glass_column",
+    hyd: { traySpacing_m: 0.50, weirHeight_m: 0.050, diameter_m: 1.35, downcomerAreaFraction: 0.12 },
+  },
+};
+
+const NO_OVERRIDES: readonly DictOverride[] = [];
+const g = (v: number | null | undefined, d: number): string =>
+  typeof v === "number" && Number.isFinite(v) ? v.toFixed(d) : "—";
+
+function liveRun(witness: string, busy: boolean, key: string): EngineRun {
+  return { mode: "live", case: witness, busy, runKey: key };
+}
+
+/** The view: 3D where WebGL2 is available (GlassLabView decides), the SVG figure otherwise. */
+export function GlassColumnView({ model, hyd }: { model: GlassModel; hyd: DeclaredHydraulics }): JSX.Element {
+  const scene = useMemo(() => columnScene3d(model, hyd), [model, hyd]);
+  const figure = (
+    <GlassColumn model={model}
+      {...(hyd.traySpacing_m !== undefined ? { traySpacing_mm: hyd.traySpacing_m * 1000 } : {})}
+      {...(hyd.weirHeight_m !== undefined ? { weirHeight_mm: hyd.weirHeight_m * 1000 } : {})} />
+  );
+  return (
+    <GlassColumn3D scene={scene} fallback={figure} height={560} />
+  );
+}
+
+export function glassBlocks(view: React.ReactNode): LessonBlock[] {
+  const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
+  const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
+    ({ id, title: GLASS_STEPS.find((s) => s.n === n)!.title, pieces: [{ kind: "step", n }, ...after] });
+  return [
+    section("shows", 1, bench(view)),
+    section("plate", 2),
+    section("modes", 3),
+    section("engine-or-drawn", 4),
+    section("steady", 5),
+  ];
+}
+
+export function GlassColumnTool({ result, initial = "pilot" }: { result?: RunResult | null; initial?: GlassCase } = {}): JSX.Element {
+  const [which, setWhich] = useState<GlassCase>(initial);
+  const c = GLASS_CASES[which];
+  const run = useMethodRun(result === undefined ? c.witness : null, NO_OVERRIDES, which, "choupoSolve");
+  const res = result === undefined ? run.result : result;
+  const busy = result === undefined && run.busy;
+  const model = useMemo(() => readGlassColumn(res), [res]);
+
+  const view = (
+    <Stack gap="xs">
+      <SegmentedControl size="xs" value={which} onChange={(v) => setWhich(v as GlassCase)}
+        data={(Object.keys(GLASS_CASES) as GlassCase[]).map((k) => ({ value: k, label: GLASS_CASES[k].label }))} />
+      {model
+        ? <GlassColumnView model={model} hyd={c.hyd} />
+        : run.err || result === null
+          ? <Text size="sm" c="red">The column did not run{run.err ? `: ${run.err}` : "."}</Text>
+          : <Group gap="xs"><Loader size="sm" /><Text size="sm">The engine is solving the column.</Text></Group>}
+      <Group gap={8}>
+        <Text size="xs" c="dimmed">Engine run of {c.witness.replace("steady/", "")}.</Text>
+        <OriginMark of={["engine", "page"]} run={liveRun(c.witness, busy, `${which}:${model?.N ?? "-"}`)} />
+      </Group>
+    </Stack>
+  );
+
+  const doc: LessonDoc = {
+    form: "handbook",
+    title: "The glass column: a distillation column seen from inside",
+    question: GLASS_OPENING,
+    openingNumber: (
+      <Group gap={8} wrap="wrap" align="center" data-opening-number="">
+        <Text size="sm">
+          {c.label}: {model?.N ?? "—"} stages, benzene and toluene, top {g(model?.T_top, 1)} K, bottom {g(model?.T_bottom, 1)} K,
+          reboiler {g(model?.Q_reboiler_kW, 2)} kW, condenser {g(model ? -model.Q_condenser_kW : null, 2)} kW removed.
+        </Text>
+        <OriginMark of={["engine"]} run={liveRun(c.witness, busy, `open:${which}`)} />
+      </Group>
+    ),
+    steps: GLASS_STEPS,
+    quiz: [],
+    limits: GLASS_LIMITS,
+    blocks: glassBlocks(view),
+  };
+  //  no wrapper: the lesson document is its own scroll container and needs the
+  //  workspace height (a <Box> here stopped the page from scrolling, Vítor 12-13)
+  return <LessonDocument tool="glass-column" doc={doc} />;
+}
+
+export default GlassColumnTool;

@@ -1183,6 +1183,24 @@ def closure_of(pp_path, caseDir, std, AQ):
             # catalogue -- the dedicated case seals it whole
             ions.update(AQ.keys())
 
+    # ---- the Bromley family (C698) -------------------------------------------
+    # Pair records (Na-Cl.dat) and ion records (Na.dat) of the `bromley`
+    # model: a pair record wins over eq. (14) built from the ion values, so a
+    # sealed case must carry BOTH or it silently answers with B = 0
+    # (ESTIMATED) -- the failure mode the Edwards seal above documents.  Same
+    # filter as Pitzer: every participant of a stem must be reachable; with no
+    # reach set (a props case that names its ions in the op) the family is
+    # small (27 + 16 records) and is sealed whole.
+    if re.search(r'\bbromley\b', models_txt):
+        for sub in ("pairs", "ions"):
+            dpath = std / "parameters" / "Bromley" / sub
+            if not dpath.is_dir():
+                continue
+            for f in sorted(dpath.glob("*.dat")):
+                toks = set(re.findall(r'[A-Za-z0-9]+', f.stem))
+                if not reach or toks <= reach:
+                    want("parameters/Bromley/" + sub + "/" + f.name)
+
     # ---- the EdwardsPitzer family (2026-08-04) -------------------------------
     # THE SEAL MUST NOT CHANGE THE PHYSICS, and adding an activity model without
     # teaching the importer about its parameter home breaks exactly that: the

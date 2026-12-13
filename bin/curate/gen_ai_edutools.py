@@ -40,21 +40,31 @@ def render():
          "own.  The student opens a tool in the app's EduTools tab, or from "
          "`%s/app/?workspace=methods&tool=<id>` (replace `<id>` with the id below); the "
          "browsable list is %s/edutools/.  There are %d live tools." % (SITE, SITE, len(tools)), ""]
-    o += ["## Tools by subject", ""]
-    for disc in d["disciplines"]:
-        ts = [t for t in tools if t["discipline"] == disc]
+    #  C674 S3: by the curricular tree (the artefact's `shelves`: one per
+    #  branch of the synthesis, each in teaching order), no longer by discipline.
+    o += ["## Tools by branch of the curriculum (teaching order)", ""]
+    placed = set()
+    for sh in d["shelves"]:
+        ts = [by_id[i] for i in sh["tools"] if i in by_id]
         if not ts:
             continue
-        o += ["### " + disc, ""]
+        o += ["### " + sh["title"], ""]
+        if sh.get("line"):
+            o += [sh["line"], ""]
         for t in ts:
-            o.append("- **%s** (`%s`, %s): %s" % (
+            placed.add(t["id"])
+            o.append("- %s (`%s`, %s): %s" % (
                 t["label"], t["id"], levels.get(t["level"], t["level"]).lower(),
                 " ".join(t["blurb"].split())))
         o.append("")
+    stray = [t for t in tools if t["id"] not in placed]
+    if stray:
+        raise SystemExit("tools on no branch of the tree: %s" % [t["id"] for t in stray])
     o += ["## Guided sequences (one subject, several tools in order)", ""]
     for f in d["families"]:
-        steps = "; ".join("%s (`%s`)" % (s["label"], s["tool"]) for s in f["steps"]
-                          if s["tool"] in by_id)
+        #  ids only: every label is listed once above (keeps the page under the
+        #  free-assistant size rule, check_ai_manual_sizes: 30000 bytes).
+        steps = ", ".join("`%s`" % s["tool"] for s in f["steps"] if s["tool"] in by_id)
         o.append("- **%s** (`%s`): %s  Steps: %s." % (
             f["title"], f["id"], " ".join(f["intro"].split()), steps))
     return "\n".join(o) + "\n"

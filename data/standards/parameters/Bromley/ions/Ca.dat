@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Bromley (1973) individual-ion values B and delta --- Ca, 25 C.
+  Role: ion additivity, Bromley's eq. (14),  B = B+ + B- + d+ d-,  gives a
+  salt's B when no pair record exists (a pair record always wins).  Bromley:
+  "Values from Table 2 should be used only when not available in Table 1";
+  the additivity reproduces the fitted B of 114 salts to 0.0092 on average.
+  Source: Bromley, AIChE J. 19 (1973) 313, Table 2 (p. 316), read from the
+  page image.  Ion charge +2.
+\*-----------------------------------------------------------------------------*/
+recordType bromleyIonParameters;
+schemaVersion 1;
+
+model bromley;
+
+ion Ca;
+
+parameters
+{
+    B 0.0374;
+    delta 0.119;
+    estimated no;   // yes: the author's own estimate (Table 2 parentheses)
+}
+
+source "Bromley, L. A., AIChE J. 19 (1973) 313-320, Table 2, p. 316";

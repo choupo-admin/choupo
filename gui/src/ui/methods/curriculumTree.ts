@@ -1,0 +1,841 @@
+/*---------------------------------------------------------------------------*\
+       \|/       C hemicals     | Open-source, glass-box chemical process simulator
+      \\|//      H eat-transfer | https://choupo.org
+     \\\|///     O perations    |
+      \\|//      U nits         | Copyright (C) 2026 Vítor Geraldes
+       \|/       P roperties    | Licence: GPL-3.0-or-later
+        |        O ptimization  |
+       /|\                      |
+-------------------------------------------------------------------------------
+License
+    This file is part of Choupo.
+
+    Choupo is free software: you can redistribute it and/or modify it
+    under the terms of the GNU General Public License as published
+    by the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Choupo is distributed in the hope that it will be useful, but WITHOUT
+    ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+    FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public
+    License for more details (https://www.gnu.org/licenses/gpl-3.0.html).
+
+    SPDX-License-Identifier: GPL-3.0-or-later
+
+    Credit and attribution: see AUTHORS
+    Required legal notices:  see NOTICE
+\*---------------------------------------------------------------------------*/
+
+/*---------------------------------------------------------------------------*\
+  curriculumTree -- THE ONE HOME of how the EduTools chapters are arranged
+  (C674, docs/design/c674-edutools-home-tree.md).
+
+  One recursive tree, one mechanism at every depth.  A live tool is a chapter
+  (`ChapterRef`) of exactly ONE node; `seeAlso` carries the references.  A node
+  is PUBLISHED when at least one descendant is a chapter of a live tool; a node
+  with none, and every `ToWrite`, stays in this file and is drawn nowhere.
+
+  The flat views the pages already read are DERIVED here, never written twice:
+    familyOf(tool)  the node that holds the tool (or its nearest ancestor read
+                    as ONE `sequence`); null for a node with fewer than two
+                    published chapters and for a `lookup` node (the reference
+                    shelf): no chapter bar there (architect, 2026-12-12, R-B2,
+                    R-S2).
+    METHOD_FAMILIES every node familyOf can answer, in tree order.
+    nodeEntryTool   what `?family=<node id>` and `?node=<node id>` open: the
+                    node's `entry`, else its first published chapter.
+
+  Nothing here assumes a number of levels: every reader walks `children`.
+  The module imports TYPES from the registry only, so the registry may import
+  it without a cycle; liveness is passed in as a predicate.
+\*---------------------------------------------------------------------------*/
+
+import type { MethodDiscipline, MethodToolId } from "./registry.js";
+
+export interface ChapterRef { tool: MethodToolId; label: string; why: string }
+/** A chapter or a node not written yet: in the file, drawn nowhere. */
+export interface ToWrite { toWrite: string; title: string; backlog?: string }
+export interface SeeAlso { tool: MethodToolId; why: string }
+export interface TreeNode {
+  /** Stable key: the URL (`?family=<id>`, `?node=<id>`), never shown. */
+  id: string;
+  title: string;
+  /** One sentence, at most 110 characters, for a card. */
+  line?: string;
+  /** One or two sentences; REQUIRED on every node shown as a family. */
+  intro?: string;
+  /** The chapter that opens this node (a descendant). */
+  entry?: MethodToolId;
+  /** The descendants are read as ONE sequence (one chapter bar). */
+  sequence?: true;
+  /** Look-up pages only: no chapter bar, no teaching order. */
+  lookup?: true;
+  /** The colour key (a discipline name) of a branch. */
+  accent?: MethodDiscipline;
+  /** Ordered: this IS the teaching order. */
+  children: (TreeNode | ChapterRef | ToWrite)[];
+  /** Chapters whose home is elsewhere. */
+  seeAlso?: SeeAlso[];
+}
+
+export const isChapterRef = (c: TreeNode | ChapterRef | ToWrite): c is ChapterRef => "tool" in c;
+export const isToWrite = (c: TreeNode | ChapterRef | ToWrite): c is ToWrite => "toWrite" in c;
+export const isTreeNode = (c: TreeNode | ChapterRef | ToWrite): c is TreeNode => "children" in c;
+
+/** The shape of `MethodPath` (registry.ts), restated so this module needs no value from it. */
+export interface TreeFamily {
+  id: string;
+  title: string;
+  intro: string;
+  steps: { tool: MethodToolId; label: string; why: string }[];
+}
+
+export const CURRICULUM_TREE: TreeNode =
+{
+  id: "edutools", title: "EduTools",
+  children: [
+    {
+      id: "how-choupo-works", title: "How Choupo works",
+      line: "The case a run reads and the log it writes: the two pages to open before any other.",
+      intro: "The case a student runs is a folder of plain dictionaries; the run log is what the engine says about it.  Two chapters to read before any other, in the order a first run uses them: the assembly of a case from its dictionaries, and the run log.",
+      entry: "case-assembly",
+      accent: "How Choupo works",
+      children: [
+        { tool: "case-assembly", label: "Case", why: "Folders, grammar, order of reading and record precedence of a case." },
+        { tool: "run-log", label: "Run log", why: "Header, unit traces, verdicts and exit codes of an engine run." },
+      ],
+    },
+    {
+      id: "balances", title: "1. Process formulation and balances",
+      line: "Boundary, streams, basis, unknowns and specifications before any equation is solved.",
+      accent: "Modelling & scale-up",
+      children: [
+        { toWrite: "process-formulation", title: "Entry: boundary, streams, basis, unknowns, specifications, degrees of freedom (a tank with two feeds and one outlet)" },
+        {
+          id: "balance-equations", title: "Mass, species, element and energy balances",
+          children: [
+          ],
+        },
+        {
+          id: "accumulation", title: "Accumulation",
+          children: [
+          ],
+        },
+        {
+          id: "recycle-purge-bypass", title: "Recycle, purge and bypass",
+          children: [
+          ],
+        },
+      ],
+    },
+    {
+      id: "thermo", title: "2. Thermodynamics",
+      line: "State, laws and properties; the equations of state, phase and chemical equilibrium; electrolytes; exergy.",
+      entry: "thermodynamic-system",
+      accent: "Thermodynamics",
+      children: [
+        {
+          id: "thermodynamics", title: "State, laws and properties",
+          intro: "A system and its boundary, the balances of mass, energy and entropy that hold for every system, and the variables that fix a state; then temperature, the variable that fixes the direction of heat, the validation of a thermometer, entropy, its datum and its value for a gas, and experiments with a prediction typed first.",
+          entry: "thermodynamic-system",
+          children: [
+            { tool: "thermodynamic-system", label: "Balances", why: "A system and its boundary; the mass, energy and entropy balances; the two variables that fix a state; a turbine and a condenser on engine runs." },
+            { tool: "what-is-temperature", label: "Temperature", why: "The property that fixes the direction of heat, its scale and its measurement." },
+            { tool: "thermometer-trust", label: "Thermometry", why: "Gas thermometer, ITS-90 and the limits of agreement as validation." },
+            { tool: "what-is-entropy", label: "Entropy", why: "The entropy balance on two blocks, the third-law datum, and the entropy of a gas line by line." },
+            { tool: "thermo-experiments", label: "Experiments", why: "A prediction typed first, then the engine's reading: the adiabatic piston, reversible against sudden." },
+            { toWrite: "gibbs-chemical-potential", title: "Gibbs energy and chemical potential" },
+          ],
+        },
+        {
+          id: "pure-fluids-cycles", title: "Pure substances and cycles",
+          children: [
+            { toWrite: "pure-fluid-states", title: "Entry: the P-v-T surface, saturation, quality" },
+            { toWrite: "rankine-cycle", title: "Rankine cycle (waits on C675)" },
+          ],
+        },
+        {
+          id: "mixtures-phase-equilibrium", title: "Mixtures and phase equilibrium",
+          children: [
+            {
+              id: "equations-of-state", title: "Equations of state",
+              intro: "Two equations of state for the Helmholtz or pressure explicit surface of a fluid: the roots of a cubic for one pure fluid, and the association and chain terms of PC-SAFT.",
+              children: [
+                { tool: "two-roots", label: "Cubic roots", why: "One pure fluid on a cubic: isotherm, spinodals, saturation pressure, metastable states, the root the engine returns." },
+                { tool: "pcsaft-theory", label: "PC-SAFT", why: "The chain, dispersion and association terms of the PC-SAFT equation of state, its combining rules and the k_ij of a pair." },
+              ],
+            },
+            {
+              id: "phase-equilibrium", title: "Phase equilibrium",
+              intro: "Two chapters on how many phases a mixture forms: the stability of a liquid mixture by the tangent plane, and the pair parameters that the solubility of a solid fixes.",
+              children: [
+                { toWrite: "phases-in-contact", title: "Entry: equal chemical potential, the first bubble of an ideal binary" },
+                { tool: "how-many-phases", label: "Stability", why: "Gibbs energy of mixing, the tangent-plane distance and the liquid-liquid split of a binary mixture." },
+                { tool: "sle-pair", label: "Solid-liquid", why: "Pair parameters regressed from the solubility of a solid, and what a fitted pair can be trusted for." },
+              ],
+              seeAlso: [
+                { tool: "two-roots", why: "Roots of a cubic equation of state: spinodals, saturation, the engine's root." },
+                { tool: "flash-operating-line", why: "Flash balance, operating line, K-values, Rachford-Rice, bubble and dew points." },
+                { tool: "hunter-nash", why: "Ternary diagram, tie lines and the difference point of an extraction cascade." },
+              ],
+            },
+            {
+              id: "mixtures", title: "Liquid-mixture models",
+              intro: "Seven chapters in a handbook's order: liquid-mixture models by the information each requires, the local-composition equations, UNIFAC, COSMO-SAC, the choice of a solvent, the regression of a pair on measured data, and the validity of a fitted model.",
+              entry: "four-ways-mixture",
+              children: [
+                { tool: "four-ways-mixture", label: "Models", why: "Six liquid-mixture models by the information each requires; four evaluated against measured data." },
+                { tool: "local-composition", label: "Local composition", why: "Three excess Gibbs energy models built on one local-composition relation." },
+                { tool: "unifac-theory", label: "UNIFAC", why: "Activity coefficients from the groups of the molecules, with no data of the pair." },
+                { tool: "cosmo-sac-theory", label: "COSMO-SAC", why: "Activity coefficients from the screening charge of the molecules alone: sigma profiles and the segment interactions, with no pair data." },
+                { tool: "solvent-mixture", label: "Solvent choice", why: "Choosing a solvent, or a blend of two, by the property that matters and the data each model needs." },
+                { tool: "database-to-parameters", label: "Regression", why: "An NRTL pair regressed on measured bubble points, with its grade." },
+                { tool: "fitted-model-limits", label: "Validity", why: "Consistency of the data, fit windows, extrapolation, and the partition between two liquids." },
+              ],
+              seeAlso: [
+                { tool: "open-molecular-tools", why: "Open programs that compute properties from molecular structure, with licences." },
+              ],
+            },
+          ],
+          seeAlso: [
+            { tool: "psychro", why: "Humid-gas properties and the psychrometric chart, computed at the pressure set." },
+          ],
+        },
+        {
+          id: "chemical-equilibrium", title: "Chemical equilibrium",
+          intro: "The enthalpy and the standard state behind every equilibrium constant, the enthalpy of reaction and its temperature, the maps of equilibrium composition, equilibrium over declared reactions, the element potentials by which a Gibbs reactor solves, and two worked instances: the Claus furnace and synthesis gas.",
+          children: [
+            { toWrite: "reaction-equilibrium", title: "Entry: extent of reaction and Gibbs energy" },
+            { tool: "standard-state", label: "Standard state", why: "Enthalpy, standard state, zero of enthalpy and equilibrium constant." },
+            { tool: "reaction-enthalpy", label: "Reaction enthalpy", why: "Standard reaction enthalpy at any temperature" },
+            { tool: "equilibrium-landscapes", label: "Maps", why: "Equilibrium composition against T and P, and the approach temperature." },
+            { tool: "declared-pathways", label: "Declared reactions", why: "Equilibrium along the declared reactions against every pathway the species permit." },
+            { tool: "element-potential", label: "Element potentials", why: "Newton on element potentials, with live engine logs." },
+            { tool: "claus-gibbs", label: "Claus furnace", why: "Gibbs minimisation of a Claus furnace and boiler, run live." },
+            { tool: "syngas", label: "Synthesis gas", why: "Synthesis gas" },
+          ],
+          seeAlso: [
+            { tool: "approach-to-equilibrium", why: "The Gibbs reactor, the temperature approach and its sign." },
+            { tool: "route-screening", why: "Screening routes to a product, cheapest filter first." },
+          ],
+        },
+        {
+          id: "electrolyte-solutions", title: "Electrolyte solutions",
+          intro: "Speciation against pH, the activity models of aqueous electrolytes, the mixing parameters of a salt mixture from ternary solubility, and the volatile weak electrolytes of a sour-water stripper.",
+          children: [
+            { toWrite: "ionic-solutions", title: "Entry: a simple speciation with balances, electroneutrality and activities" },
+            { tool: "bjerrum", label: "Speciation", why: "Carbonate speciation against pH from 44 engine equilibrium calculations." },
+            { tool: "electrolyte-models", label: "Activity models", why: "Davies, Pitzer and eNRTL against measured activities" },
+            { tool: "salt-mixing", label: "Salt solubility", why: "Pitzer mixing parameters θ and ψ from measured NaCl-KCl solubility." },
+            { tool: "sour-water", label: "Volatile weak electrolytes", why: "Speciation of H2S, CO2 and NH3 on each stage of a stripper." },
+          ],
+        },
+        {
+          id: "exergy", title: "Exergy",
+          entry: "what-is-exergy",
+          children: [
+            { tool: "what-is-exergy", label: "Exergy", why: "The work a stream or a heat is worth against the environment, and what an irreversibility destroys." },
+          ],
+        },
+      ],
+    },
+    {
+      id: "transport", title: "3. Transport phenomena",
+      line: "Local balances and the fluxes of momentum, heat and mass; dimensional analysis carries the lab to the plant.",
+      accent: "Heat transfer & energy",
+      children: [
+        { toWrite: "local-balance", title: "Entry: local balance, convection, molecular transport, fluxes, gradients, boundary conditions" },
+        {
+          id: "modelling", title: "Dimensional analysis and scales",
+          intro: "How a result carries from the laboratory to the plant: the dimensionless groups that fix the form of a correlation, and the separation of the time scales that decides which part of a model matters.",
+          entry: "correlation-simplicity",
+          children: [
+            { tool: "correlation-simplicity", label: "Dimensional analysis", why: "Why dimensional analysis leaves correlations arbitrary, and what makes them simple." },
+            { tool: "fast-and-slow", label: "Time scales", why: "Reduced models from fast and slow variables, with error and window." },
+          ],
+          seeAlso: [
+            { tool: "thiele", why: "Catalyst pellet: Thiele modulus, concentration profile and effectiveness factor." },
+            { tool: "flow-in-a-line", why: "Mechanical-energy balance of a line, friction factor, fittings, gravity flow." },
+            { tool: "heat-between-two-streams", why: "Energy balance of each stream, local rate equation, U from series resistances." },
+            { tool: "one-flux-many-units", why: "Film coefficients, Henry constants, overall coefficients and reaction in the film." },
+          ],
+        },
+        {
+          id: "momentum-transport", title: "Momentum",
+          children: [
+          ],
+        },
+        {
+          id: "heat-transfer", title: "Heat transfer",
+          children: [
+          ],
+        },
+        {
+          id: "mass-transfer", title: "Mass transfer",
+          children: [
+          ],
+        },
+        {
+          id: "simultaneous-transport", title: "Simultaneous transport",
+          children: [
+          ],
+        },
+      ],
+    },
+    {
+      id: "reactors", title: "4. Reaction engineering",
+      line: "The mole balance on a reacting volume, rate constants, ideal reactors, catalysts and mechanisms.",
+      intro: "The mole balance of a species on a reacting volume and the energy balance beside it; the batch reactor, the stirred tank and the plug-flow tube; then the rate constant, the sizing of a reactor, the reactor models by the data available, the equilibrium limit, the feed ratio of a recycle loop, the thermal stability of a stirred tank, the catalyst pellet and the assembly of a reaction mechanism.",
+      entry: "reactor-balances",
+      sequence: true,
+      accent: "Reaction engineering",
+      children: [
+        { tool: "reactor-balances", label: "Balances", why: "In, out, generation and accumulation of a species; the design equations of the batch reactor, the stirred tank and the tube; the adiabatic temperature rise." },
+        {
+          id: "rate-parameters", title: "Measurement of parameters",
+          children: [
+            { tool: "how-do-we-know-k", label: "Rate constants", why: "The rate constant of the generation term, from a transient decay, an Arrhenius plot and fall-off." },
+          ],
+        },
+        {
+          id: "ideal-reactors", title: "Ideal and non-isothermal reactors",
+          children: [
+            { tool: "levenspiel", label: "Sizing", why: "Reactor volume as an area: the plug-flow integral against the stirred-tank rectangle." },
+            { tool: "reactor-ladder", label: "Models", why: "Conversion, equilibrium and kinetic reactor models, ordered by the data each requires." },
+            { tool: "approach-to-equilibrium", label: "Equilibrium limit", why: "The composition no reactor exceeds, and the temperature approach of a converter in service." },
+            { tool: "limiting-reactant", label: "Feed ratio", why: "Fresh-feed and reactor-inlet ratios of a recycle loop, and which reactant to limit." },
+            { tool: "vanheerden", label: "Stability", why: "Heat generated against heat removed in a stirred tank: steady states, ignition and extinction." },
+          ],
+          seeAlso: [
+            { tool: "reaction-enthalpy", why: "Standard reaction enthalpy at any temperature: Kirchhoff and the engine." },
+            { tool: "equilibrium-landscapes", why: "Equilibrium composition against T and P, and the approach temperature." },
+            { tool: "process-safety", why: "Removal of the hazard before protective layers are added." },
+          ],
+        },
+        {
+          id: "catalysis", title: "Catalysis",
+          children: [
+            { tool: "thiele", label: "Pellet", why: "Diffusion and reaction in a catalyst pellet: Thiele modulus and effectiveness factor." },
+          ],
+          seeAlso: [
+            { tool: "fluidised-beds", why: "Minimum fluidisation, Geldart groups, regimes, bubbles and gas bypass." },
+          ],
+        },
+        {
+          id: "reaction-mechanisms", title: "Mechanisms and networks",
+          children: [
+            { tool: "methane-assembly", label: "Mechanism", why: "Methane mechanism assembled from library reactions, checked against a shock tube." },
+          ],
+          seeAlso: [
+            { tool: "stiff-chemistry", why: "Stability limits, Jacobians and the cost of stiff integrators in kinetics." },
+          ],
+        },
+      ],
+    },
+    {
+      id: "unit-operations", title: "5. Unit operations",
+      line: "Moving fluids, heating and cooling, the separations, and the operations with solids.",
+      accent: "Separations & phase equilibria",
+      children: [
+        { toWrite: "unit-operation-principle", title: "Entry: feed, product specifications, the transformation wanted, the physical principle (a feed, a purity and a recovery)" },
+        {
+          id: "pressure-and-flow", title: "Fluid movement",
+          intro: "The mechanical-energy balance of a fluid between two points of a line and its friction loss; then the pump in its system, compressible flow in a gas line, the nozzle and the steam ejector, the control valve in its line, the letdown of a large pressure, the compression of a gas and the selection of a compressor.",
+          entry: "flow-in-a-line",
+          children: [
+            { tool: "flow-in-a-line", label: "Line", why: "Mechanical-energy balance between two points of a line, friction factor, fittings, and gravity flow between two reservoirs." },
+            { tool: "pump-system", label: "Pump", why: "System curve, pump characteristic, operating point, NPSH, and control by throttling or speed." },
+            { tool: "gas-line", label: "Gas line", why: "Pressure drop of a gas line when the density changes along it, and the choking limit." },
+            { tool: "laval-nozzle", label: "Nozzle and ejector", why: "The area-velocity relation, the Laval nozzle at a back pressure, and the steam ejector of a vacuum column." },
+            { tool: "control-valve", label: "Valve", why: "The valve shares the pump's pressure rise with the line: authority, installed characteristic, gain, choking." },
+            { tool: "letdown", label: "Letdown", why: "Isenthalpic expansion across a valve: flashing, Joule-Thomson cooling, choked flow, cavitation, energy recovery." },
+            { tool: "compression", label: "Compression", why: "Work, head and discharge temperature of a gas compressor; sections and intercooling." },
+            { tool: "compressor-choice", label: "Selection", why: "The compressor type from inlet volume flow and pressure ratio, its sections, its limits and its datasheet." },
+          ],
+        },
+        {
+          id: "heat", title: "Heating and cooling",
+          intro: "Heat transfer between two streams through a wall, the rating of a heat exchanger and the cooling tower; the exergy of heat, the utilities and the pinch are chapters of their own subjects, referenced here.",
+          entry: "heat-between-two-streams",
+          children: [
+            { tool: "heat-between-two-streams", label: "Two streams", why: "The energy balance of each stream, the local rate equation, and the overall coefficient as film, fouling and wall resistances in series." },
+            { tool: "entu", label: "Rating", why: "Duty and outlet temperatures of one exchanger from its inlets, U and A; effectiveness, NTU and LMTD." },
+            { tool: "merkel", label: "Tower", why: "Heat rejected by evaporation: range, approach, the wet-bulb limit and the tower characteristic KaV/L." },
+          ],
+          seeAlso: [
+            { tool: "what-is-exergy", why: "Exergy of heat and of a stream, its destruction, second-law efficiency." },
+            { tool: "psychro", why: "Humid-gas properties and the psychrometric chart, computed at the pressure set." },
+            { tool: "utilities-heat-quality", why: "Utility levels, the level each duty takes, and the work of cold." },
+            { tool: "pinch-composite", why: "Composite curves, the problem table and the minimum hot and cold utility." },
+          ],
+        },
+        {
+          id: "separations", title: "Separations",
+          children: [
+            {
+              id: "distillation", title: "Distillation",
+              intro: "Eleven chapters in a handbook's order: one equilibrium stage, the column seen from inside, the binary column by McCabe-Thiele and by Ponchon-Savarit, the shortcut, the design of a column, the feed stage, batch distillation, the stage models, azeotropic mixtures by residue curves, and networks of columns.",
+              entry: "flash-operating-line",
+              children: [
+                { toWrite: "column-as-a-system", title: "The column as a system: feed, products, reflux, duties, overall balances" },
+                { tool: "flash-operating-line", label: "Flash", why: "One equilibrium stage: balance line, K-values, Rachford-Rice, bubble and dew points." },
+                { tool: "glass-column", label: "Glass column", why: "The column seen from inside: plates, flows and temperatures from the engine's solution, in three modes." },
+                { tool: "mccabe", label: "McCabe-Thiele", why: "Stages of a binary column from the equilibrium curve and two operating lines." },
+                { tool: "ponchon-savarit", label: "Ponchon-Savarit", why: "The column with its energy balance: difference points, stages, minimum reflux, against constant molar overflow." },
+                { tool: "fug", label: "Shortcut", why: "Minimum stages, minimum reflux, stage count and feed stage before a stage-by-stage column." },
+                { tool: "column-design", label: "Design", why: "Reflux, stages, diameter, height and cost of one column." },
+                { tool: "feed-stage", label: "Feed", why: "Optimum feed stage, and the penalty of a misplaced feed." },
+                { tool: "rayleigh", label: "Batch", why: "Batch distillation: the still composition against the amount distilled, and the average distillate (Rayleigh equation)." },
+                { tool: "equilibrium-or-rate-based", label: "Models", why: "Tray efficiency, HETP and the rate-based model: when each describes a column." },
+                { tool: "residue-curves", label: "Azeotropic", why: "Residue curves of a ternary mixture: azeotropes, distillation boundaries and why an entrainer or a second column is needed." },
+                { tool: "column-network", label: "Network", why: "Column sequences, and plants of columns with a recycle." },
+              ],
+              seeAlso: [
+                { tool: "sour-water", why: "Speciation of H2S, CO2 and NH3 on each stage of a stripper." },
+                { tool: "laval-nozzle", why: "Area-velocity relation, the Laval nozzle at a back pressure, the steam ejector." },
+                { tool: "column-control", why: "Control structures of a two-product column and its temperature-sensing tray." },
+              ],
+            },
+            {
+              id: "absorption-extraction", title: "Absorption and extraction",
+              intro: "Stagewise absorption and stripping, the height of a packed column, mass-transfer coefficients, and liquid-liquid extraction on the triangular diagram.",
+              entry: "kremser",
+              children: [
+                { tool: "kremser", label: "Stages", why: "Operating and equilibrium lines, the absorption factor and the Kremser equation for ideal stages." },
+                { tool: "transfer-unit", label: "Height", why: "Height of a packed column: Z = H_OG N_OG, film heights, HETP." },
+                { tool: "one-flux-many-units", label: "Coefficients", why: "Film and overall coefficients, Henry's-law forms and the enhancement factor behind H_OG." },
+                { tool: "hunter-nash", label: "Extraction", why: "Three components on a triangular diagram: tie lines, the difference point and the minimum solvent ratio." },
+              ],
+              seeAlso: [
+                { tool: "sour-water", why: "Speciation of H2S, CO2 and NH3 on each stage of a stripper." },
+              ],
+            },
+            {
+              id: "adsorption", title: "Adsorption",
+              intro: "Adsorption equilibrium, batch contact in a stirred tank, the fixed bed and its breakthrough curve, scale-up by the length of unused bed, elution chromatography and the selection of an adsorbent.",
+              entry: "adsorption-isotherms",
+              children: [
+                { tool: "adsorption-isotherms", label: "Isotherm", why: "Equilibrium loading against concentration, and its regression on laboratory points." },
+                { tool: "batch-adsorption", label: "Batch", why: "Dose, stages and uptake time of a stirred tank." },
+                { tool: "breakthrough", label: "Bed", why: "Breakthrough curve, front and mass-transfer zone of a fixed bed." },
+                { tool: "lub-scaleup", label: "Scale-up", why: "Plant bed length and diameter from a laboratory breakthrough curve." },
+                { tool: "chromatography", label: "Chromatography", why: "Retention, plate height and resolution of an elution column." },
+                { tool: "adsorbent-selection", label: "Selection", why: "Classes of adsorbent, selectivity, working capacity and regeneration." },
+              ],
+            },
+            {
+              id: "drying", title: "Drying",
+              intro: "The water a wet solid gives up and the heat that takes; the two choices that fix a dryer, how the heat reaches the solid and where the vapour goes; then, for drying into a gas, the chart of the humid gas, the moisture a solid holds in equilibrium with it, the drying curve of a batch, the selection of a dryer, and the diagnosis of one that underperforms.",
+              entry: "drying-balance",
+              children: [
+                { tool: "drying-balance", label: "Balances", why: "Water to remove, the heat it takes, and the two choices that fix a dryer: heat supply and vapour destination." },
+                { tool: "psychro", label: "Gas-side chart", why: "For drying into a carrier gas: humid-gas properties and the psychrometric chart." },
+                { tool: "which-towel-dries-first", label: "Equilibrium", why: "The moisture content a solid dries toward in a given gas, and what sets it." },
+                { tool: "drying", label: "Curve", why: "The drying curve of a batch: two periods, and the drying time." },
+                { tool: "dryer-selection", label: "Selection", why: "Dryer types for a feed, by the handbooks' rules." },
+                { tool: "why-did-it-not-dry", label: "Diagnosis", why: "Which limit holds a dryer above its specification." },
+              ],
+              seeAlso: [
+                { tool: "filter-press-cycle", why: "Best volume per cycle of a filter press and its flat maximum." },
+              ],
+            },
+            {
+              id: "membranes", title: "Membranes",
+              intro: "The membrane as a separator: the balances every membrane process obeys, recovery and rejection, the driving force and flux law of each variant, and the wall concentration; then the batch filtration of a UF or NF solution by concentration and diafiltration.",
+              entry: "membrane-separation",
+              children: [
+                { tool: "membrane-separation", label: "Separator", why: "One feed split in two by a selective barrier: balances, recovery, rejection, driving force and flux of every variant, and concentration polarisation." },
+                { tool: "uf-virtual-lab", label: "Ultrafiltration bench", why: "The IST session on a plate-and-frame module: PEG and salt, the protocol's tables and figures, and the concentration to stop at before washing." },
+                { tool: "batch-membrane", label: "Batch filtration", why: "Concentration and diafiltration of a UF or NF batch: the solute balance under two volume balances." },
+              ],
+              seeAlso: [
+                { tool: "one-flux-many-units", why: "Film coefficients, Henry constants, overall coefficients and reaction in the film." },
+              ],
+            },
+          ],
+        },
+        {
+          id: "phase-contacting", title: "Phase contacting",
+          children: [
+          ],
+        },
+        {
+          id: "solids-operations", title: "Operations with solids",
+          children: [
+            {
+              id: "fluid-particle", title: "Fluid-particle mechanics",
+              children: [
+                { tool: "fluidised-beds", label: "Fluidised bed", why: "Minimum fluidisation, regimes, bubbles and gas bypass of a fluidised bed." },
+              ],
+            },
+            {
+              id: "solid-liquid-separation", title: "Solid-liquid separation",
+              children: [
+                { tool: "filter-press-cycle", label: "Filter press", why: "Best volume per cycle of a filter press and its flat maximum." },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "design-economics", title: "6. Synthesis, design and economics of processes",
+      line: "From the product and the capacity to the route, the integration and the investment decision.",
+      accent: "Process design & economics",
+      children: [
+        { toWrite: "product-to-investment", title: "Entry: from the product and the capacity to the route, the integration and the investment decision" },
+        {
+          id: "process-synthesis", title: "Synthesis",
+          children: [
+            { tool: "route-screening", label: "Route", why: "Screening routes to a product, cheapest filter first." },
+          ],
+          seeAlso: [
+            { tool: "tree-of-chemistry", why: "Commodity chemicals as one graph of routes from eleven roots." },
+          ],
+        },
+        {
+          id: "energy-integration", title: "Energy integration",
+          intro: "The heating and cooling utilities of a plant and what each costs in work, and the pinch that targets the least hot and cold utility a network can use.",
+          children: [
+            { tool: "utilities-heat-quality", label: "Utilities", why: "The heating and cooling levels, the one a duty takes, and the work each costs." },
+            { tool: "pinch-composite", label: "Pinch", why: "Composite curves, the problem table and the least hot and cold utility a network can use." },
+          ],
+          seeAlso: [
+            { tool: "what-is-exergy", why: "Exergy of heat and of a stream, its destruction, second-law efficiency." },
+          ],
+        },
+        {
+          id: "sizing-selection", title: "Sizing and commercial selection",
+          children: [
+            { tool: "calculated-to-bought", label: "Bought size", why: "Margin and stock between a calculated size and a bought one." },
+          ],
+          seeAlso: [
+            { tool: "compressor-choice", why: "Type from inlet volume flow and pressure ratio; sections, limits, datasheet." },
+            { tool: "column-design", why: "Reflux against stages, diameter, height, installed cost and the optimum reflux." },
+            { tool: "adsorbent-selection", why: "Classes, selectivity, working capacity and regeneration of eight industrial adsorbents." },
+            { tool: "dryer-selection", why: "Dryer types by feed form, heat sensitivity, scale, mode and heat supply." },
+            { tool: "rules-of-thumb", why: "Design heuristics and the index of the Process Design Heuristics guide." },
+          ],
+        },
+        {
+          id: "layout-materials", title: "Layout and materials",
+          intro: "Where each item of a plant stands and why, the materials, seals and gaskets of its equipment, and the rooms and air of a GMP interior.",
+          children: [
+            { tool: "materials", label: "Materials", why: "Materials of construction, seals and gaskets" },
+            { tool: "plant-layout", label: "Layout", why: "Separation, wind and zone checks and pipe lengths of a plot plan." },
+            { tool: "gmp-layout", label: "GMP building", why: "Rooms, cleanliness grades, pressures and routes of a tablet plant building." },
+          ],
+        },
+        {
+          id: "batch-plants", title: "Batches",
+          children: [
+            { tool: "campaign-plan", label: "Batch plant", why: "Lots, limiting cycle time, campaigns and yearly hours of a batch plant." },
+          ],
+        },
+        {
+          id: "economics", title: "Costs and risk",
+          intro: "Nine chapters from the stages and estimate classes of a project to its capital and running cost, the errors an estimate hides, the site and price, the demand and patent life of a drug product, intellectual property, and the appraisal of a built plant.",
+          children: [
+            { tool: "front-end-loading", label: "Stages and estimate classes", why: "Estimate classes, stage gates and when two cost bands separate options." },
+            { tool: "plant-cost", label: "Capital cost", why: "Fixed capital from purchased cost" },
+            { tool: "plant-running-cost", label: "Operating cost and cash flow", why: "Cost of manufacture, cash flow, NPV, payback and break-even of a plant." },
+            { tool: "economics-errors", label: "Errors", why: "Eight recurring economics errors against the engine's cash flow of a plant." },
+            { tool: "site-process-price", label: "Site and price", why: "Site ranking, patent mass basis and the margin chain to shelf price." },
+            { tool: "demand-forecast", label: "Demand", why: "Three demand forecasts on one history, set beside two engine runs." },
+            { tool: "patent-expiry", label: "Patent expiry", why: "Price erosion, generic volume and the economics of an expiring patent." },
+            { tool: "ip-strategy", label: "Intellectual property", why: "Patent, trade secret and filing timing" },
+            { tool: "sines-pta", label: "Case study", why: "Appraisal of a commodity plant" },
+          ],
+          seeAlso: [
+            { tool: "campaign-plan", why: "Lots, limiting cycle time, campaigns and yearly hours of a batch plant." },
+          ],
+        },
+      ],
+    },
+    {
+      id: "control", title: "7. Dynamics, instrumentation and control",
+      line: "Response to a disturbance, loops and their stability, alarms and the diagnosis of a fault.",
+      accent: "Hydraulics & control",
+      children: [
+        { toWrite: "tank-response", title: "Entry: response to a disturbance, measurement, effect of the manipulated variable (the tank of the balances)" },
+        {
+          id: "identification", title: "Identification",
+          children: [
+          ],
+        },
+        {
+          id: "instrumentation", title: "Instrumentation",
+          children: [
+          ],
+        },
+        {
+          id: "control-loops", title: "Loops",
+          intro: "Where to put a control loop in a plant, and the control of a distillation column as the worked case.",
+          children: [
+            { tool: "loop-placement", label: "Loops", why: "Valve count, inventory first, loop pairing by relative gain." },
+            { tool: "column-control", label: "Column", why: "Control structures of a two-product column and its temperature-sensing tray." },
+          ],
+          seeAlso: [
+            { tool: "control-valve", why: "Flow coefficient, authority, installed characteristic, gain and choking of a valve." },
+          ],
+        },
+        {
+          id: "interaction-stability", title: "Interaction and stability",
+          children: [
+            { tool: "bode", label: "Frequency response", why: "Frequency response of loops" },
+          ],
+          seeAlso: [
+            { tool: "fast-and-slow", why: "Reduced models from fast and slow variables, with error and window." },
+            { tool: "vanheerden", why: "Heat generated against heat removed: steady states, ignition, extinction." },
+          ],
+        },
+        {
+          id: "alarms-diagnosis", title: "Alarms and diagnosis",
+          intro: "The operator's panel and its alarms, the detection and diagnosis of a fault from the measurements, and the reconciliation of redundant measurements with the balances.",
+          children: [
+            { tool: "operator-panels", label: "Panels and alarms", why: "Panel elements, display forms and alarm limits on an engine-run batch rig." },
+            { tool: "fault-diagnosis", label: "Faults", why: "Limits, residuals, redundancy, reconciliation and control charts for plant faults." },
+            { tool: "data-reconciliation", label: "Reconciliation", why: "Reconciled plant flows, gross-error tests and priors, from the engine." },
+          ],
+        },
+      ],
+    },
+    {
+      id: "safety", title: "8. Process safety",
+      line: "Inherent safety, overpressure, the radiation and dispersion of a release, and containment.",
+      entry: "process-safety",
+      accent: "Process safety",
+      children: [
+        {
+          id: "inherent-safety", title: "Inherent safety",
+          entry: "process-safety",
+          children: [
+            { tool: "process-safety", label: "Inherent safety", why: "Removal of the hazard before protective layers are added." },
+          ],
+          seeAlso: [
+            { tool: "vanheerden", why: "Heat generated against heat removed: steady states, ignition, extinction." },
+          ],
+        },
+        {
+          id: "scenarios-layers", title: "Scenarios and layers of protection",
+          children: [
+          ],
+        },
+        {
+          id: "overpressure-relief", title: "Overpressure",
+          children: [
+            { tool: "overpressure", label: "Relief", why: "Relief scenarios, pressure levels and sizing of gas, liquid and fire devices." },
+          ],
+          seeAlso: [
+            { tool: "letdown", why: "Pressure letdown across a valve: flashing, choked flow, cavitation, energy recovery." },
+          ],
+        },
+        {
+          id: "fire-dispersion", title: "Fire and dispersion",
+          intro: "What a release does outside the fence: the heat radiated by a pool fire and the distance it sets, and the height of a stack by Gaussian plume dispersion.",
+          children: [
+            { tool: "pool-fire", label: "Pool fire", why: "Radiant flux of a pool fire and the distance to each threshold." },
+            { tool: "stack-dispersion", label: "Dispersion", why: "Least stack height that keeps the ground concentration under a limit." },
+          ],
+        },
+        {
+          id: "containment", title: "Containment",
+          children: [
+            { tool: "bund", label: "Bund", why: "Geometric, net and useful capacity of a bund, and four failure scenarios." },
+          ],
+          seeAlso: [
+            { tool: "plant-layout", why: "Separation, wind and zone checks and pipe lengths of a plot plan." },
+          ],
+        },
+      ],
+    },
+    {
+      id: "computation-data", title: "9. Computational methods and data",
+      line: "From equations and measurements to a verifiable result: property data, regression, solvers and optimisation.",
+      accent: "Flowsheeting & numerics",
+      children: [
+        { toWrite: "equations-to-result", title: "Entry: from equations and measurements to a verifiable result; F(x) = 0, residual, error, convergence" },
+        {
+          id: "property-estimation", title: "Properties and estimation",
+          intro: "Where a property number comes from, which source to take it from, and whether a set of data is consistent.",
+          children: [
+            { tool: "property-origins", label: "Origins", why: "Measured, correlated and estimated property values" },
+            { tool: "property-data-sources", label: "Sources", why: "Where property data come from, their licences, and a held-out fit." },
+            { tool: "property-trust", label: "Consistency", why: "Consistency tests of property records and measured equilibrium data." },
+          ],
+          seeAlso: [
+            { tool: "open-molecular-tools", why: "Open programs that compute properties from molecular structure, with licences." },
+          ],
+        },
+        {
+          id: "regression-validation", title: "Regression and validation",
+          intro: "What a fitted parameter is worth by least squares, and the path from a request to a fitted and tested binary pair with its verdict.",
+          children: [
+            { tool: "least-squares", label: "Least squares", why: "Fitted parameters" },
+            { tool: "sentence-to-decision", label: "Fit and verdict", why: "Fit, held-out test and verdict of a binary pair, run live." },
+          ],
+          seeAlso: [
+            { tool: "sle-pair", why: "NRTL pair fitted to the solubility of a solid." },
+            { tool: "database-to-parameters", why: "Regress an NRTL pair on measured bubble points, and grade it." },
+            { tool: "salt-mixing", why: "Pitzer mixing parameters θ and ψ from measured NaCl-KCl solubility." },
+            { tool: "data-reconciliation", why: "Reconciled plant flows, gross-error tests and priors, from the engine." },
+          ],
+        },
+        {
+          id: "equations", title: "Algebraic and differential equations",
+          intro: "The linear algebra of the Newton step, and why chemical kinetics is stiff and what the integrators do about it.",
+          children: [
+            { tool: "linear-algebra-without-pain", label: "Linear algebra", why: "LU factorisation, pivoting, conditioning, block structure and definiteness." },
+            { tool: "stiff-chemistry", label: "Stiff integration", why: "Stability limits, Jacobians and the cost of stiff integrators in kinetics." },
+          ],
+          seeAlso: [
+            { tool: "element-potential", why: "Newton on element potentials, with live engine logs." },
+          ],
+        },
+        {
+          id: "flowsheets", title: "Flowsheets",
+          intro: "Closing a recycle loop: where to cut it (tear streams), and the first two rungs of the numerics, relaxation and Wegstein acceleration.",
+          children: [
+            { tool: "relaxation", label: "Relaxation", why: "Relaxation factor and loop gain of a recycle, with measured engine runs." },
+            { tool: "wegstein", label: "Wegstein", why: "Wegstein acceleration of a recycle" },
+            { tool: "tear-streams", label: "Tears", why: "Where to cut a recycle" },
+          ],
+          seeAlso: [
+            { tool: "limiting-reactant", why: "Fresh-feed and reactor-inlet ratios of a recycle loop; the limiting reactant." },
+          ],
+        },
+        {
+          id: "optimisation", title: "Optimisation",
+          intro: "Constrained optimisation from the quadratic programme and the quasi-Newton step to the interior-point method, and the optimisation of a flowsheet.",
+          children: [
+            { tool: "active-set-qp", label: "Quadratic programme", why: "The working set of a constrained quadratic programme, and its multipliers." },
+            { tool: "quasi-newton", label: "Quasi-Newton", why: "How an optimiser learns curvature from its steps" },
+            { tool: "optimizers", label: "Optimisation", why: "Nelder-Mead, SQP, MADS and Bayesian optimisation, with shadow prices." },
+            { tool: "interior-point", label: "Interior point", why: "Interior-point optimizer" },
+          ],
+        },
+      ],
+    },
+    {
+      id: "reference", title: "Reference shelf",
+      line: "Look-up pages only: the heuristics index, the tree of chemistry, the open molecular tools.",
+      lookup: true,
+      accent: "Property data & parameters",
+      children: [
+        { tool: "rules-of-thumb", label: "Design heuristics", why: "Design heuristics and the index of the Process Design Heuristics guide." },
+        { tool: "tree-of-chemistry", label: "Tree of chemistry", why: "Commodity chemicals as one graph of routes from eleven roots." },
+        { tool: "open-molecular-tools", label: "Open molecular tools", why: "Open programs that compute properties from molecular structure, with licences." },
+      ],
+    },
+  ],
+};
+
+export interface TreeIndex {
+  /** Every node, in depth-first order, with the path from the root. */
+  nodes: { node: TreeNode; path: TreeNode[] }[];
+  byId: Map<string, { node: TreeNode; path: TreeNode[] }>;
+  /** The node that holds each live tool (tools placed twice keep the first, `duplicates` lists them). */
+  homeOf: Map<string, TreeNode>;
+  duplicates: string[];
+  /** Published chapters under a node, tree order. */
+  chaptersUnder: (node: TreeNode) => ChapterRef[];
+  published: (node: TreeNode) => boolean;
+  /** The families (nodes `familyOf` answers), in tree order. */
+  families: TreeFamily[];
+  familyOf: (tool: string) => TreeFamily | null;
+  entryTool: (nodeId: string | null | undefined) => MethodToolId | null;
+}
+
+/** Index a tree against the set of live tools.  Pure; the registry calls it once,
+ *  and the tests call it on fixtures of any depth. */
+export function indexTree(root: TreeNode, isLive: (tool: string) => boolean): TreeIndex
+{
+  const nodes: TreeIndex["nodes"] = [];
+  const byId = new Map<string, { node: TreeNode; path: TreeNode[] }>();
+  const homeOf = new Map<string, TreeNode>();
+  const duplicates: string[] = [];
+  const walk = (node: TreeNode, path: TreeNode[]): void =>
+  {
+    const here = [...path, node];
+    const rec = { node, path: here };
+    nodes.push(rec);
+    if (!byId.has(node.id)) byId.set(node.id, rec);
+    for (const c of node.children)
+    {
+      if (isChapterRef(c))
+      {
+        if (!isLive(c.tool)) continue;
+        if (homeOf.has(c.tool)) duplicates.push(c.tool); else homeOf.set(c.tool, node);
+      }
+      else if (isTreeNode(c)) walk(c, here);
+    }
+  };
+  walk(root, []);
+
+  const under = new Map<TreeNode, ChapterRef[]>();
+  const chaptersUnder = (node: TreeNode): ChapterRef[] =>
+  {
+    const hit = under.get(node);
+    if (hit) return hit;
+    const out: ChapterRef[] = [];
+    for (const c of node.children)
+    {
+      if (isChapterRef(c)) { if (isLive(c.tool) && homeOf.get(c.tool) === node) out.push(c); }
+      else if (isTreeNode(c)) out.push(...chaptersUnder(c));
+    }
+    under.set(node, out);
+    return out;
+  };
+  const published = (node: TreeNode): boolean => chaptersUnder(node).length > 0;
+
+  /** The holder of a tool's chapter bar, or null (fewer than two chapters, or look-up). */
+  const holderOf = (tool: string): TreeNode | null =>
+  {
+    const home = homeOf.get(tool);
+    if (!home) return null;
+    const path = byId.get(home.id)?.path ?? [home];
+    let holder = home;
+    for (let i = path.length - 1; i >= 0; i--)
+      if (path[i]!.sequence) { holder = path[i]!; break; }
+    if (path.some((n) => n.lookup)) return null;
+    return chaptersUnder(holder).length >= 2 ? holder : null;
+  };
+
+  const familyCache = new Map<TreeNode, TreeFamily>();
+  const asFamily = (n: TreeNode): TreeFamily =>
+  {
+    let f = familyCache.get(n);
+    if (!f)
+    {
+      f = {
+        id: n.id, title: n.title, intro: n.intro ?? "",
+        steps: chaptersUnder(n).map((c) => ({ tool: c.tool, label: c.label, why: c.why })),
+      };
+      familyCache.set(n, f);
+    }
+    return f;
+  };
+  const families: TreeFamily[] = [];
+  const seen = new Set<TreeNode>();
+  for (const { node } of nodes)
+    for (const c of node.children)
+      if (isChapterRef(c) && isLive(c.tool))
+      {
+        const h = holderOf(c.tool);
+        if (h && !seen.has(h)) { seen.add(h); families.push(asFamily(h)); }
+      }
+
+  return {
+    nodes, byId, homeOf, duplicates, chaptersUnder, published, families,
+    familyOf: (tool) => { const h = holderOf(tool); return h ? asFamily(h) : null; },
+    entryTool: (nodeId) =>
+    {
+      const rec = nodeId ? byId.get(nodeId) : undefined;
+      if (!rec) return null;
+      const ch = chaptersUnder(rec.node);
+      if (ch.length === 0) return null;
+      const e = rec.node.entry;
+      return e && ch.some((c) => c.tool === e) ? e : ch[0]!.tool;
+    },
+  };
+}

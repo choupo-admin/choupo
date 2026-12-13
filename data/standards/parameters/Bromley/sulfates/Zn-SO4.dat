@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Bromley (1973) bivalent-sulfate parameters of eq. (34) --- cation Zn, anion SO4
+  (the salt ZnSO4), aqueous solution, 25 C.
+  Role: Bromley's separate correlation for the bivalent sulfates, which are
+  excluded from the Table 1 / eq. (14) fit (strong ion association): B and E
+  with the fixed exponent alpha = 70 of eq. (34).  NOT a Table 1 pair record:
+  it lives in sulfates/ so the eq. (4) pair lookup never reads it.
+  NOTE: the engine does not read E and alpha yet; this record is data for
+  slice S2 of C698 (eq. 34 not implemented).
+  Source: Bromley, AIChE J. 19 (1973) 313, Table 4 (p. 319), read from the page
+  image: B = 0.1008 kg/mol, E = 0.00483, alpha = 70, sigma(log gamma) = 0.009.
+  The K columns of Table 4 are comparison only ("do not use for other
+  purposes", table footnote) and are not stored.
+\*-----------------------------------------------------------------------------*/
+recordType bromleySulfateParameters;
+schemaVersion 1;
+
+model bromley;
+
+pair { cation Zn; anion SO4; }
+
+parameters
+{
+    B 0.1008;
+    E 0.00483;
+    alpha 70;
+    sigma 0.009;
+    fittedRange "I<=16 (m<=4)";
+}
+
+source "Bromley, L. A., AIChE J. 19 (1973) 313-320, Table 4, p. 319";

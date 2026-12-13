@@ -1,0 +1,14 @@
+/*--- Choupo stream state.  Recirculation Q = 5 L/min = 300 L/h at 25 C, nominal PEG 0 g/L,
+     NaCl 0 g/L (the protocol's tank composition; per litre of feed the water fills what the
+     PEG (1.2 g/cm3) leaves, the run prints the exact concentrations the unit sees). ---*/
+
+componentMolarFlows
+{
+    water      16.6028   kmol/h;
+    NaCl       0.000000e+00   kmol/h;
+    PEG20000   0.000000e+00   kmol/h;
+}
+
+T               298.15 K;
+P               701325 Pa;       // 1.01325 bar atmosphere + 6 bar gauge: TMP 6 bar at the base point (the sweep moves the permeate side)
+phase           liquid;

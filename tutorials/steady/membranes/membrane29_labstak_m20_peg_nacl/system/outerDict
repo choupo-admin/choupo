@@ -1,0 +1,40 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  The protocol's three pressures on the four solutions: TMP 6, 4, 2 bar (the
+  permeate-side pressure of the four modules rises together; the feed is at
+  7.01325 bar absolute).  Raw SI in the range (the parser applies no unit to a list).
+\*---------------------------------------------------------------------------*/
+
+type        sweep;
+
+parameter
+{
+    target         units[0].operation.P_permeate;
+    linkedTargets  ( units[1].operation.P_permeate  units[2].operation.P_permeate  units[3].operation.P_permeate );
+    range          ( 101325  501325 );
+    nPoints        3;
+}
+
+responses
+(
+    modWater.J_w_avg
+    modPEG5.J_w_avg
+    modPEG20.J_w_avg
+    modPEG80.J_w_avg
+    modPEG5.R_obs_NaCl
+    modPEG20.R_obs_NaCl
+    modPEG80.R_obs_NaCl
+);
+
+report
+{
+    format    csv;
+    file      sweep_TMP.csv;
+}

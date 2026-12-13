@@ -32,7 +32,7 @@ export interface Kit {
   see<M extends T.Object3D>(obj: M, order: number): M;
   pool(geometry: T.BufferGeometry, material: T.Material, capacity: number): Pool;
   /** Schematic twin of a mesh: a flat fill and dark outline edges, faded in by the schematic weight. */
-  schematicTwin(mesh: T.Mesh, opts?: { fill?: number; alpha?: number; order?: number; edgeAngle?: number; geometry?: T.BufferGeometry }): void;
+  schematicTwin(mesh: T.Mesh, opts?: { fill?: number; alpha?: number; order?: number; edgeAngle?: number; geometry?: T.BufferGeometry; edges?: boolean }): void;
   /** Hook for schematic-only objects (arrows, labels): visible while the schematic weight is above 0;
    *  `onWeight` receives the weight each frame (set an opacity, a scale ...). */
   schematicOnly(obj: T.Object3D, onWeight?: (w: number) => void): void;
@@ -51,7 +51,9 @@ export interface MountOptions<S extends NumRecord> {
   build(kit: Kit): KitScene<S>;
   state: S;
   room: RoomOptions;
-  camera?: { position: [number, number, number]; target: [number, number, number]; fov: number };
+  /** key light and its shadow box; default is the one-plate demo's */
+  light?: { position: [number, number, number]; target: [number, number, number]; extent: number };
+  camera?: { position: [number, number, number]; target: [number, number, number]; fov: number; far?: number };
   tier?: TierName;
   mode?: ViewMode;
   reducedMotion?: boolean;
@@ -70,6 +72,8 @@ export interface GlassLabHandle<S extends NumRecord> {
   setMode(mode: ViewMode): void;
   setPaused(p: boolean): void;
   setReducedMotion(r: boolean): void;
+  /** ease the camera to a new position and target (0.9 s; a cut when motion is reduced or frozen) */
+  flyTo(cam: { position: [number, number, number]; target: [number, number, number] }): void;
   snapshot(): string;
   tier(): TierName;
   renderOnce(t?: number): void;
@@ -94,7 +98,7 @@ export function mountGlassLab<S extends NumRecord>(o: MountOptions<S>): GlassLab
 
   const scene = new THREE.Scene();
   const cam = o.camera ?? { position: [0.36, 0.09, 1.1] as [number, number, number], target: [0.02, -0.035, 0] as [number, number, number], fov: 21 };
-  const camera = new THREE.PerspectiveCamera(cam.fov, 1, 0.05, 20);
+  const camera = new THREE.PerspectiveCamera(cam.fov, 1, 0.05, cam.far ?? 20);
   const target = new THREE.Vector3(...cam.target);
   const basePos = new THREE.Vector3(...cam.position);
   camera.layers.enable(1);
@@ -108,21 +112,34 @@ export function mountGlassLab<S extends NumRecord>(o: MountOptions<S>): GlassLab
   scene.background = new THREE.Color(0x101214);
 
   const sun = new THREE.DirectionalLight(0xfff4e6, 2.3);
-  sun.position.set(-1.25, 1.05, 1.15);
+  const lt = o.light ?? { position: [-1.25, 1.05, 1.15] as [number, number, number], target: [0, 0, 0] as [number, number, number], extent: 0.6 };
+  sun.position.set(...lt.position); sun.target.position.set(...lt.target); scene.add(sun.target);
   sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 5; sun.shadow.blurSamples = 16;
   sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.002;
-  Object.assign(sun.shadow.camera, { left: -0.6, right: 0.6, top: 0.6, bottom: -0.6, near: 0.3, far: 4 });
+  Object.assign(sun.shadow.camera, { left: -lt.extent, right: lt.extent, top: lt.extent, bottom: -lt.extent, near: 0.3, far: Math.max(4, 2.2 * Math.hypot(...lt.position)) });
   scene.add(sun);
 
   // schematic backdrop: a plain light quad in front of the room (and the stand), faded in by the schematic weight
   const backdropMat = new THREE.MeshBasicMaterial({ color: 0xf1f0ec, transparent: true, opacity: 0, depthTest: false, depthWrite: false });
-  backdropMat.color.setRGB(1.15, 1.15, 1.12);  // HDR white: the output tone mapping brings it to a light grey-white
+  backdropMat.color.setRGB(3.2, 3.2, 3.15);  // HDR white: after the output tone mapping it reads as near-white paper
   const backdrop = new THREE.Mesh(new THREE.PlaneGeometry(4, 4), backdropMat);
   backdrop.position.set(0, 0, -0.5); backdrop.layers.set(1); backdrop.renderOrder = -1; backdrop.frustumCulled = false;
   camera.add(backdrop);
 
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.target.copy(target);
+  //  The page must scroll past the canvas (Vítor 12-13: "não faz scroll para
+  //  baixo").  The plain wheel scrolls the page; Ctrl (or Cmd) + wheel zooms.
+  //  OrbitControls calls preventDefault on the wheel only when enableZoom is
+  //  true, so the flag is set per event, in the capture phase on the parent,
+  //  before the controls' own listener on the canvas runs.  On a touch screen
+  //  one finger scrolls the page and two fingers turn and zoom the view.
+  controls.enableZoom = false;
+  const zoomGate = (e: WheelEvent) => { controls.enableZoom = e.ctrlKey || e.metaKey; };
+  const wheelHost = renderer.domElement.parentElement ?? renderer.domElement;
+  wheelHost.addEventListener("wheel", zoomGate, { capture: true, passive: true });
+  controls.touches = { ONE: null as unknown as number, TWO: THREE.TOUCH.DOLLY_ROTATE };
+  renderer.domElement.style.touchAction = "pan-y";
 
   // ---------------------------------------------------------------- the built scene
   const schematicObjs: Array<{ obj: T.Object3D; fn?: (w: number) => void }> = [];
@@ -148,6 +165,7 @@ export function mountGlassLab<S extends NumRecord>(o: MountOptions<S>): GlassLab
         const tg = opts.geometry ?? mesh.geometry;
         const fill = new THREE.Mesh(tg, mats.schematicFill(opts.fill ?? 0xdbe4ea, opts.alpha ?? 0.85));
         fill.layers.set(1); fill.renderOrder = opts.order ?? 15; mesh.add(fill);
+        if (opts.edges === false) { schematicObjs.push({ obj: fill }); return; }
         const edges = new THREE.EdgesGeometry(tg, opts.edgeAngle ?? 35);
         twinGeos.push(edges);
         const lines = new THREE.LineSegments(edges, mats.schematicLine());
@@ -215,12 +233,25 @@ export function mountGlassLab<S extends NumRecord>(o: MountOptions<S>): GlassLab
     width = Math.max(1, o.host.clientWidth); height = Math.max(1, o.host.clientHeight);
     camera.aspect = width / height;
     // a narrow view stands back so the apparatus and its stand still fit
+    placeCamera();
+    buildPipeline();
+  }
+  function placeCamera(): void {
     const f = Math.max(1, 0.85 / camera.aspect);
     camera.position.copy(target).addScaledVector(basePos.clone().sub(target), f);
     camera.lookAt(target);
     camera.updateProjectionMatrix();
+    controls.target.copy(target);
     controls.update();
-    buildPipeline();
+  }
+  let flight: { p0: T.Vector3; t0: T.Vector3; p1: T.Vector3; t1: T.Vector3; k: number } | null = null;
+  function stepFlight(dt: number): void {
+    if (!flight) return;
+    flight.k = Math.min(1, flight.k + (reduced || o.frozenTime !== undefined ? 1 : dt / 0.9));
+    const e = flight.k * flight.k * (3 - 2 * flight.k);
+    basePos.lerpVectors(flight.p0, flight.p1, e); target.lerpVectors(flight.t0, flight.t1, e);
+    placeCamera();
+    if (flight.k >= 1) flight = null;
   }
 
   // ---------------------------------------------------------------- frame loop
@@ -230,6 +261,7 @@ export function mountGlassLab<S extends NumRecord>(o: MountOptions<S>): GlassLab
     modeElapsed += dt;
     const w = modeWeights(mode, modeProgress(modeElapsed, reduced), modeFrom);
     if (w.augmented !== weights.augmented || w.schematic !== weights.schematic) { weights = w; applyWeights(); }
+    stepFlight(dt);
     const s = tween.step(dt) as S;
     built?.update(s, dt, t);
     aoCamera.projectionMatrix.copy(camera.projectionMatrix); aoCamera.projectionMatrixInverse.copy(camera.projectionMatrixInverse);
@@ -265,7 +297,13 @@ export function mountGlassLab<S extends NumRecord>(o: MountOptions<S>): GlassLab
   }
   const onVis = () => { hidden = document.hidden; startLoop(); };
   document.addEventListener("visibilitychange", onVis);
-  controls.addEventListener("change", requestOne);
+  controls.addEventListener("change", () => {
+    if (flight) { requestOne(); return; }
+    // keep the flight's start where the user left the camera (undo the narrow-view standing back)
+    const f = Math.max(1, 0.85 / camera.aspect);
+    target.copy(controls.target); basePos.copy(target).addScaledVector(camera.position.clone().sub(target), 1 / f);
+    requestOne();
+  });
   const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(() => { resize(); requestOne(); }) : null;
   ro?.observe(o.host);
 
@@ -293,6 +331,11 @@ export function mountGlassLab<S extends NumRecord>(o: MountOptions<S>): GlassLab
       if (reduced) { weights = modeWeights(mode, 1); applyWeights(); }
       requestOne();
     },
+    flyTo(cam) {
+      // the user may have orbited: start from where the camera is now, expressed at the unscaled distance
+      flight = { p0: basePos.clone(), t0: target.clone(), p1: new THREE.Vector3(...cam.position), t1: new THREE.Vector3(...cam.target), k: 0 };
+      if (paused || reduced || o.frozenTime !== undefined) { stepFlight(1); renderOnce(); } else requestOne();
+    },
     setPaused(p) { paused = p; startLoop(); },
     setReducedMotion(r) { reduced = r; startLoop(); },
     snapshot() { renderOnce(); return renderer.domElement.toDataURL("image/png"); },
@@ -304,6 +347,7 @@ export function mountGlassLab<S extends NumRecord>(o: MountOptions<S>): GlassLab
       document.removeEventListener("visibilitychange", onVis);
       ro?.disconnect();
       renderer.domElement.removeEventListener("click", onClick);
+      wheelHost.removeEventListener("wheel", zoomGate, { capture: true });
       controls.dispose();
       disposeScene();
       room.dispose();
