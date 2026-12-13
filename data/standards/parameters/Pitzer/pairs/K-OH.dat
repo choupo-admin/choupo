@@ -6,13 +6,28 @@
   the mean activity and osmotic coefficients of the K-OH pair, consumed by
   the pitzer (single-salt VLE) and pitzerHMW (multi-ion speciation) activity
   engines.
-  Source: Appelo, Parkhurst & Post, Geochim. Cosmochim. Acta 125 (2014) 49 --
-  full provenance string in the source entry below.
+  25 C values: Pitzer & Mayorga (as tabulated by Holmes & Mesmer 1998,
+  Table 2, 298.15 K row): beta0 0.1298, beta1 0.320, Cphi 0.0041.
+  Temperature (C696): the three parameters carry a `temperatureSeries` of
+  three basis terms (1/T, ln T, T), written as a DEVIATION from the 25 C
+  value, exact at 298.15 K.  The series passes through the three isopiestic
+  temperatures of Holmes & Mesmer, J. Chem. Thermodyn. 30 (1998) 311, Table 2:
+  383.25, 413.12 and 443.09 K (Table 1 isopiestic molalities up to 6.7
+  mol/kg).  VALIDITY 298-443 K.  Between 298 and 383 K there is NO data in
+  that table: 308-373 K is an interpolation; the middle of that gap is the
+  least certain stretch (beta1 passes through a minimum near 338 K) and
+  against the same paper's smoothed ln(gamma) at 373 K the interpolant is
+  within 0.06 (rms 0.04) for m <= 5 mol/kg (0.14 at 323 K).  Outside
+  298-443 K the engine announces the pair once per run as out of validity
+  and still evaluates the series: an extrapolation.
+  Source: Holmes & Mesmer, J. Chem. Thermodyn. 30 (1998) 311-326,
+  doi:10.1006/jcht.1997.0301, Table 2; fitted here (Choupo curation).
 \*-----------------------------------------------------------------------------*/
 recordType electrolytePairParameters;
 schemaVersion 1;
 
 model pitzer;
+tCorrelationForm temperatureSeries;
 
 pair { cation K; anion OH; }
 
@@ -26,4 +41,38 @@ parameters
     alpha2 12.0;
 }
 
-source "Appelo, Parkhurst & Post, Geochim. Cosmochim. Acta 125 (2014) 49";
+temperatureSeries
+{
+    beta0
+    (
+        { basis invT; coefficient -1693.7892947273328; }
+        { basis lnT;  coefficient -8.820058265279581; }
+        { basis T;    coefficient 0.011006109429851745; }
+    );
+    beta1
+    (
+        { basis invT; coefficient 32176.65371984635; }
+        { basis lnT;  coefficient 170.11514002101077; }
+        { basis T;    coefficient -0.221782254287232; }
+    );
+    Cphi
+    (
+        { basis invT; coefficient 675.4267086337871; }
+        { basis lnT;  coefficient 3.4740713665077982; }
+        { basis T;    coefficient -0.0044277194625254885; }
+    );
+}
+
+source "25 C: Pitzer & Mayorga (via Holmes & Mesmer, J. Chem. Thermodyn. 30 (1998) 311, Table 2); T 383-443 K: Holmes & Mesmer 1998, Table 2, series fitted here";
+
+provenance
+{
+    origin        fitted;
+    source        "Holmes & Mesmer, J. Chem. Thermodyn. 30 (1998) 311-326, doi:10.1006/jcht.1997.0301, Table 2 (beta0, beta1, Cphi at 298.15, 383.25, 413.12, 443.09 K)";
+    method        "deviation series c1 (1/T-1/T0) + c2 ln(T/T0) + c3 (T-T0), T0 = 298.15 K, solved exactly through the three high-temperature rows of Table 2 (3 unknowns, 3 points per parameter: no residual, no degree of freedom); the 25 C row anchors the deviation. The paper's own eq. 14 / Table 3 smooth model was NOT used: its 25 C set (0.150, 0.226, 0.000) differs from Pitzer & Mayorga's and would move the 25 C surface";
+    fitBasis      inSample;
+    validity
+    {
+        temperature { min 298.15 K; max 443.09 K; }
+    }
+}

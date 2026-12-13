@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  Osmotic coefficient phi of KOH(aq) at 413.12 K, saturation pressure --
+  MEASURED by the isopiestic method against NaCl(aq) (Holmes & Mesmer 1998).
+  Table 1, KOH column, TRANSCRIBED 2026-12-13 (C696) from the page image:
+  a subset of the printed rows, about ten of the 22-25 printed rows (m 0.56-6.5399 mol/kg); the paper's
+  stated uncertainty is +-0.002 m in molality and its fit standard deviation
+  s(phi) is 2.57e-3 (383.25 K), 2.42e-3 (413.12 K), 3.35e-3 (443.09 K)
+  (Table 2).  phi is the stoichiometric osmotic coefficient (complete
+  dissociation assumed), molality scale.
+\*---------------------------------------------------------------------------*/
+provenance
+{
+    source        "H. F. Holmes and R. E. Mesmer, J. Chem. Thermodyn. 30 (1998) 311-326, Alkali metal hydroxides at high temperatures";
+    doi           "10.1006/jcht.1997.0301";
+    location      "Table 1 (KOH column, T = 413.12 K), pp. 314-315";
+    citation      "H. F. Holmes and R. E. Mesmer, J. Chem. Thermodyn. 30 (1998) 311-326, Table 1, pp. 314-315";
+    sha256        "22d8314e039d1b6539d7a355b7b724f3f2deb8f94fec885feb3d7654018c7270";   // holmes1998-alkali-hydroxides-isopiestic-elevated-t.pdf
+    reviewStatus  transcribed;
+}
+
+component KOH;
+
+temperature 413.12;   // K, every row
+
+columns
+(
+    { name m;   unit mol/kg; }
+    { name phi; unit -; }       // molal osmotic coefficient
+);
+
+data
+(
+    0.5658   0.8838
+    1.0253   0.9011
+    1.4066   0.9221
+    1.9537   0.9503
+    2.5085   0.9809
+    3.0845   1.0192
+    4.0839   1.0807
+    4.8785   1.1304
+    5.8021   1.1886
+    6.5399   1.2380
+);

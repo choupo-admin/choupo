@@ -26,7 +26,7 @@ WHAT THIS CHECKS.
       teaching surrogate; SS3 may never cite one as validation.
   (d) FIT-CONSISTENCY IS MARKED: the cases whose own headers say their
       parameters were fit to the very table they are checked against
-      (farelo_licl_range; pitzer_nacl_sp77_hot; the hamer_wu LiCl arm) must
+      (farelo_licl_range; pitzer_nacl_sp77_hot; pitzer_koh_holmes_mesmer_T; the hamer_wu LiCl arm) must
       carry the words "fit-consistency" in their SS3 row.  Quoting a
       fit-consistency check as independent validation inflates exactly the
       claim the V&V doc exists to deflate.
@@ -47,7 +47,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 DOC = ROOT / "docs" / "architecture" / "verification-and-validation.md"
 
-FIT_CONSISTENCY = ["farelo_licl_range", "pitzer_nacl_sp77_hot", "pitzer01_nacl"]
+FIT_CONSISTENCY = ["farelo_licl_range", "pitzer_nacl_sp77_hot", "pitzer01_nacl",
+                   "pitzer_koh_holmes_mesmer_T"]
 
 
 def main() -> int:

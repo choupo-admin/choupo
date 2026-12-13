@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  pitzer_koh_holmes_mesmer_T
+  ==========================
+
+  The K-OH Pitzer pair above 25 C (C696).  The catalogue record carries a
+  temperatureSeries (three basis terms per parameter) written as a deviation
+  from the 25 C values of Pitzer & Mayorga and solved through the three
+  high-temperature parameter sets of Holmes & Mesmer, J. Chem. Thermodyn. 30
+  (1998) 311, Table 2 (383.25, 413.12, 443.09 K).  This case asks the engine
+  for the osmotic coefficient of KOH(aq) at those three temperatures and sets
+  it against the MEASURED isopiestic values of the paper's Table 1 (a subset
+  of the rows, m 0.56-6.7 mol/kg), the data the parameters were fitted to by
+  the authors: the comparison is therefore a check that the series (and the
+  engine's own A_phi(T), which differs a little from the paper's) reproduces
+  the paper at its own temperatures, NOT an independent test of the model.
+  Read the AAD against the paper's own fit standard deviation s(phi) =
+  2.6e-3, 2.4e-3, 3.4e-3.
+
+  What this does NOT show: 298-383 K is an interpolation with no data in
+  the paper's Table 2 (see the record's header); no pressure above saturation
+  is modelled.
+\*---------------------------------------------------------------------------*/
+
+operations
+(
+    {
+        name      koh_383K;
+        type      pitzerActivity;
+        cation    K;   anion OH;
+        temperature 383.25;
+        source    "K-OH.dat temperatureSeries (Holmes & Mesmer 1998, Table 2); A_phi(T) from the engine";
+        molality  { from 0.5; to 5.95; n 40; }
+        validation { dataset "constant/experiments/hm1998_koh_383K.dat"; }
+        output    { file pitzer_koh_383K.csv; }
+    }
+    {
+        name      koh_413K;
+        type      pitzerActivity;
+        cation    K;   anion OH;
+        temperature 413.12;
+        source    "K-OH.dat temperatureSeries (Holmes & Mesmer 1998, Table 2); A_phi(T) from the engine";
+        molality  { from 0.5; to 6.55; n 40; }
+        validation { dataset "constant/experiments/hm1998_koh_413K.dat"; }
+        output    { file pitzer_koh_413K.csv; }
+    }
+    {
+        name      koh_443K;
+        type      pitzerActivity;
+        cation    K;   anion OH;
+        temperature 443.09;
+        source    "K-OH.dat temperatureSeries (Holmes & Mesmer 1998, Table 2); A_phi(T) from the engine";
+        molality  { from 0.5; to 6.7; n 40; }
+        validation { dataset "constant/experiments/hm1998_koh_443K.dat"; }
+        output    { file pitzer_koh_443K.csv; }
+    }
+);
