@@ -504,6 +504,7 @@
         "heat-between-two-streams",
         "entu",
         "merkel",
+        "column-system",
         "flash-operating-line",
         "glass-column",
         "mccabe",
@@ -1027,9 +1028,15 @@
     {
       "id": "distillation",
       "title": "Distillation",
-      "intro": "Eleven chapters in a handbook's order: one equilibrium stage, the column seen from inside, the binary column by McCabe-Thiele and by Ponchon-Savarit, the shortcut, the design of a column, the feed stage, batch distillation, the stage models, azeotropic mixtures by residue curves, and networks of columns.",
+      "intro": "Twelve chapters in a handbook's order: the column as a system, one equilibrium stage, the column seen from inside, the binary column by McCabe-Thiele and by Ponchon-Savarit, the shortcut, the design of a column, the feed stage, batch distillation, the stage models, azeotropic mixtures by residue curves, and networks of columns.",
       "href": "/app/?workspace=methods&family=distillation",
       "steps": [
+        {
+          "tool": "column-system",
+          "label": "System",
+          "why": "The column as one system: feed, products, reflux, two duties, and the balances that hold for every variant.",
+          "href": "/app/?workspace=methods&tool=column-system"
+        },
         {
           "tool": "flash-operating-line",
           "label": "Flash",
@@ -1543,8 +1550,8 @@
       ]
     }
   ],
-  "liveTools": 129,
-  "registryTools": 129,
+  "liveTools": 130,
+  "registryTools": 130,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -1870,6 +1877,20 @@
         "assumption"
       ],
       "href": "/app/?workspace=methods&tool=flash-operating-line"
+    },
+    {
+      "id": "column-system",
+      "label": "The column as a system",
+      "blurb": "Balances of feed, products, reflux and duties that hold for every column.",
+      "level": "core",
+      "discipline": "Separations & phase equilibria",
+      "teaches": "A distillation column as a system with one boundary: the overall and component balances of feed, distillate and bottoms, the reflux and the condenser, the boil-up and the reboiler, the energy balance with the two duties and the state of the feed, the balance on a section as the operating line, the degrees of freedom and the independence of specifications; the variants of industry (packing, batch, reactive, azeotropic, vacuum, several feeds) and the chapter that treats each; the pilot column of the engine run live with every balance closing, and five open problems on new states with worked solutions.",
+      "origins": [
+        "engine",
+        "page",
+        "assumption"
+      ],
+      "href": "/app/?workspace=methods&tool=column-system"
     },
     {
       "id": "glass-column",
