@@ -1,0 +1,74 @@
+/*---------------------------------------------------------------------------*\
+  batch31_glass_bed_packings  --  one glass column, seven packings
+
+  The 50 mm glass column of the lesson `glass adsorber` (C705): 0.50 m of
+  packed bed, 15 % CO2 in N2 at 298 K and 1 bar, u = 0.05 m/s (5.9 L/min),
+  gas in downflow.  The case as it stands is the REFERENCE packing, 13X beads
+  of 2 mm.  The other six packings are DICTIONARY OVERRIDES of this one case
+  (the page, gui/src/case/glassBed.ts, writes them; nothing is copied):
+
+    13X beads 4 mm     dParticle 4          (constant/adsorbents/zeolite13X_beads.dat)
+    13X beads 1 mm     dParticle 1
+    13X extrudates     dParticle (equivalent sphere, README), sphericity 0.83, eps 0.36
+    13X powder         dParticle 0.2
+    5A beads 2 mm      adsorbent zeolite5A_beads
+    carbon granules    adsorbent activatedCarbon_granules, epsP 0.6, no micropore term
+
+  Dax and k_LDF are NOT declared: the bed integrates the Edwards-Richardson
+  dispersion and the Ruthven series estimate of k_LDF (film + macropore +
+  micropore), so the packing's own numbers decide the front.  flowModel
+  ergun: the pressure along the bed is the engine's Ergun, and P_out is the
+  atmosphere the bed drains to.
+
+  ASSUMED SAMPLE DATA (declared with scope and source, as batch30): epsP,
+  tauP, DcOverRc2, the extrudate voidage 0.36, the particle diameters and the
+  three isotherms (quality teachingOnly).  The extrudate is its
+  volume-equivalent sphere: a 1.6 x 3.2 mm cylinder has d_v =
+  (1.5 d^2 L)^(1/3) and sphericity pi d_v^2 / (pi d L + pi d^2/2)
+  = 0.83.  The bed is isothermal by declaration; wall channelling, attrition
+  and the arrangement of the particles are not modelled (one dimension).
+
+  Reference results: see README.md.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        bed;
+        type        fixedBedAdsorber;
+
+        operation
+        {
+            adsorbent   zeolite13X_beads;   // case-local identity (dParticle, sphericity)
+            flowModel   ergun;
+            L           0.5   m;       // bed length
+            area        0.01  m2;      // cross-section ~ 50 mm bore (A = 0.01 m2, as batch13)
+            eps         0.4;           // interparticle void fraction
+            u           0.05  m/s;     // superficial at the feed state
+            T           298   K;       // isothermal DECLARED
+            P           1     bar;     // feed state
+            P_out       1     bar;     // outlet pressure
+            nCells      30;            // axial mesh DECLARED (Ergun at 100 cells costs 46 s)
+
+            feed    { molarComposition { CO2 0.15; N2 0.85; } }
+            initial { molarComposition { N2  1.0; } }   // clean bed: q = 0
+
+            transportCorrelations
+            {
+                dispersion { model EdwardsRichardson; species CO2; }
+                film       { model WakaoFunazkri; }
+                series
+                {
+                    CO2
+                    {
+                        scope  "2 mm beads / granules of the glass column, batch31";
+                        source "ASSUMED teaching values, typical of binder-bonded zeolite beads (Ruthven 1984 ch. 6-7: macropore porosity 0.3-0.4, tortuosity 2-6); measure them on the real sample before design use";
+                        epsP  0.35;            // macropore porosity of the particle
+                        tauP  3.0;             // macropore tortuosity, Dp = Dm/tauP
+                        micropore { DcOverRc2 1e-3; }   // Dc/rc^2 [1/s], crystal
+                    }
+                }
+            }
+        }
+    }
+);
