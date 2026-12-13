@@ -413,9 +413,10 @@ export const CURRICULUM_TREE: TreeNode =
             },
             {
               id: "adsorption", title: "Adsorption",
-              intro: "Adsorption equilibrium, batch contact in a stirred tank, the fixed bed and its breakthrough curve, scale-up by the length of unused bed, elution chromatography and the selection of an adsorbent.",
-              entry: "adsorption-isotherms",
+              intro: "The system of fluid, solid and capacity; adsorption equilibrium, batch contact in a stirred tank, the fixed bed and its breakthrough curve, scale-up by the length of unused bed, elution chromatography and the selection of an adsorbent.",
+              entry: "adsorption-operation",
               children: [
+                { tool: "adsorption-operation", label: "Operation", why: "The system common to every adsorption equipment: a fluid, a solid and a capacity; the kinds of isotherm, the stirred tank and the fixed bed, the rate, and the cycle of adsorption and regeneration." },
                 { tool: "adsorption-isotherms", label: "Isotherm", why: "Equilibrium loading against concentration, and its regression on laboratory points." },
                 { tool: "batch-adsorption", label: "Batch", why: "Dose, stages and uptake time of a stirred tank." },
                 { tool: "breakthrough", label: "Bed", why: "Breakthrough curve, front and mass-transfer zone of a fixed bed." },

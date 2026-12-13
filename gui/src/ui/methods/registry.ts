@@ -65,7 +65,7 @@ export type MethodToolId =
   | "what-is-temperature" | "flash-operating-line" | "bjerrum" | "salt-mixing"
   | "thermometer-trust" | "property-trust" | "property-data-sources"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
-  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "column-system" | "glass-column" | "heat-between-two-streams" | "reactor-balances" | "phase-contact"
+  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "column-system" | "glass-column" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation"
   | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "unifac-theory"
@@ -1022,6 +1022,18 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "assumption"],
     teaches: "The system common to absorption, stripping and liquid-liquid extraction: two immiscible phases in counter-current flow and a solute passing from the feed phase to the solvent phase; composition as a ratio to the solute-free phase, the solute balance of the whole equipment and of a section (the operating line), the equilibrium line and its dependence on temperature, the minimum solvent ratio, the driving force at the two ends, and the variants (physical and chemical absorption, stripping, dilute and ternary extraction, plates, packing and mixer-settlers) with the chapter of the family that treats each; one column carried through the engine's absorber on a live run, with the operating line checked stage by stage, and four problems on new states.",
     theory: "sec:phase-contact",
+  },
+  //  COMMISSIONED 2026-12-12 (C674, the review finding S2): the FIRST chapter of the Adsorption family, at
+  //  the system (a fluid, a solid and a capacity) before the isotherm regression; two live runs of
+  //  choupoBatch (the closed vessel batch11_adsorber_henry and the bed batch31_glass_bed_packings).
+  {
+    id: "adsorption-operation", level: "core",
+    blurb: "Adsorption as a system: capacity, tank, bed and regeneration cycle.",
+    label: "Adsorption as an operation: a fluid, a solid and a capacity",
+    discipline: "Separations & phase equilibria", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "The system common to every adsorption equipment: a fluid with a solute, a porous solid and the solute balance between them; capacity as the isotherm and the kinds of it (Henry, Langmuir, Freundlich, BET, Sips, Toth, Dubinin-Radushkevich and Astakhov) with when each is used; several solutes, the extended Langmuir form, selectivity and displacement; the stirred tank as an operating line that meets the isotherm; the fixed bed as a front with a stoichiometric time t_st = L (eps + rho_b q / c) / u, a breakthrough and a length of unused bed; the resistances in series that set the rate; gas and liquid as the fluid; regeneration and why a bed works in cycles (temperature swing, pressure swing, elution); the map of the family. Two live engine runs, a closed vessel and the glass bed, and four problems on new states.",
+    theory: "sec:adsorption-operation",
   },
   {
     id: "kremser", level: "core", blurb: "Absorption factor and Kremser equation against the engine's stagewise absorber.", label: "Stagewise absorption and stripping",

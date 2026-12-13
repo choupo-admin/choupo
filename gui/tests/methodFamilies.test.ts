@@ -50,7 +50,7 @@ describe("method families", () => {
   });
   it("familyOf answers", () => {
     expect(familyOf("why-did-it-not-dry")?.id).toBe("drying");
-    for (const id of ["adsorption-isotherms", "batch-adsorption", "breakthrough", "lub-scaleup", "chromatography", "adsorbent-selection"] as const)
+    for (const id of ["adsorption-operation", "adsorption-isotherms", "batch-adsorption", "breakthrough", "lub-scaleup", "chromatography", "adsorbent-selection"] as const)
       expect(familyOf(id)?.id).toBe("adsorption");
     for (const id of ["flash-operating-line", "mccabe", "ponchon-savarit", "fug", "column-design", "feed-stage", "equilibrium-or-rate-based", "column-network"] as const)
       expect(familyOf(id)?.id).toBe("distillation");
@@ -98,11 +98,11 @@ describe("method families", () => {
     g.window = { location: { search: "?workspace=methods&family=drying" } };
     try { expect(bootTool()).toBe("drying-balance"); } finally { g.window = saved; }
   });
-  it("the adsorption family URL opens the Isotherm chapter", () => {
+  it("the adsorption family URL opens the chapter Adsorption as an operation", () => {
     const g = globalThis as { window?: unknown };
     const saved = g.window;
     g.window = { location: { search: "?workspace=methods&family=adsorption" } };
-    try { expect(bootTool()).toBe("adsorption-isotherms"); } finally { g.window = saved; }
+    try { expect(bootTool()).toBe("adsorption-operation"); } finally { g.window = saved; }
   });
   it("the distillation family URL opens the chapter The column as a system", () => {
     const g = globalThis as { window?: unknown };

@@ -476,6 +476,9 @@ const ColumnSystemTool = lazy(() =>
 const DryingBalanceTool = lazy(() =>
   import("./methods/DryingBalanceTool.js")
     .then((m) => ({ default: m.DryingBalanceTool })));
+const AdsorptionOperationTool = lazy(() =>
+  import("./methods/AdsorptionOperationTool.js")
+    .then((m) => ({ default: m.AdsorptionOperationTool })));
 const PhaseContactTool = lazy(() =>
   import("./methods/PhaseContactTool.js")
     .then((m) => ({ default: m.PhaseContactTool })));
@@ -762,6 +765,7 @@ export function MethodsWorkspace() {
               : tool === "glass-column" ? <GlassColumnTool />
               : tool === "drying-balance" ? <DryingBalanceTool />
               : tool === "phase-contact" ? <PhaseContactTool />
+              : tool === "adsorption-operation" ? <AdsorptionOperationTool />
               : tool === "heat-between-two-streams" ? <HeatBetweenTwoStreamsTool />
               : tool === "flow-in-a-line" ? <FlowInALineTool />
               : tool === "reactor-balances" ? <ReactorBalancesTool />
