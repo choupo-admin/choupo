@@ -68,6 +68,7 @@ License
 #include "IsothermEval.H"
 #include "FreezingPoint.H"
 #include "PitzerActivity.H"
+#include "AqueousIonActivity.H"
 #include "CompactionFit.H"
 #include "PolarisationIndex.H"
 #include "MembraneShortlist.H"
@@ -237,6 +238,9 @@ void PropertyOperation::registerBuiltins()
     reg("phaseSplitScan", []{ return std::make_unique<PhaseSplitScan>(); });
     reg("psychrometricChart", []{ return std::make_unique<PsychrometricChart>(); });
     reg("pitzerActivity", []{ return std::make_unique<PitzerActivity>(); });
+    //  Any per-ion aqueous activity model (davies, pitzerHMW, bromley, ...)
+    //  as gamma(+-), phi, a_w curves through the speciation kernel's interface.
+    reg("ionActivity", []{ return std::make_unique<AqueousIonActivity>(); });
     //  The ice witness: the freezing-point curve solved THROUGH SolidPhase,
     //  making the crystallising phase case-reachable for the first time.
     reg("freezingPoint", []{ return std::make_unique<FreezingPoint>(); });
