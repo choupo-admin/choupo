@@ -444,7 +444,12 @@ def series_problems(txt):
                 lst if isinstance(lst, list) else []):
             continue  # already reported
         f0 = fn(coeffs, SERIES_TR)
-        if abs(v25 - f0) > SERIES_TOL * max(1.0, abs(f0)):
+        # `use deviation;` (hybrid record: 25 C values from one source, the
+        # temperature DEVIATION from another): rule (a) is skipped, rule (b)
+        # compares deviations, series(T)-series(298.15) = printed(T)-printed(298.15)
+        dev = (pq.get("use") or [""])[0] == "deviation"
+        off = (v25 - f0) if dev else 0.0
+        if not dev and abs(v25 - f0) > SERIES_TOL * max(1.0, abs(f0)):
             probs.append(("S-a", f"{label}: the 25 C value {v25!r} is not the printed"
                           f" form at 298.15 K ({f0!r}); off by {v25 - f0:+.6g} -- the"
                           " 25 C value is f(298.15), never 'the constant term'"))
@@ -453,7 +458,8 @@ def series_problems(txt):
             try:
                 delta = sum(c * (BASIS[w][0](T, T0) - BASIS[w][0](SERIES_TR, T0))
                             for w, T0, c in terms)
-                err = abs(v25 + delta - fn(coeffs, T)) / max(1.0, abs(fn(coeffs, T)))
+                err = (abs(v25 + delta - fn(coeffs, T) - off)
+                       / max(1.0, abs(fn(coeffs, T) + off)))
             except (ValueError, ZeroDivisionError) as e:
                 probs.append(("S-b", f"{label}: evaluation failed at {T:g} K ({e})"))
                 break
@@ -470,7 +476,7 @@ def _series_selftest(fx):
     """Break fixtures in memory; each sabotage must fail BY NAME.  Returns problems."""
     out = []
     src = {n: (fx / n).read_text(encoding="utf-8") for n in
-           ("Na-Cl.dat", "K-Cl_hm83.dat", "theta_Li-Na.dat")}
+           ("Na-Cl.dat", "K-Cl_hm83.dat", "theta_Li-Na.dat", "Na-Cl_hybrid.dat")}
     for n, t in src.items():
         for tag, m in series_problems(t):
             out.append(f"(S-self) fixture {n} must pass: {tag} {m}")
@@ -493,6 +499,10 @@ def _series_selftest(fx):
     sab("flipped sign", "Na-Cl.dat", "coefficient -777.03;", "coefficient 777.03;", "S-b")
     sab("T2 swapped for invT", "Na-Cl.dat", "{ basis T2; coefficient 1.0715e-06; }",
         "{ basis invT; coefficient 1.0715e-06; }", "S-b")
+    sab("hybrid Na-Cl without `use deviation`", "Na-Cl_hybrid.dat",
+        "use deviation;", "", "S-a", count=3)
+    sab("hybrid Na-Cl with a flipped deviation sign", "Na-Cl_hybrid.dat",
+        "coefficient -777.03;", "coefficient 777.03;", "S-b")
     sab("pole 4 K from the span", "K-Cl_hm83.dat", "min 273.15 K;", "min 264 K;", "S-pole")
     sab("missing span", "Na-Cl.dat",
         "validity { temperature { min 273.15 K; max 573.15 K; } }", "", "S-span")
