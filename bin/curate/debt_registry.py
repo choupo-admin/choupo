@@ -702,6 +702,12 @@ EVIDENCE_LEGACY_DATASETS = {
         "citation",
     "tutorials/props/curation/curate03_thermoml_fixture_bubble/constant/experiments/ethanol-water-bubble-binary-bubble-fixture.dat":
         "citation",
+    "tutorials/props/electrolyte/pitzer_koh_holmes_mesmer_T/constant/experiments/hm1998_koh_383K.dat":
+        "grid,subject",
+    "tutorials/props/electrolyte/pitzer_koh_holmes_mesmer_T/constant/experiments/hm1998_koh_413K.dat":
+        "grid,subject",
+    "tutorials/props/electrolyte/pitzer_koh_holmes_mesmer_T/constant/experiments/hm1998_koh_443K.dat":
+        "grid,subject",
     "tutorials/props/electrolyte/archer01_nacl_cold_to_hot/constant/experiments/archer92_tables9_10.dat":
         "grid,provenance,subject",
     "tutorials/props/electrolyte/enthalpy_naoh_water/constant/experiments/phiL_25C_parker1965.dat":
