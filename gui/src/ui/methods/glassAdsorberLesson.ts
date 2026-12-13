@@ -23,8 +23,8 @@ import type { LessonLimit, LessonStep } from "./lessonStep.js";
 
 export const GLASS_ADSORBER_OPENING = "A fixed bed of adsorbent in a glass tube is the laboratory form of the "
   + "breakthrough experiment: a gas of 15 % CO2 in nitrogen flows down through the bed, the adsorbent takes the CO2 up, "
-  + "and the analyser at the outlet stays near zero until the front reaches the end of the bed.  The packing is what "
-  + "you choose: the size and shape of the particles and the material.  The picture below is the engine's run of the "
+  + "and the analyser at the outlet stays near zero until the front reaches the end of the bed.  The packing is the "
+  + "choice: the size and shape of the particles and the material.  The picture below is the engine's run of the "
   + "bed in time, drawn at true scale in a 50 mm glass column with 0.50 m of packed bed.  The packing changes the "
   + "pressure drop and the width of the front; the material changes how long the bed lasts.";
 
@@ -73,7 +73,7 @@ export const GLASS_ADSORBER_STEPS: readonly LessonStep[] = [
       + "equation, the outlet fraction against time, the loading of the bed.  Computed by the page: the two "
       + "ratios of step 3.  Assumed, as the case states them: the particle diameters, the porosity and tortuosity "
       + "of the particle, the crystal diffusion, the voidage of the extrudates and the three isotherms, which are "
-      + "teaching data of a sample, not measurements of yours.  The extrudate is drawn as a cylinder of 1.6 by "
+      + "teaching data of a sample, not measurements of a real sample.  The extrudate is drawn as a cylinder of 1.6 by "
       + "3.2 mm; the engine knows a particle only as the sphere of equal volume and a sphericity, and integrates "
       + "that.  Drawn for the eye: the colour of the adsorbent, the arrangement of the particles, the float of the "
       + "rotameter, the room.",
@@ -83,7 +83,7 @@ export const GLASS_ADSORBER_STEPS: readonly LessonStep[] = [
     title: "Time: the cursor and the clock",
     body: "The engine integrated the bed in time and the picture replays its instants.  The cursor runs from the "
       + "start of the run to its end; Play moves it at the rate printed beside the button (model seconds per "
-      + "second of your time), Pause holds it, and the slider puts it anywhere.  Between two engine instants the "
+      + "second of the clock), Pause holds it, and the slider puts it anywhere.  Between two engine instants the "
       + "instruments show the straight line between the two, never a number the engine did not compute.  The "
       + "analyser and the chart recorder follow the cursor: the curve is drawn up to it.  With reduced motion "
       + "requested the picture holds still at the cursor and Play is off; the slider still works.",
@@ -133,10 +133,10 @@ export const GLASS_ADSORBER_PROBLEMS: readonly GlassProblem[] = [
   {
     n: 1, title: "Which bed breaks through first?",
     statement: "Two beds of the same 13X, 0.50 m long, take the same feed of 15 % CO2 in nitrogen at 0.05 m/s.  "
-      + "They differ in the particle alone: beads of 4 mm and beads of 1 mm.  Before you run anything, say which "
+      + "They differ in the particle alone: beads of 4 mm and beads of 1 mm.  Before anything is run, the question is which "
       + "bed breaks through first and which costs more pressure.  Then read, in the comparison, the breakthrough "
-      + "time and the pressure drop of each, the two ratios, and the stoichiometric time of each, and say whether "
-      + "your prediction held and what the stoichiometric times tell you about the capacity of the two beds.",
+      + "time and the pressure drop of each, the two ratios, and the stoichiometric time of each, and whether "
+      + "the prediction held and what the stoichiometric times say about the capacity of the two beds.",
   },
   {
     n: 2, title: "Capacity used and the unused bed",

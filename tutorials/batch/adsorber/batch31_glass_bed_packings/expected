@@ -77,7 +77,7 @@ kpi     campaign               energy_dH_vessels_kJ 203.909105971    1e-4
 kpi     campaign               energy_kJ_stream_isothermalDuty -2.02849454476e-05 1e-4
 kpi     campaign               energy_records_invalid 0                1e-4
 kpi     campaign               energy_records_valid 2                1e-4
-kpi     campaign               energy_residual_kJ 1.84741111298e-13 abs:1.452e-05
+kpi     campaign               energy_residual_kJ 1.84741111298e-13 abs:2.851e-06
 kpi     campaign               mass_closure_rel 4.3216727548e-16 abs:1e-09
 kpi     campaign               mass_kg_external_out 0.433867125044   1e-4
 kpi     campaign               mass_kg_final    0.0799260692193  1e-4

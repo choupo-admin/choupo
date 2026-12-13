@@ -140,11 +140,11 @@ export function PredictionVerdict({ a, b, guess }: { a: GlassBedRun; b: GlassBed
   const ans = predictionAnswer(a, b);
   const name = (w: "a" | "b" | "same"): string => (w === "same" ? "the same" : w === "a" ? a.packing.label : b.packing.label);
   const verdict = (g: "a" | "b" | "same" | null, right: "a" | "b" | "same"): string =>
-    g === null ? "not answered" : g === right ? "your answer held" : "your answer did not hold";
+    g === null ? "not answered" : g === right ? "the prediction held" : "the prediction did not hold";
   return (
     <Stack gap={2} data-testid="prediction-verdict">
       <Group gap={8}>
-        <Text size="sm" fw={600}>Your prediction against the engine</Text>
+        <Text size="sm" fw={600}>The prediction against the engine</Text>
         <OriginMark of={["engine", "page"]} arithmetic="the two breakthrough times and the two pressure drops, compared" />
       </Group>
       <Text size="sm">Breaks through first: {name(ans.firstToBreak)} ({verdict(guess.first, ans.firstToBreak)}).</Text>
