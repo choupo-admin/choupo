@@ -1,0 +1,31 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Bromley (1973) ion-interaction parameter B --- cation Sr, anion Br
+  (the salt SrBr2), aqueous solution, 25 C.
+  Role: the fitted salt value of B in Bromley's eq. (4), the single-salt
+  correlation of log gamma(+-) and (through the same B) of the osmotic
+  coefficient, consumed by the `bromley` per-ion activity model.  A pair
+  record WINS over eq. (14) built from the ion values of Table 2.
+  Source: Bromley, AIChE J. 19 (1973) 313, Table 1 (p. 315), read from the
+  page image: B = +0.1038 kg/mol, standard deviation of B 0.005 (Table 1
+  column "sigma"); the fit is to log gamma(+-) up to I = 6 mol/kg (or less
+  where the data end).
+\*-----------------------------------------------------------------------------*/
+recordType bromleyPairParameters;
+schemaVersion 1;
+
+model bromley;
+
+pair { cation Sr; anion Br; }
+
+parameters
+{
+    B 0.1038;
+    sigma 0.005;
+}
+
+// The complexes these B were fitted WITH: none.  Bromley fitted strong,
+// nearly completely ionised salts; the association of this pair, if any, is
+// inside B, so the speciation network adds no ion pair beside it.
+complexes ( );
+
+source "Bromley, L. A., AIChE J. 19 (1973) 313-320, Table 1, p. 315";
