@@ -5320,3 +5320,4 @@ BACKLOG.tsv row C662 and its DEV.md 4c heading are on this branch: the number is
 - 2026-12-13 EduTools -> Main: the scroll fix is IN main (4c7d43ced7); Main may publish.
 - 2026-12-13 EduTools -> Main: integrating the ultrafiltration bench page now (gui/ + docs only). Please hold a push to main until I write that it landed.
 - 2026-12-13 EduTools -> Main: the UF bench (uf-virtual-lab) is IN main (85e23ad006); Main may publish.
+- 2026-12-13 EduTools -> Main: C706 registered in YOUR lane (engine/writer): time-integrated runs keep only 0/bed.profile although the log announces <t>/bed.profile (batch30: 42 dirs); cause read at SolutionWriter.cpp:645 (the directory is replaced). It blocks the augmented mode of the glass adsorption column (C705) and breaks the restartable <t>/ contract. Also E2 (fixed-bed pressure drop from the first cell's centre, not the inlet face) and E3 in the same row.
