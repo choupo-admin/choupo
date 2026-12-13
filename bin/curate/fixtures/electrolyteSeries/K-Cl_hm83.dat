@@ -1,0 +1,40 @@
+// SELF-TEST FIXTURE of bin/curate/check_electrolyte_records.py (C696 S2a-1C): the
+// K-Cl beta1 of Holmes & Mesmer, J. Phys. Chem. 87 (1983) 1242, eq. 25 and
+// Table V (p1 0.0476, p2 303.9, p3 1.066, p6 0.0470).  The printed p6 ln(T-260)
+// has NO reference term, so the 25 C value is f(298.15) = p1 + p6 ln 38.15
+// = 0.2187517106133319, NOT p1 (design B1).  beta0 and Cphi are constants here
+// (the fixture exercises beta1 only).  Not a standards record.
+recordType electrolytePairParameters;
+schemaVersion 1;
+
+model pitzer;
+tCorrelationForm temperatureSeries;
+
+pair { cation K; anion Cl; }
+
+parameters
+{
+    beta0 0.04835;
+    beta1 0.2187517106133319;
+    beta2 0.0;
+    Cphi -0.00084;
+    alpha1 2.0;
+    alpha2 12.0;
+}
+
+temperatureSeries
+{
+    beta1 ( { basis invT; coefficient 303.9; } { basis lnT; coefficient 1.066; }
+            { basis lnTminusT0; T0 260; coefficient 0.0470; } );
+}
+
+source "Holmes & Mesmer, J. Phys. Chem. 87 (1983) 1242, eq. 25, Table V (fixture)";
+
+provenance
+{
+    validity { temperature { min 273.15 K; max 498.49 K; } }
+    printed
+    {
+        beta1 { form holmesMesmer1983eq25; coefficients ( 0.0476 303.9 1.066 0 0 0.0470 ); }
+    }
+}

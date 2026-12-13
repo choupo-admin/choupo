@@ -1,0 +1,206 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  pitzer_tseries_nacl_equivalence
+  EQUIVALENCE of the two forms of a Pitzer pair's temperature function (C696 S2a).
+
+  NaCl at 273.15, 298.15, 323.15, 348.15 and 373.15 K and 1, 3, 6 mol/kg through BOTH
+  kernels (the single-salt kernel: gamma_pm, phi, a_w at m = 1, 3 on diag, the
+  whole 1..6 grid in the csv; the multi-ion kernel: gamma_Na, gamma_Cl and a_w of a
+  NaCl brine).  The case ships a CASE-LOCAL Na-Cl record in the `temperatureSeries`
+  form (constant/parameters/Pitzer/pairs/Na-Cl.dat): the Silvester-Pitzer 1977 eqs
+  30-32 as basis terms, on the standards record's 25 C values.  The expected rows are
+  the numbers the STANDARDS record (the sp_q* form) prints on the same grid, not a
+  record of this run: the two forms are one function.
+\*---------------------------------------------------------------------------*/
+
+operations
+(
+    {
+        name        k_27315;
+        type        pitzerActivity;
+        cation      Na;   anion Cl;
+        temperature 273.15;
+        source      "single-salt kernel";
+        molality    { from 1.0; to 6.0; n 6; }
+        output      { file k_27315.csv; }
+    }
+    {
+        name        h_27315_m1;
+        type        speciate;
+        temperature 273.15;
+        analyticalTotals      { Na 1.0 mol/kg;  Cl 1.0 mol/kg; }
+        pH          7.0;
+        diagSpecies ( Na Cl );
+        output      { file h_27315_m1.csv; }
+    }
+    {
+        name        h_27315_m3;
+        type        speciate;
+        temperature 273.15;
+        analyticalTotals      { Na 3.0 mol/kg;  Cl 3.0 mol/kg; }
+        pH          7.0;
+        diagSpecies ( Na Cl );
+        output      { file h_27315_m3.csv; }
+    }
+    {
+        name        h_27315_m6;
+        type        speciate;
+        temperature 273.15;
+        analyticalTotals      { Na 6.0 mol/kg;  Cl 6.0 mol/kg; }
+        pH          7.0;
+        diagSpecies ( Na Cl );
+        output      { file h_27315_m6.csv; }
+    }
+    {
+        name        k_29815;
+        type        pitzerActivity;
+        cation      Na;   anion Cl;
+        temperature 298.15;
+        source      "single-salt kernel";
+        molality    { from 1.0; to 6.0; n 6; }
+        output      { file k_29815.csv; }
+    }
+    {
+        name        h_29815_m1;
+        type        speciate;
+        temperature 298.15;
+        analyticalTotals      { Na 1.0 mol/kg;  Cl 1.0 mol/kg; }
+        pH          7.0;
+        diagSpecies ( Na Cl );
+        output      { file h_29815_m1.csv; }
+    }
+    {
+        name        h_29815_m3;
+        type        speciate;
+        temperature 298.15;
+        analyticalTotals      { Na 3.0 mol/kg;  Cl 3.0 mol/kg; }
+        pH          7.0;
+        diagSpecies ( Na Cl );
+        output      { file h_29815_m3.csv; }
+    }
+    {
+        name        h_29815_m6;
+        type        speciate;
+        temperature 298.15;
+        analyticalTotals      { Na 6.0 mol/kg;  Cl 6.0 mol/kg; }
+        pH          7.0;
+        diagSpecies ( Na Cl );
+        output      { file h_29815_m6.csv; }
+    }
+    {
+        name        k_32315;
+        type        pitzerActivity;
+        cation      Na;   anion Cl;
+        temperature 323.15;
+        source      "single-salt kernel";
+        molality    { from 1.0; to 6.0; n 6; }
+        output      { file k_32315.csv; }
+    }
+    {
+        name        h_32315_m1;
+        type        speciate;
+        temperature 323.15;
+        analyticalTotals      { Na 1.0 mol/kg;  Cl 1.0 mol/kg; }
+        pH          7.0;
+        diagSpecies ( Na Cl );
+        output      { file h_32315_m1.csv; }
+    }
+    {
+        name        h_32315_m3;
+        type        speciate;
+        temperature 323.15;
+        analyticalTotals      { Na 3.0 mol/kg;  Cl 3.0 mol/kg; }
+        pH          7.0;
+        diagSpecies ( Na Cl );
+        output      { file h_32315_m3.csv; }
+    }
+    {
+        name        h_32315_m6;
+        type        speciate;
+        temperature 323.15;
+        analyticalTotals      { Na 6.0 mol/kg;  Cl 6.0 mol/kg; }
+        pH          7.0;
+        diagSpecies ( Na Cl );
+        output      { file h_32315_m6.csv; }
+    }
+    {
+        name        k_34815;
+        type        pitzerActivity;
+        cation      Na;   anion Cl;
+        temperature 348.15;
+        source      "single-salt kernel";
+        molality    { from 1.0; to 6.0; n 6; }
+        output      { file k_34815.csv; }
+    }
+    {
+        name        h_34815_m1;
+        type        speciate;
+        temperature 348.15;
+        analyticalTotals      { Na 1.0 mol/kg;  Cl 1.0 mol/kg; }
+        pH          7.0;
+        diagSpecies ( Na Cl );
+        output      { file h_34815_m1.csv; }
+    }
+    {
+        name        h_34815_m3;
+        type        speciate;
+        temperature 348.15;
+        analyticalTotals      { Na 3.0 mol/kg;  Cl 3.0 mol/kg; }
+        pH          7.0;
+        diagSpecies ( Na Cl );
+        output      { file h_34815_m3.csv; }
+    }
+    {
+        name        h_34815_m6;
+        type        speciate;
+        temperature 348.15;
+        analyticalTotals      { Na 6.0 mol/kg;  Cl 6.0 mol/kg; }
+        pH          7.0;
+        diagSpecies ( Na Cl );
+        output      { file h_34815_m6.csv; }
+    }
+    {
+        name        k_37315;
+        type        pitzerActivity;
+        cation      Na;   anion Cl;
+        temperature 373.15;
+        source      "single-salt kernel";
+        molality    { from 1.0; to 6.0; n 6; }
+        output      { file k_37315.csv; }
+    }
+    {
+        name        h_37315_m1;
+        type        speciate;
+        temperature 373.15;
+        analyticalTotals      { Na 1.0 mol/kg;  Cl 1.0 mol/kg; }
+        pH          7.0;
+        diagSpecies ( Na Cl );
+        output      { file h_37315_m1.csv; }
+    }
+    {
+        name        h_37315_m3;
+        type        speciate;
+        temperature 373.15;
+        analyticalTotals      { Na 3.0 mol/kg;  Cl 3.0 mol/kg; }
+        pH          7.0;
+        diagSpecies ( Na Cl );
+        output      { file h_37315_m3.csv; }
+    }
+    {
+        name        h_37315_m6;
+        type        speciate;
+        temperature 373.15;
+        analyticalTotals      { Na 6.0 mol/kg;  Cl 6.0 mol/kg; }
+        pH          7.0;
+        diagSpecies ( Na Cl );
+        output      { file h_37315_m6.csv; }
+    }
+);
+

@@ -67,6 +67,8 @@ struct Pair
     double dbeta0_dT = 0.0, dbeta1_dT = 0.0, dCphi_dT = 0.0;
     double dbeta2_dT = 0.0;     // 2-2 sulfates (Silvester & Pitzer 1978 eq. 11); linear form only
     bool   spForm = false;
+    bool   seriesForm = false;  // tCorrelationForm temperatureSeries (C696 S2a)
+    TemperatureSeries sB0, sB1, sB2, sCp;   // empty unless seriesForm
     double spB0[5] = {0,0,0,0,0};
     double spB1[3] = {0,0,0};
     double spCp[4] = {0,0,0,0};
@@ -81,7 +83,14 @@ struct Pair
         if (!found) return;
         span.check(T);                      // the shared line, once per pair per run
         if (T == 298.15) return;
-        if (spForm)
+        if (seriesForm)
+        {
+            beta0 += sB0.delta(T);
+            beta1 += sB1.delta(T);
+            beta2 += sB2.delta(T);
+            Cphi  += sCp.delta(T);
+        }
+        else if (spForm)
         {
             beta0 += PitzerSingleSalt::spEval30(spB0, T)
                    - PitzerSingleSalt::spEval30(spB0, 298.15);
@@ -123,6 +132,14 @@ Pair readPair(const std::string& cation, const std::string& anion)
     p.dbeta1_dT = d->lookupScalarOrDefault("dbeta1_dT", 0.0);
     p.dCphi_dT  = d->lookupScalarOrDefault("dCphi_dT",  0.0);
     p.dbeta2_dT = d->lookupScalarOrDefault("dbeta2_dT", 0.0);
+    if (tForm == "temperatureSeries")
+    {
+        p.seriesForm = true;
+        p.sB0 = readSeries(d, "beta0", p.name);
+        p.sB1 = readSeries(d, "beta1", p.name);
+        p.sB2 = readSeries(d, "beta2", p.name);
+        p.sCp = readSeries(d, "Cphi",  p.name);
+    }
     if (tForm == "silvesterPitzer1977")
     {
         p.spForm = true;

@@ -1,0 +1,20 @@
+// SELF-TEST FIXTURE of bin/curate/check_electrolyte_records.py (C696 S2a-1C):
+// theta(Li,Na) of Lassin & Christov, Am. J. Sci. 315 (2015) 204, Table 8 (PDF p. 38,
+// rotated; read on the page image), eq. 7 with a4 = 0.  The table prints a2 x 10^3
+// and a3 x 10^6 (design B4): the printed digits are kept in `printed`, the series
+// carries the SCALED a2 = 9.185919e-3 and a3 = -11.382562e-6.  Columns of Table 8:
+// a1 a2 a3 a5 a6 a7 a8.  P(298.15) = 0.0793064.  Not a standards record.
+recordType electrolyteMixingParameter;
+schemaVersion 1;
+kind theta;
+a Li;
+b Na;
+value 0.07930640275965528;
+temperatureSeries ( { basis T; coefficient 9.185919e-3; } { basis T2; coefficient -11.382562e-6; }
+                    { basis invT; coefficient 195.8054794; } );
+source "Lassin & Christov, Am. J. Sci. 315 (2015) 204, Table 8 (fixture)";
+provenance
+{
+    validity { temperature { min 273.15 K; max 423.15 K; } }
+    printed { form lassin2015table8; coefficients ( -2.30437525 9.185919 -11.382562 195.8054794 0 0 0 ); }
+}

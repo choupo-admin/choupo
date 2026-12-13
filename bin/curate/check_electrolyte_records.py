@@ -199,6 +199,352 @@ else:
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
+# --- temperatureSeries arm (C696 S2a-1C, design sec. 2.3 and 3.1) -----------
+# A record in the `temperatureSeries` form carries the 25 C value and a list of
+# (basis word, coefficient) terms:  X(T) = X(298.15) + sum c [phi(T)-phi(298.15)].
+# The digits a curator types are the PAGE's: `provenance { printed { form F;
+# coefficients (...); } }` holds the printed coefficients verbatim and this arm
+# evaluates the printed formula (held ONCE, below) against the record:
+#   (S-a) the record's 25 C value equals the printed form at 298.15 K (catches a
+#         constant taken for the 25 C value when a term does not vanish at TR:
+#         Holmes & Mesmer 1983 p6 ln(T-260));
+#   (S-b) value + series delta equals the printed form at both span ends and at
+#         three interior temperatures (a sign, a basis word, a missing scale).
+# Plus the form's structural rules; the engine never reads `printed`.  The
+# self-test (tag S-self) breaks fixtures in memory and demands each failure BY NAME.
+import math
+
+SERIES_TR = 298.15
+_TOK = re.compile(r'"[^"]*"|[{}();]|[^\s{}();"]+')
+
+
+def _parse_dict(toks, i, closer):
+    out = {}
+    while i < len(toks) and toks[i] != closer:
+        if toks[i] == ";":
+            i += 1
+            continue
+        key = toks[i]
+        i += 1
+        if i < len(toks) and toks[i] == "{":
+            out[key], i = _parse_dict(toks, i + 1, "}")
+            i += 1
+        elif i < len(toks) and toks[i] == "(":
+            out[key], i = _parse_list(toks, i + 1)
+        else:
+            vals = []
+            while i < len(toks) and toks[i] != ";":
+                vals.append(toks[i].strip('"'))
+                i += 1
+            out[key] = vals
+    return out, i
+
+
+def _parse_list(toks, i):
+    out = []
+    while i < len(toks) and toks[i] != ")":
+        if toks[i] == "{":
+            d, i = _parse_dict(toks, i + 1, "}")
+            out.append(d)
+            i += 1
+        elif toks[i] == "(":
+            d, i = _parse_list(toks, i + 1)
+            out.append(d)
+        else:
+            out.append(toks[i].strip('"'))
+            i += 1
+    return out, i + 1
+
+
+def parse_record(txt):
+    txt = re.sub(r"/\*.*?\*/", " ", txt, flags=re.S)
+    txt = re.sub(r"//[^\n]*", " ", txt)
+    d, _ = _parse_dict(_TOK.findall(txt), 0, None)
+    return d
+
+
+def _num(v):
+    try:
+        return float(v[0] if isinstance(v, list) else v)
+    except (TypeError, ValueError, IndexError):
+        return None
+
+
+# the closed basis vocabulary: word -> (phi, takes T0)
+BASIS = {
+    "T": (lambda T, T0: T, False),
+    "T2": (lambda T, T0: T * T, False),
+    "T3": (lambda T, T0: T ** 3, False),
+    "invT": (lambda T, T0: 1.0 / T, False),
+    "lnT": (lambda T, T0: math.log(T), False),
+    "invTminusT0": (lambda T, T0: 1.0 / (T - T0), True),
+    "invT0minusT": (lambda T, T0: 1.0 / (T0 - T), True),
+    "lnTminusT0": (lambda T, T0: math.log(T - T0), True),
+}
+
+
+def _sp(c, T):  # Silvester-Pitzer eqs 30-32 (and the Cheng-like shape), TR = 298.15
+    c = list(c) + [0.0] * (5 - len(c))
+    R = SERIES_TR
+    return (c[0] + c[1] * (1 / T - 1 / R) + c[2] * math.log(T / R)
+            + c[3] * (T - R) + c[4] * (T * T - R * R))
+
+
+def _hm83(c, T):
+    return _sp(c[:5], T) + c[5] * math.log(T - 260.0)
+
+
+def _hm86(c, T):
+    R = SERIES_TR
+    p = c
+    return (p[0] + p[1] * (R - R * R / T) + p[2] * (T * T + 2 * R ** 3 / T - 3 * R * R)
+            + p[3] * (T + R * R / T - 2 * R) + p[4] * (math.log(T / R) + R / T - 1)
+            + p[5] * (1 / (T - 263) + (263 * T - R * R) / (T * (R - 263) ** 2))
+            + p[6] * (1 / (680 - T) + (R * R - 680 * T) / (T * (680 - R) ** 2)))
+
+
+def _lassin(a, T):  # a1..a8 of eq. 7
+    return (a[0] + a[1] * T + a[2] * T * T + a[3] * T ** 3 + a[4] / T
+            + a[5] * math.log(T) + a[6] / (T - 263) + a[7] / (680 - T))
+
+
+def _lassin_t8(c, T):  # Table 8 columns a1 a2 a3 a5 a6 a7 a8; a2 x 1e3, a3 x 1e6; a4 = 0
+    return _lassin([c[0], c[1] / 1e3, c[2] / 1e6, 0.0, c[3], c[4], c[5], c[6]], T)
+
+
+def _cheng(k, T):
+    R = SERIES_TR
+    return k[0] + k[1] * (T - R) + k[2] * (1 / T - 1 / R) + k[3] * math.log(T / R)
+
+
+def _spencer1(a, T):
+    return (a[0] + a[1] * T + a[2] / T + a[3] * math.log(T) + a[4] / (T - 263)
+            + a[5] * T * T + a[6] / (680 - T) + a[7] / (T - 227))
+
+
+def _spencer2(a, T):  # a1..a9: a1 + a2 T + a6 T^2 + a9 T^3 + a3/T + a4 ln T
+    return a[0] + a[1] * T + a[5] * T * T + a[8] * T ** 3 + a[2] / T + a[3] * math.log(T)
+
+
+# printed form -> (function, number of printed coefficients); the closed list
+PRINTED = {
+    "silvesterPitzer1977eq30": (_sp, 5), "silvesterPitzer1977eq31": (_sp, 5),
+    "silvesterPitzer1977eq32": (_sp, 5), "holmesMesmer1983eq25": (_hm83, 6),
+    "holmesMesmer1986eq8": (_hm86, 7), "lassin2015eq7": (_lassin, 8),
+    "lassin2015table8": (_lassin_t8, 7), "cheng2013table3": (_cheng, 4),
+    "spencer1990eq1": (_spencer1, 8), "spencer1990eq2": (_spencer2, 9),
+}
+SERIES_POLE_GUARD = 5.0  # K
+SERIES_TOL = 1e-12
+
+
+def _series_terms(lst, label, probs):
+    """validate one term list; returns [(word, T0, c)] (invalid terms dropped)."""
+    terms, seen = [], set()
+    for t in lst if isinstance(lst, list) else []:
+        w = (t.get("basis") or [None])[0] if isinstance(t, dict) else None
+        c = _num(t.get("coefficient")) if isinstance(t, dict) else None
+        T0 = _num(t.get("T0")) if isinstance(t, dict) and "T0" in t else None
+        if w not in BASIS:
+            probs.append(("S-basis", f"{label}: unknown basis word '{w}' (the"
+                          f" vocabulary: {' '.join(BASIS)})"))
+            continue
+        if c is None:
+            probs.append(("S-basis", f"{label}: term '{w}' has no numeric coefficient"))
+            continue
+        if w in seen:
+            probs.append(("S-dupe", f"{label}: basis '{w}' appears twice -- sum"
+                          " the terms at curation (one term per basis word)"))
+            continue
+        seen.add(w)
+        if BASIS[w][1] and T0 is None:
+            probs.append(("S-T0", f"{label}: basis '{w}' needs its pole `T0`"))
+            continue
+        if not BASIS[w][1] and T0 is not None:
+            probs.append(("S-T0", f"{label}: basis '{w}' takes no `T0`"))
+            continue
+        terms.append((w, T0, c))
+    return terms
+
+
+def series_problems(txt):
+    """[(tag, message)] for one record text; [] when it is sound or is not a series record."""
+    probs = []
+    try:
+        rec = parse_record(txt)
+    except Exception as e:  # a parser that cannot read the record must not pass it
+        return [("S-parse", f"record unreadable: {e}")]
+    declared = (rec.get("tCorrelationForm") or [None])[0] == "temperatureSeries"
+    block = rec.get("temperatureSeries")
+    if not declared and block is None:
+        return []
+    is_mixing = "kind" in rec and "pair" not in rec
+    if not is_mixing and not declared:
+        probs.append(("S-decl", "a temperatureSeries block without"
+                      " `tCorrelationForm temperatureSeries;` (dead data)"))
+    if not is_mixing and declared and not isinstance(block, dict):
+        probs.append(("S-decl", "`tCorrelationForm temperatureSeries;` declared"
+                      " without a temperatureSeries { } block"))
+    prov = rec.get("provenance") if isinstance(rec.get("provenance"), dict) else {}
+    # quantities: name -> (25 C value, term list)
+    quantities = {}
+    if is_mixing:
+        quantities["value"] = (_num(rec.get("value")), block)
+    elif isinstance(block, dict):
+        par = rec.get("parameters") if isinstance(rec.get("parameters"), dict) else {}
+        for q, lst in block.items():
+            if q not in ("beta0", "beta1", "beta2", "Cphi"):
+                probs.append(("S-basis", f"temperatureSeries quantity '{q}' is not"
+                              " one of beta0 beta1 beta2 Cphi"))
+                continue
+            quantities[q] = (_num(par.get(q)), lst)
+        for k in par:
+            if re.fullmatch(r"dbeta[012]_dT|dCphi_dT", k) or k.startswith("sp_q"):
+                probs.append(("S-dead", f"parameters carries `{k}` beside a"
+                              " temperatureSeries (dead data under the new form)"))
+    # span
+    val = prov.get("validity") if isinstance(prov.get("validity"), dict) else {}
+    tr = val.get("temperature") if isinstance(val.get("temperature"), dict) else {}
+    lo, hi = _num(tr.get("min")), _num(tr.get("max"))
+    if lo is None or hi is None or not lo < hi:
+        probs.append(("S-span", "provenance.validity.temperature { min; max; } is"
+                      " REQUIRED with a temperatureSeries and must have min < max"))
+        lo = hi = None
+    elif any(len(tr[k]) > 1 and tr[k][1] != "K" for k in ("min", "max")):
+        probs.append(("S-span", "the span is in K"))
+    printed = prov.get("printed") if isinstance(prov.get("printed"), dict) else None
+    is_fit = (prov.get("origin") or rec.get("origin") or [""])[0] == "fit"
+    for q, (v25, lst) in quantities.items():
+        label = f"{q}"
+        terms = _series_terms(lst, label, probs)
+        if v25 is None:
+            probs.append(("S-a", f"{label}: no 25 C value beside the series"))
+        for w, T0, _ in terms:
+            if T0 is not None and lo is not None and (
+                    lo - SERIES_POLE_GUARD <= T0 <= hi + SERIES_POLE_GUARD):
+                probs.append(("S-pole", f"{label}: pole of '{w}' at {T0:g} K is"
+                              f" inside or within {SERIES_POLE_GUARD:g} K of the"
+                              f" span {lo:g}-{hi:g} K"))
+        # the printed form
+        if is_fit:
+            continue
+        pq = (printed if is_mixing else (printed or {}).get(q))
+        if pq is not None and is_mixing and "form" not in pq:
+            pq = None
+        if pq is None:
+            probs.append(("S-printed", f"{label}: no provenance.printed block (the"
+                          " page's coefficients are required unless `origin fit;`)"))
+            continue
+        form = (pq.get("form") or [None])[0]
+        if form not in PRINTED:
+            probs.append(("S-form", f"{label}: printed form '{form}' is not in the"
+                          f" closed list ({' '.join(PRINTED)})"))
+            continue
+        fn, n = PRINTED[form]
+        coeffs = [_num(x) for x in pq.get("coefficients", [])]
+        if len(coeffs) != n or None in coeffs:
+            probs.append(("S-printed", f"{label}: form {form} takes {n} printed"
+                          f" coefficients, got {len(coeffs)}"))
+            continue
+        if v25 is None or lo is None or len(terms) != len(
+                lst if isinstance(lst, list) else []):
+            continue  # already reported
+        f0 = fn(coeffs, SERIES_TR)
+        # `use deviation;` (hybrid record: 25 C values from one source, the
+        # temperature DEVIATION from another): rule (a) is skipped, rule (b)
+        # compares deviations, series(T)-series(298.15) = printed(T)-printed(298.15)
+        dev = (pq.get("use") or [""])[0] == "deviation"
+        off = (v25 - f0) if dev else 0.0
+        if not dev and abs(v25 - f0) > SERIES_TOL * max(1.0, abs(f0)):
+            probs.append(("S-a", f"{label}: the 25 C value {v25!r} is not the printed"
+                          f" form at 298.15 K ({f0!r}); off by {v25 - f0:+.6g} -- the"
+                          " 25 C value is f(298.15), never 'the constant term'"))
+        worst = (0.0, None)
+        for T in [SERIES_TR, lo, hi] + [lo + k * (hi - lo) / 4 for k in (1, 2, 3)]:
+            try:
+                delta = sum(c * (BASIS[w][0](T, T0) - BASIS[w][0](SERIES_TR, T0))
+                            for w, T0, c in terms)
+                err = (abs(v25 + delta - fn(coeffs, T) - off)
+                       / max(1.0, abs(fn(coeffs, T) + off)))
+            except (ValueError, ZeroDivisionError) as e:
+                probs.append(("S-b", f"{label}: evaluation failed at {T:g} K ({e})"))
+                break
+            if err > worst[0]:
+                worst = (err, T)
+        if worst[0] > SERIES_TOL:
+            probs.append(("S-b", f"{label}: series differs from printed form {form}"
+                          f" by {worst[0]:.3g} (relative) at {worst[1]:g} K -- a sign,"
+                          " a basis word, a pole or a scale factor is wrong"))
+    return probs
+
+
+def _series_selftest(fx):
+    """Break fixtures in memory; each sabotage must fail BY NAME.  Returns problems."""
+    out = []
+    src = {n: (fx / n).read_text(encoding="utf-8") for n in
+           ("Na-Cl.dat", "K-Cl_hm83.dat", "theta_Li-Na.dat", "Na-Cl_hybrid.dat")}
+    for n, t in src.items():
+        for tag, m in series_problems(t):
+            out.append(f"(S-self) fixture {n} must pass: {tag} {m}")
+
+    def sab(label, name, old, new, want, count=1):
+        global series_nsab
+        series_nsab += 1
+        t = src[name]
+        if old not in t:
+            out.append(f"(S-self) sabotage '{label}': pattern absent in {name}")
+            return
+        got = [tag for tag, _ in series_problems(t.replace(old, new, count))]
+        if want not in got:
+            out.append(f"(S-self) sabotage '{label}' was not caught as {want}"
+                       f" (got {got or 'PASS'}) -- the gate cannot fail")
+    sab("HM83 KCl beta1 with p1 as the 25 C value", "K-Cl_hm83.dat",
+        "beta1 0.2187517106133319;", "beta1 0.0476;", "S-a")
+    sab("Lassin Table 8 theta(Li,Na) a2, a3 unscaled", "theta_Li-Na.dat",
+        "basis T; coefficient 9.185919e-3;", "basis T; coefficient 9.185919;", "S-b")
+    sab("flipped sign", "Na-Cl.dat", "coefficient -777.03;", "coefficient 777.03;", "S-b")
+    sab("T2 swapped for invT", "Na-Cl.dat", "{ basis T2; coefficient 1.0715e-06; }",
+        "{ basis invT; coefficient 1.0715e-06; }", "S-b")
+    sab("hybrid Na-Cl without `use deviation`", "Na-Cl_hybrid.dat",
+        "use deviation;", "", "S-a", count=3)
+    sab("hybrid Na-Cl with a flipped deviation sign", "Na-Cl_hybrid.dat",
+        "coefficient -777.03;", "coefficient 777.03;", "S-b")
+    sab("pole 4 K from the span", "K-Cl_hm83.dat", "min 273.15 K;", "min 264 K;", "S-pole")
+    sab("missing span", "Na-Cl.dat",
+        "validity { temperature { min 273.15 K; max 573.15 K; } }", "", "S-span")
+    sab("no printed block", "theta_Li-Na.dat", "printed {", "notprinted {", "S-printed")
+    sab("duplicate basis", "Na-Cl.dat", "{ basis lnT; coefficient 0.09421; }",
+        "{ basis lnT; coefficient 0.09421; } { basis lnT; coefficient 0.0; }", "S-dupe")
+    sab("T0 missing on a pole word", "K-Cl_hm83.dat", "basis lnTminusT0; T0 260;",
+        "basis lnTminusT0;", "S-T0")
+    sab("dead slope beside a series", "Na-Cl.dat", "beta2 0.0;",
+        "beta2 0.0; dbeta0_dT 7.58e-04;", "S-dead")
+    return out
+
+
+series_nsab = 0
+series_fx = repo / "bin/curate/fixtures/electrolyteSeries"
+series_n = 0
+_dirs = [std / "parameters/Pitzer" / d for d in
+         ("pairs", "theta", "psi", "lambda", "zeta")]
+for f in [g for d in _dirs if d.is_dir() for g in sorted(d.glob("*.dat"))]:
+    try:
+        probs = series_problems(f.read_text(encoding="utf-8", errors="replace"))
+    except Exception as e:
+        probs = [("S-parse", str(e))]
+    if probs or re.search(r"temperatureSeries", f.read_text(errors="replace")):
+        series_n += 1
+    for tag, m in probs:
+        fails.append(f"({tag}) {f.relative_to(repo)}: {m}")
+if not series_fx.is_dir():
+    fails.append("(S-self) bin/curate/fixtures/electrolyteSeries is MISSING --"
+                 " the series arm's self-test cannot run")
+else:
+    fails.extend(_series_selftest(series_fx))
+print(f"series-form arm: {series_n} standards record(s) in the temperatureSeries"
+      " form checked against their printed form; fixtures pass and"
+      f" {series_nsab} sabotages are refused by name.")
+
 if fails:
     print("electrolyte-records GATE FAILED:")
     for x in fails[:40]:

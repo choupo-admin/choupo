@@ -31,6 +31,7 @@
 
 #include "thermo/PairAudit.H"
 #include "core/Dictionary.H"
+#include "thermo/electrolyte/PitzerTemperatureSeries.H"
 
 #include <cmath>
 #include <string>
@@ -102,7 +103,8 @@ inline TemperatureSpan pitzerSpan(const DictPtr& flat, const std::string& pair)
     s.model = "Pitzer";  s.pair = pair;  s.active = true;
     const bool hasT = flat && (flat->found("sp_q1") || flat->found("dbeta0_dT")
                             || flat->found("dbeta1_dT") || flat->found("dCphi_dT")
-                            || flat->found("dbeta2_dT"));
+                            || flat->found("dbeta2_dT")
+                            || flatHasAnySeries(flat));
     // The flag is set BEFORE the declared-span return: a record that declares
     // its span AND carries T functions is extrapolated in T outside it, not
     // "without temperature dependence".
