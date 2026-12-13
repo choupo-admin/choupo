@@ -5330,6 +5330,30 @@
           }
         }
       ]
+    },
+    "uf-virtual-lab": {
+      "references": [
+        {
+          "text": "Cavaco Morão, A. I.; Brites Alves, A. M.; Geraldes, V. (2008). Concentration polarization in a reverse osmosis/nanofiltration plate-and-frame membrane module. Journal of Membrane Science 325(2), 580–591.",
+          "doi": "10.1016/j.memsci.2008.08.030",
+          "note": "The M20 plate-and-frame channel and its mass-transfer correlation; the film theory and its range.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "the paper's PDF read in full by the C702 design (docs/design/c702-uf-virtual-lab.md, section 2.3): authors, title, journal, volume and pages as printed",
+            "date": "2026-12-12"
+          }
+        },
+        {
+          "text": "Ng, P.; Lundblad, J.; Mitra, G. (1976). Optimization of Solute Separation by Diafiltration. Separation Science 11(5), 499–502.",
+          "doi": "10.1080/01496397608085339",
+          "note": "The diafiltration optimum.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1080/01496397608085339: authors, title, container, volume, pages and year matched (C259 separations/heat/control audit)",
+            "date": "2026-11-09"
+          }
+        }
+      ]
     }
   }
 }
