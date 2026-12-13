@@ -769,7 +769,7 @@ Tolerances: the golden pins the estimates to 1e-4 relative; the anchors of every
 \begin{tutnarrative}
 one glass column, seven packings
 
-The 50 mm glass column of the lesson `glass adsorber` (C705): 0.50 m of packed bed, 15 \% CO2 in N2 at 298 K and 1 bar, u = 0.05 m/s (5.9 L/min), gas in downflow. The case as it stands is the REFERENCE packing, 13X beads of 2 mm. The other six packings are DICTIONARY OVERRIDES of this one case (the page, gui/src/case/glassBed.ts, writes them; nothing is copied):
+The 50 mm glass column of the lesson `glass adsorber` (C705): 0.50 m of packed bed, 15 \% CO2 in N2 at 298 K and 1 bar, u = 0.05 m/s (volumetric feed = u x area), gas in downflow. The case as it stands is the REFERENCE packing, 13X beads of 2 mm. The other six packings are DICTIONARY OVERRIDES of this one case (the page, gui/src/case/glassBed.ts, writes them; nothing is copied):
 
 13X beads 4 mm dParticle 4 (constant/adsorbents/zeolite13X\_beads.dat) 13X beads 1 mm dParticle 1 13X extrudates dParticle (equivalent sphere, README), sphericity 0.83, eps 0.36 13X powder dParticle 0.2 5A beads 2 mm adsorbent zeolite5A\_beads carbon granules adsorbent activatedCarbon\_granules, epsP 0.6, no micropore term
 
@@ -780,7 +780,7 @@ ASSUMED SAMPLE DATA (declared with scope and source, as batch30): epsP, tauP, Dc
 Reference results: see README.md.
 
 \end{tutnarrative}
-\tutreadme{A laboratory glass column, 50 mm bore (A = 0.01 m2 as batch13), 0.50 m of packed bed, gas in downflow: 15 \% CO2 in N2 at 298 K and 1 bar, u = 0.05 m/s (5.9 L/min), isothermal by declaration. flowModel ergun (the outlet at 1 bar), 30 cells, Dax and k\_LDF NOT declared: the bed integrates the Edwards-Richardson dispersion and the Ruthven series estimate of k\_LDF, so the packing's own numbers decide the front. Run: choupoBatch tutorials/batch/adsorber/batch31\_glass\_bed\_packings (the case as it stands is the reference packing, 13X beads of 2 mm). The page glass-adsorber (C705) runs the other six by DICTIONARY OVERRIDES of this one case (gui/src/case/glassBed.ts); nothing is copied. Theory Guide: sec:packing-of-a-fixed-bed.}
+\tutreadme{A laboratory glass column, 50 mm bore (A = pi 0.025\textasciicircum{}2 = 0.0019635 m2), 0.50 m of packed bed, gas in downflow: 15 \% CO2 in N2 at 298 K and 1 bar, u = 0.05 m/s (5.89 L/min), isothermal by declaration. flowModel ergun (the outlet at 1 bar), 30 cells, Dax and k\_LDF NOT declared: the bed integrates the Edwards-Richardson dispersion and the Ruthven series estimate of k\_LDF, so the packing's own numbers decide the front. Run: choupoBatch tutorials/batch/adsorber/batch31\_glass\_bed\_packings (the case as it stands is the reference packing, 13X beads of 2 mm). The page glass-adsorber (C705) runs the other six by DICTIONARY OVERRIDES of this one case (gui/src/case/glassBed.ts); nothing is copied. Theory Guide: sec:packing-of-a-fixed-bed.}
 \tutreadme{Each row is one run of the case with that packing; pressure drop is the KPI deltaP\_first\_to\_out\_Pa, t\_5 and t\_st the KPIs t\_breakthrough\_5pct\_CO2 and t\_stoichiometric\_CO2, LUB = L (1 - t\_5/t\_st) with L = 0.5 m, the loading the bed-mean qbar\_CO2 at 4260 s. The same numbers are in the fixtures gui/tests/fixtures/c705\_<packing>.json, held to this table by gui/tests/glassBed.test.ts.}
 \tutreadme{Reading (the design's four sentences, all from the table): from 4 mm to 1 mm the pressure drop rises 13 times and the breakthrough time gains 8 \%, because the crystal controls the uptake (micropore share of 1/k\_LDF 0.45 to 0.92); the powder has the sharpest front and costs 8.7 kPa over half a metre; the carbon breaks through in 389 s against 2747 s for 13X; the stoichiometric time does not see the particle (3041 s for every 13X bed up to the voidage of the extrudate) because it belongs to the isotherm and the bulk density.}
 \tutreadme{$\ast$ Every isotherm record is quality teachingOnly; (single-site Langmuir teaching fits: 13X from batch13, 5A and carbon copied 1:1 from the catalogue records, tRef 298.15 K). The sample data live in the case, not in the catalogue (the catalogue names are refused for a case-local identity). $\ast$ epsP 0.35, tauP 3, DcOverRc2 1e-3 1/s (carbon: epsP 0.6, no crystal term), the particle diameters and the extrudate voidage 0.36 are ASSUMED teaching values with scope and source in the dictionary; measure them on a real sample before design use. $\ast$ The extrudate is its volume-equivalent sphere: 1.6 x 3.2 mm cylinder, d\_v = (1.5 d\textasciicircum{}2 L)\textasciicircum{}(1/3) = 2.31 mm, sphericity = 0.83. Ergun sees d\_e = sphericity x d\_v; the uptake and dispersion correlations see d\_v alone. $\ast$ Isothermal by hypothesis (the heat of adsorption is a duty, not a temperature wave); one dimension (no wall channelling, 12.5 particle diameters at 4 mm); the arrangement of the particles is not modelled. $\ast$ The pressure drop KPI starts at the first cell's CENTRE, half a cell short of the inlet face: the reference's hand Ergun value is 103.3 Pa, the KPI 101.6 Pa = 103.3 x 59/60 (engine slice E2 publishes the inlet face).}
@@ -789,10 +789,10 @@ Reference results: see README.md.
 \begin{tutgolden}
 \goldrow{kpi}{bed}{D\_axial\_interstitial}{8.8346122401e-05}
 \goldrow{kpi}{bed}{D\_numerical}{0}
-\goldrow{kpi}{bed}{E\_adsorption\_seg0\_kJ}{-413.704516987}
-\goldrow{kpi}{bed}{E\_adsorption\_total\_kJ}{-413.704516987}
-\goldrow{kpi}{bed}{E\_isothermalDuty\_seg1\_kJ}{-0.000103310137243}
-\goldrow{kpi}{bed}{E\_isothermalDuty\_total\_kJ}{-0.000103310137243}
+\goldrow{kpi}{bed}{E\_adsorption\_seg0\_kJ}{-81.2308819104}
+\goldrow{kpi}{bed}{E\_adsorption\_total\_kJ}{-81.2308819104}
+\goldrow{kpi}{bed}{E\_isothermalDuty\_seg1\_kJ}{-2.02849454476e-05}
+\goldrow{kpi}{bed}{E\_isothermalDuty\_total\_kJ}{-2.02849454476e-05}
 \goldrow{kpi}{bed}{P\_final}{100051.655069}
 \goldrow{kpi}{bed}{P\_first\_cell\_Pa}{100101.571751}
 \goldrow{kpi}{bed}{P\_last\_cell\_Pa}{100001.722363}
