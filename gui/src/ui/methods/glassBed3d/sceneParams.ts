@@ -15,7 +15,7 @@
  *  tubing, the lab.
  */
 import {
-  GLASS_BED_LENGTH_M, instantAt, chartMarks, type GlassBedRun, type PackingPreset,
+  GLASS_BED_LENGTH_M, chartMarks, fmtPa, fmtPercent, fmtSeconds, instantAt, type GlassBedRun, type PackingPreset,
 } from "../../../case/glassBed.js";
 import { packingDrawing, visibleWallCount, type PackingDrawing } from "../../glassLab/instances.js";
 
@@ -48,7 +48,7 @@ export interface BedState extends Record<string, number> {
   dP_Pa: number; pIn_Pa: number; pOut_Pa: number; u: number;
 }
 
-/** The state at a cursor.  `t_s` omitted: the last engine instant (the time cursor is slice A3). */
+/** The state at a cursor.  `t_s` omitted: the last engine instant (the cursor of the page is slice A3). */
 export function stateFromRun(run: GlassBedRun, t_s?: number): BedState {
   const last = run.instants[run.instants.length - 1]!;
   const it = instantAt(run, t_s ?? last.t_s);
@@ -60,20 +60,21 @@ export function stateFromRun(run: GlassBedRun, t_s?: number): BedState {
 
 /** The strings of the instruments, from the state alone. */
 export interface InstrumentTexts {
-  dP: string; dPNote: string; pIn: string; pOut: string; analyser: string; rotameter: string; time: string;
+  dP: string; dPNote: string; pIn: string; pOut: string; analyser: string; rotameter: string; time: string; loaded: string;
 }
 
 export const DP_NOTE = "measured from the first cell centre, half a cell short";
 
 export function instrumentTexts(s: BedState): InstrumentTexts {
   return {
-    dP: `${s.dP_Pa.toFixed(1)} Pa`,
+    dP: fmtPa(s.dP_Pa),
     dPNote: DP_NOTE,
     pIn: `${(s.pIn_Pa / 1000).toFixed(3)} kPa`,
     pOut: `${(s.pOut_Pa / 1000).toFixed(3)} kPa`,
     analyser: `${(100 * s.yOut).toFixed(2)} % CO2`,
     rotameter: `u ${s.u.toFixed(3)} m/s  ${feedFlow_Lmin(s.u).toFixed(2)} L/min`,
-    time: `t ${s.t_s.toFixed(0)} s`,
+    time: `t ${fmtSeconds(s.t_s)}`,
+    loaded: fmtPercent(s.loaded),
   };
 }
 
@@ -86,7 +87,10 @@ export function floatPosition(u: number): number {
 export function recorderCurve(run: GlassBedRun, t_s?: number): Array<[number, number]> {
   const last = run.instants[run.instants.length - 1]!.t_s;
   const end = t_s ?? last;
-  return run.instants.filter((i) => i.t_s <= end).map((i) => [i.t_s, i.cOverCin] as [number, number]);
+  const pts = run.instants.filter((i) => i.t_s <= end).map((i) => [i.t_s, i.cOverCin] as [number, number]);
+  // the pen is at the cursor: the engine's interpolation between the two neighbouring instants
+  if (end < last && pts.length > 0 && pts[pts.length - 1]![0] < end) pts.push([end, instantAt(run, end).cOverCin]);
+  return pts;
 }
 export const recorderMarks = chartMarks;
 
@@ -123,3 +127,46 @@ export const REAL_GLASS_NOTE = "This adsorbent does not change colour as it load
 /** Narrow viewport: the card goes below the canvas under this width, px. */
 export const NARROW_PX = 600;
 export const NOT_YET_NOTE = "Augmented and schematic views of the bed arrive with the next slice; this picture is the real glass in every mode.";
+
+// ---- Two columns in one scene (C705 A3) -----------------------------------
+
+/** Spacing of the second column from the first, m (the displays and the rotameter of one fit between). */
+export const PAIR_GAP_M = 0.62;
+
+/** The state of a pair: the two beds' states under one clock, keys prefixed a_ and b_. */
+export function pairState(a: BedState, b: BedState): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const k of Object.keys(a)) { out[`a_${k}`] = a[k]!; out[`b_${k}`] = b[k]!; }
+  return out;
+}
+/** One bed's state out of a pair's. */
+export function unpair(s: Record<string, number>, w: "a" | "b"): BedState {
+  const out: Record<string, number> = {};
+  for (const k of Object.keys(s)) if (k.startsWith(`${w}_`)) out[k.slice(2)] = s[k]!;
+  return out as BedState;
+}
+/** The pair's state at one clock: both beds read at the same cursor. */
+export function pairStateFromRuns(a: GlassBedRun, b: GlassBedRun, t_s?: number): Record<string, number> {
+  return pairState(stateFromRun(a, t_s), stateFromRun(b, t_s));
+}
+/** The pair's bounding box, m: both columns, their displays, the recorder and the labels (x, y). */
+export const PAIR_BOX = { x0: -0.08, x1: PAIR_GAP_M + 0.5, y0: 0.02, y1: BED.y0 + BED.L + 0.36 } as const;
+/** Canvas height on a narrow screen: proportional to the box, so the two columns fill the width. */
+export function pairHeight(widthPx: number, narrow: boolean): number {
+  if (!narrow) return 520;
+  const box = PAIR_BOX;
+  return Math.round(Math.max(1, widthPx) * (box.y1 - box.y0) / (box.x1 - box.x0));
+}
+/** Camera of the pair, framed by the box for a canvas of aspect `aspect` (the kit stands back by
+ *  max(1, 0.85 / aspect), mountGlassLab placeCamera, so the distance is divided by that factor). */
+export function pairCamera(narrow: boolean, aspect = 1.67) {
+  const box = PAIR_BOX, fov = 24, th = Math.tan((fov / 2) * Math.PI / 180);
+  const wBox = box.x1 - box.x0, hBox = box.y1 - box.y0;
+  const fit = Math.max(hBox / (2 * th), wBox / (2 * th * aspect)) * 1.1;
+  const z = narrow ? fit / Math.max(1, 0.85 / aspect) : 3.5;
+  const cx = (box.x0 + box.x1) / 2, cy = (box.y0 + box.y1) / 2;
+  return { position: [cx + 0.03, cy + 0.02, z] as [number, number, number], target: [cx, cy, 0] as [number, number, number], fov, far: 30 };
+}
+export const PAIR_LIGHT = {
+  position: [-0.9, 1.9, 1.9] as [number, number, number], target: [0.5, 0.5, 0] as [number, number, number], extent: 1.3,
+};

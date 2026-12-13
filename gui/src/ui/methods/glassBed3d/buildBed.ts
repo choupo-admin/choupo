@@ -20,7 +20,7 @@ import { makeRng, paintSkin, scatterWallLayer, skinDiscs } from "../../glassLab/
 import type { GlassBedRun } from "../../../case/glassBed.js";
 import {
   BED, EXTRUDATE_DRAWN_MM, bedDrawing, floatPosition, instrumentTexts, packingColour,
-  recorderCurve, recorderMarks, type BedState,
+  PAIR_GAP_M, recorderCurve, recorderMarks, unpair, type BedState,
 } from "./sceneParams.js";
 
 const RI = BED.boreD / 2, RO = RI + BED.wall;
@@ -41,14 +41,44 @@ export const BED_LIGHT = {
   position: [-1.2, 1.7, 1.6] as [number, number, number], target: [0.1, 0.5, 0] as [number, number, number], extent: 0.8,
 };
 
-export function makeBuildBed(run: GlassBedRun, cursor_s?: number) {
-  return (kit: Kit): KitScene<BedState> => buildBed(kit, run, cursor_s);
+export function makeBuildBed(run: GlassBedRun) {
+  return (kit: Kit): KitScene<BedState> => buildBed(kit, run);
+}
+
+/** Two columns in ONE scene under one clock (C705 A3): the second is built into a group at `PAIR_GAP_M`
+ *  and the state of the pair carries both, keys prefixed a_ and b_ (sceneParams.pairState). */
+export function makeBuildPair(a: GlassBedRun, b: GlassBedRun) {
+  return (kit: Kit): KitScene<Record<string, number>> => {
+    const T3 = kit.THREE;
+    const sub = (run: GlassBedRun, ox: number, label: string): { scene: KitScene<BedState>; group: T.Group } => {
+      const group = new T3.Group();
+      group.position.x = ox;
+      kit.scene.add(group);
+      const proxy: Kit = {
+        ...kit,
+        scene: group as unknown as T.Scene,
+        see(obj, order) {
+          obj.traverse((c) => { c.layers.set(1); (c as T.Mesh).renderOrder = order; });
+          group.add(obj); return obj;
+        },
+      };
+      return { scene: buildBed(proxy, run, label, ox !== 0), group };
+    };
+    const A = sub(a, 0, "A"), B = sub(b, PAIR_GAP_M, "B");
+    return {
+      update(s, dt, t) { A.scene.update(unpair(s, "a"), dt, t); B.scene.update(unpair(s, "b"), dt, t); },
+      dispose() {
+        A.scene.dispose(); B.scene.dispose();
+        kit.scene.remove(A.group); kit.scene.remove(B.group);
+      },
+    };
+  };
 }
 
 /** What `buildBed` decided, readable by the page and the tests. */
 export interface BedBuilt { kind: "instances" | "skin"; count: number }
 
-function buildBed(kit: Kit, run: GlassBedRun, cursor_s?: number): KitScene<BedState> {
+function buildBed(kit: Kit, run: GlassBedRun, label?: string, ownRod = false): KitScene<BedState> {
   const { THREE: T3, materials: M } = kit;
   const p = run.packing;
   const drawing = bedDrawing(p, kit.tier.packingInstances);
@@ -164,10 +194,11 @@ function buildBed(kit: Kit, run: GlassBedRun, cursor_s?: number): KitScene<BedSt
   const dOut = display(0.07, 0.035, 0.28, 0.76, lcd("P OUT", () => tx().pOut));
   const dAn = display(0.15, 0.06, 0.25, 0.22, lcd("CO2 ANALYSER, OUTLET", () => tx().analyser));
   const dRot = display(0.14, 0.04, XR, 0.46, lcd("FEED", () => tx().rotameter));
-  const curve = recorderCurve(run, cursor_s), marks = recorderMarks(run);
+  const marks = recorderMarks(run);
   const tEnd = run.instants[run.instants.length - 1]!.t_s;
   const dRec = display(0.2, 0.12, 0.25, 0.1, (g, W, H) => {
     g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    const curve = recorderCurve(run, cur?.t_s);
     const x0 = W * 0.08, x1 = W * 0.96, y0 = H * 0.86, y1 = H * 0.14;
     g.strokeStyle = dim; g.lineWidth = 2; g.strokeRect(x0, y1, x1 - x0, y0 - y1);
     g.font = `500 ${H * 0.07}px system-ui, sans-serif`; g.fillStyle = dim; g.textBaseline = "bottom";
@@ -182,7 +213,31 @@ function buildBed(kit: Kit, run: GlassBedRun, cursor_s?: number): KitScene<BedSt
     g.fillStyle = dim; g.textAlign = "left"; g.textBaseline = "top"; g.fillText("c / c_in (0 to 1) against t", x0 + 4, 2);
   });
 
-  const all = [dDP, dIn, dOut, dAn, dRot];
+  const dLoad = display(0.15, 0.05, 0.25, 0.3, lcd("BED LOADED", () => tx().loaded));
+  // the second column of a pair gets the stand of the room's column A: an iron base on the bench, a rod,
+  // two clamps with their arms and rings (ILLUSTRATIVE geometry, the same as room.ts)
+  if (ownRod) {
+    const rx = 0.105, rz = -0.085, rodTop = Y_GLASS1 + 0.08;
+    const baseMat = keep(new T3.MeshStandardMaterial({ color: 0x1d2a3a, roughness: 0.45, metalness: 0.2 }));
+    const base = add(new T3.Mesh(keep(new T3.BoxGeometry(0.30, 0.014, 0.20)), baseMat)) as T.Mesh;
+    base.position.set(0.03, 0.007, -0.03);
+    const rod = add(new T3.Mesh(keep(new T3.CylinderGeometry(0.006, 0.006, rodTop, 24)), M.steel())) as T.Mesh;
+    rod.position.set(rx, rodTop / 2, rz);
+    const len = Math.hypot(rx, rz) - RO - 0.004;
+    for (const y of [BED.y0 + 0.12, Y_TOP - 0.12]) {
+      const cl = add(new T3.Mesh(keep(new T3.BoxGeometry(0.026, 0.026, 0.026)), M.steel())) as T.Mesh;
+      cl.position.set(rx, y, rz);
+      const arm = add(new T3.Mesh(keep(new T3.CylinderGeometry(0.004, 0.004, len, 16)), M.steel())) as T.Mesh;
+      const k = 0.5 * len / Math.hypot(rx, rz);
+      arm.position.set(rx - rx * k, y, rz - rz * k);
+      arm.rotation.z = Math.PI / 2; arm.rotation.y = Math.atan2(rz, -rx) + Math.PI;
+      const ring = add(new T3.Mesh(keep(new T3.TorusGeometry(RO + 0.0065, 0.0035, 12, 64)), M.steel())) as T.Mesh;
+      ring.position.set(0, y, 0); ring.rotation.x = Math.PI / 2;
+    }
+  }
+  const dLabel = label ? display(0.3, 0.05, 0.2, Y_GLASS1 + 0.2, lcd(`BED ${label}`, () => run.packing.label)) : null;
+  dLabel?.redraw();
+  const all = [dDP, dIn, dOut, dAn, dRot, dLoad];
   return {
     update(s: BedState) {
       cur = s;

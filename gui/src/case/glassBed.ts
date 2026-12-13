@@ -352,20 +352,56 @@ export function chartMarks(run: GlassBedRun):
   ];
 }
 
+// ---- How a number is SHOWN: one format per quantity, for every surface ----
+//  (CLAUDE.md section 2, one quantity one value: the gauge, the readout and the
+//  comparison table print the same string because they call the same function.)
+
+/** A time, s (breakthrough, stoichiometric, the cursor). */
+export const fmtSeconds = (s: number): string => `${s.toFixed(0)} s`;
+/** A pressure difference, Pa. */
+export const fmtPa = (p: number): string => `${p.toFixed(1)} Pa`;
+/** A fraction as a percentage (capacity used, bed loaded). */
+export const fmtPercent = (x: number): string => `${(100 * x).toFixed(1)} %`;
+/** A length of bed, shown in mm. */
+export const fmtMillimetres = (m: number): string => `${(1000 * m).toFixed(0)} mm`;
+
 /** The comparison table of two packings; `ratio` is b over a (page). */
 export interface GlassBedComparisonRow {
+  id: "tBreakthrough" | "tStoichiometric" | "capacityUsed" | "lub" | "pressureDrop";
   quantity: string; unit: string; a: number; b: number; ratio: number;
+  /** Where the two numbers come from: the engine's KPI, or the page's division of two of them. */
+  origin: "engine" | "page";
+  /** The strings a surface prints for a and b (same functions as the readout). */
+  shown: { a: string; b: string };
 }
 
 export function compareBeds(a: GlassBedRun, b: GlassBedRun): GlassBedComparisonRow[] {
-  const row = (quantity: string, unit: string, x: number, y: number) =>
-    ({ quantity, unit, a: x, b: y, ratio: y / x });
+  const row = (id: GlassBedComparisonRow["id"], quantity: string, unit: string,
+    origin: "engine" | "page", fmt: (v: number) => string, x: number, y: number): GlassBedComparisonRow =>
+    ({ id, quantity, unit, a: x, b: y, ratio: y / x, origin, shown: { a: fmt(x), b: fmt(y) } });
   const ra = a.readout, rb = b.readout;
   return [
-    row("breakthrough time (5 %)", "s", ra.tBreakthrough_s, rb.tBreakthrough_s),
-    row("stoichiometric time", "s", ra.tStoichiometric_s, rb.tStoichiometric_s),
-    row("capacity used at breakthrough", "1", ra.capacityUsed, rb.capacityUsed),
-    row("length of unused bed", "m", ra.lub_m, rb.lub_m),
-    row("pressure drop", "Pa", ra.pressureDrop_Pa, rb.pressureDrop_Pa),
+    row("tBreakthrough", "breakthrough time (5 %)", "s", "engine", fmtSeconds, ra.tBreakthrough_s, rb.tBreakthrough_s),
+    row("tStoichiometric", "stoichiometric time", "s", "engine", fmtSeconds, ra.tStoichiometric_s, rb.tStoichiometric_s),
+    row("capacityUsed", "capacity used at breakthrough", "1", "page", fmtPercent, ra.capacityUsed, rb.capacityUsed),
+    row("lub", "length of unused bed", "m", "page", fmtMillimetres, ra.lub_m, rb.lub_m),
+    row("pressureDrop", "pressure drop", "Pa", "engine", fmtPa, ra.pressureDrop_Pa, rb.pressureDrop_Pa),
   ];
+}
+
+/** The last engine instant of a run, s (the cursor's span). */
+export function runEnd_s(run: GlassBedRun): number {
+  return run.instants[run.instants.length - 1]!.t_s;
+}
+
+/** The pair of the "predict first" question, answered from the table: which
+ *  bed (a or b) breaks through first, and which costs more pressure. */
+export function predictionAnswer(a: GlassBedRun, b: GlassBedRun):
+  { firstToBreak: "a" | "b" | "same"; morePressure: "a" | "b" | "same" } {
+  const pick = (x: number, y: number, smaller: boolean): "a" | "b" | "same" =>
+    x === y ? "same" : ((x < y) === smaller ? "a" : "b");
+  return {
+    firstToBreak: pick(a.readout.tBreakthrough_s, b.readout.tBreakthrough_s, true),
+    morePressure: pick(a.readout.pressureDrop_Pa, b.readout.pressureDrop_Pa, false),
+  };
 }

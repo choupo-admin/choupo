@@ -4,7 +4,7 @@
  *  the glass lab kit.  Mounts the scene of buildBed.ts with GlassLabView, the
  *  standing banner, the real-glass note and a legend of what is drawn for the
  *  eye.  The fallback (no WebGL2) is the same instruments as a table, from the
- *  same model.  The time cursor and the sound are slices A3 and A5.
+ *  same model.  The cursor is the page's (A3); the sound is slice A5.
  */
 import { useMemo, useRef, useState, type ReactNode } from "react";
 import { Button, Paper, Text } from "@mantine/core";
@@ -14,9 +14,10 @@ import type { GlassLabHandle } from "../../glassLab/mountGlassLab.js";
 import { GlassLabView } from "../../glassLab/GlassLabView.js";
 import type { ViewMode } from "../../glassLab/modes.js";
 import { TIERS, type TierName } from "../../glassLab/quality.js";
-import { BED_LIGHT, bedCamera, bedRoom, makeBuildBed } from "./buildBed.js";
+import { BED_LIGHT, bedCamera, bedRoom, makeBuildBed, makeBuildPair } from "./buildBed.js";
 import {
-  BANNER, DP_NOTE, NARROW_PX, NOT_YET_NOTE, REAL_GLASS_NOTE, bedDrawing, instrumentTexts, packingNotes, stateFromRun, type BedState,
+  BANNER, DP_NOTE, NARROW_PX, NOT_YET_NOTE, PAIR_LIGHT, REAL_GLASS_NOTE, bedDrawing, instrumentTexts, packingNotes, pairCamera,
+  pairHeight, pairStateFromRuns, stateFromRun, type BedState,
 } from "./sceneParams.js";
 
 export interface GlassBed3DProps {
@@ -39,6 +40,7 @@ export function InstrumentTable({ run, cursor_s }: { run: GlassBedRun; cursor_s?
       <Text size="sm">Pressure at the inlet cell: {t.pIn}; at the outlet: {t.pOut}</Text>
       <Text size="sm">Outlet analyser: {t.analyser} at {t.time}</Text>
       <Text size="sm">Feed: {t.rotameter}</Text>
+      <Text size="sm">Bed loaded: {t.loaded}</Text>
     </div>
   );
 }
@@ -46,7 +48,7 @@ export function InstrumentTable({ run, cursor_s }: { run: GlassBedRun; cursor_s?
 export default function GlassBed3D(p: GlassBed3DProps) {
   const [seen, setSeen] = useState<ViewMode>("real");
   const handle = useRef<GlassLabHandle<BedState> | null>(null);
-  const build = useMemo(() => makeBuildBed(p.run, p.cursor_s), [p.run, p.cursor_s]);
+  const build = useMemo(() => makeBuildBed(p.run), [p.run]);
   const room = useMemo(() => bedRoom(), []);
   const camera = useMemo(() => bedCamera("whole"), []);
   const state = useMemo(() => stateFromRun(p.run, p.cursor_s), [p.run, p.cursor_s]);
@@ -83,4 +85,37 @@ export default function GlassBed3D(p: GlassBed3DProps) {
     />
   );
   return narrow ? <div>{view}<div style={{ marginTop: 6 }}>{legend}</div></div> : view;
+}
+
+export interface PairBed3DProps {
+  a: GlassBedRun;
+  b: GlassBedRun;
+  /** the ONE clock of both columns, s */
+  cursor_s: number;
+  height?: number;
+  tier?: TierName;
+  frozenTime?: number;
+}
+
+/** Two columns in one scene, one clock: the comparison of two packings (C705 A3). */
+export function PairBed3D(p: PairBed3DProps) {
+  const build = useMemo(() => makeBuildPair(p.a, p.b), [p.a, p.b]);
+  const room = useMemo(() => bedRoom(), []);
+  const { width } = useViewportSize();
+  const narrow = width > 0 && width < NARROW_PX;
+  const h = pairHeight(width - 32, narrow);
+  const camera = useMemo(() => pairCamera(narrow, narrow ? (Math.max(1, width - 32)) / h : 1.67), [narrow, width, h]);
+  const state = useMemo(() => pairStateFromRuns(p.a, p.b, p.cursor_s), [p.a, p.b, p.cursor_s]);
+  return (
+    <GlassLabView
+      build={build} state={state} room={room} camera={camera} light={PAIR_LIGHT}
+      fallback={<div><Text size="sm" fw={600}>Bed A</Text><InstrumentTable run={p.a} cursor_s={p.cursor_s} />
+        <Text size="sm" fw={600} mt={6}>Bed B</Text><InstrumentTable run={p.b} cursor_s={p.cursor_s} /></div>}
+      height={narrow ? h : p.height ?? 520} mode="real" tier={p.tier} frozenTime={p.frozenTime}
+      banner={<>
+        <Text size="xs" c="dimmed">{BANNER}</Text>
+        <Text size="xs" c="dimmed">Both columns are read at the same instant of the one clock.  {REAL_GLASS_NOTE}</Text>
+      </>}
+    />
+  );
 }
