@@ -165,8 +165,9 @@ int AqueousIonActivity::run(const DictPtr& dict, const ThermoPackage& /*thermo*/
             diag_["gamma_nMeas"]   = scalar(gN);
             if (verbosity >= 1)
                 std::cout << "  gamma_pm COMPARISON (" << modelName << ") vs "
-                          << v->lookupWord("dataset") << " [" << v->lookupWord("series")
-                          << "]: AAD " << std::fixed << std::setprecision(2)
+                          << v->lookupWord("dataset")
+                          << (v->found("series") ? " [" + v->lookupWord("series") + "]" : std::string())
+                          << ": AAD " << std::fixed << std::setprecision(2)
                           << diag_["gamma_AAD_pct"] << " % over " << gN << " points\n";
         }
         if (pN > 0)
@@ -175,8 +176,9 @@ int AqueousIonActivity::run(const DictPtr& dict, const ThermoPackage& /*thermo*/
             diag_["phi_nMeas"]   = scalar(pN);
             if (verbosity >= 1)
                 std::cout << "  osmotic phi COMPARISON (" << modelName << ") vs "
-                          << v->lookupWord("dataset") << " [" << v->lookupWord("series")
-                          << "]: AAD " << std::fixed << std::setprecision(2)
+                          << v->lookupWord("dataset")
+                          << (v->found("series") ? " [" + v->lookupWord("series") + "]" : std::string())
+                          << ": AAD " << std::fixed << std::setprecision(2)
                           << diag_["phi_AAD_pct"] << " % over " << pN << " points\n";
         }
     }
