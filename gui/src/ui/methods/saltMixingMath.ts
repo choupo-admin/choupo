@@ -53,8 +53,11 @@ export interface PitzerSaltRecord {
   cation: string;            // "Na"
   anion: string;             // "Cl"
   beta0: number; beta1: number; Cphi: number; alpha1: number;
-  /** "silvesterPitzer1977" (sp_q1..q14), "linearSlopes", or "none" (25 C only). */
-  tForm: "silvesterPitzer1977" | "linearSlopes" | "none";
+  /** "silvesterPitzer1977" (sp_q1..q14), "linearSlopes", "temperatureSeries"
+   *  (basis terms, C696 S2a) or "none" (25 C only). */
+  tForm: "silvesterPitzer1977" | "linearSlopes" | "temperatureSeries" | "none";
+  /** The `temperatureSeries` block, one list of terms per quantity (no beta2). */
+  series?: { beta0?: readonly SeriesTerm[]; beta1?: readonly SeriesTerm[]; Cphi?: readonly SeriesTerm[] };
   dbeta0_dT: number; dbeta1_dT: number; dCphi_dT: number;
   spB0?: readonly number[]; spB1?: readonly number[]; spCp?: readonly number[];
   TvalidLo: number; TvalidHi: number;
@@ -63,6 +66,39 @@ export interface PitzerSaltRecord {
 }
 
 const TR = 298.15;
+
+// ---- the temperatureSeries form (PitzerTemperatureSeries.H, same eight words)
+
+export const SERIES_BASIS_WORDS = [
+  "T", "T2", "T3", "invT", "lnT", "invTminusT0", "invT0minusT", "lnTminusT0",
+] as const;
+export type SeriesBasisWord = typeof SERIES_BASIS_WORDS[number];
+const POLE_WORDS: readonly string[] = ["invTminusT0", "invT0minusT", "lnTminusT0"];
+export const seriesBasisHasPole = (w: string) => POLE_WORDS.includes(w);
+
+/** One term c [phi(T) - phi(298.15)]; `T0` is the pole [K] of a pole word. */
+export interface SeriesTerm { basis: SeriesBasisWord; c: number; T0?: number }
+
+/** sum c [phi(T) - phi(Tref)], exactly 0 at Tref; a logarithm is differenced
+ *  as ONE log of the ratio, as TemperatureSeries::delta does. */
+export function seriesDelta(terms: readonly SeriesTerm[], T: number): number {
+  if (T === TR) return 0;
+  let s = 0;
+  for (const t of terms) {
+    const T0 = t.T0 ?? 0;
+    switch (t.basis) {
+      case "T": s += t.c * (T - TR); break;
+      case "T2": s += t.c * (T * T - TR * TR); break;
+      case "T3": s += t.c * (T * T * T - TR * TR * TR); break;
+      case "invT": s += t.c * (1 / T - 1 / TR); break;
+      case "lnT": s += t.c * Math.log(T / TR); break;
+      case "invTminusT0": s += t.c * (1 / (T - T0) - 1 / (TR - T0)); break;
+      case "invT0minusT": s += t.c * (1 / (T0 - T) - 1 / (T0 - TR)); break;
+      case "lnTminusT0": s += t.c * Math.log((T - T0) / (TR - T0)); break;
+    }
+  }
+  return s;
+}
 
 /** SolventProperties::debyeHuckelFactor (src/thermo/electrolyte/
  *  SolventProperties.H): the dielectric/density factor on A_phi, clamped to
@@ -94,6 +130,14 @@ export function virialsAt(s: PitzerSaltRecord, T: number): { beta0: number; beta
       beta0: s.beta0 + sp30(s.spB0, T) - sp30(s.spB0, TR),
       beta1: s.beta1 + sp31(s.spB1, T) - sp31(s.spB1, TR),
       Cphi: s.Cphi + sp32(s.spCp, T) - sp32(s.spCp, TR),
+    };
+  }
+  if (s.tForm === "temperatureSeries") {
+    const sr = s.series ?? {};
+    return {
+      beta0: s.beta0 + seriesDelta(sr.beta0 ?? [], T),
+      beta1: s.beta1 + seriesDelta(sr.beta1 ?? [], T),
+      Cphi: s.Cphi + seriesDelta(sr.Cphi ?? [], T),
     };
   }
   return {
