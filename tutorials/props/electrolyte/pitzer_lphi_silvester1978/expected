@@ -1,0 +1,101 @@
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+diag    lphi_licl              Lphi_AAD_abs_Jmol 5.07726997045      1e-4
+diag    lphi_licl              Lphi_AAD_rel_pct 0.451412695479     1e-4
+diag    lphi_licl              Lphi_nMeas       6                  1e-4
+diag    lphi_licl              aw_1m            0.963671043357     1e-4
+diag    lphi_licl              gamma_pm_1m      0.789674394406     1e-4
+diag    lphi_licl              gamma_pm_3m      1.1931779758       1e-4
+diag    lphi_licl              phi_1m           1.02706866329      1e-4
+diag    lphi_hcl               Lphi_AAD_abs_Jmol 5.07639432743      1e-4
+diag    lphi_hcl               Lphi_AAD_rel_pct 0.382809580183     1e-4
+diag    lphi_hcl               Lphi_nMeas       6                  1e-4
+diag    lphi_hcl               aw_1m            0.963215158325     1e-4
+diag    lphi_hcl               gamma_pm_1m      0.811475491836     1e-4
+diag    lphi_hcl               gamma_pm_3m      1.31806787978      1e-4
+diag    lphi_hcl               phi_1m           1.04020169546      1e-4
+diag    lphi_nano3             Lphi_AAD_abs_Jmol 5.07763064038      1e-4
+diag    lphi_nano3             Lphi_AAD_rel_pct 0.486511824908     1e-4
+diag    lphi_nano3             Lphi_nMeas       6                  1e-4
+diag    lphi_nano3             aw_1m            0.96975435633      1e-4
+diag    lphi_nano3             gamma_pm_1m      0.549141453202     1e-4
+diag    lphi_nano3             gamma_pm_3m      0.436501577422     1e-4
+diag    lphi_nano3             phi_1m           0.852414111916     1e-4
+diag    lphi_kno3              Lphi_AAD_abs_Jmol 5.07686452409      1e-4
+diag    lphi_kno3              Lphi_AAD_rel_pct 0.359536049089     1e-4
+diag    lphi_kno3              Lphi_nMeas       6                  1e-4
+diag    lphi_kno3              aw_1m            0.973082636415     1e-4
+diag    lphi_kno3              gamma_pm_1m      0.443707377939     1e-4
+diag    lphi_kno3              gamma_pm_3m      0.268938679432     1e-4
+diag    lphi_kno3              phi_1m           0.757320868472     1e-4
+diag    lphi_mgcl2             Lphi_AAD_abs_Jmol 21.913803981       1e-4
+diag    lphi_mgcl2             Lphi_AAD_rel_pct 0.490243586564     1e-4
+diag    lphi_mgcl2             Lphi_nMeas       6                  1e-4
+diag    lphi_mgcl2             aw_1m            0.941845544383     1e-4
+diag    lphi_mgcl2             gamma_pm_1m      0.565968439594     1e-4
+diag    lphi_mgcl2             gamma_pm_3m      2.33550045484      1e-4
+diag    lphi_mgcl2             phi_1m           1.1085943838       1e-4
+diag    lphi_li2so4            Lphi_AAD_abs_Jmol 21.9147311688      1e-4
+diag    lphi_li2so4            Lphi_AAD_rel_pct 0.61096702433      1e-4
+diag    lphi_li2so4            Lphi_nMeas       6                  1e-4
+diag    lphi_li2so4            aw_1m            0.958376535637     1e-4
+diag    lphi_li2so4            gamma_pm_1m      0.283678792346     1e-4
+diag    lphi_li2so4            gamma_pm_3m      0.294175427495     1e-4
+diag    lphi_li2so4            phi_1m           0.786650657238     1e-4
+diag    lphi_na2so4            Lphi_AAD_abs_Jmol 21.91406773        1e-4
+diag    lphi_na2so4            Lphi_AAD_rel_pct 1.40382183822      1e-4
+diag    lphi_na2so4            Lphi_nMeas       6                  1e-4
+diag    lphi_na2so4            aw_1m            0.965887700283     1e-4
+diag    lphi_na2so4            gamma_pm_1m      0.201332206663     1e-4
+diag    lphi_na2so4            gamma_pm_3m      0.138275036118     1e-4
+diag    lphi_na2so4            phi_1m           0.642200089233     1e-4
+diag    lphi_mgso4             Lphi_AAD_abs_Jmol 31.8934813812      1e-4
+diag    lphi_mgso4             Lphi_AAD_rel_pct 0.61722849904      1e-4
+diag    lphi_mgso4             Lphi_nMeas       6                  1e-4
+diag    lphi_mgso4             aw_1m            0.981233003847     1e-4
+diag    lphi_mgso4             gamma_pm_1m      0.0554328662293    1e-4
+diag    lphi_mgso4             gamma_pm_3m      0.0562416175238    1e-4
+diag    lphi_mgso4             phi_1m           0.525821009046     1e-4
+diag    snipes_kcl40           Lphi_AAD_abs_Jmol 369.011094349      1e-4
+diag    snipes_kcl40           Lphi_AAD_rel_pct 55.4825335922      1e-4
+diag    snipes_kcl40           Lphi_nMeas       9                  1e-4
+diag    snipes_kcl40           aw_1m            0.967931368895     1e-4
+diag    snipes_kcl40           gamma_pm_1m      0.607676131579     1e-4
+diag    snipes_kcl40           gamma_pm_3m      0.584565296413     1e-4
+diag    snipes_kcl40           phi_1m           0.90463763867      1e-4
+diag    snipes_kcl60           Lphi_AAD_abs_Jmol 913.944322189      1e-4
+diag    snipes_kcl60           Lphi_AAD_rel_pct 93.9072939305      1e-4
+diag    snipes_kcl60           Lphi_nMeas       8                  1e-4
+diag    snipes_kcl60           aw_1m            0.967693429085     1e-4
+diag    snipes_kcl60           gamma_pm_1m      0.609564136093     1e-4
+diag    snipes_kcl60           gamma_pm_3m      0.601252015579     1e-4
+diag    snipes_kcl60           phi_1m           0.911461208926     1e-4
+diag    snipes_mgcl240         Lphi_AAD_abs_Jmol 80.0322218886      1e-4
+diag    snipes_mgcl240         Lphi_AAD_rel_pct 1.401826545        1e-4
+diag    snipes_mgcl240         Lphi_nMeas       9                  1e-4
+diag    snipes_mgcl240         aw_1m            0.942797643731     1e-4
+diag    snipes_mgcl240         gamma_pm_1m      0.534860062028     1e-4
+diag    snipes_mgcl240         gamma_pm_3m      2.02172857309      1e-4
+diag    snipes_mgcl240         phi_1m           1.08989929037      1e-4
+diag    snipes_na2so440        Lphi_AAD_abs_Jmol 1658.94811619      1e-4
+diag    snipes_na2so440        Lphi_AAD_rel_pct 364.714440657      1e-4
+diag    snipes_na2so440        Lphi_nMeas       7                  1e-4
+diag    snipes_na2so440        aw_1m            0.964573966667     1e-4
+diag    snipes_na2so440        gamma_pm_1m      0.210009666756     1e-4
+diag    snipes_na2so440        gamma_pm_3m      0.145297536505     1e-4
+diag    snipes_na2so440        phi_1m           0.667383855049     1e-4
+
+# ANCHOR (held): MgCl2 at 40 C against Snipes, Manly & Ensor 1975 Table II, a
+# calorimetric source the Silvester & Pitzer slopes never saw.  Abs-AAD 80 J/mol
+# (rel 1.4 %); the measurement's own extrapolation sd is 5.4 cal/mol = 22.6 J/mol,
+# the band 100 J/mol is ~4 sd.  Before the slopes the same row read rel 11.7 %.
+diag    snipes_mgcl240         Lphi_AAD_abs_Jmol 0                  abs:100  anchor
+#
+# NOT anchored, on purpose (plain rows above, they pin what the run prints):
+# KCl 40/60 C and Na2SO4 40 C miss Snipes by 55 / 94 / 365 % in rel-AAD.  The
+# cause is physics, not a comparison error: a linear-in-T beta has no
+# d2beta/dT2, hence no apparent heat capacity; the K-Cl and Na-SO4 records fit
+# Phi_L at 25 C only, which fixes dL/dT = 0-th order of that term wrongly (KCl, 1 m:
+# measured +31.6 J/mol/K between 25 and 40 C, engine +12.9).  Anchoring them would
+# claim a validity the model does not have.

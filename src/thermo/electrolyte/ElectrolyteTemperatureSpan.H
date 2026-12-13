@@ -101,11 +101,15 @@ inline TemperatureSpan pitzerSpan(const DictPtr& flat, const std::string& pair)
 {
     TemperatureSpan s;
     s.model = "Pitzer";  s.pair = pair;  s.active = true;
-    if (readDeclaredSpan(flat, s)) return s;
     const bool hasT = flat && (flat->found("sp_q1") || flat->found("dbeta0_dT")
                             || flat->found("dbeta1_dT") || flat->found("dCphi_dT")
                             || flat->found("dbeta2_dT")
                             || flatHasAnySeries(flat));
+    // The flag is set BEFORE the declared-span return: a record that declares
+    // its span AND carries T functions is extrapolated in T outside it, not
+    // "without temperature dependence".
+    if (hasT) s.tFunction = true;
+    if (readDeclaredSpan(flat, s)) return s;
     if (hasT)
     {
         s.lo = flat->lookupScalarOrDefault("TvalidLo", 273.15);
