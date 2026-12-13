@@ -166,7 +166,7 @@ describe("(b) the figures", () => {
   it("draws the four streams, the boundary and the plane", () => {
     const raw = draw(null);
     for (const w of ["feed phase in", "feed phase out", "solvent phase in", "solvent phase out", "F_s, Y_in", "S_s, X_out",
-      "boundary of the balance of the first section", "plane: Y, X"]) expect(raw, w).toContain(w);
+      "boundary of the overall balance", "plane: Y, X"]) expect(raw, w).toContain(w);
   });
   it("the variants cover absorption, stripping and both extractions, each with a chapter of the family", () => {
     expect(CONTACT_VARIANTS.map((v) => v.id)).toEqual(["physical", "chemical", "stripping", "extraction-dilute", "extraction-ternary"]);

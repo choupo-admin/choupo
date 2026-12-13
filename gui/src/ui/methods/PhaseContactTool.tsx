@@ -73,7 +73,7 @@ export function ContactColumnFigure(): JSX.Element {
   return (
     <Box px="sm" py={8} style={CARD} data-card="contact-column" data-figure-bench="">
       <svg viewBox="0 0 360 300" width="100%" style={{ maxWidth: 440, display: "block", margin: "0 auto" }}
-        role="img" aria-label="Counter-current column: feed phase enters at the bottom and leaves at the top, solvent phase enters at the top and leaves at the bottom; a dashed boundary encloses the column">
+        role="img" aria-label="Counter-current column: the feed phase enters at the bottom left, rises along the column and leaves at the top left; the solvent phase enters at the top right, falls and leaves at the bottom right; the solute passes from the feed phase to the solvent phase; a dashed boundary encloses the column">
         <defs>
           <marker id="contact-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
             <path d="M0,0 L7,3.5 L0,7 z" fill={ink} />
@@ -81,25 +81,28 @@ export function ContactColumnFigure(): JSX.Element {
         </defs>
         <rect x={100} y={30} width={160} height={240} fill="none" stroke={ink} strokeWidth={1} strokeDasharray="5 3" />
         <rect x={135} y={50} width={90} height={200} fill="none" stroke={ink} strokeWidth={1.5} />
+        {/* feed phase: in at the bottom left, rises along the left of the column, out at the top left */}
         <line x1={14} y1={225} x2={135} y2={225} stroke={ink} strokeWidth={1.3} markerEnd="url(#contact-arrow)" />
-        <line x1={225} y1={75} x2={346} y2={75} stroke={ink} strokeWidth={1.3} markerEnd="url(#contact-arrow)" />
-        <line x1={14} y1={75} x2={135} y2={75} stroke={ink} strokeWidth={1.3} markerEnd="url(#contact-arrow)" />
+        <line x1={145} y1={238} x2={145} y2={64} stroke={ink} strokeWidth={1.3} markerEnd="url(#contact-arrow)" />
+        <line x1={135} y1={75} x2={14} y2={75} stroke={ink} strokeWidth={1.3} markerEnd="url(#contact-arrow)" />
+        {/* solvent phase: in at the top right, falls along the right of the column, out at the bottom right */}
+        <line x1={346} y1={75} x2={225} y2={75} stroke={ink} strokeWidth={1.3} markerEnd="url(#contact-arrow)" />
+        <line x1={215} y1={62} x2={215} y2={236} stroke={ink} strokeWidth={1.3} markerEnd="url(#contact-arrow)" />
         <line x1={225} y1={225} x2={346} y2={225} stroke={ink} strokeWidth={1.3} markerEnd="url(#contact-arrow)" />
         <text x={14} y={211} {...t}>feed phase in</text>
         <text x={14} y={244} {...t}>F_s, Y_in</text>
-        <text x={346} y={61} textAnchor="end" {...t}>feed phase out</text>
-        <text x={346} y={94} textAnchor="end" {...t}>F_s, Y_out</text>
-        <text x={14} y={61} {...t}>solvent phase in</text>
-        <text x={14} y={94} {...t}>S_s, X_in</text>
+        <text x={14} y={61} {...t}>feed phase out</text>
+        <text x={14} y={94} {...t}>F_s, Y_out</text>
+        <text x={346} y={61} textAnchor="end" {...t}>solvent phase in</text>
+        <text x={346} y={94} textAnchor="end" {...t}>S_s, X_in</text>
         <text x={346} y={211} textAnchor="end" {...t}>solvent phase out</text>
         <text x={346} y={244} textAnchor="end" {...t}>S_s, X_out</text>
         <line x1={135} y1={150} x2={225} y2={150} stroke={ink} strokeWidth={1} strokeDasharray="2 2" />
         <text x={180} y={143} textAnchor="middle" {...t}>plane: Y, X</text>
-        <line x1={150} y1={110} x2={210} y2={110} stroke={ink} strokeWidth={1.1} markerEnd="url(#contact-arrow)" />
+        <line x1={155} y1={110} x2={205} y2={110} stroke={ink} strokeWidth={1.1} markerEnd="url(#contact-arrow)" />
         <text x={180} y={104} textAnchor="middle" {...t}>solute</text>
-        <text x={180} y={198} textAnchor="middle" {...t}>contact:</text>
-        <text x={180} y={211} textAnchor="middle" {...t}>plates or packing</text>
-        <text x={180} y={289} textAnchor="middle" {...t}>boundary of the balance of the first section</text>
+        <text x={180} y={264} textAnchor="middle" {...t}>plates or packing</text>
+        <text x={180} y={289} textAnchor="middle" {...t}>boundary of the overall balance</text>
       </svg>
       <Text size="xs" c="dimmed" mt={4} data-figure-caption="">
         The four streams of a counter-current contactor and the boundary of the overall solute balance.  F_s and
@@ -107,8 +110,9 @@ export function ContactColumnFigure(): JSX.Element {
         are the solute ratios of the two phases, in the same units per unit of solute-free phase.  The drawing
         has the feed phase entering at the bottom, as the gas of an absorber does; in a stripper the feed
         phase is the liquid and enters at the top, and in an extractor the denser liquid flows down.  The
-        balances do not depend on the orientation.  The dashed line inside the column is a plane at which the
-        balance of the second section is written.
+        balances do not depend on the orientation.  The two vertical arrows inside the column are the two phases
+        moving in opposite directions; the dashed line across it is a plane at which the balance of the
+        second section is written.
       </Text>
       <OriginMark of="page" note="a schematic of the balance; it carries no number of the engine" />
     </Box>
