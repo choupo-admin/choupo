@@ -10960,6 +10960,147 @@ binaries, $\theta/\psi$ ternaries and $E_\theta$ pairs.
 \end{tutoriallink}
 
 % ---------------------------------------------------------------------
+\section{Bromley's engineering model on one excess-Gibbs
+surface}\label{sec:bromley-engineering}
+
+Pitzer's expansion (\S\ref{ch:pitzer-hmw}) is the rigorous rung of the
+electrolyte ladder and is paid for by three to six parameters per pair.
+Bromley's 1973 correlation~\cite{Bromley1973} is the \emph{engineering}
+rung: one number $B$ per salt, or none at all when it is built from the two
+ions, at $25\,^\circ$C, to a stated ionic strength.  It is registered as
+\code{model bromley;} and, as a per-ion model of the speciation family, it
+also drives the property operation \code{ionActivity}.
+
+\paragraph{Single salt (Bromley's equations).}
+For a salt of charges $z_+, z_-$ (written $z_+z_-$ for $|z_+z_-|$) at ionic
+strength $I=\tfrac12\sum_i m_i z_i^2$ (mol/kg), Bromley's working equation
+(eq.~(4) of the paper) is
+%
+\begin{equation}
+  \log_{10}\gamma_\pm = -\frac{A\,z_+z_-\sqrt I}{1+\sqrt I}
+    + \frac{(0.06+0.6B)\,z_+z_-\,I}{\bigl(1+\tfrac{1.5}{z_+z_-}I\bigr)^2}
+    + B\,I ,
+  \label{eq:bromley4}
+\end{equation}
+%
+with $A=0.511$ at $25\,^\circ$C.  His osmotic coefficient, derived from
+\eqref{eq:bromley4} by the Gibbs--Duhem relation (eq.~(5)--(7)), is
+%
+\begin{equation}
+  1-\phi = \ln 10\left[ A\,z_+z_-\frac{\sqrt I}{3}\,\sigma(\sqrt I)
+    - (0.06+0.6B)\,z_+z_-\frac I2\,\psi(aI) - \frac{B I}{2}\right],
+  \quad a=\frac{1.5}{z_+z_-},
+  \label{eq:bromley5}
+\end{equation}
+%
+with $\sigma(x)=\tfrac{3}{x^3}\bigl[1+x-\tfrac1{1+x}-2\ln(1+x)\bigr]$ and
+$\psi(x)=\tfrac2x\bigl[\tfrac{1+2x}{(1+x)^2}-\tfrac{\ln(1+x)}{x}\bigr]$.
+When a salt has no $B$ of its own, Bromley's ion additivity (eq.~(14))
+builds it from two ion values and a product of two correction terms,
+%
+\begin{equation}
+  B = B_+ + B_- + \delta_+\delta_- ,
+  \label{eq:bromley14}
+\end{equation}
+%
+with $B_i,\delta_i$ from his Table~2.  The paper says to use Table~2 only
+when the salt is absent from Table~1.
+
+\paragraph{The mixture surface is this project's construction.}
+Bromley's multicomponent equations (16)--(22) average the pair terms with a
+weight $\bar Z^2$, $\bar Z=\tfrac12(|z_c|+|z_a|)$.  They are not
+Gibbs--Duhem exact (the paper calls them accurate ``if $B$ is a slowly
+varying function of $I$'') and give no osmotic coefficient, whereas the
+speciation kernel needs, from \emph{one} function, every $\ln\gamma_i$ and
+$\phi$ (the water activity and the caloric door both read them).  Choupo
+therefore \emph{defines} the mixture as a single excess-Gibbs surface per
+kilogram of water.  \textbf{This surface is not printed by Bromley}; it is
+built so that a single salt returns \eqref{eq:bromley4} and
+\eqref{eq:bromley5} exactly:
+%
+\begin{align}
+  \frac{G^{\mathrm{ex}}}{w\,RT} &= g_{\mathrm{DH}}(I)
+     + \sum_{c}\sum_{a} m_c m_a\,\theta_{ca}(I),
+  \label{eq:bromley-surface}\\
+  g_{\mathrm{DH}}(I) &= -2\,a_\varphi\left[I-2\sqrt I+2\ln(1+\sqrt I)\right],
+  \qquad a_\varphi=\ln 10\,A ,\nonumber\\
+  \theta_{ca}(I) &= \frac{2\bar Z_{ca}^2}{I^2}\int_0^I
+     \ln\gamma^{\mathrm{SR}}_{\pm,ca}(I')\,\mathrm dI' ,
+  \nonumber
+\end{align}
+%
+where $\ln\gamma^{\mathrm{SR}}_{\pm,ca}$ is the pair's own
+\eqref{eq:bromley4} without its Debye--H\"uckel term.  The derivation is
+one line: for one salt $G/(wRT)=\nu m\,I^{-1}\!\int_0^I\ln\gamma_\pm\,\mathrm dI'$
+and $\nu_c\nu_a m^2 = I^2/(z_cz_a\bar Z^2)$.  For \eqref{eq:bromley4} the
+integral is closed,
+%
+\begin{equation}
+  \theta_{ca}= 2\bar Z^2\ln 10\Bigl[(0.06+0.6B)\,z_cz_a\,K(aI)+\tfrac B2\Bigr],
+  \quad K(x)=\frac{\ln(1+x)+\frac1{1+x}-1}{x^2},
+  \label{eq:bromley-theta}
+\end{equation}
+%
+($K$ is evaluated by its series below $x=0.05$) and Bromley's $\bar Z^2$
+weighting falls out of the construction instead of being assumed.  Every
+per-ion quantity then follows from the same $G$:
+%
+\begin{align}
+  \ln\gamma_i &= \tfrac{z_i^2}{2}\Bigl[g_{\mathrm{DH}}'
+      + \sum_c\sum_a m_cm_a\,\theta_{ca}'\Bigr] + \sum_{j}m_j\,\theta_{ij},\\
+  \phi-1 &= \frac{I g_{\mathrm{DH}}' - g_{\mathrm{DH}}
+      + \sum_c\sum_a m_cm_a(\theta_{ca}+I\theta_{ca}')}{\sum_i m_i},
+\end{align}
+%
+the sum over $j$ running over the ions of opposite sign (like-sign pairs
+carry no term, as in Bromley: ``ignore interactions between like charged
+species'').  The result is Gibbs--Duhem exact by construction.  It differs
+from Bromley's printed (16)--(22) by the $\theta'$ term, the ionic-strength
+derivative of the pair function, which he neglects; for a single salt the
+two coincide.
+
+\paragraph{Where $B$ comes from: a precedence, announced.}
+For each (cation, anion) the model takes, in order, (1)~a pair record
+\file{data/standards/parameters/Bromley/pairs/<cation>-<anion>.dat}
+(Bromley's Table~1, fitted to that salt); (2)~\eqref{eq:bromley14} from the
+two ion records \file{.../ions/<ion>.dat} (Table~2), announced as \emph{not
+a fitted salt}; (3)~ESTIMATED, $B=0$, announced by name.  The origin of each
+pair is printed once per run; nothing is silent.  The record key
+\code{complexes ( ... );} has the same meaning as in the Pitzer pair
+records.
+
+\paragraph{Validity.}
+Bromley states strong, nearly completely ionised salts to $I\le 6$\,mol/kg,
+with an average maximum error in $\gamma_\pm$ of $5.1$\,\% over the salts with
+data to that range (AIChE J.\ 19, p.~314); he warns against extrapolating
+beyond $I=6$, and the correlation is poor for divalent-metal sulfates,
+sulfuric acid, zinc and cadmium halides, and erratic for nitrates.  In
+this implementation $B$ is the $25\,^\circ$C value at every temperature; the
+Debye--H\"uckel slope follows the solvent, and a temperature further than
+$0.5$\,K from $25\,^\circ$C is announced on the run.  The temperature
+extension of the paper and its ion-association terms are not implemented
+yet.
+
+\paragraph{What the engine measures.}
+The case \code{bromley\_gamma\_hamer\_wu} compares the model with the NBS
+tables of Hamer \& Wu~\cite{HamerWu1972} (CaCl$_2$: Goldberg \&
+Nuttall) with nothing refitted.  Average absolute deviation in $\gamma_\pm$
+(golden): NaCl $0.57$\,\%, KCl $0.11$\,\%, LiCl $1.92$\,\%, CaCl$_2$
+$1.54$\,\% (Pitzer on NaCl in the same case: $0.11$\,\%).  Each
+\code{ionActivity} run also prints three identity checks, gated at
+$10^{-8}$: the model against \eqref{eq:bromley4} (\code{dev\_bromley\_eq4},
+$\sim10^{-16}$), against \eqref{eq:bromley5} (\code{dev\_bromley\_eq5},
+$\sim10^{-15}$) and a finite-difference Gibbs--Duhem test of the surface on a
+four-ion mixture (\code{dev\_bromley\_gibbsDuhem}, $\sim10^{-12}$).  They prove the
+implementation of the surface, not the physics: the physics is the
+comparison with the tables.
+
+\paragraph{Source.} Bromley, L.~A., ``Thermodynamic properties of strong
+electrolytes in aqueous solutions'', \emph{AIChE J.}\ \textbf{19} (1973)
+313--320.  The surface \eqref{eq:bromley-surface} and the closed form
+\eqref{eq:bromley-theta} are this project's.
+
+% ---------------------------------------------------------------------
 \section{Molecular solutes in a Pitzer expansion: the Edwards
 truncation}\label{ch:edwards}
 
@@ -46710,6 +46851,10 @@ the relative apparent molar enthalpy $L_\phi$ is obtained by
 Gibbs--Helmholtz; carried per pair in the
 \file{parameters/Pitzer/pairs/} records and fitted by
 \code{bin/curate/fit\_lphi\_pitzer.py}.
+
+\bibitem{Bromley1973} Bromley, L. A., ``Thermodynamic properties of strong
+electrolytes in aqueous solutions'', \emph{AIChE J.} \textbf{19} (1973)
+313--320.
 
 \bibitem{HamerWu1972} Hamer, W. J., \& Wu, Y.-C., ``Osmotic
 Coefficients and Mean Activity Coefficients of Uni-univalent
