@@ -579,8 +579,12 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
     };
     static thread_local ParamTable keptTable;
     ParamTable ownTable;
-    ParamTable& tab = activeMixingOverride ? ownTable : keptTable;
-    if (activeMixingOverride || tab.T != T || tab.names != st.name)
+    //  A call with NO species (the solver asks for A alone, once per
+    //  speciation) reads no virial, so it must not throw the kept table away
+    //  (C695: it did, and every speciation re-read its whole ion set).
+    const bool keep = !activeMixingOverride && nsp > 0;
+    ParamTable& tab = keep ? keptTable : ownTable;
+    if (!keep || tab.T != T || tab.names != st.name)
         tab.reset(st.name, T);
     const std::size_t nT = tab.n;
 
@@ -1021,6 +1025,22 @@ bool PitzerHMW::ScopedMixingOverride::active()
 // present ion set.  Printed ONCE per solve at verbosity >= 3.  Pure read of the
 // SAME catalogue the gammas use (case-local overlay honoured), so what is printed
 // is exactly what is in play -- nothing is recomputed or approximated.
+AqueousActivity::PairComplexes PitzerHMW::pairComplexes(
+    const std::string& cation, const std::string& anion) const
+{
+    PairComplexes pc;
+    //  A declaration is read, no coefficient is used: not "in play", so the
+    //  record's provenance is not announced for ions the system may lack.
+    DictPtr d = findPitzerPair(cation, anion, /*inPlay=*/false);
+    if (!d) return pc;
+    pc.hasRecord = true;
+    pc.declared  = d->found("complexes");
+    if (pc.declared) pc.complexes = d->lookupWordList("complexes");
+    if (d->found("solidPhases"))
+        pc.solidPhases = d->lookupWordList("solidPhases");
+    return pc;
+}
+
 void PitzerHMW::announceParameters(const IonState& st, std::ostream& os) const
 {
     std::vector<std::string> cats, ans, neus;

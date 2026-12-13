@@ -362,11 +362,13 @@ Full pack: https://github.com/choupo-admin/choupo/blob/main/docs/ai/packs/electr
 | salt in a mixed solvent (ethanol-water) | eNRTL mixed solvent (`enrtlMixedSolvent`, `enrtlMultiSalt`) | `tutorials/props/electrolyte/enrtl_mixed_nacl_ethanol_esteso`, `enrtl_multisalt_nacl_kcl` |
 | sour water, acid gas over an aqueous phase | Edwards-Pitzer: `tutorials/props/electrolyte/edwards02_table7_vle` | |
 
-Each Pitzer pair record has a temperature window; outside it EVERY route prints one advisory: the number is not quoted as measured.
+Outside a Pitzer pair record's temperature window EVERY route prints one advisory: not a measured number.
+
+On `PitzerHMW` sulfate and bicarbonate ion pairs (`CaSO4aq`, ...) are NOT species and `SI_gypsum`, `SI_barite` use the set's constant: `sec:pitzer-set-complexes`.
 
 ### 2. A salt in a flowsheet: the thermo dictionary
 
-Verbatim from `tutorials/steady/evaporation/evaporator06_nacl_pitzer`, `constant/thermoPhysPropDict`:
+From `tutorials/steady/evaporation/evaporator06_nacl_pitzer`, `constant/thermoPhysPropDict`:
 ```
 recordType thermophysicalPropertySystem;  schemaVersion 1;
 components ( water NaCl );

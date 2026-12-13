@@ -2421,6 +2421,52 @@ Held by the gate check\_estimated\_species\_announced: it runs this case and req
 \end{tutgolden}
 
 \clearpage
+\tutentry{evaporite01\_major\_salts}{tutorials/props/electrolyte/evaporite01\_major\_salts}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{evaporation}\\[-1pt]{\tiny scalingScan}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Salt sequence of an evaporating seawater-type brine (Na-K-Mg-Ca-Cl-SO4, 25 C, Pitzer-HMW): gypsum, glauberite, halite, anhydrite, polyhalite, kieserite, sylvite, carnallite, each at SI = 0 while present.}
+\begin{tutnarrative}
+the salt sequence of an evaporating seawater-type brine (Na-K-Mg-Ca-Cl-SO4-H2O, 25 C), with the major salts EQUILIBRATED.
+
+WHAT IT IS. One `scalingScan` removes water from a brine (totals scale as feed/(1-r), r the fraction of the water removed) and, at each of 197 points, equilibrates the liquor with every solid of the admitted set: a solid that is present sits at SI = 0, a solid that is absent has SI <= 0. The answer is the ORDER in which the salts appear and the amount of each along the path.
+
+THE FEED: the major ions of standard surface seawater (S = 35), mol/kg water Na 0.4861 Mg 0.0547 Ca 0.01065 K 0.01058 SO4 0.02926 Cl 0.56886 The same totals as `pitzer\_vs\_davies\_ro\_concentrate`, without the carbonate (0.0024 mol/kg, a trace beside the evaporite salts): chloride is raised from 0.5658 to 0.56886 so that the six ions are electrically neutral by themselves. pH is held at 7; with no carbonate nothing here reads it.
+
+THE MODEL AND ITS SOURCE. `activityModel pitzerHMW;` with the virial coefficients and the solids' constants of Harvie, Moller \& Weare, Geochim. Cosmochim. Acta 48 (1984) 723-751, doi:10.1016/0016-7037(84)90098-X (Tables 1-4: beta, C\_phi, theta, psi and the mu0/RT of each mineral). Checked by hand against that paper's Table 4: halite ln K = 154.99 - 105.651 - 52.955 = 3.616 (log K 1.570, the record's 1.57); bischofite ln K = 853.1 - 183.468 - 2 x 52.955 - 6 x 95.6635 = 10.26 (log K 4.455, the record's). That model has NO CaSO4, MgSO4, NaSO4- or KSO4- ion pair: the association is inside the virial coefficients (beta2 of Ca-SO4 and Mg-SO4). This case therefore carries no formation record for those pairs in constant/chemistry (a set that also carried them would count the association twice and its gypsum would appear later than the 0.700 found here). Only water, HSO4-, MgOH+ and CaOH+ remain.
+
+THE ADMITTED SET (the 25 C minerals of the paper's Na-K-Mg-Ca-Cl-SO4 system that have a record here): gypsum, anhydrite, halite, sylvite, glauberite, thenardite, mirabilite, arcanite, bloedite, epsomite, hexahydrite, kieserite, kainite, carnallite, bischofite, polyhalite, schoenite (picromerite), leonite, syngenite, glaserite (aphthitalite), labile salt. A solid outside the list cannot form, whatever its SI column says (goergeyite, whose record is not from that paper, is left out by name).
+
+WHAT THE RUN SHOWS (water removed at first appearance; concentration factor) gypsum 0.700 ( 3.3 x) halite 0.906 (10.6 x) glauberite 0.908 (10.9 x) polyhalite 0.974 kieserite 0.980 glauberite leaves anhydrite 0.982 replaces gypsum sylvite 0.990 carnallite 0.992 replaces polyhalite GYPSUM AND ANHYDRITE are one compound with two water contents: they share the Ca and SO4 legs and differ by 2 H2O, so they coexist at ONE water activity, log10 a\_w,tr = (log K\_gypsum - log K\_anhydrite)/2 = (-4.6006 + 4.2513)/2, a\_w,tr = 0.6689, and elsewhere exactly one is stable. The run prints the replacement: anhydrite replaces gypsum at a\_w = 0.6688 (transition 0.6689; previous point 0.6778), r = 0.982. Both constants are the Pitzer set's own (Appelo 2015, Table 2, named by the Ca-SO4 pair record: gypsumAppelo2015, anhydriteAppelo2015), so 0.6689 is what that one set gives, not a measured transition. The Harvie, Moller and Weare (1984) set, with its own Ca-SO4 coefficients and Table 4 constants (-4.581 and -4.362), gives 0.78; its constants are not mixed with Appelo's coefficients. At every point each solid present has |SI| < 1e-9 and no admitted solid is supersaturated. The order is the MODEL's answer: no measured evaporation path is anchored here (the field sequence of seawater is in papers that are not in the project's literature folder), so the golden pins "unchanged", not "right".
+
+WHY THIS CASE EXISTS (C667 S0). With halite or bischofite on its SI = 0 row the ionic-strength fixed point of the speciation solver did not reach its tolerance (halite: contraction 0.80 per pass, about 100 passes needed, 60 allowed) or left for infinity (bischofite: slope about -4). The solver now mixes the last passes (Anderson) when plain substitution is measured not to converge; Theory Guide, "The ionic-strength fixed point with a solid present". Without it this scan stops where halite appears.
+
+LIMITS, announced. EQUILIBRIUM evaporation: every point is the liquor in equilibrium with ALL the solid formed so far (a salt may redissolve: gypsum, glauberite and polyhalite do). A pond that leaves its crop behind is a different path (fractional crystallisation). The amounts are the precipitation CEILING (SI $\to$ 0, no kinetics). Water of crystallisation is not taken from the solvent: the hydrates (gypsum 2, polyhalite 2, kieserite 1, carnallite 6 H2O) enter SI through a\_w only. At r = 0.992 carnallite holds about 5 \% of the water left. The scan stops at r = 0.992, before bischofite: each point starts from the liquor with NO solid, and at r = 0.994 that fictitious state (I above 100 mol/kg) has no solution. Starting each point from the previous point's liquor is a later slice. 25 C only.
+
+DATA SCOPE: sealed (constant/propertyManifest); every record is in constant/.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{diag}{evaporation}{I\_r0}{1.80497315877}
+\goldrow{diag}{evaporation}{I\_rmax}{83.6892671467}
+\goldrow{diag}{evaporation}{SI\_anhydrite\_r0}{-0.475237749665}
+\goldrow{diag}{evaporation}{SI\_anhydrite\_rmax}{-9.56818066582}
+\goldrow{diag}{evaporation}{SI\_arcanite\_r0}{-4.366995782}
+\goldrow{diag}{evaporation}{SI\_arcanite\_rmax}{-3.74852483617}
+\goldrow{diag}{evaporation}{SI\_bischofite\_r0}{-6.12355769823}
+\goldrow{diag}{evaporation}{SI\_bischofite\_rmax}{-46.2742324742}
+\goldrow{diag}{evaporation}{SI\_bloedite\_r0}{-4.34119673031}
+\goldrow{diag}{evaporation}{SI\_bloedite\_rmax}{-7.22400026171}
+\goldrow{diag}{evaporation}{SI\_brucite\_r0}{-4.70304993394}
+\goldrow{diag}{evaporation}{SI\_brucite\_rmax}{-14.9380095304}
+\goldrow{diag}{evaporation}{SI\_carnallite\_r0}{-7.88885826224}
+\goldrow{diag}{evaporation}{SI\_carnallite\_rmax}{-41.4113329402}
+\goldmore{110}
+\end{tutgolden}
+
+\clearpage
 \tutentry{farelo\_licl\_range}{tutorials/props/electrolyte/farelo\_licl\_range}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -2833,21 +2879,21 @@ DATA SCOPE: self-DESCRIBING (inline manifest); the ions, pairs, mixing WITH carb
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{diag}{seawater\_pitzer}{I}{0.682714}
-\goldrow{diag}{seawater\_pitzer}{SI\_anhydrite}{-1.24804}
-\goldrow{diag}{seawater\_pitzer}{SI\_aragonite}{0.540696}
-\goldrow{diag}{seawater\_pitzer}{SI\_calcite}{0.684695958829}
-\goldrow{diag}{seawater\_pitzer}{SI\_gypsum}{-0.964342}
-\goldrow{diag}{seawater\_pitzer}{SI\_halite}{-2.48855}
-\goldrow{diag}{seawater\_pitzer}{SI\_sylvite}{-3.51959}
-\goldrow{diag}{seawater\_pitzer}{aw}{0.981412}
-\goldrow{diag}{seawater\_pitzer}{gamma\_CO2aq}{1.10585}
-\goldrow{diag}{seawater\_pitzer}{gamma\_CO3}{0.105443}
-\goldrow{diag}{seawater\_pitzer}{gamma\_Ca}{0.194358}
-\goldrow{diag}{seawater\_pitzer}{gamma\_HCO3}{0.659478}
-\goldrow{diag}{seawater\_pitzer}{m\_CO2aq}{1.4318e-05}
-\goldrow{diag}{seawater\_pitzer}{m\_CO3}{7.71637e-05}
-\goldmore{94}
+\goldrow{diag}{seawater\_pitzer}{I}{0.721392605725}
+\goldrow{diag}{seawater\_pitzer}{SI\_anhydrite}{-0.970159698852}
+\goldrow{diag}{seawater\_pitzer}{SI\_aragonite}{0.62692023805}
+\goldrow{diag}{seawater\_pitzer}{SI\_calcite}{0.77092023805}
+\goldrow{diag}{seawater\_pitzer}{SI\_gypsum}{-0.637252833041}
+\goldrow{diag}{seawater\_pitzer}{SI\_halite}{-2.48578585803}
+\goldrow{diag}{seawater\_pitzer}{SI\_sylvite}{-3.51336474955}
+\goldrow{diag}{seawater\_pitzer}{aw}{0.981303692211}
+\goldrow{diag}{seawater\_pitzer}{gamma\_CO2aq}{1.11193157241}
+\goldrow{diag}{seawater\_pitzer}{gamma\_CO3}{0.101222857677}
+\goldrow{diag}{seawater\_pitzer}{gamma\_Ca}{0.186341903995}
+\goldrow{diag}{seawater\_pitzer}{gamma\_HCO3}{0.649379027409}
+\goldrow{diag}{seawater\_pitzer}{m\_CO2aq}{1.72869896633e-05}
+\goldrow{diag}{seawater\_pitzer}{m\_CO3}{9.75713408279e-05}
+\goldmore{96}
 \end{tutgolden}
 
 \clearpage
@@ -3007,21 +3053,21 @@ DATA SCOPE: the SPECIATION network is a complete case-local replace-mode snapsho
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{diag}{reduction\_nacl}{I}{1}
-\goldrow{diag}{reduction\_nacl}{SI\_halite}{-1.93464}
-\goldrow{diag}{reduction\_nacl}{aw}{0.966826}
-\goldrow{diag}{reduction\_nacl}{gamma\_Cl}{0.657172}
-\goldrow{diag}{reduction\_nacl}{gamma\_Na}{0.657172}
-\goldrow{diag}{reduction\_nacl}{gamma\_pm\_Na\_Cl}{0.657172}
+\goldrow{diag}{reduction\_nacl}{I}{1.00000013829}
+\goldrow{diag}{reduction\_nacl}{SI\_halite}{-1.93464245307}
+\goldrow{diag}{reduction\_nacl}{aw}{0.966826396133}
+\goldrow{diag}{reduction\_nacl}{gamma\_Cl}{0.657171574219}
+\goldrow{diag}{reduction\_nacl}{gamma\_Na}{0.657171585077}
+\goldrow{diag}{reduction\_nacl}{gamma\_pm\_Na\_Cl}{0.657171579648}
 \goldrow{diag}{reduction\_nacl}{m\_Cl}{1}
 \goldrow{diag}{reduction\_nacl}{m\_Na}{1}
 \goldrow{diag}{reduction\_nacl}{pH}{7}
-\goldrow{diag}{seawater}{I}{0.720461}
-\goldrow{diag}{seawater}{SI\_anhydrite}{-0.970682}
-\goldrow{diag}{seawater}{SI\_gypsum}{-0.687047}
-\goldrow{diag}{seawater}{SI\_halite}{-2.48552}
-\goldrow{diag}{seawater}{SI\_sylvite}{-3.51313}
-\goldmore{50}
+\goldrow{diag}{seawater}{I}{0.720461078277}
+\goldrow{diag}{seawater}{SI\_anhydrite}{-0.969381605879}
+\goldrow{diag}{seawater}{SI\_gypsum}{-0.636446884688}
+\goldrow{diag}{seawater}{SI\_halite}{-2.48552112819}
+\goldrow{diag}{seawater}{SI\_sylvite}{-3.51313416527}
+\goldmore{52}
 \end{tutgolden}
 
 \clearpage
@@ -3054,21 +3100,21 @@ DATA SCOPE: self-DESCRIBING (inline manifest); the ions, pairs, mixing with the 
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{diag}{scan\_davies}{I\_r0}{0.657308}
-\goldrow{diag}{scan\_davies}{I\_rmax}{3.03589}
-\goldrow{diag}{scan\_davies}{SI\_anhydrite\_r0}{-0.889841}
-\goldrow{diag}{scan\_davies}{SI\_anhydrite\_rmax}{0.269649}
-\goldrow{diag}{scan\_davies}{SI\_aragonite\_r0}{1.26146}
-\goldrow{diag}{scan\_davies}{SI\_aragonite\_rmax}{2.0927}
+\goldrow{diag}{scan\_davies}{I\_r0}{0.657308178373}
+\goldrow{diag}{scan\_davies}{I\_rmax}{3.03588855165}
+\goldrow{diag}{scan\_davies}{SI\_anhydrite\_r0}{-0.889840659765}
+\goldrow{diag}{scan\_davies}{SI\_anhydrite\_rmax}{0.269648800643}
+\goldrow{diag}{scan\_davies}{SI\_aragonite\_r0}{1.26146447275}
+\goldrow{diag}{scan\_davies}{SI\_aragonite\_rmax}{2.09270229659}
 \goldrow{diag}{scan\_davies}{SI\_calcite\_r0}{1.40546447275}
 \goldrow{diag}{scan\_davies}{SI\_calcite\_rmax}{2.23670229659}
-\goldrow{diag}{scan\_davies}{SI\_gypsum\_r0}{-0.607638}
-\goldrow{diag}{scan\_davies}{SI\_gypsum\_rmax}{0.481394}
-\goldrow{diag}{scan\_davies}{SI\_halite\_r0}{-2.3956}
-\goldrow{diag}{scan\_davies}{SI\_halite\_rmax}{-0.45497}
-\goldrow{diag}{scan\_davies}{SI\_sylvite\_r0}{-3.3946}
-\goldrow{diag}{scan\_davies}{SI\_sylvite\_rmax}{-1.44942}
-\goldmore{192}
+\goldrow{diag}{scan\_davies}{SI\_gypsum\_r0}{-0.607637804645}
+\goldrow{diag}{scan\_davies}{SI\_gypsum\_rmax}{0.481393617145}
+\goldrow{diag}{scan\_davies}{SI\_halite\_r0}{-2.39559628484}
+\goldrow{diag}{scan\_davies}{SI\_halite\_rmax}{-0.454970364646}
+\goldrow{diag}{scan\_davies}{SI\_sylvite\_r0}{-3.39459525596}
+\goldrow{diag}{scan\_davies}{SI\_sylvite\_rmax}{-1.44942080184}
+\goldmore{195}
 \end{tutgolden}
 
 \clearpage
@@ -3271,20 +3317,20 @@ Data: curated USGS PHREEQC records (public domain) resolved from data/standards/
 \end{tutscheme}
 \tutwhat{Tartaric-acid acidulation liquor: rigorous Pitzer brine chemistry (Ca-SO4-K-Cl) + the gypsum precipitation ceiling, with tartrate honestly on the Debye-Hueckel limit (no published Pitzer params). Davies vs Pitzer shown side by side.}
 \begin{tutgolden}
-\goldrow{diag}{acidulation\_pitzer}{I}{1.64144050032}
-\goldrow{diag}{acidulation\_pitzer}{SI\_anhydrite}{1.0754535353}
-\goldrow{diag}{acidulation\_pitzer}{SI\_arcanite}{-2.8030106129}
-\goldrow{diag}{acidulation\_pitzer}{SI\_gypsum}{1.36380506342}
-\goldrow{diag}{acidulation\_pitzer}{SI\_sylvite}{-3.52443821304}
-\goldrow{diag}{acidulation\_pitzer}{aw}{0.986678725259}
-\goldrow{diag}{acidulation\_pitzer}{gamma\_Ca}{0.0716900799414}
+\goldrow{diag}{acidulation\_pitzer}{I}{2.09484302935}
+\goldrow{diag}{acidulation\_pitzer}{SI\_anhydrite}{1.18042656824}
+\goldrow{diag}{acidulation\_pitzer}{SI\_arcanite}{-2.48956714949}
+\goldrow{diag}{acidulation\_pitzer}{SI\_gypsum}{1.51813046651}
+\goldrow{diag}{acidulation\_pitzer}{SI\_sylvite}{-3.40104091704}
+\goldrow{diag}{acidulation\_pitzer}{aw}{0.986738217237}
+\goldrow{diag}{acidulation\_pitzer}{gamma\_Ca}{0.0622351157118}
 \goldrow{diag}{acidulation\_pitzer}{gamma\_H2Tart}{1}
-\goldrow{diag}{acidulation\_pitzer}{gamma\_HTart}{0.409345278708}
-\goldrow{diag}{acidulation\_pitzer}{gamma\_SO4}{0.0663095150828}
-\goldrow{diag}{acidulation\_pitzer}{gamma\_Tart}{0.0367750208263}
-\goldrow{diag}{acidulation\_pitzer}{m\_Ca}{0.397875191071}
-\goldrow{diag}{acidulation\_pitzer}{m\_H2Tart}{0.067298239739}
-\goldrow{diag}{acidulation\_pitzer}{m\_HTart}{0.029875274796}
+\goldrow{diag}{acidulation\_pitzer}{gamma\_HTart}{0.375934536025}
+\goldrow{diag}{acidulation\_pitzer}{gamma\_SO4}{0.0569711353523}
+\goldrow{diag}{acidulation\_pitzer}{gamma\_Tart}{0.0279647593032}
+\goldrow{diag}{acidulation\_pitzer}{m\_Ca}{0.499999999998}
+\goldrow{diag}{acidulation\_pitzer}{m\_H2Tart}{0.0689414157838}
+\goldrow{diag}{acidulation\_pitzer}{m\_HTart}{0.0283105094962}
 \goldmore{80}
 \end{tutgolden}
 
@@ -7366,30 +7412,32 @@ This op checks all four by central finite difference for benzene, toluene, water
 \begin{tutnarrative}
 thermoTest / model4\_speciation\_scaling
 
-The SAME system \{NaCl, CaSO4, water\} in its THIRD role: a MULTI-ION broth. Here we no longer think of "NaCl" or "CaSO4" -- the aqueous speciation engine reasons in the shared ions Na+, Cl-, Ca2+, SO4-2 (plus the neutral ion pair CaSO4aq), and reports SATURATION INDICES SI = log10(IAP/Ksp) for every solid the ions can form: gypsum (CaSO4.2H2O) and halite (NaCl).
+The SAME system \{NaCl, CaSO4, water\} in its THIRD role: a MULTI-ION broth. Here we no longer think of "NaCl" or "CaSO4" -- the aqueous speciation engine reasons in the shared ions Na+, Cl-, Ca2+, SO4-2, and reports SATURATION INDICES SI = log10(IAP/Ksp) for every solid the ions can form: gypsum (CaSO4.2H2O) and halite (NaCl). There is NO CaSO4aq ion pair on this model: the Pitzer Ca-SO4 coefficients were fitted on complete dissociation and hold the association inside beta2, so the pair record declares `complexes ( );` and the network activates none (Theory Guide, sec:pitzer-set-complexes).
 
 Na+ comes from NaCl, Cl- from NaCl, Ca2+/SO4-2 from CaSO4 -- but once dissolved there are no salt boundaries, only ions. This is why a "salt" cannot carry its own activity model: the ion pool is shared (the species/ tier of the tree).
 
 MODEL: Pitzer-HMW is MANDATORY here. The ionic strength is I \textasciitilde{} 3.3 mol/kg (NaCl-dominated); the Davies law is only trustworthy to I \textasciitilde{} 0.5 m, so the `activityModel` is declared explicitly (no silent default) -- with Davies the saturation indices at this I are quantitatively meaningless.
 
-The brine is NaCl-dominated (3 mol/kg, near seawater) with CaSO4 (0.10 mol/kg) right at gypsum saturation (SI \textasciitilde{} 0). Charge balances exactly (Na + 2 Ca = Cl + 2 SO4), so pH is pinned at 7. The scan concentrates the brine (evaporation; r = fraction of water removed): gypsum scales first, at r \textasciitilde{} 0.035 (it starts saturated), halite only near r \textasciitilde{} 0.50. Note m\_CaSO4aq \textasciitilde{} 0.005: the neutral ion pair is a real fraction of the calcium -- "dissociation" is partial.
+The brine is NaCl-dominated (3 mol/kg) with CaSO4 at 0.055 mol/kg, which is just BELOW gypsum saturation: SI\_gypsum = -0.03 (gypsum dissolves to about 0.057 mol/kg in 3 mol/kg NaCl at 25 C on this set). Charge balances exactly (Na + 2 Ca = Cl + 2 SO4), so pH is pinned at 7. The scan concentrates the brine (evaporation; r = fraction of water removed) and the solids appear in order: gypsum at r = 0.036, anhydrite at 0.24, glauberite at 0.42, halite only at r = 0.50. (Until C697 this case carried 0.10 mol/kg of CaSO4 and activated the ion-pairing database's CaSO4aq beside the Pitzer coefficients, which counted the association twice and printed SI\_gypsum = -0.02 for a brine that is in fact 0.39 above saturation; the brine was lowered to 0.055 mol/kg so that the case still starts at saturation and the scan still shows the crossing.)
+
+WHICH GYPSUM CONSTANT. A solubility constant belongs to the parameter set it was fitted with. The run prints ONE row, `SI\_gypsum`, and on this model it is on log K = -4.6006, the constant fitted with these Ca-SO4 Pitzer coefficients (Appelo 2015, Table 2; the Ca-SO4 pair record names the phase in `solidPhases`), not on the -4.55 of the ion-pairing database, which is what a Davies run of the same brine would use. The run says which.
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{diag}{brine}{I}{3.26782}
-\goldrow{diag}{brine}{SI\_anhydrite}{-0.22134}
-\goldrow{diag}{brine}{SI\_gypsum}{-0.0221674}
-\goldrow{diag}{brine}{SI\_halite}{-0.910511}
-\goldrow{diag}{brine}{SI\_mirabilite}{-2.13799}
-\goldrow{diag}{brine}{SI\_thenardite}{-2.98985}
-\goldrow{diag}{brine}{aw}{0.890402}
-\goldrow{diag}{brine}{gamma\_CaSO4aq}{1}
-\goldrow{diag}{brine}{m\_CaSO4aq}{0.00466294}
+\goldrow{diag}{brine}{I}{3.2199999664}
+\goldrow{diag}{brine}{SI\_anhydrite}{-0.279626895522}
+\goldrow{diag}{brine}{SI\_gypsum}{-0.0303096656384}
+\goldrow{diag}{brine}{SI\_halite}{-0.906402025739}
+\goldrow{diag}{brine}{SI\_mirabilite}{-1.94368762326}
+\goldrow{diag}{brine}{SI\_thenardite}{-2.79977377267}
+\goldrow{diag}{brine}{aw}{0.89126861773}
 \goldrow{diag}{brine}{pH}{7}
-\goldrow{diag}{concentrate}{I\_r0}{3.26782}
-\goldrow{diag}{concentrate}{I\_rmax}{15.6285}
-\goldrow{diag}{concentrate}{SI\_anhydrite\_r0}{-0.22134}
-\goldrow{diag}{concentrate}{SI\_anhydrite\_rmax}{1.39807}
+\goldrow{diag}{concentrate}{I\_r0}{3.2199999664}
+\goldrow{diag}{concentrate}{I\_rmax}{16.0999822699}
+\goldrow{diag}{concentrate}{SI\_anhydrite\_r0}{-0.279626895522}
+\goldrow{diag}{concentrate}{SI\_anhydrite\_rmax}{2.66509041571}
+\goldrow{diag}{concentrate}{SI\_gypsum\_r0}{-0.0303096656384}
+\goldrow{diag}{concentrate}{SI\_gypsum\_rmax}{1.95154593935}
 \goldmore{26}
 \end{tutgolden}
 

@@ -42,6 +42,9 @@ License
 #include "thermo/electrolyte/SaltFromCatalogue.H"
 #include "thermo/electrolyte/SolventProperties.H"
 
+#include <chrono>
+#include <cstdio>
+#include <cstdlib>
 #include <algorithm>
 #include <cctype>
 #include <cmath>
@@ -378,6 +381,93 @@ SpeciationSolver::SpeciationSolver(const std::string& activityModel)
                                        r.species, r.masters, r.z, reactions_);
             reactions_.push_back(std::move(r));
         }
+        //  ONE ASSOCIATION, ONE HOME (C697).  A virial parameter set fitted
+        //  on complete dissociation holds a cation-anion pair's association in
+        //  its coefficients (Harvie, Moller & Weare 1984 treat CaSO4, MgSO4,
+        //  Na2SO4, K2SO4 so; their only complexes are HSO4-, MgOH+, CaCO3(aq)
+        //  and MgCO3(aq)).  The curated network also holds CaSO4(aq), NaSO4-,
+        //  ... from an ion-pairing database, and activating both counts the
+        //  association twice: gypsum on a seawater evaporation path appeared
+        //  at 0.907 of the water removed instead of 0.721.  So a complex made
+        //  of exactly the two members of a pair the set has a record for is
+        //  activated only when that record names it (`complexes ( ... );`).
+        //  A member may itself be a network species (Ca + HSO4 -> CaHSO4+ is
+        //  written on the masters Ca, H, SO4).  A model with no pair records
+        //  (Davies) answers "no record" to every question: nothing changes.
+        {
+            auto positiveSet = [](const SpeciationReaction& r,
+                                  std::set<std::string>& out)
+            {
+                for (const auto& [ion, nu] : r.masters)
+                {
+                    if (nu <= 0.0) return false;
+                    out.insert(ion);
+                }
+                return !out.empty();
+            };
+            //  The units a pair's member can be: a master, or a network
+            //  species written on positive masters only.
+            std::map<std::string, std::set<std::string>> unitOf;
+            for (const auto& r : reactions_)
+            {
+                std::set<std::string> s;
+                if (positiveSet(r, s)) unitOf[r.species] = s;
+            }
+            std::vector<SpeciationReaction> kept;
+            std::set<std::string> undeclared;
+            for (auto& r : reactions_)
+            {
+                std::set<std::string> S;
+                if (!positiveSet(r, S)) { kept.push_back(std::move(r)); continue; }
+                std::vector<std::pair<std::string, std::set<std::string>>> units;
+                for (const auto& m : S) units.push_back({m, {m}});
+                for (const auto& [name, set] : unitOf)
+                    if (name != r.species && set.size() < S.size()
+                        && std::includes(S.begin(), S.end(),
+                                         set.begin(), set.end()))
+                        units.push_back({name, set});
+                bool met = false, named = false, legacy = false;
+                std::string by;
+                for (const auto& u : units)
+                    for (const auto& v : units)
+                    {
+                        if (u.first == v.first) continue;
+                        std::set<std::string> uni = u.second;
+                        uni.insert(v.second.begin(), v.second.end());
+                        if (uni != S
+                            || uni.size() != u.second.size() + v.second.size())
+                            continue;
+                        const auto pc =
+                            activity_->pairComplexes(u.first, v.first);
+                        if (!pc.hasRecord) continue;
+                        const std::string pairName = u.first + "-" + v.first;
+                        if (!pc.declared)
+                        {
+                            legacy = true;
+                            undeclared.insert(pairName);
+                            continue;
+                        }
+                        met = true;
+                        if (by.empty()) by = pairName;
+                        if (std::find(pc.complexes.begin(), pc.complexes.end(),
+                                      r.species) != pc.complexes.end())
+                            named = true;
+                    }
+                if (met && !named && !legacy)
+                {
+                    VirialCarried vc;
+                    vc.record  = r.record;
+                    vc.species = r.species;
+                    vc.pair    = by;
+                    vc.masters.assign(S.begin(), S.end());
+                    virialCarried_.push_back(std::move(vc));
+                    continue;
+                }
+                kept.push_back(std::move(r));
+            }
+            reactions_ = std::move(kept);
+            undeclaredPairs_.assign(undeclared.begin(), undeclared.end());
+        }
         // Gas dissolution (Henry) constants for the OPEN-system option
         // (absence-tolerant -- a closed-only catalogue is complete without
         // it).  The retired sidecar's `gases` section died with it; the
@@ -566,6 +656,8 @@ SpeciationSolver::SpeciationSolver(const std::string& activityModel)
                         if (m.hasDH) m.dH = eq->lookupScalar("dH");
                         m.kt      = readKT(eq);
                         m.source  = eq->lookupWordOrDefault("source", "undeclared");
+                        m.sameSolidAs =
+                            ph->lookupWordOrDefault("sameSolidAs", "");
                         refuseUnlessChargeBalanced(
                             "speciation: mineral dissolution",
                             m.mineral, m.masters, 0.0, reactions_);
@@ -573,6 +665,51 @@ SpeciationSolver::SpeciationSolver(const std::string& activityModel)
                     }
                 }
             }
+        }
+        //  ONE SOLID, ONE CONSTANT PER RUN (C697).  A phase declaring
+        //  `sameSolidAs <solid>;` is a second solubility constant of the same
+        //  solid, valid only with the parameter set it was fitted with.  The
+        //  set says which it owns: the pair record of the phase's two ions
+        //  names it in `solidPhases ( ... );`.  Named -> the solid takes that
+        //  constant (K, dH, K(T), source); not named (Davies has no pair
+        //  records) -> the solid keeps the catalogue's.  Either way the run
+        //  prints ONE saturation index for the solid, under the solid's name.
+        for (const auto& v : minerals_)
+        {
+            if (v.sameSolidAs.empty() || v.masters.size() != 2) continue;
+            const std::string& a = v.masters[0].first;
+            const std::string& b = v.masters[1].first;
+            std::string pair;
+            for (int pass = 0; pass < 2 && pair.empty(); ++pass)
+            {
+                const auto pc = pass == 0 ? activity_->pairComplexes(a, b)
+                                          : activity_->pairComplexes(b, a);
+                if (std::find(pc.solidPhases.begin(), pc.solidPhases.end(),
+                              v.mineral) != pc.solidPhases.end())
+                    pair = pass == 0 ? a + "-" + b : b + "-" + a;
+            }
+            if (pair.empty()) continue;
+            MineralEntry* base = nullptr;
+            for (auto& m : minerals_)
+                if (m.mineral == v.sameSolidAs) { base = &m; break; }
+            if (!base)
+                throw std::runtime_error("speciation: solid phase '" + v.mineral
+                    + "' declares sameSolidAs " + v.sameSolidAs
+                    + " but no solid phase of that name is in the catalogue.");
+            if (base->masters != v.masters || base->nuWater != v.nuWater)
+                throw std::runtime_error("speciation: solid phase '" + v.mineral
+                    + "' declares sameSolidAs " + v.sameSolidAs
+                    + " but its dissolution reaction differs -- it is not"
+                      " the same solid.");
+            SetConstant sc;
+            sc.solid = base->mineral;  sc.phase = v.mineral;  sc.pair = pair;
+            sc.logK = v.logK25;        sc.logKcatalogue = base->logK25;
+            sc.masters = { a, b };
+            setConstants_.push_back(std::move(sc));
+            base->logK25 = v.logK25;   base->hasDH  = v.hasDH;
+            base->dH     = v.dH;       base->dHmark = v.dHmark;
+            base->kt     = v.kt;       base->source = v.source;
+            base->constantOf = v.mineral;
         }
         if (caseLocal && thermoAnnounce())
             std::cerr << "[overlay] minerals: case-local " << cl.string()
@@ -771,8 +908,42 @@ double SpeciationSolver::dH_T(bool hasDH, double dH_Jmol,
 
 // ---- solve -------------------------------------------------------------------
 
+// ---------------------------------------------------------------------------
+//  Work counters of solve() (C695), printed once at exit when the environment
+//  carries CHOUPO_SPEC_STATS: calls, how many were seeded, gamma passes,
+//  Newton steps, and where the wall time went (set-up of the network, the
+//  fixed point, the activity model inside it, the report tail).  Counters
+//  only: they read the clock and never touch a number of the solve.
+// ---------------------------------------------------------------------------
+namespace {
+struct SpecStats
+{
+    bool   on = std::getenv("CHOUPO_SPEC_STATS") != nullptr;
+    long   calls = 0, seeded = 0, gamma = 0, newton = 0, evals = 0;
+    double tSetup = 0, tSolve = 0, tTail = 0, tActivity = 0;
+    static double now()
+    {
+        return std::chrono::duration<double>(
+            std::chrono::steady_clock::now().time_since_epoch()).count();
+    }
+    ~SpecStats()
+    {
+        if (!on || calls == 0) return;
+        std::fprintf(stderr,
+            "[specStats] calls %ld  seeded %ld  gammaPasses %ld (%.2f/call)"
+            "  newtonSteps %ld (%.2f/call)  activityEvals %ld\n"
+            "[specStats] seconds: setup %.3f  fixedPoint %.3f  tail %.3f"
+            "  (activity model inside all three: %.3f)\n",
+            calls, seeded, gamma, double(gamma) / calls, newton,
+            double(newton) / calls, evals, tSetup, tSolve, tTail, tActivity);
+    }
+};
+SpecStats specStats;
+} // namespace
+
 SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosity) const
 {
+    const double tStat0 = specStats.on ? SpecStats::now() : 0.0;
     // Manipulator hygiene: this function prints with setprecision/fixed --
     // restore the caller's stream state on every exit path (the structured
     // JSON emitter downstream must not inherit our formatting).
@@ -1121,6 +1292,48 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
                   << " admitted record(s), the reachable curated closure is"
                      " deliberately NOT used.\n  [chemistry]   reason: "
                   << restrictionReason_ << "\n";
+    //  C697: say which reachable complexes stay off because the parameter
+    //  set already holds their association, and which pair records could not
+    //  answer the question.
+    if (verbosity >= 2 && in.announceClosure)
+    {
+        std::string off;
+        for (const auto& vc : virialCarried_)
+        {
+            bool here = true;
+            for (const auto& m : vc.masters)
+                if (m != "H" && masterIndex(m) < 0) { here = false; break; }
+            if (here)
+                off += (off.empty() ? "" : ", ") + vc.species
+                     + " (" + vc.pair + ")";
+        }
+        if (!off.empty())
+            std::cout << "  [chemistry] not activated, the association is"
+                         " in the " << activityName_ << " pair coefficients"
+                         " (the pair record names the complexes its fit"
+                         " assumed): " << off << "\n";
+        for (const auto& sc : setConstants_)
+        {
+            bool here = true;
+            for (const auto& m : sc.masters)
+                if (masterIndex(m) < 0) { here = false; break; }
+            if (!here) continue;
+            std::ostringstream os;
+            os << std::fixed << std::setprecision(4)
+               << "  [chemistry] SI_" << sc.solid << " is on the constant"
+                  " fitted with the " << activityName_ << " " << sc.pair
+               << " coefficients: log K(25 C) " << sc.logK << " (phase "
+               << sc.phase << "), not the catalogue's " << sc.logKcatalogue
+               << " (the pair record names the solid phases of its set).\n";
+            std::cout << os.str();
+        }
+        for (const auto& p : undeclaredPairs_)
+            std::cout << "  [chemistry] pair record " << p << " declares no"
+                         " `complexes ( ... );` -- the network's complexes of"
+                         " this pair stay active beside its coefficients"
+                         " (the association may be counted twice); add the"
+                         " declaration or re-import the record.\n";
+    }
     if (verbosity >= 2 && in.announceClosure && !trace.empty())
     {
         std::size_t on = 0;
@@ -1187,7 +1400,15 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
     stateIons.insert("H"); stateIons.insert("OH");
     for (const auto& a : act)
         stateIons.insert(a.isExch ? a.exchName : a.rxn->species);
-    if (activityName_ == "pitzerHMW")
+    //  ONCE per solver AND per ion set (C695): the check is a pure function of
+    //  the set (it runs at 298.15 K on the records' parameters, prints nothing
+    //  at verbosity 0), so a set that passed is remembered.  Before, every
+    //  call repeated it: two thirds of the time of a membrane march that
+    //  speciates at each node (swro01: 8.5 ms of 13 ms per call).  A fit's
+    //  trial theta / psi cannot move it: a single-salt solution has no pair of
+    //  like-sign ions for a mixing term to act on.
+    if (activityName_ == "pitzerHMW"
+        && pitzerVerified_.find(stateIons) == pitzerVerified_.end())
     {
         const double dev = PitzerHMW::verify(0, &stateIons);
         if (!(dev < 1.0e-9))
@@ -1196,6 +1417,7 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
                 " of gamma_pm and phi, "
                 + std::to_string(dev) + " > 1e-9) -- the multi-ion summation has "
                 "a bug; fix the index/sum, do not loosen the tolerance");
+        pitzerVerified_.insert(stateIons);
     }
 
     // -- OPEN-system gas pins: per listed gas, resolve the GasEntry, the pinned
@@ -1562,6 +1784,7 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
     }
 
     // -- log-space Newton inside an ionic-strength fixed point -------------------
+    const double tStat1 = specStats.on ? SpecStats::now() : 0.0;
     constexpr double ln10 = 2.302585092994046;
     std::vector<double> x(nUnk);               // x_j = ln m_j (positivity built in)
     //  THE SEED IS NUMERICS, NOT MATTER (Vítor's ruling 2, 2026-08-09).
@@ -1609,8 +1832,53 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
     for (std::size_t j = 0; j < n; ++j) I += 0.5 * mz[j] * mz[j] * mtot[j];
 
     double m_H = solveH ? 1.0e-7 : a_H;        // refreshed each gamma pass
+
+    //  THE WARM START (C695).  A caller that solves a chain of neighbouring
+    //  states (a membrane march, node after node; the trial fluxes of one
+    //  node) hands the previous answer in `in.seed`, and the iterate starts
+    //  there instead of at "every master free, neutral water, I of the
+    //  totals": the free masters' ln m, the free H+, I, a_w, and the
+    //  complexes' molalities the first activity freeze reads.  A START, as the
+    //  empty-master seed above is one: the equations, the tolerances and the
+    //  fixed point are untouched, so the answer is the same to the solver's
+    //  own tolerance (1e-9 in I, 1e-12 in a_w), not bit for bit.  Taken only
+    //  on the plain closed path (no solids, no exchanger, no atmosphere) and
+    //  only when the seed carries every master of this state; refused
+    //  otherwise, and a seeded pass that does not converge is repeated cold.
+    const std::vector<double> xCold = x;
+    const double              ICold = I, mHCold = m_H;
+    bool seeded = false;
+    if (in.seed && !doExchange && in.equilibrate.empty() && in.atmosphere.empty()
+        && std::isfinite(in.seed->I) && in.seed->I > 0.0
+        && std::isfinite(in.seed->aw) && in.seed->aw > 0.0)
+    {
+        std::vector<double> xs = x;
+        bool whole = true;
+        for (std::size_t j = 0; j < n && whole; ++j)
+        {
+            if (!(mtot[j] > 0.0)) continue;            // empty master: its own seed
+            const SpeciesRow* r = in.seed->find(mast[j]);
+            if (r && r->isMaster && std::isfinite(r->molality) && r->molality > 0.0)
+                xs[j] = std::log(r->molality);
+            else whole = false;
+        }
+        const SpeciesRow* rH = in.seed->find("H");
+        if (solveH && !(rH && std::isfinite(rH->molality) && rH->molality > 0.0))
+            whole = false;
+        if (whole)
+        {
+            x = xs;
+            if (solveH) { x[iH] = std::log(rH->molality); m_H = rH->molality; }
+            I = in.seed->I;
+            for (auto& a : act)
+                if (const SpeciesRow* r = in.seed->find(a.species()))
+                    if (!r->isMaster && std::isfinite(r->molality)) a.m = r->molality;
+            seeded = true;
+        }
+    }
     double mSpeciesSum = 0.0;
     double aw = 1.0;                            // a_w iterated with I (phi = 1)
+    if (seeded) aw = in.seed->aw;
     const int maxGamma = 60, maxNewton = 50;
 
     // ---- the aqueous activity FREEZE (one evaluate() per gamma pass) ----------
@@ -1645,7 +1913,12 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
                 st.molality.push_back(a.m);
                 st.charge.push_back(a.z());
             }
-        return activity_->evaluate(st, T);
+        if (!specStats.on) return activity_->evaluate(st, T);
+        const double t = SpecStats::now();
+        ActivityResult r = activity_->evaluate(st, T);
+        specStats.tActivity += SpecStats::now() - t;
+        ++specStats.evals;
+        return r;
     };
     // gamma of a NAMED species from a frozen result: prefer the per-ion accessor
     // (Pitzer); fall back to the charge-only one (Davies leaves gammaNamed null,
@@ -1708,9 +1981,28 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
         //  undamped.
         double Ipp     = std::numeric_limits<double>::quiet_NaN();
         double lambdaI = 1.0;
+        //  ANDERSON MIXING OF THE FREEZE STATE (C667 S0; see the tail of the
+        //  loop).  The pass is a map u -> G(u) on the state the activity
+        //  freeze reads, u = (ln m of the unknowns, n_p, the complexes'
+        //  molalities, m_H, I, a_w).  The history below is kept from the
+        //  first pass and READ only once the acceleration engages, so a
+        //  sequence that plain substitution carries to the tolerance is
+        //  untouched, bit for bit.
+        constexpr std::size_t aaDepth = 3;
+        bool   aaOn  = false;
+        double resPrev = std::numeric_limits<double>::quiet_NaN();
+        std::vector<std::vector<double>> aaG, aaR;      // G(u_k), r_k = G(u_k) - u_k
+        auto packState = [&](double Ix, double awx)
+        {
+            std::vector<double> u(xa);
+            for (const auto& a : act) u.push_back(a.m);
+            u.push_back(m_H); u.push_back(Ix); u.push_back(awx);
+            return u;
+        };
         for (int g = 0; g < maxGamma && !converged; ++g)
         {
             out.gammaIters = g + 1;
+            const std::vector<double> uIn = packState(I, aw);
             // aqueous gammas (and the phi = 1 water activity) frozen for this pass
             // -- ONE evaluate() over the whole pass composition (current xa).
             const ActivityResult ar =
@@ -2031,7 +2323,13 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
             //  is ANNOUNCED, per the no-silent-crutch doctrine, and the
             //  converged answer is the same fixed point the undamped map
             //  defines -- at convergence Inew == I and the damping is inert.
-            if (!converged && g >= 2
+            //  (This guard damps I and a_w only, which is the whole freeze
+            //  state of a charge-only model and a small part of a per-ion
+            //  one: on Pitzer the gammas follow the COMPOSITION, so the guard
+            //  is left to the charge-only models and the per-ion ones take
+            //  the Anderson mixing below.  C667 S0.)
+            const bool perIon = bool(ar.gammaNamed);
+            if (!converged && !perIon && g >= 2
                 && std::fabs(Inew - Ipp) < 0.1 * std::fabs(Inew - I))
             {
                 lambdaI = std::max(0.5 * lambdaI, 1.0 / 64.0);
@@ -2043,9 +2341,150 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
                                  " substitution engaged (lambda = "
                               << lambdaI << ")\n";
             }
-            Ipp = I;
-            I  += lambdaI * (Inew - I);
-            aw += lambdaI * (awNew - aw);
+            //  ANDERSON MIXING (C667 S0).  With a solid on its SI = 0 row the
+            //  pass map is steep: the row fixes the ion ACTIVITY product, so
+            //  the molalities answer the frozen gammas one for one, and the
+            //  map's slope is -(d ln gamma+- / d ln m) corrected by the water
+            //  term.  Measured at 25 C on Pitzer: halite -0.80 (the sequence
+            //  alternates and CONTRACTS, 6.0844 mol/kg, but needs ~100 passes
+            //  for 1e-9 and the loop has 60); bischofite about -4 (it leaves
+            //  for infinity in five passes).  Sylvite, -0.5, converged.  The
+            //  period-2 guard above sees neither: it waits for an amplitude
+            //  that no longer changes.
+            //
+            //  The remedy keeps the map and changes only the NEXT POINT at
+            //  which it is evaluated: Anderson's mixing over the last few
+            //  passes (Anderson 1965; Walker & Ni 2011), u+ = G_k - dG gamma
+            //  with gamma the least-squares solution of dR gamma = r_k.  On a
+            //  one-mode sequence depth 1 is the secant (Wegstein) step and is
+            //  exact for a linear map of any slope but 1.  It ENGAGES only
+            //  when plain substitution is measured not to reach the tolerance
+            //  in the passes left (the residual grows, or its contraction
+            //  factor projects past the pass limit), so a state that
+            //  converged before is solved as before.  EXACT: the test above is
+            //  the undamped |G(u) - u| on I and a_w, so what is accepted is a
+            //  fixed point of the unmodified map to the same tolerance; the
+            //  mixing chooses where to look, never what counts as an answer.
+            //  Announced (no silent crutch).
+            const double resNow = std::fabs(Inew - I);
+            std::vector<double> gOut = packState(Inew, awNew);
+            {
+                std::vector<double> r(gOut.size());
+                for (std::size_t i = 0; i < r.size(); ++i) r[i] = gOut[i] - uIn[i];
+                aaG.push_back(std::move(gOut)); aaR.push_back(std::move(r));
+                if (aaG.size() > aaDepth + 1)
+                { aaG.erase(aaG.begin()); aaR.erase(aaR.begin()); }
+            }
+            //  Only while the residual stands three decades above the
+            //  tolerance: a residual at round-off level has no contraction
+            //  factor to measure, and a sequence that is arriving is left to
+            //  arrive as it always did.
+            if (!converged && perIon && !aaOn && g >= 1
+                && resNow > 1.0e-6 * std::max(1.0, std::fabs(Inew))
+                && std::isfinite(resNow) && std::isfinite(resPrev) && resPrev > 0.0)
+            {
+                const double rho = resNow / resPrev;
+                const double tolI = 1.0e-12 + 1.0e-9 * std::fabs(Inew);
+                double need = 0.0;                    // passes plain substitution still needs
+                if (rho >= 1.0) need = std::numeric_limits<double>::infinity();
+                else if (rho > 0.0)
+                {
+                    //  both tests of the loop must be reached: I to 1e-9
+                    //  relative and a_w to 1e-12 (the tighter one in brine)
+                    const double resAw = std::fabs(awNew - aw);
+                    if (resNow > tolI)
+                        need = std::log(tolI / resNow) / std::log(rho);
+                    if (resAw > 1.0e-12)
+                        need = std::max(need, std::log(1.0e-12 / resAw) / std::log(rho));
+                }
+                if (need > double(maxGamma - 1 - g))
+                {
+                    aaOn = true;
+                    if (verbosity >= 2)
+                        std::cout << "    [accel] ionic-strength fixed point: plain"
+                                     " substitution " << (rho >= 1.0
+                                        ? "grows" : "contracts") << " by a factor "
+                                  << std::setprecision(3) << rho << " per pass"
+                                     " and cannot reach the tolerance in the "
+                                  << maxGamma << " passes allowed: Anderson mixing"
+                                     " (depth " << aaDepth << ") engaged.  The"
+                                     " accepted state passes the same undamped"
+                                     " test.\n";
+                }
+            }
+            resPrev = resNow;
+            bool mixed = false;
+            if (!converged && aaOn && aaG.size() >= 2)
+            {
+                //  least squares  min | r_k - dR gamma |  by the normal
+                //  equations (at most aaDepth unknowns), deepest history
+                //  first; a singular or non-finite system drops one column.
+                const std::size_t k = aaG.size() - 1, nu = aaG[k].size();
+                for (std::size_t m = k; m >= 1 && !mixed; --m)
+                {
+                    std::vector<double> A(m * m, 0.0), rhs(m, 0.0);
+                    for (std::size_t a = 0; a < m; ++a)
+                        for (std::size_t i = 0; i < nu; ++i)
+                        {
+                            const double da = aaR[k - a][i] - aaR[k - a - 1][i];
+                            rhs[a] += da * aaR[k][i];
+                            for (std::size_t b = 0; b < m; ++b)
+                                A[a * m + b] += da * (aaR[k - b][i] - aaR[k - b - 1][i]);
+                        }
+                    std::vector<double> gam(rhs);
+                    bool ok = true;
+                    for (std::size_t c = 0; c < m && ok; ++c)      // Gauss, partial pivot
+                    {
+                        std::size_t piv = c;
+                        for (std::size_t q = c + 1; q < m; ++q)
+                            if (std::fabs(A[q * m + c]) > std::fabs(A[piv * m + c])) piv = q;
+                        if (!(std::fabs(A[piv * m + c]) > 1.0e-14 * std::fabs(A[0]))) { ok = false; break; }
+                        if (piv != c)
+                        {
+                            for (std::size_t q = 0; q < m; ++q) std::swap(A[c * m + q], A[piv * m + q]);
+                            std::swap(gam[c], gam[piv]);
+                        }
+                        for (std::size_t q = c + 1; q < m; ++q)
+                        {
+                            const double f = A[q * m + c] / A[c * m + c];
+                            for (std::size_t w = c; w < m; ++w) A[q * m + w] -= f * A[c * m + w];
+                            gam[q] -= f * gam[c];
+                        }
+                    }
+                    for (std::size_t c = m; ok && c-- > 0; )
+                    {
+                        for (std::size_t w = c + 1; w < m; ++w) gam[c] -= A[c * m + w] * gam[w];
+                        gam[c] /= A[c * m + c];
+                    }
+                    if (!ok) continue;
+                    std::vector<double> un(aaG[k]);
+                    for (std::size_t a = 0; a < m; ++a)
+                        for (std::size_t i = 0; i < nu; ++i)
+                            un[i] -= gam[a] * (aaG[k - a][i] - aaG[k - a - 1][i]);
+                    //  the mixed point must be a state: finite, I > 0,
+                    //  0 < a_w <= 1, m_H > 0.  A complex whose molality the
+                    //  linear mixing takes below zero (a trace species beside
+                    //  molal ones) keeps the value the pass just computed.
+                    bool sane = un[nu - 2] > 0.0 && un[nu - 1] > 0.0
+                             && un[nu - 1] <= 1.0 && un[nu - 3] > 0.0;
+                    for (std::size_t i = 0; i < nu && sane; ++i)
+                        if (!std::isfinite(un[i])) sane = false;
+                    if (!sane) continue;
+                    for (std::size_t i = 0; i < act.size(); ++i)
+                        if (un[nA + i] < 0.0) un[nA + i] = aaG[k][nA + i];
+                    for (std::size_t i = 0; i < nA; ++i) xa[i] = un[i];
+                    for (std::size_t i = 0; i < act.size(); ++i) act[i].m = un[nA + i];
+                    m_H = solveH ? std::exp(xa[iH]) : un[nu - 3];
+                    Ipp = I; I = un[nu - 2]; aw = un[nu - 1];
+                    mixed = true;
+                }
+            }
+            if (!mixed)
+            {
+                Ipp = I;
+                I  += lambdaI * (Inew - I);
+                aw += lambdaI * (awNew - aw);
+            }
         }
         // write the iterate back to the shared state
         for (std::size_t j = 0; j < nUnk; ++j) x[j] = xa[j];
@@ -2066,7 +2505,24 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
     //  numerics had struggled.  They did not: there is nothing to solve, and
     //  saying so is the honest diagnosis.  This does NOT invent a solvent
     //  floor: no seed, no material, nothing added to any balance.
-    if (!solvePass({}))
+    bool freeWaterOk = false;
+    if (seeded)
+    {
+        try { freeWaterOk = solvePass({}); }
+        catch (const std::exception&) { freeWaterOk = false; }
+        if (!freeWaterOk || !std::isfinite(I))
+        {
+            //  the seed led nowhere: start again as an unseeded call does
+            x = xCold; I = ICold; m_H = mHCold; aw = 1.0; mSpeciesSum = 0.0;
+            for (auto& a : act) { a.m = 0.0; a.gamma = 1.0; }
+            out.newtonIters = 0;
+            seeded = false;
+            freeWaterOk = solvePass({});
+        }
+    }
+    else freeWaterOk = solvePass({});
+    const double tStat2 = specStats.on ? SpecStats::now() : 0.0;
+    if (!freeWaterOk)
     {
         if (!std::isfinite(I))
             throw std::runtime_error("speciation: this stream has no aqueous "
@@ -2162,6 +2618,25 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
         std::vector<int> active;                       // indices into `allowed`
         auto isActive = [&](int ai){ for (int a : active) if (a == ai) return true; return false; };
         std::vector<std::string> history;
+        std::vector<std::string> swapsDone;            // "in>out" hydrate swaps of this solve
+        //  The active solid, if any, that is the SAME anhydrous compound as
+        //  candidate `ai` with a different number of waters: equal resolved
+        //  sinks on every master and on H+, unequal nuWater.
+        auto hydrateSiblingActive = [&](int ai) -> int
+        {
+            const Allowed& c = allowed[std::size_t(ai)];
+            for (int a : active)
+            {
+                const Allowed& o = allowed[std::size_t(a)];
+                if (o.min->nuWater == c.min->nuWater) continue;
+                if (std::fabs(o.nuH - c.nuH) > 1.0e-12) continue;
+                bool same = o.nuPj.size() == c.nuPj.size();
+                for (std::size_t j = 0; same && j < c.nuPj.size(); ++j)
+                    same = std::fabs(o.nuPj[j] - c.nuPj[j]) <= 1.0e-12;
+                if (same) return a;
+            }
+            return -1;
+        };
         const int maxChanges = 2 * int(allowed.size()) + 5;
         int changes = 0, passNo = 0;
         for (;; )
@@ -2198,6 +2673,57 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
             }
             if (admit >= 0)
             {
+                //  HYDRATE SWAP (C697).  The candidate and an active solid
+                //  that release the same masters and differ only in water of
+                //  crystallisation cannot both sit on SI = 0: their two rows
+                //  differ by (nuW_a - nuW_b) ln a_w alone, and a_w is frozen
+                //  inside a Newton pass, so the matrix would be singular
+                //  (phase rule: the pair coexists only at ONE water activity,
+                //  a_w,tr).  The admission is therefore a replacement: the
+                //  candidate takes the sibling's place and its amount.  The
+                //  candidate is supersaturated beside a sibling at SI = 0
+                //  exactly when a_w is on its side of a_w,tr, so the sign of
+                //  its SI IS the stability test and no tolerance is involved.
+                const int sib = hydrateSiblingActive(admit);
+                if (sib >= 0)
+                {
+                    const Allowed& in_  = allowed[std::size_t(admit)];
+                    const Allowed& out_ = allowed[std::size_t(sib)];
+                    const double awTr = std::pow(10.0,
+                        (in_.logK - out_.logK)
+                        / (in_.min->nuWater - out_.min->nuWater));
+                    const std::string key = in_.min->mineral + ">" + out_.min->mineral;
+                    //  A pair already swapped the other way in this solve is
+                    //  AT the transition (the swap itself moved a_w across
+                    //  it): keep the solid in place, say so, stop.
+                    if (std::find(swapsDone.begin(), swapsDone.end(),
+                            out_.min->mineral + ">" + in_.min->mineral) != swapsDone.end())
+                    {
+                        std::ostringstream os;
+                        os << out_.min->mineral << " and " << in_.min->mineral
+                           << " coexist at a_w = " << std::fixed << std::setprecision(4)
+                           << aw << " (transition " << awTr << "); "
+                           << out_.min->mineral << " carries the solid, SI "
+                           << in_.min->mineral << " = " << std::scientific
+                           << std::setprecision(2) << mostSI;
+                        out.hydrateSwaps.push_back(os.str());
+                        if (verbosity >= 2) std::cout << "  [solids] " << os.str() << "\n";
+                        break;
+                    }
+                    swapsDone.push_back(key);
+                    {
+                        std::ostringstream os;
+                        os << in_.min->mineral << " replaces " << out_.min->mineral
+                           << " at a_w = " << std::fixed << std::setprecision(4) << aw
+                           << " (transition " << awTr << ")";
+                        out.hydrateSwaps.push_back(os.str());
+                        if (verbosity >= 2) std::cout << "  [solids] " << os.str() << "\n";
+                    }
+                    npVal[std::size_t(admit)] = npVal[std::size_t(sib)];
+                    npVal[std::size_t(sib)]   = 0.0;
+                    active.erase(std::remove(active.begin(), active.end(), sib), active.end());
+                    history.push_back("swap-out:" + out_.min->mineral);
+                }
                 active.push_back(admit);
                 if (++changes > maxChanges)
                     throw std::runtime_error("equilibrate: active set did not settle in "
@@ -2218,6 +2744,19 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
             break;   // (4) complementarity holds for all allowed
         }
         out.activeSetPasses = passNo;
+        for (std::size_t a = 0; a < allowed.size(); ++a)
+            for (std::size_t b = 0; b < allowed.size(); ++b)
+            {
+                const Allowed& A = allowed[a]; const Allowed& B = allowed[b];
+                if (!(A.min->nuWater > B.min->nuWater)) continue;
+                if (std::fabs(A.nuH - B.nuH) > 1.0e-12 || A.nuPj.size() != B.nuPj.size()) continue;
+                bool same = true;
+                for (std::size_t j = 0; same && j < A.nuPj.size(); ++j)
+                    same = std::fabs(A.nuPj[j] - B.nuPj[j]) <= 1.0e-12;
+                if (!same) continue;
+                out.hydratePairs.push_back({A.min->mineral, B.min->mineral,
+                    std::pow(10.0, (A.logK - B.logK) / (A.min->nuWater - B.min->nuWater))});
+            }
         // record precipitated amounts + post-equilibration dissolved totals
         for (std::size_t a = 0; a < allowed.size(); ++a)
             out.precipitated[allowed[a].min->mineral] =
@@ -2385,6 +2924,7 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
     // -- saturation indices: every mineral whose ions are all in the table ------
     for (const auto& m : minerals_)
     {
+        if (!m.sameSolidAs.empty()) continue;   // a constant, not a solid
         double logIAP = m.nuWater * std::log10(out.aw);
         bool ok = true;
         for (const auto& [ion, nu] : m.masters)
@@ -2599,6 +3139,16 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
                 std::cout << "  [advisory] " << msg << "\n";
         }
     }
+    if (specStats.on)
+    {
+        ++specStats.calls;
+        if (seeded) ++specStats.seeded;
+        specStats.gamma  += out.gammaIters;
+        specStats.newton += out.newtonIters;
+        specStats.tSetup += tStat1 - tStat0;
+        specStats.tSolve += tStat2 - tStat1;
+        specStats.tTail  += SpecStats::now() - tStat2;
+    }
     return out;
 }
 
@@ -2655,6 +3205,18 @@ void SpeciationSolver::applyNetworkScope(const DictPtr& speciationBlock)
                 found = true;
                 break;
             }
+        if (!found)
+            for (const auto& vc : virialCarried_)
+                if (vc.record == name)
+                    throw std::runtime_error("speciation: networkScope"
+                        " restricted admits '" + name + "' but the "
+                        + activityName_ + " parameter set carries that"
+                        " association in the coefficients of its " + vc.pair
+                        + " pair record, which does not name " + vc.species
+                        + " among the complexes it was fitted with.  Admitting"
+                        " it would count the association twice -- drop it"
+                        " from `network ( ... )`, or use a pair record whose"
+                        " `complexes ( ... );` names it.");
         if (!found)
         {
             std::string have;

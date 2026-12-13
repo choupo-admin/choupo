@@ -441,7 +441,24 @@ WallSolution wallWithPermeateRatio(const PolarisationPolicy&       policy,
         WallSolution wp;
         for (std::size_t c = 0; c < n; ++c)
         {
-            const scalar h = 1e-7 * cScale + 1e-6 * std::abs(c_p[c]);
+            //  The step is scaled by the LARGEST bulk concentration, so on a
+            //  trace ion it can exceed the ion's whole feasible range: the
+            //  interface balance has a positive wall only while
+            //  J_v c_p < k* C_b, and a perturbed c_p beyond that is refused
+            //  by `wallConcentrations` as if it were an answer (C697,
+            //  measured on Campo de Dalias' second pass during a recycle
+            //  iterate: Ba at C_b = 4.25e-9 kmol/m3 beside Cl at 0.054,
+            //  h = 5.42e-9 against a converging c_p = 1.13e-10, the refusal
+            //  printed J_v (c_p + h) = 5.44e-14 against k* C_b = 5.42e-14).
+            //  A derivative's probe must stay inside the domain: where the
+            //  default step takes more than half of the ion's headroom
+            //  k* C_b / J_v - c_p, it is one hundredth of that headroom.
+            scalar h = 1e-7 * cScale + 1e-6 * std::abs(c_p[c]);
+            if (J_v > 0.0)
+            {
+                const scalar headroom = k[c] * w.Xi[c] * c_b[c] / J_v - c_p[c];
+                if (headroom > 0.0 && h > 0.5 * headroom) h = 1e-2 * headroom;
+            }
             cpTry = c_p; cpTry[c] += h;
             if (!residual(cpTry, Fp, wp))
             {

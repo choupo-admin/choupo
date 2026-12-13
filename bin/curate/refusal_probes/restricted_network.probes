@@ -51,8 +51,11 @@ probe      REFUSAL-4 (full scope beside a list: two authorities)
   match    authorities
 
 probe      REFUSAL-5 (admitted but unreachable from this feed)
-  copy     constant/chemistry/CaSO4aq-formation.dat	data/standards/chemistry/CaSO4aq-formation.dat
-  edit     system/propsDict	network      ( water-dissociation );	network      ( water-dissociation CaSO4aq-formation );
+#  BaOH-formation, not CaSO4aq (C697, 2026-12-13): on pitzerHMW the Ca-SO4 pair
+#  record holds CaSO4aq's association, so admitting it is refused EARLIER and by
+#  another name; barium is absent from this feed, so BaOH+ is the unreachable one.
+  copy     constant/chemistry/BaOH-formation.dat	data/standards/chemistry/BaOH-formation.dat
+  edit     system/propsDict	network      ( water-dissociation );	network      ( water-dissociation BaOH-formation );
   match    unreachable from this feed
 
 control    NEGATIVE (a full-scope case stays silent)

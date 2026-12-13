@@ -1,0 +1,85 @@
+// [imported] origin "data/standards/components/CaSO4.dat" (Choupo-2608 release) -- owned + sha256-verified by constant/propertyManifest
+/*--------------------------------*- Choupo -*-----------------------*\
+  Component: Calcium sulfate (CaSO4), ANHYDRITE.  CAS 7778-18-9.
+
+  A NON-VOLATILE crystalline mineral salt: never enters the vapour (K = 0).
+  THE canonical scaling species in membrane (NF/RO) and evaporator cases, the
+  precipitate of sulfuric-acid neutralisation with lime, and a gypsum / FGD
+  product.  Carries the solid-phase formation datum and a real solid heat
+  capacity.
+
+  This entry is the ANHYDRITE (anhydrous CaSO4) polymorph.  The dihydrate
+  GYPSUM (CaSO4.2H2O) and hemihydrate (plaster) are DISTINCT phases with their
+  own Hf -- add them as separate files when a hydrate yield is claimed.
+
+  PRIMARY: Wagman et al., NBS Tables of Chemical Thermodynamic Properties,
+  J. Phys. Chem. Ref. Data 11, Suppl. 2 (1982) -- PUBLIC DOMAIN.
+\*---------------------------------------------------------------------------*/
+
+name        CaSO4;
+formula     CaSO4;
+CAS         7778-18-9;
+
+MW          136.141;           // kg/kmol  (anhydrite)
+
+role        nonvolatile;       // never goes to the vapour (K = 0)
+
+solid
+{
+    rho_p   2960.0;            // anhydrite particle density [kg/m^3]
+}
+
+standardThermochemistry
+{
+    dHf_298   -1434110;        // J/mol  anhydrite [Wagman et al. NBS Tables 1982]
+    s_298     106.7;           // J/(mol*K) [Wagman 1982]
+    referenceState     pureSolid;
+}
+
+solidHeatCapacity
+{
+    model         polynomial;          // Cp = a0  [J/(mol*K)], constant
+    coefficients  ( 99.66 );           // Cp(298) [Wagman et al. NBS Tables 1982]
+    Trange        ( 298  600 );        // constant-Cp validity flag (near ambient)
+}
+
+// liquid/dissolved Cp -- the solid Cp as a FLAGGED proxy, so the slurried/
+// dissolved solid carries sensible heat in an aqueous process stream.
+liquidHeatCapacity
+{
+    model         polynomial;          // Cp = a0  [J/(mol*K)], constant
+    coefficients  ( 99.66 );           // Cp(298) [Wagman et al. NBS Tables 1982]
+    Trange        ( 298  600 );        // constant-Cp validity flag (near ambient)
+}
+
+provenance
+{
+    standardThermochemistry { origin literature; method "Wagman et al. NBS Tables 1982 (anhydrite)"; }
+    solidHeatCapacity { origin literature; method "Wagman et al. NBS Tables 1982 (Cp298, carried constant)"; }
+    rho_p { origin literature; method "anhydrite mineralogical density ~2.96 g/cm3"; }
+}
+
+// Solid phase(s) of this component (roadmap Phase D fold-in):
+solidPhases
+{
+    //  Anhydrite on the Appelo (2015) Pitzer set: the SAME paper's Table 2 row
+    //  (log K = A0 + A1 T + A2/T, A0 5.009, A1 -2.21e-2, A2 -796.4; fitted to
+    //  Block & Waters 1968, Blount & Dickson 1969, Freyer & Voigt 2004) gives
+    //  log K25 = -4.2513, dH = -22.36 kJ/mol, beside the gypsum row
+    //  (gypsumAppelo2015, -4.6006).  Listed in pairs/Ca-SO4.dat solidPhases, so
+    //  on pitzerHMW with those coefficients SI_anhydrite is judged on it.  The
+    //  Harvie-Moller-Weare 1984 set (Table 4: anhydrite -533.73, gypsum -725.56,
+    //  Ca -223.30, SO4 -300.386, H2O -95.6635, in RT) gives log K -4.362, a
+    //  different pair of constants; the two sets are not mixed.
+    anhydriteAppelo2015
+    {
+        sameSolidAs anhydrite;
+        dissolutionReaction { masters ( { ion Ca; nu 1; } { ion SO4; nu 1; } ); }
+        equilibrium { logK25 -4.2513; dH -22364; analytic ( 5.009 -0.0221 -796.4 ); validC ( 30 160 ); source "Appelo, Appl. Geochem. 55 (2015) 62-71, Table 2 (anhydrite row; fitted 30-160 C)"; }
+    }
+    anhydrite
+    {
+        dissolutionReaction { masters ( { ion Ca; nu 1; } { ion SO4; nu 1; } ); }
+        equilibrium { logK25 -4.25; dH -22400; analytic ( 5.725 -0.02478 -790.4 ); validC ( 50 160 ); source "USGS PHREEQC phreeqc.dat (public domain); lit: 50 - 160oC, 1 - 1e3 atm, anhydrite dissolution, Blount and Dickson, 1973, Am. Mineral. 58, 323"; }
+    }
+}

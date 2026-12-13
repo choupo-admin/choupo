@@ -144,6 +144,7 @@ Description
 #include <array>
 #include <map>
 #include <memory>
+#include <set>
 #include <string>
 #include <vector>
 
@@ -231,6 +232,14 @@ struct MineralEntry
     DatumMark   dHmark;                               // its provenance (ES-01)
     KTcorrection kt;                                  // analytic K(T) (optional)
     std::string source;
+    //  ONE SOLID, ONE SATURATION INDEX (C697).  A phase that declares
+    //  `sameSolidAs gypsum;` is another solubility constant of the SAME solid,
+    //  fitted with a named parameter set.  It is never a row of its own: when
+    //  the activity model's pair record names it (`solidPhases ( ... );`) its
+    //  constant becomes the constant of the solid it names, and `constantOf`
+    //  on that solid's entry records whose constant is in use.
+    std::string sameSolidAs;
+    std::string constantOf;
 };
 
 //  The resolved TRANSFER STOICHIOMETRY of one mineral (migration S2a, ruled
@@ -288,6 +297,8 @@ struct ExchangeSpec
 };
 
 // ---- problem / result -------------------------------------------------------
+
+struct SpeciationResult;
 
 struct SpeciationInput
 {
@@ -348,6 +359,16 @@ struct SpeciationInput
     // !exchange.empty().  The result is the LIMITING (fully-equilibrated)
     // effluent, NOT a bed in service (see the honesty banner in Exchange.cpp).
     ExchangeSpec exchange;
+
+    //  WARM START (C695): a previous answer of a NEIGHBOURING state (the last
+    //  node of a march, the last trial at the same node), or null.  The
+    //  iterate starts from its free molalities, I and a_w instead of from the
+    //  totals; equations and tolerances are the same, so the answer agrees
+    //  with the unseeded one to the solver's tolerance, not bit for bit.
+    //  Null (the default) = the unseeded path, byte-identical.  Not owned;
+    //  must outlive the call.  Ignored with solids, an exchanger or an
+    //  atmosphere, and when it does not carry every master of this state.
+    const SpeciationResult* seed = nullptr;
 };
 
 struct SpeciesRow
@@ -428,6 +449,16 @@ struct SpeciationResult
     //  report-only, in request order; empty unless asked for.
     std::vector<MineralSinks>     sinks;
     int                           activeSetPasses = 0;  // admit/evict outer iterations
+    //  Hydrate swaps of this solve (C697), one sentence each: "anhydrite
+    //  replaces gypsum at a_w = 0.7741 (transition 0.7755)".  Two solids of
+    //  the same anhydrous compound never hold SI = 0 together.
+    std::vector<std::string>      hydrateSwaps;
+    //  Every pair of ALLOWED solids that are one anhydrous compound with
+    //  two water contents, and the water activity at which they coexist:
+    //  log10 a_w,tr = (logK_a - logK_b) / (nuW_a - nuW_b), at the run T.
+    //  `a` is the more hydrated one (stable above a_w,tr).
+    struct HydratePair { std::string a, b; double awTransition = 0.0; };
+    std::vector<HydratePair>      hydratePairs;
     std::map<std::string, double> totalsBefore;  // master -> dissolved total BEFORE (mol/kg)
     std::map<std::string, double> totalsAfter;   // master -> dissolved total AFTER  (mol/kg)
     double                        pHbefore = 7.0; // free-water pH (no solids)
@@ -564,9 +595,33 @@ private:
     std::vector<SpeciationReaction> reactions_;
     std::vector<MineralEntry>       minerals_;
     std::vector<GasEntry>           gases_;     // optional `gases` section
+    //  C697: network records NOT activated because the activity model's
+    //  parameter set carries that association in its virial coefficients
+    //  (record stem, species, masters, the pair record that says so).
+    struct VirialCarried
+    {
+        std::string record, species, pair;
+        std::vector<std::string> masters;
+    };
+    std::vector<VirialCarried>      virialCarried_;
+    //  Pair records with no `complexes` declaration that a network complex
+    //  meets (legacy copies): left active, announced.
+    std::vector<std::string>        undeclaredPairs_;
+    //  Solids judged on the constant of the parameter set in use (solid,
+    //  the phase whose constant it is, log K at 25 C, the catalogue's own
+    //  log K it replaces, the pair record that names it, masters).
+    struct SetConstant
+    {
+        std::string solid, phase, pair;
+        double logK = 0.0, logKcatalogue = 0.0;
+        std::vector<std::string> masters;
+    };
+    std::vector<SetConstant>        setConstants_;
     bool                            restricted_ = false;   // D-R1 declared scope
     std::string                     restrictionReason_;    // the declared why
     mutable std::map<std::string, double> masterCharge_;  // ions.dat cache (lazy)
+    //  ion sets whose PitzerHMW single-salt self-check already passed (C695)
+    mutable std::set<std::set<std::string>> pitzerVerified_;
     std::shared_ptr<AqueousActivity> activity_;  // per-ion aqueous gamma model
     std::string                     activityName_;  // its registered name (announce)
 };

@@ -121,10 +121,23 @@ def main() -> int:
                                 " constant/chemistry/")
         m = re.search(r"closure over the curated network: (\d+) equilibria"
                       r" activated, (\d+) unreachable", out)
-        if not m or (m.group(1), m.group(2)) != ("9", "1"):
-            failures.append("POSITIVE: the closure is not the 9-activated /"
-                            " 1-unreachable network the sidecar produced --"
-                            f" got {m.groups() if m else 'no match'}")
+        #  C697 (2026-12-13): on the pitzerHMW operation the network is 5
+        #  activated -- the four pairs whose association the Pitzer set's
+        #  coefficients already hold (CaHSO4, CaSO4aq, HClaq, KSO4) are left
+        #  out and named; the Davies operation of the same case still
+        #  activates the sidecar's 9.
+        counts = re.findall(r"closure over the curated network: (\d+) equilibria"
+                            r" activated, (\d+) unreachable", out)
+        omitted = re.search(r"not activated, the association is in the pitzerHMW"
+                            r" pair coefficients[^:]*: ([^\n]+)", out)
+        if not m or (m.group(1), m.group(2)) != ("5", "1") \
+                or ("9", "1") not in counts or not omitted \
+                or not all(k in omitted.group(1) for k in ("CaHSO4", "CaSO4aq", "HClaq", "KSO4")):
+            failures.append("POSITIVE: the closure is not the network the sidecar"
+                            " produced (5 activated on pitzerHMW with CaHSO4,"
+                            " CaSO4aq, HClaq, KSO4 named as held by the pair"
+                            " coefficients; 9 on Davies; 1 unreachable) -- got"
+                            f" {counts}")
 
     # ---- CONVERTED SURVIVOR: the restriction now lives in the declaration --
     #      (D-R1, approved 2026-08-02; the deep checks are
@@ -169,7 +182,8 @@ def main() -> int:
           " retired: every leg refuses by name with its canonical remedy"
           " (species -> constant/species/, reactions -> constant/chemistry/,"
           " restriction -> networkScope restricted), the tartrate case builds"
-          " its 9-activated network canonically, and the converted seawater"
+          " its network canonically (9 activated on Davies, 5 on pitzerHMW with the"
+          " pair-held complexes named), and the converted seawater"
           " case ships no sidecar")
     return 0
 

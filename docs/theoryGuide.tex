@@ -10657,6 +10657,89 @@ $a_w=0.981$ against the measured $0.980$--$0.981$.  Before this, Choupo
 of the Davies model only, never a silent default under Pitzer.
 \end{keyidea}
 
+\subsection{Which complexes a parameter set carries}\label{sec:pitzer-set-complexes}
+
+A strong attraction between two ions can be written in two ways, and a model
+must choose one.  The ion-pairing way adds a species, $\text{CaSO}_4(\text{aq})$
+with a formation constant, and gives the free ions a simple activity
+coefficient.  The virial way keeps the salt fully dissociated and lets the
+second virial coefficient take the attraction: for a 2--2 sulfate that is the
+large negative $\beta^{(2)}$ inside the $B_{ca}$ of Eq.~\eqref{eq:hmw-cation}.  Harvie, M\o ller and
+Weare~\cite{HMW1984} chose the virial way for every pair of their system
+except where the data refused it: their only complexes are
+$\text{HSO}_4^-$, $\text{MgOH}^+$, $\text{CaCO}_3(\text{aq})$ and
+$\text{MgCO}_3(\text{aq})$ (their Table~4); they tested
+$\text{CaHCO}_3^+$ and $\text{CaOH}^+$ and left both out.  Their coefficients
+for Ca--SO$_4$, Mg--SO$_4$, Na--SO$_4$ and K--SO$_4$ are therefore the
+coefficients of a model \emph{without} those ion pairs, and using them beside
+the ion pairs counts the same attraction twice.
+
+The speciation network of Section~\ref{ch:speciation} comes from an
+ion-pairing database and holds those pairs.  So each Pitzer pair record
+declares the complexes its fit assumed,
+\begin{verbatim}
+    pair { cation Ca; anion SO4; }    complexes ( );          // none
+    pair { cation H;  anion SO4; }    complexes ( HSO4 );
+    pair { cation Ba; anion SO4; }    complexes ( BaSO4aq );
+\end{verbatim}
+and on \texttt{pitzerHMW} a complex made of exactly the two members of a pair
+that has a record is activated only if that record names it.  A member may be
+a species of the network ($\text{Ca}^{2+}+\text{HSO}_4^-$ makes
+$\text{CaHSO}_4^+$).  The run prints the complexes left out and the pair
+record that decided it.  A complex of two ions with no pair record
+($\text{MgOH}^+$, $\text{CaCO}_3(\text{aq})$, a metal with an organic ligand)
+is not touched, and neither is the Davies model, which has no pair records
+and needs every ion pair of the network.  A pair record written before the
+key existed is left as it was, and the run says so.
+
+Barium is the one sulfate that keeps its ion pair.  Monnin's model for
+barite (Chem.\ Geol.\ 153 (1999) 187--209) sets the Ba--SO$_4$ coefficients
+to zero and puts all of the association in $\text{BaSO}_4(\text{aq})$
+(his Eq.~15); the barite constant of that paper is fitted with it, so the
+record names the pair.  For strontium the same paper carries neither
+coefficients nor a pair and recommends no value of the constant; the
+catalogue's Sr--SO$_4$ coefficients are the Ca--SO$_4$ ones of a complete
+dissociation model, so $\text{SrSO}_4(\text{aq})$ is not activated.
+
+\paragraph{One solid, one saturation index.}  A solubility constant is fitted
+with a set of activity coefficients and is valid only with them, so the
+catalogue can hold two constants of one solid: gypsum at $\log K=-4.55$ from
+an ion-pairing database and at $-4.6006$ from Appelo's Pitzer fit; barite at
+$-9.88$ and at Monnin's $-10.005$.  A run must not print both.  The second
+constant is a solid phase that declares which solid it is, and the pair
+record of the set names the phases fitted with it:
+\begin{verbatim}
+    gypsumAppelo2015 { sameSolidAs gypsum; ... }      // components/gypsum.dat
+    pair { cation Ca; anion SO4; }  solidPhases ( gypsumAppelo2015 );
+    pair { cation Ba; anion SO4; }  solidPhases ( bariteMonnin1999 );
+\end{verbatim}
+On \texttt{pitzerHMW} the solid takes the named constant (its $K$, its
+$\Delta H$ and its $K(T)$); on Davies, which has no pair records, it keeps the
+catalogue's.  Either way the run prints one row, \texttt{SI\_gypsum} or
+\texttt{SI\_barite}, and one line saying which constant it is on.  A phase
+that declares \texttt{sameSolidAs} is never a row of its own.
+
+What it is worth, on gypsum at 25\,\textdegree C (\texttt{pitzerHMW},
+mol of CaSO$_4$ per kg of water):
+\begin{center}
+\begin{tabular}{lccccccc}
+\toprule
+NaCl, mol/kg & 0 & 0.5 & 1 & 2 & 3 & 4 & 6\\
+\midrule
+pair and coefficients together & 0.0204 & 0.0520 & 0.0701 & 0.0921 & 0.1029 & 0.1074 & 0.1084\\
+coefficients alone             & 0.0165 & 0.0381 & 0.0483 & 0.0585 & 0.0609 & 0.0589 & 0.0495\\
+\bottomrule
+\end{tabular}
+\end{center}
+The measured solubility in pure water is about $0.015$\,mol/kg and the
+measured curve in NaCl passes through a maximum near 3\,mol/kg and falls
+again (the points plotted in Figs.~A9 and A10 of Appelo, Appl.\ Geochem.\ 55
+(2015) 62--71, the source of the Ca--SO$_4$ coefficients); with the pair
+counted twice the curve never turns.  The $8\,\%$ left in pure water has a
+known cause that is not yet removed: the catalogue's gypsum constant
+($\log K=-4.55$) belongs to the ion-pairing database, while the constant
+fitted together with these coefficients is $-4.60$ (Table~2 of the same paper).
+
 \subsection{Borate in the HMW model: Felmy and Weare (1986)}\label{sec:hmw-borate}
 
 Boron is the reason a seawater desalination plant has a pH problem: boric
@@ -12658,6 +12741,44 @@ solve (admit the most-supersaturated phase, drive its $\mathrm{SI}$ to
 zero, evict any phase whose precipitated amount goes negative) layered on
 top of exactly the Newton above.  Saturation indices are the bridge from
 the chemistry of this section to the membrane and crystalliser chapters.
+
+\paragraph{Two hydrates of one compound: a swap, never two rows.}\label{sec:hydrate-swap}
+Two admitted solids that release the same ions in the same proportions and
+differ only in water of crystallisation (gypsum and anhydrite; epsomite,
+hexahydrite and kieserite; mirabilite and thenardite) are one compound with
+two water contents.  Their saturation indices differ by a function of the
+water activity alone,
+\begin{equation}
+   \mathrm{SI}_a-\mathrm{SI}_b \;=\; (\nu_{w,a}-\nu_{w,b})\log_{10}a_w
+      \;-\;\bigl(\log_{10}K_a-\log_{10}K_b\bigr),
+   \qquad
+   \log_{10}a_{w,\mathrm{tr}} \;=\;
+      \frac{\log_{10}K_a-\log_{10}K_b}{\nu_{w,a}-\nu_{w,b}},
+   \label{eq:hydrate-transition}
+\end{equation}
+so both can sit at $\mathrm{SI}=0$ only at the single water activity
+$a_{w,\mathrm{tr}}$: the phase rule's invariant point of that pair.  Above it
+the more hydrated solid is the less soluble and is the stable one, below it
+the less hydrated.  Two $\mathrm{SI}=0$ rows for such a pair would be the
+same row twice inside a Newton pass (the water activity is frozen there) and
+the matrix would be singular.  The active set therefore never holds both:
+when the most supersaturated candidate has a sibling already present, it
+\emph{replaces} it, taking its amount as the starting value.  No tolerance
+decides: beside a sibling at $\mathrm{SI}=0$ the candidate's index is
+positive exactly when $a_w$ is on its side of $a_{w,\mathrm{tr}}$.  The
+replacement is printed with both numbers (\code{[solids] anhydrite replaces
+gypsum at a\_w = ... (transition ...)}), inside one solve and between two
+points of a \code{scalingScan}.  If the replacement itself carries $a_w$ back
+across the transition, the solve stops with the solid in place and says that
+the two coexist.  Validity: $a_{w,\mathrm{tr}}$ is only as good as the two
+constants, which should come from one parameter set; water of
+crystallisation is not taken from the solvent, so the range of water removed
+over which a real brine holds both solids at $a_{w,\mathrm{tr}}$ collapses
+here to one point.  Implemented in
+\file{src/thermo/electrolyte/SpeciationSolver.cpp}; worked in
+\file{tutorials/props/electrolyte/evaporite01\_major\_salts}, where the two
+records give $a_{w,\mathrm{tr}}=10^{(-4.6006+4.25)/2}=0.668$ at
+25\,\textdegree C.
 
 \paragraph{Power and limit.}  The power: from seven total
 concentrations and a temperature the model recovers the entire
@@ -32560,7 +32681,8 @@ The saturation index is $\mathrm{SI}=\log_{10}(a_{\mathrm{Ba}^{2+}}a_{\mathrm{SO
 \begin{equation}
  \ln K_{sp}=275.053-43.014\ln T-\frac{15806.30}{T},\qquad \log_{10}K_{sp}(298.15)=-10.005,
 \end{equation}
-carried as the solid phase \texttt{bariteMonnin1999}.  It is valid \emph{only} with the activity
+carried as the solid phase \texttt{bariteMonnin1999}, which the Ba--SO$_4$ pair record names, so on
+\texttt{pitzerHMW} it is the constant of \texttt{SI\_barite} (Section~\ref{sec:pitzer-set-complexes}).  It is valid \emph{only} with the activity
 coefficients it was derived with (Monnin 1988, Chem.\ Geol.\ 71, p.~290): no Ba--SO$_4$ virial
 coefficient ($\beta^{(0)}=\beta^{(1)}=\beta^{(2)}=C^\phi=0$, \texttt{Ba-SO4.dat}), the neutral ion pair
 $\mathrm{Ba^{2+}+SO_4^{2-}\rightleftharpoons BaSO_4^0}$ with $\ln K_{\mathrm{assoc}}=6.5032-383.677/T$

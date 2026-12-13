@@ -77,11 +77,10 @@ tutorials/ctrl/ctrl21_tank_level_control	4
 tutorials/ctrl/ctrl22_reactor_level_and_temperature	1
 tutorials/plant/acetonePlant	8
 tutorials/plant/ammonia02_full_plant	7
-tutorials/plant/swro01_campoDalias	6
+tutorials/plant/swro01_campoDalias	4
 tutorials/props/adsorption/isotherm01_eval_13x_co2	1
 tutorials/props/curation/curate01_water_evidence_partition	1
 tutorials/props/electrolyte/pitzer02_nacl_package	1
-tutorials/props/electrolyte/pitzer_hmw_hot_agreement	1
 tutorials/props/heat/psychro01_n2_water	1
 tutorials/props/heat/psychro02_air_water	1
 tutorials/props/kinetics/ammoniaRate01_dyson_simon	1

@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2050,
+  "cases": 2051,
   "witnesses": 16,
   "validationOp": 6,
   "anchored": 43
@@ -24594,6 +24594,19 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/props/electrolyte/evaporite01_major_salts": {
+   "application": "choupoProps",
+   "ops": [
+    "scalingScan"
+   ],
+   "thermo": {
+    "activityModels": [
+     "pitzerHMW"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/props/electrolyte/farelo_licl_range": {
    "application": "choupoProps",
    "ops": [
@@ -35095,6 +35108,7 @@
     "tutorials/props/electrolyte/enrtl_multisalt_nacl_kcl",
     "tutorials/props/electrolyte/enthalpy_naoh_water",
     "tutorials/props/electrolyte/estimatedSpecies01_announced",
+    "tutorials/props/electrolyte/evaporite01_major_salts",
     "tutorials/props/electrolyte/farelo_licl_range",
     "tutorials/props/electrolyte/farelo_nacl_nh4cl",
     "tutorials/props/electrolyte/fpd01_nacl_freezing",
@@ -39544,6 +39558,7 @@
    "pitzerHMW": [
     "tutorials/plant/swro01_campoDalias",
     "tutorials/props/electrolyte/davies01_band_edge",
+    "tutorials/props/electrolyte/evaporite01_major_salts",
     "tutorials/props/electrolyte/pitzer_calcite_brine",
     "tutorials/props/electrolyte/pitzer_vs_davies_ro_concentrate",
     "tutorials/props/electrolyte/tartaricAcid_acidulation",
@@ -41908,6 +41923,7 @@
     "tutorials/props/thermo/refEoS01_iapws95_verification"
    ],
    "scalingScan": [
+    "tutorials/props/electrolyte/evaporite01_major_salts",
     "tutorials/props/electrolyte/pitzer_vs_davies_ro_concentrate",
     "tutorials/props/electrolyte/precipitation_ro_brackish",
     "tutorials/props/electrolyte/scaling_ro_brackish",

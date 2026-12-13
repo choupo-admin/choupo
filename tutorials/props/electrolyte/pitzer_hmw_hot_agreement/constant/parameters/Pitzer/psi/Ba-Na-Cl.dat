@@ -1,0 +1,20 @@
+// [imported] origin "data/standards/parameters/Pitzer/psi/Ba-Na-Cl.dat" (Choupo-2608 release) -- owned + sha256-verified by constant/propertyManifest
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Pitzer ternary mixing parameter psi(Ba,Na|Cl) --- the two cations Ba(2+)
+  and Na(+) with the common anion Cl(-), 25 C.
+  Role: the triple-ion correction of the Harvie-Moller-Weare formulation,
+  active in the pitzerHMW multi-ion engine only when all three ions coexist.
+  Source: Monnin, Chem. Geol. 153 (1999) 187-209, Appendix A, Table 4 (p. 206,
+  row "psi(Na,Ba,Cl)" = 0.0128, set (d) = Monnin 1995).  Every ternary
+  parameter of the Ba system NOT in that table (theta(Ba,K), theta(Ba,Ca),
+  theta(Ba,Mg), every Ba-SO4-X and M-Ba-SO4 psi) is zero by his statement
+  (Table 4 footnote; section 2.3, p. 191): not authored.
+\*-----------------------------------------------------------------------------*/
+recordType electrolyteMixingParameter;
+schemaVersion 1;
+kind psi;
+a Ba;
+b Na;
+c Cl;
+value 0.0128;
+source "Monnin, Chem. Geol. 153 (1999) 187-209, Appendix A, Table 4 (p. 206), psi(Na,Ba,Cl) = 0.0128 (Monnin 1995)";
