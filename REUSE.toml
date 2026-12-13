@@ -41,6 +41,7 @@ path = [
   "gui/src/ui/methods/curveDecisionRecorded.json",
   "gui/src/ui/methods/whyDidItNotDryDecisionRecorded.json",
   "gui/src/case/fittedModelLimitsRecorded.json",
+  "gui/src/ui/methods/experiments/ufBenchRun.json",
   "gui/src/case/columnNetworkRecorded.json",
   "gui/src/case/twoRootsRecorded.json",
   "gui/src/case/interiorPointRecorded.json",
