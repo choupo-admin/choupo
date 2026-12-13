@@ -11340,6 +11340,22 @@ is the \emph{bookkeeping}: many simultaneous equilibria sharing the same
 free ions, closed by conservation of mass and charge.
 \end{intuition}
 
+\paragraph{A total declared on a non-master member is refused.}
+A total is an inventory of a \emph{master}.  If a case declares a total on
+a species that is itself the product $s$ of a curated formation reaction
+(for example \code{CO3}, formed from the master \code{HCO3} by
+$\text{HCO}_3^- = \text{CO}_3^{2-} + \text{H}^+$), and the reaction's
+master is absent from the case, the reaction is unreachable and the
+declared species would be carried as an inert master: no mass action, no
+hydrolysis, a pH of 7, no error.  The assembly therefore refuses it by
+name, giving the species, the family's master read from the reaction
+record, and the remedy: declare the total on that master (with
+\code{totalsBasis stoichiometric} the amount is the family total) and let
+$m_s$ follow from \eqref{eq:spec-massaction}.  A species whose inverse
+record exists (the \code{H2Tart}\,/\,\code{Tart} pattern: the declared
+acid is the master of the anion's formation) is a true master and is not
+refused.  Witness: \code{speciation\_refuses\_nonmaster\_total}.
+
 \subsection{The conservation equations: mole balances}
 
 There are far more species than masters, so \eqref{eq:spec-massaction}
