@@ -374,10 +374,10 @@ export const CURRICULUM_TREE: TreeNode =
           children: [
             {
               id: "distillation", title: "Distillation",
-              intro: "Eleven chapters in a handbook's order: one equilibrium stage, the column seen from inside, the binary column by McCabe-Thiele and by Ponchon-Savarit, the shortcut, the design of a column, the feed stage, batch distillation, the stage models, azeotropic mixtures by residue curves, and networks of columns.",
-              entry: "flash-operating-line",
+              intro: "Twelve chapters in a handbook's order: the column as a system, one equilibrium stage, the column seen from inside, the binary column by McCabe-Thiele and by Ponchon-Savarit, the shortcut, the design of a column, the feed stage, batch distillation, the stage models, azeotropic mixtures by residue curves, and networks of columns.",
+              entry: "column-system",
               children: [
-                { toWrite: "column-as-a-system", title: "The column as a system: feed, products, reflux, duties, overall balances" },
+                { tool: "column-system", label: "System", why: "The column as one system: feed, products, reflux, two duties, and the balances that hold for every variant." },
                 { tool: "flash-operating-line", label: "Flash", why: "One equilibrium stage: balance line, K-values, Rachford-Rice, bubble and dew points." },
                 { tool: "glass-column", label: "Glass column", why: "The column seen from inside: plates, flows and temperatures from the engine's solution, in three modes." },
                 { tool: "mccabe", label: "McCabe-Thiele", why: "Stages of a binary column from the equilibrium curve and two operating lines." },

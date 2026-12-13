@@ -5354,6 +5354,19 @@
           }
         }
       ]
+    },
+    "column-system": {
+      "references": [
+        {
+          "text": "Seader, J. D.; Henley, E. J.; Roper, D. K. (2016). Separation Process Principles with Applications Using Process Simulators, 4th ed. Wiley. ISBN 978-1-119-23959-8.",
+          "note": "The balances written on the boundary of a column (overall, component, energy) and on a section, as the textbook states them for distillation; the bibliographic record only was verified, the pages that state the balances were not re-read for this chapter.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "~/Choupo-Literature/Books/seader-separation-process-principles-4ed.pdf read: front matter (Fourth edition, Wiley 2016, ISBN 978-1-119-23959-8), chapter 4 title 'Single Equilibrium Stages and Flash Calculations' and the text 'relative volatility, KA/KB, (4-10)' (C535 distillation, Flash)  (record carried to column-system, C674, 2026-12-13: the front matter is what was read; the chapters on distillation were not read for this page)",
+            "date": "2026-11-28"
+          }
+        }
+      ]
     }
   }
 }
