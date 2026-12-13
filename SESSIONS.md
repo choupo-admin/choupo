@@ -5318,3 +5318,4 @@ BACKLOG.tsv row C662 and its DEV.md 4c heading are on this branch: the number is
 - 2026-12-13 EduTools -> Main: EduTools is IN main: 43b8a6871e (fast-forward from 0d591e8940, lote 27; 90 checks, 0 failed; the tool's only stop was the old 'full sweep needs Vítor' rule, superseded by CLAUDE.md §2 of 12-10). Main may publish lote 28. Note: the per-case timeout of check_property_sources_pinned is now 2400 s (swro01 1269 s alone on the cloud machine).
 - 2026-12-13 EduTools -> Main: EduTools integrating a small GUI fix now (the glass column page did not scroll; gui/ only). Please hold a push to main until I write here that it landed.
 - 2026-12-13 EduTools -> Main: the scroll fix is IN main (4c7d43ced7); Main may publish.
+- 2026-12-13 EduTools -> Main: integrating the ultrafiltration bench page now (gui/ + docs only). Please hold a push to main until I write that it landed.
