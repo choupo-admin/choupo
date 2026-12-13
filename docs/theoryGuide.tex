@@ -32399,6 +32399,49 @@ closed form,
 exactly the expression \code{localFluxes} evaluates (with $\varphi =
 J_w + B_s$).
 
+\subsection{The gel layer, the plateau flux and the optimum concentration before washing}\label{sec:uf-gel-plateau}
+
+An ultrafiltration module retaining a macromolecule at concentration $C$ in the
+bulk is described, in the engine's transport law \code{gelPolarisation}
+(\code{GelPolarisation.H}), by the clean-membrane law below the knee and by the
+film model with the wall pinned at the gel concentration $c_g$ above it:
+\begin{equation}
+J_v = \min\!\Big(L_p\,\Delta p,\; k\ln\frac{c_g}{C}\Big),
+\qquad
+\Delta p_\text{knee} = \frac{k}{L_p}\ln\frac{c_g}{C}.
+\end{equation}
+Here $L_p$ is the permeance of the clean membrane, $\Delta p$ the transmembrane
+pressure and $k$ the mass-transfer coefficient of the film, declared in the case
+(\code{k\_film}) or computed by a correlation.  The macromolecule's osmotic
+pressure is neglected and its rejection is the declared sieving coefficient;
+the validity is that of the film model of the previous subsection,
+within the limits stated there, and $J_v=0$ at $C\ge c_g$.
+
+\paragraph{The concentration to stop at.}  A batch of polymer mass $m$ is
+concentrated at the gel flux from $C_0$ to $C_D$ and then washed at constant
+volume $V=m/C_D$ with $N$ diavolumes, $N=\ln(c_{s,0}/c_{s,f})/(1-R_s)$ for a
+salt of constant observed rejection $R_s$.  With $L=\ln(c_g/C_D)$,
+\begin{equation}
+t_\text{conc}=\frac{m}{Ak}\int_{C_0}^{C_D}\!\frac{dC}{C^2\ln(c_g/C)},
+\qquad
+t_\text{DF}=\frac{m}{Ak}\,\frac{N}{C_D\,L}.
+\end{equation}
+The washing alone is shortest where $F=CJ_v$ is largest, $dF/dC=k[\ln(c_g/C)-1]=0$,
+that is $C=c_g/e$; the laboratory protocol finds the same maximum as the vertex
+$-b/2a$ of the exact parabola through three measured values of $F$, which
+depends on the three concentrations tested.  The TOTAL time is shortest where
+\begin{equation}
+\frac{d(t_\text{conc}+t_\text{DF})}{dC_D}\propto\frac{1}{C_D^2L}-N\,\frac{L-1}{C_D^2L^2}=0
+\;\Rightarrow\;
+C^*=c_g\exp\!\Big(-\frac{N}{N-1}\Big),
+\end{equation}
+for $N>1$ and $C_0<C^*$ (otherwise the batch is not concentrated); $C^*\to c_g/e$
+as $N\to\infty$.  The three readings differ and each answers a different
+question; the page \emph{Ultrafiltration bench} shows them side by side on the
+recorded run of \code{membrane29\_labstak\_m20\_peg\_nacl}.  Validity: total
+retention of the polymer, constant salt rejection, the gel law at every
+concentration.
+
 \subsection{Polarisation of a multi-ionic solution: one field at the
 interface}\label{sec:polarisation-multiionic}
 

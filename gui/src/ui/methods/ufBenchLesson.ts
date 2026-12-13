@@ -1,0 +1,184 @@
+/*---------------------------------------------------------------------------*\
+       \|/       C hemicals     | Open-source, glass-box chemical process simulator
+      \\|//      H eat-transfer | https://choupo.org
+     \\\|///     O perations    |
+      \\|//      U nits         | Copyright (C) 2026 Vítor Geraldes
+       \|/       P roperties    | Licence: GPL-3.0-or-later
+        |        O ptimization  |
+       /|\                      |
+-------------------------------------------------------------------------------
+    SPDX-License-Identifier: GPL-3.0-or-later
+    Credit and attribution: see AUTHORS
+    Required legal notices:  see NOTICE
+\*---------------------------------------------------------------------------*/
+
+
+/*---------------------------------------------------------------------------*\
+  The ultrafiltration bench, the chapter, as DATA (tool id `uf-virtual-lab`;
+  BACKLOG C702 slice S2).  The IST laboratory session: PEG 20 000 with NaCl
+  on a plate-and-frame module, the two record tables of the protocol, the
+  plateau against concentration, and the concentration at which to stop
+  concentrating and begin to wash.
+
+  NO NUMBER OF THE ENGINE IS TYPED HERE.  Every flux, rejection, k and c_g the
+  page shows is read from the recorded run of the case (ufBenchRun.json) by
+  experiments/ufBenchModel.ts.  The chapter carries no multiple-choice quiz:
+  its problems are open, with the worked solution apart.
+\*---------------------------------------------------------------------------*/
+
+import type { LessonStep, SymbolGloss } from "./lessonStep.js";
+export type { LessonStep, SymbolGloss };
+
+export const UF_OPENING = "A tangential-flow ultrafiltration module retains a macromolecule and lets a small solute "
+  + "pass.  Raising the pressure across the membrane raises the flux only until the retained solute piles up at "
+  + "the wall to a gel concentration; beyond that the flux no longer depends on pressure, and depends on the "
+  + "concentration of the bulk solution alone.  This chapter is the laboratory session at the bench: the "
+  + "module, the two record tables of the protocol filled with what the instruments read, the three figures "
+  + "the report asks for, and the question the industrial problem turns on: how far to concentrate the "
+  + "polymer before washing the salt out of it.  The numbers come from the engine's gel-polarisation law "
+  + "run on the bench's declared membrane; they are not a measurement.";
+
+export const UF_STEPS: readonly LessonStep[] = [
+  {
+    n: 1,
+    title: "Flux, pressure and the plateau",
+    body: "Below the knee the membrane alone decides the flux, which is proportional to the transmembrane pressure "
+      + "\\(\\Delta p\\) through the permeance \\(L_p\\) of the clean membrane (the line through the origin of "
+      + "Table 3).  Above the knee the retained solute has reached the gel concentration \\(c_g\\) at the wall; "
+      + "the film model then fixes the flux whatever the pressure, through the mass-transfer coefficient \\(k\\) "
+      + "and the bulk concentration \\(C\\).  The knee pressure is where the two laws meet.  A more concentrated "
+      + "solution reaches its plateau at a lower pressure and plateaus at a lower flux.",
+    formula: String.raw`J_v = \min\!\left(L_p\,\Delta p,\; k \ln\frac{c_g}{C}\right)`,
+    derivation: [
+      { step: "Below the knee the flux is the clean-membrane law.", eq: String.raw`J_v = L_p\,\Delta p` },
+      { step: "At the wall the retained solute is at \\(c_g\\); the film model of the boundary layer, with the "
+          + "retained solute carried back by diffusion, gives the plateau.",
+        eq: String.raw`J_v = k \ln\frac{c_g}{C}` },
+      { step: "The two laws are equal at the knee pressure.", eq: String.raw`\Delta p_\mathrm{knee} = \frac{k}{L_p}\ln\frac{c_g}{C}` },
+    ],
+    where: [
+      { sym: "J_v", means: "Volume flux of permeate per unit membrane area.", unit: "L/(m2 h)" },
+      { sym: "L_p", means: "Permeance of the clean membrane.", unit: "L/(m2 h bar)" },
+      { sym: "\\Delta p", means: "Transmembrane pressure.", unit: "bar" },
+      { sym: "k", means: "Mass-transfer coefficient of the film, expressed as a velocity.", unit: "L/(m2 h)" },
+      { sym: "c_g", means: "Gel concentration of the retained solute at the wall.", unit: "g/L" },
+      { sym: "C", means: "Concentration of the retained solute in the bulk.", unit: "g/L" },
+      { sym: "\\Delta p_\\mathrm{knee}", means: "Pressure at which the flux stops growing with pressure.", unit: "bar" },
+    ],
+    note: "The corner is the model's; a real curve bends.  The osmotic-pressure reading of the same plateau is not in the engine for a polymer.",
+  },
+  {
+    n: 2,
+    title: "Rejection of the salt",
+    body: "The salt passes the membrane almost freely; the polymer does not.  The observed rejection of the salt "
+      + "compares the concentration in the permeate sample with that of the tank.  The protocol assumes that the "
+      + "polymer is fully retained and that the salt rejection is constant over the nine points.",
+    formula: String.raw`R_s = 1 - \frac{c_p}{c_t}`,
+    where: [
+      { sym: "R_s", means: "Observed rejection of the salt." },
+      { sym: "c_p", means: "Salt concentration of the permeate sample.", unit: "g/L" },
+      { sym: "c_t", means: "Salt concentration of the tank.", unit: "g/L" },
+    ],
+    note: "On the real rig the two concentrations are read as conductivities.  The bench shows the salt as concentrations in g/L.",
+  },
+  {
+    n: 3,
+    title: "Throughput and the concentration that minimises the washing",
+    body: "To wash the salt out of a batch at constant volume the time is the number of diavolumes times the "
+      + "volume divided by the permeate flow.  At a fixed mass of polymer the volume is inversely proportional to "
+      + "the concentration, so the washing time is inversely proportional to the throughput \\(F = C J_v\\): "
+      + "the concentration that maximises \\(F\\) minimises the washing time alone.  The protocol finds it as the "
+      + "vertex of the exact parabola through three measured values of \\(F\\).  With the gel law the maximum "
+      + "of \\(F\\) is at \\(c_g/e\\).  Neither reading counts the time already spent concentrating.",
+    formula: String.raw`F = C\,J_v, \qquad C^*_\mathrm{parab} = -\frac{b}{2a}, \qquad C^*_{c_g/e} = \frac{c_g}{e}`,
+    derivation: [
+      { step: "The washing time at constant volume \\(V = m/C\\) and \\(N\\) diavolumes.", eq: String.raw`t_\mathrm{DF} = \frac{N V}{A J_v} = \frac{N\,m}{A\,F}` },
+      { step: "The parabola through three points of \\(F\\) has its vertex at the minimum of the washing time.", eq: String.raw`F \approx a C^2 + b C + c` },
+      { step: "Under the gel law the maximum of \\(F\\) is where its derivative vanishes.", eq: String.raw`\frac{dF}{dC} = k\left[\ln\frac{c_g}{C} - 1\right] = 0 \;\Rightarrow\; C = \frac{c_g}{e}` },
+    ],
+    where: [
+      { sym: "F", means: "Throughput, the product of concentration and flux.", unit: "g/(m2 h)" },
+      { sym: "C^*_\\mathrm{parab}", means: "Vertex of the parabola through three points of F.", unit: "g/L" },
+      { sym: "C^*_{c_g/e}", means: "Maximum of F under the gel law.", unit: "g/L" },
+      { sym: "a", means: "Quadratic coefficient of the parabola.", unit: "g/(m2 h L2)" },
+      { sym: "b", means: "Linear coefficient of the parabola.", unit: "g/(m2 h L)" },
+      { sym: "c", means: "Constant of the parabola.", unit: "g/(m2 h)" },
+      { sym: "t_\\mathrm{DF}", means: "Time of the diafiltration at constant volume.", unit: "h" },
+      { sym: "N", means: "Number of diavolumes of washing." },
+      { sym: "V", means: "Volume of the retentate during the washing.", unit: "L" },
+      { sym: "m", means: "Mass of polymer in the batch.", unit: "g" },
+      { sym: "A", means: "Membrane area.", unit: "m2" },
+      { sym: "e", means: "Euler's number, the base of the natural logarithm." },
+      { sym: "d", means: "Differential: \\(dF/dC\\) is the derivative of the throughput with respect to the concentration." },
+    ],
+    note: "The parabola depends on the three concentrations that were tested; the page shows it for the three the student chooses.",
+  },
+  {
+    n: 4,
+    title: "The concentration that minimises the total time",
+    body: "The batch is first concentrated from \\(C_0\\) to \\(C_D\\) and then washed at that volume with \\(N\\) "
+      + "diavolumes.  A higher \\(C_D\\) shortens the washing and lengthens the concentration, so the total has a "
+      + "minimum, which is not the one of the washing alone.  The number of diavolumes follows from the salt: the "
+      + "initial and the final concentration and the rejection.  If the batch is already more concentrated than "
+      + "the optimum, it is not concentrated at all.",
+    formula: String.raw`C^* = c_g\,\exp\!\left(-\frac{N}{N-1}\right), \qquad N = \frac{\ln(c_{s,0}/c_{s,f})}{1-R_s}`,
+    derivation: [
+      { step: "The time to concentrate at the gel flux, for a mass \\(m\\) of polymer, from \\(C_0\\) to \\(C_D\\).",
+        eq: String.raw`t_\mathrm{conc} = \frac{m}{A k}\int_{C_0}^{C_D} \frac{dC}{C^2 \ln(c_g/C)}` },
+      { step: "The washing time at \\(C_D\\), with \\(L = \\ln(c_g/C_D)\\).",
+        eq: String.raw`t_\mathrm{DF} = \frac{m}{A k}\,\frac{N}{C_D\,L}` },
+      { step: "Differentiate the sum with respect to \\(C_D\\); the first term is the integrand, and \\(dL/dC_D = -1/C_D\\).",
+        eq: String.raw`\frac{d t}{d C_D} \propto \frac{1}{C_D^2 L} - N\,\frac{L-1}{C_D^2 L^2} = 0` },
+      { step: "Multiply by \\(C_D^2 L^2\\) and solve for \\(L\\).",
+        eq: String.raw`L = N(L-1) \;\Rightarrow\; \ln\frac{c_g}{C^*} = \frac{N}{N-1}` },
+      { step: "Constant-volume washing removes salt as \\(\\exp[-(1-R_s)N]\\), which fixes \\(N\\) from the two salt concentrations.",
+        eq: String.raw`N = \frac{\ln(c_{s,0}/c_{s,f})}{1-R_s}` },
+    ],
+    where: [
+      { sym: "C^*", means: "Concentration of the polymer that minimises the total time.", unit: "g/L" },
+      { sym: "C_0", means: "Initial concentration of the polymer.", unit: "g/L" },
+      { sym: "C_D", means: "Concentration at which the concentration stops and the washing begins.", unit: "g/L" },
+      { sym: "c_g", means: "Gel concentration of the polymer at the wall.", unit: "g/L" },
+      { sym: "L", means: "Logarithm of the ratio of the gel concentration to \\(C_D\\)." },
+      { sym: "t_\\mathrm{conc}", means: "Time of the concentration stage.", unit: "h" },
+      { sym: "c_{s,0}", means: "Initial salt concentration.", unit: "g/L" },
+      { sym: "c_{s,f}", means: "Final salt concentration wanted.", unit: "g/L" },
+      { sym: "R_s", means: "Observed rejection of the salt, taken constant." },
+      { sym: "t", means: "Total time of the two stages, concentration plus washing.", unit: "h" },
+    ],
+    note: "For N tending to infinity the total-time optimum tends to c_g/e, the optimum of the washing alone.  It needs N above one.",
+  },
+];
+
+export const UF_LIMITS: readonly { id: string; title: string; body: string }[] = [
+  {
+    id: "declared-membrane",
+    title: "A declared membrane, not a measured one",
+    body: "The fluxes are those of the engine's gel-polarisation law with the case's declared permeance, film "
+      + "coefficient and gel concentration, the values of the course's solution report.  Two student groups' own "
+      + "fits of their own tables differ from them and from each other beyond their scatter; the page draws the "
+      + "groups' points as measured and does not correct them.  Which membrane the laboratory uses and its "
+      + "permeance are open.",
+  },
+  {
+    id: "recorded-run",
+    title: "Recorded, not live",
+    body: "The page reads a recorded run of the case; the sweep of pressure that produced it is not run in the "
+      + "browser.  The page says so beside every engine number.",
+  },
+  {
+    id: "not-modelled",
+    title: "What the model leaves out",
+    body: "The pressure drop along the channel (both gauges read the same), the time to reach steady state, "
+      + "fouling during the session, the temperature dependence of the flux, the osmotic pressure of the polymer "
+      + "and the conductivity meter (the bench shows salt concentrations).  The salt rejection is a declared "
+      + "sieving coefficient, so it is the same at every point; the real one moves with concentration.",
+  },
+  {
+    id: "diafiltration-not-on-bench",
+    title: "Diafiltration is not done on the bench",
+    body: "The protocol says that the washing is not run in the session.  The optimum concentration of this page "
+      + "is a calculation on the gel law and the three readings are shown side by side because the "
+      + "choice among the parabola of the protocol and the others is the question the report discusses.",
+  },
+];
