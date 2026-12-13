@@ -36378,6 +36378,50 @@ blowdown with its first law closed (\file{batch25}). \\
 equilibrium shortcut in a steady flowsheet.
 \end{tutoriallink}
 
+\subsection{Adsorption as an operation: a fluid, a solid and a capacity}\label{sec:adsorption-operation}
+The EduTool \emph{Adsorption as an operation} is the first chapter of the Adsorption family (C674).  It starts at the system rather than at a
+method: a fluid with a solute at the concentration $c$ (mol\,m$^{-3}$; the partial pressure $p$ for a gas), a porous solid that holds the solute at the
+loading $q$ (mol\,kg$^{-1}$), and the boundary that encloses both.  Symbols: $m$ the mass of adsorbent, $V$ the volume of the fluid, $q^{*}$ the loading in
+equilibrium with the fluid, $L$, $u$, $\varepsilon$, $\rho_{\mathrm b}$ the length, the superficial velocity, the interparticle voidage and the bulk density of
+a bed, $c_{\mathrm f}$ the feed concentration, $t_{\mathrm{st}}$ and $t_{\mathrm b}$ the stoichiometric and the breakthrough times.
+
+\paragraph{Equations as on the page.}  The solute that the fluid loses the solid gains,
+\begin{equation}
+  m\,(q-q_0) = V\,(c_0-c),
+\end{equation}
+and the loading in equilibrium is the isotherm $q^{*}=f(c,T)$, of which Henry's law $q^{*}=Kc$ is the low-concentration limit.  The page names Langmuir
+($q^{*}=q_{\max}Kc/(1+Kc)$; Langmuir 1918), Freundlich ($q^{*}=K_{\mathrm F}c^{1/n}$), BET (multilayers; Brunauer, Emmett and Teller 1938), Sips ($q^{*}=q_{\max}(Kc)^{1/n}/(1+(Kc)^{1/n})$;
+Sips 1948), Toth and the Dubinin forms (Radushkevich and Astakhov), with the use of each; the engine's adsorbent records read Henry's and Langmuir's
+forms, and the bed assembles the extended Langmuir mixture
+\begin{equation}
+  q_i^{*}=\frac{q_{\max,i}K_ic_i}{1+\sum_j K_jc_j},\qquad \alpha_{ij}=\frac{q_i/c_i}{q_j/c_j}.
+\end{equation}
+In a closed contact the balance is the operating line $q=q_0+(V/m)(c_0-c)$, of slope $-V/m$, and the contact ends where it meets the isotherm.  In a bed,
+the balance on the whole bed at the arrival of an ideally sharp front, $uAc_{\mathrm f}t_{\mathrm{st}}=AL(\rho_{\mathrm b}q^{*}+\varepsilon c_{\mathrm f})$, gives
+\begin{equation}
+  t_{\mathrm{st}}=\frac{L}{u}\left(\varepsilon+\frac{\rho_{\mathrm b}\,q^{*}}{c_{\mathrm f}}\right),\qquad L_{\mathrm{UB}}=L\left(1-\frac{t_{\mathrm b}}{t_{\mathrm{st}}}\right),
+\end{equation}
+the engine's expression (\file{FixedBedAdsorber.cpp}, \code{tStoich\_}).  The rate enters as the linear driving force $\partial q/\partial t=k_{\mathrm{LDF}}(q^{*}-q)$
+with the resistances of the film, the macropores and the micropores added in series.  The working capacity of a swing cycle is $\Delta q=q^{*}_{\mathrm{ads}}-q^{*}_{\mathrm{reg}}$
+and, with the voids neglected, the time on the feed is $t_{\mathrm{feed}}\approx L\rho_{\mathrm b}\Delta q/(u\,c_{\mathrm f})$.
+
+\paragraph{What is the engine's and what is the page's.}  Two runs of \code{choupoBatch}.  The closed vessel \code{batch11\_adsorber\_henry} (one mole of
+CO$_2$ in a headspace of $0.01$~m$^3$ over $1$~kg of a Henry-limit teaching sorbent): the page reads the amount in the gas, the loading and the pressure of every
+row, draws the line of the balance through the engine's first row, checks that every row lies on it and computes where it meets the isotherm.  The glass bed
+\code{batch31\_glass\_bed\_packings} (13X beads, 15~\% CO$_2$ in N$_2$, $0.5$~m), read through \file{gui/src/case/glassBed.ts}: the page reads the breakthrough and
+stoichiometric times, the retention factor, the pressure drop, the shares of the three resistances and the outlet curve, evaluates $t_{\mathrm{st}}$ on the engine's mean
+loading at the end of the run and the feed concentration, and computes the capacity used and the unused length.  The page's $t_{\mathrm{st}}$ differs from the engine's
+by about $2\times10^{-4}$ in relative terms; the engine takes $q^{*}$ at the feed state and the page the mean loading of a bed with a pressure drop, and the page does
+not separate the two.  The inputs of the cases ($L$, $u$, $\varepsilon$, $\rho_{\mathrm b}$; $n_0$, $V$, $m$, $H$) are held to the dictionaries by a test.  The four
+problems are the same balances on states that appear nowhere else in the chapter.
+
+\paragraph{Validity.}  The balances hold for a gas and for a liquid; the equations of the bed are for an isothermal, one-dimensional bed with a front that does not
+change its shape on a time scale of the stoichiometric time, and for a solute held far more strongly than the carrier.  The two isotherm records of the examples are
+teaching records (the bed's is of quality \emph{teaching only}).  The extended Langmuir form requires each solute to follow Langmuir's law alone.  Source: the
+balances are conservation of the solute; the forms and uses of the isotherms follow Ruthven (\emph{Principles of Adsorption and Adsorption Processes}, 1984), checked
+as an edition only, and the primary papers of Langmuir, Freundlich, Brunauer--Emmett--Teller and Sips, checked by their Crossref records; the primary papers of Toth and of
+Dubinin and Radushkevich were not available and are cited through Ruthven; the pressure-swing cycle follows Skarstrom (US patent 2,944,627, 1960).
+
 \subsection{Liquid-phase isotherms fitted to laboratory points}\label{sec:adsorption-isotherm-fitting}
 
 Everything above is written for a gas, in partial pressure, because that is

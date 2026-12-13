@@ -1196,6 +1196,20 @@ Since 2026-12-06 they are handbook chapters (\file{docs/design/c535-handbook-cha
 figure and its controls follow at once, one section per quantity or method titled by it, worked examples where the quantity is
 defined, optional problems last, and nothing waits for an answer.
 
+\subsection{Adsorption as an operation \quad(\code{tool=adsorption-operation})}\label{sec:edu-adsorption-operation}
+The first chapter of the Adsorption family, written as a handbook chapter.  It starts at the system, before any method: a fluid with a solute, a porous solid and the
+boundary of the balance, drawn in its first figure.  Sections, each titled by its quantity: the solute balance $m(q-q_0)=V(c_0-c)$; capacity as the isotherm; the kinds
+of isotherm (Henry, Langmuir, Freundlich, BET, Sips, Toth, Dubinin and Astakhov) in a figure that gives each its form, its use and its source, and says which the engine
+reads; several solutes, the extended Langmuir form, selectivity and displacement; the stirred tank as an operating line that meets the isotherm; the fixed bed as a front,
+with the stoichiometric time $t_{\mathrm{st}}=(L/u)(\varepsilon+\rho_{\mathrm b}q^{*}/c_{\mathrm f})$ and the length of unused bed; the resistances in series that set
+the rate; gas and liquid side by side; regeneration (temperature swing, pressure swing, elution) and the working capacity of a cycle; and the map of the chapters of the
+family.  Two live engine runs: the closed vessel \code{batch11\_adsorber\_henry}, whose balance line the page draws through the engine's rows to meet the isotherm, and the
+glass bed \code{batch31\_glass\_bed\_packings}, whose breakthrough curve the page draws with $t_{\mathrm b}$ and $t_{\mathrm{st}}$ marked, checks the stoichiometric time on the
+engine's own numbers and reads the shares of the film, the macropores and the micropores.  Four open problems on new states (the dose for a liquid, the stoichiometric time,
+the unused bed, the working capacity) close the chapter, each with its worked solution folded apart and the error most often made; there are no multiple-choice
+questions.  Theory: Section~\ref{sec:adsorption-operation}.
+\declaredanchor{sec:adsorption-operation}
+
 \subsection{Adsorption isotherms from laboratory data \quad(\code{tool=adsorption-isotherms})}\label{sec:edu-adsorption-isotherms}
 \declaredanchor{sec:adsorption-isotherm-fitting}
 Adsorption equilibrium of one solute and the regression of its isotherm on laboratory points, written as a handbook chapter.  No case is

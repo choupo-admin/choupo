@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 131,
+      "chapterCount": 132,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -429,6 +429,12 @@
           "label": "Extraction",
           "why": "Three components on a triangular diagram: tie lines, the difference point and the minimum solvent ratio.",
           "href": "/app/?workspace=methods&tool=hunter-nash"
+        },
+        {
+          "tool": "adsorption-operation",
+          "label": "Operation",
+          "why": "The system common to every adsorption equipment: a fluid, a solid and a capacity; the kinds of isotherm, the stirred tank and the fixed bed, the rate, and the cycle of adsorption and regeneration.",
+          "href": "/app/?workspace=methods&tool=adsorption-operation"
         },
         {
           "tool": "adsorption-isotherms",
@@ -1987,7 +1993,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 45,
+      "chapterCount": 46,
       "chapters": [
         {
           "tool": "flow-in-a-line",
@@ -2156,6 +2162,12 @@
           "label": "Extraction",
           "why": "Three components on a triangular diagram: tie lines, the difference point and the minimum solvent ratio.",
           "href": "/app/?workspace=methods&tool=hunter-nash"
+        },
+        {
+          "tool": "adsorption-operation",
+          "label": "Operation",
+          "why": "The system common to every adsorption equipment: a fluid, a solid and a capacity; the kinds of isotherm, the stirred tank and the fixed bed, the rate, and the cycle of adsorption and regeneration.",
+          "href": "/app/?workspace=methods&tool=adsorption-operation"
         },
         {
           "tool": "adsorption-isotherms",
@@ -2406,7 +2418,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 32,
+      "chapterCount": 33,
       "chapters": [
         {
           "tool": "column-system",
@@ -2509,6 +2521,12 @@
           "label": "Extraction",
           "why": "Three components on a triangular diagram: tie lines, the difference point and the minimum solvent ratio.",
           "href": "/app/?workspace=methods&tool=hunter-nash"
+        },
+        {
+          "tool": "adsorption-operation",
+          "label": "Operation",
+          "why": "The system common to every adsorption equipment: a fluid, a solid and a capacity; the kinds of isotherm, the stirred tank and the fixed bed, the rate, and the cycle of adsorption and regeneration.",
+          "href": "/app/?workspace=methods&tool=adsorption-operation"
         },
         {
           "tool": "adsorption-isotherms",
@@ -2776,13 +2794,19 @@
         "adsorption"
       ],
       "line": null,
-      "intro": "Adsorption equilibrium, batch contact in a stirred tank, the fixed bed and its breakthrough curve, scale-up by the length of unused bed, elution chromatography and the selection of an adsorbent.",
-      "entry": "adsorption-isotherms",
+      "intro": "The system of fluid, solid and capacity; adsorption equilibrium, batch contact in a stirred tank, the fixed bed and its breakthrough curve, scale-up by the length of unused bed, elution chromatography and the selection of an adsorbent.",
+      "entry": "adsorption-operation",
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 6,
+      "chapterCount": 7,
       "chapters": [
+        {
+          "tool": "adsorption-operation",
+          "label": "Operation",
+          "why": "The system common to every adsorption equipment: a fluid, a solid and a capacity; the kinds of isotherm, the stirred tank and the fixed bed, the rate, and the cycle of adsorption and regeneration.",
+          "href": "/app/?workspace=methods&tool=adsorption-operation"
+        },
         {
           "tool": "adsorption-isotherms",
           "label": "Isotherm",
@@ -4429,6 +4453,12 @@
       "id": "phase-contact",
       "home": "absorption-extraction",
       "family": "absorption-extraction",
+      "referencedFrom": []
+    },
+    {
+      "id": "adsorption-operation",
+      "home": "adsorption",
+      "family": "adsorption",
       "referencedFrom": []
     },
     {

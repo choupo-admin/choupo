@@ -5389,6 +5389,97 @@
           }
         }
       ]
+    },
+    "adsorption-operation": {
+      "references": [
+        {
+          "text": "Langmuir, I. (1918). The adsorption of gases on plane surfaces of glass, mica and platinum. Journal of the American Chemical Society 40(9), 1361–1403.",
+          "doi": "10.1021/ja02242a004",
+          "note": "The site balance behind the Langmuir isotherm of the section Langmuir isotherm.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ja02242a004: authors, title, container, volume, pages and year matched (adsorption-isotherms EduTool) (record carried to adsorption-operation, C674, 2026-12-13; not re-read)",
+            "date": "2026-11-12"
+          }
+        },
+        {
+          "text": "Freundlich, H. (1907). Über die Adsorption in Lösungen. Zeitschrift für Physikalische Chemie 57U(1), 385–470.",
+          "doi": "10.1515/zpch-1907-5723",
+          "note": "The power-law isotherm of the section Freundlich isotherm, proposed for adsorption from solution.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1515/zpch-1907-5723: authors, title, container, volume, pages and year matched (adsorption-isotherms EduTool) (record carried to adsorption-operation, C674, 2026-12-13; not re-read)",
+            "date": "2026-11-12"
+          }
+        },
+        {
+          "text": "Brunauer, S.; Emmett, P. H.; Teller, E. (1938). Adsorption of Gases in Multimolecular Layers. Journal of the American Chemical Society 60(2), 309–319.",
+          "doi": "10.1021/ja01269a023",
+          "note": "The BET isotherm of the figure of isotherm kinds: several layers on a surface.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ja01269a023: authors (Brunauer, Emmett, Teller), title, container, volume 60, pages 309-319 and year 1938 matched (adsorption-operation, C674, 2026-12-13)",
+            "date": "2026-12-13"
+          }
+        },
+        {
+          "text": "Sips, R. (1948). On the Structure of a Catalyst Surface. The Journal of Chemical Physics 16(5), 490–495.",
+          "doi": "10.1063/1.1746922",
+          "note": "The Langmuir-Freundlich isotherm of the figure of isotherm kinds.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1063/1.1746922: author (Sips), title, container, volume 16, pages 490-495 and year 1948 matched (adsorption-operation, C674, 2026-12-13)",
+            "date": "2026-12-13"
+          }
+        },
+        {
+          "text": "Ruthven, D. M. (1984). Principles of Adsorption and Adsorption Processes. Wiley. ISBN 978-0-471-86606-0.",
+          "note": "The adsorption monograph: the Langmuir isotherm and both of its linear forms (Eqs. 2.27 to 2.32, p. 50), and adsorption from the liquid phase (sec. 4.7, p. 121).",
+          "verified": {
+            "method": "pdf",
+            "evidence": "Library copy Books/ruthven-principles-of-adsorption-and-adsorption-processes-1ed.pdf (a scan): copyright page read as an image: John Wiley & Sons, 1984, ISBN 0-471-86606-7 (= 978-0-471-86606-0), a Wiley-Interscience publication; Eqs. 2.27 to 2.32 read on p. 50 (adsorption-isotherms integration review) (record carried to adsorption-operation, C674, 2026-12-13; not re-read)",
+            "date": "2026-11-12"
+          }
+        },
+        {
+          "text": "Ruthven, D. M.; Farooq, S.; Knaebel, K. S. (1994). Pressure Swing Adsorption. VCH, New York, pp. 16-22, 32 and 85.",
+          "note": "Table 2.2 to 2.4 (classification, physical properties, heats on 4A, 5A and carbon molecular sieve) and the kinetic separation of air.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "~/Choupo-Literature/Books/ruthven-pressure-swing-adsorption-1ed.pdf (a two-page spread per PDF page, PDF page = (printed + 28) / 2); Tables 2.2, 2.3, 2.4 and the page of section 3.4 checked on the page image (C459) (record carried to adsorption-operation, C674, 2026-12-13; not re-read)",
+            "date": "2026-11-21"
+          }
+        },
+        {
+          "text": "Glueckauf, E. (1955). Theory of chromatography. Part 10. Formulae for diffusion into spheres and their application to chromatography. Trans. Faraday Soc. 51, 1540–1551.",
+          "doi": "10.1039/tf9555101540",
+          "note": "The linear-driving-force approximation of the section Bed balance and linear driving force.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1039/tf9555101540: authors, title, container, volume, pages and year matched (C259 separations/heat/control audit) (record carried to adsorption-operation, C674, 2026-12-13; not re-read)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Skarstrom, C. W. (1960). Method and apparatus for fractionating gaseous mixtures by adsorption. US Patent 2,944,627, filed 12 February 1958, issued 12 July 1960.",
+          "url": "https://patents.google.com/patent/US2944627A/en",
+          "note": "The pressure-swing cycle of the figure of regeneration; the patent is cited for the cycle, no page.",
+          "verified": {
+            "method": "official",
+            "evidence": "patents.google.com/patent/US2944627A/en fetched 2026-12-13: title 'Method and apparatus for fractionating gaseous mixtures by adsorption', inventor C. W. Skarstrom, number 2,944,627, dated July 12, 1960, filed Feb. 12, 1958 read on the page",
+            "date": "2026-12-13"
+          }
+        },
+        {
+          "text": "Wankat, P. C. (2007). Separation Process Engineering, 2nd ed. Prentice Hall (Pearson Education). ISBN 0-13-084789-5.",
+          "note": "The liquid-phase Langmuir isotherm, Eqs. 17-5a to 17-6c, and Example 17-1, which fits p/q against p (ch. 17).",
+          "verified": {
+            "method": "pdf",
+            "evidence": "Library copy Books/wankat-separation-process-engineering-2ed.pdf: author, title, edition, publisher, year and ISBN read from the title and copyright pages; equations read in the text layer (adsorption-isotherms integration review) (record carried to adsorption-operation, C674, 2026-12-13; not re-read)",
+            "date": "2026-11-12"
+          }
+        }
+      ]
     }
   }
 }
