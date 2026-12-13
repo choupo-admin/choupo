@@ -730,6 +730,89 @@
         }
       ]
     },
+    "mixture-equilibrium": {
+      "references": [
+        {
+          "text": "Lewis, G. N. (1901). The Law of Physico-Chemical Change. Proceedings of the American Academy of Arts and Sciences 37(3), 49 ff.",
+          "doi": "10.2307/20021635",
+          "note": "The introduction of the fugacity, the quantity in which the equality of chemical potentials is written.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.2307/20021635: author (Lewis), title, container (Proceedings of the American Academy of Arts and Sciences), volume 37, issue 3, first page 49 and year 1901 matched (C674 mixture-equilibrium, 2026-12-13); the last page is not given by Crossref and is not cited",
+            "date": "2026-12-13"
+          }
+        },
+        {
+          "text": "Prausnitz, J. M.; Lichtenthaler, R. N.; Gomes de Azevedo, E. (1999). Molecular Thermodynamics of Fluid-Phase Equilibria, 3rd ed. Prentice Hall PTR. ISBN 0-13-977745-8.",
+          "note": "The criterion of equal fugacities, the gamma-phi and phi-phi routes, modified Raoult's law and the excess Gibbs energy with the Gibbs-Duhem equation: the chapters on the fugacity of a liquid mixture and on the activity coefficient; verified as an edition only, no page cited.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 0139777458: authors, title, 3rd ed., Prentice Hall PTR, 1999 (C259 thermodynamics-and-reaction audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Renon, H.; Prausnitz, J. M. (1968). Local compositions in thermodynamic excess functions for liquid mixtures. AIChE Journal 14(1), 135–144.",
+          "doi": "10.1002/aic.690140124",
+          "note": "NRTL, in the map of the family.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "~/Choupo-Literature/renon1968-nrtl.pdf, p. 139 read (recommended alpha_12 and tabulated alphas); Crossref 10.1002/aic.690140124 matched (C259 thermodynamics-and-reaction audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Abrams, D. S.; Prausnitz, J. M. (1975). Statistical thermodynamics of liquid mixtures: A new expression for the excess Gibbs energy of partly or completely miscible systems. AIChE Journal 21(1), 116–128.",
+          "doi": "10.1002/aic.690210115",
+          "note": "UNIQUAC, in the map of the family.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "~/Choupo-Literature/abrams1975-uniquac.pdf, pp. 120 and 128 read (z = 10; eq. B3); Crossref 10.1002/aic.690210115 matched (C259 thermodynamics-and-reaction audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Wilson, G. M. (1964). Vapor-Liquid Equilibrium. XI. A New Expression for the Excess Free Energy of Mixing. J. Am. Chem. Soc. 86(2), 127–130.",
+          "doi": "10.1021/ja01056a002",
+          "note": "Wilson's equation, the first local-composition model of the map.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ja01056a002: authors, title, container, volume, pages and year matched (C259 thermodynamics-and-reaction audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Fredenslund, Aa.; Jones, R. L.; Prausnitz, J. M. (1975). Group-contribution estimation of activity coefficients in nonideal liquid mixtures. AIChE Journal 21(6), 1086–1099.",
+          "doi": "10.1002/aic.690210607",
+          "note": "UNIFAC, the group-contribution model of the map.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/aic.690210607: authors, title, container, volume, pages and year matched (C259 thermodynamics-and-reaction audit); PDF fredenslund1975-unifac.pdf present in ~/Choupo-Literature",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Lin, S.-T.; Sandler, S. I. (2002). A Priori Phase Equilibrium Prediction from a Segment Contribution Solvation Model. Ind. Eng. Chem. Res. 41(5), 899–913.",
+          "doi": "10.1021/ie001047w",
+          "note": "COSMO-SAC, the model of the map that needs only the molecule.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "~/Choupo-Literature/lin2002-cosmo-sac.pdf, pp. 902-903 read (constants and what was fitted); Crossref 10.1021/ie001047w matched (C259 thermodynamics-and-reaction audit); re-checked on Crossref 2026-11-09",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Gross, J.; Sadowski, G. (2001). Perturbed-Chain SAFT: An Equation of State Based on a Perturbation Theory for Chain Molecules. Ind. Eng. Chem. Res. 40(4), 1244–1260.",
+          "doi": "10.1021/ie0003887",
+          "note": "PC-SAFT, the equation-of-state model of the map, in the phi-phi frame.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie0003887: authors, title, container, volume, pages and year matched (C259 thermodynamics-and-reaction audit)",
+            "date": "2026-11-09"
+          }
+        }
+      ]
+    },
     "four-ways-mixture": {
       "references": [
         {

@@ -30878,6 +30878,68 @@ turns out to dominate: the heat of absorption warms the column, raises
 $K$, and self-limits the very absorption that releases it.
 \end{whatyoulllearn}
 
+\subsection{A liquid mixture and its vapour: fugacity, activity and the models}\label{sec:mixture-equilibrium}
+The EduTool \emph{A liquid mixture and its vapour} is the first chapter of the Liquid-mixture models family (C674, review finding S2 of
+2026-12-12).  It starts at the system, not at a model: a liquid mixture of $N$ components in contact with its vapour at fixed $T$ and $P$.
+Symbols: $\mu_i$ the chemical potential, $f_i$ the fugacity, $x_i$, $y_i$ the mole fractions in the liquid and in the vapour,
+$\gamma_i$ the activity coefficient referred to the pure liquid, $\varphi_i^{\mathrm{V}}$, $\varphi_i^{\mathrm{L}}$ the fugacity coefficients of
+the component in the vapour and in the liquid (liquid root) mixtures, $P_i^{\mathrm{sat}}$ and $\varphi_i^{\mathrm{sat}}$ the saturation pressure
+and the fugacity coefficient of the saturated vapour of the pure component, $v_i^{\mathrm{L}}$ its liquid molar volume, $K_i=y_i/x_i$,
+$G^{\mathrm{E}}$ the excess Gibbs energy, $\Delta G^{\mathrm{mix}}$ the Gibbs energy of mixing.
+
+\paragraph{Equations as the engine implements them.}  The criterion of equilibrium is the equality of the chemical potentials, written as
+the equality of the fugacities (Lewis, 1901):
+\begin{equation}
+  f_i^{\mathrm{L}}(T,P,\mathbf{x}) = f_i^{\mathrm{V}}(T,P,\mathbf{y}),\qquad f_i^{\mathrm{V}} = y_i\,\varphi_i^{\mathrm{V}}\,P .
+\end{equation}
+The liquid side has two writings.  In the \emph{gamma-phi} route $f_i^{\mathrm{L}} = x_i\gamma_i f_i^{0}$ with the reference
+$f_i^{0}=P_i^{\mathrm{sat}}\varphi_i^{\mathrm{sat}}\exp\!\bigl[v_i^{\mathrm{L}}(P-P_i^{\mathrm{sat}})/RT\bigr]$, so that
+\begin{equation}
+  K_i=\frac{\gamma_i\,P_i^{\mathrm{sat}}\,\varphi_i^{\mathrm{sat}}\,\exp\!\bigl[v_i^{\mathrm{L}}(P-P_i^{\mathrm{sat}})/RT\bigr]}{\varphi_i^{\mathrm{V}}\,P}.
+\end{equation}
+The engine assembles it in \code{ThermoPackage::KvecAtGamma} (\file{ThermoPackage.cpp}, the line \code{K[i] = gam[i] * (phiSatActive() ?
+Psat(i, T) * refFactor(i, T, P) : Psat(i, T)) / (phi[i] * P)}): $\gamma_i$ from the declared activity model (\code{activity\_->gamma}),
+$\varphi_i^{\mathrm{V}}$ from the equation of state of the vapour, and the product of $\varphi_i^{\mathrm{sat}}$ and the Poynting factor as the
+\emph{reference factor} of \code{liquidReferenceFactor} (\file{SaturatedVapour.cpp}), active when the vapour is not declared an ideal gas
+(\code{ThermoPackage::phiSatActive}).  In the \emph{phi-phi} route $f_i^{\mathrm{L}}=x_i\varphi_i^{\mathrm{L}}P$ and $K_i=\varphi_i^{\mathrm{L}}/\varphi_i^{\mathrm{V}}$,
+both coefficients from one equation of state at the same $T$ and $P$ (the \code{phiPhi} branch of \code{ThermoPackage::Kvec}, \file{ThermoPackage.cpp}).
+At low pressure $\varphi_i^{\mathrm{V}}=\varphi_i^{\mathrm{sat}}=1$ and the Poynting factor is one, and the gamma-phi route reduces to modified
+Raoult's law, and with $\gamma_i=1$ to Raoult's:
+\begin{equation}
+  y_i P = x_i\gamma_i P_i^{\mathrm{sat}},\qquad P=\sum_i x_i\gamma_i P_i^{\mathrm{sat}} .
+\end{equation}
+The activity coefficients are the partial molar derivatives of the excess Gibbs energy, and obey the Gibbs--Duhem equation:
+\begin{equation}
+  \ln\gamma_i=\Bigl[\frac{\partial (nG^{\mathrm{E}}/RT)}{\partial n_i}\Bigr]_{T,P,n_{j\neq i}},\qquad
+  \frac{G^{\mathrm{E}}}{RT}=\sum_i x_i\ln\gamma_i,\qquad \sum_i x_i\,\mathrm{d}\ln\gamma_i=0\;(T,P).
+\end{equation}
+An azeotrope has $y_i=x_i$, hence $\gamma_i P_i^{\mathrm{sat}}=P$ for every $i$ under modified Raoult's law.  A single stable liquid needs the
+Gibbs energy of mixing to be convex at every composition, which for a binary reads
+\begin{equation}
+  \frac{\mathrm{d}^2(\Delta G^{\mathrm{mix}}/RT)}{\mathrm{d}x_1^2}=\frac{1}{x_1x_2}+\frac{\mathrm{d}}{\mathrm{d}x_1}\ln\frac{\gamma_1}{\gamma_2}>0 ;
+\end{equation}
+for the symmetric form $G^{\mathrm{E}}/RT=A\,x_1x_2$ it fails at $x_1=\tfrac12$ when $A>2$.
+
+\paragraph{What is the engine's and what is the page's.}  The worked example is two composition scans of \code{choupoProps} (the operation
+\code{propertyScan1D}) on ethanol and water at 343.15~K: the bubble pressure of the liquid and the vapour composition at that pressure
+(\code{P\_bubble} and \code{y\_eqT\_ethanol}, both from \code{BubblePoint::pressure}, \file{PropertyEvaluator.cpp}), and the activity coefficients
+of the two components, with the ideal solution (\code{activityModel ideal}) and with NRTL (\file{NRTL.cpp}, \code{NRTL::gamma}).  The host is the
+shipped case \code{props/compare/compare\_vle\_etoh\_water}, its \file{propsDict} replaced by the two scans; its vapour is declared an ideal gas.
+Page arithmetic on the engine's rows: $G^{\mathrm{E}}/RT$; the modified Raoult reconstruction of the pressure and of $y_1$ with the pure
+vapour pressures read from the engine's bubble pressure at $x_1=1$ and $x_1=0$; the Gibbs--Duhem sum by central differences over two rows; the
+two rows between which $y_1-x_1$ changes sign, linearly interpolated; and the curvature of the Gibbs energy of mixing from the coefficients.
+Four problems on new states close the chapter.
+
+\paragraph{Validity.}  The example's modified Raoult check holds because the vapour is declared an ideal gas; the page does not claim that a
+real ethanol and water vapour at 343.15~K is ideal.  The Gibbs--Duhem sum by finite differences is a truncation error of the step of the scan, not
+an error of the engine, and the integrated form over the whole composition range is the test of measured data.  The azeotrope is read to the
+step of the scan.  The coefficients, the azeotrope and the stability are those of one pair at one temperature.  The chapter treats
+non-electrolyte liquids with a vapour; electrolytes (their own family) and gases dissolved far above their critical temperature, which cannot be referred to
+a pure liquid and are referred to Henry's law, are outside it.  Sources: Lewis (1901) for the fugacity; Prausnitz, Lichtenthaler and
+Gomes de Azevedo, \emph{Molecular Thermodynamics of Fluid-Phase Equilibria}, 3rd ed.\ (1999), for the routes, modified Raoult's law, the
+excess Gibbs energy and the Gibbs--Duhem equation (verified as an edition only, no page cited); Renon and Prausnitz (1968) for
+NRTL~\cite{Renon}, Abrams and Prausnitz (1975) for UNIQUAC~\cite{Abrams1975} and Wilson (1964) for the Wilson equation~\cite{Wilson}.
+
 \subsection{Two phases in counter-current contact: the balances common to absorption, stripping and extraction}\label{sec:phase-contact}
 The EduTool \emph{Two phases in counter-current contact} is the first chapter of the Absorption and extraction family (C674).  It starts at the
 system rather than at a method: two phases that do not mix flow in opposite directions through one piece of equipment, and a solute passes from

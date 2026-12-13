@@ -2024,10 +2024,29 @@ Section~\ref{ch:column-network}.
 \declaredanchor{ch:column-network}
 
 \subsection*{The Mixtures family \quad(\code{family=mixtures})}
-Liquid-mixture models is read as one family of seven chapters, in the order of the curricular tree (\file{docs/design/c674-edutools-home-tree.md}; branch path: 2. Thermodynamics $>$ Mixtures and phase equilibrium $>$ Liquid-mixture models): \emph{Mixture models by the information they require (NRTL · UNIFAC · COSMO-SAC · PC-SAFT)} (\code{four-ways-mixture}), \emph{Local-composition models (Wilson · NRTL · UNIQUAC)} (\code{local-composition}), \emph{UNIFAC (activity coefficients from groups)} (\code{unifac-theory}), \emph{COSMO-SAC} (\code{cosmo-sac-theory}), \emph{Choosing a solvent, or a solvent mixture} (\code{solvent-mixture}), \emph{Binary parameters from measured data} (\code{database-to-parameters}) and \emph{Validity of fitted activity-coefficient models} (\code{fitted-model-limits}); the order is a suggestion, not a lock.  Since 2026-12-06 they are handbook chapters
+Liquid-mixture models is read as one family of eight chapters, in the order of the curricular tree (\file{docs/design/c674-edutools-home-tree.md}; branch path: 2. Thermodynamics $>$ Mixtures and phase equilibrium $>$ Liquid-mixture models): \emph{A liquid mixture and its vapour: fugacity, activity and the models} (\code{mixture-equilibrium}), \emph{Mixture models by the information they require (NRTL · UNIFAC · COSMO-SAC · PC-SAFT)} (\code{four-ways-mixture}), \emph{Local-composition models (Wilson · NRTL · UNIQUAC)} (\code{local-composition}), \emph{UNIFAC (activity coefficients from groups)} (\code{unifac-theory}), \emph{COSMO-SAC} (\code{cosmo-sac-theory}), \emph{Choosing a solvent, or a solvent mixture} (\code{solvent-mixture}), \emph{Binary parameters from measured data} (\code{database-to-parameters}) and \emph{Validity of fitted activity-coefficient models} (\code{fitted-model-limits}); the order is a suggestion, not a lock.  Since 2026-12-06 they are handbook chapters
 (\file{docs/design/c535-handbook-chapter.md}): the opening paragraph is the summary, the figure and its controls follow at once, one
 section per quantity or model titled by it, worked examples where the quantity is defined, optional problems last, and nothing waits for
 an answer.  Each chapter states the engine's relation with its file and gives the textbook form beside it where they differ.
+
+\subsection*{A liquid mixture and its vapour \quad(\code{tool=mixture-equilibrium})}\label{sec:edu-mixture-equilibrium}
+The first chapter of the Liquid-mixture models family, written as a handbook chapter.  It starts at the system, before any model: a liquid
+mixture in contact with its vapour at fixed temperature and pressure, and the criterion that each component has one fugacity in the two phases,
+$f_i^{\mathrm{L}}=f_i^{\mathrm{V}}$.  The first figure is the closed vessel with the two phases and the equality at the interface.  Sections, each
+titled by its quantity: the criterion of equilibrium; the two ways to write the fugacity of the liquid, gamma-phi (the activity coefficient, with
+the saturated-vapour coefficient and the Poynting factor in the reference) and phi-phi (one equation of state), in a figure that sets the routes
+from the general form to Raoult's law; modified Raoult's law as the low-pressure case and Raoult's law as $\gamma_i=1$; the activity coefficient as
+the derivative of the excess Gibbs energy, with the Gibbs--Duhem equation as a check; positive and negative deviations, the azeotrope and the
+condition for a liquid to split in two (taken further in \emph{How many phases}); and the map of the family, which model asks for which
+information (data of the pair for Wilson, NRTL and UNIQUAC, the groups for UNIFAC, the screening charge for COSMO-SAC, an equation of state for
+PC-SAFT) and what lies outside it (electrolytes, dissolved gases).  The worked example is a live run of \code{choupoProps} on ethanol and water at
+343.15\,K, the ideal solution and NRTL: the engine's bubble and dew pressures and activity coefficients along the composition, and, as page
+arithmetic on the engine's rows, the excess Gibbs energy, the reconstruction of the bubble pressure and vapour composition by modified Raoult's law,
+the Gibbs--Duhem residual by finite differences (a truncation error, shown against the terms it balances), the azeotrope between two rows and the
+curvature of the Gibbs energy of mixing.  Four open problems on new states (a Margules binary with its azeotrope, the coefficients from an excess
+Gibbs energy, the corrections of gamma-phi, a symmetric mixture that splits) close the chapter, each with its worked solution folded apart from the
+statement and the error most often made; the chapter has no multiple-choice questions.  Theory: Section~\ref{sec:mixture-equilibrium}.
+\declaredanchor{sec:mixture-equilibrium}
 
 \subsection*{Liquid-mixture models and the information each requires \quad(\code{tool=four-ways-mixture})}\label{sec:edu-four-ways-mixture}
 The models of a liquid mixture ordered by the information each requires about the pair, written as a handbook chapter with a live

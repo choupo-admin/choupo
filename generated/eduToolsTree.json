@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 133,
+      "chapterCount": 134,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -81,6 +81,12 @@
           "label": "Solid-liquid",
           "why": "Pair parameters regressed from the solubility of a solid, and what a fitted pair can be trusted for.",
           "href": "/app/?workspace=methods&tool=sle-pair"
+        },
+        {
+          "tool": "mixture-equilibrium",
+          "label": "System",
+          "why": "A liquid mixture in contact with its vapour: equal fugacities, gamma-phi and phi-phi, modified Raoult, the activity coefficient and the map of the models.",
+          "href": "/app/?workspace=methods&tool=mixture-equilibrium"
         },
         {
           "tool": "four-ways-mixture",
@@ -943,7 +949,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 28,
+      "chapterCount": 29,
       "chapters": [
         {
           "tool": "thermodynamic-system",
@@ -998,6 +1004,12 @@
           "label": "Solid-liquid",
           "why": "Pair parameters regressed from the solubility of a solid, and what a fitted pair can be trusted for.",
           "href": "/app/?workspace=methods&tool=sle-pair"
+        },
+        {
+          "tool": "mixture-equilibrium",
+          "label": "System",
+          "why": "A liquid mixture in contact with its vapour: equal fugacities, gamma-phi and phi-phi, modified Raoult, the activity coefficient and the map of the models.",
+          "href": "/app/?workspace=methods&tool=mixture-equilibrium"
         },
         {
           "tool": "four-ways-mixture",
@@ -1217,7 +1229,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 11,
+      "chapterCount": 12,
       "chapters": [
         {
           "tool": "two-roots",
@@ -1242,6 +1254,12 @@
           "label": "Solid-liquid",
           "why": "Pair parameters regressed from the solubility of a solid, and what a fitted pair can be trusted for.",
           "href": "/app/?workspace=methods&tool=sle-pair"
+        },
+        {
+          "tool": "mixture-equilibrium",
+          "label": "System",
+          "why": "A liquid mixture in contact with its vapour: equal fugacities, gamma-phi and phi-phi, modified Raoult, the activity coefficient and the map of the models.",
+          "href": "/app/?workspace=methods&tool=mixture-equilibrium"
         },
         {
           "tool": "four-ways-mixture",
@@ -1389,13 +1407,19 @@
         "mixtures"
       ],
       "line": null,
-      "intro": "Seven chapters in a handbook's order: liquid-mixture models by the information each requires, the local-composition equations, UNIFAC, COSMO-SAC, the choice of a solvent, the regression of a pair on measured data, and the validity of a fitted model.",
-      "entry": "four-ways-mixture",
+      "intro": "Eight chapters in a handbook's order: a liquid mixture and its vapour, liquid-mixture models by the information each requires, the local-composition equations, UNIFAC, COSMO-SAC, the choice of a solvent, the regression of a pair on measured data, and the validity of a fitted model.",
+      "entry": "mixture-equilibrium",
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 7,
+      "chapterCount": 8,
       "chapters": [
+        {
+          "tool": "mixture-equilibrium",
+          "label": "System",
+          "why": "A liquid mixture in contact with its vapour: equal fugacities, gamma-phi and phi-phi, modified Raoult, the activity coefficient and the map of the models.",
+          "href": "/app/?workspace=methods&tool=mixture-equilibrium"
+        },
         {
           "tool": "four-ways-mixture",
           "label": "Models",
@@ -4319,6 +4343,12 @@
       "id": "sentence-to-decision",
       "home": "regression-validation",
       "family": "regression-validation",
+      "referencedFrom": []
+    },
+    {
+      "id": "mixture-equilibrium",
+      "home": "mixtures",
+      "family": "mixtures",
       "referencedFrom": []
     },
     {

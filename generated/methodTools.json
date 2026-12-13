@@ -436,6 +436,7 @@
         "pcsaft-theory",
         "how-many-phases",
         "sle-pair",
+        "mixture-equilibrium",
         "four-ways-mixture",
         "local-composition",
         "unifac-theory",
@@ -735,9 +736,15 @@
     {
       "id": "mixtures",
       "title": "Liquid-mixture models",
-      "intro": "Seven chapters in a handbook's order: liquid-mixture models by the information each requires, the local-composition equations, UNIFAC, COSMO-SAC, the choice of a solvent, the regression of a pair on measured data, and the validity of a fitted model.",
+      "intro": "Eight chapters in a handbook's order: a liquid mixture and its vapour, liquid-mixture models by the information each requires, the local-composition equations, UNIFAC, COSMO-SAC, the choice of a solvent, the regression of a pair on measured data, and the validity of a fitted model.",
       "href": "/app/?workspace=methods&family=mixtures",
       "steps": [
+        {
+          "tool": "mixture-equilibrium",
+          "label": "System",
+          "why": "A liquid mixture in contact with its vapour: equal fugacities, gamma-phi and phi-phi, modified Raoult, the activity coefficient and the map of the models.",
+          "href": "/app/?workspace=methods&tool=mixture-equilibrium"
+        },
         {
           "tool": "four-ways-mixture",
           "label": "Models",
@@ -1571,8 +1578,8 @@
       ]
     }
   ],
-  "liveTools": 133,
-  "registryTools": 133,
+  "liveTools": 134,
+  "registryTools": 134,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -1757,6 +1764,20 @@
         "reference"
       ],
       "href": "/app/?workspace=methods&tool=sentence-to-decision"
+    },
+    {
+      "id": "mixture-equilibrium",
+      "label": "A liquid mixture and its vapour: fugacity, activity and the models",
+      "blurb": "Fugacity, gamma-phi and phi-phi, activity, and the map of the models.",
+      "level": "core",
+      "discipline": "Thermodynamics",
+      "teaches": "The system of every liquid-mixture model: a liquid in contact with its vapour at fixed temperature and pressure and the criterion of equal fugacities; the two ways to write the fugacity of the liquid (gamma-phi with the saturated-vapour coefficient and the Poynting factor in the reference, and phi-phi with one equation of state); modified Raoult's law as the low-pressure case and Raoult's law as gamma = 1; the activity coefficient as the derivative of the excess Gibbs energy and the Gibbs-Duhem equation as a check; positive and negative deviations, the azeotrope and the condition for a liquid to split in two; the map of the family (which model asks for which information, and what lies outside it: electrolytes and dissolved gases). One live engine run, ethanol and water at 343.15 K with the ideal solution and NRTL, with the modified Raoult reconstruction, the Gibbs-Duhem residual and the azeotrope read on its rows, and four problems on new states.",
+      "origins": [
+        "engine",
+        "page",
+        "assumption"
+      ],
+      "href": "/app/?workspace=methods&tool=mixture-equilibrium"
     },
     {
       "id": "four-ways-mixture",

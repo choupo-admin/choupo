@@ -67,7 +67,7 @@ export type MethodToolId =
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
   | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "column-system" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation"
   | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments"
-  | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "four-ways-mixture"
+  | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "mixture-equilibrium" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "unifac-theory"
   | "pcsaft-theory" | "ponchon-savarit" | "claus-gibbs"
   | "sle-pair"
@@ -653,6 +653,21 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "reference"],
     teaches: "The specification of a fit request, the weighted least-squares fit of an NRTL pair and the weights the engine uses, the held-out error and its measurement floor, the independence of the test, the acceptance band declared before the fit, the coverage of the verdict over the requested range, and the statement of a decision, on the shipped methanol-water case.",
     theory: "ch:fittable",
+  },
+  //  C674 (2026-12-13), review finding S2 of 2026-12-12: the DOOR of the Liquid-mixture models family.  The
+  //  chapter starts at the system, a liquid mixture in contact with its vapour, writes the equality of
+  //  fugacities, the gamma-phi and phi-phi routes, modified Raoult as the low-pressure case, the activity
+  //  coefficient as the derivative of the excess Gibbs energy (Gibbs-Duhem as a check), deviations, the
+  //  azeotrope and the split into two liquids, and the map of the family; its worked example is a live run
+  //  of two composition scans of choupoProps on ethanol + water at 343.15 K.
+  {
+    id: "mixture-equilibrium", level: "core",
+    blurb: "Fugacity, gamma-phi and phi-phi, activity, and the map of the models.",
+    label: "A liquid mixture and its vapour: fugacity, activity and the models",
+    discipline: "Thermodynamics", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "The system of every liquid-mixture model: a liquid in contact with its vapour at fixed temperature and pressure and the criterion of equal fugacities; the two ways to write the fugacity of the liquid (gamma-phi with the saturated-vapour coefficient and the Poynting factor in the reference, and phi-phi with one equation of state); modified Raoult's law as the low-pressure case and Raoult's law as gamma = 1; the activity coefficient as the derivative of the excess Gibbs energy and the Gibbs-Duhem equation as a check; positive and negative deviations, the azeotrope and the condition for a liquid to split in two; the map of the family (which model asks for which information, and what lies outside it: electrolytes and dissolved gases). One live engine run, ethanol and water at 343.15 K with the ideal solution and NRTL, with the modified Raoult reconstruction, the Gibbs-Duhem residual and the azeotrope read on its rows, and four problems on new states.",
+    theory: "sec:mixture-equilibrium",
   },
   {
     //  THE MODELS LESSON the owner asked for by name (2026-08-31: "o COSMO,

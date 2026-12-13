@@ -61,7 +61,7 @@ describe("method families", () => {
       expect(familyOf(id)?.id).toBe("phase-equilibrium");
     for (const id of ["two-roots", "pcsaft-theory"] as const)
       expect(familyOf(id)?.id).toBe("equations-of-state");
-    for (const id of ["four-ways-mixture", "local-composition", "unifac-theory", "cosmo-sac-theory", "solvent-mixture", "database-to-parameters", "fitted-model-limits"] as const)
+    for (const id of ["mixture-equilibrium", "four-ways-mixture", "local-composition", "unifac-theory", "cosmo-sac-theory", "solvent-mixture", "database-to-parameters", "fitted-model-limits"] as const)
       expect(familyOf(id)?.id).toBe("mixtures");
     // C674 S1: Heat keeps entu and merkel (and the two streams); the exergy of a stream and the
     // utilities and the pinch are in other nodes (the exergy node has ONE chapter: no family).
@@ -73,11 +73,11 @@ describe("method families", () => {
     for (const id of ["rayleigh", "residue-curves"] as const)
       expect(familyOf(id)?.id).toBe("distillation");
   });
-  it("the mixtures family URL opens the Models chapter, and Limits is its last", () => {
+  it("the mixtures family URL opens the System chapter, and Limits is its last", () => {
     const g = globalThis as { window?: unknown };
     const saved = g.window;
     g.window = { location: { search: "?workspace=methods&family=mixtures" } };
-    try { expect(bootTool()).toBe("four-ways-mixture"); } finally { g.window = saved; }
+    try { expect(bootTool()).toBe("mixture-equilibrium"); } finally { g.window = saved; }
     const ids = METHOD_FAMILIES.find((f) => f.id === "mixtures")!.steps.map((x) => x.tool);
     expect(ids[ids.length - 1]).toBe("fitted-model-limits");
   });
