@@ -31647,6 +31647,43 @@ $\delta(T)=f(T)-f(T_{\!0})$.  The shipped example is the case-local NaCl record 
 series carries the 1977 deviation on the Appelo anchor.  Without
 \code{use deviation} the gate fails row (a) by name.
 
+\paragraph{A fitted series: K--OH from Holmes \& Mesmer 1998.}  The
+K--OH record is the shipped example of \code{origin fitted;}.  Holmes \& Mesmer
+(J.~Chem.~Thermodyn.~30, 311; doi:10.1006/jcht.1997.0301) measured the
+isopiestic osmotic coefficients of KOH(aq) at 383.25, 413.12 and 443.09~K
+(Table~1, molality to about $6.7$~mol\,kg$^{-1}$), fitted $\beta^{(0)}$,
+$\beta^{(1)}$, $C^\phi$ at those three temperatures (Table~2) and tabulate their
+own smoothed $\ln\gamma_\pm$ (Table~4) at 323.15, 373.15 and 423.15~K.  Joining
+the three Table~2 rows exactly through three terms would put an unsupported
+minimum in $\beta^{(1)}$ near 338~K and miss the paper's smoothed values by up to
+$0.14$ in $\ln\gamma_\pm$ at 323~K.  The record therefore keeps the
+$25^\circ$C set of Pitzer \& Mayorga ($0.1298$, $0.320$, $0.0041$) and carries,
+for each quantity, the three-term deviation series \code{invT}, \code{lnT},
+\code{T} \emph{regressed by linear least squares} on the 24 values of the
+paper's Table~4 at 323.15, 373.15 and 423.15~K ($m=0.1$--$5$), with the engine's
+own $A_\phi(T)$ (it differs from the paper's by $0.04$--$0.15\,\%$ at 383--443~K).
+Residual: at most $1\times10^{-4}$ in $\ln\gamma_\pm$ (the three temperatures
+fix the three terms); two terms leave $0.02$ at 323~K, against $0.14$, $0.43$
+and $0.62$ at 323, 373 and 423~K for the constant-$25^\circ$C values the pair
+used before.  The paper's Table~4 at 298.15~K follows its own $25^\circ$C set
+and differs from the record's by at most $0.016$ in $\ln\gamma_\pm$.  The
+columns at 473 and 523~K are the paper's extrapolation and were not used.  The
+paper's smooth model (eq.~14, Table~3) was not adopted: its $25^\circ$C set
+($0.150$, $0.226$, $0.000$) differs from Pitzer \& Mayorga's and would move every
+$25^\circ$C result.  Validity $298$--$443$~K.  \emph{Check, not fit:} the
+measured Table~1 rows give AAD $5.8\times10^{-3}$, $8.5\times10^{-3}$ and
+$8.7\times10^{-3}$ in $\phi$ at 383, 413 and 443~K against the paper's own
+$s(\phi)=2.6$, $2.4$, $3.4\times10^{-3}$: the smoothed Table~4 and the isopiestic
+rows are not one curve above 373~K, and the record follows Table~4.  Against
+Christov \& M{\o}ller (Geochim.\ Cosmochim.\ Acta 68, 1309, Table~2) the record's
+$\phi$ at $1$~mol\,kg$^{-1}$ is lower by $0.012$--$0.018$ at 50--110$^\circ$C, and
+their $\beta^{(1)}$ is about twice as large there; the two agree within $0.03$
+at 140--170$^\circ$C.  That disagreement exceeds the stated uncertainty of
+Holmes \& Mesmer and is recorded in the pair's header, not fitted.  The case
+\code{pitzer\_koh\_holmes\_mesmer\_T} sets $\phi$ against the Table~1
+measurements; it is a consistency check against data that are not the fit's
+target.
+
 \paragraph{The refusals.}  Each names the record and the remedy.
 \begin{itemize}
 \item \code{temperatureSeries} block without \code{tCorrelationForm

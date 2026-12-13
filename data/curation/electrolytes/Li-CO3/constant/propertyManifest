@@ -958,7 +958,7 @@ propertyManifest
         "parameters/Pitzer/pairs/K-HSO4.dat"  "f575874d2e644316a5b9fc0999c5fb6ea49e7be607f17c6a4a255295ffed2ab7";
         "parameters/Pitzer/pairs/K-I.dat"  "b175bf630421da73c640456fd6f0890f55a7a738f5b6b59a9e4cdf2dcbdb65d9";
         "parameters/Pitzer/pairs/K-NO3.dat"  "24ca5ffd56501a232b76dc6b0be03c65c712f1e5cb96ca45d7d30bfe076294e1";
-        "parameters/Pitzer/pairs/K-OH.dat"  "04f60860dcaf88a14a61299ef698c5b78a568060c48ef483f66aa4a7b95f165b";
+        "parameters/Pitzer/pairs/K-OH.dat"  "2000d0e699a6416fb167e578d0840a35c395d05df6eb5ae2f25a857d1d05ff72";
         "parameters/Pitzer/pairs/K-SO4.dat"  "047ff4242b740cd13184d632b32597d27ab96cf80f6e522a4bf6cb7a269423ec";
         "parameters/Pitzer/pairs/Li-Acetate.dat"  "e3bbd6e77e6775d83639bef287aea11fdfba9e4b4ebeabf9c165dc3ba0721ca4";
         "parameters/Pitzer/pairs/Li-Br.dat"  "7a55bee2bea960797c2092e65a96e2f14b16dcd6f5d40e5f8ca023383030d71a";

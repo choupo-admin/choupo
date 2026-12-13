@@ -1,0 +1,21 @@
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+diag    koh_383K               aw_1m            0.967129607682     1e-4
+diag    koh_383K               gamma_pm_1m      0.602288120548     1e-4
+diag    koh_383K               gamma_pm_3m      0.675077394706     1e-4
+diag    koh_383K               phi_1m           0.927637019581     1e-4
+diag    koh_383K               phi_AAD_pct      0.482089085175     1e-4
+diag    koh_383K               phi_nMeas        9                  1e-4
+diag    koh_413K               aw_1m            0.96818821363      1e-4
+diag    koh_413K               gamma_pm_1m      0.547573709482     1e-4
+diag    koh_413K               gamma_pm_3m      0.56936570236      1e-4
+diag    koh_413K               phi_1m           0.89727380066      1e-4
+diag    koh_413K               phi_AAD_pct      0.787006769465     1e-4
+diag    koh_413K               phi_nMeas        10                 1e-4
+diag    koh_443K               aw_1m            0.969109762189     1e-4
+diag    koh_443K               gamma_pm_1m      0.494874305955     1e-4
+diag    koh_443K               gamma_pm_3m      0.493252870769     1e-4
+diag    koh_443K               phi_1m           0.870868715884     1e-4
+diag    koh_443K               phi_AAD_pct      0.890333067015     1e-4
+diag    koh_443K               phi_nMeas        11                 1e-4
