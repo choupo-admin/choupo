@@ -104,11 +104,11 @@ describe("method families", () => {
     g.window = { location: { search: "?workspace=methods&family=adsorption" } };
     try { expect(bootTool()).toBe("adsorption-isotherms"); } finally { g.window = saved; }
   });
-  it("the distillation family URL opens the Flash chapter", () => {
+  it("the distillation family URL opens the chapter The column as a system", () => {
     const g = globalThis as { window?: unknown };
     const saved = g.window;
     g.window = { location: { search: "?workspace=methods&family=distillation" } };
-    try { expect(bootTool()).toBe("flash-operating-line"); } finally { g.window = saved; }
+    try { expect(bootTool()).toBe("column-system"); } finally { g.window = saved; }
   });
   it("Scale-up follows Bed in the adsorption family", () => {
     const ids = METHOD_FAMILIES.find((f) => f.id === "adsorption")!.steps.map((x) => x.tool);

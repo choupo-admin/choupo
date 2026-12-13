@@ -42177,6 +42177,130 @@ property dictionary of \file{column09\_tray\_hydraulics}; every number of the gl
 figure is one that case publishes.  \file{tutorials/steady/distillation/column36\_glass\_pilot} is its laboratory-pilot size (0.18\,m bore), the case of the 3D glass column.
 \end{tutoriallink}
 
+\section{The column as a system: the balances that hold for every variant}\label{sec:column-system}
+
+(The balances are the textbook ones \cite{SeaderHR2016}; this section is the
+account of the chapter \emph{The column as a system} of the EduTools, the first
+chapter of the Distillation family, and of what its worked example reads from
+the engine.  Section~\ref{sec:column-as-a-system} gives what the engine publishes
+stage by stage and the glass column that draws it.)
+
+\begin{whatyoulllearn}
+That a column with one feed and two products is closed by the overall,
+component and energy balances written on one boundary before any stage is
+solved; how reflux, boil-up and the two duties follow; how a balance on a section
+is the operating line; why two specifications, and no more, are free once the
+feed, the pressure, the number of stages and the feed stage are fixed; and which
+variants of the column the balances cover unchanged and which chapter treats
+each.
+\end{whatyoulllearn}
+
+\subsection*{The boundary and the overall balances}
+
+At steady state, with one feed $F$ of composition $z_i$, a distillate $D$ and a
+bottoms $B$, and no reaction,
+\begin{equation}\label{eq:cs-overall}
+F=D+B,\qquad F\,z_i=D\,x_{D,i}+B\,x_{B,i}.
+\end{equation}
+For a binary mixture and its light component the elimination of $B$ gives the
+split of the feed,
+\begin{equation}\label{eq:cs-split}
+\frac{D}{F}=\frac{z-x_B}{x_D-x_B},
+\end{equation}
+so two of the three quantities $D$, $x_D$, $x_B$ fix the third.  With a reaction
+a term $\nu_i\dot\xi$ is added to each component balance and the moles of the
+total are conserved only when $\sum_i\nu_i=0$; each further feed, side draw or
+product adds one term.
+
+\subsection*{Condenser, reboiler and the energy balance}
+
+With a total condenser the reflux is $L_0=R\,D$, the vapour leaving the top stage
+$V_1=(R+1)\,D$ and the heat removed (taken positive here, the engine prints
+\code{Q\_condenser\_kW} negative)
+\begin{equation}\label{eq:cs-condenser}
+Q_C=V_1\,h_{V,1}-(L_0+D)\,h_{L,D}.
+\end{equation}
+At the foot, with the reboiler as stage $N$,
+\begin{equation}\label{eq:cs-reboiler}
+L_{N-1}=V_N+B,\qquad Q_R=V_N\,h_{V,N}+B\,h_{L,B}-L_{N-1}\,h_{L,N-1},
+\end{equation}
+and the boundary of the whole column is crossed by the feed, the two products
+and the two duties,
+\begin{equation}\label{eq:cs-energy}
+F\,h_F+Q_R=D\,h_D+B\,h_B+Q_C,\qquad Q_R-Q_C=D\,h_D+B\,h_B-F\,h_F.
+\end{equation}
+Only differences of enthalpy enter, so the datum cancels (the engine's is the
+elements datum).  With equal molar latent heats $\lambda$ and constant molar
+overflow, a saturated-liquid feed leaves $V'=V_1$ below the feed and
+$Q_R\approx Q_C$, and a saturated-vapour feed gives $V'=V_1-F$ and lowers the
+reboiler duty by $F\lambda$ at an unchanged $Q_C$.
+
+\subsection*{The balance on a section}
+
+An envelope above a cut after stage $j$ holds the condenser and stages $1$ to
+$j$; for $j<N_F$ the feed is not inside it, and
+\begin{equation}\label{eq:cs-section}
+V_{j+1}=L_j+D,\qquad V_{j+1}\,y_{j+1}=L_j\,x_j+D\,x_D.
+\end{equation}
+Below the feed ($j\ge N_F$) the envelope that holds the reboiler gives
+$L_j=V_{j+1}+B$ and $L_j\,x_j=V_{j+1}\,y_{j+1}+B\,x_B$.  For constant molar
+flows Eq.~\eqref{eq:cs-section} is the straight line
+$y_{j+1}=\tfrac{R}{R+1}\,x_j+\tfrac{x_D}{R+1}$.  The page does not assume
+constant flows: it applies the two balances, stage by stage, to the compositions
+the engine solved, which are Eqs.~\eqref{eq:colsys-traffic-top} and
+\eqref{eq:colsys-traffic-bottom}.
+
+\subsection*{Degrees of freedom}
+
+With the feed (flow, composition, thermal state), the pressure, the number of
+stages and the feed stage fixed, a column with a total condenser, a reboiler and
+no side draw has two free specifications, $N_\mathrm{free}=2$.  Any two
+independent quantities may be given (for instance $D$ and $R$, or $x_D$ and
+$x_B$); two quantities tied by Eq.~\eqref{eq:cs-overall} are not independent, and
+$D$, $x_D$, $x_B$ together over-specify the column by one.  The count is the
+chapter's own, for the column of its figure; it does not say that the two chosen
+specifications can be met with the stages given.
+
+\subsection*{The variants and the chapters that treat them}
+
+The balances are written on the boundary and do not depend on what lies inside
+it.  A packed column replaces the stage by a height of packing through the
+height equivalent to a theoretical plate (chapter \emph{Models}); a batch column
+writes the balances as differential balances on the still (chapter
+\emph{Batch}); an azeotropic or extractive column has the solvent as a second feed
+and limited product compositions (chapter \emph{Azeotropic}); a column under
+vacuum or pressure keeps the balances and changes the temperatures and the
+relative volatility (chapter \emph{Design}); sequences of columns are treated
+in Chapter~\ref{ch:column-network}.  Reactive columns, columns with several
+feeds, side draws or a partial condenser, and absorbers and strippers (which
+have no condenser and no reboiler) are named in the chapter and treated in no
+chapter of the family.  The division is the chapter's own, written from the
+balances; no source is recorded as read for it.
+
+\subsection*{What the worked example reads, and validity}
+
+The example runs \file{tutorials/steady/distillation/column36\_glass\_pilot} live.
+Every flow, composition, temperature, duty and enthalpy flow shown is the
+engine's (kpis, stream rows, the \code{columnParts} streams and the stage
+profile); each sum, product and difference, and the stage flows of
+Eq.~\eqref{eq:cs-section}, is arithmetic of the page on them and is marked so.
+On that run $F-D-B$, the component residuals and the energy residual of
+Eq.~\eqref{eq:cs-energy} are zero to the solver's tolerance, and
+$(R+1)D$, $RD$ and $V_N+B$ equal the overhead, reflux and sump streams.  The
+validity limits are those of Section~\ref{sec:column-as-a-system}: a drawn stage
+is an equilibrium stage, the case is steady, and the energy balance is closed on
+the column as a whole, because the engine publishes no enthalpy for the overhead
+vapour.  The relations that call for constant molar overflow (the slope
+$R/(R+1)$ and the equal duties for a saturated-liquid feed) hold to the extent
+that equal latent heats, adiabatic operation and a negligible heat of mixing
+hold.
+
+\begin{tutoriallink}
+\file{tutorials/steady/distillation/column36\_glass\_pilot} --- the benzene/toluene
+full-MESH pilot column whose run the chapter reads; see its \file{README.md} for the
+numbers the run prints.
+\end{tutoriallink}
+
 \section{Designing a network of columns}\label{ch:column-network}
 
 \begin{whatyoulllearn}

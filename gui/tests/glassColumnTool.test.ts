@@ -37,14 +37,16 @@ const draw = (r: RunResult | null, initial: GlassCase = "pilot"): string =>
 const text = (h: string): string => h.replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/\s+/g, " ");
 
 describe("wiring", () => {
-  it("is a live tool of Distillation, right after the entry chapter", () => {
+  it("is a live tool of Distillation, right after the entry chapters (the system, then the flash)", () => {
     const t = METHOD_TOOLS.find((m) => m.id === "glass-column")!;
     expect(t.status).toBe("live");
     expect(t.theory).toBe(GLASS_THEORY_LABEL);
     expect(familyOf("glass-column")?.id).toBe("distillation");
     const fam = METHOD_FAMILIES.find((x) => x.id === "distillation")!;
-    expect(fam.steps[0]!.tool).toBe("flash-operating-line");
-    expect(fam.steps[1]!.tool).toBe("glass-column");
+    //  C674 (2026-12-13): the column as a system is the FIRST chapter, the flash its second
+    expect(fam.steps[0]!.tool).toBe("column-system");
+    expect(fam.steps[1]!.tool).toBe("flash-operating-line");
+    expect(fam.steps[2]!.tool).toBe("glass-column");
   });
   it("its Theory Guide section exists", () => {
     expect(read("docs/theoryGuide.tex")).toContain(`\\label{${GLASS_THEORY_LABEL}}`);

@@ -65,7 +65,7 @@ export type MethodToolId =
   | "what-is-temperature" | "flash-operating-line" | "bjerrum" | "salt-mixing"
   | "thermometer-trust" | "property-trust" | "property-data-sources"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
-  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "glass-column" | "heat-between-two-streams" | "reactor-balances"
+  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "column-system" | "glass-column" | "heat-between-two-streams" | "reactor-balances"
   | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "unifac-theory"
@@ -819,6 +819,22 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "assumption"],
     teaches: "The equilibrium flash as one stage: the component balance as an operating line of slope -L/V through (z, z) on the x-y diagram, the vapour fraction by the lever rule, K-values as the engine's thermodynamics gives them, the Rachford-Rice equation with the engine's phase test and solver, and the bubble and dew points as its two limits.",
     theory: "ch:flash",
+  },
+  //  C674 (2026-12-13): the DOOR of the Distillation family.  The chapter starts at the column as
+  //  a system (feed, two products, reflux, two duties), writes the balances that hold for every
+  //  variant of it, and says which chapter of the family treats which variant.  Its example is a
+  //  live run of steady/distillation/column36_glass_pilot.  KIND "construction" like its
+  //  neighbours; it is registered AFTER the flash, so the rule "the flash comes first among the
+  //  constructions" (flashOperatingLineTool.test.ts) is read on registry order, while the family
+  //  order of the chapters is the curriculum tree's.
+  {
+    id: "column-system", level: "core",
+    blurb: "Balances of feed, products, reflux and duties that hold for every column.",
+    label: "The column as a system",
+    discipline: "Separations & phase equilibria", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "A distillation column as a system with one boundary: the overall and component balances of feed, distillate and bottoms, the reflux and the condenser, the boil-up and the reboiler, the energy balance with the two duties and the state of the feed, the balance on a section as the operating line, the degrees of freedom and the independence of specifications; the variants of industry (packing, batch, reactive, azeotropic, vacuum, several feeds) and the chapter that treats each; the pilot column of the engine run live with every balance closing, and five open problems on new states with worked solutions.",
+    theory: "sec:column-system",
   },
   {
     id: "glass-column", level: "core",

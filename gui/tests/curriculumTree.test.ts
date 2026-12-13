@@ -57,7 +57,7 @@ describe("the tree covers the live tools exactly once", () => {
       for (const c of node.children) if (isChapterRef(c)) seen.push(c.tool);
     expect(seen.length).toBe(new Set(seen).size);
     expect([...seen].sort()).toEqual([...live].sort());
-    expect(live.length).toBe(129);
+    expect(live.length).toBe(130);
     expect(idx.duplicates).toEqual([]);
     for (const t of live) expect(idx.homeOf.has(t), t).toBe(true);
   });
@@ -83,7 +83,7 @@ describe("the tree covers the live tools exactly once", () => {
   it("to-write nodes and chapters are in the file and in no derived view", () => {
     const towrite: string[] = [];
     for (const { node } of idx.nodes) for (const c of node.children) if (isToWrite(c)) towrite.push(c.toWrite);
-    expect(towrite.length).toBe(13);
+    expect(towrite.length).toBe(12);
     const hidden = idx.nodes.filter(({ node }) => !idx.published(node)).map(({ node }) => node.id);
     expect(hidden).toContain("balances");
     expect(hidden).toContain("pure-fluids-cycles");
@@ -150,7 +150,7 @@ describe("?family= and ?node= accept any node of the tree", () => {
       }
     }
     expect(withUrl("?workspace=methods&family=thermo")).toBe("thermodynamic-system");
-    expect(withUrl("?workspace=methods&family=separations")).toBe("flash-operating-line");
+    expect(withUrl("?workspace=methods&family=separations")).toBe("column-system");
   });
   it("an unknown or unpublished id goes back to the home, no error", () => {
     expect(withUrl("?workspace=methods&family=no-such-node")).toBeNull();
