@@ -44,7 +44,8 @@ export const GLASS_STEPS: readonly LessonStep[] = [
       + "as distillate and the rest, the reflux, returns to the top plate.  The liquid at the foot leaves as "
       + "bottoms.  Each plate is coloured by the mole fraction of the more volatile component in its liquid, on "
       + "the ramp of the legend.  Arrow widths are proportional to the molar flows the engine solves for.  The "
-      + "mouse wheel zooms, a drag turns the view, and a click on a plate opens its card.",
+      + "wheel scrolls the page, Ctrl and the wheel zoom the view, a drag turns it (two fingers on a phone), and a "
+      + "click on a plate opens its card.",
   },
   {
     n: 2,

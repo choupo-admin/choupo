@@ -26,7 +26,7 @@
 \*---------------------------------------------------------------------------*/
 
 import { useMemo, useState } from "react";
-import { Box, Group, Loader, SegmentedControl, Stack, Text } from "@mantine/core";
+import { Group, Loader, SegmentedControl, Stack, Text } from "@mantine/core";
 
 import { useMethodRun, type DictOverride } from "../../case/methodRun.js";
 import type { RunResult } from "../../adapters/SolverAdapter.js";
@@ -133,7 +133,9 @@ export function GlassColumnTool({ result, initial = "pilot" }: { result?: RunRes
     limits: GLASS_LIMITS,
     blocks: glassBlocks(view),
   };
-  return <Box><LessonDocument tool="glass-column" doc={doc} /></Box>;
+  //  no wrapper: the lesson document is its own scroll container and needs the
+  //  workspace height (a <Box> here stopped the page from scrolling, Vítor 12-13)
+  return <LessonDocument tool="glass-column" doc={doc} />;
 }
 
 export default GlassColumnTool;
