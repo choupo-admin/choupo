@@ -874,7 +874,10 @@ SEALED_COPIES_ADOPTED = {}     # C413 slice 2: aceticAcid02_plant flipped to pin
 #  check_record_law_values from `choupoProps --record-law-checks`: a record
 #  that does not load leaves every law it holds outside that gate, so the
 #  count may only shrink, and a record carrying a `check` may never be one.
-RECORDS_NOT_LOADABLE = 64
+#  65 since lote 29 (2026-12-13): zabuyelite (Li2CO3, C696 S2b-1R) is a mineral
+#  record of the same form as the other solid-phase minerals (no MW at the root,
+#  loaded through the solid-phase door), and it carries no `check`.
+RECORDS_NOT_LOADABLE = 65
 
 RECORDS_NOT_LOADABLE_DEBT = {
     "why": "These catalogue records cannot be loaded as a component on their "
