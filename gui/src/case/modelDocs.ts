@@ -292,6 +292,7 @@ const OP_DEST: Record<string, { pdf: string; dest?: string }> = {
   scalingScan:       { pdf: "theoryGuide.pdf", dest: "ch:speciation" },    // + the speciation->SI scaling link
   exchange:          { pdf: "theoryGuide.pdf", dest: "ch:ion-exchange" },  // Gaines-Thomas mass action
   pitzerActivity:    { pdf: "theoryGuide.pdf", dest: "ch:electrolytes" },  // ionic strength, phi, Pitzer 1:1
+  ionActivity:       { pdf: "theoryGuide.pdf", dest: "sec:bromley-engineering" },  // gamma+-/phi of one salt by a per-ion model (Bromley)
   electrolyteActivity: { pdf: "theoryGuide.pdf", dest: "ch:electrolytes" },
   electrolyteMixingFit: { pdf: "theoryGuide.pdf", dest: "par:hmw-mixing-fit" },  // theta/psi from solubilities (C570)
   enrtlMixedSolvent: { pdf: "theoryGuide.pdf", dest: "sec:enrtl-mixed" },  // Chen & Song segment eNRTL
@@ -450,6 +451,7 @@ const PROPS_MODEL_DEST: Record<string, ModelDest> = {
   LevenbergMarquardt: { guide: "theory", dest: "ch:lm" },
   Joback:             { guide: "props",  dest: "ch:joback" },
   pitzerHMW:          { guide: "theory", dest: "ch:pitzer-hmw" },
+  bromley:            { guide: "theory", dest: "sec:bromley-engineering" },  // C698 S1: engineering rung, one excess-Gibbs surface
   PPR78:              { guide: "theory", dest: "ch:cubic-eos" },
   Thiele:             { guide: "theory", dest: "ch:thiele" },
   ratelaw:            { guide: "theory", dest: "eq:ratelaw" },

@@ -1,0 +1,73 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  bromley_gamma_hamer_wu
+  ======================
+
+  Bromley's 1973 equations (eq. 4, 5, 14 of AIChE J. 19, 313) against the NBS
+  critically-evaluated gamma_pm tables -- Hamer & Wu, J. Phys. Chem. Ref.
+  Data 1 (1972) 1047 -- and Goldberg & Nuttall (1978) for CaCl2, at 25 C.
+  The pair parameters B are Bromley's own Table 1 (data/standards/parameters/
+  Bromley); nothing is refit.  Every ionActivity op also prints its three
+  identity checks (eq. 4 and eq. 5 against the closed forms, and the
+  Gibbs-Duhem consistency of the surface); they are gated at 1e-8.
+
+  HONESTY NOTE: Bromley's B is one number per salt, fitted by its author to
+  data of this vintage; LiCl here is an INDEPENDENT test of the equation, not
+  a fit-consistency row as in the Pitzer case.  Validity I <= 6 mol/kg.
+\*---------------------------------------------------------------------------*/
+
+operations
+(
+    {
+        name      gamma_nacl;
+        type      ionActivity;
+        model     bromley;
+        cation    Na;   anion Cl;
+        molality  { from 0.1; to 6.0; n 60; }
+        validation { dataset "constant/experiments/hamer_wu_1972.dat"; series nacl; }
+        output    { file bromley_nacl.csv; }
+    }
+    {
+        name      gamma_kcl;
+        type      ionActivity;
+        model     bromley;
+        cation    K;   anion Cl;
+        molality  { from 0.1; to 4.5; n 45; }
+        validation { dataset "constant/experiments/hamer_wu_1972.dat"; series kcl; }
+        output    { file bromley_kcl.csv; }
+    }
+    {
+        name      gamma_licl;
+        type      ionActivity;
+        model     bromley;
+        cation    Li;   anion Cl;
+        molality  { from 0.1; to 6.0; n 60; }
+        validation { dataset "constant/experiments/hamer_wu_1972.dat"; series licl; }
+        output    { file bromley_licl.csv; }
+    }
+    {
+        name      gamma_cacl2;
+        type      ionActivity;
+        model     bromley;
+        cation    Ca;   anion Cl;
+        molality  { from 0.1; to 2.0; n 20; }
+        validation { dataset "constant/experiments/goldberg_nuttall_1978_CaCl2.dat"; }
+        output    { file bromley_cacl2.csv; }
+    }
+    {
+        name      gamma_nacl_pitzer;
+        type      ionActivity;
+        model     pitzerHMW;
+        cation    Na;   anion Cl;
+        molality  { from 0.1; to 6.0; n 60; }
+        validation { dataset "constant/experiments/hamer_wu_1972.dat"; series nacl; }
+        output    { file pitzer_nacl.csv; }
+    }
+);

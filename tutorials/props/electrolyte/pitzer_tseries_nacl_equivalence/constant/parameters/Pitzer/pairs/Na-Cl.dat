@@ -1,0 +1,74 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Pitzer pair Na(+) / Cl(-), CASE-LOCAL, in the `temperatureSeries` form.
+  Role: the equivalence witness of C696 S2a-1E.  The standards record carries
+  the Silvester & Pitzer (1977) eqs 30-32 functions in the sp_q* form; this
+  record carries THE SAME numbers as basis terms (conversion of the design,
+  sec. 2.3), so the two runs must print the same ln gamma_pm and phi.
+  The standards record is a HYBRID: 25 C values from Appelo (2015) plus the
+  Silvester-Pitzer DEVIATION sp(T) - sp(298.15).  This record keeps the
+  standards 25 C values and carries the SAME deviation: each printed form is
+  declared `use deviation`.
+\*-----------------------------------------------------------------------------*/
+recordType electrolytePairParameters;
+schemaVersion 1;
+
+model pitzer;
+tCorrelationForm temperatureSeries;
+
+variationOf Na-Cl;
+variationReason "the same Silvester-Pitzer 1977 function as the standards record, written as basis terms (the equivalence witness of C696 S2a)";
+
+pair { cation Na; anion Cl; }
+
+parameters
+{
+    beta0 0.07534;
+    beta1 0.2769;
+    beta2 0.0;
+    Cphi 0.00148;
+    alpha1 2.0;
+    alpha2 12.0;
+}
+
+temperatureSeries
+{
+    // eq 30: q2 (1/T - 1/TR) + q3 ln(T/TR) + q4 (T - TR) + q5 (T^2 - TR^2)
+    beta0
+    (
+        { basis invT; coefficient -777.03; }
+        { basis lnT;  coefficient -4.4706; }
+        { basis T;    coefficient 0.008946; }
+        { basis T2;   coefficient -3.3158e-06; }
+    );
+    // eq 31: q9 (T - TR) + q10 (T^2 - TR^2)
+    beta1
+    (
+        { basis T;  coefficient 6.1608e-05; }
+        { basis T2; coefficient 1.0715e-06; }
+    );
+    // eq 32: q12 (1/T - 1/TR) + q13 ln(T/TR) + q14 (T - TR)
+    Cphi
+    (
+        { basis invT; coefficient 33.317; }
+        { basis lnT;  coefficient 0.09421; }
+        { basis T;    coefficient -4.655e-05; }
+    );
+}
+
+provenance
+{
+    origin        literature;
+    source        "25 C values: Appelo, Appl. Geochem. 55 (2015) 62; temperature functions: Silvester & Pitzer, J. Phys. Chem. 81 (1977) 1822, eqs 30-32, Table IV coefficients, written as basis terms";
+    method        "conversion by the design's sec. 2.3; no refit";
+    fitBasis      inSample;
+    printed
+    {
+        beta0 { form silvesterPitzer1977eq30; coefficients ( 0.0765 -777.03 -4.4706 0.008946 -3.3158e-06 ); use deviation; }
+        beta1 { form silvesterPitzer1977eq31; coefficients ( 0.2664 6.1608e-05 1.0715e-06 ); use deviation; }
+        Cphi  { form silvesterPitzer1977eq32; coefficients ( 0.00127 33.317 0.09421 -4.655e-05 ); use deviation; }
+    }
+    validity
+    {
+        temperature { min 273.15 K; max 573.15 K; }
+    }
+}

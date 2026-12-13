@@ -2000,6 +2000,42 @@ The pH scale is the HMW one (free H+ activity, single-ion convention); the seawa
 \end{tutgolden}
 
 \clearpage
+\tutentry{bromley\_gamma\_hamer\_wu}{tutorials/props/electrolyte/bromley\_gamma\_hamer\_wu}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{gamma\_nacl}\\[-1pt]{\tiny ionActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{gamma\_kcl}\\[-1pt]{\tiny ionActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{gamma\_licl}\\[-1pt]{\tiny ionActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{gamma\_cacl2}\\[-1pt]{\tiny ionActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{gamma\_nacl\_pitzer}\\[-1pt]{\tiny ionActivity}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Bromley (1973) gamma\_pm/phi vs Hamer \& Wu 1972 and Goldberg \& Nuttall 1978 -- NaCl KCl LiCl CaCl2, seawater NaCl vs Pitzer}
+\begin{tutnarrative}
+Bromley's 1973 equations (eq. 4, 5, 14 of AIChE J. 19, 313) against the NBS critically-evaluated gamma\_pm tables -- Hamer \& Wu, J. Phys. Chem. Ref. Data 1 (1972) 1047 -- and Goldberg \& Nuttall (1978) for CaCl2, at 25 C. The pair parameters B are Bromley's own Table 1 (data/standards/parameters/ Bromley); nothing is refit. Every ionActivity op also prints its three identity checks (eq. 4 and eq. 5 against the closed forms, and the Gibbs-Duhem consistency of the surface); they are gated at 1e-8.
+
+HONESTY NOTE: Bromley's B is one number per salt, fitted by its author to data of this vintage; LiCl here is an INDEPENDENT test of the equation, not a fit-consistency row as in the Pitzer case. Validity I <= 6 mol/kg.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{diag}{gamma\_nacl}{aw\_1m}{0.966820119233}
+\goldrow{diag}{gamma\_nacl}{dev\_bromley\_eq4}{1.11022302463e-16}
+\goldrow{diag}{gamma\_nacl}{dev\_bromley\_eq5}{1.83186799063e-15}
+\goldrow{diag}{gamma\_nacl}{dev\_bromley\_gibbsDuhem}{1.54154466969e-12}
+\goldrow{diag}{gamma\_nacl}{gamma\_AAD\_pct}{0.566180370771}
+\goldrow{diag}{gamma\_nacl}{gamma\_nMeas}{8}
+\goldrow{diag}{gamma\_nacl}{gamma\_pm\_1m}{0.656160979126}
+\goldrow{diag}{gamma\_nacl}{gamma\_pm\_3m}{0.720451801652}
+\goldrow{diag}{gamma\_nacl}{phi\_1m}{0.93652012877}
+\goldrow{diag}{gamma\_nacl}{phi\_AAD\_pct}{0.414447503035}
+\goldrow{diag}{gamma\_nacl}{phi\_nMeas}{8}
+\goldrow{diag}{gamma\_kcl}{aw\_1m}{0.96819181533}
+\goldrow{diag}{gamma\_kcl}{dev\_bromley\_eq4}{1.11022302463e-16}
+\goldrow{diag}{gamma\_kcl}{dev\_bromley\_eq5}{1.83186799063e-15}
+\goldmore{38}
+\end{tutgolden}
+
+\clearpage
 \tutentry{citricAcid01\_speciation}{tutorials/props/electrolyte/citricAcid01\_speciation}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -2974,6 +3010,49 @@ to numerical noise. BEFORE the fix the HMW held its virials at 25 C and this cas
 \end{tutgolden}
 
 \clearpage
+\tutentry{pitzer\_lphi\_silvester1978}{tutorials/props/electrolyte/pitzer\_lphi\_silvester1978}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{lphi\_licl}\\[-1pt]{\tiny pitzerActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{lphi\_hcl}\\[-1pt]{\tiny pitzerActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{lphi\_nano3}\\[-1pt]{\tiny pitzerActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{lphi\_kno3}\\[-1pt]{\tiny pitzerActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{lphi\_mgcl2}\\[-1pt]{\tiny pitzerActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{lphi\_li2so4}\\[-1pt]{\tiny pitzerActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-2.6) {\textbf{lphi\_na2so4}\\[-1pt]{\tiny pitzerActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-2.6) {\textbf{lphi\_mgso4}\\[-1pt]{\tiny pitzerActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-2.6) {\textbf{snipes\_kcl40}\\[-1pt]{\tiny pitzerActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-3.9) {\textbf{snipes\_kcl60}\\[-1pt]{\tiny pitzerActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-3.9) {\textbf{snipes\_mgcl240}\\[-1pt]{\tiny pitzerActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-3.9) {\textbf{snipes\_na2so440}\\[-1pt]{\tiny pitzerActivity}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Pitzer L\_phi: the temperature slopes of the brine pairs against Silvester \& Pitzer 1978 eq. 9, and KCl / MgCl2 / Na2SO4 at 40 C against Snipes, Manly \& Ensor 1975}
+\begin{tutnarrative}
+the temperature slopes of the Pitzer brine pairs.
+
+The pairs Li-Cl, H-Cl, Na-NO3, K-NO3, Mg-Cl, Li-SO4, Na-SO4 and Mg-SO4 carry dbeta0/dT, dbeta1/dT, (dbeta2/dT) and dCphi/dT from the calorimetry of Silvester \& Pitzer 1978 (Tables I-III; Table II DIVIDED by 4/3 and 2\textasciicircum{}(5/2)/3). Part 1 (lphi\_$\ast$): the engine's L\_phi at 25 C against the paper's own eq. (9) evaluated with the paper's own numbers -- an identity to the difference between the engine's A\_phi(T) derivative and the paper's A\_H/RT = 1.1773; a wrong 4/3 or a lost sign shows at once. Part 2 (snipes\_$\ast$): KCl, MgCl2 and Na2SO4 at 40 C (KCl also 60 C) against the heats of dilution MEASURED by Snipes, Manly \& Ensor 1975, a source the slopes never saw; the slopes are valid 278-318 K, so 40 C is inside, and KCl at 60 C is a declared extrapolation (reported, not banded tightly).
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{diag}{lphi\_licl}{Lphi\_AAD\_abs\_Jmol}{5.07726997045}
+\goldrow{diag}{lphi\_licl}{Lphi\_AAD\_rel\_pct}{0.451412695479}
+\goldrow{diag}{lphi\_licl}{Lphi\_nMeas}{6}
+\goldrow{diag}{lphi\_licl}{aw\_1m}{0.963671043357}
+\goldrow{diag}{lphi\_licl}{gamma\_pm\_1m}{0.789674394406}
+\goldrow{diag}{lphi\_licl}{gamma\_pm\_3m}{1.1931779758}
+\goldrow{diag}{lphi\_licl}{phi\_1m}{1.02706866329}
+\goldrow{diag}{lphi\_hcl}{Lphi\_AAD\_abs\_Jmol}{5.07639432743}
+\goldrow{diag}{lphi\_hcl}{Lphi\_AAD\_rel\_pct}{0.382809580183}
+\goldrow{diag}{lphi\_hcl}{Lphi\_nMeas}{6}
+\goldrow{diag}{lphi\_hcl}{aw\_1m}{0.963215158325}
+\goldrow{diag}{lphi\_hcl}{gamma\_pm\_1m}{0.811475491836}
+\goldrow{diag}{lphi\_hcl}{gamma\_pm\_3m}{1.31806787978}
+\goldrow{diag}{lphi\_hcl}{phi\_1m}{1.04020169546}
+\goldmore{71}
+\end{tutgolden}
+
+\clearpage
 \tutentry{pitzer\_nacl\_sp77\_hot}{tutorials/props/electrolyte/pitzer\_nacl\_sp77\_hot}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -3068,6 +3147,51 @@ DATA SCOPE: the SPECIATION network is a complete case-local replace-mode snapsho
 \goldrow{diag}{seawater}{SI\_halite}{-2.48552112819}
 \goldrow{diag}{seawater}{SI\_sylvite}{-3.51313416527}
 \goldmore{52}
+\end{tutgolden}
+
+\clearpage
+\tutentry{pitzer\_tseries\_nacl\_equivalence}{tutorials/props/electrolyte/pitzer\_tseries\_nacl\_equivalence}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{k\_27315}\\[-1pt]{\tiny pitzerActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{h\_27315\_m1}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{h\_27315\_m3}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{h\_27315\_m6}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{k\_29815}\\[-1pt]{\tiny pitzerActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{h\_29815\_m1}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-2.6) {\textbf{h\_29815\_m3}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-2.6) {\textbf{h\_29815\_m6}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-2.6) {\textbf{k\_32315}\\[-1pt]{\tiny pitzerActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-3.9) {\textbf{h\_32315\_m1}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-3.9) {\textbf{h\_32315\_m3}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-3.9) {\textbf{h\_32315\_m6}\\[-1pt]{\tiny speciate}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{NaCl Pitzer: the temperatureSeries form equals the sp\_q$\ast$ form, both kernels}
+\begin{tutnarrative}
+EQUIVALENCE of the two forms of a Pitzer pair's temperature function (C696 S2a).
+
+NaCl at 273.15, 298.15, 323.15, 348.15 and 373.15 K and 1, 3, 6 mol/kg through BOTH kernels (the single-salt kernel: gamma\_pm, phi, a\_w at m = 1, 3 on diag, the whole 1..6 grid in the csv; the multi-ion kernel: gamma\_Na, gamma\_Cl and a\_w of a NaCl brine). The case ships a CASE-LOCAL Na-Cl record in the `temperatureSeries` form (constant/parameters/Pitzer/pairs/Na-Cl.dat): the Silvester-Pitzer 1977 eqs 30-32 as basis terms, on the standards record's 25 C values. The expected rows are the numbers the STANDARDS record (the sp\_q$\ast$ form) prints on the same grid, not a record of this run: the two forms are one function.
+
+The standards record is a hybrid (25 C values from Appelo 2015, temperature deviation from Silvester \& Pitzer 1977, whose own 25 C beta0 is 0.0765, not 0.07534), so the case-local record declares each printed form `use deviation`: the record gate then compares deviations and skips the 25 C row. Theory Guide: sec:pitzer-temperature-forms.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{diag}{k\_27315}{aw\_1m}{0.967376182938}
+\goldrow{diag}{k\_27315}{gamma\_pm\_1m}{0.642073086963}
+\goldrow{diag}{k\_27315}{gamma\_pm\_3m}{0.665404470034}
+\goldrow{diag}{k\_27315}{phi\_1m}{0.920561714107}
+\goldrow{diag}{h\_27315\_m1}{aw}{0.964611352291}
+\goldrow{diag}{h\_27315\_m1}{gamma\_Cl}{0.797666130095}
+\goldrow{diag}{h\_27315\_m1}{gamma\_Na}{0.797666130095}
+\goldrow{diag}{h\_27315\_m3}{aw}{0.897546812263}
+\goldrow{diag}{h\_27315\_m3}{gamma\_Cl}{1.35079778416}
+\goldrow{diag}{h\_27315\_m3}{gamma\_Na}{1.35079778416}
+\goldrow{diag}{h\_27315\_m6}{aw}{0.805590282109}
+\goldrow{diag}{h\_27315\_m6}{gamma\_Cl}{3.42787199435}
+\goldrow{diag}{h\_27315\_m6}{gamma\_Na}{3.42787199435}
+\goldrow{diag}{k\_29815}{aw\_1m}{0.966826401114}
+\goldmore{51}
 \end{tutgolden}
 
 \clearpage

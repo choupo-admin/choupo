@@ -13,6 +13,7 @@ recordType electrolytePairParameters;
 schemaVersion 1;
 
 model pitzer;
+tCorrelationForm linearSlopes;   // DECLARED: the slopes are the calorimetric ones of Silvester & Pitzer 1978 (see provenance)
 
 pair { cation Li; anion SO4; }
 
@@ -24,6 +25,24 @@ parameters
     Cphi -0.00399338;
     alpha1 2.0;
     alpha2 12.0;
+    dbeta0_dT 0.0005055;
+    dbeta1_dT 0.00141;
+    dCphi_dT -0.000233345;
+    lphiValidityMax 3.0;
 }
 
 source "Appelo, Parkhurst & Post, Geochim. Cosmochim. Acta 125 (2014) 49";
+
+provenance
+{
+    origin        literature;
+    source        "25 C values: see the record's source line; temperature slopes: Silvester & Pitzer, J. Solution Chem. 7 (1978) 327-337 (Thermodynamics of Electrolytes X), Table II, p. 333: Li2SO4, printed 0.674, 1.88 (x1e3, times 4/3) and -4.40 (x1e4, times 2^(5/2)/3), DIVIDED here";
+    method        "slopes transcribed from the paper's table page image (200 dpi); no calculation beyond the stated division";
+    fitBasis      inSample;   // the paper's own calorimetric fit
+    validity
+    {
+        temperature { min 278.15 K; max 318.15 K; }
+        molality    { min 0.0; max 3.0; }   // mol/kg: the paper's max m for the SLOPES
+        note        "the 25 C values hold at 298.15 K; the slopes are the paper's own window of ten to twenty degrees (p. 334: beyond it the second derivative or the heat capacity of the solution matters)";
+    }
+}

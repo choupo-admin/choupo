@@ -83,6 +83,7 @@ Description
 #include "thermo/electrolyte/SolventProperties.H"
 #include "thermo/electrolyte/PitzerForm.H"
 #include "thermo/electrolyte/ElectrolyteTemperatureSpan.H"
+#include "thermo/electrolyte/PitzerTemperatureSeries.H"
 
 #include <cmath>
 
@@ -114,6 +115,7 @@ public:
     double dbeta0_dT = 0.0;  // [1/K]
     double dbeta1_dT = 0.0;  // [1/K]
     double dCphi_dT  = 0.0;  // [1/K]
+    double dbeta2_dT = 0.0;  // [1/K] 2-2 salts (Silvester & Pitzer 1978 eq. 11), linear form only
 
     // FULL T-functions, Silvester & Pitzer 1977 (J. Phys. Chem. 81, 1822,
     // eqs 30-32; NaCl q's in their Table IV), applied as a DEVIATION from
@@ -124,6 +126,8 @@ public:
     // silvesterPitzer1977;` (its sp_q* fields); overrides the linear slots.  (Cross-check: the SP77 d beta0/dT at 25 C is 7.15e-4,
     // the Parker-calorimetric linear fit gave 7.58e-4 -- 6 % apart, two
     // independent data families.)
+    bool   seriesForm = false;       // tCorrelationForm temperatureSeries (C696 S2a)
+    electrolyte::TemperatureSeries sB0, sB1, sB2, sCp;   // empty unless seriesForm
     bool   spForm = false;
     double spB0[5] = {0,0,0,0,0};    // q1,q2,q3,q4,q5   (eq 30)
     double spB1[3] = {0,0,0};        // q6,q9,q10        (eq 31)
@@ -174,18 +178,28 @@ public:
     // Virial parameters at T (linear Silvester-Pitzer correction; see above).
     double beta0T(double T) const
     {
+        if (seriesForm) return beta0 + sB0.delta(T);
         if (spForm) return beta0 + (spEval30(spB0, T) - spEval30(spB0, 298.15));
         return beta0 + dbeta0_dT * (T - 298.15);
     }
     double beta1T(double T) const
     {
+        if (seriesForm) return beta1 + sB1.delta(T);
         if (spForm) return beta1 + (spEval31(spB1, T) - spEval31(spB1, 298.15));
         return beta1 + dbeta1_dT * (T - 298.15);
     }
     double CphiT (double T) const
     {
+        if (seriesForm) return Cphi + sCp.delta(T);
         if (spForm) return Cphi + (spEval32(spCp, T) - spEval32(spCp, 298.15));
         return Cphi  + dCphi_dT  * (T - 298.15);
+    }
+
+    double beta2T(double T) const
+    {
+        if (seriesForm) return beta2 + sB2.delta(T);
+        if (spForm || dbeta2_dT == 0.0) return beta2;
+        return beta2 + dbeta2_dT * (T - 298.15);
     }
 
     // I = 1/2 (nu_c z_c^2 + nu_a z_a^2) m   [mol/kg]
@@ -209,7 +223,7 @@ public:
         //   a^2 I/2) e^{-a sqrt I}]  (the single-salt B^gamma + I B' grouping).
         const double Bg = 2.0 * beta0T(T)
                         + electrolyte::PitzerForm::bGammaSingleSalt(alpha1, beta1T(T), I)
-                        + electrolyte::PitzerForm::bGammaSingleSalt(alpha2, beta2, I);
+                        + electrolyte::PitzerForm::bGammaSingleSalt(alpha2, beta2T(T), I);
 
         const double Cg = 1.5 * CphiT(T);
 
@@ -229,7 +243,7 @@ public:
 
         // Shared Pitzer form (PitzerForm.H), byte-identical to the inline math.
         const double fphi = electrolyte::PitzerForm::fPhi(I, aPhi(T));
-        const double Bphi = electrolyte::PitzerForm::Bphi(I, beta0T(T), beta1T(T), beta2,
+        const double Bphi = electrolyte::PitzerForm::Bphi(I, beta0T(T), beta1T(T), beta2T(T),
                                              alpha1, alpha2);
 
         return 1.0

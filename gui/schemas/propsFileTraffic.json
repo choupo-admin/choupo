@@ -335,6 +335,22 @@
     }
    ]
   },
+  "ionActivity": {
+   "reads": [
+    {
+     "key": "validation.dataset",
+     "kind": "file",
+     "default": ""
+    }
+   ],
+   "writes": [
+    {
+     "key": "output.file",
+     "kind": "file",
+     "default": ""
+    }
+   ]
+  },
   "isothermEval": {
    "reads": [],
    "writes": [

@@ -712,6 +712,12 @@ EVIDENCE_LEGACY_DATASETS = {
         "citation,grid,sha256,subject",
     "tutorials/props/electrolyte/pitzer_gamma_hamer_wu/constant/experiments/hamer_wu_1972.dat":
         "grid,provenance,subject",
+    "tutorials/props/electrolyte/bromley_gamma_hamer_wu/constant/experiments/hamer_wu_1972.dat":
+        "grid,provenance,subject",
+    "tutorials/props/electrolyte/pitzer_lphi_silvester1978/constant/experiments/silvester1978_eq9_phiL.dat":
+        "citation,grid,sha256,subject",
+    "tutorials/props/electrolyte/pitzer_lphi_silvester1978/constant/experiments/snipes1975_phiL.dat":
+        "citation,grid,sha256,subject",
     "tutorials/props/electrolyte/pitzer_nacl_sp77_hot/constant/experiments/sp77_tableV.dat":
         "grid,provenance,subject",
     "tutorials/props/fit/cp01_polynomial_recovery/constant/experiments/cp-dce-liquid-synthetic.dat":
@@ -967,7 +973,6 @@ SCAN_ROOTS_UNRESOLVED = {
     'check_density_pilot': "bin/curate/check_density_pilot.py:273 dp.rglob('psat.csv')",
     'check_duty_inversion': "bin/curate/check_duty_inversion.py:195 case.glob('log.*')",
     'check_economics_honesty': "bin/curate/check_economics_honesty.py:118 dst.rglob('parameters/adsorption/equilibria/*/*.dat')",
-    'check_electrolyte_records': "bin/curate/check_electrolyte_records.py:68 base.glob('*.dat')",
     'check_element_balance': "bin/curate/check_element_balance.py:275 (plant / 'postProcessing').rglob('elementBalance.csv')",
     'check_empty_dirs': 'bin/curate/check_empty_dirs.py:29 d.iterdir()',
     'check_equipment_list': "bin/curate/check_equipment_list.py:117 d.rglob('*')",

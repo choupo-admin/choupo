@@ -1753,6 +1753,17 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
                          "ESTIMATED by Eqs 21-24, and the paper calls its own "
                          "tables preliminary\n"
                       << std::defaultfloat;
+        else if (activityName_ == "bromley")
+            //  Its own sentence (a Davies default would claim phi = 1, which is
+            //  false here: Bromley's surface supplies the osmotic coefficient).
+            std::cout << "  aqueous activity: Bromley (1973) on one excess-"
+                         "Gibbs surface (A = " << std::setprecision(4) << A
+                      << ") -- "
+                      << activity_->validityDomain().bannerPhrase()
+                      << "; per-ion gamma and a_w from the osmotic coefficient "
+                         "of the same surface (NOT phi = 1); B per pair is "
+                         "announced with its origin\n"
+                      << std::defaultfloat;
         else
             std::cout << "  aqueous activity: " << actDisp << " (A = "
                       << std::setprecision(4) << A

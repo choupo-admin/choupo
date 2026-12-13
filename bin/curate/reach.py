@@ -24,6 +24,8 @@ from pathlib import Path
 #  Past this many cases a "targeted" run is the sweep in all but name, and the
 #  sweep needs a written reason and Vítor's authorisation (CLAUDE.md 0.4).
 MAX_CASES = 150
+#  Parameter families a case reaches only by naming the model (C698).
+MODEL_SELECTED_FAMILIES = {"Bromley": "bromley", "Meissner": "meissner"}
 
 
 def code_text(src: str) -> str:
@@ -417,6 +419,16 @@ def reach(root: Path, base: str, files, git=None, curate_module=None,
                 why.append(f"{f} -> {len(pinned)} case(s) PIN it (manifest "
                            "`pins`: exact reach)")
             words = [w for w in p.stem.split("-") if w]
+            #  C698: a parameter family that a case selects by MODEL name is
+            #  read only by the cases naming that model.  Its ion records are
+            #  named like ions (K.dat, Cl.dat), so the name alone would count
+            #  every aqueous case and call a shared record a full sweep.
+            rel_family = f.split("/")[3] if \
+                f.startswith("data/standards/parameters/") and \
+                f.count("/") >= 4 else ""
+            model_word = MODEL_SELECTED_FAMILIES.get(rel_family)
+            if model_word:
+                words.append(model_word)
             got = case_texts().naming(*words)
             if len(got) > max_cases:
                 full.append(f"{f} is named by {len(got)} cases (> "
@@ -425,6 +437,17 @@ def reach(root: Path, base: str, files, git=None, curate_module=None,
                 cases |= got
                 why.append(f"{f} -> {len(got)} case(s) naming "
                            f"{' + '.join(words)}")
+        elif f.startswith("data/curation/") and \
+                case_of(root, f) is not None:
+            #  A curation case (a fit or a check run beside the catalogue) is
+            #  self-contained: its files are read by that case and by the gates
+            #  that name data/curation, never by the catalogue's other cases.
+            #  The record it proposes lives in data/standards and has its own
+            #  reach above (C696 S2b-1R: eight files under one fit case had
+            #  called the full sweep).
+            c = case_of(root, f)
+            cases.add(c)
+            why.append(f"{f} -> its own curation case {c}")
         elif f.startswith("data/"):
             full.append(f"{f}: a catalogue-level file, read by every case "
                         "that loads the catalogue")

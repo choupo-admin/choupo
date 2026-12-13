@@ -134,6 +134,9 @@
   "AqueousGraph": [
    "src/curation/AqueousGraph.H"
   ],
+  "AqueousIonActivity": [
+   "src/propertyOps/AqueousIonActivity.H"
+  ],
   "AqueousSplitSpec": [
    "src/unitOperations/membrane/AqueousSplit.H"
   ],
@@ -338,6 +341,9 @@
   ],
   "BrockBird": [
    "src/thermo/transport/BrockBird.H"
+  ],
+  "Bromley": [
+   "src/thermo/electrolyte/Bromley.H"
   ],
   "BubblePoint": [
    "src/unitOperations/saturation/BubblePoint.H"
@@ -3025,11 +3031,15 @@
   "Target": [
    "src/outerDriver/DesignSpec.H"
   ],
+  "TemperatureSeries": [
+   "src/thermo/electrolyte/PitzerTemperatureSeries.H"
+  ],
   "TemperatureSpan": [
    "src/thermo/electrolyte/ElectrolyteTemperatureSpan.H"
   ],
   "Term": [
-   "src/thermo/electrolyte/AqueousVolumetric.H"
+   "src/thermo/electrolyte/AqueousVolumetric.H",
+   "src/thermo/electrolyte/PitzerTemperatureSeries.H"
   ],
   "TermGroup": [
    "src/thermo/equationOfState/HelmholtzEnergy.H"
@@ -3594,6 +3604,10 @@
     "type": "PitzerActivity"
    },
    {
+    "key": "ionActivity",
+    "type": "AqueousIonActivity"
+   },
+   {
     "key": "freezingPoint",
     "type": "FreezingPoint"
    },
@@ -3894,6 +3908,10 @@
    {
     "key": "edwardsPitzer",
     "type": "EdwardsPitzerModel"
+   },
+   {
+    "key": "bromley",
+    "type": "Bromley"
    }
   ],
   "src/thermo/electrolyte/AqueousVolumetric.cpp": [
@@ -8262,6 +8280,39 @@
    "src/thermo/transport/LiquidTransportDeclarations.H",
    "src/thermo/transport/WilkeReduction.H"
   ],
+  "src/propertyOps/AqueousIonActivity.cpp": [
+   "src/core/Advisory.H",
+   "src/core/CacheGuard.H",
+   "src/core/Dictionary.H",
+   "src/core/Dimensions.H",
+   "src/core/Identifiers.H",
+   "src/core/Origin.H",
+   "src/core/PublishedTable.H",
+   "src/core/ReadLog.H",
+   "src/core/ThermoResolution.H",
+   "src/core/Types.H",
+   "src/propertyOps/AqueousIonActivity.H",
+   "src/propertyOps/EvidencePartition.H",
+   "src/propertyOps/PropertyOperation.H",
+   "src/thermo/Component.H",
+   "src/thermo/Database.H",
+   "src/thermo/FitGrade.H",
+   "src/thermo/PairAudit.H",
+   "src/thermo/PinCheck.H",
+   "src/thermo/RecordLaws.H",
+   "src/thermo/RecordResolver.H",
+   "src/thermo/ReviewRecord.H",
+   "src/thermo/ThermoAnnounce.H",
+   "src/thermo/electrolyte/AqueousActivity.H",
+   "src/thermo/electrolyte/Bromley.H",
+   "src/thermo/electrolyte/ENRTLSingleSalt.H",
+   "src/thermo/electrolyte/ElectrolyteTemperatureSpan.H",
+   "src/thermo/electrolyte/PitzerForm.H",
+   "src/thermo/electrolyte/PitzerSingleSalt.H",
+   "src/thermo/electrolyte/PitzerTemperatureSeries.H",
+   "src/thermo/electrolyte/SaltFromCatalogue.H",
+   "src/thermo/electrolyte/SolventProperties.H"
+  ],
   "src/propertyOps/BellDelawareBench.cpp": [
    "src/core/Dictionary.H",
    "src/core/Dimensions.H",
@@ -8381,6 +8432,7 @@
    "src/thermo/electrolyte/ElectrolyteTemperatureSpan.H",
    "src/thermo/electrolyte/PitzerForm.H",
    "src/thermo/electrolyte/PitzerSingleSalt.H",
+   "src/thermo/electrolyte/PitzerTemperatureSeries.H",
    "src/thermo/electrolyte/SaltFromCatalogue.H",
    "src/thermo/electrolyte/SolventProperties.H"
   ],
@@ -8411,6 +8463,7 @@
    "src/thermo/electrolyte/ElectrolyteTemperatureSpan.H",
    "src/thermo/electrolyte/PitzerForm.H",
    "src/thermo/electrolyte/PitzerSingleSalt.H",
+   "src/thermo/electrolyte/PitzerTemperatureSeries.H",
    "src/thermo/electrolyte/SaltFromCatalogue.H",
    "src/thermo/electrolyte/SolventProperties.H"
   ],
@@ -8444,6 +8497,7 @@
    "src/thermo/electrolyte/ElectrolyteTemperatureSpan.H",
    "src/thermo/electrolyte/PitzerForm.H",
    "src/thermo/electrolyte/PitzerSingleSalt.H",
+   "src/thermo/electrolyte/PitzerTemperatureSeries.H",
    "src/thermo/electrolyte/SaltFromCatalogue.H",
    "src/thermo/electrolyte/SolventProperties.H"
   ],
@@ -8634,6 +8688,7 @@
    "src/thermo/electrolyte/ExchangeInput.H",
    "src/thermo/electrolyte/PitzerForm.H",
    "src/thermo/electrolyte/PitzerSingleSalt.H",
+   "src/thermo/electrolyte/PitzerTemperatureSeries.H",
    "src/thermo/electrolyte/SaltFromCatalogue.H",
    "src/thermo/electrolyte/SolventProperties.H",
    "src/thermo/electrolyte/SpeciationSolver.H"
@@ -8980,6 +9035,7 @@
    "src/thermo/electrolyte/ElectrolyteTemperatureSpan.H",
    "src/thermo/electrolyte/PitzerForm.H",
    "src/thermo/electrolyte/PitzerSingleSalt.H",
+   "src/thermo/electrolyte/PitzerTemperatureSeries.H",
    "src/thermo/electrolyte/SaltFromCatalogue.H",
    "src/thermo/electrolyte/SolventProperties.H",
    "src/thermo/phase/Phase.H",
@@ -9587,6 +9643,7 @@
    "src/thermo/electrolyte/ElectrolyteTemperatureSpan.H",
    "src/thermo/electrolyte/PitzerForm.H",
    "src/thermo/electrolyte/PitzerSingleSalt.H",
+   "src/thermo/electrolyte/PitzerTemperatureSeries.H",
    "src/thermo/electrolyte/SaltFromCatalogue.H",
    "src/thermo/electrolyte/SolventProperties.H"
   ],
@@ -9763,6 +9820,7 @@
    "src/core/ReadLog.H",
    "src/core/ThermoResolution.H",
    "src/core/Types.H",
+   "src/propertyOps/AqueousIonActivity.H",
    "src/propertyOps/BellDelawareBench.H",
    "src/propertyOps/CatalogueLookup.H",
    "src/propertyOps/CompactionFit.H",
@@ -10293,6 +10351,7 @@
    "src/thermo/electrolyte/PitzerForm.H",
    "src/thermo/electrolyte/PitzerHMW.H",
    "src/thermo/electrolyte/PitzerSingleSalt.H",
+   "src/thermo/electrolyte/PitzerTemperatureSeries.H",
    "src/thermo/electrolyte/SaltFromCatalogue.H",
    "src/thermo/electrolyte/SolventProperties.H",
    "src/thermo/electrolyte/SpeciationSolver.H",
@@ -11924,6 +11983,7 @@
    "src/thermo/electrolyte/ElectrolyteTemperatureSpan.H",
    "src/thermo/electrolyte/PitzerForm.H",
    "src/thermo/electrolyte/PitzerSingleSalt.H",
+   "src/thermo/electrolyte/PitzerTemperatureSeries.H",
    "src/thermo/electrolyte/ReactiveVLE.H",
    "src/thermo/electrolyte/SaltFromCatalogue.H",
    "src/thermo/electrolyte/SolventProperties.H",
@@ -12007,6 +12067,7 @@
    "src/thermo/electrolyte/ElectrolyteTemperatureSpan.H",
    "src/thermo/electrolyte/PitzerForm.H",
    "src/thermo/electrolyte/PitzerSingleSalt.H",
+   "src/thermo/electrolyte/PitzerTemperatureSeries.H",
    "src/thermo/electrolyte/ReactiveVLE.H",
    "src/thermo/electrolyte/SaltFromCatalogue.H",
    "src/thermo/electrolyte/SolventProperties.H",
@@ -12053,6 +12114,7 @@
    "src/thermo/electrolyte/ElectrolyteTemperatureSpan.H",
    "src/thermo/electrolyte/PitzerForm.H",
    "src/thermo/electrolyte/PitzerSingleSalt.H",
+   "src/thermo/electrolyte/PitzerTemperatureSeries.H",
    "src/thermo/electrolyte/SaltFromCatalogue.H",
    "src/thermo/electrolyte/SolventProperties.H",
    "src/thermo/heatCapacity/HeatCapacityModel.H",
@@ -12417,6 +12479,7 @@
    "src/thermo/electrolyte/OlssonNaOH.H",
    "src/thermo/electrolyte/PitzerForm.H",
    "src/thermo/electrolyte/PitzerSingleSalt.H",
+   "src/thermo/electrolyte/PitzerTemperatureSeries.H",
    "src/thermo/electrolyte/ReactiveVLE.H",
    "src/thermo/electrolyte/SaltFromCatalogue.H",
    "src/thermo/electrolyte/SolventProperties.H",
@@ -12504,6 +12567,7 @@
    "src/thermo/electrolyte/OlssonNaOH.H",
    "src/thermo/electrolyte/PitzerForm.H",
    "src/thermo/electrolyte/PitzerSingleSalt.H",
+   "src/thermo/electrolyte/PitzerTemperatureSeries.H",
    "src/thermo/electrolyte/ReactiveVLE.H",
    "src/thermo/electrolyte/SaltFromCatalogue.H",
    "src/thermo/electrolyte/SolventProperties.H",
@@ -12587,6 +12651,7 @@
    "src/thermo/electrolyte/OlssonNaOH.H",
    "src/thermo/electrolyte/PitzerForm.H",
    "src/thermo/electrolyte/PitzerSingleSalt.H",
+   "src/thermo/electrolyte/PitzerTemperatureSeries.H",
    "src/thermo/electrolyte/SolventProperties.H",
    "src/thermo/transport/FlowCurve.H",
    "src/thermo/transport/LiquidTransportDeclarations.H",
@@ -12635,6 +12700,7 @@
    "src/thermo/electrolyte/OlssonNaOH.H",
    "src/thermo/electrolyte/PitzerForm.H",
    "src/thermo/electrolyte/PitzerSingleSalt.H",
+   "src/thermo/electrolyte/PitzerTemperatureSeries.H",
    "src/thermo/electrolyte/SaltFromCatalogue.H",
    "src/thermo/electrolyte/SolventProperties.H",
    "src/thermo/heatCapacity/HeatCapacityModel.H",
@@ -12848,6 +12914,7 @@
   ],
   "src/thermo/electrolyte/AqueousActivity.cpp": [
    "src/thermo/electrolyte/AqueousActivity.H",
+   "src/thermo/electrolyte/Bromley.H",
    "src/thermo/electrolyte/EdwardsCatalogue.H",
    "src/thermo/electrolyte/EdwardsPitzer.H",
    "src/thermo/electrolyte/PitzerHMW.H",
@@ -12877,6 +12944,36 @@
    "src/thermo/electrolyte/ElectrolyteTemperatureSpan.H",
    "src/thermo/electrolyte/PitzerForm.H",
    "src/thermo/electrolyte/PitzerSingleSalt.H",
+   "src/thermo/electrolyte/PitzerTemperatureSeries.H",
+   "src/thermo/electrolyte/SaltFromCatalogue.H",
+   "src/thermo/electrolyte/SolventProperties.H"
+  ],
+  "src/thermo/electrolyte/Bromley.cpp": [
+   "src/core/Advisory.H",
+   "src/core/CacheGuard.H",
+   "src/core/Dictionary.H",
+   "src/core/Dimensions.H",
+   "src/core/Identifiers.H",
+   "src/core/Origin.H",
+   "src/core/ReadLog.H",
+   "src/core/ThermoResolution.H",
+   "src/core/Types.H",
+   "src/thermo/Component.H",
+   "src/thermo/Database.H",
+   "src/thermo/FitGrade.H",
+   "src/thermo/PairAudit.H",
+   "src/thermo/PinCheck.H",
+   "src/thermo/RecordLaws.H",
+   "src/thermo/RecordResolver.H",
+   "src/thermo/ReviewRecord.H",
+   "src/thermo/ThermoAnnounce.H",
+   "src/thermo/electrolyte/AqueousActivity.H",
+   "src/thermo/electrolyte/Bromley.H",
+   "src/thermo/electrolyte/ENRTLSingleSalt.H",
+   "src/thermo/electrolyte/ElectrolyteTemperatureSpan.H",
+   "src/thermo/electrolyte/PitzerForm.H",
+   "src/thermo/electrolyte/PitzerSingleSalt.H",
+   "src/thermo/electrolyte/PitzerTemperatureSeries.H",
    "src/thermo/electrolyte/SaltFromCatalogue.H",
    "src/thermo/electrolyte/SolventProperties.H"
   ],
@@ -12932,6 +13029,7 @@
    "src/thermo/electrolyte/ExchangeInput.H",
    "src/thermo/electrolyte/PitzerForm.H",
    "src/thermo/electrolyte/PitzerSingleSalt.H",
+   "src/thermo/electrolyte/PitzerTemperatureSeries.H",
    "src/thermo/electrolyte/SaltFromCatalogue.H",
    "src/thermo/electrolyte/SolventProperties.H",
    "src/thermo/electrolyte/SpeciationSolver.H"
@@ -12968,6 +13066,7 @@
    "src/thermo/electrolyte/PitzerForm.H",
    "src/thermo/electrolyte/PitzerHMW.H",
    "src/thermo/electrolyte/PitzerSingleSalt.H",
+   "src/thermo/electrolyte/PitzerTemperatureSeries.H",
    "src/thermo/electrolyte/SaltFromCatalogue.H",
    "src/thermo/electrolyte/SolventProperties.H"
   ],
@@ -13002,6 +13101,7 @@
    "src/thermo/electrolyte/ElectrolyteTemperatureSpan.H",
    "src/thermo/electrolyte/PitzerForm.H",
    "src/thermo/electrolyte/PitzerSingleSalt.H",
+   "src/thermo/electrolyte/PitzerTemperatureSeries.H",
    "src/thermo/electrolyte/ReactiveVLE.H",
    "src/thermo/electrolyte/SaltFromCatalogue.H",
    "src/thermo/electrolyte/SolventProperties.H",
@@ -13040,6 +13140,7 @@
    "src/thermo/electrolyte/PitzerForm.H",
    "src/thermo/electrolyte/PitzerHMW.H",
    "src/thermo/electrolyte/PitzerSingleSalt.H",
+   "src/thermo/electrolyte/PitzerTemperatureSeries.H",
    "src/thermo/electrolyte/SaltFromCatalogue.H",
    "src/thermo/electrolyte/SolventProperties.H",
    "src/thermo/electrolyte/SpeciationSolver.H"
@@ -13541,6 +13642,7 @@
    "src/thermo/electrolyte/ElectrolyteTemperatureSpan.H",
    "src/thermo/electrolyte/PitzerForm.H",
    "src/thermo/electrolyte/PitzerSingleSalt.H",
+   "src/thermo/electrolyte/PitzerTemperatureSeries.H",
    "src/thermo/electrolyte/SaltFromCatalogue.H",
    "src/thermo/electrolyte/SolventProperties.H",
    "src/thermo/liquidProperty/DensityLeaf.H",
@@ -14642,6 +14744,7 @@
    "src/thermo/electrolyte/ElectrolyteTemperatureSpan.H",
    "src/thermo/electrolyte/PitzerForm.H",
    "src/thermo/electrolyte/PitzerSingleSalt.H",
+   "src/thermo/electrolyte/PitzerTemperatureSeries.H",
    "src/thermo/electrolyte/SaltFromCatalogue.H",
    "src/thermo/electrolyte/SolventProperties.H",
    "src/thermo/equationOfState/EquationOfState.H",
@@ -15265,6 +15368,7 @@
    "src/thermo/electrolyte/ElectrolyteTemperatureSpan.H",
    "src/thermo/electrolyte/PitzerForm.H",
    "src/thermo/electrolyte/PitzerSingleSalt.H",
+   "src/thermo/electrolyte/PitzerTemperatureSeries.H",
    "src/thermo/electrolyte/SaltFromCatalogue.H",
    "src/thermo/electrolyte/SolventProperties.H",
    "src/thermo/transport/FlowCurve.H",
@@ -17174,6 +17278,7 @@
    "src/thermo/electrolyte/IonTransport.H",
    "src/thermo/electrolyte/PitzerForm.H",
    "src/thermo/electrolyte/PitzerSingleSalt.H",
+   "src/thermo/electrolyte/PitzerTemperatureSeries.H",
    "src/thermo/electrolyte/SaltFromCatalogue.H",
    "src/thermo/electrolyte/SolventProperties.H",
    "src/thermo/transport/FlowCurve.H",
@@ -17228,6 +17333,7 @@
    "src/thermo/electrolyte/IonTransport.H",
    "src/thermo/electrolyte/PitzerForm.H",
    "src/thermo/electrolyte/PitzerSingleSalt.H",
+   "src/thermo/electrolyte/PitzerTemperatureSeries.H",
    "src/thermo/electrolyte/SaltFromCatalogue.H",
    "src/thermo/electrolyte/SolventProperties.H",
    "src/thermo/transport/FlowCurve.H",
@@ -17266,6 +17372,7 @@
    "src/thermo/electrolyte/ElectrolyteTemperatureSpan.H",
    "src/thermo/electrolyte/PitzerForm.H",
    "src/thermo/electrolyte/PitzerSingleSalt.H",
+   "src/thermo/electrolyte/PitzerTemperatureSeries.H",
    "src/thermo/electrolyte/SaltFromCatalogue.H",
    "src/thermo/electrolyte/SolventProperties.H",
    "src/unitOperations/electrochem/Electrochem.H",
@@ -18391,6 +18498,7 @@
    "src/thermo/electrolyte/ElectrolyteTemperatureSpan.H",
    "src/thermo/electrolyte/PitzerForm.H",
    "src/thermo/electrolyte/PitzerSingleSalt.H",
+   "src/thermo/electrolyte/PitzerTemperatureSeries.H",
    "src/thermo/electrolyte/SaltFromCatalogue.H",
    "src/thermo/electrolyte/SolventProperties.H",
    "src/thermo/membrane/MembraneModule.H",
@@ -18441,6 +18549,7 @@
    "src/thermo/electrolyte/ElectrolyteTemperatureSpan.H",
    "src/thermo/electrolyte/PitzerForm.H",
    "src/thermo/electrolyte/PitzerSingleSalt.H",
+   "src/thermo/electrolyte/PitzerTemperatureSeries.H",
    "src/thermo/electrolyte/SaltFromCatalogue.H",
    "src/thermo/electrolyte/ScalingIndices.H",
    "src/thermo/electrolyte/SolventProperties.H",
@@ -18526,6 +18635,7 @@
    "src/thermo/electrolyte/IonTransport.H",
    "src/thermo/electrolyte/PitzerForm.H",
    "src/thermo/electrolyte/PitzerSingleSalt.H",
+   "src/thermo/electrolyte/PitzerTemperatureSeries.H",
    "src/thermo/electrolyte/SaltFromCatalogue.H",
    "src/thermo/electrolyte/SolventProperties.H",
    "src/thermo/transport/FlowCurve.H",
@@ -18644,6 +18754,7 @@
    "src/thermo/electrolyte/IonTransport.H",
    "src/thermo/electrolyte/PitzerForm.H",
    "src/thermo/electrolyte/PitzerSingleSalt.H",
+   "src/thermo/electrolyte/PitzerTemperatureSeries.H",
    "src/thermo/electrolyte/SaltFromCatalogue.H",
    "src/thermo/electrolyte/SolventProperties.H",
    "src/thermo/electrolyte/SpeciationSolver.H",
@@ -18738,6 +18849,7 @@
    "src/thermo/electrolyte/ElectrolyteTemperatureSpan.H",
    "src/thermo/electrolyte/PitzerForm.H",
    "src/thermo/electrolyte/PitzerSingleSalt.H",
+   "src/thermo/electrolyte/PitzerTemperatureSeries.H",
    "src/thermo/electrolyte/SaltFromCatalogue.H",
    "src/thermo/electrolyte/SolventProperties.H",
    "src/thermo/transport/FlowCurve.H",
@@ -20292,6 +20404,7 @@
    "src/thermo/electrolyte/ExchangeInput.H",
    "src/thermo/electrolyte/PitzerForm.H",
    "src/thermo/electrolyte/PitzerSingleSalt.H",
+   "src/thermo/electrolyte/PitzerTemperatureSeries.H",
    "src/thermo/electrolyte/SaltFromCatalogue.H",
    "src/thermo/electrolyte/SolventProperties.H",
    "src/thermo/electrolyte/SpeciationSolver.H",
@@ -21064,6 +21177,7 @@
    "src/postProcessing/views/RunPublications.cpp",
    "src/postProcessing/views/Ternary.cpp",
    "src/postProcessing/views/Views.cpp",
+   "src/propertyOps/AqueousIonActivity.cpp",
    "src/propertyOps/CatalogueLookup.cpp",
    "src/propertyOps/ENRTLMixedSolventOp.cpp",
    "src/propertyOps/ENRTLMultiSaltOp.cpp",
@@ -21164,6 +21278,7 @@
    "src/thermo/activityCoefficient/Wilson.cpp",
    "src/thermo/adsorbent/IsothermModel.cpp",
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
+   "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/EdwardsCatalogue.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
@@ -21628,6 +21743,7 @@
    "src/postProcessing/views/RunPublications.cpp",
    "src/postProcessing/views/Ternary.cpp",
    "src/postProcessing/views/Views.cpp",
+   "src/propertyOps/AqueousIonActivity.cpp",
    "src/propertyOps/CatalogueLookup.cpp",
    "src/propertyOps/CompactionFit.cpp",
    "src/propertyOps/DataReconciliation.cpp",
@@ -21745,6 +21861,7 @@
    "src/thermo/adsorbent/AdsorbentRegistry.cpp",
    "src/thermo/electrochem/EDStackRegistry.cpp",
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
+   "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/EdwardsCatalogue.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
@@ -22406,6 +22523,7 @@
    "src/postProcessing/views/RunPublications.cpp",
    "src/postProcessing/views/Ternary.cpp",
    "src/postProcessing/views/Views.cpp",
+   "src/propertyOps/AqueousIonActivity.cpp",
    "src/propertyOps/BellDelawareBench.cpp",
    "src/propertyOps/CatalogueLookup.cpp",
    "src/propertyOps/CompactionFit.cpp",
@@ -22545,6 +22663,7 @@
    "src/thermo/electrochem/EDStack.cpp",
    "src/thermo/electrochem/EDStackRegistry.cpp",
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
+   "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/EdwardsCatalogue.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
    "src/thermo/electrolyte/OlssonNaOH.cpp",
@@ -22886,6 +23005,7 @@
    "src/postProcessing/views/RunPublications.cpp",
    "src/postProcessing/views/Ternary.cpp",
    "src/postProcessing/views/Views.cpp",
+   "src/propertyOps/AqueousIonActivity.cpp",
    "src/propertyOps/BellDelawareBench.cpp",
    "src/propertyOps/CatalogueLookup.cpp",
    "src/propertyOps/CompactionFit.cpp",
@@ -23025,6 +23145,7 @@
    "src/thermo/electrochem/EDStack.cpp",
    "src/thermo/electrochem/EDStackRegistry.cpp",
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
+   "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/EdwardsCatalogue.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
    "src/thermo/electrolyte/OlssonNaOH.cpp",
@@ -23479,6 +23600,7 @@
    "src/postProcessing/views/RunPublications.cpp",
    "src/postProcessing/views/Ternary.cpp",
    "src/postProcessing/views/Views.cpp",
+   "src/propertyOps/AqueousIonActivity.cpp",
    "src/propertyOps/CatalogueLookup.cpp",
    "src/propertyOps/CompactionFit.cpp",
    "src/propertyOps/DataReconciliation.cpp",
@@ -23596,6 +23718,7 @@
    "src/thermo/adsorbent/AdsorbentRegistry.cpp",
    "src/thermo/electrochem/EDStackRegistry.cpp",
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
+   "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/DoseToPH.cpp",
    "src/thermo/electrolyte/EdwardsCatalogue.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
@@ -24050,6 +24173,7 @@
    "src/postProcessing/views/RunPublications.cpp",
    "src/postProcessing/views/Ternary.cpp",
    "src/postProcessing/views/Views.cpp",
+   "src/propertyOps/AqueousIonActivity.cpp",
    "src/propertyOps/CatalogueLookup.cpp",
    "src/propertyOps/CompactionFit.cpp",
    "src/propertyOps/DataReconciliation.cpp",
@@ -24174,6 +24298,7 @@
    "src/thermo/electrochem/EDStack.cpp",
    "src/thermo/electrochem/EDStackRegistry.cpp",
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
+   "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/EdwardsCatalogue.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
@@ -24697,6 +24822,7 @@
    "src/postProcessing/views/RunPublications.cpp",
    "src/postProcessing/views/Ternary.cpp",
    "src/postProcessing/views/Views.cpp",
+   "src/propertyOps/AqueousIonActivity.cpp",
    "src/propertyOps/BellDelawareBench.cpp",
    "src/propertyOps/CatalogueLookup.cpp",
    "src/propertyOps/CompactionFit.cpp",
@@ -24837,6 +24963,7 @@
    "src/postProcessing/views/RunPublications.cpp",
    "src/postProcessing/views/Ternary.cpp",
    "src/postProcessing/views/Views.cpp",
+   "src/propertyOps/AqueousIonActivity.cpp",
    "src/propertyOps/CatalogueLookup.cpp",
    "src/propertyOps/CompactionFit.cpp",
    "src/propertyOps/DataReconciliation.cpp",
@@ -24946,6 +25073,7 @@
    "src/thermo/adsorbent/AdsorbentRegistry.cpp",
    "src/thermo/electrochem/EDStackRegistry.cpp",
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
+   "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/EdwardsCatalogue.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
@@ -25363,6 +25491,7 @@
    "src/postProcessing/views/RunPublications.cpp",
    "src/postProcessing/views/Ternary.cpp",
    "src/postProcessing/views/Views.cpp",
+   "src/propertyOps/AqueousIonActivity.cpp",
    "src/propertyOps/ENRTLMixedSolventOp.cpp",
    "src/propertyOps/ENRTLMultiSaltOp.cpp",
    "src/propertyOps/ElectrolyteFit.cpp",
@@ -25420,6 +25549,7 @@
    "src/thermo/activityCoefficient/UNIQUAC.cpp",
    "src/thermo/activityCoefficient/Wilson.cpp",
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
+   "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
    "src/thermo/electrolyte/ReactiveVLE.cpp",
@@ -25575,6 +25705,7 @@
    "src/postProcessing/views/RunPublications.cpp",
    "src/postProcessing/views/Ternary.cpp",
    "src/postProcessing/views/Views.cpp",
+   "src/propertyOps/AqueousIonActivity.cpp",
    "src/propertyOps/BellDelawareBench.cpp",
    "src/propertyOps/CatalogueLookup.cpp",
    "src/propertyOps/CompactionFit.cpp",
@@ -25746,6 +25877,7 @@
    "src/thermo/electrochem/EDStack.cpp",
    "src/thermo/electrochem/EDStackRegistry.cpp",
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
+   "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/EdwardsCatalogue.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
    "src/thermo/electrolyte/OlssonNaOH.cpp",
@@ -26560,6 +26692,10 @@
    "src/postProcessing/views/Ternary.cpp",
    "src/postProcessing/views/Views.cpp"
   ],
+  "src/propertyOps/AqueousIonActivity.H": [
+   "src/propertyOps/AqueousIonActivity.cpp",
+   "src/propertyOps/PropertyOperation.cpp"
+  ],
   "src/propertyOps/BellDelawareBench.H": [
    "src/propertyOps/BellDelawareBench.cpp",
    "src/propertyOps/PropertyOperation.cpp"
@@ -26640,6 +26776,7 @@
   "src/propertyOps/EvidencePartition.H": [
    "src/applications/choupoProps/main.cpp",
    "src/postProcessing/views/Calibration.cpp",
+   "src/propertyOps/AqueousIonActivity.cpp",
    "src/propertyOps/CurationDossier.cpp",
    "src/propertyOps/ElectrolyteFit.cpp",
    "src/propertyOps/EstimateComponent.cpp",
@@ -26823,6 +26960,7 @@
   ],
   "src/propertyOps/PropertyOperation.H": [
    "src/applications/choupoProps/main.cpp",
+   "src/propertyOps/AqueousIonActivity.cpp",
    "src/propertyOps/BellDelawareBench.cpp",
    "src/propertyOps/CatalogueLookup.cpp",
    "src/propertyOps/CompactionFit.cpp",
@@ -29701,6 +29839,7 @@
    "src/postProcessing/views/RunPublications.cpp",
    "src/postProcessing/views/Ternary.cpp",
    "src/postProcessing/views/Views.cpp",
+   "src/propertyOps/AqueousIonActivity.cpp",
    "src/propertyOps/CatalogueLookup.cpp",
    "src/propertyOps/CompactionFit.cpp",
    "src/propertyOps/DataReconciliation.cpp",
@@ -29818,6 +29957,7 @@
    "src/thermo/adsorbent/AdsorbentRegistry.cpp",
    "src/thermo/electrochem/EDStackRegistry.cpp",
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
+   "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/EdwardsCatalogue.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
@@ -30078,6 +30218,7 @@
    "src/postProcessing/views/RunPublications.cpp",
    "src/postProcessing/views/Ternary.cpp",
    "src/postProcessing/views/Views.cpp",
+   "src/propertyOps/AqueousIonActivity.cpp",
    "src/propertyOps/CatalogueLookup.cpp",
    "src/propertyOps/CompactionFit.cpp",
    "src/propertyOps/DataReconciliation.cpp",
@@ -30191,6 +30332,7 @@
    "src/thermo/adsorbent/AdsorbentRegistry.cpp",
    "src/thermo/electrochem/EDStackRegistry.cpp",
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
+   "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/EdwardsCatalogue.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
@@ -30390,6 +30532,7 @@
    "src/unitOperations/heatTransfer/Heater.cpp"
   ],
   "src/thermo/FitGrade.H": [
+   "src/propertyOps/AqueousIonActivity.cpp",
    "src/propertyOps/ENRTLMixedSolventOp.cpp",
    "src/propertyOps/ENRTLMultiSaltOp.cpp",
    "src/propertyOps/ElectrolyteFit.cpp",
@@ -30410,6 +30553,7 @@
    "src/thermo/activityCoefficient/UNIQUAC.cpp",
    "src/thermo/activityCoefficient/Wilson.cpp",
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
+   "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
    "src/thermo/electrolyte/ReactiveVLE.cpp",
@@ -30795,6 +30939,7 @@
    "src/unitOperations/valve/Valve.cpp"
   ],
   "src/thermo/PairAudit.H": [
+   "src/propertyOps/AqueousIonActivity.cpp",
    "src/propertyOps/ENRTLMixedSolventOp.cpp",
    "src/propertyOps/ENRTLMultiSaltOp.cpp",
    "src/propertyOps/ElectrolyteFit.cpp",
@@ -30814,6 +30959,7 @@
    "src/thermo/activityCoefficient/UNIQUAC.cpp",
    "src/thermo/activityCoefficient/Wilson.cpp",
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
+   "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
    "src/thermo/electrolyte/ReactiveVLE.cpp",
@@ -30914,6 +31060,7 @@
    "src/postProcessing/views/RunPublications.cpp",
    "src/postProcessing/views/Ternary.cpp",
    "src/postProcessing/views/Views.cpp",
+   "src/propertyOps/AqueousIonActivity.cpp",
    "src/propertyOps/CatalogueLookup.cpp",
    "src/propertyOps/CompactionFit.cpp",
    "src/propertyOps/DataReconciliation.cpp",
@@ -31023,6 +31170,7 @@
    "src/thermo/adsorbent/AdsorbentRegistry.cpp",
    "src/thermo/electrochem/EDStackRegistry.cpp",
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
+   "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/EdwardsCatalogue.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
@@ -31403,6 +31551,7 @@
    "src/postProcessing/views/RunPublications.cpp",
    "src/postProcessing/views/Ternary.cpp",
    "src/postProcessing/views/Views.cpp",
+   "src/propertyOps/AqueousIonActivity.cpp",
    "src/propertyOps/CatalogueLookup.cpp",
    "src/propertyOps/CompactionFit.cpp",
    "src/propertyOps/DataReconciliation.cpp",
@@ -31526,6 +31675,7 @@
    "src/thermo/adsorbent/AdsorbentRegistry.cpp",
    "src/thermo/electrochem/EDStackRegistry.cpp",
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
+   "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/EdwardsCatalogue.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
@@ -31790,6 +31940,7 @@
    "src/postProcessing/views/RunPublications.cpp",
    "src/postProcessing/views/Ternary.cpp",
    "src/postProcessing/views/Views.cpp",
+   "src/propertyOps/AqueousIonActivity.cpp",
    "src/propertyOps/CatalogueLookup.cpp",
    "src/propertyOps/CompactionFit.cpp",
    "src/propertyOps/DataReconciliation.cpp",
@@ -31899,6 +32050,7 @@
    "src/thermo/adsorbent/AdsorbentRegistry.cpp",
    "src/thermo/electrochem/EDStackRegistry.cpp",
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
+   "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/EdwardsCatalogue.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
@@ -32070,6 +32222,7 @@
    "src/unitOperations/flowsheet/Flowsheet.cpp"
   ],
   "src/thermo/ReviewRecord.H": [
+   "src/propertyOps/AqueousIonActivity.cpp",
    "src/propertyOps/ENRTLMixedSolventOp.cpp",
    "src/propertyOps/ENRTLMultiSaltOp.cpp",
    "src/propertyOps/ElectrolyteFit.cpp",
@@ -32091,6 +32244,7 @@
    "src/thermo/activityCoefficient/UNIQUAC.cpp",
    "src/thermo/activityCoefficient/Wilson.cpp",
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
+   "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
    "src/thermo/electrolyte/ReactiveVLE.cpp",
@@ -32371,6 +32525,7 @@
    "src/postProcessing/views/RunPublications.cpp",
    "src/postProcessing/views/Ternary.cpp",
    "src/postProcessing/views/Views.cpp",
+   "src/propertyOps/AqueousIonActivity.cpp",
    "src/propertyOps/CatalogueLookup.cpp",
    "src/propertyOps/ENRTLMixedSolventOp.cpp",
    "src/propertyOps/ENRTLMultiSaltOp.cpp",
@@ -32461,6 +32616,7 @@
    "src/thermo/activityCoefficient/NRTL.cpp",
    "src/thermo/activityCoefficient/UNIQUAC.cpp",
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
+   "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
    "src/thermo/electrolyte/ReactiveVLE.cpp",
@@ -33394,10 +33550,12 @@
    "src/applications/choupoProps/main.cpp",
    "src/applications/choupoSolve/main.cpp",
    "src/dynamicDriver/DynamicDriver.cpp",
+   "src/propertyOps/AqueousIonActivity.cpp",
    "src/propertyOps/ElectrolyteMixingFit.cpp",
    "src/propertyOps/Speciate.cpp",
    "src/thermo/AqueousCaloric.cpp",
    "src/thermo/electrolyte/AqueousActivity.cpp",
+   "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/EdwardsCatalogue.cpp",
    "src/thermo/electrolyte/EdwardsPitzer.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
@@ -33418,6 +33576,11 @@
   "src/thermo/electrolyte/BoilingPointRise.H": [
    "src/propertyOps/ElectrolytePackageActivity.cpp",
    "src/unitOperations/heatTransfer/Evaporator.cpp"
+  ],
+  "src/thermo/electrolyte/Bromley.H": [
+   "src/propertyOps/AqueousIonActivity.cpp",
+   "src/thermo/electrolyte/AqueousActivity.cpp",
+   "src/thermo/electrolyte/Bromley.cpp"
   ],
   "src/thermo/electrolyte/DoseToPH.H": [
    "src/propertyOps/PhaseSplitScan.cpp",
@@ -33451,6 +33614,7 @@
    "src/propertyOps/ENRTLMultiSaltOp.cpp"
   ],
   "src/thermo/electrolyte/ENRTLSingleSalt.H": [
+   "src/propertyOps/AqueousIonActivity.cpp",
    "src/propertyOps/ENRTLMixedSolventOp.cpp",
    "src/propertyOps/ENRTLMultiSaltOp.cpp",
    "src/propertyOps/ElectrolyteFit.cpp",
@@ -33466,6 +33630,7 @@
    "src/thermo/activityCoefficient/ActivityModel.cpp",
    "src/thermo/activityCoefficient/ElectrolyteActivity.cpp",
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
+   "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
    "src/thermo/electrolyte/ReactiveVLE.cpp",
@@ -33509,6 +33674,7 @@
    "src/unitOperations/heatTransfer/Evaporator.cpp"
   ],
   "src/thermo/electrolyte/ElectrolyteTemperatureSpan.H": [
+   "src/propertyOps/AqueousIonActivity.cpp",
    "src/propertyOps/ENRTLMixedSolventOp.cpp",
    "src/propertyOps/ENRTLMultiSaltOp.cpp",
    "src/propertyOps/ElectrolyteFit.cpp",
@@ -33524,6 +33690,7 @@
    "src/thermo/activityCoefficient/ActivityModel.cpp",
    "src/thermo/activityCoefficient/ElectrolyteActivity.cpp",
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
+   "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
    "src/thermo/electrolyte/ReactiveVLE.cpp",
@@ -33560,6 +33727,7 @@
    "src/thermo/electrolyte/OlssonNaOH.cpp"
   ],
   "src/thermo/electrolyte/PitzerForm.H": [
+   "src/propertyOps/AqueousIonActivity.cpp",
    "src/propertyOps/ENRTLMixedSolventOp.cpp",
    "src/propertyOps/ENRTLMultiSaltOp.cpp",
    "src/propertyOps/ElectrolyteFit.cpp",
@@ -33575,6 +33743,7 @@
    "src/thermo/activityCoefficient/ActivityModel.cpp",
    "src/thermo/activityCoefficient/ElectrolyteActivity.cpp",
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
+   "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
    "src/thermo/electrolyte/ReactiveVLE.cpp",
@@ -33601,6 +33770,7 @@
    "src/unitOperations/crystallisation/CrystallisationSaturation.cpp"
   ],
   "src/thermo/electrolyte/PitzerSingleSalt.H": [
+   "src/propertyOps/AqueousIonActivity.cpp",
    "src/propertyOps/ENRTLMixedSolventOp.cpp",
    "src/propertyOps/ENRTLMultiSaltOp.cpp",
    "src/propertyOps/ElectrolyteFit.cpp",
@@ -33616,6 +33786,42 @@
    "src/thermo/activityCoefficient/ActivityModel.cpp",
    "src/thermo/activityCoefficient/ElectrolyteActivity.cpp",
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
+   "src/thermo/electrolyte/Bromley.cpp",
+   "src/thermo/electrolyte/ExchangeInput.cpp",
+   "src/thermo/electrolyte/PitzerHMW.cpp",
+   "src/thermo/electrolyte/ReactiveVLE.cpp",
+   "src/thermo/electrolyte/SpeciationSolver.cpp",
+   "src/thermo/liquidProperty/IonVolume.cpp",
+   "src/unitOperations/UnitAcceptance.cpp",
+   "src/unitOperations/batch/BatchElectrodialysis.cpp",
+   "src/unitOperations/electrochem/EDCell.cpp",
+   "src/unitOperations/electrochem/ElectrodialysisStack.cpp",
+   "src/unitOperations/electrochem/LimitingCurrent.cpp",
+   "src/unitOperations/membrane/RatedTestInversion.cpp",
+   "src/unitOperations/membrane/SpiralWoundModule.cpp",
+   "src/unitOperations/membrane/massTransfer/Polarisation.cpp",
+   "src/unitOperations/membrane/transport/DSPM_DE.cpp",
+   "src/unitOperations/membrane/transport/SDEM.cpp",
+   "src/unitOperations/separation/IonExchanger.cpp"
+  ],
+  "src/thermo/electrolyte/PitzerTemperatureSeries.H": [
+   "src/propertyOps/AqueousIonActivity.cpp",
+   "src/propertyOps/ENRTLMixedSolventOp.cpp",
+   "src/propertyOps/ENRTLMultiSaltOp.cpp",
+   "src/propertyOps/ElectrolyteFit.cpp",
+   "src/propertyOps/Exchange.cpp",
+   "src/propertyOps/FreezingPoint.cpp",
+   "src/propertyOps/PitzerActivity.cpp",
+   "src/propertyOps/Speciate.cpp",
+   "src/streams/StreamStateIO.cpp",
+   "src/thermo/AqueousCaloric.cpp",
+   "src/thermo/Component.cpp",
+   "src/thermo/ThermoPackage.cpp",
+   "src/thermo/ThermoPackageBuilder.cpp",
+   "src/thermo/activityCoefficient/ActivityModel.cpp",
+   "src/thermo/activityCoefficient/ElectrolyteActivity.cpp",
+   "src/thermo/electrolyte/AqueousVolumetric.cpp",
+   "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
    "src/thermo/electrolyte/ReactiveVLE.cpp",
@@ -33657,6 +33863,7 @@
    "src/unitOperations/mixer/ReagentDoser.cpp"
   ],
   "src/thermo/electrolyte/SaltFromCatalogue.H": [
+   "src/propertyOps/AqueousIonActivity.cpp",
    "src/propertyOps/ENRTLMixedSolventOp.cpp",
    "src/propertyOps/ENRTLMultiSaltOp.cpp",
    "src/propertyOps/ElectrolyteFit.cpp",
@@ -33671,6 +33878,7 @@
    "src/thermo/ThermoPackageBuilder.cpp",
    "src/thermo/activityCoefficient/ElectrolyteActivity.cpp",
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
+   "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",
    "src/thermo/electrolyte/ReactiveVLE.cpp",
@@ -33694,6 +33902,7 @@
    "src/unitOperations/membrane/SpiralWoundModule.cpp"
   ],
   "src/thermo/electrolyte/SolventProperties.H": [
+   "src/propertyOps/AqueousIonActivity.cpp",
    "src/propertyOps/ENRTLMixedSolventOp.cpp",
    "src/propertyOps/ENRTLMultiSaltOp.cpp",
    "src/propertyOps/ElectrolyteFit.cpp",
@@ -33710,6 +33919,7 @@
    "src/thermo/activityCoefficient/ElectrolyteActivity.cpp",
    "src/thermo/electrolyte/AqueousActivity.cpp",
    "src/thermo/electrolyte/AqueousVolumetric.cpp",
+   "src/thermo/electrolyte/Bromley.cpp",
    "src/thermo/electrolyte/EdwardsPitzer.cpp",
    "src/thermo/electrolyte/ExchangeInput.cpp",
    "src/thermo/electrolyte/PitzerHMW.cpp",

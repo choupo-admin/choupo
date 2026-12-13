@@ -3563,7 +3563,7 @@ stream  causticDose            F                0.027276406144   1e-4
 stream  causticDose            T                298.15           1e-4
 stream  dosed                  F                73.0389849075    1e-4
 stream  dosed                  T                298.152760042    1e-4
-kpi     Booster                aqueousReactions_kW 0.00200086645545 1e-4
+kpi     Booster                aqueousReactions_kW 0.00202456960693 1e-4
 kpi     CartridgeFilters       aqueousReactions_kW 0                1e-4
 kpi     CartridgeFilters       holdupMass_Ba_kg 0.000499457925928 1e-4
 kpi     CartridgeFilters       holdupMass_Ca_kg 34.3838657146    1e-4
@@ -3580,7 +3580,7 @@ kpi     CartridgeFilters       holdupMass_Na_kg 945.350936154    1e-4
 kpi     CartridgeFilters       holdupMass_SO4_kg 229.404238494    1e-4
 kpi     CartridgeFilters       holdupMass_Sr_kg 0.385804766754   1e-4
 kpi     CausticDoser           T_out            298.152760042    1e-4
-kpi     CausticDoser           aqueousReactions_kW -15.2184806417   1e-4
+kpi     CausticDoser           aqueousReactions_kW -15.2184807242   1e-4
 kpi     CausticDoser           dose_eq_h        1807.59823836    1e-4
 kpi     CausticDoser           dose_kg_h        1808.74690065    1e-4
 kpi     CausticDoser           dose_per_kg_inlet 0.00038196245291 1e-4
@@ -3588,7 +3588,7 @@ kpi     CausticDoser           eq_per_mol       0.999289987919   1e-4
 kpi     CausticDoser           pH_in            7.07528494905    1e-4
 kpi     CausticDoser           pH_out           10.0000000077    1e-4
 kpi     CausticDoser           pH_residual      7.72617880784e-09 1e-4
-kpi     Disinfection           aqueousReactions_kW -2.77555756156e-17 1e-4
+kpi     Disinfection           aqueousReactions_kW -5.55111512313e-17 1e-4
 kpi     Disinfection           holdupMass_Ba_kg 7.24041643808e-07 1e-4
 kpi     Disinfection           holdupMass_Ca_kg 0.0510932860988  1e-4
 kpi     Disinfection           holdupMass_Cl_kg 2.25123400308    1e-4
@@ -3604,13 +3604,13 @@ kpi     Disinfection           holdupMass_Na_kg 1.2490381138     1e-4
 kpi     Disinfection           holdupMass_SO4_kg 0.37203279415    1e-4
 kpi     Disinfection           holdupMass_Sr_kg 0.000573020532933 1e-4
 kpi     FeedMix                Q_kW             -231.326314993   1e-4
-kpi     FeedMix                aqueousReactions_kW -3.92505439423   1e-4
-kpi     HPpump                 aqueousReactions_kW 0.0329692924154  1e-4
+kpi     FeedMix                aqueousReactions_kW -3.9250684537    1e-4
+kpi     HPpump                 aqueousReactions_kW 0.0333578325552  1e-4
 kpi     IntakeChamber          Q_kW             0                1e-4
 kpi     IntakeChamber          aqueousReactions_kW -2.22044604925e-13 1e-4
-kpi     IntakePump             aqueousReactions_kW 0.00105937314012 1e-4
+kpi     IntakePump             aqueousReactions_kW 0.00107470681523 1e-4
 kpi     Join                   Q_kW             -2173.99024858   1e-4
-kpi     Join                   aqueousReactions_kW -0.0387337292708 1e-4
+kpi     Join                   aqueousReactions_kW -0.0391896528346 1e-4
 kpi     MediaFilters           aqueousReactions_kW 0                1e-4
 kpi     MediaFilters           holdupMass_Ba_kg 0.00499457925928 1e-4
 kpi     MediaFilters           holdupMass_Ca_kg 343.838657146    1e-4
@@ -3628,11 +3628,11 @@ kpi     MediaFilters           holdupMass_SO4_kg 2294.04238494    1e-4
 kpi     MediaFilters           holdupMass_Sr_kg 3.85804766754    1e-4
 kpi     PX                     T_HPout          298.184838906    1e-4
 kpi     PX                     T_LPout          298.184838906    1e-4
-kpi     PX                     aqueousReactions_kW -0.00858736320466 1e-4
+kpi     PX                     aqueousReactions_kW -0.00846052109827 1e-4
 kpi     PX                     dissipationHeating_K 0.0348389055112  1e-4
-kpi     Pass2Pump              aqueousReactions_kW 0.0127781943515  1e-4
+kpi     Pass2Pump              aqueousReactions_kW 0.0127779916333  1e-4
 kpi     ProductMix             Q_kW             -378.702600107   1e-4
-kpi     ProductMix             aqueousReactions_kW -0.00306851232821 1e-4
+kpi     ProductMix             aqueousReactions_kW -0.0030685165377 1e-4
 kpi     ProductTank            aqueousReactions_kW 0                1e-4
 kpi     ProductTank            holdupMass_Ba_kg 8.6884997257e-06 1e-4
 kpi     ProductTank            holdupMass_Ca_kg 0.613119433185   1e-4
@@ -3795,7 +3795,7 @@ kpi     RO1                    SI0_recovery_celestite -1               1e-4
 kpi     RO1                    SI0_recovery_fluorite -1               1e-4
 kpi     RO1                    SI0_recovery_gypsum -1               1e-4
 kpi     RO1                    StiffDavis_calcite_wall_end 1.9109321202     1e-4
-kpi     RO1                    aqueousReactions_kW 0.987860515207   1e-4
+kpi     RO1                    aqueousReactions_kW 0.987860517181   1e-4
 kpi     RO1                    c_ret_Ba_elem1   5.14908728163e-08 1e-4
 kpi     RO1                    c_ret_Ba_elem2   5.91617576998e-08 1e-4
 kpi     RO1                    c_ret_Ba_elem3   6.61065198998e-08 1e-4
@@ -4051,7 +4051,7 @@ kpi     RO2a                   SI0_recovery_celestite -1               1e-4
 kpi     RO2a                   SI0_recovery_fluorite -1               1e-4
 kpi     RO2a                   SI0_recovery_gypsum -1               1e-4
 kpi     RO2a                   StiffDavis_calcite_wall_end 0.322279923032   1e-4
-kpi     RO2a                   aqueousReactions_kW -0.172015698303  1e-4
+kpi     RO2a                   aqueousReactions_kW -0.172016202332  1e-4
 kpi     RO2a                   c_ret_Ba_elem1   1.62462822692e-10 1e-4
 kpi     RO2a                   c_ret_Ba_elem2   1.84281989752e-10 1e-4
 kpi     RO2a                   c_ret_Ba_elem3   2.11509563445e-10 1e-4
@@ -4307,7 +4307,7 @@ kpi     RO2b                   SI0_recovery_celestite -1               1e-4
 kpi     RO2b                   SI0_recovery_fluorite -1               1e-4
 kpi     RO2b                   SI0_recovery_gypsum -1               1e-4
 kpi     RO2b                   StiffDavis_calcite_wall_end 1.10422831403    1e-4
-kpi     RO2b                   aqueousReactions_kW -0.12848693763   1e-4
+kpi     RO2b                   aqueousReactions_kW -0.128487396733  1e-4
 kpi     RO2b                   c_ret_Ba_elem1   5.15078999717e-10 1e-4
 kpi     RO2b                   c_ret_Ba_elem2   5.70523121393e-10 1e-4
 kpi     RO2b                   c_ret_Ba_elem3   6.35137181503e-10 1e-4
@@ -4416,7 +4416,7 @@ kpi     RO2b                   maxSI_celestite_wall -2.75166746036   1e-4
 kpi     RO2b                   maxSI_fluorite_wall -4.69698920587   1e-4
 kpi     RO2b                   maxSI_gypsum_wall -2.52736324684   1e-4
 kpi     RO2b                   xi_V_per_m_avg   19.162616069     1e-4
-kpi     Remineralisation       aqueousReactions_kW 8.32667268469e-17 1e-4
+kpi     Remineralisation       aqueousReactions_kW 2.77555756156e-17 1e-4
 kpi     Remineralisation       holdupMass_Ba_kg 3.62020821904e-07 1e-4
 kpi     Remineralisation       holdupMass_Ca_kg 0.0255466430494  1e-4
 kpi     Remineralisation       holdupMass_Cl_kg 1.12561700154    1e-4
@@ -4431,7 +4431,7 @@ kpi     Remineralisation       holdupMass_NaOH_kg 0.256346097988   1e-4
 kpi     Remineralisation       holdupMass_Na_kg 0.624519056901   1e-4
 kpi     Remineralisation       holdupMass_SO4_kg 0.186016397075   1e-4
 kpi     Remineralisation       holdupMass_Sr_kg 0.000286510266466 1e-4
-kpi     Split                  aqueousReactions_kW -8.34887714518e-13 1e-4
+kpi     Split                  aqueousReactions_kW 5.50315348846e-12 1e-4
 equipment Disinfection/tank1     inventory.mass.Ba 7.24041643808e-07 1e-4
 equipment Disinfection/tank1     inventory.mass.Ca 0.0510932860988  1e-4
 equipment Disinfection/tank1     inventory.mass.Cl 2.25123400308    1e-4

@@ -339,7 +339,7 @@ Aqueous speciation: distributes the declared analytical totals over the curated 
 
 \begin{tutoriallink}
 \file{tutorials/props/electrolyte/borate01\_felmyWeare}
-\quad (and 12 more)
+\quad (and 13 more)
 \end{tutoriallink}
 
 \paragraph{\code{pitzerActivity}}\label{op:pitzerActivity}
@@ -359,7 +359,7 @@ Mean-ionic activity coefficient and osmotic coefficient of ONE salt by the Pitze
 
 \begin{tutoriallink}
 \file{tutorials/props/electrolyte/archer01\_nacl\_cold\_to\_hot}
-\quad (and 7 more)
+\quad (and 9 more)
 \end{tutoriallink}
 
 \paragraph{\code{electrolyteActivity}}\label{op:electrolyteActivity}
@@ -865,6 +865,26 @@ The Hansen distance Ra\textasciicircum{}2 = 4(dD - dD,t)\textasciicircum{}2 + (d
 \begin{tutoriallink}
 \file{tutorials/props/solvents/solvent01\_synthetic\_mixture}
 \quad (and 2 more)
+\end{tutoriallink}
+
+\paragraph{\code{ionActivity}}\label{op:ionActivity}
+Mean-ionic activity coefficient and osmotic coefficient of ONE salt from a per-ion activity model of the speciation family (Bromley's single excess-Gibbs surface), as a function of molality. The salt is named by its two ions and its stoichiometry is DERIVED from electroneutrality. Bromley records: a pair record wins over eq. (14) built from the ion values; a salt with neither is ESTIMATED with B = 0 and announced. For model bromley the run also reports the identity diagnostics dev\_bromley\_eq4, dev\_bromley\_eq5 and dev\_bromley\_gibbsDuhem.
+
+\begin{tabular}{@{}p{0.30\linewidth}p{0.62\linewidth}@{}}
+\hline
+\code{anion}\textbf{*} & Anion species \\
+\code{cation}\textbf{*} & Cation species \\
+\code{model}\textbf{*} & Activity model \\
+\code{molality} & Molality scan \\
+\code{output} & CSV output \\
+\code{temperature} & Temperature [K] \\
+\code{validation} & Reference points \\
+\hline
+\end{tabular}
+
+
+\begin{tutoriallink}
+\file{tutorials/props/electrolyte/bromley\_gamma\_hamer\_wu}
 \end{tutoriallink}
 
 \paragraph{\code{lleTieLines}}\label{op:lleTieLines}

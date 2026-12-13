@@ -1,0 +1,80 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  MEASURED apparent molal heat content Phi_L (cal/mol, thermochemical) of
+  KCl(aq), MgCl2(aq) and Na2SO4(aq) at 40 C and of KCl(aq) at 60 C, from heats
+  of dilution measured with a 250-ml dewar calorimeter and extrapolated to
+  infinite dilution with the extended Debye-Hueckel law.
+
+  PRIMARY: H. P. Snipes, C. Manly and D. D. Ensor, J. Chem. Eng. Data 20 (1975)
+  287-291, doi:10.1021/je60066a027, Table II, p. 288 (read on the page image at
+  200 dpi, columns checked against the 40/60/80 C headings).  A source
+  INDEPENDENT of Silvester & Pitzer 1978 (which used 25 C data only).
+  Their own uncertainty: the extrapolation to infinite dilution has a standard
+  deviation of 2.1 (KCl 40 C), 5.4 (MgCl2 40 C), 2.2 (Na2SO4 40 C) cal/mol
+  (Table I, p. 287); they state the MgSO4 and 2-2 extrapolation is larger.
+  Na2SO4 40 C: only the points up to m 1.003 are transcribed (the slopes' window
+  is 3.0 mol/kg but the printed 1.208 and 1.504 rows rise again after the
+  minimum and were not needed).
+\*-----------------------------------------------------------------------------*/
+
+provenance
+{
+    origin   measured;
+    method   "Snipes, Manly & Ensor, J. Chem. Eng. Data 20 (1975) 287, Table II p. 288, transcribed from the page image";
+}
+
+kcl40
+(
+    { m 0.1203; phiL 120.6; }
+    { m 0.1917; phiL 129.0; }
+    { m 0.4186; phiL 135.7; }
+    { m 0.5809; phiL 128.7; }
+    { m 0.8143; phiL 115.5; }
+    { m 1.024;  phiL 99.0; }
+    { m 1.993;  phiL 20.4; }
+    { m 2.965;  phiL -49.0; }
+    { m 4.388;  phiL -126.0; }
+);
+
+kcl60
+(
+    { m 0.1268; phiL 175.0; }
+    { m 0.5206; phiL 243.0; }
+    { m 1.024;  phiL 257.0; }
+    { m 1.213;  phiL 269.0; }
+    { m 1.512;  phiL 262.0; }
+    { m 2.039;  phiL 253.0; }
+    { m 2.813;  phiL 234.0; }
+    { m 4.388;  phiL 199.5; }
+);
+
+mgcl240
+(
+    { m 0.0723; phiL 573.6; }
+    { m 0.1433; phiL 735.4; }
+    { m 0.2811; phiL 932.0; }
+    { m 0.4184; phiL 1083.; }
+    { m 0.5551; phiL 1212.; }
+    { m 0.6852; phiL 1325.; }
+    { m 1.017;  phiL 1669.; }
+    { m 1.312;  phiL 1856.; }
+    { m 1.992;  phiL 2336.; }
+);
+
+na2so440
+(
+    { m 0.1015; phiL 477.3; }
+    { m 0.1963; phiL 482.0; }
+    { m 0.3830; phiL 407.0; }
+    { m 0.5744; phiL 293.3; }
+    { m 0.8000; phiL 167.7; }
+    { m 0.9451; phiL 76.3; }
+    { m 1.003;  phiL 50.5; }
+);

@@ -23,12 +23,12 @@ namespace Choupo { namespace propertyOps {
 struct AqueousSurface
 {
     bool        present = false;
-    std::string model;      // op-key form: "davies" | "pitzerHMW"
+    std::string model;      // op-key form: "davies" | "pitzerHMW" | "edwardsPitzer" | "bromley"
     std::string solvent;    // authored solvent word ("" when undeclared)
 };
 
 // Read the surface from the RESOLVED authored system:
-//   aqueousProperties { activityCoefficients { model Davies|PitzerHMW;
+//   aqueousProperties { activityCoefficients { model Davies|PitzerHMW|EdwardsPitzer|Bromley;
 //                       [referenceBasis aqueousMolality;] } [solvent water;] }
 // Unknown model and any non-molality basis refuse loudly
 // (declared+verified, never decorative).
@@ -47,6 +47,7 @@ inline AqueousSurface aqueousSurfaceOf(const DictPtr& authored)
         {"Davies",        "davies"},
         {"PitzerHMW",     "pitzerHMW"},
         {"EdwardsPitzer", "edwardsPitzer"},
+        {"Bromley",       "bromley"},
     };
     const std::string m = ac->lookupWord("model");
     for (const auto& [declared, key] : kModels)
