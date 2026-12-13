@@ -467,12 +467,27 @@ const FlowInALineTool = lazy(() =>
 const ReactorBalancesTool = lazy(() =>
   import("./methods/ReactorBalancesTool.js")
     .then((m) => ({ default: m.ReactorBalancesTool })));
+const GlassAdsorberTool = lazy(() =>
+  import("./methods/GlassAdsorberTool.js")
+    .then((m) => ({ default: m.GlassAdsorberTool })));
 const GlassColumnTool = lazy(() =>
   import("./methods/GlassColumnTool.js")
     .then((m) => ({ default: m.GlassColumnTool })));
+const ColumnSystemTool = lazy(() =>
+  import("./methods/ColumnSystemTool.js")
+    .then((m) => ({ default: m.ColumnSystemTool })));
 const DryingBalanceTool = lazy(() =>
   import("./methods/DryingBalanceTool.js")
     .then((m) => ({ default: m.DryingBalanceTool })));
+const AdsorptionOperationTool = lazy(() =>
+  import("./methods/AdsorptionOperationTool.js")
+    .then((m) => ({ default: m.AdsorptionOperationTool })));
+const MixtureEquilibriumTool = lazy(() =>
+  import("./methods/MixtureEquilibriumTool.js")
+    .then((m) => ({ default: m.MixtureEquilibriumTool })));
+const PhaseContactTool = lazy(() =>
+  import("./methods/PhaseContactTool.js")
+    .then((m) => ({ default: m.PhaseContactTool })));
 const ThermoExperimentsTool = lazy(() =>
   import("./methods/ThermoExperimentsTool.js")
     .then((m) => ({ default: m.ThermoExperimentsTool })));
@@ -752,8 +767,13 @@ export function MethodsWorkspace() {
               : tool === "active-set-qp" ? <ActiveSetQpTool />
               : tool === "optimizers" ? <OptimizersTool />
               : tool === "quasi-newton" ? <QuasiNewtonTool />
+              : tool === "column-system" ? <ColumnSystemTool />
               : tool === "glass-column" ? <GlassColumnTool />
+              : tool === "glass-adsorber" ? <GlassAdsorberTool />
               : tool === "drying-balance" ? <DryingBalanceTool />
+              : tool === "mixture-equilibrium" ? <MixtureEquilibriumTool />
+              : tool === "phase-contact" ? <PhaseContactTool />
+              : tool === "adsorption-operation" ? <AdsorptionOperationTool />
               : tool === "heat-between-two-streams" ? <HeatBetweenTwoStreamsTool />
               : tool === "flow-in-a-line" ? <FlowInALineTool />
               : tool === "reactor-balances" ? <ReactorBalancesTool />

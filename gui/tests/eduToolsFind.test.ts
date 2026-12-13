@@ -218,7 +218,9 @@ describe("loaded lazily", () => {
 
 describe("Portuguese bridge (C616): destilação finds what distillation finds", () => {
   const idx = eduToolsIndex();
-  const tools = (q: string) => new Set(searchEduTools(idx, q).filter((h) => h.doc.kind === "tool").map((h) => h.doc.tool));
+  //  the whole hit list (no display limit): "destil" also reaches "distillate" and "distilled", so the
+  //  Portuguese query has more hits than the English one and a cut at the display limit is not the claim.
+  const tools = (q: string) => new Set(searchEduTools(idx, q, Number.POSITIVE_INFINITY).filter((h) => h.doc.kind === "tool").map((h) => h.doc.tool));
   it("destilação, destilacao and DESTILAÇÃO are the same query and are not empty", () => {
     const en = tools("distillation");
     expect(en.size).toBeGreaterThan(0);
@@ -226,6 +228,10 @@ describe("Portuguese bridge (C616): destilação finds what distillation finds",
       const pt = tools(q);
       for (const t of en) expect(pt.has(t)).toBe(true);
     }
+  });
+  it("within the display limit too: a tool row comes before chapters of the same score", () => {
+    const shown = new Set(searchEduTools(idx, "destilação").filter((h) => h.doc.kind === "tool").map((h) => h.doc.tool));
+    for (const t of tools("distillation")) expect(shown.has(t), t).toBe(true);
   });
   it("the other families answer in Portuguese too", () => {
     for (const q of ["adsorção", "secagem", "membranas", "reatores", "permutador", "cristalização"])

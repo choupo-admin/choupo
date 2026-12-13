@@ -42,7 +42,11 @@ def render():
          "browsable list is %s/edutools/.  There are %d live tools." % (SITE, SITE, len(tools)), ""]
     #  C674 S3: by the curricular tree (the artefact's `shelves`: one per
     #  branch of the synthesis, each in teaching order), no longer by discipline.
-    o += ["## Tools by branch of the curriculum (teaching order)", ""]
+    #  The level is one letter (the page must stay under the free-assistant
+    #  size rule, check_ai_manual_sizes: 30000 bytes, as the catalogue grows).
+    o += ["## Tools by branch of the curriculum (teaching order)", "",
+          "Level after each id: %s." % ", ".join("%s = %s" % (l["label"][:1].upper(), l["label"].lower())
+                                                 for l in d["levels"]), ""]
     placed = set()
     for sh in d["shelves"]:
         ts = [by_id[i] for i in sh["tools"] if i in by_id]
@@ -54,7 +58,7 @@ def render():
         for t in ts:
             placed.add(t["id"])
             o.append("- %s (`%s`, %s): %s" % (
-                t["label"], t["id"], levels.get(t["level"], t["level"]).lower(),
+                t["label"], t["id"], levels.get(t["level"], t["level"])[:1].upper(),
                 " ".join(t["blurb"].split())))
         o.append("")
     stray = [t for t in tools if t["id"] not in placed]
@@ -65,8 +69,9 @@ def render():
         #  ids only: every label is listed once above (keeps the page under the
         #  free-assistant size rule, check_ai_manual_sizes: 30000 bytes).
         steps = ", ".join("`%s`" % s["tool"] for s in f["steps"] if s["tool"] in by_id)
-        o.append("- **%s** (`%s`): %s  Steps: %s." % (
-            f["title"], f["id"], " ".join(f["intro"].split()), steps))
+        #  title and order only: each family's intro is in the app (and the
+        #  page must keep room under the 30000-byte rule as chapters are added)
+        o.append("- %s (`%s`): %s." % (f["title"], f["id"], steps))
     return "\n".join(o) + "\n"
 
 

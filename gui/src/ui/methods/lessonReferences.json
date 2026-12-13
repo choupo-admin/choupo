@@ -730,6 +730,89 @@
         }
       ]
     },
+    "mixture-equilibrium": {
+      "references": [
+        {
+          "text": "Lewis, G. N. (1901). The Law of Physico-Chemical Change. Proceedings of the American Academy of Arts and Sciences 37(3), 49 ff.",
+          "doi": "10.2307/20021635",
+          "note": "The introduction of the fugacity, the quantity in which the equality of chemical potentials is written.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.2307/20021635: author (Lewis), title, container (Proceedings of the American Academy of Arts and Sciences), volume 37, issue 3, first page 49 and year 1901 matched (C674 mixture-equilibrium, 2026-12-13); the last page is not given by Crossref and is not cited",
+            "date": "2026-12-13"
+          }
+        },
+        {
+          "text": "Prausnitz, J. M.; Lichtenthaler, R. N.; Gomes de Azevedo, E. (1999). Molecular Thermodynamics of Fluid-Phase Equilibria, 3rd ed. Prentice Hall PTR. ISBN 0-13-977745-8.",
+          "note": "The criterion of equal fugacities, the gamma-phi and phi-phi routes, modified Raoult's law and the excess Gibbs energy with the Gibbs-Duhem equation: the chapters on the fugacity of a liquid mixture and on the activity coefficient; verified as an edition only, no page cited.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 0139777458: authors, title, 3rd ed., Prentice Hall PTR, 1999 (C259 thermodynamics-and-reaction audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Renon, H.; Prausnitz, J. M. (1968). Local compositions in thermodynamic excess functions for liquid mixtures. AIChE Journal 14(1), 135–144.",
+          "doi": "10.1002/aic.690140124",
+          "note": "NRTL, in the map of the family.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "~/Choupo-Literature/renon1968-nrtl.pdf, p. 139 read (recommended alpha_12 and tabulated alphas); Crossref 10.1002/aic.690140124 matched (C259 thermodynamics-and-reaction audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Abrams, D. S.; Prausnitz, J. M. (1975). Statistical thermodynamics of liquid mixtures: A new expression for the excess Gibbs energy of partly or completely miscible systems. AIChE Journal 21(1), 116–128.",
+          "doi": "10.1002/aic.690210115",
+          "note": "UNIQUAC, in the map of the family.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "~/Choupo-Literature/abrams1975-uniquac.pdf, pp. 120 and 128 read (z = 10; eq. B3); Crossref 10.1002/aic.690210115 matched (C259 thermodynamics-and-reaction audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Wilson, G. M. (1964). Vapor-Liquid Equilibrium. XI. A New Expression for the Excess Free Energy of Mixing. J. Am. Chem. Soc. 86(2), 127–130.",
+          "doi": "10.1021/ja01056a002",
+          "note": "Wilson's equation, the first local-composition model of the map.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ja01056a002: authors, title, container, volume, pages and year matched (C259 thermodynamics-and-reaction audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Fredenslund, Aa.; Jones, R. L.; Prausnitz, J. M. (1975). Group-contribution estimation of activity coefficients in nonideal liquid mixtures. AIChE Journal 21(6), 1086–1099.",
+          "doi": "10.1002/aic.690210607",
+          "note": "UNIFAC, the group-contribution model of the map.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/aic.690210607: authors, title, container, volume, pages and year matched (C259 thermodynamics-and-reaction audit); PDF fredenslund1975-unifac.pdf present in ~/Choupo-Literature",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Lin, S.-T.; Sandler, S. I. (2002). A Priori Phase Equilibrium Prediction from a Segment Contribution Solvation Model. Ind. Eng. Chem. Res. 41(5), 899–913.",
+          "doi": "10.1021/ie001047w",
+          "note": "COSMO-SAC, the model of the map that needs only the molecule.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "~/Choupo-Literature/lin2002-cosmo-sac.pdf, pp. 902-903 read (constants and what was fitted); Crossref 10.1021/ie001047w matched (C259 thermodynamics-and-reaction audit); re-checked on Crossref 2026-11-09",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Gross, J.; Sadowski, G. (2001). Perturbed-Chain SAFT: An Equation of State Based on a Perturbation Theory for Chain Molecules. Ind. Eng. Chem. Res. 40(4), 1244–1260.",
+          "doi": "10.1021/ie0003887",
+          "note": "PC-SAFT, the equation-of-state model of the map, in the phi-phi frame.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie0003887: authors, title, container, volume, pages and year matched (C259 thermodynamics-and-reaction audit)",
+            "date": "2026-11-09"
+          }
+        }
+      ]
+    },
     "four-ways-mixture": {
       "references": [
         {
@@ -4241,6 +4324,28 @@
         }
       ]
     },
+    "phase-contact": {
+      "references": [
+        {
+          "text": "Seader, J. D.; Henley, E. J.; Roper, D. K. (2011). Separation Process Principles: Chemical and Biochemical Operations, 3rd ed. Wiley. ISBN 978-0-470-48183-7.",
+          "note": "Sections 6.4 'Algebraic Method for Determining N' (absorption and stripping) and 8.3 'Hunter-Nash Graphical Equilibrium-Stage Method' (liquid-liquid extraction): the two operations treated by one set of balances.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 9780470481837 (openlibrary.org/isbn/9780470481837.json): title, '3rd ed.', Wiley, 2011, by-statement 'J. D. Seader, Ernest J. Henley, D. Keith Roper', table of contents with the section numbers cited (C259 separations/heat/control audit; by-statement and sections re-read 2026-11-09) (record carried to phase-contact, C674, 2026-12-13: the sections named in this note are those the kremser and hunter-nash records read; not re-read)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Treybal, R. E. (1980). Mass-Transfer Operations, 3rd ed. McGraw-Hill. ISBN 0-07-065176-0.",
+          "note": "Gas absorption and liquid extraction in a classic mass-transfer text; verified as an edition only, no page cited.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 9780070651760: title, '3d ed.', McGraw-Hill, 1980, author Robert Ewald Treybal (C259 separations/heat/control audit) (record carried to phase-contact, C674, 2026-12-13; not re-read)",
+            "date": "2026-11-09"
+          }
+        }
+      ]
+    },
     "drying-balance": {
       "references": [
         {
@@ -5318,6 +5423,20 @@
         }
       ]
     },
+    "glass-adsorber": {
+      "references": [
+        {
+          "text": "Glueckauf, E. (1955). Theory of chromatography. Part 10. Formulae for diffusion into spheres and their application to chromatography. Trans. Faraday Soc. 51, 1540–1551.",
+          "doi": "10.1039/tf9555101540",
+          "note": "The linear-driving-force approximation behind the series estimate of the bed's uptake rate that the engine integrates for each packing.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1039/tf9555101540: authors, title, container, volume, pages and year matched (C259 separations/heat/control audit; record carried to glass-adsorber, C705 A2, 2026-12-13)",
+            "date": "2026-11-09"
+          }
+        }
+      ]
+    },
     "glass-column": {
       "references": [
         {
@@ -5351,6 +5470,110 @@
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1080/01496397608085339: authors, title, container, volume, pages and year matched (C259 separations/heat/control audit)",
             "date": "2026-11-09"
+          }
+        }
+      ]
+    },
+    "column-system": {
+      "references": [
+        {
+          "text": "Seader, J. D.; Henley, E. J.; Roper, D. K. (2016). Separation Process Principles with Applications Using Process Simulators, 4th ed. Wiley. ISBN 978-1-119-23959-8.",
+          "note": "The balances written on the boundary of a column (overall, component, energy) and on a section, as the textbook states them for distillation; the bibliographic record only was verified, the pages that state the balances were not re-read for this chapter.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "~/Choupo-Literature/Books/seader-separation-process-principles-4ed.pdf read: front matter (Fourth edition, Wiley 2016, ISBN 978-1-119-23959-8), chapter 4 title 'Single Equilibrium Stages and Flash Calculations' and the text 'relative volatility, KA/KB, (4-10)' (C535 distillation, Flash)  (record carried to column-system, C674, 2026-12-13: the front matter is what was read; the chapters on distillation were not read for this page)",
+            "date": "2026-11-28"
+          }
+        }
+      ]
+    },
+    "adsorption-operation": {
+      "references": [
+        {
+          "text": "Langmuir, I. (1918). The adsorption of gases on plane surfaces of glass, mica and platinum. Journal of the American Chemical Society 40(9), 1361–1403.",
+          "doi": "10.1021/ja02242a004",
+          "note": "The site balance behind the Langmuir isotherm of the section Langmuir isotherm.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ja02242a004: authors, title, container, volume, pages and year matched (adsorption-isotherms EduTool) (record carried to adsorption-operation, C674, 2026-12-13; not re-read)",
+            "date": "2026-11-12"
+          }
+        },
+        {
+          "text": "Freundlich, H. (1907). Über die Adsorption in Lösungen. Zeitschrift für Physikalische Chemie 57U(1), 385–470.",
+          "doi": "10.1515/zpch-1907-5723",
+          "note": "The power-law isotherm of the section Freundlich isotherm, proposed for adsorption from solution.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1515/zpch-1907-5723: authors, title, container, volume, pages and year matched (adsorption-isotherms EduTool) (record carried to adsorption-operation, C674, 2026-12-13; not re-read)",
+            "date": "2026-11-12"
+          }
+        },
+        {
+          "text": "Brunauer, S.; Emmett, P. H.; Teller, E. (1938). Adsorption of Gases in Multimolecular Layers. Journal of the American Chemical Society 60(2), 309–319.",
+          "doi": "10.1021/ja01269a023",
+          "note": "The BET isotherm of the figure of isotherm kinds: several layers on a surface.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ja01269a023: authors (Brunauer, Emmett, Teller), title, container, volume 60, pages 309-319 and year 1938 matched (adsorption-operation, C674, 2026-12-13)",
+            "date": "2026-12-13"
+          }
+        },
+        {
+          "text": "Sips, R. (1948). On the Structure of a Catalyst Surface. The Journal of Chemical Physics 16(5), 490–495.",
+          "doi": "10.1063/1.1746922",
+          "note": "The Langmuir-Freundlich isotherm of the figure of isotherm kinds.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1063/1.1746922: author (Sips), title, container, volume 16, pages 490-495 and year 1948 matched (adsorption-operation, C674, 2026-12-13)",
+            "date": "2026-12-13"
+          }
+        },
+        {
+          "text": "Ruthven, D. M. (1984). Principles of Adsorption and Adsorption Processes. Wiley. ISBN 978-0-471-86606-0.",
+          "note": "The adsorption monograph: the Langmuir isotherm and both of its linear forms (Eqs. 2.27 to 2.32, p. 50), and adsorption from the liquid phase (sec. 4.7, p. 121).",
+          "verified": {
+            "method": "pdf",
+            "evidence": "Library copy Books/ruthven-principles-of-adsorption-and-adsorption-processes-1ed.pdf (a scan): copyright page read as an image: John Wiley & Sons, 1984, ISBN 0-471-86606-7 (= 978-0-471-86606-0), a Wiley-Interscience publication; Eqs. 2.27 to 2.32 read on p. 50 (adsorption-isotherms integration review) (record carried to adsorption-operation, C674, 2026-12-13; not re-read)",
+            "date": "2026-11-12"
+          }
+        },
+        {
+          "text": "Ruthven, D. M.; Farooq, S.; Knaebel, K. S. (1994). Pressure Swing Adsorption. VCH, New York, pp. 16-22, 32 and 85.",
+          "note": "Table 2.2 to 2.4 (classification, physical properties, heats on 4A, 5A and carbon molecular sieve) and the kinetic separation of air.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "~/Choupo-Literature/Books/ruthven-pressure-swing-adsorption-1ed.pdf (a two-page spread per PDF page, PDF page = (printed + 28) / 2); Tables 2.2, 2.3, 2.4 and the page of section 3.4 checked on the page image (C459) (record carried to adsorption-operation, C674, 2026-12-13; not re-read)",
+            "date": "2026-11-21"
+          }
+        },
+        {
+          "text": "Glueckauf, E. (1955). Theory of chromatography. Part 10. Formulae for diffusion into spheres and their application to chromatography. Trans. Faraday Soc. 51, 1540–1551.",
+          "doi": "10.1039/tf9555101540",
+          "note": "The linear-driving-force approximation of the section Bed balance and linear driving force.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1039/tf9555101540: authors, title, container, volume, pages and year matched (C259 separations/heat/control audit) (record carried to adsorption-operation, C674, 2026-12-13; not re-read)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Skarstrom, C. W. (1960). Method and apparatus for fractionating gaseous mixtures by adsorption. US Patent 2,944,627, filed 12 February 1958, issued 12 July 1960.",
+          "url": "https://patents.google.com/patent/US2944627A/en",
+          "note": "The pressure-swing cycle of the figure of regeneration; the patent is cited for the cycle, no page.",
+          "verified": {
+            "method": "official",
+            "evidence": "patents.google.com/patent/US2944627A/en fetched 2026-12-13: title 'Method and apparatus for fractionating gaseous mixtures by adsorption', inventor C. W. Skarstrom, number 2,944,627, dated July 12, 1960, filed Feb. 12, 1958 read on the page",
+            "date": "2026-12-13"
+          }
+        },
+        {
+          "text": "Wankat, P. C. (2007). Separation Process Engineering, 2nd ed. Prentice Hall (Pearson Education). ISBN 0-13-084789-5.",
+          "note": "The liquid-phase Langmuir isotherm, Eqs. 17-5a to 17-6c, and Example 17-1, which fits p/q against p (ch. 17).",
+          "verified": {
+            "method": "pdf",
+            "evidence": "Library copy Books/wankat-separation-process-engineering-2ed.pdf: author, title, edition, publisher, year and ISBN read from the title and copyright pages; equations read in the text layer (adsorption-isotherms integration review) (record carried to adsorption-operation, C674, 2026-12-13; not re-read)",
+            "date": "2026-11-12"
           }
         }
       ]

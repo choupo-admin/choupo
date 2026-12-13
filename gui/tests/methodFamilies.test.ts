@@ -50,7 +50,7 @@ describe("method families", () => {
   });
   it("familyOf answers", () => {
     expect(familyOf("why-did-it-not-dry")?.id).toBe("drying");
-    for (const id of ["adsorption-isotherms", "batch-adsorption", "breakthrough", "lub-scaleup", "chromatography", "adsorbent-selection"] as const)
+    for (const id of ["adsorption-operation", "adsorption-isotherms", "batch-adsorption", "breakthrough", "lub-scaleup", "chromatography", "adsorbent-selection"] as const)
       expect(familyOf(id)?.id).toBe("adsorption");
     for (const id of ["flash-operating-line", "mccabe", "ponchon-savarit", "fug", "column-design", "feed-stage", "equilibrium-or-rate-based", "column-network"] as const)
       expect(familyOf(id)?.id).toBe("distillation");
@@ -61,7 +61,7 @@ describe("method families", () => {
       expect(familyOf(id)?.id).toBe("phase-equilibrium");
     for (const id of ["two-roots", "pcsaft-theory"] as const)
       expect(familyOf(id)?.id).toBe("equations-of-state");
-    for (const id of ["four-ways-mixture", "local-composition", "unifac-theory", "cosmo-sac-theory", "solvent-mixture", "database-to-parameters", "fitted-model-limits"] as const)
+    for (const id of ["mixture-equilibrium", "four-ways-mixture", "local-composition", "unifac-theory", "cosmo-sac-theory", "solvent-mixture", "database-to-parameters", "fitted-model-limits"] as const)
       expect(familyOf(id)?.id).toBe("mixtures");
     // C674 S1: Heat keeps entu and merkel (and the two streams); the exergy of a stream and the
     // utilities and the pinch are in other nodes (the exergy node has ONE chapter: no family).
@@ -73,11 +73,11 @@ describe("method families", () => {
     for (const id of ["rayleigh", "residue-curves"] as const)
       expect(familyOf(id)?.id).toBe("distillation");
   });
-  it("the mixtures family URL opens the Models chapter, and Limits is its last", () => {
+  it("the mixtures family URL opens the System chapter, and Limits is its last", () => {
     const g = globalThis as { window?: unknown };
     const saved = g.window;
     g.window = { location: { search: "?workspace=methods&family=mixtures" } };
-    try { expect(bootTool()).toBe("four-ways-mixture"); } finally { g.window = saved; }
+    try { expect(bootTool()).toBe("mixture-equilibrium"); } finally { g.window = saved; }
     const ids = METHOD_FAMILIES.find((f) => f.id === "mixtures")!.steps.map((x) => x.tool);
     expect(ids[ids.length - 1]).toBe("fitted-model-limits");
   });
@@ -98,21 +98,22 @@ describe("method families", () => {
     g.window = { location: { search: "?workspace=methods&family=drying" } };
     try { expect(bootTool()).toBe("drying-balance"); } finally { g.window = saved; }
   });
-  it("the adsorption family URL opens the Isotherm chapter", () => {
+  it("the adsorption family URL opens the chapter Adsorption as an operation", () => {
     const g = globalThis as { window?: unknown };
     const saved = g.window;
     g.window = { location: { search: "?workspace=methods&family=adsorption" } };
-    try { expect(bootTool()).toBe("adsorption-isotherms"); } finally { g.window = saved; }
+    try { expect(bootTool()).toBe("adsorption-operation"); } finally { g.window = saved; }
   });
-  it("the distillation family URL opens the Flash chapter", () => {
+  it("the distillation family URL opens the chapter The column as a system", () => {
     const g = globalThis as { window?: unknown };
     const saved = g.window;
     g.window = { location: { search: "?workspace=methods&family=distillation" } };
-    try { expect(bootTool()).toBe("flash-operating-line"); } finally { g.window = saved; }
+    try { expect(bootTool()).toBe("column-system"); } finally { g.window = saved; }
   });
-  it("Scale-up follows Bed in the adsorption family", () => {
+  it("the glass column follows Bed, and Scale-up follows it, in the adsorption family (C705)", () => {
     const ids = METHOD_FAMILIES.find((f) => f.id === "adsorption")!.steps.map((x) => x.tool);
-    expect(ids.indexOf("lub-scaleup")).toBe(ids.indexOf("breakthrough") + 1);
+    expect(ids.indexOf("glass-adsorber")).toBe(ids.indexOf("breakthrough") + 1);
+    expect(ids.indexOf("lub-scaleup")).toBe(ids.indexOf("glass-adsorber") + 1);
   });
   it("Drying opens on the solid and its balances; the chart is the gas-side branch (C535 rollout, C674)", () => {
     const fam = METHOD_FAMILIES.find((f) => f.id === "drying")!;

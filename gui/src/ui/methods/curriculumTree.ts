@@ -181,9 +181,10 @@ export const CURRICULUM_TREE: TreeNode =
             },
             {
               id: "mixtures", title: "Liquid-mixture models",
-              intro: "Seven chapters in a handbook's order: liquid-mixture models by the information each requires, the local-composition equations, UNIFAC, COSMO-SAC, the choice of a solvent, the regression of a pair on measured data, and the validity of a fitted model.",
-              entry: "four-ways-mixture",
+              intro: "Eight chapters in a handbook's order: a liquid mixture and its vapour, liquid-mixture models by the information each requires, the local-composition equations, UNIFAC, COSMO-SAC, the choice of a solvent, the regression of a pair on measured data, and the validity of a fitted model.",
+              entry: "mixture-equilibrium",
               children: [
+                { tool: "mixture-equilibrium", label: "System", why: "A liquid mixture in contact with its vapour: equal fugacities, gamma-phi and phi-phi, modified Raoult, the activity coefficient and the map of the models." },
                 { tool: "four-ways-mixture", label: "Models", why: "Six liquid-mixture models by the information each requires; four evaluated against measured data." },
                 { tool: "local-composition", label: "Local composition", why: "Three excess Gibbs energy models built on one local-composition relation." },
                 { tool: "unifac-theory", label: "UNIFAC", why: "Activity coefficients from the groups of the molecules, with no data of the pair." },
@@ -374,10 +375,10 @@ export const CURRICULUM_TREE: TreeNode =
           children: [
             {
               id: "distillation", title: "Distillation",
-              intro: "Eleven chapters in a handbook's order: one equilibrium stage, the column seen from inside, the binary column by McCabe-Thiele and by Ponchon-Savarit, the shortcut, the design of a column, the feed stage, batch distillation, the stage models, azeotropic mixtures by residue curves, and networks of columns.",
-              entry: "flash-operating-line",
+              intro: "Twelve chapters in a handbook's order: the column as a system, one equilibrium stage, the column seen from inside, the binary column by McCabe-Thiele and by Ponchon-Savarit, the shortcut, the design of a column, the feed stage, batch distillation, the stage models, azeotropic mixtures by residue curves, and networks of columns.",
+              entry: "column-system",
               children: [
-                { toWrite: "column-as-a-system", title: "The column as a system: feed, products, reflux, duties, overall balances" },
+                { tool: "column-system", label: "System", why: "The column as one system: feed, products, reflux, two duties, and the balances that hold for every variant." },
                 { tool: "flash-operating-line", label: "Flash", why: "One equilibrium stage: balance line, K-values, Rachford-Rice, bubble and dew points." },
                 { tool: "glass-column", label: "Glass column", why: "The column seen from inside: plates, flows and temperatures from the engine's solution, in three modes." },
                 { tool: "mccabe", label: "McCabe-Thiele", why: "Stages of a binary column from the equilibrium curve and two operating lines." },
@@ -398,9 +399,10 @@ export const CURRICULUM_TREE: TreeNode =
             },
             {
               id: "absorption-extraction", title: "Absorption and extraction",
-              intro: "Stagewise absorption and stripping, the height of a packed column, mass-transfer coefficients, and liquid-liquid extraction on the triangular diagram.",
-              entry: "kremser",
+              intro: "Two phases in counter-current contact and the balances that hold for every variant; then stagewise absorption and stripping, the height of a packed column, mass-transfer coefficients, and liquid-liquid extraction on the triangular diagram.",
+              entry: "phase-contact",
               children: [
+                { tool: "phase-contact", label: "Contact", why: "The system common to absorption, stripping and extraction: the solute balance, the operating and equilibrium lines, the minimum solvent and the driving force." },
                 { tool: "kremser", label: "Stages", why: "Operating and equilibrium lines, the absorption factor and the Kremser equation for ideal stages." },
                 { tool: "transfer-unit", label: "Height", why: "Height of a packed column: Z = H_OG N_OG, film heights, HETP." },
                 { tool: "one-flux-many-units", label: "Coefficients", why: "Film and overall coefficients, Henry's-law forms and the enhancement factor behind H_OG." },
@@ -412,12 +414,14 @@ export const CURRICULUM_TREE: TreeNode =
             },
             {
               id: "adsorption", title: "Adsorption",
-              intro: "Adsorption equilibrium, batch contact in a stirred tank, the fixed bed and its breakthrough curve, scale-up by the length of unused bed, elution chromatography and the selection of an adsorbent.",
-              entry: "adsorption-isotherms",
+              intro: "The system of fluid, solid and capacity; adsorption equilibrium, batch contact in a stirred tank, the fixed bed and its breakthrough curve, scale-up by the length of unused bed, elution chromatography and the selection of an adsorbent.",
+              entry: "adsorption-operation",
               children: [
+                { tool: "adsorption-operation", label: "Operation", why: "The system common to every adsorption equipment: a fluid, a solid and a capacity; the kinds of isotherm, the stirred tank and the fixed bed, the rate, and the cycle of adsorption and regeneration." },
                 { tool: "adsorption-isotherms", label: "Isotherm", why: "Equilibrium loading against concentration, and its regression on laboratory points." },
                 { tool: "batch-adsorption", label: "Batch", why: "Dose, stages and uptake time of a stirred tank." },
                 { tool: "breakthrough", label: "Bed", why: "Breakthrough curve, front and mass-transfer zone of a fixed bed." },
+                { tool: "glass-adsorber", label: "Glass column", why: "The bed in a glass column at true scale: seven packings, the pressure drop and the breakthrough read on instruments." },
                 { tool: "lub-scaleup", label: "Scale-up", why: "Plant bed length and diameter from a laboratory breakthrough curve." },
                 { tool: "chromatography", label: "Chromatography", why: "Retention, plate height and resolution of an elution column." },
                 { tool: "adsorbent-selection", label: "Selection", why: "Classes of adsorbent, selectivity, working capacity and regeneration." },

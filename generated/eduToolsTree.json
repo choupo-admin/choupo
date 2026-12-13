@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 129,
+      "chapterCount": 134,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -81,6 +81,12 @@
           "label": "Solid-liquid",
           "why": "Pair parameters regressed from the solubility of a solid, and what a fitted pair can be trusted for.",
           "href": "/app/?workspace=methods&tool=sle-pair"
+        },
+        {
+          "tool": "mixture-equilibrium",
+          "label": "System",
+          "why": "A liquid mixture in contact with its vapour: equal fugacities, gamma-phi and phi-phi, modified Raoult, the activity coefficient and the map of the models.",
+          "href": "/app/?workspace=methods&tool=mixture-equilibrium"
         },
         {
           "tool": "four-ways-mixture",
@@ -329,6 +335,12 @@
           "href": "/app/?workspace=methods&tool=merkel"
         },
         {
+          "tool": "column-system",
+          "label": "System",
+          "why": "The column as one system: feed, products, reflux, two duties, and the balances that hold for every variant.",
+          "href": "/app/?workspace=methods&tool=column-system"
+        },
+        {
           "tool": "flash-operating-line",
           "label": "Flash",
           "why": "One equilibrium stage: balance line, K-values, Rachford-Rice, bubble and dew points.",
@@ -395,6 +407,12 @@
           "href": "/app/?workspace=methods&tool=column-network"
         },
         {
+          "tool": "phase-contact",
+          "label": "Contact",
+          "why": "The system common to absorption, stripping and extraction: the solute balance, the operating and equilibrium lines, the minimum solvent and the driving force.",
+          "href": "/app/?workspace=methods&tool=phase-contact"
+        },
+        {
           "tool": "kremser",
           "label": "Stages",
           "why": "Operating and equilibrium lines, the absorption factor and the Kremser equation for ideal stages.",
@@ -419,6 +437,12 @@
           "href": "/app/?workspace=methods&tool=hunter-nash"
         },
         {
+          "tool": "adsorption-operation",
+          "label": "Operation",
+          "why": "The system common to every adsorption equipment: a fluid, a solid and a capacity; the kinds of isotherm, the stirred tank and the fixed bed, the rate, and the cycle of adsorption and regeneration.",
+          "href": "/app/?workspace=methods&tool=adsorption-operation"
+        },
+        {
           "tool": "adsorption-isotherms",
           "label": "Isotherm",
           "why": "Equilibrium loading against concentration, and its regression on laboratory points.",
@@ -435,6 +459,12 @@
           "label": "Bed",
           "why": "Breakthrough curve, front and mass-transfer zone of a fixed bed.",
           "href": "/app/?workspace=methods&tool=breakthrough"
+        },
+        {
+          "tool": "glass-adsorber",
+          "label": "Glass column",
+          "why": "The bed in a glass column at true scale: seven packings, the pressure drop and the breakthrough read on instruments.",
+          "href": "/app/?workspace=methods&tool=glass-adsorber"
         },
         {
           "tool": "lub-scaleup",
@@ -919,7 +949,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 28,
+      "chapterCount": 29,
       "chapters": [
         {
           "tool": "thermodynamic-system",
@@ -974,6 +1004,12 @@
           "label": "Solid-liquid",
           "why": "Pair parameters regressed from the solubility of a solid, and what a fitted pair can be trusted for.",
           "href": "/app/?workspace=methods&tool=sle-pair"
+        },
+        {
+          "tool": "mixture-equilibrium",
+          "label": "System",
+          "why": "A liquid mixture in contact with its vapour: equal fugacities, gamma-phi and phi-phi, modified Raoult, the activity coefficient and the map of the models.",
+          "href": "/app/?workspace=methods&tool=mixture-equilibrium"
         },
         {
           "tool": "four-ways-mixture",
@@ -1193,7 +1229,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 11,
+      "chapterCount": 12,
       "chapters": [
         {
           "tool": "two-roots",
@@ -1218,6 +1254,12 @@
           "label": "Solid-liquid",
           "why": "Pair parameters regressed from the solubility of a solid, and what a fitted pair can be trusted for.",
           "href": "/app/?workspace=methods&tool=sle-pair"
+        },
+        {
+          "tool": "mixture-equilibrium",
+          "label": "System",
+          "why": "A liquid mixture in contact with its vapour: equal fugacities, gamma-phi and phi-phi, modified Raoult, the activity coefficient and the map of the models.",
+          "href": "/app/?workspace=methods&tool=mixture-equilibrium"
         },
         {
           "tool": "four-ways-mixture",
@@ -1365,13 +1407,19 @@
         "mixtures"
       ],
       "line": null,
-      "intro": "Seven chapters in a handbook's order: liquid-mixture models by the information each requires, the local-composition equations, UNIFAC, COSMO-SAC, the choice of a solvent, the regression of a pair on measured data, and the validity of a fitted model.",
-      "entry": "four-ways-mixture",
+      "intro": "Eight chapters in a handbook's order: a liquid mixture and its vapour, liquid-mixture models by the information each requires, the local-composition equations, UNIFAC, COSMO-SAC, the choice of a solvent, the regression of a pair on measured data, and the validity of a fitted model.",
+      "entry": "mixture-equilibrium",
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 7,
+      "chapterCount": 8,
       "chapters": [
+        {
+          "tool": "mixture-equilibrium",
+          "label": "System",
+          "why": "A liquid mixture in contact with its vapour: equal fugacities, gamma-phi and phi-phi, modified Raoult, the activity coefficient and the map of the models.",
+          "href": "/app/?workspace=methods&tool=mixture-equilibrium"
+        },
         {
           "tool": "four-ways-mixture",
           "label": "Models",
@@ -1975,7 +2023,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 43,
+      "chapterCount": 47,
       "chapters": [
         {
           "tool": "flow-in-a-line",
@@ -2044,6 +2092,12 @@
           "href": "/app/?workspace=methods&tool=merkel"
         },
         {
+          "tool": "column-system",
+          "label": "System",
+          "why": "The column as one system: feed, products, reflux, two duties, and the balances that hold for every variant.",
+          "href": "/app/?workspace=methods&tool=column-system"
+        },
+        {
           "tool": "flash-operating-line",
           "label": "Flash",
           "why": "One equilibrium stage: balance line, K-values, Rachford-Rice, bubble and dew points.",
@@ -2110,6 +2164,12 @@
           "href": "/app/?workspace=methods&tool=column-network"
         },
         {
+          "tool": "phase-contact",
+          "label": "Contact",
+          "why": "The system common to absorption, stripping and extraction: the solute balance, the operating and equilibrium lines, the minimum solvent and the driving force.",
+          "href": "/app/?workspace=methods&tool=phase-contact"
+        },
+        {
           "tool": "kremser",
           "label": "Stages",
           "why": "Operating and equilibrium lines, the absorption factor and the Kremser equation for ideal stages.",
@@ -2134,6 +2194,12 @@
           "href": "/app/?workspace=methods&tool=hunter-nash"
         },
         {
+          "tool": "adsorption-operation",
+          "label": "Operation",
+          "why": "The system common to every adsorption equipment: a fluid, a solid and a capacity; the kinds of isotherm, the stirred tank and the fixed bed, the rate, and the cycle of adsorption and regeneration.",
+          "href": "/app/?workspace=methods&tool=adsorption-operation"
+        },
+        {
           "tool": "adsorption-isotherms",
           "label": "Isotherm",
           "why": "Equilibrium loading against concentration, and its regression on laboratory points.",
@@ -2150,6 +2216,12 @@
           "label": "Bed",
           "why": "Breakthrough curve, front and mass-transfer zone of a fixed bed.",
           "href": "/app/?workspace=methods&tool=breakthrough"
+        },
+        {
+          "tool": "glass-adsorber",
+          "label": "Glass column",
+          "why": "The bed in a glass column at true scale: seven packings, the pressure drop and the breakthrough read on instruments.",
+          "href": "/app/?workspace=methods&tool=glass-adsorber"
         },
         {
           "tool": "lub-scaleup",
@@ -2382,8 +2454,14 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 30,
+      "chapterCount": 34,
       "chapters": [
+        {
+          "tool": "column-system",
+          "label": "System",
+          "why": "The column as one system: feed, products, reflux, two duties, and the balances that hold for every variant.",
+          "href": "/app/?workspace=methods&tool=column-system"
+        },
         {
           "tool": "flash-operating-line",
           "label": "Flash",
@@ -2451,6 +2529,12 @@
           "href": "/app/?workspace=methods&tool=column-network"
         },
         {
+          "tool": "phase-contact",
+          "label": "Contact",
+          "why": "The system common to absorption, stripping and extraction: the solute balance, the operating and equilibrium lines, the minimum solvent and the driving force.",
+          "href": "/app/?workspace=methods&tool=phase-contact"
+        },
+        {
           "tool": "kremser",
           "label": "Stages",
           "why": "Operating and equilibrium lines, the absorption factor and the Kremser equation for ideal stages.",
@@ -2475,6 +2559,12 @@
           "href": "/app/?workspace=methods&tool=hunter-nash"
         },
         {
+          "tool": "adsorption-operation",
+          "label": "Operation",
+          "why": "The system common to every adsorption equipment: a fluid, a solid and a capacity; the kinds of isotherm, the stirred tank and the fixed bed, the rate, and the cycle of adsorption and regeneration.",
+          "href": "/app/?workspace=methods&tool=adsorption-operation"
+        },
+        {
           "tool": "adsorption-isotherms",
           "label": "Isotherm",
           "why": "Equilibrium loading against concentration, and its regression on laboratory points.",
@@ -2491,6 +2581,12 @@
           "label": "Bed",
           "why": "Breakthrough curve, front and mass-transfer zone of a fixed bed.",
           "href": "/app/?workspace=methods&tool=breakthrough"
+        },
+        {
+          "tool": "glass-adsorber",
+          "label": "Glass column",
+          "why": "The bed in a glass column at true scale: seven packings, the pressure drop and the breakthrough read on instruments.",
+          "href": "/app/?workspace=methods&tool=glass-adsorber"
         },
         {
           "tool": "lub-scaleup",
@@ -2578,13 +2674,19 @@
         "distillation"
       ],
       "line": null,
-      "intro": "Eleven chapters in a handbook's order: one equilibrium stage, the column seen from inside, the binary column by McCabe-Thiele and by Ponchon-Savarit, the shortcut, the design of a column, the feed stage, batch distillation, the stage models, azeotropic mixtures by residue curves, and networks of columns.",
-      "entry": "flash-operating-line",
+      "intro": "Twelve chapters in a handbook's order: the column as a system, one equilibrium stage, the column seen from inside, the binary column by McCabe-Thiele and by Ponchon-Savarit, the shortcut, the design of a column, the feed stage, batch distillation, the stage models, azeotropic mixtures by residue curves, and networks of columns.",
+      "entry": "column-system",
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 11,
+      "chapterCount": 12,
       "chapters": [
+        {
+          "tool": "column-system",
+          "label": "System",
+          "why": "The column as one system: feed, products, reflux, two duties, and the balances that hold for every variant.",
+          "href": "/app/?workspace=methods&tool=column-system"
+        },
         {
           "tool": "flash-operating-line",
           "label": "Flash",
@@ -2652,13 +2754,7 @@
           "href": "/app/?workspace=methods&tool=column-network"
         }
       ],
-      "toWrite": [
-        {
-          "id": "column-as-a-system",
-          "title": "The column as a system: feed, products, reflux, duties, overall balances",
-          "backlog": null
-        }
-      ],
+      "toWrite": [],
       "seeAlso": [
         {
           "tool": "sour-water",
@@ -2684,13 +2780,19 @@
         "absorption-extraction"
       ],
       "line": null,
-      "intro": "Stagewise absorption and stripping, the height of a packed column, mass-transfer coefficients, and liquid-liquid extraction on the triangular diagram.",
-      "entry": "kremser",
+      "intro": "Two phases in counter-current contact and the balances that hold for every variant; then stagewise absorption and stripping, the height of a packed column, mass-transfer coefficients, and liquid-liquid extraction on the triangular diagram.",
+      "entry": "phase-contact",
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 4,
+      "chapterCount": 5,
       "chapters": [
+        {
+          "tool": "phase-contact",
+          "label": "Contact",
+          "why": "The system common to absorption, stripping and extraction: the solute balance, the operating and equilibrium lines, the minimum solvent and the driving force.",
+          "href": "/app/?workspace=methods&tool=phase-contact"
+        },
         {
           "tool": "kremser",
           "label": "Stages",
@@ -2734,13 +2836,19 @@
         "adsorption"
       ],
       "line": null,
-      "intro": "Adsorption equilibrium, batch contact in a stirred tank, the fixed bed and its breakthrough curve, scale-up by the length of unused bed, elution chromatography and the selection of an adsorbent.",
-      "entry": "adsorption-isotherms",
+      "intro": "The system of fluid, solid and capacity; adsorption equilibrium, batch contact in a stirred tank, the fixed bed and its breakthrough curve, scale-up by the length of unused bed, elution chromatography and the selection of an adsorbent.",
+      "entry": "adsorption-operation",
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 6,
+      "chapterCount": 8,
       "chapters": [
+        {
+          "tool": "adsorption-operation",
+          "label": "Operation",
+          "why": "The system common to every adsorption equipment: a fluid, a solid and a capacity; the kinds of isotherm, the stirred tank and the fixed bed, the rate, and the cycle of adsorption and regeneration.",
+          "href": "/app/?workspace=methods&tool=adsorption-operation"
+        },
         {
           "tool": "adsorption-isotherms",
           "label": "Isotherm",
@@ -2758,6 +2866,12 @@
           "label": "Bed",
           "why": "Breakthrough curve, front and mass-transfer zone of a fixed bed.",
           "href": "/app/?workspace=methods&tool=breakthrough"
+        },
+        {
+          "tool": "glass-adsorber",
+          "label": "Glass column",
+          "why": "The bed in a glass column at true scale: seven packings, the pressure drop and the breakthrough read on instruments.",
+          "href": "/app/?workspace=methods&tool=glass-adsorber"
         },
         {
           "tool": "lub-scaleup",
@@ -4232,6 +4346,12 @@
       "referencedFrom": []
     },
     {
+      "id": "mixture-equilibrium",
+      "home": "mixtures",
+      "family": "mixtures",
+      "referencedFrom": []
+    },
+    {
       "id": "four-ways-mixture",
       "home": "mixtures",
       "family": "mixtures",
@@ -4299,9 +4419,21 @@
       ]
     },
     {
+      "id": "column-system",
+      "home": "distillation",
+      "family": "distillation",
+      "referencedFrom": []
+    },
+    {
       "id": "glass-column",
       "home": "distillation",
       "family": "distillation",
+      "referencedFrom": []
+    },
+    {
+      "id": "glass-adsorber",
+      "home": "adsorption",
+      "family": "adsorption",
       "referencedFrom": []
     },
     {
@@ -4376,6 +4508,18 @@
         "mixtures-phase-equilibrium",
         "heat"
       ]
+    },
+    {
+      "id": "phase-contact",
+      "home": "absorption-extraction",
+      "family": "absorption-extraction",
+      "referencedFrom": []
+    },
+    {
+      "id": "adsorption-operation",
+      "home": "adsorption",
+      "family": "adsorption",
+      "referencedFrom": []
     },
     {
       "id": "kremser",

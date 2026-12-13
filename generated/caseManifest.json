@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2059,
+  "cases": 2060,
   "witnesses": 16,
   "validationOp": 10,
   "anchored": 45
@@ -22191,6 +22191,24 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/batch/adsorber/batch31_glass_bed_packings": {
+   "application": "choupoBatch",
+   "unitTypes": [
+    "fixedBedAdsorber"
+   ],
+   "unitModels": [
+    "EdwardsRichardson",
+    "WakaoFunazkri"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/batch/combustion/ignition01_h2o2": {
    "application": "choupoBatch",
    "unitTypes": [
@@ -33800,6 +33818,7 @@
     "tutorials/batch/adsorber/batch25_blowdown_thermal",
     "tutorials/batch/adsorber/batch29_pulse_two_schemes",
     "tutorials/batch/adsorber/batch30_bed_correlations",
+    "tutorials/batch/adsorber/batch31_glass_bed_packings",
     "tutorials/batch/combustion/ignition01_h2o2",
     "tutorials/batch/combustion/ignition01_h2o2_eulersi",
     "tutorials/batch/combustion/ignition01_h2o2_jac",
@@ -36325,7 +36344,8 @@
     "tutorials/batch/adsorber/batch24_tsa_until_css",
     "tutorials/batch/adsorber/batch25_blowdown_thermal",
     "tutorials/batch/adsorber/batch29_pulse_two_schemes",
-    "tutorials/batch/adsorber/batch30_bed_correlations"
+    "tutorials/batch/adsorber/batch30_bed_correlations",
+    "tutorials/batch/adsorber/batch31_glass_bed_packings"
    ],
    "gasSolidSplitter": [
     "tutorials/steady/gas-solid/gasSolidSplitter01_ideal",
@@ -39142,6 +39162,7 @@
     "tutorials/batch/adsorber/batch25_blowdown_thermal",
     "tutorials/batch/adsorber/batch29_pulse_two_schemes",
     "tutorials/batch/adsorber/batch30_bed_correlations",
+    "tutorials/batch/adsorber/batch31_glass_bed_packings",
     "tutorials/batch/combustion/ignition01_h2o2",
     "tutorials/batch/combustion/ignition01_h2o2_eulersi",
     "tutorials/batch/combustion/ignition01_h2o2_jac",

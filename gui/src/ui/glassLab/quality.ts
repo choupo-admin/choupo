@@ -13,6 +13,8 @@ export interface Tier {
   maxPixelRatio: number;
   /** bubble plus froth instances for the whole scene, per plate budget is the consumer's */
   instances: number;
+  /** instanced particles of a packed bed's wall layer (C705); above it the bed is a packing skin */
+  packingInstances: number;
   triangleBudget: number;
   shadows: boolean;
   /** composer chain pieces, dropped in the order of design 11.3 */
@@ -27,11 +29,11 @@ export interface Tier {
 }
 
 export const TIERS: Record<TierName, Tier> = {
-  high: { name: "high", maxPixelRatio: 2, instances: 2500, triangleBudget: 250000, shadows: true,
+  high: { name: "high", maxPixelRatio: 2, instances: 2500, packingInstances: 12000, triangleBudget: 250000, shadows: true,
     gtao: true, msaa: true, bloom: true, composer: true, liquidTransmission: true, bubbleDetail: 2 },
-  medium: { name: "medium", maxPixelRatio: 1.5, instances: 1200, triangleBudget: 150000, shadows: false,
+  medium: { name: "medium", maxPixelRatio: 1.5, instances: 1200, packingInstances: 6000, triangleBudget: 150000, shadows: false,
     gtao: false, msaa: true, bloom: true, composer: true, liquidTransmission: true, bubbleDetail: 1 },
-  low: { name: "low", maxPixelRatio: 1, instances: 600, triangleBudget: 80000, shadows: false,
+  low: { name: "low", maxPixelRatio: 1, instances: 600, packingInstances: 3000, triangleBudget: 80000, shadows: false,
     gtao: false, msaa: false, bloom: false, composer: false, liquidTransmission: false, bubbleDetail: 1 },
 };
 

@@ -255,6 +255,17 @@ export interface StageTraffic {
 }
 export interface TrafficRefused { refused: string }
 
+/** The reason a run has no derived traffic, or null where it has some (a reading helper for pages
+ *  that show the reason without branching on the field's name). */
+export function trafficDerived(t: StageTraffic | TrafficRefused): t is StageTraffic {
+  return t.refused === undefined;
+}
+
+/** (see trafficDerived) */
+export function trafficWhyNot(t: StageTraffic | TrafficRefused): string | null {
+  return t.refused === undefined ? null : t.refused;
+}
+
 /**
  * L_j, V_j on every stage from the balances on the envelopes cut between stages j and j+1
  * (identities of the engine's converged solution, not constant molar overflow):

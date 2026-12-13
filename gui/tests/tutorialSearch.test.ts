@@ -96,8 +96,10 @@ describe("the corpus", () => {
     // carry, so the arm cannot pass through another field.
     const e = TUTORIALS.find((t) => (t.readme ?? "").length > 400)!;
     const words = (e.readme ?? "").match(/[A-Za-z]{9,}/g) ?? [];
-    const w = words.find((x) =>
-      !fold(`${e.name} ${e.description} ${e.category} ${e.subclass}`).includes(fold(x)))!;
+    //  Not even its stem: the search matches at word start, so "adsorption" in a README is also
+    //  found in a name that carries "adsorber" (batch31_glass_bed_packings, C705).
+    const others = fold(`${e.name} ${e.description} ${e.category} ${e.subclass}`);
+    const w = words.find((x) => !others.includes(fold(x).slice(0, 5)))!;
     expect(w).toBeTruthy();
     const hits = searchTutorials(w, TUTORIALS);
     const mine = hits.find((h) => h.entry.name === e.name);

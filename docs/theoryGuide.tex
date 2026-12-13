@@ -31006,6 +31006,123 @@ turns out to dominate: the heat of absorption warms the column, raises
 $K$, and self-limits the very absorption that releases it.
 \end{whatyoulllearn}
 
+\subsection{A liquid mixture and its vapour: fugacity, activity and the models}\label{sec:mixture-equilibrium}
+The EduTool \emph{A liquid mixture and its vapour} is the first chapter of the Liquid-mixture models family (C674, review finding S2 of
+2026-12-12).  It starts at the system, not at a model: a liquid mixture of $N$ components in contact with its vapour at fixed $T$ and $P$.
+Symbols: $\mu_i$ the chemical potential, $f_i$ the fugacity, $x_i$, $y_i$ the mole fractions in the liquid and in the vapour,
+$\gamma_i$ the activity coefficient referred to the pure liquid, $\varphi_i^{\mathrm{V}}$, $\varphi_i^{\mathrm{L}}$ the fugacity coefficients of
+the component in the vapour and in the liquid (liquid root) mixtures, $P_i^{\mathrm{sat}}$ and $\varphi_i^{\mathrm{sat}}$ the saturation pressure
+and the fugacity coefficient of the saturated vapour of the pure component, $v_i^{\mathrm{L}}$ its liquid molar volume, $K_i=y_i/x_i$,
+$G^{\mathrm{E}}$ the excess Gibbs energy, $\Delta G^{\mathrm{mix}}$ the Gibbs energy of mixing.
+
+\paragraph{Equations as the engine implements them.}  The criterion of equilibrium is the equality of the chemical potentials, written as
+the equality of the fugacities (Lewis, 1901):
+\begin{equation}
+  f_i^{\mathrm{L}}(T,P,\mathbf{x}) = f_i^{\mathrm{V}}(T,P,\mathbf{y}),\qquad f_i^{\mathrm{V}} = y_i\,\varphi_i^{\mathrm{V}}\,P .
+\end{equation}
+The liquid side has two writings.  In the \emph{gamma-phi} route $f_i^{\mathrm{L}} = x_i\gamma_i f_i^{0}$ with the reference
+$f_i^{0}=P_i^{\mathrm{sat}}\varphi_i^{\mathrm{sat}}\exp\!\bigl[v_i^{\mathrm{L}}(P-P_i^{\mathrm{sat}})/RT\bigr]$, so that
+\begin{equation}
+  K_i=\frac{\gamma_i\,P_i^{\mathrm{sat}}\,\varphi_i^{\mathrm{sat}}\,\exp\!\bigl[v_i^{\mathrm{L}}(P-P_i^{\mathrm{sat}})/RT\bigr]}{\varphi_i^{\mathrm{V}}\,P}.
+\end{equation}
+The engine assembles it in \code{ThermoPackage::KvecAtGamma} (\file{ThermoPackage.cpp}, the line \code{K[i] = gam[i] * (phiSatActive() ?
+Psat(i, T) * refFactor(i, T, P) : Psat(i, T)) / (phi[i] * P)}): $\gamma_i$ from the declared activity model (\code{activity\_->gamma}),
+$\varphi_i^{\mathrm{V}}$ from the equation of state of the vapour, and the product of $\varphi_i^{\mathrm{sat}}$ and the Poynting factor as the
+\emph{reference factor} of \code{liquidReferenceFactor} (\file{SaturatedVapour.cpp}), active when the vapour is not declared an ideal gas
+(\code{ThermoPackage::phiSatActive}).  In the \emph{phi-phi} route $f_i^{\mathrm{L}}=x_i\varphi_i^{\mathrm{L}}P$ and $K_i=\varphi_i^{\mathrm{L}}/\varphi_i^{\mathrm{V}}$,
+both coefficients from one equation of state at the same $T$ and $P$ (the \code{phiPhi} branch of \code{ThermoPackage::Kvec}, \file{ThermoPackage.cpp}).
+At low pressure $\varphi_i^{\mathrm{V}}=\varphi_i^{\mathrm{sat}}=1$ and the Poynting factor is one, and the gamma-phi route reduces to modified
+Raoult's law, and with $\gamma_i=1$ to Raoult's:
+\begin{equation}
+  y_i P = x_i\gamma_i P_i^{\mathrm{sat}},\qquad P=\sum_i x_i\gamma_i P_i^{\mathrm{sat}} .
+\end{equation}
+The activity coefficients are the partial molar derivatives of the excess Gibbs energy, and obey the Gibbs--Duhem equation:
+\begin{equation}
+  \ln\gamma_i=\Bigl[\frac{\partial (nG^{\mathrm{E}}/RT)}{\partial n_i}\Bigr]_{T,P,n_{j\neq i}},\qquad
+  \frac{G^{\mathrm{E}}}{RT}=\sum_i x_i\ln\gamma_i,\qquad \sum_i x_i\,\mathrm{d}\ln\gamma_i=0\;(T,P).
+\end{equation}
+An azeotrope has $y_i=x_i$, hence $\gamma_i P_i^{\mathrm{sat}}=P$ for every $i$ under modified Raoult's law.  A single stable liquid needs the
+Gibbs energy of mixing to be convex at every composition, which for a binary reads
+\begin{equation}
+  \frac{\mathrm{d}^2(\Delta G^{\mathrm{mix}}/RT)}{\mathrm{d}x_1^2}=\frac{1}{x_1x_2}+\frac{\mathrm{d}}{\mathrm{d}x_1}\ln\frac{\gamma_1}{\gamma_2}>0 ;
+\end{equation}
+for the symmetric form $G^{\mathrm{E}}/RT=A\,x_1x_2$ it fails at $x_1=\tfrac12$ when $A>2$.
+
+\paragraph{What is the engine's and what is the page's.}  The worked example is two composition scans of \code{choupoProps} (the operation
+\code{propertyScan1D}) on ethanol and water at 343.15~K: the bubble pressure of the liquid and the vapour composition at that pressure
+(\code{P\_bubble} and \code{y\_eqT\_ethanol}, both from \code{BubblePoint::pressure}, \file{PropertyEvaluator.cpp}), and the activity coefficients
+of the two components, with the ideal solution (\code{activityModel ideal}) and with NRTL (\file{NRTL.cpp}, \code{NRTL::gamma}).  The host is the
+shipped case \code{props/compare/compare\_vle\_etoh\_water}, its \file{propsDict} replaced by the two scans; its vapour is declared an ideal gas.
+Page arithmetic on the engine's rows: $G^{\mathrm{E}}/RT$; the modified Raoult reconstruction of the pressure and of $y_1$ with the pure
+vapour pressures read from the engine's bubble pressure at $x_1=1$ and $x_1=0$; the Gibbs--Duhem sum by central differences over two rows; the
+two rows between which $y_1-x_1$ changes sign, linearly interpolated; and the curvature of the Gibbs energy of mixing from the coefficients.
+Four problems on new states close the chapter.
+
+\paragraph{Validity.}  The example's modified Raoult check holds because the vapour is declared an ideal gas; the page does not claim that a
+real ethanol and water vapour at 343.15~K is ideal.  The Gibbs--Duhem sum by finite differences is a truncation error of the step of the scan, not
+an error of the engine, and the integrated form over the whole composition range is the test of measured data.  The azeotrope is read to the
+step of the scan.  The coefficients, the azeotrope and the stability are those of one pair at one temperature.  The chapter treats
+non-electrolyte liquids with a vapour; electrolytes (their own family) and gases dissolved far above their critical temperature, which cannot be referred to
+a pure liquid and are referred to Henry's law, are outside it.  Sources: Lewis (1901) for the fugacity; Prausnitz, Lichtenthaler and
+Gomes de Azevedo, \emph{Molecular Thermodynamics of Fluid-Phase Equilibria}, 3rd ed.\ (1999), for the routes, modified Raoult's law, the
+excess Gibbs energy and the Gibbs--Duhem equation (verified as an edition only, no page cited); Renon and Prausnitz (1968) for
+NRTL~\cite{Renon}, Abrams and Prausnitz (1975) for UNIQUAC~\cite{Abrams1975} and Wilson (1964) for the Wilson equation~\cite{Wilson}.
+
+\subsection{Two phases in counter-current contact: the balances common to absorption, stripping and extraction}\label{sec:phase-contact}
+The EduTool \emph{Two phases in counter-current contact} is the first chapter of the Absorption and extraction family (C674).  It starts at the
+system rather than at a method: two phases that do not mix flow in opposite directions through one piece of equipment, and a solute passes from
+the \emph{feed phase} to the \emph{solvent phase}.  The balances below hold for physical and chemical absorption (feed phase a gas), stripping
+(feed phase a liquid, solvent phase a gas), and liquid-liquid extraction with immiscible solvents (both liquids), on plates, in packing or in a
+cascade of mixer-settlers.  Symbols: $F_s$, $S_s$ the flows of the feed phase and of the solvent phase freed of solute (kmol\,h$^{-1}$, or
+kg\,h$^{-1}$ on a mass basis), $y$, $x$ the mole fractions of the solute in the two phases, $Y$, $X$ the solute ratios (solute per unit of
+solute-free phase), the subscripts \emph{in} and \emph{out} the entering and the leaving stream of the equipment, $K$ the equilibrium ratio in
+mole fractions, $Y^{*}$ the feed-phase ratio in equilibrium with a solvent-phase ratio $X$, $\Delta$ the driving force.
+
+\paragraph{Equations as on the page.}  With the carriers immiscible, $F_s$ and $S_s$ are the same at both ends and the solute balance of the
+whole equipment is
+\begin{equation}
+  Y=\frac{y}{1-y},\quad X=\frac{x}{1-x},\qquad
+  F_s\,(Y_{\text{in}}-Y_{\text{out}}) = S_s\,(X_{\text{out}}-X_{\text{in}}).
+\end{equation}
+The same balance on the part of the equipment that holds the end where the solvent enters, taken to a plane at which the phases carry $Y$ and
+$X$, is the operating line, a straight line of slope $S_s/F_s$ through $(X_{\text{in}},Y_{\text{out}})$ and $(X_{\text{out}},Y_{\text{in}})$:
+\begin{equation}
+  F_s\,(Y-Y_{\text{out}}) = S_s\,(X-X_{\text{in}}).
+\end{equation}
+The equilibrium line, for a straight line $y=Kx$ in mole fractions, is in the ratios
+\begin{equation}
+  Y^{*}=\frac{K\,X}{1+(1-K)\,X}.
+\end{equation}
+The least solvent is the flow at which the operating line meets the equilibrium line at the end where the feed phase enters (for a straight line,
+or one that bends away from the operating line; otherwise at the tangent point):
+\begin{equation}
+  \Bigl(\frac{S_s}{F_s}\Bigr)_{\min}=\frac{Y_{\text{in}}-Y_{\text{out}}}{X^{*}_{\text{out}}-X_{\text{in}}},\qquad
+  X^{*}_{\text{out}}=\frac{Y_{\text{in}}}{K-(1-K)\,Y_{\text{in}}}.
+\end{equation}
+The driving force at a plane is $Y-Y^{*}(X)$, and at the two ends
+\begin{equation}
+  \Delta_{\text{in}} = Y_{\text{out}}-Y^{*}(X_{\text{in}}),\qquad \Delta_{\text{out}} = Y_{\text{in}}-Y^{*}(X_{\text{out}}).
+\end{equation}
+
+\paragraph{What is the engine's and what is the page's.}  The worked example is a run of \code{steady/absorption/absorber01\_NH3\_water} as shipped
+(\code{absorber}, \file{Absorber.cpp}): six ideal stages, 100~kmol\,h$^{-1}$ of a gas of 10~\% ammonia in nitrogen against 150~kmol\,h$^{-1}$ of
+water at 298.15~K and 1~atm, with the energy balance coupled.  The page reads the stream flows and compositions, the kpis \code{recovery\_NH3}
+and \code{K\_NH3} (the equilibrium ratio at the feed temperature), and the stage profile (\code{T\_K}, \code{x\_NH3}, \code{y\_NH3}).  Page
+arithmetic on those: $F_s$ as the nitrogen of the gas and $S_s$ as the water of the liquid; the four ratios; the two sides of the solute
+balance and the recovery $1-Y_{\text{out}}/Y_{\text{in}}$; the operating line evaluated at each stage and compared with the gas ratio the engine
+publishes for the stage below; $K=y/x$ stage by stage; the two driving forces; and the minimum solvent on the straight line at the feed
+temperature's $K$.  The four problems are the same balances on states that appear nowhere else in the chapter, with the worked solution apart
+from the statement and the error most often made.
+
+\paragraph{Validity.}  Immiscible carriers and a solute that does not change the solute-free flows: where the carrier dissolves in the solvent,
+or the solvent evaporates, the operating line is curved in the ratios and the balances are written on the total flows; liquid-liquid extraction
+with partly miscible liquids is read on a ternary diagram (Hunter--Nash), and the straight lines hold for the dilute solute only.  The minimum
+of the example takes a straight equilibrium line at $K$ of the feed temperature, whereas the engine's column warms with the heat of dissolution
+of ammonia and its $K$ rises along the column, so the engine's column needs more solvent than this minimum for the same recovery.  The relations
+are balances: they contain no rate, and size neither a number of plates nor a height.  Source: the balances are conservation of the solute and
+of the two carriers; the textbook treatment follows Seader, Henley and Roper (3rd ed., sections 6.4 and 8.3) and Treybal (\emph{Mass-Transfer
+Operations}, 3rd ed.), verified as editions and sections only; the division of the variants into the figure's rows is the page's.
+
 \subsection{The counter-current cascade and the absorption factor}
 
 \begin{figure}[ht]
@@ -36350,6 +36467,16 @@ articles', and the estimates are as good as the articles' own scatter (the
 standard deviation Chung \& Wen state is 46\,\%, and Wilson \& Geankoplis'
 points scatter by 7\,\% on average and 28\,\% at the worst).
 
+\subsection{The packing of a fixed bed: what each number enters}\label{sec:packing-of-a-fixed-bed}
+A packing reaches the engine as a handful of numbers on the adsorbent identity and the bed, and each enters the model in one place.  The bulk density $\rho_b$ and the isotherm record of the (adsorbent, adsorbate) pair set the capacity, the retention factor $R_f = \varepsilon + \rho_b q^*/c_{\mathrm{in}}$ and the stoichiometric time $t_{\mathrm{st}} = (L/u) R_f$; the particle diameter $d_p$ enters the Reynolds number of the film coefficient and of the dispersion correlation (Section~\ref{sec:bed-transport-correlations}) and the particle radius of the series $k_{\mathrm{LDF}}$; the sphericity $\phi_s$ enters the pressure drop alone, through $d_e = \phi_s d_p$ in the Ergun equation
+\begin{equation}
+  \frac{-\mathrm{d}P}{\mathrm{d}z} = 150\,\frac{(1-\varepsilon)^2}{\varepsilon^3}\,\frac{\mu u}{d_e^2}
+  + 1.75\,\frac{1-\varepsilon}{\varepsilon^3}\,\frac{\rho u^2}{d_e},
+\end{equation}
+whose coefficients have one home in the engine; the voidage $\varepsilon$ enters Ergun, the interstitial velocity and $R_f$; the particle porosity, tortuosity and crystal diffusivity ($\varepsilon_p$, $\tau_p$, $D_c/r_c^2$) enter the macropore and micropore terms of $1/k_{\mathrm{LDF}}$ (Ruthven 1984, eq.~8.41, with Glueckauf's 15).  A declared $D_{\mathrm{ax}}$ or $k_{\mathrm{LDF}}$ always wins; the case \code{batch31\_glass\_bed\_packings} declares neither, so the packing's own numbers decide the width of the mass-transfer zone.
+
+\paragraph{Validity and what it does not model.}  A gas bed (the engine's $c_{\mathrm{total}} = P/RT$), a particle known as an equivalent sphere with a sphericity (a cylinder $d\times l$ is entered as $d_v = (1.5\,d^2 l)^{1/3}$ and $\phi_s = \pi d_v^2/(\pi d l + \pi d^2/2)$), one dimension (no wall channelling, no attrition, no arrangement of the particles) and an isothermal bed by declaration.  Rings, saddles and monoliths are not distinguished.  With the case's 15\,\% CO$_2$ in N$_2$ at 298\,K, $L = 0.5$\,m and $u = 0.05$\,m/s, going from 4\,mm to 1\,mm beads of 13X raises the pressure drop 13 times (28.5 to 381.0\,Pa) and delays the 5\,\% breakthrough by 8\,\% (2581 to 2791\,s), because the crystal controls the uptake; 0.2\,mm powder costs 8.7\,kPa.  Sources: the engine's own equations; Ergun (1952); Ruthven (1984); Glueckauf (1955); the isotherms are teaching fits, \code{teachingOnly}.
+
 \subsection{The non-isothermal bed: energy in conservative form}
 
 Declare \code{energyBalance adiabatic;} (or \code{wallCooled;}, with
@@ -36477,6 +36604,50 @@ blowdown with its first law closed (\file{batch25}). \\
 \file{tutorials/steady/separation/psa01\_h2\_psa} --- the twin-bed
 equilibrium shortcut in a steady flowsheet.
 \end{tutoriallink}
+
+\subsection{Adsorption as an operation: a fluid, a solid and a capacity}\label{sec:adsorption-operation}
+The EduTool \emph{Adsorption as an operation} is the first chapter of the Adsorption family (C674).  It starts at the system rather than at a
+method: a fluid with a solute at the concentration $c$ (mol\,m$^{-3}$; the partial pressure $p$ for a gas), a porous solid that holds the solute at the
+loading $q$ (mol\,kg$^{-1}$), and the boundary that encloses both.  Symbols: $m$ the mass of adsorbent, $V$ the volume of the fluid, $q^{*}$ the loading in
+equilibrium with the fluid, $L$, $u$, $\varepsilon$, $\rho_{\mathrm b}$ the length, the superficial velocity, the interparticle voidage and the bulk density of
+a bed, $c_{\mathrm f}$ the feed concentration, $t_{\mathrm{st}}$ and $t_{\mathrm b}$ the stoichiometric and the breakthrough times.
+
+\paragraph{Equations as on the page.}  The solute that the fluid loses the solid gains,
+\begin{equation}
+  m\,(q-q_0) = V\,(c_0-c),
+\end{equation}
+and the loading in equilibrium is the isotherm $q^{*}=f(c,T)$, of which Henry's law $q^{*}=Kc$ is the low-concentration limit.  The page names Langmuir
+($q^{*}=q_{\max}Kc/(1+Kc)$; Langmuir 1918), Freundlich ($q^{*}=K_{\mathrm F}c^{1/n}$), BET (multilayers; Brunauer, Emmett and Teller 1938), Sips ($q^{*}=q_{\max}(Kc)^{1/n}/(1+(Kc)^{1/n})$;
+Sips 1948), Toth and the Dubinin forms (Radushkevich and Astakhov), with the use of each; the engine's adsorbent records read Henry's and Langmuir's
+forms, and the bed assembles the extended Langmuir mixture
+\begin{equation}
+  q_i^{*}=\frac{q_{\max,i}K_ic_i}{1+\sum_j K_jc_j},\qquad \alpha_{ij}=\frac{q_i/c_i}{q_j/c_j}.
+\end{equation}
+In a closed contact the balance is the operating line $q=q_0+(V/m)(c_0-c)$, of slope $-V/m$, and the contact ends where it meets the isotherm.  In a bed,
+the balance on the whole bed at the arrival of an ideally sharp front, $uAc_{\mathrm f}t_{\mathrm{st}}=AL(\rho_{\mathrm b}q^{*}+\varepsilon c_{\mathrm f})$, gives
+\begin{equation}
+  t_{\mathrm{st}}=\frac{L}{u}\left(\varepsilon+\frac{\rho_{\mathrm b}\,q^{*}}{c_{\mathrm f}}\right),\qquad L_{\mathrm{UB}}=L\left(1-\frac{t_{\mathrm b}}{t_{\mathrm{st}}}\right),
+\end{equation}
+the engine's expression (\file{FixedBedAdsorber.cpp}, \code{tStoich\_}).  The rate enters as the linear driving force $\partial q/\partial t=k_{\mathrm{LDF}}(q^{*}-q)$
+with the resistances of the film, the macropores and the micropores added in series.  The working capacity of a swing cycle is $\Delta q=q^{*}_{\mathrm{ads}}-q^{*}_{\mathrm{reg}}$
+and, with the voids neglected, the time on the feed is $t_{\mathrm{feed}}\approx L\rho_{\mathrm b}\Delta q/(u\,c_{\mathrm f})$.
+
+\paragraph{What is the engine's and what is the page's.}  Two runs of \code{choupoBatch}.  The closed vessel \code{batch11\_adsorber\_henry} (one mole of
+CO$_2$ in a headspace of $0.01$~m$^3$ over $1$~kg of a Henry-limit teaching sorbent): the page reads the amount in the gas, the loading and the pressure of every
+row, draws the line of the balance through the engine's first row, checks that every row lies on it and computes where it meets the isotherm.  The glass bed
+\code{batch31\_glass\_bed\_packings} (13X beads, 15~\% CO$_2$ in N$_2$, $0.5$~m), read through \file{gui/src/case/glassBed.ts}: the page reads the breakthrough and
+stoichiometric times, the retention factor, the pressure drop, the shares of the three resistances and the outlet curve, evaluates $t_{\mathrm{st}}$ on the engine's mean
+loading at the end of the run and the feed concentration, and computes the capacity used and the unused length.  The page's $t_{\mathrm{st}}$ differs from the engine's
+by about $2\times10^{-4}$ in relative terms; the engine takes $q^{*}$ at the feed state and the page the mean loading of a bed with a pressure drop, and the page does
+not separate the two.  The inputs of the cases ($L$, $u$, $\varepsilon$, $\rho_{\mathrm b}$; $n_0$, $V$, $m$, $H$) are held to the dictionaries by a test.  The four
+problems are the same balances on states that appear nowhere else in the chapter.
+
+\paragraph{Validity.}  The balances hold for a gas and for a liquid; the equations of the bed are for an isothermal, one-dimensional bed with a front that does not
+change its shape on a time scale of the stoichiometric time, and for a solute held far more strongly than the carrier.  The two isotherm records of the examples are
+teaching records (the bed's is of quality \emph{teaching only}).  The extended Langmuir form requires each solute to follow Langmuir's law alone.  Source: the
+balances are conservation of the solute; the forms and uses of the isotherms follow Ruthven (\emph{Principles of Adsorption and Adsorption Processes}, 1984), checked
+as an edition only, and the primary papers of Langmuir, Freundlich, Brunauer--Emmett--Teller and Sips, checked by their Crossref records; the primary papers of Toth and of
+Dubinin and Radushkevich were not available and are cited through Ruthven; the pressure-swing cycle follows Skarstrom (US patent 2,944,627, 1960).
 
 \subsection{Liquid-phase isotherms fitted to laboratory points}\label{sec:adsorption-isotherm-fitting}
 
@@ -42733,6 +42904,130 @@ case the derived $V_N$ equals the published boil-up to $10^{-9}$ relative.
 full-MESH column of \file{column06\_fullMESH}, rated at a declared diameter with the
 property dictionary of \file{column09\_tray\_hydraulics}; every number of the glass
 figure is one that case publishes.  \file{tutorials/steady/distillation/column36\_glass\_pilot} is its laboratory-pilot size (0.18\,m bore), the case of the 3D glass column.
+\end{tutoriallink}
+
+\section{The column as a system: the balances that hold for every variant}\label{sec:column-system}
+
+(The balances are the textbook ones \cite{SeaderHR2016}; this section is the
+account of the chapter \emph{The column as a system} of the EduTools, the first
+chapter of the Distillation family, and of what its worked example reads from
+the engine.  Section~\ref{sec:column-as-a-system} gives what the engine publishes
+stage by stage and the glass column that draws it.)
+
+\begin{whatyoulllearn}
+That a column with one feed and two products is closed by the overall,
+component and energy balances written on one boundary before any stage is
+solved; how reflux, boil-up and the two duties follow; how a balance on a section
+is the operating line; why two specifications, and no more, are free once the
+feed, the pressure, the number of stages and the feed stage are fixed; and which
+variants of the column the balances cover unchanged and which chapter treats
+each.
+\end{whatyoulllearn}
+
+\subsection*{The boundary and the overall balances}
+
+At steady state, with one feed $F$ of composition $z_i$, a distillate $D$ and a
+bottoms $B$, and no reaction,
+\begin{equation}\label{eq:cs-overall}
+F=D+B,\qquad F\,z_i=D\,x_{D,i}+B\,x_{B,i}.
+\end{equation}
+For a binary mixture and its light component the elimination of $B$ gives the
+split of the feed,
+\begin{equation}\label{eq:cs-split}
+\frac{D}{F}=\frac{z-x_B}{x_D-x_B},
+\end{equation}
+so two of the three quantities $D$, $x_D$, $x_B$ fix the third.  With a reaction
+a term $\nu_i\dot\xi$ is added to each component balance and the moles of the
+total are conserved only when $\sum_i\nu_i=0$; each further feed, side draw or
+product adds one term.
+
+\subsection*{Condenser, reboiler and the energy balance}
+
+With a total condenser the reflux is $L_0=R\,D$, the vapour leaving the top stage
+$V_1=(R+1)\,D$ and the heat removed (taken positive here, the engine prints
+\code{Q\_condenser\_kW} negative)
+\begin{equation}\label{eq:cs-condenser}
+Q_C=V_1\,h_{V,1}-(L_0+D)\,h_{L,D}.
+\end{equation}
+At the foot, with the reboiler as stage $N$,
+\begin{equation}\label{eq:cs-reboiler}
+L_{N-1}=V_N+B,\qquad Q_R=V_N\,h_{V,N}+B\,h_{L,B}-L_{N-1}\,h_{L,N-1},
+\end{equation}
+and the boundary of the whole column is crossed by the feed, the two products
+and the two duties,
+\begin{equation}\label{eq:cs-energy}
+F\,h_F+Q_R=D\,h_D+B\,h_B+Q_C,\qquad Q_R-Q_C=D\,h_D+B\,h_B-F\,h_F.
+\end{equation}
+Only differences of enthalpy enter, so the datum cancels (the engine's is the
+elements datum).  With equal molar latent heats $\lambda$ and constant molar
+overflow, a saturated-liquid feed leaves $V'=V_1$ below the feed and
+$Q_R\approx Q_C$, and a saturated-vapour feed gives $V'=V_1-F$ and lowers the
+reboiler duty by $F\lambda$ at an unchanged $Q_C$.
+
+\subsection*{The balance on a section}
+
+An envelope above a cut after stage $j$ holds the condenser and stages $1$ to
+$j$; for $j<N_F$ the feed is not inside it, and
+\begin{equation}\label{eq:cs-section}
+V_{j+1}=L_j+D,\qquad V_{j+1}\,y_{j+1}=L_j\,x_j+D\,x_D.
+\end{equation}
+Below the feed ($j\ge N_F$) the envelope that holds the reboiler gives
+$L_j=V_{j+1}+B$ and $L_j\,x_j=V_{j+1}\,y_{j+1}+B\,x_B$.  For constant molar
+flows Eq.~\eqref{eq:cs-section} is the straight line
+$y_{j+1}=\tfrac{R}{R+1}\,x_j+\tfrac{x_D}{R+1}$.  The page does not assume
+constant flows: it applies the two balances, stage by stage, to the compositions
+the engine solved, which are Eqs.~\eqref{eq:colsys-traffic-top} and
+\eqref{eq:colsys-traffic-bottom}.
+
+\subsection*{Degrees of freedom}
+
+With the feed (flow, composition, thermal state), the pressure, the number of
+stages and the feed stage fixed, a column with a total condenser, a reboiler and
+no side draw has two free specifications, $N_\mathrm{free}=2$.  Any two
+independent quantities may be given (for instance $D$ and $R$, or $x_D$ and
+$x_B$); two quantities tied by Eq.~\eqref{eq:cs-overall} are not independent, and
+$D$, $x_D$, $x_B$ together over-specify the column by one.  The count is the
+chapter's own, for the column of its figure; it does not say that the two chosen
+specifications can be met with the stages given.
+
+\subsection*{The variants and the chapters that treat them}
+
+The balances are written on the boundary and do not depend on what lies inside
+it.  A packed column replaces the stage by a height of packing through the
+height equivalent to a theoretical plate (chapter \emph{Models}); a batch column
+writes the balances as differential balances on the still (chapter
+\emph{Batch}); an azeotropic or extractive column has the solvent as a second feed
+and limited product compositions (chapter \emph{Azeotropic}); a column under
+vacuum or pressure keeps the balances and changes the temperatures and the
+relative volatility (chapter \emph{Design}); sequences of columns are treated
+in Chapter~\ref{ch:column-network}.  Reactive columns, columns with several
+feeds, side draws or a partial condenser, and absorbers and strippers (which
+have no condenser and no reboiler) are named in the chapter and treated in no
+chapter of the family.  The division is the chapter's own, written from the
+balances; no source is recorded as read for it.
+
+\subsection*{What the worked example reads, and validity}
+
+The example runs \file{tutorials/steady/distillation/column36\_glass\_pilot} live.
+Every flow, composition, temperature, duty and enthalpy flow shown is the
+engine's (kpis, stream rows, the \code{columnParts} streams and the stage
+profile); each sum, product and difference, and the stage flows of
+Eq.~\eqref{eq:cs-section}, is arithmetic of the page on them and is marked so.
+On that run $F-D-B$, the component residuals and the energy residual of
+Eq.~\eqref{eq:cs-energy} are zero to the solver's tolerance, and
+$(R+1)D$, $RD$ and $V_N+B$ equal the overhead, reflux and sump streams.  The
+validity limits are those of Section~\ref{sec:column-as-a-system}: a drawn stage
+is an equilibrium stage, the case is steady, and the energy balance is closed on
+the column as a whole, because the engine publishes no enthalpy for the overhead
+vapour.  The relations that call for constant molar overflow (the slope
+$R/(R+1)$ and the equal duties for a saturated-liquid feed) hold to the extent
+that equal latent heats, adiabatic operation and a negligible heat of mixing
+hold.
+
+\begin{tutoriallink}
+\file{tutorials/steady/distillation/column36\_glass\_pilot} --- the benzene/toluene
+full-MESH pilot column whose run the chapter reads; see its \file{README.md} for the
+numbers the run prints.
 \end{tutoriallink}
 
 \section{Designing a network of columns}\label{ch:column-network}
