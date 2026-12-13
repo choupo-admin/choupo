@@ -103,7 +103,9 @@ inline TemperatureSpan pitzerSpan(const DictPtr& flat, const std::string& pair)
     if (readDeclaredSpan(flat, s)) return s;
     const bool hasT = flat && (flat->found("sp_q1") || flat->found("dbeta0_dT")
                             || flat->found("dbeta1_dT") || flat->found("dCphi_dT")
-                            || flat->found("dbeta2_dT"));
+                            || flat->found("dbeta2_dT")
+                            || flat->found("tSeries_beta0") || flat->found("tSeries_beta1")
+                            || flat->found("tSeries_beta2") || flat->found("tSeries_Cphi"));
     if (hasT)
     {
         s.lo = flat->lookupScalarOrDefault("TvalidLo", 273.15);
