@@ -1,0 +1,34 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  speciation_refuses_nonmaster_total
+  ==================================
+
+  A CARBONATE TOTAL DECLARED ON THE WRONG NAME IS REFUSED, NOT CARRIED INERT.
+
+  Sodium carbonate, 1 mmol/kg, written the way a bottle label reads:
+  `Na 0.002; CO3 0.001;`.  In Choupo's curated carbonate family the master
+  is HCO3 and CO3 is a COMPUTED member (CO3 = HCO3 - H+, chemistry/
+  CO3-formation.dat).  A total written on CO3 with no HCO3 beside it used to
+  switch the CO3 reaction OFF (its master was absent) and carry CO3 as an
+  inert ion: no bicarbonate, no hydrolysis, pH 7.0, exit 0 -- a wrong
+  carbonate solution without a word.  The run now stops and names the
+  species, the family's master and the remedy: declare the total on HCO3
+  (with `totalsBasis stoichiometric;` the amount IS the family total, as in
+  bjerrum01_carbonate_pH) and let the network solve CO3.
+
+  Marked `.expect-refusal`: the run is PASS only if it exits non-zero with
+  the refusal text.  Nothing is computed; the case is a witness of the
+  refusal and of the remedy.
+\*---------------------------------------------------------------------------*/
+
+operations
+(
+    { name wrong_name; type speciate; analyticalTotals { Na 0.002 mol/kg; CO3 0.001 mol/kg; } totalsBasis stoichiometric; pH solve; temperature 298.15 K; diagSpecies ( HCO3 CO3 ); output { file wrong_name.csv; } }
+);

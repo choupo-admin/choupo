@@ -1224,6 +1224,38 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
         }
         if (!ok)
         {
+            //  A NON-MASTER MEMBER DECLARED AS A TOTAL (2026-12-13).  A
+            //  reaction switched off because ITS master is absent, whose
+            //  PRODUCT species the case declared as a master of its own, is
+            //  a family member declared on the wrong name: `CO3 0.3;` with no
+            //  HCO3 left CO3 an inert master -- no carbonate chemistry, pH 7,
+            //  exit 0, and the "one name, two quantities" refusal below never
+            //  fired because this very reaction was off.  Refuse by name.
+            //  The inverse-record pattern (H2Tart declared, Tart-formation on
+            //  from it) is NOT this: there a record from the declared species
+            //  back to the missing master exists, so the declared name is the
+            //  family's master.
+            if (masterIndex(r.species) >= 0)
+            {
+                bool inverse = false;
+                for (const auto& q : reactions_)
+                    if (q.species == missing)
+                        for (const auto& [qion, qnu] : q.masters)
+                            if (qion == r.species) inverse = true;
+                if (!inverse)
+                    throw std::runtime_error("speciation: '" + r.species
+                        + "' is DECLARED in totals as a master, but it is a"
+                        " computed member of the '" + missing + "' family"
+                        " (curated reaction " + r.species + " from "
+                        + missing + "), and '" + missing + "' is not in this"
+                        " system -- the chemistry for '" + r.species
+                        + "' is OFF, so it would be carried inert (no"
+                        " equilibrium, no pH effect).  Declare the total on"
+                        " the family's master '" + missing + "' instead (with"
+                        " `totalsBasis stoichiometric;` the amount is the"
+                        " family total) and drop the '" + r.species
+                        + "' entry; its amount is then a solved outcome.");
+            }
             trace.push_back({r.species,
                 "master '" + missing + "' not present in this system", false});
             continue;

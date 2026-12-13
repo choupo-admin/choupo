@@ -1,0 +1,152 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  lithium03_li2co3_solubility_T -- the RETROGRADE solubility of lithium
+  carbonate in water, 20 to 90 C, on Pitzer-HMW.
+
+  Each operation puts 0.3 mol of Li2CO3 in a kilogram of water (about twice
+  what dissolves), lets the solid `zabuyelite` come to equilibrium and solves
+  the pH.  What stays dissolved is the solubility: m_Li / 2.
+
+  HOW THE SALT IS WRITTEN.  `Li 0.6; HCO3 0.3;` with `totalsBasis
+  stoichiometric`: the carbon total goes on the carbonate family's MASTER,
+  HCO3, and electroneutrality splits it into CO3-2, HCO3- and OH- (pH about
+  11.3 at 25 C; 2 % of the carbonate hydrolysed there, 11 % at 90 C).  Written `CO3 0.3` the
+  total would be taken as an inert ion: no bicarbonate, pH 7.0, at exit 0.
+
+  THE MODEL.  K(T) of the solid is the STANDARD-STATE constant (formation
+  data only; constant/components/zabuyelite.dat).  The Li-CO3 pair is a fit
+  of this project on the nine points of Cheng, Li & Cheng (2013), two
+  numbers (beta1 and its slope; data/curation/electrolytes/Li-CO3).
+
+  Li2CO3 dissolved, mol/kg water (m_Li / 2):
+      T/C   model    Cheng 2013 T5 (FITTED)   Wang 2018 T2 (CHECK, not fitted)
+      20   0.17690   0.18041   -1.95 %        0.18409   -3.91 %
+      25   0.17313   0.17353   -0.23 %
+      30   0.16894   0.16893   +0.00 %        0.16756   +0.82 %
+      40   0.15953   0.15648   +1.95 %        0.15537   +2.68 %
+      50   0.14912   0.14819   +0.63 %        0.14872   +0.26 %
+      60   0.13806   0.13706   +0.73 %        0.13877   -0.51 %
+      70   0.12671   0.12596   +0.60 %        0.13104   -3.30 %
+      80   0.11536   0.11542   -0.05 %        0.11795   -2.19 %
+      90   0.10427   0.10622   -1.83 %
+      AAD            0.89 %                   1.95 %
+  The two laboratories differ from each other by 1.6 % on average (4.0 % at
+  70 C).  Wang's table prints 100 w (1.342 1.223 1.135 1.087 1.015 0.959
+  0.864 at 293.15 ... 353.15 K); m = w / ((1 - w) 0.0738914 kg/mol).
+  The golden (`expected`) holds the seven Wang points as `anchor` rows on
+  m_Li, each 2 x the measured molality.
+
+  Sources: Cheng, Li & Cheng, J. Chem. Thermodynamics 67 (2013) 74-82,
+  Table 5; Wang, Du & Wang, J. Chem. Eng. Data 63 (2018),
+  doi:10.1021/acs.jced.7b01012, Table 2.
+\*---------------------------------------------------------------------------*/
+
+operations
+(
+    {
+        name        water_20C;
+        type        speciate;
+        temperature 293.15;
+        totalsBasis stoichiometric;
+        analyticalTotals { Li 0.6 mol/kg; HCO3 0.3 mol/kg; }
+        pH          solve;
+        diagSpecies ( Li );
+        equilibrate { minerals ( zabuyelite ); }
+        output      { file water_20C.csv; }
+    }
+    {
+        name        water_25C;
+        type        speciate;
+        temperature 298.15;
+        totalsBasis stoichiometric;
+        analyticalTotals { Li 0.6 mol/kg; HCO3 0.3 mol/kg; }
+        pH          solve;
+        diagSpecies ( Li );
+        equilibrate { minerals ( zabuyelite ); }
+        output      { file water_25C.csv; }
+    }
+    {
+        name        water_30C;
+        type        speciate;
+        temperature 303.15;
+        totalsBasis stoichiometric;
+        analyticalTotals { Li 0.6 mol/kg; HCO3 0.3 mol/kg; }
+        pH          solve;
+        diagSpecies ( Li );
+        equilibrate { minerals ( zabuyelite ); }
+        output      { file water_30C.csv; }
+    }
+    {
+        name        water_40C;
+        type        speciate;
+        temperature 313.15;
+        totalsBasis stoichiometric;
+        analyticalTotals { Li 0.6 mol/kg; HCO3 0.3 mol/kg; }
+        pH          solve;
+        diagSpecies ( Li );
+        equilibrate { minerals ( zabuyelite ); }
+        output      { file water_40C.csv; }
+    }
+    {
+        name        water_50C;
+        type        speciate;
+        temperature 323.15;
+        totalsBasis stoichiometric;
+        analyticalTotals { Li 0.6 mol/kg; HCO3 0.3 mol/kg; }
+        pH          solve;
+        diagSpecies ( Li );
+        equilibrate { minerals ( zabuyelite ); }
+        output      { file water_50C.csv; }
+    }
+    {
+        name        water_60C;
+        type        speciate;
+        temperature 333.15;
+        totalsBasis stoichiometric;
+        analyticalTotals { Li 0.6 mol/kg; HCO3 0.3 mol/kg; }
+        pH          solve;
+        diagSpecies ( Li );
+        equilibrate { minerals ( zabuyelite ); }
+        output      { file water_60C.csv; }
+    }
+    {
+        name        water_70C;
+        type        speciate;
+        temperature 343.15;
+        totalsBasis stoichiometric;
+        analyticalTotals { Li 0.6 mol/kg; HCO3 0.3 mol/kg; }
+        pH          solve;
+        diagSpecies ( Li );
+        equilibrate { minerals ( zabuyelite ); }
+        output      { file water_70C.csv; }
+    }
+    {
+        name        water_80C;
+        type        speciate;
+        temperature 353.15;
+        totalsBasis stoichiometric;
+        analyticalTotals { Li 0.6 mol/kg; HCO3 0.3 mol/kg; }
+        pH          solve;
+        diagSpecies ( Li );
+        equilibrate { minerals ( zabuyelite ); }
+        output      { file water_80C.csv; }
+    }
+    {
+        name        water_90C;
+        type        speciate;
+        temperature 363.15;
+        totalsBasis stoichiometric;
+        analyticalTotals { Li 0.6 mol/kg; HCO3 0.3 mol/kg; }
+        pH          solve;
+        diagSpecies ( Li );
+        equilibrate { minerals ( zabuyelite ); }
+        output      { file water_90C.csv; }
+    }
+);

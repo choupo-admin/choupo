@@ -712,6 +712,7 @@ Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilit
 - Engineering electrolyte activity (Bromley, mean ionic activity coefficient and osmotic ...)
 - Pitzer mixing terms from measured solubilities (fit theta and psi ...)
 - Which ion pairs a Pitzer set activates, and which solubility ...
+- Solubility of lithium carbonate against temperature (Li2CO3 retrograde solubility, zabuyelite ...)
 - Reference (multiparameter Helmholtz) equations of state: water IAPWS-95, CO2 Span-Wagner ...
 - Liquid density a pump or a CSTR uses (water at ...)
 - Judging where a fitted activity model may be trusted (the ...)

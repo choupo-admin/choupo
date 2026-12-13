@@ -2722,6 +2722,54 @@ Speciation/mineral data: case-local constant/electrolyte/ -- a self- contained S
 \end{tutgolden}
 
 \clearpage
+\tutentry{lithium03\_li2co3\_solubility\_T}{tutorials/props/electrolyte/lithium03\_li2co3\_solubility\_T}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{water\_20C}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{water\_25C}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{water\_30C}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{water\_40C}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{water\_50C}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{water\_60C}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-2.6) {\textbf{water\_70C}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-2.6) {\textbf{water\_80C}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-2.6) {\textbf{water\_90C}\\[-1pt]{\tiny speciate}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Lithium carbonate in water from 20 to 90 C on Pitzer-HMW: the retrograde solubility with the standard-state solubility constant of the solid and a Li-CO3 pair fitted on Cheng, Li \& Cheng (2013), checked against an independent measurement (Wang, Du \& Wang 2018).}
+\begin{tutnarrative}
+the RETROGRADE solubility of lithium carbonate in water, 20 to 90 C, on Pitzer-HMW.
+
+Each operation puts 0.3 mol of Li2CO3 in a kilogram of water (about twice what dissolves), lets the solid `zabuyelite` come to equilibrium and solves the pH. What stays dissolved is the solubility: m\_Li / 2.
+
+HOW THE SALT IS WRITTEN. `Li 0.6; HCO3 0.3;` with `totalsBasis stoichiometric`: the carbon total goes on the carbonate family's MASTER, HCO3, and electroneutrality splits it into CO3-2, HCO3- and OH- (pH about 11.3 at 25 C; 2 \% of the carbonate hydrolysed there, 11 \% at 90 C). Written `CO3 0.3` the total would be taken as an inert ion: no bicarbonate, pH 7.0, at exit 0.
+
+THE MODEL. K(T) of the solid is the STANDARD-STATE constant (formation data only; constant/components/zabuyelite.dat). The Li-CO3 pair is a fit of this project on the nine points of Cheng, Li \& Cheng (2013), two numbers (beta1 and its slope; data/curation/electrolytes/Li-CO3).
+
+Li2CO3 dissolved, mol/kg water (m\_Li / 2): T/C model Cheng 2013 T5 (FITTED) Wang 2018 T2 (CHECK, not fitted) 20 0.17690 0.18041 -1.95 \% 0.18409 -3.91 \% 25 0.17313 0.17353 -0.23 \% 30 0.16894 0.16893 +0.00 \% 0.16756 +0.82 \% 40 0.15953 0.15648 +1.95 \% 0.15537 +2.68 \% 50 0.14912 0.14819 +0.63 \% 0.14872 +0.26 \% 60 0.13806 0.13706 +0.73 \% 0.13877 -0.51 \% 70 0.12671 0.12596 +0.60 \% 0.13104 -3.30 \% 80 0.11536 0.11542 -0.05 \% 0.11795 -2.19 \% 90 0.10427 0.10622 -1.83 \% AAD 0.89 \% 1.95 \% The two laboratories differ from each other by 1.6 \% on average (4.0 \% at 70 C). Wang's table prints 100 w (1.342 1.223 1.135 1.087 1.015 0.959 0.864 at 293.15 ... 353.15 K); m = w / ((1 - w) 0.0738914 kg/mol). The golden (`expected`) holds the seven Wang points as `anchor` rows on m\_Li, each 2 x the measured molality.
+
+Sources: Cheng, Li \& Cheng, J. Chem. Thermodynamics 67 (2013) 74-82, Table 5; Wang, Du \& Wang, J. Chem. Eng. Data 63 (2018), doi:10.1021/acs.jced.7b01012, Table 2.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{diag}{water\_20C}{I}{0.527457788336}
+\goldrow{diag}{water\_20C}{SI\_zabuyelite}{7.7671646892e-11}
+\goldrow{diag}{water\_20C}{T\_K}{293.15}
+\goldrow{diag}{water\_20C}{aw}{0.993098664759}
+\goldrow{diag}{water\_20C}{chargeImposed}{1}
+\goldrow{diag}{water\_20C}{chargeResidual}{1.11730968249e-15}
+\goldrow{diag}{water\_20C}{mass\_zabuyelite}{9095.99303593}
+\goldrow{diag}{water\_20C}{n\_zabuyelite}{0.123101813993}
+\goldrow{diag}{water\_20C}{pH}{11.4469795443}
+\goldrow{diag}{water\_25C}{I}{0.515743007492}
+\goldrow{diag}{water\_25C}{SI\_zabuyelite}{5.0971227239e-11}
+\goldrow{diag}{water\_25C}{T\_K}{298.15}
+\goldrow{diag}{water\_25C}{aw}{0.993298105796}
+\goldrow{diag}{water\_25C}{chargeImposed}{1}
+\goldmore{85}
+\end{tutgolden}
+
+\clearpage
 \tutentry{olsson01\_naoh\_high\_concentration}{tutorials/props/electrolyte/olsson01\_naoh\_high\_concentration}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -2972,6 +3020,40 @@ Windows stay inside each pair's declared validity (KCl saturates at 4.803 mol/kg
 \end{tutgolden}
 
 \clearpage
+\tutentry{pitzer\_gamma\_kim\_frederick}{tutorials/props/electrolyte/pitzer\_gamma\_kim\_frederick}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{gamma\_naclo3}\\[-1pt]{\tiny pitzerActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{gamma\_naclo4}\\[-1pt]{\tiny pitzerActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{gamma\_liclo4}\\[-1pt]{\tiny pitzerActivity}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Pitzer gamma\_pm/phi of three Kim \& Frederick 1988 pairs (NaClO3, NaClO4, LiClO4) vs Hamer \& Wu 1972 -- fit-consistency}
+\begin{tutnarrative}
+The first use of Kim \& Frederick, J. Chem. Eng. Data 33 (1988) 177-184 (Table I, 1-1 salts at 25 C): THREE of the 92 pair records it added to the catalogue -- Na-ClO3, Na-ClO4, Li-ClO4 -- evaluated for gamma\_pm and the osmotic coefficient against the Hamer \& Wu (1972) evaluated tables, ZERO refitting, windows inside each pair's declared validity (m\_max 3.0, 6.0, 4.5 mol/kg; the points stop at 3.0, 5.0, 4.5).
+
+HONESTY NOTE: Kim \& Frederick fitted these salts to Hamer \& Wu's tables, so an AAD here is a FIT-CONSISTENCY number (read against the paper's own SD of the osmotic-coefficient fit: 0.00032, 0.00101, 0.00157), not an independent validation; the headline says whether the engine reproduces what the paper fitted. The independent test is a salt neither source saw.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{diag}{gamma\_naclo3}{aw\_1m}{0.968765241642}
+\goldrow{diag}{gamma\_naclo3}{gamma\_AAD\_pct}{0.271992209904}
+\goldrow{diag}{gamma\_naclo3}{gamma\_nMeas}{5}
+\goldrow{diag}{gamma\_naclo3}{gamma\_pm\_1m}{0.588140803068}
+\goldrow{diag}{gamma\_naclo3}{gamma\_pm\_3m}{0.512388088924}
+\goldrow{diag}{gamma\_naclo3}{phi\_1m}{0.880737305859}
+\goldrow{diag}{gamma\_naclo3}{phi\_AAD\_pct}{0.0599681355038}
+\goldrow{diag}{gamma\_naclo3}{phi\_nMeas}{5}
+\goldrow{diag}{gamma\_naclo4}{aw\_1m}{0.967646890035}
+\goldrow{diag}{gamma\_naclo4}{gamma\_AAD\_pct}{0.351254884167}
+\goldrow{diag}{gamma\_naclo4}{gamma\_nMeas}{6}
+\goldrow{diag}{gamma\_naclo4}{gamma\_pm\_1m}{0.627605643978}
+\goldrow{diag}{gamma\_naclo4}{gamma\_pm\_3m}{0.608657107561}
+\goldrow{diag}{gamma\_naclo4}{phi\_1m}{0.912796038781}
+\goldmore{10}
+\end{tutgolden}
+
+\clearpage
 \tutentry{pitzer\_hmw\_hot\_agreement}{tutorials/props/electrolyte/pitzer\_hmw\_hot\_agreement}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -3007,6 +3089,42 @@ to numerical noise. BEFORE the fix the HMW held its virials at 25 C and this cas
 \goldrow{diag}{kernel\_nacl\_100C}{phi\_1m}{0.9327}
 \goldrow{diag}{hmw\_nacl\_100C}{chargeImposed}{0.0000}
 \goldrow{diag}{hmw\_nacl\_100C}{chargeResidual}{-0.0000}
+\end{tutgolden}
+
+\clearpage
+\tutentry{pitzer\_koh\_holmes\_mesmer\_T}{tutorials/props/electrolyte/pitzer\_koh\_holmes\_mesmer\_T}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{koh\_383K}\\[-1pt]{\tiny pitzerActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{koh\_413K}\\[-1pt]{\tiny pitzerActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{koh\_443K}\\[-1pt]{\tiny pitzerActivity}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{KOH Pitzer osmotic coefficient at 383, 413 and 443 K vs the isopiestic measurements of Holmes and Mesmer 1998 (Table 1)}
+\begin{tutnarrative}
+The K-OH Pitzer pair above 25 C (C696). The catalogue record carries a temperatureSeries (three basis terms per parameter) written as a deviation from the 25 C values of Pitzer \& Mayorga and REGRESSED (least squares) on the smoothed ln gamma of Holmes \& Mesmer, J. Chem. Thermodyn. 30 (1998) 311, Table 4 (323.15, 373.15, 423.15 K, m 0.1-5), with the engine's A\_phi(T). This case asks the engine for the osmotic coefficient of KOH(aq) at 383.25, 413.12 and 443.09 K and sets it against the MEASURED isopiestic values of the paper's Table 1 (a subset of the rows, m 0.56-6.7 mol/kg). The series was not fitted to these rows, but Table 4 is the authors' smoothing of them: a consistency check, not an independent test. The AAD is 5.8e-3, 8.5e-3, 8.7e-3 against the paper's own s(phi) 2.6e-3, 2.4e-3, 3.4e-3 (2-3.5 s): the smoothed table and the measured rows differ by that much above 373 K.
+
+Disagreement with Christov \& Moller, Geochim. Cosmochim. Acta 68 (2004) 1309, Table 2 (information, not a target): at 50-110 C their phi at 1 mol/kg is 0.012-0.018 above this record's and their beta1 is about twice as large (0.46-0.51 against 0.23-0.27); at 140-170 C the two agree within 0.03. Their fit sigma is 0.0125, five times the paper's. The record follows Holmes \& Mesmer.
+
+What this does NOT show: 298-323 K has no measurement (the record's header states what it rests on); no pressure above saturation is modelled.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{diag}{koh\_383K}{aw\_1m}{0.967129607682}
+\goldrow{diag}{koh\_383K}{gamma\_pm\_1m}{0.602288120548}
+\goldrow{diag}{koh\_383K}{gamma\_pm\_3m}{0.675077394706}
+\goldrow{diag}{koh\_383K}{phi\_1m}{0.927637019581}
+\goldrow{diag}{koh\_383K}{phi\_AAD\_pct}{0.482089085175}
+\goldrow{diag}{koh\_383K}{phi\_nMeas}{9}
+\goldrow{diag}{koh\_413K}{aw\_1m}{0.96818821363}
+\goldrow{diag}{koh\_413K}{gamma\_pm\_1m}{0.547573709482}
+\goldrow{diag}{koh\_413K}{gamma\_pm\_3m}{0.56936570236}
+\goldrow{diag}{koh\_413K}{phi\_1m}{0.89727380066}
+\goldrow{diag}{koh\_413K}{phi\_AAD\_pct}{0.787006769465}
+\goldrow{diag}{koh\_413K}{phi\_nMeas}{10}
+\goldrow{diag}{koh\_443K}{aw\_1m}{0.969109762189}
+\goldrow{diag}{koh\_443K}{gamma\_pm\_1m}{0.494874305955}
+\goldmore{4}
 \end{tutgolden}
 
 \clearpage
@@ -3427,6 +3545,23 @@ Data: curated USGS PHREEQC records (public domain) resolved from data/standards/
 \goldrow{diag}{raw}{SI\_sylvite\_rmax}{-4.87569}
 \goldmore{193}
 \end{tutgolden}
+
+\clearpage
+\tutentry{speciation\_refuses\_nonmaster\_total}{tutorials/props/electrolyte/speciation\_refuses\_nonmaster\_total}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{wrong\_name}\\[-1pt]{\tiny speciate}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Carbonate speciation across the pH range -- the Bjerrum plot, titrated}
+\begin{tutnarrative}
+A CARBONATE TOTAL DECLARED ON THE WRONG NAME IS REFUSED, NOT CARRIED INERT.
+
+Sodium carbonate, 1 mmol/kg, written the way a bottle label reads: `Na 0.002; CO3 0.001;`. In Choupo's curated carbonate family the master is HCO3 and CO3 is a COMPUTED member (CO3 = HCO3 - H+, chemistry/ CO3-formation.dat). A total written on CO3 with no HCO3 beside it used to switch the CO3 reaction OFF (its master was absent) and carry CO3 as an inert ion: no bicarbonate, no hydrolysis, pH 7.0, exit 0 -- a wrong carbonate solution without a word. The run now stops and names the species, the family's master and the remedy: declare the total on HCO3 (with `totalsBasis stoichiometric;` the amount IS the family total, as in bjerrum01\_carbonate\_pH) and let the network solve CO3.
+
+Marked `.expect-refusal`: the run is PASS only if it exits non-zero with the refusal text. Nothing is computed; the case is a witness of the refusal and of the remedy.
+
+\end{tutnarrative}
 
 \clearpage
 \tutentry{tartaricAcid\_acidulation}{tutorials/props/electrolyte/tartaricAcid\_acidulation}

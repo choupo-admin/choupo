@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Pitzer binary ion-interaction parameters --- NiII / NO3 in aqueous
+  solution (Ni(NO3)2).
+  Role: the beta0 / beta1 / Cphi set (alpha1 2.0) of the Pitzer virial
+  expansion -- the cation-anion second and third virial coefficients behind
+  the mean activity and osmotic coefficients of the NiII-NO3 pair, consumed by
+  the pitzer (single-salt VLE) and pitzerHMW (multi-ion speciation) activity
+  engines.
+  Source: Kim & Frederick, J. Chem. Eng. Data 33 (1988) 177-184, Table III (2-1),
+  p. 180-181 (row Ni(NO3)2): fit of the Pitzer equations to the evaluated
+  osmotic coefficients of the single salt (source reference no. 15 of that table).
+  Validity: 25 C only, molality up to 4.500 mol/kg (the paper's maximum m);
+  sigma of the osmotic-coefficient fit 0.01024 (the paper's SD column).
+\*-----------------------------------------------------------------------------*/
+recordType electrolytePairParameters;
+schemaVersion 1;
+
+model pitzer;
+
+pair { cation NiII; anion NO3; }
+
+parameters
+{
+    beta0 0.30978;
+    beta1 2.10644;
+    beta2 0.0;
+    Cphi -0.00394;
+    alpha1 2.0;
+    alpha2 12.0;
+}
+
+source "Kim & Frederick, J. Chem. Eng. Data 33 (1988) 177, Table III";

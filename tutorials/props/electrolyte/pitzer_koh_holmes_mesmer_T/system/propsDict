@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  pitzer_koh_holmes_mesmer_T
+  ==========================
+
+  The K-OH Pitzer pair above 25 C (C696).  The catalogue record carries a
+  temperatureSeries (three basis terms per parameter) written as a deviation
+  from the 25 C values of Pitzer & Mayorga and REGRESSED (least squares) on
+  the smoothed ln gamma of Holmes & Mesmer, J. Chem. Thermodyn. 30 (1998)
+  311, Table 4 (323.15, 373.15, 423.15 K, m 0.1-5), with the engine's A_phi(T).
+  This case asks the engine for the osmotic coefficient of KOH(aq) at 383.25,
+  413.12 and 443.09 K and sets it against the MEASURED isopiestic values of the
+  paper's Table 1 (a subset of the rows, m 0.56-6.7 mol/kg).  The series was
+  not fitted to these rows, but Table 4 is the authors' smoothing of them: a
+  consistency check, not an independent test.  The AAD is 5.8e-3, 8.5e-3,
+  8.7e-3 against the paper's own s(phi) 2.6e-3, 2.4e-3, 3.4e-3 (2-3.5 s):
+  the smoothed table and the measured rows differ by that much above 373 K.
+
+  Disagreement with Christov & Moller, Geochim. Cosmochim. Acta 68 (2004)
+  1309, Table 2 (information, not a target): at 50-110 C their phi at 1 mol/kg
+  is 0.012-0.018 above this record's and their beta1 is about twice as large
+  (0.46-0.51 against 0.23-0.27); at 140-170 C the two agree within 0.03.
+  Their fit sigma is 0.0125, five times the paper's.  The record follows
+  Holmes & Mesmer.
+
+  What this does NOT show: 298-323 K has no measurement (the record's header
+  states what it rests on); no pressure above saturation
+  is modelled.
+\*---------------------------------------------------------------------------*/
+
+operations
+(
+    {
+        name      koh_383K;
+        type      pitzerActivity;
+        cation    K;   anion OH;
+        temperature 383.25;
+        source    "K-OH.dat temperatureSeries (Holmes & Mesmer 1998, Table 2); A_phi(T) from the engine";
+        molality  { from 0.5; to 5.95; n 40; }
+        validation { dataset "constant/experiments/hm1998_koh_383K.dat"; series koh_383K; }
+        output    { file pitzer_koh_383K.csv; }
+    }
+    {
+        name      koh_413K;
+        type      pitzerActivity;
+        cation    K;   anion OH;
+        temperature 413.12;
+        source    "K-OH.dat temperatureSeries (Holmes & Mesmer 1998, Table 2); A_phi(T) from the engine";
+        molality  { from 0.5; to 6.55; n 40; }
+        validation { dataset "constant/experiments/hm1998_koh_413K.dat"; series koh_413K; }
+        output    { file pitzer_koh_413K.csv; }
+    }
+    {
+        name      koh_443K;
+        type      pitzerActivity;
+        cation    K;   anion OH;
+        temperature 443.09;
+        source    "K-OH.dat temperatureSeries (Holmes & Mesmer 1998, Table 2); A_phi(T) from the engine";
+        molality  { from 0.5; to 6.7; n 40; }
+        validation { dataset "constant/experiments/hm1998_koh_443K.dat"; series koh_443K; }
+        output    { file pitzer_koh_443K.csv; }
+    }
+);
