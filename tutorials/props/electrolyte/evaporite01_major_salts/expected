@@ -23,8 +23,8 @@ diag    evaporation            SI_glauberite_r0 -2.07687797982   1e-4
 diag    evaporation            SI_glauberite_rmax 14.4717054574    1e-4
 diag    evaporation            SI_goergeyite_r0 -0.29723245635   1e-4
 diag    evaporation            SI_goergeyite_rmax -57.275613162    1e-4
-diag    evaporation            SI_gypsum_r0     -0.219633601713  1e-4
-diag    evaporation            SI_gypsum_rmax   -33.5768506593   1e-4
+diag    evaporation            SI_gypsum_r0     -0.169033601713  1e-4
+diag    evaporation            SI_gypsum_rmax   -33.5262506593   1e-4
 diag    evaporation            SI_halite_r0     -1.69897278809   1e-4
 diag    evaporation            SI_halite_rmax   17.4407550137    1e-4
 diag    evaporation            SI_hexahydrite_r0 -2.5009523522    1e-4
@@ -81,10 +81,10 @@ diag    evaporation            n_thenardite_rmax 0                1e-4
 diag    evaporation            pH_r0            7                1e-4
 diag    evaporation            pH_rmax          7                1e-4
 diag    evaporation            pHeq_rmax        7                1e-4
-diag    evaporation            r_onset_anhydrite 0.97             1e-4
+diag    evaporation            r_onset_anhydrite 0.984            1e-4
 diag    evaporation            r_onset_carnallite 0.992            1e-4
-diag    evaporation            r_onset_glauberite 0.904            1e-4
-diag    evaporation            r_onset_gypsum   0.722            1e-4
+diag    evaporation            r_onset_glauberite 0.908            1e-4
+diag    evaporation            r_onset_gypsum   0.7              1e-4
 diag    evaporation            r_onset_halite   0.906            1e-4
 diag    evaporation            r_onset_kieserite 0.98             1e-4
 diag    evaporation            r_onset_polyhalite 0.974            1e-4
@@ -95,7 +95,7 @@ diag    evaporation            recovery_at_carnallite_onset 0.960976318972   1e-
 diag    evaporation            recovery_at_glaserite_onset 0.971327454057   1e-4
 diag    evaporation            recovery_at_glauberite_onset 0.859956383689   1e-4
 diag    evaporation            recovery_at_goergeyite_onset 0.629207450093   1e-4
-diag    evaporation            recovery_at_gypsum_onset 0.721319263154   1e-4
+diag    evaporation            recovery_at_gypsum_onset 0.698647088073   1e-4
 diag    evaporation            recovery_at_halite_onset 0.904681010746   1e-4
 diag    evaporation            recovery_at_kainite_onset 0.957020352176   1e-4
 diag    evaporation            recovery_at_kieserite_onset 0.940610296987   1e-4

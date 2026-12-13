@@ -449,6 +449,16 @@ struct SpeciationResult
     //  report-only, in request order; empty unless asked for.
     std::vector<MineralSinks>     sinks;
     int                           activeSetPasses = 0;  // admit/evict outer iterations
+    //  Hydrate swaps of this solve (C697), one sentence each: "anhydrite
+    //  replaces gypsum at a_w = 0.7741 (transition 0.7755)".  Two solids of
+    //  the same anhydrous compound never hold SI = 0 together.
+    std::vector<std::string>      hydrateSwaps;
+    //  Every pair of ALLOWED solids that are one anhydrous compound with
+    //  two water contents, and the water activity at which they coexist:
+    //  log10 a_w,tr = (logK_a - logK_b) / (nuW_a - nuW_b), at the run T.
+    //  `a` is the more hydrated one (stable above a_w,tr).
+    struct HydratePair { std::string a, b; double awTransition = 0.0; };
+    std::vector<HydratePair>      hydratePairs;
     std::map<std::string, double> totalsBefore;  // master -> dissolved total BEFORE (mol/kg)
     std::map<std::string, double> totalsAfter;   // master -> dissolved total AFTER  (mol/kg)
     double                        pHbefore = 7.0; // free-water pH (no solids)

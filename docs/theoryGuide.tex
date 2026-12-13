@@ -12739,6 +12739,44 @@ zero, evict any phase whose precipitated amount goes negative) layered on
 top of exactly the Newton above.  Saturation indices are the bridge from
 the chemistry of this section to the membrane and crystalliser chapters.
 
+\paragraph{Two hydrates of one compound: a swap, never two rows.}\label{sec:hydrate-swap}
+Two admitted solids that release the same ions in the same proportions and
+differ only in water of crystallisation (gypsum and anhydrite; epsomite,
+hexahydrite and kieserite; mirabilite and thenardite) are one compound with
+two water contents.  Their saturation indices differ by a function of the
+water activity alone,
+\begin{equation}
+   \mathrm{SI}_a-\mathrm{SI}_b \;=\; (\nu_{w,a}-\nu_{w,b})\log_{10}a_w
+      \;-\;\bigl(\log_{10}K_a-\log_{10}K_b\bigr),
+   \qquad
+   \log_{10}a_{w,\mathrm{tr}} \;=\;
+      \frac{\log_{10}K_a-\log_{10}K_b}{\nu_{w,a}-\nu_{w,b}},
+   \label{eq:hydrate-transition}
+\end{equation}
+so both can sit at $\mathrm{SI}=0$ only at the single water activity
+$a_{w,\mathrm{tr}}$: the phase rule's invariant point of that pair.  Above it
+the more hydrated solid is the less soluble and is the stable one, below it
+the less hydrated.  Two $\mathrm{SI}=0$ rows for such a pair would be the
+same row twice inside a Newton pass (the water activity is frozen there) and
+the matrix would be singular.  The active set therefore never holds both:
+when the most supersaturated candidate has a sibling already present, it
+\emph{replaces} it, taking its amount as the starting value.  No tolerance
+decides: beside a sibling at $\mathrm{SI}=0$ the candidate's index is
+positive exactly when $a_w$ is on its side of $a_{w,\mathrm{tr}}$.  The
+replacement is printed with both numbers (\code{[solids] anhydrite replaces
+gypsum at a\_w = ... (transition ...)}), inside one solve and between two
+points of a \code{scalingScan}.  If the replacement itself carries $a_w$ back
+across the transition, the solve stops with the solid in place and says that
+the two coexist.  Validity: $a_{w,\mathrm{tr}}$ is only as good as the two
+constants, which should come from one parameter set; water of
+crystallisation is not taken from the solvent, so the range of water removed
+over which a real brine holds both solids at $a_{w,\mathrm{tr}}$ collapses
+here to one point.  Implemented in
+\file{src/thermo/electrolyte/SpeciationSolver.cpp}; worked in
+\file{tutorials/props/electrolyte/evaporite01\_major\_salts}, where the two
+records give $a_{w,\mathrm{tr}}=10^{(-4.6006+4.25)/2}=0.668$ at
+25\,\textdegree C.
+
 \paragraph{Power and limit.}  The power: from seven total
 concentrations and a temperature the model recovers the entire
 distribution of dozens of species, a defensible pH (closed by physics,

@@ -2618,6 +2618,25 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
         std::vector<int> active;                       // indices into `allowed`
         auto isActive = [&](int ai){ for (int a : active) if (a == ai) return true; return false; };
         std::vector<std::string> history;
+        std::vector<std::string> swapsDone;            // "in>out" hydrate swaps of this solve
+        //  The active solid, if any, that is the SAME anhydrous compound as
+        //  candidate `ai` with a different number of waters: equal resolved
+        //  sinks on every master and on H+, unequal nuWater.
+        auto hydrateSiblingActive = [&](int ai) -> int
+        {
+            const Allowed& c = allowed[std::size_t(ai)];
+            for (int a : active)
+            {
+                const Allowed& o = allowed[std::size_t(a)];
+                if (o.min->nuWater == c.min->nuWater) continue;
+                if (std::fabs(o.nuH - c.nuH) > 1.0e-12) continue;
+                bool same = o.nuPj.size() == c.nuPj.size();
+                for (std::size_t j = 0; same && j < c.nuPj.size(); ++j)
+                    same = std::fabs(o.nuPj[j] - c.nuPj[j]) <= 1.0e-12;
+                if (same) return a;
+            }
+            return -1;
+        };
         const int maxChanges = 2 * int(allowed.size()) + 5;
         int changes = 0, passNo = 0;
         for (;; )
@@ -2654,6 +2673,57 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
             }
             if (admit >= 0)
             {
+                //  HYDRATE SWAP (C697).  The candidate and an active solid
+                //  that release the same masters and differ only in water of
+                //  crystallisation cannot both sit on SI = 0: their two rows
+                //  differ by (nuW_a - nuW_b) ln a_w alone, and a_w is frozen
+                //  inside a Newton pass, so the matrix would be singular
+                //  (phase rule: the pair coexists only at ONE water activity,
+                //  a_w,tr).  The admission is therefore a replacement: the
+                //  candidate takes the sibling's place and its amount.  The
+                //  candidate is supersaturated beside a sibling at SI = 0
+                //  exactly when a_w is on its side of a_w,tr, so the sign of
+                //  its SI IS the stability test and no tolerance is involved.
+                const int sib = hydrateSiblingActive(admit);
+                if (sib >= 0)
+                {
+                    const Allowed& in_  = allowed[std::size_t(admit)];
+                    const Allowed& out_ = allowed[std::size_t(sib)];
+                    const double awTr = std::pow(10.0,
+                        (in_.logK - out_.logK)
+                        / (in_.min->nuWater - out_.min->nuWater));
+                    const std::string key = in_.min->mineral + ">" + out_.min->mineral;
+                    //  A pair already swapped the other way in this solve is
+                    //  AT the transition (the swap itself moved a_w across
+                    //  it): keep the solid in place, say so, stop.
+                    if (std::find(swapsDone.begin(), swapsDone.end(),
+                            out_.min->mineral + ">" + in_.min->mineral) != swapsDone.end())
+                    {
+                        std::ostringstream os;
+                        os << out_.min->mineral << " and " << in_.min->mineral
+                           << " coexist at a_w = " << std::fixed << std::setprecision(4)
+                           << aw << " (transition " << awTr << "); "
+                           << out_.min->mineral << " carries the solid, SI "
+                           << in_.min->mineral << " = " << std::scientific
+                           << std::setprecision(2) << mostSI;
+                        out.hydrateSwaps.push_back(os.str());
+                        if (verbosity >= 2) std::cout << "  [solids] " << os.str() << "\n";
+                        break;
+                    }
+                    swapsDone.push_back(key);
+                    {
+                        std::ostringstream os;
+                        os << in_.min->mineral << " replaces " << out_.min->mineral
+                           << " at a_w = " << std::fixed << std::setprecision(4) << aw
+                           << " (transition " << awTr << ")";
+                        out.hydrateSwaps.push_back(os.str());
+                        if (verbosity >= 2) std::cout << "  [solids] " << os.str() << "\n";
+                    }
+                    npVal[std::size_t(admit)] = npVal[std::size_t(sib)];
+                    npVal[std::size_t(sib)]   = 0.0;
+                    active.erase(std::remove(active.begin(), active.end(), sib), active.end());
+                    history.push_back("swap-out:" + out_.min->mineral);
+                }
                 active.push_back(admit);
                 if (++changes > maxChanges)
                     throw std::runtime_error("equilibrate: active set did not settle in "
@@ -2674,6 +2744,19 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
             break;   // (4) complementarity holds for all allowed
         }
         out.activeSetPasses = passNo;
+        for (std::size_t a = 0; a < allowed.size(); ++a)
+            for (std::size_t b = 0; b < allowed.size(); ++b)
+            {
+                const Allowed& A = allowed[a]; const Allowed& B = allowed[b];
+                if (!(A.min->nuWater > B.min->nuWater)) continue;
+                if (std::fabs(A.nuH - B.nuH) > 1.0e-12 || A.nuPj.size() != B.nuPj.size()) continue;
+                bool same = true;
+                for (std::size_t j = 0; same && j < A.nuPj.size(); ++j)
+                    same = std::fabs(A.nuPj[j] - B.nuPj[j]) <= 1.0e-12;
+                if (!same) continue;
+                out.hydratePairs.push_back({A.min->mineral, B.min->mineral,
+                    std::pow(10.0, (A.logK - B.logK) / (A.min->nuWater - B.min->nuWater))});
+            }
         // record precipitated amounts + post-equilibration dissolved totals
         for (std::size_t a = 0; a < allowed.size(); ++a)
             out.precipitated[allowed[a].min->mineral] =

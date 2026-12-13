@@ -34,8 +34,8 @@
   That model has NO CaSO4, MgSO4, NaSO4- or KSO4- ion pair: the association
   is inside the virial coefficients (beta2 of Ca-SO4 and Mg-SO4).  This case
   therefore carries no formation record for those pairs in constant/chemistry
-  (the sibling case does, and its gypsum appears at r = 0.907 instead of 0.721:
-  the association counted twice).  Only water, HSO4-, MgOH+ and CaOH+ remain.
+  (a set that also carried them would count the association twice and its
+  gypsum would appear later than the 0.700 found here).  Only water, HSO4-, MgOH+ and CaOH+ remain.
 
   THE ADMITTED SET (the 25 C minerals of the paper's Na-K-Mg-Ca-Cl-SO4
   system that have a record here): gypsum, anhydrite, halite, sylvite,
@@ -46,14 +46,23 @@
   says (goergeyite, whose record is not from that paper, is left out by name).
 
   WHAT THE RUN SHOWS (water removed at first appearance; concentration factor)
-      gypsum      0.722   ( 3.6 x)
-      glauberite  0.904   (10.4 x)
+      gypsum      0.700   ( 3.3 x)
       halite      0.906   (10.6 x)
-      anhydrite   0.970   replaces gypsum
+      glauberite  0.908   (10.9 x)
       polyhalite  0.974
-      kieserite   0.980   glauberite leaves at 0.982
+      kieserite   0.980   glauberite leaves
+      anhydrite   0.984   replaces gypsum
       sylvite     0.990
       carnallite  0.992   replaces polyhalite
+  GYPSUM AND ANHYDRITE are one compound with two water contents: they share
+  the Ca and SO4 legs and differ by 2 H2O, so they coexist at ONE water
+  activity, log10 a_w,tr = (log K_gypsum - log K_anhydrite)/2 =
+  (-4.6006 + 4.25)/2, a_w,tr = 0.6679, and elsewhere exactly one is stable.
+  The run prints the replacement: a_w = 0.6688 at r = 0.982 (gypsum), 0.6554
+  at r = 0.984 (anhydrite).  The gypsum constant is the Pitzer set's own
+  (Appelo 2015, named by the Ca-SO4 pair record); the anhydrite constant is
+  an ion-association database's, fitted at 50-160 C, so 0.6679 is what these
+  two records give, not a measured transition.
   At every point each solid present has |SI| < 1e-9 and no admitted solid is
   supersaturated.  The order is the MODEL's answer: no measured evaporation
   path is anchored here (the field sequence of seawater is in papers that are
