@@ -281,12 +281,13 @@ describe("the chapter and the page", () => {
     //  propane is on the common branch of the slope, the one the page's algebra carries
     expect(FLUID.omega).toBeLessThan(0.491);
   });
-  it("is registered live in the Phase equilibrium family with a theory label the guide defines", () => {
+  it("is registered live in the Equations of state family with a theory label the guide defines", () => {
     const m = METHOD_TOOLS.find((t) => t.id === "two-roots")!;
     expect(m.status).toBe("live");
     expect(m.theory).toBe("sec:cubic-two-roots");
     expect(read("docs/theoryGuide.tex")).toContain("\\label{sec:cubic-two-roots}");
-    const fam = METHOD_FAMILIES.find((f) => f.id === "phase-equilibrium")!;
+    const fam = METHOD_FAMILIES.find((f) => f.id === "equations-of-state")!;
+    // C674 S1: the cubic moved from Phase equilibrium to the Equations of state node.
     expect(fam.steps.map((s) => s.tool)).toContain("two-roots");
   });
   it("has five sections titled by their quantity, each with a problem, and limits titled by a noun phrase", () => {

@@ -31764,6 +31764,76 @@ desupersaturation curve.
 \end{tutoriallink}
 
 % ---------------------------------------------------------------------
+\section{The membrane as a separator: balances, flux and polarisation}\label{sec:membrane-separation}
+The EduTool \emph{The membrane as a separator} (tool \code{membrane-separation}) is the first chapter of the Membranes family (C674).  It
+starts at the system, a feed split in two by a selective barrier, and not at a calculation: the balances, the recovery and the rejection
+hold for reverse osmosis, nanofiltration, ultrafiltration, microfiltration, gas separation, pervaporation and electrodialysis alike; the
+variants differ in the driving force and in the flux law.  Symbols: $m_F$, $m_P$, $m_R$ mass flows of feed, permeate and retentate
+(kg\,s$^{-1}$), $w_{k,i}$ mass fraction of component $i$ in stream $k$, $c$ concentration of the retained species (kmol\,m$^{-3}$ or
+kg\,m$^{-3}$ as stated), $Q$ volume flow, $n$ molar flow, $Y$ recovery, $\theta$ stage cut, $R_{\text{obs}}$ and $R_{\text{int}}$ observed and
+intrinsic rejection, $c_b$ and $c_m$ the concentration in the bulk and at the wall, $\Gamma$ the polarisation index, $k$ the mass-transfer
+coefficient of the channel (m\,s$^{-1}$), $J$ flux, $A$ and $B$ the water and solute permeabilities, $\Delta p$ and $\Delta\pi$ the pressure and
+osmotic-pressure differences across the barrier.
+
+\paragraph{Equations as on the page.}  At steady state, for a physical separation with no reaction,
+\begin{equation}
+  m_F = m_P + m_R,\qquad m_F\,w_{F,i} = m_P\,w_{P,i} + m_R\,w_{R,i}.
+\end{equation}
+Recovery is a ratio of volume flows, stage cut a ratio of molar flows, and the two rejections differ in the concentration against which
+the permeate is compared:
+\begin{equation}
+  Y = \frac{Q_P}{Q_F},\qquad \theta = \frac{n_P}{n_F},\qquad
+  R_{\text{obs}} = 1-\frac{c_P}{c_F},\qquad R_{\text{int}} = 1-\frac{c_P}{c_m},\qquad
+  c_R = \frac{c_F - Y\,c_P}{1-Y},
+\end{equation}
+the last for outlets of equal density.  The flux of species $i$ is a permeance times the driving force of the variant, $J_i=L_i\,\Delta\phi_i$, which
+the solution-diffusion model writes as a gradient of chemical potential across the barrier and each variant writes in its own measurable form:
+\begin{align}
+  \text{RO, NF:}\ & J_w = A\,(\Delta p-\Delta\pi),\quad J_s = B\,(c_m-c_P);\\
+  \text{UF, MF:}\ & J_v = \Delta p\,/\,\bigl[\mu\,(R_m+R_f)\bigr];\\
+  \text{gas separation:}\ & J_i = (\Pi_i/\ell)\,(p_F\,x_i-p_P\,y_i);\\
+  \text{pervaporation:}\ & J_i = (\Pi_i/\ell)\,(\gamma_i\,x_i\,p_i^{\text{sat}}-y_i\,p_P);\\
+  \text{electrodialysis:}\ & n_{\text{ion}} = \xi\,N\,I\,/\,(z\,F_{\text{a}}),
+\end{align}
+with $\mu$ the permeate viscosity, $R_m$, $R_f$ the resistances of membrane and deposit, $\Pi_i$ the permeability and $\ell$ the thickness of
+the selective layer, $p_F$, $p_P$ the total pressures of the two sides, $x_i$, $y_i$ the mole fractions of $i$ on the feed and permeate sides,
+$\gamma_i$ the activity coefficient, $\xi$ the current efficiency, $N$ the number of cell pairs, $I$ the current, $z$ the charge number and
+$F_{\text{a}}$ the Faraday constant.  Concentration polarisation, in the film model, relates the wall to the bulk through the volume flux,
+\begin{equation}
+  \frac{c_m-c_P}{c_b-c_P} = \exp\!\Bigl(\frac{J_v}{k}\Bigr),\qquad \Gamma = \frac{c_m-c_b}{c_b},\qquad \pi=\nu\,c\,R_{\text{g}}\,T,
+\end{equation}
+the last the van~'t~Hoff osmotic pressure of $\nu$ ions per formula unit at molar concentration $c$.  The flux sets the wall concentration and the
+wall concentration, through $\Delta\pi$, sets the flux, so the pair is solved together.  A limit of the gas-separation row is worked on the
+page: at the feed end the partial pressure of a species on the permeate side cannot exceed that on the feed side, so $y_i\le x_i\,p_F/p_P$.
+
+\paragraph{What is the engine's and what is the page's.}  The worked example is a run of
+\code{steady/membranes/membrane01\_RO\_NaCl\_seawater} as shipped (\code{spiralWoundModule}, \file{SpiralWoundModule.cpp}): the page reads the
+kpis \code{water\_recovery}, \code{R\_obs\_NaCl}, \code{J\_w\_avg}, \code{Gamma\_NaCl\_avg} and \code{rho\_feed}, the molar flow, composition,
+pressure and mass flow of the three streams, and, from the profile along the channel, the flux, the bulk concentration, the polarisation
+index and the bulk pressure at the feed end, the middle and the retentate end.  Page arithmetic on those: the masses of water and salt from
+molar flows, mole fractions and the molar masses 18.015 and 58.44~kg\,kmol$^{-1}$; the closures of the three balances; the molar stage cut
+and the water recovery; the intrinsic rejection from the observed one and the mean index, $R_{\text{int}}=1-(1-R_{\text{obs}})/(1+\Gamma)$; the
+wall concentration $c_b(1+\Gamma)$; the van~'t~Hoff osmotic pressures of wall and bulk, which is the engine's default osmotic model; and the
+permeability $J_w/(\Delta p-\pi)$ that the flux and the net force imply, against the water permeability of the membrane record.  Measured on
+this run: the engine's recovery equals the permeate mass flow over the feed mass flow, since the unit converts the permeate volume
+$J_w\,\text{area}$ to mass at the feed density; its observed rejection equals one minus the ratio of the salt mass fractions; the permeability implied
+by the wall concentration is the record's value to within a per cent at the three points, and the permeability implied by the bulk
+concentration is neither constant along the channel nor the record's.  The four problems are the same balances and laws on new states, with the
+worked solution apart from the statement; Problem~3, a gas-separation module, is wholly the page's, because the engine has no gas-separation
+or pervaporation unit.
+
+\paragraph{Validity.}  The balances need no model of the barrier.  The flux laws are the simplest form of each variant: the solution-diffusion
+form for water, Darcy's law for filtration, constant permeabilities for gases and vapours; they omit plasticisation and swelling,
+flux coupling in nanofiltration and the dependence of the current efficiency on concentration and current density.  The film model of
+the page omits the suction correction that the engine's default adds for the flux through the wall.  The van~'t~Hoff pressure is exact only
+at infinite dilution; the engine offers a Pitzer model for concentrated brines.  Recovery is on a volume basis and equal densities are assumed
+where the page computes a retentate concentration from it.  Source: Wijmans and Baker, J.\ Membr.\ Sci.\ 107 (1995) 1--21 \cite{WijmansBaker}, for the
+solution-diffusion model; the textbooks of Baker (Membrane Technology and Applications, 3rd ed., 2012) and Mulder (Basic Principles of
+Membrane Technology, 2nd ed., 1996) and the review of Strathmann (Desalination 264 (2010) 268--288) for the division into processes;
+bibliographic records verified, the text of none of these works read for the page.  The marching solution of a spiral-wound element along its channel, with the film model above in its full form, and the batch form of
+the same balances (the chapter \emph{Batch membrane filtration}) are in Section~\ref{ch:membrane}.
+
+% ---------------------------------------------------------------------
 \section{Spiral-wound membrane: solution-diffusion and concentration
 polarisation}\label{ch:membrane}
 
@@ -42016,11 +42086,52 @@ height of the correlation is not the froth depth of a real tray.  (iv) The
 engine's weep check exists only when the case declares the weep constant.
 (v) Everything is steady state.
 
+\subsection*{The pilot glass column, and the range of its rating}\label{sec:column-pilot-rating}
+
+\file{column36\_glass\_pilot} is the same benzene/toluene full-MESH column scaled
+to a teaching-laboratory pilot: $F=1.2346$\,kmol/h, ten stages (nine sieve plates
+and the reboiler), feed on stage~5, $R=2$, rated at a declared bore of
+0.18\,m, plate spacing 0.30\,m, weir 25\,mm, 5\,mm holes at 10\,\% of the active
+area.  The run prints a flood approach of 59.1 to 66.8\,\%, a weir crest of 2.9 to
+4.8\,mm, a downcomer backup of 85.8 to 91.6\,mm against a limit of 162.5\,mm, a
+vapour velocity of 0.66 to 0.67\,m/s, and no weeping tray.
+
+The flooding velocity is Souders--Brown's form with Fair's capacity parameter
+read through the algebraic fit of Lygeros and Magoulas,
+$C_{SB}=0.0105+8.127\cdot10^{-4}\,TS^{0.755}\exp(-1.463\,F_{LV}^{0.842})$ with
+$TS$ in mm (\file{src/unitOperations/distillation/TrayHydraulics.H:59-64},
+\file{TrayHydraulics.cpp:53-57}).  What the code states about its validity:
+the fit is announced as unreliable for $F_{LV}<0.03$
+(\file{TrayHydraulics.cpp:355} sets the flag, \file{TrayHydraulics.cpp:717}
+prints the note); the correlation holds for a hole-to-active-area ratio of at
+least 0.10, is corrected by Perry's table between 0.10 and 0.06, and the pass
+refuses below 0.06 (\file{TrayHydraulics.cpp:160-175}).  The range of plate
+spacing and hole diameter covered by Fair's chart is NOT STATED in the code or
+in a source read for this guide, and the engine checks neither.  The pilot case
+sits at $F_{LV}=0.038$ to 0.083, at 10\,\% open area, and the rating has no lower
+bound on the weir crest: a crest of 3 to 5\,mm is small for an even liquid
+distribution on a real plate.
+
+\textbf{Stage traffic from the published profile.}  The full MESH publishes $x$,
+$y$, $D$, $B$ and the condensate, not $L_j$ and $V_j$ of each stage.  For one feed
+and two products the balance on the envelope between the top and the cut below
+stage $j$ gives, for the component $c$ with the largest $|y_{j+1,c}-x_{j,c}|$
+(\code{deriveTraffic} in \file{gui/src/case/glassColumn.ts}):
+\begin{align}
+  j<j_F:&\quad L_j=D\,\frac{x_{D,c}-y_{j+1,c}}{y_{j+1,c}-x_{j,c}},\quad V_{j+1}=L_j+D,\label{eq:colsys-traffic-top}\\
+  j\ge j_F:&\quad V_{j+1}=B\,\frac{x_{j,c}-x_{B,c}}{y_{j+1,c}-x_{j,c}},\quad L_j=V_{j+1}+B,\label{eq:colsys-traffic-bottom}
+\end{align}
+with $V_1=D(R+1)$ and $L_N=B$ the engine's own ends.  They are identities of the
+converged solution, not constant molar overflow.  A cut with
+$|y_{j+1}-x_j|$ below the pinch tolerance has no traffic and draws none; several
+feeds, a side draw or a partial condenser are refused, not guessed.  On the pilot
+case the derived $V_N$ equals the published boil-up to $10^{-9}$ relative.
+
 \begin{tutoriallink}
 \file{tutorials/steady/distillation/column35\_glass\_column} --- the benzene/toluene
 full-MESH column of \file{column06\_fullMESH}, rated at a declared diameter with the
 property dictionary of \file{column09\_tray\_hydraulics}; every number of the glass
-figure is one that case publishes.
+figure is one that case publishes.  \file{tutorials/steady/distillation/column36\_glass\_pilot} is its laboratory-pilot size (0.18\,m bore), the case of the 3D glass column.
 \end{tutoriallink}
 
 \section{Designing a network of columns}\label{ch:column-network}

@@ -25,20 +25,22 @@ vi.mock("../src/ui/methods/methodsChrome.js", async (orig) => ({
   ...(await orig<typeof import("../src/ui/methods/methodsChrome.js")>()),
   useNarrowViewport: () => state.narrow,
 }));
+// C674 S1: METHOD_FAMILIES is in tree order and its first family is now "How Choupo works", so the
+// fixture names Drying (whose first chapter carries the "Water to remove" line this test reads).
 vi.mock("../src/ui/methods/registry.js", async (orig) => {
   const m = await orig<typeof import("../src/ui/methods/registry.js")>();
-  return { ...m, useActiveMethodTool: () => m.METHOD_FAMILIES[0]!.steps[0]!.tool,
+  return { ...m, useActiveMethodTool: () => m.familyById("drying")!.steps[0]!.tool,
     useActivePath: () => undefined };
 });
 
 import { PathBar } from "../src/ui/methods/PathBar.js";
 import { OriginLegend } from "../src/ui/methods/origin.js";
 import { TeachesLine } from "../src/ui/MethodsWorkspace.js";
-import { METHOD_TOOLS, METHOD_FAMILIES } from "../src/ui/methods/registry.js";
+import { METHOD_TOOLS, familyById } from "../src/ui/methods/registry.js";
 
 const render = (el: unknown): string =>
   renderToStaticMarkup(createElement(MantineProvider, null, el as never));
-const tool = METHOD_TOOLS.find((m) => m.id === METHOD_FAMILIES[0]!.steps[0]!.tool)!;
+const tool = METHOD_TOOLS.find((m) => m.id === familyById("drying")!.steps[0]!.tool)!;
 const legend = (): string => render(createElement(OriginLegend, { origins: ["engine", "page"] }));
 const line = (): string => render(createElement(TeachesLine,
   { tool, pageRef: { current: null } }));

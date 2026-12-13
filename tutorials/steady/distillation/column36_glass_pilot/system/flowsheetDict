@@ -1,0 +1,75 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  column36_glass_pilot  --  the pilot glass sieve-plate column (C672 G2)
+
+  column35_glass_column scaled to a teaching-laboratory pilot: 1.2346 kmol/h of
+  an equimolar benzene / toluene feed (a LIQUID 1 K below its bubble point at
+  1 atm, 364.2 K), 10 stages (the 10th is the spherical reboiler, 9 sieve
+  plates), feed on stage 5, R = 2, D = 0.6173 kmol/h, 1 atm, FULL MESH, rated
+  at a DECLARED 0.18 m bore with a 0.30 m plate spacing, a 25 mm weir and 5 mm
+  holes (the pilot of docs/design/c672-glass-column-3d.md section 1).  The rating
+  runs after the solution, its pressure drop is not fed back.
+
+  CONTROL RANGES, measured 2026-12-12 (one run per state, every state below
+  exits 0 and the full MESH converges; the other scalars are the base state's;
+  D = 0.6173 kmol/h and the 0.18 m shell are fixed):
+
+    refluxRatio   1.0 .. 5      x_D rises with R; the flood approach passes 1.
+                                All 9 trays weep at R = 1.0 and 1.5, none from
+                                R = 2.  The flood approach passes 1.0 between
+                                R = 3 and R = 4;
+                                the downcomer-backup flag stays 0 up to R = 5.
+    feedStage     2 .. 9        x_D is best with the feed on stage 4 and falls
+                                towards either end; no weeping, no flooding.
+    nStages       6 .. 20       feed on N/2: x_D rises with N; the flood
+                                approach barely moves; no weeping, no flooding.
+    P, diameter, spacing: NOT swept.  The tray rating's own validity range is
+                                in the Theory Guide, sec:column-as-a-system.
+
+  The rating runs AFTER the solution and its pressure drop is not fed back.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        column36;
+        type        distillationColumn;
+        model       fullMESH;
+        in          feed;
+        outputs     ( distillate  bottoms );
+
+        operation
+        {
+            nStages        10;
+            feedStage      5;
+            refluxRatio    2.0;
+            distillateRate 0.6173 kmol/h;
+            P              1.01325 bar;
+
+            hydraulics
+            {
+                trayType               sieve;
+                diameter               0.18;     // m -- RATING mode: base state at 0.59 to 0.67 of flood
+                traySpacing            0.30;     // m
+                weirHeight             0.025;    // m
+                holeDiameter           5.0e-3;   // m
+                holeAreaFraction       0.10;     // A_holes / A_active
+                downcomerAreaFraction  0.12;     // A_downcomer / A_tower
+                weirLengthFraction     0.77;     // l_weir / D
+                orificeCoefficient     0.84;     // C_o, Liebson et al. 1957 chart
+                K2                     30.7;     // weep chart at h_w + h_ow ~ 60 mm
+                floodFraction          0.80;     // design target (read only by the diameter the rating reports as D_req)
+            }
+        }
+
+        compositionTol   1e-7;
+        maxOuterIter     200;
+    }
+);

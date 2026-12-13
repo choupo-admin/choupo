@@ -1782,9 +1782,6 @@
   "MembraneShortlist": [
    "src/propertyOps/MembraneShortlist.H"
   ],
-  "Memo": [
-   "src/thermo/electrolyte/SaltFromCatalogue.H"
-  ],
   "MemoId": [
    "src/unitOperations/batch/BatchReactor.H"
   ],
@@ -2518,6 +2515,7 @@
    "src/unitOperations/heatTransfer/htc/ShellTubeDesign.H"
   ],
   "Resolved": [
+   "src/thermo/electrolyte/SaltFromCatalogue.H",
    "src/unitOperations/dynamic/DynamicCSTR.H",
    "src/unitOperations/dynamic/DynamicTank.H"
   ],

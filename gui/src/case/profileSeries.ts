@@ -34,7 +34,7 @@
  *     back).
  */
 
-import { kToDisplay, temperatureLabel, type TemperatureUnit } from "../state/displayUnits.js";
+import { kToDisplay, paToDisplay, pressureLabel, temperatureLabel, type PressureUnit, type TemperatureUnit } from "../state/displayUnits.js";
 
 export type ProfileGroupId =
   | "temperature" | "liquid" | "vapour" | "massFraction" | "molarFlow"
@@ -125,8 +125,9 @@ const RULES: Rule[] = [
     match: (k) => k === "r_mol_gcat_s" },
   //  C661 G: the profile along a membrane pressure vessel (spiralWoundModule).
   //  Every column is the module's own number; this table only converts units.
-  { id: "membranePressure", title: "Pressure (bar): feed side, driving, osmotic at the wall",
-    chip: "Pressures", weight: 1.3, unit: "bar", convert: (v) => v / 1.0e5,
+  //  title, unit and conversion follow the pressure preference (groupProfileSeries, C640)
+  { id: "membranePressure", title: "Pressure: feed side, driving, osmotic at the wall",
+    chip: "Pressures", weight: 1.3,
     match: (k) => k === "P_b" || k === "dP_trans_Pa" || k === "dpi_wall_Pa" || k === "NDP_Pa",
     label: (k) => ({ P_b: "feed pressure", dP_trans_Pa: "transmembrane dP",
                      dpi_wall_Pa: "osmotic dpi at the wall", NDP_Pa: "net driving pressure" } as { [k: string]: string })[k] ?? k },
@@ -145,6 +146,7 @@ const RULES: Rule[] = [
 export function groupProfileSeries(
   columns: { [name: string]: number[] }, xAxis: string,
   temperature: TemperatureUnit = "K",
+  pressure: PressureUnit = "bar",
 ): ProfileGroup[] {
   const keys = Object.keys(columns).filter((k) => k !== xAxis);
   const used = new Set<string>();
@@ -156,12 +158,19 @@ export function groupProfileSeries(
     //  the display preference decides the temperature panel's unit: the title
     //  is built from the same label that converts the values (C640)
     const isT = r.id === "temperature";
+    //  the membrane vessel's pressures (Pa in the profile) follow the pressure
+    //  preference the same way (C640; bar when none is passed)
+    const isP = r.id === "membranePressure";
+    const pU = pressureLabel(pressure);
     out.push({
       id: r.id, chip: r.chip, keys: ks, kind: r.kind ?? "line",
-      title: isT ? `Temperature T (${temperatureLabel(temperature)})` : r.title,
+      title: isT ? `Temperature T (${temperatureLabel(temperature)})`
+        : isP ? `Pressure (${pU}): feed side, driving, osmotic at the wall` : r.title,
       ...(isT ? { unit: temperatureLabel(temperature) } : {}),
-      convert: isT ? (v: number) => kToDisplay(v, temperature) : (r.convert ?? ((v: number) => v)),
-      ...(!isT && r.unit ? { unit: r.unit } : {}),
+      ...(isP ? { unit: pU } : {}),
+      convert: isT ? (v: number) => kToDisplay(v, temperature)
+        : isP ? (v: number) => paToDisplay(v, pressure) : (r.convert ?? ((v: number) => v)),
+      ...(!isT && !isP && r.unit ? { unit: r.unit } : {}),
       ...(r.range ? { range: r.range } : {}), weight: r.weight, defaultOn: true,
       label: r.label ?? same,
     });

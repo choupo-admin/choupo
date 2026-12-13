@@ -105,9 +105,10 @@ function ProfileBody({ profile: raw }: { profile: UnitProfile }) {
   const active = useMemo(() => withDecanterStage(raw, unitKpis), [raw, unitKpis]);
   const hasDecanter = active !== raw;
   const tempUnit = useStore((s) => s.displayPrefs.temperature);
+  const pressUnit = useStore((s) => s.displayPrefs.pressure);
   const groups = useMemo(
-    () => groupProfileSeries(active.columns, active.xAxis, tempUnit),
-    [active, tempUnit],
+    () => groupProfileSeries(active.columns, active.xAxis, tempUnit, pressUnit),
+    [active, tempUnit, pressUnit],
   );
   const [shown, setShown] = useState<Set<string>>(
     () => new Set(groups.filter((g) => g.defaultOn).map((g) => g.id)),

@@ -216,11 +216,14 @@ describe("collapse flags — the optional posture default", () => {
  * measured host. */
 
 describe("a family is listed once in the chooser and the menu (C535 S6)", () => {
-  it("the menu and the chooser read the registry family, not a typed list", async () => {
+  it("the menu and the chooser read the curricular tree, not a typed list", async () => {
+    // C674 S2 (2026-12-12): was /familyOf\(/.  The menu lists the tree's branches
+    // (indexBranches, treePathOf) and the chooser groups by the tree's nodes
+    // (treeIndex), so a chapter is listed once, under the node that holds it.
     const { readFileSync } = await import("node:fs");
-    for (const f of ["../src/ui/MenuBar.tsx", "../src/ui/MethodsWorkspace.tsx"]) {
+    for (const [f, re] of [["../src/ui/MenuBar.tsx", /indexBranches\(/], ["../src/ui/MethodsWorkspace.tsx", /treeIndex\(/]] as const) {
       const t = readFileSync(new URL(f, import.meta.url), "utf-8");
-      expect(t, f).toMatch(/familyOf\(/);
+      expect(t, f).toMatch(re);
     }
   });
 });

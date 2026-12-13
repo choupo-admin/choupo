@@ -116,10 +116,11 @@ import {
   selectedUnitIn, selectedUnitTypeIn, TAB_CHROME, tabHelp, tabKindFor,
 } from "./tabChrome.js";
 import {
-  METHOD_DISCIPLINES, METHOD_TOOLS, familyOf, goToEduToolsHome, setActiveMethodTool, useActiveMethodTool,
+  METHOD_TOOLS, goToEduToolsHome, goToEduToolsNode, setActiveMethodTool, treeIndex, treePathOf, useActiveMethodTool,
   type MethodToolId,
 } from "./methods/registry.js";
 import { openEduToolsFind } from "./methods/EduToolsFind.js";
+import { indexBranches } from "./methods/EduToolsHome.js";
 import { OpenTutorialModal } from "./OpenTutorialModal.js";
 import { NewCaseModal } from "./NewCaseModal.js";
 import { OpenFromAnswerDialog, EV_OPEN_ANSWER, OPEN_ANSWER_LABEL } from "./OpenFromAnswerDialog.js";
@@ -1183,51 +1184,59 @@ function ToolMenu({ tool, px }: { tool: MethodToolId | null; px: number }) {
         Find in EduTools…
       </Menu.Item>
       <Menu.Item leftSection={<IconHome size={14} />} onClick={goToEduToolsHome}
-        title="The EduTools home: guided sequences and every tool by discipline">
+        title="The EduTools home: the branches of the curriculum, and the search">
         EduTools home
       </Menu.Item>
       <Menu.Divider />
-      {/* GROUPED BY DISCIPLINE (owner, 2026-08-30: 23 tools had outgrown a
-          flat list).  The shelf labels and their order have ONE home,
-          METHOD_DISCIPLINES in the registry; an empty shelf does not
-          render. */}
-      {METHOD_DISCIPLINES.map((d) => {
-        const shelf = METHOD_TOOLS.filter((m) => m.discipline === d && (!familyOf(m.id) || familyOf(m.id)!.steps[0]!.tool === m.id));
-        if (shelf.length === 0) return null;
+      {/* THE TREE (C674 S2, 2026-12-12; before: grouped by discipline, owner
+          2026-08-30).  The menu lists the PUBLISHED BRANCHES of the curricular
+          tree, each opening its node page on the home, then the two chapters
+          that explain how Choupo works and the reference shelf: about a dozen
+          items whatever the tree's size.  The search and the node pages reach
+          every chapter. */}
+      {(() => {
+        const { branches, aside, shelf } = indexBranches();
+        const here = tool ? treePathOf(tool)[0]?.id : undefined;
+        const mark = (on: boolean) => on
+          ? <IconCheck size={14} />
+          : <span style={{ display: "inline-block", width: 14 }} />;
         return (
-          <Box key={d}>
-            <Menu.Label>{d}</Menu.Label>
-            {shelf.map((m) => {
-              const fam = familyOf(m.id);
-              const active = fam ? !!tool && familyOf(tool)?.id === fam.id : m.id === tool;
-              const planned = m.status !== "live";
-              return (
-                <Menu.Item
-                  key={m.id}
-                  disabled={planned}
-                  //  A LIVE ITEM CARRIES WHAT IT TEACHES, because the menu
-                  //  showed the label and NOTHING else: `teaches` names the
-                  //  models (PC-SAFT, COSMO-SAC, UNIFAC, Joback) and never
-                  //  reached the screen, so a reader scanning the shelf for a
-                  //  model concluded it was not taught -- reported by the
-                  //  owner, 2026-08-31, about PC-SAFT, which two pages cover.
-                  //  A page nobody can find is a page that does not exist.
-                  title={planned
-                    ? `Planned — fed by ${m.fedBy ?? "an engine output not shipped yet"}`
-                    : m.teaches}
-                  leftSection={active
-                    ? <IconCheck size={14} />
-                    : <span style={{ display: "inline-block", width: 14 }} />}
-                  onClick={() => { if (!planned) setActiveMethodTool(m.id); }}
-                  styles={{ itemLabel: { fontWeight: active ? 600 : 400 } }}
-                >
-                  {fam ? fam.title : planned ? `${m.label} (planned)` : m.label}
+          <>
+            <Menu.Label>Branches</Menu.Label>
+            {branches.map((b) => (
+              <Menu.Item key={b.id} data-edutools-menu-branch={b.id} title={b.line}
+                leftSection={mark(here === b.id)} onClick={() => goToEduToolsNode(b.id)}
+                styles={{ itemLabel: { fontWeight: here === b.id ? 600 : 400 } }}>
+                {b.title}
+              </Menu.Item>
+            ))}
+            {aside && (
+              <>
+                <Menu.Label>{aside.title}</Menu.Label>
+                {treeIndex().chaptersUnder(aside).map((c) => {
+                  // A live item carries what it teaches (owner, 2026-08-31).
+                  const m = METHOD_TOOLS.find((x) => x.id === c.tool)!;
+                  return (
+                    <Menu.Item key={c.tool} title={m.teaches} leftSection={mark(c.tool === tool)}
+                      onClick={() => setActiveMethodTool(c.tool)}>
+                      {c.label}
+                    </Menu.Item>
+                  );
+                })}
+              </>
+            )}
+            {shelf && (
+              <>
+                <Menu.Divider />
+                <Menu.Item data-edutools-menu-branch={shelf.id} title={shelf.line}
+                  leftSection={mark(here === shelf.id)} onClick={() => goToEduToolsNode(shelf.id)}>
+                  {shelf.title}
                 </Menu.Item>
-              );
-            })}
-          </Box>
+              </>
+            )}
+          </>
         );
-      })}
+      })()}
     </TopMenu>
   );
 }

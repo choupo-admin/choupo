@@ -55,6 +55,8 @@ License
 import { useSyncExternalStore } from "react";
 import { guideUrl } from "../../help/guideLinks.js";
 import type { OriginKind } from "./originKinds.js";
+import { CURRICULUM_TREE, indexTree, type TreeIndex } from "./curriculumTree.js";
+export { CURRICULUM_TREE };
 
 export type MethodToolId =
   | "mccabe" | "fug" | "psychro" | "kremser" | "pinch-composite" | "entu"
@@ -63,7 +65,7 @@ export type MethodToolId =
   | "what-is-temperature" | "flash-operating-line" | "bjerrum" | "salt-mixing"
   | "thermometer-trust" | "property-trust" | "property-data-sources"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
-  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "heat-between-two-streams" | "reactor-balances"
+  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "glass-column" | "heat-between-two-streams" | "reactor-balances"
   | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "unifac-theory"
@@ -72,7 +74,7 @@ export type MethodToolId =
   | "sour-water" | "rules-of-thumb" | "bode"
   | "tear-streams" | "relaxation" | "wegstein" | "active-set-qp" | "lub-scaleup"
   | "linear-algebra-without-pain"
-  | "batch-membrane" | "approach-to-equilibrium" | "equilibrium-landscapes"
+  | "membrane-separation" | "batch-membrane" | "approach-to-equilibrium" | "equilibrium-landscapes"
   | "declared-pathways" | "reactor-ladder" | "route-screening"
   | "least-squares" | "element-potential" | "limiting-reactant"
   | "reaction-enthalpy" | "standard-state" | "case-assembly" | "run-log"
@@ -323,181 +325,45 @@ export const METHOD_PATHS: MethodPath[] = [
   },
 ];
 
-/** FAMILIES (DEV.md 4c C535): tools that are chapters of one subject under one
- *  door.  Same shape as a path; `label` is the chapter's short name.  A tool
- *  sits in at most one family.  Pilot: drying. */
-export const METHOD_FAMILIES: readonly MethodPath[] = [
-  {
-    id: "drying",
-    title: "Drying",
-    intro: "The water a wet solid gives up and the heat that takes; the two choices that fix a dryer, how the heat reaches the solid and where the vapour goes; then, for drying into a gas, the chart of the humid gas, the moisture a solid holds in equilibrium with it, the drying curve of a batch, the selection of a dryer, and the diagnosis of one that underperforms.",
-    // A handbook's order (C535 rollout, 2026-12-06): each chapter uses the quantities of the ones before it.
-    // C674 (2026-12-10): the door is the SOLID and its balances; the chart is the gas-side branch of one
-    // of the three vapour destinations (a dryer under vacuum needs no chart).
-    steps: [
-      { tool: "drying-balance", label: "Balances", why: "Water to remove, the heat it takes, and the two choices that fix a dryer: heat supply and vapour destination." },
-      { tool: "psychro", label: "Gas-side chart", why: "For drying into a carrier gas: humid-gas properties and the psychrometric chart." },
-      { tool: "which-towel-dries-first", label: "Equilibrium", why: "The moisture content a solid dries toward in a given gas, and what sets it." },
-      { tool: "drying", label: "Curve", why: "The drying curve of a batch: two periods, and the drying time." },
-      { tool: "dryer-selection", label: "Selection", why: "Dryer types for a feed, by the handbooks' rules." },
-      { tool: "why-did-it-not-dry", label: "Diagnosis", why: "Which limit holds a dryer above its specification." },
-    ],
-  },
-  {
-    //  C674 (2026-12-12): reactors had no family.  The door is the mole balance of a species on a
-    //  reacting volume (`reactor-balances`); the pages that existed follow in a handbook's order:
-    //  the rate constant, the sizing of the ideal reactors, the reactor models by the data at hand,
-    //  the equilibrium limit, the feed ratio of a loop, thermal stability, the catalyst pellet and
-    //  the fluidised bed.  Left to thermodynamics and to the process pages: reaction-enthalpy,
-    //  standard-state, equilibrium-landscapes, declared-pathways, claus-gibbs, element-potentials,
-    //  methane-assembly, syngas, route-screening.
-    id: "reactors",
-    title: "Reactors",
-    intro: "The mole balance of a species on a reacting volume and the energy balance beside it; the batch reactor, the stirred tank and the plug-flow tube; then the rate constant, the sizing of a reactor, the reactor models by the data available, the equilibrium limit, the feed ratio of a recycle loop, the thermal stability of a stirred tank, the catalyst pellet and the fluidised bed.",
-    steps: [
-      { tool: "reactor-balances", label: "Balances", why: "In, out, generation and accumulation of a species; the design equations of the batch reactor, the stirred tank and the tube; the adiabatic temperature rise." },
-      { tool: "how-do-we-know-k", label: "Rate constants", why: "The rate constant of the generation term, from a transient decay, an Arrhenius plot and fall-off." },
-      { tool: "levenspiel", label: "Sizing", why: "Reactor volume as an area: the plug-flow integral against the stirred-tank rectangle." },
-      { tool: "reactor-ladder", label: "Models", why: "Conversion, equilibrium and kinetic reactor models, ordered by the data each requires." },
-      { tool: "approach-to-equilibrium", label: "Equilibrium limit", why: "The composition no reactor exceeds, and the temperature approach of a converter in service." },
-      { tool: "limiting-reactant", label: "Feed ratio", why: "Fresh-feed and reactor-inlet ratios of a recycle loop, and which reactant to limit." },
-      { tool: "vanheerden", label: "Stability", why: "Heat generated against heat removed in a stirred tank: steady states, ignition and extinction." },
-      { tool: "thiele", label: "Pellet", why: "Diffusion and reaction in a catalyst pellet: Thiele modulus and effectiveness factor." },
-      { tool: "fluidised-beds", label: "Fluidised bed", why: "Minimum fluidisation, regimes, bubbles and gas bypass of a fluidised bed." },
-    ],
-  },
-  {
-    id: "adsorption",
-    title: "Adsorption",
-    intro: "Adsorption equilibrium, batch contact in a stirred tank, the fixed bed and its breakthrough curve, scale-up by the length of unused bed, elution chromatography and the selection of an adsorbent.",
-    steps: [
-      { tool: "adsorption-isotherms", label: "Isotherm", why: "Equilibrium loading against concentration, and its regression on laboratory points." },
-      { tool: "batch-adsorption", label: "Batch", why: "Dose, stages and uptake time of a stirred tank." },
-      { tool: "breakthrough", label: "Bed", why: "Breakthrough curve, front and mass-transfer zone of a fixed bed." },
-      { tool: "lub-scaleup", label: "Scale-up", why: "Plant bed length and diameter from a laboratory breakthrough curve." },
-      { tool: "chromatography", label: "Chromatography", why: "Retention, plate height and resolution of an elution column." },
-      { tool: "adsorbent-selection", label: "Selection", why: "Classes of adsorbent, selectivity, working capacity and regeneration." },
-    ],
-  },
-  {
-    id: "distillation",
-    title: "Distillation",
-    intro: "Eight chapters in a handbook's order: one equilibrium stage, the binary column by McCabe-Thiele and by Ponchon-Savarit, the shortcut, the design of a column, the feed stage, the stage models, and networks of columns.",
-    steps: [
-      { tool: "flash-operating-line", label: "Flash", why: "One equilibrium stage: balance line, K-values, Rachford-Rice, bubble and dew points." },
-      { tool: "mccabe", label: "McCabe-Thiele", why: "Stages of a binary column from the equilibrium curve and two operating lines." },
-      { tool: "ponchon-savarit", label: "Ponchon-Savarit", why: "The column with its energy balance: difference points, stages, minimum reflux, against constant molar overflow." },
-      { tool: "fug", label: "Shortcut", why: "Minimum stages, minimum reflux, stage count and feed stage before a stage-by-stage column." },
-      { tool: "column-design", label: "Design", why: "Reflux, stages, diameter, height and cost of one column." },
-      { tool: "feed-stage", label: "Feed", why: "Optimum feed stage, and the penalty of a misplaced feed." },
-      { tool: "equilibrium-or-rate-based", label: "Models", why: "Tray efficiency, HETP and the rate-based model: when each describes a column." },
-      { tool: "column-network", label: "Network", why: "Column sequences, and plants of columns with a recycle." },
-    ],
-  },
-  {
-    //  C674 point 4 (2026-12-12; docs/design/c674-thermodynamics-family.md as amended by its review):
-    //  the trunk of thermodynamics.  The door is a control volume with no fluid named and the three
-    //  balances; Temperature and Entropy follow.  Flat: no `parent` field.  The reading PATH with the
-    //  same id (METHOD_PATHS above) is a separate namespace (`?path=` against `?family=`) and stays.
-    id: "thermodynamics",
-    title: "Thermodynamics",
-    intro: "A system and its boundary, the balances of mass, energy and entropy that hold for every system, and the variables that fix a state; then temperature, the variable that fixes the direction of heat, and entropy, its datum and its value for a gas.",
-    steps: [
-      { tool: "thermodynamic-system", label: "Balances", why: "A system and its boundary; the mass, energy and entropy balances; the two variables that fix a state; a turbine and a condenser on engine runs." },
-      { tool: "what-is-temperature", label: "Temperature", why: "The property that fixes the direction of heat, its scale and its measurement." },
-      { tool: "what-is-entropy", label: "Entropy", why: "The entropy balance on two blocks, the third-law datum, and the entropy of a gas line by line." },
-      { tool: "thermo-experiments", label: "Experiments", why: "A prediction typed first, then the engine's reading: the adiabatic piston, reversible against sudden." },
-    ],
-  },
-  {
-    //  C551 (2026-11-30): the student's path through an activity model, from
-    //  what kinds exist to where a fitted one may be trusted.  The first four
-    //  chapters are pages that existed; they are not yet on the family skeleton
-    //  (lessonDocument.tsx).  Limits is.
-    id: "mixtures",
-    title: "Mixtures",
-    intro: "Five chapters in a handbook's order: liquid-mixture models by the information each requires, the local-composition equations, UNIFAC, the regression of a pair on measured data, and the validity of a fitted model.",
-    steps: [
-      { tool: "four-ways-mixture", label: "Models", why: "Six liquid-mixture models by the information each requires; four evaluated against measured data." },
-      { tool: "local-composition", label: "Local composition", why: "Three excess Gibbs energy models built on one local-composition relation." },
-      { tool: "unifac-theory", label: "UNIFAC", why: "Activity coefficients from the groups of the molecules, with no data of the pair." },
-      { tool: "database-to-parameters", label: "Regression", why: "An NRTL pair regressed on measured bubble points, with its grade." },
-      { tool: "fitted-model-limits", label: "Validity", why: "Consistency of the data, fit windows, extrapolation, and the partition between two liquids." },
-    ],
-  },
-  {
-    id: "phase-equilibrium",
-    title: "Phase equilibrium",
-    intro: "Two chapters: the roots of a cubic equation of state for one pure fluid, and the stability of a liquid mixture by the tangent plane.",
-    steps: [
-      { tool: "two-roots", label: "Cubic roots", why: "One pure fluid on a cubic: isotherm, spinodals, saturation pressure, metastable states, the root the engine returns." },
-      { tool: "how-many-phases", label: "Stability", why: "Gibbs energy of mixing, the tangent-plane distance and the liquid-liquid split of a binary mixture." },
-    ],
-  },
-  {
-    //  C535 (2026-12-05): one question across five pages, where a plant's heat
-    //  comes from, what it is worth, how much can be recovered and where the
-    //  rest goes.  what-is-exergy and merkel are on the family skeleton
-    //  (lessonDocument.tsx); the other three are pages that existed.
-    id: "heat",
-    title: "Heat",
-    intro: "Heat transfer between two streams through a wall, the rating of a heat exchanger, the cooling tower, the exergy of heat and of streams, the utilities that supply heat and cold, and the pinch that targets the utilities of a network.",
-    // A handbook's order (C535 rollout, 2026-12-06): equipment first, then the exergy the utilities and the pinch are judged by.
-    steps: [
-      //  C674 (2026-12-12): the family's door is the wall between two streams (balances, local rate
-      //  equation, U as resistances in series), before the rating method; `entu` is relabelled Rating.
-      { tool: "heat-between-two-streams", label: "Two streams", why: "The energy balance of each stream, the local rate equation, and the overall coefficient as film, fouling and wall resistances in series." },
-      { tool: "entu", label: "Rating", why: "Duty and outlet temperatures of one exchanger from its inlets, U and A; effectiveness, NTU and LMTD." },
-      { tool: "merkel", label: "Tower", why: "Heat rejected by evaporation: range, approach, the wet-bulb limit and the tower characteristic KaV/L." },
-      { tool: "what-is-exergy", label: "Exergy", why: "The work a stream or a heat is worth against the environment, and what an irreversibility destroys." },
-      { tool: "utilities-heat-quality", label: "Utilities", why: "The heating and cooling levels, the one a duty takes, and the work each costs." },
-      { tool: "pinch-composite", label: "Pinch", why: "Composite curves, the problem table and the least hot and cold utility a network can use." },
-    ],
-  },
-  {
-    //  2026-12-05 (C535, the cloud's EduTools): the five chapters are moved
-    //  pages; control-valve joins when a source for the installed
-    //  characteristic and the authority has been read (its lesson cites none).
-    id: "pressure-and-flow",
-    title: "Pressure and flow",
-    intro: "The mechanical-energy balance of a fluid between two points of a line and its friction loss; then the pump in its system, compressible flow in a gas line, the nozzle and the steam ejector, the control valve in its line, the letdown of a large pressure, the compression of a gas and the selection of a compressor.",
-    // A handbook's order (C535 rollout, 2026-12-06): liquid flow, gas flow, the valve in the line, the letdown, then the machines.
-    // C674 (2026-12-12): the family's DOOR is the line itself (the balance, the friction loss, gravity flow), before any machine.
-    steps: [
-      { tool: "flow-in-a-line", label: "Line", why: "Mechanical-energy balance between two points of a line, friction factor, fittings, and gravity flow between two reservoirs." },
-      { tool: "pump-system", label: "Pump", why: "System curve, pump characteristic, operating point, NPSH, and control by throttling or speed." },
-      { tool: "gas-line", label: "Gas line", why: "Pressure drop of a gas line when the density changes along it, and the choking limit." },
-      { tool: "laval-nozzle", label: "Nozzle and ejector", why: "The area-velocity relation, the Laval nozzle at a back pressure, and the steam ejector of a vacuum column." },
-      { tool: "control-valve", label: "Valve", why: "The valve shares the pump's pressure rise with the line: authority, installed characteristic, gain, choking." },
-      { tool: "letdown", label: "Letdown", why: "Isenthalpic expansion across a valve: flashing, Joule-Thomson cooling, choked flow, cavitation, energy recovery." },
-      { tool: "compression", label: "Compression", why: "Work, head and discharge temperature of a gas compressor; sections and intercooling." },
-      { tool: "compressor-choice", label: "Selection", why: "The compressor type from inlet volume flow and pressure ratio, its sections, its limits and its datasheet." },
-    ],
-  },
-  {
-    //  2026-12-05 (C535, the cloud's EduTools): four moved pages.
-    id: "absorption-extraction",
-    title: "Absorption and extraction",
-    intro: "Stagewise absorption and stripping, the height of a packed column, mass-transfer coefficients, and liquid-liquid extraction on the triangular diagram.",
-    steps: [
-      { tool: "kremser", label: "Stages", why: "Operating and equilibrium lines, the absorption factor and the Kremser equation for ideal stages." },
-      { tool: "transfer-unit", label: "Height", why: "Height of a packed column: Z = H_OG N_OG, film heights, HETP." },
-      { tool: "one-flux-many-units", label: "Coefficients", why: "Film and overall coefficients, Henry's-law forms and the enhancement factor behind H_OG." },
-      { tool: "hunter-nash", label: "Extraction", why: "Three components on a triangular diagram: tie lines, the difference point and the minimum solvent ratio." },
-    ],
-  },
-];
-
 /** THE HOME'S ONE DOOR (C535 S5): null since C535 D1 (docs/design/c535-the-door.md
  *  section 9): the home offers no "Start from the beginning"; every page is its
  *  own card and a family member says "Part of <family>". */
 export const HOME_START: MethodToolId | null = null;
 
+/** FAMILIES (DEV.md 4c C535; C674 S1, 2026-12-12): DERIVED from the curricular
+ *  tree (curriculumTree.ts, the one home) -- a node that holds two or more
+ *  published chapters, or the sequence they belong to.  A tool sits in at most
+ *  one family; a single-chapter node and the reference shelf have none, hence
+ *  no chapter bar.  The tree is indexed once, lazily, because it needs
+ *  METHOD_TOOLS (declared below) to know which chapters are live. */
+let treeIndexCache: TreeIndex | null = null;
+export function treeIndex(): TreeIndex {
+  if (!treeIndexCache) {
+    const live = new Set(METHOD_TOOLS.filter((m) => m.status === "live").map((m) => m.id as string));
+    treeIndexCache = indexTree(CURRICULUM_TREE, (t) => live.has(t));
+  }
+  return treeIndexCache;
+}
+
 export const familyById = (id: string | null | undefined): MethodPath | null =>
-  METHOD_FAMILIES.find((f) => f.id === id) ?? null;
+  treeIndex().families.find((f) => f.id === id) ?? null;
 
 export function familyOf(tool: MethodToolId): MethodPath | null {
-  return METHOD_FAMILIES.find((f) => f.steps.some((s) => s.tool === tool)) ?? null;
+  return treeIndex().familyOf(tool);
+}
+
+/** The id that keys the student's-words pilot for a tool: its family, else the
+ *  node that holds it (a one-chapter node has no family and no chapter bar,
+ *  but its page keeps the words it already spoke). */
+export function wordsFamilyId(tool: MethodToolId): string | null {
+  return treeIndex().familyOf(tool)?.id ?? treeIndex().homeOf.get(tool)?.id ?? null;
+}
+
+/** The chapter that `?family=<node id>` or `?node=<node id>` opens: any node of
+ *  the tree, not only a family.  An unknown or unpublished id gives null (the
+ *  home opens, no error). */
+export function nodeEntryTool(id: string | null | undefined): MethodToolId | null {
+  return treeIndex().entryTool(id);
 }
 
 export const pathById = (id: string | null | undefined): MethodPath | null =>
@@ -953,6 +819,15 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "assumption"],
     teaches: "The equilibrium flash as one stage: the component balance as an operating line of slope -L/V through (z, z) on the x-y diagram, the vapour fraction by the lever rule, K-values as the engine's thermodynamics gives them, the Rachford-Rice equation with the engine's phase test and solver, and the bubble and dew points as its two limits.",
     theory: "ch:flash",
+  },
+  {
+    id: "glass-column", level: "core",
+    blurb: "Plates, flows and temperatures of a distillation column, drawn in 3D.",
+    label: "The glass column: a distillation column seen from inside",
+    discipline: "Separations & phase equilibria", kind: "construction", status: "live",
+    origins: ["engine", "page"],
+    teaches: "A distillation column as a stack of plates, drawn in three dimensions from the engine's full MESH solution of a pilot glass column of benzene and toluene (or the industrial column of the same mixture): the temperature, liquid and vapour composition and the flows of every stage, the condenser, reflux, boil-up and reboiler; what the engine computed (profiles, flows, duties, tray rating), what the page derives from engine numbers (stage flows where unpublished) and what is drawn for the eye (froth, bubbles, motion, the timbre of the sound); the motion as the animation of a steady state.",
+    theory: "sec:column-as-a-system",
   },
   //  C551 (2026-11-30): the LIMITS of a fitted activity model, chapter Limits of
   //  the Mixtures family.  Since 2026-12-06 a handbook chapter:
@@ -1770,6 +1645,19 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  measurement that shows it is not: `R_obs_<s>` at every instant, and
   //  `washoutIdeal_<s>` built from THIS run's own initial R, so the gap
   //  cannot have been arranged.
+  //  C674 (2026-12-12, step-0 verdict S1): the family's DOOR.  The chapter starts at the system, a feed
+  //  split in two by a selective barrier, with the balances every variant obeys; its worked example is
+  //  a live run of steady/membranes/membrane01_RO_NaCl_seawater.  The engine has no gas-separation or
+  //  pervaporation unit; Problem 3 is the page's.
+  {
+    id: "membrane-separation", level: "core",
+    blurb: "Balances, recovery, rejection, flux and wall concentration of any membrane process.",
+    label: "The membrane as a separator",
+    discipline: "Separations & phase equilibria", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "A feed split into permeate and retentate by a selective barrier: the overall and component balances that hold for every membrane process (reverse osmosis, nanofiltration, ultrafiltration, microfiltration, gas separation, pervaporation, electrodialysis), recovery, stage cut, observed and intrinsic rejection; the driving force and flux law of each variant; concentration polarisation as the difference between the wall and the bulk; one spiral-wound reverse-osmosis element read live from the engine, its balances closed and its flux law tested on the wall concentration; four open problems with worked solutions.",
+    theory: "sec:membrane-separation",
+  },
   {
     id: "batch-membrane", level: "core", blurb: "Concentration and diafiltration of a UF/NF batch: closed forms and engine.", label: "Batch membrane filtration (UF/NF)",
     discipline: "Separations & phase equilibria", kind: "construction",
@@ -2526,6 +2414,9 @@ export const METHOD_TOOLS: MethodTool[] = [
   },
 ];
 
+/** The families, in tree order (see `treeIndex`).  Derived, never written. */
+export const METHOD_FAMILIES: readonly MethodPath[] = treeIndex().families;
+
 /** The workspace's own caption.  The URL key stays `methods` (deep-link
  *  contract); this is the word a student reads. */
 export const EDUTOOLS_LABEL = "EduTools";
@@ -2579,9 +2470,10 @@ export function bootTool(): MethodToolId | null {
     // `&path=<id>` without a tool opens that sequence's first step.
     const p = pathById(q.get("path"));
     if (p) return p.steps[0]!.tool;
-    // `&family=<id>` opens that family's first chapter.
-    const f = familyById(q.get("family"));
-    if (f) return f.steps[0]!.tool;
+    // `&family=<id>` and `&node=<id>` open that node's entry chapter, for ANY
+    // node of the curricular tree; an unknown id falls back to the home.
+    const n = nodeEntryTool(q.get("family") ?? q.get("node"));
+    if (n) return n;
   }
   // No tool named: the workspace opens on its HOME (DEV.md 4c C251), not on
   // whichever tool happened to be first.
@@ -2736,9 +2628,40 @@ export function useActivePath(): string | null {
   return useSyncExternalStore(subscribe, getActivePath, getActivePath);
 }
 
+/** The tree node the HOME shows (C674 S2): null is the index (the branches).
+ *  Module state like the tool, because the menu, the home and the chapter
+ *  breadcrumb are siblings.  Not written to the address: `?node=<id>` already
+ *  means "open that node's entry chapter". */
+let homeNode: string | null = null;
+export function getEduToolsHomeNode(): string | null {
+  return homeNode;
+}
+/** The home node as React state. */
+export function useEduToolsHomeNode(): string | null {
+  return useSyncExternalStore(subscribe, getEduToolsHomeNode, getEduToolsHomeNode);
+}
+/** Open the home AT a node (a menu item, a breadcrumb step); an unknown or
+ *  unpublished id opens the index. */
+export function goToEduToolsNode(id: string | null): void {
+  const rec = id ? treeIndex().byId.get(id) : undefined;
+  homeNode = rec && treeIndex().published(rec.node) ? rec.node.id : null;
+  setActivePath(null);
+  setActiveMethodTool(null);
+  for (const fn of listeners) fn();
+}
+
+/** The titles from the first branch down to the node that holds a tool
+ *  ("Unit operations", "Separations"): the root is not part of the path. */
+export function treePathOf(tool: MethodToolId): { id: string; title: string }[] {
+  const home = treeIndex().homeOf.get(tool);
+  const rec = home ? treeIndex().byId.get(home.id) : undefined;
+  return rec ? rec.path.slice(1).map((n) => ({ id: n.id, title: n.title })) : [];
+}
+
 /** Return to the EduTools HOME (DEV.md 4c C251): leave any guided sequence and
- *  close the open tool, so the workspace shows its home again. */
+ *  close the open tool, so the workspace shows its home again (the index). */
 export function goToEduToolsHome(): void {
+  homeNode = null;
   setActivePath(null);
   setActiveMethodTool(null);
 }

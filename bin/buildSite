@@ -365,21 +365,22 @@ card = lambda t: ('<a class="edutool" href="%s" data-q="%s" data-level="%s" targ
                   '<span class="edutool-go">Open in Choupo &rarr;</span></a>'
                   % (e(t.get("href")), e(" ".join(str(t.get(k) or "") for k in ("label", "blurb", "teaches")).lower()),
                      e(t.get("level")), level_label(t), e(t.get("label")), e(t.get("blurb"))))
-discs = doc.get("disciplines") or []
-shelved = [(d, by_level([t for t in tools if t.get("discipline") == d])) for d in discs]
-shelved = [(d, items) for d, items in shelved if items]
-#  The shelf's discipline colour pair, from the artefact's `sections` (the
-#  same field the page script reads; their one home is sectionAccents.ts).
-accents = {a.get("name"): a for a in (doc.get("sections") or [])}
-def shelf_style(d):
-    a = accents.get(d)
-    return (' style="--sec-light:%s;--sec-dark:%s"' % (e(a.get("light")), e(a.get("dark")))) if a else ""
-off = [t for t in tools if t.get("discipline") not in discs]
+#  C674 S3: the shelves are the curricular tree's branches (the artefact's
+#  `shelves`, in the synthesis's order), each in TEACHING order; the discipline
+#  no longer arranges the catalogue.  An artefact without `shelves`, or a tool
+#  on none, falls back to the flat grid: a missing shelf must not hide a tool.
+shelves = doc.get("shelves") or []
+placed = {i for s_ in shelves for i in s_.get("tools", [])}
+shelved = [(s_, [by_id[i] for i in s_.get("tools", []) if i in by_id]) for s_ in shelves]
+shelved = [(s_, items) for s_, items in shelved if items]
+def shelf_style(s_):
+    return (' style="--sec-light:%s;--sec-dark:%s"' % (e(s_.get("light")), e(s_.get("dark")))) if s_.get("light") else ""
+off = [t for t in tools if t.get("id") not in placed]
 if shelved and not off:
     body = "".join('<details class="edutool-box"%s open><summary class="edutool-shelf">%s'
                    '<span class="edutool-n">%d</span></summary><div class="edutool-cards">%s</div></details>'
-                   % (shelf_style(d), e(d), len(items), "".join(map(card, items)))
-                   for d, items in shelved)
+                   % (shelf_style(s_), e(s_.get("title")), len(items), "".join(map(card, items)))
+                   for s_, items in shelved)
 else:
     body = '<div class="edutool-cards">%s</div>' % "".join(map(card, by_level(tools)))
 src = open(page, encoding="utf-8").read()

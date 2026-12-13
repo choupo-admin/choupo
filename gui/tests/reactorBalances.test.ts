@@ -155,7 +155,9 @@ const SECTIONS = [
 ] as const;
 
 const FAMILY = ["reactor-balances", "how-do-we-know-k", "levenspiel", "reactor-ladder", "approach-to-equilibrium",
-  "limiting-reactant", "vanheerden", "thiele", "fluidised-beds"] as const;
+  "limiting-reactant", "vanheerden", "thiele", "methane-assembly"] as const;
+// C674 S1: fluidised-beds is fluid-particle mechanics and lives in Unit operations; the branch is one
+// `sequence` whose last development is the mechanism of a reaction network.
 
 describe("(a) the chapter as data", () => {
   it("has eight sections in a handbook's order, the balance before any reactor", () => {
@@ -209,6 +211,8 @@ describe("(b) the figures", () => {
     const fam = METHOD_FAMILIES.find((f) => f.id === "reactors")!;
     for (const v of REACTOR_VARIANTS) for (const c of v.chapters) {
       const step = fam.steps.find((s) => s.tool === c.tool);
+      // C674 S1: the fluidised-bed chapter is read from this page but lives in Unit operations.
+      if (c.tool === "fluidised-beds") { expect(step, c.tool).toBeUndefined(); continue; }
       expect(step, `${v.id}: ${c.tool}`).toBeDefined();
       expect(step!.label, c.tool).toBe(c.label);
     }
@@ -394,7 +398,7 @@ describe("(f) the wiring", () => {
     const fam = METHOD_FAMILIES.find((x) => x.id === "reactors")!;
     expect(fam.steps.map((s) => s.tool)).toEqual([...FAMILY]);
     expect(fam.steps.map((s) => s.label)).toEqual(
-      ["Balances", "Rate constants", "Sizing", "Models", "Equilibrium limit", "Feed ratio", "Stability", "Pellet", "Fluidised bed"]);
+      ["Balances", "Rate constants", "Sizing", "Models", "Equilibrium limit", "Feed ratio", "Stability", "Pellet", "Mechanism"]);
     for (const s of fam.steps) expect(METHOD_TOOLS.find((m) => m.id === s.tool)?.status, s.tool).toBe("live");
     expect(fam.intro.startsWith("The mole balance of a species on a reacting volume")).toBe(true);
     // thermodynamics keeps its own pages

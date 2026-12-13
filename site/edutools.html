@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Every EduTool in Choupo, by discipline: classical chemical engineering methods worked on examples in the browser, each result marked with where its number comes from.">
+<meta name="description" content="Every EduTool in Choupo, by branch of the curriculum: classical chemical engineering methods worked on examples in the browser, each result marked with where its number comes from.">
 <title>EduTools | Choupo</title>
 <link rel="icon" type="image/png" href="/logo2-mark.png">
 <link rel="canonical" href="https://www.choupo.org/edutools/">
@@ -384,7 +384,7 @@
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">EduTools — nothing to install, no case to open</p>
-        <h1 style="margin:0;font-size:36px;line-height:1.15">Every EduTool, by discipline.</h1>
+        <h1 style="margin:0;font-size:36px;line-height:1.15">Every EduTool, by branch of the curriculum.</h1>
         <!-- Filled from the artefact's `blurb`, which is the registry's own
              EDUTOOLS_BLURB.  Deliberately EMPTY here: a placeholder sentence
              would be a paraphrase of registry prose, i.e. a small second home
@@ -561,29 +561,28 @@
             + originLine(t)
             + '<span class="edutool-go">Open in Choupo &rarr;</span></a>';
         };
-        //  GROUPED BY DISCIPLINE (owner, 2026-08-30).  The shelf labels and
-        //  their order come from the artifact (doc.disciplines), which the
-        //  generator carries verbatim from the registry -- the landing never
-        //  invents its own.  Older artifacts without the field, or a tool
-        //  without one, fall back to the flat grid: a missing shelf must not
-        //  hide a tool.
-        var discs = (doc && doc.disciplines) || [];
-        var accents = {};
-        ((doc && doc.sections) || []).forEach(function (s) { accents[s.name] = s; });
-        var shelfStyle = function (d) {
-          var a = accents[d];
-          return a ? ' style="--sec-light:' + esc(a.light) + ';--sec-dark:' + esc(a.dark) + '"' : "";
+        //  GROUPED BY THE CURRICULAR TREE (C674 S3; before: by discipline, owner
+        //  2026-08-30).  The shelves and their order come from the artifact
+        //  (doc.shelves: the tree's branches, each in teaching order), which the
+        //  generator carries from the registry -- the page never invents its
+        //  own.  Older artifacts without the field, or a tool on no shelf, fall
+        //  back to the flat grid: a missing shelf must not hide a tool.
+        var byId = {};
+        tools.forEach(function (t) { byId[t.id] = t; });
+        var shelfStyle = function (s) {
+          return s.light ? ' style="--sec-light:' + esc(s.light) + ';--sec-dark:' + esc(s.dark) + '"' : "";
         };
-        var shelved = discs.map(function (d) {
-          return { d: d, items: byLevel(tools.filter(function (t) {
-            return t.discipline === d; })) };
+        var placed = {};
+        var shelved = ((doc && doc.shelves) || []).map(function (s) {
+          var items = (s.tools || []).filter(function (id) { return byId[id]; }).map(function (id) {
+            placed[id] = true; return byId[id]; });
+          return { s: s, items: items };
         }).filter(function (g) { return g.items.length > 0; });
-        var offShelf = tools.filter(function (t) {
-          return discs.indexOf(t.discipline) < 0; });
+        var offShelf = tools.filter(function (t) { return !placed[t.id]; });
         if (shelved.length && !offShelf.length) {
           host.innerHTML = shelved.map(function (g) {
-            return '<details class="edutool-box"' + shelfStyle(g.d) + ' open><summary class="edutool-shelf">'
-              + esc(g.d) + '<span class="edutool-n">' + g.items.length + '</span></summary>'
+            return '<details class="edutool-box"' + shelfStyle(g.s) + ' open><summary class="edutool-shelf">'
+              + esc(g.s.title) + '<span class="edutool-n">' + g.items.length + '</span></summary>'
               + '<div class="edutool-cards">' + g.items.map(card).join("")
               + '</div></details>';
           }).join("");

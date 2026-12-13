@@ -2983,7 +2983,7 @@ The feed is a LIQUID 1 K below its bubble point at 1 atm (the grammar has no (P,
 
 CONTROL RANGES, measured 2026-12-12 (one run per state, every state below exits 0 and the full MESH converges; the other scalars are the base state's; D = 50 kmol/h and the 1.35 m shell are fixed):
 
-refluxRatio 1.0 .. 5 example runs, x\_D 0.900 to 0.995, flood approach 0.47 to 1.37. The trays weep at R = 1.0 (7 of 14) and the downcomers flood from R = 4 (3 of 14, then all 14 at R = 5): the rating, not the stage model, draws the limit of the column. feedStage 2 .. 14 example runs, x\_D 0.896 (stage 2) to 0.978 (stage 8) to 0.845 (stage 14); no tray weeps or floods. nStages 6 .. 30 feed on N/2 (rounded down), example runs, x\_D 0.868 to 0.9995; flood approach 0.69 .. 0.71, no weeping. P 0.5 .. 5 bar with the feed's P moved with it. The feed temperature is a number of the file and does NOT follow: its quality q is, in the example runs, 1.005 at 1 atm, 1.11 at 2 bar, 1.30 at 5 bar, and -0.05 (a vapour) at 0.5 bar. A page that moves P moves the feed T to T\_bubble(P) - 1 K, or says q moved. Weeping trays: 6 of 14 at 0.5 bar, none at 1 to 2 bar, 8 at 3 bar, 14 at 5 bar; flood approach 0.82 at 0.5 bar, 0.53 at 5 bar.
+refluxRatio 1.0 .. 5 x\_D rises with R; the flood approach passes 1. The trays weep at R = 1.0 (7 of 14) and the downcomers flood from R = 4 (3 of 14, then all 14 at R = 5): the rating, not the stage model, draws the limit of the column. feedStage 2 .. 14 x\_D is best with the feed near the middle and falls towards either end; no tray weeps or floods. nStages 6 .. 30 feed on N/2 (rounded down): x\_D rises with N; the flood approach barely moves, no weeping. P 0.5 .. 5 bar with the feed's P moved with it. The feed temperature is a number of the file and does NOT follow: its quality q moves with P (above 1, a subcooled liquid, above 1 atm; below 0, a vapour, at 0.5 bar). A page that moves P moves the feed T to T\_bubble(P) - 1 K, or says q moved. Weeping trays: 6 of 14 at 0.5 bar, none at 1 to 2 bar, 8 at 3 bar, 14 at 5 bar; the flood approach falls as P rises (the vapour is denser).
 
 Honesty limits (the figure prints them too). A drawn tray is an equilibrium stage; the rating runs AFTER the solution and its pressure drop is not fed back (the column is solved at one pressure); the weep check exists because K2 is declared; the full MESH publishes no per-stage L\_j, V\_j yet (C672 S1).
 
@@ -3003,6 +3003,53 @@ Honesty limits (the figure prints them too). A drawn tray is an equilibrium stag
 \goldrow{stream}{overhead}{T}{354.390283917}
 \goldrow{stream}{reflux}{F}{0.0277777777778}
 \goldrow{stream}{reflux}{T}{353.702680367}
+\goldmore{52}
+\end{tutgolden}
+
+\clearpage
+\tutentry{column36\_glass\_pilot}{tutorials/steady/distillation/column36\_glass\_pilot}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column36) at (0.0,-0.0) {\textbf{column36}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(column36.west)+(-1.05,0.00)$) -- ($(column36.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column36.east)+(0,-0.17)$) -- ($(column36.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column36.east)+(0,0.17)$) -- ($(column36.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{The glass column: a rated full-MESH benzene/toluene column, profile and parts published}
+\begin{tutnarrative}
+the pilot glass sieve-plate column (C672 G2)
+
+column35\_glass\_column scaled to a teaching-laboratory pilot: 1.2346 kmol/h of an equimolar benzene / toluene feed (a LIQUID 1 K below its bubble point at 1 atm, 364.2 K), 10 stages (the 10th is the spherical reboiler, 9 sieve plates), feed on stage 5, R = 2, D = 0.6173 kmol/h, 1 atm, FULL MESH, rated at a DECLARED 0.18 m bore with a 0.30 m plate spacing, a 25 mm weir and 5 mm holes (the pilot of docs/design/c672-glass-column-3d.md section 1). The rating runs after the solution, its pressure drop is not fed back.
+
+CONTROL RANGES, measured 2026-12-12 (one run per state, every state below exits 0 and the full MESH converges; the other scalars are the base state's; D = 0.6173 kmol/h and the 0.18 m shell are fixed):
+
+refluxRatio 1.0 .. 5 x\_D rises with R; the flood approach passes 1. All 9 trays weep at R = 1.0 and 1.5, none from R = 2. The flood approach passes 1.0 between R = 3 and R = 4; the downcomer-backup flag stays 0 up to R = 5. feedStage 2 .. 9 x\_D is best with the feed on stage 4 and falls towards either end; no weeping, no flooding. nStages 6 .. 20 feed on N/2: x\_D rises with N; the flood approach barely moves; no weeping, no flooding. P, diameter, spacing: NOT swept. The tray rating's own validity range is in the Theory Guide, sec:column-as-a-system.
+
+The rating runs AFTER the solution and its pressure drop is not fed back.
+
+\end{tutnarrative}
+\tutreadme{column35\_glass\_column scaled to the size of a teaching-laboratory pilot column: 1.2346 kmol/h of an equimolar benzene / toluene feed (liquid, 364.2 K, 1 atm), 10 stages (the tenth is the spherical reboiler, so 9 sieve plates), feed on stage 5, R = 2, D = 0.6173 kmol/h, full MESH, rated at a DECLARED 0.18 m bore, 0.30 m plate spacing, 25 mm weir, 5 mm holes. It is the case behind the 3D glass column (design docs/design/c672-glass-column-3d.md, section 1). Theory Guide: sec:column-as-a-system.}
+\tutreadme{Run: choupoSolve tutorials/steady/distillation/column36\_glass\_pilot.}
+\tutreadme{Closures printed by the run: global mass closure 100.000 \%; worst element closure off by 0.0000 \%; global energy residual 0.0000 kW (0.000 \%); the reboiler duty verified by its own envelope on the solver's stage traffic, gap -1.4e-13 kW against a tolerance of 1.0e-05 kW.}
+\tutreadme{Note: the Products block of the log prints the distillate at 356.22 K (the vapour leaving stage 1, its dew point), the stream table prints 354.48 K (the condensate, subcooled by the reflux temperature of the full MESH). Both are the engine's; they are two different streams of the condenser.}
+\tutreadme{See the header of system/flowsheetDict: reflux 1.0 to 5 (all trays weep at R <= 1.5; flood approach crosses 1 between R = 3 and 4), feed stage 2 to 9, stages 6 to 20 with the feed on N/2. Each state exits 0.}
+\tutreadme{A weir crest of 3 to 5 mm is small for an even liquid distribution on a real plate; the engine's correlation has no lower bound for it. The rating runs after the solution and is not fed back; the plates are the engine's equilibrium stages.}
+\begin{tutgolden}
+\goldrow{stream}{bottoms}{F}{0.000171472222222}
+\goldrow{stream}{bottoms}{T}{381.010153615}
+\goldrow{stream}{distillate}{F}{0.000171472222222}
+\goldrow{stream}{distillate}{T}{354.482082313}
+\goldrow{stream}{feed}{F}{0.000342944444444}
+\goldrow{stream}{feed}{T}{364.2}
+\goldrow{stream}{boilup}{F}{0.000476340458894}
+\goldrow{stream}{boilup}{T}{381.010153615}
+\goldrow{stream}{condensate}{F}{0.000514416666667}
+\goldrow{stream}{condensate}{T}{354.482082313}
+\goldrow{stream}{overhead}{F}{0.000514416666667}
+\goldrow{stream}{overhead}{T}{356.222484264}
+\goldrow{stream}{reflux}{F}{0.000342944444444}
+\goldrow{stream}{reflux}{T}{354.482082313}
 \goldmore{52}
 \end{tutgolden}
 
@@ -12882,6 +12929,65 @@ TWO UNITS, one per sheet: NF270-4040 (MgSO4, rated 4.8 bar gauge) fed at 8 bar a
 \goldrow{stream}{retentateRO}{T}{298.15}
 \goldrow{kpi}{NF}{A\_w\_alternations}{6}
 \goldrow{kpi}{NF}{A\_w\_fromRatedTest\_LMH\_per\_bar}{14.8785142624}
+\goldmore{55}
+\end{tutgolden}
+
+\clearpage
+\tutentry{membrane29\_labstak\_m20\_peg\_nacl}{tutorials/steady/membranes/membrane29\_labstak\_m20\_peg\_nacl}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (modWater) at (0.0,-0.0) {\textbf{modWater}\\[-1pt]{\tiny spiralWoundModule}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (modPEG5) at (0.0,-1.7) {\textbf{modPEG5}\\[-1pt]{\tiny spiralWoundModule}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (modPEG20) at (0.0,-3.4) {\textbf{modPEG20}\\[-1pt]{\tiny spiralWoundModule}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (modPEG80) at (0.0,-5.1) {\textbf{modPEG80}\\[-1pt]{\tiny spiralWoundModule}};
+  \draw[->] ($(modWater.west)+(-1.05,0.00)$) -- ($(modWater.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feedWater};
+  \draw[->] ($(modPEG5.west)+(-1.05,0.00)$) -- ($(modPEG5.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feedPEG5};
+  \draw[->] ($(modPEG20.west)+(-1.05,0.00)$) -- ($(modPEG20.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feedPEG20};
+  \draw[->] ($(modPEG80.west)+(-1.05,0.00)$) -- ($(modPEG80.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feedPEG80};
+  \draw[->] ($(modWater.east)+(0,-0.17)$) -- ($(modWater.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {retentate\_water};
+  \draw[->] ($(modWater.east)+(0,0.17)$) -- ($(modWater.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {permeate\_water};
+  \draw[->] ($(modPEG5.east)+(0,-0.17)$) -- ($(modPEG5.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {retentate\_PEG5};
+  \draw[->] ($(modPEG5.east)+(0,0.17)$) -- ($(modPEG5.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {permeate\_PEG5};
+  \draw[->] ($(modPEG20.east)+(0,-0.17)$) -- ($(modPEG20.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {retentate\_PEG20};
+  \draw[->] ($(modPEG20.east)+(0,0.17)$) -- ($(modPEG20.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {permeate\_PEG20};
+  \draw[->] ($(modPEG80.east)+(0,-0.17)$) -- ($(modPEG80.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {retentate\_PEG80};
+  \draw[->] ($(modPEG80.east)+(0,0.17)$) -- ($(modPEG80.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {permeate\_PEG80};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{LabStak M20 ultrafiltration of PEG 20 000 + NaCl (steady bench case)}
+\begin{tutnarrative}
+the steady ultrafiltration bench of the IST laboratory ("Ultrafiltracao de macromoleculas por fluxo tangencial"): one Alfa Laval LabStak M20 stack, a 10 kDa flat-sheet membrane pair of 0.036 m2, PEG 20 000 (retained) with NaCl 1 g/L (passes), recirculation at 5 L/min.
+
+FOUR MODULES, ONE PER SOLUTION of the protocol: distilled water (Test A), and PEG 5, 20 and 80 g/L each with 1 g/L NaCl (Tests B1-B3). The tank is recirculated in total, the permeate going back to it, so the module sees the TANK composition at every pass (the per-pass recovery is far below 1 \%: 50 L/(m2 h) on 0.036 m2 is 0.03 L/min against 5 L/min).
+
+THE PRESSURE SWEEP. The protocol sets TMP = 2, 4 and 6 bar by the retentate valve with the permeate at atmospheric pressure. Here the feed is at 1.01325 + 6 bar absolute and the sweep (system/outerDict) moves the PERMEATE-side pressure of the four modules together to atmospheric plus 0, 2 and 4 bar: the module's driving pressure is feed minus permeate, so TMP = 6, 4, 2 bar exactly, with no pressure drop along the channel (`dP\_feed\_total 0`, declared: the channel drop is not measured by the sources). The 12 points of the protocol are the 4 modules x 3 pressures.
+
+THE LAW (`transport gelPolarisation`, see membrane19): J = A\_w TMP until the wall reaches c\_g, then J = k ln(c\_g/C) whatever the pressure.
+
+WHAT IS DECLARED, where it comes from (README for the arithmetic): A\_w = 25.0 L/(m2 h bar): through-origin slope of one group's pure-water points (assets/UF10\_labstak.dat); k\_film = 12.2 L/(m2 h) and c\_gel = 300 g/L: the values of the professor's solution report, adopted because the two student groups' own fits disagree with each other beyond their scatter (the fits are in the README, from the tables in constant/experimental/); sieving of PEG 20 000 = 0 (retained: the protocol's R\_PEG = 1 assumption) and of NaCl = 0.99 (passes; the unit requires S below 1; the students' observed R\_s spans +6 \% to -22 \%, mean near zero); the area 0.036 m2 is the pair of membranes of the protocol and of report A and B; the number of discs and the 30 parallel channels per disc of the M20 (owner's answer, C702) would enter the channel velocity through the mass-transfer correlation of Morao et al. (2008), which this case does not use: k\_film is DECLARED, not predicted.
+
+\end{tutnarrative}
+\tutreadme{The steady bench case of the virtual ultrafiltration laboratory: one Alfa Laval LabStak M20 stack with a pair of 10 kDa flat sheets (0.036 m2), PEG 20 000 (retained) with NaCl 1 g/L (passes), recirculation 5 L/min, the tank recycled in total. Four modules stand for the four solutions of the protocol (distilled water and PEG 5, 20 and 80 g/L); system/outerDict sweeps the driving pressure TMP = 6, 4, 2 bar (the permeate-side pressure moves, the feed is fixed), so the 12 points of the protocol are 4 modules x 3 pressures.}
+\tutreadme{Run: choupoSolve tutorials/steady/membranes/membrane29\_labstak\_m20\_peg\_nacl.}
+\tutreadme{Two student groups' bench tables, transcribed as printed, no names, with the inconsistencies written in each file's header (nothing corrected or smoothed):}
+\tutreadme{Neither group used the protocol's concentrations (5/20/80 g/L): A used 5/20/40, B used 5/40/80; neither used the protocol's 2/4/6 bar. Their own gel fits (L/(m2 h) against ln C, plateau points = the highest pressure):}
+\tutreadme{k\_film = 12.2 L/(m2 h) and c\_gel = 300 g/L, the solution report's values. Each group's fit reproduces its own three points to better than 1 L/(m2 h) of 30-60, yet the two disagree with each other (k 17.5 against 14.1, c\_g 249 against 396: a factor 1.6 in c\_g, far beyond either scatter), and group B's own 3 and 5 bar fits disagree (k 10.5 against 14.1), because B's solutions are not on a plateau at 5 bar (the 5 g/L flux still rises 28 \% from 3 to 5 bar). With three points and two parameters nothing separates the groups. The solution values lie between them and are the professor's own reference. The case therefore predicts 49.95, 33.04 and 16.13 L/(m2 h) at 5/20/80 g/L, against the students' 61.8 (B, 5 g/L at 5 bar) and 68.1 (A): the model is the shape, the number is a declared teaching value, said on the page.}
+\tutreadme{A\_w = 25.0 L/(m2 h bar): the through-origin slope of group B's pure-water points (34.7, 81.8, 119.0 at 1, 3, 5 bar); their own free-intercept line is 21.077 TMP + 15.288. Group A printed no pure-water table. Which membrane and which water permeability the laboratory means is open (owner, C702).}
+\begin{tutgolden}
+\goldrow{stream}{feedPEG20}{F}{0.004536537075}
+\goldrow{stream}{feedPEG20}{T}{298.15}
+\goldrow{stream}{feedPEG5}{F}{0.00459414124167}
+\goldrow{stream}{feedPEG5}{T}{298.15}
+\goldrow{stream}{feedPEG80}{F}{0.00430620374167}
+\goldrow{stream}{feedPEG80}{T}{298.15}
+\goldrow{stream}{feedWater}{F}{0.00461188888889}
+\goldrow{stream}{feedWater}{T}{298.15}
+\goldrow{stream}{permeate\_PEG20}{F}{1.83424699139e-05}
+\goldrow{stream}{permeate\_PEG20}{T}{298.15}
+\goldrow{stream}{permeate\_PEG5}{F}{2.76631319427e-05}
+\goldrow{stream}{permeate\_PEG5}{T}{298.15}
+\goldrow{stream}{permeate\_PEG80}{F}{9.04236702327e-06}
+\goldrow{stream}{permeate\_PEG80}{T}{298.15}
 \goldmore{55}
 \end{tutgolden}
 

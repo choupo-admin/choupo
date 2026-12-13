@@ -34,24 +34,24 @@
   exits 0 and the full MESH converges; the other scalars are the base state's;
   D = 50 kmol/h and the 1.35 m shell are fixed):
 
-    refluxRatio   1.0 .. 5      example runs, x_D 0.900 to 0.995, flood approach 0.47 to 1.37.
+    refluxRatio   1.0 .. 5      x_D rises with R; the flood approach passes 1.
                                 The trays weep at R = 1.0 (7 of 14) and the
                                 downcomers flood from R = 4 (3 of 14, then all
                                 14 at R = 5): the rating, not the stage model,
                                 draws the limit of the column.
-    feedStage     2 .. 14       example runs, x_D 0.896 (stage 2) to 0.978 (stage 8) to 0.845
-                                (stage 14); no tray weeps or floods.
-    nStages       6 .. 30       feed on N/2 (rounded down), example runs, x_D 0.868 to 0.9995;
-                                flood approach 0.69 .. 0.71, no weeping.
+    feedStage     2 .. 14       x_D is best with the feed near the middle and
+                                falls towards either end; no tray weeps or floods.
+    nStages       6 .. 30       feed on N/2 (rounded down): x_D rises with N;
+                                the flood approach barely moves, no weeping.
     P             0.5 .. 5 bar  with the feed's P moved with it.  The feed
                                 temperature is a number of the file and does NOT
-                                follow: its quality q is, in the example runs, 1.005 at 1 atm, 1.11 at
-                                2 bar, 1.30 at 5 bar, and -0.05 (a vapour) at
-                                0.5 bar.  A page that moves P moves the feed T to
+                                follow: its quality q moves with P (above 1, a
+                                subcooled liquid, above 1 atm; below 0, a vapour,
+                                at 0.5 bar).  A page that moves P moves the feed T to
                                 T_bubble(P) - 1 K, or says q moved.  Weeping
                                 trays: 6 of 14 at 0.5 bar, none at 1 to 2 bar, 8 at
-                                3 bar, 14 at 5 bar; flood approach 0.82 at 0.5 bar,
-                                0.53 at 5 bar.
+                                3 bar, 14 at 5 bar; the flood approach falls as P
+                                rises (the vapour is denser).
 
   Honesty limits (the figure prints them too).  A drawn tray is an equilibrium
   stage; the rating runs AFTER the solution and its pressure drop is not fed
