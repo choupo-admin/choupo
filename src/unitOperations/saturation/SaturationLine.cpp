@@ -787,7 +787,7 @@ Line trace(const ThermoPackage& thermo, const sVector& z, const Options& opts)
         auto mP = maxima(sys, L.points, iP);
         auto mT = maxima(sys, L.points, iT);
         for (const auto& e : mP) if (!L.maxP || e.second.P > L.maxP->P) L.maxP = e.second;
-        for (const auto& e : mT) if (!L.maxT || e.second.T > L.maxT->T) L.maxT = e.second;
+        for (const auto& e : mT) if (!L.cricondentherm || e.second.T > L.cricondentherm->T) L.cricondentherm = e.second;
         std::vector<std::pair<std::size_t, Point>> all(mP);
         all.insert(all.end(), mT.begin(), mT.end());
         const std::vector<Point> base = L.points;
@@ -868,7 +868,7 @@ Answer locate(const ThermoPackage& thermo, const Line& line, Target target, scal
         const std::string asked = isP ? fixed(value / 1.0e5, 3) + " bar" : fixed(value, 3) + " K";
         std::ostringstream o;
         o << "no saturation point at " << asked << ": ";
-        const std::optional<Point>& top = isP ? line.maxP : line.maxT;
+        const std::optional<Point>& top = isP ? line.maxP : line.cricondentherm;
         scalar lowest = kInf;
         for (const auto& p : pts) lowest = std::min(lowest, isP ? p.P : p.T);
         if (top && value > (isP ? top->P : top->T))

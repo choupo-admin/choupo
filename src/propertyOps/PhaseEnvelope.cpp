@@ -194,7 +194,7 @@ bool PhaseEnvelope::traceByContinuation(const DictPtr& dict,
     hasBub_ = nb > 0; hasDew_ = nd > 0;
     const bool showCritical = line.critical && line.critical->P >= Pedge;
     const bool showMaxP = line.maxP && line.maxP->P >= Pedge;
-    const bool showMaxT = line.maxT && line.maxT->P >= Pedge;
+    const bool showMaxT = line.cricondentherm && line.cricondentherm->P >= Pedge;
     hasCritical_ = showCritical; hasMaxP_ = showMaxP; hasMaxT_ = showMaxT;
     traced_ = true;
     closed_ = line.closed && showCritical;
@@ -224,7 +224,7 @@ bool PhaseEnvelope::traceByContinuation(const DictPtr& dict,
         }
         if (showCritical) tab.rows.push_back({ line.critical->T, line.critical->P / 1.0e5, 2.0 });
         if (showMaxP)     tab.rows.push_back({ line.maxP->T, line.maxP->P / 1.0e5, 3.0 });
-        if (showMaxT)     tab.rows.push_back({ line.maxT->T, line.maxT->P / 1.0e5, 4.0 });
+        if (showMaxT)     tab.rows.push_back({ line.cricondentherm->T, line.cricondentherm->P / 1.0e5, 4.0 });
         tables_.clear();
         tables_.push_back(std::move(tab));
     }
@@ -247,7 +247,7 @@ bool PhaseEnvelope::traceByContinuation(const DictPtr& dict,
                 csv << line.critical->P << ',' << line.critical->T << ",critical\n";
         }
         if (showMaxP) csv << line.maxP->P << ',' << line.maxP->T << ",cricondenbar\n";
-        if (showMaxT) csv << line.maxT->P << ',' << line.maxT->T << ",cricondentherm\n";
+        if (showMaxT) csv << line.cricondentherm->P << ',' << line.cricondentherm->T << ",cricondentherm\n";
     }
 
     // ---- the console ------------------------------------------------------
@@ -305,14 +305,14 @@ bool PhaseEnvelope::traceByContinuation(const DictPtr& dict,
     }
     if (showMaxT)
     {
-        std::cout << "\n      CRICONDENTHERM: " << fmt(line.maxT->T, 3)
-                  << " K at " << fmt(line.maxT->P / 1.0e5, 3) << " bar, the"
+        std::cout << "\n      CRICONDENTHERM: " << fmt(line.cricondentherm->T, 3)
+                  << " K at " << fmt(line.cricondentherm->P / 1.0e5, 3) << " bar, the"
                      " highest temperature at which this feed can hold any"
                      " liquid\n      (solved on the line: d ln T / dS = 0)."
                      "  Between it and the critical temperature a gas CONDENSES"
                      " on being\n      depressurised (the retrograde region).\n";
-        diag_["cricondentherm_K"]     = line.maxT->T;
-        diag_["cricondentherm_P_bar"] = line.maxT->P / 1.0e5;
+        diag_["cricondentherm_K"]     = line.cricondentherm->T;
+        diag_["cricondentherm_P_bar"] = line.cricondentherm->P / 1.0e5;
     }
 
     // ---- the two requested pressures --------------------------------------
