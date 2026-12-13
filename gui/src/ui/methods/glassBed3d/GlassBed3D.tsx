@@ -8,6 +8,7 @@
  */
 import { useMemo, useRef, useState, type ReactNode } from "react";
 import { Button, Paper, Text } from "@mantine/core";
+import { useViewportSize } from "@mantine/hooks";
 import type { GlassBedRun } from "../../../case/glassBed.js";
 import type { GlassLabHandle } from "../../glassLab/mountGlassLab.js";
 import { GlassLabView } from "../../glassLab/GlassLabView.js";
@@ -15,7 +16,7 @@ import type { ViewMode } from "../../glassLab/modes.js";
 import { TIERS, type TierName } from "../../glassLab/quality.js";
 import { BED_LIGHT, bedCamera, bedRoom, makeBuildBed } from "./buildBed.js";
 import {
-  BANNER, NOT_YET_NOTE, REAL_GLASS_NOTE, bedDrawing, instrumentTexts, packingNotes, stateFromRun, type BedState,
+  BANNER, DP_NOTE, NARROW_PX, NOT_YET_NOTE, REAL_GLASS_NOTE, bedDrawing, instrumentTexts, packingNotes, stateFromRun, type BedState,
 } from "./sceneParams.js";
 
 export interface GlassBed3DProps {
@@ -50,19 +51,24 @@ export default function GlassBed3D(p: GlassBed3DProps) {
   const camera = useMemo(() => bedCamera("whole"), []);
   const state = useMemo(() => stateFromRun(p.run, p.cursor_s), [p.run, p.cursor_s]);
   const drawing = bedDrawing(p.run.packing, TIERS[p.tier ?? "high"].packingInstances);
+  const { width } = useViewportSize();
+  const narrow = width > 0 && width < NARROW_PX;
+  const dp = instrumentTexts(state).dP;
   const go = (v: "whole" | "bed") => { const c = bedCamera(v); handle.current?.flyTo({ position: c.position, target: c.target }); };
   const legend = (
-    <Paper p="xs" withBorder shadow="xs" style={{ maxWidth: 260 }}>
+    <Paper p="xs" withBorder shadow="xs" style={{ maxWidth: narrow ? undefined : 260 }} data-testid="bed-card">
+      <Text size="xs" fw={600}>Differential pressure {dp}</Text>
+      <Text size="xs" c="dimmed">{DP_NOTE}</Text>
       {packingNotes(p.run.packing, drawing).map((n) => <Text size="xs" key={n}>{n}</Text>)}
       <Text size="xs" c="dimmed">Grey in the picture: the colour of the adsorbent, the arrangement of the particles, the float of the rotameter.</Text>
     </Paper>
   );
-  return (
+  const view = (
     <GlassLabView
       build={build} state={state} room={room} camera={camera} light={BED_LIGHT}
       fallback={p.fallback ?? <InstrumentTable run={p.run} cursor_s={p.cursor_s} />}
       height={p.height ?? 560} mode="real" tier={p.tier} frozenTime={p.frozenTime}
-      legend={legend} handleRef={handle}
+      legend={narrow ? undefined : legend} handleRef={handle}
       toolbarExtra={<>
         <Button size="compact-xs" variant="default" onClick={() => go("whole")}>Whole apparatus</Button>
         <Button size="compact-xs" variant="default" onClick={() => go("bed")}>The bed</Button>
@@ -76,4 +82,5 @@ export default function GlassBed3D(p: GlassBed3DProps) {
       </>}
     />
   );
+  return narrow ? <div>{view}<div style={{ marginTop: 6 }}>{legend}</div></div> : view;
 }

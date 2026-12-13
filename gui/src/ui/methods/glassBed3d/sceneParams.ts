@@ -32,6 +32,10 @@ export const BED = {
 /** Superficial velocity of the case (flowsheetDict `u 0.05 m/s`): a case input shown on the
  *  rotameter, held equal to the dictionary by tests/glassBedTool.test.ts. */
 export const FEED_U_M_S = 0.05;
+/** Cross-section of the case (flowsheetDict `area 0.0019635 m2` = pi 0.025^2, the drawn 50 mm bore). */
+export const FEED_AREA_M2 = 0.0019635;
+/** Page arithmetic on two case inputs: the volumetric feed, L/min, u x area. */
+export const feedFlow_Lmin = (u: number): number => u * FEED_AREA_M2 * 60000;
 /** The knob's maximum (design section 4): the float's full scale.  ILLUSTRATIVE scale. */
 export const FEED_U_MAX_M_S = 0.15;
 
@@ -68,7 +72,7 @@ export function instrumentTexts(s: BedState): InstrumentTexts {
     pIn: `${(s.pIn_Pa / 1000).toFixed(3)} kPa`,
     pOut: `${(s.pOut_Pa / 1000).toFixed(3)} kPa`,
     analyser: `${(100 * s.yOut).toFixed(2)} % CO2`,
-    rotameter: `u ${s.u.toFixed(3)} m/s`,
+    rotameter: `u ${s.u.toFixed(3)} m/s  ${feedFlow_Lmin(s.u).toFixed(2)} L/min`,
     time: `t ${s.t_s.toFixed(0)} s`,
   };
 }
@@ -116,4 +120,6 @@ export function packingColour(p: PackingPreset): number {
 
 export const BANNER = "The engine integrated this bed in time.  The picture replays its 120 instants and interpolates between two of them.";
 export const REAL_GLASS_NOTE = "This adsorbent does not change colour as it loads.  What you see moving is the instruments.";
+/** Narrow viewport: the card goes below the canvas under this width, px. */
+export const NARROW_PX = 600;
 export const NOT_YET_NOTE = "Augmented and schematic views of the bed arrive with the next slice; this picture is the real glass in every mode.";

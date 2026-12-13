@@ -30,6 +30,7 @@ import {
   GLASS_BED_WITNESS, PACKINGS, packingById, packingOverrides, readGlassBed,
   type GlassBedRun, type PackingId,
 } from "../../case/glassBed.js";
+import { FEED_U_M_S, feedFlow_Lmin } from "./glassBed3d/sceneParams.js";
 import GlassBed3D from "./glassBed3d/GlassBed3D.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { OriginMark } from "./origin.js";
@@ -61,9 +62,10 @@ export function GlassBedReadings({ run, busy }: { run: GlassBedRun; busy: boolea
         {row("Pressure at the outlet", `${f(r.pOut_Pa / 1000, 3)} kPa`)}
       </Table.Tbody></Table>
       <Group gap={8}><Text size="sm" fw={600}>From the page, on those two times</Text>
-        <OriginMark of={["page"]} arithmetic="t_5 / t_st, and L (1 - t_5 / t_st)" /></Group>
+        <OriginMark of={["page"]} arithmetic="t_5 / t_st, L (1 - t_5 / t_st), and u x area for the feed" /></Group>
       <Table withTableBorder={false} verticalSpacing={2} fz="sm"><Table.Tbody>
         {row("Capacity used at breakthrough", `${f(100 * r.capacityUsed, 1)} %`)}
+        {row("Feed flow, u x area (case inputs)", `${f(feedFlow_Lmin(FEED_U_M_S), 2)} L/min`)}
         {row("Length of unused bed", `${f(1000 * r.lub_m, 0)} mm`)}
       </Table.Tbody></Table>
       <Group gap={8}><Text size="sm" fw={600}>Assumed, as the case declares</Text>

@@ -2,7 +2,7 @@
   batch31_glass_bed_packings  --  one glass column, seven packings
 
   The 50 mm glass column of the lesson `glass adsorber` (C705): 0.50 m of
-  packed bed, 15 % CO2 in N2 at 298 K and 1 bar, u = 0.05 m/s (5.9 L/min),
+  packed bed, 15 % CO2 in N2 at 298 K and 1 bar, u = 0.05 m/s (volumetric feed = u x area),
   gas in downflow.  The case as it stands is the REFERENCE packing, 13X beads
   of 2 mm.  The other six packings are DICTIONARY OVERRIDES of this one case
   (the page, gui/src/case/glassBed.ts, writes them; nothing is copied):
@@ -42,7 +42,7 @@ units
             adsorbent   zeolite13X_beads;   // case-local identity (dParticle, sphericity)
             flowModel   ergun;
             L           0.5   m;       // bed length
-            area        0.01  m2;      // cross-section ~ 50 mm bore (A = 0.01 m2, as batch13)
+            area        0.0019635 m2;  // pi (0.025 m)^2: the 50 mm bore of the drawn column
             eps         0.4;           // interparticle void fraction
             u           0.05  m/s;     // superficial at the feed state
             T           298   K;       // isothermal DECLARED

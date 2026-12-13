@@ -123,10 +123,10 @@ function buildBed(kit: Kit, run: GlassBedRun, cursor_s?: number): KitScene<BedSt
     m.rotation.z = Math.atan2(b[1] - a[1], b[0] - a[0]) - Math.PI / 2;
     kit.see(m, 12);
   };
-  const XR = 0.36, yRotLo = 0.5, yRotHi = 0.82;
+  const XR = 0.42, yRotLo = 0.5, yRotHi = 0.82;
   pipe([0, Y_GLASS1], [0, Y_GLASS1 + 0.07]); pipe([0, Y_GLASS1 + 0.07], [XR, Y_GLASS1 + 0.07]); pipe([XR, Y_GLASS1 + 0.07], [XR, yRotHi]);
   pipe([XR, yRotLo], [XR, 0.38]);
-  pipe([0, Y_GLASS0], [0, 0.18]); pipe([0, 0.18], [0.2, 0.18], 0.006);
+  pipe([0, Y_GLASS0], [0, 0.18]); pipe([0, 0.18], [0.25, 0.18], 0.006);
   const rot = new T3.Mesh(keep(new T3.CylinderGeometry(0.014, 0.008, yRotHi - yRotLo, 32, 1, true)), tubeMat);
   rot.position.set(XR, (yRotLo + yRotHi) / 2, 0); kit.see(rot, 12); kit.pickable(rot, "rotameter");
   const float = add(new T3.Mesh(keep(new T3.SphereGeometry(0.0058, 20, 14)), M.steel())) as T.Mesh;
@@ -159,14 +159,14 @@ function buildBed(kit: Kit, run: GlassBedRun, cursor_s?: number): KitScene<BedSt
     if (note) { g.fillStyle = dim; fit(g, note(), H * 0.11, W * 0.92, "500", "system-ui, sans-serif"); g.textBaseline = "bottom"; g.fillText(note(), W * 0.04, H * 0.97); }
   };
   const tx = () => instrumentTexts(cur!);
-  const dDP = display(0.15, 0.07, 0.2, 0.84, lcd("DIFFERENTIAL PRESSURE", () => tx().dP, () => tx().dPNote));
-  const dIn = display(0.07, 0.035, 0.145, 0.76, lcd("P IN", () => tx().pIn));
-  const dOut = display(0.07, 0.035, 0.235, 0.76, lcd("P OUT", () => tx().pOut));
-  const dAn = display(0.15, 0.06, 0.2, 0.22, lcd("CO2 ANALYSER, OUTLET", () => tx().analyser));
-  const dRot = display(0.1, 0.035, XR, 0.46, lcd("FEED", () => tx().rotameter));
+  const dDP = display(0.15, 0.07, 0.25, 0.84, lcd("DIFFERENTIAL PRESSURE", () => tx().dP));
+  const dIn = display(0.07, 0.035, 0.19, 0.76, lcd("P IN", () => tx().pIn));
+  const dOut = display(0.07, 0.035, 0.28, 0.76, lcd("P OUT", () => tx().pOut));
+  const dAn = display(0.15, 0.06, 0.25, 0.22, lcd("CO2 ANALYSER, OUTLET", () => tx().analyser));
+  const dRot = display(0.14, 0.04, XR, 0.46, lcd("FEED", () => tx().rotameter));
   const curve = recorderCurve(run, cursor_s), marks = recorderMarks(run);
   const tEnd = run.instants[run.instants.length - 1]!.t_s;
-  const dRec = display(0.2, 0.12, 0.2, 0.1, (g, W, H) => {
+  const dRec = display(0.2, 0.12, 0.25, 0.1, (g, W, H) => {
     g.fillStyle = bg; g.fillRect(0, 0, W, H);
     const x0 = W * 0.08, x1 = W * 0.96, y0 = H * 0.86, y1 = H * 0.14;
     g.strokeStyle = dim; g.lineWidth = 2; g.strokeRect(x0, y1, x1 - x0, y0 - y1);

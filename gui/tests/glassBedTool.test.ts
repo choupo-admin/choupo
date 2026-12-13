@@ -22,7 +22,7 @@ import { MATERIAL_REGISTRY } from "../src/ui/glassLab/materials.js";
 import { TIERS } from "../src/ui/glassLab/quality.js";
 import { chooseView, probeWebGL2 } from "../src/ui/glassLab/webglProbe.js";
 import {
-  BED, DP_NOTE, FEED_U_M_S, bedDrawing, floatPosition, instrumentTexts, recorderCurve, stateFromRun,
+  BED, DP_NOTE, FEED_AREA_M2, FEED_U_M_S, feedFlow_Lmin, bedDrawing, floatPosition, instrumentTexts, recorderCurve, stateFromRun,
 } from "../src/ui/methods/glassBed3d/sceneParams.js";
 import { InstrumentTable } from "../src/ui/methods/glassBed3d/GlassBed3D.js";
 import { OriginWordsProvider } from "../src/ui/methods/origin.js";
@@ -125,6 +125,9 @@ describe("the instruments read the model, one home", () => {
   it("the rotameter's velocity is the case's, and its float is clamped to the scale", () => {
     const dict = readFileSync(new URL("system/flowsheetDict", CASE), "utf-8");
     expect(Number(/\bu\s+([0-9.]+)\s+m\/s;/.exec(dict)![1])).toBe(FEED_U_M_S);
+    expect(Number(/\barea\s+([0-9.]+)\s+m2;/.exec(dict)![1])).toBe(FEED_AREA_M2);
+    expect(feedFlow_Lmin(FEED_U_M_S)).toBeCloseTo(5.89, 2);
+    expect(instrumentTexts(stateFromRun(runOf("beads13X_4mm").run)).rotameter).toContain("5.89 L/min");
     expect(Number(/\bL\s+([0-9.]+)\s+m;/.exec(dict)![1])).toBe(BED.L);
     expect(BED.L).toBe(GLASS_BED_LENGTH_M);
     expect(floatPosition(-1)).toBe(0);
