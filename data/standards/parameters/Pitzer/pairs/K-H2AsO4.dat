@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Pitzer binary ion-interaction parameters --- K / H2AsO4 in aqueous
+  solution (KH2AsO4).
+  Role: the beta0 / beta1 / Cphi set (alpha1 2.0) of the Pitzer virial
+  expansion -- the cation-anion second and third virial coefficients behind
+  the mean activity and osmotic coefficients of the K-H2AsO4 pair, consumed by
+  the pitzer (single-salt VLE) and pitzerHMW (multi-ion speciation) activity
+  engines.
+  Source: Kim & Frederick, J. Chem. Eng. Data 33 (1988) 177-184, Table I (1-1),
+  p. 178-179 (row KH2AsO4): fit of the Pitzer equations to the evaluated
+  osmotic coefficients of the single salt (source reference no. 12 of that table).
+  Validity: 25 C only, molality up to 1.300 mol/kg (the paper's maximum m);
+  sigma of the osmotic-coefficient fit 0.00027 (the paper's SD column).
+\*-----------------------------------------------------------------------------*/
+recordType electrolytePairParameters;
+schemaVersion 1;
+
+model pitzer;
+
+pair { cation K; anion H2AsO4; }
+
+parameters
+{
+    beta0 -0.12614;
+    beta1 0.25457;
+    beta2 0.0;
+    Cphi 0.04002;
+    alpha1 2.0;
+    alpha2 12.0;
+}
+
+source "Kim & Frederick, J. Chem. Eng. Data 33 (1988) 177, Table I";

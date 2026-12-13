@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Pitzer binary ion-interaction parameters --- CoII / SO4 in aqueous
+  solution (CoSO4).
+  Role: the beta0 / beta1 / beta2 / Cphi set (alpha1 1.4) of the Pitzer virial
+  expansion -- the cation-anion second and third virial coefficients behind
+  the mean activity and osmotic coefficients of the CoII-SO4 pair, consumed by
+  the pitzer (single-salt VLE) and pitzerHMW (multi-ion speciation) activity
+  engines.
+  Source: Kim & Frederick, J. Chem. Eng. Data 33 (1988) 177-184, Table VI (2-2),
+  p. 182 (row CoSO4): fit of the Pitzer equations to the evaluated
+  osmotic coefficients of the single salt (source reference no. 23 of that table).
+  Validity: 25 C only, molality up to 0.100 mol/kg (the paper's maximum m);
+  sigma of the osmotic-coefficient fit 0.00248 (the paper's SD column).
+  Cphi is not printed in the source (the authors omit it where the data
+  stop below about 1 mol/kg or it is negligible); it is entered as 0.0.
+  The 2-2 form (beta2 with alpha1 1.4, alpha2 12) is the source's own; ion pairing
+  of the sulfate is absorbed in the coefficients (complete dissociation assumed).
+\*-----------------------------------------------------------------------------*/
+recordType electrolytePairParameters;
+schemaVersion 1;
+
+model pitzer;
+
+pair { cation CoII; anion SO4; }
+
+parameters
+{
+    beta0 0.20000;
+    beta1 2.9709;
+    beta2 -28.752;
+    Cphi 0.0;
+    alpha1 1.4;
+    alpha2 12.0;
+}
+
+source "Kim & Frederick, J. Chem. Eng. Data 33 (1988) 177, Table VI";
