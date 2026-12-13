@@ -3010,6 +3010,49 @@ to numerical noise. BEFORE the fix the HMW held its virials at 25 C and this cas
 \end{tutgolden}
 
 \clearpage
+\tutentry{pitzer\_lphi\_silvester1978}{tutorials/props/electrolyte/pitzer\_lphi\_silvester1978}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{lphi\_licl}\\[-1pt]{\tiny pitzerActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{lphi\_hcl}\\[-1pt]{\tiny pitzerActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{lphi\_nano3}\\[-1pt]{\tiny pitzerActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{lphi\_kno3}\\[-1pt]{\tiny pitzerActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{lphi\_mgcl2}\\[-1pt]{\tiny pitzerActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{lphi\_li2so4}\\[-1pt]{\tiny pitzerActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-2.6) {\textbf{lphi\_na2so4}\\[-1pt]{\tiny pitzerActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-2.6) {\textbf{lphi\_mgso4}\\[-1pt]{\tiny pitzerActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-2.6) {\textbf{snipes\_kcl40}\\[-1pt]{\tiny pitzerActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-3.9) {\textbf{snipes\_kcl60}\\[-1pt]{\tiny pitzerActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-3.9) {\textbf{snipes\_mgcl240}\\[-1pt]{\tiny pitzerActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-3.9) {\textbf{snipes\_na2so440}\\[-1pt]{\tiny pitzerActivity}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Pitzer L\_phi: the temperature slopes of the brine pairs against Silvester \& Pitzer 1978 eq. 9, and KCl / MgCl2 / Na2SO4 at 40 C against Snipes, Manly \& Ensor 1975}
+\begin{tutnarrative}
+the temperature slopes of the Pitzer brine pairs.
+
+The pairs Li-Cl, H-Cl, Na-NO3, K-NO3, Mg-Cl, Li-SO4, Na-SO4 and Mg-SO4 carry dbeta0/dT, dbeta1/dT, (dbeta2/dT) and dCphi/dT from the calorimetry of Silvester \& Pitzer 1978 (Tables I-III; Table II DIVIDED by 4/3 and 2\textasciicircum{}(5/2)/3). Part 1 (lphi\_$\ast$): the engine's L\_phi at 25 C against the paper's own eq. (9) evaluated with the paper's own numbers -- an identity to the difference between the engine's A\_phi(T) derivative and the paper's A\_H/RT = 1.1773; a wrong 4/3 or a lost sign shows at once. Part 2 (snipes\_$\ast$): KCl, MgCl2 and Na2SO4 at 40 C (KCl also 60 C) against the heats of dilution MEASURED by Snipes, Manly \& Ensor 1975, a source the slopes never saw; the slopes are valid 278-318 K, so 40 C is inside, and KCl at 60 C is a declared extrapolation (reported, not banded tightly).
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{diag}{lphi\_licl}{Lphi\_AAD\_abs\_Jmol}{5.07726997045}
+\goldrow{diag}{lphi\_licl}{Lphi\_AAD\_rel\_pct}{0.451412695479}
+\goldrow{diag}{lphi\_licl}{Lphi\_nMeas}{6}
+\goldrow{diag}{lphi\_licl}{aw\_1m}{0.963671043357}
+\goldrow{diag}{lphi\_licl}{gamma\_pm\_1m}{0.789674394406}
+\goldrow{diag}{lphi\_licl}{gamma\_pm\_3m}{1.1931779758}
+\goldrow{diag}{lphi\_licl}{phi\_1m}{1.02706866329}
+\goldrow{diag}{lphi\_hcl}{Lphi\_AAD\_abs\_Jmol}{5.07639432743}
+\goldrow{diag}{lphi\_hcl}{Lphi\_AAD\_rel\_pct}{0.382809580183}
+\goldrow{diag}{lphi\_hcl}{Lphi\_nMeas}{6}
+\goldrow{diag}{lphi\_hcl}{aw\_1m}{0.963215158325}
+\goldrow{diag}{lphi\_hcl}{gamma\_pm\_1m}{0.811475491836}
+\goldrow{diag}{lphi\_hcl}{gamma\_pm\_3m}{1.31806787978}
+\goldrow{diag}{lphi\_hcl}{phi\_1m}{1.04020169546}
+\goldmore{71}
+\end{tutgolden}
+
+\clearpage
 \tutentry{pitzer\_nacl\_sp77\_hot}{tutorials/props/electrolyte/pitzer\_nacl\_sp77\_hot}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

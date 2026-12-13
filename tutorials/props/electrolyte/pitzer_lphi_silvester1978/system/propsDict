@@ -1,0 +1,150 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  pitzer_lphi_silvester1978 --- the temperature slopes of the Pitzer brine pairs.
+
+  The pairs Li-Cl, H-Cl, Na-NO3, K-NO3, Mg-Cl, Li-SO4, Na-SO4 and Mg-SO4
+  carry dbeta0/dT, dbeta1/dT, (dbeta2/dT) and dCphi/dT from the calorimetry
+  of Silvester & Pitzer 1978 (Tables I-III; Table II DIVIDED by 4/3 and
+  2^(5/2)/3).  Part 1 (lphi_*): the engine's L_phi at 25 C against the
+  paper's own eq. (9) evaluated with the paper's own numbers -- an identity
+  to the difference between the engine's A_phi(T) derivative and the paper's
+  A_H/RT = 1.1773; a wrong 4/3 or a lost sign shows at once.  Part 2
+  (snipes_*): KCl, MgCl2 and Na2SO4 at 40 C (KCl also 60 C) against the
+  heats of dilution MEASURED by Snipes, Manly & Ensor 1975, a source the
+  slopes never saw; the slopes are valid 278-318 K, so 40 C is inside, and
+  KCl at 60 C is a declared extrapolation (reported, not banded tightly).
+\*---------------------------------------------------------------------------*/
+operations
+(
+    {
+        // IDENTITY: the engine's L_phi against the paper's eq. (9) with the paper's own numbers (25 C).
+        name      lphi_licl;
+        type      pitzerActivity;
+        cation    Li;   anion Cl;
+        source    "Silvester & Pitzer, J. Solution Chem. 7 (1978) 327, Tables I-III; pair Li-Cl";
+        molality  { from 0.1; to 2.0; n 20; }
+        validation { dataset "constant/experiments/silvester1978_eq9_phiL.dat"; series licl; }
+        output    { file lphi_licl.csv; }
+    }
+    {
+        // IDENTITY: the engine's L_phi against the paper's eq. (9) with the paper's own numbers (25 C).
+        name      lphi_hcl;
+        type      pitzerActivity;
+        cation    H;   anion Cl;
+        source    "Silvester & Pitzer, J. Solution Chem. 7 (1978) 327, Tables I-III; pair H-Cl";
+        molality  { from 0.1; to 2.0; n 20; }
+        validation { dataset "constant/experiments/silvester1978_eq9_phiL.dat"; series hcl; }
+        output    { file lphi_hcl.csv; }
+    }
+    {
+        // IDENTITY: the engine's L_phi against the paper's eq. (9) with the paper's own numbers (25 C).
+        name      lphi_nano3;
+        type      pitzerActivity;
+        cation    Na;   anion NO3;
+        source    "Silvester & Pitzer, J. Solution Chem. 7 (1978) 327, Tables I-III; pair Na-NO3";
+        molality  { from 0.1; to 2.0; n 20; }
+        validation { dataset "constant/experiments/silvester1978_eq9_phiL.dat"; series nano3; }
+        output    { file lphi_nano3.csv; }
+    }
+    {
+        // IDENTITY: the engine's L_phi against the paper's eq. (9) with the paper's own numbers (25 C).
+        name      lphi_kno3;
+        type      pitzerActivity;
+        cation    K;   anion NO3;
+        source    "Silvester & Pitzer, J. Solution Chem. 7 (1978) 327, Tables I-III; pair K-NO3";
+        molality  { from 0.1; to 2.0; n 20; }
+        validation { dataset "constant/experiments/silvester1978_eq9_phiL.dat"; series kno3; }
+        output    { file lphi_kno3.csv; }
+    }
+    {
+        // IDENTITY: the engine's L_phi against the paper's eq. (9) with the paper's own numbers (25 C).
+        name      lphi_mgcl2;
+        type      pitzerActivity;
+        cation    Mg;   anion Cl;
+        source    "Silvester & Pitzer, J. Solution Chem. 7 (1978) 327, Tables I-III; pair Mg-Cl";
+        molality  { from 0.1; to 2.0; n 20; }
+        validation { dataset "constant/experiments/silvester1978_eq9_phiL.dat"; series mgcl2; }
+        output    { file lphi_mgcl2.csv; }
+    }
+    {
+        // IDENTITY: the engine's L_phi against the paper's eq. (9) with the paper's own numbers (25 C).
+        name      lphi_li2so4;
+        type      pitzerActivity;
+        cation    Li;   anion SO4;
+        source    "Silvester & Pitzer, J. Solution Chem. 7 (1978) 327, Tables I-III; pair Li-SO4";
+        molality  { from 0.1; to 2.0; n 20; }
+        validation { dataset "constant/experiments/silvester1978_eq9_phiL.dat"; series li2so4; }
+        output    { file lphi_li2so4.csv; }
+    }
+    {
+        // IDENTITY: the engine's L_phi against the paper's eq. (9) with the paper's own numbers (25 C).
+        name      lphi_na2so4;
+        type      pitzerActivity;
+        cation    Na;   anion SO4;
+        source    "Silvester & Pitzer, J. Solution Chem. 7 (1978) 327, Tables I-III; pair Na-SO4";
+        molality  { from 0.1; to 2.0; n 20; }
+        validation { dataset "constant/experiments/silvester1978_eq9_phiL.dat"; series na2so4; }
+        output    { file lphi_na2so4.csv; }
+    }
+    {
+        // IDENTITY: the engine's L_phi against the paper's eq. (9) with the paper's own numbers (25 C).
+        name      lphi_mgso4;
+        type      pitzerActivity;
+        cation    Mg;   anion SO4;
+        source    "Silvester & Pitzer, J. Solution Chem. 7 (1978) 327, Tables I-III; pair Mg-SO4";
+        molality  { from 0.1; to 2.0; n 20; }
+        validation { dataset "constant/experiments/silvester1978_eq9_phiL.dat"; series mgso4; }
+        output    { file lphi_mgso4.csv; }
+    }
+    {
+        // ANCHOR: measured Phi_L at 313.15 K (Snipes, Manly & Ensor 1975), a source independent of the slopes.
+        name      snipes_kcl40;
+        type      pitzerActivity;
+        cation    K;   anion Cl;
+        temperature 313.15;
+        source    "Snipes, Manly & Ensor, J. Chem. Eng. Data 20 (1975) 287, Table II";
+        molality  { from 0.05; to 4.5; n 90; }
+        validation { dataset "constant/experiments/snipes1975_phiL.dat"; series kcl40; }
+        output    { file snipes_kcl40.csv; }
+    }
+    {
+        // ANCHOR: measured Phi_L at 333.15 K (Snipes, Manly & Ensor 1975), a source independent of the slopes.
+        name      snipes_kcl60;
+        type      pitzerActivity;
+        cation    K;   anion Cl;
+        temperature 333.15;
+        source    "Snipes, Manly & Ensor, J. Chem. Eng. Data 20 (1975) 287, Table II";
+        molality  { from 0.05; to 4.5; n 90; }
+        validation { dataset "constant/experiments/snipes1975_phiL.dat"; series kcl60; }
+        output    { file snipes_kcl60.csv; }
+    }
+    {
+        // ANCHOR: measured Phi_L at 313.15 K (Snipes, Manly & Ensor 1975), a source independent of the slopes.
+        name      snipes_mgcl240;
+        type      pitzerActivity;
+        cation    Mg;   anion Cl;
+        temperature 313.15;
+        source    "Snipes, Manly & Ensor, J. Chem. Eng. Data 20 (1975) 287, Table II";
+        molality  { from 0.05; to 2.0; n 40; }
+        validation { dataset "constant/experiments/snipes1975_phiL.dat"; series mgcl240; }
+        output    { file snipes_mgcl240.csv; }
+    }
+    {
+        // ANCHOR: measured Phi_L at 313.15 K (Snipes, Manly & Ensor 1975), a source independent of the slopes.
+        name      snipes_na2so440;
+        type      pitzerActivity;
+        cation    Na;   anion SO4;
+        temperature 313.15;
+        source    "Snipes, Manly & Ensor, J. Chem. Eng. Data 20 (1975) 287, Table II";
+        molality  { from 0.05; to 1.1; n 22; }
+        validation { dataset "constant/experiments/snipes1975_phiL.dat"; series na2so440; }
+        output    { file snipes_na2so440.csv; }
+    }
+);

@@ -364,6 +364,8 @@ Full pack: https://github.com/choupo-admin/choupo/blob/main/docs/ai/packs/electr
 
 Outside a Pitzer pair record's temperature window EVERY route prints one advisory: not a measured number.
 
+Ten brine pairs carry Silvester & Pitzer 1978 linear slopes (`dbeta0_dT`, `dbeta1_dT`, `dCphi_dT`; `dbeta2_dT` on Mg-SO4), span 278.15-318.15 K.  No apparent heat capacity: L_phi holds for MgCl2 at 40 C (1.4 %) and misses for KCl (55 %) and Na2SO4 (365 %); stay within a few degrees of 25 C (`pitzer_lphi_silvester1978`).
+
 On `PitzerHMW` sulfate and bicarbonate ion pairs (`CaSO4aq`, ...) are NOT species and `SI_gypsum`, `SI_barite` use the set's constant: `sec:pitzer-set-complexes`.
 
 ### 2. A salt in a flowsheet: the thermo dictionary

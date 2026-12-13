@@ -13,6 +13,7 @@ recordType electrolytePairParameters;
 schemaVersion 1;
 
 model pitzer;
+tCorrelationForm linearSlopes;   // DECLARED: the slopes are the calorimetric ones of Silvester & Pitzer 1978 (see provenance)
 
 pair { cation Mg; anion Cl; }
 
@@ -24,6 +25,24 @@ parameters
     Cphi 0.00651;
     alpha1 2.0;
     alpha2 12.0;
+    dbeta0_dT -0.00019425;
+    dbeta1_dT 0.002775;
+    dCphi_dT -0.000164933;
+    lphiValidityMax 2.0;
 }
 
 source "Appelo, Appl. Geochem. 55 (2015) 62";
+
+provenance
+{
+    origin        literature;
+    source        "25 C values: see the record's source line; temperature slopes: Silvester & Pitzer, J. Solution Chem. 7 (1978) 327-337 (Thermodynamics of Electrolytes X), Table II, p. 333: MgCl2, printed (4/3)dbeta0/dT x1e3 = -0.259, (4/3)dbeta1/dT x1e3 = 3.70, (2^(5/2)/3)dCphi/dT x1e4 = -3.11, DIVIDED here by 4/3, 4/3 and 2^(5/2)/3";
+    method        "slopes transcribed from the paper's table page image (200 dpi); no calculation beyond the stated division";
+    fitBasis      inSample;   // the paper's own calorimetric fit
+    validity
+    {
+        temperature { min 278.15 K; max 318.15 K; }
+        molality    { min 0.0; max 2.0; }   // mol/kg: the paper's max m for the SLOPES
+        note        "the 25 C values hold at 298.15 K; the slopes are the paper's own window of ten to twenty degrees (p. 334: beyond it the second derivative or the heat capacity of the solution matters)";
+    }
+}
