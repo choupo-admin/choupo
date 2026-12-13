@@ -3020,6 +3020,40 @@ Windows stay inside each pair's declared validity (KCl saturates at 4.803 mol/kg
 \end{tutgolden}
 
 \clearpage
+\tutentry{pitzer\_gamma\_kim\_frederick}{tutorials/props/electrolyte/pitzer\_gamma\_kim\_frederick}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{gamma\_naclo3}\\[-1pt]{\tiny pitzerActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{gamma\_naclo4}\\[-1pt]{\tiny pitzerActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{gamma\_liclo4}\\[-1pt]{\tiny pitzerActivity}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Pitzer gamma\_pm/phi of three Kim \& Frederick 1988 pairs (NaClO3, NaClO4, LiClO4) vs Hamer \& Wu 1972 -- fit-consistency}
+\begin{tutnarrative}
+The first use of Kim \& Frederick, J. Chem. Eng. Data 33 (1988) 177-184 (Table I, 1-1 salts at 25 C): THREE of the 92 pair records it added to the catalogue -- Na-ClO3, Na-ClO4, Li-ClO4 -- evaluated for gamma\_pm and the osmotic coefficient against the Hamer \& Wu (1972) evaluated tables, ZERO refitting, windows inside each pair's declared validity (m\_max 3.0, 6.0, 4.5 mol/kg; the points stop at 3.0, 5.0, 4.5).
+
+HONESTY NOTE: Kim \& Frederick fitted these salts to Hamer \& Wu's tables, so an AAD here is a FIT-CONSISTENCY number (read against the paper's own SD of the osmotic-coefficient fit: 0.00032, 0.00101, 0.00157), not an independent validation; the headline says whether the engine reproduces what the paper fitted. The independent test is a salt neither source saw.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{diag}{gamma\_naclo3}{aw\_1m}{0.968765241642}
+\goldrow{diag}{gamma\_naclo3}{gamma\_AAD\_pct}{0.271992209904}
+\goldrow{diag}{gamma\_naclo3}{gamma\_nMeas}{5}
+\goldrow{diag}{gamma\_naclo3}{gamma\_pm\_1m}{0.588140803068}
+\goldrow{diag}{gamma\_naclo3}{gamma\_pm\_3m}{0.512388088924}
+\goldrow{diag}{gamma\_naclo3}{phi\_1m}{0.880737305859}
+\goldrow{diag}{gamma\_naclo3}{phi\_AAD\_pct}{0.0599681355038}
+\goldrow{diag}{gamma\_naclo3}{phi\_nMeas}{5}
+\goldrow{diag}{gamma\_naclo4}{aw\_1m}{0.967646890035}
+\goldrow{diag}{gamma\_naclo4}{gamma\_AAD\_pct}{0.351254884167}
+\goldrow{diag}{gamma\_naclo4}{gamma\_nMeas}{6}
+\goldrow{diag}{gamma\_naclo4}{gamma\_pm\_1m}{0.627605643978}
+\goldrow{diag}{gamma\_naclo4}{gamma\_pm\_3m}{0.608657107561}
+\goldrow{diag}{gamma\_naclo4}{phi\_1m}{0.912796038781}
+\goldmore{10}
+\end{tutgolden}
+
+\clearpage
 \tutentry{pitzer\_hmw\_hot\_agreement}{tutorials/props/electrolyte/pitzer\_hmw\_hot\_agreement}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

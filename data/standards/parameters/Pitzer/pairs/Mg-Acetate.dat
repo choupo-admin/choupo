@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Pitzer binary ion-interaction parameters --- Mg / Acetate in aqueous
+  solution (Mg(Ac)2).
+  Role: the beta0 / beta1 / Cphi set (alpha1 2.0) of the Pitzer virial
+  expansion -- the cation-anion second and third virial coefficients behind
+  the mean activity and osmotic coefficients of the Mg-Acetate pair, consumed by
+  the pitzer (single-salt VLE) and pitzerHMW (multi-ion speciation) activity
+  engines.
+  Source: Kim & Frederick, J. Chem. Eng. Data 33 (1988) 177-184, Table III (2-1),
+  p. 180-181 (row Mg(Ac)2): fit of the Pitzer equations to the evaluated
+  osmotic coefficients of the single salt (source reference no. 22 of that table).
+  Validity: 25 C only, molality up to 4.000 mol/kg (the paper's maximum m);
+  sigma of the osmotic-coefficient fit 0.00370 (the paper's SD column).
+\*-----------------------------------------------------------------------------*/
+recordType electrolytePairParameters;
+schemaVersion 1;
+
+model pitzer;
+
+pair { cation Mg; anion Acetate; }
+
+parameters
+{
+    beta0 0.22930;
+    beta1 2.04167;
+    beta2 0.0;
+    Cphi -0.01460;
+    alpha1 2.0;
+    alpha2 12.0;
+}
+
+source "Kim & Frederick, J. Chem. Eng. Data 33 (1988) 177, Table III";
