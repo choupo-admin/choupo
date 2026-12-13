@@ -155,8 +155,8 @@ export const CASE_HELD_OUT = [
  *  `expected` (a GUI test compares them); combinationWeight is the ratio the
  *  case README names for the one identified combination theta + w psi. */
 export const CASE_FIT = {
-  theta: -0.127139759246, thetaSe: 0.0247303362745, psi: 0.015499241382, psiSe: 0.00372170395756, correlation: -0.999683222663,
+  theta: -0.127098833622, thetaSe: 0.0247209400935, psi: 0.0154925209354, psiSe: 0.00372026552167, correlation: -0.999683165225,
   nFit: 11, nHeldOut: 7, tMin: 293.2, tMax: 300.2,
-  inSampleMaxPct: 0.573291064936, heldOutMaxPct: 2.90293829011, heldOutAadPct: 1.26587043602,
-  thetaOnly: -0.0241814967986, combinationWeight: 6.5,
+  inSampleMaxPct: 0.573366298735, heldOutMaxPct: 2.90306616746, heldOutAadPct: 1.26597028189,
+  thetaOnly: -0.0241845932703, combinationWeight: 6.5,
 } as const;
