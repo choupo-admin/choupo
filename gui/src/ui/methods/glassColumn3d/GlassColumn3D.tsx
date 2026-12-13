@@ -97,7 +97,7 @@ export default function GlassColumn3D(p: GlassColumn3DProps) {
         {picked !== null && picked <= layout.nPlates && <Button size="compact-xs" variant="default" onClick={() => go("plate", picked)}>Go to plate {picked}</Button>}
       </>}
       onMode={(m) => go(m === "schematic" ? "whole" : "upper")}
-      banner={<><Text size="xs" c="dimmed">{BANNER}</Text><Text size="xs" c="dimmed">Mouse wheel zooms and drag turns the view; the lower plates and the reboiler are below this view (Whole column shows everything). Click a plate to read it.</Text></>}
+      banner={<><Text size="xs" c="dimmed">{BANNER}</Text><Text size="xs" c="dimmed">The wheel scrolls the page; Ctrl + wheel zooms the view and a drag turns it (on a phone: two fingers); the lower plates and the reboiler are below this view (Whole column shows everything). Click a plate to read it.</Text></>}
       onPick={(id) => { const m = /^stage:(\d+)$/.exec(id); if (m) setPicked(Number(m[1])); }}
     />
   );
