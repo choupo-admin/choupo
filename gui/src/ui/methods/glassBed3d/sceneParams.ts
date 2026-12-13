@@ -149,10 +149,23 @@ export function unpair(s: Record<string, number>, w: "a" | "b"): BedState {
 export function pairStateFromRuns(a: GlassBedRun, b: GlassBedRun, t_s?: number): Record<string, number> {
   return pairState(stateFromRun(a, t_s), stateFromRun(b, t_s));
 }
-/** Camera of the pair: further back on a narrow screen, so both columns are in the picture. */
-export function pairCamera(narrow: boolean) {
-  const z = narrow ? 5.6 : 3.5;
-  return { position: [0.55, 0.52, z] as [number, number, number], target: [0.52, 0.5, 0] as [number, number, number], fov: 24, far: 30 };
+/** The pair's bounding box, m: both columns, their displays, the recorder and the labels (x, y). */
+export const PAIR_BOX = { x0: -0.08, x1: PAIR_GAP_M + 0.5, y0: 0.02, y1: BED.y0 + BED.L + 0.36 } as const;
+/** Canvas height on a narrow screen: proportional to the box, so the two columns fill the width. */
+export function pairHeight(widthPx: number, narrow: boolean): number {
+  if (!narrow) return 520;
+  const box = PAIR_BOX;
+  return Math.round(Math.max(1, widthPx) * (box.y1 - box.y0) / (box.x1 - box.x0));
+}
+/** Camera of the pair, framed by the box for a canvas of aspect `aspect` (the kit stands back by
+ *  max(1, 0.85 / aspect), mountGlassLab placeCamera, so the distance is divided by that factor). */
+export function pairCamera(narrow: boolean, aspect = 1.67) {
+  const box = PAIR_BOX, fov = 24, th = Math.tan((fov / 2) * Math.PI / 180);
+  const wBox = box.x1 - box.x0, hBox = box.y1 - box.y0;
+  const fit = Math.max(hBox / (2 * th), wBox / (2 * th * aspect)) * 1.1;
+  const z = narrow ? fit / Math.max(1, 0.85 / aspect) : 3.5;
+  const cx = (box.x0 + box.x1) / 2, cy = (box.y0 + box.y1) / 2;
+  return { position: [cx + 0.03, cy + 0.02, z] as [number, number, number], target: [cx, cy, 0] as [number, number, number], fov, far: 30 };
 }
 export const PAIR_LIGHT = {
   position: [-0.9, 1.9, 1.9] as [number, number, number], target: [0.5, 0.5, 0] as [number, number, number], extent: 1.3,

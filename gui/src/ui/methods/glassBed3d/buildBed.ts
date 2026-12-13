@@ -214,13 +214,25 @@ function buildBed(kit: Kit, run: GlassBedRun, label?: string, ownRod = false): K
   });
 
   const dLoad = display(0.15, 0.05, 0.25, 0.3, lcd("BED LOADED", () => tx().loaded));
-  // the second column of a pair has no stand of the room: a rod and two clamps of its own (ILLUSTRATIVE)
+  // the second column of a pair gets the stand of the room's column A: an iron base on the bench, a rod,
+  // two clamps with their arms and rings (ILLUSTRATIVE geometry, the same as room.ts)
   if (ownRod) {
-    const rod = add(new T3.Mesh(keep(new T3.CylinderGeometry(0.007, 0.007, Y_GLASS1 + 0.1, 16)), M.steel())) as T.Mesh;
-    rod.position.set(0, (Y_GLASS1 + 0.1) / 2, -(RO + 0.02));
+    const rx = 0.105, rz = -0.085, rodTop = Y_GLASS1 + 0.08;
+    const baseMat = keep(new T3.MeshStandardMaterial({ color: 0x1d2a3a, roughness: 0.45, metalness: 0.2 }));
+    const base = add(new T3.Mesh(keep(new T3.BoxGeometry(0.30, 0.014, 0.20)), baseMat)) as T.Mesh;
+    base.position.set(0.03, 0.007, -0.03);
+    const rod = add(new T3.Mesh(keep(new T3.CylinderGeometry(0.006, 0.006, rodTop, 24)), M.steel())) as T.Mesh;
+    rod.position.set(rx, rodTop / 2, rz);
+    const len = Math.hypot(rx, rz) - RO - 0.004;
     for (const y of [BED.y0 + 0.12, Y_TOP - 0.12]) {
-      const cl = add(new T3.Mesh(keep(new T3.BoxGeometry(0.03, 0.03, 0.03)), M.steel())) as T.Mesh;
-      cl.position.set(0, y, -(RO + 0.01));
+      const cl = add(new T3.Mesh(keep(new T3.BoxGeometry(0.026, 0.026, 0.026)), M.steel())) as T.Mesh;
+      cl.position.set(rx, y, rz);
+      const arm = add(new T3.Mesh(keep(new T3.CylinderGeometry(0.004, 0.004, len, 16)), M.steel())) as T.Mesh;
+      const k = 0.5 * len / Math.hypot(rx, rz);
+      arm.position.set(rx - rx * k, y, rz - rz * k);
+      arm.rotation.z = Math.PI / 2; arm.rotation.y = Math.atan2(rz, -rx) + Math.PI;
+      const ring = add(new T3.Mesh(keep(new T3.TorusGeometry(RO + 0.0065, 0.0035, 12, 64)), M.steel())) as T.Mesh;
+      ring.position.set(0, y, 0); ring.rotation.x = Math.PI / 2;
     }
   }
   const dLabel = label ? display(0.3, 0.05, 0.2, Y_GLASS1 + 0.2, lcd(`BED ${label}`, () => run.packing.label)) : null;

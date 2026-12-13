@@ -17,7 +17,7 @@ import { TIERS, type TierName } from "../../glassLab/quality.js";
 import { BED_LIGHT, bedCamera, bedRoom, makeBuildBed, makeBuildPair } from "./buildBed.js";
 import {
   BANNER, DP_NOTE, NARROW_PX, NOT_YET_NOTE, PAIR_LIGHT, REAL_GLASS_NOTE, bedDrawing, instrumentTexts, packingNotes, pairCamera,
-  pairStateFromRuns, stateFromRun, type BedState,
+  pairHeight, pairStateFromRuns, stateFromRun, type BedState,
 } from "./sceneParams.js";
 
 export interface GlassBed3DProps {
@@ -103,14 +103,15 @@ export function PairBed3D(p: PairBed3DProps) {
   const room = useMemo(() => bedRoom(), []);
   const { width } = useViewportSize();
   const narrow = width > 0 && width < NARROW_PX;
-  const camera = useMemo(() => pairCamera(narrow), [narrow]);
+  const h = pairHeight(width - 32, narrow);
+  const camera = useMemo(() => pairCamera(narrow, narrow ? (Math.max(1, width - 32)) / h : 1.67), [narrow, width, h]);
   const state = useMemo(() => pairStateFromRuns(p.a, p.b, p.cursor_s), [p.a, p.b, p.cursor_s]);
   return (
     <GlassLabView
       build={build} state={state} room={room} camera={camera} light={PAIR_LIGHT}
       fallback={<div><Text size="sm" fw={600}>Bed A</Text><InstrumentTable run={p.a} cursor_s={p.cursor_s} />
         <Text size="sm" fw={600} mt={6}>Bed B</Text><InstrumentTable run={p.b} cursor_s={p.cursor_s} /></div>}
-      height={p.height ?? 520} mode="real" tier={p.tier} frozenTime={p.frozenTime}
+      height={narrow ? h : p.height ?? 520} mode="real" tier={p.tier} frozenTime={p.frozenTime}
       banner={<>
         <Text size="xs" c="dimmed">{BANNER}</Text>
         <Text size="xs" c="dimmed">Both columns are read at the same instant of the one clock.  {REAL_GLASS_NOTE}</Text>
