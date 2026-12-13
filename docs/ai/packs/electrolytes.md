@@ -8,7 +8,7 @@ Companion to the brief (`docs/ai/brief.md`). Two ways to meet an electrolyte: a 
 
 | Question | Package / op | Valid for |
 |---|---|---|
-| gamma+- and osmotic coefficient of one salt to 6 mol/kg and off 25 C | Pitzer (`electrolyteActivity`, `pitzerActivity`) | NaCl-water: Pitzer, not eNRTL, off 25 C |
+| gamma+- and osmotic coefficient of one salt to 6 mol/kg and off 25 C | Pitzer (`electrolyteActivity`, `pitzerActivity`); `ionActivity` bromley | NaCl-water: Pitzer, not eNRTL, off 25 C |
 | a salt in a flowsheet (evaporator, crystalliser, membrane concentrate) | `formulation electrolyteGammaPhi;` with `activityModel { model Pitzer; }` | single salt, water volatile |
 | speciation, pH, complexes, precipitation to saturation | `speciate` op (`choupoProps`); ionic rung `davies` (teaching) or `PitzerHMW` (a 2 mol/kg brine) | named species, a `chemistry` and `species` record per ion |
 | salt in a mixed solvent (ethanol-water) | eNRTL mixed solvent (`enrtlMixedSolvent`, `enrtlMultiSalt`) | `tutorials/props/electrolyte/enrtl_mixed_nacl_ethanol_esteso`, `enrtl_multisalt_nacl_kcl` |

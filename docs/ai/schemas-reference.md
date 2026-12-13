@@ -17,7 +17,7 @@ person.  For prose, groupings and worked examples instead of an
 alphabetical dump, read [`unit-ops.md`](unit-ops.md) beside it; to be
 taught rather than to look something up, read the User Guide.
 
-*130 of 130 registered operations carry a schema and are documented below.*
+*131 of 131 registered operations carry a schema and are documented below.*
 
 ## `FUG`  (FUG operation)
 
@@ -873,6 +873,20 @@ A hydrocyclone classifying a slurry on the case's size grid. Model declared: the
 |---|:-:|---|---|---|
 | `partition` | ✓ | object | — | The corrected classification function c(d): the fraction of a size class that reports to the coarse product, before the bypass. whiten: c… |
 | `waterToUnderflow` | ✓ | number | - | The fraction of the feed water leaving in the underflow; also the solids bypass. |
+
+## `ionActivity`  (ionActivity operation)
+
+Mean-ionic activity coefficient and osmotic coefficient of ONE salt from a per-ion activity model of the speciation family (Bromley's single excess-Gibbs surface), as a function of molality. The salt is named by its two ions and its stoichiometry is DERIVED from electroneutrality. Bromley records: a pair record wins over eq. (14) built from the ion values; a salt with neither is ESTIMATED with B = 0 and announced. For model bromley the run also reports the identity diagnostics dev_bromley_eq4, dev_bromley_eq5 and dev_bromley_gibbsDuhem.
+
+| Field | Required | Type | Unit | Description |
+|---|:-:|---|---|---|
+| `cation` | ✓ | string | — | Species key of the cation, e.g. Na. Its charge comes from its own species record. |
+| `anion` | ✓ | string | — | Species key of the anion, e.g. Cl. |
+| `molality` |   | object | — | `{ from ...; to ...; n ...; }` — the molality range to sweep. Absent, a default scan is used. |
+| `temperature` |   | number | K | Defaults to 298.15 K. Bromley's B is a 25 C value: off 298.15 K the run announces that. |
+| `validation` |   | object | — | `{ dataset <file>; series <name>; }` -- a published dataset (a `series (...)` list or a `columns`/`data` table with m, gamma, phi) to com… |
+| `output` |   | object | — | `{ file <name>.csv; }` — where the per-row results are written, relative to the case directory. |
+| `model` | ✓ | string | — | Name of the per-ion activity model, e.g. bromley. |
 
 ## `ionExchanger`  (ionExchanger operation)
 

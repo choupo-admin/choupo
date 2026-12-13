@@ -867,6 +867,26 @@ The Hansen distance Ra\textasciicircum{}2 = 4(dD - dD,t)\textasciicircum{}2 + (d
 \quad (and 2 more)
 \end{tutoriallink}
 
+\paragraph{\code{ionActivity}}\label{op:ionActivity}
+Mean-ionic activity coefficient and osmotic coefficient of ONE salt from a per-ion activity model of the speciation family (Bromley's single excess-Gibbs surface), as a function of molality. The salt is named by its two ions and its stoichiometry is DERIVED from electroneutrality. Bromley records: a pair record wins over eq. (14) built from the ion values; a salt with neither is ESTIMATED with B = 0 and announced. For model bromley the run also reports the identity diagnostics dev\_bromley\_eq4, dev\_bromley\_eq5 and dev\_bromley\_gibbsDuhem.
+
+\begin{tabular}{@{}p{0.30\linewidth}p{0.62\linewidth}@{}}
+\hline
+\code{anion}\textbf{*} & Anion species \\
+\code{cation}\textbf{*} & Cation species \\
+\code{model}\textbf{*} & Activity model \\
+\code{molality} & Molality scan \\
+\code{output} & CSV output \\
+\code{temperature} & Temperature [K] \\
+\code{validation} & Reference points \\
+\hline
+\end{tabular}
+
+
+\begin{tutoriallink}
+\file{tutorials/props/electrolyte/bromley\_gamma\_hamer\_wu}
+\end{tutoriallink}
+
 \paragraph{\code{lleTieLines}}\label{op:lleTieLines}
 The conjugate-phase curve of a ternary liquid-liquid system at one (T, P): the feed walks a straight line in the triangle (the solute's mass fraction sweeps, the rest split carrier : extractant in a declared ratio) and every feed that splits through the liquid-liquid flash writes one row, raffinate and extract in MASS fractions. Laid beside measured tie lines by an \code{experimental \{\}} overlay it is a validation reading, never a fit; a feed that does not split is counted and not written.
 

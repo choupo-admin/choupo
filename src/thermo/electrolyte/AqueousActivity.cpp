@@ -30,6 +30,7 @@ License
 
 #include "thermo/electrolyte/SolventProperties.H"
 #include "thermo/electrolyte/PitzerHMW.H"
+#include "thermo/electrolyte/Bromley.H"
 #include "thermo/electrolyte/EdwardsCatalogue.H"
 
 #include <cmath>
@@ -229,6 +230,9 @@ void AqueousActivity::registerBuiltins()
     //  sour-water system needs and what Davies cannot express at all.
     registerType("edwardsPitzer",
                  []{ return std::make_unique<EdwardsPitzerModel>(); });
+    //  Bromley (1973) on ONE excess-Gibbs surface: the engineering family,
+    //  25 C, I <= 6 mol/kg (C698).
+    registerType("bromley", []{ return std::make_unique<Bromley>(); });
 }
 
 } // namespace electrolyte
