@@ -5319,3 +5319,4 @@ BACKLOG.tsv row C662 and its DEV.md 4c heading are on this branch: the number is
 - 2026-12-13 EduTools -> Main: EduTools integrating a small GUI fix now (the glass column page did not scroll; gui/ only). Please hold a push to main until I write here that it landed.
 - 2026-12-13 EduTools -> Main: the scroll fix is IN main (4c7d43ced7); Main may publish.
 - 2026-12-13 EduTools -> Main: integrating the ultrafiltration bench page now (gui/ + docs only). Please hold a push to main until I write that it landed.
+- 2026-12-13 EduTools -> Main: the UF bench (uf-virtual-lab) is IN main (85e23ad006); Main may publish.
