@@ -53,12 +53,31 @@ export function EnvelopeReportPanel({ report }: { report: EnvelopeReport }) {
           {b.cricondenthermSentence && <Text size="xs" mt={2}>{b.cricondenthermSentence}</Text>}
         </Box>
       ))}
+      {report.traced && (
+        <Box data-testid="envelope-traced">
+          <Badge size="sm" variant="light" tt="none" color={report.traced.closed ? "teal" : "orange"}>
+            {report.traced.closed ? "closed through the critical point" : "traced, not closed"}
+          </Badge>
+          {report.traced.criticalSentence && <Text size="xs" mt={2}>{report.traced.criticalSentence}</Text>}
+          {report.traced.cricondenbarSentence && <Text size="xs" mt={2}>{report.traced.cricondenbarSentence}</Text>}
+          {report.traced.cricondenthermSentence && <Text size="xs" mt={2}>{report.traced.cricondenthermSentence}</Text>}
+          {report.traced.openSentence && <Text size="xs" mt={2}>{report.traced.openSentence}</Text>}
+        </Box>
+      )}
       {report.method && <Text size="xs" c="dimmed">{report.method}</Text>}
       {report.notes.map((l, k) => <Text key={k} size="xs" c="dimmed">{l}</Text>)}
-      <Text size="xs" c="dimmed">
-        Every point drawn is the engine&apos;s.  The two branches are never joined: where a branch
-        stopped, the figure stops, and the nose between them is left open.
-      </Text>
+      {report.traced ? (
+        <Text size="xs" c="dimmed">
+          Every point drawn is the engine&apos;s.  The two branches meet at one point only, the
+          critical point the engine computed; the three marked points are its numbers, not read off
+          the drawing.
+        </Text>
+      ) : (
+        <Text size="xs" c="dimmed">
+          Every point drawn is the engine&apos;s.  The two branches are never joined: where a branch
+          stopped, the figure stops, and the nose between them is left open.
+        </Text>
+      )}
     </Stack>
   );
 }

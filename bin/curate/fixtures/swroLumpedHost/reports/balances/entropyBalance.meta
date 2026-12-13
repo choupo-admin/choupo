@@ -1,0 +1,13 @@
+key,value
+engine,Choupo-dev
+law,"S_gen = S_out - S_in - sum(Q/T) >= -tolerance"
+severity,ALARM
+relativeTolerance,1e-05
+toleranceScale,"sum|F s| + R sum F over the unit's streams"
+entropySource,"the run's package on the formation datum; each phase of a two-phase stream at its own composition"
+heatTemperature,"no case declares a source temperature for a bare duty: a heat received is taken at the unit's hottest stream; a heat rejected at its coldest; S_gen is therefore a lower bound"
+utilityStreams,"counted as material: their entropy is in S_in and S_out; not in sum(Q/T)"
+groups,"SECTOR and PLANT rows: S_gen summed over members; S_in and S_out over the streams crossing the group boundary"
+holds,0
+violates,0
+notJudged,18

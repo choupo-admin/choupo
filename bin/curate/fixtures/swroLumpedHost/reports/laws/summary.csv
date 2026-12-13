@@ -1,0 +1,6 @@
+law,severity,holds,violates,notJudged,verdict,numbers,reason,detail
+mass,GROSS,,,,,balances/massBalance_byUnit.csv,,
+elements,GROSS,,,,,balances/elementBalance.csv,,
+energy,ALARM,,,,,balances/energyBalance_byUnit.csv,,
+secondLaw,ALARM,0,0,18,NOT_JUDGED,balances/entropyBalance_byUnit.csv,UNITS_NOT_JUDGED,18 unit(s) not judged; each reason by name in laws/units.csv
+exergy,ALARM,0,0,18,NOT_JUDGED,balances/exergyBalance_byUnit.csv,UNITS_NOT_JUDGED,18 unit(s) not judged; each reason by name in laws/units.csv

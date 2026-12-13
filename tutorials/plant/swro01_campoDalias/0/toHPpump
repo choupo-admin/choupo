@@ -1,12 +1,23 @@
 /*--- Choupo stream state.  A SEED where the unit computes it (the run overwrites it in converged/):
      this case is a recycle loop with a knife-edge, so 0/ is the CONVERGED state of a previous run -- a cold
      start from a rough guess falls into a spurious fixed point (see the header of flowsheetDict). ---*/
-
 componentMolarFlows
 {
-    water  265152.088727 kmol/h;
-    NaCl   2805.210598 kmol/h;
-    boron  2.315237 kmol/h;
+    water   264099.5815 kmol/h;
+    Na      2358.648845 kmol/h;
+    K       47.29958243 kmol/h;
+    Mg      252.4953222 kmol/h;
+    Ca      49.21410821 kmol/h;
+    Sr      0.2525836105 kmol/h;
+    Ba      0.0002083078601 kmol/h;
+    Cl      2722.649272 kmol/h;
+    SO4     137.0010562 kmol/h;
+    F       0.3566026748 kmol/h;
+    NO3     0.07283956385 kmol/h;
+    HCO3    12.79204825 kmol/h;
+    H3BO3   2.820671373 kmol/h;
+    H4SiO4  0.02254982351 kmol/h;
+    NaOH    1.382343329 kmol/h;
 }
 T               298.15 K;
-P               2.0000 bar;
+P               2 bar;

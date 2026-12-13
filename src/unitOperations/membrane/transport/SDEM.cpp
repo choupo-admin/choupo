@@ -480,13 +480,10 @@ TransportSolution SDEM::localFluxes(const TransportContext& ctx) const
     auto eval = [&](scalar Jw, Inner& in, scalar& dpi) -> bool
     {
         in = innerAt(Jw);
-        dpi = 0.0;
+        std::vector<scalar> nuv(Ns);
         for (std::size_t s = 0; s < Ns; ++s)
-        {
-            const scalar nu = thermo.comp(soluteIdx[s]).dissociation();
-            dpi += osm.osmoticPressure({in.c_m[s], nu, T_K})
-                 - osm.osmoticPressure({in.c_p[s], nu, T_K});
-        }
+            nuv[s] = thermo.comp(soluteIdx[s]).dissociation();
+        dpi = osm.pressureDifference(in.c_m, in.c_p, nuv, T_K);
         return in.converged;
     };
 

@@ -8,7 +8,7 @@
 \*-----------------------------------------------------------------------------*/
 /*---------------------------------------------------------------------------*\
   swro01_campoDalias -- A TWO-PASS SEAWATER DESALINATION PLANT FROM A
-  MANUFACTURER'S PUBLIC CASE STUDY (DEV.md 4c C194).
+  MANUFACTURER'S PUBLIC CASE STUDY, ON THE ION BASIS (DEV.md 4c C194; C661).
 
   SOURCE.  Toray Industries, "Seawater Desalination Using Toray's RO Membranes
   to Support a Thriving Agricultural Economy" (Campo de Dalias Desalination
@@ -28,136 +28,121 @@
   disinfection; 98 664 m3/day; the feed analysis (its Table 2); a permeate
   target of TDS < 400 mg/L and boron < 0.5 mg/L.  NOT in it: a site plan,
   vessel and pump counts beyond the skid designs, pump sizes, energy per m3,
-  costs, the temperature of operation (14-23 C is the feed's range).
+  costs, the temperature of operation (14-23 C is the feed's range), any
+  dosing.
 
   WHAT THIS CASE TAKES FROM IT, AND WHAT IT ADDS.
     From the document (origin literature): the 98 664 m3/day; the six skids and
     their vessel counts (1398 vessels in the first pass, 324 + 108 in the
-    second, 7 elements each); the elements' areas, flows and rejections; the
-    47.2 % first-pass recovery and the second pass's 84-90 % (87 % chosen);
-    the 95 % energy-recovery efficiency; the recycle; the feed analysis.
-    The document's two internal figures for the product differ slightly
-    (98 664 m3/day against 6 skids x 16 442 = 98 652): the case uses 98 664.
+    second, 7 elements each); the elements' areas and flows; the 47.2 %
+    first-pass recovery and the second pass's 84-90 %; the 95 %
+    energy-recovery efficiency; the recycle; the feed analysis, ION BY ION;
+    the second pass's pH 10.  The document's two figures for the product
+    differ slightly (98 664 m3/day against 6 skids x 16 442 = 98 652): the
+    case uses 98 664.
     ASSUMED by the case, each with its reason where it stands: the test
     conditions of the manufacturer's figures; the membranes' water
     permeances (derived from them); the elements' geometry; the temperature
     (25 C, 2 K above the document's feed range -- the module has no
-    temperature correction of A_w); pump efficiencies; the device's mixing and
-    leakage; every hold time and tank; the whole plot plan.
+    temperature correction of A_w); the pump efficiencies other than the HP
+    pump's; the device's mixing and leakage; the caustic's strength; every
+    hold time and tank; the whole plot plan.
+    HYPOTHESES, said as such: boric acid is retained 50 % and borate 100 %
+    (intrinsic; the owner's, C661); silicic acid is rejected like the salt;
+    barium (not in Table 2) is an open-ocean figure.
     NOT MODELLED: the particulate removal of the filters (no solids), the
-    filters' own pressure drop, the pH and the caustic dosing between the
-    passes, the remineralisation and disinfection chemistry, the real
-    device's piston hydraulics, fouling and the elements' ageing.
+    filters' own pressure drop, the remineralisation and disinfection
+    chemistry, the real device's piston hydraulics, fouling and the elements'
+    ageing, an antiscalant.
 
-  THE SALTS ARE ONE LUMPED SOLUTE.  The document's Table 2 lists twelve ions
-  (TDS 38 697 mg/L).  The module's rated-test inversion needs a salt, not
-  ions, so the ions are replaced by NaCl at the SAME OSMOTIC PRESSURE: the
-  ions' 1235.9 mmol/L give 617.9 mmol/L NaCl = 36.11 g/L, against the
-  38 697 mg/L of actual TDS (the lump weighs 6.7 % less than the ions; the
-  permeate TDS quoted below, as NaCl, reads about 7 % lower than a real TDS).
-  Boron (5.3 mg/L as B) is a second lumped solute.
+  THE SEAWATER IS ITS ANALYSIS (C661).  Table 2's eleven ions, boron as boric
+  acid and silica as silicic acid are components on Pitzer-HMW
+  (constant/thermoPhysPropDict); no lumped NaCl.  0/seawater carries Table 2
+  at 9448.3 m3/h and 1026.5 kg/m3, with three departures written in that
+  file: the carbonate (7.2 mg/L) enters as the same moles of bicarbonate plus
+  the same moles of hydroxide (CO3-2 + H2O = HCO3- + OH-), the analysis' own
+  charge imbalance (4e-5 of the total) is closed on chloride, and barium is
+  added at 45 nmol/kg.  What follows from it, none of it typed:
+    THE pH IS SOLVED by the package's electroneutrality: 7.85 for the intake
+    (Table 2 prints 8.2; nothing was tuned to make it), 8.16 at the first
+    pass's inlet (the recycle returns the caustic), 10.00 and 10.44 at the
+    second pass's two stages.  The stream table prints the same pH the
+    modules solve.
+    THE OSMOTIC PRESSURE is the package's (-R T ln a_w / v_w) at the wall and
+    in the permeate, about 6 % below van't Hoff's at seawater strength.
+    BORON is boric acid and borate at the solved pH of each module's inlet
+    (`aqueousSplit { pH solve; }`): borate fraction 0.146 / 0.859 / 0.946,
+    component rejection 0.573 / 0.929 / 0.973 (intrinsic).  The sheet's 91 %
+    and 95 % are not used.
+    THE CAUSTIC IS A UNIT (`CausticDoser`, reagentDoser): sodium hydroxide is
+    dosed until the first-pass permeate reads pH 10, and the dose is the
+    answer (1783 kg/h of a 4 wt % solution); it is a stream of the plant's
+    mass balance.
+    NINE MINERALS are audited in every element, bulk and wall (`scaling {}`).
+    EVERY UNIT HAS A FIRST- AND SECOND-LAW VERDICT.
+  THE SALT REJECTIONS ARE NUMBERS, with their source: the rated-test
+  inversion needs the test's salt as a component, which an ion basis does not
+  carry, so each module's chloride rejection is the value this engine
+  inverted from the sheet's NaCl test on the lumped basis (0.997828;
+  0.993798), and every charged solute takes the same value, which keeps the
+  permeate electroneutral.
 
   THE FIGURES THE DOCUMENT CALLS "FEED PRESSURE" ARE THE TEST PRESSURES, AND
   THE PLANT'S ARE SOLVED.  Table 1 prints 5.52 MPa (800 psi) and 1.03 MPa
   (150 psi) beside the elements' flow and rejection, which are test figures.
-  The case takes them as the rated tests' pressures.  They cannot be the
-  plant's: a 47.2 % recovery of this seawater leaves a concentrate at
-  64.4 g/L NaCl-equivalent (about 55 bar of osmotic pressure), which 55.2 bar
-  cannot push past; the first pass here needs 58.06 bar (HP pump and booster
-  discharge) for 47.2 % in the document's bookkeeping.  The second pass runs at
-  10.74 bar, not 10.3, which puts its recovery at 86.6 % (the document's
-  84-90 %) with the first pass's permeate: at 10.3 bar the same array recovers
-  so much that the recycle's concentrate pressure goes negative and the run is
-  refused (94.8 % was read off the 2026-11-02 run).
+  The first pass here needs 56.14 bar (HP pump and booster discharge) for
+  47.2 % in the document's bookkeeping; the second pass runs at 10.77 bar,
+  which puts its recovery at 86.6 % (the document's 84-90 %).
 
-  WHAT THE RUN SAYS (2026-11-15, after C402: the modules price their feed on the NaCl-water
-  solution law, 1020.5 kg/m3 at the first pass's feed, and every volume is mass over the
-  density the package gives that liquid; the golden is the authority; the figures of
-  2026-11-02 were product 98 668.7 m3/day, 13.05 LMH, 54.1 bar recovered, 2.81 kWh/m3):
-      product                4111.0 m3/h = 98 664.7 m3/day (the document's 98 664)
-      intake                 9491 m3/h; recovery of the intake 42.3 % (mass)
-      first pass             46.05 % recovery in the engine's one-density
-                             closure, which the document's bookkeeping (permeate
-                             volume at 1000 over feed volume at 1025) reads as
-                             47.20 % (the document's 47.2 %); 12.82 LMH average
-                             flux on 362 082 m2, feed 10 078 m3/h at 58.06 bar,
-                             brine 64.4 g/L NaCl-eq at 57.37 bar, permeate
-                             108.7 mg/L NaCl-eq, boron 0.458 mg/L
-      second pass            86.6 % recovery, 33.99 LMH on 120 960 m2 (the
-                             element's rated 34.7), concentrate 638 m3/h at
-                             0.80 g/L, boron 3.1 mg/L, recycled to the first
-      product                1.8 mg/L NaCl-eq (the document's target < 400
-                             mg/L TDS), boron 0.042 mg/L (< 0.5)
-      energy recovery        flows balanced to 1e-5; 53.64 bar recovered on
-                             5169 m3/h, 7.70 MW hydraulic; the feed's
-                             salinity up 1.8 %
-      pump shaft powers      HP pump 9120 kW<!--golden: kpi HPpump W_shaft_kW-->, booster 443 kW<!--golden: kpi Booster W_shaft_kW-->, second-pass
-                             pump 1607 kW<!--golden: kpi Pass2Pump W_shaft_kW-->, intake 330 kW<!--golden: kpi IntakePump W_shaft_kW-->: 11 500 kW, i.e.
-                             2.80 kWh per m3 of product (the powers read
-                             9216, 439, 1606, 330 kW and 2.82 kWh/m3 before
-                             the door's density, 2026-11-18; header re-read
-                             2026-11-25 against the golden; shaft only: no
+  WHAT THE RUN SAYS (2026-12-12, the ion basis; the golden is the authority,
+  README.md carries the tables):
+      product                98 665 m3/day (the document's 98 664)
+      intake                 9448 m3/h; 42.29 % of it becomes product (mass)
+      first pass             46.05 % recovery by mass, which the document's
+                             bookkeeping (permeate volume at 1000 over feed
+                             volume at 1025) reads as 47.20 %
+      second pass            86.61 % recovery (stage a 69.33 %, stage b
+                             56.22 %); its concentrate recycled to the first
+      product                4.8 mg/L of dissolved solids (target < 400),
+                             boron 0.445 mg/L (< 0.5, a margin of 11 %)
+      energy recovery        flows balanced to 4e-5; 51.80 bar recovered on
+                             5272 m3/h, 7.51 MW; adiabatic, its 421 kW of
+                             dissipation warm both outlets by 0.035 K
+      pump shaft powers      HP pump 8516 kW<!--golden: kpi HPpump W_shaft_kW-->, booster 422 kW<!--golden: kpi Booster W_shaft_kW-->, second-pass
+                             pump 1612 kW<!--golden: kpi Pass2Pump W_shaft_kW-->, intake 328 kW<!--golden: kpi IntakePump W_shaft_kW-->: 10 878 kW, i.e.
+                             2.65 kWh per m3 of product (shaft only: no
                              motor losses, no pretreatment or post-treatment
                              loads, no product delivery)
+      second law             19 units judged, all hold; minimum work of
+                             separation 4212 kW = 1.03 kWh/m3, second-law
+                             efficiency 0.387
+      scaling                first pass: calcium carbonate is the only scale
+                             above saturation (calcite +1.01 at the last
+                             wall); second pass: brucite +1.23 at the last
+                             wall, at pH 10.5 to 10.7
+      closures               mass 100.000 %, every element 100.0000 %,
+                             energy at the boundary -0.18 kW
 
-  BORON IS TWO SPECIES SPLIT BY THE pH (DEV.md 4c C198, Stage 1).  Boron is
-  the reason for the second pass and for the caustic between the passes:
-  boric acid (neutral, small enough to pass a seawater membrane) is
-  converted at pH 10 into borate (an anion, rejected).  Each module declares
-  `aqueousSplit {}`: the apparent boron is carried as H3BO3 and BOH4, the
-  base fraction alpha = 1/(1 + 10^(pKa - pH)) is asked of the PACKAGE (the
-  curated constant data/standards/chemistry/BOH4-formation.dat, pKa 9.24 with
-  its van't Hoff enthalpy, and this case's declared aqueous activity model,
-  Davies, for gamma and a_w) at the module inlet's bulk and the DECLARED pH,
-  and each form has its own intrinsic rejection.  Alpha is 0.108 at the first
-  pass (pH 8.2, I = 0.59 mol/kg) and 0.858 at the second (pH 10).
-  THE PERMEANCES come from the sheet's rated tests: ONE boron test per
-  element (91 % at pH 8; 95 % at pH 10, `boronRef` in the two records) is
-  inverted through the module's own film and, at the test's own alpha,
-  determines the ACID's rejection; the BASE's is a DECLARED ASSUMPTION (the
-  element's own NaCl rejection: an anion rejected like the salt) because one
-  test cannot identify two permeances.  TWO tests of one element at two pH
-  would give both (`rejection { tests ( id1 id2 ) }`; the gate runs that form
-  on a fixture), and the engine refuses a single test offered as two or two
-  at the same pH.  The result is R_acid 0.931 and R_base 0.998 for the
-  first-pass element, 0.786 and 0.994 for the second-pass one.
-  THE LIMITS, announced on every run: THE pH IS A DECLARED LABEL of each
-  module (8.2, Table 2; 10, Table 1), not a state -- no stream carries a pH,
-  and the caustic dosing that would set the second pass's pH is NOT a unit
-  (Stage 2); the split is FROZEN at the inlet's pH along the channel; both
-  forms share the one film coefficient; Davies is outside its own ~0.5 mol/kg
-  band at seawater strength, so alpha at the first pass is indicative (the
-  apparent pKa it gives, 9.12, is NOT Dickson's conditional seawater constant,
-  8.60 on the total scale -- the comparison is printed by the gate, never
-  tuned).  What the case now shows: lower the second pass's declared pH from 10
-  to 9 and the product's boron rises from 0.042 to 0.141 mg/L, as alpha predicts.
-  A finding about the probe: the boron test is water plus 5 ppm boron at the
-  test's pressure, with no osmotic pressure to oppose it, so it runs at 19 %
-  recovery instead of the test's 8-15 %; the derived effective rejection
-  (0.9381, 0.9643) is that of the probe.  And boron is a solute of the van't
-  Hoff osmotic pressure (`dissociation 1`): the second pass's feed is so dilute
-  that boron is about 1 % of its osmotic pressure, so the product moved by
-  0.004 % when boron's rejection changed from the lumped to the split form (the
-  NaCl-side rows of the golden moved for that reason alone).
-
-  THE LOOP IS A KNIFE-EDGE, AND 0/ IS A CONVERGED STATE.  The exchanger
-  returns 99 % of the brine's volume to the membrane feed, so the first pass
-  is a loop of gain near one (membrane27 shows it), and the second pass's
-  concentrate is a second tear.  A cold start from a rough guess converges,
-  with this Wegstein, to a SPURIOUS fixed point (all water circulating, no
-  permeate); 0/ therefore holds the converged state of a previous run and the
-  case restarts from it in two iterations.  Changing a pressure or a flow
-  moves the answer: re-seed from converged/ or tune the split fraction
-  (0.4740 since C421; 0.4791 before the exchanger priced its volumes from the property door) to balance the exchanger.  The intake flow, the split, the two
-  pass pressures and the first-pass pressure were solved together for the
-  product, 47.2 %, 87 % and a balanced exchanger.
+  THE LOOP IS A KNIFE-EDGE, AND 0/ HOLDS SEEDS.  The exchanger returns 99 % of
+  the brine's volume to the membrane feed, so the first pass is a loop of gain
+  near one (membrane27 shows it), and the second pass's concentrate is a
+  second tear.  A cold start from a rough guess converges, with this
+  Wegstein, to a SPURIOUS fixed point (all water circulating, no permeate).
+  0/ holds the seeds the knobs were solved with (an open-loop copy with both
+  tears cut, one flowsheet pass per step), 8e-4 from the answer; the run
+  closes the loop from them in 20 iterations, about seventeen minutes.  The
+  intake flow, the split, and the two pass pressures were solved together
+  for the product, 47.2 %, 86.6 % and a balanced exchanger; changing one
+  moves the others.  recycleTol is 2e-6, measured (system/solverDict).  A
+  restart from converged/ is NOT yet usable (README.md, "Open").
 
   SIX TRAINS (DEV.md 4c C199).  The document's six skids are six identical
   trains in parallel, so this flowsheet carries their SUM (`vessels 1398` is
   6 x 233, and the pumps and the exchanger carry six times a train's flow); the
   physics is the same and is solved once.  The sizing is per train:
   system/postDict declares `trains { count 6; }` and yields train1 .. train6 for
-  each pump, exchanger array and vessel bank.
+  each pump, exchanger array and vessel bank.  (Backlog item C670 will make
+  the flowsheet ONE train at its physical scale, the plant six of it.)
 
   THE PLOT PLAN (system/layoutDict) is Choupo's design of a plant of this
   scale up to the fence, NOT the real site: the document gives no site plan.
@@ -214,7 +199,7 @@ units
         type        splitter;
         in          feed1;
         outputs     ( toHPpump  toPX );
-        operation   { fractions ( 0.473983  0.526017 ); }   // RETUNED (DEV.md 4c C421): the exchanger balanced on the door's liquid densities of each inlet, not on the 25 C volume sums (was 0.479078 0.520922)
+        operation   { fractions ( 0.477288  0.522712 ); }   // SOLVED (C661, ion basis): the fraction that balances the exchanger's two flows (imbalance -3.7e-5) on the package's densities; 0.473983 on the lumped basis
     }
     {
         name        HPpump;
@@ -223,8 +208,8 @@ units
         outputs     ( hpFeed );
         operation
         {
-            P_out     58.0609 bar;
-            eta       0.82;                     // ASSUMED
+            P_out     56.1358 bar;              // SOLVED (C661, ion basis): 47.2 % first-pass recovery in the document's bookkeeping; 58.0609 bar on the lumped basis (van't Hoff's osmotic pressure)
+            eta       0.85;                     // Voutchkov, N. (2012) Desalination Engineering: Planning and Design, McGraw-Hill, p. 365: 83 % for a 9500 m3/day SWRO train pump, 85 % for 19 000 m3/day; Dalias is about 16 400 m3/day per train (6 trains)
         }
     }
     {
@@ -238,7 +223,7 @@ units
             mixing          0.02;               // ASSUMED
             leakage         0.01;               // ASSUMED
             P_LPout         1.3 bar;            // ASSUMED: the outfall line
-            targetPressure  58.0609 bar;
+            targetPressure  56.1358 bar;
             source          "efficiency 0.95: Toray case study MC-CS-CAMPODEDALIAS-1910 (DWEER, 95 %); mixing and leakage: ASSUMED, low-end values of Stover, Desalination 203 (2007) 168-175, for a device the document does not describe further; the rotary unit of this engine stands in for the document's piston-type work exchanger";
         }
     }
@@ -249,7 +234,7 @@ units
         outputs     ( boosted );
         operation
         {
-            P_out     58.0609 bar;
+            P_out     56.1358 bar;
             eta       0.80;                     // ASSUMED
         }
     }
@@ -274,15 +259,14 @@ units
             nNodes           10;
             aqueousSplit
             {
-                component   boron;
+                component   H3BO3;
                 acid        H3BO3;
                 base        BOH4;
-                pH          8.2;
-                pHSource    "Toray case study MC-CS-CAMPODEDALIAS-1910, Table 2 (the seawater analysis: pH 8.2); the pH of the feed is a DECLARED label of this module (Stage 1: no stream carries a pH)";
+                pH          solve;                // the pH the package solves for this module's inlet bulk
                 rejection
                 {
-                    acid  ( fromRatedTest boronRef );    // the acid from the sheet's 91 % at pH 8 (Table 1)
-                    base  ( sameAs NaCl );              // ASSUMED: borate is an anion and is rejected like the salt (the module's own NaCl intrinsic rejection); the data sheet states one boron test per element, which cannot identify two permeances
+                    acid  0.5;                    // HYPOTHESIS (the owner's, C661): molecular boric acid, intrinsic
+                    base  1.0;                    // HYPOTHESIS: borate, an anion, fully retained
                 }
             }
             transport        constantRejection;
@@ -290,10 +274,22 @@ units
             {
                 rejection
                 {
-                    NaCl  ( fromRatedTest naclRef );
-                    boron ( fromAqueousSplit );
+                    Cl     0.997827571;
+                    Na     ( sameAs Cl );
+                    K      ( sameAs Cl );
+                    Mg     ( sameAs Cl );
+                    Ca     ( sameAs Cl );
+                    Sr     ( sameAs Cl );
+                    Ba     ( sameAs Cl );
+                    SO4    ( sameAs Cl );
+                    F      ( sameAs Cl );
+                    NO3    ( sameAs Cl );
+                    HCO3   ( sameAs Cl );
+                    NaOH   ( sameAs Cl );            // Na+ and OH-: an electrolyte, rejected like the salt
+                    H4SiO4 ( sameAs Cl );            // ASSUMED: silicic acid is rejected like the salt (a seawater membrane passes little silica; the document states no silica rejection)
+                    H3BO3  ( fromAqueousSplit );
                 }
-                source  "DERIVED from the Toray case study's observed rejections (NaCl 99.75 %, boron 91 % at pH 8; MC-CS-CAMPODEDALIAS-1910, Table 1) by inverting two ASSUMED standard tests with the module's own film; boron is the apparent total of boric acid and borate, split by the pH of the aqueousSplit block (see header)";
+                source  "Cl: the intrinsic rejection the module's own film derives from the Toray case study's NaCl test (99.75 %, MC-CS-CAMPODEDALIAS-1910, Table 1; the assumed standard test `naclRef` of constant/assets/TM820E-400.dat), 0.997827571 as inverted by this engine on the lumped NaCl basis (DEV.md 4c C194; the rated-test inversion needs the salt as a component, which an ion basis does not carry); every charged solute takes the SAME value, which keeps the permeate electroneutral; boron by the aqueousSplit block";
             }
             massTransfer
             {
@@ -306,23 +302,51 @@ units
             polarisation
             {
                 suctionCorrection  GeraldesAfonso2006;
-                ionCoupling        none;        // lumped solutes: nothing to couple
+                ionCoupling        electroneutral;   // ions: the film keeps each station electroneutral
             }
+            osmotic
+            {
+                model   package;                // pi = -R T ln a_w / v_w from this case's Pitzer-HMW package, at the wall and in the permeate
+            }
+        }
+        scaling
+        {
+            pH              solve;              // the audit speciates each element's bulk and wall at the pH it solves
+            reportMinerals  ( calcite  aragonite  gypsum  anhydrite  celestite  fluorite  brucite  bariteMonnin1999  SiO2aMarshallChen1982 );
         }
     }
 
-    //  ---- the second pass: pH raised, two stages, 84-90 % recovery --------
-    //  The caustic dosing that lifts the first pass's permeate to pH 10 is a
-    //  DECLARED PLACEHOLDER, not a unit: no stream carries a pH here, and the
-    //  second pass's boron rejection is read from the pH 10 rated test.
+    //  ---- the second pass: caustic to pH 10, two stages, 84-90 % recovery --
+    //  THE CAUSTIC IS A UNIT (C661; reagentDoser, DEV.md 4c C629).  The first
+    //  pass's permeate is dosed with sodium hydroxide until the package's
+    //  speciation of the dosed stream reads pH 10 (the case study: "95 % at
+    //  pH 10"); the dose is the ANSWER.  The second pass then works at the pH
+    //  its modules solve for their own inlet, and nothing in it is a label.
+    {
+        name        CausticDoser;
+        type        reagentDoser;
+        in          perm1;
+        outputs     ( dosed  causticDose );
+        supplies    ( causticDose );            // computed here, enters the plant
+        operation
+        {
+            pH            10.0;                 // the case study, Table 1: the second pass's boron figure is "at pH 10"
+            titrant
+            {
+                massComposition { NaOH 0.04;  water 0.96; }   // ASSUMED: a 4 % (about 1 mol/L) day-tank solution; the document states no dosing
+                T             298.15 K;
+            }
+            maximumDose   0.01 kg/kg;           // titrant solution per kg of permeate
+        }
+    }
     {
         name        Pass2Pump;
         type        pump;
-        in          perm1;
+        in          dosed;
         outputs     ( feed2 );
         operation
         {
-            P_out     10.7393 bar;                 // SOLVED: 86.6 % second-pass recovery (10.7543 bar before the NaCl solution law of C402 MB-02), inside the document's 84-90 %, so that the product holds at the module's own densities (the document's 1.03 MPa is the test pressure); 87 % / 10.7447 bar before C402
+            P_out     10.7723 bar;                 // SOLVED (C661, ion basis): the pressure at which the product is the document's 98 664 m3/day; second-pass recovery 86.6 %, inside its 84-90 % (the document's 1.03 MPa is the test pressure); 10.7393 bar on the lumped basis
             eta       0.80;                     // ASSUMED
         }
     }
@@ -340,15 +364,14 @@ units
             nNodes           10;
             aqueousSplit
             {
-                component   boron;
+                component   H3BO3;
                 acid        H3BO3;
                 base        BOH4;
-                pH          10;
-                pHSource    "DECLARED: the case study states the second pass at pH 10 (Table 1, boron rejection 95 % at pH 10) and no dosing; the caustic that sets this pH is Stage 2 and is NOT modelled -- the pH is a label of this module";
+                pH          solve;                // the pH the package solves for this module's inlet bulk
                 rejection
                 {
-                    acid  ( fromRatedTest boronRef );    // the acid from the sheet's 95 % at pH 10 (Table 1)
-                    base  ( sameAs NaCl );              // ASSUMED: borate is an anion and is rejected like the salt (the module's own NaCl intrinsic rejection); the data sheet states one boron test per element, which cannot identify two permeances
+                    acid  0.5;                    // HYPOTHESIS (the owner's, C661): molecular boric acid, intrinsic
+                    base  1.0;                    // HYPOTHESIS: borate, an anion, fully retained
                 }
             }
             transport        constantRejection;
@@ -356,10 +379,22 @@ units
             {
                 rejection
                 {
-                    NaCl  ( fromRatedTest naclRef );
-                    boron ( fromAqueousSplit );
+                    Cl     0.993797600;
+                    Na     ( sameAs Cl );
+                    K      ( sameAs Cl );
+                    Mg     ( sameAs Cl );
+                    Ca     ( sameAs Cl );
+                    Sr     ( sameAs Cl );
+                    Ba     ( sameAs Cl );
+                    SO4    ( sameAs Cl );
+                    F      ( sameAs Cl );
+                    NO3    ( sameAs Cl );
+                    HCO3   ( sameAs Cl );
+                    NaOH   ( sameAs Cl );            // Na+ and OH-: an electrolyte, rejected like the salt
+                    H4SiO4 ( sameAs Cl );            // ASSUMED: silicic acid is rejected like the salt (a seawater membrane passes little silica; the document states no silica rejection)
+                    H3BO3  ( fromAqueousSplit );
                 }
-                source  "DERIVED from the Toray case study's observed rejections (NaCl 99.2 %, boron 95 % at pH 10; MC-CS-CAMPODEDALIAS-1910, Table 1) by inverting two ASSUMED standard tests; boron the apparent total of boric acid and borate, split by the pH of the aqueousSplit block (see header)";
+                source  "Cl: the intrinsic rejection derived from the Toray case study's NaCl test of the second-pass element (99.2 %, Table 1; `naclRef` of constant/assets/TM720C-430.dat), 0.993797600 as inverted by this engine on the lumped NaCl basis (DEV.md 4c C194); every charged solute takes the same value; boron by the aqueousSplit block";
             }
             massTransfer
             {
@@ -369,8 +404,17 @@ units
             polarisation
             {
                 suctionCorrection  GeraldesAfonso2006;
-                ionCoupling        none;
+                ionCoupling        electroneutral;   // ions: the film keeps each station electroneutral
             }
+            osmotic
+            {
+                model   package;                // pi = -R T ln a_w / v_w from this case's Pitzer-HMW package, at the wall and in the permeate
+            }
+        }
+        scaling
+        {
+            pH              solve;              // the audit speciates each element's bulk and wall at the pH it solves
+            reportMinerals  ( calcite  aragonite  gypsum  anhydrite  celestite  fluorite  brucite  bariteMonnin1999  SiO2aMarshallChen1982 );
         }
     }
     {
@@ -387,15 +431,14 @@ units
             nNodes           10;
             aqueousSplit
             {
-                component   boron;
+                component   H3BO3;
                 acid        H3BO3;
                 base        BOH4;
-                pH          10;
-                pHSource    "DECLARED: the case study states the second pass at pH 10 (Table 1, boron rejection 95 % at pH 10) and no dosing; the caustic that sets this pH is Stage 2 and is NOT modelled -- the pH is a label of this module";
+                pH          solve;                // the pH the package solves for this module's inlet bulk
                 rejection
                 {
-                    acid  ( fromRatedTest boronRef );    // the acid from the sheet's 95 % at pH 10 (Table 1)
-                    base  ( sameAs NaCl );              // ASSUMED: borate is an anion and is rejected like the salt (the module's own NaCl intrinsic rejection); the data sheet states one boron test per element, which cannot identify two permeances
+                    acid  0.5;                    // HYPOTHESIS (the owner's, C661): molecular boric acid, intrinsic
+                    base  1.0;                    // HYPOTHESIS: borate, an anion, fully retained
                 }
             }
             transport        constantRejection;
@@ -403,10 +446,22 @@ units
             {
                 rejection
                 {
-                    NaCl  ( fromRatedTest naclRef );
-                    boron ( fromAqueousSplit );
+                    Cl     0.993797600;
+                    Na     ( sameAs Cl );
+                    K      ( sameAs Cl );
+                    Mg     ( sameAs Cl );
+                    Ca     ( sameAs Cl );
+                    Sr     ( sameAs Cl );
+                    Ba     ( sameAs Cl );
+                    SO4    ( sameAs Cl );
+                    F      ( sameAs Cl );
+                    NO3    ( sameAs Cl );
+                    HCO3   ( sameAs Cl );
+                    NaOH   ( sameAs Cl );            // Na+ and OH-: an electrolyte, rejected like the salt
+                    H4SiO4 ( sameAs Cl );            // ASSUMED: silicic acid is rejected like the salt (a seawater membrane passes little silica; the document states no silica rejection)
+                    H3BO3  ( fromAqueousSplit );
                 }
-                source  "as RO2a";
+                source  "Cl: the intrinsic rejection derived from the Toray case study's NaCl test of the second-pass element (99.2 %, Table 1; `naclRef` of constant/assets/TM720C-430.dat), 0.993797600 as inverted by this engine on the lumped NaCl basis (DEV.md 4c C194); every charged solute takes the same value; boron by the aqueousSplit block";
             }
             massTransfer
             {
@@ -416,8 +471,17 @@ units
             polarisation
             {
                 suctionCorrection  GeraldesAfonso2006;
-                ionCoupling        none;
+                ionCoupling        electroneutral;   // ions: the film keeps each station electroneutral
             }
+            osmotic
+            {
+                model   package;                // pi = -R T ln a_w / v_w from this case's Pitzer-HMW package, at the wall and in the permeate
+            }
+        }
+        scaling
+        {
+            pH              solve;              // the audit speciates each element's bulk and wall at the pH it solves
+            reportMinerals  ( calcite  aragonite  gypsum  anhydrite  celestite  fluorite  brucite  bariteMonnin1999  SiO2aMarshallChen1982 );
         }
     }
     {

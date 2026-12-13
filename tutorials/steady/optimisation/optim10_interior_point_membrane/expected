@@ -171,3 +171,5 @@ kpi     vessel                 solute_closure_rel 1.52478204783e-15  abs:1e-09
 kpi     vessel                 u_crossflow_inlet 0.23512262132      1e-4
 kpi     vessel                 water_recovery   0.397448313237     1e-4
 source  vessel                 liquidDensity    idealMixing[referenceEquation.IAPWS95+massWithoutVolume] exact
+kpi     vessel                 Q_kW             -1.63539283451   1e-4
+utility vessel                 cooling.-.unserved 1                1e-4

@@ -43,6 +43,19 @@ Description
     Raoult limit it is simply
         P = Σ x_i γ_i(x,T) Psat_i(T)
     and in general it iterates the incipient vapour at every trial P.
+
+    NEAR THE CRITICAL POINT THE ANSWER IS READ ON THE PHASE ENVELOPE (C682
+    S2).  The searches above are the FAST path and are kept as they were.
+    When the verdict refuses their answer on a phi-phi package (one equation
+    of state for both phases), the routine traces the phase boundary of the
+    given composition (saturationLine, Michelsen & Mollerup 2007 Ch. 12) and
+    reads the saturation point at the requested pressure (or temperature)
+    off the line: the crossing of the requested kind, every crossing with its
+    kind when there is more than one, or a named refusal that quotes the
+    cricondenbar (cricondentherm) when the line never reaches the request.
+    The run says so: "fast path refused (...); the point was located on the
+    traced phase envelope".  `saturationOnEnvelope` below is the ONE home of
+    that fallback; DewPoint calls the same function.
 \*---------------------------------------------------------------------------*/
 
 #pragma once
@@ -51,11 +64,68 @@ Description
 #include "core/Types.H"
 #include "thermo/ThermoPackage.H"
 #include "unitOperations/UnitOperation.H"
+#include "unitOperations/saturation/SaturationLine.H"
 
 #include <map>
 #include <string>
+#include <vector>
 
 namespace Choupo {
+
+//  THE FALLBACK OF THE SATURATION ROUTINES (C682 S2), one home for bubble
+//  and dew, temperature and pressure.
+namespace saturationOnEnvelope {
+
+struct Root
+{
+    scalar  T = 0.0;                //  [K]
+    scalar  P = 0.0;                //  [Pa]
+    sVector incipient;              //  the other phase, mole fractions
+    saturationLine::Kind kind = saturationLine::Kind::bubble;
+    scalar  residual = 0.0;         //  max|f| of the line's equations there
+    int     newtonIterations = 0;
+};
+
+struct Located
+{
+    //  Every crossing of the request by the traced line, in the order of the
+    //  line, each with its kind; `asked` indexes those of the requested kind
+    //  that the saturation verdict certified.
+    std::vector<Root>        roots;
+    std::vector<std::size_t> asked;
+    //  When `asked` is empty: why, in the physics' words (the cricondenbar or
+    //  cricondentherm quoted when the line ends below the request).
+    std::string refusal;
+    //  What was traced: points, critical point, the two maxima.
+    std::string envelope;
+};
+
+const char* kindName(saturationLine::Kind k);
+
+//  Trace the phase boundary of `z` and read it at `value` (a pressure [Pa]
+//  or a temperature [K]).  Never throws for a line that cannot be traced:
+//  that is a refusal with the kernel's own sentence.
+Located locate(const ThermoPackage& thermo, const sVector& z,
+               saturationLine::Kind kind, saturationLine::Target target,
+               scalar value);
+
+//  The index in `roots` the routine publishes as its ONE number when several
+//  crossings of the requested kind exist: the nearest to `hint` when the
+//  caller gave one (> 0), otherwise the ordinary branch -- the highest
+//  temperature at a given pressure, the lowest pressure at a given
+//  temperature (the other is the retrograde root).
+std::size_t primary(const Located& l, saturationLine::Target target, scalar hint);
+
+//  "bubble point at 236.0738 K; dew point at ..." for the announcement.
+std::string describe(const Located& l, saturationLine::Target target);
+
+//  wilsonK (thermo/SaturationCurves.H) divides Component::Pc(), which is in
+//  BAR, by its pressure argument.  This is the one place the saturation
+//  routines convert: they hold P in pascal and hand it over in bar, so the
+//  seed is Wilson's K itself and not 1e-5 of it.
+sVector wilsonSeed(const ThermoPackage& thermo, scalar T, scalar P_Pa);
+
+} // namespace saturationOnEnvelope
 
 class BubblePoint : public UnitOperation
 {
@@ -84,6 +154,12 @@ public:
         bool    converged  = false;
         scalar  residual   = 0.0;
         std::string note;           // why not converged, in physics' words ("" if unknown)
+        //  C682 S2: set when the fast path was refused and the point was read
+        //  on the traced phase envelope.  `roots` then holds EVERY crossing
+        //  of the pressure with its kind (bubble or dew); T and y above are
+        //  the bubble crossing.
+        bool onEnvelope = false;
+        std::vector<saturationOnEnvelope::Root> roots;
     };
 
     static Result compute(const ThermoPackage& thermo,
@@ -108,6 +184,13 @@ public:
         sVector y;                  // incipient vapour  [-]
         bool    converged  = false;
         bool    belowFloor = false;
+        //  C682 S2 (phi-phi): the bisection's answer was refused and the
+        //  pressure was read on the traced phase envelope; `roots` holds
+        //  every crossing of the temperature with its kind, `note` the
+        //  announcement or the named refusal.
+        bool    onEnvelope = false;
+        std::vector<saturationOnEnvelope::Root> roots;
+        std::string note;
     };
 
     static PressureResult pressure(const ThermoPackage& thermo,

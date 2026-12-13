@@ -119,24 +119,24 @@ Description
         is ANNOUNCED (at eta -> 1 with a leak the definition credits the
         leaked volume's energy to the outlet).
 
-    TEMPERATURE: unchanged.  Each outlet leaves at the temperature of the
-    stream that makes up most of it -- the high-pressure outlet at the
-    seawater's, the drain at the brine's.  The model is isothermal, so two
-    inlets at different temperatures are REFUSED beyond a small tolerance
-    (0.5 K, announced inside it): a device that mixes two solutions of
-    different temperature would need an enthalpy balance on the mixing share,
-    and nothing here models one.
+    TEMPERATURE: the device is ADIABATIC and does no shaft work, so
+    SUM H(out) = SUM H(in) on the energy report's own enthalpy surface
+    (`flashState::priceState`): ONE common outlet temperature (C661 slice PX)
+    is the root of that balance, and the dissipation below warms the outlets
+    (about 0.03 K on a seawater RO exchanger).  It is announced with the
+    dissipation.  Where the package cannot price a component on the formation
+    surface the outlets stay isothermal (each at the other inlet's
+    temperature) and that is announced with its reason.  Two inlets more than
+    0.5 K apart are still REFUSED (0.5 K, announced inside it).
 
-    ENERGY: the device does no work on the fluid beyond the exchange of
-    pressure, and publishes Q_kW = 0.  On the engine's liquid enthalpy
-    surface h(T), with T unchanged, each outlet's enthalpy is its parts',
-    so the unit's own first law closes exactly.  What it DISSIPATES,
+    ENERGY: the device publishes Q_kW = 0 and does no work on the fluid
+    beyond the exchange of pressure; its first law closes on the report.
+    What it DISSIPATES,
         W_lost = (Q_HPin P_HPin + Q_LPin P_LPin)
                - (Q_HPout P_HPout + Q_LPout P_LPout)  = (1 - eta) x (input),
-    is published (`dissipation_kW`, `specificEnergy_kWh_m3` per m3 of
-    pressurised seawater) and is NOT put on any stream, exactly as the pump's
-    useful work v dP is not (Pump.cpp states why: the surface carries no
-    pressure term).  The booster duty the device leaves to be paid,
+is published (`dissipation_kW`, `specificEnergy_kWh_m3` per m3 of
+    pressurised seawater) and appears as the outlet temperature rise
+    (`dissipationHeating_K`, `T_HPout`, `T_LPout`).  The booster duty the device leaves to be paid,
         boosterDuty_kW = Q_HPout (P_target - P_HPout) / 1000,
     is the HYDRAULIC duty (eta_pump = 1); the booster unit in the flowsheet
     publishes its own shaft power with its own efficiency.

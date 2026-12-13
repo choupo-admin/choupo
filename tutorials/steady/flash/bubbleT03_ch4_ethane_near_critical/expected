@@ -1,0 +1,30 @@
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+stream  liquid                 F                0.000277777777778  1e-4
+stream  liquid                 T                250                1e-4
+stream  vapour                 F                0.000277777777778  1e-4
+stream  vapour                 T                320                1e-4
+kpi     bubble                 P                6400000            1e-4
+# ANCHOR (never refreshed by --record): the bubble temperature of an INDEPENDENT
+# Peng-Robinson envelope continuation on the same critical constants (C682,
+# 2026-12-12; 1e-3 K).  The one-variable search was refused here before C682.
+kpi     bubble                 T_bubble         236.0738           5e-6     anchor
+kpi     bubble                 converged        1                  1e-4
+kpi     bubble                 envelopeCrossings 2                  1e-4
+kpi     bubble                 onEnvelope       1                  1e-4
+kpi     bubble                 y_CH4            0.775502842561     1e-4
+kpi     bubble                 y_ethane         0.224497157439     1e-4
+kpi     dew                    P                4000000            1e-4
+# ANCHOR (never refreshed by --record): the dew temperature of the same independent
+# continuation (C682, 2026-12-12; 1e-3 K).  Refused before C682.
+kpi     dew                    T_dew            259.1819           5e-6     anchor
+kpi     dew                    converged        1                  1e-4
+kpi     dew                    envelopeCrossings 2                  1e-4
+kpi     dew                    onEnvelope       1                  1e-4
+kpi     dew                    x_CH4            0.219175559984     1e-4
+kpi     dew                    x_ethane         0.780824440016     1e-4
+boundary global               H_feeds_kW       0                  1e-4
+boundary global               Q_boundary_kW    0                  1e-4
+boundary global               H_products_kW    0                  1e-4
+boundary global               noBoundary       true               exact

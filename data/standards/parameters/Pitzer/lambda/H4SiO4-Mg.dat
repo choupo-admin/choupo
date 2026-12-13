@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Pitzer neutral-species interaction parameter lambda(H4SiO4,Mg) --- dissolved
+  silica (the aqueous SiO2 of the amorphous-silica dissolution reaction
+  SiO2(s) + 2 H2O = H4SiO4, silica.dat) with the ion Mg, 25 C.
+  Role: the salting-out second virial of the NEUTRAL silica with one ion, in
+  the pitzerHMW engine: ln gamma(H4SiO4) = 2 sum_i lambda_i m_i.
+  Source: Azaroual, Fouillac & Matray, Chem. Geol. 140 (1997) 155-165, Table 1
+  (p. 157), lambda(SiO2(aq)-Mg) at 25 C.  Azaroual gives ONE value for Mg2+ and Ca2+ ("a same value for both Mg and Ca", p. 159); Table 1 p. 157.
+  Temperature: the paper gives the ten-term function Eq. (9) p. 159 with the
+  constants of Table 2 (p. 159) to 250 C; this record carries the 25 C value
+  only (Table 2 evaluated at 298.15 K reproduces Table 1 to 4 digits for Na,
+  K, SO4 and Mg/Ca).  The T function is in the C661 theory fragment.
+  Basis: fitted by the authors to Marshall & Chen's amorphous-silica
+  solubilities in salt solutions, relative to the pure-water solubility
+  (Setchenow form): in-sample.
+\*-----------------------------------------------------------------------------*/
+recordType electrolyteMixingParameter;
+schemaVersion 1;
+kind lambda;
+n H4SiO4;
+ion Mg;
+value 0.2925;
+source "Azaroual, Fouillac & Matray, Chem. Geol. 140 (1997) 155-165, Table 1 (p. 157), 25 C";

@@ -452,7 +452,7 @@ describe("one-flux-many-units: the lesson", () => {
     }
     //  the membrane's osmotic term is taken between the wall and the permeate, as the chapter says
     expect(tree("src/unitOperations/membrane/transport/SolutionDiffusion.cpp"))
-      .toMatch(/osm\.osmoticPressure\(\{cm\[s\], nu, T_K\}\)\s*- osm\.osmoticPressure\(\{cp\[s\], nu, T_K\}\)/);
+      .toMatch(/osm\.pressureDifference\(cm, cp, nuv, T_K\)/);
     //  the tray's ratio is m G/L
     expect(tree("src/unitOperations/distillation/TrayEfficiency.H")).toContain("lambda = m G / L");
   });

@@ -32,7 +32,9 @@ top of each entry and elided in per-op examples.
 
 ### `isothermalFlash`  (alias: `flash`)
 Vapour-liquid (or LL, or VLLE) flash at fixed (T, P).  Newton in V/F
-(`Kvec` + Rachford-Rice) with `Wegstein` outer loop on γᵢ.
+(`Kvec` + Rachford-Rice) with `Wegstein` outer loop on γᵢ.  The VL outer loop
+ends on the EQUILIBRIUM RESIDUAL, not on the step: see "A SMALL STEP IS NOT A
+SOLUTION" below.
 
 `operation` — all optional (a flash is a KNOB-LESS separator):
 ```
@@ -79,6 +81,23 @@ warning "the Rachford-Rice function g(V) is nearly flat" only when the V the
 residual test had accepted moved by more than 1e-6.  A close boiler Newton
 solved well (alpha 1.02, |dg/dV| ~ 1e-4) prints nothing.  Theory Guide
 `sec:rr-ill-conditioned`.
+
+**A SMALL STEP IS NOT A SOLUTION** (C669).  The VL outer loop is converged when
+`max_i |ln f_i^L - ln f_i^V|` at the PUBLISHED state is below `fugacityTol`
+(default 1e-8; `operation { fugacityTol ...; }`, see `dict-syntax.md`); the step
+`|dx| < compositionTol` (1e-6) only triggers the test.  Not met: Newton on
+ln K finishes the root; inside 100 x `fugacityTol` the state is published with
+the warning "flash equilibrium at the K-function's resolution" (PC-SAFT density
+roots, differenced ln phi); above that the flash is UNCONVERGED ("flash outer
+loop exhausted", non-zero exit), never a published equilibrium.  Near a critical
+point the substitution contracts slowly and a 1e-6 step stood 7e-3 (in ln f)
+from the answer: methane + ethane, Peng-Robinson, 295 K, 53 bar, z_CH4 0.15,
+V/F 0.7306 before, 0.794659 now (witness
+`tutorials/steady/flash/flash26_ch4_ethane_near_critical`).  The same verdict
+holds for `bubbleT`/`dewT` and the column's bubble and dew points.  A column
+distillate with no bubble point carries the vapour fraction of its own
+equilibrium at the published (T, P, z), so a dew-point stream is not priced on
+the flash's last digit.  Theory Guide `sec:flash-equilibrium-residual`.
 
 **When the answer is SINGLE-PHASE** (the (T, P) sits outside the two-phase
 band), the flash does not refuse: it reports the regime (`Regime:
@@ -131,7 +150,13 @@ not a `Q` key here (the key was removed on purpose: "heat is a stream").
 
 ### `bubbleT`
 Newton-1D in T on `Σᵢ Kᵢ(T) xᵢ = 1` at fixed P.  On a `phiPhi` package the
-incipient vapour is iterated at every T (Wilson-seeded; EX-05).
+incipient vapour is iterated at every T (Wilson-seeded; EX-05).  On a `phiPhi`
+package a point the verdict refuses (the K-function's search lost near the
+mixture's critical point, or the stability certificate failing it) is read on the
+traced phase envelope of the liquid's composition and the run says so: `fast path
+refused (...); the point was located on the traced phase envelope` (C682 S2);
+above the cricondenbar it is refused quoting the cricondenbar (Theory
+`sec:saturation-on-envelope`; witness `bubbleT03_ch4_ethane_near_critical`).
 ```
 operation { P <Pa>; }
 ```
@@ -143,8 +168,14 @@ a root whose liquid equals the vapour on COINCIDENT cubic roots (the trivial
 root, pure components included) or an incipient liquid that does not settle is
 reported NOT converged with the physics named; a pure fluid below its critical
 point and an azeotrope (two roots) are genuine; the T bracket is 100-700 K (EX-05).
+A refused point is read on the traced phase envelope as for `bubbleT` (both dew
+temperatures between the critical pressure and the cricondenbar are returned).
+`operation { T <K>; }` in place of `P` returns the dew PRESSURE of the vapour at
+that T, always read on the envelope: between the critical temperature and the
+cricondentherm there are two roots, the ordinary dew point and the retrograde one
+above it (C682 S2; phi-phi package only, refused by name otherwise).
 ```
-operation { P <Pa>; }
+operation { P <Pa>; }   // or { T <K>; }
 ```
 
 ## Reactors
@@ -1337,7 +1368,9 @@ is published, never corrected; a feed that cannot fill the duct is
 ANNOUNCED as under-flushed, with the effective mixing).  Its design sheet
 (`type pressureExchanger` in the postDict's `sizing { units ( ... ) }`,
 `designRules { ratedFlowPerUnit 60 m3/h; source "..."; }`) is an array of
-rotors, `ceil(Q_LP / ratedFlowPerUnit)`, NOT costed (no Turton set covers
+rotors, `ceil(Q_LP / ratedFlowPerUnit)` or, declared, `installed { count N;
+source "..."; reason "..."; }` (announced; refused when Q_LP/N leaves
+[minFlowPerUnit, ratedFlowPerUnit]), NOT costed (no Turton set covers
 it).  Witness `membrane27_swro_energy_recovery`: HP pump + exchanger +
 booster + one SW30HR-380 stage, the specific energy decomposed.  Record:
 `docs/design/a-pressure-exchanger-is-three-balances.md`.

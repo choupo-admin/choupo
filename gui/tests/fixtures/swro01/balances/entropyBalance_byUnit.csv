@@ -1,0 +1,21 @@
+unit,type,S_in_W_per_K,S_out_W_per_K,sum_Q_over_T_W_per_K,S_gen_W_per_K,tolerance_W_per_K,Q_heat_kW,T_heat_received_K,T_heat_rejected_K,S_gen_without_implied_heat_W_per_K,outcome,reason,detail,heat_basis
+IntakeChamber,mixer,1.004063e+07,1.004063e+07,0.000000e+00,2.910383e-08,2.253681e+02,0.000000e+00,298.150,298.150,2.910383e-08,HOLDS,,,declared duty at the unit's stream temperature (hottest for a heat received; coldest for a heat rejected)
+IntakePump,pump,1.004063e+07,1.004085e+07,0.000000e+00,2.209569e+02,2.253703e+02,0.000000e+00,298.158,298.150,2.209569e+02,HOLDS,,,none
+MediaFilters,storageTank,1.004085e+07,1.004085e+07,0.000000e+00,0.000000e+00,2.253725e+02,0.000000e+00,298.158,298.158,0.000000e+00,HOLDS,,,none
+CartridgeFilters,storageTank,1.004085e+07,1.004085e+07,0.000000e+00,0.000000e+00,2.253725e+02,0.000000e+00,298.158,298.158,0.000000e+00,HOLDS,,,none
+FeedMix,mixer,1.072783e+07,1.072881e+07,-7.987874e+02,1.773895e+03,2.408005e+02,-2.381585e+02,298.229,298.150,1.773895e+03,HOLDS,,,declared duty at the unit's stream temperature (hottest for a heat received; coldest for a heat rejected)
+Split,splitter,1.072881e+07,1.072881e+07,0.000000e+00,-1.818989e-09,2.408102e+02,0.000000e+00,298.150,298.150,-1.818989e-09,HOLDS,,,none
+HPpump,pump,5.085273e+06,5.090810e+06,0.000000e+00,5.537661e+03,1.141953e+02,0.000000e+00,298.560,298.150,5.537661e+03,HOLDS,,,none
+PX,pressureExchanger,1.082511e+07,1.082707e+07,0.000000e+00,1.953117e+03,2.430391e+02,0.000000e+00,298.184,298.150,1.953117e+03,HOLDS,,,declared duty at the unit's stream temperature (hottest for a heat received; coldest for a heat rejected)
+Booster,pump,5.075704e+06,5.075957e+06,0.000000e+00,2.533139e+02,1.139313e+02,0.000000e+00,298.203,298.184,2.533139e+02,HOLDS,,,none
+Join,mixer,1.016677e+07,1.015834e+07,-8.428671e+03,3.704750e+00,2.281003e+02,-2.513008e+03,298.560,298.150,3.704750e+00,HOLDS,,,declared duty at the unit's stream temperature (hottest for a heat received; coldest for a heat rejected)
+RO1,spiralWoundModule,1.015834e+07,1.014446e+07,-2.334476e+04,9.462708e+03,2.278773e+02,-6.960240e+03,298.150,298.150,9.462708e+03,HOLDS,,,declared duty at the unit's stream temperature (hottest for a heat received; coldest for a heat rejected)
+CausticDoser,reagentDoser,4.964731e+06,4.964793e+06,0.000000e+00,6.178257e+01,1.114312e+02,0.000000e+00,298.153,298.150,6.178257e+01,HOLDS,,,none
+Pass2Pump,pump,4.964793e+06,4.965871e+06,0.000000e+00,1.077568e+03,1.114426e+02,0.000000e+00,298.229,298.153,1.077568e+03,HOLDS,,,none
+RO2a,spiralWoundModule,4.965871e+06,4.966065e+06,-2.978016e+03,3.172152e+03,1.114554e+02,-8.881308e+02,298.229,298.229,3.172152e+03,HOLDS,,,declared duty at the unit's stream temperature (hottest for a heat received; coldest for a heat rejected)
+RO2b,spiralWoundModule,1.535808e+06,1.535826e+06,-6.565078e+02,6.746966e+02,3.446929e+01,-1.957897e+02,298.229,298.229,6.746966e+02,HOLDS,,,declared duty at the unit's stream temperature (hottest for a heat received; coldest for a heat rejected)
+ProductMix,mixer,4.279097e+06,4.277839e+06,-1.258677e+03,2.378734e-01,9.602686e+01,-3.752745e+02,298.229,298.150,2.378734e-01,HOLDS,,,declared duty at the unit's stream temperature (hottest for a heat received; coldest for a heat rejected)
+Remineralisation,storageTank,4.277839e+06,4.277839e+06,0.000000e+00,0.000000e+00,9.601427e+01,0.000000e+00,298.150,298.150,0.000000e+00,HOLDS,,,none
+Disinfection,storageTank,4.277839e+06,4.277839e+06,0.000000e+00,0.000000e+00,9.601427e+01,0.000000e+00,298.150,298.150,0.000000e+00,HOLDS,,,none
+ProductTank,storageTank,4.277839e+06,4.277839e+06,0.000000e+00,0.000000e+00,9.601427e+01,0.000000e+00,298.150,298.150,0.000000e+00,HOLDS,,,none
+PLANT,,1.004248e+07,1.002920e+07,-3.746542e+04,2.419179e+04,3.063106e+03,-1.117060e+04,,,,HOLDS,,,sum of unit rows

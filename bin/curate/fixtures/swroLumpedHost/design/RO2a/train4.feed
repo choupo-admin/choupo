@@ -1,0 +1,59 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  EQUIPMENT SPECIFICATION SHEET -- WRITTEN BY THE RUN.
+
+  This file is REGENERATED WHOLE on every run: the `design/`
+  tree is removed and rebuilt, exactly as `converged/` is.  Do
+  not edit it -- an edit is destroyed by the next run without a
+  word.  The inputs that produced it are `system/postDict`'s
+  `sizing {}` block and the case's converged state.
+
+  It is a Choupo dictionary: every value carries the unit it is
+  in, named as the dict grammar names it.  The units are the
+  ones the SIZER declared where it computed the value; they are
+  not all canonical SI, which is why each one is written down.
+\*---------------------------------------------------------------------------*/
+
+recordType  designSheet;
+
+unit        "RO2a";
+tag         PH-104D;
+equipment   pipeHeader;
+item        train4.feed;
+material    SS316;
+basis       "feed header on stream feed2: Q = m / rho / 6 trains (rho 997.048 kg/m3 from the case's package at the stream's own state); D_required = sqrt(4 Q / (pi v_max)) with v_max 2 m/s; the smallest declared bore not below it is taken and its velocity must stay >= v_min 1 m/s; dP/L = f/D rho v^2/2 with f from Churchill at Re 722718, eps/D 0.0001125; viscosity 0.000966 Pa.s (the case's liquid-viscosity model).  The velocity window is assumed (typical 1-2 m/s of a commercial RO plant's piping (Netsol Water, 'How to design pipe size in a commercial RO plant', read 2026-11-02; a vendor page for small plants, not specific to seawater or to a header); no open SWRO source gave a window (searched: FilmTec design guidelines, vendor pages)); the bores are assumed (author-set list of inside diameters, standing for the bores the plant can buy; no pipe schedule table is carried (ASME B36.10, DIN and ISO tables are no-grant standards)).  Not modelled: the header's length and fittings, its wall and pressure class, the change of flow along the manifold (sized at the train's full flow), surge";
+
+//  AN ITEM ATTACHED TO A STREAM (a storage tank, a header pipe): it is sized from
+//  the stream below, its own flow and state, not from the unit's ports.
+inlets
+{
+    port0
+    {
+        global      "feed2";
+        bc          interior;
+        T           298.20827 K;
+        P           1073930 Pa;
+        F           73.04325 kmol/s;
+        mdot        1315.973 kg/s;
+        vapourFraction 0;
+    }
+}
+
+sizing
+{
+    density               997.04811 kg/m3;
+    flow                  791.92146 m3/h;
+    flowPlant             4751.5288 m3/h;
+    frictionFactor        [0 0 0 0 0] 0.014075709;
+    headerNominalDiameter 0.4 m;
+    nominalInsideDiameter 0.4 m;
+    pressureDropPerMetre  53.757107 Pa/m;
+    relativeRoughness     [0 0 0 0 0] 0.0001125;
+    requiredInsideDiameter 0.37422248 m;
+    reynolds              [0 0 0 0 0] 722717.76;
+    trainIndex            [0 0 0 0 0] 4;
+    trains                [0 0 0 0 0] 6;
+    velocity              1.7505308 m/s;
+    velocityMax           2 m/s;
+    velocityMin           1 m/s;
+    viscosity             0.000966 Pa.s;
+}

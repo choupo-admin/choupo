@@ -268,7 +268,12 @@ SecondLawCounts writeSecondLaw(const ReportContext& ctx,
         for (std::size_t i = 0; i < units.size(); ++i) plant.members.push_back(i);
         groups.push_back(std::move(plant));
     }
-    struct GroupRow { Row r; int judged = 0, total = 0; bool boundaryPriced = true; };
+    struct GroupRow
+    {
+        Row r; int judged = 0, total = 0; bool boundaryPriced = true;
+        //  C661 B1: the boundary streams, for the least work of separation.
+        std::vector<const ProcessStream*> bIn, bOut;
+    };
     std::vector<GroupRow> grows;
     for (const Group& g : groups)
     {
@@ -308,6 +313,7 @@ SecondLawCounts writeSecondLaw(const ReportContext& ctx,
                 if (!v.ok) { gr.boundaryPriced = false; continue; }
                 (side ? gr.r.Sout : gr.r.Sin) += v.S;
                 (side ? gr.r.Hout : gr.r.Hin) += v.H;
+                (side ? gr.bOut : gr.bIn).push_back(sp);
             }
         if (gr.total == 0)
         {
@@ -387,7 +393,89 @@ SecondLawCounts writeSecondLaw(const ReportContext& ctx,
     {
         std::ofstream f(balancesDir / "exergyBalance_byUnit.csv");
         f << "unit,type,Ex_in_kW,Ex_out_kW,W_kW,Ex_heat_kW,Ex_destroyed_kW,"
-             "efficiency,outcome,reason\n";
+             "efficiency,outcome,reason,Ex_boundary_kW,W_sep_min_kW,Ex_residual_kW,"
+             "eta_II,W_sep_min_reason\n";
+        //  C661 B1 (docs/design/c661-b1-theory.tex, sec:least-work-separation):
+        //  the least work of separating the boundary streams' COMPOSITIONS at
+        //  (T0, P0), each priced as a liquid through the package (an aqueous
+        //  electrolyte through the aqueous caloric door, which refuses by
+        //  name).  Utility media are left out: their composition does not
+        //  change across the group.
+        struct LeastWork
+        {
+            bool ok = false; scalar W = 0.0; std::string why;
+        };
+        const auto leastWork = [&](const GroupRow& g) -> LeastWork
+        {
+            LeastWork lw;
+            const scalar P0 = 101325.0;
+            const auto gOf = [&](const ProcessStream& s) -> scalar
+            {
+                for (const scalar x : s.s)
+                    if (x > 0.0)
+                        throw std::runtime_error("stream '" + s.name
+                            + "' carries a precipitated solid (no least-work rung)");
+                const scalar h = ctx.thermo.H_stream_formation(T0, P0, 0.0, s.z);
+                const scalar sv = ctx.thermo.S_stream_formation(T0, P0, 0.0, s.z);
+                const scalar G = s.F * (h - T0 * sv);
+                if (!std::isfinite(G))
+                    throw std::runtime_error("non-finite G for stream '" + s.name + "'");
+                return G;
+            };
+            //  A component above its critical temperature at T0 has no liquid
+            //  there: its liquid leg is a continued numerical surface, not a
+            //  state, so the re-pricing "as a liquid" has no meaning for a
+            //  stream that carries it (a permanent gas: H2, CO, N2, O2, CH4).
+            //  Refused BY NAME and BEFORE any stream is priced, so a gas-phase
+            //  plant reads no liquid record for a number it does not print.
+            const auto liquidAtT0 = [&](const ProcessStream& s)
+            {
+                for (std::size_t i = 0; i < s.z.size(); ++i)
+                {
+                    if (!(s.z[i] > 0.0)) continue;
+                    const scalar Tc = ctx.thermo.comp(i).Tc();
+                    if (std::isfinite(Tc) && Tc > 0.0 && Tc <= T0)
+                        throw std::runtime_error("stream '" + s.name + "' carries "
+                            + ctx.thermo.comp(i).name() + " above its critical temperature"
+                              " at T0 (no liquid to price it as; no gas-phase least-work rung)");
+                }
+            };
+            try
+            {
+                for (int side = 0; side < 2; ++side)
+                    for (const ProcessStream* sp : (side ? g.bOut : g.bIn))
+                        if (sp->category.empty()) liquidAtT0(*sp);
+                for (int side = 0; side < 2; ++side)
+                    for (const ProcessStream* sp : (side ? g.bOut : g.bIn))
+                    {
+                        if (!sp->category.empty()) continue;
+                        lw.W += (side ? 1.0 : -1.0) * gOf(*sp);
+                    }
+                lw.ok = true;
+            }
+            catch (const std::exception& ex)
+            {
+                lw.why = clean(ex.what());
+            }
+            return lw;
+        };
+        std::map<std::string, std::size_t> groupIndex;
+        for (std::size_t g = 0; g < groups.size(); ++g) groupIndex[groups[g].label] = g;
+        const auto lwLine = [&](const std::string& name, const Row& r, bool judgedNumbers)
+        {
+            const auto gi = groupIndex.find(name);
+            if (gi == groupIndex.end() || !judgedNumbers) { f << ",,,,"; return; }
+            const GroupRow& g = grows[gi->second];
+            const scalar exB = (r.Hout - T0 * r.Sout) - (r.Hin - T0 * r.Sin)
+                             - (r.Q - T0 * r.SQ);
+            f << num(exB) << ",";
+            const LeastWork lw = leastWork(g);
+            if (!lw.ok) { f << ",,," << lw.why; return; }
+            f << num(lw.W) << "," << num(exB - lw.W) << ",";
+            if (r.W > 0.0) f << num(lw.W / r.W);
+            f << ",";
+            if (!(r.W > 0.0)) f << "no net shaft work supplied";
+        };
         const auto line = [&](const std::string& name, const std::string& type,
                               const Row& r, bool priced, bool judgedNumbers)
         {
@@ -417,7 +505,9 @@ SecondLawCounts writeSecondLaw(const ReportContext& ctx,
                 f << ",";
             }
             else f << ",,,,";
-            f << r.outcome << "," << r.reason << "\n";
+            f << r.outcome << "," << r.reason << ",";
+            lwLine(name, r, judgedNumbers && priced);
+            f << "\n";
         };
         for (std::size_t i = 0; i < units.size(); ++i)
             line(units[i].name, units[i].type, rows[i], rows[i].priced,
@@ -439,6 +529,17 @@ SecondLawCounts writeSecondLaw(const ReportContext& ctx,
           << "efficiency,\"1 - destroyed/(work + heat exergy supplied) where one is"
              " supplied; else work delivered/(work delivered + destroyed); empty"
              " where neither is defined or the value leaves [0;1]\"\n"
+          << "Ex_boundary_kW,\"SECTOR and PLANT rows: Ex_out - Ex_in - Ex_heat over"
+             " the boundary streams (exergy delivered to the outlets); not the least"
+             " work of separation\"\n"
+          << "W_sep_min_kW,\"SECTOR and PLANT rows: sum G(outlet) - sum G(inlet), each"
+             " boundary stream's composition re-priced as a liquid at (T0, 101325 Pa)"
+             " through the package (electrolytes: the aqueous caloric door); blank with"
+             " the reason where it refuses\"\n"
+          << "Ex_residual_kW,\"Ex_boundary - W_sep_min: residual pressure and heat"
+             " leaving with the outlets\"\n"
+          << "eta_II,\"W_sep_min / net shaft work supplied (blank where no net work"
+             " is supplied)\"\n"
           << "severity,ALARM\n";
     }
 

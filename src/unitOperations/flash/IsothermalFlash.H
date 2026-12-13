@@ -40,6 +40,7 @@ Description
 
 #pragma once
 
+#include "unitOperations/flash/SaturationVerdict.H"
 #include "core/Dictionary.H"
 #include "core/Types.H"
 #include "thermo/ThermoPackage.H"
@@ -70,6 +71,12 @@ struct FlashSolution
     sVector K;
     int     iterations = 0;
     scalar  residual   = 0.0;
+    //  C669: max_i |ln f_i^L - ln f_i^V| at the published two-phase state
+    //  (0 on a single phase and in an ideal world, where K does not depend
+    //  on composition), and the Newton-on-ln-K iterations that finished the
+    //  outer loop (0 when substitution alone met fugacityTol).
+    scalar  equilibriumResidual = 0.0;
+    int     newtonLnKIterations = 0;
     bool    converged  = false;
     std::string regime;   // "subcooled liquid" | "two-phase" | "superheated vapor"
 
@@ -155,6 +162,15 @@ struct FlashOptions
     scalar           wegsteinQmin   = -5.0;
     scalar           wegsteinQmax   =  0.0;
     scalar           compositionTol = 1.0e-6;
+    //  C669: the VL outer loop's VERDICT.  The loop is converged when the
+    //  equilibrium residual of the PUBLISHED state,
+    //      max_i | ln K_i(x, y) - ln(y_i / x_i) |
+    //  (= max_i |ln f_i^L - ln f_i^V|: phi-phi  ln(x phi^L) - ln(y phi^V),
+    //  gamma-phi  ln(x gamma f^0L) - ln(y phi^V P)), is below this value.
+    //  `compositionTol` on the step |dx| is only the TRIGGER that asks the
+    //  question; a small step is not an equilibrium (Theory Guide,
+    //  sec:flash-equilibrium-residual).
+    scalar           fugacityTol    = saturationVerdict::fugacityTolDefault;
     int              maxOuterIter   = 100;
     PhaseSet         phaseSet       = PhaseSet::VL;
 

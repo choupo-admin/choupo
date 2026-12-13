@@ -293,3 +293,18 @@ numerical review):
 
 When a student's design depends on one of these numbers, say which line of
 the table it comes from and that the value is known to be off.
+
+### Aqueous solution of ions in the unit density door (`ionVolume`, C661 slice V)
+
+A component that is an ion (or neutral aqueous species) with a catalogue species record
+`species/<name>.dat` carrying `volumetric { V0 ...; convention ...; Trange (lo hi); }`
+is priced by the leaf `ionVolume` (v_i = V0, Millero 1971, conventional scale V0(H+) = 0),
+mixed with the water leaf by `idealMixing`: rho = (m_w + sum n_i M_i) / (V_w(T,P) + sum n_i V0_i).
+It is the LAST rung for a component: a pure fluid, reference equation, record `Vliq`/Tc,Pc and
+the declared `massWithoutVolume` come first, so a case priced before is priced the same.
+Refusals: a species with a record but no V0 is named in the "Passed over" list (no volume is
+planted; add `volumetric { V0 }` with its source, or declare `massWithoutVolume`); T outside the
+record's `Trange` (293-303 K for the Millero 25 C table) is a typed hard-domain error. No Masson
+concentration term (no slope in the records): the dilute-reference law, seawater strength about
++0.1 % on rho. Theory: Theory Guide, label `sec:aqueous-density-ions`.
+

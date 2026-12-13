@@ -1825,7 +1825,11 @@ def observe_reads(root, caseDir, held):
                CHOUPO_RECORD_LEDGER=str(ledger))
     env.pop("CHOUPO_PINS", None)
     r = subprocess.run([str(binary), "."], cwd=str(work), env=env,
-                       capture_output=True, text=True, timeout=900)
+                       capture_output=True, text=True,
+                       #  900 s holds every case but one: the ion-basis seawater plant closes its
+                       #  recycle in about seventeen minutes (C661); CHOUPO_PIN_TIMEOUT raises the limit
+                       #  for that observation, the default is unchanged.
+                       timeout=float(env.get("CHOUPO_PIN_TIMEOUT", "900")))
     expectFail = (Path(caseDir) / ".expect-nonconvergence").exists()
     if r.returncode != 0 and not expectFail:
         tail = "\n".join((r.stdout + "\n" + r.stderr).splitlines()[-20:])

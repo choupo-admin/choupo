@@ -9,6 +9,19 @@ formula "BaSO4";
 
 solidPhases
 {
+    // Monnin (1999) set: use WITH pairs/Pitzer Ba-Cl, Ba-SO4 (zero), psi Ba-Na-Cl and
+    // chemistry/BaSO4aq-formation.dat -- the Ksp is only valid with the activity
+    // coefficients it was derived with (Monnin 1988, Chem. Geol. 71, p. 290).  Chem. Geol. 153 (1999)
+    // 187-209, Eq. (13) p. 192: ln Ksp = 275.053 - 43.014 ln T - 15806.30/T (fit to
+    // Blount 1977 pure-water solubility to 250 C): log Ksp(25 C) = -10.005; dH =
+    // +24.755 kJ/mol, dS = -108.5 J/mol/K, dCp = -357.2 J/mol/K (all at 298.15 K).
+    // Monnin 1988 (Chem. Geol. 71, section 4.2, pp. 290-291) has -10.008, the
+    // same within 0.003.  Differs from `barite` below (PHREEQC, -9.88) by 0.125 in log.
+    bariteMonnin1999
+    {
+        dissolutionReaction { masters ( { ion Ba; nu 1; } { ion SO4; nu 1; } ); }
+        equilibrium { logK25 -10.005; dH 24755; analytic ( 119.4540 0 -6864.59 -43.014 ); source "Monnin, Chem. Geol. 153 (1999) 187-209, Eq. (13) p. 192"; }
+    }
     barite
     {
         dissolutionReaction { masters ( { ion Ba; nu 1; } { ion SO4; nu 1; } ); }

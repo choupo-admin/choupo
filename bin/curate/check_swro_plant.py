@@ -15,19 +15,35 @@ one place they are typed beside a recomputation) and requires the engine's
 result to reproduce them.
 
 WHAT THIS CHECKS.
+  THE CASE IS ON THE ION BASIS SINCE C661 (Table 2's analysis on Pitzer-HMW, a
+  solved pH, a caustic doser, rejections typed as numbers), and one run of it
+  costs seventeen minutes.  Arms (a), (b), (c2), (e) to (j) and (l) read THE
+  SHIPPED CASE's own run.  Arms (c), (d), (k) and (m) keep their defects and
+  run on THE LUMPED HOST, bin/curate/fixtures/swroLumpedHost: the plant as it
+  shipped before (lumped NaCl, ideal package, boron split at a declared pH
+  from the sheet's rated tests), under a second per run.  The sizers, the
+  layout and the split are the same code on either basis.
   (a) THE PLANT'S NUMBERS from the result JSON, by arithmetic on stream masses
-      and the declared densities, not on the engine's own KPIs: the product is
+      and the module's own density, not on the engine's KPIs: the product is
       the PDF's 98 664 m3/day (0.05 %); the first pass's volumetric recovery is
       its 47.2 % (0.1 %); the second pass's recovery lies in the PDF's 84-90 %;
-      the concentrate recycled is exactly what the second pass did not
-      permeate; the plant's mass closes (intake = product + brine); the
-      exchanger's two flows balance (|imbalance| < 1e-3); the permeate meets
-      the PDF's targets (TDS < 400 mg/L -- as NaCl-equivalent scaled by the
-      lump's 7 % -- and boron < 0.5 mg/L).
-  (b) THE FEED is Table 2 of the PDF: the twelve ions are summed to their
-      osmotic NaCl equivalent and the boron to B, and the `seawater` stream
-      carries exactly that per m3 at the declared 1025 kg/m3.
-  (c) THE BORON SPLIT (DEV.md 4c C198, Stage 1).  The module records carry the
+      the dosed stream is the first-pass permeate plus the caustic dose; the
+      concentrate recycled is exactly what the second pass did not permeate;
+      the plant's mass closes with the dose as a stream (intake + dose =
+      product + brine); the exchanger's two flows balance (|imbalance| <
+      1e-3); the permeate meets the PDF's targets (dissolved solids < 400
+      mg/L, every solute component summed; boron < 0.5 mg/L).
+  (b) THE INTAKE is Table 2 of the PDF, ION BY ION, recomputed from the
+      stream's moles: the carbonate as bicarbonate plus hydroxide, the
+      analysis' charge imbalance closed on chloride, the stream electroneutral,
+      no lumped solute left.
+  (c2) BORON ON THE SHIPPED CASE: each module SOLVES its pH, the component's
+      rejection is the recombination of the declared pair (acid 0.5, base 1)
+      at the engine's alpha, alpha is 1/(1 + 10^(pKa' - pH)) of the published
+      pair, the doser reaches pH 10 and the second pass's first stage solves
+      that pH.
+  (c) ON THE HOST -- THE BORON SPLIT FROM RATED TESTS (DEV.md 4c C198, Stage
+      1).  The module records carry the
       PDF's two boron tests (91 % at pH 8; 95 % at pH 10), the engine's
       rated-test KPIs reproduce them, and each module splits boron into boric
       acid and borate at its DECLARED pH (8.2 for the first pass, Table 2;
@@ -40,7 +56,7 @@ WHAT THIS CHECKS.
       second pass at pH 9 raises the product's boron; the run announces the
       frozen split and the assumed base.  The full recomputation is
       check_boron_split.py's.
-  (d) REFUSALS BY NAME: a unit whose rejection list omits the boron
+  (d) ON THE HOST -- REFUSALS BY NAME: a unit whose rejection list omits the boron
       solute present in its feed, one whose module record has no boron test, a car park that
       cannot hold its bays, a fence crossing with `at` on an east/west side.
   (e) THE LAYOUT, recomputed from the result's own geometry: no two
@@ -74,7 +90,7 @@ WHAT THIS CHECKS.
           published envelope;
       (j) the RO building: every bank, pump and array stands in its room, on the
           floor, inside the room's box;
-      (k) six more fixtures refuse by name: a pump with no rating, a pump too
+      (k) ON THE HOST, six more fixtures refuse by name: a pump with no rating, a pump too
           small for its train (naming the count), a bank with no rack size,
           vessels the trains cannot share, an exchanger above its pressure
           rating, per-train sizing with no trains declared.
@@ -87,7 +103,7 @@ WHAT THIS CHECKS.
           factor (written out HERE) and Darcy-Weisbach drop per metre
           recomputed from the postDict and the stream masses; the density is
           the package's as published and is only range-checked;
-      (m) three fixtures refuse by name (a fourth, no viscosity, is retired since C402: the package declares one): no velocity window, no bore that fits
+      (m) ON THE HOST, three fixtures refuse by name (a fourth, no viscosity, is retired since C402: the package declares one): no velocity window, no bore that fits
           (the message must give the largest declared bore, which the second,
           weaker refusal does not -- a sabotage survived without that word), a
           window above the nearest bore.
@@ -102,9 +118,9 @@ WHAT THIS DOES NOT CHECK, said plainly:
     product hold.  Reproducing the PDF's figures is the case's design, not a
     validation.
   * THE LAYOUT AGAINST ANY CODE OR THE REAL SITE: every position is author-set.
-  * THE FIRST LAW (UNAVAILABLE on this component set, as membrane27).
-  * BORON AS A COMPUTED-pH PHYSICS: the pH is a declared label of each module
-    (Stage 1); Stage 2 resolves it from the carbonate system (see (c)).
+  * THE FIRST AND SECOND LAW: the run's own closure gates hold them (C661).
+  * THE BORON HYPOTHESIS (acid 0.5, base 1): it is the case's declared pair,
+    recombined here, validated against nothing.
 """
 import json
 import math
@@ -122,6 +138,16 @@ import case_records  # noqa: E402  (C420: the probe copy has one home)
 
 ROOT = Path(__file__).resolve().parents[2]
 CASE = ROOT / "tutorials" / "plant" / "swro01_campoDalias"
+#  THE HOST OF THE FIXTURES (C661 C1).  The shipped plant is on the ion basis
+#  and one run of it costs seventeen minutes (20 recycle iterations of a
+#  Pitzer-HMW flowsheet), so a fixture copied from it cannot be afforded
+#  fourteen times; and it no longer carries the rated-test boron split with a
+#  declared pH that arm (c) and half of arm (d) hold.  Those arms keep their
+#  defects and run on the plant as it shipped before, lumped NaCl on an ideal
+#  package, kept as this gate's host (under a second per run): the sizers,
+#  the layout and the split are the same code on either basis.  The arms that
+#  read THE SHIPPED CASE (a, b, c2, e to j, l) read its own run.
+HOST = ROOT / "bin" / "curate" / "fixtures" / "swroLumpedHost"
 ENV = dict(os.environ, CHOUPO_HOME=str(ROOT))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import suite_cache  # noqa: E402  (the ONE home of the cache lookup and its STAMP)
@@ -143,7 +169,11 @@ PDF_IONS = {"Ca": (436.7, 40.078, 2), "Mg": (1358.7, 24.305, 2), "Na": (12009.4,
 PDF_B_MGL = 5.3
 PDF_TDS_MGL = 38697.2
 MW_NACL, MW_B = 58.44, 10.81
-RHO_SEA = 1025.0     # the PDF's seawater density (Table 2 is per m3 at it); NOT read from the case since C402
+RHO_SEA = 1025.0     # the PDF's seawater density in its recovery bookkeeping; NOT read from the case since C402
+RHO_INTAKE = 1026.5  # kg/m3: the density at which the case turned Table 2's mg/L into the intake's moles (the package's
+                     # own at the intake, 1026.51, read 2026-12-12; the intake is 9448.3 m3/h at it)
+MW_W = 18.01528
+PDF_SIO2_MGL, MW_SIO2 = 0.3, 60.084
 RHO_PERM = 1000.0    # the PDF's permeate water density -- its recovery is a permeate volume at this over a feed volume at RHO_SEA
 
 
@@ -172,7 +202,7 @@ def result_json(out: str):
 
 def fixture(tmp: Path, name: str, edit) -> Path:
     dst = tmp / name
-    case_records.copytree(CASE, dst, ignore=shutil.ignore_patterns("converged", "design", "reports",
+    case_records.copytree(HOST, dst, ignore=shutil.ignore_patterns("converged", "design", "reports",
                     "iterations", "log.*", "*.json"))
     edit(dst)
     return dst
@@ -188,7 +218,8 @@ def sub_file(p: Path, old: str, new: str, count: int = 1):
 # ---------------------------------------------------------------------------
 def arm_a(res):
     S, K = res["streams"], res["kpis"]
-    need = ("seawater", "feed1", "roFeed", "brine", "perm1", "perm2", "conc2", "spentBrine", "perm2a", "perm2b")
+    need = ("seawater", "feed1", "roFeed", "brine", "perm1", "perm2", "conc2", "spentBrine", "perm2a", "perm2b",
+            "dosed", "causticDose")
     if not all(n in S for n in need):
         fails.append("(a) the result lacks streams %s" % [n for n in need if n not in S])
         return
@@ -208,51 +239,94 @@ def arm_a(res):
     r1 = (m("perm1") / m("roFeed")) * (RHO_SEA / RHO_PERM)
     if rel(r1, PDF_R1) > 1e-3:
         fails.append("(a) the first-pass recovery is %.5f, the PDF's %.3f" % (r1, PDF_R1))
-    r2 = m("perm2") / m("perm1")
+    r2 = m("perm2") / m("dosed")
     if not (PDF_R2[0] <= r2 <= PDF_R2[1]):
         fails.append("(a) the second-pass recovery %.4f is outside the PDF's %.2f-%.2f" % (r2, *PDF_R2))
-    if rel(m("conc2"), m("perm1") - m("perm2")) > 1e-9:
+    #  The caustic is a STREAM since C661 (the doser's `supplies`): the second pass is fed the permeate plus the
+    #  dose, and the plant takes in the intake plus the dose.  The bands are the recycle's own (recycleTol 2e-6,
+    #  measured, system/solverDict): a tear stream is one iterate behind the stream that closes on it.
+    if rel(m("dosed"), m("perm1") + m("causticDose")) > 1e-9:
+        fails.append("(a) the dosed stream is not the first-pass permeate plus the caustic dose")
+    if rel(m("conc2"), m("dosed") - m("perm2")) > 1e-5:
         fails.append("(a) the recycled concentrate is not what the second pass did not permeate")
-    if rel(m("seawater"), m("perm2") + m("spentBrine")) > 1e-6:
-        fails.append("(a) the plant's mass does not close: intake %.6g, product + brine %.6g"
-                     % (m("seawater"), m("perm2") + m("spentBrine")))
-    if rel(m("feed1"), m("seawater") + m("conc2")) > 1e-6:
+    if rel(m("seawater") + m("causticDose"), m("perm2") + m("spentBrine")) > 1e-5:
+        fails.append("(a) the plant's mass does not close: intake + dose %.6g, product + brine %.6g"
+                     % (m("seawater") + m("causticDose"), m("perm2") + m("spentBrine")))
+    if rel(m("feed1"), m("seawater") + m("conc2")) > 1e-5:
         fails.append("(a) the first pass's feed is not the intake plus the recycle")
     if abs(K["PX"].get("flowImbalance", 1.0)) > 1e-3:
         fails.append("(a) the exchanger's flows are unbalanced: %r" % K["PX"].get("flowImbalance"))
-    # permeate quality from the streams' own composition
+    # permeate quality from the streams' own composition: every solute component is a dissolved solid
     z, F = S["perm2"]["composition"], S["perm2"]["F"]
-    vol = m("perm2") / 1000.0
-    nacl_gl = z["NaCl"] * F * MW_NACL / vol
-    b_mgl = z["boron"] * F * MW_B / vol * 1000.0
-    ions_mmol = sum(v[0] / v[1] for v in PDF_IONS.values())
-    nacl_eq_gl = ions_mmol / 2.0 * MW_NACL / 1000.0
-    factor = PDF_TDS_MGL / (nacl_eq_gl * 1000.0)       # real TDS per NaCl-equivalent
-    tds_mgl = nacl_gl * 1000.0 * factor
+    vol = m("perm2") / rho2
+    MW = res["componentMolarMass"]                     # kg/kmol, the engine's records (a dict by component)
+    tds_mgl = sum(z[c] * F * MW[c] for c in z if c != "water") / vol * 1.0e3
+    b_mgl = z["H3BO3"] * F * MW_B / vol * 1.0e3
     if tds_mgl >= PDF_TDS_MAX_MGL:
-        fails.append("(a) the product TDS %.1f mg/L (NaCl-eq x %.4f) is not below %g" % (tds_mgl, factor, PDF_TDS_MAX_MGL))
+        fails.append("(a) the product TDS %.1f mg/L is not below %g" % (tds_mgl, PDF_TDS_MAX_MGL))
     if b_mgl >= PDF_B_MAX_MGL:
         fails.append("(a) the product boron %.4f mg/L is not below %g" % (b_mgl, PDF_B_MAX_MGL))
-    return tds_mgl, b_mgl, prod_m3d, r1, r2, factor
+    return tds_mgl, b_mgl, prod_m3d, r1, r2, m("causticDose") * 3600.0
 
 
 def arm_b(res):
+    """(b) THE INTAKE IS TABLE 2, ION BY ION (C661).  Each ion's mg/L is recomputed from the stream's moles at
+    the density the case used.  Three declared departures, each recomputed: the carbonate enters as the same
+    moles of bicarbonate plus the same moles of the NaOH component (CO3-2 + H2O = HCO3- + OH-), taken off the
+    sodium; the analysis' own charge imbalance (4e-5 of the total) is closed on chloride; barium is not in
+    Table 2 (announced in the stream file)."""
     s = res["streams"]["seawater"]
     z, F, mass = s["composition"], s["F"], s["F_mass"]
-    vol = mass / RHO_SEA
-    nacl_gl = z["NaCl"] * F * MW_NACL / vol
-    b_mgl = z["boron"] * F * MW_B / vol * 1000.0
-    ions_mmol = sum(v[0] / v[1] for v in PDF_IONS.values())
-    want = ions_mmol / 2.0 * MW_NACL / 1000.0
-    if rel(nacl_gl, want) > 2e-4:
-        fails.append("(b) the feed's NaCl is %.4f g/L; Table 2's ions in osmotic NaCl equivalence give %.4f" % (nacl_gl, want))
-    if rel(b_mgl, PDF_B_MGL) > 2e-4:
-        fails.append("(b) the feed's boron is %.4f mg/L, Table 2's %.1f" % (b_mgl, PDF_B_MGL))
+    vol = mass / RHO_INTAKE                                       # m3/s
+    mmol = lambda c: z.get(c, 0.0) * F / vol * 1.0e3             # mmol/L
+    T = {k: v[0] / v[1] for k, v in PDF_IONS.items()}             # Table 2, mmol/L
+    want = {"Ca": T["Ca"], "Mg": T["Mg"], "K": T["K"], "Sr": T["Sr"], "SO4": T["SO4"], "F": T["F"], "NO3": T["NO3"],
+            "HCO3": T["HCO3"] + T["CO3"], "NaOH": T["CO3"], "Na": T["Na"] - T["CO3"], "Cl": T["Cl"],
+            "H3BO3": PDF_B_MGL / MW_B, "H4SiO4": PDF_SIO2_MGL / MW_SIO2}
+    for c, w in want.items():
+        if rel(mmol(c), w) > 2e-4:
+            fails.append("(b) the intake carries %.6g mmol/L of %s; Table 2 gives %.6g" % (mmol(c), c, w))
+    if "NaCl" in z or "boron" in z:
+        fails.append("(b) the intake still carries a lumped solute")
+    # the stream itself is electroneutral (NaOH is Na+ and OH-: neutral as a component)
+    q = {"Na": 1, "K": 1, "Mg": 2, "Ca": 2, "Sr": 2, "Ba": 2, "Cl": -1, "SO4": -2, "F": -1, "NO3": -1, "HCO3": -1}
+    net = sum(q[c] * z.get(c, 0.0) for c in q)
+    tot = sum(abs(q[c]) * z.get(c, 0.0) for c in q)
+    if abs(net) > 1e-9 * tot:
+        fails.append("(b) the intake's ions do not balance in charge: net %.3e of %.3e" % (net, tot))
     # electroneutrality of Table 2 (a transcription check on the gate's own copy)
     cat = sum(v[0] / v[1] * v[2] for k, v in PDF_IONS.items() if k in ("Ca", "Mg", "Na", "K", "Sr"))
     an = sum(v[0] / v[1] * v[2] for k, v in PDF_IONS.items() if k not in ("Ca", "Mg", "Na", "K", "Sr"))
     if rel(cat, an) > 2e-3:
         fails.append("(b) the gate's copy of Table 2 is not electroneutral (%.2f vs %.2f meq/L): a transcription error" % (cat, an))
+
+
+def arm_c2(res, out):
+    """(c2) BORON ON THE SHIPPED CASE (C661): the pH is SOLVED at each module's inlet, the two rejections are the
+    case's declared numbers, and the component's rejection is their recombination at the engine's alpha,
+    recomputed here; the doser brings the second pass to its target and the first stage solves that pH."""
+    K = res["kpis"]
+    for unit in ("RO1", "RO2a", "RO2b"):
+        k = K[unit]
+        if k.get("split_tests") != 0 or k.get("split_R_acid") != 0.5 or k.get("split_R_base") != 1:
+            fails.append("(c2) %s: the split is not the case's declared pair (acid 0.5, base 1, no rated test)" % unit)
+            continue
+        want = 1.0 - (1.0 - k["split_alpha"]) * (1.0 - k["split_R_acid"]) - k["split_alpha"] * (1.0 - k["split_R_base"])
+        if abs(want - k["split_R_eff"]) > 1e-9:
+            fails.append("(c2) %s: R_eff %.9f is not the recombination %.9f" % (unit, k["split_R_eff"], want))
+        a = 1.0 / (1.0 + 10.0 ** (k["split_pKa_apparent"] - k["split_pH"]))
+        if abs(a - k["split_alpha"]) > 1e-9:
+            fails.append("(c2) %s: alpha %.9f is not 1/(1 + 10^(pKa' - pH)) = %.9f" % (unit, k["split_alpha"], a))
+    d = K["CausticDoser"]
+    if abs(d["pH_out"] - 10.0) > 1e-6 or not d["dose_kg_h"] > 0.0:
+        fails.append("(c2) the doser does not reach pH 10 with a positive dose: %r" % d)
+    if abs(K["RO2a"]["split_pH"] - d["pH_out"]) > 0.01:
+        fails.append("(c2) the second pass's first stage solves pH %.4f for the stream the doser left at %.4f"
+                     % (K["RO2a"]["split_pH"], d["pH_out"]))
+    if not K["RO1"]["split_alpha"] < K["RO2a"]["split_alpha"] < K["RO2b"]["split_alpha"]:
+        fails.append("(c2) the borate fraction does not rise from the first pass to the second's last stage")
+    if out.count("pH is a SOLVED value of the module") < 3 or "DECLARED label" in out:
+        fails.append("(c2) the three modules do not each announce a SOLVED pH")
 
 
 def pH_of(rec: Path):
@@ -265,7 +339,7 @@ def arm_c(res, out, tmp):
     K = res["kpis"]
     for mod, unit in (("TM820E-400", "RO1"), ("TM720C-430", "RO2a")):
         want_label, want_rej = PDF_BORON[mod]
-        pH, rej = pH_of(CASE / "constant" / "assets" / (mod + ".dat"))
+        pH, rej = pH_of(HOST / "constant" / "assets" / (mod + ".dat"))
         if pH is None or "pH %d" % round(pH) != want_label or abs(rej - want_rej) > 1e-12:
             fails.append("(c) %s's boron test is pH %s, %s; the PDF says %s, %.2f" % (mod, pH, rej, want_label, want_rej))
         got = K[unit].get("ratedTest_R_obs_boron")
@@ -278,9 +352,9 @@ def arm_c(res, out, tmp):
     for needle in ("FROZEN at the module inlet", "DECLARED ASSUMPTION", "pH 8.200 DECLARED", "pH 10.000 DECLARED"):
         if needle not in out:
             fails.append("(c) the run does not announce %r (the split's output half)" % needle)
-    fs = (CASE / "system" / "flowsheetDict").read_text()
+    fs = (HOST / "system" / "flowsheetDict").read_text()
     if fs.count("aqueousSplit") < 3 or "boron ( fromAqueousSplit );" not in fs:
-        fails.append("(c) the case no longer declares boron through `aqueousSplit {}` on its three modules (the input half)")
+        fails.append("(c) the host no longer declares boron through `aqueousSplit {}` on its three modules (the input half)")
     # the derived pair reproduces the rated test AT THE TEST'S pH
     for unit in ("RO1", "RO2a"):
         k = K[unit]
@@ -504,8 +578,8 @@ def arm_f(res):
                 fails.append("(f) %s: %d elements per vessel, the PDF's '7M' is 7" % (u, v0["elementsPerVessel"]))
     shaft = sum(K[u]["W_shaft_kW"] for u in ("IntakePump", "HPpump", "Booster", "Pass2Pump"))
     spec = shaft / (S["perm2"]["F_mass"] / K["RO2a"]["rho_feed"] * 3600.0)
-    if abs(spec - 2.80) > 0.01:
-        fails.append("(f) the plant's specific shaft energy is %.4f kWh/m3, the case's 2.80" % spec)
+    if abs(spec - 2.65) > 0.01:      # 2.646 on the ion basis (C661: the package's osmotic pressure, HP pump eta 0.85); 2.80 lumped
+        fails.append("(f) the plant's specific shaft energy is %.4f kWh/m3, the case's 2.65" % spec)
     return spec
 
 
@@ -574,7 +648,18 @@ def arm_h(res):
         if rel(v["Q_LP"], q_train) > 0.015:
             fails.append("(h) PX/%s: Q_LP %.1f m3/h vs the stream's %.1f" % (it["tag"], v["Q_LP"], q_train))
         rot = math.ceil(v["Q_LP"] / rated - 1e-9)
-        if int(v["rotors"]) != rot:
+        if v.get("rotorsDeclared"):
+            #  C661 slice P: `installed { count N; source; reason; }` stands over the ceil(), so that a flow moving
+            #  by a rounding does not add or remove a device (the ion basis moved Q_LP from 888 to 879 m3/h per
+            #  train, ceil 7 -> 6; the plant's arrays stay at the declared 7).  Held here: the count is the
+            #  postDict's, it is cited, and it is not below what the flow needs.
+            m_c = re.search(r"installed\s*\{[^}]*?count\s+([0-9]+)\s*;", e, re.S)
+            if not m_c or int(m_c.group(1)) != int(v["rotors"]) or "source" not in e or "reason" not in e:
+                fails.append("(h) PX/%s: %d devices declared, the postDict's `installed` says %s" % (it["tag"], v["rotors"], m_c.group(1) if m_c else "nothing"))
+            if int(v["rotors"]) < rot:
+                fails.append("(h) PX/%s: the declared %d devices are fewer than ceil(%.2f / %.1f) = %d" % (it["tag"], v["rotors"], v["Q_LP"], rated, rot))
+            rot = int(v["rotors"])
+        elif int(v["rotors"]) != rot:
             fails.append("(h) PX/%s: %d devices, ceil(%.2f / %.1f) = %d" % (it["tag"], v["rotors"], v["Q_LP"], rated, rot))
         if not (lo - 1e-9 <= v["Q_LP"] / v["rotors"] <= rated + 1e-9):
             fails.append("(h) PX/%s: %.1f m3/h per device is outside the window %.1f-%.1f" % (it["tag"], v["Q_LP"] / v["rotors"], lo, rated))
@@ -720,7 +805,7 @@ def churchill(Re, rr):
 def _measured_mu():
     """The seawater viscosity the case's property dictionary holds (the one row of its measured record), read
     from the file and never from the engine: the headers ask the door, which returns it (C421)."""
-    rec = (CASE / "constant" / "experiments" / "seawater35_NaClboron_liquidViscosity.dat").read_text()
+    rec = (CASE / "constant" / "experiments" / "seawater35_ions_liquidViscosity.dat").read_text()
     m = re.search(r"\bdata\s*\(\s*[0-9.eE+-]+\s+([0-9.eE+-]+)\s", rec)
     return float(m.group(1)) if m else None
 
@@ -851,9 +936,15 @@ def main():
         return 1
     a = arm_a(res)
     arm_b(res)
+    arm_c2(res, out)
+    outH, codeH = run_case(HOST)
+    resH = result_json(outH) if codeH == 0 else None
+    if resH is None:
+        print("check_swro_plant: FAILED -- the lumped host (%s) did not run (exit %d)\n%s" % (HOST, codeH, outH[-1500:]))
+        return 1
     tmp = Path(tempfile.mkdtemp(prefix="check_swro_plant_"))
     try:
-        arm_c(res, out, tmp)
+        arm_c(resH, outH, tmp)
         nref = arm_d(tmp)
         nref2 = arm_k(tmp)
         nref3 = arm_m(tmp)
@@ -871,13 +962,16 @@ def main():
         for f in fails:
             print("  " + f)
         return 1
-    tds, b, prod, r1, r2, fac = a
+    tds, b, prod, r1, r2, dose = a
     ni, nr, summ = e
     print("check_swro_plant: OK -- on %s the product is %.1f m3/day (the PDF's 98 664), the first pass recovers %.2f %% "
           "(47.2) and the second %.1f %% (84-90), the recycle is what the second pass did not permeate, the plant's mass "
-          "closes and the exchanger balances, the product holds %.1f mg/L TDS (%.4f x NaCl-eq) and %.3f mg/L boron "
-          "against < 400 and < 0.5, all recomputed from stream masses; the feed is Table 2's twelve ions in osmotic NaCl "
-          "equivalence and 5.3 mg/L boron; the boron tests are the PDF's (91 %% at pH 8, 95 %% at pH 10), each module splits boron "
+          "closes with the caustic dose as a stream and the exchanger balances, the product holds %.1f mg/L of dissolved solids "
+          "(caustic dose %.0f kg/h) and %.3f mg/L boron "
+          "against < 400 and < 0.5, all recomputed from stream masses; the intake is Table 2 ion by ion (carbonate as "
+          "bicarbonate + hydroxide, the charge closed on chloride), electroneutral, with 5.3 mg/L boron; each module SOLVES its "
+          "pH and recombines the declared pair (acid 0.5, base 1) at its own alpha; ON THE LUMPED HOST (the plant before the ion "
+          "basis, the fixtures' host): the boron tests are the PDF's (91 %% at pH 8, 95 %% at pH 10), each module splits boron "
           "into acid and borate at its DECLARED pH, the derived pair reproduces the test at the test's pH, relabelling the test's pH "
           "moves the acid rejection and not the effective one at the test, and a second pass declared at pH 9 raises the product's "
           "boron (the pH couples; the old pinned limitation is gone); %d fixtures refuse by name "
@@ -895,8 +989,8 @@ def main():
           "cannot share, an exchanger above its pressure rating, per-train sizing with no trains declared).  NOT CHECKED: that any "
           "number is the real plant's (the PDF is a manufacturer's claim at assumed test conditions; every pump, vessel and "
           "rack number not read from a page is ASSUMED and says so), the layout against any code or the real site, the first "
-          "law, and boron's pH computed from the carbonate system (Stage 2: the pH is a declared label).  THE HEADERS (C199): the %d header items (feed, brine and permeate of three banks, six trains) have their required bore, nominal bore, velocity inside the declared window, Reynolds number, Churchill friction factor and pressure drop per metre recomputed from the dicts and the stream masses (the density is the package's, range-checked only); %d more fixtures refuse by name (no velocity window, no bore that fits, a window above the nearest bore, a viscosity typed in the header).  NOT CHECKED: that the window or the list of bores is a standard's (both are the case's, assumed), the header's length, fittings and wall."
-          % (CASE.name, prod, r1 * 100, r2 * 100, tds, fac, b, nref, ni, nr, SKIDS, SKIDS, spec,
+          "law (the run's own closure gates hold it since C661).  THE HEADERS (C199): the %d header items (feed, brine and permeate of three banks, six trains) have their required bore, nominal bore, velocity inside the declared window, Reynolds number, Churchill friction factor and pressure drop per metre recomputed from the dicts and the stream masses (the density is the package's, range-checked only); %d more fixtures refuse by name (no velocity window, no bore that fits, a window above the nearest bore, a viscosity typed in the header).  NOT CHECKED: that the window or the list of bores is a standard's (both are the case's, assumed), the header's length, fittings and wall."
+          % (CASE.name, prod, r1 * 100, r2 * 100, tds, dose, b, nref, ni, nr, SKIDS, SKIDS, spec,
              pumps["HPpump"][0], pumps["Booster"][0], pumps["Pass2Pump"][0], pumps["IntakePump"][2], px, nb, bld[0], bld[1], nref2, nh, nref3))
     return 0
 

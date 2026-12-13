@@ -978,10 +978,10 @@ $0.9967$ to $0.9010$.  Refused by name: no equation-of-state slot, or a
 model with no one-fluid rule --- ideal gas has no $a$, PC-SAFT mixes
 inside its dispersion sum.
 
-% Drawn from src/propertyOps/PhaseEnvelope.H:28-80 (purpose, geometry, what is
-% not closed, the shared saturation solves) and
-% src/propertyOps/PhaseEnvelope.cpp:118-140 (the root-jump test), 242-262 (the
-% bracketed cricondentherm), 285-299 (a branch that never started), and the
+% Drawn from src/propertyOps/PhaseEnvelope.H:19-69 (purpose, geometry, the two routes) and
+% src/propertyOps/PhaseEnvelope.cpp:518-531 (the root-jump test), 636-650 (the
+% bracketed cricondentherm), 668-680 (a branch that never started), 94 and 444
+% (the traced route and where it is chosen), and the
 % late start of EX-01 (2026-11-15: a branch marches on past failures until it
 % first converges, and reports every pressure that failed below it); numbers
 % from tutorials/props/molecular/envelope01_natural_gas/expected and
@@ -990,16 +990,28 @@ inside its dispersion sum.
 
 \code{phaseEnvelope} draws the $P$--$T$ envelope of a mixture at fixed
 feed \code{composition}: the bubble curve ($V/F \to 0$) and the dew curve
-($V/F \to 1$), marched in \code{pressure}, written as CSV.
-The saturation solves are \code{BubblePoint::compute} and
+($V/F \to 1$), written as CSV.  Two routes, chosen by the package and
+announced in the run.  When one equation of state prices both phases
+(\code{phiPhi}) the boundary is one line with a critical point on it, and the
+op \emph{traces} it (\code{saturationLine::trace}, Michelsen's continuation):
+the critical point, the cricondenbar and the cricondentherm are computed
+quantities (diagnostics \code{critical\_T\_K}, \code{critical\_P\_bar},
+\code{cricondenbar\_bar}, \code{cricondentherm\_K}; CSV rows \code{critical},
+\code{cricondenbar}, \code{cricondentherm}) and every drawn point passes the
+stability certificate first (Theory Guide
+Section~\ref{sec:mixture-envelope-traced}).  Any other package (an activity
+model for the liquid, an equation of state for the vapour) has no critical
+point between its two phases, and the op \emph{marches} \code{pressure}, as
+follows (also the announced fallback when the line finds no starting point).
+The marched saturation solves are \code{BubblePoint::compute} and
 \code{DewPoint::compute}, the \code{bubbleT}/\code{dewT} units' own
 routines.  The cricondentherm and the retrograde region live at the
-nose, exactly where a single-specification march dies, so the op does
+nose, exactly where a single-specification march dies, so the march does
 \emph{not} pretend to close the nose: each branch is traced while its
 specification stays single-valued, and the last point is a stopping
 point, never an extremum.  An \emph{interior} temperature maximum is
 reported as a \emph{bracketed} cricondentherm; a converged point
-discontinuous with its branch (a root jump) ends the branch.  Witnesses:
+discontinuous with its branch (a root jump) ends the branch.  Witnesses of the march:
 \code{envelope01\_natural\_gas} ($40$ dew points, cricondentherm
 bracketed at $275.946$~K; the bubble branch fails at the $30$ pressures from
 $1$ to $44.9$~bar, every one tried and listed, and first converges at
@@ -1012,13 +1024,13 @@ of the cubic, and the dew branch crosses $T_c$ too and reaches the top of the
 range, $40$~bar in $40$ points) and
 \code{envelope03\_c3c4c5\_both\_stop} (the same feed to $80$~bar: the bubble
 branch stops at $37$~bar, where the incipient vapour loses its vapour root, and
-the dew branch at $47$~bar, each reported, no cricondentherm claimed) and \code{envelope05\_natural\_gas\_phiphi}
-(envelope01's feed on one Peng--Robinson cubic for both phases: the incipient
-phase is iterated at every temperature and the dew points, $208.56$, $235.82$,
-$249.47$, $263.61$ and $276.03$~K at $1$, $5$, $10$, $20$ and $40$~bar, agree
-with an independent calculation to $0.1$~K).  A branch is \emph{never started} only when no
-pressure in the range converged.  Michelsen's arc-length continuation is the named,
-unimplemented next step.
+the dew branch at $47$~bar, each reported, no cricondentherm claimed) and 
+and, traced, \code{envelope05\_natural\_gas\_phiphi} (envelope01's feed on one
+Peng--Robinson cubic for both phases: critical point $245.191$~K at
+$89.733$~bar, cricondenbar $94.4813$~bar, cricondentherm $279.6117$~K, equal to
+an independent calculation to the digits printed; $151$ points, all
+certified).  A marched branch is \emph{never started} only when no
+pressure in the range converged.
 
 % =====================================================================
 \section{Why a separate guide}

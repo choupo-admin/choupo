@@ -41,8 +41,18 @@ License
   points, the pressure at which it stopped (only when it stopped), a
   cricondentherm (only when an INTERIOR maximum brackets one), and a
   sentence on the advisory log saying where the branch stopped and why.  It
-  does NOT close the nose (Michelsen's continuation is not implemented), and
-  it says so on every run.
+  does NOT close the nose on that route, and it says so on every run.
+
+  THE TRACED ROUTE (C682 S3).  When ONE equation of state prices both phases
+  (a phi-phi package) the engine does not march: it TRACES the whole boundary
+  as one line (saturationLine, Michelsen's continuation) through the critical
+  point, and publishes the critical point, the cricondenbar and the
+  cricondentherm as computed points -- diagnostics `critical_T_K`,
+  `critical_P_bar`, `cricondenbar_bar`, `cricondenbar_T_K`,
+  `cricondentherm_K`, `cricondentherm_P_bar`, `closed`, and one CSV row each
+  with `curve` = critical | cricondenbar | cricondentherm.  The figure then
+  ends both branches ON the engine's critical point and marks the three
+  points, each with one sentence saying what the student reads there.
 
   WHAT THIS MODULE DOES.
 
@@ -61,10 +71,12 @@ License
                        other announcements of the run.
 
   THE CONTRACT (the GUI draws, the engine decides).  No bubble or dew point,
-  no turning point and no cricondentherm is computed here.  A stopped branch
-  ends where the engine's last kept point is, and the report names the stop
-  beside the figure: the figure never joins the two branches, so an open nose
-  is never drawn closed.
+  no turning point, no critical point and no cricondentherm is computed
+  here.  A stopped branch ends where the engine's last kept point is, and the
+  report names the stop beside the figure: the figure never joins the two
+  branches of a MARCHED envelope, so an open nose is never drawn closed.  The
+  branches of a TRACED envelope meet at one point only, the critical point
+  the engine wrote.
 \*---------------------------------------------------------------------------*/
 
 import type { CaseFiles } from "./types.js";
@@ -317,7 +329,15 @@ export function envelopeTraces(args: {
   tUnit: string; pUnit: string;
 }): EnvelopeTrace[] {
   const { csv, report, tx, px, colours, tUnit, pUnit } = args;
-  const { bubble, dew } = readEnvelopeCsv(csv);
+  const { bubble: bubbleRows, dew: dewRows, marks, first } = readEnvelopeCsv(csv);
+  //  A TRACED envelope: both branches end ON the engine's critical point (the
+  //  one row it wrote), in the order the line was travelled.  A marched one
+  //  has no such row and its branches stay apart.
+  const crit = report.traced ? marks.critical : undefined;
+  const withCritical = (rows: EnvelopePoint[], which: "bubble" | "dew"): EnvelopePoint[] =>
+    !crit || rows.length === 0 ? rows : which === first ? [...rows, crit] : [crit, ...rows];
+  const bubble = withCritical(bubbleRows, "bubble");
+  const dew = withCritical(dewRows, "dew");
   const near = (P: number, list: number[]) => list.some((q) => Math.abs(q - P) <= 1e-6 * Math.max(1, Math.abs(P)));
   const split = args.splitAt ?? [];
   const traces: EnvelopeTrace[] = [];
@@ -359,6 +379,20 @@ export function envelopeTraces(args: {
   }
   //  A CRICONDENTHERM ONLY WHERE THE ENGINE REPORTED ONE, at the kept point
   //  of that temperature.  No cricondenbar is ever marked.
+  if (report.traced) {
+    const mark = (role: "critical" | "cricondenbar" | "cricondentherm", p: EnvelopePoint | undefined,
+      symbol: string, label: string) => {
+      if (!p) return;
+      traces.push({ role, type: "scatter", mode: "markers+text", name: `${label}: ${ENVELOPE_MARK_READING[role]}`,
+        x: [tx(p.T)], y: [px(p.P)], text: [label], textposition: role === "cricondentherm" ? "middle right" : "top center",
+        marker: { symbol, size: role === "critical" ? 13 : 11, color: colours.text },
+        hovertemplate: `${label}<br>T = %{x:.2f} ${tUnit}<br>P = %{y:.4g} ${pUnit}<br>`
+          + `${ENVELOPE_MARK_READING[role]}<extra></extra>` });
+    };
+    mark("critical", marks.critical, "circle", "critical point");
+    mark("cricondenbar", marks.cricondenbar, "triangle-up", "cricondenbar");
+    mark("cricondentherm", marks.cricondentherm, "triangle-right", "cricondentherm");
+  }
   for (const b of report.branches) {
     if (b.cricondenthermK === undefined) continue;
     const pts = b.branch === "bubble" ? bubble : dew;
@@ -376,22 +410,59 @@ export function envelopeTraces(args: {
 
 export interface EnvelopePoint { P: number; T: number }
 
+/** What the student READS at each marked point of a traced envelope: one
+ *  sentence each, shown in the legend and on hover. */
+export const ENVELOPE_MARK_READING = {
+  critical: "the bubble and dew curves meet here; liquid and vapour become one phase",
+  cricondenbar: "the highest pressure at which the feed can be two phases; above it, one phase at every temperature",
+  cricondentherm: "the highest temperature at which any liquid can form; between it and the critical "
+    + "temperature a gas condenses on being depressurised (retrograde)",
+} as const;
+
+export interface EnvelopeMarks { critical?: EnvelopePoint; cricondenbar?: EnvelopePoint; cricondentherm?: EnvelopePoint }
+
 /** The two branches as the engine wrote them (`P_Pa,T_K,curve`), in the
- *  engine's order (rising pressure).  Nothing is sorted, joined or filled. */
-export function readEnvelopeCsv(csv: string): { bubble: EnvelopePoint[]; dew: EnvelopePoint[] } {
-  const out = { bubble: [] as EnvelopePoint[], dew: [] as EnvelopePoint[] };
+ *  engine's order (rising pressure on a marched envelope; the order the line
+ *  was travelled on a traced one), and the three marked points when the
+ *  engine wrote them.  `first` is the branch the file begins with.  Nothing
+ *  is sorted, joined or filled. */
+export function readEnvelopeCsv(csv: string): { bubble: EnvelopePoint[]; dew: EnvelopePoint[];
+  marks: EnvelopeMarks; first: "bubble" | "dew" | null } {
+  const out = { bubble: [] as EnvelopePoint[], dew: [] as EnvelopePoint[],
+    marks: {} as EnvelopeMarks, first: null as "bubble" | "dew" | null };
   const lines = csv.trim().split(/\r?\n/);
   for (const line of lines.slice(1)) {
     const c = line.split(",");
     const P = Number(c[0]), T = Number(c[1]), curve = (c[2] ?? "").trim();
     if (!Number.isFinite(P) || !Number.isFinite(T)) continue;
-    if (curve === "bubble") out.bubble.push({ P, T });
-    else if (curve === "dew") out.dew.push({ P, T });
+    if (curve === "bubble" || curve === "dew") {
+      out[curve].push({ P, T });
+      out.first ??= curve;
+    } else if (curve === "critical" || curve === "cricondenbar" || curve === "cricondentherm") {
+      out.marks[curve] = { P, T };
+    }
   }
   return out;
 }
 
-export type BranchEnd = "ranOut" | "stopped" | "neverStarted";
+/** `traced`: the branch is part of a line followed by continuation (a
+ *  phi-phi package); it has no march to stop. */
+export type BranchEnd = "ranOut" | "stopped" | "neverStarted" | "traced";
+
+/** What the engine published about a TRACED envelope (its diagnostics). */
+export interface TracedReport {
+  /** The line passed the critical point and came back to the starting pressure. */
+  closed: boolean;
+  critical?: { T: number; Pbar: number };
+  cricondenbar?: { T: number; Pbar: number };
+  cricondentherm?: { T: number; Pbar: number };
+  /** The engine's own paragraph for each, from its console report. */
+  criticalSentence: string | null;
+  cricondenbarSentence: string | null;
+  cricondenthermSentence: string | null;
+  /** The engine's sentence when the line did not close. */
+  openSentence: string | null;
+}
 
 export interface BranchReport {
   branch: "bubble" | "dew";
@@ -420,8 +491,11 @@ export interface BranchReport {
 export interface EnvelopeReport {
   branches: BranchReport[];
   /** The method statement the op prints on EVERY run ("This trace does NOT
-   *  close the nose..."). */
+   *  close the nose..." on a marched envelope; "One equation of state prices
+   *  both phases..." on a traced one). */
   method: string | null;
+  /** Present ONLY when the engine traced the envelope by continuation. */
+  traced?: TracedReport;
   /** Every other announcement of the run, in the engine's words (the kij
    *  default, the held liquid reference, a cubic pseudo-root, a normalised
    *  feed), deduplicated.  A solver-path ("trial") advisory is left out: it
@@ -456,10 +530,29 @@ export function envelopeReport(
 ): EnvelopeReport {
   const d = op?.diagnostics ?? {};
   const adv = advisories ?? [];
+  //  TRACED is decided from the diagnostics: only the continuation publishes
+  //  `closed`.
+  const isTraced = d["closed"] !== undefined;
+  const pair = (t: string, p: string) => d[t] !== undefined && d[p] !== undefined
+    ? { T: d[t]!, Pbar: d[p]! } : undefined;
+  const critical = pair("critical_T_K", "critical_P_bar");
+  const cricondenbar = pair("cricondenbar_T_K", "cricondenbar_bar");
+  const cricondentherm = pair("cricondentherm_K", "cricondentherm_P_bar");
+  const traced: TracedReport | undefined = !isTraced ? undefined : {
+    closed: d["closed"] === 1,
+    ...(critical ? { critical } : {}),
+    ...(cricondenbar ? { cricondenbar } : {}),
+    ...(cricondentherm ? { cricondentherm } : {}),
+    criticalSentence: critical ? logParagraph(log, "CRITICAL POINT of the feed") : null,
+    cricondenbarSentence: cricondenbar ? logParagraph(log, "CRICONDENBAR:") : null,
+    cricondenthermSentence: cricondentherm ? logParagraph(log, "CRICONDENTHERM:") : null,
+    openSentence: adv.find((a) => a.locus === "phaseEnvelope closure")?.message ?? null,
+  };
   const branches: BranchReport[] = (["bubble", "dew"] as const).map((b) => {
     const points = Math.round(d[`${b}_points`] ?? 0);
     const stopped = d[`${b}_stopped_bar`];
-    const end: BranchEnd = points === 0 ? "neverStarted"
+    const end: BranchEnd = isTraced && points > 0 ? "traced"
+      : points === 0 ? "neverStarted"
       : stopped !== undefined ? "stopped" : "ranOut";
     const own = adv.find((a) => a.locus === `phaseEnvelope ${b}`)?.message ?? null;
     const sentence = end === "ranOut"
@@ -491,12 +584,19 @@ export function envelopeReport(
     const s = `${a.locus}: ${a.message}`;
     if (!notes.includes(s)) notes.push(s);
   }
-  return { branches, method: logParagraph(log, "This trace does NOT close the nose."), notes };
+  return {
+    branches,
+    method: isTraced ? logParagraph(log, "One equation of state prices both phases")
+      : logParagraph(log, "This trace does NOT close the nose."),
+    notes,
+    ...(traced ? { traced } : {}),
+  };
 }
 
 /** The badge a branch's end gets on screen -- the three ends are three
  *  different findings, and none of them is called a failure. */
 export function branchEndLabel(r: BranchReport): string {
+  if (r.end === "traced") return `${r.branch}: traced by continuation (${r.points} points)`;
   if (r.end === "neverStarted") return `${r.branch}: never started in this range (no pressure converged)`;
   const start = r.startedBar !== undefined
     ? `started late at ${r.startedBar.toFixed(3)} bar (${r.failedBefore} lower pressures tried, no point); ` : "";

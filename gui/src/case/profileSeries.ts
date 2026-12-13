@@ -40,6 +40,7 @@ export type ProfileGroupId =
   | "temperature" | "liquid" | "vapour" | "massFraction" | "molarFlow"
   | "conversion" | "efficiency" | "molality"
   | "activityCoefficient" | "activity" | "lnKa" | "extent" | "rate"
+  | "membranePressure" | "permeateFlux" | "polarisation" | "bulkTDS"
   | `other:${string}`;
 
 export interface ProfileGroup {
@@ -75,6 +76,9 @@ const strip = (p: string) => (k: string) => (k.startsWith(p) ? k.slice(p.length)
 const same = (k: string) => k;
 
 interface Rule {
+  /** Engine value -> displayed value (unit conversion only), with its unit. */
+  convert?: (v: number) => number;
+  unit?: string;
   id: ProfileGroupId;
   title: string;
   chip: string;
@@ -119,6 +123,19 @@ const RULES: Rule[] = [
     weight: 0.9, match: (k) => k === "extent_kmol_h", label: () => "extent (kmol/h)" },
   { id: "rate", title: "Reaction rate r (mol/(g_cat s))", chip: "Reaction rate", weight: 0.8,
     match: (k) => k === "r_mol_gcat_s" },
+  //  C661 G: the profile along a membrane pressure vessel (spiralWoundModule).
+  //  Every column is the module's own number; this table only converts units.
+  { id: "membranePressure", title: "Pressure (bar): feed side, driving, osmotic at the wall",
+    chip: "Pressures", weight: 1.3, unit: "bar", convert: (v) => v / 1.0e5,
+    match: (k) => k === "P_b" || k === "dP_trans_Pa" || k === "dpi_wall_Pa" || k === "NDP_Pa",
+    label: (k) => ({ P_b: "feed pressure", dP_trans_Pa: "transmembrane dP",
+                     dpi_wall_Pa: "osmotic dpi at the wall", NDP_Pa: "net driving pressure" } as { [k: string]: string })[k] ?? k },
+  { id: "permeateFlux", title: "Permeate flux J_w (L/(m2 h))", chip: "Permeate flux", weight: 0.9,
+    unit: "L/(m2 h)", convert: (v) => v * 3.6e6, match: (k) => k === "J_w" },
+  { id: "polarisation", title: "Concentration polarisation c_wall / c_bulk (-)", chip: "Polarisation",
+    weight: 0.8, match: (k) => k === "CP_factor" },
+  { id: "bulkTDS", title: "Bulk dissolved solute (kg/m3)", chip: "Bulk TDS", weight: 0.8,
+    match: (k) => k === "TDS_bulk_kg_m3" },
 ];
 
 /** Every series of the profile, grouped by the kind its name says it is.  The
@@ -143,7 +160,8 @@ export function groupProfileSeries(
       id: r.id, chip: r.chip, keys: ks, kind: r.kind ?? "line",
       title: isT ? `Temperature T (${temperatureLabel(temperature)})` : r.title,
       ...(isT ? { unit: temperatureLabel(temperature) } : {}),
-      convert: isT ? (v: number) => kToDisplay(v, temperature) : (v: number) => v,
+      convert: isT ? (v: number) => kToDisplay(v, temperature) : (r.convert ?? ((v: number) => v)),
+      ...(!isT && r.unit ? { unit: r.unit } : {}),
       ...(r.range ? { range: r.range } : {}), weight: r.weight, defaultOn: true,
       label: r.label ?? same,
     });

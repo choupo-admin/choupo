@@ -172,3 +172,5 @@ kpi     vessel                 c_ret_SO4_elem4  0.00361754858724 1e-4
 kpi     vessel                 c_ret_SO4_elem5  0.00393215968715 1e-4
 kpi     vessel                 c_ret_SO4_elem6  0.00426861504241 1e-4
 kpi     vessel                 c_ret_SO4_elem7  0.00428394023933 1e-4
+kpi     vessel                 Q_kW             -1.62420713643   1e-4
+utility vessel                 cooling.-.unserved 1                1e-4

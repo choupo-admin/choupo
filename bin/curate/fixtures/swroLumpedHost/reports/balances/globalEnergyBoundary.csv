@@ -1,0 +1,6 @@
+quantity,value
+status,REFUSED
+reason,energy balance cannot close: component(s) 'NaCl'; 'boron' have no enthalpy datum (no standardThermochemistry; no aqueous-ion reference) -- present in boundary stream(s) 'seawater'; 'product'; 'spentBrine'.  Add standardThermochemistry{ dHf_298; s_298; referenceState; } to the component .dat; or configure it as an electrolyte (electrolyte{ cation; anion; } + ions in the catalogue).  The ENERGY balance is REFUSED; the mass balance is unaffected (it needs no enthalpy datum).
+n_gap,3
+gap_components,NaCl boron
+gap_streams,seawater product spentBrine

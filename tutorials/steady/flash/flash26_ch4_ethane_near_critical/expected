@@ -1,0 +1,47 @@
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+stream  feedA                  F                0.000277777777778  1e-4
+stream  feedA                  T                295                1e-4
+stream  feedB                  F                0.000277777777778  1e-4
+stream  feedB                  T                245                1e-4
+stream  liquidA                F                5.70392759518e-05  1e-4
+stream  liquidA                T                295                1e-4
+stream  liquidB                F                0.000132809602071  1e-4
+stream  liquidB                T                245                1e-4
+stream  vapourA                F                0.000220738501826  1e-4
+stream  vapourA                T                295                1e-4
+stream  vapourB                F                0.000144968175707  1e-4
+stream  vapourB                T                245                1e-4
+kpi     A                      F_alpha          5.70392759518e-05  1e-4
+kpi     A                      F_beta           0.000220738501826  1e-4
+kpi     A                      F_in             0.000277777777778  1e-4
+kpi     A                      K_CH4            1.29935559979      1e-4
+kpi     A                      K_ethane         0.958724204145     1e-4
+kpi     A                      P                5300000            1e-4
+kpi     A                      Q                0                  1e-4
+kpi     A                      Q_kW             0                  1e-4
+kpi     A                      T                295                1e-4
+# ANCHOR (never refreshed by --record): V/F of an INDEPENDENT Peng-Robinson flash
+# on the same critical constants, substitution to 1e-13 (C669, 2026-12-12).
+# The old step-based stop published 0.730568 here.
+kpi     A                      V_over_F         0.79465861         1e-6     anchor
+kpi     A                      phaseSet         0                  1e-4
+kpi     B                      F_alpha          0.000132809602071  1e-4
+kpi     B                      F_beta           0.000144968175707  1e-4
+kpi     B                      F_in             0.000277777777778  1e-4
+kpi     B                      K_CH4            1.22946218442      1e-4
+kpi     B                      K_ethane         0.682491801091     1e-4
+kpi     B                      P                6500000            1e-4
+kpi     B                      Q                0                  1e-4
+kpi     B                      Q_kW             0                  1e-4
+kpi     B                      T                245                1e-4
+# ANCHOR (never refreshed by --record): V/F of an INDEPENDENT Peng-Robinson flash
+# on the same critical constants, substitution to 1e-13 (C669, 2026-12-12).
+# The old step-based stop published 0.505909 here.
+kpi     B                      V_over_F         0.52188543         1e-6     anchor
+kpi     B                      phaseSet         0                  1e-4
+boundary global               H_feeds_kW       -48.4136822965     1e-4
+boundary global               Q_boundary_kW    0                  1e-4
+boundary global               H_products_kW    -48.4136823221     1e-4
+boundary global               noBoundary       false              exact

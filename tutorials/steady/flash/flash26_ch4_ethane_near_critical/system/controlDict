@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+application  choupoSolve;
+description  "WITNESS (C669): a small step is not a solution. Two isothermal flashes of methane + ethane on Peng-Robinson (kij = 0) close to the mixture's critical line, where successive substitution on the phase compositions crawls. A flash that stopped when the compositions stopped moving published V/F 0.7306 and 0.5059 here; the fugacities are equal at V/F 0.794659 and 0.521885 (an independent Peng-Robinson flash on the same critical constants gives 0.79465861 and 0.52188543).";
+verbosity    3;

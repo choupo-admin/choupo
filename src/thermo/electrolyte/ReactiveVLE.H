@@ -375,6 +375,12 @@ struct ReactiveVLEResult
 class ReactiveVLE
 {
 public:
+    //  C631 S3b-2: below this solvent mole fraction a liquid is not this
+    //  package's aqueous phase and carries no reaction heat.  ONE home: the
+    //  engine (ReactiveVLE.cpp num::) and the aqueous caloric door (refusal
+    //  R4, C661) both read it here.
+    static constexpr scalar reactionHeatSolventBound = 0.5;
+
     // Builds the internal SpeciationSolver and VERIFIES the configuration is
     // servable: every declared volatile has a gas-liquid record; every
     // family's master exists in the network; refusals are named (the
@@ -522,6 +528,17 @@ public:
     // (found the day the feed grew a speciation block, 2026-07-27).
     // `nApp` is apparent amounts in the package's component order.
     SpeciationResult speciateAsLiquid(scalar T_K, const sVector& nApp) const;
+
+    //  C661 A1b (reads only).  The liquid AS GIVEN by the PLAIN speciation --
+    //  the very solve reactionEnthalpy prices its heat on (no mineral route,
+    //  rule 1 of C631) -- so the aqueous caloric door builds G on the state H
+    //  was priced at.  Throws when the material carries no solvent water.
+    SpeciationResult speciatePlain(scalar T_K, const sVector& nApp) const;
+
+    //  The speciation engine, for its network (reactions(), K(T)) and its
+    //  activity model (activity()).  Read only: nothing is solved through it
+    //  here that this class does not solve itself.
+    const SpeciationSolver& speciation() const { return *spec_; }
 
     //  The dose-to-pH law on the flowsheet side (C629; the law itself is
     //  electrolyte::doseToPH, DoseToPH.H, shared with the props bench).

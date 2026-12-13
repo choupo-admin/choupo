@@ -1,0 +1,7 @@
+item,unit,equipment,volumeFrom,phase,stream,fraction,volume_m3,T_K,P_Pa,rho_kg_m3,mass_kg,NaCl_kg,boron_kg,water_kg
+Disinfection/tank1,Disinfection,storageTank,sized,liquid,remin,0.85,2055.201697,298.15,100000,996.9872721,2049009.933,3.759120804,0.0867426156,2049006.087
+ProductTank/tank1,ProductTank,storageTank,sized,liquid,disinfected,0.85,8220.806788,298.15,100000,996.9872721,8196039.733,15.03648322,0.3469704624,8196024.35
+ProductTank/tank2,ProductTank,storageTank,sized,liquid,disinfected,0.85,8220.806788,298.15,100000,996.9872721,8196039.733,15.03648322,0.3469704624,8196024.35
+ProductTank/tank3,ProductTank,storageTank,sized,liquid,disinfected,0.85,8220.806788,298.15,100000,996.9872721,8196039.733,15.03648322,0.3469704624,8196024.35
+Remineralisation/tank1,Remineralisation,storageTank,sized,liquid,perm2,0.85,1027.600848,298.15,100000,996.9872721,1024504.967,1.879560402,0.0433713078,1024503.044
+TOTAL,,,,,,,,,,,27661634.1,50.74813086,1.171025311,27661582.18

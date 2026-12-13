@@ -2983,7 +2983,7 @@ The feed is a LIQUID 1 K below its bubble point at 1 atm (the grammar has no (P,
 
 CONTROL RANGES, measured 2026-12-12 (one run per state, every state below exits 0 and the full MESH converges; the other scalars are the base state's; D = 50 kmol/h and the 1.35 m shell are fixed):
 
-refluxRatio 1.0 .. 5 x\_D 0.900 .. 0.995; flood approach 0.47 .. 1.37. The trays weep at R = 1.0 (7 of 14) and the downcomers flood from R = 4 (3 of 14, then all 14 at R = 5): the rating, not the stage model, draws the limit of the column. feedStage 2 .. 14 x\_D 0.897 (stage 2) .. 0.978 (stage 8) .. 0.845 (stage 14); no tray weeps or floods. nStages 6 .. 30 feed on N/2 (rounded down): x\_D 0.868 .. 0.9995; flood approach 0.69 .. 0.71, no weeping. P 0.5 .. 5 bar with the feed's P moved with it. The feed temperature is a number of the file and does NOT follow: its quality q is 1.005 at 1 atm, 1.12 at 2 bar, 1.30 at 5 bar, and -0.05 (a vapour) at 0.5 bar. A page that moves P moves the feed T to T\_bubble(P) - 1 K, or says q moved. Weeping trays: 6 of 14 at 0.5 bar, none at 1 to 2 bar, 8 at 3 bar, 14 at 5 bar; flood approach 0.82 at 0.5 bar, 0.53 at 5 bar.
+refluxRatio 1.0 .. 5 example runs, x\_D 0.900 to 0.995, flood approach 0.47 to 1.37. The trays weep at R = 1.0 (7 of 14) and the downcomers flood from R = 4 (3 of 14, then all 14 at R = 5): the rating, not the stage model, draws the limit of the column. feedStage 2 .. 14 example runs, x\_D 0.896 (stage 2) to 0.978 (stage 8) to 0.845 (stage 14); no tray weeps or floods. nStages 6 .. 30 feed on N/2 (rounded down), example runs, x\_D 0.868 to 0.9995; flood approach 0.69 .. 0.71, no weeping. P 0.5 .. 5 bar with the feed's P moved with it. The feed temperature is a number of the file and does NOT follow: its quality q is, in the example runs, 1.005 at 1 atm, 1.11 at 2 bar, 1.30 at 5 bar, and -0.05 (a vapour) at 0.5 bar. A page that moves P moves the feed T to T\_bubble(P) - 1 K, or says q moved. Weeping trays: 6 of 14 at 0.5 bar, none at 1 to 2 bar, 8 at 3 bar, 14 at 5 bar; flood approach 0.82 at 0.5 bar, 0.53 at 5 bar.
 
 Honesty limits (the figure prints them too). A drawn tray is an equilibrium stage; the rating runs AFTER the solution and its pressure drop is not fed back (the column is solved at one pressure); the weep check exists because K2 is declared; the full MESH publishes no per-stage L\_j, V\_j yet (C672 S1).
 
@@ -4568,19 +4568,19 @@ Prices (product/raw-material/labour) live in constant/economics, each dated and 
 \begin{tutgolden}
 \goldrow{stream}{feed}{F}{0.138888888889}
 \goldrow{stream}{hotStream}{F}{0.138888888889}
-\goldrow{stream}{liqProd}{F}{0.12839760842}
+\goldrow{stream}{liqProd}{F}{0.128397972787}
 \goldrow{stream}{reactorOut}{F}{0.138888888889}
-\goldrow{stream}{vapProd}{F}{0.0104912804687}
-\goldrow{kpi}{economics}{COM\_d}{221234483.115}
+\goldrow{stream}{vapProd}{F}{0.0104909161016}
+\goldrow{kpi}{economics}{COM\_d}{221234476.095}
 \goldrow{kpi}{economics}{FCI}{448083.733462}
-\goldrow{kpi}{economics}{NPV}{-976025332.608}
+\goldrow{kpi}{economics}{NPV}{-976028661.736}
 \goldrow{kpi}{economics}{TCI}{515296.293481}
 \goldrow{kpi}{economics}{WC}{67212.5600193}
-\goldrow{kpi}{economics}{revenue}{20255011.4482}
+\goldrow{kpi}{economics}{revenue}{20254318.6051}
 \goldrow{kpi}{heater}{F}{0.138888888889}
 \goldrow{kpi}{heater}{P}{101325}
 \goldrow{kpi}{heater}{Q}{300000}
-\goldmore{82}
+\goldmore{121}
 \end{tutgolden}
 
 \clearpage
@@ -4638,21 +4638,21 @@ HONEST SIMPLIFICATIONS. (1) The converter is a SINGLE adiabatic bed, so it runs 
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{stream}{chilledEffluent}{F}{10.5340929293}
-\goldrow{stream}{chilledEffluent}{T}{312.680836875}
+\goldrow{stream}{chilledEffluent}{F}{10.5340814593}
+\goldrow{stream}{chilledEffluent}{T}{312.680720784}
 \goldrow{stream}{compMakeup}{F}{2.22222222222}
 \goldrow{stream}{compMakeup}{T}{656.394258382}
-\goldrow{stream}{compRecycle}{F}{9.27949202849}
-\goldrow{stream}{compRecycle}{T}{263.736029627}
-\goldrow{stream}{cooledEffluent}{F}{10.5340929293}
-\goldrow{stream}{cooledEffluent}{T}{482.13321183}
+\goldrow{stream}{compRecycle}{F}{9.27948037409}
+\goldrow{stream}{compRecycle}{T}{263.736043119}
+\goldrow{stream}{cooledEffluent}{F}{10.5340814593}
+\goldrow{stream}{cooledEffluent}{T}{482.133731555}
 \goldrow{stream}{cw}{F}{138.888888889}
 \goldrow{stream}{cw}{T}{298.15}
 \goldrow{stream}{cwOut}{F}{138.888888889}
-\goldrow{stream}{cwOut}{T}{303.625058492}
-\goldrow{stream}{hotEffluent}{F}{10.5340929393}
-\goldrow{stream}{hotEffluent}{T}{824.893402181}
-\goldmore{371}
+\goldrow{stream}{cwOut}{T}{303.625064725}
+\goldrow{stream}{hotEffluent}{F}{10.5340814673}
+\goldrow{stream}{hotEffluent}{T}{824.89578666}
+\goldmore{379}
 \end{tutgolden}
 
 \clearpage
@@ -4759,7 +4759,7 @@ The stack PRINTS (verbosity 3) the Faraday transfer, the Nernst membrane potenti
 \goldrow{kpi}{edStack}{current\_efficiency}{0.9}
 \goldrow{kpi}{edStack}{demin\_ratio}{0.831450327632}
 \goldrow{kpi}{edStack}{i\_density}{40}
-\goldmore{21}
+\goldmore{25}
 \end{tutgolden}
 
 \clearpage
@@ -4798,7 +4798,7 @@ Choupo does NOT silently clamp the current (the "no silent crutch" credo): it co
 \goldrow{kpi}{edStack}{current\_efficiency}{0.9}
 \goldrow{kpi}{edStack}{demin\_ratio}{0.142508707778}
 \goldrow{kpi}{edStack}{i\_density}{27.5}
-\goldmore{21}
+\goldmore{25}
 \end{tutgolden}
 
 \clearpage
@@ -4859,7 +4859,7 @@ A bench stack of seven cell pairs in ONE pass removes a few per cent of the dilu
 \goldrow{kpi}{edStack}{N\_cellpairs}{7}
 \goldrow{kpi}{edStack}{R\_pair}{0.0637217721896}
 \goldrow{kpi}{edStack}{Re}{68.4540968087}
-\goldmore{41}
+\goldmore{45}
 \end{tutgolden}
 
 \clearpage
@@ -4950,7 +4950,7 @@ The diluate and the concentrate carry the SAME solution here, which is the paper
 \goldrow{stream}{ED2conOut}{T}{293.15}
 \goldrow{stream}{ED2dilIn}{F}{0.00269889671236}
 \goldrow{stream}{ED2dilIn}{T}{293.15}
-\goldmore{316}
+\goldmore{320}
 \end{tutgolden}
 
 \clearpage
@@ -5011,7 +5011,7 @@ diluateFeed $\to$ +-----------------------+ $\to$ diluate | EurodiaED-100P-50 | 
 \goldrow{kpi}{edStack}{D\_ion\_Cl}{2.03e-09}
 \goldrow{kpi}{edStack}{D\_ion\_Na}{1.33e-09}
 \goldrow{kpi}{edStack}{E\_mem\_pair}{0.0772348315003}
-\goldmore{41}
+\goldmore{45}
 \end{tutgolden}
 
 \clearpage
@@ -5076,7 +5076,7 @@ WHAT IS PINNED AND WHAT IS NOT. The golden pins the answer this model gives. Not
 \goldrow{stream}{D0}{T}{298.15}
 \goldrow{stream}{D1}{F}{0.0462903111984}
 \goldrow{stream}{D1}{T}{298.15}
-\goldmore{194}
+\goldmore{198}
 \end{tutgolden}
 
 \clearpage
@@ -5112,11 +5112,11 @@ THE TRAP IT EXISTS TO SHOW. A student sizing this loop reads the FEED analysis -
 
 WHAT THE RUN MEASURES (printed by this run; nothing here is a target):
 
-fresh feed 0.050000 mol/kg at 0.6 m3/h what the STACK sees 0.018667 mol/kg at 3.0 m3/h (the mixed loop) product (the bleed) 0.010831 mol/kg at 0.6 m3/h OVERALL demineralisation 78.34 \% PER PASS demineralisation 41.98 \% i 14.00 A/m2 (7.0 A over 0.5 m2) i\_lim 126.52 A/m2 at the LOOP concentration i\_lim was 338.88 A/m2 at the FEED concentration (ed05, the same stack and flow) i/i\_lim 0.1107 stack power 0.1379 kW
+(molalities from the stream Table's Na mole fractions, M\_w 18.015) fresh feed 0.050000 mol/kg at 0.6 m3/h what the STACK sees 0.018658 mol/kg at 3.0 m3/h (the mixed loop) product (the bleed) 0.010823 mol/kg at 0.6 m3/h OVERALL demineralisation 78.35 \% PER PASS demineralisation 41.99 \%<!--golden: kpi ED demin\_ratio $\ast$100-$\to$ i 14.00 A/m2 (7.0 A over 0.5 m2) i\_lim 126.22<!--golden: kpi ED i\_lim-$\to$ A/m2 at the LOOP concentration i\_lim was 338.23 A/m2 at the FEED concentration (published by ed05, the same stack and flow) i/i\_lim 0.1109<!--golden: kpi ED i\_over\_ilim-$\to$ stack power 0.1380<!--golden: kpi ED W\_electric\_kW-$\to$ kW
 
-So the limiting current in this loop is 338.88 / 126.52 = 2.68 times LOWER than the feed analysis suggests, and the per-pass duty is 41.98 \% rather than the 78.34 \% the plant delivers. Both errors point the same way -- towards an under-designed stack run too hard -- which is why they are worth meeting before a design sheet is written.
+So the limiting current in this loop is, from the values published above, 338.23 / 126.22 = 2.68 times LOWER than the feed analysis suggests, and the per-pass duty is 41.99 \% rather than the 78.35 \% the plant delivers (the OVERALL figure published above). Both errors point the same way -- towards an under-designed stack run too hard -- which is why they are worth meeting before a design sheet is written.
 
-A THIRD READING OF THE SAME TRAP, and it is on the printed sheet. The stack's `specific\_energy\_kWh\_per\_m3` is 0.0460: the run's own kW divided by what passes THROUGH the stack, 3.0 m3/h. The plant makes 0.6 m3/h of product, so its specific energy is 0.1379 kW / 0.6 m3/h = 0.230 kWh/m3 -- five times the number on the unit's own line, because four fifths of what the stack treats it has treated before. A per-pass figure of merit is not a plant figure of merit whenever there is a recycle.
+A THIRD READING OF THE SAME TRAP, and it is on the printed sheet. The stack's `specific\_energy\_kWh\_per\_m3` is 0.0459<!--golden: kpi ED specific\_energy\_kWh\_per\_m3-$\to$: the run's own kW divided by what passes THROUGH the stack, 3.0 m3/h. The plant makes 0.6 m3/h of product, so its specific energy is 0.1380<!--golden: kpi ED W\_electric\_kW-$\to$ kW / 0.6 m3/h = 0.230 kWh/m3 -- five times the number on the unit's own line, because four fifths of what the stack treats it has treated before. A per-pass figure of merit is not a plant figure of merit whenever there is a recycle.
 
 WHY THE ENGINE NEEDS A TEAR, and what that costs. `Recycle` is produced by the splitter, which is declared LAST, and consumed by the mixer, which is declared FIRST; the solver executes units in DECLARED ORDER, so it cannot reach the recycle before it needs it. The cut is declared in `system/solverDict` (`tearStreams ( Recycle );`) and a Newton on the tear variables closes it. Omit the declaration and the engine refuses by name with the cycle chain, rather than quietly reading a stale seed.
 
@@ -5130,15 +5130,15 @@ WHAT IS PINNED AND WHAT IS NOT. The golden pins the answer this model gives. As 
 \goldrow{stream}{ConcOut}{T}{298.15}
 \goldrow{stream}{Feed}{F}{0.00926806223969}
 \goldrow{stream}{Feed}{T}{298.15}
-\goldrow{stream}{Product}{F}{0.00925500599929}
+\goldrow{stream}{Product}{F}{0.00925500325993}
 \goldrow{stream}{Product}{T}{298.15}
-\goldrow{stream}{Recycle}{F}{0.0370200239972}
+\goldrow{stream}{Recycle}{F}{0.0370200130397}
 \goldrow{stream}{Recycle}{T}{298.15}
-\goldrow{stream}{StackIn}{F}{0.0462880889762}
+\goldrow{stream}{StackIn}{F}{0.0462880752794}
 \goldrow{stream}{StackIn}{T}{298.15}
-\goldrow{stream}{StackOut}{F}{0.0462750299965}
+\goldrow{stream}{StackOut}{F}{0.0462750162996}
 \goldrow{stream}{StackOut}{T}{298.15}
-\goldmore{52}
+\goldmore{57}
 \end{tutgolden}
 
 \clearpage
@@ -5187,7 +5187,7 @@ NOTHING HERE IS VALIDATED AGAINST A MEASURED WINE. The golden pins this model's 
 \goldrow{kpi}{edStack}{D\_ion\_HTart}{8.455e-10}
 \goldrow{kpi}{edStack}{D\_ion\_K}{1.96e-09}
 \goldrow{kpi}{edStack}{E\_mem\_pair}{0.013980745806}
-\goldmore{44}
+\goldmore{48}
 \end{tutgolden}
 
 \clearpage
@@ -5295,7 +5295,7 @@ The thermophysical package is ed01's ideal liquid with benzene added (see consta
 \goldrow{kpi}{edStack}{R\_pair}{0.00508451809375}
 \goldrow{kpi}{edStack}{U}{13.5133529329}
 \goldrow{kpi}{edStack}{W\_electric}{108.106823463}
-\goldmore{21}
+\goldmore{25}
 \end{tutgolden}
 
 \subsection{evaporation}
@@ -6287,6 +6287,55 @@ Same conditions as bubbleT01 (NRTL): a strongly non-ideal binary whose bubble te
 \goldrow{boundary}{global}{H\_feeds\_kW}{0}
 \goldrow{boundary}{global}{Q\_boundary\_kW}{0}
 \goldrow{boundary}{global}{H\_products\_kW}{0}
+\end{tutgolden}
+
+\clearpage
+\tutentry{bubbleT03\_ch4\_ethane\_near\_critical}{tutorials/steady/flash/bubbleT03\_ch4\_ethane\_near\_critical}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (bubble) at (0.0,-0.0) {\textbf{bubble}\\[-1pt]{\tiny bubbleT}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (dew) at (0.0,-1.7) {\textbf{dew}\\[-1pt]{\tiny dewT}};
+  \draw[->] ($(bubble.west)+(-1.05,0.00)$) -- ($(bubble.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {liquid};
+  \draw[->] ($(dew.west)+(-1.05,0.00)$) -- ($(dew.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {vapour};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{WITNESS (C682): near the critical point the answer is found on the phase envelope, not by a blind search. A bubble temperature (liquid x\_CH4 0.65 at 64 bar) and a dew temperature (vapour y\_CH4 0.50 at 40 bar) of methane + ethane on Peng-Robinson (kij = 0) that the one-variable search could not certify; both are read on the traced phase envelope of the composition, 236.0738 K and 259.1819 K (an independent continuation on the same critical constants gives the same).}
+\begin{tutnarrative}
+NEAR THE CRITICAL POINT THE ANSWER IS FOUND ON THE PHASE ENVELOPE, NOT BY A BLIND SEARCH (C682, witness)
+
+What this case witnesses, in plain words. A bubble temperature is usually found by a search in one variable: try a temperature, ask "does the liquid just start to boil here?", move, repeat. That works wherever there is exactly one answer and the two phases are clearly different fluids. Close to the critical point of a mixture neither is true:
+
+the liquid and its first bubble are nearly the same fluid, and "both phases are the same phase" (every K = 1) satisfies the equations over a wide range of temperature -- a false answer the search is drawn to; the number of answers is not known in advance: none above the highest pressure of the envelope (the cricondenbar), and between the critical pressure and that maximum two dew points and no bubble point.
+
+The reliable way is to draw the whole boundary of the two-phase region for the given composition -- the phase envelope -- starting at low pressure, where the problem is easy, and following the line point by point through the critical point (Michelsen \& Mollerup, Thermodynamic Models, 2nd ed., 2007, Ch. 12). The answer is then READ on the line where it crosses the requested pressure.
+
+Until C682 both units of this case were REFUSED (methane + ethane, Peng-Robinson, kij = 0):
+
+unit asked answer on the envelope bubble liquid x\_CH4 0.65, 64 bar T = 236.0738 K, y\_CH4 0.775503 dew vapour y\_CH4 0.50, 40 bar T = 259.1819 K, x\_CH4 0.219176
+
+The fast search is still tried first and still answers every ordinary case, unchanged. When its answer is refused the log says so: "fast path refused (...); the point was located on the traced phase envelope (N points, critical point ..., cricondenbar ..., cricondentherm ...)", and lists every crossing of the pressure with its kind.
+
+INDEPENDENT CHECK (not the engine's code): an envelope continuation written separately (Python, differenced derivatives, its own cubic solver) on the critical temperature, critical pressure and acentric factor of the two component records gives 236.0738 K and 259.1819 K. They are the two `anchor` rows of `expected`: compared on every run, never refreshed by `--record`. The check shares the equation of state and the constants with the engine: it certifies the ALGORITHM, not Peng-Robinson against nature.
+
+Beyond the envelope (not in this case, it is a refusal): the same liquid at 75 bar, for example, has no bubble point (a scratch run of this case at P 75 bar, not a golden row) and it says "no saturation point at 75.000 bar" and that the envelope of this mixture "ends at its cricondenbar, 69.804 bar at 248.31 K".
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{stream}{liquid}{F}{0.000277777777778}
+\goldrow{stream}{liquid}{T}{250}
+\goldrow{stream}{vapour}{F}{0.000277777777778}
+\goldrow{stream}{vapour}{T}{320}
+\goldrow{kpi}{bubble}{P}{6400000}
+\goldrow{kpi}{bubble}{T\_bubble}{236.0738}
+\goldrow{kpi}{bubble}{converged}{1}
+\goldrow{kpi}{bubble}{envelopeCrossings}{2}
+\goldrow{kpi}{bubble}{onEnvelope}{1}
+\goldrow{kpi}{bubble}{y\_CH4}{0.775502842561}
+\goldrow{kpi}{bubble}{y\_ethane}{0.224497157439}
+\goldrow{kpi}{dew}{P}{4000000}
+\goldrow{kpi}{dew}{T\_dew}{259.1819}
+\goldrow{kpi}{dew}{converged}{1}
+\goldmore{8}
 \end{tutgolden}
 
 \clearpage
@@ -7334,6 +7383,57 @@ Package and chemistry: those of flash12\_nh3\_acetic\_ethanol\_reactive (Davies 
 \end{tutgolden}
 
 \clearpage
+\tutentry{flash26\_ch4\_ethane\_near\_critical}{tutorials/steady/flash/flash26\_ch4\_ethane\_near\_critical}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (A) at (0.0,-0.0) {\textbf{A}\\[-1pt]{\tiny isothermalFlash}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (B) at (0.0,-1.7) {\textbf{B}\\[-1pt]{\tiny isothermalFlash}};
+  \draw[->] ($(A.west)+(-1.05,0.00)$) -- ($(A.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feedA};
+  \draw[->] ($(B.west)+(-1.05,0.00)$) -- ($(B.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feedB};
+  \draw[->] ($(A.east)+(0,-0.17)$) -- ($(A.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {liquidA};
+  \draw[->] ($(A.east)+(0,0.17)$) -- ($(A.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {vapourA};
+  \draw[->] ($(B.east)+(0,-0.17)$) -- ($(B.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {liquidB};
+  \draw[->] ($(B.east)+(0,0.17)$) -- ($(B.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {vapourB};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{WITNESS (C669): a small step is not a solution. Two isothermal flashes of methane + ethane on Peng-Robinson (kij = 0) close to the mixture's critical line, where successive substitution on the phase compositions crawls. A flash that stopped when the compositions stopped moving published V/F 0.7306 and 0.5059 here; the fugacities are equal at V/F 0.794659 and 0.521885 (an independent Peng-Robinson flash on the same critical constants gives 0.79465861 and 0.52188543).}
+\begin{tutnarrative}
+A SMALL STEP IS NOT A SOLUTION
+
+What this case witnesses, in plain words. A flash is solved by repeating one move: price the K-values at the current liquid and vapour, split the feed with them (Rachford-Rice), look at the new liquid and vapour, repeat. Far from a critical point each pass removes most of the error, so "the compositions stopped moving" and "the equations are satisfied" are the same thing. Close to a critical point they are not: the two phases are nearly the same fluid, each pass removes only a few per cent of the error, and the compositions move by less than any reasonable tolerance while the answer is still far away. A solver that stops on the size of its own step then prints "converged" on a state where liquid and vapour do NOT have equal fugacities.
+
+Until 2026-12-12 Choupo's flash did exactly that on these two feeds (methane + ethane, Peng-Robinson, kij = 0; C669):
+
+unit T / K P / bar z\_CH4 V/F published V/F at equal fugacity A 295 53 0.15 0.730568 0.794659 B 245 65 0.65 0.505909 0.521885
+
+with max\_i |ln f\_i\textasciicircum{}L - ln f\_i\textasciicircum{}V| = 7.3e-3 and 4.9e-3 at the state it published, after 6 "converged" passes. The verdict is now the equation itself: the flash is converged when max\_i |ln f\_i\textasciicircum{}L - ln f\_i\textasciicircum{}V| is below `fugacityTol` (1e-8) at the state it publishes; the small step only asks the question, and when the answer is no the loop is finished by Newton on ln K (Theory Guide, sec:flash-equilibrium-residual). The log of each unit prints the residual and says "the small step was NOT the solution".
+
+INDEPENDENT CHECK (not the engine's code): a Peng-Robinson flash written separately, on the critical temperature, critical pressure and acentric factor of the two component records, substitution carried to 1e-13: V/F = 0.79465861 (A) and 0.52188543 (B). They are the two `anchor` rows of `expected`: compared on every run, never refreshed by `--record`.
+
+The golden rows of this case fail on the old stop (checked 2026-12-12 by building the flash with the step test restored: it prints the "published" column of the table above).
+
+The mixture is the predictive Peng-Robinson one (kij = 0, announced by the run): this case tests the SOLVER against its own equations, not the model against a measurement.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{stream}{feedA}{F}{0.000277777777778}
+\goldrow{stream}{feedA}{T}{295}
+\goldrow{stream}{feedB}{F}{0.000277777777778}
+\goldrow{stream}{feedB}{T}{245}
+\goldrow{stream}{liquidA}{F}{5.70392759518e-05}
+\goldrow{stream}{liquidA}{T}{295}
+\goldrow{stream}{liquidB}{F}{0.000132809602071}
+\goldrow{stream}{liquidB}{T}{245}
+\goldrow{stream}{vapourA}{F}{0.000220738501826}
+\goldrow{stream}{vapourA}{T}{295}
+\goldrow{stream}{vapourB}{F}{0.000144968175707}
+\goldrow{stream}{vapourB}{T}{245}
+\goldrow{kpi}{A}{F\_alpha}{5.70392759518e-05}
+\goldrow{kpi}{A}{F\_beta}{0.000220738501826}
+\goldmore{24}
+\end{tutgolden}
+
+\clearpage
 \tutentry{flash\_if97\_nonvolatile\_trace}{tutorials/steady/flash/flash\_if97\_nonvolatile\_trace}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -8191,21 +8291,21 @@ TWO tears still close all three loops: cut the two mixer outlets and every strea
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{stream}{L1}{F}{23.663452776}
-\goldrow{stream}{L2}{F}{11.4525598041}
-\goldrow{stream}{L3}{F}{5.71821815965}
-\goldrow{stream}{P1}{F}{3.68430363786}
-\goldrow{stream}{P2}{F}{3.91030744687}
-\goldrow{stream}{V2}{F}{27.3477700757}
-\goldrow{stream}{V3}{F}{7.54226600465}
-\goldrow{stream}{V4}{F}{1.80791071278}
+\goldrow{stream}{L1}{F}{23.6763833963}
+\goldrow{stream}{L2}{F}{11.4532662956}
+\goldrow{stream}{L3}{F}{5.71812235382}
+\goldrow{stream}{P1}{F}{3.68431077409}
+\goldrow{stream}{P2}{F}{3.91029958477}
+\goldrow{stream}{V2}{F}{27.3606941704}
+\goldrow{stream}{V3}{F}{7.54296675219}
+\goldrow{stream}{V4}{F}{1.80782276905}
 \goldrow{stream}{feed}{F}{7.59461111111}
-\goldrow{stream}{mixed2}{F}{38.8003298917}
-\goldrow{stream}{mixed3}{F}{13.2603216115}
-\goldrow{kpi}{FL1}{F\_alpha}{23.663452776}
-\goldrow{kpi}{FL1}{F\_beta}{3.68430363786}
-\goldrow{kpi}{FL1}{F\_in}{27.3477700757}
-\goldmore{138}
+\goldrow{stream}{mixed2}{F}{38.8139612596}
+\goldrow{stream}{mixed3}{F}{13.2610890647}
+\goldrow{kpi}{FL1}{F\_alpha}{23.6763833963}
+\goldrow{kpi}{FL1}{F\_beta}{3.68431077409}
+\goldrow{kpi}{FL1}{F\_in}{27.3606941704}
+\goldmore{140}
 \end{tutgolden}
 
 \clearpage
@@ -11052,19 +11152,19 @@ Package: the plant's own (Henry for the dissolved gases in ammonia, SRK for the 
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{stream}{FlashGas}{F}{0.0474333792665}
-\goldrow{stream}{FlashGas}{T}{239.215407433}
-\goldrow{stream}{FuelGas}{F}{0.00342766781408}
-\goldrow{stream}{FuelGas}{T}{248.248658147}
-\goldrow{stream}{LetdownGas}{F}{0.00354497484401}
-\goldrow{stream}{LetdownGas}{T}{255.029704744}
-\goldrow{stream}{LetdownLiquid}{F}{0.813214726485}
-\goldrow{stream}{LetdownLiquid}{T}{255.029704744}
-\goldrow{stream}{ProductNH3}{F}{0.765781347218}
-\goldrow{stream}{ProductNH3}{T}{239.215407433}
-\goldrow{stream}{Purge}{F}{0.00342766781408}
+\goldrow{stream}{FlashGas}{F}{0.0474333821221}
+\goldrow{stream}{FlashGas}{T}{239.215406591}
+\goldrow{stream}{FuelGas}{F}{0.00342759718297}
+\goldrow{stream}{FuelGas}{T}{248.248992505}
+\goldrow{stream}{LetdownGas}{F}{0.00354500625584}
+\goldrow{stream}{LetdownGas}{T}{255.029704143}
+\goldrow{stream}{LetdownLiquid}{F}{0.813214736805}
+\goldrow{stream}{LetdownLiquid}{T}{255.029704143}
+\goldrow{stream}{ProductNH3}{F}{0.765781354683}
+\goldrow{stream}{ProductNH3}{T}{239.215406591}
+\goldrow{stream}{Purge}{F}{0.00342759718297}
 \goldrow{stream}{Purge}{T}{253.15}
-\goldrow{stream}{RawLiquid}{F}{0.816759701329}
+\goldrow{stream}{RawLiquid}{F}{0.816759743061}
 \goldrow{stream}{RawLiquid}{T}{253.15}
 \goldmore{87}
 \end{tutgolden}
@@ -11769,7 +11869,7 @@ Expected story (KPIs locked by the golden master; recovery 55 \%): calcite WALL 
 \goldrow{kpi}{vessel}{SI0\_module\_calcite}{3}
 \goldrow{kpi}{vessel}{SI0\_module\_gypsum}{-1}
 \goldrow{kpi}{vessel}{SI0\_recovery\_calcite}{0.304911041061}
-\goldmore{102}
+\goldmore{145}
 \end{tutgolden}
 
 \clearpage
@@ -11822,7 +11922,7 @@ Expected story (golden master): softener removes \textasciitilde{}99.99\% hardne
 \goldrow{kpi}{softener}{dH\_exchange\_Jkgw}{21.9905023247}
 \goldrow{kpi}{softener}{hardness\_in\_mgL\_CaCO3}{320.962820378}
 \goldrow{kpi}{softener}{hardness\_out\_mgL\_CaCO3}{0.0475632817167}
-\goldmore{119}
+\goldmore{168}
 \end{tutgolden}
 
 \clearpage
@@ -11875,7 +11975,7 @@ PRIMARY SOURCES: Langelier, W.F. (1936) J. AWWA 28(10) 1500-1521. Stiff, H.A. \&
 \goldrow{kpi}{vessel}{R\_obs\_Mg}{0.999420970743}
 \goldrow{kpi}{vessel}{R\_obs\_Na}{0.992335024425}
 \goldrow{kpi}{vessel}{R\_obs\_SO4}{0.999613905049}
-\goldmore{114}
+\goldmore{163}
 \end{tutgolden}
 
 \clearpage
@@ -12017,7 +12117,7 @@ one NF270 element under the SOLUTION-DIFFUSION-ELECTROMIGRATION law (`transport 
 \goldrow{kpi}{NF}{dP\_feed}{5000}
 \goldrow{kpi}{NF}{mass\_closure\_rel}{1.99722558336e-16}
 \goldrow{kpi}{NF}{membranePotential\_mV\_avg}{34.2184765323}
-\goldmore{8}
+\goldmore{15}
 \end{tutgolden}
 
 \clearpage
@@ -12054,7 +12154,7 @@ one NF270 element under the SOLUTION-DIFFUSION-ELECTROMIGRATION law (`transport 
 \goldrow{kpi}{NF}{R\_obs\_Na}{0.66555373299}
 \goldrow{kpi}{NF}{R\_obs\_SO4}{0.992305678044}
 \goldrow{kpi}{NF}{dP\_feed}{5000}
-\goldmore{12}
+\goldmore{19}
 \end{tutgolden}
 
 \clearpage
@@ -12093,7 +12193,7 @@ membrane12's feed and law (NF270, NaCl 0.01 M with NO3-/NH4+ traces, `transport 
 \goldrow{kpi}{NF}{R\_obs\_Cl}{0.683473037739}
 \goldrow{kpi}{NF}{R\_obs\_NH4}{0.708638486824}
 \goldrow{kpi}{NF}{R\_obs\_NO3}{0.178426487502}
-\goldmore{16}
+\goldmore{23}
 \end{tutgolden}
 
 \clearpage
@@ -12209,7 +12309,7 @@ a LABORATORY CELL a student can build a case for in five lines: `module SEPA\_CF
 \goldrow{kpi}{cell}{R\_obs\_Cl}{0.664594278777}
 \goldrow{kpi}{cell}{R\_obs\_NH4}{0.706494323845}
 \goldrow{kpi}{cell}{R\_obs\_NO3}{0.170216892441}
-\goldmore{17}
+\goldmore{23}
 \end{tutgolden}
 
 \clearpage
@@ -12416,20 +12516,20 @@ PER ION, PER ELEMENT. The film coefficient is priced for each ion on its own Sc\
 \tutreadme{What a student sees. - Per stage: stage 1 recovers 37.5 \% of its feed, stage 2 34.5 \% of its own (about 59 \% overall); the observed rejections rise in stage 2 (Na+ 34.8 \% $\to$ 40.0 \%) because its flux is lower against a richer feed. - Per element (J\_w\_avg\_elemK, dP\_elemK, feedFlow\_elemK, Re\_in\_elemK, Gamma\_<ion>\_elemK): the first element of each vessel does the most work and polarises the most (Gamma\_Na 0.099 in element 1 of stage 1, 0.015 in element 6); Re falls from 212 to 133 along a stage-1 vessel, still inside the spacer's window -- the 4:2 taper keeps stage 2's inlet Re at 265. - Per ion: the film coefficient is the spacer correlation evaluated on each ion's own D (k\_film\_<ion>, k proportional to D\textasciicircum{}0.75 through Sc\textasciicircum{}0.25), and the four ions are coupled at the wall by electroneutrality (Geraldes \& Afonso, J. Membr. Sci. 300 (2007) 20-27): the trace nitrate passes NEGATIVELY rejected under the dominant NaCl (R\_obs -4.7 \% in stage 1), as in membrane12/14.}
 \begin{tutgolden}
 \goldrow{stream}{boosted}{F}{0.462391433766}
-\goldrow{stream}{boosted}{T}{293.165366494}
+\goldrow{stream}{boosted}{T}{293.167551401}
 \goldrow{stream}{concentrate1}{F}{0.462391433766}
 \goldrow{stream}{concentrate1}{T}{293.15}
-\goldrow{stream}{concentrate2}{F}{0.302825162504}
-\goldrow{stream}{concentrate2}{T}{293.165366494}
+\goldrow{stream}{concentrate2}{F}{0.302825632687}
+\goldrow{stream}{concentrate2}{T}{293.167551401}
 \goldrow{stream}{feed}{F}{0.740384}
 \goldrow{stream}{feed}{T}{293.15}
 \goldrow{stream}{permeate1}{F}{0.277992566234}
 \goldrow{stream}{permeate1}{T}{293.15}
-\goldrow{stream}{permeate2}{F}{0.159566271262}
-\goldrow{stream}{permeate2}{T}{293.165366494}
+\goldrow{stream}{permeate2}{F}{0.159565801079}
+\goldrow{stream}{permeate2}{T}{293.167551401}
 \goldrow{kpi}{Booster}{F}{0.462391433766}
 \goldrow{kpi}{Booster}{P\_in}{133006.353641}
-\goldmore{202}
+\goldmore{248}
 \end{tutgolden}
 
 \clearpage
@@ -13015,18 +13115,18 @@ Initial guesses are placeholders -- overwritten by Nelder-Mead.
 \begin{tutgolden}
 \goldrow{stream}{feed}{F}{0.000277777777778}
 \goldrow{stream}{hotStream}{F}{0.000277777777778}
-\goldrow{stream}{liqProd}{F}{0.000262610994919}
+\goldrow{stream}{liqProd}{F}{0.000262610839352}
 \goldrow{stream}{reactorOut}{F}{0.000277777777778}
-\goldrow{stream}{vapProd}{F}{1.51667828588e-05}
+\goldrow{stream}{vapProd}{F}{1.51669384254e-05}
 \goldrow{kpi}{heater}{F}{0.000277777777778}
 \goldrow{kpi}{heater}{P}{101325}
 \goldrow{kpi}{heater}{Q}{500}
 \goldrow{kpi}{heater}{Q\_kW}{0.5}
 \goldrow{kpi}{heater}{Q\_per\_mol}{1800}
 \goldrow{kpi}{heater}{T\_in}{350}
-\goldrow{kpi}{heater}{T\_out}{362.79417286}
-\goldrow{kpi}{heater}{dT}{12.7941728598}
-\goldrow{kpi}{heater}{vf\_out}{0.00683917019478}
+\goldrow{kpi}{heater}{T\_out}{362.794164805}
+\goldrow{kpi}{heater}{dT}{12.7941648048}
+\goldrow{kpi}{heater}{vf\_out}{0.00683923982925}
 \goldmore{65}
 \end{tutgolden}
 
@@ -13070,7 +13170,7 @@ Two design variables, written through \$references so the SQP can drive them and
 \goldrow{kpi}{vessel}{R\_obs\_Mg}{0.99957031216}
 \goldrow{kpi}{vessel}{R\_obs\_Na}{0.99430077749}
 \goldrow{kpi}{vessel}{R\_obs\_SO4}{0.999713500752}
-\goldmore{114}
+\goldmore{158}
 \end{tutgolden}
 
 \clearpage
@@ -13264,7 +13364,7 @@ Two design variables, written through \$references so the SQP can drive them and
 \goldrow{kpi}{vessel}{Gamma\_Ca\_elem5}{0.310136333516}
 \goldrow{kpi}{vessel}{Gamma\_Ca\_elem6}{0.277306770816}
 \goldrow{kpi}{vessel}{Gamma\_Ca\_elem7}{0.257981387968}
-\goldmore{156}
+\goldmore{158}
 \end{tutgolden}
 
 \clearpage
@@ -13390,7 +13490,7 @@ Two design variables, written through \$references so the optimiser can drive th
 \goldrow{kpi}{vessel}{Gamma\_Ca\_elem5}{0.310138295154}
 \goldrow{kpi}{vessel}{Gamma\_Ca\_elem6}{0.277308581819}
 \goldrow{kpi}{vessel}{Gamma\_Ca\_elem7}{0.257055512625}
-\goldmore{156}
+\goldmore{158}
 \end{tutgolden}
 
 \clearpage
@@ -13409,19 +13509,19 @@ TOPOLOGY ONLY. Stream state lives in 0/, one file per stream.
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{stream}{ChilledEffluent}{F}{6.69323348606}
+\goldrow{stream}{ChilledEffluent}{F}{6.6930813565}
 \goldrow{stream}{ChilledEffluent}{T}{243.15}
-\goldrow{stream}{CompRecycle}{F}{5.8736247665}
-\goldrow{stream}{CompRecycle}{T}{250.201111641}
-\goldrow{stream}{CooledEffluent}{F}{6.69323348606}
+\goldrow{stream}{CompRecycle}{F}{5.87347269056}
+\goldrow{stream}{CompRecycle}{T}{250.201293741}
+\goldrow{stream}{CooledEffluent}{F}{6.6930813565}
 \goldrow{stream}{CooledEffluent}{T}{345.15}
-\goldrow{stream}{FlashGas}{F}{0.00889156128998}
+\goldrow{stream}{FlashGas}{F}{0.00889154396991}
 \goldrow{stream}{FlashGas}{T}{238.15}
 \goldrow{stream}{H2Feed}{F}{1.225}
 \goldrow{stream}{H2Feed}{T}{313.15}
-\goldrow{stream}{HotEffluent}{F}{6.69323348606}
+\goldrow{stream}{HotEffluent}{F}{6.6930813565}
 \goldrow{stream}{HotEffluent}{T}{673.15}
-\goldrow{stream}{LetdownGas}{F}{0.000562294331679}
+\goldrow{stream}{LetdownGas}{F}{0.000562288126086}
 \goldrow{stream}{LetdownGas}{T}{253.15}
 \goldmore{613}
 \end{tutgolden}
@@ -13627,7 +13727,7 @@ Two design variables, written through \$references so the SQP can drive them and
 \goldrow{kpi}{vessel}{SI0\_module\_calcite}{-1}
 \goldrow{kpi}{vessel}{SI0\_module\_gypsum}{-1}
 \goldrow{kpi}{vessel}{SI0\_recovery\_calcite}{-1}
-\goldmore{156}
+\goldmore{158}
 \end{tutgolden}
 
 \clearpage
@@ -16665,8 +16765,8 @@ Pedagogical caveat: the stream that crosses from the turbine (SRK) into the flas
 \goldrow{kpi}{flash}{F\_alpha}{0.0107767235545}
 \goldrow{kpi}{flash}{F\_beta}{0.0031121653344}
 \goldrow{kpi}{flash}{F\_in}{0.0138888888889}
-\goldrow{kpi}{flash}{K\_ethanol}{1.41953774527}
-\goldrow{kpi}{flash}{K\_water}{0.646858684119}
+\goldrow{kpi}{flash}{K\_ethanol}{1.41953774485}
+\goldrow{kpi}{flash}{K\_water}{0.64685868428}
 \goldrow{kpi}{flash}{P}{100000}
 \goldmore{37}
 \end{tutgolden}

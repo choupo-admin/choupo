@@ -706,6 +706,19 @@ export const WITNESS_OUTPUTS: readonly WitnessOutput[] = [
     readBy: ["phaseEnvelopeLens.test.ts"],
     stdout: true,
   },
+  //  A TRACED envelope (C682 S3): one equation of state for both phases, the
+  //  line closed through its critical point, the three marked rows.
+  {
+    caseDir: "tutorials/props/molecular/envelope05_natural_gas_phiphi",
+    file: "envelope.csv",
+    readBy: ["phaseEnvelopeLens.test.ts"],
+  },
+  {
+    caseDir: "tutorials/props/molecular/envelope05_natural_gas_phiphi",
+    file: "log.choupoProps",
+    readBy: ["phaseEnvelopeLens.test.ts"],
+    stdout: true,
+  },
   //  The two-liquid flag (EX-02): the envelope beside the T-x-y's own
   //  liquid-stability probe on one pressure grid.
   {

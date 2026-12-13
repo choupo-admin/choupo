@@ -1,0 +1,12 @@
+key,value
+engine,Choupo-dev
+T0_K,298.15
+exergyOfAStream,"H - T0 S on the elements datum (no dead-state composition): only differences across a unit are meaningful"
+exergyOfHeat,"Q (1 - T0/T) at the temperature the entropy balance used"
+destroyed,"T0 S_gen (Gouy-Stodola); S_gen from entropyBalance_byUnit.csv"
+efficiency,"1 - destroyed/(work + heat exergy supplied) where one is supplied; else work delivered/(work delivered + destroyed); empty where neither is defined or the value leaves [0;1]"
+Ex_boundary_kW,"SECTOR and PLANT rows: Ex_out - Ex_in - Ex_heat over the boundary streams (exergy delivered to the outlets); not the least work of separation"
+W_sep_min_kW,"SECTOR and PLANT rows: sum G(outlet) - sum G(inlet), each boundary stream's composition re-priced as a liquid at (T0, 101325 Pa) through the package (electrolytes: the aqueous caloric door); blank with the reason where it refuses"
+Ex_residual_kW,"Ex_boundary - W_sep_min: residual pressure and heat leaving with the outlets"
+eta_II,"W_sep_min / net shaft work supplied (blank where no net work is supplied)"
+severity,ALARM

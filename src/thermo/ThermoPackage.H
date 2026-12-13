@@ -82,6 +82,8 @@ Description
 #include <string>
 #include <vector>
 
+#include "thermo/AqueousCaloric.H"   // C661 A1: S_liquid_formation's aqueous door
+
 namespace Choupo {
 
 // The model families this interface holds by POINTER are forward-declared
@@ -477,7 +479,42 @@ public:
     //  The exact leg; `metastable` follows the liquid root below psat(T) instead of
     //  holding the leg at psat(T) (the grid's nodes above the bubble point).
     LiquidPressureLeg liquidPressureLegAt(std::size_t i, scalar T_K, scalar P_Pa, bool metastable) const;
-    //  sum_i x_i leg_i: the liquid leg's correction [J/mol] and [J/mol/K].
+    //  THE SOLUTES' SHARE OF THE PRESSURE LEG IN AN AQUEOUS ELECTROLYTE LIQUID
+    //  (C661 A3).  A dissolved ion or salt has no saturation line, so it has
+    //  no leg of its own above; yet it occupies volume, a pump's work on the
+    //  brine is v_solution dP, and an enthalpy that carries only the water's
+    //  v_w dP turns the difference into heat that was never dissipated.  The
+    //  water keeps its leg UNCHANGED; added, per mole of `x`, between the
+    //  water's fixed P_ref and P (held at psat_w(T) where the water's is):
+    //
+    //      V_app(T, P) = v_door(x) - (1 - X_s) v_door(x with the solutes removed)
+    //      h = [V_app - T (dV_app/dT)] (P - P_ref),   s = -(dV_app/dT) (P - P_ref)
+    //
+    //  v_door the ONE liquid-density door (liquidProperty::density, no use
+    //  recorded), V_app and its slope taken at the mid pressure (exact for a
+    //  V_app linear in P; held at 1.01 psat_w(T) where that is higher, the
+    //  liquid's lower limit), the slope a central difference of 0.5 K (one-sided
+    //  at the edge of the door's temperature domain).  Solutes: every
+    //  component other than water that is priced on an aqueous-ion enthalpy
+    //  rung (the single-salt electrolyte solute, the ion-derived leg, an
+    //  aqueous-species master) and has no leg of its own.  A liquid whose
+    //  solutes are ALL under the case's `massWithoutVolume` hypothesis has
+    //  V_app = 0 by declaration: no term, nothing said.  Where the door
+    //  refuses the volume the term is NOT priced and the run says so once.
+    struct SolutePressureLeg
+    {
+        bool        priced = false;
+        scalar      h = 0.0;            // J per mole of x
+        scalar      s = 0.0;            // J/K per mole of x
+        scalar      Vapp = 0.0;         // m3 per mole of x, at (T, mid pressure)
+        scalar      dVappdT = 0.0;      // m3/K per mole of x
+        scalar      Pref = 0.0;         // Pa, the water's reference pressure
+        std::string solutes;            // the components the term stands for
+        std::string source;             // the door's method
+        std::string unpricedWhy;        // set when the term COULD NOT be priced
+    };
+    SolutePressureLeg aqueousSolutePressureLeg(scalar T_K, scalar P_Pa, const sVector& x) const;
+    //  sum_i x_i leg_i + the solutes' share: the liquid leg's correction [J/mol] and [J/mol/K].
     scalar liquidPressureEnthalpy(scalar T_K, scalar P_Pa, const sVector& x) const;
     scalar liquidPressureEntropy(scalar T_K, scalar P_Pa, const sVector& x) const;
 
@@ -836,6 +873,10 @@ public:
     //  layer from re-deriving one (aqueous-stream-basis, 2026-07-27).
     //  Null when the package is not reactive.
     const electrolyte::ReactiveVLEConfig* reactiveConfig() const;   // .cpp
+    //  The reactive engine itself, read-only (C661 A1b: the aqueous caloric
+    //  door reads the solved speciation, the network and the activity model
+    //  through it).  Null when the package is not reactive.
+    const electrolyte::ReactiveVLE* reactiveEngine() const { return reactive_.get(); }
 
     //  A species' composition in MASTERS, from the reactive engine's network
     //  (see ReactiveVLE::masterComposition).  Empty when not reactive or the
@@ -847,6 +888,12 @@ public:
     //  needs, so the decomposition describes the material the stream carries.
     electrolyte::SpeciationResult
     speciateReactiveAsLiquid(scalar T_K, const sVector& nApp) const;  // .cpp
+    //  The same material speciated with NO mineral allowed to form: the
+    //  metastable solution as it stands (a supersaturated seawater is one).
+    //  It is the speciation the membrane module and a properties run solve,
+    //  and the one the report pass uses on a stream that carries no solid.
+    electrolyte::SpeciationResult
+    speciateReactivePlain(scalar T_K, const sVector& nApp) const;     // .cpp
 
     //  The dose-to-pH law on a material of this package (C629): the
     //  multiple of `nTitrant` that brings the liquid `nApp` to `pHtarget`
@@ -866,6 +913,11 @@ public:
     // in the thermo package.  `viscosityGas` mixes the pure-component gas
     // viscosities by Wilke's rule.  Throws if no transport block was set.
     bool   hasTransport() const { return transport_ != nullptr; }
+    // C661 R: the electrolyte assemblies are built by the builder, not by
+    // assembleTwoPhase, so the canonical transport hierarchy is handed to
+    // the SAME reader afterwards (the components are loaded by then).
+    // Null = no block declared = nothing happens.
+    void applyDeclaredTransport(const DictPtr& td) { if (td) readTransportBlock(td); }
     // The declared gas-viscosity model object itself (null when none).  Read
     // by the transportBench so a conductivity model can be fed the mu the
     // CASE declared, not one the bench chose.
@@ -1319,6 +1371,25 @@ private:
     };
     std::vector<IonLeg> ionLegs_;
     void resolveIonDerivedLegs();                          // .cpp
+    //  C661 A2.  A component that IS an aqueous species (a charged master
+    //  ion, or a neutral aqueous master such as H3BO3) cannot be a crystal:
+    //  priced h = hfAq + cpAq (T - 298.15 K) of its own species record.
+    //  Resolved lazily, once per component.  See speciesMasterLeg.
+    struct SpeciesLeg { bool resolved = false, on = false, cpMissing = false;
+                        scalar hf = 0.0, cp = 0.0; std::string species; };
+    mutable std::vector<SpeciesLeg> speciesLegs_;
+public:
+    //- C661 A2.  Is component i priced on the aqueous-SPECIES rung?  True for
+    //  a nonvolatile component with NO liquid Cp and NO formation datum whose
+    //  record bridges (aqueousMapping) to exactly ONE aqueous species with
+    //  nu = 1 and an hfAq: the master ion or neutral aqueous master used AS a
+    //  flowsheet component.  A bridged neutral SALT (two or more species),
+    //  a component with a liquid Cp, a Gibbs datum, a dissolved/crystalline
+    //  rung or the ion-derived leg is NEVER taken by this rung: it refuses
+    //  H today only where nothing else prices it, and only that refusal moves.
+    bool onAqueousSpeciesLeg(std::size_t i) const;
+    scalar aqueousSpeciesLeg(std::size_t i, scalar T) const;
+private:
     AqueousChemistry                         aqueous_;
     // Built on first use from the DECLARED model; mutable so a const
     // query can materialise it without the case pre-paying for a

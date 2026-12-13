@@ -53,7 +53,7 @@ import { LENS_SHORT, PLOT_TYPES } from "../src/case/exploreLenses.js";
 import { theoryAnchor } from "../src/case/exploreTheory.js";
 import { viewsFor } from "../src/case/exploreViews.js";
 import {
-  ENVELOPE_OUTPUT, ENVELOPE_PROBE_OUTPUT, EXPLORER_GUIDE_ENVELOPE, activityWarning, branchEndLabel,
+  ENVELOPE_MARK_READING, ENVELOPE_OUTPUT, ENVELOPE_PROBE_OUTPUT, EXPLORER_GUIDE_ENVELOPE, activityWarning, branchEndLabel,
   envelopeModelWhy, envelopePlan, envelopeReport, envelopeTraces, liquidStatement, readEnvelopeCsv,
   readProbeCsv, splitPressures, type EnvelopeReport, type EnvelopeTrace,
 } from "../src/case/phaseEnvelopeLens.js";
@@ -343,6 +343,100 @@ describe("a late start, a branch that ran out, a cricondentherm (envelope01)", (
     const stars = traces.filter((t) => t.role === "cricondentherm");
     expect(stars).toHaveLength(1);
     expect(stars[0]!.x[0]).toBe(report.branches[1]!.cricondenthermK);
+  });
+});
+
+describe("C682 S3: a TRACED envelope closes through its critical point (envelope05, one equation of state)", () => {
+  let cache: ReturnType<typeof load> | undefined;
+  const w = () => (cache ??= load("tutorials/props/molecular/envelope05_natural_gas_phiphi"));
+
+  it("the report says traced and closed, from the diagnostics, with the engine's three numbers", () => {
+    const { report, op } = w();
+    const d = op!.diagnostics;
+    expect(report.traced).toBeDefined();
+    expect(report.traced!.closed).toBe(true);
+    expect(report.traced!.critical).toEqual({ T: d["critical_T_K"], Pbar: d["critical_P_bar"] });
+    expect(report.traced!.cricondenbar).toEqual({ T: d["cricondenbar_T_K"], Pbar: d["cricondenbar_bar"] });
+    expect(report.traced!.cricondentherm).toEqual({ T: d["cricondentherm_K"], Pbar: d["cricondentherm_P_bar"] });
+    //  the independent Peng-Robinson values held by check_phase_envelope arm (o)
+    expect(report.traced!.critical!.T).toBeCloseTo(245.19, 1);
+    expect(report.traced!.critical!.Pbar).toBeCloseTo(89.73, 1);
+    expect(report.traced!.cricondenbar!.Pbar).toBeCloseTo(94.48, 2);
+    expect(report.traced!.cricondentherm!.T).toBeCloseTo(279.61, 2);
+    for (const b of report.branches) {
+      expect(b.end).toBe("traced");
+      expect(branchEndLabel(b)).toMatch(/traced by continuation/);
+      expect(b.stoppedBar).toBeUndefined();
+    }
+  });
+
+  it("the sentences are the engine's own: the method, and one paragraph per marked point", () => {
+    const { report } = w();
+    expect(report.method).toMatch(/One equation of state prices both phases/);
+    expect(report.method).toMatch(/Michelsen/);
+    expect(report.traced!.criticalSentence).toMatch(/CRITICAL POINT of the feed: 245\.19\d K, 89\.73\d bar/);
+    expect(report.traced!.cricondenbarSentence).toMatch(/CRICONDENBAR: 94\.481 bar at 259\.083 K/);
+    expect(report.traced!.cricondenthermSentence).toMatch(/CRICONDENTHERM: 279\.612 K at 61\.146 bar/);
+    expect(report.traced!.openSentence).toBeNull();
+  });
+
+  it("the CSV carries the line in the order travelled and one row for each marked point", () => {
+    const { csv, op } = w();
+    const { bubble, dew, marks, first } = readEnvelopeCsv(csv);
+    expect(first).toBe("bubble");
+    expect(bubble.length).toBe(op!.diagnostics["bubble_points"]);
+    expect(dew.length).toBe(op!.diagnostics["dew_points"]);
+    expect(marks.critical!.T).toBeCloseTo(op!.diagnostics["critical_T_K"]!, 2);
+    expect(marks.cricondenbar!.P / 1e5).toBeCloseTo(op!.diagnostics["cricondenbar_bar"]!, 2);
+    expect(marks.cricondentherm!.T).toBeCloseTo(op!.diagnostics["cricondentherm_K"]!, 2);
+    //  no drawn point lies above the cricondenbar or is hotter than the cricondentherm
+    for (const p of [...bubble, ...dew]) {
+      expect(p.P).toBeLessThanOrEqual(marks.cricondenbar!.P * (1 + 1e-5));
+      expect(p.T).toBeLessThanOrEqual(marks.cricondentherm!.T + 1e-3);
+    }
+  });
+
+  it("the FIGURE: both branches end ON the engine's critical point, and three markers sit at the engine's rows", () => {
+    const { csv, report } = w();
+    const { marks } = readEnvelopeCsv(csv);
+    const traces = figureOf(csv, report);
+    const bub = traces.find((t) => t.role === "bubble")!;
+    const dew = traces.find((t) => t.role === "dew")!;
+    //  the bubble branch was travelled first: it ENDS at the critical point, the dew branch BEGINS there
+    expect([bub.x.at(-1), bub.y.at(-1)]).toEqual([marks.critical!.T, marks.critical!.P]);
+    expect([dew.x[0], dew.y[0]]).toEqual([marks.critical!.T, marks.critical!.P]);
+    for (const role of ["critical", "cricondenbar", "cricondentherm"] as const) {
+      const m = traces.filter((t) => t.role === role);
+      expect(m, role).toHaveLength(1);
+      expect([m[0]!.x[0], m[0]!.y[0]]).toEqual([marks[role]!.T, marks[role]!.P]);
+      //  one sentence each: what the student reads there
+      expect(m[0]!.name).toContain(ENVELOPE_MARK_READING[role]);
+      expect(String(m[0]!["hovertemplate"])).toContain(ENVELOPE_MARK_READING[role]);
+    }
+    //  nothing of the marched figure: no stop ring
+    expect(traces.filter((t) => t.role === "stop")).toHaveLength(0);
+  });
+
+  it("a MARCHED envelope (envelope01, two models) gets none of it: no traced report, no critical marker", () => {
+    const m = load("tutorials/props/molecular/envelope01_natural_gas");
+    expect(m.report.traced).toBeUndefined();
+    expect(m.report.method).toMatch(/This trace does NOT close the nose/);
+    expect(m.report.method).toMatch(/phi-phi/);
+    const traces = figureOf(m.csv, m.report);
+    for (const role of ["critical", "cricondenbar"])
+      expect(traces.filter((t) => t.role === role)).toHaveLength(0);
+    assertNeverJoined(traces, m.csv);
+  });
+
+  it("the report beside the figure says closed through the critical point, in the engine's words", async () => {
+    const { EnvelopeReportPanel } = await import("../src/ui/explore/EnvelopeReportPanel.js");
+    const html = renderToStaticMarkup(createElement(MantineProvider, null,
+      createElement(EnvelopeReportPanel, { report: w().report })));
+    expect(html).toContain("closed through the critical point");
+    expect(html).toContain("CRITICAL POINT of the feed");
+    expect(html).toContain("CRICONDENBAR:");
+    expect(html).toContain("CRICONDENTHERM:");
+    expect(html).not.toContain("the nose between them is left open");
   });
 });
 
