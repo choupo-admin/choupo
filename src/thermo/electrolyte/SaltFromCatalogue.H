@@ -341,7 +341,7 @@ inline DictPtr bridgePitzerPair(const DictPtr& r)
     os << "beta1 " << pr->lookupScalar("beta1") << "; ";
     os << "Cphi "  << pr->lookupScalar("Cphi")  << "; ";
     for (const char* k : {"beta2", "alpha1", "alpha2",
-                          "dbeta0_dT", "dbeta1_dT", "dCphi_dT", "lphiValidityMax",
+                          "dbeta0_dT", "dbeta1_dT", "dbeta2_dT", "dCphi_dT", "lphiValidityMax",
                           "sp_q1", "sp_q2", "sp_q3", "sp_q4", "sp_q5",
                           "sp_q6", "sp_q9", "sp_q10",
                           "sp_q11", "sp_q12", "sp_q13", "sp_q14",
@@ -392,7 +392,7 @@ inline std::string resolveTCorrelationForm(const DictPtr& p,
 {
     const bool hasSp    = p->found("sp_q1");
     const bool hasSlope = p->found("dbeta0_dT") || p->found("dbeta1_dT")
-                       || p->found("dCphi_dT");
+                       || p->found("dCphi_dT") || p->found("dbeta2_dT");
     const std::string declared =
         p->found("tCorrelationForm") ? p->lookupWord("tCorrelationForm") : "";
     //  TWO PARAMETERISATIONS IN ONE RECORD, ONE OF THEM READ (2026-09-03).
@@ -612,6 +612,7 @@ inline PitzerSingleSalt loadSalt(const std::string& cation, const std::string& a
     s.dbeta0_dT = p->lookupScalarOrDefault("dbeta0_dT", 0.0);
     s.dbeta1_dT = p->lookupScalarOrDefault("dbeta1_dT", 0.0);
     s.dCphi_dT  = p->lookupScalarOrDefault("dCphi_dT",  0.0);
+    s.dbeta2_dT = p->lookupScalarOrDefault("dbeta2_dT", 0.0);
     // full Silvester-Pitzer 1977 T-functions (eqs 30-32), deviation form --
     // gated by the RESOLVED form (identical to the historical sp_q1 probe
     // for undeclared records; a declared record that lies about its fields

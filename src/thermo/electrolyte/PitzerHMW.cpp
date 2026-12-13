@@ -65,6 +65,7 @@ struct Pair
     // eqs 30-32 when the record carries sp_q1..q14.  Both are DEVIATIONS
     // from the validated 25 C surface, exactly zero at 298.15 K.
     double dbeta0_dT = 0.0, dbeta1_dT = 0.0, dCphi_dT = 0.0;
+    double dbeta2_dT = 0.0;     // 2-2 sulfates (Silvester & Pitzer 1978 eq. 11); linear form only
     bool   spForm = false;
     double spB0[5] = {0,0,0,0,0};
     double spB1[3] = {0,0,0};
@@ -94,6 +95,7 @@ struct Pair
             beta0 += dbeta0_dT * (T - 298.15);
             beta1 += dbeta1_dT * (T - 298.15);
             Cphi  += dCphi_dT  * (T - 298.15);
+            if (dbeta2_dT != 0.0) beta2 += dbeta2_dT * (T - 298.15);
         }
     }
 };
@@ -120,6 +122,7 @@ Pair readPair(const std::string& cation, const std::string& anion)
     p.dbeta0_dT = d->lookupScalarOrDefault("dbeta0_dT", 0.0);
     p.dbeta1_dT = d->lookupScalarOrDefault("dbeta1_dT", 0.0);
     p.dCphi_dT  = d->lookupScalarOrDefault("dCphi_dT",  0.0);
+    p.dbeta2_dT = d->lookupScalarOrDefault("dbeta2_dT", 0.0);
     if (tForm == "silvesterPitzer1977")
     {
         p.spForm = true;

@@ -114,6 +114,7 @@ public:
     double dbeta0_dT = 0.0;  // [1/K]
     double dbeta1_dT = 0.0;  // [1/K]
     double dCphi_dT  = 0.0;  // [1/K]
+    double dbeta2_dT = 0.0;  // [1/K] 2-2 salts (Silvester & Pitzer 1978 eq. 11), linear form only
 
     // FULL T-functions, Silvester & Pitzer 1977 (J. Phys. Chem. 81, 1822,
     // eqs 30-32; NaCl q's in their Table IV), applied as a DEVIATION from
@@ -188,6 +189,12 @@ public:
         return Cphi  + dCphi_dT  * (T - 298.15);
     }
 
+    double beta2T(double T) const
+    {
+        if (spForm || dbeta2_dT == 0.0) return beta2;
+        return beta2 + dbeta2_dT * (T - 298.15);
+    }
+
     // I = 1/2 (nu_c z_c^2 + nu_a z_a^2) m   [mol/kg]
     double ionicStrength(double m) const
     {
@@ -209,7 +216,7 @@ public:
         //   a^2 I/2) e^{-a sqrt I}]  (the single-salt B^gamma + I B' grouping).
         const double Bg = 2.0 * beta0T(T)
                         + electrolyte::PitzerForm::bGammaSingleSalt(alpha1, beta1T(T), I)
-                        + electrolyte::PitzerForm::bGammaSingleSalt(alpha2, beta2, I);
+                        + electrolyte::PitzerForm::bGammaSingleSalt(alpha2, beta2T(T), I);
 
         const double Cg = 1.5 * CphiT(T);
 
@@ -229,7 +236,7 @@ public:
 
         // Shared Pitzer form (PitzerForm.H), byte-identical to the inline math.
         const double fphi = electrolyte::PitzerForm::fPhi(I, aPhi(T));
-        const double Bphi = electrolyte::PitzerForm::Bphi(I, beta0T(T), beta1T(T), beta2,
+        const double Bphi = electrolyte::PitzerForm::Bphi(I, beta0T(T), beta1T(T), beta2T(T),
                                              alpha1, alpha2);
 
         return 1.0
