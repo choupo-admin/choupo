@@ -1,0 +1,22 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Adsorbent: activated carbon (microporous), 2 mm granules (activatedCarbon_granules, batch31 sample).
+
+  What this IS: the case-local identity of one packed sample of the glass
+  column: bulk density and particle diameter.  dParticle and sphericity are
+  SAMPLE data (the catalogue holds none), so they live in the case; the page
+  overrides them for the other packings.  Unit: dParticle in mm.
+\*-----------------------------------------------------------------------------*/
+
+adsorbent
+{
+    name        activatedCarbon_granules;
+    type        "activated carbon (microporous), 2 mm granules";
+    rho_bulk    480;            // kg/m3 packed bulk density
+    dParticle   2.0 mm;         // particle diameter
+    sphericity  1.0;
+}
+
+provenance
+{
+    identity { origin literature; method "material class + packed bulk density as the catalogue record activatedCarbon (Yang 1987/1997); 2 mm granules assumed"; }
+}

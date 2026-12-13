@@ -36240,6 +36240,16 @@ articles', and the estimates are as good as the articles' own scatter (the
 standard deviation Chung \& Wen state is 46\,\%, and Wilson \& Geankoplis'
 points scatter by 7\,\% on average and 28\,\% at the worst).
 
+\subsection{The packing of a fixed bed: what each number enters}\label{sec:packing-of-a-fixed-bed}
+A packing reaches the engine as a handful of numbers on the adsorbent identity and the bed, and each enters the model in one place.  The bulk density $\rho_b$ and the isotherm record of the (adsorbent, adsorbate) pair set the capacity, the retention factor $R_f = \varepsilon + \rho_b q^*/c_{\mathrm{in}}$ and the stoichiometric time $t_{\mathrm{st}} = (L/u) R_f$; the particle diameter $d_p$ enters the Reynolds number of the film coefficient and of the dispersion correlation (Section~\ref{sec:bed-transport-correlations}) and the particle radius of the series $k_{\mathrm{LDF}}$; the sphericity $\phi_s$ enters the pressure drop alone, through $d_e = \phi_s d_p$ in the Ergun equation
+\begin{equation}
+  \frac{-\mathrm{d}P}{\mathrm{d}z} = 150\,\frac{(1-\varepsilon)^2}{\varepsilon^3}\,\frac{\mu u}{d_e^2}
+  + 1.75\,\frac{1-\varepsilon}{\varepsilon^3}\,\frac{\rho u^2}{d_e},
+\end{equation}
+whose coefficients have one home in the engine; the voidage $\varepsilon$ enters Ergun, the interstitial velocity and $R_f$; the particle porosity, tortuosity and crystal diffusivity ($\varepsilon_p$, $\tau_p$, $D_c/r_c^2$) enter the macropore and micropore terms of $1/k_{\mathrm{LDF}}$ (Ruthven 1984, eq.~8.41, with Glueckauf's 15).  A declared $D_{\mathrm{ax}}$ or $k_{\mathrm{LDF}}$ always wins; the case \code{batch31\_glass\_bed\_packings} declares neither, so the packing's own numbers decide the width of the mass-transfer zone.
+
+\paragraph{Validity and what it does not model.}  A gas bed (the engine's $c_{\mathrm{total}} = P/RT$), a particle known as an equivalent sphere with a sphericity (a cylinder $d\times l$ is entered as $d_v = (1.5\,d^2 l)^{1/3}$ and $\phi_s = \pi d_v^2/(\pi d l + \pi d^2/2)$), one dimension (no wall channelling, no attrition, no arrangement of the particles) and an isothermal bed by declaration.  Rings, saddles and monoliths are not distinguished.  With the case's 15\,\% CO$_2$ in N$_2$ at 298\,K, $L = 0.5$\,m and $u = 0.05$\,m/s, going from 4\,mm to 1\,mm beads of 13X raises the pressure drop 13 times (28.5 to 381.0\,Pa) and delays the 5\,\% breakthrough by 8\,\% (2581 to 2791\,s), because the crystal controls the uptake; 0.2\,mm powder costs 8.7\,kPa.  Sources: the engine's own equations; Ergun (1952); Ruthven (1984); Glueckauf (1955); the isotherms are teaching fits, \code{teachingOnly}.
+
 \subsection{The non-isothermal bed: energy in conservative form}
 
 Declare \code{energyBalance adiabatic;} (or \code{wallCooled;}, with

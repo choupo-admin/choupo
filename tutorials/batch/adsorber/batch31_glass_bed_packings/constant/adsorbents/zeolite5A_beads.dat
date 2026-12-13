@@ -1,0 +1,22 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Adsorbent: zeolite (Ca-exchanged LTA), 2 mm beads (zeolite5A_beads, batch31 sample).
+
+  What this IS: the case-local identity of one packed sample of the glass
+  column: bulk density and particle diameter.  dParticle and sphericity are
+  SAMPLE data (the catalogue holds none), so they live in the case; the page
+  overrides them for the other packings.  Unit: dParticle in mm.
+\*-----------------------------------------------------------------------------*/
+
+adsorbent
+{
+    name        zeolite5A_beads;
+    type        "zeolite (Ca-exchanged LTA), 2 mm beads";
+    rho_bulk    700;            // kg/m3 packed bulk density
+    dParticle   2.0 mm;         // particle diameter
+    sphericity  1.0;
+}
+
+provenance
+{
+    identity { origin literature; method "material class + packed bulk density as the catalogue record zeolite5A (Yang, Gas Separation by Adsorption Processes, 1987/1997); 2 mm beads assumed"; }
+}
