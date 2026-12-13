@@ -398,9 +398,10 @@ export const CURRICULUM_TREE: TreeNode =
             },
             {
               id: "absorption-extraction", title: "Absorption and extraction",
-              intro: "Stagewise absorption and stripping, the height of a packed column, mass-transfer coefficients, and liquid-liquid extraction on the triangular diagram.",
-              entry: "kremser",
+              intro: "Two phases in counter-current contact and the balances that hold for every variant; then stagewise absorption and stripping, the height of a packed column, mass-transfer coefficients, and liquid-liquid extraction on the triangular diagram.",
+              entry: "phase-contact",
               children: [
+                { tool: "phase-contact", label: "Contact", why: "The system common to absorption, stripping and extraction: the solute balance, the operating and equilibrium lines, the minimum solvent and the driving force." },
                 { tool: "kremser", label: "Stages", why: "Operating and equilibrium lines, the absorption factor and the Kremser equation for ideal stages." },
                 { tool: "transfer-unit", label: "Height", why: "Height of a packed column: Z = H_OG N_OG, film heights, HETP." },
                 { tool: "one-flux-many-units", label: "Coefficients", why: "Film and overall coefficients, Henry's-law forms and the enhancement factor behind H_OG." },

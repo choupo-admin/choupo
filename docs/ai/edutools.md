@@ -2,7 +2,7 @@
 
 GENERATED from `generated/methodTools.json` (the registry the app renders) by `bin/curate/gen_ai_edutools.py`; do not edit by hand.  Use this page when a student wants to LEARN a method (McCabe-Thiele, psychrometrics, an isotherm, a fit...).  For "can the engine compute X?" read `capabilities.md` instead.
 
-An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  The student opens a tool in the app's EduTools tab, or from `https://www.choupo.org/app/?workspace=methods&tool=<id>` (replace `<id>` with the id below); the browsable list is https://www.choupo.org/edutools/.  There are 130 live tools.
+An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  The student opens a tool in the app's EduTools tab, or from `https://www.choupo.org/app/?workspace=methods&tool=<id>` (replace `<id>` with the id below); the browsable list is https://www.choupo.org/edutools/.  There are 131 live tools.
 
 ## Tools by branch of the curriculum (teaching order)
 
@@ -96,6 +96,7 @@ Moving fluids, heating and cooling, the separations, and the operations with sol
 - Equilibrium-stage and rate-based column models (`equilibrium-or-rate-based`, A): Tray efficiency, HETP and the rate-based model of a column.
 - Residue curve maps (azeotropic and extractive distillation) (`residue-curves`, A): Map where a boiling ternary goes and which products a column reaches.
 - A network of columns (`column-network`, A): Column sequences and plants with a recycle, on two recorded plants.
+- Two phases in counter-current contact (`phase-contact`, C): Absorption, stripping and extraction: one solute balance, two lines, least solvent.
 - Stagewise absorption and stripping (`kremser`, C): Absorption factor and Kremser equation against the engine's stagewise absorber.
 - Height of a packed column: transfer units (`transfer-unit`, C): Packed height as transfer units: N_OG, H_OG, film heights and HETP.
 - Mass-transfer coefficients (`one-flux-many-units`, C): Film coefficients, Henry constants, overall coefficients and reaction in the film.
@@ -202,7 +203,7 @@ Look-up pages only: the heuristics index, the tree of chemistry, the open molecu
 - Fluid movement (`pressure-and-flow`): `flow-in-a-line`, `pump-system`, `gas-line`, `laval-nozzle`, `control-valve`, `letdown`, `compression`, `compressor-choice`.
 - Heating and cooling (`heat`): `heat-between-two-streams`, `entu`, `merkel`.
 - Distillation (`distillation`): `column-system`, `flash-operating-line`, `glass-column`, `mccabe`, `ponchon-savarit`, `fug`, `column-design`, `feed-stage`, `rayleigh`, `equilibrium-or-rate-based`, `residue-curves`, `column-network`.
-- Absorption and extraction (`absorption-extraction`): `kremser`, `transfer-unit`, `one-flux-many-units`, `hunter-nash`.
+- Absorption and extraction (`absorption-extraction`): `phase-contact`, `kremser`, `transfer-unit`, `one-flux-many-units`, `hunter-nash`.
 - Adsorption (`adsorption`): `adsorption-isotherms`, `batch-adsorption`, `breakthrough`, `lub-scaleup`, `chromatography`, `adsorbent-selection`.
 - Drying (`drying`): `drying-balance`, `psychro`, `which-towel-dries-first`, `drying`, `dryer-selection`, `why-did-it-not-dry`.
 - Membranes (`membranes`): `membrane-separation`, `uf-virtual-lab`, `batch-membrane`.

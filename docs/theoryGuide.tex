@@ -30734,6 +30734,61 @@ turns out to dominate: the heat of absorption warms the column, raises
 $K$, and self-limits the very absorption that releases it.
 \end{whatyoulllearn}
 
+\subsection{Two phases in counter-current contact: the balances common to absorption, stripping and extraction}\label{sec:phase-contact}
+The EduTool \emph{Two phases in counter-current contact} is the first chapter of the Absorption and extraction family (C674).  It starts at the
+system rather than at a method: two phases that do not mix flow in opposite directions through one piece of equipment, and a solute passes from
+the \emph{feed phase} to the \emph{solvent phase}.  The balances below hold for physical and chemical absorption (feed phase a gas), stripping
+(feed phase a liquid, solvent phase a gas), and liquid-liquid extraction with immiscible solvents (both liquids), on plates, in packing or in a
+cascade of mixer-settlers.  Symbols: $F_s$, $S_s$ the flows of the feed phase and of the solvent phase freed of solute (kmol\,h$^{-1}$, or
+kg\,h$^{-1}$ on a mass basis), $y$, $x$ the mole fractions of the solute in the two phases, $Y$, $X$ the solute ratios (solute per unit of
+solute-free phase), the subscripts \emph{in} and \emph{out} the entering and the leaving stream of the equipment, $K$ the equilibrium ratio in
+mole fractions, $Y^{*}$ the feed-phase ratio in equilibrium with a solvent-phase ratio $X$, $\Delta$ the driving force.
+
+\paragraph{Equations as on the page.}  With the carriers immiscible, $F_s$ and $S_s$ are the same at both ends and the solute balance of the
+whole equipment is
+\begin{equation}
+  Y=\frac{y}{1-y},\quad X=\frac{x}{1-x},\qquad
+  F_s\,(Y_{\text{in}}-Y_{\text{out}}) = S_s\,(X_{\text{out}}-X_{\text{in}}).
+\end{equation}
+The same balance on the part of the equipment that holds the end where the solvent enters, taken to a plane at which the phases carry $Y$ and
+$X$, is the operating line, a straight line of slope $S_s/F_s$ through $(X_{\text{in}},Y_{\text{out}})$ and $(X_{\text{out}},Y_{\text{in}})$:
+\begin{equation}
+  F_s\,(Y-Y_{\text{out}}) = S_s\,(X-X_{\text{in}}).
+\end{equation}
+The equilibrium line, for a straight line $y=Kx$ in mole fractions, is in the ratios
+\begin{equation}
+  Y^{*}=\frac{K\,X}{1+(1-K)\,X}.
+\end{equation}
+The least solvent is the flow at which the operating line meets the equilibrium line at the end where the feed phase enters (for a straight line,
+or one that bends away from the operating line; otherwise at the tangent point):
+\begin{equation}
+  \Bigl(\frac{S_s}{F_s}\Bigr)_{\min}=\frac{Y_{\text{in}}-Y_{\text{out}}}{X^{*}_{\text{out}}-X_{\text{in}}},\qquad
+  X^{*}_{\text{out}}=\frac{Y_{\text{in}}}{K-(1-K)\,Y_{\text{in}}}.
+\end{equation}
+The driving force at a plane is $Y-Y^{*}(X)$, and at the two ends
+\begin{equation}
+  \Delta_{\text{in}} = Y_{\text{out}}-Y^{*}(X_{\text{in}}),\qquad \Delta_{\text{out}} = Y_{\text{in}}-Y^{*}(X_{\text{out}}).
+\end{equation}
+
+\paragraph{What is the engine's and what is the page's.}  The worked example is a run of \code{steady/absorption/absorber01\_NH3\_water} as shipped
+(\code{absorber}, \file{Absorber.cpp}): six ideal stages, 100~kmol\,h$^{-1}$ of a gas of 10~\% ammonia in nitrogen against 150~kmol\,h$^{-1}$ of
+water at 298.15~K and 1~atm, with the energy balance coupled.  The page reads the stream flows and compositions, the kpis \code{recovery\_NH3}
+and \code{K\_NH3} (the equilibrium ratio at the feed temperature), and the stage profile (\code{T\_K}, \code{x\_NH3}, \code{y\_NH3}).  Page
+arithmetic on those: $F_s$ as the nitrogen of the gas and $S_s$ as the water of the liquid; the four ratios; the two sides of the solute
+balance and the recovery $1-Y_{\text{out}}/Y_{\text{in}}$; the operating line evaluated at each stage and compared with the gas ratio the engine
+publishes for the stage below; $K=y/x$ stage by stage; the two driving forces; and the minimum solvent on the straight line at the feed
+temperature's $K$.  The four problems are the same balances on states that appear nowhere else in the chapter, with the worked solution apart
+from the statement and the error most often made.
+
+\paragraph{Validity.}  Immiscible carriers and a solute that does not change the solute-free flows: where the carrier dissolves in the solvent,
+or the solvent evaporates, the operating line is curved in the ratios and the balances are written on the total flows; liquid-liquid extraction
+with partly miscible liquids is read on a ternary diagram (Hunter--Nash), and the straight lines hold for the dilute solute only.  The minimum
+of the example takes a straight equilibrium line at $K$ of the feed temperature, whereas the engine's column warms with the heat of dissolution
+of ammonia and its $K$ rises along the column, so the engine's column needs more solvent than this minimum for the same recovery.  The relations
+are balances: they contain no rate, and size neither a number of plates nor a height.  Source: the balances are conservation of the solute and
+of the two carriers; the textbook treatment follows Seader, Henley and Roper (3rd ed., sections 6.4 and 8.3) and Treybal (\emph{Mass-Transfer
+Operations}, 3rd ed.), verified as editions and sections only; the division of the variants into the figure's rows is the page's.
+
 \subsection{The counter-current cascade and the absorption factor}
 
 \begin{figure}[ht]

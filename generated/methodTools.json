@@ -516,6 +516,7 @@
         "equilibrium-or-rate-based",
         "residue-curves",
         "column-network",
+        "phase-contact",
         "kremser",
         "transfer-unit",
         "one-flux-many-units",
@@ -1108,9 +1109,15 @@
     {
       "id": "absorption-extraction",
       "title": "Absorption and extraction",
-      "intro": "Stagewise absorption and stripping, the height of a packed column, mass-transfer coefficients, and liquid-liquid extraction on the triangular diagram.",
+      "intro": "Two phases in counter-current contact and the balances that hold for every variant; then stagewise absorption and stripping, the height of a packed column, mass-transfer coefficients, and liquid-liquid extraction on the triangular diagram.",
       "href": "/app/?workspace=methods&family=absorption-extraction",
       "steps": [
+        {
+          "tool": "phase-contact",
+          "label": "Contact",
+          "why": "The system common to absorption, stripping and extraction: the solute balance, the operating and equilibrium lines, the minimum solvent and the driving force.",
+          "href": "/app/?workspace=methods&tool=phase-contact"
+        },
         {
           "tool": "kremser",
           "label": "Stages",
@@ -1550,8 +1557,8 @@
       ]
     }
   ],
-  "liveTools": 130,
-  "registryTools": 130,
+  "liveTools": 131,
+  "registryTools": 131,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -2065,6 +2072,20 @@
         "assumption"
       ],
       "href": "/app/?workspace=methods&tool=psychro"
+    },
+    {
+      "id": "phase-contact",
+      "label": "Two phases in counter-current contact",
+      "blurb": "Absorption, stripping and extraction: one solute balance, two lines, least solvent.",
+      "level": "core",
+      "discipline": "Separations & phase equilibria",
+      "teaches": "The system common to absorption, stripping and liquid-liquid extraction: two immiscible phases in counter-current flow and a solute passing from the feed phase to the solvent phase; composition as a ratio to the solute-free phase, the solute balance of the whole equipment and of a section (the operating line), the equilibrium line and its dependence on temperature, the minimum solvent ratio, the driving force at the two ends, and the variants (physical and chemical absorption, stripping, dilute and ternary extraction, plates, packing and mixer-settlers) with the chapter of the family that treats each; one column carried through the engine's absorber on a live run, with the operating line checked stage by stage, and four problems on new states.",
+      "origins": [
+        "engine",
+        "page",
+        "assumption"
+      ],
+      "href": "/app/?workspace=methods&tool=phase-contact"
     },
     {
       "id": "kremser",

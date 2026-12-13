@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 129,
+      "chapterCount": 131,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -329,6 +329,12 @@
           "href": "/app/?workspace=methods&tool=merkel"
         },
         {
+          "tool": "column-system",
+          "label": "System",
+          "why": "The column as one system: feed, products, reflux, two duties, and the balances that hold for every variant.",
+          "href": "/app/?workspace=methods&tool=column-system"
+        },
+        {
           "tool": "flash-operating-line",
           "label": "Flash",
           "why": "One equilibrium stage: balance line, K-values, Rachford-Rice, bubble and dew points.",
@@ -393,6 +399,12 @@
           "label": "Network",
           "why": "Column sequences, and plants of columns with a recycle.",
           "href": "/app/?workspace=methods&tool=column-network"
+        },
+        {
+          "tool": "phase-contact",
+          "label": "Contact",
+          "why": "The system common to absorption, stripping and extraction: the solute balance, the operating and equilibrium lines, the minimum solvent and the driving force.",
+          "href": "/app/?workspace=methods&tool=phase-contact"
         },
         {
           "tool": "kremser",
@@ -1975,7 +1987,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 43,
+      "chapterCount": 45,
       "chapters": [
         {
           "tool": "flow-in-a-line",
@@ -2044,6 +2056,12 @@
           "href": "/app/?workspace=methods&tool=merkel"
         },
         {
+          "tool": "column-system",
+          "label": "System",
+          "why": "The column as one system: feed, products, reflux, two duties, and the balances that hold for every variant.",
+          "href": "/app/?workspace=methods&tool=column-system"
+        },
+        {
           "tool": "flash-operating-line",
           "label": "Flash",
           "why": "One equilibrium stage: balance line, K-values, Rachford-Rice, bubble and dew points.",
@@ -2108,6 +2126,12 @@
           "label": "Network",
           "why": "Column sequences, and plants of columns with a recycle.",
           "href": "/app/?workspace=methods&tool=column-network"
+        },
+        {
+          "tool": "phase-contact",
+          "label": "Contact",
+          "why": "The system common to absorption, stripping and extraction: the solute balance, the operating and equilibrium lines, the minimum solvent and the driving force.",
+          "href": "/app/?workspace=methods&tool=phase-contact"
         },
         {
           "tool": "kremser",
@@ -2382,8 +2406,14 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 30,
+      "chapterCount": 32,
       "chapters": [
+        {
+          "tool": "column-system",
+          "label": "System",
+          "why": "The column as one system: feed, products, reflux, two duties, and the balances that hold for every variant.",
+          "href": "/app/?workspace=methods&tool=column-system"
+        },
         {
           "tool": "flash-operating-line",
           "label": "Flash",
@@ -2449,6 +2479,12 @@
           "label": "Network",
           "why": "Column sequences, and plants of columns with a recycle.",
           "href": "/app/?workspace=methods&tool=column-network"
+        },
+        {
+          "tool": "phase-contact",
+          "label": "Contact",
+          "why": "The system common to absorption, stripping and extraction: the solute balance, the operating and equilibrium lines, the minimum solvent and the driving force.",
+          "href": "/app/?workspace=methods&tool=phase-contact"
         },
         {
           "tool": "kremser",
@@ -2578,13 +2614,19 @@
         "distillation"
       ],
       "line": null,
-      "intro": "Eleven chapters in a handbook's order: one equilibrium stage, the column seen from inside, the binary column by McCabe-Thiele and by Ponchon-Savarit, the shortcut, the design of a column, the feed stage, batch distillation, the stage models, azeotropic mixtures by residue curves, and networks of columns.",
-      "entry": "flash-operating-line",
+      "intro": "Twelve chapters in a handbook's order: the column as a system, one equilibrium stage, the column seen from inside, the binary column by McCabe-Thiele and by Ponchon-Savarit, the shortcut, the design of a column, the feed stage, batch distillation, the stage models, azeotropic mixtures by residue curves, and networks of columns.",
+      "entry": "column-system",
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 11,
+      "chapterCount": 12,
       "chapters": [
+        {
+          "tool": "column-system",
+          "label": "System",
+          "why": "The column as one system: feed, products, reflux, two duties, and the balances that hold for every variant.",
+          "href": "/app/?workspace=methods&tool=column-system"
+        },
         {
           "tool": "flash-operating-line",
           "label": "Flash",
@@ -2652,13 +2694,7 @@
           "href": "/app/?workspace=methods&tool=column-network"
         }
       ],
-      "toWrite": [
-        {
-          "id": "column-as-a-system",
-          "title": "The column as a system: feed, products, reflux, duties, overall balances",
-          "backlog": null
-        }
-      ],
+      "toWrite": [],
       "seeAlso": [
         {
           "tool": "sour-water",
@@ -2684,13 +2720,19 @@
         "absorption-extraction"
       ],
       "line": null,
-      "intro": "Stagewise absorption and stripping, the height of a packed column, mass-transfer coefficients, and liquid-liquid extraction on the triangular diagram.",
-      "entry": "kremser",
+      "intro": "Two phases in counter-current contact and the balances that hold for every variant; then stagewise absorption and stripping, the height of a packed column, mass-transfer coefficients, and liquid-liquid extraction on the triangular diagram.",
+      "entry": "phase-contact",
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 4,
+      "chapterCount": 5,
       "chapters": [
+        {
+          "tool": "phase-contact",
+          "label": "Contact",
+          "why": "The system common to absorption, stripping and extraction: the solute balance, the operating and equilibrium lines, the minimum solvent and the driving force.",
+          "href": "/app/?workspace=methods&tool=phase-contact"
+        },
         {
           "tool": "kremser",
           "label": "Stages",
@@ -4299,6 +4341,12 @@
       ]
     },
     {
+      "id": "column-system",
+      "home": "distillation",
+      "family": "distillation",
+      "referencedFrom": []
+    },
+    {
       "id": "glass-column",
       "home": "distillation",
       "family": "distillation",
@@ -4376,6 +4424,12 @@
         "mixtures-phase-equilibrium",
         "heat"
       ]
+    },
+    {
+      "id": "phase-contact",
+      "home": "absorption-extraction",
+      "family": "absorption-extraction",
+      "referencedFrom": []
     },
     {
       "id": "kremser",

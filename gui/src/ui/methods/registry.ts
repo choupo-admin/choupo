@@ -65,7 +65,7 @@ export type MethodToolId =
   | "what-is-temperature" | "flash-operating-line" | "bjerrum" | "salt-mixing"
   | "thermometer-trust" | "property-trust" | "property-data-sources"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
-  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "column-system" | "glass-column" | "heat-between-two-streams" | "reactor-balances"
+  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "column-system" | "glass-column" | "heat-between-two-streams" | "reactor-balances" | "phase-contact"
   | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "unifac-theory"
@@ -1008,6 +1008,20 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "reference", "assumption"],
     teaches: "Humidity ratio, saturation and relative humidity, dew point, adiabatic-saturation and wet-bulb temperatures and the enthalpy of humid gas: each defined with its relation as the engine evaluates it and its validity, on the chart of any carrier gas and condensable at a set total pressure; heating, cooling below the dew point, adiabatic humidification and mixing as paths on the chart.",
     theory: "ch:drying",
+  },
+  //  C674 (2026-12-13): the Absorption and extraction family's DOOR.  The chapter starts at the
+  //  system, two immiscible phases in counter-current contact and one solute passing between them,
+  //  and writes the balances that hold for absorption, stripping and liquid-liquid extraction (the
+  //  solute balance, the operating line, the equilibrium line, the minimum solvent, the driving
+  //  force); its worked example is a live run of steady/absorption/absorber01_NH3_water.
+  {
+    id: "phase-contact", level: "core",
+    blurb: "Absorption, stripping and extraction: one solute balance, two lines, least solvent.",
+    label: "Two phases in counter-current contact",
+    discipline: "Separations & phase equilibria", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "The system common to absorption, stripping and liquid-liquid extraction: two immiscible phases in counter-current flow and a solute passing from the feed phase to the solvent phase; composition as a ratio to the solute-free phase, the solute balance of the whole equipment and of a section (the operating line), the equilibrium line and its dependence on temperature, the minimum solvent ratio, the driving force at the two ends, and the variants (physical and chemical absorption, stripping, dilute and ternary extraction, plates, packing and mixer-settlers) with the chapter of the family that treats each; one column carried through the engine's absorber on a live run, with the operating line checked stage by stage, and four problems on new states.",
+    theory: "sec:phase-contact",
   },
   {
     id: "kremser", level: "core", blurb: "Absorption factor and Kremser equation against the engine's stagewise absorber.", label: "Stagewise absorption and stripping",

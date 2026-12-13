@@ -4241,6 +4241,28 @@
         }
       ]
     },
+    "phase-contact": {
+      "references": [
+        {
+          "text": "Seader, J. D.; Henley, E. J.; Roper, D. K. (2011). Separation Process Principles: Chemical and Biochemical Operations, 3rd ed. Wiley. ISBN 978-0-470-48183-7.",
+          "note": "Sections 6.4 'Algebraic Method for Determining N' (absorption and stripping) and 8.3 'Hunter-Nash Graphical Equilibrium-Stage Method' (liquid-liquid extraction): the two operations treated by one set of balances.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 9780470481837 (openlibrary.org/isbn/9780470481837.json): title, '3rd ed.', Wiley, 2011, by-statement 'J. D. Seader, Ernest J. Henley, D. Keith Roper', table of contents with the section numbers cited (C259 separations/heat/control audit; by-statement and sections re-read 2026-11-09) (record carried to phase-contact, C674, 2026-12-13: the sections named in this note are those the kremser and hunter-nash records read; not re-read)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Treybal, R. E. (1980). Mass-Transfer Operations, 3rd ed. McGraw-Hill. ISBN 0-07-065176-0.",
+          "note": "Gas absorption and liquid extraction in a classic mass-transfer text; verified as an edition only, no page cited.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 9780070651760: title, '3d ed.', McGraw-Hill, 1980, author Robert Ewald Treybal (C259 separations/heat/control audit) (record carried to phase-contact, C674, 2026-12-13; not re-read)",
+            "date": "2026-11-09"
+          }
+        }
+      ]
+    },
     "drying-balance": {
       "references": [
         {
