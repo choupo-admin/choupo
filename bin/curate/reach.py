@@ -437,6 +437,17 @@ def reach(root: Path, base: str, files, git=None, curate_module=None,
                 cases |= got
                 why.append(f"{f} -> {len(got)} case(s) naming "
                            f"{' + '.join(words)}")
+        elif f.startswith("data/curation/") and \
+                case_of(root, f) is not None:
+            #  A curation case (a fit or a check run beside the catalogue) is
+            #  self-contained: its files are read by that case and by the gates
+            #  that name data/curation, never by the catalogue's other cases.
+            #  The record it proposes lives in data/standards and has its own
+            #  reach above (C696 S2b-1R: eight files under one fit case had
+            #  called the full sweep).
+            c = case_of(root, f)
+            cases.add(c)
+            why.append(f"{f} -> its own curation case {c}")
         elif f.startswith("data/"):
             full.append(f"{f}: a catalogue-level file, read by every case "
                         "that loads the catalogue")
