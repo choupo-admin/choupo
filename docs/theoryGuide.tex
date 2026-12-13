@@ -10217,7 +10217,10 @@ Debye--H\"uckel term plus binary virials \emph{plus} ternary mixing terms.
 We show exactly the sums Choupo evaluates (\code{PitzerHMW::evaluate}),
 the higher-order electrostatic term $E_\theta(I)$ that no other Pitzer
 code makes optional, and the self-test that proves the multi-ion model
-collapses to the single-salt kernel of \S\ref{ch:electrolytes}.
+collapses to the single-salt kernel of \S\ref{ch:electrolytes}.  How a pair's
+$\beta$'s and $C^\phi$ follow temperature, and how the printed forms of the
+literature are converted to the engine's series, is
+\S\ref{sec:pitzer-temperature-forms}.
 \end{whatyoulllearn}
 
 \subsection{From one salt to many ions}
@@ -31361,8 +31364,8 @@ $\Phi_L$ at 25\,\textdegree C only; the slope is right at $T_{\!0}$ and wrong
 fifteen degrees away (KCl, 1~mol/kg: measured $\mathrm{d}L/\mathrm{d}T=31.6$
 J/(mol\,K) between 25 and 40\,\textdegree C, engine 12.9).  Do not read a brine
 enthalpy off these slopes more than a few degrees from 25\,\textdegree C.  The
-remedy is a temperature series with a curvature term, slice C696 S2a (the
-temperature forms of the Pitzer parameters); until it lands the KCl and
+remedy is a temperature series with a curvature term
+(\S\ref{sec:pitzer-temperature-forms}); until a record carries it the KCl and
 Na$_2$SO$_4$ rows stay plain pinned rows that show the miss.
 
 \paragraph{Temperature validity of a Pitzer pair: one reading, three
@@ -31388,6 +31391,191 @@ functions (Na--Cl, K--Cl, Na--OH) are announced outside their window.  The
 announcement moves no number; it does not say how large the error is.
 With all slots zero, $L_\phi$ is still computed --- but from $A_\phi(T)$
 alone, the \emph{calorimetrically uncalibrated} guess.
+
+\subsubsection{Pitzer temperature forms: the series, the printed forms and the rule that converts them}\label{sec:pitzer-temperature-forms}
+A Pitzer pair record gives $\beta^{(0)}$, $\beta^{(1)}$, $\beta^{(2)}$ and
+$C^\phi$ at $T_{\!0}=298.15$~K and, optionally, their temperature dependence.
+\code{tCorrelationForm} names which of four readings the engine applies, and the
+record must say it (a form declared without its fields, or fields without the
+form, is refused: dead data is a lie):
+\code{constant298} (no dependence), \code{linearSlopes}
+(\eqref{eq:silvester-slots}; \S\ref{par:pitzer-linear-slopes-1978}),
+\code{silvesterPitzer1977} (eqs.~30--32 of the 1977 paper, fixed terms) and
+\code{temperatureSeries}, described here.  The series form is one evaluator
+(\file{src/thermo/electrolyte/PitzerTemperatureSeries.H}) shared by the
+single-salt kernel and the multi-ion kernel, so the two surfaces cannot diverge
+in $T$.
+
+\paragraph{The form as implemented.}  For each quantity $X\in\{\beta^{(0)},
+\beta^{(1)},\beta^{(2)},C^\phi\}$ the record lists terms (basis word,
+coefficient) and the engine evaluates a \emph{deviation}
+\begin{equation}
+   X(T)=X(T_{\!0})+\sum_k c_k\bigl[\varphi_k(T)-\varphi_k(T_{\!0})\bigr],
+   \label{eq:pitzer-series}
+\end{equation}
+exactly zero at $T_{\!0}$, so the validated $25^\circ$C surface is never moved
+(the linear slopes and the 1977 form are two special cases).  A logarithm is
+differenced as one logarithm of a ratio, $\ln(T/T_{\!0})$, so nothing cancels.
+$T$ is in kelvin and each $c_k$ is the bare number that makes its term
+dimensionless-consistent, as \code{dbeta0\_dT} is written today (a $\varphi=T$
+coefficient is per kelvin, a $1/T$ coefficient is in kelvin).  The basis is
+eight words, no more; an unknown word is refused with the list.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+word & $\varphi(T)$ & pole key \\
+\midrule
+\code{T}, \code{T2}, \code{T3} & $T,\;T^2,\;T^3$ & --- \\
+\code{invT}, \code{lnT} & $1/T,\;\ln T$ & --- \\
+\code{invTminusT0} & $1/(T-T_0)$ & \code{T0} (263, 227) \\
+\code{invT0minusT} & $1/(T_0-T)$ & \code{T0} (680) \\
+\code{lnTminusT0} & $\ln(T-T_0)$ & \code{T0} (260) \\
+\bottomrule
+\end{tabular}
+\end{center}
+The pole temperature $T_0$ is a key of the term and not part of the word,
+because the papers read use four different values.  The record writes, for
+example,
+\begin{verbatim}
+beta1 ( { basis lnTminusT0; coefficient 0.0470; T0 260; }
+        { basis invT;       coefficient 303.9; } );
+\end{verbatim}
+and must carry \code{provenance \{ validity \{ temperature \{ min 273.15 K;
+max 573.15 K; \} \} \}}, the one home of its span.
+
+\paragraph{Why the 25\,\textdegree C value is not ``the constant term''.}
+The papers print their functions in different shapes; only some of them vanish
+at $T_{\!0}$.  Conversion to \eqref{eq:pitzer-series} is done at curation, never
+at run time, by one rule.
+\begin{enumerate}
+\item The record's $25^\circ$C value is the printed form \emph{evaluated at
+  298.15~K}, $f(T_{\!0})$, computed from the printed coefficients.
+\item Each temperature-dependent printed term then maps to one basis word;
+  constants drop out of the deviation.
+\item The printed coefficients stay verbatim in the record's provenance, and
+  the record gate evaluates the printed formula and proves (1) and (2).
+\end{enumerate}
+\emph{Worked row: Holmes \& Mesmer 1983, KCl $\beta^{(1)}$.}  Eq.~25 of the
+paper (J.~Phys.~Chem.~87, 1246) is
+$f=p_1+p_2(1/T-1/T_{\!0})+p_3\ln(T/T_{\!0})+p_4(T-T_{\!0})+p_5(T^2-T_{\!0}^2)
++p_6\ln(T-260)$.  The paper's own words: ``with the exception of the term
+involving $p_6$, (25) is identical with the form used by Silvester and
+Pitzer'': the $p_6$ term has \emph{no reference term}, so it does not vanish at
+298.15~K.  Table~V gives $p_1=0.0476$, $p_2=303.9$, $p_3=1.066$,
+$p_6=0.0470$ (the others zero).  The $25^\circ$C value is therefore
+\[
+  f(T_{\!0})=0.0476+0.0470\,\ln 38.15=0.218752,
+\]
+not $0.0476$; the series built on $0.218752$ (terms \code{invT}, \code{lnT},
+\code{lnTminusT0} with $T_0=260$) returns eq.~25 to $10^{-16}$ at 273.15~K and
+at 498.49~K, where $f=0.443159$.  Taking $0.0476$ as the $25^\circ$C value
+would move $\beta^{(1)}$ of KCl by $0.171$ at every temperature.
+
+\begin{center}
+\begin{tabular}{@{}p{3.6cm}p{9.2cm}@{}}
+\toprule
+printed form & mapping to the basis words \\
+\midrule
+Silvester \& Pitzer 1977, eqs.~30--32; Cheng et al.\ 2013, Table~3 &
+ every non-constant term vanishes at $T_{\!0}$, so $f(T_{\!0})=q_1$ ($k_1$);
+ $(1/T-1/T_{\!0})\to$\code{invT}, $\ln(T/T_{\!0})\to$\code{lnT},
+ $(T-T_{\!0})\to$\code{T}, $(T^2-T_{\!0}^2)\to$\code{T2} \\
+Holmes \& Mesmer 1983, eq.~25 &
+ as above, plus $p_6\ln(T-260)\to$\code{lnTminusT0}, $T_0=260$, and
+ $f(T_{\!0})=p_1+p_6\ln 38.15$ \\
+Holmes \& Mesmer 1986, eq.~8 &
+ $f(T_{\!0})=p_1$; \code{T}$=p_4$; \code{T2}$=p_3$; \code{lnT}$=p_5$;
+ \code{invTminusT0} (263)$=p_6$; \code{invT0minusT} (680)$=p_7$;
+ \code{invT}$=-p_2T_{\!0}^2+2p_3T_{\!0}^3+p_4T_{\!0}^2+p_5T_{\!0}
+ -p_6T_{\!0}^2/(T_{\!0}-263)^2+p_7T_{\!0}^2/(680-T_{\!0})^2$ \\
+Lassin et al.\ 2015, eq.~7; Spencer et al.\ 1990, eqs.~1--2 &
+ absolute polynomials: $f(T_{\!0})$ is the whole sum at 298.15~K; each
+ coefficient goes to the word of its power of $T$, \emph{by name, not by index}:
+ Lassin's $a_3$ multiplies $T^2$ and $a_5$ multiplies $1/T$, Spencer's $a_3$
+ multiplies $1/T$ and $a_6$ multiplies $T^2$.  Lassin's Table~8 prints
+ $a_2\times10^{3}$ and $a_3\times10^{6}$ (Table~2 prints them unscaled): the
+ coefficients are divided by $10^3$ and $10^6$ before anything else \\
+\bottomrule
+\end{tabular}
+\end{center}
+\emph{A corrected reading, not a transcription.}  Eq.~8 of Holmes \& Mesmer
+1986 (J.~Solution Chem.~15, 498; the form of Rogers \& Pitzer) prints the
+$p_6$ bracket with a misplaced exponent; as printed it does not vanish at
+$T_{\!0}$.  The reading used, $(263\,T-T_{\!0}^2)$ in the second fraction,
+restores the vanishing of every bracket at $T_{\!0}$ and the zero slope of every
+bracket but $p_2$'s, which the paper states.  A record taken from it says
+``printed form corrected'' in its provenance.  Consequence: $p_1$ is the
+$25^\circ$C value, $p_2$ is $\mathrm{d}X/\mathrm{d}T$ there (the enthalpy
+parameter) and $p_3\ldots p_7$ are curvature.
+
+\paragraph{The record gate and \code{use deviation}.}  A \code{temperatureSeries}
+record carries, per quantity, \code{provenance \{ printed \{ <q> \{ form F;
+coefficients ( \ldots ); \} \} \}}, the page's digits in the page's order.
+\file{bin/curate/check\_electrolyte\_records.py} holds each printed formula once
+(a closed list of ten form words: three of Silvester \& Pitzer 1977,
+\code{holmesMesmer1983eq25}, \code{holmesMesmer1986eq8}, \code{lassin2015eq7},
+\code{lassin2015table8}, \code{cheng2013table3}, \code{spencer1990eq1},
+\code{spencer1990eq2}), evaluates it at 298.15~K, at both ends of the declared
+span and at three interior temperatures, and requires (a)
+$|X(T_{\!0})-f(T_{\!0})|\le10^{-12}$ and (b)
+$|X(T_{\!0})+\delta(T)-f(T)|\le10^{-12}$ at the other five.  Row (a) is the
+one that catches a constant taken for the $25^\circ$C value; row (b) catches a sign,
+a wrong word, a pole or a missing scale factor.  A series without a
+\code{printed} block fails unless the record declares \code{origin fit;} (a
+function fitted by this project has no page to agree with).  The engine never
+reads \code{printed}.
+
+A \emph{hybrid} record takes its $25^\circ$C values from one source and the
+temperature deviation from another.  Its printed block then says
+\code{use deviation;} and the gate skips (a) and compares deviations,
+$\delta(T)=f(T)-f(T_{\!0})$.  The shipped example is the case-local NaCl record of
+\code{pitzer\_tseries\_nacl\_equivalence}: its $\beta^{(0)}$ is $0.07534$ (Appelo
+2015) while Silvester \& Pitzer's eq.~30 gives $0.0765$ at 298.15~K, and the
+series carries the 1977 deviation on the Appelo anchor.  Without
+\code{use deviation} the gate fails row (a) by name.
+
+\paragraph{The refusals.}  Each names the record and the remedy.
+\begin{itemize}
+\item \code{temperatureSeries} block without \code{tCorrelationForm
+  temperatureSeries;}, or the form declared without the block.
+\item An unknown quantity (legal: \code{beta0 beta1 beta2 Cphi}); an unknown
+  basis word; one word twice (sum the coefficients at curation); a pole word
+  without \code{T0}; \code{T0} on a word that has no pole.
+\item \code{sp\_q*}, \code{dbeta*\_dT} or \code{dCphi\_dT} in the same record
+  (one parameterisation per record).
+\item No \code{provenance.validity.temperature \{ min; max; \}}.
+\item A pole inside the declared span or within 5~K of it: $1/(T-263)$ at 264~K
+  is not an extrapolated number.
+\item A \code{tSeries\_*} key in the case-local flat list
+  \file{constant/electrolyte/pairs.dat}: the flat spelling is internal; write
+  the record in the per-file home
+  \file{constant/parameters/Pitzer/pairs/<c>-<a>.dat}.
+\end{itemize}
+
+\paragraph{Validity and what the run prints outside it.}  The validity is the
+span the record declares, nothing more: the function is the authors' fit
+inside their data window and an extrapolation outside it (a pole function
+extrapolates badly towards its pole).  Used at a temperature outside the span, the pair is
+announced once per run through the same reader as every other pair
+(\S\ref{par:pitzer-temperature-validity}): ``this pair's temperature functions
+are used beyond the window they were fitted for, so beta0, beta1 and Cphi are
+extrapolated in T''.  The series is then still evaluated as written; nothing is
+clamped, and the announcement does not say how large the error is.  A form
+fitted to solubility alone must not be read for an enthalpy:
+\code{calorimetricFit} keeps its meaning and its home in \code{parameters \{\}}.
+
+\paragraph{The equivalence witness.}  The case
+\code{tutorials/props/electrolyte/pitzer\_tseries\_nacl\_equivalence} runs NaCl
+at 273.15--373.15~K through both kernels with the series record above on the
+standards $25^\circ$C values; its expected rows are what the standards
+\code{sp\_q*} record prints on the same grid, so the case shows that the two
+forms are one function, not that the function is right.
+
+\emph{Sources.}  Silvester \& Pitzer~\cite{SilvesterPitzer1977}; Holmes \&
+Mesmer~\cite{HolmesMesmer1983,HolmesMesmer1986}; Lassin et
+al.~\cite{Lassin2015}; Cheng, Li \& Cheng~\cite{Cheng2013}; Spencer, M\o ller
+\& Weare~\cite{Spencer1990}.
 
 \paragraph{The \code{calorimetricFit} gate.}  Here is the discipline that
 keeps the model honest.  A $\beta(T)$ slope of zero gives a non-zero
@@ -47015,6 +47203,22 @@ coefficient) and~10 (stoichiometric activity coefficient), p.~819, are the
 reference against which the eNRTL temperature statement of
 \S\ref{ch:enrtl} was measured.
 
+\bibitem{HolmesMesmer1983} Holmes, H. F., \& Mesmer, R. E.,
+``Thermodynamic Properties of Aqueous Solutions of the Alkali Metal Chlorides
+to 250\,\textdegree C'', \emph{J.\ Phys.\ Chem.}, 87(7), 1242--1255 (1983).
+\bibitem{HolmesMesmer1986} Holmes, H. F., \& Mesmer, R. E.,
+``Thermodynamics of aqueous solutions of the alkali metal sulfates to
+250\,\textdegree C'', \emph{J.\ Solution Chem.}, 15, 495--518 (1986).
+\bibitem{Lassin2015} Lassin, A., et al., Pitzer model of the Li--H--Na--K--Cl--OH--H$_2$O
+system to 40 molal and 0--250\,\textdegree C, \emph{Am.\ J.\ Sci.}, 315,
+204--256 (2015).
+\bibitem{Cheng2013} Cheng, W., Li, Z., \& Cheng, F., ``Solubility of Li$_2$CO$_3$
+in Na--K--Li--Cl brines from 20 to 90\,\textdegree C'', \emph{J.\ Chem.\
+Thermodynamics}, 67, 74--82 (2013).
+\bibitem{Spencer1990} Spencer, R. J., M\o ller, N., \& Weare, J. H., ``The
+prediction of mineral solubilities in natural waters: a chemical equilibrium
+model for the Na--K--Ca--Mg--Cl--SO$_4$--H$_2$O system at temperatures below
+25\,\textdegree C'', \emph{Geochim.\ Cosmochim.\ Acta}, 54 (1990).
 \bibitem{SilvesterPitzer1977} Silvester, L. F., \& Pitzer, K. S.,
 ``Thermodynamics of Electrolytes. 8.\ High-Temperature Properties,
 Including Enthalpy and Heat Capacity, with Application to Sodium
