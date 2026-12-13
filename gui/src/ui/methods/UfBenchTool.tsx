@@ -24,7 +24,35 @@
 
 import { LessonDocument, type LessonDoc } from "./lessonDocument.js";
 import { UF_LIMITS, UF_OPENING, UF_STEPS } from "./ufBenchLesson.js";
-import { UfOpeningNumber, UfParts, ufBlocks } from "./experiments/UfBench.js";
+import { Group, Text } from "@mantine/core";
+import { OriginMark } from "./origin.js";
+import { UfParts, ufBlocks } from "./experiments/UfBench.js";
+import { useUfBenchRun } from "./experiments/useUfBenchRun.js";
+import { declaredCg, declaredK, permeanceThroughOrigin } from "./experiments/ufBenchModel.js";
+
+const sig = (n: number) => (v: number): string =>
+  Number.isFinite(v) ? String(Number(v.toPrecision(n))) : "—";
+const g3 = sig(3), g4 = sig(4);
+
+/** The chapter's opening number: the membrane the case declares (a recorded
+ *  run of the case, marked here, in the tool's own file, so the legend's
+ *  claim of an engine origin is drawn where the tool is mounted). */
+function UfOpeningNumber(): JSX.Element {
+  const run = useUfBenchRun();
+  return (
+    <Group gap={8} wrap="wrap" align="center" data-opening-number="">
+      <Text size="sm">
+        Declared membrane of the case: L_p = {g4(permeanceThroughOrigin(run.run).Lp)} L/(m² h bar), k = {g4(declaredK(run.run))} L/(m² h),
+        c_g = {g4(declaredCg(run.run))} g/L, area {g3(run.run.area_m2)} m².  The numbers on this page are a recorded run of the case,
+        not a measurement and not computed in this browser.
+      </Text>
+      <OriginMark of={["engine", "page", "reference", "assumption"]} run={run.origin}
+        arithmetic="L_p is the page's least-squares slope through the origin of the case's water points"
+        note="k and c_g are the values of the course's solution report (the reference), declared in the case"
+        assumed="permeance, film coefficient and gel concentration are declared teaching values of the course's solution report" />
+    </Group>
+  );
+}
 
 export function UfBenchTool(): JSX.Element {
   const doc: LessonDoc = {

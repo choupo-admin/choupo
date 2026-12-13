@@ -672,20 +672,6 @@ export function ufBlocks(parts: { bench: React.ReactNode; tables: React.ReactNod
 }
 
 /** The opening number of the chapter: the declared membrane of the case, from the recorded run. */
-export function UfOpeningNumber(): JSX.Element {
-  const run = useUfBenchRun();
-  return (
-    <Group gap={8} wrap="wrap" align="center" data-opening-number="">
-      <Text size="sm">
-        Declared membrane of the case: L_p = {g4(permeanceThroughOrigin(run.run).Lp)} L/(m² h bar), k = {g4(declaredK(run.run))} L/(m² h),
-        c_g = {g4(declaredCg(run.run))} g/L, area {g3(run.run.area_m2)} m².  The numbers on this page are a recorded run of the case,
-        not a measurement and not computed in this browser.
-      </Text>
-      <OriginMark of={["engine", "assumption"]} run={run.origin}
-        assumed="permeance, film coefficient and gel concentration are declared teaching values of the course's solution report" />
-    </Group>
-  );
-}
 
 /** The six interactive parts of the chapter, ready to hand to ufBlocks. */
 export function UfParts(): { bench: JSX.Element; tables: JSX.Element; figures: JSX.Element; optimum: JSX.Element; measured: JSX.Element; problems: JSX.Element } {

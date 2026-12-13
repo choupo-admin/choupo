@@ -328,7 +328,11 @@ describe("(f) the wiring", () => {
     expect(t.theory).toBe(SEPARATION_THEORY_LABEL);
     const fam = METHOD_FAMILIES.find((x) => x.id === "membranes")!;
     expect(fam.steps[0]!.tool).toBe("membrane-separation");
-    expect(fam.steps[1]!.tool).toBe("batch-membrane");
+    //  C702 (12-13): the steady UF bench sits between the entry and the batch
+    //  chapter -- the plateau before the batch that runs along it.
+    const order = fam.steps.map((st) => st.tool);
+    expect(order.indexOf("uf-virtual-lab")).toBeGreaterThan(0);
+    expect(order.indexOf("batch-membrane")).toBeGreaterThan(order.indexOf("uf-virtual-lab"));
     expect(familyOf("membrane-separation")?.id).toBe("membranes");
     expect(familyOf("batch-membrane")?.id).toBe("membranes");
     expect(t.discipline).toBe(METHOD_TOOLS.find((m) => m.id === "batch-membrane")!.discipline);
