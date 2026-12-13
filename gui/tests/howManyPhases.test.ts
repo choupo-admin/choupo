@@ -97,7 +97,7 @@ const ENGINE_TEXT: Record<string, readonly (string | RegExp)[]> = {
   ],
   "src/solver/StabilityTest.cpp": [
     /scalar evalTm[\s\S]*tm \+= Yi \* \(std::log\(Yi\) \+ lnGamma\[i\] - h\[i\] - 1\.0\)/,
-    "Y_new[i] = std::exp(h[i] - lnG[i]);", "if (delta < ssTol)", "const scalar bias = 0.99;",
+    "Y_new[i] = std::exp(h[i] - lnG[i]);", "if (!residualExit && delta < ssTol)", "const scalar bias = 0.99;",
     "z[i] + (i == 0 ? 0.05 : -0.05)", "if (tm < bestTm) { bestTm = tm; bestY = Yv; }",
     "best.unstable = (best.tmMin < tmTol);", "best.marginal = d > tmMarginalDistinct;",
   ],

@@ -167,7 +167,7 @@ struct Line
     bool                     closed = false;    //  came back below Pfloor on the far branch
     std::optional<Point>     critical;      //  every ln K = 0 (T, P and the incipient = z)
     std::optional<Point>     maxP;          //  cricondenbar
-    std::optional<Point>     maxT;          //  cricondentherm
+    std::optional<Point>     cricondentherm;               //  maximum temperature of the envelope
     std::string              start;         //  how the first point was found
     std::string              stop;          //  why the line ended, in the physics' words
     bool                     analyticJacobian = false;

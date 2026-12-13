@@ -34,7 +34,7 @@ Controller <control/Controller>: PID Schedule Signal
 CostingModel <postProcessing/costing/CostingModel>: Turton
 CubicMixingRule <thermo/equationOfState/CubicMixingRule>: vanDerWaalsOneFluid
 CycloneModel <unitOperations/separation/cycloneModel/CycloneModel>: Lapple LeithLicht IoziaLeith Barth Muschelknautz
-DensityMethod <thermo/liquidProperty/DensityMethod>: recordVolume pureFluid referenceEquation massWithoutVolume idealMixing solutionLaw measured
+DensityMethod <thermo/liquidProperty/DensityMethod>: recordVolume pureFluid referenceEquation massWithoutVolume ionVolume idealMixing solutionLaw measured
 DiffusivityModel <thermo/transport/DiffusivityModel>: Fuller fuller
 EquationOfState <thermo/equationOfState/EquationOfState>: idealGas SRK PR PengRobinson PCSAFT LeeKeslerPloecker
 EquipmentSize <postProcessing/sizing/EquipmentSize>: stirredTank shellTubeHX evaporator crystalliser sprayDryer cyclone compressor pressureExchanger vessel distillationColumn pfr reliefValve converterShell ratedMachine membraneBank pipeHeader
@@ -51,7 +51,7 @@ LiquidViscosityMixingRule <thermo/transport/LiquidViscosityMixingRule>: logMoleA
 LiquidViscosityModel <thermo/transport/LiquidViscosityModel>: chemsepEq101 Andrade andrade Vogel vogel table
 MassTransferModel <unitOperations/membrane/massTransfer/MassTransferModel>: SchockMiquel StirredCell
 ODEIntegrator <solver/ODE/ODEIntegrator>: RK4 EulerSI Rosenbrock23 Rodas4 seulex
-OsmoticModel <unitOperations/membrane/osmotic/OsmoticModel>: vanHoff Pitzer
+OsmoticModel <unitOperations/membrane/osmotic/OsmoticModel>: vanHoff Pitzer package
 OuterDriver <outerDriver/OuterDriver>: sweep gridSweep fitBinaryPair(retired) paretoSweep optimization designSpec
 PartitionCurve <unitOperations/solids/classifierModel/PartitionCurves>: whiten rosinRammler tabulated
 Phase <thermo/phase/Phase>: vapor liquid solid
