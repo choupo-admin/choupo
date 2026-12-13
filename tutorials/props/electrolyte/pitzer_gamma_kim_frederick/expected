@@ -1,0 +1,27 @@
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+diag    gamma_naclo3           aw_1m            0.968765241642     1e-4
+diag    gamma_naclo3           gamma_AAD_pct    0.271992209904     1e-4
+diag    gamma_naclo3           gamma_nMeas      5                  1e-4
+diag    gamma_naclo3           gamma_pm_1m      0.588140803068     1e-4
+diag    gamma_naclo3           gamma_pm_3m      0.512388088924     1e-4
+diag    gamma_naclo3           phi_1m           0.880737305859     1e-4
+diag    gamma_naclo3           phi_AAD_pct      0.0599681355038    1e-4
+diag    gamma_naclo3           phi_nMeas        5                  1e-4
+diag    gamma_naclo4           aw_1m            0.967646890035     1e-4
+diag    gamma_naclo4           gamma_AAD_pct    0.351254884167     1e-4
+diag    gamma_naclo4           gamma_nMeas      6                  1e-4
+diag    gamma_naclo4           gamma_pm_1m      0.627605643978     1e-4
+diag    gamma_naclo4           gamma_pm_3m      0.608657107561     1e-4
+diag    gamma_naclo4           phi_1m           0.912796038781     1e-4
+diag    gamma_naclo4           phi_AAD_pct      0.073456510881     1e-4
+diag    gamma_naclo4           phi_nMeas        6                  1e-4
+diag    gamma_liclo4           aw_1m            0.96223314511      1e-4
+diag    gamma_liclo4           gamma_AAD_pct    2.84535142745      1e-4
+diag    gamma_liclo4           gamma_nMeas      7                  1e-4
+diag    gamma_liclo4           gamma_pm_1m      0.863499928506     1e-4
+diag    gamma_liclo4           gamma_pm_3m      1.52671021147      1e-4
+diag    gamma_liclo4           phi_1m           1.06851243674      1e-4
+diag    gamma_liclo4           phi_AAD_pct      0.403710994331     1e-4
+diag    gamma_liclo4           phi_nMeas        7                  1e-4

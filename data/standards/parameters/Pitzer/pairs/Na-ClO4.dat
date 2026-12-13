@@ -11,6 +11,11 @@
   osmotic coefficients of the single salt (source reference no. 12 of that table).
   Validity: 25 C only, molality up to 6.000 mol/kg (the paper's maximum m);
   sigma of the osmotic-coefficient fit 0.00101 (the paper's SD column).
+  MISPRINT: Table I prints beta0 = 0.254 46 for NaClO4; with it the engine misses
+  Hamer & Wu's table by 200 % in gamma, with 0.05446 (the printed digit '2' read
+  as '0') by 0.07 % in phi, inside the paper's own SD, and NaClO3's row above it
+  is 0.019 08.  The record carries 0.05446; found by the witness case
+  pitzer_gamma_kim_frederick.
 \*-----------------------------------------------------------------------------*/
 recordType electrolytePairParameters;
 schemaVersion 1;
@@ -21,7 +26,7 @@ pair { cation Na; anion ClO4; }
 
 parameters
 {
-    beta0 0.25446;
+    beta0 0.05446;
     beta1 0.27569;
     beta2 0.0;
     Cphi -0.00102;

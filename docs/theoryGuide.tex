@@ -10671,7 +10671,10 @@ sulfates) to the evaluated osmotic coefficients of 304 single salts at
 each salt $\beta^{(0)}$, $\beta^{(1)}$, $C^{\phi}$, the maximum molality and the
 standard deviation of the osmotic-coefficient fit.  A record is written for a
 salt only when both of its ions are species of the catalogue and the pair has
-no record yet; an existing record is never replaced.  Each record states the
+no record yet; an existing record is never replaced, and a salt is left out when
+the speciation reacts one of its ions (HF, the phosphate, arsenate and pyrophosphate
+series, the protonated malonate and succinate): the weak-acid equilibrium is the
+speciation's, and a strong-electrolyte pair would count it twice.  Each record states the
 table and page of its row, the validity (25\,$^\circ$C only, molality up to the
 paper's maximum) and the paper's standard deviation as the uncertainty of the
 fit.  Where the paper omits $C^{\phi}$ (data below about 1\,mol/kg) the record
@@ -10681,7 +10684,10 @@ hydrolysis of a trivalent metal, is absorbed in them, so a case that also
 activates that equilibrium counts it twice.  Witness:
 \texttt{pitzer\_gamma\_kim\_frederick}, which reproduces the Hamer and Wu
 (1972) evaluated tables for NaClO$_3$, NaClO$_4$ and LiClO$_4$ --- a
-fit-consistency check, since those tables are what the authors fitted.
+fit-consistency check, since those tables are what the authors fitted; it
+also found a misprint in the paper's Table I (NaClO$_4$ $\beta^{(0)}$ printed
+$0.254\,46$, $0.054\,46$ reproduces the table), corrected in the record and
+said in its header.
 Source: Kim and Frederick \cite{KimFrederick1988}.
 
 \subsection{Which complexes a parameter set carries}\label{sec:pitzer-set-complexes}

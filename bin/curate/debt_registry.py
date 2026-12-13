@@ -712,6 +712,8 @@ EVIDENCE_LEGACY_DATASETS = {
         "citation,grid,sha256,subject",
     "tutorials/props/electrolyte/pitzer_gamma_hamer_wu/constant/experiments/hamer_wu_1972.dat":
         "grid,provenance,subject",
+    "tutorials/props/electrolyte/pitzer_gamma_kim_frederick/constant/experiments/hamer_wu_1972_perchlorates.dat":
+        "grid",
     "tutorials/props/electrolyte/pitzer_nacl_sp77_hot/constant/experiments/sp77_tableV.dat":
         "grid,provenance,subject",
     "tutorials/props/fit/cp01_polynomial_recovery/constant/experiments/cp-dce-liquid-synthetic.dat":
