@@ -469,18 +469,53 @@ inline std::string resolveTCorrelationForm(const DictPtr& p,
 //       FIRST-FILE-WINS, NO merge (a case may ship a divergent value, e.g.
 //       enthalpy_naoh_water's Li-Cl beta0 0.1494 vs the standards 0.17).
 //   (2) standards per-file, bridged to flat keys.
-inline DictPtr findPitzerPair(const std::string& cation, const std::string& anion)
+//
+// `inPlay` (default true): the caller USES the pair's coefficients, so the
+// record's provenance is audited and announced (once per run).  false: the
+// caller only READS A DECLARATION of the record (the speciation network asks
+// every catalogue pair which complexes it was fitted with, C697) -- nothing is
+// announced, because the pair's ions may be absent from the system: an
+// NH4-Na-Cl run reported "[unreviewed] pair Pitzer K-F" for a fluoride it does
+// not contain.  The announcement is owed, and made, at the first in-play call.
+inline DictPtr findPitzerPair(const std::string& cation, const std::string& anion,
+                              bool inPlay = true)
 {
     // Memoise the RESOLVED pair, not just the parsed file: the flat case-local list
     // is scanned linearly with string compares, and an activity model asks for every
     // (cation, anion) combination on every gamma evaluation.
-    static std::map<std::string, DictPtr> resolved;
+    struct Resolved
+    {
+        DictPtr  pair;            // flat keys; nullptr = no record
+        DictPtr  raw;             // standards-form record to audit, if any
+        fs::path caseLocal;       // case-local flat list it came from, if any
+        bool     announced = false;
+    };
+    static std::map<std::string, Resolved> resolved;
     const std::string key = cation + "," + anion;
-    { auto it = resolved.find(key); if (it != resolved.end()) return it->second; }
-    struct Memo {
-        std::map<std::string, DictPtr>& m; const std::string& k;
-        DictPtr operator()(DictPtr d) const { m[k] = d; return d; }
-    } memo{resolved, key};
+    auto announce = [&](Resolved& r)
+    {
+        if (!inPlay || r.announced) return;
+        r.announced = true;
+        if (!r.caseLocal.empty())
+        {
+            if (thermoAnnounce() && announceOnce("pair:" + cation + "," + anion))
+                std::cerr << "[overlay] electrolyte pair (" << cation << "," << anion
+                          << ") from case-local " << r.caseLocal.string() << "\n";
+        }
+        else if (r.raw)
+            auditRegressedSaltRecord(r.raw, "Pitzer " + cation + "-" + anion);
+    };
+    {
+        auto it = resolved.find(key);
+        if (it != resolved.end()) { announce(it->second); return it->second.pair; }
+    }
+    auto memo = [&](Resolved r)
+    {
+        announce(r);
+        DictPtr d = r.pair;
+        resolved[key] = std::move(r);
+        return d;
+    };
 
     const fs::path cl = caseElectrolytePath("pairs.dat");
     if (!cl.empty())
@@ -488,12 +523,7 @@ inline DictPtr findPitzerPair(const std::string& cation, const std::string& anio
         const DictPtr& d = parsedOnce(cl);
         for (const auto& p : d->lookupDictList("pairs"))
             if (p->lookupWord("cation") == cation && p->lookupWord("anion") == anion)
-            {
-                if (thermoAnnounce() && announceOnce("pair:" + cation + "," + anion))
-                    std::cerr << "[overlay] electrolyte pair (" << cation << "," << anion
-                              << ") from case-local " << cl.string() << "\n";
-                return memo(p);
-            }
+                return memo({p, nullptr, cl, false});
     }
     // ONE resolver (sealing redesign): case-local mirrored home -> legacy
     // snapshot -> standards.  ABSENCE-TOLERANT (resolveRecord, not
@@ -507,15 +537,12 @@ inline DictPtr findPitzerPair(const std::string& cation, const std::string& anio
     const fs::path tp = records::resolveRecord(
         "parameters/Pitzer/pairs/" + cation + "-" + anion + ".dat");
     if (!tp.empty() && fs::exists(tp))
-    {
-        auditRegressedSaltRecord(parsedOnce(tp), "Pitzer " + cation + "-" + anion);
-        return memo(bridgePitzerPair(parsedOnce(tp)));
-    }
+        return memo({bridgePitzerPair(parsedOnce(tp)), parsedOnce(tp), {}, false});
     //  C661 C1: the ABSENCE is memoised too.  Most (cation, anion) combinations
     //  of a multi-ion brine have no record, and an unmemoised miss walked the
     //  file system (getcwd + stat) on every activity evaluation: 6 minutes per
     //  flowsheet pass on a 14-ion seawater with three membrane modules.
-    return memo(nullptr);
+    return memo({nullptr, nullptr, {}, false});
 }
 
 inline int ionCharge(const SpeciesId& id)
