@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+application   choupoProps;
+description   "Lithium carbonate in water from 20 to 90 C on Pitzer-HMW: the retrograde solubility with the Li-CO3 temperature series and the solubility constant of Cheng, Li & Cheng (2013), beside their Table 5 and an independent measurement (Wang, Du & Wang 2018).";
+verbosity     2;

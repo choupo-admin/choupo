@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  Mineral: zabuyelite (Li2CO3, lithium carbonate) -- unified substance file.
+  One canonical record per chemical identity; the solid-phase dissolution
+  equilibrium (Ksp) lives here as a typed solidPhase.
+
+  The solubility of lithium carbonate is RETROGRADE: it falls from 0.180
+  mol/kg water at 20 C to 0.106 at 90 C (Cheng, Li & Cheng 2013, Table 5),
+  which is why the carbonate is precipitated hot.
+\*---------------------------------------------------------------------------*/
+name zabuyelite;
+formula "Li2CO3";
+
+solidPhases
+{
+    // The STANDARD-STATE constant: Li2CO3(cr) = 2 Li+ + CO3-2 from formation
+    // data alone, no solubility in it.  Solid: Wagman et al., The NBS Tables
+    // of Chemical Thermodynamic Properties, J. Phys. Chem. Ref. Data 11,
+    // Suppl. 2 (1982), Table 98:Li, p. 2-296, row 'Li2CO3 cr' (read on the
+    // page image): DfH -1215.9 kJ/mol, DfG -1132.06 kJ/mol, S 90.37 and
+    // Cp 99.12 J/(mol K).  Ions: species/Li.dat (hfAq -278.49 kJ/mol, sAq
+    // 13.4) and species/CO3.dat (-677.14, -56.9), the same tables.
+    //     dH(298.15)  = 2(-278.49) - 677.14 + 1215.9   = -18.22 kJ/mol
+    //     dS(298.15)  = 2(13.4) - 56.9 - 90.37         = -120.47 J/(mol K)
+    //     dG = dH - T dS = 17.698 kJ/mol;  log K = -3.1006 at 298.15 K
+    // (the table's own DfG of the solid with DfG(Li+) -293.31 and DfG(CO3-2)
+    // -527.81 gives 17.63 kJ/mol, log K -3.089: the page notes 'G-H-S
+    // constraint has been relaxed' for this solid; 0.012 in log K is 0.9 %
+    // in the mean activity coefficient).
+    // TEMPERATURE: a CONSTANT heat capacity of reaction, dCp = -290 J/(mol K):
+    // the ions' mean partial molal heat capacity from 25 C to T (Criss &
+    // Cobble 1964, the cpAvg298 tables of the two species records) is, for
+    // 2 Li+ + CO3-2, -238 J/(mol K) at 25 C, -205 to 60 C and -159 to 100 C,
+    // less the solid's 99 -- that is -338, -304 and -258; -290 is the value
+    // for the 20-90 C span.  Its uncertainty, about 40 J/(mol K), is 0.04 in
+    // log K at 90 C (3 % in the mean activity coefficient) and nothing at
+    // 25 C.  Then, exactly,
+    //     ln K = ln K25 - (dH25/R)(1/T - 1/T0) + (dCp/R)(ln(T/T0) + T0/T - 1)
+    // which in the engine's form log10 K = A1 + A2 T + A3/T + A4 log10 T is
+    //     A1 = 95.160935   A2 = 0   A3 = -3564.6051   A4 = dCp/R = -34.878983
+    // (20 C -3.0483, 60 C -3.5259, 90 C -3.9481).
+    //
+    // This constant falls 7 times from 25 to 90 C.  The solubility constant
+    // that Cheng, Li & Cheng (J. Chem. Thermodynamics 67 (2013) 74-82, eq. 3
+    // and Table 2, after Yi, Yan & Ma) used, ln K = -32.672 - 3653.6/T
+    // + 12.591 ln T - 0.11259 T, is -2.934 at 25 C and falls 14 times: it is
+    // NOT entered.  Held against the measured solubility it asks for a mean
+    // activity coefficient of 0.382 at 25 C and 0.259 at 90 C at an ionic
+    // strength that FALLS from 0.52 to 0.32 mol/kg; this one asks for 0.336
+    // and 0.287 (the Debye-Hueckel term alone gives 0.327 and 0.341).
+    //
+    // Use WITH pairs/Pitzer Li-CO3, whose beta1 was fitted on this constant.
+    zabuyelite
+    {
+        dissolutionReaction { masters ( { ion Li; nu 2; } { ion CO3; nu 1; } ); }
+        equilibrium { logK25 -3.100578; dH -18220; analytic ( 95.160935 0 -3564.6051 -34.878983 ); validC ( 20 90 ); source "Standard state: Li2CO3(cr) of Wagman et al., J. Phys. Chem. Ref. Data 11, Suppl. 2 (1982), Table 98:Li, p. 2-296 (DfH -1215.9 kJ/mol, S 90.37, Cp 99.12 J/(mol K)) with the ions of species/Li.dat and species/CO3.dat; dCp -290 J/(mol K) constant from Criss & Cobble, JACS 86 (1964) 5390, Table II"; }
+        thermochemistry
+        {
+            Hf298 -1.2159e+06;   // J/mol   (formation enthalpy of the solid)
+            S298  90.37;         // J/(mol.K)
+            Cp298 99.12;         // J/(mol.K) at 298.15 K
+            source "Wagman et al., The NBS Tables of Chemical Thermodynamic Properties, J. Phys. Chem. Ref. Data 11, Suppl. 2 (1982), Table 98:Li, p. 2-296, row 'Li2CO3 cr' (page image read 2026-12-13)";
+        }
+    }
+}

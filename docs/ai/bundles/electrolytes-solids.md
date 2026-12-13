@@ -366,6 +366,8 @@ Outside a Pitzer pair record's temperature window EVERY route prints one advisor
 
 Ten brine pairs carry Silvester & Pitzer 1978 linear slopes (`dbeta0_dT`, `dbeta1_dT`, `dCphi_dT`; `dbeta2_dT` on Mg-SO4), span 278.15-318.15 K.  No apparent heat capacity: L_phi holds for MgCl2 at 40 C (1.4 %) and misses for KCl (55 %) and Na2SO4 (365 %); stay within a few degrees of 25 C (`pitzer_lphi_silvester1978`).
 
+Lithium carbonate: solid `zabuyelite` (standard-state K(T), log K -3.1006 at 25 C) with the pair Li-CO3 (`origin fit`: beta1 0.218036 - 0.0224225 (T - 298.15), beta0 = Cphi = 0 held), 293.15-363.15 K, carbonate below 0.2 mol/kg; solubility in water within 2 % of two laboratories (`lithium03_li2co3_solubility_T`, `sec:lithium-brine-pitzer-set`).  Declare a carbonate total as `HCO3` (the master), with `totalsBasis stoichiometric;` for a dissolved salt: a total written `CO3` is an inert ion, no bicarbonate, pH 7.
+
 On `PitzerHMW` sulfate and bicarbonate ion pairs (`CaSO4aq`, ...) are NOT species and `SI_gypsum`, `SI_barite` use the set's constant: `sec:pitzer-set-complexes`.
 
 ### 2. A salt in a flowsheet: the thermo dictionary

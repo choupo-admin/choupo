@@ -1,0 +1,127 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  Li-CO3 -- the FIT CASE of parameters/Pitzer/pairs/Li-CO3.dat.
+
+  The nine operations are the nine rows of constant/experiments/Li-CO3.dat
+  (Cheng, Li & Cheng 2013, Table 5): at each temperature 0.3 mol of Li2CO3
+  per kg of water meets the solid `zabuyelite`, whose K(T) is the
+  standard-state one and is HELD; the dissolved molality m_Li / 2 is the
+  model's solubility.  The salt is written on the carbonate master (HCO3,
+  `totalsBasis stoichiometric`) so that the carbonate hydrolyses.
+
+  THE SEARCH is bin/curate/fit_pair_series_solubility.py: Gauss-Newton on
+  ln(m_model / m_measured) over beta1 (298.15 K) and its slope in T, every
+  evaluation a run of this case with a trial record.  No property operation
+  regresses a pair's temperature series on solubilities yet; `--check` on the
+  catalogue record must move nothing.  README.md has the numbers.
+\*---------------------------------------------------------------------------*/
+
+operations
+(
+    {
+        name        sat_20C;
+        type        speciate;
+        temperature 293.15;
+        totalsBasis stoichiometric;
+        analyticalTotals { Li 0.6 mol/kg; HCO3 0.3 mol/kg; }
+        pH          solve;
+        diagSpecies ( Li );
+        equilibrate { minerals ( zabuyelite ); }
+        output      { file sat_20C.csv; }
+    }
+    {
+        name        sat_25C;
+        type        speciate;
+        temperature 298.15;
+        totalsBasis stoichiometric;
+        analyticalTotals { Li 0.6 mol/kg; HCO3 0.3 mol/kg; }
+        pH          solve;
+        diagSpecies ( Li );
+        equilibrate { minerals ( zabuyelite ); }
+        output      { file sat_25C.csv; }
+    }
+    {
+        name        sat_30C;
+        type        speciate;
+        temperature 303.15;
+        totalsBasis stoichiometric;
+        analyticalTotals { Li 0.6 mol/kg; HCO3 0.3 mol/kg; }
+        pH          solve;
+        diagSpecies ( Li );
+        equilibrate { minerals ( zabuyelite ); }
+        output      { file sat_30C.csv; }
+    }
+    {
+        name        sat_40C;
+        type        speciate;
+        temperature 313.15;
+        totalsBasis stoichiometric;
+        analyticalTotals { Li 0.6 mol/kg; HCO3 0.3 mol/kg; }
+        pH          solve;
+        diagSpecies ( Li );
+        equilibrate { minerals ( zabuyelite ); }
+        output      { file sat_40C.csv; }
+    }
+    {
+        name        sat_50C;
+        type        speciate;
+        temperature 323.15;
+        totalsBasis stoichiometric;
+        analyticalTotals { Li 0.6 mol/kg; HCO3 0.3 mol/kg; }
+        pH          solve;
+        diagSpecies ( Li );
+        equilibrate { minerals ( zabuyelite ); }
+        output      { file sat_50C.csv; }
+    }
+    {
+        name        sat_60C;
+        type        speciate;
+        temperature 333.15;
+        totalsBasis stoichiometric;
+        analyticalTotals { Li 0.6 mol/kg; HCO3 0.3 mol/kg; }
+        pH          solve;
+        diagSpecies ( Li );
+        equilibrate { minerals ( zabuyelite ); }
+        output      { file sat_60C.csv; }
+    }
+    {
+        name        sat_70C;
+        type        speciate;
+        temperature 343.15;
+        totalsBasis stoichiometric;
+        analyticalTotals { Li 0.6 mol/kg; HCO3 0.3 mol/kg; }
+        pH          solve;
+        diagSpecies ( Li );
+        equilibrate { minerals ( zabuyelite ); }
+        output      { file sat_70C.csv; }
+    }
+    {
+        name        sat_80C;
+        type        speciate;
+        temperature 353.15;
+        totalsBasis stoichiometric;
+        analyticalTotals { Li 0.6 mol/kg; HCO3 0.3 mol/kg; }
+        pH          solve;
+        diagSpecies ( Li );
+        equilibrate { minerals ( zabuyelite ); }
+        output      { file sat_80C.csv; }
+    }
+    {
+        name        sat_90C;
+        type        speciate;
+        temperature 363.15;
+        totalsBasis stoichiometric;
+        analyticalTotals { Li 0.6 mol/kg; HCO3 0.3 mol/kg; }
+        pH          solve;
+        diagSpecies ( Li );
+        equilibrate { minerals ( zabuyelite ); }
+        output      { file sat_90C.csv; }
+    }
+);

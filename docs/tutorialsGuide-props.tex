@@ -2686,6 +2686,54 @@ Speciation/mineral data: case-local constant/electrolyte/ -- a self- contained S
 \end{tutgolden}
 
 \clearpage
+\tutentry{lithium03\_li2co3\_solubility\_T}{tutorials/props/electrolyte/lithium03\_li2co3\_solubility\_T}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{water\_20C}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{water\_25C}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{water\_30C}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{water\_40C}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{water\_50C}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{water\_60C}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-2.6) {\textbf{water\_70C}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-2.6) {\textbf{water\_80C}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-2.6) {\textbf{water\_90C}\\[-1pt]{\tiny speciate}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Lithium carbonate in water from 20 to 90 C on Pitzer-HMW: the retrograde solubility with the Li-CO3 temperature series and the solubility constant of Cheng, Li \& Cheng (2013), beside their Table 5 and an independent measurement (Wang, Du \& Wang 2018).}
+\begin{tutnarrative}
+the RETROGRADE solubility of lithium carbonate in water, 20 to 90 C, on Pitzer-HMW.
+
+Each operation puts 0.3 mol of Li2CO3 in a kilogram of water (about twice what dissolves), lets the solid `zabuyelite` come to equilibrium and solves the pH. What stays dissolved is the solubility: m\_Li / 2.
+
+HOW THE SALT IS WRITTEN. `Li 0.6; HCO3 0.3;` with `totalsBasis stoichiometric`: the carbon total goes on the carbonate family's MASTER, HCO3, and electroneutrality splits it into CO3-2, HCO3- and OH- (pH about 11.3 at 25 C; 2 \% of the carbonate hydrolysed there, 11 \% at 90 C). Written `CO3 0.3` the total would be taken as an inert ion: no bicarbonate, pH 7.0, at exit 0.
+
+THE MODEL. K(T) of the solid is the STANDARD-STATE constant (formation data only; constant/components/zabuyelite.dat). The Li-CO3 pair is a fit of this project on the nine points of Cheng, Li \& Cheng (2013), two numbers (beta1 and its slope; data/curation/electrolytes/Li-CO3).
+
+Li2CO3 dissolved, mol/kg water (m\_Li / 2): T/C model Cheng 2013 T5 (FITTED) Wang 2018 T2 (CHECK, not fitted) 20 0.17690 0.18041 -1.95 \% 0.18409 -3.91 \% 25 0.17313 0.17353 -0.23 \% 30 0.16894 0.16893 +0.00 \% 0.16756 +0.82 \% 40 0.15953 0.15648 +1.95 \% 0.15537 +2.68 \% 50 0.14912 0.14819 +0.63 \% 0.14872 +0.26 \% 60 0.13806 0.13706 +0.73 \% 0.13877 -0.51 \% 70 0.12671 0.12596 +0.60 \% 0.13104 -3.30 \% 80 0.11536 0.11542 -0.05 \% 0.11795 -2.19 \% 90 0.10427 0.10622 -1.83 \% AAD 0.89 \% 1.95 \% The two laboratories differ from each other by 1.6 \% on average (4.0 \% at 70 C). Wang's table prints 100 w (1.342 1.223 1.135 1.087 1.015 0.959 0.864 at 293.15 ... 353.15 K); m = w / ((1 - w) 0.0738914 kg/mol). The golden (`expected`) holds the seven Wang points as `anchor` rows on m\_Li, each 2 x the measured molality.
+
+Sources: Cheng, Li \& Cheng, J. Chem. Thermodynamics 67 (2013) 74-82, Table 5; Wang, Du \& Wang, J. Chem. Eng. Data 63 (2018), doi:10.1021/acs.jced.7b01012, Table 2.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{diag}{water\_20C}{I}{0.527457788336}
+\goldrow{diag}{water\_20C}{SI\_zabuyelite}{7.7671646892e-11}
+\goldrow{diag}{water\_20C}{T\_K}{293.15}
+\goldrow{diag}{water\_20C}{aw}{0.993098664759}
+\goldrow{diag}{water\_20C}{chargeImposed}{1}
+\goldrow{diag}{water\_20C}{chargeResidual}{1.11730968249e-15}
+\goldrow{diag}{water\_20C}{mass\_zabuyelite}{9095.99303593}
+\goldrow{diag}{water\_20C}{n\_zabuyelite}{0.123101813993}
+\goldrow{diag}{water\_20C}{pH}{11.4469795443}
+\goldrow{diag}{water\_25C}{I}{0.515743007492}
+\goldrow{diag}{water\_25C}{SI\_zabuyelite}{5.0971227239e-11}
+\goldrow{diag}{water\_25C}{T\_K}{298.15}
+\goldrow{diag}{water\_25C}{aw}{0.993298105796}
+\goldrow{diag}{water\_25C}{chargeImposed}{1}
+\goldmore{85}
+\end{tutgolden}
+
+\clearpage
 \tutentry{olsson01\_naoh\_high\_concentration}{tutorials/props/electrolyte/olsson01\_naoh\_high\_concentration}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -3111,6 +3159,49 @@ DATA SCOPE: the SPECIATION network is a complete case-local replace-mode snapsho
 \goldrow{diag}{seawater}{SI\_halite}{-2.48552112819}
 \goldrow{diag}{seawater}{SI\_sylvite}{-3.51313416527}
 \goldmore{52}
+\end{tutgolden}
+
+\clearpage
+\tutentry{pitzer\_tseries\_nacl\_equivalence}{tutorials/props/electrolyte/pitzer\_tseries\_nacl\_equivalence}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{k\_27315}\\[-1pt]{\tiny pitzerActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{h\_27315\_m1}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{h\_27315\_m3}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{h\_27315\_m6}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{k\_29815}\\[-1pt]{\tiny pitzerActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{h\_29815\_m1}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-2.6) {\textbf{h\_29815\_m3}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-2.6) {\textbf{h\_29815\_m6}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-2.6) {\textbf{k\_32315}\\[-1pt]{\tiny pitzerActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-3.9) {\textbf{h\_32315\_m1}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-3.9) {\textbf{h\_32315\_m3}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-3.9) {\textbf{h\_32315\_m6}\\[-1pt]{\tiny speciate}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{NaCl Pitzer: the temperatureSeries form equals the sp\_q$\ast$ form, both kernels}
+\begin{tutnarrative}
+EQUIVALENCE of the two forms of a Pitzer pair's temperature function (C696 S2a).
+
+NaCl at 273.15, 298.15, 323.15, 348.15 and 373.15 K and 1, 3, 6 mol/kg through BOTH kernels (the single-salt kernel: gamma\_pm, phi, a\_w at m = 1, 3 on diag, the whole 1..6 grid in the csv; the multi-ion kernel: gamma\_Na, gamma\_Cl and a\_w of a NaCl brine). The case ships a CASE-LOCAL Na-Cl record in the `temperatureSeries` form (constant/parameters/Pitzer/pairs/Na-Cl.dat): the Silvester-Pitzer 1977 eqs 30-32 as basis terms, on the standards record's 25 C values. The expected rows are the numbers the STANDARDS record (the sp\_q$\ast$ form) prints on the same grid, not a record of this run: the two forms are one function.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{diag}{k\_27315}{aw\_1m}{0.967376182938}
+\goldrow{diag}{k\_27315}{gamma\_pm\_1m}{0.642073086963}
+\goldrow{diag}{k\_27315}{gamma\_pm\_3m}{0.665404470034}
+\goldrow{diag}{k\_27315}{phi\_1m}{0.920561714107}
+\goldrow{diag}{h\_27315\_m1}{aw}{0.964611352291}
+\goldrow{diag}{h\_27315\_m1}{gamma\_Cl}{0.797666130095}
+\goldrow{diag}{h\_27315\_m1}{gamma\_Na}{0.797666130095}
+\goldrow{diag}{h\_27315\_m3}{aw}{0.897546812263}
+\goldrow{diag}{h\_27315\_m3}{gamma\_Cl}{1.35079778416}
+\goldrow{diag}{h\_27315\_m3}{gamma\_Na}{1.35079778416}
+\goldrow{diag}{h\_27315\_m6}{aw}{0.805590282109}
+\goldrow{diag}{h\_27315\_m6}{gamma\_Cl}{3.42787199435}
+\goldrow{diag}{h\_27315\_m6}{gamma\_Na}{3.42787199435}
+\goldrow{diag}{k\_29815}{aw\_1m}{0.966826401114}
+\goldmore{51}
 \end{tutgolden}
 
 \clearpage
