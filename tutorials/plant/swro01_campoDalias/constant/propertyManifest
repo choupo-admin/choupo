@@ -422,7 +422,7 @@ propertyManifest
         "components/CaCO3.dat"  "7a5ce73e10a7d4490cf2f262dceb64f725ef54bc6e163a2797cae1699442cc05";
         "components/CaCl2.dat"  "a90e4f66ce68b02208f2862f69537530fdaa313804c9fa5074fc2a7576a1ba0a";
         "components/CaO.dat"  "b51c184848a3eac45fa621f9a1763a4023762fdb940f345b075832dd8e7c0061";
-        "components/CaSO4.dat"  "fca177b8969fb57553ce0b8605e996260a47765d2aa40da542096ee32fd3e347";
+        "components/CaSO4.dat"  "c24425f667d8d4f40611317352c5da663a4197ece44affa528084040484b0c9a";
         "components/Cl2.dat"  "5af2d2893a2c6db22268c6a6fd4d01b1bffc831c820113f6f0460815f29e8336";
         "components/D2.dat"  "921ca842f1f5f75b2fd435e49c562fb7a342d2f7d409a59d9c8f1b75d5c73d31";
         "components/Dichloroethane.dat"  "a973c89cb2b8e6b9928275938392ad1286f424440f7d15c854f88e4e135cea26";
@@ -945,7 +945,7 @@ propertyManifest
         "parameters/Pitzer/pairs/Ca-HSO4.dat"  "d1bb85d9a9cc3af11b8caa856a19dbc63ec4d3985faed62773285983b9b01a3d";
         "parameters/Pitzer/pairs/Ca-I.dat"  "c7d545cae07732f55ed056d9d7b8f05590957498f8cf4256b645395a3f030d72";
         "parameters/Pitzer/pairs/Ca-OH.dat"  "3b6107fadd2f621c2fc3fbc10879ce72727a5c307293c372abb71dc3a8b83433";
-        "parameters/Pitzer/pairs/Ca-SO4.dat"  "db0f9b0dd3c6157766e5c5ad99a71aa6f0dcec284cb947d7d207bfca384e1699";
+        "parameters/Pitzer/pairs/Ca-SO4.dat"  "06fdfabdbec2229f87b04b82af3feda11c67e3840abefb0463b05b5c74d997c8";
         "parameters/Pitzer/pairs/CaBOH4-Cl.dat"  "888368c16edbd4c24f41008cb793e2ec8d6bf1e2b0ee70c0d5dd2e150c016e09";
         "parameters/Pitzer/pairs/Cd-NO2.dat"  "edcfa7ae7866d60e7d4d127e3b2eb1e80fc4651269e14e4fe036fc5823971c0c";
         "parameters/Pitzer/pairs/Cd-NO3.dat"  "b990462c021dea8233f2658cceef672f3e16804c3ac70e6e3fb9acea264b6286";

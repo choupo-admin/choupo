@@ -80,7 +80,7 @@ never tuned.  Chloride's observed rejection is 0.99672 in the first pass.
 | calcite | +0.803 | +1.039 | **+1.050** |
 | aragonite | +0.659 | +0.895 | **+0.906** |
 | gypsum | -0.592 | -0.365 | -0.346 |
-| anhydrite | -0.924 | -0.685 | -0.665 |
+| anhydrite | -0.924 | -0.685 | -0.664 |
 | celestite | -0.871 | -0.659 | -0.641 |
 | fluorite | -1.264 | -0.987 | -0.975 |
 | brucite | -2.910 | -2.937 | -2.948 |

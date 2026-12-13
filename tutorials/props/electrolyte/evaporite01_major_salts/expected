@@ -3,8 +3,8 @@
 # kind   name      key         expected        reltol
 diag    evaporation            I_r0             1.80497315877    1e-4
 diag    evaporation            I_rmax           83.6892671467    1e-4
-diag    evaporation            SI_anhydrite_r0  -0.476537749665  1e-4
-diag    evaporation            SI_anhydrite_rmax -9.56948066582   1e-4
+diag    evaporation            SI_anhydrite_r0  -0.475237749665  1e-4
+diag    evaporation            SI_anhydrite_rmax -9.56818066582   1e-4
 diag    evaporation            SI_arcanite_r0   -4.366995782     1e-4
 diag    evaporation            SI_arcanite_rmax -3.74852483617   1e-4
 diag    evaporation            SI_bischofite_r0 -6.12355769823   1e-4
@@ -81,7 +81,7 @@ diag    evaporation            n_thenardite_rmax 0                1e-4
 diag    evaporation            pH_r0            7                1e-4
 diag    evaporation            pH_rmax          7                1e-4
 diag    evaporation            pHeq_rmax        7                1e-4
-diag    evaporation            r_onset_anhydrite 0.984            1e-4
+diag    evaporation            r_onset_anhydrite 0.982            1e-4
 diag    evaporation            r_onset_carnallite 0.992            1e-4
 diag    evaporation            r_onset_glauberite 0.908            1e-4
 diag    evaporation            r_onset_gypsum   0.7              1e-4
@@ -89,7 +89,7 @@ diag    evaporation            r_onset_halite   0.906            1e-4
 diag    evaporation            r_onset_kieserite 0.98             1e-4
 diag    evaporation            r_onset_polyhalite 0.974            1e-4
 diag    evaporation            r_onset_sylvite  0.99             1e-4
-diag    evaporation            recovery_at_anhydrite_onset 0.791704170933   1e-4
+diag    evaporation            recovery_at_anhydrite_onset 0.791398351809   1e-4
 diag    evaporation            recovery_at_bloedite_onset 0.932272505462   1e-4
 diag    evaporation            recovery_at_carnallite_onset 0.960976318972   1e-4
 diag    evaporation            recovery_at_glaserite_onset 0.971327454057   1e-4

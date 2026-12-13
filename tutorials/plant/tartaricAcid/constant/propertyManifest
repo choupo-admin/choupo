@@ -21,7 +21,7 @@ propertyManifest
     pins
     {
         "chemistry/aceticAcid-dissolution.dat"  "99bfeeeb65c909aa335d2fae84480c0ccb9a9aaac24b26bee6afdb8091cb08e6";
-        "components/CaSO4.dat"  "fca177b8969fb57553ce0b8605e996260a47765d2aa40da542096ee32fd3e347";
+        "components/CaSO4.dat"  "c24425f667d8d4f40611317352c5da663a4197ece44affa528084040484b0c9a";
         "components/KOH.dat"  "e1c6ddae569e6de5707bc6882c03f005387f38dad9a6bc1b3562590030ceea9a";
         "components/calciumHydroxide.dat"  "908bcce3216400672556c95c3cc6cfaa4bc82498b329b71f42d5be026a3e5403";
         "components/calciumTartrate.dat"  "601c5b80175fbcbe30b45580d5db3d22bf37e2e4583af5b4c598468ef8a8bc01";

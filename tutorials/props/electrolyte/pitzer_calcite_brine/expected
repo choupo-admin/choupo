@@ -1,7 +1,7 @@
 # Reference KPIs (golden master, auto-recorded by runTests --record).
 # kind   name      key         expected        reltol
 diag    seawater_pitzer        I                0.721392605725   1e-4
-diag    seawater_pitzer        SI_anhydrite     -0.971459698852  abs:0.0001248
+diag    seawater_pitzer        SI_anhydrite     -0.970159698852  abs:0.0001248
 diag    seawater_pitzer        SI_aragonite     0.62692023805    abs:5.407e-05
 diag    seawater_pitzer        SI_calcite       0.77092023805    abs:6.847e-05
 diag    seawater_pitzer        SI_gypsum        -0.637252833041  abs:9.643e-05

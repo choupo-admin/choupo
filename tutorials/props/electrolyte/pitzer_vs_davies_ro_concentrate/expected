@@ -27,8 +27,8 @@ diag    scan_davies            scale_calcite_rmax 0.000903567591502 1e-4
 diag    scan_davies            scale_gypsum_rmax 0.00562109160649 1e-4
 diag    scan_pitzer            I_r0             0.721094500036   1e-4
 diag    scan_pitzer            I_rmax           3.60370617902    1e-4
-diag    scan_pitzer            SI_anhydrite_r0  -0.973810721659  1e-4
-diag    scan_pitzer            SI_anhydrite_rmax 0.0339507671787  1e-4
+diag    scan_pitzer            SI_anhydrite_r0  -0.972510721659  1e-4
+diag    scan_pitzer            SI_anhydrite_rmax 0.0352507671787  1e-4
 diag    scan_pitzer            SI_aragonite_r0  1.05489743125    1e-4
 diag    scan_pitzer            SI_aragonite_rmax 1.78275143738    1e-4
 diag    scan_pitzer            SI_calcite_r0    1.19889743125    1e-4
@@ -206,6 +206,6 @@ diag    scan_pitzer            SI_trona_rmax    -5.46945444838   1e-4
 diag    scan_pitzer            StiffDavis_r0    2.02995541056    1e-4
 diag    scan_pitzer            StiffDavis_rmax  2.8279672838     1e-4
 diag    scan_pitzer            r_onset_gypsum   0.75             1e-4
-diag    scan_pitzer            recovery_at_anhydrite_onset 0.791035051459   1e-4
+diag    scan_pitzer            recovery_at_anhydrite_onset 0.790691776945   1e-4
 diag    scan_pitzer            recovery_at_goergeyite_onset 0.629326584582   1e-4
 diag    scan_pitzer            recovery_at_gypsum_onset 0.699868470586   1e-4

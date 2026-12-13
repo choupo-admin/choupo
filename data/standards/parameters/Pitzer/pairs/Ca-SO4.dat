@@ -26,8 +26,10 @@ complexes ( );
 
 //  The solid phases whose solubility constant was fitted WITH these
 //  coefficients: on this set SI_gypsum is judged on gypsumAppelo2015
-//  (components/gypsum.dat, log K -4.6006), not on the catalogue's -4.55.
-solidPhases ( gypsumAppelo2015 );
+//  (components/gypsum.dat, log K -4.6006), not on the catalogue's -4.55, and
+//  SI_anhydrite on anhydriteAppelo2015 (components/CaSO4.dat, log K -4.2513),
+//  not on the ion-association database's -4.25 (fitted 50-160 C).
+solidPhases ( gypsumAppelo2015 anhydriteAppelo2015 );
 
 parameters
 {

@@ -1,7 +1,7 @@
 # Reference KPIs (golden master, auto-recorded by runTests --record).
 # kind   name      key         expected        reltol
 diag    brine                  I                3.2199999664     1e-4
-diag    brine                  SI_anhydrite     -0.280926895522  abs:2.213e-05
+diag    brine                  SI_anhydrite     -0.279626895522  abs:2.213e-05
 diag    brine                  SI_gypsum        -0.0303096656384 abs:2.217e-06
 diag    brine                  SI_halite        -0.906402025739  abs:9.105e-05
 diag    brine                  SI_mirabilite    -1.94368762326   abs:0.0002138
@@ -10,8 +10,8 @@ diag    brine                  aw               0.89126861773    1e-4
 diag    brine                  pH               7                1e-4
 diag    concentrate            I_r0             3.2199999664     1e-4
 diag    concentrate            I_rmax           16.0999822699    1e-4
-diag    concentrate            SI_anhydrite_r0  -0.280926895522  1e-4
-diag    concentrate            SI_anhydrite_rmax 2.66379041571    1e-4
+diag    concentrate            SI_anhydrite_r0  -0.279626895522  1e-4
+diag    concentrate            SI_anhydrite_rmax 2.66509041571    1e-4
 diag    concentrate            SI_gypsum_r0     -0.0303096656384 1e-4
 diag    concentrate            SI_gypsum_rmax   1.95154593935    1e-4
 diag    concentrate            SI_halite_r0     -0.906402025739  1e-4
@@ -38,5 +38,5 @@ diag    concentrate            recovery_at_glauberite_onset 0.424797426284   1e-
 diag    concentrate            recovery_at_labile_S_onset 0.559160017846   1e-4
 diag    brine                  T_K              298.15           1e-4
 diag    concentrate            recovery_at_thenardite_onset 0.761361954463   1e-4
-diag    concentrate            recovery_at_anhydrite_onset 0.236889359645   1e-4
+diag    concentrate            recovery_at_anhydrite_onset 0.236033611906   1e-4
 diag    concentrate            recovery_at_gypsum_onset 0.0357511919859  1e-4

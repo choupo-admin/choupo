@@ -1,7 +1,7 @@
 # Reference KPIs (golden master, auto-recorded by runTests --record).
 # kind   name      key         expected        reltol
 diag    acidulation_pitzer     I                2.09484302935    1e-4
-diag    acidulation_pitzer     SI_anhydrite     1.17912656824    abs:0.0001075
+diag    acidulation_pitzer     SI_anhydrite     1.18042656824    abs:0.0001075
 diag    acidulation_pitzer     SI_arcanite      -2.48956714949   abs:0.0002803
 diag    acidulation_pitzer     SI_gypsum        1.51813046651    abs:0.0001364
 diag    acidulation_pitzer     SI_sylvite       -3.40104091704   abs:0.0003524
@@ -35,7 +35,7 @@ diag    acidulation_davies     m_SO4            0.123683357272   1e-4
 diag    acidulation_davies     m_Tart           0.000945861993947 1e-4
 diag    acidulation_davies     pH               2.5182439402     1e-4
 diag    gypsum_ceiling         I                0.211379358548   1e-4
-diag    gypsum_ceiling         SI_anhydrite     -0.345520322732  abs:2.948e-05
+diag    gypsum_ceiling         SI_anhydrite     -0.344220322732  abs:2.948e-05
 diag    gypsum_ceiling         SI_arcanite      -2.90793447542   abs:0.0002994
 diag    gypsum_ceiling         SI_gypsum        4.01030320063e-10 abs:1e-09
 diag    gypsum_ceiling         SI_sylvite       -3.18901810868   abs:0.000322

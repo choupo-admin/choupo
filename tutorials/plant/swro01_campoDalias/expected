@@ -3896,7 +3896,7 @@ kpi     RO1                    c_ret_Sr_elem6   9.57880941129e-05 1e-4
 kpi     RO1                    c_ret_Sr_elem7   9.82674710624e-05 1e-4
 kpi     RO1                    maxLSI_calcite_wall 2.11051938845    1e-4
 kpi     RO1                    maxSI_SiO2aMarshallChen1982_wall -2.28591713333   1e-4
-kpi     RO1                    maxSI_anhydrite_wall -0.665042441169  1e-4
+kpi     RO1                    maxSI_anhydrite_wall -0.663742441169  1e-4
 kpi     RO1                    maxSI_aragonite_wall 0.905801870858   1e-4
 kpi     RO1                    maxSI_brucite_wall -2.9482643632    1e-4
 kpi     RO1                    maxSI_calcite_wall 1.04980187086    1e-4
@@ -4152,7 +4152,7 @@ kpi     RO2a                   c_ret_Sr_elem6   4.42504440912e-07 1e-4
 kpi     RO2a                   c_ret_Sr_elem7   5.70773904835e-07 1e-4
 kpi     RO2a                   maxLSI_calcite_wall 0.488998740423   1e-4
 kpi     RO2a                   maxSI_SiO2aMarshallChen1982_wall -5.3001049142    1e-4
-kpi     RO2a                   maxSI_anhydrite_wall -3.25754324428   1e-4
+kpi     RO2a                   maxSI_anhydrite_wall -3.25646118809   1e-4
 kpi     RO2a                   maxSI_aragonite_wall -0.512483697529  1e-4
 kpi     RO2a                   maxSI_brucite_wall 0.538809514133   1e-4
 kpi     RO2a                   maxSI_calcite_wall -0.368540770248  1e-4
@@ -4408,7 +4408,7 @@ kpi     RO2b                   c_ret_Sr_elem6   1.12145374839e-06 1e-4
 kpi     RO2b                   c_ret_Sr_elem7   1.29587088689e-06 1e-4
 kpi     RO2b                   maxLSI_calcite_wall 1.30173578153    1e-4
 kpi     RO2b                   maxSI_SiO2aMarshallChen1982_wall -5.24129339353   1e-4
-kpi     RO2b                   maxSI_anhydrite_wall -2.87619842879   1e-4
+kpi     RO2b                   maxSI_anhydrite_wall -2.8751163726    1e-4
 kpi     RO2b                   maxSI_aragonite_wall -0.0806054718165 1e-4
 kpi     RO2b                   maxSI_brucite_wall 1.2348203848     1e-4
 kpi     RO2b                   maxSI_calcite_wall 0.0633374554641  1e-4

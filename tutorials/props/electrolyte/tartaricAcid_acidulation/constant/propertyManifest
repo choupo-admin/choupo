@@ -118,10 +118,10 @@ propertyManifest
         "components/CaSO4.dat"
         {
             type          imported;
-            sha256        "7b14fb4e331215ae86dec52797520641eb2576524c0c7fd02337c8109687bbc9";
-            computationalSha256 "fca177b8969fb57553ce0b8605e996260a47765d2aa40da542096ee32fd3e347";
+            sha256        "270a25c71027b85240ae30529bbf11744e686b54c0f66603026751960050aafa";
+            computationalSha256 "c24425f667d8d4f40611317352c5da663a4197ece44affa528084040484b0c9a";
             origin        "data/standards/components/CaSO4.dat";
-            originSha256  "7b7bfcd09873a5b2d5cbedbd4ee09cd5c0d6b484b59fc09ec11e570cde6ca018";
+            originSha256  "b068f1805f2318efb34b65d669530a9a647fbdf4f1cf6893a2dec9abe727b3e1";
             release       Choupo-2608;
         }
         "components/K2SO4.dat"
@@ -235,10 +235,10 @@ propertyManifest
         "parameters/Pitzer/pairs/Ca-SO4.dat"
         {
             type          imported;
-            sha256        "b2788aa3ff01412c1a096cefc7cdfeecfbb3728a720e261946ebd0ba5b892e6a";
-            computationalSha256 "db0f9b0dd3c6157766e5c5ad99a71aa6f0dcec284cb947d7d207bfca384e1699";
+            sha256        "3be8a53362e875afe287318a05d723f046ebccb089a980e522755842df67c5fd";
+            computationalSha256 "06fdfabdbec2229f87b04b82af3feda11c67e3840abefb0463b05b5c74d997c8";
             origin        "data/standards/parameters/Pitzer/pairs/Ca-SO4.dat";
-            originSha256  "3b3993514bc0239213e9f41251e8c2054c716741feb5e2e74825c8dbc3747559";
+            originSha256  "4dba2374cde09d8f6a4d8df50227d58eb26051fa43ede2e7c7d7d5c8454cb515";
             release       Choupo-2608;
         }
         "parameters/Pitzer/pairs/H-Cl.dat"
