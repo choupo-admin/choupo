@@ -3547,6 +3547,23 @@ Data: curated USGS PHREEQC records (public domain) resolved from data/standards/
 \end{tutgolden}
 
 \clearpage
+\tutentry{speciation\_refuses\_nonmaster\_total}{tutorials/props/electrolyte/speciation\_refuses\_nonmaster\_total}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{wrong\_name}\\[-1pt]{\tiny speciate}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Carbonate speciation across the pH range -- the Bjerrum plot, titrated}
+\begin{tutnarrative}
+A CARBONATE TOTAL DECLARED ON THE WRONG NAME IS REFUSED, NOT CARRIED INERT.
+
+Sodium carbonate, 1 mmol/kg, written the way a bottle label reads: `Na 0.002; CO3 0.001;`. In Choupo's curated carbonate family the master is HCO3 and CO3 is a COMPUTED member (CO3 = HCO3 - H+, chemistry/ CO3-formation.dat). A total written on CO3 with no HCO3 beside it used to switch the CO3 reaction OFF (its master was absent) and carry CO3 as an inert ion: no bicarbonate, no hydrolysis, pH 7.0, exit 0 -- a wrong carbonate solution without a word. The run now stops and names the species, the family's master and the remedy: declare the total on HCO3 (with `totalsBasis stoichiometric;` the amount IS the family total, as in bjerrum01\_carbonate\_pH) and let the network solve CO3.
+
+Marked `.expect-refusal`: the run is PASS only if it exits non-zero with the refusal text. Nothing is computed; the case is a witness of the refusal and of the remedy.
+
+\end{tutnarrative}
+
+\clearpage
 \tutentry{tartaricAcid\_acidulation}{tutorials/props/electrolyte/tartaricAcid\_acidulation}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
