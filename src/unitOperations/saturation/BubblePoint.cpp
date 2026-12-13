@@ -127,8 +127,8 @@ Located locate(const ThermoPackage& thermo, const sVector& z,
               << fixedText(line.critical->P / 1.0e5, 2) << " bar";
         if (line.maxP)
             o << ", cricondenbar " << fixedText(line.maxP->P / 1.0e5, 3) << " bar";
-        if (line.maxT)
-            o << ", cricondentherm " << fixedText(line.maxT->T, 3) << " K";
+        if (line.cricondentherm)
+            o << ", cricondentherm " << fixedText(line.cricondentherm->T, 3) << " K";
         out.envelope = o.str();
     }
     if (answer.crossings.empty())
