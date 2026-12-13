@@ -113,7 +113,7 @@ evaluated at 298.15 K, never "the constant term" (Holmes & Mesmer 1983 has a `p6
 term that does not vanish at 298.15 K); (2) `provenance.printed { <q> { form F;
 coefficients ( ... ); } }` carries the page's digits and `bin/curate/check_electrolyte_records.py`
 proves (1) and the series against them; a hybrid record (25 C from one source, the
-deviation from another) says `use deviation;`; a function fitted here says `origin fit;`;
+deviation from another) says `use deviation;`; a function fitted here says `origin fitted;`;
 (3) `provenance.validity.temperature { min; max; }` is required and no pole may lie
 within 5 K of it; (4) no `sp_q*`, `dbeta*_dT` or `dCphi_dT` in the same record.
 Theory Guide `sec:pitzer-temperature-forms`.

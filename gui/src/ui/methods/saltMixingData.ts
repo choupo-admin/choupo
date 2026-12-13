@@ -93,7 +93,7 @@ const KNOWN_FORMS = ["silvesterPitzer1977", "linearSlopes", "temperatureSeries"]
  *  block, read as the engine reads it (one term per word, T0 on the pole
  *  words only); a beta2 series throws by name (this tool is 1:1 salts). */
 function readSeriesBlock(block: JsonDict | null, where: string): NonNullable<PitzerSaltRecord["series"]> {
-  if (!block) throw new Error(`saltMixingData: ${where} declares tCorrelationForm temperatureSeries but has no temperatureSeries block`);
+  if (!block) throw new Error(`saltMixingData: ${where} declares tCorrelationForm temperatureSeries but lacks the temperatureSeries block`);
   const out: NonNullable<PitzerSaltRecord["series"]> = {};
   for (const q of Object.keys(block)) {
     if (q === "beta2") {
@@ -122,7 +122,7 @@ function readSeriesBlock(block: JsonDict | null, where: string): NonNullable<Pit
         throw new Error(`saltMixingData: ${where}: basis '${word}' needs its pole T0`);
       }
       if (!seriesBasisHasPole(word) && hasT0) {
-        throw new Error(`saltMixingData: ${where}: basis '${word}' has no pole; remove T0`);
+        throw new Error(`saltMixingData: ${where}: basis '${word}' takes no pole; remove T0`);
       }
       terms.push(hasT0 ? { basis: word as SeriesBasisWord, c, T0: num(t, "T0", where) }
         : { basis: word as SeriesBasisWord, c });

@@ -18,8 +18,12 @@ provenance
     source        "R. N. Goldberg and R. L. Nuttall, Evaluated Activity and Osmotic Coefficients for Aqueous Solutions: The Alkaline Earth Metal Halides, J. Phys. Chem. Ref. Data 7 (1978) 263-310";
     doi           "10.1063/1.555569";
     location      "Table 20, p. 291 (m, gamma, phi, a_w), the recommended values";
+    citation      "R. N. Goldberg and R. L. Nuttall, J. Phys. Chem. Ref. Data 7 (1978) 263-310, Table 20, p. 291";
+    sha256        "50fb97de35f87804814d8b471e181ec34e0e60810181f073072e40449504a757";   // nist-jpcrd-1.555569.pdf, the reprint transcribed from
     reviewStatus  transcribed;
 }
+
+component CaCl2;
 
 temperature 298.15;   // K, every row
 

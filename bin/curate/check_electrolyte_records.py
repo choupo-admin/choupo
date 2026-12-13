@@ -413,7 +413,7 @@ def series_problems(txt):
     elif any(len(tr[k]) > 1 and tr[k][1] != "K" for k in ("min", "max")):
         probs.append(("S-span", "the span is in K"))
     printed = prov.get("printed") if isinstance(prov.get("printed"), dict) else None
-    is_fit = (prov.get("origin") or rec.get("origin") or [""])[0] == "fit"
+    is_fit = (prov.get("origin") or rec.get("origin") or [""])[0] in ("fit", "fitted")
     for q, (v25, lst) in quantities.items():
         label = f"{q}"
         terms = _series_terms(lst, label, probs)
@@ -433,7 +433,7 @@ def series_problems(txt):
             pq = None
         if pq is None:
             probs.append(("S-printed", f"{label}: no provenance.printed block (the"
-                          " page's coefficients are required unless `origin fit;`)"))
+                          " page's coefficients are required unless `origin fitted;`)"))
             continue
         form = (pq.get("form") or [None])[0]
         if form not in PRINTED:
