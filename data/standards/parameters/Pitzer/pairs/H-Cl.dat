@@ -13,6 +13,7 @@ recordType electrolytePairParameters;
 schemaVersion 1;
 
 model pitzer;
+tCorrelationForm linearSlopes;   // DECLARED: the slopes are the calorimetric ones of Silvester & Pitzer 1978 (see provenance)
 
 pair { cation H; anion Cl; }
 
@@ -30,6 +31,24 @@ parameters
     Cphi 0.0008;
     alpha1 2.0;
     alpha2 12.0;
+    dbeta0_dT -0.0003081;
+    dbeta1_dT 0.0001419;
+    dCphi_dT 6.213e-05;
+    lphiValidityMax 4.5;
 }
 
 source "Appelo, Parkhurst & Post, Geochim. Cosmochim. Acta 125 (2014) 49";
+
+provenance
+{
+    origin        literature;
+    source        "25 C values: see the record's source line; temperature slopes: Silvester & Pitzer, J. Solution Chem. 7 (1978) 327-337 (Thermodynamics of Electrolytes X), Table I, p. 332: HCl, printed x1e4, x1e4, x1e5 (as printed, no conversion)";
+    method        "slopes transcribed from the paper's table page image (200 dpi); no calculation beyond the stated division";
+    fitBasis      inSample;   // the paper's own calorimetric fit
+    validity
+    {
+        temperature { min 278.15 K; max 318.15 K; }
+        molality    { min 0.0; max 4.5; }   // mol/kg: the paper's max m for the SLOPES
+        note        "the 25 C values hold at 298.15 K; the slopes are the paper's own window of ten to twenty degrees (p. 334: beyond it the second derivative or the heat capacity of the solution matters)";
+    }
+}

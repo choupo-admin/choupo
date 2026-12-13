@@ -85,7 +85,7 @@ int PitzerActivity::run(const DictPtr& dict, const ThermoPackage& /*thermo*/, in
     // calorimetrically uncalibrated).  Their split IS the lesson: beyond the
     // Debye-Huckel tail only the calorimetric fit tracks the measured curve.
     PitzerSingleSalt anchored = model;
-    anchored.dbeta0_dT = anchored.dbeta1_dT = anchored.dCphi_dT = 0.0;
+    anchored.dbeta0_dT = anchored.dbeta1_dT = anchored.dCphi_dT = anchored.dbeta2_dT = 0.0;
     anchored.spForm = false;                       // the full SP77 form too
     auto Lphi = [&](const PitzerSingleSalt& k_, scalar m) -> scalar
     { return k_.Lphi(m, T); };   // ONE implementation: the kernel's own

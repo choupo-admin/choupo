@@ -103,6 +103,21 @@ Choupo, and the message must carry the curation remedy.
 Never: a fallback value, a zero that means "absent", a flat T-dependence
 that is not announced as flat.
 
+### The temperature series of a Pitzer pair (`tCorrelationForm temperatureSeries;`)
+
+A pair record may carry `temperatureSeries { beta0 ( { basis invT; coefficient c; } ... ); }`
+(quantities `beta0 beta1 beta2 Cphi`; one term per basis word from
+`T T2 T3 invT lnT invTminusT0 invT0minusT lnTminusT0`; the pole words need `T0`, the
+others refuse it).  Rules: (1) the 25 C value in `parameters {}` is the PRINTED form
+evaluated at 298.15 K, never "the constant term" (Holmes & Mesmer 1983 has a `p6 ln(T-260)`
+term that does not vanish at 298.15 K); (2) `provenance.printed { <q> { form F;
+coefficients ( ... ); } }` carries the page's digits and `bin/curate/check_electrolyte_records.py`
+proves (1) and the series against them; a hybrid record (25 C from one source, the
+deviation from another) says `use deviation;`; a function fitted here says `origin fitted;`;
+(3) `provenance.validity.temperature { min; max; }` is required and no pole may lie
+within 5 K of it; (4) no `sp_q*`, `dbeta*_dT` or `dCphi_dT` in the same record.
+Theory Guide `sec:pitzer-temperature-forms`.
+
 ### 6. Estimation and regression are CURATION, not runtime
 
 In both lineages the data-regression facility is a SEPARATE activity

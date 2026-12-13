@@ -19,6 +19,7 @@ recordType electrolytePairParameters;
 schemaVersion 1;
 
 model pitzer;
+tCorrelationForm linearSlopes;   // DECLARED: the slopes are the calorimetric ones of Silvester & Pitzer 1978 (see provenance)
 
 pair { cation K; anion NO3; }
 
@@ -30,6 +31,10 @@ parameters
     Cphi    0.006895163817;
     alpha1  2;
     alpha2  12;
+    dbeta0_dT 0.000206;
+    dbeta1_dT 0.00645;
+    dCphi_dT 0.000397;
+    lphiValidityMax 2.4;
 }
 
 source "REGRESSED by Choupo (C311) to W. J. Hamer and Y.-C. Wu, Osmotic Coefficients and Mean Activity Coefficients of Uni-univalent Electrolytes in Water at 25 C, J. Phys. Chem. Ref. Data 1 (1972) 1047-1100, doi:10.1063/1.3253108, Table 34, p. 1076 (m, phi, gamma), the recommended values";
@@ -77,9 +82,9 @@ provenance
     }
     validity
     {
-        temperature { min 298.15 K; max 298.15 K; }
-        molality    { min 0.1; max 3.5; }   // mol/kg
-        note        "the span of the fitted evaluated values; outside it the salt is an extrapolation";
+        temperature { min 278.15 K; max 318.15 K; }
+        molality    { min 0.1; max 3.5; }   // mol/kg: the 25 C fit window
+        note        "the 25 C values hold at 298.15 K; the slopes are the paper's own window of ten to twenty degrees (p. 334: beyond it the second derivative or the heat capacity of the solution matters).  TEMPERATURE SLOPES (dbeta0_dT, dbeta1_dT, dCphi_dT, added 2026-12-13): Silvester & Pitzer, J. Solution Chem. 7 (1978) 327-337, Table I, p. 332, KNO3, printed x1e4, x1e4, x1e5 (as printed); the paper's max m is 2.4 mol/kg (lphiValidityMax), the 25 C set above is Choupo's own regression, so the slopes are an extrapolation in molality above that";
     }
     review
     {

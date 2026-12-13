@@ -172,6 +172,25 @@ sweep.Pr* a<n>
 ```
 
 
+### ionActivity
+Mean-ionic activity coefficient and osmotic coefficient of ONE salt from a per-ion activity model of the... [`src/propertyOps/AqueousIonActivity.H`]
+```
+cation* s
+anion* s
+molality o
+molality.from n [mol/kg] >=0
+molality.to n [mol/kg] >0
+molality.n i >=2
+temperature n [K] >0
+validation o
+validation.dataset* s
+validation.series s
+output o
+output.file* s
+model* s {bromley|pitzerHMW}
+```
+
+
 ### isothermEval
 Evaluates a curated adsorption isotherm — the loading of one adsorbate on one adsorbent as a function of... [`src/propertyOps/IsothermEval.H`]
 ```

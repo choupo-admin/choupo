@@ -14,6 +14,7 @@ recordType electrolytePairParameters;
 schemaVersion 1;
 
 model pitzer;
+tCorrelationForm linearSlopes;   // DECLARED: the slopes are the calorimetric ones of Silvester & Pitzer 1978 (see provenance)
 
 pair { cation Li; anion Cl; }
 
@@ -25,6 +26,24 @@ parameters
     Cphi -0.0026;
     alpha1 2.0;
     alpha2 12.0;
+    dbeta0_dT -0.0001685;
+    dbeta1_dT 0.0005366;
+    dCphi_dT -4.52e-05;
+    lphiValidityMax 6.4;
 }
 
 source "REFIT to Hamer & Wu 1972 gamma_pm + Farelo (JCED 50, 2005, 1470) saturation, valid to ~19 mol/kg (max ~10%); the negative Cphi tames the high-m blow-up. Supersedes the Appelo 2014 low-m (<6 mol/kg) fit for concentrated LiCl.";
+
+provenance
+{
+    origin        literature;
+    source        "25 C values: see the record's source line; temperature slopes: Silvester & Pitzer, J. Solution Chem. 7 (1978) 327-337 (Thermodynamics of Electrolytes X), Table I, p. 332: LiCl, printed x1e4, x1e4, x1e5 (as printed)";
+    method        "slopes transcribed from the paper's table page image (200 dpi); no calculation beyond the stated division";
+    fitBasis      inSample;   // the paper's own calorimetric fit
+    validity
+    {
+        temperature { min 278.15 K; max 318.15 K; }
+        molality    { min 0.0; max 6.4; }   // mol/kg: the paper's max m for the SLOPES
+        note        "the 25 C values hold at 298.15 K; the slopes are the paper's own window of ten to twenty degrees (p. 334: beyond it the second derivative or the heat capacity of the solution matters) -- The 25 C set of THIS record is a refit to 19 mol/kg (beta0 0.17, beta1 0.278, Cphi -0.0026), not the paper's 6.4 mol/kg set the slopes were fitted with: above 6.4 mol/kg the slopes are an extrapolation in molality.";
+    }
+}

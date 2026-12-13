@@ -22,10 +22,10 @@ propertyManifest
     {
         "components/water.dat"  "fd30a5f6ea814eca35b2371056809686673359b371cb9bc428755012f1d18dea";
         "parameters/Henry/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
-        "parameters/Pitzer/pairs/H-Cl.dat"  "55039d36e5770424a555cef5e88092d502116f6a4798d183bc51ffc2888fd6c8";
+        "parameters/Pitzer/pairs/H-Cl.dat"  "cc4475a361eb255b5ab46ec677f2f358ec7b2817794442da90eca6b4786acac3";
         "parameters/Pitzer/pairs/K-Br.dat"  "d7cb63528a0d46bfdcbdc12a2998e6f7a8e6f14d3a947a585a0a1e21e48ef299";
         "parameters/Pitzer/pairs/K-Cl.dat"  "4696a746786cc92ad3e17f73dbaa15cd449fda231647eba68c3123f560408018";
-        "parameters/Pitzer/pairs/Li-Cl.dat"  "739e823967f104ac1f0c38a7ba430148b8e95ebe8eefac3321ab3c3b34be4940";
+        "parameters/Pitzer/pairs/Li-Cl.dat"  "932b7e9559c13cec8f51ca65e0179b8349be6a249a6eef1d53631b221957aa87";
         "parameters/Pitzer/pairs/Na-Cl.dat"  "ea4de8611a8302f074a0353a7737ad5306c335df6ba427f61325d7cc8267635c";
         "parameters/Pitzer/pairs/Na-OH.dat"  "57979e4c042841cda719760e43d8b17c94f9c8a64dee630d2ee30ff0de5d88e2";
         "parameters/solution/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";

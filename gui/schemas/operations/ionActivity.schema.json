@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://choupo.org/schemas/operations/ionActivity.schema.json",
+  "title": "ionActivity operation",
+  "x-choupo": {
+    "discipline": "Thermodynamics",
+    "activity": "scan",
+    "models": [
+      {
+        "choice": [
+          "bromley",
+          "pitzerHMW"
+        ],
+        "role": "per-ion activity model"
+      }
+    ],
+    "data": [
+      {
+        "key": "validation",
+        "kind": "file",
+        "label": "gamma_pm and phi of one salt at one temperature",
+        "flow": "reference"
+      }
+    ]
+  },
+  "description": "Mean-ionic activity coefficient and osmotic coefficient of ONE salt from a per-ion activity model of the speciation family (Bromley's single excess-Gibbs surface), as a function of molality. The salt is named by its two ions and its stoichiometry is DERIVED from electroneutrality. Bromley records: a pair record wins over eq. (14) built from the ion values; a salt with neither is ESTIMATED with B = 0 and announced. For model bromley the run also reports the identity diagnostics dev_bromley_eq4, dev_bromley_eq5 and dev_bromley_gibbsDuhem.",
+  "type": "object",
+  "properties": {
+    "cation": {
+      "type": "string",
+      "title": "Cation species",
+      "description": "Species key of the cation, e.g. Na. Its charge comes from its own species record."
+    },
+    "anion": {
+      "type": "string",
+      "title": "Anion species",
+      "description": "Species key of the anion, e.g. Cl."
+    },
+    "molality": {
+      "type": "object",
+      "title": "Molality scan",
+      "description": "`{ from ...; to ...; n ...; }` \u2014 the molality range to sweep. Absent, a default scan is used.",
+      "properties": {
+        "from": {
+          "type": "number",
+          "minimum": 0,
+          "title": "First molality",
+          "unit": "mol/kg"
+        },
+        "to": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "title": "Last molality",
+          "unit": "mol/kg"
+        },
+        "n": {
+          "type": "integer",
+          "minimum": 2,
+          "title": "Number of points",
+          "unit": "-"
+        }
+      }
+    },
+    "temperature": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "title": "Temperature",
+      "description": "Defaults to 298.15 K. Bromley's B is a 25 C value: off 298.15 K the run announces that.",
+      "unit": "K"
+    },
+    "validation": {
+      "type": "object",
+      "title": "Reference points",
+      "description": "`{ dataset <file>; series <name>; }` -- a published dataset (a `series (...)` list or a `columns`/`data` table with m, gamma, phi) to compare against; the run reports the mean relative deviation.",
+      "properties": {
+        "dataset": {
+          "type": "string",
+          "title": "Dataset file"
+        },
+        "series": {
+          "type": "string",
+          "title": "Series name"
+        }
+      },
+      "required": [
+        "dataset"
+      ]
+    },
+    "output": {
+      "type": "object",
+      "title": "CSV output",
+      "description": "`{ file <name>.csv; }` \u2014 where the per-row results are written, relative to the case directory.",
+      "properties": {
+        "file": {
+          "type": "string",
+          "title": "CSV file name"
+        }
+      },
+      "required": [
+        "file"
+      ]
+    },
+    "model": {
+      "type": "string",
+      "title": "Activity model",
+      "description": "Name of the per-ion activity model, e.g. bromley.",
+      "enum": [
+        "bromley",
+        "pitzerHMW"
+      ]
+    }
+  },
+  "required": [
+    "model",
+    "cation",
+    "anion"
+  ],
+  "additionalProperties": false
+}

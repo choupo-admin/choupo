@@ -1,0 +1,47 @@
+// SELF-TEST FIXTURE (HYBRID like the standards Na-Cl: Appelo 25 C values plus the Silvester-Pitzer deviation, flagged per quantity)
+// SELF-TEST FIXTURE of bin/curate/check_electrolyte_records.py (C696 S2a-1C): a
+// case-local Na-Cl pair record in the temperatureSeries form.  The series is
+// Silvester & Pitzer, J. Phys. Chem. 81 (1977) 1822, eqs 30-32, NaCl Table IV
+// (the same numbers as the sp_q* of data/standards/.../Na-Cl.dat), converted by
+// design sec. 2.3: every non-constant term vanishes at 298.15 K, so the 25 C
+// value is q1 / q6 / q11 and each printed term maps to one basis word.
+// Not a standards record; no case reads it.
+recordType electrolytePairParameters;
+schemaVersion 1;
+
+model pitzer;
+tCorrelationForm temperatureSeries;
+
+pair { cation Na; anion Cl; }
+
+parameters
+{
+    beta0 0.07534;
+    beta1 0.2769;
+    beta2 0.0;
+    Cphi 0.00148;
+    alpha1 2.0;
+    alpha2 12.0;
+}
+
+temperatureSeries
+{
+    beta0 ( { basis invT; coefficient -777.03; } { basis lnT; coefficient -4.4706; }
+            { basis T; coefficient 0.008946; } { basis T2; coefficient -3.3158e-06; } );
+    beta1 ( { basis T; coefficient 6.1608e-05; } { basis T2; coefficient 1.0715e-06; } );
+    Cphi  ( { basis invT; coefficient 33.317; } { basis lnT; coefficient 0.09421; }
+            { basis T; coefficient -4.655e-05; } );
+}
+
+source "Silvester & Pitzer, J. Phys. Chem. 81 (1977) 1822, Table IV (fixture)";
+
+provenance
+{
+    validity { temperature { min 273.15 K; max 573.15 K; } }
+    printed
+    {
+        beta0 { form silvesterPitzer1977eq30; use deviation; coefficients ( 0.0765 -777.03 -4.4706 0.008946 -3.3158e-06 ); }
+        beta1 { form silvesterPitzer1977eq31; use deviation; coefficients ( 0.2664 0 0 6.1608e-05 1.0715e-06 ); }
+        Cphi  { form silvesterPitzer1977eq32; use deviation; coefficients ( 0.00127 33.317 0.09421 -4.655e-05 0 ); }
+    }
+}

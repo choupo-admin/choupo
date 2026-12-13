@@ -15,6 +15,7 @@ recordType electrolytePairParameters;
 schemaVersion 1;
 
 model pitzer;
+tCorrelationForm linearSlopes;   // DECLARED: the slopes are the calorimetric ones of Silvester & Pitzer 1978 (see provenance)
 
 pair { cation Mg; anion SO4; }
 
@@ -32,6 +33,25 @@ parameters
     Cphi 0.02875;
     alpha1 1.4;
     alpha2 12.0;
+    dbeta0_dT -0.00069;
+    dbeta1_dT 0.0153;
+    dbeta2_dT -0.253;
+    dCphi_dT 0.000523;
+    lphiValidityMax 2.0;
 }
 
 source "Appelo, Appl. Geochem. 55 (2015) 62";
+
+provenance
+{
+    origin        literature;
+    source        "25 C values: see the record's source line; temperature slopes: Silvester & Pitzer, J. Solution Chem. 7 (1978) 327-337 (Thermodynamics of Electrolytes X), Table III, p. 334: MgSO4, printed x1e3, x1e2, x10 (beta2), x1e3 (as printed); alpha1 = 1.4 as this record";
+    method        "slopes transcribed from the paper's table page image (200 dpi); no calculation beyond the stated division";
+    fitBasis      inSample;   // the paper's own calorimetric fit
+    validity
+    {
+        temperature { min 278.15 K; max 318.15 K; }
+        molality    { min 0.0; max 2.0; }   // mol/kg: the paper's max m for the SLOPES
+        note        "the 25 C values hold at 298.15 K; the slopes are the paper's own window of ten to twenty degrees (p. 334: beyond it the second derivative or the heat capacity of the solution matters) -- The 25 C set of this record (0.2135, 3.367, -32.45, 0.02875, alpha1 1.4) is the 2-2 sulfate set the paper's alpha1 = 1.4 footnote prescribes.";
+    }
+}

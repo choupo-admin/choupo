@@ -333,6 +333,49 @@ inline void appendDeclaredTemperatureSpan(std::ostringstream& os, const DictPtr&
     os << "validityTmax " << t->lookupScalar("max", Dims::temperature) << "; ";
 }
 
+// C696 S2a: the record's `temperatureSeries { <q> ( { basis <word>; coefficient <c>;
+// [T0 <K>;] } ... ); }` block, flattened to the INTERNAL keys PitzerTemperatureSeries.H
+// reads (tSeries_<q>, tSeries_<q>_<word>, tSeries_<q>_<word>_T0).  The grammar's
+// refusals that need the raw record (unknown quantity, unknown basis word, a repeated
+// basis, a pole word without T0 / a plain word with one) fire here, by name.
+inline void appendTemperatureSeries(std::ostringstream& os, const DictPtr& r)
+{
+    if (!r->found("temperatureSeries")) return;
+    const std::string who = "pitzer pair record temperatureSeries";
+    if (!r->found("tCorrelationForm") || r->lookupWord("tCorrelationForm") != "temperatureSeries")
+        throw std::runtime_error(who + ": the record carries a temperatureSeries block but does"
+            " not declare `tCorrelationForm temperatureSeries;` -- dead data is a lie; declare"
+            " the form or remove the block");
+    os << "tSeries 1; ";
+    auto blk = r->subDict("temperatureSeries");
+    for (const auto& k : blk->keys())
+    {
+        bool known = false;
+        for (const char* const* q = electrolyte::seriesQuantities(); *q; ++q)
+            if (k == *q) known = true;
+        if (!known)
+            throw std::runtime_error(who + ": quantity '" + k
+                + "' is not allowed (legal: beta0 | beta1 | beta2 | Cphi)");
+    }
+    for (const char* const* q = electrolyte::seriesQuantities(); *q; ++q)
+    {
+        if (!blk->found(*q)) continue;
+        electrolyte::TemperatureSeries s;
+        for (const auto& t : blk->lookupDictList(*q))
+            s.add(t->lookupWord("basis"), t->lookupScalar("coefficient"),
+                  t->found("T0"), t->found("T0") ? t->lookupScalar("T0") : 0.0,
+                  who + " " + *q);
+        os << "tSeries_" << *q << " " << s.terms.size() << "; ";
+        for (const auto& t : s.terms)
+        {
+            const std::string key = std::string("tSeries_") + *q + "_"
+                                  + electrolyte::seriesBasisWord(t.basis);
+            os << key << " " << t.c << "; ";
+            if (electrolyte::seriesBasisHasPole(t.basis)) os << key << "_T0 " << t.T0 << "; ";
+        }
+    }
+}
+
 inline DictPtr bridgePitzerPair(const DictPtr& r)
 {
     auto pr = r->subDict("parameters");
@@ -341,7 +384,7 @@ inline DictPtr bridgePitzerPair(const DictPtr& r)
     os << "beta1 " << pr->lookupScalar("beta1") << "; ";
     os << "Cphi "  << pr->lookupScalar("Cphi")  << "; ";
     for (const char* k : {"beta2", "alpha1", "alpha2",
-                          "dbeta0_dT", "dbeta1_dT", "dCphi_dT", "lphiValidityMax",
+                          "dbeta0_dT", "dbeta1_dT", "dbeta2_dT", "dCphi_dT", "lphiValidityMax",
                           "sp_q1", "sp_q2", "sp_q3", "sp_q4", "sp_q5",
                           "sp_q6", "sp_q9", "sp_q10",
                           "sp_q11", "sp_q12", "sp_q13", "sp_q14",
@@ -375,6 +418,7 @@ inline DictPtr bridgePitzerPair(const DictPtr& r)
         os << "); ";
     }
     appendDeclaredTemperatureSpan(os, r);
+    appendTemperatureSeries(os, r);
     return Dictionary::fromString(os.str());
 }
 
@@ -392,9 +436,31 @@ inline std::string resolveTCorrelationForm(const DictPtr& p,
 {
     const bool hasSp    = p->found("sp_q1");
     const bool hasSlope = p->found("dbeta0_dT") || p->found("dbeta1_dT")
-                       || p->found("dCphi_dT");
+                       || p->found("dCphi_dT") || p->found("dbeta2_dT");
     const std::string declared =
         p->found("tCorrelationForm") ? p->lookupWord("tCorrelationForm") : "";
+    if (declared == "temperatureSeries")
+    {
+        if (!electrolyte::flatHasAnySeries(p))
+            throw std::runtime_error("pitzer pair " + pairName
+                + ": tCorrelationForm temperatureSeries declared but the record carries"
+                  " no temperatureSeries block");
+        if (hasSp || hasSlope)
+            throw std::runtime_error("pitzer pair " + pairName
+                + ": tCorrelationForm temperatureSeries declared but sp_q* or"
+                  " dbeta*_dT/dCphi_dT keys are present -- dead data under a new form;"
+                  " remove them (one parameterisation per record)");
+        if (!p->found("validityTmin") || !p->found("validityTmax"))
+            throw std::runtime_error("pitzer pair " + pairName
+                + ": a temperatureSeries record must declare"
+                  " provenance { validity { temperature { min; max; } } } (one home for the span)");
+        const double lo = p->lookupScalar("validityTmin");
+        const double hi = p->lookupScalar("validityTmax");
+        for (const char* const* q = electrolyte::seriesQuantities(); *q; ++q)
+            electrolyte::readSeries(p, *q, "pitzer pair " + pairName + " " + *q)
+                .guardPoles(lo, hi, "pitzer pair " + pairName + " " + *q);
+        return declared;
+    }
     //  TWO PARAMETERISATIONS IN ONE RECORD, ONE OF THEM READ (2026-09-03).
     //  Na-Cl.dat carries the SP77 T-functions AND the linear calorimetric
     //  slots fitted to Parker; the SP form wins (declared or inferred) and
@@ -457,7 +523,7 @@ inline std::string resolveTCorrelationForm(const DictPtr& p,
     else
         throw std::runtime_error("pitzer pair " + pairName
             + ": unknown tCorrelationForm '" + declared
-            + "' (legal: constant298 | linearSlopes | silvesterPitzer1977)");
+            + "' (legal: constant298 | linearSlopes | silvesterPitzer1977 | temperatureSeries)");
     return declared;
 }
 
@@ -523,7 +589,16 @@ inline DictPtr findPitzerPair(const std::string& cation, const std::string& anio
         const DictPtr& d = parsedOnce(cl);
         for (const auto& p : d->lookupDictList("pairs"))
             if (p->lookupWord("cation") == cation && p->lookupWord("anion") == anion)
+            {
+                for (const auto& k : p->keys())
+                    if (k.rfind("tSeries", 0) == 0 || k == "alternativeSets")
+                        throw std::runtime_error("pitzer pair " + cation + "-" + anion
+                            + ": '" + k + "' in the flat list " + cl.string()
+                            + " -- write the record in the mirrored per-file home"
+                              " constant/parameters/Pitzer/pairs/" + cation + "-"
+                            + anion + ".dat (the flat spelling is internal)");
                 return memo({p, nullptr, cl, false});
+            }
     }
     // ONE resolver (sealing redesign): case-local mirrored home -> legacy
     // snapshot -> standards.  ABSENCE-TOLERANT (resolveRecord, not
@@ -612,10 +687,20 @@ inline PitzerSingleSalt loadSalt(const std::string& cation, const std::string& a
     s.dbeta0_dT = p->lookupScalarOrDefault("dbeta0_dT", 0.0);
     s.dbeta1_dT = p->lookupScalarOrDefault("dbeta1_dT", 0.0);
     s.dCphi_dT  = p->lookupScalarOrDefault("dCphi_dT",  0.0);
+    s.dbeta2_dT = p->lookupScalarOrDefault("dbeta2_dT", 0.0);
     // full Silvester-Pitzer 1977 T-functions (eqs 30-32), deviation form --
     // gated by the RESOLVED form (identical to the historical sp_q1 probe
     // for undeclared records; a declared record that lies about its fields
     // has already been refused above).
+    if (tForm == "temperatureSeries")
+    {
+        const std::string who = "pitzer pair " + cation + "-" + anion;
+        s.seriesForm = true;
+        s.sB0 = electrolyte::readSeries(p, "beta0", who);
+        s.sB1 = electrolyte::readSeries(p, "beta1", who);
+        s.sB2 = electrolyte::readSeries(p, "beta2", who);
+        s.sCp = electrolyte::readSeries(p, "Cphi",  who);
+    }
     if (tForm == "silvesterPitzer1977")
     {
         s.spForm = true;
