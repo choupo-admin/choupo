@@ -213,6 +213,8 @@ int ScalingScan::run(const DictPtr& dict, const ThermoPackage& /*thermo*/, int v
     scalar rExceed = 1.0, lastI = 0.0;
     // onset tracking: the first r where each allowed mineral begins to precipitate
     std::map<std::string, scalar> rOnset;
+    std::map<std::string, scalar> prevSolid;   // solids present at the previous point
+    scalar prevAw = 1.0;
     // SI = 0 crossing tracking (the engineering "onset of scaling" recovery): the
     // recovery at which the RAW free-water SI of each catalogue mineral first
     // crosses zero (undersaturated -> supersaturated).  Linearly interpolated
@@ -366,6 +368,30 @@ int ScalingScan::run(const DictPtr& dict, const ThermoPackage& /*thermo*/, int v
                                   << r << std::defaultfloat << "\n";
                 }
             }
+        //  A hydrate swap between two points of the scan (C697): the solid of
+        //  one anhydrous compound changed its water content, which the phase
+        //  rule allows only across the pair's transition water activity.
+        if (doEquil)
+        {
+            auto has = [](const std::map<std::string, scalar>& m, const std::string& k)
+            { auto it = m.find(k); return it != m.end() && it->second > 0.0; };
+            for (const auto& hp : eq.hydratePairs)
+                for (int dir = 0; dir < 2; ++dir)
+                {
+                    const std::string& in_  = dir ? hp.a : hp.b;
+                    const std::string& out_ = dir ? hp.b : hp.a;
+                    if (has(eq.precipitated, in_) && !has(eq.precipitated, out_)
+                        && has(prevSolid, out_) && !has(prevSolid, in_)
+                        && verbosity >= 2)
+                        std::cout << "  [solids] " << in_ << " replaces " << out_
+                                  << " at a_w = " << std::fixed << std::setprecision(4)
+                                  << eq.aw << " (transition " << hp.awTransition
+                                  << "; a_w at the previous point " << prevAw
+                                  << "), r = " << std::setprecision(3) << r
+                                  << std::defaultfloat << "\n";
+                }
+            prevSolid = eq.precipitated; prevAw = eq.aw;
+        }
         csv << "\n";
         tab.rows.push_back(std::move(trow));
 

@@ -19,9 +19,11 @@ schemaVersion 1;
 
 equilibria
 {
-    //  The scale formers a seawater brine is audited for.  bariteMonnin1999 and
-    //  SiO2aMarshallChen1982 are the solubility products that belong to this
-    //  case's Pitzer parameters (Monnin 1999; Azaroual et al. 1997), not the
-    //  catalogue's default barite and SiO2a.
-    solidPhases ( calcite  aragonite  gypsum  anhydrite  celestite  fluorite  brucite  bariteMonnin1999  SiO2aMarshallChen1982 );
+    //  The scale formers a seawater brine is audited for.  ONE saturation
+    //  index per solid: on this case's Pitzer parameters `gypsum` and `barite`
+    //  are judged on the constants fitted WITH them (Appelo 2015, log K
+    //  -4.6006; Monnin 1999, -10.005) because the Ca-SO4 and Ba-SO4 pair
+    //  records name those phases, and the run says so.  SiO2aMarshallChen1982
+    //  is the amorphous-silica constant of Azaroual et al. (1997).
+    solidPhases ( calcite  aragonite  gypsum  anhydrite  celestite  fluorite  brucite  barite  SiO2aMarshallChen1982 );
 }

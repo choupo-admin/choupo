@@ -62,6 +62,21 @@ provenance
 // Solid phase(s) of this component (roadmap Phase D fold-in):
 solidPhases
 {
+    //  Anhydrite on the Appelo (2015) Pitzer set: the SAME paper's Table 2 row
+    //  (log K = A0 + A1 T + A2/T, A0 5.009, A1 -2.21e-2, A2 -796.4; fitted to
+    //  Block & Waters 1968, Blount & Dickson 1969, Freyer & Voigt 2004) gives
+    //  log K25 = -4.2513, dH = -22.36 kJ/mol, beside the gypsum row
+    //  (gypsumAppelo2015, -4.6006).  Listed in pairs/Ca-SO4.dat solidPhases, so
+    //  on pitzerHMW with those coefficients SI_anhydrite is judged on it.  The
+    //  Harvie-Moller-Weare 1984 set (Table 4: anhydrite -533.73, gypsum -725.56,
+    //  Ca -223.30, SO4 -300.386, H2O -95.6635, in RT) gives log K -4.362, a
+    //  different pair of constants; the two sets are not mixed.
+    anhydriteAppelo2015
+    {
+        sameSolidAs anhydrite;
+        dissolutionReaction { masters ( { ion Ca; nu 1; } { ion SO4; nu 1; } ); }
+        equilibrium { logK25 -4.2513; dH -22364; analytic ( 5.009 -0.0221 -796.4 ); validC ( 30 160 ); source "Appelo, Appl. Geochem. 55 (2015) 62-71, Table 2 (anhydrite row; fitted 30-160 C)"; }
+    }
     anhydrite
     {
         dissolutionReaction { masters ( { ion Ca; nu 1; } { ion SO4; nu 1; } ); }

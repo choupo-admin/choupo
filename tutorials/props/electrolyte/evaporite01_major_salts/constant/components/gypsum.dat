@@ -1,0 +1,45 @@
+// [imported] origin "data/standards/components/gypsum.dat" (Choupo-2608 release) -- owned + sha256-verified by constant/propertyManifest
+/*--------------------------------*- Choupo -*-----------------------*\
+  Mineral: gypsum (CaSO4:2H2O) -- unified substance file.
+  One canonical record per chemical identity; the solid-phase dissolution
+  equilibrium (Ksp) lives here as a typed solidPhase (roadmap Phase D).
+  Migrated from chemistry/mineralSolubility/ with values preserved verbatim.
+\*---------------------------------------------------------------------------*/
+name gypsum;
+formula "CaSO4:2H2O";
+
+solidPhases
+{
+    // Appelo (2015) set: use WITH pairs/Pitzer Ca-SO4 (beta0 0, beta1 3.546,
+    // beta2 -59.3, Cphi 0.114, alpha 1.4 / 12; complete dissociation, no CaSO4aq).
+    // A solubility constant is only valid with the activity coefficients it was
+    // fitted with: `gypsum` below (-4.55) is the constant of an ION-PAIRING
+    // database, where part of the dissolved calcium sulfate is the neutral pair,
+    // and on the Pitzer set it overstates the solubility (0.0165 against
+    // 0.0153 mol/kg in pure water at 25 C, as computed by this engine).
+    // Appl. Geochem. 55 (2015) 62-71, Table 2: log K = 82.381 - 3804.5/T
+    // - 29.9952 log10 T, which is -4.6006 at 298.15 K; dH = ln10 R (3804.5
+    // - 29.9952 T / ln10) = -1.52 kJ/mol at 298.15 K.  For comparison, the
+    // standard chemical potentials of Harvie, Moller & Weare, Geochim.
+    // Cosmochim. Acta 48 (1984) 723, Table 4 (gypsum -725.56, Ca -223.30,
+    // SO4 -300.386, H2O -95.6635, in RT) give -4.581 with THEIR Ca-SO4
+    // coefficients, which are not the ones this catalogue carries.
+    gypsumAppelo2015
+    {
+        sameSolidAs gypsum;
+        dissolutionReaction { masters ( { ion Ca; nu 1; } { ion SO4; nu 1; } ); nuWater 2; }
+        equilibrium { logK25 -4.6006; dH -1520; analytic ( 82.381 0 -3804.5 -29.9952 ); source "Appelo, Appl. Geochem. 55 (2015) 62-71, Table 2 (Pitzer database; fitted to Block & Waters 1968, Marshall & Slusher 1966 and others listed there)"; }
+    }
+    gypsum
+    {
+        dissolutionReaction { masters ( { ion Ca; nu 1; } { ion SO4; nu 1; } ); nuWater 2; }
+        equilibrium { logK25 -4.55; dH -6700; analytic ( 72.244 -0.01474 -4040 -23.7823 ); source "USGS PHREEQC phreeqc.dat (public domain); lit: fits the appendix data of Appelo, 2015, AG 55, 62"; }
+        thermochemistry
+        {
+            Hf298 -2.023e+06;   // J/mol   (formation enthalpy of the solid)
+            S298  193.803;   // J/(mol.K)
+            Cp298 186.185;   // J/(mol.K) at 298.15 K (Maier-Kelley a+bT+c/T^2)
+            source "Robie & Hemingway 1995, USGS Bulletin 2131 (public domain; Literature/report.pdf) -- via CHNOSZ OBIGT (open compilation)";
+        }
+    }
+}

@@ -1497,6 +1497,9 @@
   "Lapple": [
    "src/unitOperations/separation/cycloneModel/Lapple.H"
   ],
+  "Last": [
+   "src/unitOperations/membrane/osmotic/Package.H"
+  ],
   "Law": [
    "src/thermo/RecordLaws.H"
   ],
@@ -2038,6 +2041,9 @@
   ],
   "PackingRegistry": [
    "src/unitOperations/distillation/PackingRecord.H"
+  ],
+  "PairComplexes": [
+   "src/thermo/electrolyte/AqueousActivity.H"
   ],
   "PairLookup": [
    "src/propertyOps/CatalogueLookup.H"
@@ -2690,6 +2696,9 @@
   "Session": [
    "src/io/RestartTears.H"
   ],
+  "SetConstant": [
+   "src/thermo/electrolyte/SpeciationSolver.H"
+  ],
   "Seulex": [
    "src/solver/ODE/Seulex.H"
   ],
@@ -3237,6 +3246,9 @@
   ],
   "VesselSize": [
    "src/postProcessing/sizing/VesselSize.H"
+  ],
+  "VirialCarried": [
+   "src/thermo/electrolyte/SpeciationSolver.H"
   ],
   "VleConsistency": [
    "src/propertyOps/VleConsistency.H"

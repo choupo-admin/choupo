@@ -156,6 +156,12 @@ public:
     // set actually in play, not a black box.
     void announceParameters(const IonState& st, std::ostream& os) const override;
 
+    //  The complexes the (cation, anion) pair record declares its virial
+    //  coefficients were fitted WITH (record key `complexes`); see
+    //  AqueousActivity::pairComplexes.
+    PairComplexes pairComplexes(const std::string& cation,
+                                const std::string& anion) const override;
+
     // TIER-1 self-test (the skeptic's gate): for EVERY binary in the Pitzer
     // pairs catalogue, assert this multi-ion model's single-salt-solution mean
     // ln gamma_pm AND osmotic coefficient phi reproduce PitzerSingleSalt's

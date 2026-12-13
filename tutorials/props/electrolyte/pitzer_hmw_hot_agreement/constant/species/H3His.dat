@@ -1,0 +1,21 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  species/H3His.dat -- ONE model species, ONE typed file: the most protonated form of L-histidine.
+  Made by bin/curate/species_c373.py from data/curation/batches/species_c373/*.tsv, which holds every
+  reading (source, table, page, whether read from a page image).  Standard state: ideal solution at
+  1 mol/kg, 298.15 K, H+ = 0.
+  The formation values are the PRINTED numbers of the source; the table, page and row are in the
+  source line below and in formation.tsv.
+\*-----------------------------------------------------------------------------*/
+recordType modelSpecies;
+schemaVersion 1;
+
+name    H3His;
+formula     "C6H11N3O2+2";
+charge  +2;
+MW { value 157.173; unit g/mol;}
+aqueousThermo
+{
+source "hfAq [kJ/mol] -484.93: printed dfH(aq) His2+ -115.90 kcal/mol x 4.184 -- Amend & Helgeson, Calculation of the standard molal thermodynamic properties of aqueous biomolecules at elevated temperatures and pressures. Part 1. L-alpha-Amino acids, J. Chem. Soc., Faraday Trans. 93 (1997) 1927-1941, Table 1, p. 1929, row His2+, Amend & Helgeson state this value as calculated from the crystal's formation enthalpy and heat of solution (neutral) or from the neutral and the printed ionisation enthalpy (charged), Table 1 footnotes d-s ## sAq [J/mol/K] 315.06: printed S His2+ 75.30 cal/mol/K x 4.184 -- Amend & Helgeson, Calculation of the standard molal thermodynamic properties of aqueous biomolecules at elevated temperatures and pressures. Part 1. L-alpha-Amino acids, J. Chem. Soc., Faraday Trans. 93 (1997) 1927-1941, Table 1, p. 1929, row His2+, calculated by the authors from the printed DfG and DfH with the elements' entropies (Table 1 footnote c), H+ = 0";
+hfAq { value -484930; unit J/mol;}
+sAq  { value 315.06; unit J/mol/K;}
+}

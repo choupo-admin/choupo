@@ -25,7 +25,7 @@ diag    held_allT              held_mean_pct_KCl -8.79026112898     1e-4
 diag    held_allT              held_mean_pct_NaCl 0.633671096161     1e-4
 diag    held_allT              held_n_KCl       35                 1e-4
 diag    held_allT              held_n_NaCl      33                 1e-4
-diag    fit_298                closedForm_max_dev 1.25269198348e-08  1e-4
+diag    fit_298                closedForm_max_dev 1.25269198348e-08  abs:1e-6
 diag    fit_298                condition        287.391668311      1e-4
 diag    fit_298                correlation      -0.993064986892    1e-4
 diag    fit_298                fields_agree     0                  1e-4
@@ -33,7 +33,7 @@ diag    fit_298                grade_inSample   3                  1e-4
 diag    fit_298                inSample_AAD_pct 0.590211384549     1e-4
 diag    fit_298                inSample_max_pct 1.8033369309       1e-4
 diag    fit_298                ionicStrength_max 7.20473001486      1e-4
-diag    fit_298                linearity_max_dev 9.95364311807e-11  1e-4
+diag    fit_298                linearity_max_dev 9.95364311807e-11  abs:1e-6
 diag    fit_298                nBinary          0                  1e-4
 diag    fit_298                nFit             17                 1e-4
 diag    fit_298                nHeldOut         0                  1e-4

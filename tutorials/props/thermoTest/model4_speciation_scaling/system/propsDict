@@ -11,9 +11,12 @@
 
   The SAME system {NaCl, CaSO4, water} in its THIRD role: a MULTI-ION broth.
   Here we no longer think of "NaCl" or "CaSO4" -- the aqueous speciation engine
-  reasons in the shared ions Na+, Cl-, Ca2+, SO4-2 (plus the neutral ion pair
-  CaSO4aq), and reports SATURATION INDICES  SI = log10(IAP/Ksp)  for every solid
-  the ions can form: gypsum (CaSO4.2H2O) and halite (NaCl).
+  reasons in the shared ions Na+, Cl-, Ca2+, SO4-2, and reports SATURATION
+  INDICES  SI = log10(IAP/Ksp)  for every solid the ions can form: gypsum
+  (CaSO4.2H2O) and halite (NaCl).  There is NO CaSO4aq ion pair on this model:
+  the Pitzer Ca-SO4 coefficients were fitted on complete dissociation and hold
+  the association inside beta2, so the pair record declares `complexes ( );`
+  and the network activates none (Theory Guide, sec:pitzer-set-complexes).
 
   Na+ comes from NaCl, Cl- from NaCl, Ca2+/SO4-2 from CaSO4 -- but once dissolved
   there are no salt boundaries, only ions.  This is why a "salt" cannot carry its
@@ -24,12 +27,25 @@
   `activityModel` is declared explicitly (no silent default) -- with Davies the
   saturation indices at this I are quantitatively meaningless.
 
-  The brine is NaCl-dominated (3 mol/kg, near seawater) with CaSO4 (0.10 mol/kg)
-  right at gypsum saturation (SI ~ 0).  Charge balances exactly (Na + 2 Ca =
-  Cl + 2 SO4), so pH is pinned at 7.  The scan concentrates the brine
-  (evaporation; r = fraction of water removed): gypsum scales first, at r ~ 0.035
-  (it starts saturated), halite only near r ~ 0.50.  Note m_CaSO4aq ~ 0.005: the
-  neutral ion pair is a real fraction of the calcium -- "dissociation" is partial.
+  The brine is NaCl-dominated (3 mol/kg) with CaSO4 at 0.055 mol/kg, which is
+  just BELOW gypsum saturation: SI_gypsum = -0.03 (gypsum dissolves to about
+  0.057 mol/kg in 3 mol/kg NaCl at 25 C on this set).  Charge balances exactly
+  (Na + 2 Ca = Cl + 2 SO4), so pH is pinned at 7.  The scan concentrates the
+  brine (evaporation; r = fraction of water removed) and the solids appear in
+  order: gypsum at r = 0.036, anhydrite at 0.24, glauberite at 0.42, halite
+  only at r = 0.50.  (Until C697 this case carried 0.10 mol/kg of CaSO4 and
+  activated the ion-pairing database's CaSO4aq beside the Pitzer
+  coefficients, which counted the association twice and printed SI_gypsum =
+  -0.02 for a brine that is in fact 0.39 above saturation; the brine was
+  lowered to 0.055 mol/kg so that the case still starts at saturation and
+  the scan still shows the crossing.)
+
+  WHICH GYPSUM CONSTANT.  A solubility constant belongs to the parameter set
+  it was fitted with.  The run prints ONE row, `SI_gypsum`, and on this model
+  it is on log K = -4.6006, the constant fitted with these Ca-SO4 Pitzer
+  coefficients (Appelo 2015, Table 2; the Ca-SO4 pair record names the phase
+  in `solidPhases`), not on the -4.55 of the ion-pairing database, which is
+  what a Davies run of the same brine would use.  The run says which.
 \*---------------------------------------------------------------------------*/
 
 operations
@@ -38,9 +54,8 @@ operations
     {
         name        brine;
         type        speciate;            // MANDATORY at I ~ 3 mol/kg -- Davies is invalid above ~0.5 m
-        analyticalTotals      { Na 3.0 mol/kg; Cl 3.0 mol/kg; Ca 0.10 mol/kg; SO4 0.10 mol/kg; }
+        analyticalTotals      { Na 3.0 mol/kg; Cl 3.0 mol/kg; Ca 0.055 mol/kg; SO4 0.055 mol/kg; }
         pH          7.0;                    // charge already balances -> neutral
-        diagSpecies ( CaSO4aq );            // the neutral ion pair (partial "dissociation")
         output      { file speciation_brine.csv; }
     }
 
@@ -48,7 +63,7 @@ operations
     {
         name        concentrate;
         type        scalingScan;            // MANDATORY at high I (Davies dies above ~0.5 m)
-        analyticalTotals      { Na 3.0 mol/kg; Cl 3.0 mol/kg; Ca 0.10 mol/kg; SO4 0.10 mol/kg; }
+        analyticalTotals      { Na 3.0 mol/kg; Cl 3.0 mol/kg; Ca 0.055 mol/kg; SO4 0.055 mol/kg; }
         pH          7.0;
         recovery    { from 0; to 0.8; n 16; }
         output      { file scaling_scan.csv; }

@@ -1,4 +1,4 @@
-// [imported] origin "data/standards/parameters/Pitzer/pairs/Na-SO4.dat" (Choupo-2607 release) -- owned + sha256-verified by constant/propertyManifest
+// [imported] origin "data/standards/parameters/Pitzer/pairs/Na-SO4.dat" (Choupo-2608 release) -- owned + sha256-verified by constant/propertyManifest
 /*--------------------------------*- Choupo -*--------------------------------*\
   Pitzer binary ion-interaction parameters --- Na(+) / SO4(2-) in aqueous
   solution.
@@ -16,6 +16,12 @@ schemaVersion 1;
 model pitzer;
 
 pair { cation Na; anion SO4; }
+
+//  The complexes these coefficients were fitted WITH: none.  The fit assumes
+//  complete dissociation of this pair, so its association is inside the
+//  coefficients and the speciation network activates no ion pair of these two
+//  ions on this parameter set (Theory Guide, sec:pitzer-set-complexes).
+complexes ( );
 
 parameters
 {
