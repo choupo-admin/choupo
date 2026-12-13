@@ -78,6 +78,26 @@ export const GLASS_ADSORBER_STEPS: readonly LessonStep[] = [
       + "that.  Drawn for the eye: the colour of the adsorbent, the arrangement of the particles, the float of the "
       + "rotameter, the room.",
   },
+  {
+    n: 5,
+    title: "Time: the cursor and the clock",
+    body: "The engine integrated the bed in time and the picture replays its instants.  The cursor runs from the "
+      + "start of the run to its end; Play moves it at the rate printed beside the button (model seconds per "
+      + "second of your time), Pause holds it, and the slider puts it anywhere.  Between two engine instants the "
+      + "instruments show the straight line between the two, never a number the engine did not compute.  The "
+      + "analyser and the chart recorder follow the cursor: the curve is drawn up to it.  With reduced motion "
+      + "requested the picture holds still at the cursor and Play is off; the slider still works.",
+  },
+  {
+    n: 6,
+    title: "Two beds on one clock",
+    body: "Choose two packings and answer first: which bed breaks through first, and which costs more pressure?  "
+      + "Then run both.  The engine integrates each bed on its own; the page draws the two columns in one scene "
+      + "under one clock, tabulates the numbers of the two beds with the ratio of the second to the first (a "
+      + "division of the page), and draws both curves on one chart.  The default pair is the same 13X in beads of "
+      + "4 mm and of 1 mm: the particle alone.  The other pair is the 13X against the activated carbon at the "
+      + "same size: the material alone.",
+  },
 ];
 
 export const GLASS_ADSORBER_LIMITS: readonly LessonLimit[] = [
@@ -100,5 +120,35 @@ export const GLASS_ADSORBER_LIMITS: readonly LessonLimit[] = [
     title: "Assumed sample data",
     body: "The isotherm records are teaching data (quality teachingOnly) and the particle numbers are the "
       + "case's declared values.  Measure them on the real sample before using a result for design.",
+  },
+];
+
+// ---- the problems: open, the worked solution apart from the statement -----------
+
+export interface GlassProblem { n: number; title: string; statement: string }
+
+/** Statements carry case inputs only; the solutions are computed from the engine's runs
+ *  (glassBedProblems.ts).  No multiple choice. */
+export const GLASS_ADSORBER_PROBLEMS: readonly GlassProblem[] = [
+  {
+    n: 1, title: "Which bed breaks through first?",
+    statement: "Two beds of the same 13X, 0.50 m long, take the same feed of 15 % CO2 in nitrogen at 0.05 m/s.  "
+      + "They differ in the particle alone: beads of 4 mm and beads of 1 mm.  Before you run anything, say which "
+      + "bed breaks through first and which costs more pressure.  Then read, in the comparison, the breakthrough "
+      + "time and the pressure drop of each, the two ratios, and the stoichiometric time of each, and say whether "
+      + "your prediction held and what the stoichiometric times tell you about the capacity of the two beds.",
+  },
+  {
+    n: 2, title: "Capacity used and the unused bed",
+    statement: "From the breakthrough time t_5 and the stoichiometric time t_st of the 4 mm bed and of the 1 mm bed "
+      + "of Problem 1, calculate for each the capacity used at breakthrough and the length of unused bed of the "
+      + "0.50 m, and by how many millimetres the finer particle shortens the unused length.",
+  },
+  {
+    n: 3, title: "Why the powder is not used in a bed",
+    statement: "A powder of 0.2 mm gives the narrowest front of the packings of the page.  From its run, calculate "
+      + "its capacity used at breakthrough and its unused length, read its pressure drop over the 0.50 m, divide it "
+      + "by the length, and express it as a fraction of the outlet pressure.  Compare it with the 4 mm bed and "
+      + "say what the gain in unused length costs.",
   },
 ];

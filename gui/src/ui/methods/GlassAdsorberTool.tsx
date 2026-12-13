@@ -18,28 +18,38 @@
   The page runs batch/adsorber/batch31_glass_bed_packings LIVE with the chosen
   packing written as dictionary overrides (case/glassBed.ts), draws the bed in
   3D (glassBed3d/GlassBed3D) and prints the engine's readings with their
-  origin.  The time cursor and the comparison of two beds are slice A3.
+  origin.  Slice A3: the time cursor (play at a declared rate, reduced motion a
+  still), the comparison of two beds on ONE clock (two engine runs, a table
+  with the ratio column, both curves on one chart), the question asked before
+  the run, and three open problems with the worked solution apart.
 \*---------------------------------------------------------------------------*/
 
-import { useMemo, useState } from "react";
-import { Group, Loader, Select, Stack, Table, Text } from "@mantine/core";
+import { useEffect, useMemo, useState } from "react";
+import { Box, Button, Group, Loader, Radio, Select, Stack, Table, Text, Title } from "@mantine/core";
+import { useReducedMotion } from "@mantine/hooks";
 
-import { useMethodRun } from "../../case/methodRun.js";
+import { useMethodRun, useMethodRunSweep } from "../../case/methodRun.js";
 import type { RunResult } from "../../adapters/SolverAdapter.js";
 import {
-  GLASS_BED_WITNESS, PACKINGS, packingById, packingOverrides, readGlassBed,
+  GLASS_BED_WITNESS, PACKINGS, compareBeds, fmtMillimetres, fmtPa, fmtPercent, fmtSeconds, packingById,
+  packingOverrides, predictionAnswer, readGlassBed, runEnd_s,
   type GlassBedRun, type PackingId,
 } from "../../case/glassBed.js";
 import { FEED_U_M_S, feedFlow_Lmin } from "./glassBed3d/sceneParams.js";
-import GlassBed3D from "./glassBed3d/GlassBed3D.js";
+import GlassBed3D, { PairBed3D } from "./glassBed3d/GlassBed3D.js";
+import { CompareChart, TimeBar, useClock } from "./glassBedTime.js";
+import { glassProblemSolutions } from "./glassBedProblems.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { OriginMark } from "./origin.js";
 import type { EngineRun } from "./originKinds.js";
-import { GLASS_ADSORBER_LIMITS, GLASS_ADSORBER_OPENING, GLASS_ADSORBER_STEPS } from "./glassAdsorberLesson.js";
+import {
+  GLASS_ADSORBER_LIMITS, GLASS_ADSORBER_OPENING, GLASS_ADSORBER_PROBLEMS, GLASS_ADSORBER_STEPS,
+} from "./glassAdsorberLesson.js";
 
 export const GLASS_ADSORBER_THEORY_LABEL = "sec:packing-of-a-fixed-bed";
 
 const f = (v: number, d: number): string => (Number.isFinite(v) ? v.toFixed(d) : "—");
+const CARD: React.CSSProperties = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 6 };
 
 function liveRun(busy: boolean, key: string): EngineRun {
   return { mode: "live", case: GLASS_BED_WITNESS, busy, runKey: key };
@@ -55,18 +65,18 @@ export function GlassBedReadings({ run, busy }: { run: GlassBedRun; busy: boolea
     <Stack gap={6} data-testid="glass-readings">
       <Group gap={8}><Text size="sm" fw={600}>From the engine</Text><OriginMark of={["engine"]} run={liveRun(busy, `eng:${p.id}`)} /></Group>
       <Table withTableBorder={false} verticalSpacing={2} fz="sm"><Table.Tbody>
-        {row("Breakthrough time (5 % of the feed)", `${f(r.tBreakthrough_s, 0)} s`)}
-        {row("Stoichiometric time", `${f(r.tStoichiometric_s, 0)} s`)}
-        {row("Pressure drop, first cell centre to outlet", `${f(r.pressureDrop_Pa, 1)} Pa`)}
+        {row("Breakthrough time (5 % of the feed)", fmtSeconds(r.tBreakthrough_s))}
+        {row("Stoichiometric time", fmtSeconds(r.tStoichiometric_s))}
+        {row("Pressure drop, first cell centre to outlet", fmtPa(r.pressureDrop_Pa))}
         {row("Pressure at the inlet cell", `${f(r.pInletCell_Pa / 1000, 3)} kPa`)}
         {row("Pressure at the outlet", `${f(r.pOut_Pa / 1000, 3)} kPa`)}
       </Table.Tbody></Table>
       <Group gap={8}><Text size="sm" fw={600}>From the page, on those two times</Text>
         <OriginMark of={["page"]} arithmetic="t_5 / t_st, L (1 - t_5 / t_st), and u x area for the feed" /></Group>
       <Table withTableBorder={false} verticalSpacing={2} fz="sm"><Table.Tbody>
-        {row("Capacity used at breakthrough", `${f(100 * r.capacityUsed, 1)} %`)}
+        {row("Capacity used at breakthrough", fmtPercent(r.capacityUsed))}
         {row("Feed flow, u x area (case inputs)", `${f(feedFlow_Lmin(FEED_U_M_S), 2)} L/min`)}
-        {row("Length of unused bed", `${f(1000 * r.lub_m, 0)} mm`)}
+        {row("Length of unused bed", fmtMillimetres(r.lub_m))}
       </Table.Tbody></Table>
       <Group gap={8}><Text size="sm" fw={600}>Assumed, as the case declares</Text>
         <OriginMark of={["assumption"]} assumed={`${p.label}: assumed sample data; isotherm quality ${r.isothermQuality}`} /></Group>
@@ -79,19 +89,197 @@ export function GlassBedReadings({ run, busy }: { run: GlassBedRun; busy: boolea
   );
 }
 
-export function glassAdsorberBlocks(view: React.ReactNode, readings: React.ReactNode): LessonBlock[] {
+export function glassAdsorberBlocks(view: React.ReactNode, readings: React.ReactNode,
+  compare?: React.ReactNode, problems?: React.ReactNode): LessonBlock[] {
   const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
   const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
     ({ id, title: GLASS_ADSORBER_STEPS.find((s) => s.n === n)!.title, pieces: [{ kind: "step", n }, ...after] });
-  return [
+  const out = [
     section("shows", 1, bench(view)),
     section("instruments", 2, bench(readings)),
     section("unused-bed", 3),
     section("engine-or-drawn", 4),
+    section("time", 5),
+    section("two-beds", 6, ...(compare ? [bench(compare)] : [])),
   ];
+  if (problems) out.push({ id: "problems", title: "Problems", pieces: [bench(problems)] });
+  return out;
 }
 
-export function GlassAdsorberTool({ result, initial = "beads13X_4mm" }: { result?: RunResult | null; initial?: PackingId } = {}): JSX.Element {
+const labelOf = (id: PackingId): string => packingById(id).label;
+const SECOND_PAIR: [PackingId, PackingId] = ["beads13X_2mm", "granulesCarbon_2mm"];
+
+/** The comparison table: every cell from compareBeds (one home); the ratio column is the page's division. */
+export function GlassBedCompareTable({ a, b, busy }: { a: GlassBedRun; b: GlassBedRun; busy: boolean }): JSX.Element {
+  const rows = compareBeds(a, b);
+  return (
+    <Stack gap={4} data-testid="compare-table">
+      <Group gap={8}>
+        <Text size="sm" fw={600}>The two beds</Text>
+        <OriginMark of={["engine"]} run={liveRun(busy, `cmp:${a.packing.id}:${b.packing.id}`)} />
+        <OriginMark of={["page"]} arithmetic="t_5 / t_st, L (1 - t_5 / t_st), and the ratio of the second bed's number to the first's" />
+      </Group>
+      <Table withTableBorder={false} verticalSpacing={2} fz="sm"><Table.Thead><Table.Tr>
+        <Table.Th>quantity</Table.Th><Table.Th>{a.packing.label}</Table.Th><Table.Th>{b.packing.label}</Table.Th><Table.Th>ratio B / A</Table.Th>
+      </Table.Tr></Table.Thead><Table.Tbody>
+        {rows.map((r) => (
+          <Table.Tr key={r.id} data-row={r.id} data-origin={r.origin}>
+            <Table.Td>{r.quantity}</Table.Td><Table.Td>{r.shown.a}</Table.Td><Table.Td>{r.shown.b}</Table.Td>
+            <Table.Td>{r.ratio.toFixed(3)}</Table.Td>
+          </Table.Tr>
+        ))}
+      </Table.Tbody></Table>
+    </Stack>
+  );
+}
+
+type Guess = { first: "a" | "b" | "same" | null; pressure: "a" | "b" | "same" | null };
+
+/** The prediction and the engine's answer, side by side. */
+export function PredictionVerdict({ a, b, guess }: { a: GlassBedRun; b: GlassBedRun; guess: Guess }): JSX.Element {
+  const ans = predictionAnswer(a, b);
+  const name = (w: "a" | "b" | "same"): string => (w === "same" ? "the same" : w === "a" ? a.packing.label : b.packing.label);
+  const verdict = (g: "a" | "b" | "same" | null, right: "a" | "b" | "same"): string =>
+    g === null ? "not answered" : g === right ? "your answer held" : "your answer did not hold";
+  return (
+    <Stack gap={2} data-testid="prediction-verdict">
+      <Group gap={8}>
+        <Text size="sm" fw={600}>Your prediction against the engine</Text>
+        <OriginMark of={["engine", "page"]} arithmetic="the two breakthrough times and the two pressure drops, compared" />
+      </Group>
+      <Text size="sm">Breaks through first: {name(ans.firstToBreak)} ({verdict(guess.first, ans.firstToBreak)}).</Text>
+      <Text size="sm">Costs more pressure: {name(ans.morePressure)} ({verdict(guess.pressure, ans.morePressure)}).</Text>
+    </Stack>
+  );
+}
+
+/** The comparison of two packings: question, run, one scene with one clock, the table and the chart. */
+export function GlassBedCompare({ clock, reduced, injected, onEnd }: {
+  clock: ReturnType<typeof useClock>; reduced: boolean;
+  injected?: readonly (RunResult | null)[]; onEnd: (end: number) => void;
+}): JSX.Element {
+  const [ids, setIds] = useState<[PackingId, PackingId]>(["beads13X_4mm", "beads13X_1mm"]);
+  const [ran, setRan] = useState(injected !== undefined);
+  const [guess, setGuess] = useState<Guess>({ first: null, pressure: null });
+  const sets = useMemo(() => ids.map((i) => packingOverrides(i)), [ids]);
+  const sweep = useMethodRunSweep(ran && injected === undefined ? GLASS_BED_WITNESS : null, sets, ids.join("|"), "choupoBatch");
+  const results = injected ?? sweep.results;
+  const busy = injected === undefined && sweep.busy;
+  const runs = useMemo<[GlassBedRun, GlassBedRun] | null>(() => {
+    try {
+      if (!results[0] || !results[1]) return null;
+      return [readGlassBed(results[0], ids[0]), readGlassBed(results[1], ids[1])];
+    } catch { return null; }
+  }, [results, ids]);
+  const err = sweep.errs.find((e) => e) ?? null;
+  const end = runs ? Math.max(runEnd_s(runs[0]), runEnd_s(runs[1])) : 0;
+  useEffect(() => { onEnd(end); }, [end, onEnd]);
+  const options = PACKINGS.map((p) => ({ value: p.id, label: p.label }));
+  const choose = (i: 0 | 1, v: string | null) => {
+    if (!v) return;
+    const next: [PackingId, PackingId] = [ids[0], ids[1]]; next[i] = v as PackingId; setIds(next);
+  };
+  return (
+    <Stack gap="sm" data-testid="compare">
+      <Group gap="sm" align="flex-end" wrap="wrap">
+        <Select size="xs" label="Bed A" value={ids[0]} data={options} allowDeselect={false} onChange={(v) => choose(0, v)} />
+        <Select size="xs" label="Bed B" value={ids[1]} data={options} allowDeselect={false} onChange={(v) => choose(1, v)} />
+        <Button size="xs" variant="default" onClick={() => setIds(["beads13X_4mm", "beads13X_1mm"])}>The particle alone: 4 mm against 1 mm</Button>
+        <Button size="xs" variant="default" onClick={() => setIds(SECOND_PAIR)}>The material alone: 13X against carbon</Button>
+      </Group>
+      <Box p="xs" style={CARD} data-testid="predict-first">
+        <Text size="sm" fw={600}>Predict first: which bed breaks through first, and which costs more pressure?</Text>
+        <Group gap="xl" mt={4} align="flex-start" wrap="wrap">
+          <Radio.Group label="Breaks through first" value={guess.first ?? ""} onChange={(v) => setGuess({ ...guess, first: v as "a" | "b" | "same" })}>
+            <Stack gap={2} mt={4}>
+              <Radio size="xs" value="a" label={labelOf(ids[0])} />
+              <Radio size="xs" value="b" label={labelOf(ids[1])} />
+              <Radio size="xs" value="same" label="at the same time" />
+            </Stack>
+          </Radio.Group>
+          <Radio.Group label="Costs more pressure" value={guess.pressure ?? ""} onChange={(v) => setGuess({ ...guess, pressure: v as "a" | "b" | "same" })}>
+            <Stack gap={2} mt={4}>
+              <Radio size="xs" value="a" label={labelOf(ids[0])} />
+              <Radio size="xs" value="b" label={labelOf(ids[1])} />
+              <Radio size="xs" value="same" label="the same" />
+            </Stack>
+          </Radio.Group>
+        </Group>
+        <Group mt="xs" gap="sm">
+          <Button size="xs" onClick={() => setRan(true)} disabled={ran && injected === undefined && busy}>
+            {ran ? "Run both beds again" : "Run both beds"}
+          </Button>
+          {busy && <Group gap="xs"><Loader size="xs" /><Text size="xs">The engine is integrating the beds.</Text></Group>}
+        </Group>
+      </Box>
+      {err && <Text size="sm" c="red">The comparison did not run: {err}</Text>}
+      {runs && (
+        <>
+          <PairBed3D a={runs[0]} b={runs[1]} cursor_s={clock.cursor} height={520} />
+          <TimeBar clock={clock} end={end} reducedMotion={reduced} />
+          <PredictionVerdict a={runs[0]} b={runs[1]} guess={guess} />
+          <GlassBedCompareTable a={runs[0]} b={runs[1]} busy={busy} />
+          <CompareChart a={runs[0]} b={runs[1]} labelA={`A: ${runs[0].packing.label}`} labelB={`B: ${runs[1].packing.label}`} cursor={clock.cursor} />
+          <Group gap={8}>
+            <Text size="xs" c="dimmed">Two engine runs of {GLASS_BED_WITNESS.replace("batch/adsorber/", "")}, one clock.</Text>
+            <OriginMark of={["engine", "page"]} run={liveRun(busy, `pair:${ids.join("|")}`)} />
+          </Group>
+        </>
+      )}
+    </Stack>
+  );
+}
+
+/** The three open problems, the worked solution apart, from the runs of 4 mm, 1 mm and the powder. */
+export function GlassProblems({ injected }: { injected?: readonly RunResult[] }): JSX.Element {
+  const [open, setOpen] = useState(injected !== undefined);
+  const ids: PackingId[] = ["beads13X_4mm", "beads13X_1mm", "powder13X"];
+  const sets = useMemo(() => ids.map((i) => packingOverrides(i)), []);   // eslint-disable-line react-hooks/exhaustive-deps
+  const sweep = useMethodRunSweep(open && injected === undefined ? GLASS_BED_WITNESS : null, sets, "problems", "choupoBatch");
+  const results = injected ?? sweep.results;
+  const sol = useMemo(() => {
+    try {
+      if (results.length < 3 || results.some((r) => !r)) return null;
+      return glassProblemSolutions({
+        b4: readGlassBed(results[0]!, ids[0]!), b1: readGlassBed(results[1]!, ids[1]!), powder: readGlassBed(results[2]!, ids[2]!),
+      });
+    } catch { return null; }
+  }, [results]);   // eslint-disable-line react-hooks/exhaustive-deps
+  return (
+    <Stack gap="sm" data-problems="">
+      <OriginMark of={["page", "assumption"]}
+        assumed="the packings of the problems, as the case declares them (assumed sample data)"
+        arithmetic="divisions and products of the engine's times and pressures, evaluated on each statement"
+        note="the solutions are the page's arithmetic on the engine's runs of the three packings" />
+      {GLASS_ADSORBER_PROBLEMS.map((p) => (
+        <Box key={p.n} p="xs" style={CARD} data-problem={p.n}>
+          <Title order={5}>Problem {p.n}. {p.title}</Title>
+          <Text size="sm" mt={4} data-problem-statement="">{p.statement}</Text>
+          <details data-problem-solution="" style={{ marginTop: 6 }}>
+            <summary style={{ cursor: "pointer", fontSize: "var(--mantine-font-size-sm)" }} onClick={() => setOpen(true)}>Worked solution</summary>
+            <Stack gap={2} mt={4}>
+              {sol
+                ? <>
+                    {sol[p.n]!.lines.map((l) => <Text key={l} size="sm">{l}</Text>)}
+                    <Text size="sm" c="dimmed">Frequent error. {sol[p.n]!.error}</Text>
+                  </>
+                : <Text size="sm" c="dimmed">{open
+                    ? "The engine is integrating the three beds of the problems."
+                    : "Opening this runs the three beds in the engine; the solution is written from their numbers."}</Text>}
+            </Stack>
+          </details>
+        </Box>
+      ))}
+    </Stack>
+  );
+}
+
+export function GlassAdsorberTool({ result, initial = "beads13X_4mm", pair, problemRuns }: {
+  result?: RunResult | null; initial?: PackingId;
+  /** injected runs of the comparison (a test or a recorded picture); omitted = the live engine */
+  pair?: readonly (RunResult | null)[];
+  problemRuns?: readonly RunResult[];
+} = {}): JSX.Element {
   const [which, setWhich] = useState<PackingId>(initial);
   const overrides = useMemo(() => packingOverrides(which), [which]);
   const run = useMethodRun(result === undefined ? GLASS_BED_WITNESS : null, overrides, which, "choupoBatch");
@@ -102,6 +290,10 @@ export function GlassAdsorberTool({ result, initial = "beads13X_4mm" }: { result
     try { return { run: readGlassBed(res, which), err: null }; }
     catch (e) { return { run: null, err: e instanceof Error ? e.message : String(e) }; }
   }, [res, which]);
+  const reduced = useReducedMotion();
+  const [pairEnd, setPairEnd] = useState(0);
+  const end = Math.max(model.run ? runEnd_s(model.run) : 0, pairEnd);
+  const clock = useClock(end, !!reduced);
 
   const view = (
     <Stack gap="xs">
@@ -109,7 +301,10 @@ export function GlassAdsorberTool({ result, initial = "beads13X_4mm" }: { result
         data={PACKINGS.map((p) => ({ value: p.id, label: p.label }))}
         onChange={(v) => { if (v) setWhich(v as PackingId); }} />
       {model.run
-        ? <GlassBed3D run={model.run} height={560} />
+        ? <>
+            <GlassBed3D run={model.run} height={560} cursor_s={clock.cursor} />
+            <TimeBar clock={clock} end={end} reducedMotion={!!reduced} />
+          </>
         : model.err || run.err || result === null
           ? <Text size="sm" c="red">The bed did not run{model.err ?? run.err ? `: ${model.err ?? run.err}` : "."}</Text>
           : <Group gap="xs"><Loader size="sm" /><Text size="sm">The engine is integrating the bed in time.</Text></Group>}
@@ -127,8 +322,8 @@ export function GlassAdsorberTool({ result, initial = "beads13X_4mm" }: { result
     openingNumber: (
       <Group gap={8} wrap="wrap" align="center" data-opening-number="">
         <Text size="sm">
-          {packingById(which).label}: breakthrough at {model.run ? f(model.run.readout.tBreakthrough_s, 0) : "—"} s,
-          pressure drop {model.run ? f(model.run.readout.pressureDrop_Pa, 1) : "—"} Pa over 0.50 m.
+          {packingById(which).label}: breakthrough at {model.run ? fmtSeconds(model.run.readout.tBreakthrough_s) : "—"},
+          pressure drop {model.run ? fmtPa(model.run.readout.pressureDrop_Pa) : "—"} over 0.50 m.
         </Text>
         <OriginMark of={["engine"]} run={liveRun(busy, `open:${which}`)} />
       </Group>
@@ -136,7 +331,9 @@ export function GlassAdsorberTool({ result, initial = "beads13X_4mm" }: { result
     steps: GLASS_ADSORBER_STEPS,
     quiz: [],
     limits: GLASS_ADSORBER_LIMITS,
-    blocks: glassAdsorberBlocks(view, model.run ? <GlassBedReadings run={model.run} busy={busy} /> : null),
+    blocks: glassAdsorberBlocks(view, model.run ? <GlassBedReadings run={model.run} busy={busy} /> : null,
+      <GlassBedCompare clock={clock} reduced={!!reduced} injected={pair} onEnd={setPairEnd} />,
+      <GlassProblems injected={problemRuns} />),
   };
   //  no wrapper: the lesson document is its own scroll container (lessonDocumentScroll.test.ts)
   return <LessonDocument tool="glass-adsorber" doc={doc} />;
