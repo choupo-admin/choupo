@@ -388,6 +388,24 @@ def series_problems(txt):
     if not is_mixing and declared and not isinstance(block, dict):
         probs.append(("S-decl", "`tCorrelationForm temperatureSeries;` declared"
                       " without a temperatureSeries { } block"))
+    if is_mixing:
+        # mixing-record rules (C696 S2a-2D): the terms are a LIST under the key, and
+        # the span has one home -- the top-level `validity { Tmin; Tmax; }` may not
+        # contradict provenance.validity.temperature.
+        if not isinstance(block, list):
+            probs.append(("S-list", "a mixing record lists its terms under"
+                          " `temperatureSeries ( { basis ..; coefficient ..; } ... );`"))
+        _tv = rec.get("validity") if isinstance(rec.get("validity"), dict) else {}
+        _pv = (rec.get("provenance") or {}).get("validity") if isinstance(
+            rec.get("provenance"), dict) else None
+        _pt = _pv.get("temperature") if isinstance(_pv, dict) else None
+        if "Tmin" in _tv and isinstance(_pt, dict) and "min" in _pt:
+            a = (_num(_tv.get("Tmin")), _num(_tv.get("Tmax")))
+            b = (_num(_pt.get("min")), _num(_pt.get("max")))
+            if a != b:
+                probs.append(("S-span2", f"the two declared spans differ (validity"
+                              f" {a[0]:g}-{a[1]:g} K, provenance.validity.temperature"
+                              f" {b[0]:g}-{b[1]:g} K) -- declare it once"))
     prov = rec.get("provenance") if isinstance(rec.get("provenance"), dict) else {}
     # quantities: name -> (25 C value, term list)
     quantities = {}
@@ -512,6 +530,10 @@ def _series_selftest(fx):
         "use deviation;", "", "S-a", count=3)
     sab("hybrid Na-Cl with a flipped deviation sign", "Na-Cl_hybrid.dat",
         "coefficient -777.03;", "coefficient 777.03;", "S-b")
+    sab("mixing span declared twice and different", "theta_Li-Na.dat",
+        "provenance\n{", "validity { Tmin 280 K; Tmax 400 K; }\nprovenance\n{", "S-span2")
+    sab("mixing terms as a dict, not a list", "theta_Li-Na.dat",
+        "temperatureSeries ( { basis T;", "temperatureSeries { { basis T;", "S-list")
     sab("pole 4 K from the span", "K-Cl_hm83.dat", "min 273.15 K;", "min 264 K;", "S-pole")
     sab("missing span", "Na-Cl.dat",
         "validity { temperature { min 273.15 K; max 573.15 K; } }", "", "S-span")

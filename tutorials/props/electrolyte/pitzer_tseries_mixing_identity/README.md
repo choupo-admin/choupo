@@ -14,4 +14,4 @@ are in `system/propsDict`.  At 298.15 K the four printed values are bit-equal to
 a pole within 5 K of the span refuses by record and term.
 
 `bin/runTests --record` pins the printed rows.  Theory Guide:
-`sec:pitzer-temperature-forms` (the mixing-term section arrives with S2a-2D).
+`sec:pitzer-mixing-temperature` (the mixing terms) and `sec:pitzer-temperature-forms`.

@@ -31906,6 +31906,81 @@ announcement moves no number; it does not say how large the error is.
 With all slots zero, $L_\phi$ is still computed --- but from $A_\phi(T)$
 alone, the \emph{calorimetrically uncalibrated} guess.
 
+\subsubsection{Temperature on the Pitzer mixing terms: $\theta$, $\psi$, $\lambda$, $\zeta$}\label{sec:pitzer-mixing-temperature}
+The mixing terms of the multi-ion model, $\theta_{ij}$ (like-sign ion pair),
+$\psi_{ijk}$ (three ions), $\lambda_{nc}$, $\lambda_{na}$ (neutral--ion) and
+$\zeta_{nca}$ (neutral--cation--anion), are one number each in the
+standards records, valid at $T_{\!0}=298.15$~K.  A mixing record may now carry
+the same deviation series as a pair record,
+\eqref{eq:pitzer-series}, under the key \code{temperatureSeries}, written as a
+\emph{list} of terms (the pair record writes the list per quantity because it
+has four quantities; a mixing record has one):
+\begin{verbatim}
+kind theta;  a K;  b Na;  value -0.012;
+temperatureSeries ( { basis T;    coefficient 0.00015; }
+                    { basis invT; coefficient 2.0; } );
+provenance { validity { temperature { min 278.15 K; max 358.15 K; } } }
+\end{verbatim}
+The value at $T$ is $X(T)=X(T_{\!0})+\sum_k c_k[\varphi_k(T)-\varphi_k(T_{\!0})]$:
+the same basis words, the same pole key \code{T0} and the same evaluator
+(\file{PitzerTemperatureSeries.H}) as the pair records, and exactly the
+record's \code{value} at 298.15~K, bit for bit.  A record without the key is
+unchanged and carries no temperature dependence.
+
+\paragraph{What follows $A_\phi(T)$ and what follows the series.}  The mixing
+parameter of an unlike-charge, same-sign pair is $\Phi_{ij}=\theta_{ij}+{}^{E}\theta_{ij}(I)$
+and $\Phi'_{ij}={}^{E}\theta'_{ij}(I)$.  The series moves only
+$\theta_{ij}$.  The electrostatic part ${}^{E}\theta_{ij}(I)$ is computed from
+the charges, the ionic strength and $A_\phi(T)$, so it follows the Debye--H\"uckel
+slope with temperature by itself and must not be put into a record's series
+(it would be counted twice).  $\psi$, $\lambda$ and $\zeta$ have no
+electrostatic part: the series is their whole temperature dependence.
+
+\paragraph{The span.}  A series is a function fitted over a window, so the record
+must declare it, once, in \code{provenance \{ validity \{ temperature \{ min
+\ldots; max \ldots; \} \} \}}, the place the pair records use.  The engine also
+reads the older top-level \code{validity \{ Tmin; Tmax; \}}; if both are
+present and differ, the record is refused, naming the two spans, the record gate
+asks for the provenance spelling in every standards record,
+and a series with no span at all is refused.  A pole word whose pole lies
+inside the span or within 5~K of it is refused by record and term
+(\code{invTminusT0} with $T_0=263$ at a span starting at 264~K).  Used outside
+the span the run prints one \code{[mixing-span]} line per record and says that
+the temperature function is extrapolated; the value is still evaluated as
+written.
+
+\paragraph{Rule R1: no series from per-isotherm values.}  A series is entered
+only from a source that fitted \emph{one} function across temperature
+simultaneously with the binary parameters.  Mixing values fitted isotherm by
+isotherm, each against solubility with its own solubility constants, absorb the
+temperature error of the binaries and of those constants.  Lovera et al.\ 2009
+report $\theta(\mathrm{Li,Na})=0.0552$, $0.0500$, $0.0483$ at 15, 25 and
+50\,\textdegree C and $-0.0418$ at 100\,\textdegree C; a three-term series
+through these four points would be a smooth number with a zero crossing near
+75\,\textdegree C and a wrong enthalpy, and it is not entered.  The entry
+to use for $\theta(\mathrm{Li,Na})$ is the one-function fit of Lassin \&
+Christov 2015, Table~8 (0--150\,\textdegree C), inside its own parameter set
+(it is the record gate's fixture; it is not yet a standards record).
+
+\paragraph{The witness.}  The case
+\code{tutorials/props/electrolyte/pitzer\_tseries\_mixing\_identity} ships four
+case-local records with \emph{illustrative} coefficients (not a fit), one per
+kind, span 278.15--358.15~K, and speciates one brine (Na 1.0, K 0.5, Cl 0.9,
+SO$_4$ 0.3, CO$_2$aq 0.1~mol/kg) at 298.15 and 323.15~K.  At 323.15~K the
+longhand deviations added to the 25\,\textdegree C values are
+$\theta(\mathrm{K,Na})$: $+0.0032310434$ (value $-0.0087689566$);
+$\psi(\mathrm{K,Na,Cl})$: $+0.00063272958$ (value $-0.0011672704$);
+$\lambda(\mathrm{CO_2aq,Na})$: $+0.0075053727$ (value $0.0925053727$);
+$\zeta(\mathrm{CO_2aq,Na,SO_4})$: $+0.00070051750$ (value $-0.0142994825$);
+at 298.15~K the four printed values are exactly the records' \code{value}.  The
+engine's $\ln\gamma$ of every ion moved by the longhand of that one term, to
+$2\times10^{-16}$ against the same brine with the series removed.  The
+pinned activity coefficients move from $0.4555$ (Na), $0.4424$ (K), $0.4332$ (Cl),
+$0.03360$ (SO$_4$), $1.1706$ (CO$_2$aq) at 298.15~K to $0.4415$, $0.4297$,
+$0.4176$, $0.02874$, $1.1863$ at 323.15~K, the move of the whole model
+(the Debye--H\"uckel slope and the pair series included), not of the mixing
+series alone.  The case proves the arithmetic and the wiring, not the physics.
+
 \subsubsection{Pitzer temperature forms: the series, the printed forms and the rule that converts them}\label{sec:pitzer-temperature-forms}
 A Pitzer pair record gives $\beta^{(0)}$, $\beta^{(1)}$, $\beta^{(2)}$ and
 $C^\phi$ at $T_{\!0}=298.15$~K and, optionally, their temperature dependence.
