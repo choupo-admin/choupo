@@ -78,24 +78,54 @@ int Turbine::solve(const DictPtr& dict,
     }
 
     // ---- Hardware --------------------------------------------------------
-    const scalar W_shaft = operDict->lookupScalar("W_shaft", Dims::power);
+    //  EXACTLY ONE of W_shaft | P_out (the pump's grammar): W_shaft -> the
+    //  discharge pressure is the result (outer Newton, legacy); P_out -> the
+    //  shaft work is the result, a LOCAL closed-form inversion (isentropic
+    //  state at (P_out, s_in), h_out = h_in - eta (h_in - h_s)).
+    const std::string who = dict->name().empty() ? type() : dict->name();
+    const bool hasW = operDict->found("W_shaft");
+    const bool hasP = operDict->found("P_out");
+    if ((hasW ? 1 : 0) + (hasP ? 1 : 0) != 1)
+        throw std::runtime_error(
+            "Turbine '" + who + "': specify EXACTLY ONE of 'W_shaft' or "
+            "'P_out' in operation (got "
+            + std::to_string((hasW ? 1 : 0) + (hasP ? 1 : 0)) + ").  "
+            "W_shaft -> the discharge pressure is the result; P_out -> the "
+            "shaft power is the result.  Both are one-shot -- no DesignSpec "
+            "needed.");
     const scalar eta     = operDict->lookupScalar("eta");
     if (eta <= 0.0 || eta > 1.0)
         throw std::runtime_error(
             "Turbine: eta must satisfy 0 < eta <= 1 (got "
             + std::to_string(eta) + ")");
-    if (W_shaft >= 0.0)
-        throw std::runtime_error(
-            "Turbine: W_shaft must be NEGATIVE (work is extracted from the "
-            "gas).  Use a compressor block for compression.  Got "
-            + std::to_string(W_shaft) + " W");
+    scalar P_spec = -1.0;
+    scalar W_shaft = 0.0;
+    if (hasP)
+    {
+        P_spec = operDict->lookupScalar("P_out", Dims::pressure);
+        if (P_spec <= 0.0 || P_spec >= P_in)
+            throw std::runtime_error(
+                "Turbine '" + who + "': P_out must satisfy 0 < P_out < P_in "
+                "(a turbine lowers pressure; use a compressor or pump to "
+                "raise it).  Got P_out = " + std::to_string(P_spec / 1.0e5)
+                + " bar, P_in = " + std::to_string(P_in / 1.0e5) + " bar");
+    }
+    else
+    {
+        W_shaft = operDict->lookupScalar("W_shaft", Dims::power);
+        if (W_shaft >= 0.0)
+            throw std::runtime_error(
+                "Turbine: W_shaft must be NEGATIVE (work is extracted from the "
+                "gas).  Use a compressor block for compression.  Got "
+                + std::to_string(W_shaft) + " W");
+    }
 
     // ---- Inlet thermo state ---------------------------------------------
     const scalar F_mol_s = F * 1000.0;                  // mol/s
     const scalar h_in    = thermo.H_real(T_in, P_in, y, DensityPhase::Vapour);
     const scalar s_in    = thermo.S_real(T_in, P_in, y, DensityPhase::Vapour);
 
-    const scalar w_real_per_mol = W_shaft / F_mol_s;    // J/mol (negative)
+    const scalar w_real_per_mol = hasP ? 0.0 : W_shaft / F_mol_s;  // J/mol (negative)
     // Turbine convention: eta = w_real / w_isen  =>  w_isen = w_real / eta.
     // Both negative; |w_isen| > |w_real|.
     const scalar w_isen_per_mol = w_real_per_mol / eta;
@@ -103,10 +133,11 @@ int Turbine::solve(const DictPtr& dict,
     // ---- Discharge solve (shared core, expansion branch) ----------------
     auto disc = rotating::solveDischarge(thermo, T_in, P_in, y, h_in, s_in,
         w_real_per_mol, w_isen_per_mol,
-        /*expansion=*/true, verbosity);
+        /*expansion=*/true, verbosity, P_spec, eta);
     if (!disc.converged)
         throw std::runtime_error(
             "Turbine: discharge solve did not converge");
+    if (hasP) W_shaft = disc.W_real_per_mol * F_mol_s;   // RESULT (negative)
 
     const scalar P_out      = disc.P_out;
     const scalar T_out      = disc.T_out;

@@ -80,6 +80,7 @@ struct DischargeResult
     bool   pureFluidState = false;
     bool   wet            = false;
     scalar s_out          = 0.0;   // J/(mol K), real discharge (pureFluidState only)
+    scalar W_real_per_mol = 0.0;   // J/mol, RESULT when P_out is the spec
 };
 
 //  ---- THE OUTLET IS PRICED ON THE SURFACE THE ENERGY REPORT USES (C493) -----
@@ -131,6 +132,8 @@ scalar solveT_for_H(const ThermoPackage& thermo, scalar h_target,
 //   w_isen_per_mol:  signed isentropic work per mole [J/mol]
 //   expansion:       true for a turbine (search P_out < P_in)
 //   verbosity:       >= 3 prints the outer Newton trace
+//   P_out_given > 0: the pressure is the spec (turbine `P_out`); the outer
+//                    Newton is skipped and W_real_per_mol is the result.
 //
 // Returns the discharge state; `converged` is false if either the
 // outer P_out Newton or an inner T solve failed.
@@ -140,7 +143,9 @@ DischargeResult solveDischarge(const ThermoPackage& thermo,
                                scalar w_real_per_mol,
                                scalar w_isen_per_mol,
                                bool   expansion,
-                               int    verbosity);
+                               int    verbosity,
+                               scalar P_out_given = -1.0,
+                               scalar eta_given   = 1.0);
 
 } // namespace rotating
 } // namespace Choupo
