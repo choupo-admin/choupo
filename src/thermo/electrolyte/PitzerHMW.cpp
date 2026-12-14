@@ -704,15 +704,17 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
         // LAZY: the slope arrays are filled only when a caller sets this (the future
         // L^E path); the value path of every evaluate() pays nothing for them.
         bool needSlopes = false;
-        static void putSlope(std::vector<double>& v, std::size_t size, std::size_t k, double d)
+        // out of line: keeps the value path's lambdas small enough to inline
+        [[gnu::noinline]] static void putSlope(std::vector<double>& v, std::size_t size, std::size_t k, const MixVal& mv, double T)
         {
+            const double d = mv.dAt(T);
             if (d == 0.0) return;
             if (v.empty()) v.assign(size, 0.0);
             v[k] = d;
         }
         void reset(const std::vector<std::string>& nm, double T_)
         {
-            dtheta.clear(); dpsi.clear(); dlambda.clear(); dzeta.clear();
+            if (needSlopes) { dtheta.clear(); dpsi.clear(); dlambda.clear(); dzeta.clear(); }
             names = nm;  T = T_;  n = nm.size();
             pair.assign(n * n, Pair());        pairSet.assign(n * n, 0);
             theta.assign(n * n, 0.0);          thetaSet.assign(n * n, 0);
@@ -759,7 +761,7 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
         {
             const MixVal mv = readTheta(st.name[i], st.name[j]);
             tab.theta[k] = mv.at(T);
-            if (tab.needSlopes) ParamTable::putSlope(tab.dtheta, nT * nT, k, mv.dAt(T));
+            if (tab.needSlopes) ParamTable::putSlope(tab.dtheta, nT * nT, k, mv, T);
             tab.thetaSet[k] = 1;
         }
         return tab.theta[k];
@@ -771,7 +773,7 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
         {
             const MixVal mv = readPsi(st.name[l1], st.name[l2], st.name[opp]);
             tab.psi[k] = mv.at(T);
-            if (tab.needSlopes) ParamTable::putSlope(tab.dpsi, nT * nT * nT, k, mv.dAt(T));
+            if (tab.needSlopes) ParamTable::putSlope(tab.dpsi, nT * nT * nT, k, mv, T);
             tab.psiSet[k] = 1;
         }
         return tab.psi[k];
@@ -787,7 +789,7 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
         {
             const MixVal mv = readLambda(st.name[nu], st.name[ion]);
             tab.lambda[k] = mv.at(T);
-            if (tab.needSlopes) ParamTable::putSlope(tab.dlambda, nT * nT, k, mv.dAt(T));
+            if (tab.needSlopes) ParamTable::putSlope(tab.dlambda, nT * nT, k, mv, T);
             tab.lambdaSet[k] = 1;
         }
         return tab.lambda[k];
@@ -799,7 +801,7 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
         {
             const MixVal mv = readZeta(st.name[nu], st.name[c], st.name[a]);
             tab.zeta[k] = mv.at(T);
-            if (tab.needSlopes) ParamTable::putSlope(tab.dzeta, nT * nT * nT, k, mv.dAt(T));
+            if (tab.needSlopes) ParamTable::putSlope(tab.dzeta, nT * nT * nT, k, mv, T);
             tab.zetaSet[k] = 1;
         }
         return tab.zeta[k];
