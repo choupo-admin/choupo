@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 137,
+      "chapterCount": 138,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -201,6 +201,12 @@
           "label": "Parameter sets and solubility",
           "why": "Ion pairs, coefficients and solubility constants are one set: gypsum on three states of the records.",
           "href": "/app/?workspace=methods&tool=electrolyte-parameter-sets"
+        },
+        {
+          "tool": "electrolyte-temperature",
+          "label": "Temperature",
+          "why": "Where the temperature dependence comes from: KCl against measurement at 40, 60 and 80 °C, a pair outside its window, and the solid.",
+          "href": "/app/?workspace=methods&tool=electrolyte-temperature"
         },
         {
           "tool": "salt-mixing",
@@ -967,7 +973,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 32,
+      "chapterCount": 33,
       "chapters": [
         {
           "tool": "thermodynamic-system",
@@ -1142,6 +1148,12 @@
           "label": "Parameter sets and solubility",
           "why": "Ion pairs, coefficients and solubility constants are one set: gypsum on three states of the records.",
           "href": "/app/?workspace=methods&tool=electrolyte-parameter-sets"
+        },
+        {
+          "tool": "electrolyte-temperature",
+          "label": "Temperature",
+          "why": "Where the temperature dependence comes from: KCl against measurement at 40, 60 and 80 °C, a pair outside its window, and the solid.",
+          "href": "/app/?workspace=methods&tool=electrolyte-temperature"
         },
         {
           "tool": "salt-mixing",
@@ -1600,7 +1612,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 6,
+      "chapterCount": 7,
       "chapters": [
         {
           "tool": "bjerrum",
@@ -1625,6 +1637,12 @@
           "label": "Parameter sets and solubility",
           "why": "Ion pairs, coefficients and solubility constants are one set: gypsum on three states of the records.",
           "href": "/app/?workspace=methods&tool=electrolyte-parameter-sets"
+        },
+        {
+          "tool": "electrolyte-temperature",
+          "label": "Temperature",
+          "why": "Where the temperature dependence comes from: KCl against measurement at 40, 60 and 80 °C, a pair outside its window, and the solid.",
+          "href": "/app/?workspace=methods&tool=electrolyte-temperature"
         },
         {
           "tool": "salt-mixing",
@@ -1663,7 +1681,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 3,
+      "chapterCount": 4,
       "chapters": [
         {
           "tool": "electrolyte-models",
@@ -1682,14 +1700,15 @@
           "label": "Parameter sets and solubility",
           "why": "Ion pairs, coefficients and solubility constants are one set: gypsum on three states of the records.",
           "href": "/app/?workspace=methods&tool=electrolyte-parameter-sets"
+        },
+        {
+          "tool": "electrolyte-temperature",
+          "label": "Temperature",
+          "why": "Where the temperature dependence comes from: KCl against measurement at 40, 60 and 80 °C, a pair outside its window, and the solid.",
+          "href": "/app/?workspace=methods&tool=electrolyte-temperature"
         }
       ],
       "toWrite": [
-        {
-          "id": "electrolyte-temperature",
-          "title": "Temperature",
-          "backlog": "C704 S3"
-        },
         {
           "id": "electrolyte-side-by-side",
           "title": "Two models side by side",
@@ -4578,6 +4597,12 @@
     },
     {
       "id": "electrolyte-engineering",
+      "home": "electrolyte-model-choice",
+      "family": "electrolyte-model-choice",
+      "referencedFrom": []
+    },
+    {
+      "id": "electrolyte-temperature",
       "home": "electrolyte-model-choice",
       "family": "electrolyte-model-choice",
       "referencedFrom": []

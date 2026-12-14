@@ -26,7 +26,7 @@ import { METHOD_TOOLS, familyOf, treeIndex } from "../src/ui/methods/registry.js
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = join(HERE, "..", "..");
 const FX = JSON.parse(readFileSync(join(HERE, "fixtures", "electrolyteParameterSets.json"), "utf-8")) as Record<GypsumState, GypRun>;
-const html = (): string => renderToStaticMarkup(createElement(MantineProvider, null, createElement(ElectrolyteParameterSetsTool, { runs: FX })));
+const html = (): string => renderToStaticMarkup(createElement(MantineProvider, null, createElement(ElectrolyteParameterSetsTool, { runs: FX } as never)));
 const text = (h: string): string => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 /** The text of the first element carrying the attribute (and value). */
 const cell = (h: string, attr: string): string => {

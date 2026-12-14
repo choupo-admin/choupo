@@ -456,6 +456,7 @@
         "electrolyte-models",
         "electrolyte-engineering",
         "electrolyte-parameter-sets",
+        "electrolyte-temperature",
         "salt-mixing",
         "sour-water",
         "what-is-exergy"
@@ -891,6 +892,12 @@
           "label": "Parameter sets and solubility",
           "why": "Ion pairs, coefficients and solubility constants are one set: gypsum on three states of the records.",
           "href": "/app/?workspace=methods&tool=electrolyte-parameter-sets"
+        },
+        {
+          "tool": "electrolyte-temperature",
+          "label": "Temperature",
+          "why": "Where the temperature dependence comes from: KCl against measurement at 40, 60 and 80 °C, a pair outside its window, and the solid.",
+          "href": "/app/?workspace=methods&tool=electrolyte-temperature"
         }
       ]
     },
@@ -1601,8 +1608,8 @@
       ]
     }
   ],
-  "liveTools": 137,
-  "registryTools": 137,
+  "liveTools": 138,
+  "registryTools": 138,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -2086,6 +2093,21 @@
         "assumption"
       ],
       "href": "/app/?workspace=methods&tool=electrolyte-engineering"
+    },
+    {
+      "id": "electrolyte-temperature",
+      "label": "Temperature dependence of electrolyte models",
+      "blurb": "Where an electrolyte model's temperature dependence comes from.",
+      "level": "advanced",
+      "discipline": "Property data & parameters",
+      "teaches": "The Gibbs-Helmholtz route from an excess enthalpy to an activity coefficient and from a heat of solution to a solubility constant; the counts of the catalogue's Pitzer pair records by what they declare about temperature; KCl at 40, 60 and 80 °C against measured activity coefficients for Pitzer-HMW, Bromley and Meissner, where the model fitted best at 25 °C is the worst at 80 °C; a pair used outside the span of its record, with the engine's own sentence; gypsum and anhydrite from 10 to 150 °C, where the change of stable solid and of solubility comes from the constants of the solids while the Ca-SO4 coefficients stay at 25 °C.",
+      "origins": [
+        "engine",
+        "page",
+        "reference",
+        "assumption"
+      ],
+      "href": "/app/?workspace=methods&tool=electrolyte-temperature"
     },
     {
       "id": "electrolyte-parameter-sets",

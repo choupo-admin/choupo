@@ -876,7 +876,7 @@ describe("the quiz coverage (C158)", () => {
     //  statement, and no multiple choice.  tests/dryingBalance.test.ts holds that they are drawn
     //  and that their numbers close; a tool is added here only with a test that does the same.
     //  `glass-adsorber`: tests/glassBedCompare.test.ts (problems drawn, numbers closed on the fixtures).
-    const WORKED_PROBLEMS: readonly MethodToolId[] = ["drying-balance", "column-system", "glass-column", "membrane-separation", "laval-nozzle", "heat-between-two-streams", "flow-in-a-line", "reactor-balances", "thermodynamic-system", "rankine-cycle", "thermo-experiments", "uf-virtual-lab", "phase-contact", "adsorption-operation", "mixture-equilibrium", "glass-adsorber", "electrolyte-engineering", "electrolyte-parameter-sets"];
+    const WORKED_PROBLEMS: readonly MethodToolId[] = ["drying-balance", "column-system", "glass-column", "membrane-separation", "laval-nozzle", "heat-between-two-streams", "flow-in-a-line", "reactor-balances", "thermodynamic-system", "rankine-cycle", "thermo-experiments", "uf-virtual-lab", "phase-contact", "adsorption-operation", "mixture-equilibrium", "glass-adsorber", "electrolyte-engineering", "electrolyte-parameter-sets", "electrolyte-temperature"];
     const missing = live.filter((t) => QUIZZES[t.id] === undefined && !WORKED_PROBLEMS.includes(t.id)).map((t) => t.id);
     expect(missing, `live tool(s) with no quiz: ${missing.join(", ")}`).toEqual([]);
   });

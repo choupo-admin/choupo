@@ -348,11 +348,11 @@ describe("the lesson", () => {
 //  the earlier "96 of 99" had gone stale when the catalogue grew to 177 pairs).
 describe("the Temperature limit counts the catalogue it describes", () => {
   it("names the pair count and the temperature-dependent count of data/standards/parameters/Pitzer/pairs", async () => {
-    const { readdirSync, readFileSync } = await import("node:fs");
-    const { join } = await import("node:path");
-    const dir = join(__dirname, "..", "..", "data", "standards", "parameters", "Pitzer", "pairs");
-    const files = readdirSync(dir).filter((f) => f.endsWith(".dat"));
-    const withT = files.filter((f) => /d(beta0|beta1|beta2|Cphi)_dT|temperatureSeries/.test(readFileSync(join(dir, f), "utf8")));
+    //  ONE home for the count: electrolyteTemperatureData.pitzerPairCounts (chapter 4 of the section);
+    //  tests/electrolyteTemperature.test.ts recounts it from the directory, independently.
+    const { pitzerPairCounts } = await import("../src/ui/methods/electrolyteTemperatureData.js");
+    const c = pitzerPairCounts();
+    const files = { length: c.total }, withT = { length: c.withT };
     const { EM_LIMITS } = await import("../src/ui/methods/electrolyteModelsLesson.js");
     const body = EM_LIMITS.find((l) => l.id === "25C")!.body;
     expect(body).toContain(`catalogue's ${files.length} Pitzer pair records, ${withT.length} carry`);
