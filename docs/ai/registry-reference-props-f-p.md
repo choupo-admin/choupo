@@ -187,7 +187,7 @@ validation.dataset* s
 validation.series s
 output o
 output.file* s
-model* s {bromley|pitzerHMW}
+model* s {bromley|meissner|pitzerHMW}
 ```
 
 
