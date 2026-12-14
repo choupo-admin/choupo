@@ -151,7 +151,7 @@ export const CURRICULUM_TREE: TreeNode =
           id: "pure-fluids-cycles", title: "Pure substances and cycles",
           children: [
             { toWrite: "pure-fluid-states", title: "Entry: the P-v-T surface, saturation, quality" },
-            { toWrite: "rankine-cycle", title: "Rankine cycle (waits on C675)" },
+            { tool: "rankine-cycle", label: "Steam cycle", why: "Electricity from heat: the four devices of a steam power plant, the balances of the cycle, why heat is rejected, and the cycle on the T-s and h-s diagrams." },
           ],
         },
         {
