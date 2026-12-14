@@ -454,6 +454,7 @@
         "syngas",
         "bjerrum",
         "electrolyte-models",
+        "electrolyte-engineering",
         "salt-mixing",
         "sour-water",
         "what-is-exergy"
@@ -853,12 +854,6 @@
           "href": "/app/?workspace=methods&tool=bjerrum"
         },
         {
-          "tool": "electrolyte-models",
-          "label": "Activity models",
-          "why": "Davies, Pitzer and eNRTL against measured activities",
-          "href": "/app/?workspace=methods&tool=electrolyte-models"
-        },
-        {
           "tool": "salt-mixing",
           "label": "Salt solubility",
           "why": "Pitzer mixing parameters θ and ψ from measured NaCl-KCl solubility.",
@@ -869,6 +864,26 @@
           "label": "Volatile weak electrolytes",
           "why": "Speciation of H2S, CO2 and NH3 on each stage of a stripper.",
           "href": "/app/?workspace=methods&tool=sour-water"
+        }
+      ]
+    },
+    {
+      "id": "electrolyte-model-choice",
+      "title": "Electrolyte activity models",
+      "intro": "Which model a solution needs, where each one holds, and how wrong it is outside: the equations, the engineering family, parameter sets, temperature, and two models side by side.",
+      "href": "/app/?workspace=methods&family=electrolyte-model-choice",
+      "steps": [
+        {
+          "tool": "electrolyte-models",
+          "label": "Equations and the 25 °C tables",
+          "why": "Davies, Pitzer and eNRTL against measured activities",
+          "href": "/app/?workspace=methods&tool=electrolyte-models"
+        },
+        {
+          "tool": "electrolyte-engineering",
+          "label": "Engineering family",
+          "why": "Bromley and Meissner: one parameter per salt, and where the families part.",
+          "href": "/app/?workspace=methods&tool=electrolyte-engineering"
         }
       ]
     },
@@ -1579,8 +1594,8 @@
       ]
     }
   ],
-  "liveTools": 135,
-  "registryTools": 135,
+  "liveTools": 136,
+  "registryTools": 136,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -2049,6 +2064,21 @@
         "assumption"
       ],
       "href": "/app/?workspace=methods&tool=electrolyte-models"
+    },
+    {
+      "id": "electrolyte-engineering",
+      "label": "Engineering family of electrolyte activity models",
+      "blurb": "Bromley and Meissner beside Pitzer: one parameter per salt.",
+      "level": "advanced",
+      "discipline": "Property data & parameters",
+      "teaches": "Bromley's equation with one parameter per salt and Meissner's reduced activity coefficient with one curve per salt, each run by the engine beside Pitzer for NaCl, KCl, CaCl2 and Na2SO4 at 25 °C; the mean deviation of each family from the evaluated tables of the tree, as the engine scores it; the molality and the ionic strength at which the families part, and the engine's own note that a curve has left its class; the identities the engine measures on itself, and what they do not prove.",
+      "origins": [
+        "engine",
+        "page",
+        "reference",
+        "assumption"
+      ],
+      "href": "/app/?workspace=methods&tool=electrolyte-engineering"
     },
     {
       "id": "mccabe",

@@ -353,6 +353,9 @@ const OverpressureTool = lazy(() =>
 const StackDispersionTool = lazy(() =>
   import("./methods/StackDispersionTool.js")
     .then((m) => ({ default: m.StackDispersionTool })));
+const ElectrolyteEngineeringTool = lazy(() =>
+  import("./methods/ElectrolyteEngineeringTool.js")
+    .then((m) => ({ default: m.ElectrolyteEngineeringTool })));
 const ElectrolyteModelsTool = lazy(() =>
   import("./methods/ElectrolyteModelsTool.js")
     .then((m) => ({ default: m.ElectrolyteModelsTool })));
@@ -743,6 +746,7 @@ export function MethodsWorkspace() {
               : tool === "column-network" ? <ColumnNetworkTool />
               : tool === "adsorption-isotherms" ? <AdsorptionIsothermsTool />
               : tool === "electrolyte-models" ? <ElectrolyteModelsTool />
+              : tool === "electrolyte-engineering" ? <ElectrolyteEngineeringTool />
               : tool === "batch-adsorption" ? <BatchAdsorptionTool />
               : tool === "adsorbent-selection" ? <AdsorbentSelectionTool />
               : tool === "chromatography" ? <ChromatographyTool />

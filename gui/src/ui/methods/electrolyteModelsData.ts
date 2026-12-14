@@ -60,6 +60,14 @@ export function measuredTable(s: SaltDef): MeasuredTable {
   return parseMeasuredTable(s.id as SaltId, repoPath(key), TABLE_RAW[key]!);
 }
 
+/** The raw text of the measured table of a salt, as the engine's `validation { dataset ...; }` reads it. */
+export function measuredTableRaw(s: SaltDef): string {
+  const stem = pairStem(s);
+  const key = Object.keys(TABLE_RAW).find((k) => k.endsWith(`/${stem}/constant/experiments/${stem}.dat`));
+  if (!key) throw new Error(`electrolyteModelsData: no measured table bundled for ${stem}`);
+  return TABLE_RAW[key]!;
+}
+
 /** The curation case a table belongs to (its folder). */
 export const curationCaseOf = (t: MeasuredTable): string =>
   t.file.replace(/\/constant\/experiments\/[^/]+$/, "");

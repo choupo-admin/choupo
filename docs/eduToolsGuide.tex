@@ -1943,6 +1943,23 @@ deviation becomes an osmotic pressure, the model a solution's composition calls 
 under eNRTL) is shown refused by name.  Eight problems, three of them numerical.
 \declaredanchor{ch:electrolytes}
 
+\subsection*{Engineering family of electrolyte activity models \quad(\code{tool=electrolyte-engineering})}\label{sec:edu-electrolyte-engineering}
+The second chapter of the node \emph{Electrolyte activity models}, written as a handbook chapter with a live engine: Bromley's equation,
+with one parameter $B$ per salt, and Meissner's reduced activity coefficient $\Gamma=\gamma_\pm^{1/(z_+z_-)}$, with one curve per salt
+selected by $q$, set beside Pitzer for NaCl, KCl, CaCl$_2$ and Na$_2$SO$_4$ at 25~\textdegree C.  One \code{choupoProps} run per salt
+holds three \code{ionActivity} operations on a grid of 0.1 to 6 mol/kg; each is scored against the evaluated table of the tree
+(Hamer and Wu, Goldberg and Nuttall) by the engine's own \code{gamma\_AAD\_pct}, and the notes of the run (the value of $B$ and whether it is a
+fitted salt value, the value of $q$, the ionic-strength class above which Meissner's curve is an extrapolation) are read from its
+structured result.  The page does three declared steps, each a definition: the reduced coefficient, a per-cent difference of two engine
+values and a maximum over the grid.  The figure comes first, with the part of the axis beyond the last row of the table shaded; the sections are
+titled by quantity (one parameter per salt; the reduced activity coefficient; comparison with measured tables; band of the family;
+self-tests of the run), the last listing the identities the engine measures on itself and what they do not prove.  Two open problems close
+the chapter, each on a state that appears nowhere else, the worked solution apart from the statement; their numbers are held by a test
+against the recorded native runs.  The limits are stated: the deviations score the quality of a fit to data of the same salts, not a
+prediction; the curves are one salt at 25~\textdegree C; the tables end below the grid for CaCl$_2$ and Na$_2$SO$_4$; Meissner gives no
+enthalpy.  The node's other chapters (parameter sets, temperature, two models side by side) follow in later slices.
+\declaredanchor{sec:bromley-engineering}
+
 \subsection{Residue curve maps: azeotropic and extractive distillation}\label{sec:edu-residue-curves}
 The residue curve map of a three-component mixture, written as a handbook chapter with a live engine.
 Its opening paragraph is the chapter's summary: a residue curve is the path of the liquid left in the pot of a simple still on the composition triangle,

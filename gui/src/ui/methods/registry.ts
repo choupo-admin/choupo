@@ -84,7 +84,7 @@ export type MethodToolId =
   | "sines-pta" | "ip-strategy" | "tree-of-chemistry" | "patent-expiry"
   | "economics-errors" | "demand-forecast" | "plant-cost" | "plant-running-cost"
   | "site-process-price" | "campaign-plan" | "stack-dispersion" | "residue-curves"
-  | "adsorption-isotherms" | "electrolyte-models" | "batch-adsorption" | "chromatography"
+  | "adsorption-isotherms" | "electrolyte-models" | "electrolyte-engineering" | "batch-adsorption" | "chromatography"
   | "operator-panels" | "fluidised-beds" | "fast-and-slow" | "equilibrium-or-rate-based"
   | "one-flux-many-units" | "compression" | "adsorbent-selection" | "dryer-selection"
   | "fault-diagnosis" | "how-do-we-know-k" | "methane-assembly" | "transfer-unit" | "loop-placement"
@@ -957,6 +957,19 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "reference", "assumption"],
     teaches: "The Debye-Hückel limiting law, derived, and what Davies (charge-only correction), Pitzer (fitted virial terms) and eNRTL (local composition) add to it; each equation as the engine evaluates it, with Davies and Pitzer also computed by hand beside the engine; NaCl, KCl, CaCl2 or Na2SO4 at 25 °C against evaluated activity and osmotic coefficients, with in-sample comparisons stated; the osmotic pressure a membrane must overcome, derived; the model a solution's composition calls for; and the engine's refusal, by name, of a pair the catalogue lacks.",
     theory: "ch:electrolytes",
+  },
+  //  C704 chapter 2 (docs/design/c704-electrolyte-models-section.md): the engineering
+  //  family of the section "Electrolyte activity models".  ENGINE: one `ionActivity`
+  //  run per salt, three operations (Pitzer, Bromley, Meissner) scored against the
+  //  tree's evaluated tables by the engine's own gamma_AAD_pct.  PAGE: three
+  //  declared definitions (the reduced coefficient, a per-cent difference).
+  {
+    id: "electrolyte-engineering", level: "advanced", blurb: "Bromley and Meissner beside Pitzer: one parameter per salt.",
+    label: "Engineering family of electrolyte activity models",
+    discipline: "Property data & parameters", kind: "selection", status: "live",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "Bromley's equation with one parameter per salt and Meissner's reduced activity coefficient with one curve per salt, each run by the engine beside Pitzer for NaCl, KCl, CaCl2 and Na2SO4 at 25 °C; the mean deviation of each family from the evaluated tables of the tree, as the engine scores it; the molality and the ionic strength at which the families part, and the engine's own note that a curve has left its class; the identities the engine measures on itself, and what they do not prove.",
+    theory: "sec:bromley-engineering",
   },
   {
     id: "mccabe", level: "core", blurb: "Equilibrium stages of a binary column by the McCabe-Thiele construction.", label: "Distillation (McCabe-Thiele)",
