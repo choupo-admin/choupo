@@ -110,10 +110,15 @@ std::string num(double v)
     return o.str();
 }
 
+//  C698 S5: the side-by-side table evaluates Bromley beside a Pitzer run and
+//  must not announce a model the case did not choose.  Per thread.
+thread_local int g_quiet = 0;
+
 //  Announce a fact once per process, on the advisory channel and the console.
 void say(const std::string& key, const std::string& severity,
          const std::string& locus, const std::string& msg)
 {
+    if (g_quiet > 0) return;
     if (AdvisoryLog::instance().addAnnouncedOnce(key, "approximation", severity,
                                                  locus, msg)
         && thermoAnnounce(1))
@@ -377,6 +382,17 @@ void makeFrame(const IonState& st, double T, Frame& f, PairTable& tab)
 
 }   // namespace
 
+Bromley::QuietScope::QuietScope() { ++g_quiet; }
+Bromley::QuietScope::~QuietScope() { --g_quiet; }
+
+bool Bromley::hasPairValue(const std::string& cation, const std::string& anion,
+                           bool* fitted)
+{
+    const PairB& p = pairB(cation, anion);
+    if (fitted) *fitted = (p.origin == Origin::fitted);
+    return p.origin != Origin::estimated;
+}
+
 const std::string& Bromley::modelName() const
 {
     static const std::string n = "bromley";
@@ -447,7 +463,7 @@ ActivityResult Bromley::evaluate(const IonState& st, double T) const
     const unsigned long long gen = AdvisoryLog::instance().generation();
     const bool latched = latch.gen == gen && latch.names == st.name
                       && !AdvisoryLog::instance().anyFrameOpen();
-    if (!latched)
+    if (!latched && g_quiet == 0)
     {
         for (std::size_t ci : f.cats)
             for (std::size_t ai : f.ans)

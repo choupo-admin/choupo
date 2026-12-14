@@ -124,6 +124,16 @@ public:
     //             of G, Richardson-extrapolated).
     struct Check { double devEq4 = 0.0, devEq5 = 0.0, devGD = 0.0; };
     static Check verify(int verbosity = 0);
+
+    //  C698 S5.  Does Bromley carry a B for this pair (a fitted salt, a
+    //  bivalent-sulfate row or eq. (14) from the two ion records)?  False
+    //  when it would be the ESTIMATED B = 0.  Announces nothing.
+    static bool hasPairValue(const std::string& cation, const std::string& anion,
+                             bool* fitted = nullptr);
+
+    //  While alive on a thread, evaluate() announces nothing (the side-by-side
+    //  table runs Bromley beside a Pitzer case that did not choose it).
+    struct QuietScope { QuietScope(); ~QuietScope(); QuietScope(const QuietScope&) = delete; QuietScope& operator=(const QuietScope&) = delete; };
 };
 
 } // namespace electrolyte

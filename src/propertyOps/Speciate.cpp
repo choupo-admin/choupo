@@ -38,6 +38,7 @@ License
 #include "thermo/Database.H"
 #include "thermo/electrolyte/DoseToPH.H"             // the dose-to-pH law (C629)
 #include "thermo/electrolyte/SpeciationSolver.H"
+#include "thermo/electrolyte/SideBySide.H"
 #include "thermo/electrolyte/PitzerHMW.H"
 #include "thermo/solidEquilibrium/SolidEquilibriumService.H"
 
@@ -431,6 +432,10 @@ int Speciate::run(const DictPtr& dict, const ThermoPackage& /*thermo*/, int verb
         ? solver.solve(in, verbosity)
         : solidEq::SolidEquilibriumService::equilibrateMinerals(
               solver, in, admitted, verbosity).aqueous;
+    //  C698 S5: the Pitzer / Bromley table, one per reported state.
+    if (dict->found("compareWith"))
+        electrolyte::reportSideBySide(solver, res, in.T, verbosity,
+                                      dict->lookupWord("compareWith"));
 
     // -- species table CSV ------------------------------------------------------
     const std::string outFile_ = dict->subDict("output")->lookupWord("file");
