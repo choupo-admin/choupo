@@ -25,7 +25,12 @@ The exhaust is inside the dome and is resolved by the same door as in
 * thermal efficiency (W_turbine - W_pump) / Q_boiler = (19.435 - 0.1818) / 57.602 = **33.42 %**
 * cycle energy residual 0.0000 kW (report `globalEnergyBoundary`); mass and element closures 0 (`massBalance_byUnit`, `elementBalance`); second law: 4 units hold (`reports/laws`).
 
-## Hand check (IAPWS-IF97 steam tables)
+## Hand check (steam tables)
+
+Values from the printed tables of Cengel & Boles, *Thermodynamics: An Engineering
+Approach*, Tables A-5 (saturated water, pressure table) and A-6 (superheated
+water), which are generated from the IAPWS formulation; the engine prices water
+on IAPWS-IF97, so the two agree to the rounding of the printed five digits.
 
 Inlet 8 MPa, 500 degC: h1 = 3399.5 kJ/kg, s1 = 6.7266 kJ/(kg K).  At 0.1 bar
 (Tsat 45.81 degC): hf = 191.81, hfg = 2392.1 kJ/kg, sf = 0.6492,
