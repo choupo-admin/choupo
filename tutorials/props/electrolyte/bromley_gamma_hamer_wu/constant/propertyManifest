@@ -21,13 +21,12 @@ propertyManifest
     pins
     {
         "components/water.dat"  "fd30a5f6ea814eca35b2371056809686673359b371cb9bc428755012f1d18dea";
-        "parameters/Bromley/ions/Ca.dat"  "fae23880ced18c61d66eb2a494ca9a7eebfbd0d864037fef4fae6ad228afa76e";
-        "parameters/Bromley/ions/SO4.dat"  "43d61423aee8d8cea1c2543055c4e6e0bee006a84b6bda252a4fdf71176e972d";
         "parameters/Bromley/pairs/Ca-Cl.dat"  "fba971c8296ceed7ec1c9e7da5c4adae2322b76ae9696361d0168ad755c82750";
         "parameters/Bromley/pairs/K-Cl.dat"  "7524805fa38a4085e4ea9eb4c7d83d14376c71a9c4727e0d8787f9353a1a71f9";
         "parameters/Bromley/pairs/Li-Cl.dat"  "155237c1ff749af8637b4ddb781823d841e1169b54739b43909f8ecfbff8342b";
         "parameters/Bromley/pairs/Na-Cl.dat"  "9e73b488e40b35548871ba44d1cf061c745fe921fabf1f2a880e6f37c0189506";
         "parameters/Bromley/pairs/Na-SO4.dat"  "b84544101ddb9ad7d0b03c4f206eb203b407f5d742db3b825172c358d5ebcaaa";
+        "parameters/Bromley/sulfates/Ca-SO4.dat"  "51a59214e2e0c4fe6fa3cc0c3289031bdc703cbd8449a0afffbe1d0824618094";
         "parameters/Henry/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
         "parameters/Pitzer/pairs/Na-Cl.dat"  "ea4de8611a8302f074a0353a7737ad5306c335df6ba427f61325d7cc8267635c";
         "parameters/solution/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
