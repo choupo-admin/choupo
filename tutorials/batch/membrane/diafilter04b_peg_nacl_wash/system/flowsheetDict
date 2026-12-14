@@ -1,0 +1,37 @@
+/*---------------------------------------------------------------------------*\
+  diafilter04b_peg_nacl_wash / system/flowsheetDict -- the module, its law and where each number
+  comes from are in the case README.  Every value below is the one of
+  steady/membranes/membrane29_labstak_m20_peg_nacl (same membrane record,
+  same k_film, same c_gel, same sieving) except the area and the pressure.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        retentate;
+        type        batchDiafilter;
+
+        operation
+        {
+            membrane     UF10_labstak;        // case-local, the one of membrane29
+            transport    gelPolarisation;
+            mode         constantVolume;
+
+            area         5.072;               // m2 -- hand design of the 1000 L problem
+            P_feed       6.01325 bar;         // 1.01325 + 5 bar: TMP 5 bar
+            P_permeate   1.01325 bar;
+            k_film       3.3889e-6 m/s;       // = 12.2 L/(m2 h), as membrane29
+
+            transportParameters
+            {
+                gel
+                {
+                    solute    PEG20000;
+                    c_gel     300;            // kg/m3 = 300 g/L, as membrane29
+                    sieving   { PEG20000 0.0; NaCl 0.99; }
+                    source    "k_film 12.2 L/(m2 h) and c_gel 300 g/L: the values of steady/membranes/membrane29_labstak_m20_peg_nacl (the professor's solution report)";
+                }
+            }
+        }
+    }
+);
