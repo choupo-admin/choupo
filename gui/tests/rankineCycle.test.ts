@@ -39,30 +39,39 @@ import { OriginWordsProvider } from "../src/ui/methods/origin.js";
 import { METHOD_TOOLS, treeIndex } from "../src/ui/methods/registry.js";
 import { CURRICULUM_TREE } from "../src/ui/methods/curriculumTree.js";
 import {
-  PROBLEM_KNOBS, RANKINE_THEORY_LABEL, RankineCycleTool, pct, problemSolutions, rankineBlocks, type RankineRuns,
+  PROBLEM_KNOBS, RANKINE_THEORY_LABEL, RankineCycleTool, changedKnobs, declaredKnobs, pct, problemSolutions, rankineBlocks,
+  rankinePredictions, type RankineRuns,
 } from "../src/ui/methods/RankineCycleTool.js";
 import { RANKINE_PROBLEMS, RANKINE_STEPS } from "../src/ui/methods/rankineCycleLesson.js";
 import {
-  backWorkRatio, carnotExtreme, carnotMean, cycleBalance, efficiency, meanHeatTemperature, perKg, specific, quality,
+  backWorkRatio, carnotExtreme, carnotMean, cycleBalance, domeOverrides, efficiency, exhaustMoisture, meanHeatTemperature, perKg,
+  specific, quality, steamTemperatureMin,
 } from "../src/ui/methods/rankineCycleFacts.js";
 import { fixture } from "./rankineFixtures.js";
+import { commitPrediction, resetPredictions } from "../src/ui/methods/lessonPredict.js";
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const runs: RankineRuns = {
   cycle: fixture("base"), dome: fixture("dome"),
   lowCondenser: fixture("condenser_0p05"), highCondenser: fixture("condenser_0p15"),
   betterTurbine: fixture("turbine_0p90"), betterPump: fixture("pump_1p00"), reversible: fixture("reversible"),
+  base: fixture("base"), doublePressure: fixture("pressure_160"), weakPump: fixture("pump_0p60"), weakTurbine: fixture("turbine_0p80"),
 };
-const html = (): string =>
-  renderToStaticMarkup(createElement(MantineProvider, null, createElement(OriginWordsProvider, { value: "words" },
+const IDS = ["rk-a", "rk-b", "rk-c", "rk-d", "rk-e"] as const;
+/** The page with every prediction committed (the gates hide the cards behind them until then). */
+const html = (commit = true): string => {
+  resetPredictions();
+  if (commit) IDS.forEach((id) => commitPrediction(id, 0));
+  return renderToStaticMarkup(createElement(MantineProvider, null, createElement(OriginWordsProvider, { value: "words" },
     createElement(RankineCycleTool as (p: { runs?: RankineRuns }) => JSX.Element, { runs }))));
+};
 const g = (v: number | null): string => (v === null ? "—" : String(Number(v.toPrecision(4))));
 
 describe("(a) the chapter as data", () => {
-  it("six sections in a handbook's order, then the problems", () => {
-    const b = rankineBlocks({ plant: null, devices: null, cycle: null, entropy: null, carnot: null, ts: null, hs: null, problems: null });
-    expect(b.map((x) => x.id)).toEqual(["plant", "devices", "cycle", "entropy", "ts-diagram", "hs-diagram", "problems"]);
-    expect(RANKINE_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6]);
+  it("eight sections in a handbook's order, then the problems", () => {
+    const b = rankineBlocks({ plant: null, devices: null, cycle: null, entropy: null, carnot: null, ts: null, hs: null, problems: null, designer: null, moisture: null });
+    expect(b.map((x) => x.id)).toEqual(["plant", "devices", "cycle", "entropy", "ts-diagram", "hs-diagram", "designer", "moisture", "problems"]);
+    expect(RANKINE_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
     // the plant before any entropy, the balance before the second law, the diagram last (design decision 2)
     expect(RANKINE_STEPS[0]!.title).toMatch(/four devices/);
     expect(RANKINE_STEPS[3]!.title).toMatch(/rejected/);
@@ -168,5 +177,66 @@ describe("(e) the wiring", () => {
     expect(text).not.toContain('toWrite: "rankine-cycle"');
     expect(text).not.toContain("waits on C675");
     expect(JSON.stringify(CURRICULUM_TREE)).toContain("rankine-cycle");
+  });
+});
+
+describe("(f) the live part: knobs, predictions, moisture (R3)", () => {
+  it("the five predictions are checked against the runs, each with its own ordering", () => {
+    const p = rankinePredictions(runs);
+    expect(p.map((x) => x.id)).toEqual([...IDS]);
+    const base = runs.cycle!;
+    //  A: the efficiency (about a third) is nearest the third option
+    expect(p[0]!.options[p[0]!.observed!]).toBe("about 33 kJ");
+    //  B: vacuum raises the efficiency and makes the exhaust wetter
+    expect(efficiency(runs.lowCondenser)!).toBeGreaterThan(efficiency(base)!);
+    expect(quality(runs.lowCondenser)!).toBeLessThan(quality(base)!);
+    expect(p[1]!.options[p[1]!.observed!]).toBe("the efficiency rises and the exhaust is wetter");
+    //  C: the doubled pressure at the same steam temperature is wetter
+    expect(quality(runs.doublePressure)!).toBeLessThan(quality(base)!);
+    expect(p[2]!.options[p[2]!.observed!]).toBe("wetter");
+    //  D: the weak turbine hurts far more than the weak pump
+    expect(efficiency(base)! - efficiency(runs.weakTurbine)!).toBeGreaterThan(efficiency(base)! - efficiency(runs.weakPump)!);
+    expect(p[3]!.options[p[3]!.observed!]).toBe("the weak turbine");
+    //  E: the ideal cycle stays below the Carnot efficiency of the extreme temperatures
+    expect(p[4]!.options[p[4]!.observed!]).toBe("no, it stays below it");
+    expect(efficiency(runs.reversible)!).toBeLessThan(carnotExtreme(runs.reversible)!);
+  });
+  it("a prediction card quotes the numbers of the same run the page prints", () => {
+    const p = rankinePredictions(runs);
+    expect(p[3]!.why).toContain(pct(efficiency(runs.weakTurbine)));
+    expect(p[4]!.why).toContain(pct(carnotExtreme(runs.reversible)));
+  });
+  it("the knob panel draws five sliders, the case's values and a way back", () => {
+    const out = html();
+    for (const id of ["boilerPressure", "steamTemperature", "condenserPressure", "turbineEta", "pumpEta"])
+      expect(out, id).toContain(`data-knob="${id}"`);
+    expect(out).toContain("data-knob-reset");
+    expect(out).toContain('data-card="knob-panel"');
+    //  the steam temperature's lower end is the last run's saturation temperature plus the margin, shown in degC
+    expect(out).toContain(`from ${Math.round(steamTemperatureMin(runs.cycle) - 273.15)} to 620 °C`);
+  });
+  it("the cards behind a prediction wait for its commit", () => {
+    const out = html(false);
+    expect(out).not.toContain('data-card="cycle-balance"');
+    expect(out).not.toContain('data-card="knob-panel"');
+    expect(out).toContain('data-lesson-predict="rk-a"');
+  });
+  it("the moisture of the exhaust is 1 - x by the one function, and no usual limit is typed", () => {
+    const out = html();
+    expect(out).toContain('data-card="moisture-table"');
+    expect(exhaustMoisture(runs.cycle)!).toBeCloseTo(1 - quality(runs.cycle)!, 12);
+    expect(out).toContain(pct(exhaustMoisture(runs.cycle)));
+    expect(RANKINE_STEPS[7]!.body).not.toMatch(/\d\s*%|per cent/);
+  });
+  it("the dome follows the boiler pressure through three overrides, and none at the case's own pressure", () => {
+    expect(domeOverrides(80, 568.159)).toEqual([]);
+    expect(domeOverrides(null, 568)).toEqual([]);
+    const o = domeOverrides(160, 620.5);
+    expect(o.map((x) => [x.key, x.occurrence ?? 1, x.unit])).toEqual([["P", 1, "bar"], ["from", 3, "K"], ["to", 3, "K"]]);
+    expect(o[2]!.value).toBeGreaterThan(o[1]!.value);
+  });
+  it("the knob panel's changes are the values that differ from the case", () => {
+    expect(changedKnobs(declaredKnobs())).toEqual({});
+    expect(changedKnobs({ ...declaredKnobs(), turbineEta: 0.9 })).toEqual({ turbineEta: 0.9 });
   });
 });
