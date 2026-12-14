@@ -25688,6 +25688,52 @@ what \code{heatExchanger} does.  The KPIs \code{T\_utility\_in} and \code{Q\_cap
 are published so that \code{check\_utility\_limits} can test the outlet against the utility
 independently of the unit.
 
+\subsection{The steam power cycle: electricity from heat}\label{sec:rankine-cycle}
+The EduTool \emph{Electricity from heat: the steam cycle} (C675) reads one closed condensing cycle of water on IAPWS-IF97, the case
+\code{steady/power/rankine05\_condensing\_cycle}: \code{feedPump} $\to$ \code{boiler} $\to$ \code{steamTurbine} $\to$ \code{condenser}
+$\to$ the tear stream \code{condensate}, with the saturation dome and the boiler isobar of \code{props/steam/steam04\_rankine\_dome}.  The
+states are numbered 1 (condenser outlet, saturated liquid), 2 (pump outlet), 3 (turbine inlet) and 4 (turbine outlet, wet).  Symbols:
+$\dot Q_\mathrm{b}$ boiler heat, $\dot Q_\mathrm{c}$ condenser heat (negative), $\dot W_\mathrm{t}$ turbine shaft power (negative, as
+extracted), $\dot W_\mathrm{p}$ pump shaft power (kW); $h$, $s$ specific enthalpy (kJ/kg) and entropy (kJ/(kg\,K)); $\dot m$ the
+circulating mass flow (kg/s), fixed by the tear seed alone, since the closed loop has no feed.
+\paragraph{Devices as implemented.}  The boiler and the condenser are aliases of \code{phaseChanger}
+(\file{src/unitOperations/UnitOperation.cpp}:195--197): the boiler is given \code{outletT}, the condenser \code{outletState
+saturatedLiquid}, and the duty is the result of each (\file{src/unitOperations/heatTransfer/PhaseChanger.cpp}:284--286, kpis
+\code{Q\_kW}, \code{Tsat} at :836); the pressure is held from the inlet (:249--250), so there is no pressure drop in either.  The pump
+takes \code{P\_out} and \code{eta} and prices the compression of the liquid (\file{src/unitOperations/rotating/Pump.cpp}).  The
+turbine takes \code{eta} and exactly one of \code{W\_shaft} and \code{P\_out} (\file{src/unitOperations/rotating/Turbine.cpp}:82--112);
+with \code{P\_out} the isentropic state is found at $(P_\mathrm{out}, s_\mathrm{in})$, the real one at $(P_\mathrm{out}, h)$ with
+$h_\mathrm{out} = h_\mathrm{in} - \eta_\mathrm{s}(h_\mathrm{in} - h_{4\mathrm{s}})$, the work is the result, and a discharge inside the
+dome is published two-phase with its vapour fraction (:142--178).
+\begin{align}
+  \dot Q + \dot W + \dot m\,h_\mathrm{in} - \dot m\,h_\mathrm{out} &= 0 \quad\text{(each device)}, \label{eq:rk-device}\\
+  \dot Q_\mathrm{b} + \dot Q_\mathrm{c} + \dot W_\mathrm{t} + \dot W_\mathrm{p} &= 0 \quad\text{(the four summed)}, \label{eq:rk-cycle}\\
+  \eta_\mathrm{th} &= \frac{-\dot W_\mathrm{t} - \dot W_\mathrm{p}}{\dot Q_\mathrm{b}} . \label{eq:rk-eta}
+\end{align}
+The page evaluates Eq.~\eqref{eq:rk-device} on the engine's enthalpy flows and kpis, and Eq.~\eqref{eq:rk-cycle} beside the engine's own
+plant boundary line (\code{globalEnergyBoundary}: \code{Q\_heat\_kW}, \code{W\_shaft\_kW}, \code{residual\_kW}).
+\paragraph{Entropy and the two Carnot numbers.}  The specific entropy of a state is the entropy flow of the second-law ledger divided
+by $\dot m$ (the result's stream rows carry $H$ and no $S$): the pump's inlet and outlet, the boiler's and the turbine's outlet
+(\file{src/reporting/SecondLawLedger.cpp}, \code{reports/balances/entropyBalance\_byUnit.csv}).  The ledger prices a declared duty at the
+hottest stream temperature of the unit for a heat received and the coldest for a heat rejected (Section~\ref{sec:thermo-system-balances}),
+so the boiler heat is priced at the steam temperature and the condenser heat at the condensate temperature; a furnace and a river are
+outside the boundary.  With the cycle steady, $\dot Q_\mathrm{b}/T_\mathrm{b} + \dot Q_\mathrm{c}/T_\mathrm{c} + \dot S_\mathrm{gen} = 0$.
+\begin{align}
+  \eta_\mathrm{C,ext} &= 1 - \frac{T_1}{T_3}, \qquad
+  T_\mathrm{m} = \frac{\dot Q_\mathrm{b}}{\dot S_3 - \dot S_2}, \qquad
+  \eta_\mathrm{C,m} = 1 - \frac{T_1}{T_\mathrm{m}} . \label{eq:rk-carnot}
+\end{align}
+$\eta_\mathrm{C,ext}$ uses the hottest and the coldest temperature of the working fluid; $T_\mathrm{m}$ is the mean temperature at which the
+boiler heat is received, $\dot S_3 - \dot S_2$ being the entropy gained in the boiler.  The page computes all three efficiencies with one
+function each; the identities held by its tests on recorded native runs are $\eta_\mathrm{th} \le \eta_\mathrm{C,m} \le \eta_\mathrm{C,ext}$
+and, with both efficiencies set to 1, $\eta_\mathrm{th} = \eta_\mathrm{C,m}$.  The diagrams draw the states with their ledger entropy on
+the saturation dome of the same IAPWS-IF97 surface (the R7-97(2012) release; Wagner et al., J.\ Eng.\ Gas Turbines Power 122 (2000) 150--184);
+the area reading of the T-s diagram is exact for the two constant-pressure legs and not for the irreversible expansion.
+\paragraph{Validity.}  Subcritical boiler pressure (the engine refuses above 22.064 MPa); steam at the turbine inlet (a wet inlet is
+refused by name); equilibrium expansion, with the moisture of the exhaust an advisory only and no effect on the turbine efficiency; no
+pressure drops, no heat-source losses, no reheat or feedwater heating.  Source of the property surface: the IAPWS-IF97 verification tables
+of \code{steam01\_if97\_verification}; the chapter adds no printed value of its own.
+
 % ---------------------------------------------------------------------
 \section{Mole and energy balances of a chemical reactor}\label{sec:reactor-balances}
 The EduTool \emph{Mole and energy balances of a chemical reactor} is the first chapter of the Reactors family (C674).  It starts at the
@@ -32992,6 +33038,51 @@ question; the page \emph{Ultrafiltration bench} shows them side by side on the
 recorded run of \code{membrane29\_labstak\_m20\_peg\_nacl}.  Validity: total
 retention of the polymer, constant salt rejection, the gel law at every
 concentration.
+
+\subsection{Batch ultrafiltration of a polymer and a salt: concentration, constant-volume wash and the two-case chain}\label{sec:uf-batch-plant}
+
+The unit \code{batchDiafilter} (\file{src/unitOperations/batch/BatchDiafilter.cpp}) integrates the retentate of a membrane batch in ODE
+form: for each species $i$, $\mathrm{d}n_i/\mathrm{d}t=-F_{p,i}$ (permeate leaving) $+\,Q_d\,c_{i,d}$ (diafiltrate made up), with the
+permeate flow $Q_p=A\,J_v$ from the transport law of the unit and the volume closed on the mass of the holdup,
+$V=\sum n_iM_i/\rho$ (\file{BatchDiafilter.cpp:340-344}, $\rho$ evaluated ONCE on the initial composition, \file{:262-277}).  The mode is
+fixed per unit (\file{:192-199}): \code{concentration} has $Q_d=0$ and the vessel shrinks; \code{constantVolume} has $Q_d=Q_p$
+(\file{:398}), so $V$ is held and the dissolved species wash out.
+
+\paragraph{The flux law.}  With \code{transport gelPolarisation} the flux is the clean-membrane law below the knee and the film
+model with the wall pinned at the gel concentration above it (\file{src/unitOperations/membrane/transport/GelPolarisation.cpp:119}):
+\begin{equation}
+J_v=\min\!\big(L_p\,\Delta p,\;k\ln\frac{c_g(1-S)}{C(1-S)}\big)\;\xrightarrow{\;S=0\;}\;k\ln\frac{c_g}{C},\qquad C=\frac{m}{V},
+\end{equation}
+$S$ the sieving of the polymer (declared \code{sieving \{ PEG20000 0.0; NaCl 0.99; \}}), $m$ the polymer mass, $k$ and $c_g$ declared
+(\code{k\_film}, \code{c\_gel}).  The salt passes with sieving $0.99$, that is the declared rejection $R_s=1-0.99=0.01$; the observed
+rejection is the engine's own column \code{R\_obs\_NaCl} (0.0038 at the end of the wash).  Equations as implemented, validity as in
+Section~\ref{sec:uf-gel-plateau}: the osmotic pressure of the polymer is neglected, $k$ is a constant of the case, and $J_v=0$ at $C\ge c_g$.
+
+\paragraph{Concentration stage and wash.}  With full polymer retention ($S=0$) the polymer mass is constant, $C=m/V$ and
+$\mathrm{d}V/\mathrm{d}t=-A\,k\ln(c_g/C)$, so the time from $C_0$ to $C_D$ is
+$t_\text{conc}=\frac{m}{A k}\int_{C_0}^{C_D}\frac{\mathrm{d}C}{C^2\ln(c_g/C)}$.  At constant volume $V_r=m/C_D$ the salt follows
+$c_s=c_{s,0}\exp[-(1-R_s)\,n]$ with the diavolumes $n=\int Q_d\,\mathrm{d}t/V_r$, and the time of $N=\ln(c_{s,0}/c_{s,f})/(1-R_s)$
+diavolumes is $t_\text{DF}=N V_r/(A\,k\ln(c_g/C_D))$.  These two closed forms are the \emph{hand check} of the plant room: the page
+shows them beside the engine, never in its place.  Polymer lost to the permeate, if the sieving is above zero, is counted by the engine
+(\code{recovery\_PEG20000}); the closed form $1-\exp[(R-1)(\ln\mathrm{VCF}+N)]$ is its hand check.
+
+\paragraph{The two cases and their chain.}  One unit has one mode and ends at an end time, never at a target, so the industrial problem
+(1000\,L at 5\,g/L of PEG~20\,000 with NaCl at 1000\,ppm, to 20\,ppm of salt) is TWO cases:
+\file{tutorials/batch/membrane/diafilter04\_peg\_nacl\_concentrate\_wash} (concentration) and \file{diafilter04b\_peg\_nacl\_wash}
+(constant-volume wash), whose \file{0/internalStates/retentate} is the state of the first at the concentration reached.  The plant room
+of the ultrafiltration chapter runs both in the browser: it writes the area, the sieving and an end time (a declared hand-design
+horizon, only a length of run) into the first, reads the trajectory where the polymer concentration crosses the reader's $C_D$,
+copies the amounts and the volume of that instant (linear interpolation between two engine rows 60\,s apart) into the second, and reads
+its trajectory where the salt crosses the reader's target.  Every time, $V(t)$, $C(t)$, $J_v(t)$, salt, diafiltrate and polymer loss
+shown is an engine column or a ratio of two; the area is the report's hand design for the time budget (declared arithmetic) and is said so.
+
+\paragraph{Known step (backlog C708).}  The unit prices $\rho$ once, on the initial composition, and closes the volume on it.  The second
+case starts from the concentrate and prices ITS density, so between the two stages the volume steps by about $1.8\,\%$ at
+$C_D=110$\,g/L ($45.30\to44.49$\,L, $C$ $110.4\to112.4$\,g/L, $J_v$ $12.20\to11.98$\,L/(m$^2$\,h)); at $C_D=60$\,g/L the step is
+$0.9\,\%$.  One quantity with two values: the page shows the step with its name.  The two cases agree with the hand check to
+$0.1\,\%$ (concentration) and $1.5\,\%$ (wash); the closures of both are mass $3\times10^{-15}$ and $3\times10^{-14}$.
+Source of the model: Cavaco Mor\~ao, Brites Alves \& Geraldes, J.~Membr.\ Sci.\ 325 (2008) 580; Millipore TB032 for the diavolume
+relations; the course's solution report for the inputs.
 
 \subsection{Polarisation of a multi-ionic solution: one field at the
 interface}\label{sec:polarisation-multiionic}

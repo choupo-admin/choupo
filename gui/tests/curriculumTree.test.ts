@@ -57,7 +57,7 @@ describe("the tree covers the live tools exactly once", () => {
       for (const c of node.children) if (isChapterRef(c)) seen.push(c.tool);
     expect(seen.length).toBe(new Set(seen).size);
     expect([...seen].sort()).toEqual([...live].sort());
-    expect(live.length).toBe(134);
+    expect(live.length).toBe(138);
     expect(idx.duplicates).toEqual([]);
     for (const t of live) expect(idx.homeOf.has(t), t).toBe(true);
   });
@@ -86,7 +86,8 @@ describe("the tree covers the live tools exactly once", () => {
     expect(towrite.length).toBe(12);
     const hidden = idx.nodes.filter(({ node }) => !idx.published(node)).map(({ node }) => node.id);
     expect(hidden).toContain("balances");
-    expect(hidden).toContain("pure-fluids-cycles");
+    //  C675 R2: the steam cycle is a tool, so the node of pure substances and cycles is published
+    expect(hidden).not.toContain("pure-fluids-cycles");
     const shown = new Set(METHOD_FAMILIES.map((f) => f.id));
     for (const h of hidden) expect(shown.has(h), h).toBe(false);
     for (const f of METHOD_FAMILIES) for (const s of f.steps) expect(towrite).not.toContain(s.tool);
@@ -155,7 +156,6 @@ describe("?family= and ?node= accept any node of the tree", () => {
   it("an unknown or unpublished id goes back to the home, no error", () => {
     expect(withUrl("?workspace=methods&family=no-such-node")).toBeNull();
     expect(withUrl("?workspace=methods&family=balances")).toBeNull();
-    expect(withUrl("?workspace=methods&family=pure-fluids-cycles")).toBeNull();
     expect(nodeEntryTool(undefined)).toBeNull();
   });
 });

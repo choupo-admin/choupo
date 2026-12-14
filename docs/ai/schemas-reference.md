@@ -120,7 +120,7 @@ A stirred RETENTATE vessel behind a membrane (choupoBatch): the batch half of th
 | `P_feed` | ✓ | number | Pa | Retentate-side pressure; the transmembrane pressure is P_feed - P_permeate. |
 | `P_permeate` | ✓ | number | Pa |  |
 | `k_film` | ✓ | number | m/s | Concentration-polarisation coefficient, DECLARED by the case: the unit refuses without it rather than inventing a correlation for a stirr… |
-| `osmotic` | ✓ | object | — | The same block the steady module reads: `model vanHoff;` or `model pitzer;`. |
+| `osmotic` |   | object | — | The same block the steady module reads: `model vanHoff;` or `model pitzer;`. |
 | `fouling` |   | object | — | OPTIONAL. Resistance in series on the permeance handed to the transport law, 1/A_eff = 1/A_w + r_f(v), v = V_permeated/A, applied where t… |
 
 ## `batchDryer`  (batchDryer operation)

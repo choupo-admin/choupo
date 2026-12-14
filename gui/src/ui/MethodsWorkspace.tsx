@@ -353,6 +353,15 @@ const OverpressureTool = lazy(() =>
 const StackDispersionTool = lazy(() =>
   import("./methods/StackDispersionTool.js")
     .then((m) => ({ default: m.StackDispersionTool })));
+const ElectrolyteTemperatureTool = lazy(() =>
+  import("./methods/ElectrolyteTemperatureTool.js")
+    .then((m) => ({ default: m.ElectrolyteTemperatureTool })));
+const ElectrolyteEngineeringTool = lazy(() =>
+  import("./methods/ElectrolyteEngineeringTool.js")
+    .then((m) => ({ default: m.ElectrolyteEngineeringTool })));
+const ElectrolyteParameterSetsTool = lazy(() =>
+  import("./methods/ElectrolyteParameterSetsTool.js")
+    .then((m) => ({ default: m.ElectrolyteParameterSetsTool })));
 const ElectrolyteModelsTool = lazy(() =>
   import("./methods/ElectrolyteModelsTool.js")
     .then((m) => ({ default: m.ElectrolyteModelsTool })));
@@ -491,6 +500,9 @@ const PhaseContactTool = lazy(() =>
 const ThermoExperimentsTool = lazy(() =>
   import("./methods/ThermoExperimentsTool.js")
     .then((m) => ({ default: m.ThermoExperimentsTool })));
+const RankineCycleTool = lazy(() =>
+  import("./methods/RankineCycleTool.js")
+    .then((m) => ({ default: m.RankineCycleTool })));
 const ThermodynamicSystemTool = lazy(() =>
   import("./methods/ThermodynamicSystemTool.js")
     .then((m) => ({ default: m.ThermodynamicSystemTool })));
@@ -740,6 +752,9 @@ export function MethodsWorkspace() {
               : tool === "column-network" ? <ColumnNetworkTool />
               : tool === "adsorption-isotherms" ? <AdsorptionIsothermsTool />
               : tool === "electrolyte-models" ? <ElectrolyteModelsTool />
+              : tool === "electrolyte-engineering" ? <ElectrolyteEngineeringTool />
+              : tool === "electrolyte-parameter-sets" ? <ElectrolyteParameterSetsTool />
+              : tool === "electrolyte-temperature" ? <ElectrolyteTemperatureTool />
               : tool === "batch-adsorption" ? <BatchAdsorptionTool />
               : tool === "adsorbent-selection" ? <AdsorbentSelectionTool />
               : tool === "chromatography" ? <ChromatographyTool />
@@ -778,6 +793,7 @@ export function MethodsWorkspace() {
               : tool === "flow-in-a-line" ? <FlowInALineTool />
               : tool === "reactor-balances" ? <ReactorBalancesTool />
               : tool === "thermodynamic-system" ? <ThermodynamicSystemTool />
+              : tool === "rankine-cycle" ? <RankineCycleTool />
               : tool === "thermo-experiments" ? <ThermoExperimentsTool />
               : tool === "which-towel-dries-first" ? <WhichTowelTool />
               : tool === "why-did-it-not-dry" ? <WhyDidItNotDryTool />

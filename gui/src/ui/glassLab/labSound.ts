@@ -16,6 +16,8 @@ export interface LabSound {
   voice(name: VoiceName): Voice;
   /** a one-off thud (a weight falling) */
   thud(level?: number): void;
+  /** a one-off blip (an event), pitch as a ratio of the blip voice's 1300 Hz; silent before enable() or when muted */
+  ping(pitch?: number, level?: number): void;
   dispose(): void;
 }
 type Ctor = new () => AudioContext;
@@ -90,6 +92,7 @@ export function createLabSound(ctor?: Ctor): LabSound {
     setMuted(m) { muted = m; if (master) master.gain.value = m ? 0 : 0.5; },
     voice: (n) => voices[n],
     thud(level = 0.8) { if (on && !muted) blip(70, clamp01(level), 0.25, 0.5); },
+    ping(pitch = 1, level = 0.8) { if (on && !muted) blip(1300 * pitch, clamp01(level), 0.12, 1.4); },
     dispose() {
       disposed = true; on = false;
       timers.forEach(clearTimeout); timers.clear();

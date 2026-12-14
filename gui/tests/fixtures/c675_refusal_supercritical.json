@@ -1,0 +1,5 @@
+{
+ "_comment": "REAL ENGINE REFUSAL of tutorials/steady/power/rankine05_condensing_cycle run natively (2026-12-14, C675 R4) with boiler pressure 250 bar, steam temperature 773.15 K (above the 22.064 MPa critical pressure); exit 2; the first ERROR line of the log, unedited.",
+ "exit": 2,
+ "error": "ERROR: IF97 region 4: Tsat(p) called at p = 25 MPa -- the backward saturation equation is valid for 611.213 Pa <= p <= 22.064 MPa only (no extrapolation)"
+}

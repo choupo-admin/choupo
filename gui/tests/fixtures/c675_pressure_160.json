@@ -1,0 +1,430 @@
+{
+ "_comment": "REAL ENGINE OUTPUT of tutorials/steady/power/rankine05_condensing_cycle run natively (2026-12-14, C675 R3, prediction run) with knobs {'boilerPressure': 160}; exit 0; unedited.",
+ "exit": 0,
+ "result": {
+  "version": 1,
+  "converged": true,
+  "seal": {
+   "verdict": "pinned"
+  },
+  "citation": {
+   "engineVersion": "Choupo-dev",
+   "commit": "09b85bd10b",
+   "citations": [],
+   "text": "HOW TO CITE\n\nChoupo, the software:\n\n  Geraldes, V. (2026). Choupo \u2014 Open-source Chemical Process Simulator (version Choupo-dev, commit 09b85bd10b) [Computer software]. https://github.com/choupo-admin/choupo\n\n  Choupo has no DOI yet.  Cite the repository URL with the version and commit above: together they name the exact engine that ran.  Licence: GPL-3.0-or-later.\n\nThis case declares no primary sources: a `citations ( \"...\" );` list in its system/controlDict would name them here.\n\nGenerated from CITATION.cff, the case's system/controlDict and the engine's version stamp -- edit those, never this text.\n"
+  },
+  "components": [
+   "water"
+  ],
+  "componentMolarMass": {
+   "water": 18.015
+  },
+  "streamsNote": "F/composition/F_mass/H = the OVERALL stream material incl. solids (as converged/<stream>); H [J/mol] overall molar enthalpy, H_kW = F*H the total enthalpy flow, elements datum; vf = vapour fraction of the FLUID portion; F_solid_mass/solids/organicLiquid/speciation locate parts of the same material",
+  "streams": {
+   "condensate": {
+    "F": 0.001,
+    "T": 318.957548207,
+    "P": 10000,
+    "vf": 0,
+    "H": 3455.49849791,
+    "H_kW": 3.45549849791,
+    "F_mass": 0.018015,
+    "F_solid_mass": 0,
+    "composition": {
+     "water": 1
+    }
+   },
+   "feedwater": {
+    "F": 0.001,
+    "T": 320.476723165,
+    "P": 16000000,
+    "vf": 0,
+    "H": 3819.2678842,
+    "H_kW": 3.8192678842,
+    "F_mass": 0.018015,
+    "F_solid_mass": 0,
+    "composition": {
+     "water": 1
+    }
+   },
+   "superheatedSteam": {
+    "F": 0.001,
+    "T": 773.15,
+    "P": 16000000,
+    "vf": 1,
+    "H": 59401.0286545,
+    "H_kW": 59.4010286545,
+    "F_mass": 0.018015,
+    "F_solid_mass": 0,
+    "composition": {
+     "water": 1
+    }
+   },
+   "wetExhaust": {
+    "F": 0.001,
+    "T": 318.957548207,
+    "P": 10000,
+    "vf": 0.835700210708,
+    "H": 39468.5154392,
+    "H_kW": 39.4685154392,
+    "F_mass": 0.018015,
+    "F_solid_mass": 0,
+    "composition": {
+     "water": 1
+    }
+   }
+  },
+  "problemDivergence": [],
+  "kpis": {
+   "boiler": {
+    "F": 0.001,
+    "P": 16000000,
+    "Q": 55581.7607703,
+    "Q_kW": 55.5817607703,
+    "Q_latent_kW": 16.7743517447,
+    "Q_sensible_kW": 38.8074090256,
+    "T_in": 320.476723165,
+    "T_out": 773.15,
+    "Tsat": 620.506534446,
+    "vf_in": 0,
+    "vf_out": 1
+   },
+   "condenser": {
+    "F": 0.001,
+    "P": 10000,
+    "Q": -36013.0169413,
+    "Q_kW": -36.0130169413,
+    "Q_latent_kW": -36.0130169413,
+    "Q_sensible_kW": 4.26325641456e-14,
+    "T_in": 318.957548207,
+    "T_out": 318.957548207,
+    "Tsat": 318.957548207,
+    "vf_in": 0.835700210708,
+    "vf_out": 0
+   },
+   "feedPump": {
+    "F": 0.001,
+    "P_in": 10000,
+    "P_out": 16000000,
+    "T_in": 318.957548207,
+    "T_out": 320.476723165,
+    "W_hydraulic": 291.015509033,
+    "W_shaft": 363.769386291,
+    "W_shaft_kW": 0.363769386291,
+    "dP": 15990000,
+    "dT": 1.51917495821,
+    "eta": 0.8,
+    "head_m": 1647.25635742,
+    "v_molar_liq": 1.81998442172e-05
+   },
+   "steamTurbine": {
+    "F": 0.001,
+    "P_in": 16000000,
+    "P_out": 10000,
+    "T_in": 773.15,
+    "T_out": 318.957548207,
+    "T_out_isen": 318.957548207,
+    "W_gen_kW": 19.9325132153,
+    "W_generated": 19932.5132153,
+    "W_shaft": -19932.5132153,
+    "W_shaft_kW": -19.9325132153,
+    "dS_gen": 11.0281362222,
+    "dT": -454.192451793,
+    "dT_isen": -454.192451793,
+    "eta_isen": 0.85,
+    "ratio": 1600
+   }
+  },
+  "convergence": {
+   "Energy balance (global)": [
+    16649.9910571,
+    0,
+    0
+   ],
+   "Mass balance (global)": [
+    0,
+    0,
+    0
+   ],
+   "steamTurbine": [
+    0
+   ]
+  },
+  "recycleLoops": [
+   {
+    "tear": "condensate",
+    "units": [
+     "feedPump",
+     "boiler",
+     "steamTurbine",
+     "condenser"
+    ],
+    "streams": [
+     "condensate",
+     "feedwater",
+     "superheatedSteam",
+     "wetExhaust"
+    ]
+   }
+  ],
+  "energyClosures": [
+   {
+    "unit": "feedPump",
+    "status": "none",
+    "raw_kW": 1.1990408666e-13,
+    "step_kW": 0,
+    "remaining_kW": 1.1990408666e-13,
+    "upstreamWorld": "formulation:gammaPhi|liquid:ideal|vapour:idealGas",
+    "downstreamWorld": "<none declared>",
+    "rule": "no model boundary declared for this unit",
+    "sign": "0",
+    "units": "kW",
+    "magnitude": 0,
+    "normResidual": 0,
+    "criterion": ""
+   },
+   {
+    "unit": "boiler",
+    "status": "none",
+    "raw_kW": 7.1054273576e-15,
+    "step_kW": 0,
+    "remaining_kW": 7.1054273576e-15,
+    "upstreamWorld": "formulation:gammaPhi|liquid:ideal|vapour:idealGas",
+    "downstreamWorld": "<none declared>",
+    "rule": "no model boundary declared for this unit",
+    "sign": "0",
+    "units": "kW",
+    "magnitude": 0,
+    "normResidual": 0,
+    "criterion": ""
+   },
+   {
+    "unit": "steamTurbine",
+    "status": "none",
+    "raw_kW": 0,
+    "step_kW": 0,
+    "remaining_kW": 0,
+    "upstreamWorld": "formulation:gammaPhi|liquid:ideal|vapour:idealGas",
+    "downstreamWorld": "<none declared>",
+    "rule": "no model boundary declared for this unit",
+    "sign": "0",
+    "units": "kW",
+    "magnitude": 0,
+    "normResidual": 0,
+    "criterion": ""
+   },
+   {
+    "unit": "condenser",
+    "status": "none",
+    "raw_kW": -7.1054273576e-15,
+    "step_kW": 0,
+    "remaining_kW": -7.1054273576e-15,
+    "upstreamWorld": "formulation:gammaPhi|liquid:ideal|vapour:idealGas",
+    "downstreamWorld": "<none declared>",
+    "rule": "no model boundary declared for this unit",
+    "sign": "0",
+    "units": "kW",
+    "magnitude": 0,
+    "normResidual": 0,
+    "criterion": ""
+   }
+  ],
+  "utilityAllocation": [
+   {
+    "unit": "boiler",
+    "port": "",
+    "tier": "heating",
+    "utility": "(none adequate)",
+    "duty_kW": 55.5817607703,
+    "T": 773.15,
+    "kg_s": 0,
+    "MW": 0,
+    "eur_h": 0,
+    "allocated": false,
+    "carried": false
+   },
+   {
+    "unit": "condenser",
+    "port": "",
+    "tier": "cooling",
+    "utility": "coolingWater",
+    "duty_kW": -36.0130169413,
+    "T": 318.957548207,
+    "kg_s": 0.861555429217,
+    "MW": 0.0360130169413,
+    "eur_h": 0.0518587443954,
+    "allocated": true,
+    "carried": false
+   },
+   {
+    "unit": "feedPump",
+    "port": "",
+    "tier": "power",
+    "utility": "electricity",
+    "duty_kW": 0.382915143465,
+    "T": -1,
+    "kg_s": 0,
+    "MW": 0.000382915143465,
+    "eur_h": 0.0383221475579,
+    "allocated": true,
+    "carried": false
+   }
+  ],
+  "advisories": [
+   {
+    "category": "validity",
+    "severity": "warning",
+    "locus": "component 'water'",
+    "message": "the declared pure-fluid method IF97 defines the saturation curve of 'water' on 273.15 .. 647.096 K only; asked at T = 773.15 K (ABOVE its critical point, where no saturation curve exists), the component record's own vapour-pressure correlation answers there instead, extrapolated as it is for every other component -- a K-value or humidity at that temperature is not on IF97's curve",
+    "status": "accepted"
+   },
+   {
+    "category": "validity",
+    "severity": "warning",
+    "locus": "component 'water'",
+    "message": "asked at T = 773.15 K, above the IF97 saturation window of 'water', the record's vapour-pressure correlation answers SCALED by the IF97/record ratio at the window edge (647.096 K: factor 1), so the saturation pressure is continuous across the edge -- a numerical join for a solver in transit, not a measured vapour pressure",
+    "status": "accepted"
+   },
+   {
+    "category": "validity",
+    "severity": "warning",
+    "locus": "component 'water'",
+    "message": "vapour pressure requested at T = 773.15 K, ABOVE its critical temperature Tc = 647.14 K -- there is no saturation state there; the value returned is not a vapour pressure",
+    "status": "accepted"
+   },
+   {
+    "category": "validity",
+    "severity": "warning",
+    "locus": "component 'water'",
+    "message": "vapour pressure requested at T = 773.15 K, ABOVE 647.096 K, the upper end of the window where Wagner is evaluated as fitted: below/above it ln Psat is CONTINUED linearly in 1/T with the value and slope it has there, so Psat and its slope stay continuous and finite for a solver in transit (this T is above Tc = 647.14 K: no saturation state exists) -- a numerical surface, not a vapour pressure",
+    "status": "accepted"
+   },
+   {
+    "category": "model",
+    "severity": "info",
+    "locus": "turbine 'steamTurbine'",
+    "message": "the discharge CONDENSES at 318.96 K, 0.1000 bar: V/F = 0.8357, condensate 2.9599e-03 kg/s (the values of the pass that first raised this; a recycle re-solves them and the stream table carries the converged state).  The outlet is priced on its equilibrium phases, the surface the energy report uses, and published as a two-phase stream (DEV.md 4c C493)",
+    "status": "accepted"
+   },
+   {
+    "category": "model",
+    "severity": "warning",
+    "locus": "turbine 'steamTurbine'",
+    "message": "exhaust moisture 16.4 % above the 12.0 % erosion limit of the last stages: real designs reheat (a second heater and turbine section) or drain the liquid between stages; the numbers here are the ideal equilibrium expansion and are NOT changed by this advisory",
+    "status": "accepted"
+   }
+  ],
+  "propertySources": {
+   "used": [
+    {
+     "unit": "feedPump",
+     "consumerType": "pump",
+     "property": "liquidDensity",
+     "sourceId": "pureFluid.IF97",
+     "label": "property kernel: the pure-fluid formulation IAPWS-IF97, liquid branch at the temperature and pressure; at or below the saturation pressure, the saturated liquid at T",
+     "class": "kernel",
+     "kernel": true,
+     "pressure": "applied",
+     "calls": 3,
+     "valueMin": 989.843637396,
+     "valueMax": 989.843869636,
+     "TMin": 318.957,
+     "TMax": 318.957548207,
+     "PMin": 10000,
+     "PMax": 10000,
+     "leftOut": []
+    }
+   ],
+   "declared": [
+    {
+     "unit": "boiler",
+     "consumerType": "phaseChanger",
+     "property": "liquidDensity",
+     "class": "kernel"
+    },
+    {
+     "unit": "boiler",
+     "consumerType": "phaseChanger",
+     "property": "liquidViscosity",
+     "class": "kernel"
+    },
+    {
+     "unit": "boiler",
+     "consumerType": "phaseChanger",
+     "property": "surfaceTension",
+     "class": "kernel"
+    },
+    {
+     "unit": "condenser",
+     "consumerType": "phaseChanger",
+     "property": "liquidDensity",
+     "class": "kernel"
+    },
+    {
+     "unit": "condenser",
+     "consumerType": "phaseChanger",
+     "property": "liquidViscosity",
+     "class": "kernel"
+    },
+    {
+     "unit": "condenser",
+     "consumerType": "phaseChanger",
+     "property": "surfaceTension",
+     "class": "kernel"
+    },
+    {
+     "unit": "feedPump",
+     "consumerType": "pump",
+     "property": "liquidDensity",
+     "class": "kernel"
+    }
+   ],
+   "declaredNotUsed": [
+    "boiler (phaseChanger) liquidDensity",
+    "boiler (phaseChanger) liquidViscosity",
+    "boiler (phaseChanger) surfaceTension",
+    "condenser (phaseChanger) liquidDensity",
+    "condenser (phaseChanger) liquidViscosity",
+    "condenser (phaseChanger) surfaceTension"
+   ],
+   "mismatches": [],
+   "pricedTwice": [],
+   "constantBesideComputed": [],
+   "modelParameters": []
+  },
+  "componentCoverage": [
+   {
+    "name": "water",
+    "criticals": true,
+    "psat": true,
+    "vliq": true,
+    "cpIdealGas": true,
+    "gibbs": true,
+    "nonvolatile": false
+   }
+  ],
+  "globalEnergyBoundary": {
+   "H_feeds_kW": 0,
+   "Q_boundary_kW": -1.20792265079e-13,
+   "Q_heat_kW": 19.568743829,
+   "W_shaft_kW": -19.568743829,
+   "H_products_kW": 0,
+   "residual_kW": -1.20792265079e-13,
+   "residual_pct": -1.07955242127e-13,
+   "residual_pct_available": true,
+   "residual_denom_kW": 111.891060313,
+   "residual_basis": "energy exchanged (the larger of: sum of |declared duties and work|, and |Q boundary|)",
+   "n_feeds": 0,
+   "n_products": 0,
+   "n_gap": 0,
+   "noBoundary": false,
+   "datum": "elements"
+  }
+ },
+ "files": {
+  "reports/balances/entropyBalance_byUnit.csv": "unit,type,S_in_W_per_K,S_out_W_per_K,sum_Q_over_T_W_per_K,S_gen_W_per_K,tolerance_W_per_K,Q_heat_kW,T_heat_received_K,T_heat_rejected_K,S_gen_without_implied_heat_W_per_K,outcome,reason,detail,heat_basis\nfeedPump,pump,1.169566e+01,1.192608e+01,0.000000e+00,2.304162e-01,4.025067e-04,0.000000e+00,320.477,318.958,2.304162e-01,HOLDS,,,none\nboiler,boiler,1.192608e+01,1.135762e+02,7.189001e+01,2.976009e+01,1.421312e-03,5.558176e+01,773.150,320.477,2.976009e+01,HOLDS,,,declared duty at the unit's stream temperature (hottest for a heat received; coldest for a heat rejected)\nsteamTurbine,turbine,1.135762e+02,1.246043e+02,0.000000e+00,1.102814e+01,2.548094e-03,0.000000e+00,773.150,318.958,1.102814e+01,HOLDS,,,none\ncondenser,condenser,1.246043e+02,1.169566e+01,-1.129085e+02,-1.591663e-04,1.529289e-03,-3.601302e+01,318.958,318.958,-1.591663e-04,HOLDS,,,declared duty at the unit's stream temperature (hottest for a heat received; coldest for a heat rejected)\nPLANT,,0.000000e+00,0.000000e+00,-4.101849e+01,4.101849e+01,5.901202e-03,1.956874e+01,,,,HOLDS,,,sum of unit rows\n",
+  "reports/balances/exergyBalance_byUnit.csv": "unit,type,Ex_in_kW,Ex_out_kW,W_kW,Ex_heat_kW,Ex_destroyed_kW,efficiency,outcome,reason,Ex_boundary_kW,W_sep_min_kW,Ex_residual_kW,eta_II,W_sep_min_reason\nfeedPump,pump,-3.156365e-02,2.635071e-01,3.637694e-01,0.000000e+00,6.869860e-02,0.8111,HOLDS,,,,,,\nboiler,boiler,2.635071e-01,2.553829e+01,0.000000e+00,3.414775e+01,8.872972e+00,0.7402,HOLDS,,,,,,\nsteamTurbine,turbine,2.553829e+01,2.317738e+00,-1.993251e+01,0.000000e+00,3.288039e+00,0.8584,HOLDS,,,,,,\ncondenser,condenser,2.317738e+00,-3.156365e-02,0.000000e+00,-2.349349e+00,-4.745544e-05,,HOLDS,,,,,,\nPLANT,,0.000000e+00,0.000000e+00,-1.956874e+01,3.179841e+01,1.222966e+01,0.6154,HOLDS,,-3.179841e+01,0.000000e+00,-3.179841e+01,,no net shaft work supplied\n",
+  "reports/balances/exergyBalance.meta": "key,value\nengine,Choupo-dev\nT0_K,298.15\nexergyOfAStream,\"H - T0 S on the elements datum (no dead-state composition): only differences across a unit are meaningful\"\nexergyOfHeat,\"Q (1 - T0/T) at the temperature the entropy balance used\"\ndestroyed,\"T0 S_gen (Gouy-Stodola); S_gen from entropyBalance_byUnit.csv\"\nefficiency,\"1 - destroyed/(work + heat exergy supplied) where one is supplied; else work delivered/(work delivered + destroyed); empty where neither is defined or the value leaves [0;1]\"\nEx_boundary_kW,\"SECTOR and PLANT rows: Ex_out - Ex_in - Ex_heat over the boundary streams (exergy delivered to the outlets); not the least work of separation\"\nW_sep_min_kW,\"SECTOR and PLANT rows: sum G(outlet) - sum G(inlet), each boundary stream's composition re-priced as a liquid at (T0, 101325 Pa) through the package (electrolytes: the aqueous caloric door); blank with the reason where it refuses\"\nEx_residual_kW,\"Ex_boundary - W_sep_min: residual pressure and heat leaving with the outlets\"\neta_II,\"W_sep_min / net shaft work supplied (blank where no net work is supplied)\"\nseverity,ALARM\n",
+  "reports/balances/entropyBalance.meta": "key,value\nengine,Choupo-dev\nlaw,\"S_gen = S_out - S_in - sum(Q/T) >= -tolerance\"\nseverity,ALARM\nrelativeTolerance,1e-05\ntoleranceScale,\"sum|F s| + R sum F over the unit's streams\"\nentropySource,\"the run's package on the formation datum; each phase of a two-phase stream at its own composition\"\nheatTemperature,\"no case declares a source temperature for a bare duty: a heat received is taken at the unit's hottest stream; a heat rejected at its coldest; S_gen is therefore a lower bound\"\nutilityStreams,\"counted as material: their entropy is in S_in and S_out; not in sum(Q/T)\"\ngroups,\"SECTOR and PLANT rows: S_gen summed over members; S_in and S_out over the streams crossing the group boundary\"\nholds,4\nviolates,0\nnotJudged,0\n"
+ }
+}

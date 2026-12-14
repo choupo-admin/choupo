@@ -1,0 +1,188 @@
+{
+ "_comment": "REAL ENGINE OUTPUT of tutorials/steady/power/rankine05_condensing_cycle run natively (2026-12-14, C675 rankine-cycle) with knobs {\"boilerPressure\": 200, \"steamTemperature\": 873.15}; exit 0; the result block's keys the page reads, unedited.",
+ "exit": 0,
+ "result": {
+  "converged": true,
+  "streams": {
+   "condensate": {
+    "F": 0.001,
+    "T": 318.957548207,
+    "P": 10000,
+    "vf": 0,
+    "H": 3455.49849791,
+    "H_kW": 3.45549849791,
+    "F_mass": 0.018015,
+    "F_solid_mass": 0,
+    "composition": {
+     "water": 1
+    }
+   },
+   "feedwater": {
+    "F": 0.001,
+    "T": 320.864407732,
+    "P": 20000000,
+    "vf": 0,
+    "H": 3910.26710529,
+    "H_kW": 3.91026710529,
+    "F_mass": 0.018015,
+    "F_solid_mass": 0,
+    "composition": {
+     "water": 1
+    }
+   },
+   "superheatedSteam": {
+    "F": 0.001,
+    "T": 873.15,
+    "P": 20000000,
+    "vf": 1,
+    "H": 63759.1553257,
+    "H_kW": 63.7591553257,
+    "F_mass": 0.018015,
+    "F_solid_mass": 0,
+    "composition": {
+     "water": 1
+    }
+   },
+   "wetExhaust": {
+    "F": 0.001,
+    "T": 318.957548207,
+    "P": 10000,
+    "vf": 0.87389312213,
+    "H": 41114.3711521,
+    "H_kW": 41.1143711521,
+    "F_mass": 0.018015,
+    "F_solid_mass": 0,
+    "composition": {
+     "water": 1
+    }
+   }
+  },
+  "kpis": {
+   "boiler": {
+    "F": 0.001,
+    "P": 20000000,
+    "Q": 59848.8882204,
+    "Q_kW": 59.8488882204,
+    "Q_latent_kW": 10.5259229587,
+    "Q_sensible_kW": 49.3229652617,
+    "T_in": 320.864407732,
+    "T_out": 873.15,
+    "Tsat": 638.895911546,
+    "vf_in": 0,
+    "vf_out": 1
+   },
+   "condenser": {
+    "F": 0.001,
+    "P": 10000,
+    "Q": -37658.8726542,
+    "Q_kW": -37.6588726542,
+    "Q_latent_kW": -37.6588726542,
+    "Q_sensible_kW": 4.26325641456e-14,
+    "T_in": 318.957548207,
+    "T_out": 318.957548207,
+    "Tsat": 318.957548207,
+    "vf_in": 0.87389312213,
+    "vf_out": 0
+   },
+   "feedPump": {
+    "F": 0.001,
+    "P_in": 10000,
+    "P_out": 20000000,
+    "T_in": 318.957548207,
+    "T_out": 320.864407732,
+    "W_hydraulic": 363.814885902,
+    "W_shaft": 454.768607377,
+    "W_shaft_kW": 0.454768607377,
+    "dP": 19990000,
+    "dT": 1.90685952478,
+    "eta": 0.8,
+    "head_m": 2059.32799155,
+    "v_molar_liq": 1.81998442172e-05
+   },
+   "steamTurbine": {
+    "F": 0.001,
+    "P_in": 20000000,
+    "P_out": 10000,
+    "T_in": 873.15,
+    "T_out": 318.957548207,
+    "T_out_isen": 318.957548207,
+    "W_gen_kW": 22.6447841736,
+    "W_generated": 22644.7841736,
+    "W_shaft": -22644.7841736,
+    "W_shaft_kW": -22.6447841736,
+    "dS_gen": 12.5287645311,
+    "dT": -554.192451793,
+    "dT_isen": -554.192451793,
+    "eta_isen": 0.85,
+    "ratio": 2000
+   }
+  },
+  "utilityAllocation": [
+   {
+    "unit": "boiler",
+    "port": "",
+    "tier": "heating",
+    "utility": "(none adequate)",
+    "duty_kW": 59.8488882204,
+    "T": 873.15,
+    "kg_s": 0,
+    "MW": 0,
+    "eur_h": 0,
+    "allocated": false,
+    "carried": false
+   },
+   {
+    "unit": "condenser",
+    "port": "",
+    "tier": "cooling",
+    "utility": "coolingWater",
+    "duty_kW": -37.6588726542,
+    "T": 318.957548207,
+    "kg_s": 0.900929967803,
+    "MW": 0.0376588726542,
+    "eur_h": 0.054228776622,
+    "allocated": true,
+    "carried": false
+   },
+   {
+    "unit": "feedPump",
+    "port": "",
+    "tier": "power",
+    "utility": "electricity",
+    "duty_kW": 0.478703797239,
+    "T": -1,
+    "kg_s": 0,
+    "MW": 0.000478703797239,
+    "eur_h": 0.0479086760277,
+    "allocated": true,
+    "carried": false
+   }
+  ],
+  "globalEnergyBoundary": {
+   "H_feeds_kW": 0,
+   "Q_boundary_kW": -2.13162820728e-13,
+   "Q_heat_kW": 22.1900155662,
+   "W_shaft_kW": -22.1900155662,
+   "H_products_kW": 0,
+   "residual_kW": -2.13162820728e-13,
+   "residual_pct": -1.76741206041e-13,
+   "residual_pct_available": true,
+   "residual_denom_kW": 120.607313656,
+   "residual_basis": "energy exchanged (the larger of: sum of |declared duties and work|, and |Q boundary|)",
+   "n_feeds": 0,
+   "n_products": 0,
+   "n_gap": 0,
+   "noBoundary": false,
+   "datum": "elements"
+  },
+  "componentMolarMass": {
+   "water": 18.015
+  }
+ },
+ "files": {
+  "reports/balances/entropyBalance_byUnit.csv": "unit,type,S_in_W_per_K,S_out_W_per_K,sum_Q_over_T_W_per_K,S_gen_W_per_K,tolerance_W_per_K,Q_heat_kW,T_heat_received_K,T_heat_rejected_K,S_gen_without_implied_heat_W_per_K,outcome,reason,detail,heat_basis\nfeedPump,pump,1.169566e+01,1.198442e+01,0.000000e+00,2.887553e-01,4.030901e-04,0.000000e+00,320.864,318.958,2.887553e-01,HOLDS,,,none\nboiler,boiler,1.198442e+01,1.172357e+02,6.854365e+01,3.670760e+01,1.458490e-03,5.984889e+01,873.150,320.864,3.670760e+01,HOLDS,,,declared duty at the unit's stream temperature (hottest for a heat received; coldest for a heat rejected)\nsteamTurbine,turbine,1.172357e+02,1.297644e+02,0.000000e+00,1.252876e+01,2.636290e-03,0.000000e+00,873.150,318.958,1.252876e+01,HOLDS,,,none\ncondenser,condenser,1.297644e+02,1.169566e+01,-1.180686e+02,-1.664405e-04,1.580890e-03,-3.765887e+01,318.958,318.958,-1.664405e-04,HOLDS,,,declared duty at the unit's stream temperature (hottest for a heat received; coldest for a heat rejected)\nPLANT,,0.000000e+00,0.000000e+00,-4.952495e+01,4.952495e+01,6.078761e-03,2.219002e+01,,,,HOLDS,,,sum of unit rows\n",
+  "reports/balances/exergyBalance_byUnit.csv": "unit,type,Ex_in_kW,Ex_out_kW,W_kW,Ex_heat_kW,Ex_destroyed_kW,efficiency,outcome,reason,Ex_boundary_kW,W_sep_min_kW,Ex_residual_kW,eta_II,W_sep_min_reason\nfeedPump,pump,-3.156365e-02,3.371125e-01,4.547686e-01,0.000000e+00,8.609241e-02,0.8107,HOLDS,,,,,,\nboiler,boiler,3.371125e-01,2.880534e+01,0.000000e+00,3.941260e+01,1.094437e+01,0.7223,HOLDS,,,,,,\nsteamTurbine,turbine,2.880534e+01,2.425105e+00,-2.264478e+01,0.000000e+00,3.735451e+00,0.8584,HOLDS,,,,,,\ncondenser,condenser,2.425105e+00,-3.156365e-02,0.000000e+00,-2.456718e+00,-4.962423e-05,,HOLDS,,,,,,\nPLANT,,0.000000e+00,0.000000e+00,-2.219002e+01,3.695588e+01,1.476587e+01,0.6004,HOLDS,,-3.695588e+01,0.000000e+00,-3.695588e+01,,no net shaft work supplied\n",
+  "reports/balances/exergyBalance.meta": "key,value\nengine,Choupo-dev\nT0_K,298.15\nexergyOfAStream,\"H - T0 S on the elements datum (no dead-state composition): only differences across a unit are meaningful\"\nexergyOfHeat,\"Q (1 - T0/T) at the temperature the entropy balance used\"\ndestroyed,\"T0 S_gen (Gouy-Stodola); S_gen from entropyBalance_byUnit.csv\"\nefficiency,\"1 - destroyed/(work + heat exergy supplied) where one is supplied; else work delivered/(work delivered + destroyed); empty where neither is defined or the value leaves [0;1]\"\nEx_boundary_kW,\"SECTOR and PLANT rows: Ex_out - Ex_in - Ex_heat over the boundary streams (exergy delivered to the outlets); not the least work of separation\"\nW_sep_min_kW,\"SECTOR and PLANT rows: sum G(outlet) - sum G(inlet), each boundary stream's composition re-priced as a liquid at (T0, 101325 Pa) through the package (electrolytes: the aqueous caloric door); blank with the reason where it refuses\"\nEx_residual_kW,\"Ex_boundary - W_sep_min: residual pressure and heat leaving with the outlets\"\neta_II,\"W_sep_min / net shaft work supplied (blank where no net work is supplied)\"\nseverity,ALARM\n",
+  "reports/balances/entropyBalance.meta": "key,value\nengine,Choupo-dev\nlaw,\"S_gen = S_out - S_in - sum(Q/T) >= -tolerance\"\nseverity,ALARM\nrelativeTolerance,1e-05\ntoleranceScale,\"sum|F s| + R sum F over the unit's streams\"\nentropySource,\"the run's package on the formation datum; each phase of a two-phase stream at its own composition\"\nheatTemperature,\"no case declares a source temperature for a bare duty: a heat received is taken at the unit's hottest stream; a heat rejected at its coldest; S_gen is therefore a lower bound\"\nutilityStreams,\"counted as material: their entropy is in S_in and S_out; not in sum(Q/T)\"\ngroups,\"SECTOR and PLANT rows: S_gen summed over members; S_in and S_out over the streams crossing the group boundary\"\nholds,4\nviolates,0\nnotJudged,0\n"
+ }
+}

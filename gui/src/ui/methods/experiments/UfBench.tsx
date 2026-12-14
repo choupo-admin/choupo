@@ -39,9 +39,9 @@ export const UF_THEORY_LABEL = "sec:uf-gel-plateau";
 const sig = (n: number) => (v: number | null | undefined): string =>
   typeof v === "number" && Number.isFinite(v) ? String(Number(v.toPrecision(n))) : "—";
 const g3 = sig(3), g4 = sig(4);
-const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 4 } as const;
+export const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 4 } as const;
 const SCROLL = { overflowX: "auto", maxWidth: "100%" } as const;
-const PALETTE = ["blue", "teal", "orange", "grape", "red", "cyan"].map((c) => `var(--mantine-color-${c}-6)`);
+export const PALETTE = ["blue", "teal", "orange", "grape", "red", "cyan"].map((c) => `var(--mantine-color-${c}-6)`);
 const INK = "var(--mantine-color-text)";
 const GRID = "var(--mantine-color-default-border)";
 
@@ -49,11 +49,11 @@ const num = (s: string | undefined): number => (s === undefined || s.trim() === 
 
 // ---- one small plot ------------------------------------------------------------
 
-interface Series {
+export interface Series {
   key: string; label: string; color: string; pts: { x: number; y: number }[];
   line?: boolean; dash?: boolean; marker?: "circle" | "square" | "triangle"; open?: boolean;
 }
-interface VLine { x: number; label: string; color: string; dash?: boolean }
+export interface VLine { x: number; label: string; color: string; dash?: boolean }
 
 function ticks(lo: number, hi: number): number[] {
   const raw = (hi - lo) / 5, mag = 10 ** Math.floor(Math.log10(raw));
@@ -63,7 +63,7 @@ function ticks(lo: number, hi: number): number[] {
   return out;
 }
 
-function Plot({ id, xlabel, ylabel, xr, yr, series, vlines = [], xtickFmt }: {
+export function Plot({ id, xlabel, ylabel, xr, yr, series, vlines = [], xtickFmt }: {
   id: string; xlabel: string; ylabel: string; xr: [number, number]; yr: [number, number];
   series: Series[]; vlines?: VLine[]; xtickFmt?: (v: number) => string;
 }): JSX.Element {
@@ -577,7 +577,7 @@ function MeasuredSection({ run }: { run: UfRun }): JSX.Element {
 
 // ---- 6. the problems ----------------------------------------------------------------------
 
-interface Problem { n: number; title: string; statement: string; lines: string[]; error: string; }
+export interface Problem { n: number; title: string; statement: string; lines: string[]; error: string; }
 
 export function ufProblems(run: UfRun = RUN): Problem[] {
   const d = { k: declaredK(run), cg: declaredCg(run) };
@@ -655,7 +655,8 @@ function Problems({ run }: { run: UfRun }): JSX.Element {
 // ---- the chapter --------------------------------------------------------------------------
 
 export function ufBlocks(parts: { bench: React.ReactNode; tables: React.ReactNode; figures: React.ReactNode;
-  optimum: React.ReactNode; measured: React.ReactNode; problems: React.ReactNode }): LessonBlock[] {
+  optimum: React.ReactNode; measured: React.ReactNode; problems: React.ReactNode;
+  plant?: React.ReactNode; cost?: React.ReactNode; plantProblems?: React.ReactNode }): LessonBlock[] {
   const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
   const step = (id: string, n: number, ...after: Piece[]): LessonBlock =>
     ({ id, title: UF_STEPS.find((s) => s.n === n)!.title, pieces: [{ kind: "step", n }, ...after] });
@@ -668,6 +669,9 @@ export function ufBlocks(parts: { bench: React.ReactNode; tables: React.ReactNod
     step("total-time", 4, bench(parts.optimum)),
     { id: "measured", title: "Two student groups' measured data", pieces: [bench(parts.measured)] },
     { id: "problems", title: "Problems", pieces: [bench(parts.problems)] },
+    ...(parts.plant ? [step("plant", 5, bench(parts.plant))] : []),
+    ...(parts.cost ? [{ id: "plant-cost", title: "The cost sheet", pieces: [bench(parts.cost)] }] : []),
+    ...(parts.plantProblems ? [{ id: "plant-problems", title: "Problems 5 to 11: the plant room", pieces: [bench(parts.plantProblems)] }] : []),
   ];
 }
 

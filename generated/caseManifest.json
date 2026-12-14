@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2066,
+  "cases": 2069,
   "witnesses": 16,
   "validationOp": 12,
   "anchored": 48
@@ -22698,6 +22698,34 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/batch/membrane/diafilter04_peg_nacl_concentrate_wash": {
+   "application": "choupoBatch",
+   "unitTypes": [
+    "batchDiafilter"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/batch/membrane/diafilter04b_peg_nacl_wash": {
+   "application": "choupoBatch",
+   "unitTypes": [
+    "batchDiafilter"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/batch/plant/apalutamide01_tablets": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -26373,6 +26401,20 @@
    "hasGolden": true
   },
   "tutorials/props/steam/steam03_if97_region3": {
+   "application": "choupoProps",
+   "ops": [
+    "steamTables"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/props/steam/steam04_rankine_dome": {
    "application": "choupoProps",
    "ops": [
     "steamTables"
@@ -33954,6 +33996,8 @@
     "tutorials/batch/membrane/diafilter01_nf_desalting",
     "tutorials/batch/membrane/diafilter02_fouling_decline",
     "tutorials/batch/membrane/diafilter03_dspmde_batch",
+    "tutorials/batch/membrane/diafilter04_peg_nacl_concentrate_wash",
+    "tutorials/batch/membrane/diafilter04b_peg_nacl_wash",
     "tutorials/batch/reactor/batch01_first_order",
     "tutorials/batch/reactor/batch01b_first_order_eulersi",
     "tutorials/batch/reactor/batch02_adiabatic",
@@ -35467,6 +35511,7 @@
     "tutorials/props/steam/steam01_if97_verification",
     "tutorials/props/steam/steam02_water_transport",
     "tutorials/props/steam/steam03_if97_region3",
+    "tutorials/props/steam/steam04_rankine_dome",
     "tutorials/props/thermo/bubble01_reaction_mass_boiling_point",
     "tutorials/props/thermo/flashSpec01_wet_steam_expansion",
     "tutorials/props/thermo/flashSpec02_window_edges",
@@ -36062,7 +36107,9 @@
    "batchDiafilter": [
     "tutorials/batch/membrane/diafilter01_nf_desalting",
     "tutorials/batch/membrane/diafilter02_fouling_decline",
-    "tutorials/batch/membrane/diafilter03_dspmde_batch"
+    "tutorials/batch/membrane/diafilter03_dspmde_batch",
+    "tutorials/batch/membrane/diafilter04_peg_nacl_concentrate_wash",
+    "tutorials/batch/membrane/diafilter04b_peg_nacl_wash"
    ],
    "batchDryer": [
     "tutorials/batch/drying/dryer01_sucrose_tray",
@@ -39313,6 +39360,8 @@
     "tutorials/batch/membrane/diafilter01_nf_desalting",
     "tutorials/batch/membrane/diafilter02_fouling_decline",
     "tutorials/batch/membrane/diafilter03_dspmde_batch",
+    "tutorials/batch/membrane/diafilter04_peg_nacl_concentrate_wash",
+    "tutorials/batch/membrane/diafilter04b_peg_nacl_wash",
     "tutorials/batch/plant/apalutamide01_tablets",
     "tutorials/batch/plant/donepezil01_tablets",
     "tutorials/batch/plant/donepezil02_two_strengths",
@@ -39470,6 +39519,7 @@
     "tutorials/props/steam/steam01_if97_verification",
     "tutorials/props/steam/steam02_water_transport",
     "tutorials/props/steam/steam03_if97_region3",
+    "tutorials/props/steam/steam04_rankine_dome",
     "tutorials/props/thermo/bubble01_reaction_mass_boiling_point",
     "tutorials/props/thermo/flashSpec01_wet_steam_expansion",
     "tutorials/props/thermo/flashSpec02_window_edges",
@@ -42256,7 +42306,8 @@
    ],
    "steamTables": [
     "tutorials/props/steam/steam01_if97_verification",
-    "tutorials/props/steam/steam03_if97_region3"
+    "tutorials/props/steam/steam03_if97_region3",
+    "tutorials/props/steam/steam04_rankine_dome"
    ],
    "table": [
     "tutorials/props/estimate/estimate_acetone",

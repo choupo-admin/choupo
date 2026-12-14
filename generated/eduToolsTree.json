@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 134,
+      "chapterCount": 138,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -57,6 +57,12 @@
           "label": "Experiments",
           "why": "A prediction typed first, then the engine's reading: the adiabatic piston, reversible against sudden.",
           "href": "/app/?workspace=methods&tool=thermo-experiments"
+        },
+        {
+          "tool": "rankine-cycle",
+          "label": "Steam cycle",
+          "why": "Electricity from heat: the four devices of a steam power plant, the balances of the cycle, why heat is rejected, and the cycle on the T-s and h-s diagrams.",
+          "href": "/app/?workspace=methods&tool=rankine-cycle"
         },
         {
           "tool": "two-roots",
@@ -180,9 +186,27 @@
         },
         {
           "tool": "electrolyte-models",
-          "label": "Activity models",
+          "label": "Equations and the 25 °C tables",
           "why": "Davies, Pitzer and eNRTL against measured activities",
           "href": "/app/?workspace=methods&tool=electrolyte-models"
+        },
+        {
+          "tool": "electrolyte-engineering",
+          "label": "Engineering family",
+          "why": "Bromley and Meissner: one parameter per salt, and where the families part.",
+          "href": "/app/?workspace=methods&tool=electrolyte-engineering"
+        },
+        {
+          "tool": "electrolyte-parameter-sets",
+          "label": "Parameter sets and solubility",
+          "why": "Ion pairs, coefficients and solubility constants are one set: gypsum on three states of the records.",
+          "href": "/app/?workspace=methods&tool=electrolyte-parameter-sets"
+        },
+        {
+          "tool": "electrolyte-temperature",
+          "label": "Temperature",
+          "why": "Where the temperature dependence comes from: KCl against measurement at 40, 60 and 80 °C, a pair outside its window, and the solid.",
+          "href": "/app/?workspace=methods&tool=electrolyte-temperature"
         },
         {
           "tool": "salt-mixing",
@@ -949,7 +973,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 29,
+      "chapterCount": 33,
       "chapters": [
         {
           "tool": "thermodynamic-system",
@@ -980,6 +1004,12 @@
           "label": "Experiments",
           "why": "A prediction typed first, then the engine's reading: the adiabatic piston, reversible against sudden.",
           "href": "/app/?workspace=methods&tool=thermo-experiments"
+        },
+        {
+          "tool": "rankine-cycle",
+          "label": "Steam cycle",
+          "why": "Electricity from heat: the four devices of a steam power plant, the balances of the cycle, why heat is rejected, and the cycle on the T-s and h-s diagrams.",
+          "href": "/app/?workspace=methods&tool=rankine-cycle"
         },
         {
           "tool": "two-roots",
@@ -1103,9 +1133,27 @@
         },
         {
           "tool": "electrolyte-models",
-          "label": "Activity models",
+          "label": "Equations and the 25 °C tables",
           "why": "Davies, Pitzer and eNRTL against measured activities",
           "href": "/app/?workspace=methods&tool=electrolyte-models"
+        },
+        {
+          "tool": "electrolyte-engineering",
+          "label": "Engineering family",
+          "why": "Bromley and Meissner: one parameter per salt, and where the families part.",
+          "href": "/app/?workspace=methods&tool=electrolyte-engineering"
+        },
+        {
+          "tool": "electrolyte-parameter-sets",
+          "label": "Parameter sets and solubility",
+          "why": "Ion pairs, coefficients and solubility constants are one set: gypsum on three states of the records.",
+          "href": "/app/?workspace=methods&tool=electrolyte-parameter-sets"
+        },
+        {
+          "tool": "electrolyte-temperature",
+          "label": "Temperature",
+          "why": "Where the temperature dependence comes from: KCl against measurement at 40, 60 and 80 °C, a pair outside its window, and the solid.",
+          "href": "/app/?workspace=methods&tool=electrolyte-temperature"
         },
         {
           "tool": "salt-mixing",
@@ -1198,18 +1246,20 @@
       "entry": null,
       "sequence": false,
       "lookup": false,
-      "published": false,
-      "chapterCount": 0,
-      "chapters": [],
+      "published": true,
+      "chapterCount": 1,
+      "chapters": [
+        {
+          "tool": "rankine-cycle",
+          "label": "Steam cycle",
+          "why": "Electricity from heat: the four devices of a steam power plant, the balances of the cycle, why heat is rejected, and the cycle on the T-s and h-s diagrams.",
+          "href": "/app/?workspace=methods&tool=rankine-cycle"
+        }
+      ],
       "toWrite": [
         {
           "id": "pure-fluid-states",
           "title": "Entry: the P-v-T surface, saturation, quality",
-          "backlog": null
-        },
-        {
-          "id": "rankine-cycle",
-          "title": "Rankine cycle (waits on C675)",
           "backlog": null
         }
       ],
@@ -1562,7 +1612,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 4,
+      "chapterCount": 7,
       "chapters": [
         {
           "tool": "bjerrum",
@@ -1572,9 +1622,27 @@
         },
         {
           "tool": "electrolyte-models",
-          "label": "Activity models",
+          "label": "Equations and the 25 °C tables",
           "why": "Davies, Pitzer and eNRTL against measured activities",
           "href": "/app/?workspace=methods&tool=electrolyte-models"
+        },
+        {
+          "tool": "electrolyte-engineering",
+          "label": "Engineering family",
+          "why": "Bromley and Meissner: one parameter per salt, and where the families part.",
+          "href": "/app/?workspace=methods&tool=electrolyte-engineering"
+        },
+        {
+          "tool": "electrolyte-parameter-sets",
+          "label": "Parameter sets and solubility",
+          "why": "Ion pairs, coefficients and solubility constants are one set: gypsum on three states of the records.",
+          "href": "/app/?workspace=methods&tool=electrolyte-parameter-sets"
+        },
+        {
+          "tool": "electrolyte-temperature",
+          "label": "Temperature",
+          "why": "Where the temperature dependence comes from: KCl against measurement at 40, 60 and 80 °C, a pair outside its window, and the solid.",
+          "href": "/app/?workspace=methods&tool=electrolyte-temperature"
         },
         {
           "tool": "salt-mixing",
@@ -1594,6 +1662,57 @@
           "id": "ionic-solutions",
           "title": "Entry: a simple speciation with balances, electroneutrality and activities",
           "backlog": null
+        }
+      ],
+      "seeAlso": []
+    },
+    {
+      "id": "electrolyte-model-choice",
+      "title": "Electrolyte activity models",
+      "path": [
+        "edutools",
+        "thermo",
+        "electrolyte-solutions",
+        "electrolyte-model-choice"
+      ],
+      "line": null,
+      "intro": "Which model a solution needs, where each one holds, and how wrong it is outside: the equations, the engineering family, parameter sets, temperature, and two models side by side.",
+      "entry": "electrolyte-models",
+      "sequence": false,
+      "lookup": false,
+      "published": true,
+      "chapterCount": 4,
+      "chapters": [
+        {
+          "tool": "electrolyte-models",
+          "label": "Equations and the 25 °C tables",
+          "why": "Davies, Pitzer and eNRTL against measured activities",
+          "href": "/app/?workspace=methods&tool=electrolyte-models"
+        },
+        {
+          "tool": "electrolyte-engineering",
+          "label": "Engineering family",
+          "why": "Bromley and Meissner: one parameter per salt, and where the families part.",
+          "href": "/app/?workspace=methods&tool=electrolyte-engineering"
+        },
+        {
+          "tool": "electrolyte-parameter-sets",
+          "label": "Parameter sets and solubility",
+          "why": "Ion pairs, coefficients and solubility constants are one set: gypsum on three states of the records.",
+          "href": "/app/?workspace=methods&tool=electrolyte-parameter-sets"
+        },
+        {
+          "tool": "electrolyte-temperature",
+          "label": "Temperature",
+          "why": "Where the temperature dependence comes from: KCl against measurement at 40, 60 and 80 °C, a pair outside its window, and the solid.",
+          "href": "/app/?workspace=methods&tool=electrolyte-temperature"
+        }
+      ],
+      "toWrite": [
+        {
+          "id": "electrolyte-side-by-side",
+          "title": "Two models side by side",
+          "backlog": "C704 S4"
         }
       ],
       "seeAlso": []
@@ -4264,6 +4383,12 @@
       "referencedFrom": []
     },
     {
+      "id": "rankine-cycle",
+      "home": "pure-fluids-cycles",
+      "family": null,
+      "referencedFrom": []
+    },
+    {
       "id": "thermo-experiments",
       "home": "thermodynamics",
       "family": "thermodynamics",
@@ -4466,8 +4591,26 @@
     },
     {
       "id": "electrolyte-models",
-      "home": "electrolyte-solutions",
-      "family": "electrolyte-solutions",
+      "home": "electrolyte-model-choice",
+      "family": "electrolyte-model-choice",
+      "referencedFrom": []
+    },
+    {
+      "id": "electrolyte-engineering",
+      "home": "electrolyte-model-choice",
+      "family": "electrolyte-model-choice",
+      "referencedFrom": []
+    },
+    {
+      "id": "electrolyte-temperature",
+      "home": "electrolyte-model-choice",
+      "family": "electrolyte-model-choice",
+      "referencedFrom": []
+    },
+    {
+      "id": "electrolyte-parameter-sets",
+      "home": "electrolyte-model-choice",
+      "family": "electrolyte-model-choice",
       "referencedFrom": []
     },
     {

@@ -66,7 +66,7 @@ export type MethodToolId =
   | "thermometer-trust" | "property-trust" | "property-data-sources"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
   | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "column-system" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation"
-  | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments"
+  | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "mixture-equilibrium" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "unifac-theory"
   | "pcsaft-theory" | "ponchon-savarit" | "claus-gibbs"
@@ -84,7 +84,7 @@ export type MethodToolId =
   | "sines-pta" | "ip-strategy" | "tree-of-chemistry" | "patent-expiry"
   | "economics-errors" | "demand-forecast" | "plant-cost" | "plant-running-cost"
   | "site-process-price" | "campaign-plan" | "stack-dispersion" | "residue-curves"
-  | "adsorption-isotherms" | "electrolyte-models" | "batch-adsorption" | "chromatography"
+  | "adsorption-isotherms" | "electrolyte-models" | "electrolyte-engineering" | "electrolyte-parameter-sets" | "electrolyte-temperature" | "batch-adsorption" | "chromatography"
   | "operator-panels" | "fluidised-beds" | "fast-and-slow" | "equilibrium-or-rate-based"
   | "one-flux-many-units" | "compression" | "adsorbent-selection" | "dryer-selection"
   | "fault-diagnosis" | "how-do-we-know-k" | "methane-assembly" | "transfer-unit" | "loop-placement"
@@ -481,6 +481,18 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "assumption"],
     teaches: "A system and its boundary with the three switches closed, steady and adiabatic; the balance of an extensive quantity written for mass in kg, for energy and for entropy, with heat and work positive into the system; the phase rule and the two variables that fix the state of a stream, with the pairs the flashSpec operation takes; the energy balance of a steady flow device and the enthalpy; the entropy generated, the isentropic reference and the efficiency of a turbine, and the temperature at which the engine prices a heat; a steam turbine and its condenser on engine runs; three open problems (turbine, valve, gas heater) with worked solutions on engine states.",
     theory: "sec:thermo-system-balances",
+  },
+  {
+    //  C675 (2026-12-14, slice R2; docs/design/c675-rankine-chapter.md): electricity from heat.  A
+    //  closed condensing steam cycle read from live runs of steady/power/rankine05_condensing_cycle
+    //  and of the saturation dome props/steam/steam04_rankine_dome; the knobs are slice R3.
+    id: "rankine-cycle", level: "intro",
+    blurb: "Boiler, turbine, condenser and pump: the steam cycle on the T-s diagram.",
+    label: "Electricity from heat: the steam cycle",
+    discipline: "Thermodynamics", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "The four devices of a steam power plant and the working fluid between them, with the engine's state on each line; the energy balance of each device and of the cycle, the thermal efficiency and the back-work ratio; why heat must be rejected, by the entropy account of the second-law ledger, and the Carnot efficiencies of the extreme temperatures and of the mean temperature of heat addition against the engine's cycle; the cycle on the temperature-entropy and the enthalpy-entropy diagrams drawn on the saturation dome of the same steam equations, with the isentropic exhaust beside the real one; four open problems with worked solutions on engine runs.",
+    theory: "sec:rankine-cycle",
   },
   {
     //  C679 (2026-12-12, slice L1; docs/design/c679-thermo-virtual-labs.md): the experiments of the
@@ -946,6 +958,44 @@ export const METHOD_TOOLS: MethodTool[] = [
     teaches: "The Debye-Hückel limiting law, derived, and what Davies (charge-only correction), Pitzer (fitted virial terms) and eNRTL (local composition) add to it; each equation as the engine evaluates it, with Davies and Pitzer also computed by hand beside the engine; NaCl, KCl, CaCl2 or Na2SO4 at 25 °C against evaluated activity and osmotic coefficients, with in-sample comparisons stated; the osmotic pressure a membrane must overcome, derived; the model a solution's composition calls for; and the engine's refusal, by name, of a pair the catalogue lacks.",
     theory: "ch:electrolytes",
   },
+  //  C704 chapter 2 (docs/design/c704-electrolyte-models-section.md): the engineering
+  //  family of the section "Electrolyte activity models".  ENGINE: one `ionActivity`
+  //  run per salt, three operations (Pitzer, Bromley, Meissner) scored against the
+  //  tree's evaluated tables by the engine's own gamma_AAD_pct.  PAGE: three
+  //  declared definitions (the reduced coefficient, a per-cent difference).
+  {
+    id: "electrolyte-engineering", level: "advanced", blurb: "Bromley and Meissner beside Pitzer: one parameter per salt.",
+    label: "Engineering family of electrolyte activity models",
+    discipline: "Property data & parameters", kind: "selection", status: "live",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "Bromley's equation with one parameter per salt and Meissner's reduced activity coefficient with one curve per salt, each run by the engine beside Pitzer for NaCl, KCl, CaCl2 and Na2SO4 at 25 °C; the mean deviation of each family from the evaluated tables of the tree, as the engine scores it; the molality and the ionic strength at which the families part, and the engine's own note that a curve has left its class; the identities the engine measures on itself, and what they do not prove.",
+    theory: "sec:bromley-engineering",
+  },  //  C704 chapter 4 (docs/design/c704-electrolyte-models-section.md): where the temperature
+  //  dependence of an electrolyte model comes from.  ENGINE: nine ionActivity runs of KCl scored
+  //  against Snipes, Manly and Ensor (1975), a Pitzer-Bromley grid over temperature, one run for
+  //  the validity sentence, nine speciate runs of gypsum and anhydrite.  PAGE: the counts of the
+  //  catalogue's Pitzer records and two declared steps (a per-cent difference, a total minus a
+  //  precipitated amount).
+  {
+    id: "electrolyte-temperature", level: "advanced", blurb: "Where an electrolyte model's temperature dependence comes from.",
+    label: "Temperature dependence of electrolyte models",
+    discipline: "Property data & parameters", kind: "selection", status: "live",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "The Gibbs-Helmholtz route from an excess enthalpy to an activity coefficient and from a heat of solution to a solubility constant; the counts of the catalogue's Pitzer pair records by what they declare about temperature; KCl at 40, 60 and 80 °C against measured activity coefficients for Pitzer-HMW, Bromley and Meissner, where the model fitted best at 25 °C is the worst at 80 °C; a pair used outside the span of its record, with the engine's own sentence; gypsum and anhydrite from 10 to 150 °C, where the change of stable solid and of solubility comes from the constants of the solids while the Ca-SO4 coefficients stay at 25 °C.",
+    theory: "sec:pitzer-temperature-forms",
+  },
+  //  C704 chapter 3 (docs/design/c704-electrolyte-models-section.md): parameter sets and the
+  //  history of gypsum.  ENGINE: `speciate` with equilibrate, four runs (three Pitzer sets, Davies).
+  //  PAGE: one subtraction (total less precipitated); the records are read as text.
+  {
+    id: "electrolyte-parameter-sets", level: "advanced", blurb: "Why ion pairs, coefficients and solubility constants are one parameter set.",
+    label: "Parameter sets and solubility",
+    discipline: "Property data & parameters", kind: "selection", status: "live",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "An attraction between two ions written as an ion pair or as a virial coefficient, and the parameter set that declares which; the solubility of gypsum at 25 °C on three states of the Pitzer records and on Davies, run by the engine from pure water to 6 mol/kg of NaCl; the lists a record declares (complexes, solid phases fitted with it) read from the catalogue; one solid with one saturation index.",
+    theory: "sec:pitzer-set-complexes",
+  },
+
   {
     id: "mccabe", level: "core", blurb: "Equilibrium stages of a binary column by the McCabe-Thiele construction.", label: "Distillation (McCabe-Thiele)",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
@@ -1732,8 +1782,8 @@ export const METHOD_TOOLS: MethodTool[] = [
     id: "uf-virtual-lab", level: "core", blurb: "Ultrafiltration bench: tables, plateau and optimum concentration.", label: "Ultrafiltration bench: PEG and salt on a plate-and-frame module",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "The gel-polarisation flux of an ultrafiltration module against pressure and concentration, as the laboratory protocol records it (two tables and three figures) on a recorded run of the engine's bench case; the salt rejection; and the concentration to stop at before washing, by three readings: the parabola of the protocol, c_g/e, and the minimum of the total time, C* = c_g exp(-N/(N-1)).",
-    theory: "sec:uf-gel-plateau",
+    teaches: "The gel-polarisation flux of an ultrafiltration module against pressure and concentration, as the laboratory protocol records it (two tables and three figures) on a recorded run of the engine's bench case; the salt rejection; and the concentration to stop at before washing, by three readings: the parabola of the protocol, c_g/e, and the minimum of the total time, C* = c_g exp(-N/(N-1)); the plant room runs the engine's two chained batch cases live (concentration, then wash) for the C_D, salt target, R_s and polymer sieving the reader sets, with the page's quadrature kept as a marked hand check.",
+    theory: "sec:uf-batch-plant",
   },
   {
     id: "batch-membrane", level: "core", blurb: "Concentration and diafiltration of a UF/NF batch: closed forms and engine.", label: "Batch membrane filtration (UF/NF)",

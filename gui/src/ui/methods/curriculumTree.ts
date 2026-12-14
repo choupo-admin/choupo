@@ -151,7 +151,7 @@ export const CURRICULUM_TREE: TreeNode =
           id: "pure-fluids-cycles", title: "Pure substances and cycles",
           children: [
             { toWrite: "pure-fluid-states", title: "Entry: the P-v-T surface, saturation, quality" },
-            { toWrite: "rankine-cycle", title: "Rankine cycle (waits on C675)" },
+            { tool: "rankine-cycle", label: "Steam cycle", why: "Electricity from heat: the four devices of a steam power plant, the balances of the cycle, why heat is rejected, and the cycle on the T-s and h-s diagrams." },
           ],
         },
         {
@@ -226,7 +226,18 @@ export const CURRICULUM_TREE: TreeNode =
           children: [
             { toWrite: "ionic-solutions", title: "Entry: a simple speciation with balances, electroneutrality and activities" },
             { tool: "bjerrum", label: "Speciation", why: "Carbonate speciation against pH from 44 engine equilibrium calculations." },
-            { tool: "electrolyte-models", label: "Activity models", why: "Davies, Pitzer and eNRTL against measured activities" },
+            {
+              id: "electrolyte-model-choice", title: "Electrolyte activity models",
+              intro: "Which model a solution needs, where each one holds, and how wrong it is outside: the equations, the engineering family, parameter sets, temperature, and two models side by side.",
+              entry: "electrolyte-models",
+              children: [
+                { tool: "electrolyte-models", label: "Equations and the 25 °C tables", why: "Davies, Pitzer and eNRTL against measured activities" },
+                { tool: "electrolyte-engineering", label: "Engineering family", why: "Bromley and Meissner: one parameter per salt, and where the families part." },
+                { tool: "electrolyte-parameter-sets", label: "Parameter sets and solubility", why: "Ion pairs, coefficients and solubility constants are one set: gypsum on three states of the records." },
+                { tool: "electrolyte-temperature", label: "Temperature", why: "Where the temperature dependence comes from: KCl against measurement at 40, 60 and 80 °C, a pair outside its window, and the solid." },
+                { toWrite: "electrolyte-side-by-side", title: "Two models side by side", backlog: "C704 S4" },
+              ],
+            },
             { tool: "salt-mixing", label: "Salt solubility", why: "Pitzer mixing parameters θ and ψ from measured NaCl-KCl solubility." },
             { tool: "sour-water", label: "Volatile weak electrolytes", why: "Speciation of H2S, CO2 and NH3 on each stage of a stripper." },
           ],
@@ -813,7 +824,12 @@ export function indexTree(root: TreeNode, isLive: (tool: string) => boolean): Tr
     {
       f = {
         id: n.id, title: n.title, intro: n.intro ?? "",
-        steps: chaptersUnder(n).map((c) => ({ tool: c.tool, label: c.label, why: c.why })),
+        //  A chapter belongs to the bar of ITS holder only.  A node that has chapters of its
+        //  own AND a nested node with two or more (C704: Electrolyte solutions holds three
+        //  chapters and the node "Electrolyte activity models") would otherwise list the
+        //  nested chapters in two bars, and a tool must be in at most one family.
+        steps: chaptersUnder(n).filter((c) => holderOf(c.tool) === n)
+          .map((c) => ({ tool: c.tool, label: c.label, why: c.why })),
       };
       familyCache.set(n, f);
     }

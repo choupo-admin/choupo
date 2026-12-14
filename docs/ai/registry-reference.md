@@ -111,7 +111,7 @@ area* n [m2] >0
 P_feed* n [Pa] >0
 P_permeate* n [Pa] >=0
 k_film* n [m/s] >0
-osmotic* o
+osmotic o
 osmotic.model* s {vanHoff|pitzer}
 fouling o
 fouling.law* s {cake|intermediate}

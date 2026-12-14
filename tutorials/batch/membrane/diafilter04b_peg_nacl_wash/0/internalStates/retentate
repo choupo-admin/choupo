@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  0/internalStates/retentate -- the initial HOLDUP of 'retentate', the
+  retentate tank's starting state and the SINGLE source of truth (an inline
+  initial{} block in flowsheetDict is refused).
+
+  The concentrate at the end of stage 1: the state of case
+  diafilter04_peg_nacl_concentrate_wash where its trajectory crosses C*,
+  copied digit for digit from that run (README: how the two stages chain).
+  Stage 2 washes it at constant volume to 20 ppm of NaCl.
+\*---------------------------------------------------------------------------*/
+
+recordType  internalState;
+
+unit        "retentate";
+equipment   batchDiafilter;
+
+holdup
+{
+    T            298.15 K;
+    P            6.01325 bar;
+    V            4.53021534e-02;
+    totalMoles   2.233428262407;
+    molarComposition
+    {
+        water    0.9995396528179096;
+        NaCl     0.0003484106832969757;
+        PEG20000 0.00011193649879337018;
+    }
+}

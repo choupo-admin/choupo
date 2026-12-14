@@ -343,3 +343,24 @@ describe("the lesson", () => {
     expect(html).toContain("Hamer and Wu (1972)");
   });
 });
+
+//  The Temperature limit's counts are READ from the catalogue, never copied (Main's note of 2026-12-14:
+//  the earlier "96 of 99" had gone stale when the catalogue grew to 177 pairs).
+describe("the Temperature limit counts the catalogue it describes", () => {
+  it("names the pair count and the temperature-dependent count of data/standards/parameters/Pitzer/pairs", async () => {
+    //  ONE home for the count: electrolyteTemperatureData.pitzerPairCounts (chapter 4 of the section);
+    //  tests/electrolyteTemperature.test.ts recounts it from the directory, independently.
+    const { pitzerPairCounts } = await import("../src/ui/methods/electrolyteTemperatureData.js");
+    const c = pitzerPairCounts();
+    const files = { length: c.total }, withT = { length: c.withT };
+    const { EM_LIMITS } = await import("../src/ui/methods/electrolyteModelsLesson.js");
+    const body = EM_LIMITS.find((l) => l.id === "25C")!.body;
+    expect(body).toContain(`catalogue's ${files.length} Pitzer pair records, ${withT.length} carry`);
+    expect(body).toContain(`the other ${files.length - withT.length} hold`);
+    //  the Pitzer step's engine note says the same, from the same count
+    const { EM_STEPS } = await import("../src/ui/methods/electrolyteModelsLesson.js");
+    const notes = EM_STEPS.map((st) => st.note ?? "").join(" ");
+    expect(notes).toContain(`catalogue's ${files.length} Pitzer pair records, ${withT.length} carry`);
+  });
+});
+
