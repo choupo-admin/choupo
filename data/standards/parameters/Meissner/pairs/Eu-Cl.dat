@@ -1,0 +1,26 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Meissner reduced-activity-coefficient parameter q --- EuCl3 (cation Eu, anion Cl), 25 C.
+  Role: the single number that locates the reduced-activity-coefficient curve
+  Gamma0(I) of this salt in the `meissner` per-ion activity model (an
+  engineering correlation to saturation; q known to about +-0.1..0.3).
+  Source: Zemaitis et al. 1986, Appendix 4.3, p.178 (PDF 190), read from the page image.
+\*-----------------------------------------------------------------------------*/
+recordType meissnerPairParameters;
+schemaVersion 1;
+
+model meissner;
+
+pair { cation Eu; anion Cl; }
+
+parameters
+{
+    q25 1.49;
+    maxIClass c;   // a 3-4, b 4.5-6, c 9, d 15 mol/kg (u: limited data; NA: not given)
+}
+
+// The complexes q was fitted WITH: none.  Meissner's q is a fit to the salt's
+// mean activity coefficient; any association of the pair is inside q, so the
+// speciation network adds no ion pair beside it.
+complexes ( );
+
+source "Zemaitis et al. 1986, Appendix 4.3, p.178 (PDF 190)";

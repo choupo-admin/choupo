@@ -173,10 +173,10 @@ int ScalingScan::run(const DictPtr& dict, const ThermoPackage& /*thermo*/, int v
         // diagnostics.  Accept both: the old name still reaches a per-ion engine
         // wherever it is still legal.
         if (activityModel != "pitzerHMW" && activityModel != "pitzer"
-            && activityModel != "davies" && activityModel != "bromley")
+            && activityModel != "davies" && activityModel != "bromley" && activityModel != "meissner")
             throw std::runtime_error("scalingScan: `diagSpecies` (per-ion gamma "
                 "columns) is only meaningful for a per-ION activity model "
-                "(activityModel pitzer | davies | bromley); the active model is '"
+                "(activityModel pitzer | davies | bromley | meissner); the active model is '"
                 + activityModel + "'");
         gammaCols = dict->lookupWordList("diagSpecies");
     }

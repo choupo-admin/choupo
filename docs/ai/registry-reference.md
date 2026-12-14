@@ -21,7 +21,7 @@ Registered names: 62 steady units, 9 batch vessels, 4 time-integrated units, 61 
 
 ```
 ActivityModel <thermo/activityCoefficient/ActivityModel>: ideal NRTL Wilson UNIFAC UNIFACDortmund UNIQUAC cosmoSAC
-AqueousActivity <thermo/electrolyte/AqueousActivity>: davies pitzerHMW edwardsPitzer bromley
+AqueousActivity <thermo/electrolyte/AqueousActivity>: davies pitzerHMW edwardsPitzer bromley meissner
 AqueousVolumetricModel <thermo/electrolyte/AqueousVolumetric>: diluteVolume standardStateVolumes
 Atomizer <unitOperations/heatTransfer/atomizer/Atomizer>: rotary wheel pressureNozzle pressureSwirl
 BedDispersionCorrelation <unitOperations/batch/BedTransportCorrelations>: WakaoFunazkri EdwardsRichardson ChungWen Gunn

@@ -122,6 +122,7 @@ Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilit
 - Dose to a target pH on the bench (titration, how ...)
 - Dose a stream to a target pH in a flowsheet ...
 - Engineering electrolyte activity (Bromley, mean ionic activity coefficient and osmotic ...)
+- Engineering electrolyte activity, reduced-activity-coefficient method (Meissner q, props-grade, 25-120 C, to saturation; caloric door refuses it)
 - Pitzer mixing terms from measured solubilities (fit theta and psi ...)
 - Which ion pairs a Pitzer set activates, and which solubility ...
 - Solubility of lithium carbonate against temperature (Li2CO3 retrograde solubility, zabuyelite ...)
