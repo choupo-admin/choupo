@@ -61,7 +61,7 @@ const GRID = "var(--mantine-color-default-border)";
 const INK = "var(--mantine-color-dimmed)";
 const TEXT = "var(--mantine-color-text)";
 
-interface SeriesStyle { key: string; label: string; color: string; dash?: string }
+export interface SeriesStyle { key: string; label: string; color: string; dash?: string }
 
 /** The series styles, resolved at render so that the ink follows the colour mode. */
 function seriesStyles(): Record<"pitzer" | "enrtl" | "davies" | "daviesPairs" | "dh" | "dhAlone", SeriesStyle> {
@@ -76,22 +76,24 @@ function seriesStyles(): Record<"pitzer" | "enrtl" | "davies" | "daviesPairs" | 
   };
 }
 
-const fmt = (v: number, d = 3): string => {
+export const fmt = (v: number, d = 3): string => {
   if (!Number.isFinite(v)) return "—";
   const s = v.toFixed(d);
   return /^-0\.?0*$/.test(s) ? s.slice(1) : s;
 };
-const pct = (v: number, d = 2): string => (Number.isFinite(v) ? `${v > 0 ? "+" : ""}${fmt(v, d)} %` : "—");
+export const pct = (v: number, d = 2): string => (Number.isFinite(v) ? `${v > 0 ? "+" : ""}${fmt(v, d)} %` : "—");
 
-interface Line { style: SeriesStyle; pts: [number, number][] }
-interface Dots { label: string; pts: [number, number][]; open?: [number, number][] }
+export interface Line { style: SeriesStyle; pts: [number, number][] }
+export interface Dots { label: string; pts: [number, number][]; open?: [number, number][] }
 
 /** A plain SVG plot: lines (models) and dots (measurements), an optional
  *  log10 x axis, clipped to the frame.  Lines that leave the frame are
  *  clipped, never rescaled to fit -- the frame is set by the measurements. */
-function Plot({ lines, dots, xLabel, yLabel, logX, x0, x1, y0, y1, aria }: {
+export function Plot({ lines, dots, xLabel, yLabel, logX, x0, x1, y0, y1, aria, shadeFrom }: {
   lines: Line[]; dots: Dots; xLabel: string; yLabel: string; logX: boolean;
   x0: number; x1: number; y0: number; y1: number; aria: string;
+  /** Optional: the x beyond which no measurement exists; that part of the frame is shaded. */
+  shadeFrom?: number;
 }): JSX.Element {
   const W = 620, H = 360, L = 64, R = 16, T = 14, B = 52;
   const fx = (x: number) => logX ? Math.log10(x) : x;
@@ -127,6 +129,10 @@ function Plot({ lines, dots, xLabel, yLabel, logX, x0, x1, y0, y1, aria }: {
         <text x={16} y={(T + H - B) / 2} fontSize={14} textAnchor="middle" fill={TEXT}
           transform={`rotate(-90 16 ${(T + H - B) / 2})`}>{yLabel}</text>
         <g clipPath={`url(#${clip})`}>
+          {shadeFrom !== undefined && shadeFrom < x1 && (
+            <rect x={X(shadeFrom)} y={T} width={W - R - X(shadeFrom)} height={H - T - B}
+              fill={GRID} opacity={0.35} data-shade="beyond-table" data-shade-from={shadeFrom} />
+          )}
           {lines.map((l) => (
             <path key={l.style.key} d={path(l.pts)} fill="none" stroke={l.style.color} strokeWidth={2.2}
               strokeDasharray={l.style.dash} />
@@ -154,7 +160,7 @@ function tick(v: number): string {
   return String(Number(v.toPrecision(3)));
 }
 
-function Legend({ items, dotLabel, openLabel }: {
+export function Legend({ items, dotLabel, openLabel }: {
   items: SeriesStyle[]; dotLabel: string; openLabel?: string;
 }): JSX.Element {
   return (
@@ -172,7 +178,7 @@ function Legend({ items, dotLabel, openLabel }: {
 // ---- cards ----------------------------------------------------------------------------
 
 /** A boxed block of the figure and its controls; the origin is required and literal at every use. */
-function Panel({ title, origin, originNote, children }: {
+export function Panel({ title, origin, originNote, children }: {
   title: string; origin: OriginKind | readonly OriginKind[];
   originNote?: string; children: ReactNode;
 }): JSX.Element {
@@ -200,11 +206,11 @@ function Example({ n, title, origin, originNote, children }: {
 }
 
 /** Tables scroll inside their own box, never the page. */
-function Wide({ children }: { children: ReactNode }): JSX.Element {
+export function Wide({ children }: { children: ReactNode }): JSX.Element {
   return <Box style={{ overflowX: "auto", maxWidth: "100%" }}>{children}</Box>;
 }
 
-function Status({ busy, err, what }: { busy: boolean; err: string | null; what: string }): JSX.Element | null {
+export function Status({ busy, err, what }: { busy: boolean; err: string | null; what: string }): JSX.Element | null {
   if (err)
     return (
       <Alert color="red" variant="light" title="the engine run did not finish">

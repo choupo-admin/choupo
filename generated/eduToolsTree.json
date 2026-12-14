@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 135,
+      "chapterCount": 136,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -186,9 +186,15 @@
         },
         {
           "tool": "electrolyte-models",
-          "label": "Activity models",
+          "label": "Equations and the 25 °C tables",
           "why": "Davies, Pitzer and eNRTL against measured activities",
           "href": "/app/?workspace=methods&tool=electrolyte-models"
+        },
+        {
+          "tool": "electrolyte-engineering",
+          "label": "Engineering family",
+          "why": "Bromley and Meissner: one parameter per salt, and where the families part.",
+          "href": "/app/?workspace=methods&tool=electrolyte-engineering"
         },
         {
           "tool": "salt-mixing",
@@ -955,7 +961,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 30,
+      "chapterCount": 31,
       "chapters": [
         {
           "tool": "thermodynamic-system",
@@ -1115,9 +1121,15 @@
         },
         {
           "tool": "electrolyte-models",
-          "label": "Activity models",
+          "label": "Equations and the 25 °C tables",
           "why": "Davies, Pitzer and eNRTL against measured activities",
           "href": "/app/?workspace=methods&tool=electrolyte-models"
+        },
+        {
+          "tool": "electrolyte-engineering",
+          "label": "Engineering family",
+          "why": "Bromley and Meissner: one parameter per salt, and where the families part.",
+          "href": "/app/?workspace=methods&tool=electrolyte-engineering"
         },
         {
           "tool": "salt-mixing",
@@ -1576,7 +1588,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 4,
+      "chapterCount": 5,
       "chapters": [
         {
           "tool": "bjerrum",
@@ -1586,9 +1598,15 @@
         },
         {
           "tool": "electrolyte-models",
-          "label": "Activity models",
+          "label": "Equations and the 25 °C tables",
           "why": "Davies, Pitzer and eNRTL against measured activities",
           "href": "/app/?workspace=methods&tool=electrolyte-models"
+        },
+        {
+          "tool": "electrolyte-engineering",
+          "label": "Engineering family",
+          "why": "Bromley and Meissner: one parameter per salt, and where the families part.",
+          "href": "/app/?workspace=methods&tool=electrolyte-engineering"
         },
         {
           "tool": "salt-mixing",
@@ -1608,6 +1626,55 @@
           "id": "ionic-solutions",
           "title": "Entry: a simple speciation with balances, electroneutrality and activities",
           "backlog": null
+        }
+      ],
+      "seeAlso": []
+    },
+    {
+      "id": "electrolyte-model-choice",
+      "title": "Electrolyte activity models",
+      "path": [
+        "edutools",
+        "thermo",
+        "electrolyte-solutions",
+        "electrolyte-model-choice"
+      ],
+      "line": null,
+      "intro": "Which model a solution needs, where each one holds, and how wrong it is outside: the equations, the engineering family, parameter sets, temperature, and two models side by side.",
+      "entry": "electrolyte-models",
+      "sequence": false,
+      "lookup": false,
+      "published": true,
+      "chapterCount": 2,
+      "chapters": [
+        {
+          "tool": "electrolyte-models",
+          "label": "Equations and the 25 °C tables",
+          "why": "Davies, Pitzer and eNRTL against measured activities",
+          "href": "/app/?workspace=methods&tool=electrolyte-models"
+        },
+        {
+          "tool": "electrolyte-engineering",
+          "label": "Engineering family",
+          "why": "Bromley and Meissner: one parameter per salt, and where the families part.",
+          "href": "/app/?workspace=methods&tool=electrolyte-engineering"
+        }
+      ],
+      "toWrite": [
+        {
+          "id": "electrolyte-parameter-sets",
+          "title": "Parameter sets and solubility",
+          "backlog": "C704 S2"
+        },
+        {
+          "id": "electrolyte-temperature",
+          "title": "Temperature",
+          "backlog": "C704 S3"
+        },
+        {
+          "id": "electrolyte-side-by-side",
+          "title": "Two models side by side",
+          "backlog": "C704 S4"
         }
       ],
       "seeAlso": []
@@ -4486,8 +4553,14 @@
     },
     {
       "id": "electrolyte-models",
-      "home": "electrolyte-solutions",
-      "family": "electrolyte-solutions",
+      "home": "electrolyte-model-choice",
+      "family": "electrolyte-model-choice",
+      "referencedFrom": []
+    },
+    {
+      "id": "electrolyte-engineering",
+      "home": "electrolyte-model-choice",
+      "family": "electrolyte-model-choice",
       "referencedFrom": []
     },
     {
