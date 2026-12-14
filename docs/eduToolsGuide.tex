@@ -1414,6 +1414,7 @@ Concentration and constant-volume diafiltration of a UF or NF batch, written as 
 
 \subsection*{Ultrafiltration bench: PEG and salt on a plate-and-frame module \quad(\code{tool=uf-virtual-lab})}\label{sec:edu-uf-virtual-lab}
 \declaredanchor{sec:uf-gel-plateau}
+\declaredanchor{sec:uf-batch-plant}
 The laboratory session of the ultrafiltration course as a handbook chapter on a recorded run of the engine case
 \file{tutorials/steady/membranes/membrane29\_labstak\_m20\_peg\_nacl} (pure water and three PEG~20\,000 solutions with NaCl, the
 \code{gelPolarisation} law, three transmembrane pressures).  The page draws the flow sheet of the bench with the engine's gauges, cylinder
@@ -1422,7 +1423,7 @@ the protocol's 5\,\% (naming the slip: the area, the hours, the millilitres), dr
 plateau against $\ln C$, $F=CJ_v$ against $C$), overlays the two student groups' transcribed data as measured, with the incoherences of their
 headers, and gives four problems with worked solutions.  The concentration to stop at is shown by three readings side by side, each with the
 quantity it minimises: the exact parabola of the protocol, $c_g/e$, and the minimum of the total time $C^*=c_g\exp[-N/(N-1)]$, derived in the
-page and in Section~\ref{sec:uf-gel-plateau}.  The numbers are a recorded run, not computed in the browser, and the page says so; the membrane
+page and in Section~\ref{sec:uf-gel-plateau}.  The bench numbers are a recorded run, not computed in the browser, and the page says so; the membrane
 is a declared one, not a measured one.  Four problems in the bench part; no multiple choice.
 
 The chapter's last part is the plant room, the same operation at the scale of the industrial problem (1000\,L at 5\,g/L, salt from
@@ -1435,9 +1436,15 @@ hypothetical rejections $0$, $0.2$, $0.3$ and $0.6$, the total time against $C_D
 A cost sheet takes every factor from the reader (equipment $C_\mathrm{ref}(A/A_\mathrm{ref})^n$, membranes, pump energy $Q_fP_f/\eta$, diafiltrate,
 labour), offers none by default, and reports the dominant part, the cost per kilogram and the area at which equipment equals membranes.  Problems
 5 to 11 (diavolumes and washout, area, total time, sensitivity to $R_s$, polymer loss $1-\exp[(R-1)(\ln\mathrm{VCF}+N)]$, the cost sheet, the limits
-at scale) have worked solutions.  Every plant number is the page's integration of the gel law on the case's $k$ and $c_g$, marked \emph{page}; the
-engine's own batch run of the two stages (\code{batchDiafilter} with the gel law) is not in the tree yet and is the number to set beside them
-when it lands.
+at scale) have worked solutions.  The plant room RUNS THE ENGINE in the browser (Section~\ref{sec:uf-batch-plant}): the two chained cases
+\file{diafilter04\_peg\_nacl\_concentrate\_wash} and \file{diafilter04b\_peg\_nacl\_wash} run one after the other whenever the reader
+changes the concentration $C_D$, the salt target, $R_s$ or the polymer sieving; the second starts from the engine's own state at the end of
+the first.  The page opens on the recorded run of the shipped cases (marked \emph{recorded}), says \emph{the engine is running} while the
+runs last, and every time, $V(t)$, $C(t)$, $J_v(t)$, salt, diafiltrate and polymer loss it shows is the engine's.  The quadrature of the gel
+law is kept only as a column and as dashed curves marked \emph{hand check}, beside the engine and compared with it by a test; it answers no
+input alone.  The area is the report's hand design for the time budget (declared arithmetic, said on the page), and the engine's total time
+tells whether the budget is met.  The $1.8\,\%$ step in volume between the two cases (backlog C708) is shown with its name.  The total-time
+curve against $C_D$ stays a hand check (it would take seventy runs).
 
 \subsection*{Dimensional analysis and the form of engineering correlations \quad(\code{tool=correlation-simplicity})}\label{sec:edu-correlation-simplicity}
 A handbook chapter on why engineering correlations are simple.  The Buckingham Pi theorem reduces $n$ variables of rank $r$ to $n-r$
