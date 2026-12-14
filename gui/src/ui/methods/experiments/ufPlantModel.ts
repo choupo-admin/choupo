@@ -24,11 +24,13 @@
   J = k ln(c_g/C) is the engine's gel law (GelPolarisation.H), used by the
   page to integrate the two stages in closed arithmetic.
 
-  WHAT IT WAITS FOR.  The engine's own batch run of the two stages (the case
-  of slice S3, `batchDiafilter` with the gel law) is not in the tree yet.
-  When it lands, its published times and areas are the numbers the page shows
-  and this file's quadrature becomes the hand check beside them; until then
-  every number computed here is marked "page" and said not to be the engine's.
+  WHAT THE QUADRATURE IS NOW.  The engine's own two-stage run (cases
+  diafilter04 and diafilter04b, slice S3) is the page's number: ufPlantEngine.ts
+  reads its recorded trajectory.  The integration of the gel law in this file
+  is a HAND CHECK, kept for two jobs: it answers the inputs the recorded run
+  does not cover (another C*, another R_s) and it is compared with the engine
+  by a test (ufPlant.test.ts) at the engine's own inputs.  Every place the page
+  shows one of its values names it as the hand check beside the engine's.
 
   The polymer is taken as fully retained and the salt concentration as
   unchanged during the concentration stage (the protocol's Eq. 19 and the

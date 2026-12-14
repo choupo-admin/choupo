@@ -31,10 +31,11 @@ import { describe, expect, it } from "vitest";
 import { OriginWordsProvider } from "../src/ui/methods/origin.js";
 import { UfBenchTool } from "../src/ui/methods/UfBenchTool.js";
 import { ufPlantProblems } from "../src/ui/methods/experiments/UfPlant.js";
-import { RUN, declaredCg, declaredK, optimumTotalTime } from "../src/ui/methods/experiments/ufBenchModel.js";
+import { ENGINE_PLANT, engineTimes } from "../src/ui/methods/experiments/ufPlantEngine.js";
+import { RUN, cgOverE, declaredCg, declaredK, optimumTotalTime } from "../src/ui/methods/experiments/ufBenchModel.js";
 import {
   BLANK_COST, PROTOCOL, WHAT_IF_RS, chooseCD, costSheet, defaultInputs, meanFluxConcentrationTime, meanSaltRejection,
-  plantDiavolumes, plantPlan, plantProfile, polymerLoss, saltAfter, sensitivityToRs, totalTimeAtArea,
+  plantDiavolumes, plantPlan, timesAtArea, plantProfile, polymerLoss, saltAfter, sensitivityToRs, totalTimeAtArea,
 } from "../src/ui/methods/experiments/ufPlantModel.js";
 
 const wrap = (n: JSX.Element): string =>
@@ -217,5 +218,31 @@ describe("problems 5 to 11 and the mounted page", () => {
   it("the sources of the page hold no k and no c_g literal for the plant", () => {
     const src = readFileSync(join(__dirname, "../src/ui/methods/experiments/ufPlantModel.ts"), "utf8");
     expect(/12\.2|\b300\b|3\.389/.test(src.replace(/\/\*[\s\S]*?\*\//g, ""))).toBe(false);
+  });
+});
+
+// ---- the engine's recorded two-stage run against the page's hand check (C702 S3/S4) ----------
+
+describe("engine run of the plant room against the hand check", () => {
+  const e = ENGINE_PLANT;
+  const p0 = e.points[0]!;
+  const design = { V0_L: p0.V_L, C0_gL: p0.C_gL, cs0_ppm: p0.cs_ppm, csf_ppm: 20, Rs: e.R_obs_NaCl, budget_h: 8, margin: 0.2, extraN: 0 };
+  it("the concentration time of the engine equals the quadrature at the engine's inputs, 0.1 %", () => {
+    const hand = timesAtArea(design, cgOverE(declaredCg(RUN)), e.area_m2, RUN);
+    expect(Math.abs(hand.t_conc_h - engineTimes().t_conc_h) / hand.t_conc_h).toBeLessThan(1e-3);
+  });
+  it("the washing time agrees within 1.5 % (the density step between the two cases)", () => {
+    const hand = timesAtArea(design, cgOverE(declaredCg(RUN)), e.area_m2, RUN);
+    expect(Math.abs(hand.t_DF_h - engineTimes().t_DF_h) / hand.t_DF_h).toBeLessThan(0.015);
+  });
+  it("the engine ends at 20 ppm and holds the polymer", () => {
+    expect(e.points[e.points.length - 1]!.cs_ppm).toBeGreaterThan(19.9);
+    expect(e.points[e.points.length - 1]!.cs_ppm).toBeLessThan(20.1);
+    expect(e.recovery_PEG).toBe(1);
+  });
+  it("the recorded trajectory is monotone in time and stage-ordered", () => {
+    for (let i = 1; i < e.points.length; i++) expect(e.points[i]!.t_h).toBeGreaterThanOrEqual(e.points[i - 1]!.t_h);
+    expect(e.points[0]!.stage).toBe("conc");
+    expect(e.points[e.points.length - 1]!.stage).toBe("DF");
   });
 });

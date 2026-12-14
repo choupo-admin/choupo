@@ -20,9 +20,11 @@
   and problems 5 to 11.  Every number is read through ufPlantModel.ts, which
   reads k and c_g from the recorded run of the engine case.
 
-  STATE OF THE ENGINE SIDE: the batch case of the two stages (slice S3) is not
-  in the tree; the times and areas below are the page's integration of the
-  gel law and the page says so beside them.
+  STATE OF THE ENGINE SIDE: the two stages are engine cases (diafilter04 and
+  diafilter04b, slice S3).  The times, volumes, concentrations, fluxes and salt
+  of the design run are the engine's RECORDED trajectory (ufPlantEngine.ts);
+  the page's quadrature of the gel law is kept beside them as a HAND CHECK
+  (marked), and it alone answers the inputs the recorded run does not cover.
 \*---------------------------------------------------------------------------*/
 
 import { useMemo, useState } from "react";
@@ -30,11 +32,12 @@ import { Box, Group, NumberInput, SegmentedControl, SimpleGrid, Stack, Table, Te
 
 import { OriginMark } from "../origin.js";
 import { useUfBenchRun } from "./useUfBenchRun.js";
+import { ENGINE_PLANT, engineTimes, enginePlantOrigin } from "./ufPlantEngine.js";
 import { PALETTE, Plot, CARD, type Problem, type Series } from "./UfBench.js";
 import { RUN, cgOverE, declaredCg, declaredK, plateauPoints, totalTimeFactor, type UfRun } from "./ufBenchModel.js";
 import {
   BLANK_COST, PROTOCOL, WHAT_IF_RS, chooseCD, costSheet, defaultInputs, meanFluxConcentrationTime, meanSaltRejection,
-  plantDiavolumes, plantPlan, plantProfile, polymerLoss, saltAfter, sensitivityToRs, totalTimeAtArea,
+  plantDiavolumes, plantPlan, plantProfile, polymerLoss, saltAfter, sensitivityToRs, timesAtArea, totalTimeAtArea,
   type CdReading, type CostInputs, type CostPart, type PlantInputs,
 } from "./ufPlantModel.js";
 
@@ -116,10 +119,11 @@ function PlantSection({ run }: { run: ReturnType<typeof useUfBenchRun> }): JSX.E
         <Text size="sm">
           {valid ? `The batch of ${g4(v0)} L holds ${g4((v0 * c0) / 1000)} kg of polymer.` : "Check the inputs: N must exceed 1 and C_0 must lie below c_g."}{" "}
           The film coefficient k = {g4(k)} L/(m² h) and the gel concentration c_g = {g4(cg)} g/L are the case's, read from the recorded run.
-          The two stages are integrated here by the page from the gel law; the engine's own batch run of them is not in the tree yet,
-          so the times and areas below are page arithmetic, not the engine's.
+          The engine ran the two stages of the design (concentration to c_g/e, then washing to 20 ppm, area {g4(ENGINE_PLANT.area_m2)} m²); that recorded
+          run is the first table and the solid curves.  The table of the chosen reading and the dashed curves are the page's hand check: a quadrature of
+          the same gel law that also answers the inputs the recorded run does not cover.
         </Text>
-        <OriginMark of={["engine", "page", "assumption"]} run={run.origin}
+        <OriginMark of={["engine", "page", "assumption"]} run={enginePlantOrigin()}
           arithmetic="t_conc = (m/(A k)) ∫ dC/(C² ln(c_g/C)), t_DF = (m/(A k)) N/(C_D ln(c_g/C_D)), N = ln(c_s0/c_sf)/(1-R_s); Simpson's rule on the integral"
           note="k and c_g from the recorded run of the case; R_s is the mean of the engine's nine NaCl rejections"
           assumed="the course's industrial problem: 1000 L at 5 g/L, salt from 1000 to 20 ppm, 8 h, 20 % margin on the area; polymer fully retained, salt unchanged during the concentration" />
@@ -141,6 +145,7 @@ function PlantSection({ run }: { run: ReturnType<typeof useUfBenchRun> }): JSX.E
         R_s = {g3(meanSaltRejection(run.run))} is the engine's mean at the bench (the report's route takes 0); 0.2, 0.3 and 0.6 are the hypothetical
         membranes of the protocol's Fig. 2, not the laboratory's.  Extra diavolumes are a safety factor, discussed in the problems and not imposed.
       </Text>
+      <EngineTable inp={inp} run={run.run} />
       {model && (
         <Box style={SCROLL}>
           <Table withTableBorder withColumnBorders fz="xs" data-plant-table="">
@@ -163,17 +168,17 @@ function PlantSection({ run }: { run: ReturnType<typeof useUfBenchRun> }): JSX.E
       )}
       {model && (
         <SimpleGrid cols={{ base: 1, md: 2 }} spacing="md">
-          <Plot id="plant-volume" xlabel="time, h" ylabel="retentate volume, L" xr={[0, model.mine.t_total_h * 1.02]} yr={[0, v0 * 1.05]}
-            series={[{ key: "V", label: "V(t)", color: PALETTE[0]!, line: true, pts: model.prof.map((p) => ({ x: p.t_h, y: p.V_L })) }]}
+          <Plot id="plant-volume" xlabel="time, h" ylabel="retentate volume, L" xr={[0, Math.max(model.mine.t_total_h, engineTimes().t_total_h) * 1.02]} yr={[0, Math.max(v0, ENGINE_PLANT.points[0]!.V_L) * 1.05]}
+            series={[{ key: "V", label: "V(t), hand check", color: PALETTE[0]!, line: true, dash: true, pts: model.prof.map((p) => ({ x: p.t_h, y: p.V_L })) }, engineSeries("VE", "V(t), engine", PALETTE[0]!, "V_L")]}
             vlines={[{ x: model.mine.t_conc_h, label: "washing begins", color: PALETTE[2]!, dash: true }]} />
-          <Plot id="plant-concentration" xlabel="time, h" ylabel="polymer concentration, g/L" xr={[0, model.mine.t_total_h * 1.02]} yr={[0, model.CD * 1.1]}
-            series={[{ key: "C", label: "C(t)", color: PALETTE[1]!, line: true, pts: model.prof.map((p) => ({ x: p.t_h, y: p.C_gL })) }]}
+          <Plot id="plant-concentration" xlabel="time, h" ylabel="polymer concentration, g/L" xr={[0, Math.max(model.mine.t_total_h, engineTimes().t_total_h) * 1.02]} yr={[0, Math.max(model.CD, ENGINE_PLANT.points[ENGINE_PLANT.points.length - 1]!.C_gL) * 1.1]}
+            series={[{ key: "C", label: "C(t), hand check", color: PALETTE[1]!, line: true, dash: true, pts: model.prof.map((p) => ({ x: p.t_h, y: p.C_gL })) }, engineSeries("CE", "C(t), engine", PALETTE[1]!, "C_gL")]}
             vlines={[{ x: model.mine.t_conc_h, label: "washing begins", color: PALETTE[2]!, dash: true }]} />
-          <Plot id="plant-flux" xlabel="time, h" ylabel="flux J_v, L/(m² h)" xr={[0, model.mine.t_total_h * 1.02]} yr={[0, model.mine.J0_LMH * 1.1]}
-            series={[{ key: "J", label: "J_v(t) = k ln(c_g/C)", color: PALETTE[3]!, line: true, pts: model.prof.map((p) => ({ x: p.t_h, y: p.J_LMH })) }]}
+          <Plot id="plant-flux" xlabel="time, h" ylabel="flux J_v, L/(m² h)" xr={[0, Math.max(model.mine.t_total_h, engineTimes().t_total_h) * 1.02]} yr={[0, Math.max(model.mine.J0_LMH, ENGINE_PLANT.points[0]!.J_LMH) * 1.1]}
+            series={[{ key: "J", label: "J_v(t), hand check", color: PALETTE[3]!, line: true, dash: true, pts: model.prof.map((p) => ({ x: p.t_h, y: p.J_LMH })) }, engineSeries("JE", "J_v(t), engine", PALETTE[3]!, "J_LMH")]}
             vlines={[{ x: model.mine.t_conc_h, label: "washing begins", color: PALETTE[2]!, dash: true }]} />
           <Plot id="plant-salt" xlabel="diavolumes of washing, n" ylabel="salt in the retentate, ppm" xr={[0, plantDiavolumes({ ...inp, Rs: 0, extraN: 0 }) * 1.6]} yr={[0, s0 * 1.05]}
-            series={washSeries} vlines={[{ x: model.mine.N, label: `N = ${g3(model.mine.N)}`, color: PALETTE[5]!, dash: true }]} />
+            series={[...washSeries, { key: "SE", label: "engine (recorded run)", color: PALETTE[6 % PALETTE.length]!, line: true, pts: ENGINE_PLANT.points.filter((p) => p.stage === "DF").map((p) => ({ x: p.diavolumes, y: p.cs_ppm })) }]} vlines={[{ x: model.mine.N, label: `N = ${g3(model.mine.N)}`, color: PALETTE[5]!, dash: true }]} />
           <Plot id="plant-total-time" xlabel="C_D, g/L" ylabel="total time at the built area, h" xr={[model.curve[0]!.x, model.curve[69]!.x]}
             yr={[0, Math.min(Math.max(...model.curve.map((p) => p.y)), 3 * Math.min(...model.curve.map((p) => p.y)))]}
             series={[{ key: "T", label: "t total at the area built", color: PALETTE[0]!, line: true, pts: model.curve }]}
@@ -192,6 +197,47 @@ function PlantSection({ run }: { run: ReturnType<typeof useUfBenchRun> }): JSX.E
           </Table>
         </Box>
       )}
+    </Stack>
+  );
+}
+
+const engineSeries = (key: string, label: string, color: string, col: "V_L" | "C_gL" | "J_LMH"): Series =>
+  ({ key, label, color, line: true, pts: ENGINE_PLANT.points.map((p) => ({ x: p.t_h, y: p[col] })) });
+
+/** The engine's recorded design run, row by row, beside the page's hand check at the same inputs. */
+function EngineTable({ inp, run }: { inp: PlantInputs; run: UfRun }): JSX.Element {
+  const e = ENGINE_PLANT, T = engineTimes(e);
+  const design: PlantInputs = { ...inp, V0_L: e.points[0]!.V_L, C0_gL: e.points[0]!.C_gL, cs0_ppm: e.points[0]!.cs_ppm, csf_ppm: e.points[e.points.length - 1]!.cs_ppm, Rs: e.R_obs_NaCl, extraN: 0 };
+  const CdE = e.points.find((p) => p.stage === "DF")!.C_gL;
+  const hand = timesAtArea(design, cgOverE(declaredCg(run)), e.area_m2, run);
+  const handN = plantDiavolumes(design);
+  const rows3: [string, string, string][] = [
+    ["t concentration, h", g4(T.t_conc_h), g4(hand.t_conc_h)],
+    ["t washing, h", g4(T.t_DF_h), g4(hand.t_DF_h)],
+    ["t total, h", g4(T.t_total_h), g4(hand.t_conc_h + hand.t_DF_h)],
+    ["N, diavolumes", g4(e.diavolumes), g4(handN)],
+    ["V_r at the end of the concentration, L", g4(e.V_r_L), g4((design.C0_gL * design.V0_L) / cgOverE(declaredCg(run)))],
+    ["VCF", g4(e.VCF), g4(cgOverE(declaredCg(run)) / design.C0_gL)],
+    ["diafiltrate, L", g4(e.V_DF_L), g4(handN * (design.C0_gL * design.V0_L) / cgOverE(declaredCg(run)))],
+    ["observed salt rejection R_s (engine) / used by the hand check", g4(e.R_obs_NaCl), g4(design.Rs)],
+  ];
+  return (
+    <Stack gap={4} data-plant-engine="">
+      <Group gap={8} align="center">
+        <Text size="sm" fw={600}>The engine's run of the design, area {g4(e.area_m2)} m², TMP {g3(e.TMP_bar)} bar, C* = c_g/e = {g4(cgOverE(declaredCg(run)))} g/L</Text>
+        <OriginMark of={["engine"]} run={enginePlantOrigin()} note="batchDiafilter with the gel law, two chained cases; recorded, not live" />
+      </Group>
+      <Box style={SCROLL}>
+        <Table withTableBorder withColumnBorders fz="xs">
+          <Table.Thead><Table.Tr><Table.Th>quantity</Table.Th><Table.Th>engine</Table.Th><Table.Th>hand check (quadrature, same inputs)</Table.Th></Table.Tr></Table.Thead>
+          <Table.Tbody>{rows3.map(([a, b, c]) => <Table.Tr key={a}><Table.Td>{a}</Table.Td><Table.Td>{b}</Table.Td><Table.Td>{c}</Table.Td></Table.Tr>)}</Table.Tbody>
+        </Table>
+      </Box>
+      <Text size="xs" c="dimmed">
+        The engine's washing starts at {g4(CdE)} g/L, not {g4(cgOverE(declaredCg(run)))} g/L: the unit closes the volume of the concentration on the density of the
+        initial charge and the wash prices the density of the concentrate (a 1.8 % step in volume, named in the README of the two cases).  The washed salt reaches{" "}
+        {g4(e.points[e.points.length - 1]!.cs_ppm)} ppm; actual and ideal washout are {g4(e.washoutActual)} and {g4(e.washoutIdeal)}.
+      </Text>
     </Stack>
   );
 }
@@ -285,7 +331,7 @@ export function ufPlantProblems(run: UfRun = RUN): Problem[] {
       lines: [
         `N = ln(c_s0/c_sf)/(1 - R_s) = ln(${PROTOCOL.cs0_ppm / PROTOCOL.csf_ppm})/(1 - R_s): ${g3(N0)} at R_s = 0 (the report), ${g3(Nm)} at the engine's mean rejection ${g3(meanSaltRejection(run) * 100)} %, ${g3(N2)} at R_s = 0.2.`,
         `The salt left after n diavolumes is c_s0 exp[-(1 - R_s) n]: ${g3(saltAfter(PROTOCOL.cs0_ppm, 0, N0))} ppm after ${g3(N0)}; with two extra diavolumes as the safety factor of the technical brief, ${g3(saltAfter(PROTOCOL.cs0_ppm, 0, N0 + 2))} ppm.`,
-        "Beside the ideal law the engine's batch run reports the actual washout, which departs from it when the polymer's rejection is below one or the density moves; that run is slice S3 and is not in the tree yet.",
+        `The engine's wash of the concentrate (diafilter04b, recorded) reaches ${g4(ENGINE_PLANT.points[ENGINE_PLANT.points.length - 1]!.cs_ppm)} ppm after ${g4(ENGINE_PLANT.diavolumes)} diavolumes at the observed rejection ${g4(ENGINE_PLANT.R_obs_NaCl)}; its actual washout ${g4(ENGINE_PLANT.washoutActual)} against the ideal ${g4(ENGINE_PLANT.washoutIdeal)}: the ideal law holds to ${g3((Math.abs(ENGINE_PLANT.washoutActual - ENGINE_PLANT.washoutIdeal) / ENGINE_PLANT.washoutIdeal) * 100)} % here.`,
       ],
       error: "Counting diavolumes on the starting volume instead of the volume at C_D, or forgetting that a rejection of 0.2 costs a quarter more washing." },
     { n: 6, title: "Membrane area for 8 h, the two stages apart",
@@ -302,7 +348,7 @@ export function ufPlantProblems(run: UfRun = RUN): Problem[] {
       lines: [
         `At the area for the budget: t_conc = ${g4(pE.t_conc_h)} h (${g3((pE.t_conc_h / pE.t_total_h) * 100)} %), t_DF = ${g4(pE.t_DF_h)} h (${g3((pE.t_DF_h / pE.t_total_h) * 100)} %), total ${g4(pE.t_total_h)} h; the report prints 5.1 h, 2.9 h and 8.0 h.`,
         `At the area built (${g4(pE.A_m2)} m²) the same cycle takes ${g4(totalTimeAtArea(report, CdE, pE.A_m2, run))} h: the margin is spare time, or spare capacity if the membrane fouls.`,
-        "These are the page's integration of the gel law; the batch run of slice S3 is the engine's number to set beside them.",
+        `The engine's recorded run of the design gives t_conc = ${g4(engineTimes().t_conc_h)} h, t_DF = ${g4(engineTimes().t_DF_h)} h, total ${g4(engineTimes().t_total_h)} h at ${g4(ENGINE_PLANT.area_m2)} m²; the page's quadrature above is the hand check, and the two differ by the density step and the observed rejection named under the engine table.`,
       ],
       error: "Adding the stage times at two different areas." },
     { n: 8, title: "Sensitivity of the area to the salt rejection",
@@ -317,7 +363,7 @@ export function ufPlantProblems(run: UfRun = RUN): Problem[] {
       lines: [
         `loss = 1 - exp[(R - 1)(ln VCF + N)] = 1 - exp[-0.01 (${g3(Math.log(pE.VCF))} + ${g3(N0)})] = ${g3(lossN * 100)} %.`,
         `At R = 0.999 it is ${g3(polymerLoss(0.999, pE.VCF, N0) * 100)} %: the loss is nearly linear in 1 - R.`,
-        "The engine's batch run with a small sieving coefficient for the polymer is the comparison; it is slice S3 and is not in the tree yet.",
+        `The engine's recorded run has the polymer fully retained (sieving 0): its recovery is ${g3(ENGINE_PLANT.recovery_PEG * 100)} %, the case of the formula at R = 1.  A polymer sieving above zero is a dictionary override of the case (a live run, not recorded here), and the formula above is the page's hand check until it is run.`,
       ],
       error: "Applying the rejection to one stage only; the concentration and the washing both lose polymer." },
     { n: 10, title: "Cost per kilogram, the dominant part and the crossover area",
