@@ -6,10 +6,10 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2060,
+  "cases": 2063,
   "witnesses": 16,
-  "validationOp": 10,
-  "anchored": 45
+  "validationOp": 12,
+  "anchored": 48
  },
  "cases": {
   "data/curation/batches/henry_sander": {
@@ -24494,6 +24494,23 @@
    ],
    "hasGolden": true
   },
+  "tutorials/props/electrolyte/bromley_kcl_temperature_anchor": {
+   "application": "choupoProps",
+   "ops": [
+    "ionActivity"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [
+    "validationOp",
+    "anchored"
+   ],
+   "hasGolden": true
+  },
   "tutorials/props/electrolyte/citricAcid01_speciation": {
    "application": "choupoProps",
    "ops": [
@@ -24724,6 +24741,22 @@
    ],
    "roles": [
     "anchored"
+   ],
+   "hasGolden": true
+  },
+  "tutorials/props/electrolyte/meissner_q_curves": {
+   "application": "choupoProps",
+   "ops": [
+    "ionActivity"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [
+    "validationOp"
    ],
    "hasGolden": true
   },
@@ -26725,7 +26758,9 @@
    "thermo": {
     "formulation": "diluteSolution"
    },
-   "roles": [],
+   "roles": [
+    "anchored"
+   ],
    "hasGolden": true
   },
   "tutorials/steady/absorption/absorption01_CO2_water": {
@@ -32050,6 +32085,25 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/power/rankine05_condensing_cycle": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "boiler",
+    "condenser",
+    "pump",
+    "turbine"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [
+    "anchored"
+   ],
+   "hasGolden": true
+  },
   "tutorials/steady/reactors/aceticAcid01_gibbsReactor": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -35226,6 +35280,7 @@
     "tutorials/props/electrolyte/bjerrum01_carbonate_pH",
     "tutorials/props/electrolyte/borate01_felmyWeare",
     "tutorials/props/electrolyte/bromley_gamma_hamer_wu",
+    "tutorials/props/electrolyte/bromley_kcl_temperature_anchor",
     "tutorials/props/electrolyte/citricAcid01_speciation",
     "tutorials/props/electrolyte/composition01_nacl",
     "tutorials/props/electrolyte/davies01_band_edge",
@@ -35245,6 +35300,7 @@
     "tutorials/props/electrolyte/inorganicLadders01_goldberg",
     "tutorials/props/electrolyte/ksp_temperature",
     "tutorials/props/electrolyte/lithium03_li2co3_solubility_T",
+    "tutorials/props/electrolyte/meissner_q_curves",
     "tutorials/props/electrolyte/olsson01_naoh_high_concentration",
     "tutorials/props/electrolyte/overlay01_nacl_ksp",
     "tutorials/props/electrolyte/pb82_calcite_open_co2",
@@ -35760,6 +35816,7 @@
     "tutorials/steady/power/rankine02_water",
     "tutorials/steady/power/rankine03_wet_exhaust",
     "tutorials/steady/power/rankine04_wet_condenser",
+    "tutorials/steady/power/rankine05_condensing_cycle",
     "tutorials/steady/reactors/aceticAcid01_gibbsReactor",
     "tutorials/steady/reactors/acetone02_declared_gas_is_liquid_refusal",
     "tutorials/steady/reactors/acetone02_luyben_reactor",
@@ -36022,7 +36079,8 @@
    ],
    "boiler": [
     "tutorials/steady/heat/reboiler_water_copper",
-    "tutorials/steady/power/rankine02_water"
+    "tutorials/steady/power/rankine02_water",
+    "tutorials/steady/power/rankine05_condensing_cycle"
    ],
    "bubbleT": [
     "tutorials/steady/flash/bubbleT01_ethanol_water",
@@ -36059,7 +36117,8 @@
    "condenser": [
     "tutorials/steady/heat/condenser01_film_nusselt",
     "tutorials/steady/heat/phasechange01_partial_condenser",
-    "tutorials/steady/power/rankine02_water"
+    "tutorials/steady/power/rankine02_water",
+    "tutorials/steady/power/rankine05_condensing_cycle"
    ],
    "convectiveDryer": [
     "tutorials/steady/drying/convDryer01_sugar_curve",
@@ -36668,6 +36727,7 @@
     "tutorials/steady/membranes/membrane22_two_stage_nf_array_dspmde",
     "tutorials/steady/membranes/membrane27_swro_energy_recovery",
     "tutorials/steady/power/rankine02_water",
+    "tutorials/steady/power/rankine05_condensing_cycle",
     "tutorials/steady/rotating/pump01_water",
     "tutorials/steady/rotating/pump02_pressure_spec",
     "tutorials/steady/rotating/pump03_generic_selection",
@@ -36865,6 +36925,7 @@
     "tutorials/steady/power/rankine02_water",
     "tutorials/steady/power/rankine03_wet_exhaust",
     "tutorials/steady/power/rankine04_wet_condenser",
+    "tutorials/steady/power/rankine05_condensing_cycle",
     "tutorials/steady/rotating/compressorTurbine01_turbo_booster",
     "tutorials/steady/rotating/turbine01_air",
     "tutorials/steady/rotating/turbine02_n2_isentropic_state",
@@ -39278,10 +39339,12 @@
     "tutorials/props/curation/curate12_nrtl_ethanol_cyclohexane",
     "tutorials/props/electrolyte/archer01_nacl_cold_to_hot",
     "tutorials/props/electrolyte/bromley_gamma_hamer_wu",
+    "tutorials/props/electrolyte/bromley_kcl_temperature_anchor",
     "tutorials/props/electrolyte/electrolyteFit01_nacl",
     "tutorials/props/electrolyte/enrtl_mixed_nacl_ethanol_esteso",
     "tutorials/props/electrolyte/enrtl_multisalt_nacl_kcl",
     "tutorials/props/electrolyte/fpd01_nacl_freezing",
+    "tutorials/props/electrolyte/meissner_q_curves",
     "tutorials/props/electrolyte/pitzer01_nacl",
     "tutorials/props/electrolyte/pitzer02_cacl2",
     "tutorials/props/electrolyte/pitzer_gamma_hamer_wu",
@@ -39598,6 +39661,7 @@
     "tutorials/steady/power/rankine02_water",
     "tutorials/steady/power/rankine03_wet_exhaust",
     "tutorials/steady/power/rankine04_wet_condenser",
+    "tutorials/steady/power/rankine05_condensing_cycle",
     "tutorials/steady/reactors/aceticAcid01_gibbsReactor",
     "tutorials/steady/reactors/acetone02_declared_gas_is_liquid_refusal",
     "tutorials/steady/reactors/acetone02_luyben_reactor",
@@ -40775,7 +40839,9 @@
     "tutorials/props/hydraulics/moody02_correlation_sweeps"
    ],
    "ionActivity": [
-    "tutorials/props/electrolyte/bromley_gamma_hamer_wu"
+    "tutorials/props/electrolyte/bromley_gamma_hamer_wu",
+    "tutorials/props/electrolyte/bromley_kcl_temperature_anchor",
+    "tutorials/props/electrolyte/meissner_q_curves"
    ],
    "isothermEval": [
     "tutorials/props/adsorption/isotherm01_eval_13x_co2"
