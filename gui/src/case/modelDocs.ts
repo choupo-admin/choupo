@@ -391,7 +391,7 @@ const PROPS_MODEL_DEST: Record<string, ModelDest> = {
   // -- reference-state / pure-component correlations ----------------------
   Rackett:     { guide: "theory", dest: "ch:rackett" },        // saturated-liquid molar volume
   sublimation: { guide: "theory", dest: "ch:sublimation" },    // solid-vapour curve, triple point
-  henry:       { guide: "theory", dest: "ch:fugacity" },       // dilute-solute K from Henry const
+  henry:       { guide: "theory", dest: "sec:henry-caloric" },       // dilute-solute K from Henry const
   // -- transport (used by HX / pipe / HETP) -------------------------------
   // both the property CATEGORY (panel label) and each dispatch token map to
   // the deriving chapter (TransportModel.cpp + the Liquid*/Thermal* siblings).
