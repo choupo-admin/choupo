@@ -493,7 +493,7 @@ Guide entry for `steam04` (rule 3 item 3, for the case).
 Owns: `rankineCycleLesson.ts`, `RankineCycleTool.tsx`, `rankineFigures.tsx`
 (F1 to F4, F6, T1, T2), the `registry.ts` entry, `curriculumTree.ts:154`
 (`toWrite` becomes `tool`), `lessonReferences.json` entry.
-Acceptance: the page opens from Home; every number carries an origin mark;
+Acceptance: the page opens from Home; every number carries its OriginMark,
 the one-number test (opening number, F2, T2 same reference);
 `check_method_tools`, `check_lesson_references`, `check_lesson_symbols`,
 `check_lesson_typed_numbers`, `check_lesson_prose_citations`,

@@ -1,3 +1,22 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  0/internalStates/retentate -- the initial HOLDUP of 'retentate', the
+  retentate tank's starting state and the SINGLE source of truth (an inline
+  initial{} block in flowsheetDict is refused).
+
+  The feed of the industrial problem of the UF laboratory (C702): 1 m3 of
+  water carrying PEG 20 000 at 5 g/L and NaCl at 1000 ppm, at 298.15 K, to
+  be concentrated to C* and then washed (case diafilter04b).  The totals and
+  mole fractions below are that feed in the engine's molar basis (README).
+\*---------------------------------------------------------------------------*/
+
 recordType  internalState;
 
 unit        "retentate";
