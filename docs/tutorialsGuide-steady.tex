@@ -12991,6 +12991,86 @@ WHAT IS DECLARED, where it comes from (README for the arithmetic): A\_w = 25.0 L
 \goldmore{55}
 \end{tutgolden}
 
+\clearpage
+\tutentry{membrane30\_ro\_ion\_basis\_bromley}{tutorials/steady/membranes/membrane30\_ro\_ion\_basis\_bromley}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (HPpump) at (0.0,-0.0) {\textbf{HPpump}\\[-1pt]{\tiny pump}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (RO1) at (2.9,-0.0) {\textbf{RO1}\\[-1pt]{\tiny spiralWoundModule}};
+  \draw[->] ($(HPpump.west)+(-1.05,0.00)$) -- ($(HPpump.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {seawater};
+  \draw[->] (HPpump) -- (RO1) node[midway, above, font=\tiny] {hpFeed};
+  \draw[->] ($(RO1.east)+(0,-0.17)$) -- ($(RO1.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {brine};
+  \draw[->] ($(RO1.east)+(0,0.17)$) -- ($(RO1.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {perm1};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{A small ion-basis reverse-osmosis stage (six seawater ions on Bromley, a pump and one spiral-wound bank): the same stage as membrane30\_ro\_ion\_basis\_pitzer under the engineering ionic model (Bromley 1973), to compare with its Pitzer-HMW twin}
+\begin{tutnarrative}
+ONE seawater RO stage on the ION basis: a high-pressure pump and a bank of TM820E-400 elements (the manufacturer's case study of swro01\_campoDalias, ASSUMED rejections and geometry as there), the six major ions as components, Bromley (engineering family) as the activity model. Its twin membrane30\_ro\_ion\_basis\_pitzer changes ONE word (`ionic pitzerHMW;`). Pressure and vessel count are chosen here for a recovery near 45 \%, not solved against a document.
+
+\end{tutnarrative}
+\tutreadme{One seawater reverse-osmosis stage on the ION basis: six major ions (Na, K, Mg, Ca, Cl, SO4) as components at 1/1000 of the Campo de Dalias intake (swro01\_campoDalias, Table 2, charge closed on chloride), a high-pressure pump (56 bar, eta 0.85) and one bank of TM820E-400 elements (2 vessels x 7 elements, constant rejection tied to chloride, ASSUMED as in swro01). The activity model is Bromley (1973), the engineering family: one ionic bromley; line, pair records from data/standards/parameters/Bromley/.}
+\tutreadme{Its twin is membrane30\_ro\_ion\_basis\_pitzer: the SAME flowsheet, the one word in constant/thermoPhysPropDict that names the ionic model is the only difference. The membrane's osmotic pressure is the package's (-R T ln a\_w / v\_w), so the model reaches the module through a\_w.}
+\tutreadme{The two families agree on recovery to 0.07 points and on the entropy generated to 0.5 \%: at seawater strength both price a\_w within the engineering band. Bromley is NOT a substitute where Pitzer's mixing terms matter (high ionic strength, strong asymmetric mixtures); the case shows only that the engineering family runs a flowsheet.}
+\tutreadme{$\ast$ mass balance closure 100.000 \%, worst element 0.0000 \%, energy boundary residual 0.0000 kW (reports/balances/); $\ast$ the entropy is PRICED (second law judged HOLDS on both units, reports/laws/units.csv): S = (H - G)/T, G from the one excess-Gibbs surface of the model; $\ast$ the heat of dilution is not in H (omittedL, printed, not added); for bromley the run says its temperature slope is a correlation of activity data (eq. 33, Meissner-Kusik-Tester), not calorimetry, and the sign of omittedL is not reliable.}
+\tutreadme{Six ions only (no carbonate or boron: those two are speciation-network species, see swro01); the module extrapolates the spacer correlation (Re 57-102 against its 100-1000 window, announced); the Bromley pair set is announced pair by pair in the run (fitted salt values; sulfates by Table 4).}
+\begin{tutgolden}
+\goldrow{stream}{brine}{F}{0.0803926967382}
+\goldrow{stream}{brine}{T}{298.493974918}
+\goldrow{stream}{hpFeed}{F}{0.147146755434}
+\goldrow{stream}{hpFeed}{T}{298.493974918}
+\goldrow{stream}{perm1}{F}{0.0667540586961}
+\goldrow{stream}{perm1}{T}{298.493974918}
+\goldrow{stream}{seawater}{F}{0.147146755434}
+\goldrow{stream}{seawater}{T}{298.15}
+\goldrow{kpi}{HPpump}{F}{0.147146755434}
+\goldrow{kpi}{HPpump}{P\_in}{100000}
+\goldrow{kpi}{HPpump}{P\_out}{5600000}
+\goldrow{kpi}{HPpump}{T\_in}{298.15}
+\goldrow{kpi}{HPpump}{T\_out}{298.493974918}
+\goldrow{kpi}{HPpump}{W\_hydraulic}{14434.9614183}
+\goldmore{175}
+\end{tutgolden}
+
+\clearpage
+\tutentry{membrane30\_ro\_ion\_basis\_pitzer}{tutorials/steady/membranes/membrane30\_ro\_ion\_basis\_pitzer}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (HPpump) at (0.0,-0.0) {\textbf{HPpump}\\[-1pt]{\tiny pump}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (RO1) at (2.9,-0.0) {\textbf{RO1}\\[-1pt]{\tiny spiralWoundModule}};
+  \draw[->] ($(HPpump.west)+(-1.05,0.00)$) -- ($(HPpump.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {seawater};
+  \draw[->] (HPpump) -- (RO1) node[midway, above, font=\tiny] {hpFeed};
+  \draw[->] ($(RO1.east)+(0,-0.17)$) -- ($(RO1.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {brine};
+  \draw[->] ($(RO1.east)+(0,0.17)$) -- ($(RO1.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {perm1};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{A small ion-basis reverse-osmosis stage (six seawater ions on Pitzer-HMW, a pump and one spiral-wound bank): the witness that the engineering ionic model (bromley) runs the same flowsheet; the twin case is membrane30\_ro\_ion\_basis\_bromley}
+\begin{tutnarrative}
+ONE seawater RO stage on the ION basis: a high-pressure pump and a bank of TM820E-400 elements (the manufacturer's case study of swro01\_campoDalias, ASSUMED rejections and geometry as there), the six major ions as components, Pitzer-HMW as the activity model. Its twin membrane30\_ro\_ion\_basis\_bromley changes ONE word (`ionic bromley;`). Pressure and vessel count are chosen here for a recovery near 45 \%, not solved against a document.
+
+\end{tutnarrative}
+\tutreadme{One seawater reverse-osmosis stage on the ION basis: six major ions (Na, K, Mg, Ca, Cl, SO4) as components at 1/1000 of the Campo de Dalias intake (swro01\_campoDalias, Table 2, charge closed on chloride), a high-pressure pump (56 bar, eta 0.85) and one bank of TM820E-400 elements (2 vessels x 7 elements, constant rejection tied to chloride, ASSUMED as in swro01). The activity model is Pitzer-HMW (ionic pitzerHMW;).}
+\tutreadme{Its twin is membrane30\_ro\_ion\_basis\_bromley: the SAME flowsheet, the one word in constant/thermoPhysPropDict that names the ionic model is the only difference. The membrane's osmotic pressure is the package's (-R T ln a\_w / v\_w), so the model reaches the module through a\_w.}
+\tutreadme{The two families agree on recovery to 0.07 points and on the entropy generated to 0.5 \%: at seawater strength both price a\_w within the engineering band. Bromley is NOT a substitute where Pitzer's mixing terms matter (high ionic strength, strong asymmetric mixtures); the case shows only that the engineering family runs a flowsheet.}
+\tutreadme{$\ast$ mass balance closure 100.000 \%, worst element 0.0000 \%, energy boundary residual 0.0000 kW (reports/balances/); $\ast$ the entropy is PRICED (second law judged HOLDS on both units, reports/laws/units.csv): S = (H - G)/T, G from the one excess-Gibbs surface of the model; $\ast$ the heat of dilution is not in H (omittedL, printed, not added); for bromley the run says its temperature slope is a correlation of activity data (eq. 33, Meissner-Kusik-Tester), not calorimetry, and the sign of omittedL is not reliable.}
+\tutreadme{Six ions only (no carbonate or boron: those two are speciation-network species, see swro01); the module extrapolates the spacer correlation (Re 57-102 against its 100-1000 window, announced); the Bromley pair set is announced pair by pair in the run (fitted salt values; sulfates by Table 4).}
+\begin{tutgolden}
+\goldrow{stream}{brine}{F}{0.0802872641334}
+\goldrow{stream}{brine}{T}{298.494266428}
+\goldrow{stream}{hpFeed}{F}{0.147146755434}
+\goldrow{stream}{hpFeed}{T}{298.494266428}
+\goldrow{stream}{perm1}{F}{0.0668594913009}
+\goldrow{stream}{perm1}{T}{298.494266428}
+\goldrow{stream}{seawater}{F}{0.147146755434}
+\goldrow{stream}{seawater}{T}{298.15}
+\goldrow{kpi}{HPpump}{F}{0.147146755434}
+\goldrow{kpi}{HPpump}{P\_in}{100000}
+\goldrow{kpi}{HPpump}{P\_out}{5600000}
+\goldrow{kpi}{HPpump}{T\_in}{298.15}
+\goldrow{kpi}{HPpump}{T\_out}{298.494266428}
+\goldrow{kpi}{HPpump}{W\_hydraulic}{14434.9614183}
+\goldmore{175}
+\end{tutgolden}
+
 \subsection{optimisation}
 \grouptheory{optimisation}
 \clearpage

@@ -10,6 +10,7 @@ Companion to the brief (`docs/ai/brief.md`). Two ways to meet an electrolyte: a 
 |---|---|---|
 | gamma+- and osmotic coefficient of one salt to 6 mol/kg and off 25 C | Pitzer (`electrolyteActivity`, `pitzerActivity`); `ionActivity` bromley, meissner | NaCl-water: Pitzer, not eNRTL, off 25 C |
 | a salt in a flowsheet (evaporator, crystalliser, membrane concentrate) | `formulation electrolyteGammaPhi;` with `activityModel { model Pitzer; }` | single salt, water volatile |
+| the same ion-basis flowsheet under the engineering rung (C698 S4) | `ionic bromley;` in `constant/thermoPhysPropDict` (twin cases `tutorials/steady/membranes/membrane30_ro_ion_basis_pitzer` and `..._bromley`: recovery 44.716 % vs 44.646 %) | seawater strength; the heat of dilution is NOT in H and its sign is unreliable (announced); not a substitute for Pitzer where mixing terms matter |
 | speciation, pH, complexes, precipitation to saturation | `speciate` op (`choupoProps`); ionic rung `davies` (teaching) or `PitzerHMW` (a 2 mol/kg brine) | named species, a `chemistry` and `species` record per ion |
 | salt in a mixed solvent (ethanol-water) | eNRTL mixed solvent (`enrtlMixedSolvent`, `enrtlMultiSalt`) | `tutorials/props/electrolyte/enrtl_mixed_nacl_ethanol_esteso`, `enrtl_multisalt_nacl_kcl` |
 | sour water, acid gas over an aqueous phase | Edwards-Pitzer: `tutorials/props/electrolyte/edwards02_table7_vle` | |

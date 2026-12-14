@@ -11086,6 +11086,20 @@ ions, at $25\,^\circ$C, to a stated ionic strength.  It is registered as
 \code{model bromley;} and, as a per-ion model of the speciation family, it
 also drives the property operation \code{ionActivity}.
 
+\paragraph{In a flowsheet (C698 S4).}
+Since C698 S4 \code{ionic bromley;} is accepted by a flowsheet's reactive
+\code{electrolyteGammaPhi} package beside \code{davies} and
+\code{pitzerHMW}; the twin cases
+\code{membrane30\_ro\_ion\_basis\_pitzer} and
+\code{membrane30\_ro\_ion\_basis\_bromley} differ in that one word.  The
+entropy is priced from the same excess-Gibbs surface, but the heat of
+dilution is \emph{omitted} from $H$ (it is printed as \code{omittedL}, not
+added), and for Bromley its sign is unreliable.  The run says so in the
+engine's own words: ``the heat of dilution is NOT in H (omittedL, the
+Gibbs-Helmholtz residual of the solution part); bromley's temperature slope
+is a CORRELATION of activity data (Bromley eq.~33, Meissner-Kusik-Tester),
+not calorimetry: the sign of omittedL is not reliable''.
+
 \paragraph{Single salt (Bromley's equations).}
 For a salt of charges $z_+, z_-$ (written $z_+z_-$ for $|z_+z_-|$) at ionic
 strength $I=\tfrac12\sum_i m_i z_i^2$ (mol/kg), Bromley's working equation
