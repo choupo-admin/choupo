@@ -5692,6 +5692,30 @@
           }
         }
       ]
+    },
+    "electrolyte-parameter-sets": {
+      "references": [
+        {
+          "text": "Harvie, C. E.; Møller, N.; Weare, J. H. (1984). The prediction of mineral solubilities in natural waters: the Na-K-Mg-Ca-H-Cl-SO4-OH-HCO3-CO3-CO2-H2O system to high ionic strengths at 25 °C. Geochim. Cosmochim. Acta 48, 723-751.",
+          "doi": "10.1016/0016-7037(84)90098-X",
+          "note": "The virial parameter set that treats the sulfates as completely dissociated (Table 4 lists the only complexes of their system).",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/0016-7037(84)90098-x: authors, title, container, volume, pages and year matched (electrolyte-parameter-sets EduTool)",
+            "date": "2026-12-14"
+          }
+        },
+        {
+          "text": "Appelo, C. A. J. (2015). Principles, caveats and improvements in databases for calculating hydrogeochemical reactions in saline waters from 0 to 200 °C and 1 to 1000 atm. Applied Geochemistry 55, 62–71.",
+          "doi": "10.1016/j.apgeochem.2014.11.007",
+          "note": "The source of the Ca-SO4 coefficients and of the gypsum constant fitted with them.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/j.apgeochem.2014.11.007: author, title, container, volume, pages and year matched (electrolyte-parameter-sets EduTool)",
+            "date": "2026-12-14"
+          }
+        }
+      ]
     }
   }
 }

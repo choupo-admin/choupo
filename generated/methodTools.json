@@ -455,6 +455,7 @@
         "bjerrum",
         "electrolyte-models",
         "electrolyte-engineering",
+        "electrolyte-parameter-sets",
         "salt-mixing",
         "sour-water",
         "what-is-exergy"
@@ -884,6 +885,12 @@
           "label": "Engineering family",
           "why": "Bromley and Meissner: one parameter per salt, and where the families part.",
           "href": "/app/?workspace=methods&tool=electrolyte-engineering"
+        },
+        {
+          "tool": "electrolyte-parameter-sets",
+          "label": "Parameter sets and solubility",
+          "why": "Ion pairs, coefficients and solubility constants are one set: gypsum on three states of the records.",
+          "href": "/app/?workspace=methods&tool=electrolyte-parameter-sets"
         }
       ]
     },
@@ -1594,8 +1601,8 @@
       ]
     }
   ],
-  "liveTools": 136,
-  "registryTools": 136,
+  "liveTools": 137,
+  "registryTools": 137,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -2079,6 +2086,21 @@
         "assumption"
       ],
       "href": "/app/?workspace=methods&tool=electrolyte-engineering"
+    },
+    {
+      "id": "electrolyte-parameter-sets",
+      "label": "Parameter sets and solubility",
+      "blurb": "Why ion pairs, coefficients and solubility constants are one parameter set.",
+      "level": "advanced",
+      "discipline": "Property data & parameters",
+      "teaches": "An attraction between two ions written as an ion pair or as a virial coefficient, and the parameter set that declares which; the solubility of gypsum at 25 °C on three states of the Pitzer records and on Davies, run by the engine from pure water to 6 mol/kg of NaCl; the lists a record declares (complexes, solid phases fitted with it) read from the catalogue; one solid with one saturation index.",
+      "origins": [
+        "engine",
+        "page",
+        "reference",
+        "assumption"
+      ],
+      "href": "/app/?workspace=methods&tool=electrolyte-parameter-sets"
     },
     {
       "id": "mccabe",

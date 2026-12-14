@@ -1957,8 +1957,26 @@ self-tests of the run), the last listing, in a box of its own, the identities th
 the chapter, each on a molality (2.5 and 1.5 mol/kg) that appears nowhere else on the page, the worked solution apart from the statement; their numbers are held by a test
 against the recorded native runs.  The limits are stated: the deviations score the quality of a fit to data of the same salts, not a
 prediction; the curves are one salt at 25~\textdegree C; the tables end below the grid for CaCl$_2$, Na$_2$SO$_4$ and KCl (4.5 mol/kg); Meissner gives no
-enthalpy.  The node's other chapters (parameter sets, temperature, two models side by side) follow in later slices.
+enthalpy.  The node's other chapters (temperature, two models side by side) follow in later slices.
 \declaredanchor{sec:bromley-engineering}
+
+\subsection*{Parameter sets and solubility \quad(\code{tool=electrolyte-parameter-sets})}\label{sec:edu-electrolyte-parameter-sets}
+The third chapter of the node \emph{Electrolyte activity models}, written as a handbook chapter with a live engine: an attraction between
+Ca$^{2+}$ and SO$_4^{2-}$ can be written as an ion pair with a formation constant or as a virial coefficient, a Pitzer parameter set declares
+which, and the solubility constant of the solid was fitted with that choice, so that mixing sets counts the attraction twice.  The page runs
+gypsum at 25~\textdegree C, from pure water to 6 mol/kg of NaCl, on four parameter sets, one \code{choupoProps} run each with a \code{speciate}
+operation per NaCl molality and \code{equilibrate \{ minerals ( gypsum ); \}}: the sulfate records without their \code{complexes} declaration,
+so that the ion pairs stay beside the coefficients (A); the coefficients alone with the catalogue's constant (B); the catalogue as shipped, the
+coefficients with the constant fitted with them (C); and Davies.  States A and B are records carried by the case with \code{variationOf},
+generated as text from the catalogue's own records with the declaration lines taken out, so that no coefficient is typed on the page.  The
+solubility is the page's one subtraction, the total offered less the amount the engine leaves precipitated.  The engine's own sentences are
+quoted under the bars (the pair record that declares no complexes, the complexes left out, the constant the saturation index is on, Davies's
+trust note), the declarations of the sulfate records and the two constants of gypsum are read from the catalogue files as text, and a section
+states that no measured solubility of gypsum is in the tree (backlog C712), so that the curves are judged on what logic proves and not on a
+measurement; the Bromley curve of gypsum is left out because the engine counts that association twice on the engineering family (backlog
+C710).  Two open problems close the chapter, each on a NaCl molality (1.5 and 5 mol/kg) that appears nowhere else on the page, with the worked
+solution apart from the statement; their numbers are held by a test against the recorded native runs.
+\declaredanchor{sec:pitzer-set-complexes}
 
 \subsection{Residue curve maps: azeotropic and extractive distillation}\label{sec:edu-residue-curves}
 The residue curve map of a three-component mixture, written as a handbook chapter with a live engine.

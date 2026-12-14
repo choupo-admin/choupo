@@ -356,6 +356,9 @@ const StackDispersionTool = lazy(() =>
 const ElectrolyteEngineeringTool = lazy(() =>
   import("./methods/ElectrolyteEngineeringTool.js")
     .then((m) => ({ default: m.ElectrolyteEngineeringTool })));
+const ElectrolyteParameterSetsTool = lazy(() =>
+  import("./methods/ElectrolyteParameterSetsTool.js")
+    .then((m) => ({ default: m.ElectrolyteParameterSetsTool })));
 const ElectrolyteModelsTool = lazy(() =>
   import("./methods/ElectrolyteModelsTool.js")
     .then((m) => ({ default: m.ElectrolyteModelsTool })));
@@ -747,6 +750,7 @@ export function MethodsWorkspace() {
               : tool === "adsorption-isotherms" ? <AdsorptionIsothermsTool />
               : tool === "electrolyte-models" ? <ElectrolyteModelsTool />
               : tool === "electrolyte-engineering" ? <ElectrolyteEngineeringTool />
+              : tool === "electrolyte-parameter-sets" ? <ElectrolyteParameterSetsTool />
               : tool === "batch-adsorption" ? <BatchAdsorptionTool />
               : tool === "adsorbent-selection" ? <AdsorbentSelectionTool />
               : tool === "chromatography" ? <ChromatographyTool />

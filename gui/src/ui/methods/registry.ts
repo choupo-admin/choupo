@@ -84,7 +84,7 @@ export type MethodToolId =
   | "sines-pta" | "ip-strategy" | "tree-of-chemistry" | "patent-expiry"
   | "economics-errors" | "demand-forecast" | "plant-cost" | "plant-running-cost"
   | "site-process-price" | "campaign-plan" | "stack-dispersion" | "residue-curves"
-  | "adsorption-isotherms" | "electrolyte-models" | "electrolyte-engineering" | "batch-adsorption" | "chromatography"
+  | "adsorption-isotherms" | "electrolyte-models" | "electrolyte-engineering" | "electrolyte-parameter-sets" | "batch-adsorption" | "chromatography"
   | "operator-panels" | "fluidised-beds" | "fast-and-slow" | "equilibrium-or-rate-based"
   | "one-flux-many-units" | "compression" | "adsorbent-selection" | "dryer-selection"
   | "fault-diagnosis" | "how-do-we-know-k" | "methane-assembly" | "transfer-unit" | "loop-placement"
@@ -970,6 +970,17 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "reference", "assumption"],
     teaches: "Bromley's equation with one parameter per salt and Meissner's reduced activity coefficient with one curve per salt, each run by the engine beside Pitzer for NaCl, KCl, CaCl2 and Na2SO4 at 25 °C; the mean deviation of each family from the evaluated tables of the tree, as the engine scores it; the molality and the ionic strength at which the families part, and the engine's own note that a curve has left its class; the identities the engine measures on itself, and what they do not prove.",
     theory: "sec:bromley-engineering",
+  },
+  //  C704 chapter 3 (docs/design/c704-electrolyte-models-section.md): parameter sets and the
+  //  history of gypsum.  ENGINE: `speciate` with equilibrate, four runs (three Pitzer sets, Davies).
+  //  PAGE: one subtraction (total less precipitated); the records are read as text.
+  {
+    id: "electrolyte-parameter-sets", level: "advanced", blurb: "Why ion pairs, coefficients and solubility constants are one parameter set.",
+    label: "Parameter sets and solubility",
+    discipline: "Property data & parameters", kind: "selection", status: "live",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "An attraction between two ions written as an ion pair or as a virial coefficient, and the parameter set that declares which; the solubility of gypsum at 25 °C on three states of the Pitzer records and on Davies, run by the engine from pure water to 6 mol/kg of NaCl; the lists a record declares (complexes, solid phases fitted with it) read from the catalogue; one solid with one saturation index.",
+    theory: "sec:pitzer-set-complexes",
   },
   {
     id: "mccabe", level: "core", blurb: "Equilibrium stages of a binary column by the McCabe-Thiele construction.", label: "Distillation (McCabe-Thiele)",

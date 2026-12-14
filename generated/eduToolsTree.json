@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 136,
+      "chapterCount": 137,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -195,6 +195,12 @@
           "label": "Engineering family",
           "why": "Bromley and Meissner: one parameter per salt, and where the families part.",
           "href": "/app/?workspace=methods&tool=electrolyte-engineering"
+        },
+        {
+          "tool": "electrolyte-parameter-sets",
+          "label": "Parameter sets and solubility",
+          "why": "Ion pairs, coefficients and solubility constants are one set: gypsum on three states of the records.",
+          "href": "/app/?workspace=methods&tool=electrolyte-parameter-sets"
         },
         {
           "tool": "salt-mixing",
@@ -961,7 +967,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 31,
+      "chapterCount": 32,
       "chapters": [
         {
           "tool": "thermodynamic-system",
@@ -1130,6 +1136,12 @@
           "label": "Engineering family",
           "why": "Bromley and Meissner: one parameter per salt, and where the families part.",
           "href": "/app/?workspace=methods&tool=electrolyte-engineering"
+        },
+        {
+          "tool": "electrolyte-parameter-sets",
+          "label": "Parameter sets and solubility",
+          "why": "Ion pairs, coefficients and solubility constants are one set: gypsum on three states of the records.",
+          "href": "/app/?workspace=methods&tool=electrolyte-parameter-sets"
         },
         {
           "tool": "salt-mixing",
@@ -1588,7 +1600,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 5,
+      "chapterCount": 6,
       "chapters": [
         {
           "tool": "bjerrum",
@@ -1607,6 +1619,12 @@
           "label": "Engineering family",
           "why": "Bromley and Meissner: one parameter per salt, and where the families part.",
           "href": "/app/?workspace=methods&tool=electrolyte-engineering"
+        },
+        {
+          "tool": "electrolyte-parameter-sets",
+          "label": "Parameter sets and solubility",
+          "why": "Ion pairs, coefficients and solubility constants are one set: gypsum on three states of the records.",
+          "href": "/app/?workspace=methods&tool=electrolyte-parameter-sets"
         },
         {
           "tool": "salt-mixing",
@@ -1645,7 +1663,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 2,
+      "chapterCount": 3,
       "chapters": [
         {
           "tool": "electrolyte-models",
@@ -1658,14 +1676,15 @@
           "label": "Engineering family",
           "why": "Bromley and Meissner: one parameter per salt, and where the families part.",
           "href": "/app/?workspace=methods&tool=electrolyte-engineering"
+        },
+        {
+          "tool": "electrolyte-parameter-sets",
+          "label": "Parameter sets and solubility",
+          "why": "Ion pairs, coefficients and solubility constants are one set: gypsum on three states of the records.",
+          "href": "/app/?workspace=methods&tool=electrolyte-parameter-sets"
         }
       ],
       "toWrite": [
-        {
-          "id": "electrolyte-parameter-sets",
-          "title": "Parameter sets and solubility",
-          "backlog": "C704 S2"
-        },
         {
           "id": "electrolyte-temperature",
           "title": "Temperature",
@@ -4559,6 +4578,12 @@
     },
     {
       "id": "electrolyte-engineering",
+      "home": "electrolyte-model-choice",
+      "family": "electrolyte-model-choice",
+      "referencedFrom": []
+    },
+    {
+      "id": "electrolyte-parameter-sets",
       "home": "electrolyte-model-choice",
       "family": "electrolyte-model-choice",
       "referencedFrom": []

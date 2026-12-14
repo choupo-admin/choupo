@@ -233,7 +233,7 @@ export const CURRICULUM_TREE: TreeNode =
               children: [
                 { tool: "electrolyte-models", label: "Equations and the 25 °C tables", why: "Davies, Pitzer and eNRTL against measured activities" },
                 { tool: "electrolyte-engineering", label: "Engineering family", why: "Bromley and Meissner: one parameter per salt, and where the families part." },
-                { toWrite: "electrolyte-parameter-sets", title: "Parameter sets and solubility", backlog: "C704 S2" },
+                { tool: "electrolyte-parameter-sets", label: "Parameter sets and solubility", why: "Ion pairs, coefficients and solubility constants are one set: gypsum on three states of the records." },
                 { toWrite: "electrolyte-temperature", title: "Temperature", backlog: "C704 S3" },
                 { toWrite: "electrolyte-side-by-side", title: "Two models side by side", backlog: "C704 S4" },
               ],
