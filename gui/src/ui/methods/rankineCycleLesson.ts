@@ -179,6 +179,37 @@ export const RANKINE_STEPS: readonly LessonStep[] = [
     note: "The enthalpy of state 4s is the page's arithmetic on the engine's work and efficiency; the "
       + "temperature of state 4s is a kpi of the turbine.",
   },
+  {
+    n: 7,
+    title: "Three choices of the designer",
+    body: "Five numbers set the cycle: the boiler pressure, the steam temperature, the condenser pressure and the two "
+      + "isentropic efficiencies.  The panel moves each between the bounds of its slider and the engine solves the cycle again "
+      + "at every change.  VACUUM: the condenser pressure is the saturation pressure at the temperature the cooling water allows, "
+      + "far below the atmosphere; a lower pressure means a lower condensing temperature, more work per kg and a wetter exhaust "
+      + "(the air ejectors that remove leaks lie outside the case).  A condenser pressure near the atmosphere is the back-pressure "
+      + "turbine of a factory that wants the steam.  SUPERHEAT: a hotter steam raises the mean temperature of heat addition "
+      + "and dries the exhaust; the tube metal limits it, and the upper end of the slider is an assumption of the page, not a "
+      + "property of water.  BOILER PRESSURE: a higher pressure raises the boiling temperature and with it the mean "
+      + "temperature of heat addition; at a fixed steam temperature state 3 moves to the left on the T-s diagram and the "
+      + "exhaust grows wetter.  The engine's steam equations end at the critical pressure, which bounds the slider.  THE TWO "
+      + "EFFICIENCIES: the turbine's moves the cycle almost one for one, the pump's hardly at all, because the pump handles "
+      + "a small fraction of the work.  With both at 1 and a wet exhaust the cycle equals the Carnot efficiency of its mean "
+      + "temperature of heat addition.",
+    note: "A change the engine cannot solve, a steam temperature below saturation after a pressure rise for instance, "
+      + "shows the engine's own sentence under the panel; the figures keep the last solved cycle, greyed, until a run answers.",
+  },
+  {
+    n: 8,
+    title: "The exhaust: quality and moisture",
+    body: "The quality x of the exhaust is the vapour fraction of the turbine's outlet stream; for a pure fluid the mole "
+      + "fraction of vapour is the mass fraction.  The rest, 1 - x, is liquid: droplets that strike the last rows of "
+      + "blades at tip speed and erode them.  Designs therefore keep the moisture of the exhaust low, and the "
+      + "engine raises an advisory when the moisture exceeds the limit declared for the turbine (the case can set it; "
+      + "the engine's default is read in Turbine.cpp).  The page quotes no number of its own for that practice: "
+      + "the value of a usual limit differs by author and by blade, and none has been verified here against a primary source.  "
+      + "The engine's expansion is the equilibrium one, and the turbine efficiency is not degraded by moisture.",
+    note: "The advisory changes no number: the exhaust state, the work and the efficiency are those of the run.",
+  },
 ];
 
 export const RANKINE_LIMITS: readonly { id: string; title: string; body: string }[] = [
@@ -249,3 +280,14 @@ export const RANKINE_PROBLEMS: readonly RankineProblem[] = [
       + "and cannot compute of it today.",
   },
 ];
+
+/** The knob values of the predictions B to D (the run of each is the page's, prediction A and E read the base and
+ *  the reversible cycle).  The boiler pressure is the case's own doubled (rankineCycleFacts.ts `KNOBS`). */
+export const RANKINE_PREDICT = {
+  /** B: the condenser pressure is lowered to this value (bar, the problems' lower value) */
+  vacuum: RANKINE_PROBLEM.summer.before,
+  /** D: a weak pump and a weak turbine (isentropic efficiencies) */
+  weakPump: 0.6, weakTurbine: 0.8,
+  /** A: the candidate answers, kJ of net work per 100 kJ of boiler heat */
+  shares: [90, 60, 33, 10],
+} as const;
