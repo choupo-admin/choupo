@@ -211,8 +211,8 @@ export const EM_STEPS: readonly LessonStep[] = [
     note: "In the engine: lnGammaPM of src/thermo/electrolyte/PitzerSingleSalt.H, built "
       + "from fGamma and bGammaSingleSalt of src/thermo/electrolyte/PitzerForm.H; the "
       + "parameters are read from data/standards/parameters/Pitzer/pairs/<cation>-<anion>.dat. "
-      + "Ninety-six of the catalogue's 99 Pitzer pair records hold parameters at 25 °C "
-      + "only; three carry a temperature dependence.",
+      + "Of the catalogue's 177 Pitzer pair records, 15 carry a temperature dependence; "
+      + "the other 162 hold parameters at 25 °C only (the Temperature limit below).",
   },
   {
     n: 4,

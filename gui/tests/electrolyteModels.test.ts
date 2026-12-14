@@ -357,6 +357,10 @@ describe("the Temperature limit counts the catalogue it describes", () => {
     const body = EM_LIMITS.find((l) => l.id === "25C")!.body;
     expect(body).toContain(`catalogue's ${files.length} Pitzer pair records, ${withT.length} carry`);
     expect(body).toContain(`the other ${files.length - withT.length} hold`);
+    //  the Pitzer step's engine note says the same, from the same count
+    const { EM_STEPS } = await import("../src/ui/methods/electrolyteModelsLesson.js");
+    const notes = EM_STEPS.map((st) => st.note ?? "").join(" ");
+    expect(notes).toContain(`catalogue's ${files.length} Pitzer pair records, ${withT.length} carry`);
   });
 });
 
