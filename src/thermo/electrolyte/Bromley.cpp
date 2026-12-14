@@ -438,13 +438,30 @@ ActivityResult Bromley::evaluate(const IonState& st, double T) const
         return r;
     }
 
-    for (std::size_t ci : f.cats)
-        for (std::size_t ai : f.ans)
+    //  The pair announcements are once per pass: after one full round with no
+    //  advisory frame open (entries then `accepted`, never promoted), a hot
+    //  loop over the SAME ions in the SAME pass skips the lock and the string
+    //  building (Advisory.H, PASS GENERATION).
+    struct Latch { unsigned long long gen = ~0ULL; std::vector<std::string> names; };
+    static thread_local Latch latch;
+    const unsigned long long gen = AdvisoryLog::instance().generation();
+    const bool latched = latch.gen == gen && latch.names == st.name
+                      && !AdvisoryLog::instance().anyFrameOpen();
+    if (!latched)
+    {
+        for (std::size_t ci : f.cats)
+            for (std::size_t ai : f.ans)
+            {
+                const PairB& p = tab.pb[ci * n + ai];
+                say("bromley:pair:" + st.name[ci] + "-" + st.name[ai],
+                    p.origin == Origin::fitted ? "info" : "warning", "bromley", p.how);
+            }
+        if (!AdvisoryLog::instance().anyFrameOpen())
         {
-            const PairB& p = tab.pb[ci * n + ai];
-            say("bromley:pair:" + st.name[ci] + "-" + st.name[ai],
-                p.origin == Origin::fitted ? "info" : "warning", "bromley", p.how);
+            latch.gen = gen;
+            latch.names = st.name;
         }
+    }
 
     Surface s = surface(st, T, f, true);
     const double phi = (sumM > 0.0) ? 1.0 + s.phiNumerator / sumM : 1.0;

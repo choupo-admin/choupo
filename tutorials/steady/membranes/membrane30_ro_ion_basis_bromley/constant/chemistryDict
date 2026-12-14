@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  chemistryDict -- the case's ACTIVE-CHEMISTRY SELECTION: WHICH solid phases
+  are admitted in this system's chemistry network.  Availability, not
+  presence: the Ksp/dH facts live in the phase/component records (arity-1),
+  and only an OPERATION asks for saturation or precipitation.  The membrane
+  module reports a subset of these (`scaling { reportMinerals ( ... ); }`)
+  and may not name a phase that is not admitted here.
+\*---------------------------------------------------------------------------*/
+recordType    chemistrySystem;
+schemaVersion 1;
+
+equilibria
+{
+    //  The scale formers a seawater brine is audited for.  ONE saturation
+    //  index per solid: on this case's Pitzer parameters `gypsum` and `barite`
+    //  are judged on the constants fitted WITH them (Appelo 2015, log K
+    //  -4.6006; Monnin 1999, -10.005) because the Ca-SO4 and Ba-SO4 pair
+    //  records name those phases, and the run says so.  SiO2aMarshallChen1982
+    //  is the amorphous-silica constant of Azaroual et al. (1997).
+    solidPhases ( gypsum  anhydrite );
+}

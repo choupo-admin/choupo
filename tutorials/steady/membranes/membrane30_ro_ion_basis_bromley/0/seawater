@@ -1,0 +1,15 @@
+/*--- Choupo stream state.  Seawater's six major ions, Table 2 of the Campo de Dalias case study
+     (swro01_campoDalias, mg/L -> kmol/h) scaled to 1/1000 of that plant's intake (9.4483 m3/h); the minor ions
+     (F, NO3, HCO3, boron, silica) are left out and chloride closes the charge (5.695875 -> 5.722476 kmol/h). ---*/
+componentMolarFlows
+{
+    water   518.054769 kmol/h;
+    Na      4.93441115 kmol/h;
+    K       0.0989582756 kmol/h;
+    Mg      0.528178483 kmol/h;
+    Ca      0.102950843 kmol/h;
+    Cl      5.722475624 kmol/h;
+    SO4     0.286576188 kmol/h;
+}
+T               298.15 K;
+P               1.0000 bar;

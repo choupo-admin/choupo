@@ -1,0 +1,62 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  membrane30_ro_ion_basis_pitzer -- ONE seawater RO stage on the ION basis:
+  a high-pressure pump and a bank of TM820E-400 elements (the manufacturer's
+  case study of swro01_campoDalias, ASSUMED rejections and geometry as there),
+  the six major ions as components, Pitzer-HMW as the activity model.  Its
+  twin membrane30_ro_ion_basis_bromley changes ONE word (`ionic bromley;`).
+  Pressure and vessel count are chosen here for a recovery near 45 %, not
+  solved against a document.
+\*---------------------------------------------------------------------------*/
+units
+(
+    {
+        name        HPpump;
+        type        pump;
+        in          seawater;
+        outputs     ( hpFeed );
+        operation   { P_out 56.0 bar;  eta 0.85; }
+    }
+    {
+        name        RO1;
+        type        spiralWoundModule;
+        in          hpFeed;
+        outputs     ( brine  perm1 );
+        operation
+        {
+            module           TM820E-400;
+            vessels          2;
+            elements         7;
+            P_permeate       1.0 bar;
+            nNodes           10;
+            transport        constantRejection;
+            transportParameters
+            {
+                rejection
+                {
+                    Cl     0.997827571;
+                    Na     ( sameAs Cl );
+                    K      ( sameAs Cl );
+                    Mg     ( sameAs Cl );
+                    Ca     ( sameAs Cl );
+                    SO4    ( sameAs Cl );
+                }
+                source  "Cl: the intrinsic rejection swro01_campoDalias derives from the case study's 99.75 % NaCl test; the other ions are tied to it as there (ASSUMED)";
+            }
+            massTransfer { model SchockMiquel; }
+            polarisation
+            {
+                suctionCorrection  GeraldesAfonso2006;
+                ionCoupling        electroneutral;
+            }
+            osmotic { model package; }
+        }
+    }
+);

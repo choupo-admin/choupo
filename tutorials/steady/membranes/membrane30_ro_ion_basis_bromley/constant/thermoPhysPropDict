@@ -1,0 +1,43 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  The ion-basis package of membrane30: six ions of seawater's major salts on
+  Bromley (engineering family).  The model word below (`ionic bromley;`) is the ONLY line that
+  differs from membrane30_ro_ion_basis_pitzer.
+\*---------------------------------------------------------------------------*/
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components    ( water  Na  K  Mg  Ca  Cl  SO4 );
+
+equilibrium
+{
+    formulation electrolyteGammaPhi;
+    aqueous
+    {
+        activityModel { ionic bromley; }
+    }
+    vapour    { fugacityModel idealGas; }
+    volatiles ( water );
+}
+
+transport
+{
+    liquid
+    {
+        viscosity
+        {
+            pin ( { component water; law vogel; reason "the temperature scaling of an ion's D0 reads water's viscosity; the Vogel fit is the one swro01 uses"; } );
+            measured
+            {
+                seawater35_ions_liquidViscosity { use method; reason "as swro01_campoDalias: seawater of salinity 35 at 25 C, an ASSUMED value (six-ion subset of that record) stood over the liquids of this case"; }
+            }
+        }
+    }
+}

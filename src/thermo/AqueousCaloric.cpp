@@ -436,6 +436,10 @@ AqueousState evaluateMultiSpecies(const ThermoPackage& pkg, scalar T, const sVec
             " own activity object)",
         "H: the package's (ion rungs + heat of the aqueous reactions); no heat of"
             " dilution in it (printed as omittedL, not added)" };
+    if (model == "bromley")
+        st.sources.push_back("omittedL (heat of dilution, bromley): from a"
+            " temperature CORRELATION of activity (Bromley eq. 33, Meissner-"
+            "Kusik-Tester), not calorimetry: its sign is not reliable");
 
     //  Announced once per run, and again whenever a liquid's worst affinity
     //  is above the tolerance: G is then not at the minimum the solver claims.
@@ -455,6 +459,12 @@ AqueousState evaluateMultiSpecies(const ThermoPackage& pkg, scalar T, const sVec
                   << p.nReactions << " formations, max |A/RT| " << p.maxAffinity
                   << ", true-basis charge " << p.charge
                   << ") (docs: sec:aqueous-caloric-speciated)\n";
+    if (first && model == "bromley")
+        std::cerr << "[thermo] S_liquid (bromley): the heat of dilution is NOT in H"
+                     " (omittedL, the Gibbs-Helmholtz residual of the solution part);"
+                     " bromley's temperature slope is a CORRELATION of activity data"
+                     " (Bromley eq. 33, Meissner-Kusik-Tester), not calorimetry: the"
+                     " sign of omittedL is not reliable\n";
     if (p.maxAffinity > affinityTolerance)
     {
         std::ostringstream o;
