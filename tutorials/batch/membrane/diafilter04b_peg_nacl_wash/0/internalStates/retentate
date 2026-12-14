@@ -1,0 +1,18 @@
+recordType  internalState;
+
+unit        "retentate";
+equipment   batchDiafilter;
+
+holdup
+{
+    T            298.15 K;
+    P            6.01325 bar;
+    V            4.53021534e-02;
+    totalMoles   2.233428262407;
+    molarComposition
+    {
+        water    0.9995396528179096;
+        NaCl     0.0003484106832969757;
+        PEG20000 0.00011193649879337018;
+    }
+}

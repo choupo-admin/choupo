@@ -1,0 +1,13 @@
+/*---------------------------------------------------------------------------*\
+  diafilter04b_peg_nacl_wash / system/controlDict -- see the case README for the clock.
+\*---------------------------------------------------------------------------*/
+
+application   choupoBatch;
+description   "stage 2 of the 1000 L PEG 20 000 + NaCl problem: constant-volume wash of the concentrate of diafilter04 to 20 ppm of salt";
+
+verbosity     3;
+
+startTime       0;
+endTime         10363;     // s
+deltaT          1;         // s   (adaptive; the unit is in ODE form)
+writeInterval   60;        // s

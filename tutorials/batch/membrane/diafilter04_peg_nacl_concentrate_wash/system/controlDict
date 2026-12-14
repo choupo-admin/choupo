@@ -1,0 +1,13 @@
+/*---------------------------------------------------------------------------*\
+  diafilter04_peg_nacl_concentrate_wash / system/controlDict -- see the case README for the clock.
+\*---------------------------------------------------------------------------*/
+
+application   choupoBatch;
+description   "1000 L of PEG 20 000 + NaCl (5 g/L, 1000 ppm): stage 1, concentration on the gel law to C*";
+
+verbosity     3;
+
+startTime       0;
+endTime         18487;     // s
+deltaT          1;         // s   (adaptive; the unit is in ODE form)
+writeInterval   60;        // s

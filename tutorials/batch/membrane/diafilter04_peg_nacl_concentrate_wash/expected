@@ -1,0 +1,57 @@
+# platform cpu=Intel(R) Xeon(R) Processor @ 2.30GHz; arch=x86_64; libc=glibc 2.39; cxx=g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; simd=sse4_1,avx,avx2,fma,avx512f
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+kpi     campaign               element_C_closure_rel 0                  1e-4
+kpi     campaign               element_Cl_closure_rel 2.43305443482e-15  abs:1e-09
+kpi     campaign               element_H_closure_rel 3.72350808783e-15  abs:1e-09
+kpi     campaign               element_Na_closure_rel 2.43305443482e-15  abs:1e-09
+kpi     campaign               element_O_closure_rel 3.73116066345e-15  abs:1e-09
+kpi     campaign               element_worst_closure_rel 3.73116066345e-15  abs:1e-09
+kpi     campaign               energy_balance_available 0                  1e-4
+kpi     campaign               energy_records_invalid 0                  1e-4
+kpi     campaign               energy_records_valid 0                  1e-4
+kpi     campaign               mass_closure_rel 3.64217193925e-15  abs:1e-09
+kpi     campaign               mass_kg_external_out 953.586521677      1e-4
+kpi     campaign               mass_kg_final    45.2622058874      1e-4
+kpi     campaign               mass_kg_initial  998.848727564      1e-4
+kpi     campaign               mass_residual_kg 3.63797880709e-12  abs:1e-09
+kpi     campaign               moles_kmol_external_out 52.8962666378      1e-4
+kpi     campaign               moles_kmol_final 2.23342826216      1e-4
+kpi     campaign               moles_kmol_initial 55.1296949         1e-4
+kpi     campaign               transfers_H_invalid 1                  1e-4
+kpi     campaign               transfers_H_valid 0                  1e-4
+kpi     campaign               transfers_logged 1                  1e-4
+kpi     retentate              J_w_final_LMH    12.1992505403      1e-4
+kpi     retentate              P_final          601325             1e-4
+kpi     retentate              R_avgVsInitialFeed_NaCl 0.000168368674883  1e-4
+kpi     retentate              R_avgVsInitialFeed_PEG20000 1                  1e-4
+kpi     retentate              R_avg_NaCl       0.000545417018506  1e-4
+kpi     retentate              R_avg_PEG20000   1                  1e-4
+kpi     retentate              R_final_NaCl     0.00370243544695   1e-4
+kpi     retentate              R_final_PEG20000 1                  1e-4
+kpi     retentate              R_initial_NaCl   0.000168368674886  1e-4
+kpi     retentate              R_initial_PEG20000 1                  1e-4
+kpi     retentate              T_final          298.15             1e-4
+kpi     retentate              V_final_m3       0.0453021534487    1e-4
+kpi     retentate              V_initial_m3     0.999730292437     1e-4
+kpi     retentate              V_permeated_m3   0.954428138989     1e-4
+kpi     retentate              c_bInitial_NaCl  0.0171161790257    1e-4
+kpi     retentate              c_bInitial_PEG20000 0.000250069586091  1e-4
+kpi     retentate              c_bMeanPerm_NaCl 0.0171226361745    1e-4
+kpi     retentate              c_bMeanPerm_PEG20000 0.000810386270947  1e-4
+kpi     retentate              c_permPooled_NaCl 0.0171132971974    1e-4
+kpi     retentate              c_permPooled_PEG20000 0                  1e-4
+kpi     retentate              concentrationFactor 22.0680523183      1e-4
+kpi     retentate              diavolumes       0                  1e-4
+kpi     retentate              n_NaCl_final     0.000778150266778  1e-4
+kpi     retentate              n_PEG20000_final 0.000250002140433  1e-4
+kpi     retentate              n_water_final    2.23240010975      1e-4
+kpi     retentate              recovery_NaCl    0.0454751142319    1e-4
+kpi     retentate              recovery_PEG20000 1                  1e-4
+kpi     retentate              t_end            18487              1e-4
+kpi     retentate              totalMoles_final 2.23342826216      1e-4
+ledger  retentate->(external_boundary) material.external.dn.NaCl 0.016333412396     1e-4
+ledger  retentate->(external_boundary) material.external.dn.water 52.8799332254      1e-4
+ledger  retentate->(external_boundary) material.external.valid invalid            exact
+source  retentate              liquidDensity    idealMixing[referenceEquation.IAPWS95+flatVliq+massWithoutVolume] exact

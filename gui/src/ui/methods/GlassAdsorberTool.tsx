@@ -24,7 +24,7 @@
   the run, and three open problems with the worked solution apart.
 \*---------------------------------------------------------------------------*/
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Box, Button, Group, Loader, Radio, Select, Stack, Table, Text, Title } from "@mantine/core";
 import { useReducedMotion } from "@mantine/hooks";
 
@@ -41,6 +41,8 @@ import { CompareChart, TimeBar, useClock } from "./glassBedTime.js";
 import { glassProblemSolutions } from "./glassBedProblems.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { OriginMark } from "./origin.js";
+import { createLabSound } from "../glassLab/labSound.js";
+import { BLIP_PITCH, createBedSoundController, type BedSoundController, type BlipTarget } from "./glassBedSound.js";
 import type { EngineRun } from "./originKinds.js";
 import {
   GLASS_ADSORBER_LIMITS, GLASS_ADSORBER_OPENING, GLASS_ADSORBER_PROBLEMS, GLASS_ADSORBER_STEPS,
@@ -154,9 +156,11 @@ export function PredictionVerdict({ a, b, guess }: { a: GlassBedRun; b: GlassBed
 }
 
 /** The comparison of two packings: question, run, one scene with one clock, the table and the chart. */
-export function GlassBedCompare({ clock, reduced, injected, onEnd }: {
+export function GlassBedCompare({ clock, reduced, injected, onEnd, onRuns }: {
   clock: ReturnType<typeof useClock>; reduced: boolean;
   injected?: readonly (RunResult | null)[]; onEnd: (end: number) => void;
+  /** the two runs (or null), for the page's sound */
+  onRuns?: (runs: [GlassBedRun, GlassBedRun] | null) => void;
 }): JSX.Element {
   const [ids, setIds] = useState<[PackingId, PackingId]>(["beads13X_4mm", "beads13X_1mm"]);
   const [ran, setRan] = useState(injected !== undefined);
@@ -174,6 +178,7 @@ export function GlassBedCompare({ clock, reduced, injected, onEnd }: {
   const err = sweep.errs.find((e) => e) ?? null;
   const end = runs ? Math.max(runEnd_s(runs[0]), runEnd_s(runs[1])) : 0;
   useEffect(() => { onEnd(end); }, [end, onEnd]);
+  useEffect(() => { onRuns?.(runs); }, [runs, onRuns]);
   const options = PACKINGS.map((p) => ({ value: p.id, label: p.label }));
   const choose = (i: 0 | 1, v: string | null) => {
     if (!v) return;
@@ -274,6 +279,21 @@ export function GlassProblems({ injected }: { injected?: readonly RunResult[] })
   );
 }
 
+/** The sound of the page: one button (off until clicked, state visible), the hiss at u / u_max, one blip per
+ *  bed when the cursor passes its engine breakthrough time.  Timbre ILLUSTRATIVE.  Reduced motion keeps the
+ *  sound but no Play exists, so no blip sounds then. */
+function useBedSound(cursor: number, targets: BlipTarget[], reduced: boolean) {
+  const ctl = useRef<BedSoundController | null>(null);
+  const [on, setOn] = useState(false);
+  const get = (): BedSoundController => (ctl.current ??= createBedSoundController(createLabSound()));
+  useEffect(() => () => { ctl.current?.dispose(); ctl.current = null; }, []);
+  const key = targets.map((t) => `${t.id}:${t.t5_s}`).join("|");
+  useEffect(() => { ctl.current?.reset(); }, [key]);
+  useEffect(() => { get().move(cursor, targets, !reduced); }, [cursor]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const toggle = () => { void get().toggle(FEED_U_M_S).then(setOn); };
+  return { on, toggle };
+}
+
 export function GlassAdsorberTool({ result, initial = "beads13X_4mm", pair, problemRuns }: {
   result?: RunResult | null; initial?: PackingId;
   /** injected runs of the comparison (a test or a recorded picture); omitted = the live engine */
@@ -294,6 +314,12 @@ export function GlassAdsorberTool({ result, initial = "beads13X_4mm", pair, prob
   const [pairEnd, setPairEnd] = useState(0);
   const end = Math.max(model.run ? runEnd_s(model.run) : 0, pairEnd);
   const clock = useClock(end, !!reduced);
+  const [pairRuns, setPairRuns] = useState<[GlassBedRun, GlassBedRun] | null>(null);
+  const blipTargets = useMemo<BlipTarget[]>(() => pairRuns
+    ? [{ id: "A", t5_s: pairRuns[0].readout.tBreakthrough_s, pitch: BLIP_PITCH.a },
+       { id: "B", t5_s: pairRuns[1].readout.tBreakthrough_s, pitch: BLIP_PITCH.b }]
+    : model.run ? [{ id: "A", t5_s: model.run.readout.tBreakthrough_s, pitch: BLIP_PITCH.a }] : [], [pairRuns, model.run]);
+  const sound = useBedSound(clock.cursor, blipTargets, !!reduced);
 
   const view = (
     <Stack gap="xs">
@@ -304,6 +330,11 @@ export function GlassAdsorberTool({ result, initial = "beads13X_4mm", pair, prob
         ? <>
             <GlassBed3D run={model.run} height={560} cursor_s={clock.cursor} />
             <TimeBar clock={clock} end={end} reducedMotion={!!reduced} />
+            <Group gap="xs" data-testid="sound-bar">
+              <Button size="compact-xs" variant={sound.on ? "filled" : "default"} onClick={sound.toggle} aria-pressed={sound.on}
+                title="Synthesised sound: the loudness follows the case, the timbre is illustrative">{sound.on ? "Sound on" : "Sound off"}</Button>
+              <Text size="xs" c="dimmed">Gas hiss at u / u_max; one blip at the engine's breakthrough time (illustrative timbre).</Text>
+            </Group>
           </>
         : model.err || run.err || result === null
           ? <Text size="sm" c="red">The bed did not run{model.err ?? run.err ? `: ${model.err ?? run.err}` : "."}</Text>
@@ -332,7 +363,7 @@ export function GlassAdsorberTool({ result, initial = "beads13X_4mm", pair, prob
     quiz: [],
     limits: GLASS_ADSORBER_LIMITS,
     blocks: glassAdsorberBlocks(view, model.run ? <GlassBedReadings run={model.run} busy={busy} /> : null,
-      <GlassBedCompare clock={clock} reduced={!!reduced} injected={pair} onEnd={setPairEnd} />,
+      <GlassBedCompare clock={clock} reduced={!!reduced} injected={pair} onEnd={setPairEnd} onRuns={setPairRuns} />,
       <GlassProblems injected={problemRuns} />),
   };
   //  no wrapper: the lesson document is its own scroll container (lessonDocumentScroll.test.ts)

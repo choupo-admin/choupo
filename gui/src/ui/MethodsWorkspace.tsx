@@ -491,6 +491,9 @@ const PhaseContactTool = lazy(() =>
 const ThermoExperimentsTool = lazy(() =>
   import("./methods/ThermoExperimentsTool.js")
     .then((m) => ({ default: m.ThermoExperimentsTool })));
+const RankineCycleTool = lazy(() =>
+  import("./methods/RankineCycleTool.js")
+    .then((m) => ({ default: m.RankineCycleTool })));
 const ThermodynamicSystemTool = lazy(() =>
   import("./methods/ThermodynamicSystemTool.js")
     .then((m) => ({ default: m.ThermodynamicSystemTool })));
@@ -778,6 +781,7 @@ export function MethodsWorkspace() {
               : tool === "flow-in-a-line" ? <FlowInALineTool />
               : tool === "reactor-balances" ? <ReactorBalancesTool />
               : tool === "thermodynamic-system" ? <ThermodynamicSystemTool />
+              : tool === "rankine-cycle" ? <RankineCycleTool />
               : tool === "thermo-experiments" ? <ThermoExperimentsTool />
               : tool === "which-towel-dries-first" ? <WhichTowelTool />
               : tool === "why-did-it-not-dry" ? <WhyDidItNotDryTool />

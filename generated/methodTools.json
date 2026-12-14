@@ -432,6 +432,7 @@
         "thermometer-trust",
         "what-is-entropy",
         "thermo-experiments",
+        "rankine-cycle",
         "two-roots",
         "pcsaft-theory",
         "how-many-phases",
@@ -1578,8 +1579,8 @@
       ]
     }
   ],
-  "liveTools": 134,
-  "registryTools": 134,
+  "liveTools": 135,
+  "registryTools": 135,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -1594,6 +1595,20 @@
         "assumption"
       ],
       "href": "/app/?workspace=methods&tool=thermodynamic-system"
+    },
+    {
+      "id": "rankine-cycle",
+      "label": "Electricity from heat: the steam cycle",
+      "blurb": "Boiler, turbine, condenser and pump: the steam cycle on the T-s diagram.",
+      "level": "intro",
+      "discipline": "Thermodynamics",
+      "teaches": "The four devices of a steam power plant and the working fluid between them, with the engine's state on each line; the energy balance of each device and of the cycle, the thermal efficiency and the back-work ratio; why heat must be rejected, by the entropy account of the second-law ledger, and the Carnot efficiencies of the extreme temperatures and of the mean temperature of heat addition against the engine's cycle; the cycle on the temperature-entropy and the enthalpy-entropy diagrams drawn on the saturation dome of the same steam equations, with the isentropic exhaust beside the real one; four open problems with worked solutions on engine runs.",
+      "origins": [
+        "engine",
+        "page",
+        "assumption"
+      ],
+      "href": "/app/?workspace=methods&tool=rankine-cycle"
     },
     {
       "id": "thermo-experiments",
@@ -2812,7 +2827,7 @@
       "blurb": "Ultrafiltration bench: tables, plateau and optimum concentration.",
       "level": "core",
       "discipline": "Separations & phase equilibria",
-      "teaches": "The gel-polarisation flux of an ultrafiltration module against pressure and concentration, as the laboratory protocol records it (two tables and three figures) on a recorded run of the engine's bench case; the salt rejection; and the concentration to stop at before washing, by three readings: the parabola of the protocol, c_g/e, and the minimum of the total time, C* = c_g exp(-N/(N-1)).",
+      "teaches": "The gel-polarisation flux of an ultrafiltration module against pressure and concentration, as the laboratory protocol records it (two tables and three figures) on a recorded run of the engine's bench case; the salt rejection; and the concentration to stop at before washing, by three readings: the parabola of the protocol, c_g/e, and the minimum of the total time, C* = c_g exp(-N/(N-1)); the plant room runs the engine's two chained batch cases live (concentration, then wash) for the C_D, salt target, R_s and polymer sieving the reader sets, with the page's quadrature kept as a marked hand check.",
       "origins": [
         "engine",
         "page",

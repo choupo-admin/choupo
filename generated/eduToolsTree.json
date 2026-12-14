@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 134,
+      "chapterCount": 135,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -57,6 +57,12 @@
           "label": "Experiments",
           "why": "A prediction typed first, then the engine's reading: the adiabatic piston, reversible against sudden.",
           "href": "/app/?workspace=methods&tool=thermo-experiments"
+        },
+        {
+          "tool": "rankine-cycle",
+          "label": "Steam cycle",
+          "why": "Electricity from heat: the four devices of a steam power plant, the balances of the cycle, why heat is rejected, and the cycle on the T-s and h-s diagrams.",
+          "href": "/app/?workspace=methods&tool=rankine-cycle"
         },
         {
           "tool": "two-roots",
@@ -949,7 +955,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 29,
+      "chapterCount": 30,
       "chapters": [
         {
           "tool": "thermodynamic-system",
@@ -980,6 +986,12 @@
           "label": "Experiments",
           "why": "A prediction typed first, then the engine's reading: the adiabatic piston, reversible against sudden.",
           "href": "/app/?workspace=methods&tool=thermo-experiments"
+        },
+        {
+          "tool": "rankine-cycle",
+          "label": "Steam cycle",
+          "why": "Electricity from heat: the four devices of a steam power plant, the balances of the cycle, why heat is rejected, and the cycle on the T-s and h-s diagrams.",
+          "href": "/app/?workspace=methods&tool=rankine-cycle"
         },
         {
           "tool": "two-roots",
@@ -1198,18 +1210,20 @@
       "entry": null,
       "sequence": false,
       "lookup": false,
-      "published": false,
-      "chapterCount": 0,
-      "chapters": [],
+      "published": true,
+      "chapterCount": 1,
+      "chapters": [
+        {
+          "tool": "rankine-cycle",
+          "label": "Steam cycle",
+          "why": "Electricity from heat: the four devices of a steam power plant, the balances of the cycle, why heat is rejected, and the cycle on the T-s and h-s diagrams.",
+          "href": "/app/?workspace=methods&tool=rankine-cycle"
+        }
+      ],
       "toWrite": [
         {
           "id": "pure-fluid-states",
           "title": "Entry: the P-v-T surface, saturation, quality",
-          "backlog": null
-        },
-        {
-          "id": "rankine-cycle",
-          "title": "Rankine cycle (waits on C675)",
           "backlog": null
         }
       ],
@@ -4261,6 +4275,12 @@
       "id": "thermodynamic-system",
       "home": "thermodynamics",
       "family": "thermodynamics",
+      "referencedFrom": []
+    },
+    {
+      "id": "rankine-cycle",
+      "home": "pure-fluids-cycles",
+      "family": null,
       "referencedFrom": []
     },
     {

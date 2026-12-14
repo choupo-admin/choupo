@@ -852,6 +852,22 @@ solved with a constant heat capacity beside a live run of \code{steady/thermo/ai
 multiple-choice questions.  Theory: Section~\ref{sec:thermo-system-balances}.
 \declaredanchor{sec:thermo-system-balances}
 
+\subsection*{Electricity from heat: the steam cycle \quad(\code{tool=rankine-cycle})}\label{sec:edu-rankine-cycle}
+A handbook chapter on the steam power plant (C675), in the Pure substances and cycles branch of Thermodynamics.  It starts from the plant,
+not from the diagram: the four devices (boiler, turbine with its generator, condenser, pump) in a closed loop, drawn as a schematic with the
+engine's temperature, pressure and vapour fraction on each numbered state; the energy balance of each device, with its residual; the balance of
+the cycle (the four duties and works sum to zero, beside the engine's own plant-boundary line), the thermal efficiency and the back-work ratio,
+and a bar of the heat received split into net work and heat rejected; why heat must be rejected, by the entropy account of the second-law ledger
+and three efficiencies in one table (Carnot between the extreme temperatures, Carnot at the mean temperature of heat addition, the engine's
+cycle, and a row with an assumed furnace and river); then the cycle on the temperature-entropy diagram, drawn on the saturation dome and the
+80~bar boiler isobar of \code{props/steam/steam04\_rankine\_dome} with the isentropic exhaust 4s beside the real one, and on the enthalpy-entropy
+diagram.  Everything is a live run of \code{steady/power/rankine05\_condensing\_cycle}; the page's own arithmetic (specific values, sums,
+efficiencies, Carnot numbers) is marked and each repeated number has one function.  Four open problems (a warm summer, two upgrades, the reversible
+cycle, higher pressure) re-run the cycle with their own knob values, each with a folded worked solution.  The knobs (boiler pressure, steam
+temperature, condenser pressure, the two efficiencies) and the predictions are the next slice; reheat and regeneration are named, not modelled.
+Theory: Section~\ref{sec:rankine-cycle}.
+\declaredanchor{sec:rankine-cycle}
+
 \subsection*{Experiments in thermodynamics \quad(\code{tool=thermo-experiments})}\label{sec:edu-thermo-experiments}
 The last chapter of the Thermodynamics family (C679), written as a handbook chapter.  Each experiment is one apparatus with the same six
 parts: the apparatus drawn from the numbers of a run, a prediction typed first (one number; never locked, never graded, never stored; the
@@ -1414,6 +1430,7 @@ Concentration and constant-volume diafiltration of a UF or NF batch, written as 
 
 \subsection*{Ultrafiltration bench: PEG and salt on a plate-and-frame module \quad(\code{tool=uf-virtual-lab})}\label{sec:edu-uf-virtual-lab}
 \declaredanchor{sec:uf-gel-plateau}
+\declaredanchor{sec:uf-batch-plant}
 The laboratory session of the ultrafiltration course as a handbook chapter on a recorded run of the engine case
 \file{tutorials/steady/membranes/membrane29\_labstak\_m20\_peg\_nacl} (pure water and three PEG~20\,000 solutions with NaCl, the
 \code{gelPolarisation} law, three transmembrane pressures).  The page draws the flow sheet of the bench with the engine's gauges, cylinder
@@ -1422,8 +1439,28 @@ the protocol's 5\,\% (naming the slip: the area, the hours, the millilitres), dr
 plateau against $\ln C$, $F=CJ_v$ against $C$), overlays the two student groups' transcribed data as measured, with the incoherences of their
 headers, and gives four problems with worked solutions.  The concentration to stop at is shown by three readings side by side, each with the
 quantity it minimises: the exact parabola of the protocol, $c_g/e$, and the minimum of the total time $C^*=c_g\exp[-N/(N-1)]$, derived in the
-page and in Section~\ref{sec:uf-gel-plateau}.  The numbers are a recorded run, not computed in the browser, and the page says so; the membrane
-is a declared one, not a measured one.  Four problems; no multiple choice.
+page and in Section~\ref{sec:uf-gel-plateau}.  The bench numbers are a recorded run, not computed in the browser, and the page says so; the membrane
+is a declared one, not a measured one.  Four problems in the bench part; no multiple choice.
+
+The chapter's last part is the plant room, the same operation at the scale of the industrial problem (1000\,L at 5\,g/L, salt from
+1000 to 20\,ppm, 8\,h, a 20\,\% margin on the area; the course's inputs, marked as assumptions).  The concentration to wash at depends on
+the washing and on the initial concentration: $C^*=c_g\exp[-N/(N-1)]$ when $C_0<C^*$, otherwise the batch is not concentrated, with
+$N=\ln(c_{s,0}/c_{s,f})/(1-R_s)$; for $k=12.2$\,L/(m$^2$\,h) and $c_g=300$\,g/L it is $40.6$, $78.2$ and $98.7$\,g/L at $N=2$, $3.9$ and $10$, and
+$c_g/e=110$\,g/L only as $N\to\infty$.  The page gives the area $A=(m/kt)[\int_{C_0}^{C_D}dC/(C^2\ln(c_g/C))+N/(C_D\ln(c_g/C_D))]$ for the report's
+route ($5.07$\,m$^2$) beside that of the total-time optimum, the time of each stage, $V(t)$, $C(t)$, $J_v(t)$, the salt washout curve for the
+hypothetical rejections $0$, $0.2$, $0.3$ and $0.6$, the total time against $C_D$ at the built area, and the sensitivity of the area to $R_s$.
+A cost sheet takes every factor from the reader (equipment $C_\mathrm{ref}(A/A_\mathrm{ref})^n$, membranes, pump energy $Q_fP_f/\eta$, diafiltrate,
+labour), offers none by default, and reports the dominant part, the cost per kilogram and the area at which equipment equals membranes.  Problems
+5 to 11 (diavolumes and washout, area, total time, sensitivity to $R_s$, polymer loss $1-\exp[(R-1)(\ln\mathrm{VCF}+N)]$, the cost sheet, the limits
+at scale) have worked solutions.  The plant room RUNS THE ENGINE in the browser (Section~\ref{sec:uf-batch-plant}): the two chained cases
+\file{diafilter04\_peg\_nacl\_concentrate\_wash} and \file{diafilter04b\_peg\_nacl\_wash} run one after the other whenever the reader
+changes the concentration $C_D$, the salt target, $R_s$ or the polymer sieving; the second starts from the engine's own state at the end of
+the first.  The page opens on the recorded run of the shipped cases (marked \emph{recorded}), says \emph{the engine is running} while the
+runs last, and every time, $V(t)$, $C(t)$, $J_v(t)$, salt, diafiltrate and polymer loss it shows is the engine's.  The quadrature of the gel
+law is kept only as a column and as dashed curves marked \emph{hand check}, beside the engine and compared with it by a test; it answers no
+input alone.  The area is the report's hand design for the time budget (declared arithmetic, said on the page), and the engine's total time
+tells whether the budget is met.  The $1.8\,\%$ step in volume between the two cases (backlog C708) is shown with its name.  The total-time
+curve against $C_D$ stays a hand check (it would take seventy runs).
 
 \subsection*{Dimensional analysis and the form of engineering correlations \quad(\code{tool=correlation-simplicity})}\label{sec:edu-correlation-simplicity}
 A handbook chapter on why engineering correlations are simple.  The Buckingham Pi theorem reduces $n$ variables of rank $r$ to $n-r$

@@ -343,3 +343,24 @@ describe("the lesson", () => {
     expect(html).toContain("Hamer and Wu (1972)");
   });
 });
+
+//  The Temperature limit's counts are READ from the catalogue, never copied (Main's note of 2026-12-14:
+//  the earlier "96 of 99" had gone stale when the catalogue grew to 177 pairs).
+describe("the Temperature limit counts the catalogue it describes", () => {
+  it("names the pair count and the temperature-dependent count of data/standards/parameters/Pitzer/pairs", async () => {
+    const { readdirSync, readFileSync } = await import("node:fs");
+    const { join } = await import("node:path");
+    const dir = join(__dirname, "..", "..", "data", "standards", "parameters", "Pitzer", "pairs");
+    const files = readdirSync(dir).filter((f) => f.endsWith(".dat"));
+    const withT = files.filter((f) => /d(beta0|beta1|beta2|Cphi)_dT|temperatureSeries/.test(readFileSync(join(dir, f), "utf8")));
+    const { EM_LIMITS } = await import("../src/ui/methods/electrolyteModelsLesson.js");
+    const body = EM_LIMITS.find((l) => l.id === "25C")!.body;
+    expect(body).toContain(`catalogue's ${files.length} Pitzer pair records, ${withT.length} carry`);
+    expect(body).toContain(`the other ${files.length - withT.length} hold`);
+    //  the Pitzer step's engine note says the same, from the same count
+    const { EM_STEPS } = await import("../src/ui/methods/electrolyteModelsLesson.js");
+    const notes = EM_STEPS.map((st) => st.note ?? "").join(" ");
+    expect(notes).toContain(`catalogue's ${files.length} Pitzer pair records, ${withT.length} carry`);
+  });
+});
+
