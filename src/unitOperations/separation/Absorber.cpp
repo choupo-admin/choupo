@@ -150,11 +150,9 @@ int Absorber::solve(const DictPtr& dict,
     }
 
     // ---- Coupled mass (solutes only) + energy, stage by stage ----------
-    //  Stage 1 = top (lean solvent in, clean gas out), N = bottom.  The water
-    //  that arrives with the gas condenses on the BOTTOM stage (named, C707
-    //  S2 review point 4 (ii)): it is the solvent's, held in the liquid by the
-    //  method's no-evaporation assumption, and its latent heat is inside the
-    //  rows of that stage.
+    //  Stage 1 = top (lean solvent in, clean gas out), N = bottom.  The solvent
+    //  that arrives with the gas condenses where the gas is saturated and only
+    //  the surplus (C707 S3, below); its latent heat is inside the rows.
     std::vector<scalar> Tprof(N, T0);
     std::vector<std::vector<scalar>> xs(n, std::vector<scalar>(N, 0.0)); // solute liquid frac (rel.)
     std::vector<std::vector<scalar>> ys(n, std::vector<scalar>(N, 0.0)); // solute gas frac (rel.)
@@ -171,17 +169,43 @@ int Absorber::solve(const DictPtr& dict,
     //  Stage flows from the SOLVED solute rows (C707 S2 review point 4 (i)):
     //  solute transfer is added to the liquid and removed from the gas stage
     //  by stage, so the stage sum telescopes to the outlet balance.
-    auto buildFlows = [&]()
+    //  The solvent that arrives in the gas condenses ONLY where the gas is
+    //  saturated (C707 S3): going up from the bottom the gas keeps
+    //  g_j = min(g_{j+1}, V_dry,j * y*/(1-y*)), y* = K_solv(T_j) x_solv, and
+    //  the surplus joins the liquid of stage j, which flows down to the
+    //  bottom.  An undersaturated gas condenses nothing (it used to condense
+    //  all of it: S_gen -1.91 W/K on acetone05).  No evaporation is assumed.
+    auto buildFlows = [&](const std::vector<sVector>& Kst)
     {
+        std::vector<scalar> gw(N + 1, 0.0), cond(N, 0.0);
+        if (iSolv < n)
+        {
+            gw[N] = V_in * y_in[iSolv];
+            for (int j = N - 1; j >= 0; --j)
+            {
+                scalar vdry = 0.0;
+                for (std::size_t i = 0; i < n; ++i)
+                {
+                    if (i == iSolv) continue;
+                    vdry += isSolute[i] ? V_in * ys[i][j] : V_in * y_in[i];
+                }
+                const scalar ysat = std::min(0.999, std::max(0.0,
+                                    Kst[j][iSolv] * x_in[iSolv]));
+                gw[j] = std::min(gw[j + 1], vdry * ysat / (1.0 - ysat));
+                cond[j] = gw[j + 1] - gw[j];
+            }
+        }
+        scalar condAbove = 0.0;
         for (int j = 0; j < N; ++j)
         {
+            condAbove += cond[j];
             scalar Vj = 0.0, Lj = 0.0;
             for (std::size_t i = 0; i < n; ++i)
             {
                 gasMol[i][j] = 0.0; liqMol[i][j] = 0.0;
                 if (isSolute[i]) { gasMol[i][j] = V_in * ys[i][j]; liqMol[i][j] = L_in * xs[i][j]; }
-                else if (i == iSolv)  { liqMol[i][j] = L_in * x_in[i]
-                                                    + ((j == N - 1) ? V_in * y_in[i] : 0.0); }
+                else if (i == iSolv)  { gasMol[i][j] = gw[j];
+                                        liqMol[i][j] = L_in * x_in[i] + condAbove; }
                 else             { gasMol[i][j] = V_in * y_in[i];            // inert stays gas
                                    liqMol[i][j] = L_in * x_in[i]; }          // ...and a trace (above) in the liquid
                 Vj += gasMol[i][j]; Lj += liqMol[i][j];
@@ -218,7 +242,7 @@ int Absorber::solve(const DictPtr& dict,
             xs[i] = thomasSolve(a, b, c, d);
             for (int j = 0; j < N; ++j) ys[i][j] = Kstage[j][i] * xs[i][j];
         }
-        buildFlows();
+        buildFlows(Kstage);
 
         if (!nonIso) break;
 
@@ -293,6 +317,23 @@ int Absorber::solve(const DictPtr& dict,
         kpis_["recovery_" + nm] = frac[i];
         kpis_["K_" + nm]        = Kref[i];
         kpis_["A_" + nm]        = (Kref[i] > 0.0) ? L_in / (Kref[i] * V_in) : 0.0;
+    }
+
+    //  The caloric rung of each Henry solute at 298.15 K, the temperature of
+    //  the calorimetric tables it is anchored to (C707 S3): the heat of
+    //  absorption h_inf - h_ig [J/mol] and s_inf [J/(mol K), mole-fraction
+    //  basis, P0 = 1 bar].
+    for (std::size_t i = 0; i < n; ++i)
+    {
+        if (!isSolute[i] || !thermo.isHenrySolute(i)) continue;
+        try
+        {
+            const std::string& nm = thermo.comp(i).name();
+            kpis_["dHdiss298_" + nm] = thermo.henryLegEnthalpy(i, 298.15)
+                                     - thermo.comp(i).h_pure_ig(298.15);
+            kpis_["sInf298_" + nm]   = thermo.henryLegEntropy(i, 298.15);
+        }
+        catch (const std::exception&) {}
     }
 
     // ---- Profile: stage, T, x_i, y_i (now Σ = 1 per stage) -------------
