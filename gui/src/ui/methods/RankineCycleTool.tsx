@@ -48,11 +48,11 @@ import {
   RANKINE_LIMITS, RANKINE_OPENING, RANKINE_PREDICT, RANKINE_PROBLEM, RANKINE_PROBLEMS, RANKINE_STEPS,
 } from "./rankineCycleLesson.js";
 import {
-  ASSUMED_SINK_T, ASSUMED_SOURCE_T, BOILER, CONDENSER, DOME_WITNESS, KNOBS, PUMP, RANKINE_WITNESS, TURBINE,
+  ASSUMED_SINK_T, ASSUMED_SOURCE_T, BOILER, CONDENSER, DOME_WITNESS, HEAT_SOURCES, KNOBS, PUMP, RANKINE_WITNESS, TURBINE,
   backWorkRatio, carnot, carnotAssumed, carnotExtreme, carnotMean, condenserTemperature, cycleBalance,
   cycleDevices, domeOverrides, efficiency, exhaustMoisture, isentropicExhaust, knobOverrides, meanHeatTemperature,
-  nearestChoice, netWork, observedPressure, observedReachesCarnot, observedVacuum, observedWeakDevice, perKg, quality,
-  rejectedFraction, SUPERHEAT_MARGIN_K, specific, states, steamTemperatureMin, type KnobSpec,
+  nearestChoice, netWork, sourceKnobValues, sourceRow, observedPressure, observedReachesCarnot, observedVacuum, observedWeakDevice, perKg, quality,
+  rejectedFraction, SUPERHEAT_MARGIN_K, specific, states, steamTemperatureMin, type HeatSource, type KnobSpec,
 } from "./rankineCycleFacts.js";
 import { EnergyBar, EntropyAccountFigure, HsDiagram, PlantSchematic, TsDiagram } from "./rankineFigures.js";
 
@@ -95,6 +95,9 @@ export interface RankineRuns {
   base?: RunResult | null;
   /** predictions: the boiler pressure doubled, a weak pump, a weak turbine */
   doublePressure?: RunResult | null; weakPump?: RunResult | null; weakTurbine?: RunResult | null;
+  /** heat sources: the cycle at each source's steam conditions (a source the engine refuses is in `sourceErrs`) */
+  sources?: Partial<Record<HeatSource["id"], RunResult | null>>;
+  sourceErrs?: Partial<Record<HeatSource["id"], string | null>>;
   /** the dome run of the page, with the isobar drawn at this boiler pressure (bar) */
   isobarBar?: number;
 }
@@ -122,6 +125,9 @@ export function changedKnobs(values: Record<KnobSpec["id"], number>): KnobValues
 export const declaredKnobs = (): Record<KnobSpec["id"], number> =>
   Object.fromEntries(KNOBS.map((k) => [k.id, k.declared])) as Record<KnobSpec["id"], number>;
 
+/** The knob values that differ from the case's own, for the source of this id (the run of its table row). */
+const sourceKnobs = (id: HeatSource["id"]): KnobValues => changedKnobs(sourceKnobValues(HEAT_SOURCES.find((s) => s.id === id)!));
+
 function useRankineRuns(knobs: Record<KnobSpec["id"], number>): { runs: RankineRuns; busy: boolean; err: string | null; log: string | null } {
   const run = (k: KnobValues): ReturnType<typeof useMethodRun> => {
     const ov = knobOverrides(k);
@@ -137,12 +143,17 @@ function useRankineRuns(knobs: Record<KnobSpec["id"], number>): { runs: RankineR
   const lo = run(PROBLEM_KNOBS.lowCondenser), hi = run(PROBLEM_KNOBS.highCondenser);
   const bt = run(PROBLEM_KNOBS.betterTurbine), bp = run(PROBLEM_KNOBS.betterPump), rev = run(PROBLEM_KNOBS.reversible);
   const dp = run(PROBLEM_KNOBS.doublePressure), wp = run(PROBLEM_KNOBS.weakPump), wt = run(PROBLEM_KNOBS.weakTurbine);
-  const all = [cycle, base, dome, lo, hi, bt, bp, rev, dp, wp, wt];
+  const so = {
+    solar: run(sourceKnobs("solar")), nuclear: run(sourceKnobs("nuclear")), geothermal: run(sourceKnobs("geothermal")),
+  };
+  const all = [cycle, base, dome, lo, hi, bt, bp, rev, dp, wp, wt, so.solar, so.nuclear, so.geothermal];
   return {
     runs: {
       cycle: cycle.result, dome: dome.result, lowCondenser: lo.result, highCondenser: hi.result,
       betterTurbine: bt.result, betterPump: bp.result, reversible: rev.result, base: base.result,
       doublePressure: dp.result, weakPump: wp.result, weakTurbine: wt.result,
+      sources: { solar: so.solar.result, nuclear: so.nuclear.result, geothermal: so.geothermal.result },
+      sourceErrs: { solar: so.solar.err, nuclear: so.nuclear.err, geothermal: so.geothermal.err },
       isobarBar: domeOv.length ? knobs.boilerPressure : undefined,
     },
     busy: all.some((r) => r.busy),
@@ -522,6 +533,87 @@ export function problemSolutions(runs: RankineRuns): Record<number, { lines: str
   };
 }
 
+// ---- other heat sources ----------------------------------------------------------
+
+const ORC_ROW = {
+  label: "low-temperature heat, organic Rankine cycle",
+  what: "another working fluid whose saturation curve suits the source and whose exhaust stays dry",
+  here: "text only: the engine was not run on an organic fluid for this chapter, so nothing is claimed either way",
+} as const;
+
+const SOURCE_TEXT: Readonly<Record<HeatSource["id"], { what: string; note: string }>> = {
+  solar: {
+    what: "a heat-transfer fluid heated by mirrors raises steam; the cycle is the same and the source is intermittent",
+    note: "steam hotter and at a higher pressure than the base case",
+  },
+  nuclear: {
+    what: "saturated steam, dry at the inlet and not superheated; real plants separate the liquid and reheat between turbine sections, which lie outside the case",
+    note: "very wet exhaust; the engine's advisory is raised",
+  },
+  geothermal: {
+    what: "low-pressure saturated steam from a well",
+    note: "low efficiency and a wet exhaust",
+  },
+};
+
+function SourcesTable({ runs, busy, onApply }: {
+  runs: RankineRuns; busy: boolean; onApply: (v: Record<KnobSpec["id"], number>) => void;
+}): JSX.Element {
+  return (
+    <Box p="xs" style={CARD} data-card="sources-table">
+      <Title order={5}>Steam of other heat sources</Title>
+      <OriginMark of="engine" run={liveRun(RANKINE_WITNESS, busy, `sources:${HEAT_SOURCES.map((s) => efficiency(runs.sources?.[s.id]) ?? "-").join(",")}`)}
+        note="every row is a run of the cycle case with the knob values of the source; the temperature, the pressure, the vapour fraction and the work are rows of that run" />
+      <OriginMark of="assumption"
+        assumed={<>the steam conditions of each source: illustrative values of the page, not the data of any plant</>}
+        note="the engine follows them; no source is cited for the numbers" />
+      <OriginMark of="page" arithmetic="η = (−W_turbine − W_pump) / Q_boiler;  moisture = 1 − x"
+        note="the efficiency and the moisture are the one function of the page applied to the run of the row" />
+      <Box style={SCROLL}>
+        <Table withTableBorder withColumnBorders fz="xs" data-sources-table="">
+          <Table.Thead><Table.Tr>
+            <Table.Th>source</Table.Th><Table.Th>what changes</Table.Th><Table.Th>steam at the turbine inlet</Table.Th>
+            <Table.Th>η</Table.Th><Table.Th>exhaust moisture</Table.Th><Table.Th>in this chapter</Table.Th>
+          </Table.Tr></Table.Thead>
+          <Table.Tbody>
+            <Table.Tr data-source="base">
+              <Table.Td>fossil or biomass boiler</Table.Td><Table.Td>the base case</Table.Td><Table.Td>the case's own</Table.Td>
+              <Table.Td>{pct(efficiency(runs.base))}</Table.Td><Table.Td>{pct(exhaustMoisture(runs.base))}</Table.Td>
+              <Table.Td>the starting values of the knobs</Table.Td>
+            </Table.Tr>
+            {HEAT_SOURCES.map((s) => {
+              const run = runs.sources?.[s.id] ?? null, err = runs.sourceErrs?.[s.id] ?? null;
+              const row = sourceRow(run);
+              return (
+                <Table.Tr key={s.id} data-source={s.id}>
+                  <Table.Td>{s.label}</Table.Td>
+                  <Table.Td>{SOURCE_TEXT[s.id].what}</Table.Td>
+                  <Table.Td data-source-state="">
+                    {err ? <Text size="xs" c="red" ff="monospace" data-source-sentence="">{err}</Text>
+                      : row.T3 === null ? "—"
+                        : `${g4(row.P3 === null ? null : row.P3 / 1e5)} bar, ${g4(row.T3 - C_OFFSET)} °C, x = ${g3(row.vf3)}`}
+                  </Table.Td>
+                  <Table.Td>{err ? "—" : pct(row.efficiency)}</Table.Td>
+                  <Table.Td>{err ? "—" : pct(row.moisture)}</Table.Td>
+                  <Table.Td>
+                    <Button size="compact-xs" variant="default" disabled={err !== null} data-source-apply={s.id}
+                      onClick={() => onApply(sourceKnobValues(s))}>Set the knobs to this source</Button>
+                    <Text size="xs" c="dimmed">{err ? "the engine stopped at this state; its sentence is shown" : SOURCE_TEXT[s.id].note}</Text>
+                  </Table.Td>
+                </Table.Tr>
+              );
+            })}
+            <Table.Tr data-source="orc">
+              <Table.Td>{ORC_ROW.label}</Table.Td><Table.Td>{ORC_ROW.what}</Table.Td><Table.Td>—</Table.Td><Table.Td>—</Table.Td><Table.Td>—</Table.Td>
+              <Table.Td>{ORC_ROW.here}</Table.Td>
+            </Table.Tr>
+          </Table.Tbody>
+        </Table>
+      </Box>
+    </Box>
+  );
+}
+
 function Problems({ runs, busy, err }: { runs: RankineRuns; busy: boolean; err: string | null }): JSX.Element {
   const sol = problemSolutions(runs);
   const key = Object.values(runs).map((r) => (r ? 1 : 0)).join("");
@@ -556,7 +648,7 @@ function Problems({ runs, busy, err }: { runs: RankineRuns; busy: boolean; err: 
 export function rankineBlocks(parts: {
   plant: React.ReactNode; devices: React.ReactNode; cycle: React.ReactNode; entropy: React.ReactNode;
   carnot: React.ReactNode; ts: React.ReactNode; hs: React.ReactNode; problems: React.ReactNode;
-  designer: React.ReactNode; moisture: React.ReactNode;
+  designer: React.ReactNode; moisture: React.ReactNode; sources: React.ReactNode;
 }): LessonBlock[] {
   const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
   const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
@@ -570,6 +662,7 @@ export function rankineBlocks(parts: {
     section("hs-diagram", 6, bench(parts.hs)),
     section("designer", 7, bench(parts.designer)),
     section("moisture", 8, bench(parts.moisture)),
+    section("sources", 9, bench(parts.sources)),
     { id: "problems", title: "Problems", pieces: [bench(parts.problems)] },
   ];
 }
@@ -635,6 +728,7 @@ export function RankineCycleTool({ runs }: { runs?: RankineRuns } = {}): JSX.Ele
         <LessonPredict prediction={pb}><LessonPredict prediction={pc}><LessonPredict prediction={pd}>{panel}</LessonPredict></LessonPredict></LessonPredict>
       ),
       moisture: <MoistureTable run={cycle} busy={busy} />,
+      sources: <SourcesTable runs={r} busy={busy} onApply={(v) => setKnobs(v)} />,
       problems: <Problems runs={r} busy={busy} err={err} />,
     }),
   };
