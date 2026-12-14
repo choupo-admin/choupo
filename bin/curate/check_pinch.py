@@ -954,10 +954,13 @@ Exit 1 listing failures."""
                     #  enthalpy carries v(1 - alpha T) dP now, so the ammonia let-down and
                     #  separator duties of the witness moved (separator -38345.6 -> -38081.9 kW);
                     #  the independent cascade above still equals the engine to 1e-6.
-                    if not close(k["Q_C_min_kW"], 95719.5, 1e-5) or \
+                    #  95719.5 -> 95710.3 on 2026-12-14 (C707): the dissolved H2, N2 and Ar
+                    #  carry their heat of dissolution, so the let-down and separator
+                    #  duties moved again; the independent cascade still equals the engine.
+                    if not close(k["Q_C_min_kW"], 95710.3, 1e-5) or \
                             abs(k["Q_H_min_kW"] or 0.0) > 1e-3:
                         failures.append("RIGHT: targets are not the hand-computed"
-                                        " 0 / 95719.5 kW (engine %r / %r)"
+                                        " 0 / 95710.3 kW (engine %r / %r)"
                                         % (k["Q_H_min_kW"], k["Q_C_min_kW"]))
                     if pin:
                         failures.append("RIGHT: a pinch was found; the problem is"
@@ -985,7 +988,7 @@ Exit 1 listing failures."""
         print("check_pinch_utility: OK -- ammonia02's cooling water (declared"
               " circuit CW1) is a utility row, not a stream: targets equal the"
               " independent cascade over the 5 process segments (Q_H,min 0,"
-              " Q_C,min 95719.5 kW, no pinch); the same case with the circuit"
+              " Q_C,min 95710.3 kW, no pinch); the same case with the circuit"
               " deleted counts the water and gives the old pinch, so the gate"
               " tells them apart (the exclusion reads the declared circuit and"
               " category, never a stream name)")

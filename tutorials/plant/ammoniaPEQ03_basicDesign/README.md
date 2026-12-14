@@ -165,7 +165,7 @@ catalogue utility serves); every price is the base case's cited public
 figure (`constant/economics`, the same three as the feasibility cases').
 
 **The plant is appraised as a conventional ammonia plant that buys its
-hydrogen, and it still does not pay: NPV -65.0<!--golden: kpi economics NPV *1e-6--> M EUR.** `system/postDict`
+hydrogen, and it still does not pay: NPV -65.1<!--golden: kpi economics NPV *1e-6--> M EUR.** `system/postDict`
 declares `breakEven { price ( ProductNH3 H2Feed ); }` and the run prints the
 two prices at which the NPV reaches zero, every other price held: ammonia at
 0.560<!--golden: kpi economics breakEven_price_ProductNH3--> EUR/kg (5.6 % above the 0.530 market), or hydrogen at 1.869<!--golden: kpi economics breakEven_price_H2Feed--> EUR/kg
@@ -186,12 +186,12 @@ not say.
 
 | | |
 |---|---|
-| minimum heating, Q_H,min | **0** (0.06<!--golden: kpi pinch Q_heat_current_kW *1e-3--> MW bought today, on the two cold flash drums) |
+| minimum heating, Q_H,min | **0** (0.05<!--golden: kpi pinch Q_heat_current_kW *1e-3--> MW bought today, on the two cold flash drums) |
 | minimum cooling, Q_C,min | 71.43 MW<!--golden: kpi pinch Q_C_min_kW *1e-3--> (against 71.48 MW<!--golden: kpi pinch Q_cool_current_kW *1e-3--> cooled today) |
 | class | threshold problem, no hot utility, **no interior pinch** (top of the range at 783.15 K shifted) |
 
 With the feed/effluent exchanger built, the 64.4<!--golden: kpi FEHE Q_kW *1e-3--> MW of FEHE recovery is all but
-0.06 MW of the population's maximum recovery (64.43 MW<!--golden: kpi pinch Q_recovery_max_kW *1e-3-->), and the cooling the
+0.05 MW of the population's maximum recovery (64.43 MW<!--golden: kpi pinch Q_recovery_max_kW *1e-3-->), and the cooling the
 plant buys is within 0.1 % of its target. The Q_C,min is larger than the
 feasibility case's 40.36 MW because the interbed coolers (29.4 MW<!--golden: kpi CONVERTER.InterbedCooler1 Q_kW & kpi CONVERTER.InterbedCooler2 Q_kW *-1e-3-->) now cool
 bed effluent that the feasibility case took out of the population; they are
@@ -396,12 +396,12 @@ The same plant at two stages: [`ammoniaPEQ02_feasibility150bar`](../ammoniaPEQ02
 | converter-feed heating bought, GWh/yr | 488.91 | 0.00 | -488.91 | As above. |
 | HP steam raised (credit), t/t NH₃ | 1.308 | 1.253 | -0.055 | The steam is the reaction heat less what heats the loop gas from the converter inlet to its outlet. The ammonia formed per pass is the same (2 927.7 / 2 927.3 kmol/h: the make-up fixes it), so the reaction heat is too; but the beds' gas is heated through 84.4 K against the Gibbs reactor's 80.0 K, and there is 4.2 % more of it, so more of the heat leaves with the effluent (to the FEHE) and less is raised — in the two interbed coolers, not inside the converter. *Reactor model.* |
 | HP steam raised, MW | 30.72 | 29.42 | -1.30 | As above. |
-| cooling water, kWh/t NH₃ | 1 642.5 | 390.0 | -1 252.5 | The effluent cooler's duty is gone into the FEHE, and the water cooler starts from the FEHE's hot outlet (65.6 °C) instead of the effluent cooler's declared 72.0 °C. *Heat recovery built.* |
-| cooling water circulated, t/t NH₃ | 141.5 | 33.6 | -107.9 | As above. |
-| refrigeration (−20 °C chiller), kWh/t NH₃ | 423.9 | 446.5 | +22.6 | More gas reaches the chiller (the larger recycle) carrying the same ammonia to condense. *Reactor model.* |
-| refrigeration, GWh/yr | 164.83 | 173.60 | +8.77 | As above. |
-| LP steam (drum heating), kWh/t NH₃ | 1.21 | 1.12 | -0.09 | Follows the separator's flows. |
-| duty no catalogue utility serves, kW | 810.7 (StorageFlash) | 810.5 (StorageFlash) | -0.2 | The product flash at −35 °C, below every catalogue refrigerant: unpriced in BOTH, so both utility bills are lower bounds. The same gap, not a difference. |
+| cooling water, kWh/t NH₃ | 1 641.7 | 389.4 | -1 252.3 | The effluent cooler's duty is gone into the FEHE, and the water cooler starts from the FEHE's hot outlet (65.6 °C) instead of the effluent cooler's declared 72.0 °C. *Heat recovery built.* |
+| cooling water circulated, t/t NH₃ | 141.4 | 33.5 | -107.9 | As above. |
+| refrigeration (−20 °C chiller), kWh/t NH₃ | 424.4 | 446.9 | +22.4 | More gas reaches the chiller (the larger recycle) carrying the same ammonia to condense. *Reactor model.* |
+| refrigeration, GWh/yr | 165.05 | 173.75 | +8.70 | As above. |
+| LP steam (drum heating), kWh/t NH₃ | 1.14 | 1.06 | -0.08 | Follows the separator's flows. |
+| duty no catalogue utility serves, kW | 817.8 (StorageFlash) | 817.6 (StorageFlash) | -0.2 | The product flash at −35 °C, below every catalogue refrigerant: unpriced in BOTH, so both utility bills are lower bounds. The same gap, not a difference. |
 
 ### The loop and the converter
 
@@ -435,34 +435,34 @@ Bare-module cost C_BM by equipment group, M EUR. FCI = 1.18 ΣC_BM + 0.50 ΣC_BM
 | appraisal | feasibility | basic design | difference | why |
 |---|---|---|---|---|
 | FCI, M EUR | 42.03 | 63.24 | +21.21 | The equipment above, through the same Turton rule. |
-| working capital, M EUR | 29.10 | 26.16 | -2.93 | Built up from the same days: the product stock is valued at the cost of manufacture and the minimum cash is 15 days of it, so both fall with COM_d. |
+| working capital, M EUR | 29.10 | 26.16 | -2.94 | Built up from the same days: the product stock is valued at the cost of manufacture and the minimum cash is 15 days of it, so both fall with COM_d. |
 | TCI, M EUR | 71.13 | 89.40 | +18.27 | FCI + WC. |
 | revenue R, M EUR/yr | 206.09 | 206.07 | -0.03 | The production above, at the same price. |
 | raw materials C_RM, M EUR/yr | 145.87 | 145.87 | +0.00 | The same declared make-up at the same prices. |
-| utilities C_UT (net of the steam credit), M EUR/yr | 32.40 | 6.51 | -25.89 | Almost all of it the molten salt no longer bought; the split by service is in the decomposition below. |
+| utilities C_UT (net of the steam credit), M EUR/yr | 32.41 | 6.52 | -25.90 | Almost all of it the molten salt no longer bought; the split by service is in the decomposition below. |
 | operating labour C_OL, M EUR/yr | 1.114 | 1.156 | +0.042 | Turton's operator count from a DECLARED equipment count `N_np`: 12 (4 compressors, 7 exchangers, 1 reactor) → 15 (4, 8, 3 beds). The three beds share one shell; counting them as three is the author's choice. |
-| COM_d, M EUR/yr | 229.88 | 201.96 | -27.92 | 0.180 FCI + 2.73 C_OL + 1.23 (C_RM + C_UT): the utilities fall, the capital-driven term rises. |
-| R − C_RM − C_UT, M EUR/yr | 27.82 | 53.69 | +25.87 | An upper bound in both (the unpriced −35 °C duty). |
+| COM_d, M EUR/yr | 229.89 | 201.97 | -27.92 | 0.180 FCI + 2.73 C_OL + 1.23 (C_RM + C_UT): the utilities fall, the capital-driven term rises. |
+| R − C_RM − C_UT, M EUR/yr | 27.81 | 53.68 | +25.87 | An upper bound in both (the unpriced −35 °C duty). |
 | construction and start-up | 1 yr, all capital at start-up; full production from year 1 | 3 yr, capital ( 0.25 0.45 0.3 ); ramp-up ( 0.7 0.9 ); start-up cost 0.08 × FCI | — | **A changed ASSUMPTION** (author-set, DEV.md 4c C63), not a consequence of any model; its effect is measured below. |
 | discount rate, tax, life | 0.1, 0.21, 15 yr | 0.1, 0.21, 15 yr | — | The same; the script fails if any appraisal input it does not trace differs. |
-| NPV at 10 %, M EUR | -201.44 | -65.01 | +136.43 | Decomposed below. |
+| NPV at 10 %, M EUR | -201.52 | -65.05 | +136.47 | Decomposed below. |
 | IRR | not defined (NPV(i) has no sign change) | not defined (NPV(i) has no sign change) | — | At these prices the feasibility plant loses money in every operating year; the basic design loses in 9 of its 15 (while it depreciates) and what it earns after never repays the capital. |
 | discounted payback | never within the project life | never within the project life | — | As IRR. |
 | estimate class (declared) | 4 (-30 / +50 %) | 4 (-30 / +50 %) | — | The author's statement of the project's definition. A design stage is not an AACE class: the cost method is Turton's equipment-factored estimate at both stages. |
 
 ### Where the NPV moved
 
-From -201.44 to -65.01 M EUR. The first step re-runs the feasibility case with the basic design's start-up years — a changed ASSUMPTION, measured by the engine. The remaining steps are the plant's differences at the basic design's timeline: the engine's cash-flow rule is linear in each of them, so they split exactly (this script reproduces the engine's NPV of all three runs before it prints a single row).
+From -201.52 to -65.05 M EUR. The first step re-runs the feasibility case with the basic design's start-up years — a changed ASSUMPTION, measured by the engine. The remaining steps are the plant's differences at the basic design's timeline: the engine's cash-flow rule is linear in each of them, so they split exactly (this script reproduces the engine's NPV of all three runs before it prints a single row).
 
 | step | NPV effect, M EUR | kind of change |
 |---|---|---|
-| feasibility, as published | -201.44 | |
+| feasibility, as published | -201.52 | |
 | the appraisal's start-up years (construction 1 → 3 yr, ramp-up, start-up cost), measured by re-running the feasibility case with them | -2.81 | **changed assumption** |
 | revenue: slightly less ammonia (the purge) | -0.15 | reactor model |
 | cooling water (the effluent cooler gone into the FEHE) | +4.94 | **heat recovery built** |
 | electricity (recycle compressor re-tuned for the Ergun drop) | -0.34 | pressure-drop model |
 | converter-feed heating no longer bought (molten salt) | +186.01 | **heat recovery built** |
-| refrigeration (more recycle through the chiller) | -3.52 | reactor model |
+| refrigeration (more recycle through the chiller) | -3.50 | reactor model |
 | HP steam credit (less steam raised) | -4.67 | reactor model |
 | LP steam (drum heating) | +0.01 | reactor model (flows) |
 | operating labour (N_np 12 → 15, a declared count) | -0.68 | count |
@@ -475,20 +475,20 @@ From -201.44 to -65.01 M EUR. The first step re-runs the feasibility case with t
 | capital: separator and let-down drums (3) | -0.69 | reactor model |
 | capital: NH3 storage tanks (2) | +0.00 | reactor model (production) |
 | working capital (follows COM_d) | +2.23 | follows the above |
-| **basic design, as published** | **-65.01** | |
+| **basic design, as published** | **-65.05** | |
 
 | by kind | NPV effect, M EUR |
 |---|---|
 | heat recovery built | +191.09 |
-| model fidelity | -43.71 |
+| model fidelity | -43.68 |
 | scope (not costed before) | -9.68 |
 | changed assumption | -2.81 |
 | count | -0.68 |
 | follows the above | +2.23 |
 
-**So:** building the heat recovery the feasibility flowsheet left out is worth +191.09 M EUR — more than the part of the difference the plant's own changes make (+139.25 M EUR, the difference less the start-up years). The model refinements together are worth -43.71 M EUR (the converter shell around a catalyst volume 3.3 times the space-velocity rule's, the interbed coolers, less steam, more refrigeration), costing the catalyst the feasibility left out -9.68, and the start-up years -2.81. A student who reads the +136.43 M EUR as "the better model found money" has it backwards: at feasibility the same exchanger was already visible in the pinch target, and the better models made the plant dearer.
+**So:** building the heat recovery the feasibility flowsheet left out is worth +191.09 M EUR — more than the part of the difference the plant's own changes make (+139.27 M EUR, the difference less the start-up years). The model refinements together are worth -43.68 M EUR (the converter shell around a catalyst volume 3.3 times the space-velocity rule's, the interbed coolers, less steam, more refrigeration), costing the catalyst the feasibility left out -9.68, and the start-up years -2.81. A student who reads the +136.47 M EUR as "the better model found money" has it backwards: at feasibility the same exchanger was already visible in the pinch target, and the better models made the plant dearer.
 
-**The start-up years are worth a different amount on each plant, and that is not a rounding matter.** On the feasibility plant (engine run) they move the NPV by -2.81 M EUR; on the basic-design plant by -15.03 M EUR (this one computed with this script's transcription of the cash-flow rule, which reproduced the engine's three NPVs — not an engine run). Two parts of the timeline scale with the plant: the ramp-up (producing 70 % and 90 % in the first years) scales the sales and the variable cost, so it HELPS the feasibility plant, whose sales do not cover its variable cost (R − 1.23 (C_RM + C_UT) = -13.18 M EUR/yr: producing less loses less), and HURTS the basic design, whose sales do (+18.64 M EUR/yr); and the capital compounded over the construction years and the start-up cost weigh more on the plant with the larger FCI — the basic design. Taken in that other order — the plant first, at the feasibility's one-year timeline — the plant differences are worth +151.47 M EUR instead of +139.25.
+**The start-up years are worth a different amount on each plant, and that is not a rounding matter.** On the feasibility plant (engine run) they move the NPV by -2.81 M EUR; on the basic-design plant by -15.03 M EUR (this one computed with this script's transcription of the cash-flow rule, which reproduced the engine's three NPVs — not an engine run). Two parts of the timeline scale with the plant: the ramp-up (producing 70 % and 90 % in the first years) scales the sales and the variable cost, so it HELPS the feasibility plant, whose sales do not cover its variable cost (R − 1.23 (C_RM + C_UT) = -13.19 M EUR/yr: producing less loses less), and HURTS the basic design, whose sales do (+18.64 M EUR/yr); and the capital compounded over the construction years and the start-up cost weigh more on the plant with the larger FCI — the basic design. Taken in that other order — the plant first, at the feasibility's one-year timeline — the plant differences are worth +151.50 M EUR instead of +139.27.
 
 **Not comparable, and said rather than adjusted:** the catalyst charge is costed only at the basic design; the 8 relief valves exist only at the basic design and are costed at neither; the interbed coolers' shells are counted twice at the basic design; the FEHE is costed at its designed 1 808 m² while the flowsheet converges on a declared 2 000 m²; and the start-up years were declared only for the basic design.
 <!-- END GENERATED: bin/curate/gen_ammonia_stage_comparison.py -->

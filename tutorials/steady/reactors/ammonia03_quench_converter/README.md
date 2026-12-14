@@ -52,7 +52,7 @@ Measured, this run:
 
 | | feed T | feed y(NH₃) | exit T | exit y(NH₃) | ΔT | gas through it | NH₃ made |
 |---|---|---|---|---|---|---|---|
-| **bed 1** | 665.01 K<!--golden: stream preheatedFeed T--> | 1.62 % | 820.54 K<!--golden: kpi bed1 T--> | 10.85 % | +155.5 K | 13 036 kmol/h<!--golden: kpi bed1 F_in_kmol_h--> | 1085.2 kmol/h |
+| **bed 1** | 665.02 K<!--golden: stream preheatedFeed T--> | 1.62 % | 820.55 K<!--golden: kpi bed1 T--> | 10.85 % | +155.5 K | 13 036 kmol/h<!--golden: kpi bed1 F_in_kmol_h--> | 1085.2 kmol/h |
 | **bed 2** | 666.45 K<!--golden: stream bed2Feed T--> | 7.46 % | 779.84 K<!--golden: kpi bed2 T--> | 14.83 % | +113.4 K | 18 885 kmol/h<!--golden: kpi bed2 F_in_kmol_h--> | 1212.3 kmol/h |
 | **bed 3** | 665.99 K<!--golden: stream bed3Feed T--> | 10.80 % | 760.46 K<!--golden: kpi bed3 T--> | 17.21 % | +94.5 K | 25 438 kmol/h<!--golden: kpi bed3 F_in_kmol_h--> | 1391.6 kmol/h |
 

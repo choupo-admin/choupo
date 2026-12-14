@@ -510,9 +510,9 @@ F_L^2 &= \frac{P_1 - P_2}{P_1 - P_\mathrm{vc}}\\
       + "limit.  At the shipped conditions of the second throttle, with F_L = 0.9, it gives "
       + "20 - 18.99/0.81 = -3.44 bar: an extrapolation beyond the point where the liquid "
       + "vaporises, and nonphysical.  The choke comes first: with the engine's P_v "
-      + "of 2.066 bar and the record's P_c, F_F P_v = 0.9222 × 2.066 = "
-      + "1.91 bar, so the largest drop is 0.81 (20 - 1.91) = 14.66 bar and "
-      + "the flow is choked once the outlet falls below about 5.34 bar.  Example 10 "
+      + "of 2.125 bar and the record's P_c, F_F P_v = 0.9217 × 2.125 = "
+      + "1.96 bar, so the largest drop is 0.81 (20 - 1.96) = 14.61 bar and "
+      + "the flow is choked once the outlet falls below about 5.39 bar.  Example 10 "
       + "evaluates the same quantities at the values of the controls, and the figure at the "
       + "head of the chapter draws the minimum at F_F P_v once the flow is choked.",
     formula: String.raw`\begin{aligned}

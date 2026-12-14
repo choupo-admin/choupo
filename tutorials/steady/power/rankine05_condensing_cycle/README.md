@@ -10,7 +10,7 @@ closed-form inversion (no DesignSpec, no outer loop): the isentropic state at
 
 ## What the run gives
 
-* turbine shaft work **-19.435 kW**<!--golden: kpi steamTurbine W_gen_kW--> extracted, exhaust quality 0.8899, 11 % moisture (below the 12 % advisory)
+* turbine shaft work **19.435 kW**<!--golden: kpi steamTurbine W_gen_kW--> generated, exhaust quality 0.8899, 11 % moisture (below the 12 % advisory)
 * boiler duty **57.602 kW**<!--golden: kpi boiler Q_kW-->, condenser duty **-38.349 kW**<!--golden: kpi condenser Q_kW-->, pump 0.182 kW
 * thermal efficiency (19.435 - 0.182)/57.602 = 33.4 %; mass and energy residual 0
 

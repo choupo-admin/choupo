@@ -28,7 +28,7 @@ stream  solvent                T                298.15           1e-4
 boundary global                 H_feeds_kW       -12060.9425367   1e-4
 boundary global                 Q_boundary_kW    0                1e-4
 boundary global                 H_products_kW    -12060.9444913   1e-4
-boundary global                 residual_kW      0.0019545663381  abs:0.002798
+boundary global                 residual_kW      0.0019545663381  abs:0.001
 boundary global                 noBoundary       false            exact
 kpi     scrubber               energyIterations 16               1e-4
 kpi     scrubber               energyResidual_W 0.0023350221079  1e-4

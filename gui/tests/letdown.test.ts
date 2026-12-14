@@ -409,14 +409,17 @@ describe("letdown: the numbers the prose states, recomputed from the goldens", (
   //  than the pressure-free hand estimate says (6.9 %).
   //  7.5 %, not 7 % (2026-11-19, the merged tree): letdown01's golden vf moved (
   //  the merged tree re-recorded it) and the estimate now sits at 7.03 %.
-  it("the hand estimate of the flash lands within 7.5 % of the engine's vf", () => {
+  //  8 %, not 7.5 % (2026-12-14, C707): the dissolved H2, N2 and Ar now carry their heat
+  //  of dissolution, the drum liquid leaves ValveHP 0.65 K warmer and ValveLP flashes
+  //  more than the estimate, which prices pure ammonia only (7.55 %).
+  it("the hand estimate of the flash lands within 8 % of the engine's vf", () => {
     const nh3 = nh3Record(LETDOWN_WITNESS);
     const cp = Number(/liquidHeatCapacity\s*\{[^}]*coefficients\s*\(\s*([0-9.]+)\s*\)/.exec(nh3)![1]);
     const lambda = Number(/^HvapTb\s+([0-9.]+)/m.exec(nh3)![1]);
     const est = flashFractionEstimate(cp,
       golden(LETDOWN_WITNESS, "kpi", "ValveLP", "T_in"),
       golden(LETDOWN_WITNESS, "kpi", "ValveLP", "T_out"), lambda);
-    expect(rel(est, vfLP)).toBeLessThan(0.075);
+    expect(rel(est, vfLP)).toBeLessThan(0.08);
   });
   it("the volume grows 'about forty times' (the registry line)", () => {
     const r = golden(LETDOWN_WITNESS, "kpi", "ValveLP", "volumeRatio");
@@ -438,7 +441,7 @@ describe("letdown: the numbers the prose states, recomputed from the goldens", (
     expect(SHIPPED_P_OUT.ValveLP).toBeLessThan(Pv);
     expect(SHIPPED_P_OUT.ValveHP).toBeGreaterThan(Pv);
   });
-  it("step 10's choke numbers: P_vc = -3.44 bar is an extrapolation; F_F Pv = 1.91, dP_max = 14.66, P2 = 5.34 bar (C70; moved 1.75, 14.78, 5.22 on 2026-11-19, C390: the throttled ammonia is 2 K warmer, so Pv is 2.066 bar)", () => {
+  it("step 10's choke numbers: P_vc = -3.44 bar is an extrapolation; F_F Pv = 1.96, dP_max = 14.61, P2 = 5.39 bar (C70; moved 1.75, 14.78, 5.22 on 2026-11-19, C390, and from 1.91, 14.66, 5.34 on 2026-12-14, C707: the drum liquid leaves ValveHP 0.65 K warmer, so Pv is 2.125 bar)", () => {
     const P1 = golden(LETDOWN_WITNESS, "kpi", "ValveLP", "P_in");
     const P2 = golden(LETDOWN_WITNESS, "kpi", "ValveLP", "P_out");
     const Pv = golden(LETDOWN_PROPS, "diag", "liquidLP", "Psat_NH3");
@@ -449,9 +452,9 @@ describe("letdown: the numbers the prose states, recomputed from the goldens", (
     const say = (v: number, d: number) => expect(body).toContain(v.toFixed(d));
     say(P1 / 1e5, 0); say((P1 - P2) / 1e5, 2); say(FL * FL, 2);
     say(venaContractaPressure(P1, P2, FL) / 1e5, 2);       // -3.44
-    say(FF, 4); say(Pv / 1e5, 3); say(FF * Pv / 1e5, 2);    // 0.9222, 2.066, 1.91
-    say(chokedLiquidDrop(P1, Pv, Pc, FL) / 1e5, 2);         // 14.66
-    say(chokedLiquidOutletPressure(P1, Pv, Pc, FL) / 1e5, 2); // 5.34
+    say(FF, 4); say(Pv / 1e5, 3); say(FF * Pv / 1e5, 2);    // 0.9217, 2.125, 1.96
+    say(chokedLiquidDrop(P1, Pv, Pc, FL) / 1e5, 2);         // 14.61
+    say(chokedLiquidOutletPressure(P1, Pv, Pc, FL) / 1e5, 2); // 5.39
     //  Case-insensitive since the lesson stopped shouting (DEV.md 4c C277);
     //  the claim, that the relation is an extrapolation, is unchanged.
     expect(body).toMatch(/extrapolation/i);

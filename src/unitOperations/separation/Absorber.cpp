@@ -261,6 +261,10 @@ int Absorber::solve(const DictPtr& dict,
         const std::vector<scalar> dT = thomasSolve(dLow, dDiag, dUp, rhs);
         for (int j = 0; j < N; ++j) Tprof[j] += relax * dT[j];
     }
+    if (!energyConverged)
+        std::cerr << "WARNING: " << type() << ": the stage energy rows did not close in "
+                  << maxIt << " iterations (|residual| " << energyResidual_W
+                  << " W); the temperature profile is the last iterate.\n";
 
     // ---- Outlet streams from the terminal stages (mass closes) ---------
     sVector gasOut(n, 0.0), liqOut(n, 0.0);
