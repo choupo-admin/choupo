@@ -3,7 +3,7 @@
 \*---------------------------------------------------------------------------*/
 
 application   choupoSolve;
-description   "Closed IF97 Rankine cycle: pump -> boiler -> turbine -> condenser -> recycle";
+description   "Condensing IF97 Rankine cycle: the turbine specified by its condenser pressure P_out (W_shaft is the result)";
 
 verbosity     3;
 
