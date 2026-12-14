@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Vítor Geraldes
 """Record the engine's two-stage run for the plant room of the ultrafiltration chapter (C702 S4).
 
 Reads the trajectories that `choupoBatch` wrote for diafilter04 (concentration) and
