@@ -206,7 +206,7 @@ function CycleBalanceTable({ run, busy }: { run: RunResult | null; busy: boolean
   const b = cycleBalance(run);
   return (
     <Box p="xs" style={CARD} data-card="cycle-balance">
-      <Title order={5}>The balance of the cycle</Title>
+      <Title order={5}>The cycle's energy balance, as the engine closes it</Title>
       <OriginMark of="engine" run={liveRun(RANKINE_WITNESS, busy, `cycle:${b.Qboiler ?? "-"}`)}
         note="the four duties and works are kpis of the run; the plant boundary line is the engine's own energy balance" />
       <OriginMark of="page"
