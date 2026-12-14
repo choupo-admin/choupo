@@ -1408,6 +1408,7 @@ Concentration scan of a water analysis, the RO/evaporator scaling audit: the dec
 
 | Field | Required | Type | Unit | Description |
 |---|:-:|---|---|---|
+| `compareWith` |   | string | - | Opt-in (C698 S5): prints, once per reported state, a table of mean ionic activity coefficients by pitzerHMW and by the named family, thei… |
 | `analyticalTotals` |   | object | — | `{ Ca 84 mg/L; ... }` — the feed water. `totals` is a synonym. |
 | `totals` |   | object | — |  |
 | `pH` |   | ? | — | A number to fix it, or `solve` to compute it per point. |
@@ -1488,6 +1489,7 @@ Aqueous speciation: distributes the declared analytical totals over the curated 
 
 | Field | Required | Type | Unit | Description |
 |---|:-:|---|---|---|
+| `compareWith` |   | string | - | Opt-in (C698 S5): prints, once per reported state, a table of mean ionic activity coefficients by pitzerHMW and by the named family, thei… |
 | `analyticalTotals` |   | object | — | `{ Na 0.486 mol/kg; Cl 0.566 mol/kg; ... }` — the element/master totals the solution is made of. `totals` is accepted as a synonym. |
 | `totals` |   | object | — | Synonym of `analyticalTotals`. |
 | `composition` |   | object | — | Alternative to the totals block for a case that states the solution as a composition. |
