@@ -43,7 +43,7 @@ const g3 = sig(3), g4 = sig(4), g5 = sig(5);
 
 /** The boiler pressure the dome case's isobar is run at, bar (steam04's propsDict). */
 export const ISOBAR_P_BAR = 80;
-const onIsobar = (st: StateRow): boolean => st.P !== null && Math.abs(st.P / 1e5 - ISOBAR_P_BAR) < 0.01;
+const onIsobar = (st: StateRow, bar: number): boolean => st.P !== null && Math.abs(st.P / 1e5 - bar) < 0.01;
 
 // ---- F1: the plant -------------------------------------------------------------
 
@@ -160,14 +160,15 @@ interface Axis { lo: number; hi: number; px0: number; px1: number }
 const at = (a: Axis, v: number): number => a.px0 + ((v - a.lo) / (a.hi - a.lo)) * (a.px1 - a.px0);
 const poly = (pts: readonly (readonly [number, number])[]): string => pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
 
-interface DiagramProps { run: RunResult | null; domeRun: RunResult | null }
+/** `isobarBar`: the pressure the properties run drew the boiler isobar at (the case's own when omitted). */
+interface DiagramProps { run: RunResult | null; domeRun: RunResult | null; isobarBar?: number }
 
 /** The dome polyline: saturated liquid up the left, saturated vapour down the right. */
 function domeLine(d: readonly DomePoint[], fx: (p: DomePoint, side: "f" | "g") => [number, number]): [number, number][] {
   return [...d.map((p) => fx(p, "f")), ...[...d].reverse().map((p) => fx(p, "g"))];
 }
 
-function Diagram({ run, domeRun, kind }: DiagramProps & { kind: "Ts" | "hs" }): JSX.Element {
+function Diagram({ run, domeRun, kind, isobarBar = ISOBAR_P_BAR }: DiagramProps & { kind: "Ts" | "hs" }): JSX.Element {
   const st = states(run), iso = isentropicExhaust(run);
   const d = dome(domeRun), pl = plateau(domeRun), ib = isobar(domeRun);
   const ts = kind === "Ts";
@@ -190,7 +191,7 @@ function Diagram({ run, domeRun, kind }: DiagramProps & { kind: "Ts" | "hs" }): 
   const bell = domeLine(d, (p, side) => [X(side === "f" ? p.s_f : p.s_g), Y(ySet(p, side))]);
   // the boiler path: the isobar's liquid rows, the plateau, the isobar's vapour rows, cut at states 2 and 3
   let boiler: [number, number][] | null = null;
-  if (onIsobar(s3) && pl && ib.length > 0 && s2.T !== null && s3.T !== null) {
+  if (onIsobar(s3, isobarBar) && pl && ib.length > 0 && s2.T !== null && s3.T !== null) {
     const liquid = ib.filter((p) => p.T > s2.T! && p.T < pl.T);
     const vapour = ib.filter((p) => p.T > pl.T && p.T < s3.T!);
     const pt = (p: { T: number; h: number; s: number }): [number, number] => [X(p.s), Y(ts ? p.T : p.h)];
