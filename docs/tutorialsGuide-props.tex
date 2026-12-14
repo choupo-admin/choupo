@@ -2770,6 +2770,45 @@ Sources: Cheng, Li \& Cheng, J. Chem. Thermodynamics 67 (2013) 74-82, Table 5; W
 \end{tutgolden}
 
 \clearpage
+\tutentry{meissner\_q\_curves}{tutorials/props/electrolyte/meissner\_q\_curves}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{gamma\_nacl\_25}\\[-1pt]{\tiny ionActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{gamma\_cacl2\_25}\\[-1pt]{\tiny ionActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{gamma\_kcl\_80}\\[-1pt]{\tiny ionActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{gamma\_nacl\_100}\\[-1pt]{\tiny ionActivity}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Meissner reduced-activity-coefficient method: gamma\_pm of NaCl, CaCl2 (25 C), KCl (80 C), NaCl (100 C, cubic q(T)); identity checks}
+\begin{tutnarrative}
+Meissner's reduced-activity-coefficient (q) method -- Kusik \& Meissner 1978 curve, Meissner 1980 eq. (4)-(6) -- through the `meissner` per-ion activity model (data/standards/parameters/Meissner), in four small runs:
+
+gamma\_nacl\_25 NaCl, 25 C, against the NBS tables (Hamer \& Wu 1972); gamma\_cacl2\_25 CaCl2, 25 C, against Goldberg \& Nuttall 1978; gamma\_kcl\_80 KCl, 80 C, 0.1-4 mol/kg: by Meissner's eq. (5) rule (KCl's cubic ends at 40 C), g(+-) at 4 mol/kg = 0.55571, the handbook's printed value; gamma\_nacl\_100 NaCl, 100 C: the Cisternas \& Galleguillos (1989) cubic q(T) is inside its window and is preferred (the run announces each choice) -- the eq. (5) rule has the OPPOSITE slope.
+
+Every ionActivity op prints the four identity checks: eq. (5.28) per-ion split against z+ z- ln Gamma0 (1e-12), Gibbs-Duhem of the single-salt osmotic coefficient by finite difference, the KCl value above, and Meissner's Table III q at 100 C (HCl 5.33, MgCl2 2.61, Al2(SO4)3 0.35).
+
+HONESTY NOTE: Meissner's q is a correlation known to about +-0.1..0.3 in q; a few per cent in gamma(+-) at 25 C is its claim, not a defect. Its eq. (5) has the wrong sign of d q/dT for NaCl, KCl, KBr, NaBr, BaCl2 and NaOH (Cisternas \& Galleguillos 1989): the model prices gamma and a\_w only, and its enthalpy and entropy door is REFUSED by name. Water activity here is the single-salt Gibbs-Duhem integral (eq. 6); in a mixture it is the separate eq. (5.31) correlation and the run says so.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{diag}{gamma\_nacl\_25}{aw\_1m}{0.966534465623}
+\goldrow{diag}{gamma\_nacl\_25}{dev\_meissner\_gibbsDuhem}{7.84261544595e-13}
+\goldrow{diag}{gamma\_nacl\_25}{dev\_meissner\_kcl80\_4m}{8.01116615157e-07}
+\goldrow{diag}{gamma\_nacl\_25}{dev\_meissner\_q100\_tableIII}{0.005275}
+\goldrow{diag}{gamma\_nacl\_25}{dev\_meissner\_split}{2.22044604925e-16}
+\goldrow{diag}{gamma\_nacl\_25}{gamma\_AAD\_pct}{2.09843276968}
+\goldrow{diag}{gamma\_nacl\_25}{gamma\_nMeas}{8}
+\goldrow{diag}{gamma\_nacl\_25}{gamma\_pm\_1m}{0.656560991022}
+\goldrow{diag}{gamma\_nacl\_25}{gamma\_pm\_3m}{0.724241267191}
+\goldrow{diag}{gamma\_nacl\_25}{phi\_1m}{0.944721641102}
+\goldrow{diag}{gamma\_nacl\_25}{phi\_AAD\_pct}{1.63942671128}
+\goldrow{diag}{gamma\_nacl\_25}{phi\_nMeas}{8}
+\goldrow{diag}{gamma\_cacl2\_25}{aw\_1m}{0.94058916238}
+\goldrow{diag}{gamma\_cacl2\_25}{dev\_meissner\_gibbsDuhem}{7.84261544595e-13}
+\goldmore{26}
+\end{tutgolden}
+
+\clearpage
 \tutentry{olsson01\_naoh\_high\_concentration}{tutorials/props/electrolyte/olsson01\_naoh\_high\_concentration}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

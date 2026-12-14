@@ -262,6 +262,18 @@ TruePieces truePieces(const ThermoPackage& pkg, scalar T, const sVector& x)
     //  ln gamma_j and phi from the solver's OWN activity object, one evaluate
     //  at the solved state.  M_w is the package's (the kgw the molalities
     //  were formed on), so n_w ln a_w is the Gibbs-Duhem partner.
+    if (cfg.activityModel == "meissner")
+    {
+        p.refusalCode = Refusal::noLnGammaAccessor;
+        p.refusal = "the aqueous activity model 'meissner' is refused by name: its"
+            " per-ion gammas (eq. 5.28) and its water activity (eq. 5.31 in a"
+            " mixture) are two separate correlations, not one excess-Gibbs"
+            " surface, and its q(T) rule has the wrong sign of d ln gamma/dT for"
+            " NaCl, KCl, KBr, NaBr, BaCl2 and NaOH (Cisternas & Galleguillos"
+            " 1989), so an enthalpy or entropy derived from it would be wrong;"
+            " use pitzerHMW or bromley";
+        return p;
+    }
     const auto lg = lnGammaAndPhi(solver.activity(), st, T, cfg.solventMW);
     if (!lg)
     {

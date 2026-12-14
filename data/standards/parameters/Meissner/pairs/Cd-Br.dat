@@ -1,0 +1,41 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Meissner reduced-activity-coefficient parameter q --- CdBr2 (cation Cd, anion Br), 25 C.
+  Role: the single number that locates the reduced-activity-coefficient curve
+  Gamma0(I) of this salt in the `meissner` per-ion activity model (an
+  engineering correlation to saturation; q known to about +-0.1..0.3).
+  Source: Cisternas & Galleguillos, AIChE J. 35(7) 1989, 1215-1218, Table 3 (p.1217), cubic evaluated at 298.15 K, read from the page image.
+// No 25 C value in the handbook appendix: q25 is the paper's cubic evaluated at 298.15 K.
+// Maximum-I class: NA (not given by the 1980 table).
+\*-----------------------------------------------------------------------------*/
+recordType meissnerPairParameters;
+schemaVersion 1;
+
+model meissner;
+
+pair { cation Cd; anion Br; }
+
+parameters
+{
+    q25 -2.6454;
+    maxIClass NA;   // a 3-4, b 4.5-6, c 9, d 15 mol/kg (u: limited data; NA: not given)
+}
+
+// Cisternas & Galleguillos (1989) eq. (5), q = a + b T + c T^2 + d T^3, T in K;
+// preferred inside its window (the span of the authors' isotherms), the
+// Meissner eq. (5) rule outside it.  Table 3 prints c x 10^4 and d x 10^7.
+temperatureCubic
+{
+    a -1.8135;
+    b -0.0579;
+    c 0.00034471;
+    d -5.3621e-07;
+    TLo 278.15;
+    THi 313.15;
+}
+
+// The complexes q was fitted WITH: none.  Meissner's q is a fit to the salt's
+// mean activity coefficient; any association of the pair is inside q, so the
+// speciation network adds no ion pair beside it.
+complexes ( );
+
+source "Cisternas & Galleguillos, AIChE J. 35(7) 1989, 1215-1218, Table 3 (p.1217), cubic evaluated at 298.15 K";

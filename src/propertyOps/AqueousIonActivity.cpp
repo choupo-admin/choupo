@@ -35,6 +35,7 @@ License
 #include "thermo/RecordResolver.H"
 #include "thermo/electrolyte/AqueousActivity.H"
 #include "thermo/electrolyte/Bromley.H"
+#include "thermo/electrolyte/Meissner.H"
 #include "thermo/electrolyte/SaltFromCatalogue.H"
 
 #include <cmath>
@@ -194,6 +195,14 @@ int AqueousIonActivity::run(const DictPtr& dict, const ThermoPackage& /*thermo*/
         diag_["dev_bromley_eq4"]        = chk.devEq4;
         diag_["dev_bromley_eq5"]        = chk.devEq5;
         diag_["dev_bromley_gibbsDuhem"] = chk.devGD;
+    }
+    if (modelName == "meissner")
+    {
+        const auto chk = electrolyte::Meissner::verify(verbosity);
+        diag_["dev_meissner_split"]       = chk.devSplit;
+        diag_["dev_meissner_gibbsDuhem"]  = chk.devGD;
+        diag_["dev_meissner_kcl80_4m"]    = chk.devKCl;
+        diag_["dev_meissner_q100_tableIII"] = chk.devQ100;
     }
     return 0;
 }

@@ -451,7 +451,8 @@ const PROPS_MODEL_DEST: Record<string, ModelDest> = {
   LevenbergMarquardt: { guide: "theory", dest: "ch:lm" },
   Joback:             { guide: "props",  dest: "ch:joback" },
   pitzerHMW:          { guide: "theory", dest: "ch:pitzer-hmw" },
-  bromley:            { guide: "theory", dest: "sec:bromley-engineering" },  // C698 S1: engineering rung, one excess-Gibbs surface
+  bromley:            { guide: "theory", dest: "sec:bromley-engineering" },
+  meissner:           { guide: "theory", dest: "sec:meissner-q" },  // C698 S3: reduced activity coefficient (q), props-grade; caloric door refuses it  // C698 S1: engineering rung, one excess-Gibbs surface
   PPR78:              { guide: "theory", dest: "ch:cubic-eos" },
   Thiele:             { guide: "theory", dest: "ch:thiele" },
   ratelaw:            { guide: "theory", dest: "eq:ratelaw" },

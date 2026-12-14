@@ -9,6 +9,7 @@
       {
         "choice": [
           "bromley",
+          "meissner",
           "pitzerHMW"
         ],
         "role": "per-ion activity model"
@@ -106,6 +107,7 @@
       "description": "Name of the per-ion activity model, e.g. bromley.",
       "enum": [
         "bromley",
+        "meissner",
         "pitzerHMW"
       ]
     }
