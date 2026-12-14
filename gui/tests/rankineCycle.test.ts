@@ -56,6 +56,7 @@ const runs: RankineRuns = {
   lowCondenser: fixture("condenser_0p05"), highCondenser: fixture("condenser_0p15"),
   betterTurbine: fixture("turbine_0p90"), betterPump: fixture("pump_1p00"), reversible: fixture("reversible"),
   base: fixture("base"), doublePressure: fixture("pressure_160"), weakPump: fixture("pump_0p60"), weakTurbine: fixture("turbine_0p80"),
+  sources: { solar: fixture("source_solar"), nuclear: fixture("source_nuclear"), geothermal: fixture("source_geothermal") },
 };
 const IDS = ["rk-a", "rk-b", "rk-c", "rk-d", "rk-e"] as const;
 /** The page with every prediction committed (the gates hide the cards behind them until then). */
@@ -68,10 +69,10 @@ const html = (commit = true): string => {
 const g = (v: number | null): string => (v === null ? "—" : String(Number(v.toPrecision(4))));
 
 describe("(a) the chapter as data", () => {
-  it("eight sections in a handbook's order, then the problems", () => {
-    const b = rankineBlocks({ plant: null, devices: null, cycle: null, entropy: null, carnot: null, ts: null, hs: null, problems: null, designer: null, moisture: null });
-    expect(b.map((x) => x.id)).toEqual(["plant", "devices", "cycle", "entropy", "ts-diagram", "hs-diagram", "designer", "moisture", "problems"]);
-    expect(RANKINE_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+  it("nine sections in a handbook's order, then the problems", () => {
+    const b = rankineBlocks({ plant: null, devices: null, cycle: null, entropy: null, carnot: null, ts: null, hs: null, problems: null, designer: null, moisture: null, sources: null });
+    expect(b.map((x) => x.id)).toEqual(["plant", "devices", "cycle", "entropy", "ts-diagram", "hs-diagram", "designer", "moisture", "sources", "problems"]);
+    expect(RANKINE_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
     // the plant before any entropy, the balance before the second law, the diagram last (design decision 2)
     expect(RANKINE_STEPS[0]!.title).toMatch(/four devices/);
     expect(RANKINE_STEPS[3]!.title).toMatch(/rejected/);

@@ -1,0 +1,5 @@
+{
+ "_comment": "REAL ENGINE REFUSAL of tutorials/steady/power/rankine05_condensing_cycle run natively (2026-12-14, C675 R4) with boiler pressure 80 bar, steam temperature 560 K (below the 568.16 K saturation temperature: the boiler outlet is liquid); exit 2; the first ERROR line of the log, unedited.",
+ "exit": 2,
+ "error": "ERROR: turbine 'steamTurbine' cannot take inlet 'superheatedSteam': it holds a VAPOUR, but in its own world (the pure-fluid formulation IAPWS-IF97) T = 560 K and P = 8000000 Pa lie on the liquid side of the saturation line -- p_sat(T) = 7106122.377 Pa there, P/p_sat - 1 = +1.258e-01 against the 1e-06 band -- so priced at (T, P), as every stream function of that world prices it, it is a LIQUID.  As carried, it was produced by unit 'boiler', computing in the pure-fluid formulation IAPWS-IF97 (p_sat(T) = 7106122.377 Pa there).  Put producer and consumer in one thermophysical world, or do not ask a saturated state to cross a model boundary."
+}
