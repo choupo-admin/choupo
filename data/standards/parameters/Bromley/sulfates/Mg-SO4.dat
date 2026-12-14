@@ -4,9 +4,8 @@
   Role: Bromley's separate correlation for the bivalent sulfates, which are
   excluded from the Table 1 / eq. (14) fit (strong ion association): B and E
   with the fixed exponent alpha = 70 of eq. (34).  NOT a Table 1 pair record:
-  it lives in sulfates/ so the eq. (4) pair lookup never reads it.
-  NOTE: the engine does not read E and alpha yet; this record is data for
-  slice S2 of C698 (eq. 34 not implemented).
+  it lives in sulfates/, read by the engine after pairs/ and before eq. (14);
+  the engine applies eq. (34) with it (E, alpha) and B(T) by eq. (33).
   Source: Bromley, AIChE J. 19 (1973) 313, Table 4 (p. 319), read from the page
   image: B = 0.1042 kg/mol, E = 0.00464, alpha = 70, sigma(log gamma) = 0.009.
   The K columns of Table 4 are comparison only ("do not use for other

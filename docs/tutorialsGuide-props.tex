@@ -2036,6 +2036,51 @@ HONESTY NOTE: Bromley's B is one number per salt, fitted by its author to data o
 \end{tutgolden}
 
 \clearpage
+\tutentry{bromley\_kcl\_temperature\_anchor}{tutorials/props/electrolyte/bromley\_kcl\_temperature\_anchor}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{kcl40\_m1}\\[-1pt]{\tiny ionActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{kcl40\_m2}\\[-1pt]{\tiny ionActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{kcl40\_m4}\\[-1pt]{\tiny ionActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{kcl60\_m1}\\[-1pt]{\tiny ionActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{kcl60\_m2}\\[-1pt]{\tiny ionActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{kcl60\_m4}\\[-1pt]{\tiny ionActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-2.6) {\textbf{kcl80\_m1}\\[-1pt]{\tiny ionActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-2.6) {\textbf{kcl80\_m2}\\[-1pt]{\tiny ionActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-2.6) {\textbf{kcl80\_m4}\\[-1pt]{\tiny ionActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-3.9) {\textbf{mgso4\_25\_m0p1}\\[-1pt]{\tiny ionActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-3.9) {\textbf{mgso4\_25\_m0p2}\\[-1pt]{\tiny ionActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-3.9) {\textbf{mgso4\_25\_m0p5}\\[-1pt]{\tiny ionActivity}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Bromley (1973) gamma\_pm/phi vs Hamer \& Wu 1972 and Goldberg \& Nuttall 1978 -- NaCl KCl LiCl CaCl2, seawater NaCl vs Pitzer}
+\begin{tutnarrative}
+Bromley's B(T) rule (eq. 33 of AIChE J. 19, 313: log Gamma at I = 10 scaled by 1 - 0.005 (t - 25), Meissner-Kusik-Tester 1972; B solved from eq. 4 at that T with the Debye-Hueckel slope of the solvent) tested on three things.
+
+1. THE ANCHOR. KCl gamma\_pm at 40, 60 and 80 C, 1, 2 and 4 mol/kg, against Snipes, Manly \& Ensor, J. Chem. Eng. Data 20 (1975) 287, Table V p. 290 (constant/experiments/snipes1975\_gamma.dat). Bromley's B is a 25 C fit and the T rule comes from vapour pressures: neither saw these numbers, which come from heats of dilution. Each (T, m) is one op, so the gamma\_AAD\_pct of that op IS the error of that point; the nine rows are `anchor` rows with a 6 \% band. 2. NaCl at 0, 50 and 100 C, Bromley against the tree's Pitzer-HMW NaCl pair (Silvester \& Pitzer 1977 temperature function): two ops per T, same molality grid; the pinned gamma\_pm\_1m and gamma\_pm\_3m of the pair give the difference (plain rows, a model-to-model comparison, not an anchor). 3. MgSO4 at 25 C, the bivalent sulfate through Bromley's eq. (34) (Table 4, parameters/Bromley/sulfates), against Snipes Table V 25 C column (its ref. 12, Pitzer): 0.1-2 mol/kg, band 12 \%.
+
+HONEST LIMIT: B(T) is a correlation of ACTIVITY data; the sign of the implied heat of dilution disagrees with calorimetry (Theory Guide).
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{diag}{kcl40\_m1}{aw\_1m}{0.968230072382}
+\goldrow{diag}{kcl40\_m1}{dev\_bromley\_eq4}{1.94289029309e-16}
+\goldrow{diag}{kcl40\_m1}{dev\_bromley\_eq5}{1.83186799063e-15}
+\goldrow{diag}{kcl40\_m1}{dev\_bromley\_gibbsDuhem}{2.28261853863e-12}
+\goldrow{diag}{kcl40\_m1}{gamma\_AAD\_pct}{1.51347794461}
+\goldrow{diag}{kcl40\_m1}{gamma\_AAD\_pct}{0}
+\goldrow{diag}{kcl40\_m1}{gamma\_nMeas}{1}
+\goldrow{diag}{kcl40\_m1}{gamma\_pm\_1m}{0.596828323656}
+\goldrow{diag}{kcl40\_m1}{gamma\_pm\_3m}{0.566503659643}
+\goldrow{diag}{kcl40\_m1}{phi\_1m}{0.896073879155}
+\goldrow{diag}{kcl40\_m2}{aw\_1m}{0.968230072382}
+\goldrow{diag}{kcl40\_m2}{dev\_bromley\_eq4}{1.94289029309e-16}
+\goldrow{diag}{kcl40\_m2}{dev\_bromley\_eq5}{1.83186799063e-15}
+\goldrow{diag}{kcl40\_m2}{dev\_bromley\_gibbsDuhem}{2.28261853863e-12}
+\goldmore{154}
+\end{tutgolden}
+
+\clearpage
 \tutentry{citricAcid01\_speciation}{tutorials/props/electrolyte/citricAcid01\_speciation}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

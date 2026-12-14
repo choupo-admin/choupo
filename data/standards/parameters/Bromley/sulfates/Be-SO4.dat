@@ -1,0 +1,30 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  Bromley (1973) bivalent-sulfate parameters of eq. (34) --- cation Be, anion SO4
+  (the salt BeSO4), aqueous solution, 25 C.
+  Role: Bromley's separate correlation for the bivalent sulfates, which are
+  excluded from the Table 1 / eq. (14) fit (strong ion association): B and E
+  with the fixed exponent alpha = 70 of eq. (34).  NOT a Table 1 pair record:
+  it lives in sulfates/, read by the engine after pairs/ and before eq. (14);
+  the engine applies eq. (34) with it (E, alpha) and B(T) by eq. (33).
+  Source: Bromley, AIChE J. 19 (1973) 313, Table 4 (p. 319), read from the page
+  image: B = 0.1385 kg/mol, E = 0.00654, alpha = 70, sigma(log gamma) = 0.045.
+  The K columns of Table 4 are comparison only ("do not use for other
+  purposes", table footnote) and are not stored.
+\*-----------------------------------------------------------------------------*/
+recordType bromleySulfateParameters;
+schemaVersion 1;
+
+model bromley;
+
+pair { cation Be; anion SO4; }
+
+parameters
+{
+    B 0.1385;
+    E 0.00654;
+    alpha 70;
+    sigma 0.045;
+    fittedRange "I<=16 (m<=4)";
+}
+
+source "Bromley, L. A., AIChE J. 19 (1973) 313-320, Table 4, p. 319";

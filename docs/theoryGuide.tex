@@ -11189,12 +11189,64 @@ Bromley states strong, nearly completely ionised salts to $I\le 6$\,mol/kg,
 with an average maximum error in $\gamma_\pm$ of $5.1$\,\% over the salts with
 data to that range (AIChE J.\ 19, p.~314); he warns against extrapolating
 beyond $I=6$, and the correlation is poor for divalent-metal sulfates,
-sulfuric acid, zinc and cadmium halides, and erratic for nitrates.  In
-this implementation $B$ is the $25\,^\circ$C value at every temperature; the
-Debye--H\"uckel slope follows the solvent, and a temperature further than
-$0.5$\,K from $25\,^\circ$C is announced on the run.  The temperature
-extension of the paper and its ion-association terms are not implemented
-yet.
+sulfuric acid, zinc and cadmium halides, and erratic for nitrates.  The temperature and
+ion-association extensions of the paper are described next.
+
+\paragraph{Temperature: $B(T)$ by eq.~(33).}\label{sec:bromley-temperature}
+Bromley gives no tabulated temperature constants; for a salt without data at
+$t$ he prescribes (eq.~(33), after Meissner, Kusik \& Tester 1972) that
+$\log\Gamma_t(I{=}10)=[1-0.0050\,(t-25)]\,\log\Gamma_{25}(I{=}10)$,
+and that $B$ at $t$ be determined from \eqref{eq:bromley4}.  Because
+\eqref{eq:bromley4} is linear in $B$ the determination is closed form.  With
+$s=\sqrt{10}/(1+\sqrt{10})$, $k=10/(1+15/z_+z_-)^2$ and
+$A(T)=0.511\,f_{\mathrm{DH}}(T)$,
+%
+\begin{equation}
+  B(T)=\frac{[1-0.005\,(t-25)]\,\log\Gamma_{25}(10)
+      + A(T)\,z_+z_-\,s - 0.06\,z_+z_-\,k - \mathcal E_{34}(10)}
+     {0.6\,z_+z_-\,k+10},
+  \label{eq:bromley-BT}
+\end{equation}
+%
+where $\log\Gamma_{25}(10)$ is \eqref{eq:bromley4} (plus the eq.~(34) term
+$\mathcal E_{34}$ of a bivalent sulfate, zero otherwise) at $I=10$ with
+$B_{25}$ and $A=0.511$.  $f_{\mathrm{DH}}(T)$ is the engine's Debye--H\"uckel
+factor (\file{src/thermo/electrolyte/SolventProperties.H}, the one the Pitzer
+slope $A_\varphi(T)$ uses through \file{PitzerForm.H}); it is exactly $1$ at
+$25\,^\circ$C, so $B(298.15\,\mathrm K)=B_{25}$ to round-off (verified: the
+$25\,^\circ$C curves of the Hamer--Wu case are byte-identical before and
+after).  $B(T)$ is cached per temperature.  \emph{Implemented exactly as
+printed; nothing else of eq.~(31)--(32) is used} (those need four constants
+per salt, none tabulated).  Validity: $0$--$100\,^\circ$C is the range
+checked here (a temperature outside it is announced); the rule is a
+correlation of \emph{activity} data, so the heat of dilution implied by its
+$\partial\ln\gamma_\pm/\partial T$ has the wrong sign against calorimetry
+(about $-0.0011$\,K$^{-1}$ for NaCl at 1\,m, against $+0.0004$ measured):
+use it for $\gamma_\pm$ and $a_w$, not for enthalpies.
+
+\paragraph{Bivalent sulfates: eq.~(34).}
+For 2--2 salts (strong ion association) Bromley adds to the right side of
+\eqref{eq:bromley4}
+$-E\,\alpha\sqrt I\,[1-\exp(-\alpha\sqrt I)]$ (in $\log_{10}$) with
+$\alpha=70$; $B$ and $E$ of the nine sulfates are his Table~4
+(\file{parameters/Bromley/sulfates/}, fitted to Pitzer's data to 4\,m).
+The term enters the surface through its own closed-form integral
+($u=\sqrt{I'}$: $\int_0^I\alpha\sqrt{I'}(1-e^{-\alpha\sqrt{I'}})\mathrm dI'
+=2\alpha\int_0^{\sqrt I}u^2(1-e^{-\alpha u})\mathrm du$), so the surface stays
+Gibbs--Duhem exact.  Eq.~(35) (unsymmetrical salts) is not implemented.
+$E$ is held constant with temperature.
+
+\paragraph{Measured against temperature.}
+The case \code{bromley\_kcl\_temperature\_anchor} compares KCl at $40$, $60$,
+$80\,^\circ$C and $1$, $2$, $4$\,mol/kg with Snipes, Manly \&
+Ensor~\cite{Snipes1975} (Table~V): errors $-1.5$ to $-3.6$\,\%, nine
+\code{anchor} rows at 6\,\%.  Bromley's $B$ is a $25\,^\circ$C fit and the
+rule comes from vapour pressures, so the data test the claim of the family.
+NaCl against the tree's Pitzer pair (Silvester \& Pitzer temperature
+function), 1/3/6\,m: $+4.7/+12.1/+10.5$\,\% at $0\,^\circ$C,
+$-3.0/-4.6/-6.6$\,\% at $50$, $-5.0/-6.7/-3.6$\,\% at $100\,^\circ$C.
+MgSO$_4$ at $25\,^\circ$C through \eqref{eq:bromley4}+eq.~(34) against the
+Pitzer-based column of the same table, 0.1--2\,m: $-3.2$ to $+2.0$\,\%.
 
 \paragraph{What the engine measures.}
 The case \code{bromley\_gamma\_hamer\_wu} compares the model with the NBS
