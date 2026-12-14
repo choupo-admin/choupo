@@ -99,6 +99,16 @@ inline double debyeHuckelFactor(double T)
               + x*(3.05989121e-08 + x*(-2.51844044e-10 + x*7.57942218e-13))));
 }
 
+// d debyeHuckelFactor / dT [1/K]: the slope of the SAME fitted quintic, by Horner.
+// Outside 273.15-573.15 K the factor is clamped, so its slope is exactly zero there.
+inline double dDebyeHuckelFactorDT(double T)
+{
+    if (T < 273.15 || T > 573.15) return 0.0;
+    const double x = T - 298.15;
+    return 1.67320874e-03 + x*(2.0*7.92300440e-06
+              + x*(3.0*3.05989121e-08 + x*(4.0*-2.51844044e-10 + x*5.0*7.57942218e-13)));
+}
+
 // the pre-2026-07-02 closed form (0-100 C fits; reference only)
 inline double debyeHuckelFactorLowT(double T)
 {

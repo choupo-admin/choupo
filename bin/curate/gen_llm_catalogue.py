@@ -164,7 +164,7 @@ def render_parts():
     for folder in ("eNRTL", "solution"):
         el += _pair_block(folder, *pm[folder])
     el += ["## Pitzer", "", "Used by `model Pitzer;` (pack `electrolytes`).", "",
-           "A mixing record (theta, psi, lambda, zeta) may carry `temperatureSeries ( { basis <word>; coefficient <c>; [T0 <K>;] } ... );`, a LIST of terms: value(T) = value + sum c [phi(T) - phi(298.15)], exactly `value` at 298.15 K; the span is `provenance.validity.temperature` (a top-level `validity` that differs refuses; no span refuses; a pole within 5 K refuses); the electrostatic E_theta follows A_phi(T) by itself and is not put in the series; no series from per-isotherm values (`sec:pitzer-mixing-temperature`, case `pitzer_tseries_mixing_identity`).", ""]
+           "A mixing record (theta, psi, lambda, zeta) may carry `temperatureSeries ( { basis <word>; coefficient <c>; [T0 <K>;] } ... );`, a LIST of terms: value(T) = value + sum c [phi(T) - phi(298.15)], exactly `value` at 298.15 K; the span is `provenance.validity.temperature` (a top-level `validity` that differs refuses; no span refuses; a pole within 5 K refuses); the electrostatic E_theta follows A_phi(T) by itself and is not put in the series; no series from per-isotherm values; every form also carries its analytic dX/dT, checked against a central difference in `verify` (`sec:pitzer-temperature-forms`; `sec:pitzer-mixing-temperature`, case `pitzer_tseries_mixing_identity`).", ""]
     for sub, what in PITZER_SUBS:
         names = stems(STD / "parameters" / "Pitzer" / sub)
         if names:

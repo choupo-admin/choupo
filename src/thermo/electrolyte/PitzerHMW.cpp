@@ -76,12 +76,38 @@ struct Pair
     std::string name;                       // "cation|anion" for advisories
     TemperatureSpan span;                   // the record's temperature validity (EL-02)
 
+    // d/dT [1/K] of the four virials AT the applied T (C696 S2a-4a), filled by
+    // applyT at every T including 298.15 K.  The same forms as the single-salt
+    // kernel's dbeta0T_dT .. dCphiT_dT (spDeriv30-32 / dDelta / the linear slots).
+    double dB0 = 0.0, dB1 = 0.0, dB2 = 0.0, dCp = 0.0;
+
+    void fillSlopes(double T)
+    {
+        if (seriesForm)
+        {
+            dB0 = sB0.dDelta(T); dB1 = sB1.dDelta(T);
+            dB2 = sB2.dDelta(T); dCp = sCp.dDelta(T);
+        }
+        else if (spForm)
+        {
+            dB0 = PitzerSingleSalt::spDeriv30(spB0, T);
+            dB1 = PitzerSingleSalt::spDeriv31(spB1, T);
+            dB2 = 0.0;
+            dCp = PitzerSingleSalt::spDeriv32(spCp, T);
+        }
+        else
+        {
+            dB0 = dbeta0_dT; dB1 = dbeta1_dT; dB2 = dbeta2_dT; dCp = dCphi_dT;
+        }
+    }
+
     // Shift the virials to T (mutating: applied ONCE on cache insert).
     // The formulas are the single-salt kernel's own statics -- ONE source.
     void applyT(double T)
     {
         if (!found) return;
         span.check(T);                      // the shared line, once per pair per run
+        fillSlopes(T);                      // BEFORE the 298.15 K return (L^E at 25 C needs them)
         if (T == 298.15) return;
         if (seriesForm)
         {
@@ -396,6 +422,7 @@ struct MixVal
     double v = std::nan("");
     const TemperatureSeries* series = nullptr;
     double at(double T) const { return series ? v + series->delta(T) : v; }
+    double dAt(double T) const { return series ? series->dDelta(T) : 0.0; }   // d/dT [1/K]
 };
 
 static MixVal mixingFileValue(const std::string& kind, const std::string& name)
@@ -667,8 +694,20 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
         std::vector<double> psi;     std::vector<char> psiSet;      // n^3   [(lo*n + hi)*n + opp]
         std::vector<double> lambda;  std::vector<char> lambdaSet;   // n*n   [neutral*n + ion]
         std::vector<double> zeta;    std::vector<char> zetaSet;     // n^3   [(neutral*n + c)*n + a]
+        // d/dT of the mixing values, parallel to the arrays above (C696 S2a-4a).
+        // Allocated on the FIRST nonzero slope only (a record with a temperatureSeries
+        // is rare), so the common reset pays four clears and nothing else; an empty
+        // array means every slope is 0.  Read by S2a-4b (L^E of the multi-ion model).
+        std::vector<double> dtheta, dpsi, dlambda, dzeta;
+        static void putSlope(std::vector<double>& v, std::size_t size, std::size_t k, double d)
+        {
+            if (d == 0.0) return;
+            if (v.empty()) v.assign(size, 0.0);
+            v[k] = d;
+        }
         void reset(const std::vector<std::string>& nm, double T_)
         {
+            dtheta.clear(); dpsi.clear(); dlambda.clear(); dzeta.clear();
             names = nm;  T = T_;  n = nm.size();
             pair.assign(n * n, Pair());        pairSet.assign(n * n, 0);
             theta.assign(n * n, 0.0);          thetaSet.assign(n * n, 0);
@@ -713,7 +752,9 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
         const std::size_t k = (i < j ? i * nT + j : j * nT + i);
         if (!tab.thetaSet[k])
         {
-            tab.theta[k] = readTheta(st.name[i], st.name[j]).at(T);
+            const MixVal mv = readTheta(st.name[i], st.name[j]);
+            tab.theta[k] = mv.at(T);
+            ParamTable::putSlope(tab.dtheta, nT * nT, k, mv.dAt(T));
             tab.thetaSet[k] = 1;
         }
         return tab.theta[k];
@@ -723,7 +764,9 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
         const std::size_t k = (l1 < l2 ? l1 * nT + l2 : l2 * nT + l1) * nT + opp;
         if (!tab.psiSet[k])
         {
-            tab.psi[k] = readPsi(st.name[l1], st.name[l2], st.name[opp]).at(T);
+            const MixVal mv = readPsi(st.name[l1], st.name[l2], st.name[opp]);
+            tab.psi[k] = mv.at(T);
+            ParamTable::putSlope(tab.dpsi, nT * nT * nT, k, mv.dAt(T));
             tab.psiSet[k] = 1;
         }
         return tab.psi[k];
@@ -737,7 +780,9 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
         const std::size_t k = nu * nT + ion;
         if (!tab.lambdaSet[k])
         {
-            tab.lambda[k] = readLambda(st.name[nu], st.name[ion]).at(T);
+            const MixVal mv = readLambda(st.name[nu], st.name[ion]);
+            tab.lambda[k] = mv.at(T);
+            ParamTable::putSlope(tab.dlambda, nT * nT, k, mv.dAt(T));
             tab.lambdaSet[k] = 1;
         }
         return tab.lambda[k];
@@ -747,7 +792,9 @@ ActivityResult PitzerHMW::evaluate(const IonState& st, double T) const
         const std::size_t k = (nu * nT + c) * nT + a;
         if (!tab.zetaSet[k])
         {
-            tab.zeta[k] = readZeta(st.name[nu], st.name[c], st.name[a]).at(T);
+            const MixVal mv = readZeta(st.name[nu], st.name[c], st.name[a]);
+            tab.zeta[k] = mv.at(T);
+            ParamTable::putSlope(tab.dzeta, nT * nT * nT, k, mv.dAt(T));
             tab.zetaSet[k] = 1;
         }
         return tab.zeta[k];
@@ -1192,7 +1239,18 @@ void PitzerHMW::announceParameters(const IonState& st, std::ostream& os) const
             os << "      " << c << "-" << a
                << "  b0=" << p.beta0 << " b1=" << p.beta1;
             if (p.beta2 != 0.0) os << " b2=" << p.beta2;
-            os << " Cphi=" << p.Cphi << "\n";
+            os << " Cphi=" << p.Cphi;
+            //  The slope column (C696 S2a-4a): d/dT at THIS T [1/K], printed for a
+            //  pair whose record gives the virials any temperature dependence.
+            Pair q = p;
+            q.fillSlopes(st.T);
+            if (q.dB0 != 0.0 || q.dB1 != 0.0 || q.dB2 != 0.0 || q.dCp != 0.0)
+            {
+                os << "  d/dT[1/K]@" << st.T << "K: db0=" << q.dB0 << " db1=" << q.dB1;
+                if (q.dB2 != 0.0) os << " db2=" << q.dB2;
+                os << " dCphi=" << q.dCp;
+            }
+            os << "\n";
         }
     if (nBin == 0) os << "      (none tabulated -- long-range DH term only)\n";
 
@@ -1203,7 +1261,8 @@ void PitzerHMW::announceParameters(const IonState& st, std::ostream& os) const
         if (!mv.series) return std::string();
         std::ostringstream o;
         o.precision(15);
-        o << "   [temperatureSeries: " << mv.at(st.T) << " at T = " << st.T << " K]";
+        o << "   [temperatureSeries: " << mv.at(st.T) << " at T = " << st.T
+          << " K, d/dT = " << mv.dAt(st.T) << " 1/K]";
         return o.str();
     };
 
@@ -1426,6 +1485,16 @@ double PitzerHMW::verify(int verbosity, const std::set<std::string>* onlyIons)
     // ---- J(x) higher-order electrostatic kernel vs the published anchors -----
     const double jDev = PitzerForm::verifyJ();
 
+    // ---- every analytic dX/dT against a difference of its own value (S2a-4a) --
+    const double slopeDev = verifyTemperatureForms(verbosity, onlyIons);
+    if (slopeDev > 1.0e-8)
+    {
+        verifyTemperatureForms(3, onlyIons);      // name the worst entry before refusing
+        throw std::runtime_error("PitzerHMW::verify: an analytic temperature slope departs from"
+            " a central difference of its own value by " + std::to_string(slopeDev)
+            + " (relative, limit 1e-8); see the line above");
+    }
+
     if (verbosity >= 3)
     {
         std::cout << "  [pitzer] HMW self-check:\n"
@@ -1452,6 +1521,176 @@ double PitzerHMW::verify(int verbosity, const std::set<std::string>* onlyIons)
     // threshold ever tested phi.  The returned number is the larger of the
     // two relative deviations; the verbosity-3 lines above name which.
     return std::max(maxDev, maxDevPhi);
+}
+
+// ----------------------------------------------------------------------------
+// C696 S2a-4a: the analytic temperature slopes against differences of their own
+// value functions.  Richardson on two central differences:
+//   D(h) = [f(T+h) - f(T-h)]/(2h),  R = (4 D(0.5) - D(1)) / 3   (error O(h^4)).
+double PitzerHMW::verifyTemperatureForms(int verbosity, const std::set<std::string>* onlyIons)
+{
+    double worst = 0.0;
+    std::string worstName;
+    int nChecks = 0;
+    auto rel = [](double a, double fd)
+    { return std::fabs(a - fd) / std::max({std::fabs(a), std::fabs(fd), 1.0e-6}); };   // floor 1e-6 /K: below it the difference itself is roundoff-limited (eps|f|/h)
+    auto note = [&](double analytic, double fd, const std::string& what)
+    {
+        const double d = rel(analytic, fd);
+        ++nChecks;
+        if (d > worst) { worst = d; worstName = what; }
+    };
+    auto richardson = [](const auto& f, double T)
+    {
+        auto D = [&](double h) { return (f(T + h) - f(T - h)) / (2.0 * h); };
+        // h = 1, 0.5 (the contract) and 0.25: a second Richardson level, so a record
+        // with a pole near the span (K-OH) is limited by its own value, not by the
+        // O(h^4) truncation of the two-step difference (1.2e-8 there).
+        const double r1 = (4.0 * D(0.5) - D(1.0)) / 3.0;
+        const double r2 = (4.0 * D(0.25) - D(0.5)) / 3.0;
+        return (16.0 * r2 - r1) / 15.0;
+    };
+    const double Ts[5] = {298.15, 283.15, 323.15, 373.15, 473.15};
+
+    // One pair record (any form): the four slopes of Pair and, for a synthetic
+    // record, of the single-salt kernel built from the same parameters.
+    auto checkPair = [&](const Pair& base, const std::string& label, bool kernelToo)
+    {
+        Pair b = base;
+        b.span.active = false;                  // the catalogue spans are not under test
+        PitzerSingleSalt ks;
+        if (kernelToo)
+        {
+            ks.beta0 = b.beta0; ks.beta1 = b.beta1; ks.beta2 = b.beta2; ks.Cphi = b.Cphi;
+            ks.dbeta0_dT = b.dbeta0_dT; ks.dbeta1_dT = b.dbeta1_dT;
+            ks.dCphi_dT = b.dCphi_dT;   ks.dbeta2_dT = b.dbeta2_dT;
+            ks.seriesForm = b.seriesForm;
+            ks.sB0 = b.sB0; ks.sB1 = b.sB1; ks.sB2 = b.sB2; ks.sCp = b.sCp;
+            ks.spForm = b.spForm;
+            for (int i = 0; i < 5; ++i) ks.spB0[i] = b.spB0[i];
+            for (int i = 0; i < 3; ++i) ks.spB1[i] = b.spB1[i];
+            for (int i = 0; i < 4; ++i) ks.spCp[i] = b.spCp[i];
+        }
+        auto at = [&](double TT) { Pair p = b; p.applyT(TT); return p; };
+        for (double T : Ts)
+        {
+            const Pair p = at(T);
+            const double fdB0 = richardson([&](double x) { return at(x).beta0; }, T);
+            const double fdB1 = richardson([&](double x) { return at(x).beta1; }, T);
+            const double fdB2 = richardson([&](double x) { return at(x).beta2; }, T);
+            const double fdCp = richardson([&](double x) { return at(x).Cphi;  }, T);
+            const std::string w = label + " T=" + std::to_string(T);
+            note(p.dB0, fdB0, w + " dB0"); note(p.dB1, fdB1, w + " dB1");
+            note(p.dB2, fdB2, w + " dB2"); note(p.dCp, fdCp, w + " dCphi");
+            if (kernelToo)
+            {
+                note(ks.dbeta0T_dT(T), richardson([&](double x) { return ks.beta0T(x); }, T), w + " kernel dB0");
+                note(ks.dbeta1T_dT(T), richardson([&](double x) { return ks.beta1T(x); }, T), w + " kernel dB1");
+                note(ks.dbeta2T_dT(T), richardson([&](double x) { return ks.beta2T(x); }, T), w + " kernel dB2");
+                note(ks.dCphiT_dT(T),  richardson([&](double x) { return ks.CphiT(x);  }, T), w + " kernel dCphi");
+                note(ks.dbeta0T_dT(T), p.dB0, w + " kernel=HMW dB0");
+                note(ks.dCphiT_dT(T),  p.dCp, w + " kernel=HMW dCphi");
+            }
+        }
+    };
+
+    // ---- synthetic records, one per form (poles outside every tested T) -------
+    {
+        Pair lin;  lin.found = true;
+        lin.beta0 = 0.0765; lin.beta1 = 0.2664; lin.beta2 = -1.2; lin.Cphi = 0.00127;
+        lin.dbeta0_dT = 7.1e-4; lin.dbeta1_dT = 1.3e-3; lin.dCphi_dT = -4.0e-5; lin.dbeta2_dT = 2.0e-3;
+        checkPair(lin, "linear", true);
+
+        Pair sp;   sp.found = true;
+        sp.beta0 = 0.0765; sp.beta1 = 0.2664; sp.Cphi = 0.00127;
+        sp.spForm = true;
+        const double q30[5] = {0.0, -5.0, 0.3, 1.0e-3, -2.0e-6};
+        const double q31[3] = {0.0, 2.0e-3, 1.0e-6};
+        const double q32[4] = {0.0, -1.0, 1.0e-2, 1.0e-4};
+        for (int i = 0; i < 5; ++i) sp.spB0[i] = q30[i];
+        for (int i = 0; i < 3; ++i) sp.spB1[i] = q31[i];
+        for (int i = 0; i < 4; ++i) sp.spCp[i] = q32[i];
+        checkPair(sp, "silvesterPitzer1977", true);
+
+        Pair se;   se.found = true; se.seriesForm = true;
+        se.beta0 = 0.0765; se.beta1 = 0.2664; se.beta2 = 0.3; se.Cphi = 0.00127;
+        const char* words[8] = {"T", "T2", "T3", "invT", "lnT",
+                                "invTminusT0", "invT0minusT", "lnTminusT0"};
+        TemperatureSeries* tgt[4] = {&se.sB0, &se.sB1, &se.sB2, &se.sCp};
+        for (int k = 0; k < 4; ++k)
+            for (int i = 0; i < 8; ++i)
+            {
+                const bool pole = (i >= 5);
+                // poles at 200 K (below) and 650 K (above) every tested T
+                const double T0 = (i == 6) ? 650.0 : 200.0;
+                tgt[k]->add(words[i], (0.3 + 0.1 * k) * (i % 2 ? -1.0 : 1.0)
+                            * std::pow(10.0, -2.0 * (i < 5 ? i : 2) - (i == 2 ? 3 : 0)),
+                            pole, pole ? T0 : 0.0, "verifyTemperatureForms");
+            }
+        checkPair(se, "temperatureSeries", true);
+
+        // the mixing terms use the same evaluator: one series per MixVal
+        for (int k = 0; k < 4; ++k)
+        {
+            MixVal mv; mv.v = 0.01; mv.series = tgt[k];
+            for (double T : Ts)
+                note(mv.dAt(T), richardson([&](double x) { return mv.at(x); }, T),
+                     std::string("mixing series ") + std::to_string(k) + " T=" + std::to_string(T));
+        }
+    }
+
+    // ---- every catalogue pair that carries a temperature dependence ----------
+    int nCat = 0;
+    for (const auto& ca : enumeratePitzerPairs())
+    {
+        if (onlyIons && (!onlyIons->count(ca.first) || !onlyIons->count(ca.second))) continue;
+        const Pair p = readPair(ca.first, ca.second);
+        if (!p.found) continue;
+        if (!(p.seriesForm || p.spForm || p.dbeta0_dT != 0.0 || p.dbeta1_dT != 0.0
+              || p.dCphi_dT != 0.0 || p.dbeta2_dT != 0.0)) continue;
+        checkPair(p, ca.first + "-" + ca.second, false);
+        ++nCat;
+    }
+
+    // ---- dA_phi/dT against aPhi (inside the fitted window) --------------------
+    for (double T : Ts)
+        note(PitzerForm::daPhi_dT(T), richardson([](double x) { return PitzerForm::aPhi(x); }, T),
+             "daPhi_dT T=" + std::to_string(T));
+
+    // ---- dE_theta/dA against a difference in A --------------------------------
+    {
+        const double A0 = PitzerForm::aPhi(298.15);
+        const double zs[2][2] = {{1.0, 2.0}, {1.0, 3.0}};
+        for (const auto& z : zs)
+            for (double I : {0.5, 3.0})
+            {
+                const auto d = PitzerForm::dEtheta_dA(z[0], z[1], I, A0);
+                for (int part = 0; part < 2; ++part)
+                {
+                    auto f = [&](double A)
+                    {
+                        const auto e = PitzerForm::Etheta(z[0], z[1], I, A);
+                        return part == 0 ? e.first : e.second;
+                    };
+                    auto D = [&](double h) { return (f(A0 + h) - f(A0 - h)) / (2.0 * h); };
+                    const double h1 = 1.0e-3 * A0, h2 = 0.5e-3 * A0;
+                    const double fd = (4.0 * D(h2) - D(h1)) / 3.0;
+                    note(part == 0 ? d.first : d.second, fd,
+                         "dEtheta_dA z=(" + std::to_string(static_cast<int>(z[0])) + ","
+                         + std::to_string(static_cast<int>(z[1])) + ") I=" + std::to_string(I)
+                         + (part == 0 ? " Etheta" : " Etheta'"));
+                }
+            }
+    }
+
+    if (verbosity >= 3)
+        std::cout << "  [pitzer] temperature-slope self-check: worst relative departure of "
+                     "an analytic dX/dT from a Richardson difference (h = 1, 0.5 K) = "
+                  << std::scientific << worst << std::defaultfloat << " over " << nChecks
+                  << " checks (3 synthetic forms, 4 mixing series, " << nCat
+                  << " catalogue pairs with a form, aPhi, E_theta); worst: "
+                  << worstName << "\n";
+    return worst;
 }
 
 } // namespace electrolyte

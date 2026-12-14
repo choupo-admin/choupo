@@ -185,6 +185,18 @@ public:
     static double verify(int verbosity = 0,
                          const std::set<std::string>* onlyIons = nullptr);
 
+    // C696 S2a-4a: every analytic dX/dT against a Richardson central difference
+    // (h = 1 K and 0.5 K) of its own value function, at five temperatures
+    // (298.15 K among them): the three pair forms (linear slots, Silvester-
+    // Pitzer 1977, temperatureSeries; synthetic records AND every catalogue pair
+    // that carries a form, restricted to `onlyIons` like verify()), the
+    // TemperatureSeries of the mixing terms (all eight bases), the
+    // single-salt kernel's own slopes, daPhi_dT against aPhi, and dEtheta_dA
+    // against a difference in A (I = 0.5 and 3; charge pairs (1,2) and (1,3)).
+    // Returns the worst relative departure (verify() throws above 1e-8).
+    static double verifyTemperatureForms(int verbosity = 0,
+                                         const std::set<std::string>* onlyIons = nullptr);
+
     // TRIAL theta / psi FOR A FIT (C570 S1): the seam through which a
     // regression prices its residual with this engine rather than with a
     // second formula.  RAII: while the object lives, evaluate() and

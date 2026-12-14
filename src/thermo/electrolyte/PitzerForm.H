@@ -116,6 +116,13 @@ inline double aPhi(double T)
     return aPhiRef25 * SolventProperties::debyeHuckelFactor(T);
 }
 
+// d A_phi / dT [1/K].  A_phi(T) is a fitted quintic clamped to 273.15-573.15 K
+// (SolventProperties::debyeHuckelFactor), so this is that fit's slope, zero outside.
+inline double daPhi_dT(double T)
+{
+    return aPhiRef25 * SolventProperties::dDebyeHuckelFactorDT(T);
+}
+
 // Long-range Debye-Huckel term of ln gamma:
 //   fGamma = -A_phi [ sqrt(I)/(1 + b sqrt(I)) + (2/b) ln(1 + b sqrt(I)) ]
 inline double fGamma(double I, double A)
@@ -230,6 +237,25 @@ inline double Jprime(double x)
     return (D - x * Dp) / (D * D);
 }
 
+// J''(x), analytic (needed by dEtheta_dA).  With e = exp(C3 x^C4), D as above:
+//   D'  = C1 e w,   w = -C2 x^{-C2-1} + C3 C4 x^{C4-C2-1}
+//   D'' = C1 e [ C3 C4 x^{C4-1} w + w' ],
+//   w'  = C2 (C2+1) x^{-C2-2} + C3 C4 (C4-C2-1) x^{C4-C2-2}
+//   J'' = -x D''/D^2 - 2 D' (D - x D')/D^3
+inline double Jsecond(double x)
+{
+    if (x <= 0.0) return 0.0;
+    const double e  = std::exp(jC3 * std::pow(x, jC4));
+    const double D  = 4.0 + jC1 * std::pow(x, -jC2) * e;
+    const double w  = -jC2 * std::pow(x, -jC2 - 1.0)
+                    + jC3 * jC4 * std::pow(x, jC4 - jC2 - 1.0);
+    const double wp = jC2 * (jC2 + 1.0) * std::pow(x, -jC2 - 2.0)
+                    + jC3 * jC4 * (jC4 - jC2 - 1.0) * std::pow(x, jC4 - jC2 - 2.0);
+    const double Dp  = jC1 * e * w;
+    const double Dpp = jC1 * e * (jC3 * jC4 * std::pow(x, jC4 - 1.0) * w + wp);
+    return -x * Dpp / (D * D) - 2.0 * Dp * (D - x * Dp) / (D * D * D);
+}
+
 // ---- the unsymmetrical higher-order electrostatic mixing term E_theta -------
 // For two like-sign ions i, j (charges z_i, z_j, SAME sign) at ionic strength I,
 // with x_ij = 6 z_i z_j A_phi sqrt(I)  (note z_i z_j > 0 for like-sign):
@@ -256,6 +282,30 @@ inline std::pair<double, double> Etheta(double zi, double zj, double I, double A
                         * (xij * Jprime(xij)
                            - 0.5 * xii * Jprime(xii) - 0.5 * xjj * Jprime(xjj));
     return {Et, Etp};
+}
+
+// {dE_theta/dA, dE_theta'/dA} at fixed I (A = A_phi): every x_ij = 6 z_i z_j A sqrt(I)
+// is linear in A, so dx/dA = x/A and
+//   dE/dA  = (zz/4I) [ x_ij J'(x_ij) - 0.5 x_ii J'(x_ii) - 0.5 x_jj J'(x_jj) ] / A
+//   dE'/dA = -(dE/dA)/I + (zz/8I^2) [ h(x_ij) - 0.5 h(x_ii) - 0.5 h(x_jj) ] / A,
+//   h(x) = x (J'(x) + x J''(x)) = d(x J')/d ln x.
+// Times dA_phi/dT it gives the part of dPhi/dT that follows the Debye-Huckel slope.
+inline std::pair<double, double> dEtheta_dA(double zi, double zj, double I, double A)
+{
+    if (I <= 0.0 || zi == zj || A == 0.0) return {0.0, 0.0};
+    const double sI  = std::sqrt(I);
+    const double xij = 6.0 * zi * zj * A * sI;
+    const double xii = 6.0 * zi * zi * A * sI;
+    const double xjj = 6.0 * zj * zj * A * sI;
+    const double zz  = zi * zj;
+    auto xJp  = [](double x) { return x * Jprime(x); };
+    auto xJpp = [](double x) { return x * (Jprime(x) + x * Jsecond(x)); };
+    const double dEt  = (zz / (4.0 * I * A))
+                      * (xJp(xij) - 0.5 * xJp(xii) - 0.5 * xJp(xjj));
+    const double dEtp = -dEt / I
+                      + (zz / (8.0 * I * I * A))
+                        * (xJpp(xij) - 0.5 * xJpp(xii) - 0.5 * xJpp(xjj));
+    return {dEt, dEtp};
 }
 
 // Glass-box self-check on J(x) (called once from PitzerHMW::verify): assert the

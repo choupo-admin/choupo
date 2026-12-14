@@ -158,6 +158,20 @@ public:
              + q[3]*(T - Tr);
     }
 
+    // Analytic d/dT of the three Silvester-Pitzer functions (the q0 constant drops).
+    static double spDeriv30(const double q[5], double T)
+    {
+        return -q[1]/(T*T) + q[2]/T + q[3] + 2.0*q[4]*T;
+    }
+    static double spDeriv31(const double q[3], double T)
+    {
+        return q[1] + 2.0*q[2]*T;
+    }
+    static double spDeriv32(const double q[4], double T)
+    {
+        return -q[1]/(T*T) + q[2]/T + q[3];
+    }
+
     // Universal Pitzer constants (25 C).
     double alpha1 = 2.0;     // 2.0 for 1:1 / 1:2 / 2:1; use 1.4 for 2:2 salts
     double alpha2 = 12.0;    // second range parameter, only active when beta2 != 0
@@ -200,6 +214,38 @@ public:
         if (seriesForm) return beta2 + sB2.delta(T);
         if (spForm || dbeta2_dT == 0.0) return beta2;
         return beta2 + dbeta2_dT * (T - 298.15);
+    }
+
+    // Analytic d/dT [1/K] of the four virial parameters, whichever form the
+    // record declares (the derivative of the deviation = the derivative of the
+    // function; exact at 298.15 K too).  dA_phi/dT: daPhi_dT.
+    double dbeta0T_dT(double T) const
+    {
+        if (seriesForm) return sB0.dDelta(T);
+        if (spForm) return spDeriv30(spB0, T);
+        return dbeta0_dT;
+    }
+    double dbeta1T_dT(double T) const
+    {
+        if (seriesForm) return sB1.dDelta(T);
+        if (spForm) return spDeriv31(spB1, T);
+        return dbeta1_dT;
+    }
+    double dbeta2T_dT(double T) const
+    {
+        if (seriesForm) return sB2.dDelta(T);
+        if (spForm) return 0.0;
+        return dbeta2_dT;
+    }
+    double dCphiT_dT(double T) const
+    {
+        if (seriesForm) return sCp.dDelta(T);
+        if (spForm) return spDeriv32(spCp, T);
+        return dCphi_dT;
+    }
+    double daPhi_dT(double T) const
+    {
+        return A_phi * SolventProperties::dDebyeHuckelFactorDT(T);
     }
 
     // I = 1/2 (nu_c z_c^2 + nu_a z_a^2) m   [mol/kg]

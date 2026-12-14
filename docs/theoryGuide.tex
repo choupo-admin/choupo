@@ -31995,6 +31995,27 @@ form, is refused: dead data is a lie):
 single-salt kernel and the multi-ion kernel, so the two surfaces cannot diverge
 in $T$.
 
+\paragraph{Analytic slopes.}  Every form also returns its temperature derivative
+(the derivative of the deviation is the derivative of the function, so it is exact at
+$298.15$~K too):
+\begin{center}\small
+\begin{tabular}{lll}
+form & $\mathrm d\beta/\mathrm dT$, $\mathrm dC^\phi/\mathrm dT$ & code\\\hline
+\code{linearSlopes} & the record's slots \code{dbeta0\_dT}, \code{dbeta1\_dT}, \code{dbeta2\_dT}, \code{dCphi\_dT} & \code{Pair::fillSlopes}\\
+\code{silvesterPitzer1977} & eq.~30: $-q_2/T^2 + q_3/T + q_4 + 2q_5T$; eq.~31: $q_2 + 2q_3T$; eq.~32: $-q_2/T^2 + q_3/T + q_4$ & \code{spDeriv30/31/32}\\
+\code{temperatureSeries} & $\sum_k c_k\,\mathrm d\phi_k/\mathrm dT$ ($1,\ 2T,\ 3T^2,\ -T^{-2},\ T^{-1},\ -(T-T_0)^{-2},\ (T_0-T)^{-2},\ (T-T_0)^{-1}$) & \code{TemperatureSeries::dDelta}\\
+mixing terms & the same \code{dDelta}; $0$ without a series & \code{MixVal::dAt}\\
+$A_\phi(T)$ & slope of the fitted quintic & \code{PitzerForm::daPhi\_dT}\\
+$E_\theta,E_\theta'$ & $\partial/\partial A_\phi$ at fixed $I$, with $J''$ analytic & \code{PitzerForm::dEtheta\_dA}
+\end{tabular}
+\end{center}
+$A_\phi(T)$ is a fitted quintic in $T-298.15$ clamped to $273.15$--$573.15$~K, so its
+slope is that fit's slope and is exactly zero outside the window.
+\code{PitzerHMW::verifyTemperatureForms} (run inside \code{verify}) checks every entry against a
+Richardson central difference ($h=1$ and $0.5$~K) of its own value function at five
+temperatures, and fails the run above $10^{-8}$ relative.
+
+
 \paragraph{The form as implemented.}  For each quantity $X\in\{\beta^{(0)},
 \beta^{(1)},\beta^{(2)},C^\phi\}$ the record lists terms (basis word,
 coefficient) and the engine evaluates a \emph{deviation}
