@@ -1,0 +1,108 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  rankine05_condensing_cycle  --  a CLOSED condensing Rankine cycle, turbine given its exhaust pressure
+
+         ┌──────────────────────── recycle (condensate) ◄───────────┐
+         │                                                           │
+     [feedPump] ──► [boiler] ──► [steamTurbine] ──► [condenser] ─────┘
+       raise P       cross the     extract work       cross the dome
+       to 80 bar     dome up,      (W_shaft, eta),    DOWN, land on
+       (liquid)      superheat     P_out 0.1 bar, eta wet exhaust, then
+                                                        saturated liquid
+
+  A real Rankine: the working fluid crosses the saturation dome TWICE -- up
+  in the boiler (subcooled liquid -> superheated vapour) and down in the
+  condenser (wet vapour -> saturated liquid).  Pure water on IF97 supplies
+  the steam-table h/s/v surface, so:
+
+    * the boiler is a dome-crossing phaseChanger driven to superheatedVapour
+      (its duty Q_boiler is the result),
+    * the turbine expands on the IF97 entropy surface (H_real/S_real routed),
+    * the condenser is a dome-crossing phaseChanger driven to saturatedLiquid
+      (its duty Q_condenser is the result),
+    * the pump returns the condensate to boiler pressure (closed-form v*dP).
+
+  The loop is CLOSED: the condensate is the tear stream, recycled to the
+  pump.  Wegstein/Newton drives the post-pass condensate to match the guess.
+
+  First-law check (KPIs):  Q_boiler + Q_condenser + W_pump + W_turbine ~ 0.
+
+  Contrast: rankine02_water gives the turbine its WORK (a fixed work, the
+  exhaust pressure is then the result, dry).  Here the turbine is
+  given the pressure of the condenser it exhausts into, 0.1 bar, the form a
+  steam-cycle design starts from: the isentropic state at (P_out, s_in) is
+  one resolution, W_shaft = eta (h_isen - h_in) m is the RESULT, and the
+  exhaust is WET (quality about 0.89).
+\*---------------------------------------------------------------------------*/
+
+// stream state lives on disk in 0/ (per-stream files); flowsheetDict is TOPOLOGY only
+
+// The loop is effectively a feed-forward chain: the condensate temperature is
+// SLAVED to the condenser pressure (= the turbine P_out), and the flow is invariant
+// (closed loop, no makeup).  Direct substitution (Wegstein with q = 0) closes
+// such a slaved tear in a couple of passes; a Newton Jacobian is near-singular
+// in the slaved T direction.
+
+units
+(
+    {
+        name        feedPump;
+        type        pump;
+        in          condensate;
+        outputs     ( feedwater );
+
+        operation
+        {
+            P_out    80.0 bar;       // boiler pressure (subcritical, < 22 MPa)
+            eta       0.80;
+        }
+    }
+
+    {
+        name        boiler;
+        type        boiler;          // alias of phaseChanger
+        in          feedwater;
+        outputs     ( superheatedSteam );
+
+        operation
+        {
+            outletT  773.15 K;       // 500 degC superheat; Q_boiler is the result
+        }
+    }
+
+    {
+        name        steamTurbine;
+        type        turbine;
+        in          superheatedSteam;
+        outputs     ( wetExhaust );
+
+        operation
+        {
+            P_out     0.1 bar;       // condenser pressure; W_shaft is the result
+            eta       0.85;
+        }
+
+        energyOutputs
+        (
+            { name shaft;  kind work;  expression "-W_shaft";  unit W; }
+        );
+    }
+
+    {
+        name        condenser;
+        type        condenser;       // alias of phaseChanger
+        in          wetExhaust;
+        outputs     ( condensate );  // closes the loop -> the tear
+        operation
+        {
+            outletState  saturatedLiquid;   // Q_condenser is the result
+        }
+    }
+);

@@ -36975,6 +36975,35 @@ saturated liquid): $Q=-37.66$~kW, hand check $0.8735\times0.018015\times2393.5$
 $=37.66$~kW (IAPWS-IF97); heater and heat-exchanger duties on the same feed
 close to the stream's own enthalpy.
 
+\paragraph{The turbine given its exhaust pressure (C675).}
+\label{sec:turbine-pout}
+A turbine takes $\eta$ and \emph{exactly one} of \code{W\_shaft} (negative; the
+exhaust pressure is then the result of the outer Newton above) and \code{P\_out}
+(the compressor's contract: both, or neither, is refused by name; $P_\text{out}\ge P_\text{in}$ is
+refused, ``a compression is a compressor'').  With $P_\text{out}$ given nothing is
+searched for: the isentropic state is the one resolution
+$(P_\text{out},s_\text{in})\to h_\text{isen}$ and, with the turbine's convention
+$\eta=w_\text{real}/w_\text{isen}$ (both negative),
+\begin{equation}
+  w_\text{isen}=h_\text{isen}-h_\text{in},\qquad
+  w_\text{real}=\eta\,w_\text{isen},\qquad
+  h_\text{out}=h_\text{in}+w_\text{real},\qquad
+  \dot W_\text{shaft}=\dot n\,w_\text{real},
+  \label{eq:turbine-pout}
+\end{equation}
+and $\dot W_\text{shaft}$ is published as a result exactly as before (the shaft
+and the energy wire to a generator are unchanged).  The real state
+$(P_\text{out},h_\text{out})$ is resolved by the \emph{same} discharge routine the
+\code{W\_shaft} form ends in (\code{rotating::dischargeAtPressure}: the state-inversion
+door for a mixture and for a pure fluid, the $(T,P)$ search for a single non-pure-fluid
+component), so a wet exhaust inside the dome, a pure-fluid state on the plateau and the
+refusal of a fully liquid discharge are the same in both forms.  Validity: a vapour
+inlet (the turbine's acceptance); the form is the natural one for a steam cycle, whose
+exhaust pressure is the condenser's.  Source: standard isentropic-efficiency definition.
+Witness \code{rankine05\_condensing\_cycle} (8~MPa, 773.15~K, $P_\text{out}=0.1$~bar,
+$\eta=0.85$): $\dot W=19.435$~kW against $19.435$~kW from the printed IAPWS-IF97 tables,
+exhaust quality $0.8899$ against $0.8900$, thermal efficiency $33.42$~\%.
+
 \paragraph{The outlet is an equilibrium state (C493).}
 The discharge is priced at $(T,P,\mathbf{y})$ on the \emph{equilibrium}
 state of that point, the surface the energy report uses.  If the gas

@@ -1653,11 +1653,12 @@ Temperature-swing adsorption twin-bed pair, cycle-averaged: one column adsorbs a
 
 ## `turbine`  (turbine operation)
 
-Gas-phase turbine (expander). Given the shaft power (negative, work extracted) and isentropic efficiency, the discharge pressure, discharge temperature and expansion ratio follow from the energy balance.
+Gas-phase turbine (expander). Given the isentropic efficiency and EITHER the shaft power (negative, work extracted; the discharge pressure is then the result) OR the discharge pressure (the shaft power is then the result, from the isentropic path to that pressure times eta -- one resolution, nothing searched for; C675), the discharge temperature and expansion ratio follow from the energy balance. Exactly one of W_shaft and P_out is accepted.
 
 | Field | Required | Type | Unit | Description |
 |---|:-:|---|---|---|
-| `W_shaft` | ✓ | number | W | Mechanical power extracted from the gas (negative). |
+| `W_shaft` |   | number | W | Mechanical power extracted from the gas (negative). Mutually exclusive with P_out. |
+| `P_out` |   | number | Pa | The pressure the machine exhausts into (a condenser, a header); must be below the inlet pressure (a compression is a compressor). The sha… |
 | `eta` | ✓ | number | - | Isentropic efficiency w_real / w_isentropic (0 < eta <= 1). Lower eta captures less expansion work, leaving more heat in the exhaust. |
 | `maxExhaustMoisture` |   | number | - | Liquid mass fraction (1 - quality) of a wet discharge above which the run prints an erosion ADVISORY (default 0.12, typical steam-turbine… |
 

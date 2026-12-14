@@ -489,7 +489,8 @@ purgeRatio* n >=0
 ### turbine
 Gas-phase turbine (expander) [`src/unitOperations/rotating/Turbine.H`]
 ```
-W_shaft* n [W] <0
+W_shaft n [W] <0
+P_out n [Pa] >0
 eta* n >0 <=1
 maxExhaustMoisture n >0 <1 =0.12
 ```
